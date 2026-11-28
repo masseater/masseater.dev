@@ -1,4 +1,4 @@
-import { runMain } from "@effect/platform-node/NodeRuntime";
+import { runMainWith } from "@r_masseater/node-main";
 import { PRODUCT_NAME, openRouter } from "@r_masseater/ocr-decide";
 import { Effect, Layer, Ref, Array as Arr, pipe } from "effect";
 
@@ -6,7 +6,6 @@ import { ENGINES, Results, resultsLayer } from "#/entities/bench/index.ts";
 import type { Engine, Page } from "#/entities/bench/index.ts";
 import { Reader, readerLayer } from "#/features/read-pages/index.ts";
 import { writeReport } from "#/features/report-bench/index.ts";
-import { provideAtEntry, tracingLayer } from "#/shared/lib/ocr-tooling.ts";
 
 const ONE_AT_A_TIME = { concurrency: 1 } as const;
 
@@ -83,10 +82,6 @@ const measure = Effect.gen(function* measure() {
   yield* writeReport;
 });
 
-const services = Layer.mergeAll(
-  readerLayer.pipe(Layer.provide(openRouter)),
-  tracingLayer(`${PRODUCT_NAME}-ja-bench`),
-  resultsLayer,
-);
+const services = Layer.mergeAll(readerLayer.pipe(Layer.provide(openRouter)), resultsLayer);
 
-runMain(measure.pipe(provideAtEntry(services)));
+measure.pipe(Effect.scoped, runMainWith({ serviceName: `${PRODUCT_NAME}-ja-bench`, services }));

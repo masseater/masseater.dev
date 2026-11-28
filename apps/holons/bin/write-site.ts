@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
-import { Effect, FileSystem, Layer, Path } from "effect";
+import { runMain } from "@r_masseater/node-main";
+import { Effect, FileSystem, Path } from "effect";
 
 import { pageHeaders } from "#/features/write-site/index.ts";
 import { ASSETS_DIR, OUTDIR } from "#/shared/config/index.ts";
@@ -20,10 +19,4 @@ const program = Effect.gen(function* writeSite() {
   yield* fileSystem.writeFileString(path.join(OUTDIR, HEADERS_FILE), headers);
 });
 
-runMain(
-  nodeServices.pipe(
-    Layer.build,
-    Effect.flatMap((context) => Effect.provideContext(program, context)),
-    Effect.scoped,
-  ),
-);
+runMain("holons-write-site")(program);

@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
-import { Array as Arr, Effect, FileSystem, Layer, Path, pipe } from "effect";
+import { runMain } from "@r_masseater/node-main";
+import { Array as Arr, Effect, FileSystem, Path, pipe } from "effect";
 import { Command, Flag } from "effect/cli";
 import { pageSlug, pageHashes } from "security-headers/static";
 import type { PageHeaders } from "security-headers/static";
@@ -50,10 +49,4 @@ const command = Command.make(
 
 const program = Command.run(command, { version: pkg.version });
 
-runMain(
-  nodeServices.pipe(
-    Layer.build,
-    Effect.flatMap((context) => Effect.provideContext(program, context)),
-    Effect.scoped,
-  ),
-);
+runMain("start-site-asset-headers")(program);

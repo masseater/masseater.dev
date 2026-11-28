@@ -1,12 +1,10 @@
 import { AtpAgent } from "@atproto/api";
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
+import { runMain } from "@r_masseater/node-main";
 import {
   Array as Arr,
   Config,
   Effect,
   FileSystem,
-  Layer,
   Option,
   Redacted,
   Schema,
@@ -172,12 +170,4 @@ const program = Effect.gen(function* moveDocuments() {
   );
 });
 
-runMain(
-  nodeServices.pipe(
-    Layer.build,
-    Effect.flatMap((context) =>
-      Effect.provideContext(program.pipe(Effect.withSpan("standard-site.paths")), context),
-    ),
-    Effect.scoped,
-  ),
-);
+runMain("portfolio-standard-site-paths")(program.pipe(Effect.withSpan("standard-site.paths")));

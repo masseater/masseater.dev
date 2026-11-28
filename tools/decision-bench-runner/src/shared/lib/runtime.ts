@@ -1,5 +1,4 @@
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
+import { runMainWith } from "@r_masseater/node-main";
 import {
   Context,
   Duration,
@@ -204,7 +203,6 @@ const makeOpus = Effect.gen(function* makeOpus() {
 
 const benchLayer = Layer.effect(Opus, makeOpus).pipe(
   Layer.provideMerge(Layer.effect(BenchStore, makeStore)),
-  Layer.provideMerge(nodeServices),
 );
 
 /** @internal */
@@ -215,11 +213,8 @@ export const runBench = <Failure>(
     Opus | BenchStore | FileSystem.FileSystem | Path.Path | Scope.Scope
   >,
 ): void => {
-  runMain(
-    benchLayer.pipe(
-      Layer.build,
-      Effect.flatMap((context) => Effect.provideContext(program, context)),
-      Effect.scoped,
-    ),
+  program.pipe(
+    Effect.scoped,
+    runMainWith({ serviceName: "decision-bench-runner", services: benchLayer }),
   );
 };

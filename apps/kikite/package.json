@@ -13,6 +13,7 @@
     "@effect/platform-node": "catalog:",
     "@masseater.dev/local-server": "workspace:*",
     "@masseater.dev/ui": "workspace:*",
+    "@r_masseater/node-main": "catalog:",
     "@r_masseater/workers-tracing": "workspace:*",
     "drizzle-orm": "catalog:stack",
     "effect": "catalog:stack",

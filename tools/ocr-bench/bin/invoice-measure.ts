@@ -1,9 +1,8 @@
-import { runMain } from "@effect/platform-node/NodeRuntime";
+import { runMainWith } from "@r_masseater/node-main";
 import { PRODUCT_NAME, openRouter } from "@r_masseater/ocr-decide";
 import { Effect, Layer } from "effect";
 
 import { measureDocument, Results, resultsLayer } from "#/features/measure-documents/index.ts";
-import { provideAtEntry, tracingLayer } from "#/shared/lib/ocr-tooling.ts";
 
 const ONE_AT_A_TIME = { concurrency: 1 } as const;
 
@@ -20,6 +19,10 @@ const measure = Effect.gen(function* measure() {
   yield* results.writeSummary({ outcomes, documents });
 });
 
-const services = Layer.mergeAll(openRouter, tracingLayer(`${PRODUCT_NAME}-measure`), resultsLayer);
-
-runMain(measure.pipe(provideAtEntry(services)));
+measure.pipe(
+  Effect.scoped,
+  runMainWith({
+    serviceName: `${PRODUCT_NAME}-measure`,
+    services: Layer.mergeAll(openRouter, resultsLayer),
+  }),
+);

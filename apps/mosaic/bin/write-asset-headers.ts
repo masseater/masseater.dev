@@ -1,6 +1,5 @@
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
-import { Array as Arr, Effect, FileSystem, Layer, Option, Path, pipe } from "effect";
+import { runMain } from "@r_masseater/node-main";
+import { Array as Arr, Effect, FileSystem, Option, Path, pipe } from "effect";
 import { contentSecurityPolicy } from "security-headers";
 import { pageSlug, pageHashes } from "security-headers/static";
 import type { PageHeaders } from "security-headers/static";
@@ -57,12 +56,4 @@ const program = Effect.gen(function* write() {
   );
 });
 
-runMain(
-  nodeServices.pipe(
-    Layer.build,
-    Effect.flatMap((context) =>
-      Effect.provideContext(program.pipe(Effect.withSpan("build.asset-headers")), context),
-    ),
-    Effect.scoped,
-  ),
-);
+runMain("mosaic-asset-headers")(program.pipe(Effect.withSpan("build.asset-headers")));

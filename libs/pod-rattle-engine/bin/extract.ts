@@ -1,6 +1,5 @@
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
-import { Effect, FileSystem, Layer, Option, Schema, String as Str, pipe } from "effect";
+import { runMain } from "@r_masseater/node-main";
+import { Effect, FileSystem, Option, Schema, String as Str, pipe } from "effect";
 
 const PAGE = "../../apps/labs/pages/pod-rattle/index.html";
 const OUTPUT_DIR = "generated";
@@ -39,15 +38,6 @@ const program = Effect.gen(function* extractEngine() {
   yield* fileSystem.writeFileString(OUTPUT, `${engine}\nexport { createEngine };\n`);
 });
 
-runMain(
-  nodeServices.pipe(
-    Layer.build,
-    Effect.flatMap((context) =>
-      Effect.provideContext(
-        program.pipe(Effect.withSpan("pod-rattle-engine.parity.extract")),
-        context,
-      ),
-    ),
-    Effect.scoped,
-  ),
+runMain("pod-rattle-engine-extract")(
+  program.pipe(Effect.withSpan("pod-rattle-engine.parity.extract")),
 );

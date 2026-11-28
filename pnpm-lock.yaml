@@ -258,9 +258,6 @@ catalogs:
     '@effect/platform-node':
       specifier: 4.1.7
       version: 4.1.7
-    '@effect/platform-node-shared':
-      specifier: 4.1.7
-      version: 4.1.7
     '@effect/sql-sqlite-node':
       specifier: 4.1.7
       version: 4.1.7
@@ -1009,6 +1006,9 @@ importers:
       '@effect/platform-node':
         specifier: 'catalog:'
         version: 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@yarnpkg/parsers':
         specifier: 'catalog:'
         version: 3.1.0
@@ -1356,6 +1356,9 @@ importers:
       '@effect/platform-node':
         specifier: 'catalog:'
         version: 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       effect:
         specifier: catalog:stack
         version: 4.1.7
@@ -1505,6 +1508,9 @@ importers:
       '@masseater.dev/ui':
         specifier: workspace:*
         version: link:../../libs/ui
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/workers-tracing':
         specifier: workspace:*
         version: link:../../libs/workers-tracing
@@ -2269,6 +2275,9 @@ importers:
       '@masseater.dev/ui':
         specifier: workspace:*
         version: link:../../libs/ui
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/workers-tracing':
         specifier: workspace:*
         version: link:../../libs/workers-tracing
@@ -2586,6 +2595,9 @@ importers:
       '@masseater.dev/sashi':
         specifier: workspace:*
         version: link:../../libs/sashi
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       effect:
         specifier: catalog:stack
         version: 4.1.7
@@ -2852,6 +2864,9 @@ importers:
       '@effect/platform-node':
         specifier: 'catalog:'
         version: 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/workers-tracing':
         specifier: workspace:*
         version: link:../../libs/workers-tracing
@@ -3549,6 +3564,9 @@ importers:
       '@masseater.dev/web-ui':
         specifier: workspace:*
         version: link:../../libs/web-ui
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
@@ -3883,6 +3901,9 @@ importers:
       '@plussub/srt-vtt-parser':
         specifier: 'catalog:'
         version: 2.0.5
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       ass-compiler:
         specifier: 'catalog:'
         version: 0.1.16
@@ -3980,6 +4001,9 @@ importers:
       '@huggingface/transformers':
         specifier: catalog:stack
         version: 4.3.2(@types/node@26.6.10)
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
     devDependencies:
       '@effect/platform-node':
         specifier: 'catalog:'
@@ -4308,6 +4332,10 @@ importers:
         version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
 
   libs/pod-rattle-engine:
+    dependencies:
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
     devDependencies:
       '@effect/platform-node':
         specifier: 'catalog:'
@@ -4569,6 +4597,9 @@ importers:
       '@r_masseater/h56m':
         specifier: 'catalog:'
         version: 0.3.2(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
     devDependencies:
       '@effect/platform-node':
         specifier: 'catalog:'
@@ -4653,9 +4684,6 @@ importers:
 
   libs/web-vitals-flow:
     dependencies:
-      '@effect/platform-node-shared':
-        specifier: 'catalog:'
-        version: 4.1.7(effect@4.1.7)
       chrome-launcher:
         specifier: 'catalog:'
         version: 1.2.3(supports-color@10.2.2)
@@ -4669,6 +4697,9 @@ importers:
       '@effect/platform-node':
         specifier: 'catalog:'
         version: 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/vitest-otlp':
         specifier: 'catalog:'
         version: 0.2.2(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
@@ -4699,6 +4730,9 @@ importers:
       '@effect/platform-node':
         specifier: 'catalog:'
         version: 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/vite-plus-adopt':
         specifier: 'catalog:'
         version: 0.16.0(d62ced182d8080c748b4310b6f806ce6)
@@ -4829,6 +4863,9 @@ importers:
       '@openrouter/sdk':
         specifier: 'catalog:'
         version: 1.5.139
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       bench-summary:
         specifier: workspace:*
         version: link:../../libs/bench-summary
@@ -4985,6 +5022,9 @@ importers:
       '@masseater.dev/nimado':
         specifier: workspace:*
         version: link:../../libs/nimado
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       effect:
         specifier: catalog:stack
         version: 4.1.7
@@ -5023,6 +5063,9 @@ importers:
       '@ocr-decide/measurements':
         specifier: workspace:*
         version: link:../../libs/ocr-measurements
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/ocr-decide':
         specifier: workspace:*
         version: link:../../libs/ocr-decide
