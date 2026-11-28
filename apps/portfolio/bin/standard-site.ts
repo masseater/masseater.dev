@@ -1,10 +1,8 @@
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
+import { runMain } from "@r_masseater/node-main";
 import {
   Array as Arr,
   Effect,
   FileSystem,
-  Layer,
   Option,
   Path,
   Record as Rec,
@@ -108,12 +106,4 @@ const program = Effect.gen(function* stageBlogs() {
   yield* Effect.logInfo("standard-site.staged").pipe(Effect.annotateLogs({ count }));
 });
 
-runMain(
-  nodeServices.pipe(
-    Layer.build,
-    Effect.flatMap((context) =>
-      Effect.provideContext(program.pipe(Effect.withSpan("standard-site.stage")), context),
-    ),
-    Effect.scoped,
-  ),
-);
+program.pipe(Effect.withSpan("standard-site.stage"), Effect.scoped, runMain("standard-site"));

@@ -1,10 +1,8 @@
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
+import { runMain } from "@r_masseater/node-main";
 import {
   Array as Arr,
   Effect,
   FileSystem,
-  Layer,
   Option,
   Order,
   Record as Rec,
@@ -12,7 +10,6 @@ import {
   String as Str,
   pipe,
 } from "effect";
-import { FetchHttpClient } from "effect/http";
 
 import { ExamplesFile, commons, pageImages, underscored } from "./lib/wikimedia.ts";
 import type { Examples, ExampleValue, Licensed } from "./lib/wikimedia.ts";
@@ -121,12 +118,4 @@ const program = Effect.gen(function* collectExamples() {
   );
 });
 
-const services = Layer.mergeAll(nodeServices, FetchHttpClient.layer);
-
-runMain(
-  services.pipe(
-    Layer.build,
-    Effect.flatMap((context) => Effect.provideContext(program, context)),
-    Effect.scoped,
-  ),
-);
+program.pipe(Effect.scoped, runMain("technique-examples"));

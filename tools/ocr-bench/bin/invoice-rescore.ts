@@ -1,8 +1,7 @@
-import { runMain } from "@effect/platform-node/NodeRuntime";
+import { runMainWith } from "@r_masseater/node-main";
 import { Effect, Array as Arr, pipe } from "effect";
 
 import { outcomeOf, Results, resultsLayer } from "#/features/measure-documents/index.ts";
-import { provideAtEntry } from "#/shared/lib/ocr-tooling.ts";
 
 const rescore = Effect.gen(function* rescore() {
   const results = yield* Results;
@@ -17,4 +16,4 @@ const rescore = Effect.gen(function* rescore() {
   });
 });
 
-runMain(rescore.pipe(provideAtEntry(resultsLayer)));
+runMainWith({ serviceName: "ocr-bench-invoice-rescore", services: resultsLayer })(rescore);

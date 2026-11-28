@@ -1,3 +1,4 @@
+import { runMainWith } from "@r_masseater/node-main";
 import { LabelStatsSchema, SummarySchema } from "bench-summary/schema";
 import type { Summary, Support } from "bench-summary/schema";
 import { DateTime, Effect, Number as Num, Schema, pipe, Array as Arr } from "effect";
@@ -7,7 +8,7 @@ import type { Item, Scored } from "#/entities/item/index.ts";
 import { makeOpenRouterAdapter, DetailSchema, reusePrior } from "#/features/label-items/index.ts";
 import type { DecisionAdapter } from "#/features/label-items/index.ts";
 import { metric, usage } from "#/features/score-decisions/index.ts";
-import { runBench } from "#/shared/lib/runtime.ts";
+import { benchLayer } from "#/shared/lib/runtime.ts";
 import {
   benchPath,
   dataPath,
@@ -178,24 +179,22 @@ const loadStats = Effect.fn("loadStats")(function* loadStats(task: (typeof TASKS
   return yield* Schema.decodeEffect(Schema.fromJsonString(LabelStatsSchema))(text);
 });
 
-runBench(
-  Effect.gen(function* runAll() {
-    const tasks = yield* Effect.forEach(TASKS, (task) => loadTask(task), {
+Effect.gen(function* runAll() {
+  const tasks = yield* Effect.forEach(TASKS, (task) => loadTask(task), {
+    concurrency: 1,
+    discard: false,
+  });
+  const now = yield* DateTime.now;
+  const summary: Summary = {
+    generatedAt: DateTime.formatIso(now),
+    models: yield* Effect.forEach(MODELS, (model) => runModel(model, tasks), {
+      concurrency: "unbounded",
+    }),
+    labeling: yield* Effect.forEach(TASKS, (task) => loadStats(task), {
       concurrency: 1,
       discard: false,
-    });
-    const now = yield* DateTime.now;
-    const summary: Summary = {
-      generatedAt: DateTime.formatIso(now),
-      models: yield* Effect.forEach(MODELS, (model) => runModel(model, tasks), {
-        concurrency: "unbounded",
-      }),
-      labeling: yield* Effect.forEach(TASKS, (task) => loadStats(task), {
-        concurrency: 1,
-        discard: false,
-      }),
-    };
-    const summaryPath = yield* benchPath("..", "..", "libs", "bench-summary", "summary.json");
-    yield* writeJson(SummarySchema, summaryPath, summary);
-  }),
-);
+    }),
+  };
+  const summaryPath = yield* benchPath("..", "..", "libs", "bench-summary", "summary.json");
+  yield* writeJson(SummarySchema, summaryPath, summary);
+}).pipe(Effect.scoped, runMainWith({ serviceName: "decision-bench-run", services: benchLayer }));

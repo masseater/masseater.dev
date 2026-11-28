@@ -1,21 +1,17 @@
 #!/usr/bin/env node
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
+import { runMain } from "@r_masseater/node-main";
 import {
   Array as Arr,
   Console,
   DateTime,
   Effect,
   FileSystem,
-  Layer,
   Path,
   Schema,
   String as Str,
   pipe,
 } from "effect";
 import { Argument, Command, Flag } from "effect/cli";
-import { FetchHttpClient } from "effect/http";
-import { OtlpSerialization, OtlpTracer } from "effect/observability";
 
 import {
   POINTER,
@@ -29,10 +25,6 @@ import {
 const RUNS = 5;
 const REPORT_DIRECTORY = "report/zoom";
 const REPORT = "zoom.json";
-
-const tracing = OtlpTracer.layerFromConfig({
-  resource: { serviceName: "holons-measure-zoom" },
-}).pipe(Layer.provide(OtlpSerialization.layerJson), Layer.provide(FetchHttpClient.layer));
 
 const encodeJson = Schema.encodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
 
@@ -75,12 +67,4 @@ const command = Command.make(
     }),
 );
 
-runMain(
-  Layer.mergeAll(tracing, nodeServices).pipe(
-    Layer.build,
-    Effect.flatMap((context) =>
-      Effect.provideContext(Command.run(command, { version: "0.0.0" }), context),
-    ),
-    Effect.scoped,
-  ),
-);
+Command.run(command, { version: "0.0.0" }).pipe(Effect.scoped, runMain("holons-measure-zoom"));

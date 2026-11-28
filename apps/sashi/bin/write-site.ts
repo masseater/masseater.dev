@@ -1,14 +1,12 @@
 #!/usr/bin/env node
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { ReferenceSchema, referencesOf } from "@masseater.dev/sashi";
 import type { Reference } from "@masseater.dev/sashi";
+import { runMain } from "@r_masseater/node-main";
 import type { PlatformError } from "effect";
 import {
   Array as Arr,
   Effect,
   FileSystem,
-  Layer,
   Option,
   Path,
   Record as Rec,
@@ -80,10 +78,4 @@ const program = Effect.gen(function* writeSite() {
   yield* fileSystem.writeFileString(path.join(OUTDIR, REFERENCES_FILE), body);
 }).pipe(Effect.orDie);
 
-runMain(
-  nodeServices.pipe(
-    Layer.build,
-    Effect.flatMap((context) => Effect.provideContext(program, context)),
-    Effect.scoped,
-  ),
-);
+program.pipe(Effect.scoped, runMain("sashi-write-site"));

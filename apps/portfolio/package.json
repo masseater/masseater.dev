@@ -17,6 +17,7 @@
     "@masseater.dev/sloppedia": "workspace:*",
     "@masseater.dev/start-shell": "workspace:*",
     "@masseater.dev/ui": "workspace:*",
+    "@r_masseater/node-main": "catalog:",
     "@r_masseater/workers-tracing": "workspace:*",
     "@tailwindcss/typography": "catalog:",
     "@tanstack/react-devtools": "catalog:",
@@ -42,7 +43,6 @@
   "devDependencies": {
     "@atproto/api": "catalog:",
     "@cloudflare/workers-types": "catalog:",
-    "@effect/platform-node": "catalog:",
     "@effect/tsgo": "catalog:stack",
     "@fontsource/noto-sans-jp": "catalog:",
     "@masseater.dev/d1-test": "workspace:*",

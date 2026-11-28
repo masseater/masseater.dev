@@ -1,10 +1,11 @@
+import { runMainWith } from "@r_masseater/node-main";
 import type { TaskId } from "bench-summary/schema";
 import { Effect, Number as Num, Schema, Array as Arr, pipe } from "effect";
 
 import { NOUL_CRITERIA, RULE_THEMES } from "#/entities/item/index.ts";
 import type { Item, NoulItem } from "#/entities/item/index.ts";
 import { askThrice, splitOf, tally, writeLabeled } from "#/features/label-items/index.ts";
-import { Opus, runBench } from "#/shared/lib/runtime.ts";
+import { Opus, benchLayer } from "#/shared/lib/runtime.ts";
 
 const TASK: TaskId = "rules";
 const PAIRS_PER_ROUND = 5;
@@ -245,29 +246,30 @@ const labelDraft = Effect.fn("labelDraft")(function* labelDraft(
   return { item, costUsd };
 });
 
-runBench(
-  Effect.gen(function* buildRules() {
-    const generated = yield* Effect.forEach(RULE_THEMES, generateTheme, {
-      concurrency: CONCURRENCY,
-    });
-    const drafts = pipe(
-      generated,
-      Arr.flatMap(({ theme, themeIndex, regulation, drafts: themeDrafts }) =>
-        pipe(
-          themeDrafts,
-          Arr.map((draft) => ({ theme, themeIndex, regulation, ...draft })),
-        ),
+Effect.gen(function* buildRules() {
+  const generated = yield* Effect.forEach(RULE_THEMES, generateTheme, {
+    concurrency: CONCURRENCY,
+  });
+  const drafts = pipe(
+    generated,
+    Arr.flatMap(({ theme, themeIndex, regulation, drafts: themeDrafts }) =>
+      pipe(
+        themeDrafts,
+        Arr.map((draft) => ({ theme, themeIndex, regulation, ...draft })),
       ),
-    );
-    const labeled = yield* Effect.forEach(drafts, labelDraft, { concurrency: CONCURRENCY });
-    const items = pipe(
-      labeled,
-      Arr.map(({ item }) => item),
-    );
-    const costs = pipe(
-      [...generated, ...labeled],
-      Arr.map(({ costUsd }) => costUsd),
-    );
-    yield* writeLabeled(TASK, items, { opusCostUsd: Num.sumAll(costs) });
-  }),
+    ),
+  );
+  const labeled = yield* Effect.forEach(drafts, labelDraft, { concurrency: CONCURRENCY });
+  const items = pipe(
+    labeled,
+    Arr.map(({ item }) => item),
+  );
+  const costs = pipe(
+    [...generated, ...labeled],
+    Arr.map(({ costUsd }) => costUsd),
+  );
+  yield* writeLabeled(TASK, items, { opusCostUsd: Num.sumAll(costs) });
+}).pipe(
+  Effect.scoped,
+  runMainWith({ serviceName: "decision-bench-build-rules", services: benchLayer }),
 );

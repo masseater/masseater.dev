@@ -1,9 +1,8 @@
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
+import { runMain } from "@r_masseater/node-main";
 import { Effect, FileSystem, Schema } from "effect";
 
 import { htmlOf, DocumentsSchema } from "#/entities/measurement/index.ts";
-import { launchBrowser, provideAtEntry } from "#/shared/lib/ocr-tooling.ts";
+import { launchBrowser } from "#/shared/lib/ocr-tooling.ts";
 
 const DATA = new URL("../data/", import.meta.url);
 
@@ -33,4 +32,4 @@ const render = Effect.gen(function* render() {
   );
 });
 
-runMain(render.pipe(provideAtEntry(nodeServices)));
+render.pipe(Effect.scoped, runMain("ocr-bench-invoice-render"));

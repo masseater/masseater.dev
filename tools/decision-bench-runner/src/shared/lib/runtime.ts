@@ -1,5 +1,3 @@
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import {
   Context,
   Duration,
@@ -13,7 +11,6 @@ import {
   String as Str,
   pipe,
 } from "effect";
-import type { Scope } from "effect";
 import { Hex } from "effect/encoding";
 import { KeyValueStore, PersistedCache, Persistable, Persistence } from "effect/persistence";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
@@ -202,24 +199,7 @@ const makeOpus = Effect.gen(function* makeOpus() {
   });
 });
 
-const benchLayer = Layer.effect(Opus, makeOpus).pipe(
-  Layer.provideMerge(Layer.effect(BenchStore, makeStore)),
-  Layer.provideMerge(nodeServices),
-);
-
 /** @internal */
-export const runBench = <Failure>(
-  program: Effect.Effect<
-    void,
-    Failure,
-    Opus | BenchStore | FileSystem.FileSystem | Path.Path | Scope.Scope
-  >,
-): void => {
-  runMain(
-    benchLayer.pipe(
-      Layer.build,
-      Effect.flatMap((context) => Effect.provideContext(program, context)),
-      Effect.scoped,
-    ),
-  );
-};
+export const benchLayer = Layer.effect(Opus, makeOpus).pipe(
+  Layer.provideMerge(Layer.effect(BenchStore, makeStore)),
+);

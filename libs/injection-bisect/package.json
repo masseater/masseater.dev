@@ -57,6 +57,7 @@
     "@jupyterlab/nbformat": "catalog:",
     "@kenjiuno/msgreader": "catalog:",
     "@plussub/srt-vtt-parser": "catalog:",
+    "@r_masseater/node-main": "catalog:",
     "ass-compiler": "catalog:",
     "cfb": "catalog:",
     "entities": "catalog:",
@@ -81,7 +82,6 @@
     "yaml": "catalog:"
   },
   "devDependencies": {
-    "@effect/platform-node": "catalog:",
     "@tesseract.js-data/eng": "catalog:",
     "@types/hast": "catalog:",
     "@types/mdast": "catalog:",
@@ -91,7 +91,6 @@
     "vite-plus": "catalog:stack"
   },
   "peerDependencies": {
-    "@effect/platform-node": "^4.1.4",
     "effect": "^4.1.2"
   },
   "engines": {
