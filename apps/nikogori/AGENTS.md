@@ -6,4 +6,4 @@ Each picture is one page, `pages/<slug>/index.html`, with its preview image at `
 
 `security-headers/vite` writes `_headers` at build time with one Content-Security-Policy per page, so every page needs its own inline style hashed. Vite moves each module script into `assets/`, so scripts stay `'self'`.
 
-The site is an assets-only Worker with no script, so every request is a static asset request, which Cloudflare does not bill.
+The site has no Worker script, so every request is a static asset request, which Cloudflare does not bill.
