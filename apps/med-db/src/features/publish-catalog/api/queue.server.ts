@@ -1,4 +1,4 @@
-import { and, eq, inArray, lte, max, min } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, lte, max, min } from "drizzle-orm";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import { keyText, parseKey } from "#/features/publish-catalog/model/entity-key.ts";
@@ -59,7 +59,7 @@ export const takeBatch = Effect.fn("publish.queue.take")(function* takeBatch(lim
       })
       .from(publishQueue)
       .groupBy(publishQueue.key)
-      .orderBy(min(publishQueue.id))
+      .orderBy(desc(max(publishQueue.expand)), asc(min(publishQueue.id)))
       .limit(limit),
   );
   return batchOf(rows);
@@ -116,17 +116,33 @@ const allKeys = Effect.all(
   ]),
 );
 
-export const queueEverything = Effect.fn("publish.queue.everything")(function* queueEverything() {
-  const keys = yield* allKeys;
+const ROWS_PER_INSERT = D1_MAX_PARAMS / QUEUE_COLUMNS;
+
+const INSERTS_PER_BATCH = 50;
+
+const enqueue = Effect.fn("publish.queue.enqueue")(function* enqueue(keys: readonly EntityKey[]) {
   const rows = pipe(
     keys,
     Arr.map((key) => ({ key: keyText(key), expand: false })),
   );
   yield* Effect.forEach(
-    Arr.chunksOf(rows, D1_MAX_PARAMS / QUEUE_COLUMNS),
-    (chunk) => fromCatalog((db) => db.insert(publishQueue).values([...chunk])),
+    pipe(Arr.chunksOf(rows, ROWS_PER_INSERT), Arr.chunksOf(INSERTS_PER_BATCH)),
+    (group) =>
+      fromCatalog((db) =>
+        db.batch(
+          pipe(
+            group,
+            Arr.map((chunk) => db.insert(publishQueue).values([...chunk])),
+          ),
+        ),
+      ),
     { concurrency: 1, discard: true },
   );
+});
+
+export const queueEverything = Effect.fn("publish.queue.everything")(function* queueEverything() {
+  const keys = yield* allKeys;
+  yield* enqueue(keys);
 });
 
 const ids = <Row>(rows: readonly Row[], pick: (row: Row) => number | null): readonly number[] =>
@@ -221,14 +237,18 @@ const dependentsOf = ({
   id,
 }: EntityKey): Effect.Effect<readonly EntityKey[], never, CatalogDb> => DEPENDENTS[kind](id);
 
-export const withDependents = Effect.fn("publish.dependents")(function* withDependents(
+export const queueDependents = Effect.fn("publish.dependents")(function* queueDependents(
   batch: Batch,
 ) {
   const dependents = yield* Effect.forEach(batch.expanding, dependentsOf, {
     concurrency: DEPENDENT_CONCURRENCY,
   });
-  return pipe(
-    [...batch.keys, ...dependents.flat()],
+  const taken = new Set(batch.texts);
+  const queued = pipe(
+    dependents.flat(),
     Arr.dedupeWith((left, right) => keyText(left) === keyText(right)),
+    Arr.filter((key) => !taken.has(keyText(key))),
   );
+  yield* enqueue(queued);
+  return queued.length;
 });

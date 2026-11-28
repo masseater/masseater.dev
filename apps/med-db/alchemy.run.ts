@@ -9,7 +9,6 @@ import { Effect, Option } from "effect";
 
 import { APP_NAME, requireAppPrefix } from "./src/shared/config/app-name.ts";
 import {
-  FULL_REFRESH_CRON,
   MCP_URL,
   PUBLISH_CRON,
   PUBLIC_APP,
@@ -59,7 +58,7 @@ const publisher = Effect.fn("publisher")(function* publisher(DB: Database) {
     logpush: true,
     placement: JAPAN_PLACEMENT,
     workersDev: false,
-    crons: [PUBLISH_CRON, FULL_REFRESH_CRON],
+    crons: [PUBLISH_CRON],
     env: { CF_BEACON_TOKEN, DB, PAGES },
   });
 });

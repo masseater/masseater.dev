@@ -6,13 +6,13 @@ import type { PageSettings } from "#/features/publish-catalog/lib/page-html.ts";
 
 import { readText, writeObjects } from "./bucket.server.ts";
 import type { PageStore } from "./bucket.server.ts";
-import { queueEverything, settleBatch, takeBatch, withDependents } from "./queue.server.ts";
+import { queueDependents, queueEverything, settleBatch, takeBatch } from "./queue.server.ts";
 import type { Batch } from "./queue.server.ts";
 import { renderEntity } from "./render-entity.server.ts";
 import { renderLists } from "./render-lists.server.ts";
 import { staticPages } from "./static-pages.server.ts";
 
-const BATCH_LIMIT = 300;
+const BATCH_LIMIT = 60;
 
 const RENDER_CONCURRENCY = 10;
 
@@ -21,7 +21,6 @@ const TEMPLATE_MARKER = "meta/template";
 export type PublishOptions = Readonly<{
   bucket: PageStore;
   settings: PageSettings;
-  everything: boolean;
 }>;
 
 const markerOf = (settings: PageSettings): string => pageHtml(settings)(homeMeta);
@@ -44,14 +43,14 @@ const refreshTemplate = Effect.fn("publish.template")(function* refreshTemplate(
   return true;
 });
 
-const NOTHING_WRITTEN = { entities: 0, written: 0, unchanged: 0, removed: 0 };
+const NOTHING_WRITTEN = { entities: 0, dependents: 0, written: 0, unchanged: 0, removed: 0 };
 
 const publishBatch = Effect.fn("publish.batch")(function* publishBatch(
   options: PublishOptions,
   batch: Batch,
 ) {
-  const keys = yield* withDependents(batch);
-  const rendered = yield* Effect.forEach(keys, renderEntity(options.settings), {
+  const dependents = yield* queueDependents(batch);
+  const rendered = yield* Effect.forEach(batch.keys, renderEntity(options.settings), {
     concurrency: RENDER_CONCURRENCY,
   });
   const lists = yield* renderLists;
@@ -65,15 +64,12 @@ const publishBatch = Effect.fn("publish.batch")(function* publishBatch(
   );
   const written = yield* writeObjects(options.bucket, [...objects, ...lists], removed);
   yield* settleBatch(batch);
-  return { entities: keys.length, ...written };
+  return { entities: batch.keys.length, dependents, ...written };
 });
 
 export const publishCatalog = Effect.fn("publish.catalog")(function* publishCatalog(
   options: PublishOptions,
 ) {
-  if (options.everything) {
-    yield* queueEverything();
-  }
   const refreshed = yield* refreshTemplate(options);
   const batch = yield* takeBatch(BATCH_LIMIT);
   if (Arr.isReadonlyArrayEmpty(batch.texts)) {

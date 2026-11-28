@@ -15,6 +15,7 @@ Reading a page never runs a Worker, so a burst of visitors costs nothing and can
 ## How writes reach the pages
 
 - Triggers on the catalog tables add the key of every changed video, song and person to `publish_queue`. A write through the MCP does nothing else.
-- The `Publisher` Worker runs every minute. It takes up to 300 keys, renders them and the videos, songs and people that show them, rebuilds the lists and the home page once, writes only the objects whose SHA-256 changed, and deletes the keys it handled. A bulk import is published over the following minutes in batches.
-- Once a day, and whenever the page template changes, the publisher queues every key again.
+- The `Publisher` Worker runs every minute. It takes up to 60 keys, direct edits first, renders them, queues the videos, songs and people that show them for a later run, rebuilds the lists and the home page once, writes only the objects whose SHA-256 changed, and deletes the keys it handled. A bulk import is published over the following minutes in batches.
+- The batch size keeps one run under D1's limit of 1,000 queries per invocation. A run that went over would fail before deleting its keys and fail again every minute, so raise the limit only after measuring the queries per key.
+- Whenever the page template changes, the publisher queues every key again.
 - The JSON shapes are the schemas in `src/entities/catalog/model/published.ts`. The publisher encodes with them and the app decodes with them, so a change to a query that breaks the shape fails the type check.

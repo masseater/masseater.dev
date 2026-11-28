@@ -4,5 +4,5 @@ export { PUBLIC_APP } from "./public-app.ts";
 export { MCP_URL, SITE_HOST, SITE_ORIGIN, WORKER_PATHS, ZONE_NAME } from "./site.ts";
 export { webAnalyticsBeacon } from "./web-analytics.ts";
 export { TOOL_CALL_DATASET } from "./telemetry.ts";
-export { FULL_REFRESH_CRON, PUBLISH_CRON } from "./publish.ts";
+export { PUBLISH_CRON } from "./publish.ts";
 export type { PublisherEnv } from "./publisher-env.ts";

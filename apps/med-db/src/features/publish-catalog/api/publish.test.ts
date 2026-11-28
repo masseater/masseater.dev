@@ -6,7 +6,7 @@ import { Effect, Option, Schema } from "effect";
 import { VideoDetailJson, publishedData } from "#/entities/catalog/index.ts";
 import { fromCatalog } from "#/shared/db/index.server.ts";
 import { closeDatabase, resetDatabase, withCatalog } from "#/shared/db/index.test.support.ts";
-import { publishQueue, video } from "#/shared/db/index.ts";
+import { part, publishQueue, song, video } from "#/shared/db/index.ts";
 
 import { publishCatalog } from "./publish.server.ts";
 import { objectPath } from "./published-object.server.ts";
@@ -30,7 +30,7 @@ const ONE_ENTITY = 1;
 const PAGE_AND_JSON = 2;
 
 const publish = pages.bucket.pipe(
-  Effect.flatMap((bucket) => publishCatalog({ bucket, settings: SETTINGS, everything: false })),
+  Effect.flatMap((bucket) => publishCatalog({ bucket, settings: SETTINGS })),
 );
 
 const readPage = (key: string): Effect.Effect<Option.Option<string>> =>
@@ -107,5 +107,36 @@ it.effect("消した動画のページと JSON を消す", () =>
     const page = yield* readPage(`videos/${id.toString()}`);
     expect(summary.removed).toBe(PAGE_AND_JSON);
     expect(page).toStrictEqual(Option.none());
+  }),
+);
+
+const addSongPart = (videoId: number): Effect.Effect<number, never> =>
+  withCatalog(
+    fromCatalog((db) =>
+      db.insert(song).values({ title: "曲" }).returning({ id: song.id }).get(),
+    ).pipe(
+      Effect.tap((row) =>
+        fromCatalog((db) => db.insert(part).values({ videoId, position: 1, songId: row.id })),
+      ),
+      Effect.map((row) => row.id),
+    ),
+  );
+
+it.effect("曲を直すと、その曲を使う動画を次の回に回す", () =>
+  Effect.gen(function* queuesDependents() {
+    const videoId = yield* addVideo("メドレー");
+    const songId = yield* addSongPart(videoId);
+    yield* withCatalog(publish);
+    yield* withCatalog(
+      fromCatalog((db) => db.update(song).set({ title: "直した曲" }).where(eq(song.id, songId))),
+    );
+    const summary = yield* withCatalog(publish);
+    const left = yield* withCatalog(
+      fromCatalog((db) => db.select({ key: publishQueue.key }).from(publishQueue)),
+    );
+    expect({ dependents: summary.dependents, left }).toStrictEqual({
+      dependents: ONE_ENTITY,
+      left: [{ key: `video:${videoId.toString()}` }],
+    });
   }),
 );
