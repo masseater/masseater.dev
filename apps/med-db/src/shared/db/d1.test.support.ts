@@ -21,7 +21,7 @@ const testD1 = makeD1({
 
 export const { closeDatabase, database, resetDatabase } = testD1;
 
-export const catalog: Effect.Effect<DrizzleD1Database<CatalogRelations>> = database.pipe(
+const catalog: Effect.Effect<DrizzleD1Database<CatalogRelations>> = database.pipe(
   Effect.map(catalogDbOf),
 );
 
