@@ -41,6 +41,7 @@
     "@vitejs/plugin-react": "catalog:",
     "alchemy": "catalog:stack",
     "lapse": "workspace:*",
+    "tsrs": "catalog:stack",
     "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"
