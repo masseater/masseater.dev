@@ -5,6 +5,7 @@ import { JAPAN_BUCKET_HINT, JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-ac
 import { japanDatabase } from "@masseater.dev/cloudflare-account/japan-database";
 import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { RemovalPolicy, Stack } from "alchemy";
+import { map } from "alchemy/Output";
 import { Effect, Option } from "effect";
 
 import { APP_NAME, requireAppPrefix } from "./src/shared/config/app-name.ts";
@@ -37,10 +38,16 @@ const web = Effect.fn("web")(function* web(DB: Database) {
 
 export type WebEnv = InferEnv<ReturnType<typeof web>>;
 
-const pages = R2.Bucket("Pages", {
-  locationHint: JAPAN_BUCKET_HINT,
-  domains: [{ name: SITE_HOST }],
-}).pipe(RemovalPolicy.protect());
+type Site = Effect.Success<ReturnType<typeof web>>;
+
+const SITE_DOMAINS = [{ name: SITE_HOST }];
+
+const pages = Effect.fn("pages")(function* pages(site: Site) {
+  return yield* R2.Bucket("Pages", {
+    locationHint: JAPAN_BUCKET_HINT,
+    domains: site.domain.pipe(map(() => SITE_DOMAINS)),
+  }).pipe(RemovalPolicy.protect());
+});
 
 const publicApp = Website.StaticSite("PublicApp", {
   command: "vp build --mode public",
@@ -50,8 +57,8 @@ const publicApp = Website.StaticSite("PublicApp", {
   routes: [{ pattern: `${SITE_HOST}${PUBLIC_APP.base}/*`, zoneName: ZONE_NAME }],
 });
 
-const publisher = Effect.fn("publisher")(function* publisher(DB: Database) {
-  const PAGES = yield* pages;
+const publisher = Effect.fn("publisher")(function* publisher(DB: Database, site: Site) {
+  const PAGES = yield* pages(site);
   return yield* Workers.Worker("Publisher", {
     limits: { cpuMs: 10_000 },
     main: "./src/app/publisher.ts",
@@ -70,9 +77,9 @@ export default Stack(
   tracedStackProps,
   Effect.gen(function* stack() {
     const DB = yield* database;
-    yield* web(DB);
+    const site = yield* web(DB);
     yield* publicApp;
-    yield* publisher(DB);
+    yield* publisher(DB, site);
     yield* requireAppPrefix;
     return { url: `https://${SITE_HOST}`, mcp: MCP_URL, toolCalls: TOOL_CALL_DATASET };
   }),
