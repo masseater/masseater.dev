@@ -9,6 +9,7 @@
   },
   "exports": {
     "./document-shell": "./src/shared/ui/document-shell.tsx",
+    "./page-head": "./src/shared/lib/page-head.ts",
     "./query-router": "./src/shared/lib/query-router.ts",
     "./eden-client": "./src/shared/lib/eden-client.ts",
     "./secured-start": "./src/shared/lib/secured-start.ts"
