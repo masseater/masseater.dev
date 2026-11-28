@@ -66,7 +66,10 @@ const assetRequest = (request: Request): Request =>
 const isStarsApi = (request: Request): boolean =>
   Str.startsWith(`${site.starsApiPath}/`)(new URL(request.url).pathname);
 
-const receiveSpans = browserSpans({ service: site.telemetryService });
+const receiveSpans = browserSpans({
+  service: site.telemetryService,
+  crossOrigin: site.tracedOrigins,
+});
 
 const isTraces = (request: Request): boolean => new URL(request.url).pathname === site.tracesPath;
 

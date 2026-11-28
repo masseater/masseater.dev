@@ -10,4 +10,4 @@ The site is prerendered and served as static assets with no Worker, so every req
 
 The Content-Security-Policy comes from `write-asset-headers --blob-workers`. The parts worker and the audio worklet start from blob URLs.
 
-There is no Worker to receive browser traces, so `browserRuntime` exports nothing.
+`browserRuntime` sends the spans of rendering a song to the portfolio Worker, which allows this origin for cross-origin posts, and `--connect-origin` lets the Content-Security-Policy reach it.

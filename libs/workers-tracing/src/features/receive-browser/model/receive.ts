@@ -5,6 +5,7 @@ import {
   ManagedRuntime,
   Option,
   Predicate,
+  Record as Rec,
   Schema,
   Stream,
   pipe,
@@ -17,6 +18,8 @@ const REJECTED = 400;
 const TOO_LARGE = 413;
 const NOT_ALLOWED = 405;
 const FORBIDDEN = 403;
+const PREFLIGHT_OK = 200;
+const PREFLIGHT_MAX_AGE = "86400";
 
 export interface BrowserSignal<Payload> {
   readonly name: string;
@@ -28,6 +31,7 @@ export interface BrowserSignal<Payload> {
 
 export interface BrowserOptions {
   readonly service: string;
+  readonly crossOrigin?: Readonly<Record<string, string>>;
 }
 
 const taggedError = Schema.TaggedError;
@@ -53,6 +57,31 @@ const isSameOrigin = (request: Request): boolean =>
     Option.fromNullishOr(request.headers.get("origin")),
     Option.flatMap(hostOf),
     Option.exists((host) => host === new URL(request.url).host),
+  );
+
+const originOf = (request: Request): Option.Option<string> =>
+  pipe(
+    Option.fromNullishOr(request.headers.get("origin")),
+    Option.filter((origin) => URL.canParse(origin)),
+    Option.map((origin) => new URL(origin).origin),
+  );
+
+const crossOriginService = (
+  crossOrigin: Readonly<Record<string, string>>,
+  request: Request,
+): Option.Option<string> =>
+  pipe(
+    originOf(request),
+    Option.flatMap((origin) => Rec.get(crossOrigin, origin)),
+  );
+
+const serviceFor = (
+  { service, crossOrigin = {} }: BrowserOptions,
+  request: Request,
+): Option.Option<string> =>
+  Option.orElse(
+    Option.liftPredicate(service, () => isSameOrigin(request)),
+    () => crossOriginService(crossOrigin, request),
   );
 
 interface Read {
@@ -109,16 +138,16 @@ const textWithin = (request: Request): Effect.Effect<string, Rejected> =>
 
 const receive = <Payload>(
   signal: BrowserSignal<Payload>,
-  service: string,
+  options: BrowserOptions,
   request: Request,
 ): Effect.Effect<Payload, Rejected> =>
   Effect.gen(function* receiveFromBrowser() {
     if (request.method !== "POST") {
       return yield* reject(NOT_ALLOWED, "method not allowed");
     }
-    if (!isSameOrigin(request)) {
-      return yield* reject(FORBIDDEN, "not a same-origin request");
-    }
+    const service = yield* Effect.fromOption(serviceFor(options, request)).pipe(
+      Effect.mapError(() => reject(FORBIDDEN, "not an allowed origin")),
+    );
     const text = yield* textWithin(request);
     const decoded = yield* Schema.decodeEffect(Schema.fromJsonString(signal.payload))(text).pipe(
       Effect.mapError(() => reject(REJECTED, `not an OTLP JSON ${signal.name} request`)),
@@ -147,17 +176,70 @@ const rejected = ({
 
 const respond = <Payload>(
   signal: BrowserSignal<Payload>,
-  service: string,
+  options: BrowserOptions,
   request: Request,
 ): Effect.Effect<Response> =>
-  receive(signal, service, request).pipe(
+  receive(signal, options, request).pipe(
     Effect.flatMap(signal.record),
     Effect.as(empty(ACCEPTED)),
     Effect.catchTag("Rejected", rejected),
   );
 
+const allowedOrigin = (
+  { crossOrigin = {} }: BrowserOptions,
+  request: Request,
+): Option.Option<string> =>
+  pipe(
+    originOf(request),
+    Option.filter((origin) => Rec.has(crossOrigin, origin)),
+  );
+
+const corsHeaders = (origin: string): Readonly<Record<string, string>> => ({
+  "access-control-allow-origin": origin,
+  vary: "Origin",
+});
+
+const preflight = (origin: string): Response => {
+  const response = empty(PREFLIGHT_OK);
+  for (const [name, value] of Rec.toEntries({
+    ...corsHeaders(origin),
+    "access-control-allow-methods": "POST",
+    "access-control-allow-headers": "content-type",
+    "access-control-max-age": PREFLIGHT_MAX_AGE,
+  })) {
+    response.headers.set(name, value);
+  }
+  return response;
+};
+
+const withCors = (response: Response, origin: string): Response => {
+  for (const [name, value] of Rec.toEntries(corsHeaders(origin))) {
+    response.headers.set(name, value);
+  }
+  return response;
+};
+
+const isPreflight = (request: Request): boolean => request.method === "OPTIONS";
+
+const answer = <Payload>(
+  signal: BrowserSignal<Payload>,
+  options: BrowserOptions,
+  request: Request,
+): Effect.Effect<Response> =>
+  Option.match(allowedOrigin(options, request), {
+    onNone: () => respond(signal, options, request),
+    onSome: (origin) =>
+      Option.match(Option.liftPredicate(request, isPreflight), {
+        onNone: () =>
+          respond(signal, options, request).pipe(
+            Effect.map((response) => withCors(response, origin)),
+          ),
+        onSome: () => Effect.succeed(preflight(origin)),
+      }),
+  });
+
 export const receiver =
   <Payload>(signal: BrowserSignal<Payload>) =>
-  ({ service }: BrowserOptions) =>
+  (options: BrowserOptions) =>
   (request: Request): Promise<Response> =>
-    runtime.runPromise(respond(signal, service, request));
+    runtime.runPromise(answer(signal, options, request));

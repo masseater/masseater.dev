@@ -38,10 +38,12 @@ export const contentSecurityPolicy = ({
   scriptHashes,
   clientCompute,
   blobWorkers,
+  connectOrigins,
 }: Readonly<{
   scriptHashes: readonly string[];
   clientCompute: boolean;
   blobWorkers: boolean;
+  connectOrigins: readonly string[];
 }>): string => {
   const extra = Bool.match(clientCompute, {
     onFalse: () => NO_CLIENT_COMPUTE,
@@ -67,7 +69,10 @@ export const contentSecurityPolicy = ({
       `style-src 'self' ${BACKDROP_STYLE_HASH}`,
       "style-src-attr 'unsafe-inline'",
       "img-src 'self' data: blob:",
-      Arr.join(["connect-src 'self'", WEB_ANALYTICS_REPORT_ORIGIN, ...extra.connect], " "),
+      Arr.join(
+        ["connect-src 'self'", WEB_ANALYTICS_REPORT_ORIGIN, ...extra.connect, ...connectOrigins],
+        " ",
+      ),
       "object-src 'none'",
       "base-uri 'none'",
       "form-action 'self'",

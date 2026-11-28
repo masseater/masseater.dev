@@ -19,7 +19,11 @@ const LARGE = 70_000;
 const ONE = 1;
 const NONE = 0;
 
-const receive = browserSpans({ service: SERVICE });
+const SIBLING = "https://sibling.masseater.dev";
+const SIBLING_SERVICE = "sibling-web";
+const PREFLIGHT_OK = 200;
+
+const receive = browserSpans({ service: SERVICE, crossOrigin: { [SIBLING]: SIBLING_SERVICE } });
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
@@ -76,20 +80,25 @@ const traces = (service: string, names: readonly string[]): Effect.Effect<Reques
 const isSpanLog = (line: unknown): boolean =>
   Predicate.hasProperty(line, "message") && line.message === "otlp.span";
 
-const received = (request: Request): Effect.Effect<readonly [number, number]> =>
+const countedFrom = (
+  request: Request,
+): Effect.Effect<Readonly<{ response: Response; spans: number }>> =>
   Effect.gen(function* receiveOnce() {
     const info = vi.spyOn(console, "info").mockReturnValue();
     const log = vi.spyOn(console, "log").mockReturnValue();
     vi.spyOn(console, "warn").mockReturnValue();
-    const { status } = yield* Effect.promise(() => receive(request));
+    const response = yield* Effect.promise(() => receive(request));
     const spans = pipe(
       [...info.mock.calls, ...log.mock.calls],
       Array.flatten,
       Array.filter(isSpanLog),
     );
     vi.restoreAllMocks();
-    return [status, spans.length] as const;
+    return { response, spans: spans.length };
   });
+
+const received = (request: Request): Effect.Effect<readonly [number, number]> =>
+  countedFrom(request).pipe(Effect.map(({ response, spans }) => [response.status, spans] as const));
 
 test("ブラウザーの OTLP の JSON を受け、スパンを 1 つずつログに出す", () =>
   Effect.gen(function* acceptsSpans() {
@@ -160,4 +169,41 @@ test("上限は文字数ではなくバイト数で数える", () =>
     const request = yield* traces(SERVICE, [String.repeat(WIDE)("あ")]);
     const result = yield* received(request);
     expect(result).toStrictEqual([TOO_LARGE, NONE]);
+  }).pipe(Effect.runPromise));
+
+const textFor = (service: string): Effect.Effect<string> => tracesText(service, ["sibling.render"]);
+
+test("許したほかのオリジンからは、そのオリジンのサービスのスパンだけを受けて CORS で返す", () =>
+  Effect.gen(function* acceptsSibling() {
+    const text = yield* textFor(SIBLING_SERVICE);
+    const { response, spans } = yield* countedFrom(postFrom({ origin: SIBLING }, text));
+    expect([response.status, spans]).toStrictEqual([ACCEPTED, ONE]);
+    expect(response.headers.get("access-control-allow-origin")).toBe(SIBLING);
+    expect(response.headers.get("vary")).toBe("Origin");
+  }).pipe(Effect.runPromise));
+
+test("許したほかのオリジンが、自分のサービス名以外のスパンを送ってもログに出さない", () =>
+  Effect.gen(function* dropsOthersFromSibling() {
+    const text = yield* textFor(SERVICE);
+    const result = yield* received(postFrom({ origin: SIBLING }, text));
+    expect(result).toStrictEqual([ACCEPTED, NONE]);
+  }).pipe(Effect.runPromise));
+
+test("許したほかのオリジンの事前確認に POST だけを許すと答える", () =>
+  Effect.gen(function* answersPreflight() {
+    const { response } = yield* countedFrom(
+      new Request(URL_PATH, { method: "OPTIONS", headers: { origin: SIBLING } }),
+    );
+    expect(response.status).toBe(PREFLIGHT_OK);
+    expect(response.headers.get("access-control-allow-origin")).toBe(SIBLING);
+    expect(response.headers.get("access-control-allow-methods")).toBe("POST");
+  }).pipe(Effect.runPromise));
+
+test("許していないオリジンの事前確認には CORS ヘッダーを付けずに断る", () =>
+  Effect.gen(function* refusesPreflight() {
+    const { response } = yield* countedFrom(
+      new Request(URL_PATH, { method: "OPTIONS", headers: { origin: "https://attacker.example" } }),
+    );
+    expect(response.status).toBe(NOT_ALLOWED);
+    expect(response.headers.get("access-control-allow-origin")).toBeNull();
   }).pipe(Effect.runPromise));
