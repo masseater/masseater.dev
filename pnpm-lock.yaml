@@ -400,8 +400,8 @@ catalogs:
       specifier: 0.3.3
       version: 0.3.3
     '@r_masseater/i68':
-      specifier: 0.2.2
-      version: 0.2.2
+      specifier: 0.2.4
+      version: 0.2.4
     '@r_masseater/intent-book':
       specifier: 0.3.5
       version: 0.3.5
@@ -1383,7 +1383,7 @@ importers:
         version: link:../../libs/ui
       '@r_masseater/i68':
         specifier: 'catalog:'
-        version: 0.2.2(69ec9810599b491733cf5c976ac52ac6)
+        version: 0.2.4(69ec9810599b491733cf5c976ac52ac6)
       '@r_masseater/song-format':
         specifier: 'catalog:'
         version: 0.2.4(5e2496e0668827194144ad3386b0e711)
@@ -9303,13 +9303,13 @@ packages:
       vite:
         optional: true
 
-  '@r_masseater/i68@0.2.2':
-    resolution: {integrity: sha512-NnNzmOut+ZpxOAZEAcmWTGslKnvDZrGdI468soJ4jMHlIyLGbBr4ymjlW9N9eHLlhnUIXpY6EfzGeUXajYq7WQ==}
+  '@r_masseater/i68@0.2.4':
+    resolution: {integrity: sha512-XJcsfVk5jvjKNSA15ntnrnujnvTCKaGNHtp9cm4lg8wIrQaoJ+azfPJMZqKeVtS6vdfSK/3tj6IFLmmqrU9l+g==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
       effect: ^4.1.0
-      tonal: '>=6.9.0'
+      tonal: '>=6.10.0'
       vite: '*'
       vite-plus: '>=1.8.0'
     peerDependenciesMeta:
@@ -21910,7 +21910,7 @@ snapshots:
       - redis
       - utf-8-validate
 
-  '@r_masseater/i68@0.2.2(69ec9810599b491733cf5c976ac52ac6)':
+  '@r_masseater/i68@0.2.4(69ec9810599b491733cf5c976ac52ac6)':
     dependencies:
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/node-main': 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
