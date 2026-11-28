@@ -3,7 +3,7 @@ import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { asc, eq } from "drizzle-orm";
 import { Array as Arr, Clock, Cron, DateTime, Effect, Option, Result, pipe } from "effect";
 
-import type { CreateSchedule, UpdateSchedule } from "./claude-request-input.ts";
+import type { SaveSchedule } from "./claude-request-input.ts";
 import { query } from "./claude-requests.ts";
 import type { NewRequest, RequestsDb } from "./claude-requests.ts";
 import { scheduleRevisions, schedules } from "./schedules.table.ts";
@@ -79,10 +79,15 @@ export const allSchedules: Effect.Effect<readonly Schedule[], UpstreamFailed, Re
 export const enabledSchedules: Effect.Effect<readonly Schedule[], UpstreamFailed, RequestsDb> =
   query((db) => db.select().from(schedules).where(eq(schedules.enabled, true)));
 
+export const scheduleById = (
+  id: string,
+): Effect.Effect<Option.Option<Schedule>, UpstreamFailed, RequestsDb> =>
+  query((db) => db.select().from(schedules).where(eq(schedules.id, id))).pipe(Effect.map(Arr.head));
+
 export const findSchedule = (id: string): Effect.Effect<Schedule, UpstreamFailed, RequestsDb> =>
-  query((db) => db.select().from(schedules).where(eq(schedules.id, id))).pipe(
-    Effect.flatMap((rows) =>
-      Effect.fromOption(Arr.head(rows)).pipe(Effect.mapError(() => failed(`no schedule ${id}`))),
+  scheduleById(id).pipe(
+    Effect.flatMap((found) =>
+      Effect.fromOption(found).pipe(Effect.mapError(() => failed(`no schedule ${id}`))),
     ),
   );
 
@@ -105,23 +110,34 @@ const written = ({
 }: Readonly<{ rows: readonly Schedule[]; id: string }>): Effect.Effect<Schedule, UpstreamFailed> =>
   Effect.fromOption(Arr.head(rows)).pipe(Effect.mapError(() => failed(`no schedule ${id}`)));
 
-export const createSchedule = Effect.fn("createSchedule")(function* createSchedule({
+type Save = Readonly<{ input: SaveSchedule; changedBy: string }>;
+
+const createSchedule = Effect.fn("createSchedule")(function* createSchedule({
   input,
   changedBy,
-}: Readonly<{ input: CreateSchedule; changedBy: string }>) {
+}: Save) {
+  const required = yield* Effect.fromOption(
+    Option.all({
+      name: Option.fromNullishOr(input.name),
+      cron: Option.fromNullishOr(input.cron),
+      prompt: Option.fromNullishOr(input.prompt),
+    }),
+  ).pipe(
+    Effect.mapError(() =>
+      failed(`schedule ${input.id} does not exist; give name, cron and prompt to create it`),
+    ),
+  );
   const now = yield* Clock.currentTimeMillis;
   const rows = yield* query((db) =>
     db
       .insert(schedules)
       .values({
         id: input.id,
-        name: input.name,
-        description: input.description,
-        cron: input.cron,
+        ...required,
+        description: input.description ?? "",
         timezone: input.timezone ?? DEFAULT_TIME_ZONE,
         project: Option.getOrNull(Option.fromNullishOr(input.project)),
         model: Option.getOrNull(Option.fromNullishOr(input.model)),
-        prompt: input.prompt,
         enabled: input.enabled ?? true,
         createdAt: now,
         updatedAt: now,
@@ -129,16 +145,14 @@ export const createSchedule = Effect.fn("createSchedule")(function* createSchedu
       .onConflictDoNothing()
       .returning(),
   );
-  const schedule = yield* Effect.fromOption(Arr.head(rows)).pipe(
-    Effect.mapError(() => failed(`schedule ${input.id} already exists`)),
-  );
+  const schedule = yield* written({ rows, id: input.id });
   return yield* revise({ schedule, changedBy });
 });
 
-export const updateSchedule = Effect.fn("updateSchedule")(function* updateSchedule({
+const updateSchedule = Effect.fn("updateSchedule")(function* updateSchedule({
   input: { id, ...changes },
   changedBy,
-}: Readonly<{ input: UpdateSchedule; changedBy: string }>) {
+}: Save) {
   const updatedAt = yield* Clock.currentTimeMillis;
   const rows = yield* query((db) =>
     db
@@ -150,3 +164,13 @@ export const updateSchedule = Effect.fn("updateSchedule")(function* updateSchedu
   const schedule = yield* written({ rows, id });
   return yield* revise({ schedule, changedBy });
 });
+
+export const saveSchedule = (save: Save): Effect.Effect<Schedule, UpstreamFailed, RequestsDb> =>
+  scheduleById(save.input.id).pipe(
+    Effect.flatMap(
+      Option.match({
+        onNone: () => createSchedule(save),
+        onSome: () => updateSchedule(save),
+      }),
+    ),
+  );

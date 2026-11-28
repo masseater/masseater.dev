@@ -7,7 +7,7 @@ import {
   repos,
 } from "@distilled.cloud/github";
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
-import { WRITE, failedAt, one, registeredTool } from "@masseater.dev/mcp-tool-call";
+import { WRITE, failedAt, one, registeredTool, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
 import type { McpServer, StandardSchemaWithJSON } from "@modelcontextprotocol/server";
 import { Array as Arr, Effect, Layer, Option, Redacted, Schema, pipe } from "effect";
 import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
@@ -49,6 +49,13 @@ const ENABLE_AUTO_MERGE = `mutation ($id: ID!, $headline: String!) {
     clientMutationId
   }
 }`;
+
+const PublishedOutput = toolSchemaOf(
+  Schema.Struct({
+    pull: Schema.String.annotate({ description: "The pull request that auto-merges" }),
+    url: Schema.String.annotate({ description: "Where the page appears once merged" }),
+  }),
+);
 
 const GraphqlErrors = Schema.Array(Schema.Struct({ message: Schema.String }));
 
@@ -204,6 +211,7 @@ export const registerPublishTool = <Encoded, Decoded>(
       name: tool.name,
       description: tool.description,
       inputSchema: tool.schema,
+      outputSchema: PublishedOutput,
       annotations: WRITE,
     },
     (input) =>

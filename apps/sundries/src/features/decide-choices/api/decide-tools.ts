@@ -17,6 +17,8 @@ const DESCRIPTION =
 
 const INPUT_SCHEMA = toolSchemaOf(DecideInput);
 
+const OUTPUT_SCHEMA = toolSchemaOf(Decided);
+
 const fail = failedAt("decision model");
 
 const decode = Schema.decodeUnknownEffect(Decided);
@@ -59,6 +61,12 @@ export const decide = ({ AI }: DecideBindings): Decide =>
 
 export const registerDecideTools = (bindings: DecideBindings): ((server: McpServer) => McpServer) =>
   registeredTool(
-    { name: "decide", description: DESCRIPTION, inputSchema: INPUT_SCHEMA, annotations: READ_ONLY },
+    {
+      name: "decide",
+      description: DESCRIPTION,
+      inputSchema: INPUT_SCHEMA,
+      outputSchema: OUTPUT_SCHEMA,
+      annotations: READ_ONLY,
+    },
     (input) => decide(bindings)(input).pipe(runTool({ count: ({ answers }) => Rec.size(answers) })),
   );

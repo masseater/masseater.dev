@@ -1,5 +1,7 @@
-export { provideRequests, registerClaudeRequestTools } from "./api/claude-request-tools.ts";
-export type { RequestBindings } from "./api/claude-request-tools.ts";
+export { registerClaudeRequestTools } from "./api/claude-request-tools.ts";
+export { provideRequests } from "./api/request-services.ts";
+export { registerRoutineTools } from "./api/routine-tools.ts";
+export type { RequestBindings } from "./api/request-services.ts";
 export type { Woken } from "./api/claude-routine.ts";
 export { dispatchSchedules } from "./api/dispatch.ts";
 export { scheduleViews } from "./api/schedule-views.ts";
