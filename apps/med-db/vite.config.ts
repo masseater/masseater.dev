@@ -9,12 +9,37 @@ import { devtools } from "@tanstack/devtools-vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import rsc from "@vitejs/plugin-rsc";
-import { Option } from "effect";
+import { Array as Arr, Boolean as Bool, String as Str, pipe } from "effect";
 import { lapse } from "lapse";
 import { defineConfig } from "vite-plus";
-import type { PluginOption } from "vite-plus";
+import type { PluginOption, UserConfig } from "vite-plus";
 
-import { MCP_URL, SEARCH_INDEX_ORIGIN, SITEMAP_FILE } from "./src/shared/config/index.ts";
+import { MCP_URL, PUBLIC_APP } from "./src/shared/config/index.ts";
+
+const PUBLIC_MODE = "public";
+
+const isStyle = (names: readonly string[]): boolean => pipe(names, Arr.some(Str.endsWith(".css")));
+
+const publicBuild: UserConfig = {
+  base: `${PUBLIC_APP.base}/`,
+  plugins: [tailwindcss(), viteReact()],
+  build: {
+    outDir: `dist/public${PUBLIC_APP.base}`,
+    emptyOutDir: true,
+    cssCodeSplit: false,
+    rolldownOptions: {
+      input: { [PUBLIC_APP.entry]: "src/app/public/main.tsx" },
+      output: {
+        entryFileNames: PUBLIC_APP.scriptFile,
+        assetFileNames: ({ names }: Readonly<{ names: readonly string[] }>): string =>
+          Bool.match(isStyle(names), {
+            onTrue: () => PUBLIC_APP.styleFile,
+            onFalse: () => "assets/[name]-[hash][extname]",
+          }),
+      },
+    },
+  },
+};
 
 const appPlugins = (mode: string): PluginOption[] => {
   if (mode === "test") {
@@ -24,20 +49,25 @@ const appPlugins = (mode: string): PluginOption[] => {
     devtools(),
     tailwindcss(),
     tanstackStart({
-      srcDirectory: "src/app",
+      srcDirectory: "src/app/start",
       rsc: { enabled: true },
-      pages: [{ path: "/" }],
-      sitemap: Option.match(SEARCH_INDEX_ORIGIN, {
-        onNone: () => ({ enabled: false }),
-        onSome: (host) => ({ host, outputPath: SITEMAP_FILE }),
-      }),
     }),
     rsc(),
     viteReact(),
   ];
 };
 
-export default defineConfig(({ mode }) => ({
+const appConfig = (mode: string): UserConfig => ({
+  msch: {
+    lint: {
+      overrides: [
+        {
+          files: ["src/app/public/main.tsx"],
+          rules: { "import/no-unassigned-import": ["error", { allow: ["**/*.css"] }] },
+        },
+      ],
+    },
+  },
   run: {
     tasks: {
       ...alchemyTasks,
@@ -55,4 +85,8 @@ export default defineConfig(({ mode }) => ({
   },
   test: { isolate: true, include: ["src/**/*.test.{ts,tsx}"] },
   plugins: [lapse(), ...appPlugins(mode)],
-}));
+});
+
+export default defineConfig(({ mode }) =>
+  Bool.match(mode === PUBLIC_MODE, { onTrue: () => publicBuild, onFalse: () => appConfig(mode) }),
+);

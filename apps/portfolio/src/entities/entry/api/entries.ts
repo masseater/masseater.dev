@@ -2,7 +2,7 @@ import { Array, Effect, Option, Order, Record as Rec, Schema, pipe } from "effec
 
 import { CategorySchema } from "#/entities/entry/model/category.ts";
 import type { Category } from "#/entities/entry/model/category.ts";
-import { contentLocation, contentPath } from "#/entities/entry/model/content.ts";
+import { contentLocation } from "#/entities/entry/model/content.ts";
 import { Frontmatter } from "#/entities/entry/model/entry.ts";
 import type {
   CollectionResult,
@@ -12,8 +12,6 @@ import type {
 } from "#/entities/entry/model/entry.ts";
 
 const decodeFrontmatter = Schema.decodeUnknownEffect(Frontmatter);
-
-const decodeFrontmatterOption = Schema.decodeUnknownOption(Frontmatter);
 
 const decodeLocation = Schema.decodeUnknownEffect(Schema.Tuple([CategorySchema, Schema.String]));
 
@@ -73,16 +71,6 @@ const frontmatters = (): Record<string, unknown> =>
 
 const isVisible = ({ status }: Readonly<Pick<Entry, "status">>): boolean =>
   import.meta.env.DEV || status !== "draft";
-
-export const findEntry = (
-  location: Readonly<Pick<Entry, "category" | "slug">>,
-): Option.Option<Entry> =>
-  pipe(
-    Rec.get(frontmatters(), contentPath(location)),
-    Option.flatMap(decodeFrontmatterOption),
-    Option.map((decoded) => toEntry(location, decoded)),
-    Option.filter(isVisible),
-  );
 
 export const allEntries: Effect.Effect<readonly Entry[], Schema.SchemaError> = Effect.suspend(() =>
   Effect.forEach(Rec.toEntries(frontmatters()), decodeEntry, { concurrency: 1 }),

@@ -1,3 +1,10 @@
+import {
+  componentOf,
+  labelOf,
+  leafDirectiveAs,
+  mapTree,
+} from "@masseater.dev/entry-markdown/remark-tree";
+import type { Transform } from "@masseater.dev/entry-markdown/remark-tree";
 import { Option, Schema, pipe } from "effect";
 import type { Root } from "mdast";
 import type { LeafDirective } from "mdast-util-directive";
@@ -5,9 +12,6 @@ import type { MdxJsxFlowElement } from "mdast-util-mdx-jsx";
 import type { Plugin } from "unified";
 
 import { FigureNameSchema } from "#/entities/entry/index.server.ts";
-
-import { componentOf, labelOf, leafDirectiveAs, mapTree } from "./remark-tree.ts";
-import type { Transform } from "./remark-tree.ts";
 
 const decodeFigureName = Schema.decodeUnknownOption(FigureNameSchema);
 
