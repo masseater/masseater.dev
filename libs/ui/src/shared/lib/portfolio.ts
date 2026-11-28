@@ -4,6 +4,7 @@ const xUser = "r_masseater";
 
 const externalSections: Readonly<Record<string, string>> = {
   sloppedia: "https://sloppedia.masseater.dev/",
+  nikogori: "https://nikogori.masseater.dev/",
 };
 
 export const portfolio = {
