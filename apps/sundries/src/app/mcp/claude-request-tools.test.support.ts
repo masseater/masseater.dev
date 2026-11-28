@@ -12,7 +12,10 @@ import {
   pipe,
 } from "effect";
 
-import { registerClaudeRequestTools } from "#/features/request-claude/index.ts";
+import {
+  registerClaudeRequestTools,
+  registerRoutineTools,
+} from "#/features/request-claude/index.ts";
 import type { RequestBindings } from "#/features/request-claude/index.ts";
 
 import { serverOf } from "./tools.ts";
@@ -97,12 +100,11 @@ export const call =
       });
       const found = yield* bindings;
       const response = yield* Effect.promise(() =>
-        createMcpHandler(() => registerClaudeRequestTools(found)(serverOf())).fetch(
-          mcpRequest(body),
-          {
-            authInfo: authInfoOf({ azp: client }),
-          },
-        ),
+        createMcpHandler(() =>
+          registerRoutineTools(found)(registerClaudeRequestTools(found)(serverOf())),
+        ).fetch(mcpRequest(body), {
+          authInfo: authInfoOf({ azp: client }),
+        }),
       );
       const text = yield* Effect.promise(() => response.text());
       const { result } = yield* decodeResult(payloadOf(text));

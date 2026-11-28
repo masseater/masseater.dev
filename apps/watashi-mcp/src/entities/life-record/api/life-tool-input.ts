@@ -34,6 +34,4 @@ export const LifeTrendInput = Schema.Struct({
 
 export type LifeRecallValue = typeof LifeRecallInput.Type;
 
-export type LifeReviewValue = typeof LifeReviewInput.Type;
-
 export type LifeTrendValue = typeof LifeTrendInput.Type;

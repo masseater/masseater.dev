@@ -11,8 +11,11 @@ export const text = (value: string): CallToolResult => ({
 
 export const failure = (value: string): CallToolResult => ({ ...text(value), isError: true });
 
-export const json = (value: unknown): Effect.Effect<CallToolResult> =>
-  encodeJson(value).pipe(Effect.map(text), Effect.orDie);
+export const json = (value: Readonly<Record<string, unknown>>): Effect.Effect<CallToolResult> =>
+  encodeJson(value).pipe(
+    Effect.map((encoded) => ({ ...text(encoded), structuredContent: { ...value } })),
+    Effect.orDie,
+  );
 
 export const png = (bytes: Uint8Array): CallToolResult => ({
   content: [

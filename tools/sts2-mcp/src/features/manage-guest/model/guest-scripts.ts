@@ -1,5 +1,5 @@
 import { BRIDGE_BASE_PORT, JOIN_CLIENT_ID_BASE } from "@masseater.dev/sts2-protocol";
-import { Array as Arr, pipe } from "effect";
+import { Array as Arr, Option, pipe } from "effect";
 
 import { list, quote } from "#/shared/lib/powershell.ts";
 
@@ -19,6 +19,9 @@ export type Logs = Readonly<{ instance: number; lines: number }>;
 const REPOSITORY = String.raw`C:\dev\masseater.dev`;
 const DEV_LOOP = String.raw`${REPOSITORY}\apps\sts2-mods\vm\dev-loop.ps1`;
 const INSTANCES_FILE = String.raw`C:\dev\logs\instances.json`;
+const DEPLOYED_FILE = String.raw`C:\dev\logs\deployed.json`;
+export const INSTALLED_PREFIX = "INSTALLED=";
+export const WANTED_PREFIX = "WANTED=";
 const SINGLE = 1;
 
 const lines = (parts: readonly string[]): string => pipe(parts, Arr.join("\n"));
@@ -51,15 +54,38 @@ const devLoop = ({ mods, instances, launch, build }: DevLoop): string =>
     Arr.join(" "),
   );
 
+const fetchRef = (ref: string): readonly string[] => [
+  `git -C ${quote(REPOSITORY)} fetch --quiet origin ${quote(ref)}`,
+  "if ($LASTEXITCODE -ne 0) { exit 1 }",
+];
+
+export const inspectScript = (ref: Option.Option<string>): string =>
+  lines([
+    "$ErrorActionPreference = 'Stop'",
+    ...pipe(
+      ref,
+      Option.match({
+        onNone: () => [`Write-Output '${WANTED_PREFIX}'`],
+        onSome: (name) => [
+          ...fetchRef(name),
+          `Write-Output ('${WANTED_PREFIX}' + (git -C ${quote(REPOSITORY)} rev-parse FETCH_HEAD))`,
+        ],
+      }),
+    ),
+    `if (Test-Path ${quote(DEPLOYED_FILE)}) { Write-Output ('${INSTALLED_PREFIX}' + (Get-Content ${quote(DEPLOYED_FILE)} -Raw).Trim()) }`,
+  ]);
+
 export const deployScript = ({ ref, mods }: Deploy): string =>
   lines([
     "$ErrorActionPreference = 'Stop'",
-    `git -C ${quote(REPOSITORY)} fetch --quiet origin ${quote(ref)}`,
-    "if ($LASTEXITCODE -ne 0) { exit 1 }",
+    ...fetchRef(ref),
     `git -C ${quote(REPOSITORY)} checkout --quiet --force --detach FETCH_HEAD`,
     "if ($LASTEXITCODE -ne 0) { exit 1 }",
     devLoop({ mods, instances: SINGLE, launch: false, build: true }),
-    "exit $LASTEXITCODE",
+    "if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }",
+    `$record = @{ sha = (git -C ${quote(REPOSITORY)} rev-parse HEAD); mods = @(${list(mods)}) } | ConvertTo-Json -Compress`,
+    `Set-Content -Path ${quote(DEPLOYED_FILE)} -Value $record -Encoding UTF8`,
+    "exit 0",
   ]);
 
 export const launchScript = ({ instances, mods }: Launch): string =>

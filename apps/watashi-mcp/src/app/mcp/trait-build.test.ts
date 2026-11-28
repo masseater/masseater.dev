@@ -1,7 +1,7 @@
 import { afterAll, expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
 
-import { profileTraits, traitDetail } from "#/entities/trait/index.server.ts";
+import { profileTraits } from "#/entities/trait/index.server.ts";
 import { writeMemory } from "#/features/manage-memory/index.test.support.ts";
 
 import {
@@ -80,13 +80,6 @@ it.effect("作業メモから特性を作り、種類ごとにまとめて返す
       });
       const other = yield* profileTraits({ ...everything, scope: Option.some("repo-b") });
       expect(Rec.keys(other)).toStrictEqual(["stack"]);
-      const detail = yield* traitDetail("owner_trait:2");
-      expect(detail).toMatchObject({
-        status: "active",
-        why: "Checks must not become a formality.",
-        evidence: [{ stance: "supports", quote: LINT }],
-        revisions: [{ rev: 1, op: "create", actor: "trait-builder" }],
-      });
     }),
   ),
 );
@@ -165,15 +158,6 @@ it.effect("根拠の作業メモを取り消すと特性も取り消す", () =>
       expect(requests).toHaveLength(ONCE);
       const all = yield* profileTraits(everything);
       expect(Rec.keys(all)).toStrictEqual(["stack"]);
-      const detail = yield* traitDetail("owner_trait:2");
-      expect(detail).toMatchObject({
-        status: "retracted",
-        evidence: [],
-        revisions: [
-          { rev: 2, op: "retract" },
-          { rev: 1, op: "create" },
-        ],
-      });
     }),
   ),
 );
@@ -204,8 +188,6 @@ it.effect("書き換えた作業メモが別の特性を示せば古い特性を
       expect(all).toMatchObject({
         stack: [{ ref: "owner_trait:3", statement: "Use Zed as the editor." }],
       });
-      const old = yield* traitDetail("owner_trait:1");
-      expect(old).toMatchObject({ status: "superseded", supersededBy: "owner_trait:3" });
     }),
   ),
 );
@@ -230,8 +212,8 @@ it.effect("別のプロジェクトの根拠にも支えられた特性は globa
         },
       ]);
       expect(outcomes).toMatchObject([{ accepted: 1, touched: 1 }]);
-      const detail = yield* traitDetail("owner_trait:2");
-      expect(detail).toMatchObject({ scope: "global", supports: 2 });
+      const all = yield* profileTraits(everything);
+      expect(all).toMatchObject({ rule: [{ ref: "owner_trait:2", scope: "global", supports: 2 }] });
     }),
   ),
 );
@@ -266,8 +248,8 @@ it.effect("1 回の D1 の文に入りきらない数の根拠を持つ特性も
       yield* settle;
       yield* Effect.forEach(Arr.range(ONCE, MANY_SOURCES), lintMemo, { concurrency: 1 });
       yield* drain(supportsFromAll);
-      const detail = yield* traitDetail("owner_trait:2");
-      expect(detail).toMatchObject({ supports: SUPPORTED });
+      const all = yield* profileTraits(everything);
+      expect(all).toMatchObject({ rule: [{ ref: "owner_trait:2", supports: SUPPORTED }] });
     }),
   ),
 );

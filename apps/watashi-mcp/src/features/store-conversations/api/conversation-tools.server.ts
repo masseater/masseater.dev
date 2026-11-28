@@ -14,7 +14,7 @@ import {
 import type { ToolRun } from "#/shared/api/index.server.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 
-type Run = ToolRun<Database | ConversationObjects>;
+export type Run = ToolRun<Database | ConversationObjects>;
 
 const DEFAULT_KIND = "claude-code";
 

@@ -3,12 +3,9 @@ import { Array as Arr, Context, Effect, Option, Ref, pipe } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
 import { Vm } from "#/shared/api/index.ts";
-import type { fromOutput } from "#/shared/api/index.ts";
+import type { Output } from "#/shared/api/index.ts";
 
 import MAIN_MENU from "./main-menu.json" with { type: "json" };
-
-/** @internal */
-export type Output = Parameters<typeof fromOutput> extends readonly [infer Run] ? Run : never;
 
 /** @internal */
 export type Sent = Readonly<{ method: string; url: string; body: string }>;
@@ -25,7 +22,7 @@ export type Fake = Readonly<{
 /** @internal */
 export type Scene = Readonly<{
   states: readonly GameStateType[];
-  guest: Output;
+  guest: Output | ((script: string) => Output);
   failState: boolean;
 }>;
 
@@ -45,6 +42,13 @@ export const gameState = (overrides: Partial<GameStateType> = {}): GameStateType
   ...MAIN_MENU,
   ...overrides,
 });
+
+const outputOf = (guest: Scene["guest"], script: string): Output => {
+  if (typeof guest === "function") {
+    return guest(script);
+  }
+  return guest;
+};
 
 const bodyOf = (request: HttpClientRequest.HttpClientRequest): Effect.Effect<string> =>
   HttpClientRequest.toWeb(request).pipe(
@@ -105,7 +109,7 @@ export const fakeGame = (scene: Partial<Scene> = {}): FakeGame => {
   const vm = Vm.of({
     guest: (script) =>
       Ref.update(ref, (current) => ({ ...current, scripts: [...current.scripts, script] })).pipe(
-        Effect.as(full.guest),
+        Effect.as(outputOf(full.guest, script)),
       ),
     desktopScreenshot: Effect.succeed(PNG_BYTES),
     openTunnel: (instances) =>

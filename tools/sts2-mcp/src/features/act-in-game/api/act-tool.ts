@@ -1,6 +1,6 @@
 import { Effect } from "effect";
 
-import { ACT_SCHEMA, instanceOf } from "#/entities/request/index.ts";
+import { ACT_OUTPUT, ACT_SCHEMA, instanceOf } from "#/entities/request/index.ts";
 import type { ActRequest } from "#/entities/request/index.ts";
 import { act, defineTool, recovered, settle, tunnelTo } from "#/shared/api/index.ts";
 import { json } from "#/shared/lib/tool-result.ts";
@@ -20,7 +20,8 @@ const perform = Effect.fn("tools.perform")(
 export const actTool = defineTool({
   name: "sts2_act",
   description:
-    'インスタンスを操作し、画面が落ち着いた後の状態と一緒に結果を返す。action は {"_tag":"press","control":"<controls の id>"}・{"_tag":"play_card","card":<手札の index>,"target":<敵の combatId か null>}・{"_tag":"use_potion","slot":<枠>,"target":<combatId か null>}・{"_tag":"end_turn"}・{"_tag":"console","command":"<開発者コンソールのコマンド>"} のどれか。',
+    "Performs one action in a game instance, waits for the screen to settle, and returns the result with the new state.",
   inputSchema: ACT_SCHEMA,
+  outputSchema: ACT_OUTPUT,
   handle: perform,
 });

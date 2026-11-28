@@ -8,10 +8,10 @@ use roformer::features::separate_stems::Separator;
 use crate::entities::analyzer::Analyzer;
 use crate::entities::gpu_runtime::GpuRuntime;
 use crate::entities::job::Jobs;
-use crate::entities::model::{DEFAULT_MODELS, Model, load_separator, model};
+use crate::entities::model::{DEFAULT_MODELS, MODELS, Model, load_separator, model};
 use crate::entities::song::Library;
 use crate::features::analyze_song::analyze_song;
-use crate::features::import_song::import_song;
+use crate::features::import_song::{Imported, import_song};
 use crate::features::separate_song::separate_song;
 use crate::shared::protocol::{JobKind, Song};
 
@@ -114,6 +114,14 @@ fn work_all(worker: &Worker, works: &Receiver<Work>) {
     }
 }
 
+fn unknown_model(id: &str) -> Failure {
+    let installed: Vec<&str> = MODELS.iter().map(|model| model.id).collect();
+    Failure::new(format!(
+        "unknown model {id}; use one of {}",
+        installed.join(", ")
+    ))
+}
+
 fn models_of(ids: &[String]) -> Outcome<Vec<&'static Model>> {
     let wanted: Vec<&str> = if ids.is_empty() {
         DEFAULT_MODELS.to_vec()
@@ -122,7 +130,7 @@ fn models_of(ids: &[String]) -> Outcome<Vec<&'static Model>> {
     };
     wanted
         .into_iter()
-        .map(|id| model(id).ok_or_else(|| Failure::new(format!("unknown model {id}"))))
+        .map(|id| model(id).ok_or_else(|| unknown_model(id)))
         .collect()
 }
 
@@ -154,8 +162,7 @@ impl Workshop {
     }
 
     pub fn separate(&self, song: &Song, model_id: &str) -> Outcome<String> {
-        let model =
-            model(model_id).ok_or_else(|| Failure::new(format!("unknown model {model_id}")))?;
+        let model = model(model_id).ok_or_else(|| unknown_model(model_id))?;
         let job = self.jobs.queue(
             JobKind::Separate,
             &format!("{} / {}", song.title, model.label),
@@ -187,6 +194,50 @@ impl Workshop {
             .map_err(|_| Failure::new("worker stopped"))
     }
 
+    fn follow_up(&self, job: &str, song: &Song, models: &[&'static Model]) {
+        for model in models {
+            let done = song
+                .separations
+                .iter()
+                .any(|separation| separation.model == model.id);
+            if !done && let Err(failure) = self.separate(song, model.id) {
+                self.jobs.fail(job, &failure.message);
+            }
+        }
+        if song.analysis.is_none()
+            && let Err(failure) = self.analyze(song)
+        {
+            self.jobs.fail(job, &failure.message);
+        }
+    }
+
+    async fn import_settled(&self, location: &str) -> Outcome<Imported> {
+        let models = models_of(&[])?;
+        let job = self.jobs.queue(JobKind::Import, location, None);
+        self.jobs.progress(&job, 0.0, "downloading");
+        match import_song(&self.library, &self.client, &self.cache, location).await {
+            Ok(imported) => {
+                self.jobs.finish(&job, &imported.song.id);
+                self.follow_up(&job, &imported.song, &models);
+                Ok(imported)
+            }
+            Err(failure) => {
+                self.jobs.fail(&job, &failure.message);
+                Err(failure)
+            }
+        }
+    }
+
+    pub async fn import_now(&self, location: &str) -> Outcome<Imported> {
+        let workshop = self.clone();
+        let location = location.to_owned();
+        tokio::task::spawn_blocking(move || {
+            tauri::async_runtime::block_on(workshop.import_settled(&location))
+        })
+        .await
+        .map_err(|error| Failure::new(error.to_string()))?
+    }
+
     pub fn import(&self, location: &str, model_ids: &[String]) -> Outcome<String> {
         let models = models_of(model_ids)?;
         let job = self.jobs.queue(JobKind::Import, location, None);
@@ -204,21 +255,7 @@ impl Workshop {
             match imported {
                 Ok(imported) => {
                     workshop.jobs.finish(&running, &imported.song.id);
-                    for model in models {
-                        let done = imported
-                            .song
-                            .separations
-                            .iter()
-                            .any(|separation| separation.model == model.id);
-                        if !done && let Err(failure) = workshop.separate(&imported.song, model.id) {
-                            workshop.jobs.fail(&running, &failure.message);
-                        }
-                    }
-                    if imported.song.analysis.is_none()
-                        && let Err(failure) = workshop.analyze(&imported.song)
-                    {
-                        workshop.jobs.fail(&running, &failure.message);
-                    }
+                    workshop.follow_up(&running, &imported.song, &models);
                 }
                 Err(failure) => workshop.jobs.fail(&running, &failure.message),
             }

@@ -20,6 +20,17 @@ const TailnetInput = Schema.Struct({
 
 const INPUT_SCHEMA = toolSchemaOf(TailnetInput);
 
+const OUTPUT_SCHEMA = toolSchemaOf(
+  Schema.Struct({
+    clientId: Schema.String,
+    idToken: Schema.String,
+    tags: Schema.Array(Schema.String),
+    sshUser: Schema.String,
+    sshCertificate: Schema.String,
+    expiresAt: Schema.String,
+  }),
+);
+
 export type Tailnet = Readonly<{ join: (publicKey: string) => Promise<JoinedTailnet> }>;
 
 const join =
@@ -33,6 +44,7 @@ export const registerTailnetTools = (tailnet: Tailnet): ((server: McpServer) => 
       name: "join_tailnet",
       description: DESCRIPTION,
       inputSchema: INPUT_SCHEMA,
+      outputSchema: OUTPUT_SCHEMA,
       annotations: { readOnlyHint: false, openWorldHint: true },
     },
     (input) => join(tailnet)(input.publicKey).pipe(runTool({ count: () => ONE_JOIN })),

@@ -24,6 +24,8 @@ const REFERENCES_URL = `${SITE}/references.json`;
 
 const LIST_INPUT = toolSchemaOf(ListInput);
 
+const LIST_OUTPUT = toolSchemaOf(Schema.Struct({ references: Schema.Array(ReferenceSchema) }));
+
 const ReferencesBody = Schema.Struct({ references: Schema.Array(ReferenceSchema) });
 
 const fail = failedAt("masseater.dev");
@@ -67,9 +69,14 @@ const registerList: (server: McpServer) => McpServer = registeredTool(
     name: "list_sashi_references",
     description: `List the owner's references for what they want (${SITE}), newest first. Call it before making something for the owner.`,
     inputSchema: LIST_INPUT,
+    outputSchema: LIST_OUTPUT,
     annotations: READ_ONLY,
   },
-  (input) => listReferences(input).pipe(runFetchTool({ count: (found) => found.length })),
+  (input) =>
+    listReferences(input).pipe(
+      Effect.map((references) => ({ references })),
+      runFetchTool({ count: ({ references }) => references.length }),
+    ),
 );
 
 const publication = Effect.fn("publication")(function* publication(
