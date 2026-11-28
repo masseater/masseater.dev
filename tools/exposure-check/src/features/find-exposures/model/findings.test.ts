@@ -1,4 +1,4 @@
-import { Array as Arr, Option, pipe } from "effect";
+import { Array as Arr, Option, String as Str, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
 import { fingerprint, planProbes, privateSurface } from "#/entities/exposure/index.ts";
@@ -223,6 +223,21 @@ test("公開の R2・プロキシを通らない DNS・守られないトンネ�
     "repository-public:1",
     "tunnel:home.masseater.dev",
   ]);
+});
+
+test("Access で守るホストの R2 だけを見て、公開サイトの R2 は見逃す", () => {
+  const sites: Inventory = {
+    ...withoutKikiteApp,
+    buckets: [
+      { name: "pages", devUrl: false, customDomains: ["med-db.masseater.dev"] },
+      { name: "guarded", devUrl: false, customDomains: ["mcp.masseater.dev"] },
+      { name: "unguarded", devUrl: false, customDomains: ["kikite.masseater.dev"] },
+    ],
+  };
+  const reported = found({ inventory: sites, remembered: seen, answers: GUARDED });
+  const isBucket = Str.startsWith("public-bucket:");
+  const buckets = pipe(reported, Arr.filter(isBucket));
+  expect(buckets).toStrictEqual(["public-bucket:unguarded"]);
 });
 
 test("OAuth を使うアプリの発見のメタデータが無いと見つける", () => {
