@@ -1,0 +1,42 @@
+{
+  "name": "ai-produced",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ai-produced.masseater.dev, songs the owner's AI made with code alone, played in the browser.",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "dependencies": {
+    "@effect/atom-react": "catalog:stack",
+    "@masseater.dev/cloudflare-account": "workspace:*",
+    "@masseater.dev/daw-view": "workspace:*",
+    "@masseater.dev/fumx-studio": "workspace:*",
+    "@masseater.dev/start-shell": "workspace:*",
+    "@masseater.dev/ui": "workspace:*",
+    "@tanstack/react-query": "catalog:stack",
+    "@tanstack/react-router": "catalog:",
+    "@tanstack/react-start": "catalog:stack",
+    "effect": "catalog:stack",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "security-headers": "workspace:*",
+    "tailwindcss": "catalog:stack",
+    "tw-animate-css": "catalog:"
+  },
+  "devDependencies": {
+    "@alchemy.run/cloudflare": "catalog:stack",
+    "@cloudflare/workers-types": "catalog:",
+    "@effect/tsgo": "catalog:stack",
+    "@masseater.dev/start-site": "workspace:*",
+    "@r_masseater/song-format": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "@vitejs/plugin-rsc": "catalog:",
+    "alchemy": "catalog:stack",
+    "typescript": "catalog:stack",
+    "vite": "catalog:",
+    "vite-plus": "catalog:stack"
+  }
+}

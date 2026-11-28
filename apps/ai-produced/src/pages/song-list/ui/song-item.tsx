@@ -10,11 +10,7 @@ export const SongItem = ({
   song,
 }: Readonly<{ priority: ImagePriority; song: Song }>): ReactNode => (
   <li>
-    <Link
-      className="group flex flex-wrap items-baseline gap-x-4 gap-y-3"
-      params={song}
-      to="/ai-produced/$slug"
-    >
+    <Link className="group flex flex-wrap items-baseline gap-x-4 gap-y-3" params={song} to="/$slug">
       <img
         alt=""
         className="h-auto w-full"

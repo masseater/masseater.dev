@@ -1,8 +1,7 @@
 import { Option, pipe } from "effect";
 
 import type { Song } from "#/entities/song/index.ts";
-import { sectionPath } from "#/shared/config/index.ts";
-import { defaultImage, notFoundHead, pageTitle, seo } from "#/shared/lib/index.ts";
+import { notFoundHead, pageHead } from "#/shared/lib/index.ts";
 import type { Head } from "#/shared/lib/index.ts";
 
 import dawCss from "@masseater.dev/daw-view/styles.css?url";
@@ -15,14 +14,12 @@ export const songHead = (song: Song | undefined): Head =>
     Option.match({
       onNone: () => notFoundHead,
       onSome: ({ title, description, slug }) => {
-        const head = seo({
-          title: pageTitle(title),
+        const head = pageHead({
+          title,
           description,
-          path: `${sectionPath("ai-produced")}/${slug}`,
+          path: `/${slug}`,
           type: "article",
-          image: defaultImage,
           extra: [],
-          structuredData: [],
         });
         return { ...head, links: [...head.links, STYLESHEET] };
       },
