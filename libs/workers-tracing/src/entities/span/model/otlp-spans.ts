@@ -1,4 +1,14 @@
-import { Array as Arr, Effect, Option, Record as Rec, Schema, pipe } from "effect";
+import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
+
+import {
+  Attributes,
+  Resource,
+  Scope,
+  UnixNano,
+  flatten,
+  scopeNameOf,
+  serviceOf,
+} from "#/shared/lib/otlp.ts";
 
 const taggedError = Schema.TaggedError;
 
@@ -6,15 +16,6 @@ export class UnreadableBody extends taggedError<
   UnreadableBody,
   { readonly brand: unique symbol }
 >()("UnreadableBody", { message: Schema.String }) {}
-
-const KeyValue = Schema.Struct({
-  key: Schema.String,
-  value: Schema.Record(Schema.String, Schema.Unknown),
-});
-
-const Attributes = KeyValue.pipe(Schema.Array, Schema.optional);
-
-const UnixNano = Schema.Union([Schema.String, Schema.Finite]);
 
 const Span = Schema.Struct({
   traceId: Schema.String,
@@ -26,15 +27,13 @@ const Span = Schema.Struct({
   attributes: Attributes,
 });
 
-const Scope = Schema.Struct({ name: Schema.optional(Schema.String) });
-
 const ScopeSpans = Schema.Struct({
   scope: Schema.optional(Scope),
   spans: Schema.Array(Span),
 });
 
 export const ResourceSpans = Schema.Struct({
-  resource: Schema.optional(Schema.Struct({ attributes: Attributes })),
+  resource: Schema.optional(Resource),
   scopeSpans: Schema.Array(ScopeSpans),
 });
 
@@ -46,23 +45,6 @@ type ReceivedSpan = Readonly<{
   span: typeof Span.Type;
 }>;
 
-const flatten = (attributes: typeof Attributes.Type): Readonly<Record<string, unknown>> =>
-  Rec.fromEntries(
-    pipe(
-      attributes ?? [],
-      Arr.map(
-        ({ key, value }) => [key, Option.getOrUndefined(Arr.head(Rec.values(value)))] as const,
-      ),
-    ),
-  );
-
-export const serviceOf = (resourceSpans: typeof ResourceSpans.Type): unknown =>
-  pipe(
-    Option.fromNullishOr(resourceSpans.resource),
-    Option.map(({ attributes }) => flatten(attributes)["service.name"]),
-    Option.getOrUndefined,
-  );
-
 const spansOf = (resourceSpans: typeof ResourceSpans.Type): readonly ReceivedSpan[] =>
   pipe(
     resourceSpans.scopeSpans,
@@ -70,12 +52,8 @@ const spansOf = (resourceSpans: typeof ResourceSpans.Type): readonly ReceivedSpa
       pipe(
         spans,
         Arr.map((span) => ({
-          service: serviceOf(resourceSpans),
-          scope: pipe(
-            Option.fromNullishOr(scope),
-            Option.flatMap(({ name }) => Option.fromNullishOr(name)),
-            Option.getOrUndefined,
-          ),
+          service: serviceOf(resourceSpans.resource),
+          scope: scopeNameOf(scope),
           span,
         })),
       ),
@@ -112,3 +90,20 @@ export const logTraceRequest = ({ resourceSpans }: typeof TraceRequest.Type): Ef
     concurrency: 1,
     discard: true,
   });
+
+export const traceRequestOf =
+  (service: string) =>
+  ({ resourceSpans }: typeof TraceRequest.Type): typeof TraceRequest.Type => ({
+    resourceSpans: pipe(
+      resourceSpans,
+      Arr.filter(({ resource }) => serviceOf(resource) === service),
+    ),
+  });
+
+export const spanCount = ({ resourceSpans }: typeof TraceRequest.Type): number =>
+  pipe(
+    resourceSpans,
+    Arr.flatMap(({ scopeSpans }) => scopeSpans),
+    Arr.flatMap(({ spans }) => spans),
+    Arr.length,
+  );

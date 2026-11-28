@@ -1,6 +1,6 @@
 {
   "name": "@r_masseater/workers-tracing",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "description": "Put Effect spans, TanStack Start requests and server functions, and Elysia routes into the automatic traces of Cloudflare Workers, nested with the platform's own D1, KV and fetch spans.",
   "keywords": [
     "cloudflare-workers",
@@ -37,6 +37,7 @@
   },
   "exports": {
     "./alchemy": "./src/app/alchemy.ts",
+    "./browser-logs": "./src/app/browser-logs.ts",
     "./browser-spans": "./src/app/browser-spans.ts",
     "./elysia": {
       "workerd": "./src/app/elysia.ts",
@@ -68,6 +69,10 @@
       "./alchemy": {
         "types": "./dist/alchemy.d.ts",
         "default": "./dist/alchemy.js"
+      },
+      "./browser-logs": {
+        "types": "./dist/browser-logs.d.ts",
+        "default": "./dist/browser-logs.js"
       },
       "./browser-spans": {
         "types": "./dist/browser-spans.d.ts",
