@@ -3,12 +3,12 @@ import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
 import { Array as Arr, Effect, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
 
 import { fakeGame, gameState } from "./fake-game.test.support.ts";
-import type { FakeGame } from "./fake-game.test.support.ts";
+import type { FakeGame, Output } from "./fake-game.test.support.ts";
 import { registerTools } from "./tools.ts";
 
 type Call = Readonly<{ name: string; arguments: Readonly<Record<string, unknown>> }>;
 
-type Outcome = Readonly<{ isError: boolean; text: string }>;
+type Outcome = Readonly<{ isError: boolean; text: string; kinds: readonly string[] }>;
 
 const Content = Schema.Struct({
   type: Schema.String,
@@ -72,6 +72,10 @@ const callTool = (game: FakeGame, call: Call): Effect.Effect<Outcome> =>
     const { result } = yield* decodeResult(json);
     return {
       isError: result.isError ?? false,
+      kinds: pipe(
+        result.content,
+        Arr.map((item) => item.type),
+      ),
       text: pipe(
         result.content,
         Arr.map((item) => item.text ?? ""),
@@ -111,18 +115,83 @@ it.live("sts2_act は操作を送り、画面が落ち着くまで待ってか�
   }),
 );
 
-it.live("sts2_launch はゲストのスクリプトが失敗したらトンネルを開かずに出力を返す", () =>
-  Effect.gen(function* failsLaunch() {
-    const game = fakeGame({ guest: { exitCode: FAILED, output: "build failed" } });
+const NOT_BUILT = 'INSTALLED={"sha":"abc","mods":["Sample"]}\nWANTED=abc';
+
+const guestFor =
+  (inspected: string, rest: Output) =>
+  (script: string): Output => {
+    if (Str.includes("INSTALLED=")(script)) {
+      return { exitCode: 0, output: inspected };
+    }
+    return rest;
+  };
+
+const LAUNCHED: Output = { exitCode: 0, output: "launched" };
+
+it.live("sts2_start はビルド済みと同じ ref と mod なら作り直さずに起動し、インスタンスを返す", () =>
+  Effect.gen(function* startsWithoutBuild() {
+    const game = fakeGame({ guest: guestFor(NOT_BUILT, LAUNCHED) });
     const { isError, text } = yield* callTool(game, {
-      name: "sts2_launch",
-      arguments: { instances: TWO_INSTANCES, mods: ["Sample"] },
+      name: "sts2_start",
+      arguments: { ref: "main", mods: ["Sample"], instances: TWO_INSTANCES },
     });
+    expect(isError).toBe(false);
+    expect(text).toContain('"deployed":false');
+    const [, launch, ...others] = game.now().scripts;
+    expect(launch).toContain("-Instances 2 -Mods 'Sample' -SkipBuild");
+    expect(others).toStrictEqual([]);
+    expect(game.now().tunnels).toStrictEqual([TWO_INSTANCES]);
+  }),
+);
+
+it.live("sts2_start は ref が違うときだけビルドしてから起動し、入れた ref と mod を記録する", () =>
+  Effect.gen(function* startsWithBuild() {
+    const game = fakeGame({
+      guest: guestFor('INSTALLED={"sha":"abc","mods":[]}\nWANTED=def', LAUNCHED),
+    });
+    const { isError, text } = yield* callTool(game, {
+      name: "sts2_start",
+      arguments: { ref: "claude/topic", mods: ["Sample"] },
+    });
+    expect(isError).toBe(false);
+    expect(text).toContain('"deployed":true');
+    const [inspect, deploy, launch] = game.now().scripts;
+    expect(inspect).toContain("fetch --quiet origin 'claude/topic'");
+    expect(deploy).toContain("-BridgeBasePort 47100 -JoinClientIdBase 999 -Instances 1");
+    expect(deploy).toContain("-NoLaunch");
+    expect(deploy).toContain("deployed.json");
+    expect(launch).toContain("-Mods 'Sample' -SkipBuild");
+  }),
+);
+
+it.live("sts2_start は何も入っていない VM では main をビルドしてから起動する", () =>
+  Effect.gen(function* startsFresh() {
+    const game = fakeGame({ guest: guestFor("WANTED=", LAUNCHED) });
+    yield* callTool(game, { name: "sts2_start", arguments: {} });
+    const [, deploy] = game.now().scripts;
+    expect(deploy).toContain("fetch --quiet origin 'main'");
+  }),
+);
+
+it.live("sts2_start は mod だけが違うときは入っている版のまま作り直す", () =>
+  Effect.gen(function* rebuildsForMods() {
+    const game = fakeGame({ guest: guestFor(NOT_BUILT, LAUNCHED) });
+    yield* callTool(game, { name: "sts2_start", arguments: { mods: ["Other"] } });
+    const [, deploy] = game.now().scripts;
+    expect(deploy).toContain("fetch --quiet origin 'abc'");
+    expect(deploy).toContain("-Mods 'Other'");
+  }),
+);
+
+it.live("sts2_start はビルドが失敗したらトンネルを開かずに出力を返す", () =>
+  Effect.gen(function* failsBuild() {
+    const game = fakeGame({
+      guest: guestFor("WANTED=", { exitCode: FAILED, output: "build failed" }),
+    });
+    const { isError, text } = yield* callTool(game, { name: "sts2_start", arguments: {} });
     expect(isError).toBe(true);
     expect(text).toContain("build failed");
     expect(game.now().tunnels).toStrictEqual([]);
-    const [script] = game.now().scripts;
-    expect(script).toContain("-Instances 2 -Mods 'Sample' -SkipBuild");
   }),
 );
 
@@ -134,17 +203,17 @@ it.live("ブリッジが失敗を返したら isError の結果にする", () =>
   }),
 );
 
-it.live("sts2_deploy は ref を取得してビルドだけを行う", () =>
-  Effect.gen(function* deploys() {
+it.live("sts2_screenshot は instance を省くとデスクトップ全体を、渡すとそのウィンドウを返す", () =>
+  Effect.gen(function* capturesBoth() {
     const game = fakeGame();
-    const { isError } = yield* callTool(game, {
-      name: "sts2_deploy",
-      arguments: { ref: "claude/topic", mods: ["Sample"] },
+    const desktop = yield* callTool(game, { name: "sts2_screenshot", arguments: {} });
+    expect(desktop.kinds).toStrictEqual(["image"]);
+    expect(game.now().tunnels).toStrictEqual([]);
+    const window = yield* callTool(game, {
+      name: "sts2_screenshot",
+      arguments: { instance: ONE_INSTANCE },
     });
-    expect(isError).toBe(false);
-    const [script] = game.now().scripts;
-    expect(script).toContain("fetch --quiet origin 'claude/topic'");
-    expect(script).toContain("-BridgeBasePort 47100 -JoinClientIdBase 999 -Instances 1");
-    expect(script).toContain("-NoLaunch");
+    expect(window.kinds).toStrictEqual(["image"]);
+    expect(game.now().tunnels).toStrictEqual([TWO_INSTANCES]);
   }),
 );

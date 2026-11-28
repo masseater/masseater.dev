@@ -21,7 +21,7 @@ const INDEX_TO_COUNT = 1;
 export const fromOutput = ({ exitCode, output }: Output): CallToolResult => {
   const result = text(`exit ${String(exitCode)}\n${output}`);
   if (exitCode === SUCCESS) {
-    return result;
+    return { ...result, structuredContent: { exitCode, output } };
   }
   return { ...result, isError: true };
 };

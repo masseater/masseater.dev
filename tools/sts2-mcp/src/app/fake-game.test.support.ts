@@ -25,7 +25,7 @@ export type Fake = Readonly<{
 /** @internal */
 export type Scene = Readonly<{
   states: readonly GameStateType[];
-  guest: Output;
+  guest: Output | ((script: string) => Output);
   failState: boolean;
 }>;
 
@@ -45,6 +45,13 @@ export const gameState = (overrides: Partial<GameStateType> = {}): GameStateType
   ...MAIN_MENU,
   ...overrides,
 });
+
+const outputOf = (guest: Scene["guest"], script: string): Output => {
+  if (typeof guest === "function") {
+    return guest(script);
+  }
+  return guest;
+};
 
 const bodyOf = (request: HttpClientRequest.HttpClientRequest): Effect.Effect<string> =>
   HttpClientRequest.toWeb(request).pipe(
@@ -105,7 +112,7 @@ export const fakeGame = (scene: Partial<Scene> = {}): FakeGame => {
   const vm = Vm.of({
     guest: (script) =>
       Ref.update(ref, (current) => ({ ...current, scripts: [...current.scripts, script] })).pipe(
-        Effect.as(full.guest),
+        Effect.as(outputOf(full.guest, script)),
       ),
     desktopScreenshot: Effect.succeed(PNG_BYTES),
     openTunnel: (instances) =>
