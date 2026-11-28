@@ -15,6 +15,7 @@ const PUBLIC: RepositorySettingsProps = {
   owner: "masseater",
   name: "site",
   allowUpdateBranch: true,
+  squashMergeCommitTitle: "PR_TITLE",
   secretScanning: true,
   actionsCreatePullRequests: true,
   collaboratorPullRequests: true,
