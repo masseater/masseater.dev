@@ -11,21 +11,33 @@ const PROXIABLE_TYPES: readonly string[] = ["A", "AAAA", "CNAME"];
 const TUNNEL_SUFFIX = ".cfargotunnel.com";
 const R2_DEV = "r2.dev";
 
-const bucketUrls = (bucket: Bucket): readonly string[] => [
-  ...Bool.match(bucket.devUrl, { onFalse: (): readonly string[] => [], onTrue: () => [R2_DEV] }),
-  ...bucket.customDomains,
-];
+const exposedUrls =
+  ({ inventory, surface }: Scene) =>
+  (bucket: Bucket): readonly string[] => [
+    ...Bool.match(bucket.devUrl, { onFalse: (): readonly string[] => [], onTrue: () => [R2_DEV] }),
+    ...pipe(
+      bucket.customDomains,
+      Arr.filter((domain) => Arr.contains(surface.hosts, domain) && !isCovered(inventory)(domain)),
+    ),
+  ];
 
-const publicBuckets = ({ inventory }: Scene): readonly Finding[] =>
+const publicBuckets = (scene: Scene): readonly Finding[] =>
   pipe(
-    inventory.buckets,
-    Arr.filter((bucket) => Arr.isReadonlyArrayNonEmpty(bucketUrls(bucket))),
-    Arr.map((bucket) =>
-      finding({
-        kind: "public-bucket",
-        subject: bucket.name,
-        detail: `R2 のバケット ${bucket.name} が ${Arr.join(bucketUrls(bucket), "・")} で誰にでも読める`,
-      }),
+    scene.inventory.buckets,
+    Arr.flatMap((bucket) =>
+      pipe(
+        Arr.match(exposedUrls(scene)(bucket), {
+          onEmpty: (): readonly string[] => [],
+          onNonEmpty: (urls) => [Arr.join(urls, "・")],
+        }),
+        Arr.map((urls) =>
+          finding({
+            kind: "public-bucket",
+            subject: bucket.name,
+            detail: `R2 のバケット ${bucket.name} が ${urls} で Access を通らずに読める`,
+          }),
+        ),
+      ),
     ),
   );
 
