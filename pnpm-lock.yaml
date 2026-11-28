@@ -331,8 +331,8 @@ catalogs:
       specifier: 22.0.1
       version: 22.0.1
     '@openrouter/sdk':
-      specifier: 1.5.140
-      version: 1.5.140
+      specifier: 1.5.141
+      version: 1.5.141
     '@opentelemetry/api':
       specifier: 1.10.0
       version: 1.10.0
@@ -550,8 +550,8 @@ catalogs:
       specifier: 2.25.0
       version: 2.25.0
     agents:
-      specifier: 0.34.0
-      version: 0.34.0
+      specifier: 0.34.1
+      version: 0.34.1
     ass-compiler:
       specifier: 0.1.16
       version: 0.1.16
@@ -811,8 +811,8 @@ catalogs:
       specifier: 0.187.0
       version: 0.187.0
     tonal:
-      specifier: 6.10.0
-      version: 6.10.0
+      specifier: 6.11.0
+      version: 6.11.0
     ts-content-mapper:
       specifier: 0.1.1
       version: 0.1.1
@@ -1288,7 +1288,7 @@ importers:
         version: link:../../libs/ui
       '@r_masseater/i68':
         specifier: 'catalog:'
-        version: 0.2.2(085b1b66b3943ebd2162101d6760b8df)
+        version: 0.2.2(69ec9810599b491733cf5c976ac52ac6)
       '@r_masseater/song-format':
         specifier: 'catalog:'
         version: 0.2.3(5e2496e0668827194144ad3386b0e711)
@@ -3085,7 +3085,7 @@ importers:
         version: 1.169.7(@rspack/core@2.3.0(@swc/helpers@0.5.23))(@vitejs/plugin-rsc@0.5.39(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(esbuild@0.28.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.2.16)(rollup@4.64.5)(supports-color@10.2.2)(webpack@5.105.0(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32)(uglify-js@3.19.3))
       agents:
         specifier: 'catalog:'
-        version: 0.34.0(bbff293400d4f70826f510f9c8091e2e)
+        version: 0.34.1(bbff293400d4f70826f510f9c8091e2e)
       better-auth:
         specifier: catalog:stack
         version: 1.7.28(a7f0b11c85f3ed52aa70edca68579003)
@@ -4012,7 +4012,7 @@ importers:
         version: 4.1.7
       tonal:
         specifier: 'catalog:'
-        version: 6.10.0
+        version: 6.11.0
     devDependencies:
       '@effect/vitest':
         specifier: 'catalog:'
@@ -4989,7 +4989,7 @@ importers:
         version: 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@openrouter/sdk':
         specifier: 'catalog:'
-        version: 1.5.140
+        version: 1.5.141
       bench-summary:
         specifier: workspace:*
         version: link:../../libs/bench-summary
@@ -7761,8 +7761,8 @@ packages:
   '@open-draft/until@3.0.1':
     resolution: {integrity: sha512-s7/9ELP4aP9YZtW7RJaa0Xf3RISaRH9+EFN18FtykJYRHGNrl8f9ymvoNXzjhrjmftFvkQudtuDU9RYhk0xs3A==}
 
-  '@openrouter/sdk@1.5.140':
-    resolution: {integrity: sha512-e4AQxxiLnrv6qK+H6LckXsju4ANrUxHt8xAOCSbFcxhUkbhBc7Z4qqmJEHZ5mDW54saOWqeJEfWME+olbTlzeg==}
+  '@openrouter/sdk@1.5.141':
+    resolution: {integrity: sha512-SgkpP7i1po8rosYqQ/ufBwd8ogJpyQH356iNKb5oIj3UOVk4NkinZ2GLjDypwk8eQauKCHKb8vVPfIXOD/UmeA==}
 
   '@opentelemetry/api@1.10.0':
     resolution: {integrity: sha512-lMkyes8iHrG+mk6WH7X70MdCLI2RS0FwNBY1PyQ8UemaijE2m5mv5A0Niy3HtbYTFrgkUEQjFMXmSAk2hQDuPQ==}
@@ -11497,8 +11497,8 @@ packages:
   '@tonaljs/interval@5.2.0':
     resolution: {integrity: sha512-RMpAgVxmXbOAlctEZl2Nzm3f9oafWCSdUnWyR5mZpaaizjlZ0g6AiO2AxcC5GDRkHGbsKIvM402JfTtnd+ilAA==}
 
-  '@tonaljs/key@4.11.8':
-    resolution: {integrity: sha512-dHXEhK/hddwCzdeK7x+khGNuBaaetQ3530/90869lydMhFakOMTXWL0daH4K8x+ykkPHQEvjR+/KRzn0kn5GjQ==}
+  '@tonaljs/key@4.12.0':
+    resolution: {integrity: sha512-FS9vykMdAqT3T593Y/1JWGKNPAGI4Mvy2V5Y/JAhZPqn9ZylDvAA2IIO5PoEaCwkTGmz0a9j0TXUzKday8f81w==}
 
   '@tonaljs/midi@4.11.0':
     resolution: {integrity: sha512-r9VGAdydLvtsqQEZXqrDH6kti3VFxb5D7GMvE7iUxeFzNesa6y5O+UX/7MEKcwZ1tM2sgbWWqag15Bw36PKy+Q==}
@@ -12536,17 +12536,17 @@ packages:
     resolution: {integrity: sha512-TQf59BsZnytt8GdJKLPfUZ54g/iaUL2OWDSFCCvMOhsHduDQxO8xC4PNeyIkVcA5KwL2phPSv0douC0fgWzmnA==}
     engines: {node: '>= 20'}
 
-  agents@0.34.0:
-    resolution: {integrity: sha512-h7lm9gfdsj8oq+CheccDC0zcWf2K2D+U13B0+zrWyBFnigjNXQ2ZAHtZsg5fO7AMcQq4c9jPlKc169FB1RzRGg==}
+  agents@0.34.1:
+    resolution: {integrity: sha512-ogQPBFHZf4GSrJBxp/2gDOe+N94UnEUNbi9bYoRFRJ861VZovxNSnCDI3/dr/W6+75bgUlg6UJiF6EToMp1xoA==}
     hasBin: true
     peerDependencies:
       '@ai-sdk/provider': ^4.0.0
       '@ai-sdk/react': ^3.0.0 || ^4.0.0
       '@cloudflare/codemode': '>=0.5.0'
-      '@earendil-works/chord': ~1.6.0
-      '@earendil-works/pi-ai': ~1.6.0
-      '@earendil-works/pi-durable': ~1.6.0
-      '@earendil-works/pi-schema': ~1.6.0
+      '@earendil-works/chord': ~1.6.1
+      '@earendil-works/pi-ai': ~1.6.1
+      '@earendil-works/pi-durable': ~1.6.1
+      '@earendil-works/pi-schema': ~1.6.1
       '@modelcontextprotocol/client': 2.4.0
       '@modelcontextprotocol/sdk': 1.32.2
       '@modelcontextprotocol/server': 2.4.0
@@ -16999,8 +16999,8 @@ packages:
     resolution: {integrity: sha512-A5F0cM6+mDleacLIEUkmfpkBbnHJFV1d2rprHU2MXNk7mlxHq2zGojA+SRvQD1RoMo9gqjZPWEaKG4v1BQ48lw==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  tonal@6.10.0:
-    resolution: {integrity: sha512-luls2pScA5B0rWhtMopU5GhQ6fDtc5AhZ+AV9mbu1sd4r9ZzsAgnlfJFHACxzDsjIJTIrDXM+Enur9LA3LcMIQ==}
+  tonal@6.11.0:
+    resolution: {integrity: sha512-RwXkQNVPWuk0nlzNIyb0a5OFgehZPIPqbLvBclyrcg3lV/n69jqHfgHf+k4Wc+PpqhkNN3MekHW0mJ0Aa5yhqg==}
 
   totalist@3.0.1:
     resolution: {integrity: sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ==}
@@ -20259,7 +20259,7 @@ snapshots:
 
   '@open-draft/until@3.0.1': {}
 
-  '@openrouter/sdk@1.5.140':
+  '@openrouter/sdk@1.5.141':
     dependencies:
       zod: 4.6.7
 
@@ -21425,7 +21425,7 @@ snapshots:
       - redis
       - utf-8-validate
 
-  '@r_masseater/i68@0.2.2(085b1b66b3943ebd2162101d6760b8df)':
+  '@r_masseater/i68@0.2.2(69ec9810599b491733cf5c976ac52ac6)':
     dependencies:
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/node-main': 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
@@ -21433,7 +21433,7 @@ snapshots:
       effect: 4.1.7
       vite-plus: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
     optionalDependencies:
-      tonal: 6.10.0
+      tonal: 6.11.0
       vite: '@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)'
     transitivePeerDependencies:
       - '@effect/platform-node-shared'
@@ -21598,7 +21598,7 @@ snapshots:
       fast-xml-parser: 5.12.1
       langium: 4.4.2
       midi-file: 1.2.4
-      tonal: 6.10.0
+      tonal: 6.11.0
       vite-plus: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
       vscode-languageserver: 11.0.1
     optionalDependencies:
@@ -23933,7 +23933,7 @@ snapshots:
       '@tonaljs/pitch-distance': 5.1.1
       '@tonaljs/pitch-interval': 6.3.0
 
-  '@tonaljs/key@4.11.8':
+  '@tonaljs/key@4.12.0':
     dependencies:
       '@tonaljs/note': 4.12.7
       '@tonaljs/pitch-note': 6.1.3
@@ -24795,7 +24795,7 @@ snapshots:
 
   agent-base@9.0.0: {}
 
-  agents@0.34.0(bbff293400d4f70826f510f9c8091e2e):
+  agents@0.34.1(bbff293400d4f70826f510f9c8091e2e):
     dependencies:
       '@babel/plugin-proposal-decorators': 8.0.2(@babel/core@8.1.0)
       '@cfworker/json-schema': 4.1.6
@@ -30081,7 +30081,7 @@ snapshots:
     dependencies:
       eslint-visitor-keys: 5.0.1
 
-  tonal@6.10.0:
+  tonal@6.11.0:
     dependencies:
       '@tonaljs/abc-notation': 4.9.5
       '@tonaljs/array': 4.8.7
@@ -30091,7 +30091,7 @@ snapshots:
       '@tonaljs/core': 5.0.6
       '@tonaljs/duration-value': 4.9.2
       '@tonaljs/interval': 5.2.0
-      '@tonaljs/key': 4.11.8
+      '@tonaljs/key': 4.12.0
       '@tonaljs/midi': 4.11.0
       '@tonaljs/mode': 4.9.8
       '@tonaljs/note': 4.12.7
