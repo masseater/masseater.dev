@@ -10,9 +10,9 @@ export type Head = Readonly<{
 
 export const NOINDEX: Meta = { name: "robots", content: "noindex" };
 
-export const pageTitle = (title: string): string => `${title} - ${site.name}`;
+const pageTitle = (title: string): string => `${title} - ${site.name}`;
 
-export const absoluteUrl = (path: string): string => new URL(path, site.url).href;
+const absoluteUrl = (path: string): string => new URL(path, site.url).href;
 
 export const pageHead = ({
   title,

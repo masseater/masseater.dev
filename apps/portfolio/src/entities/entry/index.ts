@@ -5,7 +5,6 @@ export type { Category } from "./model/category.ts";
 export { entryOgImagePath, entryPath } from "./model/entry.ts";
 export type { CollectionResult, Entry, EntryResult } from "./model/entry.ts";
 export { preloadBody } from "./ui/preload-body.ts";
-export { loadedHeadings } from "./model/toc.ts";
 export { EntryBody } from "./ui/entry-body.tsx";
 export { EntryToc } from "./ui/entry-toc.tsx";
 export { EntryFeed } from "./ui/entry-feed.tsx";
