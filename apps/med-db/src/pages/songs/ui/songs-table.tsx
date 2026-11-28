@@ -4,7 +4,7 @@ import { getRouteApi } from "@tanstack/react-router";
 import { Array, pipe } from "effect";
 import type { ReactNode } from "react";
 
-import { catalogQueries } from "#/entities/catalog/index.ts";
+import { filterSongs, publishedQueries } from "#/entities/catalog/index.ts";
 import { TableHeadings } from "#/shared/ui/table-headings.tsx";
 import { Table } from "#/shared/ui/table.tsx";
 
@@ -16,7 +16,10 @@ const HEADINGS = ["曲", "アーティスト", "使用動画"];
 
 export const SongsTable = ({ label }: Readonly<{ label: string }>): ReactNode => {
   const filter = route.useSearch();
-  const { data: songs } = useSuspenseQuery(catalogQueries.songs.get.queryOptions(filter));
+  const { data: songs } = useSuspenseQuery({
+    ...publishedQueries.songs,
+    select: filterSongs(filter),
+  });
   return (
     <Table label={label}>
       <TableHeadings labels={HEADINGS} />
