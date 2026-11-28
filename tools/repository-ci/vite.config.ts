@@ -3,7 +3,6 @@ import { defineConfig } from "vite-plus";
 export default defineConfig({
   run: {
     tasks: {
-      "prune-caches": { command: "node bin/prune-caches.ts", cache: false },
       "deploy-failure": { command: "node bin/deploy-failure.ts", cache: false },
       "deploy-stacks": { command: "node bin/deploy-stacks.ts", cache: false },
       "record-stage": { command: "node bin/record-stage.ts", cache: false },

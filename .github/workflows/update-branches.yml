@@ -20,7 +20,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: masseater/typescript-template/.github/actions/update-branches@0c875bdcad460fa54749c05a901bd75c7a8de020
+      - uses: masseater/typescript-template/.github/actions/update-branches@9ecb0fb2417f850c05a91c5af4703b4f1380a028
 
   ci-telemetry:
     needs: [update]
@@ -30,6 +30,6 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: masseater/typescript-template/.github/actions/ci-telemetry@0c875bdcad460fa54749c05a901bd75c7a8de020
+      - uses: masseater/typescript-template/.github/actions/ci-telemetry@9ecb0fb2417f850c05a91c5af4703b4f1380a028
         with:
           github-token: ${{ github.token }}

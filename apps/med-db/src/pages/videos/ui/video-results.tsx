@@ -3,7 +3,7 @@ import { getRouteApi } from "@tanstack/react-router";
 import { Array, pipe } from "effect";
 import type { ReactNode } from "react";
 
-import { catalogQueries } from "#/entities/catalog/index.ts";
+import { filterVideos, publishedQueries } from "#/entities/catalog/index.ts";
 import { VideoList } from "#/entities/video/index.ts";
 
 const route = getRouteApi("/videos/");
@@ -16,6 +16,9 @@ const describe = ({
 
 export const VideoResults = (): ReactNode => {
   const filter = route.useSearch();
-  const { data: videos } = useSuspenseQuery(catalogQueries.videos.get.queryOptions(filter));
+  const { data: videos } = useSuspenseQuery({
+    ...publishedQueries.videos,
+    select: filterVideos(filter),
+  });
   return <VideoList videos={videos} describe={describe} />;
 };

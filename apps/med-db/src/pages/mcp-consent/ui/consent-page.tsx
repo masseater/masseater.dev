@@ -1,10 +1,10 @@
 import { ConsentForm } from "@masseater.dev/owner-auth/ui";
-import { useSearch } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 const SCOPE = "曲・動画・担当者の登録と編集を許可します";
 
-export const ConsentPage = (): ReactNode => {
-  const search = useSearch({ from: "/mcp_/consent" });
-  return <ConsentForm scope={SCOPE} search={search} />;
-};
+export const ConsentPage = ({
+  search,
+}: Readonly<{ search: ComponentProps<typeof ConsentForm>["search"] }>): ReactNode => (
+  <ConsentForm scope={SCOPE} search={search} />
+);
