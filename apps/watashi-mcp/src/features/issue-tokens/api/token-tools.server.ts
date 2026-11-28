@@ -1,4 +1,4 @@
-import { one, WRITE, toolInputOf, registeredTool } from "@masseater.dev/mcp-tool-call";
+import { one, WRITE, toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
 import { CONVERSATION_WRITE_SCOPE, Label, TOKEN_SCOPES } from "@masseater.dev/watashi-protocol";
 import type { CallToolResult, McpServer } from "@modelcontextprotocol/server";
 import { Option, Schema } from "effect";
@@ -24,7 +24,7 @@ const IssueInput = Schema.Struct({
 
 type IssueRequest = typeof IssueInput.Type;
 
-const ISSUE_SCHEMA = toolInputOf(IssueInput);
+const ISSUE_SCHEMA = toolSchemaOf(IssueInput);
 
 const DESCRIPTION = "Issue a token for the watashi HTTP API.";
 

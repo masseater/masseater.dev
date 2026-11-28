@@ -1,4 +1,4 @@
-import { one, READ_ONLY, toolInputOf, registeredTool } from "@masseater.dev/mcp-tool-call";
+import { one, READ_ONLY, toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
 import type { CallToolResult, McpServer } from "@modelcontextprotocol/server";
 import { Effect, Option } from "effect";
 
@@ -9,7 +9,7 @@ import type { Input } from "#/entities/conversation/index.ts";
 import type { ToolRun } from "#/shared/api/index.server.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 
-const READ_SCHEMA = toolInputOf(ReadInput);
+const READ_SCHEMA = toolSchemaOf(ReadInput);
 
 const DESCRIPTION =
   "Read the owner's conversations with AI (Claude Code transcripts, secrets redacted).";

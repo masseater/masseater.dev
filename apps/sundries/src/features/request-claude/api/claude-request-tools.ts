@@ -5,7 +5,7 @@ import {
   one,
   clientOf,
   registeredTool,
-  toolInputOf,
+  toolSchemaOf,
 } from "@masseater.dev/mcp-tool-call";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { Array as Arr, Effect, Option, pipe } from "effect";
@@ -65,26 +65,26 @@ const REPLY_DESCRIPTION = "Answer a request from take_claude_requests.";
 
 const LIST_DESCRIPTION = "List requests sent with send_to_claude with their threads and replies.";
 
-const SEND_SCHEMA = toolInputOf(SendInput);
+const SEND_SCHEMA = toolSchemaOf(SendInput);
 
-const TAKE_SCHEMA = toolInputOf(TakeInput);
+const TAKE_SCHEMA = toolSchemaOf(TakeInput);
 
-const REPLY_SCHEMA = toolInputOf(ReplyInput);
+const REPLY_SCHEMA = toolSchemaOf(ReplyInput);
 
 const ROUTINE_DESCRIPTION =
   "Register the claude.ai routine that wakes the project for send_to_claude.";
 
-const ROUTINE_SCHEMA = toolInputOf(RoutineInput);
+const ROUTINE_SCHEMA = toolSchemaOf(RoutineInput);
 
-const LIST_SCHEMA = toolInputOf(ListInput);
+const LIST_SCHEMA = toolSchemaOf(ListInput);
 
-const LIST_SCHEDULES_SCHEMA = toolInputOf(ListSchedulesInput);
+const LIST_SCHEDULES_SCHEMA = toolSchemaOf(ListSchedulesInput);
 
-const GET_SCHEDULE_SCHEMA = toolInputOf(GetScheduleInput);
+const GET_SCHEDULE_SCHEMA = toolSchemaOf(GetScheduleInput);
 
-const CREATE_SCHEDULE_SCHEMA = toolInputOf(CreateScheduleInput);
+const CREATE_SCHEDULE_SCHEMA = toolSchemaOf(CreateScheduleInput);
 
-const UPDATE_SCHEDULE_SCHEMA = toolInputOf(UpdateScheduleInput);
+const UPDATE_SCHEDULE_SCHEMA = toolSchemaOf(UpdateScheduleInput);
 
 const count = (requests: readonly ClaudeRequest[]): number => requests.length;
 

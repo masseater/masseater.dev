@@ -3,7 +3,7 @@ import {
   OVERWRITE,
   READ_ONLY,
   clientOf,
-  toolInputOf,
+  toolSchemaOf,
   registeredTool,
 } from "@masseater.dev/mcp-tool-call";
 import type { CallToolResult, McpServer } from "@modelcontextprotocol/server";
@@ -18,11 +18,11 @@ import { routeLifeRead } from "./life-read-route.server.ts";
 import { lifeStats } from "./life-stats.server.ts";
 import { writeLife } from "./life-write.server.ts";
 
-const WRITE_SCHEMA = toolInputOf(LifeWriteInput);
+const WRITE_SCHEMA = toolSchemaOf(LifeWriteInput);
 
-const READ_SCHEMA = toolInputOf(LifeReadInput);
+const READ_SCHEMA = toolSchemaOf(LifeReadInput);
 
-const STATS_SCHEMA = toolInputOf(LifeStatsInput);
+const STATS_SCHEMA = toolSchemaOf(LifeStatsInput);
 
 const WRITE_DESCRIPTION =
   "Write the owner's life records when the owner tells you about events, health, mood, meals, spending, people, media, plans, goals or reflections.";

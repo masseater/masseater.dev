@@ -3,7 +3,7 @@ import {
   OVERWRITE,
   READ_ONLY,
   clientOf,
-  toolInputOf,
+  toolSchemaOf,
   registeredTool,
 } from "@masseater.dev/mcp-tool-call";
 import type { CallToolResult, McpServer } from "@modelcontextprotocol/server";
@@ -24,13 +24,13 @@ import { watashiProfile } from "./profile-read.server.ts";
 import type { ProfileServices } from "./profile-read.server.ts";
 import { watashiSearch } from "./watashi-search.server.ts";
 
-const MEMORY_WRITE_SCHEMA = toolInputOf(MemoryWriteInput);
+const MEMORY_WRITE_SCHEMA = toolSchemaOf(MemoryWriteInput);
 
-const MEMORY_READ_SCHEMA = toolInputOf(MemoryReadInput);
+const MEMORY_READ_SCHEMA = toolSchemaOf(MemoryReadInput);
 
-const SEARCH_SCHEMA = toolInputOf(WatashiSearchInput);
+const SEARCH_SCHEMA = toolSchemaOf(WatashiSearchInput);
 
-const PROFILE_SCHEMA = toolInputOf(WatashiProfileInput);
+const PROFILE_SCHEMA = toolSchemaOf(WatashiProfileInput);
 
 const MEMORY_WRITE_DESCRIPTION =
   "Write an AI work memo about a project or what you learned from life records. Pass view to show it in the portal as components instead of Markdown.";

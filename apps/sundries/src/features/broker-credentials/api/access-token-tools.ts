@@ -1,5 +1,5 @@
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
-import { toolInputOf, registeredTool } from "@masseater.dev/mcp-tool-call";
+import { toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
 import type { AccessSite } from "@masseater.dev/repositories/access-sites";
 import type { SiteToken } from "@masseater.dev/repositories/credential-broker";
 import type { McpServer } from "@modelcontextprotocol/server";
@@ -14,7 +14,7 @@ const ONE_TOKEN = 1;
 const DESCRIPTION =
   "Return an OAuth access token for one of the owner's sites behind Cloudflare Access.";
 
-const INPUT_SCHEMA = toolInputOf(AccessTokenInput);
+const INPUT_SCHEMA = toolSchemaOf(AccessTokenInput);
 
 type IssuedToken = Exclude<SiteToken, Readonly<{ status: "failed" }>>;
 

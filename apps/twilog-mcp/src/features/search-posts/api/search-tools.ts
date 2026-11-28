@@ -1,5 +1,5 @@
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
-import { failedAt, toolInputOf } from "@masseater.dev/mcp-tool-call";
+import { failedAt, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
 import type { SiteToken } from "@masseater.dev/repositories/credential-broker";
 import { TWILOG_ACCOUNTS, twilogTarget } from "@masseater.dev/repositories/oauth-targets";
 import type { OAuthTargetId, TwilogAccount } from "@masseater.dev/repositories/oauth-targets";
@@ -38,7 +38,7 @@ const NO_POSTS = 0;
 const DESCRIPTION =
   "Search the owner's X (Twitter) posts, likes and bookmarks on Twilog across all linked accounts.";
 
-const INPUT_SCHEMA = toolInputOf(SearchInput);
+const INPUT_SCHEMA = toolSchemaOf(SearchInput);
 
 const brokerFailed = failedAt("credential broker");
 

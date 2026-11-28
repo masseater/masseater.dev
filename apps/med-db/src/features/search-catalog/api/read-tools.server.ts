@@ -1,4 +1,4 @@
-import { READ_ONLY, toolInputOf } from "@masseater.dev/mcp-tool-call";
+import { READ_ONLY, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
 import type { McpServer } from "@modelcontextprotocol/server";
 import type { DrizzleD1Database } from "drizzle-orm/d1";
 
@@ -9,9 +9,9 @@ import { orMissing, runTool } from "#/shared/api/index.server.ts";
 import type { CatalogRelations } from "#/shared/db/index.server.ts";
 import { keywordOf } from "#/shared/db/index.server.ts";
 
-const KEYWORD_SCHEMA = toolInputOf(KeywordInput);
-const ID_SCHEMA = toolInputOf(IdInput);
-const VIDEO_SEARCH_SCHEMA = toolInputOf(VideoSearchInput);
+const KEYWORD_SCHEMA = toolSchemaOf(KeywordInput);
+const ID_SCHEMA = toolSchemaOf(IdInput);
+const VIDEO_SEARCH_SCHEMA = toolSchemaOf(VideoSearchInput);
 
 export const registerReadTools =
   (db: DrizzleD1Database<CatalogRelations>) =>
