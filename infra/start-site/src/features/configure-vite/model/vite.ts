@@ -8,7 +8,7 @@ import { Option, String as Str } from "effect";
 import { defineConfig } from "vite-plus";
 import type { UserConfig } from "vite-plus";
 
-import { externalizeInlineScripts } from "#/features/externalize-inline-scripts/index.ts";
+import { externalizeInlineScripts } from "#/shared/lib/externalize-inline-scripts.ts";
 
 export type BuildInput =
   | string

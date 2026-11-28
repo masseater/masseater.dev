@@ -1,1 +1,1 @@
-export { markdownComponents } from "#/features/markdown-components/index.ts";
+export { markdownComponents } from "#/features/render-markdown-components/index.ts";
