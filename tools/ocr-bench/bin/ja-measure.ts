@@ -84,4 +84,4 @@ const measure = Effect.gen(function* measure() {
 
 const services = Layer.mergeAll(readerLayer.pipe(Layer.provide(openRouter)), resultsLayer);
 
-measure.pipe(Effect.scoped, runMainWith({ serviceName: `${PRODUCT_NAME}-ja-bench`, services }));
+runMainWith({ serviceName: `${PRODUCT_NAME}-ja-bench`, services })(measure);

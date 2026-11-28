@@ -161,4 +161,4 @@ const prepare = Effect.gen(function* prepare() {
   yield* fs.writeFileString(MANIFEST, `${manifest}\n`);
 });
 
-prepare.pipe(Effect.scoped, runMain("ocr-bench-ja-prepare"));
+runMain("ocr-bench-ja-prepare")(prepare);

@@ -67,4 +67,4 @@ const command = Command.make(
     }),
 );
 
-runMain("holons-measure-zoom")(Command.run(command, { version: "0.0.0" }));
+Command.run(command, { version: "0.0.0" }).pipe(Effect.scoped, runMain("holons-measure-zoom"));

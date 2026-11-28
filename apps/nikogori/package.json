@@ -1,0 +1,22 @@
+{
+  "name": "nikogori",
+  "version": "0.0.0",
+  "private": true,
+  "description": "nikogori.masseater.dev, pictures the owner's AI drew with code alone.",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "devDependencies": {
+    "@alchemy.run/cloudflare": "catalog:stack",
+    "@cloudflare/workers-types": "catalog:",
+    "@masseater.dev/cloudflare-account": "workspace:*",
+    "@masseater.dev/ui": "workspace:*",
+    "alchemy": "catalog:stack",
+    "effect": "catalog:stack",
+    "security-headers": "workspace:*",
+    "typescript": "catalog:stack",
+    "vite": "catalog:",
+    "vite-plus": "catalog:stack"
+  }
+}

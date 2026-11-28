@@ -78,4 +78,4 @@ const program = Effect.gen(function* writeSite() {
   yield* fileSystem.writeFileString(path.join(OUTDIR, REFERENCES_FILE), body);
 }).pipe(Effect.orDie);
 
-runMain("sashi-write-site")(program);
+program.pipe(Effect.scoped, runMain("sashi-write-site"));

@@ -19,4 +19,4 @@ const program = Effect.gen(function* writeSite() {
   yield* fileSystem.writeFileString(path.join(OUTDIR, HEADERS_FILE), headers);
 });
 
-runMain("holons-write-site")(program);
+program.pipe(Effect.scoped, runMain("holons-write-site"));

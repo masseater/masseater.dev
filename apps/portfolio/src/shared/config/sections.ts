@@ -1,16 +1,9 @@
 import { portfolio } from "@masseater.dev/ui/portfolio";
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 
-export const sections = [
-  "projects",
-  "blogs",
-  "slog",
-  "sloppedia",
-  "nikogori",
-  "ai-produced",
-] as const;
+export type Section = keyof typeof portfolio.sections;
 
-export type Section = (typeof sections)[number];
+export const sections = Rec.keys(portfolio.sections);
 
 export const sectionMeta = {
   projects: {

@@ -57,7 +57,7 @@
     "vite-plus": "catalog:stack"
   },
   "peerDependencies": {
-    "@r_masseater/node-main": ">=0.2.0",
+    "@r_masseater/node-main": "^0.2.1",
     "effect": "^4.1.2"
   },
   "engines": {

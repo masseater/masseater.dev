@@ -33,3 +33,23 @@ it.effect("カタログはサーバーに取り付けられる", () =>
     }).not.toThrow();
   }),
 );
+
+it.effect("説明にコロンと空白を含んでもカタログを読み込める", () =>
+  Effect.gen(function* colon() {
+    const { entries } = yield* Effect.promise(() =>
+      skillCatalog([
+        {
+          name: "colon-server",
+          description: 'How to use it: requests, schedules and "quotes" # not a comment',
+          body: "# Colon",
+        },
+      ]),
+    );
+    expect(
+      pipe(
+        entries,
+        Arr.map(({ frontmatter }) => frontmatter.description),
+      ),
+    ).toStrictEqual(['How to use it: requests, schedules and "quotes" # not a comment']);
+  }),
+);

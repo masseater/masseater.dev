@@ -38,6 +38,7 @@ const program = Effect.gen(function* extractEngine() {
   yield* fileSystem.writeFileString(OUTPUT, `${engine}\nexport { createEngine };\n`);
 });
 
-runMain("pod-rattle-engine-extract")(
-  program.pipe(Effect.withSpan("pod-rattle-engine.parity.extract")),
+program.pipe(
+  Effect.withSpan("pod-rattle-engine.parity.extract"),
+  runMain("pod-rattle-engine-extract"),
 );

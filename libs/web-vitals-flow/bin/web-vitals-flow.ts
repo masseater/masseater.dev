@@ -14,7 +14,7 @@ const taggedError = Schema.TaggedError;
 
 class PoorVitals extends taggedError<PoorVitals, { readonly brand: unique symbol }>()(
   "PoorVitals",
-  { failures: Schema.Array(Schema.String) },
+  { message: Schema.String },
 ) {}
 
 const encodeJson = Schema.encodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
@@ -67,7 +67,8 @@ const command = Command.make(
       yield* Console.log(table);
       return yield* Array.match(failures, {
         onEmpty: () => Effect.void,
-        onNonEmpty: (poor) => Effect.fail(PoorVitals.make({ failures: poor })),
+        onNonEmpty: (poor) =>
+          Effect.fail(PoorVitals.make({ message: `poor web vitals: ${Array.join(poor, ", ")}` })),
       }).pipe(Effect.withSpan("web-vitals.judge", { attributes: { failures } }));
     }),
 );

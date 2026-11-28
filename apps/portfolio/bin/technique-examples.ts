@@ -118,4 +118,4 @@ const program = Effect.gen(function* collectExamples() {
   );
 });
 
-runMain("portfolio-technique-examples")(program);
+program.pipe(Effect.scoped, runMain("technique-examples"));

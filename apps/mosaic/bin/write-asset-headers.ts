@@ -56,4 +56,8 @@ const program = Effect.gen(function* write() {
   );
 });
 
-runMain("mosaic-asset-headers")(program.pipe(Effect.withSpan("build.asset-headers")));
+program.pipe(
+  Effect.withSpan("build.asset-headers"),
+  Effect.scoped,
+  runMain("mosaic-asset-headers"),
+);

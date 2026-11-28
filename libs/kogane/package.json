@@ -42,7 +42,6 @@
     "@r_masseater/node-main": "catalog:"
   },
   "devDependencies": {
-    "@effect/platform-node": "catalog:",
     "@masseater.dev/local-server": "workspace:*",
     "@pnpm/workspace.projects-reader": "catalog:",
     "@pnpm/workspace.workspace-manifest-reader": "catalog:",

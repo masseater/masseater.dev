@@ -1,12 +1,4 @@
-export const PAGES = [
-  "satsuei-lab",
-  "split-pad",
-  "pod-rattle",
-  "nikogori/okitara-saiteita",
-  "nikogori/hikari-no-henji",
-  "nikogori/mada-atatakai",
-  "nikogori/mada-atatakai-v2",
-] as const;
+export const PAGES = ["satsuei-lab", "split-pad", "pod-rattle"] as const;
 
 export const ASSETS_DIR = "labs-assets";
 

@@ -154,7 +154,6 @@ const play = Effect.fn("player.play")(function* play() {
   yield* Stream.make(encoded).pipe(Stream.run(stdio.stdout()));
 });
 
-runMainWith({
-  serviceName: "three-twelve-player",
-  services: Logger.layer([Logger.withConsoleError(Logger.formatJson)]),
-})(play());
+const services = Logger.layer([Logger.withConsoleError(Logger.formatJson)]);
+
+play().pipe(Effect.scoped, runMainWith({ serviceName: "three-twelve-player", services }));

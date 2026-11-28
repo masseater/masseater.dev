@@ -20,24 +20,29 @@ const OCR_SCRIPTS = [
 
 const OCR_LANGUAGE_DATA = `${NPM_CDN}@tesseract.js-data/`;
 
+const BLOB_WORKERS = ["worker-src 'self' blob:"] as const;
+
 const CLIENT_COMPUTE = {
   scriptKeywords: ["'wasm-unsafe-eval'"],
   scriptOrigins: OCR_SCRIPTS,
-  worker: ["worker-src 'self' blob:"],
   connect: [OPENROUTER_ORIGIN, OCR_LANGUAGE_DATA],
 } as const;
 
 const NO_CLIENT_COMPUTE = {
   scriptKeywords: [],
   scriptOrigins: [],
-  worker: [],
   connect: [],
 } as const;
 
 export const contentSecurityPolicy = ({
   scriptHashes,
   clientCompute,
-}: Readonly<{ scriptHashes: readonly string[]; clientCompute: boolean }>): string => {
+  blobWorkers,
+}: Readonly<{
+  scriptHashes: readonly string[];
+  clientCompute: boolean;
+  blobWorkers: boolean;
+}>): string => {
   const extra = Bool.match(clientCompute, {
     onFalse: () => NO_CLIENT_COMPUTE,
     onTrue: () => CLIENT_COMPUTE,
@@ -55,7 +60,10 @@ export const contentSecurityPolicy = ({
         ],
         " ",
       ),
-      ...extra.worker,
+      ...Bool.match(Bool.or(clientCompute, blobWorkers), {
+        onFalse: () => [],
+        onTrue: () => BLOB_WORKERS,
+      }),
       `style-src 'self' ${BACKDROP_STYLE_HASH}`,
       "style-src-attr 'unsafe-inline'",
       "img-src 'self' data: blob:",

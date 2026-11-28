@@ -5,6 +5,7 @@ import { viteStaticCopy } from "vite-plugin-static-copy";
 import { defineConfig } from "vite-plus";
 
 import { labHeaders } from "./src/app/vite/lab-headers.ts";
+import { viewTransitions } from "./src/app/vite/view-transitions.ts";
 import { ASSETS_DIR, PAGES } from "./src/shared/config/pages.ts";
 
 const pagePath = (page: string): string =>
@@ -32,8 +33,10 @@ export default defineConfig({
       ),
     },
   },
+  test: { include: ["../src/**/*.test.ts"] },
   plugins: [
     tailwindcss(),
+    viewTransitions(),
     labHeaders(),
     viteStaticCopy({
       targets: [

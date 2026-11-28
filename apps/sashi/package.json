@@ -11,7 +11,6 @@
     "#/*": "./src/*"
   },
   "dependencies": {
-    "@effect/platform-node": "catalog:",
     "@masseater.dev/sashi": "workspace:*",
     "@r_masseater/node-main": "catalog:",
     "effect": "catalog:stack",

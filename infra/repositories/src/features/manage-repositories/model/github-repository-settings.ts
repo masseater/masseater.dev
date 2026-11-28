@@ -36,6 +36,7 @@ export const settingsOf = (
     owner: OWNER,
     name: repository.name,
     allowUpdateBranch: true,
+    squashMergeCommitTitle: "PR_TITLE",
     secretScanning: !repository.private,
     actionsCreatePullRequests: ACTIONS_PULL_REQUEST_REPOSITORIES.has(repository.id),
     collaboratorPullRequests: !repository.private,

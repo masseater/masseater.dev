@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@fontsource-variable/roboto-flex/standard.css";
+@import "./view-transition.css";
 
 @source "../";
 
@@ -171,12 +172,6 @@
   from {
     opacity: 0;
     transform: translateY(2rem) scale(1.02);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
   }
 }
 

@@ -5,4 +5,4 @@ import { API_PORT } from "#/shared/config/index.ts";
 
 import { serveApi } from "./serve.ts";
 
-serveApi(API_PORT).pipe(Layer.launch, runMain("kikite-server"));
+runMain("kikite")(serveApi(API_PORT).pipe(Layer.launch));

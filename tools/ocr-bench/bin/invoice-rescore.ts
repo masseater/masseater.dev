@@ -16,7 +16,4 @@ const rescore = Effect.gen(function* rescore() {
   });
 });
 
-rescore.pipe(
-  Effect.scoped,
-  runMainWith({ serviceName: "ocr-bench-invoice-rescore", services: resultsLayer }),
-);
+runMainWith({ serviceName: "ocr-bench-invoice-rescore", services: resultsLayer })(rescore);

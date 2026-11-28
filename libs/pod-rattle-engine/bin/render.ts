@@ -101,6 +101,7 @@ const program = Effect.gen(function* renderReference() {
   yield* Effect.forEach(scenarios, write(fileSystem), { concurrency: 1, discard: true });
 });
 
-runMain("pod-rattle-engine-render")(
-  program.pipe(Effect.withSpan("pod-rattle-engine.parity.render")),
+program.pipe(
+  Effect.withSpan("pod-rattle-engine.parity.render"),
+  runMain("pod-rattle-engine-render"),
 );

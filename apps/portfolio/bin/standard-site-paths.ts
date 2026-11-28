@@ -170,4 +170,4 @@ const program = Effect.gen(function* moveDocuments() {
   );
 });
 
-runMain("portfolio-standard-site-paths")(program.pipe(Effect.withSpan("standard-site.paths")));
+program.pipe(Effect.withSpan("standard-site.paths"), Effect.scoped, runMain("standard-site-paths"));

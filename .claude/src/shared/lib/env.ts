@@ -1,13 +1,12 @@
 import { runMainWith } from "@r_masseater/node-main";
+import type { Option } from "effect";
 import {
   Array as Arr,
-  Cause,
   Config,
   Effect,
   FileSystem,
   Function as Fn,
   Layer,
-  Option,
   Path,
   Runtime,
   Schema,
@@ -22,19 +21,19 @@ import type { CommandResult, Sink } from "./platform.ts";
 
 const EXIT_SUCCESS = 0;
 const EXIT_BLOCKING = 2;
-const DATA_FIRST_ARITY = 2;
 
 const taggedError = Schema.TaggedError;
 
 class HookBlocked extends taggedError<HookBlocked, { readonly brand: unique symbol }>()(
   "HookBlocked",
   {
-    reason: Schema.String,
+    message: Schema.String,
   },
 ) {
   public override readonly [Runtime.errorExitCode] = EXIT_BLOCKING;
-  public override readonly [Runtime.errorReported] = false;
 }
+
+const DATA_FIRST_ARITY = 2;
 
 export const projectDir = Config.String("CLAUDE_PROJECT_DIR").pipe(Config.withDefault("."));
 
@@ -54,7 +53,7 @@ export const blockWhen = (reasons: readonly string[]): Effect.Effect<void, HookB
   if (!Arr.isReadonlyArrayNonEmpty(reasons)) {
     return Effect.void;
   }
-  return Effect.fail(HookBlocked.make({ reason: Arr.join(reasons, "\n") }));
+  return Effect.fail(HookBlocked.make({ message: Arr.join(reasons, "\n") }));
 };
 
 const writeTo = (sink: Sink, text: string): Effect.Effect<void, never, HookPlatform> =>
@@ -171,26 +170,12 @@ export const getJson: {
   }),
 );
 
-const findBlocked = <Failure>(cause: Cause.Cause<Failure>): Option.Option<HookBlocked> =>
-  Cause.findErrorOption(cause).pipe(
-    Option.filter((error): error is Failure & HookBlocked => Schema.is(HookBlocked)(error)),
-  );
-
-const reportBlocked = <Failure>(
-  cause: Cause.Cause<Failure>,
-): Effect.Effect<void, never, HookPlatform> =>
-  Option.match(findBlocked(cause), {
-    onNone: () => Effect.void,
-    onSome: (blocked) => writeTo("stderr", `${blocked.reason}\n`),
-  });
-
 export const runHookWith =
   <Provided, LayerFailure>(layer: Layer.Layer<Provided, LayerFailure, HookPlatform>) =>
   <Value, Failure>(program: Effect.Effect<Value, Failure, HookPlatform | Provided>): void => {
-    runMainWith({
-      serviceName: "claude-harness",
-      services: Layer.provideMerge(layer, platformLayer),
-    })(program.pipe(Effect.tapCause(reportBlocked)));
+    runMainWith({ serviceName: "hook", services: Layer.provideMerge(layer, platformLayer) })(
+      program,
+    );
   };
 
 export const runHook = runHookWith(Layer.empty);

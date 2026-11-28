@@ -14,7 +14,6 @@
     "@r_masseater/node-main": "catalog:"
   },
   "devDependencies": {
-    "@effect/platform-node": "catalog:",
     "@effect/tsgo": "catalog:stack",
     "@r_masseater/msch": "catalog:",
     "@types/node": "catalog:",

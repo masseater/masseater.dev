@@ -106,4 +106,4 @@ const program = Effect.gen(function* stageBlogs() {
   yield* Effect.logInfo("standard-site.staged").pipe(Effect.annotateLogs({ count }));
 });
 
-runMain("portfolio-standard-site")(program.pipe(Effect.withSpan("standard-site.stage")));
+program.pipe(Effect.withSpan("standard-site.stage"), Effect.scoped, runMain("standard-site"));

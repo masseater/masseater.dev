@@ -19,10 +19,6 @@ const measure = Effect.gen(function* measure() {
   yield* results.writeSummary({ outcomes, documents });
 });
 
-measure.pipe(
-  Effect.scoped,
-  runMainWith({
-    serviceName: `${PRODUCT_NAME}-measure`,
-    services: Layer.mergeAll(openRouter, resultsLayer),
-  }),
-);
+const services = Layer.mergeAll(openRouter, resultsLayer);
+
+runMainWith({ serviceName: `${PRODUCT_NAME}-measure`, services })(measure);

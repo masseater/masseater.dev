@@ -68,6 +68,7 @@ export type RepositorySettingsProps = Readonly<{
   owner: string;
   name: string;
   allowUpdateBranch: boolean;
+  squashMergeCommitTitle: NonNullable<UpdateRequest["squash_merge_commit_title"]>;
   secretScanning: boolean;
   actionsCreatePullRequests: boolean;
   collaboratorPullRequests: boolean;
@@ -113,7 +114,7 @@ const applySettings = (
       owner: settings.owner,
       repo: settings.name,
       allow_update_branch: settings.allowUpdateBranch,
-      squash_merge_commit_title: "PR_TITLE",
+      squash_merge_commit_title: settings.squashMergeCommitTitle,
       squash_merge_commit_message: "COMMIT_MESSAGES",
       ...securityOf(settings.secretScanning),
       ...pullRequestsOf(settings.collaboratorPullRequests),
