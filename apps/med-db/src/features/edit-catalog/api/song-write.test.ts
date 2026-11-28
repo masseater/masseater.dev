@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { Effect } from "effect";
 
 import { fromCatalog } from "#/shared/db/index.server.ts";
+import type { CatalogDb } from "#/shared/db/index.server.ts";
 import {
   closeDatabase,
   resetDatabase,
@@ -11,13 +12,13 @@ import {
 } from "#/shared/db/index.test.support.ts";
 import { part, song, songAlias, video } from "#/shared/db/index.ts";
 
-import { createSong, mergeSongs } from "./song-write.server.ts";
+import { mergeSongs } from "./song-write.server.ts";
 
 afterAll(() => Effect.runPromise(closeDatabase));
 
 const SONG_MISSING = "song not found";
 
-const SAME_SONG = "sourceId and targetId must differ";
+const SAME_SONG = "keep and remove must differ";
 
 const FIRST = 1;
 
@@ -31,10 +32,22 @@ const SOURCE_TITLE = "消す曲";
 
 const TARGET_TITLE = "残す曲";
 
+const mergeOf = ({
+  sourceId,
+  targetId,
+}: Readonly<{ sourceId: number; targetId: number }>): ReturnType<typeof mergeSongs> =>
+  mergeSongs({ entry: "song", keep: targetId, remove: sourceId });
+
+const addSong = (title: string, alias: string): Effect.Effect<number, never, CatalogDb> =>
+  fromCatalog((db) => db.insert(song).values({ title }).returning({ id: song.id }).get()).pipe(
+    Effect.tap(({ id }) => fromCatalog((db) => db.insert(songAlias).values({ songId: id, alias }))),
+    Effect.map(({ id }) => id),
+  );
+
 const seedSongs = Effect.gen(function* seedSongs() {
   yield* resetDatabase;
-  const source = yield* createSong({ title: SOURCE_TITLE, aliases: ["消す曲の別名"] });
-  const target = yield* createSong({ title: TARGET_TITLE, aliases: ["残す曲の別名"] });
+  const sourceId = yield* addSong(SOURCE_TITLE, "消す曲の別名");
+  const targetId = yield* addSong(TARGET_TITLE, "残す曲の別名");
   const medley = yield* fromCatalog((db) =>
     db
       .insert(video)
@@ -44,12 +57,12 @@ const seedSongs = Effect.gen(function* seedSongs() {
   );
   yield* fromCatalog((db) =>
     db.insert(part).values([
-      { videoId: medley.id, position: FIRST, songId: source.id },
-      { videoId: medley.id, position: SECOND, songId: source.id },
-      { videoId: medley.id, position: THIRD, songId: target.id },
+      { videoId: medley.id, position: FIRST, songId: sourceId },
+      { videoId: medley.id, position: SECOND, songId: sourceId },
+      { videoId: medley.id, position: THIRD, songId: targetId },
     ]),
   );
-  return { sourceId: source.id, targetId: target.id };
+  return { sourceId, targetId };
 }).pipe(Effect.orDie);
 
 const stored = Effect.all(
@@ -103,7 +116,7 @@ const MERGED = {
 it.effect("mergeSongs は消す側のパートと題名と別名を残す側へ移し、消す側を消す", () =>
   Effect.gen(function* movesEverything() {
     const ids = yield* seedSongs;
-    const merged = yield* mergeSongs(ids);
+    const merged = yield* mergeOf(ids);
     expect(merged.id).toBe(ids.targetId);
     const after = yield* stored;
     expect(after).toStrictEqual(MERGED);
@@ -113,10 +126,7 @@ it.effect("mergeSongs は消す側のパートと題名と別名を残す側へ�
 it.effect("mergeSongs は別名の追加を D1 が拒むと、パートを移さず元のまま残す", () =>
   Effect.gen(function* keepsPartsOnAliasFailure() {
     const ids = yield* seedSongs;
-    yield* mergeSongs(ids).pipe(
-      whileRejecting({ event: "INSERT", table: "song_alias" }),
-      Effect.flip,
-    );
+    yield* mergeOf(ids).pipe(whileRejecting({ event: "INSERT", table: "song_alias" }), Effect.flip);
     const after = yield* stored;
     expect(after).toStrictEqual(SEEDED);
   }).pipe(withCatalog),
@@ -125,7 +135,7 @@ it.effect("mergeSongs は別名の追加を D1 が拒むと、パートを移さ
 it.effect("mergeSongs は消す側の削除を D1 が拒むと、パートも別名も元のまま残す", () =>
   Effect.gen(function* keepsEverythingOnDeleteFailure() {
     const ids = yield* seedSongs;
-    yield* mergeSongs(ids).pipe(whileRejecting({ event: "DELETE", table: "song" }), Effect.flip);
+    yield* mergeOf(ids).pipe(whileRejecting({ event: "DELETE", table: "song" }), Effect.flip);
     const after = yield* stored;
     expect(after).toStrictEqual(SEEDED);
   }).pipe(withCatalog),
@@ -134,10 +144,10 @@ it.effect("mergeSongs は消す側の削除を D1 が拒むと、パートも別
 it.effect("mergeSongs は同じ曲どうしや無い曲を指すと失敗し、何も書き換えない", () =>
   Effect.gen(function* rejectsBadInput() {
     const ids = yield* seedSongs;
-    const same = yield* mergeSongs({ sourceId: ids.targetId, targetId: ids.targetId }).pipe(
+    const same = yield* mergeOf({ sourceId: ids.targetId, targetId: ids.targetId }).pipe(
       Effect.flip,
     );
-    const missing = yield* mergeSongs({ sourceId: ids.sourceId, targetId: UNKNOWN_SONG_ID }).pipe(
+    const missing = yield* mergeOf({ sourceId: ids.sourceId, targetId: UNKNOWN_SONG_ID }).pipe(
       Effect.flip,
     );
     expect(same.message).toBe(SAME_SONG);

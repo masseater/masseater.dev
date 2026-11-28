@@ -1,0 +1,133 @@
+import { and, eq, max, or } from "drizzle-orm";
+import { Array as Arr, Effect, Option, Struct, pipe } from "effect";
+
+import type { RegisterVideoInput, VideoDetail } from "#/entities/catalog/index.ts";
+import { getVideo } from "#/entities/video/index.server.ts";
+import { orMissing, query } from "#/shared/api/index.server.ts";
+import { part, video } from "#/shared/db/index.ts";
+
+import { lastPartId, partInserts, prepareParts } from "./part-write.server.ts";
+import { UNKNOWN_URL } from "./resolve.server.ts";
+import type { Resolved, Step } from "./resolve.server.ts";
+import { videoIdOf } from "./video-write.server.ts";
+
+type Registration = typeof RegisterVideoInput.Type;
+
+type Row = Readonly<{ id: number }>;
+
+type Registered = Readonly<{
+  video: VideoDetail;
+  matched: readonly Resolved[];
+  created: readonly Resolved[];
+}>;
+
+const VIDEO_MISSING = "video not found";
+const NO_ROWS = 0;
+const NEXT = 1;
+
+const videoIdFor = (input: Registration): Option.Option<string> =>
+  Option.fromUndefinedOr(input.videoId).pipe(Option.orElse(() => videoIdOf(input.url)));
+
+const fieldsOf = (input: Registration): Omit<Registration, "parts" | "videoId"> =>
+  Struct.omit(input, ["parts", "videoId"]);
+
+const withVideoId = (input: Registration): Omit<Registration, "parts"> => ({
+  ...fieldsOf(input),
+  ...Option.match(videoIdFor(input), {
+    onNone: () => ({}),
+    onSome: (videoId) => ({ videoId }),
+  }),
+});
+
+const registered = (input: Registration): Step<Option.Option<Row>> => {
+  const sameId = pipe(
+    videoIdFor(input),
+    Option.map((videoId) => eq(video.videoId, videoId)),
+    Option.toArray,
+  );
+  return query((db) =>
+    db
+      .select({ id: video.id })
+      .from(video)
+      .where(or(eq(video.url, input.url), ...sameId))
+      .get(),
+  ).pipe(Effect.map(Option.fromUndefinedOr));
+};
+
+const quotedStub = (input: Registration): Step<Option.Option<Row>> =>
+  query((db) =>
+    db
+      .select({ id: video.id })
+      .from(video)
+      .where(and(eq(video.title, input.title), eq(video.url, UNKNOWN_URL)))
+      .get(),
+  ).pipe(Effect.map(Option.fromUndefinedOr));
+
+const existingVideo = (input: Registration): Step<Option.Option<Row>> =>
+  registered(input).pipe(
+    Effect.flatMap(
+      Option.match({
+        onSome: (found) => Effect.succeedSome(found),
+        onNone: () => quotedStub(input),
+      }),
+    ),
+  );
+
+const lastVideoId: Step<number> = query((db) =>
+  db
+    .select({ last: max(video.id) })
+    .from(video)
+    .get(),
+).pipe(
+  Effect.map((found) =>
+    pipe(
+      Option.fromUndefinedOr(found),
+      Option.flatMap(({ last }) => Option.fromNullOr(last)),
+      Option.getOrElse(() => NO_ROWS),
+    ),
+  ),
+);
+
+const summary = (resolved: readonly Resolved[]): Pick<Registered, "matched" | "created"> => {
+  const unique = Arr.dedupeWith(
+    resolved,
+    (left, right) => left.entry === right.entry && left.id === right.id,
+  );
+  return {
+    matched: pipe(
+      unique,
+      Arr.filter(({ created }) => !created),
+    ),
+    created: pipe(
+      unique,
+      Arr.filter(({ created }) => created),
+    ),
+  };
+};
+
+export const registerVideo = Effect.fn("mcp.video.register")(function* registerVideo(
+  input: Registration,
+) {
+  const parts = yield* prepareParts(input.parts);
+  const found = yield* existingVideo(input);
+  const lastVideo = yield* lastVideoId;
+  const lastId = yield* lastPartId;
+  const videoId = Option.match(found, { onNone: () => lastVideo + NEXT, onSome: ({ id }) => id });
+  const fields = withVideoId(input);
+  yield* query((db) =>
+    db.batch([
+      Option.match(found, {
+        onNone: () => db.insert(video).values({ ...fields, id: videoId }),
+        onSome: () => db.update(video).set(fields).where(eq(video.id, videoId)),
+      }),
+      db.delete(part).where(eq(part.videoId, videoId)),
+      ...partInserts({ videoId, lastId, lastPosition: NO_ROWS, parts })(db),
+    ]),
+  );
+  const detail = yield* getVideo(videoId).pipe(orMissing(VIDEO_MISSING));
+  const resolved = pipe(
+    parts,
+    Arr.flatMap((prepared) => prepared.resolved),
+  );
+  return { video: detail, ...summary(resolved) };
+});
