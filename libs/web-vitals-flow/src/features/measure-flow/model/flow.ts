@@ -1,5 +1,5 @@
 import { Launcher } from "chrome-launcher";
-import { Array, Effect, Option, Result, Schema, pipe } from "effect";
+import { Array, Effect, Option, Predicate, Result, Schema, pipe } from "effect";
 import { startFlow } from "lighthouse";
 import { launch } from "puppeteer-core";
 import type { Browser, ElementHandle, Page, Point } from "puppeteer-core";
@@ -8,24 +8,33 @@ const taggedError = Schema.TaggedError;
 
 class BrowserError extends taggedError<BrowserError, { readonly brand: unique symbol }>()(
   "BrowserError",
-  { cause: Schema.Unknown },
+  { message: Schema.String, cause: Schema.Unknown },
 ) {}
 
+const browserError = (cause: unknown): BrowserError =>
+  BrowserError.make({
+    message: pipe(
+      Option.liftPredicate(cause, Predicate.isError),
+      Option.map((error) => error.message),
+      Option.orElse(() => Option.liftPredicate(cause, Predicate.isString)),
+      Option.getOrElse(() => "the browser failed"),
+    ),
+    cause,
+  });
+
 const attempt = <Value>(evaluate: () => Promise<Value>): Effect.Effect<Value, BrowserError> =>
-  Effect.tryPromise({ try: evaluate, catch: (cause) => BrowserError.make({ cause }) });
+  Effect.tryPromise({ try: evaluate, catch: browserError });
 
 const openBrowser = (chromeFlags: readonly string[]): Effect.Effect<Browser, BrowserError> =>
   Effect.gen(function* open() {
     const installation = yield* Effect.try({
       try: () => Launcher.getFirstInstallation(),
-      catch: (cause) => BrowserError.make({ cause }),
+      catch: browserError,
     });
     const executablePath = yield* Option.fromNullishOr(installation).pipe(
       Effect.fromOption,
       Effect.mapError(() =>
-        BrowserError.make({
-          cause: "Chrome was not found. Set CHROME_PATH to its executable.",
-        }),
+        browserError("Chrome was not found. Set CHROME_PATH to its executable."),
       ),
     );
     return yield* attempt(() => launch({ executablePath, args: [...chromeFlags] }));

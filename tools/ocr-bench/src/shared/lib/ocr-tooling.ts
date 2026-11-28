@@ -1,7 +1,5 @@
-import { Config, Effect, Layer, Option } from "effect";
+import { Config, Effect, Option } from "effect";
 import type { Scope } from "effect";
-import { FetchHttpClient } from "effect/http";
-import { OtlpSerialization, OtlpTracer } from "effect/observability";
 import { chromium } from "playwright-core";
 import type { Browser } from "playwright-core";
 
@@ -20,19 +18,3 @@ export const launchBrowser: Effect.Effect<Browser, never, Scope.Scope> = Effect.
   ),
   (opened) => Effect.promise(() => opened.close()),
 );
-
-export const provideAtEntry =
-  <Provided, LayerError>(layer: Layer.Layer<Provided, LayerError>) =>
-  <Success, Failure>(
-    program: Effect.Effect<Success, Failure, Provided | Scope.Scope>,
-  ): Effect.Effect<Success, Failure | LayerError> =>
-    Layer.build(layer).pipe(
-      Effect.flatMap((context) => Effect.provideContext(program, context)),
-      Effect.scoped,
-    );
-
-export const tracingLayer = (serviceName: string): Layer.Layer<never> =>
-  OtlpTracer.layerFromConfig({ resource: { serviceName } }).pipe(
-    Layer.provide(OtlpSerialization.layerJson),
-    Layer.provide(FetchHttpClient.layer),
-  );

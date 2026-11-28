@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 import { CredentialsFromEnv } from "@distilled.cloud/cloudflare/Credentials";
 import { queryObservabilityTelemetry } from "@distilled.cloud/cloudflare/workers";
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
+import { runMainWith } from "@r_masseater/node-main";
 import packageJson from "@r_masseater/workers-tracing/package.json" with { type: "json" };
 import {
   Array as Arr,
@@ -11,7 +10,6 @@ import {
   Console,
   Duration,
   Effect,
-  Layer,
   Option,
   Predicate,
   Schedule,
@@ -19,7 +17,7 @@ import {
   pipe,
 } from "effect";
 import { Command, Flag } from "effect/cli";
-import { FetchHttpClient, HttpClient } from "effect/http";
+import { HttpClient } from "effect/http";
 
 import { markedAt, missingOf, render, spanOf, traceIdsOf, traceOf } from "#/entities/span/index.ts";
 import type { ReceivedSpan } from "#/entities/span/index.ts";
@@ -209,14 +207,6 @@ const command = Command.make(
     }),
 );
 
-const services = Layer.mergeAll(CredentialsFromEnv, FetchHttpClient.layer, nodeServices);
-
-runMain(
-  services.pipe(
-    Layer.build,
-    Effect.flatMap((context) =>
-      Effect.provideContext(Command.run(command, { version: packageJson.version }), context),
-    ),
-    Effect.scoped,
-  ),
+runMainWith({ serviceName: "workers-traces", services: CredentialsFromEnv })(
+  Command.run(command, { version: packageJson.version }),
 );

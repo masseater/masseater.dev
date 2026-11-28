@@ -8,9 +8,8 @@ import {
   joinVoiceChannel,
 } from "@discordjs/voice";
 import type { AudioPlayer, VoiceConnection } from "@discordjs/voice";
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { toReadable } from "@effect/platform-node/NodeStream";
+import { runMainWith } from "@r_masseater/node-main";
 import { ChannelType, Client, Events, GatewayIntentBits } from "discord.js";
 import type { Guild } from "discord.js";
 import {
@@ -21,7 +20,6 @@ import {
   Duration,
   Effect,
   Fiber,
-  Layer,
   Logger,
   Option,
   Redacted,
@@ -156,15 +154,6 @@ const play = Effect.fn("player.play")(function* play() {
   yield* Stream.make(encoded).pipe(Stream.run(stdio.stdout()));
 });
 
-const services = Layer.mergeAll(
-  nodeServices,
-  Logger.layer([Logger.withConsoleError(Logger.formatJson)]),
-);
+const services = Logger.layer([Logger.withConsoleError(Logger.formatJson)]);
 
-runMain(
-  services.pipe(
-    Layer.build,
-    Effect.flatMap((context) => Effect.provideContext(play(), context)),
-    Effect.scoped,
-  ),
-);
+play().pipe(Effect.scoped, runMainWith({ serviceName: "three-twelve-player", services }));

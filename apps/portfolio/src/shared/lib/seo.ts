@@ -1,3 +1,4 @@
+import type { PageType } from "@masseater.dev/start-shell/page-head";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 
 import { site } from "#/shared/config/index.ts";
@@ -45,7 +46,7 @@ export const seo = ({
   title: string;
   description: string;
   path: string;
-  type: "website" | "article";
+  type: PageType;
   image: Image;
   extra: readonly Meta[];
   structuredData: readonly JsonLd[];

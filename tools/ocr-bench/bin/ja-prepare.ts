@@ -1,21 +1,8 @@
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
-import {
-  Array as Arr,
-  Effect,
-  Equal,
-  FileSystem,
-  Layer,
-  Option,
-  Order,
-  Schema,
-  pipe,
-} from "effect";
-import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http";
+import { runMain } from "@r_masseater/node-main";
+import { Array as Arr, Effect, Equal, FileSystem, Option, Order, Schema, pipe } from "effect";
+import { HttpClient, HttpClientResponse } from "effect/http";
 import { parquetReadObjects } from "hyparquet";
 import sharp from "sharp";
-
-import { provideAtEntry } from "#/shared/lib/ocr-tooling.ts";
 
 const REPOSITORY = "llm-jp/jawildtext";
 const REVISION = "627ca7ea7c224ffe1accff8737991fc2240784fa";
@@ -174,6 +161,4 @@ const prepare = Effect.gen(function* prepare() {
   yield* fs.writeFileString(MANIFEST, `${manifest}\n`);
 });
 
-const services = Layer.mergeAll(nodeServices, FetchHttpClient.layer);
-
-runMain(prepare.pipe(provideAtEntry(services)));
+runMain("ocr-bench-ja-prepare")(prepare);

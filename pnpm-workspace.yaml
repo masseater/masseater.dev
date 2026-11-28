@@ -74,10 +74,10 @@ catalog:
   "@r_masseater/i68": 0.2.2
   "@r_masseater/intent-book": 0.3.5
   "@r_masseater/mapped-import": 0.1.0
-  "@r_masseater/msch": 0.71.0
+  "@r_masseater/msch": 0.74.0
   "@r_masseater/node-main": 0.2.1
   "@r_masseater/song-format": 0.2.3
-  "@r_masseater/vite-plus-adopt": 0.16.0
+  "@r_masseater/vite-plus-adopt": 0.19.0
   "@r_masseater/vitest-otlp": 0.2.2
   "@discordjs/voice": 0.19.2
   "@snazzah/davey": 0.2.0
@@ -85,7 +85,6 @@ catalog:
   discord-api-types: 0.38.60
   "@cloudflare/workers-types": 5.20261125.1
   "@effect/platform-node": 4.1.7
-  "@effect/platform-node-shared": 4.1.7
   "@effect/sql-sqlite-node": 4.1.7
   "@effect/vitest": 4.1.7
   "@effect/opentelemetry": 4.1.7
@@ -370,6 +369,7 @@ audit:
 patchedDependencies:
   "@voidzero-dev/vite-plus-core@8.3.8001": patches/@voidzero-dev__vite-plus-core@8.3.8001.patch # exit: npm:@voidzero-dev/vite-plus-core@>8.3.8001
   "@tanstack/intent@0.5.6": patches/@tanstack__intent@0.5.6.patch # exit: npm:@tanstack/intent@>0.5.6
+  "@tanstack/start-plugin-core@1.172.0": patches/@tanstack__start-plugin-core@1.172.0.patch # exit: npm:@tanstack/start-plugin-core@>1.172.0
 minimumReleaseAgeExclude:
   - "@voidzero-dev/vite-plus-core@8.3.8001"
   - "@voidzero-dev/vite-plus-darwin-arm64@1.8.0"
