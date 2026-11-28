@@ -1,6 +1,6 @@
 export { collectionOf, entryOf } from "./api/entries.ts";
 export { foundOrNotFound } from "./api/found-or-not-found.ts";
-export { categories, categoryMeta } from "./model/category.ts";
+export { categoryMeta } from "./model/category.ts";
 export type { Category } from "./model/category.ts";
 export { entryOgImagePath, entryPath } from "./model/entry.ts";
 export type { CollectionResult, Entry, EntryResult } from "./model/entry.ts";

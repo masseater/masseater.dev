@@ -5,7 +5,7 @@ import { status } from "elysia";
 import type { ElysiaCustomStatusResponse } from "elysia";
 import { CloudflareAdapter } from "elysia/adapter/cloudflare-worker";
 
-import { categories } from "#/entities/entry/index.ts";
+import { categories } from "#/entities/entry/index.server.ts";
 import { site } from "#/shared/config/index.ts";
 
 import { StarSite } from "./star-site.server.ts";
