@@ -38,9 +38,11 @@
     "react-dom": "catalog:",
     "scheduler": "catalog:",
     "security-headers": "workspace:*",
-    "tailwindcss": "catalog:stack"
+    "tailwindcss": "catalog:stack",
+    "twgl.js": "catalog:"
   },
   "devDependencies": {
+    "@alchemy.run/cloudflare-runtime": "catalog:stack",
     "@atproto/api": "catalog:",
     "@cloudflare/workers-types": "catalog:",
     "@effect/tsgo": "catalog:stack",
@@ -64,11 +66,13 @@
     "mdast-util-directive": "catalog:",
     "mdast-util-mdx-jsx": "catalog:",
     "mdast-util-to-string": "catalog:",
+    "miniflare": "catalog:",
     "naga-wasm": "catalog:",
     "remark-directive": "catalog:",
     "remark-frontmatter": "catalog:",
     "remark-gfm": "catalog:",
     "remark-parse": "catalog:",
+    "rolldown": "catalog:stack",
     "sequoia-cli": "catalog:",
     "typescript": "catalog:stack",
     "unified": "catalog:",

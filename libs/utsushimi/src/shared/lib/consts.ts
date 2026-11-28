@@ -1,0 +1,9 @@
+export const ZERO = 0;
+export const ONE = 1;
+export const TWO = 2;
+export const THREE = 3;
+export const FOUR = 4;
+export const HALF = 0.5;
+const HALF_TURN_DEGREES = 180;
+export const DEGREE = Math.PI / HALF_TURN_DEGREES;
+export const TAU = Math.PI * TWO;

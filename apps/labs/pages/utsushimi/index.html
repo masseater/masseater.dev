@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="パーツ分けした立ち絵を、マウスやカメラやマイクで動かす。" />
+    <meta name="color-scheme" content="light dark" />
+    <title>うつしみ</title>
+    <style>
+      :root {
+        --bg: #f3f1ee;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #17161a;
+        }
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      #view {
+        display: block;
+        width: 100vw;
+        height: 100dvh;
+        touch-action: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="view" aria-label="立ち絵"></canvas>
+    <script type="module">
+      import { startViewer } from "@masseater.dev/utsushimi";
+
+      const query = new URLSearchParams(location.search);
+      if (!query.has("assets")) {
+        query.set("assets", "/utsushimi/upstream/");
+      }
+      startViewer({ search: `?${query}` });
+    </script>
+  </body>
+</html>

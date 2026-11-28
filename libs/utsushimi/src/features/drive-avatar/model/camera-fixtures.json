@@ -1,0 +1,134 @@
+[
+  {
+    "name": "neutral",
+    "shapes": {},
+    "matrix": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -40, 1],
+    "mirror": true,
+    "micOn": false,
+    "expected": {
+      "yaw": 0,
+      "pitch": 0,
+      "roll": 0,
+      "bodyX": 0,
+      "eyeR": 1,
+      "eyeL": 1,
+      "eyeSmile": 0,
+      "gazeX": 0,
+      "gazeY": 0,
+      "browY": 0,
+      "browAngle": 0,
+      "mouthOpen": 0,
+      "mouthForm": 0,
+      "mouthWidth": 1
+    }
+  },
+  {
+    "name": "turned with a blink and a smile",
+    "shapes": {
+      "eyeBlinkLeft": 0.8,
+      "eyeBlinkRight": 0.1,
+      "mouthSmileLeft": 0.6,
+      "mouthSmileRight": 0.55,
+      "jawOpen": 0.4,
+      "eyeLookInLeft": 0.3,
+      "eyeLookOutRight": 0.25,
+      "eyeLookDownLeft": 0.2,
+      "eyeLookDownRight": 0.2
+    },
+    "matrix": [
+      0.922282, -0.137059, -0.361401, 0, 0.189593, 0.975224, 0.113988, 0, 0.336824, -0.173648,
+      0.925417, 0, 0, 0, -40, 1
+    ],
+    "mirror": true,
+    "micOn": false,
+    "expected": {
+      "yaw": -19.999986754101243,
+      "pitch": -9.999989663398694,
+      "roll": 8.000011811803015,
+      "bodyX": -0.3333331125683541,
+      "eyeR": 0,
+      "eyeL": 1,
+      "eyeSmile": 0.5624999999999999,
+      "gazeX": 0.44000000000000006,
+      "gazeY": 0.27999999999999997,
+      "browY": 0,
+      "browAngle": 0,
+      "mouthOpen": 0.6400000000000001,
+      "mouthForm": 0.7474999999999999,
+      "mouthWidth": 1.08625
+    }
+  },
+  {
+    "name": "not mirrored with the mic on",
+    "shapes": {
+      "eyeBlinkLeft": 0.8,
+      "eyeBlinkRight": 0.1,
+      "mouthSmileLeft": 0.2,
+      "mouthSmileRight": 0.3,
+      "jawOpen": 0.9,
+      "eyeLookInRight": 0.4,
+      "eyeLookUpLeft": 0.3,
+      "mouthFrownLeft": 0.3,
+      "mouthFrownRight": 0.2
+    },
+    "matrix": [
+      0.966259, 0.102244, 0.236409, 0, -0.04745, 0.972789, -0.226781, 0, -0.253163, 0.207912,
+      0.944818, 0, 0, 0, -40, 1
+    ],
+    "mirror": false,
+    "micOn": true,
+    "expected": {
+      "yaw": -14.999987547084954,
+      "pitch": 12.000018110598107,
+      "roll": 5.999985790465313,
+      "bodyX": -0.2499997924514159,
+      "eyeR": 1,
+      "eyeL": 0,
+      "eyeSmile": 0,
+      "gazeX": 0.32000000000000006,
+      "gazeY": -0.21,
+      "browY": 0,
+      "browAngle": 0,
+      "mouthForm": -0.024999999999999967,
+      "mouthWidth": 1.0375
+    }
+  },
+  {
+    "name": "past every limit",
+    "shapes": {
+      "browInnerUp": 1,
+      "browDownLeft": 0.9,
+      "browDownRight": 0.9,
+      "mouthPucker": 1,
+      "eyeBlinkLeft": 1,
+      "eyeBlinkRight": 1,
+      "eyeLookOutLeft": 1,
+      "eyeLookInRight": 1,
+      "eyeLookUpLeft": 1,
+      "eyeLookUpRight": 1,
+      "jawOpen": 1
+    },
+    "matrix": [
+      0.808972, 0.439385, -0.390519, 0, 0.034666, 0.627507, 0.777839, 0, 0.586824, -0.642788,
+      0.492404, 0, 0, 0, -40, 1
+    ],
+    "mirror": true,
+    "micOn": false,
+    "expected": {
+      "yaw": -30,
+      "pitch": -25,
+      "roll": -25,
+      "bodyX": -0.5,
+      "eyeR": 0,
+      "eyeL": 0,
+      "eyeSmile": 0,
+      "gazeX": -1,
+      "gazeY": -1,
+      "browY": -0.04000000000000026,
+      "browAngle": 0.8200000000000001,
+      "mouthOpen": 1,
+      "mouthForm": 0,
+      "mouthWidth": 0.4
+    }
+  }
+]

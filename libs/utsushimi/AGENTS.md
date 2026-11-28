@@ -1,0 +1,10 @@
+# @masseater.dev/utsushimi
+
+This workspace is a port of the Keshin2D engine (rotejin/Keshin2D at commit 028bd9a) to TypeScript and Effect. apps/labs serves it at `/utsushimi/`.
+
+- `startViewer({ search })` reads the URL parameters and runs the viewer on `#view`. The comparison harness also passes `draw` to seed its random numbers.
+- `src/features/compare-upstream` draws every pose in `poses.test.support.ts` with upstream and with the port in the test browser and compares the pixels. `vp run test` runs it.
+- The allowed difference per pose is the noise between two upstream runs, recorded in `noise.json` by `noise.test.ts`. Record it again only when upstream or the poses change.
+- The harness seeds `Math.random` for upstream and gives the port a `Random` service with the same sequence, because Effect itself draws from `Math.random`. Draw every random number in the port through `Random`, in the same order as upstream.
+- Keep upstream's arithmetic order. A change that only reorders a sum can move pixels and fail the comparison.
+- The upstream files are fetched at the pinned commit into `node_modules/.cache/upstream`. Do not commit them, the Face Landmarker model or the MediaPipe wasm files. The labs build emits them.

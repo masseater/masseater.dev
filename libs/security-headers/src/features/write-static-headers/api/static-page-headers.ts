@@ -14,6 +14,7 @@ const PAGE_HTML = /^(?:(?<page>.+)\/)?index\.html$/u;
 export type StaticPageHeadersOptions = Readonly<{
   assetsDir: string;
   scriptSources: Readonly<Record<string, readonly string[]>>;
+  permissions: Readonly<Record<string, string>>;
   headTags: readonly HtmlTagDescriptor[];
 }>;
 
@@ -36,13 +37,21 @@ const pagePattern = (page: string): string =>
     onSome: (name) => `/${name}/*`,
   });
 
+const headersOf =
+  (permissions: StaticPageHeadersOptions["permissions"]) =>
+  (page: string): Readonly<Record<string, string>> =>
+    Option.match(Rec.get(permissions, page), {
+      onNone: () => SECURITY_HEADERS_CREDENTIALLESS,
+      onSome: (policy) => ({ ...SECURITY_HEADERS_CREDENTIALLESS, "Permissions-Policy": policy }),
+    });
+
 const pageRule =
-  (scriptSources: StaticPageHeadersOptions["scriptSources"]) =>
+  (options: StaticPageHeadersOptions) =>
   ({ page, hashes }: PageStyles): readonly string[] => [
     pagePattern(page),
-    ...headerLines(SECURITY_HEADERS_CREDENTIALLESS),
+    ...headerLines(headersOf(options.permissions)(page)),
     `  Content-Security-Policy: ${contentSecurityPolicy({
-      script: scriptSourcesOf(scriptSources)(page),
+      script: scriptSourcesOf(options.scriptSources)(page),
       style: hashes,
       image: ["blob:"],
       styleAttr: true,
@@ -50,7 +59,7 @@ const pageRule =
   ];
 
 const headersFile = (options: StaticPageHeadersOptions, pages: readonly PageStyles[]): string => {
-  const rules = pipe(pages, Arr.flatMap(pageRule(options.scriptSources)));
+  const rules = pipe(pages, Arr.flatMap(pageRule(options)));
   return pipe(
     [
       ...rules,

@@ -48,6 +48,7 @@ export default defineConfig({
     staticPageHeaders({
       assetsDir: ASSETS_DIR,
       scriptSources: {},
+      permissions: {},
       headTags: [
         ...ogImageTags({ origin: `https://${HOST}`, alt: NAME }),
         {

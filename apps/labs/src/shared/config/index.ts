@@ -1,1 +1,1 @@
-export { ASSETS_DIR, PAGE_SCRIPT_SOURCES } from "./pages.ts";
+export { ASSETS_DIR, PAGE_PERMISSIONS, PAGE_SCRIPT_SOURCES } from "./pages.ts";
