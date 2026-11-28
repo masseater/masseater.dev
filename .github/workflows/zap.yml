@@ -37,6 +37,6 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: masseater/typescript-template/.github/actions/ci-telemetry@9d0fe8a13d313a1110407250085e8ddb0d7e3e13
+      - uses: masseater/typescript-template/.github/actions/ci-telemetry@0c875bdcad460fa54749c05a901bd75c7a8de020
         with:
           github-token: ${{ github.token }}
