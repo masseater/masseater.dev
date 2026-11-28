@@ -1,6 +1,6 @@
 # @masseater.dev/sloppedia
 
-Markdown で書いた記事を、Wikipedia に似た百科事典の見た目で出す React の部品である。[Sloppedia](https://masseater.dev/sloppedia/) がこれで動いている。
+Markdown で書いた記事を、Wikipedia に似た百科事典の見た目で出す React の部品である。[Sloppedia](https://sloppedia.masseater.dev/) がこれで動いている。
 
 記事のページには Infobox・目次・カテゴリ・最終更新日が付く。メインページとカテゴリ一覧の部品もある。部品はルーターに依存しない。記事の読み込みと Markdown の変換は使う側が受け持つ。
 

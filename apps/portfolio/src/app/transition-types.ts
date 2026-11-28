@@ -1,8 +1,8 @@
 import { Array, Option, String as Str, pipe } from "effect";
 
-import { sectionPath, sections } from "#/shared/config/index.ts";
+import { internalSections, sectionPath } from "#/shared/config/index.ts";
 
-const sectionPaths = pipe(sections, Array.map(sectionPath));
+const sectionPaths = pipe(internalSections, Array.map(sectionPath));
 
 const sectionIndex = (pathname: string): Option.Option<number> =>
   Array.findFirstIndex(

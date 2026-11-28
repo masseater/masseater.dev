@@ -45,7 +45,7 @@ decision modelはテキストを書き込まない。入力と質問を1回の�
 
 AWSの[Strands Decider](https://github.com/strands-labs/strands-decider)は、モデルの学習レシピ、データソース、リサーチログを公開している[^strands-repo]。RTX 3090 1台で、約11時間で再学習できる。このレシピを使って、日本語のルール問題で自作のdeciderを学習させてみたい。
 
-[^sloppedia-decision-model]: masseater「[decision model](/sloppedia/decision-model)」Sloppedia。
+[^sloppedia-decision-model]: masseater「[decision model](https://sloppedia.masseater.dev/decision-model)」Sloppedia。
 
 [^plugin-readme]: masseater「[@r_masseater/oxlint-plugin-decision](https://github.com/masseater/masseater.dev/tree/main/libs/oxlint-plugin-decision)」GitHub。
 

@@ -1,4 +1,5 @@
-import { Array as Arr, Effect, Order, String as Str, pipe } from "effect";
+import { portfolio } from "@masseater.dev/ui/portfolio";
+import { Array as Arr, Effect, Order, Record as Rec, String as Str, pipe } from "effect";
 import type { Plugin } from "vite-plus";
 
 import { sectionPath } from "#/shared/config/index.ts";
@@ -33,6 +34,17 @@ export const redirectLines = (slugs: readonly string[]): readonly string[] =>
     ]),
   );
 
+export const externalRedirectLines = (
+  externalSections: Readonly<Record<string, string>>,
+): readonly string[] =>
+  pipe(
+    Rec.toEntries(externalSections),
+    Arr.flatMap(([category, url]) => [
+      redirect(`/${category}`, url),
+      redirect(`/${category}/*`, `${url}:splat`),
+    ]),
+  );
+
 export const assetRedirects = (): Plugin => {
   let root = "";
   return {
@@ -52,7 +64,10 @@ export const assetRedirects = (): Plugin => {
         { slog: listed("slog"), blogs: listed("blogs") },
         { concurrency: 1 },
       ).pipe(
-        Effect.map((names) => redirectLines(movedSlugs(names))),
+        Effect.map((names) => [
+          ...redirectLines(movedSlugs(names)),
+          ...externalRedirectLines(portfolio.externalSections),
+        ]),
         Effect.flatMap((lines) =>
           Effect.sync(() => {
             this.emitFile({

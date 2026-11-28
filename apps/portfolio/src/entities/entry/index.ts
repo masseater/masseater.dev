@@ -12,4 +12,3 @@ export { EntryFeed } from "./ui/entry-feed.tsx";
 export { EntryList } from "./ui/entry-list.tsx";
 export { EntryMeta } from "./ui/entry-meta.tsx";
 export { entryTitleTransition } from "./ui/entry-transition.ts";
-export { isUnindexedPath } from "./model/category.ts";

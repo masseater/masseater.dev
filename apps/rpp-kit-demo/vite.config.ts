@@ -32,7 +32,7 @@ export default defineConfig({
       prerender: { enabled: true, crawlLinks: true, failOnError: true },
     }),
     viteReact(),
-    externalizeInlineScripts(),
+    externalizeInlineScripts("reject"),
     gzipTscWasm(),
   ],
 });
