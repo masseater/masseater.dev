@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/typescript-template/.github/actions/credentials@8d4f43b0f80f90cdd7fdf26a8a6f7e92bac29fb1
+      - uses: masseater/typescript-template/.github/actions/credentials@9ecb0fb2417f850c05a91c5af4703b4f1380a028
       - uses: $/.github/actions/setup
         with:
           native: "false"
@@ -40,6 +40,6 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: masseater/typescript-template/.github/actions/ci-telemetry@8d4f43b0f80f90cdd7fdf26a8a6f7e92bac29fb1
+      - uses: masseater/typescript-template/.github/actions/ci-telemetry@9ecb0fb2417f850c05a91c5af4703b4f1380a028
         with:
           github-token: ${{ github.token }}
