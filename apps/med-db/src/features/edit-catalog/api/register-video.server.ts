@@ -11,7 +11,7 @@ import { UNKNOWN_URL } from "./resolve.server.ts";
 import type { Resolved, Step } from "./resolve.server.ts";
 import { videoIdOf } from "./video-write.server.ts";
 
-type Registration = typeof RegisterVideoInput.Type;
+export type Registration = typeof RegisterVideoInput.Type;
 
 type Row = Readonly<{ id: number }>;
 

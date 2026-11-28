@@ -7,7 +7,7 @@ export {
   LifeWriteInput,
 } from "./api/life-input.ts";
 export { LifeRecallInput, LifeReviewInput, LifeTrendInput } from "./api/life-tool-input.ts";
-export type { LifeRecallValue, LifeReviewValue, LifeTrendValue } from "./api/life-tool-input.ts";
+export type { LifeRecallValue, LifeTrendValue } from "./api/life-tool-input.ts";
 export {
   LifeRecallOutput,
   LifeReviewOutput,
@@ -44,7 +44,7 @@ export type { Entry } from "./api/life-filter.ts";
 export { goalPeriods } from "./api/life-goals.ts";
 export { itemOf } from "./api/life-item.ts";
 export { computeStats } from "./api/life-stats.ts";
-export type { MetricStats, StatsData, StatsRequest } from "./api/life-stats.ts";
+export type { MetricStats, StatsData } from "./api/life-stats.ts";
 export {
   dayBound,
   jstDayOf,

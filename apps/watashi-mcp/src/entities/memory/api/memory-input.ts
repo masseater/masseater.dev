@@ -111,8 +111,6 @@ export const ProfileInput = Schema.Struct({
 
 export type MemoryWriteToolValue = typeof MemoryWriteToolInput.Type;
 
-export type MemoryReadToolValue = typeof MemoryReadToolInput.Type;
-
 export type MemoryReviseValue = typeof MemoryReviseInput.Type;
 
 export type ProfileValue = typeof ProfileInput.Type;

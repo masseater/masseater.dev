@@ -110,7 +110,7 @@ const written = ({
 }: Readonly<{ rows: readonly Schedule[]; id: string }>): Effect.Effect<Schedule, UpstreamFailed> =>
   Effect.fromOption(Arr.head(rows)).pipe(Effect.mapError(() => failed(`no schedule ${id}`)));
 
-type Save = Readonly<{ input: SaveSchedule; changedBy: string }>;
+export type Save = Readonly<{ input: SaveSchedule; changedBy: string }>;
 
 const createSchedule = Effect.fn("createSchedule")(function* createSchedule({
   input,

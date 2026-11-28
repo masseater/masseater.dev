@@ -74,8 +74,6 @@ export const ConversationSearchInput = Schema.Struct({
 
 export type ConversationReadToolValue = typeof ConversationReadToolInput.Type;
 
-export type ConversationSearchValue = typeof ConversationSearchInput.Type;
-
 export type Input = typeof ReadInput.Type;
 
 export type ReadRequest = Readonly<{

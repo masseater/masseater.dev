@@ -3,7 +3,7 @@ import { Schema } from "effect";
 
 import type { TwilogPosts } from "./twilog-posts.ts";
 
-type Post = TwilogPosts["logs"][number];
+export type Post = TwilogPosts["logs"][number];
 
 const Account = Schema.Literals(TWILOG_ACCOUNTS);
 

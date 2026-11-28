@@ -34,11 +34,6 @@ export const dailyFor =
   (spec: MetricSpec): Daily =>
     dailyOf({ spec, aggregate: aggregateFor(data.aggregates)(spec), events: data.events });
 
-export const dailyOfMetric =
-  (data: StatsData) =>
-  (metric: string): Daily =>
-    dailyFor(data)(parseSpec(metric));
-
 export const optional =
   <Key extends string>(key: Key) =>
   <Value>(value: Option.Option<Value>): Partial<Record<Key, Value>> =>

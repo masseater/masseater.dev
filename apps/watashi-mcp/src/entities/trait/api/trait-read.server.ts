@@ -179,22 +179,3 @@ const idOf = (ref: string): Option.Option<number> =>
   );
 
 const missing = (ref: string) => (): RecordNotFound => RecordNotFound.make({ ref });
-
-export const traitDetail = (ref: string): Effect.Effect<Body, StoreFailure, Database> =>
-  Effect.gen(function* readTraitDetail() {
-    const id = yield* Effect.fromOption(idOf(ref)).pipe(Effect.mapError(missing(ref)));
-    const traits = yield* loadTraits;
-    const trait = yield* Effect.fromOption(
-      Arr.findFirst(traits, (item) => keyText(item.key) === ref),
-    ).pipe(Effect.mapError(missing(ref)));
-    const rows = yield* loadTraitJa;
-    const history = yield* listHistory({ entity: "owner_trait", id, limit: HISTORY_LIMIT });
-    return {
-      ...summaryOf(rows)(trait),
-      kind: trait.kind,
-      status: trait.status,
-      ...fieldOf("supersededBy", pipe(trait.supersededBy, Option.map(keyText))),
-      evidence: pipe(trait.evidence, Arr.map(evidenceItem)),
-      revisions: pipe(history, Arr.map(revisionItem)),
-    };
-  });

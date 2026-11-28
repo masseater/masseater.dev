@@ -13,22 +13,22 @@ import { part, partStaff } from "#/shared/db/index.ts";
 import { personByName, songByTitle, videoByTitle } from "./resolve.server.ts";
 import type { Resolved } from "./resolve.server.ts";
 
-type Part = typeof PartInput.Type;
-type StaffRole = Exclude<typeof partStaff.$inferSelect.role, "other">;
-type Staffing = Readonly<{
+export type Part = typeof PartInput.Type;
+export type StaffRole = Exclude<typeof partStaff.$inferSelect.role, "other">;
+export type Staffing = Readonly<{
   role: StaffRole;
   personIds: readonly number[];
   resolved: readonly Resolved[];
 }>;
 type Member = Readonly<{ role: StaffRole; personId: number }>;
 type Last = Readonly<{ last: number | null }>;
-type Placing = Readonly<{
+export type Placing = Readonly<{
   videoId: number;
   lastId: number;
   lastPosition: number;
   parts: readonly Prepared[];
 }>;
-type Material = Readonly<{ songId: number | null; refVideoId: number | null }>;
+export type Material = Readonly<{ songId: number | null; refVideoId: number | null }>;
 type Reference = Readonly<{ id: number; resolved: readonly Resolved[] }>;
 export type Prepared = Readonly<{
   values: Material & Pick<Part, (typeof PART_FIELDS)[number]>;

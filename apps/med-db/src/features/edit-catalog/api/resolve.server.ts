@@ -14,7 +14,7 @@ type Row = Readonly<{ id: number }>;
 
 export type Step<Value> = Effect.Effect<Value, ToolError, CatalogDb>;
 
-type Entry = "song" | "video" | "person";
+export type Entry = "song" | "video" | "person";
 
 export type Resolved = Readonly<{ entry: Entry; id: number; name: string; created: boolean }>;
 

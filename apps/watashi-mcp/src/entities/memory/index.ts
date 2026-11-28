@@ -8,7 +8,6 @@ export {
   ProfileInput,
 } from "./api/memory-input.ts";
 export type {
-  MemoryReadToolValue,
   MemoryReviseValue,
   MemoryWriteToolValue,
   MemoryWriteValue,

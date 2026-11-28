@@ -18,7 +18,7 @@ import type { CatalogRelations } from "#/shared/db/index.server.ts";
 import { corrected, deleted, merged } from "./corrections.server.ts";
 import { registerVideo } from "./register-video.server.ts";
 
-type Db = DrizzleD1Database<CatalogRelations>;
+export type Db = DrizzleD1Database<CatalogRelations>;
 
 type Register = (server: McpServer) => McpServer;
 

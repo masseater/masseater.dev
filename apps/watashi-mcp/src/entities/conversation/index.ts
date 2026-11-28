@@ -7,7 +7,7 @@ export {
   ownerRequestOf,
   readRequestOf,
 } from "./api/conversation-input.ts";
-export type { ConversationSearchValue, Input } from "./api/conversation-input.ts";
+export type { Input } from "./api/conversation-input.ts";
 export {
   ConversationReadOutput,
   ConversationSearchOutput,

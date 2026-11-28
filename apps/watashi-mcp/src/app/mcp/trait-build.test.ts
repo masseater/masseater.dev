@@ -1,7 +1,7 @@
 import { afterAll, expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
 
-import { profileTraits, traitDetail } from "#/entities/trait/index.server.ts";
+import { profileTraits } from "#/entities/trait/index.server.ts";
 import { writeMemory } from "#/features/manage-memory/index.test.support.ts";
 
 import {
@@ -80,13 +80,6 @@ it.effect("作業メモから特性を作り、種類ごとにまとめて返す
       });
       const other = yield* profileTraits({ ...everything, scope: Option.some("repo-b") });
       expect(Rec.keys(other)).toStrictEqual(["stack"]);
-      const detail = yield* traitDetail("owner_trait:2");
-      expect(detail).toMatchObject({
-        status: "active",
-        why: "Checks must not become a formality.",
-        evidence: [{ stance: "supports", quote: LINT }],
-        revisions: [{ rev: 1, op: "create", actor: "trait-builder" }],
-      });
     }),
   ),
 );
@@ -165,15 +158,6 @@ it.effect("根拠の作業メモを取り消すと特性も取り消す", () =>
       expect(requests).toHaveLength(ONCE);
       const all = yield* profileTraits(everything);
       expect(Rec.keys(all)).toStrictEqual(["stack"]);
-      const detail = yield* traitDetail("owner_trait:2");
-      expect(detail).toMatchObject({
-        status: "retracted",
-        evidence: [],
-        revisions: [
-          { rev: 2, op: "retract" },
-          { rev: 1, op: "create" },
-        ],
-      });
     }),
   ),
 );

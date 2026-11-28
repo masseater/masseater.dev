@@ -32,8 +32,3 @@ export const decodeCursor = (cursor: string): Option.Option<readonly Position[]>
     Result.getSuccess,
     Option.flatMap((json) => Schema.decodeOption(Positions)(json)),
   );
-
-export const positionOf =
-  (positions: readonly Position[]) =>
-  (account: TwilogAccount): Option.Option<Position> =>
-    Arr.findFirst(positions, (position) => position.account === account);
