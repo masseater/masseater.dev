@@ -1,4 +1,4 @@
-import { count, eq } from "drizzle-orm";
+import { and, count, eq, inArray, isNull } from "drizzle-orm";
 import { Array as Arr, Clock, Effect, Option, pipe } from "effect";
 import { SecureRandom } from "effect/crypto";
 
@@ -75,22 +75,31 @@ export const importEntries = Effect.fn("importEntries")(function* importEntries(
   };
 });
 
+const UNMATCHED_LIMIT = 50;
+
 /** @internal */
-export const deleteImport = Effect.fn("deleteImport")(function* deleteImport(importId: string) {
-  const [deletedRows, deletedImports] = yield* query((db) =>
-    db.batch([
-      db
-        .delete(transactions)
-        .where(eq(transactions.importId, importId))
-        .returning({ id: transactions.id }),
-      db.delete(imports).where(eq(imports.id, importId)).returning({ id: imports.id }),
-    ]),
+export const unmatchedIn = (
+  importId: string,
+): Effect.Effect<
+  readonly Readonly<{ id: number; date: string; amount: number; description: string }>[],
+  Failure,
+  Database
+> =>
+  query((db) =>
+    db
+      .select({
+        id: transactions.id,
+        date: transactions.date,
+        amount: transactions.amount,
+        description: transactions.description,
+      })
+      .from(transactions)
+      .where(
+        and(
+          eq(transactions.importId, importId),
+          inArray(transactions.category, ["other-income", "other-expense"]),
+          isNull(transactions.label),
+        ),
+      )
+      .limit(UNMATCHED_LIMIT),
   );
-  yield* pipe(
-    deletedImports,
-    Arr.head,
-    Effect.fromOption,
-    Effect.mapError(() => InvalidRecord.make({ message: `取り込み ${importId} はありません` })),
-  );
-  return { deleted: deletedRows.length };
-});

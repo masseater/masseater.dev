@@ -13,11 +13,11 @@ export const describeFailure = Match.type<ToolFailure>().pipe(
     }),
     RecordNotFound: ({ ref }) => ({
       errorTag: "RecordNotFound",
-      text: `${ref} was not found. Use life_read to find its ref.`,
+      text: `${ref} was not found. Use life_recall to find its ref.`,
     }),
     RevisionNotFound: ({ entity, entityId, rev }) => ({
       errorTag: "RevisionNotFound",
-      text: `${entity}:${entityId} has no revision ${rev}. Read it with revisions: true to list its revisions.`,
+      text: `${entity}:${entityId} has no revision ${rev}. Read it with life_recall or memory_read to see its revisions.`,
     }),
     StorageFailed: ({ message }) => ({
       errorTag: "StorageFailed",

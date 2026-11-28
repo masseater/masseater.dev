@@ -16,6 +16,8 @@ import type { Database } from "#/shared/db/index.server.ts";
 import { termsOf } from "#/shared/db/index.server.ts";
 import { LIFE_RECORDS } from "#/shared/db/index.ts";
 
+import { lifeRevisionList } from "./life-revisions.server.ts";
+
 const RECALLED = pipe(
   LIFE_RECORDS,
   Arr.filter((record) => record !== "event_kind" && record !== "metric_definition"),
@@ -45,14 +47,20 @@ const scoreOf =
   (entry: Entry): number =>
     scoreText(terms)(entry.row.searchText);
 
+const revisionSummary = ({ rev, op, at }: Body): Body => ({ rev, op, at });
+
+const revisionsOf = (ref: string): Effect.Effect<readonly Body[], StoreFailure, Database> =>
+  lifeRevisionList(ref).pipe(Effect.map(Arr.map(revisionSummary)));
+
 const readOne = (ref: string, today: string): Effect.Effect<Body, StoreFailure, Database> =>
-  lifeKeyOf(ref).pipe(
-    Effect.flatMap(findRecord),
-    Effect.map((entry) => ({
+  Effect.gen(function* readRecord() {
+    const entry = yield* lifeKeyOf(ref).pipe(Effect.flatMap(findRecord));
+    const revisions = yield* revisionsOf(ref);
+    return {
       total: 1,
-      items: [{ ...hitOf(entry), detail: itemOf(today)(entry) }],
-    })),
-  );
+      items: [{ ...hitOf(entry), detail: { ...itemOf(today)(entry), revisions } }],
+    };
+  });
 
 const search = (
   input: LifeRecallValue,

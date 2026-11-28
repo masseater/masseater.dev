@@ -6,41 +6,23 @@ import {
   toolSchemaOf,
   registeredTool,
 } from "@masseater.dev/mcp-tool-call";
-import type { CallToolResult, McpServer } from "@modelcontextprotocol/server";
+import type { McpServer } from "@modelcontextprotocol/server";
 import { pipe } from "effect";
 
 import {
-  MemoryReadInput,
-  MemoryWriteInput,
-  WatashiProfileInput,
-  WatashiSearchInput,
+  MemoryReadOutput,
+  MemoryReadToolInput,
+  MemoryReviseInput,
+  MemoryWriteToolInput,
+  ProfileInput,
+  ProfileOutput,
 } from "#/entities/memory/index.ts";
-import type { MemoryReadValue } from "#/entities/memory/index.ts";
 import type { ToolRun } from "#/shared/api/index.server.ts";
 
 import { readMemory } from "./memory-read.server.ts";
-import { writeMemory } from "./memory-write.server.ts";
+import { reviseMemo, saveMemo } from "./memory-saved.server.ts";
 import { watashiProfile } from "./profile-read.server.ts";
 import type { ProfileServices } from "./profile-read.server.ts";
-import { watashiSearch } from "./watashi-search.server.ts";
-
-const MEMORY_WRITE_SCHEMA = toolSchemaOf(MemoryWriteInput);
-
-const MEMORY_READ_SCHEMA = toolSchemaOf(MemoryReadInput);
-
-const SEARCH_SCHEMA = toolSchemaOf(WatashiSearchInput);
-
-const PROFILE_SCHEMA = toolSchemaOf(WatashiProfileInput);
-
-const MEMORY_WRITE_DESCRIPTION =
-  "Write an AI work memo about a project or what you learned from life records. Pass view to show it in the portal as components instead of Markdown.";
-
-const MEMORY_READ_DESCRIPTION = "Find and read AI work memos; call it before starting work.";
-
-const SEARCH_DESCRIPTION = "Search the owner's life records and AI work memos in natural words.";
-
-const PROFILE_DESCRIPTION =
-  "Return USER.md, the owner's profile for agents; call it at the start of a conversation and follow it.";
 
 const registerMemoryWrite = (
   runTool: ToolRun<ProfileServices>,
@@ -48,17 +30,14 @@ const registerMemoryWrite = (
   registeredTool(
     {
       name: "memory_write",
-      description: MEMORY_WRITE_DESCRIPTION,
-      inputSchema: MEMORY_WRITE_SCHEMA,
+      description:
+        "Save an AI work memo about a project or what you learned from life records, replacing the memo of the same name.",
+      inputSchema: toolSchemaOf(MemoryWriteToolInput),
+      outputSchema: toolSchemaOf(MemoryReadOutput),
       annotations: OVERWRITE,
     },
-    (input, ctx) => writeMemory({ actor: clientOf(ctx) })(input).pipe(runTool({ count: one })),
+    (input, ctx) => saveMemo({ actor: clientOf(ctx) })(input).pipe(runTool({ count: one })),
   );
-
-const readMemoryTool =
-  (runTool: ToolRun<ProfileServices>) =>
-  (input: MemoryReadValue): Promise<CallToolResult> =>
-    readMemory(input).pipe(runTool({ count: one }));
 
 const registerMemoryRead = (
   runTool: ToolRun<ProfileServices>,
@@ -66,30 +45,36 @@ const registerMemoryRead = (
   registeredTool(
     {
       name: "memory_read",
-      description: MEMORY_READ_DESCRIPTION,
-      inputSchema: MEMORY_READ_SCHEMA,
+      description: "Find AI work memos, or read one by project and name.",
+      inputSchema: toolSchemaOf(MemoryReadToolInput),
+      outputSchema: toolSchemaOf(MemoryReadOutput),
       annotations: READ_ONLY,
     },
-    (input) => readMemoryTool(runTool)(input),
+    (input) => readMemory(input).pipe(runTool({ count: one })),
   );
 
-const registerSearch = (runTool: ToolRun<ProfileServices>): ((server: McpServer) => McpServer) =>
+const registerMemoryRevise = (
+  runTool: ToolRun<ProfileServices>,
+): ((server: McpServer) => McpServer) =>
   registeredTool(
     {
-      name: "watashi_search",
-      description: SEARCH_DESCRIPTION,
-      inputSchema: SEARCH_SCHEMA,
-      annotations: READ_ONLY,
+      name: "memory_revise",
+      description: "Retract an AI work memo with a reason, or restore it to an earlier revision.",
+      inputSchema: toolSchemaOf(MemoryReviseInput),
+      outputSchema: toolSchemaOf(MemoryReadOutput),
+      annotations: OVERWRITE,
     },
-    (input) => watashiSearch(input).pipe(runTool({ count: one })),
+    (input, ctx) => reviseMemo({ actor: clientOf(ctx) })(input).pipe(runTool({ count: one })),
   );
 
 const registerProfile = (runTool: ToolRun<ProfileServices>): ((server: McpServer) => McpServer) =>
   registeredTool(
     {
-      name: "watashi_profile",
-      description: PROFILE_DESCRIPTION,
-      inputSchema: PROFILE_SCHEMA,
+      name: "profile",
+      description:
+        "Return USER.md, the owner's profile for agents, or only the traits related to a topic.",
+      inputSchema: toolSchemaOf(ProfileInput),
+      outputSchema: toolSchemaOf(ProfileOutput),
       annotations: READ_ONLY,
     },
     (input) => watashiProfile(input).pipe(runTool({ count: one })),
@@ -102,6 +87,6 @@ export const registerWatashiTools =
       server,
       registerMemoryWrite(runTool),
       registerMemoryRead(runTool),
-      registerSearch(runTool),
+      registerMemoryRevise(runTool),
       registerProfile(runTool),
     );

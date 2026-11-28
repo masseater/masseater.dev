@@ -42,7 +42,7 @@ const Retract = Schema.Literal(true).annotate({
 });
 
 const RestoreTo = RevisionNumber.annotate({
-  description: "Revision from life_read with revisions: true",
+  description: "Revision number from life_recall, which lists revisions when you pass a ref",
 });
 
 const ChangeFields = Schema.Struct({
