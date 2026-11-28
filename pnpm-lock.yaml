@@ -2257,6 +2257,9 @@ importers:
       '@masseater.dev/daw-view':
         specifier: workspace:*
         version: link:../../libs/daw-view
+      '@masseater.dev/entry-markdown':
+        specifier: workspace:*
+        version: link:../../libs/entry-markdown
       '@masseater.dev/fumx-studio':
         specifier: workspace:*
         version: link:../../libs/fumx-studio
@@ -2351,9 +2354,6 @@ importers:
       '@masseater.dev/d1-test':
         specifier: workspace:*
         version: link:../../libs/d1-test
-      '@mdx-js/rollup':
-        specifier: 'catalog:'
-        version: 3.1.1(rollup@4.64.5)(supports-color@10.2.2)
       '@r_masseater/intent-book':
         specifier: 'catalog:'
         version: 0.3.5(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))(supports-color@10.2.2)
@@ -2363,12 +2363,6 @@ importers:
       '@resvg/resvg-js':
         specifier: 'catalog:'
         version: 2.6.2
-      '@shikijs/rehype':
-        specifier: 'catalog:'
-        version: 4.6.0
-      '@stefanprobst/rehype-extract-toc':
-        specifier: 'catalog:'
-        version: 3.0.0
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
@@ -2378,9 +2372,6 @@ importers:
       '@tanstack/react-start':
         specifier: catalog:stack
         version: 1.169.7(@rspack/core@2.3.0(@swc/helpers@0.5.23))(@vitejs/plugin-rsc@0.5.39(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(esbuild@0.28.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.2.16)(rollup@4.64.5)(supports-color@10.2.2)(webpack@5.105.0(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32)(uglify-js@3.19.3))
-      '@types/hast':
-        specifier: 'catalog:'
-        version: 3.0.5
       '@types/mdast':
         specifier: 'catalog:'
         version: 4.0.4
@@ -2426,9 +2417,6 @@ importers:
       naga-wasm:
         specifier: 'catalog:'
         version: 30.2.0
-      rehype-slug:
-        specifier: 'catalog:'
-        version: 6.0.0
       remark-directive:
         specifier: 'catalog:'
         version: 4.0.0(supports-color@10.2.2)
@@ -2438,9 +2426,6 @@ importers:
       remark-gfm:
         specifier: 'catalog:'
         version: 4.0.1(supports-color@10.2.2)
-      remark-mdx-frontmatter:
-        specifier: 'catalog:'
-        version: 6.0.0
       remark-parse:
         specifier: 'catalog:'
         version: 11.0.0(supports-color@10.2.2)
@@ -2450,18 +2435,12 @@ importers:
       sequoia-cli:
         specifier: 'catalog:'
         version: 0.5.8(supports-color@10.2.2)(typescript@7.1.0-beta)
-      simple-git:
-        specifier: 'catalog:'
-        version: 4.1.0(supports-color@10.2.2)
       typescript:
         specifier: catalog:stack
         version: 7.1.0-beta
       unified:
         specifier: 'catalog:'
         version: 11.0.5
-      vfile:
-        specifier: 'catalog:'
-        version: 6.0.3
       vite:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)'
@@ -2541,6 +2520,9 @@ importers:
       '@masseater.dev/cloudflare-account':
         specifier: workspace:*
         version: link:../../infra/cloudflare-account
+      '@masseater.dev/start-site':
+        specifier: workspace:*
+        version: link:../../infra/start-site
       '@r_masseater/web-vitals-flow':
         specifier: workspace:*
         version: link:../../libs/web-vitals-flow
@@ -2565,9 +2547,6 @@ importers:
       lapse:
         specifier: workspace:*
         version: link:../../libs/lapse
-      node-html-parser:
-        specifier: 'catalog:'
-        version: 9.0.7
       typescript:
         specifier: catalog:stack
         version: 7.1.0-beta
@@ -2690,6 +2669,106 @@ importers:
       typescript:
         specifier: catalog:stack
         version: 7.1.0-beta
+      vite:
+        specifier: 'catalog:'
+        version: '@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)'
+      vite-plus:
+        specifier: catalog:stack
+        version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
+
+  apps/sloppedia:
+    dependencies:
+      '@effect/atom-react':
+        specifier: catalog:stack
+        version: 4.1.7(effect@4.1.7)(react@19.3.1)(scheduler@0.28.0)
+      '@masseater.dev/cloudflare-account':
+        specifier: workspace:*
+        version: link:../../infra/cloudflare-account
+      '@masseater.dev/entry-markdown':
+        specifier: workspace:*
+        version: link:../../libs/entry-markdown
+      '@masseater.dev/sloppedia':
+        specifier: workspace:*
+        version: link:../../libs/sloppedia
+      '@masseater.dev/start-shell':
+        specifier: workspace:*
+        version: link:../../libs/start-shell
+      '@masseater.dev/ui':
+        specifier: workspace:*
+        version: link:../../libs/ui
+      '@tanstack/react-query':
+        specifier: catalog:stack
+        version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
+      '@tanstack/react-router':
+        specifier: 'catalog:'
+        version: 1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-start':
+        specifier: catalog:stack
+        version: 1.169.7(@rspack/core@2.3.0(@swc/helpers@0.5.23))(@vitejs/plugin-rsc@0.5.39(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(esbuild@0.28.1)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.2.16)(rollup@4.64.5)(supports-color@10.2.2)(webpack@5.105.0(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.32)(uglify-js@3.19.3))
+      effect:
+        specifier: catalog:stack
+        version: 4.1.7
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      security-headers:
+        specifier: workspace:*
+        version: link:../../libs/security-headers
+      tailwindcss:
+        specifier: catalog:stack
+        version: 4.3.5
+      tw-animate-css:
+        specifier: 'catalog:'
+        version: 1.4.0
+    devDependencies:
+      '@alchemy.run/cloudflare':
+        specifier: catalog:stack
+        version: 2.0.0-beta.87(@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(alchemy@2.0.0-beta.87(@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.1.7)(ws@8.22.1))(effect@4.1.7)
+      '@cloudflare/workers-types':
+        specifier: 'catalog:'
+        version: 5.20261125.1
+      '@effect/tsgo':
+        specifier: catalog:stack
+        version: 0.73.7
+      '@masseater.dev/start-site':
+        specifier: workspace:*
+        version: link:../../infra/start-site
+      '@types/mdast':
+        specifier: 'catalog:'
+        version: 4.0.4
+      '@types/mdx':
+        specifier: 'catalog:'
+        version: 2.0.14
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.3)
+      '@vitejs/plugin-react':
+        specifier: 'catalog:'
+        version: 6.3.0(@rolldown/plugin-babel@0.2.4(@babel/core@8.1.0)(@babel/runtime@7.29.7)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(rolldown@1.2.16))(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
+      '@vitejs/plugin-rsc':
+        specifier: 'catalog:'
+        version: 0.5.39(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      alchemy:
+        specifier: catalog:stack
+        version: 2.0.0-beta.87(@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.1.7)(ws@8.22.1)
+      mdast-util-mdx-jsx:
+        specifier: 'catalog:'
+        version: 3.2.2(supports-color@10.2.2)
+      remark-parse:
+        specifier: 'catalog:'
+        version: 11.0.0(supports-color@10.2.2)
+      typescript:
+        specifier: catalog:stack
+        version: 7.1.0-beta
+      unified:
+        specifier: 'catalog:'
+        version: 11.0.5
       vite:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)'
@@ -3570,6 +3649,9 @@ importers:
       effect:
         specifier: catalog:stack
         version: 4.1.7
+      node-html-parser:
+        specifier: 'catalog:'
+        version: 9.0.7
       security-headers:
         specifier: workspace:*
         version: link:../../libs/security-headers
@@ -3821,6 +3903,82 @@ importers:
       '@r_masseater/msch':
         specifier: 'catalog:'
         version: 0.71.0(7010425be94a577d4daf51644abc8746)
+      vite-plus:
+        specifier: catalog:stack
+        version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
+
+  libs/entry-markdown:
+    dependencies:
+      '@mdx-js/rollup':
+        specifier: 'catalog:'
+        version: 3.1.1(rollup@4.64.5)(supports-color@10.2.2)
+      '@shikijs/rehype':
+        specifier: 'catalog:'
+        version: 4.6.0
+      '@stefanprobst/rehype-extract-toc':
+        specifier: 'catalog:'
+        version: 3.0.0
+      effect:
+        specifier: catalog:stack
+        version: 4.1.7
+      radix-ui:
+        specifier: catalog:stack
+        version: 1.8.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      rehype-slug:
+        specifier: 'catalog:'
+        version: 6.0.0
+      remark-frontmatter:
+        specifier: 'catalog:'
+        version: 5.0.0(supports-color@10.2.2)
+      remark-gfm:
+        specifier: 'catalog:'
+        version: 4.0.1(supports-color@10.2.2)
+      remark-mdx-frontmatter:
+        specifier: 'catalog:'
+        version: 6.0.0
+      simple-git:
+        specifier: 'catalog:'
+        version: 4.1.0(supports-color@10.2.2)
+      tw-animate-css:
+        specifier: 'catalog:'
+        version: 1.4.0
+    devDependencies:
+      '@tailwindcss/vite':
+        specifier: 'catalog:'
+        version: 4.3.5(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
+      '@types/hast':
+        specifier: 'catalog:'
+        version: 3.0.5
+      '@types/mdast':
+        specifier: 'catalog:'
+        version: 4.0.4
+      '@types/mdx':
+        specifier: 'catalog:'
+        version: 2.0.14
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      mdast-util-directive:
+        specifier: 'catalog:'
+        version: 3.2.1(supports-color@10.2.2)
+      mdast-util-mdx-jsx:
+        specifier: 'catalog:'
+        version: 3.2.2(supports-color@10.2.2)
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      tailwindcss:
+        specifier: catalog:stack
+        version: 4.3.5
+      typescript:
+        specifier: catalog:stack
+        version: 7.1.0-beta
+      unified:
+        specifier: 'catalog:'
+        version: 11.0.5
+      vfile:
+        specifier: 'catalog:'
+        version: 6.0.3
       vite-plus:
         specifier: catalog:stack
         version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)

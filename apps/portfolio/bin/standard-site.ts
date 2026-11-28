@@ -1,5 +1,7 @@
 import { runMain } from "@effect/platform-node/NodeRuntime";
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
+import { entryDates } from "@masseater.dev/entry-markdown/git-date";
+import type { Dates } from "@masseater.dev/entry-markdown/git-date";
 import {
   Array as Arr,
   Effect,
@@ -16,8 +18,6 @@ import {
 import type { PlatformError } from "effect/PlatformError";
 import { parse, stringify } from "yaml";
 
-import { entryDates } from "#/app/vite/markdown/remark-git-date.ts";
-import type { Dates } from "#/app/vite/markdown/remark-git-date.ts";
 import { Frontmatter } from "#/entities/entry/index.server.ts";
 
 const SOURCE_DIR = "content/slog";

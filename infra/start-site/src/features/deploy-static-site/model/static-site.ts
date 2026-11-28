@@ -19,3 +19,17 @@ export const startStaticSite = Effect.fn("startStaticSite")(function* startStati
     dev: { command: "vp dev" },
   });
 });
+
+export const startHostSite = Effect.fn("startHostSite")(function* startHostSite(host: string) {
+  return yield* Website.StaticSite("Web", {
+    env: { VITE_CF_BEACON_TOKEN: CF_BEACON_TOKEN },
+    compatibility: COMPATIBILITY,
+    logpush: true,
+    domain: host,
+    workersDev: false,
+    command: "vp run build",
+    outdir: "dist/client",
+    assets: { htmlHandling: "auto-trailing-slash", notFoundHandling: "404-page" },
+    dev: { command: "vp dev" },
+  });
+});

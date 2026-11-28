@@ -1,5 +1,5 @@
 import type { Html } from "@effect/ui/html";
-import { portfolio } from "@masseater.dev/ui/portfolio";
+import { portfolio, sectionUrl } from "@masseater.dev/ui/portfolio";
 import { toWavyLetters } from "@masseater.dev/ui/to-wavy-letters";
 import type { WavyLetter } from "@masseater.dev/ui/to-wavy-letters";
 import { Array as Arr, Record as Rec, String as Str, pipe } from "effect";
@@ -55,7 +55,7 @@ const SectionLink = <Msg>(
   html.li.key(category).children(
     html.a
       .class("stage-link px-2 py-3")
-      .attrs({ href: `${portfolio.url}/${category}/` })
+      .attrs({ href: sectionUrl(category) })
       .children(html.span.style({ viewTransitionName: `category-${category}` }).children(title)),
   );
 

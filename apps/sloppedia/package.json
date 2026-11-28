@@ -1,0 +1,46 @@
+{
+  "name": "sloppedia",
+  "version": "0.0.0",
+  "private": true,
+  "description": "sloppedia.masseater.dev, the owner's personal encyclopedia written in Markdown and shown in a Wikipedia style.",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "dependencies": {
+    "@effect/atom-react": "catalog:stack",
+    "@masseater.dev/cloudflare-account": "workspace:*",
+    "@masseater.dev/entry-markdown": "workspace:*",
+    "@masseater.dev/sloppedia": "workspace:*",
+    "@masseater.dev/start-shell": "workspace:*",
+    "@masseater.dev/ui": "workspace:*",
+    "@tanstack/react-query": "catalog:stack",
+    "@tanstack/react-router": "catalog:",
+    "@tanstack/react-start": "catalog:stack",
+    "effect": "catalog:stack",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "security-headers": "workspace:*",
+    "tailwindcss": "catalog:stack",
+    "tw-animate-css": "catalog:"
+  },
+  "devDependencies": {
+    "@alchemy.run/cloudflare": "catalog:stack",
+    "@cloudflare/workers-types": "catalog:",
+    "@effect/tsgo": "catalog:stack",
+    "@masseater.dev/start-site": "workspace:*",
+    "@types/mdast": "catalog:",
+    "@types/mdx": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "@vitejs/plugin-rsc": "catalog:",
+    "alchemy": "catalog:stack",
+    "mdast-util-mdx-jsx": "catalog:",
+    "remark-parse": "catalog:",
+    "typescript": "catalog:stack",
+    "unified": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:stack"
+  }
+}
