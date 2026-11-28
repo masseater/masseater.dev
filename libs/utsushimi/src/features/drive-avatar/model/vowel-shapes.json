@@ -1,0 +1,52 @@
+{
+  "a": {
+    "open": 0.85,
+    "width": 1.05,
+    "offset": 0,
+    "lift": 0.15,
+    "round": 0,
+    "top": 0,
+    "point": 0,
+    "teeth": 0
+  },
+  "i": {
+    "open": 0.3,
+    "width": 1.2,
+    "offset": 0,
+    "lift": 0.3,
+    "round": 0,
+    "top": 0,
+    "point": 0,
+    "teeth": 1
+  },
+  "u": {
+    "open": 0.32,
+    "width": 0.5,
+    "offset": 0,
+    "lift": 0.3,
+    "round": 1,
+    "top": 0,
+    "point": 0,
+    "teeth": 0
+  },
+  "e": {
+    "open": 0.4,
+    "width": 1.2,
+    "offset": 0,
+    "lift": 0.2,
+    "round": 0,
+    "top": 0,
+    "point": 0,
+    "teeth": 0
+  },
+  "o": {
+    "open": 0.75,
+    "width": 0.62,
+    "offset": 0,
+    "lift": 0.2,
+    "round": 1,
+    "top": 0,
+    "point": 0,
+    "teeth": 0
+  }
+}

@@ -28,6 +28,7 @@ catalog:
   "@tanstack/router-core": 1.171.39
   quicktype-core: 26.0.0
   "@mediapipe/tasks-vision": 1.2.3
+  twgl.js: 7.0.0
   cborg: 7.0.0
   msw: 3.0.7
   reflect-metadata: 0.2.2
