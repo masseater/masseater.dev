@@ -1,3 +1,4 @@
+import { BOLD, JAPANESE, LATIN } from "@masseater.dev/og-card/render";
 import { backdropPalette } from "@masseater.dev/ui/backdrop-palette";
 import { loadDefaultJapaneseParser } from "budoux";
 import { Array as Arr, String as Str, pipe } from "effect";
@@ -8,10 +9,6 @@ import { categoryMeta } from "#/entities/entry/index.server.ts";
 import type { Category } from "#/entities/entry/index.server.ts";
 import { sectionMeta, sections, site } from "#/shared/config/index.ts";
 
-export const BOLD = 700;
-export const REGULAR = 400;
-export const LATIN = "Noto Sans JP Latin";
-export const JAPANESE = "Noto Sans JP";
 const TITLE_LINES = 4;
 const TITLE_LINE_HEIGHT = 1.4;
 const LONG_TITLE = 32;

@@ -1038,6 +1038,9 @@ importers:
       '@masseater.dev/fumx-studio':
         specifier: workspace:*
         version: link:../../libs/fumx-studio
+      '@masseater.dev/og-card':
+        specifier: workspace:*
+        version: link:../../libs/og-card
       '@masseater.dev/start-shell':
         specifier: workspace:*
         version: link:../../libs/start-shell
@@ -2015,6 +2018,9 @@ importers:
       '@masseater.dev/cloudflare-account':
         specifier: workspace:*
         version: link:../../infra/cloudflare-account
+      '@masseater.dev/og-card':
+        specifier: workspace:*
+        version: link:../../libs/og-card
       '@masseater.dev/ui':
         specifier: workspace:*
         version: link:../../libs/ui
@@ -2379,6 +2385,9 @@ importers:
       '@masseater.dev/entry-markdown':
         specifier: workspace:*
         version: link:../../libs/entry-markdown
+      '@masseater.dev/og-card':
+        specifier: workspace:*
+        version: link:../../libs/og-card
       '@masseater.dev/sloppedia':
         specifier: workspace:*
         version: link:../../libs/sloppedia
@@ -2473,9 +2482,6 @@ importers:
       '@r_masseater/intent-book':
         specifier: 'catalog:'
         version: 0.3.5(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))(supports-color@10.2.2)
-      '@resvg/resvg-js':
-        specifier: 'catalog:'
-        version: 2.6.2
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
@@ -2542,9 +2548,6 @@ importers:
       remark-parse:
         specifier: 'catalog:'
         version: 11.0.0(supports-color@10.2.2)
-      satori:
-        specifier: 'catalog:'
-        version: 0.63.2
       sequoia-cli:
         specifier: 'catalog:'
         version: 0.5.8(supports-color@10.2.2)(typescript@7.1.0-beta)
@@ -2803,6 +2806,9 @@ importers:
       '@masseater.dev/entry-markdown':
         specifier: workspace:*
         version: link:../../libs/entry-markdown
+      '@masseater.dev/og-card':
+        specifier: workspace:*
+        version: link:../../libs/og-card
       '@masseater.dev/sloppedia':
         specifier: workspace:*
         version: link:../../libs/sloppedia
@@ -4481,6 +4487,43 @@ importers:
       effect:
         specifier: catalog:stack
         version: 4.1.7
+
+  libs/og-card:
+    dependencies:
+      '@fontsource/noto-sans-jp':
+        specifier: 'catalog:'
+        version: 5.3.1
+      '@fontsource/noto-serif-jp':
+        specifier: 'catalog:'
+        version: 5.3.1
+      '@resvg/resvg-js':
+        specifier: 'catalog:'
+        version: 2.6.2
+      effect:
+        specifier: catalog:stack
+        version: 4.1.7
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      satori:
+        specifier: 'catalog:'
+        version: 0.63.2
+    devDependencies:
+      '@effect/platform-node':
+        specifier: 'catalog:'
+        version: 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      lapse:
+        specifier: workspace:*
+        version: link:../lapse
+      typescript:
+        specifier: catalog:stack
+        version: 7.1.0-beta
+      vite-plus:
+        specifier: catalog:stack
+        version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
 
   libs/owner-auth:
     dependencies:

@@ -11,6 +11,7 @@
     "@alchemy.run/cloudflare": "catalog:stack",
     "@cloudflare/workers-types": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
+    "@masseater.dev/og-card": "workspace:*",
     "@masseater.dev/ui": "workspace:*",
     "alchemy": "catalog:stack",
     "effect": "catalog:stack",

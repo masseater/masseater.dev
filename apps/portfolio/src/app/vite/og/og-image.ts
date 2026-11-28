@@ -1,55 +1,20 @@
-import { Resvg } from "@resvg/resvg-js";
+import { loadFonts, renderPng, sansFontFiles } from "@masseater.dev/og-card/render";
 import { Array as Arr, Effect, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
 import { Base64 } from "effect/encoding";
 import type { ReactNode } from "react";
-import satori from "satori";
-import type { Font } from "satori";
 import type { Plugin } from "vite-plus";
 import { parse } from "yaml";
 
 import { categories, entryOgImagePath } from "#/entities/entry/index.server.ts";
 import { site } from "#/shared/config/index.ts";
 
-import {
-  BOLD,
-  JAPANESE,
-  LATIN,
-  REGULAR,
-  cardBackdropElement,
-  cardElement,
-  siteElement,
-} from "./og-card.ts";
+import { cardBackdropElement, cardElement, siteElement } from "./og-card.ts";
 import type { Card, CardArt } from "./og-card.ts";
 
 const CLIENT_ENVIRONMENT = "client";
 const FRONTMATTER = /^---\n(?<yaml>[\s\S]*?)\n---/u;
 const MARKDOWN = /\.md$/u;
 const LEADING_SLASH = /^\//u;
-
-const fontFiles = [
-  {
-    name: LATIN,
-    weight: BOLD,
-    url: import.meta.resolve("@fontsource/noto-sans-jp/files/noto-sans-jp-latin-700-normal.woff"),
-  },
-  {
-    name: JAPANESE,
-    weight: BOLD,
-    url: import.meta
-      .resolve("@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-700-normal.woff"),
-  },
-  {
-    name: LATIN,
-    weight: REGULAR,
-    url: import.meta.resolve("@fontsource/noto-sans-jp/files/noto-sans-jp-latin-400-normal.woff"),
-  },
-  {
-    name: JAPANESE,
-    weight: REGULAR,
-    url: import.meta
-      .resolve("@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-400-normal.woff"),
-  },
-] as const;
 
 const OgFrontmatter = Schema.Struct({ title: Schema.String, published: Schema.Boolean });
 
@@ -112,21 +77,6 @@ const cardsOf = (source: Source): Effect.Effect<readonly Card[]> =>
     Effect.map(Arr.getSomes),
   );
 
-const fontsOf = (source: Source): Effect.Effect<readonly Font[]> =>
-  Effect.forEach(
-    fontFiles,
-    ({ name, weight, url }) =>
-      Effect.promise(() => source.readFile(decodeURIComponent(new URL(url).pathname))).pipe(
-        Effect.map((bytes) => ({
-          name,
-          data: new Uint8Array(bytes).buffer,
-          weight,
-          style: "normal" as const,
-        })),
-      ),
-    { concurrency: 1 },
-  );
-
 const dataUrlOf = (png: Uint8Array): string => `data:image/png;base64,${Base64.encode(png)}`;
 
 const avatarOf = (source: Source): Effect.Effect<string> =>
@@ -150,18 +100,16 @@ const itemsOf =
 
 const renderCards = (source: Source): Effect.Effect<readonly Png[]> =>
   Effect.all(
-    { cards: cardsOf(source), avatar: avatarOf(source), fonts: fontsOf(source) },
+    {
+      cards: cardsOf(source),
+      avatar: avatarOf(source),
+      fonts: loadFonts({ files: sansFontFiles, readFile: source.readFile }),
+    },
     { concurrency: 1 },
   ).pipe(
     Effect.flatMap(({ cards, avatar, fonts }) => {
       const pngOf = (element: ReactNode): Effect.Effect<Uint8Array> =>
-        Effect.promise(() =>
-          satori(element, {
-            width: site.ogImage.width,
-            height: site.ogImage.height,
-            fonts: [...fonts],
-          }),
-        ).pipe(Effect.map((svg) => new Resvg(svg).render().asPng()));
+        renderPng({ fonts, element });
       return pngOf(cardBackdropElement).pipe(
         Effect.map((png) => itemsOf(cards)({ avatar, backdrop: dataUrlOf(png) })),
         Effect.flatMap((items) =>

@@ -1,3 +1,4 @@
+import { ogImageMeta } from "@masseater.dev/og-card/head";
 import { rootHeadOf } from "@masseater.dev/start-shell/page-head";
 import { beaconScripts } from "@masseater.dev/ui/web-analytics";
 import type { QueryClient } from "@tanstack/react-query";
@@ -15,7 +16,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       name: site.name,
       description: site.description,
       stylesheet: appCss,
-      extra: [],
+      extra: ogImageMeta({ origin: site.url, alt: site.name }),
     }),
     scripts: beaconScripts(import.meta.env["VITE_CF_BEACON_TOKEN"]),
   }),
