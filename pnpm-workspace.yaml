@@ -70,14 +70,14 @@ catalog:
   "@modelcontextprotocol/server": 2.4.0
   auth: 1.7.28
   "@r_masseater/github-workflow": 0.1.1
-  "@r_masseater/h56m": 0.3.3
+  "@r_masseater/h56m": 0.3.4
   "@r_masseater/i68": 0.2.4
   "@r_masseater/intent-book": 0.3.5
   "@r_masseater/mapped-import": 0.1.0
-  "@r_masseater/msch": 0.76.0
+  "@r_masseater/msch": 0.77.1
   "@r_masseater/node-main": 0.2.1
   "@r_masseater/song-format": 0.2.4
-  "@r_masseater/vite-plus-adopt": 0.20.1
+  "@r_masseater/vite-plus-adopt": 0.20.2
   "@r_masseater/vitest-otlp": 0.2.2
   "@discordjs/voice": 0.19.2
   "@snazzah/davey": 0.2.0
