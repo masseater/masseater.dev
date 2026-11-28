@@ -3887,9 +3887,6 @@ importers:
       '@plussub/srt-vtt-parser':
         specifier: 'catalog:'
         version: 2.0.5
-      '@r_masseater/node-main':
-        specifier: 'catalog:'
-        version: 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       ass-compiler:
         specifier: 'catalog:'
         version: 0.1.16
@@ -3957,6 +3954,9 @@ importers:
         specifier: 'catalog:'
         version: 2.9.1
     devDependencies:
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@tesseract.js-data/eng':
         specifier: 'catalog:'
         version: 1.0.0
@@ -4664,9 +4664,6 @@ importers:
 
   libs/web-vitals-flow:
     dependencies:
-      '@r_masseater/node-main':
-        specifier: 'catalog:'
-        version: 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       chrome-launcher:
         specifier: 'catalog:'
         version: 1.2.3(supports-color@10.2.2)
@@ -4680,6 +4677,9 @@ importers:
       '@effect/platform-node':
         specifier: 'catalog:'
         version: 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/vitest-otlp':
         specifier: 'catalog:'
         version: 0.2.2(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
@@ -4697,10 +4697,6 @@ importers:
         version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=46614ca508b21a245c476793d1566873ef790db12a683a22be27931a80574868)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
 
   libs/workers-tracing:
-    dependencies:
-      '@r_masseater/node-main':
-        specifier: 'catalog:'
-        version: 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
     devDependencies:
       '@alchemy.run/cloudflare':
         specifier: catalog:stack
@@ -4711,6 +4707,9 @@ importers:
       '@distilled.cloud/cloudflare':
         specifier: catalog:stack
         version: 1.0.0-rc.20(effect@4.1.7)
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/vite-plus-adopt':
         specifier: 'catalog:'
         version: 0.18.0(29e3539338fe4f707606797808a82946)

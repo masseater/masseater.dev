@@ -43,13 +43,13 @@
     "provenance": true
   },
   "dependencies": {
-    "@r_masseater/node-main": "catalog:",
     "chrome-launcher": "catalog:",
     "lighthouse": "catalog:",
     "puppeteer-core": "catalog:"
   },
   "devDependencies": {
     "@effect/platform-node": "catalog:",
+    "@r_masseater/node-main": "catalog:",
     "@r_masseater/vitest-otlp": "catalog:",
     "@types/node": "catalog:",
     "effect": "catalog:stack",
@@ -57,6 +57,7 @@
     "vite-plus": "catalog:stack"
   },
   "peerDependencies": {
+    "@r_masseater/node-main": "^0.2.1",
     "effect": "^4.1.2"
   },
   "engines": {
