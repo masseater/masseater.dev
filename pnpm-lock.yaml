@@ -3776,6 +3776,9 @@ importers:
         specifier: catalog:stack
         version: 4.1.7
     devDependencies:
+      '@effect/vitest':
+        specifier: 'catalog:'
+        version: 4.1.7(effect@4.1.7)(vitest@5.1.2)
       miniflare:
         specifier: 'catalog:'
         version: 4.20260730.0(@types/node@26.6.10)
