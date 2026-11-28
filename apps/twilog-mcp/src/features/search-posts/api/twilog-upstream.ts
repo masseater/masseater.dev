@@ -8,17 +8,17 @@ import { Array as Arr, Effect, Option, Record as Rec, Schema, pipe } from "effec
 
 import { SERVER_NAME } from "#/shared/config/index.ts";
 
-import type { SearchRequest } from "./search-input.ts";
+import type { UpstreamRequest } from "./search-input.ts";
 import { PostsJson } from "./twilog-posts.ts";
 import type { TwilogPosts } from "./twilog-posts.ts";
 
 export type PostsRequest = Readonly<{
   account: TwilogAccount;
   accessToken: string;
-  request: SearchRequest;
+  request: UpstreamRequest;
 }>;
 
-type Field = Exclude<keyof SearchRequest, "accounts">;
+type Field = keyof UpstreamRequest;
 
 type ArgumentValue = string | number | boolean;
 
@@ -40,14 +40,14 @@ const ARGUMENT_NAMES = {
 const fail = failedAt("twilog-mcp");
 
 const argumentOf =
-  (request: SearchRequest) =>
+  (request: UpstreamRequest) =>
   ([field, name]: readonly [Field, string]): readonly ArgumentEntry[] =>
     pipe(
       Option.fromNullishOr(request[field]),
       Option.match({ onNone: () => [], onSome: (value) => [[name, value] as const] }),
     );
 
-const upstreamArguments = (request: SearchRequest): Readonly<Record<string, ArgumentValue>> =>
+const upstreamArguments = (request: UpstreamRequest): Readonly<Record<string, ArgumentValue>> =>
   pipe(Rec.toEntries(ARGUMENT_NAMES), Arr.flatMap(argumentOf(request)), Rec.fromEntries);
 
 type ToolResult = Readonly<{ content: readonly ContentBlock[]; isError?: boolean | undefined }>;
@@ -81,7 +81,7 @@ const connected = (posts: PostsRequest): Effect.Effect<Client, UpstreamFailed> =
 
 const called = (
   client: Client,
-  request: SearchRequest,
+  request: UpstreamRequest,
 ): Effect.Effect<ToolResult, UpstreamFailed> =>
   Effect.tryPromise({
     try: () => client.callTool({ name: TOOL, arguments: upstreamArguments(request) }),

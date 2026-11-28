@@ -2,8 +2,7 @@ import { afterAll, expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, pipe } from "effect";
 
 import { SCAN_LIMIT } from "#/entities/life-record/index.server.ts";
-import { watashiSearch } from "#/features/manage-memory/index.test.support.ts";
-import { routeLifeRead, writeLife } from "#/features/record-life/index.test.support.ts";
+import { lifeRecall, routeLifeRead, writeLife } from "#/features/record-life/index.test.support.ts";
 
 import { closeDatabase, resetDatabase, provided, sql } from "./d1.test.support.ts";
 
@@ -77,7 +76,7 @@ it.effect("読み取りが走査の上限に届いたら、結果で知らせる
       yield* writeLife(writer)([{ record: "todo", source: "said", title: "filler の次" }]);
       const beyond = yield* routeLifeRead({ record: "todo" });
       expect(beyond).toMatchObject({ total: SCAN_LIMIT, ...SCAN_NOTICE });
-      const found = yield* watashiSearch({ query: "filler" });
+      const found = yield* lifeRecall({ question: "filler" });
       expect(found).toMatchObject(SCAN_NOTICE);
     }),
   ),

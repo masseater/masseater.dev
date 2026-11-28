@@ -2,6 +2,8 @@ export const SITE_HOST = "sundries.masseater.dev";
 
 export const MCP_PATH = "/mcp";
 
+export const ROUTINE_PATH = "/routine/mcp";
+
 export const MCP_URL = `https://${SITE_HOST}${MCP_PATH}`;
 
 export const SERVER_NAME = "sundries";

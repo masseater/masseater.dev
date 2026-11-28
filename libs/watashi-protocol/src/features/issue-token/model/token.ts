@@ -2,7 +2,13 @@ import { Schema } from "effect";
 
 export const TOKENS_PATH = "/api/tokens";
 
-export const TOKEN_SCOPES = ["conversation:write", "memory:write"] as const;
+export const CONVERSATION_WRITE_SCOPE = "conversation:write";
+
+export const MEMORY_WRITE_SCOPE = "memory:write";
+
+export const MCP_READ_SCOPE = "mcp:read";
+
+export const TOKEN_SCOPES = [CONVERSATION_WRITE_SCOPE, MEMORY_WRITE_SCOPE, MCP_READ_SCOPE] as const;
 
 export const API_TOKEN_PREFIX = "wat_";
 

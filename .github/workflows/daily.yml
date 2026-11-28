@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "30 23 * * *"
   workflow_dispatch:
+    inputs:
+      only:
+        description: Run only the job with this key, such as monkey-test. Empty runs every job.
+        type: string
+        default: ""
 
 permissions: {}
 
@@ -26,7 +31,9 @@ jobs:
         with:
           native: "false"
       - id: packages
-        run: vp run -r task-packages daily
+        run: vp run -r task-packages daily --only "$ONLY"
+        env:
+          ONLY: ${{ inputs.only }}
 
   run:
     needs: plan

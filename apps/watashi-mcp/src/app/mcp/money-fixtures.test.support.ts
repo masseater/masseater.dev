@@ -1,6 +1,6 @@
 import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 
-import { decoded, value, write, read } from "./money-client.test.support.ts";
+import { decoded, importCsv, read, settings } from "./money-client.test.support.ts";
 
 export type Row = typeof RowSchema.Type;
 
@@ -68,11 +68,11 @@ const imported = decoded(ImportedSchema);
 export const page = decoded(PageSchema);
 
 export const setUpAccounts = Effect.gen(function* setUpAccounts() {
-  yield* value(write("account"))({ id: "bank", name: "銀行", class: "current-asset" });
-  yield* value(write("account"))({ id: "card", name: "カード", class: "current-liability" });
+  yield* settings("account")({ id: "bank", name: "銀行", class: "current-asset" });
+  yield* settings("account")({ id: "card", name: "カード", class: "current-liability" });
 });
 
-export const importBank = imported(write("import_csv"))({
+export const importBank = imported(importCsv)({
   account: "bank",
   source: "bank.csv",
   csv: BANK_CSV,
@@ -80,7 +80,7 @@ export const importBank = imported(write("import_csv"))({
   columns: BANK_COLUMNS,
 });
 
-export const importCard = imported(write("import_csv"))({
+export const importCard = imported(importCsv)({
   account: "card",
   source: "card.csv",
   csv: CARD_CSV,

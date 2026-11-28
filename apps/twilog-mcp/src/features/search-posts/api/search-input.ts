@@ -3,7 +3,11 @@ import { Schema } from "effect";
 
 const DATE = /^20\d{6}$/u;
 
-const FIRST_PAGE = 1;
+const MIN_LIMIT = 1;
+
+const MAX_LIMIT = 100;
+
+export const DEFAULT_LIMIT = 20;
 
 const Account = Schema.Literals(TWILOG_ACCOUNTS);
 
@@ -11,8 +15,10 @@ const Timeline = Schema.Literals(["tweets", "likes", "bookmarks"]);
 
 const Day = Schema.String.check(Schema.isPattern(DATE));
 
-const Page = Schema.Int.check(Schema.isGreaterThanOrEqualTo(FIRST_PAGE)).annotate({
-  description: "Page number, applied to each account. Each account reports its own maxPage.",
+const Limit = Schema.Int.check(
+  Schema.isBetween({ minimum: MIN_LIMIT, maximum: MAX_LIMIT }),
+).annotate({
+  description: `Posts returned per account per call. Defaults to ${DEFAULT_LIMIT}.`,
 });
 
 export const SearchInput = Schema.Struct({
@@ -31,7 +37,19 @@ export const SearchInput = Schema.Struct({
   timeline: Schema.optionalKey(
     Timeline.annotate({ description: "Which timeline to read. Defaults to tweets." }),
   ),
-  page: Schema.optionalKey(Page),
+  limit: Schema.optionalKey(Limit),
+  cursor: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "The nextCursor of the previous call, to read the posts after it. Repeat the other fields unchanged.",
+    }),
+  ),
+  detail: Schema.optionalKey(
+    Schema.Literals(["concise", "full"]).annotate({
+      description:
+        "concise returns the text, date, link and author of each post. full adds the author's name, images and whether it is the account's own post. Defaults to concise.",
+    }),
+  ),
   startDate: Schema.optionalKey(
     Day.annotate({ description: "First day to include, as YYYYMMDD." }),
   ),
@@ -42,3 +60,9 @@ export const SearchInput = Schema.Struct({
 });
 
 export type SearchRequest = typeof SearchInput.Type;
+
+export type UpstreamRequest = Readonly<
+  Pick<SearchRequest, "keyword" | "timeline" | "startDate" | "endDate" | "includeRetweets"> & {
+    page: number;
+  }
+>;

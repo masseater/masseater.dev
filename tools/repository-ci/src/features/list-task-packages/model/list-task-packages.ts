@@ -10,10 +10,12 @@ import {
   String as Str,
   pipe,
 } from "effect";
-import { Argument, Command } from "effect/cli";
+import { Argument, Command, Flag } from "effect/cli";
 
 import { nameOf, workspace } from "#/entities/workspace/index.ts";
 import type { Tasks } from "#/entities/workspace/index.ts";
+
+import { selectEntries } from "./select-entries.ts";
 
 const FINALLY = ":finally";
 const DEPLOY = ":deploy";
@@ -107,24 +109,27 @@ const entriesOf = Effect.fn("entriesOf")(function* entriesOf(
   return [entryOf(NO_ITEM)];
 });
 
-const command = Command.make("task-packages", { task: Argument.String("task") }, ({ task }) =>
-  Effect.gen(function* taskPackages() {
-    const { workspaceRoot, tasks } = yield* workspace;
-    const defining = pipe(
-      Rec.values(tasks),
-      Arr.filter(({ name }) => name === task),
-      Arr.map(({ package: directory }) => directory),
-    );
-    const found = yield* Effect.forEach(
-      defining,
-      (directory) => entriesOf({ root: workspaceRoot, tasks }, task, directory),
-      {
-        concurrency: 1,
-      },
-    );
-    const entries = yield* Schema.encodeEffect(Entries)(Arr.flatten(found));
-    yield* writeOutputs({ packages: entries });
-  }),
+const command = Command.make(
+  "task-packages",
+  { task: Argument.String("task"), only: Flag.String("only").pipe(Flag.withDefault(NO_ITEM)) },
+  ({ task, only }) =>
+    Effect.gen(function* taskPackages() {
+      const { workspaceRoot, tasks } = yield* workspace;
+      const defining = pipe(
+        Rec.values(tasks),
+        Arr.filter(({ name }) => name === task),
+        Arr.map(({ package: directory }) => directory),
+      );
+      const found = yield* Effect.forEach(
+        defining,
+        (directory) => entriesOf({ root: workspaceRoot, tasks }, task, directory),
+        {
+          concurrency: 1,
+        },
+      );
+      const entries = yield* Schema.encodeEffect(Entries)(selectEntries(Arr.flatten(found), only));
+      yield* writeOutputs({ packages: entries });
+    }),
 );
 
 /** @internal */

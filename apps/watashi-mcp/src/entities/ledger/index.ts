@@ -1,7 +1,13 @@
 export { BUILT_IN_RULES, CATEGORIES, CATEGORY_LABELS, flowOf, decide } from "./model/categories.ts";
 export type { Rule, Category } from "./model/categories.ts";
-export { MoneyReadInput, MoneyWriteInput } from "./api/input.ts";
-export type { MoneyRead, MoneyWrite, MoneyWriteOf } from "./api/input.ts";
+export {
+  MoneyImportInput,
+  MoneyReadInput,
+  MoneyReportInput,
+  MoneySettingsInput,
+} from "./api/input.ts";
+export type { MoneyImport, MoneyRead, MoneyReport, MoneySettings } from "./api/input.ts";
+export { MoneyImportOutput, MoneyReportOutput, MoneySettingsOutput } from "./api/tool-output.ts";
 export { fingerprints } from "./model/fingerprint.ts";
 export type { Entry, Fingerprint } from "./model/fingerprint.ts";
 export { transactions, imports } from "./api/ledger.table.ts";

@@ -1,13 +1,17 @@
 export {
+  MemoryReadToolInput,
+  MemoryReviseInput,
+  MemoryWriteToolInput,
   MemoryWriteInput,
   DEFAULT_MEMORY_LIMIT,
   MemoryReadInput,
-  WatashiProfileInput,
-  WatashiSearchInput,
+  ProfileInput,
 } from "./api/memory-input.ts";
 export type {
+  MemoryReviseValue,
+  MemoryWriteToolValue,
   MemoryWriteValue,
   MemoryReadValue,
-  WatashiProfileValue,
-  WatashiSearchValue,
+  ProfileValue,
 } from "./api/memory-input.ts";
+export { MemoryReadOutput, ProfileOutput } from "./api/memory-tool-output.ts";

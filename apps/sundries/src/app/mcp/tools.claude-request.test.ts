@@ -1,5 +1,5 @@
 import { expect, it } from "@effect/vitest";
-import { Array as Arr, Effect, Schema, pipe } from "effect";
+import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 import { afterAll, beforeEach } from "vite-plus/test";
 
 import {
@@ -38,7 +38,9 @@ const RequestRow = Schema.Struct({
   reply: Schema.NullOr(Schema.String),
 });
 
-const decodeRows = Schema.decodeUnknownEffect(Schema.Array(RequestRow));
+const decodeRows = Schema.decodeUnknownEffect(
+  Schema.Struct({ requests: Schema.Array(RequestRow) }),
+);
 
 const decodeId = Schema.decodeUnknownEffect(Schema.Struct({ id: Schema.Int }));
 
@@ -55,11 +57,16 @@ const send = (text: string): Effect.Effect<number> =>
 
 const take = value(THREAD)("take_claude_requests")({}).pipe(
   Effect.flatMap(decodeRows),
+  Effect.map(({ requests }) => requests),
   Effect.orDie,
 );
 
 const list = (args: Args): Effect.Effect<readonly (typeof RequestRow.Type)[]> =>
-  value(MUSE)("list_claude_replies")(args).pipe(Effect.flatMap(decodeRows), Effect.orDie);
+  value(MUSE)("list_claude_replies")(args).pipe(
+    Effect.flatMap(decodeRows),
+    Effect.map(({ requests }) => requests),
+    Effect.orDie,
+  );
 
 it.effect("送った依頼は 1 度だけ、古い順に受け取られる", () =>
   Effect.gen(function* takenOnce() {
@@ -93,6 +100,19 @@ it.effect("返事とスレッドの URL は送った側の一覧に出る", () =
         Arr.every(({ takenAt }) => takenAt !== null),
       ),
     ).toBe(true);
+  }),
+);
+
+it.effect("スレッドの URL が無くても返事は受け付ける", () =>
+  Effect.gen(function* withoutUrl() {
+    const id = yield* send("記事を直して");
+    yield* take;
+    const result = yield* value(THREAD)("reply_to_request")({ id, reply: "直した" });
+    const rows = yield* list({});
+    expect(result).toStrictEqual({ id, replied: true });
+    expect(rows).toMatchObject([
+      { id, reply: "直した", threadUrl: Option.getOrNull(Option.none()) },
+    ]);
   }),
 );
 

@@ -1,4 +1,4 @@
-import { toolInputOf } from "@masseater.dev/mcp-tool-call";
+import { toolSchemaOf } from "@masseater.dev/mcp-tool-call";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { Effect } from "effect";
 
@@ -19,7 +19,7 @@ export const registerSloppediaTools = ({
     broker: SLOPPEDIA_GITHUB,
     name: "write_sloppedia_article",
     description: `Add or rewrite an article in Sloppedia (${SITE}/), the owner's opinionated Wikipedia-like encyclopedia.`,
-    schema: toolInputOf(ArticleInput),
+    schema: toolSchemaOf(ArticleInput),
     publication: (article) =>
       Effect.succeed({
         path: `apps/sloppedia/content/${article.slug}.md`,

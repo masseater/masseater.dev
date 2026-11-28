@@ -1,6 +1,6 @@
 import { requireMcpAuth } from "@better-auth/mcp";
 import type { Run } from "@r_masseater/workers-tracing/effect";
-import { Effect, Equal, Option, String as Str, pipe } from "effect";
+import { Clock, Duration, Effect, Equal, Option, String as Str, pipe } from "effect";
 
 import { FORBIDDEN, UNAUTHORIZED, storageFailed, withStatus } from "#/shared/api/index.ts";
 import { createAuth } from "#/shared/auth/index.server.ts";
@@ -54,12 +54,39 @@ const forbidden = (): Response => withStatus(FORBIDDEN)({ error: "insufficient s
 
 const invalidToken = (): Response => withStatus(UNAUTHORIZED)({ error: "invalid token" });
 
+const MCP_READ_HOURS = 1;
+
+const LIFETIMES: Readonly<Partial<Record<TokenScope, Duration.Duration>>> = {
+  "mcp:read": Duration.hours(MCP_READ_HOURS),
+};
+
+const isExpired = Effect.fn("apiToken.expired")(function* isExpired(
+  token: Readonly<{ scope: TokenScope; createdAt: string }>,
+) {
+  const now = yield* Clock.currentTimeMillis;
+  return pipe(
+    Option.fromNullishOr(LIFETIMES[token.scope]),
+    Option.exists((allowed) => now - Date.parse(token.createdAt) >= Duration.toMillis(allowed)),
+  );
+});
+
 const withScope =
   <Services>({ request, scope, handle }: Guarded<Services>) =>
-  (token: Readonly<{ scope: TokenScope }>): Effect.Effect<Response, never, Services> =>
+  (token: ApiToken): Effect.Effect<Response, never, Services> =>
     Option.match(Option.liftPredicate(token.scope, Equal.equals(scope)), {
       onNone: () => Effect.succeed(forbidden()),
-      onSome: () => handle(request, { via: "token" }),
+      onSome: () =>
+        isExpired(token).pipe(
+          Effect.flatMap((expired) =>
+            Option.match(
+              Option.liftPredicate(request, () => !expired),
+              {
+                onNone: () => Effect.succeed(invalidToken()),
+                onSome: () => handle(request, { via: "token" }),
+              },
+            ),
+          ),
+        ),
     });
 
 const authorizeToken = <Services>(
@@ -79,10 +106,19 @@ const verified =
       Effect.orElseSucceed(storageFailed),
     );
 
+export const apiTokenOf = (request: Request): Option.Option<string> =>
+  Option.filter(bearerOf(request), isApiToken);
+
+export const asTokenHolder =
+  <Services>(gate: Gate<Database | Services>) =>
+  (guarded: Guarded<Services>) =>
+  (token: string): Promise<Response> =>
+    gate.run(verified(guarded)(token));
+
 export const asOwnerOrTokenHolder =
   <Services>(gate: Gate<Database | Services>) =>
   (guarded: Guarded<Services>): Promise<Response> =>
-    Option.match(Option.filter(bearerOf(guarded.request), isApiToken), {
+    Option.match(apiTokenOf(guarded.request), {
       onNone: () => asOwner(gate)(guarded.handle)(guarded.request),
-      onSome: (token) => gate.run(verified(guarded)(token)),
+      onSome: asTokenHolder(gate)(guarded),
     });

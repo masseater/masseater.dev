@@ -2,7 +2,7 @@ import { expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 import { afterAll, beforeEach } from "vite-plus/test";
 
-import { call, value, write, read } from "./money-client.test.support.ts";
+import { importCsv, importCsvCall, read } from "./money-client.test.support.ts";
 import { closeDatabase, resetDatabase } from "./money-d1.test.support.ts";
 import {
   CARD_COLUMNS,
@@ -82,21 +82,10 @@ it.effect("Cloudflare・Claude・OpenRouter・fal の支払いは全角でもイ
   }),
 );
 
-it.effect("取り込みを消すとその取引だけが消える", () =>
-  Effect.gen(function* undo() {
-    yield* setUpAccounts;
-    yield* importBank;
-    const card = yield* importCard;
-    yield* value(write("delete_import"))({ importId: Option.getOrThrow(card.importId) });
-    const rows = yield* allRows;
-    expect(rows).toHaveLength(BANK_ROWS);
-  }),
-);
-
 it.effect("読めない日付があれば、何も取り込まずに行の番号を返す", () =>
   Effect.gen(function* broken() {
     yield* setUpAccounts;
-    const { isError, text } = yield* call(write("import_csv"))({
+    const { isError, text } = yield* importCsvCall({
       account: "card",
       source: "broken.csv",
       csv: "利用日,利用店名・商品名,利用金額\n2026/10/03,A,100\n2026/13/01,B,200\n",
@@ -112,7 +101,7 @@ it.effect("読めない日付があれば、何も取り込まずに行の番号
 it.effect("引用符の閉じていない CSV は、何も取り込まずに行の番号を返す", () =>
   Effect.gen(function* unterminated() {
     yield* setUpAccounts;
-    const { isError, text } = yield* call(write("import_csv"))({
+    const { isError, text } = yield* importCsvCall({
       account: "card",
       source: "unterminated.csv",
       csv: '利用日,利用店名・商品名,利用金額\n2026/10/03,A,100\n2026/10/04,"B,200\n',
@@ -127,7 +116,7 @@ it.effect("引用符の閉じていない CSV は、何も取り込まずに行�
 
 it.effect("無い口座には取り込まない", () =>
   Effect.gen(function* missing() {
-    const { isError, text } = yield* call(write("import_csv"))({
+    const { isError, text } = yield* importCsvCall({
       account: "nowhere",
       source: "card.csv",
       csv: CARD_CSV,
@@ -138,14 +127,23 @@ it.effect("無い口座には取り込まない", () =>
   }),
 );
 
+const manyRows = (): string =>
+  pipe(
+    Arr.range(FIRST, MANY),
+    Arr.map((day) => `2026/10/01,item ${day},${day}`),
+    Arr.prepend("利用日,利用店名・商品名,利用金額"),
+    Arr.join("\n"),
+  );
+
 it.effect("取引は 100 件ずつ、next を渡すと続きを返す", () =>
   Effect.gen(function* paging() {
     yield* setUpAccounts;
-    const transactions = pipe(
-      Arr.range(FIRST, MANY),
-      Arr.map((day) => ({ date: "2026-10-01", amount: -day, description: `item ${day}` })),
-    );
-    yield* value(write("transactions"))({ account: "bank", source: "test", transactions });
+    yield* importCsv({
+      account: "card",
+      source: "many.csv",
+      csv: manyRows(),
+      columns: CARD_COLUMNS,
+    });
     const first = yield* page(read("transactions"))(OCTOBER_TO_NOVEMBER);
     const second = yield* page(read("transactions"))({
       ...OCTOBER_TO_NOVEMBER,

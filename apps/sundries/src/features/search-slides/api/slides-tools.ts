@@ -1,4 +1,4 @@
-import { failedAt, READ_ONLY, toolInputOf, registeredTool } from "@masseater.dev/mcp-tool-call";
+import { failedAt, READ_ONLY, toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { runWorkersAi } from "@r_masseater/workers-tracing/workers-ai";
 import { Array as Arr, Effect, Option, Order, Schema, flow, pipe } from "effect";
@@ -25,8 +25,16 @@ const SlideMetadata = Schema.Struct({
 
 type Slide = typeof SlideMetadata.Type;
 
-const SEARCH_SCHEMA = toolInputOf(SlideSearchInput);
-const DECK_SCHEMA = toolInputOf(DeckInput);
+const SlideOutput = Schema.Struct({
+  ...SlideMetadata.fields,
+  url: Schema.String,
+  score: Schema.optionalKey(Schema.Finite),
+});
+
+const SlidesOutput = toolSchemaOf(Schema.Struct({ slides: Schema.Array(SlideOutput) }));
+
+const SEARCH_SCHEMA = toolSchemaOf(SlideSearchInput);
+const DECK_SCHEMA = toolSchemaOf(DeckInput);
 
 const fail = failedAt("slide index");
 
@@ -126,6 +134,7 @@ const registerSearch = (bindings: SlideBindings): ((server: McpServer) => McpSer
       name: "search_slides",
       description: "Search the owner's slide decks by meaning, one slide per result.",
       inputSchema: SEARCH_SCHEMA,
+      outputSchema: SlidesOutput,
       annotations: READ_ONLY,
     },
     (input) =>
@@ -133,7 +142,10 @@ const registerSearch = (bindings: SlideBindings): ((server: McpServer) => McpSer
         query: input.query,
         limit: input.limit ?? DEFAULT_SLIDE_LIMIT,
         deck: Option.fromNullishOr(input.deck),
-      }).pipe(runTool({ count: (slides) => slides.length })),
+      }).pipe(
+        Effect.map((slides) => ({ slides })),
+        runTool({ count: ({ slides }) => slides.length }),
+      ),
   );
 
 const registerGetDeck = (bindings: SlideBindings): ((server: McpServer) => McpServer) =>
@@ -142,9 +154,14 @@ const registerGetDeck = (bindings: SlideBindings): ((server: McpServer) => McpSe
       name: "get_deck",
       description: "Return the text of every slide in a deck, in page order.",
       inputSchema: DECK_SCHEMA,
+      outputSchema: SlidesOutput,
       annotations: READ_ONLY,
     },
-    (input) => getDeck(bindings, input.deck).pipe(runTool({ count: (slides) => slides.length })),
+    (input) =>
+      getDeck(bindings, input.deck).pipe(
+        Effect.map((slides) => ({ slides })),
+        runTool({ count: ({ slides }) => slides.length }),
+      ),
   );
 
 export const registerSlideTools = (bindings: SlideBindings): ((server: McpServer) => McpServer) =>

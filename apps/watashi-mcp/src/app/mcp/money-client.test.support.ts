@@ -14,7 +14,7 @@ import {
 import { runToolIn } from "#/shared/api/index.server.ts";
 
 import { moneyLayer } from "./money-d1.test.support.ts";
-import { registerMoneyTools } from "./money-tools.server.ts";
+import { MONEY_READ, registerMoneyTools } from "./money-tools.server.ts";
 
 export type Args = Readonly<Record<string, unknown>>;
 
@@ -59,14 +59,26 @@ const runTool = runToolIn(moneyLayer);
 
 const respond = (body: string): Promise<Response> =>
   createMcpHandler(() =>
-    pipe(new McpServer({ name: "watashi", version: "0.0.0" }), registerMoneyTools(runTool)),
+    pipe(
+      new McpServer({ name: "watashi", version: "0.0.0" }),
+      registerMoneyTools(runTool),
+      MONEY_READ.register(runTool),
+    ),
   ).fetch(mcpRequest(body), {
     authInfo: authInfoOf({ azp: "claude-code" }),
   });
 
-export const write = (op: string): Tool => ({ name: "money_write", fixed: { op } });
+const REPORT_KEYS: Readonly<Record<string, string>> = {
+  monthly: "months",
+  flow: "flow",
+  balance_sheet: "balanceSheet",
+};
 
-export const read = (view: string): Tool => ({ name: "money_read", fixed: { view } });
+const SETTINGS = "money_settings";
+
+const IMPORT: Tool = { name: "money_import", fixed: {} };
+
+const REPORT = "money_report";
 
 export const call =
   ({ name, fixed }: Tool) =>
@@ -89,7 +101,7 @@ export const call =
       return { isError: result.isError ?? false, text: joined };
     }).pipe(Effect.orDie);
 
-export const value =
+const valueOf =
   (tool: Tool) =>
   (args: Args): Effect.Effect<unknown> =>
     call(tool)(args).pipe(
@@ -101,8 +113,29 @@ export const value =
       ),
     );
 
+export type Source = (args: Args) => Effect.Effect<unknown>;
+
+export const settings = (op: string): Source => valueOf({ name: SETTINGS, fixed: { op } });
+
+export const importCsv: Source = valueOf(IMPORT);
+
+export const importCsvCall = call(IMPORT);
+
+const Reported = Schema.Record(Schema.String, Schema.Unknown);
+
+export const report =
+  (view: string): Source =>
+  (args) =>
+    valueOf({ name: REPORT, fixed: { view } })(args).pipe(
+      Effect.flatMap(Schema.decodeUnknownEffect(Reported)),
+      Effect.map((reported) => reported[REPORT_KEYS[view] ?? view]),
+      Effect.orDie,
+    );
+
+export const read = (view: string): Source => valueOf({ name: "money_read", fixed: { view } });
+
 export const decoded =
   <Target extends Decodable>(schema: Target) =>
-  (tool: Tool) =>
+  (source: Source) =>
   (args: Args): Effect.Effect<Target["Type"]> =>
-    value(tool)(args).pipe(Effect.flatMap(Schema.decodeUnknownEffect(schema)), Effect.orDie);
+    source(args).pipe(Effect.flatMap(Schema.decodeUnknownEffect(schema)), Effect.orDie);

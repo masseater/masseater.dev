@@ -1,5 +1,5 @@
 import type { SQL } from "drizzle-orm";
-import { and, asc, count, desc, eq, gte, inArray, max, sum } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte, inArray, lte, max, sum } from "drizzle-orm";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import type { Database, Build } from "#/shared/db/index.server.ts";
@@ -179,6 +179,40 @@ export const listSessions = (
 ): Effect.Effect<readonly SessionSummary[], StorageFailed, Database> =>
   Effect.all([recentSessions(page), recentFiles(page)], { concurrency: "unbounded" }).pipe(
     Effect.map(attachFiles),
+  );
+
+export type SessionRange = SessionPage &
+  Readonly<{ from: Option.Option<string>; to: Option.Option<string> }>;
+
+const rangeConditions = ({
+  from,
+  to,
+}: Pick<SessionRange, "from" | "to">): readonly (SQL | undefined)[] => [
+  ...pipe(
+    from,
+    Option.map((day) => gte(conversationSession.lastAt, day)),
+    Option.toArray,
+  ),
+  ...pipe(
+    to,
+    Option.map((day) => lte(conversationSession.firstAt, `${day}\uFFFF`)),
+    Option.toArray,
+  ),
+];
+
+export const sessionsIn = ({
+  kind,
+  limit,
+  from,
+  to,
+}: SessionRange): Effect.Effect<readonly ConversationSession[], StorageFailed, Database> =>
+  query((db) =>
+    db
+      .select()
+      .from(conversationSession)
+      .where(and(eq(conversationSession.kind, kind), ...rangeConditions({ from, to })))
+      .orderBy(desc(conversationSession.lastAt))
+      .limit(limit),
   );
 
 export const chunksFrom = ({

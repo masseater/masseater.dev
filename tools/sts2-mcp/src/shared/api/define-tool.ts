@@ -3,6 +3,7 @@ import type {
   McpServer,
   StandardSchemaWithJSON,
 } from "@modelcontextprotocol/server";
+import { Option } from "effect";
 import type { Effect } from "effect";
 
 import type { Runner, Services } from "./tool-result.ts";
@@ -16,16 +17,29 @@ export const defineTool =
     name,
     description,
     inputSchema,
+    outputSchema,
     handle,
   }: Readonly<{
     name: string;
     description: string;
     inputSchema: StandardSchemaWithJSON<unknown, Input>;
+    outputSchema?: StandardSchemaWithJSON;
     handle: (input: Input) => Effect.Effect<CallToolResult, never, Services>;
   }>): Tool =>
   (run) =>
   (server) => {
-    server.registerTool(name, { description, inputSchema }, (input) => run(handle(input)));
+    server.registerTool(
+      name,
+      {
+        description,
+        inputSchema,
+        ...Option.match(Option.fromNullishOr(outputSchema), {
+          onNone: () => ({}),
+          onSome: (schema) => ({ outputSchema: schema }),
+        }),
+      },
+      (input) => run(handle(input)),
+    );
   };
 
 /** @internal */

@@ -38,7 +38,7 @@ const LineNumber = Schema.Int.check(Schema.isGreaterThanOrEqualTo(FIRST_LINE));
 const TransactionId = Schema.Int.check(Schema.isGreaterThanOrEqualTo(FIRST_ID));
 
 const ordered = Schema.makeFilter(
-  ({ from, to }: Readonly<{ from: string; to: string }>) =>
+  ({ from, to = from }: Readonly<{ from: string; to?: string }>) =>
     from <= to || "to must be the same month as from or later",
 );
 
@@ -58,30 +58,12 @@ const UpsertAccountInputSchema = Schema.Struct({
 
 const ImportCsvInputSchema = Schema.Struct({
   account: AccountId,
-  source: Schema.NonEmptyString.annotate({ description: "Such as the file name" }),
   csv: Schema.NonEmptyString,
   headerRow: Schema.optionalKey(
     LineNumber.annotate({ description: "1-based line of the column headings. Default 1" }),
   ),
   columns: ColumnsSchema,
 });
-
-const EntryInput = Schema.Struct({
-  date: Day,
-  amount: Yen.annotate({ description: "Yen. Inflow positive, outflow negative" }),
-  description: Schema.NonEmptyString,
-  memo: Schema.optionalKey(Schema.NonEmptyString),
-});
-
-const AddTransactionsInputSchema = Schema.Struct({
-  account: AccountId,
-  source: Schema.NonEmptyString.annotate({ description: "Such as manual or cash" }),
-  transactions: Schema.NonEmptyArray(EntryInput),
-});
-
-const ImportId = Schema.NonEmptyString.annotate({ description: "From import_csv" });
-
-const DeleteImportInputSchema = Schema.Struct({ importId: ImportId });
 
 const RecordBalanceInputSchema = Schema.Struct({
   account: AccountId,
@@ -123,22 +105,10 @@ const BalanceSheetInputSchema = Schema.Struct({
 const literal = <Name extends string>(name: Name, description: string): Schema.Literal<Name> =>
   Schema.Literal(name).annotate({ description });
 
-const MoneyWriteInputSchema = Schema.Union([
+const MoneySettingsInputSchema = Schema.Union([
   Schema.Struct({
     op: literal("account", "Create or edit an account. Do this before recording to it"),
     ...UpsertAccountInputSchema.fields,
-  }),
-  Schema.Struct({
-    op: literal("import_csv", "Import a statement CSV. Rows already imported are skipped"),
-    ...ImportCsvInputSchema.fields,
-  }),
-  Schema.Struct({
-    op: literal("transactions", "Add entries that have no CSV, such as cash"),
-    ...AddTransactionsInputSchema.fields,
-  }),
-  Schema.Struct({
-    op: literal("delete_import", "Delete every transaction of one import"),
-    ...DeleteImportInputSchema.fields,
   }),
   Schema.Struct({
     op: literal("balance", "Record an account balance on a day"),
@@ -157,6 +127,22 @@ const MoneyWriteInputSchema = Schema.Union([
     ...DeleteRuleInputSchema.fields,
   }),
 ]);
+
+const MoneyReportInputSchema = Schema.Struct({
+  view: Schema.Literals(["monthly", "flow", "balance_sheet"]).annotate({
+    description:
+      "monthly: income, spending and net per month. flow: Sankey nodes and links from income to spending. balance_sheet: balances at the end of the last month",
+  }),
+  from: Month.annotate({ description: "First month, YYYY-MM" }),
+  to: Schema.optionalKey(Month.annotate({ description: "Last month, YYYY-MM. Default: from" })),
+}).check(ordered);
+
+const MoneyImportInputSchema = Schema.Struct({
+  ...ImportCsvInputSchema.fields,
+  source: Schema.optionalKey(
+    Schema.NonEmptyString.annotate({ description: "Such as the file name. Default: csv" }),
+  ),
+});
 
 const MoneyReadInputSchema = Schema.Union([
   Schema.Struct({ view: literal("settings", "Accounts, categories and category rules") }),
@@ -183,12 +169,18 @@ const standard = <Target extends InputSchema>(
 ): StandardSchemaWithJSON<Target["Encoded"], Target["Type"]> & Target =>
   pipe(schema, Schema.toStandardSchemaV1, Schema.toStandardJSONSchemaV1);
 
-export const MoneyWriteInput = standard(MoneyWriteInputSchema);
+export const MoneySettingsInput = standard(MoneySettingsInputSchema);
+
+export const MoneyReportInput = standard(MoneyReportInputSchema);
+
+export const MoneyImportInput = standard(MoneyImportInputSchema);
 
 export const MoneyReadInput = standard(MoneyReadInputSchema);
 
-export type MoneyWrite = typeof MoneyWriteInputSchema.Type;
+export type MoneySettings = typeof MoneySettingsInputSchema.Type;
+
+export type MoneyReport = typeof MoneyReportInputSchema.Type;
 
 export type MoneyRead = typeof MoneyReadInputSchema.Type;
 
-export type MoneyWriteOf<Op extends MoneyWrite["op"]> = Extract<MoneyWrite, Readonly<{ op: Op }>>;
+export type MoneyImport = typeof MoneyImportInputSchema.Type;

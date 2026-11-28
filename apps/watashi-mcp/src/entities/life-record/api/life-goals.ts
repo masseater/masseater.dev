@@ -120,8 +120,6 @@ const progressOf =
         period,
         bucket: "none",
         compare: Option.none(),
-        where: [],
-        groupBy: Option.none(),
       })(data),
       Arr.head,
       Option.flatMap(valueOf),

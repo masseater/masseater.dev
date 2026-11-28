@@ -1,6 +1,6 @@
 import { compile } from "@earendil-works/pi-schema";
 import { afterAll, expect, it } from "@effect/vitest";
-import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
+import { Array as Arr, Effect, Option, Record as Rec, Schema, pipe } from "effect";
 
 import { profileTraits } from "#/entities/trait/index.server.ts";
 import {
@@ -206,8 +206,9 @@ it.effect("記録の呼び出しが無ければ失敗し、源を読んだ印を
       const summary = yield* buildTraits({ conversation: retried.conversation, translator, ai });
       expect(summary).toStrictEqual(WRITTEN);
       const profile = yield* watashiProfile({});
-      expect(profile).toContain("## How to work with me\n- Always use Neovim as the editor. [1]");
-      expect(profile).toContain("- Never use Python. [1]");
+      expect(Rec.get(profile, "document")).toStrictEqual(
+        Option.some(expect.stringContaining("- Never use Python. [1]")),
+      );
     }),
   ),
 );

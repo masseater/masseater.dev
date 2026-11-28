@@ -18,7 +18,7 @@ export type NewRequest = Readonly<{
   slot: Option.Option<number>;
 }>;
 
-export type Reply = Readonly<{ id: number; reply: string; threadUrl: string }>;
+export type Reply = Readonly<{ id: number; reply: string; threadUrl?: string }>;
 
 export class RequestsDb extends Context.Service<RequestsDb, DrizzleD1Database>()(
   "sundries/features/request-claude/api/claude-requests/RequestsDb",
