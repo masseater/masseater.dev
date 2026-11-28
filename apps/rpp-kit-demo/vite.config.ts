@@ -18,7 +18,7 @@ export default defineConfig({
         cache: false,
       },
       verify: { command: [], dependsOn: ["typecheck"] },
-      typecheck: "tsc --runExternalCode",
+      typecheck: "tsrs --runExternalCode",
     },
   },
   preview: { host: "127.0.0.1" },
