@@ -44,7 +44,7 @@ const PROFILES = {
   deploy: DEPLOY,
   transforms: extend({
     account: ["AI Gateway Write", "Billing Write", "Notifications Write"],
-    zone: ["Zone Transform Rules Write"],
+    zone: ["Zone Transform Rules Write", "Cache Settings Write"],
   }),
   access: extend({ account: ["Access: Apps and Policies Write", "MCP Portals Write"] }),
   gateway: extend({ account: ["AI Gateway Write"] }),
