@@ -1,4 +1,13 @@
-import { Array as Arr, Effect, Order, Record as Rec, Schema, pipe } from "effect";
+import {
+  Array as Arr,
+  Effect,
+  Option,
+  Order,
+  Record as Rec,
+  Schema,
+  String as Str,
+  pipe,
+} from "effect";
 
 /** @internal */
 export interface ResolvedService {
@@ -97,16 +106,42 @@ const importLine =
       }),
     );
 
+const IMPORT_GROUPS = ["package", "internal", "relative"];
+
+const importGroupOf = ([source]: readonly [string, unknown]): string => {
+  if (Str.startsWith(".")(source)) {
+    return "relative";
+  }
+  if (Str.startsWith("#")(source)) {
+    return "internal";
+  }
+  return "package";
+};
+
+const groupLines =
+  (keyword: string) =>
+  (group: readonly (readonly [string, readonly Binding[]])[]): Code =>
+    Effect.forEach(group, importLine(keyword), { concurrency: 1 }).pipe(
+      Effect.map((found) => pipe(found, Arr.join("\n"))),
+    );
+
 const importsOf = (
   bindings: readonly Binding[],
   keyword: string,
 ): Effect.Effect<readonly string[], Schema.SchemaError> => {
-  const grouped = Rec.toEntries(Arr.groupBy(bindings, ({ source }) => source));
+  const bySource = Rec.toEntries(Arr.groupBy(bindings, ({ source }) => source));
   const ordered = Arr.sort(
-    grouped,
+    bySource,
     Order.mapInput(Order.String, ([source]: readonly [string, unknown]) => source),
   );
-  return Effect.forEach(ordered, importLine(keyword), { concurrency: 1 });
+  const byGroup = Arr.groupBy(ordered, importGroupOf);
+  const groups = pipe(
+    IMPORT_GROUPS,
+    Arr.flatMap((name) => Option.toArray(Rec.get(byGroup, name))),
+  );
+  return Effect.forEach(groups, groupLines(keyword), { concurrency: 1 }).pipe(
+    Effect.map(Arr.intersperse("")),
+  );
 };
 
 /** @internal */
