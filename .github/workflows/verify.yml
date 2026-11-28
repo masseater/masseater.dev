@@ -64,7 +64,7 @@ jobs:
           path: node_modules/.cache/msch
           key: msch-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}-${{ matrix.shard }}
           restore-keys: msch-
-      - uses: masseater/typescript-template/.github/actions/verify@0c875bdcad460fa54749c05a901bd75c7a8de020
+      - uses: masseater/typescript-template/.github/actions/verify@8d4f43b0f80f90cdd7fdf26a8a6f7e92bac29fb1
         timeout-minutes: 30
         with:
           github-token: ${{ github.token }}
@@ -97,7 +97,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     steps:
-      - uses: masseater/typescript-template/.github/actions/verify-shards@0c875bdcad460fa54749c05a901bd75c7a8de020
+      - uses: masseater/typescript-template/.github/actions/verify-shards@8d4f43b0f80f90cdd7fdf26a8a6f7e92bac29fb1
         with:
           result: ${{ needs.shard.result }}
 
@@ -196,6 +196,6 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: masseater/typescript-template/.github/actions/ci-telemetry@0c875bdcad460fa54749c05a901bd75c7a8de020
+      - uses: masseater/typescript-template/.github/actions/ci-telemetry@8d4f43b0f80f90cdd7fdf26a8a6f7e92bac29fb1
         with:
           github-token: ${{ github.token }}
