@@ -8,7 +8,7 @@ import type { Plugin, PluginOption } from "vite-plus";
 import { seikinTechniques } from "#/app/vite/seikin/seikin-techniques.ts";
 
 import { clientAssets } from "./client-assets.ts";
-import { formats, songs } from "./formats.ts";
+import { formats } from "./formats.ts";
 import { pages, sitemap, withLastmod } from "./prerender.ts";
 
 const nodeDependenciesInTests = (): Plugin => ({
@@ -49,5 +49,3 @@ export const portfolioPlugins = (): PluginOption[] => [
   viteReact({ include: /\.(?:md|tsx?)$/u }),
   nodeDependenciesInTests(),
 ];
-
-export const workerPlugins = (): PluginOption[] => [songs()];

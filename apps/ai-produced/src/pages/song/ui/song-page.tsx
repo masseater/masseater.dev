@@ -3,9 +3,9 @@ import { Option, pipe } from "effect";
 import { useCallback } from "react";
 import type { ReactNode, RefCallback } from "react";
 
-import { stageOf } from "#/pages/ai-produced-song/lib/stage.ts";
+import { stageOf } from "#/pages/song/lib/stage.ts";
 
-const route = getRouteApi("/ai-produced/$slug");
+const route = getRouteApi("/$slug");
 
 export const SongPage = (): ReactNode => {
   const { slug } = route.useLoaderData();
