@@ -20,11 +20,25 @@ const NOINDEX_HEADER = { "X-Robots-Tag": "noindex" } as const;
 
 const pagePath = (page: string): string => `/${pageSlug(page)}`;
 
+type Sources = Readonly<{ clientCompute: boolean; blobWorkers: boolean }>;
+
+const policyWith =
+  (sources: Sources) =>
+  (scriptHashes: readonly string[]): string =>
+    contentSecurityPolicy({ scriptHashes, ...sources });
+
 const write = Effect.fn("build.asset-headers")(function* write({
   clientCompute,
+  blobWorkers,
   rootAssets,
   noindex,
-}: Readonly<{ clientCompute: boolean; rootAssets: boolean; noindex: boolean }>) {
+}: Readonly<{
+  clientCompute: boolean;
+  blobWorkers: boolean;
+  rootAssets: boolean;
+  noindex: boolean;
+}>) {
+  const policy = policyWith({ clientCompute, blobWorkers });
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const entries = yield* fileSystem.readDirectory(OUTDIR, { recursive: true });
@@ -38,7 +52,7 @@ const write = Effect.fn("build.asset-headers")(function* write({
     Arr.map(({ page, hashes }) => ({
       path: pagePath(page),
       headers: {
-        "Content-Security-Policy": contentSecurityPolicy({ scriptHashes: hashes, clientCompute }),
+        "Content-Security-Policy": policy(hashes),
       },
     })),
   );
@@ -50,7 +64,7 @@ const write = Effect.fn("build.asset-headers")(function* write({
     path.join(OUTDIR, HEADERS_FILE),
     headersFile({
       documentHeaders: {
-        "Content-Security-Policy": contentSecurityPolicy({ scriptHashes: [], clientCompute }),
+        "Content-Security-Policy": policy([]),
         ...Bool.match(noindex, { onFalse: () => ({}), onTrue: () => NOINDEX_HEADER }),
       },
       pages,
@@ -62,6 +76,7 @@ const command = Command.make(
   "write-asset-headers",
   {
     clientCompute: Flag.Boolean("client-compute").pipe(Flag.withDefault(false)),
+    blobWorkers: Flag.Boolean("blob-workers").pipe(Flag.withDefault(false)),
     rootAssets: Flag.Boolean("root-assets").pipe(Flag.withDefault(false)),
     noindex: Flag.Boolean("noindex").pipe(Flag.withDefault(false)),
   },

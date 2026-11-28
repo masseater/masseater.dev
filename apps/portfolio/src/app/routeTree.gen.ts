@@ -14,8 +14,6 @@ import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as StageIndexRouteImport } from './routes/_stage/index'
 import { Route as StageSiteRouteImport } from './routes/_stage/_site'
-import { Route as AiProducedSlugRouteImport } from './routes/ai-produced/$slug'
-import { Route as StageSiteAiProducedRouteImport } from './routes/_stage/_site/ai-produced'
 import { Route as StageSiteProjectsRouteImport } from './routes/_stage/_site/projects'
 import { Route as StageSiteCategoryIndexRouteImport } from './routes/_stage/_site/$category/index'
 import { Route as StageSiteCategorySlugRouteImport } from './routes/_stage/_site/$category/$slug'
@@ -44,16 +42,6 @@ const StageIndexRoute = StageIndexRouteImport.update({
 const StageSiteRoute = StageSiteRouteImport.update({
   id: '/_site',
   getParentRoute: () => StageRoute,
-} as any)
-const AiProducedSlugRoute = AiProducedSlugRouteImport.update({
-  id: '/ai-produced/$slug',
-  path: '/ai-produced/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StageSiteAiProducedRoute = StageSiteAiProducedRouteImport.update({
-  id: '/ai-produced',
-  path: '/ai-produced',
-  getParentRoute: () => StageSiteRoute,
 } as any)
 const StageSiteProjectsRoute = StageSiteProjectsRouteImport.update({
   id: '/projects',
@@ -87,8 +75,6 @@ export interface FileRoutesByFullPath {
   '/': typeof StageIndexRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/robots.txt': typeof RobotsDottxtRoute
-  '/ai-produced/$slug': typeof AiProducedSlugRoute
-  '/ai-produced': typeof StageSiteAiProducedRoute
   '/projects': typeof StageSiteProjectsRoute
   '/$category/$slug': typeof StageSiteCategorySlugRoute
   '/seikin-techniques/$slug': typeof StageSiteSeikinTechniquesSlugRoute
@@ -99,8 +85,6 @@ export interface FileRoutesByTo {
   '/feed.xml': typeof FeedDotxmlRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/': typeof StageIndexRoute
-  '/ai-produced/$slug': typeof AiProducedSlugRoute
-  '/ai-produced': typeof StageSiteAiProducedRoute
   '/projects': typeof StageSiteProjectsRoute
   '/$category/$slug': typeof StageSiteCategorySlugRoute
   '/seikin-techniques/$slug': typeof StageSiteSeikinTechniquesSlugRoute
@@ -113,9 +97,7 @@ export interface FileRoutesById {
   '/feed.xml': typeof FeedDotxmlRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/_stage/_site': typeof StageSiteRouteWithChildren
-  '/ai-produced/$slug': typeof AiProducedSlugRoute
   '/_stage/': typeof StageIndexRoute
-  '/_stage/_site/ai-produced': typeof StageSiteAiProducedRoute
   '/_stage/_site/projects': typeof StageSiteProjectsRoute
   '/_stage/_site/$category/$slug': typeof StageSiteCategorySlugRoute
   '/_stage/_site/seikin-techniques/$slug': typeof StageSiteSeikinTechniquesSlugRoute
@@ -128,8 +110,6 @@ export interface FileRouteTypes {
     | '/'
     | '/feed.xml'
     | '/robots.txt'
-    | '/ai-produced/$slug'
-    | '/ai-produced'
     | '/projects'
     | '/$category/$slug'
     | '/seikin-techniques/$slug'
@@ -140,8 +120,6 @@ export interface FileRouteTypes {
     | '/feed.xml'
     | '/robots.txt'
     | '/'
-    | '/ai-produced/$slug'
-    | '/ai-produced'
     | '/projects'
     | '/$category/$slug'
     | '/seikin-techniques/$slug'
@@ -153,9 +131,7 @@ export interface FileRouteTypes {
     | '/feed.xml'
     | '/robots.txt'
     | '/_stage/_site'
-    | '/ai-produced/$slug'
     | '/_stage/'
-    | '/_stage/_site/ai-produced'
     | '/_stage/_site/projects'
     | '/_stage/_site/$category/$slug'
     | '/_stage/_site/seikin-techniques/$slug'
@@ -167,7 +143,6 @@ export interface RootRouteChildren {
   StageRoute: typeof StageRouteWithChildren
   FeedDotxmlRoute: typeof FeedDotxmlRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
-  AiProducedSlugRoute: typeof AiProducedSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -206,20 +181,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof StageSiteRouteImport
       parentRoute: typeof StageRoute
-    }
-    '/ai-produced/$slug': {
-      id: '/ai-produced/$slug'
-      path: '/ai-produced/$slug'
-      fullPath: '/ai-produced/$slug'
-      preLoaderRoute: typeof AiProducedSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_stage/_site/ai-produced': {
-      id: '/_stage/_site/ai-produced'
-      path: '/ai-produced'
-      fullPath: '/ai-produced'
-      preLoaderRoute: typeof StageSiteAiProducedRouteImport
-      parentRoute: typeof StageSiteRoute
     }
     '/_stage/_site/projects': {
       id: '/_stage/_site/projects'
@@ -260,7 +221,6 @@ declare module '@tanstack/react-router' {
 }
 
 interface StageSiteRouteChildren {
-  StageSiteAiProducedRoute: typeof StageSiteAiProducedRoute
   StageSiteProjectsRoute: typeof StageSiteProjectsRoute
   StageSiteCategorySlugRoute: typeof StageSiteCategorySlugRoute
   StageSiteSeikinTechniquesSlugRoute: typeof StageSiteSeikinTechniquesSlugRoute
@@ -269,7 +229,6 @@ interface StageSiteRouteChildren {
 }
 
 const StageSiteRouteChildren: StageSiteRouteChildren = {
-  StageSiteAiProducedRoute: StageSiteAiProducedRoute,
   StageSiteProjectsRoute: StageSiteProjectsRoute,
   StageSiteCategorySlugRoute: StageSiteCategorySlugRoute,
   StageSiteSeikinTechniquesSlugRoute: StageSiteSeikinTechniquesSlugRoute,
@@ -297,7 +256,6 @@ const rootRouteChildren: RootRouteChildren = {
   StageRoute: StageRouteWithChildren,
   FeedDotxmlRoute: FeedDotxmlRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
-  AiProducedSlugRoute: AiProducedSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
