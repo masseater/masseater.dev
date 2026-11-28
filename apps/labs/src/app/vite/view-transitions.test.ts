@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { viewTransitionStylesheet, viewTransitionTags } from "./view-transitions.ts";
+import { viewTransitionTags } from "./view-transitions.ts";
+
+const STYLESHEET = "@masseater.dev/ui/view-transition.css";
 
 describe("view transitions on lab pages", () => {
   it("import the shared opt-in, so that a link from the portfolio to a lab page does not end in an uncaught InvalidStateError", () => {
@@ -8,10 +10,10 @@ describe("view transitions on lab pages", () => {
       {
         tag: "script",
         attrs: { type: "module" },
-        children: `import "${viewTransitionStylesheet}";`,
+        children: `import "${STYLESHEET}";`,
         injectTo: "head",
       },
     ]);
-    expect(import.meta.resolve(viewTransitionStylesheet)).toMatch(/view-transition\.css$/u);
+    expect(import.meta.resolve(STYLESHEET)).toMatch(/view-transition\.css$/u);
   });
 });

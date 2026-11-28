@@ -11,8 +11,6 @@ export const viewTransitionTags: readonly HtmlTagDescriptor[] = [
   },
 ];
 
-export const viewTransitionStylesheet = STYLESHEET;
-
 export const viewTransitions = (): Plugin => ({
   name: "view-transitions",
   transformIndexHtml: { order: "pre", handler: () => [...viewTransitionTags] },
