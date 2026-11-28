@@ -1,0 +1,127 @@
+import { Array as Arr, Effect, Option, Record as Rec, String as Str, pipe } from "effect";
+import type { HtmlTagDescriptor, Plugin, Rolldown } from "vite-plus";
+
+import {
+  ASSET_CACHE_CONTROL,
+  SECURITY_HEADERS_CREDENTIALLESS,
+  contentSecurityPolicy,
+} from "#/entities/policy/index.ts";
+import { headerLines, inlineStyleHashes } from "#/features/write-static-headers/index.ts";
+
+const HEADERS_FILE = "_headers";
+const PAGE_HTML = /^(?:(?<page>.+)\/)?index\.html$/u;
+
+export type StaticPageHeadersOptions = Readonly<{
+  assetsDir: string;
+  scriptSources: Readonly<Record<string, readonly string[]>>;
+  headTags: readonly HtmlTagDescriptor[];
+}>;
+
+type PageStyles = Readonly<{ page: string; hashes: readonly string[] }>;
+
+export type HtmlFile = Readonly<{ fileName: string; html: string }>;
+
+const scriptSourcesOf =
+  (scriptSources: StaticPageHeadersOptions["scriptSources"]) =>
+  (page: string): readonly string[] =>
+    pipe(
+      Rec.toEntries(scriptSources),
+      Arr.filter(([scope]) => page === scope || Str.startsWith(`${scope}/`)(page)),
+      Arr.flatMap(([, sources]) => sources),
+    );
+
+const pagePattern = (page: string): string =>
+  Option.match(Option.liftPredicate(page, Str.isNonEmpty), {
+    onNone: () => "/",
+    onSome: (name) => `/${name}/*`,
+  });
+
+const pageRule =
+  (scriptSources: StaticPageHeadersOptions["scriptSources"]) =>
+  ({ page, hashes }: PageStyles): readonly string[] => [
+    pagePattern(page),
+    ...headerLines(SECURITY_HEADERS_CREDENTIALLESS),
+    `  Content-Security-Policy: ${contentSecurityPolicy({
+      script: scriptSourcesOf(scriptSources)(page),
+      style: hashes,
+      image: ["blob:"],
+      styleAttr: true,
+    })}`,
+  ];
+
+const headersFile = (options: StaticPageHeadersOptions, pages: readonly PageStyles[]): string => {
+  const rules = pipe(pages, Arr.flatMap(pageRule(options.scriptSources)));
+  return pipe(
+    [
+      ...rules,
+      `/${options.assetsDir}/*`,
+      ...headerLines(SECURITY_HEADERS_CREDENTIALLESS),
+      `  Cache-Control: ${ASSET_CACHE_CONTROL}`,
+      "",
+    ],
+    Arr.join("\n"),
+  );
+};
+const pageOf = (fileName: string): Option.Option<string> =>
+  pipe(
+    Option.fromNullishOr(PAGE_HTML.exec(fileName)),
+    Option.map(({ groups }) =>
+      pipe(
+        Option.fromNullishOr(groups),
+        Option.flatMap(Rec.get("page")),
+        Option.flatMap(Option.fromNullishOr),
+        Option.getOrElse(() => ""),
+      ),
+    ),
+  );
+
+const pageStyles = ({ fileName, html }: HtmlFile): Option.Option<Effect.Effect<PageStyles>> =>
+  pipe(
+    pageOf(fileName),
+    Option.map((page) =>
+      pipe(
+        inlineStyleHashes(html),
+        Effect.map((hashes) => ({ page, hashes })),
+      ),
+    ),
+  );
+
+export const bundleHeaders =
+  (options: StaticPageHeadersOptions) =>
+  (files: readonly HtmlFile[]): Effect.Effect<string> =>
+    pipe(
+      files,
+      Arr.flatMap((file) => Option.toArray(pageStyles(file))),
+      (styles) => Effect.all(styles, { concurrency: 1 }),
+      Effect.map((pages) => headersFile(options, pages)),
+    );
+
+export const staticPageHeaders = (options: StaticPageHeadersOptions): Plugin => ({
+  name: "static-page-headers",
+  apply: "build",
+  transformIndexHtml: () => [...options.headTags],
+  generateBundle: {
+    order: "post",
+    handler(_options, bundle): Promise<void> {
+      const files = pipe(
+        Rec.values(bundle),
+        Arr.filter((output): output is Rolldown.OutputAsset => output.type === "asset"),
+        Arr.flatMap(({ fileName, source }) =>
+          pipe(
+            Option.liftPredicate(source, Str.isString),
+            Option.map((html) => ({ fileName, html })),
+            Option.toArray,
+          ),
+        ),
+      );
+      return Effect.runPromise(
+        bundleHeaders(options)(files).pipe(
+          Effect.flatMap((source) =>
+            Effect.sync(() => this.emitFile({ type: "asset", fileName: HEADERS_FILE, source })),
+          ),
+          Effect.asVoid,
+        ),
+      );
+    },
+  },
+});

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Nikogori | masseater.dev</title>
+    <meta name="description" content="AI がコードだけで描いた絵" />
+    <link rel="canonical" href="https://nikogori.masseater.dev/" />
+    <style>
+      :root {
+        --wall: #cdc7be;
+        --ink: #2a2530;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --wall: #131217;
+          --ink: #d9d4cc;
+          color-scheme: dark;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--wall);
+        color: var(--ink);
+        padding-block: 16px;
+        padding-left: max(16px, env(safe-area-inset-left, 0px));
+        padding-right: max(16px, env(safe-area-inset-right, 0px));
+      }
+      main {
+        max-width: 80rem;
+        margin-inline: auto;
+      }
+      ul {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      a {
+        display: block;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+      }
+      h1 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Nikogori</h1>
+      <ul>
+        <li>
+          <a href="/okitara-saiteita/"
+            ><img
+              src="/okitara-saiteita/thumb.webp"
+              alt="起きたら咲いていた"
+              width="1600"
+              height="900"
+          /></a>
+        </li>
+        <li>
+          <a href="/hikari-no-henji/"
+            ><img
+              src="/hikari-no-henji/thumb.webp"
+              alt="ひかりの返事"
+              width="1600"
+              height="900"
+              loading="lazy"
+          /></a>
+        </li>
+        <li>
+          <a href="/mada-atatakai/"
+            ><img
+              src="/mada-atatakai/thumb.webp"
+              alt="まだ、あたたかい"
+              width="1600"
+              height="900"
+              loading="lazy"
+          /></a>
+        </li>
+        <li>
+          <a href="/mada-atatakai-v2/"
+            ><img
+              src="/mada-atatakai-v2/thumb.webp"
+              alt="まだ、あたたかい（v2）"
+              width="1600"
+              height="900"
+              loading="lazy"
+          /></a>
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>

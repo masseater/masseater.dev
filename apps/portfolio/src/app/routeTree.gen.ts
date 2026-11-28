@@ -16,7 +16,6 @@ import { Route as StageIndexRouteImport } from './routes/_stage/index'
 import { Route as StageSiteRouteImport } from './routes/_stage/_site'
 import { Route as AiProducedSlugRouteImport } from './routes/ai-produced/$slug'
 import { Route as StageSiteAiProducedRouteImport } from './routes/_stage/_site/ai-produced'
-import { Route as StageSiteNikogoriRouteImport } from './routes/_stage/_site/nikogori'
 import { Route as StageSiteProjectsRouteImport } from './routes/_stage/_site/projects'
 import { Route as StageSiteCategoryIndexRouteImport } from './routes/_stage/_site/$category/index'
 import { Route as StageSiteCategorySlugRouteImport } from './routes/_stage/_site/$category/$slug'
@@ -56,11 +55,6 @@ const StageSiteAiProducedRoute = StageSiteAiProducedRouteImport.update({
   path: '/ai-produced',
   getParentRoute: () => StageSiteRoute,
 } as any)
-const StageSiteNikogoriRoute = StageSiteNikogoriRouteImport.update({
-  id: '/nikogori',
-  path: '/nikogori',
-  getParentRoute: () => StageSiteRoute,
-} as any)
 const StageSiteProjectsRoute = StageSiteProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
@@ -95,7 +89,6 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/ai-produced/$slug': typeof AiProducedSlugRoute
   '/ai-produced': typeof StageSiteAiProducedRoute
-  '/nikogori': typeof StageSiteNikogoriRoute
   '/projects': typeof StageSiteProjectsRoute
   '/$category/$slug': typeof StageSiteCategorySlugRoute
   '/seikin-techniques/$slug': typeof StageSiteSeikinTechniquesSlugRoute
@@ -108,7 +101,6 @@ export interface FileRoutesByTo {
   '/': typeof StageIndexRoute
   '/ai-produced/$slug': typeof AiProducedSlugRoute
   '/ai-produced': typeof StageSiteAiProducedRoute
-  '/nikogori': typeof StageSiteNikogoriRoute
   '/projects': typeof StageSiteProjectsRoute
   '/$category/$slug': typeof StageSiteCategorySlugRoute
   '/seikin-techniques/$slug': typeof StageSiteSeikinTechniquesSlugRoute
@@ -124,7 +116,6 @@ export interface FileRoutesById {
   '/ai-produced/$slug': typeof AiProducedSlugRoute
   '/_stage/': typeof StageIndexRoute
   '/_stage/_site/ai-produced': typeof StageSiteAiProducedRoute
-  '/_stage/_site/nikogori': typeof StageSiteNikogoriRoute
   '/_stage/_site/projects': typeof StageSiteProjectsRoute
   '/_stage/_site/$category/$slug': typeof StageSiteCategorySlugRoute
   '/_stage/_site/seikin-techniques/$slug': typeof StageSiteSeikinTechniquesSlugRoute
@@ -139,7 +130,6 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/ai-produced/$slug'
     | '/ai-produced'
-    | '/nikogori'
     | '/projects'
     | '/$category/$slug'
     | '/seikin-techniques/$slug'
@@ -152,7 +142,6 @@ export interface FileRouteTypes {
     | '/'
     | '/ai-produced/$slug'
     | '/ai-produced'
-    | '/nikogori'
     | '/projects'
     | '/$category/$slug'
     | '/seikin-techniques/$slug'
@@ -167,7 +156,6 @@ export interface FileRouteTypes {
     | '/ai-produced/$slug'
     | '/_stage/'
     | '/_stage/_site/ai-produced'
-    | '/_stage/_site/nikogori'
     | '/_stage/_site/projects'
     | '/_stage/_site/$category/$slug'
     | '/_stage/_site/seikin-techniques/$slug'
@@ -233,13 +221,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StageSiteAiProducedRouteImport
       parentRoute: typeof StageSiteRoute
     }
-    '/_stage/_site/nikogori': {
-      id: '/_stage/_site/nikogori'
-      path: '/nikogori'
-      fullPath: '/nikogori'
-      preLoaderRoute: typeof StageSiteNikogoriRouteImport
-      parentRoute: typeof StageSiteRoute
-    }
     '/_stage/_site/projects': {
       id: '/_stage/_site/projects'
       path: '/projects'
@@ -280,7 +261,6 @@ declare module '@tanstack/react-router' {
 
 interface StageSiteRouteChildren {
   StageSiteAiProducedRoute: typeof StageSiteAiProducedRoute
-  StageSiteNikogoriRoute: typeof StageSiteNikogoriRoute
   StageSiteProjectsRoute: typeof StageSiteProjectsRoute
   StageSiteCategorySlugRoute: typeof StageSiteCategorySlugRoute
   StageSiteSeikinTechniquesSlugRoute: typeof StageSiteSeikinTechniquesSlugRoute
@@ -290,7 +270,6 @@ interface StageSiteRouteChildren {
 
 const StageSiteRouteChildren: StageSiteRouteChildren = {
   StageSiteAiProducedRoute: StageSiteAiProducedRoute,
-  StageSiteNikogoriRoute: StageSiteNikogoriRoute,
   StageSiteProjectsRoute: StageSiteProjectsRoute,
   StageSiteCategorySlugRoute: StageSiteCategorySlugRoute,
   StageSiteSeikinTechniquesSlugRoute: StageSiteSeikinTechniquesSlugRoute,
