@@ -33,7 +33,9 @@
           "@effect/ui-kit",
           "@masseater.dev/effect-ui",
           "@masseater.dev/owner-auth",
-          "ocr-decide"
+          "@masseater.dev/plover",
+          "ocr-decide",
+          "plover-todo"
         ],
         "allowedUnstableApis": [
           "@effect/ai-openrouter",
