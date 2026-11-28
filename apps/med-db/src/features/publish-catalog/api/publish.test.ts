@@ -110,7 +110,7 @@ it.effect("消した動画のページと JSON を消す", () =>
   }),
 );
 
-const addSongPart = (videoId: number): Effect.Effect<number, never> =>
+const addSongPart = (videoId: number): Effect.Effect<number> =>
   withCatalog(
     fromCatalog((db) =>
       db.insert(song).values({ title: "曲" }).returning({ id: song.id }).get(),
