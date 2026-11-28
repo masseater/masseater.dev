@@ -20,15 +20,18 @@ export interface AuthSiteProps<Bindings> {
 
 const DOMAIN_SERVING: AuthSiteServing = { kind: "domain" };
 
+const DETACHED = Option.getOrNull(Option.none());
+
 type ServingProps =
   | Readonly<{ domain: string }>
-  | Readonly<{ routes: { pattern: string; zoneName: string }[] }>;
+  | Readonly<{ domain: null; routes: { pattern: string; zoneName: string }[] }>;
 
 const servingProps = (domain: string, serving: AuthSiteServing): ServingProps =>
   Match.value(serving).pipe(
     Match.discriminatorsExhaustive("kind")({
       domain: () => ({ domain }),
       paths: ({ zoneName, paths }) => ({
+        domain: DETACHED,
         routes: pipe(
           paths,
           Arr.map((path) => ({ pattern: `${domain}${path}`, zoneName })),
