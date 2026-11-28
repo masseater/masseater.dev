@@ -7,7 +7,7 @@ import type { Entry } from "./entry.ts";
 
 export type Location = Readonly<Pick<Entry, "category" | "slug">>;
 
-const store = bodyStore(import.meta.glob<MDXModule>("/content/*/*.md"));
+const store = bodyStore(() => import.meta.glob<MDXModule>("/content/*/*.md"));
 
 export const findBody = (location: Location): Option.Option<() => Promise<MDXModule>> =>
   store.find(contentPath(location));

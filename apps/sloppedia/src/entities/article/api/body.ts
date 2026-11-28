@@ -2,7 +2,7 @@ import { bodyStore } from "@masseater.dev/entry-markdown/body-store";
 import type { Effect, Option } from "effect";
 import type { MDXModule } from "mdx/types";
 
-const store = bodyStore(import.meta.glob<MDXModule>("/content/*.md"));
+const store = bodyStore(() => import.meta.glob<MDXModule>("/content/*.md"));
 
 const pathOf = (slug: string): string => `/content/${slug}.md`;
 

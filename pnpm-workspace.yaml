@@ -28,6 +28,7 @@ catalog:
   "@tanstack/router-core": 1.171.39
   quicktype-core: 26.0.0
   "@mediapipe/tasks-vision": 1.2.3
+  twgl.js: 7.0.0
   cborg: 7.0.0
   msw: 3.0.7
   reflect-metadata: 0.2.2
@@ -73,10 +74,10 @@ catalog:
   "@r_masseater/i68": 0.2.2
   "@r_masseater/intent-book": 0.3.5
   "@r_masseater/mapped-import": 0.1.0
-  "@r_masseater/msch": 0.74.0
+  "@r_masseater/msch": 0.75.1
   "@r_masseater/node-main": 0.2.1
-  "@r_masseater/song-format": 0.2.3
-  "@r_masseater/vite-plus-adopt": 0.19.0
+  "@r_masseater/song-format": 0.2.4
+  "@r_masseater/vite-plus-adopt": 0.20.0
   "@r_masseater/vitest-otlp": 0.2.2
   "@discordjs/voice": 0.19.2
   "@snazzah/davey": 0.2.0
@@ -247,7 +248,7 @@ catalogs:
     better-auth: 1.7.28
     "@alchemy.run/cloudflare": 2.0.0-beta.87
     "@alchemy.run/cloudflare-runtime": 2.0.0-beta.87
-    rolldown: 1.2.16
+    rolldown: 1.3.3
     "@alchemy.run/github": 2.0.0-beta.87
     alchemy: 2.0.0-beta.87
     drizzle-kit: 1.0.0-rc.5-ab785fc

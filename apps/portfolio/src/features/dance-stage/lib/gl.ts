@@ -1,4 +1,5 @@
 import { Option } from "effect";
+import { createProgram } from "twgl.js";
 
 import HEADER from "#/features/dance-stage/shaders/prelude-webgl.glsl?raw";
 import PRELUDE from "#/features/dance-stage/shaders/prelude.glsl?raw";
@@ -21,37 +22,15 @@ export type Size = readonly [number, number];
 
 export type Buffer = Readonly<{ texture: WebGLTexture; framebuffer: WebGLFramebuffer }>;
 
-const compile: Fn<Readonly<{ gl: Gl; type: GLenum; source: string }>, WebGLShader> = ({
-  gl,
-  type,
-  source,
-}) => {
-  const shader = Option.getOrThrowWith(
-    Option.fromNullishOr(gl.createShader(type)),
-    () => new Error("shader を作れない"),
-  );
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (gl.getShaderParameter(shader, gl.COMPILE_STATUS) !== true) {
-    throw new Error(gl.getShaderInfoLog(shader) ?? "shader のコンパイルに失敗");
-  }
-  return shader;
+const fail = (message: string): never => {
+  throw new Error(message);
 };
 
-export const link: Fn<Readonly<{ gl: Gl; frag: string }>, WebGLProgram> = ({ gl, frag }) => {
-  const program = gl.createProgram();
-  gl.attachShader(program, compile({ gl, type: gl.VERTEX_SHADER, source: VERTEX }));
-  gl.attachShader(
-    program,
-    compile({ gl, type: gl.FRAGMENT_SHADER, source: `${HEADER}\n${PRELUDE}\n${frag}` }),
-  );
-  gl.bindAttribLocation(program, CORNER, "corner");
-  gl.linkProgram(program);
-  if (gl.getProgramParameter(program, gl.LINK_STATUS) !== true) {
-    throw new Error(gl.getProgramInfoLog(program) ?? "program のリンクに失敗");
-  }
-  return program;
-};
+export const link: Fn<Readonly<{ gl: Gl; frag: string }>, WebGLProgram> = ({ gl, frag }) =>
+  createProgram(gl, [VERTEX, `${HEADER}\n${PRELUDE}\n${frag}`], {
+    attribLocations: { corner: CORNER },
+    errorCallback: fail,
+  });
 
 export const makeTexture: Fn<Gl, WebGLTexture> = (gl) => {
   const texture = gl.createTexture();

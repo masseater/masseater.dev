@@ -32,6 +32,7 @@ export default defineConfig({
     staticPageHeaders({
       assetsDir: ASSETS_DIR,
       scriptSources: {},
+      permissions: {},
       headTags: [
         {
           tag: "script",

@@ -2,7 +2,7 @@ import { CF_BEACON_TOKEN, webAnalyticsBeacon } from "@masseater.dev/ui/web-analy
 import { staticPageHeaders } from "security-headers/vite";
 import type { Plugin } from "vite-plus";
 
-import { ASSETS_DIR, PAGE_SCRIPT_SOURCES } from "#/shared/config/index.ts";
+import { ASSETS_DIR, PAGE_PERMISSIONS, PAGE_SCRIPT_SOURCES } from "#/shared/config/index.ts";
 
 const beacon = webAnalyticsBeacon(CF_BEACON_TOKEN);
 
@@ -10,6 +10,7 @@ export const labHeaders = (): Plugin =>
   staticPageHeaders({
     assetsDir: ASSETS_DIR,
     scriptSources: PAGE_SCRIPT_SOURCES,
+    permissions: PAGE_PERMISSIONS,
     headTags: [
       {
         tag: "script",

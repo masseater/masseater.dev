@@ -37,7 +37,8 @@
     "react-dom": "catalog:",
     "scheduler": "catalog:",
     "security-headers": "workspace:*",
-    "tailwindcss": "catalog:stack"
+    "tailwindcss": "catalog:stack",
+    "twgl.js": "catalog:"
   },
   "devDependencies": {
     "@alchemy.run/cloudflare-runtime": "catalog:stack",

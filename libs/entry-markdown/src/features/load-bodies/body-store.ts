@@ -19,16 +19,13 @@ const once = <Value>(make: () => Value): (() => Value) => {
     });
 };
 
-export const bodyStore = (loaders: BodyLoaders): BodyStore => {
-  const bodies = once(
-    () =>
-      new Map(
-        pipe(
-          Rec.toEntries(loaders),
-          Arr.map(([path, load]) => [path, once(load)] as const),
-        ),
-      ),
-  );
+export const bodyStore = (loaders: () => BodyLoaders): BodyStore => {
+  const entries = (): readonly (readonly [string, () => Promise<MDXModule>])[] =>
+    pipe(
+      Rec.toEntries(loaders()),
+      Arr.map(([path, load]) => [path, once(load)] as const),
+    );
+  const bodies = once(() => new Map(entries()));
   const loaded = new Map<string, MDXModule>();
   const find = (path: string): Option.Option<() => Promise<MDXModule>> =>
     Option.fromUndefinedOr(bodies().get(path));
