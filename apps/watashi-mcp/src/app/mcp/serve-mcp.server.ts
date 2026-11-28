@@ -15,10 +15,13 @@ const TOKEN_CLIENT = { client_id: "api-token" };
 
 const TOKEN_SCOPE = "mcp:read";
 
-type McpBindings = WatashiBindings & Readonly<{ TOOL_CALLS: AnalyticsEngineDataset }>;
-
 /** @internal */
-export const serveMcpOf = (input: Readonly<{ env: McpBindings; gate: Gate<WatashiServices> }>) => {
+export const serveMcpOf = (
+  input: Readonly<{
+    env: WatashiBindings & Readonly<{ TOOL_CALLS: AnalyticsEngineDataset }>;
+    gate: Gate<WatashiServices>;
+  }>,
+) => {
   const { env, gate } = input;
   const runTool = toolRunOf(env);
   const handler = meteredMcpHandler(env.TOOL_CALLS)(registerTools(runTool));
