@@ -3,15 +3,16 @@ name: trace-workers
 description: >
   Use when adding application spans to Cloudflare Workers traces with @r_masseater/workers-tracing:
   withWorkersTracing for Alchemy stacks, TanStack Start and Elysia middleware, running Effect
-  programs so withSpan and fn become spans, browser spans, runWorkersAi, traceSink and the
+  programs so withSpan and fn become spans, browser spans and logs, runWorkersAi, traceSink and the
   workers-traces CLI that checks spans in CI.
 metadata:
   type: core
   library: "@r_masseater/workers-tracing"
-  library_version: 0.4.0
+  library_version: 0.7.0
 sources:
   - src/app/**
   - src/features/sink-traces/**
+  - src/features/receive-browser/**
   - bin/**
   - README.md
 ---
@@ -33,6 +34,7 @@ Traces are kept only on the Workers Paid plan.
 | `./elysia`         | Drop-in `Elysia` whose requests and routes become spans, and `routeHandlers` for mounting it in a file route                          |
 | `./effect`         | `run`, `runner` and `layer`, which send Effect spans and logs into the Workers trace                                                  |
 | `./browser-spans`  | `browserSpans({ service })`, a handler that accepts OTLP JSON spans from the browser                                                  |
+| `./browser-logs`   | `browserLogs({ service })`, a handler that accepts OTLP JSON logs from the browser, such as Web Vitals and clicks                     |
 | `./workers-ai`     | `runWorkersAi`, which retries out-of-capacity errors and records `gen_ai.*` attributes                                                |
 | `./oxlint`         | `restrictedSyntax`, which bans `env.AI.run` outside `runWorkersAi`                                                                    |
 
@@ -81,6 +83,23 @@ await runWithDb(saveItem(item));
 ```
 
 Use `layer` when another runtime must own the program, for example `ManagedRuntime.make(Layer.merge(layer, AppLive))`.
+
+## Browser telemetry
+
+Point the OpenTelemetry Browser SDK's OTLP JSON exporters at the app's own Worker and answer them with these handlers.
+
+```ts no-check
+import { browserLogs } from "@r_masseater/workers-tracing/browser-logs";
+import { browserSpans } from "@r_masseater/workers-tracing/browser-spans";
+
+const spans = browserSpans({ service: "my-app" });
+const logs = browserLogs({ service: "my-app" });
+```
+
+Each handler takes a `Request` and returns a `Response`.
+It accepts only same-origin `POST` requests of at most 64 KiB and 256 items.
+It keeps only the items whose `service.name` is `service`, and writes each one to Workers Logs as `otlp.span` or `otlp.log` with its trace ID, span ID and attributes.
+Do not trace these routes, or every export creates more telemetry.
 
 ## Workers AI
 

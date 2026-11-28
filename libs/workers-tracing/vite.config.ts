@@ -23,6 +23,7 @@ export default defineConfig({
   pack: {
     entry: {
       alchemy: "src/app/alchemy.ts",
+      "browser-logs": "src/app/browser-logs.ts",
       "browser-spans": "src/app/browser-spans.ts",
       effect: "src/app/effect-tracing.ts",
       "effect.plain": "src/app/effect-tracing.plain.ts",
