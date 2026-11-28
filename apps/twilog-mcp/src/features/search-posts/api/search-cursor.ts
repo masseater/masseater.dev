@@ -1,6 +1,6 @@
 import { TWILOG_ACCOUNTS } from "@masseater.dev/repositories/oauth-targets";
 import type { TwilogAccount } from "@masseater.dev/repositories/oauth-targets";
-import { Array as Arr, Effect, Option, Result, Schema, pipe } from "effect";
+import { Effect, Option, Result, Schema, pipe } from "effect";
 import { Base64Url } from "effect/encoding";
 
 const FIRST_PAGE = 1;

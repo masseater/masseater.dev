@@ -2,8 +2,10 @@ import { expect, it } from "@effect/vitest";
 import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
 import { Array as Arr, Effect, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
 
+import type { Output } from "#/shared/api/vm.ts";
+
 import { fakeGame, gameState } from "./fake-game.test.support.ts";
-import type { FakeGame, Output } from "./fake-game.test.support.ts";
+import type { FakeGame } from "./fake-game.test.support.ts";
 import { registerTools } from "./tools.ts";
 
 type Call = Readonly<{ name: string; arguments: Readonly<Record<string, unknown>> }>;

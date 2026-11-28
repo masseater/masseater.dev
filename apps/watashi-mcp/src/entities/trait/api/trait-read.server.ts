@@ -11,26 +11,20 @@ import {
 
 import type { Body } from "#/entities/life-record/@x/trait.ts";
 import { timeOut } from "#/entities/life-record/@x/trait.ts";
-import { RecordNotFound } from "#/shared/api/index.ts";
 import type { StoreFailure } from "#/shared/api/index.ts";
-import type { Database, HistoryEntry } from "#/shared/db/index.server.ts";
-import { listHistory } from "#/shared/db/index.server.ts";
+import type { Database } from "#/shared/db/index.server.ts";
 import { TRAIT_KINDS } from "#/shared/db/index.ts";
 import type { Store } from "#/shared/db/index.ts";
 
-import { GLOBAL, TRAIT_PREFIX, isActive, japaneseOf, keyText } from "./trait-state.ts";
+import { GLOBAL, isActive, japaneseOf, keyText } from "./trait-state.ts";
 import type { Evidence, JaRows, Japanese, TraitState } from "./trait-state.ts";
 import { loadTraitJa, loadTraitVectors, loadTraits } from "./trait-store.server.ts";
 import { relatedTo } from "./trait-vector.ts";
 import type { Vector } from "./trait-vector.ts";
 
-const HISTORY_LIMIT = 100;
-
 const STORE: Store = "memory";
 
 const NONE = 0;
-
-const TRAIT_REF = new RegExp(`^${TRAIT_PREFIX}(?<id>\\d+)$`, "u");
 
 const fieldOf = <Value>(key: string, value: Option.Option<Value>): Body =>
   Option.match(value, { onNone: () => ({}), onSome: (present) => ({ [key]: present }) });
@@ -152,30 +146,3 @@ export const profileTraits = (
     const related = yield* relatedOf(traits, wanted.topic);
     return grouped(wanted, { traits, rows, related });
   });
-
-const evidenceItem = (item: Evidence): Body => ({
-  source: item.source,
-  stance: item.stance,
-  quote: item.quote,
-  ...fieldOf(
-    "at",
-    pipe(Option.liftPredicate(item.observedAt, Str.isNonEmpty), Option.map(timeOut)),
-  ),
-});
-
-const revisionItem = (entry: HistoryEntry): Body => ({
-  rev: entry.rev,
-  op: entry.op,
-  actor: entry.actor,
-  at: timeOut(entry.at),
-});
-
-const idOf = (ref: string): Option.Option<number> =>
-  pipe(
-    Option.fromNullishOr(TRAIT_REF.exec(ref)),
-    Option.flatMap((match) => Option.fromNullishOr(match.groups)),
-    Option.flatMap((groups) => Rec.get(groups, "id")),
-    Option.map(Number),
-  );
-
-const missing = (ref: string) => (): RecordNotFound => RecordNotFound.make({ ref });

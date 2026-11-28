@@ -188,8 +188,6 @@ it.effect("書き換えた作業メモが別の特性を示せば古い特性を
       expect(all).toMatchObject({
         stack: [{ ref: "owner_trait:3", statement: "Use Zed as the editor." }],
       });
-      const old = yield* traitDetail("owner_trait:1");
-      expect(old).toMatchObject({ status: "superseded", supersededBy: "owner_trait:3" });
     }),
   ),
 );
@@ -214,8 +212,8 @@ it.effect("別のプロジェクトの根拠にも支えられた特性は globa
         },
       ]);
       expect(outcomes).toMatchObject([{ accepted: 1, touched: 1 }]);
-      const detail = yield* traitDetail("owner_trait:2");
-      expect(detail).toMatchObject({ scope: "global", supports: 2 });
+      const all = yield* profileTraits(everything);
+      expect(all).toMatchObject({ rule: [{ ref: "owner_trait:2", scope: "global", supports: 2 }] });
     }),
   ),
 );
@@ -250,8 +248,8 @@ it.effect("1 回の D1 の文に入りきらない数の根拠を持つ特性も
       yield* settle;
       yield* Effect.forEach(Arr.range(ONCE, MANY_SOURCES), lintMemo, { concurrency: 1 });
       yield* drain(supportsFromAll);
-      const detail = yield* traitDetail("owner_trait:2");
-      expect(detail).toMatchObject({ supports: SUPPORTED });
+      const all = yield* profileTraits(everything);
+      expect(all).toMatchObject({ rule: [{ ref: "owner_trait:2", supports: SUPPORTED }] });
     }),
   ),
 );

@@ -4,7 +4,7 @@ import { GOAL_PERIODS } from "#/entities/life-record/model/life-body.ts";
 import type { Aggregate } from "#/entities/life-record/model/life-body.ts";
 
 import { monthOf, weekStartOf } from "./life-calendar.ts";
-import { aggregateFor, dailyOf, parseSpec, summarize } from "./life-daily.ts";
+import { aggregateFor, dailyOf, summarize } from "./life-daily.ts";
 import type { Daily, MetricSpec, StatEvent, Summary } from "./life-daily.ts";
 
 export const BUCKETS = [...GOAL_PERIODS, "none"] as const;
