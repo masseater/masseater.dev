@@ -26,16 +26,6 @@ const SUNDRIES_BODY = `# Using the sundries tools
 - \`join_tailnet\` returns short-lived credentials for the owner's PC. Follow the steps in its \`publicKey\` field description.
 `;
 
-const ROUTINE_BODY = `# Answering Claude requests
-
-You are the claude.ai routine of a project. A request was queued for you with \`send_to_claude\`.
-
-1. Call \`take_claude_requests\` once. It returns every untaken request of your project, oldest first, and marks them taken.
-2. Do each request in order.
-3. Answer each with \`reply_to_request\`: the id, the result, and the URL of your thread when you know it. Give URLs of what you made, or the questions you need answered.
-4. If \`replied\` is false, the id does not exist. Do not retry with another id.
-`;
-
 const sundriesSkills = skillCatalog([
   {
     name: "using-sundries",
@@ -45,16 +35,5 @@ const sundriesSkills = skillCatalog([
   },
 ]);
 
-const routineSkills = skillCatalog([
-  {
-    name: "answering-claude-requests",
-    description: "How the routine takes queued requests and answers each one",
-    body: ROUTINE_BODY,
-  },
-]);
-
 export const sundriesFactory = (build: () => McpServer): McpServerFactory =>
   withSkills(sundriesSkills)(build);
-
-export const routineFactory = (build: () => McpServer): McpServerFactory =>
-  withSkills(routineSkills)(build);

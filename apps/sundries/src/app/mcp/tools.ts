@@ -32,9 +32,6 @@ export type ToolBindings = AnalyticsBindings &
   SlideBindings &
   SloppediaBindings;
 
-export const registerRoutineServer = (env: RequestBindings): McpServer =>
-  pipe(serverOf(), registerRoutineTools(env));
-
 export const registerTools = (env: ToolBindings): McpServer =>
   pipe(
     serverOf(),
@@ -44,5 +41,6 @@ export const registerTools = (env: ToolBindings): McpServer =>
     registerSlideTools(env),
     registerBrokerTools(env),
     registerClaudeRequestTools(env),
+    registerRoutineTools(env),
     registerDecideTools(env),
   );
