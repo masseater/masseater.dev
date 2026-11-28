@@ -48,7 +48,7 @@ catalog:
   chrome-launcher: 1.2.3
   lighthouse: 13.6.0
   miniflare: 4.20260730.0
-  puppeteer-core: 25.18.1
+  puppeteer-core: 25.19.0
   tonal: 6.10.0
   "@fontsource/m-plus-rounded-1c": 5.3.0
   "@codemirror/autocomplete": 6.20.4
@@ -69,13 +69,13 @@ catalog:
   "@modelcontextprotocol/server": 2.4.0
   auth: 1.7.28
   "@r_masseater/github-workflow": 0.1.1
-  "@r_masseater/h56m": 0.3.1
-  "@r_masseater/i68": 0.2.1
-  "@r_masseater/intent-book": 0.3.3
+  "@r_masseater/h56m": 0.3.2
+  "@r_masseater/i68": 0.2.2
+  "@r_masseater/intent-book": 0.3.4
   "@r_masseater/mapped-import": 0.1.0
   "@r_masseater/msch": 0.71.0
-  "@r_masseater/node-main": 0.1.0
-  "@r_masseater/song-format": 0.2.2
+  "@r_masseater/node-main": 0.2.0
+  "@r_masseater/song-format": 0.2.3
   "@r_masseater/vite-plus-adopt": 0.16.0
   "@r_masseater/vitest-otlp": 0.2.2
   "@discordjs/voice": 0.19.2
