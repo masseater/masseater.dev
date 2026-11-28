@@ -120,6 +120,12 @@
       "matchDepNames": ["masseater/skills", "masseater/typescript-template"],
       "groupName": "masseater digests",
       "schedule": ["* 4 * * *"]
+    },
+    {
+      "description": "Unity のパッケージ（com.unity.*）は npm でなく npm 互換の Unity レジストリにある。npm を引くと見つからない。パッケージの package.json と Unity プロジェクトの manifest.json は同じ版を指すので組で上げる。",
+      "matchDepNames": ["com.unity.**"],
+      "registryUrls": ["https://packages.unity.com"],
+      "groupName": "unity packages"
     }
   ],
   "customManagers": [
@@ -149,6 +155,22 @@
       "currentValueTemplate": "main",
       "datasourceTemplate": "git-refs",
       "packageNameTemplate": "https://github.com/{{{depName}}}"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^apps/aredoko-unity/Packages/manifest\\.json$/"],
+      "matchStrings": [
+        "\"(?<depName>com\\.unity\\.[a-z0-9.-]+)\": \"(?<currentValue>[0-9][^\"]*)\""
+      ],
+      "datasourceTemplate": "npm"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^apps/aredoko-unity/Packages/manifest\\.json$/"],
+      "matchStrings": [
+        "\"[a-z0-9.-]+\": \"https://github\\.com/(?<depName>[\\w.-]+/[\\w.-]+)\\.git\\?path=[^#\"]*#(?<currentValue>v[0-9][^\"]*)\""
+      ],
+      "datasourceTemplate": "github-tags"
     }
   ],
   "rollbackPrs": false,
