@@ -17,13 +17,20 @@ const entry = <Name extends string>(name: Name): Schema.Literal<Name> => Schema.
 const THUMBNAIL_URL_DESCRIPTION =
   "Thumbnail image URL. Niconico: thumbnail_url of https://ext.nicovideo.jp/api/getthumbinfo/<id>. YouTube: https://i.ytimg.com/vi/<id>/mqdefault.jpg";
 
+/** @msch entry-kind */
+export const ENTRY = { song: "song", video: "video", person: "person" } as const;
+
+export const ENTRY_KINDS = Object.values(ENTRY);
+
+export type EntryKind = (typeof ENTRY)[keyof typeof ENTRY];
+
 export const FindInput = Schema.Struct({
   query: Text.annotate({
     description:
       "Part of a title, alias, artist, uploader, video id or person name. Empty returns the catalog counts",
   }),
   kind: Schema.optionalKey(
-    Schema.Literals(["song", "video", "person"]).annotate({
+    Schema.Literals(ENTRY_KINDS).annotate({
       description: "Search only this kind of entry",
     }),
   ),

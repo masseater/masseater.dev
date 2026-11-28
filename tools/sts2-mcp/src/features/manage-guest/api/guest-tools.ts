@@ -21,7 +21,7 @@ import {
 } from "#/features/manage-guest/model/guest-scripts.ts";
 import { deployPlan, inspectionOf, launchMods } from "#/features/manage-guest/model/start-plan.ts";
 import { Vm, defineTool, guest, recovered, waitReady } from "#/shared/api/index.ts";
-import type { Services } from "#/shared/api/index.ts";
+import type { Output, Services } from "#/shared/api/index.ts";
 import { Sts2Failed } from "#/shared/lib/errors.ts";
 import { json } from "#/shared/lib/tool-result.ts";
 
@@ -29,7 +29,7 @@ const SUCCESS = 0;
 
 const succeeded = Effect.fn("tools.succeeded")(function* succeeded(script: string) {
   const vm = yield* Vm;
-  const output = yield* vm.guest(script);
+  const output: Output = yield* vm.guest(script);
   return yield* Effect.filterOrFail(
     Effect.succeed(output),
     ({ exitCode }) => exitCode === SUCCESS,

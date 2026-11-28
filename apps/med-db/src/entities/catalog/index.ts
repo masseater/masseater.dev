@@ -2,6 +2,8 @@ export { catalogQueries } from "./api/queries.ts";
 export type { PersonDetail, SearchResults, SongDetail, VideoDetail } from "./api/types.ts";
 export {
   CorrectEntryInput,
+  ENTRY,
+  ENTRY_KINDS,
   DeleteEntryInput,
   FindInput,
   GetEntryInput,
@@ -9,6 +11,7 @@ export {
   RegisterVideoInput,
 } from "./model/tool-input.ts";
 export type {
+  EntryKind,
   PartChangesInput,
   PartInput,
   PersonMergeInput,

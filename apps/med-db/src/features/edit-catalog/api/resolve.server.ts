@@ -2,6 +2,8 @@ import { eq, or } from "drizzle-orm";
 import type { DrizzleD1Database } from "drizzle-orm/d1";
 import { Effect, Option } from "effect";
 
+import { ENTRY } from "#/entities/catalog/index.ts";
+import type { EntryKind } from "#/entities/catalog/index.ts";
 import { query } from "#/shared/api/index.server.ts";
 import type { ToolError } from "#/shared/api/index.ts";
 import type { CatalogRelations, CatalogDb } from "#/shared/db/index.server.ts";
@@ -14,12 +16,10 @@ type Row = Readonly<{ id: number }>;
 
 export type Step<Value> = Effect.Effect<Value, ToolError, CatalogDb>;
 
-export type Entry = "song" | "video" | "person";
-
-export type Resolved = Readonly<{ entry: Entry; id: number; name: string; created: boolean }>;
+export type Resolved = Readonly<{ entry: EntryKind; id: number; name: string; created: boolean }>;
 
 type Lookup = Readonly<{
-  entry: Entry;
+  entry: EntryKind;
   name: string;
   find: (db: DrizzleD1Database<CatalogRelations>) => Promise<Row | undefined>;
   create: (db: DrizzleD1Database<CatalogRelations>) => Promise<Row>;
@@ -45,7 +45,7 @@ const findOrCreate = ({
 
 export const songByTitle = (title: string): Effect.Effect<Resolved, ToolError, CatalogDb> =>
   findOrCreate({
-    entry: "song",
+    entry: ENTRY.song,
     name: title,
     find: (db) =>
       db
@@ -59,7 +59,7 @@ export const songByTitle = (title: string): Effect.Effect<Resolved, ToolError, C
 
 export const videoByTitle = (title: string): Effect.Effect<Resolved, ToolError, CatalogDb> =>
   findOrCreate({
-    entry: "video",
+    entry: ENTRY.video,
     name: title,
     find: (db) =>
       db
@@ -77,7 +77,7 @@ export const videoByTitle = (title: string): Effect.Effect<Resolved, ToolError, 
 
 export const personByName = (name: string): Effect.Effect<Resolved, ToolError, CatalogDb> =>
   findOrCreate({
-    entry: "person",
+    entry: ENTRY.person,
     name,
     find: (db) =>
       db
