@@ -4,12 +4,6 @@ import { describe, expect, it } from "vite-plus/test";
 import { computeStats } from "./life-stats.ts";
 import type { MetricStats, StatsData, StatsRequest } from "./life-stats.ts";
 
-const NO_SLEEP = 0;
-
-const SHORT_SLEEP = 7;
-
-const FULL_DAY = 24;
-
 const data: StatsData = {
   aggregates: { hours: "avg", cups: "sum" },
   events: [
@@ -27,8 +21,6 @@ const base: StatsRequest = {
   period: { from: "2026-11-02", to: "2026-11-05" },
   bucket: "none",
   compare: Option.none(),
-  where: [],
-  groupBy: Option.none(),
 };
 
 const statsFor = (request: StatsRequest): readonly MetricStats[] => computeStats(request)(data);
@@ -53,7 +45,7 @@ describe("数値の集計", () => {
   });
 });
 
-describe("数え方と絞り込み", () => {
+describe("数え方", () => {
   it("count: は出来事の件数を、days: はあった日数を数える", () => {
     const [count, days, cups] = statsFor({
       ...base,
@@ -62,12 +54,6 @@ describe("数え方と絞り込み", () => {
     expect(count).toMatchObject({ value: 3, daysLogged: 2 });
     expect(days).toMatchObject({ value: 2 });
     expect(cups).toMatchObject({ aggregate: "sum", value: 4 });
-  });
-
-  it("where は条件を満たす日だけを残す", () => {
-    expect(statsFor({ ...base, where: [{ metric: "cups", gte: 2 }] })).toMatchObject([
-      { value: 6.5, daysLogged: 2, daysWithAnyRecord: 2 },
-    ]);
   });
 });
 
@@ -97,55 +83,6 @@ describe("区切りと比較", () => {
           perCalendarDay: 0,
           daysLogged: 0,
         },
-      },
-    ]);
-  });
-});
-
-describe("グループ分け", () => {
-  it("has はその出来事があった日と無かった日に分ける", () => {
-    expect(statsFor({ ...base, groupBy: Option.some({ has: "coffee" }) })).toMatchObject([
-      {
-        groups: [
-          { group: "with:coffee", value: 6.5, daysLogged: 2 },
-          { group: "without:coffee", value: 8, daysLogged: 1 },
-        ],
-      },
-    ]);
-  });
-
-  it("bins は別の数値の範囲で日を分ける", () => {
-    expect(
-      statsFor({
-        ...base,
-        metrics: ["cups"],
-        groupBy: Option.some({ metric: "hours", bins: [NO_SLEEP, SHORT_SLEEP, FULL_DAY] }),
-      }),
-    ).toMatchObject([
-      {
-        groups: [
-          { group: "0-7", value: 2, daysLogged: 1 },
-          { group: "7-24", value: 2, daysLogged: 1 },
-        ],
-      },
-    ]);
-  });
-
-  it("kind は値を持つ種類だけを返す", () => {
-    expect(statsFor({ ...base, groupBy: Option.some({ by: "kind" }) })).toMatchObject([
-      { groups: [{ group: "sleep", value: 7 }] },
-    ]);
-  });
-
-  it("weekday は曜日ごとに分ける", () => {
-    expect(statsFor({ ...base, groupBy: Option.some({ by: "weekday" }) })).toMatchObject([
-      {
-        groups: [
-          { group: "mon", value: 6 },
-          { group: "tue", value: 8 },
-          { group: "wed", value: 7 },
-          { group: "thu", daysLogged: 0 },
-        ],
       },
     ]);
   });

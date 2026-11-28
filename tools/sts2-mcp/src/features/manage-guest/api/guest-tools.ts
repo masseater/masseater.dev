@@ -1,68 +1,82 @@
 import type { GameStateType } from "@masseater.dev/sts2-protocol";
-import { Array as Arr, Effect, pipe } from "effect";
+import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import {
   DEFAULT_LOG_LINES,
-  DEFAULT_REF,
-  DEPLOY_SCHEMA,
   EMPTY_SCHEMA,
-  LAUNCH_SCHEMA,
+  GUEST_OUTPUT,
   LOGS_SCHEMA,
   MIN_INSTANCES,
+  START_OUTPUT,
+  START_SCHEMA,
   instanceOf,
 } from "#/entities/request/index.ts";
-import type { DeployRequest, LaunchRequest, LogsRequest } from "#/entities/request/index.ts";
+import type { LogsRequest, StartRequest } from "#/entities/request/index.ts";
 import {
   deployScript,
+  inspectScript,
   launchScript,
   logScript,
   stopScript,
 } from "#/features/manage-guest/model/guest-scripts.ts";
-import { Vm, defineTool, fromOutput, guest, recovered, waitReady } from "#/shared/api/index.ts";
-import type { Services } from "#/shared/api/index.ts";
+import { deployPlan, inspectionOf, launchMods } from "#/features/manage-guest/model/start-plan.ts";
+import { Vm, defineTool, guest, recovered, waitReady } from "#/shared/api/index.ts";
+import type { Output, Services } from "#/shared/api/index.ts";
 import { Sts2Failed } from "#/shared/lib/errors.ts";
-import { text } from "#/shared/lib/tool-result.ts";
+import { json } from "#/shared/lib/tool-result.ts";
 
 const SUCCESS = 0;
-const NO_MODS: readonly string[] = [];
 
-const modsOf = (mods: readonly string[] | undefined): readonly string[] => mods ?? NO_MODS;
+const succeeded = Effect.fn("tools.succeeded")(function* succeeded(script: string) {
+  const vm = yield* Vm;
+  const output: Output = yield* vm.guest(script);
+  return yield* Effect.filterOrFail(
+    Effect.succeed(output),
+    ({ exitCode }) => exitCode === SUCCESS,
+    ({ exitCode, output: printed }) =>
+      Sts2Failed.make({ message: `exit ${String(exitCode)}\n${printed}` }),
+  );
+});
 
-const deploy = Effect.fn("tools.deploy")(
-  function* deploy({ ref, mods }: DeployRequest) {
-    return yield* guest(deployScript({ ref: ref ?? DEFAULT_REF, mods: modsOf(mods) }));
-  },
-  Effect.catchTag("Sts2Failed", recovered),
-);
-
-const summary = (states: readonly GameStateType[]): string =>
+const briefOf = (states: readonly GameStateType[]): readonly Readonly<Record<string, unknown>>[] =>
   pipe(
     states,
-    Arr.map(
-      (game, instance) =>
-        `instance ${String(instance)}: port ${String(game.bridge.port)} scene ${game.scene}`,
-    ),
-    Arr.join("\n"),
+    Arr.map((game, instance) => ({
+      instance,
+      port: game.bridge.port,
+      scene: game.scene,
+    })),
   );
 
 const allReady = (count: number): Effect.Effect<readonly GameStateType[], Sts2Failed, Services> =>
   Effect.forEach(Arr.makeBy(count, Number), waitReady, { concurrency: "unbounded" });
 
-const launch = Effect.fn("tools.launch")(
-  function* launch({ instances, mods }: LaunchRequest) {
-    const count = instances ?? MIN_INSTANCES;
+const start = Effect.fn("tools.start")(
+  function* start(request: StartRequest) {
     const vm = yield* Vm;
-    const output = yield* vm.guest(launchScript({ instances: count, mods: modsOf(mods) }));
-    if (output.exitCode !== SUCCESS) {
-      return fromOutput(output);
-    }
+    const ref = Option.fromNullishOr(request.ref);
+    const inspected = yield* ref.pipe(inspectScript, succeeded);
+    const starting = { request, inspection: inspectionOf(inspected.output) };
+    const plan = deployPlan(starting);
+    yield* Option.match(plan, {
+      onNone: () => Effect.void,
+      onSome: (deploy) => succeeded(deployScript(deploy)),
+    });
+    const count = request.instances ?? MIN_INSTANCES;
+    const launched = yield* succeeded(
+      launchScript({ instances: count, mods: launchMods(starting) }),
+    );
     const states = yield* vm.openTunnel(count).pipe(
       Effect.andThen(allReady(count)),
       Effect.mapError(({ message }) =>
-        Sts2Failed.make({ message: `${output.output}\n${message}` }),
+        Sts2Failed.make({ message: `${launched.output}\n${message}` }),
       ),
     );
-    return text(`${output.output}\n${summary(states)}`);
+    return yield* json({
+      deployed: Option.isSome(plan),
+      instances: briefOf(states),
+      output: launched.output,
+    });
   },
   Effect.catchTag("Sts2Failed", recovered),
 );
@@ -86,30 +100,26 @@ const logs = Effect.fn("tools.logs")(
 /** @internal */
 export const guestTools = [
   defineTool({
-    name: "sts2_deploy",
+    name: "sts2_start",
     description:
-      "VM のゲストで masseater.dev を指定の ref (既定は main) にして、AgentBridge と指定の mod をビルドしてゲームに入れる。ref は先に push しておく。起動中のゲームは閉じる。",
-    inputSchema: DEPLOY_SCHEMA,
-    handle: deploy,
-  }),
-  defineTool({
-    name: "sts2_launch",
-    description:
-      "ゲームを起動し、各インスタンスの AgentBridge が応答するまで待つ。instances が 2 以上なら同じ VM で多重起動して協力プレイにつなぐ (0 がホスト)。",
-    inputSchema: LAUNCH_SCHEMA,
-    handle: launch,
+      "Builds AgentBridge and the mods when the ref or mods differ from what is installed, then starts the game and waits until every instance answers.",
+    inputSchema: START_SCHEMA,
+    outputSchema: START_OUTPUT,
+    handle: start,
   }),
   defineTool({
     name: "sts2_stop",
-    description: "VM の中のゲームをすべて閉じる。",
+    description: "Closes every game running in the VM.",
     inputSchema: EMPTY_SCHEMA,
+    outputSchema: GUEST_OUTPUT,
     handle: stop,
   }),
   defineTool({
     name: "sts2_logs",
     description:
-      "インスタンスのゲームのログ (godot.log) の末尾を返す。mod の例外や読み込みの結果を見る。",
+      "Returns the end of an instance's game log, where mod exceptions and load results show.",
     inputSchema: LOGS_SCHEMA,
+    outputSchema: GUEST_OUTPUT,
     handle: logs,
   }),
 ];

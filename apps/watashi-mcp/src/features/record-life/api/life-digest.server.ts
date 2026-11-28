@@ -130,6 +130,13 @@ const factChanged =
 
 const isDone = (entry: Entry): boolean => entry.row.label === "done";
 
+const isOpen = (entry: Entry): boolean => entry.row.label === "open";
+
+const isUpcoming =
+  (today: string) =>
+  (entry: Entry): boolean =>
+    entry.row.dayStart > today;
+
 const withoutValues = (entry: Entry): boolean => pipe(Rec.get(entry.body, "values"), Option.isNone);
 
 const lastReflection = ({ period, entries, today }: DigestContext): Option.Option<Body> =>
@@ -155,6 +162,8 @@ const digestOf = (context: DigestContext, data: StatsData): Body => {
     goals: goalsOf(context)(data),
     todosDone: itemsWhere(context, "todo")((entry) => isDone(entry) && changedIn(period)(entry)),
     todosAdded: itemsWhere(context, "todo")(createdIn(period)),
+    openTodos: itemsWhere(context, "todo")(isOpen),
+    upcoming: itemsWhere(context, "life_event")(isUpcoming(context.today)),
     factChanges: itemsWhere(context, "profile_fact")(factChanged(period)),
     media: itemsWhere(context, "media_item")(changedIn(period)),
     eventsWithoutValues: pipe(events, Arr.filter(withoutValues), Arr.map(itemOf(context.today))),

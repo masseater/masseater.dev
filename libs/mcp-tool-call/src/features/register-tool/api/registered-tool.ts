@@ -1,12 +1,15 @@
 import type {
   McpServer,
+  RegisteredTool,
   StandardSchemaWithJSON,
   ToolAnnotations,
   ToolCallback,
 } from "@modelcontextprotocol/server";
-import { Function as Fn, Option } from "effect";
+import { Array as Arr, Function as Fn, Option, pipe } from "effect";
 
 const ARITY = 3;
+
+const registrations = new WeakMap<McpServer, RegisteredTool[]>();
 
 export type ToolSpec<Input extends StandardSchemaWithJSON> = Readonly<{
   name: string;
@@ -33,7 +36,7 @@ export const registeredTool: {
     { name, description, inputSchema, outputSchema, annotations }: ToolSpec<Input>,
     handle: ToolCallback<Input>,
   ): McpServer => {
-    server.registerTool(
+    const tool = server.registerTool(
       name,
       {
         description,
@@ -46,6 +49,26 @@ export const registeredTool: {
       },
       handle,
     );
+    registrations.getOrInsertComputed(server, () => []).push(tool);
     return server;
   },
 );
+
+const isReadOnly = (tool: RegisteredTool): boolean =>
+  pipe(
+    Option.fromNullishOr(tool.annotations),
+    Option.flatMap((annotations) => Option.fromNullishOr(annotations.readOnlyHint)),
+    Option.contains(true),
+  );
+
+export const readOnlyTools = (server: McpServer): McpServer => {
+  const writers = pipe(
+    Option.fromNullishOr(registrations.get(server)),
+    Option.getOrElse((): readonly RegisteredTool[] => []),
+    Arr.filter((tool) => !isReadOnly(tool)),
+  );
+  for (const tool of writers) {
+    tool.disable();
+  }
+  return server;
+};

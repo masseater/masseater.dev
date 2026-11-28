@@ -2,33 +2,51 @@ import { eq, or } from "drizzle-orm";
 import type { DrizzleD1Database } from "drizzle-orm/d1";
 import { Effect, Option } from "effect";
 
+import { ENTRY } from "#/entities/catalog/index.ts";
+import type { EntryKind } from "#/entities/catalog/index.ts";
 import { query } from "#/shared/api/index.server.ts";
 import type { ToolError } from "#/shared/api/index.ts";
 import type { CatalogRelations, CatalogDb } from "#/shared/db/index.server.ts";
 import { person, personAlias, song, songAlias, video } from "#/shared/db/index.ts";
 
-const UNKNOWN_URL = "urn:med-db:unknown";
+export const UNKNOWN_URL = "urn:med-db:unknown";
 const STUB_NOTE = "パートの登録で作った。元動画の URL は未確認";
 
 type Row = Readonly<{ id: number }>;
 
+export type Step<Value> = Effect.Effect<Value, ToolError, CatalogDb>;
+
+export type Resolved = Readonly<{ entry: EntryKind; id: number; name: string; created: boolean }>;
+
 type Lookup = Readonly<{
+  entry: EntryKind;
+  name: string;
   find: (db: DrizzleD1Database<CatalogRelations>) => Promise<Row | undefined>;
   create: (db: DrizzleD1Database<CatalogRelations>) => Promise<Row>;
 }>;
 
-const findOrCreate = (lookup: Lookup): Effect.Effect<number, ToolError, CatalogDb> =>
-  query(lookup.find).pipe(
+const findOrCreate = ({
+  entry,
+  name,
+  find,
+  create,
+}: Lookup): Effect.Effect<Resolved, ToolError, CatalogDb> =>
+  query(find).pipe(
     Effect.flatMap((found) =>
       Option.fromUndefinedOr(found).pipe(
-        Option.match({ onNone: () => query(lookup.create), onSome: Effect.succeed }),
+        Option.match({
+          onNone: () => query(create).pipe(Effect.map(({ id }) => ({ id, created: true }))),
+          onSome: ({ id }) => Effect.succeed({ id, created: false }),
+        }),
       ),
     ),
-    Effect.map((row) => row.id),
+    Effect.map(({ id, created }) => ({ entry, id, name, created })),
   );
 
-export const songByTitle = (title: string): Effect.Effect<number, ToolError, CatalogDb> =>
+export const songByTitle = (title: string): Effect.Effect<Resolved, ToolError, CatalogDb> =>
   findOrCreate({
+    entry: ENTRY.song,
+    name: title,
     find: (db) =>
       db
         .select({ id: song.id })
@@ -39,8 +57,10 @@ export const songByTitle = (title: string): Effect.Effect<number, ToolError, Cat
     create: (db) => db.insert(song).values({ title }).returning({ id: song.id }).get(),
   });
 
-export const videoByTitle = (title: string): Effect.Effect<number, ToolError, CatalogDb> =>
+export const videoByTitle = (title: string): Effect.Effect<Resolved, ToolError, CatalogDb> =>
   findOrCreate({
+    entry: ENTRY.video,
+    name: title,
     find: (db) =>
       db
         .select({ id: video.id })
@@ -55,8 +75,10 @@ export const videoByTitle = (title: string): Effect.Effect<number, ToolError, Ca
         .get(),
   });
 
-export const personByName = (name: string): Effect.Effect<number, ToolError, CatalogDb> =>
+export const personByName = (name: string): Effect.Effect<Resolved, ToolError, CatalogDb> =>
   findOrCreate({
+    entry: ENTRY.person,
+    name,
     find: (db) =>
       db
         .select({ id: person.id })

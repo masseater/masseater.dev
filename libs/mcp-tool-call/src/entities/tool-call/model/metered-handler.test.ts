@@ -4,7 +4,7 @@ import { Effect, Schema } from "effect";
 
 import { meteredMcpHandler } from "./metered-handler.ts";
 import { encodeJson, one, toolCalls } from "./tool-call.ts";
-import { toolInputOf } from "./tool-input.ts";
+import { toolSchemaOf } from "./tool-schema.ts";
 
 const taggedError = Schema.TaggedError;
 
@@ -36,7 +36,7 @@ const Input = Schema.Struct({
   project: Schema.optional(Schema.String),
 });
 
-const INPUT_SCHEMA = toolInputOf(Input);
+const INPUT_SCHEMA = toolSchemaOf(Input);
 
 const lookup = (key: string): Effect.Effect<Readonly<{ found: string }>, Missing> =>
   Effect.succeed({ found: key }).pipe(

@@ -1,5 +1,5 @@
 import { expect, it } from "@effect/vitest";
-import { toolInputOf } from "@masseater.dev/mcp-tool-call";
+import { toolSchemaOf } from "@masseater.dev/mcp-tool-call";
 import { Client, InMemoryTransport } from "@modelcontextprotocol/client";
 import type { CallToolResult, ContentBlock, TextContent } from "@modelcontextprotocol/client";
 import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
@@ -60,7 +60,7 @@ const fakeTwilog = (self: string): McpServer => {
   server.registerTool(
     "get_twitter_posts",
     {
-      inputSchema: toolInputOf(UpstreamInput),
+      inputSchema: toolSchemaOf(UpstreamInput),
     },
     (input) => {
       received.current = [...received.current, input];
@@ -99,18 +99,25 @@ afterAll(() => {
 
 const OptionalString = Schema.optionalKey(Schema.String);
 
-const Posted = Schema.Struct({ content: Schema.String });
+const Posted = Schema.Struct({
+  text: Schema.String,
+  author: Schema.String,
+  authorName: OptionalString,
+  isSelf: Schema.optionalKey(Schema.Boolean),
+});
 
 const AccountResult = Schema.Struct({
   account: Schema.String,
   status: Schema.String,
   loginUrl: OptionalString,
   linkedTo: OptionalString,
-  maxPage: Schema.optionalKey(Schema.Finite),
   posts: Posted.pipe(Schema.Array, Schema.optionalKey),
 });
 
-const Result = Schema.Struct({ results: Schema.Array(AccountResult) });
+const Result = Schema.Struct({
+  results: Schema.Array(AccountResult),
+  nextCursor: OptionalString,
+});
 
 const isText = (block: ContentBlock): block is TextContent => block.type === "text";
 
@@ -156,8 +163,10 @@ it.effect(
         {
           account: "r_masseater",
           status: "ok",
-          maxPage: 3,
-          posts: [{ content: "AI by r_masseater" }, { content: "followed" }],
+          posts: [
+            { text: "AI by r_masseater", author: "r_masseater" },
+            { text: "followed", author: "someone" },
+          ],
         },
         {
           account: "u1_mas",
@@ -179,14 +188,14 @@ it.effect("各アカウントのトークンで twilog-mcp を呼び、引数を
         expiresAt: "2099-01-01T00:00:00.000Z",
       },
     };
-    const { results } = yield* search({ keyword: "AI", timeline: "likes", page: 2 });
+    const { results } = yield* search({ keyword: "AI", timeline: "likes" });
     expect(statuses(results)).toStrictEqual([
       ["r_masseater", "ok"],
       ["u1_mas", "ok"],
     ]);
     expect(received.current).toStrictEqual([
-      { keyword: "AI", timeline_filter: "likes", page: 2 },
-      { keyword: "AI", timeline_filter: "likes", page: 2 },
+      { keyword: "AI", timeline_filter: "likes", page: 1 },
+      { keyword: "AI", timeline_filter: "likes", page: 1 },
     ]);
   }),
 );
@@ -235,4 +244,50 @@ it.effect(
         ["u1_mas", "failed"],
       ]);
     }),
+);
+
+it.effect("limit 件ずつ返し、nextCursor を cursor に渡すと続きから読む", () =>
+  Effect.gen(function* paged() {
+    const request = { accounts: ["r_masseater"], keyword: "AI", limit: 1 };
+    const first = yield* search(request);
+    expect(first.results).toMatchObject([{ posts: [{ text: "AI by r_masseater" }] }]);
+    const second = yield* search({ ...request, cursor: first.nextCursor });
+    expect(second.results).toMatchObject([{ posts: [{ text: "followed" }] }]);
+    const third = yield* search({ ...request, cursor: second.nextCursor });
+    expect(third.results).toMatchObject([{ posts: [{ text: "AI by r_masseater" }] }]);
+    expect(received.current).toMatchObject([{ page: 1 }, { page: 1 }, { page: 2 }]);
+  }),
+);
+
+it.effect("最後のページまで読むと nextCursor を返さない", () =>
+  Effect.gen(function* finished() {
+    const request = { accounts: ["r_masseater"], keyword: "AI" };
+    const first = yield* search(request);
+    const second = yield* search({ ...request, cursor: first.nextCursor });
+    const last = yield* search({ ...request, cursor: second.nextCursor });
+    expect(last.nextCursor).toBeUndefined();
+    expect(received.current).toMatchObject([{ page: 1 }, { page: 2 }, { page: 3 }]);
+  }),
+);
+
+it.effect("detail を full にすると作者の名前と自分の投稿かどうかも返す", () =>
+  Effect.gen(function* detailed() {
+    const { results } = yield* search({ accounts: ["r_masseater"], detail: "full" });
+    expect(results).toMatchObject([
+      { posts: [{ authorName: "r_masseater", isSelf: true }, { isSelf: false }] },
+    ]);
+  }),
+);
+
+it.effect("読めない cursor は失敗にして、やり直し方を返す", () =>
+  Effect.gen(function* rejectedCursor() {
+    const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
+    const client = new Client({ name: "vitest", version: "0.0.0" });
+    yield* Effect.promise(() => registerTools(broker).connect(serverSide));
+    yield* Effect.promise(() => client.connect(clientSide));
+    const called = yield* Effect.promise(() => callSearch(client, { cursor: "not-a-cursor" }));
+    yield* Effect.promise(() => client.close());
+    expect(called.isError).toBe(true);
+    expect(textOf(called.content)).toContain("omit it to start from the first posts");
+  }),
 );

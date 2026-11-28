@@ -5,7 +5,7 @@ use axum::http::{HeaderMap, StatusCode, header};
 use axum::response::{IntoResponse, Response};
 use axum::routing::get;
 use rmcp::handler::server::router::tool::ToolRouter;
-use rmcp::handler::server::tool::Extension;
+use rmcp::handler::server::tool::{Extension, schema_for_output};
 use rmcp::handler::server::wrapper::Parameters;
 use rmcp::model::{CallToolResult, ContentBlock, Implementation, ServerCapabilities, ServerConfig};
 use rmcp::{ErrorData, ServerHandler, tool, tool_handler, tool_router};
@@ -13,11 +13,11 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use crate::entities::manuscripts;
-use crate::entities::sources::{self, NewSource};
+use crate::entities::sources::{self, KnownFact, NewSource, Recorded};
 use crate::features::sync_vault::{CALLBACK_PATH, Syncer};
 use crate::shared::db::Store;
 use crate::shared::lib::Outcome;
-use crate::shared::protocol::{Fact, SourceOrigin};
+use crate::shared::protocol::{Fact, Manuscript, Paragraph, SourceOrigin};
 
 pub const PORT: u16 = 47_210;
 const UNKNOWN_CLIENT: &str = "MCP";
@@ -26,18 +26,37 @@ const NOT_SIGNED_IN: &str = "同期をつなげませんでした。余白に戻
 
 #[derive(Deserialize, JsonSchema)]
 struct ReadInput {
-    #[schemars(description = "list_manuscripts が返す原稿の id")]
+    #[schemars(description = "The manuscript id that list_manuscripts returned.")]
     id: String,
 }
 
 #[derive(Deserialize, JsonSchema)]
 struct AddInput {
-    #[schemars(description = "資料の短い名前。例: pixiv 百科事典 ヤチヨ")]
+    #[schemars(description = "A short name for the material, such as an encyclopedia page title.")]
     label: String,
     #[schemars(
-        description = "資料から取り出した事実。kind は character・voice・event・knowledge・setting・idea のどれか。when は作中の時点で、分からなければ null"
+        description = "Facts taken from the material. when is the point in the story, or null when unknown."
     )]
     facts: Vec<Fact>,
+}
+
+#[derive(Serialize, JsonSchema)]
+struct ManuscriptsOutput {
+    #[schemars(
+        description = "title.by is writer when the writer named it and ai for a provisional title."
+    )]
+    manuscripts: Vec<Manuscript>,
+}
+
+#[derive(Serialize, JsonSchema)]
+struct ParagraphsOutput {
+    #[schemars(description = "Body text, notes and ideas, mixed, in order.")]
+    paragraphs: Vec<Paragraph>,
+}
+
+#[derive(Serialize, JsonSchema)]
+struct FactsOutput {
+    facts: Vec<KnownFact>,
 }
 
 #[derive(Clone)]
@@ -47,8 +66,9 @@ struct Tools {
 }
 
 fn answer<T: Serialize>(outcome: Outcome<T>) -> CallToolResult {
-    match outcome.and_then(|value| Ok(serde_json::to_string(&value)?)) {
-        Ok(text) => CallToolResult::success(vec![ContentBlock::text(text)]),
+    match outcome.and_then(|value| Ok(serde_json::to_value(&value)?)) {
+        Ok(value) if value.is_object() => CallToolResult::structured(value),
+        Ok(value) => CallToolResult::success(vec![ContentBlock::text(value.to_string())]),
         Err(failure) => CallToolResult::error(vec![ContentBlock::text(failure.message)]),
     }
 }
@@ -78,18 +98,20 @@ impl Tools {
     }
 
     #[tool(
-        description = "書き手の原稿の一覧を返す。題名は書き手が付けたもの（by: writer）か AI の仮のもの（by: ai）",
-        annotations(read_only_hint = true)
+        description = "Lists the writer's manuscripts.",
+        annotations(read_only_hint = true),
+        output_schema = schema_for_output::<ManuscriptsOutput>()
     )]
     async fn list_manuscripts(&self) -> Result<CallToolResult, ErrorData> {
-        Ok(answer(
-            self.store.with(|connection| manuscripts::list(connection)),
-        ))
+        Ok(answer(self.store.with(|connection| {
+            manuscripts::list(connection).map(|manuscripts| ManuscriptsOutput { manuscripts })
+        })))
     }
 
     #[tool(
-        description = "原稿の段落を順に返す。本文・メモ・ネタが混ざっている",
-        annotations(read_only_hint = true)
+        description = "Reads the paragraphs of one manuscript in order.",
+        annotations(read_only_hint = true),
+        output_schema = schema_for_output::<ParagraphsOutput>()
     )]
     async fn read_manuscript(
         &self,
@@ -97,22 +119,25 @@ impl Tools {
     ) -> Result<CallToolResult, ErrorData> {
         Ok(answer(self.store.with(|connection| {
             manuscripts::paragraphs(connection, &id)
+                .map(|paragraphs| ParagraphsOutput { paragraphs })
         })))
     }
 
     #[tool(
-        description = "エディタがすでに持っている作品理解（人物・口調・出来事・知識・設定）を返す。add_source の前に読み、重複を避ける",
-        annotations(read_only_hint = true)
+        description = "Lists the characters, speech styles, events, knowledge and settings the editor already holds about the work.",
+        annotations(read_only_hint = true),
+        output_schema = schema_for_output::<FactsOutput>()
     )]
     async fn list_facts(&self) -> Result<CallToolResult, ErrorData> {
-        Ok(answer(
-            self.store.with(|connection| sources::facts(connection)),
-        ))
+        Ok(answer(self.store.with(|connection| {
+            sources::facts(connection).map(|facts| FactsOutput { facts })
+        })))
     }
 
     #[tool(
-        description = "原作の資料や視聴メモから取り出した事実を、出典つきでエディタの作品理解に足す。書き手はエディタの資料の画面からいつでも戻せる",
-        annotations(read_only_hint = false, destructive_hint = false)
+        description = "Adds facts taken from source material to the editor's understanding of the work, skipping the ones it already holds.",
+        annotations(read_only_hint = false, destructive_hint = false),
+        output_schema = schema_for_output::<Recorded>()
     )]
     async fn add_source(
         &self,
@@ -129,7 +154,7 @@ impl Tools {
         };
         Ok(answer(
             self.store
-                .with(|connection| sources::add(connection, &source)),
+                .with(|connection| sources::add_new(connection, &source)),
         ))
     }
 }

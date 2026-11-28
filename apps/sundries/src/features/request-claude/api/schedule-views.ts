@@ -1,3 +1,4 @@
+import { failedAt } from "@masseater.dev/mcp-tool-call";
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import type { ScheduleRun, ScheduleView } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Clock, Effect, Option, pipe } from "effect";
@@ -46,4 +47,13 @@ const viewOf =
 export const scheduleViews: Effect.Effect<readonly ScheduleView[], UpstreamFailed, RequestsDb> =
   Effect.all([allSchedules, lastRuns, Clock.currentTimeMillis], { concurrency: 1 }).pipe(
     Effect.map(([schedules, runs, now]) => pipe(schedules, Arr.map(viewOf({ runs, now })))),
+  );
+
+export const scheduleViewOf = (
+  id: string,
+): Effect.Effect<ScheduleView, UpstreamFailed, RequestsDb> =>
+  scheduleViews.pipe(
+    Effect.map(Arr.findFirst((view) => view.id === id)),
+    Effect.flatMap(Effect.fromOption),
+    Effect.mapError(() => failedAt("schedules")(`no schedule ${id}`)),
   );

@@ -1,5 +1,5 @@
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
-import { failedAt, toolInputOf } from "@masseater.dev/mcp-tool-call";
+import { failedAt, registeredTool, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
 import type { SiteToken } from "@masseater.dev/repositories/credential-broker";
 import { TWILOG_ACCOUNTS, twilogTarget } from "@masseater.dev/repositories/oauth-targets";
 import type { OAuthTargetId, TwilogAccount } from "@masseater.dev/repositories/oauth-targets";
@@ -8,28 +8,14 @@ import { Array as Arr, Context, Effect, Match, Number as Num, Option, pipe } fro
 
 import { runTool } from "#/shared/api/index.ts";
 
+import { decodeCursor, encodeCursor, startOf } from "./search-cursor.ts";
+import type { Position } from "./search-cursor.ts";
 import { SearchInput } from "./search-input.ts";
 import type { SearchRequest } from "./search-input.ts";
-import type { TwilogPosts } from "./twilog-posts.ts";
-import { twilogPosts } from "./twilog-upstream.ts";
-
-type Post = TwilogPosts["logs"][number];
-
-type AccountResult =
-  | Readonly<{
-      account: TwilogAccount;
-      status: "ok";
-      page: number;
-      maxPage: number;
-      posts: readonly Post[];
-    }>
-  | Readonly<{ account: TwilogAccount; status: "login"; loginUrl: string }>
-  | Readonly<{ account: TwilogAccount; status: "wrong_account"; linkedTo: string }>
-  | Readonly<{ account: TwilogAccount; status: "failed"; message: string }>;
-
-type SearchResult = Readonly<{ results: readonly AccountResult[] }>;
-
-type AccountSearch = Readonly<{ account: TwilogAccount; request: SearchRequest }>;
+import { SearchOutput } from "./search-output.ts";
+import type { AccountOutput, SearchResult } from "./search-output.ts";
+import { stopped, withToken } from "./search-step.ts";
+import type { AccountSearch, Step } from "./search-step.ts";
 
 const TOOL = "search_posts";
 
@@ -38,7 +24,11 @@ const NO_POSTS = 0;
 const DESCRIPTION =
   "Search the owner's X (Twitter) posts, likes and bookmarks on Twilog across all linked accounts.";
 
-const INPUT_SCHEMA = toolInputOf(SearchInput);
+const INPUT_SCHEMA = toolSchemaOf(SearchInput);
+
+const OUTPUT_SCHEMA = toolSchemaOf(SearchOutput);
+
+const badCursor = failedAt("search");
 
 const brokerFailed = failedAt("credential broker");
 
@@ -56,65 +46,56 @@ const brokerToken = Effect.fn("brokerToken")(function* brokerToken(account: Twil
   });
 });
 
-const linkedAccount = (posts: TwilogPosts): Option.Option<string> =>
-  pipe(
-    posts.logs,
-    Arr.findFirst((post) => post.isSelf),
-    Option.map((post) => post.authorId),
-  );
-
-const resultOf =
-  (account: TwilogAccount) =>
-  (posts: TwilogPosts): AccountResult =>
-    pipe(
-      linkedAccount(posts),
-      Option.filter((linkedTo) => linkedTo !== account),
-      Option.match({
-        onNone: (): AccountResult => ({
-          account,
-          status: "ok",
-          page: posts.meta.page,
-          maxPage: posts.meta.maxPage,
-          posts: posts.logs,
-        }),
-        onSome: (linkedTo): AccountResult => ({ account, status: "wrong_account", linkedTo }),
-      }),
-    );
-
-const withToken =
-  ({ account, request }: AccountSearch) =>
-  (token: SiteToken): Effect.Effect<AccountResult, UpstreamFailed> =>
-    Match.value(token).pipe(
-      Match.discriminatorsExhaustive("status")({
-        ok: ({ accessToken }) =>
-          twilogPosts({ account, accessToken, request }).pipe(Effect.map(resultOf(account))),
-        login: ({ loginUrl }) =>
-          Effect.succeed<AccountResult>({ account, status: "login", loginUrl }),
-        failed: ({ message }) =>
-          Effect.succeed<AccountResult>({ account, status: "failed", message }),
-      }),
-    );
-
-const searchAccount = (search: AccountSearch): Effect.Effect<AccountResult, never, Broker> =>
-  brokerToken(search.account).pipe(
+const searchAccount = (search: AccountSearch): Effect.Effect<Step, never, Broker> =>
+  brokerToken(search.position.account).pipe(
     Effect.flatMap(withToken(search)),
     Effect.catchTag("UpstreamFailed", ({ message }) =>
-      Effect.succeed<AccountResult>({ account: search.account, status: "failed", message }),
+      Effect.succeed(stopped({ account: search.position.account, status: "failed", message })),
     ),
   );
 
-const search = (request: SearchRequest): Effect.Effect<SearchResult, never, Broker> => {
-  const searches = pipe(
-    request.accounts ?? TWILOG_ACCOUNTS,
-    Arr.dedupe,
-    Arr.map((account) => searchAccount({ account, request })),
-  );
-  return Effect.all(searches, { concurrency: "unbounded" }).pipe(
-    Effect.map((results) => ({ results })),
-  );
-};
+const startsOf = (request: SearchRequest): Effect.Effect<readonly Position[], UpstreamFailed> =>
+  Option.match(Option.fromNullishOr(request.cursor), {
+    onNone: () =>
+      Effect.succeed(pipe(request.accounts ?? TWILOG_ACCOUNTS, Arr.dedupe, Arr.map(startOf))),
+    onSome: (cursor) =>
+      Effect.fromOption(decodeCursor(cursor)).pipe(
+        Effect.mapBoth({
+          onFailure: () =>
+            badCursor(new Error("the cursor is not valid; omit it to start from the first posts")),
+          onSuccess: Arr.filter(({ account }) => (request.accounts ?? [account]).includes(account)),
+        }),
+      ),
+  });
 
-const postsIn = (result: AccountResult): number =>
+const cursorFor = (steps: readonly Step[]): Effect.Effect<{ readonly nextCursor?: string }> =>
+  pipe(
+    steps,
+    Arr.map((step) => step.next),
+    Arr.getSomes,
+    Option.liftPredicate(Arr.isReadonlyArrayNonEmpty),
+    Option.match({
+      onNone: () => Effect.succeed({}),
+      onSome: (positions) =>
+        encodeCursor(positions).pipe(Effect.map((nextCursor) => ({ nextCursor }))),
+    }),
+  );
+
+const resultOf = (step: Step): AccountOutput => step.result;
+
+const search = (request: SearchRequest): Effect.Effect<SearchResult, UpstreamFailed, Broker> =>
+  Effect.gen(function* searched() {
+    const positions = yield* startsOf(request);
+    const searches = pipe(
+      positions,
+      Arr.map((position) => searchAccount({ position, request })),
+    );
+    const steps = yield* Effect.all(searches, { concurrency: "unbounded" });
+    const cursor = yield* cursorFor(steps);
+    return { results: pipe(steps, Arr.map(resultOf)), ...cursor };
+  });
+
+const postsIn = (result: AccountOutput): number =>
   Match.value(result).pipe(
     Match.discriminator("status")("ok", ({ posts }) => posts.length),
     Match.orElse(() => NO_POSTS),
@@ -125,16 +106,16 @@ const postCount = ({ results }: SearchResult): number =>
 
 export const registerSearchTools =
   (broker: TokenBroker) =>
-  (server: McpServer): McpServer => {
-    server.registerTool(
-      TOOL,
+  (server: McpServer): McpServer =>
+    registeredTool(
+      server,
       {
+        name: TOOL,
         description: DESCRIPTION,
         inputSchema: INPUT_SCHEMA,
+        outputSchema: OUTPUT_SCHEMA,
         annotations: { readOnlyHint: true, openWorldHint: true },
       },
       (input) =>
         search(input).pipe(Effect.provideService(Broker, broker), runTool({ count: postCount })),
     );
-    return server;
-  };

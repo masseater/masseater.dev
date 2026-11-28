@@ -1,45 +1,55 @@
-import { one, READ_ONLY, toolInputOf, registeredTool } from "@masseater.dev/mcp-tool-call";
-import type { CallToolResult, McpServer } from "@modelcontextprotocol/server";
-import { Effect, Option } from "effect";
+import { one, READ_ONLY, toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
+import type { McpServer } from "@modelcontextprotocol/server";
+import { Option, pipe } from "effect";
 
-import { listSessions, readConversation } from "#/entities/conversation/index.server.ts";
+import { readConversation, searchConversations } from "#/entities/conversation/index.server.ts";
 import type { ConversationObjects } from "#/entities/conversation/index.server.ts";
-import { ReadInput, listRequestOf, readRequestOf } from "#/entities/conversation/index.ts";
-import type { Input } from "#/entities/conversation/index.ts";
+import {
+  ConversationReadOutput,
+  ConversationReadToolInput,
+  ConversationSearchInput,
+  ConversationSearchOutput,
+  ownerRequestOf,
+} from "#/entities/conversation/index.ts";
 import type { ToolRun } from "#/shared/api/index.server.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 
-const READ_SCHEMA = toolInputOf(ReadInput);
+export type Run = ToolRun<Database | ConversationObjects>;
 
-const DESCRIPTION =
-  "Read the owner's conversations with AI (Claude Code transcripts, secrets redacted).";
+const DEFAULT_KIND = "claude-code";
 
-const listing =
-  (runTool: ToolRun<Database | ConversationObjects>) =>
-  (input: Input): Promise<CallToolResult> =>
-    listSessions(listRequestOf(input)).pipe(
-      Effect.map((sessions) => ({ sessions })),
-      runTool({ count: ({ sessions }) => sessions.length }),
-    );
-
-const reading =
-  (runTool: ToolRun<Database | ConversationObjects>) =>
-  (input: Input, sessionId: string): Promise<CallToolResult> =>
-    readConversation(readRequestOf({ input, sessionId })).pipe(runTool({ count: one }));
-
-export const registerConversationTools = (
-  runTool: ToolRun<Database | ConversationObjects>,
-): ((server: McpServer) => McpServer) =>
+const registerSearch = (runTool: Run): ((server: McpServer) => McpServer) =>
   registeredTool(
     {
-      name: "conversation_read",
-      description: DESCRIPTION,
-      inputSchema: READ_SCHEMA,
+      name: "conversation_search",
+      description:
+        "Find what the owner said to AI in past conversations, with the session and the cursor to read on from.",
+      inputSchema: toolSchemaOf(ConversationSearchInput),
+      outputSchema: toolSchemaOf(ConversationSearchOutput),
       annotations: READ_ONLY,
     },
     (input) =>
-      Option.match(Option.fromUndefinedOr(input.sessionId), {
-        onNone: () => listing(runTool)(input),
-        onSome: (sessionId) => reading(runTool)(input, sessionId),
-      }),
+      searchConversations({
+        kind: DEFAULT_KIND,
+        question: input.question,
+        from: Option.fromUndefinedOr(input.from),
+        to: Option.fromUndefinedOr(input.to),
+      }).pipe(runTool({ count: ({ hits }) => hits.length })),
   );
+
+const registerRead = (runTool: Run): ((server: McpServer) => McpServer) =>
+  registeredTool(
+    {
+      name: "conversation_read",
+      description: "Read the owner's own utterances in one conversation with AI, a page at a time.",
+      inputSchema: toolSchemaOf(ConversationReadToolInput),
+      outputSchema: toolSchemaOf(ConversationReadOutput),
+      annotations: READ_ONLY,
+    },
+    (input) => readConversation(ownerRequestOf(input)).pipe(runTool({ count: one })),
+  );
+
+export const registerConversationTools =
+  (runTool: Run): ((server: McpServer) => McpServer) =>
+  (server) =>
+    pipe(server, registerSearch(runTool), registerRead(runTool));

@@ -1,17 +1,17 @@
-import { Array as Arr, Effect, Option, pipe } from "effect";
+import { Effect, Option, pipe } from "effect";
 
-import type { MoneyWriteOf } from "#/entities/ledger/index.ts";
+import type { MoneyImport } from "#/entities/ledger/index.ts";
 import { parseCsv } from "#/features/import-statements/model/csv.ts";
 import { InvalidRecord } from "#/shared/api/index.ts";
 
-import { importEntries } from "./import-store.server.ts";
+import { importEntries, unmatchedIn } from "./import-store.server.ts";
 
 const DEFAULT_HEADER_ROW = 1;
 
+const DEFAULT_SOURCE = "csv";
+
 /** @internal */
-export const importCsv = Effect.fn("importCsv")(function* importCsv(
-  input: MoneyWriteOf<"import_csv">,
-) {
+export const importCsv = Effect.fn("importCsv")(function* importCsv(input: MoneyImport) {
   const headerRow = pipe(
     Option.fromUndefinedOr(input.headerRow),
     Option.getOrElse(() => DEFAULT_HEADER_ROW),
@@ -23,32 +23,19 @@ export const importCsv = Effect.fn("importCsv")(function* importCsv(
   );
   const imported = yield* importEntries({
     accountId: input.account,
-    source: input.source,
+    source: input.source ?? DEFAULT_SOURCE,
     entries: parsed.rows,
+  });
+  const unmatched = yield* Option.match(Option.fromNullishOr(imported.importId), {
+    onNone: () => Effect.succeed([]),
+    onSome: unmatchedIn,
   });
   return {
     importId: imported.importId,
+    unmatched,
     added: imported.added,
     duplicates: imported.duplicates,
     rows: parsed.rows.length,
     skippedLines: parsed.skipped,
   };
-});
-
-/** @internal */
-export const addTransactions = Effect.fn("addTransactions")(function* addTransactions({
-  account,
-  source,
-  transactions,
-}: MoneyWriteOf<"transactions">) {
-  const entries = pipe(
-    transactions,
-    Arr.map(({ date, amount, description, memo }) => ({
-      date,
-      amount,
-      description,
-      memo: Option.fromUndefinedOr(memo),
-    })),
-  );
-  return yield* importEntries({ accountId: account, source, entries });
 });

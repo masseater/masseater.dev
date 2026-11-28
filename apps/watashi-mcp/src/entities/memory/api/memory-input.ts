@@ -23,7 +23,7 @@ const Limit = Schema.Int.check(
 ).annotate({ description: `Default ${DEFAULT_MEMORY_LIMIT}` });
 
 const RestoreTo = Schema.Int.check(Schema.isGreaterThanOrEqualTo(MIN_ONE)).annotate({
-  description: "Revision from memory_read with revisions: true",
+  description: "Revision number from memory_read",
 });
 
 export const MemoryWriteInput = Schema.Struct({
@@ -59,18 +59,44 @@ export const MemoryReadInput = Schema.Struct({
   limit: Schema.optionalKey(Limit),
 });
 
-export const WatashiSearchInput = Schema.Struct({
-  query: Schema.NonEmptyString.annotate({
-    description: "Items with store memory are AI-written, never the owner's words",
+export const MemoryWriteToolInput = Schema.Struct({
+  project: Project,
+  name: Name,
+  description: Schema.NonEmptyString.annotate({ description: "One-line summary" }),
+  content: Schema.NonEmptyString.annotate({ description: "Markdown. Replaces the whole memo" }),
+  evidence: Schema.optionalKey(
+    Schema.Array(Ref).annotate({ description: "Life records this memo is based on" }),
+  ),
+  view: Schema.optionalKey(MemoView),
+});
+
+export const MemoryReadToolInput = Schema.Struct({
+  query: Schema.optionalKey(
+    Schema.String.annotate({
+      description:
+        "Words from the project or topic. Omit to list the newest. Memos are AI-written, never the owner's words",
+    }),
+  ),
+  project: Schema.optionalKey(Project),
+  name: Schema.optionalKey(Name),
+});
+
+const ReviseTarget = { project: Project, name: Name };
+
+export const MemoryReviseInput = Schema.Union([
+  Schema.Struct({
+    ...ReviseTarget,
+    reason: Schema.NonEmptyString.annotate({
+      description: "Why the memo is retracted. It stays readable with this reason",
+    }),
   }),
-  limit: Schema.optionalKey(Limit),
-});
+  Schema.Struct({
+    ...ReviseTarget,
+    restoreTo: RestoreTo.annotate({ description: "A revision number from memory_read" }),
+  }),
+]);
 
-const TraitRef = Schema.String.check(Schema.isPattern(/^owner_trait:\d+$/u)).annotate({
-  description: "owner_trait:<n> for a bracketed n in USER.md. Returns its evidence and revisions",
-});
-
-export const WatashiProfileInput = Schema.Struct({
+export const ProfileInput = Schema.Struct({
   scope: Schema.optionalKey(
     Schema.NonEmptyString.annotate({
       description: "A repository or app. Adds its In <scope> section",
@@ -78,16 +104,17 @@ export const WatashiProfileInput = Schema.Struct({
   ),
   topic: Schema.optionalKey(
     Schema.NonEmptyString.annotate({
-      description: "The work at hand. Returns related traits instead of USER.md",
+      description: "The work at hand. Returns only the related traits instead of USER.md",
     }),
   ),
-  trait: Schema.optionalKey(TraitRef),
 });
+
+export type MemoryWriteToolValue = typeof MemoryWriteToolInput.Type;
+
+export type MemoryReviseValue = typeof MemoryReviseInput.Type;
+
+export type ProfileValue = typeof ProfileInput.Type;
 
 export type MemoryWriteValue = typeof MemoryWriteInput.Type;
 
 export type MemoryReadValue = typeof MemoryReadInput.Type;
-
-export type WatashiSearchValue = typeof WatashiSearchInput.Type;
-
-export type WatashiProfileValue = typeof WatashiProfileInput.Type;

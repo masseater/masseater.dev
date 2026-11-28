@@ -5,9 +5,8 @@ import {
   readMemory,
   writeMemory,
   watashiProfile,
-  watashiSearch,
 } from "#/features/manage-memory/index.test.support.ts";
-import { routeLifeRead, writeLife } from "#/features/record-life/index.test.support.ts";
+import { lifeRecall, routeLifeRead, writeLife } from "#/features/record-life/index.test.support.ts";
 
 import { closeDatabase, resetDatabase, provided } from "./d1.test.support.ts";
 
@@ -45,7 +44,9 @@ it.effect("語彙・振り返りの材料・概要を返す", () =>
       const digest = yield* routeLifeRead({ record: "digest", from: "2026-11-02", to: NIGHT });
       expect(digest).toMatchObject({ kindCounts: { met: 1 } });
       const profile = yield* watashiProfile({});
-      expect(profile).toBe("# USER.md\n\nThe profile has not been built yet.\n");
+      expect(profile).toStrictEqual({
+        document: "# USER.md\n\nThe profile has not been built yet.\n",
+      });
     }),
   ),
 );
@@ -119,8 +120,10 @@ it.effect("人生の記録と作業メモを store で分けて返す", () =>
         description: "池袋の飲み",
         content: "池袋でよく飲む",
       });
-      const found = yield* watashiSearch({ query: "池袋" });
-      expect(found).toMatchObject({ total: 2, countsByStore: { life: 1, memory: 1 } });
+      const life = yield* lifeRecall({ question: "池袋" });
+      expect(life).toMatchObject({ total: 1 });
+      const memos = yield* readMemory({ query: "池袋" });
+      expect(memos).toMatchObject({ total: 1 });
     }),
   ),
 );
@@ -137,8 +140,8 @@ it.effect("LIKE のパターン長の上限を超える検索語でも、先頭�
         description: "かな",
         content: LONG_TERM,
       });
-      const found = yield* watashiSearch({ query: LONG_TERM });
-      expect(found).toMatchObject({ total: 1, countsByStore: { memory: 1 } });
+      const found = yield* readMemory({ query: LONG_TERM });
+      expect(found).toMatchObject({ total: 1 });
     }),
   ),
 );

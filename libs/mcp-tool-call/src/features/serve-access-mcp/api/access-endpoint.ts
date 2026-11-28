@@ -1,4 +1,4 @@
-import type { McpServer } from "@modelcontextprotocol/server";
+import type { McpServerFactory } from "@modelcontextprotocol/server";
 import { runner } from "@r_masseater/workers-tracing/effect";
 import { Effect, Logger } from "effect";
 import { createRemoteJWKSet } from "jose";
@@ -9,7 +9,7 @@ import { certsUrl, verifyAccess } from "#/shared/lib/access.ts";
 export type AccessMcp = Readonly<{
   teamDomain: string;
   audience: string;
-  register: () => McpServer;
+  register: McpServerFactory;
   dataset: AnalyticsEngineDataset;
 }>;
 

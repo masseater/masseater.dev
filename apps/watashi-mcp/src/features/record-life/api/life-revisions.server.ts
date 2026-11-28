@@ -40,9 +40,10 @@ const revisionsOf = (key: IdKey): Effect.Effect<readonly Body[], StoreFailure, D
   );
 };
 
+export const lifeRevisionList = (
+  ref: string,
+): Effect.Effect<readonly Body[], StoreFailure, Database> =>
+  pipe(lifeKeyOf(ref), Effect.flatMap(revisionsOf));
+
 export const lifeRevisions = (ref: string): Effect.Effect<Body, StoreFailure, Database> =>
-  pipe(
-    lifeKeyOf(ref),
-    Effect.flatMap(revisionsOf),
-    Effect.map((revisions) => ({ ref, revisions })),
-  );
+  lifeRevisionList(ref).pipe(Effect.map((revisions) => ({ ref, revisions })));
