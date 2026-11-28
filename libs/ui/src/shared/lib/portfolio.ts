@@ -1,4 +1,10 @@
+import { Option, Record as Rec } from "effect";
+
 const xUser = "r_masseater";
+
+const externalSections: Readonly<Record<string, string>> = {
+  sloppedia: "https://sloppedia.masseater.dev/",
+};
 
 export const portfolio = {
   url: "https://masseater.dev",
@@ -17,4 +23,11 @@ export const portfolio = {
     nikogori: "Nikogori",
     "ai-produced": "AI Produced",
   },
+  externalSections,
 } as const;
+
+export const sectionUrl = (category: string): string =>
+  Option.getOrElse(
+    Rec.get(portfolio.externalSections, category),
+    () => `${portfolio.url}/${category}/`,
+  );

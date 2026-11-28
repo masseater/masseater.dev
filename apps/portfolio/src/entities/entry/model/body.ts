@@ -1,50 +1,19 @@
-import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
+import { bodyStore } from "@masseater.dev/entry-markdown/body-store";
+import type { Effect, Option } from "effect";
 import type { MDXModule } from "mdx/types";
 
 import { contentPath } from "./content.ts";
 import type { Entry } from "./entry.ts";
 
-const once = <Value>(make: () => Value): (() => Value) => {
-  let made: Option.Option<Value> = Option.none();
-  return () =>
-    Option.getOrElse(made, () => {
-      const value = make();
-      made = Option.some(value);
-      return value;
-    });
-};
+export type Location = Readonly<Pick<Entry, "category" | "slug">>;
 
-const loadBodies = (): Map<string, () => Promise<MDXModule>> => {
-  const loaders = Rec.toEntries(import.meta.glob<MDXModule>("/content/*/*.md"));
-  return new Map(
-    pipe(
-      loaders,
-      Arr.map(([path, load]) => [path, once(load)] as const),
-    ),
-  );
-};
+const store = bodyStore(import.meta.glob<MDXModule>("/content/*/*.md"));
 
-const bodies = once(loadBodies);
+export const findBody = (location: Location): Option.Option<() => Promise<MDXModule>> =>
+  store.find(contentPath(location));
 
-const loaded = new Map<string, MDXModule>();
+export const findLoadedBody = (location: Location): Option.Option<MDXModule> =>
+  store.findLoaded(contentPath(location));
 
-export const findBody = (
-  location: Readonly<Pick<Entry, "category" | "slug">>,
-): Option.Option<() => Promise<MDXModule>> =>
-  Option.fromUndefinedOr(bodies().get(contentPath(location)));
-
-export const findLoadedBody = (
-  location: Readonly<Pick<Entry, "category" | "slug">>,
-): Option.Option<MDXModule> => Option.fromUndefinedOr(loaded.get(contentPath(location)));
-
-export const preloadModule = (
-  location: Readonly<Pick<Entry, "category" | "slug">>,
-): Effect.Effect<void> =>
-  Option.match(findBody(location), {
-    onNone: () => Effect.void,
-    onSome: (load) =>
-      Effect.promise(load).pipe(
-        Effect.map((body) => loaded.set(contentPath(location), body)),
-        Effect.asVoid,
-      ),
-  });
+export const preloadModule = (location: Location): Effect.Effect<void> =>
+  store.preload(contentPath(location));

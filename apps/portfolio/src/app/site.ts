@@ -3,7 +3,6 @@ import { run } from "@r_masseater/workers-tracing/effect";
 import { Array as Arr, Effect, Option, Record as Rec, String as Str, pipe } from "effect";
 import { Base64 } from "effect/encoding";
 
-import { isUnindexedPath } from "#/entities/entry/index.ts";
 import { handleStars } from "#/features/star-songs/index.server.ts";
 import type { StarBindings } from "#/features/star-songs/index.server.ts";
 import {
@@ -21,8 +20,6 @@ const DOCUMENT_DESTINATIONS: readonly string[] = ["document", "iframe"];
 const REQUEST_VALIDATORS: readonly string[] = ["if-none-match", "if-modified-since"];
 
 const RESPONSE_VALIDATORS: readonly string[] = ["etag", "last-modified"];
-
-const NOINDEX = { "X-Robots-Tag": "noindex" } as const;
 
 type HeaderEntries = readonly (readonly [string, string])[];
 
@@ -44,13 +41,7 @@ const overriding = (
   return headers;
 };
 
-const fixedHeaders = (pathname: string): [string, string][] => [
-  ...Rec.toEntries(SECURITY_HEADERS),
-  ...pipe(
-    Option.liftPredicate(NOINDEX, () => isUnindexedPath(pathname)),
-    Option.match({ onNone: () => [], onSome: Rec.toEntries }),
-  ),
-];
+const FIXED_HEADERS: [string, string][] = Rec.toEntries(SECURITY_HEADERS);
 
 const mediaHeaders = (contentType: string): [string, string][] =>
   pipe(
@@ -135,7 +126,6 @@ export const serveSite =
     run(
       Effect.promise(() => Promise.resolve(upstream(bindings, request))).pipe(
         Effect.map((response) => {
-          const fixed = fixedHeaders(new URL(request.url).pathname);
           const init = { status: response.status, statusText: response.statusText };
           const entries: HeaderEntries = [...response.headers.entries()];
           const contentType = response.headers.get("Content-Type") ?? "";
@@ -145,12 +135,16 @@ export const serveSite =
               onNone: () =>
                 new Response(response.body, {
                   ...init,
-                  headers: overriding(entries, [], [...fixed, ...mediaHeaders(contentType)]),
+                  headers: overriding(
+                    entries,
+                    [],
+                    [...FIXED_HEADERS, ...mediaHeaders(contentType)],
+                  ),
                 }),
               onSome: (document) => {
                 const nonce = newNonce();
                 const headers = overriding(entries, RESPONSE_VALIDATORS, [
-                  ...fixed,
+                  ...FIXED_HEADERS,
                   cspHeader(nonce),
                 ]);
                 const { body } = nonceRewriter(rewriter, nonce).transform(document);

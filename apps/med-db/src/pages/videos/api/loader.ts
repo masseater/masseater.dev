@@ -1,10 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 
-import { catalogQueries } from "#/entities/catalog/index.ts";
-import type { VideoFilter } from "#/entities/video/index.ts";
+import { publishedQueries } from "#/entities/catalog/index.ts";
 
-export const loadVideosPage = ({
-  queryClient,
-  filter,
-}: Readonly<{ queryClient: QueryClient; filter: VideoFilter }>): Promise<unknown> =>
-  queryClient.query({ ...catalogQueries.videos.get.queryOptions(filter), staleTime: "static" });
+export const loadVideosPage = (queryClient: QueryClient): Promise<unknown> =>
+  queryClient.query(publishedQueries.videos);

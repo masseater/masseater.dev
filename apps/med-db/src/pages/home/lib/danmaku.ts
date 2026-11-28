@@ -13,7 +13,6 @@ const COMMENT_COLORS: readonly string[] = [
 
 const LANE_COUNT = 4;
 const SONGS_PER_LANE = 8;
-export const DANMAKU_SONGS = LANE_COUNT * SONGS_PER_LANE;
 
 export type Comment = Readonly<{ key: string; text: string; color: string }>;
 

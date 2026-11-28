@@ -17,7 +17,6 @@ const entries: readonly Entry[] = [
   { ...base, category: "blogs", slug: "published-blog", title: "公開", status: "published" },
   { ...base, category: "blogs", slug: "idea-blog", title: "アイデア", status: "idea" },
   { ...base, category: "blogs", slug: "draft-blog", title: "下書き", status: "draft" },
-  { ...base, category: "sloppedia", slug: "wiki-article", title: "事典", status: "published" },
 ];
 
 const ITEM_ID = /<guid[^>]*>(?<id>[^<]+)<\/guid>/gu;
@@ -47,7 +46,6 @@ const feedItemIds = (): Promise<readonly string[]> =>
 test("フィードの記事は、公開した blogs の記事だけである", () =>
   expect(feedItemIds()).resolves.toStrictEqual([`${site.url}/blogs/published-blog`]));
 
-test.each(["idea-blog", "draft-blog", "wiki-article", "/sloppedia/"])(
-  "%s はフィードのどこにも出ない",
-  (hidden) => expect(feedText()).resolves.not.toContain(hidden),
+test.each(["idea-blog", "draft-blog", "/sloppedia/"])("%s はフィードのどこにも出ない", (hidden) =>
+  expect(feedText()).resolves.not.toContain(hidden),
 );

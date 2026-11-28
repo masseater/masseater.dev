@@ -29,7 +29,7 @@ const rejected: readonly (readonly [string, Readonly<Record<string, unknown>>])[
   ["description が「。」で終わらない", { description: "Web の開発" }],
   ["description にむき出しの URL がある", { description: "https://example.com の説明である。" }],
   ["description にリンクがある", { description: "[Web](https://example.com) の説明である。" }],
-  ["description に記事へのリンクがある", { description: "[Web](/sloppedia/web) の説明である。" }],
+  ["description に記事へのリンクがある", { description: "[Web](/web) の説明である。" }],
   ["body に # の見出しがある", { body: "# Web 開発\n\n本文である。\n" }],
   ["body が太字の題名で始まる", { body: "**Web 開発**は、Web の開発である。\n" }],
   ["body にむき出しの URL がある", { body: "詳しくは https://example.com にある。\n" }],
