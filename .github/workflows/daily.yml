@@ -60,7 +60,7 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           native: "false"
-      - uses: masseater/typescript-template/.github/actions/credentials@8d4f43b0f80f90cdd7fdf26a8a6f7e92bac29fb1
+      - uses: masseater/typescript-template/.github/actions/credentials@9ecb0fb2417f850c05a91c5af4703b4f1380a028
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           shared-key: daily-${{ matrix.package.name }}
@@ -80,7 +80,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       - if: matrix.package.deploy
-        uses: masseater/typescript-template/.github/actions/credentials@8d4f43b0f80f90cdd7fdf26a8a6f7e92bac29fb1
+        uses: masseater/typescript-template/.github/actions/credentials@9ecb0fb2417f850c05a91c5af4703b4f1380a028
       - if: matrix.package.deploy
         run: vp run --filter "./$DIRECTORY" daily:deploy
         env:
@@ -97,10 +97,6 @@ jobs:
         with:
           path: ${{ matrix.package.directory }}/.persist
           key: persist-${{ matrix.package.key }}-${{ github.run_id }}
-      - if: ${{ !cancelled() }}
-        run: vp run -r prune-caches
-        env:
-          GH_TOKEN: ${{ github.token }}
 
   after:
     needs: run
@@ -119,7 +115,7 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           native: "false"
-      - uses: masseater/typescript-template/.github/actions/credentials@8d4f43b0f80f90cdd7fdf26a8a6f7e92bac29fb1
+      - uses: masseater/typescript-template/.github/actions/credentials@9ecb0fb2417f850c05a91c5af4703b4f1380a028
       - run: vp run -r daily:after
 
   ci-telemetry:
@@ -130,6 +126,6 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: masseater/typescript-template/.github/actions/ci-telemetry@8d4f43b0f80f90cdd7fdf26a8a6f7e92bac29fb1
+      - uses: masseater/typescript-template/.github/actions/ci-telemetry@9ecb0fb2417f850c05a91c5af4703b4f1380a028
         with:
           github-token: ${{ github.token }}
