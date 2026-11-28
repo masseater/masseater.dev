@@ -19,12 +19,12 @@ const once = <Value>(make: () => Value): (() => Value) => {
     });
 };
 
-export const bodyStore = (loaders: BodyLoaders): BodyStore => {
+export const bodyStore = (loaders: () => BodyLoaders): BodyStore => {
   const bodies = once(
     () =>
       new Map(
         pipe(
-          Rec.toEntries(loaders),
+          Rec.toEntries(loaders()),
           Arr.map(([path, load]) => [path, once(load)] as const),
         ),
       ),
