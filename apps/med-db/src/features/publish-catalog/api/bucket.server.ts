@@ -3,9 +3,11 @@ import { Hex } from "effect/encoding";
 
 export type Published = Readonly<{ path: string; body: string; contentType: string }>;
 
-type StoredPage = Readonly<{ customMetadata?: Readonly<Record<string, string>> | undefined }>;
+export type StoredPage = Readonly<{
+  customMetadata?: Readonly<Record<string, string>> | undefined;
+}>;
 
-type PutOptions = Readonly<{
+export type PutOptions = Readonly<{
   httpMetadata: Readonly<{ contentType: string; cacheControl: string }>;
   customMetadata: Readonly<Record<string, string>>;
 }>;

@@ -21,9 +21,9 @@ const PUBLISH_INTERVAL_MS = 60_000;
 
 const runtime = ManagedRuntime.make(FetchHttpClient.layer);
 
-type PublishedKey = string[];
+export type PublishedKey = string[];
 
-type PublishedQuery<Data> = UnusedSkipTokenOptions<Data, Error, Data, PublishedKey> &
+export type PublishedQuery<Data> = UnusedSkipTokenOptions<Data, Error, Data, PublishedKey> &
   QueryKeyWithDataTag<PublishedKey, Data>;
 
 const decoded = <Data, Encoded>(

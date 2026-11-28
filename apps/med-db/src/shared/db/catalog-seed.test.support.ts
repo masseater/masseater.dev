@@ -1,9 +1,9 @@
 import { Effect } from "effect";
 
-import { fromCatalog } from "#/shared/db/index.server.ts";
-import type { CatalogDb } from "#/shared/db/index.server.ts";
-import { resetDatabase } from "#/shared/db/index.test.support.ts";
-import { part, partStaff, person, song, video } from "#/shared/db/index.ts";
+import { resetDatabase } from "./d1.test.support.ts";
+import { fromCatalog } from "./index.server.ts";
+import type { CatalogDb } from "./index.server.ts";
+import { part, partStaff, person, song, video } from "./index.ts";
 
 type Songs = Readonly<{ unused: number; once: number; twiceLater: number; twiceEarlier: number }>;
 

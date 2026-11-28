@@ -1,12 +1,10 @@
 import { afterAll, expect, it } from "@effect/vitest";
 import { Effect, Option, String as Str } from "effect";
 
-import { listPeople } from "#/entities/person/@x/catalog.ts";
-import { listSongs } from "#/entities/song/@x/catalog.ts";
-import { listVideos } from "#/entities/video/@x/catalog.ts";
-import { closeDatabase, withCatalog } from "#/shared/db/index.test.support.ts";
-
-import { seedCatalog } from "./ranking.test.support.ts";
+import { listPeople } from "#/entities/person/index.server.ts";
+import { listSongs } from "#/entities/song/index.server.ts";
+import { listVideos } from "#/entities/video/index.server.ts";
+import { closeDatabase, seedCatalog, withCatalog } from "#/shared/db/index.test.support.ts";
 
 afterAll(() => Effect.runPromise(closeDatabase));
 

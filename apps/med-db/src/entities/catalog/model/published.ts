@@ -150,7 +150,6 @@ export type PersonDetail = typeof PersonDetailJson.Type;
 export type VideoSummary = typeof VideoSummaryJson.Type;
 export type SongSummary = typeof SongSummaryJson.Type;
 export type PersonSummary = typeof PersonSummaryJson.Type;
-export type HomeData = typeof HomeDataJson.Type;
 
 export type SearchResults = Readonly<{
   songs: readonly SongSummary[];

@@ -11,16 +11,7 @@ export {
   VideoSummariesJson,
   publishedData,
 } from "./model/published.ts";
-export type {
-  HomeData,
-  PersonDetail,
-  PersonSummary,
-  SearchResults,
-  SongDetail,
-  SongSummary,
-  VideoDetail,
-  VideoSummary,
-} from "./model/published.ts";
+export type { PersonDetail, SearchResults, SongDetail, VideoDetail } from "./model/published.ts";
 export {
   PartIdInput,
   UpdatePartInput,

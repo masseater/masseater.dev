@@ -67,7 +67,7 @@ export const filterPeople = (
   filter: TextFilter,
 ): ((rows: readonly PersonSummary[]) => readonly PersonSummary[]) => peopleMatching(filter.keyword);
 
-type Lists = Readonly<{
+export type Lists = Readonly<{
   songs: readonly SongSummary[];
   videos: readonly VideoSummary[];
   people: readonly PersonSummary[];

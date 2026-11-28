@@ -1,13 +1,16 @@
 import { afterAll, expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Number as Num, Option, Order, pipe, Struct } from "effect";
 
-import { listPeople } from "#/entities/person/@x/catalog.ts";
-import { listSongs } from "#/entities/song/@x/catalog.ts";
-import { listVideos } from "#/entities/video/@x/catalog.ts";
-import { closeDatabase, withCatalog } from "#/shared/db/index.test.support.ts";
-
-import { rankPeople, rankSongs, rankVideos } from "./ranking.server.ts";
-import { seedCatalog, thumbnailOf } from "./ranking.test.support.ts";
+import { rankPeople, rankSongs, rankVideos } from "#/entities/catalog/index.server.ts";
+import { listPeople } from "#/entities/person/index.server.ts";
+import { listSongs } from "#/entities/song/index.server.ts";
+import { listVideos } from "#/entities/video/index.server.ts";
+import {
+  closeDatabase,
+  seedCatalog,
+  thumbnailOf,
+  withCatalog,
+} from "#/shared/db/index.test.support.ts";
 
 afterAll(() => Effect.runPromise(closeDatabase));
 
