@@ -29,7 +29,6 @@
     "@cloudflare/workers-types": "catalog:",
     "@effect/tsgo": "catalog:stack",
     "@masseater.dev/start-site": "workspace:*",
-    "@types/hast": "catalog:",
     "@types/mdast": "catalog:",
     "@types/mdx": "catalog:",
     "@types/react": "catalog:",

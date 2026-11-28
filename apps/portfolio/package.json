@@ -53,7 +53,6 @@
     "@tailwindcss/vite": "catalog:",
     "@tanstack/devtools-vite": "catalog:",
     "@tanstack/react-start": "catalog:stack",
-    "@types/hast": "catalog:",
     "@types/mdast": "catalog:",
     "@types/mdx": "catalog:",
     "@types/react": "catalog:",
@@ -77,7 +76,6 @@
     "sequoia-cli": "catalog:",
     "typescript": "catalog:stack",
     "unified": "catalog:",
-    "vfile": "catalog:",
     "vite": "catalog:",
     "vite-plus": "catalog:stack",
     "yaml": "catalog:"
