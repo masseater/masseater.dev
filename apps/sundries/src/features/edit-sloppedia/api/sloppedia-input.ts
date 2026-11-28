@@ -47,7 +47,7 @@ const Body = Schema.NonEmptyString.check(
   rejects((text) => NUMERIC_FOOTNOTE.test(text), "脚注のラベルは番号でなく名前にする"),
 ).annotate({
   description:
-    "Japanese Markdown in encyclopedic である style, without frontmatter or the title heading. Open by defining the subject with the title as subject. Cite facts with named footnotes like [^webdev], defined at the end with the author, linked title and outlet. Attribute the owner's opinions (Sloppediaの持ち主のmasseaterは〜と考えている) and never give your own. Use ## and ### sections and tables for comparisons. Link other articles as [語](/sloppedia/<slug>), even unwritten ones",
+    "Japanese Markdown in encyclopedic である style, without frontmatter or the title heading. Open by defining the subject with the title as subject. Cite facts with named footnotes like [^webdev], defined at the end with the author, linked title and outlet. Attribute the owner's opinions (Sloppediaの持ち主のmasseaterは〜と考えている) and never give your own. Use ## and ### sections and tables for comparisons. Link other articles as [語](/<slug>), even unwritten ones",
 });
 
 const Href = Schema.String.check(Schema.isPattern(WEB_URL));

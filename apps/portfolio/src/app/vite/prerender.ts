@@ -1,7 +1,6 @@
 import { Array as Arr, Option, Record as Rec, String as Str, pipe } from "effect";
 
-import { isUnindexedPath } from "#/entities/entry/index.server.ts";
-import { sectionPath, sections, site } from "#/shared/config/index.ts";
+import { internalSections, sectionPath, site } from "#/shared/config/index.ts";
 
 const MODIFIED_TIME = /<meta property="article:modified_time" content="(?<date>[^"]+)"/u;
 
@@ -10,9 +9,7 @@ export type Page = Readonly<{
   sitemap?: Readonly<Record<string, unknown>> | undefined;
 }>;
 
-const sectionPaths = pipe(sections, Arr.map(sectionPath));
-
-const isUnindexed = ({ path }: Page): boolean => isUnindexedPath(path);
+const sectionPaths = pipe(internalSections, Arr.map(sectionPath));
 
 export const pages = [
   ...pipe(
@@ -40,15 +37,11 @@ const modifiedTime = (html: string): Option.Option<string> =>
 export const withLastmod = ({
   page,
   html,
-}: Readonly<{ page: Page; html: string }>): Page | undefined => {
-  if (isUnindexed(page)) {
-    return { ...page, sitemap: { ...page.sitemap, exclude: true } };
-  }
-  return pipe(
+}: Readonly<{ page: Page; html: string }>): Page | undefined =>
+  pipe(
     modifiedTime(html),
     Option.map((lastmod) => ({ ...page, sitemap: { ...page.sitemap, lastmod } })),
     Option.getOrUndefined,
   );
-};
 
 export const sitemap = { host: site.url, outputPath: site.sitemapFile } as const;

@@ -1,4 +1,5 @@
 import { portfolio } from "@masseater.dev/ui/portfolio";
+import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 
 export const sections = [
   "projects",
@@ -48,3 +49,11 @@ export const sectionMeta = {
 >;
 
 export const sectionPath = (section: Section): string => `/${section}`;
+
+export const externalSectionUrl = (section: Section): Option.Option<string> =>
+  Rec.get(portfolio.externalSections, section);
+
+export const internalSections = pipe(
+  sections,
+  Arr.filter((section) => Option.isNone(externalSectionUrl(section))),
+);
