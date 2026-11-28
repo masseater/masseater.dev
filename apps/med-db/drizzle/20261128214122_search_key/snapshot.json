@@ -1,9 +1,9 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "15c84fab-c57a-49d8-9192-2bd884732022",
+  "id": "a4e517f2-f9c6-4810-b26d-c6ca85f38378",
   "prevIds": [
-    "2e5748a0-fa83-4a01-bb94-810d5d962546"
+    "7fbe17e1-bbbc-484c-b309-fc7fe4152d27"
   ],
   "ddl": [
     {
@@ -72,6 +72,10 @@
     },
     {
       "name": "person_alias",
+      "entityType": "tables"
+    },
+    {
+      "name": "publish_queue",
       "entityType": "tables"
     },
     {
@@ -1844,6 +1848,36 @@
       "generated": null,
       "name": "id",
       "entityType": "columns",
+      "table": "publish_queue"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "key",
+      "entityType": "columns",
+      "table": "publish_queue"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "expand",
+      "entityType": "columns",
+      "table": "publish_queue"
+    },
+    {
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": true,
+      "default": null,
+      "generated": null,
+      "name": "id",
+      "entityType": "columns",
       "table": "song"
     },
     {
@@ -2544,6 +2578,15 @@
         "id"
       ],
       "nameExplicit": false,
+      "name": "publish_queue_pk",
+      "table": "publish_queue",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
       "name": "song_pk",
       "table": "song",
       "entityType": "pks"
@@ -2923,6 +2966,20 @@
       "name": "person_alias_alias_idx",
       "entityType": "indexes",
       "table": "person_alias"
+    },
+    {
+      "columns": [
+        {
+          "value": "key",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "origin": "manual",
+      "name": "publish_queue_key_idx",
+      "entityType": "indexes",
+      "table": "publish_queue"
     },
     {
       "columns": [
