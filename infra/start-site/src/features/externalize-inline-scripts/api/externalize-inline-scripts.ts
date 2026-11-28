@@ -2,7 +2,10 @@ import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { Array as Arr, Effect, FileSystem, Layer, Option, Path, String as Str, pipe } from "effect";
 import type { Plugin } from "vite-plus";
 
-import { SCRIPT_DIR, externalize } from "./externalize-scripts.ts";
+import {
+  SCRIPT_DIR,
+  externalize,
+} from "#/features/externalize-inline-scripts/model/externalize-scripts.ts";
 
 type Target = Readonly<{ outDir: string; base: string }>;
 

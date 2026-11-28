@@ -2541,6 +2541,9 @@ importers:
       '@masseater.dev/cloudflare-account':
         specifier: workspace:*
         version: link:../../infra/cloudflare-account
+      '@masseater.dev/start-site':
+        specifier: workspace:*
+        version: link:../../infra/start-site
       '@r_masseater/web-vitals-flow':
         specifier: workspace:*
         version: link:../../libs/web-vitals-flow
@@ -2565,9 +2568,6 @@ importers:
       lapse:
         specifier: workspace:*
         version: link:../../libs/lapse
-      node-html-parser:
-        specifier: 'catalog:'
-        version: 9.0.7
       typescript:
         specifier: catalog:stack
         version: 7.1.0-beta
@@ -3567,6 +3567,9 @@ importers:
       effect:
         specifier: catalog:stack
         version: 4.1.7
+      node-html-parser:
+        specifier: 'catalog:'
+        version: 9.0.7
       security-headers:
         specifier: workspace:*
         version: link:../../libs/security-headers
