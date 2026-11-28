@@ -41,6 +41,7 @@
     "alchemy": "catalog:stack",
     "lapse": "workspace:*",
     "node-html-parser": "catalog:",
+    "tsrs": "catalog:stack",
     "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"
