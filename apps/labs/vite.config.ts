@@ -1,4 +1,5 @@
 import { alchemyTasks, deployTo } from "@masseater.dev/cloudflare-account/run-tasks";
+import { publishUpstream } from "@masseater.dev/utsushimi/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { Array as Arr, Record as Rec, pipe } from "effect";
 import { viteStaticCopy } from "vite-plugin-static-copy";
@@ -35,6 +36,7 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     labHeaders(),
+    publishUpstream("utsushimi/upstream/"),
     viteStaticCopy({
       targets: [
         {

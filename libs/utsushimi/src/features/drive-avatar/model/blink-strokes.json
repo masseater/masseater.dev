@@ -1,0 +1,31 @@
+{
+  "double": [
+    {
+      "close": { "low": 62, "high": 86 },
+      "hold": { "low": 32, "high": 56 },
+      "open": { "low": 108, "high": 146 },
+      "gap": { "low": 86, "high": 142 }
+    },
+    {
+      "close": { "low": 58, "high": 82 },
+      "hold": { "low": 30, "high": 52 },
+      "open": { "low": 118, "high": 158 }
+    }
+  ],
+  "long": [
+    {
+      "close": { "low": 72, "high": 98 },
+      "hold": { "low": 120, "high": 210 },
+      "open": { "low": 150, "high": 210 }
+    }
+  ],
+  "plain": [
+    {
+      "close": { "low": 62, "high": 90 },
+      "hold": { "low": 32, "high": 66 },
+      "open": { "low": 122, "high": 178 }
+    }
+  ],
+  "soon": { "low": 850, "high": 1500 },
+  "later": { "low": 1900, "high": 4600 }
+}

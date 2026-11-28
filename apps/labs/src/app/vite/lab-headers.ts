@@ -8,7 +8,12 @@ import {
 import { headerLines, inlineStyleHashes } from "security-headers/static";
 import type { Plugin, Rolldown } from "vite-plus";
 
-import { ASSETS_DIR, CF_BEACON_TOKEN, PAGE_SCRIPT_SOURCES } from "#/shared/config/index.ts";
+import {
+  ASSETS_DIR,
+  CF_BEACON_TOKEN,
+  PAGE_PERMISSIONS,
+  PAGE_SCRIPT_SOURCES,
+} from "#/shared/config/index.ts";
 
 const HEADERS_FILE = "_headers";
 const PAGE_HTML = /^(?<page>.+)\/index\.html$/u;
@@ -27,9 +32,21 @@ const scriptSourcesOf = (page: string): readonly string[] =>
     Arr.flatMap(([, sources]) => sources),
   );
 
+const headersOf = (page: string): Readonly<Record<string, string>> =>
+  pipe(
+    Rec.get(PAGE_PERMISSIONS, page),
+    Option.match({
+      onNone: () => SECURITY_HEADERS_CREDENTIALLESS,
+      onSome: (permissions) => ({
+        ...SECURITY_HEADERS_CREDENTIALLESS,
+        "Permissions-Policy": permissions,
+      }),
+    }),
+  );
+
 const pageRule = ({ page, hashes }: PageStyles): readonly string[] => [
   `/${page}/*`,
-  ...headerLines(SECURITY_HEADERS_CREDENTIALLESS),
+  ...headerLines(headersOf(page)),
   `  Content-Security-Policy: ${contentSecurityPolicy({
     script: scriptSourcesOf(page),
     style: hashes,

@@ -1,0 +1,173 @@
+[
+  {
+    "wait": 0,
+    "look": [0.45, -0.1],
+    "follow": 0.5,
+    "duration": 0.01,
+    "lag": 0,
+    "expression": "通常",
+    "eye": 1,
+    "smile": 0,
+    "tilt": 3,
+    "wink": 0,
+    "lean": 0,
+    "sink": 0,
+    "blink": 0
+  },
+  {
+    "wait": 0.45,
+    "look": [0, 0],
+    "follow": 0.95,
+    "duration": 0.38,
+    "expression": "にこ",
+    "say": "こんにちはー！",
+    "nod": {
+      "count": 1,
+      "amp": 14,
+      "period": 0.45
+    },
+    "tilt": 6
+  },
+  {
+    "afterSpeech": 0.15,
+    "expression": "通常",
+    "smile": 0.4,
+    "look": [0.85, 0.08],
+    "follow": 0.95,
+    "duration": 0.42,
+    "tilt": -8
+  },
+  {
+    "wait": 0.95,
+    "look": [-0.85, 0.05],
+    "follow": 0.95,
+    "duration": 0.46,
+    "tilt": 9
+  },
+  {
+    "wait": 1.05,
+    "look": [0, 0.05],
+    "follow": 0.95,
+    "duration": 0.36,
+    "expression": "キラキラ",
+    "eye": 1.08,
+    "hop": 0.85,
+    "tilt": -3,
+    "smile": 0.3,
+    "say": "みてみて！"
+  },
+  {
+    "afterSpeech": 0.2,
+    "expression": "照れ",
+    "eye": 1,
+    "look": [-0.45, -0.3],
+    "follow": 0.6,
+    "duration": 0.42,
+    "tilt": -9,
+    "smile": 0.2,
+    "say": "えへへ…"
+  },
+  {
+    "afterSpeech": 0.15,
+    "expression": "てへ",
+    "wink": 1,
+    "look": [0, 0],
+    "head": [-0.1, -0.04],
+    "duration": 0.35,
+    "tilt": 10
+  },
+  {
+    "wait": 1.25,
+    "expression": "青ざめ",
+    "wink": 0,
+    "look": [-0.85, 0.1],
+    "follow": 0.8,
+    "duration": 0.28,
+    "lag": 0.08,
+    "eye": 1.12,
+    "hop": 0.6,
+    "tilt": -4,
+    "say": "わっ！",
+    "blink": 0
+  },
+  {
+    "afterSpeech": 0.25,
+    "expression": "怒り",
+    "eye": 1,
+    "look": [0.75, 0.12],
+    "follow": 0.85,
+    "duration": 0.38,
+    "tilt": 7,
+    "say": "もー！"
+  },
+  {
+    "afterSpeech": 0.25,
+    "expression": "笑顔",
+    "look": [0, 0.04],
+    "head": [0.05, 0.06],
+    "duration": 0.36,
+    "tilt": -5,
+    "laugh": 1.1,
+    "say": "あはは！"
+  },
+  {
+    "afterSpeech": 0.2,
+    "expression": "ハート",
+    "look": [0, 0],
+    "head": [0, -0.06],
+    "duration": 0.42,
+    "tilt": 8,
+    "smile": 0.3
+  },
+  {
+    "wait": 1.2,
+    "expression": "ω",
+    "head": [0, 0.03],
+    "duration": 0.35,
+    "tilt": -6,
+    "nod": {
+      "count": 1,
+      "amp": 10,
+      "period": 0.38
+    }
+  },
+  {
+    "wait": 1.15,
+    "expression": "ぐるぐる",
+    "tilt": 0,
+    "spin": 1.6
+  },
+  {
+    "wait": 1.65,
+    "expression": "閉じ目",
+    "shake": {
+      "count": 2,
+      "amp": 12,
+      "period": 0.24
+    }
+  },
+  {
+    "wait": 0.6,
+    "expression": "にこ",
+    "eye": 1,
+    "look": [0, 0],
+    "head": [0, 0],
+    "duration": 0.38,
+    "tilt": 6,
+    "say": "またねー！",
+    "nod": {
+      "count": 1,
+      "amp": 13,
+      "period": 0.42
+    }
+  },
+  {
+    "afterSpeech": 0.35,
+    "expression": "通常",
+    "smile": 0.3,
+    "tilt": 0
+  },
+  {
+    "wait": 0.65
+  }
+]
