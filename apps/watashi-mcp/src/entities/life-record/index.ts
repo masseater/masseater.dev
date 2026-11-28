@@ -4,15 +4,17 @@ export {
   DEFAULT_PERIODS,
   DEFAULT_READ_LIMIT,
   LifeReadInput,
-  LifeStatsInput,
   LifeWriteInput,
 } from "./api/life-input.ts";
-export type {
-  ChangeValue,
-  WriteItemValue,
-  LifeReadValue,
-  LifeStatsValue,
-} from "./api/life-input.ts";
+export { LifeRecallInput, LifeReviewInput, LifeTrendInput } from "./api/life-tool-input.ts";
+export type { LifeRecallValue, LifeReviewValue, LifeTrendValue } from "./api/life-tool-input.ts";
+export {
+  LifeRecallOutput,
+  LifeReviewOutput,
+  LifeTrendOutput,
+  LifeWriteOutput,
+} from "./api/life-tool-output.ts";
+export type { ChangeValue, WriteItemValue, LifeReadValue } from "./api/life-input.ts";
 export {
   refOf,
   columnsOf,
@@ -25,7 +27,7 @@ export {
   timesOut,
 } from "./api/life-record.ts";
 export type { Body } from "./api/life-record.ts";
-export { previousPeriod, shiftDays, previousYear } from "./api/life-calendar.ts";
+export { previousPeriod, shiftDays } from "./api/life-calendar.ts";
 export type { Period } from "./api/life-calendar.ts";
 export {
   peopleFilter,
