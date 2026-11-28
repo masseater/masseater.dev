@@ -31,7 +31,10 @@ const PRIVATE: RepositorySettingsProps = {
 type Call = Readonly<{ route: string; body: string }>;
 
 const Update = Schema.fromJsonString(
-  Schema.Struct({ pull_request_creation_policy: Schema.optionalKey(Schema.String) }),
+  Schema.Struct({
+    pull_request_creation_policy: Schema.optionalKey(Schema.String),
+    squash_merge_commit_title: Schema.optionalKey(Schema.String),
+  }),
 );
 
 const network = setupServer();
@@ -76,12 +79,23 @@ const callsFor = (settings: RepositorySettingsProps): Effect.Effect<readonly Cal
     return yield* Ref.get(calls);
   });
 
-const policyOf = (calls: readonly Call[]): Option.Option<string> =>
+const updateOf = (calls: readonly Call[]): Option.Option<typeof Update.Type> =>
   pipe(
     calls,
     Arr.findFirst(({ route }) => route === `PATCH ${REPOSITORY}`),
     Option.flatMap(({ body }) => Schema.decodeOption(Update)(body)),
+  );
+
+const policyOf = (calls: readonly Call[]): Option.Option<string> =>
+  pipe(
+    updateOf(calls),
     Option.flatMapNullishOr((update) => update.pull_request_creation_policy),
+  );
+
+const squashTitleOf = (calls: readonly Call[]): Option.Option<string> =>
+  pipe(
+    updateOf(calls),
+    Option.flatMapNullishOr((update) => update.squash_merge_commit_title),
   );
 
 const routesOf = (calls: readonly Call[]): readonly string[] =>
@@ -112,5 +126,13 @@ test("private repositories keep their pull request policy and are not asked for 
         `PATCH ${REPOSITORY}`,
         `PUT ${REPOSITORY}/actions/permissions/workflow`,
       ]);
+    }),
+  ));
+
+test("squash merges take the pull request title that the up-to-date check validated", () =>
+  Effect.runPromise(
+    Effect.gen(function* squashed() {
+      const calls = yield* callsFor(PRIVATE);
+      expect(squashTitleOf(calls)).toStrictEqual(Option.some("PR_TITLE"));
     }),
   ));
