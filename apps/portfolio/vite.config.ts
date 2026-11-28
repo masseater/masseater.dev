@@ -7,6 +7,10 @@ import { portfolioPlugins, workerPlugins } from "./src/app/vite/plugins.ts";
 
 export default defineConfig({
   msch: {
+    devDependencies: {
+      "alchemy は Worker を Vite を通さずに束ねるので、同じ束ね方の Worker が起動することを Miniflare で確かめる":
+        { dependencies: ["miniflare"] },
+    },
     lint: {
       overrides: [
         { files: ["src/**/*.{ts,tsx}"], use: ["decision"] },

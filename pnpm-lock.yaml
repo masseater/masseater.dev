@@ -907,6 +907,9 @@ catalogs:
     radix-ui:
       specifier: 1.8.1
       version: 1.8.1
+    rolldown:
+      specifier: 1.2.16
+      version: 1.2.16
     tailwindcss:
       specifier: 4.3.5
       version: 4.3.5
@@ -2373,6 +2376,9 @@ importers:
         specifier: catalog:stack
         version: 4.3.5
     devDependencies:
+      '@alchemy.run/cloudflare-runtime':
+        specifier: catalog:stack
+        version: 2.0.0-beta.87(@distilled.cloud/cloudflare@1.0.0-rc.20(effect@4.1.7))(@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.1.7)(rolldown@1.2.16)
       '@atproto/api':
         specifier: 'catalog:'
         version: 0.32.7
@@ -2448,6 +2454,9 @@ importers:
       mdast-util-to-string:
         specifier: 'catalog:'
         version: 4.0.0
+      miniflare:
+        specifier: 'catalog:'
+        version: 4.20260730.0(@types/node@26.6.10)
       naga-wasm:
         specifier: 'catalog:'
         version: 30.2.0
@@ -2463,6 +2472,9 @@ importers:
       remark-parse:
         specifier: 'catalog:'
         version: 11.0.0(supports-color@10.2.2)
+      rolldown:
+        specifier: catalog:stack
+        version: 1.2.16
       satori:
         specifier: 'catalog:'
         version: 0.63.2
