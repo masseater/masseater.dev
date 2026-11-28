@@ -1,6 +1,7 @@
 import { and, asc, desc, eq, inArray, lte, max, min } from "drizzle-orm";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
+import { ENTRY } from "#/entities/catalog/index.ts";
 import { keyText, parseKey } from "#/features/publish-catalog/model/entity-key.ts";
 import type { EntityKey, EntityKind } from "#/features/publish-catalog/model/entity-key.ts";
 import { fromCatalog } from "#/shared/db/index.server.ts";
@@ -110,9 +111,9 @@ const allKeys = Effect.all(
   { concurrency: "unbounded" },
 ).pipe(
   Effect.map(([videos, songs, people]) => [
-    ...keysFor("video", videos),
-    ...keysFor("song", songs),
-    ...keysFor("person", people),
+    ...keysFor(ENTRY.video, videos),
+    ...keysFor(ENTRY.song, songs),
+    ...keysFor(ENTRY.person, people),
   ]),
 );
 
@@ -178,19 +179,19 @@ const dependentsOfVideo = Effect.fn("publish.dependents.video")(function* depend
   );
   return [
     ...keysOfIds(
-      "song",
+      ENTRY.song,
       ids(parts, (row) => row.songId),
     ),
     ...keysOfIds(
-      "video",
+      ENTRY.video,
       ids(parts, (row) => row.refVideoId),
     ),
     ...keysOfIds(
-      "video",
+      ENTRY.video,
       ids(quoting, (row) => row.videoId),
     ),
     ...keysOfIds(
-      "person",
+      ENTRY.person,
       ids(staff, (row) => row.personId),
     ),
   ];
@@ -203,7 +204,7 @@ const dependentsOfSong = Effect.fn("publish.dependents.song")(function* dependen
     db.select({ videoId: part.videoId }).from(part).where(eq(part.songId, id)),
   );
   return keysOfIds(
-    "video",
+    ENTRY.video,
     ids(rows, (row) => row.videoId),
   );
 });
@@ -219,7 +220,7 @@ const dependentsOfPerson = Effect.fn("publish.dependents.person")(function* depe
       .where(eq(partStaff.personId, id)),
   );
   return keysOfIds(
-    "video",
+    ENTRY.video,
     ids(rows, (row) => row.videoId),
   );
 });

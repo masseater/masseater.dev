@@ -1,14 +1,15 @@
 import { Option, pipe, Schema, String as Str } from "effect";
 
-const ENTITY_KINDS = ["video", "song", "person"] as const;
+import { ENTRY_KINDS } from "#/entities/catalog/index.ts";
+import type { EntryKind } from "#/entities/catalog/index.ts";
 
-export type EntityKind = (typeof ENTITY_KINDS)[number];
+export type EntityKind = EntryKind;
 
 export type EntityKey = Readonly<{ kind: EntityKind; id: number }>;
 
 const SEPARATOR = ":";
 
-const KeyParts = Schema.Tuple([Schema.Literals(ENTITY_KINDS), Schema.FiniteFromString]);
+const KeyParts = Schema.Tuple([Schema.Literals(ENTRY_KINDS), Schema.FiniteFromString]);
 
 const decodeParts = Schema.decodeUnknownOption(KeyParts);
 
