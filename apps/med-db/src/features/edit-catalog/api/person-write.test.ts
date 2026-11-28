@@ -18,7 +18,7 @@ afterAll(() => Effect.runPromise(closeDatabase));
 
 const PERSON_MISSING = "person not found";
 
-const SAME_PERSON = "sourceId and targetId must differ";
+const SAME_PERSON = "keep and remove must differ";
 
 const FIRST = 1;
 
@@ -47,6 +47,12 @@ const addPart = (videoId: number, position: number): Effect.Effect<number, never
       .returning({ id: part.id })
       .get(),
   ).pipe(Effect.map((row) => row.id));
+
+const mergeOf = ({
+  sourceId,
+  targetId,
+}: Readonly<{ sourceId: number; targetId: number }>): ReturnType<typeof mergePeople> =>
+  mergePeople({ entry: "person", keep: targetId, remove: sourceId });
 
 const seedPeople = Effect.gen(function* seedPeople() {
   yield* resetDatabase;
@@ -125,7 +131,7 @@ const MERGED = {
 it.effect("mergePeople は消す側の担当と名前と別名義を残す側へ移し、消す側を消す", () =>
   Effect.gen(function* movesEverything() {
     const ids = yield* seedPeople;
-    const merged = yield* mergePeople(ids);
+    const merged = yield* mergeOf(ids);
     expect(merged.id).toBe(ids.targetId);
     const after = yield* stored;
     expect(after).toStrictEqual(MERGED);
@@ -135,7 +141,7 @@ it.effect("mergePeople は消す側の担当と名前と別名義を残す側へ
 it.effect("mergePeople は別名義の追加を D1 が拒むと、担当を移さず元のまま残す", () =>
   Effect.gen(function* keepsCreditsOnAliasFailure() {
     const ids = yield* seedPeople;
-    yield* mergePeople(ids).pipe(
+    yield* mergeOf(ids).pipe(
       whileRejecting({ event: "INSERT", table: "person_alias" }),
       Effect.flip,
     );
@@ -147,7 +153,7 @@ it.effect("mergePeople は別名義の追加を D1 が拒むと、担当を移�
 it.effect("mergePeople は消す側の削除を D1 が拒むと、担当も別名義も元のまま残す", () =>
   Effect.gen(function* keepsEverythingOnDeleteFailure() {
     const ids = yield* seedPeople;
-    yield* mergePeople(ids).pipe(whileRejecting({ event: "DELETE", table: "person" }), Effect.flip);
+    yield* mergeOf(ids).pipe(whileRejecting({ event: "DELETE", table: "person" }), Effect.flip);
     const after = yield* stored;
     expect(after).toStrictEqual(SEEDED);
   }).pipe(withCatalog),
@@ -156,10 +162,10 @@ it.effect("mergePeople は消す側の削除を D1 が拒むと、担当も別�
 it.effect("mergePeople は同じ人どうしや居ない人を指すと失敗し、何も書き換えない", () =>
   Effect.gen(function* rejectsBadInput() {
     const ids = yield* seedPeople;
-    const same = yield* mergePeople({ sourceId: ids.targetId, targetId: ids.targetId }).pipe(
+    const same = yield* mergeOf({ sourceId: ids.targetId, targetId: ids.targetId }).pipe(
       Effect.flip,
     );
-    const missing = yield* mergePeople({
+    const missing = yield* mergeOf({
       sourceId: ids.sourceId,
       targetId: UNKNOWN_PERSON_ID,
     }).pipe(Effect.flip);
