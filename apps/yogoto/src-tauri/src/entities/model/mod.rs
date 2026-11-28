@@ -35,7 +35,9 @@ pub const MODELS: &[Model] = &[Model {
     stems: &["bass", "drums", "other", "vocals", "guitar", "piano"],
 }];
 
-pub const DEFAULT_MODELS: &[&str] = &["bs-roformer-sw"];
+pub const DEFAULT_MODEL: &str = "bs-roformer-sw";
+
+pub const DEFAULT_MODELS: &[&str] = &[DEFAULT_MODEL];
 
 #[must_use]
 pub fn model(id: &str) -> Option<&'static Model> {
