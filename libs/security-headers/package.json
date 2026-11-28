@@ -12,7 +12,7 @@
     "./request": "./src/features/guard-writes/index.ts",
     "./response": "./src/features/secure-response/index.ts",
     "./static": "./src/features/write-static-headers/index.ts",
-    "./vite": "./src/features/vite-static-headers/index.ts"
+    "./vite": "./src/app/vite.ts"
   },
   "dependencies": {
     "effect": "catalog:stack"

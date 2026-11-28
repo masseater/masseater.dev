@@ -6,7 +6,7 @@ import {
   SECURITY_HEADERS_CREDENTIALLESS,
   contentSecurityPolicy,
 } from "#/entities/policy/index.ts";
-import { headerLines, inlineStyleHashes } from "#/features/write-static-headers/index.ts";
+import { headerLines, inlineStyleHashes } from "#/features/write-static-headers/model/static.ts";
 
 const HEADERS_FILE = "_headers";
 const PAGE_HTML = /^(?:(?<page>.+)\/)?index\.html$/u;
