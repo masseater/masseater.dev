@@ -113,6 +113,8 @@ const applySettings = (
       owner: settings.owner,
       repo: settings.name,
       allow_update_branch: settings.allowUpdateBranch,
+      squash_merge_commit_title: "PR_TITLE",
+      squash_merge_commit_message: "COMMIT_MESSAGES",
       ...securityOf(settings.secretScanning),
       ...pullRequestsOf(settings.collaboratorPullRequests),
     }),
