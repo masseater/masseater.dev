@@ -25,6 +25,14 @@ const SlideMetadata = Schema.Struct({
 
 type Slide = typeof SlideMetadata.Type;
 
+const SlideOutput = Schema.Struct({
+  ...SlideMetadata.fields,
+  url: Schema.String,
+  score: Schema.optionalKey(Schema.Finite),
+});
+
+const SlidesOutput = toolSchemaOf(Schema.Struct({ slides: Schema.Array(SlideOutput) }));
+
 const SEARCH_SCHEMA = toolSchemaOf(SlideSearchInput);
 const DECK_SCHEMA = toolSchemaOf(DeckInput);
 
@@ -126,6 +134,7 @@ const registerSearch = (bindings: SlideBindings): ((server: McpServer) => McpSer
       name: "search_slides",
       description: "Search the owner's slide decks by meaning, one slide per result.",
       inputSchema: SEARCH_SCHEMA,
+      outputSchema: SlidesOutput,
       annotations: READ_ONLY,
     },
     (input) =>
@@ -133,7 +142,10 @@ const registerSearch = (bindings: SlideBindings): ((server: McpServer) => McpSer
         query: input.query,
         limit: input.limit ?? DEFAULT_SLIDE_LIMIT,
         deck: Option.fromNullishOr(input.deck),
-      }).pipe(runTool({ count: (slides) => slides.length })),
+      }).pipe(
+        Effect.map((slides) => ({ slides })),
+        runTool({ count: ({ slides }) => slides.length }),
+      ),
   );
 
 const registerGetDeck = (bindings: SlideBindings): ((server: McpServer) => McpServer) =>
@@ -142,9 +154,14 @@ const registerGetDeck = (bindings: SlideBindings): ((server: McpServer) => McpSe
       name: "get_deck",
       description: "Return the text of every slide in a deck, in page order.",
       inputSchema: DECK_SCHEMA,
+      outputSchema: SlidesOutput,
       annotations: READ_ONLY,
     },
-    (input) => getDeck(bindings, input.deck).pipe(runTool({ count: (slides) => slides.length })),
+    (input) =>
+      getDeck(bindings, input.deck).pipe(
+        Effect.map((slides) => ({ slides })),
+        runTool({ count: ({ slides }) => slides.length }),
+      ),
   );
 
 export const registerSlideTools = (bindings: SlideBindings): ((server: McpServer) => McpServer) =>

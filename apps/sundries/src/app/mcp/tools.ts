@@ -11,7 +11,10 @@ import { registerSloppediaTools } from "#/features/edit-sloppedia/index.ts";
 import type { SloppediaBindings } from "#/features/edit-sloppedia/index.ts";
 import { registerAnalyticsTools } from "#/features/query-analytics/index.ts";
 import type { AnalyticsBindings } from "#/features/query-analytics/index.ts";
-import { registerClaudeRequestTools } from "#/features/request-claude/index.ts";
+import {
+  registerClaudeRequestTools,
+  registerRoutineTools,
+} from "#/features/request-claude/index.ts";
 import type { RequestBindings } from "#/features/request-claude/index.ts";
 import { registerSlideTools } from "#/features/search-slides/index.ts";
 import type { SlideBindings } from "#/features/search-slides/index.ts";
@@ -28,6 +31,9 @@ export type ToolBindings = AnalyticsBindings &
   SashiBindings &
   SlideBindings &
   SloppediaBindings;
+
+export const registerRoutineServer = (env: RequestBindings): McpServer =>
+  pipe(serverOf(), registerRoutineTools(env));
 
 export const registerTools = (env: ToolBindings): McpServer =>
   pipe(

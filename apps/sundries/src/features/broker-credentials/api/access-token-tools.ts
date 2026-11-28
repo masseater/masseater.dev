@@ -3,7 +3,7 @@ import { toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
 import type { AccessSite } from "@masseater.dev/repositories/access-sites";
 import type { SiteToken } from "@masseater.dev/repositories/credential-broker";
 import type { McpServer } from "@modelcontextprotocol/server";
-import { Effect, Match } from "effect";
+import { Effect, Match, Schema } from "effect";
 
 import { brokerFailed, runTool } from "#/shared/api/index.ts";
 
@@ -15,6 +15,18 @@ const DESCRIPTION =
   "Return an OAuth access token for one of the owner's sites behind Cloudflare Access.";
 
 const INPUT_SCHEMA = toolSchemaOf(AccessTokenInput);
+
+const OUTPUT_SCHEMA = toolSchemaOf(
+  Schema.Struct({
+    status: Schema.Literals(["ok", "login"]).annotate({
+      description: "login: the owner must open loginUrl once, then call again",
+    }),
+    site: Schema.String,
+    accessToken: Schema.optionalKey(Schema.String),
+    expiresAt: Schema.optionalKey(Schema.String),
+    loginUrl: Schema.optionalKey(Schema.String),
+  }),
+);
 
 type IssuedToken = Exclude<SiteToken, Readonly<{ status: "failed" }>>;
 
@@ -44,6 +56,7 @@ export const registerAccessTokenTools = (
       name: "get_access_token",
       description: DESCRIPTION,
       inputSchema: INPUT_SCHEMA,
+      outputSchema: OUTPUT_SCHEMA,
       annotations: { readOnlyHint: true, openWorldHint: true },
     },
     (input) => siteToken(tokens)(input.site).pipe(runTool({ count: () => ONE_TOKEN })),

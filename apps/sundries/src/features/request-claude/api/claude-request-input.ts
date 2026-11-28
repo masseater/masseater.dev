@@ -75,7 +75,7 @@ export const TakeInput = Schema.Struct({ project: Schema.optionalKey(Project) })
 export const ReplyInput = Schema.Struct({
   id: RequestId,
   reply: LongText.annotate({ description: "The result, URLs of what you made, or questions" }),
-  threadUrl: ThreadUrl.annotate({ description: "Your thread" }),
+  threadUrl: Schema.optionalKey(ThreadUrl.annotate({ description: "The URL of your thread" })),
 });
 
 export const ListInput = Schema.Struct({
@@ -100,22 +100,10 @@ export const RoutineInput = Schema.Struct({
 
 export const ListSchedulesInput = Schema.Struct({});
 
-export const GetScheduleInput = Schema.Struct({ id: ScheduleId });
-
-export const CreateScheduleInput = Schema.Struct({
-  id: ScheduleId,
-  name: Name,
-  description: Description,
-  cron: CronText,
-  timezone: Schema.optionalKey(TimeZone),
-  project: Schema.optionalKey(Project),
-  model: Schema.optionalKey(Model),
-  prompt: Prompt,
-  enabled: Schema.optionalKey(Schema.Boolean.annotate({ description: "true when omitted" })),
-});
-
-export const UpdateScheduleInput = Schema.Struct({
-  id: ScheduleId,
+export const SaveScheduleInput = Schema.Struct({
+  id: ScheduleId.annotate({
+    description: "A new id creates the schedule, which then needs name, cron and prompt",
+  }),
   name: Schema.optionalKey(Name),
   description: Schema.optionalKey(Description),
   cron: Schema.optionalKey(CronText),
@@ -123,9 +111,9 @@ export const UpdateScheduleInput = Schema.Struct({
   project: Schema.optionalKey(Project.pipe(Schema.NullOr)),
   model: Schema.optionalKey(Model.pipe(Schema.NullOr)),
   prompt: Schema.optionalKey(Prompt),
-  enabled: Schema.optionalKey(Schema.Boolean),
+  enabled: Schema.optionalKey(
+    Schema.Boolean.annotate({ description: "false stops the schedule. true when created" }),
+  ),
 });
 
-export type CreateSchedule = typeof CreateScheduleInput.Type;
-
-export type UpdateSchedule = typeof UpdateScheduleInput.Type;
+export type SaveSchedule = typeof SaveScheduleInput.Type;
