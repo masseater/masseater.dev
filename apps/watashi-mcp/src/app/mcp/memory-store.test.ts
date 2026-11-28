@@ -167,10 +167,12 @@ it.effect("検索語の % と _ は文字として探し、すべての記録に
   provided(
     Effect.gen(function* searchesWildcards() {
       yield* writeWildcards;
-      const percent = yield* watashiSearch({ query: "%" });
-      const underscore = yield* watashiSearch({ query: "_" });
-      expect(percent).toMatchObject({ total: 2, countsByStore: { life: 1, memory: 1 } });
-      expect(underscore).toMatchObject({ total: 1, countsByStore: { memory: 1 } });
+      const percentMemos = yield* readMemory({ query: "%" });
+      const percentLife = yield* lifeRecall({ question: "%" });
+      const underscoreMemos = yield* readMemory({ query: "_" });
+      expect(percentMemos).toMatchObject({ total: 1 });
+      expect(percentLife).toMatchObject({ total: 1 });
+      expect(underscoreMemos).toMatchObject({ total: 1 });
     }),
   ),
 );
@@ -180,8 +182,8 @@ it.effect("書き換えた記録も % と _ を文字として探す", () =>
     Effect.gen(function* searchesUpdated() {
       yield* writeWildcards;
       yield* writeMemory(writer)(memo("plain", "ただの記録", "a_b を含むようになった"));
-      const updated = yield* watashiSearch({ query: "_" });
-      expect(updated).toMatchObject({ total: 2, countsByStore: { memory: 2 } });
+      const updated = yield* readMemory({ query: "_" });
+      expect(updated).toMatchObject({ total: 2 });
     }),
   ),
 );
