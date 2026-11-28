@@ -57,6 +57,25 @@ export const ReadInput = Schema.Struct({
   view: Schema.optionalKey(ViewSchema),
 });
 
+const Day = Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/u));
+
+export const ConversationReadToolInput = Schema.Struct({
+  sessionId: Schema.NonEmptyString.annotate({ description: "From conversation_search" }),
+  cursor: Schema.optionalKey(Cursor),
+});
+
+export const ConversationSearchInput = Schema.Struct({
+  question: Schema.NonEmptyString.annotate({
+    description: "Words the owner said, separated by spaces",
+  }),
+  from: Schema.optionalKey(Day.annotate({ description: "YYYY-MM-DD, UTC" })),
+  to: Schema.optionalKey(Day),
+});
+
+export type ConversationReadToolValue = typeof ConversationReadToolInput.Type;
+
+export type ConversationSearchValue = typeof ConversationSearchInput.Type;
+
 export type Input = typeof ReadInput.Type;
 
 export type ReadRequest = Readonly<{
@@ -77,6 +96,15 @@ const DEFAULT_KIND: ConversationKind = "claude-code";
 export const listRequestOf = (input: Input): ListRequest => ({
   kind: input.kind ?? DEFAULT_KIND,
   limit: input.limit ?? DEFAULT_SESSION_LIMIT,
+});
+
+export const ownerRequestOf = (input: ConversationReadToolValue): ReadRequest => ({
+  kind: DEFAULT_KIND,
+  sessionId: input.sessionId,
+  file: input.sessionId,
+  cursor: input.cursor ?? FIRST_OFFSET,
+  maxBytes: DEFAULT_MAX_BYTES,
+  view: "owner",
 });
 
 export const readRequestOf = (

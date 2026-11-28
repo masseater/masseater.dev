@@ -40,13 +40,23 @@ const revisionsOf = (row: Memory): Effect.Effect<Body, StoreFailure, Database> =
     })),
   );
 
+const revisionNumbers = (row: Memory): Effect.Effect<readonly number[], StoreFailure, Database> =>
+  listHistory({ entity: "memory", id: row.id, limit: HISTORY_LIMIT }).pipe(
+    Effect.map(Arr.map((entry) => entry.rev)),
+  );
+
+const withRevisions = (row: Memory): Effect.Effect<Body, StoreFailure, Database> =>
+  revisionNumbers(row).pipe(
+    Effect.map((revisions) => ({ total: 1, items: [{ ...withRetraction(row), revisions }] })),
+  );
+
 const shown =
   (input: MemoryReadValue) =>
   (row: Memory): Effect.Effect<Body, StoreFailure, Database> => {
     if (input.revisions === true) {
       return revisionsOf(row);
     }
-    return Effect.succeed({ total: 1, items: [withRetraction(row)] });
+    return withRevisions(row);
   };
 
 const foundOrFail =

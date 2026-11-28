@@ -1,4 +1,4 @@
-import { OVERWRITE, READ_ONLY, toolInputOf } from "@masseater.dev/mcp-tool-call";
+import { OVERWRITE, READ_ONLY, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
 import type { McpServer } from "@modelcontextprotocol/server";
 import type { DrizzleD1Database } from "drizzle-orm/d1";
 
@@ -11,8 +11,8 @@ import { keywordOf } from "#/shared/db/index.server.ts";
 
 import { mergePeople } from "./person-write.server.ts";
 
-const KEYWORD_SCHEMA = toolInputOf(KeywordInput);
-const ID_SCHEMA = toolInputOf(IdInput);
+const KEYWORD_SCHEMA = toolSchemaOf(KeywordInput);
+const ID_SCHEMA = toolSchemaOf(IdInput);
 
 export const registerPersonTools =
   (db: DrizzleD1Database<CatalogRelations>) =>
@@ -44,7 +44,7 @@ export const registerPersonTools =
       "merge_people",
       {
         description: "重複した担当者をまとめる。消す側の名前と別名義は残す側の別名義になる",
-        inputSchema: toolInputOf(MergeInput),
+        inputSchema: toolSchemaOf(MergeInput),
         annotations: OVERWRITE,
       },
       (input) => runTool(db)(mergePeople(input)),

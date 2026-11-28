@@ -1,4 +1,4 @@
-import { READ_ONLY, failedAt, registeredTool, toolInputOf } from "@masseater.dev/mcp-tool-call";
+import { READ_ONLY, failedAt, registeredTool, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
 import {
   ReferenceInput,
   ReferenceSchema,
@@ -22,7 +22,7 @@ const SITE = "https://sashi.masseater.dev";
 
 const REFERENCES_URL = `${SITE}/references.json`;
 
-const LIST_INPUT = toolInputOf(ListInput);
+const LIST_INPUT = toolSchemaOf(ListInput);
 
 const ReferencesBody = Schema.Struct({ references: Schema.Array(ReferenceSchema) });
 
@@ -94,7 +94,7 @@ export const registerSashiTools = ({
       broker: SLOPPEDIA_GITHUB,
       name: "write_sashi_reference",
       description: `Add or rewrite one reference on Sashi (${SITE}), the owner's shelf of things they point at to say what they want.`,
-      schema: toolInputOf(ReferenceInput),
+      schema: toolSchemaOf(ReferenceInput),
       publication,
       url: () => SITE,
     }),

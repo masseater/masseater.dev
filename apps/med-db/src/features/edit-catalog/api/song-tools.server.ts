@@ -1,4 +1,4 @@
-import { OVERWRITE, WRITE, toolInputOf } from "@masseater.dev/mcp-tool-call";
+import { OVERWRITE, WRITE, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
 import type { McpServer } from "@modelcontextprotocol/server";
 import type { DrizzleD1Database } from "drizzle-orm/d1";
 
@@ -8,10 +8,10 @@ import type { CatalogRelations } from "#/shared/db/index.server.ts";
 
 import { createSong, deleteSong, mergeSongs, updateSong } from "./song-write.server.ts";
 
-const CREATE_SCHEMA = toolInputOf(CreateSongInput);
-const UPDATE_SCHEMA = toolInputOf(UpdateSongInput);
-const ID_SCHEMA = toolInputOf(IdInput);
-const MERGE_SCHEMA = toolInputOf(MergeInput);
+const CREATE_SCHEMA = toolSchemaOf(CreateSongInput);
+const UPDATE_SCHEMA = toolSchemaOf(UpdateSongInput);
+const ID_SCHEMA = toolSchemaOf(IdInput);
+const MERGE_SCHEMA = toolSchemaOf(MergeInput);
 
 export const registerSongTools =
   (db: DrizzleD1Database<CatalogRelations>) =>

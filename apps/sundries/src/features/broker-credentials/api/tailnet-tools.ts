@@ -1,5 +1,5 @@
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
-import { toolInputOf, registeredTool } from "@masseater.dev/mcp-tool-call";
+import { toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
 import type { JoinedTailnet } from "@masseater.dev/repositories/credential-broker";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { Effect, Schema } from "effect";
@@ -18,7 +18,7 @@ const TailnetInput = Schema.Struct({
   }),
 });
 
-const INPUT_SCHEMA = toolInputOf(TailnetInput);
+const INPUT_SCHEMA = toolSchemaOf(TailnetInput);
 
 export type Tailnet = Readonly<{ join: (publicKey: string) => Promise<JoinedTailnet> }>;
 

@@ -1,4 +1,4 @@
-import { OVERWRITE, WRITE, toolInputOf } from "@masseater.dev/mcp-tool-call";
+import { OVERWRITE, WRITE, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
 import type { McpServer } from "@modelcontextprotocol/server";
 import type { DrizzleD1Database } from "drizzle-orm/d1";
 
@@ -8,7 +8,7 @@ import type { CatalogRelations } from "#/shared/db/index.server.ts";
 
 import { addParts, deletePart, setVideoParts, updatePart } from "./part-write.server.ts";
 
-const PARTS_SCHEMA = toolInputOf(VideoPartsInput);
+const PARTS_SCHEMA = toolSchemaOf(VideoPartsInput);
 
 export const registerPartTools =
   (db: DrizzleD1Database<CatalogRelations>) =>
@@ -37,7 +37,7 @@ export const registerPartTools =
       {
         description:
           "パートを 1 件、指定した項目だけ書き換える。担当者は指定した役割ごとに置き換える。partId は get_video で分かる",
-        inputSchema: toolInputOf(UpdatePartInput),
+        inputSchema: toolSchemaOf(UpdatePartInput),
         annotations: WRITE,
       },
       (input) => runTool(db)(updatePart(input)),
@@ -46,7 +46,7 @@ export const registerPartTools =
       "delete_part",
       {
         description: "パートを 1 件消す",
-        inputSchema: toolInputOf(PartIdInput),
+        inputSchema: toolSchemaOf(PartIdInput),
         annotations: OVERWRITE,
       },
       ({ partId }) => runTool(db)(deletePart(partId)),

@@ -1,4 +1,4 @@
-import { failedAt, READ_ONLY, toolInputOf, registeredTool } from "@masseater.dev/mcp-tool-call";
+import { failedAt, READ_ONLY, toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { runWorkersAi } from "@r_masseater/workers-tracing/workers-ai";
 import { Array as Arr, Effect, Option, Order, Schema, flow, pipe } from "effect";
@@ -25,8 +25,8 @@ const SlideMetadata = Schema.Struct({
 
 type Slide = typeof SlideMetadata.Type;
 
-const SEARCH_SCHEMA = toolInputOf(SlideSearchInput);
-const DECK_SCHEMA = toolInputOf(DeckInput);
+const SEARCH_SCHEMA = toolSchemaOf(SlideSearchInput);
+const DECK_SCHEMA = toolSchemaOf(DeckInput);
 
 const fail = failedAt("slide index");
 

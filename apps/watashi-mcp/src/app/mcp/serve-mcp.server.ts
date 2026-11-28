@@ -11,6 +11,7 @@ import { MCP_URL } from "#/shared/config/index.ts";
 import type { WatashiBindings, WatashiServices } from "./layer.server.ts";
 import { toolRunOf } from "./layer.server.ts";
 import { registerTools } from "./tools.server.ts";
+import { watashiServer } from "./watashi-server.server.ts";
 
 const TOKEN_CLIENT = { client_id: "api-token" };
 
@@ -23,9 +24,9 @@ export const serveMcpOf = (
 ) => {
   const { env, gate } = input;
   const runTool = toolRunOf(env);
-  const handler = meteredMcpHandler(env.TOOL_CALLS)(registerTools(runTool));
-  const readOnlyHandler = meteredMcpHandler(env.TOOL_CALLS)(() =>
-    readOnlyTools(registerTools(runTool)()),
+  const handler = meteredMcpHandler(env.TOOL_CALLS)(watashiServer(registerTools(runTool)));
+  const readOnlyHandler = meteredMcpHandler(env.TOOL_CALLS)(
+    watashiServer(() => readOnlyTools(registerTools(runTool)())),
   );
   const tokenMcp = (request: Request): ((token: string) => Promise<Response>) =>
     asTokenHolder(gate)({

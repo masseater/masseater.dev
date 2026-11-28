@@ -2,7 +2,7 @@ import {
   failedAt,
   READ_ONLY,
   UpstreamFailed,
-  toolInputOf,
+  toolSchemaOf,
   registeredTool,
 } from "@masseater.dev/mcp-tool-call";
 import type { McpServer } from "@modelcontextprotocol/server";
@@ -27,7 +27,7 @@ const FILTER_TYPE = "[RumPageloadEventsAdaptiveGroupsFilter_InputObject!]!";
 const DESCRIPTION =
   "Read masseater.dev page views and visits per path; the numbers are private, so never copy them anywhere public.";
 
-const INPUT_SCHEMA = toolInputOf(AnalyticsInput);
+const INPUT_SCHEMA = toolSchemaOf(AnalyticsInput);
 
 const groups = ({ alias, order, filter, label }: GroupQuery): string =>
   `${alias}: rumPageloadEventsAdaptiveGroups(limit: ${String(ROW_LIMIT)}, orderBy: [${order}], filter: { AND: ${filter} }) { count sum { visits } dimensions { label: ${label} } }`;
