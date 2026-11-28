@@ -13,20 +13,25 @@ export {
 } from "./model/published.ts";
 export type { PersonDetail, SearchResults, SongDetail, VideoDetail } from "./model/published.ts";
 export {
-  PartIdInput,
-  UpdatePartInput,
-  VideoPartsInput,
-  IdInput,
-  KeywordInput,
-  MergeInput,
-  VideoSearchInput,
-  SongAliasInput,
-  CreateSongInput,
-  UpdateSongInput,
-  CreateVideoInput,
-  UpdateVideoInput,
+  CorrectEntryInput,
+  ENTRY,
+  ENTRY_KINDS,
+  DeleteEntryInput,
+  FindInput,
+  GetEntryInput,
+  MergeEntriesInput,
+  RegisterVideoInput,
 } from "./model/tool-input.ts";
-export type { PartInput } from "./model/tool-input.ts";
+export type {
+  EntryKind,
+  PartChangesInput,
+  PartInput,
+  PersonMergeInput,
+  SongChangesInput,
+  SongMergeInput,
+  VideoChangesInput,
+} from "./model/tool-input.ts";
+export { EntryOutput, FoundOutput, RegisteredOutput, RemovedOutput } from "./model/tool-output.ts";
 export {
   NO_HEAD,
   headOf,

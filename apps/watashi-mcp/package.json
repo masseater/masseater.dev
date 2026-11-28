@@ -45,6 +45,7 @@
     "@effect/vitest": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/d1-test": "workspace:*",
+    "@modelcontextprotocol/client": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

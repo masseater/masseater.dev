@@ -1,6 +1,6 @@
 import type { CallToolResult } from "@modelcontextprotocol/server";
 import { runner } from "@r_masseater/workers-tracing/effect";
-import { Effect, Layer, Match, Option, Predicate, Schema } from "effect";
+import { Effect, Layer, Match, Option, Predicate, Schema, pipe } from "effect";
 
 export const ERROR_TAG_META = "dev.masseater/error-tag";
 
@@ -51,8 +51,13 @@ const textOf = (value: unknown): Effect.Effect<string> =>
     onSome: Effect.succeed,
   });
 
-const structuredOf = (value: unknown): Option.Option<Record<string, unknown>> =>
-  Option.liftPredicate(value, Predicate.isObject);
+const JsonRecord = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
+
+const structuredOf = (value: unknown, text: string): Option.Option<Record<string, unknown>> =>
+  pipe(
+    Option.liftPredicate(value, Predicate.isObject),
+    Option.flatMap(() => Schema.decodeOption(JsonRecord)(text)),
+  );
 
 const toOutcome =
   <Failure>(describe: Describe<Failure>["describe"]) =>
@@ -68,7 +73,7 @@ const toOutcome =
             status: "ok" as const,
             resultCount: count(value),
             text,
-            structured: structuredOf(value),
+            structured: structuredOf(value, text),
           })),
         ),
     });

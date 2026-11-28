@@ -2,18 +2,26 @@ import { afterAll, expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, pipe, String as Str } from "effect";
 import type { Cause } from "effect";
 
-import type { VideoPartsInput } from "#/entities/catalog/index.ts";
+import type { RegisterVideoInput } from "#/entities/catalog/index.ts";
 import { getVideo } from "#/entities/video/index.server.ts";
 import { fromCatalog } from "#/shared/db/index.server.ts";
 import type { CatalogDb } from "#/shared/db/index.server.ts";
 import { closeDatabase, resetDatabase, withCatalog } from "#/shared/db/index.test.support.ts";
 import { partStaff, video } from "#/shared/db/index.ts";
 
-import { addParts, setVideoParts, updatePart } from "./part-write.server.ts";
+import { updatePart } from "./part-write.server.ts";
+import { registerVideo } from "./register-video.server.ts";
 
 afterAll(() => Effect.runPromise(closeDatabase));
 
-type Parts = (typeof VideoPartsInput.Type)["parts"];
+type Parts = (typeof RegisterVideoInput.Type)["parts"];
+
+const MEDLEY = { title: "テストメドレー", url: "https://example.com/watch/1" };
+
+const setVideoParts = ({
+  parts,
+}: Readonly<{ videoId: number; parts: Parts }>): ReturnType<typeof registerVideo> =>
+  registerVideo({ ...MEDLEY, parts });
 
 type Stored = Readonly<{
   id: number;
@@ -159,13 +167,6 @@ it.effect("setVideoParts は素材の無いパートが混じると失敗し、�
   }).pipe(withCatalog),
 );
 
-it.effect("addParts は素材の無いパートが混じると失敗し、パートを 1 つも足さない", () =>
-  Effect.gen(function* keepsPartsOnAdd() {
-    const message = yield* rejectionOf(addParts, [NEW_INTRO, {}, NEW_CHORUS]);
-    expect(message).toBe(NO_MATERIAL);
-  }).pipe(withCatalog),
-);
-
 it.effect("setVideoParts は batch の途中で D1 が拒むと、元のパートと担当を残す", () =>
   Effect.gen(function* keepsPartsOnBatchFailure() {
     const message = yield* rejectionOf(setVideoParts, [NEW_INTRO, UNKNOWN_SONG]);
@@ -176,13 +177,12 @@ it.effect("setVideoParts は batch の途中で D1 が拒むと、元のパー�
 it.effect("updatePart は指定したパートの音声の担当だけを入れ替える", () =>
   Effect.gen(function* replacesAudioStaff() {
     const videoId = yield* seedVideo;
-    yield* addParts({ videoId, parts: [INTRO] });
-    yield* addParts({ videoId, parts: [CHORUS] });
+    yield* setVideoParts({ videoId, parts: [INTRO, CHORUS] });
     const target = yield* storedParts(videoId).pipe(
       Effect.map(Arr.last),
       Effect.flatMap(Effect.fromOption),
     );
-    yield* updatePart({ partId: target.id, audioStaff: ["差し替えた音声"] });
+    yield* updatePart({ entry: "part", id: target.id, audioStaff: ["差し替えた音声"] });
     const stored = yield* storedParts(videoId);
     expect(stored).toMatchObject([
       ORIGINAL_INTRO,

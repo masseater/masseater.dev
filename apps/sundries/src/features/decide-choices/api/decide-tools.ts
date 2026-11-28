@@ -1,4 +1,4 @@
-import { READ_ONLY, failedAt, toolInputOf, registeredTool } from "@masseater.dev/mcp-tool-call";
+import { READ_ONLY, failedAt, toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { runWorkersAi } from "@r_masseater/workers-tracing/workers-ai";
@@ -15,7 +15,9 @@ const MODEL_SELECTOR = "clef-flash";
 const DESCRIPTION =
   "Answer choice questions about given text with the Clef Flash decision model. Returns the chosen option and each option's probability per question. Selects only; never writes text.";
 
-const INPUT_SCHEMA = toolInputOf(DecideInput);
+const INPUT_SCHEMA = toolSchemaOf(DecideInput);
+
+const OUTPUT_SCHEMA = toolSchemaOf(Decided);
 
 const fail = failedAt("decision model");
 
@@ -59,6 +61,12 @@ export const decide = ({ AI }: DecideBindings): Decide =>
 
 export const registerDecideTools = (bindings: DecideBindings): ((server: McpServer) => McpServer) =>
   registeredTool(
-    { name: "decide", description: DESCRIPTION, inputSchema: INPUT_SCHEMA, annotations: READ_ONLY },
+    {
+      name: "decide",
+      description: DESCRIPTION,
+      inputSchema: INPUT_SCHEMA,
+      outputSchema: OUTPUT_SCHEMA,
+      annotations: READ_ONLY,
+    },
     (input) => decide(bindings)(input).pipe(runTool({ count: ({ answers }) => Rec.size(answers) })),
   );

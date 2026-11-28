@@ -17,8 +17,6 @@ import {
 } from "#/entities/life-record/model/life-body.ts";
 import { LIFE_RECORDS, SOURCES } from "#/shared/db/index.ts";
 
-import { BUCKETS } from "./life-groups.ts";
-
 const MIN_ONE = 1;
 
 export const DEFAULT_READ_LIMIT = 20;
@@ -44,7 +42,7 @@ const Retract = Schema.Literal(true).annotate({
 });
 
 const RestoreTo = RevisionNumber.annotate({
-  description: "Revision from life_read with revisions: true",
+  description: "Revision number from life_recall, which lists revisions when you pass a ref",
 });
 
 const ChangeFields = Schema.Struct({
@@ -168,51 +166,8 @@ export const LifeReadInput = Schema.Struct({
   ),
 });
 
-const Bound = Schema.optionalKey(Schema.Finite);
-
-const Condition = Schema.Struct({
-  metric: Text,
-  gt: Bound,
-  gte: Bound,
-  lt: Bound,
-  lte: Bound,
-});
-
-const Period = Schema.Struct({ from: Time, to: Time });
-
-const MIN_BINS = 2;
-
-const BinEdges = Schema.Array(Schema.Finite).check(Schema.isMinLength(MIN_BINS));
-
-const GroupBy = Schema.Union([
-  Schema.Struct({ metric: Text, bins: BinEdges }),
-  Schema.Struct({ by: Schema.Literals(["weekday", "kind"]) }),
-  Schema.Struct({ has: Text }),
-]);
-
-const Metrics = Names.check(Schema.isMinLength(MIN_ONE)).annotate({
-  description:
-    "<metric>, count:<kind> or days:<kind or metric>. Names from life_read record: event_kind",
-});
-
-const CompareTo = Schema.Union([Period, Schema.Literal("previousYear"), Schema.Null]).annotate({
-  description: "Default: the previous period of the same length. null: none",
-});
-
-export const LifeStatsInput = Schema.Struct({
-  metrics: Metrics,
-  from: Time.annotate({ description: "ISO 8601, inclusive like to" }),
-  to: Time,
-  bucket: Schema.optionalKey(Schema.Literals(BUCKETS)),
-  compareTo: Schema.optionalKey(CompareTo),
-  where: Condition.pipe(Schema.Array, Schema.optionalKey),
-  groupBy: Schema.optionalKey(GroupBy),
-});
-
 export type WriteItemValue = typeof WriteItem.Type;
 
 export type ChangeValue = typeof Change.Type;
 
 export type LifeReadValue = typeof LifeReadInput.Type;
-
-export type LifeStatsValue = typeof LifeStatsInput.Type;

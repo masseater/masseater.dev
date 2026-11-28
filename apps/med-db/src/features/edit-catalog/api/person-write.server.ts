@@ -3,7 +3,7 @@ import type { BatchItem } from "drizzle-orm/batch";
 import type { DrizzleD1Database } from "drizzle-orm/d1";
 import { Array as Arr, Effect, pipe } from "effect";
 
-import type { PersonDetail, MergeInput } from "#/entities/catalog/index.ts";
+import type { PersonDetail, PersonMergeInput } from "#/entities/catalog/index.ts";
 import { getPerson } from "#/entities/person/index.server.ts";
 import { orMissing, query } from "#/shared/api/index.server.ts";
 import { ToolError } from "#/shared/api/index.ts";
@@ -14,7 +14,7 @@ type Statement = BatchItem<"sqlite">;
 type Credit = Pick<typeof partStaff.$inferSelect, "partId" | "role">;
 
 const PERSON_MISSING = "person not found";
-const SAME_PERSON = "sourceId and targetId must differ";
+const SAME_PERSON = "keep and remove must differ";
 
 const personDetail = (id: number): Effect.Effect<PersonDetail, ToolError, CatalogDb> =>
   getPerson(id).pipe(orMissing(PERSON_MISSING));
@@ -41,29 +41,29 @@ const aliasInserts =
     );
 
 export const mergePeople = Effect.fn("mcp.person.merge")(function* mergePeople(
-  input: typeof MergeInput.Type,
+  input: PersonMergeInput,
 ) {
-  if (input.sourceId === input.targetId) {
+  if (input.remove === input.keep) {
     return yield* ToolError.make({ message: SAME_PERSON });
   }
-  const source = yield* personDetail(input.sourceId);
-  yield* personDetail(input.targetId);
+  const source = yield* personDetail(input.remove);
+  yield* personDetail(input.keep);
   const credits = yield* query((db) =>
     db
       .select({ partId: partStaff.partId, role: partStaff.role })
       .from(partStaff)
-      .where(eq(partStaff.personId, input.sourceId)),
+      .where(eq(partStaff.personId, input.remove)),
   );
   yield* query((db) => {
-    const removal: Statement = db.delete(person).where(eq(person.id, input.sourceId));
+    const removal: Statement = db.delete(person).where(eq(person.id, input.remove));
     const statements = pipe(
       [
-        ...creditInserts(db)(input.targetId, credits),
-        ...aliasInserts(db)(input.targetId, [source.name, ...source.aliases]),
+        ...creditInserts(db)(input.keep, credits),
+        ...aliasInserts(db)(input.keep, [source.name, ...source.aliases]),
       ],
       Arr.append(removal),
     );
     return db.batch(statements);
   });
-  return yield* personDetail(input.targetId);
+  return yield* personDetail(input.keep);
 });

@@ -1,7 +1,7 @@
 import { afterAll, expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, pipe } from "effect";
 
-import { routeLifeRead, lifeStats, writeLife } from "#/features/record-life/index.test.support.ts";
+import { routeLifeRead, lifeTrend, writeLife } from "#/features/record-life/index.test.support.ts";
 
 import { closeDatabase, resetDatabase, provided } from "./d1.test.support.ts";
 
@@ -39,10 +39,7 @@ const typesOf = (notices: readonly Readonly<{ type: string }>[]): readonly strin
     Arr.map((notice) => notice.type),
   );
 
-const drinksOnNight = lifeStats({ metrics: ["drinks"], from: NIGHT, to: NIGHT }).pipe(
-  Effect.map(Arr.head),
-  Effect.flatMap(Effect.fromOption),
-);
+const drinksOnNight = lifeTrend({ metric: "drinks", from: NIGHT, to: NIGHT });
 
 const writeNight = resetDatabase.pipe(
   Effect.andThen(writeLife(writer)([drinkingNight])),

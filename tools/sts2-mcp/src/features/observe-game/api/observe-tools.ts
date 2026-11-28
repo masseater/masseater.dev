@@ -1,8 +1,15 @@
-import { Effect } from "effect";
+import type { CallToolResult } from "@modelcontextprotocol/server";
+import { Effect, Option } from "effect";
 
-import { EMPTY_SCHEMA, INSTANCE_SCHEMA, instanceOf } from "#/entities/request/index.ts";
-import type { InstanceRequest } from "#/entities/request/index.ts";
+import {
+  INSTANCE_SCHEMA,
+  SHOT_SCHEMA,
+  STATE_OUTPUT,
+  instanceOf,
+} from "#/entities/request/index.ts";
+import type { InstanceRequest, ShotRequest } from "#/entities/request/index.ts";
 import { Vm, defineTool, recovered, screenshot, state, tunnelTo } from "#/shared/api/index.ts";
+import type { Services } from "#/shared/api/index.ts";
 import { json, png } from "#/shared/lib/tool-result.ts";
 
 const readState = Effect.fn("tools.readState")(
@@ -15,45 +22,39 @@ const readState = Effect.fn("tools.readState")(
   Effect.catchTag("Sts2Failed", recovered),
 );
 
-const capture = Effect.fn("tools.capture")(
-  function* capture({ instance }: InstanceRequest) {
-    const target = instanceOf(instance);
-    yield* tunnelTo(target);
-    const bytes = yield* screenshot(target);
-    return png(bytes);
-  },
-  Effect.catchTag("Sts2Failed", recovered),
-);
+const ofInstance = Effect.fn("tools.ofInstance")(function* ofInstance(instance: number) {
+  yield* tunnelTo(instance);
+  const bytes = yield* screenshot(instance);
+  return png(bytes);
+});
 
-const desktop = Effect.fn("tools.desktop")(
-  function* desktop() {
-    const vm = yield* Vm;
-    const bytes = yield* vm.desktopScreenshot;
-    return png(bytes);
-  },
-  Effect.catchTag("Sts2Failed", recovered),
-);
+const ofDesktop = Effect.fn("tools.ofDesktop")(function* ofDesktop() {
+  const vm = yield* Vm;
+  const bytes = yield* vm.desktopScreenshot;
+  return png(bytes);
+});
+
+const capture = ({ instance }: ShotRequest): Effect.Effect<CallToolResult, never, Services> =>
+  Option.match(Option.fromNullishOr(instance), {
+    onNone: ofDesktop,
+    onSome: ofInstance,
+  }).pipe(Effect.catchTag("Sts2Failed", recovered));
 
 /** @internal */
 export const observeTools = [
   defineTool({
     name: "sts2_state",
     description:
-      "インスタンスの今の状態を返す。画面 (scene・overlays)、ラン (階・プレイヤー・次に進めるマップの点)、戦闘 (手札・エネルギー・敵の意図)、押せる部品 (controls の id・種類・文字) が入る。",
+      "Returns the instance's current screen, run, combat and the controls that can be pressed.",
     inputSchema: INSTANCE_SCHEMA,
+    outputSchema: STATE_OUTPUT,
     handle: readState,
   }),
   defineTool({
     name: "sts2_screenshot",
-    description: "インスタンスのウィンドウに描かれた画面を PNG で返す。",
-    inputSchema: INSTANCE_SCHEMA,
-    handle: capture,
-  }),
-  defineTool({
-    name: "sts2_desktop_screenshot",
     description:
-      "VM のデスクトップ全体を PNG で返す。ゲームが落ちた・固まったときや、複数のウィンドウを一度に見るときに使う。",
-    inputSchema: EMPTY_SCHEMA,
-    handle: desktop,
+      "Returns a PNG of one game instance's window, or of the whole VM desktop when no instance is given.",
+    inputSchema: SHOT_SCHEMA,
+    handle: capture,
   }),
 ];

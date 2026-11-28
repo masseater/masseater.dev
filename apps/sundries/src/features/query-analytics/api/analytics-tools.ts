@@ -2,7 +2,7 @@ import {
   failedAt,
   READ_ONLY,
   UpstreamFailed,
-  toolInputOf,
+  toolSchemaOf,
   registeredTool,
 } from "@masseater.dev/mcp-tool-call";
 import type { McpServer } from "@modelcontextprotocol/server";
@@ -27,7 +27,22 @@ const FILTER_TYPE = "[RumPageloadEventsAdaptiveGroupsFilter_InputObject!]!";
 const DESCRIPTION =
   "Read masseater.dev page views and visits per path; the numbers are private, so never copy them anywhere public.";
 
-const INPUT_SCHEMA = toolInputOf(AnalyticsInput);
+const INPUT_SCHEMA = toolSchemaOf(AnalyticsInput);
+
+const Rows = Schema.Array(
+  Schema.Struct({ label: Schema.String, pageViews: Schema.Finite, visits: Schema.Finite }),
+);
+
+const OUTPUT_SCHEMA = toolSchemaOf(
+  Schema.Struct({
+    window: Schema.Struct({ datetime_geq: Schema.String, datetime_leq: Schema.String }),
+    path: Schema.NullOr(Schema.String),
+    byPath: Rows,
+    byDay: Rows,
+    referer: Rows,
+    country: Rows,
+  }),
+);
 
 const groups = ({ alias, order, filter, label }: GroupQuery): string =>
   `${alias}: rumPageloadEventsAdaptiveGroups(limit: ${String(ROW_LIMIT)}, orderBy: [${order}], filter: { AND: ${filter} }) { count sum { visits } dimensions { label: ${label} } }`;
@@ -157,6 +172,7 @@ export const registerAnalyticsTools = (
       name: "read_web_analytics",
       description: DESCRIPTION,
       inputSchema: INPUT_SCHEMA,
+      outputSchema: OUTPUT_SCHEMA,
       annotations: READ_ONLY,
     },
     (input) =>

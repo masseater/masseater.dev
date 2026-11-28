@@ -51,7 +51,7 @@ const Row = Schema.Struct({
 
 type Request = typeof Row.Type;
 
-const decodeRows = Schema.decodeUnknownEffect(Schema.Array(Row));
+const decodeRows = Schema.decodeUnknownEffect(Schema.Struct({ requests: Schema.Array(Row) }));
 
 const View = Schema.Struct({
   id: Schema.String,
@@ -62,7 +62,7 @@ const View = Schema.Struct({
 
 type Listed = typeof View.Type;
 
-const decodeViews = Schema.decodeUnknownEffect(Schema.Array(View));
+const decodeViews = Schema.decodeUnknownEffect(Schema.Struct({ schedules: Schema.Array(View) }));
 
 const owner = value(OWNER);
 
@@ -72,7 +72,13 @@ const takeArgs = (project: Option.Option<string>): Readonly<Record<string, strin
   project.pipe(Option.match({ onNone: () => ({}), onSome: (name) => ({ project: name }) }));
 
 const take = (project: Option.Option<string>): Effect.Effect<readonly Request[]> =>
-  pipe(takeArgs(project), owner("take_claude_requests"), Effect.flatMap(decodeRows), Effect.orDie);
+  pipe(
+    takeArgs(project),
+    owner("take_claude_requests"),
+    Effect.flatMap(decodeRows),
+    Effect.map(({ requests }) => requests),
+    Effect.orDie,
+  );
 
 type Dispatched = Readonly<{ queued: number; woken: readonly string[] }>;
 
@@ -83,7 +89,11 @@ const dispatch: Effect.Effect<Dispatched> = bindings.pipe(
   Effect.orDie,
 );
 
-const views = owner("list_schedules")({}).pipe(Effect.flatMap(decodeViews), Effect.orDie);
+const views = owner("list_schedules")({}).pipe(
+  Effect.flatMap(decodeViews),
+  Effect.map(({ schedules }) => schedules),
+  Effect.orDie,
+);
 
 const hourOf = (at: number): number => DateTime.getPartUtc(DateTime.makeUnsafe(at), "hour");
 
@@ -97,7 +107,7 @@ const texts = (requests: readonly Request[]): readonly string[] =>
 
 it.effect("定義を作ると一覧に出て、次の実行時刻は時間帯で読んだ cron になる", () =>
   Effect.gen(function* created() {
-    yield* owner("create_schedule")(DAILY);
+    yield* owner("save_schedule")(DAILY);
     const listed = yield* views;
     const hours = pipe(
       listed,
@@ -110,21 +120,22 @@ it.effect("定義を作ると一覧に出て、次の実行時刻は時間帯で
   }),
 );
 
-it.effect("同じ id の定義は 2 つ作れず、壊れた cron と時間帯は受け付けない", () =>
-  Effect.gen(function* rejected() {
-    yield* owner("create_schedule")(DAILY);
-    const twice = yield* tryAs("create_schedule")(DAILY);
-    const badCron = yield* tryAs("create_schedule")({ ...DAILY, id: "x", cron: "毎日" });
-    const badZone = yield* tryAs("create_schedule")({ ...DAILY, id: "y", timezone: "Mars/Base" });
-    expect([twice.isError, badCron.isError, badZone.isError]).toStrictEqual([true, true, true]);
-  }),
+it.effect(
+  "名前と cron と prompt の無い新しい id は作れず、壊れた cron と時間帯は受け付けない",
+  () =>
+    Effect.gen(function* rejected() {
+      const twice = yield* tryAs("save_schedule")({ id: "incomplete" });
+      const badCron = yield* tryAs("save_schedule")({ ...DAILY, id: "x", cron: "毎日" });
+      const badZone = yield* tryAs("save_schedule")({ ...DAILY, id: "y", timezone: "Mars/Base" });
+      expect([twice.isError, badCron.isError, badZone.isError]).toStrictEqual([true, true, true]);
+    }),
 );
 
 it.effect(
   "send_to_claude に定義の id を渡すと、その定義の依頼を今すぐ積み、定義のプロジェクトを起こす",
   () =>
     Effect.gen(function* runNow() {
-      yield* owner("create_schedule")({ ...DAILY, project: PROJECT, model: "claude-opus-5-5" });
+      yield* owner("save_schedule")({ ...DAILY, project: PROJECT, model: "claude-opus-5-5" });
       yield* owner("send_to_claude")({ schedule: DAILY.id });
       const forDefault = yield* take(Option.none());
       const forProject = yield* take(Option.some(PROJECT));
@@ -153,10 +164,10 @@ it.effect("text と schedule は片方だけ受け付ける", () =>
 
 it.effect("止めた定義は次の実行時刻を持たず、無い定義は変えられない", () =>
   Effect.gen(function* disabled() {
-    yield* owner("create_schedule")(DAILY);
-    yield* owner("update_schedule")({ id: DAILY.id, enabled: false });
+    yield* owner("save_schedule")(DAILY);
+    yield* owner("save_schedule")({ id: DAILY.id, enabled: false });
     const listed = yield* views;
-    const missing = yield* tryAs("update_schedule")({ id: "nothing", enabled: false });
+    const missing = yield* tryAs("save_schedule")({ id: "nothing", enabled: false });
     expect(listed).toMatchObject([
       { id: DAILY.id, enabled: false, nextRun: Option.getOrNull(Option.none()) },
     ]);
@@ -171,7 +182,7 @@ it.effect(
   "毎分の配りは時刻の来た枠を 1 度だけ積み、起こしたプロジェクトは 10 分は起こし直さない",
   () =>
     Effect.gen(function* dispatched() {
-      yield* owner("create_schedule")(DAILY);
+      yield* owner("save_schedule")(DAILY);
       const first = yield* dispatchAt(nextNoon + MINUTE);
       const second = yield* dispatchAt(nextNoon + MINUTE + MINUTE);
       const taken = yield* take(Option.none());
