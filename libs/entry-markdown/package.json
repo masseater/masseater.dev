@@ -14,6 +14,7 @@
     "./vite": "./src/app/vite.ts",
     "./ui": "./src/app/ui.ts",
     "./remark-tree": "./src/app/remark-tree.ts",
+    "./body-store": "./src/app/body-store.ts",
     "./git-date": "./src/app/git-date.ts",
     "./styles.css": "./src/styles.css"
   },
