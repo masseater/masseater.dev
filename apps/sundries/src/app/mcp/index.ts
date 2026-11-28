@@ -1,1 +1,1 @@
-export { serveMcp, serveRoutineMcp } from "./endpoint.ts";
+export { serveMcp } from "./endpoint.ts";

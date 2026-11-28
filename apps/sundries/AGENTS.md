@@ -6,4 +6,4 @@ Do not put personal data here. Keep the portal upstream ID `sundries` the same a
 
 `write_sloppedia_article` and `write_sashi_reference` both open a pull request on masseater.dev through the `SLOPPEDIA_GITHUB` broker and turn on auto-merge. `registerPublishTool` builds them, so a new tool that writes a file there uses it too.
 
-`/mcp` serves the tools every session uses. `/routine/mcp` serves only `take_claude_requests` and `reply_to_request`, for the claude.ai routine; the portal does not list it. Both sit behind the same Access app and each serves its own skill.
+`/mcp` serves every tool, including `take_claude_requests` and `reply_to_request`, because the portal is the only way sessions and routines reach sundries. Do not split tools onto another path; the portal does not list one.
