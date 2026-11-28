@@ -8,7 +8,7 @@ const PAGE =
 
 const rewrite = (html: string): Promise<Readonly<{ code: string; src: boolean; html: boolean }>> =>
   Effect.runPromise(
-    externalize({ html, file: "index.html", base: "/base/" }).pipe(
+    externalize({ html, file: "index.html", base: "/base/", styleAttributes: "reject" }).pipe(
       Effect.map(({ html: rewritten, scripts }) => {
         const src = pipe(
           scripts,
@@ -32,7 +32,7 @@ const rewrite = (html: string): Promise<Readonly<{ code: string; src: boolean; h
 
 const rejects = (html: string): Promise<boolean> =>
   Effect.runPromise(
-    externalize({ html, file: "index.html", base: "/base/" }).pipe(
+    externalize({ html, file: "index.html", base: "/base/", styleAttributes: "reject" }).pipe(
       Effect.exit,
       Effect.map(Exit.isFailure),
     ),
@@ -43,3 +43,15 @@ test("inline の script を外部ファイルに出し、属性を保ったま�
 
 test("inline のスタイルがあればビルドを止める", () =>
   expect(rejects('<p style="color: red">x</p>')).resolves.toBe(true));
+
+const ATTRIBUTE_PAGE = '<p style="color: red">x</p>';
+
+const passed = (html: string): Promise<string> =>
+  Effect.runPromise(
+    externalize({ html, file: "index.html", base: "/", styleAttributes: "allow" }).pipe(
+      Effect.map((result) => result.html),
+    ),
+  );
+
+test("style attributes pass when the policy allows them", () =>
+  expect(passed(ATTRIBUTE_PAGE)).resolves.toBe(ATTRIBUTE_PAGE));

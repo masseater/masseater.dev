@@ -125,6 +125,6 @@ export const startHostSiteConfig = ({
       }),
       rsc(),
       viteReact(),
-      externalizeInlineScripts(),
+      externalizeInlineScripts("allow"),
     ],
   });

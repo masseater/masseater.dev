@@ -16,12 +16,15 @@ import pkg from "#package.json" with { type: "json" };
 const OUTDIR = "dist/client";
 const HEADERS_FILE = "_headers";
 
+const NOINDEX_HEADER = { "X-Robots-Tag": "noindex" } as const;
+
 const pagePath = (page: string): string => `/${pageSlug(page)}`;
 
 const write = Effect.fn("build.asset-headers")(function* write({
   clientCompute,
   rootAssets,
-}: Readonly<{ clientCompute: boolean; rootAssets: boolean }>) {
+  noindex,
+}: Readonly<{ clientCompute: boolean; rootAssets: boolean; noindex: boolean }>) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const entries = yield* fileSystem.readDirectory(OUTDIR, { recursive: true });
@@ -48,6 +51,7 @@ const write = Effect.fn("build.asset-headers")(function* write({
     headersFile({
       documentHeaders: {
         "Content-Security-Policy": contentSecurityPolicy({ scriptHashes: [], clientCompute }),
+        ...Bool.match(noindex, { onFalse: () => ({}), onTrue: () => NOINDEX_HEADER }),
       },
       pages,
     }),
@@ -59,6 +63,7 @@ const command = Command.make(
   {
     clientCompute: Flag.Boolean("client-compute").pipe(Flag.withDefault(false)),
     rootAssets: Flag.Boolean("root-assets").pipe(Flag.withDefault(false)),
+    noindex: Flag.Boolean("noindex").pipe(Flag.withDefault(false)),
   },
   write,
 );

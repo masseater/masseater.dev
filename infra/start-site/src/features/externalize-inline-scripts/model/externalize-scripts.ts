@@ -6,6 +6,13 @@ type Script = Readonly<{ file: string; src: string; code: string }>;
 
 export const SCRIPT_DIR = "assets";
 
+export type StyleAttributes = "allow" | "reject";
+
+const STYLE_SELECTORS: Readonly<Record<StyleAttributes, string>> = {
+  allow: "style",
+  reject: "style, [style]",
+};
+
 const HASH_LENGTH = 16;
 
 const START = 0;
@@ -35,9 +42,10 @@ export const externalize = Effect.fn("externalize")(function* externalize({
   html,
   file,
   base,
-}: Readonly<{ html: string; file: string; base: string }>) {
+  styleAttributes,
+}: Readonly<{ html: string; file: string; base: string; styleAttributes: StyleAttributes }>) {
   const root = parse(html);
-  yield* Arr.match(root.querySelectorAll("style, [style]"), {
+  yield* Arr.match(root.querySelectorAll(STYLE_SELECTORS[styleAttributes]), {
     onEmpty: () => Effect.void,
     onNonEmpty: () => Effect.fail(InlineStyle.make({ file, reason: INLINE_STYLE_REASON })),
   });
