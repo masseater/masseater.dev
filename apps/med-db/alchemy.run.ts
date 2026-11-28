@@ -1,35 +1,80 @@
-import { AnalyticsEngine } from "@alchemy.run/cloudflare";
+import { AnalyticsEngine, R2, Website, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
 import { authSite } from "@masseater.dev/cloudflare-account/auth-site";
+import { JAPAN_BUCKET_HINT, JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
 import { japanDatabase } from "@masseater.dev/cloudflare-account/japan-database";
 import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
-import { Stack } from "alchemy";
+import { RemovalPolicy, Stack } from "alchemy";
 import { Effect, Option } from "effect";
 
 import { APP_NAME, requireAppPrefix } from "./src/shared/config/app-name.ts";
-import { MCP_URL, SITE_HOST, TOOL_CALL_DATASET } from "./src/shared/config/index.ts";
+import {
+  FULL_REFRESH_CRON,
+  MCP_URL,
+  PUBLISH_CRON,
+  PUBLIC_APP,
+  SITE_HOST,
+  TOOL_CALL_DATASET,
+  WORKER_PATHS,
+  ZONE_NAME,
+} from "./src/shared/config/index.ts";
 
 const CF_BEACON_TOKEN = "ad561fe157a84abb89c547d547524e9f";
 
-const web = Effect.gen(function* web() {
-  const DB = yield* japanDatabase("DB", { migrations: "./drizzle", name: Option.none() });
+const database = japanDatabase("DB", { migrations: "./drizzle", name: Option.none() });
+
+type Database = Effect.Success<typeof database>;
+
+const web = Effect.fn("web")(function* web(DB: Database) {
   const TOOL_CALLS = yield* AnalyticsEngine.Dataset("ToolCalls", { dataset: TOOL_CALL_DATASET });
   return yield* authSite({
     domain: SITE_HOST,
+    serving: { kind: "paths", zoneName: ZONE_NAME, paths: WORKER_PATHS },
     name: Option.none(),
     cpuMs: 3500,
     bindings: { CF_BEACON_TOKEN, DB, TOOL_CALLS },
   });
 });
 
-export type WebEnv = InferEnv<typeof web>;
+export type WebEnv = InferEnv<ReturnType<typeof web>>;
+
+const pages = R2.Bucket("Pages", {
+  locationHint: JAPAN_BUCKET_HINT,
+  domains: [{ name: SITE_HOST }],
+}).pipe(RemovalPolicy.protect());
+
+const publicApp = Website.StaticSite("PublicApp", {
+  command: "vp build --mode public",
+  outdir: "dist/public",
+  logpush: true,
+  workersDev: false,
+  routes: [{ pattern: `${SITE_HOST}${PUBLIC_APP.base}/*`, zoneName: ZONE_NAME }],
+});
+
+const publisher = Effect.fn("publisher")(function* publisher(DB: Database) {
+  const PAGES = yield* pages;
+  return yield* Workers.Worker("Publisher", {
+    limits: { cpuMs: 10_000 },
+    main: "./src/app/publisher.ts",
+    logpush: true,
+    placement: JAPAN_PLACEMENT,
+    workersDev: false,
+    crons: [PUBLISH_CRON, FULL_REFRESH_CRON],
+    env: { CF_BEACON_TOKEN, DB, PAGES },
+  });
+});
+
+export type PublisherEnv = InferEnv<ReturnType<typeof publisher>>;
 
 export default Stack(
   APP_NAME,
   tracedStackProps,
   Effect.gen(function* stack() {
-    const { url } = yield* web;
+    const DB = yield* database;
+    yield* web(DB);
+    yield* publicApp;
+    yield* publisher(DB);
     yield* requireAppPrefix;
-    return { url, mcp: MCP_URL, toolCalls: TOOL_CALL_DATASET };
+    return { url: `https://${SITE_HOST}`, mcp: MCP_URL, toolCalls: TOOL_CALL_DATASET };
   }),
 );

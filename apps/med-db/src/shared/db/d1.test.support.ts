@@ -7,7 +7,16 @@ import type { CatalogRelations } from "./catalog-db.server.ts";
 
 const testD1 = makeD1({
   migrations: new URL("../../../drizzle/", import.meta.url).href,
-  tables: ["part_staff", "part", "person_alias", "song_alias", "person", "song", "video"],
+  tables: [
+    "part_staff",
+    "part",
+    "person_alias",
+    "song_alias",
+    "person",
+    "song",
+    "video",
+    "publish_queue",
+  ],
 });
 
 export const { closeDatabase, database, resetDatabase } = testD1;

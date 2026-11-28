@@ -34,6 +34,7 @@ export const listVideos = Effect.fn("catalog.videos")(function* listVideos(filte
             id: video.id,
             title: video.title,
             kind: video.kind,
+            videoId: video.videoId,
             uploader: video.uploader,
             publishedAt: video.publishedAt,
             thumbnailUrl: video.thumbnailUrl,
