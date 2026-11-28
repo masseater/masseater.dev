@@ -150,11 +150,18 @@
       "enablers": ["@tanstack/react-start"],
       "entryPointRole": "runtime",
       "entryPoints": [
-        "src/app/{router,start,client,server}.{ts,tsx}",
+        "src/app/{,start/}{router,start,client,server}.{ts,tsx}",
         "src/app/server/index.{ts,tsx}",
-        "src/app/routes/**/*.{ts,tsx}",
+        "src/app/{,start/}routes/**/*.{ts,tsx}",
       ],
-      "alwaysUsed": ["src/app/routeTree.gen.ts"],
+      "alwaysUsed": ["src/app/{,start/}routeTree.gen.ts"],
+    },
+    {
+      // A plain Vite build of an app, loaded by its index.html.
+      "name": "vite-spa-fsd",
+      "enablers": ["vite-plus"],
+      "entryPointRole": "runtime",
+      "entryPoints": ["src/app/*/main.{ts,tsx}"],
     },
     {
       "name": "remotion-fsd",

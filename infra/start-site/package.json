@@ -14,10 +14,12 @@
   "exports": {
     "./vite": "./src/features/configure-vite/index.ts",
     "./alchemy": "./src/shared/lib/app-prefix.ts",
-    "./site": "./src/features/deploy-static-site/index.ts"
+    "./site": "./src/features/deploy-static-site/index.ts",
+    "./externalize-scripts": "./src/shared/lib/externalize-inline-scripts.ts"
   },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
+    "@effect/platform-node": "catalog:",
     "@effect/ui": "catalog:",
     "@masseater.dev/ui": "workspace:*",
     "@masseater.dev/web-ui": "workspace:*",
@@ -29,6 +31,7 @@
     "@vitejs/plugin-rsc": "catalog:",
     "alchemy": "catalog:stack",
     "effect": "catalog:stack",
+    "node-html-parser": "catalog:",
     "security-headers": "workspace:*",
     "vite-plus": "catalog:stack"
   },

@@ -12,13 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as StageRouteImport } from './routes/_stage'
 import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
-import { Route as SloppediaRouteImport } from './routes/sloppedia'
 import { Route as StageIndexRouteImport } from './routes/_stage/index'
 import { Route as StageSiteRouteImport } from './routes/_stage/_site'
 import { Route as AiProducedSlugRouteImport } from './routes/ai-produced/$slug'
-import { Route as SloppediaIndexRouteImport } from './routes/sloppedia/index'
-import { Route as SloppediaSlugRouteImport } from './routes/sloppedia/$slug'
-import { Route as SloppediaCategoriesRouteImport } from './routes/sloppedia/categories'
 import { Route as StageSiteAiProducedRouteImport } from './routes/_stage/_site/ai-produced'
 import { Route as StageSiteNikogoriRouteImport } from './routes/_stage/_site/nikogori'
 import { Route as StageSiteProjectsRouteImport } from './routes/_stage/_site/projects'
@@ -41,11 +37,6 @@ const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   path: '/robots.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SloppediaRoute = SloppediaRouteImport.update({
-  id: '/sloppedia',
-  path: '/sloppedia',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const StageIndexRoute = StageIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -59,21 +50,6 @@ const AiProducedSlugRoute = AiProducedSlugRouteImport.update({
   id: '/ai-produced/$slug',
   path: '/ai-produced/$slug',
   getParentRoute: () => rootRouteImport,
-} as any)
-const SloppediaIndexRoute = SloppediaIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => SloppediaRoute,
-} as any)
-const SloppediaSlugRoute = SloppediaSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => SloppediaRoute,
-} as any)
-const SloppediaCategoriesRoute = SloppediaCategoriesRouteImport.update({
-  id: '/categories',
-  path: '/categories',
-  getParentRoute: () => SloppediaRoute,
 } as any)
 const StageSiteAiProducedRoute = StageSiteAiProducedRouteImport.update({
   id: '/ai-produced',
@@ -117,11 +93,7 @@ export interface FileRoutesByFullPath {
   '/': typeof StageIndexRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/robots.txt': typeof RobotsDottxtRoute
-  '/sloppedia': typeof SloppediaRouteWithChildren
   '/ai-produced/$slug': typeof AiProducedSlugRoute
-  '/sloppedia/$slug': typeof SloppediaSlugRoute
-  '/sloppedia/categories': typeof SloppediaCategoriesRoute
-  '/sloppedia/': typeof SloppediaIndexRoute
   '/ai-produced': typeof StageSiteAiProducedRoute
   '/nikogori': typeof StageSiteNikogoriRoute
   '/projects': typeof StageSiteProjectsRoute
@@ -135,9 +107,6 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/': typeof StageIndexRoute
   '/ai-produced/$slug': typeof AiProducedSlugRoute
-  '/sloppedia/$slug': typeof SloppediaSlugRoute
-  '/sloppedia/categories': typeof SloppediaCategoriesRoute
-  '/sloppedia': typeof SloppediaIndexRoute
   '/ai-produced': typeof StageSiteAiProducedRoute
   '/nikogori': typeof StageSiteNikogoriRoute
   '/projects': typeof StageSiteProjectsRoute
@@ -151,13 +120,9 @@ export interface FileRoutesById {
   '/_stage': typeof StageRouteWithChildren
   '/feed.xml': typeof FeedDotxmlRoute
   '/robots.txt': typeof RobotsDottxtRoute
-  '/sloppedia': typeof SloppediaRouteWithChildren
   '/_stage/_site': typeof StageSiteRouteWithChildren
   '/ai-produced/$slug': typeof AiProducedSlugRoute
-  '/sloppedia/$slug': typeof SloppediaSlugRoute
-  '/sloppedia/categories': typeof SloppediaCategoriesRoute
   '/_stage/': typeof StageIndexRoute
-  '/sloppedia/': typeof SloppediaIndexRoute
   '/_stage/_site/ai-produced': typeof StageSiteAiProducedRoute
   '/_stage/_site/nikogori': typeof StageSiteNikogoriRoute
   '/_stage/_site/projects': typeof StageSiteProjectsRoute
@@ -172,11 +137,7 @@ export interface FileRouteTypes {
     | '/'
     | '/feed.xml'
     | '/robots.txt'
-    | '/sloppedia'
     | '/ai-produced/$slug'
-    | '/sloppedia/$slug'
-    | '/sloppedia/categories'
-    | '/sloppedia/'
     | '/ai-produced'
     | '/nikogori'
     | '/projects'
@@ -190,9 +151,6 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/'
     | '/ai-produced/$slug'
-    | '/sloppedia/$slug'
-    | '/sloppedia/categories'
-    | '/sloppedia'
     | '/ai-produced'
     | '/nikogori'
     | '/projects'
@@ -205,13 +163,9 @@ export interface FileRouteTypes {
     | '/_stage'
     | '/feed.xml'
     | '/robots.txt'
-    | '/sloppedia'
     | '/_stage/_site'
     | '/ai-produced/$slug'
-    | '/sloppedia/$slug'
-    | '/sloppedia/categories'
     | '/_stage/'
-    | '/sloppedia/'
     | '/_stage/_site/ai-produced'
     | '/_stage/_site/nikogori'
     | '/_stage/_site/projects'
@@ -225,7 +179,6 @@ export interface RootRouteChildren {
   StageRoute: typeof StageRouteWithChildren
   FeedDotxmlRoute: typeof FeedDotxmlRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
-  SloppediaRoute: typeof SloppediaRouteWithChildren
   AiProducedSlugRoute: typeof AiProducedSlugRoute
 }
 
@@ -252,13 +205,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RobotsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sloppedia': {
-      id: '/sloppedia'
-      path: '/sloppedia'
-      fullPath: '/sloppedia'
-      preLoaderRoute: typeof SloppediaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_stage/': {
       id: '/_stage/'
       path: '/'
@@ -279,27 +225,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/ai-produced/$slug'
       preLoaderRoute: typeof AiProducedSlugRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/sloppedia/': {
-      id: '/sloppedia/'
-      path: '/'
-      fullPath: '/sloppedia/'
-      preLoaderRoute: typeof SloppediaIndexRouteImport
-      parentRoute: typeof SloppediaRoute
-    }
-    '/sloppedia/$slug': {
-      id: '/sloppedia/$slug'
-      path: '/$slug'
-      fullPath: '/sloppedia/$slug'
-      preLoaderRoute: typeof SloppediaSlugRouteImport
-      parentRoute: typeof SloppediaRoute
-    }
-    '/sloppedia/categories': {
-      id: '/sloppedia/categories'
-      path: '/categories'
-      fullPath: '/sloppedia/categories'
-      preLoaderRoute: typeof SloppediaCategoriesRouteImport
-      parentRoute: typeof SloppediaRoute
     }
     '/_stage/_site/ai-produced': {
       id: '/_stage/_site/ai-produced'
@@ -389,27 +314,10 @@ const StageRouteChildren: StageRouteChildren = {
 
 const StageRouteWithChildren = StageRoute._addFileChildren(StageRouteChildren)
 
-interface SloppediaRouteChildren {
-  SloppediaSlugRoute: typeof SloppediaSlugRoute
-  SloppediaCategoriesRoute: typeof SloppediaCategoriesRoute
-  SloppediaIndexRoute: typeof SloppediaIndexRoute
-}
-
-const SloppediaRouteChildren: SloppediaRouteChildren = {
-  SloppediaSlugRoute: SloppediaSlugRoute,
-  SloppediaCategoriesRoute: SloppediaCategoriesRoute,
-  SloppediaIndexRoute: SloppediaIndexRoute,
-}
-
-const SloppediaRouteWithChildren = SloppediaRoute._addFileChildren(
-  SloppediaRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   StageRoute: StageRouteWithChildren,
   FeedDotxmlRoute: FeedDotxmlRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
-  SloppediaRoute: SloppediaRouteWithChildren,
   AiProducedSlugRoute: AiProducedSlugRoute,
 }
 export const routeTree = rootRouteImport

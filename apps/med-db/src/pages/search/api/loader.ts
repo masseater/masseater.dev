@@ -1,10 +1,10 @@
 import type { QueryClient } from "@tanstack/react-query";
 
-import { catalogQueries } from "#/entities/catalog/index.ts";
-import type { TextFilter } from "#/shared/lib/text-search.ts";
+import { publishedQueries } from "#/entities/catalog/index.ts";
 
-export const loadSearchPage = ({
-  queryClient,
-  filter,
-}: Readonly<{ queryClient: QueryClient; filter: TextFilter }>): Promise<unknown> =>
-  queryClient.query({ ...catalogQueries.search.get.queryOptions(filter), staleTime: "static" });
+export const loadSearchPage = (queryClient: QueryClient): Promise<unknown> =>
+  Promise.all([
+    queryClient.query(publishedQueries.songs),
+    queryClient.query(publishedQueries.videos),
+    queryClient.query(publishedQueries.people),
+  ]);

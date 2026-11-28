@@ -1,7 +1,6 @@
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 
 import { site } from "#/shared/config/index.ts";
-import { wiki } from "#/shared/wiki/index.ts";
 
 export type JsonLd = Readonly<Record<string, unknown>>;
 
@@ -77,8 +76,6 @@ export const seo = ({
 };
 
 export const pageTitle = (title: string): string => `${title} | ${site.name}`;
-
-export const wikiPageTitle = (title: string): string => `${title} - ${wiki.name}`;
 
 export const notFoundHead: Head = {
   meta: [{ title: pageTitle("Not Found") }],

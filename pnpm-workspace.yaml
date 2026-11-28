@@ -71,7 +71,7 @@ catalog:
   "@r_masseater/github-workflow": 0.1.1
   "@r_masseater/h56m": 0.3.2
   "@r_masseater/i68": 0.2.2
-  "@r_masseater/intent-book": 0.3.4
+  "@r_masseater/intent-book": 0.3.5
   "@r_masseater/mapped-import": 0.1.0
   "@r_masseater/msch": 0.74.0
   "@r_masseater/node-main": 0.2.1
@@ -192,7 +192,7 @@ catalog:
   "@fontsource/zen-kurenaido": 5.3.1
   fastest-levenshtein: 1.0.16
   "@cfworker/json-schema": 4.1.6
-  "@openrouter/sdk": 1.5.139
+  "@openrouter/sdk": 1.5.140
   recharts: 3.11.1
   ml-confusion-matrix: 2.0.0
   escape-html: 1.0.3

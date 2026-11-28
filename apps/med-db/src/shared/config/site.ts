@@ -1,7 +1,11 @@
-export const SITE_HOST = "med-db.masseater.dev";
+export const ZONE_NAME = "masseater.dev";
+
+export const SITE_HOST = `med-db.${ZONE_NAME}`;
 
 export const SITE_ORIGIN = `https://${SITE_HOST}`;
 
 const MCP_PATH = "/mcp";
 
 export const MCP_URL = `${SITE_ORIGIN}${MCP_PATH}`;
+
+export const WORKER_PATHS = ["/mcp*", "/api/*", "/.well-known/*", "/admin/*", "/assets/*"] as const;

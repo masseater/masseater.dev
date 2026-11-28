@@ -1,3 +1,5 @@
+import { mapTree } from "@masseater.dev/entry-markdown/remark-tree";
+import type { Transform } from "@masseater.dev/entry-markdown/remark-tree";
 import type { Predicate } from "effect";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import type { PhrasingContent, Root, RootContent, Text } from "mdast";
@@ -6,9 +8,6 @@ import type { MdxJsxFlowElement } from "mdast-util-mdx-jsx";
 import type { Plugin } from "unified";
 
 import { SpeakerSchema } from "#/entities/entry/index.server.ts";
-
-import { mapTree } from "./remark-tree.ts";
-import type { Transform } from "./remark-tree.ts";
 
 const COMPONENT = "Speech";
 

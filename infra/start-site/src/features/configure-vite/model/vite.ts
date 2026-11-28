@@ -4,9 +4,11 @@ import { devtools } from "@tanstack/devtools-vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import rsc from "@vitejs/plugin-rsc";
-import { Option } from "effect";
+import { Option, String as Str } from "effect";
 import { defineConfig } from "vite-plus";
 import type { UserConfig } from "vite-plus";
+
+import { externalizeInlineScripts } from "#/shared/lib/externalize-inline-scripts.ts";
 
 export type BuildInput =
   | string
@@ -84,4 +86,45 @@ export const effectUiSiteConfig = ({ entry, ...options }: EffectUiSiteOptions): 
   defineConfig({
     ...siteConfig(options),
     plugins: [tailwindcss(), effectUi({ entry })],
+  });
+
+export type HostSiteOptions = Omit<SiteOptions, "basePath">;
+
+const ROOT_ASSETS_FLAG = "--root-assets";
+
+const NOT_FOUND_PATH = "/404";
+
+export const startHostSiteConfig = ({
+  searchIndexOrigin,
+  assetHeaderArgs,
+  locked,
+}: HostSiteOptions): UserConfig =>
+  defineConfig({
+    ...siteConfig({
+      basePath: "",
+      assetHeaderArgs: Str.trim(`${assetHeaderArgs} ${ROOT_ASSETS_FLAG}`),
+      locked,
+    }),
+    plugins: [
+      devtools(),
+      tailwindcss(),
+      tanstackStart({
+        srcDirectory: "src/app",
+        rsc: { enabled: true },
+        prerender: { enabled: true, crawlLinks: true, failOnError: true },
+        pages: [{ path: "/" }],
+        sitemap: Option.match(searchIndexOrigin, {
+          onNone: () => ({ enabled: false }),
+          onSome: (host) => ({ host, outputPath: SITEMAP_FILE }),
+        }),
+        spa: {
+          enabled: true,
+          maskPath: NOT_FOUND_PATH,
+          prerender: { outputPath: NOT_FOUND_PATH, crawlLinks: false },
+        },
+      }),
+      rsc(),
+      viteReact(),
+      externalizeInlineScripts("allow"),
+    ],
   });

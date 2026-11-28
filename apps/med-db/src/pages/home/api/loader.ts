@@ -1,27 +1,16 @@
+import { queryOptions } from "@tanstack/react-query";
 import type { QueryClient } from "@tanstack/react-query";
 
-import { catalogQueries } from "#/entities/catalog/index.ts";
-import { DANMAKU_SONGS } from "#/pages/home/lib/danmaku.ts";
-import { RANKING_LIMIT } from "#/pages/home/lib/rank.ts";
+import { publishedQueries } from "#/entities/catalog/index.ts";
 
-const FEATURED_LIMIT = 8;
+const { home } = publishedQueries;
 
-export const statsQuery = catalogQueries.stats.get.queryOptions();
+export const statsQuery = queryOptions({ ...home, select: (data) => data.stats });
 
-export const videosQuery = catalogQueries.ranking.videos.get.queryOptions({
-  limit: FEATURED_LIMIT,
-});
+export const videosQuery = queryOptions({ ...home, select: (data) => data.videos });
 
-export const songsQuery = catalogQueries.ranking.songs.get.queryOptions({
-  limit: Math.max(DANMAKU_SONGS, RANKING_LIMIT),
-});
+export const songsQuery = queryOptions({ ...home, select: (data) => data.songs });
 
-export const peopleQuery = catalogQueries.ranking.people.get.queryOptions({ limit: RANKING_LIMIT });
+export const peopleQuery = queryOptions({ ...home, select: (data) => data.people });
 
-export const loadHomePage = (queryClient: QueryClient): Promise<unknown> =>
-  Promise.all([
-    queryClient.query({ ...statsQuery, staleTime: "static" }),
-    queryClient.query({ ...videosQuery, staleTime: "static" }),
-    queryClient.query({ ...songsQuery, staleTime: "static" }),
-    queryClient.query({ ...peopleQuery, staleTime: "static" }),
-  ]);
+export const loadHomePage = (queryClient: QueryClient): Promise<unknown> => queryClient.query(home);

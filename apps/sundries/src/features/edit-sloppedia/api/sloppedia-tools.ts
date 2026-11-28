@@ -10,7 +10,7 @@ import { articleContent } from "./sloppedia-markdown.ts";
 
 export type SloppediaBindings = Readonly<{ SLOPPEDIA_GITHUB: ContentBroker }>;
 
-const SITE = "https://masseater.dev";
+const SITE = "https://sloppedia.masseater.dev";
 
 export const registerSloppediaTools = ({
   SLOPPEDIA_GITHUB,
@@ -18,14 +18,14 @@ export const registerSloppediaTools = ({
   registerPublishTool({
     broker: SLOPPEDIA_GITHUB,
     name: "write_sloppedia_article",
-    description: `Add or rewrite an article in Sloppedia (${SITE}/sloppedia/), the owner's opinionated Wikipedia-like encyclopedia.`,
+    description: `Add or rewrite an article in Sloppedia (${SITE}/), the owner's opinionated Wikipedia-like encyclopedia.`,
     schema: toolSchemaOf(ArticleInput),
     publication: (article) =>
       Effect.succeed({
-        path: `apps/portfolio/content/sloppedia/${article.slug}.md`,
+        path: `apps/sloppedia/content/${article.slug}.md`,
         branch: `sloppedia/${article.slug}`,
         title: (verb) => `docs(sloppedia): ${verb} ${article.slug}`,
         content: articleContent(article),
       }),
-    url: (article) => `${SITE}/sloppedia/${article.slug}`,
+    url: (article) => `${SITE}/${article.slug}`,
   });
