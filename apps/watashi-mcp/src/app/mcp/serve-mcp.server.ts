@@ -1,5 +1,6 @@
 import { requireMcpAuth } from "@better-auth/mcp";
 import { meteredMcpHandler, readOnlyTools } from "@masseater.dev/mcp-tool-call";
+import { MCP_READ_SCOPE } from "@masseater.dev/watashi-protocol";
 import { Effect, Option } from "effect";
 
 import { apiTokenOf, asTokenHolder } from "#/entities/api-token/index.server.ts";
@@ -12,8 +13,6 @@ import { toolRunOf } from "./layer.server.ts";
 import { registerTools } from "./tools.server.ts";
 
 const TOKEN_CLIENT = { client_id: "api-token" };
-
-const TOKEN_SCOPE = "mcp:read";
 
 /** @internal */
 export const serveMcpOf = (
@@ -31,7 +30,7 @@ export const serveMcpOf = (
   const tokenMcp = (request: Request): ((token: string) => Promise<Response>) =>
     asTokenHolder(gate)({
       request,
-      scope: TOKEN_SCOPE,
+      scope: MCP_READ_SCOPE,
       handle: () => Effect.promise(() => readOnlyHandler(request, TOKEN_CLIENT)),
     });
   return (request: Request): Promise<Response> =>

@@ -1,5 +1,5 @@
 import { one, WRITE, toolInputOf, registeredTool } from "@masseater.dev/mcp-tool-call";
-import { Label, TOKEN_SCOPES } from "@masseater.dev/watashi-protocol";
+import { CONVERSATION_WRITE_SCOPE, Label, TOKEN_SCOPES } from "@masseater.dev/watashi-protocol";
 import type { CallToolResult, McpServer } from "@modelcontextprotocol/server";
 import { Option, Schema } from "effect";
 
@@ -10,7 +10,7 @@ import { mintToken } from "./api-token-api.server.ts";
 
 const TOOL = "api_token_issue";
 
-const DEFAULT_SCOPE = "conversation:write";
+const DEFAULT_SCOPE = CONVERSATION_WRITE_SCOPE;
 
 const IssueInput = Schema.Struct({
   scope: Schema.optional(
