@@ -1,0 +1,33 @@
+{
+  "name": "@masseater.dev/og-card",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Draws the link preview image of the owner's sites at build time.",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "exports": {
+    "./vite": "./src/app/vite.ts",
+    "./head": "./src/app/head.ts",
+    "./render": "./src/app/render.ts"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-jp": "catalog:",
+    "@fontsource/noto-serif-jp": "catalog:",
+    "@resvg/resvg-js": "catalog:",
+    "effect": "catalog:stack",
+    "react": "catalog:",
+    "satori": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/platform-node": "catalog:",
+    "@types/react": "catalog:",
+    "lapse": "workspace:*",
+    "typescript": "catalog:stack",
+    "vite-plus": "catalog:stack"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

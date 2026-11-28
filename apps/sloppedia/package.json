@@ -11,6 +11,7 @@
     "@effect/atom-react": "catalog:stack",
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/entry-markdown": "workspace:*",
+    "@masseater.dev/og-card": "workspace:*",
     "@masseater.dev/sloppedia": "workspace:*",
     "@masseater.dev/start-shell": "workspace:*",
     "@masseater.dev/ui": "workspace:*",

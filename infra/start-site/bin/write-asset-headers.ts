@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { runMain } from "@r_masseater/node-main";
-import { Array as Arr, Boolean as Bool, Effect, FileSystem, Path, pipe } from "effect";
+import { Array as Arr, Boolean as Bool, Effect, FileSystem, Option, Path, pipe } from "effect";
 import { Command, Flag } from "effect/cli";
 import { pageSlug, pageHashes } from "security-headers/static";
 import type { PageHeaders } from "security-headers/static";
@@ -19,7 +19,11 @@ const NOINDEX_HEADER = { "X-Robots-Tag": "noindex" } as const;
 
 const pagePath = (page: string): string => `/${pageSlug(page)}`;
 
-type Sources = Readonly<{ clientCompute: boolean; blobWorkers: boolean }>;
+type Sources = Readonly<{
+  clientCompute: boolean;
+  blobWorkers: boolean;
+  connectOrigins: readonly string[];
+}>;
 
 const policyWith =
   (sources: Sources) =>
@@ -29,15 +33,21 @@ const policyWith =
 const write = Effect.fn("build.asset-headers")(function* write({
   clientCompute,
   blobWorkers,
+  connectOrigin,
   rootAssets,
   noindex,
 }: Readonly<{
   clientCompute: boolean;
   blobWorkers: boolean;
+  connectOrigin: Option.Option<string>;
   rootAssets: boolean;
   noindex: boolean;
 }>) {
-  const policy = policyWith({ clientCompute, blobWorkers });
+  const policy = policyWith({
+    clientCompute,
+    blobWorkers,
+    connectOrigins: Option.toArray(connectOrigin),
+  });
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const entries = yield* fileSystem.readDirectory(OUTDIR, { recursive: true });
@@ -76,6 +86,7 @@ const command = Command.make(
   {
     clientCompute: Flag.Boolean("client-compute").pipe(Flag.withDefault(false)),
     blobWorkers: Flag.Boolean("blob-workers").pipe(Flag.withDefault(false)),
+    connectOrigin: Flag.String("connect-origin").pipe(Flag.optional),
     rootAssets: Flag.Boolean("root-assets").pipe(Flag.withDefault(false)),
     noindex: Flag.Boolean("noindex").pipe(Flag.withDefault(false)),
   },

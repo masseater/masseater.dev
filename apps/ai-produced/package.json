@@ -12,6 +12,7 @@
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/daw-view": "workspace:*",
     "@masseater.dev/fumx-studio": "workspace:*",
+    "@masseater.dev/og-card": "workspace:*",
     "@masseater.dev/start-shell": "workspace:*",
     "@masseater.dev/ui": "workspace:*",
     "@tanstack/react-query": "catalog:stack",
