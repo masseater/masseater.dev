@@ -18,6 +18,7 @@
     "./heading": "./src/shared/ui/heading.tsx",
     "./page-footer": "./src/shared/ui/page-footer.tsx",
     "./page-header": "./src/shared/ui/page-header.tsx",
+    "./page-swap": "./src/shared/lib/page-swap.ts",
     "./pointer": "./src/shared/lib/pointer.ts",
     "./portfolio": "./src/shared/lib/portfolio.ts",
     "./input-class": "./src/shared/lib/input-class.ts",
@@ -28,6 +29,7 @@
     "./theme.css": "./src/app/theme.css",
     "./titled": "./src/shared/ui/titled.tsx",
     "./to-wavy-letters": "./src/shared/lib/to-wavy-letters.ts",
+    "./view-transition.css": "./src/app/view-transition.css",
     "./web-analytics": "./src/shared/lib/web-analytics.ts"
   },
   "dependencies": {

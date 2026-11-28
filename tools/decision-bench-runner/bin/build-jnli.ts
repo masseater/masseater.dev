@@ -1,3 +1,4 @@
+import { runMainWith } from "@r_masseater/node-main";
 import type { TaskId } from "bench-summary/schema";
 import {
   Config,
@@ -12,7 +13,7 @@ import {
 
 import type { ChoiceItem } from "#/entities/item/index.ts";
 import { askThrice, splitOf, tally, writeLabeled } from "#/features/label-items/index.ts";
-import { runBench } from "#/shared/lib/runtime.ts";
+import { benchLayer } from "#/shared/lib/runtime.ts";
 import { readJsonl, sha256 } from "#/shared/lib/store.ts";
 
 const TASK: TaskId = "jnli";
@@ -72,36 +73,37 @@ const orderRows = Effect.fn("orderRows")(function* orderRows(rows: readonly Jnli
   );
 });
 
-runBench(
-  Effect.gen(function* buildJnli() {
-    const source = yield* Config.String("JNLI_VALID_JSON");
-    const rows = yield* readJsonl(JnliRowSchema, source);
-    const ordered = yield* orderRows(rows);
-    const labeled = yield* Effect.forEach(ordered.slice(FIRST, OPUS_SAMPLE), labelRow, {
-      concurrency: LABEL_CONCURRENCY,
-    });
-    const items = [
-      ...pipe(
-        labeled,
-        Arr.map(({ item }) => item),
-      ),
-      ...pipe(
-        ordered.slice(OPUS_SAMPLE),
-        Arr.map((row) => toItem(row)),
-      ),
-    ];
-    const costs = pipe(
+Effect.gen(function* buildJnli() {
+  const source = yield* Config.String("JNLI_VALID_JSON");
+  const rows = yield* readJsonl(JnliRowSchema, source);
+  const ordered = yield* orderRows(rows);
+  const labeled = yield* Effect.forEach(ordered.slice(FIRST, OPUS_SAMPLE), labelRow, {
+    concurrency: LABEL_CONCURRENCY,
+  });
+  const items = [
+    ...pipe(
       labeled,
-      Arr.map(({ costUsd }) => costUsd),
-    );
-    const matches = pipe(
-      labeled,
-      Arr.filter(({ opusMatches }) => opusMatches),
-    );
-    yield* writeLabeled(TASK, items, {
-      opusCostUsd: Num.sumAll(costs),
-      opusMatchesHuman: matches.length / labeled.length,
-      opusSampled: labeled.length,
-    });
-  }),
+      Arr.map(({ item }) => item),
+    ),
+    ...pipe(
+      ordered.slice(OPUS_SAMPLE),
+      Arr.map((row) => toItem(row)),
+    ),
+  ];
+  const costs = pipe(
+    labeled,
+    Arr.map(({ costUsd }) => costUsd),
+  );
+  const matches = pipe(
+    labeled,
+    Arr.filter(({ opusMatches }) => opusMatches),
+  );
+  yield* writeLabeled(TASK, items, {
+    opusCostUsd: Num.sumAll(costs),
+    opusMatchesHuman: matches.length / labeled.length,
+    opusSampled: labeled.length,
+  });
+}).pipe(
+  Effect.scoped,
+  runMainWith({ serviceName: "decision-bench-build-jnli", services: benchLayer }),
 );

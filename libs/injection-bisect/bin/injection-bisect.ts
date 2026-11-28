@@ -1,12 +1,10 @@
 #!/usr/bin/env node
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
+import { runMainWith } from "@r_masseater/node-main";
 import {
   Config,
   Console,
   Effect,
   FileSystem,
-  Layer,
   Option,
   Schema,
   Array as Arr,
@@ -14,8 +12,6 @@ import {
   pipe,
 } from "effect";
 import { Argument, Command, Flag } from "effect/cli";
-import { FetchHttpClient } from "effect/http";
-import { OtlpSerialization, OtlpTracer } from "effect/observability";
 import type { PlatformError } from "effect/PlatformError";
 
 import {
@@ -32,15 +28,6 @@ import {
 } from "#/app/index.ts";
 import type { Detection } from "#/app/index.ts";
 import pkg from "#package.json" with { type: "json" };
-
-const tracing = OtlpTracer.layerFromConfig({
-  resource: { serviceName: PRODUCT_NAME },
-}).pipe(Layer.provide(OtlpSerialization.layerJson));
-
-const services = Layer.mergeAll(openRouter, tracing).pipe(
-  Layer.provide(FetchHttpClient.layer),
-  Layer.provideMerge(nodeServices),
-);
 
 const encodeJson = Schema.encodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
 
@@ -119,10 +106,4 @@ const command = Command.make(
 
 const program = Command.run(command, { version: pkg.version });
 
-runMain(
-  services.pipe(
-    Layer.build,
-    Effect.flatMap((context) => Effect.provideContext(program, context)),
-    Effect.scoped,
-  ),
-);
+runMainWith({ serviceName: PRODUCT_NAME, services: openRouter })(program);

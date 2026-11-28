@@ -161,13 +161,31 @@ jobs:
           path: ${{ fromJSON(needs.plan.outputs.plan).directory }}/release-reports
           if-no-files-found: ignore
 
+  compat:
+    needs: plan
+    if: fromJSON(needs.plan.outputs.plan).npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: $/.github/actions/setup
+        with:
+          native: "false"
+      - run: vp exec msch-publish compat "$DIRECTORY"
+        env:
+          DIRECTORY: ${{ fromJSON(needs.plan.outputs.plan).directory }}
+
   npm:
-    needs: [plan, native, build, check]
+    needs: [plan, native, build, check, compat]
     if: >-
       !cancelled() && fromJSON(needs.plan.outputs.plan).npm
       && contains(fromJSON('["success", "skipped"]'), needs.native.result)
       && contains(fromJSON('["success", "skipped"]'), needs.build.result)
       && contains(fromJSON('["success", "skipped"]'), needs.check.result)
+      && needs.compat.result == 'success'
     runs-on: ubuntu-latest
     environment: npm
     permissions:
@@ -233,7 +251,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
   ci-telemetry:
-    needs: [plan, native, build, check, npm, release]
+    needs: [plan, native, build, check, compat, npm, release]
     if: always()
     runs-on: ubuntu-latest
     permissions:

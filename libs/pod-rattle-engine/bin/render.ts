@@ -1,6 +1,5 @@
-import { runMain } from "@effect/platform-node/NodeRuntime";
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
-import { Array as Arr, Effect, FileSystem, Layer, Schema, pipe } from "effect";
+import { runMain } from "@r_masseater/node-main";
+import { Array as Arr, Effect, FileSystem, Schema, pipe } from "effect";
 import type { PlatformError } from "effect/PlatformError";
 
 import { createEngine } from "#engine";
@@ -102,15 +101,7 @@ const program = Effect.gen(function* renderReference() {
   yield* Effect.forEach(scenarios, write(fileSystem), { concurrency: 1, discard: true });
 });
 
-runMain(
-  nodeServices.pipe(
-    Layer.build,
-    Effect.flatMap((context) =>
-      Effect.provideContext(
-        program.pipe(Effect.withSpan("pod-rattle-engine.parity.render")),
-        context,
-      ),
-    ),
-    Effect.scoped,
-  ),
+program.pipe(
+  Effect.withSpan("pod-rattle-engine.parity.render"),
+  runMain("pod-rattle-engine-render"),
 );
