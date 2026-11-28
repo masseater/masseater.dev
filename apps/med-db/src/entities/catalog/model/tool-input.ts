@@ -1,4 +1,4 @@
-import { Schema } from "effect";
+import { Record as Rec, Schema } from "effect";
 
 import { video } from "#/shared/db/index.ts";
 
@@ -20,7 +20,7 @@ const THUMBNAIL_URL_DESCRIPTION =
 /** @msch entry-kind */
 export const ENTRY = { song: "song", video: "video", person: "person" } as const;
 
-export const ENTRY_KINDS = Object.values(ENTRY);
+export const ENTRY_KINDS = Rec.values(ENTRY);
 
 export type EntryKind = (typeof ENTRY)[keyof typeof ENTRY];
 
