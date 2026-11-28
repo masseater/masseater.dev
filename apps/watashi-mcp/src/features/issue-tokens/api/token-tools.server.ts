@@ -16,7 +16,7 @@ const IssueInput = Schema.Struct({
   scope: Schema.optional(
     Schema.Literals(TOKEN_SCOPES).annotate({
       description:
-        "conversation:write (default): PUT /api/conversations. memory:write: PUT /api/memories. The token is shown once; send it as Authorization: Bearer and revoke it with watashi token revoke <id>",
+        "conversation:write (default): PUT /api/conversations. memory:write: PUT /api/memories. mcp:read: the MCP endpoint with only the read-only tools. The token is shown once; send it as Authorization: Bearer and revoke it with watashi token revoke <id>",
     }),
   ),
   label: Schema.optional(Label.annotate({ description: "What the token is for, such as cloud" })),
