@@ -44,9 +44,15 @@ export class BuildError extends taggedError<BuildError, { readonly brand: unique
   { identifier: "BuildError" },
 ) {}
 
-type Failure = BuildError | ServerFileError | PlatformError.PlatformError | Schema.SchemaError;
+/** @internal */
+export type Failure =
+  | BuildError
+  | ServerFileError
+  | PlatformError.PlatformError
+  | Schema.SchemaError;
 
-type Generated = Effect.Effect<string, Failure, FileSystem.FileSystem | Path.Path>;
+/** @internal */
+export type Generated = Effect.Effect<string, Failure, FileSystem.FileSystem | Path.Path>;
 
 const INDEX_HTML = "index.html";
 

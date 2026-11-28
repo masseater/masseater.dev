@@ -1,4 +1,5 @@
-type Path = `/${string}`;
+/** @internal */
+export type Path = `/${string}`;
 
 /** @internal */
 export const rpcPath = (base: Path): Path => `${base}_rpc`;

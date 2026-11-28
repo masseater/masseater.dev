@@ -9,11 +9,10 @@ import { chromium } from "playwright-core";
 import type { Browser, Page } from "playwright-core";
 import { createBuilder } from "vite-plus";
 
-import { COMPATIBILITY_DATE } from "#/shared/config/index.ts";
-
 import { TodoStore } from "./todo-store.ts";
 
 const ROOT = fileURLToPath(new URL("../..", import.meta.url));
+const COMPATIBILITY_DATE = "2026-11-01";
 const RENDERED = '<ul id="todos"><li>first</li></ul>';
 
 type Answer = Awaited<ReturnType<Miniflare["dispatchFetch"]>>;

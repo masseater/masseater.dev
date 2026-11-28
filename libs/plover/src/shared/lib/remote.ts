@@ -1,5 +1,5 @@
 import { Command, Component, Query } from "@effect/ui";
-import { Effect, Predicate, Schema } from "effect";
+import { Effect, Option, Predicate, Schema } from "effect";
 import type { Context, Layer, Scope, Stream } from "effect";
 import { Rpc } from "effect/rpc";
 import type { RpcSchema } from "effect/rpc";
@@ -38,7 +38,8 @@ export class UnsupportedService extends taggedError<
   { identifier: "UnsupportedService" },
 ) {}
 
-type Payload = Schema.Codec<unknown, unknown>;
+/** @internal */
+export type Payload = Schema.Codec<unknown, unknown>;
 
 /** @internal */
 export type EffectRpc<Value, Failure> = Rpc.Rpc<
@@ -101,21 +102,33 @@ const isStreamCommand = (service: unknown): boolean =>
 const unsupported = (key: string, reason: string): Effect.Effect<never, UnsupportedService> =>
   Effect.fail(UnsupportedService.make({ key, reason }));
 
+const unsupportedReason = (service: unknown): Option.Option<string> => {
+  if (Predicate.hasProperty(service, Query.InfiniteTypeId)) {
+    return Option.some("an infinite query has no RPC form yet");
+  }
+  if (!Predicate.hasProperty(service, Query.TypeId) && !Command.isDefinition(service)) {
+    return Option.some("it is neither a Query nor a Command service");
+  }
+  return Option.none();
+};
+
+const supportedShape = <Self, Value, Failure>(
+  service: RemoteService<Self, Value, Failure>,
+): Shape => {
+  if (isStreamQuery(service) || isStreamCommand(service)) {
+    return "stream";
+  }
+  if (Predicate.hasProperty(service.success, Component.NoopSchemaTypeId)) {
+    return "silent";
+  }
+  return "effect";
+};
+
 /** @internal */
 export const shapeOf = <Self, Value, Failure>(
   service: RemoteService<Self, Value, Failure>,
-): Effect.Effect<Shape, UnsupportedService> => {
-  if (Predicate.hasProperty(service, Query.InfiniteTypeId)) {
-    return unsupported(service.key, "an infinite query has no RPC form yet");
-  }
-  if (!Predicate.hasProperty(service, Query.TypeId) && !Command.isDefinition(service)) {
-    return unsupported(service.key, "it is neither a Query nor a Command service");
-  }
-  if (isStreamQuery(service) || isStreamCommand(service)) {
-    return Effect.succeed("stream");
-  }
-  if (Predicate.hasProperty(service.success, Component.NoopSchemaTypeId)) {
-    return Effect.succeed("silent");
-  }
-  return Effect.succeed("effect");
-};
+): Effect.Effect<Shape, UnsupportedService> =>
+  Option.match(unsupportedReason(service), {
+    onNone: () => Effect.sync(() => supportedShape(service)),
+    onSome: (reason) => unsupported(service.key, reason),
+  });

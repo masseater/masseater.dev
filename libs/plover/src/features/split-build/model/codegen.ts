@@ -44,7 +44,8 @@ interface Binding {
   readonly member: string;
 }
 
-type Code = Effect.Effect<string, Schema.SchemaError>;
+/** @internal */
+export type Code = Effect.Effect<string, Schema.SchemaError>;
 
 const literal = Schema.encodeEffect(Schema.fromJsonString(Schema.String));
 

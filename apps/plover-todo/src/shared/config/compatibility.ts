@@ -1,1 +1,0 @@
-export const COMPATIBILITY_DATE = "2026-11-01";
