@@ -1,18 +1,16 @@
 import { Website } from "@alchemy.run/cloudflare";
+import { ownerSiteDefaults } from "@masseater.dev/cloudflare-account/owner-site-defaults";
 import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { Stack } from "alchemy";
 import { Effect } from "effect";
 
-import { APP_NAME, HOST, OUTDIR, requireAppPrefix } from "./src/shared/config/index.ts";
+import { APP_NAME, HOST, requireAppPrefix } from "./src/shared/config/index.ts";
 
 const site = Website.StaticSite("Site", {
-  command: "vp build",
-  outdir: OUTDIR,
+  ...ownerSiteDefaults,
   logpush: true,
   domain: HOST,
   workersDev: false,
-  assets: { htmlHandling: "auto-trailing-slash" },
-  dev: { command: "vp dev" },
 });
 
 export default Stack(

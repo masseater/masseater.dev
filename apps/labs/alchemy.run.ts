@@ -1,4 +1,5 @@
 import { Website } from "@alchemy.run/cloudflare";
+import { ownerSiteDefaults } from "@masseater.dev/cloudflare-account/owner-site-defaults";
 import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { Stack } from "alchemy";
 import { Array as Arr, Effect, pipe } from "effect";
@@ -12,14 +13,9 @@ const route = (path: string): Readonly<{ pattern: string; zoneName: string }> =>
   zoneName: ZONE,
 });
 
-const site = Website.StaticSite("Labs", {
-  command: "vp build",
-  outdir: "dist",
-  logpush: true,
-  routes: pipe([...PAGES, ASSETS_DIR], Arr.map(route)),
-  assets: { htmlHandling: "auto-trailing-slash" },
-  dev: { command: "vp dev" },
-});
+const routes = pipe([...PAGES, ASSETS_DIR], Arr.map(route));
+
+const site = Website.StaticSite("Labs", { ...ownerSiteDefaults, logpush: true, routes });
 
 export default Stack(
   APP_NAME,
