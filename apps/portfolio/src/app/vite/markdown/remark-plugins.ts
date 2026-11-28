@@ -1,22 +1,15 @@
 import remarkDirective from "remark-directive";
-import remarkFrontmatter from "remark-frontmatter";
-import remarkGfm from "remark-gfm";
-import remarkMdxFrontmatter from "remark-mdx-frontmatter";
+import type { PluggableList } from "unified";
 
 import { remarkDialogue } from "./remark-dialogue.ts";
 import { remarkFigure } from "./remark-figure.ts";
-import { remarkGitDate } from "./remark-git-date.ts";
 import { remarkWikiLink } from "./remark-wiki-link.ts";
 import { remarkYouTube } from "./remark-youtube.ts";
 
-export const remarkPlugins = [
-  remarkFrontmatter,
-  remarkGitDate,
-  remarkMdxFrontmatter,
-  remarkGfm,
+export const remarkSitePlugins: PluggableList = [
   remarkWikiLink,
   remarkDirective,
   remarkYouTube,
   remarkFigure,
   remarkDialogue,
-] as const;
+];

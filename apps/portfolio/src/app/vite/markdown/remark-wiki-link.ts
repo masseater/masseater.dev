@@ -1,10 +1,9 @@
+import { mapTree } from "@masseater.dev/entry-markdown/remark-tree";
+import type { Transform } from "@masseater.dev/entry-markdown/remark-tree";
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 import type { Link, Root, RootContent } from "mdast";
 import type { MdxJsxAttribute, MdxJsxTextElement } from "mdast-util-mdx-jsx";
 import type { Plugin } from "unified";
-
-import { mapTree } from "./remark-tree.ts";
-import type { Transform } from "./remark-tree.ts";
 
 const ARTICLE_URL = /^\/sloppedia\/(?<slug>[a-z0-9-]+)(?:#(?<hash>.+))?$/u;
 

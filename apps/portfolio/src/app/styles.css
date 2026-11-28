@@ -1,6 +1,7 @@
 @import "@masseater.dev/ui/styles.css";
 @import "@masseater.dev/ui/theme.css";
 @import "@masseater.dev/sloppedia/styles.css";
+@import "@masseater.dev/entry-markdown/styles.css";
 @import "@xyflow/react/dist/base.css";
 @plugin "@tailwindcss/typography";
 
@@ -41,26 +42,6 @@
   body {
     @apply bg-background text-foreground;
   }
-}
-
-[data-footnotes] {
-  @apply text-muted-foreground mt-8 text-sm leading-relaxed;
-}
-[data-footnotes] > h2 {
-  @apply text-muted-foreground mt-0 mb-3 font-sans text-xs font-medium tracking-widest;
-}
-[data-footnotes] > ol {
-  @apply my-0;
-}
-[data-footnotes] li {
-  @apply my-1;
-}
-[data-footnotes] p {
-  @apply my-0;
-}
-
-@utility hover-card-beside-trigger {
-  margin-left: var(--radix-hover-card-trigger-width);
 }
 
 @utility skip-offscreen-stage {
