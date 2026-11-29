@@ -64,3 +64,14 @@ test("a conflicting pull request is reported once and does not stop the others",
       expect(reported).toStrictEqual([SECOND]);
     }),
   ));
+
+test("auto-merge that a person turned on is switched off once and a bot's is left alone", () =>
+  check(
+    Effect.gen(function* autoMerge() {
+      const person = { ...ready(FIRST), autoMerge: true };
+      const bot = { ...ready(SECOND), autoMerge: true, bot: true };
+      const { calls } = yield* scenario({ pulls: [person, bot] });
+      const disabled = yield* Ref.get(calls.disabled);
+      expect(disabled).toStrictEqual([FIRST]);
+    }),
+  ));

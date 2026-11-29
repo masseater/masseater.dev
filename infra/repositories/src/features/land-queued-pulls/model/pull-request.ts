@@ -12,6 +12,8 @@ export type PullRequest = Readonly<{
   createdAt: string;
   state: string;
   bot: boolean;
+  autoMerge: boolean;
+  nodeId: string;
   commits: readonly string[];
   checks: readonly Check[];
 }>;

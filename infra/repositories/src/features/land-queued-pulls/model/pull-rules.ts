@@ -77,6 +77,8 @@ export const problemOf = ({ pull, defaultBranch }: Judged): Option.Option<string
   );
 };
 
+export const hasUnwantedAutoMerge = (pull: PullRequest): boolean => pull.autoMerge && !pull.bot;
+
 export type ChangedFile = Readonly<{ filename: string; patch: string }>;
 
 export type Shared = Readonly<{

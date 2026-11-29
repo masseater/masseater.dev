@@ -19,6 +19,7 @@ export type Numbers = Ref.Ref<readonly number[]>;
 
 export type Calls = Readonly<{
   abandoned: Ref.Ref<readonly string[]>;
+  disabled: Numbers;
   forwarded: Numbers;
   merged: Numbers;
   opened: Ref.Ref<readonly (readonly number[])[]>;
@@ -42,6 +43,7 @@ const retargeted = (entry: PullRequest, number: number): PullRequest => {
 const fresh: Effect.Effect<Calls> = Effect.all(
   {
     abandoned: Ref.make<readonly string[]>([]),
+    disabled: Ref.make<readonly number[]>([]),
     forwarded: Ref.make<readonly number[]>([]),
     opened: Ref.make<readonly (readonly number[])[]>([]),
     merged: Ref.make<readonly number[]>([]),
@@ -145,6 +147,7 @@ const fake = (
           Effect.andThen(retargetOpen(open, target.number)),
         ),
       report: (found) => remember(calls.reported, found.pull.number),
+      disableAutoMerge: (target) => remember(calls.disabled, target.number),
       staleness: (target) => Effect.succeed(Option.fromNullishOr(options.stale.get(target.number))),
       updateBranch: (found) => remember(calls.updated, found.pull.number),
       merge: (target) =>
