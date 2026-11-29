@@ -45,7 +45,9 @@
           "ocr-decide",
           "plover-todo",
           "rpp-kit-demo",
-          "sloppedia"
+          "sloppedia",
+          "security-headers",
+          "watashi-mcp"
         ],
         "allowedUnstableApis": [
           "@effect/ai-openrouter",
@@ -62,6 +64,7 @@
           "mosaic",
           "nimado",
           "rpp-kit-demo",
+          "watashi-mcp",
           "@effect/vitest",
           "effect/Crypto",
           "effect/FileSystem",

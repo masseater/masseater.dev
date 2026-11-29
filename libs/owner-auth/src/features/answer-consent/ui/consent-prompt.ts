@@ -20,8 +20,8 @@ const ConsentPromptDef = Html.component({
   props: Schema.Struct({
     scope: Schema.String,
     clientId: Schema.String,
-    redirectUri: Schema.optional(Schema.String),
-    requestedScope: Schema.optional(Schema.String),
+    redirectUri: Schema.Option(Schema.String),
+    requestedScope: Schema.Option(Schema.String),
   }),
   model: Schema.Struct({ status: Schema.Literals(["idle", "pending", "success", "error"]) }),
   message: ConsentPromptMessage,
@@ -84,8 +84,8 @@ export const ConsentPromptNoDeps = ConsentPromptDef.make({
         onFailure: () => Option.none(),
         onSuccess: ({ value }) => Option.some(value),
       }),
-      redirectUri: Option.fromUndefinedOr(html.props.redirectUri),
-      requestedScope: Option.fromUndefinedOr(html.props.requestedScope),
+      redirectUri: html.props.redirectUri,
+      requestedScope: html.props.requestedScope,
     });
     const locked = model.status === "pending" || model.status === "success";
     return html.section
@@ -103,5 +103,5 @@ export const ConsentPromptNoDeps = ConsentPromptDef.make({
 
 /** @stability experimental */
 export const ConsentPrompt = ConsentPromptNoDeps.pipe(
-  Component.provide([ClientName.layer, AnswerConsent.layer]),
+  Component.provide([ClientName.layer, AnswerConsent.layer], { server: false }),
 );
