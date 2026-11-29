@@ -1,4 +1,4 @@
-export { DEV_API_PORT } from "./kikite.ts";
+export { DEV_API_PORT, HOST } from "./kikite.ts";
 export { API_PORT } from "./kikite.ts";
 export {
   CORRECTION_MODEL,
