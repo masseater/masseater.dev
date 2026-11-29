@@ -74,3 +74,26 @@ export const siteHead = ({ name, extra }: SiteHeadInput): readonly HtmlHead.Entr
     ],
     extra,
   );
+
+/** @stability experimental */
+export type RouteHeadInput<Route> = Readonly<{
+  root: readonly HtmlHead.Entry[];
+  site: string;
+  titleOf: (route: Route) => Option.Option<string>;
+}>;
+
+const TITLE_SEPARATOR = " | ";
+
+const siteTitleOf = (site: string, title: Option.Option<string>): string =>
+  Option.match(title, {
+    onNone: () => site,
+    onSome: (shown) => `${shown}${TITLE_SEPARATOR}${site}`,
+  });
+
+/** @stability experimental */
+export const routeHead =
+  <Route>({ root, site, titleOf }: RouteHeadInput<Route>) =>
+  (route: Route): readonly HtmlHead.Entry[] => {
+    const title = siteTitleOf(site, titleOf(route));
+    return Arr.append(root, Head.title(title));
+  };

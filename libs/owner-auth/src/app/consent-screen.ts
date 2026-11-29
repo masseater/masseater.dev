@@ -1,4 +1,6 @@
 /** @stability experimental */
-export { ConsentPrompt, CONSENT_SEARCH } from "#/features/answer-consent/index.ts";
+export { CONSENT_SEARCH } from "#/features/answer-consent/index.ts";
 /** @stability experimental */
-export { PasskeyPanel } from "#/features/sign-in-passkey/index.ts";
+export { OwnerScreen, ownerScreenTitle } from "#/widgets/owner-screen/index.ts";
+/** @stability experimental */
+export type { OwnerScreenOptions, OwnerScreenRoute } from "#/widgets/owner-screen/index.ts";

@@ -13,6 +13,3 @@ export const AppRoute = Route.union({
 
 /** @stability experimental */
 export type AppRouteType = typeof AppRoute.Type;
-
-/** @stability experimental */
-export const ConsentRoute = AppRoute.subset(["Consent"]);
