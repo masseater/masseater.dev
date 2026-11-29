@@ -20,8 +20,8 @@ export const WikiLink = ({
       href={pipe(
         Option.fromUndefinedOr(hash),
         Option.match({
-          onNone: () => `/${slug}`,
-          onSome: (anchor) => `/${slug}#${anchor}`,
+          onNone: () => `${import.meta.env.BASE_URL}${slug}`,
+          onSome: (anchor) => `${import.meta.env.BASE_URL}${slug}#${anchor}`,
         }),
       )}
     >

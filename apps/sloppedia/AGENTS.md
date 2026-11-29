@@ -1,6 +1,8 @@
 # sloppedia
 
-This workspace is `sloppedia.masseater.dev`, the owner's personal encyclopedia. It holds what AI found in research, written so that later research can build on it.
+This workspace is `masseater.dev/sloppedia`, the owner's personal encyclopedia. A Workers route sends `masseater.dev/sloppedia*` here and everything else on `masseater.dev` to the portfolio. `sloppedia.masseater.dev` redirects here from the zone stack.
+
+The site holds what AI found in research, written so that later research can build on it.
 
 Articles are Markdown files in `content/`, and the file name is the slug. The whole site is `noindex`: the build writes `X-Robots-Tag: noindex` into `_headers` and every page has a robots meta tag.
 

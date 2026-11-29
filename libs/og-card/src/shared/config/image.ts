@@ -1,3 +1,5 @@
+import { Array as Arr, String as Str, pipe } from "effect";
+
 const FILE_NAME = "og.png";
 
 export const OG_IMAGE = {
@@ -7,3 +9,6 @@ export const OG_IMAGE = {
   height: 630,
   type: "image/png",
 } as const;
+
+export const ogImageFileIn = (directory: string): string =>
+  pipe([directory, FILE_NAME], Arr.filter(Str.isNonEmpty), Arr.join("/"));

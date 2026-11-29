@@ -1,6 +1,6 @@
 # ai-produced
 
-This workspace is `ai-produced.masseater.dev`, the songs the owner's AI made with code alone. It was split out of the portfolio, and `masseater.dev/ai-produced/*` redirects here.
+This workspace is `masseater.dev/ai-produced`, the songs the owner's AI made with code alone. A Workers route sends `masseater.dev/ai-produced*` here and everything else on `masseater.dev` to the portfolio. `ai-produced.masseater.dev` redirects here from the zone stack.
 
 Each song lives in its own `src/entities/song/model/catalog/<slug>/`. The list and pages are built from the `work.ts`, `thumb.webp` and either `song.fumx` or `recording.ts` there.
 
@@ -10,4 +10,4 @@ The site is prerendered and served as static assets with no Worker, so every req
 
 The Content-Security-Policy comes from `write-asset-headers --blob-workers`. The parts worker and the audio worklet start from blob URLs.
 
-`browserRuntime` sends the spans of rendering a song to the portfolio Worker, which allows this origin for cross-origin posts, and `--connect-origin` lets the Content-Security-Policy reach it.
+`browserRuntime` sends the spans of rendering a song to the portfolio Worker at the same origin, so `connect-src 'self'` is enough.

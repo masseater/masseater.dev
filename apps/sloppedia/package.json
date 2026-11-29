@@ -2,7 +2,7 @@
   "name": "sloppedia",
   "version": "0.0.0",
   "private": true,
-  "description": "sloppedia.masseater.dev, the owner's personal encyclopedia written in Markdown and shown in a Wikipedia style.",
+  "description": "masseater.dev/sloppedia, the owner's personal encyclopedia written in Markdown and shown in a Wikipedia style.",
   "type": "module",
   "imports": {
     "#/*": "./src/*"

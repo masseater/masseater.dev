@@ -2,7 +2,7 @@
   "name": "ai-produced",
   "version": "0.0.0",
   "private": true,
-  "description": "ai-produced.masseater.dev, songs the owner's AI made with code alone, played in the browser.",
+  "description": "masseater.dev/ai-produced, songs the owner's AI made with code alone, played in the browser.",
   "type": "module",
   "imports": {
     "#/*": "./src/*"

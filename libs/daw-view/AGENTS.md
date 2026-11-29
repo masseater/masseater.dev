@@ -1,6 +1,6 @@
 # @masseater.dev/daw-view
 
-This workspace draws DAW-style song pages (transport, waveform, tracks, piano roll). The song pages of `apps/ai-produced` (ai-produced.masseater.dev) use it.
+This workspace draws DAW-style song pages (transport, waveform, tracks, piano roll). The song pages of `apps/ai-produced` (masseater.dev/ai-produced) use it.
 
 The page makes the sound. This workspace only shows and plays what the page reports.
 

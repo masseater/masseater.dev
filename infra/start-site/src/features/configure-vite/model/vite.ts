@@ -4,7 +4,7 @@ import { devtools } from "@tanstack/devtools-vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import rsc from "@vitejs/plugin-rsc";
-import { Option, String as Str } from "effect";
+import { Option } from "effect";
 import { defineConfig } from "vite-plus";
 import type { UserConfig } from "vite-plus";
 
@@ -88,23 +88,14 @@ export const effectUiSiteConfig = ({ entry, ...options }: EffectUiSiteOptions): 
     plugins: [tailwindcss(), effectUi({ entry })],
   });
 
-export type HostSiteOptions = Omit<SiteOptions, "basePath">;
-
-const ROOT_ASSETS_FLAG = "--root-assets";
-
 const NOT_FOUND_PATH = "/404";
 
-export const startHostSiteConfig = ({
+export const startPrerenderedSiteConfig = ({
   searchIndexOrigin,
-  assetHeaderArgs,
-  locked,
-}: HostSiteOptions): UserConfig =>
+  ...options
+}: SiteOptions): UserConfig =>
   defineConfig({
-    ...siteConfig({
-      basePath: "",
-      assetHeaderArgs: Str.trim(`${assetHeaderArgs} ${ROOT_ASSETS_FLAG}`),
-      locked,
-    }),
+    ...siteConfig(options),
     plugins: [
       devtools(),
       tailwindcss(),

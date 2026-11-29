@@ -10,7 +10,7 @@ const keepAlive = Layer.succeed(FetchHttpClient.RequestInit, { keepalive: true }
 
 const browserTelemetry = OtlpTracer.layer({
   url: portfolio.traces.url,
-  resource: { serviceName: portfolio.traces.services["ai-produced"] },
+  resource: { serviceName: portfolio.traces.service },
   exportInterval: EXPORT_INTERVAL,
   maxBatchSize: MAX_BATCH,
 }).pipe(

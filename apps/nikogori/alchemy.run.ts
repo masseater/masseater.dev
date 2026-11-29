@@ -4,12 +4,14 @@ import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-provi
 import { Stack } from "alchemy";
 import { Effect } from "effect";
 
-import { APP_NAME, HOST, requireAppPrefix } from "./src/shared/config/index.ts";
+import { APP_NAME, BASE_PATH, requireAppPrefix } from "./src/shared/config/index.ts";
+
+const ZONE = "masseater.dev";
 
 const site = Website.StaticSite("Site", {
   ...ownerSiteDefaults,
   logpush: true,
-  domain: HOST,
+  routes: [{ pattern: `${ZONE}${BASE_PATH}*`, zoneName: ZONE }],
   workersDev: false,
 });
 

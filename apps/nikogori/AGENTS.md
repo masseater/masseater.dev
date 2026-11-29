@@ -1,8 +1,8 @@
 # nikogori
 
-This workspace is `nikogori.masseater.dev`, a static site of pictures the owner's AI drew with code alone. It was split out of the portfolio, and `masseater.dev/nikogori/*` redirects here.
+This workspace is `masseater.dev/nikogori`, a static site of pictures the owner's AI drew with code alone. A Workers route sends `masseater.dev/nikogori*` here and everything else on `masseater.dev` to the portfolio. `nikogori.masseater.dev` redirects here from the zone stack.
 
-Each picture is one page, `pages/<slug>/index.html`, with its preview image at `public/<slug>/thumb.webp`. A page is a canvas drawn by its own module script, and it needs no other file. `pages/index.html` lists the pictures, so add a new picture to that list and to `PAGES` in `src/shared/config/site.ts`.
+Each picture is one page, `pages/nikogori/<slug>/index.html`, with its preview image at `public/nikogori/<slug>/thumb.webp`. The `nikogori/` directories put the build output under the route's path, and `assetsDir` is `nikogori/assets` for the same reason. A page is a canvas drawn by its own module script, and it needs no other file. `pages/nikogori/index.html` lists the pictures, so add a new picture to that list and to `PAGES` in `src/shared/config/site.ts`.
 
 `security-headers/vite` writes `_headers` at build time with one Content-Security-Policy per page, so every page needs its own inline style hashed. Vite moves each module script into `assets/`, so scripts stay `'self'`.
 

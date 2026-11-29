@@ -41,3 +41,20 @@ test("a page with its own permissions gets them instead of the default policy", 
     "  Permissions-Policy: camera=(self)",
     DEFAULT_POLICY,
   ]));
+
+test("a home page under a base directory gets an exact rule that its sub pages do not share", () =>
+  Effect.runPromise(
+    pipe(
+      ["site/index.html", "site/work/index.html"],
+      Arr.map((fileName) => ({ fileName, html: STYLE_HTML })),
+      bundleHeaders({ ...OPTIONS, assetsDir: "site/assets", home: "site" }),
+      Effect.map((file) =>
+        pipe(
+          Str.split("\n")(file),
+          Arr.filter((line) => Str.startsWith("/")(line)),
+        ),
+      ),
+    ),
+  ).then((lines) => {
+    expect(lines).toStrictEqual(["/site/", "/site/work/*", "/site/assets/*"]);
+  }));

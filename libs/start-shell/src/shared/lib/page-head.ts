@@ -29,7 +29,7 @@ export const pageHeadsOf = ({ name, url, titleSeparator }: PageHeadSite): PageHe
   return {
     pageTitle,
     pageHead: ({ title, description, path, type, extra }) => {
-      const canonical = new URL(path, url).href;
+      const canonical = `${url}${path}`;
       return {
         meta: [
           { title: pageTitle(title) },

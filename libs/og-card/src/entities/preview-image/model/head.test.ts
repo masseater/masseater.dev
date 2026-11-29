@@ -3,12 +3,12 @@ import { expect, test } from "vite-plus/test";
 
 import { ogImageMeta, ogImageTags } from "./head.ts";
 
-const IMAGE = { origin: "https://example.test", alt: "Example" } as const;
+const IMAGE = { siteUrl: "https://example.test/site", alt: "Example" } as const;
 
-test("画像の絶対 URL と寸法を og:image に載せる", () => {
+test("サイトの URL の下にある画像の絶対 URL と寸法を og:image に載せる", () => {
   expect(ogImageMeta(IMAGE)).toContainEqual({
     property: "og:image",
-    content: "https://example.test/og.png",
+    content: "https://example.test/site/og.png",
   });
   expect(ogImageMeta(IMAGE)).toContainEqual({
     property: "og:image:width",
