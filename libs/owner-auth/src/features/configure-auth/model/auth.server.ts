@@ -5,7 +5,6 @@ import type { passkey } from "@better-auth/passkey";
 import { betterAuth } from "better-auth";
 import type { Auth } from "better-auth";
 import { jwt } from "better-auth/plugins";
-import { tanstackStartCookies } from "better-auth/tanstack-start";
 
 import { ownerPasskey } from "./passkey.server.ts";
 import type { OwnerPasskeyConfig } from "./passkey.server.ts";
@@ -15,12 +14,7 @@ export interface OwnerAuthOptions {
   baseURL: string;
   database: ReturnType<typeof drizzleAdapter>;
   disabledPaths: string[];
-  plugins: [
-    ReturnType<typeof jwt>,
-    ReturnType<typeof passkey>,
-    ReturnType<typeof mcp>,
-    ReturnType<typeof tanstackStartCookies>,
-  ];
+  plugins: [ReturnType<typeof jwt>, ReturnType<typeof passkey>, ReturnType<typeof mcp>];
   secret: string;
 }
 
@@ -67,7 +61,6 @@ export const createOwnerAuth = ({
         allowUnauthenticatedClientRegistration: true,
         clientRegistrationDefaultApplicationType: "infer",
       }),
-      tanstackStartCookies(),
     ],
     secret,
   });

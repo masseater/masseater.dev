@@ -40,6 +40,8 @@ export const Icon = <Msg>({
         Arr.map(([tag, attrs]) =>
           Match.value(tag).pipe(
             Match.when("circle", () => html.circle.attrs(attributesOf(attrs))),
+            Match.when("line", () => html.line.attrs(attributesOf(attrs))),
+            Match.when("rect", () => html.rect.attrs(attributesOf(attrs))),
             Match.orElse(() => html.path.attrs(attributesOf(attrs))),
           ),
         ),

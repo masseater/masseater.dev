@@ -1,1 +1,2 @@
-export { MosaicSwitcher } from "./ui/mosaic-switcher.tsx";
+/** @stability experimental */
+export { MosaicSwitcher } from "./ui/mosaic-switcher.ts";

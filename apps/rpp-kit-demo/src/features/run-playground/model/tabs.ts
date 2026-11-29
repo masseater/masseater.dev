@@ -1,51 +1,28 @@
-import { useAtom } from "@effect/atom-react";
-import { Option, pipe } from "effect";
-import { Atom } from "effect/reactivity";
-import { useCallback } from "react";
-import type { KeyboardEvent } from "react";
+import { Option, Schema, pipe } from "effect";
 
-export type SourceTab = "main" | "rpp";
+/** @stability experimental */
+export const SourceTab = Schema.Literals(["main", "rpp"]);
 
-export type Tabs<Tab> = readonly [Tab, (tab: Tab) => void];
+/** @stability experimental */
+export type SourceTabValue = typeof SourceTab.Type;
 
-const sourceTabAtom = Atom.make<SourceTab>("main").pipe(Atom.keepAlive);
+const OTHER: Readonly<Record<SourceTabValue, SourceTabValue>> = { main: "rpp", rpp: "main" };
 
-export const useSourceTab = (): Tabs<SourceTab> => useAtom(sourceTabAtom);
+const other = (current: SourceTabValue): SourceTabValue => OTHER[current];
 
-const OTHER: Readonly<Record<SourceTab, SourceTab>> = { main: "rpp", rpp: "main" };
-
-const other = (current: SourceTab): SourceTab => OTHER[current];
-
-const KEYS: ReadonlyMap<string, (current: SourceTab) => SourceTab> = new Map([
+const KEYS: ReadonlyMap<string, (current: SourceTabValue) => SourceTabValue> = new Map([
   ["ArrowLeft", other],
   ["ArrowRight", other],
-  ["Home", (): SourceTab => "main"],
-  ["End", (): SourceTab => "rpp"],
+  ["Home", (): SourceTabValue => "main"],
+  ["End", (): SourceTabValue => "rpp"],
 ]);
 
-const focusTab = (from: HTMLElement, tab: SourceTab): void => {
+/** @stability experimental */
+export const tabAfterKey = ({
+  key,
+  current,
+}: Readonly<{ key: string; current: SourceTabValue }>): Option.Option<SourceTabValue> =>
   pipe(
-    Option.fromNullishOr(from.parentElement),
-    Option.flatMapNullishOr((list) => list.querySelector<HTMLElement>(`[data-tab="${tab}"]`)),
-    Option.map((button) => {
-      button.focus();
-      return button;
-    }),
+    Option.fromNullishOr(KEYS.get(key)),
+    Option.map((step) => step(current)),
   );
-};
-
-export const useTabKeys = (): ((event: KeyboardEvent<HTMLButtonElement>) => void) => {
-  const [tab, setTab] = useSourceTab();
-  return useCallback(
-    (event: KeyboardEvent<HTMLButtonElement>) => {
-      const next = Option.map(Option.fromNullishOr(KEYS.get(event.key)), (step) => step(tab));
-      if (Option.isNone(next)) {
-        return;
-      }
-      event.preventDefault();
-      setTab(next.value);
-      focusTab(event.currentTarget, next.value);
-    },
-    [tab, setTab],
-  );
-};

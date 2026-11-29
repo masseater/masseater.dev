@@ -5,6 +5,7 @@ import type { HtmlElement } from "#/shared/lib/element-types.ts";
 import { FollowViewportPointer } from "#/shared/lib/pointer-mounts.ts";
 
 import { Backdrop } from "./backdrop.ts";
+import { PortfolioHeader } from "./portfolio-header.ts";
 
 const POINTER_FOLLOWER = FollowViewportPointer();
 
@@ -21,5 +22,6 @@ export const SiteStage = <Msg>({
         .class("stage fixed inset-0 -z-10")
         .attr("data-stage-layer", "")
         .children(Backdrop(html)),
+      PortfolioHeader(html),
       children,
     );

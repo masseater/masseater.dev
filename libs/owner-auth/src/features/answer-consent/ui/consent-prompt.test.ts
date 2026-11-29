@@ -1,6 +1,6 @@
 import { HtmlLocator, HtmlScene } from "@effect/ui/html/testing";
 import { assert, it } from "@effect/vitest";
-import { Array as Arr, Effect, pipe } from "effect";
+import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import { AnswerConsent } from "./answer-consent.ts";
 import { ConsentPromptMessage } from "./consent-prompt-message.ts";
@@ -9,8 +9,8 @@ import { ConsentPromptNoDeps } from "./consent-prompt.ts";
 const PROPS = {
   scope: "記憶の読み書きを許可します",
   clientId: "kXwPqLmNoRsTuVyZ",
-  redirectUri: "https://claude.ai/api/mcp/auth_callback",
-  requestedScope: "openid profile",
+  redirectUri: Option.some("https://claude.ai/api/mcp/auth_callback"),
+  requestedScope: Option.some("openid profile"),
 } as const;
 
 const ALLOW = HtmlLocator.role("button", { name: "許可する" });

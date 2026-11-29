@@ -8,31 +8,22 @@
     "#/*": "./src/*"
   },
   "dependencies": {
-    "@effect/atom-react": "catalog:stack",
+    "@effect/ui": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
+    "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/nimado": "workspace:*",
-    "@masseater.dev/start-shell": "workspace:*",
     "@masseater.dev/ui": "workspace:*",
-    "@tanstack/react-query": "catalog:stack",
-    "@tanstack/react-router": "catalog:",
-    "@tanstack/react-start": "catalog:stack",
     "effect": "catalog:stack",
-    "react": "catalog:",
-    "react-dom": "catalog:",
     "security-headers": "workspace:*",
-    "tailwindcss": "catalog:stack",
-    "tw-animate-css": "catalog:"
+    "tailwindcss": "catalog:stack"
   },
   "devDependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
     "@cloudflare/workers-types": "catalog:",
     "@effect/tsgo": "catalog:stack",
     "@masseater.dev/start-site": "workspace:*",
-    "@types/react": "catalog:",
-    "@types/react-dom": "catalog:",
-    "@vitejs/plugin-react": "catalog:",
-    "@vitejs/plugin-rsc": "catalog:",
     "alchemy": "catalog:stack",
+    "lapse": "workspace:*",
     "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"

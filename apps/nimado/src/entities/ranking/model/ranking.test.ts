@@ -2,10 +2,12 @@ import { DayViews, Table } from "@masseater.dev/nimado";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 
+import { AppRoute } from "#/shared/config/index.ts";
+
 import { windowOf } from "./period.ts";
 import { gains, growth, rank, totals } from "./ranking.ts";
 import type { Ranked } from "./ranking.ts";
-import { rankingSearch, usableSearch } from "./search.ts";
+import { usableSearch } from "./search.ts";
 
 const decodeTable = Schema.decodeUnknownOption(Schema.fromJsonString(Table));
 const decodeDay = Schema.decodeUnknownOption(Schema.fromJsonString(DayViews));
@@ -67,8 +69,11 @@ describe("rank", () => {
 describe("usableSearch", () => {
   it("YouTube の値が無い間は、どの並び順を選んでもニコニコの再生数順にする", () => {
     expect(
-      usableSearch({ search: rankingSearch({ sort: "nico-lead", period: "7" }), youtube: false }),
-    ).toStrictEqual(rankingSearch({ sort: "nico", period: "7" }));
+      usableSearch({
+        search: AppRoute.Ranking({ search: { sort: "nico-lead", period: "7" } }).search,
+        youtube: false,
+      }),
+    ).toStrictEqual(AppRoute.Ranking({ search: { sort: "nico", period: "7" } }).search);
   });
 });
 
@@ -97,7 +102,7 @@ describe("windowOf", () => {
   it("決まった長さの期間は最新の日で終わる", () => {
     expect(
       windowOf({
-        search: rankingSearch({ period: "7" }),
+        search: AppRoute.Ranking({ search: { period: "7" } }).search,
         dates: ["2026-11-01", "2026-11-09", "2026-11-02"],
       }),
     ).toStrictEqual(Option.some({ start: "2026-11-02", end: "2026-11-09" }));
@@ -106,7 +111,7 @@ describe("windowOf", () => {
   it("期間指定で日を選んでいなければ、ある日の最初から最後までにする", () => {
     expect(
       windowOf({
-        search: rankingSearch({ period: "custom" }),
+        search: AppRoute.Ranking({ search: { period: "custom" } }).search,
         dates: ["2026-11-05", "2026-11-01", "2026-11-09"],
       }),
     ).toStrictEqual(Option.some({ start: "2026-11-01", end: "2026-11-09" }));
@@ -115,7 +120,9 @@ describe("windowOf", () => {
   it("終わりが始まりより前の期間指定は受け付けない", () => {
     expect(
       windowOf({
-        search: rankingSearch({ period: "custom", from: "2026-11-09", to: "2026-11-02" }),
+        search: AppRoute.Ranking({
+          search: { period: "custom", from: "2026-11-09", to: "2026-11-02" },
+        }).search,
         dates: [],
       }),
     ).toStrictEqual(Option.none());

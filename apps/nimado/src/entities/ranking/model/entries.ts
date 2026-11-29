@@ -1,29 +1,22 @@
-import type { Meta, PlatformName } from "@masseater.dev/nimado";
-import { useQueries, useQuery } from "@tanstack/react-query";
-import type { QueryStatus } from "@tanstack/react-query";
+import type { DayViews, Meta, PlatformName, Table } from "@masseater.dev/nimado";
 import { Array as Arr, Option, Record, pipe } from "effect";
 
-import { dayQuery, tableQuery } from "#/shared/api/index.ts";
-import type { DayValue, TableValue } from "#/shared/api/index.ts";
+import type { RankingSearch } from "#/shared/config/index.ts";
 
 import { covers, windowOf } from "./period.ts";
 import type { Window } from "./period.ts";
 import { gains, growth, rank, totals } from "./ranking.ts";
 import type { Ranked } from "./ranking.ts";
-import type { RankingSearch } from "./search.ts";
+
+export type MetaValue = typeof Meta.Type;
+export type TableValue = typeof Table.Type;
+export type DayValue = typeof DayViews.Type;
 
 export type Entries =
-  | Readonly<{ status: "pending" }>
-  | Readonly<{ status: "error" }>
   | Readonly<{ status: "short" }>
   | Readonly<{ status: "success"; entries: readonly Ranked[] }>;
 
-type Loaded<Value> =
-  | Readonly<{ status: "pending" }>
-  | Readonly<{ status: "error" }>
-  | Readonly<{ status: "success"; data: Value }>;
-
-export type MetaValue = typeof Meta.Type;
+export type DayRequest = Readonly<{ platform: PlatformName; date: string }>;
 
 interface Period {
   readonly window: Option.Option<Window>;
@@ -33,14 +26,17 @@ interface Period {
 const PLATFORMS: readonly PlatformName[] = ["nico", "youtube"];
 const PAIR = 2;
 
+export const datesOf = (meta: MetaValue): readonly string[] =>
+  pipe([...meta.days.nico, ...meta.days.youtube], Arr.dedupe);
+
+export const hasYoutube = (meta: MetaValue): boolean =>
+  Arr.isReadonlyArrayNonEmpty(meta.days.youtube);
+
 const periodOf = ({
   meta,
   search,
 }: Readonly<{ meta: MetaValue; search: RankingSearch }>): Period => {
-  const window = windowOf({
-    search,
-    dates: pipe([...meta.days.nico, ...meta.days.youtube], Arr.dedupe),
-  });
+  const window = windowOf({ search, dates: datesOf(meta) });
   const platforms = Option.match(window, {
     onNone: (): readonly PlatformName[] => [],
     onSome: (range) =>
@@ -52,47 +48,23 @@ const periodOf = ({
   return { window, platforms };
 };
 
-const dayQueries = ({ window, platforms }: Period): readonly ReturnType<typeof dayQuery>[] =>
+const requestsOf = ({ window, platforms }: Period): readonly DayRequest[] =>
   pipe(
     Option.toArray(window),
     Arr.flatMap(({ start, end }) =>
       pipe(
         platforms,
         Arr.flatMap((platform) => [
-          dayQuery({ platform, date: start }),
-          dayQuery({ platform, date: end }),
+          { platform, date: start },
+          { platform, date: end },
         ]),
       ),
     ),
   );
 
-const combine = <Value>(
-  results: readonly Readonly<{ status: Loaded<Value>["status"]; data: Value | undefined }>[],
-): Loaded<readonly Value[]> => {
-  if (
-    pipe(
-      results,
-      Arr.some(({ status }) => status === "error"),
-    )
-  ) {
-    return { status: "error" };
-  }
-  if (
-    pipe(
-      results,
-      Arr.some(({ status }) => status === "pending"),
-    )
-  ) {
-    return { status: "pending" };
-  }
-  return {
-    status: "success",
-    data: pipe(
-      results,
-      Arr.flatMap(({ data }) => Option.toArray(Option.fromNullishOr(data))),
-    ),
-  };
-};
+export const dayRequests = (
+  input: Readonly<{ meta: MetaValue; search: RankingSearch }>,
+): readonly DayRequest[] => requestsOf(periodOf(input));
 
 const periodEntries = ({
   table,
@@ -117,17 +89,18 @@ const periodEntries = ({
   });
 };
 
-const entriesOf = ({
+export const entriesOf = ({
+  meta,
   search,
-  period,
   table,
   days,
 }: Readonly<{
+  meta: MetaValue;
   search: RankingSearch;
-  period: Period;
   table: TableValue;
   days: readonly DayValue[];
 }>): Entries => {
+  const period = periodOf({ meta, search });
   if (search.period !== "all" && Arr.isReadonlyArrayEmpty(period.platforms)) {
     return { status: "short" };
   }
@@ -139,24 +112,4 @@ const entriesOf = ({
     status: "success",
     entries: rank({ entries, sort: search.sort, kind: search.kind, query: search.query }),
   };
-};
-
-const unsettled = (statuses: readonly QueryStatus[]): Exclude<QueryStatus, "success"> => {
-  if (Arr.contains(statuses, "error")) {
-    return "error";
-  }
-  return "pending";
-};
-
-export const useEntries = ({
-  meta,
-  search,
-}: Readonly<{ meta: MetaValue; search: RankingSearch }>): Entries => {
-  const period = periodOf({ meta, search });
-  const table = useQuery(tableQuery);
-  const days = combine<DayValue>(useQueries({ queries: dayQueries(period) }));
-  if (table.status === "success" && days.status === "success") {
-    return entriesOf({ search, period, table: table.data, days: days.data });
-  }
-  return { status: unsettled([table.status, days.status]) };
 };

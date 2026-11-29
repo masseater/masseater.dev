@@ -4,30 +4,19 @@ import {
   deployCheckedBy,
   rejectsUnauthenticated,
 } from "@masseater.dev/cloudflare-account/run-tasks";
+import { plover } from "@masseater.dev/plover/vite";
 import tailwindcss from "@tailwindcss/vite";
-import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import viteReact from "@vitejs/plugin-react";
-import rsc from "@vitejs/plugin-rsc";
 import { lapse } from "lapse";
 import { defineConfig } from "vite-plus";
 import type { PluginOption } from "vite-plus";
 
-import { MCP_URL } from "./src/shared/config/index.ts";
+import { MCP_URL } from "./src/shared/config/site.ts";
 
 const appPlugins = (mode: string): PluginOption[] => {
   if (mode === "test") {
     return [];
   }
-  return [
-    tailwindcss(),
-    tanstackStart({
-      srcDirectory: "src/app",
-      router: { routeTreeFileHeader: [] },
-      rsc: { enabled: true },
-    }),
-    rsc(),
-    viteReact(),
-  ];
+  return [tailwindcss(), plover()];
 };
 
 export default defineConfig(({ mode }) => ({

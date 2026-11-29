@@ -1,6 +1,8 @@
 import { Array as Arr, DateTime, Option, Order, String as Str, pipe } from "effect";
 
-import type { PeriodValue, RankingSearch } from "./search.ts";
+import type { RankingSearch } from "#/shared/config/index.ts";
+
+import type { PeriodValue } from "./search.ts";
 
 export interface Window {
   readonly start: string;
@@ -52,11 +54,13 @@ const earliest = (dates: readonly string[]): Option.Option<string> =>
     onNonEmpty: (all) => Option.some(Arr.min(all, Order.String)),
   });
 
-const orElse = (chosen: string, fallback: Option.Option<string>): string =>
+const NO_DATE = "";
+
+const orElse = (chosen: string | undefined, fallback: Option.Option<string>): string =>
   pipe(
-    Option.liftPredicate(chosen, Str.isNonEmpty),
+    Option.fromNullishOr(chosen),
     Option.orElse(() => fallback),
-    Option.getOrElse(() => chosen),
+    Option.getOrElse(() => NO_DATE),
   );
 
 export const customRange = ({ search, dates }: Input): Window => ({

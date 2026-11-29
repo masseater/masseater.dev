@@ -18,4 +18,5 @@ export const prerender = [
   AppRoute.print(AppRoute.Extract()),
   AppRoute.print(AppRoute.Measurements()),
   AppRoute.print(AppRoute.OcrEngines()),
+  AppRoute.print(AppRoute.NotFound()),
 ];

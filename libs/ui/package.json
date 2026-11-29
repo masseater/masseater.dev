@@ -30,7 +30,6 @@
     "./table-class": "./src/shared/lib/table-class.ts",
     "./table": "./src/shared/ui/table/index.ts",
     "./theme.css": "./src/app/theme.css",
-    "./titled": "./src/shared/ui/titled.tsx",
     "./to-wavy-letters": "./src/shared/lib/to-wavy-letters.ts",
     "./view-transition.css": "./src/app/view-transition.css",
     "./web-analytics": "./src/shared/lib/web-analytics.ts"

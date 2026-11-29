@@ -1,53 +1,57 @@
-import { useQueries, useQuery, useSuspenseQuery } from "@tanstack/react-query";
-import { getRouteApi } from "@tanstack/react-router";
 import { assignedTiles } from "@thumb-mosaic/mosaic";
-import { Array, Option, pipe } from "effect";
+import { Array, Effect, Option, pipe } from "effect";
+import type { HttpClient } from "effect/http";
 
-import { mosaicQuery, tileChunkQuery, tilesQuery } from "#/entities/mosaic/api/queries.ts";
-import type { TileList } from "#/entities/mosaic/api/queries.ts";
+import type { FileUnavailable } from "#/entities/mosaic/api/file-unavailable.ts";
+import { tilesFile } from "#/entities/mosaic/api/load-tiles.ts";
+import { tileChunkPath, tilesPath } from "#/entities/mosaic/api/paths.ts";
+import type { TileList } from "#/entities/mosaic/api/paths.ts";
 import { variantOf } from "#/entities/mosaic/lib/files.ts";
 import type { Visit } from "#/entities/mosaic/lib/files.ts";
 
-const NO_TILES: TileList = [];
+export type TilePath = Readonly<{ path: string }>;
+
 const FIRST = 0;
 const NEXT = 1;
 
-const route = getRouteApi("/$slug");
-
-const useVisit = (): Visit => {
-  const { slug } = route.useParams();
-  const { seed, choice } = route.useLoaderData();
-  return { slug, seed, choice, mosaic: useSuspenseQuery(mosaicQuery(slug)).data };
-};
-
-export const useTiles = (): TileList => {
-  const visit = useVisit();
-  const variants = Array.range(FIRST, visit.mosaic.variants.length - NEXT);
-  return useQueries({
-    queries: pipe(
-      variants,
-      Array.map((variant) => tilesQuery({ ...visit, variant })),
-    ),
-    combine: (results) =>
-      assignedTiles({
-        choice: visit.choice,
-        lists: pipe(
-          results,
-          Array.map((result) => result.data ?? NO_TILES),
-        ),
-      }),
-  });
-};
-
-export const useTile = (index: Option.Option<number>): Option.Option<TileList[number]> => {
-  const visit = useVisit();
-  const at = Option.getOrElse(index, () => FIRST);
-  const query = useQuery({
-    ...tileChunkQuery({ ...visit, variant: variantOf({ visit, index: at }), index: at }),
-    enabled: Option.isSome(index),
-  });
-  return pipe(
-    index,
-    Option.flatMap((found) => Array.get(query.data ?? NO_TILES, found % visit.mosaic.chunk.size)),
+export const variantTilePaths = (visit: Visit): readonly TilePath[] =>
+  pipe(
+    Array.range(FIRST, visit.mosaic.variants.length - NEXT),
+    Array.map((variant) => ({ path: tilesPath({ ...visit, variant }) })),
   );
-};
+
+export const visitTiles = ({
+  visit,
+  lists,
+}: Readonly<{ visit: Visit; lists: readonly TileList[] }>): TileList =>
+  assignedTiles({ choice: visit.choice, lists });
+
+export const tileChunkPaths = ({
+  visit,
+  selection,
+}: Readonly<{ visit: Visit; selection: Option.Option<number> }>): readonly TilePath[] =>
+  pipe(
+    selection,
+    Option.map((index) => ({
+      path: tileChunkPath({ ...visit, variant: variantOf({ visit, index }), index }),
+    })),
+    Option.toArray,
+  );
+
+export const tileInChunk = ({
+  visit,
+  chunk,
+  index,
+}: Readonly<{ visit: Visit; chunk: TileList; index: number }>): Option.Option<TileList[number]> =>
+  Array.get(chunk, index % visit.mosaic.chunk.size);
+
+/** @stability experimental */
+export const loadAssignedTiles = (
+  visit: Visit,
+): Effect.Effect<TileList, FileUnavailable, HttpClient.HttpClient> =>
+  Effect.map(
+    Effect.forEach(variantTilePaths(visit), ({ path }) => tilesFile(path), {
+      concurrency: "unbounded",
+    }),
+    (lists) => visitTiles({ visit, lists }),
+  );

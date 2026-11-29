@@ -1,0 +1,237 @@
+import type { View } from "@effect/ui";
+import type { Html } from "@effect/ui/html";
+import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Array as Arr, Option, pipe } from "effect";
+
+import { pointsOf, toPercentPoints } from "#/entities/benchmark/lib/format.ts";
+import {
+  AXIS_FONT,
+  DetailCard,
+  FULL_PERCENT,
+  HALF_CAP,
+  MARK_RADIUS,
+  ORIGIN,
+  PERCENT_SCALE,
+  PlotFrame,
+  REFERENCE_COLOR,
+  across,
+  axisTicks,
+  percentOf,
+  sideAwayFrom,
+  ticksOf,
+  verticalGrid,
+} from "#/entities/benchmark/ui/plot/index.ts";
+import type { Detail, Hover } from "#/entities/benchmark/ui/plot/index.ts";
+
+import type { ChartRow } from "./chart-row.ts";
+
+const LABEL_WIDTH = 104;
+const VALUE_WIDTH = 48;
+const ROW_HEIGHT = 36;
+const AXIS_HEIGHT = 32;
+const BAR_SIZE = 14;
+const HALF = 2;
+const LABEL_GAP = "-8";
+const VALUE_GAP = "8";
+const HOVER_OPACITY = "0.5";
+const HIDDEN_OPACITY = "0";
+const NEXT_ROW = 1;
+
+const INSET = { top: ORIGIN, right: VALUE_WIDTH, bottom: AXIS_HEIGHT, left: LABEL_WIDTH } as const;
+
+type Interval = Readonly<{ lower: number; upper: number }>;
+
+type BarPoint = Readonly<{
+  key: string;
+  label: string;
+  color: string;
+  value: number;
+  detail: Detail;
+  interval: Option.Option<Interval>;
+}>;
+
+const toPoint = (row: ChartRow): readonly BarPoint[] => {
+  if (row.status === "unsupported") {
+    return [];
+  }
+  const base = {
+    key: row.key,
+    label: row.label,
+    color: row.color,
+    value: toPercentPoints(row.ratio),
+    detail: row.detail,
+  };
+  if (row.status === "point") {
+    return [{ ...base, interval: Option.none() }];
+  }
+  return [
+    {
+      ...base,
+      interval: Option.some({
+        lower: toPercentPoints(row.interval.lower),
+        upper: toPercentPoints(row.interval.upper),
+      }),
+    },
+  ];
+};
+
+const toPoints = (rows: readonly ChartRow[]): readonly BarPoint[] =>
+  pipe(
+    rows,
+    Arr.flatMap((row) => toPoint(row)),
+  );
+
+const describe = ({
+  points,
+  title,
+}: Readonly<{ points: readonly BarPoint[]; title: string }>): string =>
+  `${title}: ${pipe(
+    points,
+    Arr.map(({ label, value }) => `${label} ${pointsOf(value)}`),
+    Arr.join("、"),
+  )}`;
+
+const position = across(PERCENT_SCALE);
+
+const centerOf = (index: number): number => index * ROW_HEIGHT + ROW_HEIGHT / HALF;
+
+const whisker = <Msg>({
+  html,
+  center,
+  interval,
+}: Readonly<{ html: Html.H<Msg>; center: number; interval: Interval }>): View.Children<
+  Msg,
+  never
+> => {
+  const lower = percentOf(position(interval.lower));
+  const upper = percentOf(position(interval.upper));
+  const line = html.line.attrs({ stroke: REFERENCE_COLOR });
+  const top = String(center - HALF_CAP);
+  const bottom = String(center + HALF_CAP);
+  return [
+    line.key("span").attrs({ x1: lower, x2: upper, y1: String(center), y2: String(center) }),
+    html.line
+      .key("lower")
+      .attrs({ stroke: REFERENCE_COLOR, x1: lower, x2: lower, y1: top, y2: bottom }),
+    html.line
+      .key("upper")
+      .attrs({ stroke: REFERENCE_COLOR, x1: upper, x2: upper, y1: top, y2: bottom }),
+  ];
+};
+
+const highlightOf = <Msg>({ hover, key }: Readonly<{ hover: Hover<Msg>; key: string }>): string => {
+  if (Option.contains(hover.active, key)) {
+    return HOVER_OPACITY;
+  }
+  return HIDDEN_OPACITY;
+};
+
+const row = <Msg>({
+  html,
+  point,
+  index,
+  hover,
+}: Readonly<{
+  html: Html.H<Msg>;
+  point: BarPoint;
+  index: number;
+  hover: Hover<Msg>;
+}>): Html.SvgElement<Msg, never, SVGGElement, "g"> => {
+  const center = centerOf(index);
+  const width = percentOf(position(Math.max(ORIGIN, point.value)));
+  const text = html.svgText.class("fill-muted-foreground").attrs({
+    "font-size": AXIS_FONT,
+    y: String(center),
+    "dominant-baseline": "central",
+  });
+  return html.g
+    .key(point.key)
+    .on("mouseenter", hover.onEnter(point.key))
+    .on("mouseleave", hover.onLeave)
+    .children(
+      html.rect.class("fill-muted").attrs({
+        x: String(ORIGIN),
+        y: String(index * ROW_HEIGHT),
+        width: "100%",
+        height: String(ROW_HEIGHT),
+        "fill-opacity": highlightOf({ hover, key: point.key }),
+      }),
+      html.rect.attrs({
+        x: String(ORIGIN),
+        y: String(center - BAR_SIZE / HALF),
+        width,
+        height: String(BAR_SIZE),
+        rx: MARK_RADIUS,
+        fill: point.color,
+      }),
+      ...Option.match(point.interval, {
+        onNone: () => [],
+        onSome: (interval) => whisker({ html, center, interval }),
+      }),
+      text.attrs({ x: String(ORIGIN), dx: LABEL_GAP, "text-anchor": "end" }).children(point.label),
+      text.attrs({ x: "100%", dx: VALUE_GAP }).children(pointsOf(point.value)),
+    );
+};
+
+const cardOf = <Msg>({
+  html,
+  points,
+  hover,
+}: Readonly<{
+  html: Html.H<Msg>;
+  points: readonly BarPoint[];
+  hover: Hover<Msg>;
+}>): View.Children<Msg, never> =>
+  pipe(
+    hover.active,
+    Option.flatMap((key) => Arr.findFirstIndex(points, (point) => point.key === key)),
+    Option.flatMap((index) =>
+      Option.map(Arr.get(points, index), (point) => ({
+        detail: point.detail,
+        y: ((index + NEXT_ROW) / points.length) * FULL_PERCENT,
+      })),
+    ),
+    Option.map(({ detail, y }) =>
+      DetailCard({ html, detail, side: sideAwayFrom({ x: ORIGIN, y }) }),
+    ),
+    Option.toArray,
+  );
+
+/** @stability experimental */
+export const BarChart = <Msg>({
+  html,
+  rows,
+  title,
+  hover,
+}: Readonly<{
+  html: Html.H<Msg>;
+  rows: readonly ChartRow[];
+  title: string;
+  hover: Hover<Msg>;
+}>): HtmlElement<Msg, "div"> => {
+  const points = toPoints(rows);
+  const ticks = pipe(
+    ticksOf(PERCENT_SCALE),
+    Arr.map((tick) => ({ position: position(tick), text: String(tick) })),
+  );
+  const positions = pipe(
+    ticks,
+    Arr.map((tick) => tick.position),
+  );
+  const rowMarks = pipe(
+    points,
+    Arr.map((point, index) => row({ html, point, index, hover })),
+  );
+  return PlotFrame({
+    html,
+    inset: INSET,
+    size: { kind: "rows", height: points.length * ROW_HEIGHT + AXIS_HEIGHT },
+    label: describe({ points, title }),
+    marks: [
+      ...verticalGrid({ html, positions }),
+      ...rowMarks,
+      ...axisTicks({ html, ticks, side: "bottom" }),
+    ],
+    overlay: cardOf({ html, points, hover }),
+  });
+};

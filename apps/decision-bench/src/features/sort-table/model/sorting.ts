@@ -1,6 +1,5 @@
-import { useAtomSet, useAtomValue } from "@effect/atom-react";
-import { Array, Order, pipe } from "effect";
-import { Atom } from "effect/reactivity";
+import { UiSchema } from "@effect/ui";
+import { Array as Arr, Order, Schema, pipe } from "effect";
 
 export type SortDirection = "asc" | "desc" | "none";
 
@@ -13,45 +12,47 @@ export type TableColumn<Row> = Readonly<{
 
 export const LABEL_ID = "label";
 
-export type Sort =
-  | Readonly<{ status: "default" }>
-  | Readonly<{ status: "sorted"; column: string; direction: Exclude<SortDirection, "none"> }>;
+/** @stability experimental */
+export const Sort = UiSchema.TaggedEnum({
+  Unsorted: {},
+  Sorted: { column: Schema.String, direction: Schema.Literals(["asc", "desc"]) },
+});
 
-const DEFAULT_SORT: Sort = { status: "default" };
+export type SortState = typeof Sort.Type;
 
-const sortAtom = Atom.family((_table: string) => Atom.make<Sort>(DEFAULT_SORT));
+/** @stability experimental */
+export const SortTables = Schema.Record(Schema.String, Sort);
 
-const nextSort = ({ current, column }: Readonly<{ current: Sort; column: string }>): Sort => {
-  if (current.status === "default" || current.column !== column) {
-    return { status: "sorted", column, direction: "desc" };
-  }
-  if (current.direction === "desc") {
-    return { status: "sorted", column, direction: "asc" };
-  }
-  return DEFAULT_SORT;
-};
+export const nextSort = ({
+  current,
+  column,
+}: Readonly<{ current: SortState; column: string }>): SortState =>
+  Sort.match(current, {
+    Unsorted: () => Sort.Sorted({ column, direction: "desc" }),
+    Sorted: (sorted) => {
+      if (sorted.column !== column) {
+        return Sort.Sorted({ column, direction: "desc" });
+      }
+      if (sorted.direction === "desc") {
+        return Sort.Sorted({ column, direction: "asc" });
+      }
+      return Sort.Unsorted();
+    },
+  });
 
 export const directionOf = ({
   sort,
   column,
-}: Readonly<{ sort: Sort; column: string }>): SortDirection => {
-  if (sort.status === "default" || sort.column !== column) {
-    return "none";
-  }
-  return sort.direction;
-};
-
-export const useSort = (table: string): Sort => useAtomValue(sortAtom(table));
-
-export type SortEvent = Readonly<{ currentTarget: Readonly<{ value: string }> }>;
-
-export const useSortClick = (table: string): ((event: SortEvent) => void) => {
-  const current = useSort(table);
-  const set = useAtomSet(sortAtom(table));
-  return (event) => {
-    set(nextSort({ current, column: event.currentTarget.value }));
-  };
-};
+}: Readonly<{ sort: SortState; column: string }>): SortDirection =>
+  Sort.match(sort, {
+    Unsorted: (): SortDirection => "none",
+    Sorted: (sorted): SortDirection => {
+      if (sorted.column !== column) {
+        return "none";
+      }
+      return sorted.direction;
+    },
+  });
 
 const orderOf = <Row>({
   column,
@@ -68,8 +69,8 @@ const orderOf = <Row>({
   return Order.combineAll(
     pipe(
       columns,
-      Array.filter(({ id }) => id === column),
-      Array.map(({ sortValue }) => Order.mapInput(Order.Number, sortValue)),
+      Arr.filter(({ id }) => id === column),
+      Arr.map(({ sortValue }) => Order.mapInput(Order.Number, sortValue)),
     ),
   );
 };
@@ -81,16 +82,17 @@ export const sortRows = <Row>({
   labelOf,
 }: Readonly<{
   rows: readonly Row[];
-  sort: Sort;
+  sort: SortState;
   columns: readonly TableColumn<Row>[];
   labelOf: (row: Row) => string;
-}>): readonly Row[] => {
-  if (sort.status === "default") {
-    return rows;
-  }
-  const order = orderOf({ column: sort.column, columns, labelOf });
-  if (sort.direction === "asc") {
-    return Array.sort(rows, order);
-  }
-  return Array.sort(rows, Order.flip(order));
-};
+}>): readonly Row[] =>
+  Sort.match(sort, {
+    Unsorted: () => rows,
+    Sorted: ({ column, direction }) => {
+      const order = orderOf({ column, columns, labelOf });
+      if (direction === "asc") {
+        return Arr.sort(rows, order);
+      }
+      return Arr.sort(rows, Order.flip(order));
+    },
+  });

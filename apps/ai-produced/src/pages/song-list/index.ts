@@ -1,2 +1,4 @@
+/** @stability experimental */
 export { songListHead } from "./model/head.ts";
-export { SongListPage } from "./ui/song-list-page.tsx";
+/** @stability experimental */
+export { SongListView } from "./ui/song-list-view.ts";
