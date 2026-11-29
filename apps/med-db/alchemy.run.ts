@@ -1,11 +1,11 @@
-import { AnalyticsEngine, R2, Website, Workers } from "@alchemy.run/cloudflare";
+import { AnalyticsEngine, Website, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
 import { authSite } from "@masseater.dev/cloudflare-account/auth-site";
-import { JAPAN_BUCKET_HINT, JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
+import { JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
 import { japanDatabase } from "@masseater.dev/cloudflare-account/japan-database";
+import { publicSiteBucket } from "@masseater.dev/cloudflare-account/public-site-bucket";
 import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
-import { RemovalPolicy, Stack } from "alchemy";
-import { map } from "alchemy/Output";
+import { Stack } from "alchemy";
 import { Effect, Option } from "effect";
 
 import { APP_NAME, requireAppPrefix } from "./src/shared/config/app-name.ts";
@@ -40,15 +40,6 @@ export type WebEnv = InferEnv<ReturnType<typeof web>>;
 
 type Site = Effect.Success<ReturnType<typeof web>>;
 
-const SITE_DOMAINS = [{ name: SITE_HOST }];
-
-const pages = Effect.fn("pages")(function* pages(site: Site) {
-  return yield* R2.Bucket("Pages", {
-    locationHint: JAPAN_BUCKET_HINT,
-    domains: site.domain.pipe(map(() => SITE_DOMAINS)),
-  }).pipe(RemovalPolicy.protect());
-});
-
 const publicApp = Website.StaticSite("PublicApp", {
   command: "vp build --mode public",
   outdir: "dist/public",
@@ -58,7 +49,10 @@ const publicApp = Website.StaticSite("PublicApp", {
 });
 
 const publisher = Effect.fn("publisher")(function* publisher(DB: Database, site: Site) {
-  const PAGES = yield* pages(site);
+  const { bucket: PAGES, tags } = yield* publicSiteBucket("Pages", {
+    hosts: [SITE_HOST],
+    after: site.domain,
+  });
   return yield* Workers.Worker("Publisher", {
     limits: { cpuMs: 1000 },
     main: "./src/app/publisher.ts",
@@ -66,6 +60,7 @@ const publisher = Effect.fn("publisher")(function* publisher(DB: Database, site:
     placement: JAPAN_PLACEMENT,
     workersDev: false,
     crons: [PUBLISH_CRON],
+    tags,
     env: { CF_BEACON_TOKEN, DB, PAGES },
   });
 });

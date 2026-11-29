@@ -21,11 +21,13 @@
     "./app-name": "./src/features/name-app/index.ts",
     "./japan": "./src/shared/config/index.ts",
     "./japan-database": "./src/features/relocate-database/index.ts",
-    "./japan-bucket": "./src/shared/api/index.ts"
+    "./japan-bucket": "./src/shared/api/index.ts",
+    "./public-site-bucket": "./src/features/publish-site-bucket/index.ts"
   },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
     "@distilled.cloud/cloudflare": "catalog:stack",
+    "@masseater.dev/exposure-protocol": "workspace:*",
     "@masseater.dev/owner-stack": "workspace:*",
     "@r_masseater/workers-tracing": "workspace:*",
     "alchemy": "catalog:stack",

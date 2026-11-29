@@ -2,14 +2,15 @@
   "name": "@masseater.dev/exposure-protocol",
   "version": "0.0.0",
   "private": true,
-  "description": "Types exposure-check, the credential broker and sundries use to exchange found exposures and notices.",
+  "description": "Types and tags exposure-check, the credential broker, sundries and the stacks use to exchange found exposures, notices and public declarations.",
   "type": "module",
   "imports": {
     "#/*": "./src/*"
   },
   "exports": {
     ".": "./src/entities/exposure-ledger/index.ts",
-    "./claude-requests": "./src/features/request-claude/index.ts"
+    "./claude-requests": "./src/features/request-claude/index.ts",
+    "./public-bucket": "./src/features/declare-public-bucket/index.ts"
   },
   "dependencies": {
     "effect": "catalog:stack"
