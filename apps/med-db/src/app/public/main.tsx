@@ -1,3 +1,4 @@
+import { QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
 import { Array as Arr, Option, pipe } from "effect";
 import { StrictMode } from "react";
@@ -23,7 +24,7 @@ const titleOf = (router: PublicRouter): Option.Option<string> =>
     Arr.last,
   );
 
-const router = createPublicRouter();
+const { router, queryClient } = createPublicRouter();
 
 router.subscribe("onRendered", () => {
   Option.map(titleOf(router), (title) => {
@@ -34,7 +35,9 @@ router.subscribe("onRendered", () => {
 Option.map(Option.fromNullishOr(document.querySelector(`#${PUBLIC_APP.rootId}`)), (element) => {
   createRoot(element).render(
     <StrictMode>
-      <RouterProvider router={router} />
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>
     </StrictMode>,
   );
 });

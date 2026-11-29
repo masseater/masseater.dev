@@ -5,11 +5,9 @@ import {
   rejectsUnauthenticated,
   servesPage,
 } from "@masseater.dev/cloudflare-account/run-tasks";
+import { plover } from "@masseater.dev/plover/vite";
 import tailwindcss from "@tailwindcss/vite";
-import { devtools } from "@tanstack/devtools-vite";
-import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
-import rsc from "@vitejs/plugin-rsc";
 import { Array as Arr, Boolean as Bool, String as Str, pipe } from "effect";
 import { lapse } from "lapse";
 import { defineConfig } from "vite-plus";
@@ -46,16 +44,7 @@ const appPlugins = (mode: string): PluginOption[] => {
   if (mode === "test") {
     return [];
   }
-  return [
-    devtools(),
-    tailwindcss(),
-    tanstackStart({
-      srcDirectory: "src/app/start",
-      rsc: { enabled: true },
-    }),
-    rsc(),
-    viteReact(),
-  ];
+  return [tailwindcss(), plover()];
 };
 
 const appConfig = (mode: string): UserConfig => ({

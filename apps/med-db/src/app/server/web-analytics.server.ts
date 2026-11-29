@@ -18,7 +18,7 @@ const attribute = ([name, value]: readonly [string, string | true]): string =>
 const beaconTag = (token: string): string =>
   `<script ${pipe(Rec.toEntries(webAnalyticsBeacon(token)), Arr.map(attribute), Arr.join(" "))}></script>`;
 
-const injectBeacon = (response: Response): Response =>
+export const injectBeacon = (response: Response): Response =>
   new HTMLRewriter()
     .on("head", {
       element: (head) => {
@@ -26,10 +26,3 @@ const injectBeacon = (response: Response): Response =>
       },
     })
     .transform(response);
-
-export const withWebAnalytics = (response: Response): Response =>
-  pipe(
-    Option.fromNullishOr(response.headers.get("Content-Type")),
-    Option.filter(Str.startsWith("text/html")),
-    Option.match({ onNone: () => response, onSome: () => injectBeacon(response) }),
-  );
