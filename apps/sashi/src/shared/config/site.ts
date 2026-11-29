@@ -13,3 +13,5 @@ export const CONTENT_DIR = "content";
 export const OUTDIR = "dist";
 
 export const REFERENCES_FILE = "references.json";
+
+export const PAGE_URL = `https://masseater.dev${BASE_PATH}/`;
