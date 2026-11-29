@@ -8,7 +8,7 @@ export const REJECTION = "no such thing";
 const Mode = Schema.Literals(["ok", "fail", "die"]);
 
 /** @stability experimental */
-export class Probe extends Query.Service<Probe>()("plover/remotes-test/Probe", {
+export class Probe extends Query.Service<Probe>()("plover/doubles/Probe", {
   args: { mode: Mode },
   success: Schema.String,
   error: Schema.String,

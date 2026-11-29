@@ -1,10 +1,10 @@
 import { Query } from "@effect/ui";
 import { Effect, Schema } from "effect";
 
-import { Greeter } from "#/shared/model/register.test.support.ts";
+import { Greeter } from "#/shared/doubles/greeter.double.ts";
 
 /** @stability experimental */
-export class Greeting extends Query.Service<Greeting>()("plover/remotes-test/Greeting", {
+export class Greeting extends Query.Service<Greeting>()("plover/doubles/Greeting", {
   success: Schema.String,
   staleTime: 0,
 }) {}

@@ -16,7 +16,7 @@ export default defineConfig({
       {
         find: /^#\/shared\/remotes\/index\.ts$/u,
         replacement: fileURLToPath(
-          new URL("./src/shared/remotes-test/index.test.support.ts", import.meta.url),
+          new URL("./src/shared/doubles/index.double.ts", import.meta.url),
         ),
       },
     ],
