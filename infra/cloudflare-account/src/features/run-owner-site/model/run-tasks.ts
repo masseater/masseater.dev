@@ -1,3 +1,4 @@
+import { Array as Arr } from "effect";
 import type { UserConfig } from "vite-plus";
 
 type Tasks = NonNullable<NonNullable<UserConfig["run"]>["tasks"]>;
@@ -30,5 +31,21 @@ const CONNECT_TIMEOUT_SECONDS = 10;
 const ATTEMPT_TIMEOUT_SECONDS = 30;
 const TOTAL_TIMEOUT_SECONDS = 180;
 
+const PATIENT_CURL = `curl --silent --show-error --retry ${RETRIES} --retry-delay ${RETRY_DELAY_SECONDS} --retry-all-errors --retry-max-time ${TOTAL_TIMEOUT_SECONDS} --connect-timeout ${CONNECT_TIMEOUT_SECONDS} --max-time ${ATTEMPT_TIMEOUT_SECONDS}`;
+
 export const rejectsUnauthenticated = (mcpUrl: string): string =>
-  `test "$(curl --silent --output /dev/null --write-out '%{http_code}' --retry ${RETRIES} --retry-delay ${RETRY_DELAY_SECONDS} --retry-all-errors --retry-max-time ${TOTAL_TIMEOUT_SECONDS} --connect-timeout ${CONNECT_TIMEOUT_SECONDS} --max-time ${ATTEMPT_TIMEOUT_SECONDS} --request POST --header 'content-type: application/json' --data '{}' ${mcpUrl})" = ${UNAUTHENTICATED}`;
+  `test "$(${PATIENT_CURL} --output /dev/null --write-out '%{http_code}' --request POST --header 'content-type: application/json' --data '{}' ${mcpUrl})" = ${UNAUTHENTICATED}`;
+
+export const servesPage = ({ url, marker }: Readonly<{ url: string; marker: string }>): string =>
+  `${PATIENT_CURL} --fail ${url} | grep --quiet --fixed-strings '${marker}'`;
+
+export const deployCheckedBy = ({
+  stage,
+  checks,
+}: Readonly<{ stage: "prod" | "production"; checks: readonly [string, ...string[]] }>): {
+  command: string;
+  cache: false;
+} => ({
+  command: `${deployTo(stage).command}; deployed=$?; ${Arr.join(checks, " && ")} && exit $deployed`,
+  cache: false,
+});
