@@ -22,6 +22,14 @@ const COUNT_PREFIX = "count:";
 
 const NAMES_SEPARATOR = ", ";
 
+const NO_NAMES = "none";
+
+const listed = (names: readonly string[]): string =>
+  Arr.match(names, {
+    onEmpty: () => NO_NAMES,
+    onNonEmpty: Arr.join(NAMES_SEPARATOR),
+  });
+
 const dayRange = (input: string): Effect.Effect<Period, StoreFailure, Database> =>
   pipe(
     parseTime(input),
@@ -55,8 +63,8 @@ const resolved =
     if (pipe(kindsOf(data), Arr.contains(name))) {
       return Effect.succeed(`${COUNT_PREFIX}${name}`);
     }
-    const metrics = pipe(Rec.keys(data.aggregates), Arr.join(NAMES_SEPARATOR));
-    const kinds = pipe(kindsOf(data), Arr.join(NAMES_SEPARATOR));
+    const metrics = listed(Rec.keys(data.aggregates));
+    const kinds = listed(kindsOf(data));
     return Effect.fail(
       invalid(
         `${name} is not a metric or an event kind. Metrics: ${metrics}. Event kinds, counted per period: ${kinds}.`,
