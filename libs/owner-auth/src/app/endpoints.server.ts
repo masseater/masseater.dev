@@ -1,5 +1,6 @@
 import { run } from "@r_masseater/workers-tracing/effect";
 import { Effect, Schema } from "effect";
+import type { HttpMethod } from "effect/http";
 
 export type Serve = (request: Request) => Promise<Response>;
 
@@ -43,12 +44,14 @@ export const floodGuarded =
       }),
     );
 
+/** @stability experimental */
 export type OwnerEndpoint = Readonly<{
-  methods: readonly ("GET" | "POST" | "DELETE")[];
+  methods: readonly HttpMethod.HttpMethod[];
   path: `/${string}`;
   serve: Serve;
 }>;
 
+/** @stability experimental */
 export const ownerAuthEndpoints = ({
   mcp,
   auth,
