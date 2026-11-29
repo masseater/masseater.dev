@@ -51,6 +51,14 @@ describe("pagesOf", () => {
     expect(html).toContain('aria-current="page"><span>すべて</span><span class="count">2</span>');
   });
 
+  test("サイト内のリンクと読み込むファイルは、すべて /sashi/ の下を指す", () => {
+    const html = htmlAt([reference({})], "/video/");
+    expect(html).toContain('href="/sashi/style.css"');
+    expect(html).toContain('href="/sashi/references.json"');
+    expect(html).toContain('<a href="/sashi/video/"');
+    expect(html).not.toMatch(/(?:href|src)="\/(?!sashi\/)/u);
+  });
+
   test("題名や備考の HTML を文字として書き出す", () => {
     expect(htmlAt([reference({ title: "<b>x</b>" })], "/")).toContain("&lt;b&gt;x&lt;/b&gt;");
   });

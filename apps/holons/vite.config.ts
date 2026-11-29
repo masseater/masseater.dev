@@ -1,9 +1,9 @@
 import { alchemyTasks, deployTo } from "@masseater.dev/cloudflare-account/run-tasks";
 import { defineConfig } from "vite-plus";
 
-import { HOST } from "./src/shared/config/index.ts";
+import { PAGE_URL } from "./src/shared/config/index.ts";
 
-const PAGE = `https://${HOST}/`;
+const PAGE = PAGE_URL;
 
 const zoom = `node bin/measure-zoom.ts ${PAGE}`;
 
