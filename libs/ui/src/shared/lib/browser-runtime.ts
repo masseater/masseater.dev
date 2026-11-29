@@ -1,7 +1,8 @@
-import { portfolio } from "@masseater.dev/ui/portfolio";
 import { Duration, Layer, ManagedRuntime } from "effect";
 import { FetchHttpClient } from "effect/http";
 import { OtlpSerialization, OtlpTracer } from "effect/observability";
+
+import { portfolio } from "./portfolio.ts";
 
 const EXPORT_INTERVAL = Duration.fromInputUnsafe("2 seconds");
 const MAX_BATCH = 64;

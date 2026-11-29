@@ -2412,6 +2412,9 @@ importers:
       '@masseater.dev/start-shell':
         specifier: workspace:*
         version: link:../../libs/start-shell
+      '@masseater.dev/tactics-base':
+        specifier: workspace:*
+        version: link:../../libs/tactics-base
       '@masseater.dev/ui':
         specifier: workspace:*
         version: link:../../libs/ui

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import type { Project } from "#/pages/projects/model/projects.ts";
+import type { Project } from "#/entities/project/index.ts";
 
 import { ProjectMeta } from "./project-meta.tsx";
 
