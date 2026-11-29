@@ -1,0 +1,31 @@
+{
+  "name": "@masseater.dev/ruvo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Parts of a medley tool that runs as a private claude.ai page: whole-song data, stack and join scoring, exploration, preview playback and the page itself.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/masseater/masseater.dev.git",
+    "directory": "libs/ruvo"
+  },
+  "bin": {
+    "write-songbook": "./bin/write-songbook.ts"
+  },
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "exports": {
+    ".": "./src/app/index.ts"
+  },
+  "dependencies": {
+    "@r_masseater/node-main": "catalog:",
+    "effect": "catalog:stack"
+  },
+  "devDependencies": {
+    "@effect/vitest": "catalog:",
+    "typescript": "catalog:stack",
+    "vite": "catalog:",
+    "vite-plus": "catalog:stack"
+  }
+}

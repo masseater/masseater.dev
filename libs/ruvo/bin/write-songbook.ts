@@ -1,0 +1,42 @@
+#!/usr/bin/env node
+import { runMain } from "@r_masseater/node-main";
+import { Effect, FileSystem, Schema } from "effect";
+import { Argument, Command, Flag } from "effect/cli";
+
+import { SongDataSchema } from "#/entities/song/index.ts";
+import { SongbookSchema, explore } from "#/features/explore-songs/index.ts";
+
+const AT_LEAST_ONE = 1;
+
+const decodeSong = Schema.decodeEffect(Schema.fromJsonString(SongDataSchema));
+
+const encodeSongbook = Schema.encodeEffect(Schema.fromJsonString(SongbookSchema));
+
+const readSong = Effect.fn("songbook.read")(function* readSong(file: string) {
+  const fileSystem = yield* FileSystem.FileSystem;
+  const text = yield* fileSystem.readFileString(file);
+  return yield* decodeSong(text);
+});
+
+const command = Command.make(
+  "write-songbook",
+  {
+    out: Flag.String("out").pipe(Flag.withDescription("Where the songbook JSON is written")),
+    songs: Argument.String("song").pipe(
+      Argument.withDescription("Whole-song JSON files, in the order the page lists them"),
+      Argument.atLeast(AT_LEAST_ONE),
+    ),
+  },
+  ({ out, songs }) =>
+    Effect.gen(function* writeSongbook() {
+      const fileSystem = yield* FileSystem.FileSystem;
+      const decoded = yield* Effect.forEach(songs, readSong, { concurrency: 1 });
+      const songbook = yield* Effect.sync(() => explore(decoded)).pipe(
+        Effect.withSpan("songbook.explore"),
+      );
+      const body = yield* encodeSongbook(songbook);
+      yield* fileSystem.writeFileString(out, body);
+    }),
+);
+
+runMain("write-songbook")(Command.run(command, { version: "0.0.0" }));
