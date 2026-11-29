@@ -13,7 +13,7 @@ const NEXT = 1;
 const COPY = {
   project: "メドレー",
   name: "新しいメドレーの名前",
-  create: "作る",
+  create: "メドレーを作る",
   add: "新しいメドレーを作る",
   bpm: "BPM",
   bars: "小節",
