@@ -3,7 +3,6 @@ export {
   WORKFLOW_GITHUB_GRANTS,
   grantBindings,
   EXPOSURE_GRANT_KEY,
-  HUB_SECRET_NAMES,
   HUB_SECRETS,
   RED_MAIN_GRANT_KEYS,
 } from "./model/credential-grants.ts";
