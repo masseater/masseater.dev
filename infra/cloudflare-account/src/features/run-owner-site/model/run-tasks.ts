@@ -1,4 +1,4 @@
-import { Array as Arr } from "effect";
+import { Array as Arr, Option } from "effect";
 import type { UserConfig } from "vite-plus";
 
 type Tasks = NonNullable<NonNullable<UserConfig["run"]>["tasks"]>;
@@ -13,8 +13,14 @@ export const alchemyTasks = {
 
 export type Stage = "prod" | "production";
 
-export const deployTo = (stage: Stage): { command: string; cache: false } => ({
-  command: `${PODMAN} alchemy deploy --stage ${stage} --yes`,
+const configFlag = (config: Option.Option<string>): string =>
+  Option.match(config, { onNone: () => "", onSome: (file) => ` --config ${file}` });
+
+export const deployTo = (
+  stage: Stage,
+  config: Option.Option<string> = Option.none(),
+): { command: string; cache: false } => ({
+  command: `${PODMAN} alchemy deploy${configFlag(config)} --stage ${stage} --yes`,
   cache: false,
 });
 
@@ -43,11 +49,16 @@ export const servesPage = ({ url, marker }: Readonly<{ url: string; marker: stri
 
 export const deployCheckedBy = ({
   stage,
+  config = Option.none(),
   checks,
-}: Readonly<{ stage: Stage; checks: readonly [string, ...string[]] }>): {
+}: Readonly<{
+  stage: Stage;
+  config?: Option.Option<string>;
+  checks: readonly [string, ...string[]];
+}>): {
   command: string;
   cache: false;
 } => ({
-  command: `${deployTo(stage).command}; deployed=$?; ${Arr.join(checks, " && ")} && exit $deployed`,
+  command: `${deployTo(stage, config).command}; deployed=$?; ${Arr.join(checks, " && ")} && exit $deployed`,
   cache: false,
 });

@@ -1,4 +1,4 @@
-export { BASE_PATH } from "./three-twelve.ts";
+export { BASE_PATH, ZONE } from "./three-twelve.ts";
 export { ARM_LEAD, AUDIO_KEY } from "./three-twelve.ts";
 export { PLAYER_IMAGE } from "./three-twelve.ts";
 export { STARTUP } from "./three-twelve.ts";

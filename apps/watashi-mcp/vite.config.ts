@@ -1,7 +1,7 @@
 import {
   alchemyTasks,
   d1Tasks,
-  deployTo,
+  deployCheckedBy,
   rejectsUnauthenticated,
 } from "@masseater.dev/cloudflare-account/run-tasks";
 import tailwindcss from "@tailwindcss/vite";
@@ -49,10 +49,10 @@ export default defineConfig(({ mode }) => ({
   run: {
     tasks: {
       ...alchemyTasks,
-      "deploy:production": {
-        command: [deployTo("prod").command, rejectsUnauthenticated(MCP_URL)],
-        cache: false,
-      },
+      "deploy:production": deployCheckedBy({
+        stage: "prod",
+        checks: [rejectsUnauthenticated(MCP_URL)],
+      }),
       verify: { command: [], dependsOn: ["auth:check"] },
       ...d1Tasks,
       "auth:generate":

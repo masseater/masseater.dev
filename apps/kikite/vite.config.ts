@@ -1,4 +1,5 @@
 import { ownerSiteRun } from "@masseater.dev/cloudflare-account/owner-site-run";
+import { rejectsUnauthenticated } from "@masseater.dev/cloudflare-account/run-tasks";
 import tailwindcss from "@tailwindcss/vite";
 import viteReact from "@vitejs/plugin-react";
 import { String as Str } from "effect";
@@ -6,6 +7,7 @@ import { lapse } from "lapse";
 import { defineConfig } from "vite-plus";
 
 import { DEV_PROXY, interviewerDev } from "./src/app/server/dev.ts";
+import { HOST } from "./src/shared/config/index.ts";
 
 const AGENT_SDK = "@anthropic-ai/claude-agent-sdk";
 
@@ -30,7 +32,7 @@ export default defineConfig({
       ],
     },
   },
-  run: ownerSiteRun,
+  run: ownerSiteRun([rejectsUnauthenticated(`https://${HOST}/`)]),
   plugins: [lapse(), tailwindcss(), viteReact(), interviewerDev()],
   server: { proxy: DEV_PROXY },
   build: { outDir: "dist/client" },
