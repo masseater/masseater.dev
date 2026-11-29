@@ -1,7 +1,7 @@
 import { expect, test } from "vite-plus/test";
 
-import { floodGuarded } from "./route-handlers.server.ts";
-import type { FloodLimiter } from "./route-handlers.server.ts";
+import { floodGuarded } from "./endpoints.server.ts";
+import type { FloodLimiter } from "./endpoints.server.ts";
 
 const OK = 200;
 const TOO_MANY = 429;

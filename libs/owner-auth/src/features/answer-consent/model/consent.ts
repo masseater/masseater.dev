@@ -32,12 +32,6 @@ export const CONSENT_SEARCH = {
   scope: Schema.optional(Schema.String),
 };
 
-const ConsentSearch = Schema.Struct(CONSENT_SEARCH);
-
-export type ConsentSearchParams = typeof ConsentSearch.Type;
-
-export const validateConsentSearch = Schema.toStandardSchemaV1(ConsentSearch);
-
 const parseUrl = Option.liftThrowable((uri: string) => new URL(uri));
 
 const redirectTargetOf = (redirectUri: string): string =>

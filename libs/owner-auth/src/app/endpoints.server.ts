@@ -3,8 +3,6 @@ import { Effect, Schema } from "effect";
 
 export type Serve = (request: Request) => Promise<Response>;
 
-export type RequestHandler = (context: Readonly<{ request: Request }>) => Promise<Response>;
-
 export interface FloodLimiter {
   readonly limit: (options: Readonly<{ key: string }>) => Promise<Readonly<{ success: boolean }>>;
 }
@@ -45,25 +43,17 @@ export const floodGuarded =
       }),
     );
 
-const forRequest =
-  (serve: Serve): RequestHandler =>
-  ({ request }) =>
-    serve(request);
+export type OwnerEndpoint = Readonly<{
+  methods: readonly ("GET" | "POST" | "DELETE")[];
+  path: `/${string}`;
+  serve: Serve;
+}>;
 
-export const mcpHandlers = (
-  serve: Serve,
-): Readonly<{ GET: RequestHandler; POST: RequestHandler; DELETE: RequestHandler }> => {
-  const handle = forRequest(serve);
-  return { GET: handle, POST: handle, DELETE: handle };
-};
-
-export const authHandlers = (
-  serve: Serve,
-): Readonly<{ GET: RequestHandler; POST: RequestHandler }> => {
-  const handle = forRequest(serve);
-  return { GET: handle, POST: handle };
-};
-
-export const wellKnownHandlers = (serve: Serve): Readonly<{ GET: RequestHandler }> => ({
-  GET: forRequest(serve),
-});
+export const ownerAuthEndpoints = ({
+  mcp,
+  auth,
+}: Readonly<{ mcp: Serve; auth: Serve }>): readonly OwnerEndpoint[] => [
+  { methods: ["GET", "POST", "DELETE"], path: "/mcp", serve: mcp },
+  { methods: ["GET", "POST"], path: "/api/auth/*", serve: auth },
+  { methods: ["GET"], path: "/.well-known/*", serve: auth },
+];
