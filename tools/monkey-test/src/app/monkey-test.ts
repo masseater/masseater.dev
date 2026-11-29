@@ -6,7 +6,7 @@ import type { Finding } from "#/entities/finding/index.ts";
 import { seedOfDay } from "#/entities/horde-seed/index.ts";
 import { findCustomDomains, findPublicHosts } from "#/features/find-public-hosts/index.ts";
 import { probePublishedCli } from "#/features/probe-published-cli/index.ts";
-import { fuzzMcp } from "#/features/probe-tools/index.ts";
+import { fuzzMcp, judgePortalCalls, planPortalCalls } from "#/features/probe-tools/index.ts";
 import { readAccessTokens } from "#/features/read-access-tokens/index.ts";
 import {
   desktopTargetsOf,
@@ -25,7 +25,17 @@ class FindingsFound extends taggedError<FindingsFound, { readonly brand: unique 
 const NONE = 0;
 const ANY_COUNT = 0;
 
-type Options = Readonly<{ hosts: readonly string[]; seed: Option.Option<number> }>;
+type Portal = Readonly<{
+  tools: Option.Option<string>;
+  servers: readonly string[];
+  outcomes: Option.Option<string>;
+}>;
+
+type Options = Readonly<{
+  hosts: readonly string[];
+  seed: Option.Option<number>;
+  portal: Portal;
+}>;
 
 const judge = (findings: readonly Finding[]): Effect.Effect<number, FindingsFound> =>
   Arr.match(findings, {
@@ -63,8 +73,26 @@ const report = Effect.fn("monkey.report")(function* report(
   );
 });
 
-const monkey = Effect.fn("monkey.run")(function* monkey(options: Options) {
-  const seed = yield* hordeSeed(options.seed);
+const throughPortal = Effect.fn("monkey.portal")(function* throughPortal(
+  input: Readonly<{ toolsFile: string; portal: Portal; seed: number }>,
+) {
+  const relay = { toolsFile: input.toolsFile, servers: input.portal.servers, seed: input.seed };
+  return yield* Option.match(input.portal.outcomes, {
+    onNone: () =>
+      planPortalCalls(relay).pipe(
+        Effect.flatMap((plan) => Console.log(plan)),
+        Effect.as(NONE),
+      ),
+    onSome: (outcomesFile) =>
+      judgePortalCalls({ ...relay, outcomesFile }).pipe(
+        Effect.map(sortedFindings),
+        Effect.tap((findings) => report({ seed: input.seed, findings })),
+        Effect.flatMap(judge),
+      ),
+  });
+});
+
+const everything = Effect.fn("monkey.all")(function* everything(options: Options, seed: number) {
   const cli = yield* probePublishedCli();
   const sites = yield* probeSites(options, seed);
   const findings = sortedFindings([...cli, ...sites]);
@@ -72,11 +100,24 @@ const monkey = Effect.fn("monkey.run")(function* monkey(options: Options) {
   return yield* judge(findings);
 });
 
+const monkey = Effect.fn("monkey.run")(function* monkey(options: Options) {
+  const seed = yield* hordeSeed(options.seed);
+  return yield* Option.match(options.portal.tools, {
+    onNone: () => everything(options, seed),
+    onSome: (toolsFile) => throughPortal({ toolsFile, portal: options.portal, seed }),
+  });
+});
+
 const command = Command.make(
   "monkey-test",
   {
     hosts: Flag.String("host").pipe(Flag.atLeast(ANY_COUNT)),
     seed: Flag.Int("seed").pipe(Flag.optional),
+    portal: {
+      tools: Flag.String("portal-tools").pipe(Flag.optional),
+      servers: Flag.String("portal-server").pipe(Flag.atLeast(ANY_COUNT)),
+      outcomes: Flag.String("portal-outcomes").pipe(Flag.optional),
+    },
   },
   monkey,
 );
