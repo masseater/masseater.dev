@@ -15,7 +15,7 @@ const encodeLease = Schema.encodeEffect(Lease);
 
 const rowOf = (repositoryId: string): string => `queue_lease:${repositoryId}`;
 
-export type Leasing = Readonly<{ env: AppStoreEnv; repositoryId: string }>;
+type Leasing = Readonly<{ env: AppStoreEnv; repositoryId: string }>;
 
 const isLive = (stored: string, now: number): boolean =>
   Option.exists(decodeLease(stored), (lease) => lease.until > now);
@@ -44,7 +44,7 @@ const release = (
   });
 
 export const whileLeased = <Value, Failure>(
-  leasing: Leasing,
+  leasing: Readonly<{ env: AppStoreEnv; repositoryId: string }>,
   work: Effect.Effect<Value, Failure>,
 ): Effect.Effect<Option.Option<Value>, Failure> =>
   Effect.acquireUseRelease(
