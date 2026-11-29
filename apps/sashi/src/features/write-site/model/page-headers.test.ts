@@ -8,8 +8,8 @@ describe("pageHeaders", () => {
     expect(pageHeaders).toContain("default-src 'self';");
   });
 
-  test("すべてのパスに当てる 1 つのルールにする", () => {
-    expect(pageHeaders).toMatch(/^\/\*\n[^]*\n$/u);
+  test("サイトのパス全体に当てる 1 つのルールにする", () => {
+    expect(pageHeaders).toMatch(/^\/sashi\/\*\n[^]*\n$/u);
   });
 
   test("他サイトのサムネ画像だけは https から読ませる", () => {

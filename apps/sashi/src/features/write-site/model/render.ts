@@ -3,7 +3,7 @@ import type { Kind, Reference } from "@masseater.dev/sashi";
 import { Array as Arr, Option, pipe } from "effect";
 import escapeHtml from "escape-html";
 
-import { REFERENCES_FILE, SITE_DESCRIPTION, SITE_NAME } from "#/shared/config/index.ts";
+import { BASE_PATH, REFERENCES_FILE, SITE_DESCRIPTION, SITE_NAME } from "#/shared/config/index.ts";
 
 export type Section = Readonly<{
   path: string;
@@ -72,7 +72,7 @@ const linkHtml =
       ),
       Arr.join(""),
     );
-    return `<li><a href="${section.path}"${state}><span>${escapeHtml(section.label)}</span><span class="count">${String(count)}</span></a></li>`;
+    return `<li><a href="${BASE_PATH}${section.path}"${state}><span>${escapeHtml(section.label)}</span><span class="count">${String(count)}</span></a></li>`;
   };
 
 const titleOf = ({ path, label }: Section): string =>
@@ -107,11 +107,11 @@ export const pageHtml = ({
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(titleOf(current))}</title>
 <meta name="description" content="${escapeHtml(SITE_DESCRIPTION)}">
-<link rel="stylesheet" href="/style.css">
-<link rel="alternate" type="application/json" href="/${REFERENCES_FILE}">
+<link rel="stylesheet" href="${BASE_PATH}/style.css">
+<link rel="alternate" type="application/json" href="${BASE_PATH}/${REFERENCES_FILE}">
 </head>
 <body>
-<header class="top"><a href="/">${SITE_NAME}</a></header>
+<header class="top"><a href="${BASE_PATH}/">${SITE_NAME}</a></header>
 <div class="frame">
 <nav aria-label="種類"><ul>${links}</ul></nav>
 <main>
