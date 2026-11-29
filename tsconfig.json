@@ -36,6 +36,7 @@
           "injection-bisect-demo",
           "@masseater.dev/effect-ui",
           "@masseater.dev/entry-markdown",
+          "@masseater.dev/nembrook",
           "@masseater.dev/owner-auth",
           "@masseater.dev/plover",
           "@masseater.dev/sloppedia",

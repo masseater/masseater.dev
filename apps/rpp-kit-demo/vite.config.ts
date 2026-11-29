@@ -1,4 +1,8 @@
-import { alchemyTasks, deployTo } from "@masseater.dev/cloudflare-account/run-tasks";
+import {
+  alchemyTasks,
+  deployCheckedBy,
+  servesPage,
+} from "@masseater.dev/cloudflare-account/run-tasks";
 import { externalizeInlineScripts } from "@masseater.dev/start-site/externalize-scripts";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -9,12 +13,22 @@ import { defineConfig } from "vite-plus";
 
 import { gzipTscWasm } from "./src/app/vite/gzip-tsc-wasm.ts";
 
+const PAGE = "https://masseater.dev/rpp-kit/";
+
+const NAME = "rpp-kit";
+
 export default defineConfig({
   run: {
     tasks: {
       ...alchemyTasks,
       "deploy:production": {
-        command: [deployTo("production").command, "web-vitals-flow https://masseater.dev/rpp-kit/"],
+        command: [
+          deployCheckedBy({
+            stage: "production",
+            checks: [servesPage({ url: PAGE, marker: NAME })],
+          }).command,
+          "web-vitals-flow https://masseater.dev/rpp-kit/",
+        ],
         cache: false,
       },
       verify: { command: [], dependsOn: ["typecheck"] },

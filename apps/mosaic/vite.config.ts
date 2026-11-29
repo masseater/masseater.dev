@@ -1,10 +1,17 @@
-import { alchemyTasks } from "@masseater.dev/cloudflare-account/run-tasks";
+import {
+  alchemyTasks,
+  deployCheckedBy,
+  servesPage,
+} from "@masseater.dev/cloudflare-account/run-tasks";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
 import { lapse } from "lapse";
 import { defineConfig } from "vite-plus";
 
 import { mosaicPlugins } from "./src/app/vite/vite-plugins.ts";
 import { BASE_PATH } from "./src/shared/config/site-base-path.ts";
+import { SITE_ORIGIN } from "./src/shared/config/site.ts";
+
+const TITLE = "サムネイルのモザイクアート";
 
 export default defineConfig({
   msch: {
@@ -35,7 +42,13 @@ export default defineConfig({
         cache: LOCKED,
       },
       "deploy:production": {
-        command: ["node bin/live.ts", "alchemy deploy --stage production --yes"],
+        command: [
+          "node bin/live.ts",
+          deployCheckedBy({
+            stage: "production",
+            checks: [servesPage({ url: `${SITE_ORIGIN}${BASE_PATH}/`, marker: TITLE })],
+          }).command,
+        ],
         cache: false,
       },
       "daily:after": { command: [], dependsOn: ["deploy:production"] },

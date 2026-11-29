@@ -1,10 +1,11 @@
 import { Array as Arr, Duration, Effect, Option, Schedule, String as Str, pipe } from "effect";
 
 import { OWNER } from "#/entities/credential/index.ts";
-import type { Found } from "#/features/land-queued-pulls/model/gateway.ts";
+import type { Found, GitHubRequestFailed } from "#/features/land-queued-pulls/model/gateway.ts";
 import type { PullRequest } from "#/features/land-queued-pulls/model/pull-request.ts";
+import { squashBody } from "#/features/land-queued-pulls/model/squash-message.ts";
 
-import { PAGE_SIZE, info, warn } from "./scope.ts";
+import { PAGE_SIZE, github, info, warn } from "./scope.ts";
 import type { Scope } from "./scope.ts";
 
 const SQUASH = "squash";
@@ -30,8 +31,8 @@ const kindOf = (pull: PullRequest): string => {
 const commentOn = ({ pull, reason }: Found): string =>
   `${marker(pull, kindOf(pull))}\nThe merge queue skips this pull request because ${reason}. Every pull request that is not a draft joins the queue by itself, so nothing needs turning on: fix it on this branch and push, and the queue merges it on its own. Make it a draft to keep it out of the queue.`;
 
-export const wasMerged = ({ scope, branch }: Branch): Effect.Effect<boolean> =>
-  Effect.promise(() =>
+export const wasMerged = ({ scope, branch }: Branch): Effect.Effect<boolean, GitHubRequestFailed> =>
+  github(() =>
     scope.client.rest.pulls.list({
       owner: OWNER,
       repo: scope.repo,
@@ -48,8 +49,8 @@ export const wasMerged = ({ scope, branch }: Branch): Effect.Effect<boolean> =>
     ),
   );
 
-export const retarget = ({ scope, pull }: Moved): Effect.Effect<void> =>
-  Effect.promise(() =>
+export const retarget = ({ scope, pull }: Moved): Effect.Effect<void, GitHubRequestFailed> =>
+  github(() =>
     scope.client.rest.pulls.update({
       owner: OWNER,
       repo: scope.repo,
@@ -62,8 +63,8 @@ export const retarget = ({ scope, pull }: Moved): Effect.Effect<void> =>
     ),
   );
 
-const knownComment = ({ scope, found }: Reported): Effect.Effect<boolean> =>
-  Effect.promise(() =>
+const knownComment = ({ scope, found }: Reported): Effect.Effect<boolean, GitHubRequestFailed> =>
+  github(() =>
     scope.client.paginate(scope.client.rest.issues.listComments, {
       owner: OWNER,
       repo: scope.repo,
@@ -81,8 +82,8 @@ const knownComment = ({ scope, found }: Reported): Effect.Effect<boolean> =>
     ),
   );
 
-const post = ({ scope, found }: Reported): Effect.Effect<void> =>
-  Effect.promise(() =>
+const post = ({ scope, found }: Reported): Effect.Effect<void, GitHubRequestFailed> =>
+  github(() =>
     scope.client.rest.issues.createComment({
       owner: OWNER,
       repo: scope.repo,
@@ -110,7 +111,7 @@ export const report = (input: Reported): Effect.Effect<void> =>
   );
 
 export const updateBranch = ({ scope, found }: Reported): Effect.Effect<void> =>
-  Effect.promise(() =>
+  github(() =>
     scope.client.rest.pulls.updateBranch({
       owner: OWNER,
       repo: scope.repo,
@@ -127,16 +128,41 @@ export const updateBranch = ({ scope, found }: Reported): Effect.Effect<void> =>
     Effect.catchCause((cause) => Effect.logWarning("queue.update_branch_failed", cause)),
   );
 
-export const merge = ({ scope, pull }: Moved): Effect.Effect<Option.Option<string>> =>
-  Effect.promise(() =>
-    scope.client.rest.pulls.merge({
+const commitMessages = ({
+  scope,
+  pull,
+}: Moved): Effect.Effect<readonly string[], GitHubRequestFailed> =>
+  github(() =>
+    scope.client.rest.pulls.listCommits({
       owner: OWNER,
       repo: scope.repo,
       pull_number: pull.number,
-      merge_method: SQUASH,
-      sha: pull.head,
+      per_page: PAGE_SIZE,
     }),
   ).pipe(
+    Effect.map(({ data }) =>
+      pipe(
+        data,
+        Arr.map(({ commit }) => commit.message),
+      ),
+    ),
+  );
+
+export const merge = ({ scope, pull }: Moved): Effect.Effect<Option.Option<string>> =>
+  commitMessages({ scope, pull }).pipe(
+    Effect.flatMap((messages) =>
+      github(() =>
+        scope.client.rest.pulls.merge({
+          owner: OWNER,
+          repo: scope.repo,
+          pull_number: pull.number,
+          merge_method: SQUASH,
+          sha: pull.head,
+          commit_title: `${pull.title} (#${String(pull.number)})`,
+          commit_message: squashBody(messages),
+        }),
+      ),
+    ),
     Effect.retry({ schedule: Schedule.spaced(PACE), times: MERGE_RETRIES }),
     Effect.map(({ data }) => Option.some(data.sha)),
     Effect.catchCause((cause) =>

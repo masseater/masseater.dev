@@ -13,5 +13,5 @@ export const ProfileOutput = Schema.Struct({
   document: Schema.optionalKey(
     Schema.String.annotate({ description: "USER.md, the owner's profile for agents" }),
   ),
-  traits: Schema.optionalKey(Bodies),
+  traits: Schema.optionalKey(Schema.Record(Schema.String, Bodies)),
 });

@@ -1,7 +1,13 @@
-import { alchemyTasks, deployTo } from "@masseater.dev/cloudflare-account/run-tasks";
+import {
+  alchemyTasks,
+  deployCheckedBy,
+  rejectsUnauthenticated,
+} from "@masseater.dev/cloudflare-account/run-tasks";
 import { String as Str } from "effect";
 import { lapse } from "lapse";
 import { defineConfig } from "vite-plus";
+
+import { BASE_PATH, ZONE } from "./src/shared/config/index.ts";
 
 const NATIVE = "@snazzah/davey";
 
@@ -9,7 +15,10 @@ export default defineConfig({
   run: {
     tasks: {
       ...alchemyTasks,
-      "deploy:production": deployTo("prod"),
+      "deploy:production": deployCheckedBy({
+        stage: "prod",
+        checks: [rejectsUnauthenticated(`https://${ZONE}${BASE_PATH}/play`)],
+      }),
     },
   },
   pack: {

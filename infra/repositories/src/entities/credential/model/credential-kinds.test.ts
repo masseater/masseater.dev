@@ -9,13 +9,14 @@ type Issued = Readonly<Record<string, unknown>>;
 
 type Issuer = Effect.Effect<Option.Option<Issued>>;
 
-const ALL = ["cloudflare", "github", "npm", "atproto", "shared"];
+const ALL = ["cloudflare", "github", "npm", "atproto", "shared", "secrets"];
 
 const CLOUDFLARE = { token: "fake-cloudflare-token", accountId: "fake-account" };
 const GITHUB = { githubToken: "fake-github-token" };
 const NPM = { npmToken: "fake-npm-token" };
 const ATPROTO = { atpAppPassword: `fake-${randomKey()}` };
 const SHARED = { claudeCodeOauthToken: "fake-claude" };
+const SECRETS = { secrets: { FAKE_SECRET: "fake-secret" } };
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
@@ -30,6 +31,7 @@ const EVERY_ISSUER = {
   npm: Effect.succeedSome(NPM),
   atproto: Effect.succeedSome(ATPROTO),
   shared: Effect.succeedSome(SHARED),
+  secrets: Effect.succeedSome(SECRETS),
 };
 
 const NO_ISSUER = {
@@ -38,12 +40,14 @@ const NO_ISSUER = {
   npm: uncalled,
   atproto: uncalled,
   shared: uncalled,
+  secrets: uncalled,
 };
 
 const LEGACY_RESPONSE: unknown = Object.assign(
   {},
   ...pipe([CLOUDFLARE, GITHUB, NPM, ATPROTO], Arr.map(Option.some), Arr.getSomes),
   SHARED,
+  SECRETS,
 );
 
 test("only が無ければ、今までと同じくすべての種類を選ぶ", () =>
@@ -110,6 +114,7 @@ test("only が無いとき、権限の無い種類は今までどおり応答か
         github: Effect.succeedNone,
         npm: Effect.succeedNone,
         atproto: Effect.succeedNone,
+        secrets: Effect.succeedNone,
       };
       const issued = yield* issueKinds({ kinds, issuers });
       expect(encodeJson(issued)).toStrictEqual(encodeJson({ ...CLOUDFLARE, ...SHARED }));
