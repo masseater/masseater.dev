@@ -72,6 +72,7 @@ What plover itself provides:
 - Queries and commands over Effect RPC, implemented in `*.server.ts` files, with plain, streaming and no-result shapes.
 - Generated registry and types in `plover.gen.ts`.
 - The app as an Alchemy Worker, with a dev server and a backend-only form that has no pages.
+- HTTP routes on the `effect/http` router, passed as `http` to `server`, beside the pages and the RPC route.
 - Atoms from `effect/reactivity` with one registry and one `Reactivity` shared with the query cache.
 - Automatic tracing of the browser and the Worker, linked into one trace.
 - An end-to-end test of the sample app on Miniflare and Chrome.
@@ -81,7 +82,6 @@ What the skills teach with the official modules, used directly:
 - Resources and bindings in the stack: Alchemy, with the owner's account helpers.
 - Configuration and secrets: Effect `Config`.
 - A database: D1 through `@effect/sql-d1`, with committed migrations.
-- HTTP endpoints: `effect/http-api` in a second Worker.
 - Sign-in: Cloudflare Access, the owner passkey package, or Better Auth.
 - Background jobs: Cloudflare Queues. Scheduled tasks: cron triggers. Durable processes: `effect/workflow` on Cloudflare Workflows.
 - Files: R2. A cache: KV.

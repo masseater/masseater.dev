@@ -74,7 +74,7 @@ These keep every app on the same decisions, so an app does not choose them again
 
 ## Add a second Worker for work that is not a page
 
-plover's Worker serves pages and the RPC route. A queue consumer, a cron, a workflow or a public HTTP endpoint lives in its own Alchemy Effect Worker in the same stack, as the sibling skills show. The two Workers meet through bindings: the website binds the Queue or the Workflow to send work, and the second Worker consumes it. Give the second Worker `placement: JAPAN_PLACEMENT` from the account helpers and `workersDev: false`, so it runs in Japan and has no workers.dev address.
+plover's Worker serves pages and the RPC route. A queue consumer, a cron or a workflow lives in its own Alchemy Effect Worker in the same stack, as the sibling skills show. The two Workers meet through bindings: the website binds the Queue or the Workflow to send work, and the second Worker consumes it. Give the second Worker `placement: JAPAN_PLACEMENT` from the account helpers and `workersDev: false`, so it runs in Japan and has no workers.dev address.
 
 ## Cost
 
