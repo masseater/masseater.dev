@@ -15,7 +15,6 @@ const ExtractPageMessage = UiSchema.TaggedEnum({
 });
 
 /** @stability experimental */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Effect UI components are called as (html, options)
 export const ExtractPage = Html.component({
   name: "ExtractPage",
   model: Schema.Struct({

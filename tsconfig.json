@@ -32,10 +32,13 @@
           "@effect/ui",
           "@effect/ui-kit",
           "@masseater.dev/effect-ui",
+          "@masseater.dev/entry-markdown",
           "@masseater.dev/owner-auth",
           "@masseater.dev/plover",
+          "@masseater.dev/sloppedia",
           "ocr-decide",
-          "plover-todo"
+          "plover-todo",
+          "sloppedia"
         ],
         "allowedUnstableApis": [
           "@effect/ai-openrouter",

@@ -26,7 +26,6 @@ const labelOf = RunState.match({
 });
 
 /** @stability experimental */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Effect UI components are called as (html, options)
 export const RunPanelNoDeps = Html.component({
   name: "RunPanel",
   props: RunPanelProps,
@@ -74,5 +73,4 @@ export const RunPanelNoDeps = Html.component({
 });
 
 /** @stability experimental */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Effect UI components are called as (html, options)
 export const RunPanel = RunPanelNoDeps.pipe(Component.provide(RunExtract.live));

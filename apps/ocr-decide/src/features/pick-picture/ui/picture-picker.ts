@@ -26,7 +26,6 @@ const statusText = PicturePickerStatus.match({
 const CLEARED = PicturePickerEvents.ChangedPicture({ picture: Option.none() });
 
 /** @stability experimental */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Effect UI components are called as (html, options)
 export const PicturePickerNoDeps = Html.component({
   name: "PicturePicker",
   model: PicturePickerStatus,
@@ -83,5 +82,4 @@ export const PicturePickerNoDeps = Html.component({
 });
 
 /** @stability experimental */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Effect UI components are called as (html, options)
 export const PicturePicker = PicturePickerNoDeps.pipe(Component.provide(LoadPicture.live));

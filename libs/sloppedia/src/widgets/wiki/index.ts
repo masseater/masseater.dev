@@ -1,6 +1,8 @@
-export { ArticleMain } from "./ui/article-main.tsx";
-export { CategorySection } from "./ui/category-section.tsx";
-export { RandomBox } from "./ui/random-box.tsx";
-export { RecentBox } from "./ui/recent-box.tsx";
-export { SideToc } from "./ui/side-toc.tsx";
-export { WikiLayout } from "./ui/wiki-layout.tsx";
+/** @stability experimental */
+export { ArticleMain } from "./ui/article-main.ts";
+/** @stability experimental */
+export { CategorySection, RandomBox, RecentBox } from "./ui/boxes.ts";
+/** @stability experimental */
+export { SideToc } from "./ui/toc.ts";
+/** @stability experimental */
+export { WikiLayout } from "./ui/wiki-layout.ts";

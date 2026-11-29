@@ -9,6 +9,8 @@
   },
   "exports": {
     ".": "./src/app/index.ts",
+    "./site-client": "./src/app/site-client.ts",
+    "./site-server": "./src/app/site-server.ts",
     "./sources.css": "./src/app/sources.css"
   },
   "dependencies": {
@@ -28,6 +30,7 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "typescript": "catalog:stack",
+    "vite": "catalog:",
     "vite-plus": "catalog:stack"
   },
   "peerDependencies": {

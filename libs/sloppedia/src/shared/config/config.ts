@@ -1,7 +1,4 @@
 import { Option, String as Str, pipe } from "effect";
-import type { ReactNode } from "react";
-
-import { AnchorLink } from "#/shared/ui/anchor-link.tsx";
 
 export type Target =
   | Readonly<{ page: "main" }>
@@ -9,13 +6,6 @@ export type Target =
   | Readonly<{ page: "category"; name: string }>
   | Readonly<{ page: "article"; slug: string }>
   | Readonly<{ page: "home" }>;
-
-export type LinkProps = Readonly<{
-  target: Target;
-  href: string;
-  className: string;
-  children: ReactNode;
-}>;
 
 export type Labels = Readonly<{
   nav: (name: string) => string;
@@ -33,8 +23,6 @@ export type Labels = Readonly<{
   count: (count: number) => string;
 }>;
 
-export type RenderLink = (props: LinkProps) => ReactNode;
-
 export type HomeLink = Readonly<{ label: string; href: string }>;
 
 export type SloppediaOptions = Readonly<{
@@ -47,7 +35,6 @@ export type SloppediaOptions = Readonly<{
   home?: HomeLink;
   sourceOf?: (slug: string) => string;
   historyOf?: (slug: string) => string;
-  link?: RenderLink;
 }>;
 
 export type SloppediaConfig = Readonly<{
@@ -60,7 +47,6 @@ export type SloppediaConfig = Readonly<{
   home: Option.Option<HomeLink>;
   sourceOf: Option.Option<(slug: string) => string>;
   historyOf: Option.Option<(slug: string) => string>;
-  Link: RenderLink;
 }>;
 
 export const defaultLabels: Labels = {
@@ -93,7 +79,6 @@ export const defineSloppedia = (options: SloppediaOptions): SloppediaConfig => (
   home: Option.fromUndefinedOr(options.home),
   sourceOf: Option.fromUndefinedOr(options.sourceOf),
   historyOf: Option.fromUndefinedOr(options.historyOf),
-  Link: options.link ?? AnchorLink,
 });
 
 export const targets = {

@@ -1,4 +1,5 @@
 export {
+  ArticleSchema,
   articlesOf,
   Frontmatter,
   InfoboxRowSchema,
@@ -12,15 +13,17 @@ export type {
   GitHubSource,
   HomeLink,
   Labels,
-  LinkProps,
-  RenderLink,
   SloppediaConfig,
   SloppediaOptions,
   Target,
 } from "#/shared/config/index.ts";
 export { headingsOf, numbered } from "#/entities/article/index.ts";
 export type { Heading, Level, NumberedHeading } from "#/entities/article/index.ts";
+/** @stability experimental */
 export { ArticleView } from "#/pages/article/index.ts";
+/** @stability experimental */
 export { CategoriesView } from "#/pages/categories/index.ts";
+/** @stability experimental */
 export { MainView } from "#/pages/main/index.ts";
+/** @stability experimental */
 export { WikiLayout } from "#/widgets/wiki/index.ts";

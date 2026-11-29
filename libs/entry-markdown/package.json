@@ -2,7 +2,7 @@
   "name": "@masseater.dev/entry-markdown",
   "version": "0.0.0",
   "private": true,
-  "description": "Markdown articles of masseater.dev sites: the Vite plugin that compiles them to MDX modules with frontmatter dates, table of contents and footnote previews, and the React components those modules render with.",
+  "description": "Markdown articles of masseater.dev sites: the Vite plugin that compiles them to MDX modules with frontmatter dates, table of contents and footnote previews, and the React or Effect UI components those modules render with.",
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -13,12 +13,16 @@
   "exports": {
     "./vite": "./src/app/vite.ts",
     "./ui": "./src/app/ui.ts",
+    "./effect-ui": "./src/app/effect-ui.ts",
+    "./effect-ui/jsx-runtime": "./src/app/effect-ui-jsx-runtime.ts",
     "./remark-tree": "./src/app/remark-tree.ts",
     "./body-store": "./src/app/body-store.ts",
     "./git-date": "./src/app/git-date.ts",
     "./styles.css": "./src/styles.css"
   },
   "dependencies": {
+    "@effect/ui": "catalog:",
+    "@effect/ui-kit": "catalog:",
     "@mdx-js/rollup": "catalog:",
     "@shikijs/rehype": "catalog:",
     "@stefanprobst/rehype-extract-toc": "catalog:",
@@ -32,6 +36,7 @@
     "tw-animate-css": "catalog:"
   },
   "devDependencies": {
+    "@mdx-js/mdx": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@types/hast": "catalog:",
     "@types/mdast": "catalog:",

@@ -1,25 +1,24 @@
-import { markdownPlugin } from "@masseater.dev/entry-markdown/vite";
+import { effectUiMarkdownPlugin } from "@masseater.dev/entry-markdown/vite";
 import { siteOgImage } from "@masseater.dev/og-card/vite";
-import { startPrerenderedSiteConfig } from "@masseater.dev/start-site/vite";
+import { effectUiSiteConfig } from "@masseater.dev/start-site/vite";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
-import { Option } from "effect";
 import { defineConfig, mergeConfig } from "vite-plus";
 
 import { remarkWikiLink } from "./src/app/vite/remark-wiki-link.ts";
-import { BASE_PATH, site as siteConfig } from "./src/shared/config/index.ts";
+import { BASE_PATH, site as siteConfig } from "./src/shared/config/site.ts";
 
-const site = startPrerenderedSiteConfig({
+const site = effectUiSiteConfig({
   locked: LOCKED.input,
   assetHeaderArgs: "--noindex",
   basePath: BASE_PATH,
-  searchIndexOrigin: Option.none(),
+  entry: "/src/app/entry.server.ts",
 });
 
 export default mergeConfig(
-  { ...site, test: { include: ["src/**/*.test.{ts,tsx}"] } },
+  { ...site, test: { include: ["src/**/*.test.ts"] } },
   defineConfig({
     plugins: [
-      markdownPlugin([remarkWikiLink]),
+      effectUiMarkdownPlugin([remarkWikiLink]),
       siteOgImage({
         name: siteConfig.name,
         description: siteConfig.tagline,

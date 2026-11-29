@@ -93,6 +93,15 @@ describe("inlineScriptHashes", () => {
         inlineScriptHashes('<script></script><script src="/a.js"></script><script></script>'),
       ),
     ).resolves.toStrictEqual(["'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='"]));
+
+  test("JSON などのデータブロックは実行されないので、ハッシュにしない", () =>
+    expect(
+      Effect.runPromise(
+        inlineScriptHashes(
+          '<script type="application/json" id="state">{}</script><script type="module"></script>',
+        ),
+      ),
+    ).resolves.toStrictEqual(["'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='"]));
 });
 
 describe("inlineStyleHashes", () => {
