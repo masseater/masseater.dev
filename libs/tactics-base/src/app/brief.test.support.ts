@@ -2,14 +2,13 @@ import { Function as Fn } from "effect";
 
 import type { Brief } from "./brief.ts";
 
-const KINDS = ["site", "package", "app", "mcp", "plugin", "skill", "template"] as const;
 const UNITS = 23;
 
 export const briefOf = (hour: number): Brief => ({
   lead: { name: "lead", description: "the owner of the base" },
   units: Array.from({ length: UNITS }, (_unused, index) => ({
     name: `unit ${index}`,
-    kind: KINDS[index % KINDS.length] ?? "site",
+    kind: "site",
     description: `the project number ${index}`,
     href: `/projects#${index}`,
   })),

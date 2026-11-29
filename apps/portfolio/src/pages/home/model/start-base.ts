@@ -1,5 +1,5 @@
 import { mountBase } from "@masseater.dev/tactics-base";
-import type { BaseEvent } from "@masseater.dev/tactics-base";
+import type { BaseEvent, Brief } from "@masseater.dev/tactics-base";
 import { browserRuntime } from "@masseater.dev/ui/browser-runtime";
 import { DateTime, Effect } from "effect";
 
@@ -31,7 +31,7 @@ const localHour = (): number => {
   return DateTime.getPart(here, "hour");
 };
 
-const motionOf = (): "full" | "reduced" => {
+const motionOf = (): Brief["motion"] => {
   if (globalThis.matchMedia(REDUCED).matches) {
     return "reduced";
   }

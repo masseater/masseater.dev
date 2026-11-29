@@ -1,8 +1,9 @@
 import { Array as Arr, Effect, pipe } from "effect";
 import { describe, expect, test } from "vite-plus/test";
 
-import { entryOf } from "#/entities/entry/index.ts";
-import { projects } from "#/entities/project/index.ts";
+import { entryOf } from "#/entities/entry/@x/project.ts";
+
+import { projects } from "./projects.ts";
 
 const blogSlugs = pipe(
   projects,
