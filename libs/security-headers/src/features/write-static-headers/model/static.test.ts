@@ -6,6 +6,7 @@ import { ASSET_CACHE_CONTROL, SECURITY_HEADERS } from "#/entities/policy/index.t
 import {
   headerLines,
   headersFileFor,
+  renderHeadersFile,
   inlineScriptHashes,
   inlineStyleHashes,
   pageSlug,
@@ -99,4 +100,25 @@ describe("inlineStyleHashes", () => {
     expect(
       Effect.runPromise(inlineStyleHashes("<style></style><p></p><style></style>")),
     ).resolves.toStrictEqual(["'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='"]));
+});
+
+describe("renderHeadersFile", () => {
+  const LIMIT = 2000;
+
+  const OVER = 1;
+
+  const PREFIX = "  X-Test: ";
+
+  const ruleOf = (lineLength: number): readonly string[] => [
+    "/*",
+    `${PREFIX}${Str.repeat(lineLength - PREFIX.length)("a")}`,
+  ];
+
+  test("2,000 文字ちょうどの行は書き出す", () => {
+    expect(() => renderHeadersFile([ruleOf(LIMIT)])).not.toThrow();
+  });
+
+  test("2,000 文字を超える行は Cloudflare がヘッダーごと捨てるので投げる", () => {
+    expect(() => renderHeadersFile([ruleOf(LIMIT + OVER)])).toThrow(RangeError);
+  });
 });

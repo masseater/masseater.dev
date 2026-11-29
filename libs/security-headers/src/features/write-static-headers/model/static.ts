@@ -13,6 +13,9 @@ const HTML_EXTENSION = /\.html$/u;
 const INLINE_SCRIPT = /<script(?![^>]*\ssrc=)[^>]*>(?<body>[\s\S]*?)<\/script>/gu;
 const INLINE_STYLE = /<style[^>]*>(?<body>[\s\S]*?)<\/style>/gu;
 const MAX_RULES = 100;
+const MAX_LINE_LENGTH = 2000;
+const PREVIEW_START = 0;
+const PREVIEW_LENGTH = 60;
 
 export const headerLines = (headers: Readonly<Record<string, string>>): readonly string[] =>
   pipe(
@@ -37,6 +40,22 @@ const immutableRule = (path: string): readonly string[] => [
   `  Cache-Control: ${ASSET_CACHE_CONTROL}`,
 ];
 
+export const renderHeadersFile = (rules: readonly (readonly string[])[]): string => {
+  if (rules.length > MAX_RULES) {
+    throw new RangeError(`_headers は ${MAX_RULES} 個までのルールしか持てない: ${rules.length}`);
+  }
+  const lines = Arr.flatten(rules);
+  const overlong = Arr.findFirst(lines, (line) => line.length > MAX_LINE_LENGTH);
+  if (Option.isSome(overlong)) {
+    const { value } = overlong;
+    const preview = Str.slice(PREVIEW_START, PREVIEW_LENGTH)(value);
+    throw new RangeError(
+      `_headers は 1 行 ${MAX_LINE_LENGTH} 文字までしか持てない（超えた行は Cloudflare に捨てられ、ヘッダーが付かない）: ${preview}… ${value.length} 文字`,
+    );
+  }
+  return pipe(lines, Arr.append(""), Arr.join("\n"));
+};
+
 export const headersFileFor =
   (immutablePaths: readonly string[]) =>
   ({
@@ -51,10 +70,7 @@ export const headersFileFor =
       ...pipe(pages, Arr.map(pageRule)),
       ...pipe(immutablePaths, Arr.map(immutableRule)),
     ];
-    if (rules.length > MAX_RULES) {
-      throw new RangeError(`_headers は ${MAX_RULES} 個までのルールしか持てない: ${rules.length}`);
-    }
-    return pipe(rules, Arr.flatten, Arr.append(""), Arr.join("\n"));
+    return renderHeadersFile(rules);
   };
 
 export const sourceHash = (body: string): Effect.Effect<string> =>
