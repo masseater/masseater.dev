@@ -6,6 +6,7 @@ import {
   FileSystem,
   Option,
   Path,
+  Result,
   pipe,
 } from "effect";
 
@@ -67,26 +68,46 @@ const probeBins = Effect.fn("monkey.cli.bins")(function* probeBins(work: Workpla
   );
 });
 
-const probePackage = Effect.fn("monkey.cli.package")(function* probePackage(
+export type Installed = Readonly<{
+  directory: string;
+  env: Readonly<Record<string, string>>;
+}>;
+
+const installPackage = Effect.fn("monkey.cli.install")(function* installPackage(
   published: PublishedBin,
 ) {
   const fs = yield* FileSystem.FileSystem;
   const environment = yield* passedEnv;
   const directory = yield* fs.makeTempDirectoryScoped({ prefix: "monkey-cli-" });
-  const inputs = yield* writeInvalidUtf8Inputs(directory);
   const env = { ...environment, HOME: directory, NO_COLOR: "1", CI: "1" };
-  const installed = yield* runProcess({
+  const result = yield* runProcess({
     command: "npm",
     args: ["install", "--no-audit", "--no-fund", `${published.name}@${published.version}`],
     cwd: directory,
     env,
     timeout: Duration.minutes(INSTALL_MINUTES),
   });
-  return yield* Bool.match(Option.contains(installed.exit, SUCCESS), {
-    onTrue: () => probeBins({ published, directory, inputs, env }),
-    onFalse: () => Effect.succeed([installFailure(published, installed.output)]),
+  return Bool.match(Option.contains(result.exit, SUCCESS), {
+    onTrue: () => Result.succeed<Installed>({ directory, env }),
+    onFalse: () => Result.fail(installFailure(published, result.output)),
+  });
+});
+
+const probePackage = Effect.fn("monkey.cli.package")(function* probePackage(
+  published: PublishedBin,
+) {
+  const installed = yield* installPackage(published);
+  return yield* Result.match(installed, {
+    onFailure: (failure) => Effect.succeed([failure]),
+    onSuccess: (ready) =>
+      writeInvalidUtf8Inputs(ready.directory).pipe(
+        Effect.flatMap((inputs) => probeBins({ published, ...ready, inputs })),
+      ),
   });
 });
 
 /** @internal */
 export const probeInstalledPackage = probePackage;
+
+/** @internal */
+export const installPublished = installPackage;

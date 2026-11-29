@@ -4,6 +4,9 @@ const MAX_DETAIL = 240;
 
 const FindingKind = Schema.Literals([
   "cli-startup",
+  "doc-build",
+  "doc-layout",
+  "page-layout",
   "cli-crash",
   "cli-hang",
   "page-load",
