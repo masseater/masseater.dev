@@ -1,3 +1,5 @@
+import { availableParallelism } from "node:os";
+
 import { fail, mustSucceed } from "@r_masseater/github-workflow";
 import { Array as Arr, Config, Duration, Effect, Result, Schema, pipe } from "effect";
 
@@ -37,7 +39,7 @@ export const deployProduction = Effect.gen(function* deployProduction() {
         Effect.timeout(STACK_TIMEOUT),
         Effect.result,
       ),
-    { concurrency: "unbounded" },
+    { concurrency: availableParallelism() },
   );
   return yield* pipe(
     Arr.zip(stacks, results),
