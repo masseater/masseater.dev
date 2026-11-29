@@ -60,7 +60,7 @@ const publicApp = Website.StaticSite("PublicApp", {
 const publisher = Effect.fn("publisher")(function* publisher(DB: Database, site: Site) {
   const PAGES = yield* pages(site);
   return yield* Workers.Worker("Publisher", {
-    limits: { cpuMs: 10_000 },
+    limits: { cpuMs: 1000 },
     main: "./src/app/publisher.ts",
     logpush: true,
     placement: JAPAN_PLACEMENT,
