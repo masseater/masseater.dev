@@ -3,10 +3,11 @@ import { Array as Arr, Duration, Effect, Option, Schedule, String as Str } from 
 
 import { OWNER } from "#/entities/credential/index.ts";
 import { BATCH_BRANCH } from "#/features/land-queued-pulls/model/batch-pull.ts";
+import type { GitHubRequestFailed } from "#/features/land-queued-pulls/model/gateway.ts";
 import type { Check, PullRequest } from "#/features/land-queued-pulls/model/pull-request.ts";
 import { checkOf, latestChecks } from "#/features/land-queued-pulls/model/pull-rules.ts";
 
-import { PAGE_SIZE } from "./scope.ts";
+import { PAGE_SIZE, github } from "./scope.ts";
 import type { Scope } from "./scope.ts";
 
 const UNKNOWN = "unknown";
@@ -16,8 +17,8 @@ const ALL_AT_ONCE = 4;
 
 type Numbered = Readonly<{ client: Octokit; repo: string; number: number }>;
 
-const read = ({ client, repo, number }: Numbered): Effect.Effect<string> =>
-  Effect.promise(() => client.rest.pulls.get({ owner: OWNER, repo, pull_number: number })).pipe(
+const read = ({ client, repo, number }: Numbered): Effect.Effect<string, GitHubRequestFailed> =>
+  github(() => client.rest.pulls.get({ owner: OWNER, repo, pull_number: number })).pipe(
     Effect.map(({ data }) => data.mergeable_state),
   );
 
@@ -32,8 +33,12 @@ const mergeStateOf = (input: Numbered): Effect.Effect<string> =>
     Effect.map(Str.toUpperCase),
   );
 
-const commitsOf = ({ client, repo, number }: Numbered): Effect.Effect<readonly string[]> =>
-  Effect.promise(() =>
+const commitsOf = ({
+  client,
+  repo,
+  number,
+}: Numbered): Effect.Effect<readonly string[], GitHubRequestFailed> =>
+  github(() =>
     client.paginate(client.rest.pulls.listCommits, {
       owner: OWNER,
       repo,
@@ -44,8 +49,11 @@ const commitsOf = ({ client, repo, number }: Numbered): Effect.Effect<readonly s
 
 export type Head = Readonly<{ scope: Scope; head: string; required: ReadonlySet<string> }>;
 
-const jobsOf = ({ client, repo }: Scope, runId: number): Effect.Effect<readonly Check[]> =>
-  Effect.promise(() =>
+const jobsOf = (
+  { client, repo }: Scope,
+  runId: number,
+): Effect.Effect<readonly Check[], GitHubRequestFailed> =>
+  github(() =>
     client.paginate(client.rest.actions.listJobsForWorkflowRun, {
       owner: OWNER,
       repo,
@@ -54,8 +62,12 @@ const jobsOf = ({ client, repo }: Scope, runId: number): Effect.Effect<readonly 
     }),
   ).pipe(Effect.map(Arr.map(checkOf)));
 
-export const checksOf = ({ scope, head, required }: Head): Effect.Effect<readonly Check[]> =>
-  Effect.promise(() =>
+export const checksOf = ({
+  scope,
+  head,
+  required,
+}: Head): Effect.Effect<readonly Check[], GitHubRequestFailed> =>
+  github(() =>
     scope.client.paginate(scope.client.rest.actions.listWorkflowRunsForRepo, {
       owner: OWNER,
       repo: scope.repo,
@@ -81,7 +93,7 @@ const detailsOf = (
   scope: Scope,
   pull: Listed,
   required: ReadonlySet<string>,
-): Effect.Effect<Details> =>
+): Effect.Effect<Details, GitHubRequestFailed> =>
   Effect.all(
     {
       state: mergeStateOf({ client: scope.client, repo: scope.repo, number: pull.number }),
@@ -114,8 +126,11 @@ const toPull = (pull: Listed, details: Details): PullRequest => ({
 
 export type Open = Readonly<{ scope: Scope; required: ReadonlySet<string> }>;
 
-export const listOpenPulls = ({ scope, required }: Open): Effect.Effect<readonly PullRequest[]> =>
-  Effect.promise(() =>
+export const listOpenPulls = ({
+  scope,
+  required,
+}: Open): Effect.Effect<readonly PullRequest[], GitHubRequestFailed> =>
+  github(() =>
     scope.client.paginate(scope.client.rest.pulls.list, {
       owner: OWNER,
       repo: scope.repo,

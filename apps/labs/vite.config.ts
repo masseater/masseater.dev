@@ -1,4 +1,8 @@
-import { alchemyTasks, deployTo } from "@masseater.dev/cloudflare-account/run-tasks";
+import {
+  alchemyTasks,
+  deployCheckedBy,
+  servesPage,
+} from "@masseater.dev/cloudflare-account/run-tasks";
 import { publishUpstream } from "@masseater.dev/utsushimi/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { Array as Arr, Record as Rec, pipe } from "effect";
@@ -7,7 +11,12 @@ import { defineConfig } from "vite-plus";
 
 import { labHeaders } from "./src/app/vite/lab-headers.ts";
 import { viewTransitions } from "./src/app/vite/view-transitions.ts";
+import { ZONE } from "./src/shared/config/cloudflare.ts";
 import { ASSETS_DIR, PAGES } from "./src/shared/config/pages.ts";
+
+const [FIRST_PAGE] = PAGES;
+
+const FIRST_PAGE_TITLE = "夕景カット撮影ラボ";
 
 const pagePath = (page: string): string =>
   decodeURIComponent(new URL(`pages/${page}/index.html`, import.meta.url).pathname);
@@ -16,7 +25,10 @@ export default defineConfig({
   run: {
     tasks: {
       ...alchemyTasks,
-      "deploy:bootstrap": deployTo("prod"),
+      "deploy:bootstrap": deployCheckedBy({
+        stage: "prod",
+        checks: [servesPage({ url: `https://${ZONE}/${FIRST_PAGE}/`, marker: FIRST_PAGE_TITLE })],
+      }),
     },
   },
   root: "pages",

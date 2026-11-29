@@ -1,4 +1,5 @@
 import { ownerSiteRun } from "@masseater.dev/cloudflare-account/owner-site-run";
+import { servesPage } from "@masseater.dev/cloudflare-account/run-tasks";
 import { ogImageTags } from "@masseater.dev/og-card/head";
 import { siteOgImage } from "@masseater.dev/og-card/vite";
 import { CF_BEACON_TOKEN, webAnalyticsBeacon } from "@masseater.dev/ui/web-analytics";
@@ -25,7 +26,7 @@ const DESCRIPTION = "AI がコードだけで描いた絵";
 const beacon = webAnalyticsBeacon(CF_BEACON_TOKEN);
 
 export default defineConfig({
-  run: ownerSiteRun,
+  run: ownerSiteRun([servesPage({ url: `${SITE_URL}/`, marker: NAME })]),
   root: "pages",
   publicDir: "../public",
   build: {

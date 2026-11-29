@@ -2,7 +2,7 @@ import { Array as Arr, Clock, Effect, Match, Option, pipe } from "effect";
 
 import { intact, verdictOf } from "#/features/land-queued-pulls/model/batch-pull.ts";
 import type { Batch, Member } from "#/features/land-queued-pulls/model/batch-pull.ts";
-import type { Landed } from "#/features/land-queued-pulls/model/gateway.ts";
+import type { GitHubRequestFailed, Landed } from "#/features/land-queued-pulls/model/gateway.ts";
 import { landEach, screenAll } from "#/features/land-queued-pulls/model/land-pulls.ts";
 import { FIRST_ROUND, advance, finished } from "#/features/land-queued-pulls/model/progress.ts";
 import type { Again, Outcome, Progress } from "#/features/land-queued-pulls/model/progress.ts";
@@ -51,7 +51,10 @@ const landedBatch = ({ progress, open, batch }: Resolving): Progress => {
   };
 };
 
-const giveUp = (resolving: Resolving, reason: string): Effect.Effect<Outcome> => {
+const giveUp = (
+  resolving: Resolving,
+  reason: string,
+): Effect.Effect<Outcome, GitHubRequestFailed> => {
   const { progress, batch, again } = resolving;
   const pulls = membersOf(resolving);
   return progress.gateway.abandon({ batch, reason }).pipe(
@@ -60,13 +63,16 @@ const giveUp = (resolving: Resolving, reason: string): Effect.Effect<Outcome> =>
   );
 };
 
-const reopen = (resolving: Resolving, reason: string): Effect.Effect<Outcome> => {
+const reopen = (
+  resolving: Resolving,
+  reason: string,
+): Effect.Effect<Outcome, GitHubRequestFailed> => {
   const { progress, batch, again } = resolving;
   const next = advance({ progress, attempts: [] });
   return progress.gateway.abandon({ batch, reason }).pipe(Effect.andThen(again(next)));
 };
 
-const landTogether = (resolving: Resolving): Effect.Effect<Outcome> =>
+const landTogether = (resolving: Resolving): Effect.Effect<Outcome, GitHubRequestFailed> =>
   resolving.progress.gateway.fastForward(resolving.batch).pipe(
     Effect.flatMap((moved) => {
       if (moved) {
@@ -76,7 +82,7 @@ const landTogether = (resolving: Resolving): Effect.Effect<Outcome> =>
     }),
   );
 
-const judged = (resolving: Resolving, now: number): Effect.Effect<Outcome> => {
+const judged = (resolving: Resolving, now: number): Effect.Effect<Outcome, GitHubRequestFailed> => {
   const { progress, batch } = resolving;
   const verdict = verdictOf({
     checks: batch.checks,
@@ -91,7 +97,7 @@ const judged = (resolving: Resolving, now: number): Effect.Effect<Outcome> => {
   );
 };
 
-export const resolveBatch = (resolving: Resolving): Effect.Effect<Outcome> =>
+export const resolveBatch = (resolving: Resolving): Effect.Effect<Outcome, GitHubRequestFailed> =>
   Clock.currentTimeMillis.pipe(
     Effect.flatMap((now) => {
       if (!intact({ batch: resolving.batch, open: resolving.open })) {

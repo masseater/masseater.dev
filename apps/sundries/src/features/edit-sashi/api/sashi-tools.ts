@@ -18,7 +18,7 @@ import { ListInput } from "./sashi-input.ts";
 
 export type SashiBindings = Readonly<{ SLOPPEDIA_GITHUB: ContentBroker }>;
 
-const SITE = "https://sashi.masseater.dev";
+const SITE = "https://masseater.dev/sashi";
 
 const REFERENCES_URL = `${SITE}/references.json`;
 

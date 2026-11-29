@@ -1,4 +1,8 @@
-export const HOST = "holons.masseater.dev";
+export const SITE_DIR = "holons";
+
+export const BASE_PATH = `/${SITE_DIR}`;
+
+export const PAGE_URL = `https://masseater.dev${BASE_PATH}/`;
 
 export const ASSETS_DIR = "public";
 

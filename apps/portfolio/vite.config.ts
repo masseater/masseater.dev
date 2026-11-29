@@ -1,9 +1,18 @@
-import { alchemyTasks, d1Tasks } from "@masseater.dev/cloudflare-account/run-tasks";
+import {
+  alchemyTasks,
+  d1Tasks,
+  deployCheckedBy,
+  servesPage,
+} from "@masseater.dev/cloudflare-account/run-tasks";
+import { portfolio } from "@masseater.dev/ui/portfolio";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
+import { Option } from "effect";
 import { lapse } from "lapse";
 import { defineConfig } from "vite-plus";
 
 import { portfolioPlugins } from "./src/app/vite/plugins.ts";
+
+const OG_TITLE = 'property="og:title"';
 
 export default defineConfig({
   msch: {
@@ -45,13 +54,14 @@ export default defineConfig({
         cache: false,
         dependsOn: ["labs#deploy:bootstrap"],
       },
-      "deploy:production": {
-        command: [
-          "alchemy deploy --config alchemy.traces.ts --stage prod --yes",
+      "deploy:production": deployCheckedBy({
+        stage: "prod",
+        config: Option.some("alchemy.traces.ts"),
+        checks: [
+          servesPage({ url: `${portfolio.url}/`, marker: OG_TITLE }),
           "WORKERS_TRACES_SINK=masseater-dev-trace-sink workers-traces --request https://masseater.dev/ --expect GET --wait 300",
         ],
-        cache: false,
-      },
+      }),
       "deploy:zone": {
         command: "alchemy deploy --config alchemy.zone.ts --stage prod --yes",
         cache: false,

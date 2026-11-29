@@ -1,7 +1,12 @@
 import type { Effect, Option } from "effect";
 import { Array as Arr, Option as Opt, pipe } from "effect";
 
-import type { Context, Gateway, Landed } from "#/features/land-queued-pulls/model/gateway.ts";
+import type {
+  Context,
+  Gateway,
+  GitHubRequestFailed,
+  Landed,
+} from "#/features/land-queued-pulls/model/gateway.ts";
 import type { PullRequest } from "#/features/land-queued-pulls/model/pull-request.ts";
 
 export type Outcome = Readonly<{ landed: readonly Landed[]; waitUntil: Option.Option<number> }>;
@@ -17,7 +22,7 @@ export type HeldAttempt = Readonly<{ status: "held"; number: number }>;
 
 export type Attempt = LandedAttempt | HeldAttempt;
 
-export type Again = (progress: Progress) => Effect.Effect<Outcome>;
+export type Again = (progress: Progress) => Effect.Effect<Outcome, GitHubRequestFailed>;
 
 export const FIRST_ROUND = 1;
 

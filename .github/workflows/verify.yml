@@ -52,12 +52,12 @@ jobs:
           rust-cache: "false"
           sccache: "true"
           telemetry: "true"
-      - uses: masseater/typescript-template/.github/actions/verify@5e76f3a93f86e75256944671d89b5d0bca0ed0fd
+      - uses: masseater/typescript-template/.github/actions/verify@562e6a10f67311fd9c46ea6a23fad586b3630a4c
         timeout-minutes: 30
         with:
           github-token: ${{ github.token }}
           full-history: "true"
-          save-task-cache: "false"
+          save-caches: "false"
           shard: ${{ strategy.job-index }}
           shards: ${{ strategy.job-total }}
           share: ${{ strategy.job-index == 0 }}
@@ -80,7 +80,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     steps:
-      - uses: masseater/typescript-template/.github/actions/verify-shards@5e76f3a93f86e75256944671d89b5d0bca0ed0fd
+      - uses: masseater/typescript-template/.github/actions/verify-shards@562e6a10f67311fd9c46ea6a23fad586b3630a4c
         with:
           result: ${{ needs.shard.result }}
 
@@ -125,6 +125,10 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+      DISCORD_CLIENT_SECRET: ${{ secrets.DISCORD_CLIENT_SECRET }}
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
       TAKUMI_GUARD_TOKEN: ${{ secrets.TAKUMI_GUARD_TOKEN }}
 
   private-names:
@@ -179,6 +183,6 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: masseater/typescript-template/.github/actions/ci-telemetry@5e76f3a93f86e75256944671d89b5d0bca0ed0fd
+      - uses: masseater/typescript-template/.github/actions/ci-telemetry@562e6a10f67311fd9c46ea6a23fad586b3630a4c
         with:
           github-token: ${{ github.token }}

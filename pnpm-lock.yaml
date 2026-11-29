@@ -223,8 +223,8 @@ catalogs:
       specifier: 6.7.6
       version: 6.7.6
     '@codemirror/view':
-      specifier: 6.44.0
-      version: 6.44.0
+      specifier: 6.44.1
+      version: 6.44.1
     '@digital-go-jp/tailwind-theme-plugin':
       specifier: 2.0.0
       version: 2.0.0
@@ -418,17 +418,17 @@ catalogs:
       specifier: 0.1.1
       version: 0.1.1
     '@r_masseater/msch':
-      specifier: 0.86.0
-      version: 0.86.0
+      specifier: 0.87.2
+      version: 0.87.2
     '@r_masseater/node-main':
       specifier: 0.2.1
       version: 0.2.1
     '@r_masseater/song-format':
-      specifier: 0.2.5
-      version: 0.2.5
+      specifier: 0.2.6
+      version: 0.2.6
     '@r_masseater/vite-plus-adopt':
-      specifier: 0.22.0
-      version: 0.22.0
+      specifier: 0.23.1
+      version: 0.23.1
     '@r_masseater/vitest-otlp':
       specifier: 0.2.2
       version: 0.2.2
@@ -444,6 +444,9 @@ catalogs:
     '@snazzah/davey':
       specifier: 0.2.0
       version: 0.2.0
+    '@soundtouchjs/core':
+      specifier: 2.1.1
+      version: 2.1.1
     '@stefanprobst/rehype-extract-toc':
       specifier: 3.0.0
       version: 3.0.0
@@ -580,8 +583,8 @@ catalogs:
       specifier: 0.7.1
       version: 0.7.1
     claude-code-jsonl-parser:
-      specifier: 0.1.3
-      version: 0.1.3
+      specifier: 0.1.4
+      version: 0.1.4
     clsx:
       specifier: 2.1.1
       version: 2.1.1
@@ -817,8 +820,8 @@ catalogs:
       specifier: 0.187.0
       version: 0.187.0
     tonal:
-      specifier: 6.11.0
-      version: 6.11.0
+      specifier: 6.12.0
+      version: 6.12.0
     ts-content-mapper:
       specifier: 0.1.1
       version: 0.1.1
@@ -911,11 +914,11 @@ catalogs:
       specifier: 3.48.0
       version: 3.48.0
     fallow-similar-code:
-      specifier: 3.48.0
-      version: 3.48.0
+      specifier: 3.49.0
+      version: 3.49.0
     fallow-type-aware:
-      specifier: 3.48.0
-      version: 3.48.0
+      specifier: 3.49.0
+      version: 3.49.0
     radix-ui:
       specifier: 1.8.1
       version: 1.8.1
@@ -973,7 +976,7 @@ importers:
         version: 0.73.7
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       '@r_masseater/workers-tracing':
         specifier: workspace:*
         version: link:libs/workers-tracing
@@ -991,10 +994,10 @@ importers:
         version: 3.48.0
       fallow-similar-code:
         specifier: catalog:stack
-        version: 3.48.0
+        version: 3.49.0
       fallow-type-aware:
         specifier: catalog:stack
-        version: 3.48.0(tsrs@7.1.0-beta.tsrs5)
+        version: 3.49.0(tsrs@7.1.0-beta.tsrs5)
       lapse:
         specifier: workspace:*
         version: link:libs/lapse
@@ -1104,7 +1107,7 @@ importers:
         version: link:../../infra/start-site
       '@r_masseater/song-format':
         specifier: 'catalog:'
-        version: 0.2.5(6e9679a787ce4510e1ec082b1ee7c2e2)
+        version: 0.2.6(6e9679a787ce4510e1ec082b1ee7c2e2)
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -1207,7 +1210,7 @@ importers:
         version: link:../../infra/tauri-app
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       '@tauri-apps/cli':
         specifier: 'catalog:'
         version: 2.12.6
@@ -1395,10 +1398,10 @@ importers:
         version: link:../../libs/ui
       '@r_masseater/i68':
         specifier: 'catalog:'
-        version: 0.2.4(a2b1de4c1d6818558cdeef706375f480)
+        version: 0.2.4(9b34cf578d481ee3f1f071c1d2e214b3)
       '@r_masseater/song-format':
         specifier: 'catalog:'
-        version: 0.2.5(6e9679a787ce4510e1ec082b1ee7c2e2)
+        version: 0.2.6(6e9679a787ce4510e1ec082b1ee7c2e2)
       '@tauri-apps/api':
         specifier: 'catalog:'
         version: 2.12.5
@@ -1438,7 +1441,7 @@ importers:
         version: link:../../infra/tauri-app
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       '@tauri-apps/cli':
         specifier: 'catalog:'
         version: 2.12.6
@@ -2251,7 +2254,7 @@ importers:
         version: link:../../libs/component-release
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       '@r_masseater/node-main':
         specifier: 'catalog:'
         version: 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
@@ -2616,7 +2619,7 @@ importers:
         version: 6.7.6
       '@codemirror/view':
         specifier: 'catalog:'
-        version: 6.44.0
+        version: 6.44.1
       '@effect/atom-react':
         specifier: catalog:stack
         version: 4.1.7(effect@4.1.7)(react@19.3.1)(scheduler@0.28.0)
@@ -2805,7 +2808,7 @@ importers:
         version: link:../../infra/tauri-app
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       '@tauri-apps/cli':
         specifier: 'catalog:'
         version: 2.12.6
@@ -3210,7 +3213,7 @@ importers:
         version: 1.7.28(20c90a15116a0cb208e292479a2799b9)
       claude-code-jsonl-parser:
         specifier: 'catalog:'
-        version: 0.1.3
+        version: 0.1.4
       drizzle-orm:
         specifier: catalog:stack
         version: 1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261125.1)(@effect/sql-d1@4.1.4(effect@4.1.7))(@effect/sql-sqlite-node@4.1.7(effect@4.1.7))(@electric-sql/pglite@0.3.15)(@libsql/client@0.17.4)(@opentelemetry/api@1.10.0)(@sinclair/typebox@0.34.52)(effect@4.1.7)(valibot@1.5.0(typescript@7.1.0-beta))(zod@4.6.7)
@@ -3341,7 +3344,7 @@ importers:
         version: link:../../infra/tauri-app
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       '@r_masseater/node-main':
         specifier: 'catalog:'
         version: 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
@@ -3423,7 +3426,7 @@ importers:
         version: link:../../infra/tauri-app
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       '@tauri-apps/cli':
         specifier: 'catalog:'
         version: 2.12.6
@@ -3456,7 +3459,7 @@ importers:
         version: 6.7.6
       '@codemirror/view':
         specifier: 'catalog:'
-        version: 6.44.0
+        version: 6.44.1
       '@effect/atom-react':
         specifier: catalog:stack
         version: 4.1.7(effect@4.1.7)(react@19.3.1)(scheduler@0.28.0)
@@ -3517,7 +3520,7 @@ importers:
         version: link:../../infra/tauri-app
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       '@r_masseater/node-main':
         specifier: 'catalog:'
         version: 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
@@ -3801,7 +3804,7 @@ importers:
         version: link:../../libs/browser-test
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
@@ -3832,7 +3835,7 @@ importers:
     devDependencies:
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       vite-plus:
         specifier: catalog:stack
         version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -3928,7 +3931,7 @@ importers:
     devDependencies:
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       vite-plus:
         specifier: catalog:stack
         version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -4036,7 +4039,7 @@ importers:
         version: 4.1.7(effect@4.1.7)(vitest@5.1.2)
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       vite-plus:
         specifier: catalog:stack
         version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -4146,13 +4149,13 @@ importers:
         version: link:../daw-view
       '@r_masseater/song-format':
         specifier: 'catalog:'
-        version: 0.2.5(6e9679a787ce4510e1ec082b1ee7c2e2)
+        version: 0.2.6(6e9679a787ce4510e1ec082b1ee7c2e2)
       effect:
         specifier: catalog:stack
         version: 4.1.7
       tonal:
         specifier: 'catalog:'
-        version: 6.11.0
+        version: 6.12.0
     devDependencies:
       '@effect/vitest':
         specifier: 'catalog:'
@@ -4396,7 +4399,7 @@ importers:
     devDependencies:
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       vite-plus:
         specifier: catalog:stack
         version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -4459,6 +4462,43 @@ importers:
       effect:
         specifier: catalog:stack
         version: 4.1.7
+
+  libs/nembrook:
+    dependencies:
+      '@effect/ui':
+        specifier: 'catalog:'
+        version: https://pkg.pr.new/Effect-TS/ui/@effect/ui@7922dfd(effect@4.1.7)
+      '@masseater.dev/effect-ui':
+        specifier: workspace:*
+        version: link:../effect-ui
+      '@r_masseater/node-main':
+        specifier: 'catalog:'
+        version: 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
+      '@soundtouchjs/core':
+        specifier: 'catalog:'
+        version: 2.1.1
+      effect:
+        specifier: catalog:stack
+        version: 4.1.7
+      lucide:
+        specifier: 'catalog:'
+        version: 1.83.0
+    devDependencies:
+      '@effect/vitest':
+        specifier: 'catalog:'
+        version: 4.1.7(effect@4.1.7)(vitest@5.1.2)
+      happy-dom:
+        specifier: 'catalog:'
+        version: 21.0.4
+      typescript:
+        specifier: catalog:stack
+        version: 7.1.0-beta
+      vite:
+        specifier: 'catalog:'
+        version: '@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)'
+      vite-plus:
+        specifier: catalog:stack
+        version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
 
   libs/nimado:
     dependencies:
@@ -4668,7 +4708,7 @@ importers:
         version: 0.73.7
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -4692,7 +4732,7 @@ importers:
     devDependencies:
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       vite-plus:
         specifier: catalog:stack
         version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -4721,28 +4761,6 @@ importers:
       typescript:
         specifier: catalog:stack
         version: 7.1.0-beta
-      vite-plus:
-        specifier: catalog:stack
-        version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
-
-  libs/ruvo:
-    dependencies:
-      '@r_masseater/node-main':
-        specifier: 'catalog:'
-        version: 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
-      effect:
-        specifier: catalog:stack
-        version: 4.1.7
-    devDependencies:
-      '@effect/vitest':
-        specifier: 'catalog:'
-        version: 4.1.7(effect@4.1.7)(vitest@5.1.2)
-      typescript:
-        specifier: catalog:stack
-        version: 7.1.0-beta
-      vite:
-        specifier: 'catalog:'
-        version: '@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)'
       vite-plus:
         specifier: catalog:stack
         version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -5139,7 +5157,7 @@ importers:
         version: 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/vite-plus-adopt':
         specifier: 'catalog:'
-        version: 0.22.0(3d22078238c15f656df17132566f7fa5)
+        version: 0.23.1(3d22078238c15f656df17132566f7fa5)
       '@r_masseater/vitest-otlp':
         specifier: 'catalog:'
         version: 0.2.2(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
@@ -5407,7 +5425,7 @@ importers:
     devDependencies:
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       vite-plus:
         specifier: catalog:stack
         version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -5515,7 +5533,7 @@ importers:
     devDependencies:
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       vite-plus:
         specifier: catalog:stack
         version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -5617,7 +5635,7 @@ importers:
         version: 1.2.3
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       vite-plus:
         specifier: catalog:stack
         version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -5695,7 +5713,7 @@ importers:
     devDependencies:
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.86.0(36d9259b880328040b5dc5f077e08192)
+        version: 0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)
       vite-plus:
         specifier: catalog:stack
         version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -6546,8 +6564,8 @@ packages:
   '@codemirror/streamparser@6.0.0':
     resolution: {integrity: sha512-JTFPF6xrfjt0mnfGPgzcLiMwYmvIyNaoizp8BYzv8FE8KrT6GBGDZ190rtt+O7Wke3gG/MFHyiY9YGNeimof4w==}
 
-  '@codemirror/view@6.44.0':
-    resolution: {integrity: sha512-kAUekx35l9u64jW/NzdO054l80lz+ri+Z5ZFS+dMpMrCbG5pFiTz58twWcWghzBEInWno0SPaURNSCnHHvipnQ==}
+  '@codemirror/view@6.44.1':
+    resolution: {integrity: sha512-tRpGVUboI0Tehkhk4y0loEuU6O+y9EvXWFTM9gTRSriu+OIHaP9cEbyYUZ3wIRx/1F/BKRPSTF3ihiRiDA84ZQ==}
 
   '@commitlint/config-conventional@21.2.4':
     resolution: {integrity: sha512-IRldtwgNmR0SySR7wizFbhRmq45lPt6H3XCNTMyVN7jrPLgi8JlTRR6Eg1HLWUQt9P1Lh3k6eY25ilDa47EE6w==}
@@ -7252,47 +7270,47 @@ packages:
     cpu: [x64]
     os: [darwin]
 
-  '@fallow-cli/fallow-similar-code-darwin-arm64@3.48.0':
-    resolution: {integrity: sha512-QPWDJtc/jyzTf6JzkaZzySINAhvIF2A08c1Yp2cgWoH7BeTX2U/4A7sgSV8Yayza1+jaVibHrWCu01Mxko9abg==}
+  '@fallow-cli/fallow-similar-code-darwin-arm64@3.49.0':
+    resolution: {integrity: sha512-V9krgzbvOKwXMWiCMIfk413naC3XM0qmqWIRHwTPxzf81NqSOlHK4WA2TUOIztuH3Uh3oIq0HL+7sAWSK9ESZg==}
     cpu: [arm64]
     os: [darwin]
 
-  '@fallow-cli/fallow-similar-code-darwin-x64@3.48.0':
-    resolution: {integrity: sha512-ptZIUvldJB5bvjmF6EQsyIgw/sfjber79htaFGxr/hXO96LU3qqB0bke8UEUoiXwFXfxTQWe+Asi+HlIc9emjQ==}
+  '@fallow-cli/fallow-similar-code-darwin-x64@3.49.0':
+    resolution: {integrity: sha512-WLwQldx/Ccpt1vkeJotrtLPcAQF6fiWTA3uajPkhYd/sDJiLx/y6GQO2yY6/hDZOZPeA7All69fDGdhVURthTw==}
     cpu: [x64]
     os: [darwin]
 
-  '@fallow-cli/fallow-similar-code-linux-arm64-gnu@3.48.0':
-    resolution: {integrity: sha512-rlG8f40LKeD8bPuv+E1xHoJJAdYOvwoiJRI+Hp+D7RBCENVP04IMHDsQb1y6/FrN7w6zPrpdMvCPkV9cEt76DQ==}
+  '@fallow-cli/fallow-similar-code-linux-arm64-gnu@3.49.0':
+    resolution: {integrity: sha512-Z7WEFCWV9Zpqzp+8WBJUAsG+1rjBPpk3B/MARPOwdayHq41uo79iJEGbnAgb4lgPplaXbjQpt8by09aOVS6iYA==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@fallow-cli/fallow-similar-code-linux-arm64-musl@3.48.0':
-    resolution: {integrity: sha512-JhbQPQlunvm4Q1JAbIkvO5JJnUefFLcMzCJTYgaL3KdSpvq6lqW6S4E5ul/1afKdRv8aP5pOOD0UwDaTSp+WpA==}
+  '@fallow-cli/fallow-similar-code-linux-arm64-musl@3.49.0':
+    resolution: {integrity: sha512-ouleSejIoXIIILlmmctvoBiiyPC9faZCyEukjY9Kp8mrPVIRlqZW/JvgvTaX4IXAD4q2WFG2FzUhQPnTrbDcVQ==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@fallow-cli/fallow-similar-code-linux-x64-gnu@3.48.0':
-    resolution: {integrity: sha512-FEsksyOqV9UNwywGOKY5FdCJCEHnQI3SxpD1xBUirhjwBrskGAyXMIK7H1P//GImRy/71yU66RjrFLD1GiZbyQ==}
+  '@fallow-cli/fallow-similar-code-linux-x64-gnu@3.49.0':
+    resolution: {integrity: sha512-qGtSVhdynm0opWMOc6saos9Q7cldy/roBJ+AA1HRhz5wXOiEpeSEhgGW7JmIAdG+ApnfoVms1GBg09F03MCbow==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@fallow-cli/fallow-similar-code-linux-x64-musl@3.48.0':
-    resolution: {integrity: sha512-XSoDQlQWxNp4edGq4VLGiZ0SiNzWklQZ96UGn8cnJNbJCEqg2XUThSY0rbobqSgQgKwtw2Re/UJoyQsJx2s/Vw==}
+  '@fallow-cli/fallow-similar-code-linux-x64-musl@3.49.0':
+    resolution: {integrity: sha512-sCvNjcwtlhRI1xynj+lT9Fa9n8zbyripSElt3Cj9y7+ZVICnsa65rXhtNX7G1sda1XkDLWVdr8DHJ4oovIbiDA==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@fallow-cli/fallow-similar-code-win32-arm64-msvc@3.48.0':
-    resolution: {integrity: sha512-kXSGyTXVT4SU9/8Vsr6zmpn29JrUNn6apnPdkltENat2aVIGNDf4iAedYPeiv5eyopGyvgVqCAr6LBKwk0TEbQ==}
+  '@fallow-cli/fallow-similar-code-win32-arm64-msvc@3.49.0':
+    resolution: {integrity: sha512-ppPG0Gvou1Btd4I1wmnsfaBRCy44zXIukyqqsrVhT/UNZuwBwFDvZNxwhXC1uDHtyDEyH5h0uVxrnoY9yFIQDA==}
     cpu: [arm64]
     os: [win32]
 
-  '@fallow-cli/fallow-similar-code-win32-x64-msvc@3.48.0':
-    resolution: {integrity: sha512-6f13rkCXxdP3PUceOShgwgT9YTQcBi7Cf/16VIyy7vt5nKXpiGDNQyimqBchfyz4xAW3ViG6BQ+WF0fM8d9nCw==}
+  '@fallow-cli/fallow-similar-code-win32-x64-msvc@3.49.0':
+    resolution: {integrity: sha512-kss/aX/HK0sN9y+ngd0Bv8k5q2BlIfkgONOyE7hiNfLc2lsUwKcDdhxxA1qaXI13QHsChyuSCVcYaf9ejwpyRQ==}
     cpu: [x64]
     os: [win32]
 
@@ -9471,6 +9489,31 @@ packages:
       '@pnpm/workspace.workspace-manifest-writer':
         optional: true
 
+  '@r_masseater/kestrion@0.1.1':
+    resolution: {integrity: sha512-/tfwpaD8TRgyj0WgIk7DYYS6sF/sEOpL0zW0WvNKdB/FcwFe8fy0QCoq7RRRlj1KL09ZE4PBxcxlScanDMvfDg==}
+    engines: {node: '>=26.13.1'}
+    peerDependencies:
+      '@npmcli/package-json': '>=8.0.1'
+      '@pnpm/deps.path': '>=1101.0.11'
+      '@pnpm/lockfile.fs': '>=1100.2.20'
+      '@pnpm/workspace.projects-reader': '>=1101.1.9'
+      '@pnpm/workspace.workspace-manifest-reader': '>=1100.3.4'
+      '@pnpm/workspace.workspace-manifest-writer': '>=1100.2.13'
+      effect: ^4.1.0
+    peerDependenciesMeta:
+      '@npmcli/package-json':
+        optional: true
+      '@pnpm/deps.path':
+        optional: true
+      '@pnpm/lockfile.fs':
+        optional: true
+      '@pnpm/workspace.projects-reader':
+        optional: true
+      '@pnpm/workspace.workspace-manifest-reader':
+        optional: true
+      '@pnpm/workspace.workspace-manifest-writer':
+        optional: true
+
   '@r_masseater/mapped-import@0.1.1':
     resolution: {integrity: sha512-aOSzzLEREXoH7gU8C2ApByOp4EEpevp7ZqiZUPPiweRpPM2eGXBL21kUvyfcqgxLl9ufOUlTtfCXybso8A4KcQ==}
     engines: {node: '>=26.13.1'}
@@ -9485,8 +9528,8 @@ packages:
       ts-content-mapper:
         optional: true
 
-  '@r_masseater/msch@0.86.0':
-    resolution: {integrity: sha512-YJ3GMEfSzOR7tsJWPsBOjhuPexkmIRjIoUQNC1h1bX8YcVkCwog7/nxzigHNoUnUX8YDhcrWsez9n5o/rIfrTQ==}
+  '@r_masseater/msch@0.87.2':
+    resolution: {integrity: sha512-Y5HYnX68CgZxNQJ9t0lPtvZB2KTc7yxsSeOoLfNdgwc87hrV+bV5omjaLNr2J740yxOCSnXJIXgy+qKKbqkR+g==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -9519,8 +9562,8 @@ packages:
       effect: ^4.1.0
       tsrs: '>=7.1.0-beta.tsrs5'
 
-  '@r_masseater/song-format@0.2.5':
-    resolution: {integrity: sha512-8qVcW9KND0ubY236Qi/doNSGsBQ2T0XXJnLRmwsLgSGa91ZcU4UY5mtI+ehP1+EyToCfCBGgeJik3ioRKCnabw==}
+  '@r_masseater/song-format@0.2.6':
+    resolution: {integrity: sha512-qrnrI4LJtttXdv+ft8Z2IgJy3b+Q/JB6xKaY/56AmqbEzy36Pbexvmk4Y9Hc848vp5QJhcu0xQ4oj72ASEO0yQ==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -9548,8 +9591,8 @@ packages:
       minimatch:
         optional: true
 
-  '@r_masseater/vite-plus-adopt@0.22.0':
-    resolution: {integrity: sha512-ocvrb1IdyS4Gm4g/f7rrV5hNSPM9zr7Z7gqxmfyvYMGiw/o6yNzTJTP3MvK0yHNzW29X7wLufonK79sI2HIrzg==}
+  '@r_masseater/vite-plus-adopt@0.23.1':
+    resolution: {integrity: sha512-2es2qjqG4hokUrPoXm5Hqw4iu6Tuz0LzmZFlsx9y/CTkysXy77epOqRoiwKfoozYdYecuSrGE9TqurZ26ozqZw==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -11419,6 +11462,12 @@ packages:
     peerDependencies:
       solid-js: ^1.6.12
 
+  '@soundtouchjs/core@2.1.1':
+    resolution: {integrity: sha512-ccBiG9/zHdM1Sx1RUkXWBgRYFI1HCiUHHwRK8gAvVNgmcafBgUzRP6Czn7pUPcHgSQus+i3Eu3DlfBR24wqspA==}
+
+  '@soundtouchjs/interpolation-strategy-lanczos@2.1.1':
+    resolution: {integrity: sha512-EX4qVLnOJ9pKfL7iSPJSJDKDAoZ4d7JO7KTKMPVo2XIhlmT/2hTZC5dWL/R9Jv3XC7kyQeteeGcogWP6DPi47A==}
+
   '@speed-highlight/core@1.2.24':
     resolution: {integrity: sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw==}
 
@@ -12001,26 +12050,26 @@ packages:
   '@tokenizer/token@0.3.0':
     resolution: {integrity: sha512-OvjF+z51L3ov0OyAU0duzsYuvO01PH7x4t6DJx+guahgTnBHkhJdG7soQeTSFLWN3efnHyibZ4Z8l2EuWwJN3A==}
 
-  '@tonaljs/abc-notation@4.9.5':
-    resolution: {integrity: sha512-7fFElYoARZUamQ6ojxcwtaqbJWT8vJTZ28fXKxmU7AqHzN7X+p0WNweX87oGpue2rCARMKLJSoe9B4rC4z4KJA==}
+  '@tonaljs/abc-notation@4.9.6':
+    resolution: {integrity: sha512-oS6+Ld5F2hC8nB/QLydQMG/bquzUjwfz/INlD2lFejNPIFS8+I4BHY+b1UPpsnKRgTNHnqzKpMNoEk66ZCSHRw==}
 
-  '@tonaljs/array@4.8.7':
-    resolution: {integrity: sha512-K0BgzKsjGnaP3O7YbAnK8PrnaDNZMHhZe61lM7LI+Bc6gEo/okSwk0x775+U/vKdxxgFUu4RUtuCju7eC6ILTA==}
+  '@tonaljs/array@4.8.8':
+    resolution: {integrity: sha512-0z6HZg4A4WL1pY03qSB8DDRFGu2o8kHXe4vZasBm+QgKDGGnACRAPHXzE4MhPAMJfloHoFKQNU1ekymfa2C2fQ==}
 
-  '@tonaljs/chord-detect@4.11.0':
-    resolution: {integrity: sha512-a6wUTqa2KILLbWWb2HvNs62UbcmJ6umzO4CipfubnMEhztApzDhSnbuP0IIqPT8ImGFrjAqUaHT0HLE2p46NIw==}
+  '@tonaljs/chord-detect@4.11.1':
+    resolution: {integrity: sha512-nf6w3U5q6panu4xNTcV6Pue3vxD/bE8hsZx3iYhLKwiA4BcDUYr00fT1WpdzQT01xPi26rLYS9Z1jnBhg6IzDw==}
 
-  '@tonaljs/chord-type@5.4.0':
-    resolution: {integrity: sha512-u1SPlf0HIZg/7s4IjJAEyClhBhGE8QhhEqzbtlHyMPsrBFRYENTfvTRKUOEPfds5U7Va5NQkuQoDuf/L4Cqw3w==}
+  '@tonaljs/chord-type@5.4.1':
+    resolution: {integrity: sha512-xXXlIbKy40cworjsRQEM8pdgI2wpSHDV9P0fRDycbtKUI8dzojqGyn+FS3ZquljQHxGhhS5GWWHPqAgdCi8zwQ==}
 
-  '@tonaljs/chord@6.5.0':
-    resolution: {integrity: sha512-Q/7Y6fUy8kFxyJnVzhlba7WDLf4B0PLPCKtYbWBwXFIaWltZvv9fTMiG+ve0XYFDkX14nh917SI74gmQ2GLTPA==}
+  '@tonaljs/chord@6.5.1':
+    resolution: {integrity: sha512-DJfiaeF2vbcgbfVEmKFVIizitn19LTj4BBMvBd1/4d8mfu9Kzd8FKWBZVi7CiQLZqWN/dWLTtrAL7LuRyJT+YA==}
 
   '@tonaljs/collection@4.9.2':
     resolution: {integrity: sha512-84mpufrZj+KBVY80SyhQpTp9xQwQYh9iu/D7qlc7WP76au1I0AE/pou2pexTnMS6mFFlB+cAPO0gmMSshbBHKg==}
 
-  '@tonaljs/core@5.0.6':
-    resolution: {integrity: sha512-nKl9xvjzOfK30+rpO7q+LRrYrV9nC5zb4enP79nKyRxIz8qMJFhzy9FBtSXzOuS/1CaD7wLI+Je5LRwEx9Ds8Q==}
+  '@tonaljs/core@5.1.0':
+    resolution: {integrity: sha512-Hz7L2J1QxCrtsOCkYxN1MwyjPJhsYAsutW2uaD2/gxvoPjup8ZuIBvrV7GaeztEAF821K0zxkrIAOEQCA/Lo5g==}
 
   '@tonaljs/duration-value@4.9.2':
     resolution: {integrity: sha512-tE2nNWLWr3QTuYMb1PtY6aRjHkuGKOcgRw//0R0KEoxGtowppDx1w6bgFq7beKBdo657LakJ/TrBAUne8U55CA==}
@@ -12028,62 +12077,71 @@ packages:
   '@tonaljs/interval@5.2.0':
     resolution: {integrity: sha512-RMpAgVxmXbOAlctEZl2Nzm3f9oafWCSdUnWyR5mZpaaizjlZ0g6AiO2AxcC5GDRkHGbsKIvM402JfTtnd+ilAA==}
 
-  '@tonaljs/key@4.12.0':
-    resolution: {integrity: sha512-FS9vykMdAqT3T593Y/1JWGKNPAGI4Mvy2V5Y/JAhZPqn9ZylDvAA2IIO5PoEaCwkTGmz0a9j0TXUzKday8f81w==}
+  '@tonaljs/key@4.12.1':
+    resolution: {integrity: sha512-uIyYkl7yYpaf2MB1AzU9pqP/mgRJyYjFwN4cl1qFfmmny6FW//HQOct9tfx9DQ+NFBu5V2vmXQ8fR8bYwfPwxg==}
 
-  '@tonaljs/midi@4.11.0':
-    resolution: {integrity: sha512-r9VGAdydLvtsqQEZXqrDH6kti3VFxb5D7GMvE7iUxeFzNesa6y5O+UX/7MEKcwZ1tM2sgbWWqag15Bw36PKy+Q==}
+  '@tonaljs/midi@4.11.1':
+    resolution: {integrity: sha512-WwHp+HLPqEaNCWWwSen8L7lISyWboc0sEh0wpPCXxaVRqJ/x4cVwGYiCTkH4MrtIg9OPnSH0dMT58gzaAxMJAQ==}
 
-  '@tonaljs/mode@4.9.8':
-    resolution: {integrity: sha512-6c8f8TuKxgcSMVjZ6tUDu64+EljhhtszrZZ09ZMsJnkTmHOq6LuuDan27kMmgGA+p5TOKt1/Wp07nnUzXIrizA==}
+  '@tonaljs/mode@4.9.9':
+    resolution: {integrity: sha512-G4NTBjw2MKOeGduTzfcLtqK4Uc9EFOxjtKswQyGL3uXNBAveOcFXYRGS3sD+nd/B4fT2csnIQxgsKmmuqBTBKw==}
 
-  '@tonaljs/note@4.12.7':
-    resolution: {integrity: sha512-3dUvWdBMWPZTfalKhOHLxCxoUAJQyWRYmNmCFc+/2jBfdbbzMk63pklcoeRl2dXv41/SgU+VhVH6K0aYwGCD+g==}
+  '@tonaljs/note@4.12.8':
+    resolution: {integrity: sha512-WXs2zFmw4qG0l1mdi66KNkuU+itHUqn6DP82kpUObRPPhkYiIOZ/+OYbsfRuqhkYhPU9IKWuIYC4b4ETDdHyJw==}
 
-  '@tonaljs/pcset@4.10.6':
-    resolution: {integrity: sha512-GuMK2EaiNF+EGNYLvs3dchLp8O3TKyUUqpAwnjVgdZcuBs3v2gYXFZ7PUFR4Qtuch2plAY4KD9q2sYOP9Uh5Lw==}
+  '@tonaljs/pcset@4.10.7':
+    resolution: {integrity: sha512-eZ7l+XFlGiPPDDc5+pXRepF6qbkLg4Qv0L/nM7tB6SkaZTduyH/oGG9Fe1CyshN258GNvt4Fi80OR6lbf1kMMQ==}
 
   '@tonaljs/pitch-distance@5.1.1':
     resolution: {integrity: sha512-QPsUh5ZdSusa5sp+IuN+nq4owA+/ZDxldasisZTFydCXpmfnxXNcmC8rnXkUw5LYuHMvUhLKAtW0DIIqibBtyw==}
 
+  '@tonaljs/pitch-distance@5.1.2':
+    resolution: {integrity: sha512-bcFTxRfsq6KxFalBxpLUJWv7EvH+SfRCSF5gcF1NYREn27FlNCMZrpPdSqxfJKACKSVa3/oPwxYTeSY2lYvcRw==}
+
   '@tonaljs/pitch-interval@6.3.0':
     resolution: {integrity: sha512-XXpU/wfaAuCHQFBco5HEn1rjGcjjkxxwFnGrPqLKHiYrom5ZZEdxamyc8bnWOn1sIvZITAoq5BnBr5XTY7eFqw==}
+
+  '@tonaljs/pitch-interval@6.4.0':
+    resolution: {integrity: sha512-0CcBK4nj2Lo3oB7+6nA3Z4VjkFhH9tqqmrouAThYVUs3MK8XvUedIviHFbSS26xx2Dad2r+AZjIf9eGyr7R0pw==}
 
   '@tonaljs/pitch-note@6.1.3':
     resolution: {integrity: sha512-6Ef+vxEkss7SZ1MrIMn28v0P6V+aS3y6Ik0f+UCvGOfc7/9VjSWrA9Xak6FpijUnn229a0luFl2SAhy4FoABJg==}
 
+  '@tonaljs/pitch-note@6.2.0':
+    resolution: {integrity: sha512-UESs42mK7C52eyvd5d1nRttw+zHgwNEOKZ7DPGsfa/FekjM6tzdqBrMdRakCAAwG5ST/6rXHzF3Ch0ODYJoIxA==}
+
   '@tonaljs/pitch@5.0.3':
     resolution: {integrity: sha512-2OpxK/p0NaOymVdlxgJxruFAt2pHfFIkPxkQ3PKQqMXhaza+SXG1Kxpo0jpuAjw946LlQ3KBC+GJRSncjYtoKA==}
 
-  '@tonaljs/progression@4.11.4':
-    resolution: {integrity: sha512-cs2Y6jnEL0nYZ9X6k96z0g7LjgQreZGUHsQXza/0ATHVaImucGCkzye1rU583EnKEGpw1EGbCa13kNQSc5WoFA==}
+  '@tonaljs/progression@4.11.5':
+    resolution: {integrity: sha512-6GirI7wjBDQMUDGerxWmfm9iSJvrd2yZ+L+B1UEAws9zakKHrVg4ZnRpeCsT61chuCI92aXgGG6WXo14sQEDDw==}
 
-  '@tonaljs/range@4.9.8':
-    resolution: {integrity: sha512-tq6kIXHrRlzcsHjkR4X7sWlWry/WrQd/KtTSQMyefZN/dSzZTfpr+TiHLWpKuut0ujKWrMC3S1H0/MfCEfLgKA==}
+  '@tonaljs/range@4.9.9':
+    resolution: {integrity: sha512-GP6Gw87tN3gqrJXRvWLjVoTlOA1efZOl0IXzobCGJmoDh+OtYPbhJg/jbqZwOeIlwPyF6zwwEMN019GU9yzCsg==}
 
   '@tonaljs/rhythm-pattern@1.0.2':
     resolution: {integrity: sha512-PjBe7b955sdAfuYNB5cSfzjtcQvPP8eUVCWxwIu1MpiZnTXlXJPnR2VbhxSdyYes3feb0OArjUJQ5YmFaUKLtw==}
 
-  '@tonaljs/roman-numeral@4.10.1':
-    resolution: {integrity: sha512-r5jIsl9e/R7pn73wnmcWBjYWy2kZvPS/hX4z5lywbfsZlL5tFSrFa19JrIPWVv5e4e1tjrt7sSzaEyFhZpd9xw==}
+  '@tonaljs/roman-numeral@4.10.2':
+    resolution: {integrity: sha512-MJ1u+RGaMzGCkiIVjn3R8dvWNAPhUWavly6T8CF1r4pA8uiddiZ72IXVV0z3l147lE9Q5n5Os8M6rmjaPJpebQ==}
 
-  '@tonaljs/scale-type@4.10.0':
-    resolution: {integrity: sha512-EEL3WL8tN3PGUfmbldwBrR03K/UI8PTJv80iO1dV0FId3/Zrad94+/AcqmCYZtyDdP3GATjHMy2jstxmcOJFHQ==}
+  '@tonaljs/scale-type@4.10.1':
+    resolution: {integrity: sha512-52pvAAVtMJWREIp/w4RaQy7kRdDw9In4KDiCujT6jhAa/m9AI2RAWOQ4Cx47E4qYrVVhhfGz/GIPsqDtvx9n5Q==}
 
-  '@tonaljs/scale@4.15.1':
-    resolution: {integrity: sha512-gvKVlcY5HxwFCI7HMVZ24MR2OWk2TcuuoR/ssYRi29KrOoUMf/Fm9kyPtYztH34B6ONERLb6qBkcSrqZURy0kA==}
+  '@tonaljs/scale@4.15.2':
+    resolution: {integrity: sha512-VL9eQFxRwCAATxUrbxsX71+uo92LzOaPqIGeRSGqwp2dkCa5mFC9l27L6p9E55UumE5sJDvRmiDmwuNkKSlK0Q==}
 
   '@tonaljs/time-signature@4.10.2':
     resolution: {integrity: sha512-2bQD0Ow92prw+vof0Wzgpa8fTr1chnxqy8vrilpBXQjlca+owMT6PlH1/KaCxeWMowfOHZWI9MvIEuhAxK/UzQ==}
 
-  '@tonaljs/voice-leading@5.2.0':
-    resolution: {integrity: sha512-Qmq7UTfTjzQmiv4BY/aaMwORr0mlSpnyn7+Bm1PcLlaaWNDjQHNtLnjYlmRcdKFJYUDC2t5uf5TcwqnAuGen+A==}
+  '@tonaljs/voice-leading@5.2.1':
+    resolution: {integrity: sha512-gq3ov0v7F8sVBA25OeJdRjL403isAvqLDgEU7sLMlhM1rRsZVvycPbLdxEWxUxzCX/C5MxXhMNWTeSsbfzIvMw==}
 
-  '@tonaljs/voicing-dictionary@5.1.11':
-    resolution: {integrity: sha512-5DLo8RGhysHaez7ZkM/Xd4f6sBhDfiRmDNA51+ocGx32lL2gEzkqwA5xAy//7YCztJ2Yg0sqEO3V8U8bL7hTJw==}
+  '@tonaljs/voicing-dictionary@5.1.12':
+    resolution: {integrity: sha512-UquZeUhGdqWd6lIkEsXGSTNmgr/SM1AvO+UlO8EX6GB6la8o2oFILsM7TWfD/VUpC8eWPgRf+WGZWGPi7JOHfQ==}
 
-  '@tonaljs/voicing@5.3.0':
-    resolution: {integrity: sha512-+M2hTei4GzgxEkppjxU8i1UHobotz1Ej37jc0Z6YiMfC3ZGCnnXE8Cqj/alavtHUTk0hM0InJRGUjEzRjP6Wmw==}
+  '@tonaljs/voicing@5.3.1':
+    resolution: {integrity: sha512-82AJyxIdeCqcFmvKwpZtTSIAYlWa7kIdCLD5Y/S8Q5U9yUB5Mq3yPXKJjaFEgG+15X3mLZ6tOEMqRMWm1MiI4A==}
 
   '@tsrs/darwin-arm64@7.1.0-beta.tsrs4':
     resolution: {integrity: sha512-Be1McQGyHipWIjnkvytZmh7Wi4YVATvTfiEuPX34kfk+W7QCtTdUUHnuLZ7bzwy8LgL9VDCmyvQtWiF3MENxBQ==}
@@ -13615,8 +13673,8 @@ packages:
   classcat@5.0.5:
     resolution: {integrity: sha512-JhZUT7JFcQy/EzW605k/ktHtncoo9vnyW/2GspNYwFlN1C/WmjuV/xtS04e9SOkL2sTdw0VAZ2UGCcQ9lR6p6w==}
 
-  claude-code-jsonl-parser@0.1.3:
-    resolution: {integrity: sha512-Q/LgPTcUwATSTESqMyNPO+8KWZ86FhHAFZgJZKdGHcidJrychGHcY2MYJozgBd7l8RtZOpuLSfL7bQtiR54CGg==}
+  claude-code-jsonl-parser@0.1.4:
+    resolution: {integrity: sha512-EsPGoUAkhRF6vzYcAx5r/rj7yvUiqiTnErQy/IwfM/UsVn28X5rsJMS/6r9Jm4u7n/yFjEiAQQsEhpX6A8n4MA==}
 
   cli-width@4.1.0:
     resolution: {integrity: sha512-ouuZd4/dm2Sw5Gmqy6bGyNNNe1qt9RpmxveLSO7KcgsTnU7RXfsw+/bukWGo1abgBiMAic068rclZsO4IWmmxQ==}
@@ -14567,13 +14625,13 @@ packages:
   extend@3.0.2:
     resolution: {integrity: sha512-fjquC59cD7CyW6urNXK0FBufkZcoiGG80wTuPujX590cB5Ttln20E2UB4S/WARVqhXffZl2LNgS+gQdPIIim/g==}
 
-  fallow-similar-code@3.48.0:
-    resolution: {integrity: sha512-BBUNo/1dbvkNm6dy1+KkadaSN5EyjX9fTAoehQnL7JBuYzBEcIyuHU7LFAc0WkzNxvQBUjNbFO9/Rf+07CV7cw==}
+  fallow-similar-code@3.49.0:
+    resolution: {integrity: sha512-4E84iMzOgjvKWe6DXnvWrwpBVdUh7yB1qNS+DEHrQ5uPmuEbS5qh9a5p2sVZlWmQiFOAAlYEojZaUEKyL0Av/A==}
     engines: {node: '>=22'}
     hasBin: true
 
-  fallow-type-aware@3.48.0:
-    resolution: {integrity: sha512-iBY7VlKv1v2CWkrKEsw0HhhIOaQY0ljBmm6w9jpX86AGkDTzB+eHUdTLnYV6IAYuWsKkq9PLZCW1uWmCWN9J/g==}
+  fallow-type-aware@3.49.0:
+    resolution: {integrity: sha512-iH8FHmorXXYCZyOGjLmmziSrinPjVIjyGRa7nOLbcPDeja1G1BHbEm2GSuiHEx0civxEpT5gpjrOg623I/mI2w==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -17540,8 +17598,8 @@ packages:
     resolution: {integrity: sha512-A5F0cM6+mDleacLIEUkmfpkBbnHJFV1d2rprHU2MXNk7mlxHq2zGojA+SRvQD1RoMo9gqjZPWEaKG4v1BQ48lw==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  tonal@6.11.0:
-    resolution: {integrity: sha512-RwXkQNVPWuk0nlzNIyb0a5OFgehZPIPqbLvBclyrcg3lV/n69jqHfgHf+k4Wc+PpqhkNN3MekHW0mJ0Aa5yhqg==}
+  tonal@6.12.0:
+    resolution: {integrity: sha512-NZBHkPJBNGKoFdlEIVy7qOdoM/RCvx8T0VKAtOJBc2zF6eh8AJX7fTZCEGa5He9vOOzBCHRWBP29vs1vrgZgBQ==}
 
   totalist@3.0.1:
     resolution: {integrity: sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ==}
@@ -19445,14 +19503,14 @@ snapshots:
     dependencies:
       '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.0
+      '@codemirror/view': 6.44.1
       '@lezer/common': 1.5.5
 
   '@codemirror/commands@6.11.2':
     dependencies:
       '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.0
+      '@codemirror/view': 6.44.1
       '@lezer/common': 1.5.5
 
   '@codemirror/lang-javascript@6.2.5':
@@ -19461,7 +19519,7 @@ snapshots:
       '@codemirror/language': 6.13.1
       '@codemirror/lint': 6.9.8
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.0
+      '@codemirror/view': 6.44.1
       '@lezer/common': 1.5.5
       '@lezer/javascript': 1.5.6
 
@@ -19469,7 +19527,7 @@ snapshots:
     dependencies:
       '@codemirror/state': 6.7.6
       '@codemirror/streamparser': 6.0.0
-      '@codemirror/view': 6.44.0
+      '@codemirror/view': 6.44.1
       '@lezer/common': 1.5.5
       '@lezer/highlight': 1.2.5
       '@lezer/lr': 1.4.12
@@ -19478,13 +19536,13 @@ snapshots:
   '@codemirror/lint@6.9.8':
     dependencies:
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.0
+      '@codemirror/view': 6.44.1
       crelt: 1.0.7
 
   '@codemirror/search@6.7.2':
     dependencies:
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.0
+      '@codemirror/view': 6.44.1
       crelt: 1.0.7
 
   '@codemirror/state@6.7.6':
@@ -19493,7 +19551,7 @@ snapshots:
 
   '@codemirror/streamparser@6.0.0': {}
 
-  '@codemirror/view@6.44.0':
+  '@codemirror/view@6.44.1':
     dependencies:
       '@codemirror/state': 6.7.6
       crelt: 1.0.7
@@ -20105,28 +20163,28 @@ snapshots:
   '@fallow-cli/darwin-x64@3.48.0':
     optional: true
 
-  '@fallow-cli/fallow-similar-code-darwin-arm64@3.48.0':
+  '@fallow-cli/fallow-similar-code-darwin-arm64@3.49.0':
     optional: true
 
-  '@fallow-cli/fallow-similar-code-darwin-x64@3.48.0':
+  '@fallow-cli/fallow-similar-code-darwin-x64@3.49.0':
     optional: true
 
-  '@fallow-cli/fallow-similar-code-linux-arm64-gnu@3.48.0':
+  '@fallow-cli/fallow-similar-code-linux-arm64-gnu@3.49.0':
     optional: true
 
-  '@fallow-cli/fallow-similar-code-linux-arm64-musl@3.48.0':
+  '@fallow-cli/fallow-similar-code-linux-arm64-musl@3.49.0':
     optional: true
 
-  '@fallow-cli/fallow-similar-code-linux-x64-gnu@3.48.0':
+  '@fallow-cli/fallow-similar-code-linux-x64-gnu@3.49.0':
     optional: true
 
-  '@fallow-cli/fallow-similar-code-linux-x64-musl@3.48.0':
+  '@fallow-cli/fallow-similar-code-linux-x64-musl@3.49.0':
     optional: true
 
-  '@fallow-cli/fallow-similar-code-win32-arm64-msvc@3.48.0':
+  '@fallow-cli/fallow-similar-code-win32-arm64-msvc@3.49.0':
     optional: true
 
-  '@fallow-cli/fallow-similar-code-win32-x64-msvc@3.48.0':
+  '@fallow-cli/fallow-similar-code-win32-x64-msvc@3.49.0':
     optional: true
 
   '@fallow-cli/linux-arm64-gnu@3.48.0':
@@ -22089,15 +22147,15 @@ snapshots:
       - redis
       - utf-8-validate
 
-  '@r_masseater/i68@0.2.4(a2b1de4c1d6818558cdeef706375f480)':
+  '@r_masseater/i68@0.2.4(9b34cf578d481ee3f1f071c1d2e214b3)':
     dependencies:
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/node-main': 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
-      '@r_masseater/song-format': 0.2.5(6e9679a787ce4510e1ec082b1ee7c2e2)
+      '@r_masseater/song-format': 0.2.6(6e9679a787ce4510e1ec082b1ee7c2e2)
       effect: 4.1.7
       vite-plus: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
     optionalDependencies:
-      tonal: 6.11.0
+      tonal: 6.12.0
       vite: '@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)'
     transitivePeerDependencies:
       - '@effect/platform-node-shared'
@@ -22146,6 +22204,17 @@ snapshots:
       '@pnpm/workspace.workspace-manifest-reader': 1100.3.4
       '@pnpm/workspace.workspace-manifest-writer': 1100.2.13
 
+  '@r_masseater/kestrion@0.1.1(@npmcli/package-json@8.0.1)(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(effect@4.1.7)':
+    dependencies:
+      effect: 4.1.7
+    optionalDependencies:
+      '@npmcli/package-json': 8.0.1
+      '@pnpm/deps.path': 1101.0.11
+      '@pnpm/lockfile.fs': 1100.2.20(@pnpm/logger@1100.0.0)
+      '@pnpm/workspace.projects-reader': 1101.1.9(@pnpm/logger@1100.0.0)
+      '@pnpm/workspace.workspace-manifest-reader': 1100.3.4
+      '@pnpm/workspace.workspace-manifest-writer': 1100.2.13
+
   '@r_masseater/mapped-import@0.1.1(@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0)))(effect@4.1.7)(ts-content-mapper@0.1.1)(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))':
     dependencies:
       effect: 4.1.7
@@ -22154,7 +22223,7 @@ snapshots:
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       ts-content-mapper: 0.1.1
 
-  '@r_masseater/msch@0.86.0(36d9259b880328040b5dc5f077e08192)':
+  '@r_masseater/msch@0.87.2(3141102e7c8958c03f9fb5bc7e7b3c40)':
     dependencies:
       '@commitlint/config-conventional': 21.2.4
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
@@ -22170,11 +22239,11 @@ snapshots:
       '@pnpm/workspace.workspace-manifest-writer': 1100.2.13
       '@r_masseater/fu4': 0.3.4(@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@r_masseater/h56m': 0.3.6(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
-      '@r_masseater/kestrion': 0.1.0(@npmcli/package-json@8.0.1)(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(effect@4.1.7)
+      '@r_masseater/kestrion': 0.1.1(@npmcli/package-json@8.0.1)(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(effect@4.1.7)
       '@r_masseater/oxlint-plugin-decision': 0.9.0(@effect/platform-node-shared@4.1.7(effect@4.1.7))(effect@4.1.7)(oxlint@1.94.0(oxlint-tsgolint@7.0.2008)(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)))
       '@r_masseater/oxlint-typed-rules': 0.6.4(effect@4.1.7)(tsrs@7.1.0-beta.tsrs5)
       '@r_masseater/textlint-rule-preset-ja': 0.3.2(@r_masseater/y8@0.7.2(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.1.7)(markdownlint@0.42.2(supports-color@10.2.2))(redis@6.2.1(@opentelemetry/api@1.10.0))(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)))(effect@4.1.7)(minimatch@11.0.9)
-      '@r_masseater/vite-plus-adopt': 0.22.0(3d22078238c15f656df17132566f7fa5)
+      '@r_masseater/vite-plus-adopt': 0.23.1(3d22078238c15f656df17132566f7fa5)
       '@r_masseater/wism': 0.4.5(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@r_masseater/y8': 0.7.2(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.1.7)(markdownlint@0.42.2(supports-color@10.2.2))(redis@6.2.1(@opentelemetry/api@1.10.0))(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@shadcn/lint': 0.2.5(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))
@@ -22231,7 +22300,7 @@ snapshots:
       effect: 4.1.7
       tsrs: 7.1.0-beta.tsrs5
 
-  '@r_masseater/song-format@0.2.5(6e9679a787ce4510e1ec082b1ee7c2e2)':
+  '@r_masseater/song-format@0.2.6(6e9679a787ce4510e1ec082b1ee7c2e2)':
     dependencies:
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       ableton-als: 0.5.1
@@ -22239,7 +22308,7 @@ snapshots:
       fast-xml-parser: 5.12.1
       langium: 4.4.2
       midi-file: 1.2.4
-      tonal: 6.11.0
+      tonal: 6.12.0
       vite-plus: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
       vscode-languageserver: 11.0.1
     optionalDependencies:
@@ -22259,7 +22328,7 @@ snapshots:
     optionalDependencies:
       minimatch: 11.0.9
 
-  '@r_masseater/vite-plus-adopt@0.22.0(3d22078238c15f656df17132566f7fa5)':
+  '@r_masseater/vite-plus-adopt@0.23.1(3d22078238c15f656df17132566f7fa5)':
     dependencies:
       '@commitlint/format': 21.2.3
       '@commitlint/lint': 21.2.4
@@ -23916,6 +23985,12 @@ snapshots:
     dependencies:
       solid-js: 1.9.20
 
+  '@soundtouchjs/core@2.1.1':
+    dependencies:
+      '@soundtouchjs/interpolation-strategy-lanczos': 2.1.1
+
+  '@soundtouchjs/interpolation-strategy-lanczos@2.1.1': {}
+
   '@speed-highlight/core@1.2.24': {}
 
   '@stablelib/base64@1.0.1': {}
@@ -24889,47 +24964,47 @@ snapshots:
 
   '@tokenizer/token@0.3.0': {}
 
-  '@tonaljs/abc-notation@4.9.5':
+  '@tonaljs/abc-notation@4.9.6':
     dependencies:
-      '@tonaljs/pitch-distance': 5.1.1
-      '@tonaljs/pitch-note': 6.1.3
+      '@tonaljs/pitch-distance': 5.1.2
+      '@tonaljs/pitch-note': 6.2.0
 
-  '@tonaljs/array@4.8.7':
+  '@tonaljs/array@4.8.8':
     dependencies:
-      '@tonaljs/pitch-note': 6.1.3
+      '@tonaljs/pitch-note': 6.2.0
 
-  '@tonaljs/chord-detect@4.11.0':
+  '@tonaljs/chord-detect@4.11.1':
     dependencies:
-      '@tonaljs/chord-type': 5.4.0
-      '@tonaljs/pcset': 4.10.6
-      '@tonaljs/pitch-distance': 5.1.1
-      '@tonaljs/pitch-interval': 6.3.0
-      '@tonaljs/pitch-note': 6.1.3
+      '@tonaljs/chord-type': 5.4.1
+      '@tonaljs/pcset': 4.10.7
+      '@tonaljs/pitch-distance': 5.1.2
+      '@tonaljs/pitch-interval': 6.4.0
+      '@tonaljs/pitch-note': 6.2.0
 
-  '@tonaljs/chord-type@5.4.0':
+  '@tonaljs/chord-type@5.4.1':
     dependencies:
-      '@tonaljs/pcset': 4.10.6
-      '@tonaljs/pitch-interval': 6.3.0
+      '@tonaljs/pcset': 4.10.7
+      '@tonaljs/pitch-interval': 6.4.0
 
-  '@tonaljs/chord@6.5.0':
+  '@tonaljs/chord@6.5.1':
     dependencies:
-      '@tonaljs/chord-detect': 4.11.0
-      '@tonaljs/chord-type': 5.4.0
+      '@tonaljs/chord-detect': 4.11.1
+      '@tonaljs/chord-type': 5.4.1
       '@tonaljs/collection': 4.9.2
       '@tonaljs/interval': 5.2.0
-      '@tonaljs/pcset': 4.10.6
-      '@tonaljs/pitch-distance': 5.1.1
-      '@tonaljs/pitch-note': 6.1.3
-      '@tonaljs/scale-type': 4.10.0
+      '@tonaljs/pcset': 4.10.7
+      '@tonaljs/pitch-distance': 5.1.2
+      '@tonaljs/pitch-note': 6.2.0
+      '@tonaljs/scale-type': 4.10.1
 
   '@tonaljs/collection@4.9.2': {}
 
-  '@tonaljs/core@5.0.6':
+  '@tonaljs/core@5.1.0':
     dependencies:
       '@tonaljs/pitch': 5.0.3
-      '@tonaljs/pitch-distance': 5.1.1
-      '@tonaljs/pitch-interval': 6.3.0
-      '@tonaljs/pitch-note': 6.1.3
+      '@tonaljs/pitch-distance': 5.1.2
+      '@tonaljs/pitch-interval': 6.4.0
+      '@tonaljs/pitch-note': 6.2.0
 
   '@tonaljs/duration-value@4.9.2': {}
 
@@ -24939,40 +25014,40 @@ snapshots:
       '@tonaljs/pitch-distance': 5.1.1
       '@tonaljs/pitch-interval': 6.3.0
 
-  '@tonaljs/key@4.12.0':
+  '@tonaljs/key@4.12.1':
     dependencies:
-      '@tonaljs/note': 4.12.7
-      '@tonaljs/pitch-note': 6.1.3
-      '@tonaljs/roman-numeral': 4.10.1
+      '@tonaljs/note': 4.12.8
+      '@tonaljs/pitch-note': 6.2.0
+      '@tonaljs/roman-numeral': 4.10.2
 
-  '@tonaljs/midi@4.11.0':
+  '@tonaljs/midi@4.11.1':
     dependencies:
-      '@tonaljs/pitch-note': 6.1.3
+      '@tonaljs/pitch-note': 6.2.0
 
-  '@tonaljs/mode@4.9.8':
+  '@tonaljs/mode@4.9.9':
     dependencies:
       '@tonaljs/collection': 4.9.2
       '@tonaljs/interval': 5.2.0
-      '@tonaljs/pcset': 4.10.6
-      '@tonaljs/pitch-distance': 5.1.1
-      '@tonaljs/pitch-note': 6.1.3
-      '@tonaljs/scale-type': 4.10.0
+      '@tonaljs/pcset': 4.10.7
+      '@tonaljs/pitch-distance': 5.1.2
+      '@tonaljs/pitch-note': 6.2.0
+      '@tonaljs/scale-type': 4.10.1
 
-  '@tonaljs/note@4.12.7':
+  '@tonaljs/note@4.12.8':
     dependencies:
-      '@tonaljs/midi': 4.11.0
+      '@tonaljs/midi': 4.11.1
       '@tonaljs/pitch': 5.0.3
-      '@tonaljs/pitch-distance': 5.1.1
-      '@tonaljs/pitch-interval': 6.3.0
-      '@tonaljs/pitch-note': 6.1.3
+      '@tonaljs/pitch-distance': 5.1.2
+      '@tonaljs/pitch-interval': 6.4.0
+      '@tonaljs/pitch-note': 6.2.0
 
-  '@tonaljs/pcset@4.10.6':
+  '@tonaljs/pcset@4.10.7':
     dependencies:
       '@tonaljs/collection': 4.9.2
       '@tonaljs/pitch': 5.0.3
-      '@tonaljs/pitch-distance': 5.1.1
-      '@tonaljs/pitch-interval': 6.3.0
-      '@tonaljs/pitch-note': 6.1.3
+      '@tonaljs/pitch-distance': 5.1.2
+      '@tonaljs/pitch-interval': 6.4.0
+      '@tonaljs/pitch-note': 6.2.0
 
   '@tonaljs/pitch-distance@5.1.1':
     dependencies:
@@ -24980,7 +25055,17 @@ snapshots:
       '@tonaljs/pitch-interval': 6.3.0
       '@tonaljs/pitch-note': 6.1.3
 
+  '@tonaljs/pitch-distance@5.1.2':
+    dependencies:
+      '@tonaljs/pitch': 5.0.3
+      '@tonaljs/pitch-interval': 6.4.0
+      '@tonaljs/pitch-note': 6.2.0
+
   '@tonaljs/pitch-interval@6.3.0':
+    dependencies:
+      '@tonaljs/pitch': 5.0.3
+
+  '@tonaljs/pitch-interval@6.4.0':
     dependencies:
       '@tonaljs/pitch': 5.0.3
 
@@ -24988,66 +25073,70 @@ snapshots:
     dependencies:
       '@tonaljs/pitch': 5.0.3
 
+  '@tonaljs/pitch-note@6.2.0':
+    dependencies:
+      '@tonaljs/pitch': 5.0.3
+
   '@tonaljs/pitch@5.0.3': {}
 
-  '@tonaljs/progression@4.11.4':
+  '@tonaljs/progression@4.11.5':
     dependencies:
-      '@tonaljs/chord': 6.5.0
-      '@tonaljs/chord-type': 5.4.0
-      '@tonaljs/pitch-distance': 5.1.1
-      '@tonaljs/pitch-interval': 6.3.0
-      '@tonaljs/pitch-note': 6.1.3
-      '@tonaljs/roman-numeral': 4.10.1
+      '@tonaljs/chord': 6.5.1
+      '@tonaljs/chord-type': 5.4.1
+      '@tonaljs/pitch-distance': 5.1.2
+      '@tonaljs/pitch-interval': 6.4.0
+      '@tonaljs/pitch-note': 6.2.0
+      '@tonaljs/roman-numeral': 4.10.2
 
-  '@tonaljs/range@4.9.8':
+  '@tonaljs/range@4.9.9':
     dependencies:
       '@tonaljs/collection': 4.9.2
-      '@tonaljs/midi': 4.11.0
+      '@tonaljs/midi': 4.11.1
 
   '@tonaljs/rhythm-pattern@1.0.2': {}
 
-  '@tonaljs/roman-numeral@4.10.1':
+  '@tonaljs/roman-numeral@4.10.2':
     dependencies:
       '@tonaljs/pitch': 5.0.3
-      '@tonaljs/pitch-interval': 6.3.0
-      '@tonaljs/pitch-note': 6.1.3
+      '@tonaljs/pitch-interval': 6.4.0
+      '@tonaljs/pitch-note': 6.2.0
 
-  '@tonaljs/scale-type@4.10.0':
+  '@tonaljs/scale-type@4.10.1':
     dependencies:
-      '@tonaljs/pcset': 4.10.6
+      '@tonaljs/pcset': 4.10.7
 
-  '@tonaljs/scale@4.15.1':
+  '@tonaljs/scale@4.15.2':
     dependencies:
-      '@tonaljs/chord': 6.5.0
-      '@tonaljs/chord-detect': 4.11.0
-      '@tonaljs/chord-type': 5.4.0
+      '@tonaljs/chord': 6.5.1
+      '@tonaljs/chord-detect': 4.11.1
+      '@tonaljs/chord-type': 5.4.1
       '@tonaljs/collection': 4.9.2
-      '@tonaljs/note': 4.12.7
-      '@tonaljs/pcset': 4.10.6
-      '@tonaljs/pitch-distance': 5.1.1
-      '@tonaljs/pitch-note': 6.1.3
-      '@tonaljs/scale-type': 4.10.0
+      '@tonaljs/note': 4.12.8
+      '@tonaljs/pcset': 4.10.7
+      '@tonaljs/pitch-distance': 5.1.2
+      '@tonaljs/pitch-note': 6.2.0
+      '@tonaljs/scale-type': 4.10.1
 
   '@tonaljs/time-signature@4.10.2': {}
 
-  '@tonaljs/voice-leading@5.2.0':
+  '@tonaljs/voice-leading@5.2.1':
     dependencies:
-      '@tonaljs/note': 4.12.7
+      '@tonaljs/note': 4.12.8
 
-  '@tonaljs/voicing-dictionary@5.1.11':
+  '@tonaljs/voicing-dictionary@5.1.12':
     dependencies:
-      '@tonaljs/chord': 6.5.0
-      '@tonaljs/note': 4.12.7
-      '@tonaljs/voice-leading': 5.2.0
+      '@tonaljs/chord': 6.5.1
+      '@tonaljs/note': 4.12.8
+      '@tonaljs/voice-leading': 5.2.1
 
-  '@tonaljs/voicing@5.3.0':
+  '@tonaljs/voicing@5.3.1':
     dependencies:
-      '@tonaljs/chord': 6.5.0
+      '@tonaljs/chord': 6.5.1
       '@tonaljs/interval': 5.2.0
-      '@tonaljs/note': 4.12.7
-      '@tonaljs/range': 4.9.8
-      '@tonaljs/voice-leading': 5.2.0
-      '@tonaljs/voicing-dictionary': 5.1.11
+      '@tonaljs/note': 4.12.8
+      '@tonaljs/range': 4.9.9
+      '@tonaljs/voice-leading': 5.2.1
+      '@tonaljs/voicing-dictionary': 5.1.12
 
   '@tsrs/darwin-arm64@7.1.0-beta.tsrs4':
     optional: true
@@ -26437,7 +26526,7 @@ snapshots:
 
   classcat@5.0.5: {}
 
-  claude-code-jsonl-parser@0.1.3: {}
+  claude-code-jsonl-parser@0.1.4: {}
 
   cli-width@4.1.0: {}
 
@@ -26480,7 +26569,7 @@ snapshots:
       '@codemirror/lint': 6.9.8
       '@codemirror/search': 6.7.2
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.0
+      '@codemirror/view': 6.44.1
 
   collapse-white-space@2.1.0: {}
 
@@ -27372,20 +27461,20 @@ snapshots:
 
   extend@3.0.2: {}
 
-  fallow-similar-code@3.48.0:
+  fallow-similar-code@3.49.0:
     dependencies:
       detect-libc: 2.1.2
     optionalDependencies:
-      '@fallow-cli/fallow-similar-code-darwin-arm64': 3.48.0
-      '@fallow-cli/fallow-similar-code-darwin-x64': 3.48.0
-      '@fallow-cli/fallow-similar-code-linux-arm64-gnu': 3.48.0
-      '@fallow-cli/fallow-similar-code-linux-arm64-musl': 3.48.0
-      '@fallow-cli/fallow-similar-code-linux-x64-gnu': 3.48.0
-      '@fallow-cli/fallow-similar-code-linux-x64-musl': 3.48.0
-      '@fallow-cli/fallow-similar-code-win32-arm64-msvc': 3.48.0
-      '@fallow-cli/fallow-similar-code-win32-x64-msvc': 3.48.0
+      '@fallow-cli/fallow-similar-code-darwin-arm64': 3.49.0
+      '@fallow-cli/fallow-similar-code-darwin-x64': 3.49.0
+      '@fallow-cli/fallow-similar-code-linux-arm64-gnu': 3.49.0
+      '@fallow-cli/fallow-similar-code-linux-arm64-musl': 3.49.0
+      '@fallow-cli/fallow-similar-code-linux-x64-gnu': 3.49.0
+      '@fallow-cli/fallow-similar-code-linux-x64-musl': 3.49.0
+      '@fallow-cli/fallow-similar-code-win32-arm64-msvc': 3.49.0
+      '@fallow-cli/fallow-similar-code-win32-x64-msvc': 3.49.0
 
-  fallow-type-aware@3.48.0(tsrs@7.1.0-beta.tsrs5):
+  fallow-type-aware@3.49.0(tsrs@7.1.0-beta.tsrs5):
     dependencies:
       typescript: 7.0.2
     optionalDependencies:
@@ -31247,31 +31336,31 @@ snapshots:
     dependencies:
       eslint-visitor-keys: 5.0.1
 
-  tonal@6.11.0:
+  tonal@6.12.0:
     dependencies:
-      '@tonaljs/abc-notation': 4.9.5
-      '@tonaljs/array': 4.8.7
-      '@tonaljs/chord': 6.5.0
-      '@tonaljs/chord-type': 5.4.0
+      '@tonaljs/abc-notation': 4.9.6
+      '@tonaljs/array': 4.8.8
+      '@tonaljs/chord': 6.5.1
+      '@tonaljs/chord-type': 5.4.1
       '@tonaljs/collection': 4.9.2
-      '@tonaljs/core': 5.0.6
+      '@tonaljs/core': 5.1.0
       '@tonaljs/duration-value': 4.9.2
       '@tonaljs/interval': 5.2.0
-      '@tonaljs/key': 4.12.0
-      '@tonaljs/midi': 4.11.0
-      '@tonaljs/mode': 4.9.8
-      '@tonaljs/note': 4.12.7
-      '@tonaljs/pcset': 4.10.6
-      '@tonaljs/progression': 4.11.4
-      '@tonaljs/range': 4.9.8
+      '@tonaljs/key': 4.12.1
+      '@tonaljs/midi': 4.11.1
+      '@tonaljs/mode': 4.9.9
+      '@tonaljs/note': 4.12.8
+      '@tonaljs/pcset': 4.10.7
+      '@tonaljs/progression': 4.11.5
+      '@tonaljs/range': 4.9.9
       '@tonaljs/rhythm-pattern': 1.0.2
-      '@tonaljs/roman-numeral': 4.10.1
-      '@tonaljs/scale': 4.15.1
-      '@tonaljs/scale-type': 4.10.0
+      '@tonaljs/roman-numeral': 4.10.2
+      '@tonaljs/scale': 4.15.2
+      '@tonaljs/scale-type': 4.10.1
       '@tonaljs/time-signature': 4.10.2
-      '@tonaljs/voice-leading': 5.2.0
-      '@tonaljs/voicing': 5.3.0
-      '@tonaljs/voicing-dictionary': 5.1.11
+      '@tonaljs/voice-leading': 5.2.1
+      '@tonaljs/voicing': 5.3.1
+      '@tonaljs/voicing-dictionary': 5.1.12
 
   totalist@3.0.1: {}
 

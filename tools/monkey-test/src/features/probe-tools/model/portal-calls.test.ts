@@ -82,4 +82,22 @@ describe("outcomeOfReported", () => {
     );
     expect(kindOf({ kind: "timeout" })).toStrictEqual(Option.some("mcp-hang"));
   });
+
+  it("reports an answer that breaks its own schema, a listed tool that is missing and a platform error code in the text", () => {
+    expect(
+      kindOf({
+        kind: "error",
+        message: "Output validation error: Invalid structured content for tool profile: traits",
+      }),
+    ).toStrictEqual(Option.some("mcp-contract"));
+    expect(kindOf({ kind: "error", message: 'Tool "alpha_read" not found' })).toStrictEqual(
+      Option.some("mcp-contract"),
+    );
+    expect(
+      kindOf({
+        kind: "error",
+        message: "slide index failed: VECTOR_GET_ERROR (code = 40006): id too long",
+      }),
+    ).toStrictEqual(Option.some("mcp-server-error"));
+  });
 });

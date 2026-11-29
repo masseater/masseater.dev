@@ -17,22 +17,24 @@ type Kind = keyof typeof LEDGERS;
 
 const NOTHING = 0;
 
-const spentBy = Effect.fn("spending.spentBy")(function* spentBy(kind: Kind, day: string) {
+const edgeId = Effect.fn("spending.edgeId")(function* edgeId(
+  kind: Kind,
+  day: string,
+  edge: typeof min,
+) {
   const ledger = LEDGERS[kind];
-  const firsts = yield* queried((db) =>
+  const rows = yield* queried((db) =>
     db
-      .select({ id: min(ledger.id) })
+      .select({ id: edge(ledger.id) })
       .from(ledger)
       .where(eq(ledger.day, day)),
   );
-  const newests = yield* queried((db) =>
-    db
-      .select({ id: max(ledger.id) })
-      .from(ledger)
-      .where(eq(ledger.day, day)),
-  );
-  const first = Option.flatMapNullishOr(Arr.head(firsts), (row) => row.id);
-  const newest = Option.flatMapNullishOr(Arr.head(newests), (row) => row.id);
+  return Option.flatMapNullishOr(Arr.head(rows), (row) => row.id);
+});
+
+const spentBy = Effect.fn("spending.spentBy")(function* spentBy(kind: Kind, day: string) {
+  const first = yield* edgeId(kind, day, min);
+  const newest = yield* edgeId(kind, day, max);
   return Option.match(Option.all({ newest, first }), {
     onNone: () => NOTHING,
     onSome: (ids) => ids.newest - ids.first + ONCE,

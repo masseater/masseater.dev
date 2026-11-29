@@ -12,6 +12,8 @@ fetchRetryMintimeout: 10000
 fetchRetryMaxtimeout: 120000
 
 catalogMode: prefer
+catalogPrune: true
+minimumReleaseAgeExcludePrune: true
 
 catalog:
   "@rolldown/pluginutils": 1.1.1
@@ -50,14 +52,14 @@ catalog:
   lighthouse: 13.6.0
   miniflare: 4.20260730.0
   puppeteer-core: 25.19.0
-  tonal: 6.11.0
+  tonal: 6.12.0
   "@fontsource/m-plus-rounded-1c": 5.3.0
   "@codemirror/autocomplete": 6.20.4
   "@codemirror/commands": 6.11.2
   "@codemirror/lang-javascript": 6.2.5
   "@codemirror/lint": 6.9.8
   "@codemirror/state": 6.7.6
-  "@codemirror/view": 6.44.0
+  "@codemirror/view": 6.44.1
   "@typescript/typescript-wasip1-wasm": 7.1.0-dev.20261106.1
   codemirror: 6.0.2
   comlink: 4.4.2
@@ -74,10 +76,10 @@ catalog:
   "@r_masseater/i68": 0.2.4
   "@r_masseater/intent-book": 0.3.6
   "@r_masseater/mapped-import": 0.1.1
-  "@r_masseater/msch": 0.86.0
+  "@r_masseater/msch": 0.87.2
   "@r_masseater/node-main": 0.2.1
-  "@r_masseater/song-format": 0.2.5
-  "@r_masseater/vite-plus-adopt": 0.22.0
+  "@r_masseater/song-format": 0.2.6
+  "@r_masseater/vite-plus-adopt": 0.23.1
   "@r_masseater/vitest-otlp": 0.2.2
   "@discordjs/voice": 0.19.2
   "@snazzah/davey": 0.2.0
@@ -203,7 +205,7 @@ catalog:
   simple-statistics: 8.0.0
   "@types/escape-html": 1.0.4
   "@types/seedrandom": 3.0.8
-  claude-code-jsonl-parser: 0.1.3
+  claude-code-jsonl-parser: 0.1.4
   oxlint-tsgolint: 7.0.2008
   react: 19.3.1
   react-dom: 19.3.1
@@ -239,6 +241,7 @@ catalog:
   dejavu-fonts-ttf: 2.37.3
   "@fontsource/biz-udpgothic": 5.3.0
   "@fontsource/dotgothic16": 5.3.1
+  "@soundtouchjs/core": 2.1.1
 catalogs:
   stack:
     "@distilled.cloud/cloudflare": 1.0.0-rc.20
@@ -260,8 +263,8 @@ catalogs:
     effect: 4.1.7
     elysia: 1.4.32
     fallow: 3.48.0
-    fallow-type-aware: 3.48.0
-    fallow-similar-code: 3.48.0
+    fallow-type-aware: 3.49.0
+    fallow-similar-code: 3.49.0
     radix-ui: 1.8.1
     tailwindcss: 4.3.5
     tsrs: 7.1.0-beta.tsrs5
@@ -373,7 +376,7 @@ audit:
 patchedDependencies:
   "@voidzero-dev/vite-plus-core@8.3.8001": patches/@voidzero-dev__vite-plus-core@8.3.8001.patch # exit: npm:@voidzero-dev/vite-plus-core@>8.3.8001
   "@tanstack/intent@0.5.6": patches/@tanstack__intent@0.5.6.patch # exit: npm:@tanstack/intent@>0.5.6
-  "@tanstack/start-plugin-core@1.172.0": patches/@tanstack__start-plugin-core@1.172.0.patch # exit: npm:@tanstack/start-plugin-core@>1.172.0
+  "@tanstack/start-plugin-core@1.172.0": patches/@tanstack__start-plugin-core@1.172.0.patch # exit: npm:@tanstack/start-plugin-core@>1.173.0
 minimumReleaseAgeExclude:
   - "@voidzero-dev/vite-plus-core@8.3.8001"
   - "@voidzero-dev/vite-plus-darwin-arm64@1.8.0"

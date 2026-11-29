@@ -30,6 +30,6 @@ describe("pageHeaders", () => {
       font: true,
     }));
 
-  test("すべてのパスに当てる 1 つのルールにして、末尾を改行で終える", () =>
-    expect(Effect.runPromise(pageHeaders(HTML))).resolves.toMatch(/^\/\*\n[^]*\n$/u));
+  test("サイトのパス全体に当てる 1 つのルールにして、末尾を改行で終える", () =>
+    expect(Effect.runPromise(pageHeaders(HTML))).resolves.toMatch(/^\/holons\/\*\n[^]*\n$/u));
 });

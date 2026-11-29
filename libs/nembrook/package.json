@@ -1,0 +1,36 @@
+{
+  "name": "@masseater.dev/nembrook",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Parts of a medley tool that runs as a private claude.ai page: whole-song data, stack and join scoring, exploration, preview playback and the page itself.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/masseater/masseater.dev.git",
+    "directory": "libs/nembrook"
+  },
+  "bin": {
+    "write-songbook": "./bin/write-songbook.ts"
+  },
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "exports": {
+    ".": "./src/app/index.ts"
+  },
+  "dependencies": {
+    "@effect/ui": "catalog:",
+    "@masseater.dev/effect-ui": "workspace:*",
+    "@r_masseater/node-main": "catalog:",
+    "@soundtouchjs/core": "catalog:",
+    "effect": "catalog:stack",
+    "lucide": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/vitest": "catalog:",
+    "happy-dom": "catalog:",
+    "typescript": "catalog:stack",
+    "vite": "catalog:",
+    "vite-plus": "catalog:stack"
+  }
+}

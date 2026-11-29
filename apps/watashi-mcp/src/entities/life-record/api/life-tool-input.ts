@@ -6,6 +6,8 @@ import { BUCKETS } from "./life-groups.ts";
 
 const Text = Schema.NonEmptyString;
 
+const MAX_NAME_LENGTH = 64;
+
 const DAY_TIME = "ISO 8601. A time without a zone is Asia/Tokyo";
 
 export const LifeRecallInput = Schema.Struct({
@@ -22,7 +24,7 @@ export const LifeReviewInput = Schema.Struct({
 });
 
 export const LifeTrendInput = Schema.Struct({
-  metric: Text.annotate({
+  metric: Text.check(Schema.isMaxLength(MAX_NAME_LENGTH)).annotate({
     description: "A metric or an event kind. An unknown name fails with the valid names",
   }),
   from: Time.annotate({ description: `${DAY_TIME}, inclusive like to` }),
