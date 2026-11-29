@@ -178,9 +178,12 @@ const serverFileOf = (file: string, scanned: Scanned): Effect.Effect<ServerFile,
     { concurrency: 1 },
   ).pipe(Effect.map(({ layers, services }) => ({ file, layers: Arr.dedupe(layers), services })));
 
-const TSX_FILE = /\.tsx$/u;
-
-const langOf = (file: string): "ts" | "tsx" => (TSX_FILE.test(file) ? "tsx" : "ts");
+const langOf = (file: string): "ts" | "tsx" => {
+  if (Str.endsWith(".tsx")(file)) {
+    return "tsx";
+  }
+  return "ts";
+};
 
 const parseFailure = (file: string, messages: readonly string[]): ServerFileError =>
   failure(file, pipe(messages, Arr.join("\n")));
