@@ -1,17 +1,20 @@
-import { Effect } from "effect";
+import { Duration, Effect, Option } from "effect";
 import type { Scope } from "effect";
 
 import { analyseFrame } from "#/features/sync-lips/model/analyse.ts";
 import { MicrophoneError } from "#/features/sync-lips/model/microphone-error.ts";
 import { VowelTracker } from "#/features/sync-lips/model/tracker.ts";
 import type { LipState } from "#/features/sync-lips/model/tracker.ts";
-import { DEFAULT_SETTINGS } from "#/features/sync-lips/model/vowels.ts";
+import type { Formants, LipControls } from "#/features/sync-lips/model/vowels.ts";
+import { messageOf } from "#/shared/lib/message.ts";
+import type { Vowel } from "#/shared/lib/vowels.ts";
 
 const FFT_SIZE = 2048;
 const NO_SMOOTHING = 0;
 
 export interface Microphone {
   readonly read: (dt: number) => LipState;
+  readonly calibrate: (vowel: Vowel, millis: number) => Effect.Effect<Option.Option<Formants>>;
 }
 
 interface Opened {
@@ -25,7 +28,7 @@ const requestStream = Effect.tryPromise({
     navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: false },
     }),
-  catch: (cause) => MicrophoneError.make({ reason: String(cause) }),
+  catch: (cause) => MicrophoneError.make({ reason: messageOf(cause) }),
 });
 
 const open = Effect.gen(function* open() {
@@ -47,21 +50,33 @@ const close = ({ stream, context }: Opened): Effect.Effect<void> =>
     yield* Effect.promise(() => context.close());
   });
 
-const reader = ({ context, analyser }: Opened): Microphone => {
-  const samples = new Float32Array(analyser.fftSize);
-  const tracker = new VowelTracker(DEFAULT_SETTINGS);
-  return {
-    read: (dt) => {
-      analyser.getFloatTimeDomainData(samples);
-      return tracker.read(
-        analyseFrame({ samples, sampleRate: context.sampleRate, gate: DEFAULT_SETTINGS.gate }),
-        dt,
-      );
-    },
+const reader =
+  (settings: LipControls) =>
+  ({ context, analyser }: Opened): Microphone => {
+    const samples = new Float32Array(analyser.fftSize);
+    const tracker = new VowelTracker(settings);
+    return {
+      read: (dt) => {
+        analyser.getFloatTimeDomainData(samples);
+        return tracker.read(
+          analyseFrame({ samples, sampleRate: context.sampleRate, gate: settings.gate }),
+          dt,
+        );
+      },
+      calibrate: (vowel, millis) =>
+        Effect.gen(function* calibrate() {
+          tracker.gather();
+          yield* Effect.sleep(Duration.millis(millis));
+          const learned = tracker.learned();
+          if (Option.isSome(learned)) {
+            settings.learn(vowel, learned.value);
+          }
+          return learned;
+        }),
+    };
   };
-};
 
-export const openMicrophone: Effect.Effect<Microphone, MicrophoneError, Scope.Scope> = Effect.map(
-  Effect.acquireRelease(open, close),
-  reader,
-);
+export const openMicrophone = (
+  settings: LipControls,
+): Effect.Effect<Microphone, MicrophoneError, Scope.Scope> =>
+  Effect.map(Effect.acquireRelease(open, close), reader(settings));

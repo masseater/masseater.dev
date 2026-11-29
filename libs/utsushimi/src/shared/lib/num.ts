@@ -3,6 +3,7 @@ import { Array as Arr, Option, pipe } from "effect";
 import { HALF, ONE, THREE, TWO, ZERO } from "./consts.ts";
 
 const SMOOTHER = { six: 6, fifteen: 15, ten: 10 };
+const ROUND = { hundredths: 100, thousandths: 1000 };
 
 export type Knot = readonly [number, number];
 
@@ -55,4 +56,8 @@ const signOf = (value: number): number => {
 
 const mid = (from: number, to: number): number => (from + to) * HALF;
 
-export const Num = { clamp, lerp, sstep, smoother, knots, signOf, mid };
+const round2 = (value: number): number => Math.round(value * ROUND.hundredths) / ROUND.hundredths;
+
+const round3 = (value: number): number => Math.round(value * ROUND.thousandths) / ROUND.thousandths;
+
+export const Num = { clamp, lerp, sstep, smoother, knots, signOf, mid, round2, round3 };

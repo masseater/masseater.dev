@@ -33,6 +33,8 @@ export class ParamState {
     return this.#current;
   }
 
+  public readonly targetOf = (key: ParamKey): number => this.#target[key];
+
   public readonly aim = (key: ParamKey, value: number): void => {
     this.#target[key] = value;
   };
