@@ -150,6 +150,29 @@
   font-size: calc(14 * var(--u));
 }
 
+.tactics-base .tactics-base-info[data-form="facility"] {
+  top: var(--frame-top);
+  right: auto;
+  bottom: auto;
+  left: var(--frame-left);
+  width: var(--frame-width);
+  height: var(--frame-height);
+  padding: calc(16 * var(--u)) calc(28 * var(--u)) 0;
+  transform: none;
+}
+
+.tactics-base[data-shape="tall"] .tactics-base-info[data-form="facility"] {
+  padding: calc(10 * var(--u)) calc(16 * var(--u)) 0;
+}
+
+.tactics-base-info[data-form="facility"] .tactics-base-info-rule {
+  margin: calc(14 * var(--u)) 0;
+}
+
+.tactics-base-info[data-form="facility"] .tactics-base-info-to {
+  margin-top: calc(14 * var(--u));
+}
+
 .tactics-base-acts {
   --u: calc(1px * var(--k, 1));
 
@@ -169,6 +192,16 @@
   bottom: calc(16 * var(--u));
   height: calc(42 * var(--u));
   font-size: calc(15 * var(--u));
+}
+
+.tactics-base .tactics-base-acts[data-form="facility"] {
+  right: calc(var(--corner-right) + 24 * var(--u));
+  bottom: calc(var(--corner-bottom) + 20 * var(--u));
+}
+
+.tactics-base[data-shape="tall"] .tactics-base-acts[data-form="facility"] {
+  right: calc(var(--corner-right) + 12 * var(--u));
+  bottom: calc(var(--corner-bottom) + 12 * var(--u));
 }
 
 .tactics-base-acts-back,

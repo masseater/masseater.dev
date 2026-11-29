@@ -52,7 +52,7 @@ export type OverlayUniforms = OverlayValues;
 
 export type Overlay = Readonly<{ material: ShaderMaterial; uniforms: OverlayUniforms }>;
 
-export type Board = Readonly<{ width: number; height: number; wide: boolean }>;
+export type Board = Readonly<{ width: number; height: number; wide: boolean; dot: number }>;
 
 const WIPE_CELL = { wide: 21, tall: 17 } as const;
 

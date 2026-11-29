@@ -1,6 +1,7 @@
 import { Option } from "effect";
 import { Vector3 } from "three";
 
+import type { Alert } from "#/entities/facility/index.ts";
 import type { Glow } from "#/entities/screen/index.ts";
 import { quartered } from "#/shared/lib/ease.ts";
 
@@ -61,3 +62,12 @@ export const glowOf = (focus: Focus, moment: Moment): Glow => {
     rings: form === "unit",
   };
 };
+
+export const alertOf =
+  (focus: Focus) =>
+  (id: string): Alert => {
+    if (focus.status === "selected" && focus.target.id === id) {
+      return "watched";
+    }
+    return "idle";
+  };

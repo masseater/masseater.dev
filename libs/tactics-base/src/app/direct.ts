@@ -4,7 +4,12 @@ import { clearOverlay } from "#/entities/screen/index.ts";
 import type { Board, Glow, Screen } from "#/entities/screen/index.ts";
 import { createPad } from "#/entities/terrain/index.ts";
 import type { Framing } from "#/entities/view/index.ts";
-import { createBand, createStudio } from "#/features/brief-target/index.ts";
+import {
+  createBand,
+  createCloseUp,
+  createStudio,
+  createWindow,
+} from "#/features/brief-target/index.ts";
 import type { Moment, Placement } from "#/features/brief-target/index.ts";
 
 import type { Fit } from "./fit.ts";
@@ -34,11 +39,16 @@ const HIDDEN: Placement = { status: "hidden" };
 export const createDirector = ({ screen, set, still, focus, place }: Company): Director => {
   const studio = createStudio(screen, createPad(set.paints.gradient));
   const band = createBand(screen, studio, set.paints);
+  const pane = createWindow(screen, createCloseUp(studio, set.paints));
   const brief = ({ focus: chosen, board, moment }: Scene): Placement => {
-    if (chosen.status === "selected" && chosen.target.form === "unit") {
+    if (chosen.status !== "selected") {
+      return HIDDEN;
+    }
+    if (chosen.target.form === "unit") {
       return { status: "band", ...band({ sitter: chosen.target, board, moment }) };
     }
-    return HIDDEN;
+    const showing = { fixture: chosen.target, board, moment, camera: set.camera };
+    return { status: "window", ...pane(showing) };
   };
   return ({ fit, framing, time }) => {
     const now = focus();

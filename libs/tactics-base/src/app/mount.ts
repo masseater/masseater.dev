@@ -1,31 +1,20 @@
-import { Array as Arr, Option, pipe } from "effect";
+import { Option } from "effect";
 
 import { createScreen } from "#/entities/screen/index.ts";
 import type { Screen } from "#/entities/screen/index.ts";
 
 import type { Brief } from "./brief.ts";
-import type { Target } from "./cast.ts";
 import { createControls } from "./controls.ts";
 import { createDirector } from "./direct.ts";
 import { createFlag } from "./flag.ts";
 import type { Flag } from "./flag.ts";
+import { alertOf } from "./focus.ts";
 import { runLoop } from "./loop.ts";
 import { painter } from "./painter.ts";
-import { setUp } from "./set.ts";
+import { setUp, targetsOf } from "./set.ts";
 import type { Set } from "./set.ts";
 
 const SECOND = 1000;
-
-const targetsOf = ({ world }: Set): readonly Target[] => [
-  ...pipe(
-    world.members,
-    Arr.map(({ target }) => target),
-  ),
-  ...pipe(
-    world.posts,
-    Arr.map(({ target }) => target),
-  ),
-];
 
 type Rehearsal = Readonly<{ brief: Brief; screen: Screen; set: Set; stale: Flag }>;
 
@@ -47,7 +36,7 @@ const perform = ({ brief, screen, set, stale }: Rehearsal): (() => void) => {
     lively: () => controls.focus().status === "selected",
     stale,
     step: (time, tick) => {
-      set.world.step({ time, tick, alert: "idle" });
+      set.world.step({ time, tick }, alertOf(controls.focus()));
     },
     draw: painter({ screen, set, direct }),
     report: brief.report,

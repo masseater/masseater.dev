@@ -27,6 +27,7 @@ export type Desk = Readonly<{
 
 const IDLE: Focus = { status: "idle" };
 const PRESSABLE = "a, button";
+const FIRST = 0;
 const STEP = { next: 1, back: -1 } as const;
 const CYCLE: ReadonlyMap<string, number> = new Map([
   ["d", STEP.next],
@@ -49,7 +50,7 @@ const neighbourOf = (desk: Desk, focus: Focus, step: number): Option.Option<Targ
   const at = pipe(
     selectedOf(focus),
     Option.flatMap((target) => Arr.findFirstIndex(desk.targets, ({ id }) => id === target.id)),
-    Option.getOrElse(() => -step),
+    Option.getOrElse(() => Math.min(-step, FIRST)),
   );
   const count = desk.targets.length;
   return Arr.get(desk.targets, (((at + step) % count) + count) % count);

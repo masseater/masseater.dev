@@ -7,6 +7,7 @@ export type Fit = Readonly<{
   zoom: number;
   aspect: number;
   wide: boolean;
+  dot: number;
 }>;
 
 const DOT = 2;
@@ -15,7 +16,12 @@ const SLACK = 0.02;
 const LIMIT = 4096;
 const SHARPEST = 8;
 const ONE = 1;
-const DRAFT = { width: 1440, height: 900, narrow: 390, least: 0.62, most: 1.6 } as const;
+const DRAFT = {
+  wide: { width: 1440, height: 900 },
+  tall: { width: 390, height: 844 },
+  least: 0.62,
+  most: 1.6,
+} as const;
 
 const isEnough = (zoom: number): boolean =>
   globalThis.matchMedia(`(max-resolution: ${(zoom + SLACK) / DOT}dppx)`).matches;
@@ -29,9 +35,9 @@ const sharpness = (): number =>
 
 const typeScale = (host: HTMLElement, wide: boolean): number => {
   if (wide) {
-    return Math.min(host.clientWidth / DRAFT.width, host.clientHeight / DRAFT.height);
+    return Math.min(host.clientWidth / DRAFT.wide.width, host.clientHeight / DRAFT.wide.height);
   }
-  return host.clientWidth / DRAFT.narrow;
+  return Math.min(host.clientWidth / DRAFT.tall.width, host.clientHeight / DRAFT.tall.height);
 };
 
 const dress = (host: HTMLElement, wide: boolean): void => {
@@ -58,5 +64,6 @@ export const fitTo = (host: HTMLElement, canvas: HTMLCanvasElement): Fit => {
     zoom: Math.max(ONE, Math.min(sharpness(), most)),
     aspect: width / height,
     wide,
+    dot: DOT,
   };
 };

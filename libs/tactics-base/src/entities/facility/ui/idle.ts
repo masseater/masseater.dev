@@ -65,6 +65,20 @@ const JIB = {
   amber: { period: 10, lit: 5 },
 } as const;
 const EVEN = 0;
+const ONCE = 1;
+
+const strides = (pace: number): ((tick: number) => number) => {
+  let last = Option.none<number>();
+  return (tick) => {
+    const steps = pipe(
+      last,
+      Option.map((seen) => Math.max(tick - seen, EVEN)),
+      Option.getOrElse(() => ONCE),
+    );
+    last = Option.some(tick);
+    return steps * pace;
+  };
+};
 
 const partOf = (plant: Plant, name: string): Object3D =>
   Option.getOrElse(Option.fromNullishOr(plant.parts.get(name)), () => new Object3D());
@@ -88,13 +102,15 @@ const walkAt = (time: number): Readonly<{ x: number; depth: number }> => {
   };
 };
 
-const hangar = (plant: Plant): Idle => {
+const hangar = (plant: Plant, pace: number): Idle => {
   const left = partOf(plant, "doorLeft");
   const right = partOf(plant, "doorRight");
   const man = partOf(plant, "man");
+  const stride = strides(pace);
   let open: number = DOOR.open.idle;
-  return ({ time, alert }) => {
-    open += MathUtils.clamp(DOOR.open[alert] - open, -DOOR.pace, DOOR.pace);
+  return ({ time, tick, alert }) => {
+    const most = DOOR.pace * stride(tick);
+    open += MathUtils.clamp(DOOR.open[alert] - open, -most, most);
     left.position.x = -DOOR.travel * open;
     right.position.x = DOOR.travel * open;
     const { x, depth } = walkAt(time);
@@ -109,10 +125,11 @@ const comms = (plant: Plant): Idle => {
   };
 };
 
-const radar = (plant: Plant): Idle => {
+const radar = (plant: Plant, pace: number): Idle => {
   const dish = partOf(plant, "dish");
-  return ({ alert }) => {
-    dish.rotation.y = (dish.rotation.y + SPIN[alert]) % SPIN.turn;
+  const stride = strides(pace);
+  return ({ tick, alert }) => {
+    dish.rotation.y = (dish.rotation.y + SPIN[alert] * stride(tick)) % SPIN.turn;
   };
 };
 
@@ -158,7 +175,7 @@ const site = (plant: Plant): Idle => {
   };
 };
 
-const IDLES: Readonly<Record<FacilityKind, (plant: Plant) => Idle>> = {
+const IDLES: Readonly<Record<FacilityKind, (plant: Plant, pace: number) => Idle>> = {
   hangar,
   comms,
   radar,
@@ -167,4 +184,4 @@ const IDLES: Readonly<Record<FacilityKind, (plant: Plant) => Idle>> = {
   site,
 };
 
-export const idleOf = (plant: Plant): Idle => IDLES[plant.kind](plant);
+export const idleOf = (plant: Plant, pace: number): Idle => IDLES[plant.kind](plant, pace);

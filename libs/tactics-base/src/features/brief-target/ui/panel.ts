@@ -1,4 +1,4 @@
-import { Array as Arr, Number as Num, Option, pipe, String as Str } from "effect";
+import { Array as Arr, Number as Num, Option, pipe, Record, String as Str } from "effect";
 
 export type Card = Readonly<{
   form: "facility" | "unit";
@@ -9,9 +9,18 @@ export type Card = Readonly<{
   go: Option.Option<string>;
 }>;
 
+export type Frame = Readonly<{ left: number; top: number; width: number; height: number }>;
+
 export type Placement =
   | Readonly<{ status: "band"; slide: number; acts: boolean }>
-  | Readonly<{ status: "hidden" }>;
+  | Readonly<{ status: "hidden" }>
+  | Readonly<{
+      status: "window";
+      shown: boolean;
+      acts: boolean;
+      frame: Frame;
+      corner: Readonly<{ right: number; bottom: number }>;
+    }>;
 
 export type Handlers = Readonly<{ back: () => void }>;
 
@@ -122,6 +131,7 @@ const fillInfo = (info: Info, card: Card): void => {
 };
 
 const fillActs = (acts: Acts, card: Card): void => {
+  acts.root.dataset["form"] = card.form;
   acts.word.textContent = WORDS[card.form].go;
   acts.go.hidden = Option.isNone(card.go);
   acts.go.removeAttribute("href");
@@ -137,6 +147,19 @@ const placeBand = (info: Info, acts: Acts, placement: Placement): void => {
     info.root.hidden = placement.slide <= NONE;
     info.root.style.setProperty("--slide", String(placement.slide));
     acts.root.hidden = !placement.acts;
+  }
+};
+
+const placeWindow = (info: Info, acts: Acts, placement: Placement): void => {
+  if (placement.status === "window") {
+    info.root.hidden = !placement.shown;
+    acts.root.hidden = !placement.acts;
+    for (const [edge, length] of Record.toEntries(placement.frame)) {
+      info.root.style.setProperty(`--frame-${edge}`, `${length}px`);
+    }
+    for (const [edge, length] of Record.toEntries(placement.corner)) {
+      acts.root.style.setProperty(`--corner-${edge}`, `${length}px`);
+    }
   }
 };
 
@@ -168,6 +191,7 @@ export const createPanel = (host: HTMLElement): Panel => {
       info.root.hidden = true;
       acts.root.hidden = true;
       placeBand(info, acts, placement);
+      placeWindow(info, acts, placement);
     },
     follow: () => {
       if (acts.go.hidden === false) {

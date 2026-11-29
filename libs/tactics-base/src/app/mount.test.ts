@@ -12,10 +12,13 @@ const MIDNIGHT = 0;
 const TIMEOUT_MS = 120_000;
 const OPENED_MS = 1500;
 const SLIDING_MS = 150;
+const BRACKETING_MS = 200;
 const SETTLED_MS = 1050;
 const WIDE = { width: 960, height: 600 } as const;
 const TALL = { width: 390, height: 700 } as const;
 const SITE = "https://base.test";
+
+type Card = Readonly<{ name: string; action: RegExp; to: string; href: string }>;
 
 type Stage = Readonly<{ size: Readonly<{ width: number; height: number }>; hour: number }>;
 
@@ -37,15 +40,16 @@ const opened = (stand: Stage): Effect.Effect<Watch, never, Scope.Scope> =>
     return watch;
   });
 
-const briefed = Effect.gen(function* brief() {
-  const name = page.getByRole("heading", { name: "unit 0" });
-  const go = page.getByRole("link", { name: /出撃/u });
-  yield* Effect.promise(() => expect.element(name).toBeVisible());
-  yield* Effect.promise(() => expect.element(go).toHaveAttribute("href", `${SITE}/projects#0`));
-  yield* Effect.promise(() => expect.element(page.getByText("出撃先")).toBeVisible());
-  yield* Effect.promise(() => userEvent.click(page.getByRole("button", { name: /戻る/u })));
-  yield* Effect.promise(() => expect.element(name).not.toBeInTheDocument());
-});
+const briefed = ({ name, action, to, href }: Card): Effect.Effect<void> =>
+  Effect.gen(function* brief() {
+    const heading = page.getByRole("heading", { name });
+    const go = page.getByRole("link", { name: action });
+    yield* Effect.promise(() => expect.element(heading).toBeVisible());
+    yield* Effect.promise(() => expect.element(go).toHaveAttribute("href", `${SITE}${href}`));
+    yield* Effect.promise(() => expect.element(page.getByText(to)).toBeVisible());
+    yield* Effect.promise(() => userEvent.click(page.getByRole("button", { name: /戻る/u })));
+    yield* Effect.promise(() => expect.element(heading).not.toBeInTheDocument());
+  });
 
 describe("a mounted base", () => {
   it.live(
@@ -69,7 +73,9 @@ describe("a mounted base", () => {
       }),
     TIMEOUT_MS,
   );
+});
 
+describe("a chosen unit", () => {
   it.live(
     "slides the chosen unit's portrait and panel in on a wide screen",
     () =>
@@ -80,7 +86,7 @@ describe("a mounted base", () => {
         yield* matches("wide-unit-sliding");
         yield* watch.wind(SETTLED_MS);
         yield* matches("wide-unit-selected");
-        yield* briefed;
+        yield* briefed({ name: "unit 0", action: /出撃/u, to: "出撃先", href: "/projects#0" });
       }),
     TIMEOUT_MS,
   );
@@ -93,6 +99,35 @@ describe("a mounted base", () => {
         yield* press("dd");
         yield* watch.wind(SLIDING_MS + SETTLED_MS);
         yield* matches("tall-unit-selected");
+      }),
+    TIMEOUT_MS,
+  );
+});
+
+describe("a chosen facility", () => {
+  it.live(
+    "brackets the chosen facility and opens its window on a wide screen",
+    () =>
+      Effect.gen(function* test() {
+        const watch = yield* opened({ size: WIDE, hour: NOON });
+        yield* press("aaaaaa");
+        yield* watch.wind(BRACKETING_MS);
+        yield* matches("wide-facility-bracketing");
+        yield* watch.wind(SETTLED_MS);
+        yield* matches("wide-facility-selected");
+        yield* briefed({ name: "Projects", action: /入る/u, to: "行き先", href: "/projects" });
+      }),
+    TIMEOUT_MS,
+  );
+
+  it.live(
+    "opens the chosen facility's window across a tall screen",
+    () =>
+      Effect.gen(function* test() {
+        const watch = yield* opened({ size: TALL, hour: MIDNIGHT });
+        yield* press("aa");
+        yield* watch.wind(BRACKETING_MS + SETTLED_MS);
+        yield* matches("tall-facility-selected");
       }),
     TIMEOUT_MS,
   );

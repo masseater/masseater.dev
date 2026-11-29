@@ -47,9 +47,8 @@ export type Stage = Readonly<{ terrain: Terrain; paints: Paints }>;
 const FACE = { front: 0.49, sway: 0.9, salt: 3, half: 0.5 } as const;
 const UNIT_HEIGHT = 1.9;
 const LEAD = 0;
-const WHOLE = 1;
 const OWN_CELL = 1;
-const SPARE = { x: 0.45, y: 0.08, depth: -0.35, turn: -0.3 } as const;
+const WORLD_PACE = 1;
 
 const kindOf = (kind: string): UnitKind => {
   if (isUnitKind(kind)) {
@@ -122,16 +121,6 @@ export const muster = (brief: Brief, layout: Layout, world: Stage): readonly Mem
   );
 };
 
-const spareOf = (plant: Plant, paints: Paints): void => {
-  if (plant.kind === "hangar") {
-    const spare = createRig("template", paints).root;
-    spare.position.set(SPARE.x, SPARE.y, SPARE.depth);
-    spare.rotation.y = SPARE.turn;
-    spare.scale.setScalar(WHOLE / specOf("hangar").scale);
-    plant.group.add(spare);
-  }
-};
-
 const station =
   (terrain: Terrain, paints: Paints) =>
   (brief: FacilityBrief): Option.Option<Post> => {
@@ -142,11 +131,10 @@ const station =
       plant.group.position.copy(at);
       plant.group.rotation.y = Math.atan2(-at.x, -at.z);
       plant.group.add(plantHit(brief.kind, id));
-      spareOf(plant, paints);
       plant.group.updateMatrixWorld(true);
       return {
         plant,
-        idle: idleOf(plant),
+        idle: idleOf(plant, WORLD_PACE),
         target: {
           id,
           form: "facility",
