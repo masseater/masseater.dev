@@ -54,6 +54,15 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
     enabled: true,
   },
   {
+    id: "push-idle-threads",
+    name: "アイドルスレッド点検",
+    description: "止まっているスレッドを全件洗い出し、続けさせるか resolve させる",
+    cron: "*/30 * * * *",
+    timezone: JST,
+    prompt: "push-idle-threads スキルを実行して。",
+    enabled: true,
+  },
+  {
     id: "smoke-test",
     name: "疎通確認",
     description: "定期タスクの経路が本番で動くかを 1 回だけ確かめる",
