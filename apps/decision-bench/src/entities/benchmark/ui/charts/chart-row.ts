@@ -1,4 +1,4 @@
-import type { Detail } from "./model-detail.ts";
+import type { Detail } from "#/entities/benchmark/ui/plot/index.ts";
 
 export type ChartRow =
   | Readonly<{

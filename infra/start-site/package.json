@@ -4,7 +4,8 @@
   "private": true,
   "description": "Shared Vite and Alchemy settings for publishing a TanStack Start app as a site.",
   "bin": {
-    "write-asset-headers": "./bin/write-asset-headers.ts"
+    "write-asset-headers": "./bin/write-asset-headers.ts",
+    "write-sitemap": "./bin/write-sitemap.ts"
   },
   "type": "module",
   "imports": {
@@ -33,9 +34,11 @@
     "effect": "catalog:stack",
     "node-html-parser": "catalog:",
     "security-headers": "workspace:*",
+    "sitemap": "catalog:",
     "vite-plus": "catalog:stack"
   },
   "devDependencies": {
+    "@effect/vitest": "catalog:",
     "@types/node": "catalog:",
     "lapse": "workspace:*"
   }

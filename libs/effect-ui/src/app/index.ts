@@ -23,6 +23,7 @@ export { SiteStage } from "#/shared/ui/site-stage.ts";
 export {
   Table,
   TableBody,
+  TableCaption,
   TableCell,
   TableHead,
   TableHeader,

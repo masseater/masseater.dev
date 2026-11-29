@@ -22,8 +22,7 @@ export interface SiteOptions {
   readonly locked: readonly BuildInput[];
 }
 
-export type EffectUiSiteOptions = Omit<SiteOptions, "searchIndexOrigin"> &
-  Readonly<{ entry: string }>;
+export type EffectUiSiteOptions = SiteOptions & Readonly<{ entry: string }>;
 
 const SITEMAP_FILE = "sitemap.xml";
 
@@ -31,7 +30,8 @@ const siteConfig = ({
   basePath,
   assetHeaderArgs,
   locked,
-}: Omit<SiteOptions, "searchIndexOrigin">): Pick<
+  afterBuild,
+}: Omit<SiteOptions, "searchIndexOrigin"> & Readonly<{ afterBuild: string }>): Pick<
   UserConfig,
   "base" | "environments" | "preview" | "run" | "test"
 > => ({
@@ -40,7 +40,7 @@ const siteConfig = ({
     tasks: {
       dev: { command: "alchemy dev", cache: false },
       build: {
-        command: `vp build && write-asset-headers ${assetHeaderArgs}`,
+        command: `vp build && write-asset-headers ${assetHeaderArgs}${afterBuild}`,
         cache: { input: [...locked] },
       },
       deploy: { command: "alchemy deploy", cache: false },
@@ -63,7 +63,7 @@ const siteConfig = ({
 
 export const startSiteConfig = ({ searchIndexOrigin, ...options }: SiteOptions): UserConfig =>
   defineConfig({
-    ...siteConfig(options),
+    ...siteConfig({ ...options, afterBuild: "" }),
     plugins: [
       devtools(),
       tailwindcss(),
@@ -82,9 +82,25 @@ export const startSiteConfig = ({ searchIndexOrigin, ...options }: SiteOptions):
     ],
   });
 
-export const effectUiSiteConfig = ({ entry, ...options }: EffectUiSiteOptions): UserConfig =>
+const sitemapStep = ({
+  searchIndexOrigin,
+  basePath,
+}: Pick<SiteOptions, "searchIndexOrigin" | "basePath">): string =>
+  Option.match(searchIndexOrigin, {
+    onNone: () => "",
+    onSome: (origin) => ` && write-sitemap --origin ${origin} --base-path=${basePath}`,
+  });
+
+export const effectUiSiteConfig = ({
+  entry,
+  searchIndexOrigin,
+  ...options
+}: EffectUiSiteOptions): UserConfig =>
   defineConfig({
-    ...siteConfig(options),
+    ...siteConfig({
+      ...options,
+      afterBuild: sitemapStep({ searchIndexOrigin, basePath: options.basePath }),
+    }),
     plugins: [tailwindcss(), effectUi({ entry })],
   });
 
@@ -95,7 +111,7 @@ export const startPrerenderedSiteConfig = ({
   ...options
 }: SiteOptions): UserConfig =>
   defineConfig({
-    ...siteConfig(options),
+    ...siteConfig({ ...options, afterBuild: "" }),
     plugins: [
       devtools(),
       tailwindcss(),

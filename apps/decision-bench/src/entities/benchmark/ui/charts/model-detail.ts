@@ -5,10 +5,7 @@ import { displayLabel } from "#/entities/benchmark/model/display-label.ts";
 import { METRIC_NAMES } from "#/entities/benchmark/model/metric-names.ts";
 import type { TaskEntry } from "#/entities/benchmark/model/ranking.ts";
 import type { ModelResult } from "#/entities/benchmark/model/summary.ts";
-
-export type DetailRow = Readonly<{ name: string; value: string }>;
-
-export type Detail = Readonly<{ title: string; rows: readonly DetailRow[] }>;
+import type { Detail, DetailRow } from "#/entities/benchmark/ui/plot/index.ts";
 
 const identityRows = (model: Readonly<ModelResult>): readonly DetailRow[] => [
   { name: "provider", value: model.provider },

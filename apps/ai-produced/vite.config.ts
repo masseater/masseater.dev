@@ -2,6 +2,7 @@ import { siteOgImage } from "@masseater.dev/og-card/vite";
 import { effectUiSiteConfig } from "@masseater.dev/start-site/vite";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
 import { fumx } from "@r_masseater/song-format/vite";
+import { Option } from "effect";
 import { defineConfig, mergeConfig } from "vite-plus";
 
 import { BASE_PATH, site as siteConfig } from "./src/shared/config/site.ts";
@@ -11,6 +12,7 @@ const site = effectUiSiteConfig({
   assetHeaderArgs: "--blob-workers",
   basePath: BASE_PATH,
   entry: "/src/app/entry.server.ts",
+  searchIndexOrigin: Option.none(),
 });
 
 export default mergeConfig(
