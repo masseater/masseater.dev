@@ -42,19 +42,17 @@ export default defineConfig({
     },
   },
   plugins: [
-    siteOgImage(
-      {
-        name: NAME,
-        description: DESCRIPTION,
-        host: DISPLAY_HOST,
-        paper: "#cdc7be",
-        ink: "#2a2530",
-        subtle: "#4f4857",
-        face: "sans",
-        ornament: "frame",
-      },
-      BASE_DIR,
-    ),
+    siteOgImage({
+      name: NAME,
+      description: DESCRIPTION,
+      host: DISPLAY_HOST,
+      paper: "#cdc7be",
+      ink: "#2a2530",
+      subtle: "#4f4857",
+      face: "sans",
+      ornament: "frame",
+      directory: BASE_DIR,
+    }),
     staticPageHeaders({
       assetsDir: ASSETS_DIR,
       home: BASE_DIR,

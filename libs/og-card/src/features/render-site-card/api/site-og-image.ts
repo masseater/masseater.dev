@@ -21,7 +21,9 @@ export const renderSiteCard = ({ card, readFile }: CardJob): Effect.Effect<Uint8
     Effect.flatMap((fonts) => renderPng({ fonts, element: siteCardElement(card) })),
   );
 
-export const siteOgImage = (card: SiteCard, directory = ""): Plugin => ({
+export type SiteOgImage = SiteCard & Readonly<{ directory?: string }>;
+
+export const siteOgImage = ({ directory = "", ...card }: SiteOgImage): Plugin => ({
   name: "site-og-image",
   apply: "build",
   generateBundle(): Promise<void> {

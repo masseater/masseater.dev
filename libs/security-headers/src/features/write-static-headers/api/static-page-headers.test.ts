@@ -42,7 +42,7 @@ test("a page with its own permissions gets them instead of the default policy", 
     DEFAULT_POLICY,
   ]));
 
-test("a home page under a base directory gets an exact rule that its sub pages do not share", () =>
+const homeRules = (): Promise<readonly string[]> =>
   Effect.runPromise(
     pipe(
       ["site/index.html", "site/work/index.html"],
@@ -55,6 +55,7 @@ test("a home page under a base directory gets an exact rule that its sub pages d
         ),
       ),
     ),
-  ).then((lines) => {
-    expect(lines).toStrictEqual(["/site/", "/site/work/*", "/site/assets/*"]);
-  }));
+  );
+
+test("a home page under a base directory gets an exact rule that its sub pages do not share", () =>
+  expect(homeRules()).resolves.toStrictEqual(["/site/", "/site/work/*", "/site/assets/*"]));

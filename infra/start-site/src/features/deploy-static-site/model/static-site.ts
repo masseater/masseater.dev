@@ -10,8 +10,11 @@ type Surface = Readonly<{
   workersDev: boolean;
 }>;
 
-const siteAt = (basePath: string, { assets, workersDev }: Surface) =>
-  Website.StaticSite("Web", {
+const siteAt = Effect.fn("siteAt")(function* siteAt(
+  basePath: string,
+  { assets, workersDev }: Surface,
+) {
+  return yield* Website.StaticSite("Web", {
     env: { VITE_CF_BEACON_TOKEN: CF_BEACON_TOKEN },
     compatibility: COMPATIBILITY,
     logpush: true,
@@ -22,6 +25,7 @@ const siteAt = (basePath: string, { assets, workersDev }: Surface) =>
     assets,
     dev: { command: "vp dev" },
   });
+});
 
 export const startStaticSite = Effect.fn("startStaticSite")(function* startStaticSite(
   basePath: string,
