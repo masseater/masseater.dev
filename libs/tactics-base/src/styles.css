@@ -19,54 +19,204 @@
   image-rendering: pixelated;
 }
 
-.tactics-base-card-root {
+.tactics-base-info {
+  --accent: #e0b84a;
+  --u: calc(1px * var(--k, 1));
+
   position: absolute;
-  right: 16px;
-  bottom: 16px;
-  left: 16px;
-  max-width: 420px;
-  margin-left: auto;
-  padding: 12px 16px;
-  border: 2px solid var(--accent, #e0b84a);
-  border-left-width: 10px;
-  background: rgb(18 19 25 / 92%);
-  color: #f2efe4;
-  font-family: "BIZ UDPGothic", sans-serif;
-  font-size: 14px;
-  line-height: 1.6;
+  top: 0;
+  right: 0;
+  box-sizing: border-box;
+  width: 41%;
+  height: 100%;
+  padding: calc(150 * var(--u)) calc(48 * var(--u)) 0 calc(104 * var(--u));
+  color: #f3eedc;
+  font-family: "DotGothic16", "BIZ UDPGothic", monospace;
+  transform: translateX(calc((1 - var(--slide, 1)) * 100%));
   user-select: text;
 }
 
-.tactics-base-card-label {
+.tactics-base-info[hidden],
+.tactics-base-acts[hidden],
+.tactics-base-acts [hidden] {
+  display: none;
+}
+
+.tactics-base-info-label {
+  display: flex;
+  gap: calc(12 * var(--u));
+  align-items: center;
   margin: 0;
-  color: var(--accent, #e0b84a);
-  font-family: "DotGothic16", monospace;
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-size: calc(16 * var(--u));
+  letter-spacing: 0.24em;
 }
 
-.tactics-base-card-name {
-  margin: 0 0 4px;
-  font-family: "DotGothic16", monospace;
-  font-size: 22px;
+.tactics-base-info-label::before {
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  background: var(--accent);
+  content: "";
+}
+
+.tactics-base-info-name {
+  margin: calc(14 * var(--u)) 0 0;
+  font-size: calc(48 * var(--u));
   font-weight: 400;
-}
-
-.tactics-base-card-description {
-  margin: 0 0 10px;
-}
-
-.tactics-base-card-go {
-  display: inline-block;
-  padding: 4px 12px;
-  background: var(--accent, #e0b84a);
-  color: #121319;
-  font-family: "DotGothic16", monospace;
-  text-decoration: none;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
-.tactics-base-card-go:focus-visible {
-  outline: 2px solid #f2efe4;
-  outline-offset: 2px;
+.tactics-base-info-name[data-size="small"] {
+  font-size: calc(32 * var(--u));
+  line-height: 1.3;
+}
+
+.tactics-base-info-rule {
+  height: calc(3 * var(--u));
+  margin: calc(24 * var(--u)) 0 calc(26 * var(--u));
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 calc(9 * var(--u)),
+    transparent calc(9 * var(--u)) calc(15 * var(--u))
+  );
+}
+
+.tactics-base-info-text {
+  margin: 0;
+  color: #d9d3c0;
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: calc(18 * var(--u));
+  line-height: 1.8;
+}
+
+.tactics-base-info-to {
+  display: flex;
+  gap: calc(14 * var(--u));
+  align-items: baseline;
+  margin: calc(30 * var(--u)) 0 0;
+  font-size: calc(16 * var(--u));
+}
+
+.tactics-base-info-to[hidden] {
+  display: none;
+}
+
+.tactics-base-info-to-label {
+  flex: 0 0 auto;
+  padding: calc(3 * var(--u)) calc(9 * var(--u));
+  background: var(--accent);
+  color: #0f1014;
+  font-weight: 400;
+}
+
+.tactics-base-info-to-value {
+  overflow-wrap: anywhere;
+}
+
+.tactics-base[data-shape="tall"] .tactics-base-info {
+  top: auto;
+  bottom: 0;
+  width: 100%;
+  height: 43%;
+  padding: calc(44 * var(--u)) calc(20 * var(--u)) 0;
+  transform: translateY(calc((1 - var(--slide, 1)) * 100%));
+}
+
+.tactics-base[data-shape="tall"] .tactics-base-info-label {
+  font-size: calc(14 * var(--u));
+}
+
+.tactics-base[data-shape="tall"] .tactics-base-info-name {
+  margin-top: calc(8 * var(--u));
+  font-size: calc(32 * var(--u));
+}
+
+.tactics-base[data-shape="tall"] .tactics-base-info-name[data-size="small"] {
+  font-size: calc(24 * var(--u));
+}
+
+.tactics-base[data-shape="tall"] .tactics-base-info-rule {
+  margin: calc(12 * var(--u)) 0;
+}
+
+.tactics-base[data-shape="tall"] .tactics-base-info-text {
+  font-size: calc(15 * var(--u));
+  line-height: 1.7;
+}
+
+.tactics-base[data-shape="tall"] .tactics-base-info-to {
+  margin-top: calc(14 * var(--u));
+  font-size: calc(14 * var(--u));
+}
+
+.tactics-base-acts {
+  --u: calc(1px * var(--k, 1));
+
+  position: absolute;
+  right: calc(48 * var(--u));
+  bottom: calc(44 * var(--u));
+  display: flex;
+  gap: calc(15 * var(--u));
+  height: calc(54 * var(--u));
+  color: #f3eedc;
+  font-family: "DotGothic16", "BIZ UDPGothic", monospace;
+  font-size: calc(20 * var(--u));
+}
+
+.tactics-base[data-shape="tall"] .tactics-base-acts {
+  right: calc(14 * var(--u));
+  bottom: calc(16 * var(--u));
+  height: calc(42 * var(--u));
+  font-size: calc(15 * var(--u));
+}
+
+.tactics-base-acts-back,
+.tactics-base-acts-go {
+  display: flex;
+  gap: 0.55em;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0 0.8em;
+  border: calc(3 * var(--u)) solid #8a7444;
+  outline: calc(3 * var(--u)) solid #0f1014;
+  background: #1d1f26;
+  color: #f3eedc;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tactics-base-acts-go {
+  border-color: #fff3c4;
+  background: #f2d777;
+  color: #0f1014;
+}
+
+.tactics-base-acts-back:focus-visible,
+.tactics-base-acts-go:focus-visible {
+  outline: calc(3 * var(--u)) solid #f2d777;
+}
+
+.tactics-base-acts-go:focus-visible {
+  outline-color: #f3eedc;
+}
+
+.tactics-base-acts-key {
+  color: #c9a95a;
+  font: inherit;
+  font-size: 0.7em;
+}
+
+.tactics-base-acts-go .tactics-base-acts-key {
+  color: #6a5620;
+}
+
+.tactics-base-live {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
 }

@@ -21,9 +21,8 @@ import type { Paints } from "#/shared/lib/paints.ts";
 
 import type { Brief, FacilityBrief } from "./brief.ts";
 
-export type Target = Readonly<{
+export type Mark = Readonly<{
   id: string;
-  form: "facility" | "unit";
   label: string;
   name: string;
   description: string;
@@ -32,9 +31,14 @@ export type Target = Readonly<{
   root: Object3D;
   at: Vector3;
   height: number;
+  reach: number;
 }>;
 
-export type Member = Readonly<{ target: Target; rig: Rig }>;
+export type Target =
+  | (Mark & Readonly<{ form: "facility"; kind: FacilityKind }>)
+  | (Mark & Readonly<{ form: "unit"; kind: UnitKind }>);
+
+export type Member = Readonly<{ target: Target; rig: Rig; face: number }>;
 
 export type Post = Readonly<{ target: Target; plant: Plant; idle: (beat: Beat) => void }>;
 
@@ -44,6 +48,7 @@ const FACE = { front: 0.49, sway: 0.9, salt: 3, half: 0.5 } as const;
 const UNIT_HEIGHT = 1.9;
 const LEAD = 0;
 const WHOLE = 1;
+const OWN_CELL = 1;
 const SPARE = { x: 0.45, y: 0.08, depth: -0.35, turn: -0.3 } as const;
 
 const kindOf = (kind: string): UnitKind => {
@@ -85,11 +90,13 @@ const enlist =
   (recruit: Recruit, at: Vector3, index: number): Member => {
     const rig = createRig(recruit.kind, paints);
     const id = `unit:${index}`;
+    const face = faceOf(index);
     rig.root.position.copy(at);
-    rig.root.rotation.y = faceOf(index);
+    rig.root.rotation.y = face;
     rig.root.add(hitBoxOf(id));
     return {
       rig,
+      face,
       target: {
         ...recruit,
         id,
@@ -99,6 +106,7 @@ const enlist =
         root: rig.root,
         at,
         height: UNIT_HEIGHT,
+        reach: OWN_CELL,
       },
     };
   };
@@ -142,6 +150,7 @@ const station =
         target: {
           id,
           form: "facility",
+          kind: brief.kind,
           label: spec.label,
           name: brief.name,
           description: brief.description,
@@ -150,6 +159,7 @@ const station =
           root: plant.group,
           at,
           height: plant.height,
+          reach: spec.reach,
         },
       };
     });

@@ -20,7 +20,7 @@ export type Rig = Readonly<{
   flagFolded: Object3D;
 }>;
 
-const VOXEL = 0.105;
+export const VOXEL = 0.105;
 const JOINT = { shoulder: 4.3, chest: 10, neck: 10.9, middle: 0 } as const;
 const HIT = { width: 1.15, height: 1.9, half: 2 } as const;
 

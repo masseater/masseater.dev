@@ -5,3 +5,4 @@ export type { Terrain } from "./model/tile.ts";
 export { surveyTerrain } from "./model/world.ts";
 export { createGround } from "./ui/ground.ts";
 export type { Ground } from "./ui/ground.ts";
+export { createPad } from "./ui/pad.ts";

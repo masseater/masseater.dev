@@ -1,0 +1,183 @@
+import { Array as Arr, Number as Num, Option, pipe, String as Str } from "effect";
+
+export type Card = Readonly<{
+  form: "facility" | "unit";
+  label: string;
+  name: string;
+  description: string;
+  accent: string;
+  go: Option.Option<string>;
+}>;
+
+export type Placement =
+  | Readonly<{ status: "band"; slide: number; acts: boolean }>
+  | Readonly<{ status: "hidden" }>;
+
+export type Handlers = Readonly<{ back: () => void }>;
+
+export type Panel = Readonly<{
+  show: (card: Option.Option<Card>) => void;
+  place: (placement: Placement) => void;
+  follow: () => void;
+  listen: (handlers: Handlers) => () => void;
+  dispose: () => void;
+}>;
+
+type Info = Readonly<{
+  root: HTMLElement;
+  label: HTMLElement;
+  name: HTMLElement;
+  text: HTMLElement;
+  to: HTMLElement;
+  toLabel: HTMLElement;
+  toValue: HTMLElement;
+}>;
+
+type Acts = Readonly<{
+  root: HTMLElement;
+  back: HTMLButtonElement;
+  go: HTMLAnchorElement;
+  word: HTMLElement;
+}>;
+
+const WORDS = {
+  unit: { to: "出撃先", go: "出撃" },
+  facility: { to: "行き先", go: "入る" },
+  back: "戻る",
+} as const;
+const KEYS = { back: "Esc", go: "Enter" } as const;
+const GLYPH = { narrowest: 255, wide: 1, narrow: 0.5, long: 8.5 } as const;
+const WEB_PREFIX = /^www\./u;
+const TRAILING_SLASH = /\/$/u;
+const NONE = 0;
+const EMPTY = "";
+
+const part = <Tag extends keyof HTMLElementTagNameMap>(
+  tag: Tag,
+  name: string,
+  ...children: readonly (Node | string)[]
+): HTMLElementTagNameMap[Tag] => {
+  const element = document.createElement(tag);
+  element.className = `tactics-base-${name}`;
+  element.append(...children);
+  return element;
+};
+
+const buildInfo = (): Info => {
+  const label = part("p", "info-label");
+  const name = part("h2", "info-name");
+  const text = part("p", "info-text");
+  const toLabel = part("b", "info-to-label");
+  const toValue = part("span", "info-to-value");
+  const to = part("p", "info-to", toLabel, toValue);
+  const root = part("section", "info", label, name, part("div", "info-rule"), text, to);
+  root.hidden = true;
+  return { root, label, name, text, to, toLabel, toValue };
+};
+
+const buildActs = (): Acts => {
+  const word = part("span", "acts-word");
+  const go = part("a", "acts-go", part("kbd", "acts-key", KEYS.go), word);
+  const back = part("button", "acts-back", part("kbd", "acts-key", KEYS.back), WORDS.back);
+  const root = part("div", "acts", back, go);
+  back.type = "button";
+  root.hidden = true;
+  return { root, back, go, word };
+};
+
+const widthOf = (letter: string): number => {
+  if (Option.getOrElse(Str.codePointAt(NONE)(letter), () => NONE) > GLYPH.narrowest) {
+    return GLYPH.wide;
+  }
+  return GLYPH.narrow;
+};
+
+const sizeOf = (name: string): string => {
+  if (pipe(Arr.fromIterable(name), Arr.map(widthOf), Num.sumAll) > GLYPH.long) {
+    return "small";
+  }
+  return "large";
+};
+
+const destinationOf = (href: string): string => {
+  const url = new URL(href, document.baseURI);
+  const host = Str.replace(WEB_PREFIX, EMPTY)(url.host);
+  return `${host}${Str.replace(TRAILING_SLASH, EMPTY)(url.pathname)}${url.hash}`;
+};
+
+const fillInfo = (info: Info, card: Card): void => {
+  info.root.dataset["form"] = card.form;
+  info.root.style.setProperty("--accent", card.accent);
+  info.label.textContent = card.label;
+  info.name.textContent = card.name;
+  info.name.dataset["size"] = sizeOf(card.name);
+  info.text.textContent = card.description;
+  info.toLabel.textContent = WORDS[card.form].to;
+  info.to.hidden = Option.isNone(card.go);
+  info.toValue.textContent = pipe(
+    card.go,
+    Option.map(destinationOf),
+    Option.getOrElse(() => EMPTY),
+  );
+};
+
+const fillActs = (acts: Acts, card: Card): void => {
+  acts.word.textContent = WORDS[card.form].go;
+  acts.go.hidden = Option.isNone(card.go);
+  acts.go.removeAttribute("href");
+  for (const href of Option.toArray(card.go)) {
+    acts.go.href = href;
+  }
+};
+
+const announcementOf = (card: Card): string => `${card.name}（${card.label}） ${card.description}`;
+
+const placeBand = (info: Info, acts: Acts, placement: Placement): void => {
+  if (placement.status === "band") {
+    info.root.hidden = placement.slide <= NONE;
+    info.root.style.setProperty("--slide", String(placement.slide));
+    acts.root.hidden = !placement.acts;
+  }
+};
+
+export const createPanel = (host: HTMLElement): Panel => {
+  const info = buildInfo();
+  const acts = buildActs();
+  const live = part("p", "live");
+  live.setAttribute("aria-live", "polite");
+  host.append(info.root, acts.root, live);
+  return {
+    listen: ({ back }) => {
+      acts.back.addEventListener("click", back);
+      return () => {
+        acts.back.removeEventListener("click", back);
+      };
+    },
+    show: (card) => {
+      live.textContent = pipe(
+        card,
+        Option.map(announcementOf),
+        Option.getOrElse(() => EMPTY),
+      );
+      for (const shown of Option.toArray(card)) {
+        fillInfo(info, shown);
+        fillActs(acts, shown);
+      }
+    },
+    place: (placement) => {
+      info.root.hidden = true;
+      acts.root.hidden = true;
+      placeBand(info, acts, placement);
+    },
+    follow: () => {
+      if (acts.go.hidden === false) {
+        acts.go.click();
+      }
+    },
+    dispose: () => {
+      info.root.remove();
+      acts.root.remove();
+      live.remove();
+    },
+  };
+};

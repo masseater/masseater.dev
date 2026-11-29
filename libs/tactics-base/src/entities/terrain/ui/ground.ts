@@ -1,14 +1,5 @@
 import { Array as Arr, pipe, Struct } from "effect";
-import {
-  Color,
-  CylinderGeometry,
-  Group,
-  MathUtils,
-  Matrix4,
-  Mesh,
-  MeshToonMaterial,
-  RingGeometry,
-} from "three";
+import { Color, Group, MathUtils, Matrix4, Mesh, MeshToonMaterial, RingGeometry } from "three";
 import type { BufferGeometry, InstancedMesh, Texture } from "three";
 
 import { CITY, SEA_START, SECTOR } from "#/entities/terrain/model/survey.ts";
@@ -19,12 +10,12 @@ import { crowdOf } from "#/shared/lib/crowd.ts";
 import type { Member } from "#/shared/lib/crowd.ts";
 import { roll } from "#/shared/lib/hash.ts";
 
+import { HEX, hexOf } from "./hex.ts";
 import { skinOf, waterShade } from "./skin.ts";
 import type { Skin } from "./skin.ts";
 
 export type Ground = Readonly<{ group: Group; flatten: (flat: boolean) => void }>;
 
-const HEX = { radius: 1, sides: 6, layers: 1, wall: 0.5, half: 2 } as const;
 const TURN = { salt: { columns: 3, shift: 1, rows: 5, lift: 2 }, steps: 6 } as const;
 const TINT = {
   salt: { columns: 7, shift: 3, rows: 13, lift: 1 },
@@ -43,26 +34,6 @@ const RIM = {
   town: "#3e4149",
 } as const;
 const STILL = 0;
-
-const wrapWalls = (hex: BufferGeometry): BufferGeometry => {
-  const normal = hex.getAttribute("normal");
-  const uv = hex.getAttribute("uv");
-  for (const index of Arr.range(STILL, uv.count - HEX.radius)) {
-    if (Math.abs(normal.getY(index)) < HEX.wall) {
-      uv.setX(index, uv.getX(index) * HEX.sides);
-    }
-  }
-  uv.needsUpdate = true;
-  return hex;
-};
-
-const hexOf = (): BufferGeometry => {
-  const solid = new CylinderGeometry(HEX.radius, HEX.radius, HEX_HEIGHT, HEX.sides, HEX.layers);
-  solid.rotateY(Math.PI / HEX.sides);
-  const hex = solid.toNonIndexed();
-  hex.computeVertexNormals();
-  return wrapWalls(hex);
-};
 
 const isTurned = (kind: TileKind): boolean => kind !== "concrete" && kind !== "pad";
 

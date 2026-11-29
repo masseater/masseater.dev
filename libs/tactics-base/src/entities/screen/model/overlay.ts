@@ -52,6 +52,32 @@ export type OverlayUniforms = OverlayValues;
 
 export type Overlay = Readonly<{ material: ShaderMaterial; uniforms: OverlayUniforms }>;
 
+export type Board = Readonly<{ width: number; height: number; wide: boolean }>;
+
+const WIPE_CELL = { wide: 21, tall: 17 } as const;
+
+const cellOf = (board: Board): number => {
+  if (board.wide) {
+    return WIPE_CELL.wide;
+  }
+  return WIPE_CELL.tall;
+};
+
+export const clearOverlay = (values: OverlayUniforms, board: Board, time: number): void => {
+  const { bustR, hexB, plate, panel, win, wipe } = values;
+  const { splash, txtOn, txtTop, lnP, mon, lbx, spd, fl, wKind } = values;
+  values.res.value.set(board.width, board.height);
+  values.time.value = time;
+  values.wCell.value = cellOf(board);
+  values.brkP.value.set(OFF, OFF, HIDDEN);
+  for (const box of [bustR, hexB, plate, panel, win, wipe]) {
+    box.value.set(OFF, OFF, OFF, OFF);
+  }
+  for (const level of [splash, txtOn, txtTop, lnP, mon, lbx, spd, fl, wKind]) {
+    level.value = OFF;
+  }
+};
+
 export const createOverlay = (): Overlay => {
   const values = new OverlayValues();
   const material = new ShaderMaterial({

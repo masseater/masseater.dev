@@ -57,6 +57,9 @@ const pointOf = (host: HTMLElement, event: PointerEvent): Vector2 => {
   );
 };
 
+const isOnMap = (host: HTMLElement, event: PointerEvent): boolean =>
+  event.target === host || event.target instanceof HTMLCanvasElement;
+
 const spreadOf = (touches: ReadonlyMap<number, Vector2>): number => {
   const [first = new Vector2(), second = first] = [...touches.values()];
   return first.distanceTo(second);
@@ -66,9 +69,11 @@ const touching = ({ host, move, tap, hover }: Steering): (() => void) => {
   const touches = new Map<number, Vector2>();
   let travelled = STILL;
   const down = (event: PointerEvent): void => {
-    touches.set(event.pointerId, new Vector2(event.clientX, event.clientY));
-    travelled = STILL;
-    host.setPointerCapture(event.pointerId);
+    if (isOnMap(host, event)) {
+      touches.set(event.pointerId, new Vector2(event.clientX, event.clientY));
+      travelled = STILL;
+      host.setPointerCapture(event.pointerId);
+    }
   };
   const pull = (id: number, from: Vector2, at: Vector2): void => {
     const before = spreadOf(touches);
@@ -85,9 +90,9 @@ const touching = ({ host, move, tap, hover }: Steering): (() => void) => {
     const held = Option.fromNullishOr(touches.get(event.pointerId));
     if (Option.isSome(held)) {
       pull(event.pointerId, held.value, new Vector2(event.clientX, event.clientY));
-      return;
+    } else if (isOnMap(host, event)) {
+      hover(pointOf(host, event));
     }
-    hover(pointOf(host, event));
   };
   const up = (event: PointerEvent): void => {
     if (touches.delete(event.pointerId) && travelled <= SLOP && event.type === "pointerup") {

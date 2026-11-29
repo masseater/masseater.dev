@@ -2,6 +2,7 @@ import { Option } from "effect";
 import { Vector3 } from "three";
 
 import type { Glow } from "#/entities/screen/index.ts";
+import { quartered } from "#/shared/lib/ease.ts";
 
 import type { Target } from "./cast.ts";
 
@@ -10,10 +11,10 @@ export type Focus =
   | Readonly<{ status: "idle" }>
   | Readonly<{ status: "selected"; target: Target; since: number }>;
 
-const SHADE = { dim: 0.45, accent: "#e0b84a", least: 1.6, half: 0.5, none: 0, calm: 1 } as const;
+export type Moment = Readonly<{ age: number; time: number; still: boolean }>;
 
-const centreOf = ({ at, height }: Target): Vector3 =>
-  new Vector3(at.x, at.y + height * SHADE.half, at.z);
+const SHADE = { fade: 0.2, facility: 0.75, unit: 1, accent: "#e0b84a", none: 0, calm: 1 } as const;
+const SETTLED = 9;
 
 const CALM: Glow = {
   dim: SHADE.none,
@@ -25,21 +26,38 @@ const CALM: Glow = {
   hover: Option.none(),
 };
 
-export const glowOf = (focus: Focus, time: number): Glow => {
+export const momentOf = (focus: Focus, time: number, still: boolean): Moment => {
+  if (focus.status !== "selected") {
+    return { age: SHADE.none, time, still };
+  }
+  if (still) {
+    return { age: SETTLED, time, still };
+  }
+  return { age: time - focus.since, time, still };
+};
+
+const ringAge = ({ age, still }: Moment): number => {
+  if (still) {
+    return SHADE.none;
+  }
+  return age;
+};
+
+export const glowOf = (focus: Focus, moment: Moment): Glow => {
   if (focus.status === "idle") {
     return CALM;
   }
-  const reach = Math.max(focus.target.height, SHADE.least);
+  const { at, reach, form, accent } = focus.target;
   if (focus.status === "hovering") {
-    return { ...CALM, hover: Option.some({ center: centreOf(focus.target), reach }) };
+    return { ...CALM, hover: Option.some({ center: at, reach }) };
   }
   return {
     ...CALM,
-    dim: SHADE.dim,
-    center: centreOf(focus.target),
+    dim: quartered(moment.age / SHADE.fade) * SHADE[form],
+    center: at,
     reach,
-    age: time - focus.since,
-    accent: focus.target.accent,
-    rings: true,
+    age: ringAge(moment),
+    accent,
+    rings: form === "unit",
   };
 };

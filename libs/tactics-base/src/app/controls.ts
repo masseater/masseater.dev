@@ -1,8 +1,8 @@
 import { Array as Arr, Option, pipe } from "effect";
 import type { Camera, Vector2 } from "three";
 
-import { createCard } from "#/features/brief-target/index.ts";
-import type { Card, CardView } from "#/features/brief-target/index.ts";
+import { createPanel } from "#/features/brief-target/index.ts";
+import type { Card, Panel, Placement } from "#/features/brief-target/index.ts";
 import { pickAt } from "#/features/pick-target/index.ts";
 import { steerView } from "#/features/steer-view/index.ts";
 
@@ -10,7 +10,11 @@ import type { Target } from "./cast.ts";
 import type { Focus } from "./focus.ts";
 import type { Lookout } from "./lookout.ts";
 
-export type Controls = Readonly<{ focus: () => Focus; dispose: () => void }>;
+export type Controls = Readonly<{
+  focus: () => Focus;
+  place: (placement: Placement) => void;
+  dispose: () => void;
+}>;
 
 export type Desk = Readonly<{
   host: HTMLElement;
@@ -21,21 +25,15 @@ export type Desk = Readonly<{
   invalidate: () => void;
 }>;
 
-const ACTIONS = { unit: "出撃", facility: "入る" } as const;
 const IDLE: Focus = { status: "idle" };
+const PRESSABLE = "a, button";
 const STEP = { next: 1, back: -1 } as const;
 const CYCLE: ReadonlyMap<string, number> = new Map([
   ["d", STEP.next],
   ["a", STEP.back],
 ]);
 
-const cardOf = (target: Target): Card => ({
-  ...target,
-  go: pipe(
-    target.href,
-    Option.map((href) => ({ href, action: ACTIONS[target.form] })),
-  ),
-});
+const cardOf = (target: Target): Card => ({ ...target, go: target.href });
 
 const markOf = (target: Target): Option.Option<Target["root"]> =>
   Option.fromNullishOr(target.root.getObjectByName(target.id));
@@ -71,7 +69,7 @@ type Mind = Readonly<{
   follow: () => void;
 }>;
 
-const mindOf = (desk: Desk, card: CardView): Mind => {
+const mindOf = (desk: Desk, card: Panel): Mind => {
   let focus: Focus = IDLE;
   const turnTo = (next: Focus): void => {
     focus = next;
@@ -110,7 +108,10 @@ const typing =
     if (event.key === "Escape") {
       mind.select(Option.none());
     }
-    if (event.key === "Enter" && !(event.target instanceof HTMLAnchorElement)) {
+    if (
+      event.key === "Enter" &&
+      !(event.target instanceof HTMLElement && event.target.matches(PRESSABLE))
+    ) {
       mind.follow();
     }
   };
@@ -144,17 +145,24 @@ const pointing = (desk: Desk, mind: Mind): (() => void) => {
 };
 
 export const createControls = (desk: Desk): Controls => {
-  const card = createCard(desk.host);
-  const mind = mindOf(desk, card);
+  const panel = createPanel(desk.host);
+  const mind = mindOf(desk, panel);
   const key = typing(desk, mind);
   const stop = pointing(desk, mind);
+  const unlisten = panel.listen({
+    back: () => {
+      mind.select(Option.none());
+    },
+  });
   globalThis.addEventListener("keydown", key);
   return {
     focus: mind.focus,
+    place: panel.place,
     dispose: () => {
       globalThis.removeEventListener("keydown", key);
       stop();
-      card.dispose();
+      unlisten();
+      panel.dispose();
     },
   };
 };
