@@ -1,10 +1,10 @@
 ---
 name: test-plover-app
 description: >
-  Use when proving that a @masseater.dev/plover app or a change to plover works end to end: building
-  the app, running the built Worker in Miniflare, driving it with Chrome through Playwright,
-  checking that server code is absent from the browser bundle, and asserting the traces from both
-  sides with tailWorker. Use it before you call any plover change done.
+  Use when a @masseater.dev/plover app or a change to plover must be proved end to end: the built
+  Worker runs in Miniflare, Chrome drives it through Playwright, server code is absent from the
+  browser bundle, and the traces of both sides are asserted with tailWorker. Applies before any
+  plover change is called done.
 metadata:
   purpose: >
     Give an AI the one test shape that proves the split, the RPC call and the measurement of a
@@ -21,48 +21,55 @@ sources:
 
 # test-plover-app
 
-Read [start-plover-app](../start-plover-app/SKILL.md) first. A plover app is correct only when it works on the Workers runtime. Mocks of the Worker or of RPC do not prove that. Test the built output.
+A plover app is correct only when it works on the Workers runtime. A mock of the Worker or of RPC does not prove that, and a build does not either, because the build passes even when the Worker fails to load. The test therefore builds the app, runs the built output in Miniflare, and drives it with a real browser.
 
-`apps/plover-todo/src/app/todos.test.ts` and `todos.test.support.ts` are the model. Copy their structure for another app and change the names.
+The sample app's test and its support module are the model. Copy their structure for another app and change the names.
 
-## Dev dependencies
+## What the test proves
 
-The app needs `miniflare`, `playwright-core`, `@r_masseater/vitest-otlp` and `@effect/platform-node`. Declare in the app's `vite.config.ts` why each is needed, as the sample does under `msch.devDependencies`.
+- Strings that only the server holds are in the Worker and absent from the browser scripts.
+- The Worker renders the page, and an unknown path answers 404.
+- A click in the browser runs a command over RPC and changes the page, which proves hydration.
+- The browser's spans and the Worker's spans of one click are linked by the trace ID.
 
-In test mode the config adds the `otlp()` plugin of `@r_masseater/vitest-otlp` and leaves out `plover()`. The test builds the app itself with `plover()` from the app's own config.
+## Rules
 
-## The steps of the test
+- Test the built output. Do not call the Worker's handler directly.
+- Start Miniflare with the `nodejs_compat` flag and the client build as assets with `has_user_worker: true`.
+- Close the page with `runBeforeUnload: true`, so the browser exports its telemetry before it goes.
+- Match parent and child spans by `spanId`, `parentSpanId` and `traceId`. Never match by time.
+- Dispose every Miniflare and browser with `Effect.acquireRelease`, so a failed test leaves no process.
+- Set a long `testTimeout`, such as `120_000`. One browser run takes tens of seconds.
+- Report which assertions ran. If Chrome or Miniflare cannot run in the environment, say that the end-to-end check is not verified. A build does not replace it.
 
-1. **Build.** Call `createBuilder({ root, mode: "production" })` from `vite-plus` and then `buildApp()`. This writes `dist/client` and `dist/ssr/index.js`.
-2. **Check the split.** Read every script in `dist/client/assets` and read `dist/ssr/index.js`. A string that only the server code holds, such as the key of a server-only service, must be in the Worker and absent from the browser scripts.
-3. **Run the Worker.** Start Miniflare with `scriptPath` set to `dist/ssr/index.js`, `compatibilityFlags: ["nodejs_compat"]`, and `assets` set to `dist/client` with `routerConfig: { has_user_worker: true }`.
-4. **Fetch a page and a missing path.** The page must contain the rendered HTML, and an unknown path must return 404.
-5. **Drive the browser.** Launch Chrome through `playwright-core`, open the Miniflare URL, wait for `networkidle`, click a button that runs a command, and wait for the result. This proves hydration and the RPC call.
-6. **Assert the traces.** Start Miniflare with a streaming tail from `tailWorker({ serviceName })` of `@r_masseater/vitest-otlp/workers`. Click, then close the page with `runBeforeUnload: true` so the browser flushes its telemetry. Wait for the spans and logs with `waitForSpans` and `waitForLogs`, then assert them as the list in [trace-plover-app](../trace-plover-app/SKILL.md) does.
+## Use cases
 
-Dispose each Miniflare and browser with `Effect.acquireRelease` so a failed test does not leave processes.
+- [Test an app end to end](usecases/test-end-to-end.md) lists the dev dependencies, the steps of the test and how to run it.
 
-## Run it
+## Target: one helper for the whole app
 
-```sh
-vp test run
+Not implemented yet. The target is a `TestApp` service that builds the app once per run, with Miniflare, a migrated and seeded database, and every feature of the app behind it. The test then calls the app the way a browser, a scheduler and a queue would.
+
+```ts no-check
+it.effect("adds a todo", () =>
+  Effect.gen(function* () {
+    const app = yield* TestApp;
+    yield* app.call(AddTodo, { title: "first" });
+    yield* app.runCron(NightlyCleanup);
+    yield* app.drainJobs;
+    const page = yield* app.open("/");
+    const spans = yield* app.spans("digest/SendDigest");
+  }).pipe(Effect.provide(TestApp.layer)),
+);
 ```
 
-Run it from the app's directory. A single browser run takes tens of seconds, so set a long `testTimeout`, such as `120_000`.
-
-The test passes only if all of these hold.
-
-- Server-only strings are in the Worker and not in the browser scripts.
-- The page renders on the Worker, and the click changes the page.
-- The Worker and the browser spans of one click are linked by the trace ID.
-
-Report which assertions ran. If Chrome or Miniflare cannot run in your environment, say that the end-to-end check is not verified. Do not replace it with a build.
+The promise is that an AI can test any feature end to end against the real Workers runtime, including its traces. Until it lands, write the test as the use case above shows.
 
 ## Common mistakes
 
 ### HIGH: Counting the build as the test
 
-The build passes even when the Worker fails to load. The failure appears only when Miniflare starts it, as in a missing `nodejs_compat` flag.
+The failure appears only when Miniflare starts the Worker, as with a missing `nodejs_compat` flag.
 
 ### HIGH: Asserting only the response of the Worker
 
@@ -70,8 +77,4 @@ A page that renders on the Worker can still fail to hydrate. Drive a real browse
 
 ### MEDIUM: Closing the page without `runBeforeUnload`
 
-The browser SDK flushes spans when the page unloads. Closing it abruptly drops the last spans, and the assertion waits until its timeout.
-
-### MEDIUM: Using the Worker's wall clock to match spans
-
-Match parent and child spans by `spanId`, `parentSpanId` and `traceId`, as the sample test does.
+The browser exports its spans when the page unloads. Closing it abruptly can drop the last spans, and the assertion waits until its timeout.

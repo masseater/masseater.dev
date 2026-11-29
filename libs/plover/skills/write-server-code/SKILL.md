@@ -5,7 +5,7 @@ description: >
   module the browser can import, implementing it with toLayer in a *.server.ts file, giving the
   Worker the services the implementation needs through the layer of serve, reading Cloudflare
   bindings, returning typed errors, and choosing between a plain, a streaming and a no-result
-  call. For a new app, use start-plover-app first.
+  call. A new app is created first.
 metadata:
   purpose: >
     Let an AI put server logic beside the screen that uses it, keep it out of the browser bundle,
@@ -118,7 +118,7 @@ export const ListTodosLive = ListTodos.toLayer(
 );
 ```
 
-Declare the binding in the app's Alchemy stack, as in [start-plover-app](../start-plover-app/SKILL.md). Check the cost of any new binding with `cloudflare-caution` before you use it.
+Declare the binding in the app's Alchemy stack, in the deploy use case of a new app. Check the cost of any new binding with `cloudflare-caution` before you use it.
 
 ## Return a typed error
 
@@ -150,13 +150,13 @@ An infinite query has no RPC form yet. Declaring one stops the app at start with
 
 ## Verify
 
-Run `vp build`, then `vp check`. The build must pass and `plover.gen.ts` must list the new service and layer. For a change that touches the call itself, run the app's end-to-end test from [test-plover-app](../test-plover-app/SKILL.md). It proves that the server code is absent from the browser bundle and that the call works.
+Run `vp build`, then `vp check`. The build must pass and `plover.gen.ts` must list the new service and layer. For a change that touches the call itself, run the app's end-to-end test. It proves that the server code is absent from the browser bundle and that the call works.
 
 For every message the build can print, [errors](references/errors.md) gives the cause and the fix.
 
 ## Common mistakes
 
-### CRITICAL: Importing a server file from browser code
+### HIGH: Importing a server file from browser code
 
 Wrong:
 

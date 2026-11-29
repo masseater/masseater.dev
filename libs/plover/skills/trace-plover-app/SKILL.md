@@ -1,10 +1,10 @@
 ---
 name: trace-plover-app
 description: >
-  Use when you need to know what a plover app records without writing any tracing code, find the
-  Worker trace that belongs to a browser click, keep the traces and logs by deploying with
-  withWorkersTracing, or check that a change to plover or an app has not lost a span. Not for adding
-  your own spans; those use trace-workers in @r_masseater/workers-tracing.
+  Use when the automatic measurement of a plover app must be stated, the Worker trace that belongs
+  to a browser click must be found, traces and logs must be kept by deploying with
+  withWorkersTracing, or a change to plover or to an app must be checked for a lost span. Adding an
+  app's own spans belongs to @r_masseater/workers-tracing.
 metadata:
   purpose: >
     Make the automatic measurement of a plover app something an AI can state, find in production,
@@ -60,11 +60,11 @@ export default Stack(
 );
 ```
 
-After a deploy, check that spans really arrive. The sink check of `@r_masseater/workers-tracing` does this, as in the `deploy:production` task of `apps/portfolio`. Traces are kept only on the Workers Paid plan.
+After a deploy, check that spans really arrive. The sink check of `@r_masseater/workers-tracing` does this. Traces are kept only on the Workers Paid plan.
 
 ## Check that nothing was lost
 
-`apps/plover-todo/src/app/todos.test.ts` is the guard. It builds the sample app, runs it in Miniflare, clicks in Chrome, and asserts each of these.
+The end-to-end test of the sample app is the guard. It builds the sample app, runs it in Miniflare, clicks in Chrome, and asserts each of these.
 
 - The Worker records the page request, its root `fetch` span and the query span in one trace.
 - The RPC request and its handler are in one trace, and the request has `http.route` `/_rpc`.
@@ -73,7 +73,7 @@ After a deploy, check that spans really arrive. The sink check of `@r_masseater/
 
 A change that makes any of these fail is a regression in plover, even when every other test passes. Fix the cause. Do not remove the assertion.
 
-When a change adds a new kind of signal, add its assertion to the same test. [test-plover-app](../test-plover-app/SKILL.md) shows how.
+When a change adds a new kind of signal, add its assertion to the same test.
 
 ## Common mistakes
 
