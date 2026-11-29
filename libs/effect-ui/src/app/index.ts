@@ -71,3 +71,5 @@ export { metaOf, pageHead, pageTitleOf, siteHead } from "#/shared/lib/page-head.
 export type { PageHeadInput, PageSite, SiteHeadInput } from "#/shared/lib/page-head.ts";
 /** @stability experimental */
 export type { HtmlElement, SvgIconElement, VoidHtmlElement } from "#/shared/lib/element-types.ts";
+/** @stability experimental */
+export { withHttpClient } from "#/shared/lib/with-http-client.ts";

@@ -1,96 +1,40 @@
-import type { QueryClient } from "@tanstack/react-query";
-import { assignVariants } from "@thumb-mosaic/mosaic";
-import { Effect, Option, Random, Schema } from "effect";
+import { Candidates, PublishedMosaic, assignVariants } from "@thumb-mosaic/mosaic";
+import { Effect, Option } from "effect";
+import type { HttpClient } from "effect/http";
 
 import { bundledCandidates, bundledMosaic } from "#/entities/mosaic/api/bundled.ts";
-import { candidatesQuery, mosaicQuery } from "#/entities/mosaic/api/queries.ts";
-import type { CandidateList, Mosaic, Query } from "#/entities/mosaic/api/queries.ts";
+import type { FileUnavailable } from "#/entities/mosaic/api/file-unavailable.ts";
+import { jsonFile } from "#/entities/mosaic/api/json-file.ts";
+import { candidatesPath, mosaicPath } from "#/entities/mosaic/api/paths.ts";
+import type { CandidateList, Mosaic } from "#/entities/mosaic/api/paths.ts";
+import type { Visit } from "#/entities/mosaic/lib/files.ts";
 
-export interface Assignment {
-  readonly seed: number;
-  readonly choice: readonly number[];
-}
+/** @stability experimental */
+export type Loading<Value> = Effect.Effect<Value, FileUnavailable, HttpClient.HttpClient>;
 
-export interface Loaded extends Assignment {
-  readonly mosaic: Option.Option<Mosaic>;
-}
+const manifestFile = jsonFile({ span: "mosaic.manifest", schema: PublishedMosaic });
+const candidatesFile = jsonFile({ span: "mosaic.candidates", schema: Candidates });
 
-export interface Load {
-  readonly queryClient: QueryClient;
-  readonly slug: string;
-}
-
-export interface VisitLoad extends Load {
-  readonly seed: Option.Option<number>;
-}
-
-const NO_CANDIDATES: CandidateList = [];
-const NO_CHOICE: readonly number[] = [];
-
-const taggedError = Schema.TaggedError;
-
-class QueryFailed extends taggedError<QueryFailed, { readonly brand: unique symbol }>()(
-  "QueryFailed",
-  { key: Schema.String },
-) {}
-
-const fetched = <Value>({
-  queryClient,
-  query,
-}: Readonly<{ queryClient: QueryClient; query: Query<Value> }>): Effect.Effect<
-  Option.Option<Value>
-> =>
-  Effect.option(
-    Effect.tryPromise({
-      try: () => queryClient.query({ ...query, staleTime: "static" }),
-      catch: () => QueryFailed.make({ key: String(query.queryKey) }),
-    }),
-  );
-
-const loadMosaic = ({ queryClient, slug }: Load): Effect.Effect<Option.Option<Mosaic>> =>
+const loadMosaic = (slug: string): Loading<Mosaic> =>
   Option.match(bundledMosaic(slug), {
-    onNone: () => fetched({ queryClient, query: mosaicQuery(slug) }),
-    onSome: (mosaic) => {
-      queryClient.setQueryData(mosaicQuery(slug).queryKey, mosaic);
-      return Effect.succeedSome(mosaic);
-    },
-  });
-
-const loadCandidates = ({
-  queryClient,
-  slug,
-  mosaic,
-}: Load & { readonly mosaic: Mosaic }): Effect.Effect<CandidateList> =>
-  Option.match(bundledCandidates(slug, mosaic), {
-    onNone: () =>
-      fetched({ queryClient, query: candidatesQuery({ slug, mosaic }) }).pipe(
-        Effect.map(Option.getOrElse(() => NO_CANDIDATES)),
-      ),
+    onNone: () => manifestFile(mosaicPath(slug)),
     onSome: Effect.succeed,
   });
 
-const choiceOf = ({
-  load,
-  mosaic,
-  seed,
-}: Readonly<{ load: Load; mosaic: Option.Option<Mosaic>; seed: number }>): Effect.Effect<
-  readonly number[]
-> =>
-  Option.match(mosaic, {
-    onNone: () => Effect.succeed(NO_CHOICE),
-    onSome: (found) =>
-      loadCandidates({ ...load, mosaic: found }).pipe(
-        Effect.flatMap((candidates) => assignVariants({ candidates, seed })),
-      ),
+const loadCandidates = ({ slug, mosaic }: Omit<Visit, "seed" | "choice">): Loading<CandidateList> =>
+  Option.match(bundledCandidates(slug, mosaic), {
+    onNone: () => candidatesFile(candidatesPath({ slug, mosaic })),
+    onSome: Effect.succeed,
   });
 
-export const loadVisit = ({ seed: given, ...load }: VisitLoad): Effect.Effect<Loaded> =>
+/** @stability experimental */
+export const loadVisit = ({
+  slug,
+  seed,
+}: Readonly<{ slug: string; seed: number }>): Loading<Visit> =>
   Effect.gen(function* visit() {
-    const seed = yield* Option.match(given, {
-      onNone: () => Random.nextInt,
-      onSome: Effect.succeed,
-    });
-    const mosaic = yield* loadMosaic(load);
-    const choice = yield* choiceOf({ load, mosaic, seed });
-    return { seed, choice, mosaic };
+    const mosaic = yield* loadMosaic(slug);
+    const candidates = yield* loadCandidates({ slug, mosaic });
+    const choice = yield* assignVariants({ candidates, seed });
+    return { slug, seed, choice, mosaic };
   });

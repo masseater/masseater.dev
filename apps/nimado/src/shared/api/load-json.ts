@@ -18,17 +18,3 @@ export const loadJson =
       Effect.mapError(() => DataUnavailable.make({ path })),
       Effect.withSpan("nimado.data", { attributes: { path } }),
     );
-
-/** @stability experimental */
-export const withClient = <Args, Value>(
-  load: (args: Args) => Effect.Effect<Value, DataUnavailable, HttpClient.HttpClient>,
-): Effect.Effect<
-  (args: Args) => Effect.Effect<Value, DataUnavailable>,
-  never,
-  HttpClient.HttpClient
-> =>
-  Effect.map(
-    Effect.service(HttpClient.HttpClient),
-    (client) => (args: Args) =>
-      load(args).pipe(Effect.provideService(HttpClient.HttpClient, client)),
-  );

@@ -1,7 +1,7 @@
 import { slugPath, versionPath } from "@thumb-mosaic/mosaic";
 import { Array, Option, pipe } from "effect";
 
-import type { Mosaic } from "#/entities/mosaic/api/queries.ts";
+import type { Mosaic } from "#/entities/mosaic/api/paths.ts";
 import { BASE_PATH } from "#/shared/config/index.ts";
 
 const FIRST = 0;

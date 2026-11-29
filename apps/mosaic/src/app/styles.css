@@ -1,8 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "@masseater.dev/ui/theme.css";
-
-@custom-variant dark (&:is(.dark *));
+@import "@masseater.dev/effect-ui/site.css";
+@source "../";
 
 @theme {
   --animate-cell-pulse-0: cell-pulse 1.2s linear 0s infinite;
@@ -20,14 +17,5 @@
     50% {
       opacity: 1;
     }
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
   }
 }

@@ -1,8 +1,9 @@
 import { Query } from "@effect/ui";
+import { withHttpClient } from "@masseater.dev/effect-ui";
 import { Table, tablePath } from "@masseater.dev/nimado";
 
 import { DataUnavailable } from "./data-unavailable.ts";
-import { STALE_TIME, loadJson, withClient } from "./load-json.ts";
+import { STALE_TIME, loadJson } from "./load-json.ts";
 
 /** @stability experimental */
 export class LoadTable extends Query.Service<LoadTable>()("nimado/LoadTable", {
@@ -10,5 +11,5 @@ export class LoadTable extends Query.Service<LoadTable>()("nimado/LoadTable", {
   error: DataUnavailable,
   staleTime: STALE_TIME,
 }) {
-  public static readonly layer = this.toLayer(withClient(() => loadJson(Table)(tablePath)));
+  public static readonly layer = this.toLayer(withHttpClient(() => loadJson(Table)(tablePath)));
 }
