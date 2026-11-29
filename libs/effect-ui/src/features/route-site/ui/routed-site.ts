@@ -4,9 +4,6 @@ import { Html } from "@effect/ui/html";
 import type { HtmlHead } from "@effect/ui/html";
 import { Schema } from "effect";
 
-import { PortfolioHeader } from "#/shared/ui/portfolio-header.ts";
-import { SiteStage } from "#/shared/ui/site-stage.ts";
-
 /** @stability experimental */
 export type RouteValue = Readonly<{ _tag: string }>;
 
@@ -63,7 +60,6 @@ export const routedSite = <Route extends RouteValue, Encoded>({
       Router.subscription(routes, model.route, (route) => message.ChangedRoute({ route })),
     ],
     head: ({ model }) => head(model.route),
-    view: (html, { route }) =>
-      SiteStage({ html, children: [PortfolioHeader(html), page(html, route)] }),
+    view: (html, { route }) => page(html, route),
   });
 };

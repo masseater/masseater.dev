@@ -1,5 +1,5 @@
 import type { HtmlHead } from "@effect/ui/html";
-import { routedSite } from "@masseater.dev/effect-ui";
+import { SiteStage, routedSite } from "@masseater.dev/effect-ui";
 
 import { InspectPage } from "#/pages/inspect/index.ts";
 import { NotFoundPage } from "#/pages/not-found/index.ts";
@@ -21,10 +21,15 @@ export const App = routedSite({
   routes: AppRoute,
   head: (route) => [...rootHead, ...pageHeadOf(route)],
   page: (html, route) =>
-    AppRoute.match(route, {
-      Inspect: () => html.keepAlive((kept) => InspectPage(kept, { key: "inspect" })),
-      Why: () => WhyPage(html),
-      NotFound: () => NotFoundPage(html),
-      Unknown: () => NotFoundPage(html),
+    SiteStage({
+      html,
+      children: [
+        AppRoute.match(route, {
+          Inspect: () => html.keepAlive((kept) => InspectPage(kept, { key: "inspect" })),
+          Why: () => WhyPage(html),
+          NotFound: () => NotFoundPage(html),
+          Unknown: () => NotFoundPage(html),
+        }),
+      ],
     }),
 });

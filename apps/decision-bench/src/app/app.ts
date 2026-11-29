@@ -1,6 +1,6 @@
 import { Router } from "@effect/ui";
 import { Html } from "@effect/ui/html";
-import { PortfolioHeader, SiteStage } from "@masseater.dev/effect-ui";
+import { SiteStage } from "@masseater.dev/effect-ui";
 import { Option, Schema } from "effect";
 
 import { AppRoute } from "#/shared/config/index.ts";
@@ -46,6 +46,5 @@ export const App = Html.component({
     Router.subscription(AppRoute, model.route, (route) => AppMessage.ChangedRoute({ route })),
   ],
   head: ({ model }) => [...rootHead, ...pageHeadOf(model.route)],
-  view: (html, model) =>
-    SiteStage({ html, children: [PortfolioHeader(html), pageOf(html, model)] }),
+  view: (html, model) => SiteStage({ html, children: [pageOf(html, model)] }),
 });

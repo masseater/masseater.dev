@@ -1,6 +1,8 @@
 import { Head } from "@effect/ui";
 import { HtmlHead } from "@effect/ui/html";
-import { routedSite } from "@masseater.dev/effect-ui";
+import type { Html } from "@effect/ui/html";
+import { SiteStage, routedSite } from "@masseater.dev/effect-ui";
+import type { HtmlElement } from "@masseater.dev/effect-ui";
 
 import { ExtractPage } from "#/pages/extract/index.ts";
 import { MeasurementsPage } from "#/pages/measurements/index.ts";
@@ -13,15 +15,24 @@ const HEAD = [
   HtmlHead.meta({ name: "robots", content: "noindex" }),
 ];
 
+const NotFound = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
+  html.main.class("p-8").children(COPY.notFound);
+
 /** @stability experimental */
 export const App = routedSite({
   routes: AppRoute,
   head: () => HEAD,
   page: (html, route) =>
-    AppRoute.match(route, {
-      Extract: () => html.keepAlive((kept) => ExtractPage(kept, { key: "extract" })),
-      Measurements: () => MeasurementsPage(html, { key: "measurements" }),
-      OcrEngines: () => OcrEnginesPage(html, { key: "ocr-engines" }),
-      NotFound: () => html.main.class("p-8").children(COPY.notFound),
+    SiteStage({
+      html,
+      children: [
+        AppRoute.match(route, {
+          Extract: () => html.keepAlive((kept) => ExtractPage(kept, { key: "extract" })),
+          Measurements: () => MeasurementsPage(html, { key: "measurements" }),
+          OcrEngines: () => OcrEnginesPage(html, { key: "ocr-engines" }),
+          NotFound: () => NotFound(html),
+          Unknown: () => NotFound(html),
+        }),
+      ],
     }),
 });

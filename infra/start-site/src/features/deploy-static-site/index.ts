@@ -1,1 +1,1 @@
-export { startPrerenderedSite, startStaticSite } from "./model/static-site.ts";
+export { startPrerenderedSite } from "./model/static-site.ts";

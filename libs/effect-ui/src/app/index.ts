@@ -32,8 +32,6 @@ export { PageHeader } from "#/shared/ui/page-header.ts";
 /** @stability experimental */
 export type { PageHeaderOptions } from "#/shared/ui/page-header.ts";
 /** @stability experimental */
-export { PortfolioHeader } from "#/shared/ui/portfolio-header.ts";
-/** @stability experimental */
 export { RouteLink } from "#/shared/ui/route-link.ts";
 /** @stability experimental */
 export type { RouteLinkOptions } from "#/shared/ui/route-link.ts";
