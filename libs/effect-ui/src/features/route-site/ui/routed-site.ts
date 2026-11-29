@@ -30,7 +30,7 @@ export type RoutedSite<Route extends RouteValue> = Component.Component<
   RouteState<Route>,
   RouteMessage<Route>,
   never,
-  Router.Router,
+  Router.Services,
   Html.Elements
 >;
 
@@ -38,7 +38,10 @@ export type RoutedSite<Route extends RouteValue> = Component.Component<
 export type RoutedSiteOptions<Route extends RouteValue, Encoded> = Readonly<{
   routes: Router.Routes & Schema.Codec<Route, Encoded>;
   head: (route: Route) => readonly HtmlHead.Entry[];
-  page: (html: RoutedSiteHtml<Route>, route: Route) => View.Content<RouteMessage<Route>>;
+  page: (
+    html: RoutedSiteHtml<Route>,
+    route: Route,
+  ) => View.Content<RouteMessage<Route>, Router.Services>;
 }>;
 
 /** @stability experimental */
