@@ -28,8 +28,6 @@ const BIN = "intent-book";
 const BUILD_MINUTES = 5;
 const SUCCESS = 0;
 
-type Needs = ChildProcessSpawner.ChildProcessSpawner | FileSystem.FileSystem | Path.Path;
-
 type Generator = Readonly<{ published: PublishedBin; target: string; seed: number }>;
 
 const buildFailure = (target: string, detail: string): Finding =>
@@ -122,7 +120,11 @@ const missing: readonly Finding[] = [
 /** @internal */
 export const probeDocGenerator = (
   input: Readonly<{ published: readonly PublishedBin[]; seed: number }>,
-): Effect.Effect<readonly Finding[], never, Needs> =>
+): Effect.Effect<
+  readonly Finding[],
+  never,
+  ChildProcessSpawner.ChildProcessSpawner | FileSystem.FileSystem | Path.Path
+> =>
   pipe(
     Arr.findFirst(input.published, ({ name }) => name === GENERATOR),
     Option.match({
