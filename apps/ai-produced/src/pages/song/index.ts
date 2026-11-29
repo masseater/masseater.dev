@@ -1,3 +1,4 @@
-export { loadSong } from "./api/load-song.ts";
+/** @stability experimental */
 export { songHead } from "./model/head.ts";
-export { SongPage } from "./ui/song-page.tsx";
+/** @stability experimental */
+export { SongView } from "./ui/song-view.ts";

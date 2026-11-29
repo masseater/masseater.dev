@@ -1,5 +1,8 @@
 @import "@masseater.dev/ui/styles.css";
 @import "@masseater.dev/ui/theme.css";
+@import "@masseater.dev/effect-ui/sources.css";
+
+@source "../";
 
 @custom-variant dark (&:is(.dark *));
 
