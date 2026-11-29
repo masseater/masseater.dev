@@ -101,7 +101,7 @@ const readCanvas = (view: Window, url: string): Effect.Effect<Frame, CaptureErro
     Effect.mapError(() => CaptureError.make({ url, reason: `no readable ${CANVAS} canvas` })),
   );
 
-const captureIn = Effect.fn("captureIn")(function* captureIn(url: string) {
+export const openPage = Effect.fn("openPage")(function* openPage(url: string) {
   const frame = yield* mount();
   const done = loaded(frame);
   frame.src = url;
@@ -109,6 +109,11 @@ const captureIn = Effect.fn("captureIn")(function* captureIn(url: string) {
   const view = yield* Effect.fromNullishOr(frame.contentWindow);
   yield* pipe(waitReady(view, url), Effect.timeout(TIMEOUT));
   yield* settle(view);
+  return view;
+});
+
+const captureIn = Effect.fn("captureIn")(function* captureIn(url: string) {
+  const view = yield* openPage(url);
   return yield* readCanvas(view, url);
 });
 

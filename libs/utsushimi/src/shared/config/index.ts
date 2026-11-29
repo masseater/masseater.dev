@@ -6,3 +6,4 @@ export {
   SCRIPT_FILES,
   rawUrl,
 } from "./upstream.ts";
+export { KEPT_QUERY } from "./kept.ts";

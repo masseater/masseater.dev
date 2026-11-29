@@ -6,15 +6,20 @@ import { loadAvatar } from "#/entities/rig/index.ts";
 import type { AvatarLoadError } from "#/entities/rig/index.ts";
 import { Renderer } from "#/shared/gl/index.ts";
 
+import { Console } from "./console.ts";
 import { Loop } from "./loop.ts";
 import { Query } from "./query.ts";
-import { Wiring } from "./senses.ts";
 import { Stage } from "./setup.ts";
 import { ViewerError } from "./viewer-error.ts";
 
 const CANVAS = "#view";
 
-const rendererOf = (): Effect.Effect<Renderer, ViewerError> =>
+interface Surface {
+  readonly canvas: HTMLCanvasElement;
+  readonly renderer: Renderer;
+}
+
+const surfaceOf = (): Effect.Effect<Surface, ViewerError> =>
   pipe(
     Option.fromNullishOr(document.querySelector<HTMLCanvasElement>(CANVAS)),
     Effect.fromOption,
@@ -23,7 +28,7 @@ const rendererOf = (): Effect.Effect<Renderer, ViewerError> =>
       onSuccess: (canvas) => {
         const renderer = new Renderer(canvas);
         renderer.resize();
-        return renderer;
+        return { canvas, renderer };
       },
     }),
   );
@@ -31,16 +36,15 @@ const rendererOf = (): Effect.Effect<Renderer, ViewerError> =>
 const run = Effect.fn("startViewer")(function* run(search: string) {
   const query = Query.parse(search);
   const avatar = yield* loadAvatar({ assets: query.assets, name: query.model });
-  const renderer = yield* rendererOf();
+  const { canvas, renderer } = yield* surfaceOf();
   const random = yield* Random.Random;
   const staged = Stage.stage(avatar, { query, renderer, draw: () => random.nextDoubleUnsafe() });
   const puppet = yield* Effect.mapError(Effect.fromOption(staged.puppet), () =>
     ViewerError.make({ reason: `the model ${query.model} has no key eyes, key mouth or masks` }),
   );
-  const { director } = staged;
-  const senses = Loop.begin(query, { director, puppet });
+  const { senses, panel } = yield* Console.open(staged, { avatar, puppet, query, canvas });
+  Loop.begin(query, { director: staged.director, puppet, senses, panel });
   Object.assign(globalThis, { __ready: true });
-  yield* pipe(Wiring.wire(senses, { query, director }), Effect.scoped, Effect.forkDetach);
 });
 
 const launch = (

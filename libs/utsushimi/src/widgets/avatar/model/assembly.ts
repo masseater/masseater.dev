@@ -11,6 +11,7 @@ import type {
   Layer,
   Params,
   Rig,
+  ShapeMod,
   Tune,
   UserTaste,
 } from "#/entities/rig/index.ts";
@@ -32,10 +33,12 @@ export interface AssemblySetup {
   readonly hair: Hair;
   readonly current: Readonly<Params>;
   readonly diffs: ReadonlyMap<string, number>;
+  readonly mouthShapes: ReadonlyMap<string, ShapeMod>;
 }
 
 export interface Assembly {
   readonly built: BuiltRig;
+  readonly physics: Physics;
   readonly features: FaceFeatures;
   readonly face: FaceState;
   readonly stir: Stir;
@@ -89,13 +92,19 @@ const assemble = (setup: AssemblySetup): Option.Option<Assembly> => {
   const built = Rigging.build(setup);
   const face = new FaceState(setup.current);
   return pipe(
-    Features.build({ head: built.head, spec: setup.spec, byName: byNameOf(setup.spec) }),
+    Features.build({
+      head: built.head,
+      spec: setup.spec,
+      byName: byNameOf(setup.spec),
+      mouthShapes: setup.mouthShapes,
+    }),
     Option.flatMap((features) => {
       const { builder, physics } = builderOf(setup, { rig: built.rig, features, face: face.face });
       const layout = Layouts.compose(builder);
       const stir = new Stir({ head: built.head, hair: built.hair, physics, eyes: features.eyes });
       return Option.map(Layouts.masksOf(layout), (masks) => ({
         built,
+        physics,
         features,
         face,
         stir,
