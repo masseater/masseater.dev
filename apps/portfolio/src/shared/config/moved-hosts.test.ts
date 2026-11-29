@@ -12,6 +12,19 @@ test("every external section's old subdomain maps to its path on the zone", () =
   });
 });
 
+test("a site that is not a section but moved under a path maps to its path on the zone", () => {
+  expect(hosts).toContainEqual({
+    id: "MovedHost-holons",
+    host: "holons.example.test",
+    target: "https://masseater.dev/holons",
+  });
+  expect(hosts).toContainEqual({
+    id: "MovedHost-sashi",
+    host: "sashi.example.test",
+    target: "https://masseater.dev/sashi",
+  });
+});
+
 test("the redirect keeps the path and the query string and is permanent", () => {
   expect(movedHostRules(hosts)).toContainEqual({
     description: "Redirect sloppedia.example.test to https://masseater.dev/sloppedia",
