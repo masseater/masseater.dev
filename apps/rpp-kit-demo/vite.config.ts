@@ -26,7 +26,7 @@ export default defineConfig({
             stage: "production",
             checks: [servesPage({ url: PAGE, marker: NAME })],
           }).command,
-          `web-vitals-flow ${PAGE}`,
+          "web-vitals-flow https://masseater.dev/rpp-kit/",
         ],
         cache: false,
       },
