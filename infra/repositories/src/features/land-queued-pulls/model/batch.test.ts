@@ -1,0 +1,65 @@
+import { expect, test } from "vite-plus/test";
+
+import { SETTLE, planBatch } from "./batch.ts";
+import { MAIN, numbers, pull } from "./pull-request.test.support.ts";
+import type { PullRequest } from "./pull-request.ts";
+
+const FIRST = 1;
+const SECOND = 2;
+const THIRD = 3;
+const ORDERING = { defaultBranch: MAIN, redMain: false };
+const PASSED_AT = Date.parse("2026-11-27T00:10:00Z");
+const PASSED = [{ name: "up-to-date", result: "SUCCESS", at: "2026-11-27T00:10:00Z" }];
+const ready = (number: number): PullRequest => ({ ...pull(number), checks: PASSED });
+const slow = (number: number): PullRequest => ({ ...pull(number), state: "BLOCKED" });
+const HALF = SETTLE / SECOND;
+
+test("nothing queued is idle", () => {
+  expect(planBatch({ open: [slow(FIRST)], ordering: ORDERING, now: PASSED_AT })).toStrictEqual({
+    status: "idle",
+  });
+});
+
+test("ready pull requests land together when no other pull request is still being checked", () => {
+  const plan = planBatch({
+    open: [ready(SECOND), ready(FIRST)],
+    ordering: ORDERING,
+    now: PASSED_AT,
+  });
+  expect(plan.status).toBe("land");
+  expect(plan.status === "land" && numbers(plan.pulls)).toStrictEqual([FIRST, SECOND]);
+});
+
+test("ready pull requests wait for one that is still being checked, until the settle time", () => {
+  const open = [ready(FIRST), slow(SECOND)];
+  expect(planBatch({ open, ordering: ORDERING, now: PASSED_AT + HALF })).toStrictEqual({
+    status: "wait",
+    until: PASSED_AT + SETTLE,
+  });
+});
+
+test("after the settle time the ready ones land without the slow one", () => {
+  const open = [ready(FIRST), slow(SECOND), ready(THIRD)];
+  const plan = planBatch({ open, ordering: ORDERING, now: PASSED_AT + SETTLE });
+  expect(plan.status === "land" && numbers(plan.pulls)).toStrictEqual([FIRST, THIRD]);
+});
+
+test("a pull request that failed its check does not hold the batch", () => {
+  const failed = {
+    ...pull(SECOND),
+    state: "BLOCKED",
+    checks: [{ name: "up-to-date", result: "FAILURE", at: "2026-11-27T00:10:00Z" }],
+  };
+  const plan = planBatch({ open: [ready(FIRST), failed], ordering: ORDERING, now: PASSED_AT });
+  expect(plan.status).toBe("land");
+});
+
+test("while main is red a slow bot pull request does not hold the batch", () => {
+  const bot = { ...pull(SECOND), state: "BLOCKED", bot: true };
+  const plan = planBatch({
+    open: [ready(FIRST), bot],
+    ordering: { ...ORDERING, redMain: true },
+    now: PASSED_AT,
+  });
+  expect(plan.status).toBe("land");
+});

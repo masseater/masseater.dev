@@ -30,7 +30,7 @@ const upstreams: UpstreamBindings = {
   MONEY: { read: unused },
   SLIDES: { search: unused },
   CREDENTIALS: { list: unused },
-  SCHEDULES: { list: unused },
+  SCHEDULES: { list: unused, get: unused },
 };
 
 const handle = servingUpstreams(upstreams)(watashiRoutes.handle);

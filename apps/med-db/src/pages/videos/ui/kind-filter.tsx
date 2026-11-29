@@ -1,3 +1,4 @@
+import { ScrollChipRow } from "@masseater.dev/ui/scroll-chip-row";
 import { getRouteApi } from "@tanstack/react-router";
 import { Array, pipe } from "effect";
 import type { ReactNode } from "react";
@@ -12,19 +13,25 @@ const route = getRouteApi("/videos/");
 export const KindFilter = (): ReactNode => {
   const { kind: current } = route.useSearch();
   return (
-    <nav className="flex flex-wrap gap-2" aria-label="種類">
-      <AllKindsLink
-        selected={
-          !pipe(
-            VIDEO_KINDS,
-            Array.some((kind) => kind === current),
-          )
-        }
-      />
+    <ScrollChipRow label="種類">
+      <li>
+        <AllKindsLink
+          selected={
+            !pipe(
+              VIDEO_KINDS,
+              Array.some((kind) => kind === current),
+            )
+          }
+        />
+      </li>
       {pipe(
         VIDEO_KINDS,
-        Array.map((kind) => <KindFilterLink key={kind} kind={kind} selected={kind === current} />),
+        Array.map((kind) => (
+          <li key={kind}>
+            <KindFilterLink kind={kind} selected={kind === current} />
+          </li>
+        )),
       )}
-    </nav>
+    </ScrollChipRow>
   );
 };

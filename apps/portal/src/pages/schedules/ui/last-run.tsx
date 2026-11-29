@@ -2,7 +2,7 @@ import type { ScheduleRun } from "@masseater.dev/portal-protocol";
 import { Option, pipe } from "effect";
 import type { ReactNode } from "react";
 
-import { RUN_LABELS, minuteOf, stateOf } from "#/pages/schedules/model/runs.ts";
+import { RUN_LABELS, minuteOf, stateOf } from "#/entities/schedule/index.ts";
 
 const TEXT = { never: "まだ無い", thread: "スレッド" } as const;
 

@@ -28,15 +28,11 @@ import {
 } from "#/entities/credential/index.ts";
 import type { GitHubAppFailed, Claims } from "#/entities/credential/index.ts";
 import { issueAppPassword } from "#/features/issue-app-password/index.ts";
-import {
-  ISSUED_TOKEN_PREFIX,
-  cloudflare,
-  sweepIssuedTokens,
-} from "#/features/issue-cloudflare-token/index.ts";
+import { ISSUED_TOKEN_PREFIX, cloudflare } from "#/features/issue-cloudflare-token/index.ts";
 import { mintGitHubToken, ownsSource } from "#/features/mint-github-token/index.ts";
 
 import type { CredentialBrokerEnv } from "./credential-broker-env.ts";
-import { hourlyJobs } from "./hourly-jobs.ts";
+import { scheduledJobs } from "./scheduled-jobs.ts";
 import { sideRoute } from "./side-routes.ts";
 
 const TOKEN_LIFETIME = { hours: 1 } as const;
@@ -263,8 +259,8 @@ const run = <Value>(
 const worker = {
   fetch: (request: Request, env: CredentialBrokerEnv): Promise<Response> =>
     run(env, handle(request, env)),
-  scheduled: (_controller: unknown, env: CredentialBrokerEnv): Promise<void> =>
-    run(env, Effect.andThen(sweepIssuedTokens(env.ACCOUNT_ID), hourlyJobs(env))),
+  scheduled: (controller: Readonly<{ cron: string }>, env: CredentialBrokerEnv): Promise<void> =>
+    run(env, scheduledJobs({ cron: controller.cron, env })),
 };
 
 export { AccessOAuth } from "#/features/access-oauth/index.ts";
