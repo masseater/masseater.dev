@@ -17,6 +17,7 @@
     "./color-scheme": "./src/shared/lib/color-scheme.ts",
     "./heading": "./src/shared/ui/heading.tsx",
     "./page-footer": "./src/shared/ui/page-footer.tsx",
+    "./scroll-chip-row": "./src/shared/ui/scroll-chip-row.tsx",
     "./page-header": "./src/shared/ui/page-header.tsx",
     "./page-swap": "./src/shared/lib/page-swap.ts",
     "./pointer": "./src/shared/lib/pointer.ts",
