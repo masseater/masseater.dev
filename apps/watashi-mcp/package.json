@@ -23,7 +23,7 @@
     "@masseater.dev/ui": "workspace:*",
     "@masseater.dev/watashi-protocol": "workspace:*",
     "@modelcontextprotocol/server": "catalog:",
-    "@r_masseater/workers-tracing": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "@tanstack/react-query": "catalog:stack",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-router-ssr-query": "catalog:",

@@ -21,7 +21,7 @@
   "dependencies": {
     "@effect/ui": "catalog:",
     "@masseater.dev/effect-ui": "workspace:*",
-    "@r_masseater/node-main": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "@soundtouchjs/core": "catalog:",
     "effect": "catalog:stack",
     "lucide": "catalog:"

@@ -1,5 +1,5 @@
 import type { McpServerFactory } from "@modelcontextprotocol/server";
-import { runner } from "@r_masseater/workers-tracing/effect";
+import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Effect, Logger } from "effect";
 import { createRemoteJWKSet } from "jose";
 

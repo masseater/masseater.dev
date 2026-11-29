@@ -1,7 +1,7 @@
 import type { McpServer, McpServerFactory } from "@modelcontextprotocol/server";
 import { SkillsExtension, memorySkillFiles } from "@modelcontextprotocol/server/ext/skills";
 import type { SkillCatalog } from "@modelcontextprotocol/server/ext/skills";
-import { run } from "@r_masseater/workers-tracing/effect";
+import { run } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Array as Arr, Effect, Record as Rec, Schema, pipe } from "effect";
 
 export type ServerSkill = Readonly<{ name: string; description: string; body: string }>;

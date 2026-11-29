@@ -1,4 +1,4 @@
-import { getJson, patch, post } from "@r_masseater/github-workflow";
+import { getJson, patch, post } from "@r_masseater/masseater-utils/github-workflow";
 import {
   Array as Arr,
   Config,

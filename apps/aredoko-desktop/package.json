@@ -14,6 +14,7 @@
     "@masseater.dev/desktop-telemetry": "workspace:*",
     "@masseater.dev/ui": "workspace:*",
     "@pixiv/three-vrm": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "@tanstack/react-query": "catalog:stack",
     "@tauri-apps/api": "catalog:",
     "@tauri-apps/plugin-autostart": "catalog:",

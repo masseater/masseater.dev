@@ -27,7 +27,6 @@ catalog:
   "@fontsource-variable/roboto-flex": 5.3.0
   "@paper-design/shaders-react": 0.0.82
   "@paper-design/shaders": 0.0.82
-  "@tanstack/router-core": 1.171.39
   quicktype-core: 26.0.0
   "@mediapipe/tasks-vision": 1.2.3
   twgl.js: 7.0.0
@@ -71,16 +70,12 @@ catalog:
   "@modelcontextprotocol/client": 2.4.0
   "@modelcontextprotocol/server": 2.4.0
   auth: 1.7.28
-  "@r_masseater/github-workflow": 0.1.1
   "@r_masseater/h56m": 0.3.6
   "@r_masseater/i68": 0.2.4
   "@r_masseater/intent-book": 0.3.6
-  "@r_masseater/mapped-import": 0.1.1
+  "@r_masseater/masseater-utils": 0.1.1
   "@r_masseater/msch": 0.87.2
-  "@r_masseater/node-main": 0.2.1
   "@r_masseater/song-format": 0.2.6
-  "@r_masseater/vite-plus-adopt": 0.23.1
-  "@r_masseater/vitest-otlp": 0.2.2
   "@discordjs/voice": 0.19.2
   "@snazzah/davey": 0.2.0
   discord.js: 14.28.1
@@ -160,7 +155,6 @@ catalog:
   "@peculiar/asn1-pkcs8": 3.1.0
   "@peculiar/asn1-rsa": 3.1.0
   "@peculiar/asn1-schema": 3.1.0
-  publint: 0.3.25
   sequoia-cli: 0.5.8
   "@atproto/api": 0.32.7
   "@effect/ai-openrouter": 4.1.7
@@ -298,8 +292,6 @@ permissions:
     skills: true
   "@r_masseater/song-format":
     skills: true
-  "@r_masseater/github-workflow":
-    skills: true
   "@r_masseater/h56m":
     skills: true
   "@r_masseater/i68":
@@ -308,11 +300,9 @@ permissions:
     skills: true
   "@r_masseater/intent-book":
     skills: true
-  "@r_masseater/mapped-import":
+  "@r_masseater/masseater-utils":
     skills: true
   "@r_masseater/msch":
-    skills: true
-  "@r_masseater/node-main":
     skills: true
   "@r_masseater/ocr-decide":
     skills: true
@@ -323,8 +313,6 @@ permissions:
   "@r_masseater/textlint-rule-preset-ja":
     skills: true
   "@r_masseater/vite-plus-adopt":
-    skills: true
-  "@r_masseater/vitest-otlp":
     skills: true
   "@r_masseater/web-vitals-flow":
     skills: true

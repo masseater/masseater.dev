@@ -1,4 +1,4 @@
-import { runMain } from "@r_masseater/node-main";
+import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Effect, FileSystem, Option, Schema, String as Str, pipe } from "effect";
 
 const PAGE = "../../apps/labs/pages/pod-rattle/index.html";

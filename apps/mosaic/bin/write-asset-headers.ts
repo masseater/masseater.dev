@@ -1,4 +1,4 @@
-import { runMain } from "@r_masseater/node-main";
+import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Array as Arr, Effect, FileSystem, Option, Path, pipe } from "effect";
 import { contentSecurityPolicy } from "security-headers";
 import { pageSlug, pageHashes } from "security-headers/static";

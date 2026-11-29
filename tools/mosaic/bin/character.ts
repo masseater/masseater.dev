@@ -1,6 +1,11 @@
 #!/usr/bin/env node
-import { mustSucceed, succeeds, warn, writeOutputs } from "@r_masseater/github-workflow";
-import { runMain } from "@r_masseater/node-main";
+import {
+  mustSucceed,
+  succeeds,
+  warn,
+  writeOutputs,
+} from "@r_masseater/masseater-utils/github-workflow";
+import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Config, Duration, Effect, FileSystem, Option, Path, pipe } from "effect";
 
 import { CACHE, MOSAIC, PERSIST, inRepository } from "./lib/repository.ts";

@@ -1,6 +1,6 @@
 import { JAPAN_GENERATION, JAPAN_OBJECT } from "@masseater.dev/cloudflare-account/japan";
-import { run, runner } from "@r_masseater/workers-tracing/effect";
-import type { Run } from "@r_masseater/workers-tracing/effect";
+import { run, runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
+import type { Run } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Effect, Layer, Logger } from "effect";
 
 import { ConversationObjects } from "#/entities/conversation/index.server.ts";

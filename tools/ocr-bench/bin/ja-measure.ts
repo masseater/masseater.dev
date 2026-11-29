@@ -1,4 +1,4 @@
-import { runMainWith } from "@r_masseater/node-main";
+import { runMainWith } from "@r_masseater/masseater-utils/node-main";
 import { PRODUCT_NAME, openRouter } from "@r_masseater/ocr-decide";
 import { Effect, Layer, Ref, Array as Arr, pipe } from "effect";
 

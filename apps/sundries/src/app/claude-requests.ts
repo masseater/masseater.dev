@@ -2,7 +2,7 @@ import type {
   ClaudeRequest,
   ClaudeRequestsRpc,
 } from "@masseater.dev/exposure-protocol/claude-requests";
-import { runner } from "@r_masseater/workers-tracing/effect";
+import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { WorkerEntrypoint } from "cloudflare:workers";
 import { Effect, Logger, Option } from "effect";
 

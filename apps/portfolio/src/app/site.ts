@@ -1,5 +1,5 @@
-import { browserSpans } from "@r_masseater/workers-tracing/browser-spans";
-import { run } from "@r_masseater/workers-tracing/effect";
+import { browserSpans } from "@r_masseater/masseater-utils/workers-tracing/browser-spans";
+import { run } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Array as Arr, Effect, Option, Record as Rec, String as Str, pipe } from "effect";
 import { Base64 } from "effect/encoding";
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { deleteScript, listScripts } from "@distilled.cloud/cloudflare/workers";
-import { runMainWith } from "@r_masseater/node-main";
+import { runMainWith } from "@r_masseater/masseater-utils/node-main";
 import { Array as Arr, Config, Console, Effect, Stream } from "effect";
 
 import { cloudflare } from "./lib/cloudflare.ts";

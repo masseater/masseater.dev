@@ -9,7 +9,7 @@ import {
 } from "@discordjs/voice";
 import type { AudioPlayer, VoiceConnection } from "@discordjs/voice";
 import { toReadable } from "@effect/platform-node/NodeStream";
-import { runMainWith } from "@r_masseater/node-main";
+import { runMainWith } from "@r_masseater/masseater-utils/node-main";
 import { ChannelType, Client, Events, GatewayIntentBits } from "discord.js";
 import type { Guild } from "discord.js";
 import {

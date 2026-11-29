@@ -21,7 +21,7 @@
     "@effect/ui": "catalog:",
     "@effect/ui-kit": "catalog:",
     "@masseater.dev/effect-ui": "workspace:*",
-    "@r_masseater/workers-tracing": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "better-auth": "catalog:stack",
     "reflect-metadata": "catalog:"
   },

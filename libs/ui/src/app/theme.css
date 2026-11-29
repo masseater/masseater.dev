@@ -1,17 +1,19 @@
+@import "@r_masseater/masseater-utils/skerm.css";
 @source "../shared/ui/heading.tsx";
 @source "../shared/ui/page-footer.tsx";
 @source "../shared/ui/page-header.tsx";
 @source "../shared/ui/titled.tsx";
 @source "../shared/ui/table";
-@source "../shared/ui/scroll-chip-row.tsx";
-@source "../shared/ui/chip-row-arrow.tsx";
-@source "../shared/ui/chevron.tsx";
 @source "../shared/lib/button-variants.ts";
 @source "../shared/lib/table-class.ts";
 @source "../shared/lib/input-class.ts";
 @source "../shared/lib/native-select-class.ts";
 
 :root {
+  --skerm-surface: var(--background);
+  --skerm-on-surface: var(--foreground);
+  --skerm-border: var(--border);
+  --skerm-hover: var(--muted);
   --background: oklch(1 0 0);
   --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);
@@ -77,119 +79,4 @@
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-}
-
-@property --chip-fade-start {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@property --chip-fade-end {
-  syntax: "<number>";
-  inherits: false;
-  initial-value: 0;
-}
-
-@keyframes chip-fade-start {
-  to {
-    --chip-fade-start: 1;
-  }
-}
-
-@keyframes chip-fade-end {
-  from {
-    --chip-fade-end: 1;
-  }
-}
-
-@keyframes chip-arrow-show {
-  to {
-    opacity: 1;
-    visibility: visible;
-  }
-}
-
-[data-slot="scroll-chip-row"] {
-  timeline-scope: --chip-row;
-  position: relative;
-  min-width: 0;
-  max-width: 100%;
-}
-
-[data-slot="chip-scroller"] {
-  --chip-fade-size: 3rem;
-  --chip-fade-dir: right;
-  --chip-fade-start-pos: 0;
-  --chip-fade-end-pos: 100%;
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  scroll-padding-inline: var(--chip-fade-size);
-  scroll-timeline: --chip-row inline;
-  padding: 0.25rem;
-  margin: -0.25rem;
-  mask:
-    linear-gradient(black, black) no-clip subtract,
-    linear-gradient(to var(--chip-fade-dir), black, transparent) var(--chip-fade-start-pos) 0 /
-      calc(var(--chip-fade-size) * var(--chip-fade-start)) 100% no-repeat no-clip,
-    linear-gradient(to var(--chip-fade-dir), transparent, black) var(--chip-fade-end-pos) 0 /
-      calc(var(--chip-fade-size) * var(--chip-fade-end)) 100% no-repeat no-clip;
-  animation-name: chip-fade-start, chip-fade-end;
-  animation-duration: auto;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
-  animation-timeline: scroll(self inline);
-  animation-range:
-    0 var(--chip-fade-size),
-    calc(100% - var(--chip-fade-size)) 100%;
-
-  &:dir(rtl) {
-    --chip-fade-dir: left;
-    --chip-fade-start-pos: 100%;
-    --chip-fade-end-pos: 0;
-  }
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-
-  & > * {
-    flex: none;
-    white-space: nowrap;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    scroll-behavior: smooth;
-  }
-}
-
-[data-slot="chip-arrow"] {
-  position: absolute;
-  inset-block: 0;
-  display: none;
-  align-items: center;
-  opacity: 0;
-  visibility: hidden;
-  animation: chip-arrow-show linear both;
-  animation-timeline: --chip-row;
-
-  @media (hover: hover) and (pointer: fine) {
-    display: flex;
-  }
-
-  &[data-side="start"] {
-    inset-inline-start: 0;
-    animation-range: 0 1rem;
-  }
-
-  &[data-side="end"] {
-    inset-inline-end: 0;
-    animation-direction: reverse;
-    animation-range: calc(100% - 1rem) 100%;
-  }
 }

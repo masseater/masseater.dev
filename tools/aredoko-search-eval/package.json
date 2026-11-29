@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@masseater.dev/aredoko-protocol": "workspace:*",
-    "@r_masseater/node-main": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack"
   },
   "devDependencies": {

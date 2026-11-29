@@ -1,4 +1,4 @@
-import { runMain } from "@r_masseater/node-main";
+import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Effect } from "effect";
 
 import { lap } from "#/app/lap.ts";

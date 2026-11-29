@@ -1,6 +1,6 @@
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
-import { mappedOutput } from "@r_masseater/mapped-import/mapper";
-import type { Request } from "@r_masseater/mapped-import/mapper";
+import { mappedOutput } from "@r_masseater/masseater-utils/mapped-import/mapper";
+import type { Request } from "@r_masseater/masseater-utils/mapped-import/mapper";
 import { Array as Arr, Effect, FileSystem, ManagedRuntime, Path, pipe } from "effect";
 import type { TransformResult } from "ts-content-mapper";
 

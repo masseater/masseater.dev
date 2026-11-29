@@ -1,4 +1,4 @@
-import { runMain } from "@r_masseater/node-main";
+import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Command, Flag } from "effect/cli";
 
 import { VERSION } from "#/app/rpc/handlers.ts";

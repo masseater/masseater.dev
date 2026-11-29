@@ -1,6 +1,6 @@
 import { availableParallelism } from "node:os";
 
-import { fail, mustSucceed } from "@r_masseater/github-workflow";
+import { fail, mustSucceed } from "@r_masseater/masseater-utils/github-workflow";
 import { Array as Arr, Config, Duration, Effect, Result, Schema, pipe } from "effect";
 
 import { Stacks, deployed, record } from "#/entities/deployment/index.ts";

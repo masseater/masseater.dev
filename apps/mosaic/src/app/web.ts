@@ -1,4 +1,4 @@
-import { browserSpans } from "@r_masseater/workers-tracing/browser-spans";
+import { browserSpans } from "@r_masseater/masseater-utils/workers-tracing/browser-spans";
 
 import { TELEMETRY_SERVICE, TRACES_PATH } from "#/shared/config/index.ts";
 

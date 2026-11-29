@@ -1,4 +1,4 @@
-import { mustSucceed, writeOutputs } from "@r_masseater/github-workflow";
+import { mustSucceed, writeOutputs } from "@r_masseater/masseater-utils/github-workflow";
 import {
   Array as Arr,
   Effect,

@@ -1,15 +1,12 @@
 {
   "name": "@r_masseater/workers-tracing",
-  "version": "0.8.1",
-  "description": "Put Effect spans, TanStack Start requests and server functions, and Elysia routes into the automatic traces of Cloudflare Workers, nested with the platform's own D1, KV and fetch spans.",
+  "version": "0.9.0",
+  "description": "Reads the spans that Cloudflare Workers recorded back through the Workers Observability API and fails when an expected span is missing, so CI can check that tracing still works after a deploy.",
   "keywords": [
     "cloudflare-workers",
-    "effect",
-    "elysia",
     "observability",
     "opentelemetry",
     "tanstack-intent",
-    "tanstack-start",
     "tracing"
   ],
   "homepage": "https://github.com/masseater/masseater.dev/tree/main/libs/workers-tracing#readme",
@@ -28,132 +25,34 @@
   "files": [
     "LICENSE",
     "dist",
-    "skills/trace-workers"
+    "skills"
   ],
   "type": "module",
-  "sideEffects": false,
   "imports": {
     "#/*": "./src/*"
   },
-  "exports": {
-    "./alchemy": "./src/app/alchemy.ts",
-    "./browser-logs": "./src/app/browser-logs.ts",
-    "./browser-spans": "./src/app/browser-spans.ts",
-    "./elysia": {
-      "workerd": "./src/app/elysia.ts",
-      "node": "./src/app/elysia.plain.ts",
-      "default": "./src/app/elysia.ts"
-    },
-    "./tanstack-start": {
-      "workerd": "./src/app/tanstack-start.ts",
-      "browser": "./src/app/tanstack-start.plain.ts",
-      "node": "./src/app/tanstack-start.plain.ts",
-      "default": "./src/app/tanstack-start.ts"
-    },
-    "./package.json": "./package.json",
-    "./effect": {
-      "workerd": "./src/app/effect-tracing.ts",
-      "browser": "./src/app/effect-tracing.plain.ts",
-      "node": "./src/app/effect-tracing.plain.ts",
-      "default": "./src/app/effect-tracing.ts"
-    },
-    "./oxlint": "./src/app/oxlint.ts",
-    "./workers-ai": "./src/app/workers-ai.ts",
-    "./trace-sink-worker": "./src/app/trace-sink.ts"
-  },
   "publishConfig": {
     "bin": {
-      "workers-traces": "./dist/traces.js"
-    },
-    "exports": {
-      "./alchemy": {
-        "types": "./dist/alchemy.d.ts",
-        "default": "./dist/alchemy.js"
-      },
-      "./browser-logs": {
-        "types": "./dist/browser-logs.d.ts",
-        "default": "./dist/browser-logs.js"
-      },
-      "./browser-spans": {
-        "types": "./dist/browser-spans.d.ts",
-        "default": "./dist/browser-spans.js"
-      },
-      "./elysia": {
-        "types": "./dist/elysia.d.ts",
-        "workerd": "./dist/elysia.js",
-        "node": "./dist/elysia.plain.js",
-        "default": "./dist/elysia.js"
-      },
-      "./tanstack-start": {
-        "types": "./dist/tanstack-start.d.ts",
-        "workerd": "./dist/tanstack-start.js",
-        "browser": "./dist/tanstack-start.plain.js",
-        "node": "./dist/tanstack-start.plain.js",
-        "default": "./dist/tanstack-start.js"
-      },
-      "./package.json": "./package.json",
-      "./effect": {
-        "types": "./dist/effect.d.ts",
-        "workerd": "./dist/effect.js",
-        "browser": "./dist/effect.plain.js",
-        "node": "./dist/effect.plain.js",
-        "default": "./dist/effect.js"
-      },
-      "./oxlint": {
-        "types": "./dist/oxlint.d.ts",
-        "default": "./dist/oxlint.js"
-      },
-      "./workers-ai": {
-        "types": "./dist/workers-ai.d.ts",
-        "default": "./dist/workers-ai.js"
-      },
-      "./trace-sink-worker": "./dist/trace-sink.js"
+      "workers-traces": "./dist/main.mjs"
     },
     "access": "public",
     "provenance": true
   },
   "dependencies": {},
   "devDependencies": {
-    "@alchemy.run/cloudflare": "catalog:stack",
-    "@cloudflare/workers-types": "catalog:",
     "@distilled.cloud/cloudflare": "catalog:stack",
-    "@r_masseater/node-main": "catalog:",
-    "@r_masseater/vite-plus-adopt": "catalog:",
-    "@r_masseater/vitest-otlp": "catalog:",
-    "@tanstack/react-start": "catalog:stack",
-    "@tanstack/router-core": "catalog:",
+    "@effect/platform-node": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "@types/node": "catalog:",
-    "alchemy": "catalog:stack",
     "effect": "catalog:stack",
-    "elysia": "catalog:stack",
     "lapse": "workspace:*",
-    "miniflare": "catalog:",
-    "publint": "catalog:",
-    "typescript": "catalog:stack",
     "vite-plus": "catalog:stack"
   },
   "peerDependencies": {
-    "@alchemy.run/cloudflare": "^2.0.0-beta.85",
     "@distilled.cloud/cloudflare": "^1.0.0-rc.18",
-    "@r_masseater/node-main": "^0.2.1",
-    "@tanstack/react-start": "^1.169.4",
-    "alchemy": "^2.0.0-beta.85",
-    "effect": "^4.1.2",
-    "elysia": "^1.4.30"
-  },
-  "peerDependenciesMeta": {
-    "@alchemy.run/cloudflare": {
-      "optional": true
-    },
-    "@tanstack/react-start": {
-      "optional": true
-    },
-    "alchemy": {
-      "optional": true
-    },
-    "elysia": {
-      "optional": true
-    }
+    "@effect/platform-node": ">=4.1.5",
+    "@r_masseater/masseater-utils": ">=0.1.1",
+    "effect": "^4.1.2"
   },
   "engines": {
     "node": "v26.13.1"

@@ -30,7 +30,7 @@
     "@distilled.cloud/cloudflare": "catalog:stack",
     "@masseater.dev/exposure-protocol": "workspace:*",
     "@masseater.dev/owner-stack": "workspace:*",
-    "@r_masseater/workers-tracing": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "alchemy": "catalog:stack",
     "effect": "catalog:stack"
   },

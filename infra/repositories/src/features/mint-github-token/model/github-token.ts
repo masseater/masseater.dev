@@ -2,7 +2,7 @@ import { Credentials, repos } from "@distilled.cloud/github";
 import type { GithubOpContext } from "@distilled.cloud/github";
 import { createInstallationAccessToken, getUserInstallation } from "@distilled.cloud/github/apps";
 import type { Installation } from "@distilled.cloud/github/apps";
-import { runner } from "@r_masseater/workers-tracing/effect";
+import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { WorkerEntrypoint } from "cloudflare:workers";
 import { DateTime, Effect, Layer, Logger, Option, pipe } from "effect";
 import { layer as fetchHttpClient } from "effect/http/FetchHttpClient";

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { runMainWith } from "@r_masseater/node-main";
+import { runMainWith } from "@r_masseater/masseater-utils/node-main";
 import { Effect } from "effect";
 import { Argument, Command, Flag } from "effect/cli";
 import { Digest } from "effect/crypto";

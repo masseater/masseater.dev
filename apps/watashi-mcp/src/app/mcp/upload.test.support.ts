@@ -1,5 +1,5 @@
 import { makeD1 } from "@masseater.dev/d1-test";
-import { runner } from "@r_masseater/workers-tracing/effect";
+import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Effect, Layer } from "effect";
 
 import type { Gate } from "#/entities/api-token/index.server.ts";

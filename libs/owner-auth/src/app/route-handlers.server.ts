@@ -1,4 +1,4 @@
-import { run } from "@r_masseater/workers-tracing/effect";
+import { run } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Effect, Schema } from "effect";
 
 export type Serve = (request: Request) => Promise<Response>;

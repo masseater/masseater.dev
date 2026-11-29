@@ -23,7 +23,7 @@
     "@effect/ui": "catalog:",
     "@masseater.dev/ui": "workspace:*",
     "@masseater.dev/web-ui": "workspace:*",
-    "@r_masseater/node-main": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@tanstack/devtools-vite": "catalog:",
     "@tanstack/react-start": "catalog:stack",

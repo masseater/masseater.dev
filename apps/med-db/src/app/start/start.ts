@@ -1,5 +1,8 @@
-import { run } from "@r_masseater/workers-tracing/effect";
-import { requestSpan, serverFnSpan } from "@r_masseater/workers-tracing/tanstack-start";
+import { run } from "@r_masseater/masseater-utils/workers-tracing/effect";
+import {
+  requestSpan,
+  serverFnSpan,
+} from "@r_masseater/masseater-utils/workers-tracing/tanstack-start";
 import { createMiddleware, createStart } from "@tanstack/react-start";
 import { Effect, Option } from "effect";
 import { securedResult } from "security-headers/response";

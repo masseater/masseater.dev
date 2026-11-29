@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 import { CredentialsFromEnv } from "@distilled.cloud/cloudflare/Credentials";
 import { queryObservabilityTelemetry } from "@distilled.cloud/cloudflare/workers";
-import { runMainWith } from "@r_masseater/node-main";
-import packageJson from "@r_masseater/workers-tracing/package.json" with { type: "json" };
+import { runMainWith } from "@r_masseater/masseater-utils/node-main";
 import {
   Array as Arr,
   Clock,
@@ -21,6 +20,8 @@ import { HttpClient } from "effect/http";
 
 import { markedAt, missingOf, render, spanOf, traceIdsOf, traceOf } from "#/entities/span/index.ts";
 import type { ReceivedSpan } from "#/entities/span/index.ts";
+
+import packageJson from "../package.json" with { type: "json" };
 
 const DEFAULT_SINK = "workers-tracing-sink";
 const DEFAULT_MINUTES = 15;
