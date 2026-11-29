@@ -4,9 +4,10 @@ import { Effect, Predicate, Schema, String as Str, pipe } from "effect";
 import { VFile } from "vfile";
 import { expect, test } from "vite-plus/test";
 
-import { effectUiMarkdownOptions } from "#/features/compile-markdown/index.ts";
-import { Fragment, jsx, jsxs, markdownViews } from "#/features/draw-markdown/index.ts";
-import type { Drawn } from "#/features/draw-markdown/index.ts";
+import { Fragment, jsx, jsxs } from "./effect-ui-jsx-runtime.ts";
+import { markdownViews } from "./effect-ui.ts";
+import type { Drawn } from "./effect-ui.ts";
+import { effectUiMarkdownOptions } from "./vite.ts";
 
 const ARTICLE = `---
 title: 記事
