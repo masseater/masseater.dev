@@ -10,8 +10,7 @@ const STEP = 1;
 
 const FACTOR = 2;
 
-/** @stability experimental */
-export const count = Atom.make(INITIAL_COUNT);
+const count = Atom.make(INITIAL_COUNT);
 
 /** @stability experimental */
 export const doubled = countRuntime.atom((get) =>
