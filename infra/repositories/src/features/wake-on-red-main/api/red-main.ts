@@ -8,25 +8,31 @@ import {
   answeredAs,
   grantKeys,
   verify,
-  workflowFile,
 } from "#/entities/credential/index.ts";
-import { wake } from "#/features/wake-on-red-main/model/red-main.ts";
+import { kindOf, wake } from "#/features/wake-on-red-main/model/red-main.ts";
+import type { Kind } from "#/features/wake-on-red-main/model/red-main.ts";
 import type { QueuedEnv } from "#/shared/api/index.ts";
 
 const PATH = "/wake/main-red";
-const VERIFY_WORKFLOW = "verify.yml";
 
 export type RedMainRoute = Readonly<{ request: Request; env: QueuedEnv }>;
 
-const authorized = (
-  request: Request,
-): Effect.Effect<typeof Claims.Type, Rejected | Schema.SchemaError> =>
+type Authorized = Readonly<{ claims: typeof Claims.Type; kind: Kind }>;
+
+const authorized = (request: Request): Effect.Effect<Authorized, Rejected | Schema.SchemaError> =>
   verify(request).pipe(
-    Effect.filterOrFail(
-      (claims) =>
-        Arr.some(grantKeys(claims), (key) => Arr.contains(RED_MAIN_GRANT_KEYS, key)) &&
-        Option.contains(workflowFile(claims), VERIFY_WORKFLOW),
-      (claims) => Rejected.make({ reason: `no red-main grant for ${claims.workflow_ref}` }),
+    Effect.flatMap((claims) =>
+      pipe(
+        kindOf(claims),
+        Option.filter(() =>
+          Arr.some(grantKeys(claims), (key) => Arr.contains(RED_MAIN_GRANT_KEYS, key)),
+        ),
+        Option.match({
+          onNone: () =>
+            Effect.fail(Rejected.make({ reason: `no red-main grant for ${claims.workflow_ref}` })),
+          onSome: (kind) => Effect.succeed({ claims, kind }),
+        }),
+      ),
     ),
   );
 
@@ -41,7 +47,7 @@ export const redMainRoute = ({
     ),
     Option.map(() =>
       authorized(request).pipe(
-        Effect.flatMap((claims) => wake({ env, claims })),
+        Effect.flatMap(({ claims, kind }) => wake({ env, claims, kind })),
         answeredAs("red_main"),
       ),
     ),
