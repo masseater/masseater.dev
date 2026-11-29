@@ -1,3 +1,7 @@
+export const siteName = "rpp-kit";
+
+export const notFound = { title: "ページが見つかりません", back: "デモに戻る" };
+
 export const hero = {
   title: "REAPER のプロジェクトを、そのまま import する",
   source: "GitHub で見る",
@@ -26,7 +30,6 @@ export const playground = {
   generatedNote: "自動生成",
   output: {
     pending: "実行中",
-
     timeout: "3 秒で打ち切りました",
     broken: "実行結果を読めませんでした",
   },

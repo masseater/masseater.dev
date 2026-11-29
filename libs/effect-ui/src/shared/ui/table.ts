@@ -2,6 +2,7 @@ import type { View } from "@effect/ui";
 import type { Html } from "@effect/ui/html";
 import {
   TABLE_BODY_CLASS,
+  TABLE_CAPTION_CLASS,
   TABLE_CELL_CLASS,
   TABLE_CLASS,
   TABLE_CONTAINER_CLASS,
@@ -74,3 +75,7 @@ export const TableRowHead = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "th"> =>
 /** @stability experimental */
 export const TableCell = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "td"> =>
   html.td.class(TABLE_CELL_CLASS).attr("data-slot", "table-cell");
+
+/** @stability experimental */
+export const TableCaption = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "caption"> =>
+  html.caption.class(TABLE_CAPTION_CLASS).attr("data-slot", "table-caption");

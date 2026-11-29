@@ -5,11 +5,13 @@ import { playground } from "#/shared/config/index.ts";
 
 import type { CheckerWorker } from "./checker-runner.ts";
 import type { Checked } from "./editors.ts";
+import { Output } from "./output.ts";
 import type { Entry, Line, Report } from "./output.ts";
 import { runScript } from "./runner.ts";
 
 export type Fork = (effect: Effect.Effect<void>) => unknown;
 
+/** @stability experimental */
 export type Execution = Readonly<{
   worker: Remote<CheckerWorker>;
   song: Ref.Ref<string>;
@@ -31,19 +33,21 @@ const typeLines = ({ doc, lints }: Checked): readonly Line[] =>
     }),
   );
 
+const entriesOf = (lines: readonly Line[]): readonly Entry[] =>
+  pipe(
+    lines,
+    Arr.map((line, id): Entry => ({ id, kind: line.kind, text: line.text })),
+  );
+
 const execute = ({ worker, song, report }: Execution, checked: Checked): Effect.Effect<void> =>
   Effect.gen(function* executeMain() {
     const code = yield* Effect.promise(() => worker.transpile(checked.doc.toString()));
     const lines = yield* runScript({ code, song: yield* Ref.get(song) });
-    report({
-      status: "ran",
-      entries: pipe(
-        [...typeLines(checked), ...lines],
-        Arr.map((line, id): Entry => ({ id, kind: line.kind, text: line.text })),
-      ),
-    });
+    const entries = entriesOf([...typeLines(checked), ...lines]);
+    report(Output.Ran({ entries }));
   });
 
+/** @stability experimental */
 export const executor =
   (execution: Execution) =>
   (checked: Checked): void => {

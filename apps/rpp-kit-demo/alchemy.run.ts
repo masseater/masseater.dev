@@ -6,19 +6,18 @@ import { Effect } from "effect";
 import { STATIC_PAGE_HEADERS, assetHeaders } from "security-headers";
 
 import { APP_NAME, requireAppPrefix } from "./src/shared/config/app-name.ts";
+import { BASE_PATH } from "./src/shared/config/base-path.ts";
 
 const COMPATIBILITY = { date: "2026-08-25" } as const;
 
 const SITE_ZONE = "masseater.dev";
-
-const SITE_BASE_PATH = "/rpp-kit";
 
 const CF_BEACON_TOKEN = "021b4961f3fd419297b186136a5a8a0a";
 
 const landingPage = Effect.gen(function* landingPage() {
   const site = yield* Build("LandingPageBuild", {
     cwd: ".",
-    command: `vp build --base ${SITE_BASE_PATH}/`,
+    command: "vp build",
     env: { VITE_CF_BEACON_TOKEN: CF_BEACON_TOKEN },
     outdir: "dist/client",
     memo: false,
@@ -26,11 +25,12 @@ const landingPage = Effect.gen(function* landingPage() {
   return yield* Workers.Worker("LandingPage", {
     compatibility: COMPATIBILITY,
     logpush: true,
-    routes: [{ pattern: `${SITE_ZONE}${SITE_BASE_PATH}*`, zoneName: SITE_ZONE }],
+    routes: [{ pattern: `${SITE_ZONE}${BASE_PATH}*`, zoneName: SITE_ZONE }],
     assets: {
       directory: site.outdir,
-      base: SITE_BASE_PATH,
-      headers: assetHeaders({ page: STATIC_PAGE_HEADERS, base: SITE_BASE_PATH }),
+      base: BASE_PATH,
+      notFoundHandling: "404-page",
+      headers: assetHeaders({ page: STATIC_PAGE_HEADERS, base: BASE_PATH }),
     },
   });
 });

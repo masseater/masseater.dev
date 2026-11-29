@@ -41,4 +41,6 @@ export const PasskeyPanelNoDeps = Html.component({
 });
 
 /** @stability experimental */
-export const PasskeyPanel = PasskeyPanelNoDeps.pipe(Component.provide(StartPasskey.layer));
+export const PasskeyPanel = PasskeyPanelNoDeps.pipe(
+  Component.provide(StartPasskey.layer, { server: false }),
+);

@@ -25,11 +25,14 @@ const HOST_ONLY_PROTOCOL = "https:";
 
 const SCOPE_SEPARATOR = " ";
 
-const ConsentSearch = Schema.Struct({
+/** @stability experimental */
+export const CONSENT_SEARCH = {
   client_id: Schema.optional(Schema.String),
   redirect_uri: Schema.optional(Schema.String),
   scope: Schema.optional(Schema.String),
-});
+};
+
+const ConsentSearch = Schema.Struct(CONSENT_SEARCH);
 
 export type ConsentSearchParams = typeof ConsentSearch.Type;
 

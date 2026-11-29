@@ -32,6 +32,7 @@ const web = Effect.fn("web")(function* web(DB: Database) {
     serving: { kind: "paths", zoneName: ZONE_NAME, paths: WORKER_PATHS },
     name: Option.none(),
     cpuMs: 3500,
+    framework: "start",
     bindings: { CF_BEACON_TOKEN, DB, TOOL_CALLS },
   });
 });

@@ -1,1 +1,2 @@
-export { LeaderboardPage } from "./ui/leaderboard-page.tsx";
+/** @stability experimental */
+export { LeaderboardPage } from "./ui/leaderboard-page.ts";

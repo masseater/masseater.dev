@@ -59,3 +59,18 @@ export const pageHead = ({
     extra,
   );
 };
+
+/** @stability experimental */
+export type SiteHeadInput = Readonly<{ name: string; extra: readonly HtmlHead.Entry[] }>;
+
+/** @stability experimental */
+export const siteHead = ({ name, extra }: SiteHeadInput): readonly HtmlHead.Entry[] =>
+  Arr.appendAll(
+    [
+      HtmlHead.lang("ja"),
+      HtmlHead.meta({ property: "og:site_name", content: name }),
+      HtmlHead.link({ rel: "icon", href: "/favicon.ico", sizes: "32x32" }),
+      HtmlHead.link({ rel: "icon", href: "/icon.svg", type: "image/svg+xml" }),
+    ],
+    extra,
+  );

@@ -1,1 +1,2 @@
-export { MosaicActions } from "./ui/mosaic-actions.tsx";
+/** @stability experimental */
+export { MosaicActions } from "./ui/mosaic-actions.ts";

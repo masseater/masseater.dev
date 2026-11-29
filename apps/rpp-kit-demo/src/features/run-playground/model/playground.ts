@@ -13,6 +13,7 @@ import { rppPane, songOf } from "./rpp-pane.ts";
 
 export type Panes = Readonly<{ rpp: HTMLElement; generated: HTMLElement; main: HTMLElement }>;
 
+/** @stability experimental */
 export type Session = Readonly<{ panes: Panes; report: Report }>;
 
 const codeOf = (mapped: Mapped): string =>
@@ -23,6 +24,7 @@ const codeOf = (mapped: Mapped): string =>
     }),
   );
 
+/** @stability experimental */
 export const runPlayground = Effect.fn("runPlayground")(function* runPlayground({
   panes,
   report,
