@@ -9,7 +9,10 @@ const taggedError = Schema.TaggedError;
 export class GitHubRequestFailed extends taggedError<
   GitHubRequestFailed,
   { readonly brand: unique symbol }
->()("GitHubRequestFailed", { message: Schema.String }) {}
+>()("GitHubRequestFailed", {
+  message: Schema.String,
+  status: Schema.optionalKey(Schema.Finite),
+}) {}
 
 export type Found = Readonly<{ pull: PullRequest; reason: string }>;
 

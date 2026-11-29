@@ -2,10 +2,19 @@ import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import type { Body } from "#/entities/life-record/index.ts";
 import { timeOut } from "#/entities/life-record/index.ts";
-import { findMemory, memoryItem, searchMemories } from "#/entities/memory/index.server.ts";
+import {
+  findMemory,
+  indexItem,
+  memoryItem,
+  OWNER_REACH,
+  reachOf,
+  reaches,
+  searchMemories,
+} from "#/entities/memory/index.server.ts";
+import type { Reach } from "#/entities/memory/index.server.ts";
 import { DEFAULT_MEMORY_LIMIT } from "#/entities/memory/index.ts";
 import type { MemoryReadValue } from "#/entities/memory/index.ts";
-import { InvalidRecord, MemoryNotFound } from "#/shared/api/index.ts";
+import { InvalidRecord, MemoryNotFound, MemoryRestricted } from "#/shared/api/index.ts";
 import type { StoreFailure } from "#/shared/api/index.ts";
 import type { Database, HistoryEntry } from "#/shared/db/index.server.ts";
 import { listHistory } from "#/shared/db/index.server.ts";
@@ -60,27 +69,41 @@ const shown =
   };
 
 const foundOrFail =
-  (named: Named) =>
+  (named: Named, reach: Reach) =>
   (row: Option.Option<Memory>): Effect.Effect<Memory, StoreFailure, Database> =>
     Effect.fromOption(row).pipe(
-      Effect.mapError(() =>
+      Effect.mapError((): StoreFailure =>
         MemoryNotFound.make({ project: named.project, memoryName: named.name }),
+      ),
+      Effect.filterOrFail(reaches(reach), (): StoreFailure =>
+        MemoryRestricted.make({ project: named.project, memoryName: named.name }),
       ),
     );
 
 const readNamed =
-  (input: MemoryReadValue) =>
+  (input: MemoryReadValue, reach: Reach) =>
   (named: Named): Effect.Effect<Body, StoreFailure, Database> =>
-    findMemory(named).pipe(Effect.flatMap(foundOrFail(named)), Effect.flatMap(shown(input)));
+    findMemory(named).pipe(Effect.flatMap(foundOrFail(named, reach)), Effect.flatMap(shown(input)));
 
-const searchNamed = (input: MemoryReadValue): Effect.Effect<Body, StoreFailure, Database> =>
+const itemOf = (input: MemoryReadValue): ((row: Memory) => Body) => {
+  if (input.detail === "index") {
+    return indexItem;
+  }
+  return memoryItem;
+};
+
+const searchNamed = (
+  input: MemoryReadValue,
+  reach: Reach,
+): Effect.Effect<Body, StoreFailure, Database> =>
   searchMemories({
     query: input.query ?? NO_QUERY,
     project: Option.fromUndefinedOr(input.project),
+    kind: Option.fromUndefinedOr(input.kind),
+    tag: Option.fromUndefinedOr(input.tag),
+    reach,
     limit: input.limit ?? DEFAULT_MEMORY_LIMIT,
-  }).pipe(
-    Effect.map((rows) => ({ total: Arr.length(rows), items: pipe(rows, Arr.map(memoryItem)) })),
-  );
+  }).pipe(Effect.map(({ total, rows }) => ({ total, items: pipe(rows, Arr.map(itemOf(input))) })));
 
 const projectFor =
   (name: string) =>
@@ -99,9 +122,16 @@ const namedOf = (input: MemoryReadValue): Effect.Effect<Option.Option<Named>, In
       ),
   });
 
-export const readMemory = (input: MemoryReadValue): Effect.Effect<Body, StoreFailure, Database> => {
-  const named = readNamed(input);
-  return namedOf(input).pipe(
-    Effect.flatMap(Option.match({ onNone: () => searchNamed(input), onSome: named })),
-  );
-};
+const readWith =
+  (reach: Reach) =>
+  (input: MemoryReadValue): Effect.Effect<Body, StoreFailure, Database> => {
+    const named = readNamed(input, reach);
+    return namedOf(input).pipe(
+      Effect.flatMap(Option.match({ onNone: () => searchNamed(input, reach), onSome: named })),
+    );
+  };
+
+export const readMemory = (input: MemoryReadValue): Effect.Effect<Body, StoreFailure, Database> =>
+  readWith(reachOf(input.group))(input);
+
+export const readMemoryAsOwner = readWith(OWNER_REACH);

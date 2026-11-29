@@ -32,6 +32,7 @@ export const locating =
           StorageFailed: ({ message }): StoreFailure =>
             StorageFailed.make({ message: locate(message) }),
           MemoryNotFound: (): StoreFailure => failure,
+          MemoryRestricted: (): StoreFailure => failure,
           RecordNotFound: (): StoreFailure => failure,
           RevisionNotFound: (): StoreFailure => failure,
         }),
