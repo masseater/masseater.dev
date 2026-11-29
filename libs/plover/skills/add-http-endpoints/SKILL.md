@@ -1,50 +1,75 @@
 ---
 name: add-http-endpoints
 description: >
-  Use when a plover app must serve HTTP to something other than its own
-  browser: a webhook, a public JSON API or an OAuth callback, declared with Effect HttpApi and
-  implemented in a *.server.ts file, with validated requests, problem+json errors, CSRF checks and
-  security headers.
+  Use when a plover app must serve HTTP to something other than its own browser, such as a webhook,
+  a public JSON API or an OAuth callback: effect/http-api definitions with schema validation and
+  typed errors, implemented in a second Alchemy Worker of the same stack.
 metadata:
   purpose: >
-    Let an AI add a validated webhook or public API endpoint with one definition and one
-    implementation, secure by default.
+    Let an AI add a validated HTTP endpoint with the official Effect HTTP API, and keep the
+    app's own screens on RPC.
   type: core
   library: "@masseater.dev/plover"
   library_version: "0.0.0"
 requires:
-  - write-server-code
+  - declare-plover-stack
+sources:
+  - "masseater/masseater.dev:libs/plover/src/features/serve-worker/**"
 ---
 
 # add-http-endpoints
 
-The app's own screens call the server over Effect RPC. Anything else that needs a URL uses `effect/http-api`: webhooks, public JSON APIs and OAuth callbacks.
+plover's Worker serves the pages and the RPC route for the app's own screens. Anything else that speaks HTTP uses `effect/http-api`, the official schema-first API, in its own Worker of the same stack. A second source of truth for the app's own screens is a mistake, so a screen never calls these endpoints.
 
-## Declare it
+## Declare the API
+
+The declaration is a plain value that the server and every typed client import.
 
 ```ts no-check
-export class StripeHooks extends HttpApiGroup.make("stripe").add(
-  HttpApiEndpoint.post("event", "/hooks/stripe", { payload: StripeEvent, success: Schema.Void }),
+import { Schema } from "effect";
+import { HttpApi, HttpApiEndpoint, HttpApiGroup } from "effect/http-api";
+
+export class PaymentFailed extends Schema.TaggedErrorClass<PaymentFailed>()(
+  "PaymentFailed",
+  { reason: Schema.String },
+  { httpApiStatus: 402 },
 ) {}
+
+export class StripeGroup extends HttpApiGroup.make("stripe").add(
+  HttpApiEndpoint.post("event", "/hooks/stripe", {
+    payload: Schema.Struct({ type: Schema.String, id: Schema.String }),
+    success: Schema.Void,
+    error: PaymentFailed,
+  }),
+) {}
+
+export class HooksApi extends HttpApi.make("hooks").add(StripeGroup) {}
 ```
 
-## Implement it
+`httpApiStatus` maps a typed error to a real status. A body that does not match `payload` is answered with a 400 and a structured error before the handler runs.
+
+## Implement and serve it
+
+`HttpApiBuilder.group` constructs a handler layer. The Worker returns the served API as its `fetch`, as the Alchemy Effect HTTP guide shows.
 
 ```ts no-check
-export const StripeHooksLive = Endpoint.implement(StripeHooks, (handlers) =>
+const stripeLive = HttpApiBuilder.group(HooksApi, "stripe", (handlers) =>
   handlers.handle("event", ({ payload }) => RecordPayment.enqueue(payload)),
 );
 ```
 
-## What plover does with no app code
+## Rules
 
-- Composes every group into one `HttpApi` and serves `/_api/openapi.json`.
-- Validates each request against the schemas.
-- Answers failures as `application/problem+json` (RFC 9457), and turns a defect into a 500 problem with no details.
-- Checks `Origin` and `Sec-Fetch-Site` on every request that is not a GET, which is the CSRF defence.
-- Sets security headers on every response.
-- Traces every endpoint.
+- Answer a failure that the caller can act on with a typed error. A defect answers a 500 with no detail.
+- Verify a webhook's signature before the handler trusts the payload.
+- Keep the Worker's host or path explicit in the stack, and keep it behind Cloudflare Access when only the owner calls it.
 
-## The promise
+## Common mistakes
 
-An AI that has this skill can add a validated webhook or public API endpoint with one definition and one implementation.
+### HIGH: Adding a fetch call or an endpoint for the app's own screens
+
+The RPC route already carries every query and command with the same types.
+
+### HIGH: Trusting a webhook body without checking its signature
+
+A schema proves the shape, not the sender.
