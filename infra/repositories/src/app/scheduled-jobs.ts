@@ -7,6 +7,7 @@ import { QUEUE_CRON } from "#/shared/config/index.ts";
 
 import type { CredentialBrokerEnv } from "./credential-broker-env.ts";
 import { hourlyJobs } from "./hourly-jobs.ts";
+import { queueMinter } from "./queue-minter.ts";
 
 export type Scheduled = Readonly<{ cron: string; env: CredentialBrokerEnv }>;
 
@@ -16,7 +17,7 @@ export const scheduledJobs = ({
   env,
 }: Scheduled): Effect.Effect<void, never, CloudflareOpContext> => {
   if (cron === QUEUE_CRON) {
-    return sweepAll(env);
+    return sweepAll({ env, minter: queueMinter(env) });
   }
   return Effect.andThen(sweepIssuedTokens(env.ACCOUNT_ID), hourlyJobs(env));
 };
