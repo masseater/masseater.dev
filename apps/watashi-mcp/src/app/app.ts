@@ -4,7 +4,7 @@ import { ConsentPage } from "#/pages/consent/index.ts";
 import { NotFoundPage } from "#/pages/not-found/index.ts";
 import { RegisterPage } from "#/pages/register/index.ts";
 import { SignInPage } from "#/pages/sign-in/index.ts";
-import { AppRoute } from "#/shared/config/index.ts";
+import { AppRoute } from "#/shared/routes/index.ts";
 
 import { headOf } from "./head.ts";
 

@@ -3,7 +3,7 @@ import type { Html } from "@effect/ui/html";
 import { ConsentPrompt } from "@masseater.dev/owner-auth/ui";
 import { Option } from "effect";
 
-import type { ConsentRoute } from "#/shared/config/index.ts";
+import type { ConsentRoute } from "#/shared/routes/index.ts";
 
 const SCOPE = "記憶と ToDo の読み書きを許可します";
 
