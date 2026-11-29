@@ -1,48 +1,88 @@
-import { Array as Arr, Boolean as Bool, Clock, Duration, Effect, Option } from "effect";
+import {
+  Array as Arr,
+  Boolean as Bool,
+  Clock,
+  Duration,
+  Effect,
+  Option,
+  Record as Rec,
+  pipe,
+} from "effect";
 
 import type { Claims } from "#/entities/credential/index.ts";
+import { workflowFile } from "#/entities/credential/index.ts";
 import { queueRequest, readRow, swapRow } from "#/shared/api/index.ts";
 import type { QueuedEnv } from "#/shared/api/index.ts";
 
-const SENDER = "main-red";
-const QUIET_FOR = Duration.toMillis(Duration.fromInputUnsafe("30 minutes"));
+export type Kind = Readonly<{
+  sender: string;
+  row: string;
+  quietFor: number;
+  lines: (runUrl: string, repository: string) => readonly string[];
+}>;
 
-export type Wake = Readonly<{ env: QueuedEnv; claims: typeof Claims.Type }>;
+const WAKE_KINDS: Readonly<Record<string, Kind>> = {
+  "verify.yml": {
+    sender: "main-red",
+    row: "red_main_woken",
+    quietFor: Duration.toMillis(Duration.fromInputUnsafe("30 minutes")),
+    lines: (runUrl, repository) => [
+      `${repository} の main の verify が失敗した。`,
+      "fix-red-main スキルに従って、緑に戻るまで進める。",
+      `失敗した実行: ${runUrl}`,
+    ],
+  },
+  "daily.yml": {
+    sender: "daily-red",
+    row: "daily_red_woken",
+    quietFor: Duration.toMillis(Duration.fromInputUnsafe("12 hours")),
+    lines: (runUrl, repository) => [
+      `${repository} の daily が失敗した。`,
+      "失敗したジョブのログから根本原因を突き止めて直す。再試行を足すだけの対処はしない。",
+      `失敗した実行: ${runUrl}`,
+    ],
+  },
+};
+
+export const kindOf = (claims: typeof Claims.Type): Option.Option<Kind> =>
+  pipe(
+    workflowFile(claims),
+    Option.flatMap((file) => Rec.get(WAKE_KINDS, file)),
+  );
+
+export type Wake = Readonly<{ env: QueuedEnv; claims: typeof Claims.Type; kind: Kind }>;
 
 const runUrl = (claims: typeof Claims.Type): string =>
   `https://github.com/${claims.repository}/actions/runs/${claims.run_id}`;
 
-export const message = (claims: typeof Claims.Type): string =>
-  Arr.join(
-    [
-      `${claims.repository} の main の verify が失敗した。`,
-      "fix-red-main スキルに従って、緑に戻るまで進める。",
-      `失敗した実行: ${runUrl(claims)}`,
-    ],
-    "\n",
-  );
+const message = (kind: Kind, claims: typeof Claims.Type): string =>
+  Arr.join(kind.lines(runUrl(claims), claims.repository), "\n");
 
-const isQuiet = (previous: Option.Option<string>, now: number): boolean =>
+const isQuiet = (previous: Option.Option<string>, now: number, quietFor: number): boolean =>
   Option.match(previous, {
     onNone: () => false,
-    onSome: (woken) => now - Number(woken) < QUIET_FOR,
+    onSome: (woken) => now - Number(woken) < quietFor,
   });
 
-export const wake = ({ env, claims }: Wake): Effect.Effect<Response> =>
+export const wake = ({ env, claims, kind }: Wake): Effect.Effect<Response> =>
   Effect.gen(function* wakeClaude() {
-    const name = `red_main_woken:${claims.repository_id}`;
+    const name = `${kind.row}:${claims.repository_id}`;
     const now = yield* Clock.currentTimeMillis;
     const previous = yield* readRow({ env, name });
-    const claimed = yield* Bool.match(isQuiet(previous, now), {
+    const claimed = yield* Bool.match(isQuiet(previous, now, kind.quietFor), {
       onTrue: () => Effect.succeed(false),
       onFalse: () => swapRow({ env, name, expected: previous, value: String(now) }),
     });
     yield* Effect.when(
-      queueRequest({ env, request: { text: message(claims), sender: SENDER } }),
+      queueRequest({ env, request: { text: message(kind, claims), sender: kind.sender } }),
       Effect.succeed(claimed),
     );
     yield* Effect.logInfo("red_main.woken").pipe(
-      Effect.annotateLogs({ repository: claims.repository, woken: claimed }),
+      Effect.annotateLogs({
+        repository: claims.repository,
+        sender: kind.sender,
+        woken: claimed,
+      }),
     );
     return Response.json({ woken: claimed });
   });

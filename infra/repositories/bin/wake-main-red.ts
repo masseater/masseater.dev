@@ -9,7 +9,7 @@ const wakeOnRedMain = Effect.gen(function* wakeOnRedMain() {
   const woken = yield* wakeProject({ path: "wake/main-red", oidc });
   yield* Console.log(
     Bool.match(woken, {
-      onTrue: () => "Asked the project to fix main",
+      onTrue: () => "Asked the project to fix the failed workflow",
       onFalse: () => "Asked recently: skipped",
     }),
   );
