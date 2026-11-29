@@ -11,7 +11,7 @@ export const alchemyTasks = {
   destroy: { command: `${PODMAN} alchemy destroy`, cache: false },
 } satisfies Tasks;
 
-type Stage = "prod" | "production";
+export type Stage = "prod" | "production";
 
 export const deployTo = (stage: Stage): { command: string; cache: false } => ({
   command: `${PODMAN} alchemy deploy --stage ${stage} --yes`,
