@@ -1,6 +1,7 @@
 import { Clock, Effect, Match, Option } from "effect";
 
 import { planBatch } from "#/features/land-queued-pulls/model/batch.ts";
+import type { GitHubRequestFailed } from "#/features/land-queued-pulls/model/gateway.ts";
 import { landBatch } from "#/features/land-queued-pulls/model/land-pulls.ts";
 import {
   FIRST_ROUND,
@@ -24,7 +25,7 @@ type Round = Readonly<{ progress: Progress; open: readonly PullRequest[] }>;
 const MAX_ROUNDS = 10;
 const NONE = 0;
 
-const retargetOrphans = ({ progress, open }: Round): Effect.Effect<number> =>
+const retargetOrphans = ({ progress, open }: Round): Effect.Effect<number, GitHubRequestFailed> =>
   Effect.gen(function* retargetAll() {
     const { gateway, context } = progress;
     const stranded = orphaned({ open, defaultBranch: context.defaultBranch });
@@ -53,7 +54,10 @@ const reportProblems = ({ progress, open }: Round): Effect.Effect<void> => {
   );
 };
 
-const planned = ({ progress, open }: Round, again: Again): Effect.Effect<Outcome> =>
+const planned = (
+  { progress, open }: Round,
+  again: Again,
+): Effect.Effect<Outcome, GitHubRequestFailed> =>
   Clock.currentTimeMillis.pipe(
     Effect.map((now) => planBatch({ open, ordering: progress.context, now })),
     Effect.flatMap((plan) =>
@@ -68,7 +72,7 @@ const planned = ({ progress, open }: Round, again: Again): Effect.Effect<Outcome
     ),
   );
 
-const settle = (progress: Progress): Effect.Effect<Outcome> =>
+const settle = (progress: Progress): Effect.Effect<Outcome, GitHubRequestFailed> =>
   Effect.gen(function* settleRound() {
     if (progress.round > MAX_ROUNDS) {
       return finished(progress);
@@ -87,5 +91,5 @@ const settle = (progress: Progress): Effect.Effect<Outcome> =>
     });
   });
 
-export const land = (input: Land): Effect.Effect<Outcome> =>
+export const land = (input: Land): Effect.Effect<Outcome, GitHubRequestFailed> =>
   settle({ ...input, round: FIRST_ROUND, landed: [], held: new Set() });

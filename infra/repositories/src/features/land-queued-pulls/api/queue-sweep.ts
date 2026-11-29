@@ -2,13 +2,14 @@ import { Octokit } from "@octokit/rest";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import { OWNER } from "#/entities/credential/index.ts";
+import type { GitHubRequestFailed } from "#/features/land-queued-pulls/model/gateway.ts";
 import { land } from "#/features/land-queued-pulls/model/land.ts";
 import type { Outcome } from "#/features/land-queued-pulls/model/progress.ts";
 import { GITHUB_APP_NAME } from "#/shared/config/index.ts";
 
 import { requiredChecks, redVerify } from "./default-branch.ts";
 import { gatewayFor } from "./gateway.ts";
-import { PAGE_SIZE } from "./scope.ts";
+import { PAGE_SIZE, github } from "./scope.ts";
 import type { Scope, Target } from "./scope.ts";
 
 const QUEUE_WORKFLOW = ".github/workflows/update-branches.yml";
@@ -36,7 +37,7 @@ const clientOf = (token: string): Octokit =>
 
 const NOTHING: Outcome = { landed: [], waitUntil: Option.none() };
 
-const landIn = (scope: Scope): Effect.Effect<Outcome> =>
+const landIn = (scope: Scope): Effect.Effect<Outcome, GitHubRequestFailed> =>
   Effect.gen(function* landTarget() {
     const required = yield* requiredChecks(scope);
     const red = yield* redVerify(scope);
@@ -59,7 +60,7 @@ export const landRepository = ({ token, target }: Landing): Effect.Effect<Outcom
   );
 
 const hasOpenPulls = (client: Octokit, repo: string): Effect.Effect<boolean> =>
-  Effect.promise(() =>
+  github(() =>
     client.rest.pulls.list({ owner: OWNER, repo, state: "open", per_page: SINGLE }),
   ).pipe(
     Effect.map(({ data }) => Arr.isReadonlyArrayNonEmpty(data)),
@@ -67,15 +68,13 @@ const hasOpenPulls = (client: Octokit, repo: string): Effect.Effect<boolean> =>
   );
 
 const hasQueue = (client: Octokit, repo: string): Effect.Effect<boolean> =>
-  Effect.promise(() =>
-    client.rest.repos.getContent({ owner: OWNER, repo, path: QUEUE_WORKFLOW }),
-  ).pipe(
+  github(() => client.rest.repos.getContent({ owner: OWNER, repo, path: QUEUE_WORKFLOW })).pipe(
     Effect.as(true),
     Effect.orElseSucceed(() => false),
   );
 
-const installed = (client: Octokit): Effect.Effect<readonly Target[]> =>
-  Effect.promise(() =>
+const installed = (client: Octokit): Effect.Effect<readonly Target[], GitHubRequestFailed> =>
+  github(() =>
     client.paginate(client.rest.apps.listReposAccessibleToInstallation, { per_page: PAGE_SIZE }),
   ).pipe(
     Effect.map((repositories) =>
@@ -94,7 +93,7 @@ const installed = (client: Octokit): Effect.Effect<readonly Target[]> =>
     ),
   );
 
-const queued = (client: Octokit): Effect.Effect<readonly Target[]> =>
+const queued = (client: Octokit): Effect.Effect<readonly Target[], GitHubRequestFailed> =>
   Effect.gen(function* queuedTargets() {
     const targets = yield* installed(client);
     const busy = yield* Effect.filter(targets, (target) => hasOpenPulls(client, target.repo), {
@@ -116,5 +115,8 @@ export const sweepQueues = ({ token }: Sweeping): Effect.Effect<readonly Swept[]
           ),
         { concurrency: 1 },
       ),
+    ),
+    Effect.catchCause((cause) =>
+      Effect.logError("queue.sweep_failed", cause).pipe(Effect.as<readonly Swept[]>([])),
     ),
   );
