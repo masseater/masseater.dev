@@ -35,7 +35,17 @@ export const Frontmatter = Schema.Struct({
 
 export type InfoboxRow = typeof InfoboxRowSchema.Type;
 
-export type Article = Readonly<Omit<typeof Frontmatter.Type, "published"> & { slug: string }>;
+export const ArticleSchema = Schema.Struct({
+  slug: Schema.String,
+  title: Schema.String,
+  description: Schema.String,
+  date: DateString,
+  updated: DateString,
+  tags: Schema.Array(Schema.String),
+  infobox: Schema.Array(InfoboxRowSchema),
+});
+
+export type Article = typeof ArticleSchema.Type;
 
 const decodeFrontmatter = Schema.decodeUnknownEffect(Frontmatter);
 

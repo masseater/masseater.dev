@@ -13,12 +13,18 @@ const SINGLE = 1;
 
 export type Stale = Readonly<{ scope: Scope; pull: PullRequest }>;
 
-const defaultChangesOf = ({ scope, pull }: Stale): Effect.Effect<readonly ChangedFile[]> =>
+export type Against = Stale & Readonly<{ against: string }>;
+
+const defaultChangesOf = ({
+  scope,
+  pull,
+  against,
+}: Against): Effect.Effect<readonly ChangedFile[]> =>
   Effect.promise(() =>
     scope.client.rest.repos.compareCommitsWithBasehead({
       owner: OWNER,
       repo: scope.repo,
-      basehead: `${pull.head}...${scope.defaultBranch}`,
+      basehead: `${pull.head}...${against}`,
       per_page: SINGLE,
     }),
   ).pipe(
@@ -48,7 +54,7 @@ const places = (shared: Arr.NonEmptyReadonlyArray<string>): string =>
   );
 
 const reasonOf = (
-  scope: Scope,
+  against: string,
   changes: readonly ChangedFile[],
   pullFiles: readonly string[],
 ): Option.Option<string> =>
@@ -58,7 +64,7 @@ const reasonOf = (
       onEmpty: () => Option.none<string>(),
       onNonEmpty: (shared) =>
         Option.some(
-          `\`${scope.defaultBranch}\` changed the version of ${places(shared)}, which this pull request also changes`,
+          `\`${against}\` changed the version of ${places(shared)}, which this pull request also changes`,
         ),
     }),
   );
@@ -69,12 +75,12 @@ const manifestsOf = (changes: readonly ChangedFile[]): readonly ChangedFile[] =>
     Arr.filter((file) => Str.endsWith("package.json")(file.filename)),
   );
 
-const compared = (input: Stale): Effect.Effect<Option.Option<string>> =>
+const compared = (input: Against): Effect.Effect<Option.Option<string>> =>
   defaultChangesOf(input).pipe(
     Effect.flatMap((changes) => {
       if (changes.length >= COMPARE_FILE_LIMIT) {
         return Effect.succeedSome(
-          `\`${input.scope.defaultBranch}\` changed ${String(COMPARE_FILE_LIMIT)} files or more since this branch left it`,
+          `\`${input.against}\` changed ${String(COMPARE_FILE_LIMIT)} files or more since this branch left it`,
         );
       }
       const manifests = manifestsOf(changes);
@@ -82,12 +88,12 @@ const compared = (input: Stale): Effect.Effect<Option.Option<string>> =>
         return Effect.succeedNone;
       }
       return pullFilesOf(input).pipe(
-        Effect.map((pullFiles) => reasonOf(input.scope, manifests, pullFiles)),
+        Effect.map((pullFiles) => reasonOf(input.against, manifests, pullFiles)),
       );
     }),
   );
 
-export const staleness = (input: Stale): Effect.Effect<Option.Option<string>> =>
+export const stalenessAgainst = (input: Against): Effect.Effect<Option.Option<string>> =>
   compared(input).pipe(
     Effect.catchCause(() =>
       Effect.logWarning("queue.compare_failed").pipe(
@@ -96,3 +102,6 @@ export const staleness = (input: Stale): Effect.Effect<Option.Option<string>> =>
       ),
     ),
   );
+
+export const staleness = (input: Stale): Effect.Effect<Option.Option<string>> =>
+  stalenessAgainst({ ...input, against: input.scope.defaultBranch });

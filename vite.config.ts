@@ -23,6 +23,10 @@ const repository = repositoryConfig({
   overrides: [
     { files: [...workspace.lint.deployEntries], rules: tracedRules },
     {
+      files: ["**/*.{ts,tsx}"],
+      rules: { "effecttsgo/missing-pipeable-signature": "off" },
+    },
+    {
       files: ["apps/*/src/**/*.{ts,tsx}"],
       excludeFiles: ["**/*.test.ts", "**/*.test.tsx", "**/*.test.support.ts"],
       rules: {

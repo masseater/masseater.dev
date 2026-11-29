@@ -72,7 +72,6 @@ const songsView = SongsPageDef.view((html, model) => {
 });
 
 /** @stability experimental */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Effect UI components are called as (html, options)
 export const SongsPage = SongsPageDef.make({
   init: () => ({ link: "", invalid: false }),
   update: {

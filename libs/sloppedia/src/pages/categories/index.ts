@@ -1,1 +1,2 @@
-export { CategoriesView } from "./ui/categories-view.tsx";
+/** @stability experimental */
+export { CategoriesView } from "./ui/categories-view.ts";

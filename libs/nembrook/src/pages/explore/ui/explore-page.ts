@@ -27,7 +27,6 @@ const exploreView = ExplorePageDef.view((html, model) => {
 });
 
 /** @stability experimental */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Effect UI components are called as (html, options)
 export const ExplorePage = ExplorePageDef.make({
   init: () => ({ kind: "stack", hotOnly: true, song: "", limit: PAGE, idea: "", busy: false }),
   update: {

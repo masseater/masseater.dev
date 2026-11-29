@@ -10,8 +10,16 @@ export type PageHashes = Readonly<{ page: string; hashes: readonly string[] }>;
 const encoder = new TextEncoder();
 const INDEX_PAGE = /(?<=^|\/)index\.html$/u;
 const HTML_EXTENSION = /\.html$/u;
-const INLINE_SCRIPT = /<script(?![^>]*\ssrc=)[^>]*>(?<body>[\s\S]*?)<\/script>/gu;
-const INLINE_STYLE = /<style[^>]*>(?<body>[\s\S]*?)<\/style>/gu;
+const INLINE_SCRIPT = /<script(?<attributes>[^>]*)>(?<body>[\s\S]*?)<\/script>/gu;
+const INLINE_STYLE = /<style(?<attributes>[^>]*)>(?<body>[\s\S]*?)<\/style>/gu;
+const EXTERNAL = /\ssrc=/u;
+const SCRIPT_TYPE = /\stype=["']?(?<type>[^"'\s>]+)/u;
+const EXECUTED_TYPES: ReadonlySet<string> = new Set([
+  "module",
+  "importmap",
+  "text/javascript",
+  "application/javascript",
+]);
 const MAX_RULES = 100;
 const MAX_LINE_LENGTH = 2000;
 const PREVIEW_START = 0;
@@ -78,32 +86,52 @@ export const sourceHash = (body: string): Effect.Effect<string> =>
     Effect.map((digest) => `'sha256-${Base64.encode(new Uint8Array(digest))}'`),
   );
 
-const inlineBodies =
+type Inline = Readonly<{ attributes: string; body: string }>;
+
+const groupOf = (groups: Readonly<Record<string, string>> | undefined, name: string): string =>
+  pipe(
+    Option.fromNullishOr(groups),
+    Option.flatMap(Rec.get(name)),
+    Option.getOrElse(() => ""),
+  );
+
+const inlineElements =
   (pattern: RegExp) =>
-  (html: string): readonly string[] =>
+  (html: string): readonly Inline[] =>
     pipe(
       html,
       Str.matchAll(pattern),
       Arr.fromIterable,
-      Arr.map((match) =>
-        pipe(
-          Option.fromNullishOr(match.groups),
-          Option.flatMap(Rec.get("body")),
-          Option.getOrElse(() => ""),
-        ),
-      ),
+      Arr.map(({ groups }) => ({
+        attributes: groupOf(groups, "attributes"),
+        body: groupOf(groups, "body"),
+      })),
     );
+
+const isExecutedScript = ({ attributes }: Inline): boolean =>
+  !EXTERNAL.test(attributes) &&
+  pipe(
+    Str.match(SCRIPT_TYPE)(attributes),
+    Option.match({
+      onNone: () => true,
+      onSome: ({ groups }) => EXECUTED_TYPES.has(Str.toLowerCase(groupOf(groups, "type"))),
+    }),
+  );
 
 const inlineHashes =
-  (pattern: RegExp) =>
+  (pattern: RegExp, keep: (inline: Inline) => boolean) =>
   (html: string): Effect.Effect<readonly string[]> =>
-    pipe(inlineBodies(pattern)(html), Arr.dedupe, (items) =>
-      Effect.forEach(items, sourceHash, { concurrency: 1 }),
+    pipe(
+      inlineElements(pattern)(html),
+      Arr.filter(keep),
+      Arr.map(({ body }) => body),
+      Arr.dedupe,
+      (items) => Effect.forEach(items, sourceHash, { concurrency: 1 }),
     );
 
-export const inlineScriptHashes = inlineHashes(INLINE_SCRIPT);
+export const inlineScriptHashes = inlineHashes(INLINE_SCRIPT, isExecutedScript);
 
-export const inlineStyleHashes = inlineHashes(INLINE_STYLE);
+export const inlineStyleHashes = inlineHashes(INLINE_STYLE, () => true);
 
 export const pageSlug = (page: string): string =>
   pipe(page, Str.replace(INDEX_PAGE, ""), Str.replace(HTML_EXTENSION, ""));

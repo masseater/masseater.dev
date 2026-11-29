@@ -1,0 +1,91 @@
+import type { View } from "@effect/ui";
+import type { Html } from "@effect/ui/html";
+import { Heading } from "@masseater.dev/effect-ui";
+import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Array as Arr, pipe } from "effect";
+
+import { randomOf, recentOf } from "#/entities/article/index.ts";
+import type { Article, WikiCategory } from "#/entities/article/index.ts";
+import { targets } from "#/shared/config/index.ts";
+
+import { WikiLink } from "./wiki-link.ts";
+import type { WikiView } from "./wiki-view.ts";
+
+/** @stability experimental */
+export type Listed<Msg> = WikiView<Msg> & Readonly<{ articles: readonly Article[] }>;
+
+const LIST_CLASS = "flex list-disc flex-col gap-1 ps-5 text-sm";
+
+const articleItems = <Msg>(
+  { html, config }: WikiView<Msg>,
+  articles: readonly Article[],
+): View.Children<Msg, never> =>
+  pipe(
+    articles,
+    Arr.map(({ slug, title }) =>
+      html.li
+        .key(slug)
+        .children(WikiLink({ html, config, target: targets.article(slug), children: [title] })),
+    ),
+  );
+
+const mainBox = <Msg>(
+  html: Html.H<Msg>,
+  title: string,
+  children: View.Children<Msg, never>,
+): HtmlElement<Msg, "section"> =>
+  html.section
+    .class("border-wiki-divider min-w-0 border")
+    .children(
+      html.h2
+        .class("bg-wiki-chrome border-wiki-divider border-b px-3 py-1 font-serif text-lg")
+        .children(title),
+      html.div.class("p-3").children(...children),
+    );
+
+const listBox = <Msg>(
+  { html, config }: WikiView<Msg>,
+  title: string,
+  articles: readonly Article[],
+): HtmlElement<Msg, "section"> => {
+  const list = html.ul.class(LIST_CLASS).children(articleItems({ html, config }, articles));
+  return mainBox(html, title, [list]);
+};
+
+/** @stability experimental */
+export const RecentBox = <Msg>({
+  html,
+  config,
+  articles,
+}: Listed<Msg>): HtmlElement<Msg, "section"> =>
+  listBox({ html, config }, config.labels.recent, recentOf(articles));
+
+/** @stability experimental */
+export const RandomBox = <Msg>({
+  html,
+  config,
+  articles,
+}: Listed<Msg>): HtmlElement<Msg, "section"> =>
+  listBox({ html, config }, config.labels.random, randomOf(articles));
+
+/** @stability experimental */
+export const CategorySection = <Msg>({
+  html,
+  config,
+  category,
+}: WikiView<Msg> & Readonly<{ category: WikiCategory<Article> }>): HtmlElement<Msg, "section"> =>
+  html.section
+    .key(category.name)
+    .class("min-w-0 scroll-mt-4")
+    .attrs({ id: category.name })
+    .children(
+      Heading({
+        html,
+        variant: "ruled",
+        count: config.labels.count(category.articles.length),
+        children: [category.name],
+      }),
+      html.ul
+        .class("mt-2 flex list-disc flex-col gap-1 ps-5 text-sm")
+        .children(articleItems({ html, config }, category.articles)),
+    );

@@ -1,11 +1,11 @@
 import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
 import type { MDXModule } from "mdx/types";
 
-export type BodyLoaders = Readonly<Record<string, () => Promise<MDXModule>>>;
+export type BodyLoaders<Module = MDXModule> = Readonly<Record<string, () => Promise<Module>>>;
 
-export type BodyStore = Readonly<{
-  find: (path: string) => Option.Option<() => Promise<MDXModule>>;
-  findLoaded: (path: string) => Option.Option<MDXModule>;
+export type BodyStore<Module = MDXModule> = Readonly<{
+  find: (path: string) => Option.Option<() => Promise<Module>>;
+  findLoaded: (path: string) => Option.Option<Module>;
   preload: (path: string) => Effect.Effect<void>;
 }>;
 
@@ -19,15 +19,17 @@ const once = <Value>(make: () => Value): (() => Value) => {
     });
 };
 
-export const bodyStore = (loaders: () => BodyLoaders): BodyStore => {
-  const entries = (): readonly (readonly [string, () => Promise<MDXModule>])[] =>
+export const bodyStore = <Module = MDXModule>(
+  loaders: () => BodyLoaders<Module>,
+): BodyStore<Module> => {
+  const entries = (): readonly (readonly [string, () => Promise<Module>])[] =>
     pipe(
       Rec.toEntries(loaders()),
       Arr.map(([path, load]) => [path, once(load)] as const),
     );
   const bodies = once(() => new Map(entries()));
-  const loaded = new Map<string, MDXModule>();
-  const find = (path: string): Option.Option<() => Promise<MDXModule>> =>
+  const loaded = new Map<string, Module>();
+  const find = (path: string): Option.Option<() => Promise<Module>> =>
     Option.fromUndefinedOr(bodies().get(path));
   return {
     find,

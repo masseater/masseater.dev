@@ -2,6 +2,7 @@ import type { Octokit } from "@octokit/rest";
 import { Array as Arr, Duration, Effect, Option, Schedule, String as Str } from "effect";
 
 import { OWNER } from "#/entities/credential/index.ts";
+import { BATCH_BRANCH } from "#/features/land-queued-pulls/model/batch-pull.ts";
 import type { Check, PullRequest } from "#/features/land-queued-pulls/model/pull-request.ts";
 import { checkOf, latestChecks } from "#/features/land-queued-pulls/model/pull-rules.ts";
 
@@ -41,7 +42,7 @@ const commitsOf = ({ client, repo, number }: Numbered): Effect.Effect<readonly s
     }),
   ).pipe(Effect.map(Arr.map(({ sha }) => sha)));
 
-type Head = Readonly<{ scope: Scope; head: string; required: ReadonlySet<string> }>;
+export type Head = Readonly<{ scope: Scope; head: string; required: ReadonlySet<string> }>;
 
 const jobsOf = ({ client, repo }: Scope, runId: number): Effect.Effect<readonly Check[]> =>
   Effect.promise(() =>
@@ -53,7 +54,7 @@ const jobsOf = ({ client, repo }: Scope, runId: number): Effect.Effect<readonly 
     }),
   ).pipe(Effect.map(Arr.map(checkOf)));
 
-const checksOf = ({ scope, head, required }: Head): Effect.Effect<readonly Check[]> =>
+export const checksOf = ({ scope, head, required }: Head): Effect.Effect<readonly Check[]> =>
   Effect.promise(() =>
     scope.client.paginate(scope.client.rest.actions.listWorkflowRunsForRepo, {
       owner: OWNER,
@@ -122,6 +123,7 @@ export const listOpenPulls = ({ scope, required }: Open): Effect.Effect<readonly
       per_page: PAGE_SIZE,
     }),
   ).pipe(
+    Effect.map(Arr.filter((pull) => pull.head.ref !== BATCH_BRANCH)),
     Effect.flatMap((listed) =>
       Effect.forEach(
         listed,

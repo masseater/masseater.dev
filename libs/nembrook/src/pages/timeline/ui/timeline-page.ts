@@ -23,7 +23,6 @@ const timelineView = TimelinePageDef.view((html, model) => {
 });
 
 /** @stability experimental */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Effect UI components are called as (html, options)
 export const TimelinePage = TimelinePageDef.make({
   init: () => ({ from: 0, drag: Drag.Idle(), memoFor: "", memo: "" }),
   update: { ...blockUpdates, ...dragUpdates, ...seamUpdates, ...transportUpdates },

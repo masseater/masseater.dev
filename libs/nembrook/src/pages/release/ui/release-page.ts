@@ -80,7 +80,6 @@ const releaseView = ReleasePageDef.view((html, model) => {
 });
 
 /** @stability experimental */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Effect UI components are called as (html, options)
 export const ReleasePage = ReleasePageDef.make({
   init: () => ({ selected: "" }),
   update: {

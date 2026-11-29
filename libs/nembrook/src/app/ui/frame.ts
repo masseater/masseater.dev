@@ -53,7 +53,6 @@ const nembrookView = NembrookDef.view((html, model) => {
 });
 
 /** @stability experimental */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Effect UI components are called as (html, options)
 export const NembrookNoDeps = NembrookDef.make({
   init: () => ({
     tab: "timeline",

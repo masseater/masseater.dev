@@ -2,7 +2,7 @@
   "name": "@masseater.dev/sloppedia",
   "version": "0.0.0",
   "private": true,
-  "description": "A Wikipedia-like skin for a personal encyclopedia written in Markdown: article pages with an infobox, table of contents and categories, a main page and a category index, as React components styled with Tailwind CSS.",
+  "description": "A Wikipedia-like skin for a personal encyclopedia written in Markdown: article pages with an infobox, table of contents and categories, a main page and a category index, as Effect UI views styled with Tailwind CSS.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/masseater/masseater.dev.git",
@@ -21,22 +21,18 @@
     "./styles.css": "./src/styles.css"
   },
   "dependencies": {
-    "@masseater.dev/ui": "workspace:*"
+    "@effect/ui": "catalog:",
+    "@masseater.dev/effect-ui": "workspace:*"
   },
   "devDependencies": {
-    "@types/react": "catalog:",
-    "@types/react-dom": "catalog:",
     "effect": "catalog:stack",
     "happy-dom": "catalog:",
     "lapse": "workspace:*",
-    "react": "catalog:",
-    "react-dom": "catalog:",
     "tailwindcss": "catalog:stack",
     "vite-plus": "catalog:stack"
   },
   "peerDependencies": {
     "effect": "^4.0.0",
-    "react": "^19.0.0",
     "tailwindcss": "^4.0.0"
   }
 }
