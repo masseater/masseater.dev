@@ -101,13 +101,43 @@ test("1 時間たてば、続く失敗をもう一度積む", () =>
     }),
   ));
 
-test("verify と daily 以外のワークフローは依頼に積まない", () => {
-  const release = {
+test("verify と daily と publish 以外のワークフローは依頼に積まない", () => {
+  const cache = {
     ...CLAIMS,
-    workflow_ref: "masseater/ecosystems/.github/workflows/publish.yml@refs/heads/main",
+    workflow_ref: "masseater/ecosystems/.github/workflows/cache.yml@refs/heads/main",
   };
-  expect(Option.isNone(kindOf(release))).toBe(true);
+  expect(Option.isNone(kindOf(cache))).toBe(true);
 });
+
+const PUBLISH_CLAIMS: typeof Claims.Type = {
+  ...CLAIMS,
+  event_name: "workflow_dispatch",
+  workflow_ref: "masseater/ecosystems/.github/workflows/publish.yml@refs/heads/main",
+};
+
+test("publish の失敗は publish の依頼として積み、verify の依頼とは別に数える", () =>
+  run(
+    Effect.gen(function* publishFailure() {
+      const { env, sent } = yield* withQueue;
+      const publish = Option.getOrThrow(kindOf(PUBLISH_CLAIMS));
+      yield* wake({ env, claims: CLAIMS, kind: VERIFY });
+      yield* wake({ env, claims: PUBLISH_CLAIMS, kind: publish });
+      const requests = yield* Ref.get(sent);
+      const senders = pipe(
+        requests,
+        Arr.map(({ sender }) => sender),
+      );
+      const mentionsPublish = pipe(
+        requests,
+        Arr.some(
+          ({ sender, text }) =>
+            sender === "publish-red" && Str.includes("publish が失敗した")(text),
+        ),
+      );
+      expect(senders).toStrictEqual(["main-red", "publish-red"]);
+      expect(mentionsPublish).toBe(true);
+    }),
+  ));
 
 test("daily の失敗は daily の依頼として、実行の URL つきで積む", () =>
   run(

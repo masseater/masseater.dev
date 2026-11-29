@@ -53,6 +53,16 @@ const WAKE_KINDS: Readonly<Record<string, Kind>> = {
       ...landedLines(landed),
     ],
   },
+  "publish.yml": {
+    sender: "publish-red",
+    row: "publish_red_woken",
+    quietFor: Duration.toMillis(Duration.fromInputUnsafe("1 hour")),
+    lines: ({ runUrl, repository }) => [
+      `${repository} の publish が失敗した。`,
+      "失敗したジョブのログから根本原因を突き止めて直し、公開が通るまで進める。再試行を足すだけの対処はしない。",
+      `失敗した実行: ${runUrl}`,
+    ],
+  },
   "daily.yml": {
     sender: "daily-red",
     row: "daily_red_woken",
