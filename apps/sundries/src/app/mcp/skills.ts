@@ -6,8 +6,7 @@ const SUNDRIES_BODY = `# Using the sundries tools
 ## Claude requests
 
 - Call \`send_to_claude\` to hand work to the owner's Claude Code project. It returns an id. Read the answer later with \`list_claude_replies\`; do not wait for it in the same turn.
-- Pass \`schedule\` instead of \`text\` to run a defined schedule now.
-- \`list_schedules\` shows the schedules with their next and last runs. They are defined in \`apps/sundries/src/shared/config/schedules.ts\` in masseater.dev; change one by editing that file and deploying, not through a tool.
+- The schedules live on the holon server. Its \`list_schedules\` shows them with their next and last runs.
 
 ## Writing for the owner
 
@@ -30,7 +29,7 @@ const sundriesSkills = skillCatalog([
   {
     name: "using-sundries",
     description:
-      "How to use the sundries tools: Claude requests, schedules, references, analytics, slides and credentials",
+      "How to use the sundries tools: Claude requests, references, analytics, slides and credentials",
     body: SUNDRIES_BODY,
   },
 ]);

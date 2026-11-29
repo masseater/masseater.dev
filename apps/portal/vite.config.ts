@@ -32,7 +32,11 @@ export default defineConfig(({ mode }) => ({
           stage: "prod",
           checks: [rejectsUnauthenticated(`https://${SITE_HOST}/`)],
         }),
-        dependsOn: ["watashi-mcp#deploy:production", "sundries#deploy:production"],
+        dependsOn: [
+          "watashi-mcp#deploy:production",
+          "sundries#deploy:production",
+          "holon-mcp#deploy:production",
+        ],
       },
     },
   },

@@ -4,6 +4,7 @@ export const ACCESS_SITES = [
   "yohaku.masseater.dev",
   "portal.masseater.dev",
   "sundries.masseater.dev",
+  "holon.masseater.dev",
   "twilog.masseater.dev",
 ] as const;
 
