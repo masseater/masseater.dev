@@ -45,8 +45,5 @@ export const startBase = (host: HTMLElement): (() => void) =>
     facilities,
     clock: { hour: localHour(), now: () => performance.now() },
     motion: motionOf(),
-    navigate: (href) => {
-      globalThis.location.assign(href);
-    },
     report: record,
   });

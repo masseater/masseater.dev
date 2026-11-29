@@ -10,6 +10,7 @@ export type Card = Readonly<{
 
 export type CardView = Readonly<{
   show: (card: Option.Option<Card>) => void;
+  follow: () => void;
   dispose: () => void;
 }>;
 
@@ -64,6 +65,11 @@ export const createCard = (host: HTMLElement): CardView => {
       parts.root.hidden = Option.isNone(card);
       if (Option.isSome(card)) {
         fill(parts, card.value);
+      }
+    },
+    follow: () => {
+      if (parts.root.hidden === false && parts.go.hidden === false) {
+        parts.go.click();
       }
     },
     dispose: () => {

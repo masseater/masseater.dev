@@ -36,7 +36,6 @@ const start = (host: HTMLElement, brief: Brief, screen: Screen): (() => void) =>
     lookout: set.lookout,
     targets: targetsOf(set),
     now: seconds,
-    navigate: brief.navigate,
     invalidate: stale.raise,
   });
   const loop = runLoop({

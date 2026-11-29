@@ -25,6 +25,5 @@ export type Brief = Readonly<{
   facilities: readonly FacilityBrief[];
   clock: Readonly<{ hour: number; now: () => number }>;
   motion: "full" | "reduced";
-  navigate: (href: string) => void;
   report: (event: BaseEvent) => void;
 }>;

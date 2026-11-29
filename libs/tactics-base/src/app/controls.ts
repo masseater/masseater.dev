@@ -18,7 +18,6 @@ export type Desk = Readonly<{
   lookout: Lookout;
   targets: readonly Target[];
   now: () => number;
-  navigate: (href: string) => void;
   invalidate: () => void;
 }>;
 
@@ -69,6 +68,7 @@ type Mind = Readonly<{
   focus: () => Focus;
   turnTo: (next: Focus) => void;
   select: (target: Option.Option<Target>) => void;
+  follow: () => void;
 }>;
 
 const mindOf = (desk: Desk, card: CardView): Mind => {
@@ -82,6 +82,7 @@ const mindOf = (desk: Desk, card: CardView): Mind => {
   return {
     focus: () => focus,
     turnTo,
+    follow: card.follow,
     select: (target) => {
       const next = pipe(
         target,
@@ -110,10 +111,7 @@ const typing =
       mind.select(Option.none());
     }
     if (event.key === "Enter" && !(event.target instanceof HTMLAnchorElement)) {
-      const link = Option.flatMap(selectedOf(mind.focus()), ({ href }) => href);
-      for (const href of Option.toArray(link)) {
-        desk.navigate(href);
-      }
+      mind.follow();
     }
   };
 

@@ -23,6 +23,5 @@ export const briefOf = (hour: number): Brief => ({
   ],
   clock: { hour, now: () => hour },
   motion: "full",
-  navigate: Fn.constVoid,
   report: Fn.constVoid,
 });
