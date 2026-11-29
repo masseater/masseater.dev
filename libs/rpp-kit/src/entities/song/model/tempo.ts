@@ -108,11 +108,13 @@ const rampsOf = (points: readonly TempoPoint[]): readonly Ramp[] =>
       const next = Arr.get(points, index + NEXT);
       const duration = Option.match(next, {
         onNone: () => Number.POSITIVE_INFINITY,
-        onSome: (found) => found.time - point.time,
+        onSome: (found) => Math.max(ZERO, found.time - point.time),
       });
       const slope = pipe(
         next,
-        Option.filter((found) => point.shape === "linear" && found.bpm !== point.bpm),
+        Option.filter(
+          (found) => point.shape === "linear" && found.bpm !== point.bpm && duration > ZERO,
+        ),
         Option.match({
           onNone: () => ZERO,
           onSome: (found) => (found.bpm - point.bpm) / duration,
