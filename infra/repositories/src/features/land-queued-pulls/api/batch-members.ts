@@ -3,9 +3,10 @@ import { Array as Arr, Effect, Option, pipe } from "effect";
 import { OWNER } from "#/entities/credential/index.ts";
 import { BATCH_BRANCH } from "#/features/land-queued-pulls/model/batch-pull.ts";
 import type { Batch, Member } from "#/features/land-queued-pulls/model/batch-pull.ts";
+import type { GitHubRequestFailed } from "#/features/land-queued-pulls/model/gateway.ts";
 import type { PullRequest } from "#/features/land-queued-pulls/model/pull-request.ts";
 
-import { warn } from "./scope.ts";
+import { github, warn } from "./scope.ts";
 import type { Scope } from "./scope.ts";
 import { stalenessAgainst } from "./staleness.ts";
 
@@ -19,8 +20,8 @@ export type Opening = Readonly<{ scope: Scope; pulls: readonly PullRequest[] }>;
 
 export type Landing = Readonly<{ scope: Scope; batch: Batch }>;
 
-const squashed = ({ scope, pull }: Pulled): Effect.Effect<Member> =>
-  Effect.promise(() =>
+const squashed = ({ scope, pull }: Pulled): Effect.Effect<Member, GitHubRequestFailed> =>
+  github(() =>
     scope.client.rest.repos.merge({
       owner: OWNER,
       repo: scope.repo,
@@ -30,7 +31,7 @@ const squashed = ({ scope, pull }: Pulled): Effect.Effect<Member> =>
     }),
   ).pipe(
     Effect.flatMap(({ data }) =>
-      Effect.promise(() =>
+      github(() =>
         scope.client.rest.git.createCommit({
           owner: OWNER,
           repo: scope.repo,
@@ -45,7 +46,7 @@ const squashed = ({ scope, pull }: Pulled): Effect.Effect<Member> =>
       ),
     ),
     Effect.tap(({ data }) =>
-      Effect.promise(() =>
+      github(() =>
         scope.client.rest.git.updateRef({
           owner: OWNER,
           repo: scope.repo,
@@ -97,7 +98,7 @@ const markOne = ({
   scope,
   member,
 }: Readonly<{ scope: Scope; member: Member }>): Effect.Effect<void> =>
-  Effect.promise(() =>
+  github(() =>
     scope.client.rest.git.getRef({
       owner: OWNER,
       repo: scope.repo,
@@ -108,7 +109,7 @@ const markOne = ({
       if (data.object.sha !== member.head) {
         return Effect.void;
       }
-      return Effect.promise(() =>
+      return github(() =>
         scope.client.rest.git.updateRef({
           owner: OWNER,
           repo: scope.repo,
