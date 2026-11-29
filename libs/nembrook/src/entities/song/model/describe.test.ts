@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vite-plus/test";
+
+import { tune } from "#/entities/song/index.test.support.ts";
+
+import { chordMoveName, firstSungBar, keyName, preparedOf, sourceUrl } from "./describe.ts";
+
+const FIFTH_UP = 7;
+const UNKNOWN_MOVE = 12;
+const VOICE = { silent: 0, breath: 0.1, sung: 0.5, loud: 0.9 } as const;
+const QUIET = [VOICE.silent, VOICE.breath, VOICE.sung, VOICE.loud];
+const SUNG_FROM = 2;
+const TONIC = { key: "first", root: 0 } as const;
+
+describe("describing a song", () => {
+  it("links a Niconico id to Niconico and any other id to YouTube", () => {
+    expect(sourceUrl({ id: "sm9" })).toBe("https://www.nicovideo.jp/watch/sm9");
+    expect(sourceUrl({ id: "abc" })).toBe("https://www.youtube.com/watch?v=abc");
+  });
+
+  it("names a key with its accidental and mode", () => {
+    expect(keyName({ tonic: "Bb", mode: "minor" })).toBe("B♭ マイナー");
+    expect(keyName({ tonic: "F#", mode: "major" })).toBe("F♯ メジャー");
+    expect(keyName({ tonic: "C", mode: "chromatic" })).toBe("C");
+  });
+
+  it("names a chord move and leaves an unknown one empty", () => {
+    expect(chordMoveName(FIFTH_UP)).toBe("5 度上");
+    expect(chordMoveName(UNKNOWN_MOVE)).toBe("");
+  });
+
+  it("finds the first bar where the voice is present", () => {
+    expect(firstSungBar({ vocal: QUIET })).toBe(SUNG_FROM);
+  });
+
+  it("prepares a song once", () => {
+    const data = tune(TONIC);
+    expect(preparedOf(data)).toBe(preparedOf(data));
+  });
+});
