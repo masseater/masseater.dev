@@ -279,9 +279,15 @@ catalogs:
     '@fontsource-variable/roboto-flex':
       specifier: 5.3.0
       version: 5.3.0
+    '@fontsource/biz-udpgothic':
+      specifier: 5.3.0
+      version: 5.3.0
     '@fontsource/dela-gothic-one':
       specifier: 5.3.0
       version: 5.3.0
+    '@fontsource/dotgothic16':
+      specifier: 5.3.1
+      version: 5.3.1
     '@fontsource/ibm-plex-mono':
       specifier: 5.3.0
       version: 5.3.0
@@ -2409,6 +2415,9 @@ importers:
       '@masseater.dev/start-shell':
         specifier: workspace:*
         version: link:../../libs/start-shell
+      '@masseater.dev/tactics-base':
+        specifier: workspace:*
+        version: link:../../libs/tactics-base
       '@masseater.dev/ui':
         specifier: workspace:*
         version: link:../../libs/ui
@@ -4891,6 +4900,40 @@ importers:
         specifier: catalog:stack
         version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
 
+  libs/tactics-base:
+    dependencies:
+      '@fontsource/biz-udpgothic':
+        specifier: 'catalog:'
+        version: 5.3.0
+      '@fontsource/dotgothic16':
+        specifier: 'catalog:'
+        version: 5.3.1
+      effect:
+        specifier: catalog:stack
+        version: 4.1.7
+      three:
+        specifier: 'catalog:'
+        version: 0.187.0
+    devDependencies:
+      '@effect/vitest':
+        specifier: 'catalog:'
+        version: 4.1.7(effect@4.1.7)(vitest@5.1.2)
+      '@masseater.dev/browser-test':
+        specifier: workspace:*
+        version: link:../browser-test
+      '@types/three':
+        specifier: 'catalog:'
+        version: 0.187.0
+      typescript:
+        specifier: catalog:stack
+        version: 7.1.0-beta
+      vite:
+        specifier: 'catalog:'
+        version: '@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)'
+      vite-plus:
+        specifier: catalog:stack
+        version: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
+
   libs/ui:
     dependencies:
       '@fontsource-variable/roboto-flex':
@@ -7329,8 +7372,14 @@ packages:
   '@fontsource-variable/roboto-flex@5.3.0':
     resolution: {integrity: sha512-bOxckUy0qXNRjhV6e4pcHGSvptix4ZRD1uaj5Za8h+p3qrb2GL4U4TQdpVmPSy0SmqwldfD+JJqEKdF68EyiAw==}
 
+  '@fontsource/biz-udpgothic@5.3.0':
+    resolution: {integrity: sha512-uBcdaC2/Bg7GEhzWSb2REs8azL1ys+KpI8TmPnJa2xtaD8DVMgsRbtIcEss8xjN5KRtp8E0+LFbG43FhkWZdPw==}
+
   '@fontsource/dela-gothic-one@5.3.0':
     resolution: {integrity: sha512-4A26Qs7TqYFWegJfYHx7KKWy01YybW/e7uhFDM8A8e1neVPm721laLnh0en60wtKihfNdCbJt0VVcEMHC4pHjw==}
+
+  '@fontsource/dotgothic16@5.3.1':
+    resolution: {integrity: sha512-alvxJchrFDFohce0s8YfHsFiRm2zUM+FrwEeWtLyc14WIl3heSG1/8BPD7Sm001YuVPL1bU14UmM5P2KO5/gnQ==}
 
   '@fontsource/ibm-plex-mono@5.3.0':
     resolution: {integrity: sha512-eTgnZjZEGk1QtD3ZstF+Vclo2HLAni8YMy34/DxllwZvyz1lR/1RF/xTiAquOBO7MvqBx8D2Ig2WCPMVfdZu7Q==}
@@ -20179,7 +20228,11 @@ snapshots:
 
   '@fontsource-variable/roboto-flex@5.3.0': {}
 
+  '@fontsource/biz-udpgothic@5.3.0': {}
+
   '@fontsource/dela-gothic-one@5.3.0': {}
+
+  '@fontsource/dotgothic16@5.3.1': {}
 
   '@fontsource/ibm-plex-mono@5.3.0': {}
 
