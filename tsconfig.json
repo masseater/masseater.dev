@@ -32,6 +32,7 @@
           "@effect/ui",
           "@effect/ui-kit",
           "@masseater.dev/effect-ui",
+          "@masseater.dev/nembrook",
           "@masseater.dev/owner-auth",
           "@masseater.dev/plover",
           "ocr-decide",

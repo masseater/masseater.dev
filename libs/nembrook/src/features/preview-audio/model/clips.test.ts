@@ -1,0 +1,46 @@
+import { describe, expect, it } from "vite-plus/test";
+
+import { FIRST, SECOND } from "#/entities/project/index.test.support.ts";
+import { library } from "#/entities/song/index.test.support.ts";
+
+import { joinClips, stackClips, timelineClips } from "./clips.ts";
+
+const find = library.lookup;
+const BPM = 120;
+
+describe("the clips that a preview plays", () => {
+  it("cuts the timeline to the bars that are played", () => {
+    const clips = timelineClips({ find, blocks: [FIRST, SECOND], bpm: BPM, from: 2, to: 6 });
+    expect(clips).toMatchObject([
+      { url: "audio/first.mp3", sec: 20, seconds: 4, at: 0, shift: 0, tempo: 1 },
+      { url: "audio/raised.mp3", sec: 16, seconds: 4, at: 4, shift: -3, tempo: 1 },
+    ]);
+  });
+
+  it("plays only the voice of a block on an upper layer and speeds it to the project", () => {
+    const upper = { ...SECOND, layer: 1 };
+    const clips = timelineClips({ find, blocks: [upper], bpm: 180, from: 0, to: 8 });
+    expect(clips).toMatchObject([{ url: "audio/raised-v.mp3", tempo: 1.5, gain: 1 }]);
+  });
+
+  it("stacks voices over the mix of the song that gives the chords", () => {
+    const songs = [
+      { key: "first", bar: 8, shift: 1 },
+      { key: "raised", bar: 8, shift: -2 },
+    ];
+    const clips = stackClips({ find, bpm: BPM, songs, bars: 16, chords: "first" });
+    expect(clips).toMatchObject([
+      { url: "audio/first.mp3", seconds: 16, shift: 1 },
+      { url: "audio/raised-v.mp3", seconds: 16, shift: -2 },
+    ]);
+  });
+
+  it("plays four bars before a join and four bars after it", () => {
+    const edges = { from: { key: "first", bar: 16 }, to: { key: "raised", bar: 8 } };
+    const clips = joinClips({ find, bpm: BPM, ...edges, shift: -3 });
+    expect(clips).toMatchObject([
+      { url: "audio/first.mp3", sec: 24, at: 0, shift: 0 },
+      { url: "audio/raised.mp3", sec: 16, at: 8, shift: -3 },
+    ]);
+  });
+});
