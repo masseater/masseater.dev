@@ -19,14 +19,20 @@ const NOTHING = 0;
 
 const spentBy = Effect.fn("spending.spentBy")(function* spentBy(kind: Kind, day: string) {
   const ledger = LEDGERS[kind];
-  const ranges = yield* queried((db) =>
+  const firstRows = yield* queried((db) =>
     db
-      .select({ first: min(ledger.id), newest: max(ledger.id) })
+      .select({ first: min(ledger.id) })
       .from(ledger)
       .where(eq(ledger.day, day)),
   );
-  const first = Option.flatMapNullishOr(Arr.head(ranges), (row) => row.first);
-  const newest = Option.flatMapNullishOr(Arr.head(ranges), (row) => row.newest);
+  const newestRows = yield* queried((db) =>
+    db
+      .select({ newest: max(ledger.id) })
+      .from(ledger)
+      .where(eq(ledger.day, day)),
+  );
+  const first = Option.flatMapNullishOr(Arr.head(firstRows), (row) => row.first);
+  const newest = Option.flatMapNullishOr(Arr.head(newestRows), (row) => row.newest);
   return Option.match(Option.all({ newest, first }), {
     onNone: () => NOTHING,
     onSome: (ids) => ids.newest - ids.first + ONCE,
