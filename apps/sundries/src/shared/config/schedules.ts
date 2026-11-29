@@ -56,6 +56,16 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
     enabled: true,
   },
   {
+    id: "med-db-daily-import",
+    name: "メドレー新着の取り込み",
+    description: "ニコニコ動画に新しく投稿されたメドレーをメドDBに追加する",
+    cron: "23 13 * * *",
+    timezone: JST,
+    project: "med-db",
+    prompt: "import-new-medleys スキルを実行して。",
+    enabled: true,
+  },
+  {
     id: "memory-tidy",
     name: "メモリ整理",
     description: "プロジェクトメモリを整理する",
