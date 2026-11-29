@@ -20,8 +20,7 @@ import { HttpClient } from "effect/http";
 
 import { markedAt, missingOf, render, spanOf, traceIdsOf, traceOf } from "#/entities/span/index.ts";
 import type { ReceivedSpan } from "#/entities/span/index.ts";
-
-import packageJson from "../package.json" with { type: "json" };
+import packageJson from "#package.json" with { type: "json" };
 
 const DEFAULT_SINK = "workers-tracing-sink";
 const DEFAULT_MINUTES = 15;
