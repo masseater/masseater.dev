@@ -117,3 +117,20 @@ test("every GitHub grant stays within the permissions the GitHub App asks for", 
   ).toBe(true);
   expect(Arr.isReadonlyArrayNonEmpty(granted)).toBe(true);
 });
+
+test("every hub secret is granted only to repositories that also hold a credential grant", () => {
+  const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
+  expect(
+    pipe(
+      Rec.values(grants.secrets),
+      Arr.flatten,
+      Arr.every((key) => Rec.has(grants.repositories, key)),
+    ),
+  ).toBe(true);
+  expect(
+    pipe(
+      Rec.values(grants.secrets),
+      Arr.every((keys) => Arr.isReadonlyArrayNonEmpty(keys)),
+    ),
+  ).toBe(true);
+});

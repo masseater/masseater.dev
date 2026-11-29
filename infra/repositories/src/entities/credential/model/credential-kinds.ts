@@ -1,7 +1,7 @@
 import { Array as Arr, Effect, Record as Rec, Schema, String as Str, pipe } from "effect";
 import type { Option } from "effect";
 
-const KINDS = ["cloudflare", "github", "npm", "atproto", "shared"] as const;
+const KINDS = ["cloudflare", "github", "npm", "atproto", "shared", "secrets"] as const;
 const ONLY = "only";
 const SEPARATOR = ",";
 

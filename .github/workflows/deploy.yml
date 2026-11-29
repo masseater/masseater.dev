@@ -11,6 +11,14 @@ on:
         required: true
       NPM_TOKEN:
         required: true
+      DISCORD_BOT_TOKEN:
+        required: true
+      DISCORD_CLIENT_SECRET:
+        required: true
+      FLY_API_TOKEN:
+        required: true
+      TAURI_SIGNING_PRIVATE_KEY:
+        required: true
       TAKUMI_GUARD_TOKEN:
         required: false
 
@@ -131,6 +139,10 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_CLIENT_SECRET: ${{ secrets.DISCORD_CLIENT_SECRET }}
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
       - run: vp run -r record-stage
         env:
           GH_TOKEN: ${{ github.token }}
