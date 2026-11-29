@@ -1,19 +1,18 @@
+import { plugin as effectUi } from "@effect/ui/html/HtmlServerVite";
 import {
   alchemyTasks,
   deployCheckedBy,
   servesPage,
 } from "@masseater.dev/cloudflare-account/run-tasks";
-import { externalizeInlineScripts } from "@masseater.dev/start-site/externalize-scripts";
 import tailwindcss from "@tailwindcss/vite";
-import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import viteReact from "@vitejs/plugin-react";
 import { lapse } from "lapse";
 import { rpp } from "rpp-kit/vite";
 import { defineConfig } from "vite-plus";
 
 import { gzipTscWasm } from "./src/app/vite/gzip-tsc-wasm.ts";
+import { BASE_PATH } from "./src/shared/config/base-path.ts";
 
-const PAGE = "https://masseater.dev/rpp-kit/";
+const PAGE = `https://masseater.dev${BASE_PATH}/`;
 
 const NAME = "rpp-kit";
 
@@ -27,7 +26,7 @@ export default defineConfig({
             stage: "production",
             checks: [servesPage({ url: PAGE, marker: NAME })],
           }).command,
-          "web-vitals-flow https://masseater.dev/rpp-kit/",
+          `web-vitals-flow ${PAGE}`,
         ],
         cache: false,
       },
@@ -35,18 +34,15 @@ export default defineConfig({
       typecheck: "tsrs --runExternalCode",
     },
   },
+  base: `${BASE_PATH}/`,
+  environments: { client: { build: { outDir: "dist/client" } } },
   preview: { host: "127.0.0.1" },
   test: { include: ["src/**/*.test.ts"] },
   plugins: [
     lapse(),
     rpp(),
     tailwindcss(),
-    tanstackStart({
-      srcDirectory: "src/app",
-      prerender: { enabled: true, crawlLinks: true, failOnError: true },
-    }),
-    viteReact(),
-    externalizeInlineScripts("reject"),
+    effectUi({ entry: "/src/app/entry.server.ts" }),
     gzipTscWasm(),
   ],
 });

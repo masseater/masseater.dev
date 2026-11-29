@@ -1,1 +1,2 @@
-export { DemoPage } from "./ui/demo-page.tsx";
+/** @stability experimental */
+export { DemoPage } from "./ui/demo-page.ts";

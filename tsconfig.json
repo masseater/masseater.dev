@@ -44,6 +44,7 @@
           "@masseater.dev/sloppedia",
           "ocr-decide",
           "plover-todo",
+          "rpp-kit-demo",
           "sloppedia"
         ],
         "allowedUnstableApis": [
@@ -60,6 +61,7 @@
           "injection-bisect-demo",
           "mosaic",
           "nimado",
+          "rpp-kit-demo",
           "@effect/vitest",
           "effect/Crypto",
           "effect/FileSystem",
