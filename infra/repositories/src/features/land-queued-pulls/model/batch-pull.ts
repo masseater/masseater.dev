@@ -28,7 +28,7 @@ export type Batch = Readonly<{
 
 export type Verdict = Readonly<{ status: "pending" | "passed" | "failed"; reason: string }>;
 
-export type Judged = Readonly<{
+export type Evidence = Readonly<{
   checks: readonly Check[];
   required: ReadonlySet<string>;
   age: number;
@@ -74,7 +74,7 @@ export const titleOf = (pulls: readonly PullRequest[]): string =>
 
 const passed = (check: Check): boolean => SUCCESS.has(check.result);
 
-export const verdictOf = ({ checks, required, age }: Judged): Verdict => {
+export const verdictOf = ({ checks, required, age }: Evidence): Verdict => {
   const broken = pipe(checks, Arr.findFirst(isBroken));
   if (Option.isSome(broken)) {
     return { status: "failed", reason: `\`${broken.value.name}\` failed on the batch` };
