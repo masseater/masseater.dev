@@ -15,7 +15,7 @@ const CONTEXT = { defaultBranch: MAIN, redMain: false, required: REQUIRED };
 
 export const ready = (number: number): PullRequest => ({ ...pull(number), checks: PASSED });
 
-type Numbers = Ref.Ref<readonly number[]>;
+export type Numbers = Ref.Ref<readonly number[]>;
 
 export type Calls = Readonly<{
   abandoned: Ref.Ref<readonly string[]>;
