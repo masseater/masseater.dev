@@ -13,7 +13,7 @@ const FIRST = 0;
 const NODES = "#ui, #ui *, #showui, #cam";
 const MESSAGE = "obsmsg";
 
-type Pair = readonly [string, string];
+export type Pair = readonly [string, string];
 
 export interface PanelShot {
   readonly nodes: readonly string[];

@@ -32,8 +32,8 @@ export interface Tuning {
   readonly shapes: Shapes;
 }
 
-type Names = Readonly<Record<string, string>>;
-type Numbers = Readonly<Record<string, number>>;
+export type Names = Readonly<Record<string, string>>;
+export type Numbers = Readonly<Record<string, number>>;
 
 export const PHYS_NAMES = { gain: "gain", stiffness: "k", damping: "c" } as const;
 export const SHAPE_NAMES = { open: "open", width: "width", offset: "y" } as const;

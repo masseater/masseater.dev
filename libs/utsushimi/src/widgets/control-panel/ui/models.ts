@@ -1,13 +1,13 @@
 import { Array as Arr, Effect, Option, Record as Rec, Schema, pipe } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
 
+import { KEPT_QUERY } from "#/shared/config/index.ts";
 import type { PanelParts } from "#/widgets/control-panel/model/parts.ts";
 
 import { Dom } from "./dom.ts";
 
 const MODEL_NAME = /^[\w-]+$/u;
 const ENOUGH = 2;
-const KEPT = ["hair", "bg", "assets"] as const;
 
 const Entry = Schema.Struct({ name: Schema.String, label: Schema.optional(Schema.String) });
 
@@ -38,7 +38,7 @@ const listOf = (
 const reopen = (parts: PanelParts, model: string): void => {
   const query = new URLSearchParams();
   query.set("model", model);
-  for (const key of KEPT) {
+  for (const key of KEPT_QUERY) {
     for (const value of Option.toArray(Rec.get(parts.query.kept, key))) {
       query.set(key, value);
     }

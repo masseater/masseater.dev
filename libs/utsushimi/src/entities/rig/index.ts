@@ -38,7 +38,6 @@ export type {
   EyeTune,
   ParamKey,
   Params,
-  Range,
   ShapeKnob,
   Tune,
   UserTaste,

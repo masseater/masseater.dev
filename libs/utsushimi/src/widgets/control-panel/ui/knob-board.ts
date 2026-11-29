@@ -21,7 +21,7 @@ export class KnobBoard<Key extends string> {
     const built: Slider[] = [];
     for (const [key, spec] of specs) {
       const handle = Sliders.slider(root, spec, {
-        value: this.#knobs.values[key],
+        value: this.#knobs.read(key),
         change: (value) => {
           this.#knobs.set(key, value);
           this.#save();
@@ -44,6 +44,6 @@ export class KnobBoard<Key extends string> {
   };
 
   public readonly reset = (keys: readonly Key[]): void => {
-    this.resetTo(keys, (key) => this.#knobs.defaults[key]);
+    this.resetTo(keys, this.#knobs.base);
   };
 }

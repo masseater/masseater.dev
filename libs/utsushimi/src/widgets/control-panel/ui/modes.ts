@@ -20,18 +20,21 @@ const STATUS = {
 const NEUTRAL = "通常";
 const LIVE: readonly Mode[] = ["mouse", "camera", "demo"];
 
+const fail = (parts: PanelParts, view: PanelView, reason: string): void => {
+  if (parts.director.mode === "camera") {
+    parts.director.setMode("mouse");
+  }
+  view.status(`${STATUS.failed}${reason}`);
+};
+
 const settle =
   (parts: PanelParts, view: PanelView) =>
   (started: CameraStart): void => {
-    const camera = parts.director.mode === "camera";
     if (started.state === "failed") {
-      if (camera) {
-        parts.director.setMode("mouse");
-      }
-      view.status(`${STATUS.failed}${started.reason}`);
+      fail(parts, view, started.reason);
       return;
     }
-    if (started.state === "ready" && camera) {
+    if (started.state === "ready" && parts.director.mode === "camera") {
       view.camera.style.display = "block";
       view.status(STATUS.tracking);
     }

@@ -1,4 +1,4 @@
-import { Option, Record as Rec } from "effect";
+import { Option, Record as Rec, Struct } from "effect";
 
 import type { Bounds } from "#/entities/rig/index.ts";
 import type { Knobs } from "#/shared/lib/knobs.ts";
@@ -12,7 +12,8 @@ const fill = <Key extends string, Bounded extends Key>(
   for (const key of Rec.keys(bounds)) {
     const found = Rec.get(values, key);
     if (Option.isSome(found)) {
-      knobs.set(key, Num.clamp(found.value, bounds[key].min, bounds[key].max));
+      const { min, max } = Struct.get<Readonly<Record<Bounded, Bounds>>, Bounded>(key)(bounds);
+      knobs.set(key, Num.clamp(found.value, min, max));
     }
   }
 };

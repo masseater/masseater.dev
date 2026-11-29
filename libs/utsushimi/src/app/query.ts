@@ -3,6 +3,7 @@ import { Array as Arr, Option, Record as Rec, Schema, String as Str, pipe } from
 import { EYE_TUNE_TABLE, PARAM_TABLE, TUNE_TABLE } from "#/entities/rig/index.ts";
 import type { Mode } from "#/features/drive-avatar/index.ts";
 import type { Table } from "#/features/keep-settings/index.ts";
+import { KEPT_QUERY } from "#/shared/config/index.ts";
 import { VOWELS } from "#/shared/lib/vowels.ts";
 import type { Vowel } from "#/shared/lib/vowels.ts";
 
@@ -36,7 +37,6 @@ export interface ViewerQuery {
 }
 
 const DEFAULT = { model: "kurage02", assets: "/", mode: "mouse" } as const;
-const KEPT = ["hair", "bg", "assets"] as const;
 const SetSchema = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
 
 const UNSAFE_NAME = /[^\w-]/gu;
@@ -55,7 +55,7 @@ const setOf = (query: URLSearchParams): Table =>
 
 const keptOf = (query: URLSearchParams): Readonly<Record<string, string>> =>
   pipe(
-    KEPT,
+    KEPT_QUERY,
     Arr.flatMap((key) =>
       Arr.fromOption(Option.map(textOf(query, key), (value) => [key, value] as const)),
     ),

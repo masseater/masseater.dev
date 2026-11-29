@@ -74,24 +74,33 @@ const typing = (target: EventTarget | null): boolean => {
   return target instanceof HTMLElement && TYPING.has(target.tagName);
 };
 
+const held = (event: KeyboardEvent): boolean =>
+  event.ctrlKey || event.altKey || event.metaKey || typing(event.target);
+
+const pressDigit = (parts: PanelParts, root: ParentNode, key: string): void => {
+  const found = pipe(
+    Dom.all(root, "#exprs .favs button", HTMLElement),
+    Arr.get((Number(key) + SHIFT) % KEYS),
+  );
+  for (const button of Option.toArray(found)) {
+    parts.director.express(button.dataset["name"] ?? "");
+  }
+};
+
+const press = (parts: PanelParts, root: ParentNode, key: string): void => {
+  if (Str.toLowerCase(key) === "h") {
+    toggleUi();
+    return;
+  }
+  if (DIGIT.test(key)) {
+    pressDigit(parts, root, key);
+  }
+};
+
 const wireKeys = (parts: PanelParts, root: ParentNode): void => {
   globalThis.addEventListener("keydown", (event) => {
-    if (event.ctrlKey || event.altKey || event.metaKey || typing(event.target)) {
-      return;
-    }
-    if (event.key === "h" || event.key === "H") {
-      toggleUi();
-      return;
-    }
-    if (!DIGIT.test(event.key)) {
-      return;
-    }
-    const found = pipe(
-      Dom.all(root, "#exprs .favs button", HTMLElement),
-      Arr.get((Number(event.key) + SHIFT) % KEYS),
-    );
-    for (const button of Option.toArray(found)) {
-      parts.director.express(button.dataset["name"] ?? "");
+    if (!held(event)) {
+      press(parts, root, event.key);
     }
   });
 };

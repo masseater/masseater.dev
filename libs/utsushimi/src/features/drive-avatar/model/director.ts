@@ -65,18 +65,22 @@ export class Director {
   };
 
   public readonly setMode = (mode: Mode): void => {
-    if (this.#mode === "demo" && mode !== "demo") {
-      this.express(NEUTRAL);
-    }
+    this.#leave(mode);
     this.#mode = mode;
-    if (mode !== "manual") {
-      this.#lastLive = mode;
-    }
     this.#idle = !(mode === "manual" && this.#fixed);
     for (const listener of this.#listeners) {
       listener(mode);
     }
     this.#inputs.enter(mode);
+  };
+
+  readonly #leave = (mode: Mode): void => {
+    if (this.#mode === "demo" && mode !== "demo") {
+      this.express(NEUTRAL);
+    }
+    if (mode !== "manual") {
+      this.#lastLive = mode;
+    }
   };
 
   public readonly watchMode = (listener: (mode: Mode) => void): void => {

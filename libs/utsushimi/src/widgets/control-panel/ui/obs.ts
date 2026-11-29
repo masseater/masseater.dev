@@ -25,8 +25,8 @@ const changed = <Key extends string, Named extends Key>(
 ): Numbers =>
   pipe(
     Rec.toEntries(names),
-    Arr.filter(([key]) => Math.abs(knobs.values[key] - knobs.defaults[key]) > SAME),
-    Arr.map(([key, name]) => [name, Num.round3(knobs.values[key])] as const),
+    Arr.filter(([key]) => Math.abs(knobs.read(key) - knobs.base(key)) > SAME),
+    Arr.map(([key, name]) => [name, Num.round3(knobs.read(key))] as const),
     Rec.fromEntries,
   );
 

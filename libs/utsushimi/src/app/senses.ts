@@ -12,7 +12,7 @@ const FRAME_RATE = 60;
 const FRAME = ONE / FRAME_RATE;
 const TRACKER = { wasm: "mediapipe-wasm", model: "face_landmarker.task" };
 
-type CameraState = "idle" | "starting" | "ready";
+type CameraState = "off" | "starting" | "ready";
 
 interface Hearing {
   readonly microphone: Microphone;
@@ -37,7 +37,7 @@ export class Senses implements SenseControls {
   #hearing = Option.none<Hearing>();
   #reading = Option.none<LipReading>();
   #face = Option.none<(time: number) => Option.Option<FaceReading>>();
-  #camera: CameraState = "idle";
+  #camera: CameraState = "off";
   #dt = FRAME;
 
   public constructor(
@@ -117,7 +117,7 @@ export class Senses implements SenseControls {
       ),
       Effect.match({
         onFailure: (error): CameraStart => {
-          this.#camera = "idle";
+          this.#camera = "off";
           return { state: "failed", reason: error.reason };
         },
         onSuccess: ([tracker]): CameraStart => {
