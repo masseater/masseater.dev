@@ -3,6 +3,7 @@ import { Array as Arr, Duration, Effect, Option, Schedule, String as Str, pipe }
 import { OWNER } from "#/entities/credential/index.ts";
 import type { Found } from "#/features/land-queued-pulls/model/gateway.ts";
 import type { PullRequest } from "#/features/land-queued-pulls/model/pull-request.ts";
+import { squashBody } from "#/features/land-queued-pulls/model/squash-message.ts";
 
 import { PAGE_SIZE, info, warn } from "./scope.ts";
 import type { Scope } from "./scope.ts";
@@ -127,16 +128,38 @@ export const updateBranch = ({ scope, found }: Reported): Effect.Effect<void> =>
     Effect.catchCause((cause) => Effect.logWarning("queue.update_branch_failed", cause)),
   );
 
-export const merge = ({ scope, pull }: Moved): Effect.Effect<Option.Option<string>> =>
+const commitMessages = ({ scope, pull }: Moved): Effect.Effect<readonly string[]> =>
   Effect.promise(() =>
-    scope.client.rest.pulls.merge({
+    scope.client.rest.pulls.listCommits({
       owner: OWNER,
       repo: scope.repo,
       pull_number: pull.number,
-      merge_method: SQUASH,
-      sha: pull.head,
+      per_page: PAGE_SIZE,
     }),
   ).pipe(
+    Effect.map(({ data }) =>
+      pipe(
+        data,
+        Arr.map(({ commit }) => commit.message),
+      ),
+    ),
+  );
+
+export const merge = ({ scope, pull }: Moved): Effect.Effect<Option.Option<string>> =>
+  commitMessages({ scope, pull }).pipe(
+    Effect.flatMap((messages) =>
+      Effect.promise(() =>
+        scope.client.rest.pulls.merge({
+          owner: OWNER,
+          repo: scope.repo,
+          pull_number: pull.number,
+          merge_method: SQUASH,
+          sha: pull.head,
+          commit_title: `${pull.title} (#${String(pull.number)})`,
+          commit_message: squashBody(messages),
+        }),
+      ),
+    ),
     Effect.retry({ schedule: Schedule.spaced(PACE), times: MERGE_RETRIES }),
     Effect.map(({ data }) => Option.some(data.sha)),
     Effect.catchCause((cause) =>
