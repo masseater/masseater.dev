@@ -11,7 +11,9 @@ export const alchemyTasks = {
   destroy: { command: `${PODMAN} alchemy destroy`, cache: false },
 } satisfies Tasks;
 
-export const deployTo = (stage: "prod" | "production"): { command: string; cache: false } => ({
+type Stage = "prod" | "production";
+
+export const deployTo = (stage: Stage): { command: string; cache: false } => ({
   command: `${PODMAN} alchemy deploy --stage ${stage} --yes`,
   cache: false,
 });
@@ -42,7 +44,7 @@ export const servesPage = ({ url, marker }: Readonly<{ url: string; marker: stri
 export const deployCheckedBy = ({
   stage,
   checks,
-}: Readonly<{ stage: "prod" | "production"; checks: readonly [string, ...string[]] }>): {
+}: Readonly<{ stage: Stage; checks: readonly [string, ...string[]] }>): {
   command: string;
   cache: false;
 } => ({
