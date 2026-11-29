@@ -7,6 +7,7 @@ import { FetchHttpClient } from "effect/http";
 const retireWorker = Effect.gen(function* retireWorker() {
   const accountId = yield* Config.String("CLOUDFLARE_ACCOUNT_ID");
   const worker = yield* Config.String("WORKER");
+  const keepScript = yield* Config.Boolean("KEEP_SCRIPT").pipe(Config.withDefault(false));
   const domains = yield* listDomains({ accountId, service: worker });
   yield* Effect.forEach(
     domains.result,
@@ -16,8 +17,10 @@ const retireWorker = Effect.gen(function* retireWorker() {
       ),
     { concurrency: 1, discard: true },
   );
-  yield* deleteScript({ accountId, scriptName: worker, force: true });
-  yield* Console.log(`deleted worker ${worker}`);
+  yield* deleteScript({ accountId, scriptName: worker, force: true }).pipe(
+    Effect.andThen(Console.log(`deleted worker ${worker}`)),
+    Effect.when(Effect.succeed(!keepScript)),
+  );
 });
 
 const services = CredentialsFromEnv.pipe(Layer.provideMerge(FetchHttpClient.layer));

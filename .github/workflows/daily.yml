@@ -72,16 +72,17 @@ jobs:
           key: persist-${{ matrix.package.key }}-${{ github.run_id }}
           restore-keys: |
             persist-${{ matrix.package.key }}-
-      - run: vp run --filter "./$DIRECTORY" daily
+      - id: daily
+        run: vp run --filter "./$DIRECTORY" daily
         env:
           DIRECTORY: ${{ matrix.package.directory }}
           ITEM: ${{ matrix.package.item }}
           JOB_INDEX: ${{ strategy.job-index }}
           GH_TOKEN: ${{ github.token }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-      - if: matrix.package.deploy
+      - if: matrix.package.deploy && steps.daily.outputs.deploy != 'false'
         uses: masseater/typescript-template/.github/actions/credentials@9ecb0fb2417f850c05a91c5af4703b4f1380a028
-      - if: matrix.package.deploy
+      - if: matrix.package.deploy && steps.daily.outputs.deploy != 'false'
         run: vp run --filter "./$DIRECTORY" daily:deploy
         env:
           DIRECTORY: ${{ matrix.package.directory }}

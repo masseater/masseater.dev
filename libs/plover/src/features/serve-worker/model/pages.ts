@@ -5,12 +5,13 @@ import { layerHttp } from "@effect/ui/html/HtmlServerHttp";
 import type { Layer } from "effect";
 import type { HttpRouter } from "effect/http";
 
+import type { ReactiveServices } from "#/shared/atom/index.ts";
 import { template } from "#/shared/implementations/index.ts";
 import type { Needs, ServerOut } from "#/shared/model/index.ts";
 import { base } from "#/shared/remotes/index.ts";
 
 /** @stability experimental */
-export type ServerServices = Html.Host | Router.Services | ServerOut | Needs;
+export type ServerServices = Html.Host | Router.Services | ServerOut | Needs | ReactiveServices;
 
 /** @stability experimental */
 export interface Pages<

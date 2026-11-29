@@ -1,8 +1,9 @@
 import {
   alchemyTasks,
   d1Tasks,
-  deployTo,
+  deployCheckedBy,
   rejectsUnauthenticated,
+  servesPage,
 } from "@masseater.dev/cloudflare-account/run-tasks";
 import tailwindcss from "@tailwindcss/vite";
 import { devtools } from "@tanstack/devtools-vite";
@@ -14,7 +15,7 @@ import { lapse } from "lapse";
 import { defineConfig } from "vite-plus";
 import type { PluginOption, UserConfig } from "vite-plus";
 
-import { MCP_URL, PUBLIC_APP } from "./src/shared/config/index.ts";
+import { MCP_URL, PUBLIC_APP, SITE_ORIGIN } from "./src/shared/config/index.ts";
 
 const PUBLIC_MODE = "public";
 
@@ -71,10 +72,14 @@ const appConfig = (mode: string): UserConfig => ({
   run: {
     tasks: {
       ...alchemyTasks,
-      "deploy:production": {
-        command: [deployTo("production").command, rejectsUnauthenticated(MCP_URL)],
-        cache: false,
-      },
+      "deploy:production": deployCheckedBy({
+        stage: "production",
+        checks: [
+          servesPage({ url: `${SITE_ORIGIN}/`, marker: 'property="og:title"' }),
+          servesPage({ url: `${SITE_ORIGIN}/data/home.json`, marker: '"stats"' }),
+          rejectsUnauthenticated(MCP_URL),
+        ],
+      }),
       verify: { command: [], dependsOn: ["auth:check"] },
       ...d1Tasks,
       "auth:generate":

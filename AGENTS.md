@@ -12,6 +12,7 @@ The base stack is TypeScript 7, Effect, Alchemy and Cloudflare.
 
 - `vp run verify` runs every check in this repository. The pre-push hook runs the same checks.
 - To run one test, run `vp test run <file>` in that package's directory.
+- After a change, run `vp test run --since-last-run` at the repository root to run only the tests the change affects. The stop hook runs the whole suite through `vp run verify`.
 
 ## Rules
 

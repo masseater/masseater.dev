@@ -1,15 +1,15 @@
 import type { Router, View } from "@effect/ui";
 import { Layer, Option, pipe } from "effect";
 
+import { registryLayer } from "#/shared/atom/index.ts";
 import { implementations } from "#/shared/implementations/index.ts";
 import type { Needs } from "#/shared/model/index.ts";
 
 import { workerOf } from "./declaration.ts";
 import type { PloverWorker } from "./declaration.ts";
+import { frameworkLayer } from "./framework-layer.ts";
 import { pagesLayer } from "./pages.ts";
 import type { Pages } from "./pages.ts";
-import { rpcLayer } from "./rpc-layer.ts";
-import { telemetryLayer } from "./telemetry.ts";
 
 /** @stability experimental */
 export interface ServerOptions<
@@ -38,9 +38,9 @@ export const server = <
   options: ServerOptions<Name, Model, Msg, Events, Elements, Routes, LayerError>,
 ): PloverWorker => {
   const pages = pipe(Option.fromNullishOr(options.pages), Option.map(pagesLayer), Option.toArray);
-  const served = Layer.mergeAll(Layer.empty, ...implementations);
+  const served = Layer.mergeAll(registryLayer, ...implementations);
   return workerOf(
-    Layer.mergeAll(rpcLayer, telemetryLayer, ...pages).pipe(
+    Layer.mergeAll(frameworkLayer, ...pages).pipe(
       Layer.provide(served),
       Layer.provide(options.layer),
       Layer.orDie,

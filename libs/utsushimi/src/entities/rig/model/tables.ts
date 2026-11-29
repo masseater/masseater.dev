@@ -2,9 +2,12 @@ import { Option, Record as Rec, pipe } from "effect";
 
 import { Num } from "#/shared/lib/num.ts";
 
-export interface Range {
+export interface Bounds {
   readonly min: number;
   readonly max: number;
+}
+
+export interface Range extends Bounds {
   readonly def: number;
 }
 
@@ -92,6 +95,21 @@ export const USER_TABLE = {
 } as const satisfies Readonly<Record<string, Range>>;
 
 export type UserTaste = Readonly<Record<keyof typeof USER_TABLE, number>>;
+
+export const PHYS_TABLE = {
+  gain: { min: 0, max: 3 },
+  stiffness: { min: 15, max: 300 },
+  damping: { min: 0.5, max: 25 },
+  taste: { min: 0, max: 2 },
+} as const satisfies Readonly<Record<string, Bounds>>;
+
+export const SHAPE_TABLE = {
+  open: { min: 0.4, max: 1.6 },
+  width: { min: 0.6, max: 1.4 },
+  offset: { min: -1, max: 1 },
+} as const satisfies Readonly<Record<string, Bounds>>;
+
+export type ShapeKnob = keyof typeof SHAPE_TABLE;
 
 export type Overrides = Readonly<Record<string, number>>;
 

@@ -1,4 +1,4 @@
-import { Array as Arr, Option, Record as Rec, pipe } from "effect";
+import { Array as Arr, Option, pipe } from "effect";
 
 import {
   Eye,
@@ -8,10 +8,8 @@ import {
   KeyEyeBuild,
   KeyMouth,
   KeyMouths,
-  shapeModOf,
 } from "#/entities/rig/index.ts";
-import type { AvatarSpec, EyeSide, Group, Head, Layer, VowelShape } from "#/entities/rig/index.ts";
-import { VOWELS } from "#/shared/lib/vowels.ts";
+import type { AvatarSpec, EyeSide, Group, Head, Layer, ShapeMod } from "#/entities/rig/index.ts";
 
 export interface FaceFeatures {
   readonly eyes: Readonly<Record<EyeSide, Eye>>;
@@ -25,6 +23,7 @@ export interface FeatureSource {
   readonly head: Head;
   readonly spec: AvatarSpec;
   readonly byName: ReadonlyMap<string, Layer>;
+  readonly mouthShapes: ReadonlyMap<string, ShapeMod>;
 }
 
 const NO_SHARP = 0;
@@ -65,21 +64,8 @@ const eyeOf = (source: FeatureSource, side: EyeSide): Option.Option<Eye> => {
   );
 };
 
-const vowelShapeOf = (spec: AvatarSpec, vowel: string): VowelShape =>
-  pipe(
-    Option.fromNullishOr(spec.keyMouthShapes),
-    Option.flatMap(Rec.get(vowel)),
-    Option.getOrElse(() => ({})),
-  );
-
 const keyMouthOf = (source: FeatureSource, group: Group): Option.Option<KeyMouth> => {
   const quads = KeyMouths.quadsOf(source.spec, source.byName);
-  const mods = new Map(
-    pipe(
-      VOWELS,
-      Arr.map((vowel) => [vowel, shapeModOf(vowelShapeOf(source.spec, vowel))] as const),
-    ),
-  );
   return pipe(
     quads,
     Arr.findFirst((quad) => quad.name === "closed"),
@@ -90,7 +76,7 @@ const keyMouthOf = (source: FeatureSource, group: Group): Option.Option<KeyMouth
           closed,
           group,
           sharp: source.spec.mouthKeySharp ?? NO_SHARP,
-          mods,
+          mods: source.mouthShapes,
         }),
     ),
   );

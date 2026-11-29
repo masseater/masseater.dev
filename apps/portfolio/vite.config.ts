@@ -58,7 +58,7 @@ export default defineConfig({
       },
       build: {
         command:
-          "vp build && intent-book node_modules/@r_masseater/* ../../node_modules/@r_masseater/* --out dist/package-docs --no-landing && rm dist/package-docs/.intent-book && cp -R dist/package-docs/. dist/client/ && rm -r dist/package-docs && sequoia inject",
+          "vp build && intent-book node_modules/@r_masseater/* ../../node_modules/@r_masseater/* ../../libs/plover --out dist/package-docs --no-landing && rm dist/package-docs/.intent-book && cp -R dist/package-docs/. dist/client/ && rm -r dist/package-docs && sequoia inject",
         cache: LOCKED,
       },
       ...d1Tasks,

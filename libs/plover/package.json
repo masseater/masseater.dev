@@ -13,13 +13,14 @@
   },
   "files": [
     "src",
-    "skills/build-plover-app"
+    "skills"
   ],
   "type": "module",
   "imports": {
     "#/*": "./src/*"
   },
   "exports": {
+    "./atom": "./src/app/atom.ts",
     "./client": "./src/app/client.ts",
     "./worker": "./src/app/worker.ts",
     "./vite": "./src/app/vite.ts",
