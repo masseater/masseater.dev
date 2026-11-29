@@ -9,7 +9,6 @@ export { traceOf } from "./model/trace.ts";
 export type { Trace, Phase, Answer, Row } from "./model/trace.ts";
 /** @stability experimental */
 export { inspectEvents } from "./api/inspect-events.ts";
-export type { Request } from "./api/inspect-events.ts";
 export { MAX_CHARS, MODELS } from "./model/models.ts";
 export { COUNT, DOLLARS, PERCENT } from "./model/format.ts";
 export { logOf } from "./model/log.ts";

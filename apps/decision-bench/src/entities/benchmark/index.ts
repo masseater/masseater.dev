@@ -22,5 +22,4 @@ export { METRIC_NAMES } from "./model/metric-names.ts";
 export { ModelName } from "./ui/model-name.ts";
 /** @stability experimental */
 export { TaskCharts } from "./ui/charts/task-charts.ts";
-export type { ChartHovers } from "./ui/charts/task-charts.ts";
 export { notesOf } from "./ui/task-notes.ts";
