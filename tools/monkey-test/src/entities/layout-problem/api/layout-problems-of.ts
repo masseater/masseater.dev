@@ -1,7 +1,7 @@
 import { Effect, Schema } from "effect";
 import type { Page } from "playwright";
 
-import { layoutScript } from "#/features/probe-layout/model/layout-script.ts";
+import { layoutScript } from "#/entities/layout-problem/model/layout-script.ts";
 import { inBrowser } from "#/shared/lib/browser.ts";
 
 const Problems = Schema.Array(Schema.String);

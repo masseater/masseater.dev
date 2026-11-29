@@ -22,9 +22,9 @@ const ZERO_WIDTH_RUN = 400;
 const PROSE_WORDS = 3000;
 const BACKSLASHES = 300;
 const JAPANESE_RUN = 60;
-const ZERO_WIDTH = "​";
-const RTL_OVERRIDE = "‮";
-const POP_DIRECTION = "‬";
+const ZERO_WIDTH = "\u200B";
+const RTL_OVERRIDE = "\u202E";
+const POP_DIRECTION = "\u202C";
 const SCRIPT_SCHEME = Arr.join(["java", "script:"], "");
 
 const repeated = (unit: string, count: number): string => Str.repeat(count)(unit);

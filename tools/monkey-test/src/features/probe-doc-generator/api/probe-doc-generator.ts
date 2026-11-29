@@ -14,12 +14,12 @@ import type { ChildProcessSpawner } from "effect/process";
 
 import { findingOf } from "#/entities/finding/index.ts";
 import type { Finding } from "#/entities/finding/index.ts";
+import { detailOf, groupProblems } from "#/entities/layout-problem/index.ts";
+import { installPublished } from "#/entities/published-package/index.ts";
+import type { PublishedBin } from "#/entities/published-package/index.ts";
 import { probeBuiltSite } from "#/features/probe-doc-generator/api/probe-site.ts";
 import { chooseDocPages, pagesOfSite } from "#/features/probe-doc-generator/model/doc-pages.ts";
 import { hostilePackagesOf } from "#/features/probe-doc-generator/model/hostile-packages.ts";
-import { detailOf, groupProblems } from "#/features/probe-layout/index.ts";
-import { installPublished } from "#/features/probe-published-cli/index.ts";
-import type { PublishedBin } from "#/features/probe-published-cli/index.ts";
 import { launchBrowser } from "#/shared/lib/browser.ts";
 import { runProcess } from "#/shared/lib/run-process.ts";
 

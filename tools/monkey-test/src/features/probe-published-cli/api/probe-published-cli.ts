@@ -1,6 +1,6 @@
 import { Array as Arr, Effect, pipe } from "effect";
 
-import type { PublishedBin } from "#/features/probe-published-cli/model/bins.ts";
+import type { PublishedBin } from "#/entities/published-package/index.ts";
 
 import { probeInstalledPackage } from "./probe-package.ts";
 

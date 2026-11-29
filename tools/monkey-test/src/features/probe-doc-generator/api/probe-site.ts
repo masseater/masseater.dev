@@ -9,14 +9,14 @@ import {
 } from "effect";
 import type { Browser, Page } from "playwright";
 
+import { layoutProblemsOf } from "#/entities/layout-problem/index.ts";
+import type { LayoutProblem } from "#/entities/layout-problem/index.ts";
 import {
   dialogScript,
   navigationScript,
   NARROW_LIMIT,
   SEARCH_QUERY_LENGTH,
 } from "#/features/probe-doc-generator/model/shell-script.ts";
-import { layoutProblemsOf } from "#/features/probe-layout/index.ts";
-import type { LayoutProblem } from "#/features/probe-layout/index.ts";
 import { inBrowser } from "#/shared/lib/browser.ts";
 import { SERVED_ORIGIN, serveDirectory } from "#/shared/lib/serve-directory.ts";
 

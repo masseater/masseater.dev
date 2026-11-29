@@ -1,8 +1,8 @@
 import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
-import { ManifestSchema, publishedBinOf } from "#/features/probe-published-cli/model/bins.ts";
-import type { PublishedBin } from "#/features/probe-published-cli/model/bins.ts";
+import { ManifestSchema, publishedBinOf } from "#/entities/published-package/index.ts";
+import type { PublishedBin } from "#/entities/published-package/index.ts";
 
 const REGISTRY = "https://registry.npmjs.org";
 const MAINTAINER = "r_masseater";
