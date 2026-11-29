@@ -3,8 +3,9 @@ import { HtmlHead } from "@effect/ui/html";
 import { siteHead } from "@masseater.dev/effect-ui";
 
 import { NOT_FOUND } from "#/pages/not-found/index.ts";
-import { AppRoute, SITE_NAME } from "#/shared/config/index.ts";
-import type { AppRouteType } from "#/shared/config/index.ts";
+import { SITE_NAME } from "#/shared/config/index.ts";
+import { AppRoute } from "#/shared/routes/index.ts";
+import type { AppRouteType } from "#/shared/routes/index.ts";
 
 const SEPARATOR = " | ";
 

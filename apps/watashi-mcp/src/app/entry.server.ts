@@ -1,7 +1,7 @@
 import { server } from "@masseater.dev/plover/worker";
 import { Layer } from "effect";
 
-import { AppRoute } from "#/shared/config/index.ts";
+import { AppRoute } from "#/shared/routes/index.ts";
 
 import { App } from "./app.ts";
 import { watashiHttp } from "./http.server.ts";

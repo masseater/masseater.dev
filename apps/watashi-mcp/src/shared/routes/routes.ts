@@ -1,7 +1,7 @@
 import { Route } from "@effect/ui";
 import { CONSENT_SEARCH } from "@masseater.dev/owner-auth/ui";
 
-import { CONSENT_PATH, SIGN_IN_PATH } from "./site.ts";
+import { CONSENT_PATH, SIGN_IN_PATH } from "#/shared/config/index.ts";
 
 /** @stability experimental */
 export const AppRoute = Route.union({
