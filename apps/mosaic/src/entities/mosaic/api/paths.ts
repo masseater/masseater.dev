@@ -1,5 +1,5 @@
 import type { Candidates, PublishedMosaic, Tiles } from "@thumb-mosaic/mosaic";
-import { manifestPath, slugPath, versionPath } from "@thumb-mosaic/mosaic";
+import { slugPath, versionPath } from "@thumb-mosaic/mosaic";
 import { Array, Option, pipe } from "effect";
 
 export type Mosaic = typeof PublishedMosaic.Type;
@@ -13,8 +13,6 @@ export interface VariantFile {
 }
 
 const MISSING = "";
-
-export const mosaicPath = (slug: string): string => manifestPath(slug);
 
 export const candidatesPath = ({ slug, mosaic }: Omit<VariantFile, "variant">): string =>
   `${slugPath(slug)}/${mosaic.candidates}`;

@@ -9,7 +9,7 @@ import { LoadTiles, LoadVisit } from "#/entities/mosaic/index.ts";
 import type { ViewerRequestValue } from "#/entities/mosaic/index.ts";
 
 import { MosaicLoading, MosaicStatus } from "./mosaic-loading.ts";
-import type { MosaicMessageValue } from "./mosaic-message.ts";
+import type { MosaicMessageValue, ViewerStatus } from "./mosaic-message.ts";
 import { MosaicStage } from "./mosaic-stage.ts";
 import { overlayState, visitResult } from "./mosaic-state.ts";
 
@@ -22,7 +22,7 @@ export const DataLayer = Layer.mergeAll(LoadVisit.layer, LoadTiles.layer).pipe(
 
 /** @stability experimental */
 export type BodyModel = Readonly<{
-  status: "empty" | "loading" | "ready";
+  status: typeof ViewerStatus.Type;
   selection: Option.Option<number>;
   arrived: boolean;
   search: string;
