@@ -99,7 +99,8 @@ export type Yard = Readonly<{ group: Group; props: readonly Object3D[] }>;
 export const createYard = (terrain: Terrain, paints: Paints): Yard => {
   const poles = pipe(yard.poles, Arr.map(poleOf(terrain, paints)), Arr.getSomes);
   const stacks = pipe(yard.stacks, Arr.map(stackOf(terrain, paints)), Arr.getSomes);
+  const fence = fenceOf(terrain, paints);
   const group = new Group();
-  group.add(...poles, ...stacks, ...fenceOf(terrain, paints));
-  return { group, props: [...poles, ...stacks] };
+  group.add(...poles, ...stacks, ...fence);
+  return { group, props: [...poles, ...stacks, ...fence] };
 };

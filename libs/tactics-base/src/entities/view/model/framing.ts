@@ -2,6 +2,7 @@ import { MathUtils, Vector2, Vector3 } from "three";
 import type { PerspectiveCamera } from "three";
 
 import type { Fog } from "#/entities/screen/@x/view.ts";
+import { sightOf } from "#/shared/lib/sight.ts";
 
 export type Framing = Readonly<{
   yaw: number;
@@ -39,16 +40,6 @@ export const bounded = (framing: Framing, aspect: number): Framing => {
     zoom: MathUtils.clamp(framing.zoom, ZOOM.near, Math.min(ZOOM.far, ZOOM.fit / aspect)),
     focus: focus.set(flat.x, EYE, flat.y),
   };
-};
-
-const sightOf = ({ yaw, pitch }: Framing): Vector3 => {
-  const turn = MathUtils.degToRad(yaw);
-  const tilt = MathUtils.degToRad(pitch);
-  return new Vector3(
-    Math.cos(tilt) * Math.sin(turn),
-    Math.sin(tilt),
-    Math.cos(tilt) * Math.cos(turn),
-  );
 };
 
 export const distanceOf = ({ zoom, fov }: Framing): number =>

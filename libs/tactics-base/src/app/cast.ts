@@ -12,6 +12,7 @@ import {
   labelOf,
   slotsFor,
   SPARES,
+  VOXEL,
 } from "#/entities/unit/index.ts";
 import type { Rig, UnitKind } from "#/entities/unit/index.ts";
 import { hash } from "#/shared/lib/hash.ts";
@@ -21,9 +22,8 @@ import type { Paints } from "#/shared/lib/paints.ts";
 
 import type { Brief, FacilityBrief } from "./brief.ts";
 
-export type Target = Readonly<{
+export type Mark = Readonly<{
   id: string;
-  form: "facility" | "unit";
   label: string;
   name: string;
   description: string;
@@ -32,9 +32,15 @@ export type Target = Readonly<{
   root: Object3D;
   at: Vector3;
   height: number;
+  reach: number;
+  body: Readonly<{ height: number; width: number }>;
 }>;
 
-export type Member = Readonly<{ target: Target; rig: Rig }>;
+export type Target =
+  | (Mark & Readonly<{ form: "facility"; kind: FacilityKind }>)
+  | (Mark & Readonly<{ form: "unit"; kind: UnitKind }>);
+
+export type Member = Readonly<{ target: Target; rig: Rig; face: number; phase: number }>;
 
 export type Post = Readonly<{ target: Target; plant: Plant; idle: (beat: Beat) => void }>;
 
@@ -43,8 +49,10 @@ export type Stage = Readonly<{ terrain: Terrain; paints: Paints }>;
 const FACE = { front: 0.49, sway: 0.9, salt: 3, half: 0.5 } as const;
 const UNIT_HEIGHT = 1.9;
 const LEAD = 0;
-const WHOLE = 1;
-const SPARE = { x: 0.45, y: 0.08, depth: -0.35, turn: -0.3 } as const;
+const OWN_CELL = 1;
+const WORLD_PACE = 1;
+const PHASE = { step: 13, shift: 5, salt: 77 } as const;
+const BODY = { lead: 17, crew: 15, slim: 0 } as const;
 
 const kindOf = (kind: string): UnitKind => {
   if (isUnitKind(kind)) {
@@ -80,16 +88,26 @@ const faceOf = (index: number): number => {
   return FACE.front + (hash(index, FACE.salt) - FACE.half) * FACE.sway;
 };
 
+const bodyOf = (kind: UnitKind): Mark["body"] => {
+  if (kind === "lead") {
+    return { height: BODY.lead * VOXEL, width: BODY.slim };
+  }
+  return { height: BODY.crew * VOXEL, width: BODY.slim };
+};
+
 const enlist =
   (paints: Paints) =>
   (recruit: Recruit, at: Vector3, index: number): Member => {
     const rig = createRig(recruit.kind, paints);
     const id = `unit:${index}`;
+    const face = faceOf(index);
     rig.root.position.copy(at);
-    rig.root.rotation.y = faceOf(index);
+    rig.root.rotation.y = face;
     rig.root.add(hitBoxOf(id));
     return {
       rig,
+      face,
+      phase: hash(index * PHASE.step + PHASE.shift, PHASE.salt),
       target: {
         ...recruit,
         id,
@@ -99,6 +117,8 @@ const enlist =
         root: rig.root,
         at,
         height: UNIT_HEIGHT,
+        reach: OWN_CELL,
+        body: bodyOf(recruit.kind),
       },
     };
   };
@@ -114,16 +134,6 @@ export const muster = (brief: Brief, layout: Layout, world: Stage): readonly Mem
   );
 };
 
-const spareOf = (plant: Plant, paints: Paints): void => {
-  if (plant.kind === "hangar") {
-    const spare = createRig("template", paints).root;
-    spare.position.set(SPARE.x, SPARE.y, SPARE.depth);
-    spare.rotation.y = SPARE.turn;
-    spare.scale.setScalar(WHOLE / specOf("hangar").scale);
-    plant.group.add(spare);
-  }
-};
-
 const station =
   (terrain: Terrain, paints: Paints) =>
   (brief: FacilityBrief): Option.Option<Post> => {
@@ -134,14 +144,14 @@ const station =
       plant.group.position.copy(at);
       plant.group.rotation.y = Math.atan2(-at.x, -at.z);
       plant.group.add(plantHit(brief.kind, id));
-      spareOf(plant, paints);
       plant.group.updateMatrixWorld(true);
       return {
         plant,
-        idle: idleOf(plant),
+        idle: idleOf(plant, WORLD_PACE),
         target: {
           id,
           form: "facility",
+          kind: brief.kind,
           label: spec.label,
           name: brief.name,
           description: brief.description,
@@ -150,6 +160,8 @@ const station =
           root: plant.group,
           at,
           height: plant.height,
+          reach: spec.reach,
+          body: plant,
         },
       };
     });

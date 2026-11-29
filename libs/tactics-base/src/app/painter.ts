@@ -1,48 +1,40 @@
-import { PerspectiveCamera } from "three";
-
-import { aimSun, moodAt, MOODS, setMood } from "#/entities/daylight/index.ts";
-import type { Mood } from "#/entities/daylight/index.ts";
-import type { Glow, Screen } from "#/entities/screen/index.ts";
+import { aimSun } from "#/entities/daylight/index.ts";
+import type { Screen } from "#/entities/screen/index.ts";
 import { aim } from "#/entities/view/index.ts";
-import { createPaints } from "#/shared/lib/paints.ts";
 
-import type { Brief } from "./brief.ts";
+import type { Cue, Director } from "./direct.ts";
 import { fitTo } from "./fit.ts";
-import { colour, lookOf } from "./look.ts";
-import { createLookout } from "./lookout.ts";
-import type { Lookout } from "./lookout.ts";
-import { createWorld } from "./scene.ts";
-import type { World } from "./scene.ts";
+import type { Fit } from "./fit.ts";
+import type { Set } from "./set.ts";
 
-export type Set = Readonly<{
-  host: HTMLElement;
-  world: World;
-  mood: Mood;
-  camera: PerspectiveCamera;
-  lookout: Lookout;
-}>;
+export type Crew = Readonly<{ screen: Screen; set: Set; direct: Director }>;
 
-export const setUp = (host: HTMLElement, brief: Brief, screen: Screen): Set => {
-  const paints = createPaints();
-  const world = createWorld(brief, paints);
-  const mood = MOODS[moodAt(brief.clock.hour)];
-  setMood(world.lights, mood);
-  paints.window.color.set(mood.windows);
-  colour(screen, mood);
-  return { host, world, mood, camera: new PerspectiveCamera(), lookout: createLookout() };
+type Frame = Readonly<{ fit: Fit; cue: Cue }>;
+
+const expose = ({ screen, set }: Crew, { fit, cue }: Frame): void => {
+  screen.renderer.shadowMap.needsUpdate = true;
+  const exposure = screen.shoot({
+    scene: set.world.scene,
+    camera: set.camera,
+    ...fit,
+    tag: "main",
+  });
+  screen.develop(exposure, cue.look);
+  if (cue.overlaid) {
+    screen.stamp(exposure);
+  }
+  screen.show(exposure, fit.zoom);
 };
 
 export const painter =
-  (screen: Screen, { host, world, mood, camera, lookout }: Set, glow: (time: number) => Glow) =>
+  (crew: Crew) =>
   (time: number): void => {
-    const fit = fitTo(host, screen.renderer.domElement);
-    const framing = lookout.frame(fit.aspect);
-    aim(camera, framing, fit.aspect);
-    aimSun(world.lights, mood, framing);
-    screen.renderer.shadowMap.needsUpdate = true;
+    const { screen, set, direct } = crew;
+    const fit = fitTo(set.host, screen.renderer.domElement);
+    const framing = set.lookout.frame(fit.aspect);
+    aim(set.camera, framing, fit.aspect);
+    aimSun(set.world.lights, set.mood, framing);
     screen.post.time.value = time;
-    const exposure = screen.shoot({ scene: world.scene, camera, ...fit, tag: "main" });
-    screen.develop(exposure, lookOf(framing, mood, glow(time)));
-    screen.show(exposure, fit.zoom);
-    host.dataset["scene"] = "drawn";
+    expose(crew, { fit, cue: direct({ fit, framing, time }) });
+    set.host.dataset["scene"] = "drawn";
   };

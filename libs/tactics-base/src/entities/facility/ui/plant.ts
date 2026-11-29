@@ -3,6 +3,7 @@ import { BoxGeometry, Group, Mesh, MeshBasicMaterial } from "three";
 import type { Object3D } from "three";
 
 import facilities from "#/entities/facility/model/facilities.json";
+import { createRig } from "#/entities/unit/@x/facility.ts";
 import { partOf } from "#/shared/lib/mesh.ts";
 import type { MeshData } from "#/shared/lib/mesh.ts";
 import type { Paints } from "#/shared/lib/paints.ts";
@@ -22,9 +23,12 @@ export type Plant = Readonly<{
   group: Group;
   parts: ReadonlyMap<string, Object3D>;
   height: number;
+  width: number;
 }>;
 
 const HALF = 2;
+const WHOLE = 1;
+const SPARE = { x: 0.45, y: 0.08, depth: -0.35, turn: -0.3 } as const;
 const hitPaint = new MeshBasicMaterial();
 
 const skins = (part: Part, paints: Paints): readonly Object3D[] => {
@@ -63,11 +67,24 @@ export const hitBoxOf = (kind: FacilityKind, name: string): Mesh => {
   return hit;
 };
 
+const spareOf = (paints: Paints): Object3D => {
+  const spare = createRig("template", paints).root;
+  spare.position.set(SPARE.x, SPARE.y, SPARE.depth);
+  spare.rotation.y = SPARE.turn;
+  spare.scale.setScalar(WHOLE / facilities.hangar.scale);
+  return spare;
+};
+
 export const createPlant = (kind: FacilityKind, paints: Paints): Plant => {
   const spec = facilities[kind];
   const group = assemble(paints)(spec.body);
+  const parts = named(group);
+  const [across = HALF] = spec.hit.size;
   group.scale.setScalar(spec.scale);
-  return { kind, group, parts: named(group), height: spec.height };
+  if (kind === "hangar") {
+    group.add(spareOf(paints));
+  }
+  return { kind, group, parts, height: spec.height, width: across * spec.scale };
 };
 
 export const specOf = (kind: FacilityKind): Omit<(typeof facilities)[FacilityKind], "body"> =>

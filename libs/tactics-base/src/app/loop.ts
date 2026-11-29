@@ -5,6 +5,7 @@ export type Loop = Readonly<{ stop: () => void }>;
 
 export type Pace = Readonly<{
   now: () => number;
+  lively: () => boolean;
   stale: Flag;
   step: (time: number, tick: number) => void;
   draw: (time: number) => void;
@@ -13,27 +14,30 @@ export type Pace = Readonly<{
 
 type Tally = Readonly<{ count: number; total: number; worst: number }>;
 
-type Due = Readonly<{ time: number; stepped: boolean }>;
+type Due = Readonly<{ time: number; due: boolean }>;
 
 const TICKS = 10;
-const SECOND = 1000;
+const BEATS = 20;
 const NONE = 0;
 const ONE = 1;
 const UNSEEN = -1;
 const EMPTY: Tally = { count: NONE, total: NONE, worst: NONE };
 
 const ticker = (pace: Pace): (() => Due) => {
-  const start = pace.now();
   let seen = UNSEEN;
+  let heard = UNSEEN;
   return () => {
-    const time = (pace.now() - start) / SECOND;
+    const time = pace.now();
     const tick = Math.floor(time * TICKS);
+    const beat = Math.floor(time * BEATS);
     const stepped = tick !== seen;
+    const moved = pace.lively() && beat !== heard;
+    seen = tick;
+    heard = beat;
     if (stepped) {
-      seen = tick;
       pace.step(time, tick);
     }
-    return { time, stepped };
+    return { time, due: stepped || moved };
   };
 };
 
@@ -71,8 +75,8 @@ export const runLoop = (pace: Pace): Loop => {
   const gauge = meter(pace.report);
   let request = NONE;
   const frame = (): void => {
-    const { time, stepped } = due();
-    if (pace.stale.take() || stepped) {
+    const { time, due: late } = due();
+    if (pace.stale.take() || late) {
       gauge.time(() => {
         pace.draw(time);
       });

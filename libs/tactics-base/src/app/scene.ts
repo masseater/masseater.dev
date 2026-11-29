@@ -4,7 +4,7 @@ import type { Object3D } from "three";
 
 import { createLights } from "#/entities/daylight/index.ts";
 import type { Lights } from "#/entities/daylight/index.ts";
-import type { Beat } from "#/entities/facility/index.ts";
+import type { Alert } from "#/entities/facility/index.ts";
 import {
   createGreenery,
   createHarbour,
@@ -21,6 +21,8 @@ import { garrison, layoutOf, muster } from "./cast.ts";
 import type { Member, Post, Stage } from "./cast.ts";
 import { lampsOf } from "./lamps.ts";
 
+export type Pulse = Readonly<{ time: number; tick: number }>;
+
 export type World = Readonly<{
   scene: Scene;
   terrain: Terrain;
@@ -29,7 +31,7 @@ export type World = Readonly<{
   members: readonly Member[];
   posts: readonly Post[];
   props: readonly Object3D[];
-  step: (beat: Beat) => void;
+  step: (pulse: Pulse, alertOf: (id: string) => Alert) => void;
 }>;
 
 const BLINK = { period: 20, lit: 10 } as const;
@@ -43,7 +45,9 @@ const waveFlag = (members: readonly Member[], time: number, still: boolean): voi
   }
 };
 
-const dress = (scene: Scene, stage: Stage): Pick<World, "ground" | "props" | "step"> => {
+type Dressing = Pick<World, "ground" | "props"> & Readonly<{ step: (pulse: Pulse) => void }>;
+
+const dress = (scene: Scene, stage: Stage): Dressing => {
   const ground = createGround(stage.terrain, stage.paints.gradient);
   const town = createTown(stage.terrain.sites, stage.paints);
   const traffic = createTraffic(stage.paints);
@@ -97,11 +101,11 @@ export const createWorld = (brief: Brief, paints: Paints): World => {
     ...cast,
     scene,
     terrain,
-    step: (beat) => {
-      set.step(beat);
-      waveFlag(cast.members, beat.time, brief.motion === "reduced");
+    step: (pulse, alertOf) => {
+      set.step(pulse);
+      waveFlag(cast.members, pulse.time, brief.motion === "reduced");
       for (const post of cast.posts) {
-        post.idle(beat);
+        post.idle({ ...pulse, alert: alertOf(post.target.id) });
       }
     },
   };

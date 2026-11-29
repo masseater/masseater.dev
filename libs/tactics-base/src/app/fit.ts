@@ -1,6 +1,14 @@
 import { Array as Arr, Option, pipe } from "effect";
+import { MathUtils } from "three";
 
-export type Fit = Readonly<{ width: number; height: number; zoom: number; aspect: number }>;
+export type Fit = Readonly<{
+  width: number;
+  height: number;
+  zoom: number;
+  aspect: number;
+  wide: boolean;
+  dot: number;
+}>;
 
 const DOT = 2;
 const LEAST = 16;
@@ -8,6 +16,12 @@ const SLACK = 0.02;
 const LIMIT = 4096;
 const SHARPEST = 8;
 const ONE = 1;
+const DRAFT = {
+  wide: { width: 1440, height: 900 },
+  tall: { width: 390, height: 844 },
+  least: 0.62,
+  most: 1.6,
+} as const;
 
 const isEnough = (zoom: number): boolean =>
   globalThis.matchMedia(`(max-resolution: ${(zoom + SLACK) / DOT}dppx)`).matches;
@@ -19,16 +33,37 @@ const sharpness = (): number =>
     Option.getOrElse(() => SHARPEST),
   );
 
+const typeScale = (host: HTMLElement, wide: boolean): number => {
+  if (wide) {
+    return Math.min(host.clientWidth / DRAFT.wide.width, host.clientHeight / DRAFT.wide.height);
+  }
+  return Math.min(host.clientWidth / DRAFT.tall.width, host.clientHeight / DRAFT.tall.height);
+};
+
+const dress = (host: HTMLElement, wide: boolean): void => {
+  const scale = MathUtils.clamp(typeScale(host, wide), DRAFT.least, DRAFT.most);
+  host.style.setProperty("--k", String(scale));
+  if (wide) {
+    host.dataset["shape"] = "wide";
+    return;
+  }
+  host.dataset["shape"] = "tall";
+};
+
 export const fitTo = (host: HTMLElement, canvas: HTMLCanvasElement): Fit => {
   const width = Math.max(LEAST, Math.round(host.clientWidth / DOT));
   const height = Math.max(LEAST, Math.round(host.clientHeight / DOT));
   const most = Math.floor(LIMIT / Math.max(width, height));
+  const wide = width >= height;
   canvas.style.width = `${width * DOT}px`;
   canvas.style.height = `${height * DOT}px`;
+  dress(host, wide);
   return {
     width,
     height,
     zoom: Math.max(ONE, Math.min(sharpness(), most)),
     aspect: width / height,
+    wide,
+    dot: DOT,
   };
 };
