@@ -127,8 +127,15 @@ test("publish の失敗は publish の依頼として積み、verify の依頼�
         requests,
         Arr.map(({ sender }) => sender),
       );
+      const mentionsPublish = pipe(
+        requests,
+        Arr.some(
+          ({ sender, text }) =>
+            sender === "publish-red" && Str.includes("publish が失敗した")(text),
+        ),
+      );
       expect(senders).toStrictEqual(["main-red", "publish-red"]);
-      expect(Str.includes("publish が失敗した")(requests[1]?.text ?? "")).toBe(true);
+      expect(mentionsPublish).toBe(true);
     }),
   ));
 
