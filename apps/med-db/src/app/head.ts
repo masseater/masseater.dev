@@ -14,6 +14,6 @@ export const headOf = routeHead<AppRouteType>({
       HtmlHead.link({ rel: "apple-touch-icon", href: "/apple-touch-icon.png" }),
     ],
   }),
-  site: SITE_NAME,
+  site: { name: SITE_NAME, titleSeparator: " | " },
   titleOf: ownerScreenTitle,
 });

@@ -2,7 +2,7 @@ import type { HtmlHead } from "@effect/ui/html";
 import { metaOf, pageHead, siteHead } from "@masseater.dev/effect-ui";
 import type { PageHeadInput } from "@masseater.dev/effect-ui";
 import { ogImageMeta } from "@masseater.dev/og-card/head";
-import { Array as Arr } from "effect";
+import { Array as Arr, Option } from "effect";
 
 import { site } from "#/shared/config/index.ts";
 
@@ -20,7 +20,7 @@ export const sitePageHead = (input: Omit<PageHeadInput, "site">): readonly HtmlH
 
 /** @stability experimental */
 export const notFoundHead: readonly HtmlHead.Entry[] = sitePageHead({
-  title: "ページが見つからない",
+  title: Option.some("ページが見つからない"),
   description: site.description,
   path: "/404",
   type: "website",

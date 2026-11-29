@@ -11,6 +11,6 @@ export const headOf = routeHead<AppRouteType>({
     name: SITE_NAME,
     extra: [HtmlHead.meta({ name: "robots", content: "noindex" })],
   }),
-  site: SITE_NAME,
+  site: { name: SITE_NAME, titleSeparator: " | " },
   titleOf: ownerScreenTitle,
 });

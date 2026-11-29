@@ -8,7 +8,7 @@ export type PageSite = Readonly<{ name: string; url: string; titleSeparator: str
 /** @stability experimental */
 export type PageHeadInput = Readonly<{
   site: PageSite;
-  title: string;
+  title: Option.Option<string>;
   description: string;
   path: string;
   type: "website" | "article";
@@ -32,8 +32,17 @@ export const metaOf = (meta: Readonly<Record<string, string>>): readonly HtmlHea
   );
 
 /** @stability experimental */
-export const pageTitleOf = ({ name, titleSeparator }: PageSite, title: string): string =>
-  `${title}${titleSeparator}${name}`;
+export type TitleSite = Pick<PageSite, "name" | "titleSeparator">;
+
+/** @stability experimental */
+export const pageTitleOf = (
+  { name, titleSeparator }: TitleSite,
+  title: Option.Option<string>,
+): string =>
+  Option.match(title, {
+    onNone: () => name,
+    onSome: (shown) => `${shown}${titleSeparator}${name}`,
+  });
 
 /** @stability experimental */
 export const pageHead = ({
@@ -78,22 +87,14 @@ export const siteHead = ({ name, extra }: SiteHeadInput): readonly HtmlHead.Entr
 /** @stability experimental */
 export type RouteHeadInput<Route> = Readonly<{
   root: readonly HtmlHead.Entry[];
-  site: string;
+  site: TitleSite;
   titleOf: (route: Route) => Option.Option<string>;
 }>;
-
-const TITLE_SEPARATOR = " | ";
-
-const siteTitleOf = (site: string, title: Option.Option<string>): string =>
-  Option.match(title, {
-    onNone: () => site,
-    onSome: (shown) => `${shown}${TITLE_SEPARATOR}${site}`,
-  });
 
 /** @stability experimental */
 export const routeHead =
   <Route>({ root, site, titleOf }: RouteHeadInput<Route>) =>
   (route: Route): readonly HtmlHead.Entry[] => {
-    const title = siteTitleOf(site, titleOf(route));
+    const title = pageTitleOf(site, titleOf(route));
     return Arr.append(root, Head.title(title));
   };

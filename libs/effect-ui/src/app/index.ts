@@ -75,6 +75,7 @@ export type {
   PageSite,
   RouteHeadInput,
   SiteHeadInput,
+  TitleSite,
 } from "#/shared/lib/page-head.ts";
 /** @stability experimental */
 export type { HtmlElement, SvgIconElement, VoidHtmlElement } from "#/shared/lib/element-types.ts";

@@ -12,7 +12,7 @@ export const songHead = (slug: string): readonly HtmlHead.Entry[] =>
     onNone: () => notFoundHead,
     onSome: ({ title, description }) =>
       sitePageHead({
-        title,
+        title: Option.some(title),
         description,
         path: `/${slug}`,
         type: "article",
