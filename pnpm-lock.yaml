@@ -969,9 +969,6 @@ importers:
       '@r_masseater/msch':
         specifier: 'catalog:'
         version: 0.87.2(1e612f0568161d5bd1bc046a6779e012)
-      '@r_masseater/workers-tracing':
-        specifier: workspace:*
-        version: link:libs/workers-tracing
       '@tanstack/intent':
         specifier: 'catalog:'
         version: 0.5.6(patch_hash=6a437296d250871cc7a7bf8a24c623bc98963f6b76ce91ae6ef37bd765613196)
