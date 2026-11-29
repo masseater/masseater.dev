@@ -1,22 +1,30 @@
 import { MemoView } from "@masseater.dev/watashi-protocol";
 import type { MemoViewValue } from "@masseater.dev/watashi-protocol";
-import { Array as Arr, Effect, Equal, Option, Schema } from "effect";
+import { Array as Arr, Effect, Option, Schema } from "effect";
 
 import {
   findMemory,
   MemorySnapshot,
+  OWNER_REACH,
   create as createMemo,
+  reachOf,
+  reaches,
   resultOf,
   save,
   snapshotOf,
 } from "#/entities/memory/index.server.ts";
-import type { MemoryResult, MemorySnapshotValue, Writer } from "#/entities/memory/index.server.ts";
+import type {
+  MemoryResult,
+  MemorySnapshotValue,
+  Reach,
+  Writer,
+} from "#/entities/memory/index.server.ts";
 import type { MemoryWriteValue } from "#/entities/memory/index.ts";
-import { InvalidRecord, MemoryNotFound } from "#/shared/api/index.ts";
+import { InvalidRecord, MemoryNotFound, MemoryRestricted } from "#/shared/api/index.ts";
 import type { StoreFailure } from "#/shared/api/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
-import { findRevision, nowIso } from "#/shared/db/index.server.ts";
-import { NOT_RETRACTED } from "#/shared/db/index.ts";
+import { encodeJson, findRevision, nowIso } from "#/shared/db/index.server.ts";
+import { NOT_RETRACTED, NO_GROUP } from "#/shared/db/index.ts";
 import type { Memory } from "#/shared/db/index.ts";
 
 const decodeSnapshot = Schema.decodeUnknownEffect(Schema.fromJsonString(MemorySnapshot));
@@ -34,6 +42,15 @@ const viewOf = (view: MemoViewValue | undefined, current: string): Effect.Effect
 const notFound = (input: MemoryWriteValue): MemoryNotFound =>
   MemoryNotFound.make({ project: input.project, memoryName: input.name });
 
+const restricted = (input: Named): MemoryRestricted =>
+  MemoryRestricted.make({ project: input.project, memoryName: input.name });
+
+type Named = Readonly<{ project: string; name: string }>;
+
+export type ReleaseTarget = Readonly<{ project: string; name: string; group: string }>;
+
+const orKeep = <Value>(value: Value | undefined, current: Value): Value => value ?? current;
+
 const present = <Value>(
   value: Value | undefined,
   message: string,
@@ -44,6 +61,45 @@ const present = <Value>(
 
 const required = (value: string | undefined, field: string): Effect.Effect<string, InvalidRecord> =>
   present(value, `Pass ${field} to create a new memo.`);
+
+const reachOfWriter = (writer: Writer, group: string | undefined): Reach => {
+  if (writer.owner === true) {
+    return OWNER_REACH;
+  }
+  return reachOf(group);
+};
+
+const comparable = (snapshot: MemorySnapshotValue): Readonly<Record<string, unknown>> => ({
+  description: snapshot.description,
+  content: snapshot.content,
+  evidence: snapshot.evidence,
+  retractedAt: snapshot.retractedAt,
+  view: snapshot.view,
+  kind: snapshot.kind,
+  tags: snapshot.tags,
+  sources: snapshot.sources,
+  asOf: snapshot.asOf,
+  group: snapshot.group,
+});
+
+const checked = (
+  snapshot: MemorySnapshotValue,
+): Effect.Effect<MemorySnapshotValue, InvalidRecord> => {
+  const { kind, sources, asOf } = snapshot;
+  const missingSources = kind === "finding" && Arr.isReadonlyArrayEmpty(sources ?? []);
+  const missingDate = (kind === "finding" || kind === "decision") && (asOf ?? "") === "";
+  if (missingSources) {
+    return Effect.fail(
+      InvalidRecord.make({ message: "A finding needs at least one source URL in sources." }),
+    );
+  }
+  if (missingDate) {
+    return Effect.fail(
+      InvalidRecord.make({ message: `A ${kind} needs asOf, the day it was verified or decided.` }),
+    );
+  }
+  return Effect.succeed(snapshot);
+};
 
 type Edit = (
   writer: Writer,
@@ -57,23 +113,34 @@ const create =
       const description = yield* required(input.description, "description");
       const content = yield* required(input.content, "content");
       const view = yield* viewOf(input.view, NO_VIEW);
-      return yield* createMemo(writer)({
+      const snapshot = yield* checked({
         project: input.project,
         name: input.name,
         description,
         content,
         evidence: input.evidence ?? [],
         view,
+        kind: input.kind ?? "note",
+        tags: input.tags ?? [],
+        sources: input.sources ?? [],
+        asOf: input.asOf ?? "",
+        group: input.group ?? NO_GROUP,
         retractedAt: NOT_RETRACTED,
         retractReason: "",
       });
+      return yield* createMemo(writer)(snapshot);
     });
 
 const restore: Edit = (writer, row) => (input) =>
   present(input.restoreTo, "Pass restoreTo together with restore.").pipe(
     Effect.flatMap((rev) => findRevision({ entity: "memory", id: row.id, rev })),
     Effect.flatMap((revision) => decodeSnapshot(revision.body).pipe(Effect.orDie)),
-    Effect.flatMap((snapshot) => save({ writer, op: "restore" })({ id: row.id, snapshot })),
+    Effect.flatMap((snapshot) =>
+      save({ writer, op: "restore" })({
+        id: row.id,
+        snapshot: { ...snapshot, group: row.groupName },
+      }),
+    ),
   );
 
 const retract: Edit = (writer, row) => (input) =>
@@ -90,27 +157,27 @@ const retract: Edit = (writer, row) => (input) =>
     });
   });
 
-const isUnchanged = (current: MemorySnapshotValue, next: MemorySnapshotValue): boolean =>
-  current.description === next.description &&
-  current.content === next.content &&
-  current.retractedAt === next.retractedAt &&
-  current.view === next.view &&
-  Arr.makeEquivalence(Equal.equals)(current.evidence, next.evidence);
-
 const update: Edit = (writer, row) => (input) =>
   Effect.gen(function* updateMemory() {
     const current = snapshotOf(row);
-    const view = yield* viewOf(input.view, current.view ?? NO_VIEW);
-    const next = {
+    const view = yield* viewOf(input.view, current.view);
+    const next = yield* checked({
       ...current,
-      description: input.description ?? current.description,
-      content: input.content ?? current.content,
-      evidence: input.evidence ?? current.evidence,
+      description: orKeep(input.description, current.description),
+      content: orKeep(input.content, current.content),
+      evidence: orKeep(input.evidence, current.evidence),
       view,
+      kind: orKeep(input.kind, current.kind),
+      tags: orKeep(input.tags, current.tags),
+      sources: orKeep(input.sources, current.sources),
+      asOf: orKeep(input.asOf, current.asOf),
+      group: orKeep(input.group, current.group),
       retractedAt: NOT_RETRACTED,
       retractReason: "",
-    };
-    if (isUnchanged(current, next)) {
+    });
+    const before = yield* encodeJson(comparable(current));
+    const after = yield* encodeJson(comparable(next));
+    if (before === after) {
       return resultOf(row.id);
     }
     return yield* save({ writer, op: "update" })({ id: row.id, snapshot: next });
@@ -128,8 +195,12 @@ const editFor = (input: MemoryWriteValue): Edit => {
 
 const change =
   (writer: Writer, input: MemoryWriteValue) =>
-  (row: Memory): Effect.Effect<MemoryResult, StoreFailure, Database> =>
-    editFor(input)(writer, row)(input);
+  (row: Memory): Effect.Effect<MemoryResult, StoreFailure, Database> => {
+    if (reaches(reachOfWriter(writer, input.group))(row)) {
+      return editFor(input)(writer, row)(input);
+    }
+    return Effect.fail(restricted(input));
+  };
 
 const needsExisting = (input: MemoryWriteValue): boolean =>
   input.retract === true || Option.isSome(Option.fromUndefinedOr(input.restoreTo));
@@ -157,3 +228,22 @@ export const writeMemory =
       ),
     );
   };
+
+export const unrestrictMemory =
+  (writer: Writer) =>
+  (input: ReleaseTarget): Effect.Effect<MemoryResult, StoreFailure, Database> =>
+    Effect.gen(function* unrestrict() {
+      const found = yield* findMemory(input);
+      const row = yield* Effect.fromOption(found).pipe(
+        Effect.mapError(() =>
+          MemoryNotFound.make({ project: input.project, memoryName: input.name }),
+        ),
+      );
+      if (!reaches(reachOfWriter(writer, input.group))(row)) {
+        return yield* restricted(input);
+      }
+      return yield* save({ writer, op: "update" })({
+        id: row.id,
+        snapshot: { ...snapshotOf(row), group: NO_GROUP },
+      });
+    });

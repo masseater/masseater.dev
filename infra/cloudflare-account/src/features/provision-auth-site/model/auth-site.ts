@@ -10,15 +10,26 @@ export type AuthSiteServing =
   | Readonly<{ kind: "domain" }>
   | Readonly<{ kind: "paths"; zoneName: string; paths: readonly string[] }>;
 
+export type AuthSiteFramework = "start" | "plover";
+
 export interface AuthSiteProps<Bindings> {
   readonly domain: string;
   readonly name: Option.Option<string>;
   readonly bindings: Bindings;
   readonly cpuMs: number;
+  readonly framework?: AuthSiteFramework;
   readonly serving?: AuthSiteServing;
 }
 
 const DOMAIN_SERVING: AuthSiteServing = { kind: "domain" };
+
+type ViteEnvironments = Readonly<{ viteEnvironments?: { entry: string; children: string[] } }>;
+
+const environmentsOf = (framework: AuthSiteFramework): ViteEnvironments =>
+  Match.value(framework).pipe(
+    Match.when("start", () => ({ viteEnvironments: { entry: "ssr", children: ["rsc"] } })),
+    Match.orElse(() => ({})),
+  );
 
 const DETACHED = Option.getOrNull(Option.none());
 
@@ -45,6 +56,7 @@ export const authSite = Effect.fn("authSite")(function* authSite<Bindings extend
   name,
   bindings,
   cpuMs,
+  framework = "plover",
   serving = DOMAIN_SERVING,
 }: AuthSiteProps<Bindings>) {
   const BETTER_AUTH_SECRET = yield* makeRandom("BetterAuthSecret");
@@ -61,6 +73,6 @@ export const authSite = Effect.fn("authSite")(function* authSite<Bindings extend
     ...servingProps(domain, serving),
     workersDev: false,
     env: { ...bindings, BETTER_AUTH_SECRET, AUTH_LIMITER },
-    viteEnvironments: { entry: "ssr", children: ["rsc"] },
+    ...environmentsOf(framework),
   });
 });

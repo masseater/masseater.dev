@@ -1,4 +1,4 @@
-import { Clock, Effect, Match, Option } from "effect";
+import { Array as Arr, Clock, Effect, Match, Option, pipe } from "effect";
 
 import { planBatch } from "#/features/land-queued-pulls/model/batch.ts";
 import type { GitHubRequestFailed } from "#/features/land-queued-pulls/model/gateway.ts";
@@ -17,7 +17,7 @@ import type {
 } from "#/features/land-queued-pulls/model/progress.ts";
 import { orphaned } from "#/features/land-queued-pulls/model/pull-request.ts";
 import type { PullRequest } from "#/features/land-queued-pulls/model/pull-request.ts";
-import { problemOf } from "#/features/land-queued-pulls/model/pull-rules.ts";
+import { hasUnwantedAutoMerge, problemOf } from "#/features/land-queued-pulls/model/pull-rules.ts";
 import { resolveBatch } from "#/features/land-queued-pulls/model/resolve-batch.ts";
 
 type Round = Readonly<{ progress: Progress; open: readonly PullRequest[] }>;
@@ -54,6 +54,20 @@ const reportProblems = ({ progress, open }: Round): Effect.Effect<void> => {
   );
 };
 
+const disableAutoMerges = ({ progress, open }: Round): Effect.Effect<void> => {
+  if (progress.round > FIRST_ROUND) {
+    return Effect.void;
+  }
+  return Effect.forEach(
+    pipe(open, Arr.filter(hasUnwantedAutoMerge)),
+    (pull) => progress.gateway.disableAutoMerge(pull),
+    { concurrency: 1, discard: true },
+  );
+};
+
+const tend = (round: Round): Effect.Effect<void> =>
+  reportProblems(round).pipe(Effect.andThen(disableAutoMerges(round)));
+
 const planned = (
   { progress, open }: Round,
   again: Again,
@@ -79,7 +93,7 @@ const settle = (progress: Progress): Effect.Effect<Outcome, GitHubRequestFailed>
     }
     const listed = yield* progress.gateway.listOpen;
     const open = withHeld({ open: listed, held: progress.held });
-    yield* reportProblems({ progress, open });
+    yield* tend({ progress, open });
     const retargeted = yield* retargetOrphans({ progress, open });
     if (retargeted > NONE) {
       return yield* settle(advance({ progress, attempts: [] }));

@@ -1,16 +1,18 @@
-import { startSiteConfig } from "@masseater.dev/start-site/vite";
+import { effectUiSiteConfig } from "@masseater.dev/start-site/vite";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
 import { Option } from "effect";
+import { lapse } from "lapse";
 import { mergeConfig } from "vite-plus";
 
 import { BASE_PATH } from "./src/shared/config/site-base-path.ts";
 
 export default mergeConfig(
-  startSiteConfig({
+  effectUiSiteConfig({
     locked: LOCKED.input,
     assetHeaderArgs: "",
     basePath: BASE_PATH,
     searchIndexOrigin: Option.none(),
+    entry: "/src/app/entry.server.ts",
   }),
   {
     run: {
@@ -22,5 +24,7 @@ export default mergeConfig(
         },
       },
     },
+    plugins: [lapse()],
+    test: { isolate: true },
   },
 );

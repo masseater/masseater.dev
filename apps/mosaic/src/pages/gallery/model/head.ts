@@ -1,8 +1,9 @@
+import type { HtmlHead } from "@effect/ui/html";
 import { Option, pipe } from "effect";
 
 import { BASE_PATH, SITE_ORIGIN } from "#/shared/config/index.ts";
-import { optionalCardMeta } from "#/shared/lib/card.ts";
-import type { Card, Meta } from "#/shared/lib/card.ts";
+import { optionalCardHead } from "#/shared/lib/card.ts";
+import type { Card } from "#/shared/lib/card.ts";
 
 import { GALLERY_TITLE } from "./title.ts";
 
@@ -14,6 +15,6 @@ const galleryCard = (cover: Card): Card => ({
   url: `${SITE_ORIGIN}${BASE_PATH}/`,
 });
 
-export const galleryHead = (cover: Option.Option<Card>): Readonly<{ meta: Meta[] }> => ({
-  meta: optionalCardMeta(pipe(cover, Option.map(galleryCard))),
-});
+/** @stability experimental */
+export const galleryHead = (cover: Option.Option<Card>): readonly HtmlHead.Entry[] =>
+  optionalCardHead(pipe(cover, Option.map(galleryCard)));

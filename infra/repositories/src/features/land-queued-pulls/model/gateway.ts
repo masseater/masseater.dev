@@ -9,7 +9,10 @@ const taggedError = Schema.TaggedError;
 export class GitHubRequestFailed extends taggedError<
   GitHubRequestFailed,
   { readonly brand: unique symbol }
->()("GitHubRequestFailed", { message: Schema.String }) {}
+>()("GitHubRequestFailed", {
+  message: Schema.String,
+  status: Schema.optionalKey(Schema.Finite),
+}) {}
 
 export type Found = Readonly<{ pull: PullRequest; reason: string }>;
 
@@ -20,6 +23,7 @@ export type Gateway = Readonly<{
   wasMerged: (branch: string) => Effect.Effect<boolean, GitHubRequestFailed>;
   retarget: (pull: PullRequest) => Effect.Effect<void, GitHubRequestFailed>;
   report: (found: Found) => Effect.Effect<void>;
+  disableAutoMerge: (pull: PullRequest) => Effect.Effect<void>;
   staleness: (pull: PullRequest) => Effect.Effect<Option.Option<string>>;
   updateBranch: (found: Found) => Effect.Effect<void>;
   merge: (pull: PullRequest) => Effect.Effect<Option.Option<string>>;

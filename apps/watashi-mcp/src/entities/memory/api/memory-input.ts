@@ -2,6 +2,9 @@ import { MemoView } from "@masseater.dev/watashi-protocol";
 import { Schema } from "effect";
 
 import { Ref } from "#/entities/life-record/@x/memory.ts";
+import { MEMORY_KINDS } from "#/shared/db/index.ts";
+
+import { MemorySource } from "./memory-source.ts";
 
 const MIN_ONE = 1;
 
@@ -22,6 +25,48 @@ const Limit = Schema.Int.check(
   Schema.isBetween({ minimum: MIN_ONE, maximum: MAX_MEMORY_LIMIT }),
 ).annotate({ description: `Default ${DEFAULT_MEMORY_LIMIT}` });
 
+const Kind = Schema.Literals(MEMORY_KINDS).annotate({
+  description:
+    "finding: a conclusion verified from sources. decision: something settled. context: the Project overview, named project-overview. Default note",
+});
+
+const Tags = Schema.Array(Schema.NonEmptyString).annotate({
+  description: "Two to five lowercase words another Project would search for. Replaces the list",
+});
+
+const Sources = Schema.Array(MemorySource).annotate({
+  description: "Pages you opened. A finding needs at least one",
+});
+
+const AsOf = Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/u)).annotate({
+  description:
+    "YYYY-MM-DD the conclusion was verified or decided. A finding and a decision need it",
+});
+
+const Group = Schema.NonEmptyString.annotate({
+  description:
+    "Codename of an NDA engagement. Restricts the memo to calls that pass the same group; omit for unrestricted memos",
+});
+
+const Detail = Schema.Literals(["index", "full"]).annotate({
+  description: "index omits content, for browsing. Default full",
+});
+
+const MemoryFields = {
+  kind: Schema.optionalKey(Kind),
+  tags: Schema.optionalKey(Tags),
+  sources: Schema.optionalKey(Sources),
+  asOf: Schema.optionalKey(AsOf),
+  group: Schema.optionalKey(Group),
+};
+
+const ReadFilters = {
+  kind: Schema.optionalKey(Kind),
+  tag: Schema.optionalKey(Schema.NonEmptyString),
+  group: Schema.optionalKey(Group),
+  detail: Schema.optionalKey(Detail),
+};
+
 const RestoreTo = Schema.Int.check(Schema.isGreaterThanOrEqualTo(MIN_ONE)).annotate({
   description: "Revision number from memory_read",
 });
@@ -41,6 +86,7 @@ export const MemoryWriteInput = Schema.Struct({
     Schema.Array(Ref).annotate({ description: "Life records this memo is based on" }),
   ),
   view: Schema.optionalKey(MemoView),
+  ...MemoryFields,
   retract: Schema.optionalKey(Schema.Literal(true)),
   reason: Schema.optionalKey(Schema.NonEmptyString),
   restoreTo: Schema.optionalKey(RestoreTo),
@@ -55,6 +101,7 @@ export const MemoryReadInput = Schema.Struct({
   ),
   project: Schema.optionalKey(Project),
   name: Schema.optionalKey(Name),
+  ...ReadFilters,
   revisions: Schema.optionalKey(Schema.Boolean),
   limit: Schema.optionalKey(Limit),
 });
@@ -68,6 +115,7 @@ export const MemoryWriteToolInput = Schema.Struct({
     Schema.Array(Ref).annotate({ description: "Life records this memo is based on" }),
   ),
   view: Schema.optionalKey(MemoView),
+  ...MemoryFields,
 });
 
 export const MemoryReadToolInput = Schema.Struct({
@@ -79,9 +127,10 @@ export const MemoryReadToolInput = Schema.Struct({
   ),
   project: Schema.optionalKey(Project),
   name: Schema.optionalKey(Name),
+  ...ReadFilters,
 });
 
-const ReviseTarget = { project: Project, name: Name };
+const ReviseTarget = { project: Project, name: Name, group: Schema.optionalKey(Group) };
 
 export const MemoryReviseInput = Schema.Union([
   Schema.Struct({
@@ -93,6 +142,13 @@ export const MemoryReviseInput = Schema.Union([
   Schema.Struct({
     ...ReviseTarget,
     restoreTo: RestoreTo.annotate({ description: "A revision number from memory_read" }),
+  }),
+  Schema.Struct({
+    ...ReviseTarget,
+    group: Group,
+    unrestrict: Schema.Literal(true).annotate({
+      description: "Make a restricted memo unrestricted. Only when the owner says so",
+    }),
   }),
 ]);
 

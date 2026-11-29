@@ -2,10 +2,9 @@ import type { Song as DawSong } from "@masseater.dev/daw-view";
 import { recordingOf, sampleFilesOf } from "@masseater.dev/fumx-studio";
 import { SAMPLE_RATE } from "@masseater.dev/fumx-studio/dsp/number";
 import type { Plugins } from "@masseater.dev/fumx-studio/plugin/plugin";
+import { browserRuntime } from "@masseater.dev/ui/browser-runtime";
 import type { Song } from "@r_masseater/song-format";
 import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
-
-import { browserRuntime } from "#/shared/lib/index.ts";
 
 import { factsOf } from "./song.ts";
 import type { Work } from "./song.ts";

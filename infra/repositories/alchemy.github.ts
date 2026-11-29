@@ -4,7 +4,7 @@ import type { RepositoryProps, RulesetProps } from "@alchemy.run/github";
 import { Stack } from "alchemy";
 import type { CompiledStack } from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";
-import { Array as Arr, Effect, Layer, pipe } from "effect";
+import { Array as Arr, Effect, Layer, Record as Rec, pipe } from "effect";
 import type { ConfigError } from "effect/Config";
 
 import {
@@ -65,7 +65,16 @@ const PUBLIC_PROFILES: Readonly<Record<string, Pick<RepositoryProps, "descriptio
     },
   };
 
-const CREATES: readonly string[] = [];
+type Visibility = "public" | "private";
+
+const CREATES: Readonly<Record<string, Visibility>> = { references: "private" };
+
+const createPolicyOf = (name: string, visibility: Visibility): Partial<RepositoryProps> => {
+  if (visibility === "private") {
+    return { ...MERGE_POLICY, visibility };
+  }
+  return { ...PUBLIC_POLICY, ...PUBLIC_PROFILES[name], visibility };
+};
 
 const ARCHIVES: ReadonlySet<string> = new Set([
   "aredoko",
@@ -122,18 +131,18 @@ const targetsOf = (managed: readonly ManagedRepository[]): readonly Target[] => 
     })),
   ),
   ...pipe(
-    CREATES,
+    Rec.toEntries(CREATES),
     Arr.filter(
-      (name) =>
+      ([name]) =>
         !pipe(
           managed,
           Arr.some((repository) => repository.name === name),
         ),
     ),
-    Arr.map((name) => ({
+    Arr.map(([name, visibility]) => ({
       id: `Create${name}`,
       name,
-      props: { ...PUBLIC_POLICY, ...PUBLIC_PROFILES[name] },
+      props: createPolicyOf(name, visibility),
     })),
   ),
 ];

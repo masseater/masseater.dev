@@ -11,6 +11,7 @@
     ".": "./src/app/index.ts",
     "./backdrop-palette": "./src/shared/lib/backdrop-palette.ts",
     "./badge": "./src/shared/ui/badge.tsx",
+    "./browser-runtime": "./src/shared/lib/browser-runtime.ts",
     "./button-variants": "./src/shared/lib/button-variants.ts",
     "./button": "./src/shared/ui/button.tsx",
     "./cn": "./src/shared/lib/cn.ts",
@@ -28,7 +29,6 @@
     "./table-class": "./src/shared/lib/table-class.ts",
     "./table": "./src/shared/ui/table/index.ts",
     "./theme.css": "./src/app/theme.css",
-    "./titled": "./src/shared/ui/titled.tsx",
     "./to-wavy-letters": "./src/shared/lib/to-wavy-letters.ts",
     "./view-transition.css": "./src/app/view-transition.css",
     "./web-analytics": "./src/shared/lib/web-analytics.ts"

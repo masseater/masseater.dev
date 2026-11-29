@@ -21,7 +21,16 @@ const ConsentScreen = ({
 }>): ReactNode => {
   const mount = useCallback(
     (container: HTMLElement) =>
-      BrowserHost.mount(ConsentPrompt, { scope, clientId, redirectUri, requestedScope }, container),
+      BrowserHost.mount(
+        ConsentPrompt,
+        {
+          scope,
+          clientId,
+          redirectUri: Option.fromUndefinedOr(redirectUri),
+          requestedScope: Option.fromUndefinedOr(requestedScope),
+        },
+        container,
+      ),
     [scope, clientId, redirectUri, requestedScope],
   );
   return <EffectIsland mount={mount} />;

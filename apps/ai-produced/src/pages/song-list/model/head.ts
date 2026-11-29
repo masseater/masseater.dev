@@ -1,8 +1,10 @@
-import { site } from "#/shared/config/index.ts";
-import { pageHead } from "#/shared/lib/index.ts";
-import type { Head } from "#/shared/lib/index.ts";
+import type { HtmlHead } from "@effect/ui/html";
 
-export const songListHead: Head = pageHead({
+import { site } from "#/shared/config/index.ts";
+import { sitePageHead } from "#/shared/lib/index.ts";
+
+/** @stability experimental */
+export const songListHead: readonly HtmlHead.Entry[] = sitePageHead({
   title: site.name,
   description: site.description,
   path: "/",

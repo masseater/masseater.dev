@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 
-import { AboutSection } from "./about-section.tsx";
-import { HeroSection } from "./hero-section.tsx";
+import { BaseLinks } from "./base-links.tsx";
+import { BaseStage } from "./base-stage.tsx";
 
 export const HomePage = (): ReactNode => (
-  <main data-snap-pages>
-    <HeroSection />
-    <AboutSection />
+  <main className="relative h-dvh overflow-hidden">
+    <BaseStage />
+    <BaseLinks />
   </main>
 );

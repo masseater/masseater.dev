@@ -1,5 +1,5 @@
 import { HtmlHead } from "@effect/ui/html";
-import { metaOf, pageHead } from "@masseater.dev/effect-ui";
+import { metaOf, pageHead, siteHead } from "@masseater.dev/effect-ui";
 import { ogImageMeta } from "@masseater.dev/og-card/head";
 import type { Article } from "@masseater.dev/sloppedia";
 import { Array as Arr } from "effect";
@@ -10,15 +10,14 @@ import { wiki } from "#/shared/wiki/index.ts";
 const SITE = { name: site.name, url: site.url, titleSeparator: " - " } as const;
 
 /** @stability experimental */
-export const rootHead: readonly HtmlHead.Entry[] = [
-  HtmlHead.lang("ja"),
-  HtmlHead.meta({ name: "color-scheme", content: "light" }),
-  HtmlHead.meta({ name: "robots", content: "noindex" }),
-  HtmlHead.meta({ property: "og:site_name", content: site.name }),
-  HtmlHead.link({ rel: "icon", href: "/favicon.ico", sizes: "32x32" }),
-  HtmlHead.link({ rel: "icon", href: "/icon.svg", type: "image/svg+xml" }),
-  ...Arr.flatMap(ogImageMeta({ siteUrl: site.url, alt: site.name }), metaOf),
-];
+export const rootHead: readonly HtmlHead.Entry[] = siteHead({
+  name: site.name,
+  extra: [
+    HtmlHead.meta({ name: "color-scheme", content: "light" }),
+    HtmlHead.meta({ name: "robots", content: "noindex" }),
+    ...Arr.flatMap(ogImageMeta({ siteUrl: site.url, alt: site.name }), metaOf),
+  ],
+});
 
 /** @stability experimental */
 export const mainHead: readonly HtmlHead.Entry[] = pageHead({

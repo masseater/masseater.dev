@@ -1,15 +1,23 @@
-import { useAtomSet, useAtomValue } from "@effect/atom-react";
-import { Atom } from "effect/reactivity";
-import { useCallback } from "react";
+import { shardOf } from "@masseater.dev/nimado";
+import { Array as Arr, pipe } from "effect";
 
-const expandedAtom = Atom.family((_id: number) => Atom.make(false));
-
-export const useExpanded = (id: number): readonly [boolean, () => void] => {
-  const atom = expandedAtom(id);
-  const open = useAtomValue(atom);
-  const setOpen = useAtomSet(atom);
-  const toggle = useCallback(() => {
-    setOpen((current) => !current);
-  }, [setOpen]);
-  return [open, toggle];
+export const toggled = ({
+  expanded,
+  id,
+}: Readonly<{ expanded: readonly number[]; id: number }>): readonly number[] => {
+  if (Arr.contains(expanded, id)) {
+    return pipe(
+      expanded,
+      Arr.filter((open) => open !== id),
+    );
+  }
+  return Arr.append(expanded, id);
 };
+
+export const shardsOf = (expanded: readonly number[]): readonly Readonly<{ shard: number }>[] =>
+  pipe(
+    expanded,
+    Arr.map(shardOf),
+    Arr.dedupe,
+    Arr.map((shard) => ({ shard })),
+  );

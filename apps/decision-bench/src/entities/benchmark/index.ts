@@ -7,13 +7,19 @@ export type { EnglishRow } from "./model/english.ts";
 export { colorOf } from "./model/model-color.ts";
 export type { ChartRow } from "./ui/charts/chart-row.ts";
 export { indexDetail } from "./ui/charts/model-detail.ts";
-export { BarChart } from "./ui/charts/bar-chart.tsx";
-export { TaskNav } from "./ui/task-nav.tsx";
-export { ReliabilityChart } from "./ui/charts/reliability-chart.tsx";
+/** @stability experimental */
+export { BarChart } from "./ui/charts/bar-chart.ts";
+export type { Hover } from "./ui/plot/index.ts";
+/** @stability experimental */
+export { TaskNav } from "./ui/task-nav.ts";
+/** @stability experimental */
+export { ReliabilityChart } from "./ui/charts/reliability-chart.ts";
+export type { SeriesControls } from "./ui/charts/reliability-chart.ts";
 export { gap, usd, decimal, withInterval } from "./lib/format.ts";
 export { displayLabel } from "./model/display-label.ts";
 export { METRIC_NAMES } from "./model/metric-names.ts";
-export { ModelName } from "./ui/model-name.tsx";
-export { TaskCharts } from "./ui/charts/task-charts.tsx";
-export { notesOf } from "./ui/task-notes.tsx";
-export { taskRoutes } from "./model/task-routes.ts";
+/** @stability experimental */
+export { ModelName } from "./ui/model-name.ts";
+/** @stability experimental */
+export { TaskCharts } from "./ui/charts/task-charts.ts";
+export { notesOf } from "./ui/task-notes.ts";

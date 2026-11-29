@@ -1,1 +1,2 @@
-export { TaskPage } from "./ui/task-page.tsx";
+/** @stability experimental */
+export { TaskPage, taskOf } from "./ui/task-page.ts";

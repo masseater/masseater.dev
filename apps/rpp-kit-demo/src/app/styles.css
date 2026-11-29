@@ -1,4 +1,5 @@
-@import "tailwindcss";
+@import "@masseater.dev/effect-ui/site.css";
+@source "../";
 
 :root {
   --background: oklch(0.985 0.002 247.839);
@@ -44,6 +45,6 @@
 
 @layer base {
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply antialiased;
   }
 }

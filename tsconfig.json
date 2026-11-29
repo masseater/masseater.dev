@@ -31,6 +31,11 @@
         "allowedExperimentalApis": [
           "@effect/ui",
           "@effect/ui-kit",
+          "ai-produced",
+          "decision-bench",
+          "injection-bisect-demo",
+          "mosaic",
+          "nimado",
           "@masseater.dev/effect-ui",
           "@masseater.dev/entry-markdown",
           "@masseater.dev/nembrook",
@@ -39,7 +44,10 @@
           "@masseater.dev/sloppedia",
           "ocr-decide",
           "plover-todo",
-          "sloppedia"
+          "rpp-kit-demo",
+          "sloppedia",
+          "security-headers",
+          "watashi-mcp"
         ],
         "allowedUnstableApis": [
           "@effect/ai-openrouter",
@@ -50,6 +58,13 @@
           "@effect/sql-sqlite-node",
           "@effect/ui",
           "@effect/ui-kit",
+          "ai-produced",
+          "decision-bench",
+          "injection-bisect-demo",
+          "mosaic",
+          "nimado",
+          "rpp-kit-demo",
+          "watashi-mcp",
           "@effect/vitest",
           "effect/Crypto",
           "effect/FileSystem",

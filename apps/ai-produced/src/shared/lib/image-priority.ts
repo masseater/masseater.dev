@@ -1,15 +1,13 @@
-import type { ImgHTMLAttributes } from "react";
-
-export type ImagePriority = Readonly<
-  Pick<ImgHTMLAttributes<HTMLImageElement>, "fetchPriority" | "loading">
->;
+/** @stability experimental */
+export type ImagePriority = Readonly<Record<string, string>>;
 
 const LEAD_INDEX = 0;
 
-const LEAD: ImagePriority = { fetchPriority: "high", loading: "eager" };
+const LEAD: ImagePriority = { fetchpriority: "high", loading: "eager" };
 
 const BELOW_FOLD: ImagePriority = { loading: "lazy" };
 
+/** @stability experimental */
 export const imagePriority = (index: number): ImagePriority => {
   if (index === LEAD_INDEX) {
     return LEAD;

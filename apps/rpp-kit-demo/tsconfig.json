@@ -3,7 +3,7 @@
   "include": ["src", "*.ts"],
   "compilerOptions": {
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "types": ["vite/client"],
+    "types": ["vite/client", "@effect/ui/html/HtmlServerViteDocument"],
     "allowArbitraryExtensions": true
   },
   "contentMappers": [
