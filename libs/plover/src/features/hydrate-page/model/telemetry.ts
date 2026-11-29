@@ -41,6 +41,6 @@ const atomTracing = Layer.effectDiscard(
 
 /** @internal */
 export const telemetryLayer: Layer.Layer<OtelTracer> = Layer.provide(
-  Layer.merge(layerGlobal, atomTracing),
+  Layer.mergeAll(layerGlobal, atomTracing),
   sdkLayer,
 );
