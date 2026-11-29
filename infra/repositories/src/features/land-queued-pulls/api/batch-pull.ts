@@ -9,12 +9,13 @@ import {
   titleOf,
 } from "#/features/land-queued-pulls/model/batch-pull.ts";
 import type { Batch, Member } from "#/features/land-queued-pulls/model/batch-pull.ts";
+import type { GitHubRequestFailed } from "#/features/land-queued-pulls/model/gateway.ts";
 import type { PullRequest } from "#/features/land-queued-pulls/model/pull-request.ts";
 
 import { BATCH_REF, gather, markMerged } from "./batch-members.ts";
 import type { Landing, Opening } from "./batch-members.ts";
 import { checksOf } from "./open-pulls.ts";
-import { info, warn } from "./scope.ts";
+import { github, info, warn } from "./scope.ts";
 import type { Scope } from "./scope.ts";
 
 const SINGLE = 1;
@@ -26,13 +27,16 @@ type Publishing = Opening & Readonly<{ members: readonly Member[] }>;
 export type Dropping = Landing & Readonly<{ reason: string }>;
 
 const dropBranch = ({ client, repo }: Scope): Effect.Effect<void> =>
-  Effect.promise(() => client.rest.git.deleteRef({ owner: OWNER, repo, ref: BATCH_REF })).pipe(
+  github(() => client.rest.git.deleteRef({ owner: OWNER, repo, ref: BATCH_REF })).pipe(
     Effect.asVoid,
     Effect.ignore,
   );
 
-export const inFlight = ({ scope, required }: InFlight): Effect.Effect<Option.Option<Batch>> =>
-  Effect.promise(() =>
+export const inFlight = ({
+  scope,
+  required,
+}: InFlight): Effect.Effect<Option.Option<Batch>, GitHubRequestFailed> =>
+  github(() =>
     scope.client.rest.pulls.list({
       owner: OWNER,
       repo: scope.repo,
@@ -74,10 +78,14 @@ const titled = (pulls: readonly PullRequest[], members: readonly Member[]): stri
     ),
   );
 
-const publish = ({ scope, members, pulls }: Publishing): Effect.Effect<Batch> =>
+const publish = ({
+  scope,
+  members,
+  pulls,
+}: Publishing): Effect.Effect<Batch, GitHubRequestFailed> =>
   bodyOf(members).pipe(
     Effect.flatMap((body) =>
-      Effect.promise(() =>
+      github(() =>
         scope.client.rest.pulls.create({
           owner: OWNER,
           repo: scope.repo,
@@ -103,7 +111,10 @@ const publish = ({ scope, members, pulls }: Publishing): Effect.Effect<Batch> =>
     ),
   );
 
-const built = ({ scope, pulls }: Opening): Effect.Effect<Option.Option<Batch>> =>
+const built = ({
+  scope,
+  pulls,
+}: Opening): Effect.Effect<Option.Option<Batch>, GitHubRequestFailed> =>
   gather({ scope, pulls }).pipe(
     Effect.flatMap((members) => {
       if (members.length < MIN_BATCH) {
@@ -116,7 +127,7 @@ const built = ({ scope, pulls }: Opening): Effect.Effect<Option.Option<Batch>> =
 export const openBatch = ({ scope, pulls }: Opening): Effect.Effect<Option.Option<Batch>> =>
   dropBranch(scope).pipe(
     Effect.andThen(
-      Effect.promise(() =>
+      github(() =>
         scope.client.rest.repos.getBranch({
           owner: OWNER,
           repo: scope.repo,
@@ -125,7 +136,7 @@ export const openBatch = ({ scope, pulls }: Opening): Effect.Effect<Option.Optio
       ),
     ),
     Effect.flatMap(({ data }) =>
-      Effect.promise(() =>
+      github(() =>
         scope.client.rest.git.createRef({
           owner: OWNER,
           repo: scope.repo,
@@ -145,7 +156,7 @@ export const openBatch = ({ scope, pulls }: Opening): Effect.Effect<Option.Optio
   );
 
 export const fastForward = ({ scope, batch }: Landing): Effect.Effect<boolean> =>
-  Effect.promise(() =>
+  github(() =>
     scope.client.rest.git.updateRef({
       owner: OWNER,
       repo: scope.repo,
@@ -172,7 +183,7 @@ export const fastForward = ({ scope, batch }: Landing): Effect.Effect<boolean> =
   );
 
 export const abandon = ({ scope, batch, reason }: Dropping): Effect.Effect<void> =>
-  Effect.promise(() =>
+  github(() =>
     scope.client.rest.issues.createComment({
       owner: OWNER,
       repo: scope.repo,
@@ -181,7 +192,7 @@ export const abandon = ({ scope, batch, reason }: Dropping): Effect.Effect<void>
     }),
   ).pipe(
     Effect.andThen(
-      Effect.promise(() =>
+      github(() =>
         scope.client.rest.pulls.update({
           owner: OWNER,
           repo: scope.repo,

@@ -1,11 +1,12 @@
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 
 import { OWNER } from "#/entities/credential/index.ts";
+import type { GitHubRequestFailed } from "#/features/land-queued-pulls/model/gateway.ts";
 import type { PullRequest } from "#/features/land-queued-pulls/model/pull-request.ts";
 import { sharedVersions } from "#/features/land-queued-pulls/model/pull-rules.ts";
 import type { ChangedFile } from "#/features/land-queued-pulls/model/pull-rules.ts";
 
-import { PAGE_SIZE } from "./scope.ts";
+import { PAGE_SIZE, github } from "./scope.ts";
 import type { Scope } from "./scope.ts";
 
 const COMPARE_FILE_LIMIT = 300;
@@ -19,8 +20,8 @@ const defaultChangesOf = ({
   scope,
   pull,
   against,
-}: Against): Effect.Effect<readonly ChangedFile[]> =>
-  Effect.promise(() =>
+}: Against): Effect.Effect<readonly ChangedFile[], GitHubRequestFailed> =>
+  github(() =>
     scope.client.rest.repos.compareCommitsWithBasehead({
       owner: OWNER,
       repo: scope.repo,
@@ -36,8 +37,11 @@ const defaultChangesOf = ({
     ),
   );
 
-const pullFilesOf = ({ scope, pull }: Stale): Effect.Effect<readonly string[]> =>
-  Effect.promise(() =>
+const pullFilesOf = ({
+  scope,
+  pull,
+}: Stale): Effect.Effect<readonly string[], GitHubRequestFailed> =>
+  github(() =>
     scope.client.paginate(scope.client.rest.pulls.listFiles, {
       owner: OWNER,
       repo: scope.repo,
@@ -75,7 +79,7 @@ const manifestsOf = (changes: readonly ChangedFile[]): readonly ChangedFile[] =>
     Arr.filter((file) => Str.endsWith("package.json")(file.filename)),
   );
 
-const compared = (input: Against): Effect.Effect<Option.Option<string>> =>
+const compared = (input: Against): Effect.Effect<Option.Option<string>, GitHubRequestFailed> =>
   defaultChangesOf(input).pipe(
     Effect.flatMap((changes) => {
       if (changes.length >= COMPARE_FILE_LIMIT) {

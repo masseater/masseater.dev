@@ -2,7 +2,7 @@ import { Array as Arr, Effect, Option, Ref, pipe } from "effect";
 import { TestClock } from "effect/testing";
 
 import type { Batch } from "./batch-pull.ts";
-import type { Gateway } from "./gateway.ts";
+import type { Gateway, GitHubRequestFailed } from "./gateway.ts";
 import { land } from "./land.ts";
 import type { Outcome } from "./progress.ts";
 import { MAIN, pull } from "./pull-request.test.support.ts";
@@ -183,7 +183,7 @@ const clock = TestClock.layer();
 
 export type Setup = Partial<Options> & Readonly<{ pulls: readonly PullRequest[] }>;
 
-export const scenario = ({ pulls, ...options }: Setup): Effect.Effect<Run> =>
+export const scenario = ({ pulls, ...options }: Setup): Effect.Effect<Run, GitHubRequestFailed> =>
   Effect.gen(function* runLand() {
     yield* TestClock.setTime(START);
     const { gateway, calls } = yield* fake(pulls, { ...DEFAULTS, ...options });
@@ -191,7 +191,7 @@ export const scenario = ({ pulls, ...options }: Setup): Effect.Effect<Run> =>
     return { outcome, calls };
   });
 
-export const check = (effect: Effect.Effect<void>): Promise<void> =>
+export const check = (effect: Effect.Effect<void, GitHubRequestFailed>): Promise<void> =>
   Effect.runPromise(Effect.provide(effect, clock));
 
 export const landedNumbers = (outcome: Outcome): readonly number[] =>

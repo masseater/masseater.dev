@@ -1,9 +1,10 @@
 import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 
 import { OWNER } from "#/entities/credential/index.ts";
+import type { GitHubRequestFailed } from "#/features/land-queued-pulls/model/gateway.ts";
 
 import type { Scope } from "./scope.ts";
-import { PAGE_SIZE } from "./scope.ts";
+import { PAGE_SIZE, github } from "./scope.ts";
 
 const VERIFY_WORKFLOW = "verify.yml";
 const VERIFY_JOB = "verify";
@@ -25,8 +26,8 @@ export const requiredChecks = ({
   client,
   repo,
   defaultBranch,
-}: Scope): Effect.Effect<ReadonlySet<string>> =>
-  Effect.promise(() =>
+}: Scope): Effect.Effect<ReadonlySet<string>, GitHubRequestFailed> =>
+  github(() =>
     client.paginate(client.rest.repos.getBranchRules, {
       owner: OWNER,
       repo,
@@ -43,7 +44,6 @@ export const requiredChecks = ({
         (contexts) => new Set(contexts),
       ),
     ),
-    Effect.orElseSucceed(() => new Set<string>()),
   );
 
 type Verdict = Readonly<{ conclusion: string; url: string }>;
@@ -51,8 +51,8 @@ type Verdict = Readonly<{ conclusion: string; url: string }>;
 const settledVerify = (
   { client, repo }: Scope,
   runId: number,
-): Effect.Effect<Option.Option<Verdict>> =>
-  Effect.promise(() =>
+): Effect.Effect<Option.Option<Verdict>, GitHubRequestFailed> =>
+  github(() =>
     client.rest.actions.listJobsForWorkflowRun({
       owner: OWNER,
       repo,
@@ -77,7 +77,7 @@ const settledVerify = (
 const firstSettled = (
   scope: Scope,
   runIds: readonly number[],
-): Effect.Effect<Option.Option<Readonly<{ conclusion: string; url: string }>>> =>
+): Effect.Effect<Option.Option<Verdict>, GitHubRequestFailed> =>
   Arr.match(runIds, {
     onEmpty: () => Effect.succeedNone,
     onNonEmpty: ([first, ...rest]) =>
@@ -91,8 +91,10 @@ const firstSettled = (
       ),
   });
 
-export const redVerify = (scope: Scope): Effect.Effect<Option.Option<string>> =>
-  Effect.promise(() =>
+export const redVerify = (
+  scope: Scope,
+): Effect.Effect<Option.Option<string>, GitHubRequestFailed> =>
+  github(() =>
     scope.client.rest.actions.listWorkflowRuns({
       owner: OWNER,
       repo: scope.repo,
@@ -117,5 +119,4 @@ export const redVerify = (scope: Scope): Effect.Effect<Option.Option<string>> =>
         Option.map((job) => job.url),
       ),
     ),
-    Effect.orElseSucceed(() => Option.none<string>()),
   );

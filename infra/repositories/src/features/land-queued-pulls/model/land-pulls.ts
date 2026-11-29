@@ -1,7 +1,7 @@
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import { MIN_BATCH } from "#/features/land-queued-pulls/model/batch-pull.ts";
-import type { Gateway } from "#/features/land-queued-pulls/model/gateway.ts";
+import type { Gateway, GitHubRequestFailed } from "#/features/land-queued-pulls/model/gateway.ts";
 import { advance, finished, isLanded } from "#/features/land-queued-pulls/model/progress.ts";
 import type {
   Again,
@@ -76,7 +76,11 @@ const mergeEach = (
     { concurrency: 1 },
   );
 
-export const landEach = ({ progress, split, again }: Landing): Effect.Effect<Outcome> =>
+export const landEach = ({
+  progress,
+  split,
+  again,
+}: Landing): Effect.Effect<Outcome, GitHubRequestFailed> =>
   mergeEach(progress.gateway, split.fresh).pipe(
     Effect.flatMap((merged) => {
       const attempts = [...split.held, ...merged];
@@ -87,7 +91,7 @@ export const landEach = ({ progress, split, again }: Landing): Effect.Effect<Out
     }),
   );
 
-const openOrEach = (landing: Landing): Effect.Effect<Outcome> =>
+const openOrEach = (landing: Landing): Effect.Effect<Outcome, GitHubRequestFailed> =>
   landing.progress.gateway.openBatch(landing.split.fresh).pipe(
     Effect.flatMap(
       Option.match({
@@ -97,7 +101,11 @@ const openOrEach = (landing: Landing): Effect.Effect<Outcome> =>
     ),
   );
 
-export const landBatch = ({ progress, pulls, again }: Batching): Effect.Effect<Outcome> =>
+export const landBatch = ({
+  progress,
+  pulls,
+  again,
+}: Batching): Effect.Effect<Outcome, GitHubRequestFailed> =>
   screenAll({ gateway: progress.gateway, pulls }).pipe(
     Effect.flatMap((split) => {
       if (split.fresh.length < MIN_BATCH) {
