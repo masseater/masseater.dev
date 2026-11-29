@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { mustSucceed, succeeds, warn } from "@r_masseater/github-workflow";
+import { mustSucceed, succeeds, warn, writeOutputs } from "@r_masseater/github-workflow";
 import { runMain } from "@r_masseater/node-main";
 import { Config, Duration, Effect, FileSystem, Option, Path, pipe } from "effect";
 
@@ -69,13 +69,18 @@ const build = Effect.fn("build")(function* build(slug: string) {
       discard: true,
     });
   }
+  return fetched;
 });
 
 const character = Effect.gen(function* character() {
   const slug = yield* Config.String("ITEM");
   const { cache, persist } = yield* directoriesOf(slug);
   yield* copied(persist, cache);
-  yield* pipe(build(slug), Effect.ensuring(copied(cache, persist).pipe(Effect.orDie)));
+  const built = yield* pipe(
+    build(slug),
+    Effect.ensuring(copied(cache, persist).pipe(Effect.orDie)),
+  );
+  yield* writeOutputs({ deploy: String(built) });
 });
 
 runMain("mosaic-character")(character);

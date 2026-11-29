@@ -41,6 +41,10 @@ export class Physics {
     }
   }
 
+  public get list(): readonly Phys[] {
+    return this.#list;
+  }
+
   public get pulse(): number {
     return this.#pulse;
   }

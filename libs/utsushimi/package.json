@@ -9,7 +9,8 @@
   },
   "exports": {
     ".": "./src/app/index.ts",
-    "./vite": "./src/app/vite.ts"
+    "./vite": "./src/app/vite.ts",
+    "./panel.css": "./src/panel.css"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "catalog:",

@@ -9,6 +9,7 @@ import type { FaceReading } from "./camera.ts";
 import { Demo, Wobble } from "./demo.ts";
 import type { DemoPose } from "./demo.ts";
 import type { ParamState } from "./params.ts";
+import { Preview } from "./preview.ts";
 import { Saccade } from "./saccade.ts";
 import type { Spoken } from "./speech.ts";
 
@@ -61,6 +62,7 @@ export class Performer {
   readonly #params: ParamState;
   readonly #saccade: Saccade;
   readonly #demo: Demo;
+  readonly #preview = new Preview();
   #mouseX = ZERO;
   #mouseY = ZERO;
   #bodyAct = ZERO;
@@ -103,6 +105,10 @@ export class Performer {
     this.#params.rest("browAngle");
   };
 
+  public readonly preview = (seconds: number): void => {
+    this.#preview.begin(seconds);
+  };
+
   public readonly follow = (time: number): void => {
     this.#saccade.look(time);
     const seconds = time / MOUSE.millis;
@@ -131,6 +137,10 @@ export class Performer {
     this.#params.aim("gazeY", Num.clamp(y * MOUSE.gaze + this.#saccade.y, -ONE, ONE));
   };
 
+  public readonly bend = (time: number): void => {
+    this.#preview.bend(this.#params, time / MOUSE.millis);
+  };
+
   public readonly perform = (
     time: number,
     stage: Stage & { readonly speaking: boolean },
@@ -148,8 +158,11 @@ export class Performer {
     return pose.voice;
   };
 
-  public readonly track = (reading: FaceReading, micOn: boolean): void => {
-    const targets = Camera.targetsOf(reading, { mirror: true, micOn });
+  public readonly track = (
+    reading: FaceReading,
+    at: { readonly mirror: boolean; readonly micOn: boolean },
+  ): void => {
+    const targets = Camera.targetsOf(reading, at);
     for (const key of CAMERA_PARAMS) {
       this.#params.aim(key, targets[key]);
     }

@@ -1,4 +1,4 @@
-import { Array as Arr, pipe } from "effect";
+import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 
 import { ONE, TWO, ZERO } from "#/shared/lib/consts.ts";
 import { VOWELS, vowelRecord } from "#/shared/lib/vowels.ts";
@@ -19,7 +19,14 @@ const TRACK = {
   spread: 0.2,
   floor: 1e-6,
   weightTime: 0.05,
+  minSamples: 8,
 };
+
+interface Gathering {
+  count: number;
+  first: number;
+  second: number;
+}
 
 const sum = (values: readonly number[]): number => {
   let total = ZERO;
@@ -61,6 +68,7 @@ export class VowelTracker {
   #first = ZERO;
   #second = ZERO;
   readonly #weights: Record<Vowel, number> = vowelRecord(() => ZERO);
+  #gathering = Option.none<Gathering>();
 
   public constructor(settings: LipSettings) {
     this.#settings = settings;
@@ -86,8 +94,35 @@ export class VowelTracker {
     this.#voiced += (Number(voicedNow) - this.#voiced) * ease(TRACK.voicedTime, dt);
     if (voicedNow) {
       this.#follow(analysis, dt);
+      this.#gather(analysis);
     }
     return this.state;
+  }
+
+  public gather(): void {
+    this.#gathering = Option.some({ count: ZERO, first: ZERO, second: ZERO });
+  }
+
+  public learned(): Option.Option<Formants> {
+    const gathered = this.#gathering;
+    this.#gathering = Option.none();
+    return pipe(
+      gathered,
+      Option.filter((sums) => sums.count >= TRACK.minSamples),
+      Option.map((sums) => ({
+        first: Math.round(Math.exp(sums.first / sums.count)),
+        second: Math.round(Math.exp(sums.second / sums.count)),
+      })),
+    );
+  }
+
+  #gather(analysis: Analysis): void {
+    if (Option.isSome(this.#gathering)) {
+      const sums = this.#gathering.value;
+      sums.count += ONE;
+      sums.first += Math.log(analysis.first);
+      sums.second += Math.log(analysis.second);
+    }
   }
 
   #level(rms: number): number {
@@ -123,7 +158,9 @@ export class VowelTracker {
   }
 
   #center(vowel: Vowel): Formants {
-    const { first, second } = FORMANT_CENTERS[vowel];
-    return { first: first * this.#settings.scale, second: second * this.#settings.scale };
+    return Option.getOrElse(Rec.get(this.#settings.centers, vowel), () => {
+      const { first, second } = FORMANT_CENTERS[vowel];
+      return { first: first * this.#settings.scale, second: second * this.#settings.scale };
+    });
   }
 }

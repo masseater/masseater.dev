@@ -2,6 +2,7 @@ import { Option, Record as Rec, pipe } from "effect";
 
 import { Branch } from "#/shared/lib/branch.ts";
 import { DEGREE, HALF, ONE, TWO, ZERO } from "#/shared/lib/consts.ts";
+import { Knobs } from "#/shared/lib/knobs.ts";
 import { Num } from "#/shared/lib/num.ts";
 
 import type { PhysShape } from "./shift.ts";
@@ -92,6 +93,8 @@ export interface PhysDrive {
   readonly sway: number;
 }
 
+export type PhysKnob = "gain" | "stiffness" | "damping" | "taste";
+
 const kindOf = (spec: PhysicsSpec): Option.Option<PhysKind> =>
   pipe(
     PHYS_KINDS,
@@ -169,6 +172,7 @@ export class Phys implements PhysShape {
   public readonly tip: number;
   public readonly squash: number;
   public readonly pulse: number;
+  public readonly tuning: Knobs<PhysKnob>;
   readonly #kind: PhysKind;
   readonly #seed: number;
   #phi = ZERO;
@@ -188,6 +192,12 @@ export class Phys implements PhysShape {
     this.cell = cellOf(spec);
     ({ px: this.px, py: this.py, len: this.len, up: this.up, hw: this.hw, rad: this.rad } = place);
     this.#kind = parts.kind;
+    this.tuning = new Knobs<PhysKnob>({
+      gain: parts.kind.gain,
+      stiffness: parts.kind.stiffness,
+      damping: parts.kind.damping,
+      taste: ONE,
+    });
     ({ tip: this.tip, squash: this.squash, pulse: this.pulse } = parts.kind);
     this.#seed = parts.index * PHYS.seedRate;
   }
@@ -212,7 +222,8 @@ export class Phys implements PhysShape {
     const { kick, lift, roll } = this.#forcesOf(drive);
     const turn = this.#turnOf(drive.expression);
     const rest = this.#restOf(drive, { roll, turn });
-    const gain = this.#kind.gain * drive.sway;
+    const { values } = this.tuning;
+    const gain = values.gain * drive.sway * values.taste;
     this.#speed -= (kick * gain) / PHYS.kick;
     this.#bySpeed -= (lift * gain) / PHYS.lift + (Math.abs(kick) * gain) / PHYS.kickLift;
     for (let index = ZERO; index < drive.steps; index += ONE) {
@@ -246,7 +257,8 @@ export class Phys implements PhysShape {
     at.turn;
 
   readonly #integrate = (step: number, rest: number): void => {
-    const { stiffness, damping, tip } = this.#kind;
+    const { stiffness, damping } = this.tuning.values;
+    const { tip } = this.#kind;
     const tipKind = Branch.pick(this.type === "sprout", TIP.sprout, TIP.other);
     this.#speed += (-stiffness * (this.#phi - rest) - damping * this.#speed) * step;
     this.#phi += this.#speed * step;

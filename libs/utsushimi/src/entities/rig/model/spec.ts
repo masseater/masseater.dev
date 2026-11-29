@@ -88,6 +88,7 @@ export type FrameSpec = typeof Frame.Type;
 
 const Physics = Schema.Struct({
   id: Schema.String,
+  label: Schema.optional(Schema.String),
   type: Schema.String,
   attach: Schema.optional(Schema.String),
   layers: Schema.Array(Schema.String),
@@ -191,6 +192,7 @@ export const AvatarSpecSchema = Schema.Struct({
   talkDemo: Schema.optional(Schema.String),
   mouthShapes: Schema.optional(VowelTable),
   keyMouthShapes: Schema.optional(VowelTable),
+  mouthVector: Schema.optional(Schema.Record(Schema.String, Schema.Unknown)),
   hairClumps: Schema.optional(ClumpTable),
   hairRigid: Schema.optional(Strings),
   keyEye: Schema.optional(KeyEyes),
