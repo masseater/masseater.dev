@@ -1,7 +1,14 @@
-import { Array as Arr, Option, String as Str, pipe } from "effect";
+import { publicBucketTag } from "@masseater.dev/exposure-protocol/public-bucket";
+import { Array as Arr, Option, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
-import { fingerprint, planProbes, privateSurface } from "#/entities/exposure/index.ts";
+import {
+  R2_BINDING,
+  fingerprint,
+  planProbes,
+  privateSurface,
+  storageKey,
+} from "#/entities/exposure/index.ts";
 import type { Inventory, Probe, ProbeOutcome, Surface } from "#/entities/exposure/index.ts";
 
 import { findExposures } from "./findings.ts";
@@ -41,8 +48,8 @@ const base: Inventory = {
     },
   ],
   scripts: [
-    { name: "kikite", workersDev: false, previews: false, storage: ["d1:private"] },
-    { name: "site", workersDev: true, previews: true, storage: ["d1:stars"] },
+    { name: "kikite", workersDev: false, previews: false, storage: ["d1:private"], tags: [] },
+    { name: "site", workersDev: true, previews: true, storage: ["d1:stars"], tags: [] },
   ],
   domains: [
     { hostname: "kikite.masseater.dev", service: "kikite" },
@@ -158,7 +165,7 @@ test("DNS ごと消えたホストは開いていると数えない", () => {
 test("Access の背後の Worker の別の入口を見つける", () => {
   const exposed: Inventory = {
     ...base,
-    scripts: [{ name: "kikite", workersDev: true, previews: true, storage: [] }],
+    scripts: [{ name: "kikite", workersDev: true, previews: true, storage: [], tags: [] }],
     routes: [{ pattern: "kikite.example.com/*", script: "kikite" }],
   };
   expect(found({ inventory: exposed })).toStrictEqual([
@@ -172,8 +179,8 @@ test("外から届く Worker が Access の背後と同じ D1 を持つと見つ
   const sharing: Inventory = {
     ...base,
     scripts: [
-      { name: "kikite", workersDev: false, previews: false, storage: ["d1:private"] },
-      { name: "site", workersDev: false, previews: false, storage: ["d1:private"] },
+      { name: "kikite", workersDev: false, previews: false, storage: ["d1:private"], tags: [] },
+      { name: "site", workersDev: false, previews: false, storage: ["d1:private"], tags: [] },
     ],
   };
   expect(found({ inventory: sharing })).toStrictEqual(["shared-storage:site/d1:private"]);
@@ -225,19 +232,34 @@ test("公開の R2・プロキシを通らない DNS・守られないトンネ�
   ]);
 });
 
-test("Access で守るホストの R2 だけを見て、公開サイトの R2 は見逃す", () => {
+test("Access の無い知らないホストに付けた R2 を報告する", () => {
+  const unknown: Inventory = {
+    ...base,
+    buckets: [{ name: "drafts", devUrl: false, customDomains: ["new.masseater.dev"] }],
+  };
+  expect(found({ inventory: unknown })).toStrictEqual(["public-bucket:drafts"]);
+});
+
+test("同じ stack の Worker が公開と宣言した R2 と、Access の背後の R2 だけを見逃す", () => {
   const sites: Inventory = {
-    ...withoutKikiteApp,
+    ...base,
+    scripts: [
+      ...base.scripts,
+      {
+        name: "publisher",
+        workersDev: false,
+        previews: false,
+        storage: [storageKey(R2_BINDING)("pages")],
+        tags: [publicBucketTag("pages"), publicBucketTag("stray")],
+      },
+    ],
     buckets: [
       { name: "pages", devUrl: false, customDomains: ["med-db.masseater.dev"] },
       { name: "guarded", devUrl: false, customDomains: ["mcp.masseater.dev"] },
-      { name: "unguarded", devUrl: false, customDomains: ["kikite.masseater.dev"] },
+      { name: "stray", devUrl: false, customDomains: ["blog.masseater.dev"] },
     ],
   };
-  const reported = found({ inventory: sites, remembered: seen, answers: GUARDED });
-  const isBucket = Str.startsWith("public-bucket:");
-  const buckets = pipe(reported, Arr.filter(isBucket));
-  expect(buckets).toStrictEqual(["public-bucket:unguarded"]);
+  expect(found({ inventory: sites })).toStrictEqual(["public-bucket:stray"]);
 });
 
 test("OAuth を使うアプリの発見のメタデータが無いと見つける", () => {

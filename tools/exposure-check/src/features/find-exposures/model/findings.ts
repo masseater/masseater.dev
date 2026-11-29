@@ -1,7 +1,21 @@
-import { Array as Arr, Boolean as Bool, Order, String as Str, pipe } from "effect";
+import { publicBucketOf } from "@masseater.dev/exposure-protocol/public-bucket";
+import { Array as Arr, Boolean as Bool, Option, Order, String as Str, pipe } from "effect";
 
-import { finding, fingerprint, isCovered } from "#/entities/exposure/index.ts";
-import type { Finding, Scene, Bucket, ProbeResult } from "#/entities/exposure/index.ts";
+import {
+  R2_BINDING,
+  finding,
+  fingerprint,
+  isCovered,
+  storageKey,
+} from "#/entities/exposure/index.ts";
+import type {
+  Bucket,
+  Finding,
+  Inventory,
+  ProbeResult,
+  Scene,
+  WorkerScript,
+} from "#/entities/exposure/index.ts";
 
 import { accessFindings } from "./access-findings.ts";
 import { fromProbe } from "./probe-findings.ts";
@@ -11,14 +25,32 @@ const PROXIABLE_TYPES: readonly string[] = ["A", "AAAA", "CNAME"];
 const TUNNEL_SUFFIX = ".cfargotunnel.com";
 const R2_DEV = "r2.dev";
 
+const declaredBy = (script: WorkerScript): readonly string[] =>
+  pipe(
+    script.tags,
+    Arr.flatMap((tag) => Option.toArray(publicBucketOf(tag))),
+    Arr.filter((name) => Arr.contains(script.storage, storageKey(R2_BINDING)(name))),
+  );
+
+const declaredPublic = (inventory: Inventory): readonly string[] =>
+  pipe(inventory.scripts, Arr.flatMap(declaredBy), Arr.dedupe);
+
+const uncoveredDomains =
+  (inventory: Inventory) =>
+  (bucket: Bucket): readonly string[] =>
+    pipe(
+      bucket.customDomains,
+      Arr.filter((domain) => !isCovered(inventory)(domain)),
+    );
+
 const exposedUrls =
-  ({ inventory, surface }: Scene) =>
+  ({ inventory }: Scene) =>
   (bucket: Bucket): readonly string[] => [
     ...Bool.match(bucket.devUrl, { onFalse: (): readonly string[] => [], onTrue: () => [R2_DEV] }),
-    ...pipe(
-      bucket.customDomains,
-      Arr.filter((domain) => Arr.contains(surface.hosts, domain) && !isCovered(inventory)(domain)),
-    ),
+    ...Bool.match(Arr.contains(declaredPublic(inventory), bucket.name), {
+      onFalse: () => uncoveredDomains(inventory)(bucket),
+      onTrue: (): readonly string[] => [],
+    }),
   ];
 
 const publicBuckets = (scene: Scene): readonly Finding[] =>
