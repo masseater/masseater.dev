@@ -11,6 +11,7 @@ import { runScript } from "./runner.ts";
 
 export type Fork = (effect: Effect.Effect<void>) => unknown;
 
+/** @stability experimental */
 export type Execution = Readonly<{
   worker: Remote<CheckerWorker>;
   song: Ref.Ref<string>;
@@ -46,6 +47,7 @@ const execute = ({ worker, song, report }: Execution, checked: Checked): Effect.
     report(Output.Ran({ entries }));
   });
 
+/** @stability experimental */
 export const executor =
   (execution: Execution) =>
   (checked: Checked): void => {

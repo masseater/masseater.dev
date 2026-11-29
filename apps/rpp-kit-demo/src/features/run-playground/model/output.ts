@@ -3,10 +3,8 @@ import { Schema } from "effect";
 
 const Kind = Schema.Literals(["log", "warn", "error", "type"]);
 
-/** @stability experimental */
 export const LineSchema = Schema.Struct({ kind: Kind, text: Schema.String });
 
-/** @stability experimental */
 export type Line = typeof LineSchema.Type;
 
 const EntrySchema = Schema.Struct({ id: Schema.Int, kind: Kind, text: Schema.String });
