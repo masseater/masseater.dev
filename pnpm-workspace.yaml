@@ -52,14 +52,14 @@ catalog:
   lighthouse: 13.6.0
   miniflare: 4.20260730.0
   puppeteer-core: 25.19.0
-  tonal: 6.13.0
+  tonal: 6.14.0
   "@fontsource/m-plus-rounded-1c": 5.3.0
   "@codemirror/autocomplete": 6.20.4
   "@codemirror/commands": 6.11.2
   "@codemirror/lang-javascript": 6.2.5
   "@codemirror/lint": 6.9.8
   "@codemirror/state": 6.7.6
-  "@codemirror/view": 6.44.1
+  "@codemirror/view": 6.44.2
   "@typescript/typescript-wasip1-wasm": 7.1.0-dev.20261106.1
   codemirror: 6.0.2
   comlink: 4.4.2
@@ -74,7 +74,7 @@ catalog:
   "@r_masseater/github-workflow": 0.1.1
   "@r_masseater/h56m": 0.3.7
   "@r_masseater/i68": 0.2.5
-  "@r_masseater/intent-book": 0.3.6
+  "@r_masseater/intent-book": 0.3.8
   "@r_masseater/mapped-import": 0.1.1
   "@r_masseater/msch": 0.87.3
   "@r_masseater/node-main": 0.2.1
@@ -178,7 +178,7 @@ catalog:
   refractor: 5.0.0
   fflate: 0.8.3
   postal-mime: 4.2.1
-  unpdf: 2.2.2
+  unpdf: 2.2.3
   fast-png: 8.0.0
   tesseract.js: 7.0.0
   "@tesseract.js-data/eng": 1.0.0
