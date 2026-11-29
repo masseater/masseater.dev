@@ -11,6 +11,7 @@ const ALLOWED_MISMATCHED_PIXELS = 0.002;
 
 export const browserTest = (viewport: Readonly<{ width: number; height: number }>): UserConfig => ({
   test: {
+    api: { port: 0 },
     browser: {
       enabled: true,
       headless: true,
