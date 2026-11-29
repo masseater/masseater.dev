@@ -139,9 +139,10 @@
       calc(var(--chip-fade-size) * var(--chip-fade-start)) 100% no-repeat no-clip,
     linear-gradient(to var(--chip-fade-dir), transparent, black) var(--chip-fade-end-pos) 0 /
       calc(var(--chip-fade-size) * var(--chip-fade-end)) 100% no-repeat no-clip;
-  animation:
-    chip-fade-start linear both,
-    chip-fade-end linear both;
+  animation-name: chip-fade-start, chip-fade-end;
+  animation-duration: auto;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
   animation-timeline: scroll(self inline);
   animation-range:
     0 var(--chip-fade-size),
