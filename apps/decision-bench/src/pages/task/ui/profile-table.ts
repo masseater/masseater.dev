@@ -1,18 +1,12 @@
-import type { Html } from "@effect/ui/html";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
 
-import { displayLabel, decimal, usd } from "#/entities/benchmark/index.ts";
-import type { TaskEntry, TaskInfo } from "#/entities/benchmark/index.ts";
+import { decimal, usd } from "#/entities/benchmark/index.ts";
+import type { TaskEntry } from "#/entities/benchmark/index.ts";
 import type { TableColumn } from "#/features/sort-table/index.ts";
-import { SortableTable } from "#/features/sort-table/index.ts";
-import { sortingOf } from "#/widgets/page-shell/index.ts";
-import type { PageControls } from "#/widgets/page-shell/index.ts";
 
-import { taskEntryColor, taskEntryKey } from "./task-entry.ts";
+import type { TaskTable } from "./task-entry.ts";
 
 const CAPTION = "確信度・速度・費用";
-const LABEL = "モデル";
 
 const MISSING = "-";
 const BOTTOM = -1;
@@ -65,26 +59,9 @@ const COLUMNS: readonly TableColumn<TaskEntry>[] = [
   },
 ];
 
-/** @stability experimental */
-export const ProfileTable = <Msg>({
-  html,
-  task,
-  entries,
-  controls,
-}: Readonly<{
-  html: Html.H<Msg>;
-  task: TaskInfo;
-  entries: readonly TaskEntry[];
-  controls: PageControls<Msg>;
-}>): HtmlElement<Msg, "section"> =>
-  SortableTable({
-    html,
-    ...sortingOf({ controls, id: `profile-${task.task}` }),
-    caption: CAPTION,
-    label: LABEL,
-    rows: supportedOf(entries),
-    keyOf: taskEntryKey,
-    colorOf: taskEntryColor,
-    labelOf: displayLabel,
-    columns: COLUMNS,
-  });
+export const PROFILE_TABLE: TaskTable = {
+  name: "profile",
+  caption: CAPTION,
+  rows: supportedOf,
+  columns: () => COLUMNS,
+};

@@ -1,9 +1,9 @@
 import type { Html } from "@effect/ui/html";
+import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 
 import type { InspectMsg, InspectState } from "#/pages/inspect/model/inspect-model.ts";
 import { AppRoute, COPY } from "#/shared/config/index.ts";
-import { PageLink } from "#/shared/ui/index.ts";
 
 import { InspectForm } from "./inspect-form.ts";
 import { RunView } from "./run-view.ts";
@@ -13,7 +13,7 @@ const header = (html: Html.H<InspectMsg>): HtmlElement<InspectMsg, "header"> =>
     .class("flex flex-wrap items-baseline justify-between gap-4")
     .children(
       html.h1.class("font-mono text-2xl font-bold").children(COPY.title),
-      PageLink({ html, route: AppRoute.Why() })
+      RouteLink({ html, routes: AppRoute, route: AppRoute.Why() })
         .class("text-primary text-sm underline-offset-4 hover:underline")
         .children(COPY.why),
     );

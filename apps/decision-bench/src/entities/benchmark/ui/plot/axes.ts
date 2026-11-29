@@ -47,39 +47,39 @@ export const horizontalGrid = <Msg>({
 const tickText = <Msg>(html: Html.H<Msg>): Html.SvgElement<Msg, never, SVGTextElement, "text"> =>
   html.svgText.class("fill-muted-foreground").attrs({ "font-size": AXIS_FONT });
 
-/** @stability experimental */
-export const bottomTicks = <Msg>({
-  html,
-  ticks,
-}: Readonly<{ html: Html.H<Msg>; ticks: readonly Tick[] }>): View.Children<Msg, never> =>
-  pipe(
-    ticks,
-    Arr.map(({ position, text }) =>
-      tickText(html)
-        .key(`bottom${position}`)
-        .attrs({ x: percentOf(position), y: FULL, dy: TICK_GAP, "text-anchor": "middle" })
-        .children(text),
-    ),
-  );
+export type TickSide = "bottom" | "left";
+
+const TICK_PLACEMENT: Readonly<
+  Record<TickSide, (position: number) => Readonly<Record<string, string>>>
+> = {
+  bottom: (position) => ({
+    x: percentOf(position),
+    y: FULL,
+    dy: TICK_GAP,
+    "text-anchor": "middle",
+  }),
+  left: (position) => ({
+    x: START,
+    dx: SIDE_GAP,
+    y: percentOf(position),
+    "text-anchor": "end",
+    "dominant-baseline": "central",
+  }),
+};
 
 /** @stability experimental */
-export const leftTicks = <Msg>({
+export const axisTicks = <Msg>({
   html,
   ticks,
-}: Readonly<{ html: Html.H<Msg>; ticks: readonly Tick[] }>): View.Children<Msg, never> =>
+  side,
+}: Readonly<{ html: Html.H<Msg>; ticks: readonly Tick[]; side: TickSide }>): View.Children<
+  Msg,
+  never
+> =>
   pipe(
     ticks,
     Arr.map(({ position, text }) =>
-      tickText(html)
-        .key(`left${position}`)
-        .attrs({
-          x: START,
-          dx: SIDE_GAP,
-          y: percentOf(position),
-          "text-anchor": "end",
-          "dominant-baseline": "central",
-        })
-        .children(text),
+      tickText(html).key(`${side}${position}`).attrs(TICK_PLACEMENT[side](position)).children(text),
     ),
   );
 
@@ -139,7 +139,7 @@ export const cartesianAxes = <Msg>({
 }>): View.Children<Msg, never> => [
   ...verticalGrid({ html, positions: positionsOf(xTicks) }),
   ...horizontalGrid({ html, positions: positionsOf(yTicks) }),
-  ...bottomTicks({ html, ticks: xTicks }),
-  ...leftTicks({ html, ticks: yTicks }),
+  ...axisTicks({ html, ticks: xTicks, side: "bottom" }),
+  ...axisTicks({ html, ticks: yTicks, side: "left" }),
   ...axisLabels({ html, bottom, left }),
 ];

@@ -34,7 +34,22 @@ export type { PageHeaderOptions } from "#/shared/ui/page-header.ts";
 /** @stability experimental */
 export { PortfolioHeader } from "#/shared/ui/portfolio-header.ts";
 /** @stability experimental */
+export { RouteLink } from "#/shared/ui/route-link.ts";
+/** @stability experimental */
+export type { RouteLinkOptions } from "#/shared/ui/route-link.ts";
+/** @stability experimental */
 export { SiteStage } from "#/shared/ui/site-stage.ts";
+/** @stability experimental */
+export { routedSite } from "#/features/route-site/index.ts";
+/** @stability experimental */
+export type {
+  RouteMessage,
+  RouteState,
+  RouteValue,
+  RoutedSite,
+  RoutedSiteHtml,
+  RoutedSiteOptions,
+} from "#/features/route-site/index.ts";
 /** @stability experimental */
 export {
   Table,

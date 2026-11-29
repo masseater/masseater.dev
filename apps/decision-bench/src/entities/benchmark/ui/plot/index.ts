@@ -1,5 +1,5 @@
 /** @stability experimental */
-export { CARTESIAN_INSET, bottomTicks, cartesianAxes, ticksAlong, verticalGrid } from "./axes.ts";
+export { CARTESIAN_INSET, axisTicks, cartesianAxes, ticksAlong, verticalGrid } from "./axes.ts";
 export {
   AXIS_FONT,
   FULL_PERCENT,

@@ -1,11 +1,11 @@
 import type { Html } from "@effect/ui/html";
+import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
 
 import { tasks } from "#/entities/benchmark/model/ranking.ts";
 import { AppRoute } from "#/shared/config/index.ts";
 import type { AppRouteType } from "#/shared/config/index.ts";
-import { PageLink } from "#/shared/ui/index.ts";
 
 const OVERVIEW = "概要";
 const LINK_CLASS = {
@@ -26,7 +26,7 @@ const navLink = <Msg>({
 }>): HtmlElement<Msg, "a"> => {
   const path = AppRoute.print(target);
   const current = Option.liftPredicate(path, (shown) => shown === AppRoute.print(route));
-  return PageLink({ html, route: target })
+  return RouteLink({ html, routes: AppRoute, route: target })
     .key(path)
     .class(
       Option.match(current, { onNone: () => LINK_CLASS.other, onSome: () => LINK_CLASS.current }),

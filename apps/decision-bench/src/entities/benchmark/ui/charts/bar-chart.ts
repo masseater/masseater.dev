@@ -15,7 +15,7 @@ import {
   PlotFrame,
   REFERENCE_COLOR,
   across,
-  bottomTicks,
+  axisTicks,
   percentOf,
   sideAwayFrom,
   ticksOf,
@@ -227,7 +227,11 @@ export const BarChart = <Msg>({
     inset: INSET,
     size: { kind: "rows", height: points.length * ROW_HEIGHT + AXIS_HEIGHT },
     label: describe({ points, title }),
-    marks: [...verticalGrid({ html, positions }), ...rowMarks, ...bottomTicks({ html, ticks })],
+    marks: [
+      ...verticalGrid({ html, positions }),
+      ...rowMarks,
+      ...axisTicks({ html, ticks, side: "bottom" }),
+    ],
     overlay: cardOf({ html, points, hover }),
   });
 };

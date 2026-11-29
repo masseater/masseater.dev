@@ -1,18 +1,12 @@
-import type { Html } from "@effect/ui/html";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { percent } from "bench-summary/format";
 
-import { displayLabel, withInterval, METRIC_NAMES } from "#/entities/benchmark/index.ts";
+import { withInterval, METRIC_NAMES } from "#/entities/benchmark/index.ts";
 import type { TaskEntry, TaskInfo } from "#/entities/benchmark/index.ts";
 import type { TableColumn } from "#/features/sort-table/index.ts";
-import { SortableTable } from "#/features/sort-table/index.ts";
-import { sortingOf } from "#/widgets/page-shell/index.ts";
-import type { PageControls } from "#/widgets/page-shell/index.ts";
 
-import { taskEntryColor, taskEntryKey } from "./task-entry.ts";
+import type { TaskTable } from "./task-entry.ts";
 
 const CAPTION = "成績（test）";
-const LABEL = "モデル";
 
 const UNSUPPORTED = "未対応";
 const MISSING = "-";
@@ -76,26 +70,9 @@ const columnsOf = (task: Readonly<TaskInfo>): readonly TableColumn<TaskEntry>[] 
   },
 ];
 
-/** @stability experimental */
-export const ScoreTable = <Msg>({
-  html,
-  task,
-  entries,
-  controls,
-}: Readonly<{
-  html: Html.H<Msg>;
-  task: TaskInfo;
-  entries: readonly TaskEntry[];
-  controls: PageControls<Msg>;
-}>): HtmlElement<Msg, "section"> =>
-  SortableTable({
-    html,
-    ...sortingOf({ controls, id: `score-${task.task}` }),
-    caption: CAPTION,
-    label: LABEL,
-    rows: entries,
-    keyOf: taskEntryKey,
-    colorOf: taskEntryColor,
-    labelOf: displayLabel,
-    columns: columnsOf(task),
-  });
+export const SCORE_TABLE: TaskTable = {
+  name: "score",
+  caption: CAPTION,
+  rows: (entries) => entries,
+  columns: columnsOf,
+};

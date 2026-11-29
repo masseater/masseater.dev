@@ -1,11 +1,12 @@
 import type { Html } from "@effect/ui/html";
+import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
 import { FlaskConical, Tag } from "lucide";
 
 import { notesOf, tasks } from "#/entities/benchmark/index.ts";
 import { AppRoute, SITE_TITLE } from "#/shared/config/index.ts";
-import { MethodLink, NoteList, PageLink, Section } from "#/shared/ui/index.ts";
+import { MethodLink, NoteList, Section } from "#/shared/ui/index.ts";
 import type { Note } from "#/shared/ui/index.ts";
 import { PageShell } from "#/widgets/page-shell/index.ts";
 import type { PageControls } from "#/widgets/page-shell/index.ts";
@@ -30,7 +31,11 @@ const taskLinks = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "section"> =>
           .key(info.task)
           .class("flex flex-col gap-2")
           .children(
-            PageLink({ html, route: AppRoute.Task({ params: { task: info.task } }) })
+            RouteLink({
+              html,
+              routes: AppRoute,
+              route: AppRoute.Task({ params: { task: info.task } }),
+            })
               .class("text-primary font-medium underline")
               .children(info.label),
             NoteList({ html, notes: notesOf(info) }),

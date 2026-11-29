@@ -12,8 +12,7 @@ import type { Note } from "#/shared/ui/index.ts";
 import { PageShell } from "#/widgets/page-shell/index.ts";
 import type { PageControls } from "#/widgets/page-shell/index.ts";
 
-import { ProfileTable } from "./profile-table.ts";
-import { ScoreTable } from "./score-table.ts";
+import { TaskTables } from "./task-tables.ts";
 
 const RELIABILITY_TITLE = "確信度と実際の正解率";
 
@@ -53,8 +52,7 @@ export const TaskPage = <Msg>({
     header: [html.h1.class("text-2xl font-bold").children(info.label), MethodLink(html)],
     children: [
       NoteList({ html, notes: notesOf(info) }),
-      ScoreTable({ html, task: info, entries, controls }),
-      ProfileTable({ html, task: info, entries, controls }),
+      ...TaskTables({ html, task: info, entries, controls }),
       TaskCharts({ html, entries, hovers }),
       Section({
         html,

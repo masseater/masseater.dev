@@ -8,8 +8,6 @@ import { Option } from "effect";
 import { defineConfig } from "vite-plus";
 import type { UserConfig } from "vite-plus";
 
-import { externalizeInlineScripts } from "#/shared/lib/externalize-inline-scripts.ts";
-
 export type BuildInput =
   | string
   | { readonly pattern: string; readonly base: "workspace" }
@@ -102,36 +100,4 @@ export const effectUiSiteConfig = ({
       afterBuild: sitemapStep({ searchIndexOrigin, basePath: options.basePath }),
     }),
     plugins: [tailwindcss(), effectUi({ entry })],
-  });
-
-const NOT_FOUND_PATH = "/404";
-
-export const startPrerenderedSiteConfig = ({
-  searchIndexOrigin,
-  ...options
-}: SiteOptions): UserConfig =>
-  defineConfig({
-    ...siteConfig({ ...options, afterBuild: "" }),
-    plugins: [
-      devtools(),
-      tailwindcss(),
-      tanstackStart({
-        srcDirectory: "src/app",
-        rsc: { enabled: true },
-        prerender: { enabled: true, crawlLinks: true, failOnError: true },
-        pages: [{ path: "/" }],
-        sitemap: Option.match(searchIndexOrigin, {
-          onNone: () => ({ enabled: false }),
-          onSome: (host) => ({ host, outputPath: SITEMAP_FILE }),
-        }),
-        spa: {
-          enabled: true,
-          maskPath: NOT_FOUND_PATH,
-          prerender: { outputPath: NOT_FOUND_PATH, crawlLinks: false },
-        },
-      }),
-      rsc(),
-      viteReact(),
-      externalizeInlineScripts("allow"),
-    ],
   });
