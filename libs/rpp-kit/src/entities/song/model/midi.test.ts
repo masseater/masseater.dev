@@ -1,3 +1,4 @@
+import { Array as Arr } from "effect";
 import { expect, test } from "vite-plus/test";
 
 import { midiNotes } from "./midi.ts";
@@ -53,3 +54,24 @@ test("ミュートしたノートオフは、鳴っているノートを閉じ�
     length: 1,
   });
 });
+
+const LONG_CLIP_NOTES = 50_000;
+
+const LONG_CLIP_TIMEOUT_MS = 20_000;
+
+const longClipSource = `<SOURCE MIDI
+  HASDATA 1 960 QN
+${Arr.join(
+  Arr.makeBy(LONG_CLIP_NOTES, () => "  E 480 90 3c 64\n  E 480 80 3c 00"),
+  "\n",
+)}
+>
+`;
+
+test(
+  "何万ものノートがあるクリップも、ノートの数に比例する時間で読む",
+  () => {
+    expect(clipOf(longClipSource).notes).toHaveLength(LONG_CLIP_NOTES);
+  },
+  LONG_CLIP_TIMEOUT_MS,
+);

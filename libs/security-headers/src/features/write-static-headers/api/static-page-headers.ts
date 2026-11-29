@@ -6,7 +6,11 @@ import {
   SECURITY_HEADERS_CREDENTIALLESS,
   contentSecurityPolicy,
 } from "#/entities/policy/index.ts";
-import { headerLines, inlineStyleHashes } from "#/features/write-static-headers/model/static.ts";
+import {
+  headerLines,
+  inlineStyleHashes,
+  renderHeadersFile,
+} from "#/features/write-static-headers/model/static.ts";
 
 const HEADERS_FILE = "_headers";
 const PAGE_HTML = /^(?:(?<page>.+)\/)?index\.html$/u;
@@ -67,19 +71,17 @@ const pageRule =
     })}`,
   ];
 
+const assetsRule = (assetsDir: string): readonly string[] => [
+  `/${assetsDir}/*`,
+  ...headerLines(SECURITY_HEADERS_CREDENTIALLESS),
+  `  Cache-Control: ${ASSET_CACHE_CONTROL}`,
+];
+
 const headersFile = (options: StaticPageHeadersOptions, pages: readonly PageStyles[]): string => {
-  const rules = pipe(pages, Arr.flatMap(pageRule(options)));
-  return pipe(
-    [
-      ...rules,
-      `/${options.assetsDir}/*`,
-      ...headerLines(SECURITY_HEADERS_CREDENTIALLESS),
-      `  Cache-Control: ${ASSET_CACHE_CONTROL}`,
-      "",
-    ],
-    Arr.join("\n"),
-  );
+  const rules = pipe(pages, Arr.map(pageRule(options)));
+  return renderHeadersFile([...rules, assetsRule(options.assetsDir)]);
 };
+
 const pageOf = (fileName: string): Option.Option<string> =>
   pipe(
     Option.fromNullishOr(PAGE_HTML.exec(fileName)),

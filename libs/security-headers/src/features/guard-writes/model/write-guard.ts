@@ -1,7 +1,7 @@
 import { Option, pipe } from "effect";
 
 const READS: ReadonlySet<string> = new Set(["GET", "HEAD", "OPTIONS"]);
-const JSON_BODY = /^application\/json(?:;|$)/iu;
+const JSON_BODY = /^application\/json[\t ]*(?:;|$)/iu;
 
 const headerOf = (request: Request, name: string): Option.Option<string> =>
   Option.fromNullishOr(request.headers.get(name));

@@ -1,4 +1,13 @@
-import { Array as Arr, Match, Number as Num, Option, Order, Record as Rec, pipe } from "effect";
+import {
+  Array as Arr,
+  Chunk as Seq,
+  Match,
+  Number as Num,
+  Option,
+  Order,
+  Record as Rec,
+  pipe,
+} from "effect";
 
 import { PARAM_INDEX, ZERO, numberOr, paramOf } from "./nodes.ts";
 import type { Chunk, Line, Node, Param } from "./parse.ts";
@@ -15,7 +24,7 @@ type Timed = Readonly<{ event: Event; beat: number }>;
 
 type MidiState = Readonly<{
   open: Readonly<Record<string, Pending>>;
-  notes: readonly SourceNote[];
+  notes: Seq.Chunk<SourceNote>;
 }>;
 
 const DEFAULT_TICKS_PER_QUARTER = 960;
@@ -88,7 +97,7 @@ const release =
       onNone: () => state,
       onSome: (pending) => ({
         open: Rec.remove(state.open, String(event.pitch)),
-        notes: Arr.append(state.notes, {
+        notes: Seq.append(state.notes, {
           pitch: event.pitch,
           velocity: pending.velocity,
           start: pending.start,
@@ -128,12 +137,12 @@ const timedEvents = (source: Chunk): readonly Timed[] => {
 
 export const midiNotes = (source: Chunk): MidiClip => {
   const timed = timedEvents(source);
-  let state: MidiState = { open: {}, notes: [] };
+  let state: MidiState = { open: {}, notes: Seq.empty<SourceNote>() };
   for (const event of timed) {
     state = apply(event)(state);
   }
   return {
-    notes: Arr.sortWith(state.notes, (note) => note, byStart),
+    notes: Arr.sortWith(Seq.toReadonlyArray(state.notes), (note) => note, byStart),
     length: Option.match(Arr.last(timed), { onNone: () => ZERO, onSome: ({ beat }) => beat }),
   };
 };

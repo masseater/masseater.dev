@@ -1,4 +1,4 @@
-import { Array as Arr, Match, Option, String as Str, pipe } from "effect";
+import { Array as Arr, Chunk as Seq, Match, Option, String as Str, pipe } from "effect";
 
 export type Param = Readonly<{ text: string; start: number; end: number }>;
 
@@ -30,7 +30,7 @@ export type ParseResult =
 type Frame = Readonly<{
   token: string;
   params: readonly Param[];
-  children: readonly Node[];
+  children: Seq.Chunk<Node>;
   start: number;
 }>;
 
@@ -94,7 +94,7 @@ const withTop = (state: State, node: Node): State =>
       ...state,
       stack: Arr.append(Arr.dropRight(state.stack, LAST), {
         ...top,
-        children: Arr.append(top.children, node),
+        children: Seq.append(top.children, node),
       }),
     }),
   });
@@ -105,7 +105,12 @@ const openChunk = (state: State, line: Span): State => {
   );
   return {
     ...state,
-    stack: Arr.append(state.stack, { token, params: rest, children: [], start: line.start }),
+    stack: Arr.append(state.stack, {
+      token,
+      params: rest,
+      children: Seq.empty<Node>(),
+      start: line.start,
+    }),
   };
 };
 
@@ -116,7 +121,12 @@ const closeChunk = (state: State, line: Span): State =>
       error: Option.some({ message: "対応する < の無い > です", start: line.start, end: line.end }),
     }),
     onSome: (frame) => {
-      const chunk: Chunk = { kind: "chunk", ...frame, end: line.end };
+      const chunk: Chunk = {
+        kind: "chunk",
+        ...frame,
+        children: Seq.toReadonlyArray(frame.children),
+        end: line.end,
+      };
       const rest = { ...state, stack: Arr.dropRight(state.stack, LAST) };
       return Option.match(Arr.last(rest.stack), {
         onNone: () => ({ ...rest, root: Option.some(chunk) }),

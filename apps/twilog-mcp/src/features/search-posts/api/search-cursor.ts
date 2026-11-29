@@ -1,16 +1,20 @@
 import { TWILOG_ACCOUNTS } from "@masseater.dev/repositories/oauth-targets";
 import type { TwilogAccount } from "@masseater.dev/repositories/oauth-targets";
-import { Effect, Option, Result, Schema, pipe } from "effect";
+import { Array as Arr, Effect, Option, Result, Schema, pipe } from "effect";
 import { Base64Url } from "effect/encoding";
 
 const FIRST_PAGE = 1;
 
 const NONE_SKIPPED = 0;
 
+const FIRST_PAGE_CHECK = Schema.isGreaterThanOrEqualTo(FIRST_PAGE);
+
+const SKIP_CHECK = Schema.isGreaterThanOrEqualTo(NONE_SKIPPED);
+
 const CursorPosition = Schema.Struct({
   account: Schema.Literals(TWILOG_ACCOUNTS),
-  page: Schema.Int,
-  skip: Schema.Int,
+  page: Schema.Int.check(FIRST_PAGE_CHECK),
+  skip: Schema.Int.check(SKIP_CHECK),
 });
 
 const Positions = CursorPosition.pipe(Schema.Array, Schema.fromJsonString);
@@ -31,4 +35,9 @@ export const decodeCursor = (cursor: string): Option.Option<readonly Position[]>
     Base64Url.decodeString(cursor),
     Result.getSuccess,
     Option.flatMap((json) => Schema.decodeOption(Positions)(json)),
+    Option.filter(
+      (positions) =>
+        Arr.dedupeWith(positions, (left, right) => left.account === right.account).length ===
+        positions.length,
+    ),
   );
