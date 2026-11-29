@@ -73,7 +73,7 @@ catalog:
   auth: 1.7.28
   "@r_masseater/github-workflow": 0.1.1
   "@r_masseater/h56m": 0.3.6
-  "@r_masseater/i68": 0.2.4
+  "@r_masseater/i68": 0.2.5
   "@r_masseater/intent-book": 0.3.6
   "@r_masseater/mapped-import": 0.1.1
   "@r_masseater/msch": 0.87.2
