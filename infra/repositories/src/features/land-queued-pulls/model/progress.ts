@@ -1,0 +1,69 @@
+import type { Effect, Option } from "effect";
+import { Array as Arr, Option as Opt, pipe } from "effect";
+
+import type { Context, Gateway, Landed } from "#/features/land-queued-pulls/model/gateway.ts";
+import type { PullRequest } from "#/features/land-queued-pulls/model/pull-request.ts";
+
+export type Outcome = Readonly<{ landed: readonly Landed[]; waitUntil: Option.Option<number> }>;
+
+export type Land = Readonly<{ gateway: Gateway; context: Context }>;
+
+export type Progress = Land &
+  Readonly<{ round: number; landed: readonly Landed[]; held: ReadonlySet<number> }>;
+
+export type LandedAttempt = Readonly<{ status: "landed"; landed: Landed }>;
+
+export type HeldAttempt = Readonly<{ status: "held"; number: number }>;
+
+export type Attempt = LandedAttempt | HeldAttempt;
+
+export type Again = (progress: Progress) => Effect.Effect<Outcome>;
+
+export const FIRST_ROUND = 1;
+
+export const isLanded = (found: Attempt): found is LandedAttempt => found.status === "landed";
+
+export const isHeld = (found: Attempt): found is HeldAttempt => found.status === "held";
+
+export const finished = (progress: Progress): Outcome => ({
+  landed: progress.landed,
+  waitUntil: Opt.none(),
+});
+
+const landedOf = (attempts: readonly Attempt[]): readonly Landed[] =>
+  pipe(
+    attempts,
+    Arr.filter(isLanded),
+    Arr.map(({ landed }) => landed),
+  );
+
+const heldOf = (attempts: readonly Attempt[]): readonly number[] =>
+  pipe(
+    attempts,
+    Arr.filter(isHeld),
+    Arr.map(({ number }) => number),
+  );
+
+export type Advancing = Readonly<{ progress: Progress; attempts: readonly Attempt[] }>;
+
+export const advance = ({ progress, attempts }: Advancing): Progress => ({
+  ...progress,
+  round: progress.round + FIRST_ROUND,
+  landed: [...progress.landed, ...landedOf(attempts)],
+  held: new Set([...progress.held, ...heldOf(attempts)]),
+});
+
+const blocked = (pull: PullRequest): PullRequest => ({ ...pull, state: "BLOCKED", checks: [] });
+
+export type Holding = Readonly<{ open: readonly PullRequest[]; held: ReadonlySet<number> }>;
+
+export const withHeld = ({ open, held }: Holding): readonly PullRequest[] =>
+  pipe(
+    open,
+    Arr.map((pull) => {
+      if (held.has(pull.number)) {
+        return blocked(pull);
+      }
+      return pull;
+    }),
+  );

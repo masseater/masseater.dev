@@ -1,0 +1,207 @@
+import { Array as Arr, Effect, Option, Ref, pipe } from "effect";
+import { TestClock } from "effect/testing";
+
+import type { Batch } from "./batch-pull.ts";
+import type { Gateway } from "./gateway.ts";
+import { land } from "./land.ts";
+import type { Outcome } from "./progress.ts";
+import { MAIN, pull } from "./pull-request.test.support.ts";
+import type { PullRequest } from "./pull-request.ts";
+
+export const START = Date.parse("2026-11-27T00:10:00Z");
+export const PASSED = [{ name: "up-to-date", result: "SUCCESS", at: "2026-11-27T00:10:00Z" }];
+export const REQUIRED: ReadonlySet<string> = new Set(["up-to-date"]);
+const CONTEXT = { defaultBranch: MAIN, redMain: false, required: REQUIRED };
+
+export const ready = (number: number): PullRequest => ({ ...pull(number), checks: PASSED });
+
+type Numbers = Ref.Ref<readonly number[]>;
+
+export type Calls = Readonly<{
+  abandoned: Ref.Ref<readonly string[]>;
+  forwarded: Numbers;
+  merged: Numbers;
+  opened: Ref.Ref<readonly (readonly number[])[]>;
+  retargeted: Numbers;
+  reported: Numbers;
+  updated: Numbers;
+}>;
+
+export type Reasons = ReadonlyMap<number, string>;
+
+const remember = (calls: Numbers, number: number): Effect.Effect<void> =>
+  Ref.update(calls, Arr.append(number));
+
+const retargeted = (entry: PullRequest, number: number): PullRequest => {
+  if (entry.number === number) {
+    return { ...entry, base: MAIN, checks: PASSED, state: "CLEAN" };
+  }
+  return entry;
+};
+
+const fresh: Effect.Effect<Calls> = Effect.all(
+  {
+    abandoned: Ref.make<readonly string[]>([]),
+    forwarded: Ref.make<readonly number[]>([]),
+    opened: Ref.make<readonly (readonly number[])[]>([]),
+    merged: Ref.make<readonly number[]>([]),
+    retargeted: Ref.make<readonly number[]>([]),
+    reported: Ref.make<readonly number[]>([]),
+    updated: Ref.make<readonly number[]>([]),
+  },
+  { concurrency: 1 },
+);
+
+const branchOf = (number: number): string => `branch-${String(number)}`;
+
+const shaOf = (number: number): string => `sha-${String(number)}`;
+
+const hasBranch = ({
+  merged,
+  branch,
+}: Readonly<{ merged: readonly number[]; branch: string }>): boolean =>
+  pipe(
+    merged,
+    Arr.some((number) => branchOf(number) === branch),
+  );
+
+type Open = Ref.Ref<readonly PullRequest[]>;
+
+const drop = (open: Open, number: number): Effect.Effect<void> =>
+  Ref.update(open, (entries) =>
+    pipe(
+      entries,
+      Arr.filter((entry) => entry.number !== number),
+    ),
+  );
+
+const retargetOpen = (open: Open, number: number): Effect.Effect<void> =>
+  Ref.update(open, (entries) =>
+    pipe(
+      entries,
+      Arr.map((entry) => retargeted(entry, number)),
+    ),
+  );
+
+const landedSha = (number: number): Effect.Effect<Option.Option<string>> =>
+  Effect.succeedSome(shaOf(number));
+
+export type Options = Readonly<{
+  stale: Reasons;
+  inFlight: Option.Option<Batch>;
+  openable: boolean;
+  forwardable: boolean;
+}>;
+
+const NO_BATCH = Option.none<Batch>();
+
+const DEFAULTS: Options = {
+  stale: new Map(),
+  inFlight: Option.none(),
+  openable: true,
+  forwardable: true,
+};
+
+export const BATCH_NUMBER = 99;
+
+export type Built = Readonly<{ members: readonly PullRequest[]; checks: Batch["checks"] }>;
+
+export const batchOf = ({ members, checks }: Built): Batch => ({
+  number: BATCH_NUMBER,
+  tip: "tip",
+  createdAt: START,
+  members: pipe(
+    members,
+    Arr.map((member) => ({
+      number: member.number,
+      branch: member.branch,
+      head: member.head,
+      squash: `squash-${String(member.number)}`,
+    })),
+  ),
+  checks,
+});
+
+const numbersOf = (pulls: readonly PullRequest[]): readonly number[] =>
+  pipe(
+    pulls,
+    Arr.map((entry) => entry.number),
+  );
+
+const fake = (
+  initial: readonly PullRequest[],
+  options: Options,
+): Effect.Effect<Readonly<{ gateway: Gateway; calls: Calls }>> =>
+  Effect.gen(function* fakeGateway() {
+    const open = yield* Ref.make(initial);
+    const batch = yield* Ref.make(options.inFlight);
+    const calls = yield* fresh;
+    const gateway: Gateway = {
+      listOpen: Ref.get(open),
+      wasMerged: (branch) =>
+        Ref.get(calls.merged).pipe(Effect.map((merged) => hasBranch({ merged, branch }))),
+      retarget: (target) =>
+        remember(calls.retargeted, target.number).pipe(
+          Effect.andThen(retargetOpen(open, target.number)),
+        ),
+      report: (found) => remember(calls.reported, found.pull.number),
+      staleness: (target) => Effect.succeed(Option.fromNullishOr(options.stale.get(target.number))),
+      updateBranch: (found) => remember(calls.updated, found.pull.number),
+      merge: (target) =>
+        remember(calls.merged, target.number).pipe(
+          Effect.andThen(drop(open, target.number)),
+          Effect.andThen(landedSha(target.number)),
+        ),
+      inFlight: Ref.get(batch),
+      openBatch: (pulls) => {
+        if (!options.openable) {
+          return Effect.succeedNone;
+        }
+        const opened = batchOf({ members: pulls, checks: [] });
+        const held = Option.some(opened);
+        return Ref.update(calls.opened, Arr.append(numbersOf(pulls))).pipe(
+          Effect.andThen(Ref.set(batch, held)),
+          Effect.as(held),
+        );
+      },
+      fastForward: (found) =>
+        Ref.update(calls.forwarded, Arr.append(found.number)).pipe(
+          Effect.andThen(Ref.set(batch, NO_BATCH)),
+          Effect.as(options.forwardable),
+        ),
+      abandon: ({ reason }) =>
+        Ref.update(calls.abandoned, Arr.append(reason)).pipe(
+          Effect.andThen(Ref.set(batch, NO_BATCH)),
+        ),
+    };
+    return { gateway, calls };
+  });
+
+export type Run = Readonly<{ outcome: Outcome; calls: Calls }>;
+
+const clock = TestClock.layer();
+
+export type Setup = Partial<Options> & Readonly<{ pulls: readonly PullRequest[] }>;
+
+export const scenario = ({ pulls, ...options }: Setup): Effect.Effect<Run> =>
+  Effect.gen(function* runLand() {
+    yield* TestClock.setTime(START);
+    const { gateway, calls } = yield* fake(pulls, { ...DEFAULTS, ...options });
+    const outcome = yield* land({ gateway, context: CONTEXT });
+    return { outcome, calls };
+  });
+
+export const check = (effect: Effect.Effect<void>): Promise<void> =>
+  Effect.runPromise(Effect.provide(effect, clock));
+
+export const landedNumbers = (outcome: Outcome): readonly number[] =>
+  pipe(
+    outcome.landed,
+    Arr.map(({ pull: landed }) => landed.number),
+  );
+
+export const shas = (outcome: Outcome): readonly string[] =>
+  pipe(
+    outcome.landed,
+    Arr.map(({ sha }) => sha),
+  );
