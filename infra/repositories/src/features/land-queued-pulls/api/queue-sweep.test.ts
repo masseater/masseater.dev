@@ -36,6 +36,7 @@ const installation = Response.json({
       owner: { login: "masseater" },
       archived: false,
       fork: false,
+      private: false,
       default_branch: "main",
     },
   ],
@@ -63,6 +64,34 @@ test("a sweep that cannot list the installation's repositories lands nothing ins
         http.get(`${API}/installation/repositories`, () =>
           Response.json({ message: "Server Error" }, { status: BROKEN }),
         ),
+      );
+      const swept = yield* sweepQueues({ token: TOKEN, env: memoryStore().env });
+      expect(swept).toStrictEqual([]);
+    }),
+  ));
+
+test("a private repository is skipped, because GitHub Free gives it no rulesets to gate a landing", () =>
+  Effect.runPromise(
+    Effect.gen(function* privateRepository() {
+      network.use(
+        http.get(`${API}/installation/repositories`, () =>
+          Response.json({
+            total_count: 1,
+            repositories: [
+              {
+                id: 2,
+                name: "notes",
+                owner: { login: "masseater" },
+                archived: false,
+                fork: false,
+                private: true,
+                default_branch: "main",
+              },
+            ],
+          }),
+        ),
+        http.get(`${API}/repos/masseater/notes/pulls`, () => Response.json([{ number: 1 }])),
+        http.get(`${API}/repos/masseater/notes/contents/*`, () => Response.json({})),
       );
       const swept = yield* sweepQueues({ token: TOKEN, env: memoryStore().env });
       expect(swept).toStrictEqual([]);

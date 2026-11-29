@@ -11,6 +11,7 @@ const VERIFY_JOB = "verify";
 const RECENT_RUNS = 10;
 const COMPLETED = "completed";
 const UNSETTLED: ReadonlySet<string> = new Set(["cancelled", "skipped"]);
+const NOT_FOUND = 404;
 const RED: ReadonlySet<string> = new Set(["failure", "startup_failure", "timed_out"]);
 
 const CheckContext = Schema.Struct({ context: Schema.String });
@@ -103,15 +104,17 @@ export const redVerify = (
       per_page: RECENT_RUNS,
     }),
   ).pipe(
-    Effect.flatMap(({ data }) =>
-      firstSettled(
-        scope,
-        pipe(
-          data.workflow_runs,
-          Arr.map((run) => run.id),
-        ),
+    Effect.map(({ data }) =>
+      pipe(
+        data.workflow_runs,
+        Arr.map((run) => run.id),
       ),
     ),
+    Effect.catchIf(
+      (failure) => failure.status === NOT_FOUND,
+      () => Effect.succeed<readonly number[]>([]),
+    ),
+    Effect.flatMap((runIds) => firstSettled(scope, runIds)),
     Effect.map((latest) =>
       pipe(
         latest,
