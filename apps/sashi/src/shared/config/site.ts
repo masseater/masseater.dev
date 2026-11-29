@@ -1,6 +1,7 @@
 export const SITE_DIR = "sashi";
 
 export const BASE_PATH = `/${SITE_DIR}`;
+export const PAGE_URL = `https://masseater.dev${BASE_PATH}/`;
 
 export const SITE_NAME = "Sashi";
 
