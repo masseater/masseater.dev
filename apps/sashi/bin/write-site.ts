@@ -17,7 +17,7 @@ import {
 
 import { pageHeaders, pagesOf } from "#/features/write-site/index.ts";
 import type { Page } from "#/features/write-site/index.ts";
-import { CONTENT_DIR, OUTDIR, REFERENCES_FILE } from "#/shared/config/index.ts";
+import { CONTENT_DIR, OUTDIR, REFERENCES_FILE, SITE_DIR } from "#/shared/config/index.ts";
 
 const STYLE = "style.css";
 const STYLE_SOURCE = new URL("../public/style.css", import.meta.url);
@@ -60,7 +60,7 @@ const writePage = ({
   Effect.gen(function* writeOnePage() {
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
-    const directory = path.join(OUTDIR, page);
+    const directory = path.join(OUTDIR, SITE_DIR, page);
     yield* fileSystem.makeDirectory(directory, { recursive: true });
     yield* fileSystem.writeFileString(path.join(directory, INDEX), html);
   });
@@ -72,10 +72,10 @@ const program = Effect.gen(function* writeSite() {
   yield* fileSystem.remove(OUTDIR, { recursive: true, force: true });
   yield* Effect.forEach(pagesOf(references), writePage, { concurrency: 1 });
   const style = yield* path.fromFileUrl(STYLE_SOURCE);
-  yield* fileSystem.copyFile(style, path.join(OUTDIR, STYLE));
+  yield* fileSystem.copyFile(style, path.join(OUTDIR, SITE_DIR, STYLE));
   yield* fileSystem.writeFileString(path.join(OUTDIR, HEADERS_FILE), pageHeaders);
   const body = yield* encodeShelf({ references });
-  yield* fileSystem.writeFileString(path.join(OUTDIR, REFERENCES_FILE), body);
+  yield* fileSystem.writeFileString(path.join(OUTDIR, SITE_DIR, REFERENCES_FILE), body);
 }).pipe(Effect.orDie);
 
 program.pipe(Effect.scoped, runMain("sashi-write-site"));
