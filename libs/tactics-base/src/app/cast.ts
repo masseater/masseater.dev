@@ -12,6 +12,7 @@ import {
   labelOf,
   slotsFor,
   SPARES,
+  VOXEL,
 } from "#/entities/unit/index.ts";
 import type { Rig, UnitKind } from "#/entities/unit/index.ts";
 import { hash } from "#/shared/lib/hash.ts";
@@ -32,6 +33,7 @@ export type Mark = Readonly<{
   at: Vector3;
   height: number;
   reach: number;
+  body: Readonly<{ height: number; width: number }>;
 }>;
 
 export type Target =
@@ -49,6 +51,7 @@ const UNIT_HEIGHT = 1.9;
 const LEAD = 0;
 const OWN_CELL = 1;
 const WORLD_PACE = 1;
+const BODY = { lead: 17, crew: 15, slim: 0 } as const;
 
 const kindOf = (kind: string): UnitKind => {
   if (isUnitKind(kind)) {
@@ -84,6 +87,13 @@ const faceOf = (index: number): number => {
   return FACE.front + (hash(index, FACE.salt) - FACE.half) * FACE.sway;
 };
 
+const bodyOf = (kind: UnitKind): Mark["body"] => {
+  if (kind === "lead") {
+    return { height: BODY.lead * VOXEL, width: BODY.slim };
+  }
+  return { height: BODY.crew * VOXEL, width: BODY.slim };
+};
+
 const enlist =
   (paints: Paints) =>
   (recruit: Recruit, at: Vector3, index: number): Member => {
@@ -106,6 +116,7 @@ const enlist =
         at,
         height: UNIT_HEIGHT,
         reach: OWN_CELL,
+        body: bodyOf(recruit.kind),
       },
     };
   };
@@ -148,6 +159,7 @@ const station =
           at,
           height: plant.height,
           reach: spec.reach,
+          body: plant,
         },
       };
     });

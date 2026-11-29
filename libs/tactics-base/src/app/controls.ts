@@ -7,11 +7,14 @@ import { pickAt } from "#/features/pick-target/index.ts";
 import { steerView } from "#/features/steer-view/index.ts";
 
 import type { Target } from "./cast.ts";
+import { heldBy } from "./focus.ts";
 import type { Focus } from "./focus.ts";
+import { dueOf, ticketFor } from "./leave.ts";
 import type { Lookout } from "./lookout.ts";
 
 export type Controls = Readonly<{
   focus: () => Focus;
+  watch: (time: number) => Focus;
   place: (placement: Placement) => void;
   dispose: () => void;
 }>;
@@ -22,12 +25,14 @@ export type Desk = Readonly<{
   lookout: Lookout;
   targets: readonly Target[];
   now: () => number;
+  still: boolean;
   invalidate: () => void;
 }>;
 
 const IDLE: Focus = { status: "idle" };
 const PRESSABLE = "a, button";
 const FIRST = 0;
+const PRIMARY = 0;
 const STEP = { next: 1, back: -1 } as const;
 const CYCLE: ReadonlyMap<string, number> = new Map([
   ["d", STEP.next],
@@ -65,16 +70,21 @@ const cursorOf = (focus: Focus): string => {
 
 type Mind = Readonly<{
   focus: () => Focus;
+  watch: (time: number) => Focus;
   turnTo: (next: Focus) => void;
   select: (target: Option.Option<Target>) => void;
   follow: () => void;
 }>;
 
+const isAway = (focus: Focus): boolean => focus.status === "leaving" || focus.status === "left";
+
 const mindOf = (desk: Desk, card: Panel): Mind => {
   let focus: Focus = IDLE;
   const turnTo = (next: Focus): void => {
     focus = next;
-    card.show(pipe(selectedOf(next), Option.map(cardOf)));
+    if (!isAway(next)) {
+      card.show(pipe(selectedOf(next), Option.map(cardOf)));
+    }
     desk.host.style.cursor = cursorOf(next);
     desk.invalidate();
   };
@@ -82,6 +92,16 @@ const mindOf = (desk: Desk, card: Panel): Mind => {
     focus: () => focus,
     turnTo,
     follow: card.follow,
+    watch: (time) => {
+      const due = dueOf(focus, time);
+      if (due === "follow") {
+        card.follow();
+      }
+      if (due === "return") {
+        turnTo(IDLE);
+      }
+      return focus;
+    },
     select: (target) => {
       const next = pipe(
         target,
@@ -94,11 +114,33 @@ const mindOf = (desk: Desk, card: Panel): Mind => {
 
 const cycle = (desk: Desk, mind: Mind, step: number): void => {
   const next = neighbourOf(desk, mind.focus(), step);
+  if (isAway(mind.focus())) {
+    return;
+  }
   for (const { at } of Option.toArray(next)) {
     desk.lookout.move((framing) => ({ ...framing, focus: at.clone() }));
   }
   mind.select(next);
 };
+
+const isPlain = (event: MouseEvent): boolean =>
+  event.button === PRIMARY && !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey);
+
+const going =
+  (desk: Desk, mind: Mind) =>
+  (event: MouseEvent): void => {
+    const focus = mind.focus();
+    const { next, passes } = ticketFor(focus, { now: desk.now(), still: desk.still });
+    if (focus.status === "selected" && !isPlain(event)) {
+      return;
+    }
+    if (!passes) {
+      event.preventDefault();
+    }
+    if (next !== focus) {
+      mind.turnTo(next);
+    }
+  };
 
 const typing =
   (desk: Desk, mind: Mind) =>
@@ -131,10 +173,12 @@ const pointing = (desk: Desk, mind: Mind): (() => void) => {
       desk.invalidate();
     },
     tap: (point) => {
-      mind.select(found(point));
+      if (!isAway(mind.focus())) {
+        mind.select(found(point));
+      }
     },
     hover: (point) => {
-      if (mind.focus().status !== "selected") {
+      if (Option.isNone(heldBy(mind.focus()))) {
         const next = pipe(
           found(point),
           Option.map((target): Focus => ({ status: "hovering", target })),
@@ -145,22 +189,38 @@ const pointing = (desk: Desk, mind: Mind): (() => void) => {
   });
 };
 
+const hearing = (desk: Desk, mind: Mind): (() => void) => {
+  const key = typing(desk, mind);
+  const restore = (event: PageTransitionEvent): void => {
+    if (event.persisted) {
+      mind.select(Option.none());
+    }
+  };
+  globalThis.addEventListener("keydown", key);
+  globalThis.addEventListener("pageshow", restore);
+  return () => {
+    globalThis.removeEventListener("keydown", key);
+    globalThis.removeEventListener("pageshow", restore);
+  };
+};
+
 export const createControls = (desk: Desk): Controls => {
   const panel = createPanel(desk.host);
   const mind = mindOf(desk, panel);
-  const key = typing(desk, mind);
+  const deafen = hearing(desk, mind);
   const stop = pointing(desk, mind);
   const unlisten = panel.listen({
+    go: going(desk, mind),
     back: () => {
       mind.select(Option.none());
     },
   });
-  globalThis.addEventListener("keydown", key);
   return {
     focus: mind.focus,
+    watch: mind.watch,
     place: panel.place,
     dispose: () => {
-      globalThis.removeEventListener("keydown", key);
+      deafen();
       stop();
       unlisten();
       panel.dispose();

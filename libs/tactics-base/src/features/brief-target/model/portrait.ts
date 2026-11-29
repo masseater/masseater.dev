@@ -1,8 +1,9 @@
 import { Vector3 } from "three";
 import type { Texture } from "three";
 
-import { reachOf, REST, strike, wave } from "#/entities/unit/index.ts";
+import { createRig, reachOf, REST, strike, VOXEL, wave } from "#/entities/unit/index.ts";
 import type { Pose, Rig, UnitKind } from "#/entities/unit/index.ts";
+import type { Paints } from "#/shared/lib/paints.ts";
 
 import type { Angle, Studio } from "./studio.ts";
 
@@ -79,7 +80,57 @@ const angleOf = ({ kind, size }: Sitting): Angle => {
   };
 };
 
-export const portrayStanding = (studio: Studio, rig: Rig, sitting: Sitting): Texture => {
+export type Flight = Readonly<{
+  kind: UnitKind;
+  accent: string;
+  size: Readonly<{ width: number; height: number }>;
+  tick: number;
+}>;
+
+export type Portraits = Readonly<{
+  standing: (sitting: Sitting) => Texture;
+  flying: (flight: Flight) => Texture;
+}>;
+
+const FLY = {
+  yaw: -62,
+  pitch: -12,
+  centre: 6.5,
+  ahead: 5.5,
+  half: 10.5,
+  wide: 13,
+  lean: 0.8,
+  swing: 0.9,
+  spread: 0.3,
+  nod: -0.6,
+  burst: 1.7,
+  steady: 1,
+  beats: 2,
+} as const;
+
+const flameOf = (tick: number): number => {
+  if (tick % FLY.beats === EVEN) {
+    return FLY.steady;
+  }
+  return FLY.burst;
+};
+
+const flightPose = (tick: number): Pose => ({
+  ...REST,
+  armLeft: { swing: FLY.swing, spread: FLY.spread },
+  armRight: { swing: FLY.swing, spread: -FLY.spread },
+  nod: FLY.nod,
+  flame: flameOf(tick),
+});
+
+const flightAngle = ({ width, height }: Flight["size"]): Angle => ({
+  yaw: FLY.yaw,
+  pitch: FLY.pitch,
+  at: new Vector3(FLAT, FLY.centre * VOXEL, FLY.ahead * VOXEL),
+  half: Math.max(FLY.half * VOXEL, (FLY.wide * VOXEL * height) / width),
+});
+
+const stand = (studio: Studio, rig: Rig, sitting: Sitting): Texture => {
   rig.root.rotation.set(FLAT, FLAT, FLAT);
   strike(rig, poseOf(sitting));
   wave(rig, sitting.still || Math.floor(sitting.time * FLAG.rate) % FLAG.beats === EVEN);
@@ -91,4 +142,27 @@ export const portrayStanding = (studio: Studio, rig: Rig, sitting: Sitting): Tex
     accent: sitting.accent,
     threshold: STAND.threshold,
   });
+};
+
+const fly = (studio: Studio, rig: Rig, flight: Flight): Texture => {
+  rig.root.rotation.set(FLY.lean, FLAT, FLAT);
+  strike(rig, flightPose(flight.tick));
+  return studio.shoot({
+    sitter: rig.root,
+    padded: false,
+    angle: flightAngle(flight.size),
+    size: flight.size,
+    accent: flight.accent,
+    threshold: STAND.threshold,
+  });
+};
+
+export const createPortraits = (studio: Studio, paints: Paints): Portraits => {
+  const rigs = new Map<UnitKind, Rig>();
+  const rigOf = (kind: UnitKind): Rig =>
+    rigs.getOrInsertComputed(kind, () => createRig(kind, paints));
+  return {
+    standing: (sitting) => stand(studio, rigOf(sitting.kind), sitting),
+    flying: (flight) => fly(studio, rigOf(flight.kind), flight),
+  };
 };

@@ -5,7 +5,8 @@ import { page, userEvent } from "vite-plus/test/browser";
 
 import { briefOf, createWatch, liveBriefOf } from "./brief.test.support.ts";
 import type { Watch } from "./brief.test.support.ts";
-import { mount } from "./mount.test.support.ts";
+import { countVisits, mount } from "./mount.test.support.ts";
+import type { Visits } from "./mount.test.support.ts";
 
 const NOON = 12;
 const MIDNIGHT = 0;
@@ -14,6 +15,14 @@ const OPENED_MS = 1500;
 const SLIDING_MS = 150;
 const BRACKETING_MS = 200;
 const SETTLED_MS = 1050;
+const LAUNCHING_MS = 400;
+const SPLASHING_MS = 900;
+const CAPTIONED_MS = 1000;
+const WIPING_MS = 800;
+const INKED_MS = 600;
+const GONE_MS = 1500;
+const NEVER = 0;
+const ONCE = 1;
 const WIDE = { width: 960, height: 600 } as const;
 const TALL = { width: 390, height: 700 } as const;
 const SITE = "https://base.test";
@@ -49,6 +58,25 @@ const briefed = ({ name, action, to, href }: Card): Effect.Effect<void> =>
     yield* Effect.promise(() => expect.element(page.getByText(to)).toBeVisible());
     yield* Effect.promise(() => userEvent.click(page.getByRole("button", { name: /戻る/u })));
     yield* Effect.promise(() => expect.element(heading).not.toBeInTheDocument());
+  });
+
+const chosen = (stand: Stage, keys: string): Effect.Effect<Watch, never, Scope.Scope> =>
+  Effect.gen(function* choose() {
+    const watch = yield* opened(stand);
+    yield* press(keys);
+    yield* watch.wind(SETTLED_MS);
+    yield* Effect.promise(() => document.fonts.ready);
+    return watch;
+  });
+
+const leavesOnce = (watch: Watch, visits: Visits): Effect.Effect<void> =>
+  Effect.gen(function* leave() {
+    expect(visits.count()).toBe(NEVER);
+    yield* watch.wind(GONE_MS);
+    expect(visits.count()).toBe(ONCE);
+    yield* press("{Enter}{Enter}");
+    yield* watch.wind(GONE_MS);
+    expect(visits.count()).toBe(ONCE);
   });
 
 describe("a mounted base", () => {
@@ -128,6 +156,74 @@ describe("a chosen facility", () => {
         yield* press("aa");
         yield* watch.wind(BRACKETING_MS + SETTLED_MS);
         yield* matches("tall-facility-selected");
+      }),
+    TIMEOUT_MS,
+  );
+});
+
+describe("leaving the base", () => {
+  it.live(
+    "launches the chosen unit and follows its link once",
+    () =>
+      Effect.gen(function* test() {
+        const watch = yield* chosen({ size: WIDE, hour: NOON }, "dd");
+        const visits = yield* countVisits;
+        yield* press("{Enter}");
+        yield* watch.wind(LAUNCHING_MS);
+        yield* matches("wide-unit-launching");
+        yield* press("{Enter}");
+        yield* watch.wind(SPLASHING_MS);
+        yield* matches("wide-unit-splash");
+        yield* leavesOnce(watch, visits);
+      }),
+    TIMEOUT_MS,
+  );
+
+  it.live(
+    "enters the chosen facility through its own wipe and follows its link once",
+    () =>
+      Effect.gen(function* test() {
+        const watch = yield* chosen({ size: WIDE, hour: NOON }, "aaaaaa");
+        const visits = yield* countVisits;
+        yield* press("{Enter}");
+        yield* watch.wind(CAPTIONED_MS);
+        yield* matches("wide-hangar-entering");
+        yield* watch.wind(WIPING_MS);
+        yield* matches("wide-hangar-wipe");
+        yield* watch.wind(INKED_MS);
+        yield* matches("wide-hangar-ink");
+        yield* leavesOnce(watch, visits);
+      }),
+    TIMEOUT_MS,
+  );
+});
+
+describe("leaving the base another way", () => {
+  it.live(
+    "closes a different wipe over another facility on a tall screen",
+    () =>
+      Effect.gen(function* test() {
+        const watch = yield* chosen({ size: TALL, hour: MIDNIGHT }, "aaa");
+        yield* countVisits;
+        yield* press("{Enter}");
+        yield* watch.wind(CAPTIONED_MS + WIPING_MS);
+        yield* matches("tall-paint-wipe");
+      }),
+    TIMEOUT_MS,
+  );
+
+  it.live(
+    "follows the link at once and only once when motion is reduced",
+    () =>
+      Effect.gen(function* test() {
+        yield* mount({ ...WIDE, brief: briefOf(NOON) });
+        yield* drawn;
+        const visits = yield* countVisits;
+        yield* press("dd{Enter}");
+        expect(visits.count()).toBe(ONCE);
+        yield* press("{Enter}{Enter}");
+        expect(visits.count()).toBe(ONCE);
+        yield* matches("wide-unit-left");
       }),
     TIMEOUT_MS,
   );

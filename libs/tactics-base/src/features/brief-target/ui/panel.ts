@@ -1,7 +1,9 @@
 import { Array as Arr, Number as Num, Option, pipe, Record, String as Str } from "effect";
 
+import type { Form } from "#/shared/lib/form.ts";
+
 export type Card = Readonly<{
-  form: "facility" | "unit";
+  form: Form;
   label: string;
   name: string;
   description: string;
@@ -22,7 +24,7 @@ export type Placement =
       corner: Readonly<{ right: number; bottom: number }>;
     }>;
 
-export type Handlers = Readonly<{ back: () => void }>;
+export type Handlers = Readonly<{ back: () => void; go: (event: MouseEvent) => void }>;
 
 export type Panel = Readonly<{
   show: (card: Option.Option<Card>) => void;
@@ -170,10 +172,12 @@ export const createPanel = (host: HTMLElement): Panel => {
   live.setAttribute("aria-live", "polite");
   host.append(info.root, acts.root, live);
   return {
-    listen: ({ back }) => {
+    listen: ({ back, go }) => {
       acts.back.addEventListener("click", back);
+      acts.go.addEventListener("click", go);
       return () => {
         acts.back.removeEventListener("click", back);
+        acts.go.removeEventListener("click", go);
       };
     },
     show: (card) => {

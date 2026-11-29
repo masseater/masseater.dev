@@ -23,6 +23,7 @@ export type Plant = Readonly<{
   group: Group;
   parts: ReadonlyMap<string, Object3D>;
   height: number;
+  width: number;
 }>;
 
 const HALF = 2;
@@ -78,11 +79,12 @@ export const createPlant = (kind: FacilityKind, paints: Paints): Plant => {
   const spec = facilities[kind];
   const group = assemble(paints)(spec.body);
   const parts = named(group);
+  const [across = HALF] = spec.hit.size;
   group.scale.setScalar(spec.scale);
   if (kind === "hangar") {
     group.add(spareOf(paints));
   }
-  return { kind, group, parts, height: spec.height };
+  return { kind, group, parts, height: spec.height, width: across * spec.scale };
 };
 
 export const specOf = (kind: FacilityKind): Omit<(typeof facilities)[FacilityKind], "body"> =>

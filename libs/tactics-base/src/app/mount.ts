@@ -8,7 +8,7 @@ import { createControls } from "./controls.ts";
 import { createDirector } from "./direct.ts";
 import { createFlag } from "./flag.ts";
 import type { Flag } from "./flag.ts";
-import { alertOf } from "./focus.ts";
+import { alertOf, heldBy } from "./focus.ts";
 import { runLoop } from "./loop.ts";
 import { painter } from "./painter.ts";
 import { setUp, targetsOf } from "./set.ts";
@@ -21,22 +21,23 @@ type Rehearsal = Readonly<{ brief: Brief; screen: Screen; set: Set; stale: Flag 
 const perform = ({ brief, screen, set, stale }: Rehearsal): (() => void) => {
   const opened = brief.clock.now();
   const seconds = (): number => (brief.clock.now() - opened) / SECOND;
+  const still = brief.motion === "reduced";
   const controls = createControls({
     host: set.host,
     camera: set.camera,
     lookout: set.lookout,
     targets: targetsOf(set),
     now: seconds,
+    still,
     invalidate: stale.raise,
   });
-  const still = brief.motion === "reduced";
   const direct = createDirector({ screen, set, still, ...controls });
   const loop = runLoop({
     now: seconds,
-    lively: () => controls.focus().status === "selected",
+    lively: () => Option.isSome(heldBy(controls.focus())),
     stale,
     step: (time, tick) => {
-      set.world.step({ time, tick }, alertOf(controls.focus()));
+      set.world.step({ time, tick }, alertOf(controls.focus(), time));
     },
     draw: painter({ screen, set, direct }),
     report: brief.report,
@@ -53,9 +54,11 @@ const start = (host: HTMLElement, brief: Brief, screen: Screen): (() => void) =>
   const stop = perform({ brief, screen, set: setUp(host, brief, screen), stale });
   const resize = new ResizeObserver(stale.raise);
   resize.observe(host);
+  document.fonts.addEventListener("loadingdone", stale.raise);
   brief.report({ event: "ready", setupMillis: performance.now() - began });
   return () => {
     resize.disconnect();
+    document.fonts.removeEventListener("loadingdone", stale.raise);
     stop();
     screen.renderer.domElement.remove();
     screen.dispose();

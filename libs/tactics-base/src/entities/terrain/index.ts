@@ -1,5 +1,6 @@
 export { planOf } from "./model/plan.ts";
 export type { Layout } from "./model/plan.ts";
+export { groundAt } from "./model/relief.ts";
 export { GROUND, heightOf } from "./model/tile.ts";
 export type { Terrain } from "./model/tile.ts";
 export { surveyTerrain } from "./model/world.ts";

@@ -1,16 +1,41 @@
+import { Option, pipe } from "effect";
+import { MathUtils } from "three";
+
 import { reachOf, REST, strike } from "#/entities/unit/index.ts";
 import type { Pose } from "#/entities/unit/index.ts";
+import type { Shot } from "#/features/leave-base/index.ts";
 
 import type { Member } from "./cast.ts";
+import { heldBy } from "./focus.ts";
 import type { Focus, Moment } from "./focus.ts";
 
-export type Parade = Readonly<{ focus: Focus; moment: Moment; yaw: number }>;
+export type Parade = Readonly<{
+  focus: Focus;
+  moment: Moment;
+  yaw: number;
+  shot: Option.Option<Shot>;
+}>;
 
 const SALUTE = { from: 0.3, high: -2.7, out: -0.15, left: 0.2, look: 0.35 } as const;
 const HOP = { until: 0.5, lift: 1 } as const;
 const TURN = { lead: 0.35, notches: 6 } as const;
+const LAUNCH = {
+  swing: 0.5,
+  spread: 0.3,
+  crouch: 0.3,
+  drop: -1.5,
+  thrust: 16,
+  kick: 1.5,
+  burst: 1.5,
+  steady: 1,
+  beats: 2,
+  ticks: 10,
+  gone: 60,
+} as const;
 const NOTCH = Math.PI / TURN.notches;
 const FLAT = 0;
+const EVEN = 0;
+const SQUARE = 2;
 
 const liftOf = (age: number): number => {
   if (age >= SALUTE.from && age < HOP.until) {
@@ -32,21 +57,69 @@ const saluteOf = ({ rig }: Member, age: number): Pose => {
   };
 };
 
-const isChosen = (member: Member, focus: Focus): boolean =>
-  focus.status === "selected" && focus.target.id === member.target.id;
-
 const present = (member: Member, { moment, yaw }: Parade): void => {
-  member.rig.root.rotation.y = Math.round((yaw - TURN.lead) / NOTCH) * NOTCH;
+  const facing = MathUtils.degToRad(yaw) - TURN.lead;
+  member.rig.root.rotation.y = Math.round(facing / NOTCH) * NOTCH;
   strike(member.rig, saluteOf(member, moment.age));
 };
 
+const crouchOf = (age: number): number => {
+  if (age < LAUNCH.crouch) {
+    return LAUNCH.drop;
+  }
+  return FLAT;
+};
+
+const flameOf = (time: number): number => {
+  if (Math.floor(time * LAUNCH.ticks) % LAUNCH.beats === EVEN) {
+    return LAUNCH.steady;
+  }
+  return LAUNCH.burst;
+};
+
+const riseOf = (age: number): number => {
+  const since = Math.max(FLAT, age - LAUNCH.crouch);
+  return LAUNCH.thrust * since ** SQUARE + LAUNCH.kick * since;
+};
+
+const launch = ({ rig, target }: Member, { age, time }: Moment, { cut }: Shot): void => {
+  const { at } = target;
+  rig.root.rotation.y = Math.atan2(cut.position.x - at.x, cut.position.z - at.z) - TURN.lead;
+  rig.root.position.y = at.y + riseOf(age);
+  strike(rig, {
+    ...REST,
+    look: SALUTE.look,
+    armLeft: { swing: LAUNCH.swing, spread: LAUNCH.spread },
+    armRight: { swing: LAUNCH.swing, spread: -LAUNCH.spread },
+    drop: crouchOf(age),
+    flame: flameOf(time),
+  });
+};
+
+const act = (member: Member, parade: Parade): void => {
+  if (parade.focus.status === "selected") {
+    present(member, parade);
+    return;
+  }
+  member.rig.root.position.y = member.target.at.y + LAUNCH.gone;
+  for (const shot of Option.toArray(parade.shot)) {
+    launch(member, parade.moment, shot);
+  }
+};
+
+const isChosen = (member: Member, focus: Focus): boolean =>
+  pipe(
+    heldBy(focus),
+    Option.exists((target) => target.id === member.target.id),
+  );
+
 export const poseTroop = (members: readonly Member[], parade: Parade): void => {
   for (const member of members) {
+    member.rig.root.position.y = member.target.at.y;
+    member.rig.root.rotation.y = member.face;
+    strike(member.rig, REST);
     if (isChosen(member, parade.focus)) {
-      present(member, parade);
-    } else {
-      member.rig.root.rotation.y = member.face;
-      strike(member.rig, REST);
+      act(member, parade);
     }
   }
 };

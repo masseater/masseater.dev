@@ -1,11 +1,8 @@
 import type { Board, Screen } from "#/entities/screen/index.ts";
-import { createRig } from "#/entities/unit/index.ts";
-import type { Rig, UnitKind } from "#/entities/unit/index.ts";
+import type { UnitKind } from "#/entities/unit/index.ts";
 import { flashAt, notched, quartered } from "#/shared/lib/ease.ts";
-import type { Paints } from "#/shared/lib/paints.ts";
 
-import { portrayStanding } from "./portrait.ts";
-import type { Studio } from "./studio.ts";
+import type { Portraits } from "./portrait.ts";
 
 export type Moment = Readonly<{ age: number; time: number; still: boolean }>;
 
@@ -81,19 +78,12 @@ const drawPanel = ({ overlay }: Screen, { width, height, wide }: Board, slide: n
 
 export const createBand = (
   screen: Screen,
-  studio: Studio,
-  paints: Paints,
+  standing: Portraits["standing"],
 ): ((draft: Draft) => Briefing) => {
-  const rigs = new Map<UnitKind, Rig>();
   const drawBust = ({ sitter, moment }: Draft, frame: Rect): void => {
     const away = (ON - quartered((moment.age - BUST.from) / BUST.slide)) * BUST.travel;
-    const rig = rigs.getOrInsertComputed(sitter.kind, () => createRig(sitter.kind, paints));
     if (moment.age >= BUST.from) {
-      screen.overlay.tBust.value = portrayStanding(studio, rig, {
-        ...sitter,
-        ...moment,
-        size: frame,
-      });
+      screen.overlay.tBust.value = standing({ ...sitter, ...moment, size: frame });
       screen.overlay.bustR.value.set(
         frame.x - Math.round(away),
         frame.y,
