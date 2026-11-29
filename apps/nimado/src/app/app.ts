@@ -7,7 +7,8 @@ import { NotFoundPage } from "#/pages/not-found/index.ts";
 import { RankingPage } from "#/pages/ranking/index.ts";
 import { AppRoute } from "#/shared/config/index.ts";
 import type { AppRouteType } from "#/shared/config/index.ts";
-import { rootHead, siteTitleHead, titleHead } from "#/shared/lib/head.ts";
+
+import { rootHead, siteTitleHead, titleHead } from "./head.ts";
 
 const pageHeadOf = (route: AppRouteType): readonly HtmlHead.Entry[] =>
   AppRoute.match(route, {
