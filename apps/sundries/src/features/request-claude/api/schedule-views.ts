@@ -1,11 +1,12 @@
-import { failedAt } from "@masseater.dev/mcp-tool-call";
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import type { ScheduleRun, ScheduleView } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Clock, Effect, Option, pipe } from "effect";
 
+import { SCHEDULES } from "#/shared/config/index.ts";
+
 import { lastRuns } from "./claude-requests.ts";
 import type { ClaudeRequest, RequestsDb } from "./claude-requests.ts";
-import { allSchedules, nextRun } from "./schedules.ts";
+import { nextRun } from "./schedules.ts";
 import type { Schedule } from "./schedules.ts";
 
 const runOf = (request: ClaudeRequest): ScheduleRun => ({
@@ -26,11 +27,10 @@ const viewOf =
     description: schedule.description,
     cron: schedule.cron,
     timezone: schedule.timezone,
-    project: schedule.project,
-    model: schedule.model,
+    project: Option.getOrNull(Option.fromNullishOr(schedule.project)),
+    model: Option.getOrNull(Option.fromNullishOr(schedule.model)),
     prompt: schedule.prompt,
     enabled: schedule.enabled,
-    updatedAt: schedule.updatedAt,
     nextRun: pipe(
       nextRun({ schedule, now }),
       Option.filter(() => schedule.enabled),
@@ -45,15 +45,6 @@ const viewOf =
   });
 
 export const scheduleViews: Effect.Effect<readonly ScheduleView[], UpstreamFailed, RequestsDb> =
-  Effect.all([allSchedules, lastRuns, Clock.currentTimeMillis], { concurrency: 1 }).pipe(
-    Effect.map(([schedules, runs, now]) => pipe(schedules, Arr.map(viewOf({ runs, now })))),
-  );
-
-export const scheduleViewOf = (
-  id: string,
-): Effect.Effect<ScheduleView, UpstreamFailed, RequestsDb> =>
-  scheduleViews.pipe(
-    Effect.map(Arr.findFirst((view) => view.id === id)),
-    Effect.flatMap(Effect.fromOption),
-    Effect.mapError(() => failedAt("schedules")(`no schedule ${id}`)),
+  Effect.all([lastRuns, Clock.currentTimeMillis], { concurrency: 1 }).pipe(
+    Effect.map(([runs, now]) => pipe(SCHEDULES, Arr.map(viewOf({ runs, now })))),
   );

@@ -30,7 +30,7 @@ const slotsIn =
 const requestsOf =
   (now: number) =>
   (schedule: Schedule): readonly NewRequest[] => {
-    const window = { from: Math.max(now - LOOKBACK, schedule.updatedAt), until: now };
+    const window = { from: now - LOOKBACK, until: now };
     const slots = pipe(cronOf(schedule), Option.map(slotsIn(window)), Option.getOrElse(Arr.empty));
     return pipe(
       slots,
@@ -54,8 +54,7 @@ export const dispatchSchedules: Effect.Effect<
   RequestsDb | RoutineService
 > = Effect.gen(function* dispatchSchedules() {
   const now = yield* Clock.currentTimeMillis;
-  const schedules = yield* enabledSchedules;
-  const due = pipe(schedules, Arr.flatMap(requestsOf(now)));
+  const due = pipe(enabledSchedules, Arr.flatMap(requestsOf(now)));
   const queued = yield* enqueueSlots(due);
   const projects = yield* waitingProjects(now - REWAKE);
   const woken = yield* Effect.forEach(projects, wakeWaiting, { concurrency: 1 });

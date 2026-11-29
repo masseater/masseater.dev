@@ -24,7 +24,7 @@ const MIGRATIONS = new URL("../../../migrations/", import.meta.url).href;
 
 const d1 = makeD1({
   migrations: MIGRATIONS,
-  tables: ["claude_requests", "schedules", "schedule_revisions"],
+  tables: ["claude_requests"],
 });
 
 export const { closeDatabase, resetDatabase } = d1;
