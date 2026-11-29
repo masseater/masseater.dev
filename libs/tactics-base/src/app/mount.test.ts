@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
 import { Effect } from "effect";
-import { page } from "vite-plus/test/browser";
+import { page, userEvent } from "vite-plus/test/browser";
 
 import { briefOf } from "./brief.test.support.ts";
 import { mount } from "./mount.test.support.ts";
@@ -28,6 +28,19 @@ describe("a mounted base", () => {
       yield* mount({ ...TALL, brief: briefOf(MIDNIGHT) });
       yield* drawn;
       yield* Effect.promise(() => expect(main).toMatchScreenshot("tall-night"));
+    }),
+  );
+
+  it.live("highlights the chosen unit and shows where it leads", () =>
+    Effect.gen(function* test() {
+      yield* mount({ ...WIDE, brief: briefOf(NOON) });
+      yield* drawn;
+      yield* Effect.promise(() => userEvent.keyboard("dd"));
+      const name = page.getByRole("heading", { name: "unit 0" });
+      yield* Effect.promise(() => expect.element(name).toBeVisible());
+      const go = page.getByRole("link", { name: /出撃/u });
+      yield* Effect.promise(() => expect.element(go).toHaveAttribute("href", "/projects#0"));
+      yield* Effect.promise(() => expect(main).toMatchScreenshot("wide-selected"));
     }),
   );
 });

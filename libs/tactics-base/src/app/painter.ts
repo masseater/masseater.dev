@@ -2,7 +2,7 @@ import { PerspectiveCamera } from "three";
 
 import { aimSun, moodAt, MOODS, setMood } from "#/entities/daylight/index.ts";
 import type { Mood } from "#/entities/daylight/index.ts";
-import type { Screen } from "#/entities/screen/index.ts";
+import type { Glow, Screen } from "#/entities/screen/index.ts";
 import { aim } from "#/entities/view/index.ts";
 import { createPaints } from "#/shared/lib/paints.ts";
 
@@ -15,24 +15,25 @@ import { createWorld } from "./scene.ts";
 import type { World } from "./scene.ts";
 
 export type Set = Readonly<{
+  host: HTMLElement;
   world: World;
   mood: Mood;
   camera: PerspectiveCamera;
   lookout: Lookout;
 }>;
 
-export const setUp = (brief: Brief, screen: Screen): Set => {
+export const setUp = (host: HTMLElement, brief: Brief, screen: Screen): Set => {
   const paints = createPaints();
   const world = createWorld(brief, paints);
   const mood = MOODS[moodAt(brief.clock.hour)];
   setMood(world.lights, mood);
   paints.window.color.set(mood.windows);
   colour(screen, mood);
-  return { world, mood, camera: new PerspectiveCamera(), lookout: createLookout() };
+  return { host, world, mood, camera: new PerspectiveCamera(), lookout: createLookout() };
 };
 
 export const painter =
-  (host: HTMLElement, screen: Screen, { world, mood, camera, lookout }: Set) =>
+  (screen: Screen, { host, world, mood, camera, lookout }: Set, glow: (time: number) => Glow) =>
   (time: number): void => {
     const fit = fitTo(host, screen.renderer.domElement);
     const framing = lookout.frame(fit.aspect);
@@ -41,7 +42,7 @@ export const painter =
     screen.renderer.shadowMap.needsUpdate = true;
     screen.post.time.value = time;
     const exposure = screen.shoot({ scene: world.scene, camera, ...fit, tag: "main" });
-    screen.develop(exposure, lookOf(framing, mood));
+    screen.develop(exposure, lookOf(framing, mood, glow(time)));
     screen.show(exposure, fit.zoom);
     host.dataset["scene"] = "drawn";
   };

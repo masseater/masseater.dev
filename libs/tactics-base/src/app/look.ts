@@ -2,13 +2,13 @@ import { Option, pipe } from "effect";
 
 import { sunwardAt } from "#/entities/daylight/index.ts";
 import type { Mood } from "#/entities/daylight/index.ts";
-import type { Look, Screen } from "#/entities/screen/index.ts";
+import type { Glow, Look, Screen } from "#/entities/screen/index.ts";
 import { distanceOf, fogOf } from "#/entities/view/index.ts";
 import type { Framing } from "#/entities/view/index.ts";
 
-const LOOK = { threshold: 0.25, highlight: 1.1, accent: "#e0b84a", reach: 1, none: 0 } as const;
+const LOOK = { threshold: 0.25, highlight: 1.1, accent: "#e0b84a" } as const;
 
-export const lookOf = (framing: Framing, mood: Mood): Look => ({
+export const lookOf = (framing: Framing, mood: Mood, glow: Glow): Look => ({
   threshold: LOOK.threshold,
   highlight: LOOK.highlight,
   reference: distanceOf(framing),
@@ -19,15 +19,7 @@ export const lookOf = (framing: Framing, mood: Mood): Look => ({
       mood.disc,
       Option.map(({ height, shade }) => ({ direction: sunwardAt(height), color: shade })),
     ),
-    glow: {
-      dim: LOOK.none,
-      center: framing.focus,
-      reach: LOOK.reach,
-      age: LOOK.none,
-      accent: LOOK.accent,
-      rings: false,
-      hover: Option.none(),
-    },
+    glow,
   }),
 });
 

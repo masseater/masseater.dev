@@ -18,3 +18,55 @@
   transform: translate(-50%, -50%);
   image-rendering: pixelated;
 }
+
+.tactics-base-card-root {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  max-width: 420px;
+  margin-left: auto;
+  padding: 12px 16px;
+  border: 2px solid var(--accent, #e0b84a);
+  border-left-width: 10px;
+  background: rgb(18 19 25 / 92%);
+  color: #f2efe4;
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  user-select: text;
+}
+
+.tactics-base-card-label {
+  margin: 0;
+  color: var(--accent, #e0b84a);
+  font-family: "DotGothic16", monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+
+.tactics-base-card-name {
+  margin: 0 0 4px;
+  font-family: "DotGothic16", monospace;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.tactics-base-card-description {
+  margin: 0 0 10px;
+}
+
+.tactics-base-card-go {
+  display: inline-block;
+  padding: 4px 12px;
+  background: var(--accent, #e0b84a);
+  color: #121319;
+  font-family: "DotGothic16", monospace;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.tactics-base-card-go:focus-visible {
+  outline: 2px solid #f2efe4;
+  outline-offset: 2px;
+}

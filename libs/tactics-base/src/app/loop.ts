@@ -1,9 +1,11 @@
 import type { BaseEvent } from "./brief.ts";
+import type { Flag } from "./flag.ts";
 
-export type Loop = Readonly<{ invalidate: () => void; stop: () => void }>;
+export type Loop = Readonly<{ stop: () => void }>;
 
 export type Pace = Readonly<{
   now: () => number;
+  stale: Flag;
   step: (time: number, tick: number) => void;
   draw: (time: number) => void;
   report: (event: BaseEvent) => void;
@@ -67,12 +69,10 @@ const meter = (report: Pace["report"]): Meter => {
 export const runLoop = (pace: Pace): Loop => {
   const due = ticker(pace);
   const gauge = meter(pace.report);
-  let stale = true;
   let request = NONE;
   const frame = (): void => {
     const { time, stepped } = due();
-    if (stepped || stale) {
-      stale = false;
+    if (pace.stale.take() || stepped) {
       gauge.time(() => {
         pace.draw(time);
       });
@@ -89,9 +89,6 @@ export const runLoop = (pace: Pace): Loop => {
   document.addEventListener("visibilitychange", watch);
   watch();
   return {
-    invalidate: () => {
-      stale = true;
-    },
     stop: () => {
       document.removeEventListener("visibilitychange", watch);
       cancelAnimationFrame(request);
