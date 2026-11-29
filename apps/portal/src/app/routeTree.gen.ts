@@ -8,7 +8,6 @@ import { Route as CredentialsRouteImport } from './routes/credentials'
 import { Route as MoneyRouteImport } from './routes/money'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RecordsRouteImport } from './routes/records'
-import { Route as SchedulesRouteImport } from './routes/schedules'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SlidesRouteImport } from './routes/slides'
 import { Route as TimelineRouteImport } from './routes/timeline'
@@ -17,6 +16,8 @@ import { Route as ApiSplatRouteImport } from './routes/api.$'
 import { Route as ConversationsIndexRouteImport } from './routes/conversations/index'
 import { Route as ConversationsSessionRouteImport } from './routes/conversations/$session'
 import { Route as MemosIndexRouteImport } from './routes/memos/index'
+import { Route as SchedulesIndexRouteImport } from './routes/schedules/index'
+import { Route as SchedulesIdRouteImport } from './routes/schedules/$id'
 import { Route as MemosProjectNameRouteImport } from './routes/memos/$project/$name'
 
 const IndexRoute = IndexRouteImport.update({
@@ -42,11 +43,6 @@ const ProfileRoute = ProfileRouteImport.update({
 const RecordsRoute = RecordsRouteImport.update({
   id: '/records',
   path: '/records',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SchedulesRoute = SchedulesRouteImport.update({
-  id: '/schedules',
-  path: '/schedules',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchRoute = SearchRouteImport.update({
@@ -89,6 +85,16 @@ const MemosIndexRoute = MemosIndexRouteImport.update({
   path: '/memos/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SchedulesIndexRoute = SchedulesIndexRouteImport.update({
+  id: '/schedules/',
+  path: '/schedules/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchedulesIdRoute = SchedulesIdRouteImport.update({
+  id: '/schedules/$id',
+  path: '/schedules/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MemosProjectNameRoute = MemosProjectNameRouteImport.update({
   id: '/memos/$project/$name',
   path: '/memos/$project/$name',
@@ -101,15 +107,16 @@ export interface FileRoutesByFullPath {
   '/money': typeof MoneyRoute
   '/profile': typeof ProfileRoute
   '/records': typeof RecordsRoute
-  '/schedules': typeof SchedulesRoute
   '/search': typeof SearchRoute
   '/slides': typeof SlidesRoute
   '/timeline': typeof TimelineRoute
   '/weeks': typeof WeeksRoute
   '/api/$': typeof ApiSplatRoute
   '/conversations/$session': typeof ConversationsSessionRoute
+  '/schedules/$id': typeof SchedulesIdRoute
   '/conversations/': typeof ConversationsIndexRoute
   '/memos/': typeof MemosIndexRoute
+  '/schedules/': typeof SchedulesIndexRoute
   '/memos/$project/$name': typeof MemosProjectNameRoute
 }
 export interface FileRoutesByTo {
@@ -118,15 +125,16 @@ export interface FileRoutesByTo {
   '/money': typeof MoneyRoute
   '/profile': typeof ProfileRoute
   '/records': typeof RecordsRoute
-  '/schedules': typeof SchedulesRoute
   '/search': typeof SearchRoute
   '/slides': typeof SlidesRoute
   '/timeline': typeof TimelineRoute
   '/weeks': typeof WeeksRoute
   '/api/$': typeof ApiSplatRoute
   '/conversations/$session': typeof ConversationsSessionRoute
+  '/schedules/$id': typeof SchedulesIdRoute
   '/conversations': typeof ConversationsIndexRoute
   '/memos': typeof MemosIndexRoute
+  '/schedules': typeof SchedulesIndexRoute
   '/memos/$project/$name': typeof MemosProjectNameRoute
 }
 export interface FileRoutesById {
@@ -136,15 +144,16 @@ export interface FileRoutesById {
   '/money': typeof MoneyRoute
   '/profile': typeof ProfileRoute
   '/records': typeof RecordsRoute
-  '/schedules': typeof SchedulesRoute
   '/search': typeof SearchRoute
   '/slides': typeof SlidesRoute
   '/timeline': typeof TimelineRoute
   '/weeks': typeof WeeksRoute
   '/api/$': typeof ApiSplatRoute
   '/conversations/$session': typeof ConversationsSessionRoute
+  '/schedules/$id': typeof SchedulesIdRoute
   '/conversations/': typeof ConversationsIndexRoute
   '/memos/': typeof MemosIndexRoute
+  '/schedules/': typeof SchedulesIndexRoute
   '/memos/$project/$name': typeof MemosProjectNameRoute
 }
 export interface FileRouteTypes {
@@ -155,15 +164,16 @@ export interface FileRouteTypes {
     | '/money'
     | '/profile'
     | '/records'
-    | '/schedules'
     | '/search'
     | '/slides'
     | '/timeline'
     | '/weeks'
     | '/api/$'
     | '/conversations/$session'
+    | '/schedules/$id'
     | '/conversations/'
     | '/memos/'
+    | '/schedules/'
     | '/memos/$project/$name'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -172,15 +182,16 @@ export interface FileRouteTypes {
     | '/money'
     | '/profile'
     | '/records'
-    | '/schedules'
     | '/search'
     | '/slides'
     | '/timeline'
     | '/weeks'
     | '/api/$'
     | '/conversations/$session'
+    | '/schedules/$id'
     | '/conversations'
     | '/memos'
+    | '/schedules'
     | '/memos/$project/$name'
   id:
     | '__root__'
@@ -189,15 +200,16 @@ export interface FileRouteTypes {
     | '/money'
     | '/profile'
     | '/records'
-    | '/schedules'
     | '/search'
     | '/slides'
     | '/timeline'
     | '/weeks'
     | '/api/$'
     | '/conversations/$session'
+    | '/schedules/$id'
     | '/conversations/'
     | '/memos/'
+    | '/schedules/'
     | '/memos/$project/$name'
   fileRoutesById: FileRoutesById
 }
@@ -207,15 +219,16 @@ export interface RootRouteChildren {
   MoneyRoute: typeof MoneyRoute
   ProfileRoute: typeof ProfileRoute
   RecordsRoute: typeof RecordsRoute
-  SchedulesRoute: typeof SchedulesRoute
   SearchRoute: typeof SearchRoute
   SlidesRoute: typeof SlidesRoute
   TimelineRoute: typeof TimelineRoute
   WeeksRoute: typeof WeeksRoute
   ApiSplatRoute: typeof ApiSplatRoute
   ConversationsSessionRoute: typeof ConversationsSessionRoute
+  SchedulesIdRoute: typeof SchedulesIdRoute
   ConversationsIndexRoute: typeof ConversationsIndexRoute
   MemosIndexRoute: typeof MemosIndexRoute
+  SchedulesIndexRoute: typeof SchedulesIndexRoute
   MemosProjectNameRoute: typeof MemosProjectNameRoute
 }
 
@@ -254,13 +267,6 @@ declare module '@tanstack/react-router' {
       path: '/records'
       fullPath: '/records'
       preLoaderRoute: typeof RecordsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/schedules': {
-      id: '/schedules'
-      path: '/schedules'
-      fullPath: '/schedules'
-      preLoaderRoute: typeof SchedulesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search': {
@@ -319,6 +325,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MemosIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/schedules/': {
+      id: '/schedules/'
+      path: '/schedules'
+      fullPath: '/schedules/'
+      preLoaderRoute: typeof SchedulesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schedules/$id': {
+      id: '/schedules/$id'
+      path: '/schedules/$id'
+      fullPath: '/schedules/$id'
+      preLoaderRoute: typeof SchedulesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/memos/$project/$name': {
       id: '/memos/$project/$name'
       path: '/memos/$project/$name'
@@ -335,15 +355,16 @@ const rootRouteChildren: RootRouteChildren = {
   MoneyRoute: MoneyRoute,
   ProfileRoute: ProfileRoute,
   RecordsRoute: RecordsRoute,
-  SchedulesRoute: SchedulesRoute,
   SearchRoute: SearchRoute,
   SlidesRoute: SlidesRoute,
   TimelineRoute: TimelineRoute,
   WeeksRoute: WeeksRoute,
   ApiSplatRoute: ApiSplatRoute,
   ConversationsSessionRoute: ConversationsSessionRoute,
+  SchedulesIdRoute: SchedulesIdRoute,
   ConversationsIndexRoute: ConversationsIndexRoute,
   MemosIndexRoute: MemosIndexRoute,
+  SchedulesIndexRoute: SchedulesIndexRoute,
   MemosProjectNameRoute: MemosProjectNameRoute,
 }
 export const routeTree = rootRouteImport

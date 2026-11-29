@@ -20,6 +20,12 @@ export const ScheduleOutput = Schema.Struct({
   description: Schema.String,
   cron: Schema.String,
   timezone: Schema.String,
+  times: Schema.Array(Schema.String).annotate({
+    description: "The times of day it runs in timezone, HH:MM",
+  }),
+  weekdays: Schema.Array(Schema.Int).annotate({
+    description: "0 is Sunday; empty when it runs every day",
+  }),
   project: NullableText,
   model: NullableText,
   prompt: Schema.String,

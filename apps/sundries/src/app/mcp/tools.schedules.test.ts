@@ -1,9 +1,14 @@
 import { expect, it } from "@effect/vitest";
+import type { ScheduleDetail } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Cron, DateTime, Effect, Option, Schema, String as Str, pipe } from "effect";
 import { TestClock } from "effect/testing";
 import { afterAll, beforeEach } from "vite-plus/test";
 
-import { dispatchSchedules, provideRequests } from "#/features/request-claude/index.ts";
+import {
+  dispatchSchedules,
+  provideRequests,
+  scheduleDetail,
+} from "#/features/request-claude/index.ts";
 import { SCHEDULES } from "#/shared/config/index.ts";
 
 import {
@@ -170,4 +175,32 @@ it.effect(
       ]);
       expect(wakes.count).toBe(ONE);
     }),
+);
+
+const detailOf = (id: string): Effect.Effect<Option.Option<ScheduleDetail>> =>
+  bindings.pipe(
+    Effect.flatMap((found) => scheduleDetail(id).pipe(provideRequests(found))),
+    Effect.orDie,
+  );
+
+const MEMORY_TIDY_TIMES = ["03:09", "09:09", "15:09", "21:09"];
+
+const UPCOMING = 3;
+
+it.effect("詳細は、1 日の実行時刻と次の 3 回と、これまでの実行の記録を返す", () =>
+  Effect.gen(function* detailed() {
+    yield* dispatchAt(nextSlot + MINUTE);
+    const found = yield* detailOf(MEMORY_TIDY);
+    const view = Option.getOrThrow(found);
+    expect(view.times).toStrictEqual(MEMORY_TIDY_TIMES);
+    expect(view.nextRuns).toHaveLength(UPCOMING);
+    expect(view.runs).toMatchObject([{ slot: nextSlot }]);
+  }),
+);
+
+it.effect("無い定義の詳細は返さない", () =>
+  Effect.gen(function* missing() {
+    const found = yield* detailOf("nothing");
+    expect(Option.isNone(found)).toBe(true);
+  }),
 );
