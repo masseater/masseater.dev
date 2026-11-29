@@ -30,7 +30,7 @@ catalog:
   "@mediapipe/tasks-vision": 1.2.3
   twgl.js: 7.0.0
   cborg: 7.0.0
-  msw: 3.0.7
+  msw: 3.0.8
   reflect-metadata: 0.2.2
   "@pnpm/deps.path": 1101.0.11
   "@pnpm/lockfile.fs": 1100.2.20
