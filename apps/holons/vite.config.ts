@@ -20,10 +20,17 @@ export default defineConfig({
   run: {
     tasks: {
       ...alchemyTasks,
-      "deploy:production": deployCheckedBy({
-        stage: "prod",
-        checks: [servesPage({ url: PAGE, marker: TITLE }), zoom, webVitals],
-      }),
+      "deploy:production": {
+        command: [
+          deployCheckedBy({
+            stage: "prod",
+            checks: [servesPage({ url: PAGE, marker: TITLE })],
+          }).command,
+          zoom,
+          webVitals,
+        ],
+        cache: false,
+      },
     },
   },
 });

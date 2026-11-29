@@ -21,10 +21,16 @@ export default defineConfig({
   run: {
     tasks: {
       ...alchemyTasks,
-      "deploy:production": deployCheckedBy({
-        stage: "production",
-        checks: [servesPage({ url: PAGE, marker: NAME }), `web-vitals-flow ${PAGE}`],
-      }),
+      "deploy:production": {
+        command: [
+          deployCheckedBy({
+            stage: "production",
+            checks: [servesPage({ url: PAGE, marker: NAME })],
+          }).command,
+          "web-vitals-flow https://masseater.dev/rpp-kit/",
+        ],
+        cache: false,
+      },
       verify: { command: [], dependsOn: ["typecheck"] },
       typecheck: "tsrs --runExternalCode",
     },
