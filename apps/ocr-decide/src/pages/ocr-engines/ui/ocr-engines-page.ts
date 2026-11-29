@@ -11,7 +11,6 @@ import { PageLink } from "#/shared/ui/page-link.ts";
 import { ValueTable } from "#/shared/ui/value-table.ts";
 
 /** @stability experimental */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Effect UI components are called as (html, options)
 export const OcrEnginesPageNoDeps = Html.component({
   name: "OcrEnginesPage",
   model: Schema.Struct({}),
@@ -53,5 +52,4 @@ export const OcrEnginesPageNoDeps = Html.component({
 });
 
 /** @stability experimental */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Effect UI components are called as (html, options)
 export const OcrEnginesPage = OcrEnginesPageNoDeps.pipe(Component.provide(GetJaBench.layer));

@@ -1,4 +1,6 @@
-export { allArticles, findArticle } from "./api/articles.ts";
-export { preloadBody } from "./api/body.ts";
-export { loadedHeadings } from "./api/headings.ts";
-export { ArticleBody } from "./ui/article-body.tsx";
+/** @stability experimental */
+export { ListArticles, articleSlugs } from "./api/articles.ts";
+/** @stability experimental */
+export { LoadBody, findLoadedBody, preloadBody } from "./api/body.ts";
+/** @stability experimental */
+export { articleBody } from "./ui/article-body.ts";

@@ -1,1 +1,5 @@
-export { markdownPlugin } from "#/features/compile-markdown/index.ts";
+export {
+  effectUiMarkdownOptions,
+  effectUiMarkdownPlugin,
+  markdownPlugin,
+} from "#/features/compile-markdown/index.ts";

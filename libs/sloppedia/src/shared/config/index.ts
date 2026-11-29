@@ -3,8 +3,6 @@ export type {
   GitHubSource,
   HomeLink,
   Labels,
-  LinkProps,
-  RenderLink,
   SloppediaConfig,
   SloppediaOptions,
   Target,

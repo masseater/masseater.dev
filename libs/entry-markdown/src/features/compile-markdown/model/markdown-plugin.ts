@@ -1,19 +1,37 @@
 import mdx from "@mdx-js/rollup";
+import type { Options } from "@mdx-js/rollup";
 import type { PluggableList } from "unified";
 
 import { rehypePlugins } from "./rehype-plugins.ts";
 import { commonRemarkPlugins } from "./remark-plugins.ts";
 
-export const markdownPlugin = (siteRemarkPlugins: PluggableList) =>
-  ({
-    enforce: "pre",
-    ...mdx({
-      remarkPlugins: [...commonRemarkPlugins, ...siteRemarkPlugins],
-      rehypePlugins,
-      remarkRehypeOptions: {
-        footnoteLabel: "出典",
-        footnoteLabelProperties: {},
-        footnoteBackLabel: "本文に戻る",
-      },
-    }),
-  }) as const;
+const EFFECT_UI_RUNTIME = "@masseater.dev/entry-markdown/effect-ui";
+
+export type MarkdownPlugin = ReturnType<typeof mdx> & Readonly<{ enforce: "pre" }>;
+
+const optionsOf = (siteRemarkPlugins: PluggableList, runtime: Options): Options => ({
+  ...runtime,
+  remarkPlugins: [...commonRemarkPlugins, ...siteRemarkPlugins],
+  rehypePlugins,
+  remarkRehypeOptions: {
+    footnoteLabel: "出典",
+    footnoteLabelProperties: {},
+    footnoteBackLabel: "本文に戻る",
+  },
+});
+
+const pluginOf = (options: Options): MarkdownPlugin => ({ enforce: "pre", ...mdx(options) });
+
+export const effectUiMarkdownOptions = (siteRemarkPlugins: PluggableList): Options =>
+  optionsOf(siteRemarkPlugins, {
+    jsxImportSource: EFFECT_UI_RUNTIME,
+    elementAttributeNameCase: "html",
+    stylePropertyNameCase: "css",
+    development: false,
+  });
+
+export const markdownPlugin = (siteRemarkPlugins: PluggableList): MarkdownPlugin =>
+  pluginOf(optionsOf(siteRemarkPlugins, {}));
+
+export const effectUiMarkdownPlugin = (siteRemarkPlugins: PluggableList): MarkdownPlugin =>
+  pluginOf(effectUiMarkdownOptions(siteRemarkPlugins));

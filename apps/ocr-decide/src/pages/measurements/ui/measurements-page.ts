@@ -10,7 +10,6 @@ import { AppRoute } from "#/shared/config/index.ts";
 import { PageLink } from "#/shared/ui/page-link.ts";
 
 /** @stability experimental */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Effect UI components are called as (html, options)
 export const MeasurementsPageNoDeps = Html.component({
   name: "MeasurementsPage",
   model: Schema.Struct({}),
@@ -36,5 +35,4 @@ export const MeasurementsPageNoDeps = Html.component({
 });
 
 /** @stability experimental */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Effect UI components are called as (html, options)
 export const MeasurementsPage = MeasurementsPageNoDeps.pipe(Component.provide(GetSummary.layer));

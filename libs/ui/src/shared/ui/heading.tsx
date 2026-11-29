@@ -1,46 +1,32 @@
-import { cva } from "class-variance-authority";
 import { Option } from "effect";
 import type { ReactNode } from "react";
 
-const headingVariants = cva("", {
-  variants: {
-    variant: {
-      marked: "font-display flex items-center gap-3 text-xl",
-      ruled: "border-border border-b pb-1 font-serif text-lg",
-    },
-  },
-});
-
-const countVariants = cva("font-sans", {
-  variants: {
-    variant: {
-      marked: "bg-secondary rounded-full px-2.5 py-0.5 text-sm font-bold tabular-nums",
-      ruled: "text-muted-foreground ms-2 text-xs",
-    },
-  },
-});
+import {
+  HEADING_MARK_CLASS,
+  headingCountVariants,
+  headingVariants,
+} from "#/shared/lib/heading-class.ts";
+import type { HeadingVariant } from "#/shared/lib/heading-class.ts";
 
 const Count = ({
   variant,
   value,
-}: Readonly<{ variant: keyof typeof MARKS; value: number | string | undefined }>): ReactNode =>
+}: Readonly<{ variant: HeadingVariant; value: number | string | undefined }>): ReactNode =>
   Option.match(Option.fromUndefinedOr(value), {
     onNone: () => false,
-    onSome: (shown) => <span className={countVariants({ variant })}>{shown}</span>,
+    onSome: (shown) => <span className={headingCountVariants({ variant })}>{shown}</span>,
   });
 
-const MARK = (
-  <span aria-hidden="true" className="bg-primary h-6 w-1.5 rounded-full" data-slot="heading-mark" />
-);
+const MARK = <span aria-hidden="true" className={HEADING_MARK_CLASS} data-slot="heading-mark" />;
 
-const MARKS = { marked: MARK, ruled: false } as const;
+const MARKS = { marked: MARK, ruled: false } as const satisfies Record<HeadingVariant, ReactNode>;
 
 export const Heading = ({
   variant,
   count,
   children,
 }: Readonly<{
-  variant: keyof typeof MARKS;
+  variant: HeadingVariant;
   count?: number | string | undefined;
   children: ReactNode;
 }>): ReactNode => (

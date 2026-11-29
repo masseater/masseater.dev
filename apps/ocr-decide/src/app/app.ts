@@ -11,7 +11,6 @@ import { AppRoute, COPY } from "#/shared/config/index.ts";
 const AppMessage = UiSchema.TaggedEnum({ ChangedRoute: { route: AppRoute } });
 
 /** @stability experimental */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Effect UI components are called as (html, options)
 export const App = Html.component({
   name: "App",
   props: Schema.Struct({ route: AppRoute }),

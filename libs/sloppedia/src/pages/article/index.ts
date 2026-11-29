@@ -1,1 +1,2 @@
-export { ArticleView } from "./ui/article-view.tsx";
+/** @stability experimental */
+export { ArticleView } from "./ui/article-view.ts";
