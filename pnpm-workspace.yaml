@@ -72,12 +72,12 @@ catalog:
   "@r_masseater/github-workflow": 0.1.1
   "@r_masseater/h56m": 0.3.6
   "@r_masseater/i68": 0.2.4
-  "@r_masseater/intent-book": 0.3.5
+  "@r_masseater/intent-book": 0.3.6
   "@r_masseater/mapped-import": 0.1.1
-  "@r_masseater/msch": 0.83.0
+  "@r_masseater/msch": 0.85.0
   "@r_masseater/node-main": 0.2.1
   "@r_masseater/song-format": 0.2.5
-  "@r_masseater/vite-plus-adopt": 0.21.1
+  "@r_masseater/vite-plus-adopt": 0.22.0
   "@r_masseater/vitest-otlp": 0.2.2
   "@discordjs/voice": 0.19.2
   "@snazzah/davey": 0.2.0
@@ -382,23 +382,11 @@ minimumReleaseAgeExclude:
   - "@voidzero-dev/vite-plus-win32-arm64-msvc@1.8.0"
   - "@voidzero-dev/vite-plus-win32-x64-msvc@1.8.0"
   - vite-plus@1.8.0
-  - "@effect/tsgo-darwin-arm64@0.73.7"
-  - "@effect/tsgo-darwin-x64@0.73.7"
-  - "@effect/tsgo-linux-arm64@0.73.7"
-  - "@effect/tsgo-linux-arm@0.73.7"
-  - "@effect/tsgo-linux-x64@0.73.7"
-  - "@effect/tsgo-win32-arm64@0.73.7"
-  - "@effect/tsgo-win32-x64@0.73.7"
-  - "@effect/tsgo@0.73.7"
   - "@r_masseater/*"
-  - "@effect/ai-openrouter@4.1.7"
-  - "@effect/atom-react@4.1.7"
-  - "@effect/opentelemetry@4.1.7"
-  - "@effect/platform-node-shared@4.1.7"
-  - "@effect/platform-node@4.1.7"
-  - "@effect/sql-sqlite-node@4.1.7"
-  - "@effect/vitest@4.1.7"
-  - effect@4.1.7
+  - effect
+  - "@effect/*"
+  - alchemy
+  - "@alchemy.run/*"
   - lucide@1.83.0
 
 cargo:
