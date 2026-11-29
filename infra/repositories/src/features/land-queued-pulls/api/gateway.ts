@@ -2,7 +2,14 @@ import type { Gateway } from "#/features/land-queued-pulls/model/gateway.ts";
 
 import { abandon, fastForward, inFlight, openBatch } from "./batch-pull.ts";
 import { listOpenPulls } from "./open-pulls.ts";
-import { merge, report, retarget, updateBranch, wasMerged } from "./pull-actions.ts";
+import {
+  disableAutoMerge,
+  merge,
+  report,
+  retarget,
+  updateBranch,
+  wasMerged,
+} from "./pull-actions.ts";
 import type { Scope } from "./scope.ts";
 import { staleness } from "./staleness.ts";
 
@@ -13,6 +20,7 @@ export const gatewayFor = ({ scope, required }: Wiring): Gateway => ({
   wasMerged: (branch) => wasMerged({ scope, branch }),
   retarget: (pull) => retarget({ scope, pull }),
   report: (found) => report({ scope, found }),
+  disableAutoMerge: (pull) => disableAutoMerge({ scope, pull }),
   staleness: (pull) => staleness({ scope, pull }),
   updateBranch: (found) => updateBranch({ scope, found }),
   merge: (pull) => merge({ scope, pull }),
