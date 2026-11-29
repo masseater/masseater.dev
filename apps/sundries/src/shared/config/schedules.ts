@@ -15,6 +15,17 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
     enabled: true,
   },
   {
+    id: "daily-retrospective",
+    name: "日次振り返り",
+    description:
+      "1 日の作業で 2 回以上起きた問題を洗い出し、再発を防ぐ対策をコーディネーターに渡す",
+    cron: "20 22 * * *",
+    timezone: JST,
+    model: OPUS,
+    prompt: "retrospective スキルを実行して。",
+    enabled: true,
+  },
+  {
     id: "dependency-updates",
     name: "アプデ対応",
     description: "依存更新 PR の確認とマージ・リリース",
@@ -51,6 +62,26 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
     cron: "9 3,9,15,21 * * *",
     timezone: JST,
     prompt: "memory-tidy スキルを実行して。",
+    enabled: true,
+  },
+  {
+    id: "push-idle-threads",
+    name: "アイドルスレッド点検",
+    description: "止まっているスレッドを全件洗い出し、続けさせるか resolve させる",
+    cron: "*/30 * * * *",
+    timezone: JST,
+    prompt: "push-idle-threads スキルを実行して。",
+    enabled: true,
+  },
+  {
+    id: "simplify-mechanisms",
+    name: "仕組みのシンプル化",
+    description:
+      "スキル・検査・定期タスクなどの仕組み全体から、消せるものとまとめられるものを見つける",
+    cron: "20 5 * * *",
+    timezone: JST,
+    model: OPUS,
+    prompt: "simplify-mechanisms スキルを実行して。",
     enabled: true,
   },
   {

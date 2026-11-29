@@ -51,7 +51,10 @@ const installed = (client: Octokit): Effect.Effect<readonly Target[], GitHubRequ
         repositories,
         Arr.filter(
           (repository) =>
-            repository.owner.login === OWNER && !repository.archived && !repository.fork,
+            repository.owner.login === OWNER &&
+            !repository.archived &&
+            !repository.fork &&
+            !repository.private,
         ),
         Arr.map((repository) => ({
           id: String(repository.id),

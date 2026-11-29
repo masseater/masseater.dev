@@ -179,7 +179,6 @@ const HUB_SECRET_GRANTS = {
   DISCORD_BOT_TOKEN: [grantKeyOf("mirucord")],
   DISCORD_CLIENT_SECRET: [grantKeyOf("mirucord")],
   FLY_API_TOKEN: [grantKeyOf("mirucord")],
-  TAURI_SIGNING_PRIVATE_KEY: [grantKeyOf("ecosystems")],
 } as const satisfies Readonly<Record<string, readonly string[]>>;
 
 export type HubSecretName = keyof typeof HUB_SECRET_GRANTS;
