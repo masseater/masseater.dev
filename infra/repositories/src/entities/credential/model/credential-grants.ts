@@ -175,6 +175,22 @@ const NPM_GRANTS: readonly string[] = [grantKeyOf("masseater.dev", "npm")];
 
 const ATPROTO_GRANTS: readonly string[] = [grantKeyOf("masseater.dev", "bootstrap")];
 
+const HUB_SECRET_GRANTS = {
+  DISCORD_BOT_TOKEN: [grantKeyOf("mirucord")],
+  DISCORD_CLIENT_SECRET: [grantKeyOf("mirucord")],
+  FLY_API_TOKEN: [grantKeyOf("mirucord")],
+  TAURI_SIGNING_PRIVATE_KEY: [grantKeyOf("ecosystems")],
+} as const satisfies Readonly<Record<string, readonly string[]>>;
+
+export type HubSecretName = keyof typeof HUB_SECRET_GRANTS;
+
+export const HUB_SECRET_NAMES = Rec.keys(HUB_SECRET_GRANTS);
+
+export const HUB_SECRETS: Readonly<Record<HubSecretName, HubSecretName>> = pipe(
+  HUB_SECRET_GRANTS,
+  Rec.map((_keys, name) => name),
+);
+
 const ACCOUNT_SCOPE = "com.cloudflare.api.account";
 const ZONE_SCOPE = "com.cloudflare.api.account.zone";
 
@@ -212,6 +228,7 @@ export type Grants = Readonly<{
   github: Readonly<Record<string, GitHubGrant>>;
   npm: readonly string[];
   atproto: readonly string[];
+  secrets: Readonly<Record<HubSecretName, readonly string[]>>;
 }>;
 
 export const grantPolicies = ({
@@ -234,6 +251,7 @@ export const grantPolicies = ({
   github: GITHUB_GRANTS,
   npm: NPM_GRANTS,
   atproto: ATPROTO_GRANTS,
+  secrets: HUB_SECRET_GRANTS,
 });
 
 export type GrantBindings = Readonly<{
