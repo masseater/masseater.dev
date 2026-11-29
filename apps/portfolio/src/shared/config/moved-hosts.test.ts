@@ -6,7 +6,6 @@ const hosts = movedHosts("example.test");
 
 test("every external section's old subdomain maps to its path on the zone", () => {
   expect(hosts).toContainEqual({
-    id: "MovedHost-sloppedia",
     host: "sloppedia.example.test",
     target: "https://masseater.dev/sloppedia",
   });

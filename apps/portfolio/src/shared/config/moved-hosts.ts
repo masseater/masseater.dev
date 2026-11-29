@@ -6,13 +6,12 @@ const MOVED_STATUS = 301;
 
 const TRAILING_SLASH = /\/$/u;
 
-export type MovedHost = Readonly<{ id: string; host: string; target: string }>;
+export type MovedHost = Readonly<{ host: string; target: string }>;
 
 export const movedHosts = (zone: string): readonly MovedHost[] =>
   pipe(
     Rec.toEntries(portfolio.externalSections),
     Arr.map(([section, url]) => ({
-      id: `MovedHost-${section}`,
       host: `${section}.${zone}`,
       target: Str.replace(TRAILING_SLASH, "")(url),
     })),
