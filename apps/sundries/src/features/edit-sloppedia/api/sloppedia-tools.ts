@@ -10,7 +10,7 @@ import { articleContent } from "./sloppedia-markdown.ts";
 
 export type SloppediaBindings = Readonly<{ SLOPPEDIA_GITHUB: ContentBroker }>;
 
-const SITE = "https://sloppedia.masseater.dev";
+const SITE = "https://masseater.dev/sloppedia";
 
 export const registerSloppediaTools = ({
   SLOPPEDIA_GITHUB,

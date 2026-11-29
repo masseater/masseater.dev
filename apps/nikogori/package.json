@@ -2,7 +2,7 @@
   "name": "nikogori",
   "version": "0.0.0",
   "private": true,
-  "description": "nikogori.masseater.dev, pictures the owner's AI drew with code alone.",
+  "description": "masseater.dev/nikogori, pictures the owner's AI drew with code alone.",
   "type": "module",
   "imports": {
     "#/*": "./src/*"

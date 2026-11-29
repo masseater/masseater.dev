@@ -6,10 +6,17 @@ import { Array as Arr, Record as Rec, pipe } from "effect";
 import { staticPageHeaders } from "security-headers/vite";
 import { defineConfig } from "vite-plus";
 
-import { ASSETS_DIR, HOST, OUTDIR, PAGES } from "./src/shared/config/index.ts";
+import {
+  ASSETS_DIR,
+  BASE_DIR,
+  DISPLAY_HOST,
+  OUTDIR,
+  PAGES,
+  SITE_URL,
+} from "./src/shared/config/index.ts";
 
 const pagePath = (page: string): string =>
-  decodeURIComponent(new URL(`pages/${page}/index.html`, import.meta.url).pathname);
+  decodeURIComponent(new URL(`pages/${BASE_DIR}/${page}/index.html`, import.meta.url).pathname);
 
 const NAME = "Nikogori";
 
@@ -38,19 +45,21 @@ export default defineConfig({
     siteOgImage({
       name: NAME,
       description: DESCRIPTION,
-      host: HOST,
+      host: DISPLAY_HOST,
       paper: "#cdc7be",
       ink: "#2a2530",
       subtle: "#4f4857",
       face: "sans",
       ornament: "frame",
+      directory: BASE_DIR,
     }),
     staticPageHeaders({
       assetsDir: ASSETS_DIR,
+      home: BASE_DIR,
       scriptSources: {},
       permissions: {},
       headTags: [
-        ...ogImageTags({ origin: `https://${HOST}`, alt: NAME }),
+        ...ogImageTags({ siteUrl: SITE_URL, alt: NAME }),
         {
           tag: "script",
           attrs: {

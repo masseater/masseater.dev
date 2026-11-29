@@ -3,7 +3,7 @@ import type { Plugin } from "vite-plus";
 
 import { siteCardElement } from "#/features/render-site-card/model/card.ts";
 import type { SiteCard } from "#/features/render-site-card/model/card.ts";
-import { OG_IMAGE } from "#/shared/config/index.ts";
+import { ogImageFileIn } from "#/shared/config/index.ts";
 import { loadFonts, sansFontFiles, serifFontFiles } from "#/shared/lib/fonts.ts";
 import { renderPng } from "#/shared/lib/png.ts";
 
@@ -21,7 +21,9 @@ export const renderSiteCard = ({ card, readFile }: CardJob): Effect.Effect<Uint8
     Effect.flatMap((fonts) => renderPng({ fonts, element: siteCardElement(card) })),
   );
 
-export const siteOgImage = (card: SiteCard): Plugin => ({
+export type SiteOgImage = SiteCard & Readonly<{ directory?: string }>;
+
+export const siteOgImage = ({ directory = "", ...card }: SiteOgImage): Plugin => ({
   name: "site-og-image",
   apply: "build",
   generateBundle(): Promise<void> {
@@ -32,7 +34,7 @@ export const siteOgImage = (card: SiteCard): Plugin => ({
     const emitted = renderSiteCard({ card, readFile: (path) => fs.readFile(path) }).pipe(
       Effect.flatMap((png) =>
         Effect.sync(() => {
-          this.emitFile({ type: "asset", fileName: OG_IMAGE.fileName, source: png });
+          this.emitFile({ type: "asset", fileName: ogImageFileIn(directory), source: png });
         }),
       ),
     );

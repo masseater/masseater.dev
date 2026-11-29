@@ -16,7 +16,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       name: site.name,
       description: site.description,
       stylesheet: appCss,
-      extra: ogImageMeta({ origin: site.url, alt: site.name }),
+      extra: ogImageMeta({ siteUrl: site.url, alt: site.name }),
     }),
     scripts: beaconScripts(import.meta.env["VITE_CF_BEACON_TOKEN"]),
   }),

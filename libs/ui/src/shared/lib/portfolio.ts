@@ -7,9 +7,9 @@ const url = "https://masseater.dev";
 const tracesPath = "/otlp/v1/traces";
 
 const externalSections: Readonly<Record<string, string>> = {
-  sloppedia: "https://sloppedia.masseater.dev/",
-  nikogori: "https://nikogori.masseater.dev/",
-  "ai-produced": "https://ai-produced.masseater.dev/",
+  sloppedia: `${url}/sloppedia/`,
+  nikogori: `${url}/nikogori/`,
+  "ai-produced": `${url}/ai-produced/`,
 };
 
 export const portfolio = {
@@ -33,7 +33,7 @@ export const portfolio = {
   traces: {
     path: tracesPath,
     url: `${url}${tracesPath}`,
-    services: { portfolio: "masseater-dev-web", "ai-produced": "ai-produced-web" },
+    service: "masseater-dev-web",
   },
 } as const;
 

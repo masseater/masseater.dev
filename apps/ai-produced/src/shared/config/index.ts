@@ -1,1 +1,1 @@
-export { HOST, site } from "./site.ts";
+export { BASE_PATH, site } from "./site.ts";

@@ -1,9 +1,10 @@
 import { portfolio } from "@masseater.dev/ui/portfolio";
 
-export const HOST = "sloppedia.masseater.dev";
+export const BASE_PATH = "/sloppedia";
 
 export const site = {
-  url: `https://${HOST}`,
+  url: `${portfolio.url}${BASE_PATH}`,
+  displayHost: `${new URL(portfolio.url).host}${BASE_PATH}`,
   name: portfolio.sections.sloppedia,
   tagline: "趣味嗜好に偏った個人の百科事典もどき",
   description:

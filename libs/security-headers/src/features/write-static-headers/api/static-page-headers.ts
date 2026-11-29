@@ -13,6 +13,7 @@ const PAGE_HTML = /^(?:(?<page>.+)\/)?index\.html$/u;
 
 export type StaticPageHeadersOptions = Readonly<{
   assetsDir: string;
+  home?: string;
   scriptSources: Readonly<Record<string, readonly string[]>>;
   permissions: Readonly<Record<string, string>>;
   headTags: readonly HtmlTagDescriptor[];
@@ -31,11 +32,19 @@ const scriptSourcesOf =
       Arr.flatMap(([, sources]) => sources),
     );
 
-const pagePattern = (page: string): string =>
-  Option.match(Option.liftPredicate(page, Str.isNonEmpty), {
-    onNone: () => "/",
-    onSome: (name) => `/${name}/*`,
-  });
+const homePattern = (home: string): string =>
+  pipe([home], Arr.filter(Str.isNonEmpty), Arr.prepend(""), Arr.append(""), Arr.join("/"));
+
+const pagePattern =
+  (home: string) =>
+  (page: string): string =>
+    Option.match(
+      Option.liftPredicate(page, (name) => name !== home),
+      {
+        onNone: () => homePattern(home),
+        onSome: (name) => `/${name}/*`,
+      },
+    );
 
 const headersOf =
   (permissions: StaticPageHeadersOptions["permissions"]) =>
@@ -46,9 +55,9 @@ const headersOf =
     });
 
 const pageRule =
-  (options: StaticPageHeadersOptions) =>
+  ({ home = "", ...options }: StaticPageHeadersOptions) =>
   ({ page, hashes }: PageStyles): readonly string[] => [
-    pagePattern(page),
+    pagePattern(home)(page),
     ...headerLines(headersOf(options.permissions)(page)),
     `  Content-Security-Policy: ${contentSecurityPolicy({
       script: scriptSourcesOf(options.scriptSources)(page),

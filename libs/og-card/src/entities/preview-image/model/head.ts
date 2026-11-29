@@ -4,10 +4,10 @@ import { OG_IMAGE } from "#/shared/config/index.ts";
 
 export type Meta = Readonly<Record<string, string>>;
 
-export type PreviewImage = Readonly<{ origin: string; alt: string }>;
+export type PreviewImage = Readonly<{ siteUrl: string; alt: string }>;
 
-export const ogImageMeta = ({ origin, alt }: PreviewImage): Meta[] => [
-  { property: "og:image", content: new URL(OG_IMAGE.path, origin).href },
+export const ogImageMeta = ({ siteUrl, alt }: PreviewImage): Meta[] => [
+  { property: "og:image", content: `${siteUrl}${OG_IMAGE.path}` },
   { property: "og:image:type", content: OG_IMAGE.type },
   { property: "og:image:width", content: `${OG_IMAGE.width}` },
   { property: "og:image:height", content: `${OG_IMAGE.height}` },
