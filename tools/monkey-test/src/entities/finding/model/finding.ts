@@ -38,6 +38,13 @@ export const findingOf = (found: Finding): Finding => ({
   detail: oneLine(found.detail),
 });
 
+export const installFailureOf = (input: Readonly<{ target: string; output: string }>): Finding =>
+  findingOf({
+    kind: "cli-startup",
+    target: input.target,
+    detail: `npm install failed ${input.output}`,
+  });
+
 export const lineOf = ({ kind, target, detail }: Finding): string => `${kind} ${target} ${detail}`;
 
 export const sortedFindings = (findings: readonly Finding[]): readonly Finding[] =>

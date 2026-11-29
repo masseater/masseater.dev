@@ -1,7 +1,5 @@
 import { Boolean as Bool, Duration, Effect, FileSystem, Option, Result } from "effect";
 
-import { findingOf } from "#/entities/finding/index.ts";
-import type { Finding } from "#/entities/finding/index.ts";
 import type { PublishedBin } from "#/entities/published-package/model/bins.ts";
 import { passedEnv } from "#/shared/lib/process-env.ts";
 import { runProcess } from "#/shared/lib/run-process.ts";
@@ -13,13 +11,6 @@ export type Installed = Readonly<{
   directory: string;
   env: Readonly<Record<string, string>>;
 }>;
-
-const installFailure = (published: PublishedBin, output: string): Finding =>
-  findingOf({
-    kind: "cli-startup",
-    target: `${published.name}@${published.version}`,
-    detail: `npm install failed ${output}`,
-  });
 
 /** @internal */
 export const installPublished = Effect.fn("monkey.cli.install")(function* installPublished(
@@ -38,6 +29,6 @@ export const installPublished = Effect.fn("monkey.cli.install")(function* instal
   });
   return Bool.match(Option.contains(result.exit, SUCCESS), {
     onTrue: () => Result.succeed<Installed>({ directory, env }),
-    onFalse: () => Result.fail(installFailure(published, result.output)),
+    onFalse: () => Result.fail(result.output),
   });
 });

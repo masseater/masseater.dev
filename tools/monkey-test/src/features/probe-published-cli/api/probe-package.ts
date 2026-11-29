@@ -1,5 +1,6 @@
 import { Array as Arr, Duration, Effect, Option, Path, Result, pipe } from "effect";
 
+import { installFailureOf } from "#/entities/finding/index.ts";
 import { installPublished } from "#/entities/published-package/index.ts";
 import type { PublishedBin } from "#/entities/published-package/index.ts";
 import { writeInvalidUtf8Inputs } from "#/features/probe-published-cli/api/write-bad-inputs.ts";
@@ -52,7 +53,10 @@ const probePackage = Effect.fn("monkey.cli.package")(function* probePackage(
 ) {
   const installed = yield* installPublished(published);
   return yield* Result.match(installed, {
-    onFailure: (failure) => Effect.succeed([failure]),
+    onFailure: (output) =>
+      Effect.succeed([
+        installFailureOf({ target: `${published.name}@${published.version}`, output }),
+      ]),
     onSuccess: (ready) =>
       writeInvalidUtf8Inputs(ready.directory).pipe(
         Effect.flatMap((inputs) => probeBins({ published, ...ready, inputs })),

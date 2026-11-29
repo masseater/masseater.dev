@@ -12,7 +12,7 @@ import {
 } from "effect";
 import type { ChildProcessSpawner } from "effect/process";
 
-import { findingOf } from "#/entities/finding/index.ts";
+import { findingOf, installFailureOf } from "#/entities/finding/index.ts";
 import type { Finding } from "#/entities/finding/index.ts";
 import { detailOf, groupProblems } from "#/entities/layout-problem/index.ts";
 import { installPublished } from "#/entities/published-package/index.ts";
@@ -64,7 +64,8 @@ const builtSite = Effect.fn("monkey.doc.build")(function* builtSite(input: Gener
   const path = yield* Path.Path;
   const installed = yield* installPublished(input.published);
   return yield* Result.match(installed, {
-    onFailure: (failure) => Effect.succeed(Result.fail(failure)),
+    onFailure: (output) =>
+      Effect.succeed(Result.fail(installFailureOf({ target: input.target, output }))),
     onSuccess: Effect.fn("monkey.doc.run")(function* run(ready) {
       const packages = yield* writePackages({
         root: path.join(ready.directory, "hostile-input"),
