@@ -409,8 +409,8 @@ catalogs:
       specifier: 0.3.6
       version: 0.3.6
     '@r_masseater/i68':
-      specifier: 0.2.4
-      version: 0.2.4
+      specifier: 0.2.5
+      version: 0.2.5
     '@r_masseater/intent-book':
       specifier: 0.3.6
       version: 0.3.6
@@ -1345,7 +1345,7 @@ importers:
         version: link:../../libs/ui
       '@r_masseater/i68':
         specifier: 'catalog:'
-        version: 0.2.4(2776c1ec70f81c262e69fd4310a5082f)
+        version: 0.2.5(d298fa7f37bd3596cc1339c6d02ea02c)
       '@r_masseater/song-format':
         specifier: 'catalog:'
         version: 0.2.7(c9c6141775b4044f19871db8dcb09a7b)
@@ -9176,8 +9176,8 @@ packages:
       vite:
         optional: true
 
-  '@r_masseater/i68@0.2.4':
-    resolution: {integrity: sha512-XJcsfVk5jvjKNSA15ntnrnujnvTCKaGNHtp9cm4lg8wIrQaoJ+azfPJMZqKeVtS6vdfSK/3tj6IFLmmqrU9l+g==}
+  '@r_masseater/i68@0.2.5':
+    resolution: {integrity: sha512-3mjlH4QGkSA7xN1+659IU8h0cfTsZulsAqpXxELT0rXrYiVfOFN/LUtAKwpmWikKmRxb0iIagR3ZjYM6KDrOVw==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -21836,10 +21836,10 @@ snapshots:
       - redis
       - utf-8-validate
 
-  '@r_masseater/i68@0.2.4(2776c1ec70f81c262e69fd4310a5082f)':
+  '@r_masseater/i68@0.2.5(d298fa7f37bd3596cc1339c6d02ea02c)':
     dependencies:
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
-      '@r_masseater/node-main': 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
+      '@r_masseater/masseater-utils': 0.1.1(e8babd4496e049a1ae1dd335d6ed9267)
       '@r_masseater/song-format': 0.2.7(c9c6141775b4044f19871db8dcb09a7b)
       effect: 4.1.7
       vite-plus: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
