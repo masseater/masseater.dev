@@ -12,7 +12,8 @@ import {
 import { appendLanded } from "#/entities/landed-pull/index.ts";
 import type { AppStoreEnv } from "#/shared/api/index.ts";
 
-import { QUEUE_GRANT, landRepository, sweepQueues } from "./queue-sweep.ts";
+import { landRepository } from "./land-repository.ts";
+import { QUEUE_GRANT, sweepQueues } from "./queue-sweep.ts";
 import type { Swept } from "./queue-sweep.ts";
 
 const PATH = "/queue/wake";
@@ -90,6 +91,7 @@ const wake = ({ claims, env, minter }: Wake): Effect.Effect<Response> =>
       onNone: () => Effect.succeed<readonly Swept[]>([]),
       onSome: (value) =>
         landRepository({
+          env,
           token: value,
           target: {
             id: claims.repository_id,
@@ -111,7 +113,7 @@ export const sweepAll = ({ env, minter }: Sweep): Effect.Effect<void> =>
     const token = yield* Effect.promise(() => minter.mint(QUEUE_GRANT));
     const swept = yield* Option.match(token, {
       onNone: () => Effect.succeed<readonly Swept[]>([]),
-      onSome: (value) => sweepQueues({ token: value }),
+      onSome: (value) => sweepQueues({ token: value, env }),
     });
     yield* record({ env, swept });
   });

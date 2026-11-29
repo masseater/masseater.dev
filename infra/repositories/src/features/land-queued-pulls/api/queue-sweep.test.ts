@@ -3,6 +3,8 @@ import { http } from "msw/http";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, expect, test } from "vite-plus/test";
 
+import { memoryStore } from "#/shared/lib/app-store.test.support.ts";
+
 import { sweepQueues } from "./queue-sweep.ts";
 
 const API = "https://api.github.com";
@@ -49,7 +51,7 @@ test("a repository with open pull requests but no queue workflow is skipped and 
           Response.json({ message: "Not Found" }, { status: NOT_FOUND }),
         ),
       );
-      const swept = yield* sweepQueues({ token: TOKEN });
+      const swept = yield* sweepQueues({ token: TOKEN, env: memoryStore().env });
       expect(swept).toStrictEqual([]);
     }),
   ));
@@ -62,7 +64,7 @@ test("a sweep that cannot list the installation's repositories lands nothing ins
           Response.json({ message: "Server Error" }, { status: BROKEN }),
         ),
       );
-      const swept = yield* sweepQueues({ token: TOKEN });
+      const swept = yield* sweepQueues({ token: TOKEN, env: memoryStore().env });
       expect(swept).toStrictEqual([]);
     }),
   ));
