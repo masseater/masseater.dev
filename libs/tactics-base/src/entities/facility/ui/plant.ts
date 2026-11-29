@@ -1,4 +1,4 @@
-import { Array as Arr, pipe, Struct } from "effect";
+import { Array as Arr, pipe } from "effect";
 import { BoxGeometry, Group, Mesh, MeshBasicMaterial } from "three";
 import type { Object3D } from "three";
 
@@ -72,5 +72,3 @@ export const createPlant = (kind: FacilityKind, paints: Paints): Plant => {
 
 export const specOf = (kind: FacilityKind): Omit<(typeof facilities)[FacilityKind], "body"> =>
   facilities[kind];
-
-export const FACILITY_KINDS: readonly FacilityKind[] = Struct.keys(facilities);

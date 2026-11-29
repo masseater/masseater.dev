@@ -6,7 +6,7 @@ import type { Mood } from "#/entities/daylight/model/moods.ts";
 
 export type LampSpec = Readonly<{ at: Vector3; shade: string; full: number }>;
 
-type Lamp = Readonly<{ light: PointLight; full: number }>;
+export type Lamp = Readonly<{ light: PointLight; full: number }>;
 
 export type Lights = Readonly<{
   group: Group;
@@ -28,7 +28,7 @@ const SHADOW = {
   distance: 70,
 } as const;
 const LAMP = { reach: 9, decay: 2 } as const;
-const KEY = { shade: "#fff0dc", ahead: 4, aside: -3, above: 3.5, level: 0.2 } as const;
+const KEY = { shade: "#fff0dc" } as const;
 const WHITE = "#ffffff";
 const OFF = 0;
 const FULL = 1;
@@ -108,19 +108,4 @@ export const aimSun = (
     .addScaledVector(up, snapped(flat.dot(up), texel));
   sun.position.copy(sun.target.position).addScaledVector(sunward, SHADOW.distance);
   sun.target.updateMatrixWorld();
-};
-
-export type Spotlit = Readonly<{ at: Vector3; forward: Vector3; right: Vector3 }>;
-
-export const lightKey = ({ key, sun }: Lights, { at, forward, right }: Spotlit): void => {
-  key.position.copy(at).addScaledVector(forward, KEY.ahead).addScaledVector(right, KEY.aside);
-  key.position.y += KEY.above;
-  key.target.position.copy(at);
-  key.target.updateMatrixWorld();
-  const shade = new Vector3().subVectors(sun.position, sun.target.position).setY(OFF).normalize();
-  key.intensity = KEY.level * (FULL - shade.dot(forward)) * Math.PI;
-};
-
-export const dimKey = ({ key }: Lights): void => {
-  key.intensity = OFF;
 };

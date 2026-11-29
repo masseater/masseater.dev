@@ -54,7 +54,7 @@ const flag = (on: boolean): number => {
   return OFF;
 };
 
-class PostValues {
+export class PostValues {
   readonly [name: string]: IUniform;
   public readonly tColor = new Uniform(new Texture());
   public readonly tDepth = new Uniform(new Texture());

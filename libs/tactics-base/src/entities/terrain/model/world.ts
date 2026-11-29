@@ -2,7 +2,7 @@ import { Array as Arr, Option, pipe } from "effect";
 import { MathUtils, Vector3 } from "three";
 
 import { roll } from "#/shared/lib/hash.ts";
-import { cellKey, cellNear } from "#/shared/lib/hex.ts";
+import { cellKey } from "#/shared/lib/hex.ts";
 import type { Cell } from "#/shared/lib/hex.ts";
 
 import type { Lot } from "./lot.ts";
@@ -25,7 +25,6 @@ const SPARSER = { columns: 3, rows: 4 } as const;
 const KEPT = 0;
 const DIP = 0.1;
 const HALF = 0.5;
-const NEAR = { reach: 1.3, around: 1 } as const;
 const SALT = {
   east: { columns: 7, shift: 1, rows: 3, lift: 5 },
   south: { columns: 3, shift: 8, rows: 7, lift: 2 },
@@ -169,38 +168,4 @@ export const surveyTerrain = (plan: Plan): Terrain => {
       Arr.getSomes,
     ),
   };
-};
-
-const around = (center: number): readonly number[] =>
-  Arr.range(center - NEAR.around, center + NEAR.around);
-
-const neighbours = (spot: Vector3): readonly Cell[] => {
-  const base = cellNear(spot);
-  return pipe(
-    around(base.column),
-    Arr.flatMap((column) => {
-      const { row } = cellNear(new Vector3(column * STEP.column, spot.y, spot.z));
-      return Arr.map(around(row), (each) => ({ column, row: each }));
-    }),
-  );
-};
-
-const isNear = (spot: Vector3, top: Vector3): boolean =>
-  top.distanceToSquared(new Vector3(spot.x, top.y, spot.z)) < NEAR.reach;
-
-const heightNear =
-  (terrain: Terrain, spot: Vector3) =>
-  (cell: Cell): number => {
-    const tile = terrain.tiles.get(cellKey(cell));
-    return pipe(
-      Option.fromNullishOr(tile),
-      Option.filter(({ top }) => isNear(spot, top)),
-      Option.match({ onNone: () => SEA, onSome: ({ top }) => top.y }),
-    );
-  };
-
-export const groundAt = (terrain: Terrain, spot: Vector3): number => {
-  const reading = heightNear(terrain, spot);
-  const heights = pipe(neighbours(spot), Arr.map(reading));
-  return Math.max(SEA, ...heights);
 };

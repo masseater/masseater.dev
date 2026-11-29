@@ -41,7 +41,7 @@ export const bounded = (framing: Framing, aspect: number): Framing => {
   };
 };
 
-export const sightOf = ({ yaw, pitch }: Framing): Vector3 => {
+const sightOf = ({ yaw, pitch }: Framing): Vector3 => {
   const turn = MathUtils.degToRad(yaw);
   const tilt = MathUtils.degToRad(pitch);
   return new Vector3(

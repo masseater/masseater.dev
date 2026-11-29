@@ -12,7 +12,7 @@ const CELL = 14;
 const FAR = 100;
 const INK = "#0c0d11";
 
-class OverlayValues {
+export class OverlayValues {
   readonly [name: string]: IUniform;
   public readonly res = new Uniform(new Vector2());
   public readonly time = new Uniform(OFF);
@@ -63,27 +63,4 @@ export const createOverlay = (): Overlay => {
     depthWrite: false,
   });
   return { material, uniforms: values };
-};
-
-const clearShapes = (values: OverlayUniforms): void => {
-  values.bustR.value.setScalar(OFF);
-  values.hexB.value.setScalar(OFF);
-  values.plate.value.setScalar(OFF);
-  values.brkP.value.set(OFF, OFF, HIDDEN);
-  values.panel.value.setScalar(OFF);
-  values.win.value.setScalar(OFF);
-  values.wipe.value.setScalar(OFF);
-};
-
-export const clearOverlay = (values: OverlayUniforms): void => {
-  clearShapes(values);
-  values.splash.value = OFF;
-  values.txtOn.value = OFF;
-  values.txtTop.value = OFF;
-  values.lnP.value = OFF;
-  values.mon.value = OFF;
-  values.lbx.value = OFF;
-  values.spd.value = OFF;
-  values.fl.value = OFF;
-  values.wKind.value = OFF;
 };

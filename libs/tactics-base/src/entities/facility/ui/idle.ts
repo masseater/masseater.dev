@@ -9,7 +9,7 @@ export type Alert = "idle" | "watched" | "busy";
 
 export type Beat = Readonly<{ time: number; tick: number; alert: Alert }>;
 
-type Idle = (beat: Beat) => void;
+export type Idle = (beat: Beat) => void;
 
 const DOOR = {
   travel: 1.42,

@@ -17,7 +17,7 @@ import {
 import type { BufferGeometry, Material } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
-type Triple = readonly number[];
+export type Triple = readonly number[];
 
 export type MeshData = Readonly<{
   boxes: readonly Readonly<{ min: Triple; max: Triple; color: string }>[];

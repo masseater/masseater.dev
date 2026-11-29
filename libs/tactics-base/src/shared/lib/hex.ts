@@ -21,11 +21,6 @@ const parity = (column: number): number => MathUtils.euclideanModulo(column, PAI
 export const spotOf = ({ column, row }: Cell): Vector3 =>
   new Vector3(STEP.column * column, GROUND, STEP.row * (row + HALF * parity(column)));
 
-export const cellNear = (spot: Vector3): Cell => {
-  const column = Math.round(spot.x / STEP.column);
-  return { column, row: Math.round(spot.z / STEP.row - HALF * parity(column)) };
-};
-
 export const ringOf = ({ column, row }: Cell): readonly Cell[] => [
   { column, row: row - ONE },
   { column, row: row + ONE },
