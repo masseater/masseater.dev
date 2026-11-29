@@ -1,4 +1,4 @@
-import { Option, pipe } from "effect";
+import { Option } from "effect";
 
 import { ZERO } from "#/shared/lib/consts.ts";
 import type { Weights } from "#/shared/lib/weights.ts";
@@ -13,19 +13,7 @@ import type { MouthView } from "./mouth-keys.ts";
 import { ParamState } from "./params.ts";
 import type { DirectorSetup, Mode } from "./setup.ts";
 
-const DIRECTOR = { hideFor: 0.4, yaw: 30, pitch: 25 };
-
-const DIRECTIONS = [
-  { across: -1, up: 1 },
-  { across: 0, up: 1 },
-  { across: 1, up: 1 },
-  { across: -1, up: 0 },
-  { across: 0, up: 0 },
-  { across: 1, up: 0 },
-  { across: -1, up: -1 },
-  { across: 0, up: -1 },
-  { across: 1, up: -1 },
-] as const;
+const DIRECTOR = { hideFor: 0.4, millis: 1000 };
 
 export class Director {
   public readonly params: ParamState;
@@ -34,8 +22,12 @@ export class Director {
   readonly #mouthKeys = new MouthKeys();
   readonly #inputs: Inputs;
   readonly #tune: DirectorSetup["tune"];
-  readonly #bounce: number;
+  readonly #eyeTune: DirectorSetup["eyeTune"];
+  readonly #user: DirectorSetup["user"];
+  readonly #listeners: ((mode: Mode) => void)[] = [];
+  readonly #faces: ((name: string) => void)[] = [];
   #mode: Mode;
+  #lastLive: Mode = "mouse";
   #fixed = false;
   #idle = true;
   #now = ZERO;
@@ -45,7 +37,8 @@ export class Director {
     this.expression = new Expression(expressionsOf(setup.spec));
     this.#blink = new Blink(setup.draw);
     this.#tune = setup.tune;
-    this.#bounce = setup.eyeTune.gazeBounce * setup.user.puru;
+    this.#eyeTune = setup.eyeTune;
+    this.#user = setup.user;
     this.#mode = setup.mode;
     this.#inputs = new Inputs(this.#partsOf(setup));
     this.#begin(setup);
@@ -53,6 +46,14 @@ export class Director {
 
   public get idle(): boolean {
     return this.#idle;
+  }
+
+  public get mode(): Mode {
+    return this.#mode;
+  }
+
+  public get lastLive(): Mode {
+    return this.#lastLive;
   }
 
   public get inputs(): Inputs {
@@ -63,27 +64,46 @@ export class Director {
     this.#inputs.attach(sources);
   };
 
-  public readonly look = (direction: number): void => {
-    pipe(
-      Option.fromNullishOr(DIRECTIONS[direction]),
-      Option.map(({ across, up }) => {
-        this.setMode("manual");
-        this.params.aim("yaw", across * DIRECTOR.yaw);
-        this.params.aim("pitch", up * DIRECTOR.pitch);
-        this.params.aim("roll", ZERO);
-        this.params.aim("bodyX", ZERO);
-        return direction;
-      }),
-    );
+  public readonly setMode = (mode: Mode): void => {
+    this.#leave(mode);
+    this.#mode = mode;
+    this.#idle = !(mode === "manual" && this.#fixed);
+    for (const listener of this.#listeners) {
+      listener(mode);
+    }
+    this.#inputs.enter(mode);
   };
 
-  public readonly setMode = (mode: Mode): void => {
+  readonly #leave = (mode: Mode): void => {
     if (this.#mode === "demo" && mode !== "demo") {
       this.express(NEUTRAL);
     }
-    this.#mode = mode;
-    this.#idle = !(mode === "manual" && this.#fixed);
-    this.#inputs.enter(mode);
+    if (mode !== "manual") {
+      this.#lastLive = mode;
+    }
+  };
+
+  public readonly watchMode = (listener: (mode: Mode) => void): void => {
+    this.#listeners.push(listener);
+    listener(this.#mode);
+  };
+
+  public readonly preview = (): void => {
+    if (this.#mode === "manual") {
+      this.setMode(this.#lastLive);
+    }
+    if (this.#mode === "mouse") {
+      this.#inputs.preview(this.#now / DIRECTOR.millis);
+    }
+  };
+
+  public readonly blinkNow = (): void => {
+    if (this.#mode === "manual" || this.#mode === "camera") {
+      this.setMode("mouse");
+    }
+    if (!this.#blink.running) {
+      this.#blink.schedule(ZERO);
+    }
   };
 
   public readonly express = (name: string): void => {
@@ -91,6 +111,14 @@ export class Director {
     if (irisChanged && this.#blinkFree()) {
       this.#blink.schedule(this.#now);
     }
+    for (const face of this.#faces) {
+      face(this.expression.name);
+    }
+  };
+
+  public readonly watchExpression = (listener: (name: string) => void): void => {
+    this.#faces.push(listener);
+    listener(this.expression.name);
   };
 
   readonly #blinkFree = (): boolean =>
@@ -101,7 +129,7 @@ export class Director {
     at: { readonly dt: number; readonly diffs: readonly string[] },
   ): void => {
     this.#inputs.update(time, { mode: this.#mode, now: this.#now });
-    this.params.step(at.dt, this.#bounce);
+    this.params.step(at.dt, this.#eyeTune.gazeBounce * this.#user.puru);
     this.#now = time;
     const elapsed = this.expression.elapsed(time);
     this.expression.step(at.dt, { time, live: this.#tune.exprLive });

@@ -32,6 +32,7 @@ export class Inputs {
   readonly #voicing: Voicing;
   readonly #performer: Performer;
   #sources: Sources = { lip: Option.none(), face: Option.none() };
+  #mirror = true;
 
   public constructor(parts: InputParts) {
     this.#parts = parts;
@@ -50,6 +51,22 @@ export class Inputs {
   public get micOn(): boolean {
     return Option.isSome(this.#sources.lip);
   }
+
+  public readonly mirror = (on: boolean): void => {
+    this.#mirror = on;
+  };
+
+  public readonly preview = (seconds: number): void => {
+    this.#performer.preview(seconds);
+  };
+
+  public get voicing(): Voicing {
+    return this.#voicing;
+  }
+
+  public readonly rest = (): void => {
+    this.#voicing.rest();
+  };
 
   public readonly pointAt = (x: number, y: number): void => {
     this.#performer.pointAt(x, y);
@@ -87,12 +104,17 @@ export class Inputs {
       this.#track(time);
       return;
     }
+    this.#live(time, at);
+    this.#blinkEyes(time, at.mode === "demo");
+  };
+
+  readonly #live = (time: number, at: { readonly mode: Mode; readonly now: number }): void => {
     if (at.mode === "demo") {
       this.#perform(time, at.now);
-    } else {
-      this.#performer.follow(time);
+      return;
     }
-    this.#blinkEyes(time, at.mode === "demo");
+    this.#performer.follow(time);
+    this.#performer.bend(time);
   };
 
   readonly #track = (time: number): void => {
@@ -100,7 +122,7 @@ export class Inputs {
       this.#sources.face,
       Option.flatMap((read) => read(time)),
       Option.map((reading) => {
-        this.#performer.track(reading, this.micOn);
+        this.#performer.track(reading, { mirror: this.#mirror, micOn: this.micOn });
         return reading;
       }),
     );

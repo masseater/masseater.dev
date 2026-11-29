@@ -1,7 +1,9 @@
-import { Array as Arr, Option, Record as Rec, String as Str, pipe } from "effect";
+import { Array as Arr, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
 
-import { PARAM_TABLE, TUNE_TABLE } from "#/entities/rig/index.ts";
+import { EYE_TUNE_TABLE, PARAM_TABLE, TUNE_TABLE } from "#/entities/rig/index.ts";
 import type { Mode } from "#/features/drive-avatar/index.ts";
+import type { Table } from "#/features/keep-settings/index.ts";
+import { KEPT_QUERY } from "#/shared/config/index.ts";
 import { VOWELS } from "#/shared/lib/vowels.ts";
 import type { Vowel } from "#/shared/lib/vowels.ts";
 
@@ -20,6 +22,13 @@ export interface ViewerQuery {
   readonly mic: boolean;
   readonly params: Readonly<Record<string, number>>;
   readonly tune: Readonly<Record<string, number>>;
+  readonly eye: Readonly<Record<string, number>>;
+  readonly set: Table;
+  readonly bg: Option.Option<string>;
+  readonly pure: boolean;
+  readonly open: readonly string[];
+  readonly kept: Readonly<Record<string, string>>;
+  readonly fixedView: boolean;
   readonly view: {
     readonly cx: Option.Option<number>;
     readonly cy: Option.Option<number>;
@@ -28,6 +37,8 @@ export interface ViewerQuery {
 }
 
 const DEFAULT = { model: "kurage02", assets: "/", mode: "mouse" } as const;
+const SetSchema = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
+
 const UNSAFE_NAME = /[^\w-]/gu;
 const LIVE_MODES: readonly Mode[] = ["mouse", "demo", "camera"];
 const POINTER_REST = 0;
@@ -35,6 +46,21 @@ const POINTER_REST = 0;
 const textOf = (query: URLSearchParams, key: string): Option.Option<string> =>
   Option.fromNullishOr(query.get(key));
 
+const setOf = (query: URLSearchParams): Table =>
+  pipe(
+    textOf(query, "set"),
+    Option.flatMap(Schema.decodeUnknownOption(SetSchema)),
+    Option.getOrElse((): Table => ({})),
+  );
+
+const keptOf = (query: URLSearchParams): Readonly<Record<string, string>> =>
+  pipe(
+    KEPT_QUERY,
+    Arr.flatMap((key) =>
+      Arr.fromOption(Option.map(textOf(query, key), (value) => [key, value] as const)),
+    ),
+    Rec.fromEntries,
+  );
 const filled = (query: URLSearchParams, key: string): Option.Option<string> =>
   pipe(textOf(query, key), Option.filter(Str.isNonEmpty));
 
@@ -98,6 +124,16 @@ const parseQuery = (search: string): ViewerQuery => {
     mic: query.has("mic"),
     params: overridesOf(query, Rec.keys(PARAM_TABLE)),
     tune: overridesOf(query, Rec.keys(TUNE_TABLE)),
+    eye: overridesOf(query, Rec.keys(EYE_TUNE_TABLE)),
+    set: setOf(query),
+    bg: filled(query, "bg"),
+    pure: query.get("ui") === "0",
+    open: pipe(
+      Option.getOrElse(textOf(query, "open"), () => ""),
+      Str.split(","),
+    ),
+    kept: keptOf(query),
+    fixedView: query.has("cx") || query.has("cy") || query.has("zoom"),
     view: {
       cx: filledNumber(query, "cx"),
       cy: filledNumber(query, "cy"),

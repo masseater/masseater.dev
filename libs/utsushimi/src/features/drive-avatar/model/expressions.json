@@ -18,6 +18,85 @@
       "laugh": 1
     }
   },
+  "閉じ目": {
+    "eyeMul": 0
+  },
+  "怒り": {
+    "eyeTilt": 1,
+    "browAngle": 1,
+    "browY": -0.45,
+    "mouth": {
+      "he": 1
+    }
+  },
+  "蔑む": {
+    "diffs": ["蔑む", "闇"],
+    "eyeJito": 0.8,
+    "browAngle": 0.35,
+    "browY": -0.3,
+    "mouth": {
+      "he": 1
+    }
+  },
+  "青ざめ": {
+    "diffs": ["青ざめ", "涙"],
+    "eyeTilt": -0.8,
+    "browAngle": -0.8,
+    "mouth": {
+      "wavy": 1
+    }
+  },
+  "照れ": {
+    "diffs": ["赤面"],
+    "eyeSmile": 0.7,
+    "browAngle": -0.3,
+    "mouth": {
+      "omega": 1
+    }
+  },
+  "ハート": {
+    "diffs": ["赤面", "ハート"],
+    "mouth": {
+      "small": 1
+    }
+  },
+  "キラキラ": {
+    "diffs": ["しいたけ"],
+    "eyeMul": 1.1,
+    "browY": 0.4,
+    "mouth": {
+      "a": 1
+    }
+  },
+  "ぐるぐる": {
+    "diffs": ["ぐるぐる", "汗"],
+    "browAngle": -0.8,
+    "mouth": {
+      "square": 1
+    }
+  },
+  "闇": {
+    "diffs": ["黒", "闇"],
+    "eyeMul": 0.9,
+    "mouth": {
+      "closed": 1
+    }
+  },
+  "ω": {
+    "cheek": 0.2,
+    "mouth": {
+      "omega": 1
+    }
+  },
+  "てへ": {
+    "diffs": ["赤面"],
+    "eyeMulR": 0,
+    "eyeSmile": 1,
+    "browAngle": -0.3,
+    "mouth": {
+      "smug": 1
+    }
+  },
   "わーい": {
     "eyeMul": 1.15,
     "browY": 0.55,
@@ -54,9 +133,6 @@
       "grin": 1
     }
   },
-  "閉じ目": {
-    "eyeMul": 0
-  },
   "びっくり": {
     "eyeMul": 1.2,
     "irisSize": -0.6,
@@ -80,14 +156,6 @@
       "pout": 1
     }
   },
-  "怒り": {
-    "eyeTilt": 1,
-    "browAngle": 1,
-    "browY": -0.45,
-    "mouth": {
-      "he": 1
-    }
-  },
   "困り": {
     "eyeTilt": -1,
     "browAngle": -0.9,
@@ -95,74 +163,6 @@
     "cheek": 0.2,
     "mouth": {
       "wavy": 1
-    }
-  },
-  "ω": {
-    "cheek": 0.2,
-    "mouth": {
-      "omega": 1
-    }
-  },
-  "照れ": {
-    "diffs": ["赤面"],
-    "eyeSmile": 0.7,
-    "browAngle": -0.3,
-    "mouth": {
-      "omega": 1
-    }
-  },
-  "蔑む": {
-    "diffs": ["蔑む", "闇"],
-    "eyeJito": 0.8,
-    "browAngle": 0.35,
-    "browY": -0.3,
-    "mouth": {
-      "he": 1
-    }
-  },
-  "青ざめ": {
-    "diffs": ["青ざめ", "涙"],
-    "eyeTilt": -0.8,
-    "browAngle": -0.8,
-    "mouth": {
-      "wavy": 1
-    }
-  },
-  "ハート": {
-    "diffs": ["赤面", "ハート"],
-    "mouth": {
-      "small": 1
-    }
-  },
-  "キラキラ": {
-    "diffs": ["しいたけ"],
-    "eyeMul": 1.1,
-    "browY": 0.4,
-    "mouth": {
-      "a": 1
-    }
-  },
-  "ぐるぐる": {
-    "diffs": ["ぐるぐる", "汗"],
-    "browAngle": -0.8,
-    "mouth": {
-      "square": 1
-    }
-  },
-  "闇": {
-    "diffs": ["黒", "闇"],
-    "eyeMul": 0.9,
-    "mouth": {
-      "closed": 1
-    }
-  },
-  "てへ": {
-    "diffs": ["赤面"],
-    "eyeMulR": 0,
-    "eyeSmile": 1,
-    "browAngle": -0.3,
-    "mouth": {
-      "smug": 1
     }
   }
 }

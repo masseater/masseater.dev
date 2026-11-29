@@ -33,7 +33,8 @@ export class Voicing {
   readonly #parts: VoicingParts;
   readonly #vowels: VowelMouth;
   readonly #talkLine: ReturnType<typeof Rehearse.lineOf>;
-  readonly #talk: Option.Option<number>;
+  #vowel: Option.Option<Vowel>;
+  #talk: Option.Option<number>;
   #lipDemo: Option.Option<number>;
   #voice: Voice = { weights: SILENT, volume: ZERO };
 
@@ -41,6 +42,7 @@ export class Voicing {
     this.#parts = parts;
     this.#vowels = new VowelMouth(parts.spec, parts.params.defaults);
     this.#talkLine = Rehearse.lineOf(parts.spec.talkDemo ?? VOICING.talk);
+    this.#vowel = parts.vowel;
     this.#talk = Option.liftPredicate(ZERO, () => parts.talkDemo);
     this.#lipDemo = Option.liftPredicate(ZERO, () => parts.lipDemo);
   }
@@ -50,8 +52,24 @@ export class Voicing {
   }
 
   public get holding(): boolean {
-    return Option.isSome(this.#parts.vowel);
+    return Option.isSome(this.#vowel);
   }
+
+  public get talking(): boolean {
+    return Option.isSome(this.#talk);
+  }
+
+  public readonly hold = (vowel: Option.Option<Vowel>): void => {
+    this.#vowel = vowel;
+  };
+
+  public readonly talk = (start: Option.Option<number>): void => {
+    this.#talk = start;
+  };
+
+  public readonly recite = (start: number): void => {
+    this.#lipDemo = Option.some(start);
+  };
 
   public readonly apply = (input: VowelInput): void => {
     this.#voice = voiceOf(input);
@@ -70,7 +88,7 @@ export class Voicing {
   };
 
   public readonly speak = (time: number, lip: Option.Option<() => LipReading>): void => {
-    const { vowel } = this.#parts;
+    const vowel = this.#vowel;
     if (Option.isSome(vowel)) {
       this.apply({ weights: oneHot(vowel.value), ...LOUD });
       return;
@@ -95,7 +113,7 @@ export class Voicing {
   readonly #lipRound = (time: number, start: number): void => {
     const round = Rehearse.lipAt({ time, start });
     if (round.over) {
-      this.#lipDemo = Option.some(Rehearse.seconds(time));
+      this.#lipDemo = Option.liftPredicate(Rehearse.seconds(time), () => this.#parts.lipDemo);
     }
     this.apply(round.input);
   };

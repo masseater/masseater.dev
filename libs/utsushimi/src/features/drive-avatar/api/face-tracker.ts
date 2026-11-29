@@ -5,6 +5,7 @@ import type { Scope } from "effect";
 
 import { CameraError } from "#/features/drive-avatar/model/camera-error.ts";
 import type { FaceReading } from "#/features/drive-avatar/model/camera.ts";
+import { messageOf } from "#/shared/lib/message.ts";
 
 export interface FaceTracker {
   readonly read: (time: number) => Option.Option<FaceReading>;
@@ -13,13 +14,14 @@ export interface FaceTracker {
 export interface TrackerFiles {
   readonly wasm: string;
   readonly model: string;
+  readonly video: HTMLVideoElement;
 }
 
 const VIDEO = { width: 640, height: 480 };
 const FIRST = 0;
 const NEVER = -1;
 
-const failure = (cause: unknown): CameraError => CameraError.make({ reason: String(cause) });
+const failure = (cause: unknown): CameraError => CameraError.make({ reason: messageOf(cause) });
 
 const openStream = Effect.acquireRelease(
   Effect.tryPromise({
@@ -34,11 +36,11 @@ const openStream = Effect.acquireRelease(
     }),
 );
 
-const playVideo = (stream: MediaStream): Effect.Effect<HTMLVideoElement, CameraError> =>
+const playVideo = (
+  stream: MediaStream,
+  video: HTMLVideoElement,
+): Effect.Effect<HTMLVideoElement, CameraError> =>
   Effect.gen(function* play() {
-    const video = document.createElement("video");
-    video.muted = true;
-    video.playsInline = true;
     video.srcObject = stream;
     yield* Effect.tryPromise({ try: () => video.play(), catch: failure });
     return video;
@@ -91,7 +93,7 @@ export const openFaceTracker = Effect.fn("openFaceTracker")(function* openFaceTr
   files: TrackerFiles,
 ) {
   const stream = yield* openStream;
-  const video = yield* playVideo(stream);
+  const video = yield* playVideo(stream, files.video);
   const landmarker = yield* openLandmarker(files);
   let seen = NEVER;
   const tracker: FaceTracker = {

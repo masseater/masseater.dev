@@ -106,6 +106,10 @@ export class Expression {
     return this.#name;
   }
 
+  public get table(): ExpressionTable {
+    return this.#table;
+  }
+
   public get values(): Readonly<ExValues> {
     return this.#values;
   }
