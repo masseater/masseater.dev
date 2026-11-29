@@ -8,13 +8,25 @@ const TRAILING_SLASH = /\/$/u;
 
 export type MovedHost = Readonly<{ id: string; host: string; target: string }>;
 
+const PATH_ONLY_SITES = ["holons", "sashi"] as const;
+
+const sectionTargets: readonly (readonly [string, string])[] = pipe(
+  Rec.toEntries(portfolio.externalSections),
+  Arr.map(([section, url]) => [section, Str.replace(TRAILING_SLASH, "")(url)] as const),
+);
+
+const pathOnlyTargets: readonly (readonly [string, string])[] = pipe(
+  PATH_ONLY_SITES,
+  Arr.map((site) => [site, `${portfolio.url}/${site}`] as const),
+);
+
 export const movedHosts = (zone: string): readonly MovedHost[] =>
   pipe(
-    Rec.toEntries(portfolio.externalSections),
-    Arr.map(([section, url]) => ({
-      id: `MovedHost-${section}`,
-      host: `${section}.${zone}`,
-      target: Str.replace(TRAILING_SLASH, "")(url),
+    [...sectionTargets, ...pathOnlyTargets],
+    Arr.map(([site, target]) => ({
+      id: `MovedHost-${site}`,
+      host: `${site}.${zone}`,
+      target,
     })),
   );
 
