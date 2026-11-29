@@ -5,7 +5,7 @@ tags: ["decision-model", "ベンチマーク", "OpenRouter"]
 published: true
 ---
 
-decisionモデルとは、テキストを生成せず、選択肢、はいかいいえ、あるいはスコアのいずれかのみを確率付きで返すモデルのことである。[OpenRouter](https://openrouter.ai/)から、1回の呼び出しにつき0.0001 USD未満、約200 msで呼び出せる。このコストと速度があれば、「この関数はログに個人情報を書き込むのか」といった、従来は人間や大規模LLMに任せていた判断を、毎回リントやワークフローの一部として実行できる。この可能性をかなり強く感じており、自然言語で書かれたルールを判定するdecisionモデルを備えた [oxlint-plugin-decision](https://github.com/masseater/lint-kit/tree/main/libs/oxlint-plugin-decision) などを構築してきた。
+decisionモデルとは、テキストを生成せず、選択肢、はいかいいえ、あるいはスコアのいずれかのみを確率付きで返すモデルのことである。[OpenRouter](https://openrouter.ai/)から、1回の呼び出しにつき0.0001 USD未満、約200 msで呼び出せる。このコストと速度があれば、「この関数はログに個人情報を書き込むのか」といった、従来は人間や大規模LLMに任せていた判断を、毎回リントやワークフローの一部として実行できる。この可能性をかなり強く感じており、自然言語で書かれたルールを判定するdecisionモデルを備えた [oxlint-plugin-decision](https://github.com/masseater/ecosystems/tree/main/libs/oxlint-plugin-decision) などを構築してきた。
 
 しかし、ルールの質問や判定対象のテキストが日本語の場合、明らかにパフォーマンスが低下した。英語の評価で90%を超えるスコアを出すモデルが日本語でどの程度正確なのか、またどのモデルが日本語で使えるのかを知りたかったので、自分で計測してみることにした。それが [mst-ja-decision-bench](https://github.com/masseater/mst-ja-decision-bench) で、結果は [リーダーボード](https://masseater.dev/decision-bench/) に掲載されている。
 
