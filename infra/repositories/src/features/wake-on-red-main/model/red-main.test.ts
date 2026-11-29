@@ -4,6 +4,7 @@ import { TestClock } from "effect/testing";
 import { expect, test } from "vite-plus/test";
 
 import type { Claims } from "#/entities/credential/index.ts";
+import { appendLanded } from "#/entities/landed-pull/index.ts";
 import type { QueuedEnv } from "#/shared/api/index.ts";
 import { memoryStore } from "#/shared/lib/app-store.test.support.ts";
 
@@ -155,5 +156,29 @@ test("verify の依頼の直後でも、daily の依頼は積む", () =>
       yield* wake({ env, claims: DAILY_CLAIMS, kind: DAILY });
       const requests = yield* Ref.get(sent);
       expect(requests).toHaveLength(TWICE);
+    }),
+  ));
+
+test("verify の失敗の依頼には、直前にキューが入れた PR の一覧を添える", () =>
+  run(
+    Effect.gen(function* withLanded() {
+      const { env, sent } = yield* withQueue;
+      yield* appendLanded({
+        env,
+        repositoryId: CLAIMS.repository_id,
+        landed: [
+          { number: 7, title: "first change", sha: "aaa", at: 1 },
+          { number: 8, title: "second change", sha: "bbb", at: 2 },
+        ],
+      });
+      yield* wake({ env, claims: CLAIMS, kind: VERIFY });
+      const requests = yield* Ref.get(sent);
+      const mentions = (part: string): boolean =>
+        pipe(
+          requests,
+          Arr.every(({ text }) => Str.includes(part)(text)),
+        );
+      expect(mentions("#7 first change (aaa)")).toBe(true);
+      expect(mentions("#8 second change (bbb)")).toBe(true);
     }),
   ));
