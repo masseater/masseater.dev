@@ -4,7 +4,7 @@ const HALF = 2;
 
 const PAGE_RATIO = 0.8;
 
-type Placement = Readonly<{
+export type Placement = Readonly<{
   chipStart: number;
   chipWidth: number;
   viewWidth: number;
