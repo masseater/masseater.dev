@@ -4,8 +4,8 @@ description: >
   Use when building or changing a full-stack Effect UI app on Cloudflare Workers with
   @masseater.dev/plover: queries and commands whose implementations live in *.server.ts files,
   the plover() Vite plugin and the generated plover.gen.ts, serve in the Worker entry, hydrate in
-  the browser entry, bindings from cloudflare:workers, and the automatic OpenTelemetry tracing of
-  the browser and the Worker.
+  the browser entry, bindings from cloudflare:workers, atoms from effect/reactivity that components
+  subscribe to, and the automatic OpenTelemetry tracing of the browser and the Worker.
 metadata:
   purpose: >
     Let an app put server code next to its components, keep it out of the browser bundle, call it
@@ -65,6 +65,17 @@ Server code reads Cloudflare bindings from `env` in `cloudflare:workers`.
 
 The Worker needs `compatibilityFlags: ["nodejs_compat"]`.
 
+## Atoms
+
+effect-atom lives in `effect/reactivity` (`Atom`, `AtomRegistry`, `Reactivity`). `@effect/atom-react` is for React, so a plover app does not use it.
+
+The framework provides one `AtomRegistry` and one `Reactivity` in the browser and in the Worker. Apps provide nothing.
+
+- Read an atom in a component with `subscribe(atom, "name", toMessage)` from `@masseater.dev/plover/atom`. Return it from `subscriptions`. It sends the current value, then every change, as a message. A subscription never runs on the server, so atoms hold browser state.
+- Write an atom in a `Command.make` body. `AtomRegistry` and `Reactivity` are framework services there, so `yield* AtomRegistry.AtomRegistry` needs no layer.
+- The `Reactivity` is the one Effect UI's query cache reads and the one every `Atom.runtime` and `Atom.withReactivity` uses. `reactivityKeys` on a query, `Reactivity.invalidate` in a command and `reactivityKeys` on an `Atom.fn` all meet in it. Do not provide another `Reactivity`.
+- Build atoms that run effects with `Atom.runtime(layer)`. The framework adds the browser's tracer to every atom runtime, so `Effect.withSpan` inside an atom lands in the page's trace.
+
 ## Tracing
 
 Apps write no tracing code. The framework does it.
@@ -85,4 +96,5 @@ Build it with `createBuilder(...).buildApp()`, run `dist/ssr/index.js` in Minifl
 - Importing a `*.server.ts` module from browser code. The browser build fails.
 - Calling `toLayer` outside an exported `const`, or on a service that the `.server.ts` file does not import by name. The build fails and says how to fix it.
 - Leaving out `nodejs_compat`. The Worker fails to load `node:async_hooks`.
+- Providing `AtomRegistry` or `Reactivity` in the app, or using `@effect/atom-react`. The framework already provides one registry and one `Reactivity`.
 - Adding a tracer or the OpenTelemetry SDK in the app. The framework already starts both, and a second one duplicates spans.
