@@ -12,6 +12,7 @@ import type { Placement } from "#/features/brief-target/index.ts";
 import { drawTitles } from "#/features/leave-base/index.ts";
 
 import type { Focus } from "./focus.ts";
+import { drawOpening } from "./opening.ts";
 import { reelOf } from "./reel.ts";
 import type { Slate } from "./reel.ts";
 import type { Set } from "./set.ts";
@@ -44,6 +45,9 @@ export const createOverlay = ({ screen, set, place }: Stagehands): ((sheet: Shee
     };
   };
   const title = ({ focus, board, moment }: Sheet): boolean => {
+    if (focus.status === "opening") {
+      return drawOpening(screen, board, moment.age);
+    }
     if (focus.status !== "leaving" && focus.status !== "left") {
       return false;
     }

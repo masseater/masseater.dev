@@ -8,6 +8,7 @@ import type { Shot } from "#/features/leave-base/index.ts";
 import type { Member } from "./cast.ts";
 import { heldBy } from "./focus.ts";
 import type { Focus, Moment } from "./focus.ts";
+import { descentAt } from "./opening.ts";
 
 export type Parade = Readonly<{
   focus: Focus;
@@ -96,6 +97,16 @@ const launch = ({ rig, target }: Member, { age, time }: Moment, { cut }: Shot): 
   });
 };
 
+const land = ({ rig, target }: Member, { age, time }: Moment): void => {
+  rig.root.position.y = target.at.y + descentAt(age);
+  strike(rig, {
+    ...REST,
+    armLeft: { swing: FLAT, spread: LAUNCH.spread },
+    armRight: { swing: FLAT, spread: -LAUNCH.spread },
+    flame: flameOf(time),
+  });
+};
+
 const act = (member: Member, parade: Parade): void => {
   if (parade.focus.status === "selected") {
     present(member, parade);
@@ -120,6 +131,9 @@ export const poseTroop = (members: readonly Member[], parade: Parade): void => {
     strike(member.rig, REST);
     if (isChosen(member, parade.focus)) {
       act(member, parade);
+    }
+    if (parade.focus.status === "opening" && member.rig.kind === "lead") {
+      land(member, parade.moment);
     }
   }
 };

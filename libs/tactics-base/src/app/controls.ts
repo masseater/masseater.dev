@@ -7,10 +7,10 @@ import { pickAt } from "#/features/pick-target/index.ts";
 import { steerView } from "#/features/steer-view/index.ts";
 
 import type { Target } from "./cast.ts";
-import { heldBy } from "./focus.ts";
+import { isCalm } from "./focus.ts";
 import type { Focus } from "./focus.ts";
-import { dueOf, ticketFor } from "./leave.ts";
 import type { Lookout } from "./lookout.ts";
+import { dueOf, ticketFor } from "./transition.ts";
 
 export type Controls = Readonly<{
   focus: () => Focus;
@@ -30,6 +30,7 @@ export type Desk = Readonly<{
 }>;
 
 const IDLE: Focus = { status: "idle" };
+const UNSEEN: Focus = { status: "unseen" };
 const PRESSABLE = "a, button";
 const FIRST = 0;
 const PRIMARY = 0;
@@ -78,8 +79,15 @@ type Mind = Readonly<{
 
 const isAway = (focus: Focus): boolean => focus.status === "leaving" || focus.status === "left";
 
+const firstOf = ({ still }: Desk): Focus => {
+  if (still) {
+    return IDLE;
+  }
+  return UNSEEN;
+};
+
 const mindOf = (desk: Desk, card: Panel): Mind => {
-  let focus: Focus = IDLE;
+  let focus = firstOf(desk);
   const turnTo = (next: Focus): void => {
     focus = next;
     if (!isAway(next)) {
@@ -99,6 +107,9 @@ const mindOf = (desk: Desk, card: Panel): Mind => {
       }
       if (due === "return") {
         turnTo(IDLE);
+      }
+      if (due === "open") {
+        turnTo({ status: "opening", since: time });
       }
       return focus;
     },
@@ -178,7 +189,7 @@ const pointing = (desk: Desk, mind: Mind): (() => void) => {
       }
     },
     hover: (point) => {
-      if (Option.isNone(heldBy(mind.focus()))) {
+      if (isCalm(mind.focus())) {
         const next = pipe(
           found(point),
           Option.map((target): Focus => ({ status: "hovering", target })),

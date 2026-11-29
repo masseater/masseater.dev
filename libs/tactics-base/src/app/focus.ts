@@ -13,7 +13,9 @@ export type Focus =
   | Readonly<{ status: "idle" }>
   | Readonly<{ status: "leaving"; target: Target; since: number }>
   | Readonly<{ status: "left"; target: Target; since: number }>
-  | Readonly<{ status: "selected"; target: Target; since: number }>;
+  | Readonly<{ status: "opening"; since: number }>
+  | Readonly<{ status: "selected"; target: Target; since: number }>
+  | Readonly<{ status: "unseen" }>;
 
 export type Away = Extract<Focus, Readonly<{ status: "leaving" | "left" }>>;
 
@@ -32,15 +34,18 @@ const CALM: Glow = {
   hover: Option.none(),
 };
 
+export const isCalm = (focus: Focus): boolean =>
+  focus.status === "idle" || focus.status === "hovering";
+
 export const heldBy = (focus: Focus): Option.Option<Target> => {
-  if (focus.status === "idle" || focus.status === "hovering") {
-    return Option.none();
+  if (focus.status === "selected" || focus.status === "leaving" || focus.status === "left") {
+    return Option.some(focus.target);
   }
-  return Option.some(focus.target);
+  return Option.none();
 };
 
 export const momentOf = (focus: Focus, time: number, still: boolean): Moment => {
-  if (focus.status === "idle" || focus.status === "hovering") {
+  if (focus.status === "idle" || focus.status === "hovering" || focus.status === "unseen") {
     return { age: SHADE.none, time, still };
   }
   if (still && focus.status === "selected") {
@@ -76,24 +81,18 @@ export const glowOf = (focus: Focus, moment: Moment): Glow => {
   };
 };
 
-const alertFor = (
-  focus: Away | Extract<Focus, Readonly<{ status: "selected" }>>,
-  time: number,
-): Alert => {
-  if (focus.status === "selected") {
-    return "watched";
-  }
-  if (focus.status === "leaving" && phaseAt(focus.target.form, time - focus.since) !== "ink") {
-    return "busy";
-  }
-  return "idle";
-};
+const isBusy = (focus: Focus, time: number): boolean =>
+  focus.status === "leaving" && phaseAt(focus.target.form, time - focus.since) !== "ink";
 
 export const alertOf =
   (focus: Focus, time: number) =>
   (id: string): Alert => {
-    if (focus.status === "idle" || focus.status === "hovering" || focus.target.id !== id) {
-      return "idle";
+    const mine = Option.exists(heldBy(focus), (target) => target.id === id);
+    if (mine && focus.status === "selected") {
+      return "watched";
     }
-    return alertFor(focus, time);
+    if (mine && isBusy(focus, time)) {
+      return "busy";
+    }
+    return "idle";
   };

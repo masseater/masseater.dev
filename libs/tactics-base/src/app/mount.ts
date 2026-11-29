@@ -8,7 +8,7 @@ import { createControls } from "./controls.ts";
 import { createDirector } from "./direct.ts";
 import { createFlag } from "./flag.ts";
 import type { Flag } from "./flag.ts";
-import { alertOf, heldBy } from "./focus.ts";
+import { alertOf, isCalm } from "./focus.ts";
 import { runLoop } from "./loop.ts";
 import { painter } from "./painter.ts";
 import { setUp, targetsOf } from "./set.ts";
@@ -34,7 +34,7 @@ const perform = ({ brief, screen, set, stale }: Rehearsal): (() => void) => {
   const direct = createDirector({ screen, set, still, ...controls });
   const loop = runLoop({
     now: seconds,
-    lively: () => Option.isSome(heldBy(controls.focus())),
+    lively: () => !isCalm(controls.focus()),
     stale,
     step: (time, tick) => {
       set.world.step({ time, tick }, alertOf(controls.focus(), time));

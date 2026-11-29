@@ -15,6 +15,7 @@ const OPENED_MS = 1500;
 const SLIDING_MS = 150;
 const BRACKETING_MS = 200;
 const SETTLED_MS = 1050;
+const LANDING_MS = 900;
 const LAUNCHING_MS = 400;
 const SPLASHING_MS = 900;
 const CAPTIONED_MS = 1000;
@@ -98,6 +99,21 @@ describe("a mounted base", () => {
         yield* mount({ ...TALL, brief: briefOf(MIDNIGHT) });
         yield* drawn;
         yield* matches("tall-night");
+      }),
+    TIMEOUT_MS,
+  );
+});
+
+describe("a base seen for the first time", () => {
+  it.live(
+    "opens with a wipe while the lead lands",
+    () =>
+      Effect.gen(function* test() {
+        const watch = createWatch();
+        yield* mount({ ...WIDE, brief: liveBriefOf(NOON, watch) });
+        yield* drawn;
+        yield* watch.wind(LANDING_MS);
+        yield* matches("wide-intro");
       }),
     TIMEOUT_MS,
   );

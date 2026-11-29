@@ -1,12 +1,13 @@
 import { LEAVE_AFTER } from "#/features/leave-base/index.ts";
 
 import type { Focus } from "./focus.ts";
+import { OPEN_FOR } from "./opening.ts";
 
 export type Ticket = Readonly<{ next: Focus; passes: boolean }>;
 
 export type Hour = Readonly<{ now: number; still: boolean }>;
 
-export type Due = "follow" | "return" | "wait";
+export type Due = "follow" | "open" | "return" | "wait";
 
 const HOLD = 6;
 
@@ -24,11 +25,18 @@ export const ticketFor = (focus: Focus, { now, still }: Hour): Ticket => {
   return { next: focus, passes: false };
 };
 
+const isOver = (focus: Focus, time: number): boolean =>
+  (focus.status === "left" && time - focus.since >= LEAVE_AFTER + HOLD) ||
+  (focus.status === "opening" && time - focus.since >= OPEN_FOR);
+
 export const dueOf = (focus: Focus, time: number): Due => {
+  if (focus.status === "unseen") {
+    return "open";
+  }
   if (focus.status === "leaving" && time - focus.since >= LEAVE_AFTER) {
     return "follow";
   }
-  if (focus.status === "left" && time - focus.since >= LEAVE_AFTER + HOLD) {
+  if (isOver(focus, time)) {
     return "return";
   }
   return "wait";
