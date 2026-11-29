@@ -27,7 +27,10 @@ import type { StoreFailure } from "#/shared/api/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import { findRevision, nowIso } from "#/shared/db/index.server.ts";
 
-export type ChangeFailure = Exclude<StoreFailure, Readonly<{ _tag: "MemoryNotFound" }>>;
+export type ChangeFailure = Exclude<
+  StoreFailure,
+  Readonly<{ _tag: "MemoryNotFound" | "MemoryRestricted" }>
+>;
 
 type LifeRecordName = LifeEntry["row"]["record"];
 
