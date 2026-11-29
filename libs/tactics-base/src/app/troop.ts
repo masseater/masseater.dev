@@ -33,7 +33,20 @@ const LAUNCH = {
   ticks: 10,
   gone: 60,
 } as const;
+const IDLE = {
+  rate: 0.8,
+  low: 0.55,
+  drop: -1,
+  spread: 0.06,
+  glance: 0.13,
+  phases: 3,
+  away: 0.86,
+  aside: 0.6,
+  side: 0.5,
+  reach: 1.2,
+} as const;
 const NOTCH = Math.PI / TURN.notches;
+const WHOLE = 1;
 const FLAT = 0;
 const EVEN = 0;
 const SQUARE = 2;
@@ -107,6 +120,38 @@ const land = ({ rig, target }: Member, { age, time }: Moment): void => {
   });
 };
 
+const glanceOf = ({ phase }: Member, { time, still }: Moment): number => {
+  if (still || (time * IDLE.glance + phase * IDLE.phases) % WHOLE <= IDLE.away) {
+    return FLAT;
+  }
+  if (phase > IDLE.side) {
+    return IDLE.aside;
+  }
+  return -IDLE.aside;
+};
+
+const gazeOf = (member: Member, { focus, yaw, moment }: Parade): number => {
+  if (focus.status === "hovering" && focus.target.id === member.target.id) {
+    const turn = MathUtils.degToRad(yaw) - member.face;
+    return MathUtils.clamp(Math.atan2(Math.sin(turn), Math.cos(turn)), -IDLE.reach, IDLE.reach);
+  }
+  return glanceOf(member, moment);
+};
+
+const idleOf = (member: Member, parade: Parade): Pose => {
+  const { time, still } = parade.moment;
+  if (still || (time * IDLE.rate + member.phase) % WHOLE <= IDLE.low) {
+    return { ...REST, look: gazeOf(member, parade) };
+  }
+  return {
+    ...REST,
+    look: gazeOf(member, parade),
+    drop: IDLE.drop,
+    armLeft: { swing: FLAT, spread: IDLE.spread },
+    armRight: { swing: FLAT, spread: -IDLE.spread },
+  };
+};
+
 const act = (member: Member, parade: Parade): void => {
   if (parade.focus.status === "selected") {
     present(member, parade);
@@ -128,7 +173,7 @@ export const poseTroop = (members: readonly Member[], parade: Parade): void => {
   for (const member of members) {
     member.rig.root.position.y = member.target.at.y;
     member.rig.root.rotation.y = member.face;
-    strike(member.rig, REST);
+    strike(member.rig, idleOf(member, parade));
     if (isChosen(member, parade.focus)) {
       act(member, parade);
     }

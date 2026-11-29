@@ -40,7 +40,7 @@ export type Target =
   | (Mark & Readonly<{ form: "facility"; kind: FacilityKind }>)
   | (Mark & Readonly<{ form: "unit"; kind: UnitKind }>);
 
-export type Member = Readonly<{ target: Target; rig: Rig; face: number }>;
+export type Member = Readonly<{ target: Target; rig: Rig; face: number; phase: number }>;
 
 export type Post = Readonly<{ target: Target; plant: Plant; idle: (beat: Beat) => void }>;
 
@@ -51,6 +51,7 @@ const UNIT_HEIGHT = 1.9;
 const LEAD = 0;
 const OWN_CELL = 1;
 const WORLD_PACE = 1;
+const PHASE = { step: 13, shift: 5, salt: 77 } as const;
 const BODY = { lead: 17, crew: 15, slim: 0 } as const;
 
 const kindOf = (kind: string): UnitKind => {
@@ -106,6 +107,7 @@ const enlist =
     return {
       rig,
       face,
+      phase: hash(index * PHASE.step + PHASE.shift, PHASE.salt),
       target: {
         ...recruit,
         id,

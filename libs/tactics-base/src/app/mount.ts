@@ -15,12 +15,20 @@ import { setUp, targetsOf } from "./set.ts";
 import type { Set } from "./set.ts";
 
 const SECOND = 1000;
+const FROZEN = 0;
 
 type Rehearsal = Readonly<{ brief: Brief; screen: Screen; set: Set; stale: Flag }>;
 
+const timeOf = ({ clock, motion }: Brief): (() => number) => {
+  const opened = clock.now();
+  if (motion === "reduced") {
+    return () => FROZEN;
+  }
+  return () => (clock.now() - opened) / SECOND;
+};
+
 const perform = ({ brief, screen, set, stale }: Rehearsal): (() => void) => {
-  const opened = brief.clock.now();
-  const seconds = (): number => (brief.clock.now() - opened) / SECOND;
+  const seconds = timeOf(brief);
   const still = brief.motion === "reduced";
   const controls = createControls({
     host: set.host,

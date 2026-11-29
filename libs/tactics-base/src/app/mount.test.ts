@@ -16,6 +16,8 @@ const SLIDING_MS = 150;
 const BRACKETING_MS = 200;
 const SETTLED_MS = 1050;
 const LANDING_MS = 900;
+const LATER_MS = 7300;
+const IDLING_MS = 700;
 const LAUNCHING_MS = 400;
 const SPLASHING_MS = 900;
 const CAPTIONED_MS = 1000;
@@ -106,6 +108,20 @@ describe("a mounted base", () => {
 
 describe("a base seen for the first time", () => {
   it.live(
+    "holds the whole scene still when motion is reduced",
+    () =>
+      Effect.gen(function* test() {
+        const watch = createWatch();
+        const clock = { hour: NOON, now: watch.now };
+        yield* mount({ ...WIDE, brief: { ...briefOf(NOON), clock } });
+        yield* drawn;
+        yield* watch.wind(LATER_MS);
+        yield* matches("wide-day");
+      }),
+    TIMEOUT_MS,
+  );
+
+  it.live(
     "opens with a wipe while the lead lands",
     () =>
       Effect.gen(function* test() {
@@ -114,6 +130,20 @@ describe("a base seen for the first time", () => {
         yield* drawn;
         yield* watch.wind(LANDING_MS);
         yield* matches("wide-intro");
+      }),
+    TIMEOUT_MS,
+  );
+});
+
+describe("a base left alone", () => {
+  it.live(
+    "lets the units shift their weight and glance aside",
+    () =>
+      Effect.gen(function* test() {
+        const watch = yield* opened({ size: WIDE, hour: NOON });
+        yield* press("=====");
+        yield* watch.wind(IDLING_MS);
+        yield* matches("wide-idle");
       }),
     TIMEOUT_MS,
   );
