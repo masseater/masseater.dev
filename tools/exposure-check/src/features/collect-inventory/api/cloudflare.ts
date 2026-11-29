@@ -20,6 +20,7 @@ import {
 import { listZones } from "@distilled.cloud/cloudflare/zones";
 import { Array as Arr, Effect, Option, Record as Rec, Stream, pipe } from "effect";
 
+import { R2_BINDING, storageKey } from "#/entities/exposure/index.ts";
 import type {
   Bucket,
   DnsRecord,
@@ -51,21 +52,21 @@ const STORAGE_KEYS: Readonly<Record<string, keyof RawBinding>> = {
   d1: "databaseId",
   kv_namespace: "namespaceId",
   durable_object_namespace: "namespaceId",
-  r2_bucket: "bucketName",
+  [R2_BINDING]: "bucketName",
   vectorize: "indexName",
   hyperdrive: "id",
 };
 
-const storageKey = (binding: RawBinding): readonly string[] =>
+const bindingStorage = (binding: RawBinding): readonly string[] =>
   pipe(
     Rec.get(STORAGE_KEYS, binding.type),
     Option.flatMap((field) => Option.fromNullishOr(binding[field])),
-    Option.map((id) => `${binding.type}:${id}`),
+    Option.map(storageKey(binding.type)),
     Option.toArray,
   );
 
 const storageOf = (bindings: readonly RawBinding[]): readonly string[] =>
-  pipe(bindings, Arr.flatMap(storageKey), Arr.dedupe);
+  pipe(bindings, Arr.flatMap(bindingStorage), Arr.dedupe);
 
 const scriptOf = Effect.fn("exposure.script")(function* scriptOf(
   ids: Readonly<{ accountId: string; scriptName: string }>,
@@ -78,6 +79,7 @@ const scriptOf = Effect.fn("exposure.script")(function* scriptOf(
     workersDev: subdomain.enabled,
     previews: subdomain.previewsEnabled,
     storage: storageOf(bindings),
+    tags: settings.tags ?? [],
   } satisfies WorkerScript;
 });
 

@@ -18,7 +18,15 @@ export type WorkerScript = Readonly<{
   workersDev: boolean;
   previews: boolean;
   storage: readonly string[];
+  tags: readonly string[];
 }>;
+
+export const storageKey =
+  (type: string) =>
+  (id: string): string =>
+    `${type}:${id}`;
+
+export const R2_BINDING = "r2_bucket";
 
 export type CustomDomain = Readonly<{ hostname: string; service: string }>;
 
