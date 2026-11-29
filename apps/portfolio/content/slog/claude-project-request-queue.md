@@ -1,39 +1,37 @@
 ---
-title: "Starting Claude Project work from an API (as of 2026-11-29)"
-description: "A Claude Project has no API that starts a thread. A request queue, schedules defined in code, and a read-only portal page now start its work on time, with the request row written about 9 seconds after the slot."
+title: "APIからClaudeプロジェクトの作業を開始する（2026-11-29時点）"
+description: "Claude Projectには、スレッドを開始するAPIがない。リクエストキュー、コード内で定義されたスケジュール、および読み取り専用ポータルページが時間通りに処理を開始し、リクエスト行はスロットから約9秒後に書き込まれる。"
 tags: ["Claude", "MCP", "Cloudflare"]
 published: true
 ---
 
-A Claude Project has no API that starts a thread. The only public entry point is the routine fire endpoint, which wakes one routine and returns a session[^routines-fire]. This note covers what now sits on top of it: a request queue, schedules defined in code, and a page that shows both. How the endpoint treats Project routines, and why it cannot carry the request text, is in [the earlier note](/slog/start-project-task-from-outside). The 403 described there is still open on 2026-11-29, and no maintainer has replied[^issue-102874].
+Claude Projectには、スレッドを起動するAPIが存在しない。唯一の公開エントリーポイントはルーチンのfireエンドポイントであり、これは1つのルーチンをウェイクアップしてセッション[^routines-fire]を返す。このノートでは、その上位に何が配置されているか、すなわちリクエストキュー、コード内で定義されたスケジュール、およびその両方を表示するページについて解説する。エンドポイントがProjectルーチンをどのように扱い、なぜリクエストテキストを保持できないのかについては、[前述のノート](/slog/start-project-task-from-outside)に記載されている。そこで記述されている403エラーは2026-11-29時点でも未解決のままであり、メンテナーからの回答は得られていない[^issue-102874]。
 
-## A request is a row and the routine only wakes a session
+## リクエストは1行であり、ルーチンはセッションをウェイクさせるだけである。
 
-Every request is a row in a D1 table owned by [sundries](github:masseater/masseater.dev/apps/sundries), the MCP server that the project's sessions reach through the owner's portal. A row holds the text, the sender, the project, and the times at which it was created, taken and answered. Senders are other AIs through `send_to_claude`, CI notices such as a failed check on main, and schedules.
+すべてのリクエストは、[sundries](github:masseater/masseater.dev/apps/sundries)が所有するD1テーブルの1行である。D1テーブルは、プロジェクトのセッションがオーナーポータル経由でアクセスするMCPサーバーである。1行には、テキスト、送信者、プロジェクト、およびそれらが作成・受信・応答された時刻が格納される。送信者は、`send_to_claude`、mainのチェック失敗などのCI通知、およびスケジュールを介した他のAIである。
 
-The queue exists because the fire call cannot carry text. After a row is written, the Worker fires the project's receiver routine with an empty body. The session that starts calls `take_claude_requests`, which stamps every untaken row as taken so that no second session picks it up. The session hands each request to the project's coordinator, and the coordinator starts a work thread for it. When the work ends, `reply_to_request` writes the answer and the thread URL back to the row, and the sender reads both with `list_claude_replies`.
+キューが存在するのは、fire 呼び出しでテキストを転送できないためである。行が書き込まれた後、Worker はボディを空にしてプロジェクトのレシーバールーチンを発行する。開始されたセッションは `take_claude_requests` を呼び出し、未取得の各行を「取得済み」としてスタンプすることで、第2のセッションが取得しないようにする。セッションは各リクエストをプロジェクトのコーディネーターに渡し、コーディネーターはそのリクエスト用のワークスレッドを開始する。ワークが終了すると、`reply_to_request` が回答とスレッドURLをその行に返し、送信者は `list_claude_replies` で両方を読み取る。
 
-The Worker re-fires a project only when it holds an untaken row that was last woken more than 10 minutes ago. That caps the cron's fires at 6 per hour for each project, well under the limit of 30 per hour for one routine[^routines-fire]. A row that was taken and never answered stays as it is. Nothing queues it again, so the missing reply is the only sign of the failure.
+Workerがプロジェクトを再実行するのは、最後にウェイクアップされてから10分以上経過した未回答の行を保持している場合に限られる。これにより、各プロジェクトあたりのクローンの発火回数は1時間につき6回に制限され、1つのルーチン[^routines-fire]あたりの上限である1時間30回を大幅に下回る。回答されずに取り残された行はそのままの状態となる。再度キューに追加されることはないため、返信が欠落していること自体が失敗の唯一の兆候となる。
 
-## Schedules are a constant in the source
+## スケジュールはソースにおける定数である
 
-Until 2026-11-29 the schedule definitions lived in a D1 table that was edited through MCP tools. The owner found the split awkward:
+2026年11月29日まで、スケジュール定義はMCPツールで編集されるD1テーブルに格納されていた。オーナーはこの分割を不自然に感じた：
 
-:::masseater
-あと定期実行のスケジュールタスクの定義もalchemyでやりたいよな。DBに分離してあるの不便そう
-:::
+:::masseater あと定期実行のスケジュールタスクの定義もalchemyでやりたいよな。DBに分離してあるの不便そう :::
 
-The definitions are now [an array in the sundries source](github:masseater/masseater.dev/apps/sundries/src/shared/config/schedules.ts), and the Alchemy stack deploys it with the Worker. The same stack gives the Worker one cron trigger that runs every minute. Each definition has an id, a name, a description, a cron expression, a time zone, a prompt, an enabled flag, and optionally a model and a project. A test decodes the whole array against a schema, so a cron expression or a time zone that does not parse fails the test.
+定義は現在 [sundries ソース内の配列](github:masseater/masseater.dev/apps/sundries/src/shared/config/schedules.ts) となっており、Alchemy スタックが Worker でこれをデプロイする。同じスタックにより、Worker には1分ごとに実行される1つの cron トリガーが付与される。各定義には、id、name、description、cron expression、タイムゾーン、prompt、enabled フラグがあり、オプションでモデルとプロジェクトも指定できる。テストではスキーマに対して配列全体をデコードするため、パースできない cron expression やタイムゾーンはテストに失敗する。
 
-Most prompts are one line that names a skill to run. The procedure stays in the skill, and the definition says only when and with which model. A change is a pull request, and git keeps the history that a revisions table used to keep.
+ほとんどのプロンプトは、実行するスキル名を1行で記述するものである。手順はスキル内に保持され、定義にはいつ、どのモデルで実行するかが記載される。変更はプルリクエストとなり、gitはリビジョンテーブルに記録した履歴を保持する。
 
-## One cron expands every definition
+## 1つのcronはすべての定義を展開する
 
-The Worker does not register a trigger per schedule. Every minute it reads the enabled definitions, expands each cron expression in its own time zone with Effect's `Cron`, and takes the slots that fall in the last 10 minutes. It inserts one row for each slot. A unique index on the schedule id and the slot makes the insert idempotent. The overlapping windows of consecutive minutes create no duplicates, and a minute in which the Worker failed is covered by the next ones. Then the Worker wakes every project that holds untaken rows.
+Workerはスケジュールごとにトリガーを登録しない。毎分、有効化された定義を読み込み、Effectの`Cron`を用いて各cron式をそれぞれのタイムゾーンで展開し、直近10分間のスロットを取得する。各スロットにつき1行を挿入する。スケジュールIDとスロットに一意のインデックスを付与することで、この挿入は冪等となる。連続する分のウィンドウが重複して発生することはないため、Workerが失敗した分は後続の分でカバーされる。その後、Workerは未取得の行を保持しているすべてのプロジェクトをウェイクアップする。
 
-## Six runs measured on 2026-11-29
+## 2026-11-29に計測された6回の実行
 
-The rows of six runs were read through `list_schedules` on 2026-11-29. The three time columns are the gaps from the slot to the insert, from the insert to the take, and from the take to the reply.
+2026-11-29に`list_schedules`で6行のランを読み込んだ。3つの時刻列は、スロットから挿入、挿入からテイク、およびテイクからリプライまでの区間である。
 
 | Schedule                  | Slot (JST)  | Row written after slot | Taken after row | Answered after taken |
 | ------------------------- | ----------- | ---------------------- | --------------- | -------------------- |
@@ -44,12 +42,12 @@ The rows of six runs were read through `list_schedules` on 2026-11-29. The three
 | integrated-audit          | 09:40       | 9.2 s                  | 76.8 s          | 508 s                |
 | daily-check               | 14:10       | 9.0 s                  | 63.1 s          | 5.5 s                |
 
-The row appeared 9.0 to 9.5 seconds after every slot. A session took it 63 to 122 seconds later. The last column measures the work and not the path, so it ranges from seconds to hours.
+各スロットの9.0〜9.5秒後に行が表示された。セッションの表示には63〜122秒かかった。最後の列はパスではなく作業内容を測定するため、秒単位から時間単位まで幅がある。
 
-## The portal shows the same rows
+## ポータルには同じ行が表示される。
 
-The owner's portal has a read-only `/schedules` page behind Cloudflare Access. The list gives each schedule's time in Japanese, its next run, its last result and whether it is enabled. The detail page adds the prompt exactly as the model receives it, the next three runs, the record of each slot, the reply text and the thread link. It has no edit control, because a schedule changes through a pull request. `list_schedules` returns the same data to an AI through MCP.
+オーナーポータルの Cloudflare Access の背後には、読み取り専用の `/schedules` ページがある。このリストには、各スケジュールの時刻（日本語）、次回実行、直近の結果、および有効化の有無が表示される。詳細ページには、モデルが受け取った通りのプロンプト、直近3回の実行、各スロットのレコード、返信テキスト、およびスレッドリンクが追加される。スケジュールはプルリクエストを通じて変更されるため、編集権限はない。`list_schedules` は、MCP を介して同じデータを AI に返す。
 
-[^routines-fire]: Trigger a routine through the API. Claude Platform Docs. https://platform.claude.com/docs/en/api/claude-code/routines-fire
+[^routines-fire]: API経由でルーチンをトリガーする。Claude Platform Docs. https://platform.claude.com/docs/en/api/claude-code/routines-fire
 
-[^issue-102874]: Routines API: firing a Project's routine returns 403 "this project is paused" although the Project is active. anthropics/claude-code#102874. https://github.com/anthropics/claude-code/issues/102874
+[^issue-102874]: Routines API: プロジェクトのルーチンを実行すると、プロジェクトはアクティブであるにもかかわらず 403 "this project is paused" が返される。anthropics/claude-code#102874. https://github.com/anthropics/claude-code/issues/102874
