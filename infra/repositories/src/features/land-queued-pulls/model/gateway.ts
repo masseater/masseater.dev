@@ -20,6 +20,7 @@ export type Gateway = Readonly<{
   wasMerged: (branch: string) => Effect.Effect<boolean, GitHubRequestFailed>;
   retarget: (pull: PullRequest) => Effect.Effect<void, GitHubRequestFailed>;
   report: (found: Found) => Effect.Effect<void>;
+  disableAutoMerge: (pull: PullRequest) => Effect.Effect<void>;
   staleness: (pull: PullRequest) => Effect.Effect<Option.Option<string>>;
   updateBranch: (found: Found) => Effect.Effect<void>;
   merge: (pull: PullRequest) => Effect.Effect<Option.Option<string>>;

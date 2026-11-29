@@ -63,6 +63,21 @@ export const retarget = ({ scope, pull }: Moved): Effect.Effect<void, GitHubRequ
     ),
   );
 
+const DISABLE_AUTO_MERGE = `mutation($id: ID!) {
+  disablePullRequestAutoMerge(input: { pullRequestId: $id }) { clientMutationId }
+}`;
+
+export const disableAutoMerge = ({ scope, pull }: Moved): Effect.Effect<void> =>
+  github(() => scope.client.graphql(DISABLE_AUTO_MERGE, { id: pull.nodeId })).pipe(
+    Effect.andThen(
+      warn({
+        event: "queue.auto_merge_disabled",
+        fields: { repo: scope.repo, pull: pull.number },
+      }),
+    ),
+    Effect.catchCause((cause) => Effect.logWarning("queue.disable_auto_merge_failed", cause)),
+  );
+
 const knownComment = ({ scope, found }: Reported): Effect.Effect<boolean, GitHubRequestFailed> =>
   github(() =>
     scope.client.paginate(scope.client.rest.issues.listComments, {
