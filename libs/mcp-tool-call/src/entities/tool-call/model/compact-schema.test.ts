@@ -1,5 +1,5 @@
 import { expect, it } from "@effect/vitest";
-import { Schema, pipe } from "effect";
+import { Record as Rec, Schema, pipe } from "effect";
 
 import { compactInput } from "./compact-schema.ts";
 
@@ -52,4 +52,64 @@ it("keeps properties and literal values named like noise keywords", () => {
 it("validates with the original schema", () => {
   const schema = pipe(Input, Schema.toStandardSchemaV1, Schema.toStandardJSONSchemaV1);
   expect(compactInput(schema)["~standard"].validate).toBe(schema["~standard"].validate);
+});
+
+type Node = Readonly<Record<string, unknown>>;
+
+const compacted = (node: Node): unknown => {
+  const schema = pipe(Schema.Unknown, Schema.toStandardSchemaV1, Schema.toStandardJSONSchemaV1);
+  return compactInput({
+    "~standard": {
+      ...schema["~standard"],
+      jsonSchema: { input: (): Node => node, output: (): Node => node },
+    },
+  })["~standard"].jsonSchema.input(TARGET);
+};
+
+const UNSAFE_MAXIMUM = Number.MAX_VALUE;
+
+const SAFE_MAXIMUM = 100;
+
+const MEANINGFUL = {
+  "additionalProperties with a schema": {
+    type: "object",
+    additionalProperties: { type: "string" },
+  },
+  "additionalProperties false": { type: "object", additionalProperties: false },
+  "maximum other than the safe integer bound": { type: "number", maximum: SAFE_MAXIMUM },
+  "maximum beyond the safe integer bound": { type: "number", maximum: UNSAFE_MAXIMUM },
+  "allOf with a constrained object": {
+    allOf: [{ type: "object", required: ["name"] }, { properties: { name: { type: "string" } } }],
+  },
+  "allOf with a described object": { allOf: [{ type: "object", description: "keep me" }] },
+  "prefixItems that differ from items": {
+    type: "array",
+    prefixItems: [{ type: "string" }, { type: "number" }],
+    items: { type: "string" },
+  },
+  "prefixItems with no items": { type: "array", prefixItems: [{ type: "string" }] },
+} as const;
+
+it.each(Rec.toEntries(MEANINGFUL))("keeps %s", (_name, node) => {
+  expect(compacted(node)).toStrictEqual(node);
+});
+
+const NOISE: readonly (readonly [Node, Node])[] = [
+  [{ type: "object", additionalProperties: true }, { type: "object" }],
+  [{ type: "object", additionalProperties: {} }, { type: "object" }],
+  [{ $schema: "https://json-schema.org/draft/2020-12/schema", type: "string" }, { type: "string" }],
+  [
+    { type: "integer", minimum: Number.MIN_SAFE_INTEGER, maximum: Number.MAX_SAFE_INTEGER },
+    { type: "integer" },
+  ],
+  [{ allOf: [{ type: "object" }] }, {}],
+  [{ allOf: [{ type: "object" }, { required: ["name"] }] }, { allOf: [{ required: ["name"] }] }],
+  [
+    { type: "array", prefixItems: [{ type: "string" }], items: { type: "string" } },
+    { type: "array", items: { type: "string" } },
+  ],
+] as const;
+
+it.each(NOISE)("drops the noise in %j", (node, expected) => {
+  expect(compacted(node)).toStrictEqual(expected);
 });

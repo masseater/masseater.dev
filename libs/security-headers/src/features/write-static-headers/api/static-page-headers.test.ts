@@ -59,3 +59,15 @@ const homeRules = (): Promise<readonly string[]> =>
 
 test("a home page under a base directory gets an exact rule that its sub pages do not share", () =>
   expect(homeRules()).resolves.toStrictEqual(["/site/", "/site/work/*", "/site/assets/*"]));
+
+const MANY_STYLES = 50;
+
+const manyStylesHtml = pipe(
+  Arr.makeBy(MANY_STYLES, (index) => `<style>a${index}{color:red}</style>`),
+  Arr.join(""),
+);
+
+test("a page whose policy line would pass Cloudflare's 2,000 character limit is rejected", () =>
+  expect(
+    Effect.runPromise(bundleHeaders(OPTIONS)([{ fileName: "index.html", html: manyStylesHtml }])),
+  ).rejects.toThrow(RangeError));
