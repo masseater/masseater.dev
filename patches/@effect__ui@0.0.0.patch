@@ -1,0 +1,28 @@
+diff --git a/dist/html/HtmlHydrate.js b/dist/html/HtmlHydrate.js
+index f89188bfe46cb93497452538cc9ed31d1104093d..5f13b0decd938a6f8f90ec0813229e113d3d267c 100644
+--- a/dist/html/HtmlHydrate.js
++++ b/dist/html/HtmlHydrate.js
+@@ -263,7 +263,7 @@ const between = (base, container, start, end, edges, holds, edits) => {
+   }) => {
+     const element = node;
+     const inside = parent === element || element.contains(parent);
+-    for (let node = previous === undefined ? element.firstChild : previous.nextSibling; node !== null;) {
++    for (let node = previous === undefined && element.localName === "textarea" ? null : previous === undefined ? element.firstChild : previous.nextSibling; node !== null;) {
+       const following = node.nextSibling;
+       element.removeChild(node);
+       node = following;
+diff --git a/src/html/HtmlHydrate.ts b/src/html/HtmlHydrate.ts
+index 3e4bb3e7fd267352dadb14b5b4c11c9c1d58e2f5..33424034f0d0c34a7f73b531ddbdf36afa1a1a09 100644
+--- a/src/html/HtmlHydrate.ts
++++ b/src/html/HtmlHydrate.ts
+@@ -363,7 +363,9 @@ const between = (
+     const element = node as Element
+     const inside = parent === element || element.contains(parent)
+     for (
+-      let node = previous === undefined
++      let node = previous === undefined && element.localName === "textarea"
++        ? null
++        : previous === undefined
+         ? element.firstChild
+         : previous.nextSibling;
+       node !== null;
