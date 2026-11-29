@@ -1,25 +1,13 @@
-import {
-  Array as Arr,
-  Boolean as Bool,
-  Duration,
-  Effect,
-  FileSystem,
-  Option,
-  Path,
-  pipe,
-} from "effect";
+import { Array as Arr, Duration, Effect, Option, Path, Result, pipe } from "effect";
 
-import { findingOf } from "#/entities/finding/index.ts";
-import type { Finding } from "#/entities/finding/index.ts";
+import { installFailureOf } from "#/entities/finding/index.ts";
+import { installPublished } from "#/entities/published-package/index.ts";
+import type { PublishedBin } from "#/entities/published-package/index.ts";
 import { writeInvalidUtf8Inputs } from "#/features/probe-published-cli/api/write-bad-inputs.ts";
-import type { PublishedBin } from "#/features/probe-published-cli/model/bins.ts";
 import { findingOfRun, probesOf } from "#/features/probe-published-cli/model/probes.ts";
-import { passedEnv } from "#/shared/lib/process-env.ts";
 import { runProcess } from "#/shared/lib/run-process.ts";
 
-const INSTALL_MINUTES = 10;
 const PROBE_MINUTES = 2;
-const SUCCESS = 0;
 
 type Workplace = Readonly<{
   published: PublishedBin;
@@ -30,13 +18,6 @@ type Workplace = Readonly<{
 
 const targetOf = (published: PublishedBin, bin: string): string =>
   `${published.name}@${published.version} ${bin}`;
-
-const installFailure = (published: PublishedBin, output: string): Finding =>
-  findingOf({
-    kind: "cli-startup",
-    target: `${published.name}@${published.version}`,
-    detail: `npm install failed ${output}`,
-  });
 
 const probeBins = Effect.fn("monkey.cli.bins")(function* probeBins(work: Workplace) {
   const path = yield* Path.Path;
@@ -70,21 +51,16 @@ const probeBins = Effect.fn("monkey.cli.bins")(function* probeBins(work: Workpla
 const probePackage = Effect.fn("monkey.cli.package")(function* probePackage(
   published: PublishedBin,
 ) {
-  const fs = yield* FileSystem.FileSystem;
-  const environment = yield* passedEnv;
-  const directory = yield* fs.makeTempDirectoryScoped({ prefix: "monkey-cli-" });
-  const inputs = yield* writeInvalidUtf8Inputs(directory);
-  const env = { ...environment, HOME: directory, NO_COLOR: "1", CI: "1" };
-  const installed = yield* runProcess({
-    command: "npm",
-    args: ["install", "--no-audit", "--no-fund", `${published.name}@${published.version}`],
-    cwd: directory,
-    env,
-    timeout: Duration.minutes(INSTALL_MINUTES),
-  });
-  return yield* Bool.match(Option.contains(installed.exit, SUCCESS), {
-    onTrue: () => probeBins({ published, directory, inputs, env }),
-    onFalse: () => Effect.succeed([installFailure(published, installed.output)]),
+  const installed = yield* installPublished(published);
+  return yield* Result.match(installed, {
+    onFailure: (output) =>
+      Effect.succeed([
+        installFailureOf({ target: `${published.name}@${published.version}`, output }),
+      ]),
+    onSuccess: (ready) =>
+      writeInvalidUtf8Inputs(ready.directory).pipe(
+        Effect.flatMap((inputs) => probeBins({ published, ...ready, inputs })),
+      ),
   });
 });
 

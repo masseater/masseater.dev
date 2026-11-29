@@ -1,12 +1,12 @@
 import { Array as Arr, Effect, pipe } from "effect";
 
-import { listPublishedBins } from "./list-published-bins.ts";
+import type { PublishedBin } from "#/entities/published-package/index.ts";
+
 import { probeInstalledPackage } from "./probe-package.ts";
 
 const CONCURRENCY = 3;
 
-const probeAll = Effect.fn("monkey.cli")(function* probeAll() {
-  const published = yield* listPublishedBins();
+const probeAll = Effect.fn("monkey.cli")(function* probeAll(published: readonly PublishedBin[]) {
   const found = yield* Effect.forEach(
     published,
     (one) => Effect.scoped(probeInstalledPackage(one)),

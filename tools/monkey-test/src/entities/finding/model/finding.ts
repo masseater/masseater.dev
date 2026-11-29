@@ -4,6 +4,9 @@ const MAX_DETAIL = 240;
 
 const FindingKind = Schema.Literals([
   "cli-startup",
+  "doc-build",
+  "doc-layout",
+  "page-layout",
   "cli-crash",
   "cli-hang",
   "page-load",
@@ -34,6 +37,13 @@ export const findingOf = (found: Finding): Finding => ({
   target: oneLine(found.target),
   detail: oneLine(found.detail),
 });
+
+export const installFailureOf = (input: Readonly<{ target: string; output: string }>): Finding =>
+  findingOf({
+    kind: "cli-startup",
+    target: input.target,
+    detail: `npm install failed ${input.output}`,
+  });
 
 export const lineOf = ({ kind, target, detail }: Finding): string => `${kind} ${target} ${detail}`;
 

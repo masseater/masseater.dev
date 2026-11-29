@@ -5,7 +5,8 @@ import { lineOf, sortedFindings } from "#/entities/finding/index.ts";
 import type { Finding } from "#/entities/finding/index.ts";
 import { seedOfDay } from "#/entities/horde-seed/index.ts";
 import { findCustomDomains, findPublicHosts } from "#/features/find-public-hosts/index.ts";
-import { probePublishedCli } from "#/features/probe-published-cli/index.ts";
+import { probeDocGenerator } from "#/features/probe-doc-generator/index.ts";
+import { listPublishedBins, probePublishedCli } from "#/features/probe-published-cli/index.ts";
 import { fuzzMcp, judgePortalCalls, planPortalCalls } from "#/features/probe-tools/index.ts";
 import { readAccessTokens } from "#/features/read-access-tokens/index.ts";
 import {
@@ -93,9 +94,11 @@ const throughPortal = Effect.fn("monkey.portal")(function* throughPortal(
 });
 
 const everything = Effect.fn("monkey.all")(function* everything(options: Options, seed: number) {
-  const cli = yield* probePublishedCli();
+  const published = yield* listPublishedBins();
+  const cli = yield* probePublishedCli(published);
+  const docs = yield* probeDocGenerator({ published, seed });
   const sites = yield* probeSites(options, seed);
-  const findings = sortedFindings([...cli, ...sites]);
+  const findings = sortedFindings([...cli, ...docs, ...sites]);
   yield* report({ seed, findings });
   return yield* judge(findings);
 });
