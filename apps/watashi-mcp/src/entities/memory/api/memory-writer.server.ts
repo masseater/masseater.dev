@@ -11,10 +11,15 @@ import {
   Database,
 } from "#/shared/db/index.server.ts";
 import type { WriteFailure } from "#/shared/db/index.server.ts";
-import { memory } from "#/shared/db/index.ts";
+import { memory, MEMORY_KINDS, NO_GROUP } from "#/shared/db/index.ts";
 import type { Memory, RevisionOp, StorageFailed } from "#/shared/db/index.ts";
 
-import { evidenceOf } from "./memory-store.server.ts";
+import { MemorySource } from "./memory-source.ts";
+import { evidenceOf, sourcesOf, tagsOf } from "./memory-store.server.ts";
+
+const StringList = Schema.Array(Schema.String);
+
+const SourceList = Schema.Array(MemorySource);
 
 export const MemorySnapshot = Schema.Struct({
   project: Schema.String,
@@ -23,13 +28,20 @@ export const MemorySnapshot = Schema.Struct({
   content: Schema.String,
   evidence: Schema.Array(Schema.String),
   view: Schema.optionalKey(Schema.String),
+  kind: Schema.optionalKey(Schema.Literals(MEMORY_KINDS)),
+  tags: Schema.optionalKey(StringList),
+  sources: Schema.optionalKey(SourceList),
+  asOf: Schema.optionalKey(Schema.String),
+  group: Schema.optionalKey(Schema.String),
   retractedAt: Schema.String,
   retractReason: Schema.String,
 });
 
 export type MemorySnapshotValue = typeof MemorySnapshot.Type;
 
-export type Writer = Readonly<{ actor: string }>;
+export type MemorySnapshotFull = Required<MemorySnapshotValue>;
+
+export type Writer = Readonly<{ actor: string; owner?: true }>;
 
 export type Target = Readonly<{ writer: Writer; op: RevisionOp }>;
 
@@ -41,13 +53,18 @@ const nextId: Effect.Effect<number, WriteFailure, Database> = attempt((db) =>
   db.select({ max: max(memory.id) }).from(memory),
 ).pipe(Effect.map(nextAfterMax));
 
-export const snapshotOf = (row: Memory): MemorySnapshotValue => ({
+export const snapshotOf = (row: Memory): MemorySnapshotFull => ({
   project: row.project,
   name: row.name,
   description: row.description,
   content: row.content,
   evidence: evidenceOf(row),
   view: row.view,
+  kind: row.kind,
+  tags: tagsOf(row),
+  sources: sourcesOf(row),
+  asOf: row.asOf,
+  group: row.groupName,
   retractedAt: row.retractedAt,
   retractReason: row.retractReason,
 });
@@ -61,7 +78,24 @@ const write =
       const db = yield* Database;
       const now = yield* nowIso;
       const evidence = yield* encodeJson(snapshot.evidence);
-      const row = { ...snapshot, evidence, view: snapshot.view ?? "", updatedAt: now };
+      const tags = yield* encodeJson(snapshot.tags ?? []);
+      const sources = yield* encodeJson(snapshot.sources ?? []);
+      const row = {
+        project: snapshot.project,
+        name: snapshot.name,
+        description: snapshot.description,
+        content: snapshot.content,
+        evidence,
+        view: snapshot.view ?? "",
+        kind: snapshot.kind ?? "note",
+        tags,
+        sources,
+        asOf: snapshot.asOf ?? "",
+        groupName: snapshot.group ?? NO_GROUP,
+        retractedAt: snapshot.retractedAt,
+        retractReason: snapshot.retractReason,
+        updatedAt: now,
+      };
       const statement = Option.match(
         Option.liftPredicate(op, (value) => value === "create"),
         {

@@ -11,6 +11,10 @@ export const describeFailure = Match.type<ToolFailure>().pipe(
       errorTag: "MemoryNotFound",
       text: `memory "${memoryName}" was not found in project "${project}". Pass description and content to create it.`,
     }),
+    MemoryRestricted: ({ project, memoryName }) => ({
+      errorTag: "MemoryRestricted",
+      text: `memory "${memoryName}" in project "${project}" is restricted. Pass its group.`,
+    }),
     RecordNotFound: ({ ref }) => ({
       errorTag: "RecordNotFound",
       text: `${ref} was not found. Use life_recall to find its ref.`,

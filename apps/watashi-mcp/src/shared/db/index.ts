@@ -11,8 +11,8 @@ export { LIFE_RECORDS, lifeRecord, SOURCES } from "./life-record.table.ts";
 export { NOT_RETRACTED } from "./retractable.ts";
 export type { LifeRecordName, Source, LifeRow } from "./life-record.table.ts";
 export type { RevisionOp } from "./revision.table.ts";
-export { memory } from "./memory.table.ts";
-export type { Memory } from "./memory.table.ts";
+export { memory, MEMORY_KINDS, NO_GROUP } from "./memory.table.ts";
+export type { Memory, MemoryKind } from "./memory.table.ts";
 export {
   ownerTraitJa,
   TRAIT_KINDS,

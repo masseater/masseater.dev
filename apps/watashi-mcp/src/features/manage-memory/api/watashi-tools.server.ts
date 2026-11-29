@@ -31,7 +31,7 @@ const registerMemoryWrite = (
     {
       name: "memory_write",
       description:
-        "Save an AI work memo about a project or what you learned from life records, replacing the memo of the same name.",
+        "Save an AI work memo, a finding with sources or a decision, replacing the memo of the same name.",
       inputSchema: toolSchemaOf(MemoryWriteToolInput),
       outputSchema: toolSchemaOf(MemoryReadOutput),
       annotations: OVERWRITE,
@@ -45,7 +45,7 @@ const registerMemoryRead = (
   registeredTool(
     {
       name: "memory_read",
-      description: "Find AI work memos, or read one by project and name.",
+      description: "Find AI work memos across Projects, or read one by project and name.",
       inputSchema: toolSchemaOf(MemoryReadToolInput),
       outputSchema: toolSchemaOf(MemoryReadOutput),
       annotations: READ_ONLY,
@@ -59,7 +59,8 @@ const registerMemoryRevise = (
   registeredTool(
     {
       name: "memory_revise",
-      description: "Retract an AI work memo with a reason, or restore it to an earlier revision.",
+      description:
+        "Retract an AI work memo with a reason, restore it to an earlier revision, or unrestrict it.",
       inputSchema: toolSchemaOf(MemoryReviseInput),
       outputSchema: toolSchemaOf(MemoryReadOutput),
       annotations: OVERWRITE,
