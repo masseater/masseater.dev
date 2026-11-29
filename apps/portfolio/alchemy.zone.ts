@@ -9,9 +9,7 @@ import { SERVER_RESPONSE_HEADERS } from "security-headers";
 
 import { APP_NAME, PREFIX } from "./src/app/app-name.ts";
 import { SECURITY_HEADERS } from "./src/shared/config/security-headers.ts";
-import { site } from "./src/shared/config/site.ts";
-
-const DOMAIN = new URL(site.url).hostname;
+import { DOMAIN, MOVED_HOSTS, MOVED_HOST_RULES } from "./src/shared/config/zone.ts";
 
 const CLOUDFLARE_RESPONSES =
   'cf.response.error_type eq "waf" or starts_with(http.request.uri.path, "/cdn-cgi/styles/")';
@@ -87,6 +85,8 @@ const CACHE_RULES: Ruleset.Rule[] = [
   },
 ];
 
+const PROXIED_PLACEHOLDER = "100::";
+
 const NO_MAIL_TEXTS = {
   NoMailSpf: { name: "@", content: '"v=spf1 -all"' },
   NoMailDmarc: { name: "_dmarc", content: '"v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s"' },
@@ -108,6 +108,24 @@ const stack: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: s
     );
     yield* DNS.Record("NoMailMx", { zoneId: owned.zoneId, ...NULL_MX });
     yield* DNS.Dnssec("Dnssec", { zoneId: owned.zoneId });
+    yield* Effect.forEach(
+      MOVED_HOSTS,
+      ({ id, host }) =>
+        DNS.Record(id, {
+          zoneId: owned.zoneId,
+          name: host,
+          type: "AAAA",
+          content: PROXIED_PLACEHOLDER,
+          proxied: true,
+        }),
+      { concurrency: 1 },
+    );
+    yield* Ruleset.Ruleset("MovedHostRedirects", {
+      zone: owned,
+      name: `${PREFIX}moved-host-redirects`,
+      phase: "http_request_dynamic_redirect",
+      rules: MOVED_HOST_RULES,
+    });
     yield* Ruleset.Ruleset("CloudflareResponseHeaders", {
       zone: owned,
       name: `${PREFIX}cloudflare-response-headers`,
