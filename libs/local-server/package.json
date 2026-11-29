@@ -4,6 +4,7 @@
   "private": true,
   "description": "Address and token discovery for apps talking to a server on the same PC.",
   "type": "module",
+  "sideEffects": false,
   "imports": {
     "#/*": "./src/*"
   },
