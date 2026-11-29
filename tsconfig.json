@@ -31,6 +31,7 @@
         "allowedExperimentalApis": [
           "@effect/ui",
           "@effect/ui-kit",
+          "ai-produced",
           "@masseater.dev/effect-ui",
           "@masseater.dev/entry-markdown",
           "@masseater.dev/owner-auth",
@@ -49,6 +50,7 @@
           "@effect/sql-sqlite-node",
           "@effect/ui",
           "@effect/ui-kit",
+          "ai-produced",
           "@effect/vitest",
           "effect/Crypto",
           "effect/FileSystem",

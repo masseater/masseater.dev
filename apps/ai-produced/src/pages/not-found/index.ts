@@ -1,1 +1,2 @@
-export { NotFoundPage } from "./ui/not-found-page.tsx";
+/** @stability experimental */
+export { NotFoundView } from "./ui/not-found-view.ts";

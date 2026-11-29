@@ -32,8 +32,8 @@ export {
 /** @stability experimental */
 export type { TableLabel } from "#/shared/ui/table.ts";
 /** @stability experimental */
-export { metaOf, pageHead, pageTitleOf } from "#/shared/lib/page-head.ts";
+export { metaOf, pageHead, pageTitleOf, siteHead } from "#/shared/lib/page-head.ts";
 /** @stability experimental */
-export type { PageHeadInput, PageSite } from "#/shared/lib/page-head.ts";
+export type { PageHeadInput, PageSite, SiteHeadInput } from "#/shared/lib/page-head.ts";
 /** @stability experimental */
 export type { HtmlElement, SvgIconElement, VoidHtmlElement } from "#/shared/lib/element-types.ts";
