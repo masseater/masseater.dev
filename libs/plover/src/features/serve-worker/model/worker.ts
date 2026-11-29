@@ -5,8 +5,8 @@ import { layerHttp } from "@effect/ui/html/HtmlServerHttp";
 import { Context, Layer } from "effect";
 import { HttpRouter } from "effect/http";
 
-import { registryLayer } from "#/features/bridge-atom/index.ts";
-import type { ReactiveServices } from "#/features/bridge-atom/index.ts";
+import { registryLayer } from "#/shared/atom/index.ts";
+import type { ReactiveServices } from "#/shared/atom/index.ts";
 import { implementations, template } from "#/shared/implementations/index.ts";
 import type { Needs, ServerOut } from "#/shared/model/index.ts";
 import { base } from "#/shared/remotes/index.ts";

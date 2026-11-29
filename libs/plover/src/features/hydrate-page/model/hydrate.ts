@@ -5,8 +5,8 @@ import type { BrowserHost, Html } from "@effect/ui/html";
 import { Effect, Layer, Schema, pipe } from "effect";
 import type { Cause } from "effect";
 
-import { registryLayer } from "#/features/bridge-atom/index.ts";
-import type { ReactiveServices } from "#/features/bridge-atom/index.ts";
+import { registryLayer } from "#/shared/atom/index.ts";
+import type { ReactiveServices } from "#/shared/atom/index.ts";
 import type { UnsupportedService } from "#/shared/lib/remote.ts";
 import type { Remote } from "#/shared/model/index.ts";
 import { base } from "#/shared/remotes/index.ts";

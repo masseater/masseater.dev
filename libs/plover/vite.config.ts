@@ -15,9 +15,7 @@ export default defineConfig({
     alias: [
       {
         find: /^#\/shared\/remotes\/index\.ts$/u,
-        replacement: fileURLToPath(
-          new URL("./src/shared/doubles/index.double.ts", import.meta.url),
-        ),
+        replacement: fileURLToPath(new URL("./src/shared/doubles/index.ts", import.meta.url)),
       },
     ],
   },

@@ -4,9 +4,9 @@ import { FetchHttpClient, HttpRouter, HttpServer } from "effect/http";
 import { Rpc, RpcClient, RpcGroup, RpcSerialization } from "effect/rpc";
 import { expect, test } from "vite-plus/test";
 
-import { Greeter } from "#/shared/doubles/greeter.double.ts";
 import {
   Add,
+  Greeter,
   Fire,
   LIVE,
   Live,
@@ -17,7 +17,7 @@ import {
   Watch,
   fired,
   implementations,
-} from "#/shared/doubles/index.double.ts";
+} from "#/shared/doubles/index.ts";
 
 import { rpcLayer } from "./rpc-layer.ts";
 

@@ -1,7 +1,7 @@
 import { Query } from "@effect/ui";
 import { Effect, Schema } from "effect";
 
-import { Greeter } from "#/shared/doubles/greeter.double.ts";
+import { Greeter } from "./greeter.double.ts";
 
 /** @stability experimental */
 export class Greeting extends Query.Service<Greeting>()("plover/doubles/Greeting", {

@@ -43,3 +43,4 @@ export { Greeting } from "./greeting.double.ts";
 export { LIVE, Live } from "./live.double.ts";
 export { Probe, REJECTION, SECRET } from "./probe.double.ts";
 export { WATCHED, Watch } from "./watch.double.ts";
+export { Greeter } from "./greeter.double.ts";

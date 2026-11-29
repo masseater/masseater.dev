@@ -1,2 +1,2 @@
 /** @stability experimental */
-export { subscribe } from "#/features/bridge-atom/index.ts";
+export { subscribe } from "#/shared/atom/index.ts";
