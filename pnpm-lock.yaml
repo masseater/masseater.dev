@@ -328,8 +328,8 @@ catalogs:
       specifier: 22.0.1
       version: 22.0.1
     '@openrouter/sdk':
-      specifier: 1.5.141
-      version: 1.5.141
+      specifier: 1.5.142
+      version: 1.5.142
     '@opentelemetry/api':
       specifier: 1.10.0
       version: 1.10.0
@@ -406,8 +406,8 @@ catalogs:
       specifier: 0.3.5
       version: 0.3.5
     '@r_masseater/mapped-import':
-      specifier: 0.1.0
-      version: 0.1.0
+      specifier: 0.1.1
+      version: 0.1.1
     '@r_masseater/msch':
       specifier: 0.76.0
       version: 0.76.0
@@ -415,8 +415,8 @@ catalogs:
       specifier: 0.2.1
       version: 0.2.1
     '@r_masseater/song-format':
-      specifier: 0.2.4
-      version: 0.2.4
+      specifier: 0.2.5
+      version: 0.2.5
     '@r_masseater/vite-plus-adopt':
       specifier: 0.20.1
       version: 0.20.1
@@ -1095,7 +1095,7 @@ importers:
         version: link:../../infra/start-site
       '@r_masseater/song-format':
         specifier: 'catalog:'
-        version: 0.2.4(5e2496e0668827194144ad3386b0e711)
+        version: 0.2.5(7c4b904a0e491f32279bbf98a8525466)
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -1386,10 +1386,10 @@ importers:
         version: link:../../libs/ui
       '@r_masseater/i68':
         specifier: 'catalog:'
-        version: 0.2.4(69ec9810599b491733cf5c976ac52ac6)
+        version: 0.2.4(665aebdc09c1ed46e624107ea25b3774)
       '@r_masseater/song-format':
         specifier: 'catalog:'
-        version: 0.2.4(5e2496e0668827194144ad3386b0e711)
+        version: 0.2.5(7c4b904a0e491f32279bbf98a8525466)
       '@tauri-apps/api':
         specifier: 'catalog:'
         version: 2.12.5
@@ -4155,7 +4155,7 @@ importers:
         version: link:../daw-view
       '@r_masseater/song-format':
         specifier: 'catalog:'
-        version: 0.2.4(5e2496e0668827194144ad3386b0e711)
+        version: 0.2.5(7c4b904a0e491f32279bbf98a8525466)
       effect:
         specifier: catalog:stack
         version: 4.1.7
@@ -4704,7 +4704,7 @@ importers:
         version: 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/mapped-import':
         specifier: 'catalog:'
-        version: 0.1.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
+        version: 0.1.1(@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0)))(effect@4.1.7)(ts-content-mapper@0.1.1)(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
       effect:
         specifier: catalog:stack
         version: 4.1.7
@@ -5210,7 +5210,7 @@ importers:
     dependencies:
       '@openrouter/sdk':
         specifier: 'catalog:'
-        version: 1.5.141
+        version: 1.5.142
       '@r_masseater/node-main':
         specifier: 'catalog:'
         version: 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
@@ -8007,8 +8007,8 @@ packages:
   '@open-draft/until@3.0.1':
     resolution: {integrity: sha512-s7/9ELP4aP9YZtW7RJaa0Xf3RISaRH9+EFN18FtykJYRHGNrl8f9ymvoNXzjhrjmftFvkQudtuDU9RYhk0xs3A==}
 
-  '@openrouter/sdk@1.5.141':
-    resolution: {integrity: sha512-SgkpP7i1po8rosYqQ/ufBwd8ogJpyQH356iNKb5oIj3UOVk4NkinZ2GLjDypwk8eQauKCHKb8vVPfIXOD/UmeA==}
+  '@openrouter/sdk@1.5.142':
+    resolution: {integrity: sha512-JC0i3krlZ437rB6mx6bC0e9KXnyp6bs3cDQd7qnKrUkNvwSGBotNIWAIrSKe1wYCm/gHZZ/K072lklRAxLonZw==}
 
   '@opentelemetry/api@1.10.0':
     resolution: {integrity: sha512-lMkyes8iHrG+mk6WH7X70MdCLI2RS0FwNBY1PyQ8UemaijE2m5mv5A0Niy3HtbYTFrgkUEQjFMXmSAk2hQDuPQ==}
@@ -9393,12 +9393,19 @@ packages:
       '@pnpm/workspace.workspace-manifest-writer':
         optional: true
 
-  '@r_masseater/mapped-import@0.1.0':
-    resolution: {integrity: sha512-5I7SPSzTpqQFul7yG38c0ucLDl9rIumug3dofEBl/qp9UYtdeBQva5pRVxavZlE1N8INN6eV1j/1HGCcjm7PYA==}
+  '@r_masseater/mapped-import@0.1.1':
+    resolution: {integrity: sha512-aOSzzLEREXoH7gU8C2ApByOp4EEpevp7ZqiZUPPiweRpPM2eGXBL21kUvyfcqgxLl9ufOUlTtfCXybso8A4KcQ==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
+      '@effect/platform-node': '>=4.1.5'
       effect: ^4.1.0
+      ts-content-mapper: '>=0.1.1'
       vite-plus: ^1.8.0
+    peerDependenciesMeta:
+      '@effect/platform-node':
+        optional: true
+      ts-content-mapper:
+        optional: true
 
   '@r_masseater/msch@0.76.0':
     resolution: {integrity: sha512-g3XVw58M3J8GSkAXIs4DvR+63AMb+M4Bid3wn3iBnVIu2IQ8cPigs7wWCL7IFJO6cZ427gIVO8u90nynWofyeA==}
@@ -9434,13 +9441,13 @@ packages:
       effect: ^4.1.2
       typescript: '>=7.1.0-beta'
 
-  '@r_masseater/song-format@0.2.4':
-    resolution: {integrity: sha512-AVe6KcxCdQzTJwKCzvGMC6bGn/LjV6ITIGP9qWVLnVBO6VhBveiJmZGMHaA1VzmSlCHqpbZSC2ZJuBfmd91QnQ==}
+  '@r_masseater/song-format@0.2.5':
+    resolution: {integrity: sha512-8qVcW9KND0ubY236Qi/doNSGsBQ2T0XXJnLRmwsLgSGa91ZcU4UY5mtI+ehP1+EyToCfCBGgeJik3ioRKCnabw==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
       '@effect/platform-node-shared': '>=4.1.5'
-      '@r_masseater/mapped-import': ^0.1.0
+      '@r_masseater/mapped-import': ^0.1.1
       effect: ^4.1.0
       ts-content-mapper: '>=0.1.1'
       vite-plus: ^1.8.0
@@ -20784,7 +20791,7 @@ snapshots:
 
   '@open-draft/until@3.0.1': {}
 
-  '@openrouter/sdk@1.5.141':
+  '@openrouter/sdk@1.5.142':
     dependencies:
       zod: 4.6.7
 
@@ -21953,11 +21960,11 @@ snapshots:
       - redis
       - utf-8-validate
 
-  '@r_masseater/i68@0.2.4(69ec9810599b491733cf5c976ac52ac6)':
+  '@r_masseater/i68@0.2.4(665aebdc09c1ed46e624107ea25b3774)':
     dependencies:
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/node-main': 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
-      '@r_masseater/song-format': 0.2.4(5e2496e0668827194144ad3386b0e711)
+      '@r_masseater/song-format': 0.2.5(7c4b904a0e491f32279bbf98a8525466)
       effect: 4.1.7
       vite-plus: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
     optionalDependencies:
@@ -22010,16 +22017,13 @@ snapshots:
       '@pnpm/workspace.workspace-manifest-reader': 1100.3.4
       '@pnpm/workspace.workspace-manifest-writer': 1100.2.13
 
-  '@r_masseater/mapped-import@0.1.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))':
+  '@r_masseater/mapped-import@0.1.1(@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0)))(effect@4.1.7)(ts-content-mapper@0.1.1)(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))':
     dependencies:
-      '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       effect: 4.1.7
-      ts-content-mapper: 0.1.1
       vite-plus: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
-    transitivePeerDependencies:
-      - bufferutil
-      - redis
-      - utf-8-validate
+    optionalDependencies:
+      '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
+      ts-content-mapper: 0.1.1
 
   '@r_masseater/msch@0.76.0(78d1e08d1d308effd471f88936f3296c)':
     dependencies:
@@ -22098,7 +22102,7 @@ snapshots:
       effect: 4.1.7
       typescript: 7.1.0-beta
 
-  '@r_masseater/song-format@0.2.4(5e2496e0668827194144ad3386b0e711)':
+  '@r_masseater/song-format@0.2.5(7c4b904a0e491f32279bbf98a8525466)':
     dependencies:
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       ableton-als: 0.5.1
@@ -22111,7 +22115,7 @@ snapshots:
       vscode-languageserver: 11.0.1
     optionalDependencies:
       '@effect/platform-node-shared': 4.1.7(effect@4.1.7)
-      '@r_masseater/mapped-import': 0.1.0(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
+      '@r_masseater/mapped-import': 0.1.1(@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0)))(effect@4.1.7)(ts-content-mapper@0.1.1)(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.10)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.7(@types/node@26.6.10)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.10)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
       ts-content-mapper: 0.1.1
     transitivePeerDependencies:
       - bufferutil
