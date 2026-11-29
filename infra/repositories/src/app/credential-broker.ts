@@ -15,6 +15,7 @@ import {
 } from "effect";
 
 import {
+  issueHubSecrets,
   issueKinds,
   selectKinds,
   route,
@@ -58,12 +59,15 @@ const GitHubGrant = Schema.Struct({
 
 const Profiles = Schema.fromJsonString(Schema.Record(Schema.String, Policies));
 
+const StringList = Schema.Array(Schema.String);
+
 const Grants = Schema.fromJsonString(
   Schema.Struct({
     repositories: Schema.Record(Schema.String, Schema.String),
     github: Schema.Record(Schema.String, GitHubGrant),
     npm: Schema.Array(Schema.String),
     atproto: Schema.Array(Schema.String),
+    secrets: Schema.Record(Schema.String, StringList),
   }),
 );
 
@@ -178,6 +182,14 @@ const issueAtproto = (
     ),
   );
 
+const hubSecrets = (
+  env: CredentialBrokerEnv,
+  claims: typeof Claims.Type,
+): Effect.Effect<Option.Option<Issued>, Schema.SchemaError> =>
+  decodeGrants(env).pipe(
+    Effect.flatMap((grants) => issueHubSecrets({ secrets: env, grants: grants.secrets, claims })),
+  );
+
 const sharedKeys = (env: CredentialBrokerEnv): Effect.Effect<Option.Option<Issued>> =>
   Effect.promise(() => env.CLAUDE_CODE_OAUTH_TOKEN.get()).pipe(
     Effect.map((claudeCodeOauthToken) => Option.some({ claudeCodeOauthToken })),
@@ -208,6 +220,7 @@ const issue = (
         npm: issueNpmToken(env, claims),
         atproto: issueAtproto(env, claims),
         shared: sharedKeys(env),
+        secrets: hubSecrets(env, claims),
       },
     });
     return Response.json(issued);

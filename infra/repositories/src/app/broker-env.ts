@@ -1,9 +1,18 @@
 import { D1, SecretsStore } from "@alchemy.run/cloudflare";
 import { RemovalPolicy, makeRandom } from "alchemy";
-import { Config, Effect, Option, Redacted, Schema, pipe } from "effect";
+import {
+  Config,
+  Effect,
+  Option,
+  Record as Rec,
+  Redacted,
+  Schema,
+  String as Str,
+  pipe,
+} from "effect";
 
-import { grantBindings, WORKFLOW_GITHUB_GRANTS } from "#/entities/credential/index.ts";
-import type { GitHubAppEnv } from "#/entities/credential/index.ts";
+import { grantBindings, HUB_SECRETS, WORKFLOW_GITHUB_GRANTS } from "#/entities/credential/index.ts";
+import type { GitHubAppEnv, HubSecretName } from "#/entities/credential/index.ts";
 import { PREFIX } from "#/shared/config/index.ts";
 
 const GITHUB_APP_DATABASE = `${PREFIX}GitHubApp-prod-zcxmorxkzgzaqw2z-japan`;
@@ -45,6 +54,25 @@ export const encodedGrants = Effect.fn("encodedGrants")(function* encodedGrants(
   ).pipe(Effect.orDie);
 });
 
+const hubSecretName = (name: HubSecretName): string =>
+  `${PREFIX}hub-${pipe(name, Str.toLowerCase, Str.replaceAll("_", "-"))}`;
+
+const hubKeys = Effect.fn("hubKeys")(function* hubKeys(store: SecretsStore.Store) {
+  const keys = pipe(
+    HUB_SECRETS,
+    Rec.map((name) =>
+      Effect.gen(function* hubKey() {
+        return yield* SecretsStore.Secret(`Hub${name}`, {
+          store,
+          name: hubSecretName(name),
+          value: yield* Config.Redacted(name),
+        });
+      }),
+    ),
+  );
+  return yield* Effect.all(keys, { concurrency: 1 });
+});
+
 export const ciKeys = Effect.fn("ciKeys")(function* ciKeys(store: SecretsStore.Store) {
   const CLAUDE_CODE_OAUTH_TOKEN = yield* SecretsStore.Secret("CiClaudeCodeOauthToken", {
     store,
@@ -54,6 +82,7 @@ export const ciKeys = Effect.fn("ciKeys")(function* ciKeys(store: SecretsStore.S
   return {
     CLAUDE_CODE_OAUTH_TOKEN,
     ...(yield* npmTokenBinding(store)),
+    ...(yield* hubKeys(store)),
   };
 });
 
