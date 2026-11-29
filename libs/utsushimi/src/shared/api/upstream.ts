@@ -6,10 +6,11 @@ import {
   Layer,
   ManagedRuntime,
   Path,
+  Schedule,
   Schema,
   pipe,
 } from "effect";
-import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http";
+import { FetchHttpClient, HttpClient } from "effect/http";
 
 import {
   FACE_LANDMARKER_URL,
@@ -26,15 +27,23 @@ const MODEL_CONCURRENCY = 2;
 
 const FACE_LANDMARKER_FILE = "face_landmarker.task";
 
+const DOWNLOAD_RETRIES = 4;
+
 const download = Effect.fn("download")(function* download(url: string, destination: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const exists = yield* fs.exists(destination);
   if (!exists) {
+    const client = yield* HttpClient.HttpClient;
     const response = yield* pipe(
-      HttpClient.get(url),
-      Effect.flatMap(HttpClientResponse.filterStatusOk),
-    );
+      client,
+      HttpClient.filterStatusOk,
+      HttpClient.retryTransient({
+        retryOn: "errors-and-responses",
+        schedule: Schedule.exponential("1 second"),
+        times: DOWNLOAD_RETRIES,
+      }),
+    ).get(url);
     const bytes = yield* response.arrayBuffer;
     yield* fs.makeDirectory(path.dirname(destination), { recursive: true });
     yield* fs.writeFile(destination, new Uint8Array(bytes));

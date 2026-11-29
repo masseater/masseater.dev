@@ -1,6 +1,6 @@
 # holons
 
-This workspace is `holons.masseater.dev`, a static page with the zoomable figure of the owner's nested holons.
+This workspace is `masseater.dev/holons`, a static page with the zoomable figure of the owner's nested holons.
 
 `public/index.html` is the figure wrapped in a document. Keep its contents byte for byte as drawn: the formatter skips it, and `bin/write-site.ts` copies it to `dist/` unchanged and writes a `_headers` file whose Content-Security-Policy hashes its inline script and style.
 

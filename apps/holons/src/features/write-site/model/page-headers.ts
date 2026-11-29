@@ -2,7 +2,7 @@ import { Array as Arr, Effect, pipe } from "effect";
 import { SECURITY_HEADERS_CREDENTIALLESS, contentSecurityPolicy } from "security-headers";
 import { headerLines, inlineScriptHashes, inlineStyleHashes } from "security-headers/static";
 
-import { FONT_ORIGIN, FONT_STYLESHEET_ORIGIN } from "#/shared/config/index.ts";
+import { BASE_PATH, FONT_ORIGIN, FONT_STYLESHEET_ORIGIN } from "#/shared/config/index.ts";
 
 export const pageHeaders = Effect.fn("holons.page-headers")(function* pageHeaders(html: string) {
   const script = yield* inlineScriptHashes(html);
@@ -15,7 +15,7 @@ export const pageHeaders = Effect.fn("holons.page-headers")(function* pageHeader
   });
   return pipe(
     [
-      "/*",
+      `${BASE_PATH}/*`,
       ...headerLines(SECURITY_HEADERS_CREDENTIALLESS),
       `  Content-Security-Policy: ${policy}`,
       "",

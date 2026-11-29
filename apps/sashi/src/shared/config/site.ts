@@ -1,4 +1,6 @@
-export const HOST = "sashi.masseater.dev";
+export const SITE_DIR = "sashi";
+
+export const BASE_PATH = `/${SITE_DIR}`;
 
 export const SITE_NAME = "Sashi";
 

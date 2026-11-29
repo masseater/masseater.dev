@@ -2,7 +2,7 @@
   "name": "holons",
   "version": "0.0.0",
   "private": true,
-  "description": "holons.masseater.dev, a static page with the zoomable figure of the owner's nested holons.",
+  "description": "masseater.dev/holons, a static page with the zoomable figure of the owner's nested holons.",
   "bin": {
     "measure-zoom": "./bin/measure-zoom.ts",
     "write-site": "./bin/write-site.ts"

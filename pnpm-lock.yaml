@@ -418,8 +418,8 @@ catalogs:
       specifier: 0.2.1
       version: 0.2.1
     '@r_masseater/song-format':
-      specifier: 0.2.5
-      version: 0.2.5
+      specifier: 0.2.6
+      version: 0.2.6
     '@r_masseater/vite-plus-adopt':
       specifier: 0.22.0
       version: 0.22.0
@@ -1080,7 +1080,7 @@ importers:
         version: link:../../infra/start-site
       '@r_masseater/song-format':
         specifier: 'catalog:'
-        version: 0.2.5(6e9679a787ce4510e1ec082b1ee7c2e2)
+        version: 0.2.6(6e9679a787ce4510e1ec082b1ee7c2e2)
       alchemy:
         specifier: catalog:stack
         version: 2.0.0-beta.87(@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.1.7)(ws@8.22.1)
@@ -1362,7 +1362,7 @@ importers:
         version: 0.2.4(a2b1de4c1d6818558cdeef706375f480)
       '@r_masseater/song-format':
         specifier: 'catalog:'
-        version: 0.2.5(6e9679a787ce4510e1ec082b1ee7c2e2)
+        version: 0.2.6(6e9679a787ce4510e1ec082b1ee7c2e2)
       '@tauri-apps/api':
         specifier: 'catalog:'
         version: 2.12.5
@@ -4107,7 +4107,7 @@ importers:
         version: link:../daw-view
       '@r_masseater/song-format':
         specifier: 'catalog:'
-        version: 0.2.5(6e9679a787ce4510e1ec082b1ee7c2e2)
+        version: 0.2.6(6e9679a787ce4510e1ec082b1ee7c2e2)
       effect:
         specifier: catalog:stack
         version: 4.1.7
@@ -9440,8 +9440,8 @@ packages:
       effect: ^4.1.0
       tsrs: '>=7.1.0-beta.tsrs5'
 
-  '@r_masseater/song-format@0.2.5':
-    resolution: {integrity: sha512-8qVcW9KND0ubY236Qi/doNSGsBQ2T0XXJnLRmwsLgSGa91ZcU4UY5mtI+ehP1+EyToCfCBGgeJik3ioRKCnabw==}
+  '@r_masseater/song-format@0.2.6':
+    resolution: {integrity: sha512-qrnrI4LJtttXdv+ft8Z2IgJy3b+Q/JB6xKaY/56AmqbEzy36Pbexvmk4Y9Hc848vp5QJhcu0xQ4oj72ASEO0yQ==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -22010,7 +22010,7 @@ snapshots:
     dependencies:
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/node-main': 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
-      '@r_masseater/song-format': 0.2.5(6e9679a787ce4510e1ec082b1ee7c2e2)
+      '@r_masseater/song-format': 0.2.6(6e9679a787ce4510e1ec082b1ee7c2e2)
       effect: 4.1.7
       vite-plus: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2008)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
     optionalDependencies:
@@ -22148,7 +22148,7 @@ snapshots:
       effect: 4.1.7
       tsrs: 7.1.0-beta.tsrs5
 
-  '@r_masseater/song-format@0.2.5(6e9679a787ce4510e1ec082b1ee7c2e2)':
+  '@r_masseater/song-format@0.2.6(6e9679a787ce4510e1ec082b1ee7c2e2)':
     dependencies:
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       ableton-als: 0.5.1
