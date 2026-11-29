@@ -1,1 +1,2 @@
-export { TileCard } from "./ui/tile-card.tsx";
+/** @stability experimental */
+export { TileCard } from "./ui/tile-card.ts";

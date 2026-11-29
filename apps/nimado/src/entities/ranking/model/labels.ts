@@ -1,4 +1,4 @@
-import type { Choices } from "#/shared/ui/choice-group.tsx";
+import type { Choices } from "#/shared/ui/index.ts";
 
 import type { KindValue, PeriodValue, SortValue } from "./search.ts";
 
@@ -44,4 +44,6 @@ export const TEXT = {
   short: "この期間のデータはまだない",
   empty: "該当なし",
   asOf: "時点",
+  notFound: "ページが見つからない",
+  backToRanking: "ランキングに戻る",
 } as const;

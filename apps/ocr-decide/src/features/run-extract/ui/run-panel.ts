@@ -1,7 +1,7 @@
 import { Component } from "@effect/ui";
 import type { View } from "@effect/ui";
 import { Html } from "@effect/ui/html";
-import { Button, Icon } from "@masseater.dev/effect-ui";
+import { ApiKeyInput, Button, Icon } from "@masseater.dev/effect-ui";
 import { Option } from "effect";
 import { CircleX } from "lucide";
 
@@ -14,7 +14,6 @@ import {
   RunState,
   requestOf,
 } from "#/features/run-extract/model/messages.ts";
-import { ApiKeyField } from "#/features/run-extract/ui/api-key-field.ts";
 import { ResultTable } from "#/features/run-extract/ui/result-table.ts";
 import { COPY } from "#/shared/config/index.ts";
 
@@ -57,8 +56,9 @@ export const RunPanelNoDeps = Html.component({
       Done: ({ lines }) => ResultTable({ html, lines }),
     });
     return html.div.class("flex flex-col items-start gap-4").children(
-      ApiKeyField({
+      ApiKeyInput({
         html,
+        label: COPY.apiKey,
         apiKey: model.apiKey,
         onChange: (apiKey) => RunPanelMessage.ChangedApiKey({ apiKey }),
       }),

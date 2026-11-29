@@ -1,6 +1,6 @@
 import { Array, Effect, Option, Schema, pipe } from "effect";
 
-import type { Mosaic } from "#/entities/mosaic/api/queries.ts";
+import type { Mosaic } from "#/entities/mosaic/api/paths.ts";
 
 import { variantFile, variantOf } from "./files.ts";
 import type { Visit } from "./files.ts";

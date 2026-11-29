@@ -2,6 +2,7 @@ import { effectUiMarkdownPlugin } from "@masseater.dev/entry-markdown/vite";
 import { siteOgImage } from "@masseater.dev/og-card/vite";
 import { effectUiSiteConfig } from "@masseater.dev/start-site/vite";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
+import { Option } from "effect";
 import { defineConfig, mergeConfig } from "vite-plus";
 
 import { remarkWikiLink } from "./src/app/vite/remark-wiki-link.ts";
@@ -12,6 +13,7 @@ const site = effectUiSiteConfig({
   assetHeaderArgs: "--noindex",
   basePath: BASE_PATH,
   entry: "/src/app/entry.server.ts",
+  searchIndexOrigin: Option.none(),
 });
 
 export default mergeConfig(

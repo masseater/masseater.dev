@@ -1,13 +1,14 @@
+import { plugin as effectUi } from "@effect/ui/html/HtmlServerVite";
 import {
   alchemyTasks,
   deployCheckedBy,
   servesPage,
 } from "@masseater.dev/cloudflare-account/run-tasks";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
+import tailwindcss from "@tailwindcss/vite";
 import { lapse } from "lapse";
 import { defineConfig } from "vite-plus";
 
-import { mosaicPlugins } from "./src/app/vite/vite-plugins.ts";
 import { BASE_PATH } from "./src/shared/config/site-base-path.ts";
 import { SITE_ORIGIN } from "./src/shared/config/site.ts";
 
@@ -60,7 +61,8 @@ export default defineConfig({
   },
   base: `${BASE_PATH}/`,
   build: { copyPublicDir: false },
+  environments: { client: { build: { outDir: "dist/client" } } },
   preview: { host: "127.0.0.1" },
-  test: { include: ["src/**/*.test.{ts,tsx}", "bin/lib/*.test.ts"] },
-  plugins: [lapse(), ...mosaicPlugins()],
+  test: { include: ["src/**/*.test.ts", "bin/lib/*.test.ts"] },
+  plugins: [lapse(), tailwindcss(), effectUi({ entry: "/src/app/entry.server.ts" })],
 });

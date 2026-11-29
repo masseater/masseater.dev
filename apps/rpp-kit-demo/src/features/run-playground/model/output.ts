@@ -1,24 +1,25 @@
-import { useAtomSet, useAtomValue } from "@effect/atom-react";
+import { UiSchema } from "@effect/ui";
 import { Schema } from "effect";
-import { Atom } from "effect/reactivity";
 
-export const LineSchema = Schema.Struct({
-  kind: Schema.Literals(["log", "warn", "error", "type"]),
-  text: Schema.String,
-});
+const Kind = Schema.Literals(["log", "warn", "error", "type"]);
+
+export const LineSchema = Schema.Struct({ kind: Kind, text: Schema.String });
 
 export type Line = typeof LineSchema.Type;
 
-export type Entry = Readonly<Line & { id: number }>;
+const EntrySchema = Schema.Struct({ id: Schema.Int, kind: Kind, text: Schema.String });
 
-export type Output =
-  | Readonly<{ status: "pending" }>
-  | Readonly<{ status: "ran"; entries: readonly Entry[] }>;
+/** @stability experimental */
+export type Entry = typeof EntrySchema.Type;
 
-export type Report = (output: Output) => void;
+/** @stability experimental */
+export const Output = UiSchema.TaggedEnum({
+  Pending: {},
+  Ran: { entries: Schema.Array(EntrySchema) },
+});
 
-const outputAtom = Atom.make<Output>({ status: "pending" }).pipe(Atom.keepAlive);
+/** @stability experimental */
+export type OutputValue = typeof Output.Type;
 
-export const useOutput = (): Output => useAtomValue(outputAtom);
-
-export const useReport = (): Report => useAtomSet(outputAtom);
+/** @stability experimental */
+export type Report = (output: OutputValue) => void;
