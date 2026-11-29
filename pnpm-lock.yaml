@@ -658,8 +658,8 @@ catalogs:
       specifier: 1.83.0
       version: 1.83.0
     lucide-react:
-      specifier: 1.80.0
-      version: 1.80.0
+      specifier: 1.81.0
+      version: 1.81.0
     mdast-util-directive:
       specifier: 3.2.1
       version: 3.2.1
@@ -1164,7 +1164,7 @@ importers:
         version: 4.1.7
       lucide-react:
         specifier: 'catalog:'
-        version: 1.80.0(@types/react@19.3.3)(react@19.3.1)
+        version: 1.81.0(@types/react@19.3.3)(react@19.3.1)
       radix-ui:
         specifier: catalog:stack
         version: 1.8.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1313,7 +1313,7 @@ importers:
         version: 4.1.7
       lucide-react:
         specifier: 'catalog:'
-        version: 1.80.0(@types/react@19.3.3)(react@19.3.1)
+        version: 1.81.0(@types/react@19.3.3)(react@19.3.1)
       radix-ui:
         specifier: catalog:stack
         version: 1.8.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1398,7 +1398,7 @@ importers:
         version: 4.1.7
       lucide-react:
         specifier: 'catalog:'
-        version: 1.80.0(@types/react@19.3.3)(react@19.3.1)
+        version: 1.81.0(@types/react@19.3.3)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -1526,7 +1526,7 @@ importers:
         version: 4.1.7
       lucide-react:
         specifier: 'catalog:'
-        version: 1.80.0(@types/react@19.3.3)(react@19.3.1)
+        version: 1.81.0(@types/react@19.3.3)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -1614,7 +1614,7 @@ importers:
         version: 4.1.7
       lucide-react:
         specifier: 'catalog:'
-        version: 1.80.0(@types/react@19.3.3)(react@19.3.1)
+        version: 1.81.0(@types/react@19.3.3)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -2311,7 +2311,7 @@ importers:
         version: 1.4.32(@sinclair/typebox@0.34.52)(exact-mirror@0.2.9(@sinclair/typebox@0.34.52))(file-type@22.3.0(supports-color@10.2.2))(openapi-types@12.1.3)(typescript@7.1.0-beta)
       lucide-react:
         specifier: 'catalog:'
-        version: 1.80.0(@types/react@19.3.3)(react@19.3.1)
+        version: 1.81.0(@types/react@19.3.3)(react@19.3.1)
       radix-ui:
         specifier: catalog:stack
         version: 1.8.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2453,7 +2453,7 @@ importers:
         version: 6.0.0
       lucide-react:
         specifier: 'catalog:'
-        version: 1.80.0(@types/react@19.3.3)(react@19.3.1)
+        version: 1.81.0(@types/react@19.3.3)(react@19.3.1)
       radix-ui:
         specifier: catalog:stack
         version: 1.8.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2765,7 +2765,7 @@ importers:
         version: 4.1.7
       lucide-react:
         specifier: 'catalog:'
-        version: 1.80.0(@types/react@19.3.3)(react@19.3.1)
+        version: 1.81.0(@types/react@19.3.3)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -3334,7 +3334,7 @@ importers:
         version: 4.1.7
       lucide-react:
         specifier: 'catalog:'
-        version: 1.80.0(@types/react@19.3.3)(react@19.3.1)
+        version: 1.81.0(@types/react@19.3.3)(react@19.3.1)
       radix-ui:
         specifier: catalog:stack
         version: 1.8.1(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -3419,7 +3419,7 @@ importers:
         version: 4.1.7
       lucide-react:
         specifier: 'catalog:'
-        version: 1.80.0(@types/react@19.3.3)(react@19.3.1)
+        version: 1.81.0(@types/react@19.3.3)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -3510,7 +3510,7 @@ importers:
         version: 4.1.7
       lucide-react:
         specifier: 'catalog:'
-        version: 1.80.0(@types/react@19.3.3)(react@19.3.1)
+        version: 1.81.0(@types/react@19.3.3)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -4442,7 +4442,7 @@ importers:
         version: 4.1.7
       lucide-react:
         specifier: 'catalog:'
-        version: 1.80.0(@types/react@19.3.3)(react@19.3.1)
+        version: 1.81.0(@types/react@19.3.3)(react@19.3.1)
       niconico-embed-player:
         specifier: 'catalog:'
         version: 0.1.2
@@ -15614,8 +15614,8 @@ packages:
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
-  lucide-react@1.80.0:
-    resolution: {integrity: sha512-f9cQkUMFp2ZrOek9FucpRqQVI67gT09clXcHs3yCvdhJnsK4RW4og/rqoC0YAHd6FV/GPkeiIR3Rdxr2pPRwHA==}
+  lucide-react@1.81.0:
+    resolution: {integrity: sha512-U+CisvFQ84m+xUJAKKA4q+mykGB1LAmu196hOblQbuNYJgD43iHwpmfYuqcFYHXJu2oqRih5JoH3f5LxwsUegg==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -28476,7 +28476,7 @@ snapshots:
     dependencies:
       yallist: 3.1.1
 
-  lucide-react@1.80.0(@types/react@19.3.3)(react@19.3.1):
+  lucide-react@1.81.0(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
