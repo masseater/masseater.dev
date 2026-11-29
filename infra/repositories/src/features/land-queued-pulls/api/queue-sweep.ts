@@ -3,7 +3,7 @@ import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import { OWNER } from "#/entities/credential/index.ts";
 import { land } from "#/features/land-queued-pulls/model/land.ts";
-import type { Outcome } from "#/features/land-queued-pulls/model/land.ts";
+import type { Outcome } from "#/features/land-queued-pulls/model/progress.ts";
 import { GITHUB_APP_NAME } from "#/shared/config/index.ts";
 
 import { requiredChecks, redVerify } from "./default-branch.ts";
@@ -46,7 +46,7 @@ const landIn = (scope: Scope): Effect.Effect<Outcome> =>
     );
     return yield* land({
       gateway: gatewayFor({ scope, required }),
-      context: { defaultBranch: scope.defaultBranch, redMain: Option.isSome(red) },
+      context: { defaultBranch: scope.defaultBranch, redMain: Option.isSome(red), required },
     });
   });
 

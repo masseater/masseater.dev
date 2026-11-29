@@ -1,7 +1,7 @@
 import { Array as Arr, Duration, Effect, Option, Schedule, String as Str, pipe } from "effect";
 
 import { OWNER } from "#/entities/credential/index.ts";
-import type { Found } from "#/features/land-queued-pulls/model/land.ts";
+import type { Found } from "#/features/land-queued-pulls/model/gateway.ts";
 import type { PullRequest } from "#/features/land-queued-pulls/model/pull-request.ts";
 
 import { PAGE_SIZE, info, warn } from "./scope.ts";
