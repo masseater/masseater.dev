@@ -14,6 +14,8 @@ export const pull = (number: number): PullRequest => ({
   createdAt: `2026-11-27T00:00:0${String(number)}Z`,
   state: "CLEAN",
   bot: false,
+  autoMerge: false,
+  nodeId: `node-${String(number)}`,
   commits: [`head-${String(number)}`],
   checks: [],
 });
