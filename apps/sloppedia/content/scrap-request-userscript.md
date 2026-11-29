@@ -32,6 +32,6 @@ Sloppedia の記事の多くは、このスクリプトから頼まれて Claude
 
 ## 配布
 
-ビルドした結果を masseater.dev のリポジトリの main に置き、Greasy Fork がそれを同期して配っている[^userscript]。
+ビルドした結果を masseater.dev のリポジトリの main に置き、Greasy Fork がそれを同期して配っていた[^userscript]。
 
-[^userscript]: masseater「[scrap-request.user.js](https://github.com/masseater/masseater.dev/blob/main/tools/scrap-userscript/release/scrap-request.user.js)」GitHub。
+[^userscript]: masseater「[scrap-request.user.js](https://github.com/masseater/masseater.dev/blob/1c9a205f58651c5217db04019f8acae68406a4a1/tools/scrap-userscript/release/scrap-request.user.js)」GitHub（削除する前の版）。
