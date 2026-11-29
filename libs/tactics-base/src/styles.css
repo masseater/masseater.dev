@@ -1,0 +1,20 @@
+@import "@fontsource/dotgothic16/400.css";
+@import "@fontsource/biz-udpgothic/400.css";
+
+.tactics-base {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  background: #121319;
+  touch-action: none;
+  user-select: none;
+}
+
+.tactics-base canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  image-rendering: pixelated;
+}

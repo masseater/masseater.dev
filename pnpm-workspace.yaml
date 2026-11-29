@@ -237,6 +237,8 @@ catalog:
   "@types/sshpk": 1.17.5
   sshpk: 1.18.0
   dejavu-fonts-ttf: 2.37.3
+  "@fontsource/biz-udpgothic": 5.3.0
+  "@fontsource/dotgothic16": 5.3.1
 catalogs:
   stack:
     "@distilled.cloud/cloudflare": 1.0.0-rc.20

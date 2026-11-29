@@ -1,0 +1,28 @@
+{
+  "name": "@masseater.dev/tactics-base",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The 3D pixel-art hex-map base that masseater.dev's home page uses as its navigation hub.",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "exports": {
+    ".": "./src/app/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "dependencies": {
+    "@fontsource/biz-udpgothic": "catalog:",
+    "@fontsource/dotgothic16": "catalog:",
+    "effect": "catalog:stack",
+    "three": "catalog:"
+  },
+  "devDependencies": {
+    "@effect/vitest": "catalog:",
+    "@masseater.dev/browser-test": "workspace:*",
+    "@types/three": "catalog:",
+    "typescript": "catalog:stack",
+    "vite": "catalog:",
+    "vite-plus": "catalog:stack"
+  }
+}

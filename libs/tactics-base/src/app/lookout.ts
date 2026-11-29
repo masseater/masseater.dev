@@ -1,0 +1,36 @@
+import { bounded, presetFor } from "#/entities/view/index.ts";
+import type { Framing } from "#/entities/view/index.ts";
+
+export type Lookout = Readonly<{
+  frame: (aspect: number) => Framing;
+  move: (change: (framing: Framing) => Framing) => void;
+}>;
+
+type Shape = "tall" | "unset" | "wide";
+
+const SQUARE = 1;
+
+const shapeOf = (aspect: number): Shape => {
+  if (aspect < SQUARE) {
+    return "tall";
+  }
+  return "wide";
+};
+
+export const createLookout = (): Lookout => {
+  let shape: Shape = "unset";
+  let framing = presetFor(SQUARE);
+  return {
+    frame: (aspect) => {
+      if (shapeOf(aspect) !== shape) {
+        shape = shapeOf(aspect);
+        framing = presetFor(aspect);
+      }
+      framing = bounded(framing, aspect);
+      return framing;
+    },
+    move: (change) => {
+      framing = change(framing);
+    },
+  };
+};
