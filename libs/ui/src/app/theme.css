@@ -80,26 +80,26 @@
 }
 
 @property --chip-fade-start {
-  syntax: "<length>";
+  syntax: "<number>";
   inherits: false;
-  initial-value: 0px;
+  initial-value: 0;
 }
 
 @property --chip-fade-end {
-  syntax: "<length>";
+  syntax: "<number>";
   inherits: false;
-  initial-value: 0px;
+  initial-value: 0;
 }
 
 @keyframes chip-fade-start {
   to {
-    --chip-fade-start: var(--chip-fade-size);
+    --chip-fade-start: 1;
   }
 }
 
 @keyframes chip-fade-end {
   from {
-    --chip-fade-end: var(--chip-fade-size);
+    --chip-fade-end: 1;
   }
 }
 
@@ -136,9 +136,9 @@
   mask:
     linear-gradient(black, black) no-clip subtract,
     linear-gradient(to var(--chip-fade-dir), black, transparent) var(--chip-fade-start-pos) 0 /
-      var(--chip-fade-start) 100% no-repeat no-clip,
+      calc(var(--chip-fade-size) * var(--chip-fade-start)) 100% no-repeat no-clip,
     linear-gradient(to var(--chip-fade-dir), transparent, black) var(--chip-fade-end-pos) 0 /
-      var(--chip-fade-end) 100% no-repeat no-clip;
+      calc(var(--chip-fade-size) * var(--chip-fade-end)) 100% no-repeat no-clip;
   animation:
     chip-fade-start linear both,
     chip-fade-end linear both;
