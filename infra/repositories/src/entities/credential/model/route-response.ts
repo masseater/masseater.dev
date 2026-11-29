@@ -1,4 +1,4 @@
-import { Effect } from "effect";
+import { Effect, Option, pipe } from "effect";
 import type { Schema } from "effect";
 
 import type { Rejected } from "./github-oidc.ts";
@@ -22,3 +22,24 @@ export const answeredAs =
         ),
       ),
     );
+
+export type PostRoute = Readonly<{
+  request: Request;
+  path: string;
+  name: string;
+  handle: () => Effect.Effect<Response, Rejected | Schema.SchemaError>;
+}>;
+
+export const postRoute = ({
+  request,
+  path,
+  name,
+  handle,
+}: PostRoute): Option.Option<Effect.Effect<Response>> =>
+  pipe(
+    Option.liftPredicate(
+      request,
+      (candidate) => candidate.method === "POST" && new URL(candidate.url).pathname === path,
+    ),
+    Option.map(() => answeredAs(name)(handle())),
+  );

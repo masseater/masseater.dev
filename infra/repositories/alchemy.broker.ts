@@ -18,7 +18,9 @@ import { ciKeys, encodedGrants, githubAppStore } from "./src/app/broker-env.ts";
 import { tailnetFederation } from "./src/features/join-tailnet/model/tailnet-federation.ts";
 import {
   CREDENTIAL_BROKER_AUDIENCE,
+  HOURLY_CRON,
   PREFIX,
+  QUEUE_CRON,
   TRACE_DESTINATION,
 } from "./src/shared/config/broker-names.ts";
 
@@ -56,7 +58,7 @@ const broker: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
       logpush: true,
       domain: CREDENTIAL_BROKER_HOST,
       workersDev: false,
-      crons: ["41 * * * *"],
+      crons: [HOURLY_CRON, QUEUE_CRON],
       env: {
         ROOT_TOKEN,
         ...keys,

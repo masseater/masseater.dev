@@ -5,8 +5,8 @@ import type { Claims } from "#/entities/credential/index.ts";
 import {
   RED_MAIN_GRANT_KEYS,
   Rejected,
-  answeredAs,
   grantKeys,
+  postRoute,
   verify,
 } from "#/entities/credential/index.ts";
 import { kindOf, wake } from "#/features/wake-on-red-main/model/red-main.ts";
@@ -40,15 +40,10 @@ export const redMainRoute = ({
   request,
   env,
 }: RedMainRoute): Option.Option<Effect.Effect<Response>> =>
-  pipe(
-    Option.liftPredicate(
-      request,
-      (candidate) => candidate.method === "POST" && new URL(candidate.url).pathname === PATH,
-    ),
-    Option.map(() =>
-      authorized(request).pipe(
-        Effect.flatMap(({ claims, kind }) => wake({ env, claims, kind })),
-        answeredAs("red_main"),
-      ),
-    ),
-  );
+  postRoute({
+    request,
+    path: PATH,
+    name: "red_main",
+    handle: () =>
+      authorized(request).pipe(Effect.flatMap(({ claims, kind }) => wake({ env, claims, kind }))),
+  });
