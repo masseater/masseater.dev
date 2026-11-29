@@ -44,7 +44,8 @@ export type PortalCall = Readonly<{ tool: string; label: string; arguments: unkn
 
 const SHORTEST_REPEATED = 1000;
 const ONE_CHARACTER = 1;
-const SERVER_ERROR = /HTTP 5\d\d|internal error|-32603/iu;
+const SERVER_ERROR = /HTTP 5\d\d|internal error|-32603|[A-Z]+_ERROR \(code = \d+\)/iu;
+const OUTPUT_VIOLATION = /^Output validation error|^Tool ".+" not found/u;
 
 type Fields = Readonly<Record<string, unknown>>;
 
@@ -115,6 +116,10 @@ const answeredError = (text: string): Outcome => ({ _tag: "Answered", isError: t
 
 const outcomeOfMessage = (message: string): Outcome =>
   Match.value(message).pipe(
+    Match.when(
+      (text) => OUTPUT_VIOLATION.test(text),
+      (text): Outcome => ({ _tag: "Contradicted", message: text }),
+    ),
     Match.when(
       (text) => SERVER_ERROR.test(text),
       (text): Outcome => ({ _tag: "Refused", code: INTERNAL_ERROR, message: text }),
