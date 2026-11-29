@@ -4769,6 +4769,9 @@ importers:
         specifier: catalog:stack
         version: 4.1.7
     devDependencies:
+      '@effect/vitest':
+        specifier: 'catalog:'
+        version: 4.1.7(effect@4.1.7)(vitest@5.1.2)
       typescript:
         specifier: catalog:stack
         version: 7.1.0-beta
