@@ -223,8 +223,8 @@ catalogs:
       specifier: 6.7.6
       version: 6.7.6
     '@codemirror/view':
-      specifier: 6.44.1
-      version: 6.44.1
+      specifier: 6.44.2
+      version: 6.44.2
     '@digital-go-jp/tailwind-theme-plugin':
       specifier: 2.0.0
       version: 2.0.0
@@ -412,8 +412,8 @@ catalogs:
       specifier: 0.2.5
       version: 0.2.5
     '@r_masseater/intent-book':
-      specifier: 0.3.6
-      version: 0.3.6
+      specifier: 0.3.8
+      version: 0.3.8
     '@r_masseater/mapped-import':
       specifier: 0.1.1
       version: 0.1.1
@@ -826,8 +826,8 @@ catalogs:
       specifier: 0.187.0
       version: 0.187.0
     tonal:
-      specifier: 6.13.0
-      version: 6.13.0
+      specifier: 6.14.0
+      version: 6.14.0
     ts-content-mapper:
       specifier: 0.1.1
       version: 0.1.1
@@ -847,8 +847,8 @@ catalogs:
       specifier: 2.2.2
       version: 2.2.2
     unpdf:
-      specifier: 2.2.2
-      version: 2.2.2
+      specifier: 2.2.3
+      version: 2.2.3
     vfile:
       specifier: 6.0.3
       version: 6.0.3
@@ -1345,7 +1345,7 @@ importers:
         version: link:../../libs/ui
       '@r_masseater/i68':
         specifier: 'catalog:'
-        version: 0.2.5(d298fa7f37bd3596cc1339c6d02ea02c)
+        version: 0.2.5(6c874fcb33f4d83cdc9b8a3ccc348549)
       '@r_masseater/song-format':
         specifier: 'catalog:'
         version: 0.2.7(c9c6141775b4044f19871db8dcb09a7b)
@@ -2408,7 +2408,7 @@ importers:
         version: link:../../libs/d1-test
       '@r_masseater/intent-book':
         specifier: 'catalog:'
-        version: 0.3.6(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))(supports-color@10.2.2)
+        version: 0.3.8(f0eb393e61a66e6b4e9be54d7b89fc10)
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))
@@ -2516,7 +2516,7 @@ importers:
         version: 6.7.6
       '@codemirror/view':
         specifier: 'catalog:'
-        version: 6.44.1
+        version: 6.44.2
       '@effect/ui':
         specifier: 'catalog:'
         version: https://pkg.pr.new/Effect-TS/ui/@effect/ui@7922dfd(patch_hash=1f3c66ab06c0c6c4fcee5e8cd0e183b3b2088230e60f85ca41a9acbc53ff0164)(effect@4.1.7)
@@ -3305,7 +3305,7 @@ importers:
         version: 6.7.6
       '@codemirror/view':
         specifier: 'catalog:'
-        version: 6.44.1
+        version: 6.44.2
       '@effect/atom-react':
         specifier: catalog:stack
         version: 4.1.7(effect@4.1.7)(react@19.3.1)(scheduler@0.28.0)
@@ -4004,7 +4004,7 @@ importers:
         version: 4.1.7
       tonal:
         specifier: 'catalog:'
-        version: 6.13.0
+        version: 6.14.0
     devDependencies:
       '@effect/vitest':
         specifier: 'catalog:'
@@ -4095,7 +4095,7 @@ importers:
         version: 7.0.0
       unpdf:
         specifier: 'catalog:'
-        version: 2.2.2(@napi-rs/canvas@1.1.1)(pdfjs-dist@6.5.438)
+        version: 2.2.3(@napi-rs/canvas@1.1.1)(pdfjs-dist@6.5.438)
       xlsx:
         specifier: 'catalog:'
         version: https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz
@@ -6364,8 +6364,8 @@ packages:
   '@codemirror/streamparser@6.0.0':
     resolution: {integrity: sha512-JTFPF6xrfjt0mnfGPgzcLiMwYmvIyNaoizp8BYzv8FE8KrT6GBGDZ190rtt+O7Wke3gG/MFHyiY9YGNeimof4w==}
 
-  '@codemirror/view@6.44.1':
-    resolution: {integrity: sha512-tRpGVUboI0Tehkhk4y0loEuU6O+y9EvXWFTM9gTRSriu+OIHaP9cEbyYUZ3wIRx/1F/BKRPSTF3ihiRiDA84ZQ==}
+  '@codemirror/view@6.44.2':
+    resolution: {integrity: sha512-7yxTh7+iCbxIV9QCJAVlkYjWV/TCHD0zmLIaIR3NOb47YpCWwVUuFUnHwkRC3z+8cXNgeJzrCy4QtlR3fVt5kg==}
 
   '@commitlint/config-conventional@21.2.4':
     resolution: {integrity: sha512-IRldtwgNmR0SySR7wizFbhRmq45lPt6H3XCNTMyVN7jrPLgi8JlTRR6Eg1HLWUQt9P1Lh3k6eY25ilDa47EE6w==}
@@ -9227,37 +9227,12 @@ packages:
       vite:
         optional: true
 
-  '@r_masseater/intent-book@0.3.6':
-    resolution: {integrity: sha512-e81rJ5SpcVwodGqWvOBpbsko7sK6DdPbqT6UCuzZqwrjbvze7Iw117+t/4GIHe/BhlrLCxi7b/WVgfDRhw0bOA==}
+  '@r_masseater/intent-book@0.3.8':
+    resolution: {integrity: sha512-HJwmMQEvSj8AZ6/R7K9qvyqtUgn90X01ldBbKxWYtuvjp7/xOVbyyKX88DJ6NynAJ4BqPm/DDYzlsUSE3GZoqg==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
       effect: ^4.1.0
-
-  '@r_masseater/kestrion@0.1.1':
-    resolution: {integrity: sha512-/tfwpaD8TRgyj0WgIk7DYYS6sF/sEOpL0zW0WvNKdB/FcwFe8fy0QCoq7RRRlj1KL09ZE4PBxcxlScanDMvfDg==}
-    engines: {node: '>=26.13.1'}
-    peerDependencies:
-      '@npmcli/package-json': '>=8.0.1'
-      '@pnpm/deps.path': '>=1101.0.11'
-      '@pnpm/lockfile.fs': '>=1100.2.20'
-      '@pnpm/workspace.projects-reader': '>=1101.1.9'
-      '@pnpm/workspace.workspace-manifest-reader': '>=1100.3.4'
-      '@pnpm/workspace.workspace-manifest-writer': '>=1100.2.13'
-      effect: ^4.1.0
-    peerDependenciesMeta:
-      '@npmcli/package-json':
-        optional: true
-      '@pnpm/deps.path':
-        optional: true
-      '@pnpm/lockfile.fs':
-        optional: true
-      '@pnpm/workspace.projects-reader':
-        optional: true
-      '@pnpm/workspace.workspace-manifest-reader':
-        optional: true
-      '@pnpm/workspace.workspace-manifest-writer':
-        optional: true
 
   '@r_masseater/mapped-import@0.1.1':
     resolution: {integrity: sha512-aOSzzLEREXoH7gU8C2ApByOp4EEpevp7ZqiZUPPiweRpPM2eGXBL21kUvyfcqgxLl9ufOUlTtfCXybso8A4KcQ==}
@@ -11811,8 +11786,8 @@ packages:
   '@tonaljs/chord-type@5.4.2':
     resolution: {integrity: sha512-7DpsWpS6EXzk1pHwtMISGbh58lcdPaVr9fra/SR75/xaMYZZ2PMkJwMxDg1zyrL5DPMNeAftu83GkWI3U7iPkw==}
 
-  '@tonaljs/chord@6.5.2':
-    resolution: {integrity: sha512-reH0FT5KGjIxU+AHeyUUgkRiNQj/ZuQjH3XBB5mTx3eNNF4WUjItgQqviIxskmh4CVUTr8pUuQUoVlXkivYBsQ==}
+  '@tonaljs/chord@6.6.0':
+    resolution: {integrity: sha512-CwdnCIkgFXfz8wly4H3LQ8AuB3NmL3ERCJW5/tIP0EBSp2zSyd7sbhpr6pS7ppxqazDc+HlKLhvj0IgV5xfrbg==}
 
   '@tonaljs/collection@4.9.3':
     resolution: {integrity: sha512-3CMoy41qlW37+iem7RbCHugiTv2nTkCVTt1xoZ/gYi9pkhLhdr2RlchGqly7njAXFfh7b/Wh8TCOs0TwedpbdA==}
@@ -11826,8 +11801,8 @@ packages:
   '@tonaljs/interval@5.2.0':
     resolution: {integrity: sha512-RMpAgVxmXbOAlctEZl2Nzm3f9oafWCSdUnWyR5mZpaaizjlZ0g6AiO2AxcC5GDRkHGbsKIvM402JfTtnd+ilAA==}
 
-  '@tonaljs/key@4.12.2':
-    resolution: {integrity: sha512-6ejH2XwIUcHyvRaKMMKGEPs9iPX8WyxXsPqIrC5cpzMgldnHcNCX/7WRumRbrHUpPp/eCkwlYUr0URMCN5KvPA==}
+  '@tonaljs/key@4.12.3':
+    resolution: {integrity: sha512-kU6FqSA7j+Yx8eIWT+IaYD0d6K9NmZ9xeHe7zVK3afZ2YgsfB15kppJYwnJAW7OR3hX1fLHTUCTJWl2yN3oQaA==}
 
   '@tonaljs/midi@4.11.2':
     resolution: {integrity: sha512-wvc4cCLq6tBjqyb5z6OW2vfRKZiEb8C5N0uBIgqjOfJBGjwzMTdm/n/5W+LMj2zAVl714qV52BXv6FdboOx2CQ==}
@@ -11835,38 +11810,29 @@ packages:
   '@tonaljs/mode@4.9.10':
     resolution: {integrity: sha512-5hG5Hq3cG6x3nixPDaKc5jSt0o30Ex+sRvfx3Tc8UvTbtBWfbeciV0n7PuPfE4khM46npzUYHrjpl5LIlYO6og==}
 
-  '@tonaljs/note@4.12.9':
-    resolution: {integrity: sha512-17yUOo9MEdBtkDljmli2tBTWC8YQpjcAsAxEos59gUWtBrH04n2kXDQrAj11vMo+1coeLT4f+0tX0tz8iS5bOQ==}
+  '@tonaljs/note@4.13.0':
+    resolution: {integrity: sha512-qSFaufhf2E+n1gIDd2dQvhHFjUHi5kD4NzsYsxHTfvSiCBpfx4UFs7KCZMxSD5xmBe8zrjBDX1z8T9s85aXk7A==}
+
+  '@tonaljs/pattern@1.0.0':
+    resolution: {integrity: sha512-HlJGmbufn2PUWRsUbNopcvTi+pdTNIr2lJL/99eYFLqPNqjWjSbY3jomze9XUWg4+j1N07RFTNUu3+14h4fw2g==}
 
   '@tonaljs/pcset@4.10.8':
     resolution: {integrity: sha512-yKUfvXaTISAFKq4Iq/35zOJlEAgspg0cmLzCNkXkJuxbS7lLETUupVg8pSHs+yM6xMiUzSzlbIbJgstZHT8KDw==}
 
-  '@tonaljs/pitch-distance@5.1.2':
-    resolution: {integrity: sha512-bcFTxRfsq6KxFalBxpLUJWv7EvH+SfRCSF5gcF1NYREn27FlNCMZrpPdSqxfJKACKSVa3/oPwxYTeSY2lYvcRw==}
-
   '@tonaljs/pitch-distance@5.1.3':
     resolution: {integrity: sha512-hYtN1R/mQl1YWob+2fhuwcCFTvXPT+UHeV+S8nHgKL6lNXTTkADlwzaYFLF6i8RNJqvoYwWVEvUfBS765jLEPA==}
-
-  '@tonaljs/pitch-interval@6.4.0':
-    resolution: {integrity: sha512-0CcBK4nj2Lo3oB7+6nA3Z4VjkFhH9tqqmrouAThYVUs3MK8XvUedIviHFbSS26xx2Dad2r+AZjIf9eGyr7R0pw==}
 
   '@tonaljs/pitch-interval@6.4.1':
     resolution: {integrity: sha512-6hqxmJTdO1e4ymqthvg9rh6vN69/h10YwZBGy6XFwan9uCNsrupRHmLRUzCyWe8KGjQTlwjvaO6V+kze7rPqOQ==}
 
-  '@tonaljs/pitch-note@6.2.0':
-    resolution: {integrity: sha512-UESs42mK7C52eyvd5d1nRttw+zHgwNEOKZ7DPGsfa/FekjM6tzdqBrMdRakCAAwG5ST/6rXHzF3Ch0ODYJoIxA==}
-
   '@tonaljs/pitch-note@6.2.1':
     resolution: {integrity: sha512-X//gd5GSa+i78+0hP872qqTbY6ATFHBKIriL9JxTWvTX6ou5tLdSVKR4gwj/3xuyHQ+JLpOLLyLwXp5nlxLHiw==}
-
-  '@tonaljs/pitch@5.0.3':
-    resolution: {integrity: sha512-2OpxK/p0NaOymVdlxgJxruFAt2pHfFIkPxkQ3PKQqMXhaza+SXG1Kxpo0jpuAjw946LlQ3KBC+GJRSncjYtoKA==}
 
   '@tonaljs/pitch@5.0.4':
     resolution: {integrity: sha512-PW0BYa8QHswTCY1rTqlRS8KQjn2aJs7Bs2Bydgoje470k1BhJE3YyDWXxuBc+XCO5sqd9INlEqpjZxmVSGhLUQ==}
 
-  '@tonaljs/progression@4.11.6':
-    resolution: {integrity: sha512-jHsquMCLUk+Cx3udD5su87bCVz7L8msdgGtPrM9BzvQtG+XkFD3p5CBcny17JcHVM5VZYu7qtI+LtKImeoffBQ==}
+  '@tonaljs/progression@4.11.7':
+    resolution: {integrity: sha512-5dCE2+HHAX0KRn1+RJ5be4dKXM4FGNntmcv5RRE1j3hg5q/butvUby8AhEqWA8iVIciInge03isnJxJVUIkv3g==}
 
   '@tonaljs/range@4.9.10':
     resolution: {integrity: sha512-hYNDVGF2NZMA9X6RJbmdD/mEunIek3dsaBqT7WDNlNqZ4dQBiZKXnHgj3hm/jLkjIQ8+NTs5v7YzwQxzx4RPvA==}
@@ -11880,20 +11846,20 @@ packages:
   '@tonaljs/scale-type@4.10.2':
     resolution: {integrity: sha512-cQFXQwam+6zYu04tOKDnscztfGi4Okv6Y9MeK/CL0Bkbtma/mmtkwjssxqZGemdup28NtCQYKHmHSSm+RHXlBg==}
 
-  '@tonaljs/scale@4.15.3':
-    resolution: {integrity: sha512-Wnc0Wc6oSYnZ3Reqc840YbutYwPNseAdWZQ1wXNsxqzyCcOuotTT8D7sKm2pxaZtYMT/+Y9MfkXrA0yR9ZblBQ==}
+  '@tonaljs/scale@4.15.4':
+    resolution: {integrity: sha512-3SHaJHMhtlZWoUYVU2rAKzRfcluoceY78iYYniSwp5LxD5aR0rlc8XyAbysFLFVki4tn7mzqnmOpDJ/UySPtQQ==}
 
   '@tonaljs/time-signature@4.10.3':
     resolution: {integrity: sha512-xXtwKloDp5msxUnOWjlqklhqFO+0m3Ks7phXis1TezUWaFXPZNvXk6DuJcMv6KkajMEXJBAtVUY/Ycxj2BrhKA==}
 
-  '@tonaljs/voice-leading@5.2.2':
-    resolution: {integrity: sha512-zVr9e0BPfy8I/He4B6GGXu5/NRknSTuoHE17nIwW/KDuoOpC7tN0rE+Lr6MkLMH2ojHMxCXczszk9M0qNW/IBQ==}
+  '@tonaljs/voice-leading@5.2.3':
+    resolution: {integrity: sha512-JbC5y6kssJS7OB104DCldSa8my4RWMtvIPgTWC3wppMyfpOIsXMfhp4CeuwxDwxvIe4L2nUD5UcjZc6g/mFFrg==}
 
-  '@tonaljs/voicing-dictionary@5.1.13':
-    resolution: {integrity: sha512-4kttKKkyWkrT3h3MZuJgLwqh06ULCYdhtVnWjnuqKAQnNT64vhvcqEJvm/lVZM0tJgL4yr9H4232ESoFclUaUQ==}
+  '@tonaljs/voicing-dictionary@5.1.14':
+    resolution: {integrity: sha512-QOma/hquxVChxsSWPtx59wK1IF85VjjrHt5NWPJafwP2ateX/jda2SBBKz7FpqLaujvhZB2hWMLcDmuJm/0ZHA==}
 
-  '@tonaljs/voicing@5.3.2':
-    resolution: {integrity: sha512-Or2xtCfL0WCGAmA+kGIFutOjmX3v0P/8TsDcFvSgFMqIjgzE0ytkOjrz4WGYD0b9KGjTceWfBK/DXSVk4qULkg==}
+  '@tonaljs/voicing@5.4.0':
+    resolution: {integrity: sha512-xHqT0YA4ExMVRxasH/4IWxytmfA2JwwqsQ2S8Jks8PFOL5UT78NX2xRvaj97gCXTql3nOZlj+9jJn0Ehqhijxw==}
 
   '@tsrs/darwin-arm64@7.1.0-beta.tsrs4':
     resolution: {integrity: sha512-Be1McQGyHipWIjnkvytZmh7Wi4YVATvTfiEuPX34kfk+W7QCtTdUUHnuLZ7bzwy8LgL9VDCmyvQtWiF3MENxBQ==}
@@ -17343,8 +17309,8 @@ packages:
     resolution: {integrity: sha512-A5F0cM6+mDleacLIEUkmfpkBbnHJFV1d2rprHU2MXNk7mlxHq2zGojA+SRvQD1RoMo9gqjZPWEaKG4v1BQ48lw==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  tonal@6.13.0:
-    resolution: {integrity: sha512-cCqso/zEg5eFt3MNZs4rZ0Tqmy9dkdRiXwZvNCqPZooDswuAyif3MaVvgOmuCSe3i+BW4Nhk8VZ0FNU1t/KNMw==}
+  tonal@6.14.0:
+    resolution: {integrity: sha512-wj9SGnZc9OWz7HRKhtVo5uSzXI6iovL2aJN9JjejJJFK0deokL4QPA6F/0wpTNOGzSAzGylJA9y8dpm2ritrZg==}
 
   totalist@3.0.1:
     resolution: {integrity: sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ==}
@@ -17568,9 +17534,8 @@ packages:
   universal-user-agent@7.0.3:
     resolution: {integrity: sha512-TmnEAEAsBJVZM/AADELsK76llnwcf9vMKuPz8JflO1frO8Lchitr0fNaN9d+Ap0BjKtqWqd/J17qeDnXh8CL2A==}
 
-  unpdf@2.2.2:
-    resolution: {integrity: sha512-oYnk0gwtIFVtkDbrll9SOEpXT4yCpCVkqQ/pxgxm9oNZ0GwpkEtRsrJZdyAvXHjaerrQTDFMaGWKWG+CKnb4cw==}
-    engines: {node: '>=24'}
+  unpdf@2.2.3:
+    resolution: {integrity: sha512-fDdQW4Wh+fYow4W0/Cid+Hh4ql1hw3RxhpwXCVHrDzwOpcptqww5QejjssClz7l/srO1S8ObdYswXQbtg+bjbg==}
     peerDependencies:
       '@napi-rs/canvas': ^0.1.69 || ^1.0.0
       pdfjs-dist: '*'
@@ -19185,14 +19150,14 @@ snapshots:
     dependencies:
       '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.1
+      '@codemirror/view': 6.44.2
       '@lezer/common': 1.5.5
 
   '@codemirror/commands@6.11.2':
     dependencies:
       '@codemirror/language': 6.13.1
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.1
+      '@codemirror/view': 6.44.2
       '@lezer/common': 1.5.5
 
   '@codemirror/lang-javascript@6.2.5':
@@ -19201,7 +19166,7 @@ snapshots:
       '@codemirror/language': 6.13.1
       '@codemirror/lint': 6.9.8
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.1
+      '@codemirror/view': 6.44.2
       '@lezer/common': 1.5.5
       '@lezer/javascript': 1.5.6
 
@@ -19209,7 +19174,7 @@ snapshots:
     dependencies:
       '@codemirror/state': 6.7.6
       '@codemirror/streamparser': 6.0.0
-      '@codemirror/view': 6.44.1
+      '@codemirror/view': 6.44.2
       '@lezer/common': 1.5.5
       '@lezer/highlight': 1.2.5
       '@lezer/lr': 1.4.12
@@ -19218,13 +19183,13 @@ snapshots:
   '@codemirror/lint@6.9.8':
     dependencies:
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.1
+      '@codemirror/view': 6.44.2
       crelt: 1.0.7
 
   '@codemirror/search@6.7.2':
     dependencies:
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.1
+      '@codemirror/view': 6.44.2
       crelt: 1.0.7
 
   '@codemirror/state@6.7.6':
@@ -19233,7 +19198,7 @@ snapshots:
 
   '@codemirror/streamparser@6.0.0': {}
 
-  '@codemirror/view@6.44.1':
+  '@codemirror/view@6.44.2':
     dependencies:
       '@codemirror/state': 6.7.6
       crelt: 1.0.7
@@ -21884,7 +21849,7 @@ snapshots:
       - ts-content-mapper
       - utf-8-validate
 
-  '@r_masseater/i68@0.2.5(d298fa7f37bd3596cc1339c6d02ea02c)':
+  '@r_masseater/i68@0.2.5(6c874fcb33f4d83cdc9b8a3ccc348549)':
     dependencies:
       '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/masseater-utils': 0.1.1(e8babd4496e049a1ae1dd335d6ed9267)
@@ -21892,7 +21857,7 @@ snapshots:
       effect: 4.1.7
       vite-plus: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
     optionalDependencies:
-      tonal: 6.13.0
+      tonal: 6.14.0
       vite: '@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)'
     transitivePeerDependencies:
       - '@alchemy.run/cloudflare'
@@ -21913,11 +21878,11 @@ snapshots:
       - ts-content-mapper
       - utf-8-validate
 
-  '@r_masseater/intent-book@0.3.6(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))(supports-color@10.2.2)':
+  '@r_masseater/intent-book@0.3.8(f0eb393e61a66e6b4e9be54d7b89fc10)':
     dependencies:
+      '@effect/platform-node': 4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@npmcli/package-json': 8.0.1
-      '@r_masseater/kestrion': 0.1.1(@npmcli/package-json@8.0.1)(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(effect@4.1.7)
-      '@r_masseater/node-main': 0.2.1(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0))
+      '@r_masseater/masseater-utils': 0.1.2(e8babd4496e049a1ae1dd335d6ed9267)
       '@shikijs/rehype': 4.6.0
       effect: 4.1.7
       hast-util-to-html: 9.0.7
@@ -21931,26 +21896,23 @@ snapshots:
       unist-util-visit: 5.2.0
       yaml: 2.9.1
     transitivePeerDependencies:
+      - '@alchemy.run/cloudflare'
+      - '@bufbuild/protobuf'
       - '@pnpm/deps.path'
       - '@pnpm/lockfile.fs'
       - '@pnpm/workspace.projects-reader'
       - '@pnpm/workspace.workspace-manifest-reader'
       - '@pnpm/workspace.workspace-manifest-writer'
+      - '@tanstack/react-start'
+      - alchemy
       - bufferutil
+      - elysia
+      - react
       - redis
       - supports-color
+      - ts-content-mapper
       - utf-8-validate
-
-  '@r_masseater/kestrion@0.1.1(@npmcli/package-json@8.0.1)(@pnpm/deps.path@1101.0.11)(@pnpm/lockfile.fs@1100.2.20(@pnpm/logger@1100.0.0))(@pnpm/workspace.projects-reader@1101.1.9(@pnpm/logger@1100.0.0))(@pnpm/workspace.workspace-manifest-reader@1100.3.4)(@pnpm/workspace.workspace-manifest-writer@1100.2.13)(effect@4.1.7)':
-    dependencies:
-      effect: 4.1.7
-    optionalDependencies:
-      '@npmcli/package-json': 8.0.1
-      '@pnpm/deps.path': 1101.0.11
-      '@pnpm/lockfile.fs': 1100.2.20(@pnpm/logger@1100.0.0)
-      '@pnpm/workspace.projects-reader': 1101.1.9(@pnpm/logger@1100.0.0)
-      '@pnpm/workspace.workspace-manifest-reader': 1100.3.4
-      '@pnpm/workspace.workspace-manifest-writer': 1100.2.13
+      - vite-plus
 
   '@r_masseater/mapped-import@0.1.1(@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1(@opentelemetry/api@1.10.0)))(effect@4.1.7)(ts-content-mapper@0.1.1)(vite-plus@1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))':
     dependencies:
@@ -22192,7 +22154,7 @@ snapshots:
       fast-xml-parser: 5.12.1
       langium: 4.4.2
       midi-file: 1.2.4
-      tonal: 6.13.0
+      tonal: 6.14.0
       vite-plus: 1.8.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.3.8001(patch_hash=93e333b0e71ff70fe6c54bcc00897054bd80f3445886620b148f90cc6c55054c)(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.2)(typescript@7.1.0-beta)(yaml@2.9.1)
       vscode-languageserver: 11.0.1
     optionalDependencies:
@@ -24837,7 +24799,7 @@ snapshots:
       '@tonaljs/pcset': 4.10.8
       '@tonaljs/pitch-interval': 6.4.1
 
-  '@tonaljs/chord@6.5.2':
+  '@tonaljs/chord@6.6.0':
     dependencies:
       '@tonaljs/chord-detect': 4.11.2
       '@tonaljs/chord-type': 5.4.2
@@ -24861,13 +24823,13 @@ snapshots:
 
   '@tonaljs/interval@5.2.0':
     dependencies:
-      '@tonaljs/pitch': 5.0.3
-      '@tonaljs/pitch-distance': 5.1.2
-      '@tonaljs/pitch-interval': 6.4.0
+      '@tonaljs/pitch': 5.0.4
+      '@tonaljs/pitch-distance': 5.1.3
+      '@tonaljs/pitch-interval': 6.4.1
 
-  '@tonaljs/key@4.12.2':
+  '@tonaljs/key@4.12.3':
     dependencies:
-      '@tonaljs/note': 4.12.9
+      '@tonaljs/note': 4.13.0
       '@tonaljs/pitch-note': 6.2.1
       '@tonaljs/roman-numeral': 4.10.3
 
@@ -24884,13 +24846,15 @@ snapshots:
       '@tonaljs/pitch-note': 6.2.1
       '@tonaljs/scale-type': 4.10.2
 
-  '@tonaljs/note@4.12.9':
+  '@tonaljs/note@4.13.0':
     dependencies:
       '@tonaljs/midi': 4.11.2
       '@tonaljs/pitch': 5.0.4
       '@tonaljs/pitch-distance': 5.1.3
       '@tonaljs/pitch-interval': 6.4.1
       '@tonaljs/pitch-note': 6.2.1
+
+  '@tonaljs/pattern@1.0.0': {}
 
   '@tonaljs/pcset@4.10.8':
     dependencies:
@@ -24900,41 +24864,25 @@ snapshots:
       '@tonaljs/pitch-interval': 6.4.1
       '@tonaljs/pitch-note': 6.2.1
 
-  '@tonaljs/pitch-distance@5.1.2':
-    dependencies:
-      '@tonaljs/pitch': 5.0.3
-      '@tonaljs/pitch-interval': 6.4.0
-      '@tonaljs/pitch-note': 6.2.0
-
   '@tonaljs/pitch-distance@5.1.3':
     dependencies:
       '@tonaljs/pitch': 5.0.4
       '@tonaljs/pitch-interval': 6.4.1
       '@tonaljs/pitch-note': 6.2.1
 
-  '@tonaljs/pitch-interval@6.4.0':
-    dependencies:
-      '@tonaljs/pitch': 5.0.3
-
   '@tonaljs/pitch-interval@6.4.1':
     dependencies:
       '@tonaljs/pitch': 5.0.4
-
-  '@tonaljs/pitch-note@6.2.0':
-    dependencies:
-      '@tonaljs/pitch': 5.0.3
 
   '@tonaljs/pitch-note@6.2.1':
     dependencies:
       '@tonaljs/pitch': 5.0.4
 
-  '@tonaljs/pitch@5.0.3': {}
-
   '@tonaljs/pitch@5.0.4': {}
 
-  '@tonaljs/progression@4.11.6':
+  '@tonaljs/progression@4.11.7':
     dependencies:
-      '@tonaljs/chord': 6.5.2
+      '@tonaljs/chord': 6.6.0
       '@tonaljs/chord-type': 5.4.2
       '@tonaljs/pitch-distance': 5.1.3
       '@tonaljs/pitch-interval': 6.4.1
@@ -24958,13 +24906,13 @@ snapshots:
     dependencies:
       '@tonaljs/pcset': 4.10.8
 
-  '@tonaljs/scale@4.15.3':
+  '@tonaljs/scale@4.15.4':
     dependencies:
-      '@tonaljs/chord': 6.5.2
+      '@tonaljs/chord': 6.6.0
       '@tonaljs/chord-detect': 4.11.2
       '@tonaljs/chord-type': 5.4.2
       '@tonaljs/collection': 4.9.3
-      '@tonaljs/note': 4.12.9
+      '@tonaljs/note': 4.13.0
       '@tonaljs/pcset': 4.10.8
       '@tonaljs/pitch-distance': 5.1.3
       '@tonaljs/pitch-note': 6.2.1
@@ -24972,24 +24920,24 @@ snapshots:
 
   '@tonaljs/time-signature@4.10.3': {}
 
-  '@tonaljs/voice-leading@5.2.2':
+  '@tonaljs/voice-leading@5.2.3':
     dependencies:
-      '@tonaljs/note': 4.12.9
+      '@tonaljs/note': 4.13.0
 
-  '@tonaljs/voicing-dictionary@5.1.13':
+  '@tonaljs/voicing-dictionary@5.1.14':
     dependencies:
-      '@tonaljs/chord': 6.5.2
-      '@tonaljs/note': 4.12.9
-      '@tonaljs/voice-leading': 5.2.2
+      '@tonaljs/chord': 6.6.0
+      '@tonaljs/note': 4.13.0
+      '@tonaljs/voice-leading': 5.2.3
 
-  '@tonaljs/voicing@5.3.2':
+  '@tonaljs/voicing@5.4.0':
     dependencies:
-      '@tonaljs/chord': 6.5.2
+      '@tonaljs/chord': 6.6.0
       '@tonaljs/interval': 5.2.0
-      '@tonaljs/note': 4.12.9
+      '@tonaljs/note': 4.13.0
       '@tonaljs/range': 4.9.10
-      '@tonaljs/voice-leading': 5.2.2
-      '@tonaljs/voicing-dictionary': 5.1.13
+      '@tonaljs/voice-leading': 5.2.3
+      '@tonaljs/voicing-dictionary': 5.1.14
 
   '@tsrs/darwin-arm64@7.1.0-beta.tsrs4':
     optional: true
@@ -26399,7 +26347,7 @@ snapshots:
       '@codemirror/lint': 6.9.8
       '@codemirror/search': 6.7.2
       '@codemirror/state': 6.7.6
-      '@codemirror/view': 6.44.1
+      '@codemirror/view': 6.44.2
 
   collapse-white-space@2.1.0: {}
 
@@ -31132,31 +31080,32 @@ snapshots:
     dependencies:
       eslint-visitor-keys: 5.0.1
 
-  tonal@6.13.0:
+  tonal@6.14.0:
     dependencies:
       '@tonaljs/abc-notation': 4.9.7
       '@tonaljs/array': 4.8.9
-      '@tonaljs/chord': 6.5.2
+      '@tonaljs/chord': 6.6.0
       '@tonaljs/chord-type': 5.4.2
       '@tonaljs/collection': 4.9.3
       '@tonaljs/core': 5.1.1
       '@tonaljs/duration-value': 4.9.2
       '@tonaljs/interval': 5.2.0
-      '@tonaljs/key': 4.12.2
+      '@tonaljs/key': 4.12.3
       '@tonaljs/midi': 4.11.2
       '@tonaljs/mode': 4.9.10
-      '@tonaljs/note': 4.12.9
+      '@tonaljs/note': 4.13.0
+      '@tonaljs/pattern': 1.0.0
       '@tonaljs/pcset': 4.10.8
-      '@tonaljs/progression': 4.11.6
+      '@tonaljs/progression': 4.11.7
       '@tonaljs/range': 4.9.10
       '@tonaljs/rhythm-pattern': 1.1.0
       '@tonaljs/roman-numeral': 4.10.3
-      '@tonaljs/scale': 4.15.3
+      '@tonaljs/scale': 4.15.4
       '@tonaljs/scale-type': 4.10.2
       '@tonaljs/time-signature': 4.10.3
-      '@tonaljs/voice-leading': 5.2.2
-      '@tonaljs/voicing': 5.3.2
-      '@tonaljs/voicing-dictionary': 5.1.13
+      '@tonaljs/voice-leading': 5.2.3
+      '@tonaljs/voicing': 5.4.0
+      '@tonaljs/voicing-dictionary': 5.1.14
 
   totalist@3.0.1: {}
 
@@ -31471,7 +31420,7 @@ snapshots:
 
   universal-user-agent@7.0.3: {}
 
-  unpdf@2.2.2(@napi-rs/canvas@1.1.1)(pdfjs-dist@6.5.438):
+  unpdf@2.2.3(@napi-rs/canvas@1.1.1)(pdfjs-dist@6.5.438):
     optionalDependencies:
       '@napi-rs/canvas': 1.1.1
       pdfjs-dist: 6.5.438
