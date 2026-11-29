@@ -1,10 +1,6 @@
-@import "@masseater.dev/ui/styles.css";
-@import "@masseater.dev/ui/theme.css";
-@import "@masseater.dev/effect-ui/sources.css";
+@import "@masseater.dev/effect-ui/site.css";
 
 @source "../";
-
-@custom-variant dark (&:is(.dark *));
 
 :root {
   --series-1: #2a78d6;
@@ -43,13 +39,4 @@
   --color-series-6: var(--series-6);
   --color-series-7: var(--series-7);
   --color-series-8: var(--series-8);
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
 }

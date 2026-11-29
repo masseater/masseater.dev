@@ -11,6 +11,7 @@
     ".": "./src/app/index.ts",
     "./site-client": "./src/app/site-client.ts",
     "./site-server": "./src/app/site-server.ts",
+    "./site.css": "./src/app/site.css",
     "./sources.css": "./src/app/sources.css"
   },
   "dependencies": {

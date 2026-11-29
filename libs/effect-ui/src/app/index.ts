@@ -1,7 +1,19 @@
 /** @stability experimental */
+export { ApiKeyInput } from "#/shared/ui/api-key-input.ts";
+/** @stability experimental */
+export type { ApiKeyInputOptions } from "#/shared/ui/api-key-input.ts";
+/** @stability experimental */
 export { Button } from "#/shared/ui/button.ts";
 /** @stability experimental */
 export type { ButtonOptions } from "#/shared/ui/button.ts";
+/** @stability experimental */
+export { ButtonLink } from "#/shared/ui/button-link.ts";
+/** @stability experimental */
+export type { ButtonLinkOptions } from "#/shared/ui/button-link.ts";
+/** @stability experimental */
+export { FileButton } from "#/shared/ui/file-button.ts";
+/** @stability experimental */
+export type { FileButtonOptions } from "#/shared/ui/file-button.ts";
 export { EffectIsland } from "#/shared/ui/effect-island.tsx";
 /** @stability experimental */
 export { Heading } from "#/shared/ui/heading.ts";
@@ -15,6 +27,10 @@ export { Input } from "#/shared/ui/input.ts";
 export type { InputElement, InputOptions } from "#/shared/ui/input.ts";
 /** @stability experimental */
 export { NativeSelect } from "#/shared/ui/native-select.ts";
+/** @stability experimental */
+export { PageHeader } from "#/shared/ui/page-header.ts";
+/** @stability experimental */
+export type { PageHeaderOptions } from "#/shared/ui/page-header.ts";
 /** @stability experimental */
 export { PortfolioHeader } from "#/shared/ui/portfolio-header.ts";
 /** @stability experimental */
@@ -32,6 +48,10 @@ export {
 } from "#/shared/ui/table.ts";
 /** @stability experimental */
 export type { TableLabel } from "#/shared/ui/table.ts";
+/** @stability experimental */
+export { TitledSection } from "#/shared/ui/titled-section.ts";
+/** @stability experimental */
+export type { TitledSectionOptions } from "#/shared/ui/titled-section.ts";
 /** @stability experimental */
 export { metaOf, pageHead, pageTitleOf, siteHead } from "#/shared/lib/page-head.ts";
 /** @stability experimental */
