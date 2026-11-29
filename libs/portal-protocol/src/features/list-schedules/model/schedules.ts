@@ -14,6 +14,8 @@ export type ScheduleView = Readonly<{
   description: string;
   cron: string;
   timezone: string;
+  times: readonly string[];
+  weekdays: readonly number[];
   project: string | null;
   model: string | null;
   prompt: string;
@@ -22,6 +24,10 @@ export type ScheduleView = Readonly<{
   lastRun: ScheduleRun | null;
 }>;
 
+export type ScheduleDetail = ScheduleView &
+  Readonly<{ nextRuns: readonly number[]; runs: readonly ScheduleRun[] }>;
+
 export interface SchedulesRpc extends Rpc.WorkerEntrypointBranded {
   list: () => Promise<readonly ScheduleView[]>;
+  get: (id: string) => Promise<ScheduleDetail | null>;
 }

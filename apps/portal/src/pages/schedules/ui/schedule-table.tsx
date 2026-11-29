@@ -12,7 +12,8 @@ const LABEL = "定期タスク";
 
 const COLUMNS: readonly ColumnHeading[] = [
   { label: "名前" },
-  { label: "いつ", className: "w-36" },
+  { label: "何をするか" },
+  { label: "いつ", className: "w-52" },
   { label: "次回", className: "w-36" },
   { label: "前回", className: "w-56" },
   { label: "モデル", className: "w-36" },
