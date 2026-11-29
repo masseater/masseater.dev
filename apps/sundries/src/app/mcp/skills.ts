@@ -6,8 +6,8 @@ const SUNDRIES_BODY = `# Using the sundries tools
 ## Claude requests
 
 - Call \`send_to_claude\` to hand work to the owner's Claude Code project. It returns an id. Read the answer later with \`list_claude_replies\`; do not wait for it in the same turn.
-- Pass \`schedule\` instead of \`text\` to run a saved schedule now.
-- Call \`list_schedules\` before \`save_schedule\`. \`save_schedule\` creates a schedule from a new id, or changes only the fields you give. \`enabled: false\` stops it.
+- Pass \`schedule\` instead of \`text\` to run a defined schedule now.
+- \`list_schedules\` shows the schedules with their next and last runs. They are defined in \`apps/sundries/src/shared/config/schedules.ts\` in masseater.dev; change one by editing that file and deploying, not through a tool.
 
 ## Writing for the owner
 

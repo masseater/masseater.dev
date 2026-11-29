@@ -18,7 +18,6 @@ export type ScheduleView = Readonly<{
   model: string | null;
   prompt: string;
   enabled: boolean;
-  updatedAt: number;
   nextRun: number | null;
   lastRun: ScheduleRun | null;
 }>;
