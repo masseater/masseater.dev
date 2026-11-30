@@ -1,7 +1,7 @@
 import { Array as Arr, pipe } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 
-import { STEPS_PER_BEAT } from "#/entities/song/index.ts";
+import { STEPS_PER_BAR, STEPS_PER_BEAT } from "#/entities/song/index.ts";
 
 import { BARS, design, songs } from "./arrange.test.support.ts";
 import { arrange } from "./arrange.ts";
@@ -53,11 +53,6 @@ describe("arranging a medley from whole songs", () => {
     expect(plan.bars).toBe(BARS + ONE);
     expect(plan.hits).toContainEqual({ track: "Cymbal", bar: BARS, step: NONE, vel: END_CYMBAL });
   });
-
-  it("refuses sections that leave a gap", () => {
-    const gapped = { ...design(), bars: BARS + TWO };
-    expect(() => arrange(gapped, songs())).toThrow("ends at");
-  });
 });
 
 describe("the counter line of a guest block", () => {
@@ -70,5 +65,59 @@ describe("the counter line of a guest block", () => {
     );
     expect(Math.min(...starts)).toBeGreaterThanOrEqual(TWO * STEPS_PER_BEAT * STEPS_PER_BEAT);
     expect(plan.layers).toHaveLength(ONE);
+  });
+});
+
+const GAP_BARS = 2;
+const PICKUP_STEPS = 8;
+const GAP_AT = 4;
+const SECOND_AT = 6;
+const ORPHAN_AT = 20;
+
+describe("a table with gaps in its base row", () => {
+  const gapped = {
+    ...design(),
+    bars: SECOND_AT + GAP_AT,
+    blocks: [
+      { layer: 0, song: "first", srcBar: 0, bars: GAP_AT, at: 0, shift: 0 },
+      { layer: 0, song: "second", srcBar: 8, bars: GAP_AT, at: SECOND_AT, shift: -TWO },
+    ],
+  };
+  const arranged = arrange(gapped, songs());
+
+  it("says where it is silent", () => {
+    expect(arranged.problems).toContain("bars 5-6: no section, silent");
+  });
+
+  it("writes nothing into the gap but the closing hit and the pickup of the next part", () => {
+    const first = (GAP_AT + ONE) * STEPS_PER_BAR;
+    const last = (GAP_AT + GAP_BARS) * STEPS_PER_BAR - PICKUP_STEPS;
+    const inside = pipe(
+      TRACKS,
+      Arr.flatMap((track) => arranged.plan.notes[track]),
+      Arr.filter((note) => note.start >= first && note.start < last),
+    );
+    expect(inside).toStrictEqual([]);
+  });
+
+  it("starts the second part where the table puts it", () => {
+    const starts = pipe(
+      arranged.plan.songs,
+      Arr.map((song) => song.start),
+    );
+    expect(starts).toStrictEqual([NONE, SECOND_AT]);
+  });
+
+  it("leaves out a guest that has no section underneath", () => {
+    const orphaned = {
+      ...design(),
+      blocks: [
+        ...design().blocks,
+        { layer: 1, song: "third", srcBar: 16, bars: TWO, at: ORPHAN_AT, shift: NONE },
+      ],
+    };
+    expect(arrange(orphaned, songs()).problems).toContain(
+      "bar 21: third has no section underneath and is left out",
+    );
   });
 });

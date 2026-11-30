@@ -50,17 +50,24 @@ const clickedPlayMidi = TimelinePageDef.update("ClickedPlayMidi", (step) => {
   const design = midiDesign({ blocks: desk.value.work.blocks, bpm: step.props.project.bpm });
   const rendered = RenderMidi.make({ key: midiKey(design), design }).pipe(
     Command.match({
-      onSuccess: ({ key, problems }) => TimelinePageMessage.RenderedMidi({ key, problems }),
+      onSuccess: (done) => TimelinePageMessage.RenderedMidi(done),
       onFailure: (reason) => TimelinePageMessage.FailedMidi({ reason }),
     }),
   );
   return step.evolve({ building: true, note: "", problems: [] }).run(rendered);
 });
 
-const renderedMidi = TimelinePageDef.update("RenderedMidi", (step, { key, problems }) => {
+const builtNote = (built: number, reused: number): string =>
+  Bool.match(built === START, {
+    onFalse: () => `${built} 区間を作り直し、${reused} 区間は保存済みの音を使いました`,
+    onTrue: () => "",
+  });
+
+const renderedMidi = TimelinePageDef.update("RenderedMidi", (step, done) => {
   const from = barsToSeconds({ bars: step.model.from, bpm: step.props.project.bpm });
+  const { key, problems, built, reused } = done;
   return step
-    .evolve({ building: false, note: "", problems })
+    .evolve({ building: false, note: builtNote(built, reused), problems })
     .run(TogglePlayback.make({ id: TIMELINE_MIDI, clips: renderedClips({ key, from }) }));
 });
 

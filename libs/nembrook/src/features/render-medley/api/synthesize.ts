@@ -12,10 +12,8 @@ import { buildMidi, midiBytes } from "#/features/render-medley/api/build-midi.ts
 import { MASTER_LIMITER, limit } from "#/features/render-medley/lib/limiter.ts";
 import type { Channel, Stereo } from "#/features/render-medley/lib/limiter.ts";
 import type { Plan } from "#/features/render-medley/model/plan.ts";
+import { BLOCK, SAMPLE_RATE, TAIL_SECONDS } from "#/features/render-medley/model/units.ts";
 
-export const SAMPLE_RATE = 44_100;
-const TAIL_SECONDS = 3;
-const BLOCK = 128;
 const SLICE_BLOCKS = 344;
 const PAUSE_MILLIS = 1;
 const ONE = 1;
@@ -105,13 +103,23 @@ const fill = (
     return [target.left, target.right] as const;
   });
 
-const play = (bank: BasicSoundBank, midi: BasicMIDI): Effect.Effect<Stereo, RenderFailed> =>
+const play = (
+  bank: BasicSoundBank,
+  midi: BasicMIDI,
+  count: number,
+): Effect.Effect<Stereo, RenderFailed> =>
   Effect.gen(function* playMidi() {
     const synth = yield* startSynth(bank);
     const sequencer = startSequencer(synth, midi);
-    const count = Math.ceil(SAMPLE_RATE * (midi.duration + TAIL_SECONDS));
     return yield* fill(synth, sequencer, count);
   });
+
+export const renderWindow = (
+  bank: BasicSoundBank,
+  bytes: Uint8Array,
+  count: number,
+): Effect.Effect<Stereo, RenderFailed> =>
+  Effect.suspend(() => play(bank, BasicMIDI.fromArrayBuffer(arrayBufferOf(bytes)), count));
 
 export const loadBank = (soundFont: Uint8Array): Effect.Effect<BasicSoundBank, RenderFailed> =>
   Effect.try({
@@ -133,7 +141,7 @@ export const mixMedley = (
   Effect.gen(function* mixOne() {
     const bytes = midiBytes(buildMidi(plan, only));
     const midi = BasicMIDI.fromArrayBuffer(arrayBufferOf(bytes));
-    const played = yield* play(bank, midi);
+    const played = yield* play(bank, midi, Math.ceil(SAMPLE_RATE * (midi.duration + TAIL_SECONDS)));
     return {
       name: Option.getOrElse(only, () => MASTER),
       midi: bytes,

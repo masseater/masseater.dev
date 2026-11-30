@@ -9,7 +9,7 @@ import { SongDataSchema } from "#/entities/song/index.ts";
 import { renderInto } from "#/features/render-medley/api/render-into-store.ts";
 import { DesignSchema } from "#/features/render-medley/model/design.ts";
 import type { Songs } from "#/features/render-medley/model/sections.ts";
-import { RenderedAudio } from "#/shared/api/index.ts";
+import { ChunkCache, RenderedAudio } from "#/shared/api/index.ts";
 
 const SONGBOOK = "data.json";
 const SOUND_FONT = "audio/medley-gm.sf2.txt";
@@ -53,7 +53,12 @@ const fetchedBank = (client: HttpClient.HttpClient): Effect.Effect<BasicSoundBan
 /** @stability experimental */
 export class RenderMidi extends Command.Service<RenderMidi>()("render-medley/RenderMidi", {
   args: { key: Schema.String, design: DesignSchema },
-  success: Schema.Struct({ key: Schema.String, problems: Schema.Array(Schema.String) }),
+  success: Schema.Struct({
+    key: Schema.String,
+    problems: Schema.Array(Schema.String),
+    built: Schema.Int,
+    reused: Schema.Int,
+  }),
   error: Schema.String,
   mode: "switch",
 }) {
@@ -62,9 +67,10 @@ export class RenderMidi extends Command.Service<RenderMidi>()("render-medley/Ren
       const http = yield* HttpClient.HttpClient;
       const client = HttpClient.filterStatusOk(http);
       const audio = yield* RenderedAudio;
+      const chunks = yield* ChunkCache;
       const songs = yield* fetchedSongs(client).pipe(Effect.cached);
       const bank = yield* fetchedBank(client).pipe(Effect.cached);
-      const render = renderInto(audio);
+      const render = renderInto({ audio, chunks });
       return ({ key, design }): ReturnType<typeof render> => render({ key, design, songs, bank });
     }),
   );

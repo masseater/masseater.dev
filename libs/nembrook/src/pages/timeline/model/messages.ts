@@ -59,7 +59,12 @@ export const TimelinePageMessage = UiSchema.TaggedEnum({
   ClickedAddLayer: {},
   ClickedPlayAll: {},
   ClickedPlayMidi: {},
-  RenderedMidi: { key: Schema.String, problems: Schema.Array(Schema.String) },
+  RenderedMidi: {
+    key: Schema.String,
+    problems: Schema.Array(Schema.String),
+    built: Schema.Int,
+    reused: Schema.Int,
+  },
   FailedMidi: { reason: Schema.String },
   ClickedBar: { bar: Schema.Int },
   PressedBlock: { ...ID, ...POINT, button: Schema.Int },

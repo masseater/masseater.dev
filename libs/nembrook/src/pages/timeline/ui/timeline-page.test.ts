@@ -116,7 +116,7 @@ it.effect("arranges the whole table as MIDI, then plays it from the clicked bar"
         },
       },
     ]);
-    story.resolve(RenderMidi, { key: "design", problems: ["clash"] });
+    story.resolve(RenderMidi, { key: "design", problems: ["clash"], built: 0, reused: 3 });
     story.expectExact(TogglePlayback);
     expect(requested(story)).toMatchObject([
       { id: "timeline-midi", clips: [{ _tag: "Rendered", key: "design", from: 8 }] },
@@ -130,10 +130,10 @@ it.effect("shows why the MIDI could not be made", () =>
   Effect.gen(function* body() {
     const story = yield* opened;
     story.send(TimelinePageMessage.ClickedPlayMidi()).expectExact(RenderMidi);
-    story.fail(RenderMidi, "section first ends at 4, next starts at 5");
+    story.fail(RenderMidi, "no song data for first");
     expect(story.model).toMatchObject({
       building: false,
-      note: "section first ends at 4, next starts at 5",
+      note: "no song data for first",
     });
   }),
 );

@@ -627,6 +627,9 @@ catalogs:
     ical.js:
       specifier: 2.2.1
       version: 2.2.1
+    idb-keyval:
+      specifier: 6.3.0
+      version: 6.3.0
     jose:
       specifier: 6.2.18
       version: 6.2.18
@@ -4172,6 +4175,9 @@ importers:
       effect:
         specifier: catalog:stack
         version: 4.1.7
+      idb-keyval:
+        specifier: 'catalog:'
+        version: 6.3.0
       lucide:
         specifier: 'catalog:'
         version: 1.83.0

@@ -26,6 +26,7 @@
     "@r_masseater/masseater-utils": "catalog:",
     "@soundtouchjs/core": "catalog:",
     "effect": "catalog:stack",
+    "idb-keyval": "catalog:",
     "lucide": "catalog:",
     "spessasynth_core": "catalog:"
   },

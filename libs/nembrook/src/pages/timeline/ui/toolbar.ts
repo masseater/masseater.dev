@@ -20,7 +20,7 @@ const COPY = {
   all: "通して聴く",
   midi: "MIDI で通して聴く",
   building: "MIDI を作成中",
-  clashes: "ぶつかり",
+  clashes: "確認",
 } as const;
 
 const Clashes = ({

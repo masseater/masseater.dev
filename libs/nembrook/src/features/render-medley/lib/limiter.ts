@@ -1,5 +1,3 @@
-import { Boolean as Bool } from "effect";
-
 export type Channel = Float32Array<ArrayBuffer>;
 
 export type Stereo = readonly [Channel, Channel];
@@ -27,44 +25,62 @@ const reductionNeeded = (left: Channel, right: Channel, settings: LimiterSetting
   return need;
 };
 
-const levelAt = (need: Channel, index: number): number => need[index] ?? ONE;
-
-const startsBlock = (index: number, width: number): boolean => index % width === NONE;
-
 const prefixMinima = (need: Channel, width: number): Channel => {
   const minima = new Float32Array(need.length);
+  let running = ONE;
   for (let index = NONE; index < need.length; index += ONE) {
-    minima[index] = Bool.match(startsBlock(index, width), {
-      onFalse: () => Math.min(levelAt(minima, index - ONE), levelAt(need, index)),
-      onTrue: () => levelAt(need, index),
-    });
+    const level = need[index] ?? ONE;
+    if (index % width === NONE || level < running) {
+      running = level;
+    }
+    minima[index] = running;
   }
   return minima;
 };
 
 const suffixMinima = (need: Channel, width: number): Channel => {
   const minima = new Float32Array(need.length);
+  let running = ONE;
   for (let index = need.length - ONE; index >= NONE; index -= ONE) {
-    minima[index] = Bool.match(startsBlock(index + ONE, width) || index === need.length - ONE, {
-      onFalse: () => Math.min(levelAt(minima, index + ONE), levelAt(need, index)),
-      onTrue: () => levelAt(need, index),
-    });
+    const level = need[index] ?? ONE;
+    if ((index + ONE) % width === NONE || index === need.length - ONE || level < running) {
+      running = level;
+    }
+    minima[index] = running;
   }
   return minima;
 };
 
+interface Minima {
+  readonly need: Channel;
+  readonly prefix: Channel;
+  readonly suffix: Channel;
+  readonly lookahead: number;
+}
+
+const lowestAt = (minima: Minima, index: number): number => {
+  const width = minima.lookahead + ONE;
+  const end = Math.min(index + minima.lookahead, minima.need.length - ONE);
+  const own = Math.min(minima.need[index] ?? ONE, minima.suffix[index] ?? ONE);
+  if (Math.floor(index / width) === Math.floor(end / width)) {
+    return own;
+  }
+  return Math.min(own, minima.prefix[end] ?? ONE);
+};
+
 const windowMinimum = (need: Channel, lookahead: number): Channel => {
   const width = lookahead + ONE;
-  const prefix = prefixMinima(need, width);
-  const suffix = suffixMinima(need, width);
-  const last = need.length - ONE;
-  return need.map((level, index) => {
-    const end = Math.min(index + lookahead, last);
-    return Bool.match(Math.floor(index / width) === Math.floor(end / width), {
-      onFalse: () => Math.min(level, levelAt(suffix, index), levelAt(prefix, end)),
-      onTrue: () => Math.min(level, levelAt(suffix, index)),
-    });
-  });
+  const minima = {
+    need,
+    prefix: prefixMinima(need, width),
+    suffix: suffixMinima(need, width),
+    lookahead,
+  };
+  const minimum = new Float32Array(need.length);
+  for (let index = NONE; index < need.length; index += ONE) {
+    minimum[index] = lowestAt(minima, index);
+  }
+  return minimum;
 };
 
 const smoothed = (minimum: Channel, lookahead: number): Channel => {
@@ -80,8 +96,13 @@ const smoothed = (minimum: Channel, lookahead: number): Channel => {
   return gain;
 };
 
-const applied = (channel: Channel, gain: Channel, scale: number): Channel =>
-  Float32Array.from(channel, (value, index) => value * scale * (gain[index] ?? ONE));
+const applied = (channel: Channel, gain: Channel, scale: number): Channel => {
+  const out = new Float32Array(channel.length);
+  for (let index = NONE; index < channel.length; index += ONE) {
+    out[index] = (channel[index] ?? NONE) * scale * (gain[index] ?? ONE);
+  }
+  return out;
+};
 
 export const limit = (channels: Stereo, settings: LimiterSettings): Stereo => {
   const [left, right] = channels;

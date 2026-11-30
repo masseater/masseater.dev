@@ -12,6 +12,16 @@ export const TICKS_PER_QUARTER = 480;
 export const DRUMS = "Drums";
 
 const TICKS_PER_STEP = TICKS_PER_QUARTER / STEPS_PER_BEAT;
+
+export interface Timing {
+  readonly scale: number;
+  readonly lead: number;
+}
+
+export const NATURAL_TIMING: Timing = { scale: 1, lead: 0 };
+
+const tickOf = (step: number, timing: Timing): number =>
+  Math.round(step * TICKS_PER_STEP * timing.scale) + timing.lead;
 const DRUM_RELEASE = 30;
 const CENTRE = 8192;
 const CENTS = 100;
@@ -49,16 +59,16 @@ const tuneControls = (cents: number): readonly Control[] => {
   ];
 };
 
-const noteEvents = (note: PlannedNote): readonly TickEvent[] => {
-  const on = Math.round(note.start * TICKS_PER_STEP);
-  const off = Math.max(on + ONE, Math.round((note.start + note.len) * TICKS_PER_STEP));
+const noteEvents = (note: PlannedNote, timing: Timing): readonly TickEvent[] => {
+  const on = tickOf(note.start, timing);
+  const off = Math.max(on + ONE, tickOf(note.start + note.len, timing));
   return [
     { tick: on, on: true, pitch: note.pitch, velocity: note.vel },
     { tick: off, on: false, pitch: note.pitch, velocity: NONE },
   ];
 };
 
-const voiceTrack = (voice: Voice, notes: readonly PlannedNote[]): MidiTrack => ({
+const voiceTrack = (voice: Voice, notes: readonly PlannedNote[], timing: Timing): MidiTrack => ({
   name: voice.track,
   channel: voice.channel,
   program: voice.program,
@@ -71,19 +81,23 @@ const voiceTrack = (voice: Voice, notes: readonly PlannedNote[]): MidiTrack => (
       onTrue: () => [],
     }),
   ],
-  events: pipe(notes, Arr.flatMap(noteEvents), Arr.sortBy(byTime)),
+  events: pipe(
+    notes,
+    Arr.flatMap((note) => noteEvents(note, timing)),
+    Arr.sortBy(byTime),
+  ),
 });
 
-const drumEvents = (hit: DrumHit): readonly TickEvent[] => {
-  const on = Math.round((hit.bar * STEPS_PER_BAR + hit.step) * TICKS_PER_STEP);
+const drumEvents = (hit: DrumHit, timing: Timing): readonly TickEvent[] => {
+  const on = tickOf(hit.bar * STEPS_PER_BAR + hit.step, timing);
   const pitch = DRUM_NOTES[hit.track];
   return [
     { tick: on, on: true, pitch, velocity: hit.vel },
-    { tick: on + DRUM_RELEASE, on: false, pitch, velocity: NONE },
+    { tick: on + DRUM_RELEASE * timing.scale, on: false, pitch, velocity: NONE },
   ];
 };
 
-const drumTrack = (hits: readonly DrumHit[]): MidiTrack => ({
+const drumTrack = (hits: readonly DrumHit[], timing: Timing): MidiTrack => ({
   name: DRUMS,
   channel: DRUM_CHANNEL,
   program: DRUM_VOICE.program,
@@ -91,21 +105,29 @@ const drumTrack = (hits: readonly DrumHit[]): MidiTrack => ({
     { controller: CONTROLLER.bank, value: NONE },
     { controller: CONTROLLER.volume, value: DRUM_VOICE.volume },
   ],
-  events: pipe(hits, Arr.flatMap(drumEvents), Arr.sortBy(byTime)),
+  events: pipe(
+    hits,
+    Arr.flatMap((hit) => drumEvents(hit, timing)),
+    Arr.sortBy(byTime),
+  ),
 });
 
-export const midiTracks = (plan: Plan, only: Option.Option<string>): readonly MidiTrack[] => {
+export const midiTracks = (
+  plan: Plan,
+  only: Option.Option<string>,
+  timing: Timing = NATURAL_TIMING,
+): readonly MidiTrack[] => {
   const wanted = (name: string): boolean =>
     Option.match(only, { onNone: () => true, onSome: (chosen) => chosen === name });
   return [
     ...pipe(
       VOICES,
       Arr.filter((voice) => wanted(voice.track)),
-      Arr.map((voice) => voiceTrack(voice, plan.notes[voice.track])),
+      Arr.map((voice) => voiceTrack(voice, plan.notes[voice.track], timing)),
     ),
     ...Bool.match(wanted(DRUMS), {
       onFalse: () => [],
-      onTrue: () => [drumTrack(plan.hits)],
+      onTrue: () => [drumTrack(plan.hits, timing)],
     }),
   ];
 };
