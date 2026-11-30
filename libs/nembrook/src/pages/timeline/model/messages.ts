@@ -3,6 +3,7 @@ import type { Html } from "@effect/ui/html";
 import { Schema } from "effect";
 
 import { JOIN_KINDS, ProjectSchema } from "#/entities/project/index.ts";
+import { DesignSchema, RollSchema } from "#/features/render-medley/index.ts";
 
 export const FIELDS = ["src", "len", "shift", "at", "layer"] as const;
 
@@ -44,6 +45,7 @@ export const TimelinePageModel = Schema.Struct({
   building: Schema.Boolean,
   note: Schema.String,
   problems: Schema.Array(Schema.String),
+  roll: Schema.Array(RollSchema),
 });
 
 /** @stability experimental */
@@ -59,8 +61,21 @@ export const TimelinePageMessage = UiSchema.TaggedEnum({
   ClickedAddLayer: {},
   ClickedPlayAll: {},
   ClickedPlayMidi: {},
-  RenderedMidi: { key: Schema.String, problems: Schema.Array(Schema.String) },
+  RenderedMidi: {
+    key: Schema.String,
+    problems: Schema.Array(Schema.String),
+    roll: Schema.Array(RollSchema),
+    built: Schema.Int,
+    reused: Schema.Int,
+  },
   FailedMidi: { reason: Schema.String },
+  SettledTable: { key: Schema.String, design: DesignSchema },
+  PreparedMidi: {
+    problems: Schema.Array(Schema.String),
+    roll: Schema.Array(RollSchema),
+    built: Schema.Int,
+    reused: Schema.Int,
+  },
   ClickedBar: { bar: Schema.Int },
   PressedBlock: { ...ID, ...POINT, button: Schema.Int },
   MovedPointer: POINT,

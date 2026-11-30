@@ -15,6 +15,7 @@ export interface Checked {
   readonly hits: readonly DrumHit[];
   readonly harmony: Harmony;
   readonly bars: number;
+  readonly offset: number;
 }
 
 const unless = (holds: boolean, message: string): readonly string[] =>
@@ -32,7 +33,7 @@ const struck = (hits: readonly DrumHit[], track: DrumHit["track"], place: Place)
   );
 
 const barProblems = (checked: Checked, bar: number): readonly string[] => {
-  const label = `bar ${bar + ONE}`;
+  const label = `bar ${bar + checked.offset + ONE}`;
   const downbeat = bar * STEPS_PER_BAR;
   const bassed = pipe(
     checked.score.Bass,
@@ -75,5 +76,8 @@ export const problemsOf = (checked: Checked): readonly string[] => [
     TRACKS,
     Arr.flatMap((track) => noteProblems(checked.score, track)),
   ),
-  ...pipe(clashesOf(checked.score), Arr.map(clashLine)),
+  ...pipe(
+    clashesOf(checked.score),
+    Arr.map((clash) => clashLine(clash, checked.offset)),
+  ),
 ];

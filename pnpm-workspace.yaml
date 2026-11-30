@@ -234,6 +234,7 @@ catalog:
   "@fontsource/dotgothic16": 5.3.1
   "@soundtouchjs/core": 2.1.1
   spessasynth_core: 4.4.13
+  idb-keyval: 6.3.0
 catalogs:
   stack:
     "@distilled.cloud/cloudflare": 1.0.0-rc.20

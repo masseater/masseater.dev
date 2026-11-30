@@ -9,3 +9,5 @@ export type { Doc } from "./store.ts";
 export { WriteDocs } from "./write-docs.ts";
 export { RenderedAudio } from "./rendered-audio.ts";
 export type { Pcm, RenderedAudioShape } from "./rendered-audio.ts";
+export { ChunkCache } from "./chunk-cache.ts";
+export type { ChunkCacheShape } from "./chunk-cache.ts";

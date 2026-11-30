@@ -50,22 +50,60 @@ const clickedPlayMidi = TimelinePageDef.update("ClickedPlayMidi", (step) => {
   const design = midiDesign({ blocks: desk.value.work.blocks, bpm: step.props.project.bpm });
   const rendered = RenderMidi.make({ key: midiKey(design), design }).pipe(
     Command.match({
-      onSuccess: ({ key, problems }) => TimelinePageMessage.RenderedMidi({ key, problems }),
+      onSuccess: (done) => TimelinePageMessage.RenderedMidi(done),
       onFailure: (reason) => TimelinePageMessage.FailedMidi({ reason }),
     }),
   );
-  return step.evolve({ building: true, note: "", problems: [] }).run(rendered);
+  return step.evolve({ building: true, note: "", problems: [], roll: [] }).run(rendered);
 });
 
-const renderedMidi = TimelinePageDef.update("RenderedMidi", (step, { key, problems }) => {
+const builtNote = (built: number, reused: number): string =>
+  Bool.match(built === START, {
+    onFalse: () => `${built} 区間を作り直し、${reused} 区間は保存済みの音を使いました`,
+    onTrue: () => "",
+  });
+
+const renderedMidi = TimelinePageDef.update("RenderedMidi", (step, done) => {
   const from = barsToSeconds({ bars: step.model.from, bpm: step.props.project.bpm });
+  const { key, problems, built, reused, roll } = done;
   return step
-    .evolve({ building: false, note: "", problems })
+    .evolve({ building: false, note: builtNote(built, reused), problems, roll })
     .run(TogglePlayback.make({ id: TIMELINE_MIDI, clips: renderedClips({ key, from }) }));
 });
 
+const preparedNote = (built: number): string =>
+  Bool.match(built === START, {
+    onFalse: () => `${built} 区間の音を先に作りました`,
+    onTrue: () => "",
+  });
+
+const settledTable = TimelinePageDef.update("SettledTable", (step, { key, design }) => {
+  const idle = pipe(
+    AsyncResult.value(step.queries.playback),
+    Option.exists((playback) => !isActive({ playback, id: TIMELINE_MIDI })),
+  );
+  if (step.model.building || !idle) {
+    return step.model;
+  }
+  const prepared = RenderMidi.make({ key, design }).pipe(
+    Command.match({
+      onSuccess: (done) => TimelinePageMessage.PreparedMidi(done),
+      onFailure: (reason) => TimelinePageMessage.FailedMidi({ reason }),
+    }),
+  );
+  return step.run(prepared);
+});
+
+const preparedMidi = TimelinePageDef.update("PreparedMidi", (step, done) =>
+  step.evolve({
+    note: preparedNote(done.built),
+    problems: done.problems,
+    roll: done.roll,
+  }),
+);
+
 const failedMidi = TimelinePageDef.update("FailedMidi", (step, { reason }) =>
-  step.evolve({ building: false, note: reason, problems: [] }),
+  step.evolve({ building: false, note: reason, problems: [], roll: [] }),
 );
 
 const clickedBar = TimelinePageDef.update("ClickedBar", (step, { bar }) => {
@@ -96,6 +134,8 @@ export const transportUpdates = {
   ClickedPlayAll: clickedPlayAll,
   ClickedPlayMidi: clickedPlayMidi,
   RenderedMidi: renderedMidi,
+  SettledTable: settledTable,
+  PreparedMidi: preparedMidi,
   FailedMidi: failedMidi,
   ClickedBar: clickedBar,
 } as const;

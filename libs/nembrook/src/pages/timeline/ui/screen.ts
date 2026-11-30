@@ -8,6 +8,7 @@ import { boardOf } from "./board.ts";
 import type { Sheet } from "./board.ts";
 import { Grid } from "./grid.ts";
 import { Panel } from "./panel.ts";
+import { Preparation } from "./prepare-mount.ts";
 import { Toolbar } from "./toolbar.ts";
 
 /** @stability experimental */
@@ -20,5 +21,6 @@ export const TimelineScreen = (sheet: Sheet): HtmlElement<TimelineMessage, "main
     Toolbar({ html, model: sheet.model, playback: sheet.playback, songs }),
     Grid(board),
     Option.toArray(Panel(board)),
+    Option.toArray(Preparation(sheet)),
   );
 };

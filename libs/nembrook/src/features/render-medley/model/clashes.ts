@@ -105,5 +105,5 @@ export const clashesOf = (score: Score): readonly Clash[] => {
   ];
 };
 
-export const clashLine = (clash: Clash): string =>
-  `bar ${Math.floor(clash.at / STEPS_PER_BAR) + ONE}: ${clash.first} against ${clash.second} for ${roundStep(clash.steps)} steps`;
+export const clashLine = (clash: Clash, offset: number): string =>
+  `bar ${Math.floor(clash.at / STEPS_PER_BAR) + offset + ONE}: ${clash.first} against ${clash.second} for ${roundStep(clash.steps)} steps`;

@@ -9,3 +9,6 @@ export const STEP_EPSILON = 1e-6;
 export const THREE = 3;
 export const FIVE = 5;
 export const SEVEN = 7;
+export const SAMPLE_RATE = 44_100;
+export const BLOCK = 128;
+export const TAIL_SECONDS = 3;

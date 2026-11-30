@@ -11,10 +11,11 @@ import {
   WatchPlayback,
 } from "#/features/preview-audio/index.ts";
 import { RenderMidi } from "#/features/render-medley/index.ts";
-import { Claude, RenderedAudio, Store, WriteDocs } from "#/shared/api/index.ts";
+import { ChunkCache, Claude, RenderedAudio, Store, WriteDocs } from "#/shared/api/index.ts";
 
 const platform = Layer.mergeAll(Layer.provideMerge(Store.live, Claude.layer), Player.live).pipe(
   Layer.provideMerge(RenderedAudio.layer),
+  Layer.provideMerge(ChunkCache.browser),
 );
 
 /** @stability experimental */
