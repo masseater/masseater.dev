@@ -1,15 +1,10 @@
-import { failedAt } from "@masseater.dev/mcp-tool-call";
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
-import { Array as Arr, Cron, DateTime, Effect, Option, Result, pipe } from "effect";
+import type { QueuedSlot } from "@masseater.dev/exposure-protocol/claude-requests";
+import { Array as Arr, Cron, DateTime, Option, Result, pipe } from "effect";
 
 import { SCHEDULES } from "#/shared/config/index.ts";
 import type { ScheduleDefinition } from "#/shared/config/index.ts";
 
-import type { NewRequest } from "./claude-requests.ts";
-
 export type Schedule = ScheduleDefinition;
-
-const failed = failedAt("schedules");
 
 export const cronOf = (schedule: Schedule): Option.Option<Cron.Cron> =>
   Result.getSuccess(Cron.parse(schedule.cron, schedule.timezone));
@@ -61,21 +56,15 @@ export const requestOf = ({
   schedule,
   slot,
   sender,
-}: Readonly<{ schedule: Schedule; slot: Option.Option<number>; sender: string }>): NewRequest => ({
+}: Readonly<{ schedule: Schedule; slot: Option.Option<number>; sender: string }>): QueuedSlot => ({
   text: textOf(schedule, slot),
   sender,
-  project: Option.fromNullishOr(schedule.project),
-  scheduleId: Option.some(schedule.id),
-  slot,
+  project: Option.getOrNull(Option.fromNullishOr(schedule.project)),
+  scheduleId: schedule.id,
+  slot: Option.getOrNull(slot),
 });
 
 export const enabledSchedules: readonly Schedule[] = pipe(
   SCHEDULES,
   Arr.filter((schedule) => schedule.enabled),
 );
-
-export const findSchedule = (id: string): Effect.Effect<Schedule, UpstreamFailed> =>
-  Arr.findFirst(SCHEDULES, (schedule) => schedule.id === id).pipe(
-    Effect.fromOption,
-    Effect.mapError(() => failed(`no schedule ${id}`)),
-  );

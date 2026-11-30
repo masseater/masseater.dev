@@ -20,3 +20,15 @@ it("id は重ならない", () => {
   );
   expect(Arr.dedupe(ids)).toStrictEqual(ids);
 });
+
+const SHAPE =
+  /^目的：[^\n]+\n読むもの：[^\n]+\nやること：[^\n]+\n報告：[^\n]+\n完了：[^\n]+このスレッドが resolve されている。$/u;
+
+it("指示文はすべて、目的、読むもの、やること、報告、完了の 5 行の型に沿う", () => {
+  const off = pipe(
+    SCHEDULES,
+    Arr.filter(({ prompt }) => !SHAPE.test(prompt)),
+    Arr.map(({ id }) => id),
+  );
+  expect(off).toStrictEqual([]);
+});

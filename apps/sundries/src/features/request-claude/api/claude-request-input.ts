@@ -1,12 +1,13 @@
-import { Predicate, Schema } from "effect";
-
-import { ScheduleId, Slug } from "#/shared/config/index.ts";
+import { Schema } from "effect";
 
 const MAX_TEXT = 65_536;
 const MAX_REQUEST = 60_000;
 const FIRST_ID = 1;
 const BEFORE_FIRST = 0;
 const HTTPS = /^https:\/\//u;
+const SLUG = /^[a-z0-9][a-z0-9-]{0,39}$/u;
+
+const Slug = Schema.String.check(Schema.isPattern(SLUG));
 
 const LongText = Schema.NonEmptyString.check(Schema.isMaxLength(MAX_TEXT));
 
@@ -23,22 +24,12 @@ const Project = Slug.annotate({
     "The claude.ai project whose receiver routine was registered under this name. Omit for the project registered without a name",
 });
 
-const exactlyOne = ({ text, schedule }: Readonly<{ text?: string; schedule?: string }>): boolean =>
-  Predicate.isUndefined(text) !== Predicate.isUndefined(schedule);
-
 export const SendInput = Schema.Struct({
-  text: Schema.optionalKey(
-    RequestText.annotate({
-      description: "Read as the request as is. Read the reply with list_claude_replies",
-    }),
-  ),
-  schedule: Schema.optionalKey(
-    ScheduleId.annotate({ description: "Run this schedule now instead of sending text" }),
-  ),
+  text: RequestText.annotate({
+    description: "Read as the request as is. Read the reply with list_claude_replies",
+  }),
   project: Schema.optionalKey(Project),
-}).check(
-  Schema.makeFilter((input) => exactlyOne(input) || "give exactly one of text and schedule"),
-);
+});
 
 export const TakeInput = Schema.Struct({ project: Schema.optionalKey(Project) });
 
@@ -54,7 +45,7 @@ export const ListInput = Schema.Struct({
       description: "Omit for the newest 50; otherwise the 50 after this id, oldest first",
     }),
   ),
-  schedule: Schema.optionalKey(ScheduleId.annotate({ description: "Only this schedule's runs" })),
+  schedule: Schema.optionalKey(Slug.annotate({ description: "Only this schedule's runs" })),
 });
 
 export const RoutineInput = Schema.Struct({
@@ -67,5 +58,3 @@ export const RoutineInput = Schema.Struct({
   }),
   project: Schema.optionalKey(Project),
 });
-
-export const ListSchedulesInput = Schema.Struct({});
