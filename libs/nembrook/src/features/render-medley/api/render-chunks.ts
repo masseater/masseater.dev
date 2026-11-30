@@ -49,7 +49,7 @@ const piece = ([left, right]: Stereo, skip: number, length: number): Stereo => [
   right.slice(skip, skip + length),
 ];
 
-interface Job {
+export interface Job {
   readonly plan: Plan;
   readonly bank: Effect.Effect<BasicSoundBank, string>;
   readonly cache: ChunkCacheShape;
