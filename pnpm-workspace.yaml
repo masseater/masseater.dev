@@ -223,10 +223,10 @@ catalog:
   "@types/dom-speech-recognition": 0.0.12
   oauth4webapi: 3.8.9
   agents: 0.34.1
-  "@earendil-works/pi-ai": 1.6.1
-  "@earendil-works/pi-durable": 1.6.1
-  "@earendil-works/pi-schema": 1.6.1
-  "@earendil-works/chord": 1.6.1
+  "@earendil-works/pi-ai": 1.7.0
+  "@earendil-works/pi-durable": 1.7.0
+  "@earendil-works/pi-schema": 1.7.0
+  "@earendil-works/chord": 1.7.0
   "@types/sshpk": 1.17.5
   sshpk: 1.18.0
   dejavu-fonts-ttf: 2.37.3
