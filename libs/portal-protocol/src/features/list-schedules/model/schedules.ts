@@ -23,7 +23,6 @@ const scheduleFields = {
   project: Schema.NullOr(Schema.String),
   model: Schema.NullOr(Schema.String),
   prompt: Schema.String,
-  enabled: Schema.Boolean,
   nextRun: Schema.NullOr(Schema.Finite),
   lastRun: Schema.NullOr(ScheduleRunSchema),
 };

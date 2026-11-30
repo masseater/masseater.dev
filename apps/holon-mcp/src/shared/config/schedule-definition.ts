@@ -32,7 +32,6 @@ export const ScheduleFields = Schema.Struct({
   project: Schema.optionalKey(Slug),
   model: Schema.optionalKey(Schema.NonEmptyString),
   prompt: Schema.NonEmptyString.check(Schema.isMaxLength(MAX_PROMPT)),
-  enabled: Schema.Boolean,
 });
 
 export type ScheduleDefinition = typeof ScheduleFields.Type;

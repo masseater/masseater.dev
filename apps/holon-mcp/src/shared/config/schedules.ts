@@ -23,7 +23,6 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
         "日本語 2000 字以内の報告を、このスレッドとコーディネーターに同じ文面で送る。何も見つからなければ 1 行にする。",
       done: "報告を送り、この実行で開いた PR がすべてマージかクローズされ、このスレッドが resolve されている。",
     }),
-    enabled: true,
   },
   {
     id: "dependency-updates",
@@ -40,7 +39,6 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
       report: "マージ・リリースした PR と、残した PR とその理由を、このスレッドに日本語で書く。",
       done: "浮いている PR と更新 PR がすべてマージとリリースを終えるか、残した理由が報告に書かれ、このスレッドが resolve されている。",
     }),
-    enabled: true,
   },
   {
     id: "integrated-audit",
@@ -59,7 +57,6 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
         "直すことを担当スレッドへの具体的な指示にして、日本語 2000 字以内でコーディネーターに送り、同じ文面をこのスレッドに書く。何も無ければ 1 行にする。",
       done: "直すことがすべてコーディネーターに届き、このスレッドが resolve されている。",
     }),
-    enabled: true,
   },
   {
     id: "marketplace-install-check",
@@ -77,7 +74,6 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
         "結果をこのスレッドに 1 行で書く。情報源が読めないときと、どこからも入っていないときだけ、コーディネーターにも 1 行送る。",
       done: "結果の 1 行が書かれ、このスレッドが resolve されている。",
     }),
-    enabled: true,
   },
   {
     id: "med-db-daily-import",
@@ -95,7 +91,6 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
         "足した件数と、足すか結び付けた動画の contentId とタイトルを、このスレッドに書く。何も無ければ「新着なし」の 1 行にする。",
       done: "期間中の動画がすべてメドDB にちょうど 1 行ずつあり、このスレッドが resolve されている。",
     }),
-    enabled: true,
   },
   {
     id: "memory-tidy",
@@ -111,7 +106,6 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
         "索引の前後の大きさと、まとめたものと消したものを、このスレッドに 1 行で書く。コーディネーターには送らない。",
       done: "重複、終わった項目、切れたリンク、4 KB を超えるノートが無く、このスレッドが resolve されている。",
     }),
-    enabled: true,
   },
   {
     id: "project-checklist",
@@ -132,7 +126,6 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
         "不十分 1 件ごとに、日本語 2000 字以内でコーディネーターに送る。このスレッドには、送った不十分か、全リポジトリが全項目を満たしていたことを 1 行で書き、未チェックがあれば行の先頭に書く。",
       done: "全リポジトリの全項目が判定され、不十分がすべて仕組みの直しとともにコーディネーターに届き、このスレッドが resolve されている。",
     }),
-    enabled: true,
   },
   {
     id: "push-idle-threads",
@@ -149,7 +142,6 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
         "転送か引き継ぎが要るスレッドがあるときだけ、コーディネーターに送る。持ち主には報告しない。",
       done: "未 resolve のスレッドがすべて、作業中、持ち主待ち、起こされる予定のある待ちのどれかにあり、このスレッドが resolve されている。",
     }),
-    enabled: true,
   },
   {
     id: "security-check",
@@ -167,7 +159,6 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
         "新しく見つかったものを日本語 2000 字以内でコーディネーターに送り、同じ文面をこのスレッドに書く。何も無ければ 1 行にする。",
       done: "新しく見つかったものがすべてコーディネーターに届き、このスレッドが resolve されている。",
     }),
-    enabled: true,
   },
   {
     id: "simplify-mechanisms",
@@ -183,25 +174,9 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
       sources: "main にある各仕組みの今の姿。前回の実行以降に足されたものから先に読む。",
       work: "simplify-mechanisms スキルを実行する。",
       report:
-        "見つけたもの（最大 3 件）を 1 件ずつ、日本語 2000 字以内でコーディネーターに送る。このスレッドには、見つけたものか、何も簡単にできなかったことを 1 行で書く。",
+        "見つけたものをすべて 1 件ずつ、日本語 2000 字以内でコーディネーターに送る。このスレッドには、見つけたものか、何も簡単にできなかったことを 1 行で書く。",
       done: "見つけたものがすべて根拠とともにコーディネーターに届き、このスレッドが resolve されている。",
     }),
-    enabled: true,
-  },
-  {
-    id: "smoke-test",
-    name: "疎通確認",
-    description: "定期タスクの経路が本番で動くかを 1 回だけ確かめる",
-    cron: "45 23 * * *",
-    timezone: JST,
-    prompt: promptOf({
-      purpose: "定期タスクの経路が本番で動くかを確かめる。",
-      sources: "この依頼の本文だけ。",
-      work: "作業はしない。",
-      report: "この依頼に reply_to_request で「ok」と返信する。",
-      done: "返信が送られ、このスレッドが resolve されている。",
-    }),
-    enabled: false,
   },
   {
     id: "weekly-review",
@@ -220,6 +195,5 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
         "記録を書いたら、https://portal.masseater.dev/weeks へのリンクをこのスレッドに 1 行で書く。",
       done: "その週の記録が watashi に書かれ、このスレッドが resolve されている。",
     }),
-    enabled: true,
   },
 ];

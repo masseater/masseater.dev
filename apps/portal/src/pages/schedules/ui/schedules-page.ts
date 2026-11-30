@@ -19,7 +19,6 @@ import {
   dayLabelOf,
   minuteOf,
   modelLabelOf,
-  stateLabelOf,
   timesLabelOf,
 } from "#/entities/schedule/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
@@ -39,7 +38,6 @@ const COLUMNS: readonly ColumnHeading[] = [
   { label: "次回", className: "w-36" },
   { label: "前回", className: "w-56" },
   { label: "モデル", className: "w-36" },
-  { label: "状態", className: "w-16" },
 ];
 
 const Subline = <Msg>(html: Html.H<Msg>, text: string): HtmlElement<Msg, "p"> =>
@@ -106,8 +104,6 @@ const ScheduleRow = <Msg>({
   ];
   return TableRow(html)
     .key(schedule.id)
-    .class("data-[on=false]:opacity-60")
-    .attr("data-on", String(schedule.enabled))
     .children(
       NameCell({ html, schedule }),
       TableCell(html).class("whitespace-normal").children(schedule.description),
@@ -115,7 +111,6 @@ const ScheduleRow = <Msg>({
       TableCell(html).class("tabular-nums").children(nextOf(schedule)),
       TableCell(html).children(LastRun({ html, run: schedule.lastRun })),
       TableCell(html).class("font-mono text-xs").children(modelLabelOf(schedule)),
-      TableCell(html).children(stateLabelOf(schedule)),
     );
 };
 
