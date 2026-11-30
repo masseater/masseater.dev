@@ -15,3 +15,5 @@ export const MED_DB_PUBLISHED_PATHS = pipe(
   Arr.prepend(`http.request.uri.path in {"/" "/index.html" "/robots.txt" "/search"}`),
   Arr.join(" or "),
 );
+
+export const MED_DB_STATIC_PATHS = `(${MED_DB_PUBLISHED_PATHS}) or starts_with(http.request.uri.path, "/app/")`;
