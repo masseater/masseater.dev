@@ -1,1 +1,1 @@
-export { arrangeFrom, requirePassing, writeRender } from "./api/render-files.ts";
+export { RenderMidi } from "./api/render-midi.ts";

@@ -1,0 +1,29 @@
+import { expect, it } from "@effect/vitest";
+import { Effect, Option } from "effect";
+
+import { RenderedAudio } from "./rendered-audio.ts";
+import type { Pcm } from "./rendered-audio.ts";
+
+const SAMPLE_RATE = 44_100;
+const LENGTH = 4;
+const LEVEL = { old: 0.1, latest: 0.2 } as const;
+
+const pcm = (level: number): Pcm => ({
+  sampleRate: SAMPLE_RATE,
+  left: new Float32Array(LENGTH).fill(level),
+  right: new Float32Array(LENGTH).fill(level),
+});
+
+it.layer(RenderedAudio.layer)("the store of rendered audio", (layered) => {
+  layered.effect("keeps only the audio that was rendered last", () =>
+    Effect.gen(function* body() {
+      const audio = yield* RenderedAudio;
+      yield* audio.put({ key: "old", audio: pcm(LEVEL.old) });
+      yield* audio.put({ key: "new", audio: pcm(LEVEL.latest) });
+      const old = yield* audio.get("old");
+      const latest = yield* audio.get("new");
+      expect(Option.isNone(old)).toBe(true);
+      expect(Option.isSome(latest)).toBe(true);
+    }),
+  );
+});

@@ -7,3 +7,5 @@ export { Store } from "./store.ts";
 export type { Doc } from "./store.ts";
 /** @stability experimental */
 export { WriteDocs } from "./write-docs.ts";
+export { RenderedAudio } from "./rendered-audio.ts";
+export type { Pcm, RenderedAudioShape } from "./rendered-audio.ts";

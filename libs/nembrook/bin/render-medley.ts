@@ -3,7 +3,7 @@ import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Effect } from "effect";
 import { Command, Flag } from "effect/cli";
 
-import { arrangeFrom, requirePassing, writeRender } from "#/features/render-medley/index.ts";
+import { arrangeFrom, requirePassing, writeRender } from "#/features/render-medley/index.server.ts";
 
 const command = Command.make(
   "render-medley",

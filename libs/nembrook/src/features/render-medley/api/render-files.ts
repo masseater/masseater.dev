@@ -69,6 +69,7 @@ const readSongs = Effect.fn("medley.readSongs")(function* readSongs(
   return new Map(loaded);
 });
 
+/** @stability experimental */
 export const arrangeFrom = Effect.fn("medley.arrangeFrom")(function* arrangeFrom(job: RenderJob) {
   const fileSystem = yield* FileSystem.FileSystem;
   const text = yield* fileSystem.readFileString(job.design);
@@ -120,6 +121,7 @@ const renderAll = Effect.fn("medley.renderAll")(function* renderAll(
   );
 });
 
+/** @stability experimental */
 export const writeRender = Effect.fn("medley.write")(function* writeRender(
   job: RenderJob,
   arranged: Arranged,

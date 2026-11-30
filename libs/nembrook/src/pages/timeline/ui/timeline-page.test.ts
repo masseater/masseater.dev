@@ -3,6 +3,7 @@ import { expect, it } from "@effect/vitest";
 import { Effect } from "effect";
 
 import { TogglePlayback } from "#/features/preview-audio/index.ts";
+import { RenderMidi } from "#/features/render-medley/index.ts";
 import {
   Selection,
   TimelinePageEvents,
@@ -17,6 +18,7 @@ const PRESS = { id: "b", x: 100, y: 100, button: 0 } as const;
 const RELEASE = { x: 144, y: 146 } as const;
 const START = { bar: 4 } as const;
 const TOP = 0;
+const ONE = 1;
 
 it.effect("puts four bars of the hottest part after the last block and selects them", () =>
   Effect.gen(function* body() {
@@ -93,5 +95,55 @@ it.effect("starts listening from the clicked bar and from the top when it is cli
     expect(story.model.from).toBe(START.bar);
     story.send(TimelinePageMessage.ClickedBar(START));
     expect(story.model.from).toBe(TOP);
+  }),
+);
+
+it.effect("arranges the whole table as MIDI, then plays it from the clicked bar", () =>
+  Effect.gen(function* body() {
+    const story = yield* opened;
+    story.send(TimelinePageMessage.ClickedBar(START)).send(TimelinePageMessage.ClickedPlayMidi());
+    story.expectExact(RenderMidi);
+    expect(story.model.building).toBe(true);
+    expect(requested(story)).toMatchObject([
+      {
+        design: {
+          bpm: 120,
+          bars: 8,
+          blocks: [
+            { song: "first", at: 0, bars: 4, shift: 0 },
+            { song: "raised", at: 4, bars: 4, shift: -3 },
+          ],
+        },
+      },
+    ]);
+    story.resolve(RenderMidi, { key: "design", problems: ["clash"] });
+    story.expectExact(TogglePlayback);
+    expect(requested(story)).toMatchObject([
+      { id: "timeline-midi", clips: [{ _tag: "Rendered", key: "design", from: 8 }] },
+    ]);
+    expect(story.model).toMatchObject({ building: false, note: "", problems: ["clash"] });
+    story.resolve(TogglePlayback, Component.noop);
+  }),
+);
+
+it.effect("shows why the MIDI could not be made", () =>
+  Effect.gen(function* body() {
+    const story = yield* opened;
+    story.send(TimelinePageMessage.ClickedPlayMidi()).expectExact(RenderMidi);
+    story.fail(RenderMidi, "section first ends at 4, next starts at 5");
+    expect(story.model).toMatchObject({
+      building: false,
+      note: "section first ends at 4, next starts at 5",
+    });
+  }),
+);
+
+it.effect("ignores a second press while the MIDI is being made", () =>
+  Effect.gen(function* body() {
+    const story = yield* opened;
+    story.send(TimelinePageMessage.ClickedPlayMidi()).expectExact(RenderMidi);
+    story.send(TimelinePageMessage.ClickedPlayMidi());
+    expect(requested(story)).toHaveLength(ONE);
+    story.fail(RenderMidi, "stopped");
   }),
 );

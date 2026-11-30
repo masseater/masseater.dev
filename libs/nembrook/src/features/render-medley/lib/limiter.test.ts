@@ -13,7 +13,7 @@ const SPIKE_AT = 2000;
 const TOLERANCE = 1e-6;
 const DIGITS = 5;
 
-const flat = (level: number): Float32Array => new Float32Array(LENGTH).fill(level);
+const flat = (level: number): Float32Array<ArrayBuffer> => new Float32Array(LENGTH).fill(level);
 
 const peakOf = (channel: Float32Array): number => {
   let peak = NONE;
