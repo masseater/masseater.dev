@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 
-import { BASE_PATH, PAGES } from "#/shared/config/site.ts";
+import { BASE_PATH, PAGES } from "./site.ts";
 
 const UNTYPED_INPUTS = [
   "keydown",
