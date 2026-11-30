@@ -2624,6 +2624,7 @@
           if (dragG) dragG.gain.setTargetAtTime(0.055 * Math.min(1, d / 50), AC.currentTime, 0.03);
         }
         cv.addEventListener("pointerdown", (e) => {
+          if (!(e instanceof PointerEvent)) return;
           const [x, y] = toL(e);
           PTS.set(e.pointerId, { x, y });
           ptr.x = x;
@@ -2637,6 +2638,7 @@
           e.preventDefault();
         });
         cv.addEventListener("pointermove", (e) => {
+          if (!(e instanceof PointerEvent)) return;
           const [x, y] = toL(e),
             p = PTS.get(e.pointerId);
           if (p) {
@@ -2649,6 +2651,7 @@
           ptr.on = 1;
         });
         const lift = (e) => {
+          if (!(e instanceof PointerEvent)) return;
           PTS.delete(e.pointerId);
           if (e.pointerType !== "mouse" || e.type === "pointerleave") ptr.on = PTS.size ? 1 : 0;
         };

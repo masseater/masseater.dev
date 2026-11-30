@@ -1600,6 +1600,7 @@
           }
         }
         function pointerDown(e) {
+          if (!(e instanceof PointerEvent)) return;
           try {
             view.setPointerCapture(e.pointerId);
           } catch (err) {}
@@ -1619,6 +1620,7 @@
           e.preventDefault();
         }
         function pointerMove(e) {
+          if (!(e instanceof PointerEvent)) return;
           const [nx, ny] = toPaint(e);
           ptr.x = nx;
           ptr.y = ny;
@@ -1708,7 +1710,7 @@
         window.addEventListener("pointerup", pointerUp);
         window.addEventListener("pointercancel", pointerUp);
         window.addEventListener("keydown", (e) => {
-          if (e.metaKey || e.ctrlKey || e.altKey) return;
+          if (!(e instanceof KeyboardEvent) || e.metaKey || e.ctrlKey || e.altKey) return;
           const k = e.key.toLowerCase();
           if (k === "n" || k === " ") {
             e.preventDefault();
