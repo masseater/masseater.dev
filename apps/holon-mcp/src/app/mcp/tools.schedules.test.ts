@@ -2,39 +2,16 @@ import { expect, it } from "@effect/vitest";
 import type { ScheduleDetail } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Cron, DateTime, Effect, Option, Schema, String as Str, pipe } from "effect";
 import { TestClock } from "effect/testing";
-import { afterAll, beforeEach } from "vite-plus/test";
+import { beforeEach } from "vite-plus/test";
 
-import {
-  dispatchSchedules,
-  provideRequests,
-  scheduleDetail,
-} from "#/features/request-claude/index.ts";
+import { dispatchSchedules, provideRuns, scheduleDetail } from "#/features/run-schedules/index.ts";
 import { SCHEDULES } from "#/shared/config/index.ts";
 
-import {
-  bindings,
-  call,
-  closeDatabase,
-  resetDatabase,
-  value,
-  wakes,
-} from "./claude-request-tools.test.support.ts";
+import { bindings, queue, resetQueue, toolValue } from "./tools.test.support.ts";
 
-beforeEach(() => {
-  wakes.outcome = "fired";
-  wakes.count = 0;
-  wakes.projects = [];
-  return Effect.runPromise(resetDatabase);
-});
-afterAll(() => Effect.runPromise(closeDatabase));
-
-const OWNER = "claude-code";
+beforeEach(resetQueue);
 
 const MINUTE = 60_000;
-
-const ONE = 1;
-
-const NOTHING = 0;
 
 const MEMORY_TIDY = "memory-tidy";
 
@@ -55,19 +32,6 @@ const definition = (id: string): (typeof SCHEDULES)[number] =>
     Option.getOrThrow,
   );
 
-const Row = Schema.Struct({
-  id: Schema.Int,
-  text: Schema.String,
-  sender: Schema.String,
-  project: Schema.NullOr(Schema.String),
-  scheduleId: Schema.NullOr(Schema.String),
-  slot: Schema.NullOr(Schema.Int),
-});
-
-type Request = typeof Row.Type;
-
-const decodeRows = Schema.decodeUnknownEffect(Schema.Struct({ requests: Schema.Array(Row) }));
-
 const View = Schema.Struct({
   id: Schema.String,
   enabled: Schema.Boolean,
@@ -77,24 +41,7 @@ const View = Schema.Struct({
 
 const decodeViews = Schema.decodeUnknownEffect(Schema.Struct({ schedules: Schema.Array(View) }));
 
-const owner = value(OWNER);
-
-const tryAs = call(OWNER);
-
-const take: Effect.Effect<readonly Request[]> = owner("take_claude_requests")({}).pipe(
-  Effect.flatMap(decodeRows),
-  Effect.map(({ requests }) => requests),
-  Effect.orDie,
-);
-
-type Dispatched = Readonly<{ queued: number; woken: readonly string[] }>;
-
-const dispatch: Effect.Effect<Dispatched> = bindings.pipe(
-  Effect.flatMap((found) => dispatchSchedules.pipe(provideRequests(found))),
-  Effect.orDie,
-);
-
-const views = owner("list_schedules")({}).pipe(
+const views = toolValue("list_schedules").pipe(
   Effect.flatMap(decodeViews),
   Effect.map(({ schedules }) => schedules),
   Effect.orDie,
@@ -135,66 +82,70 @@ it.effect("次の実行時刻は、定義の時間帯で読んだ cron になる
   }),
 );
 
-it.effect("send_to_claude に定義の id を渡すと、その定義の依頼をいま積む", () =>
-  Effect.gen(function* runNow() {
-    yield* owner("send_to_claude")({ schedule: MEMORY_TIDY });
-    const taken = yield* take;
-    expect(taken).toMatchObject([{ scheduleId: MEMORY_TIDY, sender: OWNER }]);
+const dispatchRun = dispatchSchedules.pipe(provideRuns(bindings));
+
+const dispatchAt = (at: number): Effect.Effect<unknown> =>
+  TestClock.setTime(at).pipe(Effect.andThen(dispatchRun), Effect.orDie);
+
+it.effect("毎分の配りは、直近 10 分に時刻の来た枠を定義の指示文とともに渡す", () =>
+  Effect.gen(function* dispatched() {
+    yield* dispatchAt(nextSlot + MINUTE);
+    const mine = pipe(
+      queue.slots,
+      Arr.filter(({ scheduleId }) => scheduleId === MEMORY_TIDY),
+    );
+    expect(mine).toMatchObject([{ scheduleId: MEMORY_TIDY, slot: nextSlot, sender: "schedule" }]);
     expect(
       pipe(
-        taken,
+        mine,
         Arr.every(({ text }) => Str.includes(memoryTidy.prompt)(text)),
       ),
     ).toBe(true);
-    expect(wakes.count).toBe(ONE);
   }),
 );
 
-it.effect("text と schedule は片方だけ受け付け、無い定義は受け付けない", () =>
-  Effect.gen(function* exclusive() {
-    const both = yield* tryAs("send_to_claude")({ text: "a", schedule: MEMORY_TIDY });
-    const neither = yield* tryAs("send_to_claude")({});
-    const missing = yield* tryAs("send_to_claude")({ schedule: "nothing" });
-    expect([both.isError, neither.isError, missing.isError]).toStrictEqual([true, true, true]);
+it.effect("止めた定義の枠は渡さない", () =>
+  Effect.gen(function* skipped() {
+    const stopped = definition(STOPPED);
+    const slot = Cron.next(Cron.parseUnsafe(stopped.cron, stopped.timezone)).getTime();
+    yield* dispatchAt(slot + MINUTE);
+    const queued = pipe(
+      queue.slots,
+      Arr.filter(({ scheduleId }) => scheduleId === STOPPED),
+    );
+    expect(queued).toStrictEqual([]);
   }),
-);
-
-const dispatchAt = (at: number): Effect.Effect<Dispatched> =>
-  TestClock.setTime(at).pipe(Effect.andThen(dispatch));
-
-it.effect(
-  "毎分の配りは時刻の来た枠を 1 度だけ積み、起こしたプロジェクトは 10 分は起こし直さない",
-  () =>
-    Effect.gen(function* dispatched() {
-      const first = yield* dispatchAt(nextSlot + MINUTE);
-      const second = yield* dispatchAt(nextSlot + MINUTE + MINUTE);
-      const taken = yield* take;
-      expect([first.queued, second.queued, second.woken]).toStrictEqual([ONE, NOTHING, []]);
-      expect(taken).toMatchObject([
-        { scheduleId: MEMORY_TIDY, slot: nextSlot, sender: "schedule" },
-      ]);
-      expect(wakes.count).toBe(ONE);
-    }),
 );
 
 const detailOf = (id: string): Effect.Effect<Option.Option<ScheduleDetail>> =>
-  bindings.pipe(
-    Effect.flatMap((found) => scheduleDetail(id).pipe(provideRequests(found))),
-    Effect.orDie,
-  );
+  scheduleDetail(id).pipe(provideRuns(bindings), Effect.orDie);
 
 const MEMORY_TIDY_TIMES = ["03:09", "09:09", "15:09", "21:09"];
 
 const UPCOMING = 3;
 
+const NONE = Option.getOrNull(Option.none());
+
 it.effect("詳細は、1 日の実行時刻と次の 3 回と、これまでの実行の記録を返す", () =>
   Effect.gen(function* detailed() {
-    yield* dispatchAt(nextSlot + MINUTE);
+    queue.runs = [
+      {
+        id: 1,
+        scheduleId: MEMORY_TIDY,
+        slot: nextSlot,
+        createdAt: nextSlot,
+        takenAt: NONE,
+        repliedAt: NONE,
+        threadUrl: NONE,
+        reply: NONE,
+      },
+    ];
     const found = yield* detailOf(MEMORY_TIDY);
     const view = Option.getOrThrow(found);
     expect(view.times).toStrictEqual(MEMORY_TIDY_TIMES);
     expect(view.nextRuns).toHaveLength(UPCOMING);
     expect(view.runs).toMatchObject([{ slot: nextSlot }]);
+    expect(view.lastRun).toMatchObject({ slot: nextSlot });
   }),
 );
 

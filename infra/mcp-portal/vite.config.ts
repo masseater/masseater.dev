@@ -13,6 +13,7 @@ export default defineConfig({
         dependsOn: [
           "watashi-mcp#deploy:production",
           "sundries#deploy:production",
+          "holon-mcp#deploy:production",
           "twilog-mcp#deploy:production",
         ],
       },
