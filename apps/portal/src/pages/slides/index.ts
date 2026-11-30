@@ -1,2 +1,2 @@
-export { loadSlidesPage } from "./api/slides-query.ts";
-export { SlidesPage } from "./ui/slides-page.tsx";
+/** @stability experimental */
+export { SlidesPage } from "./ui/slides-page.ts";

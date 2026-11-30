@@ -11,6 +11,7 @@ import {
   tableHeadVariants,
 } from "@masseater.dev/ui/table-class";
 import type { TableHeadVariant } from "@masseater.dev/ui/table-class";
+import { Array as Arr, pipe } from "effect";
 
 import type { HtmlElement } from "#/shared/lib/element-types.ts";
 
@@ -63,7 +64,10 @@ export const TableRow = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "tr"> =>
 export const TableHead = <Msg>({
   html,
   variant,
-}: Readonly<{ html: Html.H<Msg>; variant?: TableHeadVariant }>): HtmlElement<Msg, "th"> =>
+}: Readonly<{ html: Html.H<Msg>; variant?: TableHeadVariant | undefined }>): HtmlElement<
+  Msg,
+  "th"
+> =>
   html.th.class(tableHeadVariants({ variant })).attrs({ "data-slot": "table-head", scope: "col" });
 
 /** @stability experimental */
@@ -79,3 +83,28 @@ export const TableCell = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "td"> =>
 /** @stability experimental */
 export const TableCaption = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "caption"> =>
   html.caption.class(TABLE_CAPTION_CLASS).attr("data-slot", "table-caption");
+
+/** @stability experimental */
+export type ColumnHeading = Readonly<{ key?: string; label: string; className?: string }>;
+
+/** @stability experimental */
+export const ColumnHeadings = <Msg>({
+  html,
+  columns,
+  variant,
+}: Readonly<{
+  html: Html.H<Msg>;
+  columns: readonly ColumnHeading[];
+  variant?: TableHeadVariant;
+}>): HtmlElement<Msg, "thead"> => {
+  const heads = pipe(
+    columns,
+    Arr.map(({ key, label, className }) =>
+      TableHead({ html, variant })
+        .key(key ?? label)
+        .class(className)
+        .children(label),
+    ),
+  );
+  return TableHeader(html).children(TableRow(html).children(heads));
+};

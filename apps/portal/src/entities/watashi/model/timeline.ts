@@ -16,14 +16,16 @@ export const PersonalTimeline = Schema.Array(PersonalEvent);
 
 type PersonalEventValue = typeof PersonalEvent.Type;
 
-export type TimelineEntry = Readonly<{
-  key: string;
-  when: string;
-  order: string;
-  title: string;
-  note: string;
-  labels: readonly string[];
-}>;
+export const TimelineEntrySchema = Schema.Struct({
+  key: Schema.String,
+  when: Schema.String,
+  order: Schema.String,
+  title: Schema.String,
+  note: Schema.String,
+  labels: Schema.Array(Schema.String),
+});
+
+export type TimelineEntry = typeof TimelineEntrySchema.Type;
 
 const DATED = /^\d{4}/u;
 

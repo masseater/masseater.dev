@@ -1,2 +1,2 @@
-export { loadProfilePage } from "./api/profile-query.ts";
-export { ProfilePage } from "./ui/profile-page.tsx";
+/** @stability experimental */
+export { ProfilePage } from "./ui/profile-page.ts";

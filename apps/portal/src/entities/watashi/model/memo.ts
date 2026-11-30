@@ -3,7 +3,7 @@ import { Schema } from "effect";
 
 import { TimeOut } from "#/shared/model/index.ts";
 
-const Memo = Schema.Struct({
+export const Memo = Schema.Struct({
   ref: Schema.String,
   project: Schema.String,
   name: Schema.String,

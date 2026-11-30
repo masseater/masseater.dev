@@ -12,6 +12,3 @@ export const sidebarWidthOf = (width: number): number => {
   }
   return Math.round(Num.clamp(width, { minimum: MIN_WIDTH, maximum: MAX_WIDTH }));
 };
-
-export const sidebarWidthRule = (width: number): string =>
-  `:root{--spacing-sidebar:${String(sidebarWidthOf(width))}px}`;

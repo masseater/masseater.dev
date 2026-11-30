@@ -17,8 +17,8 @@ export const Profile = Schema.Struct({
 });
 
 export const ProfileSearch = Schema.Struct({
-  lang: Schema.optionalKey(Schema.Literal("ja")),
-  scope: Schema.optionalKey(Schema.String),
+  lang: Schema.optional(Schema.Literal("ja")),
+  scope: Schema.optional(Schema.String),
 });
 
 export type ProfileValue = typeof Profile.Type;

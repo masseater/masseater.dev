@@ -1,20 +1,14 @@
 import { Array as Arr, Option, String as Str, pipe } from "effect";
-import type { SankeyData, TextAnchor, YAxisOrientation } from "recharts";
 
 import type { FlowNodeValue, MoneyFlowValue } from "#/entities/money/index.ts";
 
-export type Placement = Readonly<{
-  anchor: Exclude<TextAnchor, "middle">;
-  side: YAxisOrientation;
-}>;
+export type Placement = Readonly<{ anchor: "start" | "end"; side: "left" | "right" }>;
 
 export type Tone = "income" | "expense" | "total" | "savings";
 
 const ROW_HEIGHT = 44;
 
 const MIN_HEIGHT = 360;
-
-const MISSING = -1;
 
 const SAVINGS = ":savings";
 
@@ -92,33 +86,6 @@ export const summarized = (flow: MoneyFlowValue): MoneyFlowValue => {
 };
 
 export const hasDetail = (flow: MoneyFlowValue): boolean => pipe(flow.nodes, Arr.some(isSub));
-
-const indexIn =
-  (flow: MoneyFlowValue) =>
-  (id: string): number =>
-    pipe(
-      flow.nodes,
-      Arr.findFirstIndex((node) => node.id === id),
-      Option.getOrElse(() => MISSING),
-    );
-
-export const sankeyInput = (flow: MoneyFlowValue): SankeyData => {
-  const indexOf = indexIn(flow);
-  return {
-    nodes: pipe(
-      flow.nodes,
-      Arr.map((node) => ({ name: node.label })),
-    ),
-    links: pipe(
-      flow.links,
-      Arr.map((link) => ({
-        source: indexOf(link.source),
-        target: indexOf(link.target),
-        value: link.value,
-      })),
-    ),
-  };
-};
 
 export const linkTone =
   (flow: MoneyFlowValue) =>

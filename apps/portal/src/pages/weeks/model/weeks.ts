@@ -1,6 +1,11 @@
 import { Array as Arr, DateTime, Option, Order, Record as Rec, String as Str, pipe } from "effect";
 
-import type { MemoValue, WeeksSearchValue } from "#/entities/watashi/index.ts";
+import type { MemoValue } from "#/entities/watashi/index.ts";
+
+export type WeeksSearchValue = Readonly<{
+  project?: string | undefined;
+  keyword?: string | undefined;
+}>;
 
 export type WeekValue = Readonly<{
   start: string;
