@@ -3976,9 +3976,6 @@ importers:
       '@huggingface/transformers':
         specifier: catalog:stack
         version: 4.3.2(@types/node@26.6.11)
-      '@r_masseater/masseater-utils':
-        specifier: 'catalog:'
-        version: 0.1.4(4de8eb551cf719e009b9a603b39c4ea6)
     devDependencies:
       '@effect/platform-node':
         specifier: 'catalog:'
@@ -3992,6 +3989,9 @@ importers:
       '@pnpm/workspace.workspace-manifest-reader':
         specifier: 'catalog:'
         version: 1100.3.4
+      '@r_masseater/masseater-utils':
+        specifier: 'catalog:'
+        version: 0.1.4(4de8eb551cf719e009b9a603b39c4ea6)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -4672,9 +4672,6 @@ importers:
       '@r_masseater/h56m':
         specifier: 'catalog:'
         version: 0.3.7(b1d98cb074ff39ec1396c1cd72fe5074)
-      '@r_masseater/masseater-utils':
-        specifier: 'catalog:'
-        version: 0.1.4(4de8eb551cf719e009b9a603b39c4ea6)
     devDependencies:
       '@effect/platform-node':
         specifier: 'catalog:'
@@ -4688,6 +4685,9 @@ importers:
       '@masseater.dev/watashi-protocol':
         specifier: workspace:*
         version: link:../watashi-protocol
+      '@r_masseater/masseater-utils':
+        specifier: 'catalog:'
+        version: 0.1.4(4de8eb551cf719e009b9a603b39c4ea6)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
