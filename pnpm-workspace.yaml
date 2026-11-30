@@ -136,7 +136,7 @@ catalog:
   remark-directive: 4.0.0
   "@xyflow/react": 13.0.3
   lucide: 1.83.0
-  lucide-react: 1.81.0
+  lucide-react: 1.82.0
   niconico-embed-player: 0.1.2
   budoux: 0.10.4
   mdast-util-to-string: 4.0.0
