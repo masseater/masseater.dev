@@ -52,7 +52,7 @@ jobs:
           rust-cache: "false"
           sccache: "true"
           telemetry: "true"
-      - uses: masseater/typescript-template/.github/actions/verify@562e6a10f67311fd9c46ea6a23fad586b3630a4c
+      - uses: masseater/typescript-template/.github/actions/verify@114283f30e5097a7211a9b1f1a5f4fb67a0ec0aa
         timeout-minutes: 30
         with:
           github-token: ${{ github.token }}
@@ -80,7 +80,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     steps:
-      - uses: masseater/typescript-template/.github/actions/verify-shards@562e6a10f67311fd9c46ea6a23fad586b3630a4c
+      - uses: masseater/typescript-template/.github/actions/verify-shards@114283f30e5097a7211a9b1f1a5f4fb67a0ec0aa
         with:
           result: ${{ needs.shard.result }}
 
@@ -182,6 +182,6 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: masseater/typescript-template/.github/actions/ci-telemetry@562e6a10f67311fd9c46ea6a23fad586b3630a4c
+      - uses: masseater/typescript-template/.github/actions/ci-telemetry@114283f30e5097a7211a9b1f1a5f4fb67a0ec0aa
         with:
           github-token: ${{ github.token }}
