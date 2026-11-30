@@ -61,7 +61,5 @@ jobs:
       actions: write
       contents: read
     uses: masseater/typescript-template/.github/workflows/maintain-caches.yml@562e6a10f67311fd9c46ea6a23fad586b3630a4c
-    with:
-      extra-prefixes: persist-
     secrets:
       TAKUMI_GUARD_TOKEN: ${{ secrets.TAKUMI_GUARD_TOKEN }}

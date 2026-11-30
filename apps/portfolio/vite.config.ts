@@ -79,6 +79,7 @@ export default defineConfig({
       "technique-examples": { command: "vpx bin/technique-examples.ts", cache: false },
     },
   },
+  build: { assetsInlineLimit: 0 },
   preview: { host: "127.0.0.1" },
   test: { include: ["src/**/*.test.{ts,tsx}"] },
   plugins: [lapse(), ...portfolioPlugins()],

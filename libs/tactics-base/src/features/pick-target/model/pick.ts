@@ -6,10 +6,20 @@ export type Picking = Readonly<{ camera: Camera; marks: readonly Object3D[] }>;
 
 const ray = new Raycaster();
 
+const isShown = (object: Object3D): boolean =>
+  pipe(
+    Option.fromNullishOr(object.parent),
+    Option.match({
+      onNone: () => true,
+      onSome: (parent) => parent.visible && isShown(parent),
+    }),
+  );
+
 export const pickAt = ({ camera, marks }: Picking, point: Vector2): Option.Option<string> => {
   ray.setFromCamera(point, camera);
   return pipe(
-    Arr.head(ray.intersectObjects([...marks], false)),
+    ray.intersectObjects([...marks], false),
+    Arr.findFirst((hit) => isShown(hit.object)),
     Option.map((hit) => hit.object.name),
   );
 };

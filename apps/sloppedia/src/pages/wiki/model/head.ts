@@ -2,7 +2,7 @@ import { HtmlHead } from "@effect/ui/html";
 import { metaOf, pageHead, siteHead } from "@masseater.dev/effect-ui";
 import { ogImageMeta } from "@masseater.dev/og-card/head";
 import type { Article } from "@masseater.dev/sloppedia";
-import { Array as Arr } from "effect";
+import { Array as Arr, Option } from "effect";
 
 import { site } from "#/shared/config/index.ts";
 import { wiki } from "#/shared/wiki/index.ts";
@@ -22,7 +22,7 @@ export const rootHead: readonly HtmlHead.Entry[] = siteHead({
 /** @stability experimental */
 export const mainHead: readonly HtmlHead.Entry[] = pageHead({
   site: SITE,
-  title: wiki.labels.mainPage,
+  title: Option.some(wiki.labels.mainPage),
   description: wiki.tagline,
   path: "/",
   type: "website",
@@ -32,7 +32,7 @@ export const mainHead: readonly HtmlHead.Entry[] = pageHead({
 /** @stability experimental */
 export const categoriesHead: readonly HtmlHead.Entry[] = pageHead({
   site: SITE,
-  title: wiki.labels.categories,
+  title: Option.some(wiki.labels.categories),
   description: "Sloppedia の記事をカテゴリごとに並べた一覧",
   path: "/categories",
   type: "website",
@@ -42,7 +42,7 @@ export const categoriesHead: readonly HtmlHead.Entry[] = pageHead({
 /** @stability experimental */
 export const notFoundHead: readonly HtmlHead.Entry[] = pageHead({
   site: SITE,
-  title: "Not Found",
+  title: Option.some("Not Found"),
   description: site.description,
   path: "/404",
   type: "website",
@@ -53,7 +53,7 @@ export const notFoundHead: readonly HtmlHead.Entry[] = pageHead({
 export const articleHead = (article: Article): readonly HtmlHead.Entry[] =>
   pageHead({
     site: SITE,
-    title: article.title,
+    title: Option.some(article.title),
     description: article.description,
     path: `/${article.slug}`,
     type: "article",

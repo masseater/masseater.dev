@@ -21,6 +21,8 @@ import type { Cell } from "#/shared/lib/hex.ts";
 import type { Paints } from "#/shared/lib/paints.ts";
 
 import type { Brief, FacilityBrief } from "./brief.ts";
+import { LEAD, rosterOf } from "./roster.ts";
+import type { Posting } from "./roster.ts";
 
 export type Mark = Readonly<{
   id: string;
@@ -40,7 +42,13 @@ export type Target =
   | (Mark & Readonly<{ form: "facility"; kind: FacilityKind }>)
   | (Mark & Readonly<{ form: "unit"; kind: UnitKind }>);
 
-export type Member = Readonly<{ target: Target; rig: Rig; face: number; phase: number }>;
+export type Member = Posting &
+  Readonly<{
+    target: Target;
+    rig: Rig;
+    face: number;
+    phase: number;
+  }>;
 
 export type Post = Readonly<{ target: Target; plant: Plant; idle: (beat: Beat) => void }>;
 
@@ -48,7 +56,6 @@ export type Stage = Readonly<{ terrain: Terrain; paints: Paints }>;
 
 const FACE = { front: 0.49, sway: 0.9, salt: 3, half: 0.5 } as const;
 const UNIT_HEIGHT = 1.9;
-const LEAD = 0;
 const OWN_CELL = 1;
 const WORLD_PACE = 1;
 const PHASE = { step: 13, shift: 5, salt: 77 } as const;
@@ -97,7 +104,8 @@ const bodyOf = (kind: UnitKind): Mark["body"] => {
 
 const enlist =
   (paints: Paints) =>
-  (recruit: Recruit, at: Vector3, index: number): Member => {
+  (recruit: Recruit, at: Vector3, posting: Posting): Member => {
+    const { index } = posting;
     const rig = createRig(recruit.kind, paints);
     const id = `unit:${index}`;
     const face = faceOf(index);
@@ -105,6 +113,7 @@ const enlist =
     rig.root.rotation.y = face;
     rig.root.add(hitBoxOf(id));
     return {
+      ...posting,
       rig,
       face,
       phase: hash(index * PHASE.step + PHASE.shift, PHASE.salt),
@@ -125,10 +134,11 @@ const enlist =
 
 export const muster = (brief: Brief, layout: Layout, world: Stage): readonly Member[] => {
   const join = enlist(world.paints);
+  const postingOf = rosterOf(layout, (cell) => topAt(world.terrain, cell));
   return pipe(
     Arr.zip(recruitsOf(brief), [ORIGIN, ...layout.pads]),
     Arr.map(([recruit, cell], index) =>
-      Option.map(topAt(world.terrain, cell), (at) => join(recruit, at, index)),
+      Option.map(topAt(world.terrain, cell), (at) => join(recruit, at, postingOf(index))),
     ),
     Arr.getSomes,
   );

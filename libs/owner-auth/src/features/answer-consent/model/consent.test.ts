@@ -1,7 +1,7 @@
-import { Option } from "effect";
+import { Effect, Option, Schema } from "effect";
 import { expect, test } from "vite-plus/test";
 
-import { consentView, validateConsentSearch } from "./consent.ts";
+import { CONSENT_SEARCH, consentView } from "./consent.ts";
 
 const CLIENT_ID = "kXwPqLmNoRsTuVyZ";
 
@@ -129,6 +129,7 @@ test("リダイレクト先が分からなければ、その項目を出さず�
 });
 
 test("同意画面の検索パラメータから、リダイレクト先とスコープを読み取る", () =>
-  expect(
-    Promise.resolve(validateConsentSearch["~standard"].validate({ ...AUTHORIZE_QUERY })),
-  ).resolves.toMatchObject({ value: AUTHORIZE_QUERY }));
+  Effect.gen(function* decoded() {
+    const search = yield* Schema.decodeEffect(Schema.Struct(CONSENT_SEARCH))(AUTHORIZE_QUERY);
+    expect(search).toStrictEqual(AUTHORIZE_QUERY);
+  }).pipe(Effect.runPromise));

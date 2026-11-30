@@ -10,7 +10,7 @@ import { lapse } from "lapse";
 import { defineConfig } from "vite-plus";
 import type { PluginOption } from "vite-plus";
 
-import { MCP_URL } from "./src/shared/config/site.ts";
+import { MCP_URL } from "./src/shared/config/index.ts";
 
 const appPlugins = (mode: string): PluginOption[] => {
   if (mode === "test") {

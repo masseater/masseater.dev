@@ -9,7 +9,7 @@ Reading a page never runs a Worker, so a burst of visitors costs nothing and can
 - The hostname is the custom domain of the `Pages` R2 bucket. Each page is an HTML object with its own title and OGP tags, and the data is JSON under `/data/`. The zone stack in `apps/portfolio/alchemy.zone.ts` caches these paths at the edge for 60 seconds and rewrites `/` to `/index.html`.
 - `publicSiteBucket` creates the `Pages` bucket and the Worker tag that declares it public on purpose. The `Publisher` Worker carries the tag.
 - Every page loads the same single-page app, a plain Vite build of `src/app/public/` (`vp build --mode public`), served as static assets under `/app/`.
-- The TanStack Start app in `src/app/start/` serves only the paths in `WORKER_PATHS`: the MCP, the auth API, OAuth metadata and the admin pages. It has its own `tsconfig.json`, because Start registers its own router type and the public app registers another.
+- The plover app (`src/app/entry.server.ts`) serves only the paths in `WORKER_PATHS`: the MCP, the auth API, OAuth metadata, the admin pages and the MCP consent page. The admin and consent pages are Effect UI; the public app stays React with TanStack Router.
 
 Writes reach the pages through a queue.
 

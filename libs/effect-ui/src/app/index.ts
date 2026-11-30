@@ -28,6 +28,8 @@ export type { InputElement, InputOptions } from "#/shared/ui/input.ts";
 /** @stability experimental */
 export { NativeSelect } from "#/shared/ui/native-select.ts";
 /** @stability experimental */
+export { NOT_FOUND, NotFoundHeading } from "#/shared/ui/not-found.ts";
+/** @stability experimental */
 export { PageHeader } from "#/shared/ui/page-header.ts";
 /** @stability experimental */
 export type { PageHeaderOptions } from "#/shared/ui/page-header.ts";
@@ -66,9 +68,15 @@ export { TitledSection } from "#/shared/ui/titled-section.ts";
 /** @stability experimental */
 export type { TitledSectionOptions } from "#/shared/ui/titled-section.ts";
 /** @stability experimental */
-export { metaOf, pageHead, pageTitleOf, siteHead } from "#/shared/lib/page-head.ts";
+export { metaOf, pageHead, pageTitleOf, routeHead, siteHead } from "#/shared/lib/page-head.ts";
 /** @stability experimental */
-export type { PageHeadInput, PageSite, SiteHeadInput } from "#/shared/lib/page-head.ts";
+export type {
+  PageHeadInput,
+  PageSite,
+  RouteHeadInput,
+  SiteHeadInput,
+  TitleSite,
+} from "#/shared/lib/page-head.ts";
 /** @stability experimental */
 export type { HtmlElement, SvgIconElement, VoidHtmlElement } from "#/shared/lib/element-types.ts";
 /** @stability experimental */

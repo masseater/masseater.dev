@@ -1,9 +1,8 @@
-import { Array as Arr, pipe } from "effect";
 import { Scene } from "three";
 import type { Object3D } from "three";
 
-import { createLights } from "#/entities/daylight/index.ts";
 import type { Lights } from "#/entities/daylight/index.ts";
+import type { Dust } from "#/entities/dust/index.ts";
 import type { Alert } from "#/entities/facility/index.ts";
 import {
   createGreenery,
@@ -17,9 +16,9 @@ import type { Ground, Terrain } from "#/entities/terrain/index.ts";
 import type { Paints } from "#/shared/lib/paints.ts";
 
 import type { Brief } from "./brief.ts";
-import { garrison, layoutOf, muster } from "./cast.ts";
+import { layoutOf } from "./cast.ts";
 import type { Member, Post, Stage } from "./cast.ts";
-import { lampsOf } from "./lamps.ts";
+import { people } from "./people.ts";
 
 export type Pulse = Readonly<{ time: number; tick: number }>;
 
@@ -28,6 +27,7 @@ export type World = Readonly<{
   terrain: Terrain;
   ground: Ground;
   lights: Lights;
+  dust: Dust;
   members: readonly Member[];
   posts: readonly Post[];
   props: readonly Object3D[];
@@ -66,28 +66,6 @@ const dress = (scene: Scene, stage: Stage): Dressing => {
       }
     },
   };
-};
-
-type Cast = Pick<World, "lights" | "members" | "posts">;
-
-const people = (scene: Scene, brief: Brief, stage: Stage): Cast => {
-  const members = muster(brief, layoutOf(brief), stage);
-  const posts = garrison(brief, stage);
-  const lights = createLights(lampsOf(posts));
-  scene.add(lights.group);
-  scene.add(
-    ...pipe(
-      members,
-      Arr.map(({ rig }) => rig.root),
-    ),
-  );
-  scene.add(
-    ...pipe(
-      posts,
-      Arr.map(({ plant }) => plant.group),
-    ),
-  );
-  return { lights, members, posts };
 };
 
 export const createWorld = (brief: Brief, paints: Paints): World => {
