@@ -7,15 +7,18 @@ import {
   CorrectEntryInput,
   DeleteEntryInput,
   EntryOutput,
+  ImportSheetPartsInput,
+  ImportedSheetPartsOutput,
   MergeEntriesInput,
   RegisterVideoInput,
   RegisteredOutput,
   RemovedOutput,
 } from "#/entities/catalog/index.ts";
-import { runTool } from "#/shared/api/index.server.ts";
+import { runTool, runToolWith } from "#/shared/api/index.server.ts";
 import type { CatalogRelations } from "#/shared/db/index.server.ts";
 
 import { corrected, deleted, merged } from "./corrections.server.ts";
+import { importSheetParts, liveSongSheet } from "./import-sheet.server.ts";
 import { registerVideo } from "./register-video.server.ts";
 
 export type Db = DrizzleD1Database<CatalogRelations>;
@@ -71,7 +74,29 @@ const registerDelete = (db: Db): Register =>
     (input) => runTool(db)(deleted(input)),
   );
 
+const DEFAULT_IMPORT_LIMIT = 10;
+
+const registerImportSheet = (db: Db): Register =>
+  registeredTool(
+    {
+      name: "import_sheet_parts",
+      description:
+        "Fill the part tables of registered videos that have none from the community song list spreadsheet. The list gives each video's songs without an order. Videos that already have parts are never touched, so call it again until remaining is 0.",
+      inputSchema: toolSchemaOf(ImportSheetPartsInput),
+      outputSchema: toolSchemaOf(ImportedSheetPartsOutput),
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
+    },
+    ({ limit }) => runToolWith(liveSongSheet)(db)(importSheetParts(limit ?? DEFAULT_IMPORT_LIMIT)),
+  );
+
 export const registerEditTools =
   (db: Db) =>
   (server: McpServer): McpServer =>
-    pipe(server, registerRegister(db), registerCorrect(db), registerMerge(db), registerDelete(db));
+    pipe(
+      server,
+      registerRegister(db),
+      registerCorrect(db),
+      registerMerge(db),
+      registerDelete(db),
+      registerImportSheet(db),
+    );

@@ -11,6 +11,8 @@ Reading a page never runs a Worker, so a burst of visitors costs nothing and can
 - Every page loads the same single-page app, a plain Vite build of `src/app/public/` (`vp build --mode public`), served as static assets under `/app/`.
 - The plover app (`src/app/entry.server.ts`) serves only the paths in `WORKER_PATHS`: the MCP, the auth API, OAuth metadata, the admin pages and the MCP consent page. The admin and consent pages are Effect UI; the public app stays React with TanStack Router.
 
+The `import_sheet_parts` tool is the one write that reads from outside: it fetches the community song list (a public Google spreadsheet) from the Worker and fills the part tables of registered videos that have none. The sheet gives the songs of a work but not their order, so it records that in the video note. It never touches a video that has parts.
+
 Writes reach the pages through a queue.
 
 - Triggers on the catalog tables add the key of every changed video, song and person to `publish_queue`. A write through the MCP does nothing else.
