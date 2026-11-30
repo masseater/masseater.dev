@@ -1,8 +1,4 @@
-import { Array as Arr, Record as Rec, pipe } from "effect";
-
-import type { BlockTone, SheetBlock } from "./sheet.ts";
-
-export type SheetRow = Readonly<{ side: string } & Partial<Record<BlockTone, number>>>;
+import type { BlockTone } from "./sheet.ts";
 
 export type SheetSeries = Readonly<{
   tone: BlockTone;
@@ -26,15 +22,3 @@ export const SHEET_SERIES: readonly SheetSeries[] = [
     stroke: NO_STROKE,
   },
 ];
-
-export const sheetRow = ({
-  blocks,
-  side,
-}: Readonly<{ blocks: readonly SheetBlock[]; side: string }>): SheetRow => ({
-  side,
-  ...pipe(
-    blocks,
-    Arr.map((block) => [block.tone, block.amount] as const),
-    Rec.fromEntries,
-  ),
-});

@@ -1,2 +1,2 @@
-export { loadMemosPage } from "./api/memos-query.ts";
-export { MemosPage } from "./ui/memos-page.tsx";
+/** @stability experimental */
+export { MemosPage } from "./ui/memos-page.ts";

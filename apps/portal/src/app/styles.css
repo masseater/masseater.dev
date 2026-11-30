@@ -4,6 +4,7 @@
 @import "@fontsource-variable/noto-sans-jp";
 
 @import "@masseater.dev/ui/theme.css";
+@import "@masseater.dev/effect-ui/sources.css";
 
 @source "../";
 

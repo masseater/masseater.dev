@@ -52,6 +52,7 @@ export type {
 } from "#/features/route-site/index.ts";
 /** @stability experimental */
 export {
+  ColumnHeadings,
   Table,
   TableBody,
   TableCaption,
@@ -62,7 +63,7 @@ export {
   TableRowHead,
 } from "#/shared/ui/table.ts";
 /** @stability experimental */
-export type { TableLabel } from "#/shared/ui/table.ts";
+export type { ColumnHeading, TableLabel } from "#/shared/ui/table.ts";
 /** @stability experimental */
 export { TitledSection } from "#/shared/ui/titled-section.ts";
 /** @stability experimental */

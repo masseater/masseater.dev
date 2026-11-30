@@ -79,3 +79,27 @@ export const TableCell = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "td"> =>
 /** @stability experimental */
 export const TableCaption = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "caption"> =>
   html.caption.class(TABLE_CAPTION_CLASS).attr("data-slot", "table-caption");
+
+/** @stability experimental */
+export type ColumnHeading = Readonly<{ key?: string; label: string; className?: string }>;
+
+/** @stability experimental */
+export const ColumnHeadings = <Msg>({
+  html,
+  columns,
+  variant,
+}: Readonly<{
+  html: Html.H<Msg>;
+  columns: readonly ColumnHeading[];
+  variant?: TableHeadVariant;
+}>): HtmlElement<Msg, "thead"> =>
+  TableHeader(html).children(
+    TableRow(html).children(
+      columns.map(({ key, label, className }) =>
+        TableHead({ html, ...(variant === undefined ? {} : { variant }) })
+          .key(key ?? label)
+          .class(className)
+          .children(label),
+      ),
+    ),
+  );

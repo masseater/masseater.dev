@@ -1,5 +1,5 @@
 import type { ScheduleView } from "@masseater.dev/portal-protocol";
-import { Array as Arr, pipe } from "effect";
+import { Array as Arr, Option, pipe } from "effect";
 
 const WEEKDAY_NAMES = ["日", "月", "火", "水", "木", "金", "土"] as const;
 
@@ -22,3 +22,11 @@ export const dayLabelOf = ({ weekdays }: Pick<ScheduleView, "weekdays">): string
 
 export const timesLabelOf = ({ times }: Pick<ScheduleView, "times">): string =>
   pipe(times, Arr.join(" / "));
+
+const DEFAULT_MODEL = "既定";
+
+export const modelLabelOf = ({ model }: Pick<ScheduleView, "model">): string =>
+  pipe(
+    Option.fromNullOr(model),
+    Option.getOrElse(() => DEFAULT_MODEL),
+  );
