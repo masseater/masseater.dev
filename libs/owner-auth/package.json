@@ -8,7 +8,6 @@
     "#/*": "./src/*"
   },
   "exports": {
-    ".": "./src/app/index.ts",
     "./server": "./src/app/index.server.ts",
     "./sources.css": "./src/app/sources.css",
     "./ui": "./src/app/consent-screen.ts"
@@ -27,12 +26,9 @@
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",
-    "@types/react": "catalog:",
-    "effect": "catalog:stack",
-    "react": "catalog:"
+    "effect": "catalog:stack"
   },
   "peerDependencies": {
-    "effect": "^4.0.0",
-    "react": "^19.0.0"
+    "effect": "^4.0.0"
   }
 }

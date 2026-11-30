@@ -1,4 +1,5 @@
-export { CONSENT_SEARCH, validateConsentSearch } from "./model/consent.ts";
+export { CONSENT_SEARCH } from "./model/consent.ts";
 /** @stability experimental */
-export { ConsentPrompt } from "./ui/consent-prompt.ts";
-export { ConsentForm } from "./ui/consent-form.tsx";
+export { ConsentPage } from "./ui/consent-page.ts";
+/** @stability experimental */
+export type { ConsentPageOptions } from "./ui/consent-page.ts";
