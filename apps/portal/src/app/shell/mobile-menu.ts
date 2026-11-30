@@ -8,15 +8,16 @@ import type { ShellMessageValue } from "./shell-message.ts";
 import type { ShellState } from "./shell-state.ts";
 import { Brand, SheetNav } from "./sidebar-nav.ts";
 
-type Msg = ShellMessageValue;
-
 const MENU = "メニュー";
 
 /** @stability experimental */
 export const MobileMenu = ({
   html,
   state,
-}: Readonly<{ html: Html.H<Msg>; state: ShellState }>): View.Content<Msg> =>
+}: Readonly<{
+  html: Html.H<ShellMessageValue>;
+  state: ShellState;
+}>): View.Content<ShellMessageValue> =>
   Dialog(html, {
     props: { open: state.menu },
     onEmit: (event) =>

@@ -1,13 +1,11 @@
-import { Html } from "@effect/ui/html";
+import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
+import { Array as Arr, Option, String as Str, pipe } from "effect";
 
 import { ReadTimeline } from "#/entities/watashi/index.ts";
 import type { TimelineEntry } from "#/entities/watashi/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
-import { Loaded, Row, RowList, Section, TagList } from "#/shared/ui/index.ts";
-
-const LABEL = "年表";
+import { Row, TagList, rowsPage } from "#/shared/ui/index.ts";
 
 const Note = <Msg>({
   html,
@@ -46,26 +44,10 @@ const rowsOf = <Msg>({
   );
 
 /** @stability experimental */
-export const TimelinePage = Html.component({
+export const TimelinePage = rowsPage({
   name: "TimelinePage",
-  props: Schema.Struct({ route: AppRoute.subset(["Timeline"]) }),
-  model: Schema.Struct({}),
-  message: Schema.Never,
-  queries: { timeline: { query: ReadTimeline, args: () => ({}) } },
-}).make({
-  init: () => ({}),
-  update: (step) => step.model,
-  view: (html) =>
-    Section({
-      html,
-      title: LABEL,
-      children: [
-        Loaded({
-          html,
-          result: html.queries.timeline,
-          onSuccess: (entries) =>
-            RowList({ html, label: LABEL }).children(rowsOf({ html, entries })),
-        }),
-      ],
-    }),
+  route: AppRoute.subset(["Timeline"]),
+  title: "年表",
+  query: ReadTimeline,
+  rows: (html, entries) => rowsOf({ html, entries }),
 });

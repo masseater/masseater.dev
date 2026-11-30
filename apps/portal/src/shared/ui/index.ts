@@ -18,11 +18,12 @@ export { SelectField } from "./select-field.ts";
 export type { Choice } from "./select-field.ts";
 /** @stability experimental */
 export { Stat } from "./stat.ts";
-export type { Tone } from "./stat.ts";
 /** @stability experimental */
 export { TagList } from "./tag-list.ts";
 /** @stability experimental */
 export { Loaded } from "./loaded.ts";
+/** @stability experimental */
+export { rowsPage } from "./rows-page.ts";
 /** @stability experimental */
 export { CHIP, ChipLinks, currentOf } from "./chip-links.ts";
 /** @stability experimental */

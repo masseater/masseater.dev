@@ -13,20 +13,19 @@ export type PageNeeds = Remote | Router.Services;
 /** @stability experimental */
 export type PageView = View.Content<ShellMessageValue, PageNeeds>;
 
-type Tag = AppRouteValue["_tag"];
-
-type RouteOf<Key extends Tag> = Extract<AppRouteValue, Readonly<{ _tag: Key }>>;
-
 /** @stability experimental */
-export type Pages<Key extends Tag> = { readonly [Name in Key]: (route: RouteOf<Name>) => PageView };
-
-type Page<Route> = (
-  html: Html.H<ShellMessageValue>,
-  options: Readonly<{ key: string; props: Readonly<{ route: Route }> }>,
-) => PageView;
+export type Pages<Key extends AppRouteValue["_tag"]> = {
+  readonly [Name in Key]: (route: Extract<AppRouteValue, Readonly<{ _tag: Name }>>) => PageView;
+};
 
 /** @stability experimental */
 export const mount =
-  <Route extends AppRouteValue>(html: Html.H<ShellMessageValue>, page: Page<Route>) =>
+  <Route extends AppRouteValue>(
+    html: Html.H<ShellMessageValue>,
+    page: (
+      html: Html.H<ShellMessageValue>,
+      options: Readonly<{ key: string; props: Readonly<{ route: Route }> }>,
+    ) => PageView,
+  ) =>
   (route: Route): PageView =>
     page(html, { key: AppRoute.printPath(route), props: { route } });

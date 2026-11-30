@@ -11,10 +11,13 @@ const fromAnotherSite = (request: HttpServerRequest.HttpServerRequest): boolean 
 
 /** @internal */
 export const sameOriginOnly = HttpRouter.middleware((handle) =>
-  Effect.flatMap(HttpServerRequest.HttpServerRequest, (request) => {
-    if (fromAnotherSite(request)) {
-      return Effect.succeed(HttpServerResponse.empty({ status: FORBIDDEN }));
-    }
-    return handle;
-  }),
+  pipe(
+    HttpServerRequest.HttpServerRequest,
+    Effect.flatMap((request) => {
+      if (fromAnotherSite(request)) {
+        return Effect.succeed(HttpServerResponse.empty({ status: FORBIDDEN }));
+      }
+      return handle;
+    }),
+  ),
 );

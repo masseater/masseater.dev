@@ -4,8 +4,6 @@ import type { MonthTotalValue } from "#/entities/money/model/money.ts";
 import { monthLabel } from "#/entities/money/model/month-label.ts";
 import { YEN } from "#/entities/money/model/yen.ts";
 
-type Scale = (value: number) => number;
-
 const TEXT = { income: "収入", expense: "支出" } as const;
 
 const HALF = 2;
@@ -30,7 +28,7 @@ export const MonthBars = <Msg>({
   month: MonthTotalValue;
   center: number;
   width: number;
-  y: Scale;
+  y: (value: number) => number;
   label: Readonly<{ y: number; size: string }>;
 }>): Html.SvgElement<Msg, never, SVGGElement, "g"> => {
   const left = String(center - width / HALF);

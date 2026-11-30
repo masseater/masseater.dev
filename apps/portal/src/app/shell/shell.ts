@@ -11,8 +11,6 @@ import type { ShellMessageValue } from "./shell-message.ts";
 import type { ShellState } from "./shell-state.ts";
 import { ReadSidebar } from "./sidebar-store.ts";
 
-type Msg = ShellMessageValue;
-
 const SKIP = "本文へ移動";
 
 const restored = ReadSidebar().pipe(
@@ -25,10 +23,10 @@ export const Shell = ({
   state,
   page,
 }: Readonly<{
-  html: Html.H<Msg>;
+  html: Html.H<ShellMessageValue>;
   state: ShellState;
-  page: View.Content<Msg, PageNeeds>;
-}>): Html.Element<Msg, PageNeeds, Html.EventsOf<"div">, HTMLDivElement, "div"> => {
+  page: View.Content<ShellMessageValue, PageNeeds>;
+}>): Html.Element<ShellMessageValue, PageNeeds, Html.EventsOf<"div">, HTMLDivElement, "div"> => {
   const main = html.main
     .class("flex w-full max-w-screen-2xl flex-1 flex-col gap-5 p-4 sm:p-6")
     .attr("id", "content")

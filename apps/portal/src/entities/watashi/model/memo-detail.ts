@@ -10,4 +10,3 @@ export const MemoDetailSchema = Schema.Struct({
 });
 
 /** @stability experimental */
-export type MemoDetail = typeof MemoDetailSchema.Type;

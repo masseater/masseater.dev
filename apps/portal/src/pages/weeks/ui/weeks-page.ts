@@ -150,6 +150,24 @@ const Toolbar = <Msg>({
   );
 };
 
+const WeeksBody = <Msg>({
+  html,
+  memos,
+  search,
+}: Readonly<{
+  html: Html.H<Msg>;
+  memos: readonly MemoValue[];
+  search: WeeksSearchValue;
+}>): HtmlElement<Msg, "div"> => {
+  const months = pipe(
+    monthsOf(search)(memos),
+    Arr.map((month) => MonthGroup({ html, month })),
+  );
+  return html.div
+    .class("flex flex-col gap-6")
+    .children(Toolbar({ html, projects: projectsOf(memos), search }), ...months);
+};
+
 /** @stability experimental */
 export const WeeksPage = Html.component({
   name: "WeeksPage",
@@ -160,21 +178,13 @@ export const WeeksPage = Html.component({
 }).make({
   init: () => ({}),
   update: (step) => step.model,
-  view: (html) => {
-    const { search } = html.props.route;
-    return html.div.class("flex max-w-3xl flex-col gap-6").children(
+  view: (html) =>
+    html.div.class("flex max-w-3xl flex-col gap-6").children(
       Loaded({
         html,
         result: html.queries.weeks,
         onSuccess: ({ items }) =>
-          html.div.class("flex flex-col gap-6").children(
-            Toolbar({ html, projects: projectsOf(items), search }),
-            ...pipe(
-              monthsOf(search)(items),
-              Arr.map((month) => MonthGroup({ html, month })),
-            ),
-          ),
+          WeeksBody({ html, memos: items, search: html.props.route.search }),
       }),
-    );
-  },
+    ),
 });

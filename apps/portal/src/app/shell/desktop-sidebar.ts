@@ -9,8 +9,6 @@ import { Brand, SidebarNav } from "./sidebar-nav.ts";
 import { ApplySidebarWidth, TrackRail } from "./sidebar-store.ts";
 import type { RailRelease } from "./sidebar-store.ts";
 
-type Msg = ShellMessageValue;
-
 const RAIL = "ドラッグで幅を変える・クリックで開閉";
 const SKIP_TAB = "-1";
 
@@ -28,14 +26,14 @@ const collapsibleOf = (open: boolean): "" | "icon" => {
   return "icon";
 };
 
-const railMessage = ({ moved, width }: RailRelease): Msg => {
+const railMessage = ({ moved, width }: RailRelease): ShellMessageValue => {
   if (moved) {
     return ShellMessage.ResizedSidebar({ width });
   }
   return ShellMessage.RequestedToggleSidebar();
 };
 
-const Rail = (html: Html.H<Msg>): HtmlElement<Msg, "button"> =>
+const Rail = (html: Html.H<ShellMessageValue>): HtmlElement<ShellMessageValue, "button"> =>
   html.button
     .class(
       "hover:after:bg-sidebar-border absolute inset-y-0 -right-4 z-20 hidden w-4 -translate-x-1/2 cursor-col-resize touch-pan-y transition-all ease-linear group-data-[state=collapsed]:cursor-e-resize after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 sm:flex",
@@ -46,7 +44,10 @@ const Rail = (html: Html.H<Msg>): HtmlElement<Msg, "button"> =>
 const Panel = ({
   html,
   state,
-}: Readonly<{ html: Html.H<Msg>; state: ShellState }>): HtmlElement<Msg, "div"> => {
+}: Readonly<{ html: Html.H<ShellMessageValue>; state: ShellState }>): HtmlElement<
+  ShellMessageValue,
+  "div"
+> => {
   const body = html.div
     .class("bg-sidebar flex h-full w-full flex-col")
     .children(Brand(html), SidebarNav({ html, state }));
@@ -62,7 +63,10 @@ const Panel = ({
 export const DesktopSidebar = ({
   html,
   state,
-}: Readonly<{ html: Html.H<Msg>; state: ShellState }>): HtmlElement<Msg, "div"> =>
+}: Readonly<{ html: Html.H<ShellMessageValue>; state: ShellState }>): HtmlElement<
+  ShellMessageValue,
+  "div"
+> =>
   html.div
     .class("group peer text-sidebar-foreground hidden md:block")
     .attrs({

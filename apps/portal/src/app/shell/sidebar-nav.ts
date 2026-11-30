@@ -14,8 +14,6 @@ import { currentOf } from "#/shared/ui/index.ts";
 import { ShellMessage } from "./shell-message.ts";
 import type { ShellMessageValue } from "./shell-message.ts";
 
-type Msg = ShellMessageValue;
-
 const OWNER = "masseater";
 const TIP_GAP = 4;
 const NO_DELAY = 0;
@@ -34,7 +32,10 @@ const NavLink = ({
   html,
   item,
   route,
-}: Readonly<{ html: Html.H<Msg>; item: NavItem; route: AppRouteValue }>): HtmlElement<Msg, "a"> =>
+}: Readonly<{ html: Html.H<ShellMessageValue>; item: NavItem; route: AppRouteValue }>): HtmlElement<
+  ShellMessageValue,
+  "a"
+> =>
   RouteLink({ html, routes: AppRoute, route: item.route })
     .class(LINK_CLASS)
     .attr("aria-current", currentOf(isActive(route, item)))
@@ -47,7 +48,11 @@ const TippedLink = ({
   html,
   item,
   state,
-}: Readonly<{ html: Html.H<Msg>; item: NavItem; state: NavState }>): View.Content<Msg> =>
+}: Readonly<{
+  html: Html.H<ShellMessageValue>;
+  item: NavItem;
+  state: NavState;
+}>): View.Content<ShellMessageValue> =>
   Tooltip(html, {
     key: item.label,
     props: {
@@ -77,10 +82,10 @@ const itemsOf = ({
   items,
   link,
 }: Readonly<{
-  html: Html.H<Msg>;
+  html: Html.H<ShellMessageValue>;
   items: readonly NavItem[];
-  link: (item: NavItem) => View.Content<Msg>;
-}>): readonly HtmlElement<Msg, "li">[] =>
+  link: (item: NavItem) => View.Content<ShellMessageValue>;
+}>): readonly HtmlElement<ShellMessageValue, "li">[] =>
   pipe(
     items,
     Arr.map((item) => html.li.key(item.label).class("relative").children(link(item))),
@@ -91,10 +96,10 @@ const Group = ({
   group,
   link,
 }: Readonly<{
-  html: Html.H<Msg>;
+  html: Html.H<ShellMessageValue>;
   group: NavGroup;
-  link: (item: NavItem) => View.Content<Msg>;
-}>): HtmlElement<Msg, "div"> =>
+  link: (item: NavItem) => View.Content<ShellMessageValue>;
+}>): HtmlElement<ShellMessageValue, "div"> =>
   html.div
     .key(group.label)
     .class("relative flex w-full min-w-0 flex-col p-2")
@@ -110,14 +115,14 @@ const Group = ({
         .children(itemsOf({ html, items: group.items, link })),
     );
 
-const BrandMark = (html: Html.H<Msg>): HtmlElement<Msg, "span"> =>
+const BrandMark = (html: Html.H<ShellMessageValue>): HtmlElement<ShellMessageValue, "span"> =>
   html.span
     .class(
       "bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg",
     )
     .children(Icon({ html, node: LayoutDashboard }).class("size-4"));
 
-const BrandName = (html: Html.H<Msg>): HtmlElement<Msg, "span"> =>
+const BrandName = (html: Html.H<ShellMessageValue>): HtmlElement<ShellMessageValue, "span"> =>
   html.span
     .class("grid flex-1 text-left leading-tight")
     .children(
@@ -126,7 +131,7 @@ const BrandName = (html: Html.H<Msg>): HtmlElement<Msg, "span"> =>
     );
 
 /** @stability experimental */
-export const Brand = (html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
+export const Brand = (html: Html.H<ShellMessageValue>): HtmlElement<ShellMessageValue, "div"> =>
   html.div
     .class("flex flex-col gap-2 p-2")
     .children(
@@ -143,9 +148,9 @@ const groupsOf = ({
   html,
   link,
 }: Readonly<{
-  html: Html.H<Msg>;
-  link: (item: NavItem) => View.Content<Msg>;
-}>): readonly HtmlElement<Msg, "div">[] =>
+  html: Html.H<ShellMessageValue>;
+  link: (item: NavItem) => View.Content<ShellMessageValue>;
+}>): readonly HtmlElement<ShellMessageValue, "div">[] =>
   pipe(
     GROUPS,
     Arr.map((group) => Group({ html, group, link })),
@@ -155,7 +160,10 @@ const groupsOf = ({
 export const SidebarNav = ({
   html,
   state,
-}: Readonly<{ html: Html.H<Msg>; state: NavState }>): HtmlElement<Msg, "nav"> =>
+}: Readonly<{ html: Html.H<ShellMessageValue>; state: NavState }>): HtmlElement<
+  ShellMessageValue,
+  "nav"
+> =>
   html.nav
     .class("flex min-h-0 flex-1 flex-col overflow-auto")
     .attr("aria-label", SITE_NAME)
@@ -165,7 +173,10 @@ export const SidebarNav = ({
 export const SheetNav = ({
   html,
   route,
-}: Readonly<{ html: Html.H<Msg>; route: AppRouteValue }>): HtmlElement<Msg, "nav"> =>
+}: Readonly<{ html: Html.H<ShellMessageValue>; route: AppRouteValue }>): HtmlElement<
+  ShellMessageValue,
+  "nav"
+> =>
   html.nav
     .class("flex min-h-0 flex-1 flex-col overflow-auto")
     .attr("aria-label", SITE_NAME)

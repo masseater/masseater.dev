@@ -40,7 +40,7 @@ export const SearchField = <Msg>({
   action: string;
   label: string;
   value: string | undefined;
-  kept?: Kept;
+  kept?: Readonly<Record<string, string | undefined>>;
 }>): HtmlElement<Msg, "search"> =>
   html.search.class("w-full max-w-md min-w-0").children(
     html.form

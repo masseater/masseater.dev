@@ -24,16 +24,7 @@ const Hit = Schema.Struct({
 
 export const Hits = Schema.Array(Hit);
 
-export const SlidesSearch = Schema.Struct({
-  keyword: Schema.optionalKey(Schema.String),
-  tag: Schema.optionalKey(Schema.String),
-});
-
-export const SearchQuery = Schema.Struct({ keyword: Schema.NonEmptyString });
-
 export type DeckValue = typeof Deck.Type;
-
-export type SlidesSearchValue = typeof SlidesSearch.Type;
 
 export type HitValue = typeof Hit.Type;
 

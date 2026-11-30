@@ -11,8 +11,6 @@ import { Breadcrumb } from "./breadcrumb.ts";
 import { ShellMessage } from "./shell-message.ts";
 import type { ShellMessageValue } from "./shell-message.ts";
 
-type Msg = ShellMessageValue;
-
 const TRIGGER = "サイドバーを開閉";
 const SEARCH = "記録・メモ・スライドを検索";
 const SEARCH_ACTION = AppRoute.print(AppRoute.Search({ search: {} }));
@@ -27,7 +25,10 @@ const keywordOf = (route: AppRouteValue): string => {
 const HeaderSearch = ({
   html,
   route,
-}: Readonly<{ html: Html.H<Msg>; route: AppRouteValue }>): HtmlElement<Msg, "div"> =>
+}: Readonly<{ html: Html.H<ShellMessageValue>; route: AppRouteValue }>): HtmlElement<
+  ShellMessageValue,
+  "div"
+> =>
   html.div
     .class("ml-auto hidden w-full max-w-sm sm:block")
     .children(SearchField({ html, action: SEARCH_ACTION, label: SEARCH, value: keywordOf(route) }));
@@ -36,7 +37,10 @@ const HeaderSearch = ({
 export const Header = ({
   html,
   route,
-}: Readonly<{ html: Html.H<Msg>; route: AppRouteValue }>): HtmlElement<Msg, "header"> =>
+}: Readonly<{ html: Html.H<ShellMessageValue>; route: AppRouteValue }>): HtmlElement<
+  ShellMessageValue,
+  "header"
+> =>
   html.header
     .class(
       "bg-background/95 sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b px-4 backdrop-blur",

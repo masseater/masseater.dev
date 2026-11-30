@@ -18,7 +18,6 @@ export { ReadSessions } from "./api/read-sessions.ts";
 export { ReadTimeline } from "./api/read-timeline.ts";
 /** @stability experimental */
 export { ReadWeeks } from "./api/read-weeks.ts";
-export type { MemoDetail } from "./model/memo-detail.ts";
 export { datedOf } from "./model/life-item.ts";
 export type { LifeItemValue } from "./model/life-item.ts";
 export type { MemoValue, ProjectValue } from "./model/memo.ts";
@@ -36,7 +35,6 @@ export type {
   ProfileSearchValue,
   ProfileSectionValue,
   ProfileTopicValue,
-  ProfileValue,
 } from "./model/profile.ts";
 export { RECENT_SESSION_LIMIT, placeOf, sizeOf } from "./model/session.ts";
 export type { SessionValue } from "./model/session.ts";
