@@ -1,5 +1,6 @@
 import { Command } from "@effect/ui";
 import { Array as Arr, Effect, Layer, Schema, pipe } from "effect";
+import { Base64 } from "effect/encoding";
 import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http";
 import { SoundBankLoader } from "spessasynth_core";
 import type { BasicSoundBank } from "spessasynth_core";
@@ -11,7 +12,7 @@ import type { Songs } from "#/features/render-medley/model/sections.ts";
 import { RenderedAudio } from "#/shared/api/index.ts";
 
 const SONGBOOK = "data.json";
-const SOUND_FONT = "audio/medley-gm.sf2";
+const SOUND_FONT = "audio/medley-gm.sf2.txt";
 
 const SongsSchema = Schema.Struct({ songs: Schema.Array(SongDataSchema) });
 
@@ -31,12 +32,20 @@ const fetchedSongs = (client: HttpClient.HttpClient): Effect.Effect<Songs, strin
       Effect.mapBoth({ onFailure: String, onSuccess: keyed }),
     );
 
-const parsedBank = (bytes: ArrayBuffer): Effect.Effect<BasicSoundBank, string> =>
-  Effect.try({ try: () => SoundBankLoader.fromArrayBuffer(bytes), catch: String });
+const parsedBank = (text: string): Effect.Effect<BasicSoundBank, string> =>
+  Effect.fromResult(Base64.decode(text)).pipe(
+    Effect.mapError(String),
+    Effect.flatMap((bytes) =>
+      Effect.try({
+        try: () => SoundBankLoader.fromArrayBuffer(new Uint8Array(bytes).buffer),
+        catch: String,
+      }),
+    ),
+  );
 
 const fetchedBank = (client: HttpClient.HttpClient): Effect.Effect<BasicSoundBank, string> =>
   client.get(SOUND_FONT).pipe(
-    Effect.flatMap((response) => response.arrayBuffer),
+    Effect.flatMap((response) => response.text),
     Effect.mapError(String),
     Effect.flatMap(parsedBank),
   );
