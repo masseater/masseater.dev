@@ -161,7 +161,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/typescript-template/.github/actions/credentials@114283f30e5097a7211a9b1f1a5f4fb67a0ec0aa
+      - uses: masseater/typescript-template/.github/actions/credentials@5e76f3a93f86e75256944671d89b5d0bca0ed0fd
       - uses: $/.github/actions/setup
         with:
           native: "false"
@@ -198,7 +198,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/typescript-template/.github/actions/credentials@114283f30e5097a7211a9b1f1a5f4fb67a0ec0aa
+      - uses: masseater/typescript-template/.github/actions/credentials@5e76f3a93f86e75256944671d89b5d0bca0ed0fd
       - uses: $/.github/actions/setup
         with:
           native: "false"
