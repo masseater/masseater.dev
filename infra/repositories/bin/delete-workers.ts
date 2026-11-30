@@ -3,8 +3,8 @@ import { deleteScript, listScripts } from "@distilled.cloud/cloudflare/workers";
 import { runMainWith } from "@r_masseater/masseater-utils/node-main";
 import { Array as Arr, Config, Console, Effect, Stream } from "effect";
 
-import { cloudflare } from "./lib/cloudflare.ts";
-import { requestedNames } from "./lib/requested-names.ts";
+import { requestedNames } from "#/features/manage-repositories/index.ts";
+import { cloudflare } from "#/shared/lib/cloudflare-layer.ts";
 
 const deleteWorkers = Effect.gen(function* deleteWorkers() {
   const accountId = yield* Config.String("CLOUDFLARE_ACCOUNT_ID");

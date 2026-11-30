@@ -5,8 +5,7 @@ import { runMainWith } from "@r_masseater/masseater-utils/node-main";
 import { Console, Effect } from "effect";
 
 import { OWNER } from "#/entities/credential/index.ts";
-
-import { requestedRepositories } from "./lib/requested-names.ts";
+import { requestedRepositories } from "#/features/manage-repositories/index.ts";
 
 const printKey = Effect.fn("printKey")(function* printKey(repo: string) {
   const { key_id: keyId, key } = yield* getRepoPublicKey({ owner: OWNER, repo });

@@ -27,7 +27,7 @@ const d1 = makeD1({
   tables: ["claude_requests"],
 });
 
-export const { closeDatabase, resetDatabase } = d1;
+export const { resetDatabase } = d1;
 
 export const wakes: {
   outcome: "fired" | "rejected";

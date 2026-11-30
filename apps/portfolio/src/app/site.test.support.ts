@@ -39,8 +39,6 @@ const testD1 = makeD1({
 
 const { database, resetDatabase } = testD1;
 
-export const { closeDatabase } = testD1;
-
 const salt = MutableRef.make(FIRST_SALT);
 
 const assetRequests = MutableRef.make<readonly Request[]>([]);

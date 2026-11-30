@@ -28,11 +28,11 @@ It needs Node.js 26 or later and Chrome. Set `CHROME_PATH` when Chrome is not fo
 vp dlx @r_masseater/web-vitals-flow https://example.com/ https://example.com/pricing
 ```
 
-| Flag             | Default  | Effect                                                    |
-| ---------------- | -------- | --------------------------------------------------------- |
-| `--runs`         | `5`      | How many times the flow runs                              |
-| `--chrome-flags` | none     | Space-separated flags passed to Chrome                    |
-| `--report-dir`   | `report` | Where `flow-<run>.html` and `flow-<run>.json` are written |
+| Flag             | Default  | Effect                                                           |
+| ---------------- | -------- | ---------------------------------------------------------------- |
+| `--runs`         | `5`      | How many times the flow runs; at least 3, or the command refuses |
+| `--chrome-flags` | none     | Space-separated flags passed to Chrome                           |
+| `--report-dir`   | `report` | Where `flow-<run>.html` and `flow-<run>.json` are written        |
 
 In a container, pass `--chrome-flags="--no-sandbox"`.
 
@@ -42,5 +42,4 @@ A failing run names each step and metric that missed the passing score. Open `fl
 
 ## Common mistakes
 
-Do not measure with `--runs 1`. A single run is noisy, and the median needs several.
 A page behind a login cannot be measured, because the flow starts from a fresh browser and sees the login page.

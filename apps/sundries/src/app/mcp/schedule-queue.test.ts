@@ -2,7 +2,7 @@ import { expect, it } from "@effect/vitest";
 import type { QueuedSlot } from "@masseater.dev/exposure-protocol/claude-requests";
 import { Effect, Option, Schema } from "effect";
 import { TestClock } from "effect/testing";
-import { afterAll, beforeEach } from "vite-plus/test";
+import { beforeEach } from "vite-plus/test";
 
 import {
   lastScheduleRuns,
@@ -11,13 +11,7 @@ import {
   scheduleRuns,
 } from "#/features/request-claude/index.ts";
 
-import {
-  bindings,
-  closeDatabase,
-  resetDatabase,
-  value,
-  wakes,
-} from "./claude-request-tools.test.support.ts";
+import { bindings, resetDatabase, value, wakes } from "./claude-request-tools.test.support.ts";
 
 beforeEach(() => {
   wakes.outcome = "fired";
@@ -25,7 +19,6 @@ beforeEach(() => {
   wakes.projects = [];
   return Effect.runPromise(resetDatabase);
 });
-afterAll(() => Effect.runPromise(closeDatabase));
 
 const MINUTE = 60_000;
 

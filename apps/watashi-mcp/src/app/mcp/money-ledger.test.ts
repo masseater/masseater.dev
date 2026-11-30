@@ -1,9 +1,9 @@
 import { expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Option, pipe } from "effect";
-import { afterAll, beforeEach } from "vite-plus/test";
+import { beforeEach } from "vite-plus/test";
 
 import { importCsv, importCsvCall, read } from "./money-client.test.support.ts";
-import { closeDatabase, resetDatabase } from "./money-d1.test.support.ts";
+import { resetDatabase } from "./money-d1.test.support.ts";
 import {
   CARD_COLUMNS,
   CARD_CSV,
@@ -16,7 +16,6 @@ import {
 } from "./money-fixtures.test.support.ts";
 
 beforeEach(() => Effect.runPromise(resetDatabase));
-afterAll(() => Effect.runPromise(closeDatabase));
 
 const MANY = 150;
 

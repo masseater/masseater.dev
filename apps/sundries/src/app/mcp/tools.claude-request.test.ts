@@ -1,14 +1,8 @@
 import { expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
-import { afterAll, beforeEach } from "vite-plus/test";
+import { beforeEach } from "vite-plus/test";
 
-import {
-  call,
-  closeDatabase,
-  resetDatabase,
-  value,
-  wakes,
-} from "./claude-request-tools.test.support.ts";
+import { call, resetDatabase, value, wakes } from "./claude-request-tools.test.support.ts";
 import type { Args } from "./claude-request-tools.test.support.ts";
 
 beforeEach(() => {
@@ -17,7 +11,6 @@ beforeEach(() => {
   wakes.projects = [];
   return Effect.runPromise(resetDatabase);
 });
-afterAll(() => Effect.runPromise(closeDatabase));
 
 const MUSE = "muse";
 

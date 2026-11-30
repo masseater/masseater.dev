@@ -28,8 +28,7 @@ import type { ConfigError } from "effect/Config";
 
 import { grantPermissions } from "#/features/grant-token-permissions/index.ts";
 import { ISSUED_TOKEN_PREFIX } from "#/features/issue-cloudflare-token/index.ts";
-
-import { cloudflare } from "./lib/cloudflare.ts";
+import { cloudflare } from "#/shared/lib/cloudflare-layer.ts";
 
 type Token = Readonly<{
   id?: string | null | undefined;

@@ -3,7 +3,7 @@ import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Effect, FileSystem, Path, String as Str, pipe } from "effect";
 import { Argument, Command } from "effect/cli";
 
-import { CLAP, VST3, bundlesWith } from "./lib/bundled.ts";
+import { CLAP, VST3, bundlesWith } from "#/shared/lib/bundled.ts";
 
 const OUTPUT = "release-assets";
 

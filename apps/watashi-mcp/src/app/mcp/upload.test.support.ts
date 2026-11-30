@@ -18,7 +18,7 @@ const testD1 = makeD1({
   tables: ["conversation_chunk", "conversation_session", "api_token"],
 });
 
-export const { closeDatabase, resetDatabase } = testD1;
+export const { resetDatabase } = testD1;
 
 export const objects = new Map<string, Uint8Array>();
 

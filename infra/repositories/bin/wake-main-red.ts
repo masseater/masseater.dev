@@ -2,7 +2,7 @@
 import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Boolean as Bool, Console, Effect } from "effect";
 
-import { brokerIdToken, wakeProject } from "./lib/broker-client.ts";
+import { brokerIdToken, wakeProject } from "#/entities/credential/index.ts";
 
 const wakeOnRedMain = Effect.gen(function* wakeOnRedMain() {
   const oidc = yield* brokerIdToken;

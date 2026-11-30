@@ -1,4 +1,4 @@
-import { afterAll, expect, it } from "@effect/vitest";
+import { expect, it } from "@effect/vitest";
 import { Effect } from "effect";
 
 import { revokeToken } from "#/features/issue-tokens/index.server.ts";
@@ -6,7 +6,6 @@ import { mintToken } from "#/features/issue-tokens/index.test.support.ts";
 
 import { serveConversations } from "./conversation-api.server.ts";
 import {
-  closeDatabase,
   objects,
   points,
   refusedPuts,
@@ -15,8 +14,6 @@ import {
   sql,
   gate,
 } from "./upload.test.support.ts";
-
-afterAll(() => Effect.runPromise(closeDatabase));
 
 const ENDPOINT = "https://watashi.masseater.dev/api/conversations";
 

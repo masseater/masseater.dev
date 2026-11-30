@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
-import { afterAll, beforeEach } from "vite-plus/test";
+import { beforeEach } from "vite-plus/test";
 
 import {
   BRANCH_CI_TOKEN,
@@ -9,12 +9,7 @@ import {
   STORING_EVENTS,
   eventToken,
 } from "#/app/token.test.support.ts";
-import {
-  closeDatabase,
-  flood,
-  objectCount,
-  resetStores,
-} from "#/shared/lib/cloudflare.test.support.ts";
+import { flood, objectCount, resetStores } from "#/shared/lib/cloudflare.test.support.ts";
 
 import {
   anonymous,
@@ -180,7 +175,6 @@ const refusesAFlood = Effect.gen(function* refusesAFlood() {
 });
 
 beforeEach(() => Effect.runPromise(resetStores));
-afterAll(() => Effect.runPromise(closeDatabase));
 
 describe("task cache", () => {
   it.effect("returns a stored value to a lookup of the same key", () => returnsAStoredValue);

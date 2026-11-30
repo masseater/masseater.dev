@@ -1,12 +1,11 @@
 import { describe, expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 import { TestClock } from "effect/testing";
-import { afterAll, beforeEach } from "vite-plus/test";
+import { beforeEach } from "vite-plus/test";
 
 import { sweep } from "#/features/sweep-entries/index.ts";
 import { Limits } from "#/shared/config/index.ts";
 import {
-  closeDatabase,
   objectCount,
   objectReadRows,
   resetStores,
@@ -179,7 +178,6 @@ const refusesAnOversizedBody = Effect.gen(function* refusesAnOversizedBody() {
 });
 
 beforeEach(() => Effect.runPromise(resetStores));
-afterAll(() => Effect.runPromise(closeDatabase));
 
 describe("task cache caps", () => {
   it.effect("drops the oldest entries once the stored bytes pass the cap", () =>

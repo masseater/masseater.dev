@@ -1,4 +1,4 @@
-import { afterAll, expect, it } from "@effect/vitest";
+import { expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Number as Num, Option, String as Str, pipe } from "effect";
 
 import { writeMemory, watashiProfile } from "#/features/manage-memory/index.test.support.ts";
@@ -13,9 +13,7 @@ import {
   requests,
   sourcesOf,
 } from "./trait-build.test.support.ts";
-import { closeDatabase, resetDatabase, transcripts, provided, sql } from "./trait.test.support.ts";
-
-afterAll(() => Effect.runPromise(closeDatabase));
+import { resetDatabase, transcripts, provided, sql } from "./trait.test.support.ts";
 
 const writer = { actor: "test" };
 

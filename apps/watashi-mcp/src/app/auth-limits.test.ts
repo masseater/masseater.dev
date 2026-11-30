@@ -1,12 +1,11 @@
-import { afterAll, beforeEach, expect, it } from "@effect/vitest";
+import { beforeEach, expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, pipe } from "effect";
 
 import { createAuth } from "#/shared/auth/index.server.ts";
 
-import { authBindings, closeDatabase, resetDatabase } from "./auth-limits.test.support.ts";
+import { authBindings, resetDatabase } from "./auth-limits.test.support.ts";
 
 beforeEach(() => Effect.runPromise(resetDatabase));
-afterAll(() => Effect.runPromise(closeDatabase));
 
 const AUTH = "https://watashi.masseater.dev/api/auth";
 

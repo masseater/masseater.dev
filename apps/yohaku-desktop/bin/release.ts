@@ -2,7 +2,7 @@ import { gh, succeeds } from "@masseater.dev/component-release";
 import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Config, DateTime, Effect, FileSystem, Path, Schema } from "effect";
 
-import { installers } from "./lib/installers.ts";
+import { installers } from "#/shared/lib/release-installers.ts";
 
 const FEED = "yohaku-updater";
 const FEED_TITLE = "余白: 更新の配信";
