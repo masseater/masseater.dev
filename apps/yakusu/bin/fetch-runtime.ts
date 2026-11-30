@@ -4,14 +4,14 @@ import { Effect, FileSystem, Layer, Path, String as Str } from "effect";
 import { Command } from "effect/cli";
 import { Digest } from "effect/crypto";
 
-import { LLAMA_TAG, verifiedArchive } from "./lib/archive.ts";
-import type { Asset } from "./lib/archive.ts";
-import { keepServerClosure } from "./lib/closure.ts";
-import type { Directories } from "./lib/closure.ts";
-import { save } from "./lib/download.ts";
-import { shipMsvcRuntime } from "./lib/msvc.ts";
-import { platform } from "./lib/platform.ts";
-import type { Platform } from "./lib/platform.ts";
+import { LLAMA_TAG, verifiedArchive } from "#/shared/lib/archive.ts";
+import type { Asset } from "#/shared/lib/archive.ts";
+import { keepServerClosure } from "#/shared/lib/closure.ts";
+import type { Directories } from "#/shared/lib/closure.ts";
+import { save } from "#/shared/lib/download.ts";
+import { shipMsvcRuntime } from "#/shared/lib/msvc.ts";
+import { platform } from "#/shared/lib/platform.ts";
+import type { Platform } from "#/shared/lib/platform.ts";
 
 const MODEL_REPOSITORY = "pfnet/plamo-3-translate-0.8b-GGUF";
 const MODEL_REVISION = "1cf96ae02133958a20074bfdfab76517bb737d00";

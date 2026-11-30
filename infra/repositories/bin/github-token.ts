@@ -4,8 +4,8 @@ import { fail, mask, setEnv } from "@r_masseater/masseater-utils/github-workflow
 import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Array as Arr, Effect, Option, Redacted, pipe } from "effect";
 
-import { brokerIdToken, issued } from "./lib/broker-client.ts";
-import { installedRepositories } from "./lib/installed-repositories.ts";
+import { installedRepositories } from "#/features/manage-repositories/index.ts";
+import { brokerIdToken, issued } from "#/shared/lib/broker-client.ts";
 
 const GITHUB_API = "https://api.github.com";
 const USER_AGENT = "masseater.dev";

@@ -1,7 +1,7 @@
 import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Array as Arr, Effect, FileSystem, Option, Path, String as Str } from "effect";
 
-import { installers } from "./lib/installers.ts";
+import { installers } from "#/shared/lib/installers.ts";
 
 const SIGNATURE = ".sig";
 

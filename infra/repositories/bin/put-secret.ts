@@ -6,8 +6,7 @@ import { runMainWith } from "@r_masseater/masseater-utils/node-main";
 import { Array as Arr, Config, Console, Effect, Schema, String as Str, pipe } from "effect";
 
 import { OWNER } from "#/entities/credential/index.ts";
-
-import { requestedNames } from "./lib/requested-names.ts";
+import { requestedNames } from "#/features/manage-repositories/index.ts";
 
 const INVALID = "SEALED holds an entry that is not repo:key_id:base64 from the secret-keys task";
 

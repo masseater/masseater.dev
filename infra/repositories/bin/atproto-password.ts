@@ -3,7 +3,7 @@ import { mask, setEnv } from "@r_masseater/masseater-utils/github-workflow";
 import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Console, Effect, Option } from "effect";
 
-import { brokerIdToken, issued } from "./lib/broker-client.ts";
+import { brokerIdToken, issued } from "#/shared/lib/broker-client.ts";
 
 const NOT_YET =
   "::notice::No AT Protocol app password yet: POST it to https://credentials.masseater.dev/atproto/app-password";
