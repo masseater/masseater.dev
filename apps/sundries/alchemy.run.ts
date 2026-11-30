@@ -29,6 +29,7 @@ const worker = Effect.gen(function* worker() {
   }).pipe(RemovalPolicy.retain());
   return yield* Workers.Worker("Mcp", {
     limits: { cpuMs: 200 },
+    compatibility: { flags: ["global_fetch_strictly_public"] },
     name: `${PREFIX}worker`,
     main: "./src/app/sundries.ts",
     logpush: true,

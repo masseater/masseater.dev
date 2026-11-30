@@ -98,6 +98,24 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
     enabled: true,
   },
   {
+    id: "med-db-daily-import",
+    name: "メドレー新着の取り込み",
+    description: "ニコニコ動画に新しく投稿されたメドレーをメドDBに追加する",
+    cron: "23 13 * * *",
+    timezone: JST,
+    project: "med-db",
+    prompt: promptOf({
+      purpose: "直近 7 日にニコニコ動画へ投稿されたメドレーを、メドDB にちょうど 1 行ずつ載せる。",
+      sources:
+        "ニコニコ動画のスナップショット検索 API が返す、メドレーの 4 つのタグに完全一致する直近 7 日の動画と、MCP ポータルの med-db にある登録済みの動画。",
+      work: "import-new-medleys スキルを実行する。登録済みの動画には何も書き込まない。",
+      report:
+        "足した件数と、足すか結び付けた動画の contentId とタイトルを、このスレッドに書く。何も無ければ「新着なし」の 1 行にする。",
+      done: "期間中の動画がすべてメドDB にちょうど 1 行ずつあり、このスレッドが resolve されている。",
+    }),
+    enabled: true,
+  },
+  {
     id: "memory-tidy",
     name: "メモリ整理",
     description: "プロジェクトメモリを整理する",
@@ -127,6 +145,24 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
       report:
         "転送か引き継ぎが要るスレッドがあるときだけ、コーディネーターに送る。持ち主には報告しない。",
       done: "未 resolve のスレッドがすべて、作業中、持ち主待ち、起こされる予定のある待ちのどれかにあり、このスレッドが resolve されている。",
+    }),
+    enabled: true,
+  },
+  {
+    id: "security-check",
+    name: "セキュリティチェック",
+    description: "公開設定、露出、秘密情報、依存の脆弱性を毎日確かめる",
+    cron: "20 3 * * *",
+    timezone: JST,
+    prompt: promptOf({
+      purpose:
+        "持ち主の全リポジトリと配信しているものに、見えてはいけないものや悪用できる脆弱性が新しく出ていないかを毎日確かめる。",
+      sources:
+        "プロジェクトメモリの security-check-routine ノートが挙げる情報源（リポジトリの公開設定、露出の検査の直近の実行、コミットされた秘密情報、依存の脆弱性、最新のサプライチェーンの事故と勧告）。",
+      work: "ノートの点検を繰り返し、前回から新しく見つかったものだけを拾う。悪用できるもの以外は自分で直さない。",
+      report:
+        "新しく見つかったものを日本語 2000 字以内でコーディネーターに送り、同じ文面をこのスレッドに書く。何も無ければ 1 行にする。",
+      done: "新しく見つかったものがすべてコーディネーターに届き、このスレッドが resolve されている。",
     }),
     enabled: true,
   },
