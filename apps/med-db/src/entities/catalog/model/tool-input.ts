@@ -82,6 +82,16 @@ export const RegisterVideoInput = Schema.Struct({
   }),
 });
 
+const MAX_IMPORT_LIMIT = 20;
+const IMPORT_LIMIT_DESCRIPTION = `How many videos to fill in this call, up to ${MAX_IMPORT_LIMIT.toString()}. Defaults to 10`;
+const ImportLimit = Schema.Int.check(
+  Schema.isBetween({ minimum: MIN_ID, maximum: MAX_IMPORT_LIMIT }),
+);
+
+export const ImportSheetPartsInput = Schema.Struct({
+  limit: ImportLimit.annotate({ description: IMPORT_LIMIT_DESCRIPTION }).pipe(Schema.optionalKey),
+});
+
 const SongChanges = Schema.Struct({
   entry: entry("song"),
   id: Id,

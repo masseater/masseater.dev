@@ -19,6 +19,7 @@ export {
   DeleteEntryInput,
   FindInput,
   GetEntryInput,
+  ImportSheetPartsInput,
   MergeEntriesInput,
   RegisterVideoInput,
 } from "./model/tool-input.ts";
@@ -31,7 +32,13 @@ export type {
   SongMergeInput,
   VideoChangesInput,
 } from "./model/tool-input.ts";
-export { EntryOutput, FoundOutput, RegisteredOutput, RemovedOutput } from "./model/tool-output.ts";
+export {
+  EntryOutput,
+  FoundOutput,
+  ImportedSheetPartsOutput,
+  RegisteredOutput,
+  RemovedOutput,
+} from "./model/tool-output.ts";
 export {
   NO_HEAD,
   headOf,

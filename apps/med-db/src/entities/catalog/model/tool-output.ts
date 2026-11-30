@@ -44,3 +44,20 @@ export const RemovedOutput = Schema.Struct({
   entry: Schema.String,
   id: Schema.Int,
 });
+
+const ImportedVideo = Schema.Struct({
+  videoId: Schema.String,
+  id: Schema.Int,
+  parts: Schema.Int,
+  createdSongs: Schema.Int,
+  declaredCount: Schema.optionalKey(Schema.Int),
+});
+
+export const ImportedSheetPartsOutput = Schema.Struct({
+  imported: Schema.Array(ImportedVideo).annotate({
+    description: "The videos whose part tables were filled in this call",
+  }),
+  remaining: Schema.Int.annotate({
+    description: "Videos the song list covers that still have no parts. Call again until 0",
+  }),
+});
