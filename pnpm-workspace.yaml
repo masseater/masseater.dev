@@ -157,7 +157,7 @@ catalog:
   "@peculiar/asn1-rsa": 3.1.0
   "@peculiar/asn1-schema": 3.1.0
   sequoia-cli: 0.5.8
-  "@atproto/api": 0.32.8
+  "@atproto/api": 0.32.9
   "@effect/ai-openrouter": 4.1.7
   parse5: 8.1.1
   mdast-util-from-markdown: 2.1.0
