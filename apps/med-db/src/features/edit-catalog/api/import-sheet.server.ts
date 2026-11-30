@@ -13,7 +13,6 @@ import { resolveSongs } from "./resolve-songs.server.ts";
 import { readSheet, songKey } from "./song-sheet.ts";
 import type { Sheet, SheetWork } from "./song-sheet.ts";
 
-// The two CSV exports of the community song list: the abbreviation table and the song list.
 export type SheetTexts = Readonly<{ works: string; songs: string }>;
 
 export class SongSheetSource extends Context.Service<
@@ -166,8 +165,6 @@ const waitingWorks = (sheet: Sheet, empty: readonly Empty[]): readonly Waiting[]
   );
 };
 
-// Fill the part tables of registered videos that have none from the community song list. Videos
-// that already have parts are never touched, so the call can be repeated until nothing remains.
 export const importSheetParts = Effect.fn("mcp.sheet.import")(function* importSheetParts(
   limit: number,
 ) {

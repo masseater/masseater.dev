@@ -40,8 +40,6 @@ const knownSongs = (
     { concurrency: ONE_QUERY_AT_A_TIME },
   ).pipe(Effect.map(Arr.flatten));
 
-// A song of the list is the existing song with the same title and source. A title that both the
-// list and the catalog hold once is the same song even when its source was written differently.
 const matchedSong = (
   sheet: Sheet,
   known: Readonly<Record<string, readonly Known[]>>,
@@ -145,7 +143,6 @@ const existingOf = (matches: readonly Matched[]): readonly Pair[] =>
     ),
   );
 
-// Find or create the catalog song of each song of the list, by title and source.
 export const resolveSongs = (
   sheet: Sheet,
   songs: readonly SheetSong[],

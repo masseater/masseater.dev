@@ -3,10 +3,8 @@ import { Csv } from "effect/encoding";
 
 import { ToolError } from "#/shared/api/index.ts";
 
-// One song as the community song list gives it: the title and where it comes from.
 export type SheetSong = Readonly<{ title: string; origin: string }>;
 
-// One medley or collab of the abbreviation table with the songs the list credits to it.
 export type SheetWork = Readonly<{
   abbreviation: string;
   videoKey: string;
@@ -16,7 +14,6 @@ export type SheetWork = Readonly<{
 
 export type Sheet = Readonly<{
   works: readonly SheetWork[];
-  // How many different songs of the whole list share each title.
   titleCounts: Readonly<Record<string, number>>;
 }>;
 
@@ -74,7 +71,6 @@ const columnOf = (header: Cells, name: string): number =>
 const youtubeKey = (cell: string): Option.Option<string> =>
   pipe(Str.match(YOUTUBE_ID)(cell), Option.flatMap(Arr.get(FIRST_CAPTURE)));
 
-// Several ids without parentheses are the parts of one work posted as several videos.
 const videoKeyOf = (cell: string): Option.Option<string> => {
   const ids = pipe(
     Arr.fromIterable(Str.matchAll(NICONICO_ID)(cell)),
@@ -127,7 +123,6 @@ const entriesOf = (rows: readonly Cells[]): readonly Entry[] =>
 const worksOf = (cell: string): readonly string[] =>
   pipe(cell, Str.split(WORK_SEPARATOR), Arr.map(Str.trim), Arr.filter(Str.isNonEmpty), Arr.dedupe);
 
-// A row without works is a section heading such as "あ(802)".
 const listedOf = (row: Cells): Option.Option<Listed> =>
   Option.liftPredicate(
     {
@@ -190,7 +185,6 @@ const joined = (worksRows: readonly Cells[], songRows: readonly Cells[]): Sheet 
   };
 };
 
-// Join the abbreviation table and the song list of the community spreadsheet.
 export const readSheet = (worksCsv: string, songsCsv: string): Effect.Effect<Sheet, ToolError> =>
   Effect.all([csvRows(worksCsv), csvRows(songsCsv)], { concurrency: BOTH_AT_ONCE }).pipe(
     Effect.map(([worksRows, songRows]) => joined(worksRows, songRows)),

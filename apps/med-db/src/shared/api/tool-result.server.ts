@@ -19,7 +19,6 @@ const withCatalog = <Extra>(
   extra: Layer.Layer<Extra>,
 ): Layer.Layer<CatalogDb | Extra> => extra.pipe(Layer.provideMerge(Layer.succeed(CatalogDb)(db)));
 
-// Run a tool whose effect needs the catalog and the services of `extra`.
 export const runToolWith =
   <Extra>(extra: Layer.Layer<Extra>) =>
   (db: DrizzleD1Database<CatalogRelations>) =>

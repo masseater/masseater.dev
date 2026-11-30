@@ -2,7 +2,7 @@
 
 This workspace is `med-db.masseater.dev`, a database of which songs and videos were used in Niconico medleys and collaborations.
 
-The web pages are read-only. Data is written only through the remote MCP at `/mcp` with the owner's passkey. Read production logs by running the `worker-logs` task in the `task` workflow. Searched tables have a `search_key` column that SQLite triggers in the migrations keep up to date (see `@masseater.dev/like-pattern`). When a searched column changes, recreate its triggers in a new migration.
+The web pages are read-only. Data is written only through the remote MCP at `/mcp` with the owner's passkey. Read production logs by running the `worker-logs` task in the `task` workflow. The `import_sheet_parts` tool is the one write that reads from outside: it fills the part tables of videos that have none from the community song list, which gives no order, and never touches a video with parts. Searched tables have a `search_key` column that SQLite triggers in the migrations keep up to date (see `@masseater.dev/like-pattern`). When a searched column changes, recreate its triggers in a new migration.
 
 Reading a page never runs a Worker, so a burst of visitors costs nothing and cannot stop the site.
 
@@ -10,8 +10,6 @@ Reading a page never runs a Worker, so a burst of visitors costs nothing and can
 - `publicSiteBucket` creates the `Pages` bucket and the Worker tag that declares it public on purpose. The `Publisher` Worker carries the tag.
 - Every page loads the same single-page app, a plain Vite build of `src/app/public/` (`vp build --mode public`), served as static assets under `/app/`.
 - The plover app (`src/app/entry.server.ts`) serves only the paths in `WORKER_PATHS`: the MCP, the auth API, OAuth metadata, the admin pages and the MCP consent page. The admin and consent pages are Effect UI; the public app stays React with TanStack Router.
-
-The `import_sheet_parts` tool is the one write that reads from outside: it fetches the community song list (a public Google spreadsheet) from the Worker and fills the part tables of registered videos that have none. The sheet gives the songs of a work but not their order, so it records that in the video note. It never touches a video that has parts.
 
 Writes reach the pages through a queue.
 
