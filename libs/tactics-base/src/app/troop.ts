@@ -1,4 +1,4 @@
-import { Option, pipe } from "effect";
+import { Boolean as Bool, Option, pipe } from "effect";
 import { MathUtils } from "three";
 
 import { reachOf, REST, strike } from "#/entities/unit/index.ts";
@@ -6,9 +6,13 @@ import type { Pose } from "#/entities/unit/index.ts";
 import type { Shot } from "#/features/leave-base/index.ts";
 
 import type { Member } from "./cast.ts";
+import { flameOf } from "./flame.ts";
 import { heldBy } from "./focus.ts";
 import type { Focus, Moment } from "./focus.ts";
 import { descentAt } from "./opening.ts";
+import { raise } from "./puffs.ts";
+import type { Troop } from "./puffs.ts";
+import { roam } from "./roam.ts";
 
 export type Parade = Readonly<{
   focus: Focus;
@@ -27,10 +31,6 @@ const LAUNCH = {
   drop: -1.5,
   thrust: 16,
   kick: 1.5,
-  burst: 1.5,
-  steady: 1,
-  beats: 2,
-  ticks: 10,
   gone: 60,
 } as const;
 const IDLE = {
@@ -48,7 +48,6 @@ const IDLE = {
 const NOTCH = Math.PI / TURN.notches;
 const WHOLE = 1;
 const FLAT = 0;
-const EVEN = 0;
 const SQUARE = 2;
 
 const liftOf = (age: number): number => {
@@ -82,13 +81,6 @@ const crouchOf = (age: number): number => {
     return LAUNCH.drop;
   }
   return FLAT;
-};
-
-const flameOf = (time: number): number => {
-  if (Math.floor(time * LAUNCH.ticks) % LAUNCH.beats === EVEN) {
-    return LAUNCH.steady;
-  }
-  return LAUNCH.burst;
 };
 
 const riseOf = (age: number): number => {
@@ -169,16 +161,39 @@ const isChosen = (member: Member, focus: Focus): boolean =>
     Option.exists((target) => target.id === member.target.id),
   );
 
-export const poseTroop = (members: readonly Member[], parade: Parade): void => {
-  for (const member of members) {
-    member.rig.root.position.y = member.target.at.y;
-    member.rig.root.rotation.y = member.face;
-    strike(member.rig, idleOf(member, parade));
-    if (isChosen(member, parade.focus)) {
-      act(member, parade);
-    }
-    if (parade.focus.status === "opening" && member.rig.kind === "lead") {
-      land(member, parade.moment);
-    }
+const isRoaming = ({ shot }: Parade): boolean => Option.isNone(shot);
+
+const settle = ({ rig, target, face }: Member, parade: Parade): void => {
+  if (isRoaming(parade)) {
+    rig.root.visible = true;
+    rig.root.position.copy(target.at);
+    rig.root.rotation.set(FLAT, face, FLAT);
+    return;
   }
+  rig.root.position.y = target.at.y;
+  rig.root.rotation.y = face;
+};
+
+const poseMember = (member: Member, parade: Parade): void => {
+  settle(member, parade);
+  strike(member.rig, idleOf(member, parade));
+  if (isChosen(member, parade.focus)) {
+    act(member, parade);
+  } else if (isRoaming(parade)) {
+    roam(member, parade.moment.time);
+  }
+  if (parade.focus.status === "opening" && member.rig.kind === "lead") {
+    land(member, parade.moment);
+  }
+};
+
+export const poseTroop = (troop: Troop, parade: Parade): void => {
+  for (const member of troop.members) {
+    poseMember(member, parade);
+  }
+  const roamers = Bool.match(isRoaming(parade), {
+    onFalse: () => [],
+    onTrue: () => troop.members,
+  });
+  raise({ ...troop, members: roamers }, parade.focus, parade.moment.time);
 };
