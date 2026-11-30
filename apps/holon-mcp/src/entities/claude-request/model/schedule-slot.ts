@@ -18,9 +18,3 @@ export type QueuedRun = Readonly<{
 }>;
 
 export type Dispatched = Readonly<{ queued: number; woken: readonly string[] }>;
-
-export interface ScheduleQueueRpc extends Rpc.WorkerEntrypointBranded {
-  enqueue: (slots: readonly QueuedSlot[]) => Promise<Dispatched>;
-  lastRuns: () => Promise<readonly QueuedRun[]>;
-  runs: (scheduleId: string) => Promise<readonly QueuedRun[]>;
-}

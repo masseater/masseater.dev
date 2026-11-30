@@ -1,9 +1,9 @@
-import type { Dispatched, QueuedSlot } from "@masseater.dev/exposure-protocol/claude-requests";
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { Array as Arr, Clock, Cron, Duration, Effect, Iterable, Option, pipe } from "effect";
 
-import { queueSlots } from "./schedule-runs.ts";
-import type { ScheduleRuns } from "./schedule-runs.ts";
+import { queueSlots } from "#/entities/claude-request/index.ts";
+import type { Dispatched, QueuedSlot, Services } from "#/entities/claude-request/index.ts";
+
 import { cronOf, enabledSchedules, requestOf } from "./schedules.ts";
 import type { Schedule } from "./schedules.ts";
 
@@ -34,9 +34,10 @@ const slotRequestsOf =
     );
   };
 
-export const dispatchSchedules: Effect.Effect<Dispatched, UpstreamFailed, ScheduleRuns> =
-  Effect.gen(function* dispatchSchedules() {
+export const dispatchSchedules: Effect.Effect<Dispatched, UpstreamFailed, Services> = Effect.gen(
+  function* dispatchSchedules() {
     const now = yield* Clock.currentTimeMillis;
     const due = pipe(enabledSchedules, Arr.flatMap(slotRequestsOf(now)));
     return yield* queueSlots(due);
-  });
+  },
+);

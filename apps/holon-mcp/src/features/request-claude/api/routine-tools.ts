@@ -1,13 +1,12 @@
 import { WRITE, one, registeredTool, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
 import { Effect, Option, pipe } from "effect";
 
+import { answer, provideRequests, requestsOf, take } from "#/entities/claude-request/index.ts";
+import type { Provide, Register, RequestBindings } from "#/entities/claude-request/index.ts";
 import { runTool } from "#/shared/api/index.ts";
 
 import { ReplyInput, TakeInput } from "./claude-request-input.ts";
 import { ReplyOutput, TakenOutput } from "./claude-request-output.ts";
-import { answer, take } from "./claude-requests.ts";
-import { provideRequests, requestsOf } from "./request-services.ts";
-import type { Provide, Register, RequestBindings } from "./request-services.ts";
 
 const registerTake = (provide: Provide): Register =>
   registeredTool(

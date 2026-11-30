@@ -1,22 +1,32 @@
+import { failedAt } from "@masseater.dev/mcp-tool-call";
+import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import type { ClaudeRoutine } from "@masseater.dev/repositories/credential-broker";
-import { Context, Effect, Option } from "effect";
+import { Boolean as Bool, Clock, Context, Duration, Effect, Option } from "effect";
 
-import { brokerFailed } from "#/shared/api/index.ts";
-
-import { markWoken } from "./claude-requests.ts";
+import { dueProjects, isDue, markWoken } from "./claude-requests.ts";
 import type { RequestsDb } from "./claude-requests.ts";
 
 export type Routine = Readonly<{ triggerId: string; token: string; project?: string }>;
 
-export type Woken = Awaited<ReturnType<ClaudeRoutine["fire"]>>;
+export type Woken = Awaited<ReturnType<ClaudeRoutine["fire"]>> | "waiting";
+
+const REWAKE_MINUTES = 60;
+
+const REWAKE = Duration.toMillis(Duration.minutes(REWAKE_MINUTES));
+
+const rewakeBefore: Effect.Effect<number> = Clock.currentTimeMillis.pipe(
+  Effect.map((now) => now - REWAKE),
+);
 
 export type RoutineBroker = Readonly<{
   fire: (project?: string) => Promise<Woken>;
   register: (routine: Routine) => Promise<boolean>;
 }>;
 
+const brokerFailed = failedAt("credential broker");
+
 export class RoutineService extends Context.Service<RoutineService, RoutineBroker>()(
-  "sundries/features/request-claude/api/claude-routine/RoutineService",
+  "holon-mcp/entities/claude-request/api/claude-routine/RoutineService",
 ) {}
 
 const fired = Effect.fn("fired")(function* fired(project: Option.Option<string>) {
@@ -39,6 +49,25 @@ export const wakeProject = (
       ),
     ),
   );
+
+export const wakeIfDue = (
+  project: Option.Option<string>,
+): Effect.Effect<Woken, UpstreamFailed, RequestsDb | RoutineService> =>
+  rewakeBefore.pipe(
+    Effect.flatMap((before) => isDue({ project, rewakeBefore: before })),
+    Effect.flatMap((due) =>
+      Bool.match(due, {
+        onTrue: () => wakeProject(project),
+        onFalse: () => Effect.succeed<Woken>("waiting"),
+      }),
+    ),
+  );
+
+export const projectsDue: Effect.Effect<
+  readonly Option.Option<string>[],
+  UpstreamFailed,
+  RequestsDb
+> = rewakeBefore.pipe(Effect.flatMap(dueProjects));
 
 export const registerRoutine = Effect.fn("registerRoutine")(function* registerRoutine(
   routine: Routine,

@@ -26,7 +26,7 @@ import {
 
 const DOMAIN = "masseater.dev";
 const CREDENTIAL_BROKER_HOST = `credentials.${DOMAIN}`;
-const SUNDRIES = { stack: "masseater-dev-sundries", stage: "prod" } as const;
+const HOLON = { stack: "masseater-dev-holon", stage: "prod" } as const;
 
 const tracedProviders = withWorkersTracing({ destinations: [TRACE_DESTINATION] })(providers());
 
@@ -50,7 +50,7 @@ const broker: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
     const keys = yield* ciKeys(store);
     const appStore = yield* githubAppStore;
     const grants = yield* encodedGrants({ accountId, zoneId });
-    const sundries = yield* Workers.Worker.ref("Mcp", SUNDRIES);
+    const holon = yield* Workers.Worker.ref("Mcp", HOLON);
     const { url } = yield* Workers.Worker("CredentialBroker", {
       limits: { cpuMs: 400 },
       name: CREDENTIAL_BROKER_AUDIENCE,
@@ -66,7 +66,7 @@ const broker: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
         ACCOUNT_ID: accountId,
         ...grants,
         ...(yield* tailnetFederation),
-        CLAUDE_REQUESTS: Workers.WorkerEntrypoint<ClaudeRequestsRpc>(sundries, "ClaudeRequests"),
+        CLAUDE_REQUESTS: Workers.WorkerEntrypoint<ClaudeRequestsRpc>(holon, "ClaudeRequests"),
       },
     });
     return { url };

@@ -1,31 +1,30 @@
-import { AnalyticsEngine, Workers } from "@alchemy.run/cloudflare";
+import { AnalyticsEngine, D1, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
-import { JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
+import { JAPAN_DATABASE_HINT, JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
 import { ownerMcpAccess } from "@masseater.dev/cloudflare-account/owner-access";
 import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
-import type {
-  ClaudeRequestsRpc,
-  ScheduleQueueRpc,
-} from "@masseater.dev/exposure-protocol/claude-requests";
-import { Stack } from "alchemy";
+import type { ClaudeRoutine } from "@masseater.dev/repositories/credential-broker";
+import { RemovalPolicy, Stack } from "alchemy";
 import { Effect } from "effect";
 
 import { APP_NAME, PREFIX, requireAppPrefix } from "./src/shared/config/app-name.ts";
 import { MCP_URL, SERVER_NAME, SITE_HOST, TOOL_CALL_DATASET } from "./src/shared/config/index.ts";
 
-const sundriesQueue = Effect.gen(function* sundriesQueue() {
-  const sundries = yield* Workers.Worker.ref("Mcp", {
-    stack: "masseater-dev-sundries",
+const routine = Effect.gen(function* routine() {
+  const broker = yield* Workers.Worker.ref("CredentialBroker", {
+    stack: "masseater-dev-credential-broker",
     stage: "prod",
   });
-  return {
-    SCHEDULE_QUEUE: Workers.WorkerEntrypoint<ScheduleQueueRpc>(sundries, "ScheduleQueue"),
-    SUNDRIES_REQUESTS: Workers.WorkerEntrypoint<ClaudeRequestsRpc>(sundries, "ClaudeRequests"),
-  };
+  return Workers.WorkerEntrypoint<ClaudeRoutine>(broker, "ClaudeRoutine");
 });
 
 const worker = Effect.gen(function* worker() {
   const TOOL_CALLS = yield* AnalyticsEngine.Dataset("ToolCalls", { dataset: TOOL_CALL_DATASET });
+  const CLAUDE_REQUESTS = yield* D1.Database("ClaudeRequestsJapan", {
+    name: "masseater-dev-sundries-ClaudeRequestsJapan-prod-tgzbx22x7qz3e6r2",
+    primaryLocationHint: JAPAN_DATABASE_HINT,
+    migrations: "./migrations",
+  }).pipe(RemovalPolicy.protect());
   const access = yield* ownerMcpAccess({
     id: "McpAccess",
     name: `${PREFIX}access`,
@@ -43,8 +42,9 @@ const worker = Effect.gen(function* worker() {
     crons: ["* * * * *"],
     env: {
       TOOL_CALLS,
+      CLAUDE_REQUESTS,
+      CLAUDE_ROUTINE: yield* routine,
       ...access,
-      ...(yield* sundriesQueue),
     },
   });
 });

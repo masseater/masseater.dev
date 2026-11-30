@@ -1,4 +1,3 @@
-import type { QueuedRun } from "@masseater.dev/exposure-protocol/claude-requests";
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import type { ScheduleDetail, ScheduleRun, ScheduleView } from "@masseater.dev/portal-protocol";
 import {
@@ -13,10 +12,10 @@ import {
   pipe,
 } from "effect";
 
+import { lastScheduleRuns, scheduleRuns } from "#/entities/claude-request/index.ts";
+import type { QueuedRun, Services } from "#/entities/claude-request/index.ts";
 import { SCHEDULES } from "#/shared/config/index.ts";
 
-import { lastRuns, runsOf } from "./schedule-runs.ts";
-import type { ScheduleRuns } from "./schedule-runs.ts";
 import { cronOf, nextRun } from "./schedules.ts";
 import type { Schedule } from "./schedules.ts";
 
@@ -84,8 +83,8 @@ const viewOf =
     ),
   });
 
-export const scheduleViews: Effect.Effect<readonly ScheduleView[], UpstreamFailed, ScheduleRuns> =
-  Effect.all([lastRuns, Clock.currentTimeMillis], { concurrency: 1 }).pipe(
+export const scheduleViews: Effect.Effect<readonly ScheduleView[], UpstreamFailed, Services> =
+  Effect.all([lastScheduleRuns, Clock.currentTimeMillis], { concurrency: 1 }).pipe(
     Effect.map(([runs, now]) => pipe(SCHEDULES, Arr.map(viewOf({ runs, now })))),
   );
 
@@ -122,8 +121,8 @@ const detailOf = ({ schedule, view, requests, now }: DetailParts): ScheduleDetai
 
 export const scheduleDetail = (
   id: string,
-): Effect.Effect<Option.Option<ScheduleDetail>, UpstreamFailed, ScheduleRuns> =>
-  Effect.all([scheduleViews, runsOf(id), Clock.currentTimeMillis], { concurrency: 1 }).pipe(
+): Effect.Effect<Option.Option<ScheduleDetail>, UpstreamFailed, Services> =>
+  Effect.all([scheduleViews, scheduleRuns(id), Clock.currentTimeMillis], { concurrency: 1 }).pipe(
     Effect.map(([views, requests, now]) =>
       Option.all({
         schedule: Arr.findFirst(SCHEDULES, (schedule) => schedule.id === id),
