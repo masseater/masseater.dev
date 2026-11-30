@@ -60,7 +60,7 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           native: "false"
-      - uses: masseater/typescript-template/.github/actions/credentials@562e6a10f67311fd9c46ea6a23fad586b3630a4c
+      - uses: masseater/typescript-template/.github/actions/credentials@114283f30e5097a7211a9b1f1a5f4fb67a0ec0aa
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           shared-key: daily-${{ matrix.package.name }}
@@ -91,7 +91,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       - if: matrix.package.deploy && steps.daily.outputs.deploy != 'false'
-        uses: masseater/typescript-template/.github/actions/credentials@562e6a10f67311fd9c46ea6a23fad586b3630a4c
+        uses: masseater/typescript-template/.github/actions/credentials@114283f30e5097a7211a9b1f1a5f4fb67a0ec0aa
       - if: matrix.package.deploy && steps.daily.outputs.deploy != 'false'
         run: vp run --filter "./$DIRECTORY" daily:deploy
         env:
@@ -138,7 +138,7 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           native: "false"
-      - uses: masseater/typescript-template/.github/actions/credentials@562e6a10f67311fd9c46ea6a23fad586b3630a4c
+      - uses: masseater/typescript-template/.github/actions/credentials@114283f30e5097a7211a9b1f1a5f4fb67a0ec0aa
       - run: vp run -r daily:after
 
   wake:
@@ -164,6 +164,6 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: masseater/typescript-template/.github/actions/ci-telemetry@562e6a10f67311fd9c46ea6a23fad586b3630a4c
+      - uses: masseater/typescript-template/.github/actions/ci-telemetry@114283f30e5097a7211a9b1f1a5f4fb67a0ec0aa
         with:
           github-token: ${{ github.token }}
