@@ -47,3 +47,13 @@ machine that is signed in, and set it as `WATASHI_TOKEN`.
 ## License
 
 AGPL-3.0-only
+
+## Skills
+
+<!-- skills:generated -->
+
+| Command                       | When to use                                                                                                                                                                                                                                                                  | Skill it runs |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| `/watashi:send-conversations` | Use when sending Claude Code transcripts to watashi (watashi.masseater.dev) with the @r_masseater/watashi CLI or its Claude Code plugin: login, API tokens for cloud sessions, the Stop hook, conversation push, local secret masking with h56m and the WATASHI_* variables. |               |
+
+<!-- /skills:generated -->
