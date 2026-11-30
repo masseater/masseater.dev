@@ -115,7 +115,7 @@ const createdSongs = (
 
 type Matched = Readonly<{ sheetSong: SheetSong; matched: Option.Option<Known> }>;
 
-type Resolution = Readonly<{ ids: Readonly<Record<string, number>>; created: number }>;
+export type Resolution = Readonly<{ ids: Readonly<Record<string, number>>; created: number }>;
 
 type Pair = readonly [string, number];
 
