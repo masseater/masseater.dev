@@ -18,6 +18,12 @@ class PoorVitals extends taggedError<PoorVitals, { readonly brand: unique symbol
   { message: Schema.String },
 ) {}
 
+const AtLeastMinimumRuns = Schema.Int.check(
+  Schema.isGreaterThanOrEqualTo(MINIMUM_RUNS, {
+    message: `--runs is too few; the median needs at least ${MINIMUM_RUNS.toString()} runs`,
+  }),
+);
+
 const encodeJson = Schema.encodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
 
 const command = Command.make(
@@ -32,11 +38,7 @@ const command = Command.make(
       Flag.withDescription("Space-separated flags passed to Chrome"),
     ),
     runs: Flag.Int("runs").pipe(
-      Flag.filter(
-        (runs) => runs >= MINIMUM_RUNS,
-        (runs) =>
-          `--runs ${runs.toString()} is too few; the median needs at least ${MINIMUM_RUNS.toString()} runs`,
-      ),
+      Flag.withSchema(AtLeastMinimumRuns),
       Flag.withDefault(DEFAULT_RUNS),
       Flag.withDescription("How many times the flow runs; each step is judged by its median"),
     ),

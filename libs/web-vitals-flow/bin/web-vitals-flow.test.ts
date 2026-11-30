@@ -23,6 +23,7 @@ const services = ManagedRuntime.make(nodeServices);
 afterAll(() => services.dispose());
 
 const HTTP_NOT_FOUND = 404;
+const REFUSED_EXIT_CODE = 1;
 const EXIT_CODES: Readonly<Record<string, number>> = {
   STATUS_CODE_UNSET: 0,
   STATUS_CODE_OK: 0,
@@ -175,6 +176,7 @@ test("a run count below the minimum is refused before anything is measured", () 
     const reportDirectory = yield* fileSystem.makeTempDirectoryScoped();
 
     const { exitCode } = yield* measure(origin, reportDirectory, "1");
-    expect(exitCode).not.toBe(0);
-    expect(yield* fileSystem.readDirectory(reportDirectory)).toStrictEqual([]);
+    const reports = yield* fileSystem.readDirectory(reportDirectory);
+    expect(exitCode).toBe(REFUSED_EXIT_CODE);
+    expect(reports).toStrictEqual([]);
   }).pipe(Effect.scoped, services.runPromise));
