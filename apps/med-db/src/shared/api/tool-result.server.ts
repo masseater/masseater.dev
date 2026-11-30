@@ -14,12 +14,17 @@ const { runToolIn } = toolCalls<ToolError>({
   describe: ({ message }) => ({ errorTag: "ToolError", text: message }),
 });
 
+const withCatalog = <Extra>(
+  db: DrizzleD1Database<CatalogRelations>,
+  extra: Layer.Layer<Extra>,
+): Layer.Layer<CatalogDb | Extra> => extra.pipe(Layer.provideMerge(Layer.succeed(CatalogDb)(db)));
+
 // Run a tool whose effect needs the catalog and the services of `extra`.
 export const runToolWith =
   <Extra>(extra: Layer.Layer<Extra>) =>
   (db: DrizzleD1Database<CatalogRelations>) =>
   <Value>(effect: Effect.Effect<Value, ToolError, CatalogDb | Extra>): Promise<CallToolResult> =>
-    runToolIn(Layer.merge(Layer.succeed(CatalogDb)(db), extra))({ count: one })(effect);
+    runToolIn(withCatalog(db, extra))({ count: one })(effect);
 
 export const runTool = runToolWith(Layer.empty);
 
