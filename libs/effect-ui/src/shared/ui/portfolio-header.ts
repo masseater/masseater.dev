@@ -1,43 +1,15 @@
 import type { Html } from "@effect/ui/html";
 import { portfolio, sectionUrl } from "@masseater.dev/ui/portfolio";
-import { toWavyLetters } from "@masseater.dev/ui/to-wavy-letters";
-import type { WavyLetter } from "@masseater.dev/ui/to-wavy-letters";
 import { Array as Arr, Record as Rec, String as Str, pipe } from "effect";
 
 import type { HtmlElement } from "#/shared/lib/element-types.ts";
-import { FollowPointer } from "#/shared/lib/pointer-mounts.ts";
 
-const LETTERS = toWavyLetters(portfolio.name);
-
-const POINTER_FOLLOWER = FollowPointer();
+import { WavyName } from "./wavy-name.ts";
 
 type Link = Readonly<{ label: string; href: string }>;
 
-const Letter = <Msg>(
-  html: Html.H<Msg>,
-  { key, letter, style }: WavyLetter,
-): HtmlElement<Msg, "span"> =>
-  html.span
-    .key(key)
-    .class("stage-letter inline-block")
-    .attr("aria-hidden", "true")
-    .style({ "--i": String(style["--i"]) })
-    .children(letter);
-
 const Logo = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "a"> =>
-  html.a
-    .class(
-      "stage vt-site-name font-display inline-block shrink-0 text-3xl whitespace-nowrap select-none",
-    )
-    .attrs({ "aria-label": portfolio.name, href: `${portfolio.url}/` })
-    .style({ "--n": String(portfolio.name.length) })
-    .onMount(POINTER_FOLLOWER)
-    .children(
-      pipe(
-        LETTERS,
-        Arr.map((letter) => Letter(html, letter)),
-      ),
-    );
+  WavyName({ html, name: portfolio.name, href: `${portfolio.url}/`, className: "text-3xl" });
 
 const SocialLink = <Msg>(html: Html.H<Msg>, { label, href }: Link): HtmlElement<Msg, "li"> =>
   html.li.key(href).children(

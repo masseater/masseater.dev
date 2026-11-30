@@ -38,6 +38,7 @@ const motionOf = (): Brief["motion"] => {
   return "full";
 };
 
+/** @stability experimental */
 export const startBase = (host: HTMLElement): (() => void) =>
   mountBase(host)({
     lead,

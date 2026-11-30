@@ -1,9 +1,5 @@
 import { plugin as effectUi } from "@effect/ui/html/HtmlServerVite";
 import tailwindcss from "@tailwindcss/vite";
-import { devtools } from "@tanstack/devtools-vite";
-import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import viteReact from "@vitejs/plugin-react";
-import rsc from "@vitejs/plugin-rsc";
 import { Option } from "effect";
 import { defineConfig } from "vite-plus";
 import type { UserConfig } from "vite-plus";
@@ -21,8 +17,6 @@ export interface SiteOptions {
 }
 
 export type EffectUiSiteOptions = SiteOptions & Readonly<{ entry: string }>;
-
-const SITEMAP_FILE = "sitemap.xml";
 
 const siteConfig = ({
   basePath,
@@ -58,27 +52,6 @@ const siteConfig = ({
     ],
   },
 });
-
-export const startSiteConfig = ({ searchIndexOrigin, ...options }: SiteOptions): UserConfig =>
-  defineConfig({
-    ...siteConfig({ ...options, afterBuild: "" }),
-    plugins: [
-      devtools(),
-      tailwindcss(),
-      tanstackStart({
-        srcDirectory: "src/app",
-        rsc: { enabled: true },
-        prerender: { enabled: true, crawlLinks: true },
-        pages: [{ path: "/" }],
-        sitemap: Option.match(searchIndexOrigin, {
-          onNone: () => ({ enabled: false }),
-          onSome: (host) => ({ host, outputPath: SITEMAP_FILE }),
-        }),
-      }),
-      rsc(),
-      viteReact(),
-    ],
-  });
 
 const sitemapStep = ({
   searchIndexOrigin,

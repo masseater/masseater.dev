@@ -1,10 +1,8 @@
 import { Array, Option, Order, Record, pipe } from "effect";
 
-import type { TagSearch } from "./search.ts";
-
 export type Tagged = Readonly<{ tags: readonly string[] }>;
 
-export type TagCount = Readonly<{ tag: string; count: number; search: TagSearch }>;
+export type TagCount = Readonly<{ tag: string; count: number }>;
 
 const byCount = Order.mapInput(Order.flip(Order.Number), ({ count }: TagCount) => count);
 
@@ -16,7 +14,7 @@ export const tagCounts = (items: readonly Tagged[]): readonly TagCount[] =>
     Array.flatMap(({ tags }) => tags),
     Array.groupBy((tag) => tag),
     Record.toEntries,
-    Array.map(([tag, all]) => ({ tag, count: all.length, search: { tag } })),
+    Array.map(([tag, all]) => ({ tag, count: all.length })),
     Array.sortBy(byCount, byName),
   );
 

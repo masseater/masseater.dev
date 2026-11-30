@@ -5,17 +5,10 @@ import type { DrizzleD1Database } from "drizzle-orm/d1";
 import { Array as Arr, Context, Effect, Number as Num, Record, pipe } from "effect";
 
 import type { Entry } from "#/entities/entry/index.ts";
+import type { CountsState, StarState } from "#/features/star-songs/model/star-state.ts";
 import { star } from "#/features/star-songs/model/star.table.ts";
 
 export type Target = Readonly<Pick<Entry, "category" | "slug">>;
-
-export type Stars =
-  | Readonly<{ status: "found"; count: number; starred: boolean }>
-  | Readonly<{ status: "missing" }>;
-
-export type Counts =
-  | Readonly<{ status: "found"; counts: Record.ReadonlyRecord<string, number> }>
-  | Readonly<{ status: "missing" }>;
 
 export class StarsDb extends Context.Service<StarsDb, DrizzleD1Database>()(
   "portfolio/features/star-songs/api/stars-store.server/StarsDb",
@@ -61,7 +54,7 @@ export const read = Effect.fn("stars.read")(function* read(target: Target, visit
       rows,
       Arr.some((row) => row.own > NONE),
     ),
-  } satisfies Stars;
+  } satisfies StarState;
 });
 
 export const readCounts = Effect.fn("stars.counts")(function* readCounts(
@@ -82,7 +75,7 @@ export const readCounts = Effect.fn("stars.counts")(function* readCounts(
         Arr.map((row) => [row.slug, row.count] as const),
       ),
     ),
-  } satisfies Counts;
+  } satisfies CountsState;
 });
 
 export const addStar = Effect.fn("stars.add")(function* addStar(target: Target, visitor: string) {

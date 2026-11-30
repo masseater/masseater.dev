@@ -1,7 +1,7 @@
 import { Array as Arr, Effect, Record as Rec, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
-import { securedResponse, securedResult } from "./response.ts";
+import { securedResponse } from "./response.ts";
 
 type Summary = Readonly<{
   status: number;
@@ -68,9 +68,6 @@ const summarize = (response: Response): Effect.Effect<Summary> =>
 const secured = (response: Response): Effect.Effect<Response> =>
   Effect.promise(() => securedResponse(() => response));
 
-const securedFromResult = (response: Response): Effect.Effect<Response> =>
-  Effect.promise(() => securedResult(() => Promise.resolve({ response, pathname: "/" })));
-
 const crossOriginHeadersOf = (response: Response): readonly string[] =>
   pipe(
     CROSS_ORIGIN_HEADERS,
@@ -85,9 +82,6 @@ const crossOriginHeadersAfter = (response: Response): Promise<readonly string[]>
 
 const summaryAfter = (response: Response): Promise<Summary> =>
   Effect.runPromise(Effect.flatMap(secured(response), summarize));
-
-const resultHeadersAfter = (response: Response): Promise<Readonly<Record<string, string>>> =>
-  Effect.runPromise(Effect.map(securedFromResult(response), headersOf));
 
 test("ヘッダの無い応答には、サーバーの応答向けの 6 つのヘッダだけを付ける", () =>
   expect(headersAfter(new Response())).resolves.toStrictEqual(SERVER_HEADERS));
@@ -163,14 +157,4 @@ test("ヘッダを書き換えられない応答は、ストリームの本文�
 test("元の処理が失敗したら、同じエラーで失敗する", () => {
   const failure = new Error("handler failed");
   return expect(securedResponse(() => Promise.reject(failure))).rejects.toBe(failure);
-});
-
-test("TanStack Start の next の結果から応答を取り出して、ヘッダを付ける", () =>
-  expect(resultHeadersAfter(new Response())).resolves.toStrictEqual(SERVER_HEADERS));
-
-test("ルーターのリダイレクトが応答に持たせた値を落とさない", () => {
-  const redirect = Object.assign(new Response(EMPTY, { status: FOUND }), {
-    options: { to: "/sign-in" },
-  });
-  return expect(securedResult(() => ({ response: redirect }))).resolves.toBe(redirect);
 });

@@ -1,1 +1,1 @@
-export { securedResponse, securedResult } from "./model/response.ts";
+export { securedResponse } from "./model/response.ts";

@@ -1,4 +1,4 @@
-import { Array as Arr, Option, Record as Rec, pipe } from "effect";
+import { Array as Arr, Option, Record as Rec, Schema, pipe } from "effect";
 
 export type Column = "left" | "right";
 
@@ -19,10 +19,14 @@ export type LinkDirection = "down" | "across" | "down-across";
 
 export type StopDelays = Readonly<Record<string, number>>;
 
-export type CascadeState =
-  | Readonly<{ status: "running" }>
-  | Readonly<{ status: "playing"; round: number }>
-  | Readonly<{ status: "stopped"; origin: string; round: number }>;
+/** @stability experimental */
+export const CascadeStateSchema = Schema.Union([
+  Schema.Struct({ status: Schema.Literal("running") }),
+  Schema.Struct({ status: Schema.Literal("playing"), round: Schema.Int }),
+  Schema.Struct({ status: Schema.Literal("stopped"), origin: Schema.String, round: Schema.Int }),
+]);
+
+export type CascadeState = typeof CascadeStateSchema.Type;
 
 export const RUNNING: CascadeState = { status: "running" };
 

@@ -9,8 +9,10 @@ const Stage = Schema.Literals(["article", "idea"]).pipe(
   Schema.withDecodingDefaultKey(Effect.succeed("article" as const)),
 );
 
+/** @stability experimental */
 export const Frontmatter = Schema.Struct({ ...ArticleFrontmatter.fields, stage: Stage });
 
+/** @stability experimental */
 export type Entry = Readonly<
   Omit<typeof Frontmatter.Type, "published" | "stage"> & {
     category: Category;
@@ -19,16 +21,10 @@ export type Entry = Readonly<
   }
 >;
 
-export type Missing = Readonly<{ status: "missing" }>;
-
-export type CollectionResult =
-  | Readonly<{ status: "found"; category: Category; entries: readonly Entry[] }>
-  | Missing;
-
-export type EntryResult = Readonly<{ status: "found"; entry: Entry }> | Missing;
-
+/** @stability experimental */
 export const entryPath = ({ category, slug }: Readonly<Pick<Entry, "category" | "slug">>): string =>
   `${sectionPath(category)}/${slug}`;
 
+/** @stability experimental */
 export const entryOgImagePath = (entry: Readonly<Pick<Entry, "category" | "slug">>): string =>
   `/og${entryPath(entry)}.png`;

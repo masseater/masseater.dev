@@ -4,6 +4,11 @@
   "include": ["src", "*.ts", "bin"],
   "compilerOptions": {
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "types": ["vite/client", "@cloudflare/workers-types", "@webgpu/types"]
+    "types": [
+      "vite/client",
+      "@cloudflare/workers-types",
+      "@webgpu/types",
+      "@effect/ui/html/HtmlServerViteDocument"
+    ]
   }
 }

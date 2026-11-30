@@ -1,6 +1,7 @@
+import type { MarkdownModule } from "@masseater.dev/entry-markdown/effect-ui";
 import { headingsOf } from "@masseater.dev/sloppedia";
 import type { Heading } from "@masseater.dev/sloppedia";
-import type { MDXModule } from "mdx/types";
 
-export const tocOf = ({ tableOfContents }: Readonly<MDXModule>): readonly Heading[] =>
+/** @stability experimental */
+export const tocOf = ({ tableOfContents }: MarkdownModule): readonly Heading[] =>
   headingsOf(tableOfContents);

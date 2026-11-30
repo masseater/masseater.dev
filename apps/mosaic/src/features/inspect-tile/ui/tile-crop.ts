@@ -1,5 +1,6 @@
-import { Component, Mount } from "@effect/ui";
+import { Mount } from "@effect/ui";
 import type { Html } from "@effect/ui/html";
+import { untilUnmount } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Effect, Option, Schema } from "effect";
 
@@ -19,7 +20,7 @@ const DrawCrop = Mount.make(
     },
   },
   (canvas: HTMLCanvasElement, { url, left, top, width, height }) =>
-    Effect.acquireRelease(
+    untilUnmount(
       Effect.sync(() => {
         const image = new Image();
         const paint = (): void => {
@@ -33,8 +34,7 @@ const DrawCrop = Mount.make(
           image.removeEventListener("load", paint);
         };
       }),
-      (stop) => Effect.sync(stop),
-    ).pipe(Effect.andThen(Effect.never), Effect.as(Component.noop), Effect.scoped),
+    ),
 );
 
 /** @stability experimental */

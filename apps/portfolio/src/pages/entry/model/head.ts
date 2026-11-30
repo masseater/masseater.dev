@@ -1,11 +1,8 @@
-import { Option } from "effect";
-
 import { categoryMeta, entryOgImagePath, entryPath } from "#/entities/entry/index.ts";
 import type { Entry } from "#/entities/entry/index.ts";
-import type { FoundEntry } from "#/pages/entry/api/load-entry.ts";
 import { sectionPath, site } from "#/shared/config/index.ts";
-import { absoluteUrl, author, notFoundHead, pageTitle, seo } from "#/shared/lib/index.ts";
-import type { JsonLd, Head } from "#/shared/lib/index.ts";
+import { absoluteUrl, author, metaProperty, pageTitle, seo } from "#/shared/lib/index.ts";
+import type { JsonLd, PageHead } from "#/shared/lib/index.ts";
 
 const breadcrumb = (entry: Entry): JsonLd => ({
   "@type": "BreadcrumbList",
@@ -36,21 +33,18 @@ const article = (entry: Entry): JsonLd => ({
   publisher: author,
 });
 
-export const entryHead = (loaded: FoundEntry | undefined): Head =>
-  Option.match(Option.fromUndefinedOr(loaded), {
-    onNone: () => notFoundHead,
-    onSome: ({ entry }) =>
-      seo({
-        title: pageTitle(entry.title),
-        description: entry.description,
-        path: entryPath(entry),
-        type: "article",
-        image: { path: entryOgImagePath(entry), alt: entry.title },
-        extra: [
-          { property: "article:published_time", content: entry.date },
-          { property: "article:modified_time", content: entry.updated },
-          { property: "article:section", content: categoryMeta[entry.category].title },
-        ],
-        structuredData: [article(entry), breadcrumb(entry)],
-      }),
+/** @stability experimental */
+export const entryHead = (entry: Entry): PageHead =>
+  seo({
+    title: pageTitle(entry.title),
+    description: entry.description,
+    path: entryPath(entry),
+    type: "article",
+    image: { path: entryOgImagePath(entry), alt: entry.title },
+    extra: [
+      metaProperty("article:published_time", entry.date),
+      metaProperty("article:modified_time", entry.updated),
+      metaProperty("article:section", categoryMeta[entry.category].title),
+    ],
+    structuredData: [article(entry), breadcrumb(entry)],
   });

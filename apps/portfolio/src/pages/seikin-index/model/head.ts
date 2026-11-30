@@ -1,13 +1,14 @@
 import { ROOT } from "#/entities/technique/index.ts";
 import { defaultImage, pageTitle, seo } from "#/shared/lib/index.ts";
-import type { Head } from "#/shared/lib/index.ts";
+import type { PageHead } from "#/shared/lib/index.ts";
 
 import { INTRO, TITLE } from "./copy.ts";
 
-export const seikinIndexHead: Head = seo({
+/** @stability experimental */
+export const seikinIndexHead: PageHead = seo({
   title: pageTitle(TITLE),
   description: INTRO,
-  path: `${ROOT}/`,
+  path: ROOT,
   type: "website",
   image: defaultImage,
   extra: [],
