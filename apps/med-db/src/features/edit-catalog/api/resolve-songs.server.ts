@@ -10,7 +10,7 @@ import { songKey } from "./song-sheet.ts";
 import type { Sheet, SheetSong } from "./song-sheet.ts";
 
 const TITLES_PER_QUERY = 90;
-const SONGS_PER_INSERT = 45;
+const SONGS_PER_INSERT = 30;
 const ONE = 1;
 const ONE_QUERY_AT_A_TIME = 1;
 
