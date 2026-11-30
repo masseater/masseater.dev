@@ -1,4 +1,4 @@
-import { run } from "@r_masseater/workers-tracing/effect";
+import { run } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Effect, String as Str } from "effect";
 
 import { authClient } from "#/shared/api/index.ts";

@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@r_masseater/h56m": "catalog:",
-    "@r_masseater/node-main": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack"
   },
   "devDependencies": {

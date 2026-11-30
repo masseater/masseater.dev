@@ -12,8 +12,7 @@
     "@pnpm/lockfile.fs": "catalog:",
     "@pnpm/lockfile.types": "catalog:",
     "@pnpm/logger": "catalog:",
-    "@r_masseater/github-workflow": "catalog:",
-    "@r_masseater/node-main": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack"
   },
   "devDependencies": {

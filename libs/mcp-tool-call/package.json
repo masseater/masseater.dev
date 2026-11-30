@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "catalog:",
-    "@r_masseater/workers-tracing": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "jose": "catalog:",
     "security-headers": "workspace:*"
   },

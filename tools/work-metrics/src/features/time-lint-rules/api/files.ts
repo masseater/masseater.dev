@@ -1,4 +1,7 @@
-import { metricsInFile, spansInFile } from "@r_masseater/vitest-otlp/collector-files";
+import {
+  metricsInFile,
+  spansInFile,
+} from "@r_masseater/masseater-utils/vitest-otlp/collector-files";
 import { Array as Arr, Effect, Path } from "effect";
 
 import { ruleCosts } from "#/features/time-lint-rules/model/rules.ts";

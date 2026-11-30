@@ -17,7 +17,7 @@
     "@masseater.dev/start-shell": "workspace:*",
     "@masseater.dev/ui": "workspace:*",
     "@masseater.dev/watashi-protocol": "workspace:*",
-    "@r_masseater/workers-tracing": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "@tanstack/react-query": "catalog:stack",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-start": "catalog:stack",

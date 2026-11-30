@@ -1,3 +1,4 @@
+import { restrictedSyntax as unguardedWorkersAi } from "@r_masseater/masseater-utils/workers-tracing/oxlint";
 import { repositoryConfig } from "@r_masseater/msch/config";
 import {
   INSTRUMENTATION,
@@ -8,7 +9,6 @@ import {
   tracedRules,
 } from "@r_masseater/msch/lint";
 import { workspaceSettings } from "@r_masseater/msch/workspace-settings";
-import { restrictedSyntax as unguardedWorkersAi } from "@r_masseater/workers-tracing/oxlint";
 import { lapse, withOtelEnv } from "lapse";
 import { defineConfig } from "vite-plus";
 

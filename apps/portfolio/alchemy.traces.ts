@@ -1,5 +1,5 @@
 import { providers, state } from "@alchemy.run/cloudflare";
-import { traceSink } from "@r_masseater/workers-tracing/alchemy";
+import { traceSink } from "@r_masseater/masseater-utils/workers-tracing/alchemy";
 import { Stack } from "alchemy";
 import type { CompiledStack } from "alchemy";
 import { Effect } from "effect";

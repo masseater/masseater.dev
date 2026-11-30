@@ -1,4 +1,4 @@
-import { runner } from "@r_masseater/workers-tracing/effect";
+import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Effect, Logger } from "effect";
 import { status } from "elysia";
 import type { ElysiaCustomStatusResponse } from "elysia";

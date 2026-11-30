@@ -1,5 +1,5 @@
 import { layer as nodeWorkerRunner } from "@effect/platform-node/NodeWorkerRunner";
-import { runMain } from "@r_masseater/node-main";
+import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Effect, Layer } from "effect";
 import { RpcServer, RpcWorker } from "effect/rpc";
 

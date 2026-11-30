@@ -1,6 +1,6 @@
 import "reflect-metadata";
 import { passkey } from "@better-auth/passkey";
-import { run } from "@r_masseater/workers-tracing/effect";
+import { run } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { APIError } from "better-auth/api";
 import { generateRandomString, verifyPassword } from "better-auth/crypto";
 import { Effect, Option } from "effect";

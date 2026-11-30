@@ -12,7 +12,7 @@
     "@masseater.dev/mcp-tool-call": "workspace:*",
     "@masseater.dev/portal-protocol": "workspace:*",
     "@modelcontextprotocol/server": "catalog:",
-    "@r_masseater/workers-tracing": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack"
   },
   "devDependencies": {

@@ -1,5 +1,5 @@
 import type { CredentialState } from "@masseater.dev/portal-protocol";
-import { run } from "@r_masseater/workers-tracing/effect";
+import { run } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import type { QueryClient } from "@tanstack/react-query";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Effect } from "effect";

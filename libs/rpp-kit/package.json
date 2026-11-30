@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@effect/platform-node": "catalog:",
-    "@r_masseater/mapped-import": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack",
     "ts-content-mapper": "catalog:"
   },

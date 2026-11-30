@@ -24,7 +24,7 @@
     "@masseater.dev/portal-protocol": "workspace:*",
     "@masseater.dev/watashi-protocol": "workspace:*",
     "@modelcontextprotocol/server": "catalog:",
-    "@r_masseater/workers-tracing": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "agents": "catalog:",
     "better-auth": "catalog:stack",
     "claude-code-jsonl-parser": "catalog:",

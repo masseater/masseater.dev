@@ -1,6 +1,6 @@
 {
   "name": "@r_masseater/web-vitals-flow",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Measure Core Web Vitals of page loads and same-origin link transitions with Lighthouse user flows, take the median of several runs, and fail when LCP, INP or CLS misses Lighthouse's passing score.",
   "keywords": [
     "cls",
@@ -49,15 +49,14 @@
   },
   "devDependencies": {
     "@effect/platform-node": "catalog:",
-    "@r_masseater/node-main": "catalog:",
-    "@r_masseater/vitest-otlp": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "@types/node": "catalog:",
     "effect": "catalog:stack",
     "lapse": "workspace:*",
     "vite-plus": "catalog:stack"
   },
   "peerDependencies": {
-    "@r_masseater/node-main": "^0.2.1",
+    "@r_masseater/masseater-utils": ">=0.1.1",
     "effect": "^4.1.2"
   },
   "engines": {

@@ -1,5 +1,5 @@
-import { run } from "@r_masseater/workers-tracing/effect";
-import { Elysia } from "@r_masseater/workers-tracing/elysia";
+import { run } from "@r_masseater/masseater-utils/workers-tracing/effect";
+import { Elysia } from "@r_masseater/masseater-utils/workers-tracing/elysia";
 import { Effect, Option, Schema, pipe } from "effect";
 import { status } from "elysia";
 import type { ElysiaCustomStatusResponse } from "elysia";

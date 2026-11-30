@@ -1,6 +1,6 @@
 import { failedAt, READ_ONLY, toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
 import type { McpServer } from "@modelcontextprotocol/server";
-import { runWorkersAi } from "@r_masseater/workers-tracing/workers-ai";
+import { runWorkersAi } from "@r_masseater/masseater-utils/workers-tracing/workers-ai";
 import { Array as Arr, Effect, Option, Order, Schema, flow, pipe } from "effect";
 
 import { runTool } from "#/shared/api/index.ts";

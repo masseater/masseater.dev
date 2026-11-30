@@ -1,8 +1,8 @@
 import { READ_ONLY, failedAt, toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import type { McpServer } from "@modelcontextprotocol/server";
-import { runWorkersAi } from "@r_masseater/workers-tracing/workers-ai";
-import type { GatewayOptions } from "@r_masseater/workers-tracing/workers-ai";
+import { runWorkersAi } from "@r_masseater/masseater-utils/workers-tracing/workers-ai";
+import type { GatewayOptions } from "@r_masseater/masseater-utils/workers-tracing/workers-ai";
 import { Effect, Record as Rec, Schema } from "effect";
 
 import { runTool } from "#/shared/api/index.ts";

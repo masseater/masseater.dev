@@ -19,7 +19,7 @@
     "@fontsource/zen-kaku-gothic-new": "catalog:",
     "@masseater.dev/ui": "workspace:*",
     "@masseater.dev/utsushimi": "workspace:*",
-    "@r_masseater/workers-tracing": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@webxr-input-profiles/assets": "catalog:",
     "alchemy": "catalog:stack",
