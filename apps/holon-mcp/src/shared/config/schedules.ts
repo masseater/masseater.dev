@@ -45,6 +45,25 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
     enabled: true,
   },
   {
+    id: "collect-references-analysis",
+    name: "参考収集の作品分析",
+    description: "ダウンロード済みの作品を、1 件ごとのスレッドで見て聞いて分析する",
+    cron: "41 11 * * *",
+    timezone: JST,
+    project: "collector",
+    prompt: promptOf({
+      purpose:
+        "持ち主の PC がダウンロードした動画と音楽の作品を、1 件を 1 スレッドで実際に見て聞いて分析する。",
+      sources:
+        "リポジトリ ID 1478096742 の非公開リポジトリの main にある docs/analysis-queue.md と、このプロジェクトのスレッド一覧。",
+      work: "collect-references スキルの作品分析の振り分けを実行する。キューの 1 件ごとに 1 スレッドをコーディネーターに頼み、自分では分析しない。",
+      report:
+        "頼んだスレッドの数か、前の回が終わっていない・キューが空などで頼まなかった理由を、reply_to_request とこのスレッドに 1 行で書く。",
+      done: "キューの全件分のスレッドがコーディネーターに頼まれているか頼まなかった理由が書かれ、このスレッドが resolve されている。",
+    }),
+    enabled: true,
+  },
+  {
     id: "collect-references-new-works",
     name: "参考収集の新作確認",
     description: "登録済みの人の新作を、1 人ごとのスレッドで確かめる",
