@@ -20,6 +20,12 @@ export const SECURITY_HEADERS_CREDENTIALLESS = {
   "Cross-Origin-Embedder-Policy": "credentialless",
 } as const;
 
+export const SECURITY_HEADERS_EMBEDDING = {
+  ...SECURITY_HEADERS_BASE,
+  "Cross-Origin-Opener-Policy": "same-origin",
+  "Cross-Origin-Resource-Policy": "same-origin",
+} as const;
+
 export const ASSET_CACHE_CONTROL = "public, max-age=31536000, immutable";
 
 export const WEB_ANALYTICS_SCRIPT_ORIGIN = "https://static.cloudflareinsights.com";
@@ -47,6 +53,13 @@ const workerDirective = (worker: readonly string[] | undefined): readonly string
     ),
   );
 
+const frameDirective = (frame: readonly string[] | undefined): readonly string[] =>
+  Arr.fromOption(
+    Option.map(Option.fromNullishOr(frame), (sources) =>
+      pipe(["frame-src", ...sources], Arr.join(" ")),
+    ),
+  );
+
 const fontDirective = (font: readonly string[] | undefined): readonly string[] =>
   Arr.fromOption(
     Option.map(Option.fromNullishOr(font), (sources) =>
@@ -59,6 +72,7 @@ export const contentSecurityPolicy = ({
   style,
   worker,
   font,
+  frame,
   image = [],
   styleAttr = false,
 }: Readonly<{
@@ -66,6 +80,7 @@ export const contentSecurityPolicy = ({
   style: readonly string[];
   worker?: readonly string[];
   font?: readonly string[];
+  frame?: readonly string[];
   image?: readonly string[];
   styleAttr?: boolean;
 }>): string =>
@@ -77,6 +92,7 @@ export const contentSecurityPolicy = ({
       ...Arr.fromOption(Option.liftPredicate("style-src-attr 'unsafe-inline'", () => styleAttr)),
       ...workerDirective(worker),
       ...fontDirective(font),
+      ...frameDirective(frame),
       pipe(["img-src 'self' data:", ...image], Arr.join(" ")),
       `connect-src 'self' ${WEB_ANALYTICS_REPORT_ORIGIN}`,
       OBJECT_SOURCE_NONE,

@@ -2,6 +2,7 @@ import mdx from "@mdx-js/rollup";
 import type { Options } from "@mdx-js/rollup";
 import type { PluggableList } from "unified";
 
+import { CLOBBER_PREFIX } from "./rehype-footnote-preview.ts";
 import { rehypePlugins } from "./rehype-plugins.ts";
 import { commonRemarkPlugins } from "./remark-plugins.ts";
 
@@ -17,6 +18,7 @@ const optionsOf = (siteRemarkPlugins: PluggableList, runtime: Options): Options 
     footnoteLabel: "出典",
     footnoteLabelProperties: {},
     footnoteBackLabel: "本文に戻る",
+    clobberPrefix: CLOBBER_PREFIX,
   },
 });
 
