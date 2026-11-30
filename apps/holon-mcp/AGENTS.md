@@ -1,6 +1,6 @@
 # holon-mcp
 
-This workspace is the MCP server `holon.masseater.dev/mcp`. It runs the owner's scheduled tasks. The schedules are defined in `src/shared/config/schedules.ts`. A cron every minute queues each due slot. `list_schedules` shows them with their next and last runs. Each prompt is built with `promptOf` from five parts, following the `scheduled-task-prompt` skill.
+This workspace is the MCP server `holon.masseater.dev/mcp`. It runs the owner's scheduled tasks. The schedules are defined in `src/shared/config/schedules.ts`. The collector project's schedules sit in `collector-schedules.ts` next to it. A cron every minute queues each due slot. `list_schedules` shows them with their next and last runs. Each prompt is built with `promptOf` from five parts, following the `scheduled-task-prompt` skill.
 
 Keep the portal upstream ID `holon` the same as the end of the dashboard callback that Access DCR allows.
 

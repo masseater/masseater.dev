@@ -5,6 +5,8 @@ const MAX_NAME = 80;
 const MAX_DESCRIPTION = 500;
 const MAX_PROMPT = 10_000;
 
+export const JST = "Asia/Tokyo";
+
 export const Slug = Schema.String.check(Schema.isPattern(SLUG));
 
 export const ScheduleId = Slug.annotate({ description: "The schedule's id, a lowercase slug" });
