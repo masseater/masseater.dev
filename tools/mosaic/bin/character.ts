@@ -58,52 +58,65 @@ const directoriesOf = Effect.fn("directoriesOf")(function* directoriesOf(slug: s
   return { cache: path.join(cache, slug), persist: path.join(persist, slug) };
 });
 
+type Outcome = "built" | "failed" | "timedOut";
+
+const BUILT: Outcome = "built";
+const FAILED: Outcome = "failed";
+const TIMED_OUT: Outcome = "timedOut";
+
 const fetchSongs = Effect.fn("fetchSongs")(function* fetchSongs(mosaic: string, slug: string) {
   const fetched = yield* succeeds({ command: mosaic, args: ["songs", slug] }).pipe(
     Effect.timeoutOption(Duration.minutes(SONGS_MINUTES)),
-    Effect.map(Option.getOrElse(() => false)),
   );
-  if (!fetched) {
+  const outcome = Option.match(fetched, {
+    onNone: () => Option.some(TIMED_OUT),
+    onSome: (done) => Option.liftPredicate(FAILED, () => !done),
+  });
+  if (Option.isSome(outcome)) {
     yield* warn(
       `The songs of ${slug} were not all fetched, so the pool waits for the next run, which resumes from what was fetched`,
     );
   }
-  return fetched;
+  return outcome;
 });
 
 const build = Effect.fn("build")(function* build(slug: string) {
   const mosaic = yield* inRepository(MOSAIC);
   const jobIndex = yield* Config.Int("JOB_INDEX").pipe(Config.withDefault(FIRST_JOB));
   yield* Effect.sleep(Duration.seconds((jobIndex % STAGGER_SLOTS) * STAGGER_SECONDS));
-  const fetched = yield* fetchSongs(mosaic, slug);
-  if (fetched) {
-    yield* Effect.forEach(STEPS, (step) => mustSucceed({ command: mosaic, args: [step, slug] }), {
-      concurrency: 1,
-      discard: true,
-    });
+  const stopped = yield* fetchSongs(mosaic, slug);
+  if (Option.isSome(stopped)) {
+    return stopped.value;
   }
-  return fetched;
+  yield* Effect.forEach(STEPS, (step) => mustSucceed({ command: mosaic, args: [step, slug] }), {
+    concurrency: 1,
+    discard: true,
+  });
+  return BUILT;
 });
 
 const buildWithinBudget = Effect.fn("buildWithinBudget")(function* buildWithinBudget(slug: string) {
-  const built = yield* build(slug).pipe(Effect.timeoutOption(Duration.minutes(BUILD_MINUTES)));
-  if (Option.isNone(built)) {
+  const outcome = yield* build(slug).pipe(Effect.timeoutOption(Duration.minutes(BUILD_MINUTES)));
+  if (Option.isNone(outcome)) {
     yield* warn(
       `The build of ${slug} did not finish in ${String(BUILD_MINUTES)} minutes, so what was built is kept for the next run, which resumes from it`,
     );
   }
-  return Option.getOrElse(built, () => false);
+  return Option.getOrElse(outcome, () => TIMED_OUT);
 });
 
 const character = Effect.gen(function* character() {
   const slug = yield* Config.String("ITEM");
   const { cache, persist } = yield* directoriesOf(slug);
   yield* copied(persist, cache);
-  const built = yield* pipe(
+  const outcome = yield* pipe(
     buildWithinBudget(slug),
     Effect.ensuring(copied(cache, persist).pipe(Effect.orDie)),
   );
-  yield* writeOutputs({ deploy: String(built) });
+  yield* writeOutputs({
+    deploy: String(outcome === BUILT),
+    resume: String(outcome === TIMED_OUT),
+  });
 });
 
 runMain("mosaic-character")(character);
