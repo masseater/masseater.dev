@@ -1,1 +1,2 @@
-export { credentialsQueries } from "./api/queries.ts";
+/** @stability experimental */
+export { ReadCredentials } from "./api/read-credentials.ts";

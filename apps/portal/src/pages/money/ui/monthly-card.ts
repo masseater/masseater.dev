@@ -1,0 +1,258 @@
+import type { Html } from "@effect/ui/html";
+import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { nice, ticks } from "d3-array";
+import { Array as Arr, pipe } from "effect";
+
+import { MonthBars, SIGNED_YEN, hasMovement, monthLines } from "#/entities/money/index.ts";
+import type { MonthTotalValue } from "#/entities/money/index.ts";
+import { ChartLegend, ColumnNotes, Section } from "#/shared/ui/index.ts";
+import type { ColumnNote, LegendItem } from "#/shared/ui/index.ts";
+
+import { MonthlyTable } from "./monthly-table.ts";
+
+const TEXT = {
+  title: "毎月の収支推移",
+  empty: "この期間の取引はありません",
+  income: "収入",
+  expense: "支出",
+  balance: "収支",
+} as const;
+
+const LEGEND: readonly LegendItem[] = [
+  { label: TEXT.income, swatch: "bg-income size-3 rounded-xs" },
+  { label: TEXT.expense, swatch: "bg-expense size-3 rounded-xs" },
+  { label: TEXT.balance, swatch: "bg-balance-line h-0.5 w-4" },
+];
+
+const WIDTH = 720;
+const HEIGHT = 320;
+const PLOT = { top: 12, right: 8, bottom: 28, left: 56 } as const;
+const TICK_COUNT = 5;
+const BAR_WIDTH = 20;
+const LINE_WIDTH = 2;
+const DOT = 3;
+const LABEL_GAP = 8;
+const HALF = 2;
+const ZERO = 0;
+const LABEL = { y: HEIGHT - LABEL_GAP, size: "text-xs" } as const;
+const MIN_COLUMNS = 1;
+const MAN = 10_000;
+
+type Scale = (value: number) => number;
+
+const shortYen = (amount: number): string => {
+  if (amount === ZERO) {
+    return String(ZERO);
+  }
+  return `${String(Math.round(amount / MAN))}万`;
+};
+
+const linear = ({
+  domain,
+  range,
+}: Readonly<{ domain: readonly [number, number]; range: readonly [number, number] }>): Scale => {
+  const [low, high] = domain;
+  const [start, end] = range;
+  const span = Math.max(high - low, Number.EPSILON);
+  return (value) => start + ((value - low) / span) * (end - start);
+};
+
+const domainOf = (rows: readonly MonthTotalValue[]): readonly [number, number] => {
+  const values = pipe(
+    rows,
+    Arr.flatMap((row) => [row.income, -row.expense, row.balance]),
+  );
+  const [low, high] = nice(Math.min(ZERO, ...values), Math.max(ZERO, ...values), TICK_COUNT);
+  return [low, high];
+};
+
+const noteOf = (row: MonthTotalValue): readonly string[] => [
+  ...monthLines(row),
+  `${TEXT.balance} ${SIGNED_YEN.format(row.balance)}`,
+];
+
+const gridStroke = (tick: number): string => {
+  if (tick === ZERO) {
+    return "var(--line-strong)";
+  }
+  return "var(--border)";
+};
+
+type Frame = Readonly<{
+  domain: readonly [number, number];
+  y: Scale;
+  centerOf: (index: number) => number;
+}>;
+
+const frameOf = (rows: readonly MonthTotalValue[]): Frame => {
+  const domain = domainOf(rows);
+  const y = linear({ domain, range: [HEIGHT - PLOT.bottom, PLOT.top] });
+  const step = (WIDTH - PLOT.left - PLOT.right) / Math.max(rows.length, MIN_COLUMNS);
+  return {
+    domain,
+    y,
+    centerOf: (index) => PLOT.left + step * index + step / HALF,
+  };
+};
+
+const GridLine = <Msg>({
+  html,
+  tick,
+  frame,
+}: Readonly<{ html: Html.H<Msg>; tick: number; frame: Frame }>): Html.SvgElement<
+  Msg,
+  never,
+  SVGGElement,
+  "g"
+> => {
+  const level = String(frame.y(tick));
+  return html.g.key(String(tick)).children(
+    html.line.attrs({
+      x1: String(PLOT.left),
+      x2: String(WIDTH - PLOT.right),
+      y1: level,
+      y2: level,
+      stroke: gridStroke(tick),
+    }),
+    html.svgText
+      .class("fill-muted-foreground text-xs tabular-nums")
+      .attrs({
+        x: String(PLOT.left - LABEL_GAP),
+        y: level,
+        "text-anchor": "end",
+        "dominant-baseline": "middle",
+      })
+      .children(shortYen(tick)),
+  );
+};
+
+const gridOf = <Msg>({
+  html,
+  frame,
+}: Readonly<{ html: Html.H<Msg>; frame: Frame }>): readonly Html.SvgElement<
+  Msg,
+  never,
+  SVGGElement,
+  "g"
+>[] => {
+  const [low, high] = frame.domain;
+  return pipe(
+    ticks(low, high, TICK_COUNT),
+    Arr.map((tick) => GridLine({ html, tick, frame })),
+  );
+};
+
+const BalanceDot = <Msg>({
+  html,
+  row,
+  index,
+  frame,
+}: Readonly<{
+  html: Html.H<Msg>;
+  row: MonthTotalValue;
+  index: number;
+  frame: Frame;
+}>): Html.SvgElement<Msg, never, SVGCircleElement, "circle"> =>
+  html.circle
+    .key(row.month)
+    .attr("cx", String(frame.centerOf(index)))
+    .attr("cy", String(frame.y(row.balance)))
+    .attr("r", String(DOT))
+    .attr("fill", "var(--balance-line)");
+
+const pointsOf = (rows: readonly MonthTotalValue[], frame: Frame): string =>
+  pipe(
+    rows,
+    Arr.map((row, index) => `${String(frame.centerOf(index))},${String(frame.y(row.balance))}`),
+    Arr.join(" "),
+  );
+
+const MonthlySvg = <Msg>({
+  html,
+  rows,
+}: Readonly<{ html: Html.H<Msg>; rows: readonly MonthTotalValue[] }>): Html.SvgElement<
+  Msg,
+  never,
+  SVGSVGElement,
+  "svg"
+> => {
+  const frame = frameOf(rows);
+  const bars = pipe(
+    rows,
+    Arr.map((month, index) =>
+      MonthBars({
+        html,
+        month,
+        center: frame.centerOf(index),
+        width: BAR_WIDTH,
+        y: frame.y,
+        label: LABEL,
+      }),
+    ),
+  );
+  const dots = pipe(
+    rows,
+    Arr.map((row, index) => BalanceDot({ html, row, index, frame })),
+  );
+  const line = html.polyline.attrs({
+    points: pointsOf(rows, frame),
+    fill: "none",
+    stroke: "var(--balance-line)",
+    "stroke-width": String(LINE_WIDTH),
+  });
+  return html.svg
+    .class("block h-auto w-full")
+    .attrs({ viewBox: `0 0 ${String(WIDTH)} ${String(HEIGHT)}`, "aria-hidden": "true" })
+    .children(
+      html.g.children(gridOf({ html, frame })),
+      html.g.children(bars),
+      line,
+      html.g.children(dots),
+    );
+};
+
+const NOTES_INSET = "top-[3.75%] right-[1.1111%] bottom-[8.75%] left-[7.7778%]";
+
+const notesOf = (rows: readonly MonthTotalValue[]): readonly ColumnNote[] =>
+  pipe(
+    rows,
+    Arr.map((row) => ({ key: row.month, lines: noteOf(row) })),
+  );
+
+const MonthlyChart = <Msg>({
+  html,
+  rows,
+}: Readonly<{ html: Html.H<Msg>; rows: readonly MonthTotalValue[] }>): HtmlElement<Msg, "div"> =>
+  html.div
+    .class("relative min-w-xl")
+    .children(
+      MonthlySvg({ html, rows }),
+      ColumnNotes({ html, inset: NOTES_INSET, notes: notesOf(rows) }),
+    );
+
+/** @stability experimental */
+export const MonthlyCard = <Msg>({
+  html,
+  months,
+}: Readonly<{
+  html: Html.H<Msg>;
+  months: readonly MonthTotalValue[];
+}>): HtmlElement<Msg, "section"> => {
+  if (!hasMovement(months)) {
+    return Section({
+      html,
+      title: TEXT.title,
+      children: [html.p.class("text-muted-foreground text-sm").children(TEXT.empty)],
+    });
+  }
+  const chart = MonthlyChart({ html, rows: months });
+  return Section({
+    html,
+    title: TEXT.title,
+    children: [
+      ChartLegend({ html, items: LEGEND }),
+      html.div.class("-mx-2 overflow-x-auto px-2 pt-1").children(chart),
+      MonthlyTable({ html, months }),
+    ],
+  });
+};
