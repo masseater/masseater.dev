@@ -26,7 +26,7 @@ export const createDirector = ({ screen, set, still, watch, place }: Company): D
     const focus = watch(time);
     const moment = momentOf(focus, time, still);
     const shot = cutaway({ focus, age: moment.age, aspect: fit.aspect, framing });
-    poseTroop(set.world.members, { focus, moment, yaw: framing.yaw, shot });
+    poseTroop(set.world, { focus, moment, yaw: framing.yaw, shot });
     return {
       overlaid: overlay({ focus, board: fit, moment }),
       look: lookFor({ framing, mood: set.mood, glow: glowOf(focus, moment) }, shot),

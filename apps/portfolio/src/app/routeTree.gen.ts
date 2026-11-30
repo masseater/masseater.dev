@@ -9,10 +9,10 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as StageRouteImport } from './routes/_stage'
 import { Route as FeedDotxmlRouteImport } from './routes/feed[.]xml'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
-import { Route as StageIndexRouteImport } from './routes/_stage/index'
 import { Route as StageSiteRouteImport } from './routes/_stage/_site'
 import { Route as StageSiteProjectsRouteImport } from './routes/_stage/_site/projects'
 import { Route as StageSiteCategoryIndexRouteImport } from './routes/_stage/_site/$category/index'
@@ -20,6 +20,11 @@ import { Route as StageSiteCategorySlugRouteImport } from './routes/_stage/_site
 import { Route as StageSiteSeikinTechniquesIndexRouteImport } from './routes/_stage/_site/seikin-techniques/index'
 import { Route as StageSiteSeikinTechniquesSlugRouteImport } from './routes/_stage/_site/seikin-techniques/$slug'
 
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StageRoute = StageRouteImport.update({
   id: '/_stage',
   getParentRoute: () => rootRouteImport,
@@ -33,11 +38,6 @@ const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
   getParentRoute: () => rootRouteImport,
-} as any)
-const StageIndexRoute = StageIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => StageRoute,
 } as any)
 const StageSiteRoute = StageSiteRouteImport.update({
   id: '/_site',
@@ -72,7 +72,7 @@ const StageSiteSeikinTechniquesSlugRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof StageIndexRoute
+  '/': typeof IndexRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/projects': typeof StageSiteProjectsRoute
@@ -82,9 +82,9 @@ export interface FileRoutesByFullPath {
   '/seikin-techniques/': typeof StageSiteSeikinTechniquesIndexRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
   '/feed.xml': typeof FeedDotxmlRoute
   '/robots.txt': typeof RobotsDottxtRoute
-  '/': typeof StageIndexRoute
   '/projects': typeof StageSiteProjectsRoute
   '/$category/$slug': typeof StageSiteCategorySlugRoute
   '/seikin-techniques/$slug': typeof StageSiteSeikinTechniquesSlugRoute
@@ -93,11 +93,11 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
   '/_stage': typeof StageRouteWithChildren
   '/feed.xml': typeof FeedDotxmlRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/_stage/_site': typeof StageSiteRouteWithChildren
-  '/_stage/': typeof StageIndexRoute
   '/_stage/_site/projects': typeof StageSiteProjectsRoute
   '/_stage/_site/$category/$slug': typeof StageSiteCategorySlugRoute
   '/_stage/_site/seikin-techniques/$slug': typeof StageSiteSeikinTechniquesSlugRoute
@@ -117,9 +117,9 @@ export interface FileRouteTypes {
     | '/seikin-techniques/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
     | '/feed.xml'
     | '/robots.txt'
-    | '/'
     | '/projects'
     | '/$category/$slug'
     | '/seikin-techniques/$slug'
@@ -127,11 +127,11 @@ export interface FileRouteTypes {
     | '/seikin-techniques'
   id:
     | '__root__'
+    | '/'
     | '/_stage'
     | '/feed.xml'
     | '/robots.txt'
     | '/_stage/_site'
-    | '/_stage/'
     | '/_stage/_site/projects'
     | '/_stage/_site/$category/$slug'
     | '/_stage/_site/seikin-techniques/$slug'
@@ -140,6 +140,7 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
   StageRoute: typeof StageRouteWithChildren
   FeedDotxmlRoute: typeof FeedDotxmlRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -147,6 +148,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_stage': {
       id: '/_stage'
       path: ''
@@ -167,13 +175,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/robots.txt'
       preLoaderRoute: typeof RobotsDottxtRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/_stage/': {
-      id: '/_stage/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof StageIndexRouteImport
-      parentRoute: typeof StageRoute
     }
     '/_stage/_site': {
       id: '/_stage/_site'
@@ -242,17 +243,16 @@ const StageSiteRouteWithChildren = StageSiteRoute._addFileChildren(
 
 interface StageRouteChildren {
   StageSiteRoute: typeof StageSiteRouteWithChildren
-  StageIndexRoute: typeof StageIndexRoute
 }
 
 const StageRouteChildren: StageRouteChildren = {
   StageSiteRoute: StageSiteRouteWithChildren,
-  StageIndexRoute: StageIndexRoute,
 }
 
 const StageRouteWithChildren = StageRoute._addFileChildren(StageRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
   StageRoute: StageRouteWithChildren,
   FeedDotxmlRoute: FeedDotxmlRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
