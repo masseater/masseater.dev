@@ -2,7 +2,7 @@ import { repositoryRoot, run } from "@masseater.dev/component-release";
 import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Effect, Path } from "effect";
 
-import { CLAP, bundlesWith } from "./lib/bundled.ts";
+import { CLAP, bundlesWith } from "#/shared/lib/bundled.ts";
 
 runMain("pod-rattle-clap-validator")(
   Effect.gen(function* clapValidator() {

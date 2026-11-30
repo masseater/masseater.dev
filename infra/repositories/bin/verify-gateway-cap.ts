@@ -14,7 +14,7 @@ import {
 } from "effect";
 import { HttpBody, HttpClient, HttpClientRequest } from "effect/http";
 
-import { cloudflare } from "./lib/cloudflare.ts";
+import { cloudflare } from "#/shared/lib/cloudflare-layer.ts";
 
 const GATEWAY_ID = "cap-check";
 

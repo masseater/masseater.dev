@@ -2,7 +2,7 @@ import { run } from "@masseater.dev/component-release";
 import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Array as Arr, Effect } from "effect";
 
-import { CLAP, VST3, bundlesWith } from "./lib/bundled.ts";
+import { CLAP, VST3, bundlesWith } from "#/shared/lib/bundled.ts";
 
 const sign = (bundle: string): ReturnType<typeof run> =>
   run({ file: "codesign", args: ["--force", "--deep", "--sign", "-", bundle] });
