@@ -46,8 +46,6 @@ const MINUTE = 60_000;
 
 const MEMORY_TIDY = "memory-tidy";
 
-const STOPPED = "smoke-test";
-
 const FIRST_HOUR = 3;
 
 const EVERY = 6;
@@ -65,7 +63,6 @@ const definition = (id: string): (typeof SCHEDULES)[number] =>
 
 const View = Schema.Struct({
   id: Schema.String,
-  enabled: Schema.Boolean,
   timezone: Schema.String,
   nextRun: Schema.NullOr(Schema.Int),
 });
@@ -85,17 +82,17 @@ const memoryTidy = definition(MEMORY_TIDY);
 
 const nextSlot = Cron.next(Cron.parseUnsafe(memoryTidy.cron, memoryTidy.timezone)).getTime();
 
-it.effect("一覧は定義をそのまま返し、止めた定義だけが次の実行時刻を持たない", () =>
+it.effect("一覧は定義をそのまま返し、すべての定義が次の実行時刻を持つ", () =>
   Effect.gen(function* listed() {
     const found = yield* views;
-    const stopped = pipe(
-      found,
-      Arr.filter(({ nextRun }) => nextRun === null),
-      Arr.map(({ id }) => id),
-    );
     const idsOf = Arr.map(({ id }: Readonly<{ id: string }>) => id);
     expect(idsOf(found)).toStrictEqual(idsOf(SCHEDULES));
-    expect(stopped).toStrictEqual([STOPPED]);
+    expect(
+      pipe(
+        found,
+        Arr.every(({ nextRun }) => nextRun !== null),
+      ),
+    ).toBe(true);
   }),
 );
 
@@ -127,16 +124,6 @@ it.effect("毎分の配りは、直近 10 分に時刻の来た枠を定義の�
         Arr.every(({ text }) => Str.includes(memoryTidy.prompt)(text)),
       ),
     ).toBe(true);
-  }),
-);
-
-it.effect("止めた定義の枠は渡さない", () =>
-  Effect.gen(function* skipped() {
-    const stopped = definition(STOPPED);
-    const slot = Cron.next(Cron.parseUnsafe(stopped.cron, stopped.timezone)).getTime();
-    yield* dispatchAt(slot + MINUTE);
-    const queued = yield* queuedOf(STOPPED);
-    expect(queued).toStrictEqual([]);
   }),
 );
 

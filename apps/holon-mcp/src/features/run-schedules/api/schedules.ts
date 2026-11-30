@@ -1,7 +1,6 @@
 import { Array as Arr, Cron, DateTime, Option, Result, pipe } from "effect";
 
 import type { QueuedSlot } from "#/entities/claude-request/index.ts";
-import { SCHEDULES } from "#/shared/config/index.ts";
 import type { ScheduleDefinition } from "#/shared/config/index.ts";
 
 export type Schedule = ScheduleDefinition;
@@ -63,8 +62,3 @@ export const requestOf = ({
   scheduleId: schedule.id,
   slot: Option.getOrNull(slot),
 });
-
-export const enabledSchedules: readonly Schedule[] = pipe(
-  SCHEDULES,
-  Arr.filter((schedule) => schedule.enabled),
-);

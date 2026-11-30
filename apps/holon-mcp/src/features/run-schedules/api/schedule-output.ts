@@ -29,7 +29,6 @@ const ScheduleOutput = Schema.Struct({
   project: NullableText,
   model: NullableText,
   prompt: Schema.String,
-  enabled: Schema.Boolean,
   nextRun: Schema.NullOr(Schema.Int).annotate({ description: "Epoch milliseconds" }),
   lastRun: Schema.NullOr(Run),
 });

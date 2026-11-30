@@ -13,7 +13,6 @@ import {
   dayLabelOf,
   minuteOf,
   modelLabelOf,
-  stateLabelOf,
   timesLabelOf,
 } from "#/entities/schedule/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
@@ -36,7 +35,6 @@ const TEXT = {
   cron: "cron",
   model: "モデル",
   project: "対象",
-  state: "状態",
   definition: "定義",
   dash: "—",
 } as const;
@@ -157,7 +155,6 @@ const WhenCard = <Msg>({
       Fact({ html, label: TEXT.cron, children: [cron] }),
       Fact({ html, label: TEXT.model, children: [modelLabelOf(schedule)] }),
       ProjectFact({ html, schedule }),
-      Fact({ html, label: TEXT.state, children: [stateLabelOf(schedule)] }),
       Fact({ html, label: TEXT.definition, children: [DefinitionLink(html)] }),
     );
   return Card(html).children(CardHeader({ html, title: TEXT.when, meta: Option.none() }), facts);

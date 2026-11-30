@@ -21,7 +21,6 @@ export const COLLECTOR_SCHEDULES: readonly ScheduleDefinition[] = [
         "この依頼に reply_to_request で、読んだ投稿の数と頼んだスレッドの数を 1 行で返す。前の回の CRD: スレッドが残っていた、または新しい投稿が無かったときは、その旨を 1 行で返す。",
       done: "選んだ事例ごとに 1 スレッドがコーディネーターに頼まれ、docs/crd-cursor.txt が最新の投稿 ID になり、このスレッドが resolve されている。",
     }),
-    enabled: true,
   },
   {
     id: "collect-references",
@@ -40,7 +39,6 @@ export const COLLECTOR_SCHEDULES: readonly ScheduleDefinition[] = [
         "頼んだスレッドの数か、前の回が終わっていない・キューが空などで頼まなかった理由を、reply_to_request とこのスレッドに 1 行で書く。",
       done: "キューの全員分のスレッドがコーディネーターに頼まれているか頼まなかった理由が書かれ、このスレッドが resolve されている。",
     }),
-    enabled: true,
   },
   {
     id: "collect-references-analysis",
@@ -59,7 +57,6 @@ export const COLLECTOR_SCHEDULES: readonly ScheduleDefinition[] = [
         "頼んだスレッドの数か、前の回が終わっていない・キューが空などで頼まなかった理由を、reply_to_request とこのスレッドに 1 行で書く。",
       done: "キューの全件分のスレッドがコーディネーターに頼まれているか頼まなかった理由が書かれ、このスレッドが resolve されている。",
     }),
-    enabled: true,
   },
   {
     id: "collect-references-new-works",
@@ -77,6 +74,5 @@ export const COLLECTOR_SCHEDULES: readonly ScheduleDefinition[] = [
         "頼んだスレッドの数か、頼まなかった理由を、reply_to_request とこのスレッドに 1 行で書く。",
       done: "登録済みの全員分のスレッドがコーディネーターに頼まれているか頼まなかった理由が書かれ、このスレッドが resolve されている。",
     }),
-    enabled: true,
   },
 ];

@@ -69,12 +69,7 @@ const viewOf =
     project: Option.getOrNull(Option.fromNullishOr(schedule.project)),
     model: Option.getOrNull(Option.fromNullishOr(schedule.model)),
     prompt: schedule.prompt,
-    enabled: schedule.enabled,
-    nextRun: pipe(
-      nextRun({ schedule, now }),
-      Option.filter(() => schedule.enabled),
-      Option.getOrNull,
-    ),
+    nextRun: Option.getOrNull(nextRun({ schedule, now })),
     lastRun: pipe(
       runs,
       Arr.findFirst((run) => run.scheduleId === schedule.id),
@@ -94,7 +89,6 @@ const upcoming = ({
 }: Readonly<{ schedule: Schedule; now: number }>): readonly number[] =>
   pipe(
     cronOf(schedule),
-    Option.filter(() => schedule.enabled),
     Option.map((cron) =>
       pipe(
         Cron.sequence(cron, now),
