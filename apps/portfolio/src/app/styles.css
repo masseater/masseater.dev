@@ -242,6 +242,15 @@
   initial-value: 0;
 }
 
+@keyframes home-loading {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
 @keyframes entry-title-out {
   0%,
   85% {

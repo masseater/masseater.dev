@@ -9,10 +9,18 @@ import { startBase } from "#/pages/home/model/start-base.ts";
 
 type Destination = Readonly<{ name: string; description: string; href: string }>;
 
-const LABELS = { nav: "サイトの行き先", sections: "セクション", projects: "作ったもの" } as const;
+const LABELS = {
+  nav: "サイトの行き先",
+  sections: "セクション",
+  projects: "作ったもの",
+  loading: "読み込み中",
+} as const;
 
-const HIDDEN_BY_SCENE =
-  "peer-data-[scene=drawn]:sr-only peer-data-[scene=drawn]:focus-within:not-sr-only peer-data-[scene=drawn]:focus-within:absolute";
+const SHOWN_WITHOUT_SCENE =
+  "sr-only peer-data-[scene=unsupported]:not-sr-only peer-data-[scene=unsupported]:absolute noscript:not-sr-only noscript:absolute focus-within:not-sr-only focus-within:absolute focus-within:z-30";
+
+const HIDDEN_ONCE_SETTLED =
+  "peer-data-[scene=drawn]:hidden peer-data-[scene=unsupported]:hidden noscript:hidden";
 
 const StartBase = Mount.make("StartBase", {}, (host: HTMLElement) =>
   untilUnmount(Effect.sync(() => startBase(host))),
@@ -44,19 +52,43 @@ const LinkList = <Msg>({
       ),
     );
 
+const Loading = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> => {
+  const bar = html.span.class(
+    "bg-foreground block h-full w-1/3 animate-[home-loading_1.2s_ease-in-out_infinite] motion-reduce:animate-none",
+  );
+  return html.div
+    .attr("role", "status")
+    .class(
+      `bg-background text-muted-foreground absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 text-sm ${HIDDEN_ONCE_SETTLED}`,
+    )
+    .children(
+      html.span.children(LABELS.loading),
+      html.span
+        .attr("aria-hidden", "true")
+        .class("bg-muted-foreground/30 h-px w-24 overflow-hidden")
+        .children(bar),
+    );
+};
+
+const Destinations = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
+  html.div
+    .class("flex flex-col gap-6 p-6")
+    .children(
+      html.h1.class("text-2xl font-bold").children(lead.name),
+      html.p.children(lead.description),
+      LinkList({ html, label: LABELS.sections, destinations: facilities }),
+      LinkList({ html, label: LABELS.projects, destinations: units }),
+    );
+
 /** @stability experimental */
 export const HomePage = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
-  html.main.class("relative h-dvh overflow-hidden").children(
-    html.div.class("peer absolute inset-0").onMount(StartBase()),
-    html.nav
-      .attr("aria-label", LABELS.nav)
-      .class(
-        `bg-background/90 absolute inset-0 z-10 flex flex-col gap-6 overflow-y-auto p-6 ${HIDDEN_BY_SCENE}`,
-      )
-      .children(
-        html.h1.class("text-2xl font-bold").children(lead.name),
-        html.p.children(lead.description),
-        LinkList({ html, label: LABELS.sections, destinations: facilities }),
-        LinkList({ html, label: LABELS.projects, destinations: units }),
-      ),
-  );
+  html.main
+    .class("relative h-dvh overflow-hidden")
+    .children(
+      html.div.class("peer absolute inset-0").onMount(StartBase()),
+      Loading(html),
+      html.nav
+        .attr("aria-label", LABELS.nav)
+        .class(`bg-background/90 absolute inset-0 z-10 overflow-y-auto ${SHOWN_WITHOUT_SCENE}`)
+        .children(Destinations(html)),
+    );
