@@ -71,6 +71,37 @@ const renderedMidi = TimelinePageDef.update("RenderedMidi", (step, done) => {
     .run(TogglePlayback.make({ id: TIMELINE_MIDI, clips: renderedClips({ key, from }) }));
 });
 
+const preparedNote = (built: number): string =>
+  Bool.match(built === START, {
+    onFalse: () => `${built} 区間の音を先に作りました`,
+    onTrue: () => "",
+  });
+
+const settledTable = TimelinePageDef.update("SettledTable", (step, { key, design }) => {
+  const idle = pipe(
+    AsyncResult.value(step.queries.playback),
+    Option.exists((playback) => !isActive({ playback, id: TIMELINE_MIDI })),
+  );
+  if (step.model.building || !idle) {
+    return step.model;
+  }
+  const prepared = RenderMidi.make({ key, design }).pipe(
+    Command.match({
+      onSuccess: (done) => TimelinePageMessage.PreparedMidi(done),
+      onFailure: (reason) => TimelinePageMessage.FailedMidi({ reason }),
+    }),
+  );
+  return step.run(prepared);
+});
+
+const preparedMidi = TimelinePageDef.update("PreparedMidi", (step, done) =>
+  step.evolve({
+    note: preparedNote(done.built),
+    problems: done.problems,
+    roll: done.roll,
+  }),
+);
+
 const failedMidi = TimelinePageDef.update("FailedMidi", (step, { reason }) =>
   step.evolve({ building: false, note: reason, problems: [], roll: [] }),
 );
@@ -103,6 +134,8 @@ export const transportUpdates = {
   ClickedPlayAll: clickedPlayAll,
   ClickedPlayMidi: clickedPlayMidi,
   RenderedMidi: renderedMidi,
+  SettledTable: settledTable,
+  PreparedMidi: preparedMidi,
   FailedMidi: failedMidi,
   ClickedBar: clickedBar,
 } as const;
