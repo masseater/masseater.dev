@@ -1,20 +1,26 @@
-import { Duration, Layer, ManagedRuntime } from "effect";
+import { Duration, Effect, Layer, ManagedRuntime } from "effect";
 import { FetchHttpClient } from "effect/http";
 import { OtlpSerialization, OtlpTracer } from "effect/observability";
 
-import { portfolio } from "./portfolio.ts";
+import { portfolio, tracesUrl } from "./portfolio.ts";
 
 const EXPORT_INTERVAL = Duration.fromInputUnsafe("2 seconds");
 const MAX_BATCH = 64;
 
 const keepAlive = Layer.succeed(FetchHttpClient.RequestInit, { keepalive: true });
 
-const browserTelemetry = OtlpTracer.layer({
-  url: portfolio.traces.url,
-  resource: { serviceName: portfolio.traces.service },
-  exportInterval: EXPORT_INTERVAL,
-  maxBatchSize: MAX_BATCH,
-}).pipe(
+const tracer = Layer.unwrap(
+  Effect.sync(() =>
+    OtlpTracer.layer({
+      url: tracesUrl(globalThis.location.href),
+      resource: { serviceName: portfolio.traces.service },
+      exportInterval: EXPORT_INTERVAL,
+      maxBatchSize: MAX_BATCH,
+    }),
+  ),
+);
+
+const browserTelemetry = tracer.pipe(
   Layer.provide(OtlpSerialization.layerJson),
   Layer.provide(FetchHttpClient.layer),
   Layer.provide(keepAlive),

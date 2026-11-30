@@ -7,12 +7,12 @@ published: true
 
 Claudeに、既に存在してうまく動作しているツールを次々と作り直させている。y8はmarkdownlintの代わりのMarkdownリンターである。fu4はactionlintとzizmorの代わりのGitHub Actionsリンター、h56mはBetterleaksとsecretlintの代わりのシークレットスキャナーだ。そしてmschは私の全リポジトリのチェックを1つのコマンドにまとめてくれる。11月7日、その理由をこう記した。「他人の OSS の更新フローに縛られず、全部自分で作って気になったら即直したい」。私が欲しいのは、AIがあらゆる計測を自力で行える場所であり、借り物のツールはその邪魔をし続けている。
 
-| ツール                                                                 | 置き換える                                               | ～に基づいて構築された                 | と同じ結果を与える                          |
-| ---------------------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------- | ------------------------------------------- |
-| [y8](https://github.com/masseater/masseater.dev/tree/main/libs/y8)     | markdownlint, rumdl                                      | pulldown-cmark                         | markdownlint MD001～MD060                   |
-| [fu4](https://github.com/masseater/masseater.dev/tree/main/libs/fu4)   | actionlint, zizmor                                       | zizmorの公開クレート、tree-sitter-bash | actionlint と zizmor のオフライン監査       |
-| [h56m](https://github.com/masseater/masseater.dev/tree/main/libs/h56m) | Betterleaks, secretlint                                  | Kingfisherのマッチングエンジン         | Betterleaksのルールを、独自の形式で読み込む |
-| [msch](https://github.com/masseater/masseater.dev/tree/main/libs/msch) | スキルで記述されたリポジトリごとのスクリプトおよびルール | 上記のツールとoxlint                   | なし；ルールは自作                          |
+| ツール                                                              | 置き換える                                               | ～に基づいて構築された                 | と同じ結果を与える                          |
+| ------------------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------- | ------------------------------------------- |
+| [y8](https://github.com/masseater/ecosystems/tree/main/libs/y8)     | markdownlint, rumdl                                      | pulldown-cmark                         | markdownlint MD001～MD060                   |
+| [fu4](https://github.com/masseater/ecosystems/tree/main/libs/fu4)   | actionlint, zizmor                                       | zizmorの公開クレート、tree-sitter-bash | actionlint と zizmor のオフライン監査       |
+| [h56m](https://github.com/masseater/ecosystems/tree/main/libs/h56m) | Betterleaks, secretlint                                  | Kingfisherのマッチングエンジン         | Betterleaksのルールを、独自の形式で読み込む |
+| [msch](https://github.com/masseater/ecosystems/tree/main/libs/msch) | スキルで記述されたリポジトリごとのスクリプトおよびルール | 上記のツールとoxlint                   | なし；ルールは自作                          |
 
 ## ライブラリに合わせてコードを曲げる方が、書くよりもコストがかかる
 

@@ -1,6 +1,6 @@
 ---
 title: ".fumx: 曲を lint にかけるためのテキスト形式"
-description: "MIDI はバイナリなので、作曲の癖をルールにしても適用できなかった。曲を小節ごとのテキストで書く .fumx と、それを型つきの値に読む fumx-parser で、ルールをノートへのフィルタとして書ける。"
+description: "MIDI はバイナリなので、作曲の癖をルールにしても適用できなかった。曲を小節ごとのテキストで書く .fumx と、それを型つきの値に読む song-format で、ルールをノートへのフィルタとして書ける。"
 tags: ["fumx", "音楽", "lint"]
 published: true
 ---
@@ -28,7 +28,7 @@ bar meter 4/4 tempo 120bpm {
 
 ## lint のルールはノートへのフィルタになる
 
-[fumx-parser](https://github.com/masseater/masseater.dev/tree/main/libs/fumx-parser) は、`.fumx` を Effect で型つきの曲の値に読むライブラリである。`readSong` はすべてのノートを MIDI の音番号と開始時刻つきで返すので、「リードは G5 より上に行かない」というルールはノートに対するフィルタとして書ける。
+[song-format](https://github.com/masseater/ecosystems/tree/main/libs/song-format) は、`.fumx` を Effect で型つきの曲の値に読むライブラリである。`readSong` はすべてのノートを MIDI の音番号と開始時刻つきで返すので、「リードは G5 より上に行かない」というルールはノートに対するフィルタとして書ける。
 
 ```ts
 const tooHigh = pipe(
