@@ -164,7 +164,7 @@ export default defineConfig({
       ],
     },
     "remotion-dev/skills": {
-      commit: "a3f4098a2afd0e13f6a6f8c8760e275f75457ea9",
+      commit: "10b5cd071dbddba63e0cf14f651a0dea529eae53",
       root: "skills",
       skills: [
         "remotion-best-practices",
