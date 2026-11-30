@@ -1,4 +1,5 @@
-import { asc, eq, inArray } from "drizzle-orm";
+import { and, asc, eq, inArray } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { Array as Arr, Effect, Match, Option, pipe } from "effect";
 
@@ -52,16 +53,18 @@ export const userRules = query((db) =>
   ),
 );
 
-const changesOf = (rules: readonly Rule[], rows: readonly Candidate[]): readonly Change[] =>
-  pipe(
+const changesOf = (rules: readonly Rule[], rows: readonly Candidate[]): readonly Change[] => {
+  const decideRow = decide(rules);
+  return pipe(
     rows,
-    Arr.map((row) => ({ id: row.id, decision: decide(rules)(row), row })),
+    Arr.map((row) => ({ id: row.id, decision: decideRow(row), row })),
     Arr.filter(
       ({ decision, row }) =>
         decision.category !== row.category || Option.getOrNull(decision.label) !== row.label,
     ),
     Arr.map(({ id, decision }) => ({ id, decision })),
   );
+};
 
 const updatesOf =
   (changes: readonly Change[]): Build<readonly BatchItem<"sqlite">[]> =>
@@ -107,7 +110,10 @@ const existing = (
     Effect.mapError(() => InvalidRecord.make({ message })),
   );
 
-const recategorize = Effect.fn("recategorize")(function* recategorize(rules: readonly Rule[]) {
+const recategorize = Effect.fn("recategorize")(function* recategorize(
+  rules: readonly Rule[],
+  scope?: SQL,
+) {
   const rows = yield* query((db) =>
     db
       .select({
@@ -118,7 +124,7 @@ const recategorize = Effect.fn("recategorize")(function* recategorize(rules: rea
         label: transactions.label,
       })
       .from(transactions)
-      .where(eq(transactions.manual, false)),
+      .where(and(eq(transactions.manual, false), scope)),
   );
   const changes = changesOf(rules, rows);
   yield* runAll(updatesOf(changes));
@@ -140,7 +146,7 @@ export const setCategory = Effect.fn("setCategory")(function* setCategory({
   );
   yield* existing(changed, `取引 ${transactionId} はありません`);
   const rules = yield* userRules;
-  yield* recategorize(rules);
+  yield* recategorize(rules, where);
   return yield* query((db) =>
     db
       .select({ id: transactions.id, category: transactions.category, label: transactions.label })
