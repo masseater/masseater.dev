@@ -9,6 +9,7 @@ import { measureFlow } from "#/features/measure-flow/index.ts";
 const MINIMUM_URLS = 1;
 const FIRST_RUN = 1;
 const DEFAULT_RUNS = 5;
+const MINIMUM_RUNS = 3;
 
 const taggedError = Schema.TaggedError;
 
@@ -16,6 +17,12 @@ class PoorVitals extends taggedError<PoorVitals, { readonly brand: unique symbol
   "PoorVitals",
   { message: Schema.String },
 ) {}
+
+const AtLeastMinimumRuns = Schema.Int.check(
+  Schema.isGreaterThanOrEqualTo(MINIMUM_RUNS, {
+    message: `--runs is too few; the median needs at least ${MINIMUM_RUNS.toString()} runs`,
+  }),
+);
 
 const encodeJson = Schema.encodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
 
@@ -31,6 +38,7 @@ const command = Command.make(
       Flag.withDescription("Space-separated flags passed to Chrome"),
     ),
     runs: Flag.Int("runs").pipe(
+      Flag.withSchema(AtLeastMinimumRuns),
       Flag.withDefault(DEFAULT_RUNS),
       Flag.withDescription("How many times the flow runs; each step is judged by its median"),
     ),
