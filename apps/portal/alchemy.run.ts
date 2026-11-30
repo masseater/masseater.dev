@@ -3,6 +3,7 @@ import type { InferEnv } from "@alchemy.run/cloudflare";
 import { ownerAccess } from "@masseater.dev/cloudflare-account/owner-access";
 import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { ownerStack } from "@masseater.dev/owner-stack";
+import { compatibility } from "@masseater.dev/plover/stack";
 import type {
   CredentialStatusRpc,
   MoneyPortalRpc,
@@ -55,6 +56,7 @@ const web = Effect.gen(function* web() {
     loopbackClients: false,
   });
   return yield* Website.Vite("Web", {
+    compatibility: { date: compatibility.date, flags: [...compatibility.flags] },
     limits: { cpuMs: 1100 },
     name: `${PREFIX}web`,
     logpush: true,

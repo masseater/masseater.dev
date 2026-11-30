@@ -32,6 +32,7 @@ export const TimelinePage = TimelinePageDef.make({
     building: false,
     note: "",
     problems: [],
+    roll: [],
   }),
   update: { ...blockUpdates, ...dragUpdates, ...seamUpdates, ...transportUpdates },
   view: timelineView,

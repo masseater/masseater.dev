@@ -1,3 +1,15 @@
+diff --git a/dist/Query.js b/dist/Query.js
+index 50cef24c0f2f190365ee4eefa9a346e5063fe030..5a4edef2fee63702a5b52b7c2ad180caba140600 100644
+--- a/dist/Query.js
++++ b/dist/Query.js
+@@ -1300,6 +1300,7 @@ const makeListDef = options => {
+     items: options.items,
+     key: options.key,
+     next: options.next,
++    cursor: options.cursor,
+     encodeCursor: cursor => (encode ??= Schema.encodeUnknownSync(jsonCodec(options.cursor)))(cursor),
+     ops: listOps
+   };
 diff --git a/dist/html/BrowserRouter.js b/dist/html/BrowserRouter.js
 index 02943e6ef7f1a03a966909cb4ec62f95aa6e0b2c..c3b39d87f2c8223598db35b661be82bcd83066cb 100644
 --- a/dist/html/BrowserRouter.js
@@ -24,6 +36,26 @@ index f89188bfe46cb93497452538cc9ed31d1104093d..5f13b0decd938a6f8f90ec0813229e11
        const following = node.nextSibling;
        element.removeChild(node);
        node = following;
+diff --git a/src/Query.ts b/src/Query.ts
+index b14f61acfa9872e606fc5931cfc4504b774fa357..4a020660418ab535e8da511c16cb79923f1a6044 100644
+--- a/src/Query.ts
++++ b/src/Query.ts
+@@ -2459,6 +2459,7 @@ interface ListDef {
+   readonly items: (page: any) => ReadonlyArray<any>
+   readonly key: (item: any) => string
+   readonly next: (lastPage: any, allPages: any) => Option.Option<any>
++  readonly cursor: Schema.Top
+   readonly encodeCursor: (cursor: unknown) => unknown
+   readonly ops: ListOps
+ }
+@@ -2646,6 +2647,7 @@ const makeListDef = (options: {
+     items: options.items,
+     key: options.key,
+     next: options.next,
++    cursor: options.cursor,
+     encodeCursor: (cursor) =>
+       (encode ??= Schema.encodeUnknownSync(jsonCodec(options.cursor)))(cursor),
+     ops: listOps
 diff --git a/src/html/BrowserRouter.ts b/src/html/BrowserRouter.ts
 index ec8cb9c23f6c73b74b7500548e0fa51c6075b46e..eba72c2940f61909390e66ff97fc6e0ae2d5ebbd 100644
 --- a/src/html/BrowserRouter.ts

@@ -1,7 +1,13 @@
 import { Record as Rec } from "effect";
 import { describe, expect, test } from "vite-plus/test";
 
-import { SECURITY_HEADERS_EMBEDDING, contentSecurityPolicy } from "./headers.ts";
+import {
+  EMBEDDED_VIDEO_SOURCES,
+  SECURITY_HEADERS_EMBEDDING,
+  SERVER_PAGE_HEADERS,
+  contentSecurityPolicy,
+  serverPageHeaders,
+} from "./headers.ts";
 
 describe("contentSecurityPolicy", () => {
   test("font を渡すと、自分のオリジンに加えてその取得元から書体を読ませる", () => {
@@ -31,5 +37,35 @@ describe("SECURITY_HEADERS_EMBEDDING", () => {
   test("外部の動画プレイヤーを埋め込むページ用のヘッダーは COEP を付けない", () => {
     expect(Rec.keys(SECURITY_HEADERS_EMBEDDING)).not.toContain("Cross-Origin-Embedder-Policy");
     expect(SECURITY_HEADERS_EMBEDDING["Cross-Origin-Opener-Policy"]).toBe("same-origin");
+  });
+});
+
+describe("serverPageHeaders", () => {
+  test("ソースを渡さないと SERVER_PAGE_HEADERS と同じになる", () => {
+    expect(serverPageHeaders({})).toStrictEqual(SERVER_PAGE_HEADERS);
+  });
+
+  test("画像とフォントのソースを足しても COEP は credentialless のまま", () => {
+    const headers = serverPageHeaders({ image: ["https://i.example"], font: ["data:"] });
+    expect(headers["Content-Security-Policy"]).toContain(
+      "img-src 'self' data: blob: https://i.example",
+    );
+    expect(headers["Content-Security-Policy"]).toContain("font-src 'self' data:");
+    expect(headers["Cross-Origin-Embedder-Policy"]).toBe("credentialless");
+  });
+
+  test("YouTube と niconico の動画を埋め込むページは、そのプレイヤーとサムネイルを読み込める", () => {
+    const policy = serverPageHeaders(EMBEDDED_VIDEO_SOURCES)["Content-Security-Policy"];
+    expect(policy).toContain(
+      "frame-src https://embed.nicovideo.jp https://www.youtube-nocookie.com",
+    );
+    expect(policy).toContain("https://i.ytimg.com https://nicovideo.cdn.nimg.jp");
+  });
+
+  test("埋め込むフレームがあると frame-src を足し、埋め込みを妨げる COEP を外す", () => {
+    const headers = serverPageHeaders({ frame: ["https://embed.example"] });
+    expect(headers["Content-Security-Policy"]).toContain("frame-src https://embed.example");
+    expect(Rec.has(headers, "Cross-Origin-Embedder-Policy")).toBe(false);
+    expect(headers["Cross-Origin-Opener-Policy"]).toBe("same-origin");
   });
 });

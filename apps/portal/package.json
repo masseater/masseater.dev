@@ -32,7 +32,6 @@
     "@effect/vitest": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/owner-stack": "workspace:*",
-    "@tailwindcss/vite": "catalog:",
     "@types/d3-array": "catalog:",
     "@types/d3-sankey": "catalog:",
     "alchemy": "catalog:stack",

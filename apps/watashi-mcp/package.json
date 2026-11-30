@@ -41,7 +41,6 @@
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/d1-test": "workspace:*",
     "@modelcontextprotocol/client": "catalog:",
-    "@tailwindcss/vite": "catalog:",
     "alchemy": "catalog:stack",
     "auth": "catalog:",
     "drizzle-kit": "catalog:stack",

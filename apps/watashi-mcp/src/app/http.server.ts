@@ -1,7 +1,5 @@
 import { ownerAuthEndpoints } from "@masseater.dev/owner-auth/server";
 import { webRoutes } from "@masseater.dev/plover/worker";
-import { Layer } from "effect";
-import { securityHeaders } from "security-headers/http";
 
 import {
   handleApiTokens,
@@ -19,4 +17,4 @@ const ENDPOINTS = [
 ] as const;
 
 /** @stability experimental */
-export const watashiHttp = Layer.mergeAll(webRoutes(ENDPOINTS), securityHeaders);
+export const watashiHttp = webRoutes(ENDPOINTS);

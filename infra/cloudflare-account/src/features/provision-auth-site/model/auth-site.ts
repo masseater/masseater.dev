@@ -1,4 +1,5 @@
 import { Website, Workers } from "@alchemy.run/cloudflare";
+import { compatibility } from "@masseater.dev/plover/stack";
 import { makeRandom } from "alchemy";
 import { Array as Arr, Effect, Hash, Match, Option, pipe } from "effect";
 
@@ -66,7 +67,7 @@ export const authSite = Effect.fn("authSite")(function* authSite<Bindings extend
   });
   return yield* Website.Vite("Web", {
     ...Option.match(name, { onNone: () => ({}), onSome: (siteName) => ({ name: siteName }) }),
-    compatibility: { flags: ["global_fetch_strictly_public"] },
+    compatibility: { date: compatibility.date, flags: [...compatibility.flags] },
     logpush: true,
     limits: { cpuMs },
     placement: JAPAN_PLACEMENT,

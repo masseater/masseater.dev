@@ -36,10 +36,6 @@ const PUBLIC_PROFILES: Readonly<Record<string, Pick<RepositoryProps, "descriptio
       description: "Portfolio at https://masseater.dev",
       homepage: "https://masseater.dev",
     },
-    "typescript-template": {
-      description:
-        "Cloudflare で動く TypeScript の Web アプリを、検査・CI・デプロイ・AI エージェントの決まりがそろった状態から始めるテンプレート",
-    },
     mirucord: {
       description:
         "Read-only Discord MCP server with semantic search, hosted on Cloudflare. Self-hostable.",
@@ -80,6 +76,7 @@ const ARCHIVES: ReadonlySet<string> = new Set([
   "rpp-kit",
   "sts2-mods",
   "thumb-mosaic",
+  "typescript-template",
 ]);
 
 const isArchiving = (repository: ManagedRepository): boolean => ARCHIVES.has(repository.name);

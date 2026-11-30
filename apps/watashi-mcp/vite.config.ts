@@ -5,21 +5,12 @@ import {
   rejectsUnauthenticated,
 } from "@masseater.dev/cloudflare-account/run-tasks";
 import { plover } from "@masseater.dev/plover/vite";
-import tailwindcss from "@tailwindcss/vite";
 import { lapse } from "lapse";
 import { defineConfig } from "vite-plus";
-import type { PluginOption } from "vite-plus";
 
 import { MCP_URL } from "./src/shared/config/index.ts";
 
-const appPlugins = (mode: string): PluginOption[] => {
-  if (mode === "test") {
-    return [];
-  }
-  return [tailwindcss(), plover()];
-};
-
-export default defineConfig(({ mode }) => ({
+export default defineConfig(() => ({
   msch: {
     lint: {
       overrides: [
@@ -56,5 +47,5 @@ export default defineConfig(({ mode }) => ({
     server: { deps: { external: ["miniflare", "workerd"] } },
     testTimeout: 30_000,
   },
-  plugins: [lapse(), ...appPlugins(mode)],
+  plugins: [lapse(), plover()],
 }));

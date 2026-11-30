@@ -116,7 +116,13 @@ it.effect("arranges the whole table as MIDI, then plays it from the clicked bar"
         },
       },
     ]);
-    story.resolve(RenderMidi, { key: "design", problems: ["clash"] });
+    story.resolve(RenderMidi, {
+      key: "design",
+      problems: ["clash"],
+      built: 0,
+      reused: 3,
+      roll: [],
+    });
     story.expectExact(TogglePlayback);
     expect(requested(story)).toMatchObject([
       { id: "timeline-midi", clips: [{ _tag: "Rendered", key: "design", from: 8 }] },
@@ -130,10 +136,10 @@ it.effect("shows why the MIDI could not be made", () =>
   Effect.gen(function* body() {
     const story = yield* opened;
     story.send(TimelinePageMessage.ClickedPlayMidi()).expectExact(RenderMidi);
-    story.fail(RenderMidi, "section first ends at 4, next starts at 5");
+    story.fail(RenderMidi, "no song data for first");
     expect(story.model).toMatchObject({
       building: false,
-      note: "section first ends at 4, next starts at 5",
+      note: "no song data for first",
     });
   }),
 );
@@ -145,5 +151,32 @@ it.effect("ignores a second press while the MIDI is being made", () =>
     story.send(TimelinePageMessage.ClickedPlayMidi());
     expect(requested(story)).toHaveLength(ONE);
     story.fail(RenderMidi, "stopped");
+  }),
+);
+
+it.effect("makes the sound ahead once the table settles, without playing it", () =>
+  Effect.gen(function* body() {
+    const story = yield* opened;
+    story.send(
+      TimelinePageMessage.SettledTable({
+        key: "design",
+        design: { bpm: 120, bars: 4, blocks: [] },
+      }),
+    );
+    story.expectExact(RenderMidi);
+    expect(story.model.building).toBe(false);
+    story.resolve(RenderMidi, {
+      key: "design",
+      problems: ["clash"],
+      built: 2,
+      reused: 20,
+      roll: [{ name: "Lead", rows: 6, path: "M0 0h1v1h-1z" }],
+    });
+    expect(story.model).toMatchObject({
+      problems: ["clash"],
+      roll: [{ name: "Lead" }],
+      note: "2 区間の音を先に作りました",
+    });
+    expect(requested(story)).toHaveLength(TOP);
   }),
 );

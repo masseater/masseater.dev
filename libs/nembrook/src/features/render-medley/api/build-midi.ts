@@ -1,8 +1,12 @@
 import type { Option } from "effect";
 import { MIDIBuilder } from "spessasynth_core";
 
-import { TICKS_PER_QUARTER, midiTracks } from "#/features/render-medley/model/midi.ts";
-import type { MidiTrack } from "#/features/render-medley/model/midi.ts";
+import {
+  NATURAL_TIMING,
+  TICKS_PER_QUARTER,
+  midiTracks,
+} from "#/features/render-medley/model/midi.ts";
+import type { MidiTrack, Timing } from "#/features/render-medley/model/midi.ts";
 import type { Plan } from "#/features/render-medley/model/plan.ts";
 import { SYNC } from "#/features/render-medley/model/voices.ts";
 
@@ -25,14 +29,18 @@ const writeTrack = (builder: MIDIBuilder, track: MidiTrack, index: number): void
   }
 };
 
-export const buildMidi = (plan: Plan, only: Option.Option<string>): MIDIBuilder => {
+export const buildMidi = (
+  plan: Plan,
+  only: Option.Option<string>,
+  timing: Timing = NATURAL_TIMING,
+): MIDIBuilder => {
   const builder = new MIDIBuilder({
-    timeDivision: TICKS_PER_QUARTER,
+    timeDivision: TICKS_PER_QUARTER * timing.scale,
     initialTempo: plan.bpm,
     format: FORMAT,
     name: "medley",
   });
-  const tracks = midiTracks(plan, only);
+  const tracks = midiTracks(plan, only, timing);
   for (const [position, track] of tracks.entries()) {
     writeTrack(builder, track, position + SYNC_RELEASE);
   }

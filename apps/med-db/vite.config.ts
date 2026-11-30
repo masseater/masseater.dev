@@ -11,7 +11,7 @@ import viteReact from "@vitejs/plugin-react";
 import { Array as Arr, Boolean as Bool, String as Str, pipe } from "effect";
 import { lapse } from "lapse";
 import { defineConfig } from "vite-plus";
-import type { PluginOption, UserConfig } from "vite-plus";
+import type { UserConfig } from "vite-plus";
 
 import { MCP_URL, PUBLIC_APP, SITE_ORIGIN } from "./src/shared/config/index.ts";
 
@@ -40,14 +40,7 @@ const publicBuild: UserConfig = {
   },
 };
 
-const appPlugins = (mode: string): PluginOption[] => {
-  if (mode === "test") {
-    return [];
-  }
-  return [tailwindcss(), plover()];
-};
-
-const appConfig = (mode: string): UserConfig => ({
+const appConfig: UserConfig = {
   msch: {
     lint: {
       overrides: [
@@ -78,9 +71,9 @@ const appConfig = (mode: string): UserConfig => ({
     },
   },
   test: { isolate: true, include: ["src/**/*.test.{ts,tsx}"] },
-  plugins: [lapse(), ...appPlugins(mode)],
-});
+  plugins: [lapse(), plover()],
+};
 
 export default defineConfig(({ mode }) =>
-  Bool.match(mode === PUBLIC_MODE, { onTrue: () => publicBuild, onFalse: () => appConfig(mode) }),
+  Bool.match(mode === PUBLIC_MODE, { onTrue: () => publicBuild, onFalse: () => appConfig }),
 );
