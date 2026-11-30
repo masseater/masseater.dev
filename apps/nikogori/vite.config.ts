@@ -1,3 +1,4 @@
+import { browserTest } from "@masseater.dev/browser-test/vite";
 import { ownerSiteRun } from "@masseater.dev/cloudflare-account/owner-site-run";
 import { servesPage } from "@masseater.dev/cloudflare-account/run-tasks";
 import { ogImageTags } from "@masseater.dev/og-card/head";
@@ -25,7 +26,11 @@ const DESCRIPTION = "AI がコードだけで描いた絵";
 
 const beacon = webAnalyticsBeacon(CF_BEACON_TOKEN);
 
+const browser = browserTest({ width: 1000, height: 720 });
+
 export default defineConfig({
+  ...browser,
+  test: { ...browser.test, dir: import.meta.dirname, include: ["src/**/*.test.ts"] },
   run: ownerSiteRun([servesPage({ url: `${SITE_URL}/`, marker: NAME })]),
   root: "pages",
   publicDir: "../public",

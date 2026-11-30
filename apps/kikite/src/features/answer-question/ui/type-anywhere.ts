@@ -23,14 +23,14 @@ const producesText = (event: KeyboardEvent): boolean =>
 
 const isTyping = (event: KeyboardEvent): boolean => !modified(event) && producesText(event);
 
-const onKey = (event: KeyboardEvent): void => {
-  if (isTyping(event) && !isWithin(event, FIELD)) {
+const onKey = (event: Event): void => {
+  if (event instanceof KeyboardEvent && isTyping(event) && !isWithin(event, FIELD)) {
     focusAnswer();
   }
 };
 
-const onTap = (event: MouseEvent): void => {
-  if (!isWithin(event, INTERACTIVE)) {
+const onTap = (event: Event): void => {
+  if (event instanceof MouseEvent && !isWithin(event, INTERACTIVE)) {
     focusAnswer();
   }
 };
