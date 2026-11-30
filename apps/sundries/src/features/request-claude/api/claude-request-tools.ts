@@ -16,21 +16,19 @@ import { listed } from "./claude-requests.ts";
 import { registerRoutine } from "./claude-routine.ts";
 import { provideRequests, requestsOf } from "./request-services.ts";
 import type { Provide, Register, RequestBindings } from "./request-services.ts";
-import { registerScheduleTools } from "./schedule-tools.ts";
-import { sendOrRun } from "./send-request.ts";
+import { sendText } from "./send-request.ts";
 
 const registerSend = (provide: Provide): Register =>
   registeredTool(
     {
       name: "send_to_claude",
-      description:
-        "Send a request to the owner's Claude Code project, which does it and replies. Give text, or a schedule id to run that schedule now.",
+      description: "Send a request to the owner's Claude Code project, which does it and replies.",
       inputSchema: toolSchemaOf(SendInput),
       outputSchema: toolSchemaOf(SendOutput),
       annotations: WRITE,
     },
     (input, ctx) =>
-      sendOrRun({ input, sender: clientOf(ctx) }).pipe(provide, runTool({ count: one })),
+      sendText({ input, sender: clientOf(ctx) }).pipe(provide, runTool({ count: one })),
   );
 
 const registerList = (provide: Provide): Register =>
@@ -69,11 +67,5 @@ export const registerClaudeRequestTools =
   (bindings: RequestBindings): Register =>
   (server) => {
     const provide: Provide = provideRequests(bindings);
-    return pipe(
-      server,
-      registerSend(provide),
-      registerList(provide),
-      registerScheduleTools(provide),
-      registerRoutineTool(provide),
-    );
+    return pipe(server, registerSend(provide), registerList(provide), registerRoutineTool(provide));
   };

@@ -1,11 +1,10 @@
-import { AnalyticsEngine, CloudflareEnvironment, Workers } from "@alchemy.run/cloudflare";
+import { AnalyticsEngine, CloudflareEnvironment, D1, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
-import { JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
-import { japanDatabase } from "@masseater.dev/cloudflare-account/japan-database";
+import { JAPAN_DATABASE_HINT, JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
 import { ownerMcpAccess } from "@masseater.dev/cloudflare-account/owner-access";
 import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
-import { Stack } from "alchemy";
-import { Effect, Option } from "effect";
+import { RemovalPolicy, Stack } from "alchemy";
+import { Effect } from "effect";
 
 import { upstreams } from "./alchemy.upstreams.ts";
 import { APP_NAME, PREFIX, requireAppPrefix } from "./src/shared/config/app-name.ts";
@@ -24,10 +23,10 @@ const ownerAccess = Effect.gen(function* ownerAccess() {
 
 const worker = Effect.gen(function* worker() {
   const TOOL_CALLS = yield* AnalyticsEngine.Dataset("ToolCalls", { dataset: TOOL_CALL_DATASET });
-  const CLAUDE_REQUESTS = yield* japanDatabase("ClaudeRequests", {
+  const CLAUDE_REQUESTS = yield* D1.Database("ClaudeRequestsJapan", {
+    primaryLocationHint: JAPAN_DATABASE_HINT,
     migrations: "./migrations",
-    name: Option.none(),
-  });
+  }).pipe(RemovalPolicy.retain());
   return yield* Workers.Worker("Mcp", {
     limits: { cpuMs: 200 },
     name: `${PREFIX}worker`,
@@ -36,7 +35,6 @@ const worker = Effect.gen(function* worker() {
     placement: JAPAN_PLACEMENT,
     domain: SITE_HOST,
     workersDev: false,
-    crons: ["* * * * *"],
     env: {
       TOOL_CALLS,
       CLAUDE_REQUESTS,
