@@ -80,12 +80,16 @@ const fallbackOf = (amount: number): Decision => ({
   label: Option.none(),
 });
 
-export const decide =
-  (rules: readonly Rule[]) =>
-  ({ amount, normalized: text }: Described): Decision =>
+export const decide = (rules: readonly Rule[]): ((described: Described) => Decision) => {
+  const keyed = pipe(
+    [...BUILT_IN_RULES, ...rules],
+    Arr.map((rule) => ({ rule, key: normalized(rule.pattern) })),
+  );
+  return ({ amount, normalized: text }) =>
     pipe(
-      [...BUILT_IN_RULES, ...rules],
-      Arr.findLast(({ pattern }) => Str.includes(normalized(pattern))(text)),
-      Option.map(({ category, label }): Decision => ({ category, label })),
+      keyed,
+      Arr.findLast(({ key }) => Str.includes(key)(text)),
+      Option.map(({ rule: { category, label } }): Decision => ({ category, label })),
       Option.getOrElse(() => fallbackOf(amount)),
     );
+};

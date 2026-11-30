@@ -27,10 +27,10 @@ const MAX_PARAMETERS = 100;
 
 export const ROWS_PER_INSERT = Math.floor(MAX_PARAMETERS / COLUMNS_PER_ROW);
 
-export const rowOf =
-  ({ importId, rules, request }: Prepared) =>
-  ([entry, print]: readonly [LedgerEntry, Fingerprint]): NewRow => {
-    const { category, label } = decide(rules)({
+export const rowOf = ({ importId, rules, request }: Prepared) => {
+  const decideRow = decide(rules);
+  return ([entry, print]: readonly [LedgerEntry, Fingerprint]): NewRow => {
+    const { category, label } = decideRow({
       amount: entry.amount,
       normalized: print.normalized,
     });
@@ -48,6 +48,7 @@ export const rowOf =
       hash: print.hash,
     };
   };
+};
 
 export const insertsOf =
   (rows: readonly NewRow[]): Build<readonly BatchItem<"sqlite">[]> =>
