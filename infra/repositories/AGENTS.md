@@ -3,6 +3,7 @@
 This workspace manages the owner's GitHub account and repositories. It also holds the broker that hands tokens to CI and agents.
 
 - Do not change whether a repository is public or private.
+- The stack cannot create a repository: GitHub refuses to let an App installation token create one under a personal account, and the `github` deploy hangs on the attempt until it times out. The owner creates a new repository on GitHub, and the next deploy picks it up.
 - To delete a repository, run the `task` workflow on main by hand with the `delete-repositories` task and the `github` credentials.
 - To delete a Worker that no stack owns, run the `task` workflow on main by hand with the `delete-workers` task, the `root` credentials and `WORKERS=<name>` in the settings.
 - To check that the AI Gateway spend limit really blocks with 429, run the `task` workflow on main by hand with the `verify-gateway-cap` task and the `repository` credentials, which the `task` environment grants AI Gateway Write. It creates the gateway `cap-check` with a tiny limit, calls Workers AI through it until a 429 comes back, and deletes the gateway.
