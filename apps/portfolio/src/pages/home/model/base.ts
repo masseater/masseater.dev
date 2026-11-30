@@ -23,8 +23,10 @@ const FACILITIES = {
 const hrefOf = (section: Section): string =>
   Option.getOrElse(externalSectionUrl(section), () => sectionPath(section));
 
+/** @stability experimental */
 export const lead = { name: site.name, description: site.description } as const;
 
+/** @stability experimental */
 export const facilities: readonly FacilityBrief[] = pipe(
   sections,
   Arr.map((section) => ({
@@ -35,6 +37,7 @@ export const facilities: readonly FacilityBrief[] = pipe(
   })),
 );
 
+/** @stability experimental */
 export const units: readonly UnitBrief[] = pipe(
   projects,
   Arr.map(({ name, tags, description, href }) => ({

@@ -1,39 +1,40 @@
-import type { PageType } from "@masseater.dev/start-shell/page-head";
-import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
+import { Head } from "@effect/ui";
+import { HtmlHead } from "@effect/ui/html";
+import { Array as Arr, pipe } from "effect";
 
 import { site } from "#/shared/config/index.ts";
 
+/** @stability experimental */
 export type JsonLd = Readonly<Record<string, unknown>>;
 
-export type Meta = Readonly<Record<string, string>>;
+/** @stability experimental */
+export type PageHead = readonly HtmlHead.Entry[];
 
-export type Script = Readonly<{ type: string; children: string }>;
-
-export type Head = Readonly<{
-  meta: Meta[];
-  links: Readonly<Record<string, string>>[];
-  scripts: Script[];
-}>;
-
+/** @stability experimental */
 export type Image = Readonly<{ path: string; alt: string }>;
 
+/** @stability experimental */
 export const absoluteUrl = (path: string): string => new URL(path, site.url).href;
 
+/** @stability experimental */
 export const defaultImage: Image = { path: site.ogImage.path, alt: site.name };
 
-const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
+/** @stability experimental */
+export const metaProperty = (name: string, content: string): HtmlHead.Entry =>
+  HtmlHead.meta({ property: name, content });
 
-const EMPTY_JSON = "{}";
+const named = (name: string, content: string): HtmlHead.Entry => HtmlHead.meta({ name, content });
 
-const jsonLd = (data: JsonLd): Script => ({
-  type: "application/ld+json",
-  children: pipe(
-    encodeJson({ "@context": "https://schema.org", ...data }),
-    Option.getOrElse(() => EMPTY_JSON),
-    Str.replaceAll("<", String.raw`\u003c`),
-  ),
-});
+const imageHead = (image: Image): PageHead => [
+  metaProperty("og:image", absoluteUrl(image.path)),
+  metaProperty("og:image:type", site.ogImage.type),
+  metaProperty("og:image:width", String(site.ogImage.width)),
+  metaProperty("og:image:height", String(site.ogImage.height)),
+  metaProperty("og:image:alt", image.alt),
+  named("twitter:image:alt", image.alt),
+];
 
+/** @stability experimental */
 export const seo = ({
   title,
   description,
@@ -46,42 +47,35 @@ export const seo = ({
   title: string;
   description: string;
   path: string;
-  type: PageType;
+  type: "website" | "article";
   image: Image;
-  extra: readonly Meta[];
+  extra: PageHead;
   structuredData: readonly JsonLd[];
-}>): Head => {
+}>): PageHead => {
   const url = absoluteUrl(path);
-  return {
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: type },
-      { property: "og:url", content: url },
-      { property: "og:image", content: absoluteUrl(image.path) },
-      { property: "og:image:type", content: site.ogImage.type },
-      { property: "og:image:width", content: `${site.ogImage.width}` },
-      { property: "og:image:height", content: `${site.ogImage.height}` },
-      { property: "og:image:alt", content: image.alt },
-      { name: "twitter:image:alt", content: image.alt },
-      ...extra,
-    ],
-    links: [{ rel: "canonical", href: url }],
-    scripts: pipe(
-      structuredData,
-      Arr.map((data) => jsonLd(data)),
-    ),
-  };
+  const graphs = pipe(
+    structuredData,
+    Arr.map((data) => HtmlHead.jsonLd({ "@context": "https://schema.org", ...data })),
+  );
+  return [
+    Head.title(title),
+    named("description", description),
+    metaProperty("og:title", title),
+    metaProperty("og:description", description),
+    metaProperty("og:type", type),
+    metaProperty("og:url", url),
+    ...imageHead(image),
+    HtmlHead.link({ rel: "canonical", href: url }),
+    ...extra,
+    ...graphs,
+  ];
 };
 
+/** @stability experimental */
 export const pageTitle = (title: string): string => `${title} | ${site.name}`;
 
-export const notFoundHead: Head = {
-  meta: [{ title: pageTitle("Not Found") }],
-  links: [],
-  scripts: [],
-};
+/** @stability experimental */
+export const notFoundHead: PageHead = [Head.title(pageTitle("Not Found"))];
 
+/** @stability experimental */
 export const author: JsonLd = { "@type": "Person", name: site.name, url: site.url };

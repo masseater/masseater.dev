@@ -9,11 +9,10 @@ import { PortfolioHeader } from "./portfolio-header.ts";
 
 const POINTER_FOLLOWER = FollowViewportPointer();
 
-/** @stability experimental */
-export const SiteStage = <Msg>({
-  html,
-  children,
-}: Readonly<{ html: Html.H<Msg>; children: View.Children<Msg, never> }>): HtmlElement<Msg, "div"> =>
+const stageOf = <Msg>(
+  html: Html.H<Msg>,
+  ...children: readonly View.Children<Msg, never>[]
+): HtmlElement<Msg, "div"> =>
   html.div
     .class("stage relative isolate flex min-h-dvh flex-col")
     .onMount(POINTER_FOLLOWER)
@@ -22,6 +21,19 @@ export const SiteStage = <Msg>({
         .class("stage fixed inset-0 -z-10")
         .attr("data-stage-layer", "")
         .children(Backdrop(html)),
-      PortfolioHeader(html),
-      children,
+      ...children,
     );
+
+/** @stability experimental */
+export const Stage = <Msg>({
+  html,
+  children,
+}: Readonly<{ html: Html.H<Msg>; children: View.Children<Msg, never> }>): HtmlElement<Msg, "div"> =>
+  stageOf(html, children);
+
+/** @stability experimental */
+export const SiteStage = <Msg>({
+  html,
+  children,
+}: Readonly<{ html: Html.H<Msg>; children: View.Children<Msg, never> }>): HtmlElement<Msg, "div"> =>
+  stageOf(html, [PortfolioHeader(html)], children);

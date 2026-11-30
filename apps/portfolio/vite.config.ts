@@ -68,7 +68,7 @@ export default defineConfig({
       },
       build: {
         command:
-          "vp build && intent-book node_modules/@r_masseater/* ../../node_modules/@r_masseater/* ../../libs/plover --out dist/package-docs --no-landing && rm dist/package-docs/.intent-book && cp -R dist/package-docs/. dist/client/ && rm -r dist/package-docs && sequoia inject",
+          "vp build && mv dist/client/feed.xml.html dist/client/feed.xml && mv dist/client/robots.txt.html dist/client/robots.txt && write-sitemap --origin https://masseater.dev && intent-book node_modules/@r_masseater/* ../../node_modules/@r_masseater/* ../../libs/plover --out dist/package-docs --no-landing && rm dist/package-docs/.intent-book && cp -R dist/package-docs/. dist/client/ && rm -r dist/package-docs && sequoia inject",
         cache: LOCKED,
       },
       ...d1Tasks,
@@ -80,6 +80,7 @@ export default defineConfig({
     },
   },
   build: { assetsInlineLimit: 0 },
+  environments: { client: { build: { outDir: "dist/client" } } },
   preview: { host: "127.0.0.1" },
   test: { include: ["src/**/*.test.{ts,tsx}"] },
   plugins: [lapse(), ...portfolioPlugins()],

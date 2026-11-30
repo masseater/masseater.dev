@@ -1,0 +1,46 @@
+import type { Html } from "@effect/ui/html";
+import { toWavyLetters } from "@masseater.dev/ui/to-wavy-letters";
+import type { WavyLetter } from "@masseater.dev/ui/to-wavy-letters";
+import { Array as Arr, pipe } from "effect";
+
+import type { HtmlElement } from "#/shared/lib/element-types.ts";
+import { FollowPointer } from "#/shared/lib/pointer-mounts.ts";
+
+const POINTER_FOLLOWER = FollowPointer();
+
+const Letter = <Msg>(
+  html: Html.H<Msg>,
+  { key, letter, style }: WavyLetter,
+): HtmlElement<Msg, "span"> =>
+  html.span
+    .key(key)
+    .class("stage-letter inline-block")
+    .attr("aria-hidden", "true")
+    .style({ "--i": String(style["--i"]) })
+    .children(letter);
+
+/** @stability experimental */
+export const WavyName = <Msg>({
+  html,
+  name,
+  href,
+  className,
+}: Readonly<{
+  html: Html.H<Msg>;
+  name: string;
+  href: string;
+  className: string;
+}>): HtmlElement<Msg, "a"> => {
+  const letters = pipe(
+    toWavyLetters(name),
+    Arr.map((letter) => Letter(html, letter)),
+  );
+  return html.a
+    .class(
+      `stage vt-site-name font-display inline-block shrink-0 whitespace-nowrap select-none ${className}`,
+    )
+    .attrs({ "aria-label": name, href })
+    .style({ "--n": String(name.length) })
+    .onMount(POINTER_FOLLOWER)
+    .children(letters);
+};

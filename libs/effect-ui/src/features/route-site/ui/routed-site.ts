@@ -42,13 +42,17 @@ export type RoutedSiteOptions<Route extends RouteValue, Encoded> = Readonly<{
     html: RoutedSiteHtml<Route>,
     route: Route,
   ) => View.Content<RouteMessage<Route>, Router.Services>;
+  transitionTypes?: ((from: Route, to: Route) => readonly string[]) | undefined;
 }>;
+
+const NO_TYPES = (): readonly string[] => [];
 
 /** @stability experimental */
 export const routedSite = <Route extends RouteValue, Encoded>({
   routes,
   head,
   page,
+  transitionTypes = NO_TYPES,
 }: RoutedSiteOptions<Route, Encoded>): RoutedSite<Route> => {
   const message = UiSchema.TaggedEnum({ ChangedRoute: { route: routes } });
   return Html.component({
@@ -58,7 +62,10 @@ export const routedSite = <Route extends RouteValue, Encoded>({
     message,
   }).make({
     init: (step) => ({ route: step.props.route }),
-    update: { ChangedRoute: (step, { route }) => step.set({ route }).viewTransition() },
+    update: {
+      ChangedRoute: (step, { route }) =>
+        step.set({ route }).viewTransition(transitionTypes(step.model.route, route)),
+    },
     subscriptions: ({ model }) => [
       Router.subscription(routes, model.route, (route) => message.ChangedRoute({ route })),
     ],

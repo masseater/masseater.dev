@@ -1,22 +1,29 @@
 import { Effect } from "effect";
 import { Hex } from "effect/encoding";
+import { HttpServerRequest } from "effect/http";
 
 import { clientNetwork } from "#/features/star-songs/model/client-network.ts";
 
 import { StarSite } from "./star-site.server.ts";
 
-const networkOf = (request: Request): string =>
-  clientNetwork(request.headers.get("cf-connecting-ip") ?? "");
+const CLIENT_IP = "cf-connecting-ip";
 
-export const flooded = Effect.fn("stars.flooded")(function* flooded(request: Request) {
+const network = HttpServerRequest.HttpServerRequest.pipe(
+  Effect.map(({ headers }) => clientNetwork(headers[CLIENT_IP] ?? "")),
+);
+
+/** @internal */
+export const flooded = Effect.fn("stars.flooded")(function* flooded() {
   const { STARS_LIMITER } = yield* StarSite;
-  const outcome = yield* Effect.promise(() => STARS_LIMITER.limit({ key: networkOf(request) }));
+  const key = yield* network;
+  const outcome = yield* Effect.promise(() => STARS_LIMITER.limit({ key }));
   return !outcome.success;
 });
 
-export const visitorOf = Effect.fn("stars.visitor")(function* visitorOf(request: Request) {
+/** @internal */
+export const visitorOf = Effect.fn("stars.visitor")(function* visitorOf() {
   const { VISITOR_SALT } = yield* StarSite;
-  const salted = new TextEncoder().encode(`${VISITOR_SALT}:${networkOf(request)}`);
+  const salted = new TextEncoder().encode(`${VISITOR_SALT}:${yield* network}`);
   const digest = yield* Effect.promise(() => crypto.subtle.digest("SHA-256", salted));
   return Hex.encode(new Uint8Array(digest));
 });

@@ -1,0 +1,86 @@
+import type { Html } from "@effect/ui/html";
+import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Array as Arr, Option, pipe } from "effect";
+
+import { entryPath } from "#/entities/entry/index.ts";
+import { TagFilter, tagCounts, withTag } from "#/features/filter-by-tag/index.ts";
+import { listedProjects } from "#/pages/projects/model/listed-projects.ts";
+import type { ListedProject } from "#/pages/projects/model/listed-projects.ts";
+import { AppRoute, sectionMeta } from "#/shared/config/index.ts";
+import { TagList } from "#/shared/ui/index.ts";
+
+const LINK_CLASS = "hover:text-foreground transition-colors";
+
+const BLOG_LABEL = "Blog";
+
+const hrefOf = (tag: Option.Option<string>): string =>
+  AppRoute.print(AppRoute.Projects({ search: { tag: Option.getOrUndefined(tag) } }));
+
+const ProjectMeta = <Msg>({
+  html,
+  project,
+}: Readonly<{ html: Html.H<Msg>; project: ListedProject }>): HtmlElement<Msg, "div"> => {
+  const blogs = pipe(
+    project.blogs,
+    Arr.map((blog) =>
+      html.a.key(blog.slug).class(LINK_CLASS).attr("href", entryPath(blog)).children(BLOG_LABEL),
+    ),
+  );
+  const links = pipe(
+    project.links,
+    Arr.map((link) =>
+      html.a.key(link.href).class(LINK_CLASS).attr("href", link.href).children(link.label),
+    ),
+  );
+  return html.div
+    .class(
+      "font-display text-foreground/50 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs tracking-widest uppercase",
+    )
+    .children(TagList({ html, tags: project.tags }), ...blogs, ...links);
+};
+
+const ProjectItem = <Msg>({
+  html,
+  project,
+}: Readonly<{ html: Html.H<Msg>; project: ListedProject }>): HtmlElement<Msg, "li"> => {
+  const name = html.a
+    .class(
+      "font-display hover:text-foreground/70 shrink-0 self-start text-xl font-light transition-colors sm:w-64",
+    )
+    .attr("href", project.href)
+    .children(project.name);
+  const body = html.div
+    .class("flex min-w-0 flex-col gap-2")
+    .children(
+      html.p.class("text-foreground/70 text-sm").children(project.description),
+      ProjectMeta({ html, project }),
+    );
+  return html.li
+    .key(project.href)
+    .class(
+      "border-foreground/10 flex flex-col gap-2 border-t py-5 sm:flex-row sm:items-baseline sm:gap-8",
+    )
+    .children(name, body);
+};
+
+/** @stability experimental */
+export const ProjectsPage = <Msg>({
+  html,
+  tag,
+}: Readonly<{ html: Html.H<Msg>; tag: Option.Option<string> }>): HtmlElement<Msg, "div"> => {
+  const items = pipe(
+    withTag(tag)(listedProjects),
+    Arr.map((project) => ProjectItem({ html, project })),
+  );
+  return html.div
+    .class("xl:collection-columns flex flex-col gap-8 xl:grid xl:items-start")
+    .attr("data-wide", "")
+    .children(
+      html.h1.class("sr-only").children(sectionMeta.projects.title),
+      TagFilter({ html, activeTag: tag, counts: tagCounts(listedProjects), hrefOf }),
+      html.ul
+        .attr("role", "list")
+        .class("border-foreground/10 min-w-0 border-b xl:col-start-2 xl:row-start-1")
+        .children(items),
+    );
+};

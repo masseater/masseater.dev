@@ -3,7 +3,7 @@ import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Effect, FileSystem, Path } from "effect";
 import { Command, Flag } from "effect/cli";
 
-import { sitemapPaths, sitemapXml } from "#/features/write-sitemap/index.ts";
+import { sitemapPages, sitemapUrl, sitemapXml } from "#/features/write-sitemap/index.ts";
 import pkg from "#package.json" with { type: "json" };
 
 const OUTDIR = "dist/client";
@@ -16,7 +16,15 @@ const write = Effect.fn("build.sitemap")(function* write({
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const entries = yield* fileSystem.readDirectory(OUTDIR, { recursive: true });
-  const xml = yield* sitemapXml({ origin, paths: sitemapPaths(entries) });
+  const urls = yield* Effect.forEach(
+    sitemapPages(entries),
+    (page) =>
+      fileSystem
+        .readFileString(path.join(OUTDIR, page.file))
+        .pipe(Effect.map((html) => sitemapUrl(page, html))),
+    { concurrency: "unbounded" },
+  );
+  const xml = yield* sitemapXml({ origin, urls });
   yield* fileSystem.writeFileString(path.join(OUTDIR, basePath, SITEMAP_FILE), xml);
 });
 

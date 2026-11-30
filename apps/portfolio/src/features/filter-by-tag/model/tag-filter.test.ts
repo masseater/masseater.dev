@@ -18,8 +18,8 @@ const entries = [both, entry("b", ["OSS"]), entry("c", [])];
 describe("tagCounts", () => {
   test("件数の多い順、同数なら名前順に並ぶ", () => {
     expect(tagCounts(entries)).toStrictEqual([
-      { tag: "OSS", count: 2, search: { tag: "OSS" } },
-      { tag: "CI", count: 1, search: { tag: "CI" } },
+      { tag: "OSS", count: 2 },
+      { tag: "CI", count: 1 },
     ]);
   });
 });

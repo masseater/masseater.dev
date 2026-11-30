@@ -1,14 +1,17 @@
-import { Array, Option, String as Str, pipe } from "effect";
+import { Array as Arr, Option, String as Str, pipe } from "effect";
 
-import { internalSections, sectionPath } from "#/shared/config/index.ts";
+import { AppRoute, internalSections, sectionPath } from "#/shared/config/index.ts";
+import type { AppRouteValue } from "#/shared/config/index.ts";
 
-const sectionPaths = pipe(internalSections, Array.map(sectionPath));
+const sectionPaths = pipe(internalSections, Arr.map(sectionPath));
 
-const sectionIndex = (pathname: string): Option.Option<number> =>
-  Array.findFirstIndex(
+const sectionIndex = (route: AppRouteValue): Option.Option<number> => {
+  const pathname = AppRoute.printPath(route);
+  return Arr.findFirstIndex(
     sectionPaths,
     (path) => pathname === path || Str.startsWith(`${path}/`)(pathname),
   );
+};
 
 const direction = (from: number, to: number): string => {
   if (to > from) {
@@ -20,19 +23,9 @@ const direction = (from: number, to: number): string => {
   return "drift";
 };
 
-const fromIndex = (
-  location: Readonly<{ pathname: string }> | null | undefined,
-): Option.Option<number> =>
-  Option.flatMap(Option.fromNullishOr(location), ({ pathname }) => sectionIndex(pathname));
-
-export const transitionTypes = ({
-  fromLocation,
-  toLocation,
-}: Readonly<{
-  fromLocation?: Readonly<{ pathname: string }>;
-  toLocation: Readonly<{ pathname: string }>;
-}>): string[] =>
-  Option.match(Option.all([fromIndex(fromLocation), sectionIndex(toLocation.pathname)]), {
+/** @stability experimental */
+export const transitionTypes = (from: AppRouteValue, to: AppRouteValue): readonly string[] =>
+  Option.match(Option.all([sectionIndex(from), sectionIndex(to)]), {
     onNone: () => ["drift"],
-    onSome: ([from, to]) => [direction(from, to)],
+    onSome: ([before, after]) => [direction(before, after)],
   });
