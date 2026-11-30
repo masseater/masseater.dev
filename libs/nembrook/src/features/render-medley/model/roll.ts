@@ -3,8 +3,8 @@ import { Array as Arr, Schema, pipe } from "effect";
 import { STEPS_PER_BAR } from "#/entities/song/index.ts";
 
 import type { Plan } from "./plan.ts";
-import { TRACKS } from "./score.ts";
-import type { PlannedNote } from "./score.ts";
+import { DRUM_PARTS, TRACKS } from "./score.ts";
+import type { DrumPart, PlannedNote } from "./score.ts";
 import { NONE, ONE } from "./units.ts";
 
 export const RollSchema = Schema.Struct({
@@ -20,7 +20,7 @@ const DRUM_WIDTH = 0.08;
 const MIN_WIDTH = 0.04;
 const DECIMALS = 100;
 
-const DRUM_ROWS = ["Cymbal", "Open Hat", "Hat", "Hat 16", "Clap", "Snare", "Kick"] as const;
+const DRUM_ROWS: readonly DrumPart[] = Arr.reverse(DRUM_PARTS);
 
 const rounded = (value: number): number => Math.round(value * DECIMALS) / DECIMALS;
 
