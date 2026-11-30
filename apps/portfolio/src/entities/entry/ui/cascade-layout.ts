@@ -1,46 +1,40 @@
-import { Position } from "@xyflow/react";
-import type { Edge, Node, NodeHandle } from "@xyflow/react";
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
-import type { CSSProperties } from "react";
 
-import {
-  cascadeLinks,
-  cascadeNodes,
-  linkDirection,
-  roundOf,
-  stages,
-  stopDelays,
-} from "#/entities/entry/model/cascade.ts";
+import { cascadeNodes, linkDirection, stages, stopDelays } from "#/entities/entry/model/cascade.ts";
 import type {
   CascadeLink,
   CascadeNode,
   CascadeState,
   Column,
-  LinkDirection,
   StopDelays,
 } from "#/entities/entry/model/cascade.ts";
 
 import {
+  FLOW_HEIGHT,
   ROW_HEIGHT,
   STAGE_HEADER,
   STAGE_WIDTH,
-  TOP,
   stageHeight,
   stageTops,
 } from "./cascade-frame.ts";
 
 export type Status = "running" | "stopped";
 
-export type ServiceData = Readonly<{
-  label: string;
-  detail: string;
+export type Box = Readonly<{ x: number; y: number; width: number; height: number }>;
+
+export type StageBox = Readonly<{ id: string; label: string; box: Box }>;
+
+export type ServiceBox = Readonly<{ node: CascadeNode; box: Box; status: Status; delay: number }>;
+
+export type Point = Readonly<{ x: number; y: number }>;
+
+export type EdgeShape = Readonly<{
+  link: CascadeLink;
+  path: string;
+  label: Point;
   status: Status;
-  round: number;
+  delay: number;
 }>;
-
-export type ServiceNode = Node<ServiceData, "service">;
-
-export type StageNode = Node<Readonly<{ label: string }>, "stage">;
 
 const NODE_WIDTH = 160;
 
@@ -48,137 +42,140 @@ const NODE_HEIGHT = 56;
 
 const HALF = 2;
 
-const HANDLE_SIZE = 1;
+const PERCENT = 100;
+
+const CORNER = 8;
 
 const NO_DELAY = 0;
 
+const ORIGIN = 0;
+
 const columnX = { left: 16, right: 276 } as const satisfies Record<Column, number>;
 
-const handles: NodeHandle[] = [
-  {
-    id: "r",
-    type: "source",
-    position: Position.Right,
-    x: NODE_WIDTH,
-    y: NODE_HEIGHT / HALF,
-    width: HANDLE_SIZE,
-    height: HANDLE_SIZE,
-  },
-  {
-    id: "b",
-    type: "source",
-    position: Position.Bottom,
-    x: NODE_WIDTH / HALF,
-    y: NODE_HEIGHT,
-    width: HANDLE_SIZE,
-    height: HANDLE_SIZE,
-  },
-  {
-    id: "l",
-    type: "target",
-    position: Position.Left,
-    x: TOP,
-    y: NODE_HEIGHT / HALF,
-    width: HANDLE_SIZE,
-    height: HANDLE_SIZE,
-  },
-  {
-    id: "t",
-    type: "target",
-    position: Position.Top,
-    x: NODE_WIDTH / HALF,
-    y: TOP,
-    width: HANDLE_SIZE,
-    height: HANDLE_SIZE,
-  },
-];
+const stageTopOf = (stage: string): number =>
+  pipe(
+    stages,
+    Arr.findFirstIndex(({ id }) => id === stage),
+    Option.flatMap((index) => Arr.get(stageTops, index)),
+    Option.getOrElse(() => ORIGIN),
+  );
 
-const handlesOf = {
-  down: { sourceHandle: "b", targetHandle: "t" },
-  across: { sourceHandle: "r", targetHandle: "l" },
-  "down-across": { sourceHandle: "b", targetHandle: "l" },
-} as const satisfies Record<
-  LinkDirection,
-  Readonly<{ sourceHandle: string; targetHandle: string }>
->;
-
-const stageNodes: readonly StageNode[] = pipe(
-  stages,
-  Arr.zip(stageTops),
-  Arr.map(([stage, top]) => ({
-    id: stage.id,
-    type: "stage" as const,
-    position: { x: TOP, y: top },
-    width: STAGE_WIDTH,
-    height: stageHeight(stage.rows),
-    focusable: false,
-    data: { label: stage.label },
-  })),
-);
+const boxOf = (node: CascadeNode): Box => ({
+  x: columnX[node.column],
+  y: stageTopOf(node.stage) + STAGE_HEADER + node.row * ROW_HEIGHT,
+  width: NODE_WIDTH,
+  height: NODE_HEIGHT,
+});
 
 const delayOf = (delays: StopDelays, id: string): Option.Option<number> => Rec.get(delays, id);
 
 const statusOf = (delay: Option.Option<number>): Status =>
   Option.match(delay, { onNone: () => "running", onSome: () => "stopped" });
 
-const delayMsOf = (delay: Option.Option<number>): number => Option.getOrElse(delay, () => NO_DELAY);
+const percent = (value: number, total: number): string => `${(value / total) * PERCENT}%`;
 
-const delayStyle = (delay: Option.Option<number>): CSSProperties => ({
-  "--cascade-delay": `${delayMsOf(delay)}ms`,
+/** @stability experimental */
+export const placement = ({ x, y, width, height }: Box): Readonly<Record<string, string>> => ({
+  left: percent(x, STAGE_WIDTH),
+  top: percent(y, FLOW_HEIGHT),
+  width: percent(width, STAGE_WIDTH),
+  height: percent(height, FLOW_HEIGHT),
 });
 
-const serviceNode =
-  (delays: StopDelays, round: number) =>
-  (node: CascadeNode): ServiceNode => {
-    const delay = delayOf(delays, node.id);
-    return {
-      id: node.id,
-      type: "service",
-      parentId: node.stage,
-      extent: "parent",
-      position: { x: columnX[node.column], y: STAGE_HEADER + node.row * ROW_HEIGHT },
-      width: NODE_WIDTH,
-      height: NODE_HEIGHT,
-      handles,
-      focusable: false,
-      style: { pointerEvents: "all", ...delayStyle(delay) },
-      data: {
-        label: node.label,
-        detail: node.detail,
+/** @stability experimental */
+export const stageBoxes: readonly StageBox[] = pipe(
+  stages,
+  Arr.zip(stageTops),
+  Arr.map(([stage, top]) => ({
+    id: stage.id,
+    label: stage.label,
+    box: { x: ORIGIN, y: top, width: STAGE_WIDTH, height: stageHeight(stage.rows) },
+  })),
+);
+
+/** @stability experimental */
+export const serviceBoxes = (state: CascadeState): readonly ServiceBox[] => {
+  const delays = stopDelays(state);
+  return pipe(
+    cascadeNodes,
+    Arr.map((node) => {
+      const delay = delayOf(delays, node.id);
+      return {
+        node,
+        box: boxOf(node),
         status: statusOf(delay),
-        round,
-      },
-    };
-  };
-
-export type EdgeClasses = Readonly<Record<Status, string>>;
-
-const edgeOf =
-  (delays: StopDelays, round: number, classes: EdgeClasses) =>
-  (link: CascadeLink): Edge => {
-    const delay = delayOf(delays, link.source);
-    return {
-      id: `${link.source}-${link.target}-${round}`,
-      source: link.source,
-      target: link.target,
-      ...handlesOf[linkDirection(link)],
-      type: "smoothstep",
-      label: link.label,
-      markerEnd: { type: "arrowclosed", width: 16, height: 16 },
-      focusable: false,
-      className: classes[statusOf(delay)],
-      style: delayStyle(delay),
-    };
-  };
-
-export const nodesOf = (state: CascadeState): Node[] => {
-  const toNode = serviceNode(stopDelays(state), roundOf(state));
-  return [...stageNodes, ...pipe(cascadeNodes, Arr.map(toNode))];
+        delay: Option.getOrElse(delay, () => NO_DELAY),
+      };
+    }),
+  );
 };
 
-export const edgesOf =
-  (classes: EdgeClasses) =>
-  (state: CascadeState): Edge[] => {
-    const toEdge = edgeOf(stopDelays(state), roundOf(state), classes);
-    return pipe(cascadeLinks, Arr.map(toEdge));
+const nodeBox = (id: string): Option.Option<Box> =>
+  pipe(
+    cascadeNodes,
+    Arr.findFirst((node) => node.id === id),
+    Option.map(boxOf),
+  );
+
+const bottom = ({ x, y, width, height }: Box): Point => ({ x: x + width / HALF, y: y + height });
+
+const top = ({ x, y, width }: Box): Point => ({ x: x + width / HALF, y });
+
+const right = ({ x, y, width, height }: Box): Point => ({ x: x + width, y: y + height / HALF });
+
+const left = ({ x, y, height }: Box): Point => ({ x, y: y + height / HALF });
+
+const middle = (from: Point, to: Point): Point => ({
+  x: (from.x + to.x) / HALF,
+  y: (from.y + to.y) / HALF,
+});
+
+type Route = Readonly<{ path: string; label: Point }>;
+
+const straight = (from: Point, to: Point): Route => ({
+  path: `M${from.x},${from.y}L${to.x},${to.y}`,
+  label: middle(from, to),
+});
+
+const bent = (from: Point, to: Point): Route => ({
+  path: `M${from.x},${from.y}V${to.y - CORNER}Q${from.x},${to.y} ${from.x + CORNER},${to.y}H${to.x}`,
+  label: { x: from.x, y: middle(from, to).y },
+});
+
+const routeOf = (link: CascadeLink, source: Box, target: Box): Route => {
+  const direction = linkDirection(link);
+  if (direction === "down") {
+    return straight(bottom(source), top(target));
+  }
+  if (direction === "across") {
+    return straight(right(source), left(target));
+  }
+  return bent(bottom(source), left(target));
+};
+
+const edgeShape =
+  (delays: StopDelays) =>
+  (link: CascadeLink): Option.Option<EdgeShape> =>
+    pipe(
+      Option.all([nodeBox(link.source), nodeBox(link.target)]),
+      Option.map(([source, target]) => {
+        const delay = delayOf(delays, link.source);
+        return {
+          link,
+          ...routeOf(link, source, target),
+          status: statusOf(delay),
+          delay: Option.getOrElse(delay, () => NO_DELAY),
+        };
+      }),
+    );
+
+/** @stability experimental */
+export const edgeShapes =
+  (links: readonly CascadeLink[]) =>
+  (state: CascadeState): readonly EdgeShape[] => {
+    const toShape = edgeShape(stopDelays(state));
+    return pipe(
+      links,
+      Arr.flatMap((link) => Option.toArray(toShape(link))),
+    );
   };

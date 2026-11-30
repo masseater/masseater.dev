@@ -1,17 +1,27 @@
-export type StarState =
-  | Readonly<{ status: "found"; count: number; starred: boolean }>
-  | Readonly<{ status: "missing" }>;
+import { Schema } from "effect";
 
-export type StarView =
-  | Readonly<{ status: "pending"; count: number }>
-  | Exclude<StarState, Readonly<{ status: "missing" }>>;
+/** @stability experimental */
+export const StarsSchema = Schema.Union([
+  Schema.Struct({ status: Schema.Literal("found"), count: Schema.Int, starred: Schema.Boolean }),
+  Schema.Struct({ status: Schema.Literal("missing") }),
+]);
 
-const PENDING: StarView = { status: "pending", count: 0 };
+/** @stability experimental */
+export type StarState = typeof StarsSchema.Type;
 
-export const starView = (
-  stars: StarState | undefined,
-): StarView | Readonly<{ status: "missing" }> => stars ?? PENDING;
+/** @stability experimental */
+export const CountsSchema = Schema.Union([
+  Schema.Struct({
+    status: Schema.Literal("found"),
+    counts: Schema.Record(Schema.String, Schema.Int),
+  }),
+  Schema.Struct({ status: Schema.Literal("missing") }),
+]);
 
+/** @stability experimental */
+export type CountsState = typeof CountsSchema.Type;
+
+/** @stability experimental */
 export const toggleStar =
   (starred: boolean) =>
   (current: StarState): StarState => {

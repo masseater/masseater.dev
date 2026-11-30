@@ -1,7 +1,6 @@
-@import "@masseater.dev/ui/styles.css";
-@import "@masseater.dev/ui/theme.css";
+@import "@masseater.dev/effect-ui/site.css";
 @import "@masseater.dev/entry-markdown/styles.css";
-@import "@xyflow/react/dist/base.css";
+@import "@masseater.dev/tactics-base/styles.css";
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
@@ -243,6 +242,15 @@
   initial-value: 0;
 }
 
+@keyframes home-loading {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
 @keyframes entry-title-out {
   0%,
   85% {
@@ -316,33 +324,39 @@
 }
 
 .cascade-failure {
-  aspect-ratio: var(--cascade-aspect);
-  --xy-background-pattern-color: var(--border);
-  --xy-edge-stroke: var(--muted-foreground);
-  --xy-edge-label-background-color: var(--background);
-  --xy-edge-label-color: var(--muted-foreground);
+  container-type: inline-size;
   --cascade-ok: oklch(0.72 0.17 150);
+  --cascade-grid: 5.31cqw;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: var(--cascade-grid) var(--cascade-grid);
 }
 
 .cascade-edge {
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-width: 1;
+}
+
+.cascade-arrow {
+  fill: context-stroke;
+}
+
+.cascade-edge-label {
   font-size: 10.5px;
-}
-
-.cascade-edge text {
   fill: var(--muted-foreground);
-}
-
-.cascade-edge rect {
-  fill: var(--background);
+  stroke: var(--background);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
 }
 
 .cascade-service {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  width: 100%;
-  height: 100%;
-  padding: 0 0.75rem;
+  gap: 2.2cqw;
+  padding: 0 2.65cqw;
   border: 1px solid var(--border);
   border-radius: 0.625rem;
   background: var(--card);
@@ -358,8 +372,8 @@
 
 .cascade-lamp {
   flex: none;
-  width: 0.625rem;
-  height: 0.625rem;
+  width: 2.2cqw;
+  height: 2.2cqw;
   border-radius: 9999px;
   background: var(--cascade-ok);
   box-shadow: 0 0 0 3px color-mix(in oklch, var(--cascade-ok) 25%, transparent);
@@ -373,7 +387,7 @@
   animation: cascade-lamp-stop 400ms ease-out var(--cascade-delay) both;
 }
 
-.cascade-edge-stopped path:first-of-type {
+.cascade-edge-stopped {
   animation:
     cascade-edge-stop 400ms ease-out var(--cascade-delay) both,
     cascade-edge-flow 600ms linear var(--cascade-delay) infinite;
@@ -422,7 +436,7 @@
     animation: cascade-lamp-stop 0s both;
   }
 
-  .cascade-edge-stopped path:first-of-type {
+  .cascade-edge-stopped {
     animation: cascade-edge-stop 0s both;
   }
 

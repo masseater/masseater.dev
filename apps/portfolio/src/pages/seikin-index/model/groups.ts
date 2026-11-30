@@ -3,8 +3,10 @@ import { Array as Arr, Record as Rec, pipe } from "effect";
 import { techniqueList } from "#/entities/technique/index.ts";
 import type { Article, Technique } from "#/entities/technique/index.ts";
 
+/** @stability experimental */
 export type Group = Readonly<{ name: string; techniques: readonly Technique[] }>;
 
+/** @stability experimental */
 export const groupsOf = (article: Article): readonly Group[] =>
   pipe(
     techniqueList,

@@ -38,7 +38,9 @@ export { RouteLink } from "#/shared/ui/route-link.ts";
 /** @stability experimental */
 export type { RouteLinkOptions } from "#/shared/ui/route-link.ts";
 /** @stability experimental */
-export { SiteStage } from "#/shared/ui/site-stage.ts";
+export { SiteStage, Stage } from "#/shared/ui/site-stage.ts";
+/** @stability experimental */
+export { WavyName } from "#/shared/ui/wavy-name.ts";
 /** @stability experimental */
 export { routedSite } from "#/features/route-site/index.ts";
 /** @stability experimental */
@@ -82,3 +84,5 @@ export type {
 export type { HtmlElement, SvgIconElement, VoidHtmlElement } from "#/shared/lib/element-types.ts";
 /** @stability experimental */
 export { withHttpClient } from "#/shared/lib/with-http-client.ts";
+/** @stability experimental */
+export { untilUnmount } from "#/shared/lib/until-unmount.ts";

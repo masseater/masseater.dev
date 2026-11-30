@@ -1,15 +1,11 @@
-import { Array, Effect, Option, Order, Record as Rec, Schema, pipe } from "effect";
+import { Array as Arr, Effect, Order, Record as Rec, Schema, pipe } from "effect";
+import type { Option } from "effect";
 
 import { CategorySchema } from "#/entities/entry/model/category.ts";
 import type { Category } from "#/entities/entry/model/category.ts";
 import { contentLocation } from "#/entities/entry/model/content.ts";
 import { Frontmatter } from "#/entities/entry/model/entry.ts";
-import type {
-  CollectionResult,
-  Entry,
-  EntryResult,
-  Missing,
-} from "#/entities/entry/model/entry.ts";
+import type { Entry } from "#/entities/entry/model/entry.ts";
 
 const decodeFrontmatter = Schema.decodeUnknownEffect(Frontmatter);
 
@@ -72,50 +68,38 @@ const frontmatters = (): Record<string, unknown> =>
 const isVisible = ({ status }: Readonly<Pick<Entry, "status">>): boolean =>
   import.meta.env.DEV || status !== "draft";
 
+/** @stability experimental */
 export const allEntries: Effect.Effect<readonly Entry[], Schema.SchemaError> = Effect.suspend(() =>
   Effect.forEach(Rec.toEntries(frontmatters()), decodeEntry, { concurrency: 1 }),
 ).pipe(
   Effect.map((entries) =>
     pipe(
       entries,
-      Array.filter(isVisible),
-      Array.sortWith(({ date }) => date, Order.flip(Order.String)),
+      Arr.filter(isVisible),
+      Arr.sortWith(({ date }) => date, Order.flip(Order.String)),
     ),
   ),
 );
 
-const missing: Effect.Effect<Missing> = Effect.succeed({ status: "missing" });
+/** @stability experimental */
+export const entries: readonly Entry[] = pipe(allEntries, Effect.orDie, Effect.runSync);
 
-export const collectionOf = (
-  category: string,
-): Effect.Effect<CollectionResult, Schema.SchemaError> =>
-  Option.match(decodeCategory(category), {
-    onNone: (): Effect.Effect<CollectionResult> => missing,
-    onSome: (found) =>
-      allEntries.pipe(
-        Effect.map((entries) => ({
-          status: "found",
-          category: found,
-          entries: pipe(
-            entries,
-            Array.filter((entry) => entry.category === found),
-          ),
-        })),
-      ),
-  });
+/** @stability experimental */
+export const categoryOf = (category: string): Option.Option<Category> => decodeCategory(category);
 
-const found = (entry: Entry): Effect.Effect<EntryResult> =>
-  Effect.succeed({ status: "found", entry });
+/** @stability experimental */
+export const collectionOf = (category: Category): readonly Entry[] =>
+  pipe(
+    entries,
+    Arr.filter((entry) => entry.category === category),
+  );
 
+/** @stability experimental */
 export const entryOf = ({
   category,
   slug,
-}: Readonly<{ category: string; slug: string }>): Effect.Effect<EntryResult, Schema.SchemaError> =>
-  allEntries.pipe(
-    Effect.flatMap((entries) =>
-      Option.match(
-        Array.findFirst(entries, (entry) => entry.category === category && entry.slug === slug),
-        { onNone: (): Effect.Effect<EntryResult> => missing, onSome: found },
-      ),
-    ),
+}: Readonly<{ category: string; slug: string }>): Option.Option<Entry> =>
+  pipe(
+    entries,
+    Arr.findFirst((entry) => entry.category === category && entry.slug === slug),
   );

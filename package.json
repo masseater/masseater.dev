@@ -39,14 +39,7 @@
   },
   "intent": {
     "skills": [
-      "@tanstack/devtools",
-      "@tanstack/devtools-event-client",
-      "@tanstack/match-sorter-utils",
-      "@tanstack/router-core",
-      "@tanstack/start-client-core",
-      "@tanstack/virtual-file-routes",
-      "@tanstack/router-plugin",
-      "@tanstack/start-server-core"
+      "@tanstack/router-core"
     ]
   }
 }

@@ -12,10 +12,10 @@ export default defineConfig({
   run: {
     tasks: {
       ...alchemyTasks,
-      "deploy:production": {
-        ...deployCheckedBy({ stage: "prod", checks: [rejectsUnauthenticated(MCP_URL)] }),
-        dependsOn: ["sundries#deploy:production"],
-      },
+      "deploy:production": deployCheckedBy({
+        stage: "prod",
+        checks: [rejectsUnauthenticated(MCP_URL)],
+      }),
     },
   },
   plugins: [lapse()],

@@ -1,4 +1,3 @@
-export { feedResponse } from "./api/feed.server.ts";
 export { categories, categoryMeta } from "./model/category.ts";
 export type { Category } from "./model/category.ts";
 export { Frontmatter, entryOgImagePath } from "./model/entry.ts";

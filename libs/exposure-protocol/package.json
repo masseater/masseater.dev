@@ -2,7 +2,7 @@
   "name": "@masseater.dev/exposure-protocol",
   "version": "0.0.0",
   "private": true,
-  "description": "Types and tags exposure-check, the credential broker, sundries, holon-mcp and the stacks use to exchange found exposures, notices and public declarations.",
+  "description": "Types and tags exposure-check, the credential broker, holon-mcp and the stacks use to exchange found exposures, requests to Claude and public declarations.",
   "type": "module",
   "imports": {
     "#/*": "./src/*"

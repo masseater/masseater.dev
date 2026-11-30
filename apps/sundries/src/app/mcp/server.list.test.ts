@@ -50,12 +50,12 @@ it.effect("the sundries server answers requests with its skills attached", () =>
   }),
 );
 
-it.effect("the one server the portal lists serves the tools that routines and threads call", () =>
+it.effect("the server serves the credential tools that threads call", () =>
   Effect.gen(function* routineTools() {
     const bindings = yield* unbound;
     const { text } = yield* listed(sundriesFactory(() => registerTools(bindings)));
     const missing = Arr.filter(
-      ["take_claude_requests", "reply_to_request", "send_to_claude", "get_access_token"],
+      ["get_access_token", "join_tailnet"],
       (name) => !Str.includes(`"${name}"`)(text),
     );
     expect(missing).toStrictEqual([]);

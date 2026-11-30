@@ -1,1 +1,1 @@
-export { sitemapPaths, sitemapXml } from "./model/sitemap.ts";
+export { sitemapPages, sitemapUrl, sitemapXml } from "./model/sitemap.ts";

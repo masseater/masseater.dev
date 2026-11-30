@@ -3,11 +3,6 @@ import type { McpServer, McpServerFactory } from "@modelcontextprotocol/server";
 
 const SUNDRIES_BODY = `# Using the sundries tools
 
-## Claude requests
-
-- Call \`send_to_claude\` to hand work to the owner's Claude Code project. It returns an id. Read the answer later with \`list_claude_replies\`; do not wait for it in the same turn.
-- The schedules live on the holon server. Its \`list_schedules\` shows them with their next and last runs.
-
 ## Writing for the owner
 
 - Call \`list_sashi_references\` before making something for the owner, to see what they point at.
@@ -28,8 +23,7 @@ const SUNDRIES_BODY = `# Using the sundries tools
 const sundriesSkills = skillCatalog([
   {
     name: "using-sundries",
-    description:
-      "How to use the sundries tools: Claude requests, references, analytics, slides and credentials",
+    description: "How to use the sundries tools: references, analytics, slides and credentials",
     body: SUNDRIES_BODY,
   },
 ]);

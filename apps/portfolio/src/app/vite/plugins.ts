@@ -1,15 +1,12 @@
+import { plugin as effectUi } from "@effect/ui/html/HtmlServerVite";
+import { effectUiMarkdownPlugin } from "@masseater.dev/entry-markdown/vite";
 import tailwindcss from "@tailwindcss/vite";
-import { devtools } from "@tanstack/devtools-vite";
-import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import viteReact from "@vitejs/plugin-react";
-import rsc from "@vitejs/plugin-rsc";
 import type { Plugin, PluginOption } from "vite-plus";
 
+import { remarkSitePlugins } from "#/app/vite/markdown/remark-plugins.ts";
 import { seikinTechniques } from "#/app/vite/seikin/seikin-techniques.ts";
 
 import { clientAssets } from "./client-assets.ts";
-import { formats } from "./formats.ts";
-import { pages, sitemap, withLastmod } from "./prerender.ts";
 
 const nodeDependenciesInTests = (): Plugin => ({
   name: "portfolio:node-dependencies-in-tests",
@@ -23,29 +20,10 @@ const nodeDependenciesInTests = (): Plugin => ({
 });
 
 export const portfolioPlugins = (): PluginOption[] => [
-  devtools(),
   ...seikinTechniques(),
-  ...formats(),
+  effectUiMarkdownPlugin(remarkSitePlugins),
   tailwindcss(),
   ...clientAssets(),
-  tanstackStart({
-    srcDirectory: "src/app",
-    rsc: { enabled: true },
-    prerender: {
-      enabled: true,
-      crawlLinks: true,
-      autoSubfolderIndex: false,
-      onSuccess: withLastmod,
-    },
-    pages,
-    sitemap,
-    spa: {
-      enabled: true,
-      maskPath: "/404",
-      prerender: { outputPath: "/404", crawlLinks: false },
-    },
-  }),
-  rsc(),
-  viteReact({ include: /\.(?:md|tsx?)$/u }),
+  effectUi({ entry: "/src/app/entry.server.ts" }),
   nodeDependenciesInTests(),
 ];
