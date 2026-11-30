@@ -10,6 +10,7 @@
   },
   "bin": {
     "render-medley": "./bin/render-medley.ts",
+    "trim-soundfont": "./bin/trim-soundfont.ts",
     "write-songbook": "./bin/write-songbook.ts"
   },
   "type": "module",

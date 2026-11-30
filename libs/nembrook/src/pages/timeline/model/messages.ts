@@ -41,6 +41,9 @@ export const TimelinePageModel = Schema.Struct({
   drag: Drag,
   memoFor: Schema.String,
   memo: Schema.String,
+  building: Schema.Boolean,
+  note: Schema.String,
+  problems: Schema.Array(Schema.String),
 });
 
 /** @stability experimental */
@@ -55,6 +58,9 @@ export const TimelinePageMessage = UiSchema.TaggedEnum({
   CompletedAddBlock: { ids: Schema.Array(Schema.String) },
   ClickedAddLayer: {},
   ClickedPlayAll: {},
+  ClickedPlayMidi: {},
+  RenderedMidi: { key: Schema.String, problems: Schema.Array(Schema.String) },
+  FailedMidi: { reason: Schema.String },
   ClickedBar: { bar: Schema.Int },
   PressedBlock: { ...ID, ...POINT, button: Schema.Int },
   MovedPointer: POINT,
@@ -82,6 +88,8 @@ export const TimelinePageEvents = UiSchema.TaggedEnum({ Selected: { selection: S
 export type Markup = Html.H<TimelineMessage>;
 
 export const TIMELINE = "timeline";
+
+export const TIMELINE_MIDI = "timeline-midi";
 
 export const PROTOTYPE = "prototype";
 

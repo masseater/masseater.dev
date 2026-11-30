@@ -1,4 +1,4 @@
-import { Effect, Option, Schema } from "effect";
+import { Array as Arr, Duration, Effect, Option, Schema } from "effect";
 import {
   BasicMIDI,
   SoundBankLoader,
@@ -10,11 +10,15 @@ import type { BasicSoundBank } from "spessasynth_core";
 
 import { buildMidi, midiBytes } from "#/features/render-medley/api/build-midi.ts";
 import { MASTER_LIMITER, limit } from "#/features/render-medley/lib/limiter.ts";
+import type { Channel, Stereo } from "#/features/render-medley/lib/limiter.ts";
 import type { Plan } from "#/features/render-medley/model/plan.ts";
 
-const SAMPLE_RATE = 44_100;
+export const SAMPLE_RATE = 44_100;
 const TAIL_SECONDS = 3;
 const BLOCK = 128;
+const SLICE_BLOCKS = 344;
+const PAUSE_MILLIS = 1;
+const ONE = 1;
 const NONE = 0;
 const MASTER = "Main_Output";
 
@@ -25,8 +29,6 @@ export class RenderFailed extends taggedError<RenderFailed, { readonly brand: un
   { reason: Schema.String },
   { identifier: "RenderFailed" },
 ) {}
-
-type Stereo = readonly [Float32Array, Float32Array];
 
 export interface Rendered {
   readonly name: string;
@@ -56,26 +58,59 @@ const startSequencer = (synth: SpessaSynthProcessor, midi: BasicMIDI): SpessaSyn
   return sequencer;
 };
 
+interface Target {
+  readonly synth: SpessaSynthProcessor;
+  readonly sequencer: SpessaSynthSequencer;
+  readonly left: Channel;
+  readonly right: Channel;
+}
+
+const writeSlice = (target: Target, from: number): void => {
+  const { synth, sequencer, left, right } = target;
+  const end = Math.min(left.length, from + SLICE_BLOCKS * BLOCK);
+  for (let done = from; done < end; done += BLOCK) {
+    sequencer.processTick();
+    synth.process(left, right, done, Math.min(BLOCK, end - done));
+  }
+};
+
+const sliced = (target: Target, slice: number): Effect.Effect<void, RenderFailed> =>
+  Effect.try({
+    try: () => {
+      writeSlice(target, slice * SLICE_BLOCKS * BLOCK);
+    },
+    catch: failure,
+  });
+
+const pause = Effect.sleep(Duration.millis(PAUSE_MILLIS));
+
 const fill = (
   synth: SpessaSynthProcessor,
   sequencer: SpessaSynthSequencer,
   count: number,
-): Stereo => {
-  const left = new Float32Array(count);
-  const right = new Float32Array(count);
-  for (let done = NONE; done < count; done += BLOCK) {
-    sequencer.processTick();
-    synth.process(left, right, done, Math.min(BLOCK, count - done));
-  }
-  return [left, right];
-};
+): Effect.Effect<Stereo, RenderFailed> =>
+  Effect.gen(function* fillSlices() {
+    const target = {
+      synth,
+      sequencer,
+      left: new Float32Array(count),
+      right: new Float32Array(count),
+    };
+    const slices = Math.ceil(count / (SLICE_BLOCKS * BLOCK));
+    yield* Effect.forEach(
+      Arr.range(NONE, slices - ONE),
+      (slice) => sliced(target, slice).pipe(Effect.andThen(pause)),
+      { concurrency: ONE, discard: true },
+    );
+    return [target.left, target.right] as const;
+  });
 
 const play = (bank: BasicSoundBank, midi: BasicMIDI): Effect.Effect<Stereo, RenderFailed> =>
   Effect.gen(function* playMidi() {
     const synth = yield* startSynth(bank);
     const sequencer = startSequencer(synth, midi);
     const count = Math.ceil(SAMPLE_RATE * (midi.duration + TAIL_SECONDS));
-    return yield* Effect.try({ try: () => fill(synth, sequencer, count), catch: failure });
+    return yield* fill(synth, sequencer, count);
   });
 
 export const loadBank = (soundFont: Uint8Array): Effect.Effect<BasicSoundBank, RenderFailed> =>
@@ -84,20 +119,37 @@ export const loadBank = (soundFont: Uint8Array): Effect.Effect<BasicSoundBank, R
     catch: failure,
   });
 
+export interface Mixed {
+  readonly name: string;
+  readonly midi: Uint8Array;
+  readonly stereo: Stereo;
+}
+
+export const mixMedley = (
+  plan: Plan,
+  bank: BasicSoundBank,
+  only: Option.Option<string>,
+): Effect.Effect<Mixed, RenderFailed> =>
+  Effect.gen(function* mixOne() {
+    const bytes = midiBytes(buildMidi(plan, only));
+    const midi = BasicMIDI.fromArrayBuffer(arrayBufferOf(bytes));
+    const played = yield* play(bank, midi);
+    return {
+      name: Option.getOrElse(only, () => MASTER),
+      midi: bytes,
+      stereo: limit(played, MASTER_LIMITER),
+    };
+  }).pipe(Effect.withSpan("medley.render"));
+
 export const renderMedley = (
   plan: Plan,
   bank: BasicSoundBank,
   only: Option.Option<string>,
 ): Effect.Effect<Rendered, RenderFailed> =>
-  Effect.gen(function* renderOne() {
-    const bytes = midiBytes(buildMidi(plan, only));
-    const midi = BasicMIDI.fromArrayBuffer(arrayBufferOf(bytes));
-    const played = yield* play(bank, midi);
-    const limited = limit(played, MASTER_LIMITER);
-    const wav = audioToWav([...limited], SAMPLE_RATE, { normalizeAudio: false });
-    return {
-      name: Option.getOrElse(only, () => MASTER),
-      midi: bytes,
-      wav: new Uint8Array(wav),
-    };
-  }).pipe(Effect.withSpan("medley.render"));
+  mixMedley(plan, bank, only).pipe(
+    Effect.map(({ name, midi, stereo }) => ({
+      name,
+      midi,
+      wav: new Uint8Array(audioToWav([...stereo], SAMPLE_RATE, { normalizeAudio: false })),
+    })),
+  );

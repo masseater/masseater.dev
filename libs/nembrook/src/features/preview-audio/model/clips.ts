@@ -55,7 +55,7 @@ const cut = ({ song, stem, bar, bars, shift, at, gain, bpm }: Piece): AnyClip =>
 };
 
 const byStart = Order.mapInput(Order.Number, (clip: AnyClip) =>
-  Clip.match(clip, { Cut: (found) => found.at, File: () => NONE }),
+  Clip.match(clip, { Cut: (found) => found.at, File: () => NONE, Rendered: () => NONE }),
 );
 
 const stemOf = (layer: number): Pick<Piece, "gain" | "stem"> => {
@@ -189,3 +189,9 @@ export const auditionClips = ({
 
 /** @stability experimental */
 export const fileClips = (url: string): readonly AnyClip[] => [Clip.File({ url })];
+
+/** @stability experimental */
+export const renderedClips = ({
+  key,
+  from,
+}: Readonly<{ key: string; from: number }>): readonly AnyClip[] => [Clip.Rendered({ key, from })];

@@ -1,17 +1,21 @@
+import { Command } from "@effect/ui";
 import { Boolean as Bool, Option, pipe } from "effect";
 import { AsyncResult } from "effect/reactivity";
 
-import { totalBars } from "#/entities/project/index.ts";
+import { barsToSeconds, totalBars } from "#/entities/project/index.ts";
 import {
   StopPlayback,
   TogglePlayback,
   isActive,
+  renderedClips,
   timelineClips,
 } from "#/features/preview-audio/index.ts";
+import { RenderMidi } from "#/features/render-medley/index.ts";
 import { deskOf } from "#/widgets/desk/index.ts";
 
 import { TimelinePageDef } from "./definition.ts";
-import { TIMELINE } from "./messages.ts";
+import { TIMELINE, TIMELINE_MIDI, TimelinePageMessage } from "./messages.ts";
+import { midiDesign, midiKey } from "./midi-design.ts";
 
 const START = 0;
 
@@ -31,6 +35,39 @@ const clickedPlayAll = TimelinePageDef.update("ClickedPlayAll", (step) => {
   return step.run(TogglePlayback.make({ id: TIMELINE, clips }));
 });
 
+const clickedPlayMidi = TimelinePageDef.update("ClickedPlayMidi", (step) => {
+  const playing = pipe(
+    AsyncResult.value(step.queries.playback),
+    Option.exists((playback) => isActive({ playback, id: TIMELINE_MIDI })),
+  );
+  const desk = deskOf(step.queries);
+  if (playing) {
+    return step.run(StopPlayback.make());
+  }
+  if (Option.isNone(desk) || step.model.building) {
+    return step.model;
+  }
+  const design = midiDesign({ blocks: desk.value.work.blocks, bpm: step.props.project.bpm });
+  const rendered = RenderMidi.make({ key: midiKey(design), design }).pipe(
+    Command.match({
+      onSuccess: ({ key, problems }) => TimelinePageMessage.RenderedMidi({ key, problems }),
+      onFailure: (reason) => TimelinePageMessage.FailedMidi({ reason }),
+    }),
+  );
+  return step.evolve({ building: true, note: "", problems: [] }).run(rendered);
+});
+
+const renderedMidi = TimelinePageDef.update("RenderedMidi", (step, { key, problems }) => {
+  const from = barsToSeconds({ bars: step.model.from, bpm: step.props.project.bpm });
+  return step
+    .evolve({ building: false, note: "", problems })
+    .run(TogglePlayback.make({ id: TIMELINE_MIDI, clips: renderedClips({ key, from }) }));
+});
+
+const failedMidi = TimelinePageDef.update("FailedMidi", (step, { reason }) =>
+  step.evolve({ building: false, note: reason, problems: [] }),
+);
+
 const clickedBar = TimelinePageDef.update("ClickedBar", (step, { bar }) => {
   const total = pipe(
     AsyncResult.value(step.queries.work),
@@ -43,7 +80,10 @@ const clickedBar = TimelinePageDef.update("ClickedBar", (step, { bar }) => {
   });
   const playing = pipe(
     AsyncResult.value(step.queries.playback),
-    Option.exists((playback) => isActive({ playback, id: TIMELINE })),
+    Option.exists(
+      (playback) =>
+        isActive({ playback, id: TIMELINE }) || isActive({ playback, id: TIMELINE_MIDI }),
+    ),
   );
   if (playing) {
     return step.evolve({ from }).run(StopPlayback.make());
@@ -54,5 +94,8 @@ const clickedBar = TimelinePageDef.update("ClickedBar", (step, { bar }) => {
 /** @stability experimental */
 export const transportUpdates = {
   ClickedPlayAll: clickedPlayAll,
+  ClickedPlayMidi: clickedPlayMidi,
+  RenderedMidi: renderedMidi,
+  FailedMidi: failedMidi,
   ClickedBar: clickedBar,
 } as const;

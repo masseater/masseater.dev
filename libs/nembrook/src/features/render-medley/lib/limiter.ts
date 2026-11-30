@@ -1,5 +1,9 @@
 import { Boolean as Bool } from "effect";
 
+export type Channel = Float32Array<ArrayBuffer>;
+
+export type Stereo = readonly [Channel, Channel];
+
 const NONE = 0;
 const ONE = 1;
 
@@ -11,11 +15,7 @@ export interface LimiterSettings {
 
 export const MASTER_LIMITER: LimiterSettings = { gain: 1.8, ceiling: 0.85, lookahead: 441 };
 
-const reductionNeeded = (
-  left: Float32Array,
-  right: Float32Array,
-  settings: LimiterSettings,
-): Float32Array => {
+const reductionNeeded = (left: Channel, right: Channel, settings: LimiterSettings): Channel => {
   const need = new Float32Array(left.length).fill(ONE);
   for (let index = NONE; index < left.length; index += ONE) {
     const level =
@@ -27,11 +27,11 @@ const reductionNeeded = (
   return need;
 };
 
-const levelAt = (need: Float32Array, index: number): number => need[index] ?? ONE;
+const levelAt = (need: Channel, index: number): number => need[index] ?? ONE;
 
 const startsBlock = (index: number, width: number): boolean => index % width === NONE;
 
-const prefixMinima = (need: Float32Array, width: number): Float32Array => {
+const prefixMinima = (need: Channel, width: number): Channel => {
   const minima = new Float32Array(need.length);
   for (let index = NONE; index < need.length; index += ONE) {
     minima[index] = Bool.match(startsBlock(index, width), {
@@ -42,7 +42,7 @@ const prefixMinima = (need: Float32Array, width: number): Float32Array => {
   return minima;
 };
 
-const suffixMinima = (need: Float32Array, width: number): Float32Array => {
+const suffixMinima = (need: Channel, width: number): Channel => {
   const minima = new Float32Array(need.length);
   for (let index = need.length - ONE; index >= NONE; index -= ONE) {
     minima[index] = Bool.match(startsBlock(index + ONE, width) || index === need.length - ONE, {
@@ -53,7 +53,7 @@ const suffixMinima = (need: Float32Array, width: number): Float32Array => {
   return minima;
 };
 
-const windowMinimum = (need: Float32Array, lookahead: number): Float32Array => {
+const windowMinimum = (need: Channel, lookahead: number): Channel => {
   const width = lookahead + ONE;
   const prefix = prefixMinima(need, width);
   const suffix = suffixMinima(need, width);
@@ -67,7 +67,7 @@ const windowMinimum = (need: Float32Array, lookahead: number): Float32Array => {
   });
 };
 
-const smoothed = (minimum: Float32Array, lookahead: number): Float32Array => {
+const smoothed = (minimum: Channel, lookahead: number): Channel => {
   const gain = new Float32Array(minimum.length);
   let total = NONE;
   for (let index = NONE; index < minimum.length; index += ONE) {
@@ -80,13 +80,10 @@ const smoothed = (minimum: Float32Array, lookahead: number): Float32Array => {
   return gain;
 };
 
-const applied = (channel: Float32Array, gain: Float32Array, scale: number): Float32Array =>
-  channel.map((value, index) => value * scale * (gain[index] ?? ONE));
+const applied = (channel: Channel, gain: Channel, scale: number): Channel =>
+  Float32Array.from(channel, (value, index) => value * scale * (gain[index] ?? ONE));
 
-export const limit = (
-  channels: readonly [Float32Array, Float32Array],
-  settings: LimiterSettings,
-): readonly [Float32Array, Float32Array] => {
+export const limit = (channels: Stereo, settings: LimiterSettings): Stereo => {
   const [left, right] = channels;
   const gain = smoothed(
     windowMinimum(reductionNeeded(left, right, settings), settings.lookahead),

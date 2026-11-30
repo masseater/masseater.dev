@@ -13,6 +13,7 @@ export const Clip = UiSchema.TaggedEnum({
     gain: Schema.Finite,
   },
   File: { url: Schema.String },
+  Rendered: { key: Schema.String, from: Schema.Finite },
 });
 
 export type AnyClip = typeof Clip.Type;

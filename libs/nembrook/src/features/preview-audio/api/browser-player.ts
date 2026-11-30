@@ -16,12 +16,15 @@ import { cutSamples } from "#/features/preview-audio/lib/dsp.ts";
 import type { Cut } from "#/features/preview-audio/lib/dsp.ts";
 import { Clip, Playback, isActive } from "#/features/preview-audio/model/playback.ts";
 import type { AnyClip, AnyPlayback } from "#/features/preview-audio/model/playback.ts";
+import { RenderedAudio } from "#/shared/api/index.ts";
+import type { Pcm, RenderedAudioShape } from "#/shared/api/index.ts";
 
 import type { PlayRequest, PlayerShape } from "./player.ts";
 
 const NONE = 0;
 const ONE = 1;
 const MONO = 1;
+const STEREO = 2;
 const KEPT = 96;
 const SECONDS = { lead: 0.12, tail: 0.2 } as const;
 const LIMITER = {
@@ -48,6 +51,7 @@ interface Sound {
   readonly rate: number;
   readonly at: number;
   readonly gain: number;
+  readonly offset: number;
 }
 
 interface Deck {
@@ -55,6 +59,7 @@ interface Deck {
   readonly output: Effect.Effect<Output>;
   readonly files: Cache.Cache<string, AudioBuffer, string>;
   readonly pieces: Cache.Cache<Piece, AudioBuffer, string>;
+  readonly store: RenderedAudioShape;
 }
 
 const limiterOf = (context: AudioContext): DynamicsCompressorNode => {
@@ -90,7 +95,8 @@ const bufferOf = ({ context }: Output, samples: Float32Array<ArrayBuffer>): Audi
   return buffer;
 };
 
-const endOf = (sound: Sound): number => sound.at + sound.buffer.duration / sound.rate;
+const endOf = (sound: Sound): number =>
+  sound.at + (sound.buffer.duration - sound.offset) / sound.rate;
 
 const started = (output: Output, sounds: readonly Sound[]): readonly AudioBufferSourceNode[] => {
   const from = output.context.currentTime + SECONDS.lead;
@@ -103,7 +109,7 @@ const started = (output: Output, sounds: readonly Sound[]): readonly AudioBuffer
       source.playbackRate.value = sound.rate;
       gain.gain.value = sound.gain;
       source.connect(gain).connect(output.bus);
-      source.start(from + sound.at);
+      source.start(from + sound.at, sound.offset);
       return source;
     }),
   );
@@ -142,25 +148,47 @@ const cutFrom = ({
     return bufferOf(found, cutSamples({ data, sampleRate: file.sampleRate, cut }));
   });
 
+const pcmBuffer = ({ context }: Output, pcm: Pcm): AudioBuffer => {
+  const buffer = context.createBuffer(STEREO, pcm.left.length, pcm.sampleRate);
+  buffer.copyToChannel(pcm.left, NONE);
+  buffer.copyToChannel(pcm.right, ONE);
+  return buffer;
+};
+
 const openDeck = Effect.gen(function* open() {
   const http = yield* HttpClient.HttpClient;
+  const store = yield* RenderedAudio;
   const state = yield* SubscriptionRef.make<AnyPlayback>(Playback.Idle());
   const output = yield* Effect.cached(Effect.sync(openOutput));
   const files = yield* Cache.makeWith(decodedFrom(output, HttpClient.filterStatusOk(http)), CACHED);
   const pieces = yield* Cache.makeWith(cutFrom({ output, files }), CACHED);
-  return { state, output, files, pieces } satisfies Deck;
+  return { state, output, files, pieces, store } satisfies Deck;
 });
 
-const soundOf = ({ files, pieces }: Deck): ((clip: AnyClip) => Effect.Effect<Sound, string>) =>
+const soundOf = ({
+  files,
+  pieces,
+  output,
+  store,
+}: Deck): ((clip: AnyClip) => Effect.Effect<Sound, string>) =>
   Clip.match({
     Cut: ({ url, sec, seconds, tempo, shift, at, gain }) =>
       Cache.get(pieces, { url, cut: { sec, seconds, tempo, shift } }).pipe(
-        Effect.map((buffer): Sound => ({ buffer, rate: tempo, at, gain })),
+        Effect.map((buffer): Sound => ({ buffer, rate: tempo, at, gain, offset: NONE })),
       ),
     File: ({ url }) =>
       Cache.get(files, url).pipe(
-        Effect.map((buffer): Sound => ({ buffer, rate: ONE, at: NONE, gain: ONE })),
+        Effect.map((buffer): Sound => ({ buffer, rate: ONE, at: NONE, gain: ONE, offset: NONE })),
       ),
+    Rendered: ({ key, from }) =>
+      Effect.gen(function* findRendered() {
+        const found = yield* store.get(key);
+        const pcm = yield* Effect.fromOption(found).pipe(
+          Effect.mapError(() => "the rendered audio is gone"),
+        );
+        const context = yield* output;
+        return { buffer: pcmBuffer(context, pcm), rate: ONE, at: NONE, gain: ONE, offset: from };
+      }),
   });
 
 const rendered = (deck: Deck, { id, clips }: PlayRequest): Effect.Effect<Sound[], string> => {
@@ -218,20 +246,23 @@ const toggled = ({ deck, stop, start }: Transport): PlayerShape["toggle"] =>
   });
 
 /** @stability experimental */
-export const browserPlayer: Effect.Effect<PlayerShape, never, HttpClient.HttpClient | Scope.Scope> =
-  Effect.gen(function* build() {
-    const deck = yield* openDeck;
-    const current = yield* FiberHandle.make();
-    const stop = FiberHandle.clear(current);
-    const idle = SubscriptionRef.set(deck.state, Playback.Idle());
-    const start = (request: PlayRequest): Effect.Effect<void> =>
-      played(deck, request).pipe(
-        Effect.scoped,
-        Effect.ignore({ log: "Warn", message: "the preview could not play" }),
-        Effect.ensuring(idle),
-        FiberHandle.run(current),
-        Effect.asVoid,
-      );
-    const toggle = toggled({ deck, stop, start });
-    return { stop, toggle, changes: SubscriptionRef.changes(deck.state) };
-  });
+export const browserPlayer: Effect.Effect<
+  PlayerShape,
+  never,
+  HttpClient.HttpClient | RenderedAudio | Scope.Scope
+> = Effect.gen(function* build() {
+  const deck = yield* openDeck;
+  const current = yield* FiberHandle.make();
+  const stop = FiberHandle.clear(current);
+  const idle = SubscriptionRef.set(deck.state, Playback.Idle());
+  const start = (request: PlayRequest): Effect.Effect<void> =>
+    played(deck, request).pipe(
+      Effect.scoped,
+      Effect.ignore({ log: "Warn", message: "the preview could not play" }),
+      Effect.ensuring(idle),
+      FiberHandle.run(current),
+      Effect.asVoid,
+    );
+  const toggle = toggled({ deck, stop, start });
+  return { stop, toggle, changes: SubscriptionRef.changes(deck.state) };
+});

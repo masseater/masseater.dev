@@ -24,7 +24,15 @@ const timelineView = TimelinePageDef.view((html, model) => {
 
 /** @stability experimental */
 export const TimelinePage = TimelinePageDef.make({
-  init: () => ({ from: 0, drag: Drag.Idle(), memoFor: "", memo: "" }),
+  init: () => ({
+    from: 0,
+    drag: Drag.Idle(),
+    memoFor: "",
+    memo: "",
+    building: false,
+    note: "",
+    problems: [],
+  }),
   update: { ...blockUpdates, ...dragUpdates, ...seamUpdates, ...transportUpdates },
   view: timelineView,
 });

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 import { FIRST, SECOND } from "#/entities/project/index.test.support.ts";
 import { library } from "#/entities/song/index.test.support.ts";
 
-import { joinClips, stackClips, timelineClips } from "./clips.ts";
+import { joinClips, renderedClips, stackClips, timelineClips } from "./clips.ts";
 
 const find = library.lookup;
 const BPM = 120;
@@ -41,6 +41,12 @@ describe("the clips that a preview plays", () => {
     expect(clips).toMatchObject([
       { url: "audio/first.mp3", sec: 24, at: 0, shift: 0 },
       { url: "audio/raised.mp3", sec: 16, at: 8, shift: -3 },
+    ]);
+  });
+
+  it("plays what was rendered under a key from a second", () => {
+    expect(renderedClips({ key: "design", from: 8 })).toStrictEqual([
+      { _tag: "Rendered", key: "design", from: 8 },
     ]);
   });
 });

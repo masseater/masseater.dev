@@ -4,7 +4,7 @@ import { Array as Arr, Option, pipe } from "effect";
 import { barsToSeconds } from "#/entities/project/index.ts";
 import { Playback } from "#/features/preview-audio/index.ts";
 import { BAR_WIDTH, shownBars } from "#/pages/timeline/model/grid.ts";
-import { TIMELINE, TimelinePageMessage } from "#/pages/timeline/model/messages.ts";
+import { TIMELINE, TIMELINE_MIDI, TimelinePageMessage } from "#/pages/timeline/model/messages.ts";
 import type { TimelineMessage } from "#/pages/timeline/model/messages.ts";
 
 import type { Board } from "./board.ts";
@@ -47,7 +47,7 @@ const Labels = ({ html, layers }: Board): Part => {
 };
 
 const Head = ({ html, playback, model, total, bpm }: Board): Option.Option<Part> => {
-  if (!isPlaying(playback) || playback.id !== TIMELINE) {
+  if (!isPlaying(playback) || ![TIMELINE, TIMELINE_MIDI].includes(playback.id)) {
     return Option.none();
   }
   const bars = total - model.from;
