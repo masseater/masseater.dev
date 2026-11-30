@@ -9,14 +9,12 @@
   },
   "dependencies": {
     "@distilled.cloud/github": "catalog:",
-    "@masseater.dev/exposure-protocol": "workspace:*",
     "@masseater.dev/mcp-tool-call": "workspace:*",
     "@masseater.dev/owner-stack": "workspace:*",
     "@masseater.dev/portal-protocol": "workspace:*",
     "@masseater.dev/sashi": "workspace:*",
     "@modelcontextprotocol/server": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
-    "drizzle-orm": "catalog:stack",
     "effect": "catalog:stack",
     "yaml": "catalog:"
   },
@@ -26,7 +24,6 @@
     "@effect/tsgo": "catalog:stack",
     "@effect/vitest": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
-    "@masseater.dev/d1-test": "workspace:*",
     "@masseater.dev/repositories": "workspace:*",
     "alchemy": "catalog:stack",
     "lapse": "workspace:*",

@@ -13,6 +13,7 @@
     "@masseater.dev/portal-protocol": "workspace:*",
     "@modelcontextprotocol/server": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
+    "drizzle-orm": "catalog:stack",
     "effect": "catalog:stack"
   },
   "devDependencies": {
@@ -21,6 +22,8 @@
     "@effect/tsgo": "catalog:stack",
     "@effect/vitest": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
+    "@masseater.dev/d1-test": "workspace:*",
+    "@masseater.dev/repositories": "workspace:*",
     "alchemy": "catalog:stack",
     "lapse": "workspace:*",
     "typescript": "catalog:stack",

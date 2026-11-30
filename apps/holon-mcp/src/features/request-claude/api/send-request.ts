@@ -1,19 +1,13 @@
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { Effect, Option } from "effect";
 
-import { enqueue } from "./claude-requests.ts";
-import type { NewRequest, RequestsDb } from "./claude-requests.ts";
-import { wakeProject } from "./claude-routine.ts";
-import type { RoutineService, Woken } from "./claude-routine.ts";
+import { enqueue, wakeIfDue } from "#/entities/claude-request/index.ts";
+import type { NewRequest, Services, Woken } from "#/entities/claude-request/index.ts";
 
-export type Sent = Effect.Effect<
-  Readonly<{ id: number; woke: Woken }>,
-  UpstreamFailed,
-  RequestsDb | RoutineService
->;
+export type Sent = Effect.Effect<Readonly<{ id: number; woke: Woken }>, UpstreamFailed, Services>;
 
 export const sendRequest = (request: NewRequest): Sent =>
-  Effect.zipWith(enqueue(request), wakeProject(request.project), ({ id }, woke) => ({ id, woke }));
+  Effect.zipWith(enqueue(request), wakeIfDue(request.project), ({ id }, woke) => ({ id, woke }));
 
 export type SendArgs = Readonly<{ text: string; project?: string }>;
 

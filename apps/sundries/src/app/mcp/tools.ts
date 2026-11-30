@@ -11,11 +11,6 @@ import { registerSloppediaTools } from "#/features/edit-sloppedia/index.ts";
 import type { SloppediaBindings } from "#/features/edit-sloppedia/index.ts";
 import { registerAnalyticsTools } from "#/features/query-analytics/index.ts";
 import type { AnalyticsBindings } from "#/features/query-analytics/index.ts";
-import {
-  registerClaudeRequestTools,
-  registerRoutineTools,
-} from "#/features/request-claude/index.ts";
-import type { RequestBindings } from "#/features/request-claude/index.ts";
 import { registerSlideTools } from "#/features/search-slides/index.ts";
 import type { SlideBindings } from "#/features/search-slides/index.ts";
 import { SERVER_NAME } from "#/shared/config/index.ts";
@@ -27,7 +22,6 @@ export const serverOf = (): McpServer => new McpServer(SERVER_INFO);
 export type ToolBindings = AnalyticsBindings &
   BrokerBindings &
   DecideBindings &
-  RequestBindings &
   SashiBindings &
   SlideBindings &
   SloppediaBindings;
@@ -40,7 +34,5 @@ export const registerTools = (env: ToolBindings): McpServer =>
     registerAnalyticsTools(env),
     registerSlideTools(env),
     registerBrokerTools(env),
-    registerClaudeRequestTools(env),
-    registerRoutineTools(env),
     registerDecideTools(env),
   );

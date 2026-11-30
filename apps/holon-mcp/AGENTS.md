@@ -1,7 +1,9 @@
 # holon-mcp
 
-This workspace is the MCP server `holon.masseater.dev/mcp`. It runs the owner's scheduled tasks: the schedules are defined in `src/shared/config/schedules.ts`, a cron every minute queues each due slot, and `list_schedules` shows them with their next and last runs. Each prompt is built with `promptOf` from five parts, following the `scheduled-task-prompt` skill.
+This workspace is the MCP server `holon.masseater.dev/mcp`. It runs the owner's scheduled tasks. The schedules are defined in `src/shared/config/schedules.ts`. A cron every minute queues each due slot. `list_schedules` shows them with their next and last runs. Each prompt is built with `promptOf` from five parts, following the `scheduled-task-prompt` skill.
 
 Keep the portal upstream ID `holon` the same as the end of the dashboard callback that Access DCR allows.
 
-Until the request queue moves here, the queue and its database stay in the sundries Worker. The dispatch and `list_schedules` reach them through its `ScheduleQueue` entrypoint, and the `ClaudeRequests` entrypoint here forwards to it.
+It also holds the request queue. `send_to_claude` and each due slot add a row to the `CLAUDE_REQUESTS` database. The credential broker reaches it through the `ClaudeRequests` entrypoint. The project's intake takes rows with `take_claude_requests`, and a take hands out each row once. Right after new slots are queued, every untaken slot that is not its schedule's newest is closed. Its reply is `後の回にまとめた`, so a backlog of one schedule is handed out as one run. A new row wakes the project's intake only when the last woken intake has taken its rows. It also wakes it when the last wake is more than 60 minutes old, since that intake is taken to have died. The routine API does not say whether a session is still running. This rule keeps at most one intake per project at a time.
+
+The database was created by the sundries stack and is adopted here by its name. Keep the `name` in `alchemy.run.ts` as it is. It holds every request and reply and cannot be recreated, so it stays protected.

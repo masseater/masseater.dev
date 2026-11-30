@@ -2,8 +2,8 @@ import { expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 import { beforeEach } from "vite-plus/test";
 
-import { call, resetDatabase, value, wakes } from "./claude-request-tools.test.support.ts";
-import type { Args } from "./claude-request-tools.test.support.ts";
+import { call, resetDatabase, value, wakes } from "./tools.test.support.ts";
+import type { Args } from "./tools.test.support.ts";
 
 beforeEach(() => {
   wakes.outcome = "rejected";

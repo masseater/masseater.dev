@@ -1,6 +1,21 @@
 import { failedAt } from "@masseater.dev/mcp-tool-call";
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
-import { and, asc, desc, eq, gt, inArray, isNull, lte, max, or } from "drizzle-orm";
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  gt,
+  gte,
+  inArray,
+  isNotNull,
+  isNull,
+  lte,
+  max,
+  notInArray,
+  or,
+} from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import type { DrizzleD1Database } from "drizzle-orm/d1";
@@ -21,7 +36,7 @@ export type NewRequest = Readonly<{
 export type Reply = Readonly<{ id: number; reply: string; threadUrl?: string }>;
 
 export class RequestsDb extends Context.Service<RequestsDb, DrizzleD1Database>()(
-  "sundries/features/request-claude/api/claude-requests/RequestsDb",
+  "holon-mcp/entities/claude-request/api/claude-requests/RequestsDb",
 ) {}
 
 export const requestsDbOf = (binding: D1Database): DrizzleD1Database => drizzle(binding);
@@ -67,14 +82,35 @@ export const enqueue = Effect.fn("enqueue")(function* enqueue(request: NewReques
   );
 });
 
-const insertSlots = (
-  rows: Arr.NonEmptyReadonlyArray<typeof claudeRequests.$inferInsert>,
-): Effect.Effect<number, UpstreamFailed, RequestsDb> =>
-  query((db) =>
-    db.insert(claudeRequests).values(Arr.copy(rows)).onConflictDoNothing().returning({
-      id: claudeRequests.id,
-    }),
-  ).pipe(Effect.map(Arr.length));
+const SUPERSEDED = "後の回にまとめた";
+
+const untakenSlot = and(isNull(claudeRequests.takenAt), isNotNull(claudeRequests.scheduleId));
+
+const staleSlots = (db: DrizzleD1Database): SQL | undefined => {
+  const newest = db
+    .select({ id: max(claudeRequests.id) })
+    .from(claudeRequests)
+    .where(untakenSlot)
+    .groupBy(claudeRequests.scheduleId);
+  return and(untakenSlot, notInArray(claudeRequests.id, newest));
+};
+
+const insertSlots =
+  (closedAt: number) =>
+  (
+    rows: Arr.NonEmptyReadonlyArray<typeof claudeRequests.$inferInsert>,
+  ): Effect.Effect<number, UpstreamFailed, RequestsDb> =>
+    query((db) =>
+      db.batch([
+        db.insert(claudeRequests).values(Arr.copy(rows)).onConflictDoNothing().returning({
+          id: claudeRequests.id,
+        }),
+        db
+          .update(claudeRequests)
+          .set({ takenAt: closedAt, repliedAt: closedAt, reply: SUPERSEDED })
+          .where(staleSlots(db)),
+      ]),
+    ).pipe(Effect.map(([inserted]) => inserted.length));
 
 export const enqueueSlots = Effect.fn("enqueueSlots")(function* enqueueSlots(
   requests: readonly NewRequest[],
@@ -86,7 +122,7 @@ export const enqueueSlots = Effect.fn("enqueueSlots")(function* enqueueSlots(
   );
   return yield* Arr.match(rows, {
     onEmpty: () => Effect.succeed(NONE_QUEUED),
-    onNonEmpty: insertSlots,
+    onNonEmpty: insertSlots(createdAt),
   });
 });
 
@@ -118,25 +154,46 @@ export const answer = Effect.fn("answer")(function* answer({ id, reply, threadUr
   return { id, replied: Arr.isArrayNonEmpty(rows) };
 });
 
-const waiting = (wokenBefore: number): SQL | undefined => {
-  const untaken = isNull(claudeRequests.takenAt);
-  const notWoken = isNull(claudeRequests.wokenAt);
-  const wokenLongAgo = lte(claudeRequests.wokenAt, wokenBefore);
-  return and(untaken, or(notWoken, wokenLongAgo));
+const dueAfter = (rewakeBefore: number): SQL | undefined => {
+  const lastWoken = max(claudeRequests.wokenAt);
+  const lastTaken = max(claudeRequests.takenAt);
+  const untaken = gt(count(claudeRequests.id), count(claudeRequests.takenAt));
+  const quiet = or(isNull(lastWoken), lte(lastWoken, rewakeBefore), gte(lastTaken, lastWoken));
+  return and(untaken, quiet);
 };
 
 const projectOf = ({ project }: Readonly<{ project: string | null }>): Option.Option<string> =>
   Option.fromNullishOr(project);
 
-export const waitingProjects = (
-  wokenBefore: number,
+const dueWhere = (
+  where: Option.Option<SQL>,
+  rewakeBefore: number,
 ): Effect.Effect<readonly Option.Option<string>[], UpstreamFailed, RequestsDb> =>
   query((db) =>
     db
-      .selectDistinct({ project: claudeRequests.project })
+      .select({ project: claudeRequests.project })
       .from(claudeRequests)
-      .where(waiting(wokenBefore)),
+      .where(Option.getOrUndefined(where))
+      .groupBy(claudeRequests.project)
+      .having(dueAfter(rewakeBefore)),
   ).pipe(Effect.map(Arr.map(projectOf)));
+
+export const dueProjects = (
+  rewakeBefore: number,
+): Effect.Effect<readonly Option.Option<string>[], UpstreamFailed, RequestsDb> =>
+  dueWhere(Option.none(), rewakeBefore);
+
+export const isDue = ({
+  project,
+  rewakeBefore,
+}: Readonly<{ project: Option.Option<string>; rewakeBefore: number }>): Effect.Effect<
+  boolean,
+  UpstreamFailed,
+  RequestsDb
+> =>
+  dueWhere(project.pipe(projectIs, Option.some), rewakeBefore).pipe(
+    Effect.map(Arr.isReadonlyArrayNonEmpty),
+  );
 
 export const markWoken = Effect.fn("markWoken")(function* markWoken(
   project: Option.Option<string>,

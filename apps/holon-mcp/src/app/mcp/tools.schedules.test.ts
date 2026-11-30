@@ -4,12 +4,43 @@ import { Array as Arr, Cron, DateTime, Effect, Option, Schema, String as Str, pi
 import { TestClock } from "effect/testing";
 import { beforeEach } from "vite-plus/test";
 
-import { dispatchSchedules, provideRuns, scheduleDetail } from "#/features/run-schedules/index.ts";
+import { provideRequests } from "#/entities/claude-request/index.ts";
+import type { Services } from "#/entities/claude-request/index.ts";
+import { dispatchSchedules, scheduleDetail } from "#/features/run-schedules/index.ts";
 import { SCHEDULES } from "#/shared/config/index.ts";
 
-import { bindings, queue, resetQueue, toolValue } from "./tools.test.support.ts";
+import { bindings, resetDatabase, toolValue } from "./tools.test.support.ts";
 
-beforeEach(resetQueue);
+beforeEach(() => Effect.runPromise(resetDatabase));
+
+const provided = <Value, Failure>(
+  effect: Effect.Effect<Value, Failure, Services>,
+): Effect.Effect<Value> =>
+  bindings.pipe(
+    Effect.flatMap((found) => effect.pipe(provideRequests(found))),
+    Effect.orDie,
+  );
+
+const Queued = Schema.Struct({
+  scheduleId: Schema.NullOr(Schema.String),
+  slot: Schema.NullOr(Schema.Int),
+  sender: Schema.String,
+  text: Schema.String,
+});
+
+const decodeQueued = Schema.decodeUnknownEffect(Schema.Struct({ requests: Schema.Array(Queued) }));
+
+const queuedOf = (id: string): Effect.Effect<readonly (typeof Queued.Type)[]> =>
+  toolValue("take_claude_requests").pipe(
+    Effect.flatMap(decodeQueued),
+    Effect.map(({ requests }) =>
+      pipe(
+        requests,
+        Arr.filter(({ scheduleId }) => scheduleId === id),
+      ),
+    ),
+    Effect.orDie,
+  );
 
 const MINUTE = 60_000;
 
@@ -82,18 +113,13 @@ it.effect("次の実行時刻は、定義の時間帯で読んだ cron になる
   }),
 );
 
-const dispatchRun = dispatchSchedules.pipe(provideRuns(bindings));
-
 const dispatchAt = (at: number): Effect.Effect<unknown> =>
-  TestClock.setTime(at).pipe(Effect.andThen(dispatchRun), Effect.orDie);
+  TestClock.setTime(at).pipe(Effect.andThen(provided(dispatchSchedules)));
 
 it.effect("毎分の配りは、直近 10 分に時刻の来た枠を定義の指示文とともに渡す", () =>
   Effect.gen(function* dispatched() {
     yield* dispatchAt(nextSlot + MINUTE);
-    const mine = pipe(
-      queue.slots,
-      Arr.filter(({ scheduleId }) => scheduleId === MEMORY_TIDY),
-    );
+    const mine = yield* queuedOf(MEMORY_TIDY);
     expect(mine).toMatchObject([{ scheduleId: MEMORY_TIDY, slot: nextSlot, sender: "schedule" }]);
     expect(
       pipe(
@@ -109,37 +135,21 @@ it.effect("止めた定義の枠は渡さない", () =>
     const stopped = definition(STOPPED);
     const slot = Cron.next(Cron.parseUnsafe(stopped.cron, stopped.timezone)).getTime();
     yield* dispatchAt(slot + MINUTE);
-    const queued = pipe(
-      queue.slots,
-      Arr.filter(({ scheduleId }) => scheduleId === STOPPED),
-    );
+    const queued = yield* queuedOf(STOPPED);
     expect(queued).toStrictEqual([]);
   }),
 );
 
 const detailOf = (id: string): Effect.Effect<Option.Option<ScheduleDetail>> =>
-  scheduleDetail(id).pipe(provideRuns(bindings), Effect.orDie);
+  provided(scheduleDetail(id));
 
 const MEMORY_TIDY_TIMES = ["03:09", "09:09", "15:09", "21:09"];
 
 const UPCOMING = 3;
 
-const NONE = Option.getOrNull(Option.none());
-
 it.effect("詳細は、1 日の実行時刻と次の 3 回と、これまでの実行の記録を返す", () =>
   Effect.gen(function* detailed() {
-    queue.runs = [
-      {
-        id: 1,
-        scheduleId: MEMORY_TIDY,
-        slot: nextSlot,
-        createdAt: nextSlot,
-        takenAt: NONE,
-        repliedAt: NONE,
-        threadUrl: NONE,
-        reply: NONE,
-      },
-    ];
+    yield* dispatchAt(nextSlot + MINUTE);
     const found = yield* detailOf(MEMORY_TIDY);
     const view = Option.getOrThrow(found);
     expect(view.times).toStrictEqual(MEMORY_TIDY_TIMES);

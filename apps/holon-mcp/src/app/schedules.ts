@@ -3,7 +3,8 @@ import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { WorkerEntrypoint } from "cloudflare:workers";
 import { Effect, Logger, Option } from "effect";
 
-import { provideRuns, scheduleDetail, scheduleViews } from "#/features/run-schedules/index.ts";
+import { provideRequests } from "#/entities/claude-request/index.ts";
+import { scheduleDetail, scheduleViews } from "#/features/run-schedules/index.ts";
 
 const runLogged = runner(Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]));
 
@@ -12,7 +13,7 @@ export class Schedules extends WorkerEntrypoint implements SchedulesRpc {
     return runLogged(
       scheduleViews.pipe(
         Effect.orDie,
-        provideRuns(this.env),
+        provideRequests(this.env),
         Effect.annotateLogs({ entrypoint: this.ctx.props }),
       ),
     );
@@ -23,7 +24,7 @@ export class Schedules extends WorkerEntrypoint implements SchedulesRpc {
       scheduleDetail(id).pipe(
         Effect.map(Option.getOrNull),
         Effect.orDie,
-        provideRuns(this.env),
+        provideRequests(this.env),
         Effect.annotateLogs({ entrypoint: this.ctx.props }),
       ),
     );

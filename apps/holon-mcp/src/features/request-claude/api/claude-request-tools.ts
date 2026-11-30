@@ -8,14 +8,17 @@ import {
 } from "@masseater.dev/mcp-tool-call";
 import { Effect, Option, pipe } from "effect";
 
+import {
+  listed,
+  provideRequests,
+  registerRoutine,
+  requestsOf,
+} from "#/entities/claude-request/index.ts";
+import type { Provide, Register, RequestBindings } from "#/entities/claude-request/index.ts";
 import { runTool } from "#/shared/api/index.ts";
 
 import { ListInput, RoutineInput, SendInput } from "./claude-request-input.ts";
 import { RepliesOutput, RoutineOutput, SendOutput } from "./claude-request-output.ts";
-import { listed } from "./claude-requests.ts";
-import { registerRoutine } from "./claude-routine.ts";
-import { provideRequests, requestsOf } from "./request-services.ts";
-import type { Provide, Register, RequestBindings } from "./request-services.ts";
 import { sendText } from "./send-request.ts";
 
 const registerSend = (provide: Provide): Register =>

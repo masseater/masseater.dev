@@ -23,7 +23,8 @@ const Requests = Schema.Array(RequestOutput);
 export const SendOutput = Schema.Struct({
   id: Schema.Int.annotate({ description: "Find the reply with list_claude_replies" }),
   woke: Schema.String.annotate({
-    description: "fired: the project's routine started. Otherwise a routine takes it later",
+    description:
+      "fired: the project's routine started. waiting: a routine started earlier has not taken its requests yet and takes this one too. Otherwise a routine takes it later",
   }),
 });
 

@@ -1,15 +1,9 @@
-import type {
-  ClaudeRequestsRpc,
-  ScheduleQueueRpc,
-} from "@masseater.dev/exposure-protocol/claude-requests";
+import type { ClaudeRoutine } from "@masseater.dev/repositories/credential-broker";
 
 import type { WorkerEnv } from "./alchemy.run.ts";
 
-type BoundEnv = Omit<WorkerEnv, "SCHEDULE_QUEUE" | "SUNDRIES_REQUESTS"> &
-  Readonly<{
-    SCHEDULE_QUEUE: Service<ScheduleQueueRpc>;
-    SUNDRIES_REQUESTS: Service<ClaudeRequestsRpc>;
-  }>;
+type BoundEnv = Omit<WorkerEnv, "CLAUDE_ROUTINE"> &
+  Readonly<{ CLAUDE_ROUTINE: Service<ClaudeRoutine> }>;
 
 declare module "cloudflare:workers" {
   namespace Cloudflare {

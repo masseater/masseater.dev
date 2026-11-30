@@ -1,18 +1,17 @@
+import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
+import { Array as Arr, Effect, Option, pipe } from "effect";
+
 import type {
   Dispatched,
   QueuedRun,
   QueuedSlot,
-} from "@masseater.dev/exposure-protocol/claude-requests";
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
-import { Array as Arr, Clock, Duration, Effect, Option, pipe } from "effect";
+} from "#/entities/claude-request/model/schedule-slot.ts";
 
-import { enqueueSlots, lastRuns, listed, waitingProjects } from "./claude-requests.ts";
+import { enqueueSlots, lastRuns, listed } from "./claude-requests.ts";
 import type { ClaudeRequest, NewRequest, Requests, RequestsDb } from "./claude-requests.ts";
-import { wakeProject } from "./claude-routine.ts";
+import { projectsDue, wakeProject } from "./claude-routine.ts";
 import type { RoutineService, Woken } from "./claude-routine.ts";
 
-const REWAKE_MINUTES = 10;
-const REWAKE = Duration.toMillis(Duration.minutes(REWAKE_MINUTES));
 const NO_PROJECT = "-";
 
 const requestOf = (slot: QueuedSlot): NewRequest => ({
@@ -36,9 +35,8 @@ const wakeWaiting = (
 export const queueSlots = Effect.fn("queueSlots")(function* queueSlots(
   slots: readonly QueuedSlot[],
 ): Effect.fn.Return<Dispatched, UpstreamFailed, RequestsDb | RoutineService> {
-  const now = yield* Clock.currentTimeMillis;
   const queued = yield* enqueueSlots(pipe(slots, Arr.map(requestOf)));
-  const projects = yield* waitingProjects(now - REWAKE);
+  const projects = yield* projectsDue;
   const woken = yield* Effect.forEach(projects, wakeWaiting, { concurrency: 1 });
   return { queued, woken };
 });
