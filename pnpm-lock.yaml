@@ -337,8 +337,8 @@ catalogs:
       specifier: 22.0.1
       version: 22.0.1
     '@openrouter/sdk':
-      specifier: 1.5.142
-      version: 1.5.142
+      specifier: 1.5.143
+      version: 1.5.143
     '@opentelemetry/api':
       specifier: 1.10.0
       version: 1.10.0
@@ -4843,7 +4843,7 @@ importers:
     dependencies:
       '@openrouter/sdk':
         specifier: 'catalog:'
-        version: 1.5.142
+        version: 1.5.143
       '@r_masseater/masseater-utils':
         specifier: 'catalog:'
         version: 0.1.4(4de8eb551cf719e009b9a603b39c4ea6)
@@ -7617,8 +7617,8 @@ packages:
   '@open-draft/until@3.0.1':
     resolution: {integrity: sha512-s7/9ELP4aP9YZtW7RJaa0Xf3RISaRH9+EFN18FtykJYRHGNrl8f9ymvoNXzjhrjmftFvkQudtuDU9RYhk0xs3A==}
 
-  '@openrouter/sdk@1.5.142':
-    resolution: {integrity: sha512-JC0i3krlZ437rB6mx6bC0e9KXnyp6bs3cDQd7qnKrUkNvwSGBotNIWAIrSKe1wYCm/gHZZ/K072lklRAxLonZw==}
+  '@openrouter/sdk@1.5.143':
+    resolution: {integrity: sha512-Q5SZsGsoLBwl7ven3eSjEplef1pwCo8ddhiMGYodZAVpq9bnAQTa4knpbC/i7VYI8QktgTupfse6mL1+F4eU1w==}
 
   '@opentelemetry/api@1.10.0':
     resolution: {integrity: sha512-lMkyes8iHrG+mk6WH7X70MdCLI2RS0FwNBY1PyQ8UemaijE2m5mv5A0Niy3HtbYTFrgkUEQjFMXmSAk2hQDuPQ==}
@@ -19835,7 +19835,7 @@ snapshots:
 
   '@open-draft/until@3.0.1': {}
 
-  '@openrouter/sdk@1.5.142':
+  '@openrouter/sdk@1.5.143':
     dependencies:
       zod: 4.6.7
 
