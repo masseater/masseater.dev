@@ -4,7 +4,7 @@ import { Effect, FileSystem, Layer, Match, pipe } from "effect";
 import { Digest } from "effect/crypto";
 import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http";
 
-import { VST3, bundlesWith } from "./lib/bundled.ts";
+import { VST3, bundlesWith } from "#/shared/lib/bundled.ts";
 
 const VERSION = "v1.0.4";
 const ARCHIVE = "pluginval.zip";

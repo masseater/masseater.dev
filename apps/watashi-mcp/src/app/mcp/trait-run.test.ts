@@ -1,5 +1,5 @@
 import { compile } from "@earendil-works/pi-schema";
-import { afterAll, expect, it } from "@effect/vitest";
+import { expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Option, Record as Rec, Schema, pipe } from "effect";
 
 import { profileTraits } from "#/entities/trait/index.server.ts";
@@ -13,9 +13,7 @@ import { watashiProfile, writeMemory } from "#/features/manage-memory/index.test
 import { encodeJson } from "#/shared/db/index.server.ts";
 
 import { pastBudget, settle } from "./trait-build.test.support.ts";
-import { closeDatabase, resetDatabase, provided } from "./trait.test.support.ts";
-
-afterAll(() => Effect.runPromise(closeDatabase));
+import { resetDatabase, provided } from "./trait.test.support.ts";
 
 const EDITOR = "毎日 Neovim で書いている";
 

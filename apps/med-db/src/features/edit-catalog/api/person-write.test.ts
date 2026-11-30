@@ -1,20 +1,13 @@
-import { afterAll, expect, it } from "@effect/vitest";
+import { expect, it } from "@effect/vitest";
 import { eq } from "drizzle-orm";
 import { Effect } from "effect";
 
 import { fromCatalog } from "#/shared/db/index.server.ts";
 import type { CatalogDb } from "#/shared/db/index.server.ts";
-import {
-  closeDatabase,
-  resetDatabase,
-  whileRejecting,
-  withCatalog,
-} from "#/shared/db/index.test.support.ts";
+import { resetDatabase, whileRejecting, withCatalog } from "#/shared/db/index.test.support.ts";
 import { part, partStaff, person, personAlias, video } from "#/shared/db/index.ts";
 
 import { mergePeople } from "./person-write.server.ts";
-
-afterAll(() => Effect.runPromise(closeDatabase));
 
 const PERSON_MISSING = "person not found";
 

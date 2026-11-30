@@ -1,13 +1,11 @@
-import { afterAll, expect, it } from "@effect/vitest";
+import { expect, it } from "@effect/vitest";
 import { Effect, pipe, Array as Arr } from "effect";
 
 import { fromCatalog } from "#/shared/db/index.server.ts";
-import { closeDatabase, resetDatabase, withCatalog } from "#/shared/db/index.test.support.ts";
+import { resetDatabase, withCatalog } from "#/shared/db/index.test.support.ts";
 import { part, video } from "#/shared/db/index.ts";
 
 import { registerVideo } from "./register-video.server.ts";
-
-afterAll(() => Effect.runPromise(closeDatabase));
 
 const MEDLEY = { title: "テストメドレー", url: "https://www.nicovideo.jp/watch/sm100" };
 

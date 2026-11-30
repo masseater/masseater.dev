@@ -1,4 +1,4 @@
-import { afterAll, expect, it } from "@effect/vitest";
+import { expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, pipe, String as Str } from "effect";
 import type { Cause } from "effect";
 
@@ -6,13 +6,11 @@ import type { RegisterVideoInput } from "#/entities/catalog/index.ts";
 import { getVideo } from "#/entities/video/index.server.ts";
 import { fromCatalog } from "#/shared/db/index.server.ts";
 import type { CatalogDb } from "#/shared/db/index.server.ts";
-import { closeDatabase, resetDatabase, withCatalog } from "#/shared/db/index.test.support.ts";
+import { resetDatabase, withCatalog } from "#/shared/db/index.test.support.ts";
 import { partStaff, video } from "#/shared/db/index.ts";
 
 import { updatePart } from "./part-write.server.ts";
 import { registerVideo } from "./register-video.server.ts";
-
-afterAll(() => Effect.runPromise(closeDatabase));
 
 type Parts = (typeof RegisterVideoInput.Type)["parts"];
 

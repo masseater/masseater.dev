@@ -4,7 +4,7 @@ import { CommandFailed, fail, finished, mask } from "@r_masseater/masseater-util
 import { runMainWith } from "@r_masseater/masseater-utils/node-main";
 import { Array as Arr, Config, Console, Effect, String as Str, pipe } from "effect";
 
-import { installedRepositories } from "./lib/installed-repositories.ts";
+import { installedRepositories } from "#/features/manage-repositories/index.ts";
 
 const SPECIAL = /[.[\]*^$()+?{}|\\]/gu;
 const SEPARATOR = /[-_]/gu;

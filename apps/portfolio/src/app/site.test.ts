@@ -8,12 +8,11 @@ import {
   String as Str,
   pipe,
 } from "effect";
-import { afterAll, beforeEach, expect, test } from "vite-plus/test";
+import { beforeEach, expect, test } from "vite-plus/test";
 
 import {
   MISSING_ARTICLE,
   changeSalt,
-  closeDatabase,
   flood,
   forgetReturnedRows,
   lastAssetRequest,
@@ -26,8 +25,6 @@ import {
 import { serveSite } from "./site.ts";
 
 beforeEach(() => Effect.runPromise(resetSite));
-
-afterAll(() => Effect.runPromise(closeDatabase));
 
 const ORIGIN = "https://masseater.dev";
 

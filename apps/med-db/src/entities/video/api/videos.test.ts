@@ -1,11 +1,9 @@
-import { afterAll, expect, it } from "@effect/vitest";
+import { expect, it } from "@effect/vitest";
 import { Effect, String as Str } from "effect";
 
-import { closeDatabase, seedCatalog, withCatalog } from "#/shared/db/index.test.support.ts";
+import { seedCatalog, withCatalog } from "#/shared/db/index.test.support.ts";
 
 import { listVideos } from "./videos.server.ts";
-
-afterAll(() => Effect.runPromise(closeDatabase));
 
 const KEYWORD_LIMIT = 100;
 

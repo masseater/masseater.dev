@@ -4,6 +4,9 @@
   "private": true,
   "description": "VST3 and CLAP audio plugin build of the Pod Rattle instrument.",
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "devDependencies": {
     "@masseater.dev/component-release": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",

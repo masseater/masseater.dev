@@ -6,8 +6,7 @@ import { runMainWith } from "@r_masseater/masseater-utils/node-main";
 import { Array as Arr, Console, Effect, Stream } from "effect";
 
 import { OWNER } from "#/entities/credential/index.ts";
-
-import { requestedNames, requestedRepositories } from "./lib/requested-names.ts";
+import { requestedNames, requestedRepositories } from "#/features/manage-repositories/index.ts";
 
 const BROKER_REPOSITORY = "masseater.dev";
 const PAGE_SIZE = 100;

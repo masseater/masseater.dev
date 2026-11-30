@@ -1,12 +1,12 @@
 import { describe, expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
-import { afterAll, beforeEach } from "vite-plus/test";
+import { beforeEach } from "vite-plus/test";
 
 import { SessionListing, SessionRecord } from "#/shared/api/index.ts";
 import type { RecordedSession } from "#/shared/api/index.ts";
 
 import { sessionRoutes } from "./session-routes.ts";
-import { closeDatabase, resetDatabase, withSessions } from "./sessions.test.support.ts";
+import { resetDatabase, withSessions } from "./sessions.test.support.ts";
 
 const ORIGIN = "https://kikite.test";
 const ID = "0b6f7c1e-2f3a-4d5b-8c9d-0e1f2a3b4c5d";
@@ -59,7 +59,6 @@ const save = (record: RecordedSession): Effect.Effect<Response, Schema.SchemaErr
 const textOf = (response: Response): Effect.Effect<string> => Effect.promise(() => response.text());
 
 beforeEach(() => Effect.runPromise(resetDatabase));
-afterAll(() => Effect.runPromise(closeDatabase));
 
 describe("sessions", () => {
   it.effect("keeps the latest copy of a session under its id", () =>

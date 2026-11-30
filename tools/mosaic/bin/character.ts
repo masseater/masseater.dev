@@ -8,7 +8,14 @@ import {
 import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Config, Duration, Effect, FileSystem, Option, Path, pipe } from "effect";
 
-import { CACHE, MOSAIC, PERSIST, inRepository } from "./lib/repository.ts";
+const CACHE = "tools/mosaic/.cache";
+const PERSIST = "tools/mosaic/.persist";
+const MOSAIC = "target/release/mosaic";
+
+const inRepository = Effect.fn("inRepository")(function* inRepository(file: string) {
+  const path = yield* Path.Path;
+  return path.resolve(import.meta.dirname, "..", "..", "..", file);
+});
 
 const STAGGER_SLOTS = 6;
 const STAGGER_SECONDS = 30;

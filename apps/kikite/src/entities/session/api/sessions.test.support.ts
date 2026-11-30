@@ -8,7 +8,7 @@ const testD1 = makeD1({
   tables: ["sessions"],
 });
 
-export const { closeDatabase, resetDatabase } = testD1;
+export const { resetDatabase } = testD1;
 
 const sessionsDb = testD1.database.pipe(Effect.map(sessionsDbOf));
 

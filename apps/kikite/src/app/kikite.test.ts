@@ -1,9 +1,9 @@
 import { expect, it } from "@effect/vitest";
 import { Effect, MutableRef } from "effect";
-import { afterAll, beforeEach } from "vite-plus/test";
+import { beforeEach } from "vite-plus/test";
 
 import { frontDoor } from "./front-door.ts";
-import { bindings, closeDatabase, reached, resetDatabase } from "./interviewer.test.support.ts";
+import { bindings, reached, resetDatabase } from "./interviewer.test.support.ts";
 
 type Sent = Readonly<{
   path: string;
@@ -45,7 +45,6 @@ beforeEach(() => {
   MutableRef.set(reached, []);
   return Effect.runPromise(resetDatabase);
 });
-afterAll(() => Effect.runPromise(closeDatabase));
 
 it.effect("refuses every write that another site makes the browser send", () =>
   Effect.gen(function* test() {

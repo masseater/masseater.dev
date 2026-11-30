@@ -1,13 +1,11 @@
-import { afterAll, expect, it } from "@effect/vitest";
+import { expect, it } from "@effect/vitest";
 import { Effect } from "effect";
 
 import { asTokenHolder } from "#/entities/api-token/index.server.ts";
 import { mintToken } from "#/features/issue-tokens/index.test.support.ts";
 import type { TokenScope } from "#/shared/db/index.ts";
 
-import { closeDatabase, gate, provided, resetDatabase, sql } from "./upload.test.support.ts";
-
-afterAll(() => Effect.runPromise(closeDatabase));
+import { gate, provided, resetDatabase, sql } from "./upload.test.support.ts";
 
 const OK = 200;
 const FORBIDDEN = 403;

@@ -11,8 +11,17 @@ import {
   pipe,
 } from "effect";
 
-import { ExamplesFile, commons, pageImages, underscored } from "./lib/wikimedia.ts";
-import type { Examples, ExampleValue, Licensed } from "./lib/wikimedia.ts";
+import {
+  ExamplesFile,
+  commons,
+  pageImages,
+  underscored,
+} from "#/features/fetch-technique-examples/index.ts";
+import type {
+  ExampleValue,
+  Examples,
+  Licensed,
+} from "#/features/fetch-technique-examples/index.ts";
 
 const ARTICLE = "content/slog/video-vj-techniques.md";
 const OUTPUT = "src/entities/technique/model/generated/examples.json";

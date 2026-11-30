@@ -1,8 +1,8 @@
 import { layer } from "@effect/vitest";
 import { Effect } from "effect";
-import { afterAll, beforeEach, expect } from "vite-plus/test";
+import { beforeEach, expect } from "vite-plus/test";
 
-import { closeDatabase, resetStores } from "#/shared/lib/cloudflare.test.support.ts";
+import { resetStores } from "#/shared/lib/cloudflare.test.support.ts";
 
 import {
   ClientLayer,
@@ -28,7 +28,6 @@ const restoresWhatAnotherCheckoutStored = Effect.gen(function* restoresWhatAnoth
 }).pipe(Effect.scoped);
 
 beforeEach(() => Effect.runPromise(resetStores));
-afterAll(() => Effect.runPromise(closeDatabase));
 
 layer(ClientLayer, { excludeTestServices: true })("task cache with the vp client", (it) => {
   it.effect(

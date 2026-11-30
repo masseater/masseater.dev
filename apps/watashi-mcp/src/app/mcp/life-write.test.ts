@@ -1,11 +1,9 @@
-import { afterAll, expect, it } from "@effect/vitest";
+import { expect, it } from "@effect/vitest";
 import { Effect } from "effect";
 
 import { routeLifeRead, writeLife } from "#/features/record-life/index.test.support.ts";
 
-import { closeDatabase, resetDatabase, provided, sql } from "./d1.test.support.ts";
-
-afterAll(() => Effect.runPromise(closeDatabase));
+import { resetDatabase, provided, sql } from "./d1.test.support.ts";
 
 const writer = { actor: "test" };
 
