@@ -1,4 +1,4 @@
-import { runMain } from "@r_masseater/node-main";
+import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Array as Arr, Effect, FileSystem, Schema, pipe } from "effect";
 import type { PlatformError } from "effect/PlatformError";
 

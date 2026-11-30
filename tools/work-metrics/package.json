@@ -13,8 +13,7 @@
   },
   "dependencies": {
     "@distilled.cloud/github": "catalog:",
-    "@r_masseater/node-main": "catalog:",
-    "@r_masseater/vitest-otlp": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack",
     "fflate": "catalog:"
   },

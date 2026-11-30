@@ -1,6 +1,6 @@
 import { createToken } from "@distilled.cloud/cloudflare/accounts";
 import type { CloudflareOpContext, CreateTokenError } from "@distilled.cloud/cloudflare/accounts";
-import { runner } from "@r_masseater/workers-tracing/effect";
+import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import {
   Array as Arr,
   DateTime,

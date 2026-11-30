@@ -24,16 +24,7 @@ const Hit = Schema.Struct({
 
 export const Hits = Schema.Array(Hit);
 
-export const SlidesSearch = Schema.Struct({
-  keyword: Schema.optionalKey(Schema.String),
-  tag: Schema.optionalKey(Schema.String),
-});
-
-export const SearchQuery = Schema.Struct({ keyword: Schema.NonEmptyString });
-
 export type DeckValue = typeof Deck.Type;
-
-export type SlidesSearchValue = typeof SlidesSearch.Type;
 
 export type HitValue = typeof Hit.Type;
 
@@ -41,16 +32,12 @@ const EXCERPT = 160;
 
 const START = 0;
 
-const DAY_LENGTH = 10;
-
 export const deckUrl = (file: string): string => `${PERSONAL_ORIGIN}/decks/${file}.html`;
 
 export const pdfUrl = (file: string): string => `${PERSONAL_ORIGIN}/decks/${file}.pdf`;
 
 export const pageUrl = ({ deck, page }: Readonly<{ deck: string; page: number }>): string =>
   `${deckUrl(deck)}#${String(page)}`;
-
-export const dayOf = Str.slice(START, DAY_LENGTH);
 
 export const tagsOf = (decks: readonly DeckValue[]): readonly string[] =>
   pipe(

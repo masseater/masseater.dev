@@ -4,10 +4,10 @@ import type { SettingsValue, TransactionValue } from "#/entities/money/index.ts"
 import type { DeckValue } from "#/entities/slide/index.ts";
 import type { LifeItemValue, MemoValue, SessionValue } from "#/entities/watashi/index.ts";
 import { datedOf, placeOf } from "#/entities/watashi/index.ts";
-import type { PortalPath } from "#/shared/config/index.ts";
-import { jstMinute, shownTime } from "#/shared/model/index.ts";
-
-export const ACTIVITY_KINDS = ["record", "memo", "conversation", "transaction", "slide"] as const;
+import type { ACTIVITY_KINDS } from "#/shared/config/index.ts";
+import { dayOf, jstMinute, shownTime } from "#/shared/model/index.ts";
+import { AppRoute } from "#/shared/routes/index.ts";
+import type { AppRouteValue } from "#/shared/routes/index.ts";
 
 export type ActivityKind = (typeof ACTIVITY_KINDS)[number];
 
@@ -19,30 +19,23 @@ export const KIND_LABELS: Readonly<Record<ActivityKind, string>> = {
   slide: "スライド",
 };
 
-export type ActivityLink =
-  | Readonly<{ kind: "memo"; params: Readonly<{ project: string; name: string }> }>
-  | Readonly<{ kind: "conversation"; params: Readonly<{ session: string }> }>
-  | Readonly<{ kind: "page"; to: PortalPath }>;
-
+/** @stability experimental */
 export type Activity = Readonly<{
   key: string;
   kind: ActivityKind;
   stamp: string;
   title: string;
   context: string;
-  link: ActivityLink;
+  link: AppRouteValue;
 }>;
-
-const DAY_START = 0;
-
-const DAY_END = 10;
 
 const TIME_START = 11;
 
 const TIME_END = 16;
 
-const dayOf = (activity: Activity): string => Str.slice(DAY_START, DAY_END)(activity.stamp);
+const activityDay = (activity: Activity): string => dayOf(activity.stamp);
 
+/** @stability experimental */
 export const timeOf = (activity: Activity): string =>
   Str.slice(TIME_START, TIME_END)(activity.stamp);
 
@@ -55,7 +48,7 @@ const fromRecord = (item: LifeItemValue): Option.Option<Activity> =>
       stamp: shown,
       title,
       context: item.place ?? item.kind ?? "",
-      link: { kind: "page", to: "/records" },
+      link: AppRoute.Records({ search: {} }),
     })),
   );
 
@@ -65,7 +58,7 @@ const fromMemo = (memo: MemoValue): Activity => ({
   stamp: shownTime(memo.updatedAt),
   title: memo.name,
   context: memo.project,
-  link: { kind: "memo", params: { project: memo.project, name: memo.name } },
+  link: AppRoute.Memo({ params: { project: memo.project, name: memo.name } }),
 });
 
 const fromSession = (session: SessionValue): Activity => ({
@@ -74,7 +67,7 @@ const fromSession = (session: SessionValue): Activity => ({
   stamp: jstMinute(session.lastAt),
   title: placeOf(session),
   context: session.source,
-  link: { kind: "conversation", params: { session: session.sessionId } },
+  link: AppRoute.Conversation({ params: { session: session.sessionId }, search: {} }),
 });
 
 const fromTransaction =
@@ -85,16 +78,16 @@ const fromTransaction =
     stamp: transaction.date,
     title: transaction.description,
     context: transaction.label ?? categoryOf(transaction.category),
-    link: { kind: "page", to: "/money" },
+    link: AppRoute.Money({ search: {} }),
   });
 
 const fromDeck = (deck: DeckValue): Activity => ({
   key: deck.file,
   kind: "slide",
-  stamp: Str.slice(DAY_START, DAY_END)(deck.updatedAt),
+  stamp: dayOf(deck.updatedAt),
   title: deck.title,
   context: pipe(deck.tags, Arr.join("・")),
-  link: { kind: "page", to: "/slides" },
+  link: AppRoute.Slides({ search: {} }),
 });
 
 const categoryIn =
@@ -115,6 +108,7 @@ export type ActivitySources = Readonly<{
   decks: readonly DeckValue[];
 }>;
 
+/** @stability experimental */
 export const activitiesOf = (sources: ActivitySources): readonly Activity[] => {
   const memos = pipe(sources.memos, Arr.map(fromMemo));
   const sessions = pipe(sources.sessions, Arr.map(fromSession));
@@ -133,17 +127,20 @@ export const activitiesOf = (sources: ActivitySources): readonly Activity[] => {
   );
 };
 
+/** @stability experimental */
 export type ActivityDay = Readonly<{ day: string; activities: readonly Activity[] }>;
 
+/** @stability experimental */
 export const byDay = (activities: readonly Activity[]): readonly ActivityDay[] =>
   pipe(
     activities,
-    Arr.groupBy(dayOf),
+    Arr.groupBy(activityDay),
     Rec.toEntries,
     Arr.map(([day, group]) => ({ day, activities: group })),
     Arr.sortWith((group) => group.day, Order.flip(Str.Order)),
   );
 
+/** @stability experimental */
 export const countSince = ({
   activities,
   kind,
@@ -151,7 +148,7 @@ export const countSince = ({
 }: Readonly<{ activities: readonly Activity[]; kind: ActivityKind; since: string }>): number =>
   pipe(
     activities,
-    Arr.filter((activity) => activity.kind === kind && dayOf(activity) >= since),
+    Arr.filter((activity) => activity.kind === kind && activityDay(activity) >= since),
     Arr.length,
   );
 
@@ -176,7 +173,7 @@ const summaryOf = ([day, group]: readonly [
     Arr.take(PLACES_SHOWN),
     Arr.join("・"),
   ),
-  link: { kind: "page", to: "/conversations" },
+  link: AppRoute.Conversations(),
 });
 
 const foldedDay = (
@@ -189,10 +186,16 @@ const foldedDay = (
   return group;
 };
 
+/** @stability experimental */
 export const foldConversations = (activities: readonly Activity[]): readonly Activity[] => {
   const others = pipe(activities, Arr.filter(Predicate.not(isConversation)));
   const conversations = pipe(activities, Arr.filter(isConversation));
-  const folded = pipe(conversations, Arr.groupBy(dayOf), Rec.toEntries, Arr.flatMap(foldedDay));
+  const folded = pipe(
+    conversations,
+    Arr.groupBy(activityDay),
+    Rec.toEntries,
+    Arr.flatMap(foldedDay),
+  );
   return pipe(
     others,
     Arr.appendAll(folded),

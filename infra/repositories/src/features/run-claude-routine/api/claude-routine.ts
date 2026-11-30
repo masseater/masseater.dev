@@ -1,4 +1,4 @@
-import { runner } from "@r_masseater/workers-tracing/effect";
+import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { WorkerEntrypoint } from "cloudflare:workers";
 import { Layer, Logger, Option } from "effect";
 import { FetchHttpClient } from "effect/http";

@@ -2,20 +2,9 @@ import { Schema } from "effect";
 
 const Month = Schema.String.check(Schema.isPattern(/^\d{4}-(?:0[1-9]|1[0-2])$/u));
 
-const FLOW_VIEWS = ["detail", "summary"] as const;
-
-export const MoneySearch = Schema.Struct({
-  from: Schema.optionalKey(Month),
-  to: Schema.optionalKey(Month),
-  cursor: Schema.optionalKey(Schema.String),
-  account: Schema.optionalKey(Schema.String),
-  category: Schema.optionalKey(Schema.String),
-  flow: Schema.optionalKey(Schema.Literals(FLOW_VIEWS)),
-});
-
 export const PeriodInput = Schema.Struct({
-  from: Schema.optionalKey(Month),
-  to: Schema.optionalKey(Month),
+  from: Schema.optional(Month),
+  to: Schema.optional(Month),
 });
 
 const Period = Schema.Struct({ from: Month, to: Month });
@@ -23,9 +12,9 @@ const Period = Schema.Struct({ from: Month, to: Month });
 export const TransactionsInput = Schema.Struct({
   from: Month,
   to: Month,
-  cursor: Schema.optionalKey(Schema.String),
-  account: Schema.optionalKey(Schema.String),
-  category: Schema.optionalKey(Schema.String),
+  cursor: Schema.optional(Schema.String),
+  account: Schema.optional(Schema.String),
+  category: Schema.optional(Schema.String),
 });
 
 const NODE_TYPES = ["income", "income-sub", "total", "expense", "expense-sub"] as const;
@@ -99,7 +88,14 @@ export const TransactionPage = Schema.Struct({
   next: Schema.NullOr(Schema.String),
 });
 
-export type MoneySearchValue = typeof MoneySearch.Type;
+export const Overview = Schema.Struct({
+  period: Period,
+  asOf: Schema.String,
+  flow: MoneyFlow,
+  months: Schema.Array(MonthTotal),
+  sheet: BalanceSheet,
+  settings: Settings,
+});
 
 export type TransactionValue = typeof Transaction.Type;
 
@@ -108,6 +104,8 @@ export type AccountBalanceValue = typeof AccountBalance.Type;
 export type FlowNodeValue = typeof FlowNode.Type;
 
 export type PeriodInputValue = typeof PeriodInput.Type;
+
+export type TransactionsInputValue = typeof TransactionsInput.Type;
 
 export type PeriodValue = typeof Period.Type;
 
@@ -121,11 +119,4 @@ export type SettingsValue = typeof Settings.Type;
 
 export type TransactionPageValue = typeof TransactionPage.Type;
 
-export type OverviewValue = Readonly<{
-  period: PeriodValue;
-  asOf: string;
-  flow: MoneyFlowValue;
-  months: readonly MonthTotalValue[];
-  sheet: BalanceSheetValue;
-  settings: SettingsValue;
-}>;
+export type OverviewValue = typeof Overview.Type;

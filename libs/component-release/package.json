@@ -17,7 +17,7 @@
     ".": "./src/app/index.ts"
   },
   "dependencies": {
-    "@r_masseater/node-main": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack"
   },
   "devDependencies": {

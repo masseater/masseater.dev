@@ -14,15 +14,14 @@
       "file": "apps/ai-produced/src/entities/song/model/catalog/*/plugins/*.ts",
       "exports": ["plugin"],
     },
-    {
-      "file": "libs/workers-tracing/src/app/tanstack-start.plain.ts",
-      "exports": ["traceServerFn"],
-    },
   ],
   "overrides": [{ "files": ["**/generated/**"], "rules": { "unused-enum-members": "off" } }],
   "ignoreDependencies": ["@effect/language-service", "fallow-similar-code", "oxlint-tsgolint"],
   "workspaces": {
     "settings": {
+      "apps/portfolio": {
+        "ignoreDependencies": ["@r_masseater/workers-tracing"],
+      },
       "tools/seikin-dance": {
         "ignoreDependencies": ["@mediapipe/tasks-vision"],
       },
@@ -180,7 +179,7 @@
       "enablers": ["@masseater.dev/plover"],
       "entryPointRole": "runtime",
       "entryPoints": ["src/**/*.server.ts"],
-      "alwaysUsed": ["src/app/plover.gen.ts"],
+      "alwaysUsed": ["src/app/generated/plover.ts"],
     },
     {
       "name": "alchemy-stacks",

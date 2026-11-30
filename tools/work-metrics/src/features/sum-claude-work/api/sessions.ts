@@ -1,4 +1,4 @@
-import { logsInFile } from "@r_masseater/vitest-otlp/collector-files";
+import { logsInFile } from "@r_masseater/masseater-utils/vitest-otlp/collector-files";
 import { Effect, Path } from "effect";
 
 import { workOf } from "#/features/sum-claude-work/model/work.ts";

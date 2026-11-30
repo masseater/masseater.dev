@@ -1,6 +1,6 @@
 import { entryDates } from "@masseater.dev/entry-markdown/git-date";
 import type { Dates } from "@masseater.dev/entry-markdown/git-date";
-import { runMain } from "@r_masseater/node-main";
+import { runMain } from "@r_masseater/masseater-utils/node-main";
 import {
   Array as Arr,
   Effect,

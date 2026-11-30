@@ -1,4 +1,4 @@
-import { runner } from "@r_masseater/workers-tracing/effect";
+import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { DurableObject } from "cloudflare:workers";
 import type { env as workerEnv } from "cloudflare:workers";
 import { Duration, Effect, Logger, Option, Schedule } from "effect";

@@ -1,7 +1,7 @@
 import { layerTest } from "@effect/platform-node/NodeHttpServer";
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
-import { waitForSpans } from "@r_masseater/vitest-otlp";
-import type { ReceivedSpan } from "@r_masseater/vitest-otlp";
+import { waitForSpans } from "@r_masseater/masseater-utils/vitest-otlp";
+import type { ReceivedSpan } from "@r_masseater/masseater-utils/vitest-otlp";
 import type { PlatformError } from "effect";
 import {
   Array,

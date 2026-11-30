@@ -7,3 +7,5 @@ Each picture is one page, `pages/nikogori/<slug>/index.html`, with its preview i
 `security-headers/vite` writes `_headers` at build time with one Content-Security-Policy per page, so every page needs its own inline style hashed. Vite moves each module script into `assets/`, so scripts stay `'self'`.
 
 The site has no Worker script, so every request is a static asset request, which Cloudflare does not bill.
+
+Browsers and tools also dispatch plain `Event`s named `keydown` or `pointermove`, as autofill and gremlins.js do, so an input handler first checks `instanceof KeyboardEvent` or `instanceof PointerEvent` and returns otherwise. `src/shared/config/site.test.ts` opens every page in `PAGES` in Chromium, fires such plain events at it and fails on any uncaught error.

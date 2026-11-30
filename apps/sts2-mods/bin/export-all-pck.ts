@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import { mustSucceed, outputOf, sha256Of } from "@r_masseater/github-workflow";
-import { runMain } from "@r_masseater/node-main";
+import { mustSucceed, outputOf, sha256Of } from "@r_masseater/masseater-utils/github-workflow";
+import { runMain } from "@r_masseater/masseater-utils/node-main";
 import {
   Array as Arr,
   Config,

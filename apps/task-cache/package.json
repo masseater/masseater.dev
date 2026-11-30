@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@masseater.dev/repositories": "workspace:*",
-    "@r_masseater/workers-tracing": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "cborg": "catalog:",
     "drizzle-orm": "catalog:stack",
     "effect": "catalog:stack",

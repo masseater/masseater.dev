@@ -98,24 +98,6 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
     enabled: true,
   },
   {
-    id: "med-db-daily-import",
-    name: "メドレー新着の取り込み",
-    description: "ニコニコ動画に新しく投稿されたメドレーをメドDBに追加する",
-    cron: "23 13 * * *",
-    timezone: JST,
-    project: "med-db",
-    prompt: promptOf({
-      purpose: "直近 7 日にニコニコ動画へ投稿されたメドレーを、メドDB にちょうど 1 行ずつ載せる。",
-      sources:
-        "ニコニコ動画のスナップショット検索 API が返す、メドレーの 4 つのタグに完全一致する直近 7 日の動画と、MCP ポータルの med-db にある登録済みの動画。",
-      work: "import-new-medleys スキルを実行する。登録済みの動画には何も書き込まない。",
-      report:
-        "足した件数と、足すか結び付けた動画の contentId とタイトルを、このスレッドに書く。何も無ければ「新着なし」の 1 行にする。",
-      done: "期間中の動画がすべてメドDB にちょうど 1 行ずつあり、このスレッドが resolve されている。",
-    }),
-    enabled: true,
-  },
-  {
     id: "memory-tidy",
     name: "メモリ整理",
     description: "プロジェクトメモリを整理する",

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { runMain } from "@r_masseater/node-main";
+import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Array as Arr, Boolean as Bool, Effect, FileSystem, Path, pipe } from "effect";
 import { Command, Flag } from "effect/cli";
 import { pageSlug, pageHashes } from "security-headers/static";

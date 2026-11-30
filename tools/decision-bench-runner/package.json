@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@openrouter/sdk": "catalog:",
-    "@r_masseater/node-main": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "bench-summary": "workspace:*",
     "effect": "catalog:stack",
     "forecast-calibration-kit": "catalog:",

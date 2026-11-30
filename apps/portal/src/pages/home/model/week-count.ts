@@ -4,6 +4,7 @@ import { previousWeekStart, weekStart } from "./week.ts";
 
 export type WeekCount = Readonly<{ now: number; before: number }>;
 
+/** @stability experimental */
 export const weekCount = ({
   activities,
   kind,

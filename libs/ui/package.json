@@ -19,7 +19,6 @@
     "./heading": "./src/shared/ui/heading.tsx",
     "./heading-class": "./src/shared/lib/heading-class.ts",
     "./page-footer": "./src/shared/ui/page-footer.tsx",
-    "./scroll-chip-row": "./src/shared/ui/scroll-chip-row.tsx",
     "./page-header": "./src/shared/ui/page-header.tsx",
     "./page-swap": "./src/shared/lib/page-swap.ts",
     "./pointer": "./src/shared/lib/pointer.ts",
@@ -37,6 +36,7 @@
   "dependencies": {
     "@fontsource-variable/roboto-flex": "catalog:",
     "@paper-design/shaders-react": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
     "radix-ui": "catalog:stack",

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { runMain } from "@r_masseater/node-main";
+import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Array, Console, Effect, FileSystem, Path, Schema, String, pipe } from "effect";
 import { Argument, Command, Flag } from "effect/cli";
 

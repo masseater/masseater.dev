@@ -2,6 +2,6 @@
   "extends": "../../tsconfig.json",
   "include": ["src", "bin", "vite.config.ts"],
   "compilerOptions": {
-    "types": ["node", "@cloudflare/workers-types", "@r_masseater/msch/vite"]
+    "types": ["node"]
   }
 }

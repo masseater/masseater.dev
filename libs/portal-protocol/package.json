@@ -10,6 +10,9 @@
   "exports": {
     ".": "./src/app/index.ts"
   },
+  "dependencies": {
+    "effect": "catalog:stack"
+  },
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:",
     "vite-plus": "catalog:stack"

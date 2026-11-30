@@ -5,7 +5,7 @@ import {
   repos,
 } from "@distilled.cloud/github";
 import type { Config, GithubOpContext } from "@distilled.cloud/github";
-import { runner } from "@r_masseater/workers-tracing/effect";
+import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { DateTime, Effect, Layer, Logger, Redacted, Schema } from "effect";
 import { layer as fetchHttpClient } from "effect/http/FetchHttpClient";
 

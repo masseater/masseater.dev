@@ -15,7 +15,7 @@
     "@masseater.dev/sts2-protocol": "workspace:*",
     "@masseater.dev/yogoto-protocol": "workspace:*",
     "@masseater.dev/yohaku-protocol": "workspace:*",
-    "@r_masseater/node-main": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack",
     "quicktype-core": "catalog:"
   },

@@ -171,7 +171,7 @@ export const projects: readonly Project[] = [
     name: "vitest-otlp",
     tags: ["package"],
     description: "テスト中に届いた OTLP のトレース・メトリクス・ログを Vitest で確かめるプラグイン",
-    href: `${NPM}/@r_masseater/vitest-otlp`,
+    href: `${NPM}/@r_masseater/masseater-utils`,
     links: [],
     blogs: [],
   },
@@ -186,7 +186,8 @@ export const projects: readonly Project[] = [
   {
     name: "workers-tracing",
     tags: ["package"],
-    description: "Effect・TanStack Start・Elysia のスパンを Cloudflare Workers のトレースに載せる",
+    description:
+      "Cloudflare Workers が記録したスパンを読み戻し、期待したスパンが欠けると CI を落とす",
     href: `${NPM}/@r_masseater/workers-tracing`,
     links: [],
     blogs: [],
