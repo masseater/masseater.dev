@@ -32,10 +32,11 @@ export const portfolio = {
   externalSections,
   traces: {
     path: tracesPath,
-    url: `${url}${tracesPath}`,
     service: "masseater-dev-web",
   },
 } as const;
+
+export const tracesUrl = (page: string): string => new URL(portfolio.traces.path, page).href;
 
 export const sectionUrl = (category: string): string =>
   Option.getOrElse(

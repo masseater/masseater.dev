@@ -5,7 +5,7 @@ tags: ["decision-model", "oxlint", "lint"]
 published: true
 ---
 
-一部のリントルールは、構文木上にパターンとして記述できない。「この呼び出しはログに個人データを書き込むか」や「この関数名は読み取りを約束しているのに、本体は書き込みもしているか」などがその例である。人間や大規模言語モデルが、レビュー時にこれらを判定する必要があった。現在では、[oxlint-plugin-decision](https://github.com/masseater/masseater.dev/tree/main/libs/oxlint-plugin-decision) を用いて、リント実行のたびにdecision modelがこれらを判定している。
+一部のリントルールは、構文木上にパターンとして記述できない。「この呼び出しはログに個人データを書き込むか」や「この関数名は読み取りを約束しているのに、本体は書き込みもしているか」などがその例である。人間や大規模言語モデルが、レビュー時にこれらを判定する必要があった。現在では、[oxlint-plugin-decision](https://github.com/masseater/ecosystems/tree/main/libs/oxlint-plugin-decision) を用いて、リント実行のたびにdecision modelがこれらを判定している。
 
 ## なぜ decision model なのか
 
@@ -47,7 +47,7 @@ AWSの[Strands Decider](https://github.com/strands-labs/strands-decider)は、�
 
 [^sloppedia-decision-model]: masseater「[decision model](https://masseater.dev/sloppedia/decision-model)」Sloppedia。
 
-[^plugin-readme]: masseater「[@r_masseater/oxlint-plugin-decision](https://github.com/masseater/masseater.dev/tree/main/libs/oxlint-plugin-decision)」GitHub。
+[^plugin-readme]: masseater「[@r_masseater/oxlint-plugin-decision](https://github.com/masseater/ecosystems/tree/main/libs/oxlint-plugin-decision)」GitHub。
 
 [^liquid-docs]: Liquid AI「[Decision Models](https://docs.liquid.ai/lfm/models/decision-models)」2026年11月18日閲覧。
 
