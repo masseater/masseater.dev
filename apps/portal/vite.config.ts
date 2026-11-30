@@ -4,21 +4,12 @@ import {
   rejectsUnauthenticated,
 } from "@masseater.dev/cloudflare-account/run-tasks";
 import { plover } from "@masseater.dev/plover/vite";
-import tailwindcss from "@tailwindcss/vite";
 import { lapse } from "lapse";
 import { defineConfig } from "vite-plus";
-import type { PluginOption } from "vite-plus";
 
 import { SITE_HOST } from "./src/shared/config/index.ts";
 
-const appPlugins = (mode: string): PluginOption[] => {
-  if (mode === "test") {
-    return [];
-  }
-  return [tailwindcss(), plover()];
-};
-
-export default defineConfig(({ mode }) => ({
+export default defineConfig(() => ({
   run: {
     tasks: {
       ...alchemyTasks,
@@ -36,5 +27,5 @@ export default defineConfig(({ mode }) => ({
     },
   },
   test: { include: ["src/**/*.test.ts"] },
-  plugins: [lapse(), ...appPlugins(mode)],
+  plugins: [lapse(), plover()],
 }));

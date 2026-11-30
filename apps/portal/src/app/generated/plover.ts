@@ -45,6 +45,8 @@ import type {
   ReadConversationLive as server16,
 } from "#/entities/watashi/api/sessions.server.ts";
 
+import type { app } from "#/app/app.ts";
+
 /** @stability experimental */
 export type { Register } from "@masseater.dev/plover/register";
 
@@ -88,3 +90,6 @@ declare module "@masseater.dev/plover/register" {
       | typeof server16;
   }
 }
+
+/** @stability experimental */
+export type App = typeof app;

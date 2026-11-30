@@ -1,9 +1,8 @@
 import { ownerAuthEndpoints } from "@masseater.dev/owner-auth/server";
 import { webRoutes } from "@masseater.dev/plover/worker";
-import { Boolean as Bool, Effect, Layer, Option, String as Str, pipe } from "effect";
-import { Headers, HttpRouter, HttpServerResponse } from "effect/http";
-import type { HttpBody } from "effect/http";
-import { securityHeaders } from "security-headers/http";
+import { Boolean as Bool, Effect, Layer, Option, pipe } from "effect";
+import { HttpRouter, HttpServerResponse } from "effect/http";
+import { isHtml } from "security-headers/http";
 
 import { SEARCH_INDEX_ORIGIN } from "#/shared/config/index.ts";
 
@@ -14,16 +13,6 @@ import { injectBeacon } from "./server/web-analytics.server.ts";
 const ROBOTS = "X-Robots-Tag";
 
 const NOINDEX = "noindex";
-
-const contentTypeOf = (body: HttpBody.HttpBody.Proto): Option.Option<string> =>
-  Option.fromNullishOr(body.contentType);
-
-const isHtml = (response: HttpServerResponse.HttpServerResponse): boolean =>
-  pipe(
-    contentTypeOf(response.body),
-    Option.orElse(() => Headers.get(response.headers, "content-type")),
-    Option.exists(Str.startsWith("text/html")),
-  );
 
 const withBeacon = (
   response: HttpServerResponse.HttpServerResponse,
@@ -49,6 +38,5 @@ const pageHeaders = HttpRouter.middleware(
 /** @stability experimental */
 export const medDbHttp = Layer.mergeAll(
   webRoutes(ownerAuthEndpoints({ mcp: serveMcp, auth: handleAuth })),
-  securityHeaders,
   pageHeaders,
 );

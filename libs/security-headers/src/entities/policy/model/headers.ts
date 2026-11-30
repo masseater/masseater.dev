@@ -112,6 +112,41 @@ export const STATIC_PAGE_HEADERS = {
   }),
 } as const;
 
+export interface PageSources {
+  readonly image?: readonly string[];
+  readonly frame?: readonly string[];
+  readonly font?: readonly string[];
+}
+
+const isolationOf = (frame: readonly string[] | undefined): Readonly<Record<string, string>> =>
+  Option.match(Option.fromNullishOr(frame), {
+    onNone: () => SECURITY_HEADERS_CREDENTIALLESS,
+    onSome: () => SECURITY_HEADERS_EMBEDDING,
+  });
+
+export const serverPageHeaders = ({
+  image = [],
+  frame,
+  font,
+}: PageSources): Readonly<Record<string, string>> => ({
+  ...isolationOf(frame),
+  "Content-Security-Policy": contentSecurityPolicy({
+    script: [],
+    style: [],
+    image: ["blob:", ...image],
+    styleAttr: true,
+    ...Rec.getSomes({ frame: Option.fromNullishOr(frame), font: Option.fromNullishOr(font) }),
+  }),
+});
+
+export const SERVER_PAGE_HEADERS = serverPageHeaders({});
+
+export const EMBEDDED_VIDEO_SOURCES = {
+  image: ["https://i.ytimg.com", "https://nicovideo.cdn.nimg.jp"],
+  frame: ["https://embed.nicovideo.jp", "https://www.youtube-nocookie.com"],
+  font: ["data:"],
+} as const satisfies PageSources;
+
 export const assetHeaders = ({
   page,
   base = "",

@@ -179,7 +179,7 @@
       "enablers": ["@masseater.dev/plover"],
       "entryPointRole": "runtime",
       "entryPoints": ["src/**/*.server.ts"],
-      "alwaysUsed": ["src/app/generated/plover.ts"],
+      "alwaysUsed": ["src/app/generated/plover.ts", "src/app/styles.css"],
     },
     {
       "name": "alchemy-stacks",
