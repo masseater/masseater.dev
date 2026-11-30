@@ -21,7 +21,10 @@ const long = (): Plan => {
   const spread = pipe(
     Arr.range(NONE, SPREAD_BARS - ONE),
     Arr.map((bar) => ({
-      pitch: plan.notes.Lead[NONE]?.pitch ?? NONE,
+      pitch: pipe(
+        Arr.head(plan.notes.Lead),
+        Option.match({ onNone: () => NONE, onSome: (note) => note.pitch }),
+      ),
       start: bar * STEPS_PER_BAR,
       len: TWO,
       vel: 100,

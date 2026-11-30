@@ -3,6 +3,7 @@ import { Array as Arr, Option, pipe } from "effect";
 
 import { barsToSeconds } from "#/entities/project/index.ts";
 import { Playback } from "#/features/preview-audio/index.ts";
+import type { Roll } from "#/features/render-medley/index.ts";
 import { BAR_WIDTH, shownBars } from "#/pages/timeline/model/grid.ts";
 import { TIMELINE, TIMELINE_MIDI, TimelinePageMessage } from "#/pages/timeline/model/messages.ts";
 import type { TimelineMessage } from "#/pages/timeline/model/messages.ts";
@@ -36,14 +37,43 @@ const Ruler = (board: Board, bars: number, columns: string): Part => {
   return board.html.div.class("ruler").style({ gridTemplateColumns: columns }).children(ticks);
 };
 
-const Labels = ({ html, layers }: Board): Part => {
+const RollLane = ({ html }: Board, roll: Roll, width: number): Part =>
+  html.div
+    .key(roll.name)
+    .class("roll")
+    .children(
+      html.svg
+        .attrs({
+          viewBox: `0 0 ${width} ${roll.rows}`,
+          preserveAspectRatio: "none",
+          role: "img",
+          "aria-label": roll.name,
+        })
+        .style({ width: `${width * BAR_WIDTH}px` })
+        .children(html.path.attr("d", roll.path)),
+    );
+
+const Rolls = (board: Board, bars: number): readonly Part[] =>
+  pipe(
+    board.model.roll,
+    Arr.map((roll) => RollLane(board, roll, bars)),
+  );
+
+const Labels = (board: Board): Part => {
+  const { html, layers } = board;
   const names = pipe(
     Arr.range(NEXT, layers),
     Arr.map((layer) => html.div.key(String(layer)).class("lbl").children(`レイヤー ${layer}`)),
   );
-  return html.div
-    .class("labels")
-    .children(html.div.class("rulerpad"), names, html.div.class("lbl").children(JOINS));
+  return html.div.class("labels").children(
+    html.div.class("rulerpad"),
+    names,
+    html.div.class("lbl").children(JOINS),
+    pipe(
+      board.model.roll,
+      Arr.map((roll) => html.div.key(roll.name).class("lbl roll-lbl").children(roll.name)),
+    ),
+  );
 };
 
 const Head = ({ html, playback, model, total, bpm }: Board): Option.Option<Part> => {
@@ -77,6 +107,7 @@ export const Grid = (board: Board): Part => {
       Ruler(board, bars, columns),
       lanes,
       JoinLane({ board, columns }),
+      Rolls(board, bars),
       Option.toArray(Head(board)),
     );
   return html.div

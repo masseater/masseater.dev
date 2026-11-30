@@ -116,7 +116,13 @@ it.effect("arranges the whole table as MIDI, then plays it from the clicked bar"
         },
       },
     ]);
-    story.resolve(RenderMidi, { key: "design", problems: ["clash"], built: 0, reused: 3 });
+    story.resolve(RenderMidi, {
+      key: "design",
+      problems: ["clash"],
+      built: 0,
+      reused: 3,
+      roll: [],
+    });
     story.expectExact(TogglePlayback);
     expect(requested(story)).toMatchObject([
       { id: "timeline-midi", clips: [{ _tag: "Rendered", key: "design", from: 8 }] },

@@ -54,7 +54,7 @@ const clickedPlayMidi = TimelinePageDef.update("ClickedPlayMidi", (step) => {
       onFailure: (reason) => TimelinePageMessage.FailedMidi({ reason }),
     }),
   );
-  return step.evolve({ building: true, note: "", problems: [] }).run(rendered);
+  return step.evolve({ building: true, note: "", problems: [], roll: [] }).run(rendered);
 });
 
 const builtNote = (built: number, reused: number): string =>
@@ -65,14 +65,14 @@ const builtNote = (built: number, reused: number): string =>
 
 const renderedMidi = TimelinePageDef.update("RenderedMidi", (step, done) => {
   const from = barsToSeconds({ bars: step.model.from, bpm: step.props.project.bpm });
-  const { key, problems, built, reused } = done;
+  const { key, problems, built, reused, roll } = done;
   return step
-    .evolve({ building: false, note: builtNote(built, reused), problems })
+    .evolve({ building: false, note: builtNote(built, reused), problems, roll })
     .run(TogglePlayback.make({ id: TIMELINE_MIDI, clips: renderedClips({ key, from }) }));
 });
 
 const failedMidi = TimelinePageDef.update("FailedMidi", (step, { reason }) =>
-  step.evolve({ building: false, note: reason, problems: [] }),
+  step.evolve({ building: false, note: reason, problems: [], roll: [] }),
 );
 
 const clickedBar = TimelinePageDef.update("ClickedBar", (step, { bar }) => {
