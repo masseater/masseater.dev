@@ -9,6 +9,7 @@
     "directory": "libs/nembrook"
   },
   "bin": {
+    "render-medley": "./bin/render-medley.ts",
     "write-songbook": "./bin/write-songbook.ts"
   },
   "type": "module",
@@ -24,7 +25,8 @@
     "@r_masseater/masseater-utils": "catalog:",
     "@soundtouchjs/core": "catalog:",
     "effect": "catalog:stack",
-    "lucide": "catalog:"
+    "lucide": "catalog:",
+    "spessasynth_core": "catalog:"
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",

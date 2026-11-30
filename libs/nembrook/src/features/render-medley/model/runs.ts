@@ -1,0 +1,135 @@
+import { Array as Arr, Boolean as Bool, Option, pipe } from "effect";
+
+import { STEPS_PER_BAR } from "#/entities/song/index.ts";
+
+import { pool } from "./chords.ts";
+import { roundStep } from "./score.ts";
+import type { Voiced } from "./score.ts";
+import type { Section } from "./sections.ts";
+import { chordAt, silentAt } from "./segments.ts";
+import type { Harmony } from "./segments.ts";
+import { NONE, ONE, TWO } from "./units.ts";
+
+const RUN_LOW = 60;
+const RUN_HIGH = 91;
+const FILL_LOW = 72;
+const RUN_LEN = 0.42;
+const RUN_BASE = 70;
+const RUN_START = 82;
+const RUN_RISE = 2;
+const FILL_ACCENT = 92;
+const ACCENT_PERIOD = 8;
+const LONG_RUN = 16;
+const SHORT_RUN = 8;
+const LEAD_LONG = 8;
+const LEAD_SHORT = 4;
+const BIG_SECTION = 8;
+const FILL_HALF = 8;
+const FILL_STEPS = 32;
+const FILL_TOP = 7;
+
+export interface RunContext {
+  readonly harmony: Harmony;
+  readonly sections: readonly Section[];
+  readonly hot: ReadonlySet<number>;
+  readonly bars: number;
+}
+
+const runNote = (pitch: number, start: number, vel: number): Voiced => ({
+  track: "Run",
+  pitch,
+  start,
+  len: RUN_LEN,
+  vel,
+});
+
+const runUp = (harmony: Harmony, from: number, count: number): readonly Voiced[] =>
+  pipe(
+    Arr.range(NONE, count - ONE),
+    Arr.flatMap((index) => {
+      const start = from + index / TWO;
+      if (start < NONE || silentAt(harmony, start)) {
+        return [];
+      }
+      const pitches = pool(chordAt(harmony, start), RUN_LOW, RUN_HIGH);
+      const slot = Math.round((index * (pitches.length - ONE)) / Math.max(ONE, count - ONE));
+      return pipe(
+        pitches,
+        Arr.get(slot),
+        Option.map((pitch) => runNote(pitch, start, RUN_START + index * RUN_RISE)),
+        Option.toArray,
+      );
+    }),
+  );
+
+const sectionRuns = (harmony: Harmony, section: Section): readonly Voiced[] => [
+  ...Bool.match(section.at > NONE, {
+    onFalse: () => [],
+    onTrue: () => runUp(harmony, section.at * STEPS_PER_BAR - LEAD_LONG, LONG_RUN),
+  }),
+  ...Bool.match(section.bars >= BIG_SECTION, {
+    onFalse: () => [],
+    onTrue: () => runUp(harmony, (section.at + LEAD_SHORT) * STEPS_PER_BAR - LEAD_SHORT, SHORT_RUN),
+  }),
+];
+
+const fillIndex = (index: number): number => {
+  const folded = index % STEPS_PER_BAR;
+  return Bool.match(folded < FILL_HALF, {
+    onFalse: () => STEPS_PER_BAR - ONE - folded,
+    onTrue: () => folded,
+  });
+};
+
+const fillNotes = (harmony: Harmony, taken: ReadonlySet<number>, bar: number): readonly Voiced[] =>
+  pipe(
+    Arr.range(NONE, FILL_STEPS - ONE),
+    Arr.flatMap((index) => {
+      const start = bar * STEPS_PER_BAR + index / TWO;
+      if (silentAt(harmony, start) || taken.has(roundStep(start))) {
+        return [];
+      }
+      const pitches = pool(chordAt(harmony, start), FILL_LOW, RUN_HIGH);
+      const slot = Math.min(
+        pitches.length - ONE,
+        Math.round((fillIndex(index) * (pitches.length - ONE)) / FILL_TOP),
+      );
+      return pipe(
+        pitches,
+        Arr.get(slot),
+        Option.map((pitch) =>
+          runNote(
+            pitch,
+            start,
+            Bool.match(index % ACCENT_PERIOD === NONE, {
+              onFalse: () => RUN_BASE,
+              onTrue: () => FILL_ACCENT,
+            }),
+          ),
+        ),
+        Option.toArray,
+      );
+    }),
+  );
+
+export const runsOf = (context: RunContext, end: number): readonly Voiced[] => {
+  const lead = [
+    ...pipe(
+      context.sections,
+      Arr.flatMap((section) => sectionRuns(context.harmony, section)),
+    ),
+    ...runUp(context.harmony, end - LEAD_LONG, LONG_RUN),
+  ];
+  const taken = new Set(
+    pipe(
+      lead,
+      Arr.map((note) => roundStep(note.start)),
+    ),
+  );
+  const fills = pipe(
+    Arr.range(NONE, context.bars - ONE),
+    Arr.filter((bar) => context.hot.has(bar)),
+    Arr.flatMap((bar) => fillNotes(context.harmony, taken, bar)),
+  );
+  return [...lead, ...fills];
+};

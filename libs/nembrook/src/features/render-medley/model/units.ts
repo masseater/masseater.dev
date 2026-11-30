@@ -1,0 +1,11 @@
+export const NONE = 0;
+export const ONE = 1;
+export const TWO = 2;
+export const HALF = 0.5;
+export const OCTAVE = 12;
+export const PRECISION = 1000;
+export const NO_ROOT = -1;
+export const STEP_EPSILON = 1e-6;
+export const THREE = 3;
+export const FIVE = 5;
+export const SEVEN = 7;
