@@ -132,13 +132,19 @@ const listedOf = (row: Cells): Option.Option<Listed> =>
     ({ song, works }) => Str.isNonEmpty(song.title) && works.length > NONE,
   );
 
-const sameSong = (left: SheetSong, right: SheetSong): boolean => songKey(left) === songKey(right);
+const uniqueSongs = (songs: readonly SheetSong[]): readonly SheetSong[] =>
+  pipe(
+    songs,
+    Arr.map((sheetSong): readonly [string, SheetSong] => [songKey(sheetSong), sheetSong]),
+    Rec.fromEntries,
+    Rec.values,
+  );
 
 const titleCountsOf = (listed: readonly Listed[]): Readonly<Record<string, number>> =>
   pipe(
     listed,
     Arr.map(({ song }) => song),
-    Arr.dedupeWith(sameSong),
+    uniqueSongs,
     Arr.groupBy(({ title }) => title),
     Rec.map((group) => group.length),
   );
@@ -157,7 +163,7 @@ const songsByWork = (listed: readonly Listed[]): Readonly<Record<string, readonl
       pipe(
         pairs,
         Arr.map(([, song]) => song),
-        Arr.dedupeWith(sameSong),
+        uniqueSongs,
       ),
     ),
   );
