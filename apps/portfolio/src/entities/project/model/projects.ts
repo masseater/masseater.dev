@@ -2,7 +2,7 @@ export type ProjectLink = Readonly<{ label: string; href: string }>;
 
 export type BlogRef = Readonly<{ category: "slog"; slug: string }>;
 
-const projectTags = ["site", "package", "plugin", "app", "mcp", "template", "skill"] as const;
+const projectTags = ["site", "package", "plugin", "app", "mcp", "skill"] as const;
 
 export type ProjectTag = (typeof projectTags)[number];
 
@@ -140,15 +140,6 @@ export const projects: readonly Project[] = [
     href: `${GITHUB}/konomi`,
     links: [],
     blogs: [],
-  },
-  {
-    name: "typescript-template",
-    tags: ["template"],
-    description:
-      "検査・CI・デプロイがそろった、Cloudflare で動く TypeScript の Web アプリのテンプレート",
-    href: `${GITHUB}/typescript-template`,
-    links: [],
-    blogs: [blog("typescript-template")],
   },
   {
     name: "lint-kit",

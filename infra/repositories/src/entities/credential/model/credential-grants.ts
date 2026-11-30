@@ -60,7 +60,6 @@ const REPOSITORY_IDS = {
   "masseater.dev": "1411948414",
   mirucord: "1411929170",
   msa: "1420519505",
-  "typescript-template": "1392626348",
 } as const;
 
 type GrantedRepository = keyof typeof REPOSITORY_IDS;
@@ -96,7 +95,6 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [grantKeyOf("ecosystems")]: "deploy",
   [grantKeyOf("mirucord")]: "deploy",
   [grantKeyOf("msa")]: "deploy",
-  [grantKeyOf("typescript-template")]: "deploy",
 };
 
 type PermissionLevel = "read" | "write";
@@ -118,7 +116,7 @@ export type GitHubGrant = Readonly<{
   repositories?: readonly string[];
 }>;
 
-const RELEASE_REPOSITORIES: readonly GrantedRepository[] = ["lint-kit", "typescript-template"];
+const RELEASE_REPOSITORIES: readonly GrantedRepository[] = ["lint-kit"];
 
 const releaseGrant = (repository: GrantedRepository): readonly [string, GitHubGrant] => [
   grantKeyOf(repository),
