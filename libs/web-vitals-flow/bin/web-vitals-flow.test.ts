@@ -62,6 +62,7 @@ const serveSite = Layer.build(layerTest).pipe(
 const measure = (
   origin: string,
   reportDirectory: string,
+  runs = "3",
 ): Effect.Effect<
   { readonly exitCode: ChildProcessSpawner.ExitCode; readonly output: string },
   PlatformError.PlatformError,
@@ -76,7 +77,7 @@ const measure = (
         [
           path.join(import.meta.dirname, "web-vitals-flow.ts"),
           "--runs",
-          "1",
+          runs,
           "--report-dir",
           reportDirectory,
           "--chrome-flags=--no-sandbox",
@@ -165,4 +166,15 @@ test("a load and a link transition are measured, reported and traced, and links 
       Effect.fromOption,
     );
     expect(exitCode).toBe(EXIT_CODES[judge.status.code ?? "STATUS_CODE_UNSET"]);
+  }).pipe(Effect.scoped, services.runPromise));
+
+test("a run count below the minimum is refused before anything is measured", () =>
+  Effect.gen(function* refused() {
+    const fileSystem = yield* FileSystem.FileSystem;
+    const origin = yield* serveSite;
+    const reportDirectory = yield* fileSystem.makeTempDirectoryScoped();
+
+    const { exitCode } = yield* measure(origin, reportDirectory, "1");
+    expect(exitCode).not.toBe(0);
+    expect(yield* fileSystem.readDirectory(reportDirectory)).toStrictEqual([]);
   }).pipe(Effect.scoped, services.runPromise));

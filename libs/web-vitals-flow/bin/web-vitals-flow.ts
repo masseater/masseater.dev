@@ -9,6 +9,7 @@ import { measureFlow } from "#/features/measure-flow/index.ts";
 const MINIMUM_URLS = 1;
 const FIRST_RUN = 1;
 const DEFAULT_RUNS = 5;
+const MINIMUM_RUNS = 3;
 
 const taggedError = Schema.TaggedError;
 
@@ -31,6 +32,11 @@ const command = Command.make(
       Flag.withDescription("Space-separated flags passed to Chrome"),
     ),
     runs: Flag.Int("runs").pipe(
+      Flag.filter(
+        (runs) => runs >= MINIMUM_RUNS,
+        (runs) =>
+          `--runs ${runs.toString()} is too few; the median needs at least ${MINIMUM_RUNS.toString()} runs`,
+      ),
       Flag.withDefault(DEFAULT_RUNS),
       Flag.withDescription("How many times the flow runs; each step is judged by its median"),
     ),
