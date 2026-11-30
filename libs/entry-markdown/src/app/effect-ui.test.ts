@@ -76,6 +76,8 @@ test(
         lazyImage: /<img[^>]*loading="lazy"/u.test(html),
         footnoteTrigger: /<sup><a[^>]*data-footnote-ref[^>]*>1<\/a>/u.test(html),
         footnotes: pipe(html, Str.includes('<h2 id="footnote-label">出典</h2>')),
+        footnoteIds: pipe(html, Str.includes('id="note-fnref-1"')),
+        scannerBait: pipe(html, Str.includes("user-content")),
       }).toStrictEqual({
         heading: true,
         alignedCell: true,
@@ -83,6 +85,8 @@ test(
         lazyImage: true,
         footnoteTrigger: true,
         footnotes: true,
+        footnoteIds: true,
+        scannerBait: false,
       });
     }).pipe(Effect.runPromise),
   SHIKI_LOAD,

@@ -1,7 +1,8 @@
+import { beaconHtml } from "@masseater.dev/ui/web-analytics";
 import { Array as Arr, Boolean as Bool, Option, pipe, String as Str } from "effect";
 
 import type { PageMeta } from "#/entities/catalog/index.ts";
-import { PUBLIC_APP, SITE_NAME, SITE_ORIGIN, webAnalyticsBeacon } from "#/shared/config/index.ts";
+import { PUBLIC_APP, SITE_NAME, SITE_ORIGIN } from "#/shared/config/index.ts";
 
 export type PageSettings = Readonly<{ beaconToken: string; indexable: boolean }>;
 
@@ -19,11 +20,6 @@ const property = (name: string, content: string): string =>
 
 const named = (name: string, content: string): string =>
   `<meta name="${name}" content="${escaped(content)}">`;
-
-const beacon = (token: string): string => {
-  const { src, "data-cf-beacon": config } = webAnalyticsBeacon(token);
-  return `<script defer src="${escaped(src)}" data-cf-beacon="${escaped(config)}"></script>`;
-};
 
 const imageTags = (image: Option.Option<string>): readonly string[] =>
   Option.match(image, {
@@ -64,7 +60,7 @@ export const pageHtml =
       `<link rel="apple-touch-icon" href="${PUBLIC_APP.base}/apple-touch-icon.png">`,
       `<link rel="stylesheet" href="${PUBLIC_APP.style}">`,
       `<script type="module" src="${PUBLIC_APP.script}"></script>`,
-      beacon(beaconToken),
+      beaconHtml(beaconToken),
     ];
     return pipe(
       [
