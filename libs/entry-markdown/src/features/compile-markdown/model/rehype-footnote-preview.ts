@@ -10,7 +10,9 @@ export type Transform<Input, Output> = (input: Input) => Output;
 
 type Definitions = ReadonlyMap<string, readonly ElementContent[]>;
 
-const DEFINITION_PREFIX = "user-content-fn-";
+export const CLOBBER_PREFIX = "note-";
+
+const DEFINITION_PREFIX = `${CLOBBER_PREFIX}fn-`;
 
 const COMPONENT = "FootnoteRef";
 

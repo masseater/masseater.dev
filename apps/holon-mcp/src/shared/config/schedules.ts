@@ -26,6 +26,43 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
     enabled: true,
   },
   {
+    id: "collect-references",
+    name: "参考収集",
+    description: "収集キューの 1 人ごとにスレッドを開き、関連する人を連鎖的に集める",
+    cron: "17 * * * *",
+    timezone: JST,
+    project: "collector",
+    prompt: promptOf({
+      purpose:
+        "美的センスの高い人とその作品を、登録済みの人から連鎖的にたどって途切れずに集め、1 人を 1 スレッドで調べる。",
+      sources:
+        "リポジトリ ID 1478096742 の非公開リポジトリの main にある docs/queue.md と、このプロジェクトのスレッド一覧。",
+      work: "collect-references スキルの振り分けを実行する。キューの 1 人ごとに 1 スレッドをコーディネーターに頼み、自分では調べない。",
+      report:
+        "頼んだスレッドの数か、前の回が終わっていない・キューが空などで頼まなかった理由を、reply_to_request とこのスレッドに 1 行で書く。",
+      done: "キューの全員分のスレッドがコーディネーターに頼まれているか頼まなかった理由が書かれ、このスレッドが resolve されている。",
+    }),
+    enabled: true,
+  },
+  {
+    id: "collect-references-new-works",
+    name: "参考収集の新作確認",
+    description: "登録済みの人の新作を、1 人ごとのスレッドで確かめる",
+    cron: "52 3 * * 1",
+    timezone: JST,
+    project: "collector",
+    prompt: promptOf({
+      purpose: "登録済みの人の新しい作品を、1 人を 1 スレッドで確かめて足す。",
+      sources:
+        "リポジトリ ID 1478096742 の非公開リポジトリの main にある docs/people/ と、このプロジェクトのスレッド一覧。",
+      work: "collect-references スキルの新作確認の振り分けを実行する。登録済みの 1 人ごとに 1 スレッドをコーディネーターに頼み、自分では調べない。",
+      report:
+        "頼んだスレッドの数か、頼まなかった理由を、reply_to_request とこのスレッドに 1 行で書く。",
+      done: "登録済みの全員分のスレッドがコーディネーターに頼まれているか頼まなかった理由が書かれ、このスレッドが resolve されている。",
+    }),
+    enabled: true,
+  },
+  {
     id: "daily-check",
     name: "日次監査",
     description: "全リポジトリの日次監査",
