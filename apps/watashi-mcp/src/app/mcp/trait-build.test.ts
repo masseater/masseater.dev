@@ -1,4 +1,4 @@
-import { afterAll, expect, it } from "@effect/vitest";
+import { expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
 
 import { profileTraits } from "#/entities/trait/index.server.ts";
@@ -14,9 +14,7 @@ import {
   step,
 } from "./trait-build.test.support.ts";
 import type { Respond } from "./trait-build.test.support.ts";
-import { closeDatabase, resetDatabase, provided } from "./trait.test.support.ts";
-
-afterAll(() => Effect.runPromise(closeDatabase));
+import { resetDatabase, provided } from "./trait.test.support.ts";
 
 const writer = { actor: "test" };
 

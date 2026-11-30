@@ -1,16 +1,9 @@
-import { afterAll, expect, it } from "@effect/vitest";
+import { expect, it } from "@effect/vitest";
 import { Effect } from "effect";
 
-import {
-  closeDatabase,
-  seedCatalog,
-  thumbnailOf,
-  withCatalog,
-} from "#/shared/db/index.test.support.ts";
+import { seedCatalog, thumbnailOf, withCatalog } from "#/shared/db/index.test.support.ts";
 
 import { rankPeople, rankSongs, rankVideos } from "./ranking.server.ts";
-
-afterAll(() => Effect.runPromise(closeDatabase));
 
 const TOP_TWO = 2;
 

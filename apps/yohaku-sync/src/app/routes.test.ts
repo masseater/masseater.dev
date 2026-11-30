@@ -2,10 +2,10 @@ import { describe, expect, it } from "@effect/vitest";
 import { Changes, Pushed, SYNC_ORIGIN } from "@masseater.dev/yohaku-protocol/sync";
 import type { SyncDocument } from "@masseater.dev/yohaku-protocol/sync";
 import { Array, Effect, Option, Schema, pipe } from "effect";
-import { afterAll, beforeEach } from "vite-plus/test";
+import { beforeEach } from "vite-plus/test";
 
 import { DocumentsDb, documentsDbOf } from "#/entities/document/index.ts";
-import { closeDatabase, database, resetDatabase } from "#/shared/lib/d1.test.support.ts";
+import { database, resetDatabase } from "#/shared/lib/d1.test.support.ts";
 
 import { routed } from "./routes.ts";
 
@@ -60,7 +60,6 @@ const changesAfter = (after: number): Effect.Effect<typeof Changes.Type, Schema.
   );
 
 beforeEach(() => Effect.runPromise(resetDatabase));
-afterAll(() => Effect.runPromise(closeDatabase));
 
 const fieldOf =
   (field: "id" | "body") =>

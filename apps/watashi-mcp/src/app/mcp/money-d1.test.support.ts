@@ -16,7 +16,7 @@ const d1 = makeD1({
   ],
 });
 
-export const { closeDatabase, resetDatabase } = d1;
+export const { resetDatabase } = d1;
 
 const drizzled = d1.database.pipe(Effect.map(databaseOf));
 

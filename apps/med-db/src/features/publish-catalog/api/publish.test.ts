@@ -1,11 +1,11 @@
-import { afterAll, beforeEach, expect, it } from "@effect/vitest";
+import { beforeEach, expect, it } from "@effect/vitest";
 import { makeR2 } from "@masseater.dev/d1-test";
 import { eq } from "drizzle-orm";
 import { Effect, Option, Schema } from "effect";
 
 import { VideoDetailJson, publishedData } from "#/entities/catalog/index.ts";
 import { fromCatalog } from "#/shared/db/index.server.ts";
-import { closeDatabase, resetDatabase, withCatalog } from "#/shared/db/index.test.support.ts";
+import { resetDatabase, withCatalog } from "#/shared/db/index.test.support.ts";
 import { part, publishQueue, song, video } from "#/shared/db/index.ts";
 
 import { publishCatalog } from "./publish.server.ts";
@@ -15,10 +15,6 @@ const pages = makeR2();
 
 beforeEach(() =>
   Effect.runPromise(Effect.all([resetDatabase, pages.resetBucket], { concurrency: "unbounded" })),
-);
-
-afterAll(() =>
-  Effect.runPromise(Effect.all([closeDatabase, pages.closeBucket], { concurrency: "unbounded" })),
 );
 
 const SETTINGS = { beaconToken: "beacon", indexable: false };

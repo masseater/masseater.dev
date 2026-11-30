@@ -25,7 +25,7 @@ const testD1 = makeD1({
   ],
 });
 
-export const { closeDatabase, resetDatabase } = testD1;
+export const { resetDatabase } = testD1;
 
 const DIMENSIONS = 64;
 

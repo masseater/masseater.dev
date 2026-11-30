@@ -75,7 +75,3 @@ export const resetStores = Effect.all([database.resetDatabase, objects.resetBuck
     }),
   ),
 );
-
-export const closeDatabase = Effect.all([database.closeDatabase, objects.closeBucket], {
-  concurrency: "unbounded",
-}).pipe(Effect.asVoid);
