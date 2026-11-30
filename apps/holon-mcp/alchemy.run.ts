@@ -20,8 +20,9 @@ const routine = Effect.gen(function* routine() {
 
 const worker = Effect.gen(function* worker() {
   const TOOL_CALLS = yield* AnalyticsEngine.Dataset("ToolCalls", { dataset: TOOL_CALL_DATASET });
-  const CLAUDE_REQUESTS = yield* D1.Database("ClaudeRequestsJapan", {
-    name: "masseater-dev-sundries-ClaudeRequestsJapan-prod-tgzbx22x7qz3e6r2",
+  const CLAUDE_REQUESTS = yield* D1.Database("ClaudeRequests", {
+    name: `${PREFIX}claude-requests`,
+    clone: { name: "masseater-dev-sundries-ClaudeRequestsJapan-prod-tgzbx22x7qz3e6r2" },
     primaryLocationHint: JAPAN_DATABASE_HINT,
     migrations: "./migrations",
   }).pipe(RemovalPolicy.protect());
