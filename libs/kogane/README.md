@@ -48,3 +48,13 @@ The package ships agent skills in `skills/`. Add `permissions: { "@r_masseater/k
 ## License
 
 MIT
+
+## Skills
+
+<!-- skills:generated -->
+
+| Command                      | When to use                                                                                                                                                                                                                                     | Skill it runs |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| `/kogane:suggest-workspaces` | Use when the @r_masseater/kogane Claude Code plugin adds a "kogane:" list of existing workspaces to a prompt, when installing or troubleshooting that plugin, or when writing the package.json description that kogane matches prompts against. |               |
+
+<!-- /skills:generated -->
