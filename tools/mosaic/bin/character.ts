@@ -20,6 +20,7 @@ const inRepository = Effect.fn("inRepository")(function* inRepository(file: stri
 const STAGGER_SLOTS = 6;
 const STAGGER_SECONDS = 30;
 const SONGS_MINUTES = 180;
+const BUILD_MINUTES = 300;
 const POOLED = [
   "small",
   "target.png",
@@ -84,12 +85,22 @@ const build = Effect.fn("build")(function* build(slug: string) {
   return fetched;
 });
 
+const buildWithinBudget = Effect.fn("buildWithinBudget")(function* buildWithinBudget(slug: string) {
+  const built = yield* build(slug).pipe(Effect.timeoutOption(Duration.minutes(BUILD_MINUTES)));
+  if (Option.isNone(built)) {
+    yield* warn(
+      `The build of ${slug} did not finish in ${String(BUILD_MINUTES)} minutes, so what was built is kept for the next run, which resumes from it`,
+    );
+  }
+  return Option.getOrElse(built, () => false);
+});
+
 const character = Effect.gen(function* character() {
   const slug = yield* Config.String("ITEM");
   const { cache, persist } = yield* directoriesOf(slug);
   yield* copied(persist, cache);
   const built = yield* pipe(
-    build(slug),
+    buildWithinBudget(slug),
     Effect.ensuring(copied(cache, persist).pipe(Effect.orDie)),
   );
   yield* writeOutputs({ deploy: String(built) });
