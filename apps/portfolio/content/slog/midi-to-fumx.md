@@ -9,7 +9,7 @@ MIDI ファイル 12 本を `midi-to-fumx`（[#1287](https://github.com/masseate
 
 ## 突き合わせ方
 
-`midi-to-fumx` は `.fumx` を書き出した後、[fumx-parser](https://github.com/masseater/masseater.dev/tree/main/libs/fumx-parser) の `readSong` で読み直す。読み直したノート、コントローラー、テンポ変更、歌詞、マーカーを、MIDI ファイルのイベントと多重集合として比べ、イベントが 1 つでも欠けるか余るとコマンドが失敗する。
+`midi-to-fumx` は `.fumx` を書き出した後、[song-format](https://github.com/masseater/ecosystems/tree/main/libs/song-format) の `readSong` で読み直す。読み直したノート、コントローラー、テンポ変更、歌詞、マーカーを、MIDI ファイルのイベントと多重集合として比べ、イベントが 1 つでも欠けるか余るとコマンドが失敗する。
 
 MIDI ファイルは [Mutopia Project](https://www.mutopiaproject.org/) と [@tonejs/midi](https://github.com/Tonejs/Midi) のテスト用ファイルから取った。リポジトリには置いていない。
 

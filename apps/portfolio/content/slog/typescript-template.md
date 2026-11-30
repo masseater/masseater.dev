@@ -205,21 +205,21 @@ git diff refs/template/v0.0.9 refs/template/v0.0.10 | git apply --3way
 
 [^structure]: [CLAUDE.md](https://github.com/masseater/typescript-template/blob/main/CLAUDE.md) の「構成」「配置」「その他」と [apps/web/src/shared/api](https://github.com/masseater/typescript-template/tree/main/apps/web/src/shared/api)
 
-[^alchemy]: [apps/web/alchemy.run.ts](https://github.com/masseater/typescript-template/blob/main/apps/web/alchemy.run.ts)、[apps/web/app-name.test.ts](https://github.com/masseater/typescript-template/blob/main/apps/web/app-name.test.ts)
+[^alchemy]: [apps/web/alchemy.run.ts](https://github.com/masseater/typescript-template/blob/main/apps/web/alchemy.run.ts)、[apps/web/alchemy.app-name.test.ts](https://github.com/masseater/typescript-template/blob/main/apps/web/alchemy.app-name.test.ts)
 
-[^edge-guard]: [apps/web/edge-guard.ts](https://github.com/masseater/typescript-template/blob/main/apps/web/edge-guard.ts)、[apps/web/honeypot.worker.ts](https://github.com/masseater/typescript-template/blob/main/apps/web/honeypot.worker.ts)
+[^edge-guard]: [apps/web/edge-guard.ts](https://github.com/masseater/typescript-template/blob/66d438af5df916a8d8d8b40ceac29c82b8a29cd4/apps/web/edge-guard.ts)、[apps/web/honeypot.worker.ts](https://github.com/masseater/typescript-template/blob/66d438af5df916a8d8d8b40ceac29c82b8a29cd4/apps/web/honeypot.worker.ts)
 
 [^verify]: [vite.config.ts](https://github.com/masseater/typescript-template/blob/main/vite.config.ts)
 
-[^restricted]: [lint.config.ts](https://github.com/masseater/typescript-template/blob/main/lint.config.ts)
+[^restricted]: [lint.config.ts](https://github.com/masseater/typescript-template/blob/6801f4c85932a8b6a4bf2cac757e7473decb039a/lint.config.ts)
 
-[^decision]: [decision-rules.ts](https://github.com/masseater/typescript-template/blob/main/decision-rules.ts)
+[^decision]: [decision-rules.ts](https://github.com/masseater/typescript-template/blob/6801f4c85932a8b6a4bf2cac757e7473decb039a/decision-rules.ts)
 
 [^docs]: [CLAUDE.md](https://github.com/masseater/typescript-template/blob/main/CLAUDE.md) の「文書」
 
 [^workflow]: [.github/workflows/verify.yml](https://github.com/masseater/typescript-template/blob/main/.github/workflows/verify.yml)
 
-[^automation]: [autofix.yml](https://github.com/masseater/typescript-template/blob/main/.github/workflows/autofix.yml)、[zap.yml](https://github.com/masseater/typescript-template/blob/main/.github/workflows/zap.yml)、[ci-telemetry.sh](https://github.com/masseater/typescript-template/blob/main/.github/scripts/ci-telemetry.sh)、[renovate.json](https://github.com/masseater/typescript-template/blob/main/renovate.json)
+[^automation]: [autofix.yml](https://github.com/masseater/typescript-template/blob/main/.github/workflows/autofix.yml)、[zap.yml](https://github.com/masseater/typescript-template/blob/main/.github/workflows/zap.yml)、[ci-telemetry.ts](https://github.com/masseater/typescript-template/blob/main/.github/actions/ci-telemetry/ci-telemetry.ts)、[renovate.json](https://github.com/masseater/typescript-template/blob/main/renovate.json)
 
 [^principle]: [CLAUDE.md](https://github.com/masseater/typescript-template/blob/main/CLAUDE.md) の「最上位原則」
 
@@ -227,4 +227,4 @@ git diff refs/template/v0.0.9 refs/template/v0.0.10 | git apply --3way
 
 [^loop]: [.claude/loop.md](https://github.com/masseater/typescript-template/blob/main/.claude/loop.md)
 
-[^release]: [.claude/hooks/template-release.ts](https://github.com/masseater/typescript-template/blob/main/.claude/hooks/template-release.ts)
+[^release]: [.claude/src/app/agent-gates/template-release.ts](https://github.com/masseater/typescript-template/blob/main/.claude/src/app/agent-gates/template-release.ts)
