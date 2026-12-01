@@ -3,16 +3,12 @@ import { SeverityNumber, logs } from "@opentelemetry/api";
 import type { Attributes } from "@opentelemetry/api";
 import { HashMap, Layer, Match, Option, Schema, String as Str, pipe } from "effect";
 
-/** @msch plover-diagnostics-scope */
 const SCOPE = "plover";
 
-/** @msch plover-update-budget */
 const UPDATE_BUDGET = "4 millis";
 
-/** @msch plover-frame-budget */
 const FRAME_BUDGET = "16 millis";
 
-/** A key the parent gave a child, at the end of the child's path, such as `[first]` in `/Page/Player[first]`. */
 const KEY = /\[[^\]]*\]$/u;
 
 const ProblemAttributes = Schema.Struct({
@@ -127,13 +123,7 @@ const remountLog = (onRemount: (mounted: MessageLog.Mounted) => void): MessageLo
   };
 };
 
-/**
- * Records what the UI runtime only knows itself, through `emit`: query cache problems
- * (`plover.query.problem`), `update`s, views and flushes over their budget (`plover.render.slow`)
- * and instances one fact threw away and mounted again (`plover.component.remounted`).
- *
- * @internal
- */
+/** @internal */
 export const diagnostics = (
   emit: (eventName: string, attributes: Attributes) => void,
 ): Layer.Layer<never> =>
@@ -159,9 +149,5 @@ export const diagnostics = (
     ),
   );
 
-/**
- * The browser's diagnostics, sent as OpenTelemetry log events through the SDK the page started.
- *
- * @internal
- */
+/** @internal */
 export const diagnosticsLayer: Layer.Layer<never> = diagnostics(warn);

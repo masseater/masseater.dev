@@ -926,7 +926,6 @@ overrides:
   undici@>=7.0.0 <7.30.1: ^7.30.1
   katex@>=0.11.0 <0.18.2: ^0.19.0
   ws@<8.22.1: ^8.22.1
-  cross-spawn@>=7.0.0 <7.1.0: ^7.1.0
 
 packageExtensionsChecksum: sha256-oL+GDQBjbPt3oAOdfnknsPG522rUB+lbk/1r184cStg=
 

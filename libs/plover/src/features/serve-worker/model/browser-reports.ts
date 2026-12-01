@@ -29,12 +29,7 @@ const receive: Effect.Effect<
   Effect.orElseSucceed(() => HttpServerResponse.empty({ status: BAD_REQUEST })),
 );
 
-/**
- * The route the Reporting API posts to: CSP violations, deprecated API use, browser interventions
- * and crashes of a page arrive here and are logged as `browser.report` with their type and page.
- *
- * @internal
- */
+/** @internal */
 export const browserReports = (
   path: `/${string}`,
 ): Layer.Layer<never, never, HttpRouter.HttpRouter> => HttpRouter.add("POST", path, receive);

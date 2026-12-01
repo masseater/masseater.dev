@@ -23,13 +23,7 @@ const reported = ({ text, state }: RenderedPage): Effect.Effect<void> => {
 
 const reportedPage = renderedPage.pipe(Effect.tap(reported), Effect.withSpan("plover.hydrate"));
 
-/**
- * Hydrates the app's server-rendered page in `#app` with the state in `#state`, inside a
- * `plover.hydrate` span that records the size of the state and every query and Layer the server left
- * to the client.
- *
- * @internal
- */
+/** @internal */
 export const hydrated = <
   Name extends string,
   Model,

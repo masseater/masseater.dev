@@ -7,13 +7,7 @@ import type { Instrumentation } from "@opentelemetry/browser-sdk";
 
 import { pageLoad } from "./page-load.ts";
 
-/**
- * The browser instrumentations every plover page starts: how the page loads, plus clicks, long
- * frames, console calls, errors and fetches, so a layout shift, a reloaded embed or a warning is
- * visible without app code.
- *
- * @internal
- */
+/** @internal */
 export const instrumentations = (
   exported: readonly (string | RegExp)[],
   ignored: readonly (string | RegExp)[],

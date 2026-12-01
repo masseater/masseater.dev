@@ -4,13 +4,11 @@ import type { BrowserHost, Html } from "@effect/ui/html";
 import { Effect, Layer, Schema } from "effect";
 import type { Cause } from "effect";
 
-/** @msch site-state-selector */
 const STATE = "#state";
 
-/** @msch site-container-selector */
 const CONTAINER = "#app";
 
-/** The state the server wrote into `#state`: the deferred queries and Layers, whether the page was prerendered, and each query's entries. */
+/** @stability experimental */
 export const SiteState = Schema.StructWithRest(
   Schema.Struct({
     "~deferred": Schema.String.pipe(Schema.Array, Schema.optional),
@@ -22,18 +20,14 @@ export const SiteState = Schema.StructWithRest(
 
 const decodeState = Schema.decodeUnknownEffect(Schema.fromJsonString(SiteState));
 
-/** The server-rendered page: the element it was rendered into, the text of its state and the state decoded. */
+/** @stability experimental */
 export interface RenderedPage {
   readonly container: Element;
   readonly text: string;
   readonly state: typeof SiteState.Type;
 }
 
-/**
- * Reads the server-rendered page from `#app` and its state from `#state`.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const renderedPage: Effect.Effect<
   RenderedPage,
   Schema.SchemaError | Cause.NoSuchElementError
@@ -45,11 +39,7 @@ export const renderedPage: Effect.Effect<
   return { container, text, state };
 });
 
-/**
- * Hydrates the page that `read` returns.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const hydrationOf = <
   Name extends string,
   Props,
@@ -73,11 +63,7 @@ export const hydrationOf = <
     ),
   );
 
-/**
- * Hydrates the server-rendered page in `#app` with the state in `#state`.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const hydration = <
   Name extends string,
   Props,
