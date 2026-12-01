@@ -1,13 +1,5 @@
-import { restrictedSyntax as unguardedWorkersAi } from "@r_masseater/masseater-utils/workers-tracing/oxlint";
 import { repositoryConfig } from "@r_masseater/msch/config";
-import {
-  INSTRUMENTATION,
-  cloudflareResourceSyntax,
-  decisionRules,
-  removalPolicySyntax,
-  requiredStack,
-  tracedRules,
-} from "@r_masseater/msch/lint";
+import { INSTRUMENTATION, decisionRules, requiredStack, tracedRules } from "@r_masseater/msch/lint";
 import { workspaceSettings } from "@r_masseater/msch/workspace-settings";
 import { lapse, withOtelEnv } from "lapse";
 import { defineConfig } from "vite-plus";
@@ -25,18 +17,6 @@ const repository = repositoryConfig({
     {
       files: ["**/*.{ts,tsx}"],
       rules: { "effecttsgo/missing-pipeable-signature": "off" },
-    },
-    {
-      files: ["apps/*/src/**/*.{ts,tsx}"],
-      excludeFiles: ["**/*.test.ts", "**/*.test.tsx", "**/*.test.support.ts"],
-      rules: {
-        "eslint-js/no-restricted-syntax": [
-          "error",
-          ...cloudflareResourceSyntax,
-          removalPolicySyntax,
-          ...unguardedWorkersAi,
-        ],
-      },
     },
   ],
   secrets: {
