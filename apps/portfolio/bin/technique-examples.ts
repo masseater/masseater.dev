@@ -23,7 +23,7 @@ import type {
   Licensed,
 } from "#/features/fetch-technique-examples/index.ts";
 
-const ARTICLE = "content/slog/video-vj-techniques.md";
+const ARTICLE = "content/slogs/video-vj-techniques.md";
 const OUTPUT = "src/entities/technique/model/generated/examples.json";
 const WIKI = /\]\((?<url>https:\/\/(?<lang>en|ja)\.wikipedia\.org\/wiki\/[^)\s]+)\)/gu;
 

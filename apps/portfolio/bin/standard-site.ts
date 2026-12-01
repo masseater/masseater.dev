@@ -18,8 +18,8 @@ import { parse, stringify } from "yaml";
 
 import { Frontmatter } from "#/entities/entry/index.server.ts";
 
-const SOURCE_DIR = "content/slog";
-const OUTPUT_DIR = "node_modules/.cache/standard-site/slog";
+const SOURCE_DIR = "content/slogs";
+const OUTPUT_DIR = "node_modules/.cache/standard-site/slogs";
 const FRONTMATTER = /^---\n(?<yaml>[\s\S]*?)\n---\n(?<body>[\s\S]*)$/u;
 
 const BlogFrontmatter = Schema.Struct(Struct.omit(Frontmatter.fields, ["date", "updated"]));
