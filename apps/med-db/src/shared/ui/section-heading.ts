@@ -24,7 +24,8 @@ export const SectionHeading = <Msg>(
 export const TitledSection = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "section"> =>
   html.section.class("flex flex-col gap-4");
 
-type TitledHeading = Readonly<{ title: string; count?: number }>;
+/** @stability experimental */
+export type TitledHeading = Readonly<{ title: string; count?: number }>;
 
 /** @stability experimental */
 export const Titled = <Msg>(

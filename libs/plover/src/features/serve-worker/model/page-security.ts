@@ -9,7 +9,8 @@ import { reportsPath } from "#/shared/config/index.ts";
 import type { AnyApp } from "#/shared/model/index.ts";
 import { base } from "#/shared/remotes/index.ts";
 
-type Declared = Pick<AnyApp, "csp" | "published">;
+/** @internal */
+export type Declared = Pick<AnyApp, "csp" | "published">;
 
 type Choose = (sources: PageSources) => readonly string[] | undefined;
 

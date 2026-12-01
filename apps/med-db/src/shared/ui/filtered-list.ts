@@ -10,9 +10,11 @@ import { KeywordFilter } from "./keyword-form.ts";
 import { Loaded } from "./loaded.ts";
 import { MoreRows } from "./more-rows.ts";
 
-type ListMsg = typeof ListMessage.Type;
+/** @stability experimental */
+export type ListMsg = typeof ListMessage.Type;
 
-type Listed<Item, Failure> = Readonly<{
+/** @stability experimental */
+export type Listed<Item, Failure> = Readonly<{
   label: string;
   keyword: string | undefined;
   result: AsyncResult.AsyncResult<readonly Item[], Failure>;

@@ -20,7 +20,6 @@ export type {
   SongDetail,
   SongSummary,
   VideoDetail,
-  VideoSummary,
 } from "./model/published.ts";
 export {
   CorrectEntryInput,
@@ -60,4 +59,3 @@ export {
   songMeta,
   videoMeta,
 } from "./lib/page-meta.ts";
-export type { PageMeta } from "./lib/page-meta.ts";
