@@ -6,11 +6,7 @@ import type { Pickup } from "#/entities/catalog/index.ts";
 import { SongLink } from "#/entities/song/index.ts";
 import { PillItem } from "#/shared/ui/index.ts";
 
-/**
- * The drawn songs as a row of links.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const PickedSongs = <Msg>(
   html: Html.H<Msg>,
   songs: Pickup["songs"],

@@ -18,11 +18,7 @@ const TABLES = {
   People: { title: "担当者", description: "パートを担当した人の一覧です。", label: "名前・別名義" },
 } as const;
 
-/**
- * The song and people tables: a keyword filter over a table that shows more rows near its end.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const TablesPage = Html.component({
   name: "TablesPage",
   props: Schema.Struct({ route: AppRoute.subset(["Songs", "People"]) }),

@@ -59,11 +59,6 @@ export const pageSecurityFor = (
   apps: readonly Declared[],
 ): Layer.Layer<never, never, HttpRouter.HttpRouter> => securityHeadersFor(pageSourcesOf(apps));
 
-/**
- * The headers every page of these apps gets, for a response plover does not send itself, such as a
- * static asset or a page an app publishes to R2 behind a zone rule.
- *
- * @internal
- */
+/** @internal */
 export const pageHeadersOf = (apps: readonly Declared[]): Readonly<Record<string, string>> =>
   serverPageHeaders(pageSourcesOf(apps));

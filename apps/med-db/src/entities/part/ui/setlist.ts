@@ -2,7 +2,7 @@ import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
 
-import type { PartRow } from "#/entities/part/lib/part.ts";
+import type { PartRow, StaffRole } from "#/entities/part/lib/part.ts";
 import { partStart } from "#/entities/video/@x/part.ts";
 import type { Watchable } from "#/entities/video/@x/part.ts";
 
@@ -42,7 +42,7 @@ const heading = <Msg>(
 };
 
 const facts = <Msg>(html: Html.H<Msg>, part: PartRow): HtmlElement<Msg, "span"> => {
-  const staff = (role: "audio" | "video" | "other"): readonly HtmlElement<Msg, "span">[] =>
+  const staff = (role: StaffRole): readonly HtmlElement<Msg, "span">[] =>
     PartStaff(html, { part, role });
   return html.span
     .class("flex flex-wrap items-center gap-2")

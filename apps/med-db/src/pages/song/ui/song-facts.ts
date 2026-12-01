@@ -8,11 +8,7 @@ import { Cell, Row } from "#/shared/ui/index.ts";
 
 const LABEL = "原曲情報";
 
-/**
- * The free-form facts of a song as a name and value table, shown only when it has any.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const SongFacts = <Msg>(
   html: Html.H<Msg>,
   facts: SongDetail["facts"],

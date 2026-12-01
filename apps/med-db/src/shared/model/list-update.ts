@@ -30,18 +30,10 @@ export type Searching = Command.Requirements<ReturnType<typeof searchingFor>>;
 /** @stability experimental */
 export type ListNext<Queries> = Component.Step<ListState, ListMsg, never, Searching, Queries>;
 
-/**
- * The first Model of a filtered list page: the first rows shown.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const listInit = (): ListState => ({ shown: REVEAL_STEP });
 
-/**
- * The update of a filtered list page: show more rows near the end, and put a typed keyword in the URL.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const listUpdate = {
   ReachedEnd: <Queries>(step: ListStep<Queries>): ListNext<Queries> =>
     step.evolve({ shown: revealMore }),

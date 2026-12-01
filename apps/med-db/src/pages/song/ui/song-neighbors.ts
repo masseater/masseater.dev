@@ -47,11 +47,7 @@ const chips = <Msg>(
     );
 };
 
-/**
- * The songs played right before and right after this one, counted over medleys with a known order.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const AdjacentSongs = <Msg>(
   html: Html.H<Msg>,
   neighbors: Neighbors,
@@ -72,11 +68,7 @@ export const AdjacentSongs = <Msg>(
   );
 };
 
-/**
- * The songs that play at the same time as this one, shown only when there are any.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const LayeredSongs = <Msg>(
   html: Html.H<Msg>,
   neighbors: Neighbors,

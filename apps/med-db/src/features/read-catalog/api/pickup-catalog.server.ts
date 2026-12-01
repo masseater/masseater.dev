@@ -11,9 +11,5 @@ const drawn = Effect.all(
   { concurrency: "unbounded" },
 );
 
-/**
- * Serves PickupCatalog from D1.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const PickupCatalogLive = PickupCatalog.toLayer(served(() => drawn));

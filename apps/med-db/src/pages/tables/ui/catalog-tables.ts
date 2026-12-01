@@ -19,11 +19,7 @@ const songRow = <Msg>(html: Html.H<Msg>, song: SongSummary): HtmlRow<Msg> =>
       Cell(html, "count").children(`${song.useCount.toString()} 本`),
     );
 
-/**
- * The songs as a table of title, artist and how many medleys use each.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const SongsTable = <Msg>(
   html: Html.H<Msg>,
   { label, songs }: Readonly<{ label: string; songs: readonly SongSummary[] }>,
@@ -45,11 +41,7 @@ const personRow = <Msg>(html: Html.H<Msg>, person: PersonSummary): HtmlRow<Msg> 
       Cell(html, "count").children(`${person.creditCount.toString()} パート`),
     );
 
-/**
- * The people as a table of name and how many parts each took.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const PeopleTable = <Msg>(
   html: Html.H<Msg>,
   { label, people }: Readonly<{ label: string; people: readonly PersonSummary[] }>,

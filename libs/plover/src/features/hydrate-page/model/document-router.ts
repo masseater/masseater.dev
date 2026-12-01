@@ -7,14 +7,6 @@ const pathOf = (url: string): string => new URL(url, globalThis.location.href).p
 
 const onThisPage = (url: string): boolean => pathOf(url) === globalThis.location.pathname;
 
-/**
- * The routes as a published page sees them: only URLs on this document's path resolve, so the
- * Router hands every other URL to the browser as a document navigation, which reads the prerendered
- * page and any speculative prerender of it.
- *
- * @param {Route.AnyUnion} routes - The app's routes.
- * @returns {Route.AnyUnion} The same routes, resolving only URLs on this document's path.
- */
 const thisPage = (routes: Route.AnyUnion): Route.AnyUnion => {
   const page: Route.AnyUnion = {
     ...routes,

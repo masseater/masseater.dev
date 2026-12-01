@@ -30,11 +30,7 @@ type PickupOptions<Msg> = Readonly<{
   redraw: Msg;
 }>;
 
-/**
- * Two random videos and songs, drawn once the section comes near and again on request.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const RandomPickup = <Msg>(
   html: Html.H<Msg>,
   { drawn, reached, redraw }: PickupOptions<Msg>,

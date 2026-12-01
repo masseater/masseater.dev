@@ -16,11 +16,7 @@ const drawn = (rows: readonly Row[], limit: number): Effect.Effect<number[]> =>
     ),
   );
 
-/**
- * Draws the given number of videos at random, with what a card shows.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const pickVideos = Effect.fn("catalog.pickup.videos")(function* pickVideos(limit: number) {
   const rows = yield* fromCatalog((db) => db.select({ id: video.id }).from(video));
   const ids = yield* drawn(rows, limit);
@@ -39,11 +35,7 @@ export const pickVideos = Effect.fn("catalog.pickup.videos")(function* pickVideo
   );
 });
 
-/**
- * Draws the given number of songs at random.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const pickSongs = Effect.fn("catalog.pickup.songs")(function* pickSongs(limit: number) {
   const rows = yield* fromCatalog((db) => db.select({ id: song.id }).from(song));
   const ids = yield* drawn(rows, limit);
