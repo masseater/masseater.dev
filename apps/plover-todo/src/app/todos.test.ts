@@ -3,7 +3,7 @@ import { waitForLogs, waitForSpans } from "@r_masseater/masseater-utils/vitest-o
 import type { ReceivedSpan } from "@r_masseater/masseater-utils/vitest-otlp";
 import { Array as Arr, Duration, Effect, Option, Record as Rec, Schema, pipe } from "effect";
 import type { Cause } from "effect";
-import { SERVER_PAGE_HEADERS } from "security-headers";
+import { serverPageHeaders } from "security-headers";
 import { expect, test } from "vite-plus/test";
 
 import {
@@ -20,7 +20,7 @@ import {
 } from "./todos.test.support.ts";
 
 const NOT_FOUND = 404;
-const PAGE_POLICY = SERVER_PAGE_HEADERS["Content-Security-Policy"];
+const PAGE_POLICY = serverPageHeaders({ report: "/_reports" })["Content-Security-Policy"];
 const BROWSER_EXPORT_SECONDS = 20;
 const BROWSER_EXPORT = Duration.seconds(BROWSER_EXPORT_SECONDS);
 const VITALS = ["ttfb", "fcp", "lcp", "inp", "cls"];

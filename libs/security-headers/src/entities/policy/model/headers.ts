@@ -38,6 +38,10 @@ const BASE_URI_NONE = "base-uri 'none'";
 
 const FRAME_ANCESTORS_NONE = "frame-ancestors 'none'";
 
+const REPORT_ENDPOINT = "default";
+
+const REPORT_TO = `report-to ${REPORT_ENDPOINT}`;
+
 export const SERVER_RESPONSE_HEADERS = {
   ...SECURITY_HEADERS_BASE,
   "Content-Security-Policy": pipe(
@@ -75,6 +79,7 @@ export const contentSecurityPolicy = ({
   frame,
   image = [],
   styleAttr = false,
+  report = false,
 }: Readonly<{
   script: readonly string[];
   style: readonly string[];
@@ -83,6 +88,7 @@ export const contentSecurityPolicy = ({
   frame?: readonly string[];
   image?: readonly string[];
   styleAttr?: boolean;
+  report?: boolean;
 }>): string =>
   pipe(
     [
@@ -99,6 +105,7 @@ export const contentSecurityPolicy = ({
       BASE_URI_NONE,
       "form-action 'self'",
       FRAME_ANCESTORS_NONE,
+      ...Arr.fromOption(Option.liftPredicate(REPORT_TO, () => report)),
     ],
     Arr.join("; "),
   );
@@ -116,6 +123,7 @@ export interface PageSources {
   readonly image?: readonly string[];
   readonly frame?: readonly string[];
   readonly font?: readonly string[];
+  readonly report?: string;
 }
 
 const isolationOf = (frame: readonly string[] | undefined): Readonly<Record<string, string>> =>
@@ -124,17 +132,26 @@ const isolationOf = (frame: readonly string[] | undefined): Readonly<Record<stri
     onSome: () => SECURITY_HEADERS_EMBEDDING,
   });
 
+const reportingOf = (report: string | undefined): Readonly<Record<string, string>> =>
+  Option.match(Option.fromNullishOr(report), {
+    onNone: () => ({}),
+    onSome: (url) => ({ "Reporting-Endpoints": `${REPORT_ENDPOINT}="${url}"` }),
+  });
+
 export const serverPageHeaders = ({
   image = [],
   frame,
   font,
+  report,
 }: PageSources): Readonly<Record<string, string>> => ({
   ...isolationOf(frame),
+  ...reportingOf(report),
   "Content-Security-Policy": contentSecurityPolicy({
     script: [],
     style: [],
     image: ["blob:", ...image],
     styleAttr: true,
+    report: Option.isSome(Option.fromNullishOr(report)),
     ...Rec.getSomes({ frame: Option.fromNullishOr(frame), font: Option.fromNullishOr(font) }),
   }),
 });

@@ -69,3 +69,16 @@ describe("serverPageHeaders", () => {
     expect(headers["Cross-Origin-Opener-Policy"]).toBe("same-origin");
   });
 });
+
+describe("serverPageHeaders の report", () => {
+  test("report を渡すと、ブラウザの報告をその URL に送らせ、CSP 違反も同じ宛先に報告させる", () => {
+    const headers = serverPageHeaders({ report: "/_reports" });
+    expect(headers["Reporting-Endpoints"]).toBe('default="/_reports"');
+    expect(headers["Content-Security-Policy"]).toContain("; report-to default");
+  });
+
+  test("report を渡さないと報告先を書かない", () => {
+    expect(Rec.keys(serverPageHeaders({}))).not.toContain("Reporting-Endpoints");
+    expect(SERVER_PAGE_HEADERS["Content-Security-Policy"]).not.toContain("report-to");
+  });
+});
