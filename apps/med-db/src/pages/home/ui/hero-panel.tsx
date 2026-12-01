@@ -12,7 +12,7 @@ export const HeroPanel = (): ReactNode => (
     </h1>
     <p className="text-shadow-comment max-w-xl text-sm sm:text-base">{SITE_DESCRIPTION}</p>
     <div className="w-full max-w-xl">
-      <KeywordForm action="/search" label="曲・動画・担当者の名前" keyword="" />
+      <KeywordForm action="/search" label="曲・メドレー・担当者の名前" keyword="" />
     </div>
     <StatChips />
   </div>

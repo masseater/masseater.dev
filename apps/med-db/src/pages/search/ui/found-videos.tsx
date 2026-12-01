@@ -10,7 +10,7 @@ export const FoundVideos = (): ReactNode => {
   const { videos } = useSearchResults();
   return (
     <section className="flex flex-col gap-4">
-      <SectionHeading title="動画" count={videos.length} />
+      <SectionHeading title="メドレー" count={videos.length} />
       <VideoList videos={videos} describe={uploaderOf} />
     </section>
   );

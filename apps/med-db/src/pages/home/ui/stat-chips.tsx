@@ -14,7 +14,7 @@ export const StatChips = (): ReactNode => {
   return (
     <div className="flex flex-wrap justify-center gap-2">
       <Link to="/videos" search={ALL} className={CHIP}>
-        {`動画 ${stats.videos.toString()}`}
+        {`メドレー ${stats.videos.toString()}`}
       </Link>
       <Link to="/songs" search={ALL} className={CHIP}>
         {`曲 ${stats.songs.toString()}`}

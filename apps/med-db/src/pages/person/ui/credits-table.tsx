@@ -8,7 +8,7 @@ import { Table } from "#/shared/ui/table.tsx";
 
 import { CreditRow } from "./credit-row.tsx";
 
-const HEADINGS = ["動画", "No.", "曲", "担当"];
+const HEADINGS = ["メドレー", "No.", "曲", "担当"];
 
 export const CreditsTable = ({ label }: Readonly<{ label: string }>): ReactNode => {
   const { credits } = usePerson();

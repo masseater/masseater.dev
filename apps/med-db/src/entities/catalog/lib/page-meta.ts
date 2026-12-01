@@ -36,7 +36,7 @@ const listMeta = (path: string, name: string, description: string): PageMeta => 
 });
 
 export const listMetas = {
-  videos: listMeta("/videos", "動画", "登録されているメドレー・合作の一覧です。"),
+  videos: listMeta("/videos", "メドレー", "登録されているメドレー・合作の一覧です。"),
   songs: listMeta(
     "/songs",
     "曲",
@@ -76,7 +76,7 @@ export const songMeta = (song: SongDetail): PageMeta => ({
   title: titled(song.title),
   description: joined([
     Option.fromNullishOr(song.artist),
-    Option.some(`${song.direct.length.toString()} 本の動画で使用`),
+    Option.some(`${song.direct.length.toString()} 本のメドレーで使用`),
     when(
       Arr.isReadonlyArrayNonEmpty(song.indirect),
       () => `引用を含め ${(song.direct.length + song.indirect.length).toString()} 本`,

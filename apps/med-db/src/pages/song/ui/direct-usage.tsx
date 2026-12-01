@@ -9,7 +9,7 @@ export const DirectUsage = (): ReactNode => {
   const { direct } = useSong();
   return (
     <section className="flex flex-col gap-4">
-      <SectionHeading title="この曲が使われた動画" count={direct.length} />
+      <SectionHeading title="この曲が使われたメドレー" count={direct.length} />
       <VideoList videos={direct} describe={describeDirect} />
     </section>
   );

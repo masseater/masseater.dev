@@ -12,7 +12,7 @@ import { SongRow } from "./song-row.tsx";
 
 const route = getRouteApi("/songs/");
 
-const HEADINGS = ["曲", "アーティスト", "使用動画"];
+const HEADINGS = ["曲", "アーティスト", "使用メドレー"];
 
 export const SongsTable = ({ label }: Readonly<{ label: string }>): ReactNode => {
   const filter = route.useSearch();

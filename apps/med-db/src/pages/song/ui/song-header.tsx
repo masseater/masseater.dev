@@ -25,7 +25,7 @@ export const SongHeader = (): ReactNode => {
         <Note text={song.note} />
       </div>
       <div className="flex shrink-0 gap-3">
-        <UsageCounter label="使われた動画" value={song.direct.length} />
+        <UsageCounter label="使われたメドレー" value={song.direct.length} />
         <UsageCounter label="引用経由" value={song.indirect.length} />
       </div>
     </header>

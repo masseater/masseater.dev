@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Setlist } from "#/entities/part/index.ts";
 import { useVideo } from "#/pages/video/api/use-video.ts";
 
-const EMPTY = "この動画のセトリはまだ登録されていません。";
+const EMPTY = "このメドレーのセトリはまだ登録されていません。";
 
 export const VideoSetlist = (): ReactNode => {
   const video = useVideo();
