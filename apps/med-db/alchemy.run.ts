@@ -1,4 +1,4 @@
-import { AnalyticsEngine, Website, Workers } from "@alchemy.run/cloudflare";
+import { AnalyticsEngine, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
 import { authSite } from "@masseater.dev/cloudflare-account/auth-site";
 import { JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
@@ -12,7 +12,6 @@ import { APP_NAME, requireAppPrefix } from "./src/shared/config/app-name.ts";
 import {
   MCP_URL,
   PUBLISH_CRON,
-  PUBLIC_APP,
   SITE_HOST,
   TOOL_CALL_DATASET,
   WORKER_PATHS,
@@ -40,14 +39,6 @@ export type WebEnv = InferEnv<ReturnType<typeof web>>;
 
 type Site = Effect.Success<ReturnType<typeof web>>;
 
-const publicApp = Website.StaticSite("PublicApp", {
-  command: "vp build --mode public",
-  outdir: "dist/public",
-  logpush: true,
-  workersDev: false,
-  routes: [{ pattern: `${SITE_HOST}${PUBLIC_APP.base}/*`, zoneName: ZONE_NAME }],
-});
-
 const publisher = Effect.fn("publisher")(function* publisher(DB: Database, site: Site) {
   const { bucket: PAGES, tags } = yield* publicSiteBucket("Pages", {
     hosts: [SITE_HOST],
@@ -73,7 +64,6 @@ export default Stack(
   Effect.gen(function* stack() {
     const DB = yield* database;
     const site = yield* web(DB);
-    yield* publicApp;
     yield* publisher(DB, site);
     yield* requireAppPrefix;
     return { url: `https://${SITE_HOST}`, mcp: MCP_URL, toolCalls: TOOL_CALL_DATASET };

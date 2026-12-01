@@ -8,6 +8,16 @@ const MCP_PATH = "/mcp";
 
 export const MCP_URL = `${SITE_ORIGIN}${MCP_PATH}`;
 
-export const WORKER_PATHS = ["/mcp*", "/api/*", "/.well-known/*", "/admin/*", "/assets/*"] as const;
+export const WORKER_PATHS = [
+  "/mcp*",
+  "/api/*",
+  "/.well-known/*",
+  "/admin/*",
+  "/assets/*",
+  "/app/assets/*",
+  "/app/favicon.ico",
+  "/app/icon.svg",
+  "/app/apple-touch-icon.png",
+] as const;
 
 export const CONSENT_SCOPE = "曲・動画・担当者の登録と編集を許可します";
