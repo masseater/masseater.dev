@@ -1,4 +1,4 @@
-import { Schema } from "effect";
+import { Effect, Schema } from "effect";
 
 const Id = Schema.Finite;
 
@@ -72,6 +72,20 @@ const Neighbors = Schema.Struct({
   layered: Schema.Array(Neighbor),
 });
 
+const NO_FACTS = Effect.succeed([]);
+
+const NO_NEIGHBORS = Effect.succeed({ orderedVideos: 0, before: [], after: [], layered: [] });
+
+const UNKNOWN_ID = 0;
+
+const NO_ID = Effect.succeed(UNKNOWN_ID);
+
+const Facts = Schema.Array(Fact).pipe(Schema.withDecodingDefaultKey(NO_FACTS));
+
+const CountedNeighbors = Neighbors.pipe(Schema.withDecodingDefaultKey(NO_NEIGHBORS));
+
+const LastId = Schema.Finite.pipe(Schema.withDecodingDefaultKey(NO_ID));
+
 export const SongDetailJson = Schema.Struct({
   id: Id,
   title: Schema.String,
@@ -79,8 +93,8 @@ export const SongDetailJson = Schema.Struct({
   url: Text,
   genre: Text,
   note: Text,
-  facts: Schema.Array(Fact),
-  neighbors: Neighbors,
+  facts: Facts,
+  neighbors: CountedNeighbors,
   aliases: Schema.Array(Schema.String),
   direct: Schema.Array(SongUse),
   indirect: Schema.Array(QuotedUse),
@@ -135,8 +149,8 @@ const Stats = Schema.Struct({
   videos: Schema.Finite,
   parts: Schema.Finite,
   people: Schema.Finite,
-  lastVideoId: Schema.Finite,
-  lastSongId: Schema.Finite,
+  lastVideoId: LastId,
+  lastSongId: LastId,
 });
 
 const RankedVideo = Schema.Struct({ ...VideoCard.fields, partCount: Schema.Finite });
