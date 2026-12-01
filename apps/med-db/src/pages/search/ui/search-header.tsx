@@ -11,7 +11,7 @@ export const SearchHeader = (): ReactNode => {
     <div className="flex flex-col gap-3">
       <h1 className="font-display text-3xl">{`「${keyword ?? ""}」の検索結果`}</h1>
       <div className="max-w-xl">
-        <KeywordForm action="/search" label="曲・動画・担当者" keyword={keyword} />
+        <KeywordForm action="/search" label="曲・メドレー・担当者" keyword={keyword} />
       </div>
     </div>
   );

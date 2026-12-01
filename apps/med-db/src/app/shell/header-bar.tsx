@@ -13,7 +13,7 @@ export const HeaderBar = (): ReactNode => (
     </Link>
     <NavLinks />
     <div className="w-full sm:ml-auto sm:w-72">
-      <KeywordForm action="/search" label="曲・動画・担当者" keyword="" />
+      <KeywordForm action="/search" label="曲・メドレー・担当者" keyword="" />
     </div>
   </div>
 );

@@ -1,6 +1,6 @@
 # med-db
 
-This workspace is `med-db.masseater.dev`, a database of which songs and videos were used in Niconico medleys and collaborations.
+This workspace is `med-db.masseater.dev`, a database of which songs were used in Niconico medleys and collaborations. The UI calls a video entry a medley; code, tables, URLs and MCP tools keep `video` because each row is a Niconico video with a video ID.
 
 The web pages are read-only. Data is written only through the remote MCP at `/mcp` with the owner's passkey. Read production logs by running the `worker-logs` task in the `task` workflow. The `import_sheet_parts` tool is the one write that reads from outside: it fills the part tables of videos that have none from the community song list, which gives no order, and never touches a video with parts. Searched tables have a `search_key` column that SQLite triggers in the migrations keep up to date (see `@masseater.dev/like-pattern`). When a searched column changes, recreate its triggers in a new migration.
 

@@ -20,4 +20,4 @@ export const WORKER_PATHS = [
   "/app/apple-touch-icon.png",
 ] as const;
 
-export const CONSENT_SCOPE = "曲・動画・担当者の登録と編集を許可します";
+export const CONSENT_SCOPE = "曲・メドレー・担当者の登録と編集を許可します";
