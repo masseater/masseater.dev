@@ -1,6 +1,6 @@
 import type { Ruleset } from "@alchemy.run/cloudflare";
 import { Array as Arr, Boolean as Bool, Record as Rec, String as Str, pipe } from "effect";
-import { SPECULATION_RULES_SOURCE, serverPageHeaders } from "security-headers";
+import { SPECULATION_RULES_FILE, serverPageHeaders } from "security-headers";
 import type { PageSources } from "security-headers";
 
 export type BucketSite = Readonly<{
@@ -46,10 +46,7 @@ export const onBucket = (site: BucketSite): string =>
   `${onHost(site)} and not (${pipe(site.workerPaths, Arr.map(pathMatch), Arr.join(" or "))})`;
 
 export const bucketPageHeaders = ({ sources }: BucketSite): Readonly<Record<string, string>> =>
-  serverPageHeaders({
-    ...sources,
-    script: [...Arr.fromIterable(sources.script ?? []), SPECULATION_RULES_SOURCE],
-  });
+  serverPageHeaders({ ...sources, speculationRules: `/${SPECULATION_RULES_FILE}` });
 
 export const bucketSiteRules = (site: BucketSite): BucketSiteRules => ({
   responseHeaders: {

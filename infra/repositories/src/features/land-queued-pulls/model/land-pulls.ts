@@ -66,15 +66,21 @@ export const screenAll = ({ gateway, pulls }: Screening): Effect.Effect<Split> =
     })),
   );
 
+const mergeFresh = (gateway: Gateway, pull: PullRequest): Effect.Effect<Attempt> =>
+  screen(gateway, pull).pipe(
+    Effect.flatMap((found) => {
+      if (!isFresh(found)) {
+        return Effect.succeed<Attempt>(found);
+      }
+      return gateway.merge(pull).pipe(Effect.map((merged) => attempt(pull, merged)));
+    }),
+  );
+
 const mergeEach = (
   gateway: Gateway,
   pulls: readonly PullRequest[],
 ): Effect.Effect<readonly Attempt[]> =>
-  Effect.forEach(
-    pulls,
-    (pull) => gateway.merge(pull).pipe(Effect.map((merged) => attempt(pull, merged))),
-    { concurrency: 1 },
-  );
+  Effect.forEach(pulls, (pull) => mergeFresh(gateway, pull), { concurrency: 1 });
 
 export const landEach = ({
   progress,

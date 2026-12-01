@@ -86,7 +86,6 @@ export const RED_MAIN_GRANT_KEYS: readonly string[] = [
 
 const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   "1403864815": "access",
-  "1478157433": "deploy",
   [grantKeyOf("ai-produced")]: "deploy",
   [grantKeyOf("geigeki-kaiiki")]: "deploy",
   [grantKeyOf("konomi")]: "deploy",

@@ -20,6 +20,7 @@
     "@effect/tsgo": "catalog:stack",
     "@effect/vitest": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "alchemy": "catalog:stack",
     "lapse": "workspace:*",
     "msw": "catalog:",

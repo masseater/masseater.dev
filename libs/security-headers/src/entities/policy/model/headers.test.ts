@@ -82,3 +82,15 @@ describe("serverPageHeaders の report", () => {
     expect(SERVER_PAGE_HEADERS["Content-Security-Policy"]).not.toContain("report-to");
   });
 });
+
+describe("serverPageHeaders の投機的プリレンダ", () => {
+  test("規則のファイルをヘッダーで指し、方針にはインラインのキーワードを入れない", () => {
+    const headers = serverPageHeaders({ speculationRules: "/_speculation-rules" });
+    expect(headers).toHaveProperty("Speculation-Rules", '"/_speculation-rules"');
+    expect(headers["Content-Security-Policy"]).not.toContain("speculation");
+  });
+
+  test("規則のないページには規則のヘッダーを付けない", () => {
+    expect(serverPageHeaders({})).not.toHaveProperty("Speculation-Rules");
+  });
+});

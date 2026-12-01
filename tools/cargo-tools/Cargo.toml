@@ -6,6 +6,6 @@ publish = false
 
 [dependencies]
 clap-validator = { git = "https://github.com/free-audio/clap-validator", tag = "0.4.1" }
-gungraun-runner = "=0.20.0"
+gungraun-runner = "=0.20.1"
 
 [workspace]

@@ -29,6 +29,7 @@
     "@effect/platform-node": "catalog:",
     "@effect/tsgo": "catalog:stack",
     "@masseater.dev/cloudflare-account": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "@r_masseater/web-vitals-flow": "workspace:*",
     "@tailwindcss/vite": "catalog:",
     "alchemy": "catalog:stack",
