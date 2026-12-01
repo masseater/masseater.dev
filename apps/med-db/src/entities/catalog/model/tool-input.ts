@@ -134,9 +134,6 @@ export const ImportSheetTableInput = Schema.Struct({
   labelColumn: Schema.optionalKey(NonNegative),
   from: Schema.optionalKey(NonNegative).annotate({ description: FROM_DESCRIPTION }),
   limit: Schema.optionalKey(TableLimit).annotate({ description: TABLE_LIMIT_DESCRIPTION }),
-  sourceNote: Text.annotate({
-    description: "Source line added to the video note when from is 0",
-  }),
 });
 
 const SongChanges = Schema.Struct({
