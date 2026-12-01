@@ -17,7 +17,7 @@ export type Sheet = Readonly<{
   titleCounts: Readonly<Record<string, number>>;
 }>;
 
-type Cells = readonly string[];
+export type Cells = readonly string[];
 
 type Columns = Readonly<{ abbreviation: number; video: number; count: number }>;
 
@@ -45,14 +45,14 @@ const BOTH_AT_ONCE = 2;
 
 export const songKey = ({ title, origin }: SheetSong): string => `${title}\n${origin}`;
 
-const cellOf = (row: Cells, index: number): string =>
+export const cellOf = (row: Cells, index: number): string =>
   pipe(
     Arr.get(row, index),
     Option.getOrElse(() => ""),
     Str.trim,
   );
 
-const csvRows = (text: string): Effect.Effect<readonly Cells[], ToolError> =>
+export const csvRows = (text: string): Effect.Effect<readonly Cells[], ToolError> =>
   Stream.make(text).pipe(
     Stream.pipeThroughChannel(Csv.decodeString()),
     Stream.runCollect,

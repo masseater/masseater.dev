@@ -63,6 +63,10 @@ export const PartInput = Schema.Struct({
     description: "Audio staff. Matches a person by name or alias, otherwise the person is created",
   }),
   videoStaff: Names.annotate({ description: "Video staff, matched the same way as audio staff" }),
+  staff: Names.annotate({
+    description:
+      "People in charge of the part when the source does not split audio from video, matched the same way as audio staff",
+  }),
 });
 
 export const RegisterVideoInput = Schema.Struct({
@@ -80,6 +84,10 @@ export const RegisterVideoInput = Schema.Struct({
   parts: Schema.Array(PartInput).annotate({
     description: "The whole part table in order. Songs and people are given by name",
   }),
+  append: Schema.optionalKey(Schema.Boolean).annotate({
+    description:
+      "Add parts after the existing ones instead of replacing the table. Use it to write a table too long for one call in chunks, the first chunk without it and the rest with it",
+  }),
 });
 
 const MAX_IMPORT_LIMIT = 20;
@@ -90,6 +98,46 @@ const ImportLimit = Schema.Int.check(
 
 export const ImportSheetPartsInput = Schema.Struct({
   limit: ImportLimit.annotate({ description: IMPORT_LIMIT_DESCRIPTION }).pipe(Schema.optionalKey),
+});
+
+const MIN_INDEX = 0;
+const MAX_TABLE_LIMIT = 150;
+const NonNegative = Schema.Int.check(Schema.isGreaterThanOrEqualTo(MIN_INDEX));
+const TableLimit = Schema.Int.check(
+  Schema.isBetween({ minimum: MIN_ID, maximum: MAX_TABLE_LIMIT }),
+);
+const TABLE_LIMIT_DESCRIPTION = `How many rows to write in this call, up to ${MAX_TABLE_LIMIT.toString()}. Defaults to 100`;
+const FROM_DESCRIPTION =
+  "How many matching rows to skip. 0 replaces the part table, more appends after the parts already written. Continue with next from the previous result";
+
+export const ImportSheetTableInput = Schema.Struct({
+  sheetId: Schema.NonEmptyString.annotate({
+    description: "Google Spreadsheet id of a publicly readable sheet",
+  }),
+  gid: Schema.optionalKey(Schema.Int).annotate({
+    description: "Tab id from the URL (gid=). The first tab when omitted",
+  }),
+  videoId: Schema.NonEmptyString.annotate({
+    description: "Video id of an already registered video, such as sm12345678",
+  }),
+  skipRows: NonNegative.annotate({
+    description: "Rows before the first data row, the header included",
+  }),
+  matchColumn: Schema.optionalKey(NonNegative).annotate({
+    description: "Keep only the rows whose cell in this column equals matchValue",
+  }),
+  matchValue: Text,
+  titleColumn: NonNegative.annotate({ description: "Column of the song title, counted from 0" }),
+  staffColumn: Schema.optionalKey(NonNegative),
+  audioStaffColumn: Schema.optionalKey(NonNegative),
+  videoStaffColumn: Schema.optionalKey(NonNegative),
+  bpmColumn: Schema.optionalKey(NonNegative),
+  labelColumn: Schema.optionalKey(NonNegative),
+  from: Schema.optionalKey(NonNegative).annotate({ description: FROM_DESCRIPTION }),
+  limit: Schema.optionalKey(TableLimit).annotate({ description: TABLE_LIMIT_DESCRIPTION }),
+  sourceNote: Text.annotate({
+    description: "Source line added to the video note when from is 0",
+  }),
 });
 
 const SongChanges = Schema.Struct({

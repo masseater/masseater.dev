@@ -61,3 +61,12 @@ export const ImportedSheetPartsOutput = Schema.Struct({
     description: "Videos the song list covers that still have no parts. Call again until 0",
   }),
 });
+
+export const ImportedSheetTableOutput = Schema.Struct({
+  videoId: Schema.String,
+  total: Schema.Int.annotate({ description: "Rows with a title that matched" }),
+  written: Schema.Int.annotate({ description: "Parts written in this call" }),
+  next: Schema.optionalKey(Schema.Int).annotate({
+    description: "Pass this as from to continue. Absent when the table is complete",
+  }),
+});
