@@ -1,0 +1,84 @@
+import { UiSchema } from "@effect/ui";
+import { Html } from "@effect/ui/html";
+import { Array as Arr, Number as Num, Option, Schema, pipe } from "effect";
+import { AsyncResult } from "effect/reactivity";
+
+import { VideoList } from "#/entities/video/index.ts";
+import { PickupCatalog, ReadHome } from "#/features/read-catalog/index.ts";
+import { AppRoute } from "#/shared/routes/index.ts";
+import { Titled } from "#/shared/ui/index.ts";
+
+import { Hero } from "./hero.ts";
+import { RandomPickup } from "./random-pickup.ts";
+
+const HomeMessage = UiSchema.TaggedEnum({ ToggledDanmaku: {}, ReachedPickup: {}, Redrew: {} });
+
+const UNDRAWN = 0;
+
+const NEXT = 1;
+
+const FEATURED = "セトリが見られるメドレー";
+
+const partCount = ({ partCount: count }: Readonly<{ partCount: number }>): string =>
+  `${count.toString()} パート`;
+
+const titleOf = ({ title }: Readonly<{ title: string }>): string => title;
+
+/** @stability experimental */
+export const HomePage = Html.component({
+  name: "HomePage",
+  props: Schema.Struct({ route: AppRoute.subset(["Home"]) }),
+  model: Schema.Struct({ playing: Schema.Boolean, round: Schema.Int }),
+  message: HomeMessage,
+  queries: {
+    home: { query: ReadHome, args: () => ({}) },
+    pickup: {
+      query: PickupCatalog,
+      args: ({ model }) =>
+        pipe(
+          Option.liftPredicate(model.round, (round) => round > UNDRAWN),
+          Option.map((round) => ({ round })),
+          Option.getOrUndefined,
+        ),
+    },
+  },
+}).make({
+  init: () => ({ playing: true, round: UNDRAWN }),
+  update: {
+    ToggledDanmaku: (step) => step.evolve({ playing: (playing) => !playing }),
+    ReachedPickup: (step) => step.evolve({ round: (round) => Num.max(round, NEXT) }),
+    Redrew: (step) => step.evolve({ round: Num.increment }),
+  },
+  view: (html, model) => {
+    const home = AsyncResult.value(html.queries.home);
+    const songTitles = pipe(
+      home,
+      Option.map(({ songs }) => pipe(songs, Arr.map(titleOf))),
+      Option.getOrElse((): readonly string[] => []),
+    );
+    const videos = pipe(
+      home,
+      Option.map((found) => found.videos),
+      Option.getOrElse(() => []),
+    );
+    const hero = Hero(html, {
+      songTitles,
+      stats: pipe(
+        home,
+        Option.map(({ stats }) => stats),
+      ),
+      playing: model.playing,
+      toggled: HomeMessage.ToggledDanmaku(),
+    });
+    const featured = VideoList(html, { videos, describe: partCount });
+    return html.div.class("flex flex-col gap-12").children(
+      hero,
+      RandomPickup(html, {
+        drawn: AsyncResult.value(html.queries.pickup),
+        reached: HomeMessage.ReachedPickup(),
+        redraw: HomeMessage.Redrew(),
+      }),
+      Titled(html, { title: FEATURED }, featured),
+    );
+  },
+});

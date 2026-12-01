@@ -1,1 +1,1 @@
-export { Setlist } from "./ui/setlist.tsx";
+export { Setlist } from "./ui/setlist.ts";

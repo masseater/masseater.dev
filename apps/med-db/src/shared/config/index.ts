@@ -1,6 +1,5 @@
 export { SITE_DESCRIPTION, SITE_NAME } from "./brand.ts";
 export { SEARCH_INDEX_ORIGIN } from "./search.ts";
-export { PUBLIC_APP } from "./public-app.ts";
 export { CONSENT_SCOPE, MCP_URL, SITE_HOST, SITE_ORIGIN, WORKER_PATHS, ZONE_NAME } from "./site.ts";
 export { TOOL_CALL_DATASET } from "./telemetry.ts";
 export { PUBLISH_CRON } from "./publish.ts";

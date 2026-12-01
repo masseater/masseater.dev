@@ -1,9 +1,13 @@
+import { Head } from "@effect/ui";
+import { HtmlHead } from "@effect/ui/html";
 import { Array as Arr, Boolean as Bool, Option, pipe, String as Str } from "effect";
+import { AsyncResult } from "effect/reactivity";
 
 import type { PersonDetail, SongDetail, VideoDetail } from "#/entities/catalog/model/published.ts";
 import { VIDEO_KIND_LABEL } from "#/entities/video/@x/catalog.ts";
-import { SITE_DESCRIPTION, SITE_NAME } from "#/shared/config/index.ts";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN } from "#/shared/config/index.ts";
 
+/** @stability experimental */
 export type PageMeta = Readonly<{
   path: string;
   title: string;
@@ -21,6 +25,7 @@ const joined = (parts: readonly Option.Option<string>[]): string =>
 const when = (condition: boolean, text: () => string): Option.Option<string> =>
   Bool.match(condition, { onTrue: () => Option.some(text()), onFalse: () => Option.none() });
 
+/** @stability experimental */
 export const homeMeta: PageMeta = {
   path: "/",
   title: SITE_NAME,
@@ -35,6 +40,7 @@ const listMeta = (path: string, name: string, description: string): PageMeta => 
   image: Option.none(),
 });
 
+/** @stability experimental */
 export const listMetas = {
   videos: listMeta("/videos", "メドレー", "登録されているメドレー・合作の一覧です。"),
   songs: listMeta(
@@ -46,6 +52,7 @@ export const listMetas = {
   search: listMeta("/search", "検索", SITE_DESCRIPTION),
 } as const;
 
+/** @stability experimental */
 export const videoMeta = (video: VideoDetail): PageMeta => {
   const songs = pipe(
     video.parts,
@@ -71,6 +78,7 @@ export const videoMeta = (video: VideoDetail): PageMeta => {
   };
 };
 
+/** @stability experimental */
 export const songMeta = (song: SongDetail): PageMeta => ({
   path: `/songs/${song.id.toString()}`,
   title: titled(song.title),
@@ -88,6 +96,7 @@ export const songMeta = (song: SongDetail): PageMeta => ({
   ),
 });
 
+/** @stability experimental */
 export const personMeta = (person: PersonDetail): PageMeta => ({
   path: `/people/${person.id.toString()}`,
   title: titled(person.name),
@@ -95,12 +104,44 @@ export const personMeta = (person: PersonDetail): PageMeta => ({
   image: Option.none(),
 });
 
-export interface PageHead {
-  meta: ({ title: string } | { name: string; content: string })[];
-}
+const imageEntries = (image: Option.Option<string>): readonly HtmlHead.Entry[] =>
+  Option.match(image, {
+    onNone: () => [HtmlHead.meta({ name: "twitter:card", content: "summary" })],
+    onSome: (url) => [
+      HtmlHead.meta({ property: "og:image", content: url }),
+      HtmlHead.meta({ name: "twitter:card", content: "summary_large_image" }),
+      HtmlHead.meta({ name: "twitter:image", content: url }),
+    ],
+  });
 
-export const NO_HEAD: PageHead = { meta: [] };
+/** @stability experimental */
+/** @stability experimental */
+export const metaHead = (meta: PageMeta): readonly HtmlHead.Entry[] => {
+  const url = new URL(meta.path, SITE_ORIGIN).href;
+  const type = Bool.match(meta.path === "/", { onTrue: () => "website", onFalse: () => "article" });
+  return [
+    Head.title(meta.title),
+    HtmlHead.meta({ name: "description", content: meta.description }),
+    HtmlHead.link({ rel: "canonical", href: url }),
+    HtmlHead.meta({ property: "og:type", content: type }),
+    HtmlHead.meta({ property: "og:title", content: meta.title }),
+    HtmlHead.meta({ property: "og:description", content: meta.description }),
+    HtmlHead.meta({ property: "og:url", content: url }),
+    HtmlHead.meta({ property: "og:locale", content: "ja_JP" }),
+    HtmlHead.meta({ name: "twitter:title", content: meta.title }),
+    HtmlHead.meta({ name: "twitter:description", content: meta.description }),
+    ...imageEntries(meta.image),
+  ];
+};
 
-export const headOf = (meta: PageMeta): PageHead => ({
-  meta: [{ title: meta.title }, { name: "description", content: meta.description }],
-});
+/** @stability experimental */
+export const foundHead = <Found, Failure>(
+  result: AsyncResult.AsyncResult<Found | null, Failure>,
+  describe: (found: Found) => PageMeta,
+): readonly HtmlHead.Entry[] =>
+  pipe(
+    AsyncResult.value(result),
+    Option.flatMap(Option.fromNullOr),
+    Option.map((found) => metaHead(describe(found))),
+    Option.getOrElse((): readonly HtmlHead.Entry[] => []),
+  );

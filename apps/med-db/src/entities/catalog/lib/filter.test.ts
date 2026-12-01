@@ -3,7 +3,7 @@ import { Effect, Schema } from "effect";
 
 import { VideoSummaryJson } from "#/entities/catalog/model/published.ts";
 
-import { filterVideos, searchCatalog } from "./filter.ts";
+import { filterPeople, filterSongs, filterVideos } from "./filter.ts";
 
 const decodeVideo = Schema.decodeEffect(Schema.fromJsonString(VideoSummaryJson));
 
@@ -37,22 +37,18 @@ describe("filterVideos", () => {
   );
 });
 
-describe("searchCatalog", () => {
-  it.effect("別名でも曲を見つける", () =>
-    Effect.gen(function* findsAlias() {
-      const video = yield* videoFixture;
-      expect(
-        searchCatalog({ keyword: "alias" })({ songs: [SONG], videos: [video], people: [PERSON] }),
-      ).toStrictEqual({ songs: [SONG], videos: [], people: [] });
-    }),
-  );
+describe("filterSongs", () => {
+  it("別名でも曲を見つける", () => {
+    expect(filterSongs({ keyword: "alias" })([SONG])).toStrictEqual([SONG]);
+  });
 
-  it.effect("キーワードが空なら何も返さない", () =>
-    Effect.gen(function* returnsNothing() {
-      const video = yield* videoFixture;
-      expect(
-        searchCatalog({ keyword: " " })({ songs: [SONG], videos: [video], people: [PERSON] }),
-      ).toStrictEqual({ songs: [], videos: [], people: [] });
-    }),
-  );
+  it("キーワードがなければすべて返す", () => {
+    expect(filterSongs({})([SONG])).toStrictEqual([SONG]);
+  });
+});
+
+describe("filterPeople", () => {
+  it("名前に当たらない人は返さない", () => {
+    expect(filterPeople({ keyword: "曲" })([PERSON])).toStrictEqual([]);
+  });
 });

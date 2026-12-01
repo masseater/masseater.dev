@@ -1,6 +1,5 @@
-import { Router } from "@effect/ui";
 import { Html } from "@effect/ui/html";
-import { SiteStage } from "@masseater.dev/effect-ui";
+import { SiteStage, followRoute } from "@masseater.dev/effect-ui";
 import { Option, Schema } from "effect";
 
 import { AppRoute } from "#/shared/config/index.ts";
@@ -8,6 +7,8 @@ import { rootHead } from "#/shared/lib/head.ts";
 
 import { AppMessage, AppModel, sortedBy, toggledSeries } from "./model.ts";
 import { pageHeadOf, pageOf } from "./page.ts";
+
+const followed = followRoute(AppRoute, (route) => AppMessage.ChangedRoute({ route }));
 
 const UNHOVERED = { focus: Option.none, hovered: Option.none } as const;
 
@@ -42,9 +43,7 @@ export const App = Html.component({
       step.evolve({ focus: () => Option.some(model), hovered: () => Option.some({ chart, key }) }),
     LeftMark: (step) => step.evolve(UNHOVERED),
   },
-  subscriptions: ({ model }) => [
-    Router.subscription(AppRoute, model.route, (route) => AppMessage.ChangedRoute({ route })),
-  ],
+  subscriptions: followed.subscriptions,
   head: ({ model }) => [...rootHead, ...pageHeadOf(model.route)],
   view: (html, model) => SiteStage({ html, children: [pageOf(html, model)] }),
 });

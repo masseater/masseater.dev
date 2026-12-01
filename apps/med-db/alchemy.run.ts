@@ -52,7 +52,7 @@ const publisher = Effect.fn("publisher")(function* publisher(DB: Database, site:
     workersDev: false,
     crons: [PUBLISH_CRON],
     tags,
-    env: { CF_BEACON_TOKEN, DB, PAGES },
+    env: { DB, PAGES, WEB: Workers.WorkerEntrypoint(site) },
   });
 });
 

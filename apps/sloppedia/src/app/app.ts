@@ -1,5 +1,6 @@
-import { Component, Router, UiSchema } from "@effect/ui";
+import { Component, UiSchema } from "@effect/ui";
 import { Html } from "@effect/ui/html";
+import { followRoute } from "@masseater.dev/effect-ui";
 import { WikiLayout } from "@masseater.dev/sloppedia";
 import { Layer, Option, Schema } from "effect";
 
@@ -9,6 +10,8 @@ import { AppRoute } from "#/shared/config/index.ts";
 import { wiki } from "#/shared/wiki/index.ts";
 
 const AppMessage = UiSchema.TaggedEnum({ ChangedRoute: { route: AppRoute } });
+
+const followed = followRoute(AppRoute, (route) => AppMessage.ChangedRoute({ route }));
 
 const AppNoDeps = Html.component({
   name: "App",
@@ -24,11 +27,9 @@ const AppNoDeps = Html.component({
     },
   },
 }).make({
-  init: (step) => ({ route: step.props.route }),
-  update: { ChangedRoute: (step, { route }) => step.set({ route }) },
-  subscriptions: ({ model }) => [
-    Router.subscription(AppRoute, model.route, (route) => AppMessage.ChangedRoute({ route })),
-  ],
+  init: followed.init,
+  update: { ChangedRoute: followed.changed },
+  subscriptions: followed.subscriptions,
   head: ({ model, queries }) => [
     ...rootHead,
     ...wikiHead({ route: model.route, articles: queries.articles }),

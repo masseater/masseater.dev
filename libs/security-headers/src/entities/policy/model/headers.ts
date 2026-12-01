@@ -122,6 +122,7 @@ export const STATIC_PAGE_HEADERS = {
 export interface PageSources {
   readonly image?: readonly string[];
   readonly frame?: readonly string[];
+  readonly script?: readonly string[];
   readonly font?: readonly string[];
   readonly report?: string;
 }
@@ -140,6 +141,7 @@ const reportingOf = (report: string | undefined): Readonly<Record<string, string
 
 export const serverPageHeaders = ({
   image = [],
+  script = [],
   frame,
   font,
   report,
@@ -147,7 +149,7 @@ export const serverPageHeaders = ({
   ...isolationOf(frame),
   ...reportingOf(report),
   "Content-Security-Policy": contentSecurityPolicy({
-    script: [],
+    script,
     style: [],
     image: ["blob:", ...image],
     styleAttr: true,
@@ -163,6 +165,8 @@ export const EMBEDDED_VIDEO_SOURCES = {
   frame: ["https://embed.nicovideo.jp", "https://www.youtube-nocookie.com"],
   font: ["data:"],
 } as const satisfies PageSources;
+
+export const SPECULATION_RULES_SOURCE = "'inline-speculation-rules'";
 
 export const assetHeaders = ({
   page,
