@@ -1,4 +1,4 @@
-import { Effect } from "effect";
+import { Effect, Option } from "effect";
 import { http } from "msw/http";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, expect, test } from "vite-plus/test";
@@ -12,6 +12,8 @@ const REPOSITORY = "/repos/masseater/site";
 const NOT_FOUND = 404;
 const BROKEN = 500;
 const TOKEN = "obviously-fake-token";
+const FAR_FUTURE = Date.parse("2999-01-01T00:00:00Z");
+const HOLDER = 7;
 
 const network = setupServer();
 
@@ -70,7 +72,7 @@ test("a sweep that cannot list the installation's repositories lands nothing ins
     }),
   ));
 
-test("a private repository is skipped, because GitHub Free gives it no rulesets to gate a landing", () =>
+test("a private repository is swept without a queue workflow, because it may have no CI at all", () =>
   Effect.runPromise(
     Effect.gen(function* privateRepository() {
       network.use(
@@ -91,9 +93,16 @@ test("a private repository is skipped, because GitHub Free gives it no rulesets 
           }),
         ),
         http.get(`${API}/repos/masseater/notes/pulls`, () => Response.json([{ number: 1 }])),
-        http.get(`${API}/repos/masseater/notes/contents/*`, () => Response.json({})),
+        http.get(`${API}/repos/masseater/notes/contents/*`, () =>
+          Response.json({ message: "Not Found" }, { status: NOT_FOUND }),
+        ),
       );
-      const swept = yield* sweepQueues({ token: TOKEN, env: memoryStore().env });
-      expect(swept).toStrictEqual([]);
+      const { env } = memoryStore({
+        "queue_lease:2": `{"until":${String(FAR_FUTURE)},"holder":${String(HOLDER)}}`,
+      });
+      const swept = yield* sweepQueues({ token: TOKEN, env });
+      expect(swept).toStrictEqual([
+        { repositoryId: "2", outcome: { landed: [], waitUntil: Option.none() } },
+      ]);
     }),
   ));

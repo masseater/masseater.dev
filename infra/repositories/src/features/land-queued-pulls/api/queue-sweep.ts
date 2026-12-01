@@ -42,7 +42,16 @@ const hasQueue = (client: Octokit, repo: string): Effect.Effect<boolean> =>
     Effect.orElseSucceed(() => false),
   );
 
-const installed = (client: Octokit): Effect.Effect<readonly Target[], GitHubRequestFailed> =>
+type Listed = Target & Readonly<{ private: boolean }>;
+
+const opted = (client: Octokit, target: Listed): Effect.Effect<boolean> => {
+  if (target.private) {
+    return Effect.succeed(true);
+  }
+  return hasQueue(client, target.repo);
+};
+
+const installed = (client: Octokit): Effect.Effect<readonly Listed[], GitHubRequestFailed> =>
   github(() =>
     client.paginate(client.rest.apps.listReposAccessibleToInstallation, { per_page: PAGE_SIZE }),
   ).pipe(
@@ -51,27 +60,25 @@ const installed = (client: Octokit): Effect.Effect<readonly Target[], GitHubRequ
         repositories,
         Arr.filter(
           (repository) =>
-            repository.owner.login === OWNER &&
-            !repository.archived &&
-            !repository.fork &&
-            !repository.private,
+            repository.owner.login === OWNER && !repository.archived && !repository.fork,
         ),
         Arr.map((repository) => ({
           id: String(repository.id),
           repo: repository.name,
           defaultBranch: repository.default_branch,
+          private: repository.private,
         })),
       ),
     ),
   );
 
-const queued = (client: Octokit): Effect.Effect<readonly Target[], GitHubRequestFailed> =>
+const queued = (client: Octokit): Effect.Effect<readonly Listed[], GitHubRequestFailed> =>
   Effect.gen(function* queuedTargets() {
     const targets = yield* installed(client);
     const busy = yield* Effect.filter(targets, (target) => hasOpenPulls(client, target.repo), {
       concurrency: BUSY_AT_ONCE,
     });
-    return yield* Effect.filter(busy, (target) => hasQueue(client, target.repo), {
+    return yield* Effect.filter(busy, (target) => opted(client, target), {
       concurrency: BUSY_AT_ONCE,
     });
   });
