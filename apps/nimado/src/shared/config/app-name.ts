@@ -1,4 +1,4 @@
-import { appNamed } from "@masseater.dev/cloudflare-account/app-name";
+import { appNamed } from "@r_masseater/masseater-utils/app-name";
 
 export const APP_NAME = "nimado";
 

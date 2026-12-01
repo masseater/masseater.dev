@@ -23,6 +23,7 @@
     "@effect/tsgo": "catalog:stack",
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/start-site": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "@types/mdast": "catalog:",
     "alchemy": "catalog:stack",
     "mdast-util-mdx-jsx": "catalog:",
