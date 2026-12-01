@@ -1,27 +1,16 @@
-import type { Component, View } from "@effect/ui";
-import { HtmlHydrate } from "@effect/ui/html";
-import type { BrowserHost, Html } from "@effect/ui/html";
-import { Effect, Layer, Schema, String as Str } from "effect";
-import type { Cause } from "effect";
+import { Router } from "@effect/ui";
+import type { View } from "@effect/ui";
+import type { Html } from "@effect/ui/html";
+import { hydrationOf, renderedPage } from "@masseater.dev/effect-ui/site-client";
+import type { RenderedPage } from "@masseater.dev/effect-ui/site-client";
+import { Effect, String as Str } from "effect";
+import type { Cause, Layer, Schema } from "effect";
+
+import type { App, AppServices } from "#/shared/model/index.ts";
 
 import { ssrReport } from "./ssr-report.ts";
 
-const STATE = "#state";
-
-const CONTAINER = "#app";
-
-const StateSchema = Schema.StructWithRest(
-  Schema.Struct({
-    "~deferred": Schema.String.pipe(Schema.Array, Schema.optional),
-    "~static": Schema.optional(Schema.Boolean),
-    "~key": Schema.optional(Schema.String),
-  }),
-  [Schema.Record(Schema.String, Schema.Unknown)],
-);
-
-const decodeState = Schema.decodeUnknownEffect(Schema.fromJsonString(StateSchema));
-
-const reported = (text: string, state: typeof StateSchema.Type): Effect.Effect<void> => {
+const reported = ({ text, state }: RenderedPage): Effect.Effect<void> => {
   const { deferredQueries, deferredLayers, static: prerendered } = ssrReport(state);
   return Effect.annotateCurrentSpan({
     "plover.ssr.state_bytes": Str.length(text),
@@ -32,38 +21,27 @@ const reported = (text: string, state: typeof StateSchema.Type): Effect.Effect<v
   });
 };
 
+const reportedPage = renderedPage.pipe(Effect.tap(reported), Effect.withSpan("plover.hydrate"));
+
 /**
- * Hydrates the server-rendered page in `#app` with the state in `#state`, inside a `plover.hydrate`
- * span that records the size of the state and every query and Layer the server left to the client.
+ * Hydrates the app's server-rendered page in `#app` with the state in `#state`, inside a
+ * `plover.hydrate` span that records the size of the state and every query and Layer the server left
+ * to the client.
  *
  * @internal
  */
-export const hydration = <
+export const hydrated = <
   Name extends string,
-  Props,
   Model,
   Msg,
   Events,
-  Services,
   Elements extends View.Elements,
-  PropsError,
-  PropsServices,
->(
-  app: Component.Members<Name, Props, Model, Msg, Events, Services, Elements, unknown> &
-    BrowserHost.HtmlRoot<Elements>,
-  props: Effect.Effect<Props, PropsError, PropsServices>,
-): Layer.Layer<
+  Routes extends Router.Routes,
+>({
+  root,
+  routes,
+}: App<Name, Model, Msg, Events, Elements, Routes>): Layer.Layer<
   never,
-  PropsError | Schema.SchemaError | Cause.NoSuchElementError,
-  Exclude<Services | PropsServices, Html.Host>
-> =>
-  Layer.unwrap(
-    Effect.gen(function* page() {
-      const stateText = yield* Effect.fromNullishOr(document.querySelector(STATE));
-      const container = yield* Effect.fromNullishOr(document.querySelector(CONTAINER));
-      const text = stateText.textContent;
-      const state = yield* decodeState(text);
-      yield* reported(text, state);
-      return HtmlHydrate.hydrate(app, props, container, state);
-    }).pipe(Effect.withSpan("plover.hydrate")),
-  );
+  Schema.SchemaError | Cause.NoSuchElementError,
+  Exclude<AppServices, Html.Host>
+> => hydrationOf(root, Router.props(routes), reportedPage);
