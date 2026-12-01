@@ -49,8 +49,6 @@ export const liveSongSheet: Layer.Layer<SongSheetSource> = Layer.effect(
   }),
 ).pipe(Layer.provide(FetchHttpClient.layer));
 
-const SOURCE_NOTE =
-  "曲リスト出典: ニコニコメドレーシリーズに使用された曲の一覧（Google スプレッドシート）。曲順は未確認で、パート番号に意味はない。";
 const PARTS_PER_INSERT = 30;
 const FIRST_POSITION = 1;
 const ONE_QUERY_AT_A_TIME = 1;
@@ -67,26 +65,7 @@ export type ImportedVideo = Readonly<{
 
 type PartRow = Readonly<{ videoId: number; position: number; songId: number }>;
 
-type Waiting = Readonly<{ work: SheetWork; id: number; note: Option.Option<string> }>;
-
-const noteFor = (work: SheetWork, parts: number): string =>
-  Option.match(work.declaredCount, {
-    onNone: () => SOURCE_NOTE,
-    onSome: (declared) =>
-      Option.match(
-        Option.liftPredicate(declared, (count) => count !== parts),
-        {
-          onNone: () => SOURCE_NOTE,
-          onSome: (count) => `${SOURCE_NOTE}（スプレッドシートの曲数表記は ${count.toString()}）`,
-        },
-      ),
-  });
-
-const appendedNote = (current: Option.Option<string>, added: string): string =>
-  Option.match(current, {
-    onNone: () => added,
-    onSome: (text) => `${text}\n${added}`,
-  });
+type Waiting = Readonly<{ work: SheetWork; id: number }>;
 
 const positioned = (waiting: Waiting, songIds: readonly number[]): readonly PartRow[] =>
   pipe(
@@ -102,16 +81,17 @@ const writeParts = (
   waiting: Waiting,
   songIds: readonly number[],
 ): Effect.Effect<void, ToolError, CatalogDb> =>
-  query((db) => {
-    const inserts = pipe(
+  query((db) =>
+    pipe(
       positioned(waiting, songIds),
       Arr.chunksOf(PARTS_PER_INSERT),
       Arr.map((chunk) => db.insert(part).values([...chunk])),
-    );
-    const note = appendedNote(waiting.note, noteFor(waiting.work, songIds.length));
-    const update = db.update(video).set({ note }).where(eq(video.id, waiting.id));
-    return db.batch(Arr.append(inserts, update));
-  }).pipe(Effect.asVoid);
+      Arr.match({
+        onEmpty: (): Promise<readonly unknown[]> => Promise.resolve([]),
+        onNonEmpty: ([first, ...rest]) => db.batch([first, ...rest]),
+      }),
+    ),
+  ).pipe(Effect.asVoid);
 
 const idsOf = (work: SheetWork, ids: Readonly<Record<string, number>>): readonly number[] =>
   pipe(
@@ -142,13 +122,13 @@ const hasNoParts = (db: DrizzleD1Database<CatalogRelations>): SQL =>
 
 const videosWithoutParts = query((db) =>
   db
-    .select({ id: video.id, videoId: video.videoId, note: video.note })
+    .select({ id: video.id, videoId: video.videoId })
     .from(video)
     .where(and(isNotNull(video.videoId), hasNoParts(db)))
     .all(),
 );
 
-type Empty = Readonly<{ id: number; videoId: string | null; note: string | null }>;
+type Empty = Readonly<{ id: number; videoId: string | null }>;
 
 const waitingWorks = (sheet: Sheet, empty: readonly Empty[]): readonly Waiting[] => {
   const byKey = Arr.groupBy(empty, ({ videoId }) => videoId ?? "");
@@ -158,7 +138,7 @@ const waitingWorks = (sheet: Sheet, empty: readonly Empty[]): readonly Waiting[]
       pipe(
         Rec.get(byKey, work.videoKey),
         Option.flatMap(Arr.head),
-        Option.map(({ id, note }) => ({ work, id, note: Option.fromNullOr(note) })),
+        Option.map(({ id }) => ({ work, id })),
         Option.toArray,
       ),
     ),

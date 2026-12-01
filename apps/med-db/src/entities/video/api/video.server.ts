@@ -11,7 +11,6 @@ const VIDEO_COLUMNS = {
   uploader: true,
   publishedAt: true,
   thumbnailUrl: true,
-  note: true,
   comment: true,
 } as const;
 

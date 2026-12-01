@@ -1,5 +1,5 @@
 import { expect, it } from "@effect/vitest";
-import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
+import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import { fromCatalog } from "#/shared/db/index.server.ts";
 import type { CatalogDb } from "#/shared/db/index.server.ts";
@@ -63,7 +63,6 @@ const seed = Effect.gen(function* seeds() {
         title: "甲",
         url: "https://www.nicovideo.jp/watch/sm100",
         videoId: "sm100",
-        note: "元のメモ",
       },
       { id: SECOND, title: "乙", url: "https://www.nicovideo.jp/watch/sm200", videoId: "sm200" },
       { id: THIRD, title: "丙", url: "https://www.nicovideo.jp/watch/sm300", videoId: "sm300" },
@@ -108,13 +107,6 @@ it.effect("曲を動画ごとに登録し、出典の違う同名曲は別の曲
       [SECOND, "曲 A", "出典: カバー曲 / 誰か"],
       [THIRD, "曲 B", "出典: 手で入れた別の書き方"],
     ]);
-    const first = yield* fromCatalog((db) => db.query.video.findFirst({ where: { id: FIRST } }));
-    const note = pipe(
-      Option.fromUndefinedOr(first),
-      Option.flatMap(({ note: text }) => Option.fromNullOr(text)),
-      Option.exists(Str.startsWith("元のメモ\n曲リスト出典")),
-    );
-    expect(note).toBe(true);
   }).pipe(withCatalog),
 );
 

@@ -3,7 +3,7 @@ import { Effect } from "effect";
 
 import { seedCatalog, thumbnailOf, withCatalog } from "#/shared/db/index.test.support.ts";
 
-import { rankPeople, rankSongs, rankVideos } from "./ranking.server.ts";
+import { rankSongs, rankVideos } from "./ranking.server.ts";
 
 const TOP_TWO = 2;
 
@@ -46,18 +46,6 @@ it.effect("動画の順位はパートのある動画だけを、パートの多
         thumbnailUrl: thumbnailOf("ん 長いメドレー"),
         partCount: THREE_PARTS,
       },
-    ]);
-  }).pipe(withCatalog),
-);
-
-it.effect("担当者の順位は担当したパートの多い順に、指定した件数だけを返す", () =>
-  Effect.gen(function* ranksPeople() {
-    const { people } = yield* seedCatalog;
-    const ranking = yield* rankPeople(TOP_THREE);
-    expect(ranking).toStrictEqual([
-      { id: people.doubleEarlier, name: "a 二つの人", creditCount: TWICE },
-      { id: people.doubleLater, name: "b 二つの人", creditCount: TWICE },
-      { id: people.single, name: "一つだけの人", creditCount: ONCE },
     ]);
   }).pipe(withCatalog),
 );

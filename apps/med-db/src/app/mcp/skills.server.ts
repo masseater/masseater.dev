@@ -13,7 +13,7 @@ med-db lists which songs and videos were used in Niconico medleys and collaborat
 ## Filling part tables from the community song list
 
 - \`import_sheet_parts\` reads the community song list ("ニコニコメドレーシリーズに使用された曲の一覧") and fills the part table of registered videos that have none, up to \`limit\` videos a call. Repeat it until \`remaining\` is 0. Videos that already have parts are never touched.
-- The list gives which songs a work uses but not their order. The video note says so, and the part numbers of such a video carry no meaning. Replace them with \`register_video\` once an ordered table is known.
+- The list gives which songs a work uses but not their order. The part numbers of such a video carry no meaning. Replace them with \`register_video\` once an ordered table is known.
 
 ## Reading and fixing
 
