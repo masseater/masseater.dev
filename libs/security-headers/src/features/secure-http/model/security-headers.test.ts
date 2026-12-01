@@ -15,6 +15,7 @@ const OWN = HttpServerResponse.setHeader(
 const routes = Layer.mergeAll(
   HttpRouter.add("GET", "/plain", HttpServerResponse.text("plain")),
   HttpRouter.add("GET", "/own", OWN),
+  HttpRouter.add("GET", "/broken", Effect.die("broken")),
   securityHeaders,
 );
 
@@ -93,5 +94,21 @@ it.effect("アプリが宣言したソースを HTML の応答の方針に入れ
     const headers = yield* embeddingHeaders;
     expect(headers.get("content-security-policy")).toContain("frame-src https://embed.example");
     expect(headers.has("cross-origin-embedder-policy")).toBe(false);
+  }),
+);
+
+it.effect("どのルートにも当たらない 404 にもヘッダーを付ける", () =>
+  Effect.gen(function* missing() {
+    const headers = yield* headersOf("/missing");
+    expect(headers.get("x-content-type-options")).toBe("nosniff");
+    expect(headers.has("content-security-policy")).toBe(true);
+  }),
+);
+
+it.effect("ルートが失敗した 500 にもヘッダーを付ける", () =>
+  Effect.gen(function* broken() {
+    const headers = yield* headersOf("/broken");
+    expect(headers.get("x-content-type-options")).toBe("nosniff");
+    expect(headers.has("content-security-policy")).toBe(true);
   }),
 );

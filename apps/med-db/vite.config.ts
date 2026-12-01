@@ -8,22 +8,22 @@ import {
 import { plover } from "@masseater.dev/plover/vite";
 import tailwindcss from "@tailwindcss/vite";
 import viteReact from "@vitejs/plugin-react";
-import { Array as Arr, Boolean as Bool, String as Str, pipe } from "effect";
+import { Array as Arr, Boolean as Bool, Effect, Path, String as Str, pipe } from "effect";
+import type { NoSuchElementError } from "effect/Cause";
 import { lapse } from "lapse";
-import { defineConfig } from "vite-plus";
-import type { UserConfig } from "vite-plus";
+import { build, defineConfig } from "vite-plus";
+import type { InlineConfig, Plugin, UserConfig, ViteBuilder } from "vite-plus";
 
 import { MCP_URL, PUBLIC_APP, SITE_ORIGIN } from "./src/shared/config/index.ts";
 
-const PUBLIC_MODE = "public";
-
 const isStyle = (names: readonly string[]): boolean => pipe(names, Arr.some(Str.endsWith(".css")));
 
-const publicBuild: UserConfig = {
+const publicBuild = (outDir: string): InlineConfig => ({
+  configFile: false,
   base: `${PUBLIC_APP.base}/`,
   plugins: [tailwindcss(), viteReact()],
   build: {
-    outDir: `dist/public${PUBLIC_APP.base}`,
+    outDir,
     emptyOutDir: true,
     cssCodeSplit: false,
     rolldownOptions: {
@@ -38,7 +38,29 @@ const publicBuild: UserConfig = {
       },
     },
   },
-};
+});
+
+const publicOutDir = (builder: ViteBuilder): Effect.Effect<string, NoSuchElementError, Path.Path> =>
+  Effect.gen(function* outDirOf() {
+    const path = yield* Path.Path;
+    const { config } = yield* Effect.fromNullishOr(builder.environments["client"]);
+    return path.resolve(config.root, config.build.outDir, PUBLIC_APP.dir);
+  });
+
+const publicApp = (): Plugin => ({
+  name: "med-db:public-app",
+  buildApp: {
+    order: "post",
+    handler: (builder): Promise<void> =>
+      pipe(
+        publicOutDir(builder),
+        Effect.flatMap((outDir) => Effect.promise(() => build(publicBuild(outDir)))),
+        Effect.asVoid,
+        Effect.provide(Path.layer),
+        Effect.runPromise,
+      ),
+  },
+});
 
 const appConfig: UserConfig = {
   msch: {
@@ -71,9 +93,7 @@ const appConfig: UserConfig = {
     },
   },
   test: { isolate: true, include: ["src/**/*.test.{ts,tsx}"] },
-  plugins: [lapse(), plover()],
+  plugins: [lapse(), plover(), publicApp()],
 };
 
-export default defineConfig(({ mode }) =>
-  Bool.match(mode === PUBLIC_MODE, { onTrue: () => publicBuild, onFalse: () => appConfig }),
-);
+export default defineConfig(appConfig);

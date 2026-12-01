@@ -1,6 +1,6 @@
 import { Effect, Option, Record as Rec, String as Str, pipe } from "effect";
 import type { Layer } from "effect";
-import { Headers, HttpRouter, HttpServerResponse } from "effect/http";
+import { Headers, HttpEffect, HttpRouter, HttpServerResponse } from "effect/http";
 import type { HttpBody } from "effect/http";
 
 import { SERVER_RESPONSE_HEADERS, serverPageHeaders } from "#/entities/policy/index.ts";
@@ -49,7 +49,13 @@ export const securityHeadersFor = (
   sources: PageSources,
 ): Layer.Layer<never, never, HttpRouter.HttpRouter> => {
   const secured = withSecurityHeaders(serverPageHeaders(sources));
-  return HttpRouter.middleware((effect) => pipe(effect, Effect.map(secured)), { global: true });
+  return HttpRouter.middleware(
+    (effect) =>
+      HttpEffect.withPreResponseHandler(effect, (_request, response) =>
+        Effect.succeed(secured(response)),
+      ),
+    { global: true },
+  );
 };
 
 /** @stability experimental */

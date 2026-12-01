@@ -47,3 +47,22 @@ test("a page of an app that declares nothing keeps the strict policy with creden
 test("apps that declare no sources leave every directive to the strict default", () => {
   expect(pageSourcesOf([{}, { csp: {} }])).toStrictEqual({});
 });
+
+test("a path no route answers still carries the page policy with its 404", () =>
+  Effect.gen(function* missing() {
+    const { handler, dispose } = HttpRouter.toWebHandler(
+      Layer.merge(
+        HttpRouter.add("GET", "/known", HttpServerResponse.text("known")),
+        pageSecurityFor([{}]),
+      ),
+      { disableLogger: true },
+    );
+    const response = yield* Effect.promise(() =>
+      handler(new Request("https://app.example/missing")),
+    );
+    yield* Effect.promise(dispose);
+    expect(response.status).toBe(404);
+    expect(response.headers.has("content-security-policy")).toBe(true);
+    expect(response.headers.has("strict-transport-security")).toBe(true);
+    expect(response.headers.has("permissions-policy")).toBe(true);
+  }).pipe(Effect.runPromise));
