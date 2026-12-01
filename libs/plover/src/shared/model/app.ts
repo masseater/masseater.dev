@@ -31,6 +31,12 @@ export interface App<
     BrowserHost.HtmlRoot<Elements>;
   readonly routes: Routes;
   readonly prerender?: readonly string[];
+  /**
+   * Whether the pages are rendered ahead of time and served as files, such as pages a cron writes
+   * to R2. A link then loads the next page's document, which holds its data, so reading the site
+   * never runs the Worker, and the browser prerenders a link the reader is about to follow.
+   */
+  readonly published?: boolean;
   readonly csp?: PageSources;
 }
 

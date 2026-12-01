@@ -77,3 +77,11 @@ test("a path no route answers still carries the page policy with its 404", () =>
     expect(response.headers.has("strict-transport-security")).toBe(true);
     expect(response.headers.has("permissions-policy")).toBe(true);
   }).pipe(Effect.runPromise));
+
+test("a published app's pages may carry inline speculation rules and other apps' may not", () => {
+  expect(pageSourcesOf([{ published: true }])).toStrictEqual({
+    script: ["'inline-speculation-rules'"],
+    report: REPORTS,
+  });
+  expect(pageSourcesOf([{ published: false }])).toStrictEqual({ report: REPORTS });
+});
