@@ -9,3 +9,7 @@ Every MCP server serves through `meteredMcpHandler` (or `accessMcpEndpoint`, whi
 `registeredTool` takes an optional `outputSchema`. `runTool` puts a result that is an object into `structuredContent` as well as the text, so a tool with an `outputSchema` must return an object. The portal runs in Code Mode, where agents write code against the typed result.
 
 `skillCatalog` and `withSkills` serve a skill from a server through the MCP Skills extension. Workflow rules such as "call A before B" go in that skill, never in a tool description.
+
+A tool description is one short English sentence that says what the tool does and when to call it. Put usage on the field annotations of the input schema and the meaning of the result on the `outputSchema`, because the tool list is paid for in every session. Do not write implementation details, repeat a field description across union variants, or restate a rule the schema already rejects with a message. Wrap schemas with `compactInput`, and do not dedupe with `$defs` or `$ref`, which the portal's Code Mode may not resolve.
+
+Name each tool after the task an agent is given and keep its function narrow, not a thin CRUD per table or a query language. Admin operations such as issuing tokens or restoring a memo are separate tools with `destructiveHint`, not options on everyday tools.

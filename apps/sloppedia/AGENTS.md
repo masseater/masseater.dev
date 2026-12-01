@@ -12,3 +12,4 @@ Link articles to each other with `[term](/<slug>)`, even when the article does n
 Write articles in an encyclopedia style. Start with `題名は、〜である。`. Write the owner's opinions as `Sloppedia の持ち主の masseater は〜と考えている`.
 
 The site has no Worker script, so every request is a static asset request, which Cloudflare does not bill.
+Only the owner edits it. Open an article with a definition sentence that has the article name as its subject, not in bold. Put the owner's opinion as "masseater, the owner of Sloppedia, thinks ...". Write the English first and translate it with PLaMo. Fix only plain typos, mistranslations and untranslated lines. Do not change the structure or summarize.

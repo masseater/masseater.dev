@@ -11,3 +11,4 @@ The site is prerendered and served as static assets with no Worker, so every req
 The Content-Security-Policy comes from `write-asset-headers --blob-workers`. The parts worker and the audio worklet start from blob URLs.
 
 `browserRuntime` sends the spans of rendering a song to the portfolio Worker at the same origin, so `connect-src 'self'` is enough.
+Mute and solo must work on every track of every song, with no partial support. Keep the song engines in TypeScript unless a measurement shows that Rust with wasm is needed. Put no Python in the tools. A step that needs REAPER or an OpenUtau singer runs on the owner's Windows PC from the cloud over `ssh win`, and the result returns through a GitHub branch.
