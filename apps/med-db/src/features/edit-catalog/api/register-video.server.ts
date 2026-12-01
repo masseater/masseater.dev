@@ -74,20 +74,21 @@ const existingVideo = (input: Registration): Step<Option.Option<Row>> =>
     ),
   );
 
+type Last = Readonly<{ last: number | null }> | undefined;
+
+const lastOf = (found: Last): number =>
+  pipe(
+    Option.fromUndefinedOr(found),
+    Option.flatMap(({ last }) => Option.fromNullOr(last)),
+    Option.getOrElse(() => NO_ROWS),
+  );
+
 const lastVideoId: Step<number> = query((db) =>
   db
     .select({ last: max(video.id) })
     .from(video)
     .get(),
-).pipe(
-  Effect.map((found) =>
-    pipe(
-      Option.fromUndefinedOr(found),
-      Option.flatMap(({ last }) => Option.fromNullOr(last)),
-      Option.getOrElse(() => NO_ROWS),
-    ),
-  ),
-);
+).pipe(Effect.map(lastOf));
 
 const lastPosition = (videoId: number): Step<number> =>
   query((db) =>
@@ -96,15 +97,7 @@ const lastPosition = (videoId: number): Step<number> =>
       .from(part)
       .where(eq(part.videoId, videoId))
       .get(),
-  ).pipe(
-    Effect.map((found) =>
-      pipe(
-        Option.fromUndefinedOr(found),
-        Option.flatMap(({ last }) => Option.fromNullOr(last)),
-        Option.getOrElse(() => NO_ROWS),
-      ),
-    ),
-  );
+  ).pipe(Effect.map(lastOf));
 
 const summary = (resolved: readonly Resolved[]): Pick<Registered, "matched" | "created"> => {
   const unique = Arr.dedupeWith(
