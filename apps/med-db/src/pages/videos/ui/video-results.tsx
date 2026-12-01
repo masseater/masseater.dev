@@ -20,5 +20,5 @@ export const VideoResults = (): ReactNode => {
     ...publishedQueries.videos,
     select: filterVideos(filter),
   });
-  return <VideoList videos={videos} describe={describe} />;
+  return <VideoList section="videos" videos={videos} describe={describe} />;
 };

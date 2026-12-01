@@ -5,6 +5,7 @@ import { Array, pipe } from "effect";
 import type { ReactNode } from "react";
 
 import { filterPeople, publishedQueries } from "#/entities/catalog/index.ts";
+import { useRevealed } from "#/shared/ui/revealed.tsx";
 import { TableHeadings } from "#/shared/ui/table-headings.tsx";
 import { Table } from "#/shared/ui/table.tsx";
 
@@ -20,12 +21,13 @@ export const PeopleTable = ({ label }: Readonly<{ label: string }>): ReactNode =
     ...publishedQueries.people,
     select: filterPeople(filter),
   });
+  const { shown, more } = useRevealed("people", people);
   return (
-    <Table label={label}>
+    <Table label={label} more={more}>
       <TableHeadings labels={HEADINGS} />
       <TableBody>
         {pipe(
-          people,
+          shown,
           Array.map((person) => <PersonRow key={person.id} person={person} />),
         )}
       </TableBody>
