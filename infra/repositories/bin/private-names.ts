@@ -12,12 +12,17 @@ const SUCCESS = 0;
 const NO_MATCH = 1;
 const FILE_AND_LINE = 2;
 
+const outsideIdentifiers = (pattern: string): string =>
+  `(^|[^A-Za-z0-9_])${pattern}([^A-Za-z0-9_]|$)`;
+
 const patternsOf = (name: string): readonly string[] => {
   const escaped = Str.replaceAll(SPECIAL, String.raw`\$&`)(name);
   const loose = Str.replaceAll(SEPARATOR, "[-_]?")(escaped);
   return pipe(
-    [`masseater/${escaped}([^A-Za-z0-9_.-]|$)`, loose],
+    [loose],
     Arr.filter((pattern) => pattern !== escaped),
+    Arr.map(outsideIdentifiers),
+    Arr.prepend(`masseater/${escaped}([^A-Za-z0-9_.-]|$)`),
   );
 };
 
