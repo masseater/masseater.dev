@@ -13,7 +13,7 @@ export const QuotedBy = (): ReactNode => {
     Arr.isReadonlyArrayNonEmpty(video.quotedBy) && (
       <section className="flex flex-col gap-4">
         <SectionHeading title="このメドレーを引用しているメドレー" count={video.quotedBy.length} />
-        <VideoList videos={video.quotedBy} describe={nothing} />
+        <VideoList section="quoted-by" videos={video.quotedBy} describe={nothing} />
       </section>
     )
   );

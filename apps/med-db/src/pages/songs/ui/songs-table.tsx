@@ -5,6 +5,7 @@ import { Array, pipe } from "effect";
 import type { ReactNode } from "react";
 
 import { filterSongs, publishedQueries } from "#/entities/catalog/index.ts";
+import { useRevealed } from "#/shared/ui/revealed.tsx";
 import { TableHeadings } from "#/shared/ui/table-headings.tsx";
 import { Table } from "#/shared/ui/table.tsx";
 
@@ -20,12 +21,13 @@ export const SongsTable = ({ label }: Readonly<{ label: string }>): ReactNode =>
     ...publishedQueries.songs,
     select: filterSongs(filter),
   });
+  const { shown, more } = useRevealed("songs", songs);
   return (
-    <Table label={label}>
+    <Table label={label} more={more}>
       <TableHeadings labels={HEADINGS} />
       <TableBody>
         {pipe(
-          songs,
+          shown,
           Array.map((song) => <SongRow key={song.id} song={song} />),
         )}
       </TableBody>

@@ -1,3 +1,4 @@
+import { NextPageTrigger } from "@masseater.dev/ui/next-page-trigger";
 import { Array, pipe } from "effect";
 import type { ReactNode } from "react";
 
@@ -5,7 +6,6 @@ import { useAssets, useLoadNext, useKinds, useSelectedPackage } from "#/entities
 import { Loading } from "#/shared/ui/loading.tsx";
 import { Notice } from "#/shared/ui/notice.tsx";
 
-import { NextPageTrigger } from "./next-page-trigger.tsx";
 import { NothingFound } from "./nothing-found.tsx";
 import { ResultGrid } from "./result-grid.tsx";
 
