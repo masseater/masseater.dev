@@ -20,6 +20,7 @@ export {
   FindInput,
   GetEntryInput,
   ImportSheetPartsInput,
+  ImportSheetTableInput,
   MergeEntriesInput,
   RegisterVideoInput,
 } from "./model/tool-input.ts";
@@ -36,6 +37,7 @@ export {
   EntryOutput,
   FoundOutput,
   ImportedSheetPartsOutput,
+  ImportedSheetTableOutput,
   RegisteredOutput,
   RemovedOutput,
 } from "./model/tool-output.ts";

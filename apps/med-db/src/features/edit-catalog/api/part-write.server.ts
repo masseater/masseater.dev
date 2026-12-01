@@ -14,7 +14,7 @@ import { personByName, songByTitle, videoByTitle } from "./resolve.server.ts";
 import type { Resolved } from "./resolve.server.ts";
 
 export type Part = typeof PartInput.Type;
-export type StaffRole = Exclude<typeof partStaff.$inferSelect.role, "other">;
+export type StaffRole = typeof partStaff.$inferSelect.role;
 export type Staffing = Readonly<{
   role: StaffRole;
   personIds: readonly number[];
@@ -125,9 +125,14 @@ const staffingOf = (
   );
 
 const staffingsOf = (input: Part): Effect.Effect<readonly Staffing[], ToolError, CatalogDb> =>
-  Effect.all([staffingOf("audio", input.audioStaff), staffingOf("video", input.videoStaff)], {
-    concurrency: 1,
-  }).pipe(Effect.map(Arr.flatten));
+  Effect.all(
+    [
+      staffingOf("audio", input.audioStaff),
+      staffingOf("video", input.videoStaff),
+      staffingOf("other", input.staff),
+    ],
+    { concurrency: 1 },
+  ).pipe(Effect.map(Arr.flatten));
 
 const preparePart = Effect.fn("mcp.part.prepare")(function* preparePart(input: Part) {
   const { resolved, ...material } = yield* materialOf(input);

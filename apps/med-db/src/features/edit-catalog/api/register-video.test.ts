@@ -3,7 +3,7 @@ import { Effect, pipe, Array as Arr } from "effect";
 
 import { fromCatalog } from "#/shared/db/index.server.ts";
 import { resetDatabase, withCatalog } from "#/shared/db/index.test.support.ts";
-import { part, video } from "#/shared/db/index.ts";
+import { part, partStaff, video } from "#/shared/db/index.ts";
 
 import { registerVideo } from "./register-video.server.ts";
 
@@ -70,5 +70,28 @@ it.effect("引用された URL 未登録の動画は、後から本物の動画�
       parts: [],
     });
     expect(original.video.id).toBe(stub.id);
+  }).pipe(withCatalog),
+);
+
+it.effect("append を付けると既存のパートの後ろに足し、置き換えない", () =>
+  Effect.gen(function* appendsAfterExisting() {
+    yield* resetDatabase;
+    yield* registerVideo({ ...MEDLEY, parts: PARTS });
+    yield* registerVideo({ ...MEDLEY, parts: [{ songTitle: "曲 C" }], append: true });
+    const parts = yield* fromCatalog((db) =>
+      db.select({ position: part.position }).from(part).orderBy(part.position).all(),
+    );
+    expect(parts).toStrictEqual([{ position: 1 }, { position: 2 }, { position: 3 }]);
+  }).pipe(withCatalog),
+);
+
+it.effect("staff は役割を分けない担当者として other で結ぶ", () =>
+  Effect.gen(function* linksOtherStaff() {
+    yield* resetDatabase;
+    yield* registerVideo({ ...MEDLEY, parts: [{ songTitle: "曲 A", staff: ["担当さん"] }] });
+    const roles = yield* fromCatalog((db) =>
+      db.select({ role: partStaff.role }).from(partStaff).all(),
+    );
+    expect(roles).toStrictEqual([{ role: "other" }]);
   }).pipe(withCatalog),
 );
