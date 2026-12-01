@@ -4,8 +4,7 @@ import { Array as Arr, Schema, String as Str, pipe } from "effect";
 import { filterVideos } from "#/entities/catalog/index.ts";
 import { VideoList } from "#/entities/video/index.ts";
 import { ReadVideos } from "#/features/read-catalog/index.ts";
-import { REVEAL_STEP, revealMore } from "#/shared/lib/revealed.ts";
-import { ListMessage, ListModel, searchingFor } from "#/shared/model/index.ts";
+import { ListMessage, ListModel, listInit, listUpdate } from "#/shared/model/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
 import { ListResults, ListSearch, PageTitle } from "#/shared/ui/index.ts";
 
@@ -33,13 +32,8 @@ export const VideosPage = Html.component({
   message: ListMessage,
   queries: { videos: { query: ReadVideos, args: () => ({}) } },
 }).make({
-  init: () => ({ shown: REVEAL_STEP }),
-  update: {
-    ReachedEnd: (step) => step.evolve({ shown: revealMore }),
-    TypedKeyword: (step, { keyword }) =>
-      step.evolve({ shown: () => REVEAL_STEP }).run(searchingFor(step.props.route, keyword)),
-    SubmittedKeyword: (step) => step.model,
-  },
+  init: listInit,
+  update: listUpdate,
   view: (html, model) => {
     const { search } = html.props.route;
     const results = ListResults(html, {

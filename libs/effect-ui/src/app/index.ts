@@ -42,9 +42,10 @@ export { SiteStage, Stage } from "#/shared/ui/site-stage.ts";
 /** @stability experimental */
 export { WavyName } from "#/shared/ui/wavy-name.ts";
 /** @stability experimental */
-export { routedSite } from "#/features/route-site/index.ts";
+export { followRoute, routedSite } from "#/features/route-site/index.ts";
 /** @stability experimental */
 export type {
+  FollowedRoute,
   RouteMessage,
   RouteState,
   RouteValue,

@@ -1,6 +1,5 @@
-import type { Router, View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
-import type { Remote } from "@masseater.dev/plover/register";
+import { mountPage } from "@masseater.dev/plover";
+import type { Pages as PagesOf, PageView as ViewOf } from "@masseater.dev/plover";
 
 import { AppRoute } from "#/shared/routes/index.ts";
 import type { AppRouteType } from "#/shared/routes/index.ts";
@@ -8,21 +7,10 @@ import type { AppRouteType } from "#/shared/routes/index.ts";
 import type { AppMsg } from "./app-message.ts";
 
 /** @stability experimental */
-export type PageView = View.Input<AppMsg, Remote | Router.Services>;
+export type PageView = ViewOf<AppMsg>;
 
 /** @stability experimental */
-export type Pages<Key extends AppRouteType["_tag"]> = {
-  readonly [Name in Key]: (route: Extract<AppRouteType, Readonly<{ _tag: Name }>>) => PageView;
-};
+export type Pages<Key extends AppRouteType["_tag"]> = PagesOf<AppRouteType, AppMsg, Key>;
 
 /** @stability experimental */
-export const mount =
-  <Route extends AppRouteType>(
-    html: Html.H<AppMsg>,
-    page: (
-      html: Html.H<AppMsg>,
-      options: Readonly<{ key: string; props: Readonly<{ route: Route }> }>,
-    ) => PageView,
-  ) =>
-  (route: Route): PageView =>
-    page(html, { key: AppRoute.printPath(route), props: { route } });
+export const mount = mountPage(AppRoute);

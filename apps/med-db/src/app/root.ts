@@ -1,5 +1,5 @@
-import { Router } from "@effect/ui";
 import { Html } from "@effect/ui/html";
+import { followRoute } from "@masseater.dev/effect-ui";
 import { Schema } from "effect";
 
 import { AppRoute } from "#/shared/routes/index.ts";
@@ -11,6 +11,8 @@ import { SiteFooter, SiteHeader } from "./shell/site-header.ts";
 
 const SKIP_TO_CONTENT = "本文へ移動";
 
+const followed = followRoute(AppRoute, (route) => AppMessage.ChangedRoute({ route }));
+
 /** @stability experimental */
 export const App = Html.component({
   name: "App",
@@ -18,11 +20,9 @@ export const App = Html.component({
   model: Schema.Struct({ route: AppRoute }),
   message: AppMessage,
 }).make({
-  init: (step) => ({ route: step.props.route }),
-  update: { ChangedRoute: (step, { route }) => step.set({ route }) },
-  subscriptions: ({ model }) => [
-    Router.subscription(AppRoute, model.route, (route) => AppMessage.ChangedRoute({ route })),
-  ],
+  init: followed.init,
+  update: { ChangedRoute: followed.changed },
+  subscriptions: followed.subscriptions,
   head: ({ model }) => headOf(model.route),
   view: (html, { route }) =>
     html.div.children(

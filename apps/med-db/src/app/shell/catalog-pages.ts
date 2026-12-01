@@ -1,9 +1,8 @@
 import type { Html } from "@effect/ui/html";
 
 import { HomePage } from "#/pages/home/index.ts";
-import { PeoplePage } from "#/pages/people/index.ts";
 import { SearchPage } from "#/pages/search/index.ts";
-import { SongsPage } from "#/pages/songs/index.ts";
+import { TablesPage } from "#/pages/tables/index.ts";
 import { VideosPage } from "#/pages/videos/index.ts";
 
 import type { AppMsg } from "./app-message.ts";
@@ -17,6 +16,6 @@ export const catalogPages = (
   Home: mount(html, HomePage),
   Search: mount(html, SearchPage),
   Videos: mount(html, VideosPage),
-  Songs: mount(html, SongsPage),
-  People: mount(html, PeoplePage),
+  Songs: mount(html, TablesPage),
+  People: mount(html, TablesPage),
 });
