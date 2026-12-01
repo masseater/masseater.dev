@@ -125,6 +125,7 @@ export interface PageSources {
   readonly script?: readonly string[];
   readonly font?: readonly string[];
   readonly report?: string;
+  readonly speculationRules?: string;
 }
 
 const isolationOf = (frame: readonly string[] | undefined): Readonly<Record<string, string>> =>
@@ -139,15 +140,23 @@ const reportingOf = (report: string | undefined): Readonly<Record<string, string
     onSome: (url) => ({ "Reporting-Endpoints": `${REPORT_ENDPOINT}="${url}"` }),
   });
 
+const speculationOf = (url: string | undefined): Readonly<Record<string, string>> =>
+  Option.match(Option.fromNullishOr(url), {
+    onNone: () => ({}),
+    onSome: (rules) => ({ "Speculation-Rules": `"${rules}"` }),
+  });
+
 export const serverPageHeaders = ({
   image = [],
   script = [],
   frame,
   font,
   report,
+  speculationRules,
 }: PageSources): Readonly<Record<string, string>> => ({
   ...isolationOf(frame),
   ...reportingOf(report),
+  ...speculationOf(speculationRules),
   "Content-Security-Policy": contentSecurityPolicy({
     script,
     style: [],
@@ -166,7 +175,7 @@ export const EMBEDDED_VIDEO_SOURCES = {
   font: ["data:"],
 } as const satisfies PageSources;
 
-export const SPECULATION_RULES_SOURCE = "'inline-speculation-rules'";
+export const SPECULATION_RULES_FILE = "_speculation-rules";
 
 export const assetHeaders = ({
   page,

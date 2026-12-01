@@ -14,10 +14,10 @@ test("matches the paths R2 serves on the site's host and leaves the Worker's pat
   );
 });
 
-test("lets the bucket's pages run the speculation rules their plover app writes", () => {
-  expect(bucketPageHeaders(SITE)["Content-Security-Policy"]).toContain(
-    "'inline-speculation-rules'",
-  );
+test("points the bucket's pages at the speculation rules file their plover app serves", () => {
+  const headers = bucketPageHeaders(SITE);
+  expect(headers["Speculation-Rules"]).toBe(`"/_speculation-rules"`);
+  expect(headers["Content-Security-Policy"]).not.toContain("speculation");
 });
 
 test("adds the headers, caches and rewrites the home page only where R2 serves", () => {
