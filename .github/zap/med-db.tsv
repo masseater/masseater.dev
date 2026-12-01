@@ -1,1 +1,2 @@
 90004	IGNORE	(Cross-Origin-Embedder-Policy Header Missing or Invalid)
+10031	OUTOFSCOPE	https://med-db\.masseater\.dev/search\?keyword=.*
