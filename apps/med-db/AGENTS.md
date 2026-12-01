@@ -11,6 +11,10 @@ Reading a page never runs a Worker, so a burst of visitors costs nothing and can
 - Every page loads the same single-page app, a plain Vite build of `src/app/public/`. The `med-db:public-app` plugin in `vite.config.ts` builds it after plover into `app/` of the plover client output, so the plover Worker serves it as static assets under `/app/` with the page headers of its `_headers`. Static assets are served without running the Worker. `WORKER_PATHS` routes `/app/assets/*` and the three icons to the Worker; a new file in `public/` needs a route there.
 - A list draws its first 100 rows and adds 100 more each time its end comes near the screen (`useRevealed`). The lists hold thousands of rows, and drawing them all at once took seconds of layout. Every new list of rows goes through it.
 - The plover app (`src/app/entry.server.ts`) serves only the paths in `WORKER_PATHS`: the MCP, the auth API, OAuth metadata, the admin pages and the MCP consent page. The admin and consent pages are Effect UI; the public app stays React with TanStack Router.
+- Login is passkey only (`@better-auth/passkey`, passkey-first registration), with no email or password. Only `/admin/register` and `/admin/sign-in` exist, and the user-facing pages show no login link. The first admin registers through an invite token whose scrypt hash sits in `passkey.server.ts`, and registration passes only while there are no passkeys.
+- Build `createAuth()` per request. better-auth builds its auth context and the oauth-provider D1 seed once per isolate behind a shared promise, so a request that starts it and disconnects leaves every later request waiting forever.
+- Open general registration only in stages: edit history, external IDs and write limits first. Keep the site closed to search engines.
+
 Writes reach the pages through a queue.
 
 - Triggers on the catalog tables add the key of every changed video, song and person to `publish_queue`. A write through the MCP does nothing else.
