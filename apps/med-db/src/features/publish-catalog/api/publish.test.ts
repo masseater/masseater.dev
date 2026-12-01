@@ -1,7 +1,7 @@
 import { beforeEach, expect, it } from "@effect/vitest";
 import { makeR2 } from "@masseater.dev/d1-test";
 import { eq } from "drizzle-orm";
-import { Effect, Option } from "effect";
+import { Array as Arr, Effect, Option } from "effect";
 
 import { fromCatalog } from "#/shared/db/index.server.ts";
 import { resetDatabase, withCatalog } from "#/shared/db/index.test.support.ts";
@@ -14,21 +14,28 @@ const pages = makeR2();
 
 const rendered: string[] = [];
 
+const SHELL = '<script src="/assets/app-1.js"></script>';
+
+const shells: string[] = [SHELL];
+
 const web: PageServer = {
   fetch: (request) => {
     const { pathname } = new URL(request.url);
     rendered.push(pathname);
-    const body = `<!doctype html><html><head><script src="/assets/app-1.js"></script><title>${pathname}</title></head></html>`;
+    const body = `<!doctype html><html><head>${Arr.join(shells, "")}<title>${pathname}</title></head></html>`;
     return Promise.resolve(new Response(body, { headers: { "content-type": "text/html" } }));
   },
 };
 
 const NOTHING = 0;
 
+const ONE_SHELL = 1;
+
 beforeEach(() =>
   Effect.runPromise(
     Effect.all([resetDatabase, pages.resetBucket], { concurrency: "unbounded" }).pipe(
       Effect.tap(() => Effect.sync(() => rendered.splice(NOTHING))),
+      Effect.tap(() => Effect.sync(() => shells.splice(NOTHING, shells.length, SHELL))),
     ),
   ),
 );
@@ -113,6 +120,19 @@ it.effect("何も変わっていない回はトップだけを描く", () =>
     rendered.splice(NOTHING);
     yield* withCatalog(publish);
     expect(rendered).toStrictEqual(["/"]);
+  }),
+);
+
+it.effect("全ページに入るタグが変わった回は、資産が同じでもすべてのページを描き直す", () =>
+  Effect.gen(function* republishesOnShellChange() {
+    const id = yield* addVideo("メドレー");
+    yield* withCatalog(publish);
+    shells.push('<script type="speculationrules">{}</script>');
+    yield* withCatalog(publish);
+    shells.splice(ONE_SHELL);
+    rendered.splice(NOTHING);
+    yield* withCatalog(publish);
+    expect(rendered).toContain(`/videos/${id.toString()}`);
   }),
 );
 
