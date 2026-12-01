@@ -11,8 +11,8 @@ import {
   MED_DB_EDGE_TTL_SECONDS,
   MED_DB_PAGE_HEADERS,
   MED_DB_PUBLISHED_PATHS,
-  MED_DB_STATIC_PATHS,
   ON_MED_DB,
+  WITHOUT_PAGE_POLICY,
 } from "./src/shared/config/med-db.ts";
 import { SECURITY_HEADERS } from "./src/shared/config/security-headers.ts";
 import { DOMAIN, MOVED_HOSTS, MOVED_HOST_RULES } from "./src/shared/config/zone.ts";
@@ -44,8 +44,8 @@ const RESPONSE_HEADER_RULES: Ruleset.Rule[] = [
     actionParameters: { headers: setHeaders(CLOUDFLARE_RESPONSE_HEADERS) },
   },
   {
-    description: "Add security headers to the med-db pages served from R2 and the public app",
-    expression: `${ON_MED_DB} and (${MED_DB_STATIC_PATHS})`,
+    description: "Add security headers to every med-db response that has no page policy of its own",
+    expression: `${ON_MED_DB} and ${WITHOUT_PAGE_POLICY}`,
     action: "rewrite",
     actionParameters: { headers: setHeaders(MED_DB_PAGE_HEADERS) },
   },
