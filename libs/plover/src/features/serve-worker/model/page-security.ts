@@ -1,15 +1,13 @@
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 import type { Layer } from "effect";
 import type { HttpRouter } from "effect/http";
+import { SPECULATION_RULES_SOURCE } from "security-headers";
 import type { PageSources } from "security-headers";
 import { securityHeadersFor } from "security-headers/http";
 
 import { reportsPath } from "#/shared/config/index.ts";
 import type { AnyApp } from "#/shared/model/index.ts";
 import { base } from "#/shared/remotes/index.ts";
-
-/** @msch plover-speculation-source */
-const SPECULATION_RULES_SOURCE = "'inline-speculation-rules'";
 
 type Declared = Pick<AnyApp, "csp" | "published">;
 
@@ -41,12 +39,7 @@ const speculating = (apps: readonly Declared[]): Option.Option<readonly string[]
     ),
   );
 
-/**
- * The sources every app declares, joined, plus the inline speculation rules that a published app's
- * pages carry.
- *
- * @internal
- */
+/** @internal */
 export const pageSourcesOf = (apps: readonly Declared[]): PageSources => {
   const all = joined(apps);
   return {

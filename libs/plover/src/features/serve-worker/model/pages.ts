@@ -8,7 +8,6 @@ import { apps, template } from "#/shared/implementations/index.ts";
 import type { AnyApp, Remote } from "#/shared/model/index.ts";
 import { base } from "#/shared/remotes/index.ts";
 
-/** @msch plover-speculation-rules */
 const SPECULATION_RULES =
   '<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script></head>';
 

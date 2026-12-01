@@ -1,4 +1,4 @@
-import { Effect, Schema } from "effect";
+import { Schema } from "effect";
 
 const Id = Schema.Finite;
 
@@ -72,20 +72,6 @@ const Neighbors = Schema.Struct({
   layered: Schema.Array(Neighbor),
 });
 
-const NO_FACTS = Effect.succeed([]);
-
-const NO_NEIGHBORS = Effect.succeed({ orderedVideos: 0, before: [], after: [], layered: [] });
-
-const UNKNOWN_ID = 0;
-
-const NO_ID = Effect.succeed(UNKNOWN_ID);
-
-const Facts = Schema.Array(Fact).pipe(Schema.withDecodingDefaultKey(NO_FACTS));
-
-const CountedNeighbors = Neighbors.pipe(Schema.withDecodingDefaultKey(NO_NEIGHBORS));
-
-const LastId = Schema.Finite.pipe(Schema.withDecodingDefaultKey(NO_ID));
-
 export const SongDetailJson = Schema.Struct({
   id: Id,
   title: Schema.String,
@@ -93,8 +79,8 @@ export const SongDetailJson = Schema.Struct({
   url: Text,
   genre: Text,
   note: Text,
-  facts: Facts,
-  neighbors: CountedNeighbors,
+  facts: Schema.Array(Fact),
+  neighbors: Neighbors,
   aliases: Schema.Array(Schema.String),
   direct: Schema.Array(SongUse),
   indirect: Schema.Array(QuotedUse),
@@ -149,8 +135,6 @@ const Stats = Schema.Struct({
   videos: Schema.Finite,
   parts: Schema.Finite,
   people: Schema.Finite,
-  lastVideoId: LastId,
-  lastSongId: LastId,
 });
 
 const RankedVideo = Schema.Struct({ ...VideoCard.fields, partCount: Schema.Finite });
@@ -176,22 +160,31 @@ export type VideoSummary = typeof VideoSummaryJson.Type;
 export type SongSummary = typeof SongSummaryJson.Type;
 export type PersonSummary = typeof PersonSummaryJson.Type;
 
-export type SearchResults = Readonly<{
-  songs: readonly SongSummary[];
-  videos: readonly VideoSummary[];
-  people: readonly PersonSummary[];
-}>;
-
 export const HOME_LIMITS = { videos: 8, songs: 32 } as const;
 
-const DATA = "/data";
+const FoundSong = Schema.Struct({ id: Id, title: Schema.String });
 
-export const publishedData = {
-  home: `${DATA}/home.json`,
-  videos: `${DATA}/videos.json`,
-  songs: `${DATA}/songs.json`,
-  people: `${DATA}/people.json`,
-  video: (id: number): string => `${DATA}/videos/${id.toString()}.json`,
-  song: (id: number): string => `${DATA}/songs/${id.toString()}.json`,
-  person: (id: number): string => `${DATA}/people/${id.toString()}.json`,
-} as const;
+const FoundPerson = Schema.Struct({ id: Id, name: Schema.String });
+
+export const SearchResultsJson = Schema.Struct({
+  songs: Schema.Array(FoundSong),
+  videos: VideoSummariesJson,
+  people: Schema.Array(FoundPerson),
+});
+
+export type SearchResults = typeof SearchResultsJson.Type;
+
+const PickedVideo = Schema.Struct({
+  ...VideoCard.fields,
+  uploader: Text,
+  publishedAt: Text,
+});
+
+export const PickupJson = Schema.Struct({
+  videos: Schema.Array(PickedVideo),
+  songs: Schema.Array(FoundSong),
+});
+
+export const PICKUP_SIZE = 2;
+
+export type Pickup = typeof PickupJson.Type;

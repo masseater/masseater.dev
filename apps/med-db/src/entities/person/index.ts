@@ -1,1 +1,1 @@
-export { PersonLink } from "./ui/person-link.tsx";
+export { PersonLink } from "./ui/person-link.ts";

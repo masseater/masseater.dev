@@ -14,10 +14,11 @@ export const WORKER_PATHS = [
   "/.well-known/*",
   "/admin/*",
   "/assets/*",
-  "/app/assets/*",
-  "/app/favicon.ico",
-  "/app/icon.svg",
-  "/app/apple-touch-icon.png",
+  "/search*",
+  "/_*",
+  "/favicon.ico",
+  "/icon.svg",
+  "/apple-touch-icon.png",
 ] as const;
 
 export const CONSENT_SCOPE = "曲・メドレー・担当者の登録と編集を許可します";

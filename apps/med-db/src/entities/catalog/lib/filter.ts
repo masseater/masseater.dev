@@ -2,14 +2,11 @@ import { Array as Arr, Option, pipe, String as Str } from "effect";
 
 import type {
   PersonSummary,
-  SearchResults,
   SongSummary,
   VideoSummary,
 } from "#/entities/catalog/model/published.ts";
 import type { VideoFilter } from "#/entities/video/@x/catalog.ts";
 import type { TextFilter } from "#/shared/lib/text-search.ts";
-
-const SEARCH_LIMIT = 20;
 
 const keywordOf = (raw: string | undefined): Option.Option<string> =>
   pipe(
@@ -66,21 +63,3 @@ export const filterSongs = (
 export const filterPeople = (
   filter: TextFilter,
 ): ((rows: readonly PersonSummary[]) => readonly PersonSummary[]) => peopleMatching(filter.keyword);
-
-export type Lists = Readonly<{
-  songs: readonly SongSummary[];
-  videos: readonly VideoSummary[];
-  people: readonly PersonSummary[];
-}>;
-
-export const searchCatalog =
-  (filter: TextFilter) =>
-  (lists: Lists): SearchResults =>
-    Option.match(keywordOf(filter.keyword), {
-      onNone: () => ({ songs: [], videos: [], people: [] }),
-      onSome: () => ({
-        songs: Arr.take(filterSongs(filter)(lists.songs), SEARCH_LIMIT),
-        videos: Arr.take(filterVideos(filter)(lists.videos), SEARCH_LIMIT),
-        people: Arr.take(filterPeople(filter)(lists.people), SEARCH_LIMIT),
-      }),
-    });

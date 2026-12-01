@@ -64,14 +64,7 @@ const based = (routes: Route.AnyUnion, base: string): Layer.Layer<never> =>
 const documentRouter = (routes: Route.AnyUnion, base: string): Layer.Layer<Router.Services> =>
   Router.make({ routes, history: documentHistory() }).pipe(Layer.provide(based(routes, base)));
 
-/**
- * The browser Router of an app. A published app's pages are files rendered ahead of time, so a
- * link loads the next page's document, which already holds its data: reading the site never asks
- * the Worker for anything, and the browser's back and forward cache and prerendering apply. Any
- * other app routes in the page with the browser Router.
- *
- * @internal
- */
+/** @internal */
 export const routerOf = (
   routes: Route.AnyUnion,
   base: string,

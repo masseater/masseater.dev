@@ -1,34 +1,42 @@
-import type { Html } from "@effect/ui/html";
-import { routedSite } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { OwnerScreen } from "@masseater.dev/owner-auth/ui";
+import { Router } from "@effect/ui";
+import { Html } from "@effect/ui/html";
+import { Schema } from "effect";
 
-import { CONSENT_SCOPE } from "#/shared/config/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
-import type { AppRouteType } from "#/shared/routes/index.ts";
 
-import { HomeLink } from "./admin/site-logo.ts";
 import { headOf } from "./head.ts";
+import { AppMessage } from "./shell/app-message.ts";
+import { pageOf } from "./shell/pages.ts";
+import { SiteFooter, SiteHeader } from "./shell/site-header.ts";
 
-const SCREENS = {
-  signInTitle: "管理者ログイン",
-  registerTitle: "管理者の登録",
-  scope: CONSENT_SCOPE,
-};
-
-const header = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "header"> =>
-  html.header
-    .class("border-b")
-    .children(html.div.class("mx-auto max-w-6xl px-4 py-3").children(HomeLink(html)));
-
-const main = <Msg>(html: Html.H<Msg>, route: AppRouteType): HtmlElement<Msg, "main"> =>
-  html.main
-    .class("mx-auto max-w-6xl px-4 py-8")
-    .children(html.div.class("max-w-sm").children(OwnerScreen(html, route, SCREENS)));
+const SKIP_TO_CONTENT = "本文へ移動";
 
 /** @stability experimental */
-export const App = routedSite({
-  routes: AppRoute,
-  head: headOf,
-  page: (html, route) => html.div.children(header(html), main(html, route)),
+export const App = Html.component({
+  name: "App",
+  props: Schema.Struct({ route: AppRoute }),
+  model: Schema.Struct({ route: AppRoute }),
+  message: AppMessage,
+}).make({
+  init: (step) => ({ route: step.props.route }),
+  update: { ChangedRoute: (step, { route }) => step.set({ route }) },
+  subscriptions: ({ model }) => [
+    Router.subscription(AppRoute, model.route, (route) => AppMessage.ChangedRoute({ route })),
+  ],
+  head: ({ model }) => headOf(model.route),
+  view: (html, { route }) =>
+    html.div.children(
+      html.a
+        .class(
+          "bg-primary text-primary-foreground sr-only z-20 rounded-full px-4 py-2 font-bold focus:not-sr-only focus:fixed focus:top-3 focus:left-4",
+        )
+        .attr("href", "#content")
+        .children(SKIP_TO_CONTENT),
+      SiteHeader(html, route),
+      html.main
+        .class("mx-auto max-w-6xl px-4 py-8 outline-hidden")
+        .attrs({ id: "content", tabindex: "-1" })
+        .children(pageOf(html, route)),
+      SiteFooter(html),
+    ),
 });

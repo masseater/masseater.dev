@@ -1,4 +1,4 @@
-import { Array, Option, pipe } from "effect";
+import { Array as Arr, Option, pipe } from "effect";
 
 const COMMENT_COLORS: readonly string[] = [
   "text-foreground",
@@ -14,30 +14,30 @@ const COMMENT_COLORS: readonly string[] = [
 const LANE_COUNT = 4;
 const SONGS_PER_LANE = 8;
 
+/** @stability experimental */
 export type Comment = Readonly<{ key: string; text: string; color: string }>;
 
+/** @stability experimental */
 export type Lane = Readonly<{ key: string; comments: readonly Comment[] }>;
 
 const colorAt = (index: number): string =>
-  Option.getOrElse(
-    Array.get(COMMENT_COLORS, index % COMMENT_COLORS.length),
-    () => "text-foreground",
-  );
+  Option.getOrElse(Arr.get(COMMENT_COLORS, index % COMMENT_COLORS.length), () => "text-foreground");
 
 const laneComments = (songTitles: readonly string[], lane: number): readonly Comment[] =>
   pipe(
     songTitles,
-    Array.drop(lane * SONGS_PER_LANE),
-    Array.take(SONGS_PER_LANE),
-    Array.map((text, index) => ({
+    Arr.drop(lane * SONGS_PER_LANE),
+    Arr.take(SONGS_PER_LANE),
+    Arr.map((text, index) => ({
       key: `${lane.toString()}-${index.toString()}`,
       text,
       color: colorAt(lane + index),
     })),
   );
 
+/** @stability experimental */
 export const danmakuLanes = (songTitles: readonly string[]): readonly Lane[] =>
-  Array.makeBy(LANE_COUNT, (lane) => ({
+  Arr.makeBy(LANE_COUNT, (lane) => ({
     key: `lane-${lane.toString()}`,
     comments: laneComments(songTitles, lane),
   }));

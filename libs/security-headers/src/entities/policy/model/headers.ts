@@ -166,6 +166,8 @@ export const EMBEDDED_VIDEO_SOURCES = {
   font: ["data:"],
 } as const satisfies PageSources;
 
+export const SPECULATION_RULES_SOURCE = "'inline-speculation-rules'";
+
 export const assetHeaders = ({
   page,
   base = "",

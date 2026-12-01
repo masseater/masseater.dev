@@ -1,1 +1,1 @@
-export { SongLink } from "./ui/song-link.tsx";
+export { SongLink } from "./ui/song-link.ts";

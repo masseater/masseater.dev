@@ -1,16 +1,12 @@
-import { Array as Arr, Effect, Option, pipe } from "effect";
-
-import { homeMeta } from "#/entities/catalog/index.ts";
-import { pageHtml } from "#/features/publish-catalog/lib/page-html.ts";
-import type { PageSettings } from "#/features/publish-catalog/lib/page-html.ts";
+import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 
 import { readText, writeObjects } from "./bucket.server.ts";
-import type { PageStore } from "./bucket.server.ts";
+import type { PageStore, Published } from "./bucket.server.ts";
 import { queueDependents, queueEverything, settleBatch, takeBatch } from "./queue.server.ts";
 import type { Batch } from "./queue.server.ts";
 import { renderEntity } from "./render-entity.server.ts";
-import { renderLists } from "./render-lists.server.ts";
-import { staticPages } from "./static-pages.server.ts";
+import { renderPage } from "./render-page.server.ts";
+import type { PageServer, RenderFailed } from "./render-page.server.ts";
 
 const BATCH_LIMIT = 60;
 
@@ -18,18 +14,39 @@ const RENDER_CONCURRENCY = 10;
 
 const TEMPLATE_MARKER = "meta/template";
 
+const HOME_PATH = "/";
+
+const LIST_PATHS = ["/videos", "/songs", "/people"] as const;
+
+const ASSET = /\/assets\/[^"'\s)]+/gu;
+
+const ROBOTS: Published = {
+  path: "robots.txt",
+  body: "User-agent: *\nAllow: /\n",
+  contentType: "text/plain; charset=utf-8",
+};
+
 export type PublishOptions = Readonly<{
   bucket: PageStore;
-  settings: PageSettings;
+  web: PageServer;
 }>;
 
-const markerOf = (settings: PageSettings): string => pageHtml(settings)(homeMeta);
+const markerOf = (home: Published): string =>
+  pipe(
+    Arr.fromIterable(Str.matchAll(ASSET)(home.body)),
+    Arr.map(([asset]) => asset),
+    Arr.dedupe,
+    Arr.join("\n"),
+  );
 
-const refreshTemplate = Effect.fn("publish.template")(function* refreshTemplate({
-  bucket,
-  settings,
-}: PublishOptions) {
-  const marker = markerOf(settings);
+const renderLists = ({ web }: PublishOptions): Effect.Effect<readonly Published[], RenderFailed> =>
+  Effect.forEach(LIST_PATHS, (path) => renderPage(web, path), { concurrency: "unbounded" });
+
+const refreshTemplate = Effect.fn("publish.template")(function* refreshTemplate(
+  { bucket }: PublishOptions,
+  home: Published,
+) {
+  const marker = markerOf(home);
   const stored = yield* readText(bucket, TEMPLATE_MARKER);
   if (Option.contains(stored, marker)) {
     return false;
@@ -37,7 +54,7 @@ const refreshTemplate = Effect.fn("publish.template")(function* refreshTemplate(
   yield* queueEverything();
   yield* writeObjects(
     bucket,
-    [...staticPages(settings), { path: TEMPLATE_MARKER, body: marker, contentType: "text/plain" }],
+    [ROBOTS, { path: TEMPLATE_MARKER, body: marker, contentType: "text/plain" }],
     [],
   );
   return true;
@@ -48,12 +65,13 @@ const NOTHING_WRITTEN = { entities: 0, dependents: 0, written: 0, unchanged: 0, 
 const publishBatch = Effect.fn("publish.batch")(function* publishBatch(
   options: PublishOptions,
   batch: Batch,
+  home: Published,
 ) {
+  const lists = yield* renderLists(options);
   const dependents = yield* queueDependents(batch);
-  const rendered = yield* Effect.forEach(batch.keys, renderEntity(options.settings), {
+  const rendered = yield* Effect.forEach(batch.keys, renderEntity(options.web), {
     concurrency: RENDER_CONCURRENCY,
   });
-  const lists = yield* renderLists;
   const objects = pipe(
     rendered,
     Arr.flatMap((entity) => entity.objects),
@@ -62,7 +80,7 @@ const publishBatch = Effect.fn("publish.batch")(function* publishBatch(
     rendered,
     Arr.flatMap((entity) => entity.removed),
   );
-  const written = yield* writeObjects(options.bucket, [...objects, ...lists], removed);
+  const written = yield* writeObjects(options.bucket, [...objects, home, ...lists], removed);
   yield* settleBatch(batch);
   return { entities: batch.keys.length, dependents, ...written };
 });
@@ -70,11 +88,12 @@ const publishBatch = Effect.fn("publish.batch")(function* publishBatch(
 export const publishCatalog = Effect.fn("publish.catalog")(function* publishCatalog(
   options: PublishOptions,
 ) {
-  const refreshed = yield* refreshTemplate(options);
+  const home = yield* renderPage(options.web, HOME_PATH);
+  const refreshed = yield* refreshTemplate(options, home);
   const batch = yield* takeBatch(BATCH_LIMIT);
   if (Arr.isReadonlyArrayEmpty(batch.texts)) {
     return { refreshed, ...NOTHING_WRITTEN };
   }
-  const summary = yield* publishBatch(options, batch);
+  const summary = yield* publishBatch(options, batch, home);
   return { refreshed, ...summary };
 });

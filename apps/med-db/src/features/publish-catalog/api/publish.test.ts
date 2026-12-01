@@ -1,33 +1,41 @@
 import { beforeEach, expect, it } from "@effect/vitest";
 import { makeR2 } from "@masseater.dev/d1-test";
 import { eq } from "drizzle-orm";
-import { Effect, Option, Schema } from "effect";
+import { Effect, Option } from "effect";
 
-import { VideoDetailJson, publishedData } from "#/entities/catalog/index.ts";
 import { fromCatalog } from "#/shared/db/index.server.ts";
 import { resetDatabase, withCatalog } from "#/shared/db/index.test.support.ts";
 import { part, publishQueue, song, video } from "#/shared/db/index.ts";
 
 import { publishCatalog } from "./publish.server.ts";
-import { objectPath } from "./published-object.server.ts";
+import type { PageServer } from "./render-page.server.ts";
 
 const pages = makeR2();
 
-beforeEach(() =>
-  Effect.runPromise(Effect.all([resetDatabase, pages.resetBucket], { concurrency: "unbounded" })),
-);
+const rendered: string[] = [];
 
-const SETTINGS = { beaconToken: "beacon", indexable: false };
+const web: PageServer = {
+  fetch: (request) => {
+    const { pathname } = new URL(request.url);
+    rendered.push(pathname);
+    const body = `<!doctype html><html><head><script src="/assets/app-1.js"></script><title>${pathname}</title></head></html>`;
+    return Promise.resolve(new Response(body, { headers: { "content-type": "text/html" } }));
+  },
+};
 
 const NOTHING = 0;
 
+beforeEach(() =>
+  Effect.runPromise(
+    Effect.all([resetDatabase, pages.resetBucket], { concurrency: "unbounded" }).pipe(
+      Effect.tap(() => Effect.sync(() => rendered.splice(NOTHING))),
+    ),
+  ),
+);
+
 const ONE_ENTITY = 1;
 
-const PAGE_AND_JSON = 2;
-
-const publish = pages.bucket.pipe(
-  Effect.flatMap((bucket) => publishCatalog({ bucket, settings: SETTINGS })),
-);
+const publish = pages.bucket.pipe(Effect.flatMap((bucket) => publishCatalog({ bucket, web })));
 
 const readPage = (key: string): Effect.Effect<Option.Option<string>> =>
   pages.bucket.pipe(
@@ -53,30 +61,21 @@ const addVideo = (title: string): Effect.Effect<number> =>
 
 const queued = withCatalog(fromCatalog((db) => db.$count(publishQueue)));
 
-const decodeVideo = Schema.decodeUnknownOption(Schema.fromJsonString(VideoDetailJson));
-
-it.effect("登録した動画のページと JSON を書き、キューを空にする", () =>
+it.effect("登録した動画のページを plover の描画で書き、キューを空にする", () =>
   Effect.gen(function* publishesVideo() {
     const id = yield* addVideo("メドレー");
     const summary = yield* withCatalog(publish);
-    const jsonKey = objectPath(publishedData.video(id));
-    const [html, json, home, left] = yield* Effect.all(
-      [readPage(`videos/${id.toString()}`), readPage(jsonKey), readPage("index.html"), queued],
+    const [html, home, list, left] = yield* Effect.all(
+      [readPage(`videos/${id.toString()}`), readPage("index.html"), readPage("videos"), queued],
       { concurrency: "unbounded" },
     );
-    expect({ entities: summary.entities, left, home: Option.isSome(home) }).toStrictEqual({
-      entities: ONE_ENTITY,
-      left: NOTHING,
-      home: true,
-    });
-    expect(Option.getOrThrow(html)).toContain('<meta property="og:title" content="メドレー | ');
-    expect(Option.getOrThrow(html)).toContain('<meta name="robots" content="noindex">');
-    expect(
-      json.pipe(
-        Option.flatMap(decodeVideo),
-        Option.map((found) => found.title),
-      ),
-    ).toStrictEqual(Option.some("メドレー"));
+    expect({
+      entities: summary.entities,
+      left,
+      home: Option.isSome(home),
+      list: Option.isSome(list),
+    }).toStrictEqual({ entities: ONE_ENTITY, left: NOTHING, home: true, list: true });
+    expect(Option.getOrThrow(html)).toContain(`<title>/videos/${id.toString()}</title>`);
   }),
 );
 
@@ -94,15 +93,26 @@ it.effect("変わっていないものは書き直さない", () =>
   }),
 );
 
-it.effect("消した動画のページと JSON を消す", () =>
+it.effect("消した動画のページを消す", () =>
   Effect.gen(function* removesDeleted() {
     const id = yield* addVideo("消えるメドレー");
     yield* withCatalog(publish);
     yield* withCatalog(fromCatalog((db) => db.delete(video).where(eq(video.id, id))));
     const summary = yield* withCatalog(publish);
     const page = yield* readPage(`videos/${id.toString()}`);
-    expect(summary.removed).toBe(PAGE_AND_JSON);
-    expect(page).toStrictEqual(Option.none());
+    expect({ removed: summary.removed, page }).toStrictEqual({
+      removed: ONE_ENTITY,
+      page: Option.none(),
+    });
+  }),
+);
+
+it.effect("何も変わっていない回はトップだけを描く", () =>
+  Effect.gen(function* rendersHomeOnly() {
+    yield* withCatalog(publish);
+    rendered.splice(NOTHING);
+    yield* withCatalog(publish);
+    expect(rendered).toStrictEqual(["/"]);
   }),
 );
 
