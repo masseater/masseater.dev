@@ -17,8 +17,8 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
     prompt: promptOf({
       purpose:
         "持ち主の全リポジトリで、各リポジトリの検査では見つからない問題を毎日見つけ、直せるスレッドに届ける。",
-      sources: "daily-check スキルのユースケースと、それぞれが指す情報源。",
-      work: "daily-check スキルを実行する。ユースケースは名前順にすべて実行する。",
+      sources: "repo-audit スキルの daily-check ユースケースと、それぞれが指す情報源。",
+      work: "repo-audit スキルの daily-check ユースケースを実行する。daily-check の下の検査は名前順にすべて実行する。",
       report:
         "日本語 2000 字以内の報告を、このスレッドとコーディネーターに同じ文面で送る。何も見つからなければ 1 行にする。",
       done: "報告を送り、この実行で開いた PR がすべてマージかクローズされ、このスレッドが resolve されている。",
@@ -35,7 +35,7 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
       purpose:
         "持ち主の個人 org 配下の全リポジトリで、浮いている PR と依存の更新 PR を、マージとリリースまで片付ける。",
       sources: "持ち主の個人 org 配下の全リポジトリの、開いている PR。",
-      work: "update-dependencies スキルを実行する。",
+      work: "repo-conventions スキルの update-dependencies ユースケースを実行する。",
       report: "マージ・リリースした PR と、残した PR とその理由を、このスレッドに日本語で書く。",
       done: "浮いている PR と更新 PR がすべてマージとリリースを終えるか、残した理由が報告に書かれ、このスレッドが resolve されている。",
     }),
@@ -52,27 +52,10 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
         "スレッドをまたいだ作業を 1 つの全体として見直し、誤った結論、一部だけの修正、スレッド間の衝突、2 回以上起きた問題を見つける。",
       sources:
         "「日次監査」スレッドの最新の報告と、直近 24 時間に持ち主の全リポジトリでマージされた PR、持ち主の発言、main が赤くなった件のスレッドと PR。",
-      work: "integrated-audit スキルを実行する。",
+      work: "project-operations スキルの integrated-audit ユースケースを実行する。",
       report:
         "直すことを担当スレッドへの具体的な指示にして、日本語 2000 字以内でコーディネーターに送り、同じ文面をこのスレッドに書く。何も無ければ 1 行にする。",
       done: "直すことがすべてコーディネーターに届き、このスレッドが resolve されている。",
-    }),
-  },
-  {
-    id: "marketplace-install-check",
-    name: "marketplace 導入の確認",
-    description: "plugin marketplace の導入状態を確かめる",
-    cron: "38 4 * * *",
-    timezone: JST,
-    prompt: promptOf({
-      purpose:
-        "masseater-skills プラグインを claude.ai のマーケットプレイスから再び入れられるかを確かめ、入れられるなら一時的な回避策を外す。",
-      sources:
-        "claude.ai アカウントのプラグイン、クラウド環境のセットアップスクリプト、回避策を書いた README とメモリのノート。",
-      work: "marketplace-install-check スキルを実行する。",
-      report:
-        "結果をこのスレッドに 1 行で書く。情報源が読めないときと、どこからも入っていないときだけ、コーディネーターにも 1 行送る。",
-      done: "結果の 1 行が書かれ、このスレッドが resolve されている。",
     }),
   },
   {
@@ -86,7 +69,7 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
       purpose: "直近 7 日にニコニコ動画へ投稿されたメドレーを、メドDB にちょうど 1 行ずつ載せる。",
       sources:
         "ニコニコ動画のスナップショット検索 API が返す、メドレーの 4 つのタグに完全一致する直近 7 日の動画と、MCP ポータルの med-db にある登録済みの動画。",
-      work: "import-new-medleys スキルを実行する。登録済みの動画には何も書き込まない。",
+      work: "music スキルの import-new-medleys ユースケースを実行する。登録済みの動画には何も書き込まない。",
       report:
         "足した件数と、足すか結び付けた動画の contentId とタイトルを、このスレッドに書く。何も無ければ「新着なし」の 1 行にする。",
       done: "期間中の動画がすべてメドDB にちょうど 1 行ずつあり、このスレッドが resolve されている。",
@@ -99,12 +82,13 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
     cron: "9 3,9,15,21 * * *",
     timezone: JST,
     prompt: promptOf({
-      purpose: "持ち主の決まりとその理由を失わずに、プロジェクトメモリをできるだけ短く保つ。",
+      purpose:
+        "プロジェクトメモリの知識を、外す条件を満たしたものから次の置き場所へ移し、持ち主の決定を 1 つも失わない。",
       sources: "プロジェクトメモリの MEMORY.md と、そこからリンクされたノート。",
-      work: "memory-tidy スキルを実行する。",
+      work: "knowledge-placement スキルの promote ユースケースを実行する。",
       report:
-        "索引の前後の大きさと、まとめたものと消したものを、このスレッドに 1 行で書く。コーディネーターには送らない。",
-      done: "重複、終わった項目、切れたリンク、4 KB を超えるノートが無く、このスレッドが resolve されている。",
+        "移したエントリ、消したエントリ、残したエントリを、このスレッドに 1 行で書く。コーディネーターには送らない。",
+      done: "次の置き場所か外す条件のないエントリが無く、このスレッドが resolve されている。",
     }),
   },
   {
@@ -117,7 +101,7 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
       purpose: "止まっている未 resolve のスレッドをすべて見つけ、続けさせるか resolve させる。",
       sources:
         "プロジェクトの未 resolve のスレッドすべて（next_cursor が無くなるまで）と、それぞれの最新のメッセージ。",
-      work: "push-idle-threads スキルを実行する。",
+      work: "project-operations スキルの push-idle-threads ユースケースを実行する。",
       report:
         "転送か引き継ぎが要るスレッドがあるときだけ、コーディネーターに送る。持ち主には報告しない。",
       done: "未 resolve のスレッドがすべて、作業中、持ち主待ち、起こされる予定のある待ちのどれかにあり、このスレッドが resolve されている。",
@@ -152,7 +136,7 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
       purpose:
         "スキル、検査、定期タスク、フック、ワークフローの全体から、守っているものを失わずに消せるものとまとめられるものを見つける。",
       sources: "main にある各仕組みの今の姿。前回の実行以降に足されたものから先に読む。",
-      work: "simplify-mechanisms スキルを実行する。",
+      work: "repo-audit スキルの simplify-mechanisms ユースケースを実行する。",
       report:
         "見つけたものをすべて 1 件ずつ、日本語 2000 字以内でコーディネーターに送る。このスレッドには、見つけたものか、何も簡単にできなかったことを 1 行で書く。",
       done: "見つけたものがすべて根拠とともにコーディネーターに届き、このスレッドが resolve されている。",
@@ -170,7 +154,7 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
         "直前の週（月曜から日曜、JST）にこのプロジェクトで何をしたかを、週の記録として残す。",
       sources:
         "その週に動いたこのプロジェクトのスレッド、持ち主の全リポジトリでその週にマージされた PR、その週に公開した記事とページ。",
-      work: "weekly-review スキルを実行する。",
+      work: "project-records スキルの weekly-review ユースケースを実行する。",
       report:
         "記録を書いたら、https://portal.masseater.dev/weeks へのリンクをこのスレッドに 1 行で書く。",
       done: "その週の記録が watashi に書かれ、このスレッドが resolve されている。",
