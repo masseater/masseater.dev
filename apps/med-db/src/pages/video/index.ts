@@ -1,2 +1,1 @@
-export { loadVideoPage } from "./api/loader.ts";
-export { VideoPage } from "./ui/video-page.tsx";
+export { VideoPage } from "./ui/video-page.ts";

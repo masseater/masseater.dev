@@ -1,18 +1,26 @@
-export { pickupQueries } from "./api/pickup-queries.ts";
-export { publishedQueries } from "./api/published-queries.ts";
-export { filterPeople, filterSongs, filterVideos, searchCatalog } from "./lib/filter.ts";
+export { filterPeople, filterSongs, filterVideos } from "./lib/filter.ts";
 export {
   HOME_LIMITS,
+  PICKUP_SIZE,
+  PickupJson,
   HomeDataJson,
   PersonDetailJson,
   PersonSummariesJson,
+  SearchResultsJson,
   SongDetailJson,
   SongSummariesJson,
   VideoDetailJson,
   VideoSummariesJson,
-  publishedData,
 } from "./model/published.ts";
-export type { PersonDetail, SearchResults, SongDetail, VideoDetail } from "./model/published.ts";
+export type {
+  PersonDetail,
+  Pickup,
+  PersonSummary,
+  SearchResults,
+  SongDetail,
+  SongSummary,
+  VideoDetail,
+} from "./model/published.ts";
 export {
   CorrectEntryInput,
   ENTRY,
@@ -43,12 +51,11 @@ export {
   RemovedOutput,
 } from "./model/tool-output.ts";
 export {
-  NO_HEAD,
-  headOf,
+  foundHead,
   homeMeta,
   listMetas,
+  metaHead,
   personMeta,
   songMeta,
   videoMeta,
 } from "./lib/page-meta.ts";
-export type { PageHead, PageMeta } from "./lib/page-meta.ts";

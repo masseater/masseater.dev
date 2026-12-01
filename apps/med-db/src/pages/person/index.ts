@@ -1,2 +1,1 @@
-export { loadPersonPage } from "./api/loader.ts";
-export { PersonPage } from "./ui/person-page.tsx";
+export { PersonPage } from "./ui/person-page.ts";
