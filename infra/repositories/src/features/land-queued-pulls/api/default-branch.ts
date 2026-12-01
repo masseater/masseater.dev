@@ -12,6 +12,7 @@ const RECENT_RUNS = 10;
 const COMPLETED = "completed";
 const UNSETTLED: ReadonlySet<string> = new Set(["cancelled", "skipped"]);
 const NOT_FOUND = 404;
+const PLAN_REQUIRED = 403;
 const RED: ReadonlySet<string> = new Set(["failure", "startup_failure", "timed_out"]);
 
 const CheckContext = Schema.Struct({ context: Schema.String });
@@ -44,6 +45,10 @@ export const requiredChecks = ({
         Arr.map(({ context }) => context),
         (contexts) => new Set(contexts),
       ),
+    ),
+    Effect.catchIf(
+      (failure) => failure.status === PLAN_REQUIRED,
+      () => Effect.succeed<ReadonlySet<string>>(new Set()),
     ),
   );
 
