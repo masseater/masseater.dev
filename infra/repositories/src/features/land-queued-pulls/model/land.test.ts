@@ -54,6 +54,23 @@ test("a pull request whose version collides with main is updated once and left f
     }),
   ));
 
+test("a pull request that main moves under after the one before it lands is updated, not merged", () =>
+  check(
+    Effect.gen(function* movedUnder() {
+      const staleOnceMerged = new Map([[SECOND, "main changed the version of `/libs/y8/`"]]);
+      const { outcome, calls } = yield* scenario({
+        pulls: [ready(FIRST), ready(SECOND)],
+        openable: false,
+        staleOnceMerged,
+      });
+      const merged = yield* Ref.get(calls.merged);
+      const updated = yield* Ref.get(calls.updated);
+      expect(merged).toStrictEqual([FIRST]);
+      expect(updated).toStrictEqual([SECOND]);
+      expect(landedNumbers(outcome)).toStrictEqual([FIRST]);
+    }),
+  ));
+
 test("a conflicting pull request is reported once and does not stop the others", () =>
   check(
     Effect.gen(function* reports() {
