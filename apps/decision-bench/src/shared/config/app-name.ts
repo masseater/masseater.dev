@@ -1,5 +1,5 @@
-import { requireAppPrefix as requireAppPrefixOf } from "@masseater.dev/start-site/alchemy";
+import { appNamed } from "@r_masseater/masseater-utils/app-name";
 
 export const APP_NAME = "mst-ja-decision-bench";
 
-export const requireAppPrefix = requireAppPrefixOf(APP_NAME);
+export const { requireAppPrefix } = appNamed(APP_NAME);

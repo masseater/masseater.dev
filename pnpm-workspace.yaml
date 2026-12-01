@@ -73,7 +73,7 @@ catalog:
   "@r_masseater/h56m": 0.4.1
   "@r_masseater/i68": 0.3.0
   "@r_masseater/intent-book": 0.3.9
-  "@r_masseater/masseater-utils": 0.1.5
+  "@r_masseater/masseater-utils": 0.1.9
   "@r_masseater/msch": 0.95.0
   "@r_masseater/song-format": 0.2.8
   "@discordjs/voice": 0.19.2

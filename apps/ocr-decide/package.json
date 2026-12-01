@@ -25,6 +25,7 @@
     "@effect/vitest": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/start-site": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "alchemy": "catalog:stack",
     "happy-dom": "catalog:",
     "typescript": "catalog:stack",
