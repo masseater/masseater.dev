@@ -52,7 +52,7 @@ export const securityHeadersFor = (
   return HttpRouter.middleware(
     (effect) =>
       HttpEffect.withPreResponseHandler(effect, (_request, response) =>
-        Effect.succeed(secured(response)),
+        response.pipe(secured, Effect.succeed),
       ),
     { global: true },
   );
