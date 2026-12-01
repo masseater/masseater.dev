@@ -2,13 +2,11 @@ import { asc, count, countDistinct, desc, eq } from "drizzle-orm";
 import { Effect } from "effect";
 
 import { fromCatalog } from "#/shared/db/index.server.ts";
-import { part, partStaff, person, song, video } from "#/shared/db/index.ts";
+import { part, song, video } from "#/shared/db/index.ts";
 
 const songUses = countDistinct(part.videoId);
 
 const videoParts = count(part.id);
-
-const personCredits = count(partStaff.id);
 
 export const rankSongs = Effect.fn("catalog.ranking.songs")(function* rankSongs(limit: number) {
   return yield* fromCatalog((db) =>
@@ -36,18 +34,6 @@ export const rankVideos = Effect.fn("catalog.ranking.videos")(function* rankVide
       .innerJoin(part, eq(part.videoId, video.id))
       .groupBy(video.id)
       .orderBy(desc(videoParts), asc(video.title), asc(video.id))
-      .limit(limit),
-  );
-});
-
-export const rankPeople = Effect.fn("catalog.ranking.people")(function* rankPeople(limit: number) {
-  return yield* fromCatalog((db) =>
-    db
-      .select({ id: person.id, name: person.name, creditCount: personCredits })
-      .from(person)
-      .leftJoin(partStaff, eq(partStaff.personId, person.id))
-      .groupBy(person.id)
-      .orderBy(desc(personCredits), asc(person.name))
       .limit(limit),
   );
 });

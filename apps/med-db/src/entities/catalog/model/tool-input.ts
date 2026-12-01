@@ -76,7 +76,6 @@ export const RegisterVideoInput = Schema.Struct({
   uploader: Text,
   publishedAt: Text.annotate({ description: "YYYY-MM-DD" }),
   thumbnailUrl: Text.annotate({ description: THUMBNAIL_URL_DESCRIPTION }),
-  note: Text,
   parts: Schema.Array(PartInput).annotate({
     description: "The whole part table in order. Songs and people are given by name",
   }),
@@ -114,7 +113,6 @@ const VideoChanges = Schema.Struct({
   uploader: ClearableText,
   publishedAt: ClearableText,
   thumbnailUrl: ClearableText.annotate({ description: THUMBNAIL_URL_DESCRIPTION }),
-  note: ClearableText,
   comment: ClearableText.annotate({ description: "The owner's memo. null clears it" }),
 });
 
