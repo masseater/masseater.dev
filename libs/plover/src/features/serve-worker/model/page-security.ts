@@ -1,7 +1,7 @@
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 import type { Layer } from "effect";
 import type { HttpRouter } from "effect/http";
-import { SPECULATION_RULES_SOURCE } from "security-headers";
+import { SPECULATION_RULES_SOURCE, serverPageHeaders } from "security-headers";
 import type { PageSources } from "security-headers";
 import { securityHeadersFor } from "security-headers/http";
 
@@ -58,3 +58,12 @@ export const pageSourcesOf = (apps: readonly Declared[]): PageSources => {
 export const pageSecurityFor = (
   apps: readonly Declared[],
 ): Layer.Layer<never, never, HttpRouter.HttpRouter> => securityHeadersFor(pageSourcesOf(apps));
+
+/**
+ * The headers every page of these apps gets, for a response plover does not send itself, such as a
+ * static asset or a page an app publishes to R2 behind a zone rule.
+ *
+ * @internal
+ */
+export const pageHeadersOf = (apps: readonly Declared[]): Readonly<Record<string, string>> =>
+  serverPageHeaders(pageSourcesOf(apps));

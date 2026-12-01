@@ -2,7 +2,7 @@ import { Effect, Layer } from "effect";
 import { HttpRouter, HttpServerResponse } from "effect/http";
 import { expect, test } from "vite-plus/test";
 
-import { pageSecurityFor, pageSourcesOf } from "./page-security.ts";
+import { pageHeadersOf, pageSecurityFor, pageSourcesOf } from "./page-security.ts";
 
 const VIDEO = "https://embed.example";
 const THUMBNAILS = "https://i.example";
@@ -84,4 +84,11 @@ test("a published app's pages may carry inline speculation rules and other apps'
     report: REPORTS,
   });
   expect(pageSourcesOf([{ published: false }])).toStrictEqual({ report: REPORTS });
+});
+
+test("the headers for a published app's pages sent outside plover let its speculation rules run", () => {
+  const headers = pageHeadersOf([{ csp: { frame: [VIDEO] }, published: true }]);
+  expect(headers["Content-Security-Policy"]).toContain("'inline-speculation-rules'");
+  expect(headers["Content-Security-Policy"]).toContain(`frame-src ${VIDEO}`);
+  expect(headers["Reporting-Endpoints"]).toBe(`default="${REPORTS}"`);
 });

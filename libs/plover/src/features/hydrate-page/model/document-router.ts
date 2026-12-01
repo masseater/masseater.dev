@@ -1,68 +1,37 @@
-import { Router } from "@effect/ui";
-import type { Route } from "@effect/ui";
+import type { Route, Router } from "@effect/ui";
 import { BrowserRouter } from "@effect/ui/html";
-import { Boolean as Bool, Effect, Layer } from "effect";
+import { Boolean as Bool, Option, pipe } from "effect";
+import type { Layer } from "effect";
 
 const pathOf = (url: string): string => new URL(url, globalThis.location.href).pathname;
 
 const onThisPage = (url: string): boolean => pathOf(url) === globalThis.location.pathname;
 
-const here = (): Readonly<{ url: string; state: unknown }> => ({
-  url: `${globalThis.location.pathname}${globalThis.location.search}${globalThis.location.hash}`,
-  state: globalThis.history.state,
-});
-
-const documentHistory = (): Router.History => ({
-  current: here,
-  push: (url, state) => {
-    if (onThisPage(url)) {
-      globalThis.history.pushState(state, "", url);
-      return;
-    }
-    globalThis.location.assign(url);
-  },
-  replace: (url, state) => {
-    if (onThisPage(url)) {
-      globalThis.history.replaceState(state, "", url);
-      return;
-    }
-    globalThis.location.replace(url);
-  },
-  go: (delta) => {
-    globalThis.history.go(delta);
-  },
-  load: (href) => {
-    globalThis.location.assign(href);
-  },
-  listen: (popped) => {
-    const listener = (): void => {
-      const { url, state } = here();
-      popped(url, state);
-    };
-    globalThis.addEventListener("popstate", listener);
-    return () => {
-      globalThis.removeEventListener("popstate", listener);
-    };
-  },
-});
-
-const based = (routes: Route.AnyUnion, base: string): Layer.Layer<never> =>
-  Layer.effectDiscard(
-    Effect.acquireRelease(
-      Effect.sync(() => {
-        const previous = routes.base();
-        routes.setBase(base);
-        return previous;
-      }),
-      (previous) =>
-        Effect.sync(() => {
-          routes.setBase(previous);
-        }),
-    ),
-  );
-
-const documentRouter = (routes: Route.AnyUnion, base: string): Layer.Layer<Router.Services> =>
-  Router.make({ routes, history: documentHistory() }).pipe(Layer.provide(based(routes, base)));
+/**
+ * The routes as a published page sees them: only URLs on this document's path resolve, so the
+ * Router hands every other URL to the browser as a document navigation, which reads the prerendered
+ * page and any speculative prerender of it.
+ *
+ * @param {Route.AnyUnion} routes - The app's routes.
+ * @returns {Route.AnyUnion} The same routes, resolving only URLs on this document's path.
+ */
+const thisPage = (routes: Route.AnyUnion): Route.AnyUnion => {
+  const page: Route.AnyUnion = {
+    ...routes,
+    parse: (url) =>
+      pipe(
+        routes.parse(url),
+        Option.filter(() => onThisPage(url)),
+      ),
+    resolve: (url) =>
+      pipe(
+        routes.resolve(url),
+        Option.filter(() => onThisPage(url)),
+      ),
+  };
+  Object.setPrototypeOf(page, routes);
+  return page;
+};
 
 /** @internal */
 export const routerOf = (
@@ -70,7 +39,7 @@ export const routerOf = (
   base: string,
   published: boolean,
 ): Layer.Layer<Router.Services> =>
-  Bool.match(published, {
-    onTrue: () => documentRouter(routes, base),
-    onFalse: () => BrowserRouter.layer({ routes, base }),
+  BrowserRouter.layer({
+    routes: Bool.match(published, { onTrue: () => thisPage(routes), onFalse: () => routes }),
+    base,
   });
