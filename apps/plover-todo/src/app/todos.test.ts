@@ -123,7 +123,11 @@ const browserTelemetry = Effect.gen(function* browser() {
   );
   const atom = yield* browserSpan("count/doubled", () => true);
   const vitals = yield* Effect.forEach(VITALS, webVital, { concurrency: 1 });
-  return { documentLoad, command, apiClient, click, atom, vitals };
+  const script = yield* browserEvent(
+    "browser.resource_timing",
+    hasAttribute("browser.resource_timing.initiator_type", "script"),
+  );
+  return { documentLoad, command, apiClient, click, atom, vitals, script };
 });
 
 test("a query, a command and an HTTP route written next to the app run in the Worker, and the browser reaches them at REST URLs", () =>
@@ -177,8 +181,12 @@ test("the framework traces a page load and a click from the browser through the 
       atom: { service: "plover-todo", scope: "effect" },
       vitals: pipe(
         VITALS,
-        Arr.map((name) => ({ attributes: { "browser.web_vital.name": name } })),
+        Arr.map((name) => ({
+          body: expect.any(String),
+          attributes: { "browser.web_vital.name": name },
+        })),
       ),
+      script: { service: "plover-todo" },
     });
     expect(rest.request.attributes[TRACE_CONTEXT]).toContain(browser.command["traceId"]);
   }).pipe(Effect.scoped, Effect.provide(nodeServices), Effect.runPromise));

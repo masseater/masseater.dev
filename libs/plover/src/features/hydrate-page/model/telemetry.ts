@@ -32,7 +32,7 @@ const started = (page: string): WebSdk => {
     serviceName: service,
     traces: { exportConfig: { url: traces }, processors: [createDocumentSpanProcessor(document)] },
     logs: { exportConfig: { url: logs }, processors: [createDocumentLogRecordProcessor(document)] },
-    instrumentations: instrumentations([traces, logs, ...tracedByEffect(page)]),
+    instrumentations: instrumentations([traces, logs], tracedByEffect(page)),
   });
 };
 
