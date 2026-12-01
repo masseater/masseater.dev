@@ -1,7 +1,6 @@
 import { Router } from "@effect/ui";
 import type { View } from "@effect/ui";
 import { BrowserRouter } from "@effect/ui/html";
-import { hydration } from "@masseater.dev/effect-ui/site-client";
 import { Effect, Layer, pipe } from "effect";
 import type { Cause, Fiber, Schema } from "effect";
 
@@ -10,6 +9,7 @@ import type { UnsupportedService } from "#/shared/lib/remote.ts";
 import type { App } from "#/shared/model/index.ts";
 import { base } from "#/shared/remotes/index.ts";
 
+import { hydration } from "./hydration.ts";
 import { remoteLayer } from "./remote-layer.ts";
 import { telemetryLayer } from "./telemetry.ts";
 

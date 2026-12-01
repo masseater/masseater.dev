@@ -4351,9 +4351,6 @@ importers:
       '@effect/ui':
         specifier: 'catalog:'
         version: https://pkg.pr.new/Effect-TS/ui/@effect/ui@7922dfd(patch_hash=ee8d4731d4bb4f8c768d3a85673ffc3ee277337a0dc9f6be655afe9572374017)(effect@4.1.7)
-      '@masseater.dev/effect-ui':
-        specifier: workspace:*
-        version: link:../effect-ui
       '@opentelemetry/api':
         specifier: 'catalog:'
         version: 1.10.0

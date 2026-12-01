@@ -127,7 +127,8 @@ const browserTelemetry = Effect.gen(function* browser() {
     "browser.resource_timing",
     hasAttribute("browser.resource_timing.initiator_type", "script"),
   );
-  return { documentLoad, command, apiClient, click, atom, vitals, script };
+  const hydrated = yield* browserSpan("plover.hydrate", () => true);
+  return { documentLoad, command, apiClient, click, atom, vitals, script, hydrated };
 });
 
 test("a query, a command and an HTTP route written next to the app run in the Worker, and the browser reaches them at REST URLs", () =>
@@ -187,6 +188,13 @@ test("the framework traces a page load and a click from the browser through the 
         })),
       ),
       script: { service: "plover-todo" },
+      hydrated: {
+        attributes: {
+          "plover.ssr.state_bytes": expect.any(Number),
+          "plover.ssr.deferred_query_count": 0,
+          "plover.ssr.static": false,
+        },
+      },
     });
     expect(rest.request.attributes[TRACE_CONTEXT]).toContain(browser.command["traceId"]);
   }).pipe(Effect.scoped, Effect.provide(nodeServices), Effect.runPromise));
