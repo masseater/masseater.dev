@@ -21,6 +21,16 @@ med-db lists which songs and videos were used in Niconico medleys and collaborat
 - \`import_sheet_table\` fetches a publicly readable Google Spreadsheet tab inside the Worker and writes its rows as the part table of a registered video, so a long table never passes through the caller. Give the title column, the optional staff, BPM and label columns by index, and \`matchColumn\`/\`matchValue\` when one tab holds several videos. It writes at most \`limit\` rows a call: call it again with \`from\` set to the \`next\` of the previous result until \`next\` is absent.
 - \`staff\` of a part is the person in charge when the source does not split audio from video.
 
+## What the pages derive from parts
+
+- A song page lists the songs used right before and right after it, counted over videos whose \`partsOrdered\` is true, and the songs layered over it, found where the \`startSec\`–\`endSec\` ranges of parts overlap. Give \`startSec\` and \`endSec\` to every part of a video that layers songs.
+- \`register_video\` and \`import_sheet_table\` mark the video as ordered. \`import_sheet_parts\` does not, because its part numbers carry no order. Correct a mistake with \`correct_entry\` and \`partsOrdered\`.
+- The counts follow the part tables with nothing more to do: adding parts to a video updates the song pages it uses.
+
+## Song information
+
+- A song has free-form items by name, such as 作者, リミキサー or 発売年. Set them with \`correct_entry\` and \`facts\`, and remove one by passing \`null\` for its name. Do not put such text into \`note\`.
+
 ## Reading and fixing
 
 - \`get_entry\` returns a song, video or person with its links, and the part ids that \`correct_entry\` needs.

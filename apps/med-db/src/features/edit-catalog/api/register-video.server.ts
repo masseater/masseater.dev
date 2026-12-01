@@ -123,11 +123,20 @@ type Writing = Readonly<{
   parts: readonly Prepared[];
 }>;
 
+const orderedField = (count: number, appending: boolean): Readonly<{ partsOrdered?: boolean }> =>
+  Boolean.match(count > NO_ROWS || !appending, {
+    onFalse: () => ({}),
+    onTrue: () => ({ partsOrdered: count > NO_ROWS }),
+  });
+
 const writeVideo = Effect.fn("mcp.video.write")(function* writeVideo(writing: Writing) {
   const { input, found, videoId, parts } = writing;
   const lastId = yield* lastPartId;
-  const fields = withVideoId(input);
   const appending = input.append === true;
+  const fields = {
+    ...withVideoId(input),
+    ...orderedField(parts.length, appending),
+  };
   const lastPositionOf = yield* Boolean.match(appending, {
     onFalse: () => Effect.succeed(NO_ROWS),
     onTrue: () => lastPosition(videoId),

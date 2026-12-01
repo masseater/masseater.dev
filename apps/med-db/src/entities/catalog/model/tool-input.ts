@@ -11,6 +11,13 @@ const Kind = Schema.Literals(video.kind.enumValues).annotate({
   description: "medley, collab (joint work), single or other",
 });
 const Names = Schema.String.pipe(Schema.Array, Schema.optionalKey);
+const Facts = Schema.Record(Schema.String, Schema.NullOr(Schema.String)).pipe(
+  Schema.optionalKey,
+  Schema.annotateKey({
+    description:
+      "Song information by name, such as 作者, リミキサー or 発売年. A string sets the item and replaces one of the same name, including one read from the source note. null removes an item set this way",
+  }),
+);
 
 const entry = <Name extends string>(name: Name): Schema.Literal<Name> => Schema.Literal(name);
 
@@ -144,6 +151,7 @@ const SongChanges = Schema.Struct({
   url: ClearableText,
   genre: ClearableText,
   note: ClearableText,
+  facts: Facts,
   addAliases: Names,
   removeAliases: Names,
 });
@@ -159,6 +167,10 @@ const VideoChanges = Schema.Struct({
   publishedAt: ClearableText,
   thumbnailUrl: ClearableText.annotate({ description: THUMBNAIL_URL_DESCRIPTION }),
   comment: ClearableText.annotate({ description: "The owner's memo. null clears it" }),
+  partsOrdered: Schema.Boolean.annotate({
+    description:
+      "True when the part table is in the order of the video. Set automatically by register_video and import_sheet_table",
+  }).pipe(Schema.optionalKey),
 });
 
 const PartChanges = Schema.Struct({

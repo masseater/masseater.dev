@@ -1,3 +1,4 @@
+export { pickupQueries } from "./api/pickup-queries.ts";
 export { publishedQueries } from "./api/published-queries.ts";
 export { filterPeople, filterSongs, filterVideos, searchCatalog } from "./lib/filter.ts";
 export {

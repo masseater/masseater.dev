@@ -2,15 +2,16 @@ import { defineRelations } from "drizzle-orm";
 
 import { part, partStaff } from "./part.table.ts";
 import { person, personAlias } from "./person.table.ts";
-import { song, songAlias } from "./song.table.ts";
+import { song, songAlias, songFact } from "./song.table.ts";
 import { video } from "./video.table.ts";
 
 export const catalogRelations = defineRelations(
-  { song, songAlias, video, person, personAlias, part, partStaff },
+  { song, songAlias, songFact, video, person, personAlias, part, partStaff },
   (relate) => ({
     song: {
       aliases: relate.many.songAlias({ from: relate.song.id, to: relate.songAlias.songId }),
       parts: relate.many.part({ from: relate.song.id, to: relate.part.songId }),
+      facts: relate.many.songFact({ from: relate.song.id, to: relate.songFact.songId }),
     },
     songAlias: {
       song: relate.one.song({ from: relate.songAlias.songId, to: relate.song.id }),
