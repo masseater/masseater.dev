@@ -108,26 +108,6 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
     }),
   },
   {
-    id: "project-checklist",
-    name: "プロジェクトチェックリスト点検",
-    description:
-      "全リポジトリを project-checklist の全項目で毎日判定し、不十分を通した仕組みの直しをコーディネーターに渡す",
-    cron: "30 6 * * *",
-    timezone: JST,
-    project: "metaholon",
-    model: OPUS,
-    prompt: promptOf({
-      purpose:
-        "持ち主の全リポジトリで、どの検査も通るまま不十分になっている設計の項目を毎日見つけ、それを通した仕組みを直させる。",
-      sources:
-        "持ち主の、アーカイブされておらずフォークでもない全リポジトリの、本番、ビルド出力、main のファイル。",
-      work: "project-checklist スキルを実行する。読むのは全リポジトリを毎日判定するユースケースで、項目もリポジトリも間引かない。",
-      report:
-        "不十分 1 件ごとに、日本語 2000 字以内でコーディネーターに送る。このスレッドには、送った不十分か、全リポジトリが全項目を満たしていたことを 1 行で書き、未チェックがあれば行の先頭に書く。",
-      done: "全リポジトリの全項目が判定され、不十分がすべて仕組みの直しとともにコーディネーターに届き、このスレッドが resolve されている。",
-    }),
-  },
-  {
     id: "push-idle-threads",
     name: "アイドルスレッド点検",
     description: "止まっているスレッドを全件洗い出し、続けさせるか resolve させる",
