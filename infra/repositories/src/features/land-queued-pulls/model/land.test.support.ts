@@ -90,6 +90,7 @@ const landedSha = (number: number): Effect.Effect<Option.Option<string>> =>
 
 export type Options = Readonly<{
   stale: Reasons;
+  staleOnceMerged: Reasons;
   inFlight: Option.Option<Batch>;
   openable: boolean;
   forwardable: boolean;
@@ -99,6 +100,7 @@ const NO_BATCH = Option.none<Batch>();
 
 const DEFAULTS: Options = {
   stale: new Map(),
+  staleOnceMerged: new Map(),
   inFlight: Option.none(),
   openable: true,
   forwardable: true,
@@ -130,6 +132,19 @@ const numbersOf = (pulls: readonly PullRequest[]): readonly number[] =>
     Arr.map((entry) => entry.number),
   );
 
+const stalenessOf =
+  (options: Options, merged: Numbers) =>
+  (target: PullRequest): Effect.Effect<Option.Option<string>> =>
+    Ref.get(merged).pipe(
+      Effect.map((landed) => {
+        const now = options.stale.get(target.number);
+        if (Arr.isReadonlyArrayNonEmpty(landed)) {
+          return Option.fromNullishOr(now ?? options.staleOnceMerged.get(target.number));
+        }
+        return Option.fromNullishOr(now);
+      }),
+    );
+
 const fake = (
   initial: readonly PullRequest[],
   options: Options,
@@ -148,7 +163,7 @@ const fake = (
         ),
       report: (found) => remember(calls.reported, found.pull.number),
       disableAutoMerge: (target) => remember(calls.disabled, target.number),
-      staleness: (target) => Effect.succeed(Option.fromNullishOr(options.stale.get(target.number))),
+      staleness: stalenessOf(options, calls.merged),
       updateBranch: (found) => remember(calls.updated, found.pull.number),
       merge: (target) =>
         remember(calls.merged, target.number).pipe(
