@@ -111,7 +111,7 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
     id: "push-idle-threads",
     name: "アイドルスレッド点検",
     description: "止まっているスレッドを全件洗い出し、続けさせるか resolve させる",
-    cron: "*/30 * * * *",
+    cron: "0 */2 * * *",
     timezone: JST,
     prompt: promptOf({
       purpose: "止まっている未 resolve のスレッドをすべて見つけ、続けさせるか resolve させる。",
