@@ -1,4 +1,4 @@
-import { Query } from "@effect/ui";
+import { Query } from "@masseater.dev/plover";
 import { Schema } from "effect";
 
 import { TransactionPage } from "#/entities/money/model/money.ts";
@@ -6,7 +6,7 @@ import { PortalFailed } from "#/shared/api/index.ts";
 import { FRESH, MonthSchema } from "#/shared/config/index.ts";
 
 /** @stability experimental */
-export class ReadTransactions extends Query.Service<ReadTransactions>()("money/ReadTransactions", {
+export class ReadTransactions extends Query.Service<ReadTransactions>()({
   args: {
     from: MonthSchema,
     to: MonthSchema,
