@@ -27,7 +27,6 @@ export const VideoHeader = (): ReactNode => {
         <h1 className="font-display text-2xl leading-snug sm:text-3xl">{video.title}</h1>
         <Facts values={facts} />
         <WatchLink video={video} />
-        <Note text={video.note} />
         <Note text={video.comment} />
       </div>
     </header>

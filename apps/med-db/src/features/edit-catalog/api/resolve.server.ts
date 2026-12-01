@@ -10,7 +10,6 @@ import type { CatalogRelations, CatalogDb } from "#/shared/db/index.server.ts";
 import { person, personAlias, song, songAlias, video } from "#/shared/db/index.ts";
 
 export const UNKNOWN_URL = "urn:med-db:unknown";
-const STUB_NOTE = "パートの登録で作った。元動画の URL は未確認";
 
 type Row = Readonly<{ id: number }>;
 
@@ -68,11 +67,7 @@ export const videoByTitle = (title: string): Effect.Effect<Resolved, ToolError, 
         .where(or(eq(video.title, title), eq(video.videoId, title)))
         .get(),
     create: (db) =>
-      db
-        .insert(video)
-        .values({ title, url: UNKNOWN_URL, note: STUB_NOTE })
-        .returning({ id: video.id })
-        .get(),
+      db.insert(video).values({ title, url: UNKNOWN_URL }).returning({ id: video.id }).get(),
   });
 
 export const personByName = (name: string): Effect.Effect<Resolved, ToolError, CatalogDb> =>

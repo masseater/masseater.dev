@@ -47,7 +47,6 @@ export const VideoDetailJson = Schema.Struct({
   uploader: Text,
   publishedAt: Text,
   thumbnailUrl: Text,
-  note: Text,
   comment: Text,
   parts: Schema.Array(VideoPart),
   quotedBy: Schema.Array(VideoCard),
@@ -129,13 +128,10 @@ const RankedVideo = Schema.Struct({ ...VideoCard.fields, partCount: Schema.Finit
 
 const RankedSong = Schema.Struct({ id: Id, title: Schema.String, useCount: Schema.Finite });
 
-const RankedPerson = Schema.Struct({ id: Id, name: Schema.String, creditCount: Schema.Finite });
-
 export const HomeDataJson = Schema.Struct({
   stats: Stats,
   videos: Schema.Array(RankedVideo),
   songs: Schema.Array(RankedSong),
-  people: Schema.Array(RankedPerson),
 });
 
 export const VideoSummariesJson = Schema.Array(VideoSummaryJson);
@@ -157,7 +153,7 @@ export type SearchResults = Readonly<{
   people: readonly PersonSummary[];
 }>;
 
-export const HOME_LIMITS = { videos: 8, songs: 32, people: 10 } as const;
+export const HOME_LIMITS = { videos: 8, songs: 32 } as const;
 
 const DATA = "/data";
 

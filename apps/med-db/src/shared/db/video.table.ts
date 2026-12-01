@@ -12,7 +12,6 @@ export const video = sqliteTable("video", {
   uploader: text(),
   publishedAt: text("published_at"),
   thumbnailUrl: text("thumbnail_url"),
-  note: text(),
   comment: text(),
   ...searchKeyColumns,
 });

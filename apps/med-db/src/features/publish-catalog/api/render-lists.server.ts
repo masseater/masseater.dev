@@ -1,6 +1,6 @@
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
-import { getStats, rankPeople, rankSongs, rankVideos } from "#/entities/catalog/index.server.ts";
+import { getStats, rankSongs, rankVideos } from "#/entities/catalog/index.server.ts";
 import {
   HOME_LIMITS,
   HomeDataJson,
@@ -40,7 +40,6 @@ const homeData = Effect.all(
     stats: getStats,
     videos: rankVideos(HOME_LIMITS.videos),
     songs: rankSongs(HOME_LIMITS.songs),
-    people: rankPeople(HOME_LIMITS.people),
   },
   { concurrency: "unbounded" },
 );
