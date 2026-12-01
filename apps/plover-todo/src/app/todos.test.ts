@@ -1,7 +1,16 @@
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { waitForLogs, waitForSpans } from "@r_masseater/masseater-utils/vitest-otlp";
 import type { ReceivedSpan } from "@r_masseater/masseater-utils/vitest-otlp";
-import { Array as Arr, Duration, Effect, Option, Record as Rec, Schema, pipe } from "effect";
+import {
+  Array as Arr,
+  Duration,
+  Effect,
+  Option,
+  Predicate,
+  Record as Rec,
+  Schema,
+  pipe,
+} from "effect";
 import type { Cause } from "effect";
 import { serverPageHeaders } from "security-headers";
 import { expect, test } from "vite-plus/test";
@@ -131,6 +140,25 @@ const browserTelemetry = Effect.gen(function* browser() {
   return { documentLoad, command, apiClient, click, atom, vitals, script, hydrated };
 });
 
+const EVERY_VITAL = pipe(
+  VITALS,
+  Arr.map(() => true),
+);
+
+const measured = ({
+  vitals,
+  hydrated,
+}: Readonly<{ vitals: readonly Annotations[]; hydrated: Annotations }>): Readonly<{
+  attributed: readonly boolean[];
+  sized: boolean;
+}> => ({
+  attributed: pipe(
+    vitals,
+    Arr.map((vital) => Predicate.isString(vital["body"])),
+  ),
+  sized: pipe(attributeOf("plover.ssr.state_bytes")(hydrated), Option.exists(Predicate.isNumber)),
+});
+
 test("a query, a command and an HTTP route written next to the app run in the Worker, and the browser reaches them at REST URLs", () =>
   Effect.gen(function* fullStack() {
     yield* built;
@@ -182,20 +210,17 @@ test("the framework traces a page load and a click from the browser through the 
       atom: { service: "plover-todo", scope: "effect" },
       vitals: pipe(
         VITALS,
-        Arr.map((name) => ({
-          body: expect.any(String),
-          attributes: { "browser.web_vital.name": name },
-        })),
+        Arr.map((name) => ({ attributes: { "browser.web_vital.name": name } })),
       ),
       script: { service: "plover-todo" },
       hydrated: {
         attributes: {
-          "plover.ssr.state_bytes": expect.any(Number),
           "plover.ssr.deferred_query_count": 0,
           "plover.ssr.static": false,
         },
       },
     });
+    expect(measured(browser)).toStrictEqual({ attributed: EVERY_VITAL, sized: true });
     expect(rest.request.attributes[TRACE_CONTEXT]).toContain(browser.command["traceId"]);
   }).pipe(Effect.scoped, Effect.provide(nodeServices), Effect.runPromise));
 
