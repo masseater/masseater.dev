@@ -35,7 +35,6 @@ const REQUEST = {
   matchValue: "甲",
   titleColumn: 2,
   staffColumn: 1,
-  sourceNote: "https://docs.google.com/spreadsheets/d/sheet",
 };
 
 const titleOf = (found: Readonly<{ title: string }> | null): string =>
@@ -53,7 +52,6 @@ const seed = Effect.gen(function* seeds() {
       title: "甲",
       url: "https://www.nicovideo.jp/watch/sm100",
       videoId: "sm100",
-      note: "元のメモ",
     }),
   );
 });
@@ -93,15 +91,11 @@ it.effect("条件に合う行だけを、続きの呼び出しで足しながら
   }).pipe(withCatalog),
 );
 
-it.effect("担当者は other で結び、出典は動画のメモに一度だけ書く", () =>
+it.effect("担当者は other で結ぶ", () =>
   Effect.gen(function* linksStaff() {
     yield* seed;
     yield* run({});
     const roles = yield* fromCatalog((db) => db.select({ role: partStaff.role }).from(partStaff));
     expect(roles).toHaveLength(FOUR);
-    const noted = yield* fromCatalog((db) => db.select({ note: video.note }).from(video));
-    expect(noted).toStrictEqual([
-      { note: "元のメモ\n曲目・順序の出典: https://docs.google.com/spreadsheets/d/sheet" },
-    ]);
   }).pipe(withCatalog),
 );

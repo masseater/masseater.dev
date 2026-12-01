@@ -26,8 +26,8 @@ export class SheetTableSource extends Context.Service<
 const SHEET_ORIGIN = "https://docs.google.com/spreadsheets/d/";
 const DEFAULT_LIMIT = 100;
 const NONE = 0;
+const ONE_ROW = 1;
 const NAME_SEPARATOR = /[／|、]/u;
-const SOURCE_LINE = "曲目・順序の出典";
 
 const exportUrl = (sheetId: string, gid: number | undefined): string =>
   `${SHEET_ORIGIN}${encodeURIComponent(sheetId)}/export?format=csv${Option.match(
@@ -116,34 +116,19 @@ const rowsOf = (request: TableRequest, text: string): Effect.Effect<readonly Cel
     ),
   );
 
-type Target = Readonly<{ url: string; title: string; note: string | null }>;
+type Target = Readonly<{ url: string; title: string }>;
 
 const targetOf = (videoId: string): Effect.Effect<Target, ToolError, CatalogDb> =>
   query((db) =>
     db
-      .select({ url: video.url, title: video.title, note: video.note })
+      .select({ url: video.url, title: video.title })
       .from(video)
       .where(eq(video.videoId, videoId))
-      .get(),
-  ).pipe(Effect.map(Option.fromUndefinedOr), orMissing("the video is not registered"));
-
-const noteWith = (current: string | null, request: TableRequest): Option.Option<string> =>
-  pipe(
-    Option.fromUndefinedOr(request.sourceNote),
-    Option.map((source) =>
-      pipe(
-        Str.split(current ?? "", "\n"),
-        Arr.filter((line) => Str.isNonEmpty(line) && !Str.startsWith(SOURCE_LINE)(line)),
-        Arr.append(`${SOURCE_LINE}: ${source}`),
-        Arr.join("\n"),
-      ),
-    ),
-  );
+      .limit(ONE_ROW)
+      .all(),
+  ).pipe(Effect.map(Arr.head), orMissing("the video is not registered"));
 
 const NO_FIELDS = {};
-
-const noteField = (note: Option.Option<string>): Readonly<{ note?: string }> =>
-  Option.match(note, { onNone: () => NO_FIELDS, onSome: (text) => ({ note: text }) });
 
 const nextField = (written: number, total: number): Readonly<{ next?: number }> =>
   Option.match(
@@ -152,12 +137,6 @@ const nextField = (written: number, total: number): Readonly<{ next?: number }> 
       onNone: () => NO_FIELDS,
       onSome: (next) => ({ next }),
     },
-  );
-
-const firstNote = (target: Target, request: TableRequest, from: number): Option.Option<string> =>
-  Option.flatMap(
-    Option.liftPredicate(from, (start) => start === NONE),
-    () => noteWith(target.note, request),
   );
 
 export const importSheetTable = Effect.fn("mcp.sheet.table")(function* importSheetTable(
@@ -175,7 +154,6 @@ export const importSheetTable = Effect.fn("mcp.sheet.table")(function* importShe
     title: target.title,
     parts,
     append: from > NONE,
-    ...noteField(firstNote(target, request, from)),
   });
   return {
     videoId: request.videoId,
