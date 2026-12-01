@@ -1,4 +1,4 @@
-export { categories, categoryMeta } from "./model/category.ts";
+export { categories, categoryDirectory, categoryMeta } from "./model/category.ts";
 export type { Category } from "./model/category.ts";
 export { Frontmatter, entryOgImagePath } from "./model/entry.ts";
 export { FigureNameSchema } from "./model/figure.ts";

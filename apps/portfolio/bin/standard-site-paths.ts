@@ -17,7 +17,7 @@ import { movedDocumentPath } from "#/app/vite/standard-site-paths.ts";
 
 const SERVICE = "https://bsky.social";
 const DOCUMENT = "site.standard.document";
-const SOURCE_DIR = "content/slog";
+const SOURCE_DIR = "content/slogs";
 const CONFIG_FILE = "sequoia.json";
 const PAGE_SIZE = 100;
 const MARKDOWN = /\.md$/u;

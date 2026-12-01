@@ -1,7 +1,7 @@
 import { Array as Arr, Effect, Order, Record as Rec, Schema, pipe } from "effect";
-import type { Option } from "effect";
+import type { Cause, Option } from "effect";
 
-import { CategorySchema } from "#/entities/entry/model/category.ts";
+import { CategorySchema, categoryOfDirectory } from "#/entities/entry/model/category.ts";
 import type { Category } from "#/entities/entry/model/category.ts";
 import { contentLocation } from "#/entities/entry/model/content.ts";
 import { Frontmatter } from "#/entities/entry/model/entry.ts";
@@ -9,7 +9,7 @@ import type { Entry } from "#/entities/entry/model/entry.ts";
 
 const decodeFrontmatter = Schema.decodeUnknownEffect(Frontmatter);
 
-const decodeLocation = Schema.decodeUnknownEffect(Schema.Tuple([CategorySchema, Schema.String]));
+const decodeLocation = Schema.decodeUnknownEffect(Schema.Tuple([Schema.String, Schema.String]));
 
 const decodeCategory = Schema.decodeUnknownOption(CategorySchema);
 
@@ -52,10 +52,14 @@ const ownEntry = (
 
 const decodeEntry = ([path, frontmatter]: readonly [string, unknown]): Effect.Effect<
   Entry,
-  Schema.SchemaError
+  Schema.SchemaError | Cause.NoSuchElementError
 > =>
   decodeLocation(contentLocation(path)).pipe(
-    Effect.flatMap(([category, slug]) => ownEntry(category, slug, frontmatter)),
+    Effect.flatMap(([directory, slug]) =>
+      Effect.fromOption(categoryOfDirectory(directory)).pipe(
+        Effect.flatMap((category) => ownEntry(category, slug, frontmatter)),
+      ),
+    ),
   );
 
 const frontmatters = (): Record<string, unknown> =>
@@ -69,7 +73,10 @@ const isVisible = ({ status }: Readonly<Pick<Entry, "status">>): boolean =>
   import.meta.env.DEV || status !== "draft";
 
 /** @stability experimental */
-export const allEntries: Effect.Effect<readonly Entry[], Schema.SchemaError> = Effect.suspend(() =>
+export const allEntries: Effect.Effect<
+  readonly Entry[],
+  Schema.SchemaError | Cause.NoSuchElementError
+> = Effect.suspend(() =>
   Effect.forEach(Rec.toEntries(frontmatters()), decodeEntry, { concurrency: 1 }),
 ).pipe(
   Effect.map((entries) =>

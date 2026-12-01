@@ -1,6 +1,6 @@
 {
   "siteUrl": "https://masseater.dev",
-  "contentDir": "node_modules/.cache/standard-site/slog",
+  "contentDir": "node_modules/.cache/standard-site/slogs",
   "publicDir": "public",
   "outputDir": "dist/client",
   "pathPrefix": "/slog",

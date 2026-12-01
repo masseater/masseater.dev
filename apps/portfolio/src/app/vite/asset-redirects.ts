@@ -1,6 +1,7 @@
 import { Array as Arr, Effect, Order, String as Str, pipe } from "effect";
 import type { Plugin } from "vite-plus";
 
+import { categoryDirectory } from "#/entities/entry/index.server.ts";
 import { sectionPath } from "#/shared/config/index.ts";
 
 const CLIENT_ENVIRONMENT = "client";
@@ -49,7 +50,7 @@ export const assetRedirects = (): Plugin => {
       const listed = (directory: string): Effect.Effect<string[]> =>
         Effect.promise(() => fs.readdir(`${root}/content/${directory}`));
       const emitted = Effect.all(
-        { slog: listed("slog"), blogs: listed("blogs") },
+        { slog: listed(categoryDirectory.slog), blogs: listed(categoryDirectory.blogs) },
         { concurrency: 1 },
       ).pipe(
         Effect.map((names) => redirectLines(movedSlugs(names))),
