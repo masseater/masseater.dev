@@ -1,6 +1,6 @@
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
-import { getStats, rankSongs, rankVideos } from "#/entities/catalog/index.server.ts";
+import { getLastIds, getStats, rankSongs, rankVideos } from "#/entities/catalog/index.server.ts";
 import {
   HOME_LIMITS,
   HomeDataJson,
@@ -37,7 +37,9 @@ const aliasesBy = (rows: readonly AliasRow[]): ((id: number) => readonly string[
 
 const homeData = Effect.all(
   {
-    stats: getStats,
+    stats: Effect.all([getStats, getLastIds], { concurrency: "unbounded" }).pipe(
+      Effect.map(([counts, last]) => ({ ...counts, ...last })),
+    ),
     videos: rankVideos(HOME_LIMITS.videos),
     songs: rankSongs(HOME_LIMITS.songs),
   },

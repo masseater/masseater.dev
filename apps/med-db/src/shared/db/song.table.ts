@@ -26,3 +26,16 @@ export const songAlias = sqliteTable(
     index("song_alias_alias_idx").on(table.alias),
   ],
 );
+
+export const songFact = sqliteTable(
+  "song_fact",
+  {
+    id: integer().primaryKey({ autoIncrement: true }),
+    songId: integer("song_id")
+      .notNull()
+      .references(() => song.id, { onDelete: "cascade" }),
+    name: text().notNull(),
+    value: text().notNull(),
+  },
+  (table) => [unique().on(table.songId, table.name)],
+);

@@ -61,6 +61,17 @@ const SongUse = Schema.Struct({
 
 const QuotedUse = Schema.Struct({ ...VideoCard.fields, via: Schema.Array(VideoCard) });
 
+const Fact = Schema.Struct({ name: Schema.String, value: Schema.String });
+
+const Neighbor = Schema.Struct({ id: Id, title: Schema.String, count: Schema.Finite });
+
+const Neighbors = Schema.Struct({
+  orderedVideos: Schema.Finite,
+  before: Schema.Array(Neighbor),
+  after: Schema.Array(Neighbor),
+  layered: Schema.Array(Neighbor),
+});
+
 export const SongDetailJson = Schema.Struct({
   id: Id,
   title: Schema.String,
@@ -68,6 +79,8 @@ export const SongDetailJson = Schema.Struct({
   url: Text,
   genre: Text,
   note: Text,
+  facts: Schema.Array(Fact),
+  neighbors: Neighbors,
   aliases: Schema.Array(Schema.String),
   direct: Schema.Array(SongUse),
   indirect: Schema.Array(QuotedUse),
@@ -122,6 +135,8 @@ const Stats = Schema.Struct({
   videos: Schema.Finite,
   parts: Schema.Finite,
   people: Schema.Finite,
+  lastVideoId: Schema.Finite,
+  lastSongId: Schema.Finite,
 });
 
 const RankedVideo = Schema.Struct({ ...VideoCard.fields, partCount: Schema.Finite });

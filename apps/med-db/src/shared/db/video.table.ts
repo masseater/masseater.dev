@@ -13,5 +13,6 @@ export const video = sqliteTable("video", {
   publishedAt: text("published_at"),
   thumbnailUrl: text("thumbnail_url"),
   comment: text(),
+  partsOrdered: integer("parts_ordered", { mode: "boolean" }).notNull().default(false),
   ...searchKeyColumns,
 });
