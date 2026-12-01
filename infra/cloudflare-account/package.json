@@ -23,7 +23,8 @@
     "./japan": "./src/shared/config/index.ts",
     "./japan-database": "./src/features/relocate-database/index.ts",
     "./japan-bucket": "./src/shared/api/index.ts",
-    "./public-site-bucket": "./src/features/publish-site-bucket/index.ts"
+    "./public-site-bucket": "./src/features/publish-site-bucket/index.ts",
+    "./bucket-site": "./src/features/serve-bucket-site/index.ts"
   },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
@@ -33,7 +34,8 @@
     "@masseater.dev/plover": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",
     "alchemy": "catalog:stack",
-    "effect": "catalog:stack"
+    "effect": "catalog:stack",
+    "security-headers": "workspace:*"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:",
