@@ -1,0 +1,59 @@
+diff --git a/lib/Bundle/PurePlugin.js b/lib/Bundle/PurePlugin.js
+index 1381516696dbcdd8277fb89405acd7de43d63fd1..2e44432f5ec733cedbd1d15a0457568eba092bca 100644
+--- a/lib/Bundle/PurePlugin.js
++++ b/lib/Bundle/PurePlugin.js
+@@ -91,18 +91,12 @@ export const purePlugin = (options = {}) => {
+                 const anchors = await collectPureAnchorsCached(code, cleanId);
+                 // Annotating a call whose result is BOUND (variable initializer,
+                 // export) only lets the minifier drop it when the binding itself
+-                // is unused — safe everywhere. Annotating a call whose result is
+-                // DISCARDED (a bare expression statement like `app.get("/", h)`)
+-                // is an instruction to delete the call under minification, so it
+-                // is only applied when the owning package explicitly declared
+-                // itself side-effect free, and never to entry modules, whose side
+-                // effects we always preserve (#949).
+-                const annotateDiscarded = !isEntry && sideEffectFreePkg;
+-                const positions = anchors === null
+-                    ? []
+-                    : annotateDiscarded
+-                        ? [...anchors.bound, ...anchors.discarded]
+-                        : anchors.bound;
++                // is unused — safe everywhere. A call whose result is
++                // DISCARDED (a bare expression statement like `load(...)`) is a side
++                // effect of a module that is included, and `sideEffects: false` only
++                // lets a bundler skip modules whose exports go unused, so it is never
++                // annotated.
++                const positions = anchors === null ? [] : anchors.bound;
+                 if (positions.length === 0) {
+                     // Metadata-only result: omitting `code` tells rolldown the
+                     // source was NOT transformed, so no sourcemap is expected and
+diff --git a/src/Bundle/PurePlugin.ts b/src/Bundle/PurePlugin.ts
+index 335189ed9ff517911dcc37526e9238139b60be2e..a18deb52cf45888180b7ea08a0c7f5175c10be6d 100644
+--- a/src/Bundle/PurePlugin.ts
++++ b/src/Bundle/PurePlugin.ts
+@@ -137,19 +137,12 @@ export const purePlugin = (options: PurePluginOptions = {}): rolldown.Plugin =>
+         const anchors = await collectPureAnchorsCached(code, cleanId);
+         // Annotating a call whose result is BOUND (variable initializer,
+         // export) only lets the minifier drop it when the binding itself
+-        // is unused — safe everywhere. Annotating a call whose result is
+-        // DISCARDED (a bare expression statement like `app.get("/", h)`)
+-        // is an instruction to delete the call under minification, so it
+-        // is only applied when the owning package explicitly declared
+-        // itself side-effect free, and never to entry modules, whose side
+-        // effects we always preserve (#949).
+-        const annotateDiscarded = !isEntry && sideEffectFreePkg;
+-        const positions =
+-          anchors === null
+-            ? []
+-            : annotateDiscarded
+-              ? [...anchors.bound, ...anchors.discarded]
+-              : anchors.bound;
++        // is unused — safe everywhere. A call whose result is
++        // DISCARDED (a bare expression statement like `load(...)`) is a side
++        // effect of a module that is included, and `sideEffects: false` only
++        // lets a bundler skip modules whose exports go unused, so it is never
++        // annotated.
++        const positions = anchors === null ? [] : anchors.bound;
+         if (positions.length === 0) {
+           // Metadata-only result: omitting `code` tells rolldown the
+           // source was NOT transformed, so no sourcemap is expected and

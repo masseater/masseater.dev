@@ -1,5 +1,5 @@
+import { MED_DB_SITE } from "@masseater.dev/cloudflare-account/bucket-site";
 import { pages } from "@masseater.dev/plover";
-import { EMBEDDED_VIDEO_SOURCES } from "security-headers";
 
 import { AppRoute } from "#/shared/routes/index.ts";
 
@@ -9,6 +9,6 @@ import { App } from "./root.ts";
 export const app = pages({
   root: App,
   routes: AppRoute,
-  csp: EMBEDDED_VIDEO_SOURCES,
+  csp: MED_DB_SITE.sources,
   published: true,
 });

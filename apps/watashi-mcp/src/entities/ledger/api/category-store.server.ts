@@ -1,7 +1,8 @@
-import { and, asc, eq, inArray } from "drizzle-orm";
+import { containingPattern, searchKeyOf } from "@masseater.dev/like-pattern";
+import { and, asc, eq, inArray, like } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
-import { Array as Arr, Effect, Match, Option, pipe } from "effect";
+import { Array as Arr, Boolean as Bool, Effect, Match, Option, pipe } from "effect";
 
 import { decide, normalized } from "#/entities/ledger/model/categories.ts";
 import type { Category, Decision, Rule } from "#/entities/ledger/model/categories.ts";
@@ -110,6 +111,20 @@ const existing = (
     Effect.mapError(() => InvalidRecord.make({ message })),
   );
 
+const EVERY_ROW = "%";
+
+const containing = (text: string): SQL => {
+  const pattern = normalized(text);
+  const literal = searchKeyOf(pattern) === pattern;
+  return like(
+    transactions.normalized,
+    Bool.match(literal, {
+      onTrue: () => containingPattern(pattern),
+      onFalse: () => EVERY_ROW,
+    }),
+  );
+};
+
 const recategorize = Effect.fn("recategorize")(function* recategorize(
   rules: readonly Rule[],
   scope?: SQL,
@@ -168,7 +183,7 @@ export const setRule = Effect.fn("setRule")(function* setRule(rule: Rule) {
       }),
   );
   const rules = yield* userRules;
-  const recategorized = yield* recategorize(rules);
+  const recategorized = yield* recategorize(rules, containing(saved.pattern));
   return { pattern: saved.pattern, category: saved.category, label, recategorized };
 });
 
@@ -182,6 +197,6 @@ export const deleteRule = Effect.fn("deleteRule")(function* deleteRule(text: str
   );
   yield* existing(deleted, `規則 ${pattern} はありません`);
   const rules = yield* userRules;
-  const recategorized = yield* recategorize(rules);
+  const recategorized = yield* recategorize(rules, containing(pattern));
   return { deleted: pattern, recategorized };
 });
