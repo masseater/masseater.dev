@@ -10,6 +10,7 @@ type Grant = Readonly<{
 const DEPLOY: Grant = {
   account: [
     "Account Settings Read",
+    "Account Settings Write",
     "Workers Scripts Write",
     "Workers Containers Write",
     "Workers KV Storage Write",
