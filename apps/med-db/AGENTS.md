@@ -16,5 +16,5 @@ Writes reach the pages through a queue.
 - Triggers on the catalog tables add the key of every changed video, song and person to `publish_queue`. A write through the MCP does nothing else.
 - The `Publisher` Worker runs every minute. It renders the home page through the `WEB` service binding to the Worker with the `x-plover-prerender` header, takes up to 60 keys, direct edits first, renders their pages the same way, queues the videos, songs and people that show them for a later run, renders the three lists once, writes only the objects whose SHA-256 changed, and deletes the keys it handled.
 - The batch size keeps one run under D1's limit of 1,000 queries per invocation. A run that went over would fail before deleting its keys and fail again every minute, so raise the limit only after measuring the queries per key.
-- Whenever the asset list of the rendered home page changes, which happens on every deploy that changes the client bundle, the publisher queues every key again.
+- Whenever the script and link tags of the rendered home page change, which happens on every deploy that changes the client bundle or the tags plover puts in the head of every page, the publisher queues every key again.
 - The query results are the schemas in `src/entities/catalog/model/published.ts`, so a change to a query that breaks the shape fails the type check.

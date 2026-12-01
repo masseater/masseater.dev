@@ -18,7 +18,7 @@ const HOME_PATH = "/";
 
 const LIST_PATHS = ["/videos", "/songs", "/people"] as const;
 
-const ASSET = /\/assets\/[^"'\s)]+/gu;
+const SHELL_TAG = /<(?:script|link)\b[^>]*>/gu;
 
 const ROBOTS: Published = {
   path: "robots.txt",
@@ -33,8 +33,8 @@ export type PublishOptions = Readonly<{
 
 const markerOf = (home: Published): string =>
   pipe(
-    Arr.fromIterable(Str.matchAll(ASSET)(home.body)),
-    Arr.map(([asset]) => asset),
+    Arr.fromIterable(Str.matchAll(SHELL_TAG)(home.body)),
+    Arr.map(([tag]) => tag),
     Arr.dedupe,
     Arr.join("\n"),
   );
