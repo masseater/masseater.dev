@@ -80,7 +80,7 @@ catalog:
   "@snazzah/davey": 0.2.0
   discord.js: 14.28.1
   discord-api-types: 0.38.60
-  "@cloudflare/workers-types": 5.20261127.1
+  "@cloudflare/workers-types": 5.20261128.1
   "@effect/platform-node": 4.1.7
   "@effect/sql-sqlite-node": 4.1.7
   "@effect/vitest": 4.1.7
@@ -268,7 +268,7 @@ overrides:
   "@vitest/pretty-format": 5.1.2 # exit: npm:vite-plus requires vitest@>=5.1.2
   "@vitest/spy": 5.1.2 # exit: npm:vite-plus requires vitest@>=5.1.2
   "@vitest/utils": 5.1.2 # exit: npm:vite-plus requires vitest@>=5.1.2
-  workerd: 1.20261127.1 # exit: npm:miniflare requires workerd@>=1.20261115.1
+  workerd: 1.20261128.1 # exit: npm:miniflare requires workerd@>=1.20261115.1
   vite@*: "catalog:" # exit: unused
   fflate@>=0.7.0 <0.7.5: ^0.8.0 # exit: unused
   glob@>=9.0.0 <=14.0.1: ^14.0.2 # exit: unused
