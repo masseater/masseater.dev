@@ -16,4 +16,4 @@ export const MED_DB_PUBLISHED_PATHS = pipe(
   Arr.join(" or "),
 );
 
-export const MED_DB_STATIC_PATHS = `(${MED_DB_PUBLISHED_PATHS}) or starts_with(http.request.uri.path, "/app/")`;
+export const WITHOUT_PAGE_POLICY = 'not has_key(http.response.headers, "content-security-policy")';
