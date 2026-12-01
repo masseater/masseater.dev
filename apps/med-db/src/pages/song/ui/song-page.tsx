@@ -13,9 +13,9 @@ export const SongPage = (): ReactNode => (
   <PageSections>
     <SongHeader />
     <SongFacts />
-    <DirectUsage />
     <AdjacentSongs />
     <LayeredSongs />
+    <DirectUsage />
     <IndirectUsage />
   </PageSections>
 );
