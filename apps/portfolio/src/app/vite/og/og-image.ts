@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import type { Plugin } from "vite-plus";
 import { parse } from "yaml";
 
-import { categories, entryOgImagePath } from "#/entities/entry/index.server.ts";
+import { categories, categoryDirectory, entryOgImagePath } from "#/entities/entry/index.server.ts";
 import { site } from "#/shared/config/index.ts";
 
 import { cardBackdropElement, cardElement, siteElement } from "./og-card.ts";
@@ -41,7 +41,7 @@ const frontmatterOf = (markdown: string): Option.Option<typeof OgFrontmatter.Typ
   );
 
 const cardOf = (source: Source, { category, name }: File): Effect.Effect<Option.Option<Card>> =>
-  readBytes(source, `content/${category}/${name}`).pipe(
+  readBytes(source, `content/${categoryDirectory[category]}/${name}`).pipe(
     Effect.map((bytes) =>
       pipe(
         frontmatterOf(new TextDecoder().decode(bytes)),
@@ -56,7 +56,9 @@ const cardOf = (source: Source, { category, name }: File): Effect.Effect<Option.
   );
 
 const filesOf = (source: Source, category: Card["category"]): Effect.Effect<readonly File[]> =>
-  Effect.promise(() => source.readdir(`${source.root}/content/${category}`)).pipe(
+  Effect.promise(() =>
+    source.readdir(`${source.root}/content/${categoryDirectory[category]}`),
+  ).pipe(
     Effect.map((names) =>
       pipe(
         names,
