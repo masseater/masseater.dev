@@ -10,7 +10,7 @@ export const DirectUsage = (): ReactNode => {
   return (
     <section className="flex flex-col gap-4">
       <SectionHeading title="この曲が使われた動画" count={direct.length} />
-      <VideoList videos={direct} describe={describeDirect} />
+      <VideoList section="direct" videos={direct} describe={describeDirect} />
     </section>
   );
 };

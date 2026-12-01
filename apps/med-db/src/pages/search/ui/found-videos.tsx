@@ -11,7 +11,7 @@ export const FoundVideos = (): ReactNode => {
   return (
     <section className="flex flex-col gap-4">
       <SectionHeading title="動画" count={videos.length} />
-      <VideoList videos={videos} describe={uploaderOf} />
+      <VideoList section="videos" videos={videos} describe={uploaderOf} />
     </section>
   );
 };

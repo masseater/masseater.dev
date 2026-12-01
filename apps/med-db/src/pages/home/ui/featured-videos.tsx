@@ -14,7 +14,7 @@ export const FeaturedVideos = (): ReactNode => {
   return (
     <section className="flex flex-col gap-4">
       <SectionHeading title="セトリが見られるメドレー" />
-      <VideoList videos={videos} describe={partCount} />
+      <VideoList section="featured" videos={videos} describe={partCount} />
     </section>
   );
 };

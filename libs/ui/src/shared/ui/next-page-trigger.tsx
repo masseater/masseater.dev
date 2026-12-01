@@ -3,6 +3,8 @@ import { constVoid } from "effect/Function";
 import { useCallback } from "react";
 import type { ReactNode, RefCallback } from "react";
 
+const AHEAD = { rootMargin: "0px 0px 100% 0px" } as const;
+
 export const NextPageTrigger = ({ onVisible }: Readonly<{ onVisible: () => void }>): ReactNode => {
   const watch: RefCallback<HTMLDivElement> = useCallback(
     (element) => {
@@ -15,7 +17,7 @@ export const NextPageTrigger = ({ onVisible }: Readonly<{ onVisible: () => void 
         ) {
           onVisible();
         }
-      });
+      }, AHEAD);
       return Option.match(Option.fromNullOr(element), {
         onNone: () => constVoid,
         onSome: (target) => {

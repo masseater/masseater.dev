@@ -12,7 +12,7 @@ export const IndirectUsage = (): ReactNode => {
     Arr.isReadonlyArrayNonEmpty(indirect) && (
       <section className="flex flex-col gap-4">
         <SectionHeading title="引用を経由して使った動画" count={indirect.length} />
-        <VideoList videos={indirect} describe={describeIndirect} />
+        <VideoList section="indirect" videos={indirect} describe={describeIndirect} />
       </section>
     )
   );
