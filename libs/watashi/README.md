@@ -8,22 +8,16 @@ it. Secrets are masked on the local machine first, with
 [h56m](https://www.npmjs.com/package/@r_masseater/h56m). The client also signs
 in and manages API tokens.
 
-It needs Node.js 26 or later. The package is one bundled file whose only
-runtime dependency is the native addon of h56m.
+It needs Node.js 26 or later.
 
 ## Agent skills
 
 The package ships agent skills in `skills/`. Add `permissions: { "@r_masseater/watashi": { skills: true } }` to `pnpm-workspace.yaml` and `vp install` links them into the skill directories of your agents.
 
-| Skill                | When to use                                                           |
-| -------------------- | --------------------------------------------------------------------- |
-| `send-conversations` | Sending Claude Code transcripts to watashi with the CLI or the plugin |
-
 ## As a Claude Code plugin
 
 The package is also the Claude Code plugin `watashi` in the
-[masseater/masseater.dev](https://github.com/masseater/masseater.dev) marketplace. The plugin
-runs `watashi hook stop` when a session stops.
+[masseater/masseater.dev](https://github.com/masseater/masseater.dev) marketplace.
 
 ```sh
 /plugin marketplace add masseater/masseater.dev
