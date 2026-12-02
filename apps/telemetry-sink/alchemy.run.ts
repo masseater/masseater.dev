@@ -1,4 +1,4 @@
-import { D1, R2, Workers } from "@alchemy.run/cloudflare";
+import { R2, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
 import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { RemovalPolicy, Stack } from "alchemy";
@@ -24,7 +24,6 @@ const OTLP_LIMITER = Workers.RateLimit("OTLP_LIMITER", {
 });
 
 const worker = Effect.gen(function* worker() {
-  yield* D1.Database("Usage", {}).pipe(RemovalPolicy.destroy());
   const BUCKET = yield* R2.Bucket("Batches", {
     name: `${PREFIX}batches`,
     lifecycleRules: [
