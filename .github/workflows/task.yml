@@ -47,7 +47,7 @@ jobs:
         with:
           native: "false"
       - if: inputs.credentials != 'root'
-        uses: masseater/ecosystems/.github/shared-actions/credentials@e4489d044394d552044bea8304cf4b497ab68b82
+        uses: masseater/ecosystems/.github/shared-actions/credentials@9231d8593864bbaff5871c9900a772ad2d08186e
       - if: inputs.credentials == 'github'
         run: vp run -r github-token
       - if: inputs.credentials != 'root'
@@ -73,6 +73,6 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: masseater/ecosystems/.github/shared-actions/ci-telemetry@e4489d044394d552044bea8304cf4b497ab68b82
+      - uses: masseater/ecosystems/.github/shared-actions/ci-telemetry@9231d8593864bbaff5871c9900a772ad2d08186e
         with:
           github-token: ${{ github.token }}

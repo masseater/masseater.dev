@@ -1,0 +1,12 @@
+export const STATUS = {
+  ok: 200,
+  created: 201,
+  badRequest: 400,
+  unauthorized: 401,
+  notFound: 404,
+  tooLarge: 413,
+  tooMany: 429,
+  serverError: 500,
+} as const;
+
+export const status = (code: number): Response => new Response("", { status: code });

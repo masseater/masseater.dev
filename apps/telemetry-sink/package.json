@@ -1,0 +1,25 @@
+{
+  "name": "telemetry-sink",
+  "version": "0.0.0",
+  "private": true,
+  "description": "telemetry.masseater.dev, which keeps the telemetry that the mstyle plugin sends from Claude Code sessions.",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "dependencies": {
+    "@r_masseater/masseater-utils": "catalog:",
+    "effect": "catalog:stack"
+  },
+  "devDependencies": {
+    "@alchemy.run/cloudflare": "catalog:stack",
+    "@cloudflare/workers-types": "catalog:",
+    "@effect/vitest": "catalog:",
+    "@masseater.dev/cloudflare-account": "workspace:*",
+    "@types/node": "catalog:",
+    "alchemy": "catalog:stack",
+    "lapse": "workspace:*",
+    "typescript": "catalog:stack",
+    "vite-plus": "catalog:stack"
+  }
+}
