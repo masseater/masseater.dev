@@ -75,7 +75,7 @@ catalog:
   "@r_masseater/intent-book": 0.3.9
   "@r_masseater/masseater-utils": 0.1.9
   "@r_masseater/msch": 0.95.0
-  "@r_masseater/song-format": 0.2.8
+  "@r_masseater/song-format": 0.2.11
   "@discordjs/voice": 0.19.2
   "@snazzah/davey": 0.2.0
   discord.js: 14.28.1
