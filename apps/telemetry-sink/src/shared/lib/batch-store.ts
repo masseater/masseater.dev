@@ -9,7 +9,6 @@ export type Bucket = Readonly<{
 }>;
 
 export type TelemetryBindings = Readonly<{
-  DB: D1Database;
   BUCKET: Bucket;
   LIMITER: Limiter;
   OTLP_LIMITER: Limiter;

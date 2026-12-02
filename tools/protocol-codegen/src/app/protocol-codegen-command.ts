@@ -1,10 +1,10 @@
 import { checkRust, effect2rs } from "@masseater.dev/effect2rs";
+import type { RustOutput } from "@r_masseater/masseater-utils/effect2rs";
 import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Array as Arr, Effect, FileSystem, Path, Schema, String as Str, pipe } from "effect";
 import { Command, Flag } from "effect/cli";
 
 import { csharp, rustOutputs, sts2 } from "#/features/generate-bindings/index.ts";
-import type { RustOutput } from "#/features/generate-bindings/index.ts";
 
 const CSHARP_OUTPUT =
   "../../apps/aredoko-unity/Packages/dev.masseater.aredoko/Editor/Protocol/Protocol.g.cs";
