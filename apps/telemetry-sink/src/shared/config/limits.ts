@@ -9,6 +9,4 @@ export const LIMITS = {
   retentionDays: 120,
   requestsPerMinute: 600,
   otlpPerMinute: 20,
-  usagePointsPerRequest: 2000,
-  usageRowsPerDay: 100_000,
 } as const;

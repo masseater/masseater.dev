@@ -24,7 +24,7 @@ const OTLP_LIMITER = Workers.RateLimit("OTLP_LIMITER", {
 });
 
 const worker = Effect.gen(function* worker() {
-  const DB = yield* D1.Database("Usage", { migrations: "./drizzle" }).pipe(RemovalPolicy.protect());
+  yield* D1.Database("Usage", {}).pipe(RemovalPolicy.destroy());
   const BUCKET = yield* R2.Bucket("Batches", {
     name: `${PREFIX}batches`,
     lifecycleRules: [
@@ -43,7 +43,7 @@ const worker = Effect.gen(function* worker() {
     logpush: true,
     domain: TELEMETRY_HOST,
     workersDev: false,
-    env: { DB, BUCKET, LIMITER, OTLP_LIMITER },
+    env: { BUCKET, LIMITER, OTLP_LIMITER },
   });
 });
 

@@ -1,6 +1,5 @@
 import {
   alchemyTasks,
-  d1Tasks,
   deployCheckedBy,
   rejectsUnauthenticated,
 } from "@masseater.dev/cloudflare-account/run-tasks";
@@ -13,7 +12,6 @@ export default defineConfig({
   run: {
     tasks: {
       ...alchemyTasks,
-      ...d1Tasks,
       "deploy:production": deployCheckedBy({
         stage: "prod",
         checks: [rejectsUnauthenticated(`https://${TELEMETRY_HOST}/v1/batches`)],
