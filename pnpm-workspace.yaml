@@ -113,7 +113,6 @@ catalog:
   vfile: 6.0.3
   simple-git: 4.1.0
   feed: 6.0.0
-  "@yarnpkg/parsers": 3.1.0
   jose: 6.2.18
   srvx: 1.0.8
   "@stefanprobst/rehype-extract-toc": 3.0.0
