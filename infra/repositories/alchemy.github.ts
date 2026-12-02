@@ -49,10 +49,6 @@ const PUBLIC_PROFILES: Readonly<Record<string, Pick<RepositoryProps, "descriptio
     "ai-produced": {
       description: "AI がボカロPと同じ工程を踏んで曲を作れるかを確かめる実験",
     },
-    "cc-jev-teacher": {
-      description:
-        "Claude Code plugin: TypeSafe-judged hooks that make Claude finish the job before it reports",
-    },
     skills: {
       description: "masseater's shared agent skills, installed with the skills CLI",
     },
@@ -65,6 +61,7 @@ const CREATES: readonly string[] = [];
 
 const ARCHIVES: ReadonlySet<string> = new Set([
   "aredoko",
+  "cc-jev-teacher",
   "cdmm",
   "decision-experiments",
   "lint-kit",
