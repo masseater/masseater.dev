@@ -1,4 +1,5 @@
 mod appender;
+mod forwarder;
 mod invoke;
 
 use std::borrow::Cow;
@@ -17,6 +18,7 @@ use tracing_subscriber::filter::{LevelFilter, Targets};
 use tracing_subscriber::layer::SubscriberExt;
 
 use appender::Appender;
+use forwarder::{Destination, Forwarder};
 pub use invoke::traced_commands;
 
 const FOLDER: &str = "telemetry";
@@ -55,12 +57,17 @@ where
         .with_filter(filter)
 }
 
-fn recording(dir: &Path, service: &str) -> std::io::Result<Recording> {
-    let traces = Appender::open(dir, TRACES)?;
+fn recording(
+    dir: &Path,
+    service: &str,
+    destination: Option<&Destination>,
+) -> std::io::Result<Recording> {
+    let forwarder = |signal| destination.map(|to| Forwarder::start(to.clone(), signal));
+    let traces = Appender::open(dir, TRACES, forwarder(TRACES))?;
     Ok(Recording {
         provider: provider(traces.clone(), service),
         screen_traces: traces,
-        screen_logs: Appender::open(dir, LOGS)?,
+        screen_logs: Appender::open(dir, LOGS, forwarder(LOGS))?,
     })
 }
 
@@ -82,6 +89,7 @@ fn start<R: Runtime>(app: &AppHandle<R>) -> Result<(), Box<dyn Error>> {
     let recording = recording(
         &app.path().app_log_dir()?.join(FOLDER),
         &app.config().identifier,
+        forwarder::configured().as_ref(),
     )?;
     install(&recording.provider)?;
     app.manage(recording);
@@ -169,7 +177,7 @@ mod tests {
     #[test]
     fn leaves_the_log_logger_to_the_log_plugin() {
         let dir = tempfile::tempdir().unwrap();
-        let recording = recording(dir.path(), "app.test").unwrap();
+        let recording = recording(dir.path(), "app.test", None).unwrap();
         install(&recording.provider).unwrap();
         assert!(tauri_plugin_log::log::set_boxed_logger(Box::new(Silent)).is_ok());
     }
@@ -177,7 +185,7 @@ mod tests {
     #[test]
     fn writes_spans_from_the_app_and_its_tauri_runtime_to_the_trace_file() {
         let dir = tempfile::tempdir().unwrap();
-        let recording = recording(dir.path(), "app.test").unwrap();
+        let recording = recording(dir.path(), "app.test", None).unwrap();
         let subscriber = tracing_subscriber::registry().with(spans(&recording.provider));
         tracing::subscriber::with_default(subscriber, || {
             tracing::info_span!("job").in_scope(|| {});
@@ -200,7 +208,7 @@ mod tests {
     #[test]
     fn keeps_screen_logs_apart_from_traces_and_refuses_other_paths() {
         let dir = tempfile::tempdir().unwrap();
-        let recording = recording(dir.path(), "app.test").unwrap();
+        let recording = recording(dir.path(), "app.test", None).unwrap();
         recording
             .screen("/v1/logs")
             .unwrap()

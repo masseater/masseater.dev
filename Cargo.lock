@@ -2206,6 +2206,7 @@ dependencies = [
  "tracing",
  "tracing-opentelemetry",
  "tracing-subscriber",
+ "ureq",
  "url",
 ]
 

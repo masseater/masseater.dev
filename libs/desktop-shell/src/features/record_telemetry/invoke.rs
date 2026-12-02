@@ -59,7 +59,7 @@ mod tests {
     #[test]
     fn continues_the_trace_the_screen_sent_with_the_command() {
         let dir = tempfile::tempdir().unwrap();
-        let recording = recording(dir.path(), "app.test").unwrap();
+        let recording = recording(dir.path(), "app.test", None).unwrap();
         let subscriber = tracing_subscriber::registry().with(spans(&recording.provider));
         let mut headers = HeaderMap::new();
         headers.insert(
