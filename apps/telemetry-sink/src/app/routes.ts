@@ -3,6 +3,7 @@ import { Effect, Option, pipe } from "effect";
 import { admits } from "#/features/admit-key/index.ts";
 import { putBatch } from "#/features/keep-batches/index.ts";
 import { putOtlp } from "#/features/keep-otlp/index.ts";
+import { tallyUsage } from "#/features/tally-usage/index.ts";
 import { KeyDigest } from "#/shared/config/index.ts";
 import { BatchStore } from "#/shared/lib/batch-store.ts";
 import { STATUS, status } from "#/shared/lib/responses.ts";
@@ -23,6 +24,18 @@ const groupsOf = (pattern: RegExp, path: string): Option.Option<Record<string, s
 const answer = (code: number): Handled => Effect.succeed(status(code));
 
 const OTLP_CALLER = "otlp";
+const METRICS = "metrics";
+
+const keptAndTallied = Effect.fn("routes.keptAndTallied")(function* keptAndTallied(
+  request: Request,
+) {
+  const copy = request.clone();
+  const response = yield* putOtlp(request, METRICS);
+  if (response.status === STATUS.ok) {
+    yield* tallyUsage(copy);
+  }
+  return response;
+});
 
 const exported = Effect.fn("routes.exported")(function* exported(request: Request, signal: string) {
   const { OTLP_LIMITER } = yield* BatchStore;
@@ -30,7 +43,10 @@ const exported = Effect.fn("routes.exported")(function* exported(request: Reques
   if (!outcome.success) {
     return status(STATUS.tooMany);
   }
-  return yield* putOtlp(request, signal);
+  if (signal !== METRICS || request.headers.has("content-encoding")) {
+    return yield* putOtlp(request, signal);
+  }
+  return yield* keptAndTallied(request);
 });
 
 const otlp = (request: Request): Option.Option<Handled> =>
