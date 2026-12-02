@@ -2,7 +2,7 @@ import { INPUT_CLASS } from "@masseater.dev/ui/input-class";
 import { NATIVE_SELECT_CLASS } from "@masseater.dev/ui/native-select-class";
 import type { ReactNode } from "react";
 
-import { Shot } from "./shot.tsx";
+import { Shot } from "./shot.test.support.tsx";
 
 const OPTION = "A select option";
 

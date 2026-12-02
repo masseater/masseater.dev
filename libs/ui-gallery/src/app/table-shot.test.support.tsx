@@ -1,9 +1,9 @@
 import { Array as Arr, pipe } from "effect";
 import type { ReactNode } from "react";
 
-import { Labeled } from "./labeled.tsx";
-import { SampleTable } from "./sample-table.tsx";
-import { Shot } from "./shot.tsx";
+import { Labeled } from "./labeled.test.support.tsx";
+import { SampleTable } from "./sample-table.test.support.tsx";
+import { Shot } from "./shot.test.support.tsx";
 
 const VARIANTS = ["plain", "tinted", "ruled", "compact"] as const;
 

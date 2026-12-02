@@ -2,8 +2,8 @@ import { Heading } from "@masseater.dev/ui/heading";
 import { Array as Arr, pipe } from "effect";
 import type { ReactNode } from "react";
 
-import { Labeled } from "./labeled.tsx";
-import { Shot } from "./shot.tsx";
+import { Labeled } from "./labeled.test.support.tsx";
+import { Shot } from "./shot.test.support.tsx";
 
 const SAMPLES = [
   { variant: "marked", count: 12, title: "Latest" },

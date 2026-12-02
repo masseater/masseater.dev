@@ -7,9 +7,9 @@ import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";
 import { page } from "vite-plus/test/browser";
 
-import { SHOTS } from "./gallery.ts";
+import { SHOTS } from "./gallery.test.support.ts";
 
-import styles from "./styles.css?inline";
+import styles from "./styles.test.support.css?inline";
 
 type Mounted = Readonly<{ style: HTMLStyleElement; host: HTMLElement; root: Root }>;
 

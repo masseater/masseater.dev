@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
-import { ButtonRow } from "./button-row.tsx";
-import type { ButtonSample } from "./button-row.tsx";
-import { LinkButton } from "./link-button.tsx";
-import { Shot } from "./shot.tsx";
+import { ButtonRow } from "./button-row.test.support.tsx";
+import type { ButtonSample } from "./button-row.test.support.tsx";
+import { LinkButton } from "./link-button.test.support.tsx";
+import { Shot } from "./shot.test.support.tsx";
 
 const VARIANTS: readonly ButtonSample[] = [
   { label: "Save" },

@@ -1,9 +1,9 @@
 import { PageFooter } from "@masseater.dev/ui/page-footer";
 import type { ReactNode } from "react";
 
-import { FooterLinks } from "./footer-links.tsx";
-import { Labeled } from "./labeled.tsx";
-import { Shot } from "./shot.tsx";
+import { FooterLinks } from "./footer-links.test.support.tsx";
+import { Labeled } from "./labeled.test.support.tsx";
+import { Shot } from "./shot.test.support.tsx";
 
 const RULE = "Site name, what the site is";
 const CREDIT = "Illustration by someone";

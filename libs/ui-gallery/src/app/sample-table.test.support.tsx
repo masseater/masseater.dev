@@ -3,8 +3,8 @@ import type { TableHeadVariant } from "@masseater.dev/ui/table";
 import { Array as Arr, pipe } from "effect";
 import type { ReactNode } from "react";
 
-import { SampleRow } from "./sample-row.tsx";
-import type { Sample } from "./sample-row.tsx";
+import { SampleRow } from "./sample-row.test.support.tsx";
+import type { Sample } from "./sample-row.test.support.tsx";
 
 const COLUMNS = [{ label: "Name" }, { label: "Kind" }, { label: "Count", className: "text-right" }];
 

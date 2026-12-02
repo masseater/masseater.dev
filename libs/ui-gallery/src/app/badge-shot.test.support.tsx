@@ -2,7 +2,7 @@ import { badgeOf } from "@masseater.dev/ui/badge";
 import { Array as Arr, pipe } from "effect";
 import type { ReactNode } from "react";
 
-import { Shot } from "./shot.tsx";
+import { Shot } from "./shot.test.support.tsx";
 
 const Badge = badgeOf({
   base: "inline-flex w-fit shrink-0 items-center rounded-full border border-transparent px-2 py-0.5 text-xs font-bold whitespace-nowrap",

@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
-import { BarHeader } from "./bar-header.tsx";
-import { Labeled } from "./labeled.tsx";
-import { Shot } from "./shot.tsx";
-import { StackedHeader } from "./stacked-header.tsx";
+import { BarHeader } from "./bar-header.test.support.tsx";
+import { Labeled } from "./labeled.test.support.tsx";
+import { Shot } from "./shot.test.support.tsx";
+import { StackedHeader } from "./stacked-header.test.support.tsx";
 
 export const PageHeaderShot = (): ReactNode => (
   <Shot width="w-180">
