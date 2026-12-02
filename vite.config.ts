@@ -12,6 +12,7 @@ const workspace = await workspaceSettings({
 
 const repository = repositoryConfig({
   workspace,
+  usage: { endpoint: "https://telemetry.masseater.dev" },
   overrides: [{ files: [...workspace.lint.deployEntries], rules: tracedRules }],
   textlint: {
     properNouns: [
