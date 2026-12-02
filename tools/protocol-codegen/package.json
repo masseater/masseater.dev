@@ -9,7 +9,6 @@
   },
   "dependencies": {
     "@masseater.dev/aredoko-protocol": "workspace:*",
-    "@masseater.dev/effect2rs": "workspace:*",
     "@masseater.dev/media-notes-protocol": "workspace:*",
     "@masseater.dev/shirushi-protocol": "workspace:*",
     "@masseater.dev/sts2-protocol": "workspace:*",

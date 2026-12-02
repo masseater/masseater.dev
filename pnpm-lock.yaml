@@ -5207,9 +5207,6 @@ importers:
       '@masseater.dev/aredoko-protocol':
         specifier: workspace:*
         version: link:../../libs/aredoko-protocol
-      '@masseater.dev/effect2rs':
-        specifier: workspace:*
-        version: link:../../libs/effect2rs
       '@masseater.dev/media-notes-protocol':
         specifier: workspace:*
         version: link:../../libs/media-notes-protocol
