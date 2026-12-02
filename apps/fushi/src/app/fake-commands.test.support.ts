@@ -1,45 +1,44 @@
-import { mockIPC } from "@tauri-apps/api/mocks";
-import { Option, Record as Rec, Schema, pipe } from "effect";
+import { Effect, Option } from "effect";
+import { vi } from "vite-plus/test";
 
 export type FakeDisk = Readonly<{
-  saved: () => Option.Option<string>;
-  exported: () => Option.Option<string>;
+  saved: Effect.Effect<Option.Option<string>>;
+  exported: () => Option.Option<Blob>;
 }>;
 
-const isSaved = Schema.is(Schema.Struct({ json: Schema.String }));
+const LIBRARY = "library.json";
 
-const NOTHING = Option.getOrNull(Option.none<string>());
+const FAKE_URL = "blob:fake";
 
-type Handler = (payload: unknown) => unknown;
+const root = Effect.promise(() => navigator.storage.getDirectory());
 
-export const fakeCommands = (): FakeDisk => {
-  const disk = { library: Option.none<string>(), preset: Option.none<string>() };
-  const handlers: Readonly<Record<string, Handler>> = {
-    load_library: () => Option.getOrNull(disk.library),
-    save_library: (payload) => {
-      if (isSaved(payload)) {
-        disk.library = Option.some(payload.json);
-      }
-      return NOTHING;
-    },
-    export_preset: (payload) => {
-      if (isSaved(payload)) {
-        disk.preset = Option.some(payload.json);
-      }
-      return true;
-    },
-    list_baselines: () => [],
-  };
-  mockIPC((command, payload) =>
-    pipe(
-      Rec.get(handlers, command),
-      Option.match({
-        onNone: () => {
-          throw new Error(`unexpected command ${command}`);
-        },
-        onSome: (handler) => handler(payload),
-      }),
-    ),
+const saved = Effect.gen(function* saved() {
+  const directory = yield* root;
+  const names = yield* Effect.promise(() => Array.fromAsync(directory.keys()));
+  if (!names.includes(LIBRARY)) {
+    return Option.none<string>();
+  }
+  const handle = yield* Effect.promise(() => directory.getFileHandle(LIBRARY));
+  const file = yield* Effect.promise(() => handle.getFile());
+  const text = yield* Effect.promise(() => file.text());
+  return Option.some(text);
+});
+
+export const fakeCommands = Effect.gen(function* fakeCommands() {
+  const directory = yield* root;
+  const names = yield* Effect.promise(() => Array.fromAsync(directory.keys()));
+  yield* Effect.forEach(
+    names,
+    (name) => Effect.promise(() => directory.removeEntry(name, { recursive: true })),
+    { concurrency: 1, discard: true },
   );
-  return { saved: () => disk.library, exported: () => disk.preset };
-};
+  const disk = { preset: Option.none<Blob>() };
+  vi.spyOn(URL, "createObjectURL").mockImplementation((blob): string => {
+    if (blob instanceof Blob) {
+      disk.preset = Option.some(blob);
+    }
+    return FAKE_URL;
+  });
+  vi.spyOn(HTMLAnchorElement.prototype, "click").mockReturnValue();
+  return { saved, exported: (): Option.Option<Blob> => disk.preset } satisfies FakeDisk;
+});

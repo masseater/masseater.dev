@@ -1,7 +1,4 @@
-import { Effect, Option, Schema } from "effect";
-
-import { commands } from "./generated/bindings.ts";
-import type { Failure } from "./generated/bindings.ts";
+import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
 
 const taggedError = Schema.TaggedError;
 
@@ -11,44 +8,136 @@ export class CommandFailed extends taggedError<CommandFailed, { readonly brand: 
   { identifier: "CommandFailed" },
 ) {}
 
-type Answer<Value> =
-  | Readonly<{ status: "ok"; data: Value }>
-  | Readonly<{ status: "error"; error: Readonly<Failure> }>;
+const LIBRARY = "library.json";
 
-const answered = <Value>(answer: Answer<Value>): Effect.Effect<Value, CommandFailed> => {
-  if (answer.status === "ok") {
-    return Effect.succeed(answer.data);
-  }
-  return Effect.fail(CommandFailed.make({ message: answer.error.message }));
-};
+const TABLES = "chordonomicon";
 
-const invoked = <Value>(call: () => Promise<Answer<Value>>): Effect.Effect<Value, CommandFailed> =>
+const TABLE_EXTENSION = ".json";
+
+const TABLE_NAME = /^(?<name>[a-z0-9-]+)\.json$/iu;
+
+const attempt = <Value>(run: () => Promise<Value>): Effect.Effect<Value, CommandFailed> =>
   Effect.tryPromise({
-    try: call,
+    try: run,
     catch: (cause) => CommandFailed.make({ message: String(cause) }),
-  }).pipe(Effect.flatMap(answered));
+  });
+
+const root = attempt(() => navigator.storage.getDirectory());
+
+const tables = root.pipe(
+  Effect.flatMap((directory) =>
+    attempt(() => directory.getDirectoryHandle(TABLES, { create: true })),
+  ),
+);
+
+const readText = Effect.fnUntraced(function* readText(handle: FileSystemFileHandle) {
+  const file = yield* attempt(() => handle.getFile());
+  return yield* attempt(() => file.text());
+});
+
+const writeText = Effect.fnUntraced(function* writeText(
+  directory: FileSystemDirectoryHandle,
+  name: string,
+  text: string,
+) {
+  const handle = yield* attempt(() => directory.getFileHandle(name, { create: true }));
+  const writable = yield* attempt(() => handle.createWritable());
+  yield* attempt(() => writable.write(text));
+  yield* attempt(() => writable.close());
+});
+
+const fileNamesIn = (
+  directory: FileSystemDirectoryHandle,
+): Effect.Effect<readonly string[], CommandFailed> =>
+  attempt(() => Array.fromAsync(directory.keys()));
+
+const fileIn = Effect.fnUntraced(function* fileIn(
+  directory: FileSystemDirectoryHandle,
+  name: string,
+) {
+  const names = yield* fileNamesIn(directory);
+  if (!Arr.contains(names, name)) {
+    return Option.none<FileSystemFileHandle>();
+  }
+  const handle = yield* attempt(() => directory.getFileHandle(name));
+  return Option.some(handle);
+});
 
 /** @internal */
-export const fetchLibraryText: Effect.Effect<Option.Option<string>, CommandFailed> = invoked(() =>
-  commands.loadLibrary(),
-).pipe(Effect.map(Option.fromNullishOr));
+export const fetchLibraryText: Effect.Effect<Option.Option<string>, CommandFailed> = Effect.gen(
+  function* fetchLibraryText() {
+    const directory = yield* root;
+    const handle = yield* fileIn(directory, LIBRARY);
+    return yield* Option.match(handle, {
+      onNone: () => Effect.succeedNone,
+      onSome: (found) => Effect.asSome(readText(found)),
+    });
+  },
+);
 
 /** @internal */
 export const saveLibraryText = (json: string): Effect.Effect<void, CommandFailed> =>
-  invoked(() => commands.saveLibrary(json)).pipe(Effect.asVoid);
+  root.pipe(Effect.flatMap((directory) => writeText(directory, LIBRARY, json)));
+
+const tableNameOf = (file: string): Option.Option<string> =>
+  pipe(
+    Option.fromNullishOr(TABLE_NAME.exec(file)),
+    Option.flatMapNullishOr((found) => found.groups),
+    Option.flatMapNullishOr((groups) => groups["name"]),
+  );
 
 /** @internal */
-export const fetchBaselines: Effect.Effect<readonly string[], CommandFailed> = invoked(() =>
-  commands.listBaselines(),
+export const fetchBaselines: Effect.Effect<readonly string[], CommandFailed> = tables.pipe(
+  Effect.flatMap(fileNamesIn),
+  Effect.map((files) => pipe(files, Arr.map(tableNameOf), Arr.getSomes)),
+  Effect.map((names) => Arr.sort(names, Str.Order)),
 );
 
 /** @internal */
 export const fetchBaselineText = (name: string): Effect.Effect<string, CommandFailed> =>
-  invoked(() => commands.readBaseline(name));
+  Option.match(tableNameOf(`${name}${TABLE_EXTENSION}`), {
+    onNone: () => Effect.fail(CommandFailed.make({ message: `${name} is not a baseline name` })),
+    onSome: (table) =>
+      tables.pipe(
+        Effect.flatMap((directory) =>
+          attempt(() => directory.getFileHandle(`${table}${TABLE_EXTENSION}`)),
+        ),
+        Effect.flatMap(readText),
+      ),
+  });
+
+const copyTable = Effect.fnUntraced(function* copyTable(
+  target: FileSystemDirectoryHandle,
+  file: File,
+) {
+  const text = yield* attempt(() => file.text());
+  yield* writeText(target, file.name, text);
+});
+
+const isTable = (file: File): boolean => Option.isSome(tableNameOf(file.name));
+
+/** @internal */
+export const importBaselines = Effect.fnUntraced(function* importBaselines(files: readonly File[]) {
+  const chosen = pipe(files, Arr.filter(isTable));
+  const directory = yield* tables;
+  yield* Effect.forEach(chosen, (file) => copyTable(directory, file), {
+    concurrency: 1,
+    discard: true,
+  });
+  return Arr.length(chosen);
+});
 
 /** @internal */
 export const savePresetText = ({
   name,
   json,
 }: Readonly<{ name: string; json: string }>): Effect.Effect<boolean, CommandFailed> =>
-  invoked(() => commands.exportPreset(name, json));
+  Effect.sync(() => {
+    const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${name}${TABLE_EXTENSION}`;
+    link.click();
+    URL.revokeObjectURL(url);
+    return true;
+  });

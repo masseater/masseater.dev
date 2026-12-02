@@ -16,4 +16,4 @@ export {
 export type { Aim, Change, Judgment, Library, Song, Style } from "./model/library.ts";
 /** @internal */
 export { changed, libraryAtom } from "./model/store.ts";
-export { useBaselines, useChange, useLibrary } from "./model/store.ts";
+export { useBaselines, useChange, useImportBaselines, useLibrary } from "./model/store.ts";

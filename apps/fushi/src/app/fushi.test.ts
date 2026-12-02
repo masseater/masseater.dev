@@ -44,13 +44,15 @@ const exportPreset = Effect.fnUntraced(function* steps(disk: FakeDisk) {
   yield* act(() => userEvent.click(page.getByRole("link", { name: "癖", exact: true })));
   yield* act(() => userEvent.click(page.getByRole("button", { name: "i68 プリセットを書き出す" })));
   yield* act(() => expect.poll(() => Option.isSome(disk.exported())).toBe(true));
-  return yield* decodeRules(Option.getOrElse(disk.exported(), () => ""));
+  const blob = Option.getOrElse(disk.exported(), () => new Blob());
+  const text = yield* Effect.promise(() => blob.text());
+  return yield* decodeRules(text);
 });
 
 describe("fushi", () => {
   it.live("imports songs and shows their timeline", () =>
     Effect.gen(function* test() {
-      fakeCommands();
+      yield* fakeCommands;
       yield* mount;
       yield* importSongs;
       yield* act(() => userEvent.click(page.getByRole("link", { name: "夜明け" })));
@@ -61,7 +63,7 @@ describe("fushi", () => {
 
   it.live("keeps a habit as a rule under a new aim and saves it", () =>
     Effect.gen(function* test() {
-      const disk = fakeCommands();
+      const disk = yield* fakeCommands;
       yield* mount;
       yield* importSongs;
       yield* act(() => userEvent.click(page.getByRole("link", { name: "癖の候補を判定する" })));
@@ -69,13 +71,14 @@ describe("fushi", () => {
       yield* visible(page.getByText("2 / 2 曲"));
       yield* keepUnderNewAim;
       yield* seeRuleUnderAim;
-      expect(Option.getOrElse(disk.saved(), () => "")).toContain("解決を遅らせる");
+      const saved = yield* disk.saved;
+      expect(Option.getOrElse(saved, () => "")).toContain("解決を遅らせる");
     }),
   );
 
   it.live("exports the kept habit as an i68 preset", () =>
     Effect.gen(function* test() {
-      const disk = fakeCommands();
+      const disk = yield* fakeCommands;
       yield* mount;
       yield* importSongs;
       yield* act(() => userEvent.click(page.getByRole("link", { name: "癖の候補を判定する" })));
