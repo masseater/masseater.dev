@@ -8,8 +8,6 @@ import { usageCountsOf } from "#/features/tally-usage/model/points.ts";
 import { LIMITS } from "#/shared/config/index.ts";
 import { BatchStore } from "#/shared/lib/batch-store.ts";
 
-const dayOf = (time: DateTime.Utc): string => DateTime.formatIsoDateUtc(time);
-
 const kept = Effect.fn("tallyUsage.kept")(function* kept(
   db: DrizzleD1Database,
   counts: Arr.NonEmptyReadonlyArray<UsageCount>,
@@ -24,7 +22,7 @@ const kept = Effect.fn("tallyUsage.kept")(function* kept(
 
 const counted = Effect.fn("tallyUsage.counted")(function* counted(text: string) {
   const now = yield* DateTime.now;
-  const counts = usageCountsOf(dayOf(now))(text);
+  const counts = usageCountsOf(DateTime.formatIsoDateUtc(now))(text);
   if (!Arr.isReadonlyArrayNonEmpty(counts) || counts.length > LIMITS.usagePointsPerRequest) {
     return yield* Effect.logDebug("telemetry.usage_skipped", counts.length);
   }
@@ -32,7 +30,7 @@ const counted = Effect.fn("tallyUsage.counted")(function* counted(text: string) 
   const db = drizzle(DB);
   yield* kept(db, counts);
   const oldest = DateTime.subtract(now, { days: LIMITS.retentionDays });
-  return yield* forgetBefore(db, dayOf(oldest));
+  return yield* forgetBefore(db, DateTime.formatIsoDateUtc(oldest));
 });
 
 export type Readable = Readonly<{ text: () => Promise<string> }>;
