@@ -17,8 +17,9 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
     prompt: promptOf({
       purpose:
         "持ち主の全リポジトリで、各リポジトリの検査では見つからない問題を毎日見つけ、直せるスレッドに届ける。",
-      sources: "repo-audit スキルの daily-check ユースケースと、それぞれが指す情報源。",
-      work: "repo-audit スキルの daily-check ユースケースを実行する。daily-check の下の検査は名前順にすべて実行する。",
+      sources:
+        "mstyle スキルの methods/repo-audit/usecases/daily-check.md と、それぞれが指す情報源。",
+      work: "mstyle スキルの playbooks/audit.md に従い、methods/repo-audit/usecases/daily-check.md を実行する。daily-check の下の検査は名前順にすべて実行する。",
       report:
         "日本語 2000 字以内の報告を、このスレッドとコーディネーターに同じ文面で送る。何も見つからなければ 1 行にする。",
       done: "報告を送り、この実行で開いた PR がすべてマージかクローズされ、このスレッドが resolve されている。",
@@ -35,7 +36,7 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
       purpose:
         "持ち主の個人 org 配下の全リポジトリで、浮いている PR と依存の更新 PR を、マージとリリースまで片付ける。",
       sources: "持ち主の個人 org 配下の全リポジトリの、開いている PR。",
-      work: "repo-conventions スキルの update-dependencies ユースケースを実行する。",
+      work: "mstyle スキルの playbooks/update-dependencies.md を実行する。",
       report: "マージ・リリースした PR と、残した PR とその理由を、このスレッドに日本語で書く。",
       done: "浮いている PR と更新 PR がすべてマージとリリースを終えるか、残した理由が報告に書かれ、このスレッドが resolve されている。",
     }),
@@ -85,7 +86,7 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
       purpose:
         "プロジェクトメモリの知識を、外す条件を満たしたものから次の置き場所へ移し、持ち主の決定を 1 つも失わない。",
       sources: "プロジェクトメモリの MEMORY.md と、そこからリンクされたノート。",
-      work: "knowledge-placement スキルの promote ユースケースを実行する。",
+      work: "mstyle スキルの methods/knowledge-placement/usecases/promote.md を実行する。",
       report:
         "移したエントリ、消したエントリ、残したエントリを、このスレッドに 1 行で書く。コーディネーターには送らない。",
       done: "次の置き場所か外す条件のないエントリが無く、このスレッドが resolve されている。",
@@ -136,7 +137,7 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
       purpose:
         "スキル、検査、定期タスク、フック、ワークフローの全体から、守っているものを失わずに消せるものとまとめられるものを見つける。",
       sources: "main にある各仕組みの今の姿。前回の実行以降に足されたものから先に読む。",
-      work: "repo-audit スキルの simplify-mechanisms ユースケースを実行する。",
+      work: "mstyle スキルの playbooks/simplify.md に従い、methods/repo-audit/usecases/simplify-mechanisms.md を実行する。",
       report:
         "見つけたものをすべて 1 件ずつ、日本語 2000 字以内でコーディネーターに送る。このスレッドには、見つけたものか、何も簡単にできなかったことを 1 行で書く。",
       done: "見つけたものがすべて根拠とともにコーディネーターに届き、このスレッドが resolve されている。",
