@@ -25,7 +25,6 @@
     "@tailwindcss/vite": "catalog:",
     "alchemy": "catalog:stack",
     "effect": "catalog:stack",
-    "node-html-parser": "catalog:",
     "security-headers": "workspace:*",
     "sitemap": "catalog:",
     "vite-plus": "catalog:stack"

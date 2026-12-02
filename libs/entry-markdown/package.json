@@ -26,7 +26,6 @@
     "@shikijs/rehype": "catalog:",
     "@stefanprobst/rehype-extract-toc": "catalog:",
     "effect": "catalog:stack",
-    "radix-ui": "catalog:stack",
     "rehype-slug": "catalog:",
     "remark-frontmatter": "catalog:",
     "remark-gfm": "catalog:",

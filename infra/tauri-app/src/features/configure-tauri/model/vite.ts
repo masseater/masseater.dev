@@ -20,7 +20,7 @@ export const tauriAppTasks = ({
   screen: { command: "vp build" },
 });
 
-type Task = NonNullable<NonNullable<UserConfig["run"]>["tasks"]>[string];
+export type Task = NonNullable<NonNullable<UserConfig["run"]>["tasks"]>[string];
 
 export const tauriCargoTest = ({
   crate,

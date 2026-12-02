@@ -34,7 +34,6 @@
   },
   "dependencies": {
     "@fontsource-variable/roboto-flex": "catalog:",
-    "@paper-design/shaders-react": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
