@@ -209,7 +209,7 @@ jobs:
           pattern: native@*
           path: ${{ fromJSON(needs.plan.outputs.plan).directory }}/native
           merge-multiple: true
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@e4489d044394d552044bea8304cf4b497ab68b82
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@9231d8593864bbaff5871c9900a772ad2d08186e
         with:
           only: npm
       - run: vp exec msch-publish npm "$DIRECTORY"
@@ -241,7 +241,7 @@ jobs:
           pattern: release@*
           path: ${{ fromJSON(needs.plan.outputs.plan).directory }}/release-assets
           merge-multiple: true
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@e4489d044394d552044bea8304cf4b497ab68b82
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@9231d8593864bbaff5871c9900a772ad2d08186e
       - id: release
         run: vp exec msch-publish release "$DIRECTORY"
         env:
@@ -277,6 +277,6 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: masseater/ecosystems/.github/shared-actions/ci-telemetry@e4489d044394d552044bea8304cf4b497ab68b82
+      - uses: masseater/ecosystems/.github/shared-actions/ci-telemetry@9231d8593864bbaff5871c9900a772ad2d08186e
         with:
           github-token: ${{ github.token }}
