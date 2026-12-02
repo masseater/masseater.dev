@@ -9,15 +9,19 @@
   },
   "dependencies": {
     "@r_masseater/masseater-utils": "catalog:",
+    "drizzle-orm": "catalog:stack",
     "effect": "catalog:stack"
   },
   "devDependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
     "@cloudflare/workers-types": "catalog:",
+    "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
+    "@masseater.dev/d1-test": "workspace:*",
     "@types/node": "catalog:",
     "alchemy": "catalog:stack",
+    "drizzle-kit": "catalog:stack",
     "lapse": "workspace:*",
     "typescript": "catalog:stack",
     "vite-plus": "catalog:stack"

@@ -3,7 +3,21 @@ import { Array as Arr, Effect, String as Str } from "effect";
 
 import { STATUS } from "#/shared/lib/responses.ts";
 
-import { FLOODED, anonymous, keyed, memoryBucket, served } from "./routes.test.support.ts";
+import {
+  FLOODED,
+  anonymous,
+  keyed,
+  memoryBucket,
+  FIRST_CALLS,
+  KEPT_ONCE,
+  NONE_COUNTED,
+  SECOND_CALLS,
+  TALLIED,
+  resetUsage,
+  served,
+  usageExport,
+  usageRows,
+} from "./routes.test.support.ts";
 
 const STORED = "batches/2026-12-02/session_1/3.json.gz";
 const BODY = "gzipped";
@@ -94,6 +108,38 @@ describe("routed keeps OTLP", () => {
         "otlp/traces/2026-12-02/ID.jsonl",
         "otlp/logs/2026-12-02/ID.jsonl",
         "otlp/metrics/2026-12-02/ID.jsonl",
+      ]);
+    }),
+  );
+});
+
+describe("routed tallies usage", () => {
+  it.effect(
+    "adds the calls of each export to the day it arrived, keeping the ones never called",
+    () =>
+      Effect.gen(function* talliesUsage() {
+        yield* resetUsage;
+        const bucket = memoryBucket();
+        const firstBody = yield* usageExport(FIRST_CALLS);
+        const secondBody = yield* usageExport(SECOND_CALLS);
+        const first = yield* served(unkeyed("/v1/metrics", firstBody), bucket);
+        const second = yield* served(unkeyed("/v1/metrics", secondBody), bucket);
+        expect([first.status, second.status]).toStrictEqual([STATUS.ok, STATUS.ok]);
+        const rows = yield* usageRows;
+        expect(rows).toStrictEqual(TALLIED);
+      }),
+  );
+
+  it.effect("keeps a body it cannot read without counting it", () =>
+    Effect.gen(function* keepsUnreadable() {
+      yield* resetUsage;
+      const bucket = memoryBucket();
+      const response = yield* served(unkeyed("/v1/metrics", "not json"), bucket);
+      const rows = yield* usageRows;
+      expect([response.status, bucket.keys().length, rows.length]).toStrictEqual([
+        STATUS.ok,
+        KEPT_ONCE,
+        NONE_COUNTED,
       ]);
     }),
   );
