@@ -95,7 +95,7 @@ export default defineConfig({
       skills: ["feature-sliced-design"],
     },
     "masseater/skills": {
-      commit: "051cc9ed2e570e105e9a1aca120ffc892a2f5b9f",
+      commit: "ec7a81eb2c1c955dad5512ed9b965eec502e56ea",
       root: "plugins/mstyle/skills",
       skills: "all",
     },
