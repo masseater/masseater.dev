@@ -21,7 +21,7 @@ published: true
 
 ![グリッチの例](https://upload.wikimedia.org/wikipedia/commons/6/6d/Kodak_Moment_%282013%29_sample_animation.gif)
 
-画像: [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Kodak_Moment_(2013)_sample_animation.gif>)（Michaelbetancourt、CC BY-SA 3.0）
+画像は [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Kodak_Moment_(2013)_sample_animation.gif>) から引用した。作者は Michaelbetancourt で、ライセンスは CC BY-SA 3.0 である。
 
 データの破損やデコードの誤りをわざと見せる。参考: [グリッチアート](https://en.wikipedia.org/wiki/Glitch_art)。
 
@@ -41,7 +41,7 @@ published: true
 
 ::youtube[DATABENDING - GLITCH ART]{id="knMx9vUbZiQ"}
 
-JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の jpegs](https://en.wikipedia.org/wiki/Thomas_Ruff)、[圧縮アーティファクト](https://en.wikipedia.org/wiki/Compression_artifact)。
+JPEG のブロックノイズを拡大して見せる。参考にしたのは [Thomas Ruff の jpegs](https://en.wikipedia.org/wiki/Thomas_Ruff)、[圧縮アーティファクト](https://en.wikipedia.org/wiki/Compression_artifact) である。
 
 ### モザイク・ピクセル化
 
@@ -49,7 +49,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![モザイク・ピクセル化の例](https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Photo_with_pixelized_face.jpg/960px-Photo_with_pixelized_face.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Photo_with_pixelized_face.jpg)（Adam Jones、CC BY-SA 2.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Photo_with_pixelized_face.jpg) から引用した。作者は Adam Jones で、ライセンスは CC BY-SA 2.0 である。
 
 画素を粗くして、伏せ字や 8bit 風に見せる。参考: [Pixelization](https://en.wikipedia.org/wiki/Pixelization)。
 
@@ -57,7 +57,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ::youtube[How to Create the Retro VHS Look in Davinci Resolve 19 - Tutorial]{id="--4SD5FCxQU"}
 
-走査線、トラッキングノイズ、色のにじみで古いビデオにする。参考: [ヴェイパーウェイヴ](https://en.wikipedia.org/wiki/Vaporwave)、[アナログホラー](https://en.wikipedia.org/wiki/Analog_horror)。
+走査線、トラッキングノイズ、色のにじみで古いビデオにする。参考にしたのは [ヴェイパーウェイヴ](https://en.wikipedia.org/wiki/Vaporwave)、[アナログホラー](https://en.wikipedia.org/wiki/Analog_horror) である。
 
 ### フィルムグレイン・傷
 
@@ -65,7 +65,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![フィルムグレイン・傷の例](https://upload.wikimedia.org/wikipedia/commons/f/f8/Film_Grain.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Film_Grain.jpg)（Robert James Wallace、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Film_Grain.jpg) から引用した。作者は Robert James Wallace で、ライセンスはパブリックドメインである。
 
 粒子や傷、ゴミを重ねてフィルムの質感にする。参考: [Film grain](https://en.wikipedia.org/wiki/Film_grain)。
 
@@ -75,7 +75,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![ライトリーク・フィルムバーンの例](https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Light_leak_-_Brandanschlag_solingen_1993.jpg/960px-Light_leak_-_Brandanschlag_solingen_1993.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Light_leak_-_Brandanschlag_solingen_1993.jpg)（Sir James、CC BY-SA 2.0 de）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Light_leak_-_Brandanschlag_solingen_1993.jpg) から引用した。作者は Sir James で、ライセンスは CC BY-SA 2.0 de である。
 
 光漏れや焼けを重ね、場面の切れ目を温かく見せる。参考: [Light leak](https://en.wikipedia.org/wiki/Light_leak)。
 
@@ -97,9 +97,9 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![ハーフトーンの例](https://upload.wikimedia.org/wikipedia/commons/1/10/Halftoning_introduction.svg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Halftoning_introduction.svg)（Slippens、McSush、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Halftoning_introduction.svg) から引用した。作者は Slippens、McSush で、ライセンスはパブリックドメインである。
 
-網点で印刷物のように見せる。参考: [Halftone](https://en.wikipedia.org/wiki/Halftone)、[スパイダーバース](https://en.wikipedia.org/wiki/Spider-Man:_Into_the_Spider-Verse)。
+網点で印刷物のように見せる。参考にしたのは [Halftone](https://en.wikipedia.org/wiki/Halftone)、[スパイダーバース](https://en.wikipedia.org/wiki/Spider-Man:_Into_the_Spider-Verse) である。
 
 ### ポスタリゼーション
 
@@ -107,7 +107,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![ポスタリゼーションの例](https://upload.wikimedia.org/wikipedia/commons/c/cf/Posterization_example.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Posterization_example.jpg)（Diliff、CC BY 2.5）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Posterization_example.jpg) から引用した。作者は Diliff で、ライセンスは CC BY 2.5 である。
 
 階調を数段に落として版画のように見せる。参考: [Posterization](https://en.wikipedia.org/wiki/Posterization)。
 
@@ -129,7 +129,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![デュオトーンの例](https://upload.wikimedia.org/wikipedia/commons/1/19/Volunteer_Park_Blues.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Volunteer_Park_Blues.jpg)（ForrestCroce、CC BY-SA 2.5）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Volunteer_Park_Blues.jpg) から引用した。作者は ForrestCroce で、ライセンスは CC BY-SA 2.5 である。
 
 2 色だけで塗り直す。参考: [Duotone](https://en.wikipedia.org/wiki/Duotone)。
 
@@ -139,9 +139,9 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![偽色・サーモ風の例](https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Moon_Crescent_-_False_Color_Mosaic.jpg/960px-Moon_Crescent_-_False_Color_Mosaic.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Moon_Crescent_-_False_Color_Mosaic.jpg)（NASA/JPL、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Moon_Crescent_-_False_Color_Mosaic.jpg) から引用した。作者は NASA/JPL で、ライセンスはパブリックドメインである。
 
-明るさや熱を別の色の並びに置き換える。参考: [False color](https://en.wikipedia.org/wiki/False_color)、[Thermography](https://en.wikipedia.org/wiki/Thermography)。
+明るさや熱を別の色の並びに置き換える。参考にしたのは [False color](https://en.wikipedia.org/wiki/False_color)、[Thermography](https://en.wikipedia.org/wiki/Thermography) である。
 
 ### 赤外線・ナイトビジョン
 
@@ -149,9 +149,9 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![赤外線・ナイトビジョンの例](https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Tree_example_BOTH.jpg/960px-Tree_example_BOTH.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tree_example_BOTH.jpg)（Ravedave、CC BY-SA 2.5）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tree_example_BOTH.jpg) から引用した。作者は Ravedave で、ライセンスは CC BY-SA 2.5 である。
 
-赤外の写り方や暗視の緑一色で異質な空気を出す。参考: [Infrared photography](https://en.wikipedia.org/wiki/Infrared_photography)、[Night vision](https://en.wikipedia.org/wiki/Night_vision)。
+赤外の写り方や暗視の緑一色で異質な空気を出す。参考にしたのは [Infrared photography](https://en.wikipedia.org/wiki/Infrared_photography)、[Night vision](https://en.wikipedia.org/wiki/Night_vision) である。
 
 ### ローリングシャッター
 
@@ -159,7 +159,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![ローリングシャッターの例](https://upload.wikimedia.org/wikipedia/commons/1/15/Rolling_shutter_effect_animation.gif)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rolling_shutter_effect_animation.gif)（cmglee、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rolling_shutter_effect_animation.gif) から引用した。作者は cmglee で、ライセンスは CC BY-SA 3.0 である。
 
 速い動きや振動で絵がぐにゃりと傾き、揺れる。参考: [Rolling shutter](https://en.wikipedia.org/wiki/Rolling_shutter)。
 
@@ -175,9 +175,9 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![レンズフレアの例](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/American_flag_on_house_roof.jpg/960px-American_flag_on_house_roof.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:American_flag_on_house_roof.jpg)（Evancahill、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:American_flag_on_house_roof.jpg) から引用した。作者は Evancahill で、ライセンスは CC BY-SA 4.0 である。
 
-光源から伸びる光の筋や輪を足す。参考: [Lens flare](https://en.wikipedia.org/wiki/Lens_flare)、多用で知られる [J. J. Abrams](https://en.wikipedia.org/wiki/J._J._Abrams)。
+光源から伸びる光の筋や輪を足す。参考にしたのは [Lens flare](https://en.wikipedia.org/wiki/Lens_flare)、多用で知られる [J. J. Abrams](https://en.wikipedia.org/wiki/J._J._Abrams) である。
 
 ### ブルーム・グロー
 
@@ -191,7 +191,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![ボケの例](https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Josefina_with_Bokeh.jpg/960px-Josefina_with_Bokeh.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Josefina_with_Bokeh.jpg)（carlosluis、CC BY 2.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Josefina_with_Bokeh.jpg) から引用した。作者は carlosluis で、ライセンスは CC BY 2.0 である。
 
 背景の光を丸くぼかす。参考: [Bokeh](https://en.wikipedia.org/wiki/Bokeh)。
 
@@ -237,19 +237,19 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ::youtube[Tiniest Exploding Fire Extinguisher at 150,000FPS - The Slow Mo Guys]{id="Wj5lcSi5Nrg"}
 
-数百から数千コマで撮り、一瞬を長く引き伸ばす。参考: [High-speed camera](https://en.wikipedia.org/wiki/High-speed_camera)、[The Slow Mo Guys](https://en.wikipedia.org/wiki/The_Slow_Mo_Guys)。
+数百から数千コマで撮り、一瞬を長く引き伸ばす。参考にしたのは [High-speed camera](https://en.wikipedia.org/wiki/High-speed_camera)、[The Slow Mo Guys](https://en.wikipedia.org/wiki/The_Slow_Mo_Guys) である。
 
 ### フレーム補間スロー
 
 ::youtube[This Slow Motion Is INSANE - Topaz Video AI Frame Interpolation]{id="fJ4FVLld9DA"}
 
-間のコマを計算で作り、普通に撮った素材を滑らかなスローにする。参考: [Motion interpolation](https://en.wikipedia.org/wiki/Motion_interpolation)、[Twixtor](https://www.macworld.com/article/165639/twixtor.html)。
+間のコマを計算で作り、普通に撮った素材を滑らかなスローにする。参考にしたのは [Motion interpolation](https://en.wikipedia.org/wiki/Motion_interpolation)、[Twixtor](https://www.macworld.com/article/165639/twixtor.html) である。
 
 ### スピードランプ
 
 ::youtube[My SECRET To Smooth Speed Ramp Transitions]{id="85bb-oveozc"}
 
-1つのカットの中で速度を速めたり緩めたりする。参考: [Speed ramping](https://en.wikipedia.org/wiki/Speed_ramping)、[300](<https://en.wikipedia.org/wiki/300_(film)>)。
+1つのカットの中で速度を速めたり緩めたりする。参考にしたのは [Speed ramping](https://en.wikipedia.org/wiki/Speed_ramping)、[300](<https://en.wikipedia.org/wiki/300_(film)>) である。
 
 ### 逆再生
 
@@ -261,7 +261,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ::youtube[Coldplay - The Scientist (Official 4K Video)]{id="RB-RcX5DS5A"}
 
-歌を逆から口で合わせて撮り、逆再生すると周りだけが巻き戻る。参考: [Coldplay の The Scientist](<https://en.wikipedia.org/wiki/The_Scientist_(song)>)、[Strawberry Fields Forever](https://en.wikipedia.org/wiki/Strawberry_Fields_Forever)。
+歌を逆から口で合わせて撮り、逆再生すると周りだけが巻き戻る。参考にしたのは [Coldplay の The Scientist](<https://en.wikipedia.org/wiki/The_Scientist_(song)>)、[Strawberry Fields Forever](https://en.wikipedia.org/wiki/Strawberry_Fields_Forever) である。
 
 ### 倍速リップシンク
 
@@ -291,7 +291,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ::youtube[Dolly Zoom Effect (Vertigo 1958)]{id="G7YJkBcRWB8"}
 
-寄りながらズームを引き、背景だけが伸び縮みする。参考: [Dolly zoom](https://en.wikipedia.org/wiki/Dolly_zoom)、[めまい](<https://en.wikipedia.org/wiki/Vertigo_(film)>)。
+寄りながらズームを引き、背景だけが伸び縮みする。参考にしたのは [Dolly zoom](https://en.wikipedia.org/wiki/Dolly_zoom)、[めまい](<https://en.wikipedia.org/wiki/Vertigo_(film)>) である。
 
 ### ティルトシフト
 
@@ -299,7 +299,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![ティルトシフトの例](https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Tilt-lens_photo_of_model_train.jpg/960px-Tilt-lens_photo_of_model_train.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tilt-lens_photo_of_model_train.jpg)（Janke、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tilt-lens_photo_of_model_train.jpg) から引用した。作者は Janke で、ライセンスは CC BY-SA 4.0 である。
 
 ピントの帯を細くして街をミニチュアに見せる。参考: [Tilt-shift](https://en.wikipedia.org/wiki/Tilt%E2%80%93shift_photography)。
 
@@ -321,7 +321,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![レンズウォッキングの例](https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/A_Snack..._%2851370995309%29.jpg/960px-A_Snack..._%2851370995309%29.jpg)
 
-画像: [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:A_Snack..._(51370995309).jpg>)（Enoch Leung、CC BY-SA 2.0）
+画像は [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:A_Snack..._(51370995309).jpg>) から引用した。作者は Enoch Leung で、ライセンスは CC BY-SA 2.0 である。
 
 レンズを外して手で傾け、光漏れとピントのずれを出す。参考: [Freelensing](https://en.wikipedia.org/wiki/Freelensing)。
 
@@ -329,7 +329,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ::youtube[How the fisheye lens took over music]{id="YNQzqEAphjs"}
 
-大きくゆがめた近距離の画で迫力を出す。参考: [Fisheye lens](https://en.wikipedia.org/wiki/Fisheye_lens)、[Hype Williams の MV](https://en.wikipedia.org/wiki/Hype_Williams)。
+大きくゆがめた近距離の画で迫力を出す。参考にしたのは [Fisheye lens](https://en.wikipedia.org/wiki/Fisheye_lens)、[Hype Williams の MV](https://en.wikipedia.org/wiki/Hype_Williams) である。
 
 ### ダッチアングル
 
@@ -337,7 +337,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![ダッチアングルの例](https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Intentional_camera_tilt_or_Dutch_angle_-_example_in_fashion_photography_for_filling_the_frame_-_ModelTanja.jpg/960px-Intentional_camera_tilt_or_Dutch_angle_-_example_in_fashion_photography_for_filling_the_frame_-_ModelTanja.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Intentional_camera_tilt_or_Dutch_angle_-_example_in_fashion_photography_for_filling_the_frame_-_ModelTanja.jpg)（Tobias ToMar Maier、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Intentional_camera_tilt_or_Dutch_angle_-_example_in_fashion_photography_for_filling_the_frame_-_ModelTanja.jpg) から引用した。作者は Tobias ToMar Maier で、ライセンスは CC BY-SA 3.0 である。
 
 画面を傾けて不安や緊張を出す。参考: [Dutch angle](https://en.wikipedia.org/wiki/Dutch_angle)。
 
@@ -351,7 +351,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ::youtube[Hardcore Henry - Official Trailer - Own It Now on Digital HD, Blu-ray]{id="96EChBYVFhU"}
 
-登場人物の目線だけで撮る。参考: [Point-of-view shot](https://en.wikipedia.org/wiki/Point-of-view_shot)、[Smack My Bitch Up](https://en.wikipedia.org/wiki/Smack_My_Bitch_Up)、[Hardcore Henry](https://en.wikipedia.org/wiki/Hardcore_Henry)。
+登場人物の目線だけで撮る。参考にしたのは [Point-of-view shot](https://en.wikipedia.org/wiki/Point-of-view_shot)、[Smack My Bitch Up](https://en.wikipedia.org/wiki/Smack_My_Bitch_Up)、[Hardcore Henry](https://en.wikipedia.org/wiki/Hardcore_Henry) である。
 
 ### ホイップパン
 
@@ -381,7 +381,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ::youtube['1917' Behind-the-scenes Extended Featurette on One Long Shot]{id="ypvd2LJCJHg"}
 
-切らずに（切れ目を隠して）一続きで見せる。参考: [Long take](https://en.wikipedia.org/wiki/Long_take)、[1917](<https://en.wikipedia.org/wiki/1917_(2019_film)>)、[ロープ](<https://en.wikipedia.org/wiki/Rope_(film)>)。
+切らずに（切れ目を隠して）一続きで見せる。参考にしたのは [Long take](https://en.wikipedia.org/wiki/Long_take)、[1917](<https://en.wikipedia.org/wiki/1917_(2019_film)>)、[ロープ](<https://en.wikipedia.org/wiki/Rope_(film)>) である。
 
 ### FPV ドローンの一筆書き
 
@@ -401,7 +401,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![ライトペインティング・長時間露光の例](https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Light_Painting_Urbex.jpg/960px-Light_Painting_Urbex.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Light_Painting_Urbex.jpg)（ElBarto75、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Light_Painting_Urbex.jpg) から引用した。作者は ElBarto75 で、ライセンスは CC BY-SA 4.0 である。
 
 動く光の軌跡を線として残す。参考: [Light painting](https://en.wikipedia.org/wiki/Light_painting)。
 
@@ -411,7 +411,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![シネマグラフの例](https://upload.wikimedia.org/wikipedia/commons/1/10/Waving_reeds_cinemagraph.gif)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Waving_reeds_cinemagraph.gif)（Johan Blomström、CC BY 2.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Waving_reeds_cinemagraph.gif) から引用した。作者は Johan Blomström で、ライセンスは CC BY 2.0 である。
 
 写真の一部だけが動き続けるループ。参考: [Cinemagraph](https://en.wikipedia.org/wiki/Cinemagraph)。
 
@@ -475,7 +475,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![あおりの例](https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Worm%27s-eye_view_of_Tokyo_Skytree_with_vertical_symmetry_impression%2C_a_sunny_day%2C_in_Japan.jpg/960px-Worm%27s-eye_view_of_Tokyo_Skytree_with_vertical_symmetry_impression%2C_a_sunny_day%2C_in_Japan.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Worm%27s-eye_view_of_Tokyo_Skytree_with_vertical_symmetry_impression,_a_sunny_day,_in_Japan.jpg)（Basile Morin、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Worm%27s-eye_view_of_Tokyo_Skytree_with_vertical_symmetry_impression,_a_sunny_day,_in_Japan.jpg) から引用した。作者は Basile Morin で、ライセンスは CC BY-SA 4.0 である。
 
 下から見上げて大きく強く見せる。参考: [Worm's-eye view](https://en.wikipedia.org/wiki/Worm%27s-eye_view)。
 
@@ -495,7 +495,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ::youtube[Tony Conrad and the creation of The Flicker]{id="7TysFhff538"}
 
-黒と白のコマだけを速く交互に映し、残像で色や模様を見せる。参考: [Tony Conrad](https://en.wikipedia.org/wiki/Tony_Conrad)、[Structural film](https://en.wikipedia.org/wiki/Structural_film)、[Flicker](<https://en.wikipedia.org/wiki/Flicker_(screen)>)。
+黒と白のコマだけを速く交互に映し、残像で色や模様を見せる。参考にしたのは [Tony Conrad](https://en.wikipedia.org/wiki/Tony_Conrad)、[Structural film](https://en.wikipedia.org/wiki/Structural_film)、[Flicker](<https://en.wikipedia.org/wiki/Flicker_(screen)>) である。
 
 ## 編集とトランジション
 
@@ -503,7 +503,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ::youtube[2001: A Space Odyssey (Edited) Bone/Satellite Match Cut]{id="u6ZPZ32a4Qg"}
 
-形や動きの似たカットでつなぎ、時間や場所を飛ばす。参考: [Match cut](https://en.wikipedia.org/wiki/Match_cut)、[2001年宇宙の旅の骨](https://en.wikipedia.org/wiki/2001:_A_Space_Odyssey)。
+形や動きの似たカットでつなぎ、時間や場所を飛ばす。参考にしたのは [Match cut](https://en.wikipedia.org/wiki/Match_cut)、[2001年宇宙の旅の骨](https://en.wikipedia.org/wiki/2001:_A_Space_Odyssey) である。
 
 ### 動きでつなぐ
 
@@ -515,7 +515,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ::youtube[Breathless - Fast Cuts / Jump Cuts]{id="_fcRj0SXYh8"}
 
-同じ画角のまま時間を飛ばしてつなぐ。参考: [Jump cut](https://en.wikipedia.org/wiki/Jump_cut)、[勝手にしやがれ](<https://en.wikipedia.org/wiki/Breathless_(1960_film)>)。
+同じ画角のまま時間を飛ばしてつなぐ。参考にしたのは [Jump cut](https://en.wikipedia.org/wiki/Jump_cut)、[勝手にしやがれ](<https://en.wikipedia.org/wiki/Breathless_(1960_film)>) である。
 
 ### スマッシュカット
 
@@ -545,7 +545,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ::youtube[Coldcut & Hexstatic - Timber]{id="5-wl7Xk5FoY"}
 
-映像を DJ のように切り貼りして繰り返す。参考: [Scratch video](https://en.wikipedia.org/wiki/Scratch_video)、[Coldcut](https://en.wikipedia.org/wiki/Coldcut)。
+映像を DJ のように切り貼りして繰り返す。参考にしたのは [Scratch video](https://en.wikipedia.org/wiki/Scratch_video)、[Coldcut](https://en.wikipedia.org/wiki/Coldcut) である。
 
 ### モンタージュ
 
@@ -589,7 +589,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![二重露光の例](https://upload.wikimedia.org/wikipedia/commons/0/0b/Lunar-eclipse-2004.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lunar-eclipse-2004.jpg)（David Ball、CC BY 2.5）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lunar-eclipse-2004.jpg) から引用した。作者は David Ball で、ライセンスは CC BY 2.5 である。
 
 人物のシルエットの中に風景を入れるなど、2 枚を重ねる。参考: [Multiple exposure](https://en.wikipedia.org/wiki/Multiple_exposure)。
 
@@ -635,7 +635,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![モーフカットの例](https://upload.wikimedia.org/wikipedia/commons/c/c5/Animated-morphing.gif)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Animated-morphing.gif)（Koperczak、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Animated-morphing.gif) から引用した。作者は Koperczak で、ライセンスはパブリックドメインである。
 
 インタビューの言い淀みを切った跳びを、顔を変形させて目立たなくする。参考: [Morph cut](https://en.wikipedia.org/wiki/Morph_cut)。
 
@@ -667,7 +667,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ::youtube[The world of VIDDING (We got the power)]{id="Y-qbFHMxEW0"}
 
-好きな作品の場面を曲に合わせて編み直す。参考: [Vidding](https://en.wikipedia.org/wiki/Vidding)、[Fan video](https://en.wikipedia.org/wiki/Fan_video)。
+好きな作品の場面を曲に合わせて編み直す。参考にしたのは [Vidding](https://en.wikipedia.org/wiki/Vidding)、[Fan video](https://en.wikipedia.org/wiki/Fan_video) である。
 
 ### イマジナリーライン
 
@@ -675,9 +675,9 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![イマジナリーラインの例](https://upload.wikimedia.org/wikipedia/commons/b/be/180_degree_rule.svg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:180_degree_rule.svg)（Grm wnr、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:180_degree_rule.svg) から引用した。作者は Grm wnr で、ライセンスは CC BY-SA 3.0 である。
 
-向かい合う二人の位置関係を保つため、カメラを越えさせない線。参考: [180-degree rule](https://en.wikipedia.org/wiki/180-degree_rule)。
+向かい合う二人の位置関係を保つため、カメラにこの線を越えさせない。参考: [180-degree rule](https://en.wikipedia.org/wiki/180-degree_rule)。
 
 ### 第四の壁を破る
 
@@ -693,7 +693,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![クロマキーの例](https://upload.wikimedia.org/wikipedia/commons/8/82/Green_screens_compare_with_Iman_Crosson_20110524.png)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Green_screens_compare_with_Iman_Crosson_20110524.png)（Iman Crosson、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Green_screens_compare_with_Iman_Crosson_20110524.png) から引用した。作者は Iman Crosson で、ライセンスは CC BY-SA 3.0 である。
 
 単色の背景を抜いて別の映像と重ねる。参考: [Chroma key](https://en.wikipedia.org/wiki/Chroma_key)。
 
@@ -703,7 +703,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![シュフタン・プロセスの例](https://upload.wikimedia.org/wikipedia/commons/5/5f/Sch%C3%BCfftan2.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sch%C3%BCfftan2.jpg)（Sebbelbabba、Copyrighted free use）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sch%C3%BCfftan2.jpg) から引用した。作者は Sebbelbabba で、ライセンスは Copyrighted free use である。
 
 鏡を斜めに置いて、ミニチュアと役者を1つの画に収める。参考: [Schüfftan process](https://en.wikipedia.org/wiki/Sch%C3%BCfftan_process)。
 
@@ -753,7 +753,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![ドロステの例](https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Droste_Cacao_-_Pastilles_blikje_van_250_gram%2C_foto_1.JPG/960px-Droste_Cacao_-_Pastilles_blikje_van_250_gram%2C_foto_1.JPG)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Droste_Cacao_-_Pastilles_blikje_van_250_gram,_foto_1.JPG)（Alf van Beem、CC0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Droste_Cacao_-_Pastilles_blikje_van_250_gram,_foto_1.JPG) から引用した。作者は Alf van Beem で、ライセンスは CC0 である。
 
 画の中に同じ画を入れ、どこまでも入れ子にする。参考: [Droste effect](https://en.wikipedia.org/wiki/Droste_effect)。
 
@@ -775,9 +775,9 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![2.5D パララックスの例](https://upload.wikimedia.org/wikipedia/commons/d/d7/Parallax_scroll.gif)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Parallax_scroll.gif)（NuclearDuckie、CC0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Parallax_scroll.gif) から引用した。作者は NuclearDuckie で、ライセンスは CC0 である。
 
-写真を奥行きごとに切り分け、層をずらして立体に見せる。参考: [The Kid Stays in the Picture](https://en.wikipedia.org/wiki/The_Kid_Stays_in_the_Picture)、[Parallax scrolling](https://en.wikipedia.org/wiki/Parallax_scrolling)。
+写真を奥行きごとに切り分け、層をずらして立体に見せる。参考にしたのは [The Kid Stays in the Picture](https://en.wikipedia.org/wiki/The_Kid_Stays_in_the_Picture)、[Parallax scrolling](https://en.wikipedia.org/wiki/Parallax_scrolling) である。
 
 ### コラージュ・フォトモンタージュ
 
@@ -785,9 +785,9 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ![コラージュ・フォトモンタージュの例](https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Kitrone.jpg/960px-Kitrone.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kitrone.jpg)（Manuel and Aka、CC BY-SA 2.5）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kitrone.jpg) から引用した。作者は Manuel and Aka で、ライセンスは CC BY-SA 2.5 である。
 
-切り抜いた写真を貼り合わせて動かす。参考: [Photomontage](https://en.wikipedia.org/wiki/Photomontage)、[Terry Gilliam](https://en.wikipedia.org/wiki/Terry_Gilliam)。
+切り抜いた写真を貼り合わせて動かす。参考にしたのは [Photomontage](https://en.wikipedia.org/wiki/Photomontage)、[Terry Gilliam](https://en.wikipedia.org/wiki/Terry_Gilliam) である。
 
 ### 実写とアニメの同居
 
@@ -799,7 +799,7 @@ JPEG のブロックノイズを拡大して見せる。参考: [Thomas Ruff の
 
 ::youtube[Unfriended: Dark Web Trailer (2018) - Movieclips Trailers]{id="XenTM_C9fxM"}
 
-PC やスマホの画面だけで話を進める。参考: [Screenlife](https://en.wikipedia.org/wiki/Screenlife)、[Unfriended](https://en.wikipedia.org/wiki/Unfriended)。
+PC やスマホの画面だけで話を進める。参考にしたのは [Screenlife](https://en.wikipedia.org/wiki/Screenlife)、[Unfriended](https://en.wikipedia.org/wiki/Unfriended) である。
 
 ### 空中に浮かぶ UI
 
@@ -823,7 +823,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[OK Go - Here It Goes Again (Official Music Video)]{id="dTAAsCNK7RA"}
 
-振り付けや仕掛けを一続きで撮りきる。参考: [OK Go の Here It Goes Again](https://en.wikipedia.org/wiki/Here_It_Goes_Again)、[Der Lauf der Dinge](https://en.wikipedia.org/wiki/Der_Lauf_der_Dinge)。
+振り付けや仕掛けを一続きで撮りきる。参考にしたのは [OK Go の Here It Goes Again](https://en.wikipedia.org/wiki/Here_It_Goes_Again)、[Der Lauf der Dinge](https://en.wikipedia.org/wiki/Der_Lauf_der_Dinge) である。
 
 ### エイムズの部屋
 
@@ -831,7 +831,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![エイムズの部屋の例](https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Ames_room_forced_perspective.jpg/960px-Ames_room_forced_perspective.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ames_room_forced_perspective.jpg)（mosso、CC BY 2.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ames_room_forced_perspective.jpg) から引用した。作者は mosso で、ライセンスは CC BY 2.0 である。
 
 歪んだ部屋の中で、同じ人が巨人に見えたり小人に見えたりする。参考: [Ames room](https://en.wikipedia.org/wiki/Ames_room)。
 
@@ -841,9 +841,9 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![不可能図形の例](https://upload.wikimedia.org/wikipedia/commons/3/34/Impossible_staircase.svg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Impossible_staircase.svg)（Sakurambo、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Impossible_staircase.svg) から引用した。作者は Sakurambo で、ライセンスはパブリックドメインである。
 
-ペンローズの階段のような、ありえない立体を動かす。参考: [Impossible object](https://en.wikipedia.org/wiki/Impossible_object)、[Penrose stairs](https://en.wikipedia.org/wiki/Penrose_stairs)。
+ペンローズの階段のような、ありえない立体を動かす。参考にしたのは [Impossible object](https://en.wikipedia.org/wiki/Impossible_object)、[Penrose stairs](https://en.wikipedia.org/wiki/Penrose_stairs) である。
 
 ### 既存映像の流用
 
@@ -859,7 +859,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![弾着の例](https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Multiple_blood_squib_demonstration.gif/960px-Multiple_blood_squib_demonstration.gif)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Multiple_blood_squib_demonstration.gif)（Adenosine Triphosphate、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Multiple_blood_squib_demonstration.gif) から引用した。作者は Adenosine Triphosphate で、ライセンスは CC BY-SA 4.0 である。
 
 服の下の小さな火薬と血糊で撃たれた瞬間を作る。参考: [Bullet hit squib](https://en.wikipedia.org/wiki/Bullet_hit_squib)。
 
@@ -869,9 +869,9 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![爆破・火薬の例](https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Pyrotechnics.jpg/960px-Pyrotechnics.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pyrotechnics.jpg)（fir0002、GFDL 1.2）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pyrotechnics.jpg) から引用した。作者は fir0002 で、ライセンスは GFDL 1.2 である。
 
-本物の炎と爆発を撮る。参考: [Pyrotechnics](https://en.wikipedia.org/wiki/Pyrotechnics)、[Practical effect](https://en.wikipedia.org/wiki/Practical_effect)。
+本物の炎と爆発を撮る。参考にしたのは [Pyrotechnics](https://en.wikipedia.org/wiki/Pyrotechnics)、[Practical effect](https://en.wikipedia.org/wiki/Practical_effect) である。
 
 ### 雨・霧・風を起こす機械
 
@@ -949,7 +949,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[The Girl in Red - Schindler's List (3/9) Movie CLIP (1993) HD]{id="j1VL-y9JHuI"}
 
-白黒の画面の一部だけに色を残す。参考: [Selective color](https://en.wikipedia.org/wiki/Selective_color)、[シンドラーのリストの赤いコート](https://en.wikipedia.org/wiki/Schindler%27s_List)、[シン・シティ](<https://en.wikipedia.org/wiki/Sin_City_(film)>)。
+白黒の画面の一部だけに色を残す。参考にしたのは [Selective color](https://en.wikipedia.org/wiki/Selective_color)、[シンドラーのリストの赤いコート](https://en.wikipedia.org/wiki/Schindler%27s_List)、[シン・シティ](<https://en.wikipedia.org/wiki/Sin_City_(film)>) である。
 
 ### デイ・フォー・ナイト
 
@@ -957,7 +957,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![デイ・フォー・ナイトの例](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Church_and_city_walls%2C_Santorini%2C_Greece_Day_for_night.jpg/960px-Church_and_city_walls%2C_Santorini%2C_Greece_Day_for_night.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Church_and_city_walls,_Santorini,_Greece_Day_for_night.jpg)（Jim Stinson、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Church_and_city_walls,_Santorini,_Greece_Day_for_night.jpg) から引用した。作者は Jim Stinson で、ライセンスは CC BY-SA 3.0 である。
 
 昼に撮って暗く青くし、夜に見せる。参考: [Day for night](https://en.wikipedia.org/wiki/Day_for_night)。
 
@@ -973,7 +973,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![ブリーチバイパスの例](https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Bleach_bypass_Example_Greg_Keene_crop.jpg/960px-Bleach_bypass_Example_Greg_Keene_crop.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bleach_bypass_Example_Greg_Keene_crop.jpg)（Soerfm、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bleach_bypass_Example_Greg_Keene_crop.jpg) から引用した。作者は Soerfm で、ライセンスは CC BY-SA 3.0 である。
 
 彩度を落として硬いコントラストにする。参考: [Bleach bypass](https://en.wikipedia.org/wiki/Bleach_bypass)。
 
@@ -989,9 +989,9 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![フィルムに直接描くの例](https://upload.wikimedia.org/wikipedia/commons/a/a3/Norman_McLaren_drawing_on_film_-_1944.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Norman_McLaren_drawing_on_film_-_1944.jpg)（Jack Long/National Film Board of Canada、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Norman_McLaren_drawing_on_film_-_1944.jpg) から引用した。作者は Jack Long/National Film Board of Canada で、ライセンスはパブリックドメインである。
 
-カメラを使わず、フィルムに引っかいたり描いたりする。参考: [Direct animation](https://en.wikipedia.org/wiki/Direct_animation)、[Norman McLaren](https://en.wikipedia.org/wiki/Norman_McLaren)。
+カメラを使わず、フィルムに引っかいたり描いたりする。参考にしたのは [Direct animation](https://en.wikipedia.org/wiki/Direct_animation)、[Norman McLaren](https://en.wikipedia.org/wiki/Norman_McLaren) である。
 
 ### 手彩色
 
@@ -999,7 +999,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![手彩色の例](https://upload.wikimedia.org/wikipedia/commons/e/ee/Hand-coloured_daguerreotype.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hand-coloured_daguerreotype.jpg)（J. Garnier、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hand-coloured_daguerreotype.jpg) から引用した。作者は J. Garnier で、ライセンスはパブリックドメインである。
 
 白黒の写真や映像に手で色をつける。参考: [Hand-colouring](https://en.wikipedia.org/wiki/Hand-colouring_of_photographs)。
 
@@ -1011,7 +1011,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![キアロスクーロの例](https://upload.wikimedia.org/wikipedia/commons/d/d9/Giovanni_Baglione_-_The_Divine_Eros_Defeats_the_Earthly_Eros.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Giovanni_Baglione_-_The_Divine_Eros_Defeats_the_Earthly_Eros.jpg)（Giovanni Baglione、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Giovanni_Baglione_-_The_Divine_Eros_Defeats_the_Earthly_Eros.jpg) から引用した。作者は Giovanni Baglione で、ライセンスはパブリックドメインである。
 
 強い明暗の対比で形を彫り出す。参考: [Chiaroscuro](https://en.wikipedia.org/wiki/Chiaroscuro)。
 
@@ -1019,7 +1019,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[The Difference Between Low Key and High Key Lighting]{id="4TqdKnFA6IA"}
 
-暗い部分を主にした重い画と、影の少ない明るい画を使い分ける。参考: [Low-key lighting](https://en.wikipedia.org/wiki/Low-key_lighting)、[High-key lighting](https://en.wikipedia.org/wiki/High-key_lighting)。
+暗い部分を主にした重い画と、影の少ない明るい画を使い分ける。参考にしたのは [Low-key lighting](https://en.wikipedia.org/wiki/Low-key_lighting)、[High-key lighting](https://en.wikipedia.org/wiki/High-key_lighting) である。
 
 ### レンブラント照明
 
@@ -1027,7 +1027,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![レンブラント照明の例](https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Portrait_of_a_man_-_Mr_Tullaway_%2810257488216%29.jpg/960px-Portrait_of_a_man_-_Mr_Tullaway_%2810257488216%29.jpg)
 
-画像: [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Portrait_of_a_man_-_Mr_Tullaway_(10257488216).jpg>)（Australian National Maritime Museum、パブリックドメイン）
+画像は [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Portrait_of_a_man_-_Mr_Tullaway_(10257488216).jpg>) から引用した。作者は Australian National Maritime Museum で、ライセンスはパブリックドメインである。
 
 暗い側の頰に三角の光だけを残す。参考: [Rembrandt lighting](https://en.wikipedia.org/wiki/Rembrandt_lighting)。
 
@@ -1055,7 +1055,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![玉虫色の例](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Soap_Bubble_-_foliage_background_-_iridescent_colours_-_Traquair_040801.jpg/960px-Soap_Bubble_-_foliage_background_-_iridescent_colours_-_Traquair_040801.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Soap_Bubble_-_foliage_background_-_iridescent_colours_-_Traquair_040801.jpg)（Saperaud、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Soap_Bubble_-_foliage_background_-_iridescent_colours_-_Traquair_040801.jpg) から引用した。作者は Saperaud で、ライセンスは CC BY-SA 3.0 である。
 
 見る角度で虹色に変わる表面。参考: [Iridescence](https://en.wikipedia.org/wiki/Iridescence)。
 
@@ -1065,7 +1065,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![半透明の肌の例](https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Skin_Subsurface_Scattering.jpg/960px-Skin_Subsurface_Scattering.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Skin_Subsurface_Scattering.jpg)（Davepoo2014、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Skin_Subsurface_Scattering.jpg) から引用した。作者は Davepoo2014 で、ライセンスは CC BY-SA 4.0 である。
 
 光が皮膚や軟らかい物の中で散らばり、赤く透ける。参考: [Subsurface scattering](https://en.wikipedia.org/wiki/Subsurface_scattering)。
 
@@ -1075,9 +1075,9 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![絵画風のレンダリングの例](https://upload.wikimedia.org/wikipedia/commons/1/1a/Toon_Shader.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Toon_Shader.jpg)（Phrood、CC BY 2.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Toon_Shader.jpg) から引用した。作者は Phrood で、ライセンスは CC BY 2.0 である。
 
-油絵や手描きの筆致で 3D や実写を描き直す。参考: [Non-photorealistic rendering](https://en.wikipedia.org/wiki/Non-photorealistic_rendering)、[Arcane](<https://en.wikipedia.org/wiki/Arcane_(TV_series)>)、[Loving Vincent](https://en.wikipedia.org/wiki/Loving_Vincent)。
+油絵や手描きの筆致で 3D や実写を描き直す。参考にしたのは [Non-photorealistic rendering](https://en.wikipedia.org/wiki/Non-photorealistic_rendering)、[Arcane](<https://en.wikipedia.org/wiki/Arcane_(TV_series)>)、[Loving Vincent](https://en.wikipedia.org/wiki/Loving_Vincent) である。
 
 ## 文字と歌詞
 
@@ -1103,7 +1103,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[Saul Bass: The Art Of The Title Sequence]{id="2IoVLB1shwI"}
 
-図形や文字だけで作品の空気を先に伝える。参考: [Saul Bass](https://en.wikipedia.org/wiki/Saul_Bass)、[Kyle Cooper のセブン](https://en.wikipedia.org/wiki/Kyle_Cooper)。
+図形や文字だけで作品の空気を先に伝える。参考にしたのは [Saul Bass](https://en.wikipedia.org/wiki/Saul_Bass)、[Kyle Cooper のセブン](https://en.wikipedia.org/wiki/Kyle_Cooper) である。
 
 ### デジタルレイン
 
@@ -1111,7 +1111,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![デジタルレインの例](https://upload.wikimedia.org/wikipedia/commons/c/cc/Digital_rain_animation_medium_letters_shine.gif)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Digital_rain_animation_medium_letters_shine.gif)（Jahobr、CC0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Digital_rain_animation_medium_letters_shine.gif) から引用した。作者は Jahobr で、ライセンスは CC0 である。
 
 縦に流れ落ちる文字の列。参考: [Matrix digital rain](https://en.wikipedia.org/wiki/Matrix_digital_rain)。
 
@@ -1121,7 +1121,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![弾幕コメントの例](https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Japanese_Danmaku_example.jpg/960px-Japanese_Danmaku_example.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Japanese_Danmaku_example.jpg)（しんぎんぐきゃっと、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Japanese_Danmaku_example.jpg) から引用した。作者は しんぎんぐきゃっと で、ライセンスは CC BY-SA 4.0 である。
 
 視聴者のコメントが映像の上を流れる。参考: [Danmaku](https://en.wikipedia.org/wiki/Danmaku_subtitling)。
 
@@ -1161,7 +1161,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[a-ha - Take On Me (Official Video) (4K)]{id="djV11Xbc914"}
 
-実写をなぞって絵にする。参考: [a-ha の Take On Me](https://en.wikipedia.org/wiki/Take_On_Me)、[スキャナー・ダークリー](<https://en.wikipedia.org/wiki/A_Scanner_Darkly_(film)>)。
+実写をなぞって絵にする。参考にしたのは [a-ha の Take On Me](https://en.wikipedia.org/wiki/Take_On_Me)、[スキャナー・ダークリー](<https://en.wikipedia.org/wiki/A_Scanner_Darkly_(film)>) である。
 
 ### コマ撮り・ピクシレーション
 
@@ -1175,7 +1175,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![クレイアニメの例](https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Animacion-con-plastilina-y-clay-animation-pelicula-Kuzmich-153.jpg/960px-Animacion-con-plastilina-y-clay-animation-pelicula-Kuzmich-153.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Animacion-con-plastilina-y-clay-animation-pelicula-Kuzmich-153.jpg)（Sviridov, Max、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Animacion-con-plastilina-y-clay-animation-pelicula-Kuzmich-153.jpg) から引用した。作者は Sviridov, Max で、ライセンスはパブリックドメインである。
 
 粘土を少しずつ変形させて撮る。参考: [Clay animation](https://en.wikipedia.org/wiki/Clay_animation)。
 
@@ -1189,7 +1189,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[How Spider-Verse Broke The Rules of 3D Animation]{id="9jH0wDp5GnQ"}
 
-2 コマ打ちと 1 コマ打ちを混ぜて、動きに緩急をつける。参考: [Limited animation](https://en.wikipedia.org/wiki/Limited_animation)、[スパイダーバース](https://en.wikipedia.org/wiki/Spider-Man:_Into_the_Spider-Verse)。
+2 コマ打ちと 1 コマ打ちを混ぜて、動きに緩急をつける。参考にしたのは [Limited animation](https://en.wikipedia.org/wiki/Limited_animation)、[スパイダーバース](https://en.wikipedia.org/wiki/Spider-Man:_Into_the_Spider-Verse) である。
 
 ### スミア
 
@@ -1197,7 +1197,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![スミアの例](https://upload.wikimedia.org/wikipedia/commons/f/f6/Doverboys_smear-frame.gif)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Doverboys_smear-frame.gif)（Warner Bros / Chuck Jones、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Doverboys_smear-frame.gif) から引用した。作者は Warner Bros / Chuck Jones で、ライセンスはパブリックドメインである。
 
 速い動きのコマだけ形を引き伸ばして描く。参考: [Smear frame](https://en.wikipedia.org/wiki/Smear_frame)。
 
@@ -1207,9 +1207,9 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![集中線・スピード線の例](https://upload.wikimedia.org/wikipedia/commons/8/88/Knife_game_20131225_131651.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Knife_game_20131225_131651.jpg)（Universe Greg、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Knife_game_20131225_131651.jpg) から引用した。作者は Universe Greg で、ライセンスは CC BY-SA 3.0 である。
 
-動きや注目を線の束で示す。参考: [集中線](https://ja.wikipedia.org/wiki/集中線)、[Speed line](https://en.wikipedia.org/wiki/Speed_line)。
+動きや注目を線の束で示す。参考にしたのは [集中線](https://ja.wikipedia.org/wiki/集中線)、[Speed line](https://en.wikipedia.org/wiki/Speed_line) である。
 
 ### 線の震え
 
@@ -1223,7 +1223,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![セルシェーディングの例](https://upload.wikimedia.org/wikipedia/commons/3/3c/Toon-shader_%28cropped%29.jpg)
 
-画像: [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Toon-shader_(cropped).jpg>)（Phrood、CC BY 2.0）
+画像は [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Toon-shader_(cropped).jpg>) から引用した。作者は Phrood で、ライセンスは CC BY 2.0 である。
 
 3D をアニメのような平塗りと輪郭で描く。参考: [Cel shading](https://en.wikipedia.org/wiki/Cel_shading)。
 
@@ -1233,7 +1233,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![ローポリの例](https://upload.wikimedia.org/wikipedia/commons/f/fb/Dolphin_triangle_mesh.png)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dolphin_triangle_mesh.png)（Chrschn、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dolphin_triangle_mesh.png) から引用した。作者は Chrschn で、ライセンスはパブリックドメインである。
 
 少ない三角形で角ばった形を作る。参考: [Low poly](https://en.wikipedia.org/wiki/Low_poly)。
 
@@ -1243,7 +1243,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![ボクセルの例](https://upload.wikimedia.org/wikipedia/commons/b/bc/Voxels.svg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Voxels.svg)（Vossman; M. W. Toews; cmglee、CC BY-SA 2.5）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Voxels.svg) から引用した。作者は Vossman; M. W. Toews; cmglee で、ライセンスは CC BY-SA 2.5 である。
 
 小さな立方体を積んで形を作る。参考: [Voxel](https://en.wikipedia.org/wiki/Voxel)。
 
@@ -1253,7 +1253,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![ワイヤーフレームの例](https://upload.wikimedia.org/wikipedia/commons/d/d9/Obj_lineremoval.png)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Obj_lineremoval.png)（Tene、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Obj_lineremoval.png) から引用した。作者は Tene で、ライセンスは CC BY-SA 3.0 である。
 
 面を塗らず線だけで立体を見せる。参考: [Wire-frame model](https://en.wikipedia.org/wiki/Wire-frame_model)。
 
@@ -1263,7 +1263,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![ドット絵の例](https://upload.wikimedia.org/wikipedia/commons/7/71/Pixel_Art_Cat_with_Zoom-in_Detail.svg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pixel_Art_Cat_with_Zoom-in_Detail.svg)（ReffPixels、OmegaFallon、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pixel_Art_Cat_with_Zoom-in_Detail.svg) から引用した。作者は ReffPixels、OmegaFallon で、ライセンスは CC BY-SA 4.0 である。
 
 粗い画素で描き、ゲーム機の画面のように動かす。参考: [Pixel art](https://en.wikipedia.org/wiki/Pixel_art)。
 
@@ -1273,7 +1273,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![アイソメトリックの例](https://upload.wikimedia.org/wikipedia/commons/3/35/Pac-Mania_gameplay.png)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pac-Mania_gameplay.png)（Bandai Namco Entertainment America、CC BY 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pac-Mania_gameplay.png) から引用した。作者は Bandai Namco Entertainment America で、ライセンスは CC BY 3.0 である。
 
 斜め上から見下ろした箱庭のように描く。参考: [Isometric graphics](https://en.wikipedia.org/wiki/Isometric_video_game_graphics)。
 
@@ -1289,7 +1289,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![ゾートロープの例](https://upload.wikimedia.org/wikipedia/commons/9/99/Zoetrope.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Zoetrope.jpg)（Solipsist、CC BY-SA 2.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Zoetrope.jpg) から引用した。作者は Solipsist で、ライセンスは CC BY-SA 2.0 である。
 
 回転と明滅で並んだ立体を動いて見せる。参考: [Zoetrope](https://en.wikipedia.org/wiki/Zoetrope)。
 
@@ -1311,7 +1311,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![ピンスクリーンの例](https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/%C3%89cran_d%27%C3%A9pingles_Baby_Screen_%28de_face%29_%28cropped%29.jpg/960px-%C3%89cran_d%27%C3%A9pingles_Baby_Screen_%28de_face%29_%28cropped%29.jpg)
 
-画像: [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:%C3%89cran_d%27%C3%A9pingles_Baby_Screen_(de_face)_(cropped).jpg>)（Lëa-Kim Châteauneuf、CC BY-SA 4.0）
+画像は [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:%C3%89cran_d%27%C3%A9pingles_Baby_Screen_(de_face)_(cropped).jpg>) から引用した。作者は Lëa-Kim Châteauneuf で、ライセンスは CC BY-SA 4.0 である。
 
 無数のピンの出し入れで影の濃淡を作る。参考: [Pinscreen animation](https://en.wikipedia.org/wiki/Pinscreen_animation)。
 
@@ -1319,7 +1319,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[The Adventures of Prince Achmed (1926) Trailer - Lotte Reiniger]{id="G_9L7r8NIBc"}
 
-黒い切り絵を裏から照らし、シルエットだけで演じさせる。参考: [Silhouette animation](https://en.wikipedia.org/wiki/Silhouette_animation)、[Lotte Reiniger](https://en.wikipedia.org/wiki/Lotte_Reiniger)。
+黒い切り絵を裏から照らし、シルエットだけで演じさせる。参考にしたのは [Silhouette animation](https://en.wikipedia.org/wiki/Silhouette_animation)、[Lotte Reiniger](https://en.wikipedia.org/wiki/Lotte_Reiniger) である。
 
 ### 影絵
 
@@ -1327,7 +1327,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![影絵の例](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Ki_Sigit_Ariyanto_Dalang_Wayang_Kulit.jpg/960px-Ki_Sigit_Ariyanto_Dalang_Wayang_Kulit.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ki_Sigit_Ariyanto_Dalang_Wayang_Kulit.jpg)（PL 05 SIGIT、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ki_Sigit_Ariyanto_Dalang_Wayang_Kulit.jpg) から引用した。作者は PL 05 SIGIT で、ライセンスは CC BY-SA 4.0 である。
 
 手や人形の影をスクリーンに映して物語る。参考: [Shadow play](https://en.wikipedia.org/wiki/Shadow_play)。
 
@@ -1337,7 +1337,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![パラパラ漫画の例](https://upload.wikimedia.org/wikipedia/commons/e/ed/1868_linett_kineograph_patent_fig._III.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1868_linett_kineograph_patent_fig._III.jpg)（John Barnes Linnett、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1868_linett_kineograph_patent_fig._III.jpg) から引用した。作者は John Barnes Linnett で、ライセンスはパブリックドメインである。
 
 紙の束をめくって動きを見せる。参考: [Flip book](https://en.wikipedia.org/wiki/Flip_book)。
 
@@ -1347,7 +1347,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![ホワイトボードアニメーションの例](https://upload.wikimedia.org/wikipedia/commons/b/bf/Whiteboard_animation_video_example.png)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Whiteboard_animation_video_example.png)（Jace Vernon、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Whiteboard_animation_video_example.png) から引用した。作者は Jace Vernon で、ライセンスはパブリックドメインである。
 
 手が絵や文字を描いていく様子をそのまま説明に使う。参考: [Whiteboard animation](https://en.wikipedia.org/wiki/Whiteboard_animation)。
 
@@ -1357,7 +1357,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[Anime compositing behind the scenes (Chukyo TV)]{id="pD88Fz_qrQA"}
 
-光る部分を裏から光を当てたように輝かせる。アニメで最も多く使われる光の処理。参考: [総務省の報告書](https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/h11/press/japanese/housou/0626j14.htm)、[アニメスタイルの撮影講座](https://animestyle.jp/2016/03/07/9837/)、[ポケモンショック](https://ja.wikipedia.org/wiki/ポケモンショック)。
+光る部分を裏から光を当てたように輝かせる。アニメで最も多く使われる光の処理。参考にしたのは [総務省の報告書](https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/h11/press/japanese/housou/0626j14.htm)、[アニメスタイルの撮影講座](https://animestyle.jp/2016/03/07/9837/)、[ポケモンショック](https://ja.wikipedia.org/wiki/ポケモンショック) である。
 
 ### ピンホール透過光・クロス透過光
 
@@ -1375,7 +1375,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[Gridman Universe compositing making-of (Graphinica)]{id="FyjBMIF8N3k"}
 
-画面の外の光源から差し込む光やハレーションを足し、空気や時間帯を出す。参考: [小倉健太郎の論文](https://seijo.repo.nii.ac.jp/record/3687/files/233-234-3.pdf)、[アニメスタイルの撮影講座](https://animestyle.jp/2016/03/07/9837/)。
+画面の外の光源から差し込む光やハレーションを足し、空気や時間帯を出す。参考にしたのは [小倉健太郎の論文](https://seijo.repo.nii.ac.jp/record/3687/files/233-234-3.pdf)、[アニメスタイルの撮影講座](https://animestyle.jp/2016/03/07/9837/) である。
 
 ### レンズフレア・ゴースト
 
@@ -1387,7 +1387,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[How to make Anamorphic lens flare with fishing line]{id="CGlPX9dO2yI"}
 
-アナモルフィックレンズ由来の、横に長く伸びる光の線。参考: [アニメスタイルの撮影講座](https://animestyle.jp/2016/03/07/9837/)（〈物語〉シリーズの例）。
+アナモルフィックレンズで生まれる、横に長く伸びる光の線を足す。参考: [アニメスタイルの撮影講座](https://animestyle.jp/2016/03/07/9837/)（〈物語〉シリーズの例）。
 
 ### 十字光
 
@@ -1411,7 +1411,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[Anime compositing: flare and para (MIKE Composite ch)]{id="fmmU9mVXFU4"}
 
-色付きの透明な紙をカメラ前にかざしたように、グラデーションの影や照り返しをかぶせる。参考: [うさペンの撮影処理まとめ](https://usapen3.hatenablog.com/entry/2016/12/18/234110)、[BLUE PROTOCOL の CEDEC 講演記事](https://cgworld.jp/feature/202011-cedec2020-bluep-2.html)。
+色付きの透明な紙をカメラ前にかざしたように、グラデーションの影や照り返しをかぶせる。参考にしたのは [うさペンの撮影処理まとめ](https://usapen3.hatenablog.com/entry/2016/12/18/234110)、[BLUE PROTOCOL の CEDEC 講演記事](https://cgworld.jp/feature/202011-cedec2020-bluep-2.html) である。
 
 ### ディフュージョン（DF）
 
@@ -1419,9 +1419,9 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![ディフュージョン（DF）の例](https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Bottle_Softfocus_2.jpg/960px-Bottle_Softfocus_2.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bottle_Softfocus_2.jpg)（Grendelkhan、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bottle_Softfocus_2.jpg) から引用した。作者は Grendelkhan で、ライセンスは CC BY-SA 3.0 である。
 
-明るい部分を柔らかく拡散させ、湯気や朝の空気を出す。参考: [アニメスタイルの撮影講座](https://animestyle.jp/2016/03/07/9837/)、[Soft focus](https://en.wikipedia.org/wiki/Soft_focus)。
+明るい部分を柔らかく拡散させ、湯気や朝の空気を出す。参考にしたのは [アニメスタイルの撮影講座](https://animestyle.jp/2016/03/07/9837/)、[Soft focus](https://en.wikipedia.org/wiki/Soft_focus) である。
 
 ### グローアウト
 
@@ -1447,9 +1447,9 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![光芒・チンダル現象の例](https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Sun_over_Lake_Hawea%2C_New_Zealand.jpg/960px-Sun_over_Lake_Hawea%2C_New_Zealand.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sun_over_Lake_Hawea,_New_Zealand.jpg)（Michal Klajban、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sun_over_Lake_Hawea,_New_Zealand.jpg) から引用した。作者は Michal Klajban で、ライセンスは CC BY-SA 4.0 である。
 
-雲や窓から差す光の筋、ほこりっぽい空気に見える光の帯を足す。参考: [Crepuscular rays](https://en.wikipedia.org/wiki/Crepuscular_rays)、[新海誠](https://en.wikipedia.org/wiki/Makoto_Shinkai)、[うさペンの撮影処理まとめ](https://usapen3.hatenablog.com/entry/2016/12/18/234110)。
+雲や窓から差す光の筋、ほこりっぽい空気に見える光の帯を足す。参考にしたのは [Crepuscular rays](https://en.wikipedia.org/wiki/Crepuscular_rays)、[新海誠](https://en.wikipedia.org/wiki/Makoto_Shinkai)、[うさペンの撮影処理まとめ](https://usapen3.hatenablog.com/entry/2016/12/18/234110) である。
 
 ### 空気遠近
 
@@ -1457,7 +1457,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![空気遠近の例](https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/MonNatForest.jpg/960px-MonNatForest.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MonNatForest.jpg)（Valerius Tygart、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MonNatForest.jpg) から引用した。作者は Valerius Tygart で、ライセンスは CC BY-SA 3.0 である。
 
 遠い背景ほど色を薄く青くして奥行きを出す。参考: [Aerial perspective](https://en.wikipedia.org/wiki/Aerial_perspective)。
 
@@ -1509,7 +1509,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![マルチプレーンの例](https://upload.wikimedia.org/wikipedia/commons/e/eb/Multiplane_camera.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Multiplane_camera.jpg)（Janke、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Multiplane_camera.jpg) から引用した。作者は Janke で、ライセンスはパブリックドメインである。
 
 背景を何層かに分けて重ね、層ごとに動かして奥行きを出す。参考: [Multiplane camera](https://en.wikipedia.org/wiki/Multiplane_camera)。
 
@@ -1583,13 +1583,13 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[Anime's Great Visionary: Osamu Dezaki]{id="OJM-VO1z5C4"}
 
-止め絵の劇画（ハーモニー）、同じカットの繰り返し、画面の分割。参考: [出崎統](https://ja.wikipedia.org/wiki/出崎統)。
+止め絵の劇画（ハーモニー）や同じカットの繰り返し、画面の分割を使う。参考: [出崎統](https://ja.wikipedia.org/wiki/出崎統)。
 
 ### シャフト演出
 
 ::youtube[Superior shaft head-tilt]{id="xOtmO17yW7k"}
 
-首を大きくかしげる振り向き、文字だけのカット、大胆な幾何学的レイアウト。参考: [Shaft](<https://en.wikipedia.org/wiki/Shaft_(company)>)。
+首を大きくかしげる振り向きや文字だけのカット、大胆な幾何学的レイアウトを使う。参考: [Shaft](<https://en.wikipedia.org/wiki/Shaft_(company)>)。
 
 ### スキャニメイト
 
@@ -1611,15 +1611,15 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![ビデオフィードバックの例](https://upload.wikimedia.org/wikipedia/commons/2/29/Video_feedback_at_last_night%27s_NYU_IMPACT_performance_%28by_Ethan_Hein%29.jpg)
 
-画像: [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Video_feedback_at_last_night%27s_NYU_IMPACT_performance_(by_Ethan_Hein).jpg>)（Ethan Hein、CC BY 2.0）
+画像は [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Video_feedback_at_last_night%27s_NYU_IMPACT_performance_(by_Ethan_Hein).jpg>) から引用した。作者は Ethan Hein で、ライセンスは CC BY 2.0 である。
 
-出力を入力に戻して、無限に続く残像や渦を作る。参考: [Video feedback](https://en.wikipedia.org/wiki/Video_feedback)、[Bohemian Rhapsody の顔が連なる場面](https://en.wikipedia.org/wiki/Bohemian_Rhapsody)。
+出力を入力に戻して、無限に続く残像や渦を作る。参考にしたのは [Video feedback](https://en.wikipedia.org/wiki/Video_feedback)、[Bohemian Rhapsody の顔が連なる場面](https://en.wikipedia.org/wiki/Bohemian_Rhapsody) である。
 
 ### アナログビデオシンセ
 
 ::youtube[How I Started Making Analog Video Visuals Glitches, Effects]{id="cgT_xNV_ju4"}
 
-信号を直接いじって色や形を作る。参考: [Video synthesizer](https://en.wikipedia.org/wiki/Video_synthesizer)、[ナム・ジュン・パイク](https://en.wikipedia.org/wiki/Nam_June_Paik)。
+信号を直接いじって色や形を作る。参考にしたのは [Video synthesizer](https://en.wikipedia.org/wiki/Video_synthesizer)、[ナム・ジュン・パイク](https://en.wikipedia.org/wiki/Nam_June_Paik) である。
 
 ### パーティクル
 
@@ -1627,7 +1627,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![パーティクルの例](https://upload.wikimedia.org/wikipedia/commons/f/f2/Particle_sys_fire.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Particle_sys_fire.jpg)（Jtsiomb、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Particle_sys_fire.jpg) から引用した。作者は Jtsiomb で、ライセンスはパブリックドメインである。
 
 大量の粒を物理や音で動かす。参考: [Particle system](https://en.wikipedia.org/wiki/Particle_system)。
 
@@ -1637,7 +1637,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![流体の例](https://upload.wikimedia.org/wikipedia/commons/e/e7/Waterincup.gif)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Waterincup.gif)（Nextil at English Wikipedia、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Waterincup.gif) から引用した。作者は Nextil at English Wikipedia で、ライセンスはパブリックドメインである。
 
 煙や液体の流れを計算して描く。参考: [Fluid animation](https://en.wikipedia.org/wiki/Fluid_animation)。
 
@@ -1647,7 +1647,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![ノイズ・フローフィールドの例](https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Perlin_noise_example.png/960px-Perlin_noise_example.png)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Perlin_noise_example.png)（Lord Belbury、CC0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Perlin_noise_example.png) から引用した。作者は Lord Belbury で、ライセンスは CC0 である。
 
 滑らかな乱数の場に沿って線や粒を流す。参考: [Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise)。
 
@@ -1657,7 +1657,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![ディスプレースメントの例](https://upload.wikimedia.org/wikipedia/commons/a/a4/Displacement.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Displacement.jpg)（T-tus、CC BY 2.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Displacement.jpg) から引用した。作者は T-tus で、ライセンスは CC BY 2.0 である。
 
 別の画像や音の値で面や画素を押し出し、ゆがませる。参考: [Displacement mapping](https://en.wikipedia.org/wiki/Displacement_mapping)。
 
@@ -1665,7 +1665,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[An introduction to Raymarching]{id="khblXafu7iA"}
 
-数式だけで立体や空間を描く。参考: [Ray marching](https://en.wikipedia.org/wiki/Ray_marching)、[Shadertoy](https://en.wikipedia.org/wiki/Shadertoy)。
+数式だけで立体や空間を描く。参考にしたのは [Ray marching](https://en.wikipedia.org/wiki/Ray_marching)、[Shadertoy](https://en.wikipedia.org/wiki/Shadertoy) である。
 
 ### フラクタル
 
@@ -1679,7 +1679,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![反応拡散の例](https://upload.wikimedia.org/wikipedia/commons/8/8a/Reaction-Diffusion.gif)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Reaction-Diffusion.gif)（Raphaelaugusto、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Reaction-Diffusion.gif) から引用した。作者は Raphaelaugusto で、ライセンスは CC BY-SA 4.0 である。
 
 生き物の模様のように斑点や縞が育つ。参考: [Reaction-diffusion](https://en.wikipedia.org/wiki/Reaction%E2%80%93diffusion_system)。
 
@@ -1689,7 +1689,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![セル・オートマトンの例](https://upload.wikimedia.org/wikipedia/commons/e/e5/Gospers_glider_gun.gif)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gospers_glider_gun.gif)（Lucas Vieira、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gospers_glider_gun.gif) から引用した。作者は Lucas Vieira で、ライセンスは CC BY-SA 3.0 である。
 
 格子の周りの状態だけで次の状態を決める。参考: [ライフゲーム](https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life)。
 
@@ -1705,7 +1705,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![L システムの例](https://upload.wikimedia.org/wikipedia/commons/7/74/Dragon_trees.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dragon_trees.jpg)（Solkoll、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dragon_trees.jpg) から引用した。作者は Solkoll で、ライセンスはパブリックドメインである。
 
 規則の繰り返しで枝や植物を育てる。参考: [L-system](https://en.wikipedia.org/wiki/L-system)。
 
@@ -1715,7 +1715,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![ボロノイの例](https://upload.wikimedia.org/wikipedia/commons/5/54/Euclidean_Voronoi_diagram.svg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Euclidean_Voronoi_diagram.svg)（Balu Ertl、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Euclidean_Voronoi_diagram.svg) から引用した。作者は Balu Ertl で、ライセンスは CC BY-SA 4.0 である。
 
 点からの距離で細胞やひび割れのような区切りを作る。参考: [Voronoi diagram](https://en.wikipedia.org/wiki/Voronoi_diagram)。
 
@@ -1725,7 +1725,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![リサージュ曲線の例](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Lissajous_figure_-_sand_on_paper.jpg/960px-Lissajous_figure_-_sand_on_paper.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lissajous_figure_-_sand_on_paper.jpg)（Amitchell125、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lissajous_figure_-_sand_on_paper.jpg) から引用した。作者は Amitchell125 で、ライセンスは CC BY-SA 4.0 である。
 
 2 つの振動からなる結び目のような線。参考: [Lissajous curve](https://en.wikipedia.org/wiki/Lissajous_curve)。
 
@@ -1735,7 +1735,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![プラズマの例](https://upload.wikimedia.org/wikipedia/commons/8/8d/Plasma_effect.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plasma_effect.jpg)（Pezezin、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plasma_effect.jpg) から引用した。作者は Pezezin で、ライセンスはパブリックドメインである。
 
 波を重ねた虹色のゆらめき。参考: [Plasma effect](https://en.wikipedia.org/wiki/Plasma_effect)。
 
@@ -1749,7 +1749,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[Future Crew - Second Reality (1993) (60fps)]{id="iw17c70uJes"}
 
-小さなプログラムで音と映像を即席に描いて競う。参考: [Demoscene](https://en.wikipedia.org/wiki/Demoscene)、[Second Reality](https://en.wikipedia.org/wiki/Second_Reality)。
+小さなプログラムで音と映像を即席に描いて競う。参考にしたのは [Demoscene](https://en.wikipedia.org/wiki/Demoscene)、[Second Reality](https://en.wikipedia.org/wiki/Second_Reality) である。
 
 ### オプアート・モアレ
 
@@ -1763,7 +1763,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![データの可視化の例](https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Ryoji_Ikeda_-_Spectra.jpg/960px-Ryoji_Ikeda_-_Spectra.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ryoji_Ikeda_-_Spectra.jpg)（bonus1up、CC BY 2.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ryoji_Ikeda_-_Spectra.jpg) から引用した。作者は bonus1up で、ライセンスは CC BY 2.0 である。
 
 数値や符号をそのまま高速な白黒の図形にする。参考: [池田亮司](https://en.wikipedia.org/wiki/Ryoji_Ikeda)。
 
@@ -1771,7 +1771,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[Olivia Jack - Hydra, Live Coding Visuals in the Browser]{id="cw7tPDrFIQg"}
 
-演奏中にコードを書き換えて映像を作る。参考: [Hydra](https://hydra.ojack.xyz/)、[Live coding](https://en.wikipedia.org/wiki/Live_coding)。
+演奏中にコードを書き換えて映像を作る。参考にしたのは [Hydra](https://hydra.ojack.xyz/)、[Live coding](https://en.wikipedia.org/wiki/Live_coding) である。
 
 ### ジェネラティブアート
 
@@ -1785,7 +1785,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![写真モザイクの例](https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Franz_Marc_Blue_Horse_1911_Photomosaic.jpg/960px-Franz_Marc_Blue_Horse_1911_Photomosaic.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Franz_Marc_Blue_Horse_1911_Photomosaic.jpg)（F7a8、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Franz_Marc_Blue_Horse_1911_Photomosaic.jpg) から引用した。作者は F7a8 で、ライセンスは CC BY-SA 4.0 である。
 
 たくさんの小さな画像を並べて一枚の絵にする。参考: [Photographic mosaic](https://en.wikipedia.org/wiki/Photographic_mosaic)。
 
@@ -1795,7 +1795,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![メタボールの例](https://upload.wikimedia.org/wikipedia/commons/8/8b/Metaballs.png)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Metaballs.png)（GlydeG、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Metaballs.png) から引用した。作者は GlydeG で、ライセンスはパブリックドメインである。
 
 近づくと溶け合う玉。参考: [Metaballs](https://en.wikipedia.org/wiki/Metaballs)。
 
@@ -1805,7 +1805,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![ストレンジアトラクターの例](https://upload.wikimedia.org/wikipedia/commons/1/13/A_Trajectory_Through_Phase_Space_in_a_Lorenz_Attractor.gif)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_Trajectory_Through_Phase_Space_in_a_Lorenz_Attractor.gif)（Dan Quinn、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_Trajectory_Through_Phase_Space_in_a_Lorenz_Attractor.gif) から引用した。作者は Dan Quinn で、ライセンスは CC BY-SA 3.0 である。
 
 方程式の軌道が描く蝶のような線。参考: [Lorenz system](https://en.wikipedia.org/wiki/Lorenz_system)。
 
@@ -1815,9 +1815,9 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![ハーモノグラフ・スピログラフの例](https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Harmon%C3%B3grafo.jpg/960px-Harmon%C3%B3grafo.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Harmon%C3%B3grafo.jpg)（Rodrigo Tetsuo Argenton、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Harmon%C3%B3grafo.jpg) から引用した。作者は Rodrigo Tetsuo Argenton で、ライセンスは CC BY-SA 4.0 である。
 
-振り子や歯車の組み合わせで幾何学の線を描く。参考: [Harmonograph](https://en.wikipedia.org/wiki/Harmonograph)、[Spirograph](https://en.wikipedia.org/wiki/Spirograph)。
+振り子や歯車の組み合わせで幾何学の線を描く。参考にしたのは [Harmonograph](https://en.wikipedia.org/wiki/Harmonograph)、[Spirograph](https://en.wikipedia.org/wiki/Spirograph) である。
 
 ### 落ち砂
 
@@ -1825,7 +1825,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![落ち砂の例](https://upload.wikimedia.org/wikipedia/commons/3/31/PowderToy.png)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PowderToy.png)（Powder Toy contributors、GPL）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PowderToy.png) から引用した。作者は Powder Toy contributors で、ライセンスは GPL である。
 
 一粒ずつの砂や水が流れて積もる。参考: [Falling-sand game](https://en.wikipedia.org/wiki/Falling-sand_game)。
 
@@ -1841,7 +1841,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![平面充填の例](https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Ceramic_Tile_Tessellations_in_Marrakech.jpg/960px-Ceramic_Tile_Tessellations_in_Marrakech.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ceramic_Tile_Tessellations_in_Marrakech.jpg)（Ian Alexander、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ceramic_Tile_Tessellations_in_Marrakech.jpg) から引用した。作者は Ian Alexander で、ライセンスは CC BY-SA 3.0 である。
 
 同じ形の敷き詰めを少しずつ変形させていく。参考: [Tessellation](https://en.wikipedia.org/wiki/Tessellation)。
 
@@ -1851,7 +1851,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![点描の例](https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Jar_MET_DP168331_%28cropped%29.jpg/960px-Jar_MET_DP168331_%28cropped%29.jpg)
 
-画像: [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Jar_MET_DP168331_(cropped).jpg>)（Capodimonte Porcelain Factory、CC0）
+画像は [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Jar_MET_DP168331_(cropped).jpg>) から引用した。作者は Capodimonte Porcelain Factory で、ライセンスは CC0 である。
 
 点の密度で明暗を描く。参考: [Stippling](https://en.wikipedia.org/wiki/Stippling)。
 
@@ -1867,7 +1867,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![超立方体の例](https://upload.wikimedia.org/wikipedia/commons/5/55/8-cell-simple.gif)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:8-cell-simple.gif)（JasonHise at English Wikipedia、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:8-cell-simple.gif) から引用した。作者は JasonHise at English Wikipedia で、ライセンスはパブリックドメインである。
 
 4 次元の立方体を回して 3 次元に投影する。参考: [Tesseract](https://en.wikipedia.org/wiki/Tesseract)。
 
@@ -1877,7 +1877,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![画像のワープの例](https://upload.wikimedia.org/wikipedia/commons/d/d8/Image_warping_example.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Image_warping_example.jpg)（Salemterrano、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Image_warping_example.jpg) から引用した。作者は Salemterrano で、ライセンスは CC BY-SA 3.0 である。
 
 画像を座標ごとねじったり渦を巻かせたりして流す。参考: [Image warping](https://en.wikipedia.org/wiki/Image_warping)。
 
@@ -1887,9 +1887,9 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![フラクタルフレームの例](https://upload.wikimedia.org/wikipedia/commons/3/35/Electricsheep-14156.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electricsheep-14156.jpg)（Überraschungsbilder、CC BY 2.5）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Electricsheep-14156.jpg) から引用した。作者は Überraschungsbilder で、ライセンスは CC BY 2.5 である。
 
-反復関数系で炎のような光の模様を生み、少しずつ変形させる。参考: [Fractal flame](https://en.wikipedia.org/wiki/Fractal_flame)、[Electric Sheep](https://en.wikipedia.org/wiki/Electric_Sheep)。
+反復関数系で炎のような光の模様を生み、少しずつ変形させる。参考にしたのは [Fractal flame](https://en.wikipedia.org/wiki/Fractal_flame)、[Electric Sheep](https://en.wikipedia.org/wiki/Electric_Sheep) である。
 
 ### サイケデリック
 
@@ -1897,7 +1897,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![サイケデリックの例](https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Psychedelic_eye.jpg/960px-Psychedelic_eye.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Psychedelic_eye.jpg)（Belbury、CC BY 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Psychedelic_eye.jpg) から引用した。作者は Belbury で、ライセンスは CC BY 4.0 である。
 
 極彩色、渦、溶ける模様で酩酊感を出す。参考: [Psychedelic art](https://en.wikipedia.org/wiki/Psychedelic_art)。
 
@@ -1907,9 +1907,9 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![曼荼羅と神聖幾何学の例](https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Manjuvajramandala_con_43_divinit%C3%A0_-_Unknown_-_Google_Cultural_Institute.jpg/960px-Manjuvajramandala_con_43_divinit%C3%A0_-_Unknown_-_Google_Cultural_Institute.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Manjuvajramandala_con_43_divinit%C3%A0_-_Unknown_-_Google_Cultural_Institute.jpg)（作者不明、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Manjuvajramandala_con_43_divinit%C3%A0_-_Unknown_-_Google_Cultural_Institute.jpg) から引用した。作者は不明で、ライセンスはパブリックドメインである。
 
-中心から対称に広がる幾何学模様を回す。参考: [Mandala](https://en.wikipedia.org/wiki/Mandala)、[Sacred geometry](https://en.wikipedia.org/wiki/Sacred_geometry)。
+中心から対称に広がる幾何学模様を回す。参考にしたのは [Mandala](https://en.wikipedia.org/wiki/Mandala)、[Sacred geometry](https://en.wikipedia.org/wiki/Sacred_geometry) である。
 
 ### プロシージャル生成
 
@@ -1923,13 +1923,13 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[Cinema 4D MoGraph Cloner, Effectors and Fields]{id="-z-kQNfWdWg"}
 
-1つの形を格子や円に大量に複製し、波や音で位置と大きさを動かす。参考: [Unreal Engine のクローナー](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine)、[TouchDesigner のインスタンシング](https://derivative.ca/tags/instancing)。
+1つの形を格子や円に大量に複製し、波や音で位置と大きさを動かす。参考にしたのは [Unreal Engine のクローナー](https://dev.epicgames.com/documentation/unreal-engine/motion-design-cloners-and-effectors-in-unreal-engine)、[TouchDesigner のインスタンシング](https://derivative.ca/tags/instancing) である。
 
 ### 膨らんだ 3D
 
 ::youtube[3D Motion Design Showreel 2025 - Product Animations]{id="tvWoD0EuL9U"}
 
-空気で膨らんだような、ぷにぷにした形。参考: [LottieFiles のトレンド記事](https://lottiefiles.com/blog/design-inspiration/animation-and-motion-design-trends-2024)。
+空気で膨らんだような、ぷにぷにした形にする。参考: [LottieFiles のトレンド記事](https://lottiefiles.com/blog/design-inspiration/animation-and-motion-design-trends-2024)。
 
 ### ベントーグリッド
 
@@ -1975,7 +1975,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![スペクトログラムの例](https://upload.wikimedia.org/wikipedia/commons/c/c5/Spectrogram-19thC.png)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spectrogram-19thC.png)（Aquegg、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Spectrogram-19thC.png) から引用した。作者は Aquegg で、ライセンスはパブリックドメインである。
 
 時間と周波数の平面に音を絵として描く。参考: [Spectrogram](https://en.wikipedia.org/wiki/Spectrogram)。
 
@@ -1997,7 +1997,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![サイマティクスの例](https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Resonance_Chladni_Soundboard_Harpsichord_Clavecin.jpg/960px-Resonance_Chladni_Soundboard_Harpsichord_Clavecin.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Resonance_Chladni_Soundboard_Harpsichord_Clavecin.jpg)（WikiRigaou、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Resonance_Chladni_Soundboard_Harpsichord_Clavecin.jpg) から引用した。作者は WikiRigaou で、ライセンスは CC BY-SA 3.0 である。
 
 音の振動で水や砂に模様を浮かび上がらせる。参考: [Cymatics](https://en.wikipedia.org/wiki/Cymatics)。
 
@@ -2005,13 +2005,13 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[An Optical Poem - produced by Oskar Fischinger 1938]{id="6Xc4g00FFLk"}
 
-抽象的な形と色を音楽のように組み立てる。参考: [Visual music](https://en.wikipedia.org/wiki/Visual_music)、[Oskar Fischinger](https://en.wikipedia.org/wiki/Oskar_Fischinger)、[ファンタジア](<https://en.wikipedia.org/wiki/Fantasia_(1940_film)>)。
+抽象的な形と色を音楽のように組み立てる。参考にしたのは [Visual music](https://en.wikipedia.org/wiki/Visual_music)、[Oskar Fischinger](https://en.wikipedia.org/wiki/Oskar_Fischinger)、[ファンタジア](<https://en.wikipedia.org/wiki/Fantasia_(1940_film)>) である。
 
 ### 楽譜の可視化
 
 ::youtube[Malinowski, Fugue for Friday (Dragnet Fugue)]{id="o9Xl96fARXI"}
 
-ピアノロールや図形で音符の流れを見せる。参考: [Stephen Malinowski](https://en.wikipedia.org/wiki/Stephen_Malinowski)、[Synthesia](<https://en.wikipedia.org/wiki/Synthesia_(video_game)>)。
+ピアノロールや図形で音符の流れを見せる。参考にしたのは [Stephen Malinowski](https://en.wikipedia.org/wiki/Stephen_Malinowski)、[Synthesia](<https://en.wikipedia.org/wiki/Synthesia_(video_game)>) である。
 
 ### 楽器ごとの対応
 
@@ -2023,25 +2023,25 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[The Chemical Brothers - Star Guitar (Official Music Video)]{id="0S43IwBF0uM"}
 
-車窓を流れる建物などを曲の音に合わせて並べる。参考: [Chemical Brothers の Star Guitar](https://en.wikipedia.org/wiki/Star_Guitar)、[Michel Gondry](https://en.wikipedia.org/wiki/Michel_Gondry)。
+車窓を流れる建物などを曲の音に合わせて並べる。参考にしたのは [Chemical Brothers の Star Guitar](https://en.wikipedia.org/wiki/Star_Guitar)、[Michel Gondry](https://en.wikipedia.org/wiki/Michel_Gondry) である。
 
 ### ライトオルガン・カラーオルガン
 
 ::youtube[Color Organ - Visual Tour & Demo]{id="J8uPyZkTo14"}
 
-音の高さや大きさで照明の色を変える。参考: [Light organ](https://en.wikipedia.org/wiki/Light_organ)、[Color organ](https://en.wikipedia.org/wiki/Color_organ)。
+音の高さや大きさで照明の色を変える。参考にしたのは [Light organ](https://en.wikipedia.org/wiki/Light_organ)、[Color organ](https://en.wikipedia.org/wiki/Color_organ) である。
 
 ### 噴水ショー
 
 ::youtube[Tiesto - Bellagio Fountains, Las Vegas]{id="iNQpcDuE6e4"}
 
-水の動きと照明を曲に合わせる。参考: [Musical fountain](https://en.wikipedia.org/wiki/Musical_fountain)、[ベラージオ](<https://en.wikipedia.org/wiki/Bellagio_(resort)>)。
+水の動きと照明を曲に合わせる。参考にしたのは [Musical fountain](https://en.wikipedia.org/wiki/Musical_fountain)、[ベラージオ](<https://en.wikipedia.org/wiki/Bellagio_(resort)>) である。
 
 ### 音MAD・YTPMV
 
 ::youtube[Bakayaroizer (Oto-MAD)]{id="-oBpj9itEjA"}
 
-素材の声や音を音程に合わせて切り貼りし、曲にする。参考: [音MAD](https://ja.wikipedia.org/wiki/音MAD)、[YouTube Poop](https://en.wikipedia.org/wiki/YouTube_poop)。
+素材の声や音を音程に合わせて切り貼りし、曲にする。参考にしたのは [音MAD](https://ja.wikipedia.org/wiki/音MAD)、[YouTube Poop](https://en.wikipedia.org/wiki/YouTube_poop) である。
 
 ### MAD・AMV
 
@@ -2061,9 +2061,9 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![音楽プレイヤーのビジュアライザーの例](https://upload.wikimedia.org/wikipedia/commons/f/fb/Milkdrop_Screenshot_Mandala_Chasers.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Milkdrop_Screenshot_Mandala_Chasers.jpg)（Xanthine Complex、BSD）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Milkdrop_Screenshot_Mandala_Chasers.jpg) から引用した。作者は Xanthine Complex で、ライセンスは BSD である。
 
-再生中の曲に合わせて模様が流れ続ける。参考: [Winamp](https://en.wikipedia.org/wiki/Winamp)、[MilkDrop](https://en.wikipedia.org/wiki/MilkDrop)。
+再生中の曲に合わせて模様が流れ続ける。参考にしたのは [Winamp](https://en.wikipedia.org/wiki/Winamp)、[MilkDrop](https://en.wikipedia.org/wiki/MilkDrop) である。
 
 ## VJ の現場の操作
 
@@ -2073,7 +2073,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![ループ素材の重ね合わせの例](https://upload.wikimedia.org/wikipedia/commons/3/38/Vj_with_two_sources.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vj_with_two_sources.jpg)（Carriegates、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vj_with_two_sources.jpg) から引用した。作者は Carriegates で、ライセンスは CC BY-SA 3.0 である。
 
 短い繰り返しの映像を何層も重ね、その場で切り替える。参考: [VJing](https://en.wikipedia.org/wiki/VJing)。
 
@@ -2083,9 +2083,9 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ![合成モードの例](https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Digital_colouring_blend_modes_demonstration.png/960px-Digital_colouring_blend_modes_demonstration.png)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Digital_colouring_blend_modes_demonstration.png)（YuriNikolai、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Digital_colouring_blend_modes_demonstration.png) から引用した。作者は YuriNikolai で、ライセンスは CC BY-SA 4.0 である。
 
-加算・スクリーン・乗算・差分などでレイヤーを混ぜる。参考: [Resolume の解説](https://resolume.com/support/en/blend-modes)、[Blend modes](https://en.wikipedia.org/wiki/Blend_modes)。
+加算・スクリーン・乗算・差分などでレイヤーを混ぜる。参考にしたのは [Resolume の解説](https://resolume.com/support/en/blend-modes)、[Blend modes](https://en.wikipedia.org/wiki/Blend_modes) である。
 
 ### カットとタイムスイッチ
 
@@ -2115,7 +2115,7 @@ PC やスマホの画面だけで話を進める。参考: [Screenlife](https://
 
 ::youtube[LED Pixel Mapping 3D 360° Tube lighting show - Night Club - Anmingli]{id="j20sWiRfm-Y"}
 
-LED や照明の各灯を画素とみなして映像を流す。参考: [VU Studio のマニュアル](https://docs.vu.studio/docs/user-guide/pixel-mapping)、[Art-Net](https://en.wikipedia.org/wiki/Art-Net)。
+LED や照明の各灯を画素とみなして映像を流す。参考にしたのは [VU Studio のマニュアル](https://docs.vu.studio/docs/user-guide/pixel-mapping)、[Art-Net](https://en.wikipedia.org/wiki/Art-Net) である。
 
 ### 照明との連動
 
@@ -2133,7 +2133,7 @@ LED や照明の各灯を画素とみなして映像を流す。参考: [VU Stud
 
 ::youtube[Something Scintillant - TouchDesigner]{id="_AuGX_TBDnI"}
 
-会場で撮った演者の映像に、その場でエフェクトを掛けて大画面に出す。参考: [Image magnification](https://en.wikipedia.org/wiki/Image_magnification)、[TouchDesigner のエッジとフィードバック](https://derivative.ca/community-post/tutorial/create-edge-feedback-concert-visuals/75058)。
+会場で撮った演者の映像に、その場でエフェクトを掛けて大画面に出す。参考にしたのは [Image magnification](https://en.wikipedia.org/wiki/Image_magnification)、[TouchDesigner のエッジとフィードバック](https://derivative.ca/community-post/tutorial/create-edge-feedback-concert-visuals/75058) である。
 
 ## AI と 3D 取り込み
 
@@ -2143,7 +2143,7 @@ LED や照明の各灯を画素とみなして映像を流す。参考: [VU Stud
 
 ![画風変換の例](https://upload.wikimedia.org/wikipedia/commons/a/a2/Mona_lisa_the_starry_night_o_lbfgs_i_content_h_720_m_vgg19_cw_100000.0_sw_30000.0_tv_1.0.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mona_lisa_the_starry_night_o_lbfgs_i_content_h_720_m_vgg19_cw_100000.0_sw_30000.0_tv_1.0.jpg)（Pjfinlay、CC0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mona_lisa_the_starry_night_o_lbfgs_i_content_h_720_m_vgg19_cw_100000.0_sw_30000.0_tv_1.0.jpg) から引用した。作者は Pjfinlay で、ライセンスは CC0 である。
 
 映像を別の絵の画風で描き直す。参考: [Neural style transfer](https://en.wikipedia.org/wiki/Neural_style_transfer)。
 
@@ -2153,7 +2153,7 @@ LED や照明の各灯を画素とみなして映像を流す。参考: [VU Stud
 
 ![拡散モデルの連続生成の例](https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Astronaut_Riding_a_Horse_%28SD3.5%29.webp/960px-Astronaut_Riding_a_Horse_%28SD3.5%29.webp)
 
-画像: [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Astronaut_Riding_a_Horse_(SD3.5).webp>)（VulcanSphere、パブリックドメイン）
+画像は [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Astronaut_Riding_a_Horse_(SD3.5).webp>) から引用した。作者は VulcanSphere で、ライセンスはパブリックドメインである。
 
 前の絵を元に次の絵を生成し続け、溶けるように変わっていく。参考: [Stable Diffusion](https://en.wikipedia.org/wiki/Stable_Diffusion)。
 
@@ -2185,7 +2185,7 @@ LED や照明の各灯を画素とみなして映像を流す。参考: [VU Stud
 
 ::youtube[What is 3D Gaussian Splatting]{id="Tnij_xHEnXc"}
 
-写真から光の場を学習し、実写の空間を自由な視点で飛び回る。参考: [NeRF](https://en.wikipedia.org/wiki/Neural_radiance_field)、[Gaussian splatting](https://en.wikipedia.org/wiki/Gaussian_splatting)。
+写真から光の場を学習し、実写の空間を自由な視点で飛び回る。参考にしたのは [NeRF](https://en.wikipedia.org/wiki/Neural_radiance_field)、[Gaussian splatting](https://en.wikipedia.org/wiki/Gaussian_splatting) である。
 
 ### ボリュメトリックキャプチャ
 
@@ -2197,13 +2197,13 @@ LED や照明の各灯を画素とみなして映像を流す。参考: [VU Stud
 
 ::youtube[Behind the Scenes - The Last of Us (Making of)]{id="LH18nGoIUKo"}
 
-人の動きを取り込んで CG の体に移す。参考: [Motion capture](https://en.wikipedia.org/wiki/Motion_capture)、[VTuber](https://en.wikipedia.org/wiki/VTuber)。
+人の動きを取り込んで CG の体に移す。参考にしたのは [Motion capture](https://en.wikipedia.org/wiki/Motion_capture)、[VTuber](https://en.wikipedia.org/wiki/VTuber) である。
 
 ### 体の追跡
 
 ::youtube[Kinect + MotionBuilder Live Motion Capture Test]{id="y2mbQXVtLVw"}
 
-カメラや深度センサーで人の形を拾い、映像を体にまとわせる。参考: [Kinect](https://en.wikipedia.org/wiki/Kinect)、[ライゾマティクス](https://en.wikipedia.org/wiki/Rhizomatiks)。
+カメラや深度センサーで人の形を拾い、映像を体にまとわせる。参考にしたのは [Kinect](https://en.wikipedia.org/wiki/Kinect)、[ライゾマティクス](https://en.wikipedia.org/wiki/Rhizomatiks) である。
 
 ### オプティカルフロー
 
@@ -2211,7 +2211,7 @@ LED や照明の各灯を画素とみなして映像を流す。参考: [VU Stud
 
 ![オプティカルフローの例](https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Opticfloweg.png/960px-Opticfloweg.png)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Opticfloweg.png)（Mathletesfoot、CC BY 2.5）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Opticfloweg.png) から引用した。作者は Mathletesfoot で、ライセンスは CC BY 2.5 である。
 
 画素の動きの向きを求め、動きに沿って粒や色を流す。参考: [Optical flow](https://en.wikipedia.org/wiki/Optical_flow)。
 
@@ -2241,7 +2241,7 @@ LED や照明の各灯を画素とみなして映像を流す。参考: [VU Stud
 
 ![プロジェクションマッピングの例](https://upload.wikimedia.org/wikipedia/commons/9/92/Had_to_wait_for_5ENSES_to_close_to_avoid_spoilers_but_nice_projection_mapping_by_%40DoloresJoya_%40CODA_ME_codame_%28photo_by_j_bizzie%29.jpg)
 
-画像: [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Had_to_wait_for_5ENSES_to_close_to_avoid_spoilers_but_nice_projection_mapping_by_@DoloresJoya_@CODA_ME_codame_(photo_by_j_bizzie).jpg>)（j bizzie、CC BY 2.0）
+画像は [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Had_to_wait_for_5ENSES_to_close_to_avoid_spoilers_but_nice_projection_mapping_by_@DoloresJoya_@CODA_ME_codame_(photo_by_j_bizzie).jpg>) から引用した。作者は j bizzie で、ライセンスは CC BY 2.0 である。
 
 建物や物の形に合わせて映像を投影する。参考: [Projection mapping](https://en.wikipedia.org/wiki/Projection_mapping)。
 
@@ -2263,9 +2263,9 @@ LED や照明の各灯を画素とみなして映像を流す。参考: [VU Stud
 
 ![錯視ビジョンの例](https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Cross-Shinjuku-Vision_2023.jpg/960px-Cross-Shinjuku-Vision_2023.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cross-Shinjuku-Vision_2023.jpg)（MaedaAkihiko、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cross-Shinjuku-Vision_2023.jpg) から引用した。作者は MaedaAkihiko で、ライセンスは CC BY-SA 4.0 である。
 
-曲がった画面と角度で、立体が飛び出して見える。参考: [新宿の 3D 猫](https://ja.wikipedia.org/wiki/クロス新宿ビジョン)、[Anamorphosis](https://en.wikipedia.org/wiki/Anamorphosis)。
+曲がった画面と角度で、立体が飛び出して見える。参考にしたのは [新宿の 3D 猫](https://ja.wikipedia.org/wiki/クロス新宿ビジョン)、[Anamorphosis](https://en.wikipedia.org/wiki/Anamorphosis) である。
 
 ### ペッパーズ・ゴースト
 
@@ -2273,7 +2273,7 @@ LED や照明の各灯を画素とみなして映像を流す。参考: [VU Stud
 
 ![ペッパーズ・ゴーストの例](https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Peppers_Ghost.jpg/960px-Peppers_Ghost.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peppers_Ghost.jpg)（Bertrand、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Peppers_Ghost.jpg) から引用した。作者は Bertrand で、ライセンスはパブリックドメインである。
 
 斜めの透明な板に映して、舞台に人がいるように見せる。参考: [Pepper's ghost](https://en.wikipedia.org/wiki/Pepper%27s_ghost)。
 
@@ -2281,7 +2281,7 @@ LED や照明の各灯を画素とみなして映像を流す。参考: [VU Stud
 
 ::youtube[Hatsune Miku Magical Mirai 2019 live - Bless Your Breath]{id="7EEUU-yIN5c"}
 
-舞台前の透明な幕に CG の歌い手を映し、生バンドと共演させる。参考: [マジカルミライ](https://ja.wikipedia.org/wiki/マジカルミライ)、[Miku Expo](https://en.wikipedia.org/wiki/Hatsune_Miku_Expo)。
+舞台前の透明な幕に CG の歌い手を映し、生バンドと共演させる。参考にしたのは [マジカルミライ](https://ja.wikipedia.org/wiki/マジカルミライ)、[Miku Expo](https://en.wikipedia.org/wiki/Hatsune_Miku_Expo) である。
 
 ### LED ボリューム
 
@@ -2295,7 +2295,7 @@ LED の壁に背景を映し、その前で撮影する。参考: [StageCraft](h
 
 ![レーザーの例](https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Classical_spectacular_laser_effects.jpg/960px-Classical_spectacular_laser_effects.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Classical_spectacular_laser_effects.jpg)（fir0002、GFDL 1.2）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Classical_spectacular_laser_effects.jpg) から引用した。作者は fir0002 で、ライセンスは GFDL 1.2 である。
 
 線や面の光を空間に描く。参考: [Laser lighting display](https://en.wikipedia.org/wiki/Laser_lighting_display)。
 
@@ -2305,7 +2305,7 @@ LED の壁に背景を映し、その前で撮影する。参考: [StageCraft](h
 
 ![ドローンショーの例](https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Coronation_Concert_DCMS.jpg/960px-Coronation_Concert_DCMS.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coronation_Concert_DCMS.jpg)（英国文化・メディア・スポーツ省、パブリックドメイン）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coronation_Concert_DCMS.jpg) から引用した。作者は 英国文化・メディア・スポーツ省 で、ライセンスはパブリックドメインである。
 
 光るドローンの群れで夜空に絵を描く。参考: [Drone light show](https://en.wikipedia.org/wiki/Drone_light_show)。
 
@@ -2315,7 +2315,7 @@ LED の壁に背景を映し、その前で撮影する。参考: [StageCraft](h
 
 ![インフィニティミラーの例](https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Infinity_mirror_in_a_public_bathroom.jpg/960px-Infinity_mirror_in_a_public_bathroom.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Infinity_mirror_in_a_public_bathroom.jpg)（Brian Snelson、CC BY 2.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Infinity_mirror_in_a_public_bathroom.jpg) から引用した。作者は Brian Snelson で、ライセンスは CC BY 2.0 である。
 
 向かい合う鏡で光を無限に続かせる。参考: [Infinity mirror](https://en.wikipedia.org/wiki/Infinity_mirror)。
 
@@ -2325,9 +2325,9 @@ LED の壁に背景を映し、その前で撮影する。参考: [StageCraft](h
 
 ![リキッドライトショーの例](https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Liquid_light_show_%283625585961%29.jpg/960px-Liquid_light_show_%283625585961%29.jpg)
 
-画像: [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Liquid_light_show_(3625585961).jpg>)（TORLEY、CC BY 2.0）
+画像は [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Liquid_light_show_(3625585961).jpg>) から引用した。作者は TORLEY で、ライセンスは CC BY 2.0 である。
 
-色のついた液体を OHP で投影し、曲に合わせて揺らす。参考: [Liquid light show](https://en.wikipedia.org/wiki/Liquid_light_show)、[Joshua Light Show](https://en.wikipedia.org/wiki/Joshua_Light_Show)。
+色のついた液体を OHP で投影し、曲に合わせて揺らす。参考にしたのは [Liquid light show](https://en.wikipedia.org/wiki/Liquid_light_show)、[Joshua Light Show](https://en.wikipedia.org/wiki/Joshua_Light_Show) である。
 
 ### 360 度動画
 
@@ -2341,9 +2341,9 @@ LED の壁に背景を映し、その前で撮影する。参考: [StageCraft](h
 
 ![立体視の例](https://upload.wikimedia.org/wikipedia/commons/0/0a/Hammer_anaglyph_%2814656149338%29.jpg)
 
-画像: [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Hammer_anaglyph_(14656149338).jpg>)（John Johnston、CC BY-SA 2.0）
+画像は [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Hammer_anaglyph_(14656149338).jpg>) から引用した。作者は John Johnston で、ライセンスは CC BY-SA 2.0 である。
 
-左右の目に違う映像を見せて奥行きを出す。参考: [Stereoscopy](https://en.wikipedia.org/wiki/Stereoscopy)、[アナグリフ](https://en.wikipedia.org/wiki/Anaglyph_3D)。
+左右の目に違う映像を見せて奥行きを出す。参考にしたのは [Stereoscopy](https://en.wikipedia.org/wiki/Stereoscopy)、[アナグリフ](https://en.wikipedia.org/wiki/Anaglyph_3D) である。
 
 ### AR 演出
 
@@ -2363,7 +2363,7 @@ LED の壁に背景を映し、その前で撮影する。参考: [StageCraft](h
 
 ![無線制御のリストバンドの例](https://upload.wikimedia.org/wikipedia/commons/c/cc/Mylo_Xyloto_Tour_at_the_Vicente_Calder%C3%B3n_Stadium_%283%29.jpg)
 
-画像: [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Mylo_Xyloto_Tour_at_the_Vicente_Calder%C3%B3n_Stadium_(3).jpg>)（Carlos RM、CC BY 2.0）
+画像は [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Mylo_Xyloto_Tour_at_the_Vicente_Calder%C3%B3n_Stadium_(3).jpg>) から引用した。作者は Carlos RM で、ライセンスは CC BY 2.0 である。
 
 観客の腕のライトを曲に合わせて一斉に光らせる。参考: [Xyloband](https://en.wikipedia.org/wiki/Xyloband)。
 
@@ -2379,9 +2379,9 @@ LED の壁に背景を映し、その前で撮影する。参考: [StageCraft](h
 
 ![マルチスクリーンの例](https://upload.wikimedia.org/wikipedia/commons/9/99/Bel._Cinerama_scherm_wit_gemaakt_1.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bel._Cinerama_scherm_wit_gemaakt_1.jpg)（Sjorsensjimmie、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bel._Cinerama_scherm_wit_gemaakt_1.jpg) から引用した。作者は Sjorsensjimmie で、ライセンスは CC BY-SA 4.0 である。
 
-横に並べた複数の画面を1つの視野として使う。参考: [Multi-screen](https://en.wikipedia.org/wiki/Multi-screen)、[Cinerama](https://en.wikipedia.org/wiki/Cinerama)。
+横に並べた複数の画面を1つの視野として使う。参考にしたのは [Multi-screen](https://en.wikipedia.org/wiki/Multi-screen)、[Cinerama](https://en.wikipedia.org/wiki/Cinerama) である。
 
 ### ドーム投影
 
@@ -2389,9 +2389,9 @@ LED の壁に背景を映し、その前で撮影する。参考: [StageCraft](h
 
 ![ドーム投影の例](https://upload.wikimedia.org/wikipedia/commons/3/31/Belgrade_Planetarium_theatre_day.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Belgrade_Planetarium_theatre_day.jpg)（Vlajko、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Belgrade_Planetarium_theatre_day.jpg) から引用した。作者は Vlajko で、ライセンスは CC BY-SA 3.0 である。
 
-半球の天井一面に映し、包まれる体験にする。参考: [Fulldome](https://en.wikipedia.org/wiki/Fulldome)、[Planetarium](https://en.wikipedia.org/wiki/Planetarium)。
+半球の天井一面に映し、包まれる体験にする。参考にしたのは [Fulldome](https://en.wikipedia.org/wiki/Fulldome)、[Planetarium](https://en.wikipedia.org/wiki/Planetarium) である。
 
 ### 巨大スクリーン
 
@@ -2423,7 +2423,7 @@ LED の壁に背景を映し、その前で撮影する。参考: [StageCraft](h
 
 ::youtube[What's The Difference Between Fog and Haze Machines - GetInTheMix]{id="AwcLCu6kf9Q"}
 
-煙で光の筋を見せ、低く這う霧で雲の上を作る。参考: [Fog machine](https://en.wikipedia.org/wiki/Fog_machine)、[Haze machine](https://en.wikipedia.org/wiki/Haze_machine)。
+煙で光の筋を見せ、低く這う霧で雲の上を作る。参考にしたのは [Fog machine](https://en.wikipedia.org/wiki/Fog_machine)、[Haze machine](https://en.wikipedia.org/wiki/Haze_machine) である。
 
 ### カブキドロップ
 
@@ -2455,9 +2455,9 @@ LED の壁に背景を映し、その前で撮影する。参考: [StageCraft](h
 
 ![せりと回り舞台の例](https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/%E6%9D%91%E5%9B%BD%E5%BA%A7_%28%E5%B2%90%E9%98%9C%E7%9C%8C%E5%90%84%E5%8B%99%E3%83%B6%E5%8E%9F%E5%B8%82%29--%E5%BB%BB%E3%82%8A%E8%88%9E%E5%8F%B0murakuniza016.jpg/960px-%E6%9D%91%E5%9B%BD%E5%BA%A7_%28%E5%B2%90%E9%98%9C%E7%9C%8C%E5%90%84%E5%8B%99%E3%83%B6%E5%8E%9F%E5%B8%82%29--%E5%BB%BB%E3%82%8A%E8%88%9E%E5%8F%B0murakuniza016.jpg)
 
-画像: [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:%E6%9D%91%E5%9B%BD%E5%BA%A7_(%E5%B2%90%E9%98%9C%E7%9C%8C%E5%90%84%E5%8B%99%E3%83%B6%E5%8E%9F%E5%B8%82)--%E5%BB%BB%E3%82%8A%E8%88%9E%E5%8F%B0murakuniza016.jpg>)（杉山宣嗣、CC BY-SA 4.0）
+画像は [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:%E6%9D%91%E5%9B%BD%E5%BA%A7_(%E5%B2%90%E9%98%9C%E7%9C%8C%E5%90%84%E5%8B%99%E3%83%B6%E5%8E%9F%E5%B8%82)--%E5%BB%BB%E3%82%8A%E8%88%9E%E5%8F%B0murakuniza016.jpg>) から引用した。作者は杉山宣嗣で、ライセンスは CC BY-SA 4.0 である。
 
-床ごと演者をせり上げたり、舞台を回して場面を替える。参考: [Stage lift](https://en.wikipedia.org/wiki/Stage_lift)、[Revolving stage](https://en.wikipedia.org/wiki/Revolving_stage)。
+床ごと演者をせり上げたり、舞台を回して場面を替える。参考にしたのは [Stage lift](https://en.wikipedia.org/wiki/Stage_lift)、[Revolving stage](https://en.wikipedia.org/wiki/Revolving_stage) である。
 
 ### キネティック装置
 
@@ -2475,7 +2475,7 @@ LED の壁に背景を映し、その前で撮影する。参考: [StageCraft](h
 
 ![ヴェイパーウェイヴの例](https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Wikiwave_00000.png/960px-Wikiwave_00000.png)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wikiwave_00000.png)（AtikaAtikawa、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wikiwave_00000.png) から引用した。作者は AtikaAtikawa で、ライセンスは CC BY-SA 4.0 である。
 
 VHS のにじみ、古い CG、パステル色、彫刻とヤシの木を組み合わせる。参考: [Vaporwave](https://en.wikipedia.org/wiki/Vaporwave)。
 
@@ -2485,7 +2485,7 @@ VHS のにじみ、古い CG、パステル色、彫刻とヤシの木を組み�
 
 ![シンセウェイヴの例](https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Synthwave.svg/960px-Synthwave.svg.png)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Synthwave.svg)（j4p4n、CC0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Synthwave.svg) から引用した。作者は j4p4n で、ライセンスは CC0 である。
 
 ワイヤーフレームの地面、横縞の入った夕日、ネオンを組み合わせる。参考: [Synthwave](https://en.wikipedia.org/wiki/Synthwave)。
 
@@ -2495,7 +2495,7 @@ VHS のにじみ、古い CG、パステル色、彫刻とヤシの木を組み�
 
 ![サイバーパンクの例](https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Cyberpunk_city_%284065413356%29.jpg/960px-Cyberpunk_city_%284065413356%29.jpg)
 
-画像: [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Cyberpunk_city_(4065413356).jpg>)（TORLEY、CC BY-SA 2.0）
+画像は [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Cyberpunk_city_(4065413356).jpg>) から引用した。作者は TORLEY で、ライセンスは CC BY-SA 2.0 である。
 
 ネオン、雨と反射、浮かぶ UI、グリッチを組み合わせる。参考: [Cyberpunk](https://en.wikipedia.org/wiki/Cyberpunk)。
 
@@ -2505,7 +2505,7 @@ VHS のにじみ、古い CG、パステル色、彫刻とヤシの木を組み�
 
 ![Y2Kの例](https://upload.wikimedia.org/wikipedia/commons/c/c0/IMac_Bondi_Blue.jpg)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:IMac_Bondi_Blue.jpg)（HereToHelp、CC BY-SA 2.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:IMac_Bondi_Blue.jpg) から引用した。作者は HereToHelp で、ライセンスは CC BY-SA 2.0 である。
 
 クロームの金属質、半透明のプラスチック、粗いポリゴンの 3D を組み合わせる。参考: [Y2K aesthetic](https://en.wikipedia.org/wiki/Y2K_aesthetic)。
 
@@ -2515,7 +2515,7 @@ VHS のにじみ、古い CG、パステル色、彫刻とヤシの木を組み�
 
 ![フルティガー・エアロの例](https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Plasma_Workspaces.png/960px-Plasma_Workspaces.png)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plasma_Workspaces.png)（KDE、GPL）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plasma_Workspaces.png) から引用した。作者は KDE で、ライセンスは GPL である。
 
 光沢、水と泡、空と緑、半透明のガラスを組み合わせる。参考: [Frutiger Aero](https://en.wikipedia.org/wiki/Frutiger_Aero)。
 
@@ -2537,9 +2537,9 @@ VHS のにじみ、古い CG、パステル色、彫刻とヤシの木を組み�
 
 ![リミナルスペースの例](https://upload.wikimedia.org/wikipedia/commons/b/bb/HobbyTown_USA_Oshkosh_interior_under_construction_2002_%28The_Backrooms%29.jpg)
 
-画像: [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:HobbyTown_USA_Oshkosh_interior_under_construction_2002_(The_Backrooms).jpg>)（Bill Mazza、Bob Mazza、Copyrighted free use）
+画像は [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:HobbyTown_USA_Oshkosh_interior_under_construction_2002_(The_Backrooms).jpg>) から引用した。作者は Bill Mazza、Bob Mazza で、ライセンスは Copyrighted free use である。
 
-誰もいない蛍光灯の空間、少しずれた既視感を組み合わせる。参考: [Liminal space](<https://en.wikipedia.org/wiki/Liminal_space_(aesthetic)>)、[The Backrooms](https://en.wikipedia.org/wiki/The_Backrooms)。
+誰もいない蛍光灯の空間、少しずれた既視感を組み合わせる。参考にしたのは [Liminal space](<https://en.wikipedia.org/wiki/Liminal_space_(aesthetic)>)、[The Backrooms](https://en.wikipedia.org/wiki/The_Backrooms) である。
 
 ### グリッチコア
 
@@ -2559,7 +2559,7 @@ VHS のにじみ、古い CG、パステル色、彫刻とヤシの木を組み�
 
 ![シーパンクの例](https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Seapunk_is_Alive%21.png/960px-Seapunk_is_Alive%21.png)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Seapunk_is_Alive!.png)（Ridley369、CC BY-SA 3.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Seapunk_is_Alive!.png) から引用した。作者は Ridley369 で、ライセンスは CC BY-SA 3.0 である。
 
 90 年代の CG、水、イルカ、青緑のネオンを組み合わせる。参考: [Seapunk](https://en.wikipedia.org/wiki/Seapunk)。
 
@@ -2731,7 +2731,7 @@ VHS のにじみ、古い CG、パステル色、彫刻とヤシの木を組み�
 
 ![分解図の例](https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Gear_pump_exploded.svg/960px-Gear_pump_exploded.svg.png)
 
-画像: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gear_pump_exploded.svg)（Д.Ильин, Duk, cmglee、CC BY-SA 4.0）
+画像は [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gear_pump_exploded.svg) から引用した。作者は Д.Ильин, Duk, cmglee で、ライセンスは CC BY-SA 4.0 である。
 
 製品の部品を宙に浮かせて分解し、また組み上げる。参考: [Exploded-view drawing](https://en.wikipedia.org/wiki/Exploded-view_drawing)。
 

@@ -15,26 +15,6 @@ import { SITE_ORIGIN } from "./src/shared/config/site.ts";
 const TITLE = "サムネイルのモザイクアート";
 
 export default defineConfig({
-  msch: {
-    lint: {
-      overrides: [
-        {
-          files: ["src/entities/mosaic/lib/gpu-device.ts"],
-          rules: {
-            "baseline-js/use-baseline": [
-              "error",
-              {
-                available: "widely",
-                includeWebApis: { preset: "auto" },
-                includeJsBuiltins: { preset: "auto" },
-                ignoreFeatures: ["webgpu"],
-              },
-            ],
-          },
-        },
-      ],
-    },
-  },
   run: {
     tasks: {
       ...alchemyTasks,

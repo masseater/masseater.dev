@@ -1,12 +1,3 @@
-import { runMain } from "@r_masseater/masseater-utils/node-main";
-import { Match, pipe } from "effect";
+import { runBundle } from "#/app/bundle-command.ts";
 
-import { cargo } from "#/shared/lib/bundled.ts";
-
-const task = pipe(
-  Match.value(process.platform),
-  Match.when("darwin", () => "bundle-universal-all"),
-  Match.orElse(() => "bundle-all"),
-);
-
-runMain("pod-rattle-bundle")(cargo(["--package", "xtask", "--release", "--", task, "--release"]));
+runBundle();

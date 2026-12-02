@@ -28,7 +28,7 @@ decision model は、文章を生成せずに「どれを選ぶか」「はい /
 
 自分はタイムラインや友人がワイワイしているのを見て数日遅れで使い始めたのですが、使ってみてめちゃくちゃ革命を感じました。その革命に感動し、とりあえず [Claude Code](https://code.claude.com/docs) のハーネスに Jev を組み込み始めました。[jev-lint](https://github.com/mizchi/jev-lint)、[jev-pruner](https://github.com/tamaratran/jev-pruner)、[fast-jev-compaction](https://github.com/tamaratran/fast-jev-compaction)、[jevgrep](https://github.com/dzhng/jevgrep) などを入れたり、自作の [cc-jev-teacher](https://github.com/masseater/cc-jev-teacher) を作ったりしています。
 
-その中で、
+その中で起きたことを並べます。
 
 - Jev は超激安だと分かってはいたものの、従量課金を使うのは心理的なハードルがあった
 - そこで無料で使える [span-01 lite](https://openrouter.ai/respan/span-01-lite) で判定させていたら、Jev のときより明らかに誤検知が増えた
@@ -36,7 +36,6 @@ decision model は、文章を生成せずに「どれを選ぶか」「はい /
 - [Jev Decision Index](https://huggingface.co/spaces/multimodalart/jev-decision-index) など、decision model 向けのベンチマークはあるが、日本語のタスクがない
 - 日本語でいくつかのモデルを比較してみたものはあるが、現時点の decision model をまとめて体系的に測ったものは見つからなかった
 
-となりました。
 なければ作ってみよう、ということで、勉強がてら作ってみました。
 
 ## 作ってみた
@@ -47,11 +46,11 @@ decision model は、文章を生成せずに「どれを選ぶか」「はい /
 
 ### hard の基準を増やした
 
-本来ベンチマークは人間がちゃんとチェックすべきですが、流石に嫌なので、業務ルール判定のテストケースの作成は [Claude Opus 5.5](https://www.anthropic.com/claude/opus)(effort high)にやらせちゃってます。[Opus の日本語性能はかなりトップクラス](https://nejumi.ai)(Nejumi LLM リーダーボードでは前世代の Opus 5 が首位)なので参考にはなると思いますが、あくまで個人が試しに適当に作ってみた程度のものだということはご承知おきください。
+本来ベンチマークは人間がちゃんとチェックすべきですが、流石に嫌なので、業務ルール判定のテストケースの作成は [Claude Opus 5.5](https://www.anthropic.com/claude/opus)(effort high)にやらせちゃってます。[Opus の日本語性能はかなりトップクラス](https://nejumi.ai)(Nejumi LLM リーダーボードでは前世代の Opus 5 が首位)なので参考になるはずです。ただ、あくまで個人が思いつきで作ったものなので、その点はご承知おきください。
 
 正解は、1 問ごとに `claude -p` を構造化出力で 3 回独立に呼んで付けています。3 回とも一致した問題だけを採点に使い、割れた問題は「hard」として別集計にする設計でした。
 
-ところが実際に回すと、票が割れたのは 1 件だけで、hard が機能しませんでした。そこで、作るときに意図した答え(対の片方が適合、もう片方が不適合)と多数決が食い違う問題も hard に入れるようにしました。
+ところが実際に回すと、票が割れたのは 1 件だけで、hard が機能しませんでした。そこで、多数決が作成時の意図と食い違う問題も hard に含めました。意図した答えは、対の片方が適合で、もう片方が不適合になるというものです。
 
 業務ルール判定のスコアは「Opus 5.5 との一致率」でしかありません。目安として、JNLI で Opus 5.5 のラベルと人の正解を比べた一致率(91.5%)も出しています。
 

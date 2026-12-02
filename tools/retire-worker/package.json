@@ -4,6 +4,9 @@
   "private": true,
   "description": "Deletes a Cloudflare Worker together with its custom domains.",
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "dependencies": {
     "@distilled.cloud/cloudflare": "catalog:stack",
     "@r_masseater/masseater-utils": "catalog:",

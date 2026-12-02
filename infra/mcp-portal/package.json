@@ -4,6 +4,9 @@
   "private": true,
   "description": "mcp.masseater.dev, which gathers the owner's MCP servers behind one entry.",
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
     "@distilled.cloud/cloudflare": "catalog:stack",

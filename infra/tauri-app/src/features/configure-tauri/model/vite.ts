@@ -8,7 +8,7 @@ import type { UserConfig } from "vite-plus";
 const GENERATED = ["!src-tauri/gen/**", "!src-tauri/target/**", "!src-tauri/permissions/**"];
 
 const cargoCommand = (crate: string): string =>
-  `cargo fmt -p ${crate} --check && cargo clippy -p ${crate} --all-targets --locked -- -D warnings && cargo test -p ${crate} --locked`;
+  `cargo fmt -p ${crate} --check && cargo clippy -p ${crate} --all-targets --locked -- -D warnings`;
 
 export const tauriAppTasks = ({
   crate,
@@ -18,6 +18,16 @@ export const tauriAppTasks = ({
 > => ({
   cargo: { command: cargoCommand(crate), cache: { input: [...input, ...GENERATED], output: [] } },
   screen: { command: "vp build" },
+});
+
+export type Task = NonNullable<NonNullable<UserConfig["run"]>["tasks"]>[string];
+
+export const tauriCargoTest = ({
+  crate,
+  input,
+}: Readonly<{ crate: string; input: readonly CargoInput[] }>): Task => ({
+  command: `cargo test -p ${crate} --locked`,
+  cache: { input: [...input, ...GENERATED], output: [] },
 });
 
 const WINDOWS_INSTALLER =

@@ -8,8 +8,7 @@
     "#/*": "./src/*"
   },
   "exports": {
-    ".": "./src/app/main.ts",
-    "./embedder-worker": "./src/app/embedder-worker.ts"
+    ".": "./src/app/main.ts"
   },
   "dependencies": {
     "@effect/platform-node": "catalog:",

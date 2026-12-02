@@ -124,21 +124,27 @@ const formatOf: Fn<Readonly<{ pass: Pass; screen: GPUTextureFormat }>, GPUTextur
     onSome: () => TARGET_FORMAT,
   });
 
+const requestAdapter: Effect.Effect<GPUAdapter, GpuUnavailable> = Effect.gen(
+  function* requestAdapter() {
+    if (!("gpu" in navigator)) {
+      return yield* unavailable("adapter")();
+    }
+    const found = yield* Effect.tryPromise({
+      try: () => navigator.gpu.requestAdapter(),
+      catch: unavailable("adapter"),
+    });
+    return yield* Effect.fromOption(Option.fromNullishOr(found)).pipe(
+      Effect.mapError(unavailable("adapter")),
+    );
+  },
+);
+
 export const setUp: Fn<
   Readonly<{ passes: readonly Pass[]; gpu: GpuEffect }>,
   Effect.Effect<Setup, GpuUnavailable>
 > = ({ passes, gpu }) =>
   Effect.gen(function* requestGpu() {
-    const adapter = yield* Effect.tryPromise({
-      try: () => navigator.gpu.requestAdapter(),
-      catch: unavailable("adapter"),
-    }).pipe(
-      Effect.flatMap((found) =>
-        Effect.fromOption(Option.fromNullishOr(found)).pipe(
-          Effect.mapError(unavailable("adapter")),
-        ),
-      ),
-    );
+    const adapter = yield* requestAdapter;
     const device = yield* Effect.tryPromise({
       try: () => adapter.requestDevice(),
       catch: unavailable("device"),

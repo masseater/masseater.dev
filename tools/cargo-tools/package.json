@@ -4,6 +4,9 @@
   "private": true,
   "description": "Builds the Rust command-line tools the repository's tasks use, such as clap-validator and gungraun-runner.",
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "devDependencies": {
     "@masseater.dev/component-release": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",

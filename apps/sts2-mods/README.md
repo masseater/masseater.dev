@@ -1,6 +1,6 @@
 # Slay the Spire 2 の Mod
 
-Slay the Spire 2（Steam の AppID 2868840、Godot/MegaDot と C#）向けの Mod である。初代 Slay the Spire（Java・ModTheSpire・BaseMod）とは仕組みがまったく違う。
+Slay the Spire 2 向けの Mod である。Slay the Spire 2 は Steam の AppID が 2868840 で、Godot/MegaDot と C# で作られている。初代 Slay the Spire（Java・ModTheSpire・BaseMod）とは仕組みがまったく違う。
 
 | Mod              | 内容                                                                                                                                                                           |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

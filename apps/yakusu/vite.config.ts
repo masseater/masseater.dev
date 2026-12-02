@@ -1,16 +1,19 @@
-import { tauriAppConfig, tauriAppTasks } from "@masseater.dev/tauri-app/vite";
+import { tauriAppConfig, tauriAppTasks, tauriCargoTest } from "@masseater.dev/tauri-app/vite";
 import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
 import { Option } from "effect";
 import { defineConfig } from "vite-plus";
+
+const crate = {
+  crate: "yakusu",
+  input: await cargoInputs({ directory: import.meta.dirname }),
+};
 
 export default defineConfig({
   ...tauriAppConfig({ devPort: 1430, viewport: Option.some({ width: 1180, height: 760 }) }),
   run: {
     tasks: {
-      ...tauriAppTasks({
-        crate: "yakusu",
-        input: await cargoInputs({ directory: import.meta.dirname }),
-      }),
+      ...tauriAppTasks(crate),
+      "cargo-test": tauriCargoTest(crate),
       verify: { command: [], dependsOn: ["cargo", "screen"] },
       "release:linux": {
         command:

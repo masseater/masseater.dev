@@ -10,9 +10,10 @@ The base stack is TypeScript 7, Effect, Alchemy and Cloudflare.
 
 ## Commands
 
-- `vp run verify` runs every check in this repository. The pre-push hook runs the same checks.
+- `vp run verify` runs every check in this repository except the tests. The pre-push hook and the stop hook run it.
+- `vp run ci` runs verify and every test, the `test` and `cargo-test` tasks of every workspace. The `verify` workflow runs it on each push to main; tests do not run before a push.
 - To run one test, run `vp test run <file>` in that package's directory.
-- After a change, run `vp test run --since-last-run` at the repository root to run only the tests the change affects. The stop hook runs the whole suite through `vp run verify`.
+- After a change, run `vp test run --since-last-run` at the repository root to run only the tests the change affects.
 
 ## Rules
 

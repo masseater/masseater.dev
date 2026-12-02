@@ -12,7 +12,6 @@
   },
   "exports": {
     "./vite": "./src/app/vite.ts",
-    "./ui": "./src/app/ui.ts",
     "./effect-ui": "./src/app/effect-ui.ts",
     "./effect-ui/jsx-runtime": "./src/app/effect-ui-jsx-runtime.ts",
     "./remark-tree": "./src/app/remark-tree.ts",
@@ -27,7 +26,6 @@
     "@shikijs/rehype": "catalog:",
     "@stefanprobst/rehype-extract-toc": "catalog:",
     "effect": "catalog:stack",
-    "radix-ui": "catalog:stack",
     "rehype-slug": "catalog:",
     "remark-frontmatter": "catalog:",
     "remark-gfm": "catalog:",

@@ -1,17 +1,23 @@
 import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
 import { defineConfig } from "vite-plus";
 
+const cache = {
+  input: [...(await cargoInputs({ directory: import.meta.dirname }))],
+  output: [],
+};
+
 export default defineConfig({
   run: {
     tasks: {
       verify: { command: [], dependsOn: ["cargo"] },
       cargo: {
         command:
-          "cargo fmt -p pod_rattle --check && cargo clippy -p pod_rattle --all-targets -- -D warnings && cargo test -p pod_rattle",
-        cache: {
-          input: [...(await cargoInputs({ directory: import.meta.dirname }))],
-          output: [],
-        },
+          "cargo fmt -p pod_rattle --check && cargo clippy -p pod_rattle --all-targets -- -D warnings",
+        cache,
+      },
+      "cargo-test": {
+        command: "cargo test -p pod_rattle",
+        cache,
       },
       bundle: {
         command: "cargo run --package xtask --release -- bundle pod_rattle --release",

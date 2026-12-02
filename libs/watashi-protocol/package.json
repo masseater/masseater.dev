@@ -4,6 +4,7 @@
   "private": true,
   "description": "API shapes shared by watashi-mcp and its commands.",
   "type": "module",
+  "sideEffects": false,
   "imports": {
     "#/*": "./src/*"
   },

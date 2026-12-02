@@ -1,6 +1,17 @@
 import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
 import { defineConfig } from "vite-plus";
 
+const cache = {
+  input: [
+    ...(await cargoInputs({ directory: import.meta.dirname })),
+    {
+      pattern: "libs/mosaic/src/entities/character/model/characters.json",
+      base: "workspace" as const,
+    },
+  ],
+  output: [],
+};
+
 export default defineConfig({
   run: {
     tasks: {
@@ -15,17 +26,12 @@ export default defineConfig({
       "daily:deploy": { command: [], dependsOn: ["mosaic#deploy:mosaic-files"] },
       cargo: {
         command:
-          "cargo fmt -p mosaic --check && cargo clippy -p mosaic --all-targets -- -D warnings && cargo test -p mosaic",
-        cache: {
-          input: [
-            ...(await cargoInputs({ directory: import.meta.dirname })),
-            {
-              pattern: "libs/mosaic/src/entities/character/model/characters.json",
-              base: "workspace",
-            },
-          ],
-          output: [],
-        },
+          "cargo fmt -p mosaic --check && cargo clippy -p mosaic --all-targets -- -D warnings",
+        cache,
+      },
+      "cargo-test": {
+        command: "cargo test -p mosaic",
+        cache,
       },
     },
   },

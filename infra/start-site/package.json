@@ -14,8 +14,7 @@
   },
   "exports": {
     "./vite": "./src/features/configure-vite/index.ts",
-    "./site": "./src/features/deploy-static-site/index.ts",
-    "./externalize-scripts": "./src/shared/lib/externalize-inline-scripts.ts"
+    "./site": "./src/features/deploy-static-site/index.ts"
   },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
@@ -26,7 +25,6 @@
     "@tailwindcss/vite": "catalog:",
     "alchemy": "catalog:stack",
     "effect": "catalog:stack",
-    "node-html-parser": "catalog:",
     "security-headers": "workspace:*",
     "sitemap": "catalog:",
     "vite-plus": "catalog:stack"

@@ -4,6 +4,9 @@
   "private": true,
   "description": "Claims new npm names with a placeholder version and registers the Trusted Publisher.",
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "dependencies": {
     "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack"

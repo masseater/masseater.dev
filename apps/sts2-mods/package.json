@@ -4,6 +4,9 @@
   "private": true,
   "description": "Mods for Slay the Spire 2, including the AgentBridge mod agents use to play the game.",
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "dependencies": {
     "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack"

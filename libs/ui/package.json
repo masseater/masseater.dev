@@ -8,7 +8,6 @@
     "#/*": "./src/*"
   },
   "exports": {
-    ".": "./src/app/index.ts",
     "./backdrop-palette": "./src/shared/lib/backdrop-palette.ts",
     "./badge": "./src/shared/ui/badge.tsx",
     "./browser-runtime": "./src/shared/lib/browser-runtime.ts",
@@ -23,7 +22,6 @@
     "./next-page-trigger": "./src/shared/ui/next-page-trigger.tsx",
     "./page-footer": "./src/shared/ui/page-footer.tsx",
     "./page-header": "./src/shared/ui/page-header.tsx",
-    "./page-swap": "./src/shared/lib/page-swap.ts",
     "./pointer": "./src/shared/lib/pointer.ts",
     "./portfolio": "./src/shared/lib/portfolio.ts",
     "./styles.css": "./src/app/styles.css",
@@ -36,7 +34,6 @@
   },
   "dependencies": {
     "@fontsource-variable/roboto-flex": "catalog:",
-    "@paper-design/shaders-react": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",

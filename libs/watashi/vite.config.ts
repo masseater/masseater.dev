@@ -4,7 +4,7 @@ import { defineConfig } from "vite-plus";
 
 export default defineConfig({
   msch: {
-    publish: { installSize: "96 MB" },
+    publish: { installSize: "120 MB" },
   },
   pack: {
     entry: { main: "src/app/main.ts" },
