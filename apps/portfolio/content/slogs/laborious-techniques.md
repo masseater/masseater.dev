@@ -11,7 +11,7 @@ published: true
 
 ![フランツ・マルクの「青い馬」を写真で組んだフォトモザイク](https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Franz_Marc_Blue_Horse_1911_Photomosaic.jpg/960px-Franz_Marc_Blue_Horse_1911_Photomosaic.jpg)
 
-画像: [Franz Marc Blue Horse 1911 Photomosaic](https://commons.wikimedia.org/wiki/File:Franz_Marc_Blue_Horse_1911_Photomosaic.jpg)（F7a8、CC BY-SA 4.0）
+画像は [Franz Marc Blue Horse 1911 Photomosaic](https://commons.wikimedia.org/wiki/File:Franz_Marc_Blue_Horse_1911_Photomosaic.jpg) から引用した。作者は F7a8 で、ライセンスは CC BY-SA 4.0 である。
 
 元の絵を格子に分け、各マスに平均色の近い写真を 1 枚ずつ置いて絵を再現する。同じ写真を 1 回しか使わない条件では、マスと写真の組み合わせ全体を見て決める必要があり、数千マスを手で割り当てるのは現実的でない。計算機では、マスと写真の色の差を費用とする割り当て問題として、ハンガリアン法などで費用の合計が最小になる組を求める。Web では、ズームできるビューアに載せ、引くと絵、寄ると写真の 1 枚 1 枚が見えるようにする。
 
@@ -25,7 +25,7 @@ published: true
 
 ![スーラ「グランド・ジャット島の日曜日の午後」](https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/960px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg)
 
-画像: [A Sunday on La Grande Jatte, Georges Seurat, 1884](https://commons.wikimedia.org/wiki/File:A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg)（ジョルジュ・スーラ、パブリックドメイン）
+画像は [A Sunday on La Grande Jatte, Georges Seurat, 1884](https://commons.wikimedia.org/wiki/File:A_Sunday_on_La_Grande_Jatte,_Georges_Seurat,_1884.jpg) から引用した。作者はジョルジュ・スーラで、ライセンスはパブリックドメインである。
 
 ::youtube[Time-Lapse Stippling of James Dean]{id="dTxPAIh7RV0"}
 
@@ -35,7 +35,7 @@ published: true
 
 ![アポリネールのカリグラム](https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Calligramme.svg/960px-Calligramme.svg.png)
 
-画像: [Calligramme.svg](https://commons.wikimedia.org/wiki/File:Calligramme.svg)（ギヨーム・アポリネール、パブリックドメイン）
+画像は [Calligramme.svg](https://commons.wikimedia.org/wiki/File:Calligramme.svg) から引用した。作者はギヨーム・アポリネールで、ライセンスはパブリックドメインである。
 
 文字の並びそのもので絵の形を作る。行の長さや文字の大きさは形の輪郭で決まり、そのうえで文章として順番どおりに読める配置が要る。計算機では、形の内側を通る行の経路を決め、経路の長さに合わせて文字の大きさと間隔を自動で調整する。Web では SVG で描き、引くと絵、寄ると全文が読めるようにする。
 
@@ -43,7 +43,7 @@ published: true
 
 ![アルチンボルド「ウェルトゥムヌス」](https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Vertumnus_%C3%A5rstidernas_gud_m%C3%A5lad_av_Giuseppe_Arcimboldo_1591_-_Skoklosters_slott_-_91503.jpg/960px-Vertumnus_%C3%A5rstidernas_gud_m%C3%A5lad_av_Giuseppe_Arcimboldo_1591_-_Skoklosters_slott_-_91503.jpg)
 
-画像: [Vertumnus, Giuseppe Arcimboldo, 1591](https://commons.wikimedia.org/wiki/File:Vertumnus_%C3%A5rstidernas_gud_m%C3%A5lad_av_Giuseppe_Arcimboldo_1591_-_Skoklosters_slott_-_91503.jpg)（ジュゼッペ・アルチンボルド、撮影 Erik Lernestål、パブリックドメイン）
+画像は [Vertumnus, Giuseppe Arcimboldo, 1591](https://commons.wikimedia.org/wiki/File:Vertumnus_%C3%A5rstidernas_gud_m%C3%A5lad_av_Giuseppe_Arcimboldo_1591_-_Skoklosters_slott_-_91503.jpg) から引用した。作者はジュゼッペ・アルチンボルドで、撮影は Erik Lernestål、ライセンスはパブリックドメインである。
 
 果物や野菜などを寄せ集め、全体として人の顔に見える絵を描く。個々の物が物として自然に見える形と、顔の目鼻として働く配置を同時に満たす構図を考えるのが難しい。計算機では、顔の輪郭や奥行きを条件として画像生成モデルに与え、指定した種類の物だけで画面を埋めさせる。Web では、顔の絵が個々の物に分解して散らばるアニメーションにする。
 
@@ -51,7 +51,7 @@ published: true
 
 ![ローズボウルでのカードスタント](https://upload.wikimedia.org/wikipedia/commons/1/1c/CardStunt-010104-RoseBowl.jpg)
 
-画像: [CardStunt-010104-RoseBowl.jpg](https://commons.wikimedia.org/wiki/File:CardStunt-010104-RoseBowl.jpg)（Bobak Ha'Eri、CC BY-SA 2.5）
+画像は [CardStunt-010104-RoseBowl.jpg](https://commons.wikimedia.org/wiki/File:CardStunt-010104-RoseBowl.jpg) から引用した。作者は Bobak Ha'Eri で、ライセンスは CC BY-SA 2.5 である。
 
 ::youtube[NHL Stadium Series Card Stunt]{id="vgliLqiAqz0"}
 
@@ -73,7 +73,7 @@ published: true
 
 ![ヘブライ語の細かな文字で描いたシヴィティ](https://upload.wikimedia.org/wikipedia/commons/a/aa/A_shiviti%2C_Denmark.jpg)
 
-画像: [A shiviti, Denmark](https://commons.wikimedia.org/wiki/File:A_shiviti,_Denmark.jpg)（作者不明、デンマーク王立図書館の所蔵、パブリックドメイン）
+画像は [A shiviti, Denmark](https://commons.wikimedia.org/wiki/File:A_shiviti,_Denmark.jpg) から引用した。作者は不明で、デンマーク王立図書館が所蔵している。ライセンスはパブリックドメインである。
 
 ::youtube[Micrography Portrait Art Tutorial]{id="tyFt7CtfUmE"}
 
@@ -125,7 +125,7 @@ published: true
 
 ![デューラー「メランコリア I」](https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Albrecht_D%C3%BCrer_-_Melencolia_I_-_Google_Art_Project_%28_AGDdr3EHmNGyA%29.jpg/960px-Albrecht_D%C3%BCrer_-_Melencolia_I_-_Google_Art_Project_%28_AGDdr3EHmNGyA%29.jpg)
 
-画像: [Albrecht Dürer - Melencolia I](<https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Melencolia_I_-_Google_Art_Project_(_AGDdr3EHmNGyA).jpg>)（アルブレヒト・デューラー、パブリックドメイン）
+画像は [Albrecht Dürer - Melencolia I](<https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Melencolia_I_-_Google_Art_Project_(_AGDdr3EHmNGyA).jpg>) から引用した。作者はアルブレヒト・デューラーで、ライセンスはパブリックドメインである。
 
 陰影を線の太さと間隔と向きだけで表し、銅版に 1 本ずつ彫る。紙幣の肖像もこの技法で作られている。形の丸みに沿って線を曲げ、明るさに応じて太さを変えながら彫るには熟練が要る。計算機では、画像の明るさと輪郭の向きから線の流れを決めて太さの変わるハッチングを生成し、プロッターやレーザーで刻める。Web では、写真を入れると線彫りに変わり、拡大すると線の流れが見えるページにする。
 
@@ -139,7 +139,7 @@ published: true
 
 ![GPS の軌跡で描いたテディベア](https://upload.wikimedia.org/wikipedia/commons/3/35/Teddy_Bear_GPS_Drawing.jpg)
 
-画像: [Teddy Bear GPS Drawing](https://commons.wikimedia.org/wiki/File:Teddy_Bear_GPS_Drawing.jpg)（Volker Weinlich、CC BY-SA 2.5）
+画像は [Teddy Bear GPS Drawing](https://commons.wikimedia.org/wiki/File:Teddy_Bear_GPS_Drawing.jpg) から引用した。作者は Volker Weinlich で、ライセンスは CC BY-SA 2.5 である。
 
 ::youtube[How to make Strava Art / GPS Art]{id="9l_eVE_uaJU"}
 
@@ -163,7 +163,7 @@ GPS で記録しながら走ったり歩いたりして、地図上の軌跡で�
 
 ![ホルバイン「大使たち」。下の斜めの形は、斜めから見ると頭蓋骨になる](https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg/960px-Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg)
 
-画像: [The Ambassadors, Hans Holbein the Younger](https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg)（ハンス・ホルバイン、パブリックドメイン）
+画像は [The Ambassadors, Hans Holbein the Younger](https://commons.wikimedia.org/wiki/File:Hans_Holbein_the_Younger_-_The_Ambassadors_-_Google_Art_Project.jpg) から引用した。作者はハンス・ホルバインで、ライセンスはパブリックドメインである。
 
 ::youtube[Amazing Anamorphic Illusions]{id="tBNHPk-Lnkk"}
 
@@ -173,7 +173,7 @@ GPS で記録しながら走ったり歩いたりして、地図上の軌跡で�
 
 ![回転させても同じ語に読めるアンビグラム](https://upload.wikimedia.org/wikipedia/commons/4/44/Ambigram_of_the_word_ambigram_-_rotation_animation.gif)
 
-画像: [Ambigram of the word ambigram - rotation animation.gif](https://commons.wikimedia.org/wiki/File:Ambigram_of_the_word_ambigram_-_rotation_animation.gif)（Basile Morin、CC BY-SA 4.0）
+画像は [Ambigram of the word ambigram - rotation animation.gif](https://commons.wikimedia.org/wiki/File:Ambigram_of_the_word_ambigram_-_rotation_animation.gif) から引用した。作者は Basile Morin で、ライセンスは CC BY-SA 4.0 である。
 
 回転や反転をしても同じ語、または別の語や絵として読めるように形を作る。2 通りの見え方の両方で成り立つ形を設計するのが難しい。計算機では、拡散モデルが画像を生成する各段階で、元の向きと回転した向きの両方についてノイズを推定し、平均してから画像を更新する。こうすると、どちらの向きから見ても成り立つ画像ができる（[Visual Anagrams](https://openaccess.thecvf.com/content/CVPR2024/html/Geng_Visual_Anagrams_Generating_Multi-View_Optical_Illusions_with_Diffusion_Models_CVPR_2024_paper.html)）。Web では、ドラッグで回転させ、別の絵に変わる向きを探させる。
 
@@ -187,7 +187,7 @@ GPS で記録しながら走ったり歩いたりして、地図上の軌跡で�
 
 ![ランダムドットのオートステレオグラム。寄り目や平行法でサメが浮かぶ](https://upload.wikimedia.org/wikipedia/commons/8/8f/Stereogram_Tut_Random_Dot_Shark.png)
 
-画像: [Stereogram Tut Random Dot Shark.png](https://commons.wikimedia.org/wiki/File:Stereogram_Tut_Random_Dot_Shark.png)（Fred Hsu、CC BY-SA 3.0）
+画像は [Stereogram Tut Random Dot Shark.png](https://commons.wikimedia.org/wiki/File:Stereogram_Tut_Random_Dot_Shark.png) から引用した。作者は Fred Hsu で、ライセンスは CC BY-SA 3.0 である。
 
 1 枚の模様の画像を寄り目や平行法で見ると、立体の形が浮かび上がる。左右の目が見る模様の繰り返し間隔を、表したい奥行きに合わせて少しずつずらす必要がある。計算機では、深度マップから各点の繰り返し間隔を計算して模様を並べる。深度マップ自体も、写真からモデルで推定できる。Web では、繰り返しの模様と深度を選んでその場で画像を作るページにする。
 
@@ -195,7 +195,7 @@ GPS で記録しながら走ったり歩いたりして、地図上の軌跡で�
 
 ![本の小口を扇状にずらすと現れる絵](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Arch_of_Traianus%2C_Ancona_-_Tasso_in_Prison%3B_-_the_Bridge_of_Sighs.jpg/960px-Arch_of_Traianus%2C_Ancona_-_Tasso_in_Prison%3B_-_the_Bridge_of_Sighs.jpg)
 
-画像: [Arch of Traianus, Ancona - Tasso in Prison; - the Bridge of Sighs](https://commons.wikimedia.org/wiki/File:Arch_of_Traianus,_Ancona_-_Tasso_in_Prison;_-_the_Bridge_of_Sighs.jpg)（Boston Public Library、CC BY 2.0）
+画像は [Arch of Traianus, Ancona - Tasso in Prison; - the Bridge of Sighs](https://commons.wikimedia.org/wiki/File:Arch_of_Traianus,_Ancona_-_Tasso_in_Prison;_-_the_Bridge_of_Sighs.jpg) から引用した。作者は Boston Public Library で、ライセンスは CC BY 2.0 である。
 
 ::youtube[A Hidden Art Form You'll Flip For]{id="E4_2xGZy6Jk"}
 
@@ -307,7 +307,7 @@ Stephen Wilkes の「Day to Night」は、定点で 16〜30 時間かけて約 1
 
 ![ロトスコープの特許の図](https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/US_patent_1242674_figure_3.png/960px-US_patent_1242674_figure_3.png)
 
-画像: [US patent 1242674 figure 3](https://commons.wikimedia.org/wiki/File:US_patent_1242674_figure_3.png)（マックス・フライシャーの特許、パブリックドメイン）
+画像は [US patent 1242674 figure 3](https://commons.wikimedia.org/wiki/File:US_patent_1242674_figure_3.png) から引用した。マックス・フライシャーの特許の図で、ライセンスはパブリックドメインである。
 
 ::youtube[The trick that made animation realistic]{id="IS1hCSsmH1E"}
 
@@ -431,7 +431,7 @@ Kutiman は、他人が YouTube に上げた演奏動画の断片だけを集め
 
 ![いろはを使ったかるた](https://upload.wikimedia.org/wikipedia/commons/3/35/New_Edition_of_Iroha_Brigade_Characters_%28Shinpan_iroha_kumiji%29.jpg)
 
-画像: [New Edition of Iroha Brigade Characters](<https://commons.wikimedia.org/wiki/File:New_Edition_of_Iroha_Brigade_Characters_(Shinpan_iroha_kumiji).jpg>)（Smithsonian Institution、CC0）
+画像は [New Edition of Iroha Brigade Characters](<https://commons.wikimedia.org/wiki/File:New_Edition_of_Iroha_Brigade_Characters_(Shinpan_iroha_kumiji).jpg>) から引用した。作者は Smithsonian Institution で、ライセンスは CC0 である。
 
 いろは歌のように、すべてのかなをちょうど 1 回ずつ使って意味の通る文を作る。残りのかなを常に管理しながら、文として成り立つ語の組み合わせを探す必要がある。計算機では、辞書の語の組み合わせを探索して候補を作り、言語モデルで文としての自然さを評価できる。Web では、かなが並べ替わって次々に別の歌になるページを作る。
 
@@ -443,7 +443,7 @@ Kutiman は、他人が YouTube に上げた演奏動画の断片だけを集め
 
 ![各行の頭の文字をつなぐと名前になる 1850 年の詩](https://upload.wikimedia.org/wikipedia/commons/1/10/1850_acrostic_Dearborn.png)
 
-画像: [1850 acrostic Dearborn](https://commons.wikimedia.org/wiki/File:1850_acrostic_Dearborn.png)（Nathaniel Dearborn、パブリックドメイン）
+画像は [1850 acrostic Dearborn](https://commons.wikimedia.org/wiki/File:1850_acrostic_Dearborn.png) から引用した。作者は Nathaniel Dearborn で、ライセンスはパブリックドメインである。
 
 各行の最初の文字をつなげると別の語になるように詩を書く。行頭の文字が決まった状態で、各行を詩として意味の通る文にする必要がある。計算機では、行頭の文字を制約として言語モデルに生成させられる。Web では、行頭の文字が浮かび上がって隠れた語が現れる表示にする。
 

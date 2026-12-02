@@ -1,0 +1,21 @@
+import { getRepoPublicKey } from "@distilled.cloud/github/actions";
+import { CredentialsFromEnv } from "@distilled.cloud/github/Credentials";
+import { runMainWith } from "@r_masseater/masseater-utils/node-main";
+import { Console, Effect } from "effect";
+
+import { OWNER } from "#/entities/credential/index.ts";
+import { requestedRepositories } from "#/features/manage-repositories/index.ts";
+
+const printKey = Effect.fn("printKey")(function* printKey(repo: string) {
+  const { key_id: keyId, key } = yield* getRepoPublicKey({ owner: OWNER, repo });
+  yield* Console.log(`${repo}:${keyId}:${key}`);
+});
+
+const secretKeys = Effect.gen(function* secretKeys() {
+  const repositories = yield* requestedRepositories("REPOSITORIES");
+  yield* Effect.forEach(repositories, printKey, { concurrency: 1, discard: true });
+});
+
+export const runSecretKeys = (): void => {
+  runMainWith({ serviceName: "secret-keys", services: CredentialsFromEnv })(secretKeys);
+};

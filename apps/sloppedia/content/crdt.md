@@ -74,7 +74,7 @@ Wikipedia は、次のような利用例を挙げている[^wikipedia]。
 
 - Riak のデータ型。ゲーム『League of Legends』のチャットが使っている
 - Redis の CRDT を使う機能
-- Apple のメモアプリの、端末どうしのオフラインの編集の同期
+- Apple のメモアプリは、端末どうしでオフラインの編集を同期する
 - Microsoft の Fluid Framework
 
 共同編集とオフラインの動作を両立させるローカルファーストのソフトウェアでは、CRDT が中心の部品になっている。2019年の論文「Local-first software」は、Automerge を例に挙げてこの考え方を広めた[^local-first]。

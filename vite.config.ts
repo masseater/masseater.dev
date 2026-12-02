@@ -12,28 +12,9 @@ const workspace = await workspaceSettings({
 
 const repository = repositoryConfig({
   workspace,
-  overrides: [
-    { files: [...workspace.lint.deployEntries], rules: tracedRules },
-    {
-      files: ["**/*.{ts,tsx}"],
-      rules: { "effecttsgo/missing-pipeable-signature": "off" },
-    },
-  ],
-  secrets: {
-    lines: [
-      String.raw`\bOWNER_DISCORD_ID = "[0-9]{17,20}"`,
-      String.raw`untrusted comment: minisign public key: [0-9A-F]{16}`,
-    ],
-    paths: [
-      String.raw`(^|/)fixtures/[^/]+\.tgz!`,
-      String.raw`/fixtures/actionlint/`,
-      String.raw`/audit-workflows/fixtures/`,
-      String.raw`/h56m(-presets)?/src/app/fixtures/`,
-    ],
-  },
+  overrides: [{ files: [...workspace.lint.deployEntries], rules: tracedRules }],
   textlint: {
-    ignores: ["apps/zenn-articles/**", "**/src/pages/*/video.md", "**/.cache/**", "**/fixtures/**"],
-    kanji: [
+    properNouns: [
       "個人情報保護法",
       "中小企業基盤整備機構",
       "小規模企業共済",
@@ -44,15 +25,12 @@ const repository = repositoryConfig({
       "日本情報経済社会推進協会",
       "国立研究開発法人",
       "大学共同利用機関",
+      "ぶいあーる!",
+      "超かぐや姫!",
+      "超かぐや姫！",
+      "Beat This!",
     ],
-    technicalWriting: {
-      "no-exclamation-question-mark": {
-        allow: ["ぶいあーる!", "超かぐや姫!", "超かぐや姫！", "Beat This!"],
-      },
-    },
-    rules: { "@r_masseater/preset-ja": { "no-taigendome": false } },
   },
-  markdown: { ignores: ["apps/zenn-articles/**", "**/src/pages/*/video.md"] },
   run: {
     remoteCache: "https://task-cache.masseater.dev/projects/masseater.dev",
     tasks: { "db-check-all": "vp run -r db:check" },

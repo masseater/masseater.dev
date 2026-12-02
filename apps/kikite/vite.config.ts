@@ -12,26 +12,6 @@ import { HOST } from "./src/shared/config/index.ts";
 const AGENT_SDK = "@anthropic-ai/claude-agent-sdk";
 
 export default defineConfig({
-  msch: {
-    lint: {
-      overrides: [
-        {
-          files: ["src/shared/lib/screen-hold.ts"],
-          rules: {
-            "baseline-js/use-baseline": [
-              "error",
-              {
-                available: "widely",
-                includeWebApis: { preset: "auto" },
-                includeJsBuiltins: { preset: "auto" },
-                ignoreFeatures: ["screen-wake-lock"],
-              },
-            ],
-          },
-        },
-      ],
-    },
-  },
   run: ownerSiteRun([rejectsUnauthenticated(`https://${HOST}/`)]),
   plugins: [lapse(), tailwindcss(), viteReact(), interviewerDev()],
   server: { proxy: DEV_PROXY },

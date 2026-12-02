@@ -14,7 +14,7 @@ npmでは、既に存在するパッケージに対してのみ信頼できる�
 残るは、オーナーにしかできない1つのステップで、書き込みごとに2FAプロンプトを承認することだ。それ以外のすべては、次のようにコンテナ側で処理する計画だった。
 
 1. `npm login --auth-type=web` でログインし、オーナーにログインリンクを承認してもらう。
-2. 各名称のプレースホルダー版 `0.0.0` を公開する。これには `package.json`（MITライセンス、リポジトリURL）と、バージョンが名称のみを保持することを示す README のみを含める。
+2. 各名称のプレースホルダー版 `0.0.0` を公開する。これには MITライセンスとリポジトリURLを書いた `package.json` と、バージョンが名称のみを保持することを示す README のみを含める。
 3. 各名前に対して `npm trust github <name> --file publish.yml --repository masseater/masseater.dev --environment npm --yes` を実行する。
 4. プルリクエストで本番版を更新し、`publish.yml` をディスパッチする。
 

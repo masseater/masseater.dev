@@ -1,8 +1,8 @@
-import { Console, Effect, Option, Path } from "effect";
+import { Array as Arr, Effect, Path } from "effect";
+import { Argument, Command } from "effect/cli";
 
 import {
   appendLine,
-  invocationOf,
   keepSummary,
   lapDirectory,
   lapLine,
@@ -11,7 +11,6 @@ import {
 } from "#/features/record-lap/index.ts";
 import type { Invocation, Lap } from "#/features/record-lap/index.ts";
 
-const ARGUMENTS_FROM = 2;
 const USAGE_EXIT = 2;
 const REPOSITORY_ROOT = ["..", "..", "..", ".."];
 const COLLECTOR_CONFIG = [".github", "actions", "setup", "otelcol.yaml"];
@@ -38,10 +37,21 @@ const timed = Effect.fn("lap.timed")(function* timed(invocation: Invocation) {
   return timing.exitCode;
 });
 
-const usage = Console.error("usage: lap <name> -- <command> [args]").pipe(Effect.as(USAGE_EXIT));
+const command = Command.make(
+  "lap",
+  {
+    name: Argument.String("name").pipe(Argument.withDescription("Name of the run directory")),
+    command: Argument.String("command").pipe(
+      Argument.withDescription("The command to run after --, with its arguments"),
+      Argument.variadic(),
+    ),
+  },
+  ({ name, command: words }) =>
+    Arr.match(words, {
+      onEmpty: () => Effect.succeed(USAGE_EXIT),
+      onNonEmpty: (nonEmpty) => timed({ name, command: nonEmpty }),
+    }).pipe(Effect.flatMap(setExitCode)),
+);
 
 /** @internal */
-export const lap = invocationOf(process.argv.slice(ARGUMENTS_FROM)).pipe(
-  Option.match({ onNone: () => usage, onSome: timed }),
-  Effect.flatMap(setExitCode),
-);
+export const lap = Command.run(command, { version: "0.0.0" });

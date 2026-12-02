@@ -6,7 +6,7 @@ topics: ["claudecode", "claude", "plamo", "llm", "翻訳"]
 published: false
 ---
 
-Claudeが書く日本語はカスです。skillとかで指示しても結局カスです。なのでそもそも英語で出力させた上で、plamoで翻訳する形式を試してみて、いい感じだったのでプラグインとして公開します。
+Claudeが書く日本語はカスです。skillとかで指示しても結局カスです。なのでそもそも英語で出力させ、それをplamoで翻訳する形式を試してみました。いい感じだったのでプラグインとして公開します。
 
 なおこのプラグインは以下の投稿を参考にさせていただきました。
 
@@ -41,7 +41,7 @@ Claude Code の[フック](https://code.claude.com/docs/en/hooks)だけで動い
 
 ### 報告の締めの部分
 
-素の Claude
+素の Claude の出力です。
 
 > **まだ反映されていません**
 > このリポジトリにはリモートがないので、修正はローカルの master への commit（`d089f03`）だけです。PR は作れていません。配布元の masseater/skills の `plugins/plamo-ja` に入れるまで、各セッションには反映されません。そちらに PR を出してよければ、その作業をします。
@@ -57,7 +57,7 @@ plamo-ja
 
 ### 原因の説明の部分
 
-素の Claude
+素の Claude の出力です。
 
 > **原因**
 > `hooks/lib/render.ts` の `splitLines` は、改行で終わる行しか拾っていませんでした（`/[^\n]*\n/g`）。Claude の返事は最後の行の後ろに改行が付かないことが多く、その行だけが訳す対象から外れて画面に出ていませんでした。`"Partial"` を渡すと `""` が返ってくることで確かめました。既存のテスト「末尾に改行の無い行も改行を足さずに出す」もこの不具合で失敗する状態でした。
@@ -77,7 +77,7 @@ plamo-ja
 
 依頼は「新しく入る人向けに、hooks がどの順に何をしているかを説明して。」です。
 
-素の Claude
+素の Claude の出力です。
 
 > Claude には英語で書かせます。ユーザーに見える直前に、hooks がローカルの PLaMo 3 Translate（llama-server）で日本語に訳します。transcript と Claude の文脈は英語のまま残ります。
 >
@@ -93,7 +93,7 @@ plamo-ja
 
 ## 弱点
 
-- 0.8B のモデルが動く PC が要ります。モデルは 573 MB、メモリは約 1.5 GB 使います。GPU のない 4 コアの Claude Code のクラウド環境で動いたので、だいたいの PC で動くはずです。
+- 0.8B のモデルが動く PC が要ります。モデルが 573 MB あり、メモリを約 1.5 GB 使います。GPU のない 4 コアの Claude Code のクラウド環境で動いたので、だいたいの PC で動くはずです。
 - 返信が遅れます。上の 15 行の報告で約 8 秒でした。
 - 誤訳します。PLaMo は 1 行ずつ訳すので、コードの文脈を知りません。
 - 自動で入るのは Linux x64 と macOS arm64 だけです。Windows では `llama-server` を自分で起動します。
@@ -110,7 +110,7 @@ plamo-ja
 
 ## インストール
 
-```
+```text
 /plugin marketplace add masseater/skills
 /plugin install plamo-ja@masseater
 ```

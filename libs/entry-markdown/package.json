@@ -12,7 +12,6 @@
   },
   "exports": {
     "./vite": "./src/app/vite.ts",
-    "./ui": "./src/app/ui.ts",
     "./effect-ui": "./src/app/effect-ui.ts",
     "./effect-ui/jsx-runtime": "./src/app/effect-ui-jsx-runtime.ts",
     "./remark-tree": "./src/app/remark-tree.ts",

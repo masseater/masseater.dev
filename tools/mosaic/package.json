@@ -4,6 +4,9 @@
   "private": true,
   "description": "Builds the files the mosaic art site serves for each character.",
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "dependencies": {
     "@r_masseater/masseater-utils": "catalog:",
     "@thumb-mosaic/mosaic": "workspace:*",

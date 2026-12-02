@@ -60,14 +60,16 @@ runs:
           echo "$status" > "$RUNNER_TEMP/linux-packages.status"
         ) > "$RUNNER_TEMP/linux-packages.log" 2>&1 &
         echo "$!" > "$RUNNER_TEMP/linux-packages.pid"
-    - uses: masseater/ecosystems/.github/shared-actions/setup@e4489d044394d552044bea8304cf4b497ab68b82
+    - uses: masseater/ecosystems/.github/shared-actions/setup@9231d8593864bbaff5871c9900a772ad2d08186e
       env:
         VPA_TOOLS: ${{ inputs.tools || inputs.native }}
       with:
         cache: ${{ inputs.cache }}
         session-path: ${{ inputs.session-path }}
     - shell: bash
-      run: echo "$GITHUB_WORKSPACE/.pnpm/rust/bin" >> "$GITHUB_PATH" # zizmor: ignore[github-env]
+      run: |
+        ln -sfn "$GITHUB_WORKSPACE/.pnpm/rust/bin" /tmp/rust-bin
+        echo /tmp/rust-bin >> "$GITHUB_PATH"
     - if: ${{ inputs.native == 'true' && inputs.telemetry == 'true' }}
       shell: bash
       env:

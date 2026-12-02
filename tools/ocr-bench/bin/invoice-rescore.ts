@@ -1,19 +1,3 @@
-import { runMainWith } from "@r_masseater/masseater-utils/node-main";
-import { Effect, Array as Arr, pipe } from "effect";
+import { runInvoiceRescore } from "#/app/invoice-rescore-command.ts";
 
-import { outcomeOf, Results, resultsLayer } from "#/features/measure-documents/index.ts";
-
-const rescore = Effect.gen(function* rescore() {
-  const results = yield* Results;
-  const documents = yield* results.documents;
-  const details = yield* results.details;
-  yield* results.writeSummary({
-    outcomes: pipe(
-      details,
-      Arr.map((detail) => outcomeOf(detail)),
-    ),
-    documents,
-  });
-});
-
-runMainWith({ serviceName: "ocr-bench-invoice-rescore", services: resultsLayer })(rescore);
+runInvoiceRescore();

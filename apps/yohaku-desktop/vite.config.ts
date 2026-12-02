@@ -1,9 +1,14 @@
-import { tauriAppConfig, tauriAppTasks } from "@masseater.dev/tauri-app/vite";
+import { tauriAppConfig, tauriAppTasks, tauriCargoTest } from "@masseater.dev/tauri-app/vite";
 import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
 import { Option } from "effect";
 import { defineConfig, mergeConfig } from "vite-plus";
 
 const app = tauriAppConfig({ devPort: 1440, viewport: Option.some({ width: 1280, height: 800 }) });
+
+const crate = {
+  crate: "yohaku-desktop",
+  input: await cargoInputs({ directory: import.meta.dirname }),
+};
 
 export default defineConfig({
   ...mergeConfig(app, {
@@ -11,10 +16,8 @@ export default defineConfig({
   }),
   run: {
     tasks: {
-      ...tauriAppTasks({
-        crate: "yohaku-desktop",
-        input: await cargoInputs({ directory: import.meta.dirname }),
-      }),
+      ...tauriAppTasks(crate),
+      "cargo-test": tauriCargoTest(crate),
       verify: { command: [], dependsOn: ["cargo", "screen"] },
       "release:windows": {
         command:

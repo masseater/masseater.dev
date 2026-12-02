@@ -34,7 +34,7 @@ ProjectDiscovery は、abliterated 版を代表として挙げつつ、追加学
 
 ### 学習
 
-QLoRA（4ビットの NF4、r=16、alpha=32）で1エポック学習し、NVIDIA L4 1枚で約2.5時間、約8ドルかかった。学習で増えたのは約4,300万パラメータで、元のモデルの約0.6%にあたる[^projectdiscovery]。
+QLoRA（量子化は4ビットの NF4 で、r=16 と alpha=32 を使う）で1エポック学習し、NVIDIA L4 1枚で約2.5時間、約8ドルかかった。学習で増えたのは約4,300万パラメータで、元のモデルの約0.6%にあたる[^projectdiscovery]。
 
 ### ペイロード
 

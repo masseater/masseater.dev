@@ -7,7 +7,6 @@ export default defineConfig({
   run: {
     tasks: {
       test: { command: "vp test run", cache: { ...LOCKED, untrackedEnv: OTEL_ENV } },
-      verify: { command: [], dependsOn: ["test"] },
     },
   },
   plugins: [lapse(), otlp()],
