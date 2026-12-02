@@ -16,7 +16,7 @@ export const ImportBaselines = (): ReactNode => {
   return (
     <label className="text-muted-foreground cursor-pointer text-sm underline">
       {LABELS.importBaselines}
-      <input type="file" className="sr-only" webkitdirectory="" multiple onChange={pick} />
+      <input type="file" className="sr-only" accept=".json" multiple onChange={pick} />
     </label>
   );
 };
