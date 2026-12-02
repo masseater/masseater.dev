@@ -37,20 +37,19 @@
     "access": "public",
     "provenance": true
   },
+  "dependencies": {
+    "@r_masseater/h56m": "catalog:"
+  },
   "devDependencies": {
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
     "@masseater.dev/local-server": "workspace:*",
     "@masseater.dev/watashi-protocol": "workspace:*",
-    "@r_masseater/h56m": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
     "@types/node": "catalog:",
     "effect": "catalog:stack",
     "lapse": "workspace:*",
     "vite-plus": "catalog:stack"
-  },
-  "peerDependencies": {
-    "@r_masseater/h56m": "^0.4.3"
   },
   "engines": {
     "node": "v26.13.1"
