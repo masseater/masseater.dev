@@ -2,18 +2,17 @@
   "name": "fushi",
   "version": "0.0.0",
   "private": true,
-  "description": "Desktop app that finds the habits a style's songs share and turns them into i68 style rules.",
+  "description": "masseater.dev/fushi, a page that finds the habits a style's songs share and turns them into i68 style rules.",
   "type": "module",
   "imports": {
     "#/*": "./src/*"
   },
   "dependencies": {
     "@effect/atom-react": "catalog:stack",
-    "@masseater.dev/desktop-telemetry": "workspace:*",
     "@masseater.dev/ui": "workspace:*",
     "@r_masseater/i68": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "@r_masseater/song-format": "catalog:",
-    "@tauri-apps/api": "catalog:",
     "effect": "catalog:stack",
     "lucide-react": "catalog:",
     "react": "catalog:",
@@ -23,14 +22,18 @@
     "tw-animate-css": "catalog:"
   },
   "devDependencies": {
+    "@alchemy.run/cloudflare": "catalog:stack",
     "@effect/tsgo": "catalog:stack",
     "@effect/vitest": "catalog:",
-    "@masseater.dev/component-release": "workspace:*",
-    "@masseater.dev/tauri-app": "workspace:*",
+    "@masseater.dev/browser-test": "workspace:*",
+    "@masseater.dev/cloudflare-account": "workspace:*",
     "@r_masseater/msch": "catalog:",
-    "@tauri-apps/cli": "catalog:",
+    "@tailwindcss/vite": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "alchemy": "catalog:stack",
+    "security-headers": "workspace:*",
     "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"

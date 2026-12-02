@@ -2,7 +2,12 @@ import { useAtomSet, useAtomValue } from "@effect/atom-react";
 import { Effect, Option, Schema } from "effect";
 import { AsyncResult, AtomRegistry } from "effect/reactivity";
 
-import { fetchBaselines, fetchLibraryText, saveLibraryText } from "#/shared/api/index.ts";
+import {
+  fetchBaselines,
+  fetchLibraryText,
+  importBaselines,
+  saveLibraryText,
+} from "#/shared/api/index.ts";
 import { loadedOf, runtime } from "#/shared/lib/index.ts";
 import type { Loaded } from "#/shared/lib/index.ts";
 
@@ -39,6 +44,14 @@ export const changed = Effect.fnUntraced(function* changed(change: Change) {
 
 const changeAtom = runtime.fn(changed);
 
+const imported = Effect.fnUntraced(function* imported(files: readonly File[]) {
+  yield* importBaselines(files);
+  const registry = yield* AtomRegistry.AtomRegistry;
+  registry.refresh(baselinesAtom);
+});
+
+const importAtom = runtime.fn(imported);
+
 export const useLibrary = (): Loaded<Library> => {
   const result = useAtomValue(libraryAtom);
   return loadedOf(result);
@@ -48,3 +61,5 @@ export const useBaselines = (): readonly string[] =>
   AsyncResult.getOrElse(useAtomValue(baselinesAtom), () => []);
 
 export const useChange = (): ((change: Change) => void) => useAtomSet(changeAtom);
+
+export const useImportBaselines = (): ((files: readonly File[]) => void) => useAtomSet(importAtom);

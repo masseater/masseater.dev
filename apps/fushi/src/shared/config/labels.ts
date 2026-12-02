@@ -10,6 +10,7 @@ export const LABELS = {
   overview: "概要",
   categories: "カテゴリ",
   baseline: "比べる基準",
+  importBaselines: "基準の表を読み込む",
   views: "観点",
   aims: "狙い",
   rules: "ルール",
