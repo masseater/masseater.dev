@@ -19,13 +19,6 @@
         "repo": "masseater/masseater.dev"
       }
     },
-    "cc-jev-teacher": {
-      "source": {
-        "source": "github",
-        "repo": "masseater/cc-jev-teacher",
-        "ref": "16b0da9d2ea57e59642e2ba4f6fcf5c5a0f4541e"
-      }
-    },
     "masseater": {
       "source": {
         "source": "github",
@@ -36,7 +29,7 @@
   "enabledPlugins": {
     "kogane@masseater-dev": true,
     "watashi@masseater-dev": true,
-    "cc-jev-teacher@cc-jev-teacher": true,
+    "cc-jev-teacher@masseater": true,
     "repo-gates@masseater": true,
     "principle-md@masseater": true
   },
