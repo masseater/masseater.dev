@@ -18,9 +18,9 @@ export default defineConfig({
   }),
   run: {
     tasks: {
-      ...tauriAppTasks(crate),
+      ...tauriAppTasks(),
       "cargo-test": tauriCargoTest(crate),
-      verify: { command: [], dependsOn: ["cargo", "screen"] },
+      verify: { command: [], dependsOn: ["screen"] },
       installer: {
         command: "tauri build --config src-tauri/tauri.release.conf.json",
         dependsOn: ["aredoko-server#installer:resources"],

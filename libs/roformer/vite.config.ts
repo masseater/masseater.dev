@@ -10,12 +10,6 @@ const cache = {
 export default defineConfig({
   run: {
     tasks: {
-      verify: { command: [], dependsOn: ["cargo"] },
-      cargo: {
-        command:
-          "cargo fmt -p roformer --check && cargo clippy -p roformer --all-targets --locked -- -D warnings",
-        cache,
-      },
       "cargo-test": {
         command: "cargo test -p roformer --locked",
         cache,
