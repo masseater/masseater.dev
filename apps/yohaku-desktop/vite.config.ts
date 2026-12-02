@@ -16,9 +16,9 @@ export default defineConfig({
   }),
   run: {
     tasks: {
-      ...tauriAppTasks(crate),
+      ...tauriAppTasks(),
       "cargo-test": tauriCargoTest(crate),
-      verify: { command: [], dependsOn: ["cargo", "screen"] },
+      verify: { command: [], dependsOn: ["screen"] },
       "release:windows": {
         command:
           "tauri build --bundles nsis --config src-tauri/tauri.release.conf.json && node bin/collect.ts",

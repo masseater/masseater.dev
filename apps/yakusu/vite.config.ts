@@ -12,9 +12,9 @@ export default defineConfig({
   ...tauriAppConfig({ devPort: 1430, viewport: Option.some({ width: 1180, height: 760 }) }),
   run: {
     tasks: {
-      ...tauriAppTasks(crate),
+      ...tauriAppTasks(),
       "cargo-test": tauriCargoTest(crate),
-      verify: { command: [], dependsOn: ["cargo", "screen"] },
+      verify: { command: [], dependsOn: ["screen"] },
       "release:linux": {
         command:
           "node bin/fetch-runtime.ts linux-x64 && cargo test --package yakusu --lib --locked -- --ignored translates_with_the_downloaded_model && tauri build --config src-tauri/tauri.release.conf.json --bundles deb,appimage && bundle-collect deb appimage",

@@ -9,7 +9,6 @@ const cache = {
 export default defineConfig({
   run: {
     tasks: {
-      verify: { command: [], dependsOn: ["cargo"] },
       render: {
         command: "node bin/extract.ts && node bin/render.ts",
         cache: {
@@ -21,12 +20,6 @@ export default defineConfig({
           ],
           output: ["generated/**", "reference/**"],
         },
-      },
-      cargo: {
-        command:
-          "cargo fmt -p pod-rattle-engine --check && cargo clippy -p pod-rattle-engine --all-targets -- -D warnings",
-        dependsOn: ["render"],
-        cache,
       },
       "cargo-test": {
         command:

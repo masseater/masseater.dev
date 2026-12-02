@@ -9,12 +9,6 @@ const cache = {
 export default defineConfig({
   run: {
     tasks: {
-      verify: { command: [], dependsOn: ["cargo"] },
-      cargo: {
-        command:
-          "cargo fmt -p media-notes --check && cargo clippy -p media-notes --all-targets --locked -- -D warnings",
-        cache,
-      },
       "cargo-test": {
         command: "cargo test -p media-notes --locked",
         cache,
