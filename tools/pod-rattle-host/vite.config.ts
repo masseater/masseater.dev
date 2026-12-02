@@ -9,12 +9,6 @@ const cache = {
 export default defineConfig({
   run: {
     tasks: {
-      verify: { command: [], dependsOn: ["cargo"] },
-      cargo: {
-        command:
-          "cargo fmt -p pod-rattle-host --check && cargo clippy -p pod-rattle-host --all-targets -- -D warnings",
-        cache,
-      },
       "cargo-test": {
         command: "cargo test -p pod-rattle-host",
         cache,

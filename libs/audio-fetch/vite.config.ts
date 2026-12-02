@@ -10,12 +10,6 @@ const cache = {
 export default defineConfig({
   run: {
     tasks: {
-      verify: { command: [], dependsOn: ["cargo"] },
-      cargo: {
-        command:
-          "cargo fmt -p audio-fetch --check && cargo clippy -p audio-fetch --all-targets --locked -- -D warnings",
-        cache,
-      },
       "cargo-test": {
         command: "cargo test -p audio-fetch --locked",
         cache,

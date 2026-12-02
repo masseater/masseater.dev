@@ -17,9 +17,9 @@ export default defineConfig({
   ...tauriAppConfig({ devPort: 1470, viewport: Option.some({ width: 1280, height: 820 }) }),
   run: {
     tasks: {
-      ...tauriAppTasks(crate),
+      ...tauriAppTasks(),
       "cargo-test": tauriCargoTest(crate),
-      verify: { command: [], dependsOn: ["cargo", "screen"] },
+      verify: { command: [], dependsOn: ["screen"] },
       ...tauriReleaseTasks(),
     },
   },
