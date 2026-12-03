@@ -2,7 +2,7 @@
 
 This workspace is portal.masseater.dev, a personal portal only the owner can enter. It shows watashi, money, slides and credentials in one place.
 
-- It keeps no data. It reads from the RPC entry points of the Workers that hold the data (`@masseater.dev/portal-protocol`) and from the personal.masseater.dev service binding.
+- It keeps no data.
 - It shows the owner's information, so do not make changes that move it outside Access.
 - Show the watashi pages (timeline, life records, work notes, profile, conversation history) together on one watashi page, with the timeline inside it, plus money, slides and the status of credentials. Show no calendar, mail, to-do, quick-record button, "this day in the past", state of Claude and its work, health, taste (konomi), site numbers, Discord, list of rules the AI follows, or infrastructure beyond its cost. Do not make money a separate app. Its screens and data shape (3 KPI cards, a 5-column sankey, monthly bars with a balance line above, an area-ratio balance sheet, a table of deposits and withdrawals) follow team-mirai/marumie (AGPL-3.0).
 - It is an admin dashboard, not a portfolio. Follow the Digital Agency design system (DADS, `@digital-go-jp/tailwind-theme-plugin`) and its dashboard guidebook, light mode only because DADS has no dark mode. Show no heading at the top left. The sidebar is the collapsible shadcn sidebar-07 and its width changes by dragging the edge (200 to 480 px, cookie `sidebar_width`). The first screen is an activity home, not the timeline. `/profile` shows the person with what the records say on the left and the AI's inference on the right. Never show a TanStack devtools button in production.
