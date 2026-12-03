@@ -128,7 +128,7 @@ export const projects: readonly Project[] = [
     name: "yakusu",
     tags: ["app"],
     description: "PLaMo 3 Translate を手元の PC で動かし、文章を外へ出さずに訳すデスクトップアプリ",
-    href: `${SOURCE}/apps/yakusu`,
+    href: `${GITHUB}/yakusu`,
     links: [],
     blogs: [],
   },

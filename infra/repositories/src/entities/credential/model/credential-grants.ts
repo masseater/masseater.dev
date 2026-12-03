@@ -60,12 +60,17 @@ const PROFILES = {
 const REPOSITORY_IDS = {
   "ai-produced": "1403877758",
   ecosystems: "1473813525",
+  fushi: "1481570975",
   "geigeki-kaiiki": "1443911830",
   konomi: "1443059710",
   "lint-kit": "1413881435",
   "masseater.dev": "1411948414",
   mirucord: "1411929170",
   msa: "1420519505",
+  shirushi: "1481248166",
+  yakusu: "1481248295",
+  yogoto: "1481248095",
+  yohaku: "1481248224",
 } as const;
 
 type GrantedRepository = keyof typeof REPOSITORY_IDS;
@@ -124,7 +129,14 @@ export type GitHubGrant = Readonly<{
   repositories?: readonly string[];
 }>;
 
-const RELEASE_REPOSITORIES: readonly GrantedRepository[] = ["lint-kit"];
+const RELEASE_REPOSITORIES: readonly GrantedRepository[] = [
+  "lint-kit",
+  "fushi",
+  "shirushi",
+  "yakusu",
+  "yogoto",
+  "yohaku",
+];
 
 const releaseGrant = (repository: GrantedRepository): readonly [string, GitHubGrant] => [
   grantKeyOf(repository),

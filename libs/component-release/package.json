@@ -6,8 +6,7 @@
   "bin": {
     "bundle-collect": "./bin/bundle-collect.ts",
     "updater-feed": "./bin/updater-feed.ts",
-    "updater-key": "./bin/updater-key.ts",
-    "with-cuda": "./bin/with-cuda.ts"
+    "updater-key": "./bin/updater-key.ts"
   },
   "type": "module",
   "imports": {
