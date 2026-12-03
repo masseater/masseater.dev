@@ -3,7 +3,7 @@ import { TestClock } from "effect/testing";
 
 import { KeyDigest } from "#/shared/config/index.ts";
 import { BatchStore } from "#/shared/lib/batch-store.ts";
-import type { Bucket, DecisionModel, Limiter } from "#/shared/lib/batch-store.ts";
+import type { Bucket, Limiter } from "#/shared/lib/batch-store.ts";
 import { sha256Hex } from "#/shared/lib/digest.ts";
 
 import { routed } from "./routes.ts";
@@ -14,28 +14,6 @@ const NOW = Date.parse("2026-12-02T05:00:00Z");
 export const KEY = "test-key";
 
 const OPEN: Limiter = { limit: () => Promise.resolve({ success: true }) };
-
-export const DECIDED = { model: "clef-flash", answers: { rule: { choice: "no" } } };
-
-export interface RecordedModel extends DecisionModel {
-  readonly calls: () => readonly unknown[];
-}
-
-export const decisionModel = (): RecordedModel => {
-  const seen: unknown[] = [];
-  return {
-    calls: () => [...seen],
-    run: (model, input): ReturnType<DecisionModel["run"]> => {
-      seen.push({ model, input });
-      return Promise.resolve(DECIDED);
-    },
-  };
-};
-
-export interface Bindings {
-  readonly limiter?: Limiter;
-  readonly ai?: DecisionModel;
-}
 
 export const FLOODED: Limiter = { limit: () => Promise.resolve({ success: false }) };
 
@@ -54,13 +32,12 @@ export const memoryBucket = (): MemoryBucket => {
 export const served = Effect.fn("test.served")(function* served(
   request: Request,
   bucket: Bucket,
-  { limiter = OPEN, ai = decisionModel() }: Bindings = {},
+  limiter: Limiter = OPEN,
 ) {
   const digest = yield* sha256Hex(new TextEncoder().encode(KEY));
   yield* TestClock.setTime(NOW);
   return yield* routed(request).pipe(
     Effect.provideService(BatchStore, {
-      AI: ai,
       BUCKET: bucket,
       LIMITER: limiter,
       OTLP_LIMITER: limiter,

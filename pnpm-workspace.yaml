@@ -63,7 +63,7 @@ catalog:
   "@modelcontextprotocol/server": 2.4.0
   auth: 1.7.29
   "@r_masseater/h56m": 0.4.9
-  "@r_masseater/intent-book": 0.3.13
+  "@r_masseater/intent-book": 0.3.14
   "@r_masseater/masseater-utils": 0.8.2
   "@r_masseater/msch": 0.121.0
   "@r_masseater/song-format": 0.2.13

@@ -7,7 +7,6 @@ export const STATUS = {
   tooLarge: 413,
   tooMany: 429,
   serverError: 500,
-  badGateway: 502,
 } as const;
 
 export const status = (code: number): Response => new Response("", { status: code });

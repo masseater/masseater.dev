@@ -385,8 +385,8 @@ catalogs:
       specifier: 0.4.9
       version: 0.4.9
     '@r_masseater/intent-book':
-      specifier: 0.3.13
-      version: 0.3.13
+      specifier: 0.3.14
+      version: 0.3.14
     '@r_masseater/masseater-utils':
       specifier: 0.8.2
       version: 0.8.2
@@ -1964,7 +1964,7 @@ importers:
         version: link:../../infra/start-site
       '@r_masseater/intent-book':
         specifier: 'catalog:'
-        version: 0.3.13(6efe9f75531f2e3f0779a37534272ce3)
+        version: 0.3.14(6efe9f75531f2e3f0779a37534272ce3)
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))
@@ -8059,8 +8059,8 @@ packages:
       vite-plus:
         optional: true
 
-  '@r_masseater/intent-book@0.3.13':
-    resolution: {integrity: sha512-Ct4+rPoT4eBDb953BANORYygJ3bIOlf+Xql/AXC84TBurJGgD1hXDgysAoxvHXUQYuSm/hWfz/udQbdnfQ9x/A==}
+  '@r_masseater/intent-book@0.3.14':
+    resolution: {integrity: sha512-27bM46zwWZrUGduxXkyBE+HFbzIprYADiW54WrpkNUQ/zvJIb1GfvXGL91VFXz5/rN973/UnbPrT4+XoOYHOpA==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -20006,7 +20006,7 @@ snapshots:
       - ts-content-mapper
       - tw-animate-css
 
-  '@r_masseater/intent-book@0.3.13(6efe9f75531f2e3f0779a37534272ce3)':
+  '@r_masseater/intent-book@0.3.14(6efe9f75531f2e3f0779a37534272ce3)':
     dependencies:
       '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@npmcli/package-json': 8.0.1

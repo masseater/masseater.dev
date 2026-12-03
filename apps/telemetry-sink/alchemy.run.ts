@@ -42,7 +42,7 @@ const worker = Effect.gen(function* worker() {
     logpush: true,
     domain: TELEMETRY_HOST,
     workersDev: false,
-    env: { AI: Workers.AI(), BUCKET, LIMITER, OTLP_LIMITER },
+    env: { BUCKET, LIMITER, OTLP_LIMITER },
   });
 });
 
