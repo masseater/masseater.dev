@@ -6,7 +6,7 @@ import { expect, test } from "vite-plus/test";
 import { ownerStack } from "./owner-stack.ts";
 
 const created = (fqn: string): CreatedResourceState => ({
-  resourceType: "Cloudflare.Vectorize.Index",
+  resourceType: "Cloudflare.Access.Policy",
   namespace: Option.getOrUndefined(Option.none()),
   fqn,
   logicalId: fqn,
@@ -34,16 +34,16 @@ const resolve = (stacks: Readonly<Record<string, readonly string[]>>): Promise<u
   return Effect.runPromise(Effect.provide(ownerStack, state));
 };
 
-test("DeckSearchIndex を prod に持つスタックを state から見つける", () =>
-  expect(resolve({ site: ["Worker"], holder: ["DeckSearchIndex"] })).resolves.toStrictEqual({
+test("OwnerPolicy を prod に持つスタックを state から見つける", () =>
+  expect(resolve({ site: ["Worker"], holder: ["OwnerPolicy"] })).resolves.toStrictEqual({
     stack: "holder",
     stage: "prod",
   }));
 
-test("DeckSearchIndex を持つスタックが無ければ止まる", () =>
-  expect(resolve({ site: ["Worker"] })).rejects.toThrow("No stack holds DeckSearchIndex"));
+test("OwnerPolicy を持つスタックが無ければ止まる", () =>
+  expect(resolve({ site: ["Worker"] })).rejects.toThrow("No stack holds OwnerPolicy"));
 
-test("DeckSearchIndex を持つスタックが 2 つあれば止まる", () =>
-  expect(resolve({ first: ["DeckSearchIndex"], second: ["DeckSearchIndex"] })).rejects.toThrow(
-    "2 stacks hold DeckSearchIndex",
+test("OwnerPolicy を持つスタックが 2 つあれば止まる", () =>
+  expect(resolve({ first: ["OwnerPolicy"], second: ["OwnerPolicy"] })).rejects.toThrow(
+    "2 stacks hold OwnerPolicy",
   ));
