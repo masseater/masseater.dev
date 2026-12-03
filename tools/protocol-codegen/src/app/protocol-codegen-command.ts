@@ -1,23 +1,10 @@
-import { syncRust } from "@r_masseater/masseater-utils/effect2rs";
 import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Effect, FileSystem, Path, Schema } from "effect";
 import { Command, Flag } from "effect/cli";
 
-import { csharp, rustOutputs, sts2 } from "#/features/generate-bindings/index.ts";
-
-const CSHARP_OUTPUT =
-  "../../apps/aredoko-unity/Packages/dev.masseater.aredoko/Editor/Protocol/Protocol.g.cs";
+import { sts2 } from "#/features/generate-bindings/index.ts";
 
 const STS2_OUTPUT = "../../apps/sts2-mods/mods/AgentBridge/AgentBridgeCode/Protocol.g.cs";
-
-const TAURI_CONFIG = new URL(
-  "../../../../apps/aredoko-desktop/src-tauri/tauri.conf.json",
-  import.meta.url,
-);
-
-const decodeTauriConfig = Schema.decodeUnknownEffect(
-  Schema.fromJsonString(Schema.Struct({ identifier: Schema.String })),
-);
 
 const taggedError = Schema.TaggedError;
 
@@ -25,15 +12,6 @@ class StaleProtocol extends taggedError<StaleProtocol, { readonly brand: unique 
   "StaleProtocol",
   { path: Schema.String },
 ) {}
-
-const appIdentifier = Effect.fn("appIdentifier")(function* appIdentifier() {
-  const fileSystem = yield* FileSystem.FileSystem;
-  const path = yield* Path.Path;
-  const configPath = yield* path.fromFileUrl(TAURI_CONFIG);
-  const config = yield* fileSystem.readFileString(configPath);
-  const { identifier } = yield* decodeTauriConfig(config);
-  return identifier;
-});
 
 type Output = Readonly<{ path: string; source: string }>;
 
@@ -58,15 +36,8 @@ const command = Command.make(
   { check: Flag.Boolean("check").pipe(Flag.withDefault(false)) },
   ({ check }) =>
     Effect.gen(function* codegen() {
-      const identifier = yield* appIdentifier();
-      const csharpSource = yield* csharp(identifier);
       const sts2Source = yield* sts2();
-      const rust = yield* rustOutputs;
-      const outputs: readonly Output[] = [
-        { path: CSHARP_OUTPUT, source: csharpSource },
-        { path: STS2_OUTPUT, source: sts2Source },
-      ];
-      yield* syncRust(rust, { check });
+      const outputs: readonly Output[] = [{ path: STS2_OUTPUT, source: sts2Source }];
       if (check) {
         return yield* Effect.forEach(outputs, verify, { concurrency: 1, discard: true });
       }

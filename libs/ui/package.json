@@ -19,7 +19,6 @@
     "./heading-class": "./src/shared/lib/heading-class.ts",
     "./input-class": "./src/shared/lib/input-class.ts",
     "./native-select-class": "./src/shared/lib/native-select-class.ts",
-    "./next-page-trigger": "./src/shared/ui/next-page-trigger.tsx",
     "./page-footer": "./src/shared/ui/page-footer.tsx",
     "./page-header": "./src/shared/ui/page-header.tsx",
     "./pointer": "./src/shared/lib/pointer.ts",

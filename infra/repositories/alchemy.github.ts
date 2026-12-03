@@ -111,9 +111,7 @@ const ARCHIVES: ReadonlySet<string> = new Set([
   "typescript-template",
 ]);
 
-const AREDOKO_ID = 1_432_805_145;
-
-const UNARCHIVES: ReadonlySet<number> = new Set([AREDOKO_ID]);
+const UNARCHIVES: ReadonlySet<number> = new Set<number>();
 
 const isArchiving = (repository: ManagedRepository): boolean => ARCHIVES.has(repository.name);
 
