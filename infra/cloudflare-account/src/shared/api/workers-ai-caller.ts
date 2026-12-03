@@ -1,10 +1,10 @@
-import { ApiToken, CloudflareEnvironment, KV } from "@alchemy.run/cloudflare";
+import { ApiToken, CloudflareEnvironment, R2 } from "@alchemy.run/cloudflare";
+import { RemovalPolicy } from "alchemy";
 import { Effect } from "effect";
 
-import { KvValue } from "./kv-value.ts";
+import { BucketObject } from "./bucket-object.ts";
 
-export const AGENT_CREDENTIALS_TITLE = "agent-credentials";
-
+export const AGENT_CREDENTIALS_NAME = "agent-credentials";
 export const WORKERS_AI_TOKEN_KEY = "workers-ai-token";
 
 export const workersAiCaller = Effect.fn("workersAiCaller")(function* workersAiCaller(
@@ -22,11 +22,11 @@ export const workersAiCaller = Effect.fn("workersAiCaller")(function* workersAiC
       },
     ],
   });
-  const credentials = yield* KV.Namespace("AgentCredentials", {
-    title: `${appName}-${AGENT_CREDENTIALS_TITLE}`,
-  });
-  return yield* KvValue("WorkersAiToken", {
-    namespaceId: credentials.namespaceId,
+  const credentials = yield* R2.Bucket("AgentCredentials", {
+    name: `${appName}-${AGENT_CREDENTIALS_NAME}`,
+  }).pipe(RemovalPolicy.protect());
+  return yield* BucketObject("WorkersAiToken", {
+    bucketName: credentials.bucketName,
     key: WORKERS_AI_TOKEN_KEY,
     value: token.value,
   });
