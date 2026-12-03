@@ -66,7 +66,7 @@ export const createTargetPool = (): TargetPool => {
     pool.clear();
   };
   return {
-    take: ({ tag, width, height }) => {
+    take: ({ tag, width, height }): ReturnType<TargetPool["take"]> => {
       if (pool.size > POOL_LIMIT) {
         dispose();
       }

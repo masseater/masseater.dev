@@ -15,6 +15,7 @@ describe("closure", () => {
 
   it("follows references inside the package only", () => {
     const included = closure({ roots: ["prefab"], references });
+
     expect(
       pipe(
         Array.fromIterable(included),
@@ -25,6 +26,7 @@ describe("closure", () => {
 
   it("reports references that the package does not contain", () => {
     const included = closure({ roots: ["prefab"], references });
+
     expect(missingOf({ included, references })).toStrictEqual(["external"]);
   });
 });

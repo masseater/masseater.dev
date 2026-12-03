@@ -100,7 +100,7 @@ const mindOf = (desk: Desk, card: Panel): Mind => {
     focus: () => focus,
     turnTo,
     follow: card.follow,
-    watch: (time) => {
+    watch: (time): ReturnType<Mind["watch"]> => {
       const due = dueOf(focus, time);
       if (due === "follow") {
         card.follow();
@@ -113,7 +113,7 @@ const mindOf = (desk: Desk, card: Panel): Mind => {
       }
       return focus;
     },
-    select: (target) => {
+    select: (target): void => {
       const next = pipe(
         target,
         Option.map((chosen): Focus => ({ status: "selected", target: chosen, since: desk.now() })),
@@ -230,7 +230,7 @@ export const createControls = (desk: Desk): Controls => {
     focus: mind.focus,
     watch: mind.watch,
     place: panel.place,
-    dispose: () => {
+    dispose: (): void => {
       deafen();
       stop();
       unlisten();

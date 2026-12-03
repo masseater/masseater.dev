@@ -28,7 +28,9 @@ it.effect("asks for the timeline to be built and checked", () =>
     scene
       .click(HtmlLocator.role("button", { name: "LUNA に組んで検査する" }))
       .expectExact(SendRequest);
+
     expect(requested(scene)).toMatchObject([{ project: "p", kind: "release" }]);
+
     scene.resolve(SendRequest, Component.noop);
   }),
 );
@@ -37,9 +39,11 @@ it.effect("plays the exported file of a release", () =>
   Effect.gen(function* body() {
     const scene = yield* opened;
     scene.click(HtmlLocator.role("button", { name: /v6/u })).expectExact(TogglePlayback);
+
     expect(requested(scene)).toStrictEqual([
       { id: "rel:v6", clips: [{ _tag: "File", url: "releases/v6.mp3" }] },
     ]);
+
     scene.resolve(TogglePlayback, Component.noop);
   }),
 );

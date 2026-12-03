@@ -27,6 +27,7 @@ layer(Store.memory(SEEDS))("writes to the documents of a folder", (it) => {
       ];
       const { ids } = yield* applyWrites({ store, writes });
       const docs = yield* stored;
+
       expect(ids).toStrictEqual(["a", expect.stringMatching(/^b/u)]);
       expect(docs).toMatchObject([
         { id: "a", data: { at: 0, bars: 8 } },
@@ -44,6 +45,7 @@ layer(Store.memory(SEEDS))("a document that is set or removed", (it) => {
       const replaced = yield* stored;
       yield* applyWrites({ store, writes: [Write.Remove({ path: PATH, id: "a" })] });
       const emptied = yield* stored;
+
       expect(replaced).toStrictEqual([{ id: "a", data: { at: 2 } }]);
       expect(emptied).toStrictEqual([]);
     }),

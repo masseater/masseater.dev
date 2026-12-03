@@ -27,7 +27,7 @@ export const createDust = (): Dust => {
   );
   return {
     group,
-    show: (sparks) => {
+    show: (sparks): void => {
       for (const [index, grain] of grains.entries()) {
         const spark = Arr.get(sparks, index);
         grain.visible = Option.isSome(spark);

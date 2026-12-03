@@ -172,6 +172,7 @@ describe("import した .rpp の tracks と markers", () => {
   it("並びの番号や名前で取ると、名前と時刻がリテラルの型になる", () => {
     const [midi, , drums] = song.tracks;
     const [, cm9, gm9] = song.markers;
+
     expectTypeOf(midi.name).toEqualTypeOf<"Midi GM">();
     expectTypeOf(trackNamed(song, "Drums   (BB)")).toEqualTypeOf(drums);
     expectTypeOf(markerNamed(song, "Cm9").time).toEqualTypeOf<typeof CM9_TIME>();

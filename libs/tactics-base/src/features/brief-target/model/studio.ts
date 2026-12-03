@@ -67,7 +67,7 @@ export const createStudio = (screen: Screen, pad: Mesh): Studio => {
   const ambient = new AmbientLight(LIGHT.ambient.shade, LIGHT.ambient.level * Math.PI);
   scene.add(ambient, key, key.target, rim, rim.target, pad, seat);
   return {
-    shoot: (take) => {
+    shoot: (take): ReturnType<Studio["shoot"]> => {
       seat.clear();
       seat.add(take.sitter);
       pad.visible = take.padded;

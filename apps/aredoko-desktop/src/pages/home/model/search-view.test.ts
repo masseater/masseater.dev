@@ -20,6 +20,7 @@ const RESULT = {
 describe("searchViewOf", () => {
   it("shows nothing before anything is searched", () => {
     const view = searchViewOf({ phase: "idle", failure: Option.none(), results: Option.none() });
+
     expect(view).toStrictEqual({ status: "idle" });
   });
 
@@ -29,6 +30,7 @@ describe("searchViewOf", () => {
       failure: Option.some("接続できません"),
       results: Option.none(),
     });
+
     expect(view).toStrictEqual({
       status: "message",
       text: "接続できません",
@@ -42,6 +44,7 @@ describe("searchViewOf", () => {
       failure: Option.none(),
       results: Option.none(),
     });
+
     expect(view).toMatchObject({ status: "message", tone: "muted" });
   });
 
@@ -51,6 +54,7 @@ describe("searchViewOf", () => {
       failure: Option.none(),
       results: Option.some([]),
     });
+
     expect(view).toStrictEqual({ status: "results", matches: [], others: [] });
   });
 });
@@ -63,6 +67,7 @@ describe("searchViewOf with results", () => {
       failure: Option.none(),
       results: Option.some([RESULT, weak]),
     });
+
     expect(view).toStrictEqual({ status: "results", matches: [RESULT], others: [weak] });
   });
 
@@ -73,6 +78,7 @@ describe("searchViewOf with results", () => {
       failure: Option.none(),
       results: Option.some([weak]),
     });
+
     expect(view).toStrictEqual({ status: "results", matches: [], others: [weak] });
   });
 });

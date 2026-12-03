@@ -58,6 +58,7 @@ layer(blmInTemporaryFolder, { excludeTestServices: true })("Blm", (it) => {
     Effect.gen(function* readsItems() {
       const blm = yield* Blm;
       const library = yield* blm.library;
+
       expect(library).toStrictEqual(
         Option.some({
           itemDirectory: ITEM_DIRECTORY,

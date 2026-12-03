@@ -56,7 +56,7 @@ const reader =
     const samples = new Float32Array(analyser.fftSize);
     const tracker = new VowelTracker(settings);
     return {
-      read: (dt) => {
+      read: (dt): ReturnType<Microphone["read"]> => {
         analyser.getFloatTimeDomainData(samples);
         return tracker.read(
           analyseFrame({ samples, sampleRate: context.sampleRate, gate: settings.gate }),

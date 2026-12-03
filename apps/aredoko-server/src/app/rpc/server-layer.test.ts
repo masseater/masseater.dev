@@ -103,6 +103,7 @@ layer(clientAndServer, { excludeTestServices: true })("serverLayer", (it) => {
   it.effect("トークンを付けない接続を断る", () =>
     Effect.gen(function* refusesWithoutToken() {
       const opened = yield* opensWith("");
+
       expect(opened).toBe(false);
     }),
   );
@@ -110,6 +111,7 @@ layer(clientAndServer, { excludeTestServices: true })("serverLayer", (it) => {
   it.effect("違うトークンを付けた接続を断る", () =>
     Effect.gen(function* refusesWrongToken() {
       const opened = yield* opensWith(`?${TOKEN_PARAMETER}=${WRONG_TOKEN}`);
+
       expect(opened).toBe(false);
     }),
   );
@@ -118,17 +120,23 @@ layer(clientAndServer, { excludeTestServices: true })("serverLayer", (it) => {
     Effect.gen(function* refusesSameLengthToken() {
       const { token } = yield* endpoint;
       const forged = pipe(FILLER, String.repeat(token.length));
+
       expect(token).toHaveLength(TOKEN_LENGTH);
       expect(forged).not.toBe(token);
+
       const opened = yield* opensWith(`?${TOKEN_PARAMETER}=${forged}`);
+
       expect(opened).toBe(false);
     }),
   );
+});
 
+layer(clientAndServer, { excludeTestServices: true })("serverLayer, continued", (it) => {
   it.effect("エンドポイントファイルのトークンを付けた接続を受け付ける", () =>
     Effect.gen(function* acceptsToken() {
       const { token } = yield* endpoint;
       const opened = yield* opensWith(`?${TOKEN_PARAMETER}=${token}`);
+
       expect(opened).toBe(true);
     }),
   );
@@ -137,6 +145,7 @@ layer(clientAndServer, { excludeTestServices: true })("serverLayer", (it) => {
     Effect.gen(function* roundTrips() {
       const { GetStatus: getStatus } = yield* AredokoClient;
       const { version } = yield* getStatus();
+
       expect(version).toBe(VERSION);
     }),
   );
@@ -144,6 +153,7 @@ layer(clientAndServer, { excludeTestServices: true })("serverLayer", (it) => {
   it.effect("前回の起動で残ったエンドポイントファイルを持ち主だけが読めるものに置き換える", () =>
     Effect.gen(function* ownerOnly() {
       const permissions = yield* endpointPermissions;
+
       expect(permissions).toBe(OWNER_ONLY);
     }),
   );

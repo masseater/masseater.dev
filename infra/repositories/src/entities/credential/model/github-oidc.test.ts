@@ -54,6 +54,7 @@ const UNLISTED_ID = "42";
 
 test("a repository that takes the name of a granted one is not granted by that name", () => {
   const renamed = { ...PUSH, repository_id: UNLISTED_ID };
+
   expect(grantFor(renamed)).toStrictEqual(Option.none());
 });
 
@@ -97,6 +98,7 @@ test("the real tables grant masseater.dev with and without the github environmen
 
 test("the real tables grant nothing to a repository they do not list", () => {
   const unlisted = jobIn({ repository: UNLISTED, workflow: "verify.yml" });
+
   expect(isGranted(BROKER_GRANTS)(unlisted)).toBe(false);
   expect(isGranted(BROKER_GRANTS)({ ...unlisted, environment: "github" })).toBe(false);
   expect(isGranted(BROKER_GRANTS)({ ...unlisted, environment: "npm" })).toBe(false);
@@ -104,6 +106,7 @@ test("the real tables grant nothing to a repository they do not list", () => {
 
 test("the real npm list grants only the npm environment of masseater.dev", () => {
   const elsewhere = jobIn({ repository: UNLISTED, workflow: "publish.yml" });
+
   expect(isListedForNpm(PUSH)).toBe(false);
   expect(isListedForNpm(inEnvironment("npm"))).toBe(true);
   expect(isGranted(BROKER_GRANTS)(inEnvironment("npm"))).toBe(true);
@@ -116,6 +119,7 @@ const isListedForAtproto = (claims: typeof Claims.Type): boolean =>
 
 test("the real atproto list grants only the bootstrap environment of masseater.dev", () => {
   const elsewhere = jobIn({ repository: UNLISTED, workflow: "deploy.yml" });
+
   expect(isListedForAtproto(PUSH)).toBe(false);
   expect(isListedForAtproto(inEnvironment("production"))).toBe(false);
   expect(isListedForAtproto(inEnvironment("bootstrap"))).toBe(true);
@@ -124,6 +128,7 @@ test("the real atproto list grants only the bootstrap environment of masseater.d
 
 test("a bot workflow in an unlisted repository is granted for that repository alone", () => {
   const autofix = jobIn({ repository: UNLISTED, workflow: "autofix.yml" });
+
   expect(isGranted(BROKER_GRANTS)(autofix)).toBe(true);
   expect(workflowGrant(BROKER_GRANTS.workflows)(autofix)).toStrictEqual(
     Option.some({
@@ -135,6 +140,7 @@ test("a bot workflow in an unlisted repository is granted for that repository al
 
 test("the merge queue may also update workflow files when it merges main into a pull request", () => {
   const queue = jobIn({ repository: UNLISTED, workflow: "update-branches.yml" });
+
   expect(workflowGrant(BROKER_GRANTS.workflows)(queue)).toStrictEqual(
     Option.some({
       permissions: {
@@ -154,6 +160,7 @@ test("a workflow outside the workflow table in an unlisted repository is not gra
     ...release,
     workflow_ref: `masseater/${UNLISTED}/scripts/autofix.yml@refs/heads/main`,
   };
+
   expect(workflowGrant(BROKER_GRANTS.workflows)(release)).toStrictEqual(Option.none());
   expect(isGranted(BROKER_GRANTS)(release)).toBe(false);
   expect(workflowGrant(BROKER_GRANTS.workflows)(outsideWorkflows)).toStrictEqual(Option.none());
@@ -162,6 +169,7 @@ test("a workflow outside the workflow table in an unlisted repository is not gra
 
 test("the publish workflow grant can only tag, including commits that change workflows", () => {
   const publish = jobIn({ repository: UNLISTED, workflow: "publish.yml" });
+
   expect(workflowGrant(BROKER_GRANTS.workflows)(publish)).toStrictEqual(
     Option.some({
       permissions: { contents: "write", workflows: "write", metadata: "read" },
@@ -182,6 +190,7 @@ test("every bot workflow grant except the merge queue and publish carries only c
     ),
     Arr.getSomes,
   );
+
   expect(Arr.isReadonlyArrayNonEmpty(files)).toBe(true);
   expect(grants).toHaveLength(files.length);
   expect(
@@ -212,6 +221,7 @@ test("a bot workflow in a fork of someone else's repository gets no workflow gra
   Effect.runPromise(
     Effect.gen(function* fork() {
       const grants = yield* grantsIn(AUTOFIX, asked(false));
+
       expect(workflowGrant(grants.workflows)(AUTOFIX)).toStrictEqual(Option.none());
       expect(isGranted(grants)(AUTOFIX)).toBe(false);
     }),
@@ -223,6 +233,7 @@ test("a bot workflow in the owner's own repository keeps its workflow grant", ()
       const grants = yield* grantsIn(AUTOFIX, (repository) =>
         Effect.succeed(repository === UNLISTED),
       );
+
       expect(grants.workflows).toStrictEqual(BROKER_GRANTS.workflows);
       expect(isGranted(grants)(AUTOFIX)).toBe(true);
     }),
@@ -236,6 +247,7 @@ test("a fork listed by id keeps its listed grants but loses the workflow grant",
         repository_id: PUSH.repository_id,
       };
       const grants = yield* grantsIn(autofix, asked(false));
+
       expect(workflowGrant(grants.workflows)(autofix)).toStrictEqual(Option.none());
       expect(isGranted(grants)(autofix)).toBe(true);
     }),
@@ -245,6 +257,7 @@ test("a workflow outside the workflow table is decided without asking whether th
   Effect.runPromise(
     Effect.gen(function* outsideTable() {
       const grants = yield* grantsIn(PUSH, unasked);
+
       expect(grants.workflows).toStrictEqual(BROKER_GRANTS.workflows);
     }),
   ));

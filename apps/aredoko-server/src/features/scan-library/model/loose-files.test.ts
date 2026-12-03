@@ -42,6 +42,7 @@ layer(nodeServices, { excludeTestServices: true })("bundlesIn", (it) => {
         })),
         Array.sortWith(({ name }) => name, Order.String),
       );
+
       expect(shapes).toStrictEqual([
         {
           name: "Kit",

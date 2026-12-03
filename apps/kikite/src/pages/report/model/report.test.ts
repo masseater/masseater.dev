@@ -74,6 +74,7 @@ describe("reportOf", () => {
 
   it("has no wait or change before anything was said", () => {
     const empty = reportOf({ entries: [], progress: [], withdrawn: 0 });
+
     expect([empty.rows, empty.wait, empty.change]).toStrictEqual([
       [],
       Option.none(),

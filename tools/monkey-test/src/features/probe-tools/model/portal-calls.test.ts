@@ -36,6 +36,7 @@ describe("portalCallsOf", () => {
   it.effect("plans calls only for read-only tools of the named servers", () =>
     Effect.gen(function* readOnlyOfServer() {
       const calls = yield* plan(["alpha"]);
+
       expect(
         pipe(
           calls,
@@ -50,6 +51,7 @@ describe("portalCallsOf", () => {
     Effect.gen(function* sameSeed() {
       const first = yield* plan(["alpha", "beta"]);
       const second = yield* plan(["alpha", "beta"]);
+
       expect(second).toStrictEqual(first);
     }),
   );
@@ -62,6 +64,7 @@ describe("portalCallsOf", () => {
         Arr.findFirst(({ label }) => label === "query=long"),
         Option.map(({ arguments: found }) => found),
       );
+
       expect(long).toStrictEqual(Option.some({ query: { $repeat: "a", times: LONG_TEXT } }));
     }),
   );

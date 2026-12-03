@@ -22,6 +22,7 @@ test("sums the requests and the tool calls of one session", () => {
       attributes: { tool_name: "Bash", success: "true", duration_ms: BASH_MILLIS },
     },
   ]);
+
   expect(work).toMatchObject({
     session: "cse_a",
     requests: 1,

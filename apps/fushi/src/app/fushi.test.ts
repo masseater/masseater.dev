@@ -72,6 +72,7 @@ describe("fushi", () => {
       yield* keepUnderNewAim;
       yield* seeRuleUnderAim;
       const saved = yield* disk.saved;
+
       expect(Option.getOrElse(saved, () => "")).toContain("解決を遅らせる");
     }),
   );
@@ -84,6 +85,7 @@ describe("fushi", () => {
       yield* act(() => userEvent.click(page.getByRole("link", { name: "癖の候補を判定する" })));
       yield* keepUnderNewAim;
       const exported = yield* exportPreset(disk);
+
       expect(exported).toStrictEqual({
         name: "歌もの",
         habits: [{ habit: { type: "chord", ...TRANSITION }, kind: "keep", aim: "解決を遅らせる" }],

@@ -64,9 +64,12 @@ layer(indexInTemporaryFolder, { excludeTestServices: true })(
         const scan = scanLibrary({ blm: NO_BLM, report });
         yield* scan.pipe(Effect.provideService(Embedder, downEmbedder));
         const missing = yield* countOf("text_vectors");
+
         expect(missing).toStrictEqual([NONE]);
+
         yield* scan.pipe(Effect.provideService(Embedder, embedderOf({})));
         const embedded = yield* countOf("text_vectors");
+
         expect(embedded).toStrictEqual([FILES.length]);
       }).pipe(Effect.scoped),
     );
@@ -88,9 +91,12 @@ layer(indexInTemporaryFolder, { excludeTestServices: true })(
           Effect.provideService(HttpClient.HttpClient, offline),
         );
         const embedded = yield* texts;
+
         expect(embedded).toHaveLength(FILES.length);
         expect(pipe(embedded, Array.every(namesBooth))).toBe(true);
+
         const vectors = yield* countOf("text_vectors");
+
         expect(vectors).toStrictEqual([FILES.length]);
       }).pipe(Effect.scoped),
     );

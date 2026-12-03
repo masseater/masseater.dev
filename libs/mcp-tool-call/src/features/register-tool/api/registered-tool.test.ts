@@ -54,6 +54,7 @@ const namesOf = Effect.fn("fixture.names")(function* namesOf(server: McpServer) 
 it.effect("lists every tool before the filter", () =>
   Effect.gen(function* listedAll() {
     const names = yield* namesOf(built());
+
     expect(names).toStrictEqual(["look", "change", "unmarked"]);
   }),
 );
@@ -61,6 +62,7 @@ it.effect("lists every tool before the filter", () =>
 it.effect("keeps only the tools that declare they are read-only", () =>
   Effect.gen(function* listedReadOnly() {
     const names = yield* namesOf(readOnlyTools(built()));
+
     expect(names).toStrictEqual(["look"]);
   }),
 );

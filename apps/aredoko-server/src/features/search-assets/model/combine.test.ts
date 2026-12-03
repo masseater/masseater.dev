@@ -20,6 +20,7 @@ describe("combine", () => {
       texts: [{ id: NAMED_LIKE, similarity: 0.65 }],
       names: [],
     });
+
     expect(topOf(ranked)).toStrictEqual(Option.some(PICTURED));
   });
 
@@ -33,6 +34,7 @@ describe("combine", () => {
       texts: [],
       names: [],
     });
+
     expect(topOf(ranked)).toStrictEqual(Option.some(PICTURED));
   });
 
@@ -45,6 +47,7 @@ describe("combine", () => {
       ],
       names: [NAMED],
     });
+
     expect(topOf(ranked)).toStrictEqual(Option.some(NAMED));
   });
 });

@@ -15,6 +15,7 @@ const catalog = skillCatalog([
 it.effect("カタログは SKILL.md の name を保つ", () =>
   Effect.gen(function* listed() {
     const { entries } = yield* Effect.promise(() => catalog);
+
     expect(
       pipe(
         entries,
@@ -28,6 +29,7 @@ it.effect("カタログはサーバーに取り付けられる", () =>
   Effect.gen(function* attached() {
     const loaded = yield* Effect.promise(() => catalog);
     const server = new McpServer({ name: "sample", version: "0.0.0" });
+
     expect(() => {
       loaded.attach(server);
     }).not.toThrow();
@@ -45,6 +47,7 @@ it.effect("説明にコロンと空白を含んでもカタログを読み込め
         },
       ]),
     );
+
     expect(
       pipe(
         entries,

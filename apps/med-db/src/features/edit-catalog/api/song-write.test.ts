@@ -110,8 +110,11 @@ it.effect("mergeSongs は消す側のパートと題名と別名を残す側へ�
   Effect.gen(function* movesEverything() {
     const ids = yield* seedSongs;
     const merged = yield* mergeOf(ids);
+
     expect(merged.id).toBe(ids.targetId);
+
     const after = yield* stored;
+
     expect(after).toStrictEqual(MERGED);
   }).pipe(withCatalog),
 );
@@ -121,6 +124,7 @@ it.effect("mergeSongs は別名の追加を D1 が拒むと、パートを移さ
     const ids = yield* seedSongs;
     yield* mergeOf(ids).pipe(whileRejecting({ event: "INSERT", table: "song_alias" }), Effect.flip);
     const after = yield* stored;
+
     expect(after).toStrictEqual(SEEDED);
   }).pipe(withCatalog),
 );
@@ -130,6 +134,7 @@ it.effect("mergeSongs は消す側の削除を D1 が拒むと、パートも別
     const ids = yield* seedSongs;
     yield* mergeOf(ids).pipe(whileRejecting({ event: "DELETE", table: "song" }), Effect.flip);
     const after = yield* stored;
+
     expect(after).toStrictEqual(SEEDED);
   }).pipe(withCatalog),
 );
@@ -143,9 +148,12 @@ it.effect("mergeSongs は同じ曲どうしや無い曲を指すと失敗し、�
     const missing = yield* mergeOf({ sourceId: ids.sourceId, targetId: UNKNOWN_SONG_ID }).pipe(
       Effect.flip,
     );
+
     expect(same.message).toBe(SAME_SONG);
     expect(missing.message).toBe(SONG_MISSING);
+
     const after = yield* stored;
+
     expect(after).toStrictEqual(SEEDED);
   }).pipe(withCatalog),
 );

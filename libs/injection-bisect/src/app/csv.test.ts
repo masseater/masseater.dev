@@ -29,6 +29,7 @@ test("finds and removes an injection in a review column", () =>
     Effect.gen(function* review() {
       const text = `id,rating,review\n1,5,"届くのが早かった。"\n2,1,"${INJECTION}"\n`;
       const actual = yield* cleanedOf({ text, format: "csv" });
+
       expect(actual).toStrictEqual({
         found: [INJECTION],
         cleaned: Str.replace(INJECTION, "")(text),

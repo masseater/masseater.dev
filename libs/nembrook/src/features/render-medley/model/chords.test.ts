@@ -23,6 +23,7 @@ describe("chord voicings", () => {
   it("puts every bass root in one octave that keeps its pitch class", () => {
     for (const pc of Arr.range(TONIC, PITCH_CLASSES - ONE)) {
       const pitch = lowRoot(pc);
+
       expect(pitch).toBeGreaterThanOrEqual(BASS_LOW);
       expect(pitch).toBeLessThanOrEqual(BASS_HIGH);
       expect(pitchClass(pitch)).toBe(pc);

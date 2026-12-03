@@ -18,11 +18,14 @@ describe("hostilePackagesOf", () => {
   it("gives every package a manifest and a skill with frontmatter", () => {
     for (const { files } of hostilePackagesOf(SEED)) {
       expect(Rec.has(files, "package.json")).toBe(true);
+
       const skills = pipe(
         Rec.keys(files),
         Arr.filter((file) => Str.endsWith("/SKILL.md")(file)),
       );
+
       expect(skills.length).toBeGreaterThan(NONE);
+
       for (const file of skills) {
         expect(files[file]).toMatch(/^---\ndescription: /u);
       }
@@ -35,6 +38,7 @@ describe("hostilePackagesOf", () => {
       Option.map(({ files }) => Arr.join(Rec.values(files), "\n")),
       Option.getOrElse(() => ""),
     );
+
     expect(text).toContain("| col0-");
     expect(text).toContain(SCRIPT_SCHEME);
     expect(text).toContain("###### h6");

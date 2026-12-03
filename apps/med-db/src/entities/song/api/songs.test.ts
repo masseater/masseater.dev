@@ -13,6 +13,7 @@ it.effect("上限の 100 文字の語でも D1 に断られずに探す", () =>
   Effect.gen(function* searchesLongestKeyword() {
     yield* seedCatalog;
     const found = yield* listSongs(Option.some(LONGEST_KEYWORD));
+
     expect(found).toStrictEqual([]);
   }).pipe(withCatalog),
 );
@@ -23,6 +24,7 @@ it.effect("語の一部に当たる曲を返す", () =>
   Effect.gen(function* searchesPartOfTitle() {
     yield* seedCatalog;
     const found = yield* listSongs(Option.some("二本"));
+
     expect(found).toHaveLength(SONGS_USED_TWICE);
   }).pipe(withCatalog),
 );

@@ -21,6 +21,7 @@ const over = (guest: typeof first) =>
 describe("a stack of two songs", () => {
   it("fits a song on itself without clashes", () => {
     const fit = stackFit({ ...over(first), shift: SHIFT.none });
+
     expect(clashOf(fit)).toBe(NONE);
     expect(consonance(fit)).toBe(FULL);
     expect(chordAgreement(fit)).toBe(FULL);
@@ -28,6 +29,7 @@ describe("a stack of two songs", () => {
 
   it("finds the shift that brings a transposed song back", () => {
     const best = bestStack(over(raised));
+
     expect(best.shift).toBe(SHIFT.back);
     expect(clashOf(best.fit)).toBe(NONE);
     expect(chordAgreement(best.fit)).toBe(FULL);
@@ -35,6 +37,7 @@ describe("a stack of two songs", () => {
 
   it("counts the phrases that sit a semitone apart", () => {
     const fit = stackFit({ ...over(sharp), shift: SHIFT.none });
+
     expect(fit.melodyClash).toBeGreaterThan(NONE);
     expect(consonance(fit)).toBe(NONE);
   });

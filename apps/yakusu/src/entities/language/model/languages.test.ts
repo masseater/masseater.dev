@@ -13,6 +13,7 @@ describe("LANGUAGES", () => {
       LANGUAGES,
       Array.map(({ code }) => code),
     );
+
     expect(new Set(codes).size).toBe(MODEL_CARD_LANGUAGES);
     expect(LANGUAGES).toHaveLength(MODEL_CARD_LANGUAGES);
   });
@@ -20,10 +21,12 @@ describe("LANGUAGES", () => {
   it("names every language in Japanese", () => {
     expect(languageName("ja")).toBe("日本語");
     expect(languageName("en")).toBe("英語");
+
     const names = pipe(
       LANGUAGES,
       Array.map(({ name }) => name),
     );
+
     expect(new Set(names).size).toBe(MODEL_CARD_LANGUAGES);
     expect(
       pipe(
@@ -44,6 +47,7 @@ describe("LANGUAGES", () => {
         Array.dropWhile((other) => other !== name),
         Array.take(PAIR),
       );
+
     expect(after("ウルドゥー語")).toStrictEqual(["ウルドゥー語", "英語"]);
     expect(after("ドイツ語")).toStrictEqual(["ドイツ語", "日本語"]);
   });

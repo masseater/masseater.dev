@@ -112,12 +112,15 @@ layer(indexInTemporaryFolder, { excludeTestServices: true })("scanFolders", (it)
       const { id, file } = yield* addSource([TEXTURE]);
       yield* scan;
       const indexed = yield* packagePaths(id);
+
       expect(indexed).toStrictEqual([file]);
+
       yield* fileSystem.remove(file);
       yield* scan;
       const remaining = yield* Effect.all([packagePaths(id), assetPathnames(id)], {
         concurrency: 1,
       });
+
       expect(remaining).toStrictEqual([[], []]);
     }).pipe(Effect.scoped),
   );
@@ -127,6 +130,7 @@ layer(indexInTemporaryFolder, { excludeTestServices: true })("scanFolders", (it)
       const { id } = yield* addSource([TEXTURE, MODEL]);
       yield* scan;
       const assets = yield* assetPathnames(id);
+
       expect(assets).toStrictEqual([MODEL.pathname, TEXTURE.pathname]);
     }).pipe(Effect.scoped),
   );
@@ -143,6 +147,7 @@ layer(indexInTemporaryFolder, { excludeTestServices: true })(
         yield* fileSystem.remove(folder, { recursive: true });
         yield* scan;
         const kept = yield* Effect.all([packagePaths(id), assetPathnames(id)], { concurrency: 1 });
+
         expect(kept).toStrictEqual([[file], [TEXTURE.pathname]]);
       }).pipe(Effect.scoped),
     );
@@ -160,6 +165,7 @@ layer(indexInTemporaryFolder, { excludeTestServices: true })(
           [packagePaths(readable.id), packagePaths(unreadable.id)],
           { concurrency: 1 },
         );
+
         expect(packages).toStrictEqual([[], [unreadable.file]]);
       }).pipe(Effect.scoped),
     );
@@ -180,6 +186,7 @@ layer(indexInTemporaryFolder, { excludeTestServices: true })(
         );
         yield* scan;
         const packages = yield* packagePaths(id);
+
         expect(packages).toStrictEqual([file]);
       }).pipe(Effect.scoped),
     );

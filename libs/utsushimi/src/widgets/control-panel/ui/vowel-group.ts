@@ -50,7 +50,7 @@ const vowelGroup = (parts: PanelParts, vowel: Vowel, box: HTMLElement): VowelGro
   element.append(again);
   return {
     element,
-    reset: () => {
+    reset: (): void => {
       board.reset(SHAPE_KEYS);
     },
   };

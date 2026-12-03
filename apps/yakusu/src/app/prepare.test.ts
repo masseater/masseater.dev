@@ -27,7 +27,9 @@ describe("preparing", () => {
       );
       yield* Effect.promise(() => userEvent.fill(source, "Hello"));
       yield* Effect.promise(() => expect.element(output).toHaveTextContent("翻訳しています..."));
+
       expect(fake.requests).toStrictEqual([]);
+
       yield* Effect.promise(() => expect(main).toMatchScreenshot("downloading"));
     }),
   );

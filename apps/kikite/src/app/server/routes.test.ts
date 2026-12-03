@@ -117,11 +117,14 @@ const streamsQuestion = Effect.gen(function* streamsQuestion() {
   );
   const body = yield* questionJson;
   const response = yield* post(layer, QUESTION_PATH, body);
+
   expect(response).toStrictEqual({
     status: OK,
     text: "方針: concrete\n根拠: 「散らかっている」\n質問: どこに？",
   });
+
   const generation = yield* firstOf(generations);
+
   expect(generation.model).toBe("opus");
   expect(generation.prompt.system).toContain("find（テーマを探す）");
   expect(generation.prompt.user).toContain("メモが散らかっている");
@@ -132,6 +135,7 @@ const appendsFailure = Effect.gen(function* appendsFailure() {
   const { layer } = scripted(() => Stream.fail(GenerationFailed.make({ message: "401" })));
   const body = yield* questionJson;
   const response = yield* post(layer, QUESTION_PATH, body);
+
   expect(response.text).toBe("\nエラー: 401");
 });
 
@@ -143,11 +147,14 @@ const decodesSummary = Effect.gen(function* decodesSummary() {
   );
   const body = yield* summaryJson;
   const response = yield* post(layer, SUMMARY_PATH, body);
+
   expect(response).toStrictEqual({
     status: OK,
     text: '{"theme":"メモの置き場","points":["散らかる"],"open":[],"next":["見返す頻度"]}',
   });
+
   const generation = yield* firstOf(generations);
+
   expect(generation.model).toBe("opus");
 });
 
@@ -158,11 +165,14 @@ const decodesResearch = Effect.gen(function* decodesResearch() {
   );
   const body = yield* researchJson;
   const response = yield* post(layer, RESEARCH_PATH, body);
+
   expect(response).toStrictEqual({
     status: OK,
     text: '{"leads":[{"topic":"VR 酔い対策","detail":"視野を狭めると酔いにくい","source":"https://example.com"}]}',
   });
+
   const generation = yield* firstOf(generations);
+
   expect(generation.prompt.user).toContain("前回のテーマ: 3D 酔い");
 });
 
@@ -172,17 +182,21 @@ const decodesCorrection = Effect.gen(function* decodesCorrection() {
   );
   const body = yield* correctionJson;
   const response = yield* post(layer, CORRECTION_PATH, body);
+
   expect(response).toStrictEqual({
     status: OK,
     text: '{"lines":[{"id":3,"text":"右に文字起こしが出る"}]}',
   });
+
   const generation = yield* firstOf(generations);
+
   expect(generation.model).toBe("sonnet");
 });
 
 const rejectsBody = Effect.gen(function* rejectsBody() {
   const { generations, layer } = scripted(() => Stream.empty);
   const response = yield* post(layer, QUESTION_PATH, '{"recent":1}');
+
   expect(response.status).toBe(BAD_REQUEST);
   expect(generations).toStrictEqual([]);
 });
@@ -192,9 +206,14 @@ describe("routes", () => {
     "streams the question with every strategy for the model to pick",
     () => streamsQuestion,
   );
+
   it.effect("appends the failure to the question stream", () => appendsFailure);
+
   it.effect("decodes the summary out of the generated text", () => decodesSummary);
+
   it.effect("decodes the leads the researcher found", () => decodesResearch);
+
   it.effect("decodes the corrected transcript", () => decodesCorrection);
+
   it.effect("rejects a body that is not a question request", () => rejectsBody);
 });

@@ -68,15 +68,20 @@ it.effect("作業メモから特性を作り、種類ごとにまとめて返す
   provided(
     Effect.gen(function* learnsFromMemories() {
       const outcomes = yield* learned;
+
       expect(outcomes).toMatchObject([
         { origin: "memory", sources: 2, accepted: 2, rejected: 0, created: 2 },
       ]);
+
       const all = yield* profileTraits(everything);
+
       expect(all).toMatchObject({
         rule: [{ ref: "owner_trait:2", scope: "repo-a", supports: 1, store: "memory" }],
         stack: [{ ref: "owner_trait:1", scope: "global", statement: "Use Neovim as the editor." }],
       });
+
       const other = yield* profileTraits({ ...everything, scope: Option.some("repo-b") });
+
       expect(Rec.keys(other)).toStrictEqual(["stack"]);
     }),
   ),
@@ -87,6 +92,7 @@ it.effect("一度読んだ源は読み直さない", () =>
     Effect.gen(function* stopsAfterCursor() {
       yield* learned;
       const outcome = yield* step(learnsBoth);
+
       expect(outcome).toStrictEqual({ status: "idle" });
       expect(requests).toHaveLength(ONCE);
     }),
@@ -98,6 +104,7 @@ it.effect("書いて 1 分たたない源はまだ読まない", () =>
     Effect.gen(function* waitsForSettledRows() {
       yield* setUp;
       const outcome = yield* step(learnsBoth);
+
       expect(outcome).toStrictEqual({ status: "idle" });
     }),
   ),
@@ -135,6 +142,7 @@ it.effect("原文に無い引用・候補でない特性・渡していない源
           why: "",
         },
       ]);
+
       expect(outcomes).toMatchObject([{ accepted: 0, rejected: 3, retracted: 1 }]);
     }),
   ),
@@ -152,9 +160,12 @@ it.effect("根拠の作業メモを取り消すと特性も取り消す", () =>
         reason: "誤り",
       });
       const outcomes = yield* drain(nothing);
+
       expect(outcomes).toMatchObject([{ origin: "memory", sources: 1, retracted: 1 }]);
       expect(requests).toHaveLength(ONCE);
+
       const all = yield* profileTraits(everything);
+
       expect(Rec.keys(all)).toStrictEqual(["stack"]);
     }),
   ),
@@ -183,6 +194,7 @@ it.effect("書き換えた作業メモが別の特性を示せば古い特性を
         },
       ]);
       const all = yield* profileTraits(everything);
+
       expect(all).toMatchObject({
         stack: [{ ref: "owner_trait:3", statement: "Use Zed as the editor." }],
       });
@@ -209,8 +221,11 @@ it.effect("別のプロジェクトの根拠にも支えられた特性は globa
           trait: "owner_trait:2",
         },
       ]);
+
       expect(outcomes).toMatchObject([{ accepted: 1, touched: 1 }]);
+
       const all = yield* profileTraits(everything);
+
       expect(all).toMatchObject({ rule: [{ ref: "owner_trait:2", scope: "global", supports: 2 }] });
     }),
   ),
@@ -247,6 +262,7 @@ it.effect("1 回の D1 の文に入りきらない数の根拠を持つ特性も
       yield* Effect.forEach(Arr.range(ONCE, MANY_SOURCES), lintMemo, { concurrency: 1 });
       yield* drain(supportsFromAll);
       const all = yield* profileTraits(everything);
+
       expect(all).toMatchObject({ rule: [{ ref: "owner_trait:2", supports: SUPPORTED }] });
     }),
   ),

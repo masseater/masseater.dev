@@ -53,6 +53,7 @@ const keepsRemark = Effect.gen(function* keepsRemark() {
   yield* remarked;
   yield* pressed("remark", "残す");
   yield* Effect.promise(() => expect.element(remark).not.toBeInTheDocument());
+
   expect(fake.calls.dismissed).toStrictEqual(["emotion_explained"]);
 });
 
@@ -67,6 +68,7 @@ const rewritesRemark = Effect.gen(function* rewritesRemark() {
   yield* Effect.promise(() =>
     expect.element(body.getByText(`${OPENING}${REWRITTEN}`)).toBeVisible(),
   );
+
   expect(fake.calls.reactions).toStrictEqual(["remark-rewritten"]);
 });
 
@@ -80,13 +82,18 @@ const draftsMemo = Effect.gen(function* draftsMemo() {
   yield* pressed("draft", "本文にする");
   yield* Effect.promise(() => expect.element(body.getByText(DRAFTED)).toBeVisible());
   yield* Effect.promise(() => expect.element(body.getByText(MEMO)).not.toBeInTheDocument());
+
   expect(fake.calls.reactions).toStrictEqual(["draft-accepted"]);
 });
 
 describe("writing", () => {
   it.live("starts on a blank page with the cursor in the body", () => startsBlank);
+
   it.live("labels memos and points at explained feelings once typing pauses", () => annotates);
+
   it.live("keeps a remark the writer wants to keep", () => keepsRemark);
+
   it.live("replaces the marked words with a rewrite", () => rewritesRemark);
+
   it.live("drafts prose from a memo when the writer stops at it", () => draftsMemo, STALLED_TEST);
 });

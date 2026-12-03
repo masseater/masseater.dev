@@ -100,6 +100,7 @@ describe("clockOf", () => {
   it.effect.each(CASES)("times bars under $name", ({ bars, expected }) =>
     Effect.gen(function* timed() {
       const song = yield* songOf(bars);
+
       expect(startsOf(song)).toStrictEqual(pipe(expected, Arr.map(rounded)));
     }),
   );

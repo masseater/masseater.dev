@@ -94,6 +94,7 @@ describe("summarize", () => {
       sent: [],
       fullWidth: FULL_WIDTH,
     });
+
     expect({
       quantile: quantile({ values: [MIDDLE + MIDDLE, MIDDLE, MIDDLE - MIDDLE], fraction: HALF }),
       zoom: summarize([base, { ...base, zoom: MEDIAN_ZOOM }, { ...base, zoom: HIGHEST_ZOOM }]).zoom,

@@ -99,6 +99,7 @@ layer(nodeServices)("blendPreview", (it) => {
       const fixture = yield* fixturePath;
       const png = yield* blendPreview(fixture);
       const size = yield* sizeOrNone(png);
+
       expect(size).toStrictEqual([THUMBNAIL_SIDE, THUMBNAIL_SIDE]);
     }),
   );
@@ -109,6 +110,7 @@ layer(nodeServices)("blendPreview", (it) => {
       const glb = yield* blendModel(fixture);
       const gltf = yield* decodeGltf(jsonOf(glb));
       const corner = yield* cornerOf(glb);
+
       expect(shapesOf(gltf)).toStrictEqual([
         { vertices: CUBE.vertices, triangles: CUBE.triangles },
         SUZANNE,

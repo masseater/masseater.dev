@@ -17,6 +17,7 @@ describe("parseDraft", () => {
 
   it("reads full-width colons and both labels on one line", () => {
     const parsed = parseDraft("根拠：「嫌」と話していたので聞きます。 質問：何が嫌ですか？");
+
     expect([parsed.reason, parsed.question]).toStrictEqual([
       "「嫌」と話していたので聞きます。",
       "何が嫌ですか？",

@@ -69,10 +69,13 @@ test("登録したルーティンを封をして置き、押すと API に Beare
       const outcome = yield* fireRoutine(env, Option.none()).pipe(
         Effect.provideService(HttpClient.HttpClient, client),
       );
+
       expect(registered).toBe(true);
       expect(Option.exists(rows.get(ROW), (stored) => !Str.includes(TOKEN)(stored))).toBe(true);
       expect(outcome).toBe("fired");
+
       const requests = yield* Ref.get(sent);
+
       expect(requests).toStrictEqual([
         {
           url: FIRE_URL,
@@ -92,6 +95,7 @@ test("形の違うトークンは登録しない", () =>
         env,
         routine: { triggerId: TRIGGER, token: "not-a-token" },
       });
+
       expect(registered).toBe(false);
       expect(Option.isNone(rows.get(ROW))).toBe(true);
     }),
@@ -106,6 +110,7 @@ test("未登録なら送らずに missing を返す", () =>
         Effect.provideService(HttpClient.HttpClient, client),
       );
       const requests = yield* Ref.get(sent);
+
       expect(outcome).toBe("missing");
       expect(requests).toStrictEqual([]);
     }),
@@ -120,6 +125,7 @@ test("API が拒んだら rejected を返す", () =>
       const outcome = yield* fireRoutine(env, Option.none()).pipe(
         Effect.provideService(HttpClient.HttpClient, client),
       );
+
       expect(outcome).toBe("rejected");
     }),
   ));
@@ -152,6 +158,7 @@ test("プロジェクト名を付けた登録は別に置き、その名前で�
         { concurrency: 1 },
       ).pipe(Effect.provideService(HttpClient.HttpClient, client));
       const requests = yield* Ref.get(sent);
+
       expect(Option.isSome(rows.get(`${ROW}:${PROJECT}`))).toBe(true);
       expect(outcomes).toStrictEqual(["fired", "missing", "missing"]);
       expect(urls(requests)).toStrictEqual([

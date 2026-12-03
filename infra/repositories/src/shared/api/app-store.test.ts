@@ -22,6 +22,7 @@ test("書き込みは平文を残さず、v1 の封筒だけを置く", () =>
       const { env, rows } = memoryStore();
       yield* writeSealed({ env, name: NAME, plaintext: PLAINTEXT });
       const read = yield* readSealed({ env, name: NAME });
+
       expect(isSealed(rows.get(NAME))).toBe(true);
       expect(read).toStrictEqual(Option.some(PLAINTEXT));
     }),
@@ -32,6 +33,7 @@ test("行が無ければ何も返さない", () =>
     Effect.gen(function* absent() {
       const { env } = memoryStore();
       const read = yield* readSealed({ env, name: NAME });
+
       expect(read).toStrictEqual(Option.none());
     }),
   ));
@@ -43,6 +45,7 @@ test("変更前に置かれた平文の行はそのまま読め、読んだと�
       const first = yield* readSealed({ env, name: NAME });
       const migrated = rows.get(NAME);
       const second = yield* readSealed({ env, name: NAME });
+
       expect(first).toStrictEqual(Option.some(PLAINTEXT));
       expect(isSealed(migrated)).toBe(true);
       expect(second).toStrictEqual(Option.some(PLAINTEXT));
@@ -56,6 +59,7 @@ test("鍵が壊れていて書き換えに失敗しても、平文の行は読�
       const { env, rows } = memoryStore({ [NAME]: PLAINTEXT });
       const broken = { ...env, SEAL_KEY: "not-a-key" };
       const read = yield* readSealed({ env: broken, name: NAME });
+
       expect(read).toStrictEqual(Option.some(PLAINTEXT));
       expect(rows.get(NAME)).toStrictEqual(Option.some(PLAINTEXT));
     }),
@@ -68,6 +72,7 @@ test("別の鍵で封をした行は失敗し、暗号文を平文として返�
       yield* writeSealed({ env, name: NAME, plaintext: PLAINTEXT });
       const other = { ...env, SEAL_KEY: randomKey() };
       const failed = yield* fails(readSealed({ env: other, name: NAME }));
+
       expect(failed).toBe(true);
     }),
   ));
@@ -77,6 +82,7 @@ test("形の崩れた v1 の行は失敗し、平文として返さず、書き�
     Effect.gen(function* malformed() {
       const { env, rows } = memoryStore({ [NAME]: MALFORMED });
       const failed = yield* fails(readSealed({ env, name: NAME }));
+
       expect(failed).toBe(true);
       expect(rows.get(NAME)).toStrictEqual(Option.some(MALFORMED));
     }),
@@ -98,6 +104,7 @@ test("入れ替えは、読んだときの値のままの行と、まだ無い�
         { concurrency: 1 },
       );
       const read = yield* readRow(row);
+
       expect(swapped).toStrictEqual([true, false, false, true]);
       expect(rows.get(NAME)).toStrictEqual(Option.some("second"));
       expect(read).toStrictEqual(Option.some("second"));

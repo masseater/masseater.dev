@@ -25,6 +25,7 @@ describe("conversation_read の入力", () => {
       limit: 3,
       view: "owner" as const,
     };
+
     expect(readRequestOf({ input, sessionId: SESSION })).toStrictEqual({
       kind: "claude-code",
       sessionId: SESSION,

@@ -42,6 +42,7 @@ describe("a tape", () => {
       const blocks = yield* Effect.promise(() => tape.block(LATER));
       const track = trackIn(blocks);
       tape.close();
+
       expect([tape.blocks, track(SILENT).channels, track(MONO).channels]).toStrictEqual([
         STEREO,
         MONO,

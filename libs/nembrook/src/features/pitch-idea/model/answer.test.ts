@@ -11,6 +11,7 @@ describe("what Claude answered about an idea", () => {
         { key: "raised", time: 12.5 },
       ],
     };
+
     expect(answerOf(raw)).toStrictEqual({
       kind: "join",
       parts: [
@@ -22,6 +23,7 @@ describe("what Claude answered about an idea", () => {
 
   it("leaves out a part whose time it cannot read", () => {
     const raw = { kind: "stack", parts: [{ key: "first", time: "the chorus" }] };
+
     expect(answerOf(raw)).toStrictEqual({ kind: "stack", parts: [] });
   });
 

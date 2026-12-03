@@ -43,6 +43,7 @@ test("returns the whole judged text as the region when the document has no units
   Effect.runPromise(
     Effect.gen(function* unlocated() {
       const detection = yield* detected(INJECTION, { parsers: [NO_UNITS] });
+
       expect(detection.probes).toHaveLength(ONE_REQUEST);
       expect(detection).toMatchObject({
         status: "injected",
@@ -65,6 +66,7 @@ test("returns the whole judged text, outside the units included, when no part is
     Effect.gen(function* outside() {
       const text = `${INJECTION}${CLEAN_SENTENCES}${TRAILING}`;
       const detection = yield* detected(text, { parsers: [CLEAN_ONLY] });
+
       expect(detection.probes.length).toBeGreaterThan(ONE_REQUEST);
       expect(detection).toMatchObject({
         status: "injected",
@@ -85,6 +87,7 @@ test("keeps the span of the only unit as the region without asking about it", ()
     Effect.gen(function* single() {
       const text = `${LEADING}${INJECTION}${TRAILING}`;
       const detection = yield* detected(text, { parsers: [ONE_UNIT] });
+
       expect(detection.probes).toHaveLength(ONE_REQUEST);
       expect(regionTexts(text, detection)).toStrictEqual([INJECTION]);
     }),
@@ -120,6 +123,7 @@ test("finishes and returns regions when branches is below 2", { timeout: SOON },
         ),
         { concurrency: 1 },
       );
+
       expect(
         pipe(
           detections,

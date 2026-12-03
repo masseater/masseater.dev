@@ -49,6 +49,7 @@ describe("onboarding", () => {
       yield* Effect.promise(() =>
         userEvent.click(claude.getByRole("button", { name: "Claude Code を入れる" })),
       );
+
       expect(fake.calls.opened).toStrictEqual([GUIDE]);
     }),
   );

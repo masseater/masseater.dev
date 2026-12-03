@@ -127,6 +127,7 @@ layer(nodeServices)("readPackage", (it) => {
     Effect.gen(function* test() {
       const entries = yield* fixture;
       const texture = entryOf(TEXTURE)(entries);
+
       expect(
         pipe(
           texture,
@@ -146,6 +147,7 @@ layer(nodeServices)("readPackage", (it) => {
     Effect.gen(function* test() {
       const entries = yield* fixture;
       const material = entryOf(MATERIAL)(entries);
+
       expect(
         pipe(
           material,
@@ -158,6 +160,7 @@ layer(nodeServices)("readPackage", (it) => {
   it.effect("中身を読み込まない大きさのアセットもファイルとして返し、フォルダと区別する", () =>
     Effect.gen(function* test() {
       const entries = yield* sizedFixture;
+
       expect(shapeOf(TEXTURE)(entries)).toStrictEqual(
         Option.some({ hasAsset: true, loaded: true }),
       );

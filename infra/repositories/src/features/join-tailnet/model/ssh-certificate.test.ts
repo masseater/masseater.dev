@@ -57,6 +57,7 @@ test("CA の鍵で署名を確かめられる利用者の証明書を作る", ()
   Effect.runPromise(
     Effect.gen(function* certifies() {
       const issued = yield* issue;
+
       expect(issued.signedByCa).toBe(true);
       expect(issued.signedBySubject).toBe(false);
       expect(issued.certifiedKey).toBe(issued.subjectKey);
@@ -80,6 +81,7 @@ test("ed25519 でない公開鍵には証明書を出さない", () =>
           lifetimeSeconds: LIFETIME_SECONDS,
         }),
       );
+
       expect(refused).toBe(true);
     }),
   ));

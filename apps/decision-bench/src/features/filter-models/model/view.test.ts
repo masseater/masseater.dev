@@ -19,6 +19,7 @@ test("the query keeps models whose label contains it, ignoring case and spaces a
     Option.map(({ label }) => ` ${Str.toUpperCase(label)} `),
     Option.getOrElse(() => ""),
   );
+
   expect(visibleModels({ scope: "all", query })).toStrictEqual(
     expect.arrayContaining(Option.toArray(first)),
   );

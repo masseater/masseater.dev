@@ -73,14 +73,19 @@ const dropsTheOldestPastTheStoredBytes = Effect.gen(function* dropsTheOldestPast
   yield* storeVersions(STORED);
   yield* withStore(sweep);
   const oldest = yield* lookup(keyOf(FIRST_VERSION));
+
   expect(oldest.status).toBe(NOT_FOUND);
+
   const kept = yield* found(keyOf(STORED));
   const values = pipe(
     kept.entries,
     Arr.map((entry) => entry.value),
   );
+
   expect(values).toStrictEqual([valueOf(STORED)]);
+
   const objectsLeft = yield* objectCount;
+
   expect(objectsLeft).toBe(KEPT_OBJECTS);
 });
 
@@ -89,19 +94,25 @@ const dropsEntriesPastRetention = Effect.gen(function* dropsEntriesPastRetention
   yield* TestClock.adjust(PAST_RETENTION);
   yield* withStore(sweep);
   const expired = yield* lookup(keyOf(FIRST_VERSION));
+
   expect(expired.status).toBe(NOT_FOUND);
+
   const objectsLeft = yield* objectCount;
+
   expect(objectsLeft).toBe(NO_OBJECTS);
 });
 
 const refusesUploadsPastTheDailyCap = Effect.gen(function* refusesUploadsPastTheDailyCap() {
   const responses = yield* storeVersions(UPLOADS_ALLOWED + FIRST_VERSION);
+
   expect(pipe(responses, Arr.map(statusOf))).toStrictEqual([
     ...Arr.replicate(OK, UPLOADS_ALLOWED),
     TOO_MANY,
   ]);
+
   yield* TestClock.adjust("1 day");
   const nextDay = yield* storeVersion(FIRST_VERSION);
+
   expect(nextDay.status).toBe(OK);
 });
 
@@ -117,12 +128,15 @@ const stopsReadingObjectsPastTheDailyCap = Effect.gen(
       () => lookup(keyOf(FIRST_VERSION)),
       { concurrency: 1 },
     );
+
     expect(pipe(reads, Arr.map(statusOf))).toStrictEqual([
       ...Arr.replicate(OK, OBJECT_READS_ALLOWED),
       NOT_FOUND,
     ]);
+
     const hit = yield* Effect.fromOption(Arr.head(reads)).pipe(Effect.flatMap(candidatesOf));
     const blob = yield* blobResponse(blobIdOf(hit));
+
     expect(blob.status).toBe(NOT_FOUND);
   },
 );
@@ -144,10 +158,15 @@ const chargesNothingForAMissingBlob = Effect.gen(function* chargesNothingForAMis
     () => blobResponse(MISSING_BLOB),
     { concurrency: 1 },
   );
+
   expect(pipe(missing, Arr.map(statusOf), Arr.dedupe)).toStrictEqual([NOT_FOUND]);
+
   const rows = yield* objectReadRows;
+
   expect(rows).toBe(NO_OBJECTS);
+
   const blob = yield* blobResponse(id);
+
   expect(blob.status).toBe(OK);
 });
 
@@ -159,11 +178,14 @@ const stopsRecordingReadsPastTheDailyCap = Effect.gen(
       () => blobResponse(id),
       { concurrency: 1 },
     );
+
     expect(pipe(reads, Arr.map(statusOf))).toStrictEqual([
       ...Arr.replicate(OK, OBJECT_READS_ALLOWED),
       ...Arr.replicate(NOT_FOUND, STORED),
     ]);
+
     const rows = yield* objectReadRows;
+
     expect(rows).toBe(OBJECT_READS_ALLOWED);
   },
 );
@@ -174,6 +196,7 @@ const refusesAnOversizedBody = Effect.gen(function* refusesAnOversizedBody() {
     value: new Uint8Array(OVERSIZED),
     blob: Option.none(),
   });
+
   expect(refused.status).toBe(TOO_LARGE);
 });
 
@@ -183,21 +206,27 @@ describe("task cache caps", () => {
   it.effect("drops the oldest entries once the stored bytes pass the cap", () =>
     withSmallLimits(dropsTheOldestPastTheStoredBytes),
   );
+
   it.effect("drops entries older than the retention period", () =>
     withSmallLimits(dropsEntriesPastRetention),
   );
+
   it.effect("refuses uploads beyond the daily cap", () =>
     withSmallLimits(refusesUploadsPastTheDailyCap),
   );
+
   it.effect("stops reading stored objects beyond the daily cap", () =>
     withSmallLimits(stopsReadingObjectsPastTheDailyCap),
   );
+
   it.effect("charges no object read for a blob that does not exist", () =>
     withSmallLimits(chargesNothingForAMissingBlob),
   );
+
   it.effect("stops recording object reads once the daily cap is spent", () =>
     withSmallLimits(stopsRecordingReadsPastTheDailyCap),
   );
+
   it.effect("refuses a request body over the size limit", () =>
     withSmallLimits(refusesAnOversizedBody),
   );

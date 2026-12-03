@@ -24,6 +24,7 @@ describe("a join between two phrases", () => {
       into: { root: ROOT.first, profile: flat },
       shift: SHIFT.none,
     });
+
     expect(fit.chordMove).toStrictEqual(Option.some(FOURTH));
     expect(fit.cadence).toBe(CADENCE.fourth);
   });
@@ -34,6 +35,7 @@ describe("a join between two phrases", () => {
       into: { root: ROOT.first, profile: flat },
       shift: SHIFT.none,
     });
+
     expect(fit.chordMove).toStrictEqual(Option.none());
     expect(fit.cadence).toBe(CADENCE.unknown);
   });
@@ -43,6 +45,7 @@ describe("a join between two phrases", () => {
       out: leaving({ song: first, bar: BAR }),
       into: entering({ song: raised, bar: BAR }),
     };
+
     expect(joinFit({ ...crossing, shift: SHIFT.back }).keyFit).toBeGreaterThan(
       bestJoin({ out: crossing.out, into: entering({ song: first, bar: BAR }) }).keyFit - FULL,
     );

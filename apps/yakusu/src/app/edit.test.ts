@@ -17,6 +17,7 @@ describe("editing", () => {
       yield* Effect.promise(() => expect.element(source).toHaveValue("JA: Hello"));
       yield* Effect.promise(() => expect.element(output).toHaveTextContent("EN: JA: Hello"));
       const last = Array.last(fake.requests);
+
       expect(
         pipe(
           last,

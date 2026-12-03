@@ -16,6 +16,7 @@ it("時刻が4つ以上並ぶコメントだけを曲目の候補にする", () 
     comment(FIRST, "0:00 曲A\n1:10 曲B\n2:20 曲C\n1:02:03 曲D"),
     comment(SECOND, "ここ好き 1:30 から"),
   ]);
+
   expect(
     pipe(
       found,

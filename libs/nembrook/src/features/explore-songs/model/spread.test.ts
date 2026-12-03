@@ -29,6 +29,7 @@ describe("ranked candidates", () => {
       PICKS,
       spread((pick) => [pick.place]),
     );
+
     expect(names(placed)).toStrictEqual(["best", "other", "twin"]);
   });
 
@@ -37,6 +38,7 @@ describe("ranked candidates", () => {
       PICKS,
       apart<Pick>({ limit: LIMIT, close: (other, pick) => other.place === pick.place }),
     );
+
     expect(names(kept)).toStrictEqual(["best", "other"]);
   });
 });

@@ -94,6 +94,7 @@ describe("pickVideos", () => {
   it("順番を回す日数が長いほど、1 回に選ぶ動画を減らす", () => {
     const state = { sm1: seen(COLD, OLDEST), sm2: seen(COLD, OLDER), sm3: seen(COLD, NEWER) };
     const ids = ["sm1", "sm2", "sm3"];
+
     expect(pickVideos({ state, ids, budget: EVERYTHING, rotationDays: THREE })).toStrictEqual([
       "sm1",
     ]);

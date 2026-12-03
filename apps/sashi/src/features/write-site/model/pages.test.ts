@@ -28,6 +28,7 @@ describe("pagesOf", () => {
       pagesOf([]),
       Arr.map(({ path }) => path),
     );
+
     expect(paths).toStrictEqual([
       "/",
       "/site/",
@@ -41,18 +42,23 @@ describe("pagesOf", () => {
 
   test("種類のページには、その種類の参照だけを載せる", () => {
     const references = [reference({}), reference({ slug: "mv", title: "MV", kind: "video" })];
+
     expect(htmlAt(references, "/video/")).toContain("MV");
     expect(htmlAt(references, "/video/")).not.toContain("静かなサイト");
   });
 
   test("すべてのページには全部を載せ、サイドバーに件数を出す", () => {
     const html = htmlAt([reference({}), reference({ slug: "b", title: "b", kind: "ui" })], "/");
+
     expect(html).toContain("静かなサイト");
     expect(html).toContain('aria-current="page"><span>すべて</span><span class="count">2</span>');
   });
+});
 
+describe("pagesOf, continued", () => {
   test("サイト内のリンクと読み込むファイルは、すべて /sashi/ の下を指す", () => {
     const html = htmlAt([reference({})], "/video/");
+
     expect(html).toContain('href="/sashi/style.css"');
     expect(html).toContain('href="/sashi/references.json"');
     expect(html).toContain('<a href="/sashi/video/"');
@@ -65,6 +71,7 @@ describe("pagesOf", () => {
 
   test("リンクのない参照は、リンクにせず題名だけを書く", () => {
     const { url: _unused, ...concept } = reference({ kind: "concept" });
+
     expect(htmlAt([concept], "/concept/")).toContain('<span class="name">静かなサイト</span>');
   });
 });

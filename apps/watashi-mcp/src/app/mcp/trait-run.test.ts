@@ -160,6 +160,7 @@ it.effect("会話の最後の正しい記録の呼び出しから特性を作る
         recorded,
       ]);
       const summary = yield* buildTraits({ conversation, translator, ai });
+
       expect(summary).toStrictEqual({
         steps: ONCE,
         idle: true,
@@ -167,11 +168,15 @@ it.effect("会話の最後の正しい記録の呼び出しから特性を作る
         profile: "written",
       });
       expect(resets()).toBe(ONCE);
+
       const traits = yield* profileTraits({ scope: Option.none(), topic: Option.none() });
+
       expect(traits).toMatchObject({
         stack: [{ statement: "Use Neovim as the editor.", ja: { statement: JAPANESE } }],
       });
+
       const again = yield* buildTraits({ conversation, translator, ai });
+
       expect(again).toStrictEqual({
         steps: NONE,
         idle: true,
@@ -196,14 +201,19 @@ it.effect("記録の呼び出しが無ければ失敗し、源を読んだ印を
       const failure = yield* Effect.flip(
         buildTraits({ conversation: silent.conversation, translator, ai }),
       );
+
       expect(failure).toMatchObject({
         _tag: "AnalystFailed",
         message: "no record_observations call (done ): stop=none parts=text",
       });
       expect(asked.merges).toBe(before + ONCE);
+
       const summary = yield* buildTraits({ conversation: retried.conversation, translator, ai });
+
       expect(summary).toStrictEqual(WRITTEN);
+
       const profile = yield* watashiProfile({});
+
       expect(Rec.get(profile, "document")).toStrictEqual(
         Option.some(expect.stringContaining("- Never use Python. [1]")),
       );
@@ -242,6 +252,7 @@ it.effect("作るのに時間を使い切っても、前の回に作った特性
           ),
       };
       const summary = yield* buildTraits({ conversation: slow, translator, ai });
+
       expect(summary).toStrictEqual({
         steps: ONCE,
         idle: false,
@@ -260,6 +271,7 @@ it("記録の道具の引数は、Pi の検査でも Effect Schema と同じ形�
     Option.getOrThrow,
   );
   const validator = compile(parameters);
+
   expect([
     validator.check(created(SOURCE)),
     validator.check({ observations: [{ action: "new", source: SOURCE }] }),

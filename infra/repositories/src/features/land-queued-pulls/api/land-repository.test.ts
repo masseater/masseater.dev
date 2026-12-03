@@ -44,6 +44,7 @@ test("a landing that finds the repository already being landed sends nothing to 
         env,
         target: { id: "1", repo: "site", defaultBranch: "main" },
       });
+
       expect(outcome).toStrictEqual({ landed: [], waitUntil: Option.none() });
       expect(requests).toStrictEqual([]);
     }),

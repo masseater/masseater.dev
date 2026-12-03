@@ -28,6 +28,7 @@ it.effect("encodes positions and decodes the same positions", () =>
   Effect.gen(function* roundTrip() {
     const positions = [{ account: ACCOUNT, page: 3, skip: 7 }];
     const cursor = yield* encodeCursor(positions);
+
     expect(decodeCursor(cursor)).toStrictEqual(Option.some(positions));
   }),
 );
@@ -44,6 +45,7 @@ it.each([
 
 it("refuses a cursor that repeats an account, which would fan out upstream requests", () => {
   const repeated = Arr.makeBy(REPEATED, () => positionText(ACCOUNT, "1", "0"));
+
   expect(decodeCursor(cursorOfTexts(repeated))).toStrictEqual(Option.none());
 });
 

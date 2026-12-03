@@ -41,6 +41,7 @@ const titleOf = (section: Readonly<{ title: string }>): string => section.title;
 
 it("見出しと箇条書きと行末の参照番号を読み取る", () => {
   const sections = parseUserMd(DOCUMENT);
+
   expect(pipe(sections, Arr.map(titleOf))).toStrictEqual([
     "Who",
     "Hard limits",
@@ -65,6 +66,7 @@ it("見出しと箇条書きと行末の参照番号を読み取る", () => {
 
 it("書き戻すと同じ節と行になる", () => {
   const sections = parseUserMd(DOCUMENT);
+
   expect(parseUserMd(renderUserMd(sections))).toStrictEqual(sections);
 });
 
@@ -72,6 +74,7 @@ it("scope を渡さなければ In の節を外し、渡せばその節だけを
   const sections = parseUserMd(DOCUMENT);
   const titlesIn = (scope: Option.Option<string>): readonly string[] =>
     pipe(sections, Arr.filter(inScope(scope)), Arr.map(titleOf));
+
   expect(titlesIn(Option.none())).not.toContain("In masseater.dev");
   expect(titlesIn(Option.some("MASSEATER.DEV"))).toContain("In masseater.dev");
 });
@@ -90,6 +93,7 @@ it("小見出しの下にだけ行がある節も中身のある節として数�
     ],
     "\n",
   );
+
   expect(isUserMd(parseUserMd(onlyTopics))).toBe(true);
 });
 

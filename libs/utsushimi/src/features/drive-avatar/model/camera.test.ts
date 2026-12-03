@@ -17,6 +17,7 @@ describe("the camera mapping", () => {
     for (const [key, value] of Rec.toEntries(rest)) {
       expect(value, key).toBeCloseTo(Rec.get(expected, key).pipe(Option.getOrThrow), DIGITS);
     }
+
     expect(Option.getOrUndefined(mouthOpen)).toStrictEqual(
       pipe(Rec.get(expected, "mouthOpen"), Option.getOrUndefined),
     );

@@ -42,6 +42,7 @@ test("SOFFS に拍の数が無ければ、秒をアイテムの位置のテン�
   >
 >
 `;
+
   expect(readSong(source).tracks).toMatchObject([
     { items: [{ source: { kind: "midi", notes: [{ pitch: 62, start: 0, duration: 0.25 }] } }] },
   ]);
@@ -86,6 +87,7 @@ test("PLAYRATE はテンポの変わり目をまたいでも、プロジェク�
     ),
     Arr.map(({ start }) => ({ start: Num.round(start, DIGITS) })),
   );
+
   expect(starts).toStrictEqual([
     { start: 2 },
     { start: 2.25 },

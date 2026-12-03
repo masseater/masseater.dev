@@ -64,6 +64,7 @@ describe("recent languages", () => {
       yield* mount(fakeEngine().engine);
       yield* Effect.promise(() => page.getByRole("button", { name: "翻訳先の言語を選ぶ" }).click());
       yield* Effect.promise(() => page.getByRole("button", { name: "韓国語" }).click());
+
       expect(tab("韓国語").elements()).toHaveLength(ONCE);
       expect(tab("簡体中国語").elements()).toHaveLength(ONCE);
     }),

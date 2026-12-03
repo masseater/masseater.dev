@@ -21,6 +21,7 @@ const POLICY = `{
 
 test("足りない tagOwners と grants だけを足し、既存の行とコメントを残す", () => {
   const ensured = ensureEntries(ENTRIES)(POLICY);
+
   expect(ensured).toContain("// 持ち主が書いたコメント");
   expect(parse(ensured)).toStrictEqual({
     tagOwners: { "tag:server": ["autogroup:admin"], "tag:agent": ["autogroup:admin"] },
@@ -30,6 +31,7 @@ test("足りない tagOwners と grants だけを足し、既存の行とコメ�
 
 test("2 回目は何も変えない", () => {
   const ensured = ensureEntries(ENTRIES)(POLICY);
+
   expect(ensureEntries(ENTRIES)(ensured)).toBe(ensured);
 });
 
@@ -42,17 +44,20 @@ test("grants の無い方針には grants を作る", () => {
 
 test("消すときは足したものだけを外す", () => {
   const removed = removeEntries(ENTRIES)(ensureEntries(ENTRIES)(POLICY));
+
   expect(parse(removed)).toStrictEqual(parse(POLICY));
 });
 
 test("前に足した grant を新しい grant に差し替える", () => {
   const narrowed = { ...ENTRIES, grants: [{ ...GRANT, dst: ["100.64.0.1"] }] };
   const replaced = replaceEntries(ENTRIES)(narrowed)(ensureEntries(ENTRIES)(POLICY));
+
   expect(parse(replaced)).toStrictEqual(parse(ensureEntries(narrowed)(POLICY)));
 });
 
 test("方針にある grant から行き先を読む", () => {
   const found = grantFor({ src: GRANT.src, ip: GRANT.ip })(ensureEntries(ENTRIES)(POLICY));
+
   expect(Option.getOrThrow(found)).toStrictEqual(GRANT);
 });
 

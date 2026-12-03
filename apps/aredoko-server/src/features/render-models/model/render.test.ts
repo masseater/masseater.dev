@@ -91,6 +91,7 @@ layer(dataInTemporaryFolder, { excludeTestServices: true })("render jobs", (it) 
         Effect.replicateEffect(MANY_FAILURES),
       );
       const state = yield* stateOf(assetId);
+
       expect(first).toStrictEqual([assetId]);
       expect(postponed).toStrictEqual([]);
       expect(relisted).toStrictEqual(Array.replicate([assetId], MANY_FAILURES));
@@ -105,10 +106,13 @@ layer(dataInTemporaryFolder, { excludeTestServices: true })("render jobs", (it) 
         Effect.flip,
       );
       const state = yield* stateOf(assetId);
+
       expect(Predicate.isTagged(rejected, "PreviewFailed")).toBe(true);
       expect(state).toStrictEqual({ render: RENDER.pending, images: FIRST });
+
       yield* putRender({ assetId, pngs: [RED_PIXEL] });
       const stored = yield* stateOf(assetId);
+
       expect(stored).toStrictEqual({ render: RENDER.done, images: 1 });
     }),
   );
@@ -127,6 +131,7 @@ layer(dataInTemporaryFolder, { excludeTestServices: true })("model reads", (it) 
         files,
         Array.map(({ name }) => name),
       );
+
       expect({ size, rest, texture, names: new Set(names) }).toStrictEqual({
         size: LARGE_MODEL,
         rest: FIRST,
@@ -143,6 +148,7 @@ layer(dataInTemporaryFolder, { excludeTestServices: true })("model reads", (it) 
       const refused = yield* readModelPart({ assetId, file: OUTSIDE, offset: FIRST }).pipe(
         Effect.flip,
       );
+
       expect(Predicate.isTagged(refused, "NotACompanion")).toBe(true);
     }),
   );
@@ -154,6 +160,7 @@ layer(dataInTemporaryFolder, { excludeTestServices: true })("model reads", (it) 
       yield* sql`insert into images(asset_id, png) values (${assetId}, ${RED_PIXEL})`;
       yield* putRender({ assetId, pngs: [] });
       const state = yield* stateOf(assetId);
+
       expect(state).toStrictEqual({ render: RENDER.done, images: 1 });
     }),
   );

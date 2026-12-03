@@ -29,6 +29,7 @@ describe("translating", () => {
           .element(page.getByRole("button", { name: "日本語 - 検出" }))
           .toHaveAttribute("aria-pressed", "true"),
       );
+
       expect(Array.last(fake.requests)).toStrictEqual(
         Option.some({
           text: "会議は来週の月曜日です。",
@@ -37,6 +38,7 @@ describe("translating", () => {
           form: Option.none(),
         }),
       );
+
       yield* Effect.promise(() => expect(main).toMatchScreenshot("translated"));
     }),
   );

@@ -51,6 +51,7 @@ describe("数え方", () => {
       ...base,
       metrics: ["count:coffee", "days:coffee", "cups"],
     });
+
     expect(count).toMatchObject({ value: 3, daysLogged: 2 });
     expect(days).toMatchObject({ value: 2 });
     expect(cups).toMatchObject({ aggregate: "sum", value: 4 });

@@ -30,6 +30,7 @@ describe("pagesOfSite", () => {
       "_assets/book.css",
       "日本/index.html",
     ]);
+
     expect(pages).toStrictEqual(["/", `/${JAPANESE}/`, "/pkg/skill/"]);
   });
 });
@@ -37,6 +38,7 @@ describe("pagesOfSite", () => {
 describe("chooseDocPages", () => {
   it("keeps every page of the hostile package and samples the bulk one", () => {
     const chosen = chooseDocPages({ routes, seed: SEED });
+
     expect(chosen).toContain("/hostile/a/");
     expect(bulkOf(chosen)).toHaveLength(SAMPLE);
   });

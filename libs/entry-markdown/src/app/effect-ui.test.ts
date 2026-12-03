@@ -68,6 +68,7 @@ test(
   () =>
     Effect.gen(function* rendered() {
       const html = yield* Effect.flatMap(contentOf(ARTICLE), renderedOf);
+
       expect({
         heading: pipe(html, Str.includes('<h1 id="見出し">見出し</h1>')),
         alignedCell: pipe(html, Str.includes('style="text-align:right"')),

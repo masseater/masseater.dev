@@ -34,6 +34,7 @@ test("App がまだ無ければ何も返さない", () =>
     Effect.gen(function* absent() {
       const { env } = memoryStore();
       const app = yield* readApp(env);
+
       expect(app).toStrictEqual(Option.none());
     }),
   ));
@@ -45,6 +46,7 @@ test("変更前に平文で置かれた App はそのまま読め、読んだと
       const first = yield* readApp(env);
       const migrated = rows.get(APP_ROW);
       const second = yield* readApp(env);
+
       expect(first).toStrictEqual(Option.some(APP));
       expect(isSealed(migrated)).toBe(true);
       expect(second).toStrictEqual(Option.some(APP));
@@ -57,6 +59,7 @@ test("封筒で置かれた App は復号して読める", () =>
       const { env } = memoryStore();
       yield* writeSealed({ env, name: APP_ROW, plaintext: APP_JSON });
       const app = yield* readApp(env);
+
       expect(app).toStrictEqual(Option.some(APP));
     }),
   ));
@@ -67,6 +70,7 @@ test("復号できない封筒は GitHubAppFailed になり、暗号文を App �
       const { env } = memoryStore();
       yield* writeSealed({ env, name: APP_ROW, plaintext: APP_JSON });
       const failure = yield* failureOf({ ...env, SEAL_KEY: randomKey() });
+
       expect(failure).toContain("could not be opened");
     }),
   ));
@@ -76,6 +80,7 @@ test("中身が App の形でないときの失敗は、保管していた値を
     Effect.gen(function* malformed() {
       const { env } = memoryStore({ [APP_ROW]: `${FAKE_PEM}-that-is-not-json` });
       const failure = yield* failureOf(env);
+
       expect(failure).toBe("the stored GitHub App is malformed");
     }),
   ));

@@ -42,6 +42,7 @@ describe("candidatesOf", () => {
       ...neighbourhood,
       sources: [{ ref: "note:1", vector: [UNIT, STEEP] }],
     });
+
     expect(candidates).toStrictEqual({
       "note:1": ["owner_trait:2", "owner_trait:1", "owner_trait:3"],
     });
@@ -53,6 +54,7 @@ describe("candidatesOf", () => {
       vectors: neighbourhood.vectors,
       sources: [{ ref: "note:1", vector: [UNIT, NONE] }],
     });
+
     expect(candidates["note:1"]).toStrictEqual(["owner_trait:1", "owner_trait:2", "owner_trait:3"]);
   });
 });

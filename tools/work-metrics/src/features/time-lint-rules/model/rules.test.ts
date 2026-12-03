@@ -44,6 +44,7 @@ test("adds up the time of each rule and keeps the last count of each run", () =>
     spanOf("MD009", ONE_MILLI),
     { ...spanOf("MD010", ONE_MILLI), name: "y8.check" },
   ]);
+
   expect(costs).toMatchObject([
     { linter: "y8", rule: "MD001", runs: 2, totalMillis: 6, maxMillis: 4, diagnostics: 4 },
     { linter: "y8", rule: "MD009", runs: 1, totalMillis: 1, diagnostics: 0 },

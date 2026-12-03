@@ -36,6 +36,7 @@ it.effect("returns an issued token as a successful result", () =>
       }),
       SITE,
     );
+
     expect(outcome.isError).toBe(false);
     expect(outcome.text).toContain("token");
   }),
@@ -47,6 +48,7 @@ it.effect("returns the login url while the owner has not logged in", () =>
       tokensAnswering({ status: "login", site: SITE, loginUrl: "https://example.test/login" }),
       SITE,
     );
+
     expect(outcome.isError).toBe(false);
     expect(outcome.text).toContain("https://example.test/login");
   }),
@@ -58,6 +60,7 @@ it.effect("reports a failed broker as a tool error", () =>
       tokensAnswering({ status: "failed", site: SITE, message: "grant expired" }),
       SITE,
     );
+
     expect(outcome.isError).toBe(true);
     expect(outcome.text).toContain("grant expired");
   }),
@@ -69,6 +72,7 @@ it.effect("refuses a site that is not one of the owner's", () =>
       tokensAnswering({ status: "login", site: SITE, loginUrl: "x" }),
       "example.com",
     );
+
     expect(outcome.isError).toBe(true);
   }),
 );

@@ -27,7 +27,7 @@ export default defineConfig({
       sourcemap: true,
       publint: { strict: true },
       dts: {
-        generator: "tsgo",
+        generator: "tsrs",
       },
     },
     {

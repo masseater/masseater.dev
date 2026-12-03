@@ -31,6 +31,7 @@ test.each(Rec.toEntries(FILES))(
       Effect.gen(function* office() {
         const document = yield* readDocument({ bytes: yield* bytes, name: `a.${format}` });
         const { found, cleaned } = yield* cleanedOf(document);
+
         expect(
           pipe(
             found,

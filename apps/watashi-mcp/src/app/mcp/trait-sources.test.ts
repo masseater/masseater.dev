@@ -61,8 +61,11 @@ it.effect("人生の記録の本人の事実も読む", () =>
         { record: "todo", source: "said", title: "確定申告" },
       ]);
       const outcomes = yield* drain(nothing);
+
       expect(outcomes).toMatchObject([{ origin: "life", sources: 1 }]);
+
       const found = pipe(textsOf(FIRST), Arr.some(Str.includes("朝 5 時に起きる")));
+
       expect(found).toBe(true);
     }),
   ),
@@ -101,6 +104,7 @@ it.effect("会話からは本人の発言だけを読み、AI の発言の引用
           })),
         ),
       );
+
       expect(outcomes).toMatchObject([
         { origin: "conversation", sources: 1, accepted: 0, rejected: 1 },
       ]);
@@ -135,7 +139,9 @@ it.effect("一度に読める量を超える源も切り捨てずにすべて読
         content: huge,
       });
       const outcomes = yield* drain(nothing);
+
       expect(sourcesOf(outcomes)).toStrictEqual([SECOND, SECOND, SECOND, SECOND]);
+
       const read = Num.sumAll(
         pipe(
           requests,
@@ -143,6 +149,7 @@ it.effect("一度に読める量を超える源も切り捨てずにすべて読
           Arr.map((source) => Str.length(source.text)),
         ),
       );
+
       expect(read).toBeGreaterThan(TRAIT_STEP_CHARACTERS * HALF);
     }),
   ),
@@ -199,8 +206,11 @@ it.effect("LLM には近い特性だけを候補として渡し、話題で特�
         Arr.last(requests),
         Option.map((request) => request.traits.length),
       );
+
       expect(last).toStrictEqual(Option.some(NEAREST));
+
       const narrowed = yield* watashiProfile({ topic: "xxxxxxxxxxxx" });
+
       expect(narrowed).toHaveProperty(["traits", "preference", "length"], TOPIC_HITS);
     }),
   ),

@@ -93,8 +93,11 @@ layer(indexInTemporaryFolder, { excludeTestServices: true })(
         const before = yield* stored;
         yield* put;
         const after = yield* stored;
+
         expect(after).toStrictEqual(before);
+
         const embedded = yield* texts;
+
         expect(embedded).toHaveLength(before.assets.length);
       }),
     );
@@ -111,9 +114,12 @@ layer(indexInTemporaryFolder, { excludeTestServices: true })(
         const [wallBefore, roofBefore] = yield* assetIds;
         yield* register([REPAINTED_WALL, ROOF], embedderOf({}));
         const [wallAfter, roofAfter] = yield* assetIds;
+
         expect(roofAfter).toBe(roofBefore);
         expect(wallAfter).not.toBe(wallBefore);
+
         const owners = yield* imageOwners;
+
         expect(owners).toStrictEqual([{ asset_id: wallAfter, embedded: EMBEDDING.pending }]);
       }),
     );

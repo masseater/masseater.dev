@@ -34,6 +34,7 @@ describe("メモの表示の形", () => {
 
   it("https 以外のリンクを拒む", () => {
     const view = [{ type: "Links", items: [{ label: "x", href: "http://example.com" }] }];
+
     expect(Option.isNone(decode(view))).toBe(true);
   });
 });

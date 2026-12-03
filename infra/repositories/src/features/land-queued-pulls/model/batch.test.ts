@@ -26,12 +26,14 @@ test("ready pull requests land together when no other pull request is still bein
     ordering: ORDERING,
     now: PASSED_AT,
   });
+
   expect(plan.status).toBe("land");
   expect(plan.status === "land" && numbers(plan.pulls)).toStrictEqual([FIRST, SECOND]);
 });
 
 test("ready pull requests wait for one that is still being checked, until the settle time", () => {
   const open = [ready(FIRST), slow(SECOND)];
+
   expect(planBatch({ open, ordering: ORDERING, now: PASSED_AT + HALF })).toStrictEqual({
     status: "wait",
     until: PASSED_AT + SETTLE,
@@ -41,6 +43,7 @@ test("ready pull requests wait for one that is still being checked, until the se
 test("after the settle time the ready ones land without the slow one", () => {
   const open = [ready(FIRST), slow(SECOND), ready(THIRD)];
   const plan = planBatch({ open, ordering: ORDERING, now: PASSED_AT + SETTLE });
+
   expect(plan.status === "land" && numbers(plan.pulls)).toStrictEqual([FIRST, THIRD]);
 });
 
@@ -51,6 +54,7 @@ test("a pull request that failed its check does not hold the batch", () => {
     checks: [{ name: "up-to-date", result: "FAILURE", at: "2026-11-27T00:10:00Z" }],
   };
   const plan = planBatch({ open: [ready(FIRST), failed], ordering: ORDERING, now: PASSED_AT });
+
   expect(plan.status).toBe("land");
 });
 
@@ -61,5 +65,6 @@ test("while main is red a slow bot pull request does not hold the batch", () => 
     ordering: { ...ORDERING, redMain: true },
     now: PASSED_AT,
   });
+
   expect(plan.status).toBe("land");
 });

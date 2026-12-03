@@ -37,11 +37,13 @@ test("the title names every pull request", () => {
 
 test("the batch passes when every required check succeeded", () => {
   const checks = [{ name: "up-to-date", result: "SUCCESS", at: AT }];
+
   expect(verdictOf({ checks, required: REQUIRED, age: 0 }).status).toBe("passed");
 });
 
 test("the batch waits while a required check has not finished", () => {
   const checks = [{ name: "up-to-date", result: "PENDING", at: AT }];
+
   expect(verdictOf({ checks, required: REQUIRED, age: 0 }).status).toBe("pending");
 });
 
@@ -51,6 +53,7 @@ test("the batch waits while the required check has not started", () => {
 
 test("the batch fails when a check failed", () => {
   const checks = [{ name: "up-to-date", result: "FAILURE", at: AT }];
+
   expect(verdictOf({ checks, required: REQUIRED, age: 0 }).status).toBe("failed");
 });
 
@@ -68,6 +71,7 @@ test("the batch holds while every member is open with the head it was built from
 
 test("the batch breaks when a member got a new head", () => {
   const moved = { ...pull(SECOND), head: "other" };
+
   expect(intact({ batch, open: [pull(FIRST), moved] })).toBe(false);
 });
 

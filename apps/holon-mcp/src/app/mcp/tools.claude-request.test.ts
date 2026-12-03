@@ -67,6 +67,7 @@ it.effect("送った依頼は 1 度だけ、古い順に受け取られる", () 
     const second = yield* send("テストを足して");
     const taken = yield* take;
     const again = yield* take;
+
     expect(
       pipe(
         taken,
@@ -86,6 +87,7 @@ it.effect("返事とスレッドの URL は送った側の一覧に出る", () =
     yield* take;
     yield* value(THREAD)("reply_to_request")({ id, reply: "直した", threadUrl: THREAD_URL });
     const rows = yield* list({});
+
     expect(rows).toMatchObject([{ id, reply: "直した", threadUrl: THREAD_URL }]);
     expect(
       pipe(
@@ -102,6 +104,7 @@ it.effect("スレッドの URL が無くても返事は受け付ける", () =>
     yield* take;
     const result = yield* value(THREAD)("reply_to_request")({ id, reply: "直した" });
     const rows = yield* list({});
+
     expect(result).toStrictEqual({ id, replied: true });
     expect(rows).toMatchObject([
       { id, reply: "直した", threadUrl: Option.getOrNull(Option.none()) },
@@ -115,6 +118,7 @@ it.effect("after を渡すと、その id より後だけを古い順に返す",
     const second = yield* send("2");
     const third = yield* send("3");
     const rows = yield* list({ after: first });
+
     expect(
       pipe(
         rows,
@@ -131,6 +135,7 @@ it.effect("無い id への返事は replied: false を返す", () =>
       reply: "直した",
       threadUrl: THREAD_URL,
     });
+
     expect(result).toStrictEqual({ id: MISSING_ID, replied: false });
   }),
 );
@@ -139,6 +144,7 @@ it.effect("空の依頼は受け付けない", () =>
   Effect.gen(function* empty() {
     const { isError } = yield* call(MUSE)("send_to_claude")({ text: "" });
     const taken = yield* take;
+
     expect(isError).toBe(true);
     expect(taken).toStrictEqual([]);
   }),
@@ -152,6 +158,7 @@ it.effect("送った依頼は未取得のまま残し、本文なしでプロジ
       Effect.orDie,
     );
     const taken = yield* take;
+
     expect(sent.woke).toBe("fired");
     expect(wakes.count).toBe(SENT_ONCE);
     expect(
@@ -170,6 +177,7 @@ it.effect("起こせなかった依頼は未取得のまま残り、受け取り
       Effect.orDie,
     );
     const taken = yield* take;
+
     expect(sent.woke).toBe("rejected");
     expect(
       pipe(
@@ -186,6 +194,7 @@ it.effect("中継のルーティンを broker に登録する", () =>
       triggerId: "trig_01Test",
       token: "sk-ant-oat01-test",
     });
+
     expect(result).toStrictEqual({ registered: true });
   }),
 );

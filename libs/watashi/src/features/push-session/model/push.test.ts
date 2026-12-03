@@ -51,6 +51,7 @@ const splitsAtLines = Effect.gen(function* splits() {
     asWatashi({ url: "https://watashi.test", authorization: Redacted.make("wat_test") }),
     Effect.provideService(HttpClient.HttpClient, server.client),
   );
+
   expect(result.chunks).toBeGreaterThan(MIN_CHUNKS);
   expect(pipe(server.chunksOf(KEY), Arr.every(endsWithNewline))).toBe(true);
   expect(server.text(KEY)).toBe(longHistory);

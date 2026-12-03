@@ -18,6 +18,7 @@ it("小見出しの行を節の行の後に ### で書く", () => {
       ],
     },
   ]);
+
   expect(markdown).toBe(
     "# USER.md\n\n## Summary\n- The owner builds tools.\n\n## How to work with me\n\n### Process\n- Show a plan first. [26]\n\n### Writing\n- Write plain English. [118]",
   );

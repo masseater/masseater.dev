@@ -43,6 +43,7 @@ it.effect("同時に足した記録は別々の id を受け取る", () =>
         [insertRecord(writer)(todo("洗濯")), insertRecord(writer)(todo("掃除"))],
         AT_ONCE,
       );
+
       expect(Arr.dedupe(ids)).toHaveLength(WRITERS);
     }),
   ),
@@ -62,6 +63,7 @@ it.effect("同じ記録を同時に直すと、リビジョンが続き番号で
         });
       yield* Effect.all([retitle("洗濯と乾燥"), retitle("洗濯とアイロン")], AT_ONCE);
       const history = yield* routeLifeRead({ ref: `todo:${id}`, revisions: true });
+
       expect(history).toMatchObject({ revisions: [{ rev: 3 }, { rev: 2 }, { rev: 1 }] });
     }),
   ),
@@ -79,6 +81,7 @@ it.effect("同時に作った作業メモは別々の id を受け取る", () =>
         results,
         Arr.flatMap((result) => result.written),
       );
+
       expect(Arr.dedupe(refs)).toHaveLength(WRITERS);
     }),
   ),

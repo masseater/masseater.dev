@@ -63,6 +63,7 @@ describe("windows of a plan", () => {
       windows,
       Arr.map((window) => cutOf(plan, window).body),
     );
+
     expect(Num.sumAll(bodies)).toBe(sampleAt(plan, plan.bars));
   });
 
@@ -80,6 +81,7 @@ describe("windows of a plan", () => {
       Arr.zip(before, after),
       Arr.map(([old, now]) => !isDeepStrictEqual(old, now)),
     );
+
     expect(pipe(changed, Arr.filter(Boolean)).length).toBeLessThanOrEqual(TWO);
     expect(changed[NONE]).toBe(false);
     expect(Arr.last(changed)).toStrictEqual(Option.some(false));

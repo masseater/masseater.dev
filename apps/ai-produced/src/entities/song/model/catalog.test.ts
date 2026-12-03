@@ -54,6 +54,7 @@ describe("the song catalog", () => {
       expect(Option.map(Arr.head(song.bars), (bar) => bar.tempo.bpm)).toStrictEqual(
         Option.some(work.tempo),
       );
+
       Option.map(keyOf(song), (key) => {
         expect(key).toBe(work.key);
       });

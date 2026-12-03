@@ -53,6 +53,7 @@ describe("会話履歴の受け口の入力", () => {
 
   it("トークンの発行は決まった scope だけを受け取る", () => {
     const decode = Schema.decodeUnknownOption(TokenRequest);
+
     expect(Option.isSome(decode('{"scope":"conversation:write","label":"cloud"}'))).toBe(true);
     expect(Option.isNone(decode('{"scope":"admin","label":"x"}'))).toBe(true);
   });

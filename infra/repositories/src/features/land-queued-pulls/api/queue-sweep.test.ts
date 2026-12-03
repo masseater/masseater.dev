@@ -55,6 +55,7 @@ test("a repository with open pull requests but no queue workflow is skipped and 
         ),
       );
       const swept = yield* sweepQueues({ token: TOKEN, env: memoryStore().env });
+
       expect(swept).toStrictEqual([]);
     }),
   ));
@@ -68,6 +69,7 @@ test("a sweep that cannot list the installation's repositories lands nothing ins
         ),
       );
       const swept = yield* sweepQueues({ token: TOKEN, env: memoryStore().env });
+
       expect(swept).toStrictEqual([]);
     }),
   ));
@@ -101,6 +103,7 @@ test("a private repository is swept without a queue workflow, because it may hav
         "queue_lease:2": `{"until":${String(FAR_FUTURE)},"holder":${String(HOLDER)}}`,
       });
       const swept = yield* sweepQueues({ token: TOKEN, env });
+
       expect(swept).toStrictEqual([
         { repositoryId: "2", outcome: { landed: [], waitUntil: Option.none() } },
       ]);

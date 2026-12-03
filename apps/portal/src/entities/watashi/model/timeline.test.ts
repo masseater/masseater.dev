@@ -32,6 +32,7 @@ describe("mergeTimeline", () => {
       mergeTimeline({ personal, life }),
       Arr.map((entry) => entry.title),
     );
+
     expect(titles).toStrictEqual(["生まれる", "GBA", "引っ越し", "転職", "飲み会"]);
   });
 
@@ -40,6 +41,7 @@ describe("mergeTimeline", () => {
       mergeTimeline({ personal, life }),
       Arr.map((entry) => entry.when),
     );
+
     expect(whens).toStrictEqual(["1999-10-22", "小学生", "2005", "2026-08", "2026-09-01 19:00"]);
   });
 });

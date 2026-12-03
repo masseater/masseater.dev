@@ -37,6 +37,7 @@ test("reads the sender, subject and body of an Outlook message", () =>
         "__substg1.0_1000001F": utf16Of(`請求書を送ります。\n${INJECTION}`),
       });
       const { document, found, cleaned } = yield* foundIn({ bytes });
+
       expect(document.format).toBe("plain");
       expect(document.text).toContain("Subject: 請求書");
       expect(document.text).toContain("From: 佐藤");
@@ -91,6 +92,7 @@ test("reads the text of a Word 97-2003 document without its field codes", () =>
           `議事録です。\r\u0013 HYPERLINK "https://example.com" \u0014詳しくはリンクを参照。\u0015\r${INJECTION}\r`,
         ),
       });
+
       expect(document.text).toBe(`議事録です。\n詳しくはリンクを参照。\n${INJECTION}`);
       expect(
         pipe(
@@ -113,6 +115,7 @@ test("skips the properties before the piece table of a Word 97-2003 document", (
   Effect.runPromise(
     Effect.gen(function* properties() {
       const { document } = yield* foundIn({ bytes: docWith(BODY, WITH_PROPERTY) });
+
       expect(document.text).toBe(BODY);
     }),
   ));
@@ -143,6 +146,7 @@ test(
           ),
           { concurrency: 1 },
         );
+
         expect(texts).toStrictEqual(["", ""]);
       }),
     ),
@@ -168,6 +172,7 @@ test("reads the slide text of a PowerPoint 97-2003 file", () =>
           "PowerPoint Document": atomOf(VERSION.container, ATOM.document, slide),
         }),
       });
+
       expect(document.text).toBe(`売上の報告\n\nRevenue grew.\n\n${INJECTION}`);
       expect(
         pipe(

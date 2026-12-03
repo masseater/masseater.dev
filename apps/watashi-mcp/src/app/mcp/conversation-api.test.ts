@@ -74,6 +74,7 @@ it.effect("知らないトークンは 401 で断る", () =>
     Effect.gen(function* refusesUnknownToken() {
       yield* issued;
       const reply = yield* offsetWith("wat_unknown");
+
       expect(reply).toStrictEqual({ status: UNAUTHORIZED, body: { error: "invalid token" } });
     }),
   ),
@@ -85,6 +86,7 @@ it.effect("取り消したトークンは 401 で断る", () =>
       const { id, token } = yield* issued;
       yield* revokeToken(new Request(`https://watashi.masseater.dev/api/tokens?id=${id}`));
       const reply = yield* offsetWith(token);
+
       expect(reply).toStrictEqual({ status: UNAUTHORIZED, body: { error: "invalid token" } });
     }),
   ),
@@ -95,8 +97,11 @@ it.effect("有効なトークンは通し、保存済みの末尾を返す", () 
     Effect.gen(function* acceptsToken() {
       const { token } = yield* issued;
       const before = yield* offsetWith(token);
+
       expect(before).toStrictEqual({ status: OK, body: { committed: FIRST.start } });
+
       const stored = yield* send(chunk(token, FIRST));
+
       expect(stored).toStrictEqual({ status: OK, body: { committed: FIRST.end } });
       expect([...objects.keys()]).toStrictEqual([FIRST_OBJECT]);
     }),
@@ -109,6 +114,7 @@ it.effect("start が保存済みの末尾と違えば、409 で末尾を返す",
       const { token } = yield* issued;
       yield* send(chunk(token, FIRST));
       const again = yield* send(chunk(token, FIRST));
+
       expect(again).toStrictEqual({ status: CONFLICT, body: { expected: FIRST.end } });
       expect(objects.size).toBe(ONE_OBJECT);
     }),
@@ -121,9 +127,12 @@ it.effect("R2 に置けなければ storage failed を返し、何も確定し�
       const { token } = yield* issued;
       refusedPuts.add(FIRST_OBJECT);
       const reply = yield* send(chunk(token, FIRST));
+
       expect(reply).toStrictEqual({ status: SERVER_ERROR, body: { error: "storage failed" } });
       expect(points.at(LAST)).toMatchObject({ indexes: ["error"] });
+
       const after = yield* offsetWith(token);
+
       expect(after).toStrictEqual({ status: OK, body: { committed: FIRST.start } });
     }),
   ),
@@ -136,6 +145,7 @@ it.effect("D1 に記録できなければ、置いたオブジェクトを消す
       yield* sql(REFUSE_CHUNKS);
       const reply = yield* send(chunk(token, FIRST));
       yield* sql("DROP TRIGGER refuse_chunks");
+
       expect(reply).toStrictEqual({ status: SERVER_ERROR, body: { error: "storage failed" } });
       expect(objects.size).toBe(NO_OBJECTS);
     }),

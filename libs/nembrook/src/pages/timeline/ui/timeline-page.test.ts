@@ -24,9 +24,11 @@ it.effect("puts four bars of the hottest part after the last block and selects t
   Effect.gen(function* body() {
     const story = yield* opened;
     story.send(TimelinePageMessage.SubmittedAddBlock({ song: "raised" })).expectExact(WriteDocs);
+
     expect(requested(story)).toMatchObject([
       { writes: [{ _tag: "Add", data: { song: "raised", srcBar: 8, bars: 4, at: 8, layer: 0 } }] },
     ]);
+
     story
       .resolve(WriteDocs, { ids: ["new"] })
       .emitted(TimelinePageEvents.Selected({ selection: Selection.Block({ id: "new" }) }));
@@ -41,12 +43,15 @@ it.effect("moves a dragged block by whole bars and lanes and keeps it selected",
       .send(TimelinePageMessage.MovedPointer(RELEASE))
       .send(TimelinePageMessage.ReleasedPointer())
       .expectExact(WriteDocs);
+
     expect(requested(story)).toMatchObject([
       { writes: [{ _tag: "Set", id: "b", data: { at: 6, layer: 1 } }] },
     ]);
+
     story
       .emitted(TimelinePageEvents.Selected({ selection: Selection.Block({ id: "b" }) }))
       .resolve(WriteDocs, { ids: ["b"] });
+
     expect(story.model.drag).toStrictEqual({ _tag: "Idle" });
   }),
 );
@@ -75,6 +80,7 @@ it.effect("plays two bars on each side of a join", () =>
   Effect.gen(function* body() {
     const story = yield* opened;
     story.send(TimelinePageMessage.ClickedPlaySeam({ id: "a_b" })).expectExact(TogglePlayback);
+
     expect(requested(story)).toMatchObject([
       {
         id: "seam:a_b",
@@ -84,6 +90,7 @@ it.effect("plays two bars on each side of a join", () =>
         ],
       },
     ]);
+
     story.resolve(TogglePlayback, Component.noop);
   }),
 );
@@ -92,8 +99,11 @@ it.effect("starts listening from the clicked bar and from the top when it is cli
   Effect.gen(function* body() {
     const story = yield* opened;
     story.send(TimelinePageMessage.ClickedBar(START));
+
     expect(story.model.from).toBe(START.bar);
+
     story.send(TimelinePageMessage.ClickedBar(START));
+
     expect(story.model.from).toBe(TOP);
   }),
 );
@@ -103,6 +113,7 @@ it.effect("arranges the whole table as MIDI, then plays it from the clicked bar"
     const story = yield* opened;
     story.send(TimelinePageMessage.ClickedBar(START)).send(TimelinePageMessage.ClickedPlayMidi());
     story.expectExact(RenderMidi);
+
     expect(story.model.building).toBe(true);
     expect(requested(story)).toMatchObject([
       {
@@ -116,6 +127,7 @@ it.effect("arranges the whole table as MIDI, then plays it from the clicked bar"
         },
       },
     ]);
+
     story.resolve(RenderMidi, {
       key: "design",
       problems: ["clash"],
@@ -124,10 +136,12 @@ it.effect("arranges the whole table as MIDI, then plays it from the clicked bar"
       roll: [],
     });
     story.expectExact(TogglePlayback);
+
     expect(requested(story)).toMatchObject([
       { id: "timeline-midi", clips: [{ _tag: "Rendered", key: "design", from: 8 }] },
     ]);
     expect(story.model).toMatchObject({ building: false, note: "", problems: ["clash"] });
+
     story.resolve(TogglePlayback, Component.noop);
   }),
 );
@@ -137,6 +151,7 @@ it.effect("shows why the MIDI could not be made", () =>
     const story = yield* opened;
     story.send(TimelinePageMessage.ClickedPlayMidi()).expectExact(RenderMidi);
     story.fail(RenderMidi, "no song data for first");
+
     expect(story.model).toMatchObject({
       building: false,
       note: "no song data for first",
@@ -149,7 +164,9 @@ it.effect("ignores a second press while the MIDI is being made", () =>
     const story = yield* opened;
     story.send(TimelinePageMessage.ClickedPlayMidi()).expectExact(RenderMidi);
     story.send(TimelinePageMessage.ClickedPlayMidi());
+
     expect(requested(story)).toHaveLength(ONE);
+
     story.fail(RenderMidi, "stopped");
   }),
 );
@@ -164,7 +181,9 @@ it.effect("makes the sound ahead once the table settles, without playing it", ()
       }),
     );
     story.expectExact(RenderMidi);
+
     expect(story.model.building).toBe(false);
+
     story.resolve(RenderMidi, {
       key: "design",
       problems: ["clash"],
@@ -172,6 +191,7 @@ it.effect("makes the sound ahead once the table settles, without playing it", ()
       reused: 20,
       roll: [{ name: "Lead", rows: 6, path: "M0 0h1v1h-1z" }],
     });
+
     expect(story.model).toMatchObject({
       problems: ["clash"],
       roll: [{ name: "Lead" }],

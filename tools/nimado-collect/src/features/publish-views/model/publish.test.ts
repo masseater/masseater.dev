@@ -92,6 +92,7 @@ describe("measureSongs", () => {
       measureSongs({ songs, states }),
       Arr.map(({ song: { id }, nico, youtube }) => ({ id, nico, youtube })),
     );
+
     expect(result).toStrictEqual(measured);
   });
 });

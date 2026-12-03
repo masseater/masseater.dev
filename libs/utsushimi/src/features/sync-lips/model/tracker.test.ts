@@ -85,6 +85,7 @@ describe("the vowel tracker", () => {
       }),
       FRAME_SECONDS,
     );
+
     expect(state.volume).toBe(NONE);
     expect(state.voiced).toBe(NONE);
   });

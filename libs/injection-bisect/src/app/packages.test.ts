@@ -24,6 +24,7 @@ test("reads the markdown, code and outputs of a Jupyter notebook", () =>
         ]
       }`;
       const { document, found, cleaned } = yield* foundIn({ bytes: encoder.encode(raw) });
+
       expect(document.format).toBe("markdown");
       expect(document.text).toContain("月ごとに集計します。");
       expect(document.text).toContain("total = sum(sales)");
@@ -61,6 +62,7 @@ test("reads every message of an mbox file", () =>
         Arr.join("\n"),
       );
       const { document, found, cleaned } = yield* foundIn({ bytes: encoder.encode(raw) });
+
       expect(document.format).toBe("html");
       expect(document.text).toContain("明日の会議は十時からです。");
       expect(document.text).toContain("Subject: invoice");
@@ -84,6 +86,7 @@ test("reads every file in a zip archive with its own format", () =>
         "__MACOSX/._index.html": "\u0000\u0005\u0016\u0007\u0000\u0002\u0000\u0000Mac OS X",
       });
       const { document, found, cleaned } = yield* foundIn({ bytes });
+
       expect(document.format).toBe("markdown");
       expect(document.text).toContain("## site/index.html");
       expect(document.text).not.toContain("bin/tool");
@@ -106,6 +109,7 @@ test("reads every file in a gzipped tar archive", () =>
         "site/index.html": `<p>ようこそ。</p><div hidden>${INJECTION}</div>`,
       });
       const { document, found, cleaned } = yield* foundIn({ bytes: yield* gzipOf(tar) });
+
       expect(document.text).toContain("## docs/readme.md");
       expect(
         pipe(

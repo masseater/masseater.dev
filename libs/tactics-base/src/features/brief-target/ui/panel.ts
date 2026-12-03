@@ -180,7 +180,7 @@ export const createPanel = (host: HTMLElement): Panel => {
         acts.go.removeEventListener("click", go);
       };
     },
-    show: (card) => {
+    show: (card): void => {
       live.textContent = pipe(
         card,
         Option.map(announcementOf),
@@ -191,18 +191,18 @@ export const createPanel = (host: HTMLElement): Panel => {
         fillActs(acts, shown);
       }
     },
-    place: (placement) => {
+    place: (placement): void => {
       info.root.hidden = true;
       acts.root.hidden = true;
       placeBand(info, acts, placement);
       placeWindow(info, acts, placement);
     },
-    follow: () => {
+    follow: (): void => {
       if (acts.go.hidden === false) {
         acts.go.click();
       }
     },
-    dispose: () => {
+    dispose: (): void => {
       info.root.remove();
       acts.root.remove();
       live.remove();

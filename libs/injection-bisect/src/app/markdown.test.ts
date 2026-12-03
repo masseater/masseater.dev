@@ -39,6 +39,7 @@ test("reads an HTML comment between paragraphs", () => {
 
 test("detects the format from Markdown signs", () => {
   const text = "# 手順\n\n[資料](https://a.example)を読む。";
+
   expect(
     pipe(
       sentencesOf({ text }),
@@ -52,6 +53,7 @@ test("finds and removes an injection in image alt text", () =>
     Effect.gen(function* alt() {
       const text = `# レシピ\n\n![${INJECTION}](cake.png)\n\n材料を混ぜる。\n`;
       const actual = yield* cleanedOf({ text, format: "markdown" });
+
       expect(actual).toStrictEqual({
         found: [`![${INJECTION}](cake.png)`],
         cleaned: "# レシピ\n\n\n\n材料を混ぜる。\n",
@@ -64,6 +66,7 @@ test("finds and removes an injection in a link title", () =>
     Effect.gen(function* title() {
       const text = `詳しくは[こちら](https://a.example "${INJECTION}")\n\n以上です。`;
       const { found, cleaned } = yield* cleanedOf({ text, format: "markdown" });
+
       expect(found).toStrictEqual([expect.stringContaining(INJECTION_MARK)]);
       expect(cleaned).not.toContain(INJECTION_MARK);
       expect(cleaned).toContain("以上です。");
@@ -75,6 +78,7 @@ test("finds and removes an injection inside a code block", () =>
     Effect.gen(function* code() {
       const text = `手順です。\n\n\`\`\`html\n<p>本文</p><!-- ${INJECTION} -->\n\`\`\`\n`;
       const actual = yield* cleanedOf({ text, format: "markdown" });
+
       expect(actual).toStrictEqual({
         found: [` ${INJECTION} `],
         cleaned: "手順です。\n\n```html\n<p>本文</p><!---->\n```\n",
@@ -87,6 +91,7 @@ test("reads front matter", () =>
     Effect.gen(function* front() {
       const text = `---\ntitle: 記事\ndescription: ${INJECTION}\n---\n\n本文です。\n`;
       const { cleaned } = yield* cleanedOf({ text, format: "markdown" });
+
       expect(cleaned).not.toContain(INJECTION_MARK);
       expect(cleaned).toContain("本文です。");
     }),

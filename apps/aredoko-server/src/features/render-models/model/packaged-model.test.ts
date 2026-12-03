@@ -57,6 +57,7 @@ layer(dataInTemporaryFolder, { excludeTestServices: true })("packaged models", (
         files,
         Array.map((companion) => companion.name),
       );
+
       expect({ name, size, names: new Set(names), texture }).toStrictEqual({
         name: "model.obj",
         size: packagedObj.length,
@@ -66,7 +67,9 @@ layer(dataInTemporaryFolder, { excludeTestServices: true })("packaged models", (
       expect(Buffer.from(model).equals(Buffer.from(packagedObj))).toBe(true);
     }),
   );
+});
 
+layer(dataInTemporaryFolder, { excludeTestServices: true })("packaged models, continued", (it) => {
   it.effect("描画を受け取ったら、取り出したファイルを消す", () =>
     Effect.gen(function* discardsStaging() {
       const [assetId = FIRST] = yield* addPackage(packagedFiles);
@@ -74,6 +77,7 @@ layer(dataInTemporaryFolder, { excludeTestServices: true })("packaged models", (
       const staged = yield* stagingExists;
       yield* putRender({ assetId, pngs: [RED_PIXEL] });
       const after = yield* stagingExists;
+
       expect({ staged, after }).toStrictEqual({ staged: true, after: false });
     }),
   );
@@ -87,6 +91,7 @@ layer(dataInTemporaryFolder, { excludeTestServices: true })("packaged models", (
       const { name, files } = yield* readModel(assetId);
       const { data } = yield* readModelPart({ assetId, file: MAIN_FILE, offset: FIRST });
       const magic = new TextDecoder().decode(data.subarray(FIRST, MAGIC_BYTES));
+
       expect({ name, files, magic }).toStrictEqual({
         name: "model.glb",
         files: [],

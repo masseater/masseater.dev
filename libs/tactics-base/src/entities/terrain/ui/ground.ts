@@ -136,7 +136,7 @@ export const createGround = (terrain: Terrain, gradient: Texture): Ground => {
   group.add(...pipe(patches, Arr.map(meshOf)), ...rims);
   return {
     group,
-    flatten: (flat) => {
+    flatten: (flat): void => {
       for (const { mesh, skin } of patches) {
         mesh.material = [...coatOf(skin, flat)];
       }

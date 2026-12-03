@@ -58,6 +58,7 @@ describe("expiredVersions", () => {
       expiredVersions({ versions, cutoff: CUTOFF }),
       Arr.map(({ id }) => id),
     );
+
     expect(ids).toStrictEqual(expired);
   });
 });

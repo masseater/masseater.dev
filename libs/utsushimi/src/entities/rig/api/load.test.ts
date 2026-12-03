@@ -22,6 +22,7 @@ describe("loading a bundled model", () => {
               Arr.map((layer) => layer.name),
             ),
           );
+
           expect(avatar.spec.layers.length).toBeGreaterThan(NOTHING);
           expect(avatar.pictures.size).toBe(names.size);
           expect(avatar.spec.keyEye).toBeDefined();

@@ -86,6 +86,7 @@ it.effect("一覧は定義をそのまま返し、すべての定義が次の実
   Effect.gen(function* listed() {
     const found = yield* views;
     const idsOf = Arr.map(({ id }: Readonly<{ id: string }>) => id);
+
     expect(idsOf(found)).toStrictEqual(idsOf(SCHEDULES));
     expect(
       pipe(
@@ -106,6 +107,7 @@ it.effect("次の実行時刻は、定義の時間帯で読んだ cron になる
       Option.map(tokyoHourOf),
       Option.getOrThrow,
     );
+
     expect(TOKYO_HOURS_OF_MEMORY_TIDY).toContain(next);
   }),
 );
@@ -117,6 +119,7 @@ it.effect("毎分の配りは、直近 10 分に時刻の来た枠を定義の�
   Effect.gen(function* dispatched() {
     yield* dispatchAt(nextSlot + MINUTE);
     const mine = yield* queuedOf(MEMORY_TIDY);
+
     expect(mine).toMatchObject([{ scheduleId: MEMORY_TIDY, slot: nextSlot, sender: "schedule" }]);
     expect(
       pipe(
@@ -139,6 +142,7 @@ it.effect("詳細は、1 日の実行時刻と次の 3 回と、これまでの�
     yield* dispatchAt(nextSlot + MINUTE);
     const found = yield* detailOf(MEMORY_TIDY);
     const view = Option.getOrThrow(found);
+
     expect(view.times).toStrictEqual(MEMORY_TIDY_TIMES);
     expect(view.nextRuns).toHaveLength(UPCOMING);
     expect(view.runs).toMatchObject([{ slot: nextSlot }]);
@@ -149,6 +153,7 @@ it.effect("詳細は、1 日の実行時刻と次の 3 回と、これまでの�
 it.effect("無い定義の詳細は返さない", () =>
   Effect.gen(function* missing() {
     const found = yield* detailOf("nothing");
+
     expect(Option.isNone(found)).toBe(true);
   }),
 );

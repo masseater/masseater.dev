@@ -80,6 +80,7 @@ describe("timeline", () => {
 
   it("finds a seam only where two blocks of the first layer touch", () => {
     const seams = seamsOf(BLOCKS);
+
     expect(idsOf(seams)).toStrictEqual(["a_b"]);
     expect(seams[EXPECTED.empty]).toMatchObject({ at: EXPECTED.seamAt });
   });
@@ -92,9 +93,12 @@ describe("timeline", () => {
   it("finds an open request by kind and reference", () => {
     const asked = (ref: string): Option.Option<Request> =>
       openRequest({ requests: REQUESTS, kind: "idea", ref: Option.some(ref) });
+
     expect(Option.map(asked("i1"), (item) => item.id)).toStrictEqual(Option.some("r1"));
     expect(asked("i2")).toStrictEqual(Option.none());
+
     const release = openRequest({ requests: REQUESTS, kind: "release", ref: Option.none() });
+
     expect(Option.isSome(release)).toBe(true);
     expect(idsOf(waitingRequests({ requests: REQUESTS, kind: "idea" }))).toStrictEqual(["r1"]);
   });

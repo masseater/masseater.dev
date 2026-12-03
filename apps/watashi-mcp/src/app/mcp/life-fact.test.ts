@@ -43,8 +43,11 @@ it.effect("期間の閉じた事実を足しても、今の事実は終わらな
       const trip = yield* writeLife(writer)([
         { ...home("大阪に長く出張していた", "2022-01"), until: "2022-03" },
       ]);
+
       expect(typesOf(trip.notices)).not.toContain("replaced");
+
       const later = yield* homeNow;
+
       expect(later).toMatchObject({ total: 1, items: [{ statement: "池袋に住んでいる" }] });
     }),
   ),
@@ -56,11 +59,16 @@ it.effect("新しい事実を書けなければ、今の事実も終わらせな
       yield* resetDatabase;
       const first = yield* writeLife(writer)([ikebukuro]);
       const failure = yield* refusedMove;
+
       expect(failure).toMatchObject({ _tag: "StorageFailed" });
+
       const ref = yield* Effect.fromOption(Arr.head(first.written));
       const history = yield* routeLifeRead({ ref, revisions: true });
+
       expect(history["revisions"]).toHaveLength(FIRST_REVISION_ONLY);
+
       const now = yield* homeNow;
+
       expect(now).toMatchObject({ total: 1, items: [{ statement: "池袋に住んでいる" }] });
     }),
   ),
