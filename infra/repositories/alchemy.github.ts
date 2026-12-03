@@ -185,23 +185,26 @@ const github: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
       Arr.filter((repository) => !isArchiving(repository)),
     );
     yield* Effect.forEach(active, settingsOf, { concurrency: 1 });
-    yield* pipe(active, Arr.filter(isPublic), (items) =>
-      Effect.forEach(
-        items,
-        (repository) =>
-          hasUpToDateWorkflow(repository).pipe(
-            Effect.flatMap((upToDate) =>
-              Ruleset(`Ruleset${repository.id}`, {
-                owner: OWNER,
-                repository: repository.name,
-                name: "protect default branch",
-                conditions: { include: ["~DEFAULT_BRANCH"] },
-                ...rulesOf(upToDate),
-              }).pipe(adopt(true)),
+    yield* pipe(
+      active,
+      Arr.filter((repository) => !repository.private),
+      (items) =>
+        Effect.forEach(
+          items,
+          (repository) =>
+            hasUpToDateWorkflow(repository).pipe(
+              Effect.flatMap((upToDate) =>
+                Ruleset(`Ruleset${repository.id}`, {
+                  owner: OWNER,
+                  repository: repository.name,
+                  name: "protect default branch",
+                  conditions: { include: ["~DEFAULT_BRANCH"] },
+                  ...rulesOf(upToDate),
+                }).pipe(adopt(true)),
+              ),
             ),
-          ),
-        { concurrency: 1 },
-      ),
+          { concurrency: 1 },
+        ),
     );
     return { repositories: managed.length };
   }),
