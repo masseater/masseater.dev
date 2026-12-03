@@ -1,5 +1,5 @@
 import { Access, CloudflareEnvironment } from "@alchemy.run/cloudflare";
-import { ACCOUNT_STACK } from "@masseater.dev/owner-stack";
+import { ACCOUNT_STACK, ownerStack } from "@masseater.dev/owner-stack";
 import { Effect } from "effect";
 
 export type OwnerAccessProps = Readonly<{
@@ -49,7 +49,8 @@ const ownerApplication = Effect.fn("ownerApplication")(function* ownerApplicatio
   dynamicClientRegistration,
 }: OwnerApplication) {
   const owner = yield* Access.Policy.ref("OwnerPolicy", ACCOUNT_STACK);
-  const google = yield* Access.IdentityProvider.ref("Google", ACCOUNT_STACK);
+  const holder = yield* ownerStack;
+  const google = yield* Access.IdentityProvider.ref("Google", holder);
   return yield* Access.Application(id, {
     name,
     type: "self_hosted",
