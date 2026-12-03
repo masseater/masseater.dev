@@ -1,9 +1,17 @@
 import { describe, expect, it } from "@effect/vitest";
-import { Array as Arr, Effect, String as Str } from "effect";
+import { Array as Arr, Effect, Schema, String as Str } from "effect";
 
 import { STATUS } from "#/shared/lib/responses.ts";
 
-import { FLOODED, anonymous, keyed, memoryBucket, served } from "./routes.test.support.ts";
+import {
+  DECIDED,
+  FLOODED,
+  anonymous,
+  decisionModel,
+  keyed,
+  memoryBucket,
+  served,
+} from "./routes.test.support.ts";
 
 const STORED = "batches/2026-12-02/session_1/3.json.gz";
 const BODY = "gzipped";
@@ -32,7 +40,7 @@ describe("routed refuses", () => {
 
   it.effect("a flood before checking the key", () =>
     Effect.gen(function* refusesFlood() {
-      const response = yield* served(keyed("/v1/batches"), memoryBucket(), FLOODED);
+      const response = yield* served(keyed("/v1/batches"), memoryBucket(), { limiter: FLOODED });
 
       expect(response.status).toBe(STATUS.tooMany);
     }),
@@ -77,7 +85,9 @@ const unkeyed = (path: string, body: string): Request =>
 describe("routed keeps OTLP", () => {
   it.effect("refuses a flood of exports", () =>
     Effect.gen(function* refusesOtlpFlood() {
-      const response = yield* served(unkeyed("/v1/logs", LOGS), memoryBucket(), FLOODED);
+      const response = yield* served(unkeyed("/v1/logs", LOGS), memoryBucket(), {
+        limiter: FLOODED,
+      });
 
       expect(response.status).toBe(STATUS.tooMany);
     }),
@@ -101,6 +111,62 @@ describe("routed keeps OTLP", () => {
         "otlp/traces/2026-12-02/ID.jsonl",
         "otlp/logs/2026-12-02/ID.jsonl",
         "otlp/metrics/2026-12-02/ID.jsonl",
+      ]);
+    }),
+  );
+});
+
+const DECISION_PATH = "/v1/decisions/accounts/agent/ai/run/@cf/cloudflare/clef-flash";
+const DECISION_INPUT = { model: "clef-flash", state: {}, questions: {} };
+const DECISION_BODY = '{"model":"clef-flash","state":{},"questions":{}}';
+const decodeEnvelope = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
+
+describe("routed relays decisions", () => {
+  it.effect("only with the key and only to the Clef models", () =>
+    Effect.gen(function* refusesDecision() {
+      const post = { method: "POST", body: DECISION_BODY };
+      const bucket = memoryBucket();
+      const ai = decisionModel();
+      const anon = yield* served(
+        new Request(`https://telemetry.masseater.dev${DECISION_PATH}`, post),
+        bucket,
+        { ai },
+      );
+      const other = yield* served(
+        keyed("/v1/decisions/accounts/agent/ai/run/@cf/meta/llama", post),
+        bucket,
+        { ai },
+      );
+      const read = yield* served(keyed(DECISION_PATH), bucket, { ai });
+      const broken = yield* served(keyed(DECISION_PATH, { method: "POST", body: "[" }), bucket, {
+        ai,
+      });
+
+      expect([anon.status, other.status, read.status, broken.status, ai.calls()]).toStrictEqual([
+        STATUS.unauthorized,
+        STATUS.notFound,
+        STATUS.notFound,
+        STATUS.badRequest,
+        [],
+      ]);
+    }),
+  );
+
+  it.effect("answers in the Cloudflare envelope with the body passed as is", () =>
+    Effect.gen(function* relaysDecision() {
+      const ai = decisionModel();
+      const response = yield* served(
+        keyed(DECISION_PATH, { method: "POST", body: DECISION_BODY }),
+        memoryBucket(),
+        { ai },
+      );
+      const text = yield* Effect.promise(() => response.text());
+      const body = yield* decodeEnvelope(text);
+
+      expect([response.status, body, ai.calls()]).toStrictEqual([
+        STATUS.ok,
+        { success: true, result: DECIDED },
+        [{ model: "@cf/cloudflare/clef-flash", input: DECISION_INPUT }],
       ]);
     }),
   );

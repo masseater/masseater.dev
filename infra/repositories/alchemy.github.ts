@@ -1,6 +1,7 @@
 import { providers as cloudflareProviders, state } from "@alchemy.run/cloudflare";
 import { Repository, Ruleset, providers as gitHubProviders } from "@alchemy.run/github";
 import type { RepositoryProps, RulesetProps } from "@alchemy.run/github";
+import { PUBLISHES } from "@masseater.dev/exposure-protocol/public-repository";
 import { Stack } from "alchemy";
 import type { CompiledStack } from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";
@@ -77,20 +78,6 @@ const PUBLIC_PROFILES: Readonly<Record<string, Pick<RepositoryProps, "descriptio
   };
 
 const CREATES: readonly string[] = [];
-
-const YOGOTO_ID = 1_481_248_095;
-const SHIRUSHI_ID = 1_481_248_166;
-const YOHAKU_ID = 1_481_248_224;
-const YAKUSU_ID = 1_481_248_295;
-const FUSHI_ID = 1_481_570_975;
-
-const PUBLISHES: ReadonlySet<number> = new Set([
-  YOGOTO_ID,
-  SHIRUSHI_ID,
-  YOHAKU_ID,
-  YAKUSU_ID,
-  FUSHI_ID,
-]);
 
 const isPublic = (repository: ManagedRepository): boolean =>
   !repository.private || PUBLISHES.has(repository.id);

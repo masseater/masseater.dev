@@ -2,7 +2,7 @@
   "name": "@masseater.dev/exposure-protocol",
   "version": "0.0.0",
   "private": true,
-  "description": "Types and tags exposure-check, the credential broker, holon-mcp and the stacks use to exchange found exposures, requests to Claude and public declarations.",
+  "description": "Types and tags exposure-check, the credential broker, holon-mcp and the stacks use to exchange found exposures, requests to Claude and public declarations of buckets and repositories.",
   "type": "module",
   "imports": {
     "#/*": "./src/*"
@@ -10,7 +10,8 @@
   "exports": {
     ".": "./src/entities/exposure-ledger/index.ts",
     "./claude-requests": "./src/features/request-claude/index.ts",
-    "./public-bucket": "./src/features/declare-public-bucket/index.ts"
+    "./public-bucket": "./src/features/declare-public-bucket/index.ts",
+    "./public-repository": "./src/features/declare-public-repository/index.ts"
   },
   "dependencies": {
     "effect": "catalog:stack"

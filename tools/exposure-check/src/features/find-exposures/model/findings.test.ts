@@ -240,6 +240,16 @@ test("公開の R2・プロキシを通らない DNS・守られないトンネ�
   ]);
 });
 
+test("持ち主が公開したリポジトリは、private だった記録があっても報告しない", () => {
+  const published: Inventory = {
+    ...base,
+    repositories: [{ id: "1481248095", name: "owner/yogoto", private: false }],
+  };
+  expect(
+    found({ inventory: published, remembered: { ...seen, repositories: ["1481248095"] } }),
+  ).toStrictEqual([]);
+});
+
 test("Access の無い知らないホストに付けた R2 を報告する", () => {
   const unknown: Inventory = {
     ...base,
