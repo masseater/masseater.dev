@@ -18,7 +18,7 @@ import type {
   AccessAiControlsMcpPortalsUpdateRequestServersList,
   CreateAccessApplicationForAccountRequest,
 } from "@distilled.cloud/cloudflare/zero-trust";
-import { ownerStack } from "@masseater.dev/owner-stack";
+import { OWNER_POLICY_STACK } from "@masseater.dev/owner-stack";
 import { Resource as defineResource, Stack as defineStack } from "alchemy";
 import type { CompiledStack } from "alchemy";
 import { succeed as succeedProvider } from "alchemy/Provider";
@@ -140,8 +140,7 @@ const portalServersProvider = succeedProvider(portalServers, {
 
 const mcpPortalProviders = mergeAll(mcpAccessApplicationProvider, portalServersProvider);
 
-const viewerPolicy = ownerStack.pipe(
-  flatMap((holder) => Access.Policy.ref("OwnerPolicy", holder)),
+const viewerPolicy = Access.Policy.ref("OwnerPolicy", OWNER_POLICY_STACK).pipe(
   map(({ policyId }) => [{ id: policyId, precedence: 1 }]),
 );
 

@@ -1,4 +1,5 @@
 import { Access } from "@alchemy.run/cloudflare";
+import { OWNER_POLICY_STACK } from "@masseater.dev/owner-stack";
 import { Stack } from "alchemy";
 import { Stage } from "alchemy/Stage";
 import { inMemoryState } from "alchemy/State";
@@ -9,6 +10,8 @@ import { expect, test } from "vite-plus/test";
 import { ownerAccess } from "./owner-access.ts";
 
 const OWNER_POLICY = "OwnerPolicy";
+
+const SLIDE_INDEX = "DeckSearchIndex";
 
 const held: CreatedResourceState = {
   resourceType: Access.Policy.Type,
@@ -24,6 +27,14 @@ const held: CreatedResourceState = {
   attr: {},
 };
 
+const heldIndex: CreatedResourceState = {
+  ...held,
+  resourceType: "Cloudflare.Vectorize.Index",
+  fqn: SLIDE_INDEX,
+  logicalId: SLIDE_INDEX,
+  instanceId: SLIDE_INDEX,
+};
+
 const decodeCookie = Schema.decodeUnknownOption(
   Schema.Struct({
     sameSiteCookieAttribute: Schema.String,
@@ -35,7 +46,10 @@ const sessionCookies = Stack(
   "site",
   {
     providers: Layer.empty,
-    state: inMemoryState({ holder: { prod: { [OWNER_POLICY]: held } } }),
+    state: inMemoryState({
+      holder: { prod: { [SLIDE_INDEX]: heldIndex } },
+      [OWNER_POLICY_STACK.stack]: { prod: { [OWNER_POLICY]: held } },
+    }),
   },
   Effect.gen(function* stack() {
     yield* ownerAccess({

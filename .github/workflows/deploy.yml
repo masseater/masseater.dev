@@ -19,6 +19,8 @@ on:
         required: true
       TAKUMI_GUARD_TOKEN:
         required: false
+      OWNER_EMAIL:
+        required: true
 
 permissions: {}
 
@@ -140,6 +142,7 @@ jobs:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_CLIENT_SECRET: ${{ secrets.DISCORD_CLIENT_SECRET }}
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
       - run: vp run -r record-stage
         env:
           GH_TOKEN: ${{ github.token }}
@@ -148,7 +151,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
 
   production:
-    needs: [plan, bootstrap, broker]
+    needs: [plan, bootstrap, broker, zone]
     if: ${{ !cancelled() && needs.plan.outputs.stacks != '' && needs.plan.outputs.stacks != '[]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15

@@ -44,7 +44,12 @@ const EXPOSURE: Grant = {
 const PROFILES = {
   deploy: DEPLOY,
   transforms: extend({
-    account: ["AI Gateway Write", "Billing Write", "Notifications Write"],
+    account: [
+      "AI Gateway Write",
+      "Billing Write",
+      "Notifications Write",
+      "Access: Apps and Policies Write",
+    ],
     zone: ["Zone Transform Rules Write", "Cache Settings Write", "Dynamic URL Redirects Write"],
   }),
   access: extend({ account: ["Access: Apps and Policies Write", "MCP Portals Write"] }),
@@ -181,6 +186,7 @@ const HUB_SECRET_GRANTS = {
   DISCORD_BOT_TOKEN: [grantKeyOf("mirucord")],
   DISCORD_CLIENT_SECRET: [grantKeyOf("mirucord")],
   FLY_API_TOKEN: [grantKeyOf("mirucord")],
+  OWNER_EMAIL: [grantKeyOf("masseater.dev", "zone")],
 } as const satisfies Readonly<Record<string, readonly string[]>>;
 
 export type HubSecretName = keyof typeof HUB_SECRET_GRANTS;
