@@ -55,9 +55,44 @@ const PUBLIC_PROFILES: Readonly<Record<string, Pick<RepositoryProps, "descriptio
     "homebrew-tap": {
       description: "Homebrew tap for masseater's tools",
     },
+    yogoto: {
+      description:
+        "曲をリンクやファイルから取り込み、BS-RoFormer でステムに分け、MCP で配るデスクトップの曲管理",
+    },
+    shirushi: {
+      description:
+        "参考の曲や動画を再生し、好き嫌いの範囲に印を付けて MCP で創作 AI に渡すデスクトップアプリ",
+    },
+    yohaku: {
+      description: "Claude Code と一緒に小説を書き、推敲するデスクトップアプリ",
+    },
+    yakusu: {
+      description: "PLaMo 3 Translate で手元の PC だけで翻訳するデスクトップアプリ",
+    },
+    fushi: {
+      description:
+        "曲のコード進行やミックスの癖を見つけ、i68 のスタイル規則にするデスクトップアプリ",
+    },
   };
 
 const CREATES: readonly string[] = [];
+
+const YOGOTO_ID = 1_481_248_095;
+const SHIRUSHI_ID = 1_481_248_166;
+const YOHAKU_ID = 1_481_248_224;
+const YAKUSU_ID = 1_481_248_295;
+const FUSHI_ID = 1_481_570_975;
+
+const PUBLISHES: ReadonlySet<number> = new Set([
+  YOGOTO_ID,
+  SHIRUSHI_ID,
+  YOHAKU_ID,
+  YAKUSU_ID,
+  FUSHI_ID,
+]);
+
+const isPublic = (repository: ManagedRepository): boolean =>
+  !repository.private || PUBLISHES.has(repository.id);
 
 const ARCHIVES: ReadonlySet<string> = new Set([
   "aredoko",
@@ -82,10 +117,10 @@ const policyOf = (repository: ManagedRepository): Partial<RepositoryProps> => {
   if (isArchiving(repository)) {
     return { archived: true };
   }
-  if (repository.private) {
+  if (!isPublic(repository)) {
     return MERGE_POLICY;
   }
-  return { ...PUBLIC_POLICY, ...PUBLIC_PROFILES[repository.name] };
+  return { ...PUBLIC_POLICY, visibility: "public", ...PUBLIC_PROFILES[repository.name] };
 };
 
 const rulesOf = (
@@ -150,26 +185,23 @@ const github: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
       Arr.filter((repository) => !isArchiving(repository)),
     );
     yield* Effect.forEach(active, settingsOf, { concurrency: 1 });
-    yield* pipe(
-      active,
-      Arr.filter((repository) => !repository.private),
-      (items) =>
-        Effect.forEach(
-          items,
-          (repository) =>
-            hasUpToDateWorkflow(repository).pipe(
-              Effect.flatMap((upToDate) =>
-                Ruleset(`Ruleset${repository.id}`, {
-                  owner: OWNER,
-                  repository: repository.name,
-                  name: "protect default branch",
-                  conditions: { include: ["~DEFAULT_BRANCH"] },
-                  ...rulesOf(upToDate),
-                }).pipe(adopt(true)),
-              ),
+    yield* pipe(active, Arr.filter(isPublic), (items) =>
+      Effect.forEach(
+        items,
+        (repository) =>
+          hasUpToDateWorkflow(repository).pipe(
+            Effect.flatMap((upToDate) =>
+              Ruleset(`Ruleset${repository.id}`, {
+                owner: OWNER,
+                repository: repository.name,
+                name: "protect default branch",
+                conditions: { include: ["~DEFAULT_BRANCH"] },
+                ...rulesOf(upToDate),
+              }).pipe(adopt(true)),
             ),
-          { concurrency: 1 },
-        ),
+          ),
+        { concurrency: 1 },
+      ),
     );
     return { repositories: managed.length };
   }),

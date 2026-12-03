@@ -2,7 +2,7 @@
 
 This workspace manages the owner's GitHub account and repositories. It also holds the broker that hands tokens to CI and agents.
 
-- Do not change whether a repository is public or private.
+- Make a private repository public only when the owner asks, by adding its ID to `PUBLISHES`. Never make a public repository private.
 - The stack cannot create a repository: GitHub refuses to let an App installation token create one under a personal account, and the `github` deploy hangs on the attempt until it times out. The owner creates a new repository on GitHub, and the next deploy picks it up.
 - To delete a repository, run the `task` workflow on main by hand with the `delete-repositories` task and the `github` credentials.
 - To delete a Worker that no stack owns, run the `task` workflow on main by hand with the `delete-workers` task, the `root` credentials and `WORKERS=<name>` in the settings.
