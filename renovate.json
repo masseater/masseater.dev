@@ -104,22 +104,6 @@
       "currentValueTemplate": "main",
       "datasourceTemplate": "git-refs",
       "packageNameTemplate": "https://github.com/{{{depName}}}"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/^apps/aredoko-unity/Packages/manifest\\.json$/"],
-      "matchStrings": [
-        "\"(?<depName>com\\.unity\\.[a-z0-9.-]+)\": \"(?<currentValue>[0-9][^\"]*)\""
-      ],
-      "datasourceTemplate": "npm"
-    },
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/^apps/aredoko-unity/Packages/manifest\\.json$/"],
-      "matchStrings": [
-        "\"[a-z0-9.-]+\": \"https://github\\.com/(?<depName>[\\w.-]+/[\\w.-]+)\\.git\\?path=[^#\"]*#(?<currentValue>v[0-9][^\"]*)\""
-      ],
-      "datasourceTemplate": "github-tags"
     }
   ],
   "rollbackPrs": false

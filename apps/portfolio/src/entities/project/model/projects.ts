@@ -120,7 +120,7 @@ export const projects: readonly Project[] = [
     name: "aredoko",
     tags: ["app"],
     description: "Unity エディタの中で、アセットを見た目の言葉で探す検索",
-    href: `${SOURCE}/apps/aredoko-desktop`,
+    href: `${GITHUB}/aredoko`,
     links: [],
     blogs: [],
   },

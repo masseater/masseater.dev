@@ -5,9 +5,8 @@ import {
   GameState,
   JOIN_CLIENT_ID_BASE,
 } from "@masseater.dev/sts2-protocol";
+import { csharpTypes } from "@r_masseater/masseater-utils/effect2cs";
 import { Array, Effect } from "effect";
-
-import { csharpTypes } from "#/shared/lib/json-schema-csharp.ts";
 
 const NAMESPACE = "AgentBridge.Protocol";
 
