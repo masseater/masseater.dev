@@ -92,6 +92,11 @@ export const RED_MAIN_GRANT_KEYS: readonly string[] = [
   grantKeyOf("ai-produced"),
   grantKeyOf("masseater.dev"),
   grantKeyOf("ecosystems"),
+  grantKeyOf("fushi"),
+  grantKeyOf("shirushi"),
+  grantKeyOf("yakusu"),
+  grantKeyOf("yogoto"),
+  grantKeyOf("yohaku"),
 ];
 
 const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
