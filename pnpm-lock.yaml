@@ -2210,9 +2210,6 @@ importers:
       '@masseater.dev/og-card':
         specifier: workspace:*
         version: link:../../libs/og-card
-      '@masseater.dev/owner-stack':
-        specifier: workspace:*
-        version: link:../../libs/owner-stack
       '@masseater.dev/sloppedia':
         specifier: workspace:*
         version: link:../../libs/sloppedia
