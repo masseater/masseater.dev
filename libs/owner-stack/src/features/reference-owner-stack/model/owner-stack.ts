@@ -3,33 +3,33 @@ import type { StateService } from "alchemy/State";
 import { Array as Arr, Effect, Option, Predicate } from "effect";
 
 const PROD = "prod";
-const OWNER_POLICY = "OwnerPolicy";
+const SLIDE_INDEX = "DeckSearchIndex";
 
 export type StackRef = Readonly<{ stack: string; stage: string }>;
 
-const holdsOwnerPolicy =
+const holdsSlideIndex =
   (state: Readonly<StateService>) =>
   (stack: string): Effect.Effect<boolean> =>
     state
-      .get({ stack, stage: PROD, fqn: OWNER_POLICY })
+      .get({ stack, stage: PROD, fqn: SLIDE_INDEX })
       .pipe(Effect.map(Predicate.isNotUndefined), Effect.orDie);
 
 const holdersOf = (state: Readonly<StateService>): Effect.Effect<readonly string[]> =>
   state.listStacks().pipe(
     Effect.orDie,
     Effect.flatMap((stacks) =>
-      Effect.filter(stacks, holdsOwnerPolicy(state), { concurrency: "unbounded" }),
+      Effect.filter(stacks, holdsSlideIndex(state), { concurrency: "unbounded" }),
     ),
   );
 
 const onlyHolder = (holders: readonly string[]): Effect.Effect<StackRef> =>
   Arr.match(holders, {
-    onEmpty: () => Effect.die(new Error(`No stack holds ${OWNER_POLICY} at ${PROD}`)),
+    onEmpty: () => Effect.die(new Error(`No stack holds ${SLIDE_INDEX} at ${PROD}`)),
     onNonEmpty: ([stack, ...rest]) =>
       Arr.match(rest, {
         onEmpty: () => Effect.succeed({ stack, stage: PROD }),
         onNonEmpty: () =>
-          Effect.die(new Error(`${String(holders.length)} stacks hold ${OWNER_POLICY}`)),
+          Effect.die(new Error(`${String(holders.length)} stacks hold ${SLIDE_INDEX}`)),
       }),
   });
 

@@ -2,7 +2,7 @@
   "name": "@masseater.dev/owner-stack",
   "version": "0.0.0",
   "private": true,
-  "description": "Finds the private stack holding the owner-only Access parts and slide index in the Alchemy state.",
+  "description": "Names the account stack that holds the owner-only Access parts, and finds the private stack holding the slide index and the slide site in the Alchemy state.",
   "type": "module",
   "imports": {
     "#/*": "./src/*"
