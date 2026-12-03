@@ -1,3 +1,4 @@
+import { query } from "@anthropic-ai/claude-agent-sdk";
 import {
   Context,
   Duration,
@@ -13,7 +14,6 @@ import {
 } from "effect";
 import { Hex } from "effect/encoding";
 import { KeyValueStore, PersistedCache, Persistable, Persistence } from "effect/persistence";
-import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import { BenchStore, makeCache, toJson } from "./store.ts";
 import type { Cached } from "./store.ts";
@@ -26,13 +26,6 @@ const REASON_LENGTH = 500;
 const OpusRowSchema = Schema.Struct({ output: Schema.Unknown, costUsd: Schema.Finite });
 
 type OpusRow = typeof OpusRowSchema.Type;
-
-const ClaudeResultSchema = Schema.Struct({
-  is_error: Schema.Boolean,
-  total_cost_usd: Schema.Finite,
-  structured_output: Schema.optionalKey(Schema.Unknown),
-  result: Schema.optionalKey(Schema.String),
-});
 
 interface Prompt {
   readonly system: string;
@@ -60,7 +53,7 @@ export class Opus extends Context.Service<
   }
 >()("decision-bench-runner/shared/lib/runtime/Opus") {}
 
-type OpusServices = FileSystem.FileSystem | ChildProcessSpawner.ChildProcessSpawner;
+type OpusServices = FileSystem.FileSystem;
 
 const keepWhen = (keep: boolean): Duration.Duration => {
   if (keep) {
@@ -117,48 +110,46 @@ const makeStore = Effect.gen(function* makeStore() {
   });
 });
 
-const claudeArgs = (request: Prompt, jsonSchema: string): readonly string[] => [
-  "-p",
-  "--model",
-  OPUS_MODEL,
-  "--effort",
-  OPUS_EFFORT,
-  "--output-format",
-  "json",
-  "--json-schema",
-  jsonSchema,
-  "--system-prompt",
-  request.system,
-  "--tools",
-  "",
-  "--setting-sources",
-  "",
-  "--strict-mcp-config",
-  request.prompt,
-];
+const ResultMessageSchema = Schema.Struct({
+  type: Schema.Literal("result"),
+  subtype: Schema.String,
+  is_error: Schema.Boolean,
+  total_cost_usd: Schema.Finite,
+  structured_output: Schema.optionalKey(Schema.Unknown),
+  result: Schema.optionalKey(Schema.String),
+});
+
+type ClaudeResult = typeof ResultMessageSchema.Type;
+
+const isResultMessage = Schema.is(ResultMessageSchema);
 
 const runClaude = Effect.fn("runClaude")(function* runClaude(request: Prompt) {
   const fileSystem = yield* FileSystem.FileSystem;
   const cwd = yield* fileSystem.makeTempDirectoryScoped();
-  const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-  const schema = yield* toJson(request.jsonSchema);
-  const args = claudeArgs(request, schema);
-  const handle = yield* spawner.spawn(ChildProcess.make("claude", args, { cwd, stdin: "ignore" }));
-  const [stdout, stderr] = yield* Effect.all(
-    [
-      handle.stdout.pipe(Stream.decodeText, Stream.mkString),
-      handle.stderr.pipe(Stream.decodeText, Stream.mkString),
-    ],
-    { concurrency: "unbounded" },
-  );
-  return yield* Schema.decodeEffect(Schema.fromJsonString(ClaudeResultSchema))(stdout).pipe(
-    Effect.catchCause(() =>
-      Effect.die(pipe(`${stdout}${stderr}`, Str.slice(REASON_START, REASON_LENGTH))),
-    ),
+  const messages = query({
+    prompt: request.prompt,
+    options: {
+      cwd,
+      model: OPUS_MODEL,
+      effort: OPUS_EFFORT,
+      systemPrompt: request.system,
+      tools: [],
+      settingSources: [],
+      mcpServers: {},
+      strictMcpConfig: true,
+      persistSession: false,
+      outputFormat: { type: "json_schema", schema: { ...request.jsonSchema } },
+    },
+  });
+  const last = yield* Stream.fromAsyncIterable(messages, (cause) =>
+    pipe(String(cause), Str.slice(REASON_START, REASON_LENGTH)),
+  ).pipe(Stream.filter(isResultMessage), Stream.runLast, Effect.orDie);
+  return yield* Effect.fromOption(last).pipe(
+    Effect.catchCause(() => Effect.die("the agent ended without a result")),
   );
 }, Effect.scoped);
 
-const structuredOutput = (result: typeof ClaudeResultSchema.Type): Effect.Effect<OpusRow> => {
+const structuredOutput = (result: ClaudeResult): Effect.Effect<OpusRow> => {
   if (result.is_error || !("structured_output" in result)) {
     return Effect.die(result.result ?? "no structured output");
   }

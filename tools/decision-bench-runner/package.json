@@ -8,6 +8,7 @@
     "#/*": "./src/*"
   },
   "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "catalog:",
     "@openrouter/sdk": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
     "bench-summary": "workspace:*",
