@@ -62,18 +62,24 @@ const statusOf = (response: Response): number => response.status;
 
 const returnsAStoredValue = Effect.gen(function* returnsAStoredValue() {
   const stored = yield* store({ key: KEY, value: BINARY, blob: Option.none() });
+
   expect(stored.status).toBe(OK);
+
   const hit = yield* found(KEY);
+
   expect(hit.kind).toBe("exact");
   expect(valuesOf(hit)).toStrictEqual([BINARY]);
   expect(blobIdOf(hit.entries)).toBe(NO_BLOB);
+
   const objectsLeft = yield* objectCount;
+
   expect(objectsLeft).toBe(NO_OBJECTS);
 });
 
 const missesAnUnknownKey = Effect.gen(function* missesAnUnknownKey() {
   yield* store({ key: KEY, value: BINARY, blob: Option.none() });
   const missed = yield* lookup(OTHER_KEY);
+
   expect(missed.status).toBe(NOT_FOUND);
 });
 
@@ -81,6 +87,7 @@ const handsBackABlob = Effect.gen(function* handsBackABlob() {
   yield* store({ key: KEY, value: SMALL, blob: Option.some(BINARY) });
   const hit = yield* found(KEY);
   const bytes = yield* blob(blobIdOf(hit.entries));
+
   expect(bytes).toStrictEqual(BINARY);
 });
 
@@ -92,10 +99,15 @@ const refusesABlobIdWithoutItsKey = Effect.gen(function* refusesABlobIdWithoutIt
   yield* store({ key: KEY, value: SMALL, blob: Option.some(BINARY) });
   const hit = yield* found(KEY);
   const id = blobIdOf(hit.entries);
+
   expect(id).toMatch(KEY_HEX);
+
   const guessed = yield* blobResponse(Str.replace(KEY_HEX, WRONG_KEY)(id));
+
   expect(guessed.status).toBe(NOT_FOUND);
+
   const bare = yield* blobResponse(Str.replace(/-.*$/u, "")(id));
+
   expect(bare.status).toBe(NOT_FOUND);
 });
 
@@ -103,10 +115,15 @@ const keepsALargeValueAndItsBlobApart = Effect.gen(function* keepsALargeValueAnd
   const value = patterned(LARGE);
   yield* store({ key: KEY, value, blob: Option.some(BINARY) });
   const hit = yield* found(KEY);
+
   expect(valuesOf(hit)).toStrictEqual([value]);
+
   const bytes = yield* blob(blobIdOf(hit.entries));
+
   expect(bytes).toStrictEqual(BINARY);
+
   const objectsLeft = yield* objectCount;
+
   expect(objectsLeft).toBe(ONE_OBJECT);
 });
 
@@ -122,8 +139,11 @@ const listsTheNewestFirst = Effect.gen(function* listsTheNewestFirst() {
   const kept = Arr.reverse(
     Arr.range(STORED_PER_KEY - KEPT_PER_KEY + FIRST_VERSION, STORED_PER_KEY),
   );
+
   expect(valuesOf(hit)).toStrictEqual(pipe(kept, Arr.map(versioned)));
+
   const objectsLeft = yield* objectCount;
+
   expect(objectsLeft).toBe(KEPT_PER_KEY);
 });
 
@@ -139,10 +159,13 @@ const refusesAStoreWithoutAMainBranchRun = Effect.gen(
     const refused = yield* Effect.forEach(callers, (caller) => storeAs(caller)(entry), {
       concurrency: 1,
     });
+
     expect(pipe(refused, Arr.map(statusOf))).toStrictEqual(
       Arr.replicate(UNAUTHORIZED, callers.length),
     );
+
     const missed = yield* lookup(KEY);
+
     expect(missed.status).toBe(NOT_FOUND);
   },
 );
@@ -154,6 +177,7 @@ const admitsEveryStoringEvent = Effect.gen(function* admitsEveryStoringEvent() {
     (event) => storeAs(Option.some(eventToken(event)))(entry),
     { concurrency: 1 },
   );
+
   expect(pipe(admitted, Arr.map(statusOf))).toStrictEqual(Arr.replicate(OK, STORING_EVENTS.length));
 });
 
@@ -161,9 +185,12 @@ const hidesAPrivateRepository = Effect.gen(function* hidesAPrivateRepository() {
   const privateRun = Option.some(PRIVATE_CI_TOKEN);
   yield* storeAs(privateRun)({ key: KEY, value: BINARY, blob: Option.none() });
   const hidden = yield* lookup(KEY);
+
   expect(hidden.status).toBe(NOT_FOUND);
+
   yield* store({ key: KEY, value: BINARY, blob: Option.none() });
   const open = yield* lookup(KEY);
+
   expect(open.status).toBe(OK);
 });
 
@@ -171,6 +198,7 @@ const refusesAFlood = Effect.gen(function* refusesAFlood() {
   yield* store({ key: KEY, value: BINARY, blob: Option.none() });
   yield* flood;
   const refused = yield* lookup(KEY);
+
   expect(refused.status).toBe(TOO_MANY);
 });
 
@@ -178,28 +206,37 @@ beforeEach(() => Effect.runPromise(resetStores));
 
 describe("task cache", () => {
   it.effect("returns a stored value to a lookup of the same key", () => returnsAStoredValue);
+
   it.effect("misses a key that was never stored", () => missesAnUnknownKey);
+
   it.effect("hands back the bytes of a stored blob unchanged", () => handsBackABlob);
+
   it.effect("refuses a blob id that lacks the key of its entry", () => refusesABlobIdWithoutItsKey);
+
   it.effect(
     "keeps a large value and its blob apart in one object",
     () => keepsALargeValueAndItsBlobApart,
   );
+
   it.effect(
     "lists the newest entry first and drops the oldest beyond the limit",
     () => listsTheNewestFirst,
   );
+
   it.effect(
     "refuses a store from a caller without a storing CI run on the main branch",
     () => refusesAStoreWithoutAMainBranchRun,
   );
+
   it.effect(
     "admits a store from a scheduled, manual or dispatched run on the main branch",
     () => admitsEveryStoringEvent,
   );
+
   it.effect(
     "hides a private repository from anonymous readers and opens a public one",
     () => hidesAPrivateRepository,
   );
+
   it.effect("refuses requests while the rate limiter is over its limit", () => refusesAFlood);
 });

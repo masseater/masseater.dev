@@ -71,6 +71,7 @@ describe("dueAt", () => {
 
   it("does not ask again before the speaker answers", () => {
     const heard = { ...base.heard, spokeSinceQuestion: false };
+
     expect(dueAt({ ...base, heard }).ask).toBe(false);
   });
 
@@ -81,6 +82,7 @@ describe("dueAt", () => {
 
   it("summarizes as soon as the speaker pauses, without waiting for the interval", () => {
     const heard = { ...base.heard, lastSummaryAt: SUMMARIZED_AT };
+
     expect(dueAt({ ...base, heard }).summarize).toBe(true);
     expect(dueAt({ ...base, heard, interim: "えっと" }).summarize).toBe(false);
   });
@@ -98,6 +100,7 @@ describe("dueAt", () => {
   it("fades a question nobody answered after 15 seconds", () => {
     const heard = { ...base.heard, spokeSinceQuestion: false };
     const asked = { ...base, heard, entries: [SPEECH, QUESTION] };
+
     expect(dueAt({ ...asked, now: ASKED_AT }).stale).toBe(false);
     expect(dueAt({ ...asked, now: STALE }).stale).toBe(true);
     expect(dueAt({ ...asked, now: STALE, typing: "平日" }).stale).toBe(false);

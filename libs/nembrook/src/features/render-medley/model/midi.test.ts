@@ -27,6 +27,7 @@ describe("midi tracks of a plan", () => {
       VOICES,
       Arr.map((voice) => voice.track),
     );
+
     expect(namesOf(tracks)).toStrictEqual([...voices, DRUMS]);
   });
 
@@ -51,6 +52,7 @@ describe("midi tracks of a plan", () => {
         track.events,
         Arr.filter((event) => event.on),
       );
+
       expect(track.events).toHaveLength(opened.length * TWO);
     }
   });
@@ -58,6 +60,7 @@ describe("midi tracks of a plan", () => {
   it("keeps only the track asked for", () => {
     const bass = midiTracks(plan, Option.some("Bass"));
     const drums = midiTracks(plan, Option.some(DRUMS));
+
     expect(namesOf(bass)).toStrictEqual(["Bass"]);
     expect(namesOf(drums)).toStrictEqual([DRUMS]);
   });

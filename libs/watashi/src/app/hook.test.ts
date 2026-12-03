@@ -80,15 +80,20 @@ const sendsCompleteLines = Effect.gen(function* partial() {
   const test = yield* setup;
   yield* append(test, `${lineOf("1")}${lineOf("2")}{"type":"user","uuid":"u3"`);
   yield* stop(test, {});
+
   expect(test.server.text(keyOf())).toBe(`${lineOf("1")}${lineOf("2")}`);
+
   yield* append(test, ',"message":"m3"}\n');
   yield* stop(test, {});
+
   expect(test.server.text(keyOf())).toBe(`${lineOf("1")}${lineOf("2")}${lineOf("3")}`);
   expect(test.server.count("PUT")).toBe(PUT_COUNT);
+
   const authorized = pipe(
     test.server.requests(),
     Arr.every((request) => request.authorization === `Bearer ${TOKEN}`),
   );
+
   expect(authorized).toBe(true);
 }).pipe(Effect.scoped);
 
@@ -98,10 +103,13 @@ const masksSecrets = Effect.gen(function* masks() {
   const line = lineOf("1", ` ${secret}`);
   yield* append(test, line);
   yield* stop(test, {});
+
   expect(test.server.text(keyOf())).toMatch(/\[REDACTED:github-pat\]/u);
   expect(test.server.text(keyOf())).not.toContain(secret);
+
   const query = test.server.firstQuery(keyOf());
   const lineBytes = String(encoder.encode(line).length);
+
   expect([query("redactions"), query("start"), query("end")]).toStrictEqual([
     Option.some("1"),
     Option.some("0"),
@@ -118,6 +126,7 @@ const resumesFromServer = Effect.gen(function* resumes() {
   yield* fs.remove(path.join(test.root, "home", "offsets"), { recursive: true });
   yield* append(test, lineOf("3"));
   yield* stop(test, {});
+
   expect(test.server.text(keyOf())).toBe(`${lineOf("1")}${lineOf("2")}${lineOf("3")}`);
   expect(test.server.count("GET")).toBe(GET_COUNT);
 }).pipe(Effect.scoped);
@@ -127,6 +136,7 @@ const realigns = Effect.gen(function* realign() {
   yield* append(test, lineOf("1"));
   yield* test.server.conflictOnce;
   yield* stop(test, {});
+
   expect(test.server.text(keyOf())).toBe(lineOf("1"));
 }).pipe(Effect.scoped);
 
@@ -139,6 +149,7 @@ const sendsSubagents = Effect.gen(function* subagents() {
   yield* fs.makeDirectory(path.dirname(agent), { recursive: true });
   yield* fs.writeFileString(agent, lineOf("9"));
   yield* stop(test, {});
+
   expect(test.server.text(keyOf(`subagents/${SUBAGENT}`))).toBe(lineOf("9"));
 }).pipe(Effect.scoped);
 
@@ -147,6 +158,7 @@ const addsMetadata = Effect.gen(function* metadata() {
   yield* append(test, lineOf("1"));
   yield* stop(test, { CLAUDE_CODE_REMOTE: "true", CLAUDE_CODE_REMOTE_SESSION_ID: "cse_1" });
   const query = test.server.firstQuery(keyOf());
+
   expect([query("source"), query("cwd"), query("remoteSession")]).toStrictEqual([
     Option.some("claude-code-cloud"),
     Option.some("/home/user"),
@@ -158,6 +170,7 @@ const respectsOptOut = Effect.gen(function* disabled() {
   const test = yield* setup;
   yield* append(test, lineOf("1"));
   yield* stop(test, { WATASHI_SEND_CONVERSATIONS: "0" });
+
   expect(test.server.requests()).toHaveLength(NONE);
 }).pipe(Effect.scoped);
 
@@ -165,6 +178,7 @@ const needsLogin = Effect.gen(function* anonymous() {
   const test = yield* setup;
   yield* append(test, lineOf("1"));
   yield* stop(test, { WATASHI_TOKEN: "" });
+
   expect(test.server.requests()).toHaveLength(NONE);
 }).pipe(Effect.scoped);
 
@@ -173,14 +187,21 @@ layer(nodeServices)("hook stop sends what grew", (it) => {
     "sends only complete lines and leaves a half-written line for later",
     () => sendsCompleteLines,
   );
+
   it.effect("masks secrets before sending", () => masksSecrets);
+
   it.effect(
     "continues from the server's offset when the local record is gone",
     () => resumesFromServer,
   );
+
   it.effect("realigns with the server when the offsets disagree", () => realigns);
+
   it.effect("sends subagent transcripts as their own files", () => sendsSubagents);
+
   it.effect("adds the source, the cwd and the cloud session", () => addsMetadata);
+
   it.effect("does nothing unless sending is allowed", () => respectsOptOut);
+
   it.effect("does nothing without a login", () => needsLogin);
 });

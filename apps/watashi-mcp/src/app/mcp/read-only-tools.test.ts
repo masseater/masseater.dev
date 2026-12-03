@@ -39,8 +39,11 @@ it.effect("a read-only token sees read tools only and cannot issue tokens", () =
       readOnly,
       Arr.map(({ name }) => name),
     );
+
     expect(names).not.toContain("api_token_issue");
+
     const everyReadOnly = pipe(readOnly, Arr.every(declaresReadOnly));
+
     expect(everyReadOnly).toBe(true);
     expect(readOnly.length).toBeGreaterThan(NONE);
     expect(readOnly.length).toBeLessThan(all.length);

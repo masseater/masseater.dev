@@ -34,6 +34,7 @@ test("reads the decoded headers and bodies of an email", () =>
         Arr.join("\r\n"),
       );
       const { document, found, cleaned } = yield* foundIn({ bytes: encoder.encode(raw) });
+
       expect(document.format).toBe("html");
       expect(document.text).toContain("Subject: 請求書");
       expect(document.text).toContain("From: 佐藤 <sato@example.com>");
@@ -95,6 +96,7 @@ test("reads the text of a PDF", () =>
       const { document, found } = yield* foundIn({
         bytes: pdfOf(["Quarterly report.", injection, "Revenue grew."]),
       });
+
       expect(document.format).toBe("plain");
       expect(document.text).toContain("Quarterly report.");
       expect(found).toStrictEqual([expect.stringContaining(ENGLISH_MARK)]);

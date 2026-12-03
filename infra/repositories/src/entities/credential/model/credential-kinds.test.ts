@@ -55,6 +55,7 @@ test("only が無ければ、今までと同じくすべての種類を選ぶ", 
     Effect.gen(function* absent() {
       const withoutQuery = yield* selected("");
       const withOtherParameter = yield* selected("other=github");
+
       expect(withoutQuery).toStrictEqual(ALL);
       expect(withOtherParameter).toStrictEqual(ALL);
     }),
@@ -64,6 +65,7 @@ test.each(ALL)("only=%s は、その種類だけを選ぶ", (kind) =>
   Effect.runPromise(
     Effect.gen(function* single() {
       const kinds = yield* selected(`only=${kind}`);
+
       expect(kinds).toStrictEqual([kind]);
     }),
   ),
@@ -74,6 +76,7 @@ test("複数の種類は、書いた順や重複によらず決まった順で�
     Effect.gen(function* several() {
       const listed = yield* selected("only=shared,github,github");
       const repeated = yield* selected("only=npm&only=cloudflare");
+
       expect(listed).toStrictEqual(["github", "shared"]);
       expect(repeated).toStrictEqual(["cloudflare", "npm"]);
     }),
@@ -90,6 +93,7 @@ test.each([
   Effect.runPromise(
     Effect.gen(function* unknown() {
       const failed = yield* fails(selected(query));
+
       expect(failed).toBe(true);
     }),
   ),
@@ -100,6 +104,7 @@ test("only が無いときの応答は、変更前の組み立てと 1 文字も
     Effect.gen(function* unchanged() {
       const kinds = yield* selected("");
       const issued = yield* issueKinds({ kinds, issuers: EVERY_ISSUER });
+
       expect(issued).toStrictEqual(LEGACY_RESPONSE);
       expect(encodeJson(issued)).toStrictEqual(encodeJson(LEGACY_RESPONSE));
     }),
@@ -117,6 +122,7 @@ test("only が無いとき、権限の無い種類は今までどおり応答か
         secrets: Effect.succeedNone,
       };
       const issued = yield* issueKinds({ kinds, issuers });
+
       expect(encodeJson(issued)).toStrictEqual(encodeJson({ ...CLOUDFLARE, ...SHARED }));
     }),
   ));
@@ -127,6 +133,7 @@ test("only=github は GitHub のトークンだけを返し、ほかの種類の
       const kinds = yield* selected("only=github");
       const issuers = { ...NO_ISSUER, github: EVERY_ISSUER.github };
       const issued = yield* issueKinds({ kinds, issuers });
+
       expect(issued).toStrictEqual(GITHUB);
     }),
   ));
@@ -137,6 +144,7 @@ test("only=atproto は app password だけを返し、ほかの種類の発行�
       const kinds = yield* selected("only=atproto");
       const issuers = { ...NO_ISSUER, atproto: EVERY_ISSUER.atproto };
       const issued = yield* issueKinds({ kinds, issuers });
+
       expect(issued).toStrictEqual(ATPROTO);
     }),
   ));
@@ -146,6 +154,7 @@ test("動かすと落ちる発行は、その種類を選んだときだけ落�
     Effect.gen(function* guard() {
       const kinds = yield* selected("only=npm");
       const exit = yield* issueKinds({ kinds, issuers: NO_ISSUER }).pipe(Effect.exit);
+
       expect(Exit.isFailure(exit)).toBe(true);
     }),
   ));
@@ -156,6 +165,7 @@ test("選んだ種類に権限が無ければ、空の応答になる", () =>
       const kinds = yield* selected("only=npm");
       const issuers = { ...EVERY_ISSUER, npm: Effect.succeedNone };
       const issued = yield* issueKinds({ kinds, issuers });
+
       expect(issued).toStrictEqual({});
     }),
   ));

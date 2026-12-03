@@ -48,11 +48,14 @@ layer(
       ]);
       yield* correct();
       const entries = yield* read(entriesAtom);
+
       expect(entries).toStrictEqual([
         { ...speech(FIRST, "右に文字起こしが出る", "voice"), raw: "右にオゾンコシが出る" },
         speech(SECOND, "手で打った", "typed"),
       ]);
+
       const heard = yield* read(heardAtom);
+
       expect(heard.correctedThrough).toBe(FIRST);
     }),
   );

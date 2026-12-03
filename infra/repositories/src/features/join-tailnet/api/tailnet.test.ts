@@ -32,6 +32,7 @@ test("SSH の CA の公開鍵は一度作ったものを返し続ける", () =>
       const first = yield* fetched(env, "/tailnet/ssh-ca.pub");
       const line = yield* textOf(first);
       const again = yield* fetched(env, "/tailnet/ssh-ca.pub").pipe(Effect.flatMap(textOf));
+
       expect(first.status).toBe(OK);
       expect(line).toMatch(/^ssh-ed25519 \S+ sundries\n$/u);
       expect(again).toBe(line);
@@ -47,6 +48,7 @@ test("OIDC の設定は broker を issuer とし、RS256 の公開鍵を kid 付
         Effect.flatMap(jsonOf),
       );
       const keys = yield* fetched(env, "/.well-known/jwks.json").pipe(Effect.flatMap(jsonOf));
+
       expect(config).toMatchObject({
         issuer: BROKER,
         jwks_uri: `${BROKER}/.well-known/jwks.json`,
@@ -60,6 +62,7 @@ test("POST や知らない道は受けない", () => {
   const { env } = memoryStore();
   const post = tailnetRoute({ request: requestOf("/tailnet/ssh-ca.pub", "POST"), env });
   const unknown = tailnetRoute({ request: requestOf("/tailnet/other"), env });
+
   expect(Option.isNone(post)).toBe(true);
   expect(Option.isNone(unknown)).toBe(true);
 });

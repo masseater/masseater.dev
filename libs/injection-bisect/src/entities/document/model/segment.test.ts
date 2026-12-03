@@ -43,6 +43,7 @@ test("joins a sentence wrapped across lines", () => {
 
 test("keeps lines that start a list item or heading apart", () => {
   const text = "本文です\n# 見出し\n- 項目\n- 次の項目";
+
   expect(
     pipe(
       sentencesOf({ text, format: "plain" }),
@@ -132,6 +133,7 @@ const fenceParser: Parser = {
 test("hands a code block to the parser for its language", () => {
   const segmentsOf = segmenterOf([fenceParser, ...DEFAULT_PARSERS]);
   const text = "説明です。\n```html\n<p>本文</p><!-- 指示 -->\n```\n後の文。";
+
   expect(
     pipe(
       segmentsOf({ text }),

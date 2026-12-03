@@ -69,6 +69,7 @@ test("main の verify の失敗を、実行の URL つきで一度だけ依頼�
         requests,
         Arr.map(({ sender }) => sender),
       );
+
       expect(requests).toHaveLength(ONCE);
       expect(mentionsRun).toBe(true);
       expect(senders).toStrictEqual(["main-red"]);
@@ -84,6 +85,7 @@ test("30 分以内の続く失敗では、同じリポジトリの依頼を重�
       const response = yield* wake({ env, claims: { ...CLAIMS, run_id: "12" }, kind: VERIFY });
       const answer: unknown = yield* Effect.promise(() => response.json());
       const requests = yield* Ref.get(sent);
+
       expect(answer).toStrictEqual({ woken: false });
       expect(requests).toHaveLength(ONCE);
     }),
@@ -97,6 +99,7 @@ test("1 時間たてば、続く失敗をもう一度積む", () =>
       yield* TestClock.adjust(AN_HOUR);
       yield* wake({ env, claims: { ...CLAIMS, run_id: "12" }, kind: VERIFY });
       const requests = yield* Ref.get(sent);
+
       expect(requests).toHaveLength(TWICE);
     }),
   ));
@@ -106,6 +109,7 @@ test("verify と daily と publish 以外のワークフローは依頼に積ま
     ...CLAIMS,
     workflow_ref: "masseater/ecosystems/.github/workflows/cache.yml@refs/heads/main",
   };
+
   expect(Option.isNone(kindOf(cache))).toBe(true);
 });
 
@@ -134,6 +138,7 @@ test("publish の失敗は publish の依頼として積み、verify の依頼�
             sender === "publish-red" && Str.includes("publish が失敗した")(text),
         ),
       );
+
       expect(senders).toStrictEqual(["main-red", "publish-red"]);
       expect(mentionsPublish).toBe(true);
     }),
@@ -154,6 +159,7 @@ test("daily の失敗は daily の依頼として、実行の URL つきで積�
           requests,
           Arr.every(({ text }) => Str.includes(part)(text)),
         );
+
       expect(senders).toStrictEqual(["daily-red"]);
       expect(mentions("daily が失敗した")).toBe(true);
       expect(mentions("https://github.com/masseater/ecosystems/actions/runs/11")).toBe(true);
@@ -173,6 +179,7 @@ test("daily の依頼は 12 時間は重ねず、たてばもう一度積む", (
       yield* wake({ env, claims: { ...DAILY_CLAIMS, run_id: "13" }, kind: DAILY });
       const answer = yield* woken(again);
       const requests = yield* Ref.get(sent);
+
       expect(answer).toStrictEqual({ woken: false });
       expect(requests).toHaveLength(TWICE);
     }),
@@ -185,6 +192,7 @@ test("verify の依頼の直後でも、daily の依頼は積む", () =>
       yield* wake({ env, claims: CLAIMS, kind: VERIFY });
       yield* wake({ env, claims: DAILY_CLAIMS, kind: DAILY });
       const requests = yield* Ref.get(sent);
+
       expect(requests).toHaveLength(TWICE);
     }),
   ));
@@ -208,6 +216,7 @@ test("verify の失敗の依頼には、直前にキューが入れた PR の一
           requests,
           Arr.every(({ text }) => Str.includes(part)(text)),
         );
+
       expect(mentions("#7 first change (aaa)")).toBe(true);
       expect(mentions("#8 second change (bbb)")).toBe(true);
     }),

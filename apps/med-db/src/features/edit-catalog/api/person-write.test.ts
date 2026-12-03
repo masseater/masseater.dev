@@ -125,8 +125,11 @@ it.effect("mergePeople は消す側の担当と名前と別名義を残す側へ
   Effect.gen(function* movesEverything() {
     const ids = yield* seedPeople;
     const merged = yield* mergeOf(ids);
+
     expect(merged.id).toBe(ids.targetId);
+
     const after = yield* stored;
+
     expect(after).toStrictEqual(MERGED);
   }).pipe(withCatalog),
 );
@@ -139,6 +142,7 @@ it.effect("mergePeople は別名義の追加を D1 が拒むと、担当を移�
       Effect.flip,
     );
     const after = yield* stored;
+
     expect(after).toStrictEqual(SEEDED);
   }).pipe(withCatalog),
 );
@@ -148,6 +152,7 @@ it.effect("mergePeople は消す側の削除を D1 が拒むと、担当も別�
     const ids = yield* seedPeople;
     yield* mergeOf(ids).pipe(whileRejecting({ event: "DELETE", table: "person" }), Effect.flip);
     const after = yield* stored;
+
     expect(after).toStrictEqual(SEEDED);
   }).pipe(withCatalog),
 );
@@ -162,9 +167,12 @@ it.effect("mergePeople は同じ人どうしや居ない人を指すと失敗し
       sourceId: ids.sourceId,
       targetId: UNKNOWN_PERSON_ID,
     }).pipe(Effect.flip);
+
     expect(same.message).toBe(SAME_PERSON);
     expect(missing.message).toBe(PERSON_MISSING);
+
     const after = yield* stored;
+
     expect(after).toStrictEqual(SEEDED);
   }).pipe(withCatalog),
 );

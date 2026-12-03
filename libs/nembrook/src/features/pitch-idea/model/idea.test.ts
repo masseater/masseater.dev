@@ -13,6 +13,7 @@ const PARTS = [
 describe("an idea turned into a candidate", () => {
   it("stacks the named songs over the first one's chords", () => {
     const idea = ideaOf({ text: TEXT, answer: { kind: "stack", parts: PARTS }, library });
+
     expect(idea).toMatchObject({
       text: TEXT,
       kind: "stack",
@@ -28,6 +29,7 @@ describe("an idea turned into a candidate", () => {
 
   it("joins two songs with the shift that keeps the key", () => {
     const idea = ideaOf({ text: TEXT, answer: { kind: "join", parts: PARTS }, library });
+
     expect(idea).toMatchObject({
       kind: "join",
       from: { key: "first", bar: 8 },
@@ -41,6 +43,7 @@ describe("an idea turned into a candidate", () => {
       { key: "first", seconds: 16 },
       { key: "missing", seconds: 16 },
     ];
+
     expect(
       ideaOf({ text: TEXT, answer: { kind: "stack", parts: unknown }, library }),
     ).toStrictEqual({ text: TEXT, kind: "text" });

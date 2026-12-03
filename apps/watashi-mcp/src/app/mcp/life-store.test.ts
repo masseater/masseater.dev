@@ -50,6 +50,7 @@ it.effect("初めての kind と指標を登録して知らせる", () =>
     Effect.gen(function* registersVocabulary() {
       yield* resetDatabase;
       const result = yield* writeLife(writer)([drinkingNight]);
+
       expect(result.written).toHaveLength(FIRST_REVISION);
       expect(typesOf(result.notices)).toStrictEqual(["new_kind", "new_metric", "new_metric"]);
     }),
@@ -61,6 +62,7 @@ it.effect("書いた出来事を日付の精度つきで読める", () =>
     Effect.gen(function* readsWithPrecision() {
       const ref = yield* writeNight;
       const read = yield* routeLifeRead({ record: "life_event", people: ["田中"] });
+
       expect(read).toMatchObject({
         total: FIRST_REVISION,
         items: [{ ref, source: "said", at: { date: NIGHT, precision: "day" } }],
@@ -75,9 +77,12 @@ it.effect("直した値と、前のリビジョンに戻した値で集計する
       const ref = yield* writeNight;
       yield* writeLife(writer)([{ ref, values: { drinks: FIXED_DRINKS, yen: YEN } }]);
       const fixed = yield* drinksOnNight;
+
       expect(fixed).toMatchObject({ total: FIXED_DRINKS });
+
       yield* writeLife(writer)([{ ref, restoreTo: FIRST_REVISION }]);
       const restored = yield* drinksOnNight;
+
       expect(restored).toMatchObject({ total: ALL_DRINKS });
     }),
   ),
@@ -91,8 +96,11 @@ it.effect("取り消した記録は一覧から消え、リビジョンには残
       yield* writeLife(writer)([{ ref, restoreTo: FIRST_REVISION }]);
       yield* writeLife(writer)([{ ref, retract: true, reason: "書き間違い" }]);
       const listed = yield* routeLifeRead({ record: "life_event" });
+
       expect(listed).toMatchObject({ total: 0 });
+
       const history = yield* routeLifeRead({ ref, revisions: true });
+
       expect(history["revisions"]).toHaveLength(REVISIONS_AFTER_RETRACT);
     }),
   ),
@@ -125,6 +133,7 @@ it.effect("valuesSchema に合わない値は書けない", () =>
           },
         ]),
       );
+
       expect(failure).toMatchObject({ _tag: "InvalidRecord" });
     }),
   ),
@@ -139,12 +148,15 @@ it.effect("新しい事実は同じ topic の今の事実を終わらせる", ()
       yield* resetDatabase;
       yield* writeLife(writer)([home("池袋に住んでいる", "2020-04")]);
       const moved = yield* writeLife(writer)([home("新宿に住んでいる", "2024-04")]);
+
       expect(typesOf(moved.notices)).toContain("replaced");
+
       const past = yield* routeLifeRead({
         record: "profile_fact",
         topics: ["住まい"],
         asOf: "2022-06",
       });
+
       expect(past).toMatchObject({ total: 1, items: [{ statement: "池袋に住んでいる" }] });
     }),
   ),
@@ -158,6 +170,7 @@ it.effect("同じ作品は更新として扱う", () =>
       yield* resetDatabase;
       const first = yield* writeLife(writer)([{ ...book, status: "doing" }]);
       const second = yield* writeLife(writer)([{ ...book, status: "done" }]);
+
       expect(second.written).toStrictEqual(first.written);
       expect(typesOf(second.notices)).toContain("updated_existing");
     }),
@@ -171,8 +184,11 @@ it.effect("作品の種類に無い ID は書けない", () =>
       const failure = yield* Effect.flip(
         writeLife(writer)([{ ...book, ids: { steamAppId: "570" } }]),
       );
+
       expect(failure).toMatchObject({ _tag: "InvalidRecord" });
+
       const written = yield* writeLife(writer)([{ ...book, ids: { isbn: "9784152098702" } }]);
+
       expect(written.written).toHaveLength(FIRST_REVISION);
     }),
   ),

@@ -28,17 +28,20 @@ describe("the look-ahead limiter", () => {
     const spiked = flat(QUIET);
     spiked[SPIKE_AT] = SPIKE;
     const [left, right] = limit([spiked, flat(LOUD)], SETTINGS);
+
     expect(peakOf(left)).toBeLessThanOrEqual(SETTINGS.ceiling + TOLERANCE);
     expect(peakOf(right)).toBeLessThanOrEqual(SETTINGS.ceiling + TOLERANCE);
   });
 
   it("only applies the make-up gain when nothing reaches the ceiling", () => {
     const [left] = limit([flat(QUIET), flat(QUIET)], SETTINGS);
+
     expect(left[LENGTH - SPIKE]).toBeCloseTo(QUIET * SETTINGS.gain, DIGITS);
   });
 
   it("keeps the length of the signal", () => {
     const [left, right] = limit([flat(LOUD), flat(LOUD)], MASTER_LIMITER);
+
     expect(left).toHaveLength(LENGTH);
     expect(right).toHaveLength(LENGTH);
   });

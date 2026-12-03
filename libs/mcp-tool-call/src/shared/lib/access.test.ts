@@ -65,6 +65,7 @@ const acceptsSigned = Effect.fn("acceptsSigned")(function* acceptsSigned(claims:
 it.effect("このアプリの aud とチームの issuer で署名された JWT を通す", () =>
   Effect.gen(function* valid() {
     const accepted = yield* acceptsSigned(VALID);
+
     expect(accepted).toBe(true);
   }),
 );
@@ -73,6 +74,7 @@ it.effect("JWT の無いリクエストを拒む", () =>
   Effect.gen(function* missing() {
     const { keys } = yield* signer;
     const accepted = yield* accepts(keys, Option.none());
+
     expect(accepted).toBe(false);
   }),
 );
@@ -85,6 +87,7 @@ it.effect("ほかの Access アプリの aud、ほかのチームの issuer、�
       issuer: "https://other.cloudflareaccess.com",
     });
     const expired = yield* acceptsSigned({ ...VALID, expiresIn: "-1m" });
+
     expect([otherAudience, otherIssuer, expired]).toStrictEqual([false, false, false]);
   }),
 );
@@ -95,6 +98,7 @@ it.effect("別の鍵で署名された JWT を拒む", () =>
     const other = yield* signer;
     const token = yield* Effect.promise(() => other.sign(VALID));
     const accepted = yield* accepts(keys, Option.some(token));
+
     expect(accepted).toBe(false);
   }),
 );

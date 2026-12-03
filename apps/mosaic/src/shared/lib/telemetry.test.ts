@@ -35,6 +35,7 @@ layer(Layer.empty)("ページを離れるときのスパンの送信", (it) => {
       );
       yield* Effect.promise(() => runtime.dispose());
       const sent = MutableRef.get(keepalives);
+
       expect(Arr.isReadonlyArrayNonEmpty(sent)).toBe(true);
       expect(sent).toStrictEqual(
         pipe(

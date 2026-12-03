@@ -37,11 +37,13 @@ const names = (entries: readonly Ranked[]): readonly string[] =>
 describe("rank", () => {
   it("YouTube の再生数順に並べ、値の無い曲は外す", () => {
     const ranked = rank({ entries: totals(rows), sort: "youtube", kind: "all", query: "" });
+
     expect(names(ranked)).toStrictEqual(["B", "A", "C", "D"]);
   });
 
   it("YouTube が多い順と、ニコニコが多い順の両方に並べられる", () => {
     const entries = totals(rows);
+
     expect(names(rank({ entries, sort: "youtube-lead", kind: "all", query: "" }))).toStrictEqual([
       "B",
       "C",
@@ -56,6 +58,7 @@ describe("rank", () => {
 
   it("オリジナルだけに絞り、曲名か作者で探せる", () => {
     const entries = totals(rows);
+
     expect(names(rank({ entries, sort: "nico", kind: "original", query: "" }))).toStrictEqual([
       "A",
       "B",
@@ -88,6 +91,7 @@ describe("growth", () => {
       end: day("[[2, 900000]]"),
     });
     const entries = growth({ rows, nico, youtube });
+
     expect(names(rank({ entries, sort: "nico", kind: "all", query: "" }))).toStrictEqual([
       "A",
       "B",

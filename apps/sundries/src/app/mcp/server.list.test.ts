@@ -46,6 +46,7 @@ it.effect("the sundries server answers requests with its skills attached", () =>
   Effect.gen(function* sundries() {
     const bindings = yield* unbound;
     const { status } = yield* listed(sundriesFactory(() => registerTools(bindings)));
+
     expect(status).toBe(OK);
   }),
 );
@@ -58,6 +59,7 @@ it.effect("the server serves the credential tools that threads call", () =>
       ["get_access_token", "join_tailnet"],
       (name) => !Str.includes(`"${name}"`)(text),
     );
+
     expect(missing).toStrictEqual([]);
   }),
 );

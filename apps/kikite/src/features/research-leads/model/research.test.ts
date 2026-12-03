@@ -41,8 +41,11 @@ layer(
       yield* research();
       yield* research();
       const leads = yield* read(leadsAtom);
+
       expect(leads).toStrictEqual([LEAD]);
+
       const researched = pipe(MutableRef.get(sent), Arr.filter(Str.endsWith("/api/research")));
+
       expect(researched).toHaveLength(ONCE);
     }),
   );

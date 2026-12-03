@@ -28,6 +28,7 @@ describe("groupProblems", () => {
       problem({ path: "/b/", text: OTHER_TEXT, width: TABLET }),
       problem({ path: "/b/", scheme: "dark" }),
     ]);
+
     expect(groups).toHaveLength(ONE_GROUP);
     expect(
       pipe(
@@ -45,6 +46,7 @@ describe("groupProblems", () => {
 
   it("keeps the same problem in another state apart", () => {
     const groups = groupProblems([problem({}), problem({ state: "with the navigation open" })]);
+
     expect(groups).toHaveLength(TWO_GROUPS);
   });
 });
@@ -55,6 +57,7 @@ describe("detailOf", () => {
       problem({}),
       problem({ path: "/b/", width: TABLET, scheme: "dark" }),
     ]);
+
     expect(pipe(groups, Arr.map(detailOf))).toStrictEqual([
       `at rest: ${WIDE_TEXT} at 375/768px dark/light, first on /a/ (+1 pages)`,
     ]);

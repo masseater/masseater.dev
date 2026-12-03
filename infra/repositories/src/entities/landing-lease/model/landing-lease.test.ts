@@ -32,6 +32,7 @@ test("a second landing of the same repository is skipped while the first one hol
       const second = yield* whileLeased(leasing, Effect.succeed(DONE));
       yield* Deferred.succeed(gate.finish, true);
       const firstResult = yield* Fiber.join(first);
+
       expect(second).toStrictEqual(Option.none());
       expect(firstResult).toStrictEqual(Option.some(DONE));
     }),
@@ -44,6 +45,7 @@ test("a finished landing hands the lease to the next one", () =>
       const leasing = { env, repositoryId: REPOSITORY };
       yield* whileLeased(leasing, Effect.void);
       const next = yield* whileLeased(leasing, Effect.succeed(DONE));
+
       expect(next).toStrictEqual(Option.some(DONE));
     }),
   ));
@@ -58,6 +60,7 @@ test("a lease left by a landing that never released it expires", () =>
       const blocked = yield* whileLeased(leasing, Effect.succeed(DONE));
       yield* TestClock.adjust(PAST_LEASE);
       const taken = yield* whileLeased(leasing, Effect.succeed(DONE));
+
       expect(blocked).toStrictEqual(Option.none());
       expect(taken).toStrictEqual(Option.some(DONE));
     }),

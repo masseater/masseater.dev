@@ -111,7 +111,7 @@ const lidPart = (scene: Scene, layer: Layer, side: EyeSide): Part => {
     cell: CELL.lid,
     first: FACE,
     second: Branch.pick(shadow, selectorOf(side), PART_DEFAULTS.second),
-    deform: (at) => {
+    deform: (at): void => {
       const dy = eye.lidDy(lift.copy(at));
       eye.group.apply(at.set(at.x, at.y + dy));
     },
@@ -138,7 +138,7 @@ const browPart = (scene: Scene, layer: Layer, side: EyeSide): Part => {
   return {
     ...PART_DEFAULTS,
     cell: CELL.brow,
-    deform: (at) => {
+    deform: (at): void => {
       const { face } = scene;
       const angle = face.browAngle * turn * BROW.turn;
       const lx = at.x - group.anchorX;
@@ -165,7 +165,7 @@ const eyeFollowPart = (scene: Scene, first: Selector): Part => {
     ...PART_DEFAULTS,
     cell: FOLLOW.cell,
     first,
-    deform: (at) => {
+    deform: (at): void => {
       const weight = Num.sstep(centerX - FOLLOW.blend, centerX + FOLLOW.blend, at.x);
       scene.eyes.R.group.apply(right.copy(at));
       scene.eyes.L.group.apply(left.copy(at));

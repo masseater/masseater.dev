@@ -38,6 +38,7 @@ test("broker の鍵で署名した、Tailscale 向けの id token と SSH の証
       const env = tailnetEnv();
       const result = yield* joinTailnet(USER_KEY)(env);
       const subject = yield* verified(env, result.idToken);
+
       expect(subject).toBe("sundries");
       expect(result.clientId).toBe(`${CLIENT_ID}?ephemeral=true&preauthorized=true`);
       expect(result.tags).toStrictEqual(["tag:agent"]);
@@ -50,6 +51,7 @@ test("公開鍵が文字列でなければ断る", () =>
   Effect.runPromise(
     Effect.gen(function* refused() {
       const refusal = yield* fails(joinTailnet(NOT_A_KEY)(tailnetEnv()));
+
       expect(refusal).toBe(true);
     }),
   ));
@@ -58,6 +60,7 @@ test("tailnet のスタックが当たっていなければ断る", () =>
   Effect.runPromise(
     Effect.gen(function* unconfigured() {
       const refusal = yield* fails(joinTailnet(USER_KEY)(memoryStore().env));
+
       expect(refusal).toBe(true);
     }),
   ));

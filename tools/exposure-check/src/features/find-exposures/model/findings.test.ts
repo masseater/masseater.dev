@@ -113,6 +113,7 @@ test("Access の背後のホストを、Access のアプリと同じホストか
     planProbes({ inventory: base, surface: seen, nonce: NONCE }),
     Arr.map((probe) => `${probe.method} ${probe.url}`),
   );
+
   expect(planned).toStrictEqual([
     "GET https://kikite.masseater.dev/",
     "POST https://kikite.masseater.dev/",
@@ -128,6 +129,7 @@ test("認証なしで中身を返すホストを見つける", () => {
     override: (probe) =>
       Option.liftPredicate(OPEN, () => probe.url === `https://kikite.masseater.dev/${NONCE}`),
   });
+
   expect(leaking).toStrictEqual(["open-host:kikite.masseater.dev"]);
 });
 
@@ -143,6 +145,7 @@ test("消えた Access のアプリを、前に見たホストの記録から見
     remembered: seen,
     answers: { access: OPEN },
   });
+
   expect(removed).toStrictEqual([
     "access-missing:kikite.masseater.dev",
     "open-host:kikite.masseater.dev",
@@ -159,6 +162,7 @@ test("DNS ごと消えたホストは開いていると数えない", () => {
     ),
     records: [],
   };
+
   expect(found({ inventory: gone, remembered: seen, answers: { access: GONE } })).toStrictEqual([]);
 });
 
@@ -168,6 +172,7 @@ test("Access の背後の Worker の別の入口を見つける", () => {
     scripts: [{ name: "kikite", workersDev: true, previews: true, storage: [], tags: [] }],
     routes: [{ pattern: "kikite.example.com/*", script: "kikite" }],
   };
+
   expect(found({ inventory: exposed })).toStrictEqual([
     "preview-urls:kikite",
     "unprotected-entrypoint:kikite.example.com/*",
@@ -183,6 +188,7 @@ test("外から届く Worker が Access の背後と同じ D1 を持つと見つ
       { name: "site", workersDev: false, previews: false, storage: ["d1:private"], tags: [] },
     ],
   };
+
   expect(found({ inventory: sharing })).toStrictEqual(["shared-storage:site/d1:private"]);
 });
 
@@ -205,6 +211,7 @@ const loosened = (app: Inventory["apps"][number]): Inventory["apps"][number] =>
 
 test("持ち主以外を通すポリシーと、認証を外したパスを見つける", () => {
   const loose: Inventory = { ...base, apps: pipe(base.apps, Arr.map(loosened)) };
+
   expect(found({ inventory: loose })).toStrictEqual([
     "access-override:kikite/api/*",
     "access-policy:kikite/anyone",
@@ -223,6 +230,7 @@ test("公開の R2・プロキシを通らない DNS・守られないトンネ�
     pages: [{ name: "kikite-pages", domains: ["kikite.masseater.dev"] }],
     repositories: [{ id: "1", name: "owner/secret", private: false }],
   };
+
   expect(found({ inventory: leaky, remembered: seen })).toStrictEqual([
     "dns-only:kikite.masseater.dev",
     "pages:kikite-pages",
@@ -237,6 +245,7 @@ test("持ち主が公開したリポジトリは、private だった記録があ
     ...base,
     repositories: [{ id: "1481248095", name: "owner/yogoto", private: false }],
   };
+
   expect(
     found({ inventory: published, remembered: { ...seen, repositories: ["1481248095"] } }),
   ).toStrictEqual([]);
@@ -247,6 +256,7 @@ test("Access の無い知らないホストに付けた R2 を報告する", () 
     ...base,
     buckets: [{ name: "drafts", devUrl: false, customDomains: ["new.masseater.dev"] }],
   };
+
   expect(found({ inventory: unknown })).toStrictEqual(["public-bucket:drafts"]);
 });
 
@@ -269,6 +279,7 @@ test("同じ stack の Worker が公開と宣言した R2 と、Access の背後
       { name: "stray", devUrl: false, customDomains: ["blog.masseater.dev"] },
     ],
   };
+
   expect(found({ inventory: sites })).toStrictEqual(["public-bucket:stray"]);
 });
 

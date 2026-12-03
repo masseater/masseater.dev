@@ -85,6 +85,7 @@ it.effect("曲を動画ごとに登録し、出典の違う同名曲は別の曲
   Effect.gen(function* fillsParts() {
     yield* seed;
     const result = yield* imported(ALL);
+
     expect(result.remaining).toBe(NONE);
     expect(
       pipe(
@@ -95,6 +96,7 @@ it.effect("曲を動画ごとに登録し、出典の違う同名曲は別の曲
       ["sm100", THIRD],
       ["sm200", SECOND],
     ]);
+
     const rows = yield* fromCatalog((db) =>
       db.query.part.findMany({
         where: { videoId: FIRST },
@@ -102,6 +104,7 @@ it.effect("曲を動画ごとに登録し、出典の違う同名曲は別の曲
         orderBy: { position: "asc" },
       }),
     );
+
     expect(pipe(rows, Arr.map(described))).toStrictEqual([
       [FIRST, "曲 A", "出典: ゲーム『A』BGM"],
       [SECOND, "曲 A", "出典: カバー曲 / 誰か"],
@@ -114,11 +117,16 @@ it.effect("件数を分けて何度でも呼べる", () =>
   Effect.gen(function* isRepeatable() {
     yield* seed;
     const first = yield* imported(ONE_VIDEO);
+
     expect(first.imported).toHaveLength(ONE_VIDEO);
     expect(first.remaining).toBe(ONE_VIDEO);
+
     const rest = yield* imported(ALL);
+
     expect(rest.remaining).toBe(NONE);
+
     const again = yield* imported(ALL);
+
     expect(again.imported).toStrictEqual([]);
   }).pipe(withCatalog),
 );
@@ -128,8 +136,11 @@ it.effect("パートのある動画には触らず、同じ曲を二重に作ら
     yield* seed;
     yield* imported(ALL);
     const kept = yield* fromCatalog((db) => db.query.part.findMany({ where: { videoId: THIRD } }));
+
     expect(kept).toHaveLength(ONE_VIDEO);
+
     const songs = yield* fromCatalog((db) => db.query.song.findMany({ where: { title: "曲 B" } }));
+
     expect(songs).toHaveLength(ONE_VIDEO);
   }).pipe(withCatalog),
 );

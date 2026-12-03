@@ -71,6 +71,7 @@ test("alchemy が Vite を通さずに束ねた Worker が起動して応答す�
     Effect.gen(function* startWorker() {
       const miniflare = yield* started;
       const status = yield* fetched(miniflare);
+
       expect(status).toBe(OK);
     }).pipe(Effect.scoped),
   ),

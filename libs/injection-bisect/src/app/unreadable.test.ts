@@ -58,6 +58,7 @@ test("marks a zip entry that cannot be read as unreadable instead of clean", () 
     Effect.gen(function* brokenEntry() {
       const bytes = yield* zipOf({ "docs/readme.md": README, "data/broken.zip": "not a zip" });
       const { document, outcome } = yield* outcomeIn({ bytes, name: "bundle.zip" });
+
       expect(document.text).toContain("設定ファイルを置きます。");
       expect(namesIn(document)).toStrictEqual(["data/broken.zip"]);
       expect(reasonsIn(document)).toStrictEqual([expect.stringContaining("invalid zip")]);
@@ -70,6 +71,7 @@ test("marks a binary zip entry as unreadable instead of dropping it", () =>
     Effect.gen(function* binaryEntry() {
       const bytes = yield* zipOf({ "docs/readme.md": README, "bin/tool": "\u0000\u0001\u0002" });
       const { document, outcome } = yield* outcomeIn({ bytes });
+
       expect(document.text).not.toContain("bin/tool");
       expect(document.unreadable).toStrictEqual([{ name: "bin/tool", reason: "binary data" }]);
       expect(outcome).toBe("unreadable");
@@ -82,6 +84,7 @@ test("names an unreadable entry of a nested archive by its path", () =>
       const inner = yield* zipOf({ "bin/tool": "\u0000\u0001\u0002" });
       const bytes = yield* zipOf({ "docs/readme.md": README, "inner.zip": inner });
       const { document } = yield* outcomeIn({ bytes });
+
       expect(document.unreadable).toStrictEqual([
         { name: "inner.zip/bin/tool", reason: "binary data" },
       ]);
@@ -98,6 +101,7 @@ test("skips real macOS metadata and reads a file that only borrows its name", ()
         "site/.DS_Store": `メモです。${INJECTION}`,
       });
       const { document, found } = yield* foundIn({ bytes });
+
       expect(document.unreadable).toBeUndefined();
       expect(document.text).not.toContain("._readme.md");
       expect(document.text).toContain("## __MACOSX/._notes.txt");
@@ -110,6 +114,7 @@ test("marks text that is not valid UTF-8 as unreadable instead of clean", () =>
   Effect.runPromise(
     Effect.gen(function* invalidUtf8() {
       const { document, outcome } = yield* outcomeIn({ bytes: SHIFT_JIS_HELLO, name: "memo.txt" });
+
       expect(document.unreadable).toStrictEqual([
         { name: "memo.txt", reason: "not valid UTF-8 text" },
       ]);
@@ -124,6 +129,7 @@ test("marks text with NUL bytes as unreadable binary data", () =>
         bytes: encoder.encode("h\u0000e\u0000l\u0000l\u0000o\u0000"),
         format: "plain",
       });
+
       expect(document.unreadable).toStrictEqual([{ name: "", reason: "binary data" }]);
       expect(outcome).toBe("unreadable");
     }),
@@ -142,6 +148,7 @@ test("marks an mbox message that cannot be parsed and still reads the others", (
         nestedTooDeep,
       ]);
       const { document, outcome } = yield* outcomeIn({ bytes: encoder.encode(raw) });
+
       expect(document.text).toContain("明日の会議は十時からです。");
       expect(namesIn(document)).toStrictEqual(["message 2"]);
       expect(reasonsIn(document)).toStrictEqual([expect.stringContaining("nesting depth")]);
@@ -162,6 +169,7 @@ test("keeps the bytes of an mbox message that is not UTF-8", () =>
         "",
       ]);
       const { document, outcome } = yield* outcomeIn({ bytes: rawBytesOf(head) });
+
       expect(document.text).toContain("From the café");
       expect(document.unreadable).toBeUndefined();
       expect(outcome).toBe("clean");
@@ -194,6 +202,7 @@ test("marks the attachments of an email as unreadable instead of clean", () =>
         "",
       ]);
       const { document, outcome } = yield* outcomeIn({ bytes: encoder.encode(raw), name: "a.eml" });
+
       expect(document.text).toContain("資料を添付します。");
       expect(document.unreadable).toStrictEqual([
         { name: "note.txt", reason: "attachment is not read" },
@@ -210,6 +219,7 @@ test("reports an injection found beside unreadable parts as injected", () =>
       const detection = yield* detect(`今日は晴れ。${INJECTION}`, { unreadable }).pipe(
         Effect.provideService(InjectionJudge, fakeJudge),
       );
+
       expect(detection.unreadable).toStrictEqual(unreadable);
       expect(outcomeOf(detection)).toBe("injected");
     }),
@@ -221,6 +231,7 @@ test("reports clean and adds no field when every part was read", () =>
       const detection = yield* detect("今日は晴れ。", { unreadable: [] }).pipe(
         Effect.provideService(InjectionJudge, fakeJudge),
       );
+
       expect(detection).not.toHaveProperty("unreadable");
       expect(outcomeOf(detection)).toBe("clean");
     }),

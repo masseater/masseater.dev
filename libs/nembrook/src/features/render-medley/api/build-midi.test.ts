@@ -49,6 +49,7 @@ describe("the midi file written from a plan", () => {
       Option.map((note) => Math.round(note.start * TICKS_PER_STEP)),
     );
     const written = opensOf("Lead", LEAD);
+
     expect(Option.fromNullishOr(written.at(LAST))).toStrictEqual(expected);
   });
 
@@ -62,6 +63,7 @@ describe("the midi file written from a plan", () => {
       stem.tracks,
       Arr.map((track) => track.name),
     );
+
     expect(names).toStrictEqual(["medley", "Pad", "sync"]);
   });
 });

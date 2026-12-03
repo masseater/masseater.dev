@@ -15,6 +15,7 @@ test("再生すると段階の順に、根から下流へ遅れて止まる", ()
 
 test("押したところから下流だけが止まる", () => {
   const state = clicked("windows")({ status: "running" });
+
   expect(state).toStrictEqual({ status: "stopped", origin: "windows", round: 1 });
   expect(stopDelays(state)).toStrictEqual({ windows: 0, hospital: 600 });
 });
@@ -32,7 +33,9 @@ test("もう一度再生すると回が進む", () => {
 
 test("見えたときの再生は、まだ動いているときだけ始まる", () => {
   expect(started({ status: "running" })).toStrictEqual({ status: "playing", round: 1 });
+
   const stopped = { status: "stopped", origin: "asahi", round: 2 } as const;
+
   expect(started(stopped)).toBe(stopped);
 });
 

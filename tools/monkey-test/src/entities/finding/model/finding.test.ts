@@ -10,6 +10,7 @@ describe("finding", () => {
   it("puts a finding on one line and cuts a long detail", () => {
     const detail = `first\n  second ${pipe("x", Str.repeat(LONG_DETAIL))}`;
     const found = findingOf({ kind: "cli-crash", target: "y8", detail });
+
     expect(lineOf(found)).not.toContain("\n");
     expect(found.detail).toHaveLength(MAX_LINE_DETAIL);
   });
@@ -20,6 +21,7 @@ describe("finding", () => {
       { kind: "cli-hang", target: "a", detail: "one" },
       { kind: "cli-hang", target: "b", detail: "one" },
     ]);
+
     expect(
       pipe(
         sorted,

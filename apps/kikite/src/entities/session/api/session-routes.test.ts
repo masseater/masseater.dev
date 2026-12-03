@@ -65,7 +65,9 @@ describe("sessions", () => {
     Effect.gen(function* test() {
       yield* save(recordWith(["最初"], Option.none()));
       const saved = yield* save(recordWith(["最初", "次"], Option.some("聞き手")));
+
       expect(saved.status).toBe(OK);
+
       const stored = yield* call(`/api/sessions/${ID}`).pipe(
         Effect.flatMap(textOf),
         Effect.flatMap(decodeRecord),
@@ -74,7 +76,9 @@ describe("sessions", () => {
         stored.entries,
         Arr.map(({ id }) => id),
       );
+
       expect(ids).toStrictEqual([FIRST, SECOND]);
+
       const listed = yield* call("/api/sessions").pipe(
         Effect.flatMap(textOf),
         Effect.flatMap(decodeListing),
@@ -83,6 +87,7 @@ describe("sessions", () => {
         listed,
         Arr.map(({ id, theme, entries }) => ({ id, theme, entries })),
       );
+
       expect(rows).toStrictEqual([{ id: ID, theme: "聞き手", entries: TWO_ENTRIES }]);
     }),
   );
@@ -90,13 +95,17 @@ describe("sessions", () => {
   it.effect("refuses a body that is not a session record", () =>
     Effect.gen(function* test() {
       const refused = yield* put(ID, '{"entries":[{"kind":"chapter"}]}');
+
       expect(refused.status).toBe(BAD_REQUEST);
     }),
   );
+});
 
+describe("sessions, continued", () => {
   it.effect("refuses an id that is not a uuid", () =>
     Effect.gen(function* test() {
       const refused = yield* call("/api/sessions/..%2Fetc");
+
       expect(refused.status).toBe(BAD_REQUEST);
     }),
   );
@@ -104,6 +113,7 @@ describe("sessions", () => {
   it.effect("answers not found for a session that was never saved", () =>
     Effect.gen(function* test() {
       const missing = yield* call(`/api/sessions/${ID}`);
+
       expect(missing.status).toBe(NOT_FOUND);
     }),
   );
@@ -118,6 +128,7 @@ describe("session export", () => {
         Effect.flatMap(textOf),
         Effect.flatMap(decodeExport),
       );
+
       expect(exported).toStrictEqual([{ id: ID, record }]);
     }),
   );

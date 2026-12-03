@@ -95,8 +95,11 @@ it("a bump that only another importer reaches leaves this importer unchanged", (
     Effect.gen(function* checking() {
       const bumped = lockText({ leaf: "2.0.0" });
       const aSame = yield* same(BASE, bumped, "apps/a");
+
       expect(aSame).toBe(true);
+
       const bSame = yield* same(BASE, bumped, "apps/b");
+
       expect(bSame).toBe(false);
     }),
   ));
@@ -106,8 +109,11 @@ it("a bump of a transitive dependency changes the importers that reach it", () =
     Effect.gen(function* checking() {
       const bumped = lockText({ deep: "1.0.1" });
       const aSame = yield* same(BASE, bumped, "apps/a");
+
       expect(aSame).toBe(false);
+
       const bSame = yield* same(BASE, bumped, "apps/b");
+
       expect(bSame).toBe(true);
     }),
   ));
@@ -116,6 +122,7 @@ it("an importer missing from both lockfiles counts as unchanged", () =>
   run(
     Effect.gen(function* checking() {
       const noneSame = yield* same(BASE, BASE, "apps/none");
+
       expect(noneSame).toBe(true);
     }),
   ));
@@ -125,6 +132,7 @@ it("a change in the overrides changes every importer", () =>
     Effect.gen(function* checking() {
       const overridden = lockText({ overrides: "\n  left: 2.0.0" });
       const aSame = yield* same(BASE, overridden, "apps/a");
+
       expect(aSame).toBe(false);
     }),
   ));

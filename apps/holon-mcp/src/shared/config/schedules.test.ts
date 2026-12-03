@@ -9,6 +9,7 @@ const decode = Schema.decodeUnknownEffect(Schema.Array(ScheduleFields));
 it.effect("定義はすべて、cron と時間帯と id の形を満たす", () =>
   Effect.gen(function* decoded() {
     const found = yield* decode(SCHEDULES);
+
     expect(found).toStrictEqual(SCHEDULES);
   }),
 );
@@ -18,6 +19,7 @@ it("id は重ならない", () => {
     SCHEDULES,
     Arr.map(({ id }) => id),
   );
+
   expect(Arr.dedupe(ids)).toStrictEqual(ids);
 });
 
@@ -30,5 +32,6 @@ it("指示文はすべて、目的、読むもの、やること、報告、完�
     Arr.filter(({ prompt }) => !SHAPE.test(prompt)),
     Arr.map(({ id }) => id),
   );
+
   expect(off).toStrictEqual([]);
 });

@@ -22,6 +22,7 @@ const restoresWhatAnotherCheckoutStored = Effect.gen(function* restoresWhatAnoth
   yield* forgetLocally(project);
   const restored = yield* runTask(project, "read");
   const output = yield* outputOf(project);
+
   expect([stored.status, restored.status]).toStrictEqual([SUCCEEDED, SUCCEEDED]);
   expect(output).toBe(written);
   expect(restored.output).toContain("remote cache hit");

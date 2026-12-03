@@ -16,12 +16,14 @@ test("matches the paths R2 serves on the site's host and leaves the Worker's pat
 
 test("points the bucket's pages at the speculation rules file their plover app serves", () => {
   const headers = bucketPageHeaders(SITE);
+
   expect(headers["Speculation-Rules"]).toBe(`"/_speculation-rules"`);
   expect(headers["Content-Security-Policy"]).not.toContain("speculation");
 });
 
 test("adds the headers, caches and rewrites the home page only where R2 serves", () => {
   const rules = bucketSiteRules(SITE);
+
   expect(rules.responseHeaders.expression).toBe(onBucket(SITE));
   expect(rules.cacheSettings.expression).toBe(onBucket(SITE));
   expect(rules.requestTransform.expression).toBe(

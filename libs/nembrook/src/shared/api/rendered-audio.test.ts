@@ -22,6 +22,7 @@ it.layer(RenderedAudio.layer)("the store of rendered audio", (layered) => {
       yield* audio.put({ key: "new", audio: pcm(LEVEL.latest) });
       const old = yield* audio.get("old");
       const latest = yield* audio.get("new");
+
       expect(Option.isNone(old)).toBe(true);
       expect(Option.isSome(latest)).toBe(true);
     }),

@@ -33,6 +33,7 @@ test("records the probe and answers 404", () => {
     ),
     env,
   );
+
   expect(response).toMatchObject({ status: 404 });
   expect(points).toStrictEqual([
     {
@@ -55,6 +56,7 @@ test("records the probe and answers 404", () => {
 test("records empty fields when the edge omits them", () => {
   const { points, env } = recorder();
   worker.fetch(probe("https://masseater.dev/wp-login.php", { method: "POST", headers: {} }), env);
+
   expect(points).toStrictEqual([
     {
       indexes: ["/wp-login.php"],

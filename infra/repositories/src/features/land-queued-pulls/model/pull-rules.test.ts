@@ -20,6 +20,7 @@ test("only the latest result of each required check counts, and a pending run wi
     { name: "verify", result: "SUCCESS", at: "2026-11-27T00:00:01Z" },
     { name: "verify", result: "PENDING", at: "2026-11-27T00:00:00Z" },
   ];
+
   expect(latestChecks({ entries, required: new Set(["up-to-date", "verify"]) })).toStrictEqual([
     { name: "up-to-date", result: "SUCCESS", at: "2026-11-27T00:00:02Z" },
     { name: "verify", result: "PENDING", at: "2026-11-27T00:00:00Z" },
@@ -28,15 +29,20 @@ test("only the latest result of each required check counts, and a pending run wi
 
 test("a conflict or a failed required check is a problem, a draft never is", () => {
   const conflicting = { ...pull(FIRST), state: "DIRTY" };
+
   expect(Option.getOrThrow(judged(conflicting))).toContain("conflicts with `main`");
+
   const failed = {
     ...pull(SECOND),
     state: "BLOCKED",
     checks: [{ name: "up-to-date", result: "FAILURE", at: "" }],
   };
+
   expect(Option.getOrThrow(judged(failed))).toContain("`up-to-date`");
+
   const draft = { ...pull(THIRD), draft: true, state: "DIRTY" };
   const clean = pull(FOURTH);
+
   expect(Option.isNone(judged(draft))).toBe(true);
   expect(Option.isNone(judged(clean))).toBe(true);
 });
@@ -49,6 +55,7 @@ const bump = (filename: string): { filename: string; patch: string } => ({
 test("a version that the default branch changed under a workspace this pull request changes is shared", () => {
   const defaultChanges = [bump("libs/y8/package.json"), bump("libs/msch/package.json")];
   const pullFiles = ["libs/y8/src/rule.ts", "README.md"];
+
   expect(sharedVersions({ defaultChanges, pullFiles })).toStrictEqual(["libs/y8/"]);
 });
 
@@ -58,6 +65,7 @@ test("a version change elsewhere or a manifest change that keeps the version is 
     patch: '@@ -9 +9 @@\n-    "effect": "4.0.0",\n+    "effect": "4.0.1",',
   };
   const pullFiles = ["libs/y8/src/rule.ts"];
+
   expect(
     sharedVersions({ defaultChanges: [bump("libs/msch/package.json")], pullFiles }),
   ).toStrictEqual([]);
@@ -70,6 +78,7 @@ test("the root version covers every file", () => {
     defaultChanges: [bump("package.json")],
     pullFiles: ["apps/web/src/main.ts"],
   });
+
   expect(result).toStrictEqual([""]);
 });
 
@@ -78,6 +87,7 @@ test("a workspace whose name extends another is a different workspace", () => {
     defaultChanges: [bump("libs/y8/package.json")],
     pullFiles: ["libs/y8-presets/a.ts"],
   });
+
   expect(result).toStrictEqual([]);
 });
 
@@ -92,6 +102,7 @@ test("a job that is not completed is pending, a completed one carries its upper-
   });
   const unfinished = checkOf({ name: "verify", status: "queued" });
   const vanished = checkOf({ name: "verify", status: "completed", started_at: "t1" });
+
   expect(running).toStrictEqual({ name: "up-to-date", result: "PENDING", at: "t1" });
   expect(finished).toStrictEqual({ name: "up-to-date", result: "SUCCESS", at: "t2" });
   expect(unfinished).toStrictEqual({ name: "verify", result: "PENDING", at: "" });

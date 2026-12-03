@@ -34,6 +34,7 @@ describe("describing a song", () => {
 
   it("prepares a song once", () => {
     const data = tune(TONIC);
+
     expect(preparedOf(data)).toBe(preparedOf(data));
   });
 });

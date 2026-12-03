@@ -18,6 +18,7 @@ layer(stored)("the work of a project", (it) => {
     Effect.gen(function* body() {
       const watch = yield* WatchWork;
       const head = yield* watch({ project: "p" }).pipe(Stream.runHead);
+
       expect(Option.getOrUndefined(head)).toStrictEqual({ ...work, blocks: [FIRST] });
     }),
   );

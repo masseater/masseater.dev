@@ -84,6 +84,7 @@ it.effect("サンキー図は振替を除き、左右の合計を貯金でそろ
     yield* importCard;
     yield* setUpRules;
     const { links, income, expense } = yield* flowOf(OCTOBER_TO_NOVEMBER);
+
     expect({ income, expense }).toStrictEqual({ income: 300_000, expense: 210_820 });
     expect(totalOf(links, ({ target }) => target === "total")).toBe(
       totalOf(links, ({ source }) => source === "total"),
@@ -118,6 +119,7 @@ it.effect("月ごとの収支は取引の無い月も 0 で返す", () =>
       from: "2026-09",
       to: "2026-11",
     });
+
     expect(result).toStrictEqual([
       { month: "2026-09", income: 0, expense: 0, balance: 0 },
       { month: "2026-10", income: 0, expense: 39_220, balance: -39_220 },
@@ -133,6 +135,7 @@ it.effect("貸借対照表は残高の記録に後の取引を足し、負債は
     yield* importCard;
     yield* settings("balance")({ account: "bank", date: "2026-10-26", balance: 500_000 });
     const result = yield* sheet(report("balance_sheet"))({ from: "2026-10" });
+
     expect(result.left).toStrictEqual({ currentAssets: 330_000, fixedAssets: 0, debtExcess: 0 });
     expect(result.right).toStrictEqual({
       currentLiabilities: 39_220,
@@ -157,6 +160,7 @@ it.effect("負債が資産を超えると債務超過に出す", () =>
     yield* setUpAccounts;
     yield* importCard;
     const result = yield* sheet(report("balance_sheet"))({ from: "2026-11" });
+
     expect({ debtExcess: result.left.debtExcess, netAssets: result.right.netAssets }).toStrictEqual(
       {
         debtExcess: 40_820,

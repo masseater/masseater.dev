@@ -17,6 +17,7 @@ describe("what a trimmed SoundFont has to keep", () => {
       Arr.map((voice) => voice.program),
       Arr.append(DRUM_VOICE.program),
     );
+
     expect(programs).toStrictEqual(expected);
   });
 
@@ -33,6 +34,7 @@ describe("what a trimmed SoundFont has to keep", () => {
       Option.map((part) => part.pitches),
       Option.getOrElse(() => []),
     );
+
     expect(pitches).toStrictEqual(Arr.dedupe(Rec.values(DRUM_NOTES)));
   });
 });

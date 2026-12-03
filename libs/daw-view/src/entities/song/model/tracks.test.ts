@@ -51,12 +51,15 @@ describe("a session", () => {
       session.tracks,
       Arr.map((track) => track.height),
     );
+
     expect(Arr.head(tops)).toStrictEqual(Arr.head([RULER_HEIGHT]));
     expect(session.height).toBe(
       RULER_HEIGHT + Arr.reduce(heights, NONE, (sum, height) => sum + height),
     );
   });
+});
 
+describe("a session, continued", () => {
   it("tells pitched tracks from tracks of one-shots", () => {
     expect(
       pipe(
@@ -78,6 +81,7 @@ describe("a session", () => {
       Arr.flatMap(eventsBetween(WINDOW)),
       Arr.map((event) => `${event.sample}@${event.start}`),
     );
+
     expect(sounding).toStrictEqual(["kick@1"]);
   });
 });

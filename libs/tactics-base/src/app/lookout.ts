@@ -21,7 +21,7 @@ export const createLookout = (): Lookout => {
   let shape: Shape = "unset";
   let framing = presetFor(SQUARE);
   return {
-    frame: (aspect) => {
+    frame: (aspect): ReturnType<Lookout["frame"]> => {
       if (shapeOf(aspect) !== shape) {
         shape = shapeOf(aspect);
         framing = presetFor(aspect);
@@ -29,7 +29,7 @@ export const createLookout = (): Lookout => {
       framing = bounded(framing, aspect);
       return framing;
     },
-    move: (change) => {
+    move: (change): void => {
       framing = change(framing);
     },
   };

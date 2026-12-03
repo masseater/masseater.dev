@@ -34,6 +34,7 @@ const risingCrossings = (samples: Float32Array): number =>
 describe("cutting audio", () => {
   it("cuts the asked span and fades its two ends", () => {
     const cut = cutSamples({ data: sine, sampleRate: RATE, cut: CUT });
+
     expect(cut).toHaveLength(EXPECTED.length);
     expect(cut[NONE]).toBe(NONE);
     expect(cut[EXPECTED.middle]).toBeCloseTo(
@@ -45,6 +46,7 @@ describe("cutting audio", () => {
 
   it("keeps the length and doubles the frequency an octave up", () => {
     const cut = cutSamples({ data: sine, sampleRate: RATE, cut: OCTAVE_UP });
+
     expect(cut).toHaveLength(EXPECTED.length);
     expect(Math.abs(risingCrossings(cut) - EXPECTED.doubled)).toBeLessThanOrEqual(EXPECTED.slack);
   });

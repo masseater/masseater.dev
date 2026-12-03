@@ -39,8 +39,8 @@
       }
       canvas {
         display: block;
-        width: min(100%, calc((100vh - 32px)*16/9));
-        width: min(100%, calc((100dvh - 32px)*16/9));
+        width: min(100%, calc((100vh - 32px) * 16 / 9));
+        width: min(100%, calc((100dvh - 32px) * 16 / 9));
         height: auto;
         aspect-ratio: 16/9;
         box-shadow:
@@ -2683,12 +2683,10 @@
 
         function step(dt) {
           const w0 = where(tl);
-          if (
-            !(
-              (w0[0] === "night" && w0[1] > 0.97 && !done.d) ||
-              (w0[0] === "morn" && w0[1] > 0.97 && !done.e)
-            )
-          )
+          if (!(
+            (w0[0] === "night" && w0[1] > 0.97 && !done.d) ||
+            (w0[0] === "morn" && w0[1] > 0.97 && !done.e)
+          ))
             tl += dt;
           const wh = where(tl);
           if (wh[0] !== pn) {

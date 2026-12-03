@@ -46,7 +46,7 @@ type Meter = Readonly<{ time: (work: () => void) => void; flush: () => void }>;
 const meter = (report: Pace["report"]): Meter => {
   let tally = EMPTY;
   return {
-    time: (work) => {
+    time: (work): void => {
       const before = performance.now();
       work();
       const spent = performance.now() - before;
@@ -56,7 +56,7 @@ const meter = (report: Pace["report"]): Meter => {
         worst: Math.max(tally.worst, spent),
       };
     },
-    flush: () => {
+    flush: (): void => {
       if (tally.count > NONE) {
         report({
           event: "frames",
@@ -93,7 +93,7 @@ export const runLoop = (pace: Pace): Loop => {
   document.addEventListener("visibilitychange", watch);
   watch();
   return {
-    stop: () => {
+    stop: (): void => {
       document.removeEventListener("visibilitychange", watch);
       cancelAnimationFrame(request);
       gauge.flush();

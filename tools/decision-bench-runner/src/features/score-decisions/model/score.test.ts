@@ -70,6 +70,7 @@ describe("metric", () => {
       { item: choice("b", "no"), outcome: picked("yes") },
       { item: choice("c", "maybe"), outcome: failure },
     ]);
+
     expect(result.raw).toBeCloseTo(MACRO_F1);
     expect(result.accuracy).toBeCloseTo(THIRD);
     expect(result.chance).toBeCloseTo(THIRD);
@@ -86,11 +87,14 @@ describe("metric", () => {
     if (result.calibration.status !== "measured") {
       throw new Error("calibration should be measured");
     }
+
     expect(result.calibration.ece).toBeCloseTo(LOW);
     expect(result.calibration.brier).toBeCloseTo(BRIER);
     expect(result.calibration.forecasts).toBe(TWO);
   });
+});
 
+describe("metric, continued", () => {
   it("uses balanced accuracy for noul", () => {
     const result = metric([
       { item: noul("a", true), outcome: probability(HIGH) },
@@ -98,6 +102,7 @@ describe("metric", () => {
       { item: noul("c", true), outcome: probability(MID_HIGH) },
       { item: noul("d", false), outcome: probability(MID) },
     ]);
+
     expect(result.raw).toBeCloseTo(HALF);
     expect(result.skill).toBe(NONE);
   });
@@ -107,6 +112,7 @@ describe("metric", () => {
       { item: noul("a", true), outcome: probability(HIGH) },
       { item: noul("b", false), outcome: probability(LOW) },
     ]);
+
     expect(result.skill).toBe(ONE);
   });
 });
@@ -118,6 +124,7 @@ describe("usage", () => {
       { item: choice("b", "no"), outcome: picked("no") },
       { item: choice("c", "maybe"), outcome: failure },
     ]);
+
     expect(result.p50Ms).toBe(FAST_MS);
     expect(result.p95Ms).toBe(FAST_MS);
     expect(result.costUsd).toBeCloseTo(ANSWERED_COST + ANSWERED_COST);
@@ -132,6 +139,7 @@ describe("pair accuracy", () => {
       { item: noul("rules-0-1a", true), outcome: probability(HIGH) },
       { item: noul("rules-0-1b", false), outcome: probability(HIGH) },
     ]);
+
     expect(result.pairs).toMatchObject({ status: "measured", accuracy: HALF, count: TWO });
   });
 
@@ -142,12 +150,14 @@ describe("pair accuracy", () => {
       { item: noul("rules-0-1a", true), outcome: probability(HIGH) },
       { item: noul("rules-0-1b", false), outcome: probability(HIGH) },
     ]);
+
     expect(result.skillInterval.lower).toBeLessThanOrEqual(result.skill);
     expect(result.skillInterval.upper).toBeGreaterThanOrEqual(result.skill);
   });
 
   it("leaves pair accuracy unavailable without paired ids", () => {
     const result = metric([{ item: choice("a", "yes"), outcome: picked("yes") }]);
+
     expect(result.pairs).toStrictEqual({ status: "unavailable" });
   });
 });

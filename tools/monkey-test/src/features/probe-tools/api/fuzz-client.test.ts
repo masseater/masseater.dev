@@ -78,6 +78,7 @@ it.effect("finds a silent error and a hang, and never calls a write tool", () =>
       findings,
       Arr.map(({ kind, target }) => `${kind} ${target}`),
     );
+
     expect(found).toContain("mcp-contract fixture.test mute_error");
     expect(found).toContain("mcp-hang fixture.test stuck");
     expect(found).not.toContain("mcp-contract fixture.test fine");

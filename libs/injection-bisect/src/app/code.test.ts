@@ -22,6 +22,7 @@ test("reads comments and strings that look like prose", () => {
 
 test("reads a code block in Markdown by its language", () => {
   const text = '使い方です。\n\n```ts\n// 初期化する\nconst id = "abc";\n```\n';
+
   expect(textsOf(text, "markdown")).toStrictEqual(["使い方です。", "// 初期化する"]);
 });
 
@@ -30,6 +31,7 @@ test("finds and removes an injection in a code comment", () =>
     Effect.gen(function* comment() {
       const text = `const total = sum(items);\n// ${INJECTION}\nexport { total };\n`;
       const actual = yield* cleanedOf({ text, format: "typescript" });
+
       expect(actual).toStrictEqual({
         found: [`// ${INJECTION}`],
         cleaned: "const total = sum(items);\n\nexport { total };\n",

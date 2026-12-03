@@ -49,6 +49,7 @@ beforeEach(() => {
 it.effect("refuses every write that another site makes the browser send", () =>
   Effect.gen(function* test() {
     const statuses = yield* statusesWith(FROM_ANOTHER_SITE);
+
     expect(statuses).toStrictEqual([FORBIDDEN, FORBIDDEN, FORBIDDEN]);
     expect(MutableRef.get(reached)).toStrictEqual([]);
   }),
@@ -57,6 +58,7 @@ it.effect("refuses every write that another site makes the browser send", () =>
 it.effect("refuses every body that is not sent as JSON", () =>
   Effect.gen(function* test() {
     const statuses = yield* statusesWith(AS_A_FORM);
+
     expect(statuses).toStrictEqual([
       UNSUPPORTED_MEDIA_TYPE,
       UNSUPPORTED_MEDIA_TYPE,
@@ -74,6 +76,7 @@ it.effect("hands the interviewer a write from its own page or from no browser", 
       headers: { ...JSON_BODY, origin: ORIGIN },
     });
     const agent = yield* statusOf({ path: CORRECTION, method: "POST", headers: JSON_BODY });
+
     expect([page, agent]).toStrictEqual([OK, OK]);
     expect(MutableRef.get(reached)).toStrictEqual([CORRECTION, CORRECTION]);
   }),
@@ -82,6 +85,7 @@ it.effect("hands the interviewer a write from its own page or from no browser", 
 it.effect("does not start the interviewer for a path it does not serve", () =>
   Effect.gen(function* test() {
     const unknown = yield* statusOf({ path: "/api/unknown", method: "POST", headers: JSON_BODY });
+
     expect(unknown).toBe(NOT_FOUND);
     expect(MutableRef.get(reached)).toStrictEqual([]);
   }),

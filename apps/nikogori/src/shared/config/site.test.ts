@@ -77,6 +77,7 @@ describe("pages", () => {
           fireUntyped(view);
           yield* Effect.sleep(SETTLE_MS);
           frame.remove();
+
           expect(errors).toStrictEqual([]);
         }),
       TIMEOUT_MS,

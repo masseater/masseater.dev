@@ -14,6 +14,7 @@ test("keeps the body's type and drops what identifies the caller", () => {
       "cf-access-authenticated-user-email": "owner@example.com",
     },
   });
+
   expect(Rec.fromEntries(withoutCredentials(request))).toStrictEqual({
     "content-type": "application/json",
   });

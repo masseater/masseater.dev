@@ -24,6 +24,7 @@ describe("filterVideos", () => {
     Effect.gen(function* findsByKeyword() {
       const video = yield* videoFixture;
       const collab = yield* collabFixture;
+
       expect(filterVideos({ keyword: "SM456" })([video, collab])).toStrictEqual([collab]);
     }),
   );
@@ -32,6 +33,7 @@ describe("filterVideos", () => {
     Effect.gen(function* filtersByKind() {
       const video = yield* videoFixture;
       const collab = yield* collabFixture;
+
       expect(filterVideos({ kind: "medley" })([video, collab])).toStrictEqual([video]);
     }),
   );

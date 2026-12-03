@@ -20,6 +20,7 @@ test("writes one OTLP line whose span covers the command and carries its exit co
         exitCode: FAILED,
       });
       const document = yield* decode(line);
+
       expect(Str.endsWith("\n")(line)).toBe(true);
       expect(document).toMatchObject({
         resourceSpans: [

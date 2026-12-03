@@ -29,11 +29,13 @@ const received = (type: string, target: string, deltaY: number): ReceivedInput =
 describe("expectedZoom", () => {
   test("ホイール 9 回の -120 で約 7 倍になる", () => {
     const inputs = Array.from({ length: NOTCHES }, () => wheel);
+
     expect(expectedZoom({ inputs, fullWidth: FULL_WIDTH })).toBeCloseTo(NINE_NOTCHES, DIGITS);
   });
 
   test("全体表示より引かず、最小幅より寄らず、全体ボタンで 1 に戻る", () => {
     const dblclicks = Array.from({ length: DOUBLE_CLICKS }, () => ({ kind: "dblclick" }) as const);
+
     expect({
       out: expectedZoom({ inputs: [{ kind: "zoomOut" }], fullWidth: FULL_WIDTH }),
       deepest: expectedZoom({ inputs: dblclicks, fullWidth: FULL_WIDTH }),

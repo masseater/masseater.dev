@@ -91,6 +91,7 @@ const pointsOf = (args: Readonly<Record<string, unknown>>): Effect.Effect<Called
 it.effect("成功した呼び出しを件数つきで 1 件記録する", () =>
   Effect.gen(function* succeeded() {
     const { text, points } = yield* pointsOf({ key: FOUND_KEY, project: "p" });
+
     expect(text).toContain(String.raw`{\"found\":\"x\"}`);
     expect(points).toMatchObject([
       { blobs: ["lookup", "ok", "", CLIENT, "p", USER_AGENT], doubles: measured(one()) },
@@ -101,6 +102,7 @@ it.effect("成功した呼び出しを件数つきで 1 件記録する", () =>
 it.effect("失敗した呼び出しをエラーの _tag つきで記録する", () =>
   Effect.gen(function* failed() {
     const { points } = yield* pointsOf({ key: "y" });
+
     expect(points).toMatchObject([
       {
         blobs: ["lookup", "error", "Missing", CLIENT, "", USER_AGENT],
@@ -122,6 +124,7 @@ it.effect("tools/call でない要求は記録しない", () =>
     const response = yield* Effect.promise(() =>
       meteredMcpHandler(dataset)(server)(mcpRequest(body), { azp: CLIENT }),
     );
+
     expect(response.ok).toBe(true);
     expect(written).toStrictEqual([]);
   }),

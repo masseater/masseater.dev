@@ -122,6 +122,7 @@ const EDITED: EditedValue = {
 
 it("行の参照を規則の参照から作り、知らない規則だけの行を落とす", () => {
   const { sections } = assemble({ rules: RULES, edited: EDITED, bare: false });
+
   expect(sections).toContainEqual({
     title: "Who",
     lines: [{ text: "Never use Python.", refs: [PYTHON, PYTHON_CI, PYTHON_UVX] }],
@@ -144,6 +145,7 @@ it("行の参照を規則の参照から作り、知らない規則だけの行�
 
 it("重い規則を編集が落としたら、その節の Other に戻す", () => {
   const assembled = assemble({ rules: RULES, edited: EDITED, bare: false });
+
   expect(assembled.rescued).toBe(ONE);
   expect(assembled.sections).toContainEqual({
     title: "In masseater.dev",
@@ -154,6 +156,7 @@ it("重い規則を編集が落としたら、その節の Other に戻す", () 
 
 it("持ち主の事実があるときだけ、参照の無い Who の行を残す", () => {
   const { sections } = assemble({ rules: RULES, edited: EDITED, bare: true });
+
   expect(sections).toContainEqual({
     title: "Who",
     lines: [
@@ -166,6 +169,7 @@ it("持ち主の事実があるときだけ、参照の無い Who の行を残�
 
 it("節を Summary、Who、Now、共通の節、リポジトリの節の順に並べる", () => {
   const { sections } = assemble({ rules: RULES, edited: EDITED, bare: false });
+
   expect(
     pipe(
       sections,

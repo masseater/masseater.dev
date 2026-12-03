@@ -30,6 +30,7 @@ test("TEMPO 行とテンポの線が食い違えば、テンポの線を使う",
   >
 >
 `;
+
   expect(readSong(source)).toMatchObject({
     tempo: { bpm: 128, numerator: 3, denominator: 8 },
     tempoMap: [{ time: 0, bpm: 128, numerator: 3, denominator: 8, shape: "square" }],

@@ -41,6 +41,7 @@ it.layer(Layer.mergeAll(RenderedAudio.layer, ChunkCache.memory))(
         const audio = yield* RenderedAudio;
         const chunks = yield* ChunkCache;
         const reason = yield* Effect.flip(renderInto({ audio, chunks })(job(UNKNOWN)));
+
         expect(reason).toContain("no song data for unknown");
       }),
     );
@@ -51,6 +52,7 @@ it.layer(Layer.mergeAll(RenderedAudio.layer, ChunkCache.memory))(
         const chunks = yield* ChunkCache;
         const reason = yield* Effect.flip(renderInto({ audio, chunks })(job("first")));
         const kept = yield* audio.get(KEY);
+
         expect(reason).toBe(MISSING);
         expect(Option.isNone(kept)).toBe(true);
       }),

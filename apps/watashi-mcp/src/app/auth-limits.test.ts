@@ -72,6 +72,7 @@ it.effect(
       const statuses = yield* repeated(REGISTRATIONS_PER_MINUTE + FIRST, (index) =>
         register(spoofing("192.0.2.10")(index)),
       );
+
       expect(statuses).toStrictEqual([
         ...Arr.replicate(CREATED, REGISTRATIONS_PER_MINUTE),
         TOO_MANY,
@@ -84,6 +85,7 @@ it.effect("接続元が違えば、X-Forwarded-For が同じでもクライア�
     const statuses = yield* repeated(REGISTRATIONS_PER_MINUTE + FIRST, (index) =>
       register(fromManyIps(index)),
     );
+
     expect(pipe(statuses, Arr.dedupe)).toStrictEqual([CREATED]);
   }),
 );
@@ -96,6 +98,7 @@ it.effect.each([
     const statuses = yield* repeated(PASSKEY_REQUESTS_PER_MINUTE + FIRST, (index) =>
       passkeyOptions(path)(spoofing(`192.0.2.${String(served)}`)(index)),
     );
+
     expect(statuses).toStrictEqual([
       ...Arr.replicate(served, PASSKEY_REQUESTS_PER_MINUTE),
       TOO_MANY,

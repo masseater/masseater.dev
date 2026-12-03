@@ -86,6 +86,7 @@ test.each([
 
 test("https のリダイレクト先は、ホストとは別に URI の全体も出す", () => {
   const redirectUri = "https://claude.ai@evil.example/callback?next=1";
+
   expect(consentView({ ...REQUEST, redirectUri: Option.some(redirectUri) }).details).toContainEqual(
     { label: REDIRECT_URI_DETAIL.label, values: [redirectUri] },
   );
@@ -131,5 +132,6 @@ test("リダイレクト先が分からなければ、その項目を出さず�
 test("同意画面の検索パラメータから、リダイレクト先とスコープを読み取る", () =>
   Effect.gen(function* decoded() {
     const search = yield* Schema.decodeEffect(Schema.Struct(CONSENT_SEARCH))(AUTHORIZE_QUERY);
+
     expect(search).toStrictEqual(AUTHORIZE_QUERY);
   }).pipe(Effect.runPromise));

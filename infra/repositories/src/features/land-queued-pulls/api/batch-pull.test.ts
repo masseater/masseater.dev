@@ -57,8 +57,11 @@ test("a batch that cannot start lands nothing and leaves the pull requests to be
         ),
       );
       const opened = yield* openBatch({ scope, pulls: [pull(FIRST), pull(SECOND)] });
+
       expect(opened).toStrictEqual(Option.none());
+
       const called = yield* Ref.get(routes);
+
       expect(called).toStrictEqual(["DELETE batch", "GET main", "DELETE batch"]);
     }),
   ));

@@ -18,6 +18,7 @@ it.effect("成功した呼び出しは JSON の本文と件数を返す", () =>
     const result = yield* Effect.promise(() =>
       runTool({ count: one })(Effect.succeed({ found: "x" })),
     );
+
     expect(result).toStrictEqual({
       content: [{ type: "text", text: '{"found":"x"}' }],
       structuredContent: { found: "x" },
@@ -32,6 +33,7 @@ it.effect("失敗した呼び出しは describe の文言と _tag を返す", ()
     const result = yield* Effect.promise(() =>
       Missing.make({ key: "x" }).pipe(Effect.fail, runTool({ count: one })),
     );
+
     expect(result).toStrictEqual({
       content: [{ type: "text", text: "x was not found" }],
       isError: true,

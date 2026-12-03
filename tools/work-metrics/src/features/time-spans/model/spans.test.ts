@@ -33,6 +33,7 @@ test("groups spans by kind and name, and keeps a pinned action as one row", () =
     span("shard (2) (queued)", QUEUE_WAIT, { "cicd.pipeline.task.run.id": "1" }),
     span("app#check", TASK_TIME, { "vp.task.command": "msch" }),
   ];
+
   expect(spanCosts(spans)).toMatchObject([
     { kind: "queued", name: "shard (2) (queued)", runs: 1, totalSeconds: QUEUE_WAIT },
     { kind: "task", name: "app#check", totalSeconds: TASK_TIME },

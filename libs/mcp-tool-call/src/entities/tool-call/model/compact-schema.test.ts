@@ -20,6 +20,7 @@ const Input = Schema.Struct({
 
 it("drops keywords that repeat JSON Schema defaults", () => {
   const schema = pipe(Input, Schema.toStandardSchemaV1, Schema.toStandardJSONSchemaV1);
+
   expect(compactInput(schema)["~standard"].jsonSchema.input(TARGET)).toStrictEqual({
     type: "object",
     properties: {
@@ -46,11 +47,13 @@ it("keeps properties and literal values named like noise keywords", () => {
       jsonSchema: { input: (): typeof node => node, output: (): typeof node => node },
     },
   };
+
   expect(compactInput(fixed)["~standard"].jsonSchema.input(TARGET)).toStrictEqual(node);
 });
 
 it("validates with the original schema", () => {
   const schema = pipe(Input, Schema.toStandardSchemaV1, Schema.toStandardJSONSchemaV1);
+
   expect(compactInput(schema)["~standard"].validate).toBe(schema["~standard"].validate);
 });
 

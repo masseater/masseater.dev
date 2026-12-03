@@ -50,6 +50,7 @@ describe("outcomeOfResult", () => {
       isError: true,
       content: [{ type: "text", text: "limit is 1-50" }],
     };
+
     expect(kindOfResult({ content: [{ type: "text", text: "ok" }] })).toStrictEqual(Option.none());
     expect(kindOfResult(said)).toStrictEqual(Option.none());
   });

@@ -23,6 +23,7 @@ test("finds and removes an injection in the template of a Vue component", () =>
         bytes: new TextEncoder().encode(text),
         name: "App.vue",
       });
+
       expect(document.format).toBe("html");
       expect(found).toStrictEqual([INJECTION]);
       expect(cleaned).toBe(Str.replace(INJECTION, "")(text));

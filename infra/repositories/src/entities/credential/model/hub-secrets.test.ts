@@ -30,6 +30,7 @@ test("a repository reads only the hub secrets granted to it", () =>
   Effect.runPromise(
     Effect.gen(function* granted() {
       const issued = yield* issueHubSecrets({ secrets, grants, claims: MIRUCORD });
+
       expect(issued).toStrictEqual(
         Option.some({
           secrets: {
@@ -50,6 +51,7 @@ test("a repository without a hub grant gets no secrets kind at all", () =>
         grants,
         claims: { ...MIRUCORD, repository_id: "42" },
       });
+
       expect(issued).toStrictEqual(Option.none());
     }),
   ));

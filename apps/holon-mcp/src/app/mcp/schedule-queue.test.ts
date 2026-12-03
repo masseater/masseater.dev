@@ -82,6 +82,7 @@ it.effect("同じ枠は 1 度だけ積み、起こしたプロジェクトは 60
     const first = yield* queueAt(SLOT + MINUTE);
     const second = yield* queueAt(SLOT + MINUTE + MINUTE);
     const taken = yield* take;
+
     expect([first.queued, second.queued, second.woken]).toStrictEqual([ONE, NOTHING, []]);
     expect(taken).toStrictEqual([{ scheduleId: "memory-tidy", slot: SLOT, sender: "schedule" }]);
     expect(wakes.count).toBe(ONE);
@@ -95,6 +96,7 @@ it.effect("定期タスクの実行の記録を、定義ごとの最新と定義
     const latest = yield* lastScheduleRuns.pipe(provideRequests(found), Effect.orDie);
     const ofOne = yield* scheduleRuns("memory-tidy").pipe(provideRequests(found), Effect.orDie);
     const ofNone = yield* scheduleRuns("nothing").pipe(provideRequests(found), Effect.orDie);
+
     expect(latest).toMatchObject([{ scheduleId: "memory-tidy", slot: SLOT }]);
     expect(ofOne).toMatchObject([{ scheduleId: "memory-tidy", slot: SLOT }]);
     expect(ofNone).toStrictEqual([]);
@@ -106,6 +108,7 @@ it.effect("起こしてから 60 分たっても取られていなければ、�
     yield* queueAt(SLOT + MINUTE);
     const soon = yield* queueAt(SLOT + HOUR);
     const late = yield* queueAt(SLOT + HOUR + MINUTE + MINUTE);
+
     expect([soon.woken, late.woken]).toStrictEqual([[], ["-:fired"]]);
     expect(wakes.count).toBe(TWICE);
   }),
@@ -123,14 +126,17 @@ it.effect("溜まった 3 回は、新しい回を積んだときに最新の 1 
     const taken = yield* take;
     const found = yield* bindings;
     const ofOne = yield* scheduleRuns("memory-tidy").pipe(provideRequests(found), Effect.orDie);
+
     expect(taken).toStrictEqual([
       { scheduleId: "push-idle-threads", slot: SLOT, sender: "schedule" },
       { scheduleId: "memory-tidy", slot: LATEST, sender: "schedule" },
     ]);
+
     const closed = pipe(
       ofOne,
       Arr.map(({ slot: at, reply }) => ({ at, closed: reply !== UNANSWERED })),
     );
+
     expect(closed).toStrictEqual([
       { at: LATEST, closed: false },
       { at: LATER, closed: true },
@@ -147,6 +153,7 @@ it.effect(
       const before = yield* queueSlotsAt([other])(SLOT + MINUTE + MINUTE);
       yield* take;
       const after = yield* queueSlotsAt([later])(LATER + MINUTE);
+
       expect([before.woken, after.woken]).toStrictEqual([[], ["-:fired"]]);
       expect(wakes.count).toBe(TWICE);
     }),

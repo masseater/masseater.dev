@@ -18,9 +18,12 @@ test("ローダーの一覧は、本文を探すまで読まない", () => {
     reads.push("read");
     return loaders();
   });
+
   expect(reads).toStrictEqual([]);
+
   const first = Option.isSome(store.find("/content/blogs/a.md"));
   const second = Option.isSome(store.find("/content/blogs/a.md"));
+
   expect([first, second, reads]).toStrictEqual([true, true, ["read"]]);
 });
 

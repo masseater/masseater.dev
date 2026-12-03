@@ -20,6 +20,7 @@ describe("articleContent", () => {
       }),
     );
     const [, yaml = "", body = ""] = pipe(text, Str.split("---\n"));
+
     expect(parse(yaml)).toStrictEqual({
       title: "Web 開発",
       description: "Web の「開発」: 説明である。",

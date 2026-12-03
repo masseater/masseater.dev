@@ -67,9 +67,12 @@ describe("research memory", () => {
       yield* withSessions(sessionRoutes(sessionRequest(body)));
       const question = yield* encodeAsk(ASK);
       const response = yield* ask(question);
+
       expect(response.status).toBe(OK);
+
       const text = yield* forwardedText;
       const sent = yield* decodeForwarded(text);
+
       expect(sent.memory).toStrictEqual(["3D 酔い: VR で酔う、エルデンリングで酔う"]);
     }),
   );
@@ -77,6 +80,7 @@ describe("research memory", () => {
   it.effect("refuses a body that is not a research request", () =>
     Effect.gen(function* test() {
       const response = yield* ask('{"recent":1}');
+
       expect(response.status).toBe(BAD_REQUEST);
     }),
   );
