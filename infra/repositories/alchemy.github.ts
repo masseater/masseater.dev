@@ -13,6 +13,7 @@ import {
   repositories,
   settingsOf,
   settingsProvider,
+  unarchive,
 } from "./src/features/manage-repositories/index.ts";
 import type { ManagedRepository } from "./src/features/manage-repositories/index.ts";
 
@@ -95,7 +96,6 @@ const isPublic = (repository: ManagedRepository): boolean =>
   !repository.private || PUBLISHES.has(repository.id);
 
 const ARCHIVES: ReadonlySet<string> = new Set([
-  "aredoko",
   "cc-jev-teacher",
   "cdmm",
   "decision-experiments",
@@ -110,6 +110,10 @@ const ARCHIVES: ReadonlySet<string> = new Set([
   "thumb-mosaic",
   "typescript-template",
 ]);
+
+const AREDOKO_ID = 1_432_805_145;
+
+const UNARCHIVES: ReadonlySet<number> = new Set([AREDOKO_ID]);
 
 const isArchiving = (repository: ManagedRepository): boolean => ARCHIVES.has(repository.name);
 
@@ -174,6 +178,7 @@ const github: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
     state: state(),
   },
   Effect.gen(function* stack() {
+    yield* unarchive(UNARCHIVES);
     const managed = yield* repositories;
     yield* Effect.forEach(
       targetsOf(managed),

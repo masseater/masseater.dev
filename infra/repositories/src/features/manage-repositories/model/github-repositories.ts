@@ -48,6 +48,26 @@ export const repositories: Effect.Effect<readonly ManagedRepository[]> = Effect.
   gitHubApi.runPromise(listFrom(FIRST_PAGE)),
 ).pipe(Effect.map(Arr.filter(isManaged)));
 
+const isUnarchiving =
+  (ids: ReadonlySet<number>) =>
+  (repository: ManagedRepository): boolean =>
+    repository.archived && ids.has(repository.id);
+
+const reopen = (repository: ManagedRepository): Effect.Effect<unknown, never, GithubOpContext> =>
+  update({ owner: OWNER, repo: repository.name, archived: false }).pipe(Effect.orDie);
+
+const unarchiveFrom = Effect.fn("unarchiveFrom")(function* unarchiveFrom(ids: ReadonlySet<number>) {
+  const listed = yield* listFrom(FIRST_PAGE);
+  const archived = pipe(listed, Arr.filter(isUnarchiving(ids)));
+  yield* Effect.forEach(archived, reopen, {
+    concurrency: 1,
+    discard: true,
+  });
+});
+
+export const unarchive = (ids: ReadonlySet<number>): Effect.Effect<void> =>
+  Effect.promise(() => gitHubApi.runPromise(unarchiveFrom(ids)));
+
 export const hasUpToDateWorkflow = (repository: ManagedRepository): Effect.Effect<boolean> =>
   Effect.promise(() =>
     gitHubApi.runPromise(
