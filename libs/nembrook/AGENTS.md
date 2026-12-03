@@ -11,4 +11,4 @@ This workspace holds the parts of nembrook, a tool for building a medley out of 
 - `index.html` is a fragment with no doctype, `html` or `body`, because claude.ai wraps the page it publishes.
 - In the predicate of `html.keepAlive`, read only the Model. In the pinned `@effect/ui` snapshot the predicate's `queries` are not opened, so `AsyncResult.value` on them is always `None` and the kept child never starts.
 - A block is selected by `pointerup`, and by `click` only when no pointer made the click. A pointer press sends both events, so selecting on both reports the selection twice.
-- The page has four screens: song, search, timeline and release. The timeline takes any number of layers, and the search lists stacks of three songs or more in one row. Keep the parts for medleys in this library and split out a common base only when a second tool needs it.
+- The page has four screens: song, search, timeline and release. The timeline takes any number of layers, and the search lists stacks of three songs or more in one row.

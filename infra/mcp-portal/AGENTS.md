@@ -6,7 +6,7 @@ Give the Cloudflare MCP only the read-only account token `CloudflareReader`. Do 
 
 The Access app of the portal is a custom resource, because Alchemy has no `mcp` or `mcp_portal` Access app type. Replace it with the official `Access.Application` and delete the custom resource when alchemy-run/alchemy#3477 ships; the owner approved the switch once it works. (owner)
 
-- Do not get around the Access login with service tokens, custom headers or bypass policies. Every server goes through the same user OAuth. Set `onBehalf: false` so that an administrator authenticates a server once in the dashboard and every client reuses it. A server with manual OAuth and no DCR, such as the official Gmail MCP, needs per-user authentication.
+- Every server goes through the same user OAuth. Set `onBehalf: false` so that an administrator authenticates a server once in the dashboard and every client reuses it. A server with manual OAuth and no DCR, such as the official Gmail MCP, needs per-user authentication.
 - The managed OAuth `allowedUris` of an MCP Access app need the dashboard callback `https://dash.cloudflare.com/<account>/one/access-controls/ai-controls/mcp-server/oauth-callback/<server-id>` and the claude.ai callback `https://claude.ai/api/mcp/auth_callback`. Put `/.well-known/oauth-protected-resource/mcp` and `/.well-known/oauth-authorization-server` in the same path app (`McpPathAccess`), or the site-wide `WebAccess` redirects them.
 - Keep the diff of the custom resources on the default props comparison. An always-update diff sent a PUT to every Access app at each deploy and made connected users authorize again.
 - A better-auth MCP server needs the `global_fetch_strictly_public` flag, because `requireMcpAuth` fetches its own JWKS.
