@@ -97,6 +97,7 @@ describe("the puffs an errand raises", () => {
   it("raises one puff on every landing, first on the spare pad and then at home", () => {
     for (const salt of SALTS) {
       const spots = puffsOf({ duty: "hop", salt });
+
       expect(spots.length).toBeGreaterThanOrEqual(AT_LEAST);
       expect(spots).toStrictEqual(alternating(spots.length));
     }
@@ -105,6 +106,7 @@ describe("the puffs an errand raises", () => {
   it("raises a puff at home when a sortie unit comes back", () => {
     for (const salt of SALTS) {
       const spots = puffsOf({ duty: "sortie", salt });
+
       expect(spots.length).toBeGreaterThanOrEqual(PAIR);
       expect(new Set(spots)).toStrictEqual(new Set(["pad"]));
     }

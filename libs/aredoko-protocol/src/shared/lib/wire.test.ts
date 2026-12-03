@@ -69,6 +69,7 @@ test("サーバーが返す失敗を、C# が読む形の型で読み、RequestF
       const reasons = yield* decodeReasons(error.data);
       const fail = yield* Effect.fromOption(pipe(reasons, Array.findFirst(isFail)));
       const decoded = yield* decodeFailed(fail.error);
+
       expect({ id: response.id, cause: Predicate.isTagged(error, "Cause"), decoded }).toStrictEqual(
         { id: REQUEST_ID, cause: true, decoded: failure },
       );
@@ -79,6 +80,7 @@ test("サーバーが返す成功を、C# が読む形の型で読める", () =>
   Effect.runPromise(
     Effect.gen(function* readsSuccess() {
       const response = yield* answerToCsharp(Exit.succeed({ sources: [] }));
+
       expect(response).toStrictEqual({ jsonrpc: "2.0", id: REQUEST_ID, result: { sources: [] } });
     }),
   ));
@@ -87,6 +89,7 @@ test("C# が送る形の要求を、サーバーが RPC の要求として読む
   Effect.runPromise(
     Effect.gen(function* readsRequest() {
       const received = yield* sendFromCsharp({ id: REQUEST_ID });
+
       expect(received).toStrictEqual([
         { _tag: "Request", id: REQUEST_ID, tag: "ListSources", payload: { id: REQUEST_ID } },
       ]);

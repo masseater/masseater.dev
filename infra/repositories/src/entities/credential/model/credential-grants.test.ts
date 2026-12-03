@@ -34,6 +34,7 @@ test("each encoded grants binding stays under the Workers text binding limit", (
       ),
     ),
   );
+
   expect(
     pipe(
       sizes,
@@ -45,6 +46,7 @@ test("each encoded grants binding stays under the Workers text binding limit", (
 test("every grant resolves to account and zone policies with known permission groups", () => {
   const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
   const policies = pipe(Rec.values(grants.profiles), Arr.flatten);
+
   expect(
     pipe(
       policies,
@@ -77,6 +79,7 @@ test("本番のスタックを当てる環境は access の権限グループだ
     Rec.get(grants.repositories, PRODUCTION),
     Option.flatMap((profile) => Rec.get(grants.profiles, profile)),
   );
+
   expect(granted).toStrictEqual(Rec.get(grants.profiles, "access"));
   expect(Option.isSome(granted)).toBe(true);
   expect(
@@ -105,6 +108,7 @@ test("every GitHub grant stays within the permissions the GitHub App asks for", 
     ],
     Arr.flatMap(({ permissions }) => Rec.toEntries(permissions)),
   );
+
   expect(
     pipe(
       granted,
@@ -121,6 +125,7 @@ test("every GitHub grant stays within the permissions the GitHub App asks for", 
 
 test("the consumers job of ecosystems reads the contents of the repositories and writes none", () => {
   const { github } = grantPolicies({ accountId: "account", zoneId: "zone" });
+
   expect(Rec.get(github, CONSUMERS_GRANT_KEY)).toStrictEqual(
     Option.some({ permissions: { contents: "read", metadata: "read" } }),
   );
@@ -128,6 +133,7 @@ test("the consumers job of ecosystems reads the contents of the repositories and
 
 test("every hub secret is granted only to repositories that also hold a credential grant", () => {
   const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
+
   expect(
     pipe(
       Rec.values(grants.secrets),

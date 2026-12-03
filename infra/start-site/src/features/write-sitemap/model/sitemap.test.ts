@@ -30,6 +30,7 @@ it.effect("writes each URL on the origin with its last modified date", () =>
       origin: "https://example.com",
       urls: [{ url: "/app/" }, { url: "/app/tasks/rules", lastmod: "2026-11-01" }],
     });
+
     expect(xml).toContain("<loc>https://example.com/app/</loc>");
     expect(xml).toContain("<loc>https://example.com/app/tasks/rules</loc>");
     expect(xml).toContain("<lastmod>2026-11-01");

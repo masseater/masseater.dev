@@ -70,9 +70,12 @@ it.effect("参照を JSON のファイルにして PR を出し、auto-merge を
       name: "write_sashi_reference",
       arguments: { slug: "quiet-site", title: "静かなサイト", kind: "site", note: "余白が広い" },
     });
+
     expect(isError).toBe(false);
     expect(text).toContain(`/pull/${String(NEW_PULL)}`);
+
     const { branch, text: file } = yield* written;
+
     expect(branch).toBe("sashi/quiet-site");
     expect(Option.getOrThrow(Str.match(/"note": "余白が広い"/u)(file))).toBeDefined();
     expect(
@@ -91,6 +94,7 @@ it.effect("slug が kebab-case でなければ書き込まずに断る", () =>
       name: "write_sashi_reference",
       arguments: { slug: "Quiet Site", title: "t", kind: "site", note: "n" },
     });
+
     expect(isError).toBe(true);
     expect(sentRequests()).toStrictEqual([]);
   }),
@@ -111,6 +115,7 @@ it.effect("種類で絞って一覧を返す", () =>
       name: "list_sashi_references",
       arguments: { kind: "music" },
     });
+
     expect(isError).toBe(false);
     expect(text).toContain('"title":"b"');
     expect(text).not.toContain('"title":"a"');
@@ -135,6 +140,7 @@ it.effect("語句で絞って一覧を返す", () =>
       name: "list_sashi_references",
       arguments: { query: "余白" },
     });
+
     expect(text).toContain('"title":"a"');
     expect(text).not.toContain('"title":"b"');
   }),
@@ -148,6 +154,7 @@ it.effect("サイトが答えなければ失敗を返す", () =>
       name: "list_sashi_references",
       arguments: {},
     });
+
     expect(isError).toBe(true);
     expect(text).toContain("masseater.dev");
   }),

@@ -10,6 +10,7 @@ test("a table that was never sorted keeps its original order", () => {
 
 test("sorting one table leaves the other tables as they were", () => {
   const sorts = sortedBy({ sorts: {}, table: "index", column: "cost" });
+
   expect(sortOf({ sorts, table: "index" })).toStrictEqual(
     Sort.Sorted({ column: "cost", direction: "desc" }),
   );
@@ -18,8 +19,11 @@ test("sorting one table leaves the other tables as they were", () => {
 
 test("toggling a series twice shows it again, per task", () => {
   const once = toggledSeries({ hidden: {}, task: "rules", model: "a" });
+
   expect(hiddenOf({ hidden: once, task: "rules" })).toStrictEqual(["a"]);
   expect(hiddenOf({ hidden: once, task: "nli" })).toStrictEqual([]);
+
   const twice = toggledSeries({ hidden: once, task: "rules", model: "a" });
+
   expect(hiddenOf({ hidden: twice, task: "rules" })).toStrictEqual([]);
 });

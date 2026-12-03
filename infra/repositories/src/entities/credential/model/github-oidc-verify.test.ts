@@ -100,6 +100,7 @@ test("a job on main started by a push, a schedule or a dispatch is accepted", ()
   Effect.runPromise(
     Effect.gen(function* trusted() {
       const accepted = yield* Effect.forEach(TRUSTED, acceptsEvent, { concurrency: 1 });
+
       expect(accepted).toStrictEqual(Arr.makeBy(TRUSTED.length, () => true));
     }),
   ));
@@ -108,6 +109,7 @@ test("a job on main started by any other event is rejected, including events out
   Effect.runPromise(
     Effect.gen(function* untrusted() {
       const accepted = yield* Effect.forEach(UNTRUSTED, acceptsEvent, { concurrency: 1 });
+
       expect(accepted).toStrictEqual(Arr.makeBy(UNTRUSTED.length, () => false));
     }),
   ));
@@ -118,6 +120,7 @@ test("a token signed with an algorithm other than RS256 is rejected even when it
       const { unpinned } = yield* Effect.promise(() => signers);
       const token = yield* Effect.promise(() => unpinned.sign(CLAIMS));
       const accepted = yield* accepts(token);
+
       expect(accepted).toBe(false);
     }),
   ));

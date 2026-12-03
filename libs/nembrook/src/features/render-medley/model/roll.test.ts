@@ -30,6 +30,7 @@ describe("the piano roll of a plan", () => {
       TRACKS,
       Arr.map((track) => plan.notes[track].length),
     );
+
     expect(drawn).toStrictEqual([...counts, plan.hits.length]);
   });
 });

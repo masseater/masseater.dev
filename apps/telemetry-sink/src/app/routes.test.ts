@@ -25,6 +25,7 @@ describe("routed refuses", () => {
   it.effect("a caller without the key", () =>
     Effect.gen(function* refusesWithoutKey() {
       const response = yield* served(anonymous("/v1/batches"), memoryBucket());
+
       expect(response.status).toBe(STATUS.unauthorized);
     }),
   );
@@ -32,6 +33,7 @@ describe("routed refuses", () => {
   it.effect("a wrong key", () =>
     Effect.gen(function* refusesWrongKey() {
       const response = yield* served(keyed("/v1/batches", {}, "wrong"), memoryBucket());
+
       expect(response.status).toBe(STATUS.unauthorized);
     }),
   );
@@ -39,6 +41,7 @@ describe("routed refuses", () => {
   it.effect("a flood before checking the key", () =>
     Effect.gen(function* refusesFlood() {
       const response = yield* served(keyed("/v1/batches"), memoryBucket(), { limiter: FLOODED });
+
       expect(response.status).toBe(STATUS.tooMany);
     }),
   );
@@ -50,6 +53,7 @@ describe("routed refuses", () => {
       const list = yield* served(keyed("/v1/batches?prefix=2026-12"), bucket);
       const read = yield* served(keyed("/v1/batches/2026-12-02/s/9.json.gz"), bucket);
       const unknown = yield* served(keyed("/v1/other"), bucket);
+
       expect([empty.status, list.status, read.status, unknown.status]).toStrictEqual([
         STATUS.badRequest,
         STATUS.notFound,
@@ -68,6 +72,7 @@ describe("routed keeps", () => {
         keyed("/v1/batches/session_1/3", { method: "PUT", body: BODY }),
         bucket,
       );
+
       expect(put.status).toBe(STATUS.created);
       expect(bucket.keys()).toStrictEqual([STORED]);
     }),
@@ -83,6 +88,7 @@ describe("routed keeps OTLP", () => {
       const response = yield* served(unkeyed("/v1/logs", LOGS), memoryBucket(), {
         limiter: FLOODED,
       });
+
       expect(response.status).toBe(STATUS.tooMany);
     }),
   );
@@ -94,6 +100,7 @@ describe("routed keeps OTLP", () => {
       const logs = yield* served(unkeyed("/v1/logs", LOGS), bucket);
       const metrics = yield* served(unkeyed("/v1/metrics", METRICS), bucket);
       const profiles = yield* served(unkeyed("/v1/profiles", METRICS), bucket);
+
       expect([traces.status, logs.status, metrics.status, profiles.status]).toStrictEqual([
         STATUS.ok,
         STATUS.ok,
@@ -134,6 +141,7 @@ describe("routed relays decisions", () => {
       const broken = yield* served(keyed(DECISION_PATH, { method: "POST", body: "[" }), bucket, {
         ai,
       });
+
       expect([anon.status, other.status, read.status, broken.status, ai.calls()]).toStrictEqual([
         STATUS.unauthorized,
         STATUS.notFound,
@@ -154,6 +162,7 @@ describe("routed relays decisions", () => {
       );
       const text = yield* Effect.promise(() => response.text());
       const body = yield* decodeEnvelope(text);
+
       expect([response.status, body, ai.calls()]).toStrictEqual([
         STATUS.ok,
         { success: true, result: DECIDED },

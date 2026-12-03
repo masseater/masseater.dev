@@ -24,6 +24,7 @@ it.effect("新しい順に並べる", () =>
       "/content/sashi/b.json": file("b", "2026-01-01"),
       "/content/sashi/a.json": file("a", "2026-02-01"),
     });
+
     expect(slugs).toStrictEqual(["a", "b"]);
   }),
 );
@@ -34,6 +35,7 @@ it.effect("同じ日の参照は slug の順に並べる", () =>
       "/content/sashi/z.json": file("z", "2026-01-01"),
       "/content/sashi/y.json": file("y", "2026-01-01"),
     });
+
     expect(slugs).toStrictEqual(["y", "z"]);
   }),
 );
@@ -43,6 +45,7 @@ it.effect("日付の形が違うファイルは読み込みに失敗する", () 
     const failure = yield* Effect.flip(
       referencesOf({ "/content/sashi/a.json": file("a", "2026/01/01") }),
     );
+
     expect(failure).toBeInstanceOf(Schema.SchemaError);
   }),
 );
@@ -57,6 +60,7 @@ it.effect("入力に日付を足した JSON を、整形済みの形で書く", 
       note: "余白が広い",
     });
     const written = yield* referenceContent({ date: "2026-11-28", input });
+
     expect(written).toBe(
       `{
   "slug": "quiet-site",
@@ -76,6 +80,7 @@ it.effect("slug は kebab-case 以外を受け付けない", () =>
     const failure = yield* Effect.flip(
       decodeInput({ slug: "Bad Slug", title: "t", kind: "concept", note: "n" }),
     );
+
     expect(failure).toBeInstanceOf(Schema.SchemaError);
   }),
 );

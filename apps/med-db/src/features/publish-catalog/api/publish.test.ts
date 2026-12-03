@@ -76,6 +76,7 @@ it.effect("登録した動画のページを plover の描画で書き、キュ�
       [readPage(`videos/${id.toString()}`), readPage("index.html"), readPage("videos"), queued],
       { concurrency: "unbounded" },
     );
+
     expect({
       entities: summary.entities,
       left,
@@ -96,6 +97,7 @@ it.effect("変わっていないものは書き直さない", () =>
       ),
     );
     const again = yield* withCatalog(publish);
+
     expect(again.written).toBe(NOTHING);
   }),
 );
@@ -107,6 +109,7 @@ it.effect("消した動画のページを消す", () =>
     yield* withCatalog(fromCatalog((db) => db.delete(video).where(eq(video.id, id))));
     const summary = yield* withCatalog(publish);
     const page = yield* readPage(`videos/${id.toString()}`);
+
     expect({ removed: summary.removed, page }).toStrictEqual({
       removed: ONE_ENTITY,
       page: Option.none(),
@@ -119,6 +122,7 @@ it.effect("何も変わっていない回はトップだけを描く", () =>
     yield* withCatalog(publish);
     rendered.splice(NOTHING);
     yield* withCatalog(publish);
+
     expect(rendered).toStrictEqual(["/"]);
   }),
 );
@@ -132,6 +136,7 @@ it.effect("全ページに入るタグが変わった回は、資産が同じで
     shells.splice(ONE_SHELL);
     rendered.splice(NOTHING);
     yield* withCatalog(publish);
+
     expect(rendered).toContain(`/videos/${id.toString()}`);
   }),
 );
@@ -160,6 +165,7 @@ it.effect("曲を直すと、その曲を使う動画を次の回に回す", () 
     const left = yield* withCatalog(
       fromCatalog((db) => db.select({ key: publishQueue.key }).from(publishQueue)),
     );
+
     expect({ dependents: summary.dependents, left }).toStrictEqual({
       dependents: ONE_ENTITY,
       left: [{ key: `video:${videoId.toString()}` }],

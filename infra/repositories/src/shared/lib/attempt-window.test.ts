@@ -55,6 +55,7 @@ test("窓が終わる直前までは断り、10 分たてば新しい窓で 5 �
 
 test("窓は最初の試行から 10 分で終わり、途中の試行では延びない", () => {
   const spread = attempts(FRESH, [START, LAST_MILLI]);
+
   expect(attempts(spread, times(LIMIT, NEXT_WINDOW)).statuses).toStrictEqual([
     "admitted",
     "admitted",
@@ -64,6 +65,8 @@ test("窓は最初の試行から 10 分で終わり、途中の試行では延�
 
 test("読めない値や未来の窓は、新しい窓として数え直す", () => {
   expect(admit({ now: START, stored: Option.some("not-json") }).status).toBe("admitted");
+
   const future = attempts(FRESH, times(LIMIT, NEXT_WINDOW));
+
   expect(admit({ now: START, stored: future.stored }).status).toBe("admitted");
 });

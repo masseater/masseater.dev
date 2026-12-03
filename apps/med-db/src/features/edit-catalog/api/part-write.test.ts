@@ -131,8 +131,10 @@ const rejectionOf = (
     const before = yield* storedParts(videoId);
     const failure = yield* write({ videoId, parts }).pipe(Effect.flip, Effect.orDie);
     const after = yield* storedParts(videoId);
+
     expect(before).toMatchObject(ORIGINAL_STORED);
     expect(after).toStrictEqual(before);
+
     return failure.message;
   });
 
@@ -145,6 +147,7 @@ it.effect("setVideoParts は既存のパートと担当を新しいものに入�
     const staffRows = yield* fromCatalog((db) =>
       db.select({ id: partStaff.id }).from(partStaff).all(),
     );
+
     expect(stored).toMatchObject([
       {
         position: FIRST,
@@ -161,6 +164,7 @@ it.effect("setVideoParts は既存のパートと担当を新しいものに入�
 it.effect("setVideoParts は素材の無いパートが混じると失敗し、元のパートと担当を残す", () =>
   Effect.gen(function* keepsPartsOnSet() {
     const message = yield* rejectionOf(setVideoParts, [NEW_INTRO, {}, NEW_CHORUS]);
+
     expect(message).toBe(NO_MATERIAL);
   }).pipe(withCatalog),
 );
@@ -168,6 +172,7 @@ it.effect("setVideoParts は素材の無いパートが混じると失敗し、�
 it.effect("setVideoParts は batch の途中で D1 が拒むと、元のパートと担当を残す", () =>
   Effect.gen(function* keepsPartsOnBatchFailure() {
     const message = yield* rejectionOf(setVideoParts, [NEW_INTRO, UNKNOWN_SONG]);
+
     expect(message).toBe(REJECTED_BY_DATABASE);
   }).pipe(withCatalog),
 );
@@ -182,6 +187,7 @@ it.effect("updatePart は指定したパートの音声の担当だけを入れ�
     );
     yield* updatePart({ entry: "part", id: target.id, audioStaff: ["差し替えた音声"] });
     const stored = yield* storedParts(videoId);
+
     expect(stored).toMatchObject([
       ORIGINAL_INTRO,
       { ...ORIGINAL_CHORUS, staff: ["audio:差し替えた音声", "video:元の映像"] },

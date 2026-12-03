@@ -57,6 +57,7 @@ describe("the songbook of three transposed copies of one tune", () => {
       const written = yield* Schema.encodeEffect(file)(book);
       const read = yield* Schema.decodeEffect(file)(written);
       const rewritten = yield* Schema.encodeEffect(file)(read);
+
       expect(rewritten).toBe(written);
     }),
   );

@@ -23,6 +23,7 @@ const labelsOf = (seed: number): Effect.Effect<readonly string[]> =>
 it.effect("starts from a valid call built from the required fields", () =>
   Effect.gen(function* validFirst() {
     const attempts = yield* attemptsOf({ schema, seed: SEED });
+
     expect(attempts).toHaveProperty("0", {
       label: "valid",
       arguments: { query: "monkey", mode: "brief" },
@@ -35,6 +36,7 @@ it.effect("replays the same attempts for the same seed and rotates them for anot
     const first = yield* labelsOf(SEED);
     const again = yield* labelsOf(SEED);
     const other = yield* labelsOf(OTHER_SEED);
+
     expect(again).toStrictEqual(first);
     expect(other).not.toStrictEqual(first);
   }),
@@ -47,6 +49,7 @@ it.effect("breaks one thing at a time", () =>
       labels,
       Arr.filter((label) => label !== "valid"),
     );
+
     expect(wrong).not.toStrictEqual([]);
     expect(
       pipe(
@@ -60,6 +63,7 @@ it.effect("breaks one thing at a time", () =>
 it.effect("copes with a schema that says nothing", () =>
   Effect.gen(function* nothingSaid() {
     const attempts = yield* attemptsOf({ schema: {}, seed: SEED });
+
     expect(attempts).toHaveProperty("0", { label: "valid", arguments: {} });
   }),
 );

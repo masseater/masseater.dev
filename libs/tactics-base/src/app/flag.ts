@@ -3,10 +3,10 @@ export type Flag = Readonly<{ raise: () => void; take: () => boolean }>;
 export const createFlag = (): Flag => {
   let raised = true;
   return {
-    raise: () => {
+    raise: (): void => {
       raised = true;
     },
-    take: () => {
+    take: (): boolean => {
       const was = raised;
       raised = false;
       return was;

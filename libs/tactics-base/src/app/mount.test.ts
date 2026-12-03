@@ -75,10 +75,14 @@ const chosen = (stand: Stage, keys: string): Effect.Effect<Watch, never, Scope.S
 const leavesOnce = (watch: Watch, visits: Visits): Effect.Effect<void> =>
   Effect.gen(function* leave() {
     expect(visits.count()).toBe(NEVER);
+
     yield* watch.wind(GONE_MS);
+
     expect(visits.count()).toBe(ONCE);
+
     yield* press("{Enter}{Enter}");
     yield* watch.wind(GONE_MS);
+
     expect(visits.count()).toBe(ONCE);
   });
 
@@ -266,9 +270,13 @@ describe("leaving the base another way", () => {
         yield* drawn;
         const visits = yield* countVisits;
         yield* press("dd{Enter}");
+
         expect(visits.count()).toBe(ONCE);
+
         yield* press("{Enter}{Enter}");
+
         expect(visits.count()).toBe(ONCE);
+
         yield* matches("wide-unit-left");
       }),
     TIMEOUT_MS,

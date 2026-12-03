@@ -74,6 +74,7 @@ layer(nodeServices, { excludeTestServices: true })("embedder", (it) => {
       const requested = yield* recordFetches;
       yield* fetchModel(directory).pipe(Effect.flip);
       const urls = yield* Ref.get(requested);
+
       expect(urls).not.toStrictEqual([]);
       expect(pipe(urls, Array.filter(unpinned))).toStrictEqual([]);
     }),
@@ -89,6 +90,7 @@ layer(nodeServices, { excludeTestServices: true })("embedder", (it) => {
       const duringFetch = yield* Ref.get(requested);
       const failures = yield* Effect.forEach([empty, fetched], loadFailure, { concurrency: 1 });
       const afterLoad = yield* Ref.get(requested);
+
       expect(afterLoad).toStrictEqual(duringFetch);
       expect(
         pipe(

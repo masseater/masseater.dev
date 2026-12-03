@@ -30,6 +30,7 @@ it.effect("銀行の CSV の前置きと合計行を飛ばし、同じ日の同�
     yield* setUpAccounts;
     const result = yield* importBank;
     const rows = yield* allRows;
+
     expect(result).toMatchObject({ added: 4, duplicates: 0 });
     expect(
       pipe(
@@ -51,6 +52,7 @@ it.effect("同じ CSV をもう一度取り込んでも行を重ねない", () =
     yield* importBank;
     const second = yield* importBank;
     const rows = yield* allRows;
+
     expect(second).toStrictEqual({ importId: Option.none(), added: 0, duplicates: 4 });
     expect(rows).toHaveLength(BANK_ROWS);
   }),
@@ -61,6 +63,7 @@ it.effect("Cloudflare・Claude・OpenRouter・fal の支払いは全角でもイ
     yield* setUpAccounts;
     yield* importCard;
     const rows = yield* allRows;
+
     expect(
       pipe(
         rows,
@@ -91,6 +94,7 @@ it.effect("読めない日付があれば、何も取り込まずに行の番号
       columns: CARD_COLUMNS,
     });
     const rows = yield* allRows;
+
     expect(isError).toBe(true);
     expect(text).toContain("3 行目");
     expect(rows).toStrictEqual([]);
@@ -107,6 +111,7 @@ it.effect("引用符の閉じていない CSV は、何も取り込まずに行�
       columns: CARD_COLUMNS,
     });
     const rows = yield* allRows;
+
     expect(isError).toBe(true);
     expect(text).toContain("3 行目の CSV を読めません");
     expect(rows).toStrictEqual([]);
@@ -121,6 +126,7 @@ it.effect("無い口座には取り込まない", () =>
       csv: CARD_CSV,
       columns: CARD_COLUMNS,
     });
+
     expect(isError).toBe(true);
     expect(text).toContain("op: account");
   }),
@@ -153,6 +159,7 @@ it.effect("取引は 100 件ずつ、next を渡すと続きを返す", () =>
       Arr.map(({ id }) => id),
       Arr.dedupe,
     );
+
     expect({ first: first.transactions.length, second: second.transactions.length }).toStrictEqual({
       first: PAGE_SIZE,
       second: MANY - PAGE_SIZE,

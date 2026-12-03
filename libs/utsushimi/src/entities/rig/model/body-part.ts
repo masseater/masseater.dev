@@ -69,7 +69,7 @@ const neckPart = (rig: Rig, complete: boolean): Part => {
   return {
     ...PART_DEFAULTS,
     cell: NECK.cell,
-    deform: (at) => {
+    deform: (at): void => {
       from.set(neckX(complete, at), at.y);
       Geometry.bodyT(rig.head, at.copy(from));
       followHead(rig, at, from);
@@ -83,7 +83,7 @@ const neckPart = (rig: Rig, complete: boolean): Part => {
 const bodyPart = (rig: Rig): Part => ({
   ...PART_DEFAULTS,
   cell: CELL.body,
-  deform: (at) => {
+  deform: (at): void => {
     Geometry.bodyT(rig.head, at);
   },
 });
@@ -94,7 +94,7 @@ const skinPart = (rig: Rig, first: Selector): Part => {
     ...PART_DEFAULTS,
     cell: CELL.skin,
     first,
-    deform: (at) => {
+    deform: (at): void => {
       Geometry.surfMap(rig.head, surface, at);
       Geometry.headPose(rig.head, at);
     },
@@ -108,7 +108,7 @@ const contourPart = (rig: Rig, name: string): Part => {
     ...PART_DEFAULTS,
     cell: Branch.pick(line, CELL.line, CELL.contour),
     first: Branch.pick(line || name === "輪郭ベース", NONE, FACE),
-    deform: (at) => {
+    deform: (at): void => {
       Geometry.surfMap(rig.head, surface, at);
       Geometry.headPose(rig.head, at);
     },

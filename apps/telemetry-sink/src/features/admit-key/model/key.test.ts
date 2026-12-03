@@ -13,6 +13,7 @@ describe("admits", () => {
   it.effect("hashes with SHA-256", () =>
     Effect.gen(function* hashes() {
       const digest = yield* sha256("abc");
+
       expect(digest).toBe(ABC_SHA256);
     }),
   );
@@ -23,6 +24,7 @@ describe("admits", () => {
       const wrong = yield* admits(withKey("Bearer abd"), ABC_SHA256);
       const basic = yield* admits(withKey("Basic abc"), ABC_SHA256);
       const none = yield* admits(new Request(ORIGIN), ABC_SHA256);
+
       expect([right, wrong, basic, none]).toStrictEqual([true, false, false, false]);
     }),
   );

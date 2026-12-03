@@ -33,6 +33,7 @@ describe("a candidate placed on the timeline", () => {
 
   it("adds a layer to a project that has too few for the stack", () => {
     const narrow = { ...project, layers: 1 };
+
     expect(placedWrites({ pick: STACK, project: narrow, blocks })).toMatchObject([
       { _tag: "Add" },
       { _tag: "Add" },

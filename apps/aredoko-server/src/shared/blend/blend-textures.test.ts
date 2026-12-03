@@ -76,8 +76,10 @@ layer(nodeServices)("texturesOf", (it) => {
       const pngs = yield* texturesOf(blend, [part]);
       const glb = yield* glbOf([part], pngs);
       const gltf = yield* decodeGltf(jsonOf(glb));
+
       expect(new Set(HashMap.keys(pngs))).toStrictEqual(new Set([RELATIVE_KEY, WINDOWS_KEY]));
       expect(gltf.images).toHaveLength(WINDOWS_KEY);
+
       const textures = pipe(
         gltf.materials,
         Array.map(({ pbrMetallicRoughness }) =>
@@ -87,6 +89,7 @@ layer(nodeServices)("texturesOf", (it) => {
           ),
         ),
       );
+
       expect(textures).toStrictEqual([
         Option.some(FIRST),
         Option.some(RELATIVE_KEY),

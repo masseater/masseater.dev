@@ -46,6 +46,7 @@ test("封をした値は v1 の封筒になり、同じ鍵と名前で元に戻�
     Effect.gen(function* roundTrip() {
       const stored = yield* sealed;
       const unsealed = yield* unseal({ ...SEALING, stored });
+
       expect(Str.startsWith(SEALED_PREFIX)(stored)).toBe(true);
       expect(Str.includes(PLAINTEXT)(stored)).toBe(false);
       expect(unsealed).toStrictEqual(SEALED);
@@ -57,6 +58,7 @@ test("同じ値でも、封をするたびに違う封筒になる", () =>
     Effect.gen(function* freshNonce() {
       const first = yield* sealed;
       const second = yield* sealed;
+
       expect(first).not.toBe(second);
     }),
   ));
@@ -66,6 +68,7 @@ test("暗号文を書き換えた封筒は開かない", () =>
     Effect.gen(function* tampered() {
       const stored = yield* sealed;
       const failed = yield* fails(unseal({ ...SEALING, stored: tamper(stored) }));
+
       expect(failed).toBe(true);
     }),
   ));
@@ -75,6 +78,7 @@ test("別の名前で封をした封筒は開かない", () =>
     Effect.gen(function* otherName() {
       const stored = yield* sealed;
       const failed = yield* fails(unseal({ ...SEALING, name: "atp_app_password", stored }));
+
       expect(failed).toBe(true);
     }),
   ));
@@ -85,6 +89,7 @@ test("別の鍵では封筒は開かない", () =>
       const stored = yield* sealed;
       const other = { key: randomKey(), name: NAME, stored };
       const failed = yield* fails(unseal(other));
+
       expect(failed).toBe(true);
     }),
   ));
@@ -94,6 +99,7 @@ test("v1 で始まらない値は、鍵が壊れていても、封をする前�
     Effect.gen(function* legacy() {
       const unsealed = yield* unseal({ ...SEALING, stored: PLAINTEXT });
       const withBrokenKey = yield* unseal({ key: BROKEN_KEY, name: NAME, stored: PLAINTEXT });
+
       expect(unsealed).toStrictEqual(LEGACY);
       expect(withBrokenKey).toStrictEqual(LEGACY);
     }),
@@ -108,6 +114,7 @@ test.each([
   Effect.runPromise(
     Effect.gen(function* malformed() {
       const failed = yield* fails(unseal({ ...SEALING, stored }));
+
       expect(failed).toBe(true);
     }),
   ),
@@ -117,6 +124,7 @@ test.each([SHORT_KEY, BROKEN_KEY])("256 ビットの鍵でない %s では封を
   Effect.runPromise(
     Effect.gen(function* badKey() {
       const failed = yield* fails(seal({ key, name: NAME, plaintext: PLAINTEXT }));
+
       expect(failed).toBe(true);
     }),
   ),

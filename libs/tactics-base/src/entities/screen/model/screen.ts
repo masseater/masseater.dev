@@ -167,7 +167,7 @@ const build = (renderer: WebGLRenderer): Screen => {
     cutout: cutout(kit),
     stamp: stamp(kit),
     show: show(kit),
-    dispose: () => {
+    dispose: (): void => {
       kit.pool.dispose();
       renderer.dispose();
     },

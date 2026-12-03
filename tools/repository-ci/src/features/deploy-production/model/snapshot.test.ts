@@ -29,6 +29,7 @@ it("writes the processes and the sockets of the runner to the deploy-hang direct
       const report = yield* fileSystem.readFileString(
         path.join(temporary, "deploy-hang", "portfolio.txt"),
       );
+
       expect(report).toContain("portfolio has not finished after");
       expect(report).toContain("== processes");
       expect(report).toContain("== sockets");

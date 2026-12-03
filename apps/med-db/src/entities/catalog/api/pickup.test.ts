@@ -22,6 +22,7 @@ it.effect("動画と曲を違うものから 2 つずつ引き、カードに要
     yield* seedCatalog;
     const videos = yield* pickVideos(DRAWN);
     const songs = yield* pickSongs(DRAWN);
+
     expect(distinctIds(videos)).toBe(DRAWN);
     expect(distinctIds(songs)).toBe(DRAWN);
     expect(
@@ -37,6 +38,7 @@ it.effect("登録数より多く頼んでも、あるだけを返す", () =>
   Effect.gen(function* drawsAtMostAll() {
     yield* seedCatalog;
     const songs = yield* pickSongs(SEEDED + DRAWN);
+
     expect(distinctIds(songs)).toBe(SEEDED);
   }).pipe(withCatalog),
 );

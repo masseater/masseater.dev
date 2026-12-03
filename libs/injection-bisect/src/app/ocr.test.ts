@@ -26,6 +26,7 @@ test(
           name: "note",
           readers,
         });
+
         expect(document.text).toContain("Meeting notes for Monday.");
         expect(pipe(found, Arr.join(""), Str.toLowerCase)).toContain(ENGLISH_MARK);
         expect(Str.toLowerCase(cleaned)).not.toContain(ENGLISH_MARK);
@@ -44,6 +45,7 @@ test(
           name: "scan.pdf",
           readers,
         });
+
         expect(document.text).toContain("Meeting notes for Monday.");
         expect(pipe(found, Arr.join(""), Str.toLowerCase)).toContain(ENGLISH_MARK);
       }),

@@ -35,6 +35,7 @@ test("a repository without a verify workflow has no red main", () =>
         http.get(RUNS, () => Response.json({ message: "Not Found" }, { status: NOT_FOUND })),
       );
       const red = yield* redVerify(scope);
+
       expect(red).toStrictEqual(Option.none());
     }),
   ));
@@ -46,6 +47,7 @@ test("a failing request for the verify runs still fails the landing", () =>
         http.get(RUNS, () => Response.json({ message: "Server Error" }, { status: BROKEN })),
       );
       const exit = yield* Effect.exit(redVerify(scope));
+
       expect(Exit.isFailure(exit)).toBe(true);
     }),
   ));
@@ -65,6 +67,7 @@ test("a private repository on GitHub Free, whose branch rules need a paid plan, 
         ),
       );
       const required = yield* requiredChecks(scope);
+
       expect(required).toStrictEqual(new Set());
     }),
   ));
@@ -76,6 +79,7 @@ test("a failing request for the branch rules still fails the landing", () =>
         http.get(RULES, () => Response.json({ message: "Server Error" }, { status: BROKEN })),
       );
       const exit = yield* Effect.exit(requiredChecks(scope));
+
       expect(Exit.isFailure(exit)).toBe(true);
     }),
   ));

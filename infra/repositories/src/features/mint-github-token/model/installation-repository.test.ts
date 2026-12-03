@@ -34,6 +34,7 @@ test("a repository GitHub does not call a fork is the owner's own", () =>
   Effect.runPromise(
     Effect.gen(function* source() {
       const answer = yield* answeredWith(() => Response.json({ name: "site", fork: false }));
+
       expect(answer).toBe(true);
     }),
   ));
@@ -46,6 +47,7 @@ test("a fork, an answer without the fork field and a failed lookup are all not t
       const missing = yield* answeredWith(() =>
         Response.json({ message: "Not Found" }, { status: NOT_FOUND }),
       );
+
       expect([fork, silent, missing]).toStrictEqual([false, false, false]);
     }),
   ));
@@ -66,6 +68,7 @@ test("the lookup is made with the installation token it was given", () =>
       );
       yield* Effect.promise(lookUp);
       const authorization = yield* Ref.get(seen);
+
       expect(authorization).toStrictEqual(Option.some(`Bearer ${TOKEN}`));
     }),
   ));

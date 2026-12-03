@@ -26,6 +26,7 @@ test(
   "十万行もの 1 つの塊も、行の数に比例する時間で読む",
   () => {
     const parsed = parseRpp(longChunk);
+
     expect(parsed.status).toBe("ok");
   },
   LONG_CHUNK_TIMEOUT_MS,

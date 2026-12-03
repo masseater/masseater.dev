@@ -36,6 +36,7 @@ describe("phrased", () => {
 
   it("only adds break opportunities", () => {
     const text = "「モヤモヤ」を最近いちばん強く感じたのは、どんな場面でしたか？";
+
     expect(Str.replaceAll(BREAK, "")(phrased(text))).toBe(text);
   });
 });

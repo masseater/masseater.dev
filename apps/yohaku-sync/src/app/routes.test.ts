@@ -84,8 +84,11 @@ describe("sync", () => {
         manuscript("first", EARLY),
         { ...manuscript("memo", EARLY), kind: "source", id: "s1" },
       ]);
+
       expect(pushed.status).toBe(OK);
+
       const changes = yield* changesAfter(START);
+
       expect(fieldOf("id")(changes)).toStrictEqual(["m1", "s1"]);
       expect(changes.more).toBe(false);
     }),
@@ -96,6 +99,7 @@ describe("sync", () => {
       yield* push([manuscript("newer", LATE)]);
       yield* push([manuscript("older", EARLY)]);
       const changes = yield* changesAfter(START);
+
       expect(fieldOf("body")(changes)).toStrictEqual(["newer"]);
     }),
   );
@@ -106,6 +110,7 @@ describe("sync", () => {
       const seen = yield* changesAfter(START);
       yield* push([manuscript("second", LATE)]);
       const changes = yield* changesAfter(lastRevision(seen));
+
       expect(fieldOf("body")(changes)).toStrictEqual(["second"]);
     }),
   );
@@ -118,6 +123,7 @@ describe("pushes the sync worker refuses", () => {
         { ...JSON_BODY, origin: "https://evil.example" },
         NO_DOCUMENTS,
       );
+
       expect(refused.status).toBe(FORBIDDEN);
     }),
   );
@@ -125,6 +131,7 @@ describe("pushes the sync worker refuses", () => {
   it.effect("takes a push that names its own origin", () =>
     Effect.gen(function* test() {
       const taken = yield* putWith({ ...JSON_BODY, origin: SYNC_ORIGIN }, NO_DOCUMENTS);
+
       expect(taken.status).toBe(OK);
     }),
   );
@@ -132,6 +139,7 @@ describe("pushes the sync worker refuses", () => {
   it.effect("refuses a push whose body is not sent as JSON", () =>
     Effect.gen(function* test() {
       const refused = yield* putWith({ "content-type": "text/plain" }, NO_DOCUMENTS);
+
       expect(refused.status).toBe(UNSUPPORTED_MEDIA_TYPE);
     }),
   );
@@ -139,6 +147,7 @@ describe("pushes the sync worker refuses", () => {
   it.effect("refuses a body that is not a list of documents", () =>
     Effect.gen(function* test() {
       const refused = yield* put('{"documents":[{"kind":"chapter"}]}');
+
       expect(refused.status).toBe(BAD_REQUEST);
     }),
   );

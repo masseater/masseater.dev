@@ -30,6 +30,7 @@ describe("rank", () => {
       { item: "far", vector: at(WEAKER) },
       { item: "unrelated", vector: at(UNRELATED) },
     ]);
+
     expect(names(ranked)).toStrictEqual(["best", "near"]);
   });
 
@@ -38,6 +39,7 @@ describe("rank", () => {
       { item: "weak", vector: at(BELOW) },
       { item: "weaker", vector: at(UNRELATED) },
     ]);
+
     expect(ranked).toStrictEqual([]);
   });
 
@@ -48,6 +50,7 @@ describe("rank", () => {
         Arr.map((item) => ({ item, vector: at(SAME) })),
       ),
     );
+
     expect(ranked).toHaveLength(LIMIT);
   });
 });

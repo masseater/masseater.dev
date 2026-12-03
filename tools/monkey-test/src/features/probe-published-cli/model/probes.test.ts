@@ -39,6 +39,7 @@ describe("findingOfRun", () => {
 
   it("reports a bin that cannot start", () => {
     const crashed = exited(FAILED, "Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'vite'");
+
     expect(kindOf("help", crashed)).toStrictEqual(Option.some("cli-startup"));
   });
 
@@ -47,6 +48,7 @@ describe("findingOfRun", () => {
       FAILED,
       "H56mError: not a git repository\n    at run (file:///tool/bin.mjs:3:9)",
     );
+
     expect(kindOf("help", failed)).toStrictEqual(Option.some("cli-crash"));
   });
 
@@ -72,6 +74,7 @@ describe("probesOf", () => {
       probesOf("/work"),
       Arr.map(({ name }) => name),
     );
+
     expect(names).toContain("bad-bytes");
   });
 });

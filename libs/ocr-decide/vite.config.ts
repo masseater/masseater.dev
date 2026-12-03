@@ -15,7 +15,7 @@ export default defineConfig({
     platform: "neutral",
     sourcemap: true,
     dts: {
-      generator: "tsgo",
+      generator: "tsrs",
     },
   },
   plugins: [lapse()],

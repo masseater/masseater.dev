@@ -38,10 +38,15 @@ it.effect("語彙・振り返りの材料・概要を返す", () =>
         { record: "todo", source: "said", title: "確定申告" },
       ]);
       const vocabulary = yield* routeLifeRead({ record: "event_kind" });
+
       expect(vocabulary).toMatchObject({ metrics: [{ metric: "drinks", count: 1 }] });
+
       const digest = yield* routeLifeRead({ record: "digest", from: "2026-11-02", to: NIGHT });
+
       expect(digest).toMatchObject({ kindCounts: { met: 1 } });
+
       const profile = yield* watashiProfile({});
+
       expect(profile).toStrictEqual({
         document: "# USER.md\n\nThe profile has not been built yet.\n",
       });
@@ -62,6 +67,7 @@ it.effect("作業メモは無ければ作り、あれば渡した項目だけを
       });
       yield* writeMemory(writer)({ ...bicycle, content: "GIANT ESCAPE R3" });
       const read = yield* readMemory(bicycle);
+
       expect(read).toMatchObject({
         total: 1,
         items: [{ store: "memory", description: "自転車", content: "GIANT ESCAPE R3" }],
@@ -89,6 +95,7 @@ it.effect("作業メモに表示の部品を持たせ、内容を変えても表
       });
       yield* writeMemory(writer)({ ...week, content: "監査を4つにまとめた" });
       const read = yield* readMemory(week);
+
       expect(read).toMatchObject({
         items: [{ content: "監査を4つにまとめた", view: weekView }],
       });
@@ -103,6 +110,7 @@ it.effect("無い作業メモは取り消せない", () =>
       const failure = yield* Effect.flip(
         writeMemory(writer)({ ...bicycle, retract: true, reason: "不要" }),
       );
+
       expect(failure).toMatchObject({ _tag: "MemoryNotFound" });
     }),
   ),
@@ -119,8 +127,11 @@ it.effect("人生の記録と作業メモを store で分けて返す", () =>
         content: "池袋でよく飲む",
       });
       const life = yield* lifeRecall({ question: "池袋" });
+
       expect(life).toMatchObject({ total: 1 });
+
       const memos = yield* readMemory({ query: "池袋" });
+
       expect(memos).toMatchObject({ total: 1 });
     }),
   ),
@@ -139,6 +150,7 @@ it.effect("LIKE のパターン長の上限を超える検索語でも、先頭�
         content: LONG_TERM,
       });
       const found = yield* readMemory({ query: LONG_TERM });
+
       expect(found).toMatchObject({ total: 1 });
     }),
   ),
@@ -168,6 +180,7 @@ it.effect("検索語の % と _ は文字として探し、すべての記録に
       const percentMemos = yield* readMemory({ query: "%" });
       const percentLife = yield* lifeRecall({ question: "%" });
       const underscoreMemos = yield* readMemory({ query: "_" });
+
       expect(percentMemos).toMatchObject({ total: 1 });
       expect(percentLife).toMatchObject({ total: 1 });
       expect(underscoreMemos).toMatchObject({ total: 1 });
@@ -181,6 +194,7 @@ it.effect("書き換えた記録も % と _ を文字として探す", () =>
       yield* writeWildcards;
       yield* writeMemory(writer)(memo("plain", "ただの記録", "a_b を含むようになった"));
       const updated = yield* readMemory({ query: "_" });
+
       expect(updated).toMatchObject({ total: 2 });
     }),
   ),

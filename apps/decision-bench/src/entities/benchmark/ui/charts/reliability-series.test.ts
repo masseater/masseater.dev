@@ -19,6 +19,7 @@ test("the confidence axis starts at the lowest confidence rounded down to ten", 
       points: [{ ...POINT, confidence: LOWEST_CONFIDENCE }],
     },
   ]);
+
   expect(domain).toStrictEqual([AXIS_START, AXIS_END]);
   expect(confidenceTicks(domain)).toStrictEqual(TENS);
 });

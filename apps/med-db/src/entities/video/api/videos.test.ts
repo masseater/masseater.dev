@@ -13,6 +13,7 @@ it.effect("上限の 100 文字の語でも D1 に断られずに探す", () =>
   Effect.gen(function* searchesLongestKeyword() {
     yield* seedCatalog;
     const found = yield* listVideos({ keyword: LONGEST_KEYWORD });
+
     expect(found).toStrictEqual([]);
   }).pipe(withCatalog),
 );

@@ -52,6 +52,7 @@ describe("views", () => {
       const html = yield* rendered((view) => [
         WikiLayout({ html: view, config, children: [BODY] }),
       ]);
+
       expect(html).toContain('href="/wiki/"');
       expect(html).toContain('href="/"');
       expect(html).toContain("Testpedia の案内");
@@ -68,6 +69,7 @@ describe("views", () => {
           body: [view.p.children(BODY)],
         }),
       ]);
+
       expect(html).toContain("<p>本文</p>");
       expect(html).toContain("<caption");
       expect(html).toContain(`href="/wiki/categories#${encodeURIComponent("挨拶")}"`);
@@ -80,6 +82,7 @@ describe("views", () => {
       const html = yield* rendered((view) => [
         CategoriesView({ html: view, config, articles: ARTICLES }),
       ]);
+
       expect(html).toContain('id="挨拶"');
       expect(html).toContain("1 本");
       expect(html).toContain('href="/wiki/hello"');

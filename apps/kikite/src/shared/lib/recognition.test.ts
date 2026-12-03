@@ -72,6 +72,7 @@ describe("listen", () => {
         fake.end();
         yield* Effect.yieldNow;
         yield* TestClock.adjust(AFTER_START);
+
         expect(fake.starts()).toBe(STARTED_TWICE);
       }),
     ),
@@ -85,6 +86,7 @@ describe("listen", () => {
         fake.end();
         yield* Effect.yieldNow;
         yield* TestClock.adjust(AFTER_RETRIES);
+
         expect(fake.starts()).toBe(STARTED_TWICE + STARTED_TWICE);
       }),
     ),
@@ -97,6 +99,7 @@ describe("listen", () => {
         yield* listening(fake);
         yield* Effect.yieldNow;
         yield* TestClock.adjust(AFTER_TIMEOUT);
+
         expect(fake.starts()).toBe(STARTED_TWICE);
       }),
     ),

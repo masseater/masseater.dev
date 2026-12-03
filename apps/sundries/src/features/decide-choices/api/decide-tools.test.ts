@@ -41,6 +41,7 @@ it.effect("sends the snippets and questions to Clef Flash through the gateway", 
   Effect.gen(function* sends() {
     answers.push(ANSWER);
     const decided = yield* decideWith(INPUT);
+
     expect(decided).toStrictEqual(ANSWER);
     expect(calls).toMatchObject([
       [
@@ -56,6 +57,7 @@ it.effect("fails when the model answers in another shape", () =>
   Effect.gen(function* malformed() {
     answers.push({ answers: { s0: { probabilities: {} } } });
     const exit = yield* Effect.exit(decideWith(INPUT));
+
     expect(Exit.isFailure(exit)).toBe(true);
   }),
 );
@@ -72,5 +74,6 @@ it("refuses a state larger than the model reads", () => {
   const snippets = Rec.fromEntries(
     Arr.makeBy(SNIPPETS, (index) => [`s${String(index)}`, Str.repeat(NEARLY_FULL)("x")] as const),
   );
+
   expect(decodes({ snippets, questions: questions(OVER) })).toBe(false);
 });

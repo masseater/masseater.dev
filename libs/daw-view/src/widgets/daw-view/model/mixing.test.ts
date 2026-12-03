@@ -29,12 +29,15 @@ describe("a mix", () => {
 
   it("plays only the soloed tracks, and a muted track stays silent", () => {
     expect(silenced(soloed)).toStrictEqual([true, true, false]);
+
     const both = toggled({ name: "BASS", flip: "solo" })(soloed);
+
     expect(silenced(both)).toStrictEqual([true, true, false]);
   });
 
   it("keeps the volume and pan the song gave a track", () => {
     const keys = Option.getOrNull(Arr.get(heardMixers(soloed), KEYS));
+
     expect(keys).toStrictEqual({
       volumeDecibels: QUIET,
       pan: LEFT,

@@ -109,6 +109,7 @@ test("public repositories take pull requests from collaborators only and receive
   Effect.runPromise(
     Effect.gen(function* open() {
       const calls = yield* callsFor(PUBLIC);
+
       expect(policyOf(calls)).toStrictEqual(Option.some("collaborators_only"));
       expect(routesOf(calls)).toStrictEqual([
         `PATCH ${REPOSITORY}`,
@@ -122,6 +123,7 @@ test("private repositories keep their pull request policy and are not asked for 
   Effect.runPromise(
     Effect.gen(function* closed() {
       const calls = yield* callsFor(PRIVATE);
+
       expect(policyOf(calls)).toStrictEqual(Option.none());
       expect(routesOf(calls)).toStrictEqual([
         `PATCH ${REPOSITORY}`,
@@ -134,6 +136,7 @@ test("squash merges take the pull request title that the up-to-date check valida
   Effect.runPromise(
     Effect.gen(function* squashed() {
       const calls = yield* callsFor(PRIVATE);
+
       expect(squashTitleOf(calls)).toStrictEqual(Option.some("PR_TITLE"));
     }),
   ));
@@ -203,6 +206,7 @@ test("unarchives only the archived repositories whose ids it is given", () =>
   Effect.runPromise(
     Effect.gen(function* revived() {
       const calls = yield* unarchiveCalls(new Set([REVIVED_ID, ACTIVE_ID]));
+
       expect(routesOf(calls)).toStrictEqual(["PATCH /repos/masseater/revived"]);
       expect(pipe(calls, Arr.map(archivedOf))).toStrictEqual([Option.some({ archived: false })]);
     }),

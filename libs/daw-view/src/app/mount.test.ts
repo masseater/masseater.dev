@@ -22,7 +22,9 @@ describe("a mounted song", () => {
       const fixture = fixtureOf({ click: CLICK });
       yield* mount(fixture.song);
       yield* ready;
+
       expect(fixture.heard()["click"]).toHaveLength(CLICK_FRAMES);
+
       yield* Effect.promise(() => expect.element(page.getByText("start")).toBeVisible());
       yield* Effect.promise(() => expect(main).toMatchScreenshot("ready"));
     }),
@@ -96,11 +98,13 @@ describe("the tracks of a mounted song", () => {
       timeline.scrollLeft = end;
       yield* Effect.sleep(FRAMES);
       const name = page.getByRole("button", { name: "DRUMS" }).first().element();
+
       expect(end + name.getBoundingClientRect().width).toBeGreaterThan(timeline.clientWidth);
       expect(timeline.scrollLeft).toBe(end);
       expect(Math.round(name.getBoundingClientRect().left)).toBe(
         Math.round(timeline.getBoundingClientRect().left),
       );
+
       yield* Effect.promise(() => page.viewport(WIDE.width, WIDE.height));
     }),
   );
@@ -146,7 +150,9 @@ describe("an unmounted song", () => {
       const { root, dispose } = yield* mount(fixture.song);
       yield* Effect.promise(() => expect.poll(fixture.rendering).toBe(true));
       dispose();
+
       expect(root.firstChild).toBeNull();
+
       yield* Effect.promise(() => expect.poll(fixture.aborted).toBe(true));
     }),
   );

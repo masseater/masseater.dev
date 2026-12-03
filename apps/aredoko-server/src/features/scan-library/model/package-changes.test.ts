@@ -29,6 +29,7 @@ layer(nodeServices, { excludeTestServices: true })("packageChanges", (it) => {
       yield* fileSystem.writeFileString(path.join(root, "notes.txt"), "ignored");
       yield* fileSystem.writeFileString(path.join(root, "Cabin.unitypackage"), "package");
       const result = yield* Fiber.join(changes).pipe(Effect.timeoutOption(WAIT));
+
       expect(
         pipe(
           result,
@@ -47,6 +48,7 @@ layer(nodeServices, { excludeTestServices: true })("packageChanges", (it) => {
       yield* Effect.sleep(WATCHER_READY);
       yield* fileSystem.writeFileString(path.join(root, "Cabin.unitypackage.crdownload"), "part");
       const result = yield* Fiber.join(changes).pipe(Effect.timeoutOption(QUIET));
+
       expect(Option.isNone(result)).toBe(true);
     }),
   );

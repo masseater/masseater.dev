@@ -67,6 +67,7 @@ describe("the control panel against upstream", () => {
         const query = `model=${model}&${scenario.query}`;
         const upstream = yield* Panels.shoot(`/upstream/index.html?${query}`, scenario.steps);
         const port = yield* Panels.shoot(`${PORT}?${query}&assets=/upstream/`, scenario.steps);
+
         expect(port.nodes).toStrictEqual(upstream.nodes);
         expect(port.message).toBe(pipe(upstream.message, Str.replace(SERVER_WINDOW, "")));
         expect(port.body).toStrictEqual(upstream.body);

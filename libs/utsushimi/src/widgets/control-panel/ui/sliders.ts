@@ -70,7 +70,7 @@ const slider = (root: HTMLElement, spec: SliderSpec, bind: SliderBind): Slider =
   return {
     input,
     show,
-    put: (value) => {
+    put: (value): void => {
       input.value = String(value);
       show();
     },

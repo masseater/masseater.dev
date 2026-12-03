@@ -20,6 +20,7 @@ import { ChildProcess, ChildProcessSpawner } from "effect/process";
 import { afterAll, expect, test } from "vite-plus/test";
 
 const services = ManagedRuntime.make(nodeServices);
+
 afterAll(() => services.dispose());
 
 const HTTP_NOT_FOUND = 404;
@@ -116,6 +117,7 @@ const expectReportsWritten = (
   Effect.gen(function* reports() {
     const fileSystem = yield* FileSystem.FileSystem;
     const files = yield* fileSystem.readDirectory(reportDirectory);
+
     expect(files).toStrictEqual(expect.arrayContaining(["flow-1.html", "flow-1.json"]));
   });
 
@@ -166,6 +168,7 @@ test("a load and a link transition are measured, reported and traced, and links 
     const judge = yield* Array.findFirst(spans, (span) => span.name === "web-vitals.judge").pipe(
       Effect.fromOption,
     );
+
     expect(exitCode).toBe(EXIT_CODES[judge.status.code ?? "STATUS_CODE_UNSET"]);
   }).pipe(Effect.scoped, services.runPromise));
 
@@ -177,6 +180,7 @@ test("a run count below the minimum is refused before anything is measured", () 
 
     const { exitCode } = yield* measure(origin, reportDirectory, "1");
     const reports = yield* fileSystem.readDirectory(reportDirectory);
+
     expect(exitCode).toBe(REFUSED_EXIT_CODE);
     expect(reports).toStrictEqual([]);
   }).pipe(Effect.scoped, services.runPromise));

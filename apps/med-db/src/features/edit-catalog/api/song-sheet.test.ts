@@ -34,6 +34,7 @@ const TWO = 2;
 it.effect("略称の表と曲の一覧をつなぎ、見出し行と複数動画の作品を除く", () =>
   Effect.gen(function* joinsTables() {
     const { works, titleCounts } = yield* readSheet(WORKS, SONGS);
+
     expect(
       pipe(
         works,

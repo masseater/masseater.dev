@@ -12,6 +12,7 @@ describe("siteTargetsOf", () => {
       tokens: { "b.test": "secret" },
       seed: SEED,
     });
+
     expect(
       pipe(
         targets,
@@ -30,6 +31,7 @@ describe("desktopTargetsOf", () => {
       apps: [{ name: "a", dir: "/apps/a", command: "vp dev", url: "http://localhost:1420/" }],
       seed: SEED,
     });
+
     expect(
       pipe(
         targets,

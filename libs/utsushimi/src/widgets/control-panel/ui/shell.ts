@@ -12,7 +12,7 @@ const insert = (parts: PanelParts): PanelView => {
   return {
     root: made.panel,
     camera: made.camera,
-    status: (text) => {
+    status: (text): void => {
       status.textContent = text;
     },
   };

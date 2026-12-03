@@ -28,6 +28,7 @@ test("ready pull requests are tested together as one batch before anything lands
       });
       const opened = yield* Ref.get(calls.opened);
       const merged = yield* Ref.get(calls.merged);
+
       expect(opened).toStrictEqual([[FIRST, SECOND, THIRD]]);
       expect(merged).toStrictEqual([]);
       expect(landedNumbers(outcome)).toStrictEqual([]);
@@ -42,6 +43,7 @@ test("a batch whose check passed moves main once and lands every member", () =>
       const { outcome, calls } = yield* scenario({ pulls: members, inFlight });
       const forwarded = yield* Ref.get(calls.forwarded);
       const merged = yield* Ref.get(calls.merged);
+
       expect(forwarded).toStrictEqual([BATCH_NUMBER]);
       expect(merged).toStrictEqual([]);
       expect(landedNumbers(outcome)).toStrictEqual([FIRST, SECOND]);
@@ -57,6 +59,7 @@ test("a batch whose check is still running is left alone", () =>
       const { outcome, calls } = yield* scenario({ pulls: [...built, ready(THIRD)], inFlight });
       const forwarded = yield* Ref.get(calls.forwarded);
       const opened = yield* Ref.get(calls.opened);
+
       expect(forwarded).toStrictEqual([]);
       expect(opened).toStrictEqual([]);
       expect(landedNumbers(outcome)).toStrictEqual([]);
@@ -71,6 +74,7 @@ test("a batch whose check failed is dropped and its members land one by one", ()
       const { outcome, calls } = yield* scenario({ pulls: members, inFlight });
       const abandoned = yield* Ref.get(calls.abandoned);
       const merged = yield* Ref.get(calls.merged);
+
       expect(abandoned).toHaveLength(ONE);
       expect(merged).toStrictEqual([FIRST, SECOND]);
       expect(landedNumbers(outcome)).toStrictEqual([FIRST, SECOND]);
@@ -87,6 +91,7 @@ test("a batch is rebuilt when a member got a new head", () =>
       const abandoned = yield* Ref.get(calls.abandoned);
       const forwarded = yield* Ref.get(calls.forwarded);
       const opened = yield* Ref.get(calls.opened);
+
       expect(abandoned).toHaveLength(ONE);
       expect(forwarded).toStrictEqual([]);
       expect(opened).toStrictEqual([[FIRST, SECOND]]);
@@ -101,6 +106,7 @@ test("a batch is rebuilt when main moved before it could be fast-forwarded", () 
       const { outcome, calls } = yield* scenario({ pulls: members, inFlight, forwardable: false });
       const abandoned = yield* Ref.get(calls.abandoned);
       const opened = yield* Ref.get(calls.opened);
+
       expect(abandoned).toHaveLength(ONE);
       expect(opened).toStrictEqual([[FIRST, SECOND]]);
       expect(landedNumbers(outcome)).toStrictEqual([]);
@@ -114,6 +120,7 @@ test("pull requests that cannot be batched are merged one by one", () =>
         pulls: [ready(FIRST), ready(SECOND)],
         openable: false,
       });
+
       expect(landedNumbers(outcome)).toStrictEqual([FIRST, SECOND]);
     }),
   ));

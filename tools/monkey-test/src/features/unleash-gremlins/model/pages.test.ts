@@ -26,6 +26,7 @@ describe("pagesOf", () => {
 
   it("gives the same pages for the same links", () => {
     const hrefs = ["/z", "/y", "/x"];
+
     expect(pagesOf({ origin: ORIGIN, hrefs })).toStrictEqual(
       pagesOf({ origin: ORIGIN, hrefs: Arr.reverse(hrefs) }),
     );

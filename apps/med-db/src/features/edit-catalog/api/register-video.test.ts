@@ -27,6 +27,7 @@ it.effect("名前から曲と人をつなぎ、作ったものと既存のもの
     yield* resetDatabase;
     const first = yield* registerVideo({ ...MEDLEY, parts: PARTS });
     const second = yield* registerVideo({ ...MEDLEY, parts: PARTS });
+
     expect(names(first.created)).toStrictEqual([
       "song:曲 A",
       "person:音声さん",
@@ -47,6 +48,7 @@ it.effect("同じ動画をもう一度登録しても、動画もパートも増
     yield* registerVideo({ ...MEDLEY, title: "題を直した", parts: PARTS });
     const videos = yield* fromCatalog((db) => db.select({ title: video.title }).from(video).all());
     const parts = yield* fromCatalog((db) => db.select({ id: part.id }).from(part).all());
+
     expect(videos).toStrictEqual([{ title: "題を直した" }]);
     expect(parts).toHaveLength(COUNT);
   }).pipe(withCatalog),
@@ -69,6 +71,7 @@ it.effect("引用された URL 未登録の動画は、後から本物の動画�
       url: "https://www.nicovideo.jp/watch/sm200",
       parts: [],
     });
+
     expect(original.video.id).toBe(stub.id);
   }).pipe(withCatalog),
 );
@@ -81,6 +84,7 @@ it.effect("append を付けると既存のパートの後ろに足し、置き�
     const parts = yield* fromCatalog((db) =>
       db.select({ position: part.position }).from(part).orderBy(part.position).all(),
     );
+
     expect(parts).toStrictEqual([{ position: 1 }, { position: 2 }, { position: 3 }]);
   }).pipe(withCatalog),
 );
@@ -92,6 +96,7 @@ it.effect("staff は役割を分けない担当者として other で結ぶ", ()
     const roles = yield* fromCatalog((db) =>
       db.select({ role: partStaff.role }).from(partStaff).all(),
     );
+
     expect(roles).toStrictEqual([{ role: "other" }]);
   }).pipe(withCatalog),
 );

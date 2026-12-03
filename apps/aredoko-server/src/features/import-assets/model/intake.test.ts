@@ -77,8 +77,11 @@ layer(nodeServices, { excludeTestServices: true })("intake", (it) => {
       yield* withSettings((library) =>
         Effect.gen(function* inLibrary() {
           const placed = yield* intake([cabin, zip]);
+
           expect(placed).toBe(THREE);
+
           const names = yield* listed(library);
+
           expect(names).toStrictEqual([
             "Cabin.unitypackage",
             "Dress",
@@ -86,13 +89,17 @@ layer(nodeServices, { excludeTestServices: true })("intake", (it) => {
             path.join("Dress", "Textures"),
             path.join("Dress", "Textures", "dress.png"),
           ]);
+
           const again = yield* intake([downloads]);
+
           expect(again).toBe(NONE);
         }),
       );
     }),
   );
+});
 
+layer(nodeServices, { excludeTestServices: true })("intake, continued", (it) => {
   it.effect("keeps both when a different package has the same name", () =>
     Effect.gen(function* keepsBoth() {
       const fileSystem = yield* FileSystem.FileSystem;
@@ -104,8 +111,11 @@ layer(nodeServices, { excludeTestServices: true })("intake", (it) => {
       yield* withSettings((library) =>
         Effect.gen(function* inLibrary() {
           const placed = yield* intake([first, second]);
+
           expect(placed).toBe(BOTH);
+
           const names = yield* listed(library);
+
           expect(names).toStrictEqual(["Cabin (2).unitypackage", "Cabin.unitypackage"]);
         }),
       );
@@ -127,10 +137,15 @@ layer(nodeServices, { excludeTestServices: true })(
         yield* withSettings((library) =>
           Effect.gen(function* inLibrary() {
             const placed = yield* intake([first, second]);
+
             expect(placed).toBe(BOTH);
+
             const names = yield* listed(library);
+
             expect(names).toStrictEqual(["Cabin (2).unitypackage", "Cabin.unitypackage"]);
+
             const again = yield* intake([second, first]);
+
             expect(again).toBe(NONE);
           }),
         );
@@ -154,15 +169,20 @@ layer(nodeServices, { excludeTestServices: true })(
           Effect.gen(function* inLibrary() {
             yield* writeTree(library, { "Dress/Dress.unitypackage": "DRESS" });
             const placed = yield* intake([zip]);
+
             expect(placed).toBe(BOTH);
+
             const names = yield* listed(path.join(library, "Dress"));
+
             expect(names).toStrictEqual([
               "Dress (2).unitypackage",
               "Dress.unitypackage",
               "Textures",
               path.join("Textures", "dress.png"),
             ]);
+
             const again = yield* intake([zip]);
+
             expect(again).toBe(NONE);
           }),
         );
@@ -197,10 +217,15 @@ layer(nodeServices, { excludeTestServices: true })("intake of an escaping zip", 
       yield* withSettings((library) =>
         Effect.gen(function* inLibrary() {
           const failure = yield* Effect.flip(intake([zip]));
+
           expect(failure).toBeInstanceOf(IntakeFailed);
+
           const written = yield* listed(path.dirname(library));
+
           expect(written).toStrictEqual([]);
+
           const kept = yield* listed(downloads);
+
           expect(kept).toStrictEqual(["Bundle.zip"]);
         }),
       );
@@ -226,8 +251,11 @@ layer(nodeServices, { excludeTestServices: true })("intake of loose files", (it)
       yield* withSettings((library) =>
         Effect.gen(function* inLibrary() {
           const placed = yield* intake([crate, kit]);
+
           expect(placed).toBe(BOTH);
+
           const names = yield* listed(library);
+
           expect(names).toStrictEqual([
             "Kit",
             path.join("Kit", "Models"),

@@ -133,7 +133,7 @@ export const createTraffic = (paints: Paints): Traffic => {
   group.add(bodies, lamps, train, solidOf(props.infra, paints.toon));
   return {
     group,
-    drive: (time) => {
+    drive: (time): void => {
       for (const [index, car] of CARS.entries()) {
         const matrix = placeOf(car, time);
         bodies.setMatrixAt(index, matrix);

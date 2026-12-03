@@ -46,6 +46,7 @@ describe("upstream against upstream", () => {
       (target) =>
         Effect.gen(function* guard() {
           const live = yield* measure(target);
+
           expect(live.ratio).toBeLessThanOrEqual(recordedNoise(target).ratio);
         }),
       TIMEOUT_MS,

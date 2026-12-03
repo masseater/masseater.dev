@@ -31,6 +31,7 @@ it.effect("mcp:read のトークンは発行直後なら通す", () =>
     Effect.gen(function* servesFreshToken() {
       const { token } = yield* issued("mcp:read");
       const status = yield* statusOf("mcp:read", token);
+
       expect(status).toBe(OK);
     }),
   ),
@@ -42,6 +43,7 @@ it.effect("mcp:read のトークンは 1 時間を過ぎたら 401 で断る", (
       const { token } = yield* issued("mcp:read");
       yield* sql("UPDATE api_token SET created_at = '2020-01-01T00:00:00.000Z'");
       const status = yield* statusOf("mcp:read", token);
+
       expect(status).toBe(UNAUTHORIZED);
     }),
   ),
@@ -52,6 +54,7 @@ it.effect("書き込みのトークンは MCP の読み取りに使えない", (
     Effect.gen(function* refusesWriteToken() {
       const { token } = yield* issued("memory:write");
       const status = yield* statusOf("mcp:read", token);
+
       expect(status).toBe(FORBIDDEN);
     }),
   ),

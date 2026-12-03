@@ -18,9 +18,12 @@ describe("the port against upstream", () => {
       Effect.gen(function* compare() {
         const left = yield* captureFrame(upstreamUrl(target));
         const right = yield* captureFrame(portUrl(target));
+
         expect(right.width).toBe(left.width);
         expect(right.height).toBe(left.height);
+
         const difference = compareFrames({ left, right });
+
         expect(difference.covered).toBeGreaterThan(NOTHING);
         expect(difference.ratio).toBeLessThanOrEqual(allowedRatio(target));
       }),

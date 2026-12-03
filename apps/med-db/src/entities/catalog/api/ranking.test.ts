@@ -19,6 +19,7 @@ it.effect("曲の順位は使った動画の本数の多い順に、指定した
   Effect.gen(function* ranksSongs() {
     const { songs } = yield* seedCatalog;
     const ranking = yield* rankSongs(TOP_THREE);
+
     expect(ranking).toStrictEqual([
       { id: songs.twiceEarlier, title: "あ 二本で使う曲", useCount: TWICE },
       { id: songs.twiceLater, title: "い 二本で使う曲", useCount: TWICE },
@@ -31,6 +32,7 @@ it.effect("動画の順位はパートのある動画だけを、パートの多
   Effect.gen(function* ranksVideos() {
     const { videos } = yield* seedCatalog;
     const top = yield* rankVideos(TOP_TWO);
+
     expect(top).toStrictEqual([
       {
         id: videos.longEarlier,

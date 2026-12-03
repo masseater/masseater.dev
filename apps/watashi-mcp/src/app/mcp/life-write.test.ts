@@ -53,9 +53,12 @@ it.effect("通らない記録が 1 件でもあれば、どの記録も書かな
       const failure = yield* Effect.flip(
         writeLife(writer)([todo("洗濯"), todo("掃除"), foreignIds]),
       );
+
       expect(failure).toMatchObject({ _tag: "InvalidRecord" });
       expect(failure).toHaveProperty("message", expect.stringContaining("records[2]"));
+
       const listed = yield* todos;
+
       expect(listed).toMatchObject({ total: 0 });
     }),
   ),
@@ -68,8 +71,11 @@ it.effect("無い ref を直す記録があれば、どの記録も書かない"
       const failure = yield* Effect.flip(
         writeLife(writer)([todo("洗濯"), { ref: "todo:99", title: "掃除" }]),
       );
+
       expect(failure).toMatchObject({ _tag: "RecordNotFound", ref: "todo:99" });
+
       const listed = yield* todos;
+
       expect(listed).toMatchObject({ total: 0 });
     }),
   ),
@@ -81,9 +87,12 @@ it.effect("valuesSchema に合わない値があれば、どの記録も書か�
       yield* resetDatabase;
       yield* writeLife(writer)([sleepKind(HOURS)]);
       const failure = yield* Effect.flip(writeLife(writer)([todo("洗濯"), slept({ naps: 1 })]));
+
       expect(failure).toMatchObject({ _tag: "InvalidRecord" });
       expect(failure).toHaveProperty("message", expect.stringContaining("records[1]"));
+
       const listed = yield* todos;
+
       expect(listed).toMatchObject({ total: 0 });
     }),
   ),
@@ -98,6 +107,7 @@ it.effect("同じ呼び出しで valuesSchema を広げた kind の値は書け�
         sleepKind({ ...HOURS, naps: { type: "number" } }),
         slept({ naps: 1 }),
       ]);
+
       expect(result.written).toHaveLength(KIND_AND_EVENT);
     }),
   ),
@@ -113,6 +123,7 @@ it.effect("書いている途中で保存に失敗したら、書けた ref を�
       );
       yield* sql("DROP TRIGGER refuse_failing_todo");
       const listed = yield* todos;
+
       expect(listed).toMatchObject({ total: 1, items: [{ ref: "todo:1" }] });
       expect(failure).toMatchObject({ _tag: "StorageFailed" });
       expect(failure).toHaveProperty("message", expect.stringContaining("records[1]"));

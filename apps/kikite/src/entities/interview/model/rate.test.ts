@@ -27,6 +27,7 @@ describe("rated", () => {
 
   it("clears the rating when the same one is chosen again", () => {
     const off = rated({ id: QUESTION_ID, rating: "off" });
+
     expect(off(off([SPEECH, QUESTION]))).toStrictEqual([SPEECH, QUESTION]);
   });
 

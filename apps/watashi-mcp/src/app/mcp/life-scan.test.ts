@@ -46,6 +46,7 @@ it.effect("1 回の走査に収まらない数の作品があっても、同じ�
       const first = yield* writeLife(writer)([{ ...book, status: "doing" }]);
       yield* sql(fillers("media_item", SCAN_LIMIT));
       const second = yield* writeLife(writer)([{ ...book, status: "done" }]);
+
       expect(second.written).toStrictEqual(first.written);
     }),
   ),
@@ -58,6 +59,7 @@ it.effect("1 回の走査に収まらない数の事実があっても、今の�
       yield* writeLife(writer)([home("池袋に住んでいる", "2020-04")]);
       yield* sql(OTHER_FACTS);
       const moved = yield* writeLife(writer)([home("新宿に住んでいる", "2024-04")]);
+
       expect(typesOf(moved.notices)).toContain("replaced");
     }),
   ),
@@ -69,12 +71,17 @@ it.effect("読み取りが走査の上限に届いたら、結果で知らせる
       yield* resetDatabase;
       yield* sql(fillers("todo", SCAN_LIMIT));
       const within = yield* routeLifeRead({ record: "todo" });
+
       expect(within).toMatchObject({ total: SCAN_LIMIT });
       expect(within).not.toHaveProperty("notices");
+
       yield* writeLife(writer)([{ record: "todo", source: "said", title: "filler の次" }]);
       const beyond = yield* routeLifeRead({ record: "todo" });
+
       expect(beyond).toMatchObject({ total: SCAN_LIMIT, ...SCAN_NOTICE });
+
       const found = yield* lifeRecall({ question: "filler" });
+
       expect(found).toMatchObject(SCAN_NOTICE);
     }),
   ),

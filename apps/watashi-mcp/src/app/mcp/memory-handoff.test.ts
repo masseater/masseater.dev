@@ -36,10 +36,15 @@ it.effect("制限付きのメモは group を渡さない検索に出ず、渡�
     Effect.gen(function* hidesRestricted() {
       yield* writeNda;
       const without = yield* readMemory({ query: "方針" });
+
       expect(without).toMatchObject({ total: 1, items: [{ name: "open-note" }] });
+
       const withGroup = yield* readMemory({ query: "方針", group: "grp-a" });
+
       expect(withGroup).toMatchObject({ total: 2 });
+
       const wrong = yield* readMemory({ query: "方針", group: "grp-b" });
+
       expect(wrong).toMatchObject({ total: 1 });
     }),
   ),
@@ -50,16 +55,23 @@ it.effect("制限付きのメモは group なしでは名前を指しても読�
     Effect.gen(function* refusesWithoutGroup() {
       yield* writeNda;
       const read = yield* Effect.flip(readMemory({ project: "案件", name: "kickoff" }));
+
       expect(read).toMatchObject({ _tag: "MemoryRestricted" });
+
       const write = yield* Effect.flip(
         writeMemory(writer)({ project: "案件", name: "kickoff", content: "上書き" }),
       );
+
       expect(write).toMatchObject({ _tag: "MemoryRestricted" });
+
       const retract = yield* Effect.flip(
         writeMemory(writer)({ project: "案件", name: "kickoff", retract: true, reason: "x" }),
       );
+
       expect(retract).toMatchObject({ _tag: "MemoryRestricted" });
+
       const read2 = yield* readMemory(nda);
+
       expect(read2).toMatchObject({ items: [{ content: "方針を決めた", group: "grp-a" }] });
     }),
   ),
@@ -72,13 +84,18 @@ it.effect("古い版へ戻しても制限は外れず、unrestrict で外せる"
       yield* writeMemory(writer)({ ...nda, content: "方針を変えた" });
       yield* writeMemory(writer)({ ...nda, restoreTo: 1 });
       const restored = yield* readMemory(nda);
+
       expect(restored).toMatchObject({ items: [{ content: "方針を決めた", group: "grp-a" }] });
+
       const refused = yield* Effect.flip(
         unrestrictMemory(writer)({ project: "案件", name: "kickoff", group: "grp-b" }),
       );
+
       expect(refused).toMatchObject({ _tag: "MemoryRestricted" });
+
       yield* unrestrictMemory(writer)({ project: "案件", name: "kickoff", group: "grp-a" });
       const open = yield* readMemory({ project: "案件", name: "kickoff" });
+
       expect(open).toMatchObject({ items: [{ name: "kickoff" }] });
     }),
   ),
@@ -92,9 +109,13 @@ it.effect("finding は出典と asOf を、decision は asOf を求める", () =
       const noSource = yield* Effect.flip(
         writeMemory(writer)({ ...base, kind: "finding", asOf: "2026-11-29" }),
       );
+
       expect(noSource).toMatchObject({ _tag: "InvalidRecord" });
+
       const noDate = yield* Effect.flip(writeMemory(writer)({ ...base, kind: "decision" }));
+
       expect(noDate).toMatchObject({ _tag: "InvalidRecord" });
+
       yield* writeMemory(writer)({
         ...base,
         kind: "finding",
@@ -103,6 +124,7 @@ it.effect("finding は出典と asOf を、decision は asOf を求める", () =
         tags: ["cloudflare", "pricing"],
       });
       const read = yield* readMemory({ project: "調査", name: "pricing" });
+
       expect(read).toMatchObject({
         items: [
           {
@@ -137,10 +159,15 @@ it.effect("kind と tag で絞り、tags の語でも探せる", () =>
     Effect.gen(function* filtersByKindAndTag() {
       yield* seedKinds;
       const findings = yield* readMemory({ kind: "finding" });
+
       expect(findings).toMatchObject({ total: 1, items: [{ name: "a" }] });
+
       const tagged = yield* readMemory({ tag: "alpha" });
+
       expect(tagged).toMatchObject({ total: 2 });
+
       const byTagText = yield* readMemory({ query: "beta" });
+
       expect(byTagText).toMatchObject({ total: 1, items: [{ name: "c" }] });
     }),
   ),
@@ -151,6 +178,7 @@ it.effect("detail: index は本文を返さない", () =>
     Effect.gen(function* indexesWithoutContent() {
       yield* seedKinds;
       const index = yield* readMemory({ tag: "beta", detail: "index" });
+
       expect(index).toMatchObject({
         items: [{ name: "c", kind: "note", tags: ["alpha", "beta"] }],
       });

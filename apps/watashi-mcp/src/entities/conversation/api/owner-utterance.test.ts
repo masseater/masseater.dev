@@ -30,6 +30,7 @@ describe("本人の発言の取り出し", () => {
 
   it("uuid と時刻を添える", () => {
     const line = user("u1", '"はい"');
+
     expect(ownerUtterances(line)).toStrictEqual([{ uuid: "u1", timestamp: AT, text: "はい" }]);
   });
 
@@ -48,6 +49,7 @@ describe("本人の発言の取り出し", () => {
       user("o", '"<local-command-stdout>done</local-command-stdout>"'),
       "{broken",
     );
+
     expect(said(transcript)).toStrictEqual([]);
   });
 
@@ -68,6 +70,7 @@ describe("プロジェクトの wake からの本人の発言の取り出し", (
       String.raw`<note>コーディネーターの言葉</note></relay></coordinator-relay>"`,
     ];
     const line = user("w", Arr.join(wake, ""));
+
     expect(said(line)).toStrictEqual(["日本語にして & <急ぎ>", "取り込むのは発言だけ"]);
   });
 
@@ -82,11 +85,13 @@ describe("プロジェクトの wake からの本人の発言の取り出し", (
       Arr.join(relay, ""),
       '"isMeta":true,"origin":{"kind":"task-notification"},',
     );
+
     expect(said(line)).toStrictEqual(["クラウドからも送れるようにして"]);
   });
 
   it("人の発言の無い wake は何も返さない", () => {
     const wake = String.raw`"<wake reason=\"task-notification\"><message from=\"agent\">done</message></wake>"`;
+
     expect(said(user("w", wake))).toStrictEqual([]);
   });
 });

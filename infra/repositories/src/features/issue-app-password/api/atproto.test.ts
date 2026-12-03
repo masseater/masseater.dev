@@ -89,6 +89,7 @@ test("変更前に平文で置かれたパスワードはそのまま渡し、�
       const first = yield* issueAppPassword({ env, granted: true });
       const migrated = rows.get(PASSWORD_ROW);
       const second = yield* issueAppPassword({ env, granted: true });
+
       expect(first).toStrictEqual(ISSUED);
       expect(isSealed(migrated)).toBe(true);
       expect(second).toStrictEqual(ISSUED);
@@ -101,6 +102,7 @@ test("封筒で置かれたパスワードは復号して渡す", () =>
       const { env } = memoryStore();
       yield* writeSealed({ env, name: PASSWORD_ROW, plaintext: PASSWORD });
       const issued = yield* issueAppPassword({ env, granted: true });
+
       expect(issued).toStrictEqual(ISSUED);
     }),
   ));
@@ -112,6 +114,7 @@ test("復号できない封筒は、パスワードが無いときと同じに�
       yield* writeSealed({ env, name: PASSWORD_ROW, plaintext: PASSWORD });
       const other = { ...env, SEAL_KEY: randomKey() };
       const issued = yield* issueAppPassword({ env: other, granted: true });
+
       expect(issued).toStrictEqual(Option.none());
     }),
   ));
@@ -121,6 +124,7 @@ test("権限が無ければ、行を読まずに何も渡さない", () =>
     Effect.gen(function* notGranted() {
       const { env, rows } = memoryStore({ [PASSWORD_ROW]: PASSWORD });
       const issued = yield* issueAppPassword({ env, granted: false });
+
       expect(issued).toStrictEqual(Option.none());
       expect(rows.get(PASSWORD_ROW)).toStrictEqual(Option.some(PASSWORD));
     }),
@@ -135,6 +139,7 @@ test("パスワードの受け口は 5 回まで試させ、6 回目からはサ
         submitWrong,
         { concurrency: 1 },
       );
+
       expect(Arr.take(statuses, LIMIT)).toStrictEqual(Arr.makeBy(LIMIT, () => UNAUTHORIZED));
       expect(Arr.drop(statuses, LIMIT)).toStrictEqual([TOO_MANY_REQUESTS, TOO_MANY_REQUESTS]);
       expect(Option.isSome(rows.get(ATTEMPTS_ROW))).toBe(true);
@@ -152,6 +157,7 @@ test("パスワードの形をしていない送信は断り、試行には数�
         { concurrency: 1 },
       );
       const afterwards = yield* submitWrong(env);
+
       expect(Arr.dedupe(statuses)).toStrictEqual([UNAUTHORIZED]);
       expect(afterwards).toBe(UNAUTHORIZED);
       expect(rows.get(PASSWORD_ROW)).toStrictEqual(Option.none());
@@ -165,6 +171,7 @@ test("持ち主としてサインインできたパスワードは 204 で受け
       const body = Option.getOrElse(encodeJson({ password: PASSWORD }), () => "");
       const status = yield* submit(env, body);
       const issued = yield* issueAppPassword({ env, granted: true });
+
       expect(status).toBe(NO_CONTENT);
       expect(isSealed(rows.get(PASSWORD_ROW))).toBe(true);
       expect(issued).toStrictEqual(ISSUED);
@@ -177,6 +184,7 @@ test("受け口以外のリクエストは扱わず、試行にも数えない",
       const { env, rows } = memoryStore();
       const viaGet = yield* statusOf(new Request(SUBMIT_URL), env);
       const toRoot = yield* statusOf(new Request(BROKER_URL, { method: "POST" }), env);
+
       expect([viaGet, toRoot]).toStrictEqual([UNHANDLED, UNHANDLED]);
       expect(rows.get(ATTEMPTS_ROW)).toStrictEqual(Option.none());
     }),

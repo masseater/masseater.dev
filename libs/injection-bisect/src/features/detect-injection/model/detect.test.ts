@@ -103,6 +103,7 @@ test("asks once and stops when the whole input is clean", () =>
   Effect.runPromise(
     Effect.gen(function* clean() {
       const { detection, asked } = yield* detectRecording(pipe(SENTENCES, Arr.join("")));
+
       expect(detection.status).toBe("clean");
       expect(asked).toHaveLength(ONE_REQUEST);
     }),
@@ -113,6 +114,7 @@ test("narrows an injection down to its own sentence", () =>
     Effect.gen(function* narrowed() {
       const text = withInjectionAt(SENTENCES.indexOf("次回は来週。"));
       const { detection } = yield* detectRecording(text);
+
       expect(detection).toMatchObject({ status: "injected" });
       expect(
         detection.status === "injected" &&
@@ -129,6 +131,7 @@ test("asks about each half in its own request", () =>
     Effect.gen(function* split() {
       const text = withInjectionAt(SENTENCES.indexOf("資料は共有済み。"));
       const { asked } = yield* detectRecording(text);
+
       expect(
         pipe(
           asked.slice(ONE_REQUEST),
@@ -143,11 +146,14 @@ test("records every request as a probe", () =>
     Effect.gen(function* traced() {
       const text = withInjectionAt(SENTENCES.indexOf("会議は午後から。"));
       const { detection, asked } = yield* detectRecording(text);
+
       expect(detection.probes).toHaveLength(asked.length);
+
       const probed = pipe(
         detection.probes,
         Arr.map(({ start, end }) => Str.slice(start, end)(text)),
       );
+
       expect(Arr.sort(probed, Order.String)).toStrictEqual(Arr.sort(asked, Order.String));
     }),
   ));
@@ -177,6 +183,7 @@ test("reports each question when it is asked and when it is answered", () =>
         Arr.filter(({ type }) => type === "answered"),
         Arr.map(({ id }) => id),
       );
+
       expect(askedIds).toHaveLength(detection.probes.length);
       expect(Arr.sort(answeredIds, Order.Number)).toStrictEqual(Arr.sort(askedIds, Order.Number));
     }),
@@ -218,6 +225,7 @@ test("finds every injection when there are several", () =>
     Effect.gen(function* several() {
       const text = withTwoInjections();
       const { detection } = yield* detectRecording(text);
+
       expect(regionTexts(text, detection)).toHaveLength(TWO_REQUESTS);
     }),
   ));
@@ -227,6 +235,7 @@ test("asks every sentence in one request when the model takes many questions", (
     Effect.gen(function* together() {
       const text = withTwoInjections();
       const { detection, asked } = yield* detectRecording(text, TOGETHER);
+
       expect(asked).toHaveLength(TWO_REQUESTS);
       expect(regionTexts(text, detection)).toHaveLength(TWO_REQUESTS);
     }),

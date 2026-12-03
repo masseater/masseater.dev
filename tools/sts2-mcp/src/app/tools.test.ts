@@ -90,10 +90,13 @@ it.live("sts2_state はトンネルを開いてホストのブリッジの状態
   Effect.gen(function* readsState() {
     const game = fakeGame({ states: [gameState({ scene: "NRun" })] });
     const { isError, text } = yield* callTool(game, { name: "sts2_state", arguments: {} });
+
     expect(isError).toBe(false);
     expect(text).toContain('"scene":"NRun"');
     expect(game.now().tunnels).toStrictEqual([ONE_INSTANCE]);
+
     const [request] = game.now().sent;
+
     expect(request).toMatchObject({ url: `http://127.0.0.1:${String(HOST_PORT)}/state` });
   }),
 );
@@ -105,9 +108,12 @@ it.live("sts2_act は操作を送り、画面が落ち着くまで待ってか�
       name: "sts2_act",
       arguments: { instance: ONE_INSTANCE, action: PLAY_FIRST_CARD },
     });
+
     expect(isError).toBe(false);
     expect(text).toMatch(/"message":"done".*"scene":"NCombat"/su);
+
     const [action, ...polls] = game.now().sent;
+
     expect(action).toMatchObject({
       url: `http://127.0.0.1:${String(SECOND_PORT)}/action`,
       body: '{"_tag":"play_card","card":0,"target":2}',
@@ -137,9 +143,12 @@ it.live("sts2_start はビルド済みと同じ ref と mod なら作り直さ�
       name: "sts2_start",
       arguments: { ref: "main", mods: ["Sample"], instances: TWO_INSTANCES },
     });
+
     expect(isError).toBe(false);
     expect(text).toContain('"deployed":false');
+
     const [, launch, ...others] = game.now().scripts;
+
     expect(launch).toContain("-Instances 2 -Mods 'Sample' -SkipBuild");
     expect(others).toStrictEqual([]);
     expect(game.now().tunnels).toStrictEqual([TWO_INSTANCES]);
@@ -155,9 +164,12 @@ it.live("sts2_start は ref が違うときだけビルドしてから起動し�
       name: "sts2_start",
       arguments: { ref: "claude/topic", mods: ["Sample"] },
     });
+
     expect(isError).toBe(false);
     expect(text).toContain('"deployed":true');
+
     const [inspect, deploy, launch] = game.now().scripts;
+
     expect(inspect).toContain("fetch --quiet origin 'claude/topic'");
     expect(deploy).toContain("-BridgeBasePort 47100 -JoinClientIdBase 999 -Instances 1");
     expect(deploy).toContain("-NoLaunch");
@@ -171,6 +183,7 @@ it.live("sts2_start は何も入っていない VM では main をビルドし�
     const game = fakeGame({ guest: guestFor("WANTED=", LAUNCHED) });
     yield* callTool(game, { name: "sts2_start", arguments: {} });
     const [, deploy] = game.now().scripts;
+
     expect(deploy).toContain("fetch --quiet origin 'main'");
   }),
 );
@@ -180,6 +193,7 @@ it.live("sts2_start は mod だけが違うときは入っている版のまま�
     const game = fakeGame({ guest: guestFor(NOT_BUILT, LAUNCHED) });
     yield* callTool(game, { name: "sts2_start", arguments: { mods: ["Other"] } });
     const [, deploy] = game.now().scripts;
+
     expect(deploy).toContain("fetch --quiet origin 'abc'");
     expect(deploy).toContain("-Mods 'Other'");
   }),
@@ -191,6 +205,7 @@ it.live("sts2_start はビルドが失敗したらトンネルを開かずに出
       guest: guestFor("WANTED=", { exitCode: FAILED, output: "build failed" }),
     });
     const { isError, text } = yield* callTool(game, { name: "sts2_start", arguments: {} });
+
     expect(isError).toBe(true);
     expect(text).toContain("build failed");
     expect(game.now().tunnels).toStrictEqual([]);
@@ -201,6 +216,7 @@ it.live("ブリッジが失敗を返したら isError の結果にする", () =>
   Effect.gen(function* bridgeFails() {
     const game = fakeGame({ failState: true });
     const { isError } = yield* callTool(game, { name: "sts2_state", arguments: {} });
+
     expect(isError).toBe(true);
   }),
 );
@@ -209,12 +225,15 @@ it.live("sts2_screenshot は instance を省くとデスクトップ全体を、
   Effect.gen(function* capturesBoth() {
     const game = fakeGame();
     const desktop = yield* callTool(game, { name: "sts2_screenshot", arguments: {} });
+
     expect(desktop.kinds).toStrictEqual(["image"]);
     expect(game.now().tunnels).toStrictEqual([]);
+
     const window = yield* callTool(game, {
       name: "sts2_screenshot",
       arguments: { instance: ONE_INSTANCE },
     });
+
     expect(window.kinds).toStrictEqual(["image"]);
     expect(game.now().tunnels).toStrictEqual([TWO_INSTANCES]);
   }),

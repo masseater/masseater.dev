@@ -79,10 +79,15 @@ it.effect("条件に合う行だけを、続きの呼び出しで足しながら
   Effect.gen(function* writesInChunks() {
     yield* seed;
     const first = yield* run({ limit: TWO });
+
     expect(first).toStrictEqual({ videoId: "sm100", total: THREE, written: TWO, next: TWO });
+
     const second = yield* run({ from: TWO, limit: TWO });
+
     expect(second).toStrictEqual({ videoId: "sm100", total: THREE, written: ONE });
+
     const rows = yield* written;
+
     expect(rows).toStrictEqual([
       [ONE, "曲 A"],
       [TWO, "曲 B"],
@@ -96,6 +101,7 @@ it.effect("担当者は other で結ぶ", () =>
     yield* seed;
     yield* run({});
     const roles = yield* fromCatalog((db) => db.select({ role: partStaff.role }).from(partStaff));
+
     expect(roles).toHaveLength(FOUR);
   }).pipe(withCatalog),
 );

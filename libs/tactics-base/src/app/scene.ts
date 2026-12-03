@@ -58,7 +58,7 @@ const dress = (scene: Scene, stage: Stage): Dressing => {
   return {
     ground,
     props: yard.props,
-    step: ({ time, tick }) => {
+    step: ({ time, tick }): void => {
       traffic.drive(time);
       harbour.sail(time);
       for (const [index, beacon] of town.beacons.entries()) {
@@ -79,7 +79,7 @@ export const createWorld = (brief: Brief, paints: Paints): World => {
     ...cast,
     scene,
     terrain,
-    step: (pulse, alertOf) => {
+    step: (pulse, alertOf): void => {
       set.step(pulse);
       waveFlag(cast.members, pulse.time, brief.motion === "reduced");
       for (const post of cast.posts) {

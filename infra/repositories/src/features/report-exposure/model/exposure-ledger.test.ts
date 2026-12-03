@@ -66,6 +66,7 @@ test("見たことのある守りは、今回見えなくても台帳に残す",
       yield* remember({ env, observed: [{ kind: "host", key: "kikite.masseater.dev" }] });
       const response = yield* remember({ env, observed: [{ kind: "repository", key: "42" }] });
       const ledger: unknown = yield* Effect.promise(() => response.json());
+
       expect(ledger).toStrictEqual({
         entries: [
           { kind: "host", key: "kikite.masseater.dev" },
@@ -86,6 +87,7 @@ test("同じ見つけたものは 24 時間に 1 回だけ Claude に知らせ�
       yield* TestClock.adjust(AN_HOUR);
       yield* report(env, [FOUND]);
       const requests = yield* Ref.get(sent);
+
       expect([early.length, requests.length]).toStrictEqual([ONCE, TWICE]);
       expect(pipe(requests, Arr.every(fromThisRun))).toBe(true);
     }),
@@ -99,6 +101,7 @@ test("一度直って再び見つかったものは、24 時間を待たずに�
       yield* report(env, []);
       yield* report(env, [FOUND]);
       const requests = yield* Ref.get(sent);
+
       expect(requests).toHaveLength(TWICE);
     }),
   ));
@@ -109,6 +112,7 @@ test("何も見つからなければ知らせない", () =>
       const { env, sent } = yield* withQueue;
       yield* report(env, []);
       const requests = yield* Ref.get(sent);
+
       expect(requests).toStrictEqual([]);
     }),
   ));
@@ -152,6 +156,7 @@ test("Claude への指示に貼る行は、改行や制御文字、見えない�
     `${FOUND.line}\u200B`,
     "",
   ];
+
   expect(
     pipe(
       smuggled,

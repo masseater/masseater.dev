@@ -57,9 +57,12 @@ it("solidifies a plane into a closed box", () => {
 it("subdivides a box with Catmull-Clark", () => {
   const pull = PULL_PARTS / PULL_WHOLE;
   const result = subdivided({ levels: UNIT, rules: SMOOTH })(box);
+
   expect(result.faces).toHaveLength(BOX_FACES * SQUARE);
+
   const [across = NONE, up = NONE, depth = NONE] = result.points[NONE] ?? [];
   const pulled = HALF - HALF * pull;
+
   expect(across).toBeCloseTo(pulled, DIGITS);
   expect(up).toBeCloseTo(pulled, DIGITS);
   expect(depth).toBeCloseTo(-HALF * pull, DIGITS);
@@ -69,12 +72,14 @@ describe("modifiers", () => {
   it("keeps beveled edges sharp through subdivision", () => {
     const sharp = beveled({ limit: "angle", angle: THICKNESS })(box);
     const result = subdivided({ levels: STEP, rules: SMOOTH })(sharp);
+
     expect(sharp.edges).toHaveLength(BOX_FACES * STEP);
     expect(result.points.slice(NONE, BOX_POINTS)).toStrictEqual(box.points);
   });
 
   it("keeps a plane's corners with corner-preserving boundaries", () => {
     const result = subdivided({ levels: STEP, rules: SMOOTH })(plane);
+
     expect(result.faces).toHaveLength(SQUARE * SQUARE);
     expect(result.points.slice(NONE, SQUARE)).toStrictEqual(squarePoints);
   });
@@ -83,6 +88,7 @@ describe("modifiers", () => {
     const frame = new Matrix4().toArray();
     const base = { axes: [NONE], frame, flipU: false, flipV: false, uvOffset: [], uvShift: [] };
     const result = mirrored(base)(plane);
+
     expect(result.points).toHaveLength(SQUARE * STEP);
     expect(result.points[SQUARE + UNIT]).toStrictEqual([AWAY, NONE, NONE]);
     expect(result.faces).toHaveLength(STEP);
@@ -91,6 +97,7 @@ describe("modifiers", () => {
   it("repeats by an offset", () => {
     const offset = new Matrix4().makeTranslation(STEP, NONE, NONE).toArray();
     const result = repeated({ count: COPIES, offset, uvOffset: [] })(plane);
+
     expect(result.faces).toHaveLength(COPIES);
     expect(result.points.at(AWAY)).toStrictEqual([STEP * STEP, UNIT, NONE]);
   });
@@ -105,6 +112,7 @@ describe("modifiers", () => {
       result.faces,
       Array.map(({ material }) => material),
     );
+
     expect(new Set(depths)).toStrictEqual(new Set([-THICKNESS, NONE]));
     expect(materials).toStrictEqual([NONE, UNIT, ...Array.replicate(STEP, SQUARE)]);
   });

@@ -19,6 +19,7 @@ import type { Sent } from "./tools.test.support.ts";
 beforeAll(() => {
   github.listen({ onUnhandledFrame: "error" });
 });
+
 beforeEach(() => {
   setScene({});
 });
@@ -61,6 +62,7 @@ const sentTo = (method: string, path: string): readonly Sent[] =>
 it.effect("新しい記事はブランチと PR を作り、auto-merge を有効にする", () =>
   Effect.gen(function* newArticle() {
     const { isError, text } = yield* writeArticle;
+
     expect(isError).toBe(false);
     expect(text).toContain(`/pull/${String(NEW_PULL)}`);
     expect(sentTo("POST", `${REPO}/git/refs`)).toStrictEqual([
@@ -78,6 +80,7 @@ it.effect("auto-merge の HTTP が失敗したら成功と返さず、失敗し�
   Effect.gen(function* autoMergeRejected() {
     setScene({ graphql: { status: UNAUTHORIZED, body: { message: "Bad credentials" } } });
     const { isError, text } = yield* writeArticle;
+
     expect(isError).toBe(true);
     expect(text).toContain("enable auto-merge");
   }),
@@ -89,6 +92,7 @@ it.effect("GraphQL が auto-merge を断ったら、PR をそのままマージ�
       graphql: { status: OK, body: { errors: [{ message: "Pull request is in clean status" }] } },
     });
     const { isError } = yield* writeArticle;
+
     expect(isError).toBe(false);
     expect(sentTo("PUT", `${REPO}/pulls/${String(NEW_PULL)}/merge`)).toHaveLength(ONCE);
   }),
@@ -100,6 +104,7 @@ it.effect(
     Effect.gen(function* branchLeftOver() {
       setScene({ branches: [BRANCH], openPulls: { [BRANCH]: OPEN_PULL } });
       const { isError, text } = yield* writeArticle;
+
       expect(isError).toBe(false);
       expect(text).toContain(`/pull/${String(OPEN_PULL)}`);
       expect(sentTo("PATCH", `${REPO}/git/refs/heads/${BRANCH}`)).toStrictEqual([
@@ -117,6 +122,7 @@ it.effect("記事の書き込みが失敗したら、失敗した手順を返す
   Effect.gen(function* commitRejected() {
     setScene({ commit: { status: CONFLICT, body: { message: "sha does not match" } } });
     const { isError, text } = yield* writeArticle;
+
     expect(isError).toBe(true);
     expect(pipe(text, Str.includes("commit file"))).toBe(true);
     expect(sentTo("POST", `${REPO}/pulls`)).toStrictEqual([]);

@@ -50,6 +50,7 @@ describe("ArticleInput", () => {
 
   test("tags と infobox は省いてよい", () => {
     const { tags: _tags, infobox: _infobox, ...required } = VALID;
+
     expect(accepts(required)).toBe(true);
   });
 
@@ -62,6 +63,7 @@ describe("ArticleInput", () => {
       decode({ ...VALID, description: "Web の開発" }),
       Result.match({ onFailure: (error) => error.message, onSuccess: () => "" }),
     );
+
     expect(message).toContain("文末は「。」で終える");
   });
 });

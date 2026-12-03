@@ -38,6 +38,13 @@ const repository = repositoryConfig({
     remoteCache: "https://task-cache.masseater.dev/projects/masseater.dev",
     tasks: { "db-check-all": "vp run -r db:check" },
   },
+  gitHooks: {
+    "pre-commit": [
+      "vp exec lap staged -- env GOMEMLIMIT=4GiB vp staged",
+      "vp exec lap msch-staged -- vp exec msch --staged",
+    ],
+    "pre-push": ["vp exec msch --pre-push", "vp exec lap pre-push -- vp run verify"],
+  },
 });
 
 export default defineConfig({

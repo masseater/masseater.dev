@@ -27,6 +27,7 @@ describe("arranging a medley from whole songs", () => {
         plan.hits,
         Arr.filter((hit) => hit.bar === bar),
       );
+
       expect(here).toContainEqual(expect.objectContaining({ track: "Kick", step: NONE }));
       expect(here).toContainEqual(
         expect.objectContaining({ track: "Snare", step: STEPS_PER_BEAT }),
@@ -63,6 +64,7 @@ describe("the counter line of a guest block", () => {
       plan.notes.Counter,
       Arr.map((note) => note.start),
     );
+
     expect(Math.min(...starts)).toBeGreaterThanOrEqual(TWO * STEPS_PER_BEAT * STEPS_PER_BEAT);
     expect(plan.layers).toHaveLength(ONE);
   });
@@ -97,6 +99,7 @@ describe("a table with gaps in its base row", () => {
       Arr.flatMap((track) => arranged.plan.notes[track]),
       Arr.filter((note) => note.start >= first && note.start < last),
     );
+
     expect(inside).toStrictEqual([]);
   });
 
@@ -105,6 +108,7 @@ describe("a table with gaps in its base row", () => {
       arranged.plan.songs,
       Arr.map((song) => song.start),
     );
+
     expect(starts).toStrictEqual([NONE, SECOND_AT]);
   });
 
@@ -116,6 +120,7 @@ describe("a table with gaps in its base row", () => {
         { layer: 1, song: "third", srcBar: 16, bars: TWO, at: ORPHAN_AT, shift: NONE },
       ],
     };
+
     expect(arrange(orphaned, songs()).problems).toContain(
       "bar 21: third has no section underneath and is left out",
     );

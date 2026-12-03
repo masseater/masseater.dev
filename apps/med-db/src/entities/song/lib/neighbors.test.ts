@@ -46,6 +46,7 @@ it("曲順のわかるメドレーだけで直前と直後を数える", () => {
     part(VIDEO.three, AT.second, SELF),
     part(VIDEO.three, AT.third, SONG.echo),
   ]);
+
   expect(found.orderedVideos).toBe(TWICE);
   expect(found.before).toStrictEqual([{ id: SONG.alpha, title: "曲2", count: TWICE }]);
   expect(found.after).toStrictEqual([
@@ -61,6 +62,7 @@ it("時間が重なる別の曲を重ねとして数え、曲順のわからな�
     timed(part(VIDEO.layered, AT.third, SONG.golf), SPAN.touching),
     timed(part(VIDEO.layered, AT.fourth, SELF), SPAN.later),
   ]);
+
   expect(found.layered).toStrictEqual([{ id: SONG.foxtrot, title: "曲7", count: ONCE }]);
   expect(found.before).toStrictEqual([]);
   expect(found.after).toStrictEqual([]);
@@ -71,6 +73,7 @@ it("同じ曲が続いても自分自身は数えない", () => {
     part(VIDEO.repeat, AT.first, SELF),
     part(VIDEO.repeat, AT.second, SELF),
   ]);
+
   expect(found.before).toStrictEqual([]);
   expect(found.after).toStrictEqual([]);
 });

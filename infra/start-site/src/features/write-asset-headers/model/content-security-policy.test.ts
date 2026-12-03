@@ -41,6 +41,7 @@ test("blobWorkers allows blob workers without the client compute sources", () =>
     clientCompute: false,
     blobWorkers: true,
   });
+
   expect(directive(blobOnly, "worker-src")).toStrictEqual(["worker-src", "'self'", "blob:"]);
   expect(blobOnly).not.toContain("cdn.jsdelivr.net");
 });
