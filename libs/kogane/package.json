@@ -1,6 +1,6 @@
 {
   "name": "@r_masseater/kogane",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Claude Code plugin that suggests existing workspaces of the current pnpm monorepo for each prompt, ranked with EmbeddingGemma 2 on the user's machine.",
   "keywords": [
     "claude-code",
