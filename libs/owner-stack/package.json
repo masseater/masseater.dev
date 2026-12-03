@@ -2,7 +2,7 @@
   "name": "@masseater.dev/owner-stack",
   "version": "0.0.0",
   "private": true,
-  "description": "Finds the private stack holding the owner-only Access parts and slide index in the Alchemy state.",
+  "description": "Names the stack holding OwnerPolicy, and finds the private stack holding the Zero Trust organization, the Google IdP and the slide index in the Alchemy state.",
   "type": "module",
   "imports": {
     "#/*": "./src/*"
