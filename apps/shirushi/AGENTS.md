@@ -6,4 +6,4 @@ Do not put other people's songs or videos, or stems and stills made from them, i
 
 The screens are served by tauri-plugin-localhost from a free port on `http://127.0.0.1`, not from `tauri://localhost`. Screens on a custom scheme send no Referer, and YouTube embeds stop with Error 153. So when you add a command, also add it to `src-tauri/build.rs` and `capabilities/default.json`.
 
-It is a local desktop app with its own MCP server (rmcp on 127.0.0.1, Bearer token in the data folder), not a hosted service. The `MCP` button copies the `claude mcp add` command. A cloud thread reaches it through a port forwarded over the tailnet SSH.
+It is a local desktop app with its own MCP server (rmcp on 127.0.0.1, Bearer token in the data folder), not a hosted service. A cloud thread reaches it through a port forwarded over the tailnet SSH.

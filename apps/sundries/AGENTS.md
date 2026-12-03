@@ -4,7 +4,7 @@ This workspace is the MCP server `sundries.masseater.dev/mcp`. It gathers the ow
 
 Do not put personal data here. Keep the portal upstream ID `sundries` the same as the end of the dashboard callback that Access DCR allows.
 
-`write_sloppedia_article` and `write_sashi_reference` both open a pull request on masseater.dev through the `SLOPPEDIA_GITHUB` broker and turn on auto-merge. `registerPublishTool` builds them, so a new tool that writes a file there uses it too.
+A new tool that writes a file to masseater.dev is built with `registerPublishTool`.
 
 `list_sashi_references` reads `masseater.dev/sashi/references.json` with a plain fetch. Without the `global_fetch_strictly_public` compatibility flag, a fetch to the Worker's own zone goes to the zone's origin and skips the Worker routed there, so it returns 404. Keep the flag.
 
