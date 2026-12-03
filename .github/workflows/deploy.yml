@@ -19,6 +19,12 @@ on:
         required: true
       TAKUMI_GUARD_TOKEN:
         required: false
+      OWNER_EMAIL:
+        required: true
+      GOOGLE_OAUTH_CLIENT_ID:
+        required: true
+      GOOGLE_OAUTH_CLIENT_SECRET:
+        required: true
 
 permissions: {}
 
