@@ -1,5 +1,5 @@
 import { Access, CloudflareEnvironment } from "@alchemy.run/cloudflare";
-import { ownerStack } from "@masseater.dev/owner-stack";
+import { ACCOUNT_STACK } from "@masseater.dev/owner-stack";
 import { Effect } from "effect";
 
 export type OwnerAccessProps = Readonly<{
@@ -48,9 +48,8 @@ const ownerApplication = Effect.fn("ownerApplication")(function* ownerApplicatio
   accessTokenLifetime,
   dynamicClientRegistration,
 }: OwnerApplication) {
-  const holder = yield* ownerStack;
-  const owner = yield* Access.Policy.ref("OwnerPolicy", holder);
-  const google = yield* Access.IdentityProvider.ref("Google", holder);
+  const owner = yield* Access.Policy.ref("OwnerPolicy", ACCOUNT_STACK);
+  const google = yield* Access.IdentityProvider.ref("Google", ACCOUNT_STACK);
   return yield* Access.Application(id, {
     name,
     type: "self_hosted",
@@ -101,8 +100,7 @@ export const ownerMcpAccess = Effect.fn("ownerMcpAccess")(function* ownerMcpAcce
   portalServerId,
 }: OwnerMcpAccessProps) {
   const { accountId } = yield* yield* CloudflareEnvironment;
-  const holder = yield* ownerStack;
-  const team = yield* Access.Organization.ref("ZeroTrust", holder);
+  const team = yield* Access.Organization.ref("ZeroTrust", ACCOUNT_STACK);
   const application = yield* ownerApplication({
     id,
     name,
