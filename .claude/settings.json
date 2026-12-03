@@ -30,7 +30,6 @@
     "kogane@masseater-dev": true,
     "watashi@masseater-dev": true,
     "cc-jev-teacher@masseater": true,
-    "repo-gates@masseater": true,
     "principle-md@masseater": true
   },
   "hooks": {
@@ -43,6 +42,18 @@
             "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session-start.sh",
             "timeout": 600,
             "statusMessage": "依存関係をインストール中"
+          }
+        ]
+      },
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.intent/hooks/intent-claude-gate.mjs"],
+            "timeout": 10,
+            "statusMessage": "Loading Intent skill catalog"
           }
         ]
       }
