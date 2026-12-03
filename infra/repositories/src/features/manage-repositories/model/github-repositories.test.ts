@@ -4,7 +4,7 @@ import { http } from "msw/http";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, expect, test, vi } from "vite-plus/test";
 
-import { updateRepository } from "./github-repositories.ts";
+import { unarchive, updateRepository } from "./github-repositories.ts";
 import type { RepositorySettingsProps } from "./github-repositories.ts";
 
 const API = "https://api.github.com";
@@ -135,5 +135,75 @@ test("squash merges take the pull request title that the up-to-date check valida
     Effect.gen(function* squashed() {
       const calls = yield* callsFor(PRIVATE);
       expect(squashTitleOf(calls)).toStrictEqual(Option.some("PR_TITLE"));
+    }),
+  ));
+
+const REVIVED_ID = 1;
+const RESTING_ID = 2;
+const ACTIVE_ID = 3;
+
+const LISTED = {
+  total_count: ACTIVE_ID,
+  repositories: [
+    {
+      id: REVIVED_ID,
+      name: "revived",
+      private: false,
+      archived: true,
+      fork: false,
+      owner: { login: "masseater" },
+    },
+    {
+      id: RESTING_ID,
+      name: "resting",
+      private: false,
+      archived: true,
+      fork: false,
+      owner: { login: "masseater" },
+    },
+    {
+      id: ACTIVE_ID,
+      name: "active",
+      private: false,
+      archived: false,
+      fork: false,
+      owner: { login: "masseater" },
+    },
+  ],
+};
+
+const Archived = Schema.fromJsonString(Schema.Struct({ archived: Schema.Boolean }));
+
+const archivedOf = ({ body }: Call): Option.Option<typeof Archived.Type> =>
+  Schema.decodeOption(Archived)(body);
+
+const unarchiveCalls = (ids: ReadonlySet<number>): Effect.Effect<readonly Call[]> =>
+  Effect.gen(function* revive() {
+    const calls = yield* Ref.make<readonly Call[]>([]);
+    const context = yield* Effect.context();
+    const record = (request: StrictRequest<DefaultBodyType>): Promise<Response> => {
+      const route = `${request.method} ${new URL(request.url).pathname}`;
+      const answered = Response.json({});
+      return Effect.runPromiseWith(context)(
+        Effect.promise(() => request.text()).pipe(
+          Effect.flatMap((body) => Ref.update(calls, Arr.append({ route, body }))),
+          Effect.as(answered),
+        ),
+      );
+    };
+    network.use(
+      http.get(`${API}/installation/repositories`, () => Response.json(LISTED)),
+      http.patch(`${API}/repos/*`, ({ request }) => record(request)),
+    );
+    yield* unarchive(ids);
+    return yield* Ref.get(calls);
+  });
+
+test("unarchives only the archived repositories whose ids it is given", () =>
+  Effect.runPromise(
+    Effect.gen(function* revived() {
+      const calls = yield* unarchiveCalls(new Set([REVIVED_ID, ACTIVE_ID]));
+      expect(routesOf(calls)).toStrictEqual(["PATCH /repos/masseater/revived"]);
+      expect(pipe(calls, Arr.map(archivedOf))).toStrictEqual([Option.some({ archived: false })]);
     }),
   ));
