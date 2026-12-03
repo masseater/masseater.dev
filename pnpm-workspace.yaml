@@ -246,7 +246,7 @@ catalogs:
     fallow-similar-code: 3.50.0
     radix-ui: 1.8.1
     tailwindcss: 4.3.5
-    tsrs: 7.1.0-beta.tsrs6
+    tsrs: 7.1.0-beta.tsrs7
     typescript: 7.1.0-beta
     vite-plus: 1.8.0
 overrides:
