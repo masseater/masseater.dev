@@ -1,3 +1,4 @@
+import { PUBLISHES } from "@masseater.dev/exposure-protocol/public-repository";
 import { Array as Arr, Order, String as Str, pipe } from "effect";
 
 import type { AccessApp, Inventory } from "./inventory.ts";
@@ -92,14 +93,19 @@ const privateWorkers = (
   );
 };
 
+const isPublished = (id: string): boolean => PUBLISHES.has(Number(id));
+
+const privateIds = (inventory: Inventory): readonly string[] =>
+  pipe(
+    inventory.repositories,
+    Arr.filter((repository) => repository.private),
+    Arr.map((repository) => repository.id),
+  );
+
 const privateRepositories = ({ inventory, remembered }: Observed): readonly string[] =>
-  union(
-    pipe(
-      inventory.repositories,
-      Arr.filter((repository) => repository.private),
-      Arr.map((repository) => repository.id),
-    ),
-    remembered.repositories,
+  pipe(
+    union(privateIds(inventory), remembered.repositories),
+    Arr.filter((id) => !isPublished(id)),
   );
 
 export const privateSurface = (observed: Observed): Surface => {

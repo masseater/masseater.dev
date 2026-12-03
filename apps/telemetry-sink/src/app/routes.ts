@@ -3,11 +3,14 @@ import { Effect, Option, pipe } from "effect";
 import { admits } from "#/features/admit-key/index.ts";
 import { putBatch } from "#/features/keep-batches/index.ts";
 import { putOtlp } from "#/features/keep-otlp/index.ts";
+import { relayDecision } from "#/features/relay-decisions/index.ts";
 import { KeyDigest } from "#/shared/config/index.ts";
 import { BatchStore } from "#/shared/lib/batch-store.ts";
 import { STATUS, status } from "#/shared/lib/responses.ts";
 
 const PUT_ROUTE = /^\/v1\/batches\/(?<session>[A-Za-z0-9_-]{1,100})\/(?<sequence>[0-9]{1,15})$/u;
+const DECISION_ROUTE =
+  /^\/v1\/decisions\/accounts\/[A-Za-z0-9_-]{1,100}\/ai\/run\/(?<model>@cf\/cloudflare\/clef(?:-flash)?)$/u;
 const OTLP_ROUTE = /^\/v1\/(?<signal>traces|logs|metrics)$/u;
 const UNKNOWN_CALLER = "unknown";
 const NO_PREFIX = "";
@@ -40,8 +43,19 @@ const otlp = (request: Request): Option.Option<Handled> =>
     Option.map((groups) => exported(request, groups["signal"] ?? NO_PREFIX)),
   );
 
+const decision = (request: Request, path: string): Option.Option<Handled> =>
+  pipe(
+    groupsOf(DECISION_ROUTE, path),
+    Option.filter(() => request.method === "POST"),
+    Option.map((groups) => relayDecision(request, groups["model"] ?? NO_PREFIX)),
+  );
+
 const handled = (request: Request): Handled => {
   const url = new URL(request.url);
+  const relayed = decision(request, url.pathname);
+  if (Option.isSome(relayed)) {
+    return relayed.value;
+  }
   return Option.match(
     Option.filter(groupsOf(PUT_ROUTE, url.pathname), () => request.method === "PUT"),
     {
