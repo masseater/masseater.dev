@@ -245,6 +245,7 @@ test("持ち主が公開したリポジトリは、private だった記録があ
     ...base,
     repositories: [{ id: "1481248095", name: "owner/yogoto", private: false }],
   };
+
   expect(
     found({ inventory: published, remembered: { ...seen, repositories: ["1481248095"] } }),
   ).toStrictEqual([]);

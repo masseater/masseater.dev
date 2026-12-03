@@ -25,7 +25,7 @@ export const decisionModel = (): RecordedModel => {
   const seen: unknown[] = [];
   return {
     calls: () => [...seen],
-    run: (model, input) => {
+    run: (model, input): ReturnType<DecisionModel["run"]> => {
       seen.push({ model, input });
       return Promise.resolve(DECIDED);
     },
