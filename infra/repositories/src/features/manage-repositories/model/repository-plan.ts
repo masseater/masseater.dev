@@ -21,7 +21,6 @@ export type Plan = Readonly<{
   publishes: ReadonlySet<number>;
   archives: ReadonlySet<string>;
   profiles: Profiles;
-  creates: readonly string[];
 }>;
 
 export type Target = Readonly<{ id: string; name: string; props: Partial<RepositoryProps> }>;
@@ -42,31 +41,15 @@ const policyOf = (plan: Plan, repository: ManagedRepository): Partial<Repository
   return { ...PUBLIC_POLICY, visibility: "public", ...plan.profiles[repository.name] };
 };
 
-const isManaged = (managed: readonly ManagedRepository[], name: string): boolean =>
+export const targetsOf = (plan: Plan, managed: readonly ManagedRepository[]): readonly Target[] =>
   pipe(
-    managed,
-    Arr.some((repository) => repository.name === name),
-  );
-
-export const targetsOf = (plan: Plan, managed: readonly ManagedRepository[]): readonly Target[] => [
-  ...pipe(
     managed,
     Arr.map((repository) => ({
       id: `Repository${String(repository.id)}`,
       name: repository.name,
       props: policyOf(plan, repository),
     })),
-  ),
-  ...pipe(
-    plan.creates,
-    Arr.filter((name) => !isManaged(managed, name)),
-    Arr.map((name) => ({
-      id: `Create${name}`,
-      name,
-      props: { ...PUBLIC_POLICY, ...plan.profiles[name] },
-    })),
-  ),
-];
+  );
 
 export const activeOf = (
   plan: Plan,

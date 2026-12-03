@@ -3,7 +3,7 @@
 This workspace manages the owner's GitHub account and repositories. It also holds the broker that hands tokens to CI and agents.
 
 - Make a private repository public only when the owner asks, by adding its ID to `PUBLISHES` in `@masseater.dev/exposure-protocol/public-repository`, which exposure-check also reads so it stops reporting the repository. Never make a public repository private.
-- The stack cannot create a repository: GitHub refuses to let an App installation token create one under a personal account, and the `github` deploy hangs on the attempt until it times out. The owner creates a new repository on GitHub, and the next deploy picks it up.
+- The stack cannot create a repository: GitHub refuses to let an App installation token create one under a personal account. A cloud session creates it private with `gh api user/repos`, because the session's GitHub access creates only private repositories, and adds its ID to `PUBLISHES` in the same change so the next deploy makes it public.
 - To delete a repository, run the `task` workflow on main by hand with the `delete-repositories` task and the `github` credentials.
 - To delete a Worker that no stack owns, run the `task` workflow on main by hand with the `delete-workers` task, the `root` credentials and `WORKERS=<name>` in the settings.
 - To check that the AI Gateway spend limit really blocks with 429, run the `task` workflow on main by hand with the `verify-gateway-cap` task and the `repository` credentials, which the `task` environment grants AI Gateway Write.

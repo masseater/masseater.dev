@@ -28,7 +28,6 @@ const plan: Plan = {
   publishes: new Set([PUBLISHED]),
   archives: new Set(["old"]),
   profiles: { app: { description: "アプリ" } },
-  creates: ["fresh"],
 };
 
 const managed: readonly ManagedRepository[] = [
@@ -63,10 +62,6 @@ test("PUBLISHES に無い private のリポジトリは private のまま触ら�
 
 test("アーカイブするリポジトリは archived だけを変える", () => {
   expect(propsOf("old")).toMatchObject({ _tag: "Some", value: { props: { archived: true } } });
-});
-
-test("まだ無いリポジトリだけを作る", () => {
-  expect(propsOf("fresh")).toMatchObject({ _tag: "Some", value: { id: "Createfresh" } });
 });
 
 test("ルールセットは今 public のリポジトリにだけ当て、公開待ちの private には当てない", () => {

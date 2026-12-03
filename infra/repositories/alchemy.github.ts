@@ -66,8 +66,6 @@ const PUBLIC_PROFILES: Profiles = {
   },
 };
 
-const CREATES: readonly string[] = [];
-
 const ARCHIVES: ReadonlySet<string> = new Set([
   "cc-jev-teacher",
   "cdmm",
@@ -106,7 +104,6 @@ const PLAN: Plan = {
   publishes: PUBLISHES,
   archives: ARCHIVES,
   profiles: PUBLIC_PROFILES,
-  creates: CREATES,
 };
 
 const github: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
