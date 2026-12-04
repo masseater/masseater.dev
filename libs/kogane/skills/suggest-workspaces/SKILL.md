@@ -4,15 +4,6 @@ description: >
   Use when the @r_masseater/kogane Claude Code plugin adds a "kogane:" list of existing workspaces
   to a prompt, when installing or troubleshooting that plugin, or when writing the package.json
   description that kogane matches prompts against.
-metadata:
-  type: core
-  library: "@r_masseater/kogane"
-  library_version: 0.1.0
-sources:
-  - src/**
-  - hooks/**
-  - .claude-plugin/**
-  - README.md
 ---
 
 # suggest-workspaces
@@ -48,3 +39,5 @@ The server downloads the model (about 200 MB) once and keeps it loaded, using ab
 
 - No suggestion ever appears: check that `$CLAUDE_PLUGIN_DATA/endpoint.json` exists after the first prompt. `kogane serve --data <dir>` run by hand shows why the server stops.
 - A workspace is never suggested: run `kogane index` in the repository and check that it is listed with its description.
+
+This skill describes [`src`](../../src), [`hooks`](../../hooks), [`.claude-plugin`](../../.claude-plugin) and [`README.md`](../../README.md).

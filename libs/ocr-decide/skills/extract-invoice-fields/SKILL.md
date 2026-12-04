@@ -5,15 +5,6 @@ description: >
   receipt image with @r_masseater/ocr-decide: extract, the three methods, decision model choice,
   custom fields and the OpenRouter layer. Also use when comparing OCR plus decision models against
   sending the image to a vision model.
-metadata:
-  type: core
-  library: "@r_masseater/ocr-decide"
-  library_version: 0.1.0
-sources:
-  - src/app/index.ts
-  - src/features/extract-fields/**
-  - src/entities/fragment/**
-  - src/shared/api/**
 ---
 
 # extract-invoice-fields
@@ -76,3 +67,5 @@ console.log(extraction.costUsd);
 A field is `{ id, label, description }`.
 The description tells the model what the field is and what it is not.
 An example is "the total including tax, not the subtotal". Write it the same way for fields of your own.
+
+This skill describes [`src/app/index.ts`](../../src/app/index.ts), [`src/features/extract-fields`](../../src/features/extract-fields), [`src/entities/fragment`](../../src/entities/fragment) and [`src/shared/api`](../../src/shared/api).

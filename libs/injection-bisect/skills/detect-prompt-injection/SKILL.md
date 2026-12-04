@@ -5,16 +5,6 @@ description: >
   reads it, with @r_masseater/injection-bisect: detect, readDocument, removeRegions, the OpenRouter
   layer, model and cutoff choice. Also use when a detection result needs to be turned into cleaned
   text or a report of the injected sentences.
-metadata:
-  type: core
-  library: "@r_masseater/injection-bisect"
-  library_version: 0.2.0
-sources:
-  - src/app/index.ts
-  - src/features/detect-injection/**
-  - src/features/read-document/**
-  - src/entities/document/**
-  - README.md
 ---
 
 # detect-prompt-injection
@@ -72,3 +62,5 @@ Pass `document.text` and `document.format` to `detect`, so the sentences are spl
 
 - Treating `clean` as proof. The model judges probability; keep the agent's own guardrails.
 - Calling `detect` on a whole mailbox at once. Read each message separately with the mbox or email reader, so a finding points at one message.
+
+This skill describes [`src/app/index.ts`](../../src/app/index.ts), [`src/features/detect-injection`](../../src/features/detect-injection), [`src/features/read-document`](../../src/features/read-document), [`src/entities/document`](../../src/entities/document) and [`README.md`](../../README.md).
