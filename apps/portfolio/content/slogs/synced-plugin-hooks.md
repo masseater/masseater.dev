@@ -1,21 +1,19 @@
 ---
-title: "The coordinator did not ignore mstyle. Its hooks never ran (as of 2026-12-04)"
-description: "Agents seemed to skip the mstyle plugin, so a gate went in, and it showed no effect. In sessions with no repository, the hooks of the synced plugin failed on a missing dependency and exited without a trace. Installing the dependencies at session start and finding the synced principles plugin fixed it."
+title: "コーディネーターはmstyleを無視しなかった。そのフックは一度も実行されなかった（2026-12-04時点）。"
+description: "エージェントがmstyleプラグインをスキップしたようで、ゲートを挿入したが、効果はなかった。リポジトリのないセッションでは、同期済みプラグインのフックが依存関係の不足により失敗し、痕跡を残さずに終了した。セッション開始時に依存関係をインストールし、同期済みのprinciplesプラグインを確認したところ、問題は解消した。"
 tags: ["Claude Code", "mstyle", "Plugins"]
 published: true
 ---
 
-mstyle is a Claude Code plugin in [masseater/skills](https://github.com/masseater/skills). It tells every agent which playbook to read for each kind of task, and its hooks stop the agent until it has read the entry skill. The owner kept finding agents that worked without reading it.
+mstyleは[masseater/skills](https://github.com/masseater/skills)に含まれるClaude Codeプラグインだ。各エージェントに対し、タスクの種類ごとにどのプレイブックを読み込むべきかを指示し、そのフックによってエージェントがエントリースキルを読み込むまで停止させる。オーナーは、これを読まなくても動作するエージェントを次々と見つけ出していた。
 
-:::masseater
-まーやっぱ君も読んでくれないんだよな どうしたもんかなあ
-:::
+:::masseater まーやっぱ君も読んでくれないんだよな どうしたもんかなあ :::
 
-The first guess was the usual one: the model reads the instructions and still skips them. A gate that blocks edits until a playbook is open went in on that guess[^skills-630]. The cause turned out to be different. In one kind of session the hooks had never run at all.
+最初の推測はよくあるパターンだった。モデルが指示を読み込んだにもかかわらず、それをスキップしてしまうというものだ。プレイブックが開くまで編集をブロックするゲートが、その推測に当たった[^skills-630]。原因は別にあった。ある種のセッションでは、フックが全く実行されていなかった。
 
-## The playbook gate showed no effect
+## プレイブックゲートは効果を示さなかった。
 
-The gate was measured with promptfoo and the Claude Agent SDK. The same 20 requests ran against the plugin before and after the gate, three times each. Two of the 20 were controls that should not lead to a playbook. The test cost 23 US dollars.
+ゲートはpromptfooとClaude Agent SDKを用いて計測した。ゲートの前後で、同じ20件のリクエストをそれぞれ3回ずつプラグインに対して実行した。そのうち2件は、プレイブックに至らないはずのコントロールであった。テスト費用は23米ドルだった。
 
 | Measure (18 cases × 3 runs = 54) | Before the gate | After the gate |
 | --- | --- | --- |
@@ -24,45 +22,43 @@ The gate was measured with promptfoo and the Claude Agent SDK. The same 20 reque
 | A playbook was read before the first edit | 51 | 47 |
 | The reply named the playbook | 43 | 40 |
 
-The version without the gate scored slightly higher. Fisher's exact test puts every difference between p = 0.32 and p = 0.65, so the gate made no difference that this sample can see. In these runs the model already read a playbook more than 90 percent of the time.
+ゲートを除いたバージョンの方がわずかにスコアが高かった。フィッシャーの厳密検定では p = 0.32 と p = 0.65 の差はすべて一致するため、ゲートはこのサンプルに影響を及ぼさなかった。これらの実行において、モデルはすでに90%以上の確率でプレイブックを読み込んでいた。
 
-Real sessions did not look like that. The telemetry of the plugin records each skill and file a session touches and sends it at the end of the session. For sessions that started in the hours before the gate, only 3 of the 6 sessions that edited a file had opened a playbook first. Something that the test did not reproduce was missing in real use.
+実際のセッションはそのような様子ではなかった。プラグインのテレメトリでは、各スキルが記録され、セッションがタッチしたファイルがセッション終了時に送信される。ゲート開始の数時間前に開始されたセッションでは、ファイルを編集した6件のセッションのうち、プレイブックを先に開いたのはわずか3件だった。テストでは再現できなかったことが、実際の運用では欠けていた。
 
-## One session type left no trace
+## セッションタイプ1つ、痕跡なし
 
-The telemetry had records from 17 of the 18 threads in the project. The missing one was the coordinator, the session that talks with the owner and starts the other threads.
+テレメトリには、プロジェクト内の18スレッドのうち17スレッドのレコードが含まれていた。欠落していたのはコーディネーターで、オーナーと通信し、他のスレッドを起動させるセッションだった。
 
-:::masseater
-なんで効かないのかが問題じゃん
-:::
+:::masseater なんで効かないのかが問題じゃん :::
 
-Thread sessions and the coordinator load plugins from different places. A thread works in a repository, and the repository settings enable the plugins from the marketplace. Claude Code copies a marketplace plugin into its cache and installs the dependencies in its `package.json`. The coordinator has no repository. It loads only the copies that claude.ai syncs from the account into `~/.claude/plugins/synced/`. Those copies contain the files of the plugin and no `node_modules`.
+スレッドセッションとコーディネーターは、それぞれ異なる場所からプラグインを読み込む。スレッドはリポジトリ内で動作し、リポジトリの設定によってマーケットプレイスのプラグインが有効になる。Claude Codeはマーケットプレイスのプラグインをキャッシュにコピーし、その依存関係を`package.json`にインストールする。コーディネーターにはリポジトリがない。Claude.aiがアカウントから`~/.claude/plugins/synced/`に同期するコピーのみを読み込む。これらのコピーにはプラグインのファイルが含まれており、`node_modules`は含まれていない。
 
-Every hook of mstyle is TypeScript that imports `@r_masseater/masseater-utils`. In the synced copy each hook stopped with `ERR_MODULE_NOT_FOUND` and exited with code 1. Claude Code treats exit code 1 from a hook as a non-blocking error, so the session went on as if no hook existed. The gate that should have stopped the coordinator, the telemetry that should have recorded it and the check at the end of the turn all failed the same way.
+mstyleのすべてのフックはTypeScriptであり、`@r_masseater/masseater-utils`をインポートしている。同期されたコピーでは、各フックは`ERR_MODULE_NOT_FOUND`で停止し、コード1で終了した。Claude Codeは、フックの終了コード1を非ブロッキングエラーとして扱うため、セッションはフックが存在しないものとして継続した。コーディネーターを停止させるべきゲート、それを記録すべきテレメトリ、およびターン終了時のチェックは、すべて同様に失敗した。
 
-## Installing the dependencies at session start
+## セッション開始時の依存関係のインストール
 
-The plugin documentation of Claude Code covers this case: when the automatic install cannot provide a dependency, a hook installs it into the persistent data directory of the plugin[^plugin-dependencies]. That directory is `${CLAUDE_PLUGIN_DATA}`, and it survives across sessions.
+Claude Codeのプラグインドキュメントでは、このケースが扱われている。自動インストールで依存関係を提供できない場合、フックがプラグインの永続データディレクトリ[^plugin-dependencies]にそれをインストールする。そのディレクトリは `${CLAUDE_PLUGIN_DATA}` であり、セッションをまたいで保持される。
 
-Each plugin that has dependencies now carries `hooks/install-deps.sh` and runs it on `SessionStart`[^skills-635]. When the plugin has no `node_modules`, the script copies `package.json` into the data directory, runs `npm install --omit=dev` there and links `node_modules` in the plugin to it. A lock directory makes parallel sessions wait for one install, and a copy of the installed `package.json` marks a finished install. A marketplace copy already has `node_modules`, so the script does nothing there. On a synced copy with no dependencies, the install took about 5 seconds.
+依存関係を持つ各プラグインは、現在 `hooks/install-deps.sh` を同梱し、`SessionStart`[^skills-635] で実行している。プラグインに `node_modules` がない場合、スクリプトは `package.json` をデータディレクトリにコピーし、そこで `npm install --omit=dev` を実行して、プラグイン内の `node_modules` をそこへリンクさせる。ロックディレクトリを指定すると、並列セッションは1回のインストールを待機し、インストール済みの `package.json` のコピーでインストール完了となる。マーケットプレイスのコピーにはすでに `node_modules` が含まれているため、スクリプトはそこでは何も行わない。依存関係のない同期済みコピーでは、インストールに約5秒かかった。
 
-The script is a shell script because it has to run before any TypeScript can. msch, the repository checker, rejects shell scripts except the `SessionStart` hook of a repository. It now also accepts a script that the `SessionStart` hook of a plugin calls[^ecosystems-380].
+このスクリプトは、TypeScriptが実行する前に動作する必要があるため、シェルスクリプトである。リポジトリチェッカーのmschは、リポジトリの`SessionStart`フック以外のシェルスクリプトを拒絶する。現在では、プラグインの`SessionStart`フックが呼び出すスクリプトも受け付けるようになっている[^ecosystems-380]。
 
-## The first working hook blocked everything
+## 最初のワーキングフックがすべてをブロックした。
 
-Once the hooks ran, the coordinator could not start threads. A different hook of mstyle stops commands and edits when the principles plugin is not enabled. It decided that from `enabledPlugins` in the settings files. The coordinator has no settings that name the plugin, because it gets the principles plugin from the account sync. The hook treated a loaded plugin as missing.
+フックが実行されると、コーディネーターはスレッドを開始できなくなった。mstyleの別のフックは、principlesプラグインが有効になっていない場合にコマンドを停止し、編集を行う。これは設定ファイルの`enabledPlugins`に基づいて判断される。コーディネーターはアカウント同期からprinciplesプラグインを取得しているため、プラグイン名を指定する設定は持っていない。フックはロード済みのプラグインを欠落扱いとした。
 
-The check before the merge had missed this. In the test container, the user settings enabled the principles plugin from the marketplace, so the hook found it there. Turning off the marketplace plugins with `--settings` does not change what the hook reads from the settings file. With empty settings and only the synced copy in place, the old hook blocked `date` and the fixed one let it through. The hook now falls back to the `manifest.json` of the account sync when the settings do not name the plugin[^skills-637].
+マージ前のチェックでこの点が見落とされていた。テストコンテナでは、ユーザー設定によりマーケットプレイスからprinciplesプラグインが有効になっていたため、フックはそこで検出した。`--settings` でマーケットプレイスのプラグインを無効にしても、フックが設定ファイルから読み込む内容は変更されない。設定が空で、同期済みのコピーのみが存在していた状態では、旧フックは `date` をブロックし、修正後のフックは通過させた。設定でプラグイン名を指定していない場合、フックはアカウント同期の `manifest.json` にフォールバックする[^skills-637]。
 
-## What changes in the numbers
+## 数値の変更点
 
-Two things look the same in the telemetry: a model that ignores an instruction, and a hook that never ran. Before this fix the coordinator left no record, so it was in neither count. The promptfoo runs used the marketplace copy and could not show the difference either.
+テレメトリでは、指示を無視するモデルと、一度も実行されなかったフックという2つの点が共通して見られる。この修正前はコーディネーターが記録を残していなかったため、どちらのカウントにも含まれていなかった。promptfoo runsはマーケットプレイスのコピーを使用しており、こちらも差異を示すことができなかった。
 
-When this was written, no thread had started after the fix. The only new sessions were four short scheduled runs, and each of them read the entry skill. Whether the share of sessions that read a playbook before editing rises has to be measured again on threads that start from now on.
+これが記述された時点では、修正後もスレッドは起動していなかった。新規セッションは4回の短時間のスケジュール実行のみであり、それぞれがエントリスキルを読み込んでいた。編集前にプレイブックを読み込んだセッションの割合が増加するかどうかは、今後、新たに起動するスレッドで再度測定する必要がある。
 
 [^skills-630]: masseater/skills #630. https://github.com/masseater/skills/pull/630
 
-[^plugin-dependencies]: Claude Code Docs, plugin loading. https://code.claude.com/docs/en/plugins/loading
+[^plugin-dependencies]: Claude Code Docs, プラグインの読み込み。 https://code.claude.com/docs/en/plugins/loading
 
 [^skills-635]: masseater/skills #635. https://github.com/masseater/skills/pull/635
 
