@@ -64,6 +64,9 @@ const PUBLIC_PROFILES: Profiles = {
   fushi: {
     description: "曲のコード進行やミックスの癖を見つけ、i68 のスタイル規則にするデスクトップアプリ",
   },
+  aredoko: {
+    description: "Unityエディタ内でアセットを見た目・自然言語で探す検索拡張",
+  },
 };
 
 const ARCHIVES: ReadonlySet<string> = new Set([
