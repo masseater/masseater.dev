@@ -391,8 +391,8 @@ catalogs:
       specifier: 0.12.0
       version: 0.12.0
     '@r_masseater/msch':
-      specifier: 0.128.0
-      version: 0.128.0
+      specifier: 0.129.0
+      version: 0.129.0
     '@r_masseater/song-format':
       specifier: 0.2.14
       version: 0.2.14
@@ -872,7 +872,7 @@ importers:
         version: 0.12.0(c4a6050ab05ce02c0491484111ede9ed)
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.128.0(2ec248bcb6c24417d1e10a88bd276b44)
+        version: 0.129.0(2ec248bcb6c24417d1e10a88bd276b44)
       '@tanstack/intent':
         specifier: 'catalog:'
         version: 0.5.6(patch_hash=6a437296d250871cc7a7bf8a24c623bc98963f6b76ce91ae6ef37bd765613196)
@@ -1776,7 +1776,7 @@ importers:
         version: 0.12.0(f88bc282ae6c07b40399bb62d4cc3356)
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.128.0(7cad4f1607cbe9b20500add6190653f4)
+        version: 0.129.0(7cad4f1607cbe9b20500add6190653f4)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -2680,7 +2680,7 @@ importers:
     devDependencies:
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.128.0(7cad4f1607cbe9b20500add6190653f4)
+        version: 0.129.0(7cad4f1607cbe9b20500add6190653f4)
       vite-plus:
         specifier: catalog:stack
         version: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -3631,7 +3631,7 @@ importers:
         version: 0.74.3
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.128.0(7cad4f1607cbe9b20500add6190653f4)
+        version: 0.129.0(7cad4f1607cbe9b20500add6190653f4)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -4197,7 +4197,7 @@ importers:
     devDependencies:
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.128.0(7cad4f1607cbe9b20500add6190653f4)
+        version: 0.129.0(7cad4f1607cbe9b20500add6190653f4)
       vite-plus:
         specifier: catalog:stack
         version: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -4321,7 +4321,7 @@ importers:
     devDependencies:
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.128.0(7cad4f1607cbe9b20500add6190653f4)
+        version: 0.129.0(7cad4f1607cbe9b20500add6190653f4)
       vite-plus:
         specifier: catalog:stack
         version: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -4402,7 +4402,7 @@ importers:
         version: 1.2.3
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.128.0(7cad4f1607cbe9b20500add6190653f4)
+        version: 0.129.0(7cad4f1607cbe9b20500add6190653f4)
       vite-plus:
         specifier: catalog:stack
         version: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -4477,7 +4477,7 @@ importers:
     devDependencies:
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.128.0(7cad4f1607cbe9b20500add6190653f4)
+        version: 0.129.0(7cad4f1607cbe9b20500add6190653f4)
       vite-plus:
         specifier: catalog:stack
         version: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -8228,8 +8228,8 @@ packages:
       '@anthropic-ai/claude-agent-sdk':
         optional: true
 
-  '@r_masseater/msch@0.128.0':
-    resolution: {integrity: sha512-HR7AfOyTnPLfO/7/U1W0ipNi/k4xbZ58n2oecUfYDkzD6nChQdaL51Q4ejDszriIYSX7xn3Z+omO8U6E0K0BbA==}
+  '@r_masseater/msch@0.129.0':
+    resolution: {integrity: sha512-4ghItBjZ0zP4GInpmvt48KcwqJbch+9BOOnx7yGrGwh2WVeGLvbt66m/6Qb2qHZ3kMw+R9juHWHygxvETdX4qw==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -20610,9 +20610,10 @@ snapshots:
       - tw-animate-css
       - vite-plus
 
-  '@r_masseater/msch@0.128.0(2ec248bcb6c24417d1e10a88bd276b44)':
+  '@r_masseater/msch@0.129.0(2ec248bcb6c24417d1e10a88bd276b44)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
+      '@commitlint/types': 21.3.0
       '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@effect/platform-node-shared': 4.2.0(effect@4.2.0)
       '@effect/tsgo': 0.74.3
@@ -20706,9 +20707,10 @@ snapshots:
       - ts-content-mapper
       - tw-animate-css
 
-  '@r_masseater/msch@0.128.0(7cad4f1607cbe9b20500add6190653f4)':
+  '@r_masseater/msch@0.129.0(7cad4f1607cbe9b20500add6190653f4)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
+      '@commitlint/types': 21.3.0
       '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@effect/platform-node-shared': 4.2.0(effect@4.2.0)
       '@effect/tsgo': 0.74.3
@@ -29389,7 +29391,7 @@ snapshots:
 
   textlint-util-to-string@3.3.6:
     dependencies:
-      '@textlint/ast-node-types': 16.1.3
+      '@textlint/ast-node-types': 16.1.4
       rehype-parse: 6.0.2
       structured-source: 4.0.0
       unified: 8.4.2
