@@ -4,14 +4,6 @@ description: >
   Use when CI or a person must check that a deployed Cloudflare Worker still records the spans it
   should: the workers-traces command, its flags, the Cloudflare API token it needs, and how to make
   it wait for spans that arrive late.
-metadata:
-  type: core
-  library: "@r_masseater/workers-tracing"
-  library_version: 0.9.0
-sources:
-  - bin/**
-  - src/**
-  - README.md
 ---
 
 # check-worker-spans
@@ -50,3 +42,5 @@ workers-traces --request https://app.example.com/ --expect "GET /" --expect invi
 - Expecting spans on the Workers Free plan. Traces are not kept there, so the check never passes.
 - Using `--expect` without `--request`. Any older trace in the last `--minutes` can then satisfy it.
 - Leaving `--wait` at 0 in CI. The first read often runs before the spans arrive.
+
+This skill describes [`bin`](../../bin), [`src`](../../src) and [`README.md`](../../README.md).

@@ -4,15 +4,6 @@ description: >
   Use when sending Claude Code transcripts to watashi (watashi.masseater.dev) with the
   @r_masseater/watashi CLI or its Claude Code plugin: login, API tokens for cloud sessions, the Stop
   hook, conversation push, local secret masking with h56m and the WATASHI_* variables.
-metadata:
-  type: core
-  library: "@r_masseater/watashi"
-  library_version: 0.1.1
-sources:
-  - src/app/**
-  - hooks/**
-  - .claude-plugin/**
-  - README.md
 ---
 
 # send-conversations
@@ -21,7 +12,7 @@ The `watashi` CLI masks secrets in a Claude Code transcript with h56m on the loc
 It then sends the transcript to watashi.
 The Claude Code plugin `watashi` runs `watashi hook stop` when a session stops.
 
-## Prerequisites
+## Requirements
 
 The CLI needs Node.js 26 or later.
 When h56m cannot load or a finding survives masking, the CLI refuses to send, so no unmasked text leaves the machine.
@@ -63,3 +54,5 @@ npx @r_masseater/watashi token issue --scope conversation:write --label cloud
 
 Keep the token in the environment's secrets, never in a repository or a transcript.
 The hook sends nothing until `WATASHI_SEND_CONVERSATIONS=1` is set.
+
+This skill describes [`src/app`](../../src/app), [`hooks`](../../hooks), [`.claude-plugin`](../../.claude-plugin) and [`README.md`](../../README.md).

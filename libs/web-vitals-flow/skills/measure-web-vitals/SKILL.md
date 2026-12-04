@@ -4,21 +4,13 @@ description: >
   Use when measuring LCP, INP and CLS of page loads and same-origin link transitions with
   @r_masseater/web-vitals-flow, for example as a CI gate after a deploy: the command, its flags,
   Chrome in containers, the reports and how a run fails.
-metadata:
-  type: core
-  library: "@r_masseater/web-vitals-flow"
-  library_version: 0.2.0
-sources:
-  - bin/web-vitals-flow.ts
-  - src/**
-  - README.md
 ---
 
 # measure-web-vitals
 
 `web-vitals-flow` runs a Lighthouse user flow over each URL. It loads the page, then clicks every same-origin link on it. It runs the flow several times and judges each step by the median. It exits with an error when the LCP, INP or CLS of any step misses Lighthouse's passing score. It also reports FCP, TTFB and TBT.
 
-## Prerequisites
+## Requirements
 
 It needs Node.js 26 or later and Chrome. Set `CHROME_PATH` when Chrome is not found.
 
@@ -43,3 +35,5 @@ A failing run names each step and metric that missed the passing score. Open `fl
 ## Common mistakes
 
 A page behind a login cannot be measured, because the flow starts from a fresh browser and sees the login page.
+
+This skill describes [`bin/web-vitals-flow.ts`](../../bin/web-vitals-flow.ts), [`src`](../../src) and [`README.md`](../../README.md).
