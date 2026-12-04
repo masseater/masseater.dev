@@ -59,6 +59,7 @@ const PROFILES = {
 
 const REPOSITORY_IDS = {
   "ai-produced": "1403877758",
+  aredoko: "1432805145",
   ecosystems: "1473813525",
   fushi: "1481570975",
   "geigeki-kaiiki": "1443911830",
@@ -90,6 +91,7 @@ export const CONSUMERS_GRANT_KEY = grantKeyOf("ecosystems", "consumers");
 
 export const RED_MAIN_GRANT_KEYS: readonly string[] = [
   grantKeyOf("ai-produced"),
+  grantKeyOf("aredoko"),
   grantKeyOf("masseater.dev"),
   grantKeyOf("ecosystems"),
   grantKeyOf("fushi"),
@@ -135,6 +137,7 @@ export type GitHubGrant = Readonly<{
 }>;
 
 const RELEASE_REPOSITORIES: readonly GrantedRepository[] = [
+  "aredoko",
   "lint-kit",
   "fushi",
   "shirushi",
