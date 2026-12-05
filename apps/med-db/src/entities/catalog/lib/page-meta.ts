@@ -1,7 +1,8 @@
 import { Head } from "@effect/ui";
 import { HtmlHead } from "@effect/ui/html";
+import { settled } from "@masseater.dev/plover";
 import { Array as Arr, Boolean as Bool, Option, pipe, String as Str } from "effect";
-import { AsyncResult } from "effect/reactivity";
+import type { AsyncResult } from "effect/reactivity";
 
 import type { PersonDetail, SongDetail, VideoDetail } from "#/entities/catalog/model/published.ts";
 import { VIDEO_KIND_LABEL } from "#/entities/video/@x/catalog.ts";
@@ -130,7 +131,7 @@ export const foundHead = <Found, Failure>(
   describe: (found: Found) => PageMeta,
 ): readonly HtmlHead.Entry[] =>
   pipe(
-    AsyncResult.value(result),
+    settled(result),
     Option.flatMap(Option.fromNullOr),
     Option.map((found) => metaHead(describe(found))),
     Option.getOrElse((): readonly HtmlHead.Entry[] => []),

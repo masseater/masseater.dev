@@ -1,6 +1,6 @@
 import { Html } from "@effect/ui/html";
+import { settled } from "@masseater.dev/plover";
 import { Option, Schema } from "effect";
-import { AsyncResult } from "effect/reactivity";
 
 import { ReadProfile, markdownOf, scopesOf, sectionsOf } from "#/entities/watashi/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
@@ -28,7 +28,7 @@ export const ProfilePage = Html.component({
   update: {
     ClickedCopy: (step) =>
       step.queries.profile.pipe(
-        AsyncResult.value,
+        settled,
         Option.match({
           onNone: () => step.model,
           onSome: (profile) => {

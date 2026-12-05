@@ -1,7 +1,7 @@
 import { UiSchema } from "@effect/ui";
 import { Html } from "@effect/ui/html";
+import { settled } from "@masseater.dev/plover";
 import { Array as Arr, Number as Num, Option, Schema, pipe } from "effect";
-import { AsyncResult } from "effect/reactivity";
 
 import { VideoList } from "#/entities/video/index.ts";
 import { PickupCatalog, ReadHome, withPickup } from "#/features/read-catalog/index.ts";
@@ -49,7 +49,7 @@ const HomePageNoDeps = Html.component({
     Redrew: (step) => step.evolve({ round: Num.increment }),
   },
   view: (html, model) => {
-    const home = AsyncResult.value(html.queries.home);
+    const home = settled(html.queries.home);
     const songTitles = pipe(
       home,
       Option.map(({ songs }) => pipe(songs, Arr.map(titleOf))),
@@ -73,7 +73,7 @@ const HomePageNoDeps = Html.component({
     return html.div.class("flex flex-col gap-12").children(
       hero,
       RandomPickup(html, {
-        drawn: AsyncResult.value(html.queries.pickup),
+        drawn: settled(html.queries.pickup),
         reached: HomeMessage.ReachedPickup(),
         redraw: HomeMessage.Redrew(),
       }),

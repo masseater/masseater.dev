@@ -1,9 +1,10 @@
 import type { View } from "@effect/ui";
 import type { Html } from "@effect/ui/html";
+import { shown, shownList } from "@masseater.dev/plover";
 import { ArticleView, CategoriesView, MainView, headingsOf } from "@masseater.dev/sloppedia";
 import type { Article } from "@masseater.dev/sloppedia";
-import { Array as Arr, Option, pipe } from "effect";
-import { AsyncResult } from "effect/reactivity";
+import { Array as Arr, Function as Fn, Option, pipe } from "effect";
+import type { AsyncResult } from "effect/reactivity";
 
 import { articleBody, findLoadedBody } from "#/entities/article/index.ts";
 import { AppRoute } from "#/shared/config/index.ts";
@@ -17,12 +18,10 @@ type Articles = AsyncResult.AsyncResult<readonly Article[]>;
 
 type Loaded = AsyncResult.AsyncResult<boolean>;
 
+const none = (): readonly Article[] => [];
+
 const articlesOf = (articles: Articles): readonly Article[] =>
-  AsyncResult.match(articles, {
-    onInitial: Arr.empty,
-    onFailure: Arr.empty,
-    onSuccess: ({ value }) => value,
-  });
+  shownList(articles, { loading: none, failed: none, empty: none, ready: Fn.identity });
 
 const findArticle = (articles: Articles, slug: string): Option.Option<Article> =>
   articles.pipe(
@@ -62,7 +61,9 @@ export const wikiPage = <Msg>({
     Article: ({ params }) =>
       pipe(
         findArticle(articles, params.slug),
-        Option.filter(() => AsyncResult.isSuccess(loaded)),
+        Option.filter(() =>
+          shown(loaded, { loading: Fn.constFalse, failed: Fn.constFalse, ready: Fn.constTrue }),
+        ),
         Option.match({
           onNone: () => [NotFoundView({ html })],
           onSome: (article) => articleView(html, article),
