@@ -7,5 +7,8 @@ export const publishQueue = sqliteTable(
     key: text().notNull(),
     expand: integer({ mode: "boolean" }).notNull(),
   },
-  (table) => [index("publish_queue_key_idx").on(table.key)],
+  (table) => [
+    index("publish_queue_key_idx").on(table.key),
+    index("publish_queue_order_idx").on(table.expand, table.id),
+  ],
 );

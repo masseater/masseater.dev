@@ -22,3 +22,12 @@ export const catalogTotal = sqliteTable("catalog_total", {
   name: text({ enum: ["songs", "videos", "parts", "people"] }).primaryKey(),
   value: integer().notNull(),
 });
+
+export const personCredit = sqliteTable(
+  "person_credit",
+  {
+    personId: integer("person_id").primaryKey(),
+    credits: integer().notNull(),
+  },
+  (table) => [index("person_credit_credits_idx").on(table.credits)],
+);

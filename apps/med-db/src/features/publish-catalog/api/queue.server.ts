@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, lte, max, min } from "drizzle-orm";
+import { and, asc, eq, inArray, lte } from "drizzle-orm";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import { ENTRY } from "#/entities/catalog/index.ts";
@@ -21,49 +21,64 @@ const NO_ID = 0;
 
 const DEPENDENT_CONCURRENCY = 10;
 
-type QueueRow = Readonly<{ key: string; expand: boolean | null; lastId: number | null }>;
+type QueueRow = Readonly<{ key: string; expand: boolean; id: number }>;
 
-const keysOf = (rows: readonly QueueRow[]): readonly EntityKey[] =>
+const keysOf = (texts: readonly string[]): readonly EntityKey[] =>
+  pipe(
+    texts,
+    Arr.flatMap((text) => Option.toArray(parseKey(text))),
+  );
+
+const textsOf = (rows: readonly QueueRow[]): readonly string[] =>
   pipe(
     rows,
-    Arr.flatMap((row) => Option.toArray(parseKey(row.key))),
+    Arr.map((row) => row.key),
+    Arr.dedupe,
   );
 
-const batchOf = (rows: readonly QueueRow[]): Batch => ({
-  texts: pipe(
+const idsOf = (rows: readonly QueueRow[]): readonly number[] =>
+  pipe(
     rows,
-    Arr.map((row) => row.key),
-  ),
-  keys: keysOf(rows),
-  expanding: keysOf(
-    pipe(
-      rows,
-      Arr.filter((row) => row.expand === true),
-    ),
-  ),
-  lastId: Math.max(
-    NO_ID,
-    ...pipe(
-      rows,
-      Arr.map((row) => row.lastId ?? NO_ID),
-    ),
-  ),
-});
+    Arr.map((row) => row.id),
+  );
 
-export const takeBatch = Effect.fn("publish.queue.take")(function* takeBatch(limit: number) {
-  const rows = yield* fromCatalog((db) =>
+const expandingOf = (rows: readonly QueueRow[]): readonly QueueRow[] =>
+  pipe(
+    rows,
+    Arr.filter((row) => row.expand),
+  );
+
+const batchOf = (rows: readonly QueueRow[]): Batch => {
+  const texts = textsOf(rows);
+  return {
+    texts,
+    keys: keysOf(texts),
+    expanding: keysOf(textsOf(expandingOf(rows))),
+    lastId: Math.max(NO_ID, ...idsOf(rows)),
+  };
+};
+
+const queuedRows = (
+  expand: boolean,
+  limit: number,
+): Effect.Effect<readonly QueueRow[], never, CatalogDb> =>
+  fromCatalog((db) =>
     db
-      .select({
-        key: publishQueue.key,
-        expand: max(publishQueue.expand),
-        lastId: max(publishQueue.id),
-      })
+      .select({ key: publishQueue.key, expand: publishQueue.expand, id: publishQueue.id })
       .from(publishQueue)
-      .groupBy(publishQueue.key)
-      .orderBy(desc(max(publishQueue.expand)), asc(min(publishQueue.id)))
+      .where(eq(publishQueue.expand, expand))
+      .orderBy(asc(publishQueue.id))
       .limit(limit),
   );
-  return batchOf(rows);
+
+export const takeBatch = Effect.fn("publish.queue.take")(function* takeBatch(limit: number) {
+  const expanding = yield* queuedRows(true, limit);
+  const rest = limit - expanding.length;
+  if (rest <= NO_ID) {
+    return batchOf(expanding);
+  }
+  const plain = yield* queuedRows(false, rest);
+  return batchOf([...expanding, ...plain]);
 });
 
 export const settleBatch = Effect.fn("publish.queue.settle")(function* settleBatch({
