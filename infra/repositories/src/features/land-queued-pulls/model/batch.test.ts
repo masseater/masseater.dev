@@ -1,6 +1,6 @@
 import { expect, test } from "vite-plus/test";
 
-import { SETTLE, planBatch } from "./batch.ts";
+import { SETTLE, lacksRequiredChecks, planBatch } from "./batch.ts";
 import { MAIN, numbers, pull } from "./pull-request.test.support.ts";
 import type { PullRequest } from "./pull-request.ts";
 
@@ -67,4 +67,24 @@ test("while main is red a slow bot pull request does not hold the batch", () => 
   });
 
   expect(plan.status).toBe("land");
+});
+
+const lacks = (entry: PullRequest, now: number): boolean =>
+  lacksRequiredChecks({ pull: entry, defaultBranch: MAIN, now });
+
+test("only a blocked pull request with no required check after the settle time lacks its checks", () => {
+  const created = Date.parse(pull(FIRST).createdAt);
+  const unchecked = slow(FIRST);
+  const running = {
+    ...slow(SECOND),
+    checks: [{ name: "up-to-date", result: "PENDING", at: "2026-11-27T00:10:00Z" }],
+  };
+
+  expect([
+    lacks(unchecked, created + SETTLE),
+    lacks(unchecked, created + HALF),
+    lacks(running, PASSED_AT + SETTLE),
+    lacks({ ...unchecked, draft: true }, PASSED_AT + SETTLE),
+    lacks(ready(THIRD), PASSED_AT + SETTLE),
+  ]).toStrictEqual([true, false, false, false, false]);
 });

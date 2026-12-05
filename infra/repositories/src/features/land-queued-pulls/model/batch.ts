@@ -21,6 +21,7 @@ export type Timing = Readonly<{
 export const SETTLE = Duration.toMillis(Duration.fromInputUnsafe("3 minutes"));
 
 const NEVER = 0;
+const BLOCKED = "BLOCKED";
 
 const IDLE: Plan = { status: "idle" };
 
@@ -61,6 +62,15 @@ const decide = (ready: Arr.NonEmptyReadonlyArray<PullRequest>, timing: Timing): 
     Match.orElse((): Plan => ({ status: "land", pulls: ready })),
   );
 };
+
+export type Unchecked = Readonly<{ pull: PullRequest; defaultBranch: string; now: number }>;
+
+export const lacksRequiredChecks = ({ pull, defaultBranch, now }: Unchecked): boolean =>
+  !pull.draft &&
+  pull.base === defaultBranch &&
+  pull.state === BLOCKED &&
+  Arr.isReadonlyArrayEmpty(pull.checks) &&
+  now - epochOf(pull.createdAt) >= SETTLE;
 
 export const planBatch = (timing: Timing): Plan => {
   const ready = readyToMerge(timing);

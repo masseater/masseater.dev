@@ -23,13 +23,31 @@ test("a single ready pull request is merged directly", () =>
 test("a pull request still being checked holds the batch until the settle time", () =>
   check(
     Effect.gen(function* holds() {
-      const waiting = { ...pull(SECOND), state: "BLOCKED" };
+      const waiting = {
+        ...pull(SECOND),
+        state: "BLOCKED",
+        checks: [{ name: "up-to-date", result: "PENDING", at: "2026-11-27T00:10:00Z" }],
+      };
       const { outcome, calls } = yield* scenario({ pulls: [ready(FIRST), waiting] });
       const merged = yield* Ref.get(calls.merged);
 
       expect(landedNumbers(outcome)).toStrictEqual([]);
       expect(Option.getOrThrow(outcome.waitUntil)).toBe(START + SETTLE);
       expect(merged).toStrictEqual([]);
+    }),
+  ));
+
+test("a blocked pull request on which no required check ran is updated so the current checks run", () =>
+  check(
+    Effect.gen(function* unchecked() {
+      const stale = { ...pull(SECOND), state: "BLOCKED" };
+      const { outcome, calls } = yield* scenario({ pulls: [ready(FIRST), stale] });
+      const updated = yield* Ref.get(calls.updated);
+      const merged = yield* Ref.get(calls.merged);
+
+      expect(updated).toStrictEqual([SECOND]);
+      expect(merged).toStrictEqual([]);
+      expect(landedNumbers(outcome)).toStrictEqual([]);
     }),
   ));
 
