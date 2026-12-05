@@ -4,7 +4,7 @@ import { Schema } from "effect";
 import { ReadCredentials } from "#/entities/credential/index.ts";
 import { ReadMoney } from "#/entities/money/index.ts";
 import { ReadMemoProjects } from "#/entities/watashi/index.ts";
-import { Loaded } from "#/shared/ui/index.ts";
+import { Loaded, LoadedList } from "#/shared/ui/index.ts";
 
 import { AttentionCard } from "./attention-card.ts";
 import { MoneyMiniCard } from "./money-mini-card.ts";
@@ -26,9 +26,10 @@ export const SideCards = Html.component({
   update: (step) => step.model,
   view: (html) =>
     html.div.class("flex min-w-0 flex-col gap-5").children(
-      Loaded({
+      LoadedList({
         html,
         result: html.queries.credentials,
+        onEmpty: () => AttentionCard({ html, states: [] }),
         onSuccess: (states) => AttentionCard({ html, states }),
       }),
       Loaded({

@@ -22,7 +22,7 @@ import {
   timesLabelOf,
 } from "#/entities/schedule/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
-import { Loaded, Section } from "#/shared/ui/index.ts";
+import { LoadedList, Section } from "#/shared/ui/index.ts";
 
 const TEXT = {
   title: "定期タスク",
@@ -148,6 +148,17 @@ const ScheduleTable = <Msg>({
       }),
   });
 
+const scheduleSection = <Msg>(
+  html: Html.H<Msg>,
+  schedules: readonly ScheduleView[],
+): View.Content<Msg> =>
+  Section({
+    html,
+    title: TEXT.title,
+    meta: Option.some(`${String(schedules.length)} 件`),
+    children: [ScheduleTable({ html, schedules })],
+  });
+
 /** @stability experimental */
 export const SchedulesPage = Html.component({
   name: "SchedulesPage",
@@ -159,15 +170,10 @@ export const SchedulesPage = Html.component({
   init: () => ({}),
   update: (step) => step.model,
   view: (html) =>
-    Loaded({
+    LoadedList({
       html,
       result: html.queries.schedules,
-      onSuccess: (schedules) =>
-        Section({
-          html,
-          title: TEXT.title,
-          meta: Option.some(`${String(schedules.length)} 件`),
-          children: [ScheduleTable({ html, schedules })],
-        }),
+      onEmpty: () => scheduleSection(html, []),
+      onSuccess: (schedules) => scheduleSection(html, schedules),
     }),
 });

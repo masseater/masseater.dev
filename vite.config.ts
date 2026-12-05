@@ -9,6 +9,27 @@ const workspace = await workspaceSettings({ root: import.meta.dirname });
 const repository = repositoryConfig({
   workspace,
   commit: { subjectScripts: ["Hiragana", "Katakana", "Han"] },
+  overrides: [
+    {
+      files: ["apps/{med-db,plover-todo,portal,sloppedia,watashi-mcp}/src/**/*.ts"],
+      rules: {
+        "no-restricted-imports": [
+          "error",
+          {
+            paths: [
+              {
+                name: "effect/reactivity",
+                importNames: ["AsyncResult"],
+                allowTypeImports: true,
+                message:
+                  "plover アプリは query を shown か shownList で表示する。値だけ要るときは settled、まとめるときは together を使う。",
+              },
+            ],
+          },
+        ],
+      },
+    },
+  ],
   usage: { endpoint: "https://telemetry.masseater.dev" },
   cargo: { inputs: await cargoInputs({ directory: import.meta.dirname }) },
   textlint: {

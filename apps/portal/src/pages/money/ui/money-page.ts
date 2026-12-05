@@ -1,6 +1,6 @@
 import { Html } from "@effect/ui/html";
+import { settled } from "@masseater.dev/plover";
 import { Option, Record as Rec, Schema, String as Str, pipe } from "effect";
-import { AsyncResult } from "effect/reactivity";
 
 import { ReadMoney, ReadTransactions } from "#/entities/money/index.ts";
 import type { OverviewValue, TransactionsInputValue } from "#/entities/money/index.ts";
@@ -44,7 +44,7 @@ export const MoneyPage = Html.component({
       query: ReadTransactions,
       args: ({ props, queries }) =>
         pipe(
-          AsyncResult.value(queries.money),
+          settled(queries.money),
           Option.map((overview) => transactionArgs({ overview, search: props.route.search })),
           Option.getOrUndefined,
         ),

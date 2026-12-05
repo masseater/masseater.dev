@@ -21,7 +21,7 @@ export { Stat } from "./stat.ts";
 /** @stability experimental */
 export { TagList } from "./tag-list.ts";
 /** @stability experimental */
-export { Loaded } from "./loaded.ts";
+export { Loaded, LoadedList } from "./loaded.ts";
 /** @stability experimental */
 export { rowsPage } from "./rows-page.ts";
 /** @stability experimental */
