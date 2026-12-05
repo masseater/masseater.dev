@@ -1,6 +1,6 @@
 import { D1, R2, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
-import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
+import { sampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { RemovalPolicy, Stack } from "alchemy";
 import { Effect, Hash } from "effect";
 
@@ -51,9 +51,11 @@ const worker = Effect.gen(function* worker() {
 
 export type CacheEnv = InferEnv<typeof worker>;
 
+const SAMPLING = { traceSampleRate: 0.01, logSampleRate: 0.1 };
+
 export default Stack(
   APP_NAME,
-  tracedStackProps,
+  sampledStackProps(SAMPLING),
   Effect.gen(function* stack() {
     const { url } = yield* worker;
     yield* requireAppPrefix;
