@@ -70,13 +70,19 @@ const nav = <Msg>(html: Html.H<Msg>, route: AppRouteType): HtmlElement<Msg, "nav
   return html.nav.class("flex gap-1").attr("aria-label", "一覧").children(links);
 };
 
-const search = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> => {
+const searchPlace = (route: AppRouteType): string =>
+  Bool.match(Predicate.isTagged(route, "Home"), {
+    onTrue: () => "hidden sm:ml-auto sm:block sm:w-72",
+    onFalse: () => "w-full sm:ml-auto sm:w-72",
+  });
+
+const search = <Msg>(html: Html.H<Msg>, route: AppRouteType): HtmlElement<Msg, "div"> => {
   const form = KeywordForm(html, {
     action: AppRoute.print(AppRoute.Search({ search: {} })),
     label: LABEL_SEARCH,
     keyword: "",
   });
-  return html.div.class("w-full sm:ml-auto sm:w-72").children(form);
+  return html.div.class(searchPlace(route)).children(form);
 };
 
 /** @stability experimental */
@@ -85,8 +91,10 @@ export const SiteHeader = <Msg>(
   route: AppRouteType,
 ): HtmlElement<Msg, "header"> => {
   const bar = html.div
-    .class("mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3")
-    .children(logo(html), nav(html, route), search(html));
+    .class(
+      "mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:justify-start",
+    )
+    .children(logo(html), nav(html, route), search(html, route));
   return html.header
     .class("bg-background/85 sticky top-0 z-10 border-b backdrop-blur")
     .children(bar);

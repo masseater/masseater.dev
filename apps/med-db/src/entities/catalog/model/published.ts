@@ -182,9 +182,8 @@ const PickedVideo = Schema.Struct({
 
 export const PickupJson = Schema.Struct({
   videos: Schema.Array(PickedVideo),
-  songs: Schema.Array(FoundSong),
 });
 
-export const PICKUP_SIZE = 2;
+export const PICKUP_SIZE = 10;
 
 export type Pickup = typeof PickupJson.Type;

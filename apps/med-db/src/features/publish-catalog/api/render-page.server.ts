@@ -28,7 +28,7 @@ export const objectOf = (path: string): string => {
   return Str.slice(HOME_PATH.length)(path);
 };
 
-const requestOf = (path: string): Request =>
+export const requestOf = (path: string): Request =>
   new Request(new URL(path, SITE_ORIGIN), { headers: { [PRERENDER_HEADER]: "1" } });
 
 export const renderPage = Effect.fn("publish.render.page")(function* renderPage(

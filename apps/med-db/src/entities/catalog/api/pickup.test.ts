@@ -1,13 +1,15 @@
 import { expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, pipe } from "effect";
 
+import { fromCatalog } from "#/shared/db/index.server.ts";
 import { seedCatalog, withCatalog } from "#/shared/db/index.test.support.ts";
+import { video } from "#/shared/db/index.ts";
 
-import { pickSongs, pickVideos } from "./pickup.server.ts";
+import { pickMedleys } from "./pickup.server.ts";
 
 const DRAWN = 2;
 
-const SEEDED = 4;
+const MANY = 100;
 
 const distinctIds = (rows: readonly Readonly<{ id: number }>[]): number =>
   pipe(
@@ -17,14 +19,18 @@ const distinctIds = (rows: readonly Readonly<{ id: number }>[]): number =>
     Arr.length,
   );
 
-it.effect("動画と曲を違うものから 2 つずつ引き、カードに要る項目を返す", () =>
-  Effect.gen(function* drawsDistinctEntries() {
+const addCollab = fromCatalog((db) =>
+  db
+    .insert(video)
+    .values({ title: "合作", kind: "collab", url: "https://example.com/watch/collab" }),
+);
+
+it.effect("メドレーを違うものから引き、カードに要る項目を返す", () =>
+  Effect.gen(function* drawsDistinctMedleys() {
     yield* seedCatalog;
-    const videos = yield* pickVideos(DRAWN);
-    const songs = yield* pickSongs(DRAWN);
+    const videos = yield* pickMedleys(DRAWN);
 
     expect(distinctIds(videos)).toBe(DRAWN);
-    expect(distinctIds(songs)).toBe(DRAWN);
     expect(
       pipe(
         videos,
@@ -34,11 +40,18 @@ it.effect("動画と曲を違うものから 2 つずつ引き、カードに要
   }).pipe(withCatalog),
 );
 
-it.effect("登録数より多く頼んでも、あるだけを返す", () =>
-  Effect.gen(function* drawsAtMostAll() {
+it.effect("メドレー以外は引かない", () =>
+  Effect.gen(function* drawsMedleysOnly() {
     yield* seedCatalog;
-    const songs = yield* pickSongs(SEEDED + DRAWN);
+    yield* addCollab;
+    const videos = yield* pickMedleys(MANY);
 
-    expect(distinctIds(songs)).toBe(SEEDED);
+    expect(
+      pipe(
+        videos,
+        Arr.map(({ kind }) => kind),
+        Arr.dedupe,
+      ),
+    ).toStrictEqual(["medley"]);
   }).pipe(withCatalog),
 );

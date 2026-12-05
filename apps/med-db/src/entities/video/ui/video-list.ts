@@ -38,20 +38,42 @@ const VideoItem = <Msg>(
     .class("group flex flex-col gap-2")
     .attr("href", videoHref(video.id))
     .children(thumbnail, caption(html, { video, detail }));
-  return html.li.key(video.id.toString()).children(link);
+  return html.li.key(video.id.toString()).class("snap-start").children(link);
 };
+
+/** @stability experimental */
+export type ListOptions<Item> = Readonly<{
+  videos: readonly Item[];
+  describe: (item: Item) => string;
+}>;
+
+const itemsOf = <Msg, Item extends VideoCard>(
+  html: Html.H<Msg>,
+  { videos, describe }: ListOptions<Item>,
+): readonly HtmlElement<Msg, "li">[] =>
+  pipe(
+    videos,
+    Arr.map((video) => VideoItem(html, { video, detail: describe(video) })),
+  );
+
+/** @stability experimental */
+export const VideoRow = <Msg, Item extends VideoCard>(
+  html: Html.H<Msg>,
+  options: ListOptions<Item>,
+): HtmlElement<Msg, "ul"> =>
+  html.ul
+    .class(
+      "-mx-4 grid snap-x snap-mandatory auto-cols-[10rem] grid-flow-col gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 sm:auto-cols-[13rem]",
+    )
+    .attr("role", "list")
+    .children(itemsOf(html, options));
 
 /** @stability experimental */
 export const VideoList = <Msg, Item extends VideoCard>(
   html: Html.H<Msg>,
-  { videos, describe }: Readonly<{ videos: readonly Item[]; describe: (item: Item) => string }>,
+  options: ListOptions<Item>,
 ): HtmlElement<Msg, "ul"> =>
   html.ul
     .class("grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-4")
     .attr("role", "list")
-    .children(
-      pipe(
-        videos,
-        Arr.map((video) => VideoItem(html, { video, detail: describe(video) })),
-      ),
-    );
+    .children(itemsOf(html, options));
