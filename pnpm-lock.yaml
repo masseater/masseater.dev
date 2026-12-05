@@ -342,12 +342,27 @@ catalogs:
     '@opentelemetry/browser-sdk':
       specifier: 0.9.1
       version: 0.9.1
+    '@opentelemetry/core':
+      specifier: 3.1.1
+      version: 3.1.1
+    '@opentelemetry/exporter-logs-otlp-http':
+      specifier: 0.301.2
+      version: 0.301.2
     '@opentelemetry/exporter-trace-otlp-http':
       specifier: 0.301.2
       version: 0.301.2
+    '@opentelemetry/otlp-transformer':
+      specifier: 0.301.2
+      version: 0.301.2
+    '@opentelemetry/sdk-logs':
+      specifier: 3.1.1
+      version: 3.1.1
     '@opentelemetry/sdk-node':
       specifier: 0.301.2
       version: 0.301.2
+    '@opentelemetry/sdk-trace':
+      specifier: 3.1.1
+      version: 3.1.1
     '@paper-design/shaders':
       specifier: 0.0.82
       version: 0.0.82
@@ -3582,6 +3597,24 @@ importers:
       '@opentelemetry/browser-sdk':
         specifier: 'catalog:'
         version: 0.9.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/core':
+        specifier: 'catalog:'
+        version: 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-logs-otlp-http':
+        specifier: 'catalog:'
+        version: 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/exporter-trace-otlp-http':
+        specifier: 'catalog:'
+        version: 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/otlp-transformer':
+        specifier: 'catalog:'
+        version: 0.301.2(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-logs':
+        specifier: 'catalog:'
+        version: 3.1.1(@opentelemetry/api@1.10.0)
+      '@opentelemetry/sdk-trace':
+        specifier: 'catalog:'
+        version: 3.1.1(@opentelemetry/api@1.10.0)
       '@r_masseater/masseater-utils':
         specifier: 'catalog:'
         version: 0.13.0(c4a6050ab05ce02c0491484111ede9ed)
