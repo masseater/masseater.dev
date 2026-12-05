@@ -60,6 +60,7 @@ const PROFILES = {
 const REPOSITORY_IDS = {
   "ai-produced": "1403877758",
   aredoko: "1432805145",
+  "crypto-holon": "1478157433",
   ecosystems: "1473813525",
   fushi: "1481570975",
   "geigeki-kaiiki": "1443911830",
@@ -106,6 +107,7 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [grantKeyOf("ai-produced")]: "deploy",
   [grantKeyOf("geigeki-kaiiki")]: "deploy",
   [grantKeyOf("konomi")]: "deploy",
+  [grantKeyOf("crypto-holon")]: "deploy",
   [grantKeyOf("masseater.dev")]: "deploy",
   [EXPOSURE_GRANT_KEY]: "exposure",
   [grantKeyOf("masseater.dev", "zone")]: "transforms",
