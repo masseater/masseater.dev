@@ -5,7 +5,7 @@ import { Stack } from "alchemy";
 import { Effect } from "effect";
 
 import { APP_NAME, requireAppPrefix } from "./src/shared/config/app-name.ts";
-import { BASE_PATH } from "./src/shared/config/index.ts";
+import { BASE_PATH } from "./src/shared/config/site.ts";
 
 const ZONE = "masseater.dev";
 

@@ -99,8 +99,9 @@ const LazyImage: Component<ImageProps> =
 const ScrollTable: Component<TableProps> =
   ({ children, "aria-labelledby": labelledBy }) =>
   (html) => [
-    html.section
+    html.div
       .attrs({
+        role: "group",
         "aria-label": TABLE_LABEL,
         "aria-labelledby": labelledBy,
         tabindex: FOCUSABLE,
