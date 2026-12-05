@@ -7,10 +7,27 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
-  update-branches:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: masseater/ecosystems/.github/shared-actions/update-branches@e4489d044394d552044bea8304cf4b497ab68b82
+
+  ci-telemetry:
+    needs: [update]
+    if: always()
+    runs-on: ubuntu-latest
     permissions:
       actions: read
       contents: read
-      id-token: write
-    uses: masseater/ecosystems/.github/workflows/update-branches.yml@1f825b932e1a85233322991acd805c65b75dc358
+    steps:
+      - uses: masseater/ecosystems/.github/shared-actions/ci-telemetry@e4489d044394d552044bea8304cf4b497ab68b82
+        with:
+          github-token: ${{ github.token }}
