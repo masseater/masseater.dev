@@ -1,9 +1,8 @@
-import { countDistinct } from "drizzle-orm";
 import { Array, Effect, Order, pipe } from "effect";
 import type { Option } from "effect";
 
 import { NO_ROWS, fromCatalog, keyOrAliasMatches } from "#/shared/db/index.server.ts";
-import { partStaff } from "#/shared/db/index.ts";
+import { personCredit } from "#/shared/db/index.ts";
 
 const byCreditsDescending = Order.flip(
   Order.mapInput(Order.Number, ({ creditCount }: Readonly<{ creditCount: number }>) => creditCount),
@@ -24,9 +23,8 @@ export const listPeople = Effect.fn("catalog.people")(function* listPeople(
       ),
       fromCatalog((db) =>
         db
-          .select({ personId: partStaff.personId, credits: countDistinct(partStaff.id) })
-          .from(partStaff)
-          .groupBy(partStaff.personId),
+          .select({ personId: personCredit.personId, credits: personCredit.credits })
+          .from(personCredit),
       ),
     ],
     { concurrency: "unbounded" },
