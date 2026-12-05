@@ -4,7 +4,7 @@ import { Array as Arr, Number as Num, Option, Schema, pipe } from "effect";
 import { AsyncResult } from "effect/reactivity";
 
 import { VideoList } from "#/entities/video/index.ts";
-import { PickupCatalog, ReadHome } from "#/features/read-catalog/index.ts";
+import { PickupCatalog, ReadHome, withPickup } from "#/features/read-catalog/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
 import { Titled } from "#/shared/ui/index.ts";
 
@@ -24,8 +24,7 @@ const partCount = ({ partCount: count }: Readonly<{ partCount: number }>): strin
 
 const titleOf = ({ title }: Readonly<{ title: string }>): string => title;
 
-/** @stability experimental */
-export const HomePage = Html.component({
+const HomePageNoDeps = Html.component({
   name: "HomePage",
   props: Schema.Struct({ route: AppRoute.subset(["Home"]) }),
   model: Schema.Struct({ playing: Schema.Boolean, round: Schema.Int }),
@@ -82,3 +81,6 @@ export const HomePage = Html.component({
     );
   },
 });
+
+/** @stability experimental */
+export const HomePage = HomePageNoDeps.pipe(withPickup);

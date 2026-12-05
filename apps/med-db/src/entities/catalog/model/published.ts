@@ -41,6 +41,7 @@ const VideoPart = Schema.Struct({
 export const VideoDetailJson = Schema.Struct({
   id: Id,
   title: Schema.String,
+  pageTitle: Schema.String,
   kind: Kind,
   videoId: Text,
   url: Schema.String,
@@ -75,6 +76,7 @@ const Neighbors = Schema.Struct({
 export const SongDetailJson = Schema.Struct({
   id: Id,
   title: Schema.String,
+  pageTitle: Schema.String,
   artist: Text,
   url: Text,
   genre: Text,
@@ -100,6 +102,7 @@ const Credit = Schema.Struct({
 export const PersonDetailJson = Schema.Struct({
   id: Id,
   name: Schema.String,
+  pageTitle: Schema.String,
   aliases: Schema.Array(Schema.String),
   credits: Schema.Array(Credit),
 });

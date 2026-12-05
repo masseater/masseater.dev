@@ -59,7 +59,7 @@ export const videoMeta = (video: VideoDetail): PageMeta => {
   );
   return {
     path: `/videos/${video.id.toString()}`,
-    title: titled(video.title),
+    title: titled(video.pageTitle),
     description: joined([
       Option.some(VIDEO_KIND_LABEL[video.kind]),
       Option.fromNullishOr(video.uploader),
@@ -73,7 +73,7 @@ export const videoMeta = (video: VideoDetail): PageMeta => {
 /** @stability experimental */
 export const songMeta = (song: SongDetail): PageMeta => ({
   path: `/songs/${song.id.toString()}`,
-  title: titled(song.title),
+  title: titled(song.pageTitle),
   description: joined([
     Option.fromNullishOr(song.artist),
     Option.some(`${song.direct.length.toString()} 本のメドレーで使用`),
@@ -91,7 +91,7 @@ export const songMeta = (song: SongDetail): PageMeta => ({
 /** @stability experimental */
 export const personMeta = (person: PersonDetail): PageMeta => ({
   path: `/people/${person.id.toString()}`,
-  title: titled(person.name),
+  title: titled(person.pageTitle),
   description: `${person.credits.length.toString()} パートを担当`,
   image: Option.none(),
 });

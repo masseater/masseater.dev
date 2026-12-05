@@ -1,23 +1,10 @@
-import { Array as Arr, Effect, Option, pipe } from "effect";
+import { Effect } from "effect";
 
-import { NO_ROWS, fromCatalog } from "#/shared/db/index.server.ts";
-import { catalogTotal } from "#/shared/db/index.ts";
+import { fromCatalog } from "#/shared/catalog/index.server.ts";
 
-type TotalName = typeof catalogTotal.$inferSelect.name;
-
-export const getStats = fromCatalog((db) => db.select().from(catalogTotal)).pipe(
-  Effect.map((rows) => {
-    const valueOf = (name: TotalName): number =>
-      pipe(
-        Arr.findFirst(rows, (row) => row.name === name),
-        Option.match({ onNone: () => NO_ROWS, onSome: (row) => row.value }),
-      );
-    return {
-      songs: valueOf("songs"),
-      videos: valueOf("videos"),
-      parts: valueOf("parts"),
-      people: valueOf("people"),
-    };
-  }),
-  Effect.withSpan("catalog.stats"),
-);
+export const getStats = fromCatalog((catalog) => ({
+  songs: catalog.songs.length,
+  videos: catalog.videos.length,
+  parts: catalog.parts.length,
+  people: catalog.people.length,
+})).pipe(Effect.withSpan("catalog.stats"));

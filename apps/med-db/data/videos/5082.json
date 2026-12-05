@@ -1,0 +1,99 @@
+{
+  "title": "[原曲メドレー]かけそば",
+  "kind": "medley",
+  "videoId": "sm46816446",
+  "url": "https://www.nicovideo.jp/watch/sm46816446",
+  "publishedAt": "2026-09-19",
+  "thumbnailUrl": "https://nicovideo.cdn.nimg.jp/thumbnails/46816446/46816446.28609613",
+  "partsOrdered": true,
+  "parts": [
+    {
+      "song": 12047,
+      "bpm": "192"
+    },
+    {
+      "song": 1020,
+      "bpm": "192"
+    },
+    {
+      "song": 12047,
+      "bpm": "192"
+    },
+    {
+      "song": 196,
+      "bpm": "192"
+    },
+    {
+      "song": 984,
+      "bpm": "192"
+    },
+    {
+      "song": 12047,
+      "bpm": "192"
+    },
+    {
+      "song": 1075,
+      "bpm": "192"
+    },
+    {
+      "song": 17999,
+      "bpm": "192"
+    },
+    {
+      "song": 897,
+      "bpm": "192"
+    },
+    {
+      "song": 3197,
+      "bpm": "192"
+    },
+    {
+      "song": 18000,
+      "bpm": "192"
+    },
+    {
+      "song": 9485,
+      "bpm": "192"
+    },
+    {
+      "song": 18001,
+      "bpm": "192"
+    },
+    {
+      "song": 9485,
+      "bpm": "192"
+    },
+    {
+      "song": 18000,
+      "bpm": "192"
+    },
+    {
+      "song": 9223,
+      "bpm": "192"
+    },
+    {
+      "song": 918,
+      "bpm": "192"
+    },
+    {
+      "song": 9235,
+      "bpm": "192"
+    },
+    {
+      "song": 918,
+      "bpm": "192"
+    },
+    {
+      "song": 14789,
+      "bpm": "192"
+    },
+    {
+      "song": 918,
+      "bpm": "192"
+    },
+    {
+      "song": 9227,
+      "bpm": "192"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "title": "ニコニコ動画交換日記",
+  "kind": "medley",
+  "videoId": "sm45717612",
+  "url": "https://www.nicovideo.jp/watch/sm45717612",
+  "uploader": "Mock【もどき】",
+  "publishedAt": "2025-12-12",
+  "thumbnailUrl": "https://nicovideo.cdn.nimg.jp/thumbnails/45717612/45717612.29739297",
+  "partsOrdered": true,
+  "parts": [
+    {
+      "song": 1068,
+      "bpm": "164"
+    },
+    {
+      "song": 17213
+    },
+    {
+      "song": 865
+    },
+    {
+      "song": 146
+    },
+    {
+      "song": 251
+    },
+    {
+      "song": 4337
+    },
+    {
+      "song": 5397,
+      "bpm": "128"
+    },
+    {
+      "song": 1390
+    },
+    {
+      "song": 979,
+      "bpm": "128→138→ 142→146→"
+    },
+    {
+      "song": 250,
+      "bpm": "150"
+    },
+    {
+      "song": 1835
+    },
+    {
+      "song": 17214,
+      "bpm": "150→30"
+    },
+    {
+      "song": 17215,
+      "bpm": "87→60"
+    },
+    {
+      "song": 3045,
+      "bpm": "172"
+    },
+    {
+      "song": 7314
+    },
+    {
+      "song": 17216,
+      "bpm": "172→188"
+    },
+    {
+      "song": 9227,
+      "bpm": "188"
+    },
+    {
+      "song": 4724
+    },
+    {
+      "song": 634
+    },
+    {
+      "song": 136,
+      "bpm": "170"
+    }
+  ]
+}

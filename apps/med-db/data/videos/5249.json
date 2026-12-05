@@ -1,0 +1,59 @@
+{
+  "title": "[原曲メドレー]ピボットステップ",
+  "kind": "medley",
+  "videoId": "ss46239618",
+  "url": "https://www.nicovideo.jp/watch/ss46239618",
+  "publishedAt": "2026-04-28",
+  "thumbnailUrl": "https://nicovideo.cdn.nimg.jp/thumbnails/46239618/46239618.64460416",
+  "partsOrdered": true,
+  "parts": [
+    {
+      "song": 1079,
+      "bpm": "135"
+    },
+    {
+      "song": 3454,
+      "bpm": "133"
+    },
+    {
+      "song": 986,
+      "bpm": "180"
+    },
+    {
+      "song": 3489,
+      "bpm": "190"
+    },
+    {
+      "song": 5079,
+      "bpm": "180"
+    },
+    {
+      "song": 80,
+      "bpm": "172"
+    },
+    {
+      "song": 3882,
+      "bpm": "178"
+    },
+    {
+      "song": 5156,
+      "bpm": "155"
+    },
+    {
+      "song": 6291,
+      "bpm": "131"
+    },
+    {
+      "song": 4208,
+      "bpm": "135"
+    },
+    {
+      "song": 1513,
+      "bpm": "175"
+    },
+    {
+      "song": 15276,
+      "bpm": "127.9"
+    }
+  ]
+}

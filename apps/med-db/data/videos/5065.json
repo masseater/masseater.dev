@@ -1,0 +1,75 @@
+{
+  "title": "[原曲メドレー]ふりかけご飯",
+  "kind": "medley",
+  "videoId": "sm46836354",
+  "url": "https://www.nicovideo.jp/watch/sm46836354",
+  "publishedAt": "2026-09-23",
+  "thumbnailUrl": "https://nicovideo.cdn.nimg.jp/thumbnails/46836354/46836354.17591194",
+  "partsOrdered": true,
+  "parts": [
+    {
+      "song": 2562,
+      "bpm": "160"
+    },
+    {
+      "song": 5382,
+      "bpm": "160"
+    },
+    {
+      "song": 2562,
+      "bpm": "160"
+    },
+    {
+      "song": 5382,
+      "bpm": "160"
+    },
+    {
+      "song": 2562,
+      "bpm": "160"
+    },
+    {
+      "song": 4073,
+      "bpm": "160"
+    },
+    {
+      "song": 9264,
+      "bpm": "160"
+    },
+    {
+      "song": 4529,
+      "bpm": "160"
+    },
+    {
+      "song": 898,
+      "bpm": "160"
+    },
+    {
+      "song": 6803,
+      "bpm": "160"
+    },
+    {
+      "song": 898,
+      "bpm": "160"
+    },
+    {
+      "song": 3728,
+      "bpm": "160"
+    },
+    {
+      "song": 898,
+      "bpm": "160"
+    },
+    {
+      "song": 17642,
+      "bpm": "160"
+    },
+    {
+      "song": 898,
+      "bpm": "160"
+    },
+    {
+      "song": 7629,
+      "bpm": "160"
+    }
+  ]
+}

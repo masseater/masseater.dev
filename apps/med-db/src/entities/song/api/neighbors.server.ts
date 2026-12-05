@@ -1,86 +1,62 @@
-import { and, eq, inArray, isNotNull, or } from "drizzle-orm";
 import { Array as Arr, Effect, HashSet, Option, pipe } from "effect";
 
 import { neighborsOf } from "#/entities/song/lib/neighbors.ts";
 import type { Neighbors, SiblingPart } from "#/entities/song/lib/neighbors.ts";
-import { fromCatalog } from "#/shared/db/index.server.ts";
-import type { CatalogDb } from "#/shared/db/index.server.ts";
-import { part, song, video } from "#/shared/db/index.ts";
+import { fromCatalog } from "#/shared/catalog/index.server.ts";
+import type { CatalogData } from "#/shared/catalog/index.server.ts";
+import type { Catalog, PartRow } from "#/shared/catalog/index.ts";
 
-const PARAMS_PER_QUERY = 90;
+const NONE: readonly PartRow[] = [];
 
-const TIMED = and(isNotNull(part.startSec), isNotNull(part.endSec));
+const timed = (part: PartRow): boolean => part.startSec !== null && part.endSec !== null;
 
-const ORDERED_OR_TIMED = or(eq(video.partsOrdered, true), TIMED);
+const partsIn = (parts: ReadonlyMap<number, readonly PartRow[]>, id: number): readonly PartRow[] =>
+  Option.getOrElse(Option.fromUndefinedOr(parts.get(id)), () => NONE);
 
-type UsedVideo = Readonly<{ videoId: number; ordered: boolean }>;
-
-type Row = Readonly<{
-  videoId: number;
-  position: number;
-  songId: number | null;
-  title: string;
-  startSec: number | null;
-  endSec: number | null;
-}>;
-
-const usedVideos = (songId: number): Effect.Effect<readonly UsedVideo[], never, CatalogDb> =>
-  fromCatalog((db) =>
-    db
-      .select({ videoId: part.videoId, ordered: video.partsOrdered })
-      .from(part)
-      .innerJoin(video, eq(video.id, part.videoId))
-      .where(and(eq(part.songId, songId), ORDERED_OR_TIMED))
-      .groupBy(part.videoId),
+const orderedOf = (catalog: Catalog, videoId: number): boolean =>
+  pipe(
+    Option.fromUndefinedOr(catalog.video.get(videoId)),
+    Option.exists(({ partsOrdered }) => partsOrdered),
   );
 
-const partsOfVideos = (
-  videoIds: readonly number[],
-): Effect.Effect<readonly Row[], never, CatalogDb> =>
-  fromCatalog((db) =>
-    db
-      .select({
+const siblingOf =
+  (catalog: Catalog) =>
+  (part: PartRow): readonly SiblingPart[] =>
+    pipe(
+      Option.fromNullOr(part.songId),
+      Option.flatMapNullishOr((songId) => catalog.song.get(songId)),
+      Option.map((song) => ({
         videoId: part.videoId,
         position: part.position,
-        songId: part.songId,
+        songId: song.id,
         title: song.title,
-        startSec: part.startSec,
-        endSec: part.endSec,
-      })
-      .from(part)
-      .innerJoin(song, eq(song.id, part.songId))
-      .where(inArray(part.videoId, [...videoIds])),
-  );
+        startSec: Option.fromNullOr(part.startSec),
+        endSec: Option.fromNullOr(part.endSec),
+      })),
+      Option.toArray,
+    );
 
-const withSong = ({ songId, startSec, endSec, ...rest }: Row): readonly SiblingPart[] =>
-  pipe(
-    Option.fromNullOr(songId),
-    Option.map((id) => ({
-      ...rest,
-      songId: id,
-      startSec: Option.fromNullOr(startSec),
-      endSec: Option.fromNullOr(endSec),
-    })),
-    Option.toArray,
-  );
+const neighborsIn =
+  (songId: number) =>
+  (catalog: Catalog): Neighbors => {
+    const used = pipe(
+      partsIn(catalog.partsOfSong, songId),
+      Arr.filter((part) => orderedOf(catalog, part.videoId) || timed(part)),
+      Arr.map(({ videoId }) => videoId),
+      Arr.dedupe,
+    );
+    const siblings = pipe(
+      used,
+      Arr.flatMap((videoId) => partsIn(catalog.partsOfVideo, videoId)),
+      Arr.flatMap(siblingOf(catalog)),
+    );
+    const ordered = pipe(
+      used,
+      Arr.filter((videoId) => orderedOf(catalog, videoId)),
+      HashSet.fromIterable,
+    );
+    return neighborsOf(songId, ordered, siblings);
+  };
 
-const orderedIds = (used: readonly UsedVideo[]): HashSet.HashSet<number> =>
-  pipe(
-    used,
-    Arr.filter(({ ordered }) => ordered),
-    Arr.map(({ videoId }) => videoId),
-    HashSet.fromIterable,
-  );
-
-export const songNeighbors = Effect.fn("catalog.song.neighbors")(function* songNeighbors(
-  songId: number,
-): Effect.fn.Return<Neighbors, never, CatalogDb> {
-  const used = yield* usedVideos(songId);
-  const chunks = pipe(
-    used,
-    Arr.map(({ videoId }) => videoId),
-    Arr.chunksOf(PARAMS_PER_QUERY),
-  );
-  const rows = yield* Effect.forEach(chunks, partsOfVideos, { concurrency: 1 });
-  return neighborsOf(songId, orderedIds(used), Arr.flatMap(Arr.flatten(rows), withSong));
-});
+export const songNeighbors = (songId: number): Effect.Effect<Neighbors, never, CatalogData> =>
+  fromCatalog(neighborsIn(songId)).pipe(Effect.withSpan("catalog.song.neighbors"));
