@@ -1,6 +1,6 @@
 import { Credentials, DEFAULT_API_BASE_URL, DEFAULT_USER_AGENT } from "@distilled.cloud/github";
 import type { Config, GithubOpContext } from "@distilled.cloud/github";
-import * as repos from "@distilled.cloud/github/repos";
+import { get as getRepository } from "@distilled.cloud/github/repos";
 import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { DateTime, Effect, Layer, Logger, Redacted, Schema } from "effect";
 import { layer as fetchHttpClient } from "effect/http/FetchHttpClient";
@@ -35,7 +35,7 @@ const readSource = ({
   token,
   repository,
 }: InstallationRepository): Effect.Effect<boolean, never, Exclude<GithubOpContext, Credentials>> =>
-  repos.get({ owner: OWNER, repo: repository }).pipe(
+  getRepository({ owner: OWNER, repo: repository }).pipe(
     Effect.provideServiceEffect(Credentials, credentialsOf(token)),
     Effect.map(isSource),
     Effect.tapError((failure) => Effect.logWarning("github_app.repository_unreadable", failure)),

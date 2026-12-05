@@ -2,10 +2,10 @@ import { Credentials } from "@distilled.cloud/github";
 import type { GithubOpContext } from "@distilled.cloud/github";
 import { createInstallationAccessToken, getUserInstallation } from "@distilled.cloud/github/apps";
 import type { Installation } from "@distilled.cloud/github/apps";
-import * as repos from "@distilled.cloud/github/repos";
+import { createDispatchEvent } from "@distilled.cloud/github/repos";
 import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { WorkerEntrypoint } from "cloudflare:workers";
-import { DateTime, Effect, Layer, Logger, Option, Redacted, pipe } from "effect";
+import { DateTime, Effect, Layer, Logger, Match, Option, Redacted, pipe } from "effect";
 import { layer as fetchHttpClient } from "effect/http/FetchHttpClient";
 
 import {
@@ -49,6 +49,12 @@ const repositoriesOf = (grant: GitHubGrant): Readonly<{ repositories?: string[] 
     onSome: (repositories) => ({ repositories: [...repositories] }),
   });
 
+const plainToken = (token: string | Redacted.Redacted): string =>
+  Match.value(token).pipe(
+    Match.when(Match.string, (plain) => plain),
+    Match.orElse((secret) => Redacted.value(secret)),
+  );
+
 const mint = ({
   env,
   grant,
@@ -68,7 +74,7 @@ const mint = ({
     );
     return pipe(
       minted,
-      Option.map(({ token }) => (Redacted.isRedacted(token) ? Redacted.value(token) : token)),
+      Option.map(({ token }) => plainToken(token)),
     );
   });
 
@@ -90,9 +96,10 @@ const dispatchAs = (token: string): Effect.Effect<void, never, GithubOpContext> 
     const now = yield* DateTime.now;
     const credentials = installationCredentials({ token, issuedAt: DateTime.toEpochMillis(now) });
     const request = { owner: OWNER, repo: EXPOSURE_REPOSITORY, event_type: "exposure" };
-    yield* repos
-      .createDispatchEvent(request)
-      .pipe(Effect.provideService(Credentials, credentials), Effect.orDie);
+    yield* createDispatchEvent(request).pipe(
+      Effect.provideService(Credentials, credentials),
+      Effect.orDie,
+    );
     yield* Effect.logInfo("exposure.dispatched");
   });
 

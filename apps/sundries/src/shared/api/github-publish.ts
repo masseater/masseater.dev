@@ -1,7 +1,13 @@
 import { Credentials, DEFAULT_API_BASE_URL } from "@distilled.cloud/github";
-import * as git from "@distilled.cloud/github/git";
-import * as pulls from "@distilled.cloud/github/pulls";
-import * as repos from "@distilled.cloud/github/repos";
+import { createRef, getRef, updateRef } from "@distilled.cloud/github/git";
+import type { GitRef } from "@distilled.cloud/github/git";
+import {
+  create as createPull,
+  list as listPulls,
+  merge as mergePull,
+} from "@distilled.cloud/github/pulls";
+import { createOrUpdateFileContents, getContent } from "@distilled.cloud/github/repos";
+import type { ContentFile, GetContentResponse } from "@distilled.cloud/github/repos";
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { WRITE, failedAt, one, registeredTool, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
 import type { McpServer, StandardSchemaWithJSON } from "@modelcontextprotocol/server";
@@ -96,49 +102,51 @@ const autoMerge = Effect.fn("autoMerge")(
 );
 
 const existingSha = Effect.fn("existingSha")(function* existingSha(path: string) {
-  const content = yield* repos.getContent({ owner: OWNER, repo: REPO, path, ref: BASE }).pipe(
+  const content = yield* getContent({ owner: OWNER, repo: REPO, path, ref: BASE }).pipe(
     Effect.asSome,
-    Effect.catchTag("NotFound", () => Effect.succeed(Option.none<repos.GetContentResponse>())),
+    Effect.catchTag("NotFound", () => Effect.succeed(Option.none<GetContentResponse>())),
     Effect.mapError(failedStep("read file")),
   );
   return pipe(
     content,
-    Option.filter(
-      (found): found is repos.ContentFile => !Arr.isArray(found) && found.type === "file",
-    ),
+    Option.filter((found): found is ContentFile => !Arr.isArray(found) && found.type === "file"),
     Option.map((file) => file.sha),
   );
 });
 
 const pointBranch = Effect.fn("pointBranch")(function* pointBranch(branch: string, sha: string) {
   const ref = `heads/${branch}`;
-  const existing = yield* git.getRef({ owner: OWNER, repo: REPO, ref }).pipe(
+  const existing = yield* getRef({ owner: OWNER, repo: REPO, ref }).pipe(
     Effect.asSome,
-    Effect.catchTag("NotFound", () => Effect.succeed(Option.none<git.GitRef>())),
+    Effect.catchTag("NotFound", () => Effect.succeed(Option.none<GitRef>())),
     Effect.mapError(failedStep("read branch")),
   );
   yield* Option.match(existing, {
     onNone: () =>
-      git
-        .createRef({ owner: OWNER, repo: REPO, ref: `refs/${ref}`, sha })
-        .pipe(Effect.mapError(failedStep("create branch"))),
+      createRef({ owner: OWNER, repo: REPO, ref: `refs/${ref}`, sha }).pipe(
+        Effect.mapError(failedStep("create branch")),
+      ),
     onSome: () =>
-      git
-        .updateRef({ owner: OWNER, repo: REPO, ref, sha, force: true })
-        .pipe(Effect.mapError(failedStep("reset branch"))),
+      updateRef({ owner: OWNER, repo: REPO, ref, sha, force: true }).pipe(
+        Effect.mapError(failedStep("reset branch")),
+      ),
   });
 });
 
 const pullFor = Effect.fn("pullFor")(function* pullFor(branch: string, title: string) {
-  const open = yield* pulls
-    .list({ owner: OWNER, repo: REPO, head: `${OWNER}:${branch}`, base: BASE, state: "open" })
-    .pipe(Effect.mapError(failedStep("find pull request")));
+  const open = yield* listPulls({
+    owner: OWNER,
+    repo: REPO,
+    head: `${OWNER}:${branch}`,
+    base: BASE,
+    state: "open",
+  }).pipe(Effect.mapError(failedStep("find pull request")));
   return yield* Option.match(Arr.head(open), {
     onSome: (pull) => Effect.succeed(pullOf(pull)),
     onNone: () =>
-      pulls
-        .create({ owner: OWNER, repo: REPO, title, head: branch, base: BASE })
-        .pipe(Effect.mapBoth({ onSuccess: pullOf, onFailure: failedStep("open pull request") })),
+      createPull({ owner: OWNER, repo: REPO, title, head: branch, base: BASE }).pipe(
+        Effect.mapBoth({ onSuccess: pullOf, onFailure: failedStep("open pull request") }),
+      ),
   });
 });
 
@@ -148,23 +156,21 @@ const openPull = Effect.fn("openPull")(function* openPull({
   title: titleOf,
   content,
 }: Publication) {
-  const main = yield* git
-    .getRef({ owner: OWNER, repo: REPO, ref: `heads/${BASE}` })
-    .pipe(Effect.mapError(failedStep("read main")));
+  const main = yield* getRef({ owner: OWNER, repo: REPO, ref: `heads/${BASE}` }).pipe(
+    Effect.mapError(failedStep("read main")),
+  );
   const sha = yield* existingSha(path);
   const title = titleOf(Option.match(sha, { onNone: () => "add", onSome: () => "update" }));
   yield* pointBranch(branch, main.object.sha);
-  yield* repos
-    .createOrUpdateFileContents({
-      owner: OWNER,
-      repo: REPO,
-      path,
-      message: title,
-      content,
-      branch,
-      ...Option.match(sha, { onNone: () => ({}), onSome: (value) => ({ sha: value }) }),
-    })
-    .pipe(Effect.mapError(failedStep("commit file")));
+  yield* createOrUpdateFileContents({
+    owner: OWNER,
+    repo: REPO,
+    path,
+    message: title,
+    content,
+    branch,
+    ...Option.match(sha, { onNone: () => ({}), onSome: (value) => ({ sha: value }) }),
+  }).pipe(Effect.mapError(failedStep("commit file")));
   const pull = yield* pullFor(branch, title);
   return { pull, title };
 });
@@ -173,9 +179,12 @@ const publish = Effect.fn("publish")(function* publish(token: string, publicatio
   const { pull, title } = yield* openPull(publication);
   const errors = yield* autoMerge(token, pull, `${title} (#${String(pull.number)})`);
   if (Arr.isReadonlyArrayNonEmpty(errors)) {
-    yield* pulls
-      .merge({ owner: OWNER, repo: REPO, pull_number: pull.number, merge_method: "squash" })
-      .pipe(Effect.mapError(failedStep("merge pull request")));
+    yield* mergePull({
+      owner: OWNER,
+      repo: REPO,
+      pull_number: pull.number,
+      merge_method: "squash",
+    }).pipe(Effect.mapError(failedStep("merge pull request")));
   }
   return pull.html_url;
 });
