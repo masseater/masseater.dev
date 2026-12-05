@@ -847,6 +847,7 @@ patchedDependencies:
   '@effect/ui@0.0.0': ee8d4731d4bb4f8c768d3a85673ffc3ee277337a0dc9f6be655afe9572374017
   '@tanstack/intent@0.5.6': 6a437296d250871cc7a7bf8a24c623bc98963f6b76ce91ae6ef37bd765613196
   alchemy@2.0.0-beta.87: 04565e36cdbfa3175fef0fe28b8fada034112d7b9131d83b30226baa9dc8758b
+  fallow-type-aware@3.52.0: dda15d55fd2db95a7de9a8a97ab410ada140ee1f317b2238dea7939a27d6ed7f
 
 importers:
 
@@ -878,7 +879,7 @@ importers:
         version: 3.50.0
       fallow-type-aware:
         specifier: catalog:stack
-        version: 3.52.0(tsrs@7.1.0-beta.tsrs7)
+        version: 3.52.0(patch_hash=dda15d55fd2db95a7de9a8a97ab410ada140ee1f317b2238dea7939a27d6ed7f)(tsrs@7.1.0-beta.tsrs7)
       lap:
         specifier: workspace:*
         version: link:tools/lap
@@ -25632,7 +25633,7 @@ snapshots:
       '@fallow-cli/fallow-similar-code-win32-arm64-msvc': 3.50.0
       '@fallow-cli/fallow-similar-code-win32-x64-msvc': 3.50.0
 
-  fallow-type-aware@3.52.0(tsrs@7.1.0-beta.tsrs7):
+  fallow-type-aware@3.52.0(patch_hash=dda15d55fd2db95a7de9a8a97ab410ada140ee1f317b2238dea7939a27d6ed7f)(tsrs@7.1.0-beta.tsrs7):
     dependencies:
       typescript: 7.0.2
     optionalDependencies:
