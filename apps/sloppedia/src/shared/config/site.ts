@@ -15,3 +15,16 @@ export const site = {
   homeLabel: portfolio.name,
   homeUrl: portfolio.url,
 } as const;
+
+export const ploverSite = {
+  name: site.name,
+  lang: site.locale,
+  themeColor: "#ffffff",
+  colorScheme: "light",
+} as const;
+
+export const visibility = {
+  origin: portfolio.url,
+  image: `${BASE_PATH}/og.png`,
+  indexed: false,
+} as const;

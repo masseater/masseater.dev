@@ -1,13 +1,13 @@
 import { Component, UiSchema } from "@effect/ui";
 import { Html } from "@effect/ui/html";
-import { followRoute } from "@masseater.dev/effect-ui";
+import { FailedPage, followRoute } from "@masseater.dev/effect-ui";
 import { pages } from "@masseater.dev/plover";
 import { WikiLayout } from "@masseater.dev/sloppedia";
 import { Array as Arr, Effect, Layer, Option, Schema } from "effect";
 
 import { ListArticles, LoadBody, articleSlugs, preloadBody } from "#/entities/article/index.ts";
-import { rootHead, slugOf, wikiHead, wikiPage } from "#/pages/wiki/index.ts";
-import { AppRoute } from "#/shared/config/index.ts";
+import { articleTimes, slugOf, wikiHead, wikiPage } from "#/pages/wiki/index.ts";
+import { AppRoute, ploverSite, visibility } from "#/shared/config/index.ts";
 import { wiki } from "#/shared/wiki/index.ts";
 
 const AppMessage = UiSchema.TaggedEnum({ ChangedRoute: { route: AppRoute } });
@@ -34,10 +34,7 @@ const AppNoDeps = Html.component({
   init: followed.init,
   update: { ChangedRoute: followed.changed },
   subscriptions: followed.subscriptions,
-  head: ({ model, queries }) => [
-    ...rootHead,
-    ...wikiHead({ route: model.route, articles: queries.articles }),
-  ],
+  head: ({ model }) => articleTimes(model.route),
   view: (html, { route }) =>
     WikiLayout({
       html,
@@ -57,13 +54,16 @@ const App = AppNoDeps.pipe(Component.provide(Layer.mergeAll(ListArticles.layer, 
 export const app = pages({
   root: App,
   routes: AppRoute,
+  site: ploverSite,
+  head: wikiHead,
+  error: FailedPage,
+  visibility,
   published: true,
   preload: (route) =>
     Option.match(slugOf(route), { onNone: () => Effect.void, onSome: preloadBody }),
   prerender: [
     AppRoute.print(AppRoute.Main()),
     AppRoute.print(AppRoute.Categories()),
-    AppRoute.print(AppRoute.NotFound()),
     ...Arr.map(articleSlugs(), (slug) => AppRoute.print(AppRoute.Article({ params: { slug } }))),
   ],
 });

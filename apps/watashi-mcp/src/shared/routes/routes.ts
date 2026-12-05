@@ -10,6 +10,3 @@ export const AppRoute = Route.union({
   Consent: Route.make(CONSENT_PATH, { search: CONSENT_SEARCH }),
   NotFound: Route.make("/*"),
 });
-
-/** @stability experimental */
-export type AppRouteType = typeof AppRoute.Type;

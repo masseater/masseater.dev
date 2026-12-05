@@ -3315,6 +3315,9 @@ importers:
       '@r_masseater/masseater-utils':
         specifier: 'catalog:'
         version: 0.15.0(c4a6050ab05ce02c0491484111ede9ed)
+      '@resvg/resvg-js':
+        specifier: 'catalog:'
+        version: 2.6.2
       '@rolldown/pluginutils':
         specifier: 'catalog:'
         version: 1.1.1

@@ -1,64 +1,54 @@
 import { HtmlHead } from "@effect/ui/html";
-import { metaOf, pageHead, siteHead } from "@masseater.dev/effect-ui";
-import { ogImageMeta } from "@masseater.dev/og-card/head";
+import type { PageHead } from "@masseater.dev/plover";
 import type { Article } from "@masseater.dev/sloppedia";
-import { Array as Arr, Option } from "effect";
+import { Option } from "effect";
 
-import { site } from "#/shared/config/index.ts";
+import { articleNamed } from "#/entities/article/index.ts";
+import { slugOf } from "#/pages/wiki/ui/wiki-page.ts";
+import { AppRoute, site } from "#/shared/config/index.ts";
 import { wiki } from "#/shared/wiki/index.ts";
 
-const SITE = { name: site.name, url: site.url, titleSeparator: " - " } as const;
+/** @stability experimental */
+export const mainHead: PageHead = { title: wiki.labels.mainPage, description: wiki.tagline };
 
 /** @stability experimental */
-export const rootHead: readonly HtmlHead.Entry[] = siteHead({
-  name: site.name,
-  extra: [
-    HtmlHead.meta({ name: "color-scheme", content: "light" }),
-    HtmlHead.meta({ name: "robots", content: "noindex" }),
-    ...Arr.flatMap(ogImageMeta({ siteUrl: site.url, alt: site.name }), metaOf),
-  ],
-});
-
-/** @stability experimental */
-export const mainHead: readonly HtmlHead.Entry[] = pageHead({
-  site: SITE,
-  title: Option.some(wiki.labels.mainPage),
-  description: wiki.tagline,
-  path: "/",
-  type: "website",
-  extra: [],
-});
-
-/** @stability experimental */
-export const categoriesHead: readonly HtmlHead.Entry[] = pageHead({
-  site: SITE,
-  title: Option.some(wiki.labels.categories),
+export const categoriesHead: PageHead = {
+  title: wiki.labels.categories,
   description: "Sloppedia の記事をカテゴリごとに並べた一覧",
-  path: "/categories",
-  type: "website",
-  extra: [],
-});
+};
 
 /** @stability experimental */
-export const notFoundHead: readonly HtmlHead.Entry[] = pageHead({
-  site: SITE,
-  title: Option.some("Not Found"),
+export const notFoundHead: PageHead = {
+  title: "ページが見つからない",
   description: site.description,
-  path: "/404",
-  type: "website",
-  extra: [],
+};
+
+/** @stability experimental */
+export const articleHead = (article: Article): PageHead => ({
+  title: article.title,
+  description: article.description,
 });
 
 /** @stability experimental */
-export const articleHead = (article: Article): readonly HtmlHead.Entry[] =>
-  pageHead({
-    site: SITE,
-    title: Option.some(article.title),
-    description: article.description,
-    path: `/${article.slug}`,
-    type: "article",
-    extra: [
-      HtmlHead.meta({ property: "article:published_time", content: article.date }),
-      HtmlHead.meta({ property: "article:modified_time", content: article.updated }),
-    ],
+export const articleTimes = (route: typeof AppRoute.Type): readonly HtmlHead.Entry[] =>
+  slugOf(route).pipe(
+    Option.flatMap(articleNamed),
+    Option.match({
+      onNone: () => [],
+      onSome: ({ date, updated }) => [
+        HtmlHead.meta({ property: "og:type", content: "article" }),
+        HtmlHead.meta({ property: "article:published_time", content: date }),
+        HtmlHead.meta({ property: "article:modified_time", content: updated }),
+      ],
+    }),
+  );
+
+/** @stability experimental */
+export const wikiHead = (route: typeof AppRoute.Type): PageHead =>
+  AppRoute.match(route, {
+    Main: () => mainHead,
+    Categories: () => categoriesHead,
+    Article: ({ params }) =>
+      Option.match(articleNamed(params.slug), { onNone: () => notFoundHead, onSome: articleHead }),
+    Unknown: () => notFoundHead,
   });

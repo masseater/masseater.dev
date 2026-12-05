@@ -4,7 +4,6 @@ import { Schema } from "effect";
 
 import { AppRoute } from "#/shared/routes/index.ts";
 
-import { headOf } from "./head.ts";
 import { AppMessage } from "./shell/app-message.ts";
 import { pageOf } from "./shell/pages.ts";
 import { SiteFooter, SiteHeader } from "./shell/site-header.ts";
@@ -23,7 +22,6 @@ export const App = Html.component({
   init: followed.init,
   update: { ChangedRoute: followed.changed },
   subscriptions: followed.subscriptions,
-  head: ({ model }) => headOf(model.route),
   view: (html, { route }) =>
     html.div.children(
       html.a

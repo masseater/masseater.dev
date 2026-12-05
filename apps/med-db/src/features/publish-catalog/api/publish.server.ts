@@ -22,11 +22,9 @@ const LIST_PATHS = ["/videos", "/songs", "/people"] as const;
 
 const SHELL_TAG = /<(?:script|link)\b[^>]*>/gu;
 
-const ROBOTS: Published = {
-  path: "robots.txt",
-  body: "User-agent: *\nAllow: /\n",
-  contentType: "text/plain; charset=utf-8",
-};
+const ROBOTS_PATH = "/robots.txt";
+
+const PLAIN_TEXT = "text/plain; charset=utf-8";
 
 export type PublishOptions = Readonly<{
   bucket: PageStore & AssetStore;
@@ -63,7 +61,7 @@ const listsFor = Effect.fn("publish.lists")(function* listsFor(
 });
 
 const refreshTemplate = Effect.fn("publish.template")(function* refreshTemplate(
-  { bucket }: PublishOptions,
+  { bucket, web }: PublishOptions,
   home: Published,
 ) {
   const marker = markerOf(home);
@@ -72,9 +70,13 @@ const refreshTemplate = Effect.fn("publish.template")(function* refreshTemplate(
     return false;
   }
   yield* queueEverything();
+  const robots = yield* renderPage(web, ROBOTS_PATH);
   yield* writeObjects(
     bucket,
-    [ROBOTS, { path: TEMPLATE_MARKER, body: marker, contentType: "text/plain" }],
+    [
+      { ...robots, contentType: PLAIN_TEXT },
+      { path: TEMPLATE_MARKER, body: marker, contentType: "text/plain" },
+    ],
     [],
   );
   return true;

@@ -4,7 +4,7 @@ export const ZONE_NAME = "masseater.dev";
 
 export const SITE_HOST = MED_DB_SITE.host;
 
-export const SITE_ORIGIN = `https://${SITE_HOST}`;
+export const SITE_ORIGIN: `https://${string}` = `https://${SITE_HOST}`;
 
 const MCP_PATH = "/mcp";
 
