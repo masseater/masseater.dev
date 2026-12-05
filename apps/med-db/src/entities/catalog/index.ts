@@ -1,6 +1,5 @@
 export { filterPeople, filterSongs, filterVideos } from "./lib/filter.ts";
 export { personSummaries, songSummaries, summariesOf, videoSummaries } from "./lib/summaries.ts";
-export type { Summaries } from "./lib/summaries.ts";
 export {
   HOME_LIMITS,
   PICKUP_SIZE,

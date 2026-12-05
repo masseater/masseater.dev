@@ -63,7 +63,7 @@ export const SongFile = Schema.Struct({
 
 export const PersonFile = Schema.Struct({ name: Schema.NonEmptyString, aliases: Aliases });
 
-type WithId<File> = File & Readonly<{ id: number }>;
+export type WithId<File> = File & Readonly<{ id: number }>;
 
 export interface CatalogFiles {
   readonly videos: readonly WithId<typeof VideoFile.Type>[];

@@ -8,9 +8,12 @@ import type { Catalog } from "#/shared/catalog/index.ts";
 
 const NONE = 0;
 
-type RankedSong = Readonly<{ id: number; title: string; useCount: number }>;
+export type RankedSong = Readonly<{ id: number; title: string; useCount: number }>;
 
-type RankedVideo = Pick<VideoSummary, "id" | "title" | "kind" | "thumbnailUrl" | "partCount">;
+export type RankedVideo = Pick<
+  VideoSummary,
+  "id" | "title" | "kind" | "thumbnailUrl" | "partCount"
+>;
 
 const byParts = Order.combine<VideoSummary>(
   Order.flip(Order.mapInput(Order.Number, ({ partCount }: VideoSummary) => partCount)),
