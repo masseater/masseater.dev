@@ -58,7 +58,6 @@
   "ignoreExportsUsedInFile": true,
   "failOnParseError": true,
   "ignorePatterns": [
-    ".claude/**",
     "apps/zenn-articles/**",
     // The page is served by the Rust tracker, and /vision/ is one of its routes, not a file.
     "tools/seikin-dance/src/features/track_poses/landmark.html",
