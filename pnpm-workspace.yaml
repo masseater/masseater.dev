@@ -321,6 +321,7 @@ patchedDependencies:
   "@effect/ui@0.0.0": patches/@effect__ui@0.0.0.patch # exit: npm:@effect/ui@*
   "alchemy@2.0.0-beta.87": patches/alchemy@2.0.0-beta.87.patch # exit: npm:alchemy@>2.0.0-beta.87
   "fallow-type-aware@3.52.0": patches/fallow-type-aware@3.52.0.patch # exit: npm:fallow-type-aware@>3.53.0
+  "@alchemy.run/cloudflare@2.0.0-beta.87": patches/@alchemy.run__cloudflare@2.0.0-beta.87.patch # exit: npm:@alchemy.run/cloudflare@>2.0.0-beta.87
 minimumReleaseAgeExclude:
   - "@voidzero-dev/vite-plus-core@8.4.0"
   - "@voidzero-dev/vite-plus-darwin-arm64@1.9.0"
