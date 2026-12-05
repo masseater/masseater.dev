@@ -3,7 +3,7 @@
   "production": true,
   "entry": ["*/*/bin/*.ts", "**/*.test.html", "apps/*/*/index.html"],
   "ignoreUnresolvedImports": ["/vision/**"],
-  "dynamicallyLoaded": ["**/*.d.*.ts"],
+  "dynamicallyLoaded": ["**/*.d.*.ts", "apps/*/virtual/*.d.ts"],
   "ignoreExports": [
     { "file": "**/generated/**", "exports": ["*"] },
     {
