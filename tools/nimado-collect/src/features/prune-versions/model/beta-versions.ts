@@ -2,6 +2,8 @@ import { Credentials, formatHeaders } from "@distilled.cloud/cloudflare/Credenti
 import { Array as Arr, Effect, Schema, pipe } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
+const API_ROOT = "https://api.cloudflare.com/client/v4";
+
 const PER_PAGE = 100;
 const FIRST_PAGE = 1;
 const NEXT = 1;
@@ -27,16 +29,14 @@ export type WorkerVersion = Readonly<{ id: string; createdOn: string }>;
 /** @internal */
 export type Target = Readonly<{ accountId: string; workerId: string }>;
 
-type Request = (apiBaseUrl: string) => HttpClientRequest.HttpClientRequest;
-
-const versionsUrl = (apiBaseUrl: string, { accountId, workerId }: Target): string =>
-  `${apiBaseUrl}/accounts/${accountId}/workers/workers/${workerId}/versions`;
+const versionsUrl = ({ accountId, workerId }: Target): string =>
+  `${API_ROOT}/accounts/${accountId}/workers/workers/${workerId}/versions`;
 
 const failed = (cause: unknown): WorkerVersionsFailed =>
   WorkerVersionsFailed.make({ message: String(cause) });
 
 const send = <Value>(
-  request: Request,
+  request: HttpClientRequest.HttpClientRequest,
   read: (
     response: HttpClientResponse.HttpClientResponse,
   ) => Effect.Effect<Value, WorkerVersionsFailed, HttpClient.HttpClient>,
@@ -44,7 +44,7 @@ const send = <Value>(
   Effect.gen(function* sendRequest() {
     const resolve = yield* Credentials;
     const credentials = yield* resolve.pipe(Effect.mapError(failed));
-    const response = yield* request(credentials.apiBaseUrl).pipe(
+    const response = yield* request.pipe(
       HttpClientRequest.setHeaders(formatHeaders(credentials)),
       HttpClient.execute,
       Effect.flatMap(HttpClientResponse.filterStatusOk),
@@ -67,10 +67,9 @@ const versionsFrom = (
   Credentials | HttpClient.HttpClient
 > =>
   send(
-    (apiBaseUrl) =>
-      HttpClientRequest.get(versionsUrl(apiBaseUrl, target), {
-        urlParams: { page: page.toString(), per_page: PER_PAGE.toString() },
-      }),
+    HttpClientRequest.get(versionsUrl(target), {
+      urlParams: { page: page.toString(), per_page: PER_PAGE.toString() },
+    }),
     (response) =>
       HttpClientResponse.schemaBodyJson(VersionPage)(response).pipe(Effect.mapError(failed)),
   ).pipe(
@@ -99,7 +98,4 @@ export const deleteWorkerVersion = (
   target: Target,
   versionId: string,
 ): Effect.Effect<void, WorkerVersionsFailed, Credentials | HttpClient.HttpClient> =>
-  send(
-    (apiBaseUrl) => HttpClientRequest.delete(`${versionsUrl(apiBaseUrl, target)}/${versionId}`),
-    () => Effect.void,
-  );
+  send(HttpClientRequest.delete(`${versionsUrl(target)}/${versionId}`), () => Effect.void);
