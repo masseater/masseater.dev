@@ -1,21 +1,19 @@
-import { asc, count, countDistinct, desc, eq } from "drizzle-orm";
+import { asc, desc, eq, gt } from "drizzle-orm";
 import { Effect } from "effect";
 
 import { fromCatalog } from "#/shared/db/index.server.ts";
-import { part, song, video } from "#/shared/db/index.ts";
+import { song, songUse, video, videoPartCount } from "#/shared/db/index.ts";
 
-const songUses = countDistinct(part.videoId);
-
-const videoParts = count(part.id);
+const NONE = 0;
 
 export const rankSongs = Effect.fn("catalog.ranking.songs")(function* rankSongs(limit: number) {
   return yield* fromCatalog((db) =>
     db
-      .select({ id: song.id, title: song.title, useCount: songUses })
-      .from(song)
-      .leftJoin(part, eq(part.songId, song.id))
-      .groupBy(song.id)
-      .orderBy(desc(songUses), asc(song.title), asc(song.id))
+      .select({ id: song.id, title: song.title, useCount: songUse.uses })
+      .from(songUse)
+      .innerJoin(song, eq(song.id, songUse.songId))
+      .where(gt(songUse.uses, NONE))
+      .orderBy(desc(songUse.uses), asc(song.title), asc(song.id))
       .limit(limit),
   );
 });
@@ -28,12 +26,12 @@ export const rankVideos = Effect.fn("catalog.ranking.videos")(function* rankVide
         title: video.title,
         kind: video.kind,
         thumbnailUrl: video.thumbnailUrl,
-        partCount: videoParts,
+        partCount: videoPartCount.parts,
       })
-      .from(video)
-      .innerJoin(part, eq(part.videoId, video.id))
-      .groupBy(video.id)
-      .orderBy(desc(videoParts), asc(video.title), asc(video.id))
+      .from(videoPartCount)
+      .innerJoin(video, eq(video.id, videoPartCount.videoId))
+      .where(gt(videoPartCount.parts, NONE))
+      .orderBy(desc(videoPartCount.parts), asc(video.title), asc(video.id))
       .limit(limit),
   );
 });

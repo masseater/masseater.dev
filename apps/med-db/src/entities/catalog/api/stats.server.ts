@@ -1,14 +1,23 @@
-import { Effect } from "effect";
+import { Array as Arr, Effect, Option, pipe } from "effect";
 
-import { fromCatalog } from "#/shared/db/index.server.ts";
-import { part, person, song, video } from "#/shared/db/index.ts";
+import { NO_ROWS, fromCatalog } from "#/shared/db/index.server.ts";
+import { catalogTotal } from "#/shared/db/index.ts";
 
-export const getStats = Effect.all(
-  {
-    songs: fromCatalog((db) => db.$count(song)),
-    videos: fromCatalog((db) => db.$count(video)),
-    parts: fromCatalog((db) => db.$count(part)),
-    people: fromCatalog((db) => db.$count(person)),
-  },
-  { concurrency: "unbounded" },
-).pipe(Effect.withSpan("catalog.stats"));
+type TotalName = typeof catalogTotal.$inferSelect.name;
+
+export const getStats = fromCatalog((db) => db.select().from(catalogTotal)).pipe(
+  Effect.map((rows) => {
+    const valueOf = (name: TotalName): number =>
+      pipe(
+        Arr.findFirst(rows, (row) => row.name === name),
+        Option.match({ onNone: () => NO_ROWS, onSome: (row) => row.value }),
+      );
+    return {
+      songs: valueOf("songs"),
+      videos: valueOf("videos"),
+      parts: valueOf("parts"),
+      people: valueOf("people"),
+    };
+  }),
+  Effect.withSpan("catalog.stats"),
+);

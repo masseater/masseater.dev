@@ -1,9 +1,8 @@
-import { countDistinct, isNotNull } from "drizzle-orm";
 import { Array, Effect, Order, pipe } from "effect";
 import type { Option } from "effect";
 
 import { NO_ROWS, fromCatalog, keyOrAliasMatches } from "#/shared/db/index.server.ts";
-import { part } from "#/shared/db/index.ts";
+import { songUse } from "#/shared/db/index.ts";
 
 const byUsesDescending = Order.flip(
   Order.mapInput(Order.Number, ({ useCount }: Readonly<{ useCount: number }>) => useCount),
@@ -22,13 +21,7 @@ export const listSongs = Effect.fn("catalog.songs")(function* listSongs(
           orderBy: { title: "asc" },
         }),
       ),
-      fromCatalog((db) =>
-        db
-          .select({ songId: part.songId, uses: countDistinct(part.videoId) })
-          .from(part)
-          .where(isNotNull(part.songId))
-          .groupBy(part.songId),
-      ),
+      fromCatalog((db) => db.select({ songId: songUse.songId, uses: songUse.uses }).from(songUse)),
     ],
     { concurrency: "unbounded" },
   );
