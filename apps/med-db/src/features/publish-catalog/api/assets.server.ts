@@ -31,11 +31,11 @@ const NOTHING_COPIED = 0;
 
 export type AssetStore = Readonly<{
   get: PageStore["get"];
-  list: (options: Readonly<{ prefix: string; cursor?: string | undefined }>) => Promise<
+  list: (options: Readonly<{ prefix: string; cursor?: string }>) => Promise<
     Readonly<{
       objects: readonly Readonly<{ key: string }>[];
       truncated: boolean;
-      cursor?: string | undefined;
+      cursor?: string;
     }>
   >;
   put: (
@@ -81,20 +81,30 @@ const referencedBy = Effect.fn("publish.assets.referenced")(function* referenced
   return assetPaths(css);
 });
 
+const listOptions = (
+  cursor: Option.Option<string>,
+): Readonly<{ prefix: string; cursor?: string }> =>
+  Option.match(cursor, {
+    onNone: () => ({ prefix: LISTED_PREFIX }),
+    onSome: (next) => ({ prefix: LISTED_PREFIX, cursor: next }),
+  });
+
 const storedFrom = (
   bucket: AssetStore,
-  cursor: string | undefined,
+  cursor: Option.Option<string>,
 ): Effect.Effect<readonly string[]> =>
-  Effect.promise(() => bucket.list({ prefix: LISTED_PREFIX, cursor })).pipe(
+  Effect.promise(() => bucket.list(listOptions(cursor))).pipe(
     Effect.flatMap((listed) => {
       const keys = pipe(
         listed.objects,
         Arr.map((object) => object.key),
       );
-      if (!listed.truncated || listed.cursor === undefined) {
-        return Effect.succeed(keys);
-      }
-      return storedFrom(bucket, listed.cursor).pipe(Effect.map((rest) => [...keys, ...rest]));
+      const next = Option.filter(Option.fromNullishOr(listed.cursor), () => listed.truncated);
+      return Option.match(next, {
+        onNone: () => Effect.succeed(keys),
+        onSome: (found) =>
+          storedFrom(bucket, Option.some(found)).pipe(Effect.map((rest) => [...keys, ...rest])),
+      });
     }),
   );
 
@@ -115,6 +125,23 @@ const copied = Effect.fn("publish.assets.copy")(function* copied(
   );
 });
 
+const missingAssets = Effect.fn("publish.assets.missing")(function* missingAssets(
+  options: AssetOptions,
+  marker: string,
+) {
+  const shell = assetPaths(marker);
+  const nested = yield* Effect.forEach(shell, (path) => referencedBy(options.web, path), {
+    concurrency: COPY_CONCURRENCY,
+  });
+  const stored = yield* storedFrom(options.bucket, Option.none());
+  const present = new Set(stored);
+  return pipe(
+    [...shell, ...Arr.flatten(nested)],
+    Arr.dedupe,
+    Arr.filter((path) => !present.has(keyOf(path))),
+  );
+});
+
 export const copyAssets = Effect.fn("publish.assets")(function* copyAssets(
   options: AssetOptions,
   marker: string,
@@ -123,16 +150,7 @@ export const copyAssets = Effect.fn("publish.assets")(function* copyAssets(
   if (Option.contains(stored, marker)) {
     return NOTHING_COPIED;
   }
-  const shell = assetPaths(marker);
-  const nested = yield* Effect.forEach(shell, (path) => referencedBy(options.web, path), {
-    concurrency: COPY_CONCURRENCY,
-  });
-  const present = new Set(yield* storedFrom(options.bucket, undefined));
-  const missing = pipe(
-    [...shell, ...Arr.flatten(nested)],
-    Arr.dedupe,
-    Arr.filter((path) => !present.has(keyOf(path))),
-  );
+  const missing = yield* missingAssets(options, marker);
   const batch = Arr.take(missing, COPY_LIMIT);
   yield* Effect.forEach(batch, (path) => copied(options, path), {
     concurrency: COPY_CONCURRENCY,
