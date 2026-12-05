@@ -4,7 +4,7 @@ import { authSite } from "@masseater.dev/cloudflare-account/auth-site";
 import { JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
 import { japanDatabase } from "@masseater.dev/cloudflare-account/japan-database";
 import { publicSiteBucket } from "@masseater.dev/cloudflare-account/public-site-bucket";
-import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
+import { sampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { Stack } from "alchemy";
 import { Effect, Option } from "effect";
 
@@ -58,9 +58,11 @@ const publisher = Effect.fn("publisher")(function* publisher(DB: Database, site:
 
 export type PublisherEnv = InferEnv<ReturnType<typeof publisher>>;
 
+const SAMPLING = { traceSampleRate: 0.1, logSampleRate: 0.1 };
+
 export default Stack(
   APP_NAME,
-  tracedStackProps,
+  sampledStackProps(SAMPLING),
   Effect.gen(function* stack() {
     const DB = yield* database;
     const site = yield* web(DB);

@@ -28,7 +28,10 @@ const DOMAIN = "masseater.dev";
 const CREDENTIAL_BROKER_HOST = `credentials.${DOMAIN}`;
 const HOLON = { stack: "masseater-dev-holon", stage: "prod" } as const;
 
-const tracedProviders = withWorkersTracing({ destinations: [TRACE_DESTINATION] })(providers());
+const tracedProviders = withWorkersTracing({
+  destinations: [TRACE_DESTINATION],
+  traceSampleRate: 0.1,
+})(providers());
 
 const broker: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
   CREDENTIAL_BROKER_AUDIENCE,
