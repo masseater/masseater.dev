@@ -9,7 +9,6 @@ export const MED_DB_SITE = {
     "/api/*",
     "/.well-known/*",
     "/admin/*",
-    "/assets/*",
     "/search*",
     "/_*",
     "/favicon.ico",
