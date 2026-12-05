@@ -1,52 +1,76 @@
-import { Array, Effect, Number, Option, Order, pipe, String as Str } from "effect";
+import { Array as Arr, Effect, Number, Option, Order, pipe, String as Str } from "effect";
 
-import { fromCatalog } from "#/shared/db/index.server.ts";
+import { fromCatalog } from "#/shared/catalog/index.server.ts";
+import { listedIn, lookup, pageTitleOf } from "#/shared/catalog/index.ts";
+import type { Catalog, CreditRow, PersonRow, StaffRole, VideoRow } from "#/shared/catalog/index.ts";
+
+type Credit = Readonly<{
+  role: StaffRole;
+  part: Readonly<{
+    id: number;
+    position: number;
+    label: string | null;
+    song: Readonly<{ id: number; title: string }> | null;
+    video: Pick<VideoRow, "id" | "title" | "kind" | "thumbnailUrl">;
+  }>;
+}>;
+
+type ShownPerson = PersonRow & Readonly<{ pageTitle: string; credits: readonly Credit[] }>;
 
 const byLocale = Order.make<string>((self, that) =>
   Number.sign(pipe(self, Str.localeCompare(that))),
 );
-
-type Credit = Readonly<{
-  part: Readonly<{ position: number; video: Readonly<{ title: string }> }>;
-}>;
 
 const byVideoThenPosition = Order.combine(
   Order.mapInput(byLocale, ({ part }: Credit) => part.video.title),
   Order.mapInput(Order.Number, ({ part }: Credit) => part.position),
 );
 
-export const getPerson = Effect.fn("catalog.person")(function* getPerson(id: number) {
-  const promiseResult = yield* fromCatalog((db) =>
-    db.query.person.findFirst({
-      columns: { id: true, name: true },
-      with: {
-        aliases: { columns: { alias: true } },
-        credits: {
-          columns: { role: true },
-          with: {
-            part: {
-              columns: { id: true, position: true, label: true },
-              with: {
-                song: { columns: { id: true, title: true } },
-                video: { columns: { id: true, title: true, kind: true, thumbnailUrl: true } },
-              },
-            },
-          },
+const songOf = (catalog: Catalog, songId: number | null): Credit["part"]["song"] =>
+  pipe(
+    Option.fromNullOr(songId),
+    Option.flatMap(lookup(catalog.song)),
+    Option.map((song) => ({ id: song.id, title: song.title })),
+    Option.getOrNull,
+  );
+
+const shownCredit =
+  (catalog: Catalog) =>
+  ({ part, role }: CreditRow): readonly Credit[] =>
+    pipe(
+      lookup(catalog.video)(part.videoId),
+      Option.map(({ id, title, kind, thumbnailUrl }) => ({
+        role,
+        part: {
+          id: part.id,
+          position: part.position,
+          label: part.label,
+          song: songOf(catalog, part.songId),
+          video: { id, title, kind, thumbnailUrl },
         },
-      },
-      where: { id },
-    }),
-  );
-  const found = Option.fromUndefinedOr(promiseResult);
-  return found.pipe(
-    Option.map((person) => ({
-      id: person.id,
-      name: person.name,
-      aliases: pipe(
-        person.aliases,
-        Array.map(({ alias }) => alias),
-      ),
-      credits: Array.sort(person.credits, byVideoThenPosition),
-    })),
-  );
+      })),
+      Option.toArray,
+    );
+
+const creditsOf = (catalog: Catalog, id: number): readonly Credit[] => {
+  const credits = pipe(listedIn(catalog.creditsOf)(id), Arr.flatMap(shownCredit(catalog)));
+  return Arr.sort(credits, byVideoThenPosition);
+};
+
+const personIn =
+  (id: number) =>
+  (catalog: Catalog): Option.Option<ShownPerson> =>
+    pipe(
+      lookup(catalog.person)(id),
+      Option.map((person) => ({
+        id: person.id,
+        name: person.name,
+        aliases: person.aliases,
+        pageTitle: pageTitleOf(catalog.pageTitle.person, person.id, person.name),
+        credits: creditsOf(catalog, id),
+      })),
+    );
+
+export const getPerson = Effect.fn("catalog.person")(function* getPerson(id: number) {
+  return yield* fromCatalog(personIn(id));
 });

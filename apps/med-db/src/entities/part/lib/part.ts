@@ -1,8 +1,8 @@
-import type { partStaff } from "#/shared/db/index.ts";
+import type { StaffRole } from "#/shared/catalog/index.ts";
 
 export type Named = Readonly<{ id: number; title: string }>;
 
-export type StaffRole = typeof partStaff.$inferSelect.role;
+export type { StaffRole } from "#/shared/catalog/index.ts";
 
 export type Credit = Readonly<{ role: StaffRole; person: Readonly<{ id: number; name: string }> }>;
 

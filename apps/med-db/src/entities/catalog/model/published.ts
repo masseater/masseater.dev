@@ -1,12 +1,14 @@
 import { Schema } from "effect";
 
+import { STAFF_ROLES, VIDEO_KINDS } from "#/shared/catalog/index.ts";
+
 const Id = Schema.Finite;
 
 const Text = Schema.NullOr(Schema.String);
 
-const Kind = Schema.Literals(["medley", "collab", "single", "other"]);
+const Kind = Schema.Literals(VIDEO_KINDS);
 
-const Role = Schema.Literals(["audio", "video", "other"]);
+const Role = Schema.Literals(STAFF_ROLES);
 
 const Titled = Schema.Struct({ id: Id, title: Schema.String });
 
@@ -41,6 +43,7 @@ const VideoPart = Schema.Struct({
 export const VideoDetailJson = Schema.Struct({
   id: Id,
   title: Schema.String,
+  pageTitle: Schema.String,
   kind: Kind,
   videoId: Text,
   url: Schema.String,
@@ -75,6 +78,7 @@ const Neighbors = Schema.Struct({
 export const SongDetailJson = Schema.Struct({
   id: Id,
   title: Schema.String,
+  pageTitle: Schema.String,
   artist: Text,
   url: Text,
   genre: Text,
@@ -100,6 +104,7 @@ const Credit = Schema.Struct({
 export const PersonDetailJson = Schema.Struct({
   id: Id,
   name: Schema.String,
+  pageTitle: Schema.String,
   aliases: Schema.Array(Schema.String),
   credits: Schema.Array(Credit),
 });

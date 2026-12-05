@@ -1,0 +1,817 @@
+{
+  "title": "まんがタイムきらら Canvas Memories",
+  "kind": "medley",
+  "videoId": "sm44520839",
+  "url": "https://www.nicovideo.jp/watch/sm44520839",
+  "uploader": "まなぶタイムきらい編集部",
+  "publishedAt": "2025-01-09",
+  "thumbnailUrl": "https://nicovideo.cdn.nimg.jp/thumbnails/44520839/44520839.49861476",
+  "partsOrdered": true,
+  "parts": [
+    {
+      "song": 4396,
+      "bpm": "200",
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        },
+        {
+          "person": 287,
+          "role": "audio"
+        },
+        {
+          "person": 288,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 1346,
+      "bpm": "180",
+      "staff": [
+        {
+          "person": 288,
+          "role": "audio"
+        },
+        {
+          "person": 289,
+          "role": "audio"
+        },
+        {
+          "person": 146,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 907,
+      "staff": [
+        {
+          "person": 290,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 5324,
+      "staff": [
+        {
+          "person": 291,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 5214,
+      "staff": [
+        {
+          "person": 292,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 2971,
+      "staff": [
+        {
+          "person": 293,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 3229,
+      "staff": [
+        {
+          "person": 294,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 5509,
+      "staff": [
+        {
+          "person": 295,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9202,
+      "staff": [
+        {
+          "person": 296,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 4797,
+      "staff": [
+        {
+          "person": 297,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 8287,
+      "staff": [
+        {
+          "person": 298,
+          "role": "audio"
+        },
+        {
+          "person": 286,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 9186,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 2874,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        },
+        {
+          "person": 299,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 1375,
+      "staff": [
+        {
+          "person": 296,
+          "role": "audio"
+        },
+        {
+          "person": 287,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 287,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 3378,
+      "staff": [
+        {
+          "person": 300,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 284,
+      "staff": [
+        {
+          "person": 301,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9192,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 5077,
+      "staff": [
+        {
+          "person": 302,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 8056,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        },
+        {
+          "person": 288,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 5477,
+      "staff": [
+        {
+          "person": 303,
+          "role": "audio"
+        },
+        {
+          "person": 291,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 9180,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 4678,
+      "staff": [
+        {
+          "person": 296,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 2744,
+      "staff": [
+        {
+          "person": 304,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 2647,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 1011,
+      "staff": [
+        {
+          "person": 305,
+          "role": "audio"
+        },
+        {
+          "person": 306,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 5453,
+      "staff": [
+        {
+          "person": 307,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 5292,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        },
+        {
+          "person": 288,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 2745,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        },
+        {
+          "person": 288,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 1092,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        },
+        {
+          "person": 288,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 5401,
+      "staff": [
+        {
+          "person": 146,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 251,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 983,
+      "staff": [
+        {
+          "person": 308,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 3752,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 4555,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 1733,
+      "staff": [
+        {
+          "person": 309,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 6469,
+      "staff": [
+        {
+          "person": 310,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 71,
+      "staff": [
+        {
+          "person": 311,
+          "role": "audio"
+        },
+        {
+          "person": 312,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 4051,
+      "staff": [
+        {
+          "person": 313,
+          "role": "audio"
+        },
+        {
+          "person": 314,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 9193,
+      "staff": [
+        {
+          "person": 315,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 4853,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 3899,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9174,
+      "staff": [
+        {
+          "person": 316,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9165,
+      "staff": [
+        {
+          "person": 249,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9162,
+      "staff": [
+        {
+          "person": 249,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 7172,
+      "staff": [
+        {
+          "person": 317,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 1542,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        },
+        {
+          "person": 312,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 9190,
+      "staff": [
+        {
+          "person": 310,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9195,
+      "bpm": "120",
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        },
+        {
+          "person": 178,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9199,
+      "staff": [
+        {
+          "person": 318,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9173,
+      "staff": [
+        {
+          "person": 319,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9182,
+      "staff": [
+        {
+          "person": 320,
+          "role": "audio"
+        },
+        {
+          "person": 299,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 4143,
+      "staff": [
+        {
+          "person": 315,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9175,
+      "staff": [
+        {
+          "person": 321,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 3981,
+      "staff": [
+        {
+          "person": 322,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 3618,
+      "staff": [
+        {
+          "person": 323,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 7314,
+      "staff": [
+        {
+          "person": 324,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9194,
+      "staff": [
+        {
+          "person": 240,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9197,
+      "staff": [
+        {
+          "person": 325,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9201,
+      "staff": [
+        {
+          "person": 318,
+          "role": "audio"
+        },
+        {
+          "person": 178,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 5511,
+      "staff": [
+        {
+          "person": 315,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 3625,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 4824,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9196,
+      "staff": [
+        {
+          "person": 302,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 3894,
+      "staff": [
+        {
+          "person": 326,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9200,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9189,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        },
+        {
+          "person": 302,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 194,
+      "staff": [
+        {
+          "person": 327,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9198,
+      "bpm": "120→190",
+      "staff": [
+        {
+          "person": 288,
+          "role": "audio"
+        },
+        {
+          "person": 287,
+          "role": "audio"
+        },
+        {
+          "person": 288,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 4396,
+      "bpm": "200",
+      "staff": [
+        {
+          "person": 296,
+          "role": "audio"
+        },
+        {
+          "person": 288,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 3427,
+      "staff": [
+        {
+          "person": 328,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 1598,
+      "staff": [
+        {
+          "person": 296,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 3992,
+      "bpm": "180",
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 1362,
+      "staff": [
+        {
+          "person": 329,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 977,
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 1429,
+      "staff": [
+        {
+          "person": 330,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 1748,
+      "staff": [
+        {
+          "person": 288,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 9203,
+      "bpm": "90",
+      "staff": [
+        {
+          "person": 286,
+          "role": "audio"
+        },
+        {
+          "person": 178,
+          "role": "audio"
+        }
+      ]
+    }
+  ]
+}

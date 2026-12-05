@@ -1,15 +1,27 @@
 import { expect, it } from "@effect/vitest";
-import { eq } from "drizzle-orm";
-import { Effect } from "effect";
+import { Array as Arr, Effect, pipe } from "effect";
 
-import { fromCatalog } from "#/shared/db/index.server.ts";
-import { seedCatalog, withCatalog } from "#/shared/db/index.test.support.ts";
-import { video } from "#/shared/db/index.ts";
+import {
+  seedCatalog,
+  seedFiles,
+  withCatalog,
+  withFiles,
+} from "#/shared/catalog/index.test.support.ts";
 
 import { rankSongs } from "./ranking.server.ts";
 import { getStats } from "./stats.server.ts";
 
 const EVERY_SONG = 10;
+
+const LONG_LATER = 3;
+
+const withoutLongLater = withFiles({
+  ...seedFiles,
+  videos: pipe(
+    seedFiles.videos,
+    Arr.filter(({ id }) => id !== LONG_LATER),
+  ),
+});
 
 it.effect("件数は登録した行の数を返す", () =>
   Effect.gen(function* countsRows() {
@@ -22,8 +34,7 @@ it.effect("件数は登録した行の数を返す", () =>
 
 it.effect("動画を消すと件数と曲の順位がそのパートの分だけ減る", () =>
   Effect.gen(function* followsDeletes() {
-    const { songs, videos } = yield* seedCatalog;
-    yield* fromCatalog((db) => db.delete(video).where(eq(video.id, videos.longLater)));
+    const { songs } = yield* seedCatalog;
     const stats = yield* getStats;
     const ranking = yield* rankSongs(EVERY_SONG);
 
@@ -33,5 +44,5 @@ it.effect("動画を消すと件数と曲の順位がそのパートの分だけ
       { id: songs.twiceLater, title: "い 二本で使う曲", useCount: 1 },
       { id: songs.once, title: "ん 一度だけの曲", useCount: 1 },
     ]);
-  }).pipe(withCatalog),
+  }).pipe(withoutLongLater),
 );

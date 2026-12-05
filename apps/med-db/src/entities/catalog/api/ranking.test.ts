@@ -1,7 +1,7 @@
 import { expect, it } from "@effect/vitest";
 import { Effect } from "effect";
 
-import { seedCatalog, thumbnailOf, withCatalog } from "#/shared/db/index.test.support.ts";
+import { seedCatalog, thumbnailOf, withCatalog } from "#/shared/catalog/index.test.support.ts";
 
 import { rankSongs, rankVideos } from "./ranking.server.ts";
 

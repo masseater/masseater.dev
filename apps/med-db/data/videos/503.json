@@ -1,0 +1,310 @@
+{
+  "title": "【合作】KYM英雄伝 - 乙、めでてぇ -【キワミ検証15周年】",
+  "kind": "medley",
+  "videoId": "sm41328435",
+  "url": "https://www.nicovideo.jp/watch/sm41328435",
+  "uploader": "mords",
+  "publishedAt": "2022-11-05",
+  "thumbnailUrl": "https://nicovideo.cdn.nimg.jp/thumbnails/41328435/41328435.32346558",
+  "partsOrdered": true,
+  "parts": [
+    {
+      "song": 17142,
+      "label": "1",
+      "bpm": "184",
+      "note": "メドレー担当: oz Han/zH",
+      "staff": [
+        {
+          "person": 181,
+          "role": "audio"
+        },
+        {
+          "person": 114,
+          "role": "video"
+        },
+        {
+          "person": 65,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 17143,
+      "label": "2",
+      "staff": [
+        {
+          "person": 182,
+          "role": "audio"
+        },
+        {
+          "person": 72,
+          "role": "video"
+        },
+        {
+          "person": 65,
+          "role": "video"
+        },
+        {
+          "person": 135,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 12461,
+      "label": "3",
+      "staff": [
+        {
+          "person": 183,
+          "role": "audio"
+        },
+        {
+          "person": 183,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 17144,
+      "label": "4",
+      "staff": [
+        {
+          "person": 184,
+          "role": "audio"
+        },
+        {
+          "person": 109,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 17145,
+      "label": "5",
+      "bpm": "148",
+      "note": "メドレー担当: uboar",
+      "staff": [
+        {
+          "person": 185,
+          "role": "audio"
+        },
+        {
+          "person": 186,
+          "role": "video"
+        },
+        {
+          "person": 65,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 17146,
+      "label": "6",
+      "staff": [
+        {
+          "person": 187,
+          "role": "audio"
+        },
+        {
+          "person": 188,
+          "role": "video"
+        },
+        {
+          "person": 65,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 1627,
+      "label": "7",
+      "staff": [
+        {
+          "person": 65,
+          "role": "audio"
+        },
+        {
+          "person": 65,
+          "role": "video"
+        },
+        {
+          "person": 53,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 1993,
+      "label": "8",
+      "staff": [
+        {
+          "person": 122,
+          "role": "audio"
+        },
+        {
+          "person": 68,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 17147,
+      "label": "9",
+      "staff": [
+        {
+          "person": 67,
+          "role": "audio"
+        },
+        {
+          "person": 189,
+          "role": "video"
+        },
+        {
+          "person": 71,
+          "role": "video"
+        },
+        {
+          "person": 53,
+          "role": "video"
+        },
+        {
+          "person": 190,
+          "role": "video"
+        },
+        {
+          "person": 161,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 3070,
+      "label": "10",
+      "staff": [
+        {
+          "person": 191,
+          "role": "audio"
+        },
+        {
+          "person": 191,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 17148,
+      "label": "11",
+      "bpm": "166",
+      "note": "メドレー担当: Averator",
+      "staff": [
+        {
+          "person": 100,
+          "role": "audio"
+        },
+        {
+          "person": 192,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 17149,
+      "label": "12",
+      "staff": [
+        {
+          "person": 126,
+          "role": "audio"
+        },
+        {
+          "person": 114,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 7133,
+      "label": "13",
+      "staff": [
+        {
+          "person": 193,
+          "role": "audio"
+        },
+        {
+          "person": 193,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 17150,
+      "label": "14",
+      "bpm": "192",
+      "note": "メドレー担当: 26K",
+      "staff": [
+        {
+          "person": 105,
+          "role": "audio"
+        },
+        {
+          "person": 194,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 17151,
+      "label": "15",
+      "staff": [
+        {
+          "person": 195,
+          "role": "audio"
+        },
+        {
+          "person": 195,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 17152,
+      "label": "16",
+      "staff": [
+        {
+          "person": 65,
+          "role": "audio"
+        },
+        {
+          "person": 180,
+          "role": "video"
+        },
+        {
+          "person": 65,
+          "role": "video"
+        },
+        {
+          "person": 196,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 200,
+      "label": "17",
+      "staff": [
+        {
+          "person": 197,
+          "role": "audio"
+        },
+        {
+          "person": 198,
+          "role": "video"
+        },
+        {
+          "person": 101,
+          "role": "video"
+        }
+      ]
+    }
+  ]
+}

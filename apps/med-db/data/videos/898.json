@@ -1,0 +1,32 @@
+{
+  "title": "存在しない曲メドレー",
+  "kind": "medley",
+  "videoId": "sm40371448",
+  "url": "https://www.nicovideo.jp/watch/sm40371448",
+  "uploader": "yuuyuu",
+  "publishedAt": "2022-04-25",
+  "thumbnailUrl": "https://nicovideo.cdn.nimg.jp/thumbnails/40371448/40371448.25262755",
+  "parts": [
+    {
+      "song": 13171
+    },
+    {
+      "song": 17008
+    },
+    {
+      "song": 14442
+    },
+    {
+      "song": 13172
+    },
+    {
+      "song": 17009
+    },
+    {
+      "song": 17010
+    },
+    {
+      "song": 7295
+    }
+  ]
+}

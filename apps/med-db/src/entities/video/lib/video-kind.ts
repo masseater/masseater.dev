@@ -1,12 +1,2 @@
-import { video } from "#/shared/db/index.ts";
-
-export type VideoKind = (typeof video.$inferSelect)["kind"];
-
-export const VIDEO_KINDS: readonly VideoKind[] = video.kind.enumValues;
-
-export const VIDEO_KIND_LABEL: Readonly<Record<VideoKind, string>> = {
-  medley: "メドレー",
-  collab: "合作",
-  single: "単品",
-  other: "その他",
-};
+export { VIDEO_KINDS, VIDEO_KIND_LABEL } from "#/shared/catalog/index.ts";
+export type { VideoKind } from "#/shared/catalog/index.ts";

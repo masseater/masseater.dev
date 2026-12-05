@@ -6,7 +6,7 @@ import type { SearchResults } from "#/entities/catalog/index.ts";
 import { PersonLink } from "#/entities/person/index.ts";
 import { SongLink } from "#/entities/song/index.ts";
 import { VideoList } from "#/entities/video/index.ts";
-import { SearchCatalog } from "#/features/read-catalog/index.ts";
+import { SearchCatalog, withSearch } from "#/features/read-catalog/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
 import { KeywordForm, Loaded, PageSections, PillItem, Titled } from "#/shared/ui/index.ts";
 
@@ -73,8 +73,7 @@ const searchBox = <Msg>(html: Html.H<Msg>, keyword: string): HtmlElement<Msg, "d
     );
 };
 
-/** @stability experimental */
-export const SearchPage = Html.component({
+const SearchPageNoDeps = Html.component({
   name: "SearchPage",
   props: Schema.Struct({ route: AppRoute.subset(["Search"]) }),
   model: Schema.Struct({}),
@@ -97,3 +96,6 @@ export const SearchPage = Html.component({
     return PageSections(html).children(searchBox(html, keyword), found);
   },
 });
+
+/** @stability experimental */
+export const SearchPage = SearchPageNoDeps.pipe(withSearch);

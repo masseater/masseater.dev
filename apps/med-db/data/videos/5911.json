@@ -1,0 +1,83 @@
+{
+  "title": "【作業用BGM】モスクワを主題とした歌曲メドレー",
+  "kind": "medley",
+  "videoId": "sm39965102",
+  "url": "https://www.nicovideo.jp/watch/sm39965102",
+  "publishedAt": "2022-01-30",
+  "thumbnailUrl": "https://nicovideo.cdn.nimg.jp/thumbnails/39965102/39965102.60924968",
+  "partsOrdered": true,
+  "parts": [
+    {
+      "song": 402,
+      "startSec": 0
+    },
+    {
+      "song": 403,
+      "startSec": 227
+    },
+    {
+      "song": 404,
+      "startSec": 385
+    },
+    {
+      "song": 405,
+      "startSec": 630
+    },
+    {
+      "song": 406,
+      "startSec": 800
+    },
+    {
+      "song": 407,
+      "startSec": 940
+    },
+    {
+      "song": 408,
+      "startSec": 1220
+    },
+    {
+      "song": 409,
+      "startSec": 1420
+    },
+    {
+      "song": 410,
+      "startSec": 1600
+    },
+    {
+      "song": 411,
+      "startSec": 1783
+    },
+    {
+      "song": 412,
+      "startSec": 1960
+    },
+    {
+      "song": 413,
+      "startSec": 2070
+    },
+    {
+      "song": 414,
+      "startSec": 2290
+    },
+    {
+      "song": 415,
+      "startSec": 2505
+    },
+    {
+      "song": 416,
+      "startSec": 2758
+    },
+    {
+      "song": 417,
+      "startSec": 3070
+    },
+    {
+      "song": 418,
+      "startSec": 3220
+    },
+    {
+      "song": 419,
+      "startSec": 3390
+    }
+  ]
+}

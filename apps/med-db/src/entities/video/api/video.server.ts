@@ -1,69 +1,119 @@
-import { Array as Arr, Effect, Number, Option, Order, pipe, String as Str, Struct } from "effect";
+import { Array as Arr, Effect, Number, Option, Order, pipe, String as Str } from "effect";
 
-import { fromCatalog } from "#/shared/db/index.server.ts";
+import { fromCatalog } from "#/shared/catalog/index.server.ts";
+import { listedIn, lookup, pageTitleOf } from "#/shared/catalog/index.ts";
+import type { Catalog, PartRow, StaffRole, VideoRow } from "#/shared/catalog/index.ts";
 
-const VIDEO_COLUMNS = {
-  id: true,
-  title: true,
-  kind: true,
-  videoId: true,
-  url: true,
-  uploader: true,
-  publishedAt: true,
-  thumbnailUrl: true,
-  comment: true,
-} as const;
+type Titled = Readonly<{ id: number; title: string }>;
+
+type Card = Pick<VideoRow, "id" | "title" | "kind" | "thumbnailUrl">;
+
+type ShownPart = Readonly<{
+  id: number;
+  position: number;
+  label: string | null;
+  bpm: string | null;
+  bars: string | null;
+  startSec: number | null;
+  note: string | null;
+  comment: string | null;
+  song: Titled | null;
+  refVideo: Titled | null;
+  staff: readonly Readonly<{ role: StaffRole; person: Readonly<{ id: number; name: string }> }>[];
+}>;
+
+type ShownVideo = Omit<VideoRow, "partsOrdered"> &
+  Readonly<{ pageTitle: string; parts: readonly ShownPart[]; quotedBy: readonly Card[] }>;
 
 const byTitle = Order.make<Readonly<{ title: string }>>((left, right) =>
   Number.sign(pipe(left.title, Str.localeCompare(right.title))),
 );
 
-export const getVideo = Effect.fn("catalog.video")(function* getVideo(id: number) {
-  const promiseResult = yield* fromCatalog((db) =>
-    db.query.video.findFirst({
-      columns: VIDEO_COLUMNS,
-      with: {
-        parts: {
-          columns: {
-            id: true,
-            position: true,
-            label: true,
-            bpm: true,
-            bars: true,
-            startSec: true,
-            note: true,
-            comment: true,
-          },
-          with: {
-            song: { columns: { id: true, title: true } },
-            refVideo: { columns: { id: true, title: true } },
-            staff: {
-              columns: { role: true },
-              with: { person: { columns: { id: true, name: true } } },
-            },
-          },
-          orderBy: { position: "asc" },
-        },
-        quotedBy: {
-          columns: { id: true },
-          with: { video: { columns: { id: true, title: true, kind: true, thumbnailUrl: true } } },
-        },
-      },
-      where: { id },
-    }),
+const byPosition = Order.mapInput(Order.Number, ({ position }: PartRow) => position);
+
+const titled = <Row extends Titled>(
+  rows: ReadonlyMap<number, Row>,
+  id: number | null,
+): Titled | null =>
+  pipe(
+    Option.fromNullOr(id),
+    Option.flatMap(lookup(rows)),
+    Option.map((row) => ({ id: row.id, title: row.title })),
+    Option.getOrNull,
   );
-  const found = Option.fromUndefinedOr(promiseResult);
-  return found.pipe(
-    Option.map(
-      Struct.evolve({
-        quotedBy: (quotes) =>
-          pipe(
-            quotes,
-            Arr.map((quote) => quote.video),
-            Arr.dedupeWith((left, right) => left.id === right.id),
-            (videos) => Arr.sort(videos, byTitle),
-          ),
-      }),
+
+const staffOf = (catalog: Catalog, part: PartRow): ShownPart["staff"] =>
+  pipe(
+    part.staff,
+    Arr.flatMap(({ personId, role }) =>
+      pipe(
+        lookup(catalog.person)(personId),
+        Option.map((person) => ({ role, person: { id: person.id, name: person.name } })),
+        Option.toArray,
+      ),
     ),
   );
+
+const shownPart =
+  (catalog: Catalog) =>
+  (part: PartRow): ShownPart => ({
+    id: part.id,
+    position: part.position,
+    label: part.label,
+    bpm: part.bpm,
+    bars: part.bars,
+    startSec: part.startSec,
+    note: part.note,
+    comment: part.comment,
+    song: titled(catalog.song, part.songId),
+    refVideo: titled(catalog.video, part.refVideoId),
+    staff: staffOf(catalog, part),
+  });
+
+const cardOf = ({ id, title, kind, thumbnailUrl }: VideoRow): Card => ({
+  id,
+  title,
+  kind,
+  thumbnailUrl,
+});
+
+const quotedBy = (catalog: Catalog, id: number): readonly Card[] => {
+  const quoting = pipe(
+    listedIn(catalog.partsQuoting)(id),
+    Arr.map(({ videoId }) => videoId),
+    Arr.dedupe,
+    Arr.flatMap((videoId) => Option.toArray(lookup(catalog.video)(videoId))),
+    Arr.map(cardOf),
+  );
+  return Arr.sort(quoting, byTitle);
+};
+
+const partsOf = (catalog: Catalog, id: number): readonly ShownPart[] => {
+  const parts = Arr.sort(listedIn(catalog.partsOfVideo)(id), byPosition);
+  return pipe(parts, Arr.map(shownPart(catalog)));
+};
+
+const videoIn =
+  (id: number) =>
+  (catalog: Catalog): Option.Option<ShownVideo> =>
+    pipe(
+      lookup(catalog.video)(id),
+      Option.map((video) => ({
+        id: video.id,
+        title: video.title,
+        kind: video.kind,
+        videoId: video.videoId,
+        url: video.url,
+        uploader: video.uploader,
+        publishedAt: video.publishedAt,
+        thumbnailUrl: video.thumbnailUrl,
+        comment: video.comment,
+        pageTitle: pageTitleOf(catalog.pageTitle.video, video.id, video.title),
+        parts: partsOf(catalog, id),
+        quotedBy: quotedBy(catalog, id),
+      })),
+    );
+
+export const getVideo = Effect.fn("catalog.video")(function* getVideo(id: number) {
+  return yield* fromCatalog(videoIn(id));
 });

@@ -1,14 +1,9 @@
 import { DNS, Ruleset, Zone, providers, state } from "@alchemy.run/cloudflare";
-import {
-  MED_DB_SITE,
-  bucketSiteRules,
-  headerEdits,
-} from "@masseater.dev/cloudflare-account/bucket-site";
 import { spendLimitProvider, zoneResources } from "@masseater.dev/cloudflare-account/zone";
 import { Stack } from "alchemy";
 import type { CompiledStack } from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";
-import { Effect, Layer, Record as Rec } from "effect";
+import { Effect, Layer, Record as Rec, pipe } from "effect";
 import type { ConfigError } from "effect/Config";
 
 import { APP_NAME, PREFIX } from "./src/app/app-name.ts";
@@ -24,7 +19,15 @@ const CLOUDFLARE_RESPONSE_HEADERS = {
     "default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
 } as const;
 
-const MED_DB = bucketSiteRules(MED_DB_SITE);
+type HeaderEdit = Readonly<{ operation: "set"; value: string }>;
+
+const headerEdits = (
+  headers: Readonly<Record<string, string>>,
+): Readonly<Record<string, HeaderEdit>> =>
+  pipe(
+    headers,
+    Rec.map((value): HeaderEdit => ({ operation: "set", value })),
+  );
 
 const RESPONSE_HEADER_RULES: Ruleset.Rule[] = [
   {
@@ -33,12 +36,7 @@ const RESPONSE_HEADER_RULES: Ruleset.Rule[] = [
     action: "rewrite",
     actionParameters: { headers: headerEdits(CLOUDFLARE_RESPONSE_HEADERS) },
   },
-  MED_DB.responseHeaders,
 ];
-
-const REQUEST_TRANSFORM_RULES: Ruleset.Rule[] = [MED_DB.requestTransform];
-
-const CACHE_RULES: Ruleset.Rule[] = [MED_DB.cacheSettings];
 
 const PROXIED_PLACEHOLDER = "100::";
 
@@ -86,18 +84,6 @@ const stack: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: s
       name: `${PREFIX}cloudflare-response-headers`,
       phase: "http_response_headers_transform",
       rules: RESPONSE_HEADER_RULES,
-    });
-    yield* Ruleset.Ruleset("RequestTransform", {
-      zone: owned,
-      name: `${PREFIX}request-transform`,
-      phase: "http_request_transform",
-      rules: REQUEST_TRANSFORM_RULES,
-    });
-    yield* Ruleset.Ruleset("CacheSettings", {
-      zone: owned,
-      name: `${PREFIX}cache-settings`,
-      phase: "http_request_cache_settings",
-      rules: CACHE_RULES,
     });
   }),
 );

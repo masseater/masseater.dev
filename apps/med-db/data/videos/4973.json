@@ -1,0 +1,31 @@
+{
+  "title": "存在しない曲メドレー",
+  "kind": "medley",
+  "videoId": "sm40371764",
+  "url": "https://www.nicovideo.jp/watch/sm40371764",
+  "publishedAt": "2022-04-25",
+  "thumbnailUrl": "https://nicovideo.cdn.nimg.jp/thumbnails/40371764/40371764.21215845",
+  "parts": [
+    {
+      "song": 17011
+    },
+    {
+      "song": 17012
+    },
+    {
+      "song": 17013
+    },
+    {
+      "song": 17014
+    },
+    {
+      "song": 7295
+    },
+    {
+      "song": 17015
+    },
+    {
+      "song": 17016
+    }
+  ]
+}
