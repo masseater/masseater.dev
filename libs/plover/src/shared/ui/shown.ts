@@ -2,7 +2,8 @@ import { Array as Arr, Option } from "effect";
 import type { Cause } from "effect";
 import { AsyncResult } from "effect/reactivity";
 
-type Waiting<Failure, Out> = Readonly<{
+/** @stability experimental */
+export type Waiting<Failure, Out> = Readonly<{
   loading: () => Out;
   failed: (cause: Cause.Cause<Failure>) => Out;
 }>;

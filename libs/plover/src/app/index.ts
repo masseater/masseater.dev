@@ -25,4 +25,4 @@ export type { PageNeeds, PageOptions, PageView, Pages } from "#/shared/ui/mount-
 /** @stability experimental */
 export { settled, shown, shownList, together } from "#/shared/ui/shown.ts";
 /** @stability experimental */
-export type { NotList } from "#/shared/ui/shown.ts";
+export type { NotList, Waiting } from "#/shared/ui/shown.ts";
