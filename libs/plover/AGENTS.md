@@ -13,4 +13,3 @@ This workspace is a full-stack framework for Effect UI apps that run on Cloudfla
 - Apps run on Effect UI and plover only, with no React runtime. Shared Effect UI parts live in `libs/effect-ui`.
 - plover must do everything TanStack Start, Elysia and TanStack Query did for the apps: prerendering to static assets, REST URLs and infinite queries. Static sites are plover apps too.
 - Write the migration procedure of a breaking API change as a skill.
-- A new app built on plover joins the `no-restricted-imports` override for `AsyncResult` in the root `vite.config.ts`, which lists every plover app.

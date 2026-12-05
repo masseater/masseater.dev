@@ -4,7 +4,7 @@ Newest first. Each entry names what changed, the old form, the new form and how 
 
 ## Queries are shown through shown and shownList
 
-A view shows a query with `shown` or `shownList` from `@masseater.dev/plover`, which require a function for every state. A list needs `empty` too. In masseater.dev, lint rejects a value import of `AsyncResult` from `effect/reactivity` in a plover app.
+A view shows a query with `shown` or `shownList` from `@masseater.dev/plover`, which require a function for every state. A list needs `empty` too. The build fails when a file of the app imports `AsyncResult` from `effect/reactivity` as a value.
 
 Old form:
 
@@ -31,7 +31,7 @@ const overview = settled(queries.money);
 const both = together({ money: queries.money, records: queries.records });
 ```
 
-Find it: `grep -rn "AsyncResult\." src`.
+Find it: build the app; the error names the file.
 
 ## The build checks accessibility and image sizes
 
