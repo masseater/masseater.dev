@@ -1,6 +1,6 @@
 import { Array as Arr, Clock, Effect, Match, Option, pipe } from "effect";
 
-import { planBatch } from "#/features/land-queued-pulls/model/batch.ts";
+import { lacksRequiredChecks, planBatch } from "#/features/land-queued-pulls/model/batch.ts";
 import type { GitHubRequestFailed } from "#/features/land-queued-pulls/model/gateway.ts";
 import { landBatch } from "#/features/land-queued-pulls/model/land-pulls.ts";
 import {
@@ -24,6 +24,8 @@ type Round = Readonly<{ progress: Progress; open: readonly PullRequest[] }>;
 
 const MAX_ROUNDS = 10;
 const NONE = 0;
+const UNCHECKED =
+  "no required check ran on its head, so the checks that the default branch requires now never reported";
 
 const retargetOrphans = ({ progress, open }: Round): Effect.Effect<number, GitHubRequestFailed> =>
   Effect.gen(function* retargetAll() {
@@ -65,8 +67,30 @@ const disableAutoMerges = ({ progress, open }: Round): Effect.Effect<void> => {
   );
 };
 
+const refreshUnchecked = ({ progress, open }: Round): Effect.Effect<void> => {
+  if (progress.round > FIRST_ROUND) {
+    return Effect.void;
+  }
+  const { defaultBranch } = progress.context;
+  return Clock.currentTimeMillis.pipe(
+    Effect.flatMap((now) =>
+      Effect.forEach(
+        pipe(
+          open,
+          Arr.filter((pull) => lacksRequiredChecks({ pull, defaultBranch, now })),
+        ),
+        (pull) => progress.gateway.updateBranch({ pull, reason: UNCHECKED }),
+        { concurrency: 1, discard: true },
+      ),
+    ),
+  );
+};
+
 const tend = (round: Round): Effect.Effect<void> =>
-  reportProblems(round).pipe(Effect.andThen(disableAutoMerges(round)));
+  reportProblems(round).pipe(
+    Effect.andThen(disableAutoMerges(round)),
+    Effect.andThen(refreshUnchecked(round)),
+  );
 
 const planned = (
   { progress, open }: Round,
