@@ -348,6 +348,7 @@ minimumReleaseAgeExclude:
   - alchemy
   - "@alchemy.run/*"
   - lucide@1.83.0
+  - "@distilled.cloud/*"
 
 cargo:
   enabled: true
