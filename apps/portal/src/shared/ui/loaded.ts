@@ -1,8 +1,11 @@
 import type { View } from "@effect/ui";
 import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { shown, shownList } from "@masseater.dev/plover";
+import type { NotList } from "@masseater.dev/plover";
 import { Cause, Option, pipe } from "effect";
-import { AsyncResult } from "effect/reactivity";
+import type { Array as Arr } from "effect";
+import type { AsyncResult } from "effect/reactivity";
 
 import { messageOf } from "#/shared/model/index.ts";
 
@@ -27,6 +30,17 @@ const FailedCard = <Msg>({
       html.p.class("text-muted-foreground break-words").children(reason),
     );
 
+const waiting = <Msg>(
+  html: Html.H<Msg>,
+): Readonly<{
+  loading: () => View.Content<Msg>;
+  failed: <Failure>(cause: Cause.Cause<Failure>) => View.Content<Msg>;
+}> => ({
+  loading: () =>
+    html.p.class("text-muted-foreground text-sm").attr("role", "status").children(LOADING),
+  failed: (cause) => FailedCard({ html, reason: reasonOf(cause) }),
+});
+
 /** @stability experimental */
 export const Loaded = <Msg, Value, Failure>({
   html,
@@ -34,12 +48,19 @@ export const Loaded = <Msg, Value, Failure>({
   onSuccess,
 }: Readonly<{
   html: Html.H<Msg>;
-  result: AsyncResult.AsyncResult<Value, Failure>;
+  result: AsyncResult.AsyncResult<Value, Failure> & NotList<Value>;
   onSuccess: (value: Value) => View.Content<Msg>;
-}>): View.Content<Msg> =>
-  AsyncResult.match(result, {
-    onInitial: () =>
-      html.p.class("text-muted-foreground text-sm").attr("role", "status").children(LOADING),
-    onFailure: ({ cause }) => FailedCard({ html, reason: reasonOf(cause) }),
-    onSuccess: ({ value }) => onSuccess(value),
-  });
+}>): View.Content<Msg> => shown(result, { ...waiting(html), ready: onSuccess });
+
+/** @stability experimental */
+export const LoadedList = <Msg, Item, Failure>({
+  html,
+  result,
+  onEmpty,
+  onSuccess,
+}: Readonly<{
+  html: Html.H<Msg>;
+  result: AsyncResult.AsyncResult<readonly Item[], Failure>;
+  onEmpty: () => View.Content<Msg>;
+  onSuccess: (items: Arr.NonEmptyReadonlyArray<Item>) => View.Content<Msg>;
+}>): View.Content<Msg> => shownList(result, { ...waiting(html), empty: onEmpty, ready: onSuccess });
