@@ -282,6 +282,8 @@ jobs:
           path: ${{ fromJSON(needs.plan.outputs.plan).directory }}/release-assets
           merge-multiple: true
       - uses: masseater/ecosystems/.github/shared-actions/credentials@1f825b932e1a85233322991acd805c65b75dc358
+        with:
+          only: ""
       - id: release
         run: vp exec msch-publish release "$DIRECTORY"
         env:

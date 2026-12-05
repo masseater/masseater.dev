@@ -42,6 +42,10 @@ jobs:
           github-token: ${{ github.token }}
           full-history: "true"
           share: "false"
+          task: ci
+          save-caches: "true"
+          shard: "0"
+          shards: "1"
       - if: always()
         uses: $/.github/actions/telemetry-files
         with:

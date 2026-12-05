@@ -191,6 +191,8 @@ jobs:
           persist-credentials: false
       - run: git fetch --unshallow --filter=blob:none origin
       - uses: masseater/ecosystems/.github/shared-actions/credentials@1f825b932e1a85233322991acd805c65b75dc358
+        with:
+          only: ""
       - uses: $/.github/actions/setup
         with:
           native: "false"
@@ -234,6 +236,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: masseater/ecosystems/.github/shared-actions/credentials@1f825b932e1a85233322991acd805c65b75dc358
+        with:
+          only: ""
       - uses: $/.github/actions/setup
         with:
           native: "false"

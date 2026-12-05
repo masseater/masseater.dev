@@ -64,6 +64,7 @@ jobs:
           shard: ${{ strategy.job-index }}
           shards: ${{ strategy.job-total }}
           share: ${{ strategy.job-index == 0 }}
+          task: ci
       - if: always()
         uses: $/.github/actions/telemetry-files
         with:
