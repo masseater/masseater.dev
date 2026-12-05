@@ -19,14 +19,14 @@ export type Profiles = Readonly<Record<string, Pick<RepositoryProps, "descriptio
 
 export type Plan = Readonly<{
   publishes: ReadonlySet<number>;
-  archives: ReadonlySet<string>;
+  archives: ReadonlySet<number>;
   profiles: Profiles;
 }>;
 
 export type Target = Readonly<{ id: string; name: string; props: Partial<RepositoryProps> }>;
 
 const isArchiving = (plan: Plan, repository: ManagedRepository): boolean =>
-  plan.archives.has(repository.name);
+  plan.archives.has(repository.id);
 
 const isPublic = (plan: Plan, repository: ManagedRepository): boolean =>
   !repository.private || plan.publishes.has(repository.id);

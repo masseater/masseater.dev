@@ -26,7 +26,7 @@ const OLD = 4;
 
 const plan: Plan = {
   publishes: new Set([PUBLISHED]),
-  archives: new Set(["old"]),
+  archives: new Set([OLD]),
   profiles: { app: { description: "アプリ" } },
 };
 
