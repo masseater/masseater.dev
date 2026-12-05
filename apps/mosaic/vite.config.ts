@@ -4,9 +4,9 @@ import {
   deployCheckedBy,
   servesPage,
 } from "@masseater.dev/cloudflare-account/run-tasks";
+import { lapse } from "@r_masseater/masseater-utils/lapse";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
 import tailwindcss from "@tailwindcss/vite";
-import { lapse } from "lapse";
 import { defineConfig } from "vite-plus";
 
 import { BASE_PATH } from "./src/shared/config/site-base-path.ts";

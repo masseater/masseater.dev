@@ -1,5 +1,5 @@
-import { run } from "@masseater.dev/component-release";
 import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { mustSucceed } from "@r_masseater/masseater-utils/process";
 import { Effect, FileSystem, Layer, Match, pipe } from "effect";
 import { Digest } from "effect/crypto";
 import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http";
@@ -68,15 +68,15 @@ const download = Effect.gen(function* download() {
   const fileSystem = yield* FileSystem.FileSystem;
   const bytes = yield* verified;
   yield* fileSystem.writeFile(ARCHIVE, bytes);
-  const [file, ...args] = release.extract;
-  return yield* run({ file, args });
+  const [command, ...args] = release.extract;
+  return yield* mustSucceed({ command, args });
 });
 
-const validate = (bundle: string): ReturnType<typeof run> => {
-  const [file, ...prefix] = release.command;
+const validate = (bundle: string): ReturnType<typeof mustSucceed> => {
+  const [command, ...prefix] = release.command;
   const options = ["--strictness-level", STRICTNESS, "--validate-in-process"];
-  return run({
-    file,
+  return mustSucceed({
+    command,
     args: [...prefix, ...options, "--timeout-ms", TIMEOUT_MS, "--output-dir", REPORT, bundle],
   });
 };

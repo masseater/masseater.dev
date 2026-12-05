@@ -1,6 +1,6 @@
 import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { buttonVariants } from "@masseater.dev/ui/button-variants";
+import { buttonVariants } from "@r_masseater/masseater-utils/ui/button-variants";
 import { Array as Arr, Boolean as Bool, Option, Predicate, pipe } from "effect";
 
 import { VIDEO_KINDS, VIDEO_KIND_LABEL } from "#/entities/video/index.ts";

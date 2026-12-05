@@ -9,8 +9,8 @@ import {
   TABLE_HEADER_CLASS,
   TABLE_ROW_CLASS,
   tableHeadVariants,
-} from "@masseater.dev/ui/table-class";
-import type { TableHeadVariant } from "@masseater.dev/ui/table-class";
+} from "@r_masseater/masseater-utils/ui/table-class";
+import type { TableHeadVariant } from "@r_masseater/masseater-utils/ui/table-class";
 import { Array as Arr, pipe } from "effect";
 
 import type { HtmlElement } from "#/shared/lib/element-types.ts";

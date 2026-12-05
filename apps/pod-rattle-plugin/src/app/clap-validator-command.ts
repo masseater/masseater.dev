@@ -1,8 +1,8 @@
-import { repositoryRoot, run } from "@masseater.dev/component-release";
 import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { mustSucceed } from "@r_masseater/masseater-utils/process";
 import { Effect, Path } from "effect";
 
-import { CLAP, bundlesWith } from "#/shared/lib/bundled.ts";
+import { CLAP, bundlesWith, repositoryRoot } from "#/shared/lib/bundled.ts";
 
 export const runClapValidator = (): void => {
   runMain("pod-rattle-clap-validator")(
@@ -20,7 +20,7 @@ export const runClapValidator = (): void => {
       const bundles = yield* bundlesWith(CLAP);
       yield* Effect.forEach(
         bundles,
-        (bundle) => run({ file: validator, args: ["validate", bundle] }),
+        (bundle) => mustSucceed({ command: validator, args: ["validate", bundle] }),
         { concurrency: 1, discard: true },
       );
     }),

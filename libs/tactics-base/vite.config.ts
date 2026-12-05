@@ -1,4 +1,4 @@
-import { browserTest } from "@masseater.dev/browser-test/vite";
+import { browserTest } from "@r_masseater/masseater-utils/browser-test/vite";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({

@@ -4,8 +4,8 @@ import {
   HEADING_MARK_CLASS,
   headingCountVariants,
   headingVariants,
-} from "@masseater.dev/ui/heading-class";
-import type { HeadingVariant } from "@masseater.dev/ui/heading-class";
+} from "@r_masseater/masseater-utils/ui/heading-class";
+import type { HeadingVariant } from "@r_masseater/masseater-utils/ui/heading-class";
 import { Option, pipe } from "effect";
 
 import type { HtmlElement } from "#/shared/lib/element-types.ts";

@@ -1,4 +1,4 @@
-import { cn } from "@masseater.dev/ui/cn";
+import { cn } from "@r_masseater/masseater-utils/ui/cn";
 import type { ReactNode } from "react";
 
 import { useAsking, useHearing, useListening } from "#/entities/interview/index.ts";

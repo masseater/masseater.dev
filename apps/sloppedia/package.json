@@ -13,7 +13,7 @@
     "@masseater.dev/entry-markdown": "workspace:*",
     "@masseater.dev/og-card": "workspace:*",
     "@masseater.dev/sloppedia": "workspace:*",
-    "@masseater.dev/ui": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack",
     "tailwindcss": "catalog:stack"
   },
@@ -23,7 +23,6 @@
     "@effect/tsgo": "catalog:stack",
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/start-site": "workspace:*",
-    "@r_masseater/masseater-utils": "catalog:",
     "@types/mdast": "catalog:",
     "alchemy": "catalog:stack",
     "mdast-util-mdx-jsx": "catalog:",

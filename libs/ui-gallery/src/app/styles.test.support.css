@@ -1,9 +1,9 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@masseater.dev/ui/theme.css";
-@import "@masseater.dev/ui/styles.css";
+@import "@r_masseater/masseater-utils/ui/theme.css";
+@import "@r_masseater/masseater-utils/ui/styles.css";
 
-@source "../../../ui/src";
+@source "../../node_modules/@r_masseater/masseater-utils/dist/heading-class-*.mjs";
 @source "./";
 
 @custom-variant dark (&:is(.dark *));

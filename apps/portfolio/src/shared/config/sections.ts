@@ -1,4 +1,4 @@
-import { portfolio } from "@masseater.dev/ui/portfolio";
+import { portfolio } from "@r_masseater/masseater-utils/ui/portfolio";
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 
 export type Section = keyof typeof portfolio.sections;

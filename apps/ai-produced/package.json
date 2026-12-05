@@ -14,10 +14,8 @@
     "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/fumx-studio": "workspace:*",
     "@masseater.dev/og-card": "workspace:*",
-    "@masseater.dev/ui": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack",
-    "security-headers": "workspace:*",
     "tailwindcss": "catalog:stack"
   },
   "devDependencies": {

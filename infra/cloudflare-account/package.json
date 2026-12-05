@@ -33,8 +33,7 @@
     "@masseater.dev/plover": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",
     "alchemy": "catalog:stack",
-    "effect": "catalog:stack",
-    "security-headers": "workspace:*"
+    "effect": "catalog:stack"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:",

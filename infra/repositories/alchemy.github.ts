@@ -44,9 +44,6 @@ const PUBLIC_PROFILES: Profiles = {
   skills: {
     description: "masseater's shared agent skills, installed with the skills CLI",
   },
-  "homebrew-tap": {
-    description: "Homebrew tap for masseater's tools",
-  },
   yogoto: {
     description:
       "曲をリンクやファイルから取り込み、BS-RoFormer でステムに分け、MCP で配るデスクトップの曲管理",
@@ -69,21 +66,7 @@ const PUBLIC_PROFILES: Profiles = {
   },
 };
 
-const ARCHIVES: ReadonlySet<string> = new Set([
-  "cc-jev-teacher",
-  "cdmm",
-  "decision-experiments",
-  "lint-kit",
-  "measure-everything",
-  "medley-database",
-  "msa",
-  "mst-ja-decision-bench",
-  "oxlint-typed-rules",
-  "rpp-kit",
-  "sts2-mods",
-  "thumb-mosaic",
-  "typescript-template",
-]);
+const ARCHIVES: ReadonlySet<number> = new Set<number>();
 
 const UNARCHIVES: ReadonlySet<number> = new Set<number>();
 

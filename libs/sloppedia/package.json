@@ -25,9 +25,9 @@
     "@masseater.dev/effect-ui": "workspace:*"
   },
   "devDependencies": {
+    "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack",
     "happy-dom": "catalog:",
-    "lapse": "workspace:*",
     "tailwindcss": "catalog:stack",
     "vite-plus": "catalog:stack"
   },

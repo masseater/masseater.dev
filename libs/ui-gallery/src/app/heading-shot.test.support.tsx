@@ -1,4 +1,4 @@
-import { Heading } from "@masseater.dev/ui/heading";
+import { Heading } from "@r_masseater/masseater-utils/ui/heading";
 import { Array as Arr, pipe } from "effect";
 import type { ReactNode } from "react";
 

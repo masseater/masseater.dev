@@ -1,8 +1,8 @@
 import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { contentSecurityPolicy } from "@r_masseater/masseater-utils/security-headers";
+import { pageSlug, pageHashes } from "@r_masseater/masseater-utils/security-headers/static";
+import type { PageHeaders } from "@r_masseater/masseater-utils/security-headers/static";
 import { Array as Arr, Effect, FileSystem, Option, Path, pipe } from "effect";
-import { contentSecurityPolicy } from "security-headers";
-import { pageSlug, pageHashes } from "security-headers/static";
-import type { PageHeaders } from "security-headers/static";
 
 import { SEARCH_INDEX_ORIGIN, BASE_PATH } from "#/shared/config/index.ts";
 import { assetHeaders } from "#/shared/lib/asset-headers.ts";

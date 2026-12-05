@@ -22,7 +22,6 @@
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",
     "alchemy": "catalog:stack",
-    "lapse": "workspace:*",
     "msw": "catalog:",
     "typescript": "catalog:stack",
     "vite-plus": "catalog:stack"

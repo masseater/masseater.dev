@@ -1,4 +1,4 @@
-import { portfolio } from "@masseater.dev/ui/portfolio";
+import { portfolio } from "@r_masseater/masseater-utils/ui/portfolio";
 
 export const BASE_DIR = "nikogori";
 

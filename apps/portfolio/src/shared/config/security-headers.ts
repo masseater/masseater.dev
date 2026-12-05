@@ -1,8 +1,8 @@
-import { BACKDROP_STYLE_HASH } from "@masseater.dev/ui/backdrop-palette";
+import { BACKDROP_STYLE_HASH } from "@r_masseater/masseater-utils/ui/backdrop-palette";
 import {
   WEB_ANALYTICS_REPORT_ORIGIN,
   WEB_ANALYTICS_SCRIPT_ORIGIN,
-} from "@masseater.dev/ui/web-analytics";
+} from "@r_masseater/masseater-utils/ui/web-analytics";
 import { Array as Arr, pipe } from "effect";
 
 export const IMAGE_HEADERS = { "Cross-Origin-Resource-Policy": "cross-origin" } as const;
@@ -26,4 +26,4 @@ export const contentSecurityPolicy = (nonce: string): string =>
     Arr.join("; "),
   );
 
-export { SECURITY_HEADERS_CREDENTIALLESS as SECURITY_HEADERS } from "security-headers";
+export { SECURITY_HEADERS_CREDENTIALLESS as SECURITY_HEADERS } from "@r_masseater/masseater-utils/security-headers";

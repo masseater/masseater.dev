@@ -1,9 +1,9 @@
 import { Workers } from "@alchemy.run/cloudflare";
 import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
+import { STATIC_PAGE_HEADERS, assetHeaders } from "@r_masseater/masseater-utils/security-headers";
 import { Stack } from "alchemy";
 import { Build } from "alchemy/Command";
 import { Effect } from "effect";
-import { STATIC_PAGE_HEADERS, assetHeaders } from "security-headers";
 
 import { APP_NAME, requireAppPrefix } from "./src/shared/config/app-name.ts";
 import { BASE_PATH } from "./src/shared/config/base-path.ts";

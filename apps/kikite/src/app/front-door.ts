@@ -1,8 +1,11 @@
 import { JAPAN_GENERATION, JAPAN_OBJECT } from "@masseater.dev/cloudflare-account/japan";
+import {
+  writesFromAnotherSite,
+  writesWithoutJson,
+} from "@r_masseater/masseater-utils/security-headers/request";
 import { browserSpans } from "@r_masseater/masseater-utils/workers-tracing/browser-spans";
 import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Effect, Logger, Option } from "effect";
-import { writesFromAnotherSite, writesWithoutJson } from "security-headers/request";
 
 import {
   SessionsDb,

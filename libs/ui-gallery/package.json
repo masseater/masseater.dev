@@ -6,8 +6,7 @@
   "type": "module",
   "devDependencies": {
     "@effect/vitest": "catalog:",
-    "@masseater.dev/browser-test": "workspace:*",
-    "@masseater.dev/ui": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

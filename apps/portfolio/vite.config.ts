@@ -4,10 +4,10 @@ import {
   deployCheckedBy,
   servesPage,
 } from "@masseater.dev/cloudflare-account/run-tasks";
-import { portfolio } from "@masseater.dev/ui/portfolio";
+import { lapse } from "@r_masseater/masseater-utils/lapse";
+import { portfolio } from "@r_masseater/masseater-utils/ui/portfolio";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
 import { Option } from "effect";
-import { lapse } from "lapse";
 import { defineConfig } from "vite-plus";
 
 import { portfolioPlugins } from "./src/app/vite/plugins.ts";

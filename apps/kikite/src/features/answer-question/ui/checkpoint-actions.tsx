@@ -1,4 +1,4 @@
-import { Button } from "@masseater.dev/ui/button";
+import { Button } from "@r_masseater/masseater-utils/ui/button";
 import { useCallback } from "react";
 import type { ReactNode } from "react";
 

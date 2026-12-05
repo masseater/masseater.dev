@@ -4,8 +4,8 @@ import {
   deployCheckedBy,
   servesPage,
 } from "@masseater.dev/cloudflare-account/run-tasks";
+import { lapse } from "@r_masseater/masseater-utils/lapse";
 import tailwindcss from "@tailwindcss/vite";
-import { lapse } from "lapse";
 import { rpp } from "rpp-kit/vite";
 import { defineConfig } from "vite-plus";
 

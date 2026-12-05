@@ -1,5 +1,5 @@
-import { INPUT_CLASS } from "@masseater.dev/ui/input-class";
-import { NATIVE_SELECT_CLASS } from "@masseater.dev/ui/native-select-class";
+import { INPUT_CLASS } from "@r_masseater/masseater-utils/ui/input-class";
+import { NATIVE_SELECT_CLASS } from "@r_masseater/masseater-utils/ui/native-select-class";
 import type { ReactNode } from "react";
 
 import { Shot } from "./shot.test.support.tsx";

@@ -1,5 +1,5 @@
+import { sourceHash } from "@r_masseater/masseater-utils/security-headers/static";
 import { Effect, String as Str } from "effect";
-import { sourceHash } from "security-headers/static";
 import { describe, expect, test } from "vite-plus/test";
 
 import { pageHeaders } from "./page-headers.ts";

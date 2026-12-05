@@ -1,5 +1,5 @@
 import type { Html } from "@effect/ui/html";
-import { NATIVE_SELECT_CLASS } from "@masseater.dev/ui/native-select-class";
+import { NATIVE_SELECT_CLASS } from "@r_masseater/masseater-utils/ui/native-select-class";
 
 import type { HtmlElement } from "#/shared/lib/element-types.ts";
 

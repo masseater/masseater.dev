@@ -19,13 +19,11 @@
     "@masseater.dev/mcp-tool-call": "workspace:*",
     "@masseater.dev/owner-auth": "workspace:*",
     "@masseater.dev/plover": "workspace:*",
-    "@masseater.dev/ui": "workspace:*",
     "@modelcontextprotocol/server": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
     "better-auth": "catalog:stack",
     "drizzle-orm": "catalog:stack",
     "effect": "catalog:stack",
-    "security-headers": "workspace:*",
     "tailwindcss": "catalog:stack",
     "tw-animate-css": "catalog:"
   },
@@ -37,7 +35,6 @@
     "alchemy": "catalog:stack",
     "auth": "catalog:",
     "drizzle-kit": "catalog:stack",
-    "lapse": "workspace:*",
     "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"
