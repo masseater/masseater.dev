@@ -22,6 +22,7 @@ import {
 import type { Plan, Profiles } from "./src/features/manage-repositories/index.ts";
 
 const GITHUB_ACTIONS_APP_ID = 15_368;
+const REUSABLE_WORKFLOWS_REPOSITORY = "ecosystems";
 
 const PUBLIC_PROFILES: Profiles = {
   "masseater.dev": {
@@ -70,7 +71,15 @@ const ARCHIVES: ReadonlySet<number> = new Set<number>();
 
 const UNARCHIVES: ReadonlySet<number> = new Set<number>();
 
+const upToDateContextOf = (name: string): string => {
+  if (name === REUSABLE_WORKFLOWS_REPOSITORY) {
+    return "up-to-date";
+  }
+  return "up-to-date / up-to-date";
+};
+
 const rulesOf = (
+  name: string,
   upToDate: boolean,
 ): Pick<RulesetProps, "deletion" | "nonFastForward" | "requiredStatusChecks"> => {
   const protection = { deletion: true, nonFastForward: true };
@@ -80,7 +89,7 @@ const rulesOf = (
   return {
     ...protection,
     requiredStatusChecks: {
-      checks: [{ context: "up-to-date", integrationId: GITHUB_ACTIONS_APP_ID }],
+      checks: [{ context: upToDateContextOf(name), integrationId: GITHUB_ACTIONS_APP_ID }],
       strictRequiredStatusChecksPolicy: false,
     },
   };
@@ -118,7 +127,7 @@ const github: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
                 repository: repository.name,
                 name: "protect default branch",
                 conditions: { include: ["~DEFAULT_BRANCH"] },
-                ...rulesOf(upToDate),
+                ...rulesOf(repository.name, upToDate),
               }).pipe(adopt(true)),
             ),
           ),
