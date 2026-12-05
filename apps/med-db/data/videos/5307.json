@@ -1,0 +1,35 @@
+{
+  "title": "[原曲メドレー]1人駆け抜け投稿祭 その3[ニコニコショート開始記念]",
+  "kind": "medley",
+  "videoId": "ss46186078",
+  "url": "https://www.nicovideo.jp/watch/ss46186078",
+  "publishedAt": "2026-04-17",
+  "thumbnailUrl": "https://nicovideo.cdn.nimg.jp/thumbnails/46186078/46186078.57880762",
+  "partsOrdered": true,
+  "parts": [
+    {
+      "song": 7153,
+      "bpm": "192"
+    },
+    {
+      "song": 3880,
+      "bpm": "192"
+    },
+    {
+      "song": 1258,
+      "bpm": "192"
+    },
+    {
+      "song": 9220,
+      "bpm": "192"
+    },
+    {
+      "song": 7,
+      "bpm": "192"
+    },
+    {
+      "song": 4898,
+      "bpm": "192"
+    }
+  ]
+}

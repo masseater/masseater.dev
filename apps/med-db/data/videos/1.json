@@ -1,0 +1,1214 @@
+{
+  "title": "にょろにょろ合作3",
+  "kind": "collab",
+  "videoId": "EFv9KuB0i_M",
+  "url": "https://www.youtube.com/watch?v=EFv9KuB0i_M",
+  "thumbnailUrl": "https://i.ytimg.com/vi/EFv9KuB0i_M/mqdefault.jpg",
+  "partsOrdered": true,
+  "parts": [
+    {
+      "song": 1,
+      "refVideo": 2,
+      "bpm": "180",
+      "bars": "1",
+      "note": "スプシNo.1",
+      "staff": [
+        {
+          "person": 1,
+          "role": "audio"
+        },
+        {
+          "person": 1,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 2,
+      "refVideo": 2,
+      "bars": "24",
+      "note": "スプシ続き行"
+    },
+    {
+      "song": 1,
+      "refVideo": 2,
+      "bars": "16",
+      "note": "スプシNo.2",
+      "staff": [
+        {
+          "person": 2,
+          "role": "audio"
+        },
+        {
+          "person": 2,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 3,
+      "refVideo": 2,
+      "bars": "16",
+      "note": "スプシNo.3",
+      "staff": [
+        {
+          "person": 3,
+          "role": "audio"
+        },
+        {
+          "person": 3,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 4,
+      "refVideo": 2,
+      "bars": "16",
+      "note": "スプシNo.4",
+      "staff": [
+        {
+          "person": 1,
+          "role": "audio"
+        },
+        {
+          "person": 1,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 5,
+      "refVideo": 2,
+      "bars": "20",
+      "note": "スプシNo.5",
+      "staff": [
+        {
+          "person": 4,
+          "role": "audio"
+        },
+        {
+          "person": 4,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 6,
+      "refVideo": 2,
+      "bpm": "140",
+      "bars": "16",
+      "note": "スプシNo.6",
+      "staff": [
+        {
+          "person": 5,
+          "role": "audio"
+        },
+        {
+          "person": 5,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 7,
+      "refVideo": 2,
+      "bars": "16",
+      "note": "スプシNo.7",
+      "staff": [
+        {
+          "person": 6,
+          "role": "audio"
+        },
+        {
+          "person": 7,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 8,
+      "refVideo": 2,
+      "bars": "16",
+      "note": "スプシNo.8",
+      "staff": [
+        {
+          "person": 8,
+          "role": "audio"
+        },
+        {
+          "person": 8,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 9,
+      "refVideo": 2,
+      "bpm": "180",
+      "bars": "16",
+      "note": "スプシNo.9",
+      "staff": [
+        {
+          "person": 4,
+          "role": "audio"
+        },
+        {
+          "person": 4,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 10,
+      "refVideo": 2,
+      "bars": "16",
+      "note": "スプシNo.10",
+      "staff": [
+        {
+          "person": 9,
+          "role": "audio"
+        },
+        {
+          "person": 9,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 11,
+      "refVideo": 2,
+      "bars": "16",
+      "note": "スプシNo.11",
+      "staff": [
+        {
+          "person": 10,
+          "role": "audio"
+        },
+        {
+          "person": 10,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 12,
+      "refVideo": 2,
+      "bars": "17",
+      "note": "スプシNo.12",
+      "staff": [
+        {
+          "person": 11,
+          "role": "audio"
+        },
+        {
+          "person": 11,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 13,
+      "refVideo": 3,
+      "bpm": "180",
+      "bars": "8",
+      "note": "スプシNo.13",
+      "staff": [
+        {
+          "person": 6,
+          "role": "audio"
+        },
+        {
+          "person": 6,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 14,
+      "refVideo": 3,
+      "bars": "18",
+      "note": "スプシNo.14",
+      "staff": [
+        {
+          "person": 8,
+          "role": "audio"
+        },
+        {
+          "person": 8,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 15,
+      "refVideo": 3,
+      "bars": "8",
+      "note": "スプシNo.15",
+      "staff": [
+        {
+          "person": 12,
+          "role": "audio"
+        },
+        {
+          "person": 12,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 16,
+      "refVideo": 3,
+      "bars": "8",
+      "note": "スプシNo.16",
+      "staff": [
+        {
+          "person": 6,
+          "role": "audio"
+        },
+        {
+          "person": 6,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 17,
+      "refVideo": 3,
+      "bars": "16",
+      "note": "スプシNo.17",
+      "staff": [
+        {
+          "person": 13,
+          "role": "audio"
+        },
+        {
+          "person": 13,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 18,
+      "refVideo": 3,
+      "bars": "8",
+      "note": "スプシNo.18",
+      "staff": [
+        {
+          "person": 14,
+          "role": "audio"
+        },
+        {
+          "person": 14,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 19,
+      "refVideo": 3,
+      "bars": "8",
+      "note": "スプシNo.19",
+      "staff": [
+        {
+          "person": 15,
+          "role": "audio"
+        },
+        {
+          "person": 15,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 20,
+      "refVideo": 3,
+      "bars": "16",
+      "note": "スプシNo.20",
+      "staff": [
+        {
+          "person": 16,
+          "role": "audio"
+        },
+        {
+          "person": 16,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 21,
+      "refVideo": 3,
+      "bars": "16",
+      "note": "スプシNo.21",
+      "staff": [
+        {
+          "person": 7,
+          "role": "audio"
+        },
+        {
+          "person": 7,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 13,
+      "refVideo": 3,
+      "bars": "17",
+      "note": "スプシNo.22",
+      "staff": [
+        {
+          "person": 1,
+          "role": "audio"
+        },
+        {
+          "person": 1,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 22,
+      "refVideo": 4,
+      "bpm": "140",
+      "bars": "8",
+      "note": "スプシNo.23",
+      "staff": [
+        {
+          "person": 17,
+          "role": "audio"
+        },
+        {
+          "person": 17,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 23,
+      "refVideo": 4,
+      "bars": "8",
+      "note": "スプシNo.24",
+      "staff": [
+        {
+          "person": 17,
+          "role": "audio"
+        },
+        {
+          "person": 17,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 24,
+      "refVideo": 4,
+      "label": "不革命前夜 & シャルル",
+      "bars": "14",
+      "note": "スプシNo.25",
+      "staff": [
+        {
+          "person": 18,
+          "role": "audio"
+        },
+        {
+          "person": 18,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 25,
+      "refVideo": 4,
+      "label": "不革命前夜 & シャルル",
+      "note": "スプシNo.25"
+    },
+    {
+      "song": 14,
+      "refVideo": 4,
+      "bars": "16",
+      "note": "スプシNo.26",
+      "staff": [
+        {
+          "person": 17,
+          "role": "audio"
+        },
+        {
+          "person": 17,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 26,
+      "refVideo": 4,
+      "label": "MAD RAT HEART & MAD RAT DEAD RAP",
+      "bars": "8",
+      "note": "スプシNo.27",
+      "staff": [
+        {
+          "person": 19,
+          "role": "audio"
+        },
+        {
+          "person": 19,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 27,
+      "refVideo": 4,
+      "label": "MAD RAT HEART & MAD RAT DEAD RAP",
+      "note": "スプシNo.27"
+    },
+    {
+      "song": 26,
+      "refVideo": 4,
+      "label": "MAD RAT HEART & MAD RAT DEAD RAP & 残酷な天使のテーゼ → MAD RAT DEAD RAP & 残酷な天使のテーゼ",
+      "bars": "11",
+      "note": "スプシNo.28",
+      "staff": [
+        {
+          "person": 17,
+          "role": "audio"
+        },
+        {
+          "person": 17,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 27,
+      "refVideo": 4,
+      "label": "MAD RAT HEART & MAD RAT DEAD RAP & 残酷な天使のテーゼ → MAD RAT DEAD RAP & 残酷な天使のテーゼ",
+      "note": "スプシNo.28"
+    },
+    {
+      "song": 28,
+      "refVideo": 4,
+      "label": "MAD RAT HEART & MAD RAT DEAD RAP & 残酷な天使のテーゼ → MAD RAT DEAD RAP & 残酷な天使のテーゼ",
+      "note": "スプシNo.28"
+    },
+    {
+      "song": 29,
+      "refVideo": 4,
+      "label": "アルティメットセンパイ → アルティメットセンパイ & Baqeela",
+      "bars": "19",
+      "note": "スプシNo.29",
+      "staff": [
+        {
+          "person": 20,
+          "role": "audio"
+        },
+        {
+          "person": 20,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 8,
+      "refVideo": 4,
+      "label": "アルティメットセンパイ → アルティメットセンパイ & Baqeela",
+      "note": "スプシNo.29"
+    },
+    {
+      "song": 8,
+      "refVideo": 4,
+      "bars": "11",
+      "note": "スプシNo.30",
+      "staff": [
+        {
+          "person": 21,
+          "role": "audio"
+        },
+        {
+          "person": 21,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 30,
+      "refVideo": 4,
+      "bars": "16",
+      "note": "スプシNo.31",
+      "staff": [
+        {
+          "person": 22,
+          "role": "audio"
+        },
+        {
+          "person": 22,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 31,
+      "refVideo": 4,
+      "bpm": "155 - 200",
+      "bars": "7",
+      "note": "スプシNo.32",
+      "staff": [
+        {
+          "person": 23,
+          "role": "audio"
+        },
+        {
+          "person": 24,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 31,
+      "refVideo": 4,
+      "bpm": "200",
+      "bars": "15",
+      "note": "スプシNo.33",
+      "staff": [
+        {
+          "person": 25,
+          "role": "audio"
+        },
+        {
+          "person": 26,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 32,
+      "refVideo": 4,
+      "label": "猫祭り ↔ WONDER_WOBBLER → 猫祭り & Cynical Joker",
+      "bars": "15",
+      "note": "スプシNo.34",
+      "staff": [
+        {
+          "person": 20,
+          "role": "audio"
+        },
+        {
+          "person": 20,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 33,
+      "refVideo": 4,
+      "label": "猫祭り ↔ WONDER_WOBBLER → 猫祭り & Cynical Joker",
+      "note": "スプシNo.34"
+    },
+    {
+      "song": 34,
+      "refVideo": 4,
+      "label": "猫祭り ↔ WONDER_WOBBLER → 猫祭り & Cynical Joker",
+      "note": "スプシNo.34"
+    },
+    {
+      "song": 35,
+      "refVideo": 4,
+      "label": "トキメキ☆ボムラッシュ & Oshama Scramble! → マサカリブレイド",
+      "bars": "15",
+      "note": "スプシNo.35",
+      "staff": [
+        {
+          "person": 17,
+          "role": "audio"
+        },
+        {
+          "person": 17,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 36,
+      "refVideo": 4,
+      "label": "トキメキ☆ボムラッシュ & Oshama Scramble! → マサカリブレイド",
+      "note": "スプシNo.35"
+    },
+    {
+      "song": 37,
+      "refVideo": 4,
+      "label": "トキメキ☆ボムラッシュ & Oshama Scramble! → マサカリブレイド",
+      "note": "スプシNo.35"
+    },
+    {
+      "song": 38,
+      "refVideo": 4,
+      "bars": "15",
+      "note": "スプシNo.36",
+      "staff": [
+        {
+          "person": 6,
+          "role": "audio"
+        },
+        {
+          "person": 6,
+          "role": "video"
+        },
+        {
+          "person": 7,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 39,
+      "refVideo": 4,
+      "bars": "7",
+      "note": "スプシNo.37",
+      "staff": [
+        {
+          "person": 4,
+          "role": "audio"
+        },
+        {
+          "person": 4,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 40,
+      "refVideo": 4,
+      "label": "Big Daddy → Big Daddy & フォニイ & メンタルチェンソー",
+      "bpm": "210",
+      "bars": "15",
+      "note": "スプシNo.38",
+      "staff": [
+        {
+          "person": 17,
+          "role": "audio"
+        },
+        {
+          "person": 17,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 17,
+      "refVideo": 4,
+      "label": "Big Daddy → Big Daddy & フォニイ & メンタルチェンソー",
+      "note": "スプシNo.38"
+    },
+    {
+      "song": 20,
+      "refVideo": 4,
+      "label": "Big Daddy → Big Daddy & フォニイ & メンタルチェンソー",
+      "note": "スプシNo.38"
+    },
+    {
+      "song": 20,
+      "refVideo": 4,
+      "label": "メンタルチェンソー → フォニイ ↔ メンタルチェンソー",
+      "bars": "15",
+      "note": "スプシNo.39",
+      "staff": [
+        {
+          "person": 27,
+          "role": "audio"
+        },
+        {
+          "person": 27,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 17,
+      "refVideo": 4,
+      "label": "メンタルチェンソー → フォニイ ↔ メンタルチェンソー",
+      "note": "スプシNo.39"
+    },
+    {
+      "song": 17,
+      "refVideo": 4,
+      "bars": "15",
+      "note": "スプシNo.40",
+      "staff": [
+        {
+          "person": 8,
+          "role": "audio"
+        },
+        {
+          "person": 8,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 41,
+      "refVideo": 4,
+      "bpm": "230",
+      "bars": "15",
+      "note": "スプシNo.41",
+      "staff": [
+        {
+          "person": 28,
+          "role": "audio"
+        },
+        {
+          "person": 28,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 42,
+      "refVideo": 4,
+      "bars": "15",
+      "note": "スプシNo.42",
+      "staff": [
+        {
+          "person": 28,
+          "role": "audio"
+        },
+        {
+          "person": 28,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 43,
+      "refVideo": 4,
+      "bars": "21",
+      "note": "スプシNo.43",
+      "staff": [
+        {
+          "person": 28,
+          "role": "audio"
+        },
+        {
+          "person": 28,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 44,
+      "refVideo": 4,
+      "bars": "23",
+      "note": "スプシNo.44",
+      "staff": [
+        {
+          "person": 5,
+          "role": "audio"
+        },
+        {
+          "person": 5,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 45,
+      "refVideo": 4,
+      "bars": "21",
+      "note": "スプシNo.45",
+      "staff": [
+        {
+          "person": 5,
+          "role": "audio"
+        },
+        {
+          "person": 5,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 46,
+      "refVideo": 3,
+      "bpm": "140",
+      "bars": "20 (12)",
+      "note": "スプシNo.46",
+      "staff": [
+        {
+          "person": 8,
+          "role": "audio"
+        },
+        {
+          "person": 29,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 47,
+      "refVideo": 3,
+      "bars": "8 (16)",
+      "note": "スプシ続き行"
+    },
+    {
+      "song": 48,
+      "refVideo": 3,
+      "bars": "8 (16)",
+      "note": "スプシNo.46-1",
+      "staff": [
+        {
+          "person": 13,
+          "role": "audio"
+        },
+        {
+          "person": 13,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 23,
+      "refVideo": 3,
+      "bars": "8",
+      "note": "スプシNo.47",
+      "staff": [
+        {
+          "person": 1,
+          "role": "audio"
+        },
+        {
+          "person": 1,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 30,
+      "refVideo": 3,
+      "bars": "16",
+      "note": "スプシNo.48",
+      "staff": [
+        {
+          "person": 30,
+          "role": "audio"
+        },
+        {
+          "person": 30,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 49,
+      "refVideo": 3,
+      "bars": "16",
+      "note": "スプシNo.49",
+      "staff": [
+        {
+          "person": 28,
+          "role": "audio"
+        },
+        {
+          "person": 28,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 50,
+      "refVideo": 3,
+      "bars": "8",
+      "note": "スプシNo.50",
+      "staff": [
+        {
+          "person": 31,
+          "role": "audio"
+        },
+        {
+          "person": 31,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 7,
+      "refVideo": 3,
+      "bars": "8",
+      "note": "スプシNo.51",
+      "staff": [
+        {
+          "person": 32,
+          "role": "audio"
+        },
+        {
+          "person": 32,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 24,
+      "refVideo": 3,
+      "bars": "16",
+      "note": "スプシNo.52",
+      "staff": [
+        {
+          "person": 13,
+          "role": "audio"
+        },
+        {
+          "person": 13,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 51,
+      "refVideo": 3,
+      "bpm": "220",
+      "bars": "8",
+      "note": "スプシNo.53",
+      "staff": [
+        {
+          "person": 33,
+          "role": "audio"
+        },
+        {
+          "person": 33,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 52,
+      "refVideo": 3,
+      "bars": "16",
+      "note": "スプシNo.54",
+      "staff": [
+        {
+          "person": 30,
+          "role": "audio"
+        },
+        {
+          "person": 30,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 51,
+      "refVideo": 3,
+      "bars": "23",
+      "note": "スプシNo.55",
+      "staff": [
+        {
+          "person": 34,
+          "role": "audio"
+        },
+        {
+          "person": 34,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 53,
+      "refVideo": 3,
+      "bpm": "220 - 130",
+      "bars": "9 - 16",
+      "note": "スプシNo.56",
+      "staff": [
+        {
+          "person": 35,
+          "role": "audio"
+        },
+        {
+          "person": 35,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 54,
+      "refVideo": 3,
+      "bpm": "130",
+      "bars": "16",
+      "note": "スプシNo.57",
+      "staff": [
+        {
+          "person": 36,
+          "role": "audio"
+        },
+        {
+          "person": 36,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 55,
+      "refVideo": 3,
+      "bars": "4",
+      "note": "スプシNo.58",
+      "staff": [
+        {
+          "person": 37,
+          "role": "audio"
+        },
+        {
+          "person": 37,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 56,
+      "refVideo": 3,
+      "bars": "11",
+      "note": "スプシNo.59",
+      "staff": [
+        {
+          "person": 38,
+          "role": "audio"
+        },
+        {
+          "person": 38,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 57,
+      "refVideo": 3,
+      "bpm": "130 - 180",
+      "bars": "8 - 8",
+      "note": "スプシNo.60",
+      "staff": [
+        {
+          "person": 39,
+          "role": "audio"
+        },
+        {
+          "person": 39,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 31,
+      "refVideo": 3,
+      "bpm": "180",
+      "bars": "16",
+      "note": "スプシNo.61",
+      "staff": [
+        {
+          "person": 40,
+          "role": "audio"
+        },
+        {
+          "person": 40,
+          "role": "video"
+        },
+        {
+          "person": 41,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 58,
+      "refVideo": 3,
+      "bars": "16",
+      "note": "スプシNo.62",
+      "staff": [
+        {
+          "person": 42,
+          "role": "audio"
+        },
+        {
+          "person": 42,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 59,
+      "refVideo": 3,
+      "bars": "16",
+      "note": "スプシNo.63",
+      "staff": [
+        {
+          "person": 1,
+          "role": "audio"
+        },
+        {
+          "person": 1,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 60,
+      "refVideo": 3,
+      "bars": "18",
+      "note": "スプシNo.64",
+      "staff": [
+        {
+          "person": 41,
+          "role": "audio"
+        },
+        {
+          "person": 41,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 61,
+      "refVideo": 3,
+      "bars": "18",
+      "note": "スプシNo.65",
+      "staff": [
+        {
+          "person": 20,
+          "role": "audio"
+        },
+        {
+          "person": 20,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 62,
+      "refVideo": 3,
+      "bars": "18",
+      "note": "スプシNo.66",
+      "staff": [
+        {
+          "person": 43,
+          "role": "audio"
+        },
+        {
+          "person": 43,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 63,
+      "refVideo": 3,
+      "bpm": "100",
+      "bars": "16",
+      "note": "スプシNo.67",
+      "staff": [
+        {
+          "person": 17,
+          "role": "audio"
+        },
+        {
+          "person": 17,
+          "role": "video"
+        }
+      ]
+    }
+  ]
+}

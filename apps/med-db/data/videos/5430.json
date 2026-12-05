@@ -1,0 +1,59 @@
+{
+  "title": "「ミライ」なメドレー[原曲繋ぎ]",
+  "kind": "medley",
+  "videoId": "sm45153704",
+  "url": "https://www.nicovideo.jp/watch/sm45153704",
+  "publishedAt": "2025-07-05",
+  "thumbnailUrl": "https://nicovideo.cdn.nimg.jp/thumbnails/45153704/45153704.52831144",
+  "partsOrdered": true,
+  "parts": [
+    {
+      "song": 4898,
+      "bpm": "170"
+    },
+    {
+      "song": 4990,
+      "bpm": "181"
+    },
+    {
+      "song": 4990,
+      "bpm": "181"
+    },
+    {
+      "song": 16065,
+      "bpm": "188"
+    },
+    {
+      "song": 2564,
+      "bpm": "138"
+    },
+    {
+      "song": 1380,
+      "bpm": "172"
+    },
+    {
+      "song": 2551,
+      "bpm": "178"
+    },
+    {
+      "song": 4898,
+      "bpm": "170"
+    },
+    {
+      "song": 17859,
+      "bpm": "128"
+    },
+    {
+      "song": 17860,
+      "bpm": "184"
+    },
+    {
+      "song": 6165,
+      "bpm": "178"
+    },
+    {
+      "song": 882,
+      "bpm": "172"
+    }
+  ]
+}

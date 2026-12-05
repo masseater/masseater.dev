@@ -1,8 +1,8 @@
+import { fileURLToPath } from "node:url";
+
 import {
   alchemyTasks,
-  d1Tasks,
   deployCheckedBy,
-  rejectsUnauthenticated,
   servesPage,
 } from "@masseater.dev/cloudflare-account/run-tasks";
 import { plover } from "@masseater.dev/plover/vite";
@@ -10,9 +10,15 @@ import { lapse } from "@r_masseater/masseater-utils/lapse";
 import { defineConfig } from "vite-plus";
 import type { UserConfig } from "vite-plus";
 
-import { MCP_URL, SITE_ORIGIN } from "./src/shared/config/index.ts";
+import { catalogData } from "./src/app/vite/catalog-data.ts";
+import { SITE_ORIGIN } from "./src/shared/config/index.ts";
 
 const appConfig: UserConfig = {
+  msch: {
+    fallow: {
+      ignoreExports: [{ file: "virtual-*.d.ts", exports: ["data"] }],
+    },
+  },
   run: {
     tasks: {
       ...alchemyTasks,
@@ -21,20 +27,13 @@ const appConfig: UserConfig = {
         checks: [
           servesPage({ url: `${SITE_ORIGIN}/`, marker: 'property="og:title"' }),
           servesPage({ url: `${SITE_ORIGIN}/videos`, marker: 'property="og:title"' }),
-          servesPage({ url: `${SITE_ORIGIN}/search?keyword=a`, marker: 'property="og:title"' }),
-          rejectsUnauthenticated(MCP_URL),
+          servesPage({ url: `${SITE_ORIGIN}/videos/1`, marker: 'property="og:title"' }),
         ],
       }),
-      verify: { command: [], dependsOn: ["auth:check"] },
-      ...d1Tasks,
-      "auth:generate":
-        "auth generate --config auth.config.ts --output src/shared/auth/generated/auth.table.ts --yes",
-      "auth:check":
-        "auth generate --config auth.config.ts --output node_modules/.cache/auth.table.ts --yes && diff -u src/shared/auth/generated/auth.table.ts node_modules/.cache/auth.table.ts",
     },
   },
   test: { isolate: true, include: ["src/**/*.test.{ts,tsx}"] },
-  plugins: [lapse(), plover()],
+  plugins: [lapse(), catalogData(fileURLToPath(new URL("./data", import.meta.url))), plover()],
 };
 
 export default defineConfig(appConfig);

@@ -1,18 +1,8 @@
-import { ownerAuthEndpoints } from "@masseater.dev/owner-auth/server";
-import { webRoutes } from "@masseater.dev/plover/worker";
 import { isHtml } from "@r_masseater/masseater-utils/security-headers/http";
-import { Boolean as Bool, Effect, Layer, Option, pipe } from "effect";
+import { Boolean as Bool, Effect } from "effect";
 import { HttpRouter, HttpServerResponse } from "effect/http";
 
-import { SEARCH_INDEX_ORIGIN } from "#/shared/config/index.ts";
-
-import { serveMcp } from "./mcp/index.server.ts";
-import { handleAuth } from "./server/auth.server.ts";
 import { injectBeacon } from "./server/web-analytics.server.ts";
-
-const ROBOTS = "X-Robots-Tag";
-
-const NOINDEX = "noindex";
 
 const withBeacon = (
   response: HttpServerResponse.HttpServerResponse,
@@ -22,21 +12,7 @@ const withBeacon = (
     onTrue: () => response.pipe(HttpServerResponse.toWeb, injectBeacon, HttpServerResponse.fromWeb),
   });
 
-const indexed = (
-  response: HttpServerResponse.HttpServerResponse,
-): HttpServerResponse.HttpServerResponse =>
-  Option.match(SEARCH_INDEX_ORIGIN, {
-    onNone: () => HttpServerResponse.setHeader(response, ROBOTS, NOINDEX),
-    onSome: () => response,
-  });
-
-const pageHeaders = HttpRouter.middleware(
-  (effect) => pipe(effect, Effect.map(withBeacon), Effect.map(indexed)),
-  { global: true },
-);
-
 /** @stability experimental */
-export const medDbHttp = Layer.mergeAll(
-  webRoutes(ownerAuthEndpoints({ mcp: serveMcp, auth: handleAuth })),
-  pageHeaders,
-);
+export const medDbHttp = HttpRouter.middleware((effect) => effect.pipe(Effect.map(withBeacon)), {
+  global: true,
+});

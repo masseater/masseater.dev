@@ -1,0 +1,349 @@
+{
+  "title": "【ニコニコメドレー】Shiny Seasons. -巡る色、紡ぐ光-【シャニマス8th】",
+  "kind": "medley",
+  "videoId": "sm46240037",
+  "url": "https://www.nicovideo.jp/watch/sm46240037",
+  "publishedAt": "2026-04-28",
+  "thumbnailUrl": "https://nicovideo.cdn.nimg.jp/thumbnails/46240037/46240037.36445624",
+  "partsOrdered": true,
+  "parts": [
+    {
+      "song": 194,
+      "bpm": "145",
+      "staff": [
+        {
+          "person": 234,
+          "role": "audio"
+        },
+        {
+          "person": 219,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 14503,
+      "staff": [
+        {
+          "person": 235,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 7870,
+      "staff": [
+        {
+          "person": 236,
+          "role": "audio"
+        },
+        {
+          "person": 237,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 8581,
+      "staff": [
+        {
+          "person": 238,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 17345,
+      "staff": [
+        {
+          "person": 202,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 17346,
+      "bpm": "145→160",
+      "staff": [
+        {
+          "person": 239,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 5628,
+      "bpm": "160",
+      "staff": [
+        {
+          "person": 223,
+          "role": "audio"
+        },
+        {
+          "person": 240,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 1507,
+      "bpm": "160→182",
+      "staff": [
+        {
+          "person": 180,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 3344,
+      "bpm": "190",
+      "staff": [
+        {
+          "person": 241,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 11847,
+      "staff": [
+        {
+          "person": 230,
+          "role": "audio"
+        },
+        {
+          "person": 230,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 6155,
+      "staff": [
+        {
+          "person": 242,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 5829,
+      "staff": [
+        {
+          "person": 219,
+          "role": "audio"
+        },
+        {
+          "person": 220,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 634,
+      "staff": [
+        {
+          "person": 243,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 12584,
+      "bpm": "200",
+      "staff": [
+        {
+          "person": 244,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 3812,
+      "bpm": "200→190",
+      "staff": [
+        {
+          "person": 245,
+          "role": "audio"
+        },
+        {
+          "person": 245,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 1289,
+      "bpm": "180",
+      "staff": [
+        {
+          "person": 246,
+          "role": "audio"
+        },
+        {
+          "person": 244,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 4,
+      "staff": [
+        {
+          "person": 247,
+          "role": "audio"
+        },
+        {
+          "person": 247,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 900,
+      "staff": [
+        {
+          "person": 248,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 445,
+      "staff": [
+        {
+          "person": 223,
+          "role": "audio"
+        },
+        {
+          "person": 249,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 17347,
+      "staff": [
+        {
+          "person": 250,
+          "role": "audio"
+        },
+        {
+          "person": 250,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 7663,
+      "bpm": "125",
+      "staff": [
+        {
+          "person": 235,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 2669,
+      "staff": [
+        {
+          "person": 251,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 17348,
+      "staff": [
+        {
+          "person": 252,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 17349,
+      "staff": [
+        {
+          "person": 253,
+          "role": "audio"
+        },
+        {
+          "person": 253,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 3132,
+      "staff": [
+        {
+          "person": 236,
+          "role": "audio"
+        },
+        {
+          "person": 236,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 7303,
+      "bpm": "125→120",
+      "staff": [
+        {
+          "person": 234,
+          "role": "audio"
+        },
+        {
+          "person": 254,
+          "role": "audio"
+        }
+      ]
+    },
+    {
+      "song": 17350,
+      "bpm": "210",
+      "staff": [
+        {
+          "person": 255,
+          "role": "audio"
+        },
+        {
+          "person": 256,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 17351,
+      "bpm": "210→190",
+      "staff": [
+        {
+          "person": 257,
+          "role": "audio"
+        },
+        {
+          "person": 258,
+          "role": "video"
+        }
+      ]
+    },
+    {
+      "song": 453,
+      "bpm": "180→158",
+      "staff": [
+        {
+          "person": 219,
+          "role": "audio"
+        },
+        {
+          "person": 259,
+          "role": "video"
+        }
+      ]
+    }
+  ]
+}
