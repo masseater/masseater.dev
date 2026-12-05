@@ -1,15 +1,11 @@
-import {
-  Credentials,
-  DEFAULT_API_BASE_URL,
-  GithubProtocol,
-  git,
-  pulls,
-  repos,
-} from "@distilled.cloud/github";
+import { Credentials, DEFAULT_API_BASE_URL } from "@distilled.cloud/github";
+import * as git from "@distilled.cloud/github/git";
+import * as pulls from "@distilled.cloud/github/pulls";
+import * as repos from "@distilled.cloud/github/repos";
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { WRITE, failedAt, one, registeredTool, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
 import type { McpServer, StandardSchemaWithJSON } from "@modelcontextprotocol/server";
-import { Array as Arr, Effect, Layer, Option, Redacted, Schema, pipe } from "effect";
+import { Array as Arr, Effect, Option, Redacted, Schema, pipe } from "effect";
 import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
 import { brokerFailed, brokerResponse } from "./broker-response.ts";
@@ -61,7 +57,7 @@ const GraphqlErrors = Schema.Array(Schema.Struct({ message: Schema.String }));
 
 const GraphqlResult = Schema.Struct({ errors: Schema.optionalKey(GraphqlErrors) });
 
-const githubLayer = Layer.provideMerge(GithubProtocol, FetchHttpClient.layer);
+const githubLayer = FetchHttpClient.layer;
 
 const failedStep = (step: string): ((cause: unknown) => UpstreamFailed) =>
   failedAt(`github (${step})`);
