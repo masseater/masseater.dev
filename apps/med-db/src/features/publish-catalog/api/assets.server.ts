@@ -29,20 +29,20 @@ const LEADING_SLASH = 1;
 
 const NOTHING_COPIED = 0;
 
-type Listed = Readonly<{
-  objects: readonly Readonly<{ key: string }>[];
-  truncated: boolean;
-  cursor?: string | undefined;
-}>;
-
-type AssetMetadata = Readonly<{
-  httpMetadata: Readonly<{ contentType: string; cacheControl: string }>;
-}>;
-
 export type AssetStore = Readonly<{
   get: PageStore["get"];
-  list: (options: Readonly<{ prefix: string; cursor?: string | undefined }>) => Promise<Listed>;
-  put: (key: string, body: ArrayBuffer | string, options: AssetMetadata) => Promise<unknown>;
+  list: (options: Readonly<{ prefix: string; cursor?: string | undefined }>) => Promise<
+    Readonly<{
+      objects: readonly Readonly<{ key: string }>[];
+      truncated: boolean;
+      cursor?: string | undefined;
+    }>
+  >;
+  put: (
+    key: string,
+    body: ArrayBuffer | string,
+    options: Readonly<{ httpMetadata: Readonly<{ contentType: string; cacheControl: string }> }>,
+  ) => Promise<unknown>;
 }>;
 
 export type AssetOptions = Readonly<{ bucket: AssetStore; web: PageServer }>;
