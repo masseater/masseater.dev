@@ -1,0 +1,19 @@
+{
+  "name": "d1-query",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runs SQL against a Cloudflare D1 database of the account.",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "dependencies": {
+    "@distilled.cloud/cloudflare": "catalog:stack",
+    "@r_masseater/masseater-utils": "catalog:",
+    "effect": "catalog:stack"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "vite-plus": "catalog:stack"
+  }
+}
