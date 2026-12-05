@@ -127,6 +127,22 @@ it.effect("何も変わっていない回はトップだけを描く", () =>
   }),
 );
 
+it.effect("編集の無い回は一覧を描き直さない", () =>
+  Effect.gen(function* skipsListsWithoutEdits() {
+    const id = yield* addVideo("メドレー");
+    yield* withCatalog(publish);
+    yield* withCatalog(
+      fromCatalog((db) =>
+        db.insert(publishQueue).values({ key: `video:${id.toString()}`, expand: false }),
+      ),
+    );
+    rendered.splice(NOTHING);
+    yield* withCatalog(publish);
+
+    expect(rendered).toStrictEqual(["/", `/videos/${id.toString()}`]);
+  }),
+);
+
 it.effect("全ページに入るタグが変わった回は、資産が同じでもすべてのページを描き直す", () =>
   Effect.gen(function* republishesOnShellChange() {
     const id = yield* addVideo("メドレー");
