@@ -155,6 +155,11 @@ const buildTelemetry = Effect.gen(function* build() {
   return { app, prerendered, file };
 });
 
+const COMMAND = {
+  scope: "effect",
+  attributes: { path: "/Plover/TodosPage[app]", message: "ClickedAdd" },
+};
+
 const EVERY_VITAL = pipe(
   VITALS,
   Arr.map(() => true),
@@ -237,7 +242,7 @@ test("the framework traces a page load and a click from the browser through the 
     });
     expect(browser).toMatchObject({
       documentLoad: { service: "plover-todo" },
-      command: { scope: "effect", attributes: { path: "/TodosPage", message: "ClickedAdd" } },
+      command: COMMAND,
       apiClient: { traceId: browser.command["traceId"] },
       click: { service: "plover-todo" },
       atom: { service: "plover-todo", scope: "effect" },
