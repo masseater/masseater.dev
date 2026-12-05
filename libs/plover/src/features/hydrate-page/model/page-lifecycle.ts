@@ -5,8 +5,6 @@ import { Option, pipe } from "effect";
 
 const SCOPE = "plover/page-lifecycle";
 
-const elapsed = (): number => performance.now();
-
 type Emit = (eventName: string, attributes: Attributes) => void;
 
 const emitterOf =
@@ -21,12 +19,12 @@ const emitterOf =
   };
 
 const listen = (emit: Emit, signal: AbortSignal): void => {
-  let visibleSince = elapsed();
+  let visibleSince = performance.now();
   let visibleTotal = 0;
   document.addEventListener(
     "visibilitychange",
     () => {
-      const now = elapsed();
+      const now = performance.now();
       if (document.visibilityState === "hidden") {
         visibleTotal += now - visibleSince;
       } else {
@@ -43,7 +41,7 @@ const listen = (emit: Emit, signal: AbortSignal): void => {
     "pageshow",
     (event) => {
       if (event.persisted) {
-        visibleSince = elapsed();
+        visibleSince = performance.now();
         emit("browser.page.restored", { "browser.page.elapsed": visibleSince });
       }
     },
@@ -52,7 +50,7 @@ const listen = (emit: Emit, signal: AbortSignal): void => {
   globalThis.addEventListener(
     "pagehide",
     (event) => {
-      const now = elapsed();
+      const now = performance.now();
       let visible = visibleTotal;
       if (document.visibilityState === "visible") {
         visible += now - visibleSince;
