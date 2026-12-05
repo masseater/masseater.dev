@@ -1,12 +1,11 @@
 import type { View } from "@effect/ui";
-import type { Html, HtmlHead } from "@effect/ui/html";
+import type { Html } from "@effect/ui/html";
 import { ArticleView, CategoriesView, MainView, headingsOf } from "@masseater.dev/sloppedia";
 import type { Article } from "@masseater.dev/sloppedia";
 import { Array as Arr, Option, pipe } from "effect";
 import { AsyncResult } from "effect/reactivity";
 
 import { articleBody, findLoadedBody } from "#/entities/article/index.ts";
-import { articleHead, categoriesHead, mainHead, notFoundHead } from "#/pages/wiki/model/head.ts";
 import { AppRoute } from "#/shared/config/index.ts";
 import { wiki } from "#/shared/wiki/index.ts";
 
@@ -69,25 +68,7 @@ export const wikiPage = <Msg>({
           onSome: (article) => articleView(html, article),
         }),
       ),
-    NotFound: () => [NotFoundView({ html })],
     Unknown: () => [NotFoundView({ html })],
-  });
-
-/** @stability experimental */
-export const wikiHead = ({
-  route,
-  articles,
-}: Readonly<{ route: Route; articles: Articles }>): readonly HtmlHead.Entry[] =>
-  AppRoute.match(route, {
-    Main: () => mainHead,
-    Categories: () => categoriesHead,
-    Article: ({ params }) =>
-      Option.match(findArticle(articles, params.slug), {
-        onNone: () => notFoundHead,
-        onSome: articleHead,
-      }),
-    NotFound: () => notFoundHead,
-    Unknown: () => notFoundHead,
   });
 
 /** @stability experimental */
@@ -96,6 +77,5 @@ export const slugOf = (route: Route): Option.Option<string> =>
     Main: () => Option.none(),
     Categories: () => Option.none(),
     Article: ({ params }) => Option.some(params.slug),
-    NotFound: () => Option.none(),
     Unknown: () => Option.none(),
   });

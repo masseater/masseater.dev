@@ -2030,6 +2030,9 @@ importers:
       '@masseater.dev/og-card':
         specifier: workspace:*
         version: link:../../libs/og-card
+      '@masseater.dev/plover':
+        specifier: workspace:*
+        version: link:../../libs/plover
       '@masseater.dev/sloppedia':
         specifier: workspace:*
         version: link:../../libs/sloppedia
@@ -2055,9 +2058,6 @@ importers:
       '@masseater.dev/cloudflare-account':
         specifier: workspace:*
         version: link:../../infra/cloudflare-account
-      '@masseater.dev/start-site':
-        specifier: workspace:*
-        version: link:../../infra/start-site
       '@types/mdast':
         specifier: 'catalog:'
         version: 4.0.4
