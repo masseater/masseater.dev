@@ -48,7 +48,7 @@ const Panel = ({
   ShellMessageValue,
   "div"
 > => {
-  const body = html.div
+  const body = html.aside
     .class("bg-sidebar flex h-full w-full flex-col")
     .children(Brand(html), SidebarNav({ html, state }));
   return html.div
