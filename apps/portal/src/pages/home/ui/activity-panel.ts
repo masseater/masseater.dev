@@ -1,6 +1,6 @@
 import { Html } from "@effect/ui/html";
+import { settled, together } from "@masseater.dev/plover";
 import { Option, Schema, pipe } from "effect";
-import { AsyncResult } from "effect/reactivity";
 
 import { ReadMoney, ReadTransactions } from "#/entities/money/index.ts";
 import { ReadDecks } from "#/entities/slide/index.ts";
@@ -24,7 +24,7 @@ export const ActivityPanel = Html.component({
       query: ReadTransactions,
       args: ({ queries }) =>
         pipe(
-          AsyncResult.value(queries.money),
+          settled(queries.money),
           Option.map((overview) => ({ from: overview.period.to, to: overview.period.to })),
           Option.getOrUndefined,
         ),
@@ -42,7 +42,7 @@ export const ActivityPanel = Html.component({
     const { queries } = html;
     return Loaded({
       html,
-      result: AsyncResult.all({
+      result: together({
         overview: queries.money,
         month: queries.month,
         records: queries.records,

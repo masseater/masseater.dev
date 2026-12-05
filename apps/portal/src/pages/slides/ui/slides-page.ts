@@ -20,7 +20,7 @@ import {
   Card,
   CardHeader,
   ChipLinks,
-  Loaded,
+  LoadedList,
   Row,
   RowList,
   SearchField,
@@ -33,6 +33,8 @@ const TEXT = {
   search: "スライドを探す",
   decks: "デッキ",
   hits: "見つかったスライド",
+  noDecks: "スライドはまだありません",
+  noHits: "一致するスライドはありません",
   tags: "タグで絞る",
   all: "すべて",
   pdf: "PDF",
@@ -177,16 +179,18 @@ export const SlidesPage = Html.component({
       ),
       Option.match(keywordOf(search.keyword), {
         onNone: () =>
-          Loaded({
+          LoadedList({
             html,
             result: html.queries.decks,
+            onEmpty: () => html.p.class("text-muted-foreground text-sm").children(TEXT.noDecks),
             onSuccess: (decks) =>
               DeckList({ html, decks, tag: Option.fromUndefinedOr(search.tag) }),
           }),
         onSome: () =>
-          Loaded({
+          LoadedList({
             html,
             result: html.queries.hits,
+            onEmpty: () => html.p.class("text-muted-foreground text-sm").children(TEXT.noHits),
             onSuccess: (hits) => HitList({ html, hits }),
           }),
       }),

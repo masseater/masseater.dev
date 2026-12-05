@@ -5,7 +5,7 @@ import { Array as Arr, Schema, pipe } from "effect";
 
 import { ReadCredentials } from "#/entities/credential/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
-import { Loaded, Row, RowList, Section } from "#/shared/ui/index.ts";
+import { LoadedList, Row, RowList, Section } from "#/shared/ui/index.ts";
 
 type Kind = CredentialState["kind"];
 
@@ -71,6 +71,17 @@ const CredentialSection = <Msg>({
     children: [RowList({ html, label: TITLES[kind] }).children(rowsOf({ html, kind, states }))],
   }).key(kind);
 
+const sections = <Msg>(
+  html: Html.H<Msg>,
+  states: readonly CredentialState[],
+): HtmlElement<Msg, "div"> =>
+  html.div.class("contents").children(
+    pipe(
+      KINDS,
+      Arr.map((kind) => CredentialSection({ html, kind, states })),
+    ),
+  );
+
 /** @stability experimental */
 export const CredentialsPage = Html.component({
   name: "CredentialsPage",
@@ -83,16 +94,11 @@ export const CredentialsPage = Html.component({
   update: (step) => step.model,
   view: (html) =>
     html.div.class("grid items-start gap-5 xl:grid-cols-2").children(
-      Loaded({
+      LoadedList({
         html,
         result: html.queries.credentials,
-        onSuccess: (states) =>
-          html.div.class("contents").children(
-            pipe(
-              KINDS,
-              Arr.map((kind) => CredentialSection({ html, kind, states })),
-            ),
-          ),
+        onEmpty: () => sections(html, []),
+        onSuccess: (states) => sections(html, states),
       }),
     ),
 });
