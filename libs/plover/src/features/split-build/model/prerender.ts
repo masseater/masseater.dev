@@ -9,7 +9,6 @@ import {
   Path,
   Schema,
   String as Str,
-  Struct,
   pipe,
 } from "effect";
 import type { PlatformError, Scope } from "effect";
@@ -21,9 +20,10 @@ import type { PreviewServer } from "vite-plus";
 import { toolingCompatibility } from "#/shared/config/index.ts";
 import { Listing } from "#/shared/model/index.ts";
 
-import { accessibilityProblems } from "./accessibility.ts";
+import { audited, sampled } from "./audited-pages.ts";
+import type { Audits, Sampled } from "./audited-pages.ts";
 import { BuildError } from "./build-error.ts";
-import { checkedPage, pageProblems } from "./page-checks.ts";
+import { pageProblems } from "./page-checks.ts";
 import type { Checked } from "./page-checks.ts";
 import { PRERENDER_HEADER, PRERENDER_LIST, fileOf, linksOf, pagePath } from "./prerender-paths.ts";
 
@@ -57,7 +57,7 @@ interface Crawl {
   readonly seen: HashSet.HashSet<string>;
   readonly written: readonly string[];
   readonly checked: readonly Checked[];
-  readonly audits: HashMap.HashMap<string, readonly string[]>;
+  readonly audits: Audits;
 }
 
 const decodeListing = Schema.decodeUnknownEffect(Listing);
@@ -187,58 +187,6 @@ const written = (
   html: string,
 ): Effect.Effect<void, PlatformError.PlatformError, Files> =>
   writtenFile(target, fileOf(target.base, page), html);
-
-const audited = (page: string, html: string): Effect.Effect<Checked> =>
-  accessibilityProblems(page, html).pipe(
-    Effect.map((found) => {
-      const checked = checkedPage(page, html);
-      return { ...checked, problems: [...checked.problems, ...found] };
-    }),
-  );
-
-const AUDITS_PER_ROUTE = 5;
-
-const STATE = /<script type="application\/json" id="state">(?<json>[\s\S]*?)<\/script>/u;
-
-const ShownRoute = Schema.Struct({ _tag: Schema.String });
-
-const Shell = Schema.Struct({ "/Plover": Schema.Struct({ route: ShownRoute }) });
-
-const decodeShell = Schema.decodeUnknownOption(Schema.fromJsonString(Shell));
-
-const routeOf = (html: string): Option.Option<string> =>
-  pipe(
-    Option.fromNullishOr(STATE.exec(html)),
-    Option.flatMapNullishOr((found) => found.groups),
-    Option.flatMapNullishOr((groups) => groups["json"]),
-    Option.flatMap(decodeShell),
-    Option.map((shell) => Struct.get(shell["/Plover"].route, "_tag")),
-  );
-
-type Audits = HashMap.HashMap<string, readonly string[]>;
-
-interface Sampled {
-  readonly checked: Checked;
-  readonly audits: Audits;
-}
-
-const auditedAs = (page: string, html: string, audits: Audits): Effect.Effect<Sampled> =>
-  audited(page, html).pipe(Effect.map((checked) => ({ checked, audits })));
-
-const sampled = (audits: Audits, page: string, html: string): Effect.Effect<Sampled> =>
-  Option.match(routeOf(html), {
-    onNone: () => auditedAs(page, html, audits),
-    onSome: (route) => {
-      const done = pipe(
-        HashMap.get(audits, route),
-        Option.getOrElse((): readonly string[] => []),
-      );
-      if (Arr.length(done) >= AUDITS_PER_ROUTE) {
-        return Effect.succeed({ checked: checkedPage(page, html), audits });
-      }
-      return auditedAs(page, html, HashMap.set(audits, route, Arr.append(done, page)));
-    },
-  });
 
 const MISSING_FILE = "404.html";
 
