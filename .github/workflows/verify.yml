@@ -52,7 +52,10 @@ jobs:
           rust-cache: "false"
           sccache: "true"
           telemetry: "true"
-      - uses: masseater/ecosystems/.github/shared-actions/verify@e4489d044394d552044bea8304cf4b497ab68b82
+          cache: "true"
+          native: "true"
+          tools: ""
+      - uses: masseater/ecosystems/.github/shared-actions/verify@1f825b932e1a85233322991acd805c65b75dc358
         timeout-minutes: 30
         with:
           github-token: ${{ github.token }}
@@ -61,6 +64,7 @@ jobs:
           shard: ${{ strategy.job-index }}
           shards: ${{ strategy.job-total }}
           share: ${{ strategy.job-index == 0 }}
+          task: ci
       - if: always()
         uses: $/.github/actions/telemetry-files
         with:
@@ -80,7 +84,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     steps:
-      - uses: masseater/ecosystems/.github/shared-actions/verify-shards@e4489d044394d552044bea8304cf4b497ab68b82
+      - uses: masseater/ecosystems/.github/shared-actions/verify-shards@1f825b932e1a85233322991acd805c65b75dc358
         with:
           result: ${{ needs.shard.result }}
 
@@ -97,6 +101,12 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           native: "false"
+          cache: "true"
+          session-path: "false"
+          tools: ""
+          rust-cache: "true"
+          sccache: "false"
+          telemetry: "false"
       - run: vp run -r wake-main-red
 
   queue:
@@ -155,6 +165,12 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           native: "false"
+          cache: "true"
+          session-path: "false"
+          tools: ""
+          rust-cache: "true"
+          sccache: "false"
+          telemetry: "false"
       - run: vp run -r github-token
       - run: vp run -r private-names
         env:
@@ -183,6 +199,6 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: masseater/ecosystems/.github/shared-actions/ci-telemetry@e4489d044394d552044bea8304cf4b497ab68b82
+      - uses: masseater/ecosystems/.github/shared-actions/ci-telemetry@1f825b932e1a85233322991acd805c65b75dc358
         with:
           github-token: ${{ github.token }}

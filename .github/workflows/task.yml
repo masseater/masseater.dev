@@ -46,8 +46,16 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           native: "false"
+          cache: "true"
+          session-path: "false"
+          tools: ""
+          rust-cache: "true"
+          sccache: "false"
+          telemetry: "false"
       - if: inputs.credentials != 'root'
-        uses: masseater/ecosystems/.github/shared-actions/credentials@e4489d044394d552044bea8304cf4b497ab68b82
+        uses: masseater/ecosystems/.github/shared-actions/credentials@1f825b932e1a85233322991acd805c65b75dc358
+        with:
+          only: ""
       - if: inputs.credentials == 'github'
         run: vp run -r github-token
       - if: inputs.credentials != 'root'
@@ -73,6 +81,6 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: masseater/ecosystems/.github/shared-actions/ci-telemetry@e4489d044394d552044bea8304cf4b497ab68b82
+      - uses: masseater/ecosystems/.github/shared-actions/ci-telemetry@1f825b932e1a85233322991acd805c65b75dc358
         with:
           github-token: ${{ github.token }}
