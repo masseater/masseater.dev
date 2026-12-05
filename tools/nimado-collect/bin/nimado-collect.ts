@@ -10,6 +10,7 @@ const command = Command.make("nimado-collect").pipe(
   Command.withSubcommands([dailyCommand, pruneCommand, saveCommand]),
 );
 
-runMainWith({ serviceName: pkg.name, services: CredentialsFromEnv })(
-  Command.run(command, { version: pkg.version }),
+command.pipe(
+  Command.run({ version: pkg.version }),
+  runMainWith({ serviceName: pkg.name, services: CredentialsFromEnv }),
 );

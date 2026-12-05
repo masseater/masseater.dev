@@ -42,13 +42,13 @@ const otlp = (request: Request): Option.Option<Handled> =>
 
 const handled = (request: Request): Handled => {
   const url = new URL(request.url);
-  return Option.match(
-    Option.filter(groupsOf(PUT_ROUTE, url.pathname), () => request.method === "PUT"),
-    {
+  return groupsOf(PUT_ROUTE, url.pathname).pipe(
+    Option.filter(() => request.method === "PUT"),
+    Option.match({
       onNone: () => answer(STATUS.notFound),
       onSome: (groups) =>
         putBatch(request, groups["session"] ?? NO_PREFIX, groups["sequence"] ?? NO_PREFIX),
-    },
+    }),
   );
 };
 

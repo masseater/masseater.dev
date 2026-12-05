@@ -59,7 +59,7 @@ const mimeText = ({ data }: IDisplayData | IExecuteResult): readonly string[] =>
   pipe(
     OUTPUT_TYPES,
     Arr.flatMap(([type, language]) =>
-      Option.toArray(Option.map(Option.liftPredicate(data[type], isLines), fenced(language))),
+      Option.liftPredicate(data[type], isLines).pipe(Option.map(fenced(language)), Option.toArray),
     ),
   );
 

@@ -1,4 +1,4 @@
-import { Array as Arr, Option, pipe } from "effect";
+import { Array as Arr, Option, pipe, Number as Numeric } from "effect";
 
 import { HALF, ONE, THREE, TWO, ZERO } from "./consts.ts";
 
@@ -10,7 +10,7 @@ export type Knot = readonly [number, number];
 const NO_KNOT: Knot = [ZERO, ZERO];
 
 const clamp = (value: number, low: number, high: number): number =>
-  Math.min(high, Math.max(low, value));
+  Numeric.clamp(value, { minimum: low, maximum: high });
 
 const lerp = (from: number, to: number, ratio: number): number => from + (to - from) * ratio;
 

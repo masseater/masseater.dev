@@ -58,8 +58,10 @@ test("the lookup is made with the installation token it was given", () =>
       const seen = yield* Ref.make(Option.none<string>());
       const context = yield* Effect.context();
       const record = (authorization: Option.Option<string>): Promise<Response> =>
-        Effect.runPromiseWith(context)(
-          Effect.as(Ref.set(seen, authorization), Response.json({ fork: false })),
+        seen.pipe(
+          Ref.set(authorization),
+          Effect.as(Response.json({ fork: false })),
+          Effect.runPromiseWith(context),
         );
       network.use(
         http.get(REPOSITORY, ({ request }) =>

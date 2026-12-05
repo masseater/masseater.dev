@@ -74,7 +74,7 @@ const waitReady = (view: Window, url: string): Effect.Effect<void, CaptureError>
     if (state.ready) {
       return Effect.void;
     }
-    return Effect.andThen(Effect.sleep(POLL), waitReady(view, url));
+    return POLL.pipe(Effect.sleep, Effect.andThen(waitReady(view, url)));
   });
 
 const settle = (view: Window): Effect.Effect<number> =>

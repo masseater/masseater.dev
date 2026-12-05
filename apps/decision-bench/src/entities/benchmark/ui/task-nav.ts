@@ -31,7 +31,7 @@ const navLink = <Msg>({
     .class(
       Option.match(current, { onNone: () => LINK_CLASS.other, onSome: () => LINK_CLASS.current }),
     )
-    .attr("aria-current", Option.getOrUndefined(Option.as(current, "page")))
+    .attr("aria-current", current.pipe(Option.as("page"), Option.getOrUndefined))
     .children(text);
 };
 

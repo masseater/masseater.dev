@@ -102,9 +102,11 @@ const commitFrameOf = (recording: Recording): Option.Option<PerformanceRecord> =
     recording.entries,
     ofType(LONG_ANIMATION_FRAME),
     Arr.findFirst((entry) =>
-      Option.exists(
-        lastCommitOf(recording),
-        (at) => entry.startTime <= at && at <= entry.startTime + entry.duration,
+      Option.exists(lastCommitOf(recording), (at) =>
+        Num.between(at, {
+          minimum: entry.startTime,
+          maximum: entry.startTime + entry.duration,
+        }),
       ),
     ),
   );
@@ -131,7 +133,7 @@ const intervalsUntilDrawn = (recording: Recording): readonly number[] => {
   );
   return pipe(
     recording.frames,
-    Arr.filter((time) => time >= firstInput && time <= lastFrame),
+    Arr.filter((time) => Num.between(time, { minimum: firstInput, maximum: lastFrame })),
     intervalsOf,
   );
 };

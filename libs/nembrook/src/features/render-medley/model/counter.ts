@@ -1,4 +1,4 @@
-import { Array as Arr, Option, Order, pipe } from "effect";
+import { Array as Arr, Option, Order, pipe, Number as Num } from "effect";
 
 import { STEPS_PER_BAR, pitchClass } from "#/entities/song/index.ts";
 
@@ -112,12 +112,20 @@ const octaveOf = (notes: readonly Span[], melody: readonly Placed[]): number => 
     notes,
     Arr.map((note) => note.pitch),
   );
+  const lowest = Arr.match(pitches, {
+    onEmpty: () => Number.POSITIVE_INFINITY,
+    onNonEmpty: Arr.min(Num.Order),
+  });
+  const highest = Arr.match(pitches, {
+    onEmpty: () => Number.NEGATIVE_INFINITY,
+    onNonEmpty: Arr.max(Num.Order),
+  });
   return pipe(
     OCTAVES,
     Arr.map((offset) => ({
       offset,
-      low: Math.min(...pitches) + offset,
-      high: Math.max(...pitches) + offset,
+      low: lowest + offset,
+      high: highest + offset,
       distance: Math.abs(guestMean + offset - leadMean),
     })),
     Arr.filter((choice) => choice.low >= LOWEST && choice.high <= HIGHEST),

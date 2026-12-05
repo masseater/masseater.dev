@@ -1,3 +1,5 @@
+import { Number as Numeric } from "effect";
+
 import { Branch } from "#/shared/lib/branch.ts";
 import { ONE, TAU, ZERO } from "#/shared/lib/consts.ts";
 import { Num } from "#/shared/lib/num.ts";
@@ -63,7 +65,7 @@ const settled = (dt: number, out: Vec): Vec => {
   );
 };
 
-const outside = (dt: number): boolean => dt < ZERO || dt > PURU.end;
+const outside = (dt: number): boolean => !Numeric.between(dt, { minimum: ZERO, maximum: PURU.end });
 
 const puruXY = (dt: number, out: Vec): Vec => {
   if (outside(dt)) {

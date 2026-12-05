@@ -11,7 +11,7 @@ import { expiredVersions } from "./versions.ts";
 const pruneVersions = Effect.fn("data.prune")(function* pruneOld() {
   const accountId = yield* Config.String("CLOUDFLARE_ACCOUNT_ID");
   const now = yield* DateTime.now;
-  const cutoff = DateTime.formatIso(DateTime.subtract(now, { days: YOUTUBE_RETENTION_DAYS }));
+  const cutoff = now.pipe(DateTime.subtract({ days: YOUTUBE_RETENTION_DAYS }), DateTime.formatIso);
   const versions = yield* Stream.runCollect(
     listBetaWorkerVersions.items({ accountId, workerId: DATA_WORKER }),
   );

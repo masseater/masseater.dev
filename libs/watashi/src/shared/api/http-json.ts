@@ -1,4 +1,4 @@
-import { Effect, String as Str } from "effect";
+import { Effect, String as Str, Number as Num } from "effect";
 import type { Schema } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
@@ -34,7 +34,7 @@ const unexpected =
 export const okBody =
   <Shape extends Decodable>(expected: Expect<Shape>) =>
   (response: HttpClientResponse.HttpClientResponse): Effect.Effect<Shape["Type"], JsonError> => {
-    if (response.status >= OK_FIRST && response.status <= OK_LAST) {
+    if (Num.between(response.status, { minimum: OK_FIRST, maximum: OK_LAST })) {
       return HttpClientResponse.schemaBodyJson(expected.schema)(response);
     }
     return unexpected(expected.url)(response);

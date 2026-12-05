@@ -70,12 +70,17 @@ const answered =
     return Option.match(held.get(), {
       onNone: () => Effect.void,
       onSome: ([song, session]) =>
-        Effect.map(Effect.orDie(renderPart(song, session, ask.key)), (stem) => {
-          reply({ key: ask.key, stem, logged: log.taken() }, [
-            stem.data.buffer,
-            stem.segments.buffer,
-          ]);
-        }),
+        renderPart(song, session, ask.key).pipe(
+          Effect.orDie,
+          Effect.flatMap((stem) =>
+            Effect.sync(() => {
+              reply({ key: ask.key, stem, logged: log.taken() }, [
+                stem.data.buffer,
+                stem.segments.buffer,
+              ]);
+            }),
+          ),
+        ),
     });
   };
 

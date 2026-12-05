@@ -57,7 +57,10 @@ const keptOf = (query: URLSearchParams): Readonly<Record<string, string>> =>
   pipe(
     KEPT_QUERY,
     Arr.flatMap((key) =>
-      Arr.fromOption(Option.map(textOf(query, key), (value) => [key, value] as const)),
+      textOf(query, key).pipe(
+        Option.map((value) => [key, value] as const),
+        Arr.fromOption,
+      ),
     ),
     Rec.fromEntries,
   );

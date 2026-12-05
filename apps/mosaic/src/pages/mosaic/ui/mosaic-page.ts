@@ -31,11 +31,12 @@ const MosaicPageNoDeps = Html.component({
     visit: {
       queryMany: LoadVisit,
       args: ({ props }) =>
-        Option.toArray(
-          Option.map(Option.fromUndefinedOr(props.route.search.seed), (seed) => ({
+        Option.fromUndefinedOr(props.route.search.seed).pipe(
+          Option.map((seed) => ({
             slug: props.route.params.slug,
             seed,
           })),
+          Option.toArray,
         ),
     },
     tiles: {

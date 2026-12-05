@@ -1,4 +1,4 @@
-import { Array as Arr, Option, pipe } from "effect";
+import { Array as Arr, Option, pipe, Number as Num } from "effect";
 
 import type { Note, NoteEvent, Session, Track } from "#/entities/song/index.ts";
 import { clamp } from "#/shared/lib/math.ts";
@@ -77,17 +77,15 @@ const rangeOf = (tracks: readonly Track[], single: boolean): Option.Option<Span>
   if (!Arr.isReadonlyArrayNonEmpty(spans)) {
     return Option.none();
   }
-  const low = Math.min(
-    ...pipe(
-      spans,
-      Arr.map((span) => span.low),
-    ),
+  const low = pipe(
+    spans,
+    Arr.map((span) => span.low),
+    Arr.min(Num.Order),
   );
-  const high = Math.max(
-    ...pipe(
-      spans,
-      Arr.map((span) => span.high),
-    ),
+  const high = pipe(
+    spans,
+    Arr.map((span) => span.high),
+    Arr.max(Num.Order),
   );
   return Option.some(padded({ low, high }));
 };

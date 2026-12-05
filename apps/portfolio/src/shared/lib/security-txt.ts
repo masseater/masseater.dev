@@ -13,7 +13,7 @@ const securityTxtLines = (expires: DateTime.Utc): readonly string[] => [
 ];
 
 const securityTxtOn = (now: DateTime.Utc): Response => {
-  const lines = securityTxtLines(DateTime.add(now, VALID_FOR));
+  const lines = now.pipe(DateTime.add(VALID_FOR), securityTxtLines);
   return new Response(Arr.join(lines, "\n"), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });

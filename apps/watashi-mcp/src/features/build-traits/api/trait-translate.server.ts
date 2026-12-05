@@ -49,7 +49,10 @@ const pendingOf = (traits: readonly TraitState[], rows: JaRows): readonly Pendin
     Arr.filter(isActive),
     Arr.filter((trait) => Option.isNone(japaneseOf(rows)(trait))),
     Arr.flatMap((trait) =>
-      Option.toArray(Option.map(idOf(trait), (id): Pending => ({ id, trait }))),
+      idOf(trait).pipe(
+        Option.map((id): Pending => ({ id, trait })),
+        Option.toArray,
+      ),
     ),
   );
 

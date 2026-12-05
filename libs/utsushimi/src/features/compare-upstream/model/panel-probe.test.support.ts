@@ -130,10 +130,14 @@ const listed = (view: Window): Effect.Effect<boolean> =>
   );
 
 const waitListed = (view: Window): Effect.Effect<boolean> =>
-  Effect.repeat(Effect.andThen(Effect.sleep(POLL), listed(view)), {
-    until: (shown) => shown,
-    times: TRIES,
-  });
+  POLL.pipe(
+    Effect.sleep,
+    Effect.andThen(listed(view)),
+    Effect.repeat({
+      until: (shown) => shown,
+      times: TRIES,
+    }),
+  );
 
 const shoot = (
   url: string,

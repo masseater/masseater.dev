@@ -214,7 +214,8 @@ const command = Command.make(
 );
 
 export const runWorkersTraces = (): void => {
-  runMainWith({ serviceName: "workers-traces", services: CredentialsFromEnv })(
-    Command.run(command, { version: packageJson.version }),
+  command.pipe(
+    Command.run({ version: packageJson.version }),
+    runMainWith({ serviceName: "workers-traces", services: CredentialsFromEnv }),
   );
 };

@@ -1,4 +1,4 @@
-import { Array as Arr, Record as Rec, pipe } from "effect";
+import { Array as Arr, Record as Rec, pipe, Number as Num } from "effect";
 
 import { SPECS, TICK } from "./spec.ts";
 import type { Burst, Source } from "./spec.ts";
@@ -7,7 +7,7 @@ const NONE = 0;
 const LONGEST = pipe(
   Rec.values(SPECS),
   Arr.map(({ life }) => life),
-  (lives) => Math.max(...lives),
+  Arr.match({ onEmpty: () => Number.NEGATIVE_INFINITY, onNonEmpty: Arr.max(Num.Order) }),
 );
 
 const alive = ({ kind, age }: Burst): boolean => age >= NONE && age < SPECS[kind].life;

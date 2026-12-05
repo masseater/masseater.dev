@@ -36,17 +36,12 @@ export class RunExtract extends Command.Service<RunExtract>()("run-extract/RunEx
             Effect.provideService(HttpClient.HttpClient, client),
           );
           const context = yield* apiKey.pipe(Redacted.value, openRouterWithKey, Layer.build);
-          const [elapsed, { values, costUsd }] = yield* Effect.provideContext(
-            Effect.timed(
-              extract({
-                image: bytes,
-                fields: INVOICE_FIELDS,
-                method: found.method,
-                model: found.model,
-              }),
-            ),
-            context,
-          );
+          const [elapsed, { values, costUsd }] = yield* extract({
+            image: bytes,
+            fields: INVOICE_FIELDS,
+            method: found.method,
+            model: found.model,
+          }).pipe(Effect.timed, Effect.provideContext(context));
           return linesOf({ values, costUsd, seconds: Duration.toSeconds(elapsed) });
         }).pipe(
           Effect.scoped,

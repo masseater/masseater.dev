@@ -51,8 +51,10 @@ const widest = (levels: readonly number[]): number =>
     Option.getOrElse(() => ARRANGE.least),
   );
 
+const capped = (levels: readonly number[]): number => Math.min(ARRANGE.preferred, widest(levels));
+
 export const fittedScale = (levels: readonly number[]): number =>
-  Math.max(narrowest(levels), Math.min(ARRANGE.preferred, widest(levels)));
+  Math.max(narrowest(levels), capped(levels));
 
 export const withinLevels =
   (levels: readonly number[]) =>

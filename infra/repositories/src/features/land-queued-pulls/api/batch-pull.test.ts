@@ -42,8 +42,10 @@ test("a batch that cannot start lands nothing and leaves the pull requests to be
       const routes = yield* Ref.make<readonly string[]>([]);
       const context = yield* Effect.context();
       const recorded = (route: string, response: Response): Promise<Response> =>
-        Effect.runPromiseWith(context)(
-          Ref.update(routes, Arr.append(route)).pipe(Effect.as(response)),
+        routes.pipe(
+          Ref.update(Arr.append(route)),
+          Effect.as(response),
+          Effect.runPromiseWith(context),
         );
       network.use(
         http.delete(`${API}${BATCH_REF}`, () =>

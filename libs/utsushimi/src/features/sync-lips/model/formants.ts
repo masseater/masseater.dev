@@ -1,4 +1,4 @@
-import { Array as Arr, Function as Fn, Option, pipe } from "effect";
+import { Array as Arr, Function as Fn, Option, pipe, Number as Numeric } from "effect";
 
 import { ONE, TAU, ZERO } from "#/shared/lib/consts.ts";
 
@@ -38,7 +38,10 @@ export const formantPeaks: {
 });
 
 const fitsSecond = (frequency: number, first: number): boolean =>
-  frequency >= Math.max(first + SECOND.gap, SECOND.floor) && frequency <= SECOND.ceiling;
+  Numeric.between(frequency, {
+    minimum: Math.max(first + SECOND.gap, SECOND.floor),
+    maximum: SECOND.ceiling,
+  });
 
 const strongest = (found: Option.Option<Peak>, candidate: Peak): Option.Option<Peak> => {
   if (Option.isSome(found) && found.value[ONE] >= candidate[ONE]) {

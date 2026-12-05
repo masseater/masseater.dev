@@ -1,5 +1,5 @@
 import { Command } from "@effect/ui";
-import { Array as Arr, Option, String as Str, pipe } from "effect";
+import { Array as Arr, Option, String as Str, pipe, Number as Num } from "effect";
 
 import { addProject, patchProject } from "#/entities/project/index.ts";
 import { StopPlayback } from "#/features/preview-audio/index.ts";
@@ -39,7 +39,7 @@ const changedBpm = NembrookDef.update("ChangedBpm", (step) => {
   const bpm = Math.round(Number(step.model.bpm));
   const project = currentProject({ projects: step.queries.projects, id: step.model.project });
   const settled = step.evolve({ typingBpm: false });
-  if (Option.isNone(project) || !(bpm >= BPM.least && bpm <= BPM.most)) {
+  if (Option.isNone(project) || !Num.between(bpm, { minimum: BPM.least, maximum: BPM.most })) {
     return settled;
   }
   const write = patchProject({ id: project.value.id, patch: { bpm } });

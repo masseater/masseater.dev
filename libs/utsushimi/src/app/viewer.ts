@@ -39,8 +39,11 @@ const run = Effect.fn("startViewer")(function* run(search: string) {
   const { canvas, renderer } = yield* surfaceOf();
   const random = yield* Random.Random;
   const staged = Stage.stage(avatar, { query, renderer, draw: () => random.nextDoubleUnsafe() });
-  const puppet = yield* Effect.mapError(Effect.fromOption(staged.puppet), () =>
-    ViewerError.make({ reason: `the model ${query.model} has no key eyes, key mouth or masks` }),
+  const puppet = yield* staged.puppet.pipe(
+    Effect.fromOption,
+    Effect.mapError(() =>
+      ViewerError.make({ reason: `the model ${query.model} has no key eyes, key mouth or masks` }),
+    ),
   );
   const { senses, panel } = yield* Console.open(staged, { avatar, puppet, query, canvas });
   Loop.begin(query, { director: staged.director, puppet, senses, panel });
@@ -63,10 +66,11 @@ const randomOf = (draw: () => number): Random.Random => ({
 });
 
 export const startViewer = (start: ViewerStart): Promise<void> =>
-  launch(
-    Option.match(Option.fromNullishOr(start.draw), {
+  Option.fromNullishOr(start.draw).pipe(
+    Option.match({
       onNone: () => run(start.search),
       onSome: (draw) =>
         pipe(run(start.search), Effect.provideService(Random.Random, randomOf(draw))),
     }),
+    launch,
   );

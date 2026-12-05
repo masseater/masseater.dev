@@ -165,7 +165,11 @@ const lookup =
 const createSlots = (): Slots => {
   const map = MutableHashMap.empty<string, readonly [HTMLImageElement, Slot]>();
   return {
-    get: (image) => Option.map(MutableHashMap.get(map, image.src), ([, slot]) => slot),
+    get: (image) =>
+      map.pipe(
+        MutableHashMap.get(image.src),
+        Option.map(([, slot]) => slot),
+      ),
     set: (image, slot): void => {
       MutableHashMap.set(map, image.src, [image, slot]);
     },

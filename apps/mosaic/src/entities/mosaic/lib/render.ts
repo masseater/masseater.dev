@@ -1,3 +1,5 @@
+import { Number as Num } from "effect";
+
 import { CELL_HEIGHT, CELL_WIDTH } from "./camera.ts";
 import { planImages, planOutlines } from "./plan.ts";
 import type { Outline, Source, Span } from "./plan.ts";
@@ -42,7 +44,7 @@ const paint = (frame: Frame, image: HTMLImageElement, span: Span): void => {
 };
 
 const revealed = (frame: Frame): number =>
-  Math.min(LANDED, Math.max(HIDDEN, (frame.now - frame.scene.reveal) / FADE_MS));
+  Num.clamp((frame.now - frame.scene.reveal) / FADE_MS, { minimum: HIDDEN, maximum: LANDED });
 
 const drawMosaic = (frame: Frame): void => {
   frame.context.globalAlpha = revealed(frame);

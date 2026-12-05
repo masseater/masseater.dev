@@ -132,7 +132,10 @@ export const outcomeOfReported = (reported: Reported): Outcome =>
     Match.when("answered", (): Outcome => ({ _tag: "Answered", isError: false, text: "" })),
     Match.when("timeout", (): Outcome => ({ _tag: "TimedOut" })),
     Match.when("error", () =>
-      outcomeOfMessage(Option.getOrElse(Option.fromNullishOr(reported.message), () => "")),
+      Option.fromNullishOr(reported.message).pipe(
+        Option.getOrElse(() => ""),
+        outcomeOfMessage,
+      ),
     ),
     Match.exhaustive,
   );

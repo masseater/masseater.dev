@@ -87,7 +87,7 @@ const wire =
       }
       parts.senses.stopMic();
     });
-    Effect.runFork(Effect.repeat(meter(parts, view.root), EVERY));
+    meter(parts, view.root).pipe(Effect.repeat(EVERY), Effect.runFork);
   };
 
 const gesture: Effect.Effect<string> = Effect.callback<string>((resume) => {

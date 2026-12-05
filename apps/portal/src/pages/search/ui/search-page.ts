@@ -23,7 +23,10 @@ const keywordOf = (keyword: string | undefined): Option.Option<string> =>
   Option.filter(Option.fromUndefinedOr(keyword), Str.isNonEmpty);
 
 const argsOf = (keyword: string | undefined): { keyword: string } | undefined =>
-  Option.getOrUndefined(Option.map(keywordOf(keyword), (word) => ({ keyword: word })));
+  keywordOf(keyword).pipe(
+    Option.map((word) => ({ keyword: word })),
+    Option.getOrUndefined,
+  );
 
 const countMeta = (count: number): Option.Option<string> => Option.some(`${String(count)} 件`);
 
