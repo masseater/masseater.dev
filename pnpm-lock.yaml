@@ -2480,9 +2480,6 @@ importers:
       '@distilled.cloud/cloudflare':
         specifier: catalog:stack
         version: 1.0.0-rc.20(effect@4.2.0)
-      '@masseater.dev/exposure-protocol':
-        specifier: workspace:*
-        version: link:../../libs/exposure-protocol
       '@masseater.dev/owner-stack':
         specifier: workspace:*
         version: link:../../libs/owner-stack
