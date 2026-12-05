@@ -18,6 +18,14 @@ const site = effectUiSiteConfig({
 export default mergeConfig(
   { ...site, test: { include: ["src/**/*.test.ts"] } },
   defineConfig({
+    msch: {
+      fallow: {
+        ignoreExports: [
+          { file: "src/entities/song/model/catalog/*/work.ts", exports: ["work"] },
+          { file: "src/entities/song/model/catalog/*/plugins/*.ts", exports: ["plugin"] },
+        ],
+      },
+    },
     plugins: [
       fumx(),
       siteOgImage({

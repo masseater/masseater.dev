@@ -7,7 +7,7 @@ import { revealed } from "#/shared/lib/revealed.ts";
 import { ListMessage } from "#/shared/model/index.ts";
 
 import { KeywordFilter } from "./keyword-form.ts";
-import { Loaded } from "./loaded.ts";
+import { LoadedList } from "./loaded.ts";
 import { MoreRows } from "./more-rows.ts";
 
 /** @stability experimental */
@@ -41,7 +41,7 @@ export const ListResults = <Item, Failure>(
   html: Html.H<ListMsg>,
   { result, filter, shown, render }: Omit<Listed<Item, Failure>, "label" | "keyword">,
 ): View.Content<ListMsg> =>
-  Loaded(html, {
+  LoadedList(html, {
     result,
     shown: (items): HtmlElement<ListMsg, "div"> => {
       const revealedRows = revealed(filter(items), shown);

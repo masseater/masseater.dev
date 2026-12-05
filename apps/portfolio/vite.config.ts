@@ -16,6 +16,7 @@ const OG_TITLE = 'property="og:title"';
 
 export default defineConfig({
   msch: {
+    fallow: { ignoreDependencies: ["@r_masseater/workers-tracing"] },
     devDependencies: {
       "alchemy は Worker を Vite を通さずに束ねるので、同じ束ね方の Worker が起動することを Miniflare で確かめる":
         { dependencies: ["miniflare"] },

@@ -1,7 +1,7 @@
 import { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { together } from "@masseater.dev/plover";
 import { Schema } from "effect";
-import { AsyncResult } from "effect/reactivity";
 
 import { ReadCredentials } from "#/entities/credential/index.ts";
 import { ReadMoney, SIGNED_YEN, YEN } from "#/entities/money/index.ts";
@@ -77,7 +77,7 @@ export const HomeStats = Html.component({
   view: (html) =>
     Loaded({
       html,
-      result: AsyncResult.all({
+      result: together({
         overview: html.queries.money,
         records: html.queries.records,
         sessions: html.queries.sessions,
