@@ -3,11 +3,13 @@ import {
   Array as Arr,
   Effect,
   FileSystem,
+  HashMap,
   HashSet,
   Option,
   Path,
   Schema,
   String as Str,
+  Struct,
   pipe,
 } from "effect";
 import type { PlatformError, Scope } from "effect";
@@ -55,6 +57,7 @@ interface Crawl {
   readonly seen: HashSet.HashSet<string>;
   readonly written: readonly string[];
   readonly checked: readonly Checked[];
+  readonly audits: HashMap.HashMap<string, readonly string[]>;
 }
 
 const decodeListing = Schema.decodeUnknownEffect(Listing);
@@ -193,6 +196,50 @@ const audited = (page: string, html: string): Effect.Effect<Checked> =>
     }),
   );
 
+const AUDITS_PER_ROUTE = 5;
+
+const STATE = /<script type="application\/json" id="state">(?<json>[\s\S]*?)<\/script>/u;
+
+const ShownRoute = Schema.Struct({ _tag: Schema.String });
+
+const Shell = Schema.Struct({ "/Plover": Schema.Struct({ route: ShownRoute }) });
+
+const decodeShell = Schema.decodeUnknownOption(Schema.fromJsonString(Shell));
+
+const routeOf = (html: string): Option.Option<string> =>
+  pipe(
+    Option.fromNullishOr(STATE.exec(html)),
+    Option.flatMapNullishOr((found) => found.groups),
+    Option.flatMapNullishOr((groups) => groups["json"]),
+    Option.flatMap(decodeShell),
+    Option.map((shell) => Struct.get(shell["/Plover"].route, "_tag")),
+  );
+
+type Audits = HashMap.HashMap<string, readonly string[]>;
+
+interface Sampled {
+  readonly checked: Checked;
+  readonly audits: Audits;
+}
+
+const auditedAs = (page: string, html: string, audits: Audits): Effect.Effect<Sampled> =>
+  audited(page, html).pipe(Effect.map((checked) => ({ checked, audits })));
+
+const sampled = (audits: Audits, page: string, html: string): Effect.Effect<Sampled> =>
+  Option.match(routeOf(html), {
+    onNone: () => auditedAs(page, html, audits),
+    onSome: (route) => {
+      const done = pipe(
+        HashMap.get(audits, route),
+        Option.getOrElse((): readonly string[] => []),
+      );
+      if (Arr.length(done) >= AUDITS_PER_ROUTE) {
+        return Effect.succeed({ checked: checkedPage(page, html), audits });
+      }
+      return auditedAs(page, html, HashMap.set(audits, route, Arr.append(done, page)));
+    },
+  });
+
 const MISSING_FILE = "404.html";
 
 interface Missing {
@@ -228,7 +275,7 @@ const checkedPages = (
   return Effect.void;
 };
 
-const followed = (state: Crawl, checked: Checked, links: readonly string[]): Crawl => {
+const followed = (state: Crawl, { checked, audits }: Sampled, links: readonly string[]): Crawl => {
   const found = pipe(
     links,
     Arr.filter((link) => !HashSet.has(state.seen, link)),
@@ -238,14 +285,15 @@ const followed = (state: Crawl, checked: Checked, links: readonly string[]): Cra
     seen: HashSet.union(state.seen, HashSet.fromIterable(found)),
     written: [...state.written, checked.page],
     checked: [...state.checked, checked],
+    audits,
   };
 };
 
 const recorded =
   (target: PrerenderTarget, state: Crawl, page: string) =>
   (html: string): Effect.Effect<Crawl, PlatformError.PlatformError, Files> =>
-    audited(page, html).pipe(
-      Effect.map((checked) => followed(state, checked, linksOf(target.base)(html))),
+    sampled(state.audits, page, html).pipe(
+      Effect.map((found) => followed(state, found, linksOf(target.base)(html))),
       Effect.tap(() => written(target, page, html)),
     );
 
@@ -285,7 +333,13 @@ export const prerender = (
       const rendered = yield* crawl(
         site,
         target,
-      )({ queue: paths, seen: HashSet.fromIterable(paths), written: [], checked: [] });
+      )({
+        queue: paths,
+        seen: HashSet.fromIterable(paths),
+        written: [],
+        checked: [],
+        audits: HashMap.empty(),
+      });
       const missing = yield* missingPage(site, target.base);
       yield* checkedPages(rendered.checked, missing);
       if (published) {

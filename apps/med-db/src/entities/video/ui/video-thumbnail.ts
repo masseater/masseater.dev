@@ -4,6 +4,8 @@ import { Option, pipe } from "effect";
 
 const PLAY_MARK = "▶";
 
+const SIZE = { width: 320, height: 180 } as const;
+
 const LOADING = {
   lcp: { loading: "eager", fetchpriority: "high" },
   lazy: { loading: "lazy", fetchpriority: "auto" },
@@ -27,6 +29,7 @@ export const VideoThumbnail = <Msg>(
         .attrs({
           src: url,
           alt: "",
+          ...SIZE,
           ...LOADING[priority],
           decoding: "async",
           referrerpolicy: "no-referrer",
