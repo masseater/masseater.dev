@@ -280,5 +280,9 @@ export default defineConfig({
   msch: {
     workspaceAgentsMd: true,
     comments: { allow: ["(?:note|pass|text|glyphs|dispatch):", "^app-html$"] },
+    dependencies: {
+      "lapse() in every Vitest workspace exports spans through the OpenTelemetry Node SDK, an optional peer of masseater-utils":
+        { use: ["instrumentation"] },
+    },
   },
 });
