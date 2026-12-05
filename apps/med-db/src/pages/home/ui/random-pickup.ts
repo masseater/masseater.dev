@@ -6,10 +6,8 @@ import { buttonVariants } from "@r_masseater/masseater-utils/ui/button-variants"
 import { Option, pipe } from "effect";
 
 import type { Pickup } from "#/entities/catalog/index.ts";
-import { VideoList } from "#/entities/video/index.ts";
+import { VideoRow } from "#/entities/video/index.ts";
 import { SectionHeading } from "#/shared/ui/index.ts";
-
-import { PickedSongs } from "./picked-songs.ts";
 
 const TITLE = "ランダムピックアップ";
 
@@ -35,9 +33,9 @@ export const RandomPickup = <Msg>(
   html: Html.H<Msg>,
   { drawn, reached, redraw }: PickupOptions<Msg>,
 ): HtmlElement<Msg, "section"> => {
-  const { videos, songs } = pipe(
+  const { videos } = pipe(
     drawn,
-    Option.getOrElse((): Pickup => ({ videos: [], songs: [] })),
+    Option.getOrElse((): Pickup => ({ videos: [] })),
   );
   const button = html.button
     .class(buttonVariants({ variant: "outline" }))
@@ -48,7 +46,7 @@ export const RandomPickup = <Msg>(
     .class("flex items-center justify-between gap-4")
     .children(SectionHeading(html, { title: TITLE }), button);
   return html.section
-    .class("flex min-h-80 flex-col gap-4")
+    .class("flex min-h-64 flex-col gap-4")
     .onMount(NearEnd().pipe(Mount.map(() => reached)))
-    .children(header, VideoList(html, { videos, describe: posted }), PickedSongs(html, songs));
+    .children(header, VideoRow(html, { videos, describe: posted }));
 };

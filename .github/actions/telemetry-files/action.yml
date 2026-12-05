@@ -2,8 +2,8 @@ name: telemetry-files
 description: Record the processes that are still alive and what each one waits on, stop the OpenTelemetry Collector that setup started, and keep its files and the run summary of vp as an artifact of this job
 inputs:
   suffix:
+    required: true
     description: Appended to the artifact name, so that jobs of one matrix keep separate artifacts
-    default: ""
 runs:
   using: composite
   steps:

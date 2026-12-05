@@ -89,7 +89,7 @@ export const writeObjects = Effect.fn("publish.bucket.write")(function* writeObj
 });
 
 export const readText = Effect.fn("publish.bucket.read")(function* readText(
-  bucket: PageStore,
+  bucket: Pick<PageStore, "get">,
   path: string,
 ) {
   const found = yield* Effect.promise(() => bucket.get(path));

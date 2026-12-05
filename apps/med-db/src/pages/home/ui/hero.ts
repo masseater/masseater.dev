@@ -16,7 +16,7 @@ const CONTROL = {
 const CHIP =
   "bg-background/70 hover:border-primary rounded-full border px-4 py-1.5 text-sm font-bold backdrop-blur transition-colors";
 
-const SEARCH_LABEL = "曲・メドレー・担当者の名前";
+const SEARCH_LABEL = "曲・メドレー・担当者";
 
 /** @stability experimental */
 export type Stats = Readonly<{ videos: number; songs: number; parts: number; people: number }>;
@@ -69,7 +69,7 @@ const panel = <Msg>(html: Html.H<Msg>, stats: Option.Option<Stats>): HtmlElement
   });
   return html.div
     .class(
-      "bg-screen/60 flex w-full max-w-3xl flex-col items-center gap-5 rounded-xl px-4 py-8 text-center backdrop-blur-sm sm:px-8",
+      "bg-screen/60 flex w-full max-w-3xl flex-col items-center gap-5 px-4 py-8 text-center backdrop-blur-sm sm:rounded-xl sm:px-8",
     )
     .children(
       html.h1
@@ -115,7 +115,7 @@ export const Hero = <Msg>(
   options: HeroOptions<Msg>,
 ): HtmlElement<Msg, "section"> => {
   const center = html.div
-    .class("relative flex justify-center px-4 py-14 sm:py-20")
+    .class("relative flex justify-center py-10 sm:px-4 sm:py-20")
     .children(panel(html, options.stats));
   const screen = html.div.class("relative").children(Danmaku(html, options), center);
   return html.section

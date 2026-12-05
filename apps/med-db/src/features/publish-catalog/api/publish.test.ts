@@ -1,7 +1,7 @@
 import { beforeEach, expect, it } from "@effect/vitest";
 import { makeR2 } from "@masseater.dev/d1-test";
 import { eq } from "drizzle-orm";
-import { Array as Arr, Effect, Option } from "effect";
+import { Array as Arr, Boolean as Bool, Effect, Option, String as Str, pipe } from "effect";
 
 import { fromCatalog } from "#/shared/db/index.server.ts";
 import { resetDatabase, withCatalog } from "#/shared/db/index.test.support.ts";
@@ -18,10 +18,25 @@ const SHELL = '<script src="/assets/app-1.js"></script>';
 
 const shells: string[] = [SHELL];
 
+const STYLE = '<link rel="stylesheet" href="/assets/index-1.css">';
+
+const FONT = "/assets/font-1.woff2";
+
+const assetBody = (pathname: string): string =>
+  Bool.match(Str.endsWith(".css")(pathname), {
+    onTrue: () => `@font-face{src:url(${FONT})}`,
+    onFalse: () => `asset ${pathname}`,
+  });
+
 const web: PageServer = {
   fetch: (request) => {
     const { pathname } = new URL(request.url);
     rendered.push(pathname);
+    if (Str.startsWith("/assets/")(pathname)) {
+      return Promise.resolve(
+        new Response(assetBody(pathname), { headers: { "content-type": "text/css" } }),
+      );
+    }
     const body = `<!doctype html><html><head>${Arr.join(shells, "")}<title>${pathname}</title></head></html>`;
     return Promise.resolve(new Response(body, { headers: { "content-type": "text/html" } }));
   },
@@ -154,6 +169,41 @@ it.effect("全ページに入るタグが変わった回は、資産が同じで
     yield* withCatalog(publish);
 
     expect(rendered).toContain(`/videos/${id.toString()}`);
+  }),
+);
+
+const storedKeys = pages.bucket.pipe(
+  Effect.flatMap((bucket) => Effect.promise(() => bucket.list({ prefix: "assets/" }))),
+  Effect.map(({ objects }) =>
+    pipe(
+      objects,
+      Arr.map((object) => object.key),
+    ),
+  ),
+);
+
+it.effect("トップが読む資産と CSS が読むフォントを R2 に写し、次のデプロイ後も残す", () =>
+  Effect.gen(function* keepsAssets() {
+    shells.push(STYLE);
+    yield* withCatalog(publish);
+    shells.splice(NOTHING, shells.length, '<script src="/assets/app-2.js"></script>', STYLE);
+    yield* withCatalog(publish);
+    const keys = yield* storedKeys;
+
+    expect(new Set(keys)).toStrictEqual(
+      new Set(["assets/app-1.js", "assets/app-2.js", "assets/font-1.woff2", "assets/index-1.css"]),
+    );
+  }),
+);
+
+it.effect("写した資産は次の回で取り直さない", () =>
+  Effect.gen(function* copiesOnce() {
+    shells.push(STYLE);
+    yield* withCatalog(publish);
+    rendered.splice(NOTHING);
+    yield* withCatalog(publish);
+
+    expect(rendered).toStrictEqual(["/"]);
   }),
 );
 
