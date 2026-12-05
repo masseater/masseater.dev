@@ -1,5 +1,7 @@
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 
+import { copyAssets } from "./assets.server.ts";
+import type { AssetStore } from "./assets.server.ts";
 import { readText, writeObjects } from "./bucket.server.ts";
 import type { PageStore, Published } from "./bucket.server.ts";
 import { queueDependents, queueEverything, settleBatch, takeBatch } from "./queue.server.ts";
@@ -27,7 +29,7 @@ const ROBOTS: Published = {
 };
 
 export type PublishOptions = Readonly<{
-  bucket: PageStore;
+  bucket: PageStore & AssetStore;
   web: PageServer;
 }>;
 
@@ -107,11 +109,12 @@ export const publishCatalog = Effect.fn("publish.catalog")(function* publishCata
   options: PublishOptions,
 ) {
   const home = yield* renderPage(options.web, HOME_PATH);
+  const assets = yield* copyAssets(options, markerOf(home));
   const refreshed = yield* refreshTemplate(options, home);
   const batch = yield* takeBatch(BATCH_LIMIT);
   if (Arr.isReadonlyArrayEmpty(batch.texts)) {
-    return { refreshed, ...NOTHING_WRITTEN };
+    return { refreshed, assets, ...NOTHING_WRITTEN };
   }
   const summary = yield* publishBatch(options, { batch, home, refreshed });
-  return { refreshed, ...summary };
+  return { refreshed, assets, ...summary };
 });
