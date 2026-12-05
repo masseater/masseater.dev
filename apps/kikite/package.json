@@ -17,6 +17,7 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "scheduler": "catalog:",
+    "srvx": "catalog:",
     "tailwindcss": "catalog:stack",
     "tw-animate-css": "catalog:"
   },
