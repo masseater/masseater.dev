@@ -16,7 +16,7 @@ const VersionPage = Schema.Struct({
 
 export type WorkerVersion = Readonly<{ id: string; createdOn: string }>;
 
-type Target = Readonly<{ accountId: string; workerId: string }>;
+export type Target = Readonly<{ accountId: string; workerId: string }>;
 
 const versionsUrl = (apiBaseUrl: string, { accountId, workerId }: Target): string =>
   `${apiBaseUrl}/accounts/${accountId}/workers/workers/${workerId}/versions`;
