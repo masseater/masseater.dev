@@ -66,25 +66,7 @@ const PUBLIC_PROFILES: Profiles = {
   },
 };
 
-const ARCHIVES: ReadonlySet<string> = new Set([
-  "cc-jev-teacher",
-  "cdmm",
-  "claude-workspace",
-  "codex-plugin",
-  "decision-experiments",
-  "homebrew-tap",
-  "lint-kit",
-  "measure-everything",
-  "medley-database",
-  "msa",
-  "mst-ja-decision-bench",
-  "oxlint-typed-rules",
-  "rpp-kit",
-  "sts2-mods",
-  "terminal-yamero-mv",
-  "thumb-mosaic",
-  "typescript-template",
-]);
+const ARCHIVES: ReadonlySet<number> = new Set<number>();
 
 const UNARCHIVES: ReadonlySet<number> = new Set<number>();
 
