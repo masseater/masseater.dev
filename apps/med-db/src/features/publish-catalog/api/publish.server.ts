@@ -42,6 +42,24 @@ const markerOf = (home: Published): string =>
 const renderLists = ({ web }: PublishOptions): Effect.Effect<readonly Published[], RenderFailed> =>
   Effect.forEach(LIST_PATHS, (path) => renderPage(web, path), { concurrency: "unbounded" });
 
+const NO_LISTS: readonly Published[] = [];
+
+type Round = Readonly<{
+  batch: Batch;
+  home: Published;
+  refreshed: boolean;
+}>;
+
+const listsFor = Effect.fn("publish.lists")(function* listsFor(
+  options: PublishOptions,
+  { batch, refreshed }: Round,
+) {
+  if (refreshed || Arr.isReadonlyArrayNonEmpty(batch.expanding)) {
+    return yield* renderLists(options);
+  }
+  return NO_LISTS;
+});
+
 const refreshTemplate = Effect.fn("publish.template")(function* refreshTemplate(
   { bucket }: PublishOptions,
   home: Published,
@@ -64,10 +82,10 @@ const NOTHING_WRITTEN = { entities: 0, dependents: 0, written: 0, unchanged: 0, 
 
 const publishBatch = Effect.fn("publish.batch")(function* publishBatch(
   options: PublishOptions,
-  batch: Batch,
-  home: Published,
+  round: Round,
 ) {
-  const lists = yield* renderLists(options);
+  const { batch, home } = round;
+  const lists = yield* listsFor(options, round);
   const dependents = yield* queueDependents(batch);
   const rendered = yield* Effect.forEach(batch.keys, renderEntity(options.web), {
     concurrency: RENDER_CONCURRENCY,
@@ -94,6 +112,6 @@ export const publishCatalog = Effect.fn("publish.catalog")(function* publishCata
   if (Arr.isReadonlyArrayEmpty(batch.texts)) {
     return { refreshed, ...NOTHING_WRITTEN };
   }
-  const summary = yield* publishBatch(options, batch, home);
+  const summary = yield* publishBatch(options, { batch, home, refreshed });
   return { refreshed, ...summary };
 });
