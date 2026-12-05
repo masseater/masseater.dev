@@ -26,7 +26,10 @@ const articlesOf = (articles: Articles): readonly Article[] =>
   });
 
 const findArticle = (articles: Articles, slug: string): Option.Option<Article> =>
-  Arr.findFirst(articlesOf(articles), (article) => article.slug === slug);
+  articles.pipe(
+    articlesOf,
+    Arr.findFirst((article) => article.slug === slug),
+  );
 
 const articleView = <Msg>(html: Html.H<Msg>, article: Article): View.Children<Msg, never> =>
   Option.match(findLoadedBody(article.slug), {

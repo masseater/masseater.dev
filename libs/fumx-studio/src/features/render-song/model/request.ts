@@ -18,8 +18,9 @@ export const mixPluginOf =
       Option.fromUndefinedOr(context.session.plugins[use.module]),
       Option.filter((plugin): plugin is MixPlugin => plugin.kind === "mix"),
     );
-    return Effect.mapError(Effect.fromOption(found), () =>
-      Unplayable.make({ part: `master mix ${use.plugin}` }),
+    return found.pipe(
+      Effect.fromOption,
+      Effect.mapError(() => Unplayable.make({ part: `master mix ${use.plugin}` })),
     );
   };
 

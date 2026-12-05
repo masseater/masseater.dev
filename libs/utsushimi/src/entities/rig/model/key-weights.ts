@@ -1,4 +1,4 @@
-import { Array as Arr, Option, pipe } from "effect";
+import { Array as Arr, Option, pipe, Number as Numeric } from "effect";
 
 import { ONE, ZERO } from "#/shared/lib/consts.ts";
 import { Num } from "#/shared/lib/num.ts";
@@ -51,7 +51,9 @@ const spanOf = (base: Base, open: number): Span => {
   const pairs = Arr.zip(base, Arr.drop(base, ONE));
   return pipe(
     pairs,
-    Arr.findFirst(([low, high]) => open >= low[ONE] && open <= high[ONE]),
+    Arr.findFirst(([low, high]) =>
+      Numeric.between(open, { minimum: low[ONE], maximum: high[ONE] }),
+    ),
     Option.match({
       onNone: (): Span => ({ low: first, high: first, found: false }),
       onSome: ([low, high]): Span => ({ low, high, found: true }),

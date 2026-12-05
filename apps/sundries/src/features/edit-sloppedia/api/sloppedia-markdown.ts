@@ -7,10 +7,13 @@ import type { ArticleInput } from "./sloppedia-input.ts";
 type Article = typeof ArticleInput.Type;
 
 const infoboxOf = (article: Article): Readonly<Record<string, Article["infobox"]>> =>
-  Option.match(Option.filter(Option.fromNullishOr(article.infobox), Arr.isReadonlyArrayNonEmpty), {
-    onNone: () => ({}),
-    onSome: (infobox) => ({ infobox }),
-  });
+  Option.fromNullishOr(article.infobox).pipe(
+    Option.filter(Arr.isReadonlyArrayNonEmpty),
+    Option.match({
+      onNone: () => ({}),
+      onSome: (infobox) => ({ infobox }),
+    }),
+  );
 
 const frontmatter = (article: Article): string =>
   stringify(

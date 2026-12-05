@@ -27,15 +27,18 @@ export const ProfilePage = Html.component({
   init: () => ({ notice: CLEARED, turn: 0 }),
   update: {
     ClickedCopy: (step) =>
-      Option.match(AsyncResult.value(step.queries.profile), {
-        onNone: () => step.model,
-        onSome: (profile) => {
-          const markdown = markdownOf(sectionsOf(step.props.route.search)(profile));
-          return step
-            .evolve({ notice: CLEARED, turn: (turn) => turn + NEXT })
-            .run(CopyProfile.make({ markdown }));
-        },
-      }),
+      step.queries.profile.pipe(
+        AsyncResult.value,
+        Option.match({
+          onNone: () => step.model,
+          onSome: (profile) => {
+            const markdown = markdownOf(sectionsOf(step.props.route.search)(profile));
+            return step
+              .evolve({ notice: CLEARED, turn: (turn) => turn + NEXT })
+              .run(CopyProfile.make({ markdown }));
+          },
+        }),
+      ),
     CompletedCopyProfile: (step, { text }) =>
       step.evolve({ notice: text }).run(WaitBeforeClear.make({ turn: step.model.turn })),
     CompletedWaitBeforeClear: (step, { turn }) => {

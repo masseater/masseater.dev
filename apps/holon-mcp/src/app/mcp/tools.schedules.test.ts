@@ -76,7 +76,7 @@ const views = toolValue("list_schedules").pipe(
 );
 
 const tokyoHourOf = (at: number): number =>
-  DateTime.getPart(DateTime.setZoneNamedUnsafe(DateTime.makeUnsafe(at), "Asia/Tokyo"), "hour");
+  DateTime.makeUnsafe(at).pipe(DateTime.setZoneNamedUnsafe("Asia/Tokyo"), DateTime.getPart("hour"));
 
 const memoryTidy = definition(MEMORY_TIDY);
 

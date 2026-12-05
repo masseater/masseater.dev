@@ -5,4 +5,4 @@ import { Command } from "effect/cli";
 import { kogane } from "./cli.ts";
 import { VERSION } from "./version.ts";
 
-runMain("kogane")(Command.run(kogane, { version: VERSION }));
+kogane.pipe(Command.run({ version: VERSION }), runMain("kogane"));

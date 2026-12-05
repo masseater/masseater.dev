@@ -44,7 +44,7 @@ const fetchBatch = (
     },
   }).pipe(
     Effect.timed,
-    Effect.tap(([elapsed]) => Effect.sleep(Duration.max(elapsed, MIN_PAUSE))),
+    Effect.tap(([elapsed]) => elapsed.pipe(Duration.max(MIN_PAUSE), Effect.sleep)),
     Effect.map(([, body]) =>
       pipe(
         body.data,

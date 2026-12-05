@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import { Array as Arr, Order } from "effect";
+import { Array as Arr, Order, Number as Numeric } from "effect";
 
 import { VOWELS } from "#/shared/lib/vowels.ts";
 import type { Vowel } from "#/shared/lib/vowels.ts";
@@ -47,7 +47,10 @@ const voiced = (vowel: Vowel, offset: number): Float32Array => {
     resonate(pulses, center.first * DEFAULT_SETTINGS.scale),
     center.second * DEFAULT_SETTINGS.scale,
   );
-  const peak = Math.max(...Arr.map([...shaped], Math.abs));
+  const peak = Arr.match(Arr.map([...shaped], Math.abs), {
+    onEmpty: () => Number.NEGATIVE_INFINITY,
+    onNonEmpty: Arr.max(Numeric.Order),
+  });
   return Float32Array.from(shaped, (value) => (value / peak) * LOUDNESS);
 };
 

@@ -1,4 +1,4 @@
-import { Array as Arr, pipe } from "effect";
+import { Array as Arr, pipe, Number as Num } from "effect";
 
 import { toPercentPoints } from "#/entities/benchmark/lib/format.ts";
 import { displayLabel } from "#/entities/benchmark/model/display-label.ts";
@@ -15,7 +15,7 @@ import type { Axis, ScatterPoint } from "./score-scatter-model.ts";
 const HEADROOM = 1.3;
 const LATENCY_STEP = 100;
 const MIN_COST_USD = 0.1;
-const COST_PRECISION = 1000;
+const COST_DIGITS = 3;
 const COST_STEP = 10;
 
 const UNIT = 1;
@@ -32,7 +32,7 @@ export const LATENCY_AXIS: Axis = {
 export const COST_AXIS: Axis = {
   name: "USD",
   upper: (max) => Math.max(Math.ceil(max * HEADROOM * COST_STEP) / COST_STEP, MIN_COST_USD),
-  format: (value) => `$${Math.round(value * COST_PRECISION) / COST_PRECISION}`,
+  format: (value) => `$${Num.round(value, COST_DIGITS)}`,
 };
 
 export type ScatterPlot = Readonly<{ points: readonly ScatterPoint[]; domain: Domain }>;

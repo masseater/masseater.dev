@@ -1,5 +1,6 @@
 import { SAMPLE_RATE } from "@masseater.dev/fumx-studio/dsp/number";
 import type { Targets } from "@masseater.dev/fumx-studio/live/targets";
+import { Number as Num } from "effect";
 
 import { banded } from "./core-bands.ts";
 import { drumsBussed, interpolated } from "./core-drums.ts";
@@ -20,7 +21,7 @@ const cleared = ({ buffers }: Core, frames: number): void => {
 };
 
 const clamped = (value: number): number =>
-  Math.max(-MASTERING.ceiling, Math.min(MASTERING.ceiling, value));
+  Num.clamp(value, { minimum: -MASTERING.ceiling, maximum: MASTERING.ceiling });
 
 const FADE = {
   before: Math.round(MASTERING.fade.before * SAMPLE_RATE),

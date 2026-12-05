@@ -55,7 +55,10 @@ export const chunkPaths = ({
   );
 
 const listOf = ({ result }: TileResults[number]): TileList =>
-  Option.getOrElse(AsyncResult.value(result), () => NO_TILES);
+  result.pipe(
+    AsyncResult.value,
+    Option.getOrElse(() => NO_TILES),
+  );
 
 /** @stability experimental */
 export const overlayState = ({

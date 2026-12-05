@@ -133,7 +133,10 @@ const untarred = (bytes: Uint8Array): Effect.Effect<readonly Entry[], ReadError>
     Stream.pipeThroughChannel(Tar.decode()),
     Stream.filter(({ header }) => header.type === "File" && isFile(header.path)),
     Stream.mapEffect(({ header, body }) =>
-      Effect.map(Stream.mkUint8Array(body), (data): Entry => ({ name: header.path, bytes: data })),
+      body.pipe(
+        Stream.mkUint8Array,
+        Effect.map((data): Entry => ({ name: header.path, bytes: data })),
+      ),
     ),
     Stream.runCollect,
     Effect.mapError(readErrorOf),

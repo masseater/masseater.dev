@@ -131,7 +131,7 @@ const visit = (guild: Guild): Effect.Effect<Outcome, never, Song> =>
 
 const waitUntil = Effect.fn("player.waitUntil")(function* waitUntil(startAt: number) {
   const now = yield* Clock.currentTimeMillis;
-  yield* Effect.sleep(Duration.max(Duration.zero, Duration.millis(startAt - now)));
+  yield* Duration.zero.pipe(Duration.max(Duration.millis(startAt - now)), Effect.sleep);
 });
 
 const visitAll = Effect.fn("player.visitAll")(function* visitAll(client: Client, startAt: number) {

@@ -1,4 +1,4 @@
-import { Array as Arr, pipe } from "effect";
+import { Array as Arr, pipe, Number as Num } from "effect";
 import { MathUtils, Vector3 } from "three";
 import type { Camera, Object3D } from "three";
 
@@ -52,6 +52,16 @@ const centred = ({ width, height }: Board): Sighting => ({
   seen: false,
 });
 
+const lowestOf = Arr.match({
+  onEmpty: () => Number.POSITIVE_INFINITY,
+  onNonEmpty: Arr.min(Num.Order),
+});
+
+const highestOf = Arr.match({
+  onEmpty: () => Number.NEGATIVE_INFINITY,
+  onNonEmpty: Arr.max(Num.Order),
+});
+
 const padded = (points: readonly Vector3[], { width, height }: Board): Box => {
   const across = pipe(
     points,
@@ -62,10 +72,10 @@ const padded = (points: readonly Vector3[], { width, height }: Board): Box => {
     Arr.map(({ y }) => ((y + UNIT) / HALF) * height),
   );
   return {
-    left: Math.max(PAD.edge, Math.floor(Math.min(...across)) - PAD.side),
-    bottom: Math.max(PAD.edge, Math.floor(Math.min(...up)) - PAD.under),
-    right: Math.min(width - PAD.side, Math.ceil(Math.max(...across)) + PAD.side),
-    top: Math.min(height - PAD.side, Math.ceil(Math.max(...up)) + PAD.side),
+    left: Math.max(PAD.edge, Math.floor(lowestOf(across)) - PAD.side),
+    bottom: Math.max(PAD.edge, Math.floor(lowestOf(up)) - PAD.under),
+    right: Math.min(width - PAD.side, Math.ceil(highestOf(across)) + PAD.side),
+    top: Math.min(height - PAD.side, Math.ceil(highestOf(up)) + PAD.side),
   };
 };
 

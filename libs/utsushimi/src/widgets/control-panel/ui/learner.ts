@@ -98,14 +98,14 @@ export class Learner {
     }
     this.#busy = true;
     button.classList.add("on");
-    Effect.runFork(
+    learnAll(this.#parts, this.#view, list).pipe(
       Effect.ensuring(
-        learnAll(this.#parts, this.#view, list),
         Effect.sync(() => {
           this.#busy = false;
           button.classList.remove("on");
         }),
       ),
+      Effect.runFork,
     );
   };
 }

@@ -44,14 +44,14 @@ const withQueue: Effect.Effect<Queue> = Effect.gen(function* withQueue() {
   const context = yield* Effect.context();
   const { env: store } = memoryStore();
   const send = (request: ClaudeRequest): Promise<void> =>
-    Effect.runPromiseWith(context)(Ref.update(sent, Arr.append(request)));
+    sent.pipe(Ref.update(Arr.append(request)), Effect.runPromiseWith(context));
   return { env: { ...store, CLAUDE_REQUESTS: { send } }, sent };
 });
 
 const clock = TestClock.layer();
 
 const run = <Value>(effect: Effect.Effect<Value>): Promise<Value> =>
-  Effect.runPromise(Effect.provide(effect, clock));
+  effect.pipe(Effect.provide(clock), Effect.runPromise);
 
 test("main の verify の失敗を、実行の URL つきで一度だけ依頼に積む", () =>
   run(

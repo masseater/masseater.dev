@@ -97,7 +97,7 @@ const rows = (
 const windowOf = Effect.fn("windowOf")(function* windowOf(days: number) {
   const until = yield* DateTime.now;
   return {
-    datetime_geq: DateTime.formatIso(DateTime.subtract(until, { days })),
+    datetime_geq: until.pipe(DateTime.subtract({ days }), DateTime.formatIso),
     datetime_leq: DateTime.formatIso(until),
   };
 });

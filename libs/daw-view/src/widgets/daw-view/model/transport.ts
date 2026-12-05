@@ -56,7 +56,7 @@ interface Started {
 }
 
 const deckOf = (player: Store<Player>): Deck => {
-  const deck = woken(Option.getOrElse(player.read().deck, openDeck));
+  const deck = player.read().deck.pipe(Option.getOrElse(openDeck), woken);
   player.step((state) => ({ ...state, deck: Option.some(deck) }));
   return deck;
 };

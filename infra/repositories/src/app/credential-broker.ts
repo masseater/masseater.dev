@@ -159,15 +159,15 @@ const issueNpmToken = (
 ): Effect.Effect<Option.Option<Issued>, Schema.SchemaError> =>
   decodeGrants(env).pipe(
     Effect.flatMap((grants) =>
-      Option.match(
-        Option.filter(Option.fromNullishOr(env.NPM_TOKEN), () => isListed(claims, grants.npm)),
-        {
+      Option.fromNullishOr(env.NPM_TOKEN).pipe(
+        Option.filter(() => isListed(claims, grants.npm)),
+        Option.match({
           onNone: () => Effect.succeedNone,
           onSome: (secret) =>
             Effect.promise(() => secret.get()).pipe(
               Effect.map((npmToken) => Option.some({ npmToken })),
             ),
-        },
+        }),
       ),
     ),
   );

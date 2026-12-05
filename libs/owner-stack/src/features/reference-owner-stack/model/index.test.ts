@@ -31,7 +31,7 @@ const prodStage = (
 
 const resolve = (stacks: Readonly<Record<string, readonly string[]>>): Promise<unknown> => {
   const state = inMemoryState(pipe(stacks, Rec.map(prodStage)));
-  return Effect.runPromise(Effect.provide(ownerStack, state));
+  return ownerStack.pipe(Effect.provide(state), Effect.runPromise);
 };
 
 test("DeckSearchIndex を prod に持つスタックを state から見つける", () =>

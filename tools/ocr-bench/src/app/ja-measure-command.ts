@@ -95,7 +95,8 @@ const command = Command.make(
 const services = Layer.mergeAll(readerLayer.pipe(Layer.provide(openRouter)), resultsLayer);
 
 export const runJaMeasure = (): void => {
-  runMainWith({ serviceName: `${PRODUCT_NAME}-ja-bench`, services })(
-    Command.run(command, { version: "0.0.0" }),
+  command.pipe(
+    Command.run({ version: "0.0.0" }),
+    runMainWith({ serviceName: `${PRODUCT_NAME}-ja-bench`, services }),
   );
 };

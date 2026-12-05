@@ -65,7 +65,12 @@ describe("the counter line of a guest block", () => {
       Arr.map((note) => note.start),
     );
 
-    expect(Math.min(...starts)).toBeGreaterThanOrEqual(TWO * STEPS_PER_BEAT * STEPS_PER_BEAT);
+    const early = pipe(
+      starts,
+      Arr.filter((start) => start < TWO * STEPS_PER_BEAT * STEPS_PER_BEAT),
+    );
+
+    expect(early).toStrictEqual([]);
     expect(plan.layers).toHaveLength(ONE);
   });
 });

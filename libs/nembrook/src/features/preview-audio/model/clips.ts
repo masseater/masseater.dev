@@ -1,4 +1,4 @@
-import { Array as Arr, Boolean as Bool, Option, Order, pipe } from "effect";
+import { Array as Arr, Boolean as Bool, Option, Order, pipe, Number as Num } from "effect";
 
 import type { Edge, Placed } from "#/entities/candidate/index.ts";
 import { barSeconds } from "#/entities/song/index.ts";
@@ -42,7 +42,7 @@ export interface ClipSpan {
 const secondsOf = (bars: number, bpm: number): number => (bars * SECONDS_PER_BAR_AT_ONE_BPM) / bpm;
 
 const cut = ({ song, stem, bar, bars, shift, at, gain, bpm }: Piece): AnyClip => {
-  const inside = Math.min(song.bars.length - LAST, Math.max(NONE, bar));
+  const inside = Num.clamp(bar, { minimum: NONE, maximum: song.bars.length - LAST });
   return Clip.Cut({
     url: `audio/${song.key}${STEM[stem]}.mp3`,
     sec: barSeconds({ song, bar: inside }),

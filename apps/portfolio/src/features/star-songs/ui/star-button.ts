@@ -103,7 +103,10 @@ const StarButtonNoDeps = Html.component({
       onFailure: Option.none<StarState>,
       onSuccess: ({ value }) => Option.some(value),
     });
-    const face = faceOf(Option.orElse(override, () => fetched));
+    const face = override.pipe(
+      Option.orElse(() => fetched),
+      faceOf,
+    );
     if (face.missing) {
       return html.span;
     }

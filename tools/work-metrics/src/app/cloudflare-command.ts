@@ -24,7 +24,7 @@ const runCloudflare = Effect.fn("command.cloudflare")(function* runCloudflare({
 }: Readonly<{ days: number; out: string }>) {
   const now = yield* DateTime.now;
   const window = {
-    since: DateTime.formatIsoDateUtc(DateTime.subtract(now, { days })),
+    since: now.pipe(DateTime.subtract({ days }), DateTime.formatIsoDateUtc),
     until: DateTime.formatIsoDateUtc(now),
   };
   const meters = yield* meterGroups(window);

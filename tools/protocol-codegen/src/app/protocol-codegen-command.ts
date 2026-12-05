@@ -46,5 +46,5 @@ const command = Command.make(
 );
 
 export const runProtocolCodegen = (): void => {
-  runMain("protocol-codegen")(Command.run(command, { version: "0.0.0" }));
+  command.pipe(Command.run({ version: "0.0.0" }), runMain("protocol-codegen"));
 };

@@ -44,7 +44,7 @@ const dayLabel = (start: string): string =>
     DateTime.make(start),
     Option.map((first) => {
       const from = DateTime.toPartsUtc(first);
-      const to = DateTime.toPartsUtc(DateTime.add(first, LAST_DAY));
+      const to = first.pipe(DateTime.add(LAST_DAY), DateTime.toPartsUtc);
       const head = `${String(from.month)}/${String(from.day)}`;
       if (from.month === to.month) {
         return `${head}–${String(to.day)}`;

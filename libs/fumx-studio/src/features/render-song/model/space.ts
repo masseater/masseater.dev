@@ -46,8 +46,9 @@ export const reverbed =
         effect.right,
         Option.match({ onNone: () => Effect.succeed(left), onSome: impulseOf(rack) }),
       );
-      const input = predelayed(rack)(bus)(
-        Option.getOrElse(effect.predelayMilliseconds, () => NONE),
+      const input = effect.predelayMilliseconds.pipe(
+        Option.getOrElse(() => NONE),
+        predelayed(rack)(bus),
       );
       const wet = convolvePair({ impulse: { left, right }, gain: ONE, frames: rack.frames })(input);
       blended(bus)({ wet: { ...wet, mono: false }, mix: Option.getOrElse(effect.mix, () => ONE) });

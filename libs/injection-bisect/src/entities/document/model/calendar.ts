@@ -29,18 +29,16 @@ const textsIn = (component: Component): readonly string[] => [
 ];
 
 const valueUnitsOf = (text: string): readonly Unit[] =>
-  proseUnitsOf({ text, folded: true })(
-    Result.match(
-      Result.try(() => ICAL.Component.fromString(text)),
-      {
-        onFailure: () => [],
-        onSuccess: (component) =>
-          pipe(
-            textsIn(component),
-            Arr.map((value) => escaped(value)),
-          ),
-      },
-    ),
+  Result.try(() => ICAL.Component.fromString(text)).pipe(
+    Result.match({
+      onFailure: () => [],
+      onSuccess: (component) =>
+        pipe(
+          textsIn(component),
+          Arr.map((value) => escaped(value)),
+        ),
+    }),
+    proseUnitsOf({ text, folded: true }),
   );
 
 export const icsParser: Parser = {

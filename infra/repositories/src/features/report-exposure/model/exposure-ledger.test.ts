@@ -49,7 +49,7 @@ const withQueue: Effect.Effect<Queue> = Effect.gen(function* withQueue() {
 const clock = TestClock.layer();
 
 const run = <Value>(effect: Effect.Effect<Value>): Promise<Value> =>
-  Effect.runPromise(Effect.provide(effect, clock));
+  effect.pipe(Effect.provide(clock), Effect.runPromise);
 
 const report = (
   env: QueuedEnv,

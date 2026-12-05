@@ -71,7 +71,7 @@ const storeAudio: Handler = Effect.fn("three-twelve.storeAudio")(function* store
 
 const playSoon = Effect.fn("three-twelve.playSoon")(function* playSoon() {
   const now = yield* DateTime.now;
-  const startAt = DateTime.toEpochMillis(DateTime.add(now, ARM_LEAD));
+  const startAt = now.pipe(DateTime.add(ARM_LEAD), DateTime.toEpochMillis);
   yield* onPlayer((player) => player.arm(startAt));
   return Response.json({ startAt }, { status: 202 });
 });
