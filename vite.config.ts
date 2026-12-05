@@ -10,6 +10,140 @@ const repository = repositoryConfig({
   workspace,
   commit: { subjectScripts: ["Hiragana", "Katakana", "Han"] },
   usage: { endpoint: "https://telemetry.masseater.dev" },
+  fallow: {
+    production: true,
+    entry: ["*/*/bin/*.ts", "**/*.test.html", "apps/*/*/index.html"],
+    ignoreUnresolvedImports: ["/vision/**"],
+    dynamicallyLoaded: ["**/*.d.*.ts"],
+    ignoreExports: [
+      {
+        file: "**/generated/**",
+        exports: ["*"],
+      },
+    ],
+    overrides: [
+      {
+        files: ["**/generated/**"],
+        rules: {
+          "unused-enum-members": "off",
+        },
+      },
+    ],
+    ignoreDependencies: ["@effect/language-service", "oxlint-tsgolint"],
+    boundaries: {
+      zones: [
+        {
+          name: "tests",
+          patterns: ["**/*.test.*", "**/*.test.*.*"],
+        },
+        {
+          name: "apps",
+          autoDiscover: ["apps"],
+        },
+        {
+          name: "libs",
+          patterns: ["libs/**"],
+        },
+        {
+          name: "tools",
+          patterns: ["tools/**"],
+          autoDiscover: ["tools"],
+        },
+        {
+          name: "infra",
+          patterns: ["infra/**"],
+          autoDiscover: ["infra"],
+        },
+      ],
+      rules: [
+        {
+          from: "apps",
+          allow: ["libs", "infra"],
+        },
+        {
+          from: "libs",
+          allow: [],
+        },
+        {
+          from: "tools",
+          allow: ["libs"],
+        },
+        {
+          from: "infra",
+          allow: ["libs"],
+        },
+      ],
+    },
+    health: {
+      ignore: ["**/generated/**"],
+    },
+    duplicates: {
+      ignore: ["**/generated/**", "**/routeTree.gen.ts"],
+    },
+    framework: [
+      {
+        name: "buf",
+        enablers: ["@bufbuild/buf"],
+        configPatterns: ["**/buf.gen.yaml"],
+        toolingDependencies: ["@bufbuild/buf"],
+      },
+      {
+        name: "tanstack-start-fsd",
+        enablers: ["@tanstack/react-start"],
+        entryPointRole: "runtime",
+        entryPoints: [
+          "src/app/{,start/}{router,start,client,server}.{ts,tsx}",
+          "src/app/server/index.{ts,tsx}",
+          "src/app/{,start/}routes/**/*.{ts,tsx}",
+        ],
+        alwaysUsed: ["src/app/{,start/}routeTree.gen.ts"],
+      },
+      {
+        name: "vite-spa-fsd",
+        enablers: ["vite-plus"],
+        entryPointRole: "runtime",
+        entryPoints: ["src/app/*/main.{ts,tsx}"],
+      },
+      {
+        name: "remotion-fsd",
+        enablers: ["@remotion/cli"],
+        entryPointRole: "runtime",
+        entryPoints: ["src/app/index.{ts,tsx}", "src/pages/*/*.{ts,tsx}"],
+      },
+      {
+        name: "effect-ui-site",
+        enablers: ["@effect/ui"],
+        entryPointRole: "runtime",
+        entryPoints: ["src/app/entry.{server,client}.ts"],
+      },
+      {
+        name: "plover",
+        enablers: ["@masseater.dev/plover"],
+        entryPointRole: "runtime",
+        entryPoints: ["src/**/*.server.ts"],
+        alwaysUsed: ["src/app/generated/plover.ts", "src/app/styles.css"],
+      },
+      {
+        name: "alchemy-stacks",
+        enablers: ["alchemy"],
+        entryPoints: ["alchemy.*.ts"],
+      },
+      {
+        name: "vite-plus",
+        enablers: ["vite-plus"],
+        entryPoints: ["vite.config.ts"],
+        toolingDependencies: ["@ast-grep/cli", "eslint-plugin-no-comments", "publint"],
+      },
+      {
+        name: "better-auth-cli",
+        enablers: ["auth"],
+        entryPoints: ["auth.config.ts"],
+      },
+    ],
+    rules: {
+      "coverage-gaps": "off",
+    },
+  },
   cargo: { inputs: await cargoInputs({ directory: import.meta.dirname }) },
   textlint: {
     properNouns: [

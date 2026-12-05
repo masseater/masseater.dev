@@ -22,6 +22,20 @@ const pagePath = (page: string): string =>
   decodeURIComponent(new URL(`pages/${page}/index.html`, import.meta.url).pathname);
 
 export default defineConfig({
+  msch: {
+    fallow: {
+      ignoreDependencies: [
+        "@fontsource/dela-gothic-one",
+        "@fontsource/ibm-plex-mono",
+        "@fontsource/shippori-mincho-b1",
+        "@fontsource/zen-kaku-gothic-new",
+        "@webxr-input-profiles/assets",
+        "d3-array",
+        "d3-polygon",
+        "three",
+      ],
+    },
+  },
   run: {
     tasks: {
       ...alchemyTasks,

@@ -14,6 +14,11 @@ import { catalogData } from "./src/app/vite/catalog-data.ts";
 import { SITE_ORIGIN } from "./src/shared/config/index.ts";
 
 const appConfig: UserConfig = {
+  msch: {
+    fallow: {
+      ignoreExports: [{ file: "virtual/*.d.ts", exports: ["data"] }],
+    },
+  },
   run: {
     tasks: {
       ...alchemyTasks,
