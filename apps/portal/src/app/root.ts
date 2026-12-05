@@ -7,6 +7,8 @@ import { AppRoute } from "#/shared/routes/index.ts";
 
 import { pageOf } from "./shell/page-of.ts";
 import { ShellMessage } from "./shell/shell-message.ts";
+import { SidebarSchema, isOpen, sidebarOf } from "./shell/shell-state.ts";
+import type { Sidebar } from "./shell/shell-state.ts";
 import { Shell } from "./shell/shell.ts";
 import { SaveSidebar } from "./shell/sidebar-store.ts";
 
@@ -14,18 +16,28 @@ const DESKTOP = "(min-width: 48rem)";
 
 const ShellModel = Schema.Struct({
   route: AppRoute,
-  open: Schema.Boolean,
+  sidebar: SidebarSchema,
   width: Schema.Finite,
   desktop: Schema.Boolean,
   menu: Schema.Boolean,
-  tip: Schema.Option(Schema.String),
 });
 
-const closedTip = (tip: Option.Option<string>, label: string): Option.Option<string> =>
-  pipe(
-    tip,
-    Option.filter((open) => open !== label),
-  );
+const withTip =
+  (tip: (current: Option.Option<string>) => Option.Option<string>) =>
+  (sidebar: Sidebar): Sidebar => {
+    if (sidebar.status === "expanded") {
+      return sidebar;
+    }
+    return { status: "collapsed", tip: tip(sidebar.tip) };
+  };
+
+const closedTip =
+  (label: string) =>
+  (tip: Option.Option<string>): Option.Option<string> =>
+    pipe(
+      tip,
+      Option.filter((open) => open !== label),
+    );
 
 /** @stability experimental */
 export const App = Html.component({
@@ -36,32 +48,35 @@ export const App = Html.component({
 }).make({
   init: (step) => ({
     route: step.props.route,
-    open: true,
+    sidebar: sidebarOf(true),
     width: DEFAULT_SIDEBAR_WIDTH,
     desktop: true,
     menu: false,
-    tip: Option.none(),
   }),
   update: {
-    ChangedRoute: (step, { route }) => step.evolve({ route, menu: false, tip: Option.none() }),
+    ChangedRoute: (step, { route }) =>
+      step.evolve({ route, menu: false, sidebar: withTip(() => Option.none()) }),
     ChangedDesktop: (step, { desktop }) => step.evolve({ desktop }),
-    RestoredSidebar: (step, { open, width }) => step.evolve({ open, width }),
+    RestoredSidebar: (step, { open, width }) => step.evolve({ sidebar: sidebarOf(open), width }),
     RequestedToggleSidebar: (step) => {
       if (!step.model.desktop) {
         return step.evolve({ menu: true });
       }
-      const open = !step.model.open;
-      return step.evolve({ open }).run(SaveSidebar.make({ open, width: step.model.width }));
+      const open = !isOpen(step.model.sidebar);
+      return step
+        .evolve({ sidebar: sidebarOf(open) })
+        .run(SaveSidebar.make({ open, width: step.model.width }));
     },
     ResizedSidebar: (step, { width }) => {
-      if (!step.model.open) {
+      if (!isOpen(step.model.sidebar)) {
         return step.model;
       }
       return step.evolve({ width }).run(SaveSidebar.make({ open: true, width }));
     },
     RequestedCloseMenu: (step) => step.evolve({ menu: false }),
-    RequestedOpenTip: (step, { label }) => step.evolve({ tip: Option.some(label) }),
-    RequestedCloseTip: (step, { label }) => step.evolve({ tip: (tip) => closedTip(tip, label) }),
+    RequestedOpenTip: (step, { label }) =>
+      step.evolve({ sidebar: withTip(() => Option.some(label)) }),
+    RequestedCloseTip: (step, { label }) => step.evolve({ sidebar: withTip(closedTip(label)) }),
   },
   subscriptions: ({ model }) => [
     Router.subscription(AppRoute, model.route, (route) => ShellMessage.ChangedRoute({ route })),
