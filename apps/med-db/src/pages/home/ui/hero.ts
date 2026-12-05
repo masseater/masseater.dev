@@ -69,7 +69,7 @@ const panel = <Msg>(html: Html.H<Msg>, stats: Option.Option<Stats>): HtmlElement
   });
   return html.div
     .class(
-      "bg-screen/60 flex w-full max-w-3xl flex-col items-center gap-5 px-4 py-8 text-center backdrop-blur-sm sm:rounded-xl sm:px-8",
+      "bg-screen/90 sm:bg-screen/60 flex w-full max-w-3xl flex-col items-center gap-5 px-4 py-8 text-center backdrop-blur-sm sm:rounded-xl sm:px-8",
     )
     .children(
       html.h1
