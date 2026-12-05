@@ -2,10 +2,12 @@ import { Mount } from "@effect/ui";
 import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 
+import { Brand } from "./brand.ts";
 import { ShellMessage } from "./shell-message.ts";
 import type { ShellMessageValue } from "./shell-message.ts";
+import { isOpen } from "./shell-state.ts";
 import type { ShellState } from "./shell-state.ts";
-import { Brand, SidebarNav } from "./sidebar-nav.ts";
+import { SidebarNav } from "./sidebar-nav.ts";
 import { ApplySidebarWidth, TrackRail } from "./sidebar-store.ts";
 import type { RailRelease } from "./sidebar-store.ts";
 
@@ -70,8 +72,8 @@ export const DesktopSidebar = ({
   html.div
     .class("group peer text-sidebar-foreground hidden md:block")
     .attrs({
-      "data-state": stateOf(state.open),
-      "data-collapsible": collapsibleOf(state.open),
+      "data-state": stateOf(isOpen(state.sidebar)),
+      "data-collapsible": collapsibleOf(isOpen(state.sidebar)),
     })
     .children(
       html.div.class(
