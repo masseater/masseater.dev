@@ -21,6 +21,8 @@
     "@effect/vitest": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
     "@types/three": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
+    "dejavu-fonts-ttf": "catalog:",
     "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"

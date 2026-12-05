@@ -48,6 +48,7 @@
     "puppeteer-core": "catalog:"
   },
   "devDependencies": {
+    "@bufbuild/protobuf": "catalog:",
     "@effect/platform-node": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
     "@types/node": "catalog:",

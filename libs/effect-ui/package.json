@@ -17,6 +17,7 @@
   "dependencies": {
     "@effect/ui": "catalog:",
     "@effect/ui-kit": "catalog:",
+    "@fontsource-variable/roboto-flex": "catalog:",
     "@paper-design/shaders": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
     "class-variance-authority": "catalog:",

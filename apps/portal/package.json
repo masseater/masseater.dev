@@ -22,6 +22,7 @@
     "d3-sankey": "catalog:",
     "effect": "catalog:stack",
     "lucide": "catalog:",
+    "tailwind-merge": "catalog:",
     "tailwindcss": "catalog:stack",
     "tw-animate-css": "catalog:"
   },

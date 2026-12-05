@@ -24,6 +24,7 @@
     "tonal": "catalog:"
   },
   "devDependencies": {
+    "@bufbuild/protobuf": "catalog:",
     "@effect/vitest": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
     "typescript": "catalog:stack",

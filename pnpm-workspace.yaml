@@ -41,6 +41,7 @@ catalog:
   "@opentelemetry/otlp-transformer": 0.302.0
   "@opentelemetry/sdk-logs": 3.1.2
   "@opentelemetry/sdk-trace": 3.1.2
+  "@opentelemetry/sdk-node": 0.301.2
   chrome-launcher: 1.2.3
   lighthouse: 13.6.0
   miniflare: 4.20260730.0
@@ -75,6 +76,13 @@ catalog:
   discord-api-types: 0.38.62
   "@cloudflare/workers-types": 5.20261201.1
   "@effect/platform-node": 4.2.0
+  "@effect/sql-sqlite-node": 4.2.0
+  "@vitest/browser-playwright": 5.1.2
+  "@bufbuild/protobuf": 2.17.0
+  "@fontsource-variable/roboto-flex": 5.3.0
+  dejavu-fonts-ttf: 2.37.3
+  radix-ui: 1.8.1
+  tailwind-merge: 3.7.1
   "@effect/vitest": 4.2.0
   "@effect/opentelemetry": 4.2.0
   "@effect/ui": https://pkg.pr.new/Effect-TS/ui/@effect/ui@7922dfd
