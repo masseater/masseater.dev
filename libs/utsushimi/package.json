@@ -20,7 +20,7 @@
   "devDependencies": {
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
-    "@masseater.dev/browser-test": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"

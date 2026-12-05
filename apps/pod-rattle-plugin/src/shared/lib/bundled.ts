@@ -1,5 +1,8 @@
-import { repositoryRoot, run } from "@masseater.dev/component-release";
+import { mustSucceed, outputOf } from "@r_masseater/masseater-utils/process";
 import { Array as Arr, Effect, FileSystem, Order, Path, String as Str, pipe } from "effect";
+
+/** @internal */
+export const repositoryRoot = outputOf({ command: "git", args: ["rev-parse", "--show-toplevel"] });
 
 /** @internal */
 export const VST3 = ".vst3";
@@ -30,5 +33,5 @@ export const bundlesWith = Effect.fn("bundled.bundlesWith")(function* bundlesWit
 });
 
 /** @internal */
-export const cargo = (args: readonly string[]): ReturnType<typeof run> =>
-  run({ file: "cargo", args: ["run", ...args] });
+export const cargo = (args: readonly string[]): ReturnType<typeof mustSucceed> =>
+  mustSucceed({ command: "cargo", args: ["run", ...args] });

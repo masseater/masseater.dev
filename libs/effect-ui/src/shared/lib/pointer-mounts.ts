@@ -4,8 +4,8 @@ import {
   followViewportPointer,
   releasePointer,
   releaseStageLayers,
-} from "@masseater.dev/ui/pointer";
-import type { PointerSource, PointerStage } from "@masseater.dev/ui/pointer";
+} from "@r_masseater/masseater-utils/ui/pointer";
+import type { PointerSource, PointerStage } from "@r_masseater/masseater-utils/ui/pointer";
 import { Effect, Stream } from "effect";
 
 type Follow = (event: PointerSource) => void;

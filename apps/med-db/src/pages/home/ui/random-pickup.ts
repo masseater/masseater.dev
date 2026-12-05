@@ -2,7 +2,7 @@ import { Mount } from "@effect/ui";
 import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { NearEnd } from "@masseater.dev/plover";
-import { buttonVariants } from "@masseater.dev/ui/button-variants";
+import { buttonVariants } from "@r_masseater/masseater-utils/ui/button-variants";
 import { Option, pipe } from "effect";
 
 import type { Pickup } from "#/entities/catalog/index.ts";

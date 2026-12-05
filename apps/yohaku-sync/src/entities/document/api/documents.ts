@@ -1,4 +1,4 @@
-import type { Changes, SyncDocument } from "@masseater.dev/yohaku-protocol/sync";
+import type { Changes, SyncDocument } from "@r_masseater/masseater-utils/yohaku-protocol/sync";
 import { and, asc, eq, gt, lt } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import { drizzle } from "drizzle-orm/d1";

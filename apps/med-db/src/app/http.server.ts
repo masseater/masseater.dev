@@ -1,8 +1,8 @@
 import { ownerAuthEndpoints } from "@masseater.dev/owner-auth/server";
 import { webRoutes } from "@masseater.dev/plover/worker";
+import { isHtml } from "@r_masseater/masseater-utils/security-headers/http";
 import { Boolean as Bool, Effect, Layer, Option, pipe } from "effect";
 import { HttpRouter, HttpServerResponse } from "effect/http";
-import { isHtml } from "security-headers/http";
 
 import { SEARCH_INDEX_ORIGIN } from "#/shared/config/index.ts";
 

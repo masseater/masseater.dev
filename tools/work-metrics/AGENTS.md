@@ -11,3 +11,5 @@ In a cloud session, run with `NODE_USE_ENV_PROXY=1` so that requests go through 
 `work-metrics translations --repo <owner/name> --days <n> --out <dir>` lists the hand fixes made to PLaMo translations over the last days.
 
 `work-metrics pull-requests --repo <owner/name> --days <n> --out <dir>` splits the time from opening each pull request to merging it into queue waits, CI, reruns and removals from the merge queue. `work-metrics cloudflare --days <n> --out <dir>` prints the usage per resource and meter of the Cloudflare account. `work-metrics claude --dir <dir> --out <dir>` reads the telemetry that Claude Code sessions export and prints the tokens, cost and failed tool calls per session.
+
+`work-metrics lint --dir <dir>` prints the time and diagnostics per lint rule from the spans that lint-bench in [masseater/ecosystems](github:masseater/ecosystems) sends to a collector.

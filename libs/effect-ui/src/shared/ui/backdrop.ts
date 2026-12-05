@@ -1,6 +1,5 @@
 import { Mount } from "@effect/ui";
 import type { Html } from "@effect/ui/html";
-import { backdropPalette } from "@masseater.dev/ui/backdrop-palette";
 import {
   ShaderMount,
   defaultObjectSizing,
@@ -8,6 +7,7 @@ import {
   meshGradientFragmentShader,
   ShaderFitOptions,
 } from "@paper-design/shaders";
+import { backdropPalette } from "@r_masseater/masseater-utils/ui/backdrop-palette";
 import { Array as Arr, Effect, Record as Rec, Stream, pipe } from "effect";
 
 import type { HtmlElement } from "#/shared/lib/element-types.ts";

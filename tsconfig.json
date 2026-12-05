@@ -49,7 +49,7 @@
           "portfolio",
           "rpp-kit-demo",
           "sloppedia",
-          "security-headers",
+          "@r_masseater/masseater-utils/security-headers",
           "watashi-mcp"
         ],
         "allowedUnstableApis": [

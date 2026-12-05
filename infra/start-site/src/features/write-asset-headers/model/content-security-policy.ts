@@ -1,5 +1,8 @@
-import { BACKDROP_STYLE_HASH } from "@masseater.dev/ui/backdrop-palette";
-import { WEB_ANALYTICS_BEACON, WEB_ANALYTICS_REPORT_ORIGIN } from "@masseater.dev/ui/web-analytics";
+import { BACKDROP_STYLE_HASH } from "@r_masseater/masseater-utils/ui/backdrop-palette";
+import {
+  WEB_ANALYTICS_BEACON,
+  WEB_ANALYTICS_REPORT_ORIGIN,
+} from "@r_masseater/masseater-utils/ui/web-analytics";
 import { Array as Arr, Boolean as Bool, pipe } from "effect";
 
 const WEB_ANALYTICS_SCRIPT_ORIGIN = new URL(WEB_ANALYTICS_BEACON.src).origin;

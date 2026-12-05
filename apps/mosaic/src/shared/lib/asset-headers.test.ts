@@ -1,5 +1,5 @@
+import type { PageHeaders } from "@r_masseater/masseater-utils/security-headers/static";
 import { Array as Arr, pipe } from "effect";
-import type { PageHeaders } from "security-headers/static";
 import { expect, test } from "vite-plus/test";
 
 import { assetHeaders } from "./asset-headers.ts";

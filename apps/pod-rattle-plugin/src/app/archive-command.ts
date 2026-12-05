@@ -1,5 +1,5 @@
-import { run } from "@masseater.dev/component-release";
 import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { mustSucceed } from "@r_masseater/masseater-utils/process";
 import { Effect, FileSystem, Path, String as Str, pipe } from "effect";
 import { Argument, Command } from "effect/cli";
 
@@ -26,7 +26,7 @@ const command = Command.make(
           const zip = path.join(output, `${slugOf(name)}-${platform}.zip`);
           const cwd = path.dirname(vst3);
           const pair = [`${name}${VST3}`, `${name}${CLAP}`];
-          return run({ file: "7z", args: ["a", "-tzip", zip, ...pair], cwd });
+          return mustSucceed({ command: "7z", args: ["a", "-tzip", zip, ...pair], cwd });
         },
         { concurrency: 1, discard: true },
       );

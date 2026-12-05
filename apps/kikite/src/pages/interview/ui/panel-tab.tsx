@@ -1,4 +1,4 @@
-import { cn } from "@masseater.dev/ui/cn";
+import { cn } from "@r_masseater/masseater-utils/ui/cn";
 import { useCallback } from "react";
 import type { ReactNode } from "react";
 

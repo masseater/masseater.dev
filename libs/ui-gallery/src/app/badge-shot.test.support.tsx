@@ -1,4 +1,4 @@
-import { badgeOf } from "@masseater.dev/ui/badge";
+import { badgeOf } from "@r_masseater/masseater-utils/ui/badge";
 import { Array as Arr, pipe } from "effect";
 import type { ReactNode } from "react";
 

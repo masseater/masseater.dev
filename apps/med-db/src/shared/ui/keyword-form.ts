@@ -1,6 +1,6 @@
 import type { Html } from "@effect/ui/html";
 import type { HtmlElement, VoidHtmlElement } from "@masseater.dev/effect-ui";
-import { buttonVariants } from "@masseater.dev/ui/button-variants";
+import { buttonVariants } from "@r_masseater/masseater-utils/ui/button-variants";
 
 const SUBMIT = "検索";
 

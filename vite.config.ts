@@ -1,8 +1,8 @@
+import { lapse, withOtelEnv } from "@r_masseater/masseater-utils/lapse";
 import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
 import { repositoryConfig } from "@r_masseater/msch/config";
 import { INSTRUMENTATION, decisionRules, requiredStack, tracedRules } from "@r_masseater/msch/lint";
 import { workspaceSettings } from "@r_masseater/msch/workspace-settings";
-import { lapse, withOtelEnv } from "lapse";
 import { defineConfig } from "vite-plus";
 
 const workspace = await workspaceSettings({

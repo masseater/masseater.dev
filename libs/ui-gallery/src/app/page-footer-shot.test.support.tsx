@@ -1,4 +1,4 @@
-import { PageFooter } from "@masseater.dev/ui/page-footer";
+import { PageFooter } from "@r_masseater/masseater-utils/ui/page-footer";
 import type { ReactNode } from "react";
 
 import { FooterLinks } from "./footer-links.test.support.tsx";

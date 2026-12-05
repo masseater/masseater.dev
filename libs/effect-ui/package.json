@@ -17,8 +17,8 @@
   "dependencies": {
     "@effect/ui": "catalog:",
     "@effect/ui-kit": "catalog:",
-    "@masseater.dev/ui": "workspace:*",
     "@paper-design/shaders": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "class-variance-authority": "catalog:",
     "lucide": "catalog:"
   },

@@ -8,7 +8,6 @@
     "#/*": "./src/*"
   },
   "devDependencies": {
-    "@masseater.dev/component-release": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",
     "@r_masseater/msch": "catalog:",
     "@types/node": "catalog:",

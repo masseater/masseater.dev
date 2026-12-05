@@ -12,10 +12,8 @@
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/nimado": "workspace:*",
-    "@masseater.dev/ui": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack",
-    "security-headers": "workspace:*",
     "tailwindcss": "catalog:stack"
   },
   "devDependencies": {
@@ -24,7 +22,6 @@
     "@effect/tsgo": "catalog:stack",
     "@masseater.dev/start-site": "workspace:*",
     "alchemy": "catalog:stack",
-    "lapse": "workspace:*",
     "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"

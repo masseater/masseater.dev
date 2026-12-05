@@ -18,5 +18,6 @@ The base stack is TypeScript 7, Effect, Alchemy and Cloudflare.
 ## Rules
 
 - Refer to the owner's email address through the reusable Access policy `OwnerPolicy`.
+- Every workspace that runs Vitest lists `lapse()` from `@r_masseater/masseater-utils/lapse` in its `plugins`.
 - Put a site's resources next to the app's stack. Put parts that affect a whole zone or account in the Cloudflare account stack.
 - Keep `effecttsgo/missing-pipeable-signature` off for `**/*.{ts,tsx}` and do not add suppressions for it, because it reports every exported Effect UI component. Check it again when Effect-TS/tsgo answers the owner's question about it. (owner)
