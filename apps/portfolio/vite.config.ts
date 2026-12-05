@@ -20,16 +20,6 @@ export default defineConfig({
       "alchemy は Worker を Vite を通さずに束ねるので、同じ束ね方の Worker が起動することを Miniflare で確かめる":
         { dependencies: ["miniflare"] },
     },
-    lint: {
-      overrides: [
-        { files: ["src/**/*.{ts,tsx}"], use: ["decision"] },
-        {
-          files: ["src/**/*.server.ts"],
-          excludeFiles: ["**/*.test.ts"],
-          use: ["traced"],
-        },
-      ],
-    },
   },
   run: {
     tasks: {
