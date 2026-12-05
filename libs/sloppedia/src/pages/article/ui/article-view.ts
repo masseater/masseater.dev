@@ -19,8 +19,8 @@ export const ArticleView = <Msg>({
   article: Article;
   headings: readonly Heading[];
   body: View.Children<Msg, never>;
-}>): HtmlElement<Msg, "div"> =>
-  html.div
+}>): HtmlElement<Msg, "main"> =>
+  html.main
     .class("mx-auto flex w-full max-w-7xl gap-8 px-4 py-6")
     .children(
       SideToc({ html, label: config.labels.toc, headings }),
