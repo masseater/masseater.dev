@@ -72,7 +72,7 @@ jobs:
           rust-cache: "true"
           sccache: "false"
           telemetry: "false"
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@1f825b932e1a85233322991acd805c65b75dc358
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@7d02e20472888997806f0287172c12886c53eedf
         with:
           only: ""
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -105,7 +105,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       - if: matrix.package.deploy && steps.daily.outputs.deploy != 'false'
-        uses: masseater/ecosystems/.github/shared-actions/credentials@1f825b932e1a85233322991acd805c65b75dc358
+        uses: masseater/ecosystems/.github/shared-actions/credentials@7d02e20472888997806f0287172c12886c53eedf
         with:
           only: ""
       - if: matrix.package.deploy && steps.daily.outputs.deploy != 'false'
@@ -160,7 +160,7 @@ jobs:
           rust-cache: "true"
           sccache: "false"
           telemetry: "false"
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@1f825b932e1a85233322991acd805c65b75dc358
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@7d02e20472888997806f0287172c12886c53eedf
         with:
           only: ""
       - run: vp run -r daily:after
@@ -194,6 +194,6 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: masseater/ecosystems/.github/shared-actions/ci-telemetry@1f825b932e1a85233322991acd805c65b75dc358
+      - uses: masseater/ecosystems/.github/shared-actions/ci-telemetry@7d02e20472888997806f0287172c12886c53eedf
         with:
           github-token: ${{ github.token }}

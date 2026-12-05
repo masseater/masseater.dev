@@ -50,6 +50,6 @@
     "vite-plus": "catalog:stack"
   },
   "engines": {
-    "node": "v26.13.1"
+    "node": "26.14.0"
   }
 }
