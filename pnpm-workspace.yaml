@@ -3,7 +3,6 @@ packages:
   - libs/*
   - infra/*
   - tools/*
-  - .claude
 
 registry: https://npm.flatt.tech/
 networkConcurrency: 8

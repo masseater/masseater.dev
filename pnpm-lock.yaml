@@ -895,31 +895,6 @@ importers:
         specifier: catalog:stack
         version: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.1.0-beta)(yaml@2.9.1)
 
-  .claude:
-    dependencies:
-      '@alchemy.run/cloudflare':
-        specifier: catalog:stack
-        version: 2.0.0-beta.87(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(alchemy@2.0.0-beta.87(patch_hash=04565e36cdbfa3175fef0fe28b8fada034112d7b9131d83b30226baa9dc8758b)(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.2.0)(ws@8.23.1))(effect@4.2.0)
-      '@distilled.cloud/cloudflare':
-        specifier: catalog:stack
-        version: 1.0.0-rc.20(effect@4.2.0)
-      '@effect/platform-node':
-        specifier: 'catalog:'
-        version: 4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0))
-      '@r_masseater/masseater-utils':
-        specifier: 'catalog:'
-        version: 0.13.0(c4a6050ab05ce02c0491484111ede9ed)
-      alchemy:
-        specifier: catalog:stack
-        version: 2.0.0-beta.87(patch_hash=04565e36cdbfa3175fef0fe28b8fada034112d7b9131d83b30226baa9dc8758b)(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.2.0)(ws@8.23.1)
-      effect:
-        specifier: catalog:stack
-        version: 4.2.0
-    devDependencies:
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.11
-
   apps/ai-produced:
     dependencies:
       '@effect/ui':
@@ -942,7 +917,7 @@ importers:
         version: link:../../libs/og-card
       '@r_masseater/masseater-utils':
         specifier: 'catalog:'
-        version: 0.13.0(f88bc282ae6c07b40399bb62d4cc3356)
+        version: 0.13.0(c4a6050ab05ce02c0491484111ede9ed)
       effect:
         specifier: catalog:stack
         version: 4.2.0
@@ -964,7 +939,7 @@ importers:
         version: link:../../infra/start-site
       '@r_masseater/song-format':
         specifier: 'catalog:'
-        version: 0.2.14(5f3852f504b5bd5ead4db16411339ee6)
+        version: 0.2.14(cf1b3d649354e63d9139140e45e79a33)
       alchemy:
         specifier: catalog:stack
         version: 2.0.0-beta.87(patch_hash=04565e36cdbfa3175fef0fe28b8fada034112d7b9131d83b30226baa9dc8758b)(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.2.0)(ws@8.23.1)
@@ -20552,6 +20527,63 @@ snapshots:
     dependencies:
       '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/masseater-utils': 0.13.0(f88bc282ae6c07b40399bb62d4cc3356)
+      ableton-als: 0.5.1
+      effect: 4.2.0
+      fast-xml-parser: 5.12.1
+      langium: 4.4.2
+      midi-file: 1.2.4
+      tonal: 6.19.0
+      vite-plus: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(esbuild@0.28.1)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.1)(publint@0.3.25)(terser@5.51.4)(typescript@7.1.0-beta)(yaml@2.9.1)
+      vscode-languageserver: 11.0.2
+    optionalDependencies:
+      '@effect/platform-node-shared': 4.2.0(effect@4.2.0)
+      ts-content-mapper: 0.1.1
+    transitivePeerDependencies:
+      - '@alchemy.run/cloudflare'
+      - '@anthropic-ai/claude-agent-sdk'
+      - '@bufbuild/protobuf'
+      - '@effect/atom-react'
+      - '@effect/sql-sqlite-node'
+      - '@fontsource-variable/roboto-flex'
+      - '@npmcli/package-json'
+      - '@opentelemetry/api'
+      - '@opentelemetry/browser-instrumentation'
+      - '@opentelemetry/browser-sdk'
+      - '@opentelemetry/exporter-logs-otlp-http'
+      - '@opentelemetry/exporter-trace-otlp-http'
+      - '@opentelemetry/sdk-logs'
+      - '@opentelemetry/sdk-node'
+      - '@opentelemetry/sdk-trace'
+      - '@pnpm/deps.path'
+      - '@pnpm/lockfile.fs'
+      - '@pnpm/workspace.projects-reader'
+      - '@pnpm/workspace.workspace-manifest-reader'
+      - '@pnpm/workspace.workspace-manifest-writer'
+      - '@tailwindcss/vite'
+      - '@tanstack/react-start'
+      - '@tauri-apps/api'
+      - '@vitejs/plugin-react'
+      - '@vitest/browser-playwright'
+      - alchemy
+      - class-variance-authority
+      - clsx
+      - dejavu-fonts-ttf
+      - elysia
+      - lucide-react
+      - niconico-embed-player
+      - playwright
+      - quicktype-core
+      - radix-ui
+      - react
+      - srvx
+      - tailwind-merge
+      - tailwindcss
+      - tw-animate-css
+
+  '@r_masseater/song-format@0.2.14(cf1b3d649354e63d9139140e45e79a33)':
+    dependencies:
+      '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0))
+      '@r_masseater/masseater-utils': 0.13.0(c4a6050ab05ce02c0491484111ede9ed)
       ableton-als: 0.5.1
       effect: 4.2.0
       fast-xml-parser: 5.12.1
