@@ -2,19 +2,19 @@ import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { serverPageHeaders } from "@r_masseater/masseater-utils/security-headers";
 import { waitForLogs, waitForSpans } from "@r_masseater/masseater-utils/vitest-otlp";
 import type { ReceivedSpan } from "@r_masseater/masseater-utils/vitest-otlp";
-import {
-  Array as Arr,
-  Duration,
-  Effect,
-  Option,
-  Predicate,
-  Record as Rec,
-  Schema,
-  pipe,
-} from "effect";
+import { Array as Arr, Duration, Effect, Option, Predicate, pipe } from "effect";
 import type { Cause } from "effect";
 import { expect, test } from "vite-plus/test";
 
+import {
+  COMMAND,
+  EVERY_VITAL,
+  VITALS,
+  decodeLine,
+  hasAttribute,
+  measured,
+} from "./telemetry.test.support.ts";
+import type { Annotations } from "./telemetry.test.support.ts";
 import {
   browserAdd,
   browserClicks,
@@ -32,37 +32,9 @@ const NOT_FOUND = 404;
 const PAGE_POLICY = serverPageHeaders({ report: "/_reports" })["Content-Security-Policy"];
 const BROWSER_EXPORT_SECONDS = 20;
 const BROWSER_EXPORT = Duration.seconds(BROWSER_EXPORT_SECONDS);
-const VITALS = ["ttfb", "fcp", "lcp", "inp", "cls"];
 const TRACE_CONTEXT = "http.request.header.traceparent";
 
 type WaitError = Effect.Error<ReturnType<typeof waitForSpans>> | Cause.NoSuchElementError;
-
-const Line = Schema.Struct({
-  message: Schema.String,
-  annotations: Schema.Record(Schema.String, Schema.Unknown),
-});
-
-type Annotations = (typeof Line.Type)["annotations"];
-
-const decodeLine = Schema.decodeUnknownOption(Schema.fromJsonString(Line));
-
-const decodeAttributes = Schema.decodeUnknownOption(Schema.Record(Schema.String, Schema.Unknown));
-
-const attributeOf =
-  (key: string) =>
-  (annotations: Annotations): Option.Option<unknown> =>
-    pipe(
-      decodeAttributes(annotations["attributes"]),
-      Option.flatMap((attributes) => Rec.get(attributes, key)),
-    );
-
-const hasAttribute =
-  (key: string, value: unknown) =>
-  (annotations: Annotations): boolean =>
-    pipe(
-      attributeOf(key)(annotations),
-      Option.exists((found) => found === value),
-    );
 
 const fromBrowser = (
   message: string,
@@ -153,45 +125,6 @@ const buildTelemetry = Effect.gen(function* build() {
       span.attributes["plover.build.side"] === "client",
   );
   return { app, prerendered, file };
-});
-
-const COMMAND = {
-  scope: "effect",
-  attributes: { path: "/Plover/TodosPage[app]", message: "ClickedAdd" },
-};
-
-const EVERY_VITAL = pipe(
-  VITALS,
-  Arr.map(() => true),
-);
-
-const isCount =
-  (key: string) =>
-  (annotations: Annotations): boolean =>
-    pipe(attributeOf(key)(annotations), Option.exists(Predicate.isNumber));
-
-const measured = ({
-  vitals,
-  hydrated,
-  hidden,
-}: Readonly<{
-  vitals: readonly Annotations[];
-  hydrated: Annotations;
-  hidden: Annotations;
-}>): Readonly<{
-  attributed: readonly boolean[];
-  sized: boolean;
-  device: boolean;
-  dwell: boolean;
-}> => ({
-  attributed: pipe(
-    vitals,
-    Arr.map((vital) => Predicate.isString(vital["body"])),
-  ),
-  sized: isCount("plover.ssr.state_bytes")(hydrated),
-  device:
-    isCount("browser.viewport.width")(hydrated) && isCount("browser.hardware_concurrency")(hidden),
-  dwell: isCount("browser.page.visible_duration")(hidden),
 });
 
 test("a query, a command and an HTTP route written next to the app run in the Worker, and the browser reaches them at REST URLs", () =>
