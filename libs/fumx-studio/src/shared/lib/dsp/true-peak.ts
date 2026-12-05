@@ -1,4 +1,4 @@
-import { Array as Arr, pipe } from "effect";
+import { Array as Arr, pipe, Number as Num } from "effect";
 
 const TAPS = 12;
 const QUARTER = 0.25;
@@ -54,7 +54,8 @@ const quiet = (channel: Float32Array, index: number, ceiling: number): boolean =
 export const truePeakAt =
   (ceiling: number) =>
   (channel: Float32Array, index: number): number => {
-    if (index < TAPS || index > channel.length - TAPS - AFTER || quiet(channel, index, ceiling)) {
+    const inside = Num.between(index, { minimum: TAPS, maximum: channel.length - TAPS - AFTER });
+    if (!inside || quiet(channel, index, ceiling)) {
       return SILENT;
     }
     let most = SILENT;

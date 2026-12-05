@@ -5,4 +5,4 @@ import { Command } from "effect/cli";
 import { watashi } from "./cli.ts";
 import { VERSION } from "./version.ts";
 
-runMain("watashi")(Command.run(watashi, { version: VERSION }));
+watashi.pipe(Command.run({ version: VERSION }), runMain("watashi"));

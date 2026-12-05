@@ -191,7 +191,7 @@ const attributesFrom = (handlers: ElementHandlers): string => {
       MutableRef.update(attributes, Arr.append(` ${name}="${value}"`));
     },
   });
-  return Arr.join(MutableRef.get(attributes), "");
+  return attributes.pipe(MutableRef.get, Arr.join(""));
 };
 
 const rewrite = (html: string, [selector, handlers]: Rule): string => {

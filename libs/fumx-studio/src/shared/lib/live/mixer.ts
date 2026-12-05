@@ -1,5 +1,5 @@
 import type { MixPlayer, PlayerSetup, TapeSource } from "@masseater.dev/daw-view/worklet";
-import { Array as Arr, Option, pipe } from "effect";
+import { Array as Arr, Option, pipe, Number as Num } from "effect";
 
 import { SAMPLE_RATE } from "#/shared/lib/dsp/number.ts";
 
@@ -77,10 +77,11 @@ const mixPlayerOf = ({ tape, sampleRate, frames, tracks, master }: Mixing): MixP
       frames,
       position: () => cursor.position,
       seek: (frame) => {
-        cursor.position = Math.max(SILENT, Math.min(frames, Math.round(frame)));
+        cursor.position = Num.clamp(Math.round(frame), { minimum: SILENT, maximum: frames });
       },
       fill: (left, right, count) => {
-        const end = Math.max(SILENT, Math.min(count, frames - cursor.position));
+        const available = Math.min(count, frames - cursor.position);
+        const end = Math.max(SILENT, available);
         left.fill(SILENT, SILENT, count);
         right.fill(SILENT, SILENT, count);
         for (let track = SILENT; track < tracks; track += ONE) {

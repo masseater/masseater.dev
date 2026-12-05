@@ -110,10 +110,8 @@ const frameOf: Fn<Readonly<{ video: HTMLVideoElement; track: DanceTrack }>, Fram
   track,
 }) => {
   const time = video.currentTime;
-  const frame = Math.min(
-    Math.floor(time * track.fps),
-    Math.max(track.frames.length - LAST_OFFSET, FIRST_FRAME),
-  );
+  const last = Math.max(track.frames.length - LAST_OFFSET, FIRST_FRAME);
+  const frame = Math.min(Math.floor(time * track.fps), last);
   return {
     time,
     frame,

@@ -128,15 +128,17 @@ export class Accessories {
     pipe(
       root.frame,
       Option.map((spec) => {
-        const frame = Option.getOrElse(
-          Option.flatMap(Option.fromNullishOr(spec.pin), this.#pins.of),
-          () =>
-            new Frame(this.#rig, {
-              spec,
-              frames: this.#frames,
-              anchor: [root.px, root.py],
-              stand: root.type === "sprout",
-            }),
+        const frame = Option.fromNullishOr(spec.pin).pipe(
+          Option.flatMap(this.#pins.of),
+          Option.getOrElse(
+            () =>
+              new Frame(this.#rig, {
+                spec,
+                frames: this.#frames,
+                anchor: [root.px, root.py],
+                stand: root.type === "sprout",
+              }),
+          ),
         );
         this.#made.set(root, frame);
         return frame;

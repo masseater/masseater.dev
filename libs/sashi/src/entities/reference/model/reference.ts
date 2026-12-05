@@ -105,7 +105,10 @@ const fieldsOf = ({
       ["date", date],
     ] as const,
     Arr.flatMap(([key, value]) =>
-      Option.toArray(Option.map(Option.fromNullishOr(value), (found) => [key, found] as const)),
+      Option.fromNullishOr(value).pipe(
+        Option.map((found) => [key, found] as const),
+        Option.toArray,
+      ),
     ),
   );
 

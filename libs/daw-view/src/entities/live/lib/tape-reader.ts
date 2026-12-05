@@ -1,4 +1,4 @@
-import { Option, Schema } from "effect";
+import { Option, Schema, Number as Num } from "effect";
 
 import type { TapeSource, TrackBlock } from "#/entities/live/model/player.ts";
 import { DeliverySchema } from "#/entities/live/model/protocol.ts";
@@ -27,7 +27,7 @@ const deliveryOf = Schema.decodeUnknownOption(DeliverySchema);
 const near =
   (center: number) =>
   (index: number): boolean =>
-    index >= center - BEHIND && index <= center + AHEAD;
+    Num.between(index, { minimum: center - BEHIND, maximum: center + AHEAD });
 
 interface Marks {
   readonly at: number;

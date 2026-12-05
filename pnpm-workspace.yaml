@@ -214,7 +214,7 @@ catalogs:
     "@distilled.cloud/cloudflare": 1.0.0-rc.20
     "@effect/atom-react": 4.2.0
     "@huggingface/transformers": 4.3.2
-    "@effect/tsgo": 0.74.3
+    "@effect/tsgo": 0.76.0
     better-auth: 1.7.29
     "@alchemy.run/cloudflare": 2.0.0-beta.87
     "@alchemy.run/cloudflare-runtime": 2.0.0-beta.87

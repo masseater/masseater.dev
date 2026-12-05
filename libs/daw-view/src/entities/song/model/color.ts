@@ -1,4 +1,4 @@
-import { Option, String as Str, pipe } from "effect";
+import { Option, String as Str, pipe, Number as Num } from "effect";
 
 import type { Tone } from "./song.ts";
 
@@ -60,7 +60,7 @@ interface Cones {
 }
 
 const encoded = (linear: number): number => {
-  const value = Math.min(LIGHT, Math.max(DARK, linear));
+  const value = Num.clamp(linear, { minimum: DARK, maximum: LIGHT });
   if (value <= LINEAR_LIMIT) {
     return Math.round(CHANNEL_MAX * LINEAR_GAIN * value);
   }

@@ -39,7 +39,7 @@ const armedLead = (): Promise<number> =>
     Effect.gen(function* armInAnHour() {
       const { storage, alarmAt } = storageWith({});
       const now = yield* DateTime.now;
-      const startAt = DateTime.toEpochMillis(DateTime.add(now, { hours: 1 }));
+      const startAt = now.pipe(DateTime.add({ hours: 1 }), DateTime.toEpochMillis);
       yield* arm(storage, startAt);
       const wakeAt = yield* Effect.fromOption(alarmAt());
       return startAt - wakeAt;

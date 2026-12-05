@@ -23,7 +23,10 @@ const AppNoDeps = Html.component({
     loaded: {
       query: LoadBody,
       args: ({ model }) =>
-        Option.getOrUndefined(Option.map(slugOf(model.route), (slug) => ({ slug }))),
+        slugOf(model.route).pipe(
+          Option.map((slug) => ({ slug })),
+          Option.getOrUndefined,
+        ),
     },
   },
 }).make({

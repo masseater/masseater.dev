@@ -66,11 +66,12 @@ const isLanding = (spent: number): boolean => {
 
 const hopping = (spent: number, outbound: boolean): Beat => ({
   errand: { kind: "hop", progress: spent / HOP.span, outbound },
-  wisps: Arr.fromOption(
-    Option.map(Option.liftPredicate(spent, isLanding), () => ({
+  wisps: Option.liftPredicate(spent, isLanding).pipe(
+    Option.map((): Wisp => ({
       kind: "puff",
       at: siteOf(outbound),
     })),
+    Arr.fromOption,
   ),
 });
 
@@ -102,14 +103,12 @@ const hopBeat = (salt: number, time: number): Beat => {
 };
 
 const plumeAt = (age: number): readonly Wisp[] =>
-  Arr.fromOption(
-    Option.map(
-      Option.liftPredicate(
-        age,
-        (spent) => spent >= SORTIE.plume.from && spent < SORTIE.plume.until,
-      ),
-      () => ({ kind: "plume", at: "pad" }),
-    ),
+  Option.liftPredicate(
+    age,
+    (spent) => spent >= SORTIE.plume.from && spent < SORTIE.plume.until,
+  ).pipe(
+    Option.map((): Wisp => ({ kind: "plume", at: "pad" })),
+    Arr.fromOption,
   );
 
 const flying = (age: number, returning: boolean, heading: number): Beat => ({

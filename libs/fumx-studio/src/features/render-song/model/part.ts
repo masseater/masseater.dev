@@ -11,8 +11,9 @@ export const renderPart = Effect.fn("fumx.part")(function* renderPart(
   session: Session,
   key: string,
 ) {
-  const use = yield* Effect.mapError(Effect.fromOption(song.mix), () =>
-    Unplayable.make({ part: `part ${key}` }),
+  const use = yield* song.mix.pipe(
+    Effect.fromOption,
+    Effect.mapError(() => Unplayable.make({ part: `part ${key}` })),
   );
   return yield* pluggedPart(contextOf(song)(session))(use)(key);
 });

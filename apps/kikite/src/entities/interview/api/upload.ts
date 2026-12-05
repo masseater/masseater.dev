@@ -40,7 +40,7 @@ const saveIfChanged = Effect.fn("kikite.saveIfChanged")(function* saveIfChanged(
 /** @internal */
 export const autosaving = Effect.gen(function* autosaving() {
   const last = yield* Ref.make("");
-  yield* Effect.repeat(saveIfChanged(last), Schedule.spaced(SAVE_EVERY));
+  yield* last.pipe(saveIfChanged, Effect.repeat(Schedule.spaced(SAVE_EVERY)));
 });
 
 /** @internal */

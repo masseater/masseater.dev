@@ -1,4 +1,4 @@
-import { Array as Arr, Option, pipe } from "effect";
+import { Array as Arr, Option, pipe, Number as Num } from "effect";
 
 import {
   STEPS_PER_BAR,
@@ -66,7 +66,7 @@ const flashes = (track: Track, time: number): boolean =>
   );
 
 const valueAt = (automation: Automation, step: number): string => {
-  const index = Math.min(Math.max(NONE, step), automation.values.length - ONE);
+  const index = Num.clamp(step, { minimum: NONE, maximum: automation.values.length - ONE });
   const value = automation.values[index] ?? NONE;
   if (automation.unit === "Hz") {
     return hertz(value);

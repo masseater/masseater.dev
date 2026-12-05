@@ -66,7 +66,8 @@ const TabButton = <Msg>({
     .on("click", onChoose(name))
     .on(
       "keydown",
-      ({ key }) => Option.getOrUndefined(Option.map(tabAfterKey({ key, current: tab }), onMove)),
+      ({ key }) =>
+        tabAfterKey({ key, current: tab }).pipe(Option.map(onMove), Option.getOrUndefined),
       { preventDefault: true },
     )
     .children(playground.panes[name]);

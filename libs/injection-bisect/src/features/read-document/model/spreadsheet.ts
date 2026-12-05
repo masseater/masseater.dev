@@ -24,8 +24,9 @@ const csvOf = (bytes: Uint8Array): Effect.Effect<string, ReadError> =>
       return pipe(
         SheetNames,
         Arr.flatMap((name) =>
-          Option.toArray(
-            Option.map(Option.fromNullishOr(Sheets[name]), (sheet) => utils.sheet_to_csv(sheet)),
+          Option.fromNullishOr(Sheets[name]).pipe(
+            Option.map((sheet) => utils.sheet_to_csv(sheet)),
+            Option.toArray,
           ),
         ),
         Arr.join("\n"),

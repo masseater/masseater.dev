@@ -1,4 +1,4 @@
-import { Array as Arr, pipe } from "effect";
+import { Array as Arr, pipe, Number as Num } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 
 import type { NoteEvent, Structure } from "./song.ts";
@@ -28,7 +28,6 @@ const EVENTS: readonly NoteEvent[] = [
 ];
 
 const WINDOW = { from: 1.2, to: 1.3 } as const;
-const NONE = 0;
 
 const session = sessionOf(STRUCTURE)({ events: EVENTS, automation: [], roots: [] });
 
@@ -53,9 +52,7 @@ describe("a session", () => {
     );
 
     expect(Arr.head(tops)).toStrictEqual(Arr.head([RULER_HEIGHT]));
-    expect(session.height).toBe(
-      RULER_HEIGHT + Arr.reduce(heights, NONE, (sum, height) => sum + height),
-    );
+    expect(session.height).toBe(RULER_HEIGHT + Num.sumAll(heights));
   });
 });
 

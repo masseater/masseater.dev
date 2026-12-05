@@ -1,3 +1,5 @@
+import { Number as Numeric, Array as Arr } from "effect";
+
 import { ONE, ZERO } from "#/shared/lib/consts.ts";
 
 import type { AvatarSpec } from "./spec.ts";
@@ -78,7 +80,10 @@ export const makeHead = (parts: {
     pivotY: HEAD.pivotY,
     faceTop: face.y0,
     faceHeight: face.radius.length,
-    faceRadius: Math.max(...face.radius),
+    faceRadius: Arr.match(face.radius, {
+      onEmpty: () => Number.NEGATIVE_INFINITY,
+      onNonEmpty: Arr.max(Numeric.Order),
+    }),
     faceRows: face.radius,
     tiltOrigin: face.y0 + face.radius.length - ONE,
     bodyBottom: parts.spec.yMax,

@@ -1,3 +1,5 @@
+import { Number as Num } from "effect";
+
 export interface Span {
   readonly low: number;
   readonly high: number;
@@ -6,4 +8,4 @@ export interface Span {
 export const clamp =
   ({ low, high }: Span) =>
   (value: number): number =>
-    Math.min(high, Math.max(low, value));
+    Num.clamp(value, { minimum: low, maximum: high });

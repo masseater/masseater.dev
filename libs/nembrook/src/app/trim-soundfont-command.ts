@@ -23,5 +23,5 @@ const command = Command.make(
 );
 
 export const runTrimSoundfont = (): void => {
-  runMain("trim-soundfont")(Command.run(command, { version: "0.0.0" }));
+  command.pipe(Command.run({ version: "0.0.0" }), runMain("trim-soundfont"));
 };

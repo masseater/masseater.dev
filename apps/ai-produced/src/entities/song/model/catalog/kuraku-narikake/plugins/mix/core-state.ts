@@ -1,7 +1,7 @@
 import { SAMPLE_RATE, decibels } from "@masseater.dev/fumx-studio/dsp/number";
 import type { Blocks } from "@masseater.dev/fumx-studio/live/tape";
 import { onePole, smoothingOf } from "@masseater.dev/fumx-studio/studio/dynamics";
-import { Array as Arr, Schema, pipe } from "effect";
+import { Array as Arr, Schema, pipe, Number as Num } from "effect";
 
 import { designed } from "./coefficients.ts";
 import type { Coefficients } from "./coefficients.ts";
@@ -186,5 +186,8 @@ export const seek =
     core.state.fill(SILENT);
     core.envelopes.fill(SILENT);
     keepSideLow(SILENT)(core);
-    core.cursor[CURSOR.position] = Math.max(SILENT, Math.min(core.frames, Math.round(frame)));
+    core.cursor[CURSOR.position] = Num.clamp(Math.round(frame), {
+      minimum: SILENT,
+      maximum: core.frames,
+    });
   };

@@ -26,7 +26,7 @@ const daysBefore = ({
 }: Readonly<{ date: string; days: number }>): Option.Option<string> =>
   pipe(
     DateTime.make(date),
-    Option.map((time) => isoDate(DateTime.subtract(time, { days }))),
+    Option.map((time) => time.pipe(DateTime.subtract({ days }), isoDate)),
   );
 
 const latest = (dates: readonly string[]): Option.Option<string> =>

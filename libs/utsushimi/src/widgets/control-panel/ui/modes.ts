@@ -44,7 +44,7 @@ const startCamera = (parts: PanelParts, view: PanelView): void => {
   if (!parts.senses.cameraReady) {
     view.status(STATUS.preparing);
   }
-  Effect.runFork(Effect.map(parts.senses.startCamera(view.camera), settle(parts, view)));
+  parts.senses.startCamera(view.camera).pipe(Effect.map(settle(parts, view)), Effect.runFork);
 };
 
 const mark = (root: ParentNode, mode: Mode): void => {

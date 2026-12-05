@@ -1,6 +1,8 @@
-import { Array as Arr, Order, pipe } from "effect";
+import { Array as Arr, Order, pipe, Number as Num } from "effect";
 
-import { ONE, PRECISION } from "./units.ts";
+import { ONE } from "./units.ts";
+
+const STEP_DIGITS = 3;
 
 export const TRACKS = ["Lead", "Counter", "Bass", "Pad", "Stab", "Arp", "Arp 2", "Run"] as const;
 
@@ -36,9 +38,9 @@ export interface DrumHit {
 const MAX_VELOCITY = 127;
 
 export const clampVelocity = (velocity: number): number =>
-  Math.max(ONE, Math.min(MAX_VELOCITY, Math.round(velocity)));
+  Num.clamp(Math.round(velocity), { minimum: ONE, maximum: MAX_VELOCITY });
 
-export const roundStep = (step: number): number => Math.round(step * PRECISION) / PRECISION;
+export const roundStep = (step: number): number => Num.round(step, STEP_DIGITS);
 
 export const voiced = (note: Voiced): Voiced => ({
   track: note.track,

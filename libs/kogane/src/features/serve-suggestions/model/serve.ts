@@ -79,5 +79,5 @@ export const serve = Effect.fn("serve")(function* serve(dataDirectory: string) {
     Layer.provide(indexLayer),
     Layer.provide(transport),
   );
-  yield* Effect.raceFirst(Layer.launch(server), untilIdle(touched));
+  yield* server.pipe(Layer.launch, Effect.raceFirst(untilIdle(touched)));
 });

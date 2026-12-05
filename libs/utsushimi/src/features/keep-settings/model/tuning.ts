@@ -53,7 +53,10 @@ const inner = (table: Table, key: string): Table =>
 const renameEntry =
   (values: Numbers) =>
   ([from, to]: readonly [string, string]): readonly (readonly [string, number])[] =>
-    Arr.fromOption(Option.map(Rec.get(values, from), (value) => [to, value] as const));
+    Rec.get(values, from).pipe(
+      Option.map((value) => [to, value] as const),
+      Arr.fromOption,
+    );
 
 const swapEntry = ([from, to]: readonly [string, string]): readonly [string, string] => [to, from];
 

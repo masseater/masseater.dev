@@ -41,7 +41,7 @@ export const wakeProject = (
   project: Option.Option<string>,
 ): Effect.Effect<Woken, never, RequestsDb | RoutineService> =>
   fired(project).pipe(
-    Effect.tap((woke) => Effect.when(markWoken(project), Effect.succeed(woke === "fired"))),
+    Effect.tap((woke) => project.pipe(markWoken, Effect.when(Effect.succeed(woke === "fired")))),
     Effect.catchCause((cause) =>
       Effect.logWarning("claude_routine.wake_failed", cause).pipe(
         Effect.annotateLogs({ project: Option.getOrElse(project, () => "") }),

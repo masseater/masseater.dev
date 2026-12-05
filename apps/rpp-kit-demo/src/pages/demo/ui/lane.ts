@@ -1,6 +1,6 @@
 import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { Array as Arr, Option, pipe } from "effect";
+import { Array as Arr, Number as Num, Option, pipe } from "effect";
 import type { Note, Track } from "rpp-kit";
 
 import { fillOf, song } from "#/entities/song/index.ts";
@@ -34,8 +34,8 @@ const laneNotesOf = (track: Track): Option.Option<LaneNotes> => {
     notes,
     Arr.map((note) => note.pitch),
   );
-  const low = Math.min(...pitches);
-  const span = Math.max(ROW, Math.max(...pitches) - low + ROW);
+  const low = Arr.min(pitches, Num.Order);
+  const span = Math.max(ROW, Arr.max(pitches, Num.Order) - low + ROW);
   return Option.some({ notes, low, span, fill: fillOf(track.index) });
 };
 

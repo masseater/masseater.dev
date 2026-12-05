@@ -29,10 +29,13 @@ export const reusePrior = Effect.fn("reusePrior")(function* reusePrior(
   const reused: DecisionAdapter = {
     model: adapter.model,
     decide: (item) =>
-      Option.match(HashMap.get(prior, item.id), {
-        onNone: () => adapter.decide(item),
-        onSome: (outcome) => Effect.succeed(outcome),
-      }),
+      prior.pipe(
+        HashMap.get(item.id),
+        Option.match({
+          onNone: () => adapter.decide(item),
+          onSome: (outcome) => Effect.succeed(outcome),
+        }),
+      ),
   };
   return reused;
 });

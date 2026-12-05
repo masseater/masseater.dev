@@ -85,9 +85,9 @@ const locationOf = (node: Node): Option.Option<Span> =>
 const parentTagOf = (node: Node): string =>
   Match.value(node).pipe(
     Match.when({ parentNode: Match.defined }, ({ parentNode }) =>
-      Option.getOrElse(
-        Option.map(Option.fromNullishOr(parentNode), ({ nodeName }) => nodeName),
-        () => "",
+      Option.fromNullishOr(parentNode).pipe(
+        Option.map(({ nodeName }) => nodeName),
+        Option.getOrElse(() => ""),
       ),
     ),
     Match.orElse(() => ""),
@@ -102,9 +102,9 @@ const ownSpans = (text: string, node: Node): readonly Span[] =>
       }),
     ),
     Match.when({ nodeName: "#text", value: Match.string }, (textNode) =>
-      Option.match(
-        Option.filter(locationOf(textNode), () => Str.trim(textNode.value) !== ""),
-        {
+      locationOf(textNode).pipe(
+        Option.filter(() => Str.trim(textNode.value) !== ""),
+        Option.match({
           onNone: () => NO_SPANS,
           onSome: (span) => {
             if (LINE_BY_LINE.has(parentTagOf(textNode))) {
@@ -112,7 +112,7 @@ const ownSpans = (text: string, node: Node): readonly Span[] =>
             }
             return [span];
           },
-        },
+        }),
       ),
     ),
     Match.when({ attrs: Match.defined }, (element) => attributeSpans(text, element)),
