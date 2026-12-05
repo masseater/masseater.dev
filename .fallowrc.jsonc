@@ -16,7 +16,7 @@
     },
   ],
   "overrides": [{ "files": ["**/generated/**"], "rules": { "unused-enum-members": "off" } }],
-  "ignoreDependencies": ["@effect/language-service", "fallow-similar-code", "oxlint-tsgolint"],
+  "ignoreDependencies": ["@effect/language-service", "oxlint-tsgolint"],
   "workspaces": {
     "settings": {
       "apps/portfolio": {
