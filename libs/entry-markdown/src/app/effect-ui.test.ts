@@ -73,7 +73,9 @@ test(
         heading: pipe(html, Str.includes('<h1 id="見出し">見出し</h1>')),
         alignedCell: pipe(html, Str.includes('style="text-align:right"')),
         scrollTable:
-          /<section aria-label="表"[^>]*tabindex="0"[^>]*class="my-8 overflow-x-auto"/u.test(html),
+          /<div role="group" aria-label="表"[^>]*tabindex="0"[^>]*class="my-8 overflow-x-auto"/u.test(
+            html,
+          ),
         lazyImage: /<img[^>]*loading="lazy"/u.test(html),
         footnoteTrigger: /<sup><a[^>]*data-footnote-ref[^>]*>1<\/a>/u.test(html),
         footnotes: pipe(html, Str.includes('<h2 id="footnote-label">出典</h2>')),
