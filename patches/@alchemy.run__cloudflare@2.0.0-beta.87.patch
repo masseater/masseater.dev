@@ -1,0 +1,26 @@
+diff --git a/lib/Workers/Assets.js b/lib/Workers/Assets.js
+index 075182ce9116cef909966f252d0c4c406e0dbc34..9e0156cef20e8a9d56ff6dcf5574493fd981a075 100644
+--- a/lib/Workers/Assets.js
++++ b/lib/Workers/Assets.js
+@@ -12,7 +12,7 @@ import * as Predicate from "effect/Predicate";
+ import * as Schedule from "effect/Schedule";
+ import * as Semaphore from "effect/Semaphore";
+ const MAX_ASSET_SIZE = 1024 * 1024 * 25; // 25MB
+-const MAX_ASSET_COUNT = 20_000;
++const MAX_ASSET_COUNT = 100_000;
+ export const isAssets = (value) => value?.kind === "Cloudflare.Workers.Assets";
+ /**
+  * `base` → manifest path prefix. Only a root-relative base names a path
+diff --git a/src/Workers/Assets.ts b/src/Workers/Assets.ts
+index 1cd1de32a9e6fa9eb4ecf76256e54682c53f5d72..87ffffbd8d2f9fa67f27d8733bbae50027de6593 100644
+--- a/src/Workers/Assets.ts
++++ b/src/Workers/Assets.ts
+@@ -15,7 +15,7 @@ import * as Schedule from "effect/Schedule";
+ import * as Semaphore from "effect/Semaphore";
+ 
+ const MAX_ASSET_SIZE = 1024 * 1024 * 25; // 25MB
+-const MAX_ASSET_COUNT = 20_000;
++const MAX_ASSET_COUNT = 100_000;
+ 
+ export interface Assets {
+   kind: "Cloudflare.Workers.Assets";
