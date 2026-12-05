@@ -1,6 +1,7 @@
 import type { Component, Router, View } from "@effect/ui";
 import type { BrowserHost, Html } from "@effect/ui/html";
 import type { PageSources } from "@r_masseater/masseater-utils/security-headers";
+import type { Effect } from "effect";
 
 import type { ReactiveServices } from "#/shared/atom/index.ts";
 
@@ -33,6 +34,7 @@ export interface App<
   readonly prerender?: readonly string[];
   readonly published?: boolean;
   readonly csp?: PageSources;
+  readonly preload?: (route: Routes["Type"]) => Effect.Effect<void>;
 }
 
 /** @stability experimental */

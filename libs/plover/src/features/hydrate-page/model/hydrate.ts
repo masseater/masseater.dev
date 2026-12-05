@@ -23,16 +23,14 @@ export const hydrate = <
   Events,
   Elements extends View.Elements,
   Routes extends Router.Routes,
->({
-  root,
-  routes,
-  published = false,
-}: App<Name, Model, Msg, Events, Elements, Routes>): Effect.Effect<never, StartFailure> =>
+>(
+  definition: App<Name, Model, Msg, Events, Elements, Routes>,
+): Effect.Effect<never, StartFailure> =>
   pipe(
-    hydrated({ root, routes }),
+    hydrated(definition),
     Layer.provide(registryLayer),
     Layer.provide(remoteLayer),
-    Layer.provide(routerOf(routes, base, published)),
+    Layer.provide(routerOf(definition.routes, base, definition.published ?? false)),
     Layer.provide(telemetryLayer),
     Layer.launch,
   );

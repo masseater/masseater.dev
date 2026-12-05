@@ -34,8 +34,14 @@ export const hydrated = <
 >({
   root,
   routes,
+  preload = (): Effect.Effect<void> => Effect.void,
 }: App<Name, Model, Msg, Events, Elements, Routes>): Layer.Layer<
   never,
   Schema.SchemaError | Cause.NoSuchElementError,
   Exclude<AppServices, Html.Host>
-> => hydrationOf(root, Router.props(routes), reportedPage);
+> =>
+  hydrationOf(
+    root,
+    Router.props(routes).pipe(Effect.tap(({ route }) => preload(route))),
+    reportedPage,
+  );

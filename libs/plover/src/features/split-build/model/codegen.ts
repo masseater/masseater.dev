@@ -250,10 +250,8 @@ export const workerModule = ({ entry, server, bridge, service, stage }: WorkerMo
 
 const ENTRY_CHECK = [
   "",
-  "type Unprovided<Needed extends true> = Needed;",
-  "",
   "/** @internal */",
-  "export type NeedsServerEntry = Unprovided<[Needs] extends [never] ? true : false>;",
+  "export type NeedsServerEntry<Needed extends true = [Needs] extends [never] ? true : false> = Needed;",
 ];
 
 const onlyWhen = (present: boolean, parts: readonly string[]): readonly string[] => {
