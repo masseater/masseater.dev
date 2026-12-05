@@ -1,4 +1,4 @@
-import { PageHeader } from "@masseater.dev/ui/page-header";
+import { PageHeader } from "@r_masseater/masseater-utils/ui/page-header";
 import type { ReactNode } from "react";
 
 const TITLE = "Page title";

@@ -20,18 +20,15 @@
     "@alchemy.run/cloudflare": "catalog:stack",
     "@effect/platform-node": "catalog:",
     "@effect/ui": "catalog:",
-    "@masseater.dev/ui": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "alchemy": "catalog:stack",
     "effect": "catalog:stack",
-    "security-headers": "workspace:*",
     "sitemap": "catalog:",
     "vite-plus": "catalog:stack"
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",
-    "@types/node": "catalog:",
-    "lapse": "workspace:*"
+    "@types/node": "catalog:"
   }
 }

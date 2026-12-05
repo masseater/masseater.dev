@@ -1,4 +1,4 @@
-import { EMBEDDED_VIDEO_SOURCES } from "security-headers";
+import { EMBEDDED_VIDEO_SOURCES } from "@r_masseater/masseater-utils/security-headers";
 
 import type { BucketSite } from "./bucket-site.ts";
 

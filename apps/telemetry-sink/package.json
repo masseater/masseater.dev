@@ -18,7 +18,6 @@
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@types/node": "catalog:",
     "alchemy": "catalog:stack",
-    "lapse": "workspace:*",
     "typescript": "catalog:stack",
     "vite-plus": "catalog:stack"
   }

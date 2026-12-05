@@ -1,4 +1,4 @@
-import { cn } from "@masseater.dev/ui/cn";
+import { cn } from "@r_masseater/masseater-utils/ui/cn";
 import { Array as Arr, Option, pipe } from "effect";
 import type { ReactNode } from "react";
 

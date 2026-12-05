@@ -1,5 +1,5 @@
 import type { Html } from "@effect/ui/html";
-import { portfolio, sectionUrl } from "@masseater.dev/ui/portfolio";
+import { portfolio, sectionUrl } from "@r_masseater/masseater-utils/ui/portfolio";
 import { Array as Arr, Record as Rec, String as Str, pipe } from "effect";
 
 import type { HtmlElement } from "#/shared/lib/element-types.ts";

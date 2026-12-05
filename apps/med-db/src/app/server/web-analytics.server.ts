@@ -1,4 +1,4 @@
-import { beaconHtml } from "@masseater.dev/ui/web-analytics";
+import { beaconHtml } from "@r_masseater/masseater-utils/ui/web-analytics";
 import { env } from "cloudflare:workers";
 
 export const injectBeacon = (response: Response): Response =>

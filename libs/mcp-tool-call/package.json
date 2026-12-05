@@ -13,15 +13,13 @@
   "dependencies": {
     "@modelcontextprotocol/server": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
-    "jose": "catalog:",
-    "security-headers": "workspace:*"
+    "jose": "catalog:"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:",
     "@effect/vitest": "catalog:",
     "@modelcontextprotocol/client": "catalog:",
-    "effect": "catalog:stack",
-    "lapse": "workspace:*"
+    "effect": "catalog:stack"
   },
   "peerDependencies": {
     "effect": "^4.0.0"

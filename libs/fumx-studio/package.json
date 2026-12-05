@@ -26,7 +26,6 @@
   "devDependencies": {
     "@effect/vitest": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
-    "lapse": "workspace:*",
     "typescript": "catalog:stack",
     "vite-plus": "catalog:stack"
   }

@@ -1,6 +1,6 @@
+import { OTEL_ENV, lapse } from "@r_masseater/masseater-utils/lapse";
 import { otlp } from "@r_masseater/masseater-utils/vitest-otlp";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
-import { OTEL_ENV, lapse } from "lapse";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({

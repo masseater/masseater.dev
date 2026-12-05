@@ -1,5 +1,5 @@
 import type { Html } from "@effect/ui/html";
-import { buttonVariants } from "@masseater.dev/ui/button-variants";
+import { buttonVariants } from "@r_masseater/masseater-utils/ui/button-variants";
 import type { VariantProps } from "class-variance-authority";
 
 import type { HtmlElement } from "#/shared/lib/element-types.ts";

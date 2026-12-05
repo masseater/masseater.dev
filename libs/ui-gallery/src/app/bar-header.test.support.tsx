@@ -1,5 +1,5 @@
-import { Button } from "@masseater.dev/ui/button";
-import { PageHeader } from "@masseater.dev/ui/page-header";
+import { Button } from "@r_masseater/masseater-utils/ui/button";
+import { PageHeader } from "@r_masseater/masseater-utils/ui/page-header";
 import type { ReactNode } from "react";
 
 const TITLE = "Interview notes";

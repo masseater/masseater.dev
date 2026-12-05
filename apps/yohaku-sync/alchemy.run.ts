@@ -4,7 +4,7 @@ import { JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
 import { japanDatabase } from "@masseater.dev/cloudflare-account/japan-database";
 import { ownerAccess } from "@masseater.dev/cloudflare-account/owner-access";
 import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
-import { SYNC_HOST } from "@masseater.dev/yohaku-protocol/sync";
+import { SYNC_HOST } from "@r_masseater/masseater-utils/yohaku-protocol/sync";
 import { Stack } from "alchemy";
 import { Effect, Option } from "effect";
 

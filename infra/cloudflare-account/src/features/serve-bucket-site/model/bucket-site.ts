@@ -1,7 +1,10 @@
 import type { Ruleset } from "@alchemy.run/cloudflare";
+import {
+  SPECULATION_RULES_FILE,
+  serverPageHeaders,
+} from "@r_masseater/masseater-utils/security-headers";
+import type { PageSources } from "@r_masseater/masseater-utils/security-headers";
 import { Array as Arr, Boolean as Bool, Record as Rec, String as Str, pipe } from "effect";
-import { SPECULATION_RULES_FILE, serverPageHeaders } from "security-headers";
-import type { PageSources } from "security-headers";
 
 export type BucketSite = Readonly<{
   host: string;

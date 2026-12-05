@@ -41,9 +41,9 @@
     "tesseract.js": "catalog:"
   },
   "devDependencies": {
+    "@r_masseater/masseater-utils": "catalog:",
     "@types/node": "catalog:",
     "effect": "catalog:stack",
-    "lapse": "workspace:*",
     "vite-plus": "catalog:stack"
   },
   "peerDependencies": {

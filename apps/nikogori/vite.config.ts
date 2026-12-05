@@ -1,11 +1,11 @@
-import { browserTest } from "@masseater.dev/browser-test/vite";
 import { ownerSiteRun } from "@masseater.dev/cloudflare-account/owner-site-run";
 import { servesPage } from "@masseater.dev/cloudflare-account/run-tasks";
 import { ogImageTags } from "@masseater.dev/og-card/head";
 import { siteOgImage } from "@masseater.dev/og-card/vite";
-import { CF_BEACON_TOKEN, webAnalyticsBeacon } from "@masseater.dev/ui/web-analytics";
+import { browserTest } from "@r_masseater/masseater-utils/browser-test/vite";
+import { staticPageHeaders } from "@r_masseater/masseater-utils/security-headers/vite";
+import { CF_BEACON_TOKEN, webAnalyticsBeacon } from "@r_masseater/masseater-utils/ui/web-analytics";
 import { Array as Arr, Record as Rec, pipe } from "effect";
-import { staticPageHeaders } from "security-headers/vite";
 import { defineConfig } from "vite-plus";
 
 import {

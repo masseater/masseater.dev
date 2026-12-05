@@ -1,5 +1,5 @@
-import { ColumnHeadings, Table, TableBody } from "@masseater.dev/ui/table";
-import type { TableHeadVariant } from "@masseater.dev/ui/table";
+import { ColumnHeadings, Table, TableBody } from "@r_masseater/masseater-utils/ui/table";
+import type { TableHeadVariant } from "@r_masseater/masseater-utils/ui/table";
 import { Array as Arr, pipe } from "effect";
 import type { ReactNode } from "react";
 

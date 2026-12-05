@@ -1,5 +1,5 @@
 import { RegistryProvider } from "@effect/atom-react";
-import { followColorScheme } from "@masseater.dev/ui/color-scheme";
+import { followColorScheme } from "@r_masseater/masseater-utils/ui/color-scheme";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 

@@ -1,4 +1,4 @@
-import { securedResponse } from "security-headers/response";
+import { securedResponse } from "@r_masseater/masseater-utils/security-headers/response";
 
 export type Route<Env> = (env: Env) => (request: Request) => Promise<Response>;
 

@@ -10,8 +10,6 @@
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "catalog:",
     "@effect/atom-react": "catalog:stack",
-    "@masseater.dev/local-server": "workspace:*",
-    "@masseater.dev/ui": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",
     "drizzle-orm": "catalog:stack",
     "effect": "catalog:stack",
@@ -19,7 +17,6 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "scheduler": "catalog:",
-    "security-headers": "workspace:*",
     "tailwindcss": "catalog:stack",
     "tw-animate-css": "catalog:"
   },
@@ -36,7 +33,6 @@
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "alchemy": "catalog:stack",
-    "lapse": "workspace:*",
     "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"

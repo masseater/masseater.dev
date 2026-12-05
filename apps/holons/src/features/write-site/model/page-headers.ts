@@ -1,6 +1,13 @@
+import {
+  SECURITY_HEADERS_CREDENTIALLESS,
+  contentSecurityPolicy,
+} from "@r_masseater/masseater-utils/security-headers";
+import {
+  headerLines,
+  inlineScriptHashes,
+  inlineStyleHashes,
+} from "@r_masseater/masseater-utils/security-headers/static";
 import { Array as Arr, Effect, pipe } from "effect";
-import { SECURITY_HEADERS_CREDENTIALLESS, contentSecurityPolicy } from "security-headers";
-import { headerLines, inlineScriptHashes, inlineStyleHashes } from "security-headers/static";
 
 import { BASE_PATH, FONT_ORIGIN, FONT_STYLESHEET_ORIGIN } from "#/shared/config/index.ts";
 

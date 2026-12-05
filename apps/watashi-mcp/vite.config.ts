@@ -5,7 +5,7 @@ import {
   rejectsUnauthenticated,
 } from "@masseater.dev/cloudflare-account/run-tasks";
 import { plover } from "@masseater.dev/plover/vite";
-import { lapse } from "lapse";
+import { lapse } from "@r_masseater/masseater-utils/lapse";
 import { defineConfig } from "vite-plus";
 
 import { MCP_URL } from "./src/shared/config/index.ts";

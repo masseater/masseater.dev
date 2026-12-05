@@ -1,9 +1,9 @@
 import { ownerSiteRun } from "@masseater.dev/cloudflare-account/owner-site-run";
 import { rejectsUnauthenticated } from "@masseater.dev/cloudflare-account/run-tasks";
+import { lapse } from "@r_masseater/masseater-utils/lapse";
 import tailwindcss from "@tailwindcss/vite";
 import viteReact from "@vitejs/plugin-react";
 import { String as Str } from "effect";
-import { lapse } from "lapse";
 import { defineConfig } from "vite-plus";
 
 import { DEV_PROXY, interviewerDev } from "./src/app/server/dev.ts";

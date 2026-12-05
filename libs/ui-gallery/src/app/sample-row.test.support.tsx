@@ -1,4 +1,4 @@
-import { TableCell, TableRow } from "@masseater.dev/ui/table";
+import { TableCell, TableRow } from "@r_masseater/masseater-utils/ui/table";
 import type { ReactNode } from "react";
 
 export type Sample = Readonly<{ name: string; kind: string; count: string }>;

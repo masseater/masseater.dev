@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",
-    "@masseater.dev/browser-test": "workspace:*",
+    "@r_masseater/masseater-utils": "catalog:",
     "@types/three": "catalog:",
     "typescript": "catalog:stack",
     "vite": "catalog:",

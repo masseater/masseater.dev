@@ -1,6 +1,13 @@
-import { CHANGES_PATH, DOCUMENTS_PATH, Pushed } from "@masseater.dev/yohaku-protocol/sync";
+import {
+  writesFromAnotherSite,
+  writesWithoutJson,
+} from "@r_masseater/masseater-utils/security-headers/request";
+import {
+  CHANGES_PATH,
+  DOCUMENTS_PATH,
+  Pushed,
+} from "@r_masseater/masseater-utils/yohaku-protocol/sync";
 import { Effect, Option, Schema, pipe } from "effect";
-import { writesFromAnotherSite, writesWithoutJson } from "security-headers/request";
 
 import { changesAfter, store } from "#/entities/document/index.ts";
 import type { DocumentsDb } from "#/entities/document/index.ts";

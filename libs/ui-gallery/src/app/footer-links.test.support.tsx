@@ -1,4 +1,4 @@
-import { PageFooter } from "@masseater.dev/ui/page-footer";
+import { PageFooter } from "@r_masseater/masseater-utils/ui/page-footer";
 import { Array as Arr, pipe } from "effect";
 import type { ReactNode } from "react";
 

@@ -22,8 +22,8 @@
   },
   "devDependencies": {
     "@effect/platform-node": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "@types/react": "catalog:",
-    "lapse": "workspace:*",
     "typescript": "catalog:stack",
     "vite-plus": "catalog:stack"
   },

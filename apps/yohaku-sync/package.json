@@ -8,11 +8,9 @@
     "#/*": "./src/*"
   },
   "dependencies": {
-    "@masseater.dev/yohaku-protocol": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",
     "drizzle-orm": "catalog:stack",
-    "effect": "catalog:stack",
-    "security-headers": "workspace:*"
+    "effect": "catalog:stack"
   },
   "devDependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
@@ -22,7 +20,6 @@
     "@masseater.dev/d1-test": "workspace:*",
     "@types/node": "catalog:",
     "alchemy": "catalog:stack",
-    "lapse": "workspace:*",
     "typescript": "catalog:stack",
     "vite-plus": "catalog:stack"
   }

@@ -14,8 +14,7 @@
     "@masseater.dev/sashi": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack",
-    "escape-html": "catalog:",
-    "security-headers": "workspace:*"
+    "escape-html": "catalog:"
   },
   "devDependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",

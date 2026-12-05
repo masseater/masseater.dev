@@ -1,4 +1,4 @@
-import { ENDPOINT_FILE, ServerUrl, awaitEndpoint } from "@masseater.dev/local-server";
+import { ENDPOINT_FILE, ServerUrl, awaitEndpoint } from "@r_masseater/masseater-utils/local-server";
 import { Context, Effect, FileSystem, Layer, Path } from "effect";
 import { RpcClient, RpcSerialization } from "effect/rpc";
 import { Socket } from "effect/socket";

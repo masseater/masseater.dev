@@ -1,6 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
-import { Changes, Pushed, SYNC_ORIGIN } from "@masseater.dev/yohaku-protocol/sync";
-import type { SyncDocument } from "@masseater.dev/yohaku-protocol/sync";
+import { Changes, Pushed, SYNC_ORIGIN } from "@r_masseater/masseater-utils/yohaku-protocol/sync";
+import type { SyncDocument } from "@r_masseater/masseater-utils/yohaku-protocol/sync";
 import { Array, Effect, Option, Schema, pipe } from "effect";
 import { beforeEach } from "vite-plus/test";
 

@@ -1,8 +1,8 @@
 import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { pageSlug, pageHashes } from "@r_masseater/masseater-utils/security-headers/static";
+import type { PageHeaders } from "@r_masseater/masseater-utils/security-headers/static";
 import { Array as Arr, Boolean as Bool, Effect, FileSystem, Path, pipe } from "effect";
 import { Command, Flag } from "effect/cli";
-import { pageSlug, pageHashes } from "security-headers/static";
-import type { PageHeaders } from "security-headers/static";
 
 import { assetHeaders, contentSecurityPolicy } from "#/features/write-asset-headers/index.ts";
 import pkg from "#package.json" with { type: "json" };

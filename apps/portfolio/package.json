@@ -16,7 +16,6 @@
     "@masseater.dev/og-card": "workspace:*",
     "@masseater.dev/sloppedia": "workspace:*",
     "@masseater.dev/tactics-base": "workspace:*",
-    "@masseater.dev/ui": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",
     "@r_masseater/workers-tracing": "workspace:*",
     "@tailwindcss/typography": "catalog:",
@@ -24,7 +23,6 @@
     "effect": "catalog:stack",
     "feed": "catalog:",
     "lucide": "catalog:",
-    "security-headers": "workspace:*",
     "tailwindcss": "catalog:stack",
     "twgl.js": "catalog:"
   },
@@ -44,7 +42,6 @@
     "alchemy": "catalog:stack",
     "budoux": "catalog:",
     "drizzle-kit": "catalog:stack",
-    "lapse": "workspace:*",
     "mdast-util-directive": "catalog:",
     "mdast-util-mdx-jsx": "catalog:",
     "mdast-util-to-string": "catalog:",

@@ -10,14 +10,11 @@
   "devDependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
     "@effect/vitest": "catalog:",
-    "@masseater.dev/browser-test": "workspace:*",
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/og-card": "workspace:*",
-    "@masseater.dev/ui": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",
     "alchemy": "catalog:stack",
     "effect": "catalog:stack",
-    "security-headers": "workspace:*",
     "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"

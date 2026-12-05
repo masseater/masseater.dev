@@ -1,3 +1,4 @@
+import { pageSlug } from "@r_masseater/masseater-utils/security-headers/static";
 import {
   Array as Arr,
   Option,
@@ -9,7 +10,6 @@ import {
   pipe,
 } from "effect";
 import type { Effect } from "effect";
-import { pageSlug } from "security-headers/static";
 import { SitemapStream } from "sitemap";
 
 const PAGE_EXTENSION = ".html";
