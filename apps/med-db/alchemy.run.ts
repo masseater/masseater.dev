@@ -1,5 +1,5 @@
-import { R2, Website } from "@alchemy.run/cloudflare";
-import { JAPAN_BUCKET_HINT } from "@masseater.dev/cloudflare-account/japan";
+import { D1, R2, Website } from "@alchemy.run/cloudflare";
+import { JAPAN_BUCKET_HINT, JAPAN_DATABASE_HINT } from "@masseater.dev/cloudflare-account/japan";
 import { sampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { compatibility } from "@masseater.dev/plover/stack";
 import { RemovalPolicy, Stack } from "alchemy";
@@ -15,6 +15,9 @@ export default Stack(
   APP_NAME,
   sampledStackProps(SAMPLING),
   Effect.gen(function* stack() {
+    yield* D1.Database("DBJapan", { primaryLocationHint: JAPAN_DATABASE_HINT }).pipe(
+      RemovalPolicy.protect(),
+    );
     const released = yield* R2.Bucket("Pages", {
       locationHint: JAPAN_BUCKET_HINT,
       domains: [],
