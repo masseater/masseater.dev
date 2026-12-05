@@ -3,7 +3,7 @@ description: Install the apt packages in the setup action's list and any extra o
 inputs:
   extra:
     description: Space-separated apt packages to install as well
-    default: ""
+    required: true
 runs:
   using: composite
   steps:

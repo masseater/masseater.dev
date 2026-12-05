@@ -3,7 +3,7 @@ description: Record the processes that are still alive and what each one waits o
 inputs:
   suffix:
     description: Appended to the artifact name, so that jobs of one matrix keep separate artifacts
-    default: ""
+    required: true
 runs:
   using: composite
   steps:

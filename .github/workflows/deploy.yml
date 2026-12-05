@@ -18,7 +18,7 @@ on:
       FLY_API_TOKEN:
         required: true
       TAKUMI_GUARD_TOKEN:
-        required: false
+        required: true
       OWNER_EMAIL:
         required: true
 
@@ -48,6 +48,12 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           native: "false"
+          cache: "true"
+          session-path: "false"
+          tools: ""
+          rust-cache: "true"
+          sccache: "false"
+          telemetry: "false"
       - id: stacks
         run: vp run -r deploy-stacks
         env:
@@ -72,6 +78,12 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           native: "false"
+          cache: "true"
+          session-path: "false"
+          tools: ""
+          rust-cache: "true"
+          sccache: "false"
+          telemetry: "false"
       - run: vp run -r atproto-password
         continue-on-error: true
       - if: env.ATP_APP_PASSWORD != ''
@@ -106,6 +118,12 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           native: "false"
+          cache: "true"
+          session-path: "false"
+          tools: ""
+          rust-cache: "true"
+          sccache: "false"
+          telemetry: "false"
       - run: vp run -r deploy:tailnet
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -134,6 +152,12 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           native: "false"
+          cache: "true"
+          session-path: "false"
+          tools: ""
+          rust-cache: "true"
+          sccache: "false"
+          telemetry: "false"
       - run: vp run -r deploy:broker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -166,10 +190,16 @@ jobs:
         with:
           persist-credentials: false
       - run: git fetch --unshallow --filter=blob:none origin
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@e4489d044394d552044bea8304cf4b497ab68b82
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@1f825b932e1a85233322991acd805c65b75dc358
       - uses: $/.github/actions/setup
         with:
           native: "false"
+          cache: "true"
+          session-path: "false"
+          tools: ""
+          rust-cache: "true"
+          sccache: "false"
+          telemetry: "false"
       - run: vp run -r deploy-production
         env:
           GH_TOKEN: ${{ github.token }}
@@ -203,10 +233,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@e4489d044394d552044bea8304cf4b497ab68b82
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@1f825b932e1a85233322991acd805c65b75dc358
       - uses: $/.github/actions/setup
         with:
           native: "false"
+          cache: "true"
+          session-path: "false"
+          tools: ""
+          rust-cache: "true"
+          sccache: "false"
+          telemetry: "false"
       - run: vp run -r deploy:zone
       - run: vp run -r record-stage
         env:
@@ -231,6 +267,12 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           native: "false"
+          cache: "true"
+          session-path: "false"
+          tools: ""
+          rust-cache: "true"
+          sccache: "false"
+          telemetry: "false"
       - run: vp run -r github-token
       - run: vp run -r deploy:github
         env:

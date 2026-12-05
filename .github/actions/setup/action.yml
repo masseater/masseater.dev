@@ -3,25 +3,25 @@ description: Install the toolchain and the dependencies that verify needs in thi
 inputs:
   cache:
     description: Whether to restore the pnpm store and the mise tools from the Actions cache. The newest store entry restores whichever lockfile it was saved for, and install adds only the difference
-    default: "true"
+    required: true
   session-path:
     description: Whether to move the checkout to /home/user/<repository>, where cloud sessions check out, and mount it back at the workspace before the install, so that the one install runs under the paths that cache keys hold and still hard links from the package store
-    default: "false"
+    required: true
   native:
     description: Whether to install the tools of vite.config.ts and the apt packages that only verify needs, with the apt packages installing in the background while the other steps run
-    default: "true"
+    required: true
   tools:
     description: Whether the install fetches the tools of vite.config.ts. Empty follows native, so a job that skips the apt packages can still ask for the tools
-    default: ""
+    required: true
   rust-cache:
     description: Whether a job that installs the native tools also restores and saves the Rust build cache
-    default: "true"
+    required: true
   sccache:
     description: Whether Rust compiles through sccache, which fetches each crate's compiled output from the GitHub Actions cache only when a Rust task really runs
-    default: "false"
+    required: true
   telemetry:
     description: Whether a job that installs the native tools starts the OpenTelemetry Collector, which writes what it receives over OTLP on 127.0.0.1:4318 and the CPU, memory, disk space and network traffic of the runner to files that the telemetry-files action keeps
-    default: "false"
+    required: true
 runs:
   using: composite
   steps:
@@ -60,7 +60,7 @@ runs:
           echo "$status" > "$RUNNER_TEMP/linux-packages.status"
         ) > "$RUNNER_TEMP/linux-packages.log" 2>&1 &
         echo "$!" > "$RUNNER_TEMP/linux-packages.pid"
-    - uses: masseater/ecosystems/.github/shared-actions/setup@e4489d044394d552044bea8304cf4b497ab68b82
+    - uses: masseater/ecosystems/.github/shared-actions/setup@1f825b932e1a85233322991acd805c65b75dc358
       env:
         VPA_TOOLS: ${{ inputs.tools || inputs.native }}
       with:
