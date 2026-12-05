@@ -107,7 +107,10 @@ const trapsFor = (schema: unknown): readonly Trap[] =>
   pipe(
     typeOf(schema),
     Option.flatMap((type) => Rec.get(TRAPS, type)),
-    Option.map((found) => [...found, ...Option.toArray(Option.as(memberOf(schema), notAMember))]),
+    Option.map((found) => [
+      ...found,
+      ...memberOf(schema).pipe(Option.as(notAMember), Option.toArray),
+    ]),
     Option.map((found) =>
       Arr.appendAll(found, Option.toArray(Option.liftPredicate(LONG, () => isText(schema)))),
     ),

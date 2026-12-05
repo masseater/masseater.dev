@@ -1,4 +1,4 @@
-import { Option } from "effect";
+import { Option, Number as Num } from "effect";
 
 export const CELL_WIDTH = 16;
 export const CELL_HEIGHT = 9;
@@ -70,7 +70,7 @@ export const clampScale = ({
   fit,
   max,
 }: Readonly<{ scale: number; fit: number; max: number }>): number =>
-  Math.min(max, Math.max(fit * MIN_ZOOM_OF_FIT, scale));
+  Num.clamp(scale, { minimum: fit * MIN_ZOOM_OF_FIT, maximum: max });
 
 export const zoomAround = ({
   camera,

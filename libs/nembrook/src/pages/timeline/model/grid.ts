@@ -1,4 +1,4 @@
-import { Array as Arr, Option, Order, pipe } from "effect";
+import { Array as Arr, Option, Order, pipe, Number as Num } from "effect";
 
 import type { Block } from "#/entities/project/index.ts";
 import { barSeconds } from "#/entities/song/index.ts";
@@ -27,7 +27,7 @@ interface Edit {
 }
 
 const clamp = (value: number, least: number, most: number): number =>
-  Math.max(least, Math.min(most, value));
+  Num.clamp(value, { minimum: least, maximum: most });
 
 export const shownBars = (total: number): number => Math.max(total + TAIL_BARS, LEAST_BARS);
 

@@ -73,9 +73,14 @@ const streamed = (
   questionText(body).pipe(
     Stream.tap((text) => write(askingAtom, { status: "drafting", text })),
     Stream.runLast,
-    Effect.flatMap((last) => settle(Option.getOrElse(last, () => ""))),
+    Effect.flatMap((last) =>
+      last.pipe(
+        Option.getOrElse(() => ""),
+        settle,
+      ),
+    ),
     Effect.catchTag("InterviewerFailed", ({ message }) =>
-      Effect.as(write(askingAtom, { status: "failed", message }), Option.none<string>()),
+      write(askingAtom, { status: "failed", message }).pipe(Effect.as(Option.none<string>())),
     ),
     Effect.onInterrupt(() => write(askingAtom, IDLE)),
   );

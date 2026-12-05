@@ -1,4 +1,4 @@
-import { Array as Arr, Option, pipe } from "effect";
+import { Array as Arr, Option, pipe, Number as Num } from "effect";
 
 import { coveredMillis } from "#/shared/lib/intervals.ts";
 
@@ -71,7 +71,7 @@ const reruns = (checks: readonly CheckRun[]): number =>
 const inQueue =
   (start: number, end: number) =>
   (check: CheckRun): boolean =>
-    check.start >= start && check.start <= end;
+    Num.between(check.start, { minimum: start, maximum: end });
 
 const flowUntil =
   (history: PullRequestHistory) =>

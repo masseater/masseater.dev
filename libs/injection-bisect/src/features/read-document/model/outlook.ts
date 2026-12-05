@@ -40,7 +40,10 @@ const headersOf = (fields: FieldsData): readonly string[] => [
   ...pipe(
     Option.getOrElse(Option.fromNullishOr(fields.attachments), () => []),
     Arr.flatMap(({ fileName }) =>
-      Option.toArray(Option.map(Option.fromNullishOr(fileName), (name) => `Attachment: ${name}`)),
+      Option.fromNullishOr(fileName).pipe(
+        Option.map((name) => `Attachment: ${name}`),
+        Option.toArray,
+      ),
     ),
   ),
 ];

@@ -69,11 +69,11 @@ layer(
 
       expect(beforeSpeech).toStrictEqual([]);
 
-      const afterSpeech = yield* uploadsAfter(write(entriesAtom, [FIRST_SPEECH]));
+      const afterSpeech = yield* write(entriesAtom, [FIRST_SPEECH]).pipe(uploadsAfter);
 
       expect(afterSpeech).toStrictEqual([UPLOAD]);
 
-      const afterMore = yield* uploadsAfter(modify(entriesAtom, Arr.append(SECOND_SPEECH)));
+      const afterMore = yield* modify(entriesAtom, Arr.append(SECOND_SPEECH)).pipe(uploadsAfter);
 
       expect(afterMore).toHaveLength(TWO_UPLOADS);
     }).pipe(Effect.scoped),

@@ -11,6 +11,6 @@ export const nextPlayAt = (now: DateTime.Utc): number => {
     second: 0,
     millisecond: 0,
   });
-  const missed = DateTime.isLessThan(DateTime.add(today, LATE_START), now);
-  return DateTime.toEpochMillis(DateTime.add(today, { days: Number(missed) }));
+  const missed = today.pipe(DateTime.add(LATE_START), DateTime.isLessThan(now));
+  return today.pipe(DateTime.add({ days: Number(missed) }), DateTime.toEpochMillis);
 };

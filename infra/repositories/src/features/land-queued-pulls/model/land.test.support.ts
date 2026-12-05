@@ -210,7 +210,7 @@ export const scenario = ({ pulls, ...options }: Setup): Effect.Effect<Run, GitHu
   });
 
 export const check = (effect: Effect.Effect<void, GitHubRequestFailed>): Promise<void> =>
-  Effect.runPromise(Effect.provide(effect, clock));
+  effect.pipe(Effect.provide(clock), Effect.runPromise);
 
 export const landedNumbers = (outcome: Outcome): readonly number[] =>
   pipe(

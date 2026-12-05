@@ -1,4 +1,4 @@
-import { Array as Arr, String as Str, pipe } from "effect";
+import { Array as Arr, String as Str, pipe, Number as Numeric } from "effect";
 
 import { EYE_L, EYE_R, FACE } from "#/shared/gl/index.ts";
 import type { Selector } from "#/shared/gl/index.ts";
@@ -14,7 +14,7 @@ import type { Part, Scene } from "./part.ts";
 import type { Layer } from "./spec.ts";
 
 const IRIS = /瞳ベース|瞳孔|^ハイライト|ハート|しいたけ|ぐるぐる|闇/u;
-const PUPIL_HIDERS = ["ハート", "しいたけ", "ぐるぐる"];
+const PUPIL_HIDERS: Arr.NonEmptyReadonlyArray<string> = ["ハート", "しいたけ", "ぐるぐる"];
 
 const LENS = {
   power: 2.2,
@@ -80,11 +80,10 @@ const irisDeform = (scene: Scene, eye: Eye, highlight: boolean): Part["deform"] 
 
 const pupilAlpha = (scene: Scene): number =>
   ONE -
-  Math.max(
-    ...pipe(
-      PUPIL_HIDERS,
-      Arr.map((name) => scene.diffs.get(name) ?? ZERO),
-    ),
+  pipe(
+    PUPIL_HIDERS,
+    Arr.map((name) => scene.diffs.get(name) ?? ZERO),
+    Arr.max(Numeric.Order),
   );
 
 const irisPart = (scene: Scene, layer: Layer, side: EyeSide): Part => ({

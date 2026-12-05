@@ -50,9 +50,8 @@ export const lock = (
     const directory = path.join(held.home, "locks", safe(held.name));
     yield* fs.makeDirectory(path.dirname(directory), { recursive: true });
     return yield* Effect.acquireRelease(claim(directory), (claimed) =>
-      Effect.when(
-        Effect.ignore(fs.remove(directory, { recursive: true })),
-        Effect.succeed(claimed),
-      ),
+      fs
+        .remove(directory, { recursive: true })
+        .pipe(Effect.ignore, Effect.when(Effect.succeed(claimed))),
     );
   });

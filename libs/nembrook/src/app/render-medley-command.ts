@@ -29,5 +29,5 @@ const command = Command.make(
 );
 
 export const runRenderMedley = (): void => {
-  runMain("render-medley")(Command.run(command, { version: "0.0.0" }));
+  command.pipe(Command.run({ version: "0.0.0" }), runMain("render-medley"));
 };

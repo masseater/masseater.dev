@@ -118,7 +118,10 @@ const mindOf = (desk: Desk, card: Panel): Mind => {
         target,
         Option.map((chosen): Focus => ({ status: "selected", target: chosen, since: desk.now() })),
       );
-      turnTo(Option.getOrElse(next, () => IDLE));
+      next.pipe(
+        Option.getOrElse(() => IDLE),
+        turnTo,
+      );
     },
   };
 };

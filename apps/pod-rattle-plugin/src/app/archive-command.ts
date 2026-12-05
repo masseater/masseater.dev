@@ -34,5 +34,6 @@ const command = Command.make(
 );
 
 export const runArchive = (): void => {
-  runMain("pod-rattle-archive")(Command.run(command, { version: "0.0.0" }));
+  const program = Command.run(command, { version: "0.0.0" });
+  runMain("pod-rattle-archive")(program);
 };

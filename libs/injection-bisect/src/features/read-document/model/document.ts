@@ -116,7 +116,10 @@ const withExtension =
 const sniffed = (bytes: Uint8Array): Effect.Effect<readonly string[]> =>
   Effect.promise(() => fileTypeFromBuffer(bytes)).pipe(
     Effect.map((type) =>
-      Option.toArray(Option.map(Option.fromNullishOr(type), ({ ext }) => `.${ext}`)),
+      Option.fromNullishOr(type).pipe(
+        Option.map(({ ext }) => `.${ext}`),
+        Option.toArray,
+      ),
     ),
   );
 

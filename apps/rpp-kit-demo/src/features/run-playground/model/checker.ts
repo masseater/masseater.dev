@@ -145,7 +145,7 @@ const filesOf = ({ transport, api }: Session): Files => {
   let contents = HashMap.empty<string, string>();
   let program = Option.none<Program>();
   const write = ({ path, code }: Source): void => {
-    if (Option.contains(HashMap.get(contents, path), code)) {
+    if (contents.pipe(HashMap.get(path), Option.contains(code))) {
       return;
     }
     transport.setFile(path, code);

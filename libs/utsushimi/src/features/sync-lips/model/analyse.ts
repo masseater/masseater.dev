@@ -1,4 +1,4 @@
-import { Array as Arr, Function as Fn, Option, pipe } from "effect";
+import { Array as Arr, Function as Fn, Option, pipe, Number as Num } from "effect";
 
 import { ONE, TAU, TWO, ZERO } from "#/shared/lib/consts.ts";
 
@@ -76,7 +76,7 @@ const shaped = (samples: Float32Array, decimation: Decimation): Float64Array => 
 };
 
 const inFirstRange = ([frequency]: readonly [number, number]): boolean =>
-  frequency >= FIRST.low && frequency <= FIRST.high;
+  Num.between(frequency, { minimum: FIRST.low, maximum: FIRST.high });
 
 const formantPair = (signal: Float64Array, decimation: Decimation): readonly [number, number] =>
   pipe(

@@ -12,7 +12,7 @@ const HOLDER = 7;
 const PAST_LEASE = Duration.millis(LEASE + LEASE);
 
 const check = (effect: Effect.Effect<void>): Promise<void> =>
-  Effect.runPromise(Effect.provide(effect, TestClock.layer()));
+  effect.pipe(Effect.provide(TestClock.layer()), Effect.runPromise);
 
 type Gate = Readonly<{ started: Deferred.Deferred<boolean>; finish: Deferred.Deferred<boolean> }>;
 

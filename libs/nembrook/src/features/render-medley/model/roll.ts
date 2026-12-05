@@ -1,4 +1,4 @@
-import { Array as Arr, Schema, pipe } from "effect";
+import { Array as Arr, Schema, pipe, Number as Num } from "effect";
 
 import { STEPS_PER_BAR } from "#/entities/song/index.ts";
 
@@ -18,11 +18,11 @@ export type Roll = typeof RollSchema.Type;
 const MIN_ROWS = 6;
 const DRUM_WIDTH = 0.08;
 const MIN_WIDTH = 0.04;
-const DECIMALS = 100;
+const DIGITS = 2;
 
 const DRUM_ROWS: readonly DrumPart[] = Arr.reverse(DRUM_PARTS);
 
-const rounded = (value: number): number => Math.round(value * DECIMALS) / DECIMALS;
+const rounded = (value: number): number => Num.round(value, DIGITS);
 
 const rect = (box: Readonly<{ x: number; y: number; width: number }>): string =>
   `M${rounded(box.x)} ${box.y}h${rounded(box.width)}v${ONE}h${-rounded(box.width)}z`;

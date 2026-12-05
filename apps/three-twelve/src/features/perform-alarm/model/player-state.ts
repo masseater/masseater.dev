@@ -66,7 +66,7 @@ export const arm = Effect.fn("three-twelve.arm")(function* arm(
   const wakeAt = DateTime.subtract(DateTime.makeUnsafe(startAt), ARM_LEAD);
   yield* write(storage, "startAt", startAt);
   yield* Effect.tryPromise({
-    try: () => storage.setAlarm(DateTime.toEpochMillis(DateTime.max(now, wakeAt))),
+    try: () => storage.setAlarm(now.pipe(DateTime.max(wakeAt), DateTime.toEpochMillis)),
     catch: playerFailed,
   });
 });

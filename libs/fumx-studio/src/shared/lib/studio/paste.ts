@@ -1,4 +1,4 @@
-import { Array as Arr, Option, Predicate, Schema } from "effect";
+import { Array as Arr, Option, Predicate, Schema, Number as Num } from "effect";
 
 import { SAMPLE_RATE, isGiven, orDefault, semitoneRatio } from "#/shared/lib/dsp/number.ts";
 import { readAt } from "#/shared/lib/dsp/sampling.ts";
@@ -177,7 +177,7 @@ const voiceOf = (plan: Plan): ((frame: number) => number) => {
   let held = ONE;
   return (frame) => {
     rate = glide(frame, rate);
-    if (position < FIRST || position > last) {
+    if (!Num.between(position, { minimum: FIRST, maximum: last })) {
       return Number.NaN;
     }
     const value = read(position);

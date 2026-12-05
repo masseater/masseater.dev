@@ -58,10 +58,11 @@ export const fitTo = (host: HTMLElement, canvas: HTMLCanvasElement): Fit => {
   canvas.style.width = `${width * DOT}px`;
   canvas.style.height = `${height * DOT}px`;
   dress(host, wide);
+  const cappedZoom = Math.min(sharpness(), most);
   return {
     width,
     height,
-    zoom: Math.max(ONE, Math.min(sharpness(), most)),
+    zoom: Math.max(ONE, cappedZoom),
     aspect: width / height,
     wide,
     dot: DOT,

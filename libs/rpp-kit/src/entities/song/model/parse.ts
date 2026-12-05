@@ -165,16 +165,16 @@ const MISSING_ROOT: ParseError = {
 };
 
 const finish = (state: State): ParseResult =>
-  Option.match(
-    Option.orElse(state.error, () => unclosed(state)),
-    {
+  state.error.pipe(
+    Option.orElse(() => unclosed(state)),
+    Option.match({
       onSome: (error): ParseResult => ({ status: "error", error }),
       onNone: () =>
         Option.match(state.root, {
           onNone: (): ParseResult => ({ status: "error", error: MISSING_ROOT }),
           onSome: (root): ParseResult => ({ status: "ok", root }),
         }),
-    },
+    }),
   );
 
 export const parseRpp = (source: string): ParseResult =>

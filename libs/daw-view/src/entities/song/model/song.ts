@@ -1,3 +1,5 @@
+import { Number as Num } from "effect";
+
 const SECONDS_PER_MINUTE = 60;
 const BEATS_PER_BAR = 4;
 const PAIR = 2;
@@ -120,7 +122,7 @@ export const normalized =
   (automation: Automation) =>
   (value: number): number => {
     if (automation.scale === "log") {
-      return Math.min(FULL, Math.max(NO_OFFSET, logarithmic(automation, value)));
+      return Num.clamp(logarithmic(automation, value), { minimum: NO_OFFSET, maximum: FULL });
     }
-    return Math.min(FULL, Math.max(NO_OFFSET, linear(automation, value)));
+    return Num.clamp(linear(automation, value), { minimum: NO_OFFSET, maximum: FULL });
   };
