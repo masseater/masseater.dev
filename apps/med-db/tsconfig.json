@@ -6,7 +6,7 @@
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "types": ["vite/client", "@cloudflare/workers-types", "@r_masseater/msch/vite"],
     "paths": {
-      "virtual:med-db/*": ["./virtual/*.d.ts"]
+      "virtual:med-db/*": ["./virtual-*.d.ts"]
     }
   }
 }

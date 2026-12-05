@@ -1,12 +1,14 @@
 import { Schema } from "effect";
 
+import { STAFF_ROLES, VIDEO_KINDS } from "#/shared/catalog/index.ts";
+
 const Id = Schema.Finite;
 
 const Text = Schema.NullOr(Schema.String);
 
-const Kind = Schema.Literals(["medley", "collab", "single", "other"]);
+const Kind = Schema.Literals(VIDEO_KINDS);
 
-const Role = Schema.Literals(["audio", "video", "other"]);
+const Role = Schema.Literals(STAFF_ROLES);
 
 const Titled = Schema.Struct({ id: Id, title: Schema.String });
 

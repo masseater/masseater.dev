@@ -16,7 +16,7 @@ import { SITE_ORIGIN } from "./src/shared/config/index.ts";
 const appConfig: UserConfig = {
   msch: {
     fallow: {
-      ignoreExports: [{ file: "virtual/*.d.ts", exports: ["data"] }],
+      ignoreExports: [{ file: "virtual-*.d.ts", exports: ["data"] }],
     },
   },
   run: {
