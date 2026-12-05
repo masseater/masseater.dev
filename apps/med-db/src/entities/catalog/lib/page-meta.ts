@@ -25,14 +25,6 @@ const joined = (parts: readonly Option.Option<string>[]): string =>
 const when = (condition: boolean, text: () => string): Option.Option<string> =>
   Bool.match(condition, { onTrue: () => Option.some(text()), onFalse: () => Option.none() });
 
-/** @stability experimental */
-export const homeMeta: PageMeta = {
-  path: "/",
-  title: SITE_NAME,
-  description: SITE_DESCRIPTION,
-  image: Option.none(),
-};
-
 const listMeta = (path: string, name: string, description: string): PageMeta => ({
   path,
   title: titled(name),
@@ -114,9 +106,7 @@ const imageEntries = (image: Option.Option<string>): readonly HtmlHead.Entry[] =
     ],
   });
 
-/** @stability experimental */
-/** @stability experimental */
-export const metaHead = (meta: PageMeta): readonly HtmlHead.Entry[] => {
+const metaHead = (meta: PageMeta): readonly HtmlHead.Entry[] => {
   const url = new URL(meta.path, SITE_ORIGIN).href;
   const type = Bool.match(meta.path === "/", { onTrue: () => "website", onFalse: () => "article" });
   return [

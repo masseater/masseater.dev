@@ -50,12 +50,4 @@ export {
   RegisteredOutput,
   RemovedOutput,
 } from "./model/tool-output.ts";
-export {
-  foundHead,
-  homeMeta,
-  listMetas,
-  metaHead,
-  personMeta,
-  songMeta,
-  videoMeta,
-} from "./lib/page-meta.ts";
+export { foundHead, listMetas, personMeta, songMeta, videoMeta } from "./lib/page-meta.ts";

@@ -30,6 +30,8 @@ export { NativeSelect } from "#/shared/ui/native-select.ts";
 /** @stability experimental */
 export { NOT_FOUND, NotFoundHeading } from "#/shared/ui/not-found.ts";
 /** @stability experimental */
+export { FAILED, FailedPage } from "#/shared/ui/failed-page.ts";
+/** @stability experimental */
 export { PageHeader } from "#/shared/ui/page-header.ts";
 /** @stability experimental */
 export type { PageHeaderOptions } from "#/shared/ui/page-header.ts";

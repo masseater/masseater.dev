@@ -5,7 +5,6 @@ import { Option, Schema, pipe } from "effect";
 import { DEFAULT_SIDEBAR_WIDTH } from "#/shared/model/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
 
-import { headOf } from "./head.ts";
 import { pageOf } from "./shell/page-of.ts";
 import { ShellMessage } from "./shell/shell-message.ts";
 import { Shell } from "./shell/shell.ts";
@@ -71,6 +70,5 @@ export const App = Html.component({
       { key: "b", mod: true, message: ShellMessage.RequestedToggleSidebar(), whileTyping: true },
     ]),
   ],
-  head: ({ model }) => headOf(model.route),
   view: (html, model) => Shell({ html, state: model, page: pageOf(html, model.route) }),
 });
