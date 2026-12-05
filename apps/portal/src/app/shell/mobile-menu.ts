@@ -3,10 +3,11 @@ import { Dialog } from "@effect/ui-kit";
 import type { Html } from "@effect/ui/html";
 import { Option, Predicate, pipe } from "effect";
 
+import { Brand } from "./brand.ts";
 import { ShellMessage } from "./shell-message.ts";
 import type { ShellMessageValue } from "./shell-message.ts";
 import type { ShellState } from "./shell-state.ts";
-import { Brand, SheetNav } from "./sidebar-nav.ts";
+import { SheetNav } from "./sidebar-nav.ts";
 
 const MENU = "メニュー";
 

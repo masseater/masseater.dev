@@ -4,17 +4,16 @@ import type { Html } from "@effect/ui/html";
 import { Icon, RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
-import { LayoutDashboard } from "lucide";
 
 import { SITE_NAME } from "#/shared/config/index.ts";
-import { AppRoute, HOME, NAV_GROUPS, TOP_GROUP, isActive } from "#/shared/routes/index.ts";
+import { AppRoute, NAV_GROUPS, TOP_GROUP, isActive } from "#/shared/routes/index.ts";
 import type { AppRouteValue, NavGroup, NavItem } from "#/shared/routes/index.ts";
 import { currentOf } from "#/shared/ui/index.ts";
 
 import { ShellMessage } from "./shell-message.ts";
 import type { ShellMessageValue } from "./shell-message.ts";
+import type { Sidebar } from "./shell-state.ts";
 
-const OWNER = "masseater";
 const TIP_GAP = 4;
 const NO_DELAY = 0;
 
@@ -24,9 +23,11 @@ const LINK_CLASS =
 /** @stability experimental */
 export type NavState = Readonly<{
   route: AppRouteValue;
-  open: boolean;
-  tip: Option.Option<string>;
+  sidebar: Sidebar;
 }>;
+
+const tipOpen = (sidebar: Sidebar, label: string): boolean =>
+  sidebar.status === "collapsed" && Option.contains(sidebar.tip, label);
 
 const NavLink = ({
   html,
@@ -56,8 +57,8 @@ const TippedLink = ({
   Tooltip(html, {
     key: item.label,
     props: {
-      open: Option.contains(state.tip, item.label),
-      disabled: state.open,
+      open: tipOpen(state.sidebar, item.label),
+      disabled: state.sidebar.status === "expanded",
       side: "right",
       sideOffset: TIP_GAP,
       delay: NO_DELAY,
@@ -113,33 +114,6 @@ const Group = ({
         .class("flex w-full min-w-0 flex-col gap-1")
         .attr("aria-label", group.label)
         .children(itemsOf({ html, items: group.items, link })),
-    );
-
-const BrandMark = (html: Html.H<ShellMessageValue>): HtmlElement<ShellMessageValue, "span"> =>
-  html.span
-    .class(
-      "bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg",
-    )
-    .children(Icon({ html, node: LayoutDashboard }).class("size-4"));
-
-const BrandName = (html: Html.H<ShellMessageValue>): HtmlElement<ShellMessageValue, "span"> =>
-  html.span
-    .class("grid flex-1 text-left leading-tight")
-    .children(
-      html.span.class("truncate font-bold").children(OWNER),
-      html.span.class("text-muted-foreground truncate text-xs").children(SITE_NAME),
-    );
-
-/** @stability experimental */
-export const Brand = (html: Html.H<ShellMessageValue>): HtmlElement<ShellMessageValue, "div"> =>
-  html.div
-    .class("flex flex-col gap-2 p-2")
-    .children(
-      RouteLink({ html, routes: AppRoute, route: HOME.route })
-        .class(
-          "ring-sidebar-ring hover:bg-sidebar-accent flex h-12 w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-hidden transition-all group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-0! focus-visible:ring-2",
-        )
-        .children(BrandMark(html), BrandName(html)),
     );
 
 const GROUPS: readonly NavGroup[] = [TOP_GROUP, ...NAV_GROUPS];
