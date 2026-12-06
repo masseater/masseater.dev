@@ -13,7 +13,6 @@
   },
   "devDependencies": {
     "@effect/tsgo": "catalog:stack",
-    "@masseater.dev/zenn-markdown": "workspace:*",
     "@opentelemetry/exporter-trace-otlp-http": "catalog:",
     "@opentelemetry/sdk-node": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
