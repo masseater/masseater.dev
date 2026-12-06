@@ -9,6 +9,7 @@ export {
 export type { GitHubGrant, HubSecretName } from "./model/credential-grants.ts";
 export { issueHubSecrets } from "./model/hub-secrets.ts";
 export { issueKinds, selectKinds } from "./model/credential-kinds.ts";
+export type { Issued } from "./model/credential-kinds.ts";
 export { APP_KEY, SETUP_PATH, gitHubAppCredentials, readApp, route } from "./model/github-app.ts";
 export type { GitHubAppEnv, GitHubAppFailed, RouteInput } from "./model/github-app.ts";
 export {

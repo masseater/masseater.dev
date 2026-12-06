@@ -5,7 +5,7 @@ import type { Installation } from "@distilled.cloud/github/apps";
 import { createDispatchEvent } from "@distilled.cloud/github/repos";
 import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { WorkerEntrypoint } from "cloudflare:workers";
-import { DateTime, Effect, Layer, Logger, Match, Option, Redacted, pipe } from "effect";
+import { DateTime, Effect, Layer, Logger, Option, pipe } from "effect";
 import { layer as fetchHttpClient } from "effect/http/FetchHttpClient";
 
 import {
@@ -15,6 +15,7 @@ import {
   OWNER,
 } from "#/entities/credential/index.ts";
 import type { GitHubGrant, GitHubAppEnv, GitHubAppFailed } from "#/entities/credential/index.ts";
+import { plainSecret } from "#/shared/lib/plain-secret.ts";
 
 import { installationCredentials, isSourceRepository } from "./installation-repository.ts";
 
@@ -49,12 +50,6 @@ const repositoriesOf = (grant: GitHubGrant): Readonly<{ repositories?: string[] 
     onSome: (repositories) => ({ repositories: [...repositories] }),
   });
 
-const plainToken = (token: string | Redacted.Redacted): string =>
-  Match.value(token).pipe(
-    Match.when(Match.string, (plain) => plain),
-    Match.orElse((secret) => Redacted.value(secret)),
-  );
-
 const mint = ({
   env,
   grant,
@@ -74,7 +69,7 @@ const mint = ({
     );
     return pipe(
       minted,
-      Option.map(({ token }) => plainToken(token)),
+      Option.map(({ token }) => plainSecret(token)),
     );
   });
 
