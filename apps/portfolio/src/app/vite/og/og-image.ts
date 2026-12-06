@@ -1,5 +1,6 @@
 import { loadFonts, renderPng, sansFontFiles } from "@masseater.dev/og-card/render";
-import { Array as Arr, Effect, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
+import { groupOf } from "@r_masseater/masseater-utils/text";
+import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
 import { Base64 } from "effect/encoding";
 import type { ReactNode } from "react";
 import type { Plugin } from "vite-plus";
@@ -33,10 +34,7 @@ const readBytes = (source: Source, path: string): Effect.Effect<Uint8Array> =>
 
 const frontmatterOf = (markdown: string): Option.Option<typeof OgFrontmatter.Type> =>
   pipe(
-    markdown,
-    Str.match(FRONTMATTER),
-    Option.flatMap(({ groups }) => Option.fromNullishOr(groups)),
-    Option.flatMap((groups) => Rec.get(groups, "yaml")),
+    groupOf("yaml")(FRONTMATTER.exec(markdown)),
     Option.flatMap((yaml) => decodeFrontmatter(parse(yaml))),
   );
 

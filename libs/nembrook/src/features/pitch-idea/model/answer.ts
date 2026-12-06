@@ -1,3 +1,4 @@
+import { groupsOf } from "@r_masseater/masseater-utils/text";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 
 const SECONDS_PER_MINUTE = 60;
@@ -21,16 +22,13 @@ const RawSchema = Schema.Struct({
   parts: RawPartSchema.pipe(Schema.Array, Schema.optionalKey),
 });
 
-const secondsOf = (time: number | string): Option.Option<number> => {
-  const matched = CLOCK.exec(String(time));
-  return pipe(
-    Option.fromNullishOr(matched),
-    Option.flatMapNullishOr((found) => found.groups),
+const secondsOf = (time: number | string): Option.Option<number> =>
+  pipe(
+    groupsOf(CLOCK)(String(time)),
     Option.map((found) => Number(found["minutes"]) * SECONDS_PER_MINUTE + Number(found["seconds"])),
     Option.orElse(() => Option.some(Number(time))),
     Option.filter((seconds) => Number.isFinite(seconds)),
   );
-};
 
 const kindOf = (kind: string): Answer["kind"] => {
   if (kind === "stack" || kind === "join") {

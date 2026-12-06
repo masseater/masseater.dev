@@ -1,4 +1,5 @@
-import { Array as Arr, Option, Record as Rec, String as Str, pipe } from "effect";
+import { groupOf } from "@r_masseater/masseater-utils/text";
+import { Array as Arr, String as Str, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
 import type { Entry } from "#/entities/entry/model/entry.ts";
@@ -22,16 +23,7 @@ const entries: readonly Entry[] = [
 const ITEM_ID = /<guid[^>]*>(?<id>[^<]+)<\/guid>/gu;
 
 const itemIds = (feed: string): readonly string[] =>
-  pipe(
-    Arr.fromIterable(Str.matchAll(ITEM_ID)(feed)),
-    Arr.map(({ groups }) =>
-      pipe(
-        Option.fromNullishOr(groups),
-        Option.flatMap((found) => Rec.get(found, "id")),
-      ),
-    ),
-    Arr.getSomes,
-  );
+  pipe(Arr.fromIterable(Str.matchAll(ITEM_ID)(feed)), Arr.map(groupOf("id")), Arr.getSomes);
 
 const feedText = (): string => feedXml(entries);
 

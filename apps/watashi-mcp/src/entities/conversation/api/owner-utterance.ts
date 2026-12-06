@@ -1,3 +1,4 @@
+import { groupOf } from "@r_masseater/masseater-utils/text";
 import { parseJsonlLines } from "claude-code-jsonl-parser";
 import type { ParsedLine, UserContentBlock } from "claude-code-jsonl-parser";
 import { Array as Arr, Match, Option, String as Str, pipe } from "effect";
@@ -62,10 +63,7 @@ const candidateOf = Match.type<ParsedLine>().pipe(
 );
 
 const spokenOf = (match: RegExpMatchArray): Option.Option<string> =>
-  pipe(
-    Option.fromUndefinedOr(match.groups),
-    Option.flatMap((groups) => Option.fromUndefinedOr(groups["message"] ?? groups["cited"])),
-  );
+  Option.orElse(groupOf("message")(match), () => groupOf("cited")(match));
 
 const spokenIn = (text: string): readonly string[] =>
   pipe(

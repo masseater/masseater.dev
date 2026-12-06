@@ -1,16 +1,8 @@
 import { makeD1 } from "@masseater.dev/d1-test";
 import { authInfoOf } from "@masseater.dev/mcp-tool-call";
 import { createMcpHandler } from "@modelcontextprotocol/server";
-import {
-  Array as Arr,
-  Boolean as Bool,
-  Effect,
-  Option,
-  Record as Rec,
-  Schema,
-  String as Str,
-  pipe,
-} from "effect";
+import { groupOf } from "@r_masseater/masseater-utils/text";
+import { Array as Arr, Boolean as Bool, Effect, Option, Schema, pipe } from "effect";
 
 import type { RequestBindings } from "#/entities/claude-request/index.ts";
 
@@ -76,10 +68,7 @@ const mcpRequest = (body: string): Request =>
 
 const payloadOf = (text: string): string =>
   pipe(
-    text,
-    Str.match(DATA_LINE),
-    Option.flatMap(({ groups }) => Option.fromNullishOr(groups)),
-    Option.flatMap(Rec.get("json")),
+    groupOf("json")(DATA_LINE.exec(text)),
     Option.getOrElse(() => text),
   );
 

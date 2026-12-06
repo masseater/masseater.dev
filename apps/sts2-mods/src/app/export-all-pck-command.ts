@@ -1,5 +1,6 @@
 import { mustSucceed, outputOf, sha256Of } from "@r_masseater/masseater-utils/github-workflow";
 import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { groupOf } from "@r_masseater/masseater-utils/text";
 import {
   Array as Arr,
   Config,
@@ -7,7 +8,6 @@ import {
   FileSystem,
   Option,
   Path,
-  Record as Rec,
   Schema,
   String as Str,
   pipe,
@@ -98,11 +98,7 @@ const megaDot = Config.String("GODOT_PATH").pipe(
 );
 
 const sdkOf = (line: string): Option.Option<string> =>
-  pipe(
-    Str.match(SDK_LINE)(Str.trim(line)),
-    Option.flatMap((match) => Option.fromNullishOr(match.groups)),
-    Option.flatMap(Rec.get("sdk")),
-  );
+  groupOf("sdk")(SDK_LINE.exec(Str.trim(line)));
 
 const dotnetRoot = Effect.gen(function* dotnetRoot() {
   const path = yield* Path.Path;

@@ -1,3 +1,4 @@
+import { groupsOf } from "@r_masseater/masseater-utils/text";
 import {
   Array as Arr,
   Option,
@@ -231,8 +232,7 @@ export const refOf = ({ record, id }: Readonly<{ record: string; id: number }>):
 
 export const parseRef = (ref: string): Option.Option<Ref> =>
   pipe(
-    Option.fromNullishOr(REF_PATTERN.exec(ref)),
-    Option.flatMap((match) => Option.fromNullishOr(match.groups)),
+    groupsOf(REF_PATTERN)(ref),
     Option.flatMap(({ record = NONE, id = NONE }) =>
       pipe(
         Option.liftPredicate(record, isReferable),

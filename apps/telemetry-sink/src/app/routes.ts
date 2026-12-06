@@ -1,3 +1,4 @@
+import { groupsOf } from "@r_masseater/masseater-utils/text";
 import { Effect, Option, pipe } from "effect";
 
 import { admits } from "#/features/admit-key/index.ts";
@@ -14,12 +15,6 @@ const NO_PREFIX = "";
 
 export type Handled = Effect.Effect<Response, never, BatchStore>;
 
-const groupsOf = (pattern: RegExp, path: string): Option.Option<Record<string, string>> =>
-  pipe(
-    Option.fromNullishOr(pattern.exec(path)),
-    Option.flatMapNullishOr((matched) => matched.groups),
-  );
-
 const answer = (code: number): Handled => Effect.succeed(status(code));
 
 const OTLP_CALLER = "otlp";
@@ -35,14 +30,14 @@ const exported = Effect.fn("routes.exported")(function* exported(request: Reques
 
 const otlp = (request: Request): Option.Option<Handled> =>
   pipe(
-    groupsOf(OTLP_ROUTE, new URL(request.url).pathname),
+    groupsOf(OTLP_ROUTE)(new URL(request.url).pathname),
     Option.filter(() => request.method === "POST"),
     Option.map((groups) => exported(request, groups["signal"] ?? NO_PREFIX)),
   );
 
 const handled = (request: Request): Handled => {
   const url = new URL(request.url);
-  return groupsOf(PUT_ROUTE, url.pathname).pipe(
+  return groupsOf(PUT_ROUTE)(url.pathname).pipe(
     Option.filter(() => request.method === "PUT"),
     Option.match({
       onNone: () => answer(STATUS.notFound),

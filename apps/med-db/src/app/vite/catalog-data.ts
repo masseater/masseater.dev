@@ -1,4 +1,5 @@
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
+import { groupOf } from "@r_masseater/masseater-utils/text";
 import {
   Array as Arr,
   Effect,
@@ -56,9 +57,7 @@ const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 const listedOf = (name: string): readonly Listed[] =>
   pipe(
-    Str.match(FILE)(name),
-    Option.flatMapNullishOr(({ groups }) => groups),
-    Option.flatMap(Rec.get("id")),
+    groupOf("id")(FILE.exec(name)),
     Option.map((id) => ({ name, id: Number(id) })),
     Option.toArray,
   );

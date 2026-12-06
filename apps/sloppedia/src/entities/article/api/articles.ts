@@ -2,7 +2,8 @@ import { Query } from "@effect/ui";
 import { ArticleSchema, articlesOf } from "@masseater.dev/sloppedia";
 import type { Article } from "@masseater.dev/sloppedia";
 import { Frontmatter } from "@masseater.dev/sloppedia/schema";
-import { Array as Arr, Effect, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
+import { groupOf } from "@r_masseater/masseater-utils/text";
+import { Array as Arr, Effect, Option, Record as Rec, Schema, pipe } from "effect";
 
 const frontmatters = (): Record<string, unknown> =>
   import.meta.glob<unknown>("/content/*.md", {
@@ -28,12 +29,7 @@ const SLUG = /^\/content\/(?<slug>.+)\.md$/u;
 
 export const articleSlugs = (): readonly string[] =>
   Arr.flatMap(Rec.keys(frontmatters()), (path) =>
-    pipe(
-      Str.match(SLUG)(path),
-      Option.flatMap(({ groups }) => Option.fromNullishOr(groups)),
-      Option.flatMap(Rec.get("slug")),
-      Option.toArray,
-    ),
+    pipe(groupOf("slug")(SLUG.exec(path)), Option.toArray),
   );
 
 const decodeFrontmatter = Schema.decodeUnknownOption(Frontmatter);

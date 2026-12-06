@@ -1,4 +1,6 @@
-import { Array as Arr, Effect, Option, Record as Rec, String as Str, pipe } from "effect";
+import { groupOf } from "@r_masseater/masseater-utils/text";
+import type { Option } from "effect";
+import { Array as Arr, Effect, String as Str, pipe } from "effect";
 import { beforeEach } from "vite-plus/test";
 
 import { resetSite, site } from "./site.test.support.ts";
@@ -89,16 +91,7 @@ export const page = fetchSite(
 
 /** @internal */
 export const noncesIn = (text: string, pattern: RegExp): readonly string[] =>
-  pipe(
-    Arr.fromIterable(Str.matchAll(pattern)(text)),
-    Arr.map(({ groups }) =>
-      pipe(
-        Option.fromNullishOr(groups),
-        Option.flatMap((found) => Rec.get(found, "nonce")),
-      ),
-    ),
-    Arr.getSomes,
-  );
+  pipe(Arr.fromIterable(Str.matchAll(pattern)(text)), Arr.map(groupOf("nonce")), Arr.getSomes);
 
 /** @internal */
 export const policyOf = (response: Response): string =>

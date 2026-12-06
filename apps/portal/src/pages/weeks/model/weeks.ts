@@ -1,3 +1,4 @@
+import { groupOf } from "@r_masseater/masseater-utils/text";
 import { Array as Arr, DateTime, Option, Order, Record as Rec, String as Str, pipe } from "effect";
 
 import type { MemoValue } from "#/entities/watashi/index.ts";
@@ -30,10 +31,7 @@ const ANY = "";
 
 const startOf = (memo: MemoValue): Option.Option<Dated> =>
   pipe(
-    memo.name,
-    Str.match(WEEK_NAME),
-    Option.flatMap((found) => Option.fromNullishOr(found.groups)),
-    Option.flatMap((groups) => Option.fromNullishOr(groups["start"])),
+    groupOf("start")(WEEK_NAME.exec(memo.name)),
     Option.map((start) => ({ start, memo })),
   );
 

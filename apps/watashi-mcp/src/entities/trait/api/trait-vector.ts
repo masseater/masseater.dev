@@ -1,3 +1,4 @@
+import { groupOf } from "@r_masseater/masseater-utils/text";
 import { Array as Arr, HashSet, Number as Num, Option, Order, Record as Rec, pipe } from "effect";
 
 import { isActive, keyText } from "./trait-state.ts";
@@ -69,11 +70,9 @@ export const piecesOf = (text: string): Arr.NonEmptyReadonlyArray<string> =>
     onNonEmpty: Arr.map((chunk: readonly string[]) => Arr.join(chunk, "")),
   });
 
-const groupOf = (ref: string): string =>
+const sessionGroupOf = (ref: string): string =>
   pipe(
-    Option.fromNullishOr(SESSION.exec(ref)),
-    Option.flatMap((match) => Option.fromNullishOr(match.groups)),
-    Option.flatMap((groups) => Rec.get(groups, "group")),
+    groupOf("group")(SESSION.exec(ref)),
     Option.getOrElse(() => ref),
   );
 
@@ -109,13 +108,13 @@ const nearestTo =
 const linkedTo =
   (traits: readonly TraitState[]) =>
   (ref: string): readonly string[] => {
-    const group = groupOf(ref);
+    const group = sessionGroupOf(ref);
     return pipe(
       traits,
       Arr.filter((trait) =>
         pipe(
           trait.evidence,
-          Arr.some((item) => groupOf(item.source) === group),
+          Arr.some((item) => sessionGroupOf(item.source) === group),
         ),
       ),
       Arr.map((trait) => keyText(trait.key)),
@@ -154,7 +153,7 @@ export const relatedTo = ({
       active,
       Arr.filter((trait) => Arr.contains(hits, keyText(trait.key))),
       Arr.flatMap((trait) => trait.evidence),
-      Arr.map((item) => groupOf(item.source)),
+      Arr.map((item) => sessionGroupOf(item.source)),
     ),
   );
   const neighbours = pipe(
@@ -162,7 +161,7 @@ export const relatedTo = ({
     Arr.filter((trait) =>
       pipe(
         trait.evidence,
-        Arr.some((item) => HashSet.has(groups, groupOf(item.source))),
+        Arr.some((item) => HashSet.has(groups, sessionGroupOf(item.source))),
       ),
     ),
     Arr.map((trait) => keyText(trait.key)),

@@ -1,4 +1,5 @@
 import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { groupOf } from "@r_masseater/masseater-utils/text";
 import {
   Array as Arr,
   Effect,
@@ -43,9 +44,7 @@ const titleOf = (url: string): string => {
 };
 
 const linkOf = (match: RegExpMatchArray): Option.Option<Link> => {
-  const groups = Option.fromUndefinedOr(match.groups);
-  const named = (name: string): Option.Option<string> =>
-    pipe(groups, Option.flatMap(Rec.get(name)));
+  const named = (name: string): Option.Option<string> => groupOf(name)(match);
   return pipe(
     Option.all({ url: named("url"), lang: named("lang") }),
     Option.map(({ url, lang }) => ({ url, lang, title: titleOf(url) })),

@@ -1,3 +1,4 @@
+import { groupsOf } from "@r_masseater/masseater-utils/text";
 import { DateTime, Option, String as Str, pipe } from "effect";
 
 const DATE_PARTS = /^(?<year>\d{4})[/.\-年](?<month>\d{1,2})[/.\-月](?<day>\d{1,2})日?$/u;
@@ -22,21 +23,17 @@ const ZERO = 0;
 
 export const clean = (cell: string): string => pipe(cell, Str.normalize("NFKC"), Str.trim);
 
-const groupsOf = (cell: string): Option.Option<Readonly<Record<string, string>>> =>
-  pipe(
-    Str.match(DATE_PARTS)(cell),
-    Option.orElse(() => Str.match(COMPACT_DATE)(cell)),
-    Option.flatMapNullishOr(({ groups }) => groups),
-  );
+const datePartsOf = (cell: string): Option.Option<Readonly<Partial<Record<string, string>>>> =>
+  Option.orElse(groupsOf(DATE_PARTS)(cell), () => groupsOf(COMPACT_DATE)(cell));
 
-const isoOf = (groups: Readonly<Record<string, string>>): string => {
+const isoOf = (groups: Readonly<Partial<Record<string, string>>>): string => {
   const part = (name: string): string => pipe(groups[name] ?? "", Str.padStart(PART_WIDTH, "0"));
   return `${groups["year"] ?? ""}-${part("month")}-${part("day")}`;
 };
 
 export const dateOf = (cell: string): Option.Option<string> =>
   pipe(
-    groupsOf(cell),
+    datePartsOf(cell),
     Option.map(isoOf),
     Option.filter((iso) =>
       pipe(DateTime.make(iso), Option.map(DateTime.formatIsoDateUtc), Option.contains(iso)),
