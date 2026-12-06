@@ -64,11 +64,11 @@ catalog:
   "@modelcontextprotocol/client": 2.4.0
   "@modelcontextprotocol/server": 2.4.0
   auth: 1.7.29
-  "@r_masseater/h56m": 0.4.10
+  "@r_masseater/h56m": 0.5.4
   "@r_masseater/intent-book": 0.4.0
   "@r_masseater/masseater-utils": 0.18.0
   "@r_masseater/msch": 0.141.2
-  "@r_masseater/song-format": 0.2.17
+  "@r_masseater/fumx": 0.1.2
   srvx: 1.0.8
   publint: 0.3.25
   "@discordjs/voice": 0.19.2
@@ -259,11 +259,9 @@ permissions:
     skills: true
   "@r_masseater/fu4":
     skills: true
-  "@r_masseater/song-format":
+  "@r_masseater/fumx":
     skills: true
   "@r_masseater/h56m":
-    skills: true
-  "@r_masseater/i68":
     skills: true
   "@r_masseater/injection-bisect":
     skills: true

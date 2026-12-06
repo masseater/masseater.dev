@@ -28,7 +28,7 @@ bar meter 4/4 tempo 120bpm {
 
 ## lint のルールはノートへのフィルタになる
 
-[song-format](https://github.com/masseater/ecosystems/tree/main/libs/song-format) は、`.fumx` を Effect で型つきの曲の値に読むライブラリである。`readSong` はすべてのノートを MIDI の音番号と開始時刻つきで返すので、「リードは G5 より上に行かない」というルールはノートに対するフィルタとして書ける。
+[fumx](https://github.com/masseater/ecosystems/tree/main/libs/fumx) は、`.fumx` を Effect で型つきの曲の値に読むライブラリである。`readSong` はすべてのノートを MIDI の音番号と開始時刻つきで返すので、「リードは G5 より上に行かない」というルールはノートに対するフィルタとして書ける。
 
 ```ts
 const tooHigh = pipe(

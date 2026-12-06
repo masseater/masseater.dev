@@ -23,7 +23,7 @@
     "@cloudflare/workers-types": "catalog:",
     "@effect/tsgo": "catalog:stack",
     "@masseater.dev/start-site": "workspace:*",
-    "@r_masseater/song-format": "catalog:",
+    "@r_masseater/fumx": "catalog:",
     "alchemy": "catalog:stack",
     "typescript": "catalog:stack",
     "vite": "catalog:",
