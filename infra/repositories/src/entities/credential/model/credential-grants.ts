@@ -72,6 +72,7 @@ const REPOSITORY_IDS = {
   yakusu: "1481248295",
   yogoto: "1481248095",
   yohaku: "1481248224",
+  zenn: "1486260922",
 } as const;
 
 type GrantedRepository = keyof typeof REPOSITORY_IDS;
@@ -99,6 +100,7 @@ export const RED_MAIN_GRANT_KEYS: readonly string[] = [
   grantKeyOf("yakusu"),
   grantKeyOf("yogoto"),
   grantKeyOf("yohaku"),
+  grantKeyOf("zenn"),
 ];
 
 const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
@@ -173,6 +175,7 @@ const GITHUB_GRANTS: Readonly<Record<string, GitHubGrant>> = {
   },
   [grantKeyOf("masseater.dev", "private-names")]: { permissions: { metadata: "read" } },
   [CONSUMERS_GRANT_KEY]: { permissions: { contents: "read", metadata: "read" } },
+  [grantKeyOf("zenn")]: { permissions: { metadata: "read" }, repositories: ["zenn"] },
   ...Rec.fromEntries(pipe(RELEASE_REPOSITORIES, Arr.map(releaseGrant))),
 };
 
