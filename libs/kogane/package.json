@@ -1,6 +1,6 @@
 {
   "name": "@r_masseater/kogane",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "Claude Code plugin that suggests existing workspaces of the current pnpm monorepo for each prompt, ranked with EmbeddingGemma 2 on the user's machine.",
   "keywords": [
     "claude-code",
@@ -42,14 +42,17 @@
   },
   "devDependencies": {
     "@effect/platform-node": "catalog:",
+    "@effect/sql-sqlite-node": "catalog:",
     "@pnpm/workspace.projects-reader": "catalog:",
     "@pnpm/workspace.workspace-manifest-reader": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
     "@types/node": "catalog:",
     "effect": "catalog:stack",
+    "publint": "catalog:",
+    "srvx": "catalog:",
     "vite-plus": "catalog:stack"
   },
   "engines": {
-    "node": "v26.13.1"
+    "node": "26.14.0"
   }
 }

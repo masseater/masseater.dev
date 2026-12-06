@@ -1,6 +1,7 @@
 import {
   ConfigError,
   Credentials,
+  TokenRequestFailed,
   createKey,
   deleteKey,
   getPolicyFile,
@@ -165,8 +166,8 @@ const GitHubIdToken = Schema.Struct({ value: Schema.String });
 
 const ExchangedToken = Schema.Struct({ access_token: Schema.String });
 
-const exchangeFailed = (cause: unknown): ConfigError =>
-  new ConfigError({ message: `Tailscale token exchange failed: ${String(cause)}` });
+const exchangeFailed = (cause: unknown): TokenRequestFailed =>
+  new TokenRequestFailed({ message: `Tailscale token exchange failed: ${String(cause)}` });
 
 const githubIdToken = Effect.gen(function* githubIdToken() {
   const url = yield* Config.String("ACTIONS_ID_TOKEN_REQUEST_URL");

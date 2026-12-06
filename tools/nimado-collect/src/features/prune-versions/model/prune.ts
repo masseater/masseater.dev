@@ -1,7 +1,7 @@
 import {
   deleteBetaWorkerVersion,
   listBetaWorkerVersions,
-} from "@distilled.cloud/cloudflare/workers";
+} from "@distilled.cloud/cloudflare/unstable/workers";
 import { DATA_WORKER, YOUTUBE_RETENTION_DAYS } from "@masseater.dev/nimado";
 import { Config, Console, DateTime, Effect, Stream } from "effect";
 import { Command } from "effect/cli";

@@ -14,9 +14,12 @@
     "drizzle-orm": "catalog:stack",
     "effect": "catalog:stack",
     "lucide-react": "catalog:",
+    "radix-ui": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "scheduler": "catalog:",
+    "srvx": "catalog:",
+    "tailwind-merge": "catalog:",
     "tailwindcss": "catalog:stack",
     "tw-animate-css": "catalog:"
   },
