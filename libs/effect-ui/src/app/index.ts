@@ -14,7 +14,6 @@ export type { ButtonLinkOptions } from "#/shared/ui/button-link.ts";
 export { FileButton } from "#/shared/ui/file-button.ts";
 /** @stability experimental */
 export type { FileButtonOptions } from "#/shared/ui/file-button.ts";
-export { EffectIsland } from "#/shared/ui/effect-island.tsx";
 /** @stability experimental */
 export { Heading } from "#/shared/ui/heading.ts";
 /** @stability experimental */
