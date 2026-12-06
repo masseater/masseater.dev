@@ -58,7 +58,6 @@
           "@effect/opentelemetry",
           "@effect/platform-node",
           "@effect/platform-node-shared",
-          "@effect/sql-sqlite-node",
           "@effect/ui",
           "@effect/ui-kit",
           "ai-produced",

@@ -253,8 +253,6 @@ overrides:
   undici@>=7.0.0 <7.30.1: ^7.30.1 # exit: unused
   ws@<8.22.1: ^8.22.1 # exit: unused
 permissions:
-  "@masseater.dev/effect2rs":
-    skills: true
   "@masseater.dev/plover":
     skills: true
   "@r_masseater/fu4":
@@ -289,10 +287,6 @@ permissions:
     skills: true
   "@r_masseater/y8":
     skills: true
-  "@tanstack/react-router":
-    skills: true
-  "@tanstack/router-core":
-    skills: true
   drizzle-kit:
     skills: true
   fallow:
@@ -311,11 +305,8 @@ allowBuilds:
   protobufjs: false
   core-js: false
   core-js-pure: false
-  dtrace-provider: false
-  re2: true
   "@openrouter/sdk": false
   onnxruntime-node: false
-  "@bufbuild/buf": true
 packageExtensions:
   safer-buffer@2.1.2: # exit: npm:@kenjiuno/msgreader@>1.29.0
     dependencies:
