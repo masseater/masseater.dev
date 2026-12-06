@@ -2,10 +2,9 @@ import { Layer, Option, pipe } from "effect";
 import type { HttpRouter } from "effect/http";
 
 import { registryLayer } from "#/shared/atom/index.ts";
-import { apps, implementations } from "#/shared/implementations/index.ts";
+import { implementations } from "#/shared/implementations/index.ts";
 import type { Needs } from "#/shared/model/index.ts";
 
-import { isPrivate } from "./access-guard.ts";
 import { workerOf } from "./declaration.ts";
 import type { PloverWorker } from "./declaration.ts";
 import { frameworkLayer } from "./framework-layer.ts";
@@ -46,10 +45,7 @@ const workerFrom = <LayerError, HttpError>({
 }: Parts<LayerError, HttpError>): PloverWorker => {
   const routes = Layer.mergeAll(frameworkLayer, pagesLayer, routesOf(http));
   const needed = neededOf(layer);
-  return workerOf(
-    routes.pipe(Layer.provide(servedLayer), Layer.provide(needed), Layer.orDie),
-    isPrivate(apps),
-  );
+  return workerOf(routes.pipe(Layer.provide(servedLayer), Layer.provide(needed), Layer.orDie));
 };
 
 /** @stability experimental */
