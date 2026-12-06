@@ -1,4 +1,4 @@
-import type { Song } from "@r_masseater/song-format";
+import type { Song } from "#/app/index.ts";
 export declare const song: Song & {
   readonly title: "暗くなりかけ";
   readonly samples: readonly [

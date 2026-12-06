@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@masseater.dev/daw-view": "workspace:*",
-    "@r_masseater/song-format": "catalog:",
+    "@r_masseater/fumx": "catalog:",
     "effect": "catalog:stack",
     "tonal": "catalog:"
   },

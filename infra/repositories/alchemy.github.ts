@@ -60,7 +60,8 @@ const PUBLIC_PROFILES: Profiles = {
     description: "PLaMo 3 Translate で手元の PC だけで翻訳するデスクトップアプリ",
   },
   fushi: {
-    description: "曲のコード進行やミックスの癖を見つけ、i68 のスタイル規則にするデスクトップアプリ",
+    description:
+      "曲のコード進行やミックスの癖を見つけ、fumx lint のスタイル規則にするデスクトップアプリ",
   },
   aredoko: {
     description: "Unityエディタ内でアセットを見た目・自然言語で探す検索拡張",

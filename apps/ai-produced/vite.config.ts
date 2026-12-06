@@ -1,7 +1,7 @@
 import { siteOgImage } from "@masseater.dev/og-card/vite";
 import { effectUiSiteConfig } from "@masseater.dev/start-site/vite";
+import { fumx } from "@r_masseater/fumx/vite";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
-import { fumx } from "@r_masseater/song-format/vite";
 import { Option } from "effect";
 import { defineConfig, mergeConfig } from "vite-plus";
 
