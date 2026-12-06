@@ -188,10 +188,6 @@ export default defineConfig({
       root: "skills",
       skills: ["effect-ts"],
     },
-    "elysiajs/skills": {
-      commit: "1466d85aa4f2a0fec91f71311e65bbfa91aa7dc5",
-      skills: ["elysiajs"],
-    },
     "feature-sliced/skills": {
       commit: "5e95aaebb84541742686e56352b7569acf4306f1",
       skills: ["feature-sliced-design"],
@@ -214,31 +210,7 @@ export default defineConfig({
     "philtzjp/skills": {
       commit: "996c255918e69d657641e17bfc08a1262e66ba88",
       root: ".agents/skills",
-      skills: [
-        "analytics",
-        "conventions",
-        "db",
-        "e2e",
-        "e2etest",
-        "errorpage",
-        "github",
-        "hono",
-        "japanese",
-        "m4l-project",
-        "turborepo",
-      ],
-    },
-    "remotion-dev/skills": {
-      commit: "10b5cd071dbddba63e0cf14f651a0dea529eae53",
-      root: "skills",
-      skills: [
-        "remotion-best-practices",
-        "remotion-captions",
-        "remotion-markup",
-        "remotion-multimedia",
-        "remotion-render",
-        "remotion-studio",
-      ],
+      skills: ["analytics", "db", "errorpage", "japanese"],
     },
     "shadcn-ui/ui": {
       commit: "28ec0d7ad085fac9a03605318684cc8faa29917b",
