@@ -438,9 +438,6 @@ catalogs:
     '@tailwindcss/vite':
       specifier: 4.3.5
       version: 4.3.5
-    '@tanstack/intent':
-      specifier: 0.5.6
-      version: 0.5.6
     '@tesseract.js-data/eng':
       specifier: 1.0.0
       version: 1.0.0
@@ -897,9 +894,6 @@ importers:
       '@r_masseater/msch':
         specifier: 'catalog:'
         version: 0.142.0(fc8b20cf8fd7ae97568daa1548ec495e)
-      '@tanstack/intent':
-        specifier: 'catalog:'
-        version: 0.5.6(patch_hash=6a437296d250871cc7a7bf8a24c623bc98963f6b76ce91ae6ef37bd765613196)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
