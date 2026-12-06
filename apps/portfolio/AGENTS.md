@@ -12,6 +12,6 @@ Write links that are not sources as `[text](URL)`. Do not leave bare URLs.
 Write conversations with Claude inside `:::masseater` and `:::claude` blocks.
 Add `stage: idea` to the frontmatter of Slog and blog posts that are still thin ideas.
 Do not add MCP tools that post Slog or blog articles.
-Switch sections of blog, Slog and projects with a whole-page horizontal slide, never a crossfade. Move an element that appears on both the list and the article page, such as the title, as one element to its new place and size (a shared element transition). Set each `view-transition-name` from a React ref, because Safari does not read CSS `attr()` and React's `<ViewTransition>` does not fire on TanStack Router's synchronous navigation. Record a change to a transition in Chrome, Safari and Firefox before it reaches main.
+Switch sections of blog, Slog and projects with a whole-page horizontal slide, never a crossfade. Move an element that appears on both the list and the article page, such as the title, as one element to its new place and size (a shared element transition). Give an element its own `view-transition-name` through the `--vt` custom property and the `vt-named` utility, because Safari does not read CSS `attr()`. Record a change to a transition in Chrome, Safari and Firefox before it reaches main.
 Each article ends with a star and share links.
 Tag each project with one of `site`, `package`, `plugin`, `app`, `mcp`, `template` or `skill` in `src/entities/project/model/projects.ts`.
