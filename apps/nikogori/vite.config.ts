@@ -1,8 +1,8 @@
-import { ownerSiteRun } from "@masseater.dev/cloudflare-account/owner-site-run";
-import { servesPage } from "@masseater.dev/cloudflare-account/run-tasks";
+import { ownerSiteRun, servesPage } from "@masseater.dev/cloudflare-account/run-tasks";
 import { ogImageTags } from "@masseater.dev/og-card/head";
 import { siteOgImage } from "@masseater.dev/og-card/vite";
 import { browserTest } from "@r_masseater/masseater-utils/browser-test/vite";
+import { lapse } from "@r_masseater/masseater-utils/lapse";
 import { staticPageHeaders } from "@r_masseater/masseater-utils/security-headers/vite";
 import { CF_BEACON_TOKEN, webAnalyticsBeacon } from "@r_masseater/masseater-utils/ui/web-analytics";
 import { Array as Arr, Record as Rec, pipe } from "effect";
@@ -48,6 +48,7 @@ export default defineConfig({
     },
   },
   plugins: [
+    lapse(),
     siteOgImage({
       name: NAME,
       description: DESCRIPTION,

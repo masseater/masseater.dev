@@ -1,6 +1,7 @@
 import { expect, it } from "@effect/vitest";
 import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
-import { Array as Arr, Effect, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
+import { groupOf } from "@r_masseater/masseater-utils/text";
+import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
 
 import type { Output } from "#/shared/api/index.ts";
 
@@ -65,10 +66,7 @@ const callTool = (game: FakeGame, call: Call): Effect.Effect<Outcome> =>
     );
     const text = yield* Effect.promise(() => response.text());
     const json = pipe(
-      text,
-      Str.match(DATA_LINE),
-      Option.flatMap(({ groups }) => Option.fromNullishOr(groups)),
-      Option.flatMap(Rec.get("json")),
+      groupOf("json")(DATA_LINE.exec(text)),
       Option.getOrElse(() => text),
     );
     const { result } = yield* decodeResult(json);

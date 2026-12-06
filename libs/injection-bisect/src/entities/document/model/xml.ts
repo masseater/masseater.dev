@@ -1,3 +1,4 @@
+import { groupOf } from "@r_masseater/masseater-utils/text";
 import { Option, String as Str, Array as Arr, pipe } from "effect";
 import { Parser as XmlParser } from "htmlparser2";
 
@@ -25,11 +26,9 @@ const attributeUnits = (text: string, { start, end }: Span): readonly Unit[] =>
     [...pipe(text, Str.slice(start, end), Str.matchAll(ATTRIBUTE))],
     Arr.flatMap((match) => {
       const [whole] = match;
-      const value = Option.getOrElse(
-        Option.fromNullishOr(match.groups).pipe(
-          Option.flatMapNullishOr(({ double, single }) => double ?? single),
-        ),
-        () => "",
+      const value = groupOf("double")(match).pipe(
+        Option.orElse(() => groupOf("single")(match)),
+        Option.getOrElse(() => ""),
       );
       if (!PROSE.test(value)) {
         return [];

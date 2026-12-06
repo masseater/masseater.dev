@@ -1,14 +1,6 @@
 import { pageSlug } from "@r_masseater/masseater-utils/security-headers/static";
-import {
-  Array as Arr,
-  Option,
-  Order,
-  Record as Rec,
-  Schema,
-  Stream,
-  String as Str,
-  pipe,
-} from "effect";
+import { groupOf } from "@r_masseater/masseater-utils/text";
+import { Array as Arr, Option, Order, Schema, Stream, String as Str, pipe } from "effect";
 import type { Effect } from "effect";
 import { SitemapStream } from "sitemap";
 
@@ -42,12 +34,7 @@ export const sitemapPages = (entries: readonly string[]): readonly SitemapPage[]
   );
 
 export const modifiedTime = (html: string): Option.Option<string> =>
-  pipe(
-    html,
-    Str.match(MODIFIED_TIME),
-    Option.flatMap(({ groups }) => Option.fromNullishOr(groups)),
-    Option.flatMap((groups) => Rec.get(groups, "date")),
-  );
+  groupOf("date")(MODIFIED_TIME.exec(html));
 
 export const sitemapUrl = ({ path }: SitemapPage, html: string): SitemapUrl =>
   Option.match(modifiedTime(html), {

@@ -1,5 +1,5 @@
 import { Website } from "@alchemy.run/cloudflare";
-import { ownerSiteDefaults } from "@masseater.dev/cloudflare-account/owner-site-defaults";
+import { ownerSiteDefaults } from "@masseater.dev/cloudflare-account/path-site";
 import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { Stack } from "alchemy";
 import { Array as Arr, Effect, pipe } from "effect";

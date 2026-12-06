@@ -13,7 +13,7 @@ import type { Invocation, Lap } from "#/features/record-lap/index.ts";
 
 const USAGE_EXIT = 2;
 const REPOSITORY_ROOT = ["..", "..", "..", ".."];
-const COLLECTOR_CONFIG = [".github", "actions", "setup", "otelcol.yaml"];
+const COLLECTOR_CONFIG = [".claude", "hooks", "otelcol.yaml"];
 
 const setExitCode = (exitCode: number): Effect.Effect<void> =>
   Effect.sync(() => {

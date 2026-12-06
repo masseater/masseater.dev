@@ -1,4 +1,5 @@
-import { Array as Arr, Option, Record as Rec, String as Str, pipe } from "effect";
+import { groupOf } from "@r_masseater/masseater-utils/text";
+import { Array as Arr, Option, String as Str, pipe } from "effect";
 
 export type ProfileLine = Readonly<{ text: string; refs: readonly number[] }>;
 
@@ -37,9 +38,7 @@ const refNumbers = (refs: string): readonly number[] =>
 
 const refsOf = (raw: string): ProfileLine =>
   pipe(
-    Str.match(REFS)(raw),
-    Option.flatMap((found) => Option.fromNullishOr(found.groups)),
-    Option.flatMap(Rec.get("refs")),
+    groupOf("refs")(REFS.exec(raw)),
     Option.match({
       onNone: () => ({ text: raw, refs: [] }),
       onSome: (refs) => ({ text: Str.replace(REFS, "")(raw), refs: refNumbers(refs) }),

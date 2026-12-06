@@ -1,4 +1,4 @@
-import { percent } from "bench-summary/format";
+import { percent } from "bench-summary/schema";
 import { Array as Arr, pipe } from "effect";
 import { Asterisk, ListChecks, Ruler, Tag } from "lucide";
 

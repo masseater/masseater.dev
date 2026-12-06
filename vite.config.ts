@@ -24,7 +24,7 @@ const repository = await repositoryConfig({
         },
       },
     ],
-    ignoreDependencies: ["@effect/language-service", "oxlint-tsgolint"],
+    ignoreDependencies: ["oxlint-tsgolint"],
     boundaries: {
       zones: [
         {
@@ -73,37 +73,14 @@ const repository = await repositoryConfig({
       ignore: ["**/generated/**"],
     },
     duplicates: {
-      ignore: ["**/generated/**", "**/routeTree.gen.ts"],
+      ignore: ["**/generated/**"],
     },
     framework: [
-      {
-        name: "buf",
-        enablers: ["@bufbuild/buf"],
-        configPatterns: ["**/buf.gen.yaml"],
-        toolingDependencies: ["@bufbuild/buf"],
-      },
-      {
-        name: "tanstack-start-fsd",
-        enablers: ["@tanstack/react-start"],
-        entryPointRole: "runtime",
-        entryPoints: [
-          "src/app/{,start/}{router,start,client,server}.{ts,tsx}",
-          "src/app/server/index.{ts,tsx}",
-          "src/app/{,start/}routes/**/*.{ts,tsx}",
-        ],
-        alwaysUsed: ["src/app/{,start/}routeTree.gen.ts"],
-      },
       {
         name: "vite-spa-fsd",
         enablers: ["vite-plus"],
         entryPointRole: "runtime",
         entryPoints: ["src/app/*/main.{ts,tsx}"],
-      },
-      {
-        name: "remotion-fsd",
-        enablers: ["@remotion/cli"],
-        entryPointRole: "runtime",
-        entryPoints: ["src/app/index.{ts,tsx}", "src/pages/*/*.{ts,tsx}"],
       },
       {
         name: "effect-ui-site",
@@ -127,7 +104,7 @@ const repository = await repositoryConfig({
         name: "vite-plus",
         enablers: ["vite-plus"],
         entryPoints: ["vite.config.ts"],
-        toolingDependencies: ["@ast-grep/cli", "eslint-plugin-no-comments", "publint"],
+        toolingDependencies: ["publint"],
       },
       {
         name: "better-auth-cli",
@@ -211,10 +188,6 @@ export default defineConfig({
       root: "skills",
       skills: ["effect-ts"],
     },
-    "elysiajs/skills": {
-      commit: "1466d85aa4f2a0fec91f71311e65bbfa91aa7dc5",
-      skills: ["elysiajs"],
-    },
     "feature-sliced/skills": {
       commit: "5e95aaebb84541742686e56352b7569acf4306f1",
       skills: ["feature-sliced-design"],
@@ -237,31 +210,7 @@ export default defineConfig({
     "philtzjp/skills": {
       commit: "996c255918e69d657641e17bfc08a1262e66ba88",
       root: ".agents/skills",
-      skills: [
-        "analytics",
-        "conventions",
-        "db",
-        "e2e",
-        "e2etest",
-        "errorpage",
-        "github",
-        "hono",
-        "japanese",
-        "m4l-project",
-        "turborepo",
-      ],
-    },
-    "remotion-dev/skills": {
-      commit: "10b5cd071dbddba63e0cf14f651a0dea529eae53",
-      root: "skills",
-      skills: [
-        "remotion-best-practices",
-        "remotion-captions",
-        "remotion-markup",
-        "remotion-multimedia",
-        "remotion-render",
-        "remotion-studio",
-      ],
+      skills: ["analytics", "db", "errorpage", "japanese"],
     },
     "shadcn-ui/ui": {
       commit: "28ec0d7ad085fac9a03605318684cc8faa29917b",

@@ -20,6 +20,7 @@
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",
+    "@r_masseater/masseater-utils": "catalog:",
     "vite-plus": "catalog:stack"
   },
   "peerDependencies": {

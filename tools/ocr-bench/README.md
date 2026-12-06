@@ -17,4 +17,4 @@ ocr-decide の前段に置く OCR を選ぶため、OCR エンジンと画像対
 | Indra OCR 1.1               | 64%    | 69%     | 3%     | 64%              | 1%               | 53%            | 0.34 秒      |
 | Tesseract 5（tesseract.js） | 58%    | 75%     | 1%     | 64%              | 2%               | 24%            | 1.9 秒       |
 
-2026 年 10 月 20 日に測った。ローカルのエンジンは 4 CPU の Linux で、Surya だけは Apple M4 の Mac で動かした。画像対応のモデルは OpenRouter を通し、1 枚あたり $0.0005〜$0.004 かかった。種類ごとの全部の値は[比較のページ](https://masseater.dev/ocr-decide/ocr-engines)にある。Indra OCR・NDLOCR-Lite・PaddleOCR・Surya は Python でしか動かないので、2026 年 11 月 10 日に測る手段を外した。表のこれらの値は `results/` に残した記録である。
+種類ごとの全部の値は[比較のページ](https://masseater.dev/ocr-decide/ocr-engines)にある。

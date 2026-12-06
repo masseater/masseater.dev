@@ -1,7 +1,7 @@
 {
   "name": "kogane",
   "description": "Suggests existing workspaces of the current pnpm monorepo that match each prompt",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "author": {
     "name": "masseater",
     "url": "https://github.com/masseater"

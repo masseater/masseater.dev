@@ -4,6 +4,7 @@ import {
   servesPage,
 } from "@masseater.dev/cloudflare-account/run-tasks";
 import { publishUpstream } from "@masseater.dev/utsushimi/vite";
+import { lapse } from "@r_masseater/masseater-utils/lapse";
 import tailwindcss from "@tailwindcss/vite";
 import { Array as Arr, Record as Rec, pipe } from "effect";
 import { viteStaticCopy } from "vite-plugin-static-copy";
@@ -11,8 +12,7 @@ import { defineConfig } from "vite-plus";
 
 import { labHeaders } from "./src/app/vite/lab-headers.ts";
 import { viewTransitions } from "./src/app/vite/view-transitions.ts";
-import { ZONE } from "./src/shared/config/cloudflare.ts";
-import { ASSETS_DIR, PAGES } from "./src/shared/config/pages.ts";
+import { ASSETS_DIR, PAGES, ZONE } from "./src/shared/config/index.ts";
 
 const [FIRST_PAGE] = PAGES;
 
@@ -62,6 +62,7 @@ export default defineConfig({
   },
   test: { include: ["../src/**/*.test.ts"] },
   plugins: [
+    lapse(),
     tailwindcss(),
     viewTransitions(),
     labHeaders(),

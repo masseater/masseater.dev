@@ -1,5 +1,6 @@
 import { createMcpHandler } from "@modelcontextprotocol/server";
 import type { McpServer } from "@modelcontextprotocol/server";
+import { groupOf } from "@r_masseater/masseater-utils/text";
 import {
   Array as Arr,
   Effect,
@@ -276,10 +277,7 @@ export const callTool = ({
     );
     const text = yield* Effect.promise(() => response.text());
     const json = pipe(
-      text,
-      Str.match(DATA_LINE),
-      Option.flatMap(({ groups }) => Option.fromNullishOr(groups)),
-      Option.flatMap(Rec.get("json")),
+      groupOf("json")(DATA_LINE.exec(text)),
       Option.getOrElse(() => text),
     );
     const { result } = yield* decodeToolResult(json);

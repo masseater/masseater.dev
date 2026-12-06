@@ -277,7 +277,7 @@ const worker = {
 };
 
 export { AccessOAuth } from "#/features/access-oauth/index.ts";
-export type { AccessOAuthRpc, SiteToken } from "#/features/access-oauth/index.ts";
+export type { SiteToken } from "#/features/access-oauth/index.ts";
 export { ClaudeRoutine } from "#/features/run-claude-routine/index.ts";
 export { CredentialStatus } from "./credential-status.ts";
 export { SloppediaGitHub } from "#/features/mint-github-token/index.ts";

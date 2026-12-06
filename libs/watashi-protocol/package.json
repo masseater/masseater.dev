@@ -15,6 +15,7 @@
     "effect": "catalog:stack"
   },
   "devDependencies": {
+    "@r_masseater/masseater-utils": "catalog:",
     "vite-plus": "catalog:stack"
   }
 }

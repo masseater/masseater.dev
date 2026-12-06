@@ -1,4 +1,5 @@
-import { Effect, Option, pipe } from "effect";
+import { groupOf } from "@r_masseater/masseater-utils/text";
+import { Effect, Option } from "effect";
 
 import { sha256Hex } from "#/shared/lib/digest.ts";
 
@@ -8,15 +9,9 @@ const NO_HEADER = "";
 export const sha256 = (text: string): Effect.Effect<string> =>
   sha256Hex(new TextEncoder().encode(text));
 
-const groupsOf = (matched: RegExpExecArray): Record<string, string> | undefined => matched.groups;
-
 export const presentedKey = (request: Request): Option.Option<string> => {
   const header = request.headers.get("authorization") ?? NO_HEADER;
-  return pipe(
-    Option.fromNullishOr(BEARER.exec(header)),
-    Option.flatMapNullishOr(groupsOf),
-    Option.flatMapNullishOr((groups) => groups["key"]),
-  );
+  return groupOf("key")(BEARER.exec(header));
 };
 
 export const admits = Effect.fn("admitKey.admits")(function* admits(

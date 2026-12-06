@@ -1,3 +1,4 @@
+import { groupOf } from "@r_masseater/masseater-utils/text";
 import {
   Array as Arr,
   Match,
@@ -96,11 +97,7 @@ const codeUnitsOf =
     proseUnitsIn(text)(spansOf(refractor.highlight(text, format).children));
 
 const interpreterOf = (text: string): string =>
-  Option.fromNullishOr(SHEBANG.exec(text)).pipe(
-    Option.flatMapNullishOr(({ groups }) => groups),
-    Option.flatMapNullishOr(({ interpreter }) => interpreter),
-    Option.getOrElse(() => ""),
-  );
+  groupOf("interpreter")(SHEBANG.exec(text)).pipe(Option.getOrElse(() => ""));
 
 const canonicalOf = (name: string): Option.Option<string> =>
   Arr.findFirst(

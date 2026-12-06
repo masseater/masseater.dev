@@ -1,4 +1,5 @@
 import { getJson, patch, post } from "@r_masseater/masseater-utils/github-workflow";
+import { groupOf } from "@r_masseater/masseater-utils/text";
 import {
   Array as Arr,
   Config,
@@ -76,12 +77,7 @@ const report = Effect.fn("report")(function* report(
   });
 });
 
-const jobOf = (line: string): Option.Option<string> =>
-  pipe(
-    Str.match(JOB_LINE)(line),
-    Option.flatMap((match) => Option.fromNullishOr(match.groups)),
-    Option.flatMap(Rec.get("job")),
-  );
+const jobOf = (line: string): Option.Option<string> => groupOf("job")(JOB_LINE.exec(line));
 
 const reportedJobs = Effect.fn("reportedJobs")(function* reportedJobs(number: number) {
   const issue = yield* getJson(Issue)(`issues/${String(number)}`);

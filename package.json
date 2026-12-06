@@ -17,7 +17,6 @@
     "@opentelemetry/sdk-node": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
     "@r_masseater/msch": "catalog:",
-    "@tanstack/intent": "catalog:",
     "@types/node": "catalog:",
     "effect": "catalog:stack",
     "fallow": "catalog:stack",
@@ -37,10 +36,5 @@
   },
   "engines": {
     "node": "26.14.0"
-  },
-  "intent": {
-    "skills": [
-      "@tanstack/router-core"
-    ]
   }
 }

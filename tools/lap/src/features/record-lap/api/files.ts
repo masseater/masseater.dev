@@ -1,4 +1,5 @@
-import { Clock, Config, DateTime, Effect, FileSystem, Path, String as Str, pipe } from "effect";
+import { cacheRootEffect } from "@r_masseater/masseater-utils/cache";
+import { Clock, DateTime, Effect, FileSystem, Path, String as Str, pipe } from "effect";
 
 const TASK_CACHE = "node_modules/.vite/task-cache";
 const SUMMARY = "last-summary.json";
@@ -8,10 +9,10 @@ const COLON = /:/gu;
 export const lapDirectory = Effect.fn("lap.directory")(function* lapDirectory(name: string) {
   const path = yield* Path.Path;
   const fileSystem = yield* FileSystem.FileSystem;
-  const home = yield* Config.String("HOME");
+  const root = yield* cacheRootEffect(["lap"]);
   const now = yield* Clock.currentTimeMillis;
   const stamp = pipe(DateTime.makeUnsafe(now), DateTime.formatIso, Str.replaceAll(COLON, "-"));
-  const directory = path.join(home, ".cache", "lap", `${stamp}-${name}`);
+  const directory = path.join(root, `${stamp}-${name}`);
   yield* fileSystem.makeDirectory(directory, { recursive: true });
   return directory;
 });

@@ -2,11 +2,7 @@ export { CredentialStateSchema } from "#/features/list-credentials/index.ts";
 export type { CredentialState, CredentialStatusRpc } from "#/features/list-credentials/index.ts";
 export type { MoneyPortalRpc } from "#/features/read-money/index.ts";
 export type { PortalResult } from "#/shared/lib/result.ts";
-export {
-  ScheduleDetailSchema,
-  ScheduleRunSchema,
-  ScheduleViewSchema,
-} from "#/features/list-schedules/index.ts";
+export { ScheduleDetailSchema, ScheduleViewSchema } from "#/features/list-schedules/index.ts";
 export type {
   ScheduleDetail,
   ScheduleRun,

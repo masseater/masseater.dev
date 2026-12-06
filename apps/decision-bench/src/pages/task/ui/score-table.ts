@@ -1,4 +1,4 @@
-import { percent } from "bench-summary/format";
+import { percent } from "bench-summary/schema";
 
 import { withInterval, METRIC_NAMES } from "#/entities/benchmark/index.ts";
 import type { TaskEntry, TaskInfo } from "#/entities/benchmark/index.ts";

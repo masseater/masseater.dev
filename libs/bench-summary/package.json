@@ -9,8 +9,7 @@
   },
   "exports": {
     "./summary": "./summary.json",
-    "./schema": "./src/entities/summary/index.ts",
-    "./format": "./src/entities/summary/index.ts"
+    "./schema": "./src/entities/summary/index.ts"
   },
   "dependencies": {
     "effect": "catalog:stack"

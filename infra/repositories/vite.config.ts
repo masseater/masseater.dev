@@ -1,3 +1,4 @@
+import { lapse } from "@r_masseater/masseater-utils/lapse";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
@@ -28,4 +29,5 @@ export default defineConfig({
       "put-secret": { command: "node bin/put-secret.ts", cache: false },
     },
   },
+  plugins: [lapse()],
 });

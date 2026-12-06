@@ -4,4 +4,4 @@ export const APP_NAME = "masseater-dev";
 
 export const { prefix: PREFIX, requireAppPrefix } = appNamed(APP_NAME);
 
-export { TRACE_DESTINATION } from "@masseater.dev/cloudflare-account/trace-destination";
+export { TRACE_DESTINATION } from "@masseater.dev/cloudflare-account/japan";

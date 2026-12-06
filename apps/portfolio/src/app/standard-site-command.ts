@@ -1,13 +1,13 @@
 import { entryDates } from "@masseater.dev/entry-markdown/git-date";
 import type { Dates } from "@masseater.dev/entry-markdown/git-date";
 import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { groupsOf } from "@r_masseater/masseater-utils/text";
 import {
   Array as Arr,
   Effect,
   FileSystem,
   Option,
   Path,
-  Record as Rec,
   Schema,
   String as Str,
   Struct,
@@ -39,18 +39,8 @@ type Parts = Readonly<{ yaml: string; body: string }>;
 
 const split = (file: string, text: string): Effect.Effect<Parts, MissingFrontmatter> =>
   pipe(
-    Option.fromNullishOr(FRONTMATTER.exec(text)),
-    Option.flatMap((match) => Option.fromNullishOr(match.groups)),
-    Option.map((groups) => ({
-      yaml: pipe(
-        Rec.get(groups, "yaml"),
-        Option.getOrElse(() => ""),
-      ),
-      body: pipe(
-        Rec.get(groups, "body"),
-        Option.getOrElse(() => ""),
-      ),
-    })),
+    groupsOf(FRONTMATTER)(text),
+    Option.map((groups) => ({ yaml: groups["yaml"] ?? "", body: groups["body"] ?? "" })),
     Effect.fromOption,
     Effect.mapError(() => MissingFrontmatter.make({ file })),
   );

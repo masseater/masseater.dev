@@ -1,6 +1,6 @@
+import { cacheRootEffect } from "@r_masseater/masseater-utils/cache";
 import { runMainWith } from "@r_masseater/masseater-utils/node-main";
 import {
-  Config,
   Console,
   Effect,
   FileSystem,
@@ -66,10 +66,7 @@ const bytesOf = (
   });
 
 const cacheDirectory = Effect.gen(function* cache() {
-  const home = yield* Config.String("XDG_CACHE_HOME").pipe(
-    Config.orElse(() => Config.String("HOME").pipe(Config.map((path) => `${path}/.cache`))),
-  );
-  const directory = `${home}/${PRODUCT_NAME}`;
+  const directory = yield* cacheRootEffect([PRODUCT_NAME]);
   const fs = yield* FileSystem.FileSystem;
   yield* fs.makeDirectory(directory, { recursive: true });
   return directory;

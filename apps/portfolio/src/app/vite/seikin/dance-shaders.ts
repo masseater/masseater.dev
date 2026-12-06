@@ -1,4 +1,5 @@
-import { Array as Arr, Effect, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
+import { groupOf } from "@r_masseater/masseater-utils/text";
+import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
 import { parseGlsl, parseWgsl, validate, writeWgsl } from "naga-wasm";
 import type { Plugin } from "vite-plus";
 
@@ -25,12 +26,7 @@ type Prelude = Readonly<{ header: string; body: string }>;
 
 type Read = (path: string) => Promise<Uint8Array>;
 
-const inputOf = (line: string): Option.Option<string> =>
-  pipe(
-    Option.fromNullishOr(INPUT.exec(line)),
-    Option.flatMap(({ groups }) => Option.fromNullishOr(groups)),
-    Option.flatMap((groups) => Rec.get(groups, "name")),
-  );
+const inputOf = (line: string): Option.Option<string> => groupOf("name")(INPUT.exec(line));
 
 const inputsOf = (frag: string): readonly string[] =>
   pipe(
@@ -122,9 +118,7 @@ const COMPUTE = ".wgsl";
 
 const workgroupsOf = (body: string): number =>
   pipe(
-    Option.fromNullishOr(DISPATCH.exec(body)),
-    Option.flatMap(({ groups }) => Option.fromNullishOr(groups)),
-    Option.flatMap((groups) => Rec.get(groups, "count")),
+    groupOf("count")(DISPATCH.exec(body)),
     Option.map(Number),
     Option.getOrThrowWith(() => new Error("compute shader に // dispatch: が無い")),
   );

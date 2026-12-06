@@ -1,5 +1,6 @@
 import type { MixRequest } from "@masseater.dev/fumx-studio/plugin/plugin";
 import type { Bus } from "@masseater.dev/fumx-studio/studio/bus";
+import { groupsOf } from "@r_masseater/masseater-utils/text";
 import { Option, String as Str, pipe } from "effect";
 
 const LANE = /^(?:@(?<send>[a-z]+)|(?<part>[a-z]+)):/u;
@@ -13,8 +14,7 @@ const laneNameOf = (stem: string, lane: string): string => {
     return trackNameOf(stem);
   }
   return pipe(
-    Option.fromNullishOr(LANE.exec(lane)),
-    Option.flatMap((found) => Option.fromNullishOr(found.groups)),
+    groupsOf(LANE)(lane),
     Option.flatMap((groups) => Option.fromNullishOr(groups["send"] ?? groups["part"])),
     Option.getOrElse(() => trackNameOf(lane)),
     (suffix) => `${trackNameOf(stem)}-${suffix}`,

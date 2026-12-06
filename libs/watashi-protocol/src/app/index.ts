@@ -21,14 +21,12 @@ export {
   IssuedToken,
   Label,
   MCP_READ_SCOPE,
-  MEMORY_WRITE_SCOPE,
   Revoked,
   TOKENS_PATH,
   TOKEN_SCOPES,
   TokenBody,
   TokenList,
   TokenRequest,
-  TokenSummary,
 } from "#/features/issue-token/index.ts";
 export type { TokenFields, TokenScope } from "#/features/issue-token/index.ts";
 export { MemoView } from "#/features/show-memo/index.ts";

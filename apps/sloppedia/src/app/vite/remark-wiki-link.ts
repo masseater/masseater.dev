@@ -1,6 +1,7 @@
 import { mapTree } from "@masseater.dev/entry-markdown/remark-tree";
 import type { Transform } from "@masseater.dev/entry-markdown/remark-tree";
-import { Array as Arr, Option, String as Str, pipe } from "effect";
+import { groupsOf } from "@r_masseater/masseater-utils/text";
+import { Array as Arr, Option, pipe } from "effect";
 import type { Link, Root, RootContent } from "mdast";
 import type { MdxJsxAttribute, MdxJsxTextElement } from "mdast-util-mdx-jsx";
 import type { Plugin } from "unified";
@@ -16,8 +17,7 @@ const attribute = (name: string, value: string): MdxJsxAttribute => ({
 const wikiLinkOf: Transform<Link, Option.Option<MdxJsxTextElement>> = (link) =>
   pipe(
     link.url,
-    Str.match(ARTICLE_URL),
-    Option.flatMap(({ groups }) => Option.fromNullishOr(groups)),
+    groupsOf(ARTICLE_URL),
     Option.flatMap(({ slug, hash }) =>
       Option.map(Option.fromUndefinedOr(slug), (found) => ({ slug: found, hash })),
     ),

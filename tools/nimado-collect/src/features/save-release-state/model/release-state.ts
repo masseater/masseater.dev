@@ -1,14 +1,5 @@
-import {
-  Array as Arr,
-  Config,
-  Effect,
-  FileSystem,
-  Path,
-  Schema,
-  String as Str,
-  pipe,
-} from "effect";
-import { ChildProcess, ChildProcessSpawner } from "effect/process";
+import { mustSucceed, outputOf, succeeds } from "@r_masseater/masseater-utils/process";
+import { Array as Arr, Config, Effect, FileSystem, Path, String as Str, pipe } from "effect";
 
 import { CATALOG_FILE, NICO_FILE } from "#/entities/catalog/index.ts";
 
@@ -18,67 +9,29 @@ const TITLE = "nimado data";
 const GZIP = ".gz";
 const NICO_DAYS = "data/days/nico";
 const NICO_DAYS_ARCHIVE = "nico-days.tar.gz";
-const SUCCESS = 0;
 const NO_ASSETS = 0;
 const COMPRESSED = [CATALOG_FILE, NICO_FILE];
-const SPACE = " ";
 
-const taggedError = Schema.TaggedError;
-
-class CommandFailed extends taggedError<CommandFailed, { readonly brand: unique symbol }>()(
-  "CommandFailed",
-  { message: Schema.String },
-) {}
-
-const command = (name: string, args: readonly string[]): ChildProcess.Command =>
-  ChildProcess.make(name, [...args]);
-
-const exitCodeOf = Effect.fn("state.exitCode")(function* exitCodeOf(
-  name: string,
-  args: readonly string[],
-) {
-  const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-  const exitCode = yield* spawner.exitCode(command(name, args));
-  return Number(exitCode);
-});
-
-const run = (
-  name: string,
-  args: readonly string[],
-): Effect.Effect<
-  number,
-  CommandFailed | Effect.Error<ReturnType<typeof exitCodeOf>>,
-  ChildProcessSpawner.ChildProcessSpawner
-> =>
-  exitCodeOf(name, args).pipe(
-    Effect.filterOrFail(
-      (exitCode) => exitCode === SUCCESS,
-      (exitCode) =>
-        CommandFailed.make({
-          message: `${name} ${pipe(args, Arr.join(SPACE))} exited with ${String(exitCode)}`,
-        }),
-    ),
-  );
-
-const output = Effect.fn("state.output")(function* outputOf(name: string, args: readonly string[]) {
-  const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-  return yield* spawner.string(command(name, args));
-});
+const run = (command: string, args: readonly string[]): ReturnType<typeof mustSucceed> =>
+  mustSucceed({ command, args });
 
 const repository = Config.String("GITHUB_REPOSITORY");
 
 const assetCount = Effect.fn("state.assets")(function* assetCountOf(repo: string) {
-  const count = yield* output("gh", [
-    "release",
-    "view",
-    RELEASE,
-    "--repo",
-    repo,
-    "--json",
-    "assets",
-    "--jq",
-    ".assets | length",
-  ]);
+  const count = yield* outputOf({
+    command: "gh",
+    args: [
+      "release",
+      "view",
+      RELEASE,
+      "--repo",
+      repo,
+      "--json",
+      "assets",
+      "--jq",
+      ".assets | length",
+    ],
+  });
   return Number(Str.trim(count));
 });
 
@@ -133,8 +86,11 @@ export const restoreState = Effect.fn("state.restore")(function* restoreStateInt
   const fileSystem = yield* FileSystem.FileSystem;
   const repo = yield* repository;
   yield* fileSystem.makeDirectory(state, { recursive: true });
-  const viewed = yield* exitCodeOf("gh", ["release", "view", RELEASE, "--repo", repo]);
-  if (viewed !== SUCCESS) {
+  const viewed = yield* succeeds({
+    command: "gh",
+    args: ["release", "view", RELEASE, "--repo", repo],
+  });
+  if (!viewed) {
     yield* createRelease(repo);
     return;
   }

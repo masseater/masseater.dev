@@ -1,68 +1,22 @@
-import { Effect, Option, pipe } from "effect";
+import { Effect, Option } from "effect";
 
+import { bodyOf, routeOf } from "#/app/route.ts";
+import type { Routed } from "#/app/route.ts";
 import { isPublic } from "#/entities/entry/index.ts";
-import type { BlobRef } from "#/entities/entry/index.ts";
 import { spendUpload } from "#/entities/spending/index.ts";
 import { admitsWriter } from "#/features/admit-caller/index.ts";
-import type { Target } from "#/features/admit-caller/index.ts";
 import { fetchEntries, readBlob, storeEntry } from "#/features/serve-entries/index.ts";
-import { Limits } from "#/shared/config/index.ts";
 import { limited } from "#/shared/lib/cache-store.ts";
 import type { CacheStore } from "#/shared/lib/cache-store.ts";
 import type { Malformed } from "#/shared/lib/malformed.ts";
 import { STATUS, status } from "#/shared/lib/responses.ts";
 import type { StoreFailed } from "#/shared/lib/store-failed.ts";
 
-const ROUTE =
-  /^\/projects\/(?<namespace>[a-z0-9][a-z0-9._-]{0,62})\/(?:(?<plain>fetch|store)|blob\/(?<blob>[0-9]{1,15})-(?<key>[0-9a-f]{64}))$/u;
-
 const FETCH = "POST fetch";
 const STORE = "POST store";
 const BLOB = "GET blob";
-const BLOB_OPERATION = "blob";
-const NO_LENGTH = "0";
 const NO_TYPE = "";
 const UNKNOWN_CALLER = "unknown";
-
-interface Routed extends Target {
-  readonly action: string;
-  readonly blob: Option.Option<BlobRef>;
-}
-
-const routeOf = (request: Request): Option.Option<Routed> => {
-  const url = new URL(request.url);
-  const groups = Option.flatMapNullishOr(
-    Option.fromNullishOr(ROUTE.exec(url.pathname)),
-    (matched) => matched.groups,
-  );
-  return pipe(
-    groups,
-    Option.bindTo("found"),
-    Option.bind("namespace", ({ found }) => Option.fromNullishOr(found["namespace"])),
-    Option.map(({ found, namespace }): Routed => ({
-      namespace,
-      audience: `${url.origin}/projects/${namespace}`,
-      action: `${request.method} ${found["plain"] ?? BLOB_OPERATION}`,
-      blob: Option.all({
-        id: pipe(Option.fromNullishOr(found["blob"]), Option.map(Number)),
-        key: Option.fromNullishOr(found["key"]),
-      }),
-    })),
-  );
-};
-
-const bodyOf = Effect.fn("routes.bodyOf")(function* bodyOf(request: Request) {
-  const limits = yield* Limits;
-  const declared = Number(request.headers.get("content-length") ?? NO_LENGTH);
-  if (declared > limits.requestBytes) {
-    return Option.none<Uint8Array>();
-  }
-  const buffer = yield* Effect.promise(() => request.arrayBuffer());
-  return Option.liftPredicate(
-    new Uint8Array(buffer),
-    (bytes) => bytes.length <= limits.requestBytes,
-  );
-});
 
 const stored = Effect.fn("routes.stored")(function* stored(request: Request, route: Routed) {
   const admitted = yield* admitsWriter(request, route);

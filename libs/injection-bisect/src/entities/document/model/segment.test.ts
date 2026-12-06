@@ -1,3 +1,4 @@
+import { groupOf } from "@r_masseater/masseater-utils/text";
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
@@ -96,7 +97,9 @@ const fenceParser: Parser = {
       [...Str.matchAll(FENCE)(text)],
       Arr.map((match) => {
         const [whole] = match;
-        const { language = "", body = "" } = match.groups ?? {};
+        const named = (name: string): string => Option.getOrElse(groupOf(name)(match), () => "");
+        const language = named("language");
+        const body = named("body");
         const index = match.index ?? TEXT_START;
         const newline = Option.getOrElse(Str.indexOf("\n")(whole), () => TEXT_START);
         const start = index + newline + "\n".length;

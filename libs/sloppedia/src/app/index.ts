@@ -1,24 +1,8 @@
-export {
-  ArticleSchema,
-  articlesOf,
-  Frontmatter,
-  InfoboxRowSchema,
-  newestFirst,
-} from "#/entities/article/index.ts";
-export type { Article, InfoboxRow } from "#/entities/article/index.ts";
-export { categoriesOf, randomOf, recentOf } from "#/entities/article/index.ts";
-export type { WikiCategory } from "#/entities/article/index.ts";
-export { defaultLabels, defineSloppedia, githubSource, targets } from "#/shared/config/index.ts";
-export type {
-  GitHubSource,
-  HomeLink,
-  Labels,
-  SloppediaConfig,
-  SloppediaOptions,
-  Target,
-} from "#/shared/config/index.ts";
-export { headingsOf, numbered } from "#/entities/article/index.ts";
-export type { Heading, Level, NumberedHeading } from "#/entities/article/index.ts";
+export { ArticleSchema, articlesOf, Frontmatter } from "#/entities/article/index.ts";
+export type { Article } from "#/entities/article/index.ts";
+export { defineSloppedia, githubSource } from "#/shared/config/index.ts";
+export { headingsOf } from "#/entities/article/index.ts";
+export type { Heading } from "#/entities/article/index.ts";
 /** @stability experimental */
 export { ArticleView } from "#/pages/article/index.ts";
 /** @stability experimental */
