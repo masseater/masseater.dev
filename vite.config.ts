@@ -24,7 +24,7 @@ const repository = await repositoryConfig({
         },
       },
     ],
-    ignoreDependencies: ["@effect/language-service", "oxlint-tsgolint"],
+    ignoreDependencies: ["oxlint-tsgolint"],
     boundaries: {
       zones: [
         {
@@ -73,37 +73,14 @@ const repository = await repositoryConfig({
       ignore: ["**/generated/**"],
     },
     duplicates: {
-      ignore: ["**/generated/**", "**/routeTree.gen.ts"],
+      ignore: ["**/generated/**"],
     },
     framework: [
-      {
-        name: "buf",
-        enablers: ["@bufbuild/buf"],
-        configPatterns: ["**/buf.gen.yaml"],
-        toolingDependencies: ["@bufbuild/buf"],
-      },
-      {
-        name: "tanstack-start-fsd",
-        enablers: ["@tanstack/react-start"],
-        entryPointRole: "runtime",
-        entryPoints: [
-          "src/app/{,start/}{router,start,client,server}.{ts,tsx}",
-          "src/app/server/index.{ts,tsx}",
-          "src/app/{,start/}routes/**/*.{ts,tsx}",
-        ],
-        alwaysUsed: ["src/app/{,start/}routeTree.gen.ts"],
-      },
       {
         name: "vite-spa-fsd",
         enablers: ["vite-plus"],
         entryPointRole: "runtime",
         entryPoints: ["src/app/*/main.{ts,tsx}"],
-      },
-      {
-        name: "remotion-fsd",
-        enablers: ["@remotion/cli"],
-        entryPointRole: "runtime",
-        entryPoints: ["src/app/index.{ts,tsx}", "src/pages/*/*.{ts,tsx}"],
       },
       {
         name: "effect-ui-site",
@@ -127,7 +104,7 @@ const repository = await repositoryConfig({
         name: "vite-plus",
         enablers: ["vite-plus"],
         entryPoints: ["vite.config.ts"],
-        toolingDependencies: ["@ast-grep/cli", "eslint-plugin-no-comments", "publint"],
+        toolingDependencies: ["publint"],
       },
       {
         name: "better-auth-cli",
