@@ -11,6 +11,7 @@ import type { HttpServerError, HttpServerRequest, HttpServerResponse } from "eff
 
 import { service } from "#/shared/remotes/index.ts";
 
+import { accessGuarded } from "./access-guard.ts";
 import { tracing } from "./telemetry.ts";
 
 /** @internal */
@@ -28,13 +29,19 @@ export type PloverWorker = Effect.Effect<Declared & Rpc<Fetch>, never, Providers
   PlatformIdentity;
 
 /** @internal */
-export const workerOf = (app: Layer.Layer<never, never, HttpRouter.HttpRouter>): PloverWorker =>
+export const workerOf = (
+  app: Layer.Layer<never, never, HttpRouter.HttpRouter>,
+  guarded: boolean,
+): PloverWorker =>
   Worker(
     service,
     {},
     Effect.gen(function* construct() {
       yield* tracing;
       const fetch = yield* HttpRouter.toHttpEffect(app);
+      if (guarded) {
+        return { fetch: accessGuarded(fetch) };
+      }
       return { fetch };
     }),
   );

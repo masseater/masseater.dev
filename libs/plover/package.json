@@ -53,6 +53,7 @@
     "axe-core": "catalog:",
     "effect": "catalog:stack",
     "happy-dom": "catalog:",
+    "jose": "catalog:",
     "oxfmt": "catalog:",
     "vite": "catalog:"
   },
