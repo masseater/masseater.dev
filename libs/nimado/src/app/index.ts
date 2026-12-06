@@ -1,7 +1,6 @@
 export {
   DATA_DIR,
   DATA_WORKER,
-  SHARD_SIZE,
   VIEW_THRESHOLD,
   YOUTUBE_RETENTION_DAYS,
   dayPath,
@@ -20,6 +19,5 @@ export {
   Table,
   TableRow,
   Video,
-  Views,
 } from "#/entities/video/index.ts";
 export type { PlatformName } from "#/entities/video/index.ts";

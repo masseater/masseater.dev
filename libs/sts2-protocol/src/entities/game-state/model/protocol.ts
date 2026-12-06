@@ -141,6 +141,4 @@ export const ActionResult = Schema.Struct({
 
 export type ActionType = typeof Action.Type;
 
-export type ActionResultType = typeof ActionResult.Type;
-
 export type GameStateType = typeof GameState.Type;

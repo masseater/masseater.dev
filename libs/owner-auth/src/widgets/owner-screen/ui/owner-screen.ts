@@ -1,7 +1,7 @@
 import type { View } from "@effect/ui";
 import type { Html } from "@effect/ui/html";
-import { NOT_FOUND, NotFoundHeading } from "@masseater.dev/effect-ui";
-import { Match, Option } from "effect";
+import { NotFoundHeading } from "@masseater.dev/effect-ui";
+import { Match } from "effect";
 
 import { ConsentPage } from "#/features/answer-consent/index.ts";
 import type { ConsentPageOptions } from "#/features/answer-consent/index.ts";
@@ -50,13 +50,4 @@ export const OwnerScreen = <Msg>(
     Register: () => [PasskeyPanel(html, { key: "register", props: register(registerTitle) })],
     Consent: ({ search }) => ConsentPage(html, { scope, search }),
     NotFound: () => [NotFoundHeading(html)],
-  });
-
-/** @stability experimental */
-export const ownerScreenTitle = (route: OwnerScreenRoute): Option.Option<string> =>
-  Match.valueTags(route, {
-    SignIn: () => Option.none(),
-    Register: () => Option.none(),
-    Consent: () => Option.none(),
-    NotFound: () => Option.some(NOT_FOUND),
   });

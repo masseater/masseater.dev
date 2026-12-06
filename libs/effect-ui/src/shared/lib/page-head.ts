@@ -83,18 +83,3 @@ export const siteHead = ({ name, extra }: SiteHeadInput): readonly HtmlHead.Entr
     ],
     extra,
   );
-
-/** @stability experimental */
-export type RouteHeadInput<Route> = Readonly<{
-  root: readonly HtmlHead.Entry[];
-  site: TitleSite;
-  titleOf: (route: Route) => Option.Option<string>;
-}>;
-
-/** @stability experimental */
-export const routeHead =
-  <Route>({ root, site, titleOf }: RouteHeadInput<Route>) =>
-  (route: Route): readonly HtmlHead.Entry[] => {
-    const title = pageTitleOf(site, titleOf(route));
-    return Arr.append(root, Head.title(title));
-  };

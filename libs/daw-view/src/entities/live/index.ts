@@ -2,7 +2,6 @@ export type {
   Mixer,
   MixMessage,
   MixPlayer,
-  PlayerFactory,
   PlayerSetup,
   TapeSource,
   TrackBlock,

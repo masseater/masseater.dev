@@ -2,7 +2,6 @@ export {
   KINDS,
   KindSchema,
   ReferenceSchema,
-  ReferenceFields,
   ReferenceInput,
   kindLabels,
   referenceContent,

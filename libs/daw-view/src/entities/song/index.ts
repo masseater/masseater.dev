@@ -14,7 +14,6 @@ export {
 export type {
   Automation,
   GlidePoint,
-  Hit,
   Mark,
   Note,
   NoteEvent,

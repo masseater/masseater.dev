@@ -3,7 +3,6 @@ export {
   alchemyTasks,
   d1Tasks,
   deployCheckedBy,
-  deployTo,
   rejectsUnauthenticated,
   servesPage,
 } from "./model/run-tasks.ts";
