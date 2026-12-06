@@ -66,7 +66,7 @@ catalog:
   auth: 1.7.29
   "@r_masseater/h56m": 0.4.10
   "@r_masseater/intent-book": 0.4.0
-  "@r_masseater/masseater-utils": 0.15.0
+  "@r_masseater/masseater-utils": 0.18.0
   "@r_masseater/msch": 0.134.0
   "@r_masseater/song-format": 0.2.17
   srvx: 1.0.8
@@ -326,9 +326,9 @@ audit:
 patchedDependencies:
   "@tanstack/intent@0.5.6": patches/@tanstack__intent@0.5.6.patch # exit: npm:@tanstack/intent@>0.5.6
   "@effect/ui@0.0.0": patches/@effect__ui@0.0.0.patch # exit: npm:@effect/ui@*
-  "alchemy@2.0.0-beta.87": patches/alchemy@2.0.0-beta.87.patch # exit: npm:alchemy@>2.0.0-beta.87
+  "alchemy@2.0.0-beta.88": patches/alchemy@2.0.0-beta.88.patch # exit: npm:alchemy@>2.0.0-beta.88
   "fallow-type-aware@3.52.0": patches/fallow-type-aware@3.52.0.patch # exit: npm:fallow-type-aware@>3.53.0
-  "@alchemy.run/cloudflare@2.0.0-beta.87": patches/@alchemy.run__cloudflare@2.0.0-beta.87.patch # exit: npm:@alchemy.run/cloudflare@>2.0.0-beta.87
+  "@alchemy.run/cloudflare@2.0.0-beta.88": patches/@alchemy.run__cloudflare@2.0.0-beta.88.patch # exit: npm:@alchemy.run/cloudflare@>2.0.0-beta.88
 minimumReleaseAgeExclude:
   - "@voidzero-dev/vite-plus-core@8.4.0"
   - "@voidzero-dev/vite-plus-darwin-arm64@1.9.0"
@@ -345,7 +345,6 @@ minimumReleaseAgeExclude:
   - "@effect/*"
   - alchemy
   - "@alchemy.run/*"
-  - lucide@1.83.0
   - "@distilled.cloud/*"
 
 cargo:
