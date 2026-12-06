@@ -1,4 +1,4 @@
-import type { Effect as SongEffect } from "@r_masseater/song-format";
+import type { Effect as SongEffect } from "@r_masseater/fumx";
 import { Effect, Option } from "effect";
 
 import { decibels } from "#/shared/lib/dsp/number.ts";

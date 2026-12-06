@@ -1,4 +1,4 @@
-import type { Song } from "@r_masseater/song-format";
+import type { Song } from "@r_masseater/fumx";
 import { Effect } from "effect";
 
 import type { Session } from "./context.ts";

@@ -63,11 +63,11 @@ catalog:
   "@modelcontextprotocol/client": 2.4.0
   "@modelcontextprotocol/server": 2.4.0
   auth: 1.7.29
-  "@r_masseater/h56m": 0.4.10
-  "@r_masseater/intent-book": 0.3.15
-  "@r_masseater/masseater-utils": 0.15.0
-  "@r_masseater/msch": 0.134.0
-  "@r_masseater/song-format": 0.2.14
+  "@r_masseater/h56m": 0.5.4
+  "@r_masseater/intent-book": 0.4.0
+  "@r_masseater/masseater-utils": 0.18.0
+  "@r_masseater/msch": 0.141.1
+  "@r_masseater/fumx": 0.1.2
   "@discordjs/voice": 0.19.2
   "@snazzah/davey": 0.2.0
   discord.js: 14.28.1
@@ -242,7 +242,6 @@ overrides:
   zod@<4.6.6: ^4.6.6 # exit: unused
   sharp@<0.35.5: ^0.35.5 # exit: unused
   undici@>=7.0.0 <7.30.1: ^7.30.1 # exit: unused
-  katex@>=0.11.0 <0.18.2: ^0.19.0 # exit: unused
   ws@<8.22.1: ^8.22.1 # exit: unused
 permissions:
   "@masseater.dev/effect2rs":
@@ -251,11 +250,9 @@ permissions:
     skills: true
   "@r_masseater/fu4":
     skills: true
-  "@r_masseater/song-format":
+  "@r_masseater/fumx":
     skills: true
   "@r_masseater/h56m":
-    skills: true
-  "@r_masseater/i68":
     skills: true
   "@r_masseater/injection-bisect":
     skills: true

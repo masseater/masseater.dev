@@ -1,5 +1,5 @@
 import type { LiveMix } from "@masseater.dev/daw-view";
-import type { Song } from "@r_masseater/song-format";
+import type { Song } from "@r_masseater/fumx";
 import { Effect, Option } from "effect";
 
 import type { Lane } from "#/shared/lib/daw/view.ts";

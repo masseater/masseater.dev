@@ -1,14 +1,9 @@
 import { lapse, withOtelEnv } from "@r_masseater/masseater-utils/lapse";
-import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
 import { repositoryConfig } from "@r_masseater/msch/config";
-import { workspaceSettings } from "@r_masseater/msch/workspace-settings";
 import { defineConfig } from "vite-plus";
 
-const workspace = await workspaceSettings({ root: import.meta.dirname });
-
-const repository = repositoryConfig({
-  workspace,
-  commit: { subjectScripts: ["Hiragana", "Katakana", "Han"] },
+const repository = await repositoryConfig({
+  root: import.meta.dirname,
   usage: { endpoint: "https://telemetry.masseater.dev" },
   fallow: {
     production: true,
@@ -144,7 +139,6 @@ const repository = repositoryConfig({
       "coverage-gaps": "off",
     },
   },
-  cargo: { inputs: await cargoInputs({ directory: import.meta.dirname }) },
   textlint: {
     properNouns: [
       "個人情報保護法",
@@ -164,8 +158,22 @@ const repository = repositoryConfig({
     ],
   },
   run: {
-    remoteCache: "https://task-cache.masseater.dev/projects/masseater.dev",
+    remoteCache: "https://task-cache.masseater.dev/projects",
     tasks: { "db-check-all": "vp run -r db:check" },
+  },
+  tools: {
+    dotnet: {
+      version: "11.0.100",
+      base: "https://builds.dotnet.microsoft.com/dotnet/Sdk/{version}",
+      bin: ["dotnet"],
+      assets: {
+        "darwin-arm64": "dotnet-sdk-{version}-osx-arm64.tar.gz",
+        "darwin-x64": "dotnet-sdk-{version}-osx-x64.tar.gz",
+        "linux-arm64": "dotnet-sdk-{version}-linux-arm64.tar.gz",
+        "linux-x64": "dotnet-sdk-{version}-linux-x64.tar.gz",
+        "win32-x64": "dotnet-sdk-{version}-win-x64.zip",
+      },
+    },
   },
   gitHooks: {
     "pre-commit": [
@@ -272,22 +280,6 @@ export default defineConfig({
       root: "skills",
       skills: ["shadcn"],
     },
-  },
-  tools: {
-    dotnet: {
-      version: "11.0.100",
-      base: "https://builds.dotnet.microsoft.com/dotnet/Sdk/{version}",
-      bin: ["dotnet"],
-      assets: {
-        "darwin-arm64": "dotnet-sdk-{version}-osx-arm64.tar.gz",
-        "darwin-x64": "dotnet-sdk-{version}-osx-x64.tar.gz",
-        "linux-arm64": "dotnet-sdk-{version}-linux-arm64.tar.gz",
-        "linux-x64": "dotnet-sdk-{version}-linux-x64.tar.gz",
-        "win32-x64": "dotnet-sdk-{version}-win-x64.zip",
-      },
-    },
-    "open-telemetry/opentelemetry-collector-releases": { version: "0.166.0", bin: ["otelcol"] },
-    "open-telemetry/weaver": { version: "0.28.0" },
   },
   msch: {
     workspaceAgentsMd: true,

@@ -14,7 +14,7 @@ const SETTINGS = "pnpm-workspace.yaml";
 const HEAD = "HEAD";
 
 const SHARED: readonly ((file: string) => boolean)[] = [
-  Str.startsWith(".github/actions/"),
+  (file): boolean => file === ".github/linux-packages.txt",
   Str.startsWith("patches/"),
   (file): boolean =>
     !Str.includes("/")(file) && !Str.endsWith(".md")(file) && file !== LOCK && file !== SETTINGS,
