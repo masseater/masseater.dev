@@ -1,13 +1,9 @@
 import { lapse, withOtelEnv } from "@r_masseater/masseater-utils/lapse";
-import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
 import { repositoryConfig } from "@r_masseater/msch/config";
-import { workspaceSettings } from "@r_masseater/msch/workspace-settings";
 import { defineConfig } from "vite-plus";
 
-const workspace = await workspaceSettings({ root: import.meta.dirname });
-
-const repository = repositoryConfig({
-  workspace,
+const repository = await repositoryConfig({
+  root: import.meta.dirname,
   commit: { subjectScripts: ["Hiragana", "Katakana", "Han"] },
   usage: { endpoint: "https://telemetry.masseater.dev" },
   fallow: {
@@ -144,7 +140,6 @@ const repository = repositoryConfig({
       "coverage-gaps": "off",
     },
   },
-  cargo: { inputs: await cargoInputs({ directory: import.meta.dirname }) },
   textlint: {
     properNouns: [
       "個人情報保護法",
