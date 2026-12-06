@@ -4,7 +4,7 @@ This workspace is `mcp.masseater.dev`. It gathers the owner's MCP servers behind
 
 Give the Cloudflare MCP only the read-only account token `CloudflareReader`. Do not give it write access.
 
-The Access app of the portal is a custom resource, because Alchemy has no `mcp` or `mcp_portal` Access app type. Replace it with the official `Access.Application` and delete the custom resource when alchemy-run/alchemy#3477 ships; the owner approved the switch once it works. (owner)
+The Access app of the portal is a custom resource, because Alchemy has no `mcp` or `mcp_portal` Access app type. Replace it with the official `Access.Application` and delete the custom resource when alchemy-run/alchemy#3477 ships; the owner approved the switch once it works.
 
 - Every server goes through the same user OAuth. Set `onBehalf: false` so that an administrator authenticates a server once in the dashboard and every client reuses it. A server with manual OAuth and no DCR, such as the official Gmail MCP, needs per-user authentication.
 - The managed OAuth `allowedUris` of an MCP Access app need the dashboard callback `https://dash.cloudflare.com/<account>/one/access-controls/ai-controls/mcp-server/oauth-callback/<server-id>` and the claude.ai callback `https://claude.ai/api/mcp/auth_callback`. Put `/.well-known/oauth-protected-resource/mcp` and `/.well-known/oauth-authorization-server` in the same path app (`McpPathAccess`), or the site-wide `WebAccess` redirects them.
