@@ -65,14 +65,12 @@ export interface PrerenderTarget {
   readonly base: string;
 }
 
-type Files = FileSystem.FileSystem | Path.Path;
-
 /** @internal */
 export const writtenFile = (
   target: PrerenderTarget,
   name: string,
   html: string,
-): Effect.Effect<void, PlatformError.PlatformError, Files> =>
+): Effect.Effect<void, PlatformError.PlatformError, FileSystem.FileSystem | Path.Path> =>
   Effect.gen(function* write() {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
@@ -86,5 +84,5 @@ export const written = (
   target: PrerenderTarget,
   page: string,
   html: string,
-): Effect.Effect<void, PlatformError.PlatformError, Files> =>
+): Effect.Effect<void, PlatformError.PlatformError, FileSystem.FileSystem | Path.Path> =>
   writtenFile(target, fileOf(target.base, page), html);
