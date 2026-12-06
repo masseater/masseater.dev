@@ -7,7 +7,7 @@ const SEPARATOR = ",";
 
 export type Kind = (typeof KINDS)[number];
 
-export type Issued = Readonly<Record<string, unknown>>;
+export type Issued = Readonly<Record<string, string | Readonly<Record<string, string>>>>;
 
 export type Issuance<Failure, Context> = Readonly<{
   kinds: readonly Kind[];

@@ -4,8 +4,7 @@ import { expect, test } from "vite-plus/test";
 import { fails, randomKey } from "#/shared/lib/app-store.test.support.ts";
 
 import { issueKinds, selectKinds } from "./credential-kinds.ts";
-
-type Issued = Readonly<Record<string, unknown>>;
+import type { Issued } from "./credential-kinds.ts";
 
 type Issuer = Effect.Effect<Option.Option<Issued>>;
 

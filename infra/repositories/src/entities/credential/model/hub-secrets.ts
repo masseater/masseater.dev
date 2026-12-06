@@ -24,7 +24,7 @@ const read = (
 
 export const issueHubSecrets = (
   input: HubSecretsInput,
-): Effect.Effect<Option.Option<Readonly<Record<string, unknown>>>> => {
+): Effect.Effect<Option.Option<Readonly<{ secrets: Readonly<Record<string, string>> }>>> => {
   const readable = pipe(
     HUB_SECRET_NAMES,
     Arr.filter((name) => isReadable(input, name)),

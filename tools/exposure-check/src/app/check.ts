@@ -7,6 +7,8 @@ import { findExposures } from "#/features/find-exposures/index.ts";
 import { remember, report, counts, reported } from "#/features/report-exposures/index.ts";
 import { runProbes } from "#/features/run-probes/index.ts";
 
+import { readingFrom } from "./unreadable.ts";
+
 const NOTHING = { hosts: [], workers: [], repositories: [] };
 
 const taggedError = Schema.TaggedError;
@@ -17,16 +19,16 @@ class Exposed extends taggedError<Exposed, { readonly brand: unique symbol }>()(
 }) {}
 
 const observe = Effect.fn("exposure.observe")(function* observe(accountId: string) {
-  const cloudflare = yield* cloudflareInventory(accountId);
-  const repos = yield* repositories;
+  const cloudflare = yield* cloudflareInventory(accountId).pipe(readingFrom("cloudflare"));
+  const repos = yield* repositories.pipe(readingFrom("github"));
   const inventory = { ...cloudflare, repositories: repos };
   const observed = privateSurface({ inventory, remembered: NOTHING });
-  const remembered = yield* remember(observed);
+  const remembered = yield* remember(observed).pipe(readingFrom("broker ledger"));
   return { inventory, surface: privateSurface({ inventory, remembered }) };
 });
 
 const judge = Effect.fn("exposure.judge")(function* judge(findings: readonly Finding[]) {
-  const { notified } = yield* report(reported(findings));
+  const { notified } = yield* report(reported(findings)).pipe(readingFrom("broker report"));
   const summary = Arr.join(counts(findings), ", ");
   yield* Effect.logInfo("exposure.judged").pipe(
     Effect.annotateLogs({ findings: summary, notified }),

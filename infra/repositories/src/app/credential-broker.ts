@@ -27,9 +27,14 @@ import {
   verify,
   workflowGrant,
 } from "#/entities/credential/index.ts";
-import type { GitHubAppFailed, Claims } from "#/entities/credential/index.ts";
+import type { GitHubAppFailed, Claims, Issued } from "#/entities/credential/index.ts";
 import { issueAppPassword } from "#/features/issue-app-password/index.ts";
-import { ISSUED_TOKEN_PREFIX, cloudflare } from "#/features/issue-cloudflare-token/index.ts";
+import {
+  ISSUED_TOKEN_PREFIX,
+  cloudflare,
+  issuedToken,
+} from "#/features/issue-cloudflare-token/index.ts";
+import type { TokenValueMissing } from "#/features/issue-cloudflare-token/index.ts";
 import { mintGitHubToken, ownsSource } from "#/features/mint-github-token/index.ts";
 
 import type { CredentialBrokerEnv } from "./credential-broker-env.ts";
@@ -83,9 +88,7 @@ const expiry: Effect.Effect<string> = DateTime.now.pipe(Effect.map(toTokenTime))
 
 type BrokerContext = CloudflareOpContext;
 
-type Issued = Readonly<Record<string, unknown>>;
-
-type IssueError = CreateTokenError | GitHubAppFailed | Schema.SchemaError;
+type IssueError = CreateTokenError | GitHubAppFailed | Schema.SchemaError | TokenValueMissing;
 
 const isListed = (claims: typeof Claims.Type, listed: readonly string[]): boolean =>
   Arr.some(grantKeys(claims), (key) => Arr.contains(listed, key));
@@ -130,7 +133,8 @@ const issueCloudflareToken = (
     yield* Effect.logInfo("credential.issued").pipe(
       Effect.annotateLogs({ repository, runId: claims.run_id, tokenId: created.id }),
     );
-    return Option.some({ token: created.value, accountId: env.ACCOUNT_ID });
+    const token = yield* issuedToken(created);
+    return Option.some({ token, accountId: env.ACCOUNT_ID });
   });
 
 const issueGitHubToken = (
