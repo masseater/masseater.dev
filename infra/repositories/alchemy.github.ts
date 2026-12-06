@@ -66,6 +66,9 @@ const PUBLIC_PROFILES: Profiles = {
   aredoko: {
     description: "Unityエディタ内でアセットを見た目・自然言語で探す検索拡張",
   },
+  zenn: {
+    description: "Zenn で公開している masseater の記事と本",
+  },
 };
 
 const ARCHIVES: ReadonlySet<number> = new Set<number>();

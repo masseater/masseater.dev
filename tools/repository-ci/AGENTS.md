@@ -1,6 +1,6 @@
 # @masseater.dev/repository-ci
 
-Vite+ tasks that the hourly cache job and main's verify job use to handle Issues for failed deploys, the set of stacks to deploy and their production deploys, and the zenn branch.
+Vite+ tasks that the hourly cache job and main's verify job use to handle Issues for failed deploys, the set of stacks to deploy and their production deploys.
 
 A hung deploy holds the `deploy` concurrency group, so every run behind it waits and only the newest pending run deploys. Keep each stage bounded: every job in `deploy.yml` has a `timeout-minutes` of about twice the longest duration measured on main, and `deploy-production` stops a stack after 10 minutes. A stopped command gets `SIGKILL` 10 seconds after `SIGTERM`. A stack that is still running after 7 minutes writes the process tree and open sockets to the job log and to the `deploy-hang` artifact. When a job ends by its timeout, raise its limit only after reading that artifact.
 

@@ -441,15 +441,6 @@ catalogs:
     '@tesseract.js-data/eng':
       specifier: 1.0.0
       version: 1.0.0
-    '@textlint/kernel':
-      specifier: 16.1.4
-      version: 16.1.4
-    '@textlint/textlint-plugin-markdown':
-      specifier: 16.1.4
-      version: 16.1.4
-    '@textlint/types':
-      specifier: 16.1.4
-      version: 16.1.4
     '@types/d3-array':
       specifier: 3.2.2
       version: 3.2.2
@@ -891,9 +882,6 @@ importers:
       '@effect/tsgo':
         specifier: catalog:stack
         version: 0.76.0
-      '@masseater.dev/zenn-markdown':
-        specifier: workspace:*
-        version: link:libs/zenn-markdown
       '@opentelemetry/exporter-trace-otlp-http':
         specifier: 'catalog:'
         version: 0.302.0(@opentelemetry/api@1.10.0)
@@ -2525,15 +2513,6 @@ importers:
         specifier: catalog:stack
         version: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
 
-  apps/zenn-articles:
-    devDependencies:
-      '@r_masseater/msch':
-        specifier: 'catalog:'
-        version: 0.143.0(2feb5fa07566b136fd24704b7918b8e1)
-      vite-plus:
-        specifier: catalog:stack
-        version: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
-
   infra/cloudflare-account:
     dependencies:
       '@alchemy.run/cloudflare':
@@ -3759,31 +3738,6 @@ importers:
       publint:
         specifier: 'catalog:'
         version: 0.3.25
-      vite-plus:
-        specifier: catalog:stack
-        version: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
-
-  libs/zenn-markdown:
-    dependencies:
-      '@textlint/textlint-plugin-markdown':
-        specifier: 'catalog:'
-        version: 16.1.4
-      '@textlint/types':
-        specifier: 'catalog:'
-        version: 16.1.4
-      effect:
-        specifier: catalog:stack
-        version: 4.2.0
-    devDependencies:
-      '@r_masseater/masseater-utils':
-        specifier: 'catalog:'
-        version: 0.18.0(ca69b76edc538bbdd0b7bc792cd1d828)
-      '@textlint/kernel':
-        specifier: 'catalog:'
-        version: 16.1.4(supports-color@10.2.2)
-      typescript:
-        specifier: catalog:stack
-        version: 7.1.0-beta
       vite-plus:
         specifier: catalog:stack
         version: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
