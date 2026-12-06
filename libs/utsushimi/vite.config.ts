@@ -1,4 +1,5 @@
 import { browserTest } from "@r_masseater/masseater-utils/browser-test/vite";
+import { lapse } from "@r_masseater/masseater-utils/lapse";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
 import { defineConfig } from "vite-plus";
 
@@ -7,7 +8,7 @@ import { UPSTREAM_CACHE, serveUpstream } from "./src/features/serve-upstream/ind
 
 export default defineConfig({
   ...browserTest({ width: VIEW_SIZE, height: VIEW_SIZE }),
-  plugins: [serveUpstream(UPSTREAM_CACHE)],
+  plugins: [lapse(), serveUpstream(UPSTREAM_CACHE)],
   optimizeDeps: { include: ["@mediapipe/tasks-vision", "twgl.js"] },
   run: {
     tasks: {

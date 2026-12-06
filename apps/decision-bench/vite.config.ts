@@ -1,4 +1,5 @@
 import { effectUiSiteConfig } from "@masseater.dev/start-site/vite";
+import { lapse } from "@r_masseater/masseater-utils/lapse";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
 import { mergeConfig } from "vite-plus";
 
@@ -13,5 +14,5 @@ export default mergeConfig(
     searchIndexOrigin: SEARCH_INDEX_ORIGIN,
     entry: "/src/app/entry.server.ts",
   }),
-  { run: { tasks: { verify: { command: [], dependsOn: ["build"] } } } },
+  { run: { tasks: { verify: { command: [], dependsOn: ["build"] } } }, plugins: [lapse()] },
 );

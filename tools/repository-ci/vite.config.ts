@@ -1,3 +1,4 @@
+import { lapse } from "@r_masseater/masseater-utils/lapse";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
@@ -15,4 +16,5 @@ export default defineConfig({
       "deploy:github": { command: "node bin/zenn-publish.ts", cache: false },
     },
   },
+  plugins: [lapse()],
 });
