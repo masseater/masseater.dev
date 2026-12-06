@@ -1,4 +1,4 @@
-import { percent } from "bench-summary/format";
+import { percent } from "bench-summary/schema";
 
 import { decimal, usd, withInterval } from "#/entities/benchmark/lib/format.ts";
 import { displayLabel } from "#/entities/benchmark/model/display-label.ts";

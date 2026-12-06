@@ -1,4 +1,4 @@
-import { PERCENT, PERCENT_DIGITS, percent, percentRange, usdAmount } from "bench-summary/format";
+import { PERCENT, PERCENT_DIGITS, percent, percentRange, usdAmount } from "bench-summary/schema";
 import type { Interval } from "bench-summary/schema";
 
 const SCORE_DIGITS = 3;
