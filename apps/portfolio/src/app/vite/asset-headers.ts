@@ -1,21 +1,12 @@
-import { Array as Arr, Record as Rec, pipe } from "effect";
+import { headerLines } from "@r_masseater/masseater-utils/security-headers/static";
+import { Array as Arr } from "effect";
 import type { Plugin } from "vite-plus";
 
 import { SECURITY_HEADERS } from "#/shared/config/index.ts";
 
 const CLIENT_ENVIRONMENT = "client";
 
-const HEADERS_FILE = pipe(
-  [
-    "/*",
-    ...pipe(
-      Rec.toEntries(SECURITY_HEADERS),
-      Arr.map(([name, value]) => `  ${name}: ${value}`),
-    ),
-    "",
-  ],
-  Arr.join("\n"),
-);
+const HEADERS_FILE = Arr.join(["/*", ...headerLines(SECURITY_HEADERS), ""], "\n");
 
 export const assetHeaders = (): Plugin => ({
   name: "asset-headers",
