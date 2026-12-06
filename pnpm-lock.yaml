@@ -388,8 +388,8 @@ catalogs:
       specifier: 1100.3.4
       version: 1100.3.4
     '@r_masseater/fumx':
-      specifier: 0.1.1
-      version: 0.1.1
+      specifier: 0.1.2
+      version: 0.1.2
     '@r_masseater/h56m':
       specifier: 0.5.4
       version: 0.5.4
@@ -938,7 +938,7 @@ importers:
         version: link:../../infra/start-site
       '@r_masseater/fumx':
         specifier: 'catalog:'
-        version: 0.1.1(5992c642410fab62d1fb8a4401caec17)
+        version: 0.1.2(5992c642410fab62d1fb8a4401caec17)
       alchemy:
         specifier: catalog:stack
         version: 2.0.0-beta.87(patch_hash=04565e36cdbfa3175fef0fe28b8fada034112d7b9131d83b30226baa9dc8758b)(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(publint@0.3.25)(terser@5.51.4)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.2.0)(ws@8.23.1)
@@ -2861,7 +2861,7 @@ importers:
         version: link:../daw-view
       '@r_masseater/fumx':
         specifier: 'catalog:'
-        version: 0.1.1(69c44579d4765382a66ee0aedec71a4a)
+        version: 0.1.2(69c44579d4765382a66ee0aedec71a4a)
       effect:
         specifier: catalog:stack
         version: 4.2.0
@@ -7489,8 +7489,8 @@ packages:
       vite: '*'
       vite-plus: '>=1.8.0'
 
-  '@r_masseater/fumx@0.1.1':
-    resolution: {integrity: sha512-XF2gqAaxDDN2zmEkvEDku9SPSd/Lkev/vcYOd5YeXDiXLv16dGNMOrwFg+aQ/Ur0szoO3ABaJ2P14H4ijk1vIQ==}
+  '@r_masseater/fumx@0.1.2':
+    resolution: {integrity: sha512-p/2aDPjEDXfqitfzZdgwB7bR9L9UBWLOlkDn1d8HcTrjk9UHkcsRHLAWTRxY3v80biiCVa11IrzrZtdCp2VwRw==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -19585,7 +19585,7 @@ snapshots:
       - ts-content-mapper
       - tw-animate-css
 
-  '@r_masseater/fumx@0.1.1(5992c642410fab62d1fb8a4401caec17)':
+  '@r_masseater/fumx@0.1.2(5992c642410fab62d1fb8a4401caec17)':
     dependencies:
       '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/masseater-utils': 0.18.0(bd009e9ca7f0356744aa43d38e948ef8)
@@ -19643,7 +19643,7 @@ snapshots:
       - tailwindcss
       - tw-animate-css
 
-  '@r_masseater/fumx@0.1.1(69c44579d4765382a66ee0aedec71a4a)':
+  '@r_masseater/fumx@0.1.2(69c44579d4765382a66ee0aedec71a4a)':
     dependencies:
       '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/masseater-utils': 0.18.0(1369e22769d9a971b70d4f74cf028279)
