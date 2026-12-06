@@ -43,11 +43,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: $/.github/actions/setup
+      - uses: masseater/ecosystems/.github/shared-actions/setup@1f825b932e1a85233322991acd805c65b75dc358
         with:
-          native: "false"
           cache: "true"
+          save: "false"
           session-path: "false"
+          native: "false"
           tools: ""
           rust-cache: "true"
           sccache: "false"
@@ -73,14 +74,13 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-  ci-telemetry:
+  finished:
     needs: [run]
     if: always()
-    runs-on: ubuntu-latest
     permissions:
       actions: read
       contents: read
-    steps:
-      - uses: masseater/ecosystems/.github/shared-actions/ci-telemetry@1f825b932e1a85233322991acd805c65b75dc358
-        with:
-          github-token: ${{ github.token }}
+      id-token: write
+    uses: masseater/ecosystems/.github/workflows/finished.yml@1f825b932e1a85233322991acd805c65b75dc358
+    with:
+      failed: ${{ contains(needs.*.result, 'failure') }}

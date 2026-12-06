@@ -25,4 +25,4 @@ export {
 } from "./model/github-oidc.ts";
 export type { Claims } from "./model/github-oidc.ts";
 export { answeredAs, postRoute } from "./model/route-response.ts";
-export { brokerIdToken, issued, wakeProject } from "./api/broker-client.ts";
+export { brokerIdToken, issued } from "./api/broker-client.ts";
