@@ -202,7 +202,7 @@ export default defineConfig({
       ],
     },
     "cloudflare/skills": {
-      commit: "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      commit: "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
       root: "skills",
       skills: ["cloudflare", "workers-best-practices"],
     },
@@ -235,7 +235,7 @@ export default defineConfig({
       skills: ["systematic-debugging", "verification-before-completion"],
     },
     "philtzjp/skills": {
-      commit: "c564444ab816e9f1eb69f6625831ceb3a4bcadad",
+      commit: "996c255918e69d657641e17bfc08a1262e66ba88",
       root: ".agents/skills",
       skills: [
         "analytics",
@@ -276,7 +276,7 @@ export default defineConfig({
       ],
     },
     "shadcn-ui/ui": {
-      commit: "c1ead5c92572ce6e95dc7bb3221feaf2b3aa59a7",
+      commit: "28ec0d7ad085fac9a03605318684cc8faa29917b",
       root: "skills",
       skills: ["shadcn"],
     },
