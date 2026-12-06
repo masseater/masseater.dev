@@ -67,7 +67,7 @@ catalog:
   "@r_masseater/h56m": 0.5.4
   "@r_masseater/intent-book": 0.4.0
   "@r_masseater/masseater-utils": 0.18.0
-  "@r_masseater/msch": 0.141.2
+  "@r_masseater/msch": 0.142.0
   "@r_masseater/fumx": 0.1.2
   srvx: 1.0.8
   publint: 0.3.25
