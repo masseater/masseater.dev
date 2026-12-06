@@ -1,3 +1,4 @@
+import { zennMarkdown } from "@masseater.dev/zenn-markdown";
 import { lapse, withOtelEnv } from "@r_masseater/masseater-utils/lapse";
 import { repositoryConfig } from "@r_masseater/msch/config";
 import { defineConfig } from "vite-plus";
@@ -133,6 +134,14 @@ const repository = await repositoryConfig({
       "超かぐや姫！",
       "Beat This!",
     ],
+    pluginModules: { "zenn-markdown": zennMarkdown },
+    sources: [
+      {
+        files: ["apps/*/articles/**/*.md", "apps/*/books/**/*.md"],
+        plugins: { "zenn-markdown": true },
+        style: "ですます",
+      },
+    ],
   },
   run: {
     remoteCache: "https://task-cache.masseater.dev/projects",
@@ -219,7 +228,6 @@ export default defineConfig({
     },
   },
   msch: {
-    workspaceAgentsMd: true,
     comments: { allow: ["(?:note|pass|text|glyphs|dispatch):", "^app-html$"] },
     devDependencies: {
       "lapse() in every Vitest workspace exports spans through the OpenTelemetry Node SDK, an optional peer of masseater-utils":
