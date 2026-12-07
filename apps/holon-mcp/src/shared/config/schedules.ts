@@ -17,9 +17,8 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
     prompt: promptOf({
       purpose:
         "持ち主の全リポジトリで、各リポジトリの検査では見つからない問題を毎日見つけ、直せるスレッドに届ける。",
-      sources:
-        "mstyle スキルの methods/repo-audit/usecases/daily-check.md と、それぞれが指す情報源。",
-      work: "mstyle スキルの playbooks/audit.md に従い、methods/repo-audit/usecases/daily-check.md を実行する。daily-check の下の検査は名前順にすべて実行する。",
+      sources: "mstyle スキルの usecases/daily-check.md と、それぞれが指す情報源。",
+      work: "mstyle スキルの usecases/audit.md に従い、usecases/daily-check.md を実行する。daily-check の表の検査は上から順にすべて実行する。",
       report:
         "日本語 2000 字以内の報告を、このスレッドとコーディネーターに同じ文面で送る。何も見つからなければ 1 行にする。",
       done: "報告を送り、この実行で開いた PR がすべてマージかクローズされ、このスレッドが resolve されている。",
@@ -36,7 +35,7 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
       purpose:
         "持ち主の個人 org 配下の全リポジトリで、浮いている PR と依存の更新 PR を、マージとリリースまで片付ける。",
       sources: "持ち主の個人 org 配下の全リポジトリの、開いている PR。",
-      work: "mstyle スキルの playbooks/update-dependencies.md を実行する。",
+      work: "mstyle スキルの usecases/update-dependencies.md を実行する。",
       report: "マージ・リリースした PR と、残した PR とその理由を、このスレッドに日本語で書く。",
       done: "浮いている PR と更新 PR がすべてマージとリリースを終えるか、残した理由が報告に書かれ、このスレッドが resolve されている。",
     }),
@@ -71,7 +70,7 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
         "直近 7 日にニコニコ動画へ投稿されたメドレーを、メドDB のデータにちょうど 1 ファイルずつ載せる。",
       sources:
         "ニコニコ動画のスナップショット検索 API が返す、メドレーの 4 つのタグに完全一致する直近 7 日の動画と、masseater/masseater.dev の apps/med-db/data/videos にある登録済みの動画。",
-      work: "music スキルの import-new-medleys ユースケースを実行する。登録済みの動画には何も書き込まない。",
+      work: "apps/med-db/docs/import-new-medleys.md の手順で取り込む。登録済みの動画には何も書き込まない。",
       report:
         "足した件数と、足すか結び付けた動画の contentId とタイトルを、このスレッドに書く。何も無ければ「新着なし」の 1 行にする。",
       done: "期間中の動画がすべて main の apps/med-db/data/videos にちょうど 1 ファイルずつあり、このスレッドが resolve されている。",
@@ -87,7 +86,7 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
       purpose:
         "プロジェクトメモリの知識を、外す条件を満たしたものから次の置き場所へ移し、持ち主の決定を 1 つも失わない。",
       sources: "プロジェクトメモリの MEMORY.md と、そこからリンクされたノート。",
-      work: "mstyle スキルの methods/knowledge-placement/usecases/promote.md を実行する。",
+      work: "mstyle スキルの usecases/promote-memory.md を実行する。",
       report:
         "移したエントリ、消したエントリ、残したエントリを、このスレッドに 1 行で書く。コーディネーターには送らない。",
       done: "次の置き場所か外す条件のないエントリが無く、このスレッドが resolve されている。",
@@ -138,7 +137,7 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
       purpose:
         "スキル、検査、定期タスク、フック、ワークフローの全体から、守っているものを失わずに消せるものとまとめられるものを見つける。",
       sources: "main にある各仕組みの今の姿。前回の実行以降に足されたものから先に読む。",
-      work: "mstyle スキルの playbooks/simplify.md に従い、methods/repo-audit/usecases/simplify-mechanisms.md を実行する。",
+      work: "mstyle スキルの usecases/simplify.md に従い、usecases/simplify-mechanisms.md を実行する。",
       report:
         "見つけたものをすべて 1 件ずつ、日本語 2000 字以内でコーディネーターに送る。このスレッドには、見つけたものか、何も簡単にできなかったことを 1 行で書く。",
       done: "見つけたものがすべて根拠とともにコーディネーターに届き、このスレッドが resolve されている。",
