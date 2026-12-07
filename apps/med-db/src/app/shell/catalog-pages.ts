@@ -5,13 +5,12 @@ import { SearchPage } from "#/pages/search/index.ts";
 import { TablesPage } from "#/pages/tables/index.ts";
 import { VideosPage } from "#/pages/videos/index.ts";
 
-import type { AppMsg } from "./app-message.ts";
 import { mount } from "./mount-page.ts";
 import type { Pages } from "./mount-page.ts";
 
 /** @stability experimental */
 export const catalogPages = (
-  html: Html.H<AppMsg>,
+  html: Html.H<never>,
 ): Pages<"Home" | "Search" | "Videos" | "Songs" | "People"> => ({
   Home: mount(html, HomePage),
   Search: mount(html, SearchPage),

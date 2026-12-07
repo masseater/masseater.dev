@@ -4,13 +4,12 @@ import { AppRoute } from "#/shared/routes/index.ts";
 import type { AppRouteType } from "#/shared/routes/index.ts";
 import { Missing } from "#/shared/ui/index.ts";
 
-import type { AppMsg } from "./app-message.ts";
 import { catalogPages } from "./catalog-pages.ts";
 import { detailPages } from "./detail-pages.ts";
 import type { PageView } from "./mount-page.ts";
 
 /** @stability experimental */
-export const pageOf = (html: Html.H<AppMsg>, route: AppRouteType): PageView =>
+export const pageOf = (html: Html.H<never>, route: AppRouteType): PageView =>
   AppRoute.match(route, {
     ...catalogPages(html),
     ...detailPages(html),
