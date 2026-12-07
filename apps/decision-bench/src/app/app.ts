@@ -1,6 +1,6 @@
 import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
-import { siteStageShell, STAGE_SOURCES } from "@masseater.dev/effect-ui";
-import { page, pages } from "@masseater.dev/plover";
+import { SiteStage, STAGE_SOURCES } from "@masseater.dev/effect-ui";
+import { layout, page, pages } from "@masseater.dev/plover";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -46,7 +46,10 @@ const BenchPage = Html.component({
 
 /** @stability experimental */
 export const app = pages(AppRoute, {
-  shell: siteStageShell(AppRoute),
+  shell: layout(AppRoute, {
+    name: "SiteStage",
+    view: (html, content) => SiteStage({ html, children: [content] }),
+  }),
   pages: {
     Leaderboard: page(BenchPage, { props: (route) => ({ route }), head: pageHeadOf }),
     Task: page(BenchPage, { props: (route) => ({ route }), head: pageHeadOf }),

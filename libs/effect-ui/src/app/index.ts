@@ -25,8 +25,6 @@ export { RouteLink } from "#/shared/ui/route-link.ts";
 /** @stability experimental */
 export { SiteStage, STAGE_SOURCES, Stage } from "#/shared/ui/site-stage.ts";
 /** @stability experimental */
-export { siteStageShell } from "#/shared/ui/site-stage-shell.ts";
-/** @stability experimental */
 export { WavyName } from "#/shared/ui/wavy-name.ts";
 /** @stability experimental */
 export {

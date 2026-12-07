@@ -1,6 +1,6 @@
 import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
-import { siteStageShell, STAGE_SOURCES } from "@masseater.dev/effect-ui";
-import { page, pages } from "@masseater.dev/plover";
+import { SiteStage, STAGE_SOURCES } from "@masseater.dev/effect-ui";
+import { layout, page, pages } from "@masseater.dev/plover";
 import { BROWSER_SOURCES } from "@r_masseater/injection-bisect";
 
 import { InspectPage } from "#/pages/inspect/index.ts";
@@ -10,7 +10,10 @@ import { AppRoute, BASE_PATH, COPY } from "#/shared/config/index.ts";
 
 /** @stability experimental */
 export const app = pages(AppRoute, {
-  shell: siteStageShell(AppRoute),
+  shell: layout(AppRoute, {
+    name: "SiteStage",
+    view: (html, content) => SiteStage({ html, children: [content] }),
+  }),
   pages: {
     Inspect: page(InspectPage, {
       head: () => ({ title: COPY.title, description: COPY.description }),

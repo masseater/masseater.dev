@@ -1,12 +1,7 @@
 import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
-import {
-  NOT_FOUND,
-  NotFoundHeading,
-  siteStageShell,
-  STAGE_SOURCES,
-} from "@masseater.dev/effect-ui";
+import { NOT_FOUND, NotFoundHeading, SiteStage, STAGE_SOURCES } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { page, pages } from "@masseater.dev/plover";
+import { layout, page, pages } from "@masseater.dev/plover";
 import type { PageHead } from "@masseater.dev/plover";
 import { BROWSER_SOURCES } from "@r_masseater/ocr-decide";
 import type { Html } from "effect/ui/html";
@@ -23,7 +18,10 @@ const NotFound = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
 
 /** @stability experimental */
 export const app = pages(AppRoute, {
-  shell: siteStageShell(AppRoute),
+  shell: layout(AppRoute, {
+    name: "SiteStage",
+    view: (html, content) => SiteStage({ html, children: [content] }),
+  }),
   pages: {
     Extract: page(ExtractPage, { head: headOf(COPY.title) }),
     Measurements: page(MeasurementsPage, { head: headOf(COPY.measurements), prefetch: false }),
