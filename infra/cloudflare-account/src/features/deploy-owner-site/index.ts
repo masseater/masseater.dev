@@ -1,2 +1,2 @@
 export { ownerSiteDefaults } from "./model/owner-site-defaults.ts";
-export { pathSite } from "./model/path-site.ts";
+export { pathSite, ploverPathSite } from "./model/path-site.ts";

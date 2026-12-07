@@ -11,7 +11,6 @@
     "@effect/ui": "catalog:",
     "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/entry-markdown": "workspace:*",
-    "@masseater.dev/og-card": "workspace:*",
     "@masseater.dev/plover": "workspace:*",
     "@masseater.dev/sloppedia": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",

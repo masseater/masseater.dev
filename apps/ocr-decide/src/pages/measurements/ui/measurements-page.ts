@@ -1,7 +1,8 @@
+import type { View } from "@effect/ui";
 import { Component } from "@effect/ui";
 import { Html } from "@effect/ui/html";
+import { shown } from "@masseater.dev/plover";
 import { Schema } from "effect";
-import { AsyncResult } from "effect/reactivity";
 
 import { GetSummary } from "#/pages/measurements/api/get-summary.ts";
 import { COPY } from "#/pages/measurements/model/copy.ts";
@@ -19,10 +20,10 @@ export const MeasurementsPageNoDeps = Html.component({
   init: () => ({}),
   update: (step) => step.model,
   view: (html) => {
-    const tables = AsyncResult.match(html.queries.summary, {
-      onInitial: () => [],
-      onFailure: () => [],
-      onSuccess: ({ value: summary }) => SummaryTables({ html, summary }),
+    const tables = shown(html.queries.summary, {
+      loading: () => [],
+      failed: (): View.Children<never, never> => [html.p.children(COPY.failed)],
+      ready: (summary) => SummaryTables({ html, summary }),
     });
     return html.main
       .class("vt-match mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-12 md:px-8")

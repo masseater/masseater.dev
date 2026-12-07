@@ -23,6 +23,7 @@
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
     "@distilled.cloud/cloudflare": "catalog:stack",
+    "@masseater.dev/og-card": "workspace:*",
     "@masseater.dev/owner-stack": "workspace:*",
     "@masseater.dev/plover": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",

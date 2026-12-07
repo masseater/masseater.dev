@@ -1,6 +1,7 @@
 import { Option, pipe } from "effect";
 
 import type { Hover, SeriesControls } from "#/entities/benchmark/index.ts";
+import type { AppRouteType } from "#/shared/config/index.ts";
 import type { PageControls } from "#/widgets/page-shell/index.ts";
 
 import { AppMessage, hiddenOf, sortOf } from "./model.ts";
@@ -33,8 +34,8 @@ const seriesOf =
   };
 
 /** @stability experimental */
-export const controlsOf = (model: AppState): PageControls<AppMsg> => ({
-  route: model.route,
+export const controlsOf = (model: AppState, route: AppRouteType): PageControls<AppMsg> => ({
+  route,
   filter: {
     query: model.query,
     scope: model.scope,

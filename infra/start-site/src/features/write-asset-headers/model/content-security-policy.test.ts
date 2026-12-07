@@ -11,37 +11,14 @@ const directive = (policy: string, name: string): readonly string[] =>
     Option.getOrElse((): readonly string[] => []),
   );
 
-const jsdelivr = (sources: readonly string[]): readonly string[] =>
-  pipe(sources, Arr.filter(Str.includes("cdn.jsdelivr.net")));
-
-const policy = contentSecurityPolicy({ scriptHashes: [], clientCompute: true, blobWorkers: false });
-
-test("scripts load only from the pinned tesseract.js worker and core paths", () => {
-  expect(jsdelivr(directive(policy, "script-src"))).toStrictEqual([
-    "https://cdn.jsdelivr.net/npm/tesseract.js@v7.0.0/dist/",
-    "https://cdn.jsdelivr.net/npm/tesseract.js-core@v7.0.0/",
-  ]);
+test("a site allows nothing from a CDN", () => {
+  expect(contentSecurityPolicy({ scriptHashes: [], blobWorkers: false })).not.toContain(
+    "cdn.jsdelivr.net",
+  );
 });
 
-test("fetches reach only the tesseract.js language data", () => {
-  expect(jsdelivr(directive(policy, "connect-src"))).toStrictEqual([
-    "https://cdn.jsdelivr.net/npm/@tesseract.js-data/",
-  ]);
-});
-
-test("a site without client compute allows nothing from the CDN", () => {
-  expect(
-    contentSecurityPolicy({ scriptHashes: [], clientCompute: false, blobWorkers: false }),
-  ).not.toContain("cdn.jsdelivr.net");
-});
-
-test("blobWorkers allows blob workers without the client compute sources", () => {
-  const blobOnly = contentSecurityPolicy({
-    scriptHashes: [],
-    clientCompute: false,
-    blobWorkers: true,
-  });
+test("blobWorkers allows blob workers", () => {
+  const blobOnly = contentSecurityPolicy({ scriptHashes: [], blobWorkers: true });
 
   expect(directive(blobOnly, "worker-src")).toStrictEqual(["worker-src", "'self'", "blob:"]);
-  expect(blobOnly).not.toContain("cdn.jsdelivr.net");
 });

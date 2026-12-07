@@ -11,4 +11,5 @@ export const COPY = {
   synthetic: "合成した文書の正確さ",
   jaWildText: "JaWildText の写真の正確さ",
   back: "請求書の読み取りに戻る",
+  failed: "結果を読み込めなかった",
 } as const;

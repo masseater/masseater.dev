@@ -10,6 +10,7 @@
   "dependencies": {
     "@effect/ui": "catalog:",
     "@masseater.dev/effect-ui": "workspace:*",
+    "@masseater.dev/plover": "workspace:*",
     "@ocr-decide/measurements": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",
     "@r_masseater/ocr-decide": "workspace:*",
@@ -24,7 +25,6 @@
     "@effect/tsgo": "catalog:stack",
     "@effect/vitest": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
-    "@masseater.dev/start-site": "workspace:*",
     "alchemy": "catalog:stack",
     "happy-dom": "catalog:",
     "typescript": "catalog:stack",

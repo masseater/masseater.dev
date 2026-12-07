@@ -1,7 +1,14 @@
 import { Website } from "@alchemy.run/cloudflare";
+import { compatibility } from "@masseater.dev/plover/stack";
 import { Effect } from "effect";
 
 const ZONE = "masseater.dev";
+
+const PLOVER_CPU_MS = 1000;
+
+const routesUnder = (basePath: string): { pattern: string; zoneName: string }[] => [
+  { pattern: `${ZONE}${basePath}*`, zoneName: ZONE },
+];
 
 export type PathSite = Readonly<{
   basePath: string;
@@ -18,8 +25,20 @@ export const pathSite = Effect.fn("pathSite")(function* pathSite({
     command,
     outdir,
     logpush: true,
-    routes: [{ pattern: `${ZONE}${basePath}*`, zoneName: ZONE }],
+    routes: routesUnder(basePath),
     workersDev: false,
     assets: { htmlHandling: "auto-trailing-slash" },
+  });
+});
+
+export const ploverPathSite = Effect.fn("ploverPathSite")(function* ploverPathSite(
+  basePath: string,
+) {
+  return yield* Website.Vite("Web", {
+    compatibility: { date: compatibility.date, flags: [...compatibility.flags] },
+    limits: { cpuMs: PLOVER_CPU_MS },
+    logpush: true,
+    routes: routesUnder(basePath),
+    workersDev: false,
   });
 });

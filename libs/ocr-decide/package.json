@@ -1,6 +1,6 @@
 {
   "name": "@r_masseater/ocr-decide",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Read invoices and receipts with plain OCR and let fast, cheap decision models pick which line holds each field.",
   "keywords": [

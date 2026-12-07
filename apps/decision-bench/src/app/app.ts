@@ -1,26 +1,24 @@
 import { Html } from "@effect/ui/html";
-import { SiteStage, followRoute } from "@masseater.dev/effect-ui";
-import { Option, Schema } from "effect";
+import { FailedPage, SiteStage, STAGE_SOURCES } from "@masseater.dev/effect-ui";
+import { pages } from "@masseater.dev/plover";
+import { portfolio } from "@r_masseater/masseater-utils/ui/portfolio";
+import { Array as Arr, Option, Schema, pipe } from "effect";
 
-import { AppRoute } from "#/shared/config/index.ts";
-import { rootHead } from "#/shared/lib/head.ts";
+import { tasks } from "#/entities/benchmark/index.ts";
+import { AppRoute, BASE_PATH, SITE_TITLE } from "#/shared/config/index.ts";
 
 import { AppMessage, AppModel, sortedBy, toggledSeries } from "./model.ts";
 import { pageHeadOf, pageOf } from "./page.ts";
 
-const followed = followRoute(AppRoute, (route) => AppMessage.ChangedRoute({ route }));
-
 const UNHOVERED = { focus: Option.none, hovered: Option.none } as const;
 
-/** @stability experimental */
-export const App = Html.component({
+const App = Html.component({
   name: "App",
   props: Schema.Struct({ route: AppRoute }),
   model: AppModel,
   message: AppMessage,
 }).make({
-  init: (step) => ({
-    route: step.props.route,
+  init: () => ({
     query: "",
     scope: "top",
     sorts: {},
@@ -29,7 +27,6 @@ export const App = Html.component({
     hovered: Option.none(),
   }),
   update: {
-    ChangedRoute: (step, { route }) => step.evolve({ route: () => route, ...UNHOVERED }),
     ChangedQuery: (step, { query }) => step.evolve({ query: () => query }),
     ChangedScope: (step, { scope }) => step.evolve({ scope: () => scope }),
     SortedBy: (step, { table, column }) =>
@@ -43,7 +40,31 @@ export const App = Html.component({
       step.evolve({ focus: () => Option.some(model), hovered: () => Option.some({ chart, key }) }),
     LeftMark: (step) => step.evolve(UNHOVERED),
   },
-  subscriptions: followed.subscriptions,
-  head: ({ model }) => [...rootHead, ...pageHeadOf(model.route)],
-  view: (html, model) => SiteStage({ html, children: [pageOf(html, model)] }),
+  view: (html, model) => SiteStage({ html, children: [pageOf(html, model, html.props.route)] }),
+});
+
+const SITE = {
+  name: SITE_TITLE,
+  lang: "ja",
+  themeColor: "#ffffff",
+  colorScheme: "light",
+} as const;
+
+/** @stability experimental */
+export const app = pages({
+  root: App,
+  routes: AppRoute,
+  site: SITE,
+  head: pageHeadOf,
+  error: FailedPage,
+  visibility: { origin: portfolio.url, image: `${BASE_PATH}/og.png`, indexed: true },
+  published: true,
+  csp: STAGE_SOURCES,
+  prerender: [
+    AppRoute.print(AppRoute.Leaderboard()),
+    ...pipe(
+      tasks,
+      Arr.map(({ task }) => AppRoute.print(AppRoute.Task({ params: { task } }))),
+    ),
+  ],
 });

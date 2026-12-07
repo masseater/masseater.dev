@@ -4,7 +4,6 @@ import { Array as Arr, Option, Record as Rec, Schema, pipe } from "effect";
 import { Scope } from "#/features/filter-models/index.ts";
 import { Sort, SortTables, nextSort } from "#/features/sort-table/index.ts";
 import type { SortState } from "#/features/sort-table/index.ts";
-import { AppRoute } from "#/shared/config/index.ts";
 
 const Hovered = Schema.Struct({ chart: Schema.String, key: Schema.String });
 
@@ -12,7 +11,6 @@ const HiddenSeries = Schema.Record(Schema.String, Schema.Array(Schema.String));
 
 /** @stability experimental */
 export const AppModel = Schema.Struct({
-  route: AppRoute,
   query: Schema.String,
   scope: Scope,
   sorts: SortTables,
@@ -26,7 +24,6 @@ export type AppState = typeof AppModel.Type;
 
 /** @stability experimental */
 export const AppMessage = UiSchema.TaggedEnum({
-  ChangedRoute: { route: AppRoute },
   ChangedQuery: { query: Schema.String },
   ChangedScope: { scope: Scope },
   SortedBy: { table: Schema.String, column: Schema.String },
