@@ -52,7 +52,13 @@ const PROFILES = {
     ],
     zone: ["Zone Transform Rules Write", "Cache Settings Write", "Dynamic URL Redirects Write"],
   }),
-  access: extend({ account: ["Access: Apps and Policies Write", "MCP Portals Write"] }),
+  access: extend({
+    account: [
+      "Access: Apps and Policies Write",
+      "Access: Service Tokens Write",
+      "MCP Portals Write",
+    ],
+  }),
   gateway: extend({ account: ["AI Gateway Write"] }),
   exposure: EXPOSURE,
 } as const satisfies Readonly<Record<string, Grant>>;
