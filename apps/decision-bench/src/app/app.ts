@@ -1,5 +1,5 @@
 import { Html } from "@effect/ui/html";
-import { FailedPage, SiteStage } from "@masseater.dev/effect-ui";
+import { FailedPage, SiteStage, STAGE_SOURCES } from "@masseater.dev/effect-ui";
 import { pages } from "@masseater.dev/plover";
 import { portfolio } from "@r_masseater/masseater-utils/ui/portfolio";
 import { Array as Arr, Option, Schema, pipe } from "effect";
@@ -59,6 +59,7 @@ export const app = pages({
   error: FailedPage,
   visibility: { origin: portfolio.url, image: `${BASE_PATH}/og.png`, indexed: true },
   published: true,
+  csp: STAGE_SOURCES,
   prerender: [
     AppRoute.print(AppRoute.Leaderboard()),
     ...pipe(

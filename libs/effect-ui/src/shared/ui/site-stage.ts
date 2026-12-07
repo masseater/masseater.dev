@@ -1,5 +1,7 @@
 import type { View } from "@effect/ui";
 import type { Html } from "@effect/ui/html";
+import type { PageSources } from "@r_masseater/masseater-utils/security-headers";
+import { BACKDROP_STYLE_HASH } from "@r_masseater/masseater-utils/ui/backdrop-palette";
 
 import type { HtmlElement } from "#/shared/lib/element-types.ts";
 import { FollowViewportPointer } from "#/shared/lib/pointer-mounts.ts";
@@ -8,6 +10,9 @@ import { Backdrop } from "./backdrop.ts";
 import { PortfolioHeader } from "./portfolio-header.ts";
 
 const POINTER_FOLLOWER = FollowViewportPointer();
+
+/** The page sources a page on the stage needs, because its backdrop adds one fixed style element. @stability experimental */
+export const STAGE_SOURCES = { style: [BACKDROP_STYLE_HASH] } as const satisfies PageSources;
 
 const stageOf = <Msg>(
   html: Html.H<Msg>,

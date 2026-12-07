@@ -23,7 +23,7 @@ export { PageHeader } from "#/shared/ui/page-header.ts";
 /** @stability experimental */
 export { RouteLink } from "#/shared/ui/route-link.ts";
 /** @stability experimental */
-export { SiteStage, Stage } from "#/shared/ui/site-stage.ts";
+export { SiteStage, STAGE_SOURCES, Stage } from "#/shared/ui/site-stage.ts";
 /** @stability experimental */
 export { WavyName } from "#/shared/ui/wavy-name.ts";
 /** @stability experimental */
