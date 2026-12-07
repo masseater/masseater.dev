@@ -988,6 +988,12 @@ importers:
       '@masseater.dev/effect-ui':
         specifier: workspace:*
         version: link:../../libs/effect-ui
+      '@masseater.dev/og-card':
+        specifier: workspace:*
+        version: link:../../libs/og-card
+      '@masseater.dev/plover':
+        specifier: workspace:*
+        version: link:../../libs/plover
       '@r_masseater/masseater-utils':
         specifier: 'catalog:'
         version: 0.19.1(ca69b76edc538bbdd0b7bc792cd1d828)
@@ -1019,9 +1025,6 @@ importers:
       '@masseater.dev/cloudflare-account':
         specifier: workspace:*
         version: link:../../infra/cloudflare-account
-      '@masseater.dev/start-site':
-        specifier: workspace:*
-        version: link:../../infra/start-site
       '@types/d3-array':
         specifier: 'catalog:'
         version: 3.2.2

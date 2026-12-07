@@ -1,18 +1,43 @@
-import { effectUiSiteConfig } from "@masseater.dev/start-site/vite";
+import {
+  alchemyTasks,
+  deployCheckedBy,
+  servesPage,
+} from "@masseater.dev/cloudflare-account/run-tasks";
+import { siteOgImage } from "@masseater.dev/og-card/vite";
+import { plover } from "@masseater.dev/plover/vite";
 import { lapse } from "@r_masseater/masseater-utils/lapse";
-import { LOCKED } from "@r_masseater/msch/locked-inputs";
-import { mergeConfig } from "vite-plus";
+import { portfolio } from "@r_masseater/masseater-utils/ui/portfolio";
+import { defineConfig } from "vite-plus";
 
 import { BASE_PATH } from "./src/shared/config/base-path.ts";
-import { SEARCH_INDEX_ORIGIN } from "./src/shared/config/search.ts";
+import { SITE_TITLE } from "./src/shared/config/site.ts";
 
-export default mergeConfig(
-  effectUiSiteConfig({
-    locked: LOCKED.input,
-    assetHeaderArgs: "",
-    basePath: BASE_PATH,
-    searchIndexOrigin: SEARCH_INDEX_ORIGIN,
-    entry: "/src/app/entry.server.ts",
-  }),
-  { run: { tasks: { verify: { command: [], dependsOn: ["build"] } } }, plugins: [lapse()] },
-);
+const SITE_URL = `${portfolio.url}${BASE_PATH}`;
+
+export default defineConfig({
+  base: `${BASE_PATH}/`,
+  run: {
+    tasks: {
+      ...alchemyTasks,
+      "deploy:production": deployCheckedBy({
+        stage: "production",
+        checks: [servesPage({ url: `${SITE_URL}/`, marker: 'property="og:title"' })],
+      }),
+    },
+  },
+  test: { include: ["src/**/*.test.ts"] },
+  plugins: [
+    lapse(),
+    plover(),
+    siteOgImage({
+      name: SITE_TITLE,
+      description: "decision model が日本語のタスクをどれだけ正しく判定できるかのリーダーボード",
+      host: `${new URL(portfolio.url).host}${BASE_PATH}`,
+      paper: "#ffffff",
+      ink: "#202122",
+      subtle: "#54595d",
+      face: "sans",
+      ornament: "rule",
+    }),
+  ],
+});
