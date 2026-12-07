@@ -233,8 +233,8 @@ catalogs:
     drizzle-kit: 1.0.0-rc.5-ab785fc
     drizzle-orm: 1.0.0-rc.5-ab785fc
     effect: 4.2.0
-    fallow: 3.52.0
-    fallow-type-aware: 3.52.0
+    fallow: 3.54.0
+    fallow-type-aware: 3.54.0
     tailwindcss: 4.3.5
     tsrs: 7.1.0-beta.tsrs7
     typescript: 7.1.0-beta
@@ -316,10 +316,10 @@ packageExtensions:
 audit:
   ignorePrune: true
 patchedDependencies:
-  "@tanstack/intent@0.5.6": patches/@tanstack__intent@0.5.6.patch # exit: npm:@tanstack/intent@>0.5.6
+  "@tanstack/intent@0.5.6": patches/@tanstack__intent@0.5.6.patch # exit: npm:@tanstack/intent@>0.5.7
   "@effect/ui@0.0.0": patches/@effect__ui@0.0.0.patch # exit: npm:@effect/ui@*
   "alchemy@2.0.0-beta.88": patches/alchemy@2.0.0-beta.88.patch # exit: npm:alchemy@>2.0.0-beta.88
-  "fallow-type-aware@3.52.0": patches/fallow-type-aware@3.52.0.patch # exit: npm:fallow-type-aware@>3.53.0
+  "fallow-type-aware@3.54.0": patches/fallow-type-aware@3.54.0.patch # exit: npm:fallow-type-aware@>3.54.0
   "@alchemy.run/cloudflare@2.0.0-beta.88": patches/@alchemy.run__cloudflare@2.0.0-beta.88.patch # exit: npm:@alchemy.run/cloudflare@>2.0.0-beta.88
 minimumReleaseAgeExclude:
   - "@voidzero-dev/vite-plus-core@8.4.0"
@@ -338,6 +338,16 @@ minimumReleaseAgeExclude:
   - alchemy
   - "@alchemy.run/*"
   - "@distilled.cloud/*"
+  - "@fallow-cli/darwin-arm64@3.54.0"
+  - "@fallow-cli/darwin-x64@3.54.0"
+  - "@fallow-cli/linux-arm64-gnu@3.54.0"
+  - "@fallow-cli/linux-arm64-musl@3.54.0"
+  - "@fallow-cli/linux-x64-gnu@3.54.0"
+  - "@fallow-cli/linux-x64-musl@3.54.0"
+  - "@fallow-cli/win32-arm64-msvc@3.54.0"
+  - "@fallow-cli/win32-x64-msvc@3.54.0"
+  - fallow-type-aware@3.54.0
+  - fallow@3.54.0
 
 cargo:
   enabled: true
