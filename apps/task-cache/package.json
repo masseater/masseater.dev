@@ -22,6 +22,7 @@
     "@effect/vitest": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/d1-test": "workspace:*",
+    "@masseater.dev/plover": "workspace:*",
     "@types/node": "catalog:",
     "alchemy": "catalog:stack",
     "drizzle-kit": "catalog:stack",

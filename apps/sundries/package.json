@@ -24,6 +24,7 @@
     "@effect/tsgo": "catalog:stack",
     "@effect/vitest": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
+    "@masseater.dev/plover": "workspace:*",
     "@masseater.dev/repositories": "workspace:*",
     "alchemy": "catalog:stack",
     "msw": "catalog:",
