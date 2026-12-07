@@ -24,6 +24,7 @@ export const KIND_LABELS: Choices<KindValue> = [
 
 export const TEXT = {
   title: "nimado",
+  description: "ボカロ曲のニコニコ動画と YouTube の再生数を並べて比べる",
   about: "このサイトについて",
   sort: "並び順",
   period: "期間",

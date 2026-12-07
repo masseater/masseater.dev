@@ -7,8 +7,8 @@ import { Stack } from "alchemy";
 import { Array as Arr, Effect, pipe } from "effect";
 
 import { APP_NAME, requireAppPrefix } from "./src/shared/config/app-name.ts";
+import { BASE_PATH } from "./src/shared/config/base-path.ts";
 import { ZONE } from "./src/shared/config/cloudflare.ts";
-import { BASE_PATH } from "./src/shared/config/site-base-path.ts";
 
 const PUBLISHED_DIR = "./published";
 const DATA_CACHE_CONTROL = "public, max-age=600";

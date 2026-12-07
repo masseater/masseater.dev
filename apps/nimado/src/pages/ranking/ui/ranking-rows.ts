@@ -1,7 +1,7 @@
 import type { Component } from "@effect/ui";
 import { shardOf } from "@masseater.dev/nimado";
+import { shownList } from "@masseater.dev/plover";
 import { Array as Arr, Option, pipe } from "effect";
-import { AsyncResult } from "effect/reactivity";
 
 import type { LoadShard } from "#/shared/api/index.ts";
 
@@ -20,7 +20,14 @@ export const rankingRows = ({
   songOf: (id: number): ReturnType<SongRowsOf<typeof RankingMessage.Type>["songOf"]> =>
     pipe(
       shards.get({ shard: shardOf(id) }),
-      Option.flatMap(({ result }) => AsyncResult.value(result)),
+      Option.flatMap(({ result }) =>
+        shownList(result, {
+          loading: Option.none,
+          failed: Option.none,
+          empty: Option.none,
+          ready: Option.some,
+        }),
+      ),
       Option.flatMap(Arr.findFirst((detail) => detail.id === id)),
     ),
   onToggle: (id: number): typeof RankingMessage.Type => RankingMessage.ToggledSong({ id }),
