@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui";
 import { DateTime, Effect, Schema } from "effect";
+import { UiSchema } from "effect/ui";
 
 import type { StoreShape } from "./store.ts";
 

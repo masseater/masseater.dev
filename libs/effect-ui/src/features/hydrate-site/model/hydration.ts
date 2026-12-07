@@ -1,8 +1,8 @@
-import type { Component, View } from "@effect/ui";
-import { HtmlHydrate } from "@effect/ui/html";
-import type { BrowserHost, Html } from "@effect/ui/html";
 import { Effect, Layer, Schema } from "effect";
 import type { Cause } from "effect";
+import type { Component, View } from "effect/ui";
+import { HtmlHydrate } from "effect/ui/html";
+import type { BrowserHost, Html } from "effect/ui/html";
 
 const STATE = "#state";
 

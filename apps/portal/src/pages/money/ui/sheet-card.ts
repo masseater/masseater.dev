@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, Order, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { YEN } from "#/entities/money/index.ts";
 import type { BalanceSheetValue } from "#/entities/money/index.ts";

@@ -1,7 +1,7 @@
-import { Mount } from "@effect/ui";
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import type { Option } from "effect";
+import { Mount } from "effect/ui";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { MosaicViewer, ViewerEvent } from "#/entities/mosaic/index.ts";
 import type { ViewerEventValue, ViewerRequestValue } from "#/entities/mosaic/index.ts";

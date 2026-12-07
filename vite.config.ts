@@ -84,7 +84,7 @@ const repository = await repositoryConfig({
       },
       {
         name: "effect-ui-site",
-        enablers: ["@effect/ui"],
+        enablers: ["effect"],
         entryPointRole: "runtime",
         entryPoints: ["src/app/entry.{server,client}.ts"],
       },

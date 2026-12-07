@@ -1,7 +1,7 @@
-import { UiSchema } from "@effect/ui";
-import { PreviewCard } from "@effect/ui-kit";
-import { Html } from "@effect/ui/html";
 import { Option, Schema, pipe } from "effect";
+import { UiSchema } from "effect/ui";
+import { Html } from "effect/ui/html";
+import { PreviewCard } from "effect/ui/kit";
 
 import { drawChildren } from "./jsx-runtime.ts";
 import type { Child, Component } from "./jsx-runtime.ts";

@@ -1,7 +1,7 @@
-import { Head } from "@effect/ui";
-import { HtmlHead } from "@effect/ui/html";
 import type { PageHeadInput } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
+import { Head } from "effect/ui";
+import { HtmlHead } from "effect/ui/html";
 
 import { site } from "#/shared/config/index.ts";
 

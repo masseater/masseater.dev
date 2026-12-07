@@ -1,6 +1,6 @@
-import { Component } from "@effect/ui";
 import { expect, it } from "@effect/vitest";
 import { Effect } from "effect";
+import { Component } from "effect/ui";
 
 import { TogglePlayback } from "#/features/preview-audio/index.ts";
 import { RenderMidi } from "#/features/render-medley/index.ts";

@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 
 import { PERIOD_LABELS, SORT_LABELS, TEXT } from "#/entities/ranking/index.ts";
 import type { RankingSearch } from "#/entities/ranking/index.ts";

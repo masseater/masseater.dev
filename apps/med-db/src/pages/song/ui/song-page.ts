@@ -1,5 +1,5 @@
-import { Html } from "@effect/ui/html";
 import { Array as Arr, Option, Schema, pipe } from "effect";
+import { Html } from "effect/ui/html";
 
 import { foundHead, songMeta } from "#/entities/catalog/index.ts";
 import { VideoList, formatTime } from "#/entities/video/index.ts";

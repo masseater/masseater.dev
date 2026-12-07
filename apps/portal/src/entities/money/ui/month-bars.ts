@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html";
+import type { Html } from "effect/ui/html";
 
 import type { MonthTotalValue } from "#/entities/money/model/money.ts";
 import { monthLabel } from "#/entities/money/model/month-label.ts";

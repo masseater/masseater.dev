@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { PageHead } from "@masseater.dev/plover";
 import { Option } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { LeaderboardPage } from "#/pages/leaderboard/index.ts";
 import { NOT_FOUND_TITLE, NotFoundPage } from "#/pages/not-found/index.ts";

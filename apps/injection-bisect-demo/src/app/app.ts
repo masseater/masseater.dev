@@ -25,7 +25,7 @@ const App = routed(AppRoute, (html, route) =>
     html,
     children: [
       AppRoute.match(route, {
-        Inspect: () => html.keepAlive((kept) => InspectPage(kept, { key: "inspect" })),
+        Inspect: () => InspectPage(html, { key: "inspect" }),
         Why: () => WhyPage(html),
         NotFound: () => NotFoundPage(html),
         Unknown: () => NotFoundPage(html),

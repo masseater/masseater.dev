@@ -1,5 +1,5 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { TEXT, datesOf, generatedAt, hasYoutube, usableSearch } from "#/entities/ranking/index.ts";
 import type { MetaValue, RankingSearch } from "#/entities/ranking/index.ts";

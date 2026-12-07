@@ -1,5 +1,5 @@
-import { Component, Query } from "@effect/ui";
 import { Array as Arr, Effect, Random, Schema, pipe } from "effect";
+import { Component, Query } from "effect/ui";
 
 import { PICKUP_SIZE, PickupJson } from "#/entities/catalog/index.ts";
 import type { Pickup } from "#/entities/catalog/index.ts";

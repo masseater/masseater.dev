@@ -1,6 +1,6 @@
-import { Router } from "@effect/ui";
 import { hydrateSite } from "@masseater.dev/effect-ui/site-client";
 import { Effect } from "effect";
+import { Router } from "effect/ui";
 
 import { preloadBody } from "#/entities/entry/index.ts";
 import { AppRoute } from "#/shared/config/index.ts";

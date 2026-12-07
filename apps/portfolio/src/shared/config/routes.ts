@@ -1,5 +1,5 @@
-import { Route } from "@effect/ui";
 import { Schema } from "effect";
+import { Route } from "effect/ui";
 
 const Tag = Schema.optional(Schema.String);
 

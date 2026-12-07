@@ -1,7 +1,7 @@
-import { Html } from "@effect/ui/html";
 import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
 import { pages } from "@masseater.dev/plover";
 import { Option, Schema } from "effect";
+import { Html } from "effect/ui/html";
 
 import { CreditsPage } from "#/pages/credits/index.ts";
 import { GALLERY_TITLE, GalleryPage } from "#/pages/gallery/index.ts";

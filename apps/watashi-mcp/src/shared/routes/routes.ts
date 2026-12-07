@@ -1,5 +1,5 @@
-import { Route } from "@effect/ui";
 import { CONSENT_SEARCH } from "@masseater.dev/owner-auth/ui";
+import { Route } from "effect/ui";
 
 import { CONSENT_PATH, SIGN_IN_PATH } from "#/shared/config/index.ts";
 

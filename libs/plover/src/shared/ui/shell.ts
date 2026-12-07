@@ -1,7 +1,7 @@
-import { Head, Router, UiSchema } from "@effect/ui";
-import type { Component, View } from "@effect/ui";
-import { Html, HtmlHead } from "@effect/ui/html";
 import { Array as Arr, Schema, String as Str, pipe } from "effect";
+import { Head, Router, UiSchema } from "effect/ui";
+import type { Component, View } from "effect/ui";
+import { Html, HtmlHead } from "effect/ui/html";
 
 import type {
   AppServices,

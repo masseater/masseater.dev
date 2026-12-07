@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 
 import type { Ranked } from "#/entities/ranking/model/ranking.ts";
 
@@ -16,7 +16,7 @@ export const SongCell = <Msg>({
   onToggle: Msg;
 }>): HtmlElement<Msg, "button"> =>
   html.button
-    .attrs({ type: "button", "aria-expanded": String(open) })
+    .attrs({ type: "button", "aria-expanded": `${open}` })
     .class("text-left")
     .on("click", onToggle)
     .children(

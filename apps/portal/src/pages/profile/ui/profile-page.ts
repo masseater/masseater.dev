@@ -1,6 +1,6 @@
-import { Html } from "@effect/ui/html";
 import { settled } from "@masseater.dev/plover";
 import { Option, Schema } from "effect";
+import { Html } from "effect/ui/html";
 
 import { ReadProfile, markdownOf, scopesOf, sectionsOf } from "#/entities/watashi/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";

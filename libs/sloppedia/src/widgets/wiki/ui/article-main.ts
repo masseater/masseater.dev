@@ -1,7 +1,7 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, DateTime, Option, pipe } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import type { Article, Heading } from "#/entities/article/index.ts";
 import { targets } from "#/shared/config/index.ts";

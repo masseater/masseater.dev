@@ -1,5 +1,5 @@
-import { BrowserHost } from "@effect/ui/html";
 import { Effect, Layer, pipe } from "effect";
+import { BrowserHost } from "effect/ui/html";
 
 import { Nembrook } from "./ui/nembrook.ts";
 

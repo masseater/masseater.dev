@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Tile } from "@thumb-mosaic/mosaic";
+import type { Html } from "effect/ui/html";
 
 import { ServiceIcon } from "#/shared/ui/index.ts";
 

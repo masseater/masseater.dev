@@ -1,7 +1,7 @@
-import type { HtmlHead } from "@effect/ui/html";
 import type { PageHead } from "@masseater.dev/plover";
 import { CHARACTERS } from "@thumb-mosaic/mosaic";
 import { Array as Arr, Option, pipe } from "effect";
+import type { HtmlHead } from "effect/ui/html";
 
 import { mosaicTitle } from "#/entities/mosaic/index.ts";
 import { creditsTitle } from "#/pages/credits/index.ts";

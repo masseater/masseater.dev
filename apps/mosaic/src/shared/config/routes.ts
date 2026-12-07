@@ -1,6 +1,6 @@
-import { Route } from "@effect/ui";
 import { CHARACTERS } from "@thumb-mosaic/mosaic";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
+import { Route } from "effect/ui";
 
 const DEFAULT_SEED = 0;
 const SLUGS = pipe(

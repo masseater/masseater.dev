@@ -1,10 +1,10 @@
-import type { Html } from "@effect/ui/html";
 import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
 import { NOT_FOUND, NotFoundHeading, SiteStage, STAGE_SOURCES } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { pages, routed } from "@masseater.dev/plover";
 import type { PageHead } from "@masseater.dev/plover";
 import { BROWSER_SOURCES } from "@r_masseater/ocr-decide";
+import type { Html } from "effect/ui/html";
 
 import { ExtractPage } from "#/pages/extract/index.ts";
 import { MeasurementsPage } from "#/pages/measurements/index.ts";
@@ -30,7 +30,7 @@ const App = routed(AppRoute, (html, route) =>
     html,
     children: [
       AppRoute.match(route, {
-        Extract: () => html.keepAlive((kept) => ExtractPage(kept, { key: "extract" })),
+        Extract: () => ExtractPage(html, { key: "extract" }),
         Measurements: () => MeasurementsPage(html, { key: "measurements" }),
         OcrEngines: () => OcrEnginesPage(html, { key: "ocr-engines" }),
         NotFound: () => NotFound(html),

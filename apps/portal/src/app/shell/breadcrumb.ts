@@ -1,8 +1,8 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { Icon, RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 import { ChevronRight } from "lucide";
 
 import { AppRoute } from "#/shared/routes/index.ts";

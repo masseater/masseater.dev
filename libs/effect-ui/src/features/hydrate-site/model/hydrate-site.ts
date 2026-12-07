@@ -1,8 +1,8 @@
-import type { Router, View } from "@effect/ui";
-import { BrowserRouter } from "@effect/ui/html";
-import type { Html } from "@effect/ui/html";
 import { Layer, pipe } from "effect";
 import type { Cause, Effect, Schema } from "effect";
+import type { Router, View } from "effect/ui";
+import { BrowserRouter } from "effect/ui/html";
+import type { Html } from "effect/ui/html";
 
 import { hydration } from "./hydration.ts";
 import type { SiteApp } from "./site-app.ts";

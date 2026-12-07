@@ -20,8 +20,6 @@
     "./styles.css": "./src/styles.css"
   },
   "dependencies": {
-    "@effect/ui": "catalog:",
-    "@effect/ui-kit": "catalog:",
     "@mdx-js/rollup": "catalog:",
     "@shikijs/rehype": "catalog:",
     "@stefanprobst/rehype-extract-toc": "catalog:",

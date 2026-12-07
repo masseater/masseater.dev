@@ -75,7 +75,7 @@ const BlockMark = (board: Board, block: Block, song: Song): BlockButton => {
     )
     .attrs({
       type: "button",
-      "aria-pressed": String(isBlock(selection) && selection.id === id),
+      "aria-pressed": `${isBlock(selection) && selection.id === id}`,
       "aria-label": `${song.title} 小節 ${block.at + NEXT} から ${block.bars} 小節`,
     })
     .style({
@@ -136,7 +136,7 @@ const JoinMark = (board: Board, seam: Seam): HtmlElement<TimelineMessage, "butto
   return html.button
     .key(seam.id)
     .class("join", chosen && "sel", noted && "memo")
-    .attrs({ type: "button", "aria-pressed": String(chosen), "aria-label": label })
+    .attrs({ type: "button", "aria-pressed": `${chosen}`, "aria-label": label })
     .style({ gridColumn: `${seam.at} / span 2` })
     .on("click", TimelinePageMessage.ClickedJoin({ id: seam.id }))
     .children(html.i());

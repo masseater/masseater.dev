@@ -1,6 +1,6 @@
-import { Command, Component, Router } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
+import { Command, Component, Router } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { shardsOf, toggled } from "#/features/expand-song/index.ts";
 import { LoadDay, LoadMeta, LoadShard, LoadTable } from "#/shared/api/index.ts";

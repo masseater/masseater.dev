@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html";
 import { Option } from "effect";
+import type { Html } from "effect/ui/html";
 import { FileUp } from "lucide";
 
 import type { HtmlElement } from "#/shared/lib/element-types.ts";

@@ -1,5 +1,5 @@
-import { Mount, UiSchema } from "@effect/ui";
 import { Effect, Function, Option, Predicate, Queue, Result, Schema, Stream, pipe } from "effect";
+import { Mount, UiSchema } from "effect/ui";
 
 import type { Visit } from "#/entities/mosaic/lib/files.ts";
 import { onCached, onRestored } from "#/entities/mosaic/lib/gpu-lifetime.ts";

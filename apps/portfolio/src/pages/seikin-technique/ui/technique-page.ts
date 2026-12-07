@@ -1,7 +1,7 @@
-import { Component } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { Option, Schema } from "effect";
 import { AsyncResult } from "effect/reactivity";
+import { Component } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { techniqueOf } from "#/entities/technique/index.ts";
 import { LoadSource } from "#/pages/seikin-technique/api/load-source.ts";

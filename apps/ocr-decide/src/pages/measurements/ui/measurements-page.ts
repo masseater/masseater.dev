@@ -1,8 +1,8 @@
-import type { View } from "@effect/ui";
-import { Component } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { shown } from "@masseater.dev/plover";
 import { Schema } from "effect";
+import type { View } from "effect/ui";
+import { Component } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { GetSummary } from "#/pages/measurements/api/get-summary.ts";
 import { COPY } from "#/pages/measurements/model/copy.ts";

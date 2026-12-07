@@ -1,8 +1,8 @@
-import { Head } from "@effect/ui";
-import { HtmlHead } from "@effect/ui/html";
 import { settled } from "@masseater.dev/plover";
 import { Array as Arr, Boolean as Bool, Option, pipe, String as Str } from "effect";
 import type { AsyncResult } from "effect/reactivity";
+import { Head } from "effect/ui";
+import { HtmlHead } from "effect/ui/html";
 
 import type { PersonDetail, SongDetail, VideoDetail } from "#/entities/catalog/model/published.ts";
 import { VIDEO_KIND_LABEL } from "#/entities/video/@x/catalog.ts";

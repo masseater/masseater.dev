@@ -1,9 +1,9 @@
-import { Component } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
 import { pages } from "@masseater.dev/plover";
 import { WikiLayout } from "@masseater.dev/sloppedia";
 import { Array as Arr, Effect, Layer, Option, Schema } from "effect";
+import { Component } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { ListArticles, LoadBody, articleSlugs, preloadBody } from "#/entities/article/index.ts";
 import { articleTimes, slugOf, wikiHead, wikiPage } from "#/pages/wiki/index.ts";

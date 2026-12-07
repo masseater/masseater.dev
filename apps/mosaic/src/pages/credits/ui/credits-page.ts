@@ -1,11 +1,11 @@
-import { Component } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { shownList } from "@masseater.dev/plover";
 import { CHARACTERS } from "@thumb-mosaic/mosaic";
 import { Array, Layer, Option, Schema, pipe } from "effect";
 import { FetchHttpClient } from "effect/http";
+import { Component } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { LoadCredits } from "#/pages/credits/api/load-credits.ts";
 import { AppRoute, CreditsRoute } from "#/shared/config/index.ts";

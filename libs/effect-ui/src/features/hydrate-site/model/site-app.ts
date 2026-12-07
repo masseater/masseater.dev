@@ -1,5 +1,5 @@
-import type { Component, Router, View } from "@effect/ui";
-import type { BrowserHost } from "@effect/ui/html";
+import type { Component, Router, View } from "effect/ui";
+import type { BrowserHost } from "effect/ui/html";
 
 /** @stability experimental */
 export type SiteApp<

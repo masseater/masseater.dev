@@ -49,7 +49,7 @@ const Seg = (
   html.button
     .key(kind)
     .class("seg", note.kind === kind && "on")
-    .attrs({ type: "button", "aria-pressed": String(note.kind === kind) })
+    .attrs({ type: "button", "aria-pressed": `${note.kind === kind}` })
     .on("click", TimelinePageMessage.ClickedJoinKind({ id: seam.id, kind }))
     .children(KIND_NAMES[kind]);
 

@@ -1,8 +1,8 @@
-import { Html } from "@effect/ui/html";
 import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
 import { SiteStage, STAGE_SOURCES } from "@masseater.dev/effect-ui";
 import { pages } from "@masseater.dev/plover";
 import { Array as Arr, Option, Schema, pipe } from "effect";
+import { Html } from "effect/ui/html";
 
 import { tasks } from "#/entities/benchmark/index.ts";
 import { AppRoute, BASE_PATH, SITE_TITLE } from "#/shared/config/index.ts";

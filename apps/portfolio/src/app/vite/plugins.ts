@@ -1,6 +1,6 @@
-import { plugin as effectUi } from "@effect/ui/html/HtmlServerVite";
 import { effectUiMarkdownPlugin } from "@masseater.dev/entry-markdown/vite";
 import tailwindcss from "@tailwindcss/vite";
+import { plugin as effectUi } from "effect/ui/html/HtmlServerVite";
 import type { Plugin, PluginOption } from "vite-plus";
 
 import { remarkSitePlugins } from "#/app/vite/markdown/remark-plugins.ts";

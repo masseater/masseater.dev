@@ -1,5 +1,5 @@
-import { Mount } from "@effect/ui";
 import { Option, Schema, Stream, pipe } from "effect";
+import { Mount } from "effect/ui";
 
 import { Run, eventAt } from "#/features/play-song/model/playback.ts";
 import type { PlayerEventValue, RunValue } from "#/features/play-song/model/playback.ts";

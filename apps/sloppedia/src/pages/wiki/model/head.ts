@@ -1,7 +1,7 @@
-import { HtmlHead } from "@effect/ui/html";
 import type { PageHead } from "@masseater.dev/plover";
 import type { Article } from "@masseater.dev/sloppedia";
 import { Option } from "effect";
+import { HtmlHead } from "effect/ui/html";
 
 import { articleNamed } from "#/entities/article/index.ts";
 import { slugOf } from "#/pages/wiki/ui/wiki-page.ts";

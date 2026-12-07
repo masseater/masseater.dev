@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html";
+import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/shared/routes/index.ts";
 import type { AppRouteType } from "#/shared/routes/index.ts";

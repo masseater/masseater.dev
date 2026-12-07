@@ -1,5 +1,5 @@
-import { Html } from "@effect/ui/html";
 import { Option, String as Str, pipe } from "effect";
+import { Html } from "effect/ui/html";
 
 import { waitingRequests } from "#/entities/project/index.ts";
 import { listedSongs } from "#/entities/song/index.ts";

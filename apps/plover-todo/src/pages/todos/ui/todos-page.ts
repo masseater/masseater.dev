@@ -1,7 +1,7 @@
-import { Html } from "@effect/ui/html";
 import { shown, shownList } from "@masseater.dev/plover";
 import { subscribe } from "@masseater.dev/plover/atom";
 import { Array as Arr, Option, Schema, pipe } from "effect";
+import { Html } from "effect/ui/html";
 
 import { BumpCount, INITIAL_COUNT, doubled } from "#/entities/count/index.ts";
 import { AddTodo, ListTodos, RefreshTodos, TodoMessage } from "#/entities/todo/index.ts";

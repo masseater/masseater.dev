@@ -1,8 +1,8 @@
-import { UiSchema } from "@effect/ui";
-import type { Component, Router, View } from "@effect/ui";
-import { Html } from "@effect/ui/html";
-import type { HtmlHead } from "@effect/ui/html";
 import { Schema } from "effect";
+import { UiSchema } from "effect/ui";
+import type { Component, Router, View } from "effect/ui";
+import { Html } from "effect/ui/html";
+import type { HtmlHead } from "effect/ui/html";
 
 import { followRoute } from "./follow-route.ts";
 import type { RouteState } from "./follow-route.ts";
@@ -14,14 +14,7 @@ export type RouteValue = Readonly<{ _tag: string }>;
 export type RouteMessage<Route> = Readonly<{ _tag: "ChangedRoute"; route: Route }>;
 
 /** @stability experimental */
-export type RoutedSiteHtml<Route> = Html.H<RouteMessage<Route>> &
-  Readonly<{
-    keepAlive: <Kept>(
-      content: (
-        kept: Html.H<RouteMessage<Route>> & View.KeepAlive<RouteMessage<Route>, false>,
-      ) => Kept,
-    ) => Kept;
-  }>;
+export type RoutedSiteHtml<Route> = Html.H<RouteMessage<Route>>;
 
 /** @stability experimental */
 export type RoutedSite<Route extends RouteValue> = Component.Component<

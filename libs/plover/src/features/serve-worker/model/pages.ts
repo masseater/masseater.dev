@@ -1,7 +1,7 @@
-import { HtmlServer } from "@effect/ui/html";
-import { layerHttp } from "@effect/ui/html/HtmlServerHttp";
 import { Array as Arr, Layer, Option, Predicate, pipe } from "effect";
 import type { HttpRouter } from "effect/http";
+import { HtmlServer } from "effect/ui/html";
+import { layerHttp } from "effect/ui/html/HtmlServerHttp";
 
 import type { ReactiveServices } from "#/shared/atom/index.ts";
 import { apps, template } from "#/shared/implementations/index.ts";
@@ -18,7 +18,7 @@ type ShellModel = Readonly<{ failed: boolean }>;
 
 const statusOf =
   (catchAll: string | undefined) =>
-  (route: Readonly<{ _tag: string }>, model: ShellModel | undefined): number => {
+  (route: Readonly<{ _tag: string }>, { model }: HtmlServer.Rendered<ShellModel>): number => {
     const failed = pipe(
       Option.fromUndefinedOr(model),
       Option.match({ onNone: () => true, onSome: (shown) => shown.failed }),

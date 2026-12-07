@@ -85,7 +85,7 @@ A query's or command's key is its class name. plover's Vite plugin writes it in 
 Old form:
 
 ```ts no-check
-import { Query } from "@effect/ui";
+import { Query } from "effect/ui";
 
 export class ListTodos extends Query.Service<ListTodos>()("todo/ListTodos", {
   success: Schema.Array(Schema.String),
@@ -106,7 +106,7 @@ export class ListTodos extends Query.Service<ListTodos>()({
 
 Tests and trace queries that expect `/_api/todo/ListTodos` or a span named `todo/ListTodos` expect `/_api/ListTodos` and `ListTodos`.
 
-Find it: search for `.Service<` with a string as the first argument, and for `from "@effect/ui"` imports of `Query` or `Command` in files that declare one.
+Find it: search for `.Service<` with a string as the first argument, and for `from "effect/ui"` imports of `Query` or `Command` in files that declare one.
 
 ## The website takes plover's compatibility settings
 

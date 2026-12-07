@@ -1,6 +1,6 @@
-import { HtmlLocator, HtmlScene } from "@effect/ui/html/testing";
 import { it } from "@effect/vitest";
 import { Effect, Option } from "effect";
+import { HtmlLocator, HtmlScene } from "effect/ui/html/testing";
 
 import { DIRECT } from "#/entities/extraction/index.ts";
 import { RunExtract } from "#/features/run-extract/api/run-extract.ts";

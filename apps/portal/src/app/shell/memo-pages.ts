@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html";
+import type { Html } from "effect/ui/html";
 
 import { MemoPage } from "#/pages/memo/index.ts";
 import { MemosPage } from "#/pages/memos/index.ts";

@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import type { PartRow, StaffRole } from "#/entities/part/lib/part.ts";
 import { partStart } from "#/entities/video/@x/part.ts";

@@ -12,7 +12,6 @@ This takes an app from an empty directory to a built Worker. Create it in `apps/
   "type": "module",
   "imports": { "#/*": "./src/*" },
   "dependencies": {
-    "@effect/ui": "catalog:",
     "@masseater.dev/plover": "workspace:*",
     "effect": "catalog:stack"
   },
@@ -41,7 +40,7 @@ The app writes no `index.html`. plover generates the page.
 ## Create the route
 
 ```ts no-check
-import { Route } from "@effect/ui";
+import { Route } from "effect/ui";
 
 export const AppRoute = Route.union({ Home: Route.make("/"), NotFound: Route.make("/*") });
 ```

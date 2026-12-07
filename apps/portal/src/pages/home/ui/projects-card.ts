@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Order, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import type { ProjectValue } from "#/entities/watashi/index.ts";
 import { dayOf, shownTime, sortKey } from "#/shared/model/index.ts";

@@ -1,6 +1,6 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { Match, Option } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { CollectionPage } from "#/pages/collection/index.ts";
 import { EntryPage } from "#/pages/entry/index.ts";

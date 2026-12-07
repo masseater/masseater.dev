@@ -1,6 +1,6 @@
-import { Story } from "@effect/ui/testing";
 import { assert, it } from "@effect/vitest";
 import { Effect, Option } from "effect";
+import { Story } from "effect/ui/testing";
 
 import { LoadPicture } from "#/features/pick-picture/api/load-picture.ts";
 import {

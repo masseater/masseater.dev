@@ -1,16 +1,11 @@
-import type { Component, View } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
+import type { Component, View } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import type { AppServices, RoutesOf } from "#/shared/model/index.ts";
 
 /** @stability experimental */
-export type RoutedHtml = Html.H<never> &
-  Readonly<{
-    keepAlive: <Kept>(
-      content: (kept: Html.H<never> & View.KeepAlive<never, false>) => Kept,
-    ) => Kept;
-  }>;
+export type RoutedHtml = Html.H<never>;
 
 const NoModel = Schema.Struct({});
 

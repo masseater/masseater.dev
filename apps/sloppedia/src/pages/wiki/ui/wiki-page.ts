@@ -1,10 +1,10 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { shown, shownList } from "@masseater.dev/plover";
 import { ArticleView, CategoriesView, MainView, headingsOf } from "@masseater.dev/sloppedia";
 import type { Article } from "@masseater.dev/sloppedia";
 import { Array as Arr, Function as Fn, Option, pipe } from "effect";
 import type { AsyncResult } from "effect/reactivity";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { articleBody, findLoadedBody } from "#/entities/article/index.ts";
 import { AppRoute } from "#/shared/config/index.ts";

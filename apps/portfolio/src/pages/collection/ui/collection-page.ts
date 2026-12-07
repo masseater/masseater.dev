@@ -1,8 +1,8 @@
-import { Component } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import { AsyncResult } from "effect/reactivity";
+import { Component } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import {
   CategorySchema,

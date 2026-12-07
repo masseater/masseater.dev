@@ -1,5 +1,5 @@
-import type { Router, View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
+import type { Router, View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import type { Remote } from "#/shared/model/index.ts";
 

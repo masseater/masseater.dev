@@ -1,6 +1,6 @@
-import { Command, Router } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
+import { Command, Router } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { ChangeMemo, ReadMemo } from "#/entities/watashi/index.ts";
 import type { MemoChangeValue } from "#/entities/watashi/index.ts";

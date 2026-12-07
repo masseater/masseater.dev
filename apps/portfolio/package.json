@@ -9,7 +9,6 @@
   },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
-    "@effect/ui": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/entry-markdown": "workspace:*",

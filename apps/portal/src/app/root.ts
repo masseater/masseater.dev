@@ -1,6 +1,6 @@
-import { Router } from "@effect/ui";
-import { Html, HtmlSubscription } from "@effect/ui/html";
 import { Option, Schema, pipe } from "effect";
+import { Router } from "effect/ui";
+import { Html, HtmlSubscription } from "effect/ui/html";
 
 import { DEFAULT_SIDEBAR_WIDTH } from "#/shared/model/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";

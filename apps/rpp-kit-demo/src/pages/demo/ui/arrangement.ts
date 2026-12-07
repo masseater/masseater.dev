@@ -1,6 +1,6 @@
-import { Mount } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Mount } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { SectionButtons, SongPlayer, Transport, isPlaying } from "#/features/play-song/index.ts";
 import type { PlaybackValue, PlayerEventValue } from "#/features/play-song/index.ts";

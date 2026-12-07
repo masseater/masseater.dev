@@ -8,7 +8,7 @@
       "vite/client",
       "@cloudflare/workers-types",
       "@webgpu/types",
-      "@effect/ui/html/HtmlServerViteDocument"
+      "effect/ui/html/HtmlServerViteDocument"
     ]
   }
 }

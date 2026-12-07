@@ -1,9 +1,9 @@
-import { Router } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { hydrationOf, renderedPage } from "@masseater.dev/effect-ui/site-client";
 import type { RenderedPage } from "@masseater.dev/effect-ui/site-client";
 import { Effect, String as Str } from "effect";
 import type { Cause, Layer, Schema } from "effect";
+import { Router } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import type { App, AppServices } from "#/shared/model/index.ts";
 

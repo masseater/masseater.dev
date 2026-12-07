@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import { Button, ButtonLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 
 import type { TileCrop as Crop, TileList } from "#/entities/mosaic/index.ts";
 import { ServiceIcon } from "#/shared/ui/index.ts";

@@ -1,6 +1,6 @@
-import { Head } from "@effect/ui";
-import { HtmlHead } from "@effect/ui/html";
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
+import { Head } from "effect/ui";
+import { HtmlHead } from "effect/ui/html";
 
 /** @stability experimental */
 export type PageSite = Readonly<{ name: string; url: string; titleSeparator: string }>;

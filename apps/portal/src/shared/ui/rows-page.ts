@@ -1,7 +1,7 @@
-import type { Component, Query } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Schema } from "effect";
+import type { Component, Query } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import type { AppRouteValue } from "#/shared/routes/index.ts";
 

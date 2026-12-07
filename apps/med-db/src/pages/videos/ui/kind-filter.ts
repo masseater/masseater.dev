@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { buttonVariants } from "@r_masseater/masseater-utils/ui/button-variants";
 import { Array as Arr, Boolean as Bool, Option, Predicate, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { VIDEO_KINDS, VIDEO_KIND_LABEL } from "#/entities/video/index.ts";
 import type { VideoKind } from "#/entities/video/index.ts";
@@ -27,7 +27,10 @@ const chip = <Msg>(html: Html.H<Msg>, { kind, label, selected }: Chip): HtmlElem
     .class(chipClass(selected), "rounded-full font-bold")
     .attrs({
       href: kindHref(kind),
-      "aria-current": Bool.match(selected, { onTrue: () => "page", onFalse: () => "false" }),
+      "aria-current": Bool.match(selected, {
+        onTrue: () => "page" as const,
+        onFalse: () => "false" as const,
+      }),
     })
     .children(label);
   return html.li.key(label).children(link);

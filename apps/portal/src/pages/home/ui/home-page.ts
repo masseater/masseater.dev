@@ -1,5 +1,5 @@
-import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
+import { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/shared/routes/index.ts";
 

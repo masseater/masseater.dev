@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import { Icon } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 import { Play } from "lucide";
 
 const NEW_TAB_HINT = "（新しいタブで開く）";

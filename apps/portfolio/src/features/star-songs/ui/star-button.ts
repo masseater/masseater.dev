@@ -1,7 +1,7 @@
-import { Command, Component, UiSchema } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { Option, Schema, pipe } from "effect";
 import { AsyncResult } from "effect/reactivity";
+import { Command, Component, UiSchema } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { CategorySchema } from "#/entities/entry/index.ts";
 import { ReadStars } from "#/features/star-songs/api/read-stars.ts";
@@ -114,8 +114,8 @@ const StarButtonNoDeps = Html.component({
       .attrs({
         type: "button",
         "aria-label": STAR_LABEL,
-        "aria-pressed": String(face.starred),
-        "aria-busy": String(face.pending),
+        "aria-pressed": `${face.starred}`,
+        "aria-busy": `${face.pending}`,
       })
       .disabled(face.pending)
       .class(BUTTON_CLASS)

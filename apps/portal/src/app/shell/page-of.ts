@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html";
 import { NotFoundHeading } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/shared/routes/index.ts";
 import type { AppRouteValue } from "#/shared/routes/index.ts";

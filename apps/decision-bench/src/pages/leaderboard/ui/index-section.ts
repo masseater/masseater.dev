@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { percent } from "bench-summary/schema";
+import type { Html } from "effect/ui/html";
 
 import { BarChart, colorOf, usd } from "#/entities/benchmark/index.ts";
 import type { ModelResult } from "#/entities/benchmark/index.ts";

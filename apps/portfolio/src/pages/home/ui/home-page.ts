@@ -1,8 +1,8 @@
-import { Mount } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { untilUnmount } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Effect, pipe } from "effect";
+import { Mount } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { facilities, lead, units } from "#/pages/home/model/base.ts";
 import { startBase } from "#/pages/home/model/start-base.ts";

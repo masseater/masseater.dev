@@ -1,4 +1,4 @@
-import type { View } from "@effect/ui";
+import type { View } from "effect/ui";
 
 import type { App, Definition, PageRoutes } from "#/shared/model/index.ts";
 

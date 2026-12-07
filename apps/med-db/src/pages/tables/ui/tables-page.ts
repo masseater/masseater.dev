@@ -1,5 +1,5 @@
-import { Html } from "@effect/ui/html";
 import { Match, Option, Predicate, Schema, pipe } from "effect";
+import { Html } from "effect/ui/html";
 
 import { filterPeople, filterSongs } from "#/entities/catalog/index.ts";
 import { ReadPeople, ReadSongs } from "#/features/read-catalog/index.ts";

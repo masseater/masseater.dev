@@ -1,5 +1,5 @@
-import { Router } from "@effect/ui";
-import type { Subscription } from "@effect/ui";
+import { Router } from "effect/ui";
+import type { Subscription } from "effect/ui";
 
 /** @stability experimental */
 export type RouteState<Route> = Readonly<{ route: Route }>;

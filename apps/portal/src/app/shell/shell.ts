@@ -1,6 +1,6 @@
-import { Mount } from "@effect/ui";
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
+import { Mount } from "effect/ui";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { DesktopSidebar } from "./desktop-sidebar.ts";
 import { Header } from "./header.ts";

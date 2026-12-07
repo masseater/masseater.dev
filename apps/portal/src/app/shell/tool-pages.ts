@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html";
+import type { Html } from "effect/ui/html";
 
 import { CredentialsPage } from "#/pages/credentials/index.ts";
 import { HomePage } from "#/pages/home/index.ts";

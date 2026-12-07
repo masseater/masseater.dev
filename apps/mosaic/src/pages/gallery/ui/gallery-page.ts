@@ -1,8 +1,8 @@
-import type { Html } from "@effect/ui/html";
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { CHARACTERS } from "@thumb-mosaic/mosaic";
 import { Array, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { GALLERY_TITLE } from "#/pages/gallery/model/title.ts";
 import { AppRoute } from "#/shared/config/index.ts";

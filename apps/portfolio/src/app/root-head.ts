@@ -1,5 +1,5 @@
-import { HtmlHead } from "@effect/ui/html";
 import { siteHead } from "@masseater.dev/effect-ui";
+import { HtmlHead } from "effect/ui/html";
 
 import { site } from "#/shared/config/index.ts";
 import { metaProperty } from "#/shared/lib/index.ts";

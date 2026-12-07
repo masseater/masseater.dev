@@ -1,5 +1,5 @@
-import { Route } from "@effect/ui";
 import { Option, Schema } from "effect";
+import { Route } from "effect/ui";
 
 import { songOf } from "#/entities/song/index.ts";
 

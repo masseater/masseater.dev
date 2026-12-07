@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { entryPath } from "#/entities/entry/index.ts";
 import { TagFilter, tagCounts, withTag } from "#/features/filter-by-tag/index.ts";

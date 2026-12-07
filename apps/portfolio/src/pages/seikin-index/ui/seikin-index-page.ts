@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { articleTitles, articles, blogPath, techniquePath } from "#/entities/technique/index.ts";
 import type { Article, Technique } from "#/entities/technique/index.ts";

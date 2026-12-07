@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html";
+import type { Html } from "effect/ui/html";
 
 import { ConversationPage } from "#/pages/conversation/index.ts";
 import { ConversationsPage } from "#/pages/conversations/index.ts";

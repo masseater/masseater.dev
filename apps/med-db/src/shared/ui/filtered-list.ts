@@ -1,7 +1,7 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { AsyncResult } from "effect/reactivity";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { revealed } from "#/shared/lib/revealed.ts";
 import { ListMessage } from "#/shared/model/index.ts";

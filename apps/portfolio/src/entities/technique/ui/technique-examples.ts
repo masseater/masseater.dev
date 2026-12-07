@@ -1,7 +1,7 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Hash, Match, Option, pipe } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { IMAGE_SEPARATOR, imageCredit } from "#/entities/technique/model/credit.ts";
 import type { Example, WikiImage } from "#/entities/technique/model/technique.ts";

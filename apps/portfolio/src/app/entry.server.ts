@@ -1,7 +1,7 @@
-import { layerHttp } from "@effect/ui/html/HtmlServerHttp";
 import { Array as Arr, Layer, pipe } from "effect";
 import { HttpRouter, HttpServerResponse } from "effect/http";
-import { document } from "virtual:@effect/ui/document";
+import { layerHttp } from "effect/ui/html/HtmlServerHttp";
+import { document } from "virtual:effect/ui/document";
 
 import { categories } from "#/entities/entry/index.server.ts";
 import { entries, feedXml } from "#/entities/entry/index.ts";

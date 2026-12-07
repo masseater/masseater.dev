@@ -1,7 +1,7 @@
-import { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { CredentialState } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Schema, pipe } from "effect";
+import { Html } from "effect/ui/html";
 
 import { ReadCredentials } from "#/entities/credential/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";

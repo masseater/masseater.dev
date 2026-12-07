@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html";
+import type { Html } from "effect/ui/html";
 
 /** @stability experimental */
 export type HtmlElement<Msg, Tag extends Html.ContainerTag> = Html.Element<
