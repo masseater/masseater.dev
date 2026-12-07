@@ -27,7 +27,7 @@ export const pathSiteConfig = ({
   basePath,
   card,
   plugins = [],
-  checks = () => [],
+  checks = (): readonly string[] => [],
 }: PathSiteConfig): UserConfig => {
   const page = `${portfolio.url}${basePath}/`;
   return {
