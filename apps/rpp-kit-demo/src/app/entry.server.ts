@@ -1,5 +1,5 @@
 import { layerHttp } from "@effect/ui/html/HtmlServerHttp";
-import { siteDocument } from "@masseater.dev/effect-ui/site-server";
+import { document } from "virtual:@effect/ui/document";
 
 import { AppRoute } from "#/shared/config/index.ts";
 
@@ -9,7 +9,7 @@ import { App } from "./app.ts";
 const pages = layerHttp(App, {
   routes: AppRoute,
   base: import.meta.env.BASE_URL,
-  document: siteDocument,
+  document,
 });
 
 export default pages;
