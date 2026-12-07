@@ -1,7 +1,7 @@
 import { warn } from "@r_masseater/masseater-utils/github-workflow";
 import { runMain } from "@r_masseater/masseater-utils/node-main";
-import { CHARACTERS, manifestPath, slugPath } from "@thumb-mosaic/mosaic";
-import { Effect, FileSystem, Option, Path, Schedule, Schema } from "effect";
+import { CHARACTERS, manifestPath } from "@thumb-mosaic/mosaic";
+import { Effect, FileSystem, Option, Path, Schedule } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
 
 import { BASE_PATH } from "#/shared/config/index.ts";
@@ -11,8 +11,6 @@ const ORIGIN = `https://masseater.dev${BASE_PATH}`;
 const RETRIES = 3;
 
 const PUBLISHED = "../../public";
-
-const Manifest = Schema.fromJsonString(Schema.Struct({ candidates: Schema.String }));
 
 const fetched = Effect.fn("fetched")(function* fetched(file: string) {
   const client = yield* HttpClient.HttpClient;
@@ -36,22 +34,11 @@ const published = Effect.fn("published")(function* published(file: string, text:
   yield* fs.writeFileString(target, text);
 });
 
-const withCandidates = Effect.fn("withCandidates")(function* withCandidates(
-  slug: string,
-  manifest: string,
-) {
-  yield* published(manifestPath(slug), manifest);
-  const { candidates } = yield* Schema.decodeEffect(Manifest)(manifest);
-  const file = `${slugPath(slug)}/${candidates}`;
-  const text = yield* retried(file);
-  yield* published(file, text);
-});
-
 const prerendered = Effect.fn("prerendered")(function* prerendered(slug: string) {
   const manifest = yield* retried(manifestPath(slug)).pipe(Effect.option);
   yield* Option.match(manifest, {
-    onNone: () => warn(`${slug} has no published manifest, so its page is not prerendered`),
-    onSome: (text) => withCandidates(slug, text),
+    onNone: () => warn(`${slug} has no published manifest, so its pages have no card image`),
+    onSome: (text) => published(manifestPath(slug), text),
   });
 });
 

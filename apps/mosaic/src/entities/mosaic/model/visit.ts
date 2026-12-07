@@ -1,8 +1,7 @@
 import { Candidates, PublishedMosaic, assignVariants, manifestPath } from "@thumb-mosaic/mosaic";
-import { Effect, Option } from "effect";
+import { Effect } from "effect";
 import type { HttpClient } from "effect/http";
 
-import { bundledCandidates, bundledMosaic } from "#/entities/mosaic/api/bundled.ts";
 import type { FileUnavailable } from "#/entities/mosaic/api/file-unavailable.ts";
 import { jsonFile } from "#/entities/mosaic/api/json-file.ts";
 import { candidatesPath } from "#/entities/mosaic/api/paths.ts";
@@ -15,17 +14,10 @@ export type Loading<Value> = Effect.Effect<Value, FileUnavailable, HttpClient.Ht
 const manifestFile = jsonFile({ span: "mosaic.manifest", schema: PublishedMosaic });
 const candidatesFile = jsonFile({ span: "mosaic.candidates", schema: Candidates });
 
-const loadMosaic = (slug: string): Loading<Mosaic> =>
-  Option.match(bundledMosaic(slug), {
-    onNone: () => manifestFile(manifestPath(slug)),
-    onSome: Effect.succeed,
-  });
+const loadMosaic = (slug: string): Loading<Mosaic> => manifestFile(manifestPath(slug));
 
 const loadCandidates = ({ slug, mosaic }: Omit<Visit, "seed" | "choice">): Loading<CandidateList> =>
-  Option.match(bundledCandidates(slug, mosaic), {
-    onNone: () => candidatesFile(candidatesPath({ slug, mosaic })),
-    onSome: Effect.succeed,
-  });
+  candidatesFile(candidatesPath({ slug, mosaic }));
 
 /** @stability experimental */
 export const loadVisit = ({
