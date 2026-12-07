@@ -18,11 +18,13 @@
     "./run-tasks": "./src/features/run-owner-site/index.ts",
     "./japan": "./src/shared/config/index.ts",
     "./japan-database": "./src/features/relocate-database/index.ts",
-    "./japan-bucket": "./src/shared/api/index.ts"
+    "./japan-bucket": "./src/shared/api/index.ts",
+    "./path-site-pages": "./src/features/serve-owner-site/index.ts"
   },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
     "@distilled.cloud/cloudflare": "catalog:stack",
+    "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/og-card": "workspace:*",
     "@masseater.dev/owner-stack": "workspace:*",
     "@masseater.dev/plover": "workspace:*",

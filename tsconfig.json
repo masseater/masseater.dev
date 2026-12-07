@@ -37,6 +37,7 @@
           "med-db",
           "mosaic",
           "nimado",
+          "@masseater.dev/cloudflare-account",
           "@masseater.dev/effect-ui",
           "@masseater.dev/entry-markdown",
           "@masseater.dev/nembrook",

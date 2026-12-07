@@ -1,7 +1,7 @@
 import { Html } from "@effect/ui/html";
-import { FailedPage, SiteStage, STAGE_SOURCES } from "@masseater.dev/effect-ui";
+import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
+import { SiteStage, STAGE_SOURCES } from "@masseater.dev/effect-ui";
 import { pages } from "@masseater.dev/plover";
-import { portfolio } from "@r_masseater/masseater-utils/ui/portfolio";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 
 import { tasks } from "#/entities/benchmark/index.ts";
@@ -43,22 +43,12 @@ const App = Html.component({
   view: (html, model) => SiteStage({ html, children: [pageOf(html, model, html.props.route)] }),
 });
 
-const SITE = {
-  name: SITE_TITLE,
-  lang: "ja",
-  themeColor: "#ffffff",
-  colorScheme: "light",
-} as const;
-
 /** @stability experimental */
 export const app = pages({
   root: App,
   routes: AppRoute,
-  site: SITE,
+  ...pathSitePages({ basePath: BASE_PATH, name: SITE_TITLE, indexed: true }),
   head: pageHeadOf,
-  error: FailedPage,
-  visibility: { origin: portfolio.url, image: `${BASE_PATH}/og.png`, indexed: true },
-  published: true,
   csp: STAGE_SOURCES,
   prerender: [
     AppRoute.print(AppRoute.Leaderboard()),

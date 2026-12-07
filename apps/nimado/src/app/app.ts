@@ -1,7 +1,6 @@
-import { FailedPage } from "@masseater.dev/effect-ui";
+import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
 import { pages, routed } from "@masseater.dev/plover";
 import type { PageHead } from "@masseater.dev/plover";
-import { portfolio } from "@r_masseater/masseater-utils/ui/portfolio";
 
 import { TEXT } from "#/entities/ranking/index.ts";
 import { ABOUT_TEXT, AboutPage } from "#/pages/about/index.ts";
@@ -9,13 +8,6 @@ import { NotFoundPage } from "#/pages/not-found/index.ts";
 import { RankingPage } from "#/pages/ranking/index.ts";
 import { AppRoute, BASE_PATH } from "#/shared/config/index.ts";
 import type { AppRouteType } from "#/shared/config/index.ts";
-
-const SITE = {
-  name: TEXT.title,
-  lang: "ja",
-  themeColor: "#ffffff",
-  colorScheme: "light",
-} as const;
 
 const headOf = (route: AppRouteType): PageHead => ({
   title: AppRoute.match(route, {
@@ -41,10 +33,7 @@ const App = routed(AppRoute, (html, route) =>
 export const app = pages({
   root: App,
   routes: AppRoute,
-  site: SITE,
+  ...pathSitePages({ basePath: BASE_PATH, name: TEXT.title, indexed: false }),
   head: headOf,
-  error: FailedPage,
-  visibility: { origin: portfolio.url, image: `${BASE_PATH}/og.png`, indexed: false },
-  published: true,
   prerender: [AppRoute.print(AppRoute.Ranking({ search: {} })), AppRoute.print(AppRoute.About())],
 });
