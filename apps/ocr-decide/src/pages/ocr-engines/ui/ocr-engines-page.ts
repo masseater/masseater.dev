@@ -1,7 +1,8 @@
+import type { View } from "@effect/ui";
 import { Component } from "@effect/ui";
 import { Html } from "@effect/ui/html";
+import { shown } from "@masseater.dev/plover";
 import { Array as Arr, Schema, pipe } from "effect";
-import { AsyncResult } from "effect/reactivity";
 
 import { GetJaBench } from "#/pages/ocr-engines/api/get-ja-bench.ts";
 import { COPY } from "#/pages/ocr-engines/model/copy.ts";
@@ -20,10 +21,10 @@ export const OcrEnginesPageNoDeps = Html.component({
   init: () => ({}),
   update: (step) => step.model,
   view: (html) => {
-    const sections = AsyncResult.match(html.queries.jaBench, {
-      onInitial: () => [],
-      onFailure: () => [],
-      onSuccess: ({ value: summary }) =>
+    const sections = shown(html.queries.jaBench, {
+      loading: () => [],
+      failed: (): View.Children<never, never> => [html.p.children(COPY.failed)],
+      ready: (summary) =>
         pipe(
           tablesOf(summary),
           Arr.map(({ id, title, columns }) =>

@@ -61,3 +61,4 @@ export { ReadError } from "#/entities/document/index.ts";
 export { removeRegions } from "#/entities/document/index.ts";
 export { DEFAULT_PARSERS } from "#/entities/document/index.ts";
 export { AUTO, plainParser, segmenterOf, sentencesOf } from "#/entities/document/index.ts";
+export { BROWSER_SOURCES } from "#/shared/config/browser-sources.ts";

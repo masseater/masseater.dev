@@ -1,5 +1,6 @@
 export const COPY = {
   title: "ocr-decide",
+  description: "請求書を OCR で読んだ断片を、decision モデルでどの項目かに割り当てる",
   image: "画像を開く",
   receipt: "レシートの例",
   invoice: "請求書の例",
@@ -14,5 +15,4 @@ export const COPY = {
   measurements: "20 枚で比べた結果",
   ocrEngines: "OCR エンジンの日本語の読み取りを比べた結果",
   unreadable: "画像を開けなかった",
-  notFound: "ページが見つからない",
 } as const;

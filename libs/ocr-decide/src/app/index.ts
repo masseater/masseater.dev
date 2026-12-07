@@ -24,3 +24,4 @@ export type { Part } from "#/shared/api/index.ts";
 export { PRODUCT_NAME, openRouter, openRouterWithKey } from "#/shared/api/index.ts";
 export { METHODS, extract } from "#/features/extract-fields/index.ts";
 export type { ExtractRequest, Method } from "#/features/extract-fields/index.ts";
+export { BROWSER_SOURCES } from "#/shared/api/browser-sources.ts";

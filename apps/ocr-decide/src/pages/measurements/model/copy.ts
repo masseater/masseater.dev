@@ -8,4 +8,5 @@ export const COPY = {
   seconds: "1 枚の時間",
   cost: "1 枚の費用",
   demo: "自分の画像で試す",
+  failed: "結果を読み込めなかった",
 } as const;
