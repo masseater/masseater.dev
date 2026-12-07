@@ -1,5 +1,5 @@
 import type { Schema } from "effect";
-import { Array as Arr, Clock, Effect, Option, String as Str, pipe } from "effect";
+import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 
 import type { Claims, GitHubGrant } from "#/entities/credential/index.ts";
 import {
@@ -9,7 +9,6 @@ import {
   verify,
   workflowFile,
 } from "#/entities/credential/index.ts";
-import { appendLanded } from "#/entities/landed-pull/index.ts";
 import type { AppStoreEnv } from "#/shared/api/index.ts";
 
 import { landRepository } from "./land-repository.ts";
@@ -50,28 +49,6 @@ const authorized = ({
     return yield* Rejected.make({ reason: `no queue grant for ${claims.workflow_ref}` });
   });
 
-const record = ({
-  env,
-  swept,
-}: Readonly<{ env: QueueEnv; swept: readonly Swept[] }>): Effect.Effect<void> =>
-  Effect.forEach(
-    swept,
-    ({ repositoryId, outcome }) =>
-      Clock.currentTimeMillis.pipe(
-        Effect.flatMap((at) =>
-          appendLanded({
-            env,
-            repositoryId,
-            landed: pipe(
-              outcome.landed,
-              Arr.map(({ pull, sha }) => ({ number: pull.number, title: pull.title, sha, at })),
-            ),
-          }),
-        ),
-      ),
-    { concurrency: 1, discard: true },
-  );
-
 const summary = (swept: readonly Swept[]): Response =>
   Response.json({
     landed: pipe(
@@ -104,18 +81,16 @@ const wake = ({ claims, env, minter }: Wake): Effect.Effect<Response> =>
           ]),
         ),
     });
-    yield* record({ env, swept });
     return summary(swept);
   });
 
 export const sweepAll = ({ env, minter }: Sweep): Effect.Effect<void> =>
   Effect.gen(function* sweepInstallation() {
     const token = yield* Effect.promise(() => minter.mint(QUEUE_GRANT));
-    const swept = yield* Option.match(token, {
-      onNone: () => Effect.succeed<readonly Swept[]>([]),
-      onSome: (value) => sweepQueues({ token: value, env }),
+    yield* Option.match(token, {
+      onNone: () => Effect.void,
+      onSome: (value) => Effect.asVoid(sweepQueues({ token: value, env })),
     });
-    yield* record({ env, swept });
   });
 
 export const queueRoute = ({

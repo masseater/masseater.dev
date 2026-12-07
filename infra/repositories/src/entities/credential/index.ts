@@ -4,7 +4,6 @@ export {
   grantBindings,
   EXPOSURE_GRANT_KEY,
   HUB_SECRETS,
-  RED_MAIN_GRANT_KEYS,
 } from "./model/credential-grants.ts";
 export type { GitHubGrant, HubSecretName } from "./model/credential-grants.ts";
 export { issueHubSecrets } from "./model/hub-secrets.ts";

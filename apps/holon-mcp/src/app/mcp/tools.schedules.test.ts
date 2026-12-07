@@ -44,15 +44,9 @@ const queuedOf = (id: string): Effect.Effect<readonly (typeof Queued.Type)[]> =>
 
 const MINUTE = 60_000;
 
-const MEMORY_TIDY = "memory-tidy";
+const DAILY_CHECK = "daily-check";
 
-const FIRST_HOUR = 3;
-
-const EVERY = 6;
-
-const RUNS_PER_DAY = 4;
-
-const TOKYO_HOURS_OF_MEMORY_TIDY = Arr.makeBy(RUNS_PER_DAY, (index) => FIRST_HOUR + index * EVERY);
+const TOKYO_HOUR_OF_DAILY_CHECK = 14;
 
 const definition = (id: string): (typeof SCHEDULES)[number] =>
   pipe(
@@ -78,9 +72,9 @@ const views = toolValue("list_schedules").pipe(
 const tokyoHourOf = (at: number): number =>
   DateTime.makeUnsafe(at).pipe(DateTime.setZoneNamedUnsafe("Asia/Tokyo"), DateTime.getPart("hour"));
 
-const memoryTidy = definition(MEMORY_TIDY);
+const dailyCheck = definition(DAILY_CHECK);
 
-const nextSlot = Cron.next(Cron.parseUnsafe(memoryTidy.cron, memoryTidy.timezone)).getTime();
+const nextSlot = Cron.next(Cron.parseUnsafe(dailyCheck.cron, dailyCheck.timezone)).getTime();
 
 it.effect("一覧は定義をそのまま返し、すべての定義が次の実行時刻を持つ", () =>
   Effect.gen(function* listed() {
@@ -102,13 +96,13 @@ it.effect("次の実行時刻は、定義の時間帯で読んだ cron になる
     const found = yield* views;
     const next = pipe(
       found,
-      Arr.findFirst(({ id }) => id === MEMORY_TIDY),
+      Arr.findFirst(({ id }) => id === DAILY_CHECK),
       Option.flatMap(({ nextRun }) => Option.fromNullishOr(nextRun)),
       Option.map(tokyoHourOf),
       Option.getOrThrow,
     );
 
-    expect(TOKYO_HOURS_OF_MEMORY_TIDY).toContain(next);
+    expect(next).toBe(TOKYO_HOUR_OF_DAILY_CHECK);
   }),
 );
 
@@ -118,13 +112,13 @@ const dispatchAt = (at: number): Effect.Effect<unknown> =>
 it.effect("毎分の配りは、直近 10 分に時刻の来た枠を定義の指示文とともに渡す", () =>
   Effect.gen(function* dispatched() {
     yield* dispatchAt(nextSlot + MINUTE);
-    const mine = yield* queuedOf(MEMORY_TIDY);
+    const mine = yield* queuedOf(DAILY_CHECK);
 
-    expect(mine).toMatchObject([{ scheduleId: MEMORY_TIDY, slot: nextSlot, sender: "schedule" }]);
+    expect(mine).toMatchObject([{ scheduleId: DAILY_CHECK, slot: nextSlot, sender: "schedule" }]);
     expect(
       pipe(
         mine,
-        Arr.every(({ text }) => Str.includes(memoryTidy.prompt)(text)),
+        Arr.every(({ text }) => Str.includes(dailyCheck.prompt)(text)),
       ),
     ).toBe(true);
   }),
@@ -133,17 +127,17 @@ it.effect("毎分の配りは、直近 10 分に時刻の来た枠を定義の�
 const detailOf = (id: string): Effect.Effect<Option.Option<ScheduleDetail>> =>
   provided(scheduleDetail(id));
 
-const MEMORY_TIDY_TIMES = ["03:09", "09:09", "15:09", "21:09"];
+const DAILY_CHECK_TIMES = ["14:10"];
 
 const UPCOMING = 3;
 
 it.effect("詳細は、1 日の実行時刻と次の 3 回と、これまでの実行の記録を返す", () =>
   Effect.gen(function* detailed() {
     yield* dispatchAt(nextSlot + MINUTE);
-    const found = yield* detailOf(MEMORY_TIDY);
+    const found = yield* detailOf(DAILY_CHECK);
     const view = Option.getOrThrow(found);
 
-    expect(view.times).toStrictEqual(MEMORY_TIDY_TIMES);
+    expect(view.times).toStrictEqual(DAILY_CHECK_TIMES);
     expect(view.nextRuns).toHaveLength(UPCOMING);
     expect(view.runs).toMatchObject([{ slot: nextSlot }]);
     expect(view.lastRun).toMatchObject({ slot: nextSlot });
