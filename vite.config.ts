@@ -197,11 +197,6 @@ export default defineConfig({
       root: "skills",
       skills: ["typescript-discriminated-unions", "typescript-variables"],
     },
-    "nanaism/yomiyasu": {
-      commit: "3979c750b5e1fe9892bd47bb354f0fb51d534ff2",
-      root: "skills",
-      skills: ["yomiyasu"],
-    },
     "obra/superpowers": {
       commit: "22f0b463e7a5e579904dd6211a520321035526f7",
       root: "skills",
