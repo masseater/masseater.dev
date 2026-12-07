@@ -39,5 +39,6 @@ export default defineConfig({
   plugins: [lapse()],
   test: {
     include: ["src/**/*.test.ts"],
+    isolate: false,
   },
 });
