@@ -1,6 +1,6 @@
-import { Command } from "@effect/ui";
 import { Boolean as Bool, Option, pipe } from "effect";
 import { AsyncResult } from "effect/reactivity";
+import { Command } from "effect/ui";
 
 import { barsToSeconds, totalBars } from "#/entities/project/index.ts";
 import {

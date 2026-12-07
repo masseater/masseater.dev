@@ -9,13 +9,10 @@
   },
   "exports": {
     ".": "./src/app/index.ts",
-    "./site-client": "./src/app/site-client.ts",
     "./site.css": "./src/app/site.css",
     "./sources.css": "./src/app/sources.css"
   },
   "dependencies": {
-    "@effect/ui": "catalog:",
-    "@effect/ui-kit": "catalog:",
     "@fontsource-variable/roboto-flex": "catalog:",
     "@paper-design/shaders": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",

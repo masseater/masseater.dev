@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Boolean as Bool, Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { danmakuLanes } from "#/pages/home/lib/danmaku.ts";
 import type { Comment, Lane } from "#/pages/home/lib/danmaku.ts";

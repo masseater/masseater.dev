@@ -1,4 +1,3 @@
-import type { Html } from "@effect/ui/html";
 import {
   Button,
   ColumnHeadings,
@@ -11,6 +10,7 @@ import type { ColumnHeading, HtmlElement } from "@masseater.dev/effect-ui";
 import { buttonVariants } from "@r_masseater/masseater-utils/ui/button-variants";
 import { Array as Arr, Option, Struct, pipe } from "effect";
 import type { AsyncResult } from "effect/reactivity";
+import type { Html } from "effect/ui/html";
 
 import { MoneyLink, SIGNED_YEN } from "#/entities/money/index.ts";
 import type {

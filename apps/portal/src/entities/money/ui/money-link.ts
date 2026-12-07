@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/shared/routes/index.ts";
 import type { MoneySearchValue } from "#/shared/routes/index.ts";

@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 
 import { SIGNED_YEN, YEN } from "#/entities/money/index.ts";
 import type { OverviewValue } from "#/entities/money/index.ts";

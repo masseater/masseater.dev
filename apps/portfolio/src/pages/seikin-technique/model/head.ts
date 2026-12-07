@@ -13,9 +13,17 @@ const descriptionOf = (technique: Technique): string =>
   );
 
 /** @stability experimental */
+export const techniqueSummary = (
+  technique: Technique,
+): Readonly<{
+  title: string;
+  description: string;
+}> => ({ title: `${technique.name}をセイキンダンスで`, description: descriptionOf(technique) });
+
+/** @stability experimental */
 export const techniqueHead = (technique: Technique): PageHead =>
   seo({
-    title: pageTitle(`${technique.name}をセイキンダンスで`),
+    title: pageTitle(techniqueSummary(technique).title),
     description: descriptionOf(technique),
     path: techniquePath(technique.slug),
     type: "article",

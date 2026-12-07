@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import type { TileList } from "#/entities/mosaic/index.ts";
 import { hasQuery, searchTiles } from "#/features/search-tiles/lib/search.ts";

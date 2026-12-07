@@ -17,8 +17,6 @@
     "@better-auth/mcp": "catalog:",
     "@better-auth/oauth-provider": "catalog:",
     "@better-auth/passkey": "catalog:",
-    "@effect/ui": "catalog:",
-    "@effect/ui-kit": "catalog:",
     "@masseater.dev/effect-ui": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",
     "better-auth": "catalog:stack",

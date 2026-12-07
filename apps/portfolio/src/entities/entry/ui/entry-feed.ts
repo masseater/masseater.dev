@@ -1,7 +1,7 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { entryPath } from "#/entities/entry/model/entry.ts";
 import type { Entry } from "#/entities/entry/model/entry.ts";

@@ -1,7 +1,7 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import type { TaskEntry } from "#/entities/benchmark/model/ranking.ts";
 import {
@@ -126,8 +126,8 @@ const markOf = <Msg>({
     capAt({ html, x: column, y: bottom }),
     html.svg
       .attrs({ x: column, y: percentOf(y), overflow: "visible" })
-      .on("mouseenter", hover.onEnter(point.key))
-      .on("mouseleave", hover.onLeave)
+      .on("pointerenter", hover.onEnter(point.key))
+      .on("pointerleave", hover.onLeave)
       .children(
         ...leaderOf({ html, point }),
         html.circle.attr("r", HIT_RADIUS).attrs({ cx: CENTER, cy: CENTER, fill: "transparent" }),

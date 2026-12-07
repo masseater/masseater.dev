@@ -1,7 +1,7 @@
-import { Component } from "@effect/ui";
-import { Story } from "@effect/ui/testing";
 import { expect, it } from "@effect/vitest";
 import { Effect } from "effect";
+import { Component } from "effect/ui";
+import { Story } from "effect/ui/testing";
 
 import { NembrookMessage } from "#/app/model/messages.ts";
 import { project, work } from "#/entities/project/index.test.support.ts";

@@ -1,6 +1,6 @@
-import { HtmlLocator, HtmlScene } from "@effect/ui/html/testing";
 import { assert, it } from "@effect/vitest";
 import { Array as Arr, Effect, Option, pipe } from "effect";
+import { HtmlLocator, HtmlScene } from "effect/ui/html/testing";
 
 import { AnswerConsent } from "./answer-consent.ts";
 import { ConsentPromptMessage } from "./consent-prompt-message.ts";

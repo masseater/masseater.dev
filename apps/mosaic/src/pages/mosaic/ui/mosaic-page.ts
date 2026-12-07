@@ -1,6 +1,6 @@
-import { Command, Component, Router } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { Option, Predicate, Schema } from "effect";
+import { Command, Component, Router } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { LoadTiles, LoadVisit, ViewerRequest, mosaicTitle } from "#/entities/mosaic/index.ts";
 import { AppRoute, MosaicRoute } from "#/shared/config/index.ts";

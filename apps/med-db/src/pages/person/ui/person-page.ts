@@ -1,6 +1,6 @@
-import { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
+import { Html } from "effect/ui/html";
 
 import { foundHead, personMeta } from "#/entities/catalog/index.ts";
 import type { PersonDetail } from "#/entities/catalog/index.ts";

@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import type { Direction } from "#/widgets/site-nav/model/direction.ts";
 import { socialLinks } from "#/widgets/site-nav/model/social-links.ts";

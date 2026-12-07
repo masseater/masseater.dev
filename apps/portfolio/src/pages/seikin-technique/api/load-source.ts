@@ -1,5 +1,5 @@
-import { Query } from "@effect/ui";
 import { Effect, Option, Schema } from "effect";
+import { Query } from "effect/ui";
 
 import { effectLoader } from "#/features/dance-stage/index.ts";
 

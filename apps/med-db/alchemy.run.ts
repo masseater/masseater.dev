@@ -1,7 +1,7 @@
-import { D1, R2, Website } from "@alchemy.run/cloudflare";
+import { D1, R2 } from "@alchemy.run/cloudflare";
 import { JAPAN_BUCKET_HINT, JAPAN_DATABASE_HINT } from "@masseater.dev/cloudflare-account/japan";
 import { sampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
-import { compatibility } from "@masseater.dev/plover/stack";
+import { website } from "@masseater.dev/plover/stack";
 import { RemovalPolicy, Stack } from "alchemy";
 import { map } from "alchemy/Output";
 import { Effect } from "effect";
@@ -22,13 +22,10 @@ export default Stack(
       locationHint: JAPAN_BUCKET_HINT,
       domains: [],
     }).pipe(RemovalPolicy.protect());
-    const { url } = yield* Website.Vite("Web", {
-      compatibility: { date: compatibility.date, flags: [...compatibility.flags] },
+    const { url } = yield* website("Web", {
       limits: { cpuMs: 1000 },
-      logpush: true,
       domain: released.bucketName.pipe(map(() => SITE_HOST)),
       workersDev: false,
-      assets: { notFoundHandling: "404-page" },
     });
     yield* requireAppPrefix;
     return { url };

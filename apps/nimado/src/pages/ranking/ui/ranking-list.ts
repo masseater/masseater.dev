@@ -1,8 +1,8 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { SongDetail } from "@masseater.dev/nimado";
 import { Array as Arr, pipe } from "effect";
 import type { Option } from "effect";
+import type { Html } from "effect/ui/html";
 
 import type { Ranked, RankingSearch } from "#/entities/ranking/index.ts";
 import { SongRows } from "#/features/expand-song/index.ts";

@@ -1,5 +1,3 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import {
   HEADING_MARK_CLASS,
   headingCountVariants,
@@ -7,6 +5,8 @@ import {
 } from "@r_masseater/masseater-utils/ui/heading-class";
 import type { HeadingVariant } from "@r_masseater/masseater-utils/ui/heading-class";
 import { Option, pipe } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import type { HtmlElement } from "#/shared/lib/element-types.ts";
 

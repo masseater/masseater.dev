@@ -1,8 +1,8 @@
-import { Command } from "@effect/ui";
-import type { Component } from "@effect/ui";
-import { Html, HtmlCommand } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Function, Option, pipe } from "effect";
+import { Command } from "effect/ui";
+import type { Component } from "effect/ui";
+import { Html, HtmlCommand } from "effect/ui/html";
 
 import { tabAfterKey } from "#/features/run-playground/model/tabs.ts";
 import type { SourceTabValue } from "#/features/run-playground/model/tabs.ts";
@@ -58,7 +58,7 @@ const TabButton = <Msg>({
     .id(html.id("source-tab", name))
     .attr("type", "button")
     .attr("role", "tab")
-    .attr("aria-selected", String(tab === name))
+    .attr("aria-selected", `${tab === name}`)
     .attr("tabindex", tabIndexOf(tab === name))
     .class(
       "text-muted-foreground aria-selected:border-primary aria-selected:text-foreground -mb-px border-b-2 border-transparent px-3 py-2 font-mono text-xs",

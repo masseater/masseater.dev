@@ -10,8 +10,6 @@
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
     "@digital-go-jp/tailwind-theme-plugin": "catalog:",
-    "@effect/ui": "catalog:",
-    "@effect/ui-kit": "catalog:",
     "@fontsource-variable/noto-sans-jp": "catalog:",
     "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/plover": "workspace:*",

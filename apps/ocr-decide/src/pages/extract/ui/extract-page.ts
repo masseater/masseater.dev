@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { Option, Schema } from "effect";
+import { UiSchema } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { DIRECT, PictureSchema } from "#/entities/extraction/index.ts";
 import { WayField } from "#/features/choose-way/index.ts";

@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Option } from "effect";
+import type { Html } from "effect/ui/html";
 
 const STAR = "☆";
 
@@ -17,7 +17,7 @@ export const EntryStars = <Msg>({
     .class(
       "text-foreground/70 font-display flex items-center gap-1 text-xs tabular-nums aria-hidden:invisible",
     )
-    .attr("aria-hidden", String(Option.isNone(count)))
+    .attr("aria-hidden", `${Option.isNone(count)}`)
     .children(
       html.span.attr("aria-hidden", "true").children(STAR),
       html.span.class("sr-only").children(STAR_LABEL),

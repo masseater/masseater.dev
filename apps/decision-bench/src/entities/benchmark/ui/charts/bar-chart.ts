@@ -1,7 +1,7 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { pointsOf, toPercentPoints } from "#/entities/benchmark/lib/format.ts";
 import {
@@ -146,8 +146,8 @@ const row = <Msg>({
   });
   return html.g
     .key(point.key)
-    .on("mouseenter", hover.onEnter(point.key))
-    .on("mouseleave", hover.onLeave)
+    .on("pointerenter", hover.onEnter(point.key))
+    .on("pointerleave", hover.onLeave)
     .children(
       html.rect.class("fill-muted").attrs({
         x: String(ORIGIN),

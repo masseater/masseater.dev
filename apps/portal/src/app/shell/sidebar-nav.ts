@@ -1,9 +1,9 @@
-import type { View } from "@effect/ui";
-import { Tooltip } from "@effect/ui-kit";
-import type { Html } from "@effect/ui/html";
 import { Icon, RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
+import { Tooltip } from "effect/ui/kit";
 
 import { SITE_NAME } from "#/shared/config/index.ts";
 import { AppRoute, NAV_GROUPS, TOP_GROUP, isActive } from "#/shared/routes/index.ts";

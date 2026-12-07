@@ -1,9 +1,9 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { Icon } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { ViewNode } from "@masseater.dev/watashi-protocol";
 import { Array as Arr, Match, Option, pipe } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 import { ChevronRight } from "lucide";
 
 type PointNode = Extract<ViewNode, Readonly<{ type: "Point" }>>;

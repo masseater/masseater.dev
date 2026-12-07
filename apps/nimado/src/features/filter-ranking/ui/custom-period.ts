@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Order } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { TEXT, customRange } from "#/entities/ranking/index.ts";
 import type { RankingSearch } from "#/entities/ranking/index.ts";

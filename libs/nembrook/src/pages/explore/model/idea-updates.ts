@@ -1,5 +1,5 @@
-import { Command } from "@effect/ui";
 import { Option, String as Str } from "effect";
+import { Command } from "effect/ui";
 
 import { addIdea, removeIdea } from "#/entities/project/index.ts";
 import { SendRequest } from "#/features/ask-claude/index.ts";

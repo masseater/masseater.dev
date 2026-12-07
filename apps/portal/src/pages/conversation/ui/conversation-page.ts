@@ -1,7 +1,7 @@
-import { Html } from "@effect/ui/html";
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
+import { Html } from "effect/ui/html";
 
 import { ReadConversation } from "#/entities/watashi/index.ts";
 import type { ConversationValue, UtteranceValue } from "#/entities/watashi/index.ts";

@@ -1,6 +1,6 @@
-import { Html, HtmlServer } from "@effect/ui/html";
 import { evaluate } from "@mdx-js/mdx";
 import { Effect, Predicate, Schema, String as Str, pipe } from "effect";
+import { Html, HtmlServer } from "effect/ui/html";
 import { VFile } from "vfile";
 import { expect, test } from "vite-plus/test";
 

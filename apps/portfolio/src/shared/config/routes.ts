@@ -1,5 +1,5 @@
-import { Route } from "@effect/ui";
 import { Schema } from "effect";
+import { Route } from "effect/ui";
 
 const Tag = Schema.optional(Schema.String);
 
@@ -16,7 +16,7 @@ export const AppRoute = Route.union({
   Entry: Route.make("/:category/:slug", {
     params: { category: Schema.String, slug: Schema.String },
   }),
-  NotFound: Route.make("/404"),
+  NotFound: Route.make("/*"),
 });
 
 /** @stability experimental */

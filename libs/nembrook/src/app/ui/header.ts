@@ -132,7 +132,7 @@ const TabButton = (
   html.button
     .key(tab)
     .class("tab", current === tab && "on")
-    .attrs({ type: "button", "aria-current": String(current === tab) })
+    .attrs({ type: "button", "aria-current": `${current === tab}` })
     .on("click", NembrookMessage.ClickedTab({ tab }))
     .children(html.i(String(index + NEXT)), NAMES[tab]);
 

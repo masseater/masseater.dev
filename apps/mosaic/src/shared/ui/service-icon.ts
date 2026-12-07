@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { SvgIconElement } from "@masseater.dev/effect-ui";
 import { Option, Record } from "effect";
+import type { Html } from "effect/ui/html";
 import { siNiconico, siYoutube } from "simple-icons";
 import type { SimpleIcon } from "simple-icons";
 

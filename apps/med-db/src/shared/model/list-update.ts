@@ -1,4 +1,4 @@
-import type { Command, Component } from "@effect/ui";
+import type { Command, Component } from "effect/ui";
 
 import { REVEAL_STEP, revealMore } from "#/shared/lib/revealed.ts";
 import type { AppRouteType } from "#/shared/routes/index.ts";

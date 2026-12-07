@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Tile } from "@thumb-mosaic/mosaic";
 import { Array, Order, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { CreditItem } from "./credit-item.ts";
 

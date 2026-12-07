@@ -1,6 +1,6 @@
-import { Component } from "@effect/ui";
 import { Effect } from "effect";
 import type { Scope } from "effect";
+import { Component } from "effect/ui";
 
 /** @stability experimental */
 export const untilUnmount = <Requirements>(

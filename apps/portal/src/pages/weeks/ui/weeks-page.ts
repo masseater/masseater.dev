@@ -1,9 +1,9 @@
-import type { View } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { Button } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { ViewNode } from "@masseater.dev/watashi-protocol";
 import { Array as Arr, Option, Schema, pipe } from "effect";
+import type { View } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { ReadWeeks, ViewNodes } from "#/entities/watashi/index.ts";
 import type { MemoValue } from "#/entities/watashi/index.ts";

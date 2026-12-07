@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html";
 import { Redacted } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { Input } from "./input.ts";
 import type { InputElement } from "./input.ts";

@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 
 import { VIDEO_KIND_LABEL } from "#/entities/video/lib/video-kind.ts";
 import type { VideoKind } from "#/entities/video/lib/video-kind.ts";

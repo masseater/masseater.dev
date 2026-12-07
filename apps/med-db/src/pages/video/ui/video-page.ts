@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
+import { UiSchema } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { foundHead, videoMeta } from "#/entities/catalog/index.ts";
 import { ReadVideo } from "#/features/read-catalog/index.ts";

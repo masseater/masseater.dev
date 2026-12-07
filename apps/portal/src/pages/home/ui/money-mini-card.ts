@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { MonthBars, hasMovement, monthLines } from "#/entities/money/index.ts";
 import type { MonthTotalValue } from "#/entities/money/index.ts";

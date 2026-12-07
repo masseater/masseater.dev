@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Boolean as Bool, Predicate, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { SITE_NAME } from "#/shared/config/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
@@ -58,7 +58,10 @@ const navLink = <Msg>(
     .class(LINK, Bool.match(active, { onTrue: () => ACTIVE, onFalse: () => "" }))
     .attrs({
       href: item.href,
-      "aria-current": Bool.match(active, { onTrue: () => "page", onFalse: () => "false" }),
+      "aria-current": Bool.match(active, {
+        onTrue: () => "page" as const,
+        onFalse: () => "false" as const,
+      }),
     })
     .children(item.label);
 

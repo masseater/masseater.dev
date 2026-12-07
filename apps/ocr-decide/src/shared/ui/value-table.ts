@@ -1,4 +1,3 @@
-import type { Html } from "@effect/ui/html";
 import {
   Table,
   TableBody,
@@ -10,6 +9,7 @@ import {
 } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 /** @stability experimental */
 export interface Column<Row> {

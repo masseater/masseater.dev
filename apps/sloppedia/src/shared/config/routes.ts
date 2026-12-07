@@ -1,6 +1,6 @@
-import { Route } from "@effect/ui";
 import { groupOf } from "@r_masseater/masseater-utils/text";
 import { Array as Arr, Option, Record as Rec, Schema, pipe } from "effect";
+import { Route } from "effect/ui";
 
 const FILE = /^\/content\/(?<slug>.+)\.md$/u;
 

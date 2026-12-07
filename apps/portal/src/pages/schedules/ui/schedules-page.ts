@@ -1,5 +1,3 @@
-import type { View } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import {
   ColumnHeadings,
   RouteLink,
@@ -11,6 +9,8 @@ import {
 import type { ColumnHeading, HtmlElement } from "@masseater.dev/effect-ui";
 import type { ScheduleRun, ScheduleView } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Option, Schema, pipe } from "effect";
+import type { View } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import {
   ReadSchedules,

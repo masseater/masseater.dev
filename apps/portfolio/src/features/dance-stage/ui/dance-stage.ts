@@ -1,9 +1,9 @@
-import { Mount } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { untilUnmount } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Effect, Option, Schema } from "effect";
 import { constVoid } from "effect/Function";
+import { Mount } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { parseEffect } from "#/entities/dance-effect/index.ts";
 import { startStage } from "#/features/dance-stage/lib/stage.ts";

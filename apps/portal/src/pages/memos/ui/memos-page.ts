@@ -1,7 +1,7 @@
-import { Html } from "@effect/ui/html";
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, Predicate, Schema, pipe } from "effect";
+import { Html } from "effect/ui/html";
 
 import { MemoRow, ReadMemoProjects, ReadMemos } from "#/entities/watashi/index.ts";
 import type { MemoValue, ProjectValue } from "#/entities/watashi/index.ts";

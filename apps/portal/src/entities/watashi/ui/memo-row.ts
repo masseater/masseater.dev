@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import type { MemoValue } from "#/entities/watashi/model/memo.ts";
 import { shownTime } from "#/shared/model/index.ts";

@@ -1,9 +1,9 @@
-import { Input as KitInput } from "@effect/ui-kit";
-import type { InputElement, InputProps } from "@effect/ui-kit";
 import { INPUT_CLASS } from "@r_masseater/masseater-utils/ui/input-class";
+import { Input as KitInput } from "effect/ui/kit";
+import type { InputElement, InputProps } from "effect/ui/kit";
 
 /** @stability experimental */
-export type { InputElement } from "@effect/ui-kit";
+export type { InputElement } from "effect/ui/kit";
 
 /** @stability experimental */
 export type InputOptions<Msg> = Readonly<{

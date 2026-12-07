@@ -1,5 +1,5 @@
 import { Website } from "@alchemy.run/cloudflare";
-import { compatibility } from "@masseater.dev/plover/stack";
+import { website } from "@masseater.dev/plover/stack";
 import { Effect } from "effect";
 
 const ZONE = "masseater.dev";
@@ -37,10 +37,8 @@ export const ploverPathSite = Effect.fn("ploverPathSite")(function* ploverPathSi
   basePath: string,
   worker: string = PLOVER_WORKER,
 ) {
-  return yield* Website.Vite(worker, {
-    compatibility: { date: compatibility.date, flags: [...compatibility.flags] },
+  return yield* website(worker, {
     limits: { cpuMs: PLOVER_CPU_MS },
-    logpush: true,
     routes: routesUnder(basePath),
     workersDev: false,
   });

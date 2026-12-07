@@ -1,4 +1,3 @@
-import type { Html } from "@effect/ui/html";
 import {
   ColumnHeadings,
   Table,
@@ -9,6 +8,7 @@ import {
 } from "@masseater.dev/effect-ui";
 import type { ColumnHeading, HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { SIGNED_YEN, YEN } from "#/entities/money/index.ts";
 import type { MonthTotalValue } from "#/entities/money/index.ts";

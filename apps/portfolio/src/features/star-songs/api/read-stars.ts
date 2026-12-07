@@ -1,7 +1,7 @@
-import { Query } from "@effect/ui";
 import { withHttpClient } from "@masseater.dev/effect-ui";
 import { Effect } from "effect";
 import type { HttpClient } from "effect/http";
+import { Query } from "effect/ui";
 
 import { StarsSchema } from "#/features/star-songs/model/star-state.ts";
 import type { StarState } from "#/features/star-songs/model/star-state.ts";

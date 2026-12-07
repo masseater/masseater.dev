@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { ScheduleRun } from "@masseater.dev/portal-protocol";
 import { Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { RUN_LABELS, stateOf } from "#/entities/schedule/model/runs.ts";
 

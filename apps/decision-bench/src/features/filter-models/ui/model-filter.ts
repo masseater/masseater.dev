@@ -1,10 +1,10 @@
-import type { View } from "@effect/ui";
-import { makeToggleGroup } from "@effect/ui-kit";
-import type { Html } from "@effect/ui/html";
 import { Icon, Input } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { buttonVariants } from "@r_masseater/masseater-utils/ui/button-variants";
 import { Array as Arr, Option, pipe } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
+import { makeToggleGroup } from "effect/ui/kit";
 import { Search } from "lucide";
 
 import { summary } from "#/entities/benchmark/index.ts";

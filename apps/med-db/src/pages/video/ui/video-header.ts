@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { buttonVariants } from "@r_masseater/masseater-utils/ui/button-variants";
 import { Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import type { VideoDetail } from "#/entities/catalog/index.ts";
 import { KindBadge, embedUrl, watchUrl } from "#/entities/video/index.ts";

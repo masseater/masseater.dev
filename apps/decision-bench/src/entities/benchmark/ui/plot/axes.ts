@@ -1,6 +1,6 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { Array as Arr, pipe } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { AXIS_FONT, GRID_COLOR } from "./chart-style.ts";
 import { percentOf } from "./scale.ts";

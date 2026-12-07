@@ -1,8 +1,8 @@
-import { Component } from "@effect/ui";
-import type { View } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { ApiKeyInput, Button, Icon } from "@masseater.dev/effect-ui";
 import { Option } from "effect";
+import { Component } from "effect/ui";
+import type { View } from "effect/ui";
+import { Html } from "effect/ui/html";
 import { CircleX } from "lucide";
 
 import { RunExtract } from "#/features/run-extract/api/run-extract.ts";

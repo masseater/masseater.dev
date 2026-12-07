@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 
 import { excerpt, pageUrl } from "#/entities/slide/model/slides.ts";
 import type { HitValue } from "#/entities/slide/model/slides.ts";

@@ -1,7 +1,7 @@
-import { Component } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { Button } from "@masseater.dev/effect-ui";
 import { Schema } from "effect";
+import { Component } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { PasskeyKind, PasskeyPanelMessage } from "./passkey-panel-message.ts";
 import { StartPasskey } from "./start-passkey.ts";

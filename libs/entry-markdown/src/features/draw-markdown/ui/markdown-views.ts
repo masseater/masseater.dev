@@ -1,7 +1,7 @@
-import { UiSchema } from "@effect/ui";
-import { PreviewCard } from "@effect/ui-kit";
-import { Html } from "@effect/ui/html";
 import { Option, Schema, pipe } from "effect";
+import { UiSchema } from "effect/ui";
+import { Html } from "effect/ui/html";
+import { PreviewCard } from "effect/ui/kit";
 
 import { drawChildren } from "./jsx-runtime.ts";
 import type { Child, Component } from "./jsx-runtime.ts";
@@ -13,7 +13,7 @@ export type Children = Readonly<{ children?: Child }>;
 export type FootnoteProps = Children & Readonly<{ href: string; id: string; label: string }>;
 
 /** @stability experimental */
-export type ImageProps = Readonly<{ src: string; alt: string }>;
+export type ImageProps = Readonly<{ src: string; alt: string; width?: number; height?: number }>;
 
 /** @stability experimental */
 export type TableProps = Children & Readonly<{ "aria-labelledby"?: string }>;
@@ -92,9 +92,22 @@ const FootnoteRef: Component<FootnoteProps> =
     }),
   ];
 
-const LazyImage: Component<ImageProps> =
-  ({ src, alt }) =>
-  (html) => [html.img.attrs({ src, alt, loading: "lazy", decoding: "async" })];
+const sizeOf = ({ width, height }: ImageProps): Readonly<Record<string, string>> =>
+  pipe(
+    Option.all({ width: Option.fromUndefinedOr(width), height: Option.fromUndefinedOr(height) }),
+    Option.map((size) => ({ width: String(size.width), height: String(size.height) })),
+    Option.getOrElse(() => ({})),
+  );
+
+const LazyImage: Component<ImageProps> = (image) => (html) => [
+  html.img.attrs({
+    src: image.src,
+    alt: image.alt,
+    loading: "lazy",
+    decoding: "async",
+    ...sizeOf(image),
+  }),
+];
 
 const ScrollTable: Component<TableProps> =
   ({ children, "aria-labelledby": labelledBy }) =>

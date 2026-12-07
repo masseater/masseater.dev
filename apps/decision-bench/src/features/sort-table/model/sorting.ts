@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui";
 import { Array as Arr, Order, Schema, pipe } from "effect";
+import { UiSchema } from "effect/ui";
 
 export type SortDirection = "asc" | "desc" | "none";
 

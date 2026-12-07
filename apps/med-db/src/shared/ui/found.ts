@@ -1,7 +1,7 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { Option } from "effect";
 import type { AsyncResult } from "effect/reactivity";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { Loaded } from "./loaded.ts";
 import { Missing } from "./missing.ts";
