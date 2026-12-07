@@ -5,6 +5,12 @@ export { page } from "#/shared/ui/page.ts";
 /** @stability experimental */
 export type { PageOptions } from "#/shared/ui/page.ts";
 /** @stability experimental */
+export { layout } from "#/shared/ui/layout.ts";
+/** @stability experimental */
+export { plain } from "#/shared/ui/plain.ts";
+/** @stability experimental */
+export type { LayoutParts } from "#/shared/ui/layout.ts";
+/** @stability experimental */
 export type {
   App,
   AppServices,

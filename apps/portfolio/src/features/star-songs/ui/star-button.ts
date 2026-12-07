@@ -1,5 +1,5 @@
+import { settled } from "@masseater.dev/plover";
 import { Option, Schema, pipe } from "effect";
-import { AsyncResult } from "effect/reactivity";
 import { Command, Component, UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
 
@@ -98,11 +98,7 @@ const StarButtonNoDeps = Html.component({
     Failed: (step, { current }) => step.set({ override: Option.some(current) }),
   },
   view: (html, { override }) => {
-    const fetched = AsyncResult.match(html.queries.stars, {
-      onInitial: Option.none<StarState>,
-      onFailure: Option.none<StarState>,
-      onSuccess: ({ value }) => Option.some(value),
-    });
+    const fetched = settled(html.queries.stars);
     const face = override.pipe(
       Option.orElse(() => fetched),
       faceOf,

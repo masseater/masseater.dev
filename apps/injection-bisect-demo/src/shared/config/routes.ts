@@ -6,6 +6,3 @@ export const AppRoute = Route.union({
   Why: Route.make("/why"),
   Unknown: Route.make("/*"),
 });
-
-/** @stability experimental */
-export type AppRouteType = typeof AppRoute.Type;

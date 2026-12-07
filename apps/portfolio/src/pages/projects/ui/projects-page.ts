@@ -1,5 +1,6 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { Array as Arr, Option, pipe } from "effect";
+import { plain } from "@masseater.dev/plover";
+import { Array as Arr, Option, Schema, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { entryPath } from "#/entities/entry/index.ts";
@@ -63,8 +64,7 @@ const ProjectItem = <Msg>({
     .children(name, body);
 };
 
-/** @stability experimental */
-export const ProjectsPage = <Msg>({
+const projectsView = <Msg>({
   html,
   tag,
 }: Readonly<{ html: Html.H<Msg>; tag: Option.Option<string> }>): HtmlElement<Msg, "div"> => {
@@ -84,3 +84,10 @@ export const ProjectsPage = <Msg>({
         .children(items),
     );
 };
+
+/** @stability experimental */
+export const ProjectsPage = plain(
+  "ProjectsPage",
+  Schema.Struct({ tag: Schema.optional(Schema.String) }),
+  (html, { tag }) => projectsView({ html, tag: Option.fromUndefinedOr(tag) }),
+);

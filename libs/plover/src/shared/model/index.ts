@@ -5,7 +5,6 @@ export type {
   AnyApp,
   App,
   AppServices,
-  CatchAllTag,
   Definition,
   ErrorView,
   Failing,
@@ -28,3 +27,5 @@ export type {
 export { Listing } from "./listing.ts";
 /** @internal */
 export { PageTypeId } from "./app.ts";
+/** @internal */
+export type { PageTable, Tagged } from "./app.ts";

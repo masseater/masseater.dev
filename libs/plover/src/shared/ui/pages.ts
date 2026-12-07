@@ -2,7 +2,7 @@ import { Option } from "effect";
 
 import type { App, Definition, PageRoutes, WithNotFound } from "#/shared/model/index.ts";
 
-import { contentOf, headOf, prefetchOf } from "./root.ts";
+import { contentOf, headOf, missingOf, prefetchOf } from "./root.ts";
 import { shellOf } from "./shell.ts";
 
 /** @stability experimental */
@@ -28,6 +28,7 @@ export const pages = <Routes extends PageRoutes>(
     routes,
     site,
     headOf: page,
+    missing: missingOf(map),
     visibility,
   };
 };

@@ -72,7 +72,8 @@ export const Examples = Schema.Record(Schema.String, Example);
 export const ExamplesFile = Schema.fromJsonString(Examples, INDENT);
 
 type StepValue = typeof Step.Type;
-type ImageInfoValue = typeof ImageInfo.Type;
+/** @internal */
+export type ImageInfoValue = typeof ImageInfo.Type;
 export type ExampleValue = typeof Example.Type;
 export type Licensed = Omit<ExampleValue, "title">;
 
@@ -206,40 +207,44 @@ const licensedOf = (info: ImageInfoValue): Option.Option<Licensed> => {
   );
 };
 
-const filesOfPage = ({
-  query: found,
-}: typeof Commons.Type): readonly (readonly [string, Licensed])[] => {
-  const result = Option.fromUndefinedOr(found);
-  const origin = originOf(
-    pipe(
-      result,
-      Option.map(({ normalized }) => listOf(normalized)),
-      Option.getOrElse(() => []),
-    ),
-  );
-  const pages = pipe(
-    result,
-    Option.map(({ pages: listed }) => listOf(listed)),
-    Option.getOrElse(() => []),
-  );
-  return pipe(
-    pages,
-    Arr.flatMap(({ title, imageinfo }) =>
+const infosOfPage =
+  <Value>(read: (info: ImageInfoValue) => Option.Option<Value>) =>
+  ({ query: found }: typeof Commons.Type): readonly (readonly [string, Value])[] => {
+    const result = Option.fromUndefinedOr(found);
+    const origin = originOf(
       pipe(
-        Arr.head(listOf(imageinfo)),
-        Option.flatMap(licensedOf),
-        Option.map((licensed) => {
-          const name = Str.slice(FILE_PREFIX.length)(origin(title));
-          return [underscored(name), licensed] as const;
-        }),
-        Option.toArray,
+        result,
+        Option.map(({ normalized }) => listOf(normalized)),
+        Option.getOrElse(() => []),
       ),
-    ),
-  );
-};
+    );
+    const pages = pipe(
+      result,
+      Option.map(({ pages: listed }) => listOf(listed)),
+      Option.getOrElse(() => []),
+    );
+    return pipe(
+      pages,
+      Arr.flatMap(({ title, imageinfo }) =>
+        pipe(
+          Arr.head(listOf(imageinfo)),
+          Option.flatMap(read),
+          Option.map((value) => {
+            const name = Str.slice(FILE_PREFIX.length)(origin(title));
+            return [underscored(name), value] as const;
+          }),
+          Option.toArray,
+        ),
+      ),
+    );
+  };
 
 /** @internal */
-export const commons = Effect.fn("commons")(function* commons(files: readonly string[]) {
+export const commonsInfos = Effect.fn("commonsInfos")(function* commonsInfos<Value>(
+  files: readonly string[],
+  params: Readonly<Record<string, string>>,
+  read: (info: ImageInfoValue) => Option.Option<Value>,
+) {
   const pages = yield* Effect.forEach(
     Arr.chunksOf(files, BATCH),
     (batch) => {
@@ -248,14 +253,13 @@ export const commons = Effect.fn("commons")(function* commons(files: readonly st
         Arr.map((name) => `${FILE_PREFIX}${name}`),
         Arr.join("|"),
       );
-      return query(Commons, "commons.wikimedia.org", {
-        prop: "imageinfo",
-        iiprop: "url|extmetadata",
-        iiurlwidth: THUMB_WIDTH,
-        titles,
-      });
+      return query(Commons, "commons.wikimedia.org", { prop: "imageinfo", ...params, titles });
     },
     { concurrency: 1 },
   );
-  return pipe(pages, Arr.flatMap(filesOfPage), Rec.fromEntries);
+  return pipe(pages, Arr.flatMap(infosOfPage(read)), Rec.fromEntries);
 });
+
+/** @internal */
+export const commons = (files: readonly string[]): ReturnType<typeof commonsInfos<Licensed>> =>
+  commonsInfos(files, { iiprop: "url|extmetadata", iiurlwidth: THUMB_WIDTH }, licensedOf);

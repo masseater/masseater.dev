@@ -1,9 +1,9 @@
-import { Website, Workers } from "@alchemy.run/cloudflare";
+import { Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
 import { ownerAccess } from "@masseater.dev/cloudflare-account/owner-access";
 import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { ownerStack } from "@masseater.dev/owner-stack";
-import { compatibility } from "@masseater.dev/plover/stack";
+import { website } from "@masseater.dev/plover/stack";
 import type {
   CredentialStatusRpc,
   MoneyPortalRpc,
@@ -55,11 +55,9 @@ const web = Effect.gen(function* web() {
     host: SITE_HOST,
     loopbackClients: false,
   });
-  return yield* Website.Vite("Web", {
-    compatibility: { date: compatibility.date, flags: [...compatibility.flags] },
+  return yield* website("Web", {
     limits: { cpuMs: 1100 },
     name: `${PREFIX}web`,
-    logpush: true,
     domain: SITE_HOST,
     workersDev: false,
     env: yield* upstreams,

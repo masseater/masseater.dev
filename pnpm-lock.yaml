@@ -729,9 +729,6 @@ catalogs:
     simple-statistics:
       specifier: 8.0.0
       version: 8.0.0
-    sitemap:
-      specifier: 10.0.0
-      version: 10.0.0
     spessasynth_core:
       specifier: 4.4.15
       version: 4.4.15
@@ -1738,6 +1735,9 @@ importers:
       '@masseater.dev/og-card':
         specifier: workspace:*
         version: link:../../libs/og-card
+      '@masseater.dev/plover':
+        specifier: workspace:*
+        version: link:../../libs/plover
       '@masseater.dev/sloppedia':
         specifier: workspace:*
         version: link:../../libs/sloppedia
@@ -1781,6 +1781,9 @@ importers:
       '@cloudflare/workers-types':
         specifier: 'catalog:'
         version: 5.20261201.1
+      '@effect/platform-node':
+        specifier: 'catalog:'
+        version: 4.2.1(effect@4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940))(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@effect/tsgo':
         specifier: catalog:stack
         version: 0.76.0
@@ -1790,12 +1793,6 @@ importers:
       '@masseater.dev/d1-test':
         specifier: workspace:*
         version: link:../../libs/d1-test
-      '@masseater.dev/plover':
-        specifier: workspace:*
-        version: link:../../libs/plover
-      '@masseater.dev/start-site':
-        specifier: workspace:*
-        version: link:../../infra/start-site
       '@r_masseater/intent-book':
         specifier: 'catalog:'
         version: 0.5.0(066bd8d241ebe165dfab5c733abfca37)
@@ -2615,31 +2612,6 @@ importers:
         specifier: 'catalog:'
         version: 1.18.0
 
-  infra/start-site:
-    dependencies:
-      '@effect/platform-node':
-        specifier: 'catalog:'
-        version: 4.2.1(effect@4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940))(redis@6.2.1(@opentelemetry/api@1.10.0))
-      '@r_masseater/masseater-utils':
-        specifier: 'catalog:'
-        version: 0.20.1(4821b629d85acdcc2dc6cbce984c10d4)
-      effect:
-        specifier: catalog:stack
-        version: 4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940)
-      sitemap:
-        specifier: 'catalog:'
-        version: 10.0.0
-    devDependencies:
-      '@effect/vitest':
-        specifier: 'catalog:'
-        version: 4.2.1(effect@4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940))(vitest@5.1.2)
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.11
-      vite-plus:
-        specifier: catalog:stack
-        version: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
-
   libs/bench-summary:
     dependencies:
       effect:
@@ -3243,9 +3215,6 @@ importers:
       '@effect/platform-node':
         specifier: 'catalog:'
         version: 4.2.1(effect@4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940))(redis@6.2.1(@opentelemetry/api@1.10.0))
-      '@masseater.dev/effect-ui':
-        specifier: workspace:*
-        version: link:../effect-ui
       '@opentelemetry/api':
         specifier: 'catalog:'
         version: 1.10.0
@@ -9670,9 +9639,6 @@ packages:
   '@types/retry@0.12.0':
     resolution: {integrity: sha512-wWKOClTTiizcZhXnPY4wikVAwmdYHp8q6DmC+EJUzAMsycb7HB32Kh9RN4+0gExjmPmZSAQjgURXIGATPegAvA==}
 
-  '@types/sax@1.2.7':
-    resolution: {integrity: sha512-rO73L89PJxeYM3s3pPPjiPgVVcymqU490g0YO5n5By0k2Erzj6tay/4lr1CHAAU4JyOWd1rpQ8bCf6cZfHU96A==}
-
   '@types/seedrandom@3.0.8':
     resolution: {integrity: sha512-TY1eezMU2zH2ozQoAFAQFOPpvP15g+ZgSfTZt31AUUH/Rxtnz3H+A/Sv1Snw2/amp//omibc+AEkTaA8KUeOLQ==}
 
@@ -14030,11 +13996,6 @@ packages:
 
   sisteransi@1.0.5:
     resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
-
-  sitemap@10.0.0:
-    resolution: {integrity: sha512-KSjl4H4KBEnGX5KXgzInPAycdOFhwLar0EmksDcYn6NqW2O+zLiMGeV2THE6tpuv3LCVdv+6xsSo2SWLGaBDKw==}
-    engines: {node: '>=22.22.1', npm: '>=10.8.2'}
-    hasBin: true
 
   smol-toml@1.9.1:
     resolution: {integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==}
@@ -22019,10 +21980,6 @@ snapshots:
 
   '@types/retry@0.12.0': {}
 
-  '@types/sax@1.2.7':
-    dependencies:
-      '@types/node': 26.6.11
-
   '@types/seedrandom@3.0.8': {}
 
   '@types/set-cookie-parser@2.4.10':
@@ -26808,12 +26765,6 @@ snapshots:
       totalist: 3.0.1
 
   sisteransi@1.0.5: {}
-
-  sitemap@10.0.0:
-    dependencies:
-      '@types/node': 26.6.11
-      '@types/sax': 1.2.7
-      sax: 1.6.1
 
   smol-toml@1.9.1: {}
 

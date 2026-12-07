@@ -13,6 +13,7 @@ export type PageOptions<Shown, Props> = (Partial<Props> extends Props
   Readonly<{
     head: (route: Shown) => PageHead;
     key?: (route: Shown) => string;
+    found?: (route: Shown) => boolean;
     prefetch?: false;
   }>;
 
@@ -25,23 +26,6 @@ export type Served<Needed> = [Needed] extends [AppServices]
         AppServices
       >;
     }>;
-
-type AnyPage = Component.Component<
-  string,
-  unknown,
-  unknown,
-  unknown,
-  never,
-  AppServices,
-  Html.Elements
->;
-
-type LoosePage = Readonly<{
-  props?: (route: unknown) => unknown;
-  head: (route: unknown) => PageHead;
-  key?: (route: unknown) => string;
-  prefetch?: false;
-}>;
 
 const PAGE_KEY = "page";
 
@@ -78,7 +62,18 @@ export function page<
     >,
   options: PageOptions<NoInfer<Shown>, Props>,
 ): Page<Shown>;
-export function page(component: AnyPage, options: LoosePage): Page<unknown> {
+export function page(
+  component: Component.Component<
+    string,
+    unknown,
+    unknown,
+    unknown,
+    never,
+    AppServices,
+    Html.Elements
+  >,
+  options: PageOptions<unknown, unknown>,
+): Page<unknown> {
   const propsOf = (route: unknown): unknown =>
     Option.match(Option.fromUndefinedOr(options.props), {
       onNone: () => ({}),
@@ -89,8 +84,13 @@ export function page(component: AnyPage, options: LoosePage): Page<unknown> {
       onNone: () => PAGE_KEY,
       onSome: (key) => key(route),
     });
+  const found = (route: unknown): boolean =>
+    Option.match(Option.fromUndefinedOr(options.found), {
+      onNone: () => true,
+      onSome: (has) => has(route),
+    });
   const prefetched = (route: unknown): readonly Router.Page<AppServices>[] => {
-    if (options.prefetch === false) {
+    if (options.prefetch === false || !found(route)) {
       return NOTHING;
     }
     return [Router.page(component, propsOf(route))];
@@ -100,6 +100,7 @@ export function page(component: AnyPage, options: LoosePage): Page<unknown> {
     mount: (html, route, failing) =>
       component(html, { key: keyOf(route), props: propsOf(route), ...failing }),
     head: options.head,
+    found,
     prefetched,
   };
 }

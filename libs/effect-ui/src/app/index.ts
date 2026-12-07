@@ -29,8 +29,6 @@ export { siteStageShell } from "#/shared/ui/site-stage-shell.ts";
 /** @stability experimental */
 export { WavyName } from "#/shared/ui/wavy-name.ts";
 /** @stability experimental */
-export { followRoute, routedSite } from "#/features/route-site/index.ts";
-/** @stability experimental */
 export {
   ColumnHeadings,
   Table,
@@ -46,10 +44,6 @@ export {
 export type { ColumnHeading } from "#/shared/ui/table.ts";
 /** @stability experimental */
 export { TitledSection } from "#/shared/ui/titled-section.ts";
-/** @stability experimental */
-export { metaOf, pageHead, siteHead } from "#/shared/lib/page-head.ts";
-/** @stability experimental */
-export type { PageHeadInput } from "#/shared/lib/page-head.ts";
 /** @stability experimental */
 export type { HtmlElement, SvgIconElement, VoidHtmlElement } from "#/shared/lib/element-types.ts";
 /** @stability experimental */

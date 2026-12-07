@@ -1,5 +1,5 @@
+import { settled } from "@masseater.dev/plover";
 import { Option, Schema } from "effect";
-import { AsyncResult } from "effect/reactivity";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
 
@@ -29,7 +29,7 @@ const TechniquePageNoDeps = Html.component({
     Option.match(techniqueOf(html.props.slug), {
       onNone: () => html.article,
       onSome: (technique) => {
-        const source = AsyncResult.getOrElse(html.queries.source, Option.none);
+        const source = html.queries.source.pipe(settled, Option.flatten);
         return html.article
           .class("flex w-full max-w-5xl flex-col gap-10")
           .children(

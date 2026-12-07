@@ -11,10 +11,6 @@ import { NOT_FOUND } from "#/pages/not-found/index.ts";
 import { AppRoute } from "#/shared/config/index.ts";
 import type { AppRouteType, CreditsRoute, MosaicRoute } from "#/shared/config/index.ts";
 
-type MosaicRouteType = typeof MosaicRoute.Type;
-
-type CreditsRouteType = typeof CreditsRoute.Type;
-
 const characterName = (slug: string): string =>
   pipe(
     Arr.findFirst(CHARACTERS, (character) => character.slug === slug),
@@ -31,13 +27,13 @@ export const galleryHead = (): PageHead => ({
 });
 
 /** @stability experimental */
-export const mosaicPageHead = ({ params }: MosaicRouteType): PageHead => ({
+export const mosaicPageHead = ({ params }: typeof MosaicRoute.Type): PageHead => ({
   title: mosaicTitle(params.slug),
   description: `動画のサムネイルを一枚ずつ並べて描いた${characterName(params.slug)}`,
 });
 
 /** @stability experimental */
-export const creditsHead = ({ params }: CreditsRouteType): PageHead => ({
+export const creditsHead = ({ params }: typeof CreditsRoute.Type): PageHead => ({
   title: creditsTitle(params.slug),
   description: `${mosaicTitle(params.slug)} に使用したサムネイルの動画と作者の一覧`,
 });

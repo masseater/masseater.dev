@@ -1,4 +1,4 @@
-import { Array as Arr, Layer, Option, Predicate, pipe } from "effect";
+import { Array as Arr, Layer, Option, pipe } from "effect";
 import type { HttpRouter } from "effect/http";
 import { HtmlServer } from "effect/ui/html";
 import { layerHttp } from "effect/ui/html/HtmlServerHttp";
@@ -17,7 +17,7 @@ const OK = 200;
 type ShellModel = Readonly<{ failed: boolean }>;
 
 const statusOf =
-  (catchAll: string | undefined) =>
+  (missing: AnyApp["missing"]) =>
   (route: Readonly<{ _tag: string }>, { model }: HtmlServer.Rendered<ShellModel>): number => {
     const failed = pipe(
       Option.fromUndefinedOr(model),
@@ -26,11 +26,7 @@ const statusOf =
     if (failed) {
       return FAILED;
     }
-    const missing = pipe(
-      Option.fromUndefinedOr(catchAll),
-      Option.exists((tag) => Predicate.isTagged(route, tag)),
-    );
-    if (missing) {
+    if (missing(route)) {
       return MISSING;
     }
     return OK;
@@ -39,12 +35,13 @@ const statusOf =
 const pageOf = ({
   root,
   routes,
+  missing,
 }: AnyApp): Layer.Layer<never, never, Remote | ReactiveServices | HttpRouter.HttpRouter> =>
   layerHttp(root, {
     routes,
     base,
     document: (rendered) => HtmlServer.document(template, rendered),
-    status: statusOf(routes.catchAll),
+    status: statusOf(missing),
   });
 
 /** @internal */

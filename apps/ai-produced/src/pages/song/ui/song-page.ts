@@ -2,7 +2,6 @@ import { Option, Schema } from "effect";
 import { Html } from "effect/ui/html";
 
 import { songOf } from "#/entities/song/index.ts";
-import { NotFoundView } from "#/pages/not-found/index.ts";
 
 import { SongView } from "./song-view.ts";
 
@@ -17,7 +16,7 @@ export const SongPage = Html.component({
   update: (step) => step.model,
   view: (html) =>
     Option.match(songOf(html.props.slug), {
-      onNone: () => NotFoundView(html),
+      onNone: () => html.main,
       onSome: ({ slug, title }) => SongView({ html, slug, title }),
     }),
 });

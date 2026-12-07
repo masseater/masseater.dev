@@ -94,6 +94,7 @@ export interface Page<Shown> {
     failing: Failing<Msg>,
   ) => View.Content<Msg, AppServices>;
   readonly head: (route: unknown) => PageHead;
+  readonly found: (route: unknown) => boolean;
   readonly prefetched: (route: unknown) => readonly Router.Page<AppServices>[];
 }
 
@@ -103,6 +104,12 @@ export type PageMap<Routes extends PageRoutes> = {
     Extract<Routes["Type"], Readonly<{ _tag: Tag }>>
   >;
 };
+
+/** @internal */
+export type Tagged = Readonly<{ _tag: string }>;
+
+/** @internal */
+export type PageTable = Readonly<Record<string, Page<never>>>;
 
 /** @stability experimental */
 export interface NotFound {
@@ -155,6 +162,7 @@ export interface App<Shown extends Readonly<{ _tag: string }> = Readonly<{ _tag:
   readonly routes: RoutesOf<Shown>;
   readonly site: Site;
   readonly headOf: (route: Shown) => PageHead;
+  readonly missing: (route: Shown) => boolean;
   readonly visibility: Visibility;
   readonly transitionTypes?: TransitionTypes<Shown>;
   readonly prerender?: readonly string[];

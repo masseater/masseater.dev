@@ -8,9 +8,9 @@ import { SchedulePage } from "#/pages/schedule/index.ts";
 import { SchedulesPage } from "#/pages/schedules/index.ts";
 import { SearchPage } from "#/pages/search/index.ts";
 import { SlidesPage } from "#/pages/slides/index.ts";
-import type { AppRoute } from "#/shared/routes/index.ts";
+import { AppRoute } from "#/shared/routes/index.ts";
 
-import { described, keyOf } from "./page-head.ts";
+import { described } from "./page-head.ts";
 
 /** @stability experimental */
 export const toolPages: Pick<
@@ -19,37 +19,37 @@ export const toolPages: Pick<
 > = {
   Home: page(HomePage, {
     props: (route) => ({ route }),
-    key: keyOf,
+    key: AppRoute.printPath,
     head: described("持ち主の記録と管理画面の入口です。"),
   }),
   Money: page(MoneyPage, {
     props: (route) => ({ route }),
-    key: keyOf,
+    key: AppRoute.printPath,
     head: described("口座と取引から見たお金の流れです。"),
   }),
   Slides: page(SlidesPage, {
     props: (route) => ({ route }),
-    key: keyOf,
+    key: AppRoute.printPath,
     head: described("作ったスライドの一覧です。"),
   }),
   Credentials: page(CredentialsPage, {
     props: (route) => ({ route }),
-    key: keyOf,
+    key: AppRoute.printPath,
     head: described("登録している認証情報の一覧です。"),
   }),
   Schedules: page(SchedulesPage, {
     props: (route) => ({ route }),
-    key: keyOf,
+    key: AppRoute.printPath,
     head: described("定期タスクの一覧です。"),
   }),
   Schedule: page(SchedulePage, {
     props: (route) => ({ route }),
-    key: keyOf,
+    key: AppRoute.printPath,
     head: described("定期タスクの設定と実行の記録です。"),
   }),
   Search: page(SearchPage, {
     props: (route) => ({ route }),
-    key: keyOf,
+    key: AppRoute.printPath,
     head: described("記録とメモをまとめて検索します。"),
   }),
 };

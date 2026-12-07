@@ -3,6 +3,7 @@ import type { PluggableList } from "unified";
 
 import { remarkDialogue } from "./remark-dialogue.ts";
 import { remarkFigure } from "./remark-figure.ts";
+import { remarkImageSizes } from "./remark-image-sizes.ts";
 import { remarkYouTube } from "./remark-youtube.ts";
 
 export const remarkSitePlugins: PluggableList = [
@@ -10,4 +11,5 @@ export const remarkSitePlugins: PluggableList = [
   remarkYouTube,
   remarkFigure,
   remarkDialogue,
+  remarkImageSizes,
 ];

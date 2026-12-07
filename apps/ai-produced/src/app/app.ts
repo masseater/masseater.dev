@@ -21,6 +21,7 @@ export const app = pages(AppRoute, {
     }),
     Song: page(SongPage, {
       props: ({ params }) => ({ slug: params.slug }),
+      found: ({ params }) => Option.isSome(songOf(params.slug)),
       head: ({ params }) =>
         Option.match(songOf(params.slug), {
           onNone: () => NOT_FOUND_HEAD,

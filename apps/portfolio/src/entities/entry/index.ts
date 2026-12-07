@@ -2,7 +2,7 @@ export { categoryOf, collectionOf, entries, entryOf } from "./api/entries.ts";
 export { feedXml } from "./api/feed.ts";
 export { LoadBody } from "./api/load-body.ts";
 export { findLoadedBody, preloadBody } from "./model/body.ts";
-export { CategorySchema, categoryMeta } from "./model/category.ts";
+export { CategorySchema, categories, categoryMeta } from "./model/category.ts";
 export type { Category } from "./model/category.ts";
 export { entryOgImagePath, entryPath } from "./model/entry.ts";
 export type { Entry } from "./model/entry.ts";

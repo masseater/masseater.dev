@@ -1,8 +1,8 @@
 import { untilUnmount } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { Array as Arr, Effect, pipe } from "effect";
+import { Array as Arr, Effect, pipe, Schema } from "effect";
 import { Mount } from "effect/ui";
-import type { Html } from "effect/ui/html";
+import { Html } from "effect/ui/html";
 
 import { facilities, lead, units } from "#/pages/home/model/base.ts";
 import { startBase } from "#/pages/home/model/start-base.ts";
@@ -80,8 +80,7 @@ const Destinations = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
       LinkList({ html, label: LABELS.projects, destinations: units }),
     );
 
-/** @stability experimental */
-export const HomePage = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
+const homeView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
   html.main
     .class("relative h-dvh overflow-hidden")
     .children(
@@ -92,3 +91,14 @@ export const HomePage = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
         .class(`bg-background/90 absolute inset-0 z-10 overflow-y-auto ${SHOWN_WITHOUT_SCENE}`)
         .children(Destinations(html)),
     );
+
+/** @stability experimental */
+export const HomePage = Html.component({
+  name: "HomePage",
+  model: Schema.Struct({}),
+  message: Schema.Never,
+}).make({
+  init: () => ({}),
+  update: (step) => step.model,
+  view: homeView,
+});

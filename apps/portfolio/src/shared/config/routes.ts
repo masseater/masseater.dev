@@ -16,7 +16,7 @@ export const AppRoute = Route.union({
   Entry: Route.make("/:category/:slug", {
     params: { category: Schema.String, slug: Schema.String },
   }),
-  NotFound: Route.make("/404"),
+  NotFound: Route.make("/*"),
 });
 
 /** @stability experimental */

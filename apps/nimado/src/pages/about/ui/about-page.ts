@@ -1,7 +1,8 @@
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { plain } from "@masseater.dev/plover";
 import { Array as Arr, Option, Schema, pipe } from "effect";
-import { Html } from "effect/ui/html";
+import type { Html } from "effect/ui/html";
 
 import { SECTIONS, TEXT, paragraphKey } from "#/pages/about/model/content.ts";
 import type { AboutSection, Segment } from "#/pages/about/model/content.ts";
@@ -61,12 +62,4 @@ const aboutView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
     );
 
 /** @stability experimental */
-export const AboutPage = Html.component({
-  name: "AboutPage",
-  model: Schema.Struct({}),
-  message: Schema.Never,
-}).make({
-  init: () => ({}),
-  update: (step) => step.model,
-  view: aboutView,
-});
+export const AboutPage = plain("AboutPage", Schema.Struct({}), aboutView);
