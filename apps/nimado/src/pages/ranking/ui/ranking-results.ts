@@ -1,8 +1,9 @@
 import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { DayViews, Table } from "@masseater.dev/nimado";
+import { shown } from "@masseater.dev/plover";
 import { Array as Arr } from "effect";
-import { AsyncResult } from "effect/reactivity";
+import type { AsyncResult } from "effect/reactivity";
 
 import { Note, TEXT, entriesOf } from "#/entities/ranking/index.ts";
 import type { MetaValue, RankingSearch } from "#/entities/ranking/index.ts";
@@ -33,10 +34,10 @@ export const RankingResults = <Msg>({
   data: RankingData;
   rows: SongRowsOf<Msg>;
 }>): readonly (HtmlElement<Msg, "p"> | HtmlElement<Msg, "table"> | HtmlElement<Msg, "nav">)[] =>
-  AsyncResult.match(data, {
-    onInitial: () => [Note({ html, text: TEXT.loading })],
-    onFailure: () => [Note({ html, text: TEXT.failed })],
-    onSuccess: ({ value }) => {
+  shown(data, {
+    loading: () => [Note({ html, text: TEXT.loading })],
+    failed: () => [Note({ html, text: TEXT.failed })],
+    ready: (value) => {
       const result = entriesOf({ meta, search, table: value.table, days: value.days });
       if (result.status === "short") {
         return [Note({ html, text: TEXT.short })];

@@ -1,33 +1,49 @@
-import type { HtmlHead } from "@effect/ui/html";
-import { routedSite } from "@masseater.dev/effect-ui";
+import { FailedPage } from "@masseater.dev/effect-ui";
+import { pages, routed } from "@masseater.dev/plover";
+import type { PageHead } from "@masseater.dev/plover";
+import { portfolio } from "@r_masseater/masseater-utils/ui/portfolio";
 
 import { TEXT } from "#/entities/ranking/index.ts";
 import { ABOUT_TEXT, AboutPage } from "#/pages/about/index.ts";
 import { NotFoundPage } from "#/pages/not-found/index.ts";
 import { RankingPage } from "#/pages/ranking/index.ts";
-import { AppRoute } from "#/shared/config/index.ts";
-import type { AppRouteType } from "#/shared/config/index.ts";
+import { AppRoute, BASE_PATH } from "#/shared/config/index.ts";
 
-import { rootHead, siteTitleHead, titleHead } from "./head.ts";
+const SITE = {
+  name: TEXT.title,
+  lang: "ja",
+  themeColor: "#ffffff",
+  colorScheme: "light",
+} as const;
 
-const pageHeadOf = (route: AppRouteType): readonly HtmlHead.Entry[] =>
+const headOf = (route: typeof AppRoute.Type): PageHead => ({
+  title: AppRoute.match(route, {
+    Ranking: () => TEXT.title,
+    About: () => ABOUT_TEXT.title,
+    NotFound: () => TEXT.notFound,
+    Unknown: () => TEXT.notFound,
+  }),
+  description: TEXT.description,
+});
+
+const App = routed(AppRoute, (html, route) =>
   AppRoute.match(route, {
-    Ranking: () => siteTitleHead,
-    About: () => titleHead(ABOUT_TEXT.title),
-    NotFound: () => titleHead(TEXT.notFound),
-    Unknown: () => titleHead(TEXT.notFound),
-  });
+    Ranking: (ranking) =>
+      RankingPage(html, { key: AppRoute.printPath(ranking), props: { route: ranking } }),
+    About: () => AboutPage(html),
+    NotFound: () => NotFoundPage(html),
+    Unknown: () => NotFoundPage(html),
+  }),
+);
 
 /** @stability experimental */
-export const App = routedSite({
+export const app = pages({
+  root: App,
   routes: AppRoute,
-  head: (route) => [...rootHead, ...pageHeadOf(route)],
-  page: (html, route) =>
-    AppRoute.match(route, {
-      Ranking: (ranking) =>
-        RankingPage(html, { key: AppRoute.printPath(ranking), props: { route: ranking } }),
-      About: () => AboutPage(html),
-      NotFound: () => NotFoundPage(html),
-      Unknown: () => NotFoundPage(html),
-    }),
+  site: SITE,
+  head: headOf,
+  error: FailedPage,
+  visibility: { origin: portfolio.url, image: `${BASE_PATH}/og.png`, indexed: false },
+  published: true,
+  prerender: [AppRoute.print(AppRoute.Ranking({ search: {} })), AppRoute.print(AppRoute.About())],
 });

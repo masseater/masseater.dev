@@ -1,8 +1,9 @@
 import type { Component } from "@effect/ui";
 import type { Table } from "@masseater.dev/nimado";
-import { Array as Arr, Layer, pipe } from "effect";
+import { settled, together } from "@masseater.dev/plover";
+import { Array as Arr, Layer, Option, pipe } from "effect";
 import { FetchHttpClient } from "effect/http";
-import { AsyncResult } from "effect/reactivity";
+import type { AsyncResult } from "effect/reactivity";
 
 import { dayRequests, hasYoutube, usableSearch } from "#/entities/ranking/index.ts";
 import type { MetaValue, RankingSearch } from "#/entities/ranking/index.ts";
@@ -34,13 +35,17 @@ export const dayArgs = ({
 }: Readonly<{
   meta: RankingQueries["meta"];
   search: RankingSearch;
-}>): ReturnType<typeof dayRequests> => {
-  if (!AsyncResult.isSuccess(meta)) {
-    return [];
-  }
-  const youtube = hasYoutube(meta.value);
-  return dayRequests({ meta: meta.value, search: usableSearch({ search, youtube }) });
-};
+}>): ReturnType<typeof dayRequests> =>
+  settled(meta).pipe(
+    Option.match({
+      onNone: () => [],
+      onSome: (value) =>
+        dayRequests({
+          meta: value,
+          search: usableSearch({ search, youtube: hasYoutube(value) }),
+        }),
+    }),
+  );
 
 /** @stability experimental */
 export const rankingData = ({ table, days }: RankingQueries): RankingData => {
@@ -48,5 +53,5 @@ export const rankingData = ({ table, days }: RankingQueries): RankingData => {
     days,
     Arr.map(({ result }) => result),
   );
-  return AsyncResult.all({ table, days: AsyncResult.all(results) });
+  return together({ table, days: together(results) });
 };

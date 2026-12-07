@@ -1,6 +1,7 @@
+import type { View } from "@effect/ui";
 import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { AsyncResult } from "effect/reactivity";
+import { shown } from "@masseater.dev/plover";
 
 import { Note, TEXT } from "#/entities/ranking/index.ts";
 import type { RankingSearch } from "#/entities/ranking/index.ts";
@@ -26,9 +27,9 @@ export const RankingMain = ({
 }>): HtmlElement<Msg, "main"> =>
   html.main.class("mx-auto flex max-w-4xl flex-col gap-6 px-4 py-8").children(
     PageHeader(html),
-    AsyncResult.match(queries.meta, {
-      onInitial: () => [Note({ html, text: TEXT.loading })],
-      onFailure: () => [Note({ html, text: TEXT.failed })],
-      onSuccess: ({ value }) => RankingBody({ html, meta: value, queries, search, expanded }),
+    shown(queries.meta, {
+      loading: (): View.Children<Msg, never> => [Note({ html, text: TEXT.loading })],
+      failed: () => [Note({ html, text: TEXT.failed })],
+      ready: (meta) => RankingBody({ html, meta, queries, search, expanded }),
     }),
   );
