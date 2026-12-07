@@ -4,7 +4,7 @@ import { Effect } from "effect";
 
 const ZONE = "masseater.dev";
 
-const PLOVER_CPU_MS = 1000;
+const PLOVER_CPU_MS = 5000;
 
 const routesUnder = (basePath: string): { pattern: string; zoneName: string }[] => [
   { pattern: `${ZONE}${basePath}*`, zoneName: ZONE },
