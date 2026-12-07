@@ -13,7 +13,7 @@
     "@masseater.dev/daw-view": "workspace:*",
     "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/fumx-studio": "workspace:*",
-    "@masseater.dev/og-card": "workspace:*",
+    "@masseater.dev/plover": "workspace:*",
     "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack",
     "tailwindcss": "catalog:stack"
@@ -22,7 +22,6 @@
     "@alchemy.run/cloudflare": "catalog:stack",
     "@cloudflare/workers-types": "catalog:",
     "@effect/tsgo": "catalog:stack",
-    "@masseater.dev/start-site": "workspace:*",
     "@r_masseater/fumx": "catalog:",
     "alchemy": "catalog:stack",
     "typescript": "catalog:stack",

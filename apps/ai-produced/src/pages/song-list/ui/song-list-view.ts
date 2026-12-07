@@ -12,7 +12,7 @@ const HOME_CLASS =
   "text-foreground/70 hover:text-foreground text-sm underline-offset-4 hover:underline";
 
 /** @stability experimental */
-export const SongListView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> => {
+export const SongListView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> => {
   const items = pipe(
     songs,
     Arr.map((song, index) => SongItem({ html, priority: imagePriority(index), song })),
@@ -25,7 +25,7 @@ export const SongListView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
     .class("flex flex-col gap-12")
     .attrs({ role: "list" })
     .children(...items);
-  return html.div
+  return html.main
     .class("mx-auto flex w-full max-w-400 flex-col gap-10 px-4 py-8")
     .children(header, list);
 };

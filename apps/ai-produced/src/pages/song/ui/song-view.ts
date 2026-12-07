@@ -7,5 +7,11 @@ import { DawStage } from "#/pages/song/model/daw-stage.ts";
 export const SongView = <Msg>({
   html,
   slug,
-}: Readonly<{ html: Html.H<Msg>; slug: string }>): HtmlElement<Msg, "main"> =>
-  html.main.class("min-h-dvh").onMount(DawStage({ slug }));
+  title,
+}: Readonly<{ html: Html.H<Msg>; slug: string; title: string }>): HtmlElement<Msg, "main"> =>
+  html.main
+    .class("min-h-dvh")
+    .children(
+      html.h1.class("sr-only").children(title),
+      html.div.class("min-h-dvh").onMount(DawStage({ slug })),
+    );
