@@ -1,8 +1,13 @@
 import { staticPageHeaders } from "@r_masseater/masseater-utils/security-headers/vite";
-import { CF_BEACON_TOKEN, webAnalyticsBeacon } from "@r_masseater/masseater-utils/ui/web-analytics";
+import { webAnalyticsBeacon } from "@r_masseater/masseater-utils/ui/web-analytics";
 import type { Plugin } from "vite-plus";
 
-import { ASSETS_DIR, PAGE_PERMISSIONS, PAGE_SCRIPT_SOURCES } from "#/shared/config/index.ts";
+import {
+  ASSETS_DIR,
+  CF_BEACON_TOKEN,
+  PAGE_PERMISSIONS,
+  PAGE_SCRIPT_SOURCES,
+} from "#/shared/config/index.ts";
 
 const beacon = webAnalyticsBeacon(CF_BEACON_TOKEN);
 
