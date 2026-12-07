@@ -39,7 +39,7 @@ const PlayerImage = Containers.Container(
     return {
       schedulingPolicy: "durable_object" as const,
       context: outdir,
-      dockerfile: `${BUNDLE_DIR}/Containerfile`,
+      dockerfile: "Containerfile",
       build: { args: { DAVEY_VERSION: davey.version } },
     };
   }),
