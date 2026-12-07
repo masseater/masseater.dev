@@ -17,6 +17,7 @@ const zoom = `node bin/measure-zoom.ts ${PAGE}`;
 const webVitals = `web-vitals-flow ${PAGE} --report-dir report/web-vitals || echo "holons misses the Web Vitals passing score; see report/web-vitals" >&2`;
 
 export default defineConfig({
+  msch: { fallow: { ignoreDependencies: ["@r_masseater/web-vitals-flow"] } },
   run: {
     tasks: {
       ...alchemyTasks,

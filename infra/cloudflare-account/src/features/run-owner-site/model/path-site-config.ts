@@ -20,32 +20,23 @@ export type PathSiteConfig = Readonly<{
   card: Pick<SiteOgImage, "name" | "description" | "face"> &
     Partial<Pick<SiteOgImage, "paper" | "ink" | "subtle" | "ornament">>;
   plugins?: readonly PluginOption[];
-  checks?: (page: string) => readonly string[];
 }>;
 
-export const pathSiteConfig = ({
-  basePath,
-  card,
-  plugins = [],
-  checks = (): readonly string[] => [],
-}: PathSiteConfig): UserConfig => {
-  const page = `${portfolio.url}${basePath}/`;
-  return {
-    base: `${basePath}/`,
-    run: {
-      tasks: {
-        ...alchemyTasks,
-        "deploy:production": deployCheckedBy({
-          stage: "production",
-          checks: [servesPage({ url: page, marker: OG_TITLE }), ...checks(page)],
-        }),
-      },
+export const pathSiteConfig = ({ basePath, card, plugins = [] }: PathSiteConfig): UserConfig => ({
+  base: `${basePath}/`,
+  run: {
+    tasks: {
+      ...alchemyTasks,
+      "deploy:production": deployCheckedBy({
+        stage: "production",
+        checks: [servesPage({ url: `${portfolio.url}${basePath}/`, marker: OG_TITLE })],
+      }),
     },
-    test: { include: ["src/**/*.test.ts"] },
-    plugins: [
-      plover(),
-      ...plugins,
-      siteOgImage({ ...PAPER_CARD, ...card, host: `${new URL(portfolio.url).host}${basePath}` }),
-    ],
-  };
-};
+  },
+  test: { include: ["src/**/*.test.ts"] },
+  plugins: [
+    plover(),
+    ...plugins,
+    siteOgImage({ ...PAPER_CARD, ...card, host: `${new URL(portfolio.url).host}${basePath}` }),
+  ],
+});

@@ -11,11 +11,12 @@ export default mergeConfig(
     basePath: BASE_PATH,
     card: { name: siteName, description: hero.title, face: "sans" },
     plugins: [rpp(), gzipTscWasm()],
-    checks: (page) => [`web-vitals-flow ${page}`],
   }),
   defineConfig({
+    msch: { fallow: { ignoreDependencies: ["@r_masseater/web-vitals-flow"] } },
     run: {
       tasks: {
+        "deploy:production": { command: ["web-vitals-flow https://masseater.dev/rpp-kit/"] },
         verify: { command: [], dependsOn: ["typecheck"] },
         typecheck: "tsrs --runExternalCode",
       },
