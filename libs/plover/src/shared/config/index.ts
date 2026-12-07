@@ -1,6 +1,7 @@
 export {
   apiPath,
   logsPath,
+  metricsPath,
   reportsPath,
   rpcPath,
   speculationRulesPath,
