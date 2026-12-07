@@ -11,7 +11,7 @@ export type Surface = Readonly<{
 
 export type Observed = Readonly<{ inventory: Inventory; remembered: Surface }>;
 
-const ACCESS_TYPES: readonly string[] = ["self_hosted", "mcp_portal"];
+const ACCESS_TYPES: readonly string[] = ["self_hosted", "mcp_portal", "mcp"];
 
 export const WILDCARD = "*.";
 

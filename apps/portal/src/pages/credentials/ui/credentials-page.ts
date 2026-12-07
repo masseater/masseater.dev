@@ -3,9 +3,9 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { CredentialState } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Schema, pipe } from "effect";
 
-import { ReadCredentials } from "#/entities/credential/index.ts";
+import { ReadAgentToken, ReadCredentials } from "#/entities/credential/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
-import { LoadedList, Row, RowList, Section } from "#/shared/ui/index.ts";
+import { Loaded, LoadedList, Row, RowList, Section } from "#/shared/ui/index.ts";
 
 type Kind = CredentialState["kind"];
 
@@ -82,13 +82,70 @@ const sections = <Msg>(
     ),
   );
 
+const AGENT_HOST = "mcp.masseater.dev";
+
+const AGENT_TITLE = "エージェント用 Service Token";
+
+type AgentToken = Readonly<{ clientId: string; clientSecret: string }>;
+
+const AgentRow = <Msg>({
+  html,
+  header,
+  variable,
+  value,
+}: Readonly<{
+  html: Html.H<Msg>;
+  header: string;
+  variable: string;
+  value: string;
+}>): HtmlElement<Msg, "li"> =>
+  Row({
+    html,
+    lead: variable,
+    children: [
+      html.p.class("text-muted-foreground text-xs").children(`Custom Header ${header}`),
+      html.code.class("font-mono text-sm break-all select-all").children(value),
+    ],
+  }).key(variable);
+
+const AgentSection = <Msg>({
+  html,
+  token,
+}: Readonly<{ html: Html.H<Msg>; token: AgentToken }>): HtmlElement<Msg, "section"> =>
+  Section({
+    html,
+    title: AGENT_TITLE,
+    children: [
+      html.p
+        .class("text-muted-foreground text-sm")
+        .children(`Network secrets の Allowed hosts: ${AGENT_HOST}`),
+      RowList({ html, label: AGENT_TITLE }).children([
+        AgentRow({
+          html,
+          header: "CF-Access-Client-Id",
+          variable: "MCP_ACCESS_CLIENT_ID",
+          value: token.clientId,
+        }),
+        AgentRow({
+          html,
+          header: "CF-Access-Client-Secret",
+          variable: "MCP_ACCESS_CLIENT_SECRET",
+          value: token.clientSecret,
+        }),
+      ]),
+    ],
+  }).key("agent");
+
 /** @stability experimental */
 export const CredentialsPage = Html.component({
   name: "CredentialsPage",
   props: Schema.Struct({ route: AppRoute.subset(["Credentials"]) }),
   model: Schema.Struct({}),
   message: Schema.Never,
-  queries: { credentials: { query: ReadCredentials, args: () => ({}) } },
+  queries: {
+    credentials: { query: ReadCredentials, args: () => ({}) },
+    agent: { query: ReadAgentToken, args: () => ({}) },
+  },
 }).make({
   init: () => ({}),
   update: (step) => step.model,
@@ -99,6 +156,11 @@ export const CredentialsPage = Html.component({
         result: html.queries.credentials,
         onEmpty: () => sections(html, []),
         onSuccess: (states) => sections(html, states),
+      }),
+      Loaded({
+        html,
+        result: html.queries.agent,
+        onSuccess: (token) => AgentSection({ html, token }),
       }),
     ),
 });
