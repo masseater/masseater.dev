@@ -2510,6 +2510,9 @@ importers:
       '@distilled.cloud/cloudflare':
         specifier: catalog:stack
         version: 1.0.0-rc.23(effect@4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940))
+      '@masseater.dev/exposure-protocol':
+        specifier: workspace:*
+        version: link:../../libs/exposure-protocol
       '@masseater.dev/owner-stack':
         specifier: workspace:*
         version: link:../../libs/owner-stack

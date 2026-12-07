@@ -19,6 +19,8 @@ export type UpstreamBindings = Readonly<{
   SLIDES: Methods<SlidesRpc>;
   CREDENTIALS: Methods<CredentialStatusRpc>;
   SCHEDULES: Methods<SchedulesRpc>;
+  MCP_ACCESS_CLIENT_ID: SecretsStoreSecret;
+  MCP_ACCESS_CLIENT_SECRET: SecretsStoreSecret;
 }>;
 
 export class Upstreams extends Context.Service<Upstreams, UpstreamBindings>()(

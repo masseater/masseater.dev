@@ -1,4 +1,4 @@
-import { Workers } from "@alchemy.run/cloudflare";
+import { SecretsStore, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
 import { ownerAccess } from "@masseater.dev/cloudflare-account/owner-access";
 import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
@@ -38,6 +38,12 @@ const upstreams = Effect.gen(function* upstreams() {
     stack: "masseater-dev-credential-broker",
     stage: PROD,
   });
+  const mcpPortal = { stack: "mcp-portal", stage: PROD };
+  const MCP_ACCESS_CLIENT_ID = yield* SecretsStore.Secret.ref("McpAccessClientId", mcpPortal);
+  const MCP_ACCESS_CLIENT_SECRET = yield* SecretsStore.Secret.ref(
+    "McpAccessClientSecret",
+    mcpPortal,
+  );
   return {
     PERSONAL: Workers.WorkerEntrypoint(personal),
     WATASHI: Workers.WorkerEntrypoint<WatashiPortalRpc>(watashi, "WatashiPortal"),
@@ -45,6 +51,8 @@ const upstreams = Effect.gen(function* upstreams() {
     SLIDES: Workers.WorkerEntrypoint<SlidesRpc>(sundries, "Slides"),
     CREDENTIALS: Workers.WorkerEntrypoint<CredentialStatusRpc>(broker, "CredentialStatus"),
     SCHEDULES: Workers.WorkerEntrypoint<SchedulesRpc>(holon, "Schedules"),
+    MCP_ACCESS_CLIENT_ID,
+    MCP_ACCESS_CLIENT_SECRET,
   };
 });
 

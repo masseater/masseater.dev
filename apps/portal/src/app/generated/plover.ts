@@ -1,48 +1,52 @@
-import type { ReadCredentialsLive as server0 } from "#/entities/credential/api/credentials.server.ts";
-import type { ReadCredentials as service0 } from "#/entities/credential/api/read-credentials.ts";
 import type {
-  ReadMoneyLive as server1,
-  ReadTransactionsLive as server2,
+  ReadCredentialsLive as server0,
+  ReadAgentTokenLive as server1,
+} from "#/entities/credential/api/credentials.server.ts";
+import type { ReadAgentToken as service0 } from "#/entities/credential/api/read-agent-token.ts";
+import type { ReadCredentials as service1 } from "#/entities/credential/api/read-credentials.ts";
+import type {
+  ReadMoneyLive as server2,
+  ReadTransactionsLive as server3,
 } from "#/entities/money/api/money.server.ts";
-import type { ReadMoney as service1 } from "#/entities/money/api/read-money.ts";
-import type { ReadTransactions as service2 } from "#/entities/money/api/read-transactions.ts";
-import type { ReadSchedule as service3 } from "#/entities/schedule/api/read-schedule.ts";
-import type { ReadSchedules as service4 } from "#/entities/schedule/api/read-schedules.ts";
+import type { ReadMoney as service2 } from "#/entities/money/api/read-money.ts";
+import type { ReadTransactions as service3 } from "#/entities/money/api/read-transactions.ts";
+import type { ReadSchedule as service4 } from "#/entities/schedule/api/read-schedule.ts";
+import type { ReadSchedules as service5 } from "#/entities/schedule/api/read-schedules.ts";
 import type {
-  ReadSchedulesLive as server3,
-  ReadScheduleLive as server4,
+  ReadSchedulesLive as server4,
+  ReadScheduleLive as server5,
 } from "#/entities/schedule/api/schedules.server.ts";
-import type { ReadDecks as service5 } from "#/entities/slide/api/read-decks.ts";
-import type { SearchSlides as service6 } from "#/entities/slide/api/search-slides.ts";
+import type { ReadDecks as service6 } from "#/entities/slide/api/read-decks.ts";
+import type { SearchSlides as service7 } from "#/entities/slide/api/search-slides.ts";
 import type {
-  ReadDecksLive as server5,
-  SearchSlidesLive as server6,
+  ReadDecksLive as server6,
+  SearchSlidesLive as server7,
 } from "#/entities/slide/api/slides.server.ts";
-import type { ChangeMemoLive as server7 } from "#/entities/watashi/api/change-memo.server.ts";
-import type { ChangeMemo as service7 } from "#/entities/watashi/api/change-memo.ts";
+import type { ChangeMemoLive as server8 } from "#/entities/watashi/api/change-memo.server.ts";
+import type { ChangeMemo as service8 } from "#/entities/watashi/api/change-memo.ts";
 import type {
-  ReadMemosLive as server8,
-  ReadMemoProjectsLive as server9,
-  ReadMemoLive as server10,
-  ReadWeeksLive as server11,
+  ReadMemosLive as server9,
+  ReadMemoProjectsLive as server10,
+  ReadMemoLive as server11,
+  ReadWeeksLive as server12,
 } from "#/entities/watashi/api/memos.server.ts";
-import type { ReadConversation as service8 } from "#/entities/watashi/api/read-conversation.ts";
-import type { ReadMemoProjects as service9 } from "#/entities/watashi/api/read-memo-projects.ts";
-import type { ReadMemo as service10 } from "#/entities/watashi/api/read-memo.ts";
-import type { ReadMemos as service11 } from "#/entities/watashi/api/read-memos.ts";
-import type { ReadProfile as service12 } from "#/entities/watashi/api/read-profile.ts";
-import type { ReadRecords as service13 } from "#/entities/watashi/api/read-records.ts";
-import type { ReadSessions as service14 } from "#/entities/watashi/api/read-sessions.ts";
-import type { ReadTimeline as service15 } from "#/entities/watashi/api/read-timeline.ts";
-import type { ReadWeeks as service16 } from "#/entities/watashi/api/read-weeks.ts";
+import type { ReadConversation as service9 } from "#/entities/watashi/api/read-conversation.ts";
+import type { ReadMemoProjects as service10 } from "#/entities/watashi/api/read-memo-projects.ts";
+import type { ReadMemo as service11 } from "#/entities/watashi/api/read-memo.ts";
+import type { ReadMemos as service12 } from "#/entities/watashi/api/read-memos.ts";
+import type { ReadProfile as service13 } from "#/entities/watashi/api/read-profile.ts";
+import type { ReadRecords as service14 } from "#/entities/watashi/api/read-records.ts";
+import type { ReadSessions as service15 } from "#/entities/watashi/api/read-sessions.ts";
+import type { ReadTimeline as service16 } from "#/entities/watashi/api/read-timeline.ts";
+import type { ReadWeeks as service17 } from "#/entities/watashi/api/read-weeks.ts";
 import type {
-  ReadTimelineLive as server12,
-  ReadRecordsLive as server13,
+  ReadTimelineLive as server13,
+  ReadRecordsLive as server14,
 } from "#/entities/watashi/api/records.server.ts";
 import type {
-  ReadProfileLive as server14,
-  ReadSessionsLive as server15,
-  ReadConversationLive as server16,
+  ReadProfileLive as server15,
+  ReadSessionsLive as server16,
+  ReadConversationLive as server17,
 } from "#/entities/watashi/api/sessions.server.ts";
 
 import type { app } from "#/app/app.ts";
@@ -69,7 +73,8 @@ declare module "@masseater.dev/plover/register" {
       | typeof service13
       | typeof service14
       | typeof service15
-      | typeof service16;
+      | typeof service16
+      | typeof service17;
     readonly server:
       | typeof server0
       | typeof server1
@@ -87,7 +92,8 @@ declare module "@masseater.dev/plover/register" {
       | typeof server13
       | typeof server14
       | typeof server15
-      | typeof server16;
+      | typeof server16
+      | typeof server17;
   }
 }
 
