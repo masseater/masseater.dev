@@ -1,23 +1,24 @@
-import { siteOgImage } from "@masseater.dev/og-card/vite";
-import { effectUiSiteConfig } from "@masseater.dev/start-site/vite";
+import { pathSiteConfig } from "@masseater.dev/cloudflare-account/run-tasks";
 import { fumx } from "@r_masseater/fumx/vite";
 import { lapse } from "@r_masseater/masseater-utils/lapse";
-import { LOCKED } from "@r_masseater/msch/locked-inputs";
-import { Option } from "effect";
 import { defineConfig, mergeConfig } from "vite-plus";
 
-import { BASE_PATH, site as siteConfig } from "./src/shared/config/site.ts";
-
-const site = effectUiSiteConfig({
-  locked: LOCKED.input,
-  assetHeaderArgs: "--blob-workers",
-  basePath: BASE_PATH,
-  entry: "/src/app/entry.server.ts",
-  searchIndexOrigin: Option.none(),
-});
+import { BASE_PATH, site } from "./src/shared/config/site.ts";
 
 export default mergeConfig(
-  { ...site, test: { include: ["src/**/*.test.ts"] } },
+  pathSiteConfig({
+    basePath: BASE_PATH,
+    card: {
+      name: site.name,
+      description: site.description,
+      face: "sans",
+      paper: "#18181b",
+      ink: "#fafafa",
+      subtle: "#a1a1aa",
+      ornament: "bars",
+    },
+    plugins: [fumx()],
+  }),
   defineConfig({
     msch: {
       fallow: {
@@ -27,21 +28,7 @@ export default mergeConfig(
         ],
       },
     },
-    plugins: [
-      lapse(),
-      fumx(),
-      siteOgImage({
-        name: siteConfig.name,
-        description: siteConfig.description,
-        host: siteConfig.displayHost,
-        paper: "#18181b",
-        ink: "#fafafa",
-        subtle: "#a1a1aa",
-        face: "sans",
-        ornament: "bars",
-      }),
-    ],
+    plugins: [lapse()],
     worker: { format: "es", plugins: () => [fumx()] },
-    run: { tasks: { verify: { command: [], dependsOn: ["build"] } } },
   }),
 );

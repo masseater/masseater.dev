@@ -50,7 +50,9 @@ export interface Deck {
 }
 
 const titleOf = ({ title, facts }: Heading): readonly HTMLElement[] => [
-  make("h1")(CLASS.title, [title, make("i")(CLASS.cursor)]),
+  withAttributes({ "aria-hidden": "true" })(
+    make("p")(CLASS.title, [title, make("i")(CLASS.cursor)]),
+  ),
   div(
     CLASS.facts,
     pipe(
