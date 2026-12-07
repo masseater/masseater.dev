@@ -11,7 +11,7 @@ import { PortfolioHeader } from "./portfolio-header.ts";
 
 const POINTER_FOLLOWER = FollowViewportPointer();
 
-/** The page sources a page on the stage needs, because its backdrop adds one fixed style element. @stability experimental */
+/** @stability experimental */
 export const STAGE_SOURCES = { style: [BACKDROP_STYLE_HASH] } as const satisfies PageSources;
 
 const stageOf = <Msg>(

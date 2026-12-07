@@ -13,21 +13,17 @@ const HEADERS_FILE = "_headers";
 
 const pagePath = (page: string): string => `/${pageSlug(page)}`;
 
-type Sources = Readonly<{ clientCompute: boolean; blobWorkers: boolean }>;
-
 const policyWith =
-  (sources: Sources) =>
+  (blobWorkers: boolean) =>
   (scriptHashes: readonly string[]): string =>
-    contentSecurityPolicy({ scriptHashes, ...sources });
+    contentSecurityPolicy({ scriptHashes, blobWorkers });
 
 const write = Effect.fn("build.asset-headers")(function* write({
-  clientCompute,
   blobWorkers,
 }: Readonly<{
-  clientCompute: boolean;
   blobWorkers: boolean;
 }>) {
-  const policy = policyWith({ clientCompute, blobWorkers });
+  const policy = policyWith(blobWorkers);
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const entries = yield* fileSystem.readDirectory(OUTDIR, { recursive: true });
@@ -57,7 +53,6 @@ const write = Effect.fn("build.asset-headers")(function* write({
 const command = Command.make(
   "write-asset-headers",
   {
-    clientCompute: Flag.Boolean("client-compute").pipe(Flag.withDefault(false)),
     blobWorkers: Flag.Boolean("blob-workers").pipe(Flag.withDefault(false)),
   },
   write,

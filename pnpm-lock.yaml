@@ -988,9 +988,6 @@ importers:
       '@masseater.dev/effect-ui':
         specifier: workspace:*
         version: link:../../libs/effect-ui
-      '@masseater.dev/og-card':
-        specifier: workspace:*
-        version: link:../../libs/og-card
       '@masseater.dev/plover':
         specifier: workspace:*
         version: link:../../libs/plover
@@ -1147,9 +1144,6 @@ importers:
       '@masseater.dev/effect-ui':
         specifier: workspace:*
         version: link:../../libs/effect-ui
-      '@masseater.dev/og-card':
-        specifier: workspace:*
-        version: link:../../libs/og-card
       '@masseater.dev/plover':
         specifier: workspace:*
         version: link:../../libs/plover
@@ -1579,9 +1573,6 @@ importers:
       '@masseater.dev/effect-ui':
         specifier: workspace:*
         version: link:../../libs/effect-ui
-      '@masseater.dev/og-card':
-        specifier: workspace:*
-        version: link:../../libs/og-card
       '@masseater.dev/plover':
         specifier: workspace:*
         version: link:../../libs/plover
@@ -2062,9 +2053,6 @@ importers:
       '@masseater.dev/entry-markdown':
         specifier: workspace:*
         version: link:../../libs/entry-markdown
-      '@masseater.dev/og-card':
-        specifier: workspace:*
-        version: link:../../libs/og-card
       '@masseater.dev/plover':
         specifier: workspace:*
         version: link:../../libs/plover
@@ -2551,6 +2539,9 @@ importers:
       '@distilled.cloud/cloudflare':
         specifier: catalog:stack
         version: 1.0.0-rc.23(effect@4.2.0)
+      '@masseater.dev/og-card':
+        specifier: workspace:*
+        version: link:../../libs/og-card
       '@masseater.dev/owner-stack':
         specifier: workspace:*
         version: link:../../libs/owner-stack
