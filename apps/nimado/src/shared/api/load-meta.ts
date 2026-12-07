@@ -1,6 +1,6 @@
-import { Query } from "@effect/ui";
 import { withHttpClient } from "@masseater.dev/effect-ui";
 import { Meta, metaPath } from "@masseater.dev/nimado";
+import { Query } from "effect/ui";
 
 import { DataUnavailable } from "./data-unavailable.ts";
 import { STALE_TIME, loadJson } from "./load-json.ts";

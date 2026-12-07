@@ -1,8 +1,8 @@
-import type { Html } from "@effect/ui/html";
 import { ButtonLink, RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { buttonVariants } from "@r_masseater/masseater-utils/ui/button-variants";
 import { Array, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { SHARE_TARGETS, shareText } from "#/features/share-mosaic/lib/share.ts";
 import { AppRoute } from "#/shared/config/index.ts";

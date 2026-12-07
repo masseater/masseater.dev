@@ -1,6 +1,6 @@
-import { Html } from "@effect/ui/html";
 import { settled, together } from "@masseater.dev/plover";
 import { Option, Schema, pipe } from "effect";
+import { Html } from "effect/ui/html";
 
 import { ReadMoney, ReadTransactions } from "#/entities/money/index.ts";
 import { ReadDecks } from "#/entities/slide/index.ts";

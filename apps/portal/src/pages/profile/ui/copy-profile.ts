@@ -1,5 +1,5 @@
-import { Command } from "@effect/ui";
 import { Duration, Effect, Schema } from "effect";
+import { Command } from "effect/ui";
 
 import { ProfileMessage } from "./profile-message.ts";
 

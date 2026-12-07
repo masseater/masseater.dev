@@ -1,5 +1,5 @@
-import { Command } from "@effect/ui";
 import { Effect, Schema } from "effect";
+import { Command } from "effect/ui";
 
 import { Write, WrittenSchema, applyWrites } from "./doc-write.ts";
 import type { Written } from "./doc-write.ts";

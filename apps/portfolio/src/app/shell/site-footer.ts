@@ -1,10 +1,12 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 
 import { site } from "#/shared/config/index.ts";
 import { SocialLinkList } from "#/widgets/site-nav/index.ts";
 
 const FEED_LABEL = "RSS";
+
+const FEED_REGION = "フィード";
 
 /** @stability experimental */
 export const SiteFooter = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "footer"> =>
@@ -20,9 +22,10 @@ export const SiteFooter = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "footer"> =
     );
 
 /** @stability experimental */
-export const FeedLink = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "p"> =>
-  html.p
+export const FeedLink = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "aside"> =>
+  html.aside
     .class("vt-feed feed-slide-in fixed right-4 bottom-4 z-10 hidden sm:block")
+    .attr("aria-label", FEED_REGION)
     .children(
       html.a.class("stage-link px-2 py-3").attr("href", site.feedPath).children(FEED_LABEL),
     );

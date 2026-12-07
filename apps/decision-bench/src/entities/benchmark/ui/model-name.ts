@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 
 const SIZE = "10";
 const CENTER = "5";

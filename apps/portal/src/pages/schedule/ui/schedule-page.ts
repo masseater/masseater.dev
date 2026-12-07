@@ -1,8 +1,8 @@
-import type { View } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { ScheduleDetail, ScheduleRun } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Option, Schema, pipe } from "effect";
+import type { View } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import {
   DEFINITION_PATH,

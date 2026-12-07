@@ -1,6 +1,6 @@
-import { Mount } from "@effect/ui";
 import { mountSong } from "@masseater.dev/daw-view";
 import { Effect, Option, Schema, Stream, pipe } from "effect";
+import { Mount } from "effect/ui";
 
 import { recordingOf } from "#/entities/song/index.ts";
 

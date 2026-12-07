@@ -1,9 +1,9 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { DayViews, Table } from "@masseater.dev/nimado";
 import { shown } from "@masseater.dev/plover";
 import { Array as Arr } from "effect";
 import type { AsyncResult } from "effect/reactivity";
+import type { Html } from "effect/ui/html";
 
 import { Note, TEXT, entriesOf } from "#/entities/ranking/index.ts";
 import type { MetaValue, RankingSearch } from "#/entities/ranking/index.ts";

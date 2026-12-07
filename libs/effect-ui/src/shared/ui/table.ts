@@ -1,5 +1,3 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import {
   TABLE_BODY_CLASS,
   TABLE_CAPTION_CLASS,
@@ -12,6 +10,8 @@ import {
 } from "@r_masseater/masseater-utils/ui/table-class";
 import type { TableHeadVariant } from "@r_masseater/masseater-utils/ui/table-class";
 import { Array as Arr, pipe } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import type { HtmlElement } from "#/shared/lib/element-types.ts";
 

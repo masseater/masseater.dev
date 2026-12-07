@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import { Icon } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 import { Search } from "lucide";
 
 type Kept = Readonly<Record<string, string | undefined>>;

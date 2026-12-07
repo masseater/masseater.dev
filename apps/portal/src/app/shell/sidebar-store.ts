@@ -1,5 +1,5 @@
-import { Command, Component, Mount } from "@effect/ui";
 import { Effect, Option, Queue, Schema, Stream, pipe } from "effect";
+import { Command, Component, Mount } from "effect/ui";
 
 import { DEFAULT_SIDEBAR_WIDTH, sidebarWidthOf } from "#/shared/model/index.ts";
 

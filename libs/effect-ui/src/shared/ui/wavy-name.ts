@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import { toWavyLetters } from "@r_masseater/masseater-utils/ui/to-wavy-letters";
 import type { WavyLetter } from "@r_masseater/masseater-utils/ui/to-wavy-letters";
 import { Array as Arr, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import type { HtmlElement } from "#/shared/lib/element-types.ts";
 import { FollowPointer } from "#/shared/lib/pointer-mounts.ts";

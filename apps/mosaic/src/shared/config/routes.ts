@@ -1,6 +1,6 @@
-import { Route } from "@effect/ui";
 import { CHARACTERS } from "@thumb-mosaic/mosaic";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
+import { Route } from "effect/ui";
 
 const DEFAULT_SEED = 0;
 const SLUGS = pipe(
@@ -14,7 +14,6 @@ const SeedOrZero = Schema.Int.pipe(Schema.withDecodingDefaultKey(zeroSeed));
 /** @stability experimental */
 export const AppRoute = Route.union({
   Gallery: Route.make("/"),
-  NotFound: Route.make("/404"),
   Credits: Route.make("/:slug/credits", {
     params: Slug,
     search: {

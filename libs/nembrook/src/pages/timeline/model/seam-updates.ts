@@ -1,5 +1,5 @@
-import { Command } from "@effect/ui";
 import { Option, pipe } from "effect";
+import { Command } from "effect/ui";
 
 import { SendRequest } from "#/features/ask-claude/index.ts";
 import { TogglePlayback, timelineClips } from "#/features/preview-audio/index.ts";

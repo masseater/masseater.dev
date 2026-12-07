@@ -1,5 +1,5 @@
-import { Component, Query } from "@effect/ui";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
+import { Component, Query } from "effect/ui";
 
 import {
   filterPeople,

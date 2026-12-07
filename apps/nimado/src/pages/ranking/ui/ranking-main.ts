@@ -1,7 +1,7 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { shown } from "@masseater.dev/plover";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { Note, TEXT } from "#/entities/ranking/index.ts";
 import type { RankingSearch } from "#/entities/ranking/index.ts";

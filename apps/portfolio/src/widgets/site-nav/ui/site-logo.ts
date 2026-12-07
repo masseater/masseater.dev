@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import { WavyName } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 
 import { site } from "#/shared/config/index.ts";
 

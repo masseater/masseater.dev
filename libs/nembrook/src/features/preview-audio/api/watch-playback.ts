@@ -1,6 +1,6 @@
-import { Query } from "@effect/ui";
 import { Effect } from "effect";
 import type { Stream } from "effect";
+import { Query } from "effect/ui";
 
 import { Playback } from "#/features/preview-audio/model/playback.ts";
 import type { AnyPlayback } from "#/features/preview-audio/model/playback.ts";

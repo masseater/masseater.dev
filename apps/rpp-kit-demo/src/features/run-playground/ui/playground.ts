@@ -1,6 +1,6 @@
-import { Mount } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Mount } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import type { OutputValue } from "#/features/run-playground/model/output.ts";
 import type { SourceTabValue } from "#/features/run-playground/model/tabs.ts";

@@ -1,6 +1,6 @@
-import { Mount } from "@effect/ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Option, Schema, Stream } from "effect";
+import { Mount } from "effect/ui";
 
 import { DesignSchema } from "#/features/render-medley/index.ts";
 import { TimelinePageMessage } from "#/pages/timeline/model/messages.ts";

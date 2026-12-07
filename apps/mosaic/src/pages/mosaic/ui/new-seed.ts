@@ -1,5 +1,5 @@
-import { Command } from "@effect/ui";
 import { Effect, Random } from "effect";
+import { Command } from "effect/ui";
 
 import { MosaicMessage } from "./mosaic-message.ts";
 

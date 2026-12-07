@@ -1,8 +1,8 @@
-import type { Html } from "@effect/ui/html";
 import { Icon } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { percent } from "bench-summary/schema";
 import { String as Str, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 import { CircleAlert, ExternalLink, FlaskConical, Languages, Server, Sigma } from "lucide";
 
 import { colorOf, englishRows, englishSource, gap } from "#/entities/benchmark/index.ts";

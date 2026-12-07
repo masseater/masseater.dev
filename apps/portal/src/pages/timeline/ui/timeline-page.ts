@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, String as Str, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { ReadTimeline } from "#/entities/watashi/index.ts";
 import type { TimelineEntry } from "#/entities/watashi/index.ts";

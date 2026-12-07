@@ -1,5 +1,5 @@
-import { Html } from "@effect/ui/html";
 import { Option, Schema } from "effect";
+import { Html } from "effect/ui/html";
 
 import { LifeList, ReadRecords } from "#/entities/watashi/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";

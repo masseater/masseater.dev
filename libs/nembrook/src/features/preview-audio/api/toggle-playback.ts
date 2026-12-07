@@ -1,5 +1,5 @@
-import { Command } from "@effect/ui";
 import { Effect, Schema } from "effect";
+import { Command } from "effect/ui";
 
 import { Clip } from "#/features/preview-audio/model/playback.ts";
 

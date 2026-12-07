@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 
 import { colorOf, displayLabel } from "#/entities/benchmark/index.ts";
 import type { TaskEntry, TaskInfo } from "#/entities/benchmark/index.ts";

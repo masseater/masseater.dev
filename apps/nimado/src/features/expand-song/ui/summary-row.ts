@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Option } from "effect";
+import type { Html } from "effect/ui/html";
 
 import {
   NumberCell,

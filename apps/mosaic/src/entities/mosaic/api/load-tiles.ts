@@ -1,7 +1,7 @@
-import { Query } from "@effect/ui";
 import { withHttpClient } from "@masseater.dev/effect-ui";
 import { Tiles } from "@thumb-mosaic/mosaic";
 import { Schema } from "effect";
+import { Query } from "effect/ui";
 
 import { FileUnavailable } from "./file-unavailable.ts";
 import { jsonFile } from "./json-file.ts";

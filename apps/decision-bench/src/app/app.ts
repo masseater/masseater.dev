@@ -1,19 +1,20 @@
-import { Html } from "@effect/ui/html";
 import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
 import { SiteStage, STAGE_SOURCES } from "@masseater.dev/effect-ui";
-import { pages } from "@masseater.dev/plover";
+import { layout, page, pages } from "@masseater.dev/plover";
 import { Array as Arr, Option, Schema, pipe } from "effect";
+import { Html } from "effect/ui/html";
 
 import { tasks } from "#/entities/benchmark/index.ts";
+import { NotFoundPage } from "#/pages/not-found/index.ts";
 import { AppRoute, BASE_PATH, SITE_TITLE } from "#/shared/config/index.ts";
 
 import { AppMessage, AppModel, sortedBy, toggledSeries } from "./model.ts";
-import { pageHeadOf, pageOf } from "./page.ts";
+import { NOT_FOUND_HEAD, pageHeadOf, pageOf } from "./page.ts";
 
 const UNHOVERED = { focus: Option.none, hovered: Option.none } as const;
 
-const App = Html.component({
-  name: "App",
+const BenchPage = Html.component({
+  name: "BenchPage",
   props: Schema.Struct({ route: AppRoute }),
   model: AppModel,
   message: AppMessage,
@@ -40,15 +41,21 @@ const App = Html.component({
       step.evolve({ focus: () => Option.some(model), hovered: () => Option.some({ chart, key }) }),
     LeftMark: (step) => step.evolve(UNHOVERED),
   },
-  view: (html, model) => SiteStage({ html, children: [pageOf(html, model, html.props.route)] }),
+  view: (html, model) => pageOf(html, model, html.props.route),
 });
 
 /** @stability experimental */
-export const app = pages({
-  root: App,
-  routes: AppRoute,
+export const app = pages(AppRoute, {
+  shell: layout(AppRoute, {
+    name: "SiteStage",
+    view: (html, content) => SiteStage({ html, children: [content] }),
+  }),
+  pages: {
+    Leaderboard: page(BenchPage, { props: (route) => ({ route }), head: pageHeadOf }),
+    Task: page(BenchPage, { props: (route) => ({ route }), head: pageHeadOf }),
+  },
+  notFound: { head: NOT_FOUND_HEAD, view: NotFoundPage },
   ...pathSitePages({ basePath: BASE_PATH, name: SITE_TITLE, indexed: true }),
-  head: pageHeadOf,
   csp: STAGE_SOURCES,
   prerender: [
     AppRoute.print(AppRoute.Leaderboard()),

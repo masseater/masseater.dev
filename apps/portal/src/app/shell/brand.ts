@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import { Icon, RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 import { LayoutDashboard } from "lucide";
 
 import { SITE_NAME } from "#/shared/config/index.ts";

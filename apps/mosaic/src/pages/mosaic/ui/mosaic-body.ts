@@ -1,8 +1,8 @@
-import type { Component, View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { shown } from "@masseater.dev/plover";
 import { Layer, Option } from "effect";
 import { FetchHttpClient } from "effect/http";
+import type { Component, View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { LoadTiles, LoadVisit } from "#/entities/mosaic/index.ts";
 import type { ViewerRequestValue } from "#/entities/mosaic/index.ts";

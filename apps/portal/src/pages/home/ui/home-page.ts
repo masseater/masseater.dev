@@ -1,4 +1,4 @@
-import { Html } from "@effect/ui/html";
+import { plain } from "@masseater.dev/plover";
 import { Schema } from "effect";
 
 import { AppRoute } from "#/shared/routes/index.ts";
@@ -10,16 +10,10 @@ import { SideCards } from "./side-cards.ts";
 const NO_PROPS = {} as const;
 
 /** @stability experimental */
-export const HomePage = Html.component({
-  name: "HomePage",
-  props: Schema.Struct({ route: AppRoute.subset(["Home"]) }),
-  model: Schema.Struct({}),
-  message: Schema.Never,
-}).make({
-  init: () => ({}),
-  update: (step) => step.model,
-  view: (html) => {
-    const { route } = html.props;
+export const HomePage = plain(
+  "HomePage",
+  Schema.Struct({ route: AppRoute.subset(["Home"]) }),
+  (html, { route }) => {
     const activity = ActivityPanel(html, { key: "activity", props: { route } });
     return html.div
       .class("flex min-w-0 flex-col gap-5")
@@ -33,4 +27,4 @@ export const HomePage = Html.component({
           ),
       );
   },
-});
+);

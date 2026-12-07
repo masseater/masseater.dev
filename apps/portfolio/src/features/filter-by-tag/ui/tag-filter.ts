@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import type { TagCount } from "#/features/filter-by-tag/model/tag-filter.ts";
 
@@ -23,7 +23,7 @@ const TagLink = <Msg>({
   href: string;
   key: string;
 }>): HtmlElement<Msg, "li"> => {
-  const current = Option.getOrUndefined(Option.liftPredicate("page", () => active));
+  const current = Option.getOrUndefined(Option.liftPredicate("page" as const, () => active));
   return html.li
     .key(key)
     .class("max-w-full shrink-0")

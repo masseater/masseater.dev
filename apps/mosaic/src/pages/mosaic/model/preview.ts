@@ -1,5 +1,5 @@
-import { HtmlHead } from "@effect/ui/html";
 import { Array, Option, pipe } from "effect";
+import { HtmlHead } from "effect/ui/html";
 
 import { bundledMosaic, slugFile, variantFile } from "#/entities/mosaic/index.ts";
 import type { Mosaic } from "#/entities/mosaic/index.ts";

@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { headline, labelsOf, recordLabel } from "#/entities/watashi/model/life-item.ts";
 import type { LifeItemValue } from "#/entities/watashi/model/life-item.ts";

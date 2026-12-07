@@ -1,6 +1,6 @@
-import { Html } from "@effect/ui/html";
 import { Array as Arr, Option, pipe } from "effect";
 import { AsyncResult } from "effect/reactivity";
+import { Html } from "effect/ui/html";
 
 import { openRequest } from "#/entities/project/index.ts";
 import { Asked, SendRequest } from "#/features/ask-claude/index.ts";

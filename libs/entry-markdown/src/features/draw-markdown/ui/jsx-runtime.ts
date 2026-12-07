@@ -1,6 +1,6 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { Array as Arr, Function as Fn, Option, Predicate, Record as Rec, pipe } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 /** @stability experimental */
 export type Drawn = <Msg>(html: Html.H<Msg>) => View.Children<Msg, never>;

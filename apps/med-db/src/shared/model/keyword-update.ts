@@ -1,6 +1,6 @@
-import { Command, Router } from "@effect/ui";
-import type { Component } from "@effect/ui";
 import { Option, String as Str, pipe } from "effect";
+import { Command, Router } from "effect/ui";
+import type { Component } from "effect/ui";
 
 import { AppRoute } from "#/shared/routes/index.ts";
 import type { AppRouteType } from "#/shared/routes/index.ts";

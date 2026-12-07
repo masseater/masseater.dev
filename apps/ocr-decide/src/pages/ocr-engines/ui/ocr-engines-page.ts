@@ -1,8 +1,8 @@
-import type { View } from "@effect/ui";
-import { Component } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { shown } from "@masseater.dev/plover";
 import { Array as Arr, Schema, pipe } from "effect";
+import type { View } from "effect/ui";
+import { Component } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { GetJaBench } from "#/pages/ocr-engines/api/get-ja-bench.ts";
 import { COPY } from "#/pages/ocr-engines/model/copy.ts";

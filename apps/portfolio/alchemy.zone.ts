@@ -1,5 +1,6 @@
 import { DNS, Rum, Ruleset, Zone, providers, state } from "@alchemy.run/cloudflare";
 import { spendLimitProvider, zoneResources } from "@masseater.dev/cloudflare-account/zone";
+import { SECURITY_HEADERS_CREDENTIALLESS as SECURITY_HEADERS } from "@r_masseater/masseater-utils/security-headers";
 import { Stack } from "alchemy";
 import type { CompiledStack } from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";
@@ -7,7 +8,6 @@ import { Effect, Layer, Record as Rec, pipe } from "effect";
 import type { ConfigError } from "effect/Config";
 
 import { APP_NAME, PREFIX } from "./src/app/app-name.ts";
-import { SECURITY_HEADERS } from "./src/shared/config/security-headers.ts";
 import { DOMAIN, MOVED_HOSTS, MOVED_HOST_RULES } from "./src/shared/config/zone.ts";
 
 const CLOUDFLARE_RESPONSES =

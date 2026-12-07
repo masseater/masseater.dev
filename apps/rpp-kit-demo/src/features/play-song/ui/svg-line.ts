@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html";
+import type { Html } from "effect/ui/html";
 
 /** @stability experimental */
 export type SvgLine<Msg> = Html.SvgElement<Msg, never, SVGLineElement, "line">;

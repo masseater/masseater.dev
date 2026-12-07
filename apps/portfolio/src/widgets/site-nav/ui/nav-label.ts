@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { sectionMeta } from "#/shared/config/index.ts";
 import type { Section } from "#/shared/config/index.ts";

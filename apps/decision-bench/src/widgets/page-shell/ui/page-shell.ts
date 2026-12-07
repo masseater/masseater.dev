@@ -1,8 +1,8 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { Icon } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { String as Str, pipe } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 import { Clock } from "lucide";
 
 import { summary, TaskNav } from "#/entities/benchmark/index.ts";

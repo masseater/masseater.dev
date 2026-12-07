@@ -1,7 +1,7 @@
-import { Query } from "@effect/ui";
 import { withHttpClient } from "@masseater.dev/effect-ui";
 import { PublishedMosaic } from "@thumb-mosaic/mosaic";
 import { Schema } from "effect";
+import { Query } from "effect/ui";
 
 import { loadVisit } from "#/entities/mosaic/model/visit.ts";
 

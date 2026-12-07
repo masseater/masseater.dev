@@ -1,6 +1,6 @@
-import { Mount } from "@effect/ui";
 import { Effect, Option, Queue, Stream } from "effect";
 import type { Cause } from "effect";
+import { Mount } from "effect/ui";
 
 import type { OutputValue } from "#/features/run-playground/model/output.ts";
 import type { Panes } from "#/features/run-playground/model/playground.ts";

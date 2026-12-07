@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { Schema } from "effect";
+import { UiSchema } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { Selection } from "#/pages/timeline/index.ts";
 

@@ -1,7 +1,7 @@
-import type { Component } from "@effect/ui";
 import { settled, shownList } from "@masseater.dev/plover";
 import { Array, Option, pipe } from "effect";
 import type { AsyncResult } from "effect/reactivity";
+import type { Component } from "effect/ui";
 
 import {
   tileInChunk,

@@ -21,7 +21,6 @@
     "./styles.css": "./src/styles.css"
   },
   "dependencies": {
-    "@effect/ui": "catalog:",
     "@masseater.dev/effect-ui": "workspace:*"
   },
   "devDependencies": {

@@ -1,7 +1,7 @@
-import { Component } from "@effect/ui";
-import { HtmlLocator, HtmlScene } from "@effect/ui/html/testing";
 import { expect, it } from "@effect/vitest";
 import { Effect } from "effect";
+import { Component } from "effect/ui";
+import { HtmlLocator, HtmlScene } from "effect/ui/html/testing";
 
 import { project, work } from "#/entities/project/index.test.support.ts";
 import { SendRequest } from "#/features/ask-claude/index.ts";

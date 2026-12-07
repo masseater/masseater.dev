@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { Output } from "#/features/run-playground/model/output.ts";
 import type { Entry, OutputValue } from "#/features/run-playground/model/output.ts";

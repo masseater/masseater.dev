@@ -8,7 +8,6 @@
     "#/*": "./src/*"
   },
   "dependencies": {
-    "@effect/ui": "catalog:",
     "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/plover": "workspace:*",
     "@ocr-decide/measurements": "workspace:*",

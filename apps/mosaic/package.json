@@ -9,7 +9,6 @@
   },
   "dependencies": {
     "@effect/opentelemetry": "catalog:",
-    "@effect/ui": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/plover": "workspace:*",

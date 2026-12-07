@@ -1,4 +1,3 @@
-import type { Html } from "@effect/ui/html";
 import {
   Button,
   Icon,
@@ -13,6 +12,7 @@ import {
 } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide";
 
 import { ModelName } from "#/entities/benchmark/index.ts";

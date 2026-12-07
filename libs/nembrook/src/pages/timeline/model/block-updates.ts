@@ -1,6 +1,6 @@
-import { Command } from "@effect/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import { AsyncResult } from "effect/reactivity";
+import { Command } from "effect/ui";
 
 import {
   addBlock,

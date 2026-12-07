@@ -1,7 +1,7 @@
-import type { View } from "@effect/ui";
-import { Dialog } from "@effect/ui-kit";
-import type { Html } from "@effect/ui/html";
 import { Option, Predicate, pipe } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
+import { Dialog } from "effect/ui/kit";
 
 import { Brand } from "./brand.ts";
 import { ShellMessage } from "./shell-message.ts";
@@ -42,7 +42,7 @@ export const MobileMenu = ({
       const viewport = dialog.viewport(html.div.class("fixed inset-0 z-50")).children(popup);
       const backdrop = dialog.backdrop(html.div.class("fixed inset-0 z-50 bg-black/50"));
       const portal = pipe(
-        Option.fromNullishOr(dialog.portal(html.dialog)),
+        Option.fromNullishOr(dialog.portal(html.div)),
         Option.map((root) => root.children(backdrop, viewport)),
         Option.toArray,
       );
