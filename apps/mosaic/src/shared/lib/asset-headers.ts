@@ -3,9 +3,7 @@ import { FILES_DIR } from "@thumb-mosaic/mosaic";
 
 import { BASE_PATH } from "#/shared/config/index.ts";
 
-export const assetHeaders = headersFileFor([
-  `${BASE_PATH}/assets/*`,
-  `${BASE_PATH}/${FILES_DIR}/:slug/:version/*`,
-]);
-
-export const ASSET_HEADERS = assetHeaders({ documentHeaders: {}, pages: [] });
+export const ASSET_HEADERS = headersFileFor([`${BASE_PATH}/${FILES_DIR}/:slug/:version/*`])({
+  documentHeaders: {},
+  pages: [],
+});

@@ -1,9 +1,8 @@
 import type { Component, View } from "@effect/ui";
 import type { Html } from "@effect/ui/html";
-import { Layer } from "effect";
-import type { Option } from "effect";
+import { shown } from "@masseater.dev/plover";
+import { Layer, Option } from "effect";
 import { FetchHttpClient } from "effect/http";
-import { AsyncResult } from "effect/reactivity";
 
 import { LoadTiles, LoadVisit } from "#/entities/mosaic/index.ts";
 import type { ViewerRequestValue } from "#/entities/mosaic/index.ts";
@@ -47,22 +46,28 @@ export const mosaicBody = ({
   model: BodyModel;
   queries: BodyQueries;
 }>): View.Children<MosaicMessageValue, never> =>
-  AsyncResult.match(visitResult(queries.visit), {
-    onInitial: () => [MosaicLoading(html)],
-    onFailure: () => [MosaicStatus({ html, message: FAILED })],
-    onSuccess: ({ value }) =>
-      MosaicStage({
-        html,
-        state: overlayState({
-          visit: value,
-          arrived: model.arrived,
-          search: model.search,
-          tiles: queries.tiles,
-          chunk: queries.chunk,
-          selection: model.selection,
-        }),
-        ready: model.status === "ready",
-        request: model.request,
-        restored: model.restored,
+  Option.match(visitResult(queries.visit), {
+    onNone: () => [MosaicLoading(html)],
+    onSome: (result) =>
+      shown(result, {
+        loading: (): View.Children<MosaicMessageValue, never> => [MosaicLoading(html)],
+        failed: (): View.Children<MosaicMessageValue, never> => [
+          MosaicStatus({ html, message: FAILED }),
+        ],
+        ready: (visit) =>
+          MosaicStage({
+            html,
+            state: overlayState({
+              visit,
+              arrived: model.arrived,
+              search: model.search,
+              tiles: queries.tiles,
+              chunk: queries.chunk,
+              selection: model.selection,
+            }),
+            ready: model.status === "ready",
+            request: model.request,
+            restored: model.restored,
+          }),
       }),
   });

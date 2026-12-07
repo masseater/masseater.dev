@@ -1,6 +1,7 @@
 import type { Component } from "@effect/ui";
+import { settled, shownList } from "@masseater.dev/plover";
 import { Array, Option, pipe } from "effect";
-import { AsyncResult } from "effect/reactivity";
+import type { AsyncResult } from "effect/reactivity";
 
 import {
   tileInChunk,
@@ -19,17 +20,16 @@ type TileResults = Component.KeyedResults<typeof LoadTiles>;
 const NO_TILES: TileList = [];
 
 /** @stability experimental */
-export const visitResult = (visits: Visits): AsyncResult.AsyncResult<Visit, unknown> =>
+export const visitResult = (
+  visits: Visits,
+): Option.Option<AsyncResult.AsyncResult<Visit, unknown>> =>
   pipe(
     Array.head(visits),
-    Option.match({
-      onNone: (): AsyncResult.AsyncResult<Visit, unknown> => AsyncResult.initial(),
-      onSome: ({ result }) => result,
-    }),
+    Option.map(({ result }) => result),
   );
 
 const loadedVisit = (visits: Visits): Option.Option<Visit> =>
-  AsyncResult.value(visitResult(visits));
+  Option.flatMap(visitResult(visits), settled);
 
 /** @stability experimental */
 export const tileListPaths = ({
@@ -54,11 +54,10 @@ export const chunkPaths = ({
     Option.match({ onNone: () => [], onSome: (visit) => tileChunkPaths({ visit, selection }) }),
   );
 
+const noTiles = (): TileList => NO_TILES;
+
 const listOf = ({ result }: TileResults[number]): TileList =>
-  result.pipe(
-    AsyncResult.value,
-    Option.getOrElse(() => NO_TILES),
-  );
+  shownList(result, { loading: noTiles, failed: noTiles, empty: noTiles, ready: (tiles) => tiles });
 
 /** @stability experimental */
 export const overlayState = ({

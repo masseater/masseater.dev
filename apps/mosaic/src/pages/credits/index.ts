@@ -1,4 +1,3 @@
-/** @stability experimental */
-export { creditsHead, creditsTitle } from "./model/head.ts";
+export { creditsTitle } from "./model/title.ts";
 /** @stability experimental */
 export { CreditsPage } from "./ui/credits-page.ts";

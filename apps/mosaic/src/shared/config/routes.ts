@@ -1,8 +1,13 @@
 import { Route } from "@effect/ui";
-import { Effect, Schema } from "effect";
+import { CHARACTERS } from "@thumb-mosaic/mosaic";
+import { Array as Arr, Effect, Schema, pipe } from "effect";
 
 const DEFAULT_SEED = 0;
-const Slug = { slug: Schema.String };
+const SLUGS = pipe(
+  CHARACTERS,
+  Arr.map(({ slug }) => slug),
+);
+const Slug = { slug: Schema.Literals(SLUGS) };
 const zeroSeed = Effect.succeed(DEFAULT_SEED);
 const SeedOrZero = Schema.Int.pipe(Schema.withDecodingDefaultKey(zeroSeed));
 
@@ -28,3 +33,15 @@ export const MosaicRoute = AppRoute.subset(["Mosaic"]);
 
 /** @stability experimental */
 export const CreditsRoute = AppRoute.subset(["Credits"]);
+
+/** @stability experimental */
+export const PRERENDERED: readonly string[] = [
+  AppRoute.print(AppRoute.Gallery()),
+  ...pipe(
+    SLUGS,
+    Arr.flatMap((slug) => [
+      AppRoute.print(AppRoute.Mosaic({ params: { slug }, search: {} })),
+      AppRoute.print(AppRoute.Credits({ params: { slug }, search: {} })),
+    ]),
+  ),
+];

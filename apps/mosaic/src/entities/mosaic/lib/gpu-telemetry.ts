@@ -1,6 +1,6 @@
 import { Effect, Predicate } from "effect";
 
-import { flushTraces, runtime } from "#/shared/lib/telemetry.ts";
+import { runtime } from "#/shared/lib/telemetry.ts";
 
 export type Releasable = Pick<GPUDevice, "destroy">;
 
@@ -23,7 +23,6 @@ const reportHide = (persisted: boolean): void => {
           "mosaic.page.persisted": persisted,
         },
       }),
-      Effect.andThen(flushTraces),
     ),
   );
 };
@@ -33,9 +32,13 @@ const watchPageHide = (): void => {
     return;
   }
   live.watching = true;
-  globalThis.addEventListener("pagehide", (event) => {
-    reportHide(persistedOf(event));
-  });
+  globalThis.addEventListener(
+    "pagehide",
+    (event) => {
+      reportHide(persistedOf(event));
+    },
+    { capture: true },
+  );
 };
 
 const lifetime = (device: GPUDevice): Effect.Effect<void> =>

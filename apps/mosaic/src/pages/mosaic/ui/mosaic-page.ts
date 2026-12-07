@@ -2,7 +2,7 @@ import { Command, Component, Router } from "@effect/ui";
 import { Html } from "@effect/ui/html";
 import { Option, Predicate, Schema } from "effect";
 
-import { LoadTiles, LoadVisit, ViewerRequest } from "#/entities/mosaic/index.ts";
+import { LoadTiles, LoadVisit, ViewerRequest, mosaicTitle } from "#/entities/mosaic/index.ts";
 import { AppRoute, MosaicRoute } from "#/shared/config/index.ts";
 
 import { DataLayer, mosaicBody } from "./mosaic-body.ts";
@@ -86,6 +86,7 @@ const MosaicPageNoDeps = Html.component({
   },
   view: (html, model) =>
     html.main.class("bg-background fixed inset-0 overflow-hidden").children(
+      html.h1.class("sr-only").children(mosaicTitle(html.props.route.params.slug)),
       mosaicBody({ html, model, queries: html.queries }),
       MosaicCredit({
         html,
