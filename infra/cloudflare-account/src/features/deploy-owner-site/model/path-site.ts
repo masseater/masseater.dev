@@ -6,6 +6,8 @@ const ZONE = "masseater.dev";
 
 const PLOVER_CPU_MS = 5000;
 
+const PLOVER_WORKER = "Web";
+
 const routesUnder = (basePath: string): { pattern: string; zoneName: string }[] => [
   { pattern: `${ZONE}${basePath}*`, zoneName: ZONE },
 ];
@@ -33,8 +35,9 @@ export const pathSite = Effect.fn("pathSite")(function* pathSite({
 
 export const ploverPathSite = Effect.fn("ploverPathSite")(function* ploverPathSite(
   basePath: string,
+  worker: string = PLOVER_WORKER,
 ) {
-  return yield* Website.Vite("Web", {
+  return yield* Website.Vite(worker, {
     compatibility: { date: compatibility.date, flags: [...compatibility.flags] },
     limits: { cpuMs: PLOVER_CPU_MS },
     logpush: true,

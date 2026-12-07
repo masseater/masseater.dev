@@ -10,7 +10,7 @@ export default Stack(
   APP_NAME,
   tracedStackProps,
   Effect.gen(function* stack() {
-    const { url } = yield* ploverPathSite(BASE_PATH);
+    const { url } = yield* ploverPathSite(BASE_PATH, "LandingPage");
     yield* requireAppPrefix;
     return { url };
   }),
