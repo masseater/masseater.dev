@@ -25,7 +25,7 @@ import {
   repositoryName,
   sourceWorkflows,
   verify,
-  workflowGrant,
+  githubGrantOf,
 } from "#/entities/credential/index.ts";
 import type { GitHubAppFailed, Claims, Issued } from "#/entities/credential/index.ts";
 import { issueAppPassword } from "#/features/issue-app-password/index.ts";
@@ -144,9 +144,7 @@ const issueGitHubToken = (
 ): Effect.Effect<Option.Option<Issued>, IssueError> =>
   Effect.gen(function* createGitHubToken() {
     const grants = yield* decodeGrants(env);
-    const grant = Option.orElse(workflowGrant(workflows)(claims), () =>
-      Arr.findFirst(grantKeys(claims), (key) => Option.fromNullishOr(grants.github[key])),
-    );
+    const grant = githubGrantOf({ github: grants.github, workflows })(claims);
     if (Option.isNone(grant)) {
       return Option.none();
     }

@@ -16,13 +16,13 @@ export {
   OWNER,
   OWNER_ID,
   Rejected,
+  githubGrantOf,
   grantKeys,
   isGranted,
   repositoryName,
   sourceWorkflows,
   verify,
   workflowFile,
-  workflowGrant,
 } from "./model/github-oidc.ts";
 export type { Claims } from "./model/github-oidc.ts";
 export { answeredAs, postRoute } from "./model/route-response.ts";
