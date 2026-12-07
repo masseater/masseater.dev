@@ -97,6 +97,7 @@ export type RepositorySettingsProps = Readonly<{
   actionsCreatePullRequests: boolean;
   collaboratorPullRequests: boolean;
   vulnerabilityReporting: boolean;
+  issues: boolean;
 }>;
 
 const ENABLED = { status: "enabled" } as const;
@@ -138,6 +139,7 @@ const applySettings = (
       owner: settings.owner,
       repo: settings.name,
       allow_update_branch: settings.allowUpdateBranch,
+      has_issues: settings.issues,
       squash_merge_commit_title: settings.squashMergeCommitTitle,
       squash_merge_commit_message: "COMMIT_MESSAGES",
       ...securityOf(settings.secretScanning),
