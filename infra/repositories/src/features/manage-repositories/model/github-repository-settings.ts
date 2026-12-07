@@ -29,6 +29,10 @@ const CODEX_PLUGIN = 1_197_915_304;
 
 const ACTIONS_PULL_REQUEST_REPOSITORIES: ReadonlySet<number> = new Set([CODEX_PLUGIN]);
 
+const MASSEATER_DEV = 1_411_948_414;
+
+const ISSUE_REPOSITORIES: ReadonlySet<number> = new Set([MASSEATER_DEV]);
+
 export const settingsOf = (
   repository: ManagedRepository,
 ): Effect.Effect<unknown, never, Provider<RepositorySettingsResource>> =>
@@ -41,4 +45,5 @@ export const settingsOf = (
     actionsCreatePullRequests: ACTIONS_PULL_REQUEST_REPOSITORIES.has(repository.id),
     collaboratorPullRequests: !repository.private,
     vulnerabilityReporting: !repository.private,
+    issues: ISSUE_REPOSITORIES.has(repository.id),
   });
