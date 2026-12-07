@@ -412,8 +412,8 @@ catalogs:
       specifier: 0.18.0
       version: 0.18.0
     '@r_masseater/msch':
-      specifier: 0.143.0
-      version: 0.143.0
+      specifier: 0.146.0
+      version: 0.146.0
     '@resvg/resvg-js':
       specifier: 2.6.2
       version: 2.6.2
@@ -893,7 +893,7 @@ importers:
         version: 0.18.0(017188acf871d2c5774cf08a27496ff6)
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.143.0(fc8b20cf8fd7ae97568daa1548ec495e)
+        version: 0.146.0(fc8b20cf8fd7ae97568daa1548ec495e)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -1670,7 +1670,7 @@ importers:
         version: 0.18.0(db1250519781866e1673b0899b1d2240)
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.143.0(d322c2fb38aa67de5d2e896bcdcc97d6)
+        version: 0.146.0(d322c2fb38aa67de5d2e896bcdcc97d6)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -3403,7 +3403,7 @@ importers:
         version: 0.76.0
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.143.0(d322c2fb38aa67de5d2e896bcdcc97d6)
+        version: 0.146.0(d322c2fb38aa67de5d2e896bcdcc97d6)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
@@ -3921,7 +3921,7 @@ importers:
     devDependencies:
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.143.0(d322c2fb38aa67de5d2e896bcdcc97d6)
+        version: 0.146.0(d322c2fb38aa67de5d2e896bcdcc97d6)
       vite-plus:
         specifier: catalog:stack
         version: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -4042,7 +4042,7 @@ importers:
     devDependencies:
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.143.0(2feb5fa07566b136fd24704b7918b8e1)
+        version: 0.146.0(2feb5fa07566b136fd24704b7918b8e1)
       vite-plus:
         specifier: catalog:stack
         version: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -4123,7 +4123,7 @@ importers:
         version: 1.2.3
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.143.0(2feb5fa07566b136fd24704b7918b8e1)
+        version: 0.146.0(2feb5fa07566b136fd24704b7918b8e1)
       vite-plus:
         specifier: catalog:stack
         version: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -4198,7 +4198,7 @@ importers:
     devDependencies:
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.143.0(2feb5fa07566b136fd24704b7918b8e1)
+        version: 0.146.0(2feb5fa07566b136fd24704b7918b8e1)
       vite-plus:
         specifier: catalog:stack
         version: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -7638,16 +7638,16 @@ packages:
       vite-plus:
         optional: true
 
-  '@r_masseater/mdlct@0.6.0':
-    resolution: {integrity: sha512-cLX0JTX7Gp8CCG3xUQQYtVno7VnZIA5QhJaddaDJ+sF8GYC+ot/q+ZmX1nQZbBAn9mkLqEz3ffcWrDF2k3DRFA==}
+  '@r_masseater/mdlct@0.8.0':
+    resolution: {integrity: sha512-bes4QwMDhWSvZNWsEe3EQ3pirooB9q1amNBGxb4CIRxwOz+jlpex12zRCzJcve2vlNSdIqVEELgo4odNlHzerA==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
       '@effect/platform-node': ^4.1.0
       effect: ^4.1.0
 
-  '@r_masseater/msch@0.143.0':
-    resolution: {integrity: sha512-atK8lH9nzUO4wNxMGEYC2Y6GudmecsghV4pGJCjRDn17Tjv//JqaxCEoNTDRE1IvX8ahP6ZAGfuHCNxQHqjMTg==}
+  '@r_masseater/msch@0.146.0':
+    resolution: {integrity: sha512-Yh45YZKhlufoi9Dn72OvwEvHZRnt2uD/moxWgpJ7R2YzfCLmxgw64XPPxL7RQ4bOux1cBi9DT7jj0zUjdVvBIA==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -19164,7 +19164,7 @@ snapshots:
       tw-animate-css: 1.4.0
       vite-plus: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
 
-  '@r_masseater/mdlct@0.6.0(179a74afc702be551366fc99a3904d31)':
+  '@r_masseater/mdlct@0.8.0(179a74afc702be551366fc99a3904d31)':
     dependencies:
       '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/masseater-utils': 0.18.0(ca69b76edc538bbdd0b7bc792cd1d828)
@@ -19221,7 +19221,7 @@ snapshots:
       - vite
       - vite-plus
 
-  '@r_masseater/mdlct@0.6.0(d904dbfdaabca3e7fd56278c538e8830)':
+  '@r_masseater/mdlct@0.8.0(d904dbfdaabca3e7fd56278c538e8830)':
     dependencies:
       '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/masseater-utils': 0.18.0(017188acf871d2c5774cf08a27496ff6)
@@ -19278,7 +19278,7 @@ snapshots:
       - vite
       - vite-plus
 
-  '@r_masseater/mdlct@0.6.0(de76e3b8cd62988c491d4f42db737cd1)':
+  '@r_masseater/mdlct@0.8.0(de76e3b8cd62988c491d4f42db737cd1)':
     dependencies:
       '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/masseater-utils': 0.18.0(db1250519781866e1673b0899b1d2240)
@@ -19335,7 +19335,7 @@ snapshots:
       - vite
       - vite-plus
 
-  '@r_masseater/msch@0.143.0(2feb5fa07566b136fd24704b7918b8e1)':
+  '@r_masseater/msch@0.146.0(2feb5fa07566b136fd24704b7918b8e1)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@commitlint/types': 21.3.0
@@ -19354,7 +19354,7 @@ snapshots:
       '@r_masseater/fu4': 0.6.4(f9ba8eefa77fc5dbbab8511a133adc82)
       '@r_masseater/h56m': 0.5.4(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@r_masseater/masseater-utils@0.18.0(ca69b76edc538bbdd0b7bc792cd1d828))(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.2.0)(vite-plus@1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@r_masseater/masseater-utils': 0.18.0(ca69b76edc538bbdd0b7bc792cd1d828)
-      '@r_masseater/mdlct': 0.6.0(179a74afc702be551366fc99a3904d31)
+      '@r_masseater/mdlct': 0.8.0(179a74afc702be551366fc99a3904d31)
       '@r_masseater/oxlint-plugin-decision': 0.12.1(@effect/platform-node-shared@4.2.0(effect@4.2.0))(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0)))(effect@4.2.0)(oxlint@1.96.0(oxlint-tsgolint@7.0.2009)(vite-plus@1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)))
       '@r_masseater/oxlint-typed-rules': 0.7.8(effect@4.2.0)(tsrs@7.1.0-beta.tsrs7)
       '@r_masseater/textlint-rule-preset-ja': 0.5.1(8f190de7e24efeb2e3201426525b334d)
@@ -19429,7 +19429,7 @@ snapshots:
       - ts-content-mapper
       - tw-animate-css
 
-  '@r_masseater/msch@0.143.0(d322c2fb38aa67de5d2e896bcdcc97d6)':
+  '@r_masseater/msch@0.146.0(d322c2fb38aa67de5d2e896bcdcc97d6)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@commitlint/types': 21.3.0
@@ -19448,7 +19448,7 @@ snapshots:
       '@r_masseater/fu4': 0.6.4(644756e08235133ed34e2ffd380cb683)
       '@r_masseater/h56m': 0.5.4(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@r_masseater/masseater-utils@0.18.0(db1250519781866e1673b0899b1d2240))(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.2.0)(vite-plus@1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@r_masseater/masseater-utils': 0.18.0(db1250519781866e1673b0899b1d2240)
-      '@r_masseater/mdlct': 0.6.0(de76e3b8cd62988c491d4f42db737cd1)
+      '@r_masseater/mdlct': 0.8.0(de76e3b8cd62988c491d4f42db737cd1)
       '@r_masseater/oxlint-plugin-decision': 0.12.1(@effect/platform-node-shared@4.2.0(effect@4.2.0))(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0)))(effect@4.2.0)(oxlint@1.96.0(oxlint-tsgolint@7.0.2009)(vite-plus@1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)))
       '@r_masseater/oxlint-typed-rules': 0.7.8(effect@4.2.0)(tsrs@7.1.0-beta.tsrs7)
       '@r_masseater/textlint-rule-preset-ja': 0.5.1(ae200408bb92e1f8d067eae0dc141a76)
@@ -19523,7 +19523,7 @@ snapshots:
       - ts-content-mapper
       - tw-animate-css
 
-  '@r_masseater/msch@0.143.0(fc8b20cf8fd7ae97568daa1548ec495e)':
+  '@r_masseater/msch@0.146.0(fc8b20cf8fd7ae97568daa1548ec495e)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@commitlint/types': 21.3.0
@@ -19542,7 +19542,7 @@ snapshots:
       '@r_masseater/fu4': 0.6.4(530e3ea0cb47f8ba17752a0f1d3cd05d)
       '@r_masseater/h56m': 0.5.4(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0)))(@r_masseater/masseater-utils@0.18.0(017188acf871d2c5774cf08a27496ff6))(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.2.0)(vite-plus@1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@r_masseater/masseater-utils': 0.18.0(017188acf871d2c5774cf08a27496ff6)
-      '@r_masseater/mdlct': 0.6.0(d904dbfdaabca3e7fd56278c538e8830)
+      '@r_masseater/mdlct': 0.8.0(d904dbfdaabca3e7fd56278c538e8830)
       '@r_masseater/oxlint-plugin-decision': 0.12.1(@effect/platform-node-shared@4.2.0(effect@4.2.0))(@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0)))(effect@4.2.0)(oxlint@1.96.0(oxlint-tsgolint@7.0.2009)(vite-plus@1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)))
       '@r_masseater/oxlint-typed-rules': 0.7.8(effect@4.2.0)(tsrs@7.1.0-beta.tsrs7)
       '@r_masseater/textlint-rule-preset-ja': 0.5.1(a56787df1e3f400c20c6760174408938)
