@@ -406,8 +406,8 @@ catalogs:
       specifier: 0.5.4
       version: 0.5.4
     '@r_masseater/intent-book':
-      specifier: 0.4.0
-      version: 0.4.0
+      specifier: 0.5.0
+      version: 0.5.0
     '@r_masseater/masseater-utils':
       specifier: 0.20.1
       version: 0.20.1
@@ -1855,7 +1855,7 @@ importers:
         version: link:../../infra/start-site
       '@r_masseater/intent-book':
         specifier: 'catalog:'
-        version: 0.4.0(f92f80af1f4fc86e0ef4fed20f4e5a30)
+        version: 0.5.0(f92f80af1f4fc86e0ef4fed20f4e5a30)
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))
@@ -7519,8 +7519,8 @@ packages:
       vite-plus:
         optional: true
 
-  '@r_masseater/intent-book@0.4.0':
-    resolution: {integrity: sha512-qyaZKs68Lo45S36oju61KcITeByxg32N18ys74P8lZtnS8ulGflC9wIBK8ScnMSgjILBLcFRrZtd9g60VCtnWQ==}
+  '@r_masseater/intent-book@0.5.0':
+    resolution: {integrity: sha512-WNWz/KgzQ0S1B7++c1CQAGAqYeut7cJ8BfHBzEDSkhVu1Gh19S5K99tYE5t7m8uQTQcC2X+ObYNhH96zloxWzw==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -18936,7 +18936,7 @@ snapshots:
       vite: '@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1)'
       vite-plus: 1.9.0(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.8(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs7)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
 
-  '@r_masseater/intent-book@0.4.0(f92f80af1f4fc86e0ef4fed20f4e5a30)':
+  '@r_masseater/intent-book@0.5.0(f92f80af1f4fc86e0ef4fed20f4e5a30)':
     dependencies:
       '@effect/platform-node': 4.2.0(effect@4.2.0)(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@npmcli/package-json': 8.0.1
