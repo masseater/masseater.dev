@@ -14,7 +14,6 @@ import { site } from "./src/shared/config/site.ts";
 
 const DOMAIN = new URL(site.url).hostname;
 const PRODUCTION_STAGE = "prod";
-const CF_BEACON_TOKEN = "021b4961f3fd419297b186136a5a8a0a";
 
 const OWNED_ZONE = Option.some(DOMAIN);
 
@@ -36,7 +35,7 @@ const web = Effect.gen(function* web() {
     outdir: "dist/client",
     main: "./src/app/site.ts",
     logpush: true,
-    env: { STARS, STARS_LIMITER, VISITOR_SALT, VITE_CF_BEACON_TOKEN: CF_BEACON_TOKEN },
+    env: { STARS, STARS_LIMITER, VISITOR_SALT },
     assets: {
       htmlHandling: "auto-trailing-slash",
       notFoundHandling: "404-page",

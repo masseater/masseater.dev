@@ -8,12 +8,9 @@ import { APP_NAME, requireAppPrefix } from "./src/shared/config/app-name.ts";
 import { ZONE } from "./src/shared/config/cloudflare.ts";
 import { BASE_PATH } from "./src/shared/config/site-base-path.ts";
 
-const CF_BEACON_TOKEN = "021b4961f3fd419297b186136a5a8a0a";
-
 const web = Effect.gen(function* web() {
   const site = yield* Build("WebBuild", {
     command: "vp run build",
-    env: { VITE_CF_BEACON_TOKEN: CF_BEACON_TOKEN },
     outdir: "dist/client",
     memo: false,
   });

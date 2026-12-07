@@ -1,7 +1,7 @@
 import { layerHttp } from "@effect/ui/html/HtmlServerHttp";
-import { siteDocument } from "@masseater.dev/effect-ui/site-server";
 import { Array as Arr, Layer, pipe } from "effect";
 import { HttpRouter, HttpServerResponse } from "effect/http";
+import { document } from "virtual:@effect/ui/document";
 
 import { categories } from "#/entities/entry/index.server.ts";
 import { entries, feedXml } from "#/entities/entry/index.ts";
@@ -27,7 +27,7 @@ const pages = Layer.mergeAll(
   layerHttp(App, {
     routes: AppRoute,
     base: import.meta.env.BASE_URL,
-    document: siteDocument,
+    document,
     status: statusOf,
   }),
   feed,
