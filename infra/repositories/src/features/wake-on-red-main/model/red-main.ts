@@ -48,7 +48,7 @@ const WAKE_KINDS: Readonly<Record<string, Kind>> = {
     quietFor: Duration.toMillis(Duration.fromInputUnsafe("30 minutes")),
     lines: ({ runUrl, repository, landed }) => [
       `${repository} の main の verify が失敗した。`,
-      "mstyle スキルの playbooks/red-main.md に従って、緑に戻るまで進める。",
+      "mstyle スキルの usecases/red-main.md に従って、緑に戻るまで進める。",
       `失敗した実行: ${runUrl}`,
       ...landedLines(landed),
     ],
