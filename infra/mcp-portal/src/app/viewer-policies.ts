@@ -12,11 +12,6 @@ const CREDENTIAL_BROKER_STACK = {
 const issued = (secret: Redacted.Redacted | undefined): Effect.Effect<Redacted.Redacted> =>
   Effect.fromOption(Option.fromNullishOr(secret)).pipe(Effect.orDie);
 
-/**
- * The service token that agents without a browser send as `CF-Access-Client-Id` and
- * `CF-Access-Client-Secret`, its two values kept in the broker's Secrets Store for the
- * portal's credentials page, and the one policy that lets the token in.
- */
 const serviceTokenPolicy = Effect.gen(function* serviceTokenPolicy() {
   const token = yield* Access.ServiceToken("McpServiceToken", {
     name: "mcp-portal-agents",
@@ -40,7 +35,6 @@ const serviceTokenPolicy = Effect.gen(function* serviceTokenPolicy() {
   });
 });
 
-/** The policies of every MCP Access app: the owner's login first, then the agents' token. */
 export const viewerPolicies = Effect.gen(function* viewerPolicies() {
   const owner = yield* Access.Policy.ref("OwnerPolicy", OWNER_POLICY_STACK);
   const agents = yield* serviceTokenPolicy;
