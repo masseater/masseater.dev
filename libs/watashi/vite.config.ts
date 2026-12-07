@@ -14,6 +14,7 @@ export default defineConfig({
   },
   plugins: [lapse()],
   test: {
+    isolate: false,
     testTimeout: 60_000,
   },
   run: {
