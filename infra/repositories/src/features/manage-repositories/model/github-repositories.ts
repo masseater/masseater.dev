@@ -13,7 +13,6 @@ import { layer as fetchHttpClient } from "effect/http/FetchHttpClient";
 export const OWNER = "masseater";
 const PAGE_SIZE = 100;
 const FIRST_PAGE = 1;
-const UP_TO_DATE_WORKFLOW = ".github/workflows/up-to-date.yml";
 
 export type ManagedRepository = Readonly<{
   id: number;
@@ -68,7 +67,9 @@ const unarchiveFrom = Effect.fn("unarchiveFrom")(function* unarchiveFrom(ids: Re
 export const unarchive = (ids: ReadonlySet<number>): Effect.Effect<void> =>
   Effect.promise(() => gitHubApi.runPromise(unarchiveFrom(ids)));
 
-export const hasUpToDateWorkflow = (repository: ManagedRepository): Effect.Effect<boolean> =>
+export const workflowFilesOf = (
+  repository: ManagedRepository,
+): Effect.Effect<ReadonlySet<string>> =>
   Effect.promise(() =>
     gitHubApi.runPromise(
       listRepoWorkflows({ owner: OWNER, repo: repository.name, per_page: PAGE_SIZE }).pipe(
@@ -76,11 +77,14 @@ export const hasUpToDateWorkflow = (repository: ManagedRepository): Effect.Effec
       ),
     ),
   ).pipe(
-    Effect.map(({ workflows }) =>
-      pipe(
-        workflows,
-        Arr.some(({ path }) => path === UP_TO_DATE_WORKFLOW),
-      ),
+    Effect.map(
+      ({ workflows }) =>
+        new Set(
+          pipe(
+            workflows,
+            Arr.map(({ path }) => path),
+          ),
+        ),
     ),
   );
 

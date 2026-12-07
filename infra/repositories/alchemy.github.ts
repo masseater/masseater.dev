@@ -5,19 +5,19 @@ import { PUBLISHES } from "@masseater.dev/exposure-protocol/public-repository";
 import { Stack } from "alchemy";
 import type { CompiledStack } from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";
-import { Effect, Layer, pipe } from "effect";
+import { Array as Arr, Effect, Layer, pipe } from "effect";
 import type { ConfigError } from "effect/Config";
 
 import {
   OWNER,
   activeOf,
-  hasUpToDateWorkflow,
   protectedOf,
   repositories,
   settingsOf,
   settingsProvider,
   targetsOf,
   unarchive,
+  workflowFilesOf,
 } from "./src/features/manage-repositories/index.ts";
 import type { Plan, Profiles } from "./src/features/manage-repositories/index.ts";
 
@@ -75,27 +75,36 @@ const ARCHIVES: ReadonlySet<number> = new Set<number>();
 
 const UNARCHIVES: ReadonlySet<number> = new Set<number>();
 
-const upToDateContextOf = (name: string): string => {
-  if (name === REUSABLE_WORKFLOWS_REPOSITORY) {
-    return "up-to-date";
+const WORKFLOWS_DIRECTORY = ".github/workflows";
+
+const REQUIRED_WORKFLOWS = ["up-to-date", "verify-renovate"] as const;
+
+const contextOf = (repository: string, workflow: string): string => {
+  if (repository === REUSABLE_WORKFLOWS_REPOSITORY) {
+    return workflow;
   }
-  return "up-to-date / up-to-date";
+  return `${workflow} / ${workflow}`;
 };
 
 const rulesOf = (
   name: string,
-  upToDate: boolean,
+  workflows: ReadonlySet<string>,
 ): Pick<RulesetProps, "deletion" | "nonFastForward" | "requiredStatusChecks"> => {
   const protection = { deletion: true, nonFastForward: true };
-  if (!upToDate) {
+  const checks = pipe(
+    REQUIRED_WORKFLOWS,
+    Arr.filter((workflow) => workflows.has(`${WORKFLOWS_DIRECTORY}/${workflow}.yml`)),
+    Arr.map((workflow) => ({
+      context: contextOf(name, workflow),
+      integrationId: GITHUB_ACTIONS_APP_ID,
+    })),
+  );
+  if (!Arr.isReadonlyArrayNonEmpty(checks)) {
     return protection;
   }
   return {
     ...protection,
-    requiredStatusChecks: {
-      checks: [{ context: upToDateContextOf(name), integrationId: GITHUB_ACTIONS_APP_ID }],
-      strictRequiredStatusChecksPolicy: false,
-    },
+    requiredStatusChecks: { checks, strictRequiredStatusChecksPolicy: false },
   };
 };
 
@@ -124,14 +133,14 @@ const github: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
       Effect.forEach(
         items,
         (repository) =>
-          hasUpToDateWorkflow(repository).pipe(
-            Effect.flatMap((upToDate) =>
+          workflowFilesOf(repository).pipe(
+            Effect.flatMap((workflows) =>
               Ruleset(`Ruleset${repository.id}`, {
                 owner: OWNER,
                 repository: repository.name,
                 name: "protect default branch",
                 conditions: { include: ["~DEFAULT_BRANCH"] },
-                ...rulesOf(repository.name, upToDate),
+                ...rulesOf(repository.name, workflows),
               }).pipe(adopt(true)),
             ),
           ),
