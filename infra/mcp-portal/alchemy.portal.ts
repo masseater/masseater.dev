@@ -207,6 +207,12 @@ const mcpPortal = gen(function* mcpPortal() {
         allowedUris: [
           "https://claude.ai/api/mcp/auth_callback",
           "https://agent.meta.ai/api/hatch/oauth/callback",
+          "https://oauth-redirect.googleusercontent.com/r/*",
+          "https://oauth-redirect-sandbox.googleusercontent.com/r/*",
+          "https://oauth-redirect-test.googleusercontent.com/r/*",
+          "https://oauth-redirect.googleusercontent.com/a/*",
+          "https://oauth-redirect-sandbox.googleusercontent.com/a/*",
+          "https://oauth-redirect-test.googleusercontent.com/a/*",
         ],
       },
     },
