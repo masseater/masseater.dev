@@ -5,7 +5,7 @@ tags: ["Effect", "Rust", "TypeScript", "Tauri"]
 published: true
 ---
 
-[effect2rs](https://github.com/masseater/ecosystems/tree/main/libs/masseater-utils/src/app/effect2rs.ts) は、Effect Schema から serde derive を用いて Rust の型を生成する。私のデスクトップアプリは Tauri で構築されており、Rust プロセスの前に TypeScript のウェブ側を配置し、両者間のすべてのメッセージは 2 回型付けされていた。1 回は Effect Schema として、そしてもう 1 回は手書きの Rust 構造体としてだ。effect2rs は Effect Schema を唯一の定義とし、そこから Rust 側を生成する。自分用に構築したため、npm には掲載していない。
+[effect2rs](https://github.com/masseater/ecosystems/tree/main/libs/masseater-utils/src/effect2rs.ts) は、Effect Schema から serde derive を用いて Rust の型を生成する。私のデスクトップアプリは Tauri で構築されており、Rust プロセスの前に TypeScript のウェブ側を配置し、両者間のすべてのメッセージは 2 回型付けされていた。1 回は Effect Schema として、そしてもう 1 回は手書きの Rust 構造体としてだ。effect2rs は Effect Schema を唯一の定義とし、そこから Rust 側を生成する。自分用に構築したため、npm には掲載していない。
 
 ## Effect SchemaからRustモジュールへ
 
