@@ -47,6 +47,7 @@ export interface LoginGate {
 
 /** @internal */
 export interface Gate {
+  readonly open: readonly string[];
   readonly access: Option.Option<AccessSettings>;
   readonly login: Option.Option<LoginGate>;
   readonly keysOf: KeysOf;
@@ -62,6 +63,12 @@ const isOpen =
       open,
       Arr.some((prefix) => Str.startsWith(prefix)(path)),
     );
+
+const isAppOpen = (path: string, open: readonly string[]): boolean =>
+  pipe(
+    open,
+    Arr.some((route) => path === route || Str.startsWith(`${route}/`)(path)),
+  );
 
 const throughAccess = (
   { token }: Arrival,
@@ -104,7 +111,7 @@ export const verdictOf = (arrival: Arrival, gate: Gate): Effect.Effect<Verdict> 
   if (isLocal(arrival.host)) {
     return Effect.succeed(Verdicts.Pass({ via: "local" }));
   }
-  if (Option.exists(gate.login, isOpen(arrival.path))) {
+  if (isAppOpen(arrival.path, gate.open) || Option.exists(gate.login, isOpen(arrival.path))) {
     return Effect.succeed(Verdicts.Pass({ via: "open" }));
   }
   return throughAccess(arrival, gate).pipe(

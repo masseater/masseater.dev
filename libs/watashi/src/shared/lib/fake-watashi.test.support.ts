@@ -1,4 +1,4 @@
-import { CONVERSATIONS_PATH } from "@masseater.dev/watashi-protocol";
+import { CONVERSATIONS_PATH, TOKENS_PATH } from "@masseater.dev/watashi-protocol";
 import { Array as Arr, Effect, Option, Record as Rec, Ref, String as Str, pipe } from "effect";
 import { Headers, HttpClient, HttpClientRequest, HttpClientResponse, UrlParams } from "effect/http";
 
@@ -31,6 +31,17 @@ export type FakeWatashi = Readonly<{
 const CONFLICT = 409;
 const NOT_FOUND = 404;
 const NONE = 0;
+
+/** @internal */
+export const ISSUED_TOKEN = "wat_issued";
+
+const issuedResponse = (): Response =>
+  Response.json({
+    id: "t1",
+    token: ISSUED_TOKEN,
+    scope: "conversation:write",
+    label: "watashi CLI",
+  });
 
 const queryOf = (request: HttpClientRequest.HttpClientRequest): Query =>
   Rec.fromEntries(new URLSearchParams(UrlParams.toString(request.urlParams)));
@@ -110,6 +121,9 @@ const clientOf = (ref: Ref.Ref<State>): HttpClient.HttpClient =>
   HttpClient.make((request) =>
     record(ref, request).pipe(
       Effect.flatMap((path) => {
+        if (path === TOKENS_PATH && request.method === "POST") {
+          return Effect.succeed(issuedResponse());
+        }
         if (path !== CONVERSATIONS_PATH) {
           return Effect.succeed(new Response("not found", { status: NOT_FOUND }));
         }

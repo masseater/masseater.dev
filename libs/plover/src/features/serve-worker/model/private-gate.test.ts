@@ -64,12 +64,13 @@ const gateOf = (
   keys: JWTVerifyGetKey,
   access: Option.Option<AccessSettings>,
   login: Option.Option<LoginGate>,
-): Gate => ({ access, login, keysOf: () => keys });
+): Gate => ({ access, login, open: ["/api/hooks"], keysOf: () => keys });
 
 const tagsOf = (gate: Gate, arrivals: readonly Arrival[]): Effect.Effect<readonly string[]> =>
   pipe(
     arrivals,
-    Effect.forEach((arrived) => verdictOf(arrived, gate), { concurrency: 1 }),
+    Arr.map((arrived) => verdictOf(arrived, gate)),
+    (verdicts) => Effect.all(verdicts, { concurrency: 1 }),
     Effect.map(Arr.map(tagOf)),
   );
 
@@ -112,7 +113,7 @@ test("plover login sends a signed-out person to the sign-in page and keeps its o
     });
   }).pipe(Effect.runPromise));
 
-test("a private app with neither Access nor plover login refuses every request", () =>
+test("a private app with neither Access nor plover login refuses every request but the paths the app opens", () =>
   Effect.gen(function* unguarded() {
     const { publicKey } = yield* signer;
     const keys = yield* keysFrom(publicKey);
@@ -120,11 +121,17 @@ test("a private app with neither Access nor plover login refuses every request",
       arrival(HOST, "/", Option.none()),
       arrival(HOST, "/", Option.some("token")),
     ]);
+    const hook = yield* tagsOf(gateOf(keys, Option.none(), Option.none()), [
+      arrival(HOST, "/api/hooks", Option.none()),
+      arrival(HOST, "/api/hooks/push", Option.none()),
+      arrival(HOST, "/api/hookshot", Option.none()),
+    ]);
 
-    expect(
-      pipe(
+    expect({
+      refused: pipe(
         tags,
         Arr.every((tag) => tag === "refuse"),
       ),
-    ).toBe(true);
+      hook,
+    }).toStrictEqual({ refused: true, hook: ["pass", "pass", "refuse"] });
   }).pipe(Effect.runPromise));

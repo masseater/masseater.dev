@@ -3,7 +3,7 @@ import { Console, Effect, Option, Path, Stdio, Stream } from "effect";
 import type { PlatformError } from "effect";
 import { Argument, Command, Flag } from "effect/cli";
 
-import { authorized } from "#/features/authenticate-user/index.ts";
+import { pushAuthorized } from "#/features/authenticate-user/index.ts";
 import { maskWith, pushSession, secretDetector, summaryOf } from "#/features/push-session/index.ts";
 import { asWatashi } from "#/shared/api/index.ts";
 import { settings } from "#/shared/config/index.ts";
@@ -25,7 +25,7 @@ const pushCommand = Command.make(
   ({ kind, session, cwd, transcript }) =>
     Effect.gen(function* push() {
       const current = yield* settings;
-      const authorization = yield* authorized(current);
+      const authorization = yield* pushAuthorized(current);
       const path = yield* Path.Path;
       const request = {
         kind,

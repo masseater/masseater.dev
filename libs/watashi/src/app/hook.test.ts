@@ -2,6 +2,7 @@ import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { layer } from "@effect/vitest";
 import {
   Array as Arr,
+  Clock,
   ConfigProvider,
   Effect,
   FileSystem,
@@ -18,7 +19,7 @@ import { HttpClient } from "effect/http";
 import { expect } from "vite-plus/test";
 
 import { githubToken } from "#/shared/lib/fake-secrets.test.support.ts";
-import { fakeWatashi } from "#/shared/lib/fake-watashi.test.support.ts";
+import { ISSUED_TOKEN, fakeWatashi } from "#/shared/lib/fake-watashi.test.support.ts";
 import type { FakeWatashi } from "#/shared/lib/fake-watashi.test.support.ts";
 
 import { watashi } from "./cli.ts";
@@ -182,6 +183,47 @@ const needsLogin = Effect.gen(function* anonymous() {
   expect(test.server.requests()).toHaveLength(NONE);
 }).pipe(Effect.scoped);
 
+const HOUR = 3_600_000;
+
+const ONCE = 1;
+
+const loggedIn = Effect.fnUntraced(function* writeLogin(test: Setup) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const home = path.join(test.root, "home");
+  const now = yield* Clock.currentTimeMillis;
+  const credentials = `{"tokenEndpoint":"https://watashi.test/token","clientId":"cli","resource":"https://watashi.test","accessToken":"access","expiresAt":${String(now + HOUR)}}`;
+  yield* fs.makeDirectory(home, { recursive: true });
+  yield* fs.writeFileString(path.join(home, "oauth.json"), credentials);
+  return home;
+});
+
+const pushesOf = (server: FakeWatashi): readonly string[] =>
+  pipe(
+    server.requests(),
+    Arr.filter((request) => request.method === "PUT"),
+    Arr.map((request) => request.authorization),
+  );
+
+const stopWithoutToken = Effect.fnUntraced(function* appendAndStop(test: Setup, line: string) {
+  yield* append(test, line);
+  yield* stop(test, { WATASHI_TOKEN: "" });
+});
+
+const issuesPushToken = Effect.gen(function* issues() {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const test = yield* setup;
+  const home = yield* loggedIn(test);
+  yield* stopWithoutToken(test, lineOf("1"));
+  yield* stopWithoutToken(test, lineOf("2"));
+  const saved = yield* fs.readFileString(path.join(home, "push-token"));
+
+  expect(test.server.count("POST")).toBe(ONCE);
+  expect(pushesOf(test.server)).toStrictEqual([`Bearer ${ISSUED_TOKEN}`, `Bearer ${ISSUED_TOKEN}`]);
+  expect(saved).toBe(ISSUED_TOKEN);
+}).pipe(Effect.scoped);
+
 layer(nodeServices)("hook stop sends what grew", (it) => {
   it.effect(
     "sends only complete lines and leaves a half-written line for later",
@@ -204,4 +246,6 @@ layer(nodeServices)("hook stop sends what grew", (it) => {
   it.effect("does nothing unless sending is allowed", () => respectsOptOut);
 
   it.effect("does nothing without a login", () => needsLogin);
+
+  it.effect("issues a push token once with the login and keeps using it", () => issuesPushToken);
 });

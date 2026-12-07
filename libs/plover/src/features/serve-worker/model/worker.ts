@@ -11,7 +11,7 @@ import { frameworkLayer } from "./framework-layer.ts";
 import { loginRoutes } from "./login-routes.ts";
 import { pagesLayer } from "./pages.ts";
 import { privateGuarded } from "./private-guard.ts";
-import type { Fetch } from "./private-guard.ts";
+import type { Fetch, OpenPath } from "./private-guard.ts";
 
 /** @stability experimental */
 export type ServerProvides<LayerError> = Layer.Layer<Needs, LayerError>;
@@ -22,11 +22,15 @@ export type ServerRoutes<HttpError> = Layer.Layer<never, HttpError, HttpRouter.H
 /** @stability experimental */
 export type ServerOptions<LayerError, HttpError> = ([Needs] extends [never]
   ? { readonly layer?: ServerProvides<LayerError> }
-  : { readonly layer: ServerProvides<LayerError> }) & { readonly http?: ServerRoutes<HttpError> };
+  : { readonly layer: ServerProvides<LayerError> }) & {
+  readonly http?: ServerRoutes<HttpError>;
+  readonly open?: readonly OpenPath[];
+};
 
 interface Parts<LayerError, HttpError> {
   readonly layer?: ServerProvides<LayerError> | undefined;
   readonly http?: ServerRoutes<HttpError> | undefined;
+  readonly open?: readonly OpenPath[] | undefined;
 }
 
 const routesOf = <HttpError>(http: ServerRoutes<HttpError> | undefined): ServerRoutes<HttpError> =>
@@ -53,16 +57,19 @@ const isPrivate = pipe(
   Arr.some((app) => app.visibility === "private"),
 );
 
-const guarded = (fetch: Fetch): Fetch => {
-  if (isPrivate) {
-    return privateGuarded(loginPage)(fetch);
-  }
-  return fetch;
-};
+const guardedBy =
+  (open: readonly OpenPath[]) =>
+  (fetch: Fetch): Fetch => {
+    if (isPrivate) {
+      return privateGuarded({ page: loginPage, open })(fetch);
+    }
+    return fetch;
+  };
 
 const workerFrom = <LayerError, HttpError>({
   layer,
   http,
+  open = [],
 }: Parts<LayerError, HttpError>): PloverWorker => {
   const routes = Layer.mergeAll(
     frameworkLayer,
@@ -73,7 +80,7 @@ const workerFrom = <LayerError, HttpError>({
   const needed = neededOf(layer);
   return workerOf(
     routes.pipe(Layer.provide(servedLayer), Layer.provide(needed), Layer.orDie),
-    guarded,
+    guardedBy(open),
   );
 };
 
