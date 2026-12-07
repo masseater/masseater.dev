@@ -35,6 +35,7 @@ test("an app that computes in the browser declares its scripts, styles, workers 
   const STYLE = "'sha256-backdrop'";
   const WORKER = "blob:";
   const MODEL = "https://model.example";
+
   expect(
     pageSourcesOf([
       { csp: { script: [WASM], style: [STYLE] } },
