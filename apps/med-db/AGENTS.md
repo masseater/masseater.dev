@@ -16,3 +16,5 @@ The files in `data/` are the whole database of med-db. Every push to main render
 - Before adding a video, look for its `videoId` or URL in `data/videos/`. Before adding a song or a person, look for its title, name or alias in `data/songs/` and `data/people/`; a spelling variant goes into `aliases` of the existing entry instead of a new file. Two people cannot share a name.
 - Set `"partsOrdered": true` only when the order of `parts` is the order in the video. A song page counts the songs right before and after it over ordered videos, and the songs layered over it where `startSec`–`endSec` of parts overlap, so give both to every part of a video that layers songs.
 - A song keeps free-form items, such as its composer, remixer or release year, in `facts`, not in `note`.
+
+- The owner wants anyone to be able to register eventually, but in stages: edit history, external IDs and write limits come first, and open registration only after them. Keep the site closed to search engines until then. The owner registers by passkey invitation only.
