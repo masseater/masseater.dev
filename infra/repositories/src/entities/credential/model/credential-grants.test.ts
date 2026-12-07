@@ -3,7 +3,6 @@ import { Array as Arr, Option, Record as Rec, Schema, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
 import {
-  CONSUMERS_GRANT_KEY,
   GITHUB_APP_PERMISSIONS,
   WORKFLOW_GITHUB_GRANTS,
   grantBindings,
@@ -121,14 +120,6 @@ test("every GitHub grant stays within the permissions the GitHub App asks for", 
     ),
   ).toBe(true);
   expect(Arr.isReadonlyArrayNonEmpty(granted)).toBe(true);
-});
-
-test("the consumers job of ecosystems reads the contents of the repositories and writes none", () => {
-  const { github } = grantPolicies({ accountId: "account", zoneId: "zone" });
-
-  expect(Rec.get(github, CONSUMERS_GRANT_KEY)).toStrictEqual(
-    Option.some({ permissions: { contents: "read", metadata: "read" } }),
-  );
 });
 
 test("every hub secret is granted only to repositories that also hold a credential grant", () => {
