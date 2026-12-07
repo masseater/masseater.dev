@@ -5,7 +5,7 @@ tags: ["Rust", "音楽", "yogoto"]
 published: true
 ---
 
-yogotoは、楽曲管理用に開発しているデスクトップアプリだ。YouTube・ニコニコ・SoundCloudのリンクやPC上の音声ファイルを放り込むと、元の音声を再エンコードせずに保持し、BS-RoFormerモデルでステムに分離し、ビートと小節とキーを検出する。AIがインポートや分離をリクエストし、アプリが動作しているMCPサーバー `127.0.0.1` 経由でその結果を読み取ることができる。コードはmasseater.devの [apps/yogoto](https://github.com/masseater/masseater.dev/tree/main/apps/yogoto) にある。
+yogotoは、楽曲管理用に開発しているデスクトップアプリだ。YouTube・ニコニコ・SoundCloudのリンクやPC上の音声ファイルを放り込むと、元の音声を再エンコードせずに保持し、BS-RoFormerモデルでステムに分離し、ビートと小節とキーを検出する。AIがインポートや分離をリクエストし、アプリが動作しているMCPサーバー `127.0.0.1` 経由でその結果を読み取ることができる。コードは [masseater/yogoto](https://github.com/masseater/yogoto) にある。
 
 アプリ全体はRustで書かれており、Pythonは使っていない。モデル推論、音声ダウンロード、音声デコードはPythonエコシステムで一般的に扱われる部分だったため、このメモにはそれらをそれぞれ置き換えた際に分かったことを記録しておく。
 

@@ -4,13 +4,14 @@ import { siteOgImage } from "@masseater.dev/og-card/vite";
 import { browserTest } from "@r_masseater/masseater-utils/browser-test/vite";
 import { lapse } from "@r_masseater/masseater-utils/lapse";
 import { staticPageHeaders } from "@r_masseater/masseater-utils/security-headers/vite";
-import { CF_BEACON_TOKEN, webAnalyticsBeacon } from "@r_masseater/masseater-utils/ui/web-analytics";
+import { webAnalyticsBeacon } from "@r_masseater/masseater-utils/ui/web-analytics";
 import { Array as Arr, Record as Rec, pipe } from "effect";
 import { defineConfig } from "vite-plus";
 
 import {
   ASSETS_DIR,
   BASE_DIR,
+  CF_BEACON_TOKEN,
   DISPLAY_HOST,
   OUTDIR,
   PAGES,

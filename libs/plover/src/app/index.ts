@@ -3,7 +3,7 @@ export { pages } from "#/shared/ui/pages.ts";
 /** @stability experimental */
 export { routed } from "#/shared/ui/routed.ts";
 /** @stability experimental */
-export type { RoutedHtml } from "#/shared/ui/routed.ts";
+export type { Routed, RoutedHtml } from "#/shared/ui/routed.ts";
 /** @stability experimental */
 export type { App, PageHead, TransitionTypes } from "#/shared/model/index.ts";
 /** @stability experimental */

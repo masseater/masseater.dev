@@ -67,7 +67,7 @@ export type RoutesOf<Shown extends Readonly<{ _tag: string }>> = Router.Routes &
   Readonly<{ Type: Shown; routes: Readonly<Record<string, Route.Any>> }>;
 
 /** @stability experimental */
-export type TransitionTypes<Route> = (from: Route, to: Route) => readonly string[];
+export type TransitionTypes<Shown> = (from: Shown, to: Shown) => readonly string[];
 
 /** @stability experimental */
 export interface Definition<
