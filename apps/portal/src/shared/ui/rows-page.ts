@@ -12,6 +12,20 @@ import { Section } from "./section.ts";
 /** @stability experimental */
 export type NoArgs = Readonly<Record<string, never>>;
 
+const NoModel = Schema.Struct({});
+
+/** @stability experimental */
+export type RowsPage<Route, Value, Failure> = Component.Component<
+  string,
+  Readonly<{ route: Route }>,
+  typeof NoModel.Type,
+  never,
+  never,
+  never,
+  Html.Elements,
+  Readonly<{ rows: Component.QueryOne<Query.Query<NoArgs, Value, Failure>> }>
+>;
+
 /** @stability experimental */
 export const rowsPage = <Route extends AppRouteValue, Value, Failure>({
   name,
@@ -25,11 +39,11 @@ export const rowsPage = <Route extends AppRouteValue, Value, Failure>({
   title: string;
   query: Query.Query<NoArgs, Value, Failure>;
   rows: (html: Html.H<never>, value: Value) => readonly HtmlElement<never, "li">[];
-}>): Component.Mountable<Readonly<{ route: Route }>, never> =>
+}>): RowsPage<Route, Value, Failure> =>
   Html.component({
     name,
     props: Schema.Struct({ route }),
-    model: Schema.Struct({}),
+    model: NoModel,
     message: Schema.Never,
     queries: { rows: { query, args: (): NoArgs => ({}) } },
   }).make({

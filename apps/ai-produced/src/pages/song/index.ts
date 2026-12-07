@@ -1,2 +1,2 @@
 /** @stability experimental */
-export { SongView } from "./ui/song-view.ts";
+export { SongPage } from "./ui/song-page.ts";

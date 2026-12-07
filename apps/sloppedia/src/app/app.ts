@@ -1,58 +1,43 @@
 import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
-import { pages } from "@masseater.dev/plover";
-import { WikiLayout } from "@masseater.dev/sloppedia";
-import { Array as Arr, Effect, Layer, Option, Schema } from "effect";
-import { Component } from "effect/ui";
-import { Html } from "effect/ui/html";
+import { page, pages } from "@masseater.dev/plover";
+import { Array as Arr, Effect } from "effect";
 
-import { ListArticles, LoadBody, articleSlugs, preloadBody } from "#/entities/article/index.ts";
-import { articleTimes, slugOf, wikiHead, wikiPage } from "#/pages/wiki/index.ts";
+import { articleSlugs, preloadBody } from "#/entities/article/index.ts";
+import {
+  ArticlePage,
+  CategoriesPage,
+  MainPage,
+  NotFoundView,
+  articlePageHead,
+  categoriesHead,
+  mainHead,
+  notFoundHead,
+} from "#/pages/wiki/index.ts";
 import { AppRoute, BASE_PATH, site } from "#/shared/config/index.ts";
-import { wiki } from "#/shared/wiki/index.ts";
 
-const AppNoDeps = Html.component({
-  name: "App",
-  props: Schema.Struct({ route: AppRoute }),
-  model: Schema.Struct({}),
-  message: Schema.Never,
-  queries: {
-    articles: { query: ListArticles, args: () => ({}) },
-    loaded: {
-      query: LoadBody,
-      args: ({ props }) =>
-        slugOf(props.route).pipe(
-          Option.map((slug) => ({ slug })),
-          Option.getOrUndefined,
-        ),
-    },
-  },
-}).make({
-  init: () => ({}),
-  update: (step) => step.model,
-  head: ({ props }) => articleTimes(props.route),
-  view: (html) =>
-    WikiLayout({
-      html,
-      config: wiki,
-      children: wikiPage({
-        html,
-        route: html.props.route,
-        articles: html.queries.articles,
-        loaded: html.queries.loaded,
-      }),
-    }),
-});
-
-const App = AppNoDeps.pipe(Component.provide(Layer.mergeAll(ListArticles.layer, LoadBody.layer)));
+import { WikiShell } from "./shell.ts";
 
 /** @stability experimental */
-export const app = pages({
-  root: App,
-  routes: AppRoute,
+export const app = pages(AppRoute, {
+  shell: WikiShell,
+  pages: {
+    Main: page(MainPage, { head: () => mainHead, prefetch: false }),
+    Categories: page(CategoriesPage, { head: () => categoriesHead, prefetch: false }),
+    Article: page(ArticlePage, {
+      props: ({ params }) => ({ slug: params.slug }),
+      head: ({ params }) => articlePageHead(params.slug),
+      prefetch: false,
+    }),
+  },
+  notFound: { head: notFoundHead, view: (html) => NotFoundView({ html }) },
   ...pathSitePages({ basePath: BASE_PATH, name: site.name, indexed: false }),
-  head: wikiHead,
   preload: (route) =>
-    Option.match(slugOf(route), { onNone: () => Effect.void, onSome: preloadBody }),
+    AppRoute.match(route, {
+      Article: ({ params }) => preloadBody(params.slug),
+      Main: () => Effect.void,
+      Categories: () => Effect.void,
+      Unknown: () => Effect.void,
+    }),
   prerender: [
     AppRoute.print(AppRoute.Main()),
     AppRoute.print(AppRoute.Categories()),

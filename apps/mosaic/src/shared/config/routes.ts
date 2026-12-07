@@ -14,7 +14,6 @@ const SeedOrZero = Schema.Int.pipe(Schema.withDecodingDefaultKey(zeroSeed));
 /** @stability experimental */
 export const AppRoute = Route.union({
   Gallery: Route.make("/"),
-  NotFound: Route.make("/404"),
   Credits: Route.make("/:slug/credits", {
     params: Slug,
     search: {

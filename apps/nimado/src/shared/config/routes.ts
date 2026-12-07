@@ -34,7 +34,6 @@ export type RankingSearch = typeof RankingSearchSchema.Type;
 export const AppRoute = Route.union({
   Ranking: Route.make("/", { search: SEARCH_FIELDS }),
   About: Route.make("/about"),
-  NotFound: Route.make("/404"),
   Unknown: Route.make("/*"),
 });
 

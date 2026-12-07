@@ -1,7 +1,12 @@
 import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
-import { NOT_FOUND, NotFoundHeading, SiteStage, STAGE_SOURCES } from "@masseater.dev/effect-ui";
+import {
+  NOT_FOUND,
+  NotFoundHeading,
+  siteStageShell,
+  STAGE_SOURCES,
+} from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { pages, routed } from "@masseater.dev/plover";
+import { page, pages } from "@masseater.dev/plover";
 import type { PageHead } from "@masseater.dev/plover";
 import { BROWSER_SOURCES } from "@r_masseater/ocr-decide";
 import type { Html } from "effect/ui/html";
@@ -11,41 +16,21 @@ import { MeasurementsPage } from "#/pages/measurements/index.ts";
 import { OcrEnginesPage } from "#/pages/ocr-engines/index.ts";
 import { AppRoute, BASE_PATH, COPY } from "#/shared/config/index.ts";
 
-const headOf = (route: typeof AppRoute.Type): PageHead => ({
-  title: AppRoute.match(route, {
-    Extract: () => COPY.title,
-    Measurements: () => COPY.measurements,
-    OcrEngines: () => COPY.ocrEngines,
-    NotFound: () => NOT_FOUND,
-    Unknown: () => NOT_FOUND,
-  }),
-  description: COPY.description,
-});
+const headOf = (title: string) => (): PageHead => ({ title, description: COPY.description });
 
 const NotFound = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
   html.main.class("p-8").children(NotFoundHeading(html));
 
-const App = routed(AppRoute, (html, route) =>
-  SiteStage({
-    html,
-    children: [
-      AppRoute.match(route, {
-        Extract: () => ExtractPage(html, { key: "extract" }),
-        Measurements: () => MeasurementsPage(html, { key: "measurements" }),
-        OcrEngines: () => OcrEnginesPage(html, { key: "ocr-engines" }),
-        NotFound: () => NotFound(html),
-        Unknown: () => NotFound(html),
-      }),
-    ],
-  }),
-);
-
 /** @stability experimental */
-export const app = pages({
-  root: App,
-  routes: AppRoute,
+export const app = pages(AppRoute, {
+  shell: siteStageShell(AppRoute),
+  pages: {
+    Extract: page(ExtractPage, { head: headOf(COPY.title) }),
+    Measurements: page(MeasurementsPage, { head: headOf(COPY.measurements), prefetch: false }),
+    OcrEngines: page(OcrEnginesPage, { head: headOf(COPY.ocrEngines), prefetch: false }),
+  },
+  notFound: { head: { title: NOT_FOUND, description: COPY.description }, view: NotFound },
   ...pathSitePages({ basePath: BASE_PATH, name: COPY.title, indexed: false }),
-  head: headOf,
   csp: { ...STAGE_SOURCES, ...BROWSER_SOURCES },
   prerender: [
     AppRoute.print(AppRoute.Extract()),

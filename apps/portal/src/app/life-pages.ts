@@ -1,0 +1,37 @@
+import { page } from "@masseater.dev/plover";
+import type { PageMap } from "@masseater.dev/plover";
+
+import { ConversationPage } from "#/pages/conversation/index.ts";
+import { ConversationsPage } from "#/pages/conversations/index.ts";
+import { ProfilePage } from "#/pages/profile/index.ts";
+import { TimelinePage } from "#/pages/timeline/index.ts";
+import type { AppRoute } from "#/shared/routes/index.ts";
+
+import { described, keyOf } from "./page-head.ts";
+
+/** @stability experimental */
+export const lifePages: Pick<
+  PageMap<typeof AppRoute>,
+  "Timeline" | "Profile" | "Conversations" | "Conversation"
+> = {
+  Timeline: page(TimelinePage, {
+    props: (route) => ({ route }),
+    key: keyOf,
+    head: described("出来事を時系列で並べた年表です。"),
+  }),
+  Profile: page(ProfilePage, {
+    props: (route) => ({ route }),
+    key: keyOf,
+    head: described("記録から組み立てた人物像です。"),
+  }),
+  Conversations: page(ConversationsPage, {
+    props: (route) => ({ route }),
+    key: keyOf,
+    head: described("AI との会話履歴の一覧です。"),
+  }),
+  Conversation: page(ConversationPage, {
+    props: (route) => ({ route }),
+    key: keyOf,
+    head: described("AI との会話を 1 件ずつ読みます。"),
+  }),
+};

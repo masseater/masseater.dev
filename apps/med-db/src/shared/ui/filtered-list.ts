@@ -58,4 +58,4 @@ export const ListResults = <Item, Failure>(
 export const FilteredList = <Item, Failure>(
   html: Html.H<ListMsg>,
   listed: Listed<Item, Failure>,
-): View.Children<ListMsg> => [ListSearch(html, listed), ListResults(html, listed)];
+): View.Children<ListMsg, never> => [ListSearch(html, listed), ListResults(html, listed)];

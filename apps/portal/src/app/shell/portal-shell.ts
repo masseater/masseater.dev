@@ -5,12 +5,11 @@ import { Html, HtmlSubscription } from "effect/ui/html";
 import { DEFAULT_SIDEBAR_WIDTH } from "#/shared/model/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
 
-import { pageOf } from "./shell/page-of.ts";
-import { ShellMessage } from "./shell/shell-message.ts";
-import { SidebarSchema, isOpen, sidebarOf } from "./shell/shell-state.ts";
-import type { Sidebar } from "./shell/shell-state.ts";
-import { Shell } from "./shell/shell.ts";
-import { SaveSidebar } from "./shell/sidebar-store.ts";
+import { ShellMessage } from "./shell-message.ts";
+import { SidebarSchema, isOpen, sidebarOf } from "./shell-state.ts";
+import type { Sidebar } from "./shell-state.ts";
+import { Shell } from "./shell.ts";
+import { SaveSidebar } from "./sidebar-store.ts";
 
 const DESKTOP = "(min-width: 48rem)";
 
@@ -40,11 +39,12 @@ const closedTip =
     );
 
 /** @stability experimental */
-export const App = Html.component({
-  name: "App",
+export const PortalShell = Html.component({
+  name: "PortalShell",
   props: Schema.Struct({ route: AppRoute }),
   model: ShellModel,
   message: ShellMessage,
+  slots: ["page"],
 }).make({
   init: (step) => ({
     route: step.props.route,
@@ -85,5 +85,5 @@ export const App = Html.component({
       { key: "b", mod: true, message: ShellMessage.RequestedToggleSidebar(), whileTyping: true },
     ]),
   ],
-  view: (html, model) => Shell({ html, state: model, page: pageOf(html, model.route) }),
+  view: (html, model) => Shell({ html, state: model, page: html.slots.page }),
 });

@@ -4,8 +4,7 @@ import { Option } from "effect";
 import { HtmlHead } from "effect/ui/html";
 
 import { articleNamed } from "#/entities/article/index.ts";
-import { slugOf } from "#/pages/wiki/ui/wiki-page.ts";
-import { AppRoute, site } from "#/shared/config/index.ts";
+import { site } from "#/shared/config/index.ts";
 import { wiki } from "#/shared/wiki/index.ts";
 
 /** @stability experimental */
@@ -30,9 +29,8 @@ export const articleHead = (article: Article): PageHead => ({
 });
 
 /** @stability experimental */
-export const articleTimes = (route: typeof AppRoute.Type): readonly HtmlHead.Entry[] =>
-  slugOf(route).pipe(
-    Option.flatMap(articleNamed),
+export const articleTimes = (slug: string): readonly HtmlHead.Entry[] =>
+  articleNamed(slug).pipe(
     Option.match({
       onNone: () => [],
       onSome: ({ date, updated }) => [
@@ -44,11 +42,5 @@ export const articleTimes = (route: typeof AppRoute.Type): readonly HtmlHead.Ent
   );
 
 /** @stability experimental */
-export const wikiHead = (route: typeof AppRoute.Type): PageHead =>
-  AppRoute.match(route, {
-    Main: () => mainHead,
-    Categories: () => categoriesHead,
-    Article: ({ params }) =>
-      Option.match(articleNamed(params.slug), { onNone: () => notFoundHead, onSome: articleHead }),
-    Unknown: () => notFoundHead,
-  });
+export const articlePageHead = (slug: string): PageHead =>
+  Option.match(articleNamed(slug), { onNone: () => notFoundHead, onSome: articleHead });

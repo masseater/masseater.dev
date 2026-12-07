@@ -15,16 +15,18 @@ import type { AppMsg, AppState } from "./model.ts";
 const DESCRIPTION = "decision model が日本語のタスクをどれだけ正しく判定できるかのリーダーボード";
 
 /** @stability experimental */
+export const NOT_FOUND_HEAD: PageHead = { title: NOT_FOUND_TITLE, description: DESCRIPTION };
+
+/** @stability experimental */
 export const pageHeadOf = (route: AppRouteType): PageHead =>
   AppRoute.match(route, {
     Leaderboard: () => ({ title: SITE_TITLE, description: DESCRIPTION }),
     Task: ({ params }) =>
       Option.match(taskOf(params.task), {
-        onNone: () => ({ title: NOT_FOUND_TITLE, description: DESCRIPTION }),
+        onNone: () => NOT_FOUND_HEAD,
         onSome: ({ label }) => ({ title: label, description: DESCRIPTION }),
       }),
-    NotFound: () => ({ title: NOT_FOUND_TITLE, description: DESCRIPTION }),
-    Unknown: () => ({ title: NOT_FOUND_TITLE, description: DESCRIPTION }),
+    Unknown: () => NOT_FOUND_HEAD,
   });
 
 /** @stability experimental */
@@ -41,7 +43,6 @@ export const pageOf = (
         onNone: () => NotFoundPage(html),
         onSome: (info) => TaskPage({ html, info, controls }),
       }),
-    NotFound: () => NotFoundPage(html),
     Unknown: () => NotFoundPage(html),
   });
 };

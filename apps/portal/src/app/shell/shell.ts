@@ -5,7 +5,6 @@ import type { Html } from "effect/ui/html";
 import { DesktopSidebar } from "./desktop-sidebar.ts";
 import { Header } from "./header.ts";
 import { MobileMenu } from "./mobile-menu.ts";
-import type { PageNeeds } from "./mount-page.ts";
 import { ShellMessage } from "./shell-message.ts";
 import type { ShellMessageValue } from "./shell-message.ts";
 import type { ShellState } from "./shell-state.ts";
@@ -25,8 +24,8 @@ export const Shell = ({
 }: Readonly<{
   html: Html.H<ShellMessageValue>;
   state: ShellState;
-  page: View.Content<ShellMessageValue, PageNeeds>;
-}>): Html.Element<ShellMessageValue, PageNeeds, Html.EventsOf<"div">, HTMLDivElement, "div"> => {
+  page: View.Outlet;
+}>): Html.Element<ShellMessageValue, never, Html.EventsOf<"div">, HTMLDivElement, "div"> => {
   const main = html.main
     .class("flex w-full max-w-screen-2xl flex-1 flex-col gap-5 p-4 sm:p-6")
     .attr("id", "content")

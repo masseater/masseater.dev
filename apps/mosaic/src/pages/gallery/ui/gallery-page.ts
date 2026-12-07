@@ -1,8 +1,8 @@
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { CHARACTERS } from "@thumb-mosaic/mosaic";
-import { Array, pipe } from "effect";
-import type { Html } from "effect/ui/html";
+import { Array, pipe, Schema } from "effect";
+import { Html } from "effect/ui/html";
 
 import { GALLERY_TITLE } from "#/pages/gallery/model/title.ts";
 import { AppRoute } from "#/shared/config/index.ts";
@@ -28,8 +28,7 @@ const characterLinks = <Msg>(html: Html.H<Msg>): readonly HtmlElement<Msg, "li">
     Array.map(({ slug, name }) => CharacterLink({ html, slug, name })),
   );
 
-/** @stability experimental */
-export const GalleryPage = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
+const galleryView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
   html.main
     .class("mx-auto flex max-w-xl flex-col gap-6 p-8")
     .children(
@@ -38,3 +37,14 @@ export const GalleryPage = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
         .children(html.h1.class("text-2xl font-bold").children(GALLERY_TITLE)),
       html.ul.class("flex flex-col gap-2").attrs({ role: "list" }).children(characterLinks(html)),
     );
+
+/** @stability experimental */
+export const GalleryPage = Html.component({
+  name: "GalleryPage",
+  model: Schema.Struct({}),
+  message: Schema.Never,
+}).make({
+  init: () => ({}),
+  update: (step) => step.model,
+  view: galleryView,
+});

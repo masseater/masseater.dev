@@ -1,22 +1,18 @@
 import { shown, shownList } from "@masseater.dev/plover";
 import { ArticleView, CategoriesView, MainView, headingsOf } from "@masseater.dev/sloppedia";
 import type { Article } from "@masseater.dev/sloppedia";
-import { Array as Arr, Function as Fn, Option, pipe } from "effect";
+import { Array as Arr, Function as Fn, Layer, Option, Schema, pipe } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import type { View } from "effect/ui";
-import type { Html } from "effect/ui/html";
+import { Component } from "effect/ui";
+import { Html } from "effect/ui/html";
 
-import { articleBody, findLoadedBody } from "#/entities/article/index.ts";
-import { AppRoute } from "#/shared/config/index.ts";
+import { ListArticles, LoadBody, articleBody, findLoadedBody } from "#/entities/article/index.ts";
 import { wiki } from "#/shared/wiki/index.ts";
 
 import { NotFoundView } from "./not-found-view.ts";
 
-type Route = typeof AppRoute.Type;
-
 type Articles = AsyncResult.AsyncResult<readonly Article[]>;
-
-type Loaded = AsyncResult.AsyncResult<boolean>;
 
 const none = (): readonly Article[] => [];
 
@@ -29,10 +25,10 @@ const findArticle = (articles: Articles, slug: string): Option.Option<Article> =
     Arr.findFirst((article) => article.slug === slug),
   );
 
-const articleView = <Msg>(html: Html.H<Msg>, article: Article): View.Children<Msg, never> =>
+const articleView = <Msg>(html: Html.H<Msg>, article: Article): View.Content<Msg> =>
   Option.match(findLoadedBody(article.slug), {
-    onNone: () => [ArticleView({ html, config: wiki, article, headings: [], body: [] })],
-    onSome: (body) => [
+    onNone: () => ArticleView({ html, config: wiki, article, headings: [], body: [] }),
+    onSome: (body) =>
       ArticleView({
         html,
         config: wiki,
@@ -40,43 +36,71 @@ const articleView = <Msg>(html: Html.H<Msg>, article: Article): View.Children<Ms
         headings: headingsOf(body.tableOfContents),
         body: articleBody({ html, body }),
       }),
-    ],
   });
 
+const NoModel = Schema.Struct({});
+
+const ARTICLES = { articles: { query: ListArticles, args: () => ({}) } } as const;
+
+const MainPageNoDeps = Html.component({
+  name: "MainPage",
+  model: NoModel,
+  message: Schema.Never,
+  queries: ARTICLES,
+}).make({
+  init: () => ({}),
+  update: (step) => step.model,
+  view: (html) => MainView({ html, config: wiki, articles: articlesOf(html.queries.articles) }),
+});
+
 /** @stability experimental */
-export const wikiPage = <Msg>({
-  html,
-  route,
-  articles,
-  loaded,
-}: Readonly<{
-  html: Html.H<Msg>;
-  route: Route;
-  articles: Articles;
-  loaded: Loaded;
-}>): View.Children<Msg, never> =>
-  AppRoute.match(route, {
-    Main: () => [MainView({ html, config: wiki, articles: articlesOf(articles) })],
-    Categories: () => [CategoriesView({ html, config: wiki, articles: articlesOf(articles) })],
-    Article: ({ params }) =>
-      pipe(
-        findArticle(articles, params.slug),
-        Option.filter(() =>
-          shown(loaded, { loading: Fn.constFalse, failed: Fn.constFalse, ready: Fn.constTrue }),
-        ),
-        Option.match({
-          onNone: () => [NotFoundView({ html })],
-          onSome: (article) => articleView(html, article),
+export const MainPage = MainPageNoDeps.pipe(Component.provide(ListArticles.layer));
+
+const CategoriesPageNoDeps = Html.component({
+  name: "CategoriesPage",
+  model: NoModel,
+  message: Schema.Never,
+  queries: ARTICLES,
+}).make({
+  init: () => ({}),
+  update: (step) => step.model,
+  view: (html) =>
+    CategoriesView({ html, config: wiki, articles: articlesOf(html.queries.articles) }),
+});
+
+/** @stability experimental */
+export const CategoriesPage = CategoriesPageNoDeps.pipe(Component.provide(ListArticles.layer));
+
+const ArticlePageNoDeps = Html.component({
+  name: "ArticlePage",
+  props: Schema.Struct({ slug: Schema.String }),
+  model: NoModel,
+  message: Schema.Never,
+  queries: {
+    ...ARTICLES,
+    loaded: { query: LoadBody, args: ({ props }) => ({ slug: props.slug }) },
+  },
+}).make({
+  init: () => ({}),
+  update: (step) => step.model,
+  view: (html): View.Content<never> =>
+    pipe(
+      findArticle(html.queries.articles, html.props.slug),
+      Option.filter(() =>
+        shown(html.queries.loaded, {
+          loading: Fn.constFalse,
+          failed: Fn.constFalse,
+          ready: Fn.constTrue,
         }),
       ),
-    Unknown: () => [NotFoundView({ html })],
-  });
+      Option.match({
+        onNone: (): View.Content<never> => NotFoundView({ html }),
+        onSome: (article) => articleView(html, article),
+      }),
+    ),
+});
 
 /** @stability experimental */
-export const slugOf = (route: Route): Option.Option<string> =>
-  AppRoute.match(route, {
-    Main: () => Option.none(),
-    Categories: () => Option.none(),
-    Article: ({ params }) => Option.some(params.slug),
-    Unknown: () => Option.none(),
-  });
+export const ArticlePage = ArticlePageNoDeps.pipe(
+  Component.provide(Layer.mergeAll(ListArticles.layer, LoadBody.layer)),
+);
