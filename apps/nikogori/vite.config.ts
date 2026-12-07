@@ -4,14 +4,12 @@ import { siteOgImage } from "@masseater.dev/og-card/vite";
 import { browserTest } from "@r_masseater/masseater-utils/browser-test/vite";
 import { lapse } from "@r_masseater/masseater-utils/lapse";
 import { staticPageHeaders } from "@r_masseater/masseater-utils/security-headers/vite";
-import { webAnalyticsBeacon } from "@r_masseater/masseater-utils/ui/web-analytics";
 import { Array as Arr, Record as Rec, pipe } from "effect";
 import { defineConfig } from "vite-plus";
 
 import {
   ASSETS_DIR,
   BASE_DIR,
-  CF_BEACON_TOKEN,
   DISPLAY_HOST,
   OUTDIR,
   PAGES,
@@ -24,8 +22,6 @@ const pagePath = (page: string): string =>
 const NAME = "Nikogori";
 
 const DESCRIPTION = "AI がコードだけで描いた絵";
-
-const beacon = webAnalyticsBeacon(CF_BEACON_TOKEN);
 
 const browser = browserTest({ width: 1000, height: 720 });
 
@@ -66,20 +62,7 @@ export default defineConfig({
       home: BASE_DIR,
       scriptSources: {},
       permissions: {},
-      headTags: [
-        ...ogImageTags({ siteUrl: SITE_URL, alt: NAME }),
-        {
-          tag: "script",
-          attrs: {
-            defer: true,
-            src: beacon.src,
-            integrity: beacon.integrity,
-            crossorigin: beacon.crossOrigin,
-            "data-cf-beacon": beacon["data-cf-beacon"],
-          },
-          injectTo: "head",
-        },
-      ],
+      headTags: ogImageTags({ siteUrl: SITE_URL, alt: NAME }),
     }),
   ],
 });
