@@ -3,6 +3,8 @@ import { createRemoteJWKSet, jwtVerify } from "jose";
 
 import { CREDENTIAL_BROKER_AUDIENCE } from "#/shared/config/index.ts";
 
+import type { GitHubGrant } from "./credential-grants.ts";
+
 const ISSUER = "https://token.actions.githubusercontent.com";
 export const OWNER = "masseater";
 export const OWNER_ID = "62135405";
@@ -109,6 +111,30 @@ export const workflowGrant =
       workflowFile(claims),
       Option.flatMap((file) => Option.fromNullishOr(workflows[file])),
       Option.map((permissions) => ({ permissions, repositories: [repositoryName(claims)] })),
+    );
+
+export interface GitHubGrantTable {
+  readonly github: Readonly<Record<string, GitHubGrant>>;
+  readonly workflows: Readonly<Record<string, Readonly<Record<string, string>>>>;
+}
+
+const environmentGrant =
+  (github: GitHubGrantTable["github"]) =>
+  (claims: typeof Claims.Type): Option.Option<GitHubGrant> =>
+    pipe(
+      Option.fromNullishOr(claims.environment),
+      Option.flatMap((environment) =>
+        Option.fromNullishOr(github[`${claims.repository_id}/${environment}`]),
+      ),
+    );
+
+export const githubGrantOf =
+  ({ github, workflows }: GitHubGrantTable) =>
+  (claims: typeof Claims.Type): Option.Option<GitHubGrant> =>
+    pipe(
+      environmentGrant(github)(claims),
+      Option.orElse(() => workflowGrant(workflows)(claims)),
+      Option.orElse(() => Option.fromNullishOr(github[claims.repository_id])),
     );
 
 export const sourceWorkflows =

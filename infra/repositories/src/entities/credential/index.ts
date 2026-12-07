@@ -16,6 +16,7 @@ export {
   OWNER,
   OWNER_ID,
   Rejected,
+  githubGrantOf,
   grantKeys,
   isGranted,
   repositoryName,
