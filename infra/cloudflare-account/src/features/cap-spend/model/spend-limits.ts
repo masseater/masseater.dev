@@ -17,7 +17,7 @@ import { Array as Arr, Effect, Option } from "effect";
 
 const SPEND_LIMIT = "MasseaterDev.Cloudflare.SpendLimit";
 const BLOCK = "usage_block";
-const OVERAGE_CENTS = 100;
+const OVERAGE_CENTS = { workers: 200, durable_objects: 100 } as const;
 const PRODUCTS = ["workers", "durable_objects"] as const;
 
 type Product = (typeof PRODUCTS)[number];
@@ -98,6 +98,6 @@ export const spendLimitProvider = succeed(SpendLimit, {
 
 export const spendLimits = Effect.forEach(
   PRODUCTS,
-  (product) => SpendLimit(`SpendLimit-${product}`, { product, thresholdCents: OVERAGE_CENTS }),
+  (product) => SpendLimit(`SpendLimit-${product}`, { product, thresholdCents: OVERAGE_CENTS[product] }),
   { concurrency: 1 },
 );
