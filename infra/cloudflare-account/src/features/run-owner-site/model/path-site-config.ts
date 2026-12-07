@@ -17,7 +17,8 @@ const PAPER_CARD = {
 
 export type PathSiteConfig = Readonly<{
   basePath: string;
-  card: Pick<SiteOgImage, "name" | "description" | "face">;
+  card: Pick<SiteOgImage, "name" | "description" | "face"> &
+    Partial<Pick<SiteOgImage, "paper" | "ink" | "subtle" | "ornament">>;
   plugins?: readonly PluginOption[];
 }>;
 
@@ -36,6 +37,6 @@ export const pathSiteConfig = ({ basePath, card, plugins = [] }: PathSiteConfig)
   plugins: [
     plover(),
     ...plugins,
-    siteOgImage({ ...card, ...PAPER_CARD, host: `${new URL(portfolio.url).host}${basePath}` }),
+    siteOgImage({ ...PAPER_CARD, ...card, host: `${new URL(portfolio.url).host}${basePath}` }),
   ],
 });

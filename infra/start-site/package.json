@@ -2,9 +2,8 @@
   "name": "@masseater.dev/start-site",
   "version": "0.0.0",
   "private": true,
-  "description": "Shared Vite and Alchemy settings for publishing an Effect UI app as a site.",
+  "description": "write-sitemap, which writes sitemap.xml for the pages a site build prerendered.",
   "bin": {
-    "write-asset-headers": "./bin/write-asset-headers.ts",
     "write-sitemap": "./bin/write-sitemap.ts"
   },
   "type": "module",
@@ -12,23 +11,15 @@
     "#/*": "./src/*",
     "#package.json": "./package.json"
   },
-  "exports": {
-    "./vite": "./src/features/configure-vite/index.ts",
-    "./site": "./src/features/deploy-static-site/index.ts"
-  },
   "dependencies": {
-    "@alchemy.run/cloudflare": "catalog:stack",
     "@effect/platform-node": "catalog:",
-    "@effect/ui": "catalog:",
     "@r_masseater/masseater-utils": "catalog:",
-    "@tailwindcss/vite": "catalog:",
-    "alchemy": "catalog:stack",
     "effect": "catalog:stack",
-    "sitemap": "catalog:",
-    "vite-plus": "catalog:stack"
+    "sitemap": "catalog:"
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",
-    "@types/node": "catalog:"
+    "@types/node": "catalog:",
+    "vite-plus": "catalog:stack"
   }
 }
