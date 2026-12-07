@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { clockOf, song } from "#/entities/song/index.ts";
 import { transport } from "#/shared/config/index.ts";

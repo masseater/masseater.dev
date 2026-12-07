@@ -16,7 +16,7 @@ const OG_TITLE = 'property="og:title"';
 
 export default defineConfig({
   msch: {
-    fallow: { ignoreDependencies: ["@r_masseater/workers-tracing"] },
+    fallow: { ignoreDependencies: ["@r_masseater/workers-tracing", "@r_masseater/intent-book"] },
   },
   run: {
     tasks: {
@@ -40,8 +40,7 @@ export default defineConfig({
         cache: false,
       },
       build: {
-        command:
-          'vp build && mv dist/client/feed.xml.html dist/client/feed.xml && mv dist/client/robots.txt.html dist/client/robots.txt && write-sitemap --origin https://masseater.dev && intent-book "$PWD/node_modules/@r_masseater/*" "$(realpath ../../node_modules)/@r_masseater/*" "$(realpath ../../libs/plover)" --out dist/package-docs --no-landing && cp -R dist/package-docs/. dist/client/ && rm -r dist/package-docs && sequoia inject',
+        command: "vp build",
         cache: LOCKED,
       },
       ...d1Tasks,
@@ -50,10 +49,10 @@ export default defineConfig({
         cache: false,
       },
       "technique-examples": { command: "vpx bin/technique-examples.ts", cache: false },
+      "image-sizes": { command: "vpx bin/image-sizes.ts", cache: false },
     },
   },
   build: { assetsInlineLimit: 0 },
-  environments: { client: { build: { outDir: "dist/client" } } },
   preview: { host: "127.0.0.1" },
   test: { include: ["src/**/*.test.{ts,tsx}"] },
   plugins: [lapse(), ...portfolioPlugins()],

@@ -1,5 +1,5 @@
-import { Route } from "@effect/ui";
 import { Schema } from "effect";
+import { Route } from "effect/ui";
 
 import { ACTIVITY_KINDS, FLOW_VIEWS, MonthSchema } from "#/shared/config/index.ts";
 

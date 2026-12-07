@@ -1,6 +1,6 @@
-import type { View } from "@effect/ui";
-import { Html, HtmlServer } from "@effect/ui/html";
 import { Effect, Schema } from "effect";
+import type { View } from "effect/ui";
+import { Html, HtmlServer } from "effect/ui/html";
 import { describe, expect, test } from "vite-plus/test";
 
 import { ArticleView, CategoriesView, WikiLayout, defineSloppedia, githubSource } from "./index.ts";

@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { SongDetail } from "@masseater.dev/nimado";
 import { Option } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { TEXT } from "#/entities/ranking/index.ts";
 import { NICO_WATCH_URL, VOCADB_SONG_URL, YOUTUBE_WATCH_URL } from "#/shared/config/index.ts";

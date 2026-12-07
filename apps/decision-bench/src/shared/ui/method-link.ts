@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import { Icon } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 import { BookOpen } from "lucide";
 
 const METHOD_URL = "https://masseater.dev/slog/mst-ja-decision-bench#採点";

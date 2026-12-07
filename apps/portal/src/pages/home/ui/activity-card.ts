@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import type { OverviewValue, TransactionValue } from "#/entities/money/index.ts";
 import type { DeckValue } from "#/entities/slide/index.ts";

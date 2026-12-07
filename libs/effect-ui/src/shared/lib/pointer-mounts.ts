@@ -1,4 +1,3 @@
-import { Mount } from "@effect/ui";
 import {
   followPointer,
   followViewportPointer,
@@ -7,6 +6,7 @@ import {
 } from "@r_masseater/masseater-utils/ui/pointer";
 import type { PointerSource, PointerStage } from "@r_masseater/masseater-utils/ui/pointer";
 import { Effect, Stream } from "effect";
+import { Mount } from "effect/ui";
 
 type Follow = (event: PointerSource) => void;
 type Release = (event: PointerStage) => void;

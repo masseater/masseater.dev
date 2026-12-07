@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { SongDetail } from "@masseater.dev/nimado";
 import type { Option } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { SongVideos } from "./song-videos.ts";
 

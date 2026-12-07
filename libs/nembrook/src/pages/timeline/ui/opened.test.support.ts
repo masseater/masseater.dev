@@ -1,5 +1,5 @@
-import { Story } from "@effect/ui/testing";
 import { Effect } from "effect";
+import { Story } from "effect/ui/testing";
 
 import { project, work } from "#/entities/project/index.test.support.ts";
 import { book } from "#/features/explore-songs/index.test.support.ts";

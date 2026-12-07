@@ -1,8 +1,8 @@
-import { Mount } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { NearEnd } from "@masseater.dev/plover";
 import { Option, pipe } from "effect";
+import { Mount } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 /** @stability experimental */
 export const MoreRows = <Msg>(

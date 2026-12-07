@@ -1,7 +1,7 @@
-import { Command, Component, UiSchema } from "@effect/ui";
-import { Html } from "@effect/ui/html";
+import { settled } from "@masseater.dev/plover";
 import { Option, Schema, pipe } from "effect";
-import { AsyncResult } from "effect/reactivity";
+import { Command, Component, UiSchema } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { CategorySchema } from "#/entities/entry/index.ts";
 import { ReadStars } from "#/features/star-songs/api/read-stars.ts";
@@ -98,11 +98,7 @@ const StarButtonNoDeps = Html.component({
     Failed: (step, { current }) => step.set({ override: Option.some(current) }),
   },
   view: (html, { override }) => {
-    const fetched = AsyncResult.match(html.queries.stars, {
-      onInitial: Option.none<StarState>,
-      onFailure: Option.none<StarState>,
-      onSuccess: ({ value }) => Option.some(value),
-    });
+    const fetched = settled(html.queries.stars);
     const face = override.pipe(
       Option.orElse(() => fetched),
       faceOf,
@@ -114,8 +110,8 @@ const StarButtonNoDeps = Html.component({
       .attrs({
         type: "button",
         "aria-label": STAR_LABEL,
-        "aria-pressed": String(face.starred),
-        "aria-busy": String(face.pending),
+        "aria-pressed": `${face.starred}`,
+        "aria-busy": `${face.pending}`,
       })
       .disabled(face.pending)
       .class(BUTTON_CLASS)

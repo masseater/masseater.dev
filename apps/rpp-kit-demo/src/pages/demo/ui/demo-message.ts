@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui";
 import { Schema } from "effect";
+import { UiSchema } from "effect/ui";
 
 import { PlayerEvent } from "#/features/play-song/index.ts";
 import { Output, SourceTab } from "#/features/run-playground/index.ts";

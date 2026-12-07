@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui";
 import { Array as Arr, Option, Redacted, Schema, pipe } from "effect";
+import { UiSchema } from "effect/ui";
 
 import { LineSchema, PictureSchema, WAYS } from "#/entities/extraction/index.ts";
 import type { Source } from "#/entities/extraction/index.ts";

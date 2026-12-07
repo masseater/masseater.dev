@@ -1,5 +1,6 @@
 import { expect, layer } from "@effect/vitest";
 import { Effect, Layer, Option, Stream, Struct } from "effect";
+import { Query } from "effect/ui";
 
 import { FIRST, work } from "#/entities/project/model/sample.test.support.ts";
 import { Store } from "#/shared/api/index.ts";
@@ -11,7 +12,8 @@ const SEEDS = [
   { path: "projects/p/blocks", id: "broken", data: { song: 5 } },
   { path: "projects/other/blocks", id: "z", data: Struct.omit(FIRST, ["id"]) },
 ];
-const stored = WatchWork.layer.pipe(Layer.provide(Store.memory(SEEDS)));
+const watched = WatchWork.layer.pipe(Layer.provide(Store.memory(SEEDS)));
+const stored = Layer.mergeAll(watched, Query.layer());
 
 layer(stored)("the work of a project", (it) => {
   it.effect("holds its own documents and leaves out the ones it cannot read", () =>

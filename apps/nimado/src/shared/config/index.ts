@@ -2,7 +2,6 @@ export { BASE_PATH } from "./base-path.ts";
 /** @stability experimental */
 export { AppRoute, KindSchema, PeriodSchema, RankingRoute, SortSchema } from "./routes.ts";
 /** @stability experimental */
-export type { AppRouteType } from "./routes.ts";
 export type { RankingSearch } from "./routes.ts";
 export {
   CC_BY_URL,

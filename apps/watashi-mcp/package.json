@@ -15,7 +15,6 @@
     "@earendil-works/pi-ai": "catalog:",
     "@earendil-works/pi-durable": "catalog:",
     "@earendil-works/pi-schema": "catalog:",
-    "@effect/ui": "catalog:",
     "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/like-pattern": "workspace:*",
     "@masseater.dev/mcp-tool-call": "workspace:*",

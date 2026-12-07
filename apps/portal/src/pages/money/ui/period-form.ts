@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import { Button, NativeSelect } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import type { PeriodValue } from "#/entities/money/index.ts";
 import { recentMonths } from "#/pages/money/model/months.ts";

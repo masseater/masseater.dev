@@ -1,6 +1,6 @@
-import { Component } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { Option, Schema } from "effect";
+import { Component } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { CategorySchema, LoadBody, categoryMeta, entryOf } from "#/entities/entry/index.ts";
 import { StarButton } from "#/features/star-songs/index.ts";

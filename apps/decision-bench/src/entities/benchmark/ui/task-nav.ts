@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { tasks } from "#/entities/benchmark/model/ranking.ts";
 import { AppRoute } from "#/shared/config/index.ts";
@@ -31,7 +31,7 @@ const navLink = <Msg>({
     .class(
       Option.match(current, { onNone: () => LINK_CLASS.other, onSome: () => LINK_CLASS.current }),
     )
-    .attr("aria-current", current.pipe(Option.as("page"), Option.getOrUndefined))
+    .attr("aria-current", current.pipe(Option.as("page" as const), Option.getOrUndefined))
     .children(text);
 };
 

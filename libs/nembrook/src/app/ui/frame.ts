@@ -1,4 +1,4 @@
-import { Option, String as Str, pipe } from "effect";
+import { Option, pipe } from "effect";
 
 import { NembrookDef, barsOf, currentProject, loadedProjects } from "#/app/model/definition.ts";
 import { NembrookMessage } from "#/app/model/messages.ts";
@@ -16,35 +16,31 @@ const nembrookView = NembrookDef.view((html, model) => {
     return html.div.class("frame").children();
   }
   const current = currentProject({ projects: html.queries.projects, id: model.project });
-  const page = html.keepAlive(
-    ({ model: latest, key }) => Str.endsWith(`:${latest.project}`)(key),
-    (kept) =>
-      pipe(
-        current,
-        Option.filter((project) => project.id === model.project),
-        Option.map((project) => {
-          const { id } = project;
-          const props = { project };
-          const pages = {
-            songs: () => SongsPage(kept, { key: `songs:${id}`, props }),
-            explore: () =>
-              ExplorePage(kept, {
-                key: `explore:${id}`,
-                props,
-                onEmit: { Placed: ({ block }) => NembrookMessage.PlacedCandidate({ block }) },
-              }),
-            timeline: () =>
-              TimelinePage(kept, {
-                key: `timeline:${id}`,
-                props: { project, selection: model.selection },
-                onEmit: { Selected: (selected) => NembrookMessage.SelectedTimeline(selected) },
-              }),
-            release: () => ReleasePage(kept, { key: `release:${id}`, props }),
-          } as const;
-          return pages[model.tab]();
-        }),
-        Option.toArray,
-      ),
+  const page = pipe(
+    current,
+    Option.filter((project) => project.id === model.project),
+    Option.map((project) => {
+      const { id } = project;
+      const props = { project };
+      const pages = {
+        songs: () => SongsPage(html, { key: `songs:${id}`, props }),
+        explore: () =>
+          ExplorePage(html, {
+            key: `explore:${id}`,
+            props,
+            onEmit: { Placed: ({ block }) => NembrookMessage.PlacedCandidate({ block }) },
+          }),
+        timeline: () =>
+          TimelinePage(html, {
+            key: `timeline:${id}`,
+            props: { project, selection: model.selection },
+            onEmit: { Selected: (selected) => NembrookMessage.SelectedTimeline(selected) },
+          }),
+        release: () => ReleasePage(html, { key: `release:${id}`, props }),
+      } as const;
+      return pages[model.tab]();
+    }),
+    Option.toArray,
   );
   const top = { html, model, projects: projects.value, current, bars: barsOf(html.queries) };
   return html.div

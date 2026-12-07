@@ -1,7 +1,8 @@
-import type { Html } from "@effect/ui/html";
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { Array as Arr, Option, pipe } from "effect";
+import { plain } from "@masseater.dev/plover";
+import { Array as Arr, Option, Schema, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { SECTIONS, TEXT, paragraphKey } from "#/pages/about/model/content.ts";
 import type { AboutSection, Segment } from "#/pages/about/model/content.ts";
@@ -42,8 +43,7 @@ const section = <Msg>(
 
 const RANKING_ROUTE = AppRoute.Ranking({ search: {} });
 
-/** @stability experimental */
-export const AboutPage = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
+const aboutView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
   html.main
     .class("mx-auto flex max-w-2xl flex-col gap-8 px-4 py-8 text-sm leading-relaxed")
     .children(
@@ -60,3 +60,6 @@ export const AboutPage = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
         Arr.map((entry) => section(html, entry)),
       ),
     );
+
+/** @stability experimental */
+export const AboutPage = plain("AboutPage", Schema.Struct({}), aboutView);

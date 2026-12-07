@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Option, String as Str, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import type { Entry } from "#/entities/entry/model/entry.ts";
 import { TagList } from "#/shared/ui/index.ts";

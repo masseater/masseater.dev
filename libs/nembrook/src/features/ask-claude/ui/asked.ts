@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import { Icon } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Boolean as Bool } from "effect";
+import type { Html } from "effect/ui/html";
 import { Clock, Send } from "lucide";
 
 import type { Request } from "#/entities/project/index.ts";

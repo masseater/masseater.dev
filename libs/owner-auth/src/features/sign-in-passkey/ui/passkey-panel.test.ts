@@ -1,7 +1,7 @@
-import { HtmlLocator, HtmlScene } from "@effect/ui/html/testing";
-import { Story } from "@effect/ui/testing";
 import { assert, it } from "@effect/vitest";
 import { Array as Arr, Effect, pipe } from "effect";
+import { HtmlLocator, HtmlScene } from "effect/ui/html/testing";
+import { Story } from "effect/ui/testing";
 
 import { PasskeyPanelMessage } from "./passkey-panel-message.ts";
 import { PasskeyPanelNoDeps } from "./passkey-panel.ts";

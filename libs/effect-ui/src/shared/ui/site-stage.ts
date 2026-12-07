@@ -1,7 +1,7 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import type { PageSources } from "@r_masseater/masseater-utils/security-headers";
 import { BACKDROP_STYLE_HASH } from "@r_masseater/masseater-utils/ui/backdrop-palette";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import type { HtmlElement } from "#/shared/lib/element-types.ts";
 import { FollowViewportPointer } from "#/shared/lib/pointer-mounts.ts";

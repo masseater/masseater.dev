@@ -1,4 +1,4 @@
-import { Array as Arr, Option, String as Str, pipe } from "effect";
+import { Array as Arr, Option, Record as Rec, String as Str, pipe } from "effect";
 import type { Predicate } from "effect";
 import type {
   Heading,
@@ -12,13 +12,11 @@ import type {
 } from "mdast";
 import type { LeafDirective } from "mdast-util-directive";
 import { toString } from "mdast-util-to-string";
-import remarkDirective from "remark-directive";
-import remarkFrontmatter from "remark-frontmatter";
-import remarkGfm from "remark-gfm";
-import remarkParse from "remark-parse";
-import { unified } from "unified";
 
+import { remoteSizeOf } from "#/app/vite/markdown/image-sizes.ts";
 import type { CatalogExample, CatalogItem, ImageCredit } from "#/entities/technique/index.ts";
+
+import { parsedMarkdown } from "./parse-markdown.ts";
 
 const NEXT = 1;
 const SINGLE = 1;
@@ -75,7 +73,7 @@ const imageOf: Fn<RootContent, Option.Option<Image>> = (node) =>
 const isCredit: Fn<RootContent, boolean> = (node) =>
   isParagraph(node) && Str.startsWith(CREDIT_PREFIX)(textOf(node));
 
-const creditOf: Fn<Option.Option<RootContent>, ImageCredit> = (node) =>
+const creditOf: Fn<Option.Option<RootContent>, Option.Option<ImageCredit>> = (node) =>
   pipe(
     node,
     Option.filter(isParagraph),
@@ -90,7 +88,6 @@ const creditOf: Fn<Option.Option<RootContent>, ImageCredit> = (node) =>
         Option.getOrElse(() => ""),
       ),
     })),
-    Option.getOrElse(() => ({ text: "", href: "" })),
   );
 
 const youtubeOf: Fn<RootContent, Option.Option<CatalogExample>> = (node) =>
@@ -117,7 +114,8 @@ const imageExampleAt = (body: Nodes, position: number): Option.Option<CatalogExa
         Option.fromNullishOr(image.alt),
         Option.getOrElse(() => ""),
       ),
-      credit: creditOf(Arr.get(body, position + NEXT)),
+      ...remoteSizeOf(image.url),
+      ...Rec.getSomes({ credit: creditOf(Arr.get(body, position + NEXT)) }),
     })),
   );
 
@@ -206,12 +204,7 @@ const itemsAt = (children: Nodes, index: number): readonly CatalogItem[] =>
   );
 
 export const catalogOf = (markdown: string): readonly CatalogItem[] => {
-  const { children } = unified()
-    .use(remarkParse)
-    .use(remarkFrontmatter)
-    .use(remarkGfm)
-    .use(remarkDirective)
-    .parse(markdown);
+  const children = parsedMarkdown(markdown);
   return pipe(
     children,
     Arr.flatMap((_node, index) => itemsAt(children, index)),

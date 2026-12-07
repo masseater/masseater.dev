@@ -1,5 +1,5 @@
-import { Html, HtmlServer } from "@effect/ui/html";
 import { Effect, Schema } from "effect";
+import { Html, HtmlServer } from "effect/ui/html";
 import { expect, test } from "vite-plus/test";
 
 import { WikiLink } from "./wiki-link.ts";

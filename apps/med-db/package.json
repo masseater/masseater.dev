@@ -9,7 +9,6 @@
   },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
-    "@effect/ui": "catalog:",
     "@fontsource/dela-gothic-one": "catalog:",
     "@fontsource/m-plus-rounded-1c": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",

@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import type { TaskEntry, TaskInfo } from "#/entities/benchmark/index.ts";
 import type { PageControls } from "#/widgets/page-shell/index.ts";

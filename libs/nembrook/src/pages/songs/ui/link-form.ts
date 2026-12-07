@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 
 import { SongsPageMessage } from "#/pages/songs/model/messages.ts";
 import type { SongsMessage } from "#/pages/songs/model/messages.ts";

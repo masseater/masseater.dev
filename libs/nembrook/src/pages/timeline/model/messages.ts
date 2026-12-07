@@ -1,6 +1,6 @@
-import { UiSchema } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { Schema } from "effect";
+import { UiSchema } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { JOIN_KINDS, ProjectSchema } from "#/entities/project/index.ts";
 import { DesignSchema, RollSchema } from "#/features/render-medley/index.ts";

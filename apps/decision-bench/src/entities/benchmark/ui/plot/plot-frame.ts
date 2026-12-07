@@ -1,6 +1,6 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 export type Inset = Readonly<{ top: number; right: number; bottom: number; left: number }>;
 

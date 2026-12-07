@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html";
 import { Array as Arr, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 import type { Note } from "rpp-kit";
 
 const MIN_WIDTH = 0.05;

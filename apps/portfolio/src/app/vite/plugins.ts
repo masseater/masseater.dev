@@ -1,11 +1,11 @@
-import { plugin as effectUi } from "@effect/ui/html/HtmlServerVite";
 import { effectUiMarkdownPlugin } from "@masseater.dev/entry-markdown/vite";
-import tailwindcss from "@tailwindcss/vite";
+import { plover } from "@masseater.dev/plover/vite";
 import type { Plugin, PluginOption } from "vite-plus";
 
 import { remarkSitePlugins } from "#/app/vite/markdown/remark-plugins.ts";
 import { seikinTechniques } from "#/app/vite/seikin/seikin-techniques.ts";
 
+import { afterBuild } from "./after-build.ts";
 import { clientAssets } from "./client-assets.ts";
 
 const nodeDependenciesInTests = (): Plugin => ({
@@ -22,8 +22,8 @@ const nodeDependenciesInTests = (): Plugin => ({
 export const portfolioPlugins = (): PluginOption[] => [
   ...seikinTechniques(),
   effectUiMarkdownPlugin(remarkSitePlugins),
-  tailwindcss(),
   ...clientAssets(),
-  effectUi({ entry: "/src/app/entry.server.ts" }),
+  plover(),
+  afterBuild(),
   nodeDependenciesInTests(),
 ];

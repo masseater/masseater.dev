@@ -1,7 +1,7 @@
-import { Query } from "@effect/ui";
 import { withHttpClient } from "@masseater.dev/effect-ui";
 import { DayViews, Platform, dayPath } from "@masseater.dev/nimado";
 import { Schema } from "effect";
+import { Query } from "effect/ui";
 
 import { DataUnavailable } from "./data-unavailable.ts";
 import { STALE_TIME, loadJson } from "./load-json.ts";

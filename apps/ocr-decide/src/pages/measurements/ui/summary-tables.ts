@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Summary } from "@ocr-decide/measurements/schema";
 import { Array as Arr, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { COPY } from "#/pages/measurements/model/copy.ts";
 import { keyOf, wayOf } from "#/pages/measurements/model/summary.ts";

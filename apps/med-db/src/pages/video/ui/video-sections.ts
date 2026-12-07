@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr } from "effect";
+import type { Html } from "effect/ui/html";
 
 import type { VideoDetail } from "#/entities/catalog/index.ts";
 import { Setlist } from "#/entities/part/index.ts";

@@ -1,5 +1,5 @@
-import { Command } from "@effect/ui";
 import { Effect, Schema } from "effect";
+import { Command } from "effect/ui";
 
 import { answerConsent } from "#/features/answer-consent/model/consent.ts";
 

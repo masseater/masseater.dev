@@ -1,5 +1,5 @@
-import { Route } from "@effect/ui";
 import { Schema } from "effect";
+import { Route } from "effect/ui";
 
 import { VIDEO_KINDS } from "#/shared/catalog/index.ts";
 import { Keyword } from "#/shared/lib/text-search.ts";

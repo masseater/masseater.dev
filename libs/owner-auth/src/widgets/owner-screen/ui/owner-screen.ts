@@ -1,7 +1,7 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { NotFoundHeading } from "@masseater.dev/effect-ui";
 import { Match } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { ConsentPage } from "#/features/answer-consent/index.ts";
 import type { ConsentPageOptions } from "#/features/answer-consent/index.ts";

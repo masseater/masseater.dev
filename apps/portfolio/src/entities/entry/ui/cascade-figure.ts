@@ -1,7 +1,7 @@
-import { Mount, UiSchema } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
+import { Mount, UiSchema } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import {
   CascadeStateSchema,

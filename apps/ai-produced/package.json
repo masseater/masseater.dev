@@ -8,7 +8,6 @@
     "#/*": "./src/*"
   },
   "dependencies": {
-    "@effect/ui": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/daw-view": "workspace:*",
     "@masseater.dev/effect-ui": "workspace:*",

@@ -59,6 +59,3 @@ export const sectionOf = (page: SitePage): Option.Option<Section> =>
       missing: () => Option.none<Section>(),
     }),
   );
-
-/** @stability experimental */
-export const isMissing = (resolved: Resolved): boolean => resolved.kind === "missing";

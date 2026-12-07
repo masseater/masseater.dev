@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui";
 import { Array as Arr, Option, Record as Rec, Schema, pipe } from "effect";
+import { UiSchema } from "effect/ui";
 
 import { Scope } from "#/features/filter-models/index.ts";
 import { Sort, SortTables, nextSort } from "#/features/sort-table/index.ts";

@@ -1,8 +1,8 @@
-import { Mount } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { untilUnmount } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Effect, Option, Schema } from "effect";
+import { Mount } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import type { TileCrop as Crop } from "#/entities/mosaic/index.ts";
 

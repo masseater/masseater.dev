@@ -1,5 +1,5 @@
-import { Command } from "@effect/ui";
 import { Effect } from "effect";
+import { Command } from "effect/ui";
 
 import { registerPasskey, signInWithPasskey } from "#/features/sign-in-passkey/model/flows.ts";
 

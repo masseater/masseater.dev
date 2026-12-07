@@ -1,5 +1,5 @@
-import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
+import { Html } from "effect/ui/html";
 
 import { ReadCredentials } from "#/entities/credential/index.ts";
 import { ReadMoney } from "#/entities/money/index.ts";

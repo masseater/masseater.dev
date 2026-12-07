@@ -1,7 +1,7 @@
-import { Command } from "@effect/ui";
 import { withHttpClient } from "@masseater.dev/effect-ui";
 import { Effect, Schema } from "effect";
 import type { HttpClient } from "effect/http";
+import { Command } from "effect/ui";
 
 import { StarsSchema } from "#/features/star-songs/model/star-state.ts";
 import type { StarState } from "#/features/star-songs/model/star-state.ts";

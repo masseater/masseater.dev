@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { ReadSessions, placeOf, sizeOf } from "#/entities/watashi/index.ts";
 import type { SessionValue } from "#/entities/watashi/index.ts";

@@ -20,7 +20,7 @@ const Seg = (html: Markup, current: Kind, kind: Kind): HtmlElement<ExploreMessag
   html.button
     .key(kind)
     .class("seg", current === kind && "on")
-    .attrs({ type: "button", "aria-pressed": String(current === kind) })
+    .attrs({ type: "button", "aria-pressed": `${current === kind}` })
     .on("click", ExplorePageMessage.ClickedKind({ kind }))
     .children(NAMES[kind]);
 

@@ -1,7 +1,7 @@
-import { Query } from "@effect/ui";
 import { withHttpClient } from "@masseater.dev/effect-ui";
 import { Effect } from "effect";
 import type { HttpClient } from "effect/http";
+import { Query } from "effect/ui";
 
 import { CategorySchema } from "#/entities/entry/index.ts";
 import type { Category } from "#/entities/entry/index.ts";

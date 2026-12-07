@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 
 import { TEXT, pageLabel } from "#/entities/ranking/index.ts";
 import type { RankingSearch } from "#/entities/ranking/index.ts";

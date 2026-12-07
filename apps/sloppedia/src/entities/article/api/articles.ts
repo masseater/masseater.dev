@@ -1,9 +1,9 @@
-import { Query } from "@effect/ui";
 import { ArticleSchema, articlesOf } from "@masseater.dev/sloppedia";
 import type { Article } from "@masseater.dev/sloppedia";
 import { Frontmatter } from "@masseater.dev/sloppedia/schema";
 import { groupOf } from "@r_masseater/masseater-utils/text";
 import { Array as Arr, Effect, Option, Record as Rec, Schema, pipe } from "effect";
+import { Query } from "effect/ui";
 
 const frontmatters = (): Record<string, unknown> =>
   import.meta.glob<unknown>("/content/*.md", {

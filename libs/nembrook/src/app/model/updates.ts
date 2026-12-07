@@ -1,5 +1,5 @@
-import { Command } from "@effect/ui";
 import { Array as Arr, Option, String as Str, pipe, Number as Num } from "effect";
+import { Command } from "effect/ui";
 
 import { addProject, patchProject } from "#/entities/project/index.ts";
 import { StopPlayback } from "#/features/preview-audio/index.ts";

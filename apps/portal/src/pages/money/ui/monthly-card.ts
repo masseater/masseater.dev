@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { nice, ticks } from "d3-array";
 import { Array as Arr, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { MonthBars, SIGNED_YEN, hasMovement, monthLines } from "#/entities/money/index.ts";
 import type { MonthTotalValue } from "#/entities/money/index.ts";

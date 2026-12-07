@@ -1,11 +1,11 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { shown, shownList } from "@masseater.dev/plover";
 import type { NotList } from "@masseater.dev/plover";
 import { Cause, Option, pipe } from "effect";
 import type { Array as Arr } from "effect";
 import type { AsyncResult } from "effect/reactivity";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { messageOf } from "#/shared/model/index.ts";
 

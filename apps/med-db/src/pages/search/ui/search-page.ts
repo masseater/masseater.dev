@@ -1,6 +1,6 @@
-import { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
+import { Html } from "effect/ui/html";
 
 import type { SearchResults } from "#/entities/catalog/index.ts";
 import { PersonLink } from "#/entities/person/index.ts";
