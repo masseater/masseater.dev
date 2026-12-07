@@ -36,6 +36,12 @@ const MCP_CLIENT_CALLBACKS = [
   "https://claude.ai/api/mcp/auth_callback",
   "https://agent.meta.ai/api/hatch/oauth/callback",
   "https://oauth-callbacks.cloudflareaccess.com/cdn-cgi/access/outbound-oauth-callback",
+  "https://oauth-redirect.googleusercontent.com/r/*",
+  "https://oauth-redirect-sandbox.googleusercontent.com/r/*",
+  "https://oauth-redirect-test.googleusercontent.com/r/*",
+  "https://oauth-redirect.googleusercontent.com/a/*",
+  "https://oauth-redirect-sandbox.googleusercontent.com/a/*",
+  "https://oauth-redirect-test.googleusercontent.com/a/*",
 ];
 
 const portalCallback = (accountId: string, serverId: string): string =>
