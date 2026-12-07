@@ -8,6 +8,7 @@ import { ABOUT_TEXT, AboutPage } from "#/pages/about/index.ts";
 import { NotFoundPage } from "#/pages/not-found/index.ts";
 import { RankingPage } from "#/pages/ranking/index.ts";
 import { AppRoute, BASE_PATH } from "#/shared/config/index.ts";
+import type { AppRouteType } from "#/shared/config/index.ts";
 
 const SITE = {
   name: TEXT.title,
@@ -16,7 +17,7 @@ const SITE = {
   colorScheme: "light",
 } as const;
 
-const headOf = (route: typeof AppRoute.Type): PageHead => ({
+const headOf = (route: AppRouteType): PageHead => ({
   title: AppRoute.match(route, {
     Ranking: () => TEXT.title,
     About: () => ABOUT_TEXT.title,
