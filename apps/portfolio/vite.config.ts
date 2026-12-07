@@ -41,7 +41,7 @@ export default defineConfig({
       },
       build: {
         command:
-          'vp build && mv dist/client/feed.xml.html dist/client/feed.xml && mv dist/client/robots.txt.html dist/client/robots.txt && write-sitemap --origin https://masseater.dev && intent-book "$PWD/node_modules/@r_masseater/*" "$(realpath ../../node_modules)/@r_masseater/*" "$(realpath ../../libs/plover)" --out dist/package-docs --no-landing && rm dist/package-docs/.intent-book && cp -R dist/package-docs/. dist/client/ && rm -r dist/package-docs && sequoia inject',
+          'vp build && mv dist/client/feed.xml.html dist/client/feed.xml && mv dist/client/robots.txt.html dist/client/robots.txt && write-sitemap --origin https://masseater.dev && intent-book "$PWD/node_modules/@r_masseater/*" "$(realpath ../../node_modules)/@r_masseater/*" "$(realpath ../../libs/plover)" --out dist/package-docs --no-landing && cp -R dist/package-docs/. dist/client/ && rm -r dist/package-docs && sequoia inject',
         cache: LOCKED,
       },
       ...d1Tasks,
