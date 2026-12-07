@@ -18,7 +18,6 @@ import type {
   AccessAiControlsMcpPortalsUpdateRequestServersList,
   CreateAccessApplicationForAccountRequest,
 } from "@distilled.cloud/cloudflare/zero-trust";
-import { OWNER_POLICY_STACK } from "@masseater.dev/owner-stack";
 import { Resource as defineResource, Stack as defineStack } from "alchemy";
 import type { CompiledStack } from "alchemy";
 import { succeed as succeedProvider } from "alchemy/Provider";
@@ -32,15 +31,18 @@ import {
   die,
   flatMap,
   flatten,
+  fn,
   gen,
   map,
   orDie,
   succeed,
   void as unit,
 } from "effect/Effect";
-import type { Effect } from "effect/Effect";
+import type { Effect, Success } from "effect/Effect";
 import { mergeAll, provideMerge } from "effect/Layer";
 import { fromNullishOr, map as mapOption, match } from "effect/Option";
+
+import { viewerPolicies } from "./src/app/viewer-policies.ts";
 
 const MCP_ACCESS_APP = "MasseaterDev.McpAccessApplication";
 const PORTAL_SERVERS = "MasseaterDev.McpPortalServers";
@@ -139,10 +141,6 @@ const portalServersProvider = succeedProvider(portalServers, {
 
 const mcpPortalProviders = mergeAll(mcpAccessApplicationProvider, portalServersProvider);
 
-const viewerPolicy = Access.Policy.ref("OwnerPolicy", OWNER_POLICY_STACK).pipe(
-  map(({ policyId }) => [{ id: policyId, precedence: 1 }]),
-);
-
 const portalDns = gen(function* portalDns() {
   const accountId = yield* accountIdOf;
   const zoneId = yield* Zone.resolveZoneId({
@@ -159,8 +157,11 @@ const portalDns = gen(function* portalDns() {
   });
 });
 
-const upstreamServers = gen(function* upstreamServers() {
-  const policies = yield* viewerPolicy;
+type AppPolicies = Success<typeof viewerPolicies>;
+
+const upstreamServers = fn("upstreamServers")(function* upstreamServers(
+  policies: readonly Readonly<AppPolicies[number]>[],
+) {
   return yield* all(
     mapArray(upstreams, ({ id, url, auth }) =>
       gen(function* upstreamServer() {
@@ -174,7 +175,7 @@ const upstreamServers = gen(function* upstreamServers() {
           name: `MCP ${id}`,
           type: "mcp",
           destinations: [{ type: "via_mcp_server_portal", mcpServerId: server.serverId }],
-          policies,
+          policies: [...policies],
           sessionDuration,
         });
         return { serverId: server.serverId, onBehalf: false };
@@ -191,11 +192,12 @@ const mcpPortal = gen(function* mcpPortal() {
     name: "masseater",
     hostname: PORTAL_HOST,
   });
+  const policies = yield* viewerPolicies;
   yield* mcpAccessApplication("McpPortalAccess", {
     name: "MCP portal",
     type: "mcp_portal",
     destinations: [{ type: "public", uri: PORTAL_HOST }],
-    policies: yield* viewerPolicy,
+    policies,
     sessionDuration,
     oauthConfiguration: {
       enabled: true,
@@ -209,7 +211,7 @@ const mcpPortal = gen(function* mcpPortal() {
       },
     },
   });
-  const servers = yield* upstreamServers;
+  const servers = yield* upstreamServers(policies);
   yield* portalServers("McpPortalServers", {
     portalId: portal.portalId,
     servers,

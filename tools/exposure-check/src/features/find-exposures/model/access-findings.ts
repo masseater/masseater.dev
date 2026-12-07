@@ -1,3 +1,7 @@
+import {
+  MCP_SERVICE_TOKEN_POLICY,
+  SERVICE_TOKEN_APP_TYPES,
+} from "@masseater.dev/exposure-protocol/service-token";
 import { Array as Arr, pipe } from "effect";
 
 import { finding, accessApps, hostOf, isCovered } from "#/entities/exposure/index.ts";
@@ -12,6 +16,8 @@ import type {
 const ALLOWING_DECISIONS: readonly string[] = ["allow"];
 const RESTRICTING_DECISIONS: readonly string[] = ["deny"];
 const OWNER_RULES: readonly string[] = ["email", "emailList", "group"];
+const SERVICE_DECISION = "non_identity";
+const SERVICE_TOKEN_RULE = "serviceToken";
 
 const isServed =
   (inventory: Inventory) =>
@@ -51,13 +57,25 @@ const isOwnerOnly = (policy: AccessPolicy): boolean =>
     Arr.every((rule) => Arr.contains(OWNER_RULES, rule)),
   );
 
-const isOpenPolicy = (policy: AccessPolicy): boolean =>
-  !Arr.contains(RESTRICTING_DECISIONS, policy.decision) && !isOwnerOnly(policy);
+const isDeclaredServiceToken =
+  (app: AccessApp) =>
+  (policy: AccessPolicy): boolean =>
+    Arr.contains(SERVICE_TOKEN_APP_TYPES, app.type) &&
+    policy.name === MCP_SERVICE_TOKEN_POLICY &&
+    policy.decision === SERVICE_DECISION &&
+    Arr.join(policy.include, " ") === SERVICE_TOKEN_RULE;
+
+const isOpenPolicy =
+  (app: AccessApp) =>
+  (policy: AccessPolicy): boolean =>
+    !Arr.contains(RESTRICTING_DECISIONS, policy.decision) &&
+    !isOwnerOnly(policy) &&
+    !isDeclaredServiceToken(app)(policy);
 
 const openPolicies = (app: AccessApp): readonly Finding[] =>
   pipe(
     app.policies,
-    Arr.filter(isOpenPolicy),
+    Arr.filter(isOpenPolicy(app)),
     Arr.map((policy) =>
       finding({
         kind: "access-policy",
