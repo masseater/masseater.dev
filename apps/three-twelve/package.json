@@ -20,6 +20,7 @@
     "@alchemy.run/cloudflare": "catalog:stack",
     "@cloudflare/workers-types": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
+    "@masseater.dev/plover": "workspace:*",
     "@types/node": "catalog:",
     "alchemy": "catalog:stack",
     "vite-plus": "catalog:stack"

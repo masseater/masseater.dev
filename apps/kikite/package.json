@@ -29,6 +29,7 @@
     "@effect/vitest": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/d1-test": "workspace:*",
+    "@masseater.dev/plover": "workspace:*",
     "@tailwindcss/vite": "catalog:",
     "@types/dom-speech-recognition": "catalog:",
     "@types/node": "catalog:",
