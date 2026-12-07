@@ -51,7 +51,7 @@ const send = (current: Settings, input: Stop): Effect.Effect<void, PushError, Se
       transcript: input.transcript_path,
       cwd: input.cwd,
     };
-    yield* asWatashi({ url: current.url, authorization: token.value })(
+    yield* asWatashi({ url: current.intake, authorization: token.value })(
       pushSession(current)(request),
     );
   }).pipe(Effect.scoped);

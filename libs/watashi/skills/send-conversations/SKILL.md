@@ -27,7 +27,7 @@ When h56m cannot load or a finding survives masking, the CLI refuses to send, so
    ```
 
 2. Set `WATASHI_SEND_CONVERSATIONS=1`. The hook sends nothing without it.
-3. Sign in once with `npx @r_masseater/watashi login`. A machine with a browser does this.
+3. Sign in once with `npx @r_masseater/watashi login`. A machine with a browser does this. The first push issues a `conversation:write` token with that login and keeps it, because pushes go to the intake host `watashi-intake.masseater.dev`, which sits outside Cloudflare Access and takes only these tokens.
 
 ## Cloud sessions
 
@@ -48,7 +48,7 @@ npx @r_masseater/watashi token issue --scope conversation:write --label cloud
 | `mask`                                                                                 | Prints stdin with secrets masked, without sending anything |
 | `hook stop`                                                                            | What the plugin's Stop hook runs                           |
 
-`WATASHI_URL` points the CLI at another watashi, and `WATASHI_HOME` moves its local state.
+`WATASHI_URL` points the CLI at another watashi, `WATASHI_INTAKE_URL` at another intake host, and `WATASHI_HOME` moves its local state.
 
 ## Common mistakes
 

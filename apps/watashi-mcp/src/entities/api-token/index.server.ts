@@ -7,4 +7,4 @@ export {
   asTokenHolder,
   ownerGuard,
 } from "./api/request-auth.server.ts";
-export type { Gate, Principal, Serve } from "./api/request-auth.server.ts";
+export type { AccessBindings, Gate, Principal, Serve } from "./api/request-auth.server.ts";

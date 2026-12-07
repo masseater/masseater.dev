@@ -4,7 +4,7 @@ import { McpServer } from "@modelcontextprotocol/server";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
 import { expect } from "vite-plus/test";
 
-import { readOnlyTools, registeredTool } from "./registered-tool.ts";
+import { registeredTool } from "./registered-tool.ts";
 
 const Empty = pipe(Schema.Struct({}), Schema.toStandardSchemaV1, Schema.toStandardJSONSchemaV1);
 
@@ -51,18 +51,10 @@ const namesOf = Effect.fn("fixture.names")(function* namesOf(server: McpServer) 
   );
 });
 
-it.effect("lists every tool before the filter", () =>
+it.effect("lists every registered tool", () =>
   Effect.gen(function* listedAll() {
     const names = yield* namesOf(built());
 
     expect(names).toStrictEqual(["look", "change", "unmarked"]);
-  }),
-);
-
-it.effect("keeps only the tools that declare they are read-only", () =>
-  Effect.gen(function* listedReadOnly() {
-    const names = yield* namesOf(readOnlyTools(built()));
-
-    expect(names).toStrictEqual(["look"]);
   }),
 );

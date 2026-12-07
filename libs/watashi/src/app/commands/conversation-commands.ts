@@ -33,7 +33,7 @@ const pushCommand = Command.make(
         transcript: path.resolve(transcript),
         cwd: Option.getOrElse(cwd, () => path.resolve(".")),
       };
-      const results = yield* asWatashi({ url: current.url, authorization })(
+      const results = yield* asWatashi({ url: current.intake, authorization })(
         pushSession(current)(request),
       );
       yield* Console.log(summaryOf(results));

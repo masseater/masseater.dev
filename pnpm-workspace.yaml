@@ -25,7 +25,6 @@ catalog:
   twgl.js: 7.0.5
   cborg: 7.0.0
   msw: 3.0.8
-  reflect-metadata: 0.2.2
   "@pnpm/deps.path": 1101.0.11
   "@pnpm/lockfile.fs": 1100.2.20
   "@pnpm/lockfile.types": 1100.1.9
@@ -57,13 +56,9 @@ catalog:
   codemirror: 6.0.2
   comlink: 4.4.2
   typescript-wasm: npm:typescript@7.1.0-dev.20261106.1
-  "@better-auth/drizzle-adapter": 1.7.29
-  "@better-auth/mcp": 1.7.29
-  "@better-auth/oauth-provider": 1.7.29
   "@better-auth/passkey": 1.7.29
   "@modelcontextprotocol/client": 2.4.0
   "@modelcontextprotocol/server": 2.4.0
-  auth: 1.7.29
   "@r_masseater/h56m": 0.6.2
   "@r_masseater/intent-book": 0.5.0
   "@r_masseater/masseater-utils": 0.20.1

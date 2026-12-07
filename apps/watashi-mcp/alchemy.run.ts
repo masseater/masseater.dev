@@ -1,71 +1,37 @@
-import { AnalyticsEngine, Workers } from "@alchemy.run/cloudflare";
+import { Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
-import { authSite } from "@masseater.dev/cloudflare-account/auth-site";
 import { JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
-import { japanBucket } from "@masseater.dev/cloudflare-account/japan-bucket";
-import { japanDatabase } from "@masseater.dev/cloudflare-account/japan-database";
 import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
+import { website } from "@masseater.dev/plover/stack";
 import { Stack } from "alchemy";
-import { Effect, Option } from "effect";
+import { Effect } from "effect";
 
+import { storage } from "./alchemy.storage.ts";
+import { backgroundWorkers, intakeWorker, mcpAccess } from "./alchemy.workers.ts";
 import { APP_NAME, PREFIX, requireAppPrefix } from "./src/shared/config/app-name.ts";
-import {
-  CONVERSATION_UPLOAD_DATASET,
-  MCP_URL,
-  SITE_HOST,
-  TOOL_CALL_DATASET,
-  TRAIT_CRON,
-} from "./src/shared/config/index.ts";
+import { MCP_URL, SITE_HOST, TOOL_CALL_DATASET } from "./src/shared/config/index.ts";
 
 const web = Effect.gen(function* web() {
-  const DB = yield* japanDatabase("DB", {
-    name: Option.some(`${PREFIX}db`),
-    migrations: "./drizzle",
-  });
-  const TOOL_CALLS = yield* AnalyticsEngine.Dataset("ToolCalls", { dataset: TOOL_CALL_DATASET });
-  const CONVERSATIONS = yield* japanBucket("Conversations", {
-    name: `${PREFIX}conversations`,
-    lifecycleRules: Option.none(),
-  });
-  const CONVERSATION_UPLOADS = yield* AnalyticsEngine.Dataset("ConversationUploads", {
-    dataset: CONVERSATION_UPLOAD_DATASET,
-  });
-  yield* Workers.Worker("TraitBuilder", {
-    limits: { cpuMs: 2000 },
-    name: `${PREFIX}trait-builder`,
-    main: "./src/features/build-traits/api/trait-builder.ts",
-    logpush: true,
+  const { DB, TOOL_CALLS, CONVERSATIONS, CONVERSATION_UPLOADS } = yield* storage;
+  yield* backgroundWorkers({ DB, CONVERSATIONS });
+  const access = yield* mcpAccess;
+  const site = yield* website("Web", {
+    limits: { cpuMs: 1600 },
+    name: `${PREFIX}web`,
     placement: JAPAN_PLACEMENT,
-    workersDev: false,
-    crons: [TRAIT_CRON],
-    env: {
-      DB,
-      CONVERSATIONS,
-      AI: Workers.AI(),
-      TRAIT_BUILDER: Workers.DurableObject("TraitBuilder"),
-    },
-  });
-  yield* Workers.Worker("Portal", {
-    limits: { cpuMs: 400 },
-    name: `${PREFIX}portal`,
-    main: "./src/app/portal/portal.ts",
-    logpush: true,
-    placement: JAPAN_PLACEMENT,
-    workersDev: false,
-    env: { DB, CONVERSATIONS, AI: Workers.AI() },
-  });
-  return yield* authSite({
     domain: SITE_HOST,
-    name: Option.some(`${PREFIX}web`),
-    cpuMs: 1600,
-    bindings: {
+    workersDev: false,
+    env: {
       DB,
       TOOL_CALLS,
       CONVERSATIONS,
       CONVERSATION_UPLOADS,
       AI: Workers.AI(),
+      ...access,
     },
   });
+  yield* intakeWorker(site);
+  return site;
 });
 
 export type WebEnv = InferEnv<typeof web>;

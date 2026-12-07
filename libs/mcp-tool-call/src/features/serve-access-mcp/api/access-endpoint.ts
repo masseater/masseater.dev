@@ -1,10 +1,9 @@
 import type { McpServerFactory } from "@modelcontextprotocol/server";
 import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Effect, Logger } from "effect";
-import { createRemoteJWKSet } from "jose";
 
 import { meteredMcpHandler } from "#/entities/tool-call/index.ts";
-import { certsUrl, verifyAccess } from "#/shared/lib/access.ts";
+import { accessVerifierOf, verifyAccess } from "#/shared/lib/access.ts";
 
 export type AccessMcp = Readonly<{
   teamDomain: string;
@@ -18,7 +17,7 @@ const FORBIDDEN = 403;
 const runLogged = runner(Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]));
 
 const accessMcpEndpoint = ({ teamDomain, audience, register, dataset }: AccessMcp) => {
-  const verifier = { keys: createRemoteJWKSet(certsUrl(teamDomain)), teamDomain, audience };
+  const verifier = accessVerifierOf(teamDomain, audience);
   const serve = meteredMcpHandler(dataset)(register);
   return (request: Request): Promise<Response> =>
     runLogged(

@@ -1,4 +1,4 @@
-import { CONVERSATION_SOURCES, SITE_ORIGIN } from "@masseater.dev/watashi-protocol";
+import { CONVERSATION_SOURCES, INTAKE_ORIGIN, SITE_ORIGIN } from "@masseater.dev/watashi-protocol";
 import type { ConversationSource } from "@masseater.dev/watashi-protocol";
 import { Config, String as Str } from "effect";
 import type { Option, Redacted } from "effect";
@@ -6,6 +6,7 @@ import type { Option, Redacted } from "effect";
 /** @internal */
 export type Settings = Readonly<{
   url: string;
+  intake: string;
   home: string;
   token: Option.Option<Redacted.Redacted>;
   send: boolean;
@@ -32,14 +33,13 @@ const home = Config.String("WATASHI_HOME").pipe(
   Config.orElse(() => configDirectory.pipe(Config.map((directory) => `${directory}/watashi`))),
 );
 
-const url = Config.String("WATASHI_URL").pipe(
-  Config.withDefault(SITE_ORIGIN),
-  Config.map(Str.replace(/\/+$/u, "")),
-);
+const originOf = (name: string, fallback: string): Config.Config<string> =>
+  Config.String(name).pipe(Config.withDefault(fallback), Config.map(Str.replace(/\/+$/u, "")));
 
 /** @internal */
 export const settings: Config.Config<Settings> = Config.all({
-  url,
+  url: originOf("WATASHI_URL", SITE_ORIGIN),
+  intake: originOf("WATASHI_INTAKE_URL", INTAKE_ORIGIN),
   home,
   token: Config.option(Config.Redacted("WATASHI_TOKEN")),
   send: Config.Boolean("WATASHI_SEND_CONVERSATIONS").pipe(Config.withDefault(false)),

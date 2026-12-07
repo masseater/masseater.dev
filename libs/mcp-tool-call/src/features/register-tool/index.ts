@@ -1,1 +1,1 @@
-export { readOnlyTools, registeredTool } from "./api/registered-tool.ts";
+export { registeredTool } from "./api/registered-tool.ts";

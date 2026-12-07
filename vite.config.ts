@@ -106,11 +106,6 @@ const repository = await repositoryConfig({
         entryPoints: ["vite.config.ts"],
         toolingDependencies: ["publint"],
       },
-      {
-        name: "better-auth-cli",
-        enablers: ["auth"],
-        entryPoints: ["auth.config.ts"],
-      },
     ],
     rules: {
       "coverage-gaps": "off",

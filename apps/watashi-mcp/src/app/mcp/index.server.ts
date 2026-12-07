@@ -1,6 +1,5 @@
 export {
   handleApiTokens,
-  handleAuth,
   handleConversations,
   handleMemories,
   serveMcp,

@@ -139,17 +139,6 @@ it.effect("conversation:write のトークンは 403 で断る", () =>
   ),
 );
 
-it.effect("mcp:read のトークンは 403 で断る", () =>
-  provided(
-    Effect.gen(function* refusesReadScope() {
-      const { token } = yield* issued("mcp:read");
-      const reply = yield* put(token)({ memos: [bicycle] });
-
-      expect(reply).toStrictEqual({ status: FORBIDDEN, body: { error: "insufficient scope" } });
-    }),
-  ),
-);
-
 it.effect("PUT 以外のメソッドには 405 を返す", () =>
   provided(
     Effect.gen(function* refusesOtherMethods() {

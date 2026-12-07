@@ -4,7 +4,6 @@ export {
   CONVERSATION_WRITE_SCOPE,
   IssuedToken,
   Label,
-  MCP_READ_SCOPE,
   Revoked,
   TOKENS_PATH,
   TOKEN_SCOPES,
