@@ -7,7 +7,6 @@ import { atprotoRoute } from "#/features/issue-app-password/index.ts";
 import { tailnetRoute } from "#/features/join-tailnet/index.ts";
 import { queueRoute } from "#/features/land-queued-pulls/index.ts";
 import { exposureRoute } from "#/features/report-exposure/index.ts";
-import { redMainRoute } from "#/features/wake-on-red-main/index.ts";
 import type { QueuedEnv } from "#/shared/api/index.ts";
 
 import { queueMinter } from "./queue-minter.ts";
@@ -20,6 +19,5 @@ export const sideRoute = (input: SideRouteInput): Option.Option<Effect.Effect<Re
     Option.orElse(() => accessOAuthRoute(input)),
     Option.orElse(() => tailnetRoute(input)),
     Option.orElse(() => exposureRoute(input)),
-    Option.orElse(() => redMainRoute(input)),
     Option.orElse(() => queueRoute({ ...input, minter: queueMinter(input.env) })),
   );

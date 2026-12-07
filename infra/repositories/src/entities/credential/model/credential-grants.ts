@@ -90,19 +90,6 @@ export const EXPOSURE_GRANT_KEY = grantKeyOf("masseater.dev", "exposure");
 
 export const CONSUMERS_GRANT_KEY = grantKeyOf("ecosystems", "consumers");
 
-export const RED_MAIN_GRANT_KEYS: readonly string[] = [
-  grantKeyOf("ai-produced"),
-  grantKeyOf("aredoko"),
-  grantKeyOf("masseater.dev"),
-  grantKeyOf("ecosystems"),
-  grantKeyOf("fushi"),
-  grantKeyOf("shirushi"),
-  grantKeyOf("yakusu"),
-  grantKeyOf("yogoto"),
-  grantKeyOf("yohaku"),
-  grantKeyOf("zenn"),
-];
-
 const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   "1403864815": "access",
   [grantKeyOf("ai-produced")]: "deploy",
