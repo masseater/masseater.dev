@@ -16,6 +16,7 @@
     "@cloudflare/workers-types": "catalog:",
     "@effect/vitest": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
+    "@masseater.dev/plover": "workspace:*",
     "@types/node": "catalog:",
     "alchemy": "catalog:stack",
     "typescript": "catalog:stack",
