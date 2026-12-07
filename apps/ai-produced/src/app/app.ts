@@ -1,55 +1,68 @@
-import { Router, UiSchema } from "@effect/ui";
-import { Html } from "@effect/ui/html";
-import type { HtmlHead } from "@effect/ui/html";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { Option, Schema } from "effect";
+import { FailedPage } from "@masseater.dev/effect-ui";
+import { pages, routed } from "@masseater.dev/plover";
+import type { PageHead } from "@masseater.dev/plover";
+import { portfolio } from "@r_masseater/masseater-utils/ui/portfolio";
+import { Array as Arr, Option, pipe } from "effect";
 
-import { songOf } from "#/entities/song/index.ts";
-import { NotFoundView } from "#/pages/not-found/index.ts";
-import { SongListView, songListHead } from "#/pages/song-list/index.ts";
-import { SongView, songHead } from "#/pages/song/index.ts";
-import { AppRoute } from "#/shared/config/index.ts";
-import { notFoundHead, rootHead } from "#/shared/lib/index.ts";
+import { songOf, songs } from "#/entities/song/index.ts";
+import { NOT_FOUND_TITLE, NotFoundView } from "#/pages/not-found/index.ts";
+import { SongListView } from "#/pages/song-list/index.ts";
+import { SongView } from "#/pages/song/index.ts";
+import { BASE_PATH, site } from "#/shared/config/index.ts";
+
+import { AppRoute } from "./routes.ts";
 
 type AppRouteType = typeof AppRoute.Type;
 
-const AppMessage = UiSchema.TaggedEnum({ ChangedRoute: { route: AppRoute } });
+const SITE = {
+  name: site.name,
+  lang: "ja",
+  themeColor: "#ffffff",
+  colorScheme: "light",
+} as const;
 
-const pageHeadOf = (route: AppRouteType): readonly HtmlHead.Entry[] =>
+const NOT_FOUND_HEAD: PageHead = { title: NOT_FOUND_TITLE, description: site.description };
+
+const headOf = (route: AppRouteType): PageHead =>
   AppRoute.match(route, {
-    List: () => songListHead,
-    Song: ({ params }) => songHead(params.slug),
-    NotFound: () => notFoundHead,
-    Unknown: () => notFoundHead,
+    List: () => ({ title: site.name, description: site.description }),
+    Song: ({ params }) =>
+      Option.match(songOf(params.slug), {
+        onNone: () => NOT_FOUND_HEAD,
+        onSome: ({ title, description }) => ({ title, description }),
+      }),
+    NotFound: () => NOT_FOUND_HEAD,
+    Unknown: () => NOT_FOUND_HEAD,
   });
 
-const pageOf = <Msg>(
-  html: Html.H<Msg>,
-  route: AppRouteType,
-): HtmlElement<Msg, "div"> | HtmlElement<Msg, "main"> =>
+const App = routed(AppRoute, (html, route) =>
   AppRoute.match(route, {
     List: () => SongListView(html),
     Song: ({ params }) =>
       Option.match(songOf(params.slug), {
         onNone: () => NotFoundView(html),
-        onSome: ({ slug }) => SongView({ html, slug }),
+        onSome: ({ slug, title }) => SongView({ html, slug, title }),
       }),
     NotFound: () => NotFoundView(html),
     Unknown: () => NotFoundView(html),
-  });
+  }),
+);
 
 /** @stability experimental */
-export const App = Html.component({
-  name: "App",
-  props: Schema.Struct({ route: AppRoute }),
-  model: AppRoute,
-  message: AppMessage,
-}).make({
-  init: (step) => step.props.route,
-  update: { ChangedRoute: (step, { route }) => step.set(route) },
-  subscriptions: ({ model }) => [
-    Router.subscription(AppRoute, model, (route) => AppMessage.ChangedRoute({ route })),
+export const app = pages({
+  root: App,
+  routes: AppRoute,
+  site: SITE,
+  head: headOf,
+  error: FailedPage,
+  visibility: { origin: portfolio.url, image: `${BASE_PATH}/og.png`, indexed: false },
+  published: true,
+  csp: { worker: ["blob:"] },
+  prerender: [
+    AppRoute.print(AppRoute.List()),
+    ...pipe(
+      songs,
+      Arr.map(({ slug }) => AppRoute.print(AppRoute.Song({ params: { slug } }))),
+    ),
   ],
-  head: ({ model }) => [...rootHead, ...pageHeadOf(model)],
-  view: pageOf,
 });
