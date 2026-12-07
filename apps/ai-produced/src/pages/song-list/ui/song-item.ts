@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 
 import { THUMBNAIL, summaryOf } from "#/entities/song/index.ts";
 import type { Song } from "#/entities/song/index.ts";

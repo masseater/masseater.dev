@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { externalSectionUrl, sectionPath, sections } from "#/shared/config/index.ts";
 import type { Section } from "#/shared/config/index.ts";

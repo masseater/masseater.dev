@@ -1,4 +1,3 @@
-import { layer as workersTracing } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Context, Effect, Layer, Option, Schema, pipe } from "effect";
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
 
@@ -94,7 +93,8 @@ const counts = HttpRouter.schemaPathParams(CategoryParams).pipe(
   ),
 );
 
-const routes = Layer.mergeAll(
+/** @stability experimental */
+export const starsRoutes = Layer.mergeAll(
   HttpRouter.add("GET", COUNTS_PATH, answered(counts)),
   HttpRouter.add("GET", TARGET_PATH, answered(readStars)),
   HttpRouter.add("PUT", TARGET_PATH, written(addStar)),
@@ -102,17 +102,14 @@ const routes = Layer.mergeAll(
 );
 
 /** @stability experimental */
-export type Handle = (request: Request) => Promise<Response>;
-
-const { handler } = HttpRouter.toWebHandler(routes.pipe(Layer.provide(workersTracing)), {
-  disableLogger: true,
-});
-
-const contextOf = (bindings: StarBindings): Context.Context<StarSite | StarsDb> =>
+export const starsContext = (bindings: StarBindings): Context.Context<StarSite | StarsDb> =>
   Context.make(StarSite, bindings).pipe(Context.add(StarsDb, starsDbOf(bindings.STARS)));
 
+const starsLayer = (bindings: () => StarBindings): Layer.Layer<StarSite | StarsDb> =>
+  Layer.effectContext(Effect.sync(() => starsContext(bindings())));
+
 /** @stability experimental */
-export const handleStars =
-  (bindings: StarBindings): Handle =>
-  (request) =>
-    handler(request, contextOf(bindings));
+export const servedStars = (
+  bindings: () => StarBindings,
+): Layer.Layer<never, never, HttpRouter.HttpRouter> =>
+  starsRoutes.pipe(HttpRouter.provideRequest(starsLayer(bindings)));

@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Video } from "@masseater.dev/nimado";
 import { Array as Arr, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { views } from "#/entities/ranking/index.ts";
 import { ExternalLink } from "#/shared/ui/index.ts";

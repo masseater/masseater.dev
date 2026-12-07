@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html";
 import { Array as Arr, Match, Record as Rec, Result, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 import type { IconNode } from "lucide";
 
 import type { SvgIconElement } from "#/shared/lib/element-types.ts";

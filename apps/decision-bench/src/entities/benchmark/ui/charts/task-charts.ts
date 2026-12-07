@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 
 import type { TaskEntry } from "#/entities/benchmark/model/ranking.ts";
 import type { Hover } from "#/entities/benchmark/ui/plot/index.ts";

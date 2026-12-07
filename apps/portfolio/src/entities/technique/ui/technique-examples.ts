@@ -1,22 +1,15 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Hash, Match, Option, pipe } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import { IMAGE_SEPARATOR, imageCredit } from "#/entities/technique/model/credit.ts";
 import type { Example, WikiImage } from "#/entities/technique/model/technique.ts";
 import { YouTubeLink } from "#/shared/ui/index.ts";
 
-type Image = Readonly<{ src: string; alt: string; width?: number; height?: number }>;
+type Image = Readonly<{ src: string; alt: string; width: number; height: number }>;
 
 type ExampleOf<Kind extends Example["kind"]> = Extract<Example, Readonly<{ kind: Kind }>>;
-
-const sizeOf = ({ width, height }: Image): Readonly<Record<string, string>> =>
-  pipe(
-    Option.all({ width: Option.fromUndefinedOr(width), height: Option.fromUndefinedOr(height) }),
-    Option.map((size) => ({ width: String(size.width), height: String(size.height) })),
-    Option.getOrElse(() => ({})),
-  );
 
 const ExternalLink = <Msg>({
   html,
@@ -37,14 +30,16 @@ const ExampleFigure = <Msg>({
   image: Image;
   caption: View.Children<Msg, never>;
 }>): HtmlElement<Msg, "figure"> =>
-  html.figure
-    .class("flex flex-col gap-2")
-    .children(
-      html.img
-        .class("bg-muted w-full rounded-lg object-contain")
-        .attrs({ alt: image.alt, loading: "lazy", src: image.src, ...sizeOf(image) }),
-      html.figcaption.class("text-muted-foreground text-xs leading-relaxed").children(caption),
-    );
+  html.figure.class("flex flex-col gap-2").children(
+    html.img.class("bg-muted w-full rounded-lg object-contain").attrs({
+      alt: image.alt,
+      loading: "lazy",
+      src: image.src,
+      width: String(image.width),
+      height: String(image.height),
+    }),
+    html.figcaption.class("text-muted-foreground text-xs leading-relaxed").children(caption),
+  );
 
 const WikiFigure = <Msg>({
   html,
@@ -78,7 +73,11 @@ const ImageExample = <Msg>(html: Html.H<Msg>, image: ExampleOf<"image">): View.C
   ExampleFigure({
     html,
     image,
-    caption: [ExternalLink({ html, href: image.credit.href, label: image.credit.text })],
+    caption: pipe(
+      Option.fromUndefinedOr(image.credit),
+      Option.map(({ href, text }) => ExternalLink({ html, href, label: text })),
+      Option.toArray,
+    ),
   });
 
 const ExampleView = <Msg>(html: Html.H<Msg>, example: Example): View.Content<Msg> =>

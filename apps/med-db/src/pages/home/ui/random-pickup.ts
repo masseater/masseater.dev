@@ -1,9 +1,9 @@
-import { Mount } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { NearEnd } from "@masseater.dev/plover";
 import { buttonVariants } from "@r_masseater/masseater-utils/ui/button-variants";
 import { Option, pipe } from "effect";
+import { Mount } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import type { Pickup } from "#/entities/catalog/index.ts";
 import { VideoRow } from "#/entities/video/index.ts";

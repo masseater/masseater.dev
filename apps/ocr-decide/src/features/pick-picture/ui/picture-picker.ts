@@ -1,7 +1,7 @@
-import { Component } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { Button, FileButton } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
+import { Component } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { SAMPLES } from "#/entities/extraction/index.ts";
 import { LoadPicture } from "#/features/pick-picture/api/load-picture.ts";

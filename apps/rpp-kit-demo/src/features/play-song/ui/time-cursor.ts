@@ -1,4 +1,4 @@
-import type { Html } from "@effect/ui/html";
+import type { Html } from "effect/ui/html";
 
 import { verticalLine } from "./svg-line.ts";
 import type { SvgLine } from "./svg-line.ts";

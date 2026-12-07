@@ -1,5 +1,5 @@
-import { Route } from "@effect/ui";
 import { Effect, Schema } from "effect";
+import { Route } from "effect/ui";
 
 const FIRST_PAGE = 1;
 
@@ -34,12 +34,8 @@ export type RankingSearch = typeof RankingSearchSchema.Type;
 export const AppRoute = Route.union({
   Ranking: Route.make("/", { search: SEARCH_FIELDS }),
   About: Route.make("/about"),
-  NotFound: Route.make("/404"),
   Unknown: Route.make("/*"),
 });
-
-/** @stability experimental */
-export type AppRouteType = typeof AppRoute.Type;
 
 /** @stability experimental */
 export const RankingRoute = AppRoute.subset(["Ranking"]);

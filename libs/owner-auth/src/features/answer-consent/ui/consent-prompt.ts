@@ -1,8 +1,8 @@
-import { Component } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { Button } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import { AsyncResult } from "effect/reactivity";
+import { Component } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { consentView } from "#/features/answer-consent/model/consent.ts";
 import type { ConsentView } from "#/features/answer-consent/model/consent.ts";

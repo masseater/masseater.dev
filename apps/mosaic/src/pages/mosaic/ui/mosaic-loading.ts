@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array, Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 const LABEL = "読み込み中";
 const SIDE = 3;

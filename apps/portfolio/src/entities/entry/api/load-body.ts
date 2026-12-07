@@ -1,5 +1,5 @@
-import { Query } from "@effect/ui";
 import { Effect, Option, Schema } from "effect";
+import { Query } from "effect/ui";
 
 import { findLoadedBody, preloadBody } from "#/entities/entry/model/body.ts";
 import type { Location } from "#/entities/entry/model/body.ts";

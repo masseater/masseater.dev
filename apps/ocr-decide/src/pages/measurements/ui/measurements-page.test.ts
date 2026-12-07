@@ -1,8 +1,8 @@
-import { HtmlLocator, HtmlScene } from "@effect/ui/html/testing";
 import { it } from "@effect/vitest";
 import { SummarySchema } from "@ocr-decide/measurements/schema";
 import summaryJson from "@ocr-decide/measurements/summary";
 import { Effect, Schema } from "effect";
+import { HtmlLocator, HtmlScene } from "effect/ui/html/testing";
 
 import { COPY } from "#/pages/measurements/model/copy.ts";
 

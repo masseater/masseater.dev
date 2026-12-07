@@ -1,5 +1,5 @@
-import { Html } from "@effect/ui/html";
 import { Array as Arr, Option, pipe } from "effect";
+import { Html } from "effect/ui/html";
 
 import type { Block } from "#/entities/project/index.ts";
 import type { Song } from "#/entities/song/index.ts";

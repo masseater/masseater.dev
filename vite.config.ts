@@ -84,7 +84,7 @@ const repository = await repositoryConfig({
       },
       {
         name: "effect-ui-site",
-        enablers: ["@effect/ui"],
+        enablers: ["effect"],
         entryPointRole: "runtime",
         entryPoints: ["src/app/entry.{server,client}.ts"],
       },
@@ -214,7 +214,7 @@ export default defineConfig({
     },
   },
   msch: {
-    comments: { allow: ["(?:note|pass|text|glyphs|dispatch):", "^app-html$"] },
+    comments: { allow: ["(?:note|pass|text|glyphs|dispatch):"] },
     devDependencies: {
       "lapse() in every Vitest workspace exports spans through the OpenTelemetry Node SDK, an optional peer of masseater-utils":
         { use: ["instrumentation"] },

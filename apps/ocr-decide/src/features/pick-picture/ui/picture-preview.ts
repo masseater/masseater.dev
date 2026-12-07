@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html";
 import type { VoidHtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 
 import type { Picture } from "#/entities/extraction/index.ts";
 

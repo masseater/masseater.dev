@@ -1,7 +1,7 @@
-import { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { together } from "@masseater.dev/plover";
 import { Schema } from "effect";
+import { Html } from "effect/ui/html";
 
 import { ReadCredentials } from "#/entities/credential/index.ts";
 import { ReadMoney, SIGNED_YEN, YEN } from "#/entities/money/index.ts";

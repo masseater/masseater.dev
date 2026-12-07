@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import { Button, Icon } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { Html } from "effect/ui/html";
 import { PanelLeft } from "lucide";
 
 import { AppRoute } from "#/shared/routes/index.ts";

@@ -1,8 +1,8 @@
-import type { Html } from "@effect/ui/html";
 import { Icon } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { CredentialState } from "@masseater.dev/portal-protocol";
 import { Array as Arr, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 import { CircleAlert } from "lucide";
 
 import { missingOf } from "#/pages/home/model/missing.ts";

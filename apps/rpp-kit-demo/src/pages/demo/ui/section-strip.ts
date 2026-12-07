@@ -1,5 +1,5 @@
-import type { Html } from "@effect/ui/html";
 import { Array as Arr, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 import type { Section } from "rpp-kit";
 
 import { fillOf, percentOf, song } from "#/entities/song/index.ts";

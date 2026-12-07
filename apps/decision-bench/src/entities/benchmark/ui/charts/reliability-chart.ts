@@ -1,7 +1,7 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import type { TaskEntry } from "#/entities/benchmark/model/ranking.ts";
 import { ModelName } from "#/entities/benchmark/ui/model-name.ts";
@@ -113,8 +113,8 @@ const seriesMarks = <Msg>({
         return html.svg
           .key(point.key)
           .attrs({ x: percentOf(x), y: percentOf(y), overflow: "visible" })
-          .on("mouseenter", controls.onPoint({ model: series.model, key: point.key }))
-          .on("mouseleave", controls.hover.onLeave)
+          .on("pointerenter", controls.onPoint({ model: series.model, key: point.key }))
+          .on("pointerleave", controls.hover.onLeave)
           .children(
             html.circle.attr("r", HIT_RADIUS).attrs({ cx: "0", cy: "0", fill: "transparent" }),
             html.circle.attr("r", RADIUS).attrs({
@@ -200,10 +200,10 @@ const legendOf = <Msg>({
           return html.li.key(series.model).children(
             html.button
               .class("text-foreground cursor-pointer aria-[pressed=false]:opacity-40")
-              .attrs({ type: "button", "aria-pressed": String(shown) })
+              .attrs({ type: "button", "aria-pressed": `${shown}` })
               .on("click", controls.onToggle(series.model))
-              .on("mouseenter", controls.onFocus(series.model))
-              .on("mouseleave", controls.hover.onLeave)
+              .on("pointerenter", controls.onFocus(series.model))
+              .on("pointerleave", controls.hover.onLeave)
               .children(ModelName({ html, color: series.color, label: series.name })),
           );
         }),

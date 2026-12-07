@@ -1,7 +1,7 @@
-import type { Component } from "@effect/ui";
 import { shardOf } from "@masseater.dev/nimado";
 import { shownList } from "@masseater.dev/plover";
 import { Array as Arr, Option, pipe } from "effect";
+import type { Component } from "effect/ui";
 
 import type { LoadShard } from "#/shared/api/index.ts";
 

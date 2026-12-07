@@ -1,6 +1,6 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { Array as Arr, pipe } from "effect";
+import { Array as Arr, pipe, Schema } from "effect";
+import { Html } from "effect/ui/html";
 
 import { articleTitles, articles, blogPath, techniquePath } from "#/entities/technique/index.ts";
 import type { Article, Technique } from "#/entities/technique/index.ts";
@@ -58,8 +58,7 @@ const ArticleSection = <Msg>({
       ),
     );
 
-/** @stability experimental */
-export const SeikinIndexPage = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
+const seikinIndexView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
   html.div.class("flex w-full max-w-5xl flex-col gap-12").children(
     html.header
       .class("flex flex-col gap-4")
@@ -74,3 +73,14 @@ export const SeikinIndexPage = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div">
       Arr.map((article) => ArticleSection({ html, article })),
     ),
   );
+
+/** @stability experimental */
+export const SeikinIndexPage = Html.component({
+  name: "SeikinIndexPage",
+  model: Schema.Struct({}),
+  message: Schema.Never,
+}).make({
+  init: () => ({}),
+  update: (step) => step.model,
+  view: seikinIndexView,
+});

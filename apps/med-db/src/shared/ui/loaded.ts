@@ -1,9 +1,9 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { shown as shownBy, shownList } from "@masseater.dev/plover";
 import type { NotList } from "@masseater.dev/plover";
 import type { Array as Arr } from "effect";
 import type { AsyncResult } from "effect/reactivity";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 const LOADING = "読み込み中…";
 

@@ -1,42 +1,27 @@
-import { routedSite } from "@masseater.dev/effect-ui";
+import { FailedPage } from "@masseater.dev/effect-ui";
+import { pages } from "@masseater.dev/plover";
 
-import { SiteLayout } from "#/app/shell/site-layout.ts";
-import { HomePage } from "#/pages/home/index.ts";
 import { AppRoute } from "#/shared/config/index.ts";
-import type { AppRouteValue } from "#/shared/config/index.ts";
+import { NotFound } from "#/widgets/not-found/index.ts";
 
-import { headOf } from "./head.ts";
-import { isMissing, resolve, sectionOf } from "./resolve.ts";
-import { sitePage } from "./site-page.ts";
+import { entryPages } from "./entry-pages.ts";
+import { PortfolioShell } from "./portfolio-shell.ts";
+import { preload } from "./preload.ts";
+import { sectionPages } from "./section-pages.ts";
+import { CSP, NOT_FOUND_HEAD, PRERENDER, SITE, VISIBILITY } from "./site-options.ts";
 import { transitionTypes } from "./transition-types.ts";
 
-const NOT_FOUND_STATUS = 404;
-
-const OK_STATUS = 200;
-
 /** @stability experimental */
-export const App = routedSite({
-  routes: AppRoute,
-  head: headOf,
+export const app = pages(AppRoute, {
+  shell: PortfolioShell,
+  pages: { ...sectionPages, ...entryPages },
+  notFound: { head: NOT_FOUND_HEAD, view: NotFound },
+  site: SITE,
+  error: FailedPage,
+  visibility: VISIBILITY,
+  csp: CSP,
   transitionTypes,
-  page: (html, route) => {
-    const resolved = resolve(route);
-    if (resolved.kind === "home") {
-      return HomePage(html);
-    }
-    return SiteLayout({
-      html,
-      page: AppRoute.printPath(route),
-      current: sectionOf(resolved),
-      children: [sitePage(html, resolved)],
-    });
-  },
+  preload,
+  prerender: PRERENDER,
+  published: true,
 });
-
-/** @stability experimental */
-export const statusOf = (route: AppRouteValue): number => {
-  if (isMissing(resolve(route))) {
-    return NOT_FOUND_STATUS;
-  }
-  return OK_STATUS;
-};

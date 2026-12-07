@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Option } from "effect";
 import { Array as Arr } from "effect";
+import type { Html } from "effect/ui/html";
 import { MousePointerClick, TrendingDown } from "lucide";
 
 import { ReliabilityChart, TaskCharts, notesOf, tasks } from "#/entities/benchmark/index.ts";

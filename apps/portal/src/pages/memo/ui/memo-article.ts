@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import { Button } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { ChangeMemo, RetractedNote } from "#/entities/watashi/index.ts";
 import type { MemoValue, RevisionValue } from "#/entities/watashi/index.ts";

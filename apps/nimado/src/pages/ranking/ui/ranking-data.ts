@@ -1,9 +1,9 @@
-import type { Component } from "@effect/ui";
 import type { Table } from "@masseater.dev/nimado";
 import { settled, together } from "@masseater.dev/plover";
 import { Array as Arr, Layer, Option, pipe } from "effect";
 import { FetchHttpClient } from "effect/http";
 import type { AsyncResult } from "effect/reactivity";
+import type { Component } from "effect/ui";
 
 import { dayRequests, hasYoutube, usableSearch } from "#/entities/ranking/index.ts";
 import type { MetaValue, RankingSearch } from "#/entities/ranking/index.ts";

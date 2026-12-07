@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import { Icon } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Boolean as Bool, Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 import { Play, Square } from "lucide";
 
 import { Playback, isActive } from "#/features/preview-audio/model/playback.ts";
@@ -39,7 +39,7 @@ export const PlayButton = <Msg>({
     .attrs({
       type: "button",
       "aria-label": Bool.match(active, { onFalse: () => label, onTrue: () => STOP }),
-      "aria-pressed": String(active),
+      "aria-pressed": `${active}`,
     })
     .on("click", onPress)
     .children(

@@ -1,8 +1,8 @@
-import type { View } from "@effect/ui";
-import type { Html } from "@effect/ui/html";
 import { Stage } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Option } from "effect";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import type { Section } from "#/shared/config/index.ts";
 

@@ -1,4 +1,4 @@
-import type { WebEnv } from "./alchemy.run.ts";
+import type { WebEnv } from "./src/app/web-stack.ts";
 
 declare module "cloudflare:workers" {
   namespace Cloudflare {

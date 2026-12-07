@@ -1,5 +1,5 @@
-import { UiSchema } from "@effect/ui";
 import { Option, Schema } from "effect";
+import { UiSchema } from "effect/ui";
 
 import { song } from "#/entities/song/index.ts";
 

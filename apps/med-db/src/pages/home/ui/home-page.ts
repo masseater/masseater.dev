@@ -1,7 +1,7 @@
-import { UiSchema } from "@effect/ui";
-import { Html } from "@effect/ui/html";
 import { settled } from "@masseater.dev/plover";
 import { Array as Arr, Number as Num, Option, Schema, pipe } from "effect";
+import { UiSchema } from "effect/ui";
+import { Html } from "effect/ui/html";
 
 import { VideoList } from "#/entities/video/index.ts";
 import { PickupCatalog, ReadHome, withPickup } from "#/features/read-catalog/index.ts";

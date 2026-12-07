@@ -20,6 +20,7 @@ const PUBLIC: RepositorySettingsProps = {
   actionsCreatePullRequests: true,
   collaboratorPullRequests: true,
   vulnerabilityReporting: true,
+  issues: false,
 };
 
 const PRIVATE: RepositorySettingsProps = {
@@ -35,6 +36,7 @@ const Update = Schema.fromJsonString(
   Schema.Struct({
     pull_request_creation_policy: Schema.optionalKey(Schema.String),
     squash_merge_commit_title: Schema.optionalKey(Schema.String),
+    has_issues: Schema.optionalKey(Schema.Boolean),
   }),
 );
 
@@ -99,6 +101,12 @@ const squashTitleOf = (calls: readonly Call[]): Option.Option<string> =>
     Option.flatMapNullishOr((update) => update.squash_merge_commit_title),
   );
 
+const issuesOf = (calls: readonly Call[]): Option.Option<boolean> =>
+  pipe(
+    updateOf(calls),
+    Option.flatMapNullishOr((update) => update.has_issues),
+  );
+
 const routesOf = (calls: readonly Call[]): readonly string[] =>
   pipe(
     calls,
@@ -138,6 +146,17 @@ test("squash merges take the pull request title that the up-to-date check valida
       const calls = yield* callsFor(PRIVATE);
 
       expect(squashTitleOf(calls)).toStrictEqual(Option.some("PR_TITLE"));
+    }),
+  ));
+
+test("only the repository that collects issues keeps the issue tracker", () =>
+  Effect.runPromise(
+    Effect.gen(function* tracked() {
+      const closed = yield* callsFor(PUBLIC);
+      const open = yield* callsFor({ ...PUBLIC, issues: true });
+
+      expect(issuesOf(closed)).toStrictEqual(Option.some(false));
+      expect(issuesOf(open)).toStrictEqual(Option.some(true));
     }),
   ));
 

@@ -1,7 +1,7 @@
-import type { Html } from "@effect/ui/html";
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Option } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { AppRoute, SOURCE_URL, THUMBNAIL_RIGHTS } from "#/shared/config/index.ts";
 

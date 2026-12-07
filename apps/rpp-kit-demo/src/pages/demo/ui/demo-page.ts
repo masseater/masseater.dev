@@ -1,5 +1,5 @@
-import { Html } from "@effect/ui/html";
 import { Schema } from "effect";
+import { Html } from "effect/ui/html";
 
 import { Playback, STOPPED, played, sought, toggled } from "#/features/play-song/index.ts";
 import { Output, Playground, SourceTab, focusSourceTab } from "#/features/run-playground/index.ts";
