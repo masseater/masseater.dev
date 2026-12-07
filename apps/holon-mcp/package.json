@@ -23,6 +23,7 @@
     "@effect/vitest": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/d1-test": "workspace:*",
+    "@masseater.dev/plover": "workspace:*",
     "@masseater.dev/repositories": "workspace:*",
     "alchemy": "catalog:stack",
     "typescript": "catalog:stack",
