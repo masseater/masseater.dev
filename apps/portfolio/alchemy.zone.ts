@@ -1,4 +1,4 @@
-import { DNS, Ruleset, Zone, providers, state } from "@alchemy.run/cloudflare";
+import { DNS, Rum, Ruleset, Zone, providers, state } from "@alchemy.run/cloudflare";
 import { spendLimitProvider, zoneResources } from "@masseater.dev/cloudflare-account/zone";
 import { Stack } from "alchemy";
 import type { CompiledStack } from "alchemy";
@@ -61,6 +61,7 @@ const stack: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: s
     );
     yield* DNS.Record("NoMailMx", { zoneId: owned.zoneId, ...NULL_MX });
     yield* DNS.Dnssec("Dnssec", { zoneId: owned.zoneId });
+    yield* Rum.Site("WebAnalytics", { zoneTag: owned.zoneId, autoInstall: true }).pipe(adopt(true));
     yield* Effect.forEach(
       MOVED_HOSTS,
       ({ id, host }) =>
