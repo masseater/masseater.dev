@@ -243,6 +243,7 @@ overrides:
   workerd: 1.20261201.1 # exit: npm:miniflare requires workerd@>=1.20261115.1
   vite@*: "catalog:" # exit: unused
   glob@>=9.0.0 <=14.0.5: ^14.0.6 # exit: unused
+  "vite-plus>tsrs": "catalog:stack" # exit: npm:vite-plus requires tsrs@>=7.1.0-beta.tsrs9
   "capnp-es>typescript": "-" # exit: npm:capnp-es drops typescript || npm:capnp-es allows typescript@>=7
   minimatch@<11.0.1: ^11.0.1 # exit: unused
   postcss-selector-parser@<6.1.5: ^6.1.5 # exit: unused
