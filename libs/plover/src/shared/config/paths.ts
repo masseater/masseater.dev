@@ -23,3 +23,6 @@ export const reportsPath = (base: Path): Path => `${base}_reports`;
 
 /** @internal */
 export const speculationRulesPath = (base: Path): Path => `${base}${SPECULATION_RULES_FILE}`;
+
+/** @internal */
+export const authPath = (base: Path): Path => `${base}_auth`;

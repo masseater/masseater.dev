@@ -3213,6 +3213,9 @@ importers:
       '@alchemy.run/cloudflare-runtime':
         specifier: catalog:stack
         version: 2.0.0-beta.88(@distilled.cloud/cloudflare@1.0.0-rc.23(effect@4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940))(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/node@26.6.11)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(jiti@2.7.0)(publint@0.3.25)(tsrs@7.1.0-beta.tsrs9)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940))(rolldown@1.2.16)
+      '@better-auth/passkey':
+        specifier: 'catalog:'
+        version: 1.7.29(@better-auth/core@1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.10.0)(better-call@1.4.6(zod@4.6.7))(jose@6.2.19)(kysely@0.29.8)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-auth@1.7.29(@opentelemetry/api@1.10.0)(drizzle-kit@1.0.0-rc.5-ab785fc)(drizzle-orm@1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261201.1)(@effect/sql-d1@4.2.0(effect@4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940)))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940)))(@opentelemetry/api@1.10.0)(effect@4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940))(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2))(better-call@1.4.6(zod@4.6.7))(nanostores@1.5.5)
       '@effect/opentelemetry':
         specifier: 'catalog:'
         version: 4.2.1(@opentelemetry/api@1.10.0)(@opentelemetry/resources@3.1.2(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-logs@3.1.2(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-metrics@3.1.2(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-trace@3.1.2(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940))
@@ -3264,12 +3267,18 @@ importers:
       axe-core:
         specifier: 'catalog:'
         version: 4.14.1
+      better-auth:
+        specifier: catalog:stack
+        version: 1.7.29(@opentelemetry/api@1.10.0)(drizzle-kit@1.0.0-rc.5-ab785fc)(drizzle-orm@1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261201.1)(@effect/sql-d1@4.2.0(effect@4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940)))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940)))(@opentelemetry/api@1.10.0)(effect@4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940))(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2)
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940)
       happy-dom:
         specifier: 'catalog:'
         version: 21.0.4
+      jose:
+        specifier: 'catalog:'
+        version: 6.2.19
       miniflare:
         specifier: 'catalog:'
         version: 4.20260730.0(@types/node@26.6.11)

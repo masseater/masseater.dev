@@ -81,13 +81,21 @@ const ownerApplication = Effect.fn("ownerApplication")(function* ownerApplicatio
   });
 });
 
+const accessBindings = Effect.fn("accessBindings")(function* accessBindings(
+  application: Access.Application,
+) {
+  const holder = yield* ownerStack;
+  const team = yield* Access.Organization.ref("ZeroTrust", holder);
+  return { ACCESS_TEAM_DOMAIN: team.authDomain, ACCESS_AUDIENCE: application.aud };
+});
+
 export const ownerAccess = Effect.fn("ownerAccess")(function* ownerAccess({
   id,
   name,
   host,
   loopbackClients,
 }: OwnerAccessProps) {
-  return yield* ownerApplication({
+  const application = yield* ownerApplication({
     id,
     name,
     host,
@@ -98,6 +106,7 @@ export const ownerAccess = Effect.fn("ownerAccess")(function* ownerAccess({
       allowAnyOnLoopback: loopbackClients,
     },
   });
+  return yield* accessBindings(application);
 });
 
 export const ownerMcpAccess = Effect.fn("ownerMcpAccess")(function* ownerMcpAccess({
@@ -107,8 +116,6 @@ export const ownerMcpAccess = Effect.fn("ownerMcpAccess")(function* ownerMcpAcce
   portalServerId,
 }: OwnerMcpAccessProps) {
   const { accountId } = yield* yield* CloudflareEnvironment;
-  const holder = yield* ownerStack;
-  const team = yield* Access.Organization.ref("ZeroTrust", holder);
   const application = yield* ownerApplication({
     id,
     name,
@@ -124,5 +131,5 @@ export const ownerMcpAccess = Effect.fn("ownerMcpAccess")(function* ownerMcpAcce
       allowAnyOnLoopback: true,
     },
   });
-  return { ACCESS_TEAM_DOMAIN: team.authDomain, ACCESS_AUDIENCE: application.aud };
+  return yield* accessBindings(application);
 });

@@ -1,5 +1,6 @@
 export {
   apiPath,
+  authPath,
   logsPath,
   metricsPath,
   reportsPath,

@@ -28,13 +28,16 @@ export type PloverWorker = Effect.Effect<Declared & Rpc<Fetch>, never, Providers
   PlatformIdentity;
 
 /** @internal */
-export const workerOf = (app: Layer.Layer<never, never, HttpRouter.HttpRouter>): PloverWorker =>
+export const workerOf = (
+  app: Layer.Layer<never, never, HttpRouter.HttpRouter>,
+  guarded: (fetch: Fetch["fetch"]) => Fetch["fetch"],
+): PloverWorker =>
   Worker(
     service,
     {},
     Effect.gen(function* construct() {
       yield* tracing;
       const fetch = yield* HttpRouter.toHttpEffect(app);
-      return { fetch };
+      return { fetch: guarded(fetch) };
     }),
   );
