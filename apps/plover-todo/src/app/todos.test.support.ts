@@ -34,7 +34,7 @@ export const built = Effect.promise(() =>
 const scriptsIn = (
   ...segments: readonly string[]
 ): Effect.Effect<string, PlatformError.PlatformError, FileSystem.FileSystem | Path.Path> =>
-  Effect.gen(function* scripts() {
+  Effect.gen(function* joined() {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const directory = path.join(ROOT, "dist", ...segments);
