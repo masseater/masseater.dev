@@ -4,7 +4,6 @@ on:
   repository_dispatch:
     types: [exposure]
   workflow_dispatch:
-  workflow_call:
 
 permissions: {}
 
