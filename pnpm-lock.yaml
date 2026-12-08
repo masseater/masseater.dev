@@ -393,6 +393,9 @@ catalogs:
     '@pnpm/workspace.workspace-manifest-reader':
       specifier: 1100.3.4
       version: 1100.3.4
+    '@r_masseater/agent-effect-plugins':
+      specifier: 0.5.3
+      version: 0.5.3
     '@r_masseater/fumx':
       specifier: 0.1.2
       version: 0.1.2
@@ -2960,6 +2963,9 @@ importers:
       '@pnpm/workspace.workspace-manifest-reader':
         specifier: 'catalog:'
         version: 1100.3.4
+      '@r_masseater/agent-effect-plugins':
+        specifier: 'catalog:'
+        version: 0.5.3(4088c0c233d83b3266ffd978e92efcae)
       '@r_masseater/masseater-utils':
         specifier: 'catalog:'
         version: 0.20.1(8714427b0d4bfcdbf2404541236a99e1)
@@ -3551,6 +3557,9 @@ importers:
       '@masseater.dev/watashi-protocol':
         specifier: workspace:*
         version: link:../watashi-protocol
+      '@r_masseater/agent-effect-plugins':
+        specifier: 'catalog:'
+        version: 0.5.3(4088c0c233d83b3266ffd978e92efcae)
       '@r_masseater/masseater-utils':
         specifier: 'catalog:'
         version: 0.20.1(f49859f807a37e71f27e15f0ee3fc874)

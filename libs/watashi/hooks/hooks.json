@@ -1,5 +1,4 @@
 {
-  "description": "watashi plugin hooks",
   "hooks": {
     "Stop": [
       {

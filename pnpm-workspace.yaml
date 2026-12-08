@@ -64,6 +64,7 @@ catalog:
   "@modelcontextprotocol/client": 2.4.0
   "@modelcontextprotocol/server": 2.4.0
   auth: 1.7.29
+  "@r_masseater/agent-effect-plugins": 0.5.3
   "@r_masseater/h56m": 0.6.2
   "@r_masseater/intent-book": 0.5.0
   "@r_masseater/masseater-utils": 0.20.1
@@ -250,6 +251,8 @@ overrides:
   ws@<8.22.1: ^8.22.1 # exit: unused
 permissions:
   "@masseater.dev/plover":
+    skills: true
+  "@r_masseater/agent-effect-plugins":
     skills: true
   "@r_masseater/fu4":
     skills: true

@@ -1,26 +1,18 @@
-import { Array as Arr, Console, Effect, Option, Path, Stdio, Stream, pipe } from "effect";
+import { handleHook } from "@r_masseater/agent-effect-plugins";
+import { Array as Arr, Console, Effect, Path, pipe } from "effect";
 import { Command, Flag } from "effect/cli";
 
-import { ask } from "#/ask-suggestions/index.ts";
-import { SERVER_FLAG, dataDirectory } from "#/config/index.ts";
+import { SERVER_FLAG } from "#/config/index.ts";
+import { promptHook } from "#/prompt-hook.ts";
 import { serve } from "#/serve-suggestions/index.ts";
 import { monorepoRoots, workspacesIn } from "#/workspace/index.ts";
 import type { Workspace } from "#/workspace/index.ts";
 
 const ROOT_CONCURRENCY = 4;
 
-const readStdin = Effect.service(Stdio.Stdio).pipe(
-  Effect.flatMap((stdio) => stdio.stdin.pipe(Stream.decodeText, Stream.mkString)),
+const hookCommand = Command.make("hook", {}, () => handleHook(promptHook).pipe(Effect.ignore)).pipe(
+  Command.withDescription("Run as the UserPromptSubmit hook of Claude Code and Antigravity"),
 );
-
-const hookCommand = Command.make("hook", {}, () =>
-  Effect.gen(function* hook() {
-    const directory = yield* dataDirectory;
-    const stdin = yield* readStdin;
-    const output = yield* ask(directory, stdin);
-    yield* Option.match(output, { onNone: () => Effect.void, onSome: Console.log });
-  }).pipe(Effect.ignore),
-).pipe(Command.withDescription("Run as the Claude Code UserPromptSubmit hook"));
 
 const serveCommand = Command.make("serve", { data: Flag.String(SERVER_FLAG) }, ({ data }) =>
   serve(data),

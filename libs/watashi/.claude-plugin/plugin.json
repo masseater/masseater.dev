@@ -1,7 +1,6 @@
 {
   "name": "watashi",
-  "description": "watashi（watashi.masseater.dev）の CLI。Claude Code の会話履歴を、秘密を伏せてから Stop フックで送る",
-  "version": "0.1.19",
+  "description": "CLI for watashi (watashi.masseater.dev). Sends Claude Code transcripts from a Stop hook after masking secrets locally with h56m, and manages login and API tokens.",
   "author": {
     "name": "masseater",
     "url": "https://github.com/masseater"
