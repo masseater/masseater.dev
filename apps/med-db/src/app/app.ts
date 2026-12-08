@@ -1,6 +1,6 @@
 import { FailedPage } from "@masseater.dev/effect-ui";
 import { pages } from "@masseater.dev/plover";
-import { EMBEDDED_VIDEO_SOURCES } from "@r_masseater/masseater-utils/security-headers";
+import { EMBEDDED_VIDEO_SOURCES } from "@r_masseater/workers-otel/security-headers";
 import { data as prerendered } from "virtual:med-db/pages";
 
 import { AppRoute } from "#/shared/routes/index.ts";

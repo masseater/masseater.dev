@@ -1,5 +1,5 @@
-@import "@r_masseater/masseater-utils/ui/styles.css";
-@import "@r_masseater/masseater-utils/ui/theme.css";
+@import "@r_masseater/react-ui/styles.css";
+@import "@r_masseater/react-ui/theme.css";
 @import "./sources.css";
 
 @custom-variant dark (&:is(.dark *));

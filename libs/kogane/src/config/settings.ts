@@ -1,5 +1,5 @@
-import { cacheRootEffect } from "@r_masseater/masseater-utils/cache";
-import type { CacheRootError } from "@r_masseater/masseater-utils/cache";
+import { cacheRootEffect } from "@r_masseater/node-repo/cache";
+import type { CacheRootError } from "@r_masseater/node-repo/cache";
 import { Config, Duration, Effect, Option } from "effect";
 
 const IDLE_MINUTES = 30;

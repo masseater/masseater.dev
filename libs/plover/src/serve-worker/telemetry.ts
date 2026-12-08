@@ -1,6 +1,6 @@
-import { browserLogs } from "@r_masseater/masseater-utils/workers-tracing/browser-logs";
-import { browserSpans } from "@r_masseater/masseater-utils/workers-tracing/browser-spans";
-import { layer as workersTracing } from "@r_masseater/masseater-utils/workers-tracing/effect";
+import { browserLogs } from "@r_masseater/workers-otel/workers-tracing/browser-logs";
+import { browserSpans } from "@r_masseater/workers-otel/workers-tracing/browser-spans";
+import { layer as workersTracing } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { layer as telemetry } from "alchemy/Telemetry";
 import { Array as Arr, Effect, Layer, Option, pipe } from "effect";
 import type { Scope } from "effect";
@@ -13,7 +13,7 @@ import {
 } from "effect/http";
 import { OtlpLogger, OtlpSerialization, OtlpTracer } from "effect/observability";
 
-import { logsPath, reportsPath, tracesPath } from "#/config/index.ts";
+import { logsPath, metricsPath, reportsPath, tracesPath } from "#/config/index.ts";
 import { base, devTelemetry, service } from "#/remotes/index.ts";
 
 import { browserReports } from "./browser-reports.ts";
@@ -24,7 +24,7 @@ const TRACE_CONTEXT = "traceparent";
 
 const BAD_REQUEST = 400;
 
-const RECEIVED = [tracesPath(base), logsPath(base), reportsPath(base)];
+const RECEIVED = [tracesPath(base), logsPath(base), metricsPath(base), reportsPath(base)];
 
 const forward =
   (receive: Receive) =>

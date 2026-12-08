@@ -15,7 +15,8 @@
   "dependencies": {
     "@fontsource-variable/roboto-flex": "catalog:",
     "@paper-design/shaders": "catalog:",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/react-ui": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "class-variance-authority": "catalog:",
     "lucide": "catalog:"
   },

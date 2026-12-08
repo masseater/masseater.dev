@@ -1,11 +1,13 @@
 import { Credentials } from "@distilled.cloud/github";
 import type { GithubOpContext } from "@distilled.cloud/github";
 import { createInstallationAccessToken, getUserInstallation } from "@distilled.cloud/github/apps";
-import type { Installation } from "@distilled.cloud/github/apps";
+import type {
+  CreateInstallationAccessTokenError,
+  Installation,
+} from "@distilled.cloud/github/apps";
 import { createDispatchEvent } from "@distilled.cloud/github/repos";
-import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
-import { WorkerEntrypoint } from "cloudflare:workers";
-import { DateTime, Effect, Layer, Logger, Option, pipe } from "effect";
+import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
+import { DateTime, Effect, Layer, Logger, Option, Schema, pipe } from "effect";
 import { layer as fetchHttpClient } from "effect/http/FetchHttpClient";
 
 import {
@@ -14,9 +16,22 @@ import {
   readApp,
   OWNER,
 } from "#/credential/index.ts";
-import type { GitHubGrant, GitHubAppEnv, GitHubAppFailed } from "#/credential/index.ts";
+import type {
+  AppStoreEnv,
+  GitHubGrant,
+  GitHubAppEnv,
+  GitHubAppFailed,
+} from "#/credential/index.ts";
 import { plainSecret } from "#/plain-secret.ts";
 
+import {
+  AGENT_PERMISSIONS,
+  AgentRequest,
+  INVALID_REQUEST,
+  failedToken,
+  failureMessage,
+} from "./agent-token.ts";
+import type { AgentToken, AgentTokenRequest } from "./agent-token.ts";
 import { installationCredentials, isSourceRepository } from "./installation-repository.ts";
 
 export type MintInput = Readonly<{ env: GitHubAppEnv; grant: GitHubGrant }>;
@@ -33,7 +48,7 @@ const findInstallation: Effect.Effect<
 );
 
 const installationOf = (
-  env: GitHubAppEnv,
+  env: AppStoreEnv,
 ): Effect.Effect<Option.Option<Installation>, GitHubAppFailed, GithubOpContext> =>
   readApp(env).pipe(
     Effect.flatMap(
@@ -74,7 +89,7 @@ const mint = ({
   });
 
 const runMint = <Value>(
-  env: GitHubAppEnv,
+  env: AppStoreEnv,
   effect: Effect.Effect<Value, never, GithubOpContext>,
 ): Promise<Value> =>
   runner(Layer.mergeAll(logger, fetchHttpClient, gitHubAppCredentials(env)))(effect);
@@ -149,8 +164,66 @@ const sloppediaToken = (env: GitHubAppEnv): Effect.Effect<Response, never, Githu
     ),
   );
 
-export class SloppediaGitHub extends WorkerEntrypoint<GitHubAppEnv> {
-  public override fetch(): Promise<Response> {
-    return runMint(this.env, sloppediaToken(this.env));
-  }
-}
+export const sloppediaResponse = (env: GitHubAppEnv): Promise<Response> =>
+  runMint(env, sloppediaToken(env));
+
+const NOT_INSTALLED = "the GitHub App is not set up or not installed on the owner's account";
+
+const agentToken = (
+  env: AppStoreEnv,
+  { repository, mode }: AgentTokenRequest,
+): Effect.Effect<
+  AgentToken,
+  GitHubAppFailed | CreateInstallationAccessTokenError,
+  GithubOpContext
+> =>
+  Effect.gen(function* mintAgent() {
+    const installation = yield* installationOf(env);
+    if (Option.isNone(installation)) {
+      return failedToken(NOT_INSTALLED);
+    }
+    const minted = yield* createInstallationAccessToken({
+      installation_id: installation.value.id,
+      permissions: { ...AGENT_PERMISSIONS[mode] },
+      repositories: [repository],
+    });
+    yield* Effect.logInfo("github_app.agent_token_minted");
+    const issued: AgentToken = {
+      status: "ok",
+      repository,
+      mode,
+      token: plainSecret(minted.token),
+      expiresAt: minted.expires_at,
+    };
+    return issued;
+  });
+
+const refused = (
+  failure: GitHubAppFailed | CreateInstallationAccessTokenError,
+): Effect.Effect<AgentToken> =>
+  Effect.logWarning("github_app.agent_token_failed", failure).pipe(
+    Effect.as(pipe(failure, failureMessage, failedToken)),
+  );
+
+const agentTokenFor = (
+  env: AppStoreEnv,
+  request: AgentTokenRequest,
+): Effect.Effect<AgentToken, never, GithubOpContext> =>
+  agentToken(env, request).pipe(
+    Effect.matchEffect({ onFailure: refused, onSuccess: Effect.succeed }),
+    Effect.annotateLogs({ repository: request.repository, mode: request.mode }),
+  );
+
+export const mintAgentToken = ({
+  env,
+  request,
+}: Readonly<{ env: AppStoreEnv; request: unknown }>): Promise<AgentToken> =>
+  runMint(
+    env,
+    Schema.decodeUnknownEffect(AgentRequest)(request).pipe(
+      Effect.matchEffect({
+        onFailure: () => Effect.succeed(failedToken(INVALID_REQUEST)),
+        onSuccess: (decoded) => agentTokenFor(env, decoded),
+      }),
+    ),
+  );

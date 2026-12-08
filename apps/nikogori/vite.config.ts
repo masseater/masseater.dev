@@ -1,9 +1,9 @@
 import { ownerSiteRun, servesPage } from "@masseater.dev/cloudflare-account/run-tasks";
 import { ogImageTags } from "@masseater.dev/og-card/head";
 import { siteOgImage } from "@masseater.dev/og-card/vite";
-import { browserTest } from "@r_masseater/masseater-utils/browser-test/vite";
-import { lapse } from "@r_masseater/masseater-utils/lapse";
-import { staticPageHeaders } from "@r_masseater/masseater-utils/security-headers/vite";
+import { browserTest } from "@r_masseater/react-ui/browser-test/vite";
+import { lapse } from "@r_masseater/workers-otel/lapse";
+import { staticPageHeaders } from "@r_masseater/workers-otel/security-headers/vite";
 import { Array as Arr, Record as Rec, pipe } from "effect";
 import { defineConfig } from "vite-plus";
 

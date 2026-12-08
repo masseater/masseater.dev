@@ -25,7 +25,7 @@ const pushCommand = Command.make(
   ({ kind, session, cwd, transcript }) =>
     Effect.gen(function* push() {
       const current = yield* settings;
-      const authorization = yield* authorized(current);
+      const credential = yield* authorized(current);
       const path = yield* Path.Path;
       const request = {
         kind,
@@ -33,7 +33,7 @@ const pushCommand = Command.make(
         transcript: path.resolve(transcript),
         cwd: Option.getOrElse(cwd, () => path.resolve(".")),
       };
-      const results = yield* asWatashi({ url: current.url, authorization })(
+      const results = yield* asWatashi({ url: current.url, credential })(
         pushSession(current)(request),
       );
       yield* Console.log(summaryOf(results));

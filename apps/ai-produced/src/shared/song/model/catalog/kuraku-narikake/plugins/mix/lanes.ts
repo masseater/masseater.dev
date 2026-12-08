@@ -1,6 +1,6 @@
 import type { MixRequest } from "@masseater.dev/fumx-studio/plugin";
 import type { Bus } from "@masseater.dev/fumx-studio/studio";
-import { groupsOf } from "@r_masseater/masseater-utils/text";
+import { groupsOf } from "@r_masseater/node-repo/text";
 import { Option, String as Str, pipe } from "effect";
 
 const LANE = /^(?:@(?<send>[a-z]+)|(?<part>[a-z]+)):/u;

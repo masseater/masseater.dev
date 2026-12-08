@@ -1,5 +1,5 @@
-import { lapse, withOtelEnv } from "@r_masseater/masseater-utils/lapse";
 import { repositoryConfig } from "@r_masseater/msch/config";
+import { lapse, withOtelEnv } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
 const repository = await repositoryConfig({
@@ -106,11 +106,6 @@ const repository = await repositoryConfig({
         entryPoints: ["vite.config.ts"],
         toolingDependencies: ["publint"],
       },
-      {
-        name: "better-auth-cli",
-        enablers: ["auth"],
-        entryPoints: ["auth.config.ts"],
-      },
     ],
     rules: {
       "coverage-gaps": "off",
@@ -208,7 +203,7 @@ export default defineConfig({
       skills: ["analytics", "db", "errorpage", "japanese"],
     },
     "shadcn-ui/ui": {
-      commit: "28ec0d7ad085fac9a03605318684cc8faa29917b",
+      commit: "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
       root: "skills",
       skills: ["shadcn"],
     },
@@ -216,7 +211,7 @@ export default defineConfig({
   msch: {
     comments: { allow: ["(?:note|pass|text|glyphs|dispatch):"] },
     devDependencies: {
-      "lapse() in every Vitest workspace exports spans through the OpenTelemetry Node SDK, an optional peer of masseater-utils":
+      "lapse() in every Vitest workspace exports spans through the OpenTelemetry Node SDK, an optional peer of workers-otel":
         { use: ["instrumentation"] },
     },
   },

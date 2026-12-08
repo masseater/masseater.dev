@@ -1,4 +1,4 @@
-import { mustSucceed, outputOf, succeeds } from "@r_masseater/masseater-utils/process";
+import { mustSucceed, outputOf, succeeds } from "@r_masseater/node-repo/process";
 import { Array as Arr, Config, Effect, FileSystem, Path, String as Str, pipe } from "effect";
 
 import { CATALOG_FILE, NICO_FILE } from "#/catalog/index.ts";

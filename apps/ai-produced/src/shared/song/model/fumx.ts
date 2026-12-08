@@ -3,7 +3,7 @@ import { recordingOf, sampleFilesOf } from "@masseater.dev/fumx-studio";
 import { SAMPLE_RATE } from "@masseater.dev/fumx-studio/dsp";
 import type { Plugins } from "@masseater.dev/fumx-studio/plugin";
 import type { Song } from "@r_masseater/fumx";
-import { browserRuntime } from "@r_masseater/masseater-utils/ui/browser-runtime";
+import { browserRuntime } from "@r_masseater/react-ui/browser-runtime";
 import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
 
 import { factsOf } from "./song.ts";

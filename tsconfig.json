@@ -41,7 +41,6 @@
           "@masseater.dev/effect-ui",
           "@masseater.dev/entry-markdown",
           "@masseater.dev/nembrook",
-          "@masseater.dev/owner-auth",
           "@masseater.dev/plover",
           "@masseater.dev/sloppedia",
           "ocr-decide",
@@ -50,7 +49,7 @@
           "portfolio",
           "rpp-kit-demo",
           "sloppedia",
-          "@r_masseater/masseater-utils/security-headers",
+          "@r_masseater/workers-otel/security-headers",
           "watashi-mcp"
         ],
         "allowedUnstableApis": [

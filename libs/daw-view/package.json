@@ -17,7 +17,8 @@
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/react-ui": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@vitest/browser-playwright": "catalog:",
     "dejavu-fonts-ttf": "catalog:",

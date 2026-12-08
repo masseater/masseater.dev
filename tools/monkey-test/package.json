@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/client": "catalog:",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/node-repo": "catalog:",
     "effect": "catalog:stack",
     "gremlins.js": "catalog:",
     "playwright": "catalog:"
@@ -17,6 +17,7 @@
   "devDependencies": {
     "@effect/vitest": "catalog:",
     "@modelcontextprotocol/server": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "@types/node": "catalog:",
     "vite-plus": "catalog:stack"
   }

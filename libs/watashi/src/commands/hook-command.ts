@@ -3,7 +3,7 @@ import { DateTime, Effect, FileSystem, Option, Path } from "effect";
 import { Command } from "effect/cli";
 
 import { asWatashi } from "#/api/index.ts";
-import { authorization } from "#/authenticate-user/index.ts";
+import { credential } from "#/authenticate-user/index.ts";
 import { settings } from "#/config/index.ts";
 import type { Settings } from "#/config/index.ts";
 import { lock } from "#/lock.ts";
@@ -27,8 +27,8 @@ const logHookError = (
 
 const send = (current: Settings, input: Stop): Effect.Effect<void, PushError, Services> =>
   Effect.gen(function* sendSession() {
-    const token = yield* authorization(current);
-    if (Option.isNone(token)) {
+    const found = yield* credential(current);
+    if (Option.isNone(found)) {
       return;
     }
     const held = yield* lock({ home: current.home, name: `claude-code-${input.session_id}` });
@@ -41,9 +41,7 @@ const send = (current: Settings, input: Stop): Effect.Effect<void, PushError, Se
       transcript: input.transcript_path,
       cwd: input.cwd,
     };
-    yield* asWatashi({ url: current.url, authorization: token.value })(
-      pushSession(current)(request),
-    );
+    yield* asWatashi({ url: current.url, credential: found.value })(pushSession(current)(request));
   }).pipe(Effect.scoped);
 
 /** @internal */

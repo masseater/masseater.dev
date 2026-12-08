@@ -1,4 +1,4 @@
-import { runMainWith } from "@r_masseater/masseater-utils/node-main";
+import { runMainWith } from "@r_masseater/node-repo/node-main";
 import type { TaskId } from "bench-summary/schema";
 import { Effect, Number as Num, Schema, Array as Arr, pipe } from "effect";
 

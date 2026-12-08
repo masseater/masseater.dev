@@ -1,9 +1,6 @@
 import { expect, it } from "@effect/vitest";
 import { Effect } from "effect";
 
-import { revokeToken } from "#/features/issue-tokens/index.server.ts";
-import { mintToken } from "#/features/issue-tokens/index.test.support.ts";
-
 import { serveConversations } from "./conversation-api.server.ts";
 import {
   objects,
@@ -13,6 +10,7 @@ import {
   provided,
   sql,
   gate,
+  SIGNED_IN,
 } from "./upload.test.support.ts";
 
 const ENDPOINT = "https://watashi.masseater.dev/api/conversations";
@@ -47,60 +45,47 @@ const replyOf = (response: Response): Effect.Effect<Reply> =>
 const send = (request: Request): Effect.Effect<Reply> =>
   Effect.promise(() => serveConversations(gate)(request)).pipe(Effect.flatMap(replyOf));
 
-const authorized = (token: string): HeadersInit => ({ authorization: `Bearer ${token}` });
+const SIGNED: HeadersInit = { [SIGNED_IN]: "yes" };
 
-const offsetWith = (token: string): Effect.Effect<Reply> =>
-  send(new Request(`${ENDPOINT}?${FILE}`, { headers: authorized(token) }));
+const offsetWith = (headers: HeadersInit): Effect.Effect<Reply> =>
+  send(new Request(`${ENDPOINT}?${FILE}`, { headers }));
 
-const chunk = (token: string, range: Readonly<{ start: number; end: number }>): Request =>
+const offset = offsetWith(SIGNED);
+
+const chunk = (range: Readonly<{ start: number; end: number }>): Request =>
   new Request(
     `${ENDPOINT}?${FILE}&start=${range.start}&end=${range.end}&redactions=0&cwd=%2Fhome&source=claude-code-local&remoteSession=`,
-    { method: "PUT", headers: authorized(token), body: GZIP },
+    { method: "PUT", headers: SIGNED, body: GZIP },
   );
 
 const FIRST = { start: 0, end: 10 };
 
-const issued = Effect.sync(() => {
+const reset = Effect.sync(() => {
   objects.clear();
   refusedPuts.clear();
   points.splice(NO_OBJECTS);
-}).pipe(
-  Effect.andThen(resetDatabase),
-  Effect.andThen(mintToken({ scope: "conversation:write", label: "test" })),
-);
+}).pipe(Effect.andThen(resetDatabase));
 
-it.effect("知らないトークンは 401 で断る", () =>
+it.effect("Access を通っていない要求は 401 で断る", () =>
   provided(
-    Effect.gen(function* refusesUnknownToken() {
-      yield* issued;
-      const reply = yield* offsetWith("wat_unknown");
+    Effect.gen(function* refusesUnsigned() {
+      yield* reset;
+      const reply = yield* offsetWith({});
 
-      expect(reply).toStrictEqual({ status: UNAUTHORIZED, body: { error: "invalid token" } });
+      expect(reply).toStrictEqual({ status: UNAUTHORIZED, body: { error: "not signed in" } });
     }),
   ),
 );
 
-it.effect("取り消したトークンは 401 で断る", () =>
+it.effect("Access を通った要求は受け、保存済みの末尾を返す", () =>
   provided(
-    Effect.gen(function* refusesRevokedToken() {
-      const { id, token } = yield* issued;
-      yield* revokeToken(new Request(`https://watashi.masseater.dev/api/tokens?id=${id}`));
-      const reply = yield* offsetWith(token);
-
-      expect(reply).toStrictEqual({ status: UNAUTHORIZED, body: { error: "invalid token" } });
-    }),
-  ),
-);
-
-it.effect("有効なトークンは通し、保存済みの末尾を返す", () =>
-  provided(
-    Effect.gen(function* acceptsToken() {
-      const { token } = yield* issued;
-      const before = yield* offsetWith(token);
+    Effect.gen(function* acceptsSigned() {
+      yield* reset;
+      const before = yield* offset;
 
       expect(before).toStrictEqual({ status: OK, body: { committed: FIRST.start } });
 
-      const stored = yield* send(chunk(token, FIRST));
+      const stored = yield* send(chunk(FIRST));
 
       expect(stored).toStrictEqual({ status: OK, body: { committed: FIRST.end } });
       expect([...objects.keys()]).toStrictEqual([FIRST_OBJECT]);
@@ -111,9 +96,9 @@ it.effect("有効なトークンは通し、保存済みの末尾を返す", () 
 it.effect("start が保存済みの末尾と違えば、409 で末尾を返す", () =>
   provided(
     Effect.gen(function* refusesWrongOffset() {
-      const { token } = yield* issued;
-      yield* send(chunk(token, FIRST));
-      const again = yield* send(chunk(token, FIRST));
+      yield* reset;
+      yield* send(chunk(FIRST));
+      const again = yield* send(chunk(FIRST));
 
       expect(again).toStrictEqual({ status: CONFLICT, body: { expected: FIRST.end } });
       expect(objects.size).toBe(ONE_OBJECT);
@@ -124,14 +109,14 @@ it.effect("start が保存済みの末尾と違えば、409 で末尾を返す",
 it.effect("R2 に置けなければ storage failed を返し、何も確定しない", () =>
   provided(
     Effect.gen(function* reportsPutFailure() {
-      const { token } = yield* issued;
+      yield* reset;
       refusedPuts.add(FIRST_OBJECT);
-      const reply = yield* send(chunk(token, FIRST));
+      const reply = yield* send(chunk(FIRST));
 
       expect(reply).toStrictEqual({ status: SERVER_ERROR, body: { error: "storage failed" } });
       expect(points.at(LAST)).toMatchObject({ indexes: ["error"] });
 
-      const after = yield* offsetWith(token);
+      const after = yield* offset;
 
       expect(after).toStrictEqual({ status: OK, body: { committed: FIRST.start } });
     }),
@@ -141,9 +126,9 @@ it.effect("R2 に置けなければ storage failed を返し、何も確定し�
 it.effect("D1 に記録できなければ、置いたオブジェクトを消す", () =>
   provided(
     Effect.gen(function* discardsOrphan() {
-      const { token } = yield* issued;
+      yield* reset;
       yield* sql(REFUSE_CHUNKS);
-      const reply = yield* send(chunk(token, FIRST));
+      const reply = yield* send(chunk(FIRST));
       yield* sql("DROP TRIGGER refuse_chunks");
 
       expect(reply).toStrictEqual({ status: SERVER_ERROR, body: { error: "storage failed" } });

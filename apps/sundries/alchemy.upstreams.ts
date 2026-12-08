@@ -2,6 +2,7 @@ import { Vectorize, Workers } from "@alchemy.run/cloudflare";
 import { ownerStack } from "@masseater.dev/owner-stack";
 import type {
   AccessOAuth,
+  AgentGitHub,
   SloppediaGitHub,
   Tailnet,
 } from "@masseater.dev/repositories/credential-broker";
@@ -24,6 +25,7 @@ export const upstreams = Effect.gen(function* upstreams() {
     SLIDE_INDEX,
     SLOPPEDIA_GITHUB: Workers.WorkerEntrypoint<SloppediaGitHub>(broker, "SloppediaGitHub"),
     ACCESS_OAUTH: Workers.WorkerEntrypoint<AccessOAuth>(broker, "AccessOAuth"),
+    AGENT_GITHUB: Workers.WorkerEntrypoint<AgentGitHub>(broker, "AgentGitHub"),
     WEB_ANALYTICS_TOKEN: Workers.WorkerEntrypoint(webAnalyticsToken),
     TAILNET: Workers.WorkerEntrypoint<Tailnet>(broker, "Tailnet"),
   };

@@ -57,7 +57,7 @@ const upstreams = Effect.gen(function* upstreams() {
 });
 
 const web = Effect.gen(function* web() {
-  yield* ownerAccess({
+  const access = yield* ownerAccess({
     id: "PortalAccess",
     name: `${PREFIX}access`,
     host: SITE_HOST,
@@ -68,7 +68,7 @@ const web = Effect.gen(function* web() {
     name: `${PREFIX}web`,
     domain: SITE_HOST,
     workersDev: false,
-    env: yield* upstreams,
+    env: { ...access, ...(yield* upstreams) },
   });
 });
 

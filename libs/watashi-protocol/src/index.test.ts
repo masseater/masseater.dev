@@ -1,7 +1,7 @@
 import { Option, Schema } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 
-import { ChunkQuery, FileQuery, TokenRequest } from "./index.ts";
+import { ChunkQuery, FileQuery } from "./index.ts";
 
 const SESSION = "6df4989a-c0a7-5129-89d5-965ab358d4fe";
 
@@ -49,12 +49,5 @@ describe("会話履歴の受け口の入力", () => {
 
   it("知らない kind を拒む", () => {
     expect(Option.isNone(decodeChunk({ ...chunk, kind: "codex" }))).toBe(true);
-  });
-
-  it("トークンの発行は決まった scope だけを受け取る", () => {
-    const decode = Schema.decodeUnknownOption(TokenRequest);
-
-    expect(Option.isSome(decode('{"scope":"conversation:write","label":"cloud"}'))).toBe(true);
-    expect(Option.isNone(decode('{"scope":"admin","label":"x"}'))).toBe(true);
   });
 });

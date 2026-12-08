@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@aa2ce3cb6cd98b40a55964761d5648caa7380d13
+      - uses: masseater/ecosystems/.github/shared-actions/setup@20932b161bf9d363805fbc83d1e89e2046588098
         with:
           cache: "true"
           save: "false"
@@ -56,7 +56,7 @@ jobs:
           rust-cache: "false"
           sccache: "true"
           telemetry: "true"
-      - uses: masseater/ecosystems/.github/shared-actions/verify@aa2ce3cb6cd98b40a55964761d5648caa7380d13
+      - uses: masseater/ecosystems/.github/shared-actions/verify@20932b161bf9d363805fbc83d1e89e2046588098
         timeout-minutes: 30
         with:
           full-history: "true"
@@ -66,7 +66,7 @@ jobs:
           share: ${{ strategy.job-index == 0 }}
           task: ci
       - if: always()
-        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@aa2ce3cb6cd98b40a55964761d5648caa7380d13
+        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@20932b161bf9d363805fbc83d1e89e2046588098
         with:
           suffix: -${{ matrix.shard }}
       - if: failure()
@@ -84,21 +84,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     steps:
-      - uses: masseater/ecosystems/.github/shared-actions/verify-shards@aa2ce3cb6cd98b40a55964761d5648caa7380d13
+      - uses: masseater/ecosystems/.github/shared-actions/verify-shards@20932b161bf9d363805fbc83d1e89e2046588098
         with:
           result: ${{ needs.shard.result }}
-
-  queue:
-    needs: [verify]
-    if: always() && github.event_name == 'push'
-    runs-on: ubuntu-latest
-    permissions:
-      actions: write
-    steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-        run: gh workflow run update-branches.yml --repo "$GITHUB_REPOSITORY" --ref "$DEFAULT_BRANCH"
 
   deploy:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy))
@@ -141,7 +129,7 @@ jobs:
           persist-credentials: false
           repository: masseater/skills
           path: .skills-checkout
-      - uses: masseater/ecosystems/.github/shared-actions/setup@aa2ce3cb6cd98b40a55964761d5648caa7380d13
+      - uses: masseater/ecosystems/.github/shared-actions/setup@20932b161bf9d363805fbc83d1e89e2046588098
         with:
           cache: "true"
           save: "false"
@@ -163,9 +151,9 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
 
   finished:
-    needs: [shard, verify, queue, deploy, private-names]
+    needs: [shard, verify, deploy, private-names]
     if: always()
     permissions:
       actions: read
       contents: read
-    uses: masseater/ecosystems/.github/workflows/finished.yml@aa2ce3cb6cd98b40a55964761d5648caa7380d13
+    uses: masseater/ecosystems/.github/workflows/finished.yml@20932b161bf9d363805fbc83d1e89e2046588098

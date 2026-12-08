@@ -1,4 +1,4 @@
-import type { PageSources } from "@r_masseater/masseater-utils/security-headers";
+import type { PageSources } from "@r_masseater/workers-otel/security-headers";
 import type { Effect, Schema, Types } from "effect";
 import type { Component, Route, Router, View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -126,6 +126,16 @@ export type Shell<Shown> = Component.Mountable<
 >;
 
 /** @stability experimental */
+export interface Login<Routes extends PageRoutes> {
+  readonly page: Exclude<keyof Routes["routes"] & string, CatchAllTag<Routes>>;
+}
+
+/** @internal */
+export interface LoginPage {
+  readonly path: string;
+}
+
+/** @stability experimental */
 export interface Definition<Routes extends PageRoutes> {
   readonly shell?: Shell<Routes["Type"]>;
   readonly pages: PageMap<Routes>;
@@ -133,6 +143,7 @@ export interface Definition<Routes extends PageRoutes> {
   readonly error: ErrorView;
   readonly site: Site;
   readonly visibility: Visibility;
+  readonly login?: Login<Routes>;
   readonly transitionTypes?: TransitionTypes<Routes["Type"]>;
   readonly prerender?: readonly string[];
   readonly published?: boolean;
@@ -164,6 +175,7 @@ export interface App<Shown extends Readonly<{ _tag: string }> = Readonly<{ _tag:
   readonly headOf: (route: Shown) => PageHead;
   readonly missing: (route: Shown) => boolean;
   readonly visibility: Visibility;
+  readonly login?: LoginPage;
   readonly transitionTypes?: TransitionTypes<Shown>;
   readonly prerender?: readonly string[];
   readonly published?: boolean;

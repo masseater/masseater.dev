@@ -7,8 +7,8 @@ import {
   TABLE_HEADER_CLASS,
   TABLE_ROW_CLASS,
   tableHeadVariants,
-} from "@r_masseater/masseater-utils/ui/table-class";
-import type { TableHeadVariant } from "@r_masseater/masseater-utils/ui/table-class";
+} from "@r_masseater/react-ui/table-class";
+import type { TableHeadVariant } from "@r_masseater/react-ui/table-class";
 import { Array as Arr, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";

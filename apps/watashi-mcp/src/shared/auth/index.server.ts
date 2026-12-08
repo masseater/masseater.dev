@@ -1,2 +1,2 @@
-export { createAuth } from "./auth.server.ts";
-export type { AuthBindings } from "./auth.server.ts";
+export { accessVerify, guarded } from "./access.server.ts";
+export type { AccessBindings, Gate, Principal, Serve } from "./access.server.ts";

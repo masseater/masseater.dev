@@ -1,5 +1,5 @@
-import { nameLiteral, quoted, text } from "@r_masseater/masseater-utils/mapped-import";
-import type { Segment } from "@r_masseater/masseater-utils/mapped-import";
+import { nameLiteral, quoted, text } from "@r_masseater/node-repo/mapped-import";
+import type { Segment } from "@r_masseater/node-repo/mapped-import";
 import { Array as Arr, Option, pipe } from "effect";
 
 import type { SongOutline, Spanned } from "./outline.ts";

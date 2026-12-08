@@ -1,7 +1,7 @@
-import { lapse } from "@r_masseater/masseater-utils/lapse";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
   plugins: [lapse()],
-  test: { include: ["src/**/*.test.ts"] },
+  test: { isolate: false, include: ["src/**/*.test.ts"] },
 });

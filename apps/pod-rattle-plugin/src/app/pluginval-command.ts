@@ -1,5 +1,5 @@
-import { runMain } from "@r_masseater/masseater-utils/node-main";
-import { mustSucceed } from "@r_masseater/masseater-utils/process";
+import { runMain } from "@r_masseater/node-repo/node-main";
+import { mustSucceed } from "@r_masseater/node-repo/process";
 import { Effect, FileSystem, Layer, Match, pipe } from "effect";
 import { Digest } from "effect/crypto";
 import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http";

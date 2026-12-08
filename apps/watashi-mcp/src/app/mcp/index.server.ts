@@ -1,7 +1,1 @@
-export {
-  handleApiTokens,
-  handleAuth,
-  handleConversations,
-  handleMemories,
-  serveMcp,
-} from "./endpoint.server.ts";
+export { handleConversations, handleMemories, serveMcp } from "./endpoint.server.ts";

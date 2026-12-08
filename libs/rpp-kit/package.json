@@ -13,12 +13,13 @@
   },
   "dependencies": {
     "@effect/platform-node": "catalog:",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/node-repo": "catalog:",
     "effect": "catalog:stack",
     "ts-content-mapper": "catalog:"
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "@types/node": "catalog:",
     "typescript": "catalog:stack",
     "vite-plus": "catalog:stack"

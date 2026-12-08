@@ -10,7 +10,6 @@
   "exports": {
     "./account": "./src/provision-account/index.ts",
     "./zone": "./src/zone.ts",
-    "./auth-site": "./src/provision-auth-site/index.ts",
     "./edge-guard": "./src/guard-edge/index.ts",
     "./traced-providers": "./src/trace-stacks/index.ts",
     "./owner-access": "./src/grant-owner-access/index.ts",
@@ -25,10 +24,12 @@
     "@alchemy.run/cloudflare": "catalog:stack",
     "@distilled.cloud/cloudflare": "catalog:stack",
     "@masseater.dev/effect-ui": "workspace:*",
+    "@masseater.dev/exposure-protocol": "workspace:*",
     "@masseater.dev/og-card": "workspace:*",
     "@masseater.dev/owner-stack": "workspace:*",
     "@masseater.dev/plover": "workspace:*",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/react-ui": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "alchemy": "catalog:stack",
     "effect": "catalog:stack"
   },

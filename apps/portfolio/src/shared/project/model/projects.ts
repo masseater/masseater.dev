@@ -162,7 +162,7 @@ export const projects: readonly Project[] = [
     name: "vitest-otlp",
     tags: ["package"],
     description: "テスト中に届いた OTLP のトレース・メトリクス・ログを Vitest で確かめるプラグイン",
-    href: `${NPM}/@r_masseater/masseater-utils`,
+    href: `${NPM}/@r_masseater/workers-otel`,
     links: [],
     blogs: [],
   },

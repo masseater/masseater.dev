@@ -2,7 +2,7 @@
 name: send-conversations
 description: >
   Use when sending Claude Code transcripts to watashi (watashi.masseater.dev) with the
-  @r_masseater/watashi CLI or its Claude Code plugin: login, API tokens for cloud sessions, the Stop
+  @r_masseater/watashi CLI or its Claude Code plugin: login, the Access service token for cloud sessions, the Stop
   hook, conversation push, local secret masking with h56m and the WATASHI_* variables.
 ---
 
@@ -27,17 +27,11 @@ When h56m cannot load or a finding survives masking, the CLI refuses to send, so
    ```
 
 2. Set `WATASHI_SEND_CONVERSATIONS=1`. The hook sends nothing without it.
-3. Sign in once with `npx @r_masseater/watashi login`. A machine with a browser does this.
+3. Sign in once with `npx @r_masseater/watashi login`. A machine with a browser does this. watashi sits behind Cloudflare Access, and the login is its Managed OAuth.
 
 ## Cloud sessions
 
-A cloud session has no browser, so it cannot run `login`. On a machine that is signed in, issue a long-lived token and set it as `WATASHI_TOKEN` in the cloud environment.
-
-```sh
-npx @r_masseater/watashi token issue --scope conversation:write --label cloud
-```
-
-`token list` shows the tokens and `token revoke <id>` removes one. The scopes are `conversation:write` and `memory:write`.
+A cloud session has no browser, so it cannot run `login`. Without `MCP_ACCESS_CLIENT_ID`, `MCP_ACCESS_CLIENT_SECRET` and a login, the CLI reads the agent service token from the `masseater-dev-agent-credentials` R2 bucket through the Cloudflare API with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, which the owner's cloud environment already has. It sends the token as `CF-Access-Client-Id` and `CF-Access-Client-Secret` instead of the login.
 
 ## Commands
 
@@ -52,7 +46,7 @@ npx @r_masseater/watashi token issue --scope conversation:write --label cloud
 
 ## Common mistakes
 
-Keep the token in the environment's secrets, never in a repository or a transcript.
+Keep the service token out of repositories and transcripts. The cloud environment needs no `MCP_ACCESS_*` variables.
 The hook sends nothing until `WATASHI_SEND_CONVERSATIONS=1` is set.
 
 This skill describes [`src/app`](../../src), [`hooks`](../../hooks), [`.claude-plugin`](../../.claude-plugin) and [`README.md`](../../README.md).

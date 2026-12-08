@@ -1,4 +1,4 @@
-import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { runMain } from "@r_masseater/node-repo/node-main";
 import { Array as Arr, Config, Console, Effect, Layer, Schema, String as Str, pipe } from "effect";
 
 import { Niconico, liveNiconico } from "#/nico/index.ts";

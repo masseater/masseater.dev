@@ -14,7 +14,7 @@
     "effect": "catalog:stack"
   },
   "devDependencies": {
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "vite-plus": "catalog:stack"
   }
 }

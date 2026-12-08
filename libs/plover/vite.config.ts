@@ -1,6 +1,6 @@
 import { fileURLToPath } from "node:url";
 
-import { lapse } from "@r_masseater/masseater-utils/lapse";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
@@ -14,11 +14,16 @@ export default defineConfig({
     },
   },
   test: {
+    isolate: false,
     include: ["src/**/*.test.ts"],
     alias: [
       {
         find: /^#\/remotes\/index\.ts$/u,
         replacement: fileURLToPath(new URL("./src/doubles/index.ts", import.meta.url)),
+      },
+      {
+        find: /^cloudflare:workers$/u,
+        replacement: fileURLToPath(new URL("./src/doubles/workers-env.double.ts", import.meta.url)),
       },
     ],
   },

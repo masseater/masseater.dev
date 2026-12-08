@@ -12,7 +12,7 @@
     "@distilled.cloud/cloudflare": "catalog:stack",
     "@masseater.dev/exposure-protocol": "workspace:*",
     "@masseater.dev/owner-stack": "workspace:*",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/node-repo": "catalog:",
     "alchemy": "catalog:stack",
     "effect": "catalog:stack"
   },

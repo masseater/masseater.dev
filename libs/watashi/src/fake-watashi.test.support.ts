@@ -9,7 +9,12 @@ export type Query = Readonly<Record<string, string>>;
 export type Stored = Readonly<{ start: number; end: number; body: string; query: Query }>;
 
 /** @internal */
-export type Recorded = Readonly<{ method: string; path: string; authorization: string }>;
+export type Recorded = Readonly<{
+  method: string;
+  path: string;
+  authorization: string;
+  client: string;
+}>;
 
 type State = Readonly<{
   requests: readonly Recorded[];
@@ -99,19 +104,40 @@ const record = (
   request: HttpClientRequest.HttpClientRequest,
 ): Effect.Effect<string> => {
   const path = new URL(request.url).pathname;
-  const authorization = Option.getOrElse(Headers.get(request.headers, "authorization"), () => "");
-  const recorded = { method: request.method, path, authorization };
+  const header = (name: string): string =>
+    Option.getOrElse(Headers.get(request.headers, name), () => "");
+  const recorded = {
+    method: request.method,
+    path,
+    authorization: header("authorization"),
+    client: `${header("cf-access-client-id")}:${header("cf-access-client-secret")}`,
+  };
   return Ref.update(ref, (state) => ({ ...state, requests: [...state.requests, recorded] })).pipe(
     Effect.as(path),
   );
 };
 
-const clientOf = (ref: Ref.Ref<State>): HttpClient.HttpClient =>
+const OBJECTS = "/objects/";
+
+const objectIn =
+  (objects: Objects) =>
+  (path: string): Response =>
+    pipe(
+      Option.liftPredicate(path, Str.includes(OBJECTS)),
+      Option.flatMap((matched) => Arr.last(Str.split(OBJECTS)(matched))),
+      Option.flatMap((key) => Rec.get(objects, key)),
+      Option.match({
+        onNone: () => new Response("not found", { status: NOT_FOUND }),
+        onSome: (text) => new Response(text),
+      }),
+    );
+
+const clientOf = (ref: Ref.Ref<State>, objects: Objects): HttpClient.HttpClient =>
   HttpClient.make((request) =>
     record(ref, request).pipe(
       Effect.flatMap((path) => {
         if (path !== CONVERSATIONS_PATH) {
-          return Effect.succeed(new Response("not found", { status: NOT_FOUND }));
+          return Effect.succeed(objectIn(objects)(path));
         }
         return respond(ref, request);
       }),
@@ -120,7 +146,10 @@ const clientOf = (ref: Ref.Ref<State>): HttpClient.HttpClient =>
   );
 
 /** @internal */
-export const fakeWatashi = (): FakeWatashi => {
+export type Objects = Readonly<Record<string, string>>;
+
+/** @internal */
+export const fakeWatashi = (objects: Objects = {}): FakeWatashi => {
   const ref = Ref.makeUnsafe<State>({ requests: [], chunks: {}, conflictNext: false });
   const now = (): State => Ref.getUnsafe(ref);
   const chunksOf = (key: string): readonly Stored[] => chunksIn(now())(key);
@@ -129,7 +158,7 @@ export const fakeWatashi = (): FakeWatashi => {
     (name: string): Option.Option<string> =>
       Arr.head(chunksOf(key)).pipe(Option.flatMap((chunk) => Rec.get(chunk.query, name)));
   return {
-    client: clientOf(ref),
+    client: clientOf(ref, objects),
     count: (method) =>
       pipe(
         now().requests,

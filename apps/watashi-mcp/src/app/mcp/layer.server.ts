@@ -13,7 +13,6 @@ import { Embedder, workersEmbedder } from "#/shared/trait/index.server.ts";
 export type WatashiBindings = Readonly<{
   DB: D1Database;
   AI: Ai;
-  BETTER_AUTH_SECRET: string;
   CONVERSATIONS: ObjectStore;
   CONVERSATION_UPLOADS: MetricsSink;
 }>;

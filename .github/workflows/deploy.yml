@@ -45,7 +45,7 @@ jobs:
         with:
           persist-credentials: false
       - run: git fetch --unshallow --filter=blob:none origin
-      - uses: masseater/ecosystems/.github/shared-actions/setup@aa2ce3cb6cd98b40a55964761d5648caa7380d13
+      - uses: masseater/ecosystems/.github/shared-actions/setup@20932b161bf9d363805fbc83d1e89e2046588098
         with:
           cache: "true"
           save: "false"
@@ -76,7 +76,7 @@ jobs:
         with:
           persist-credentials: false
       - run: git fetch --unshallow --filter=blob:none origin
-      - uses: masseater/ecosystems/.github/shared-actions/setup@aa2ce3cb6cd98b40a55964761d5648caa7380d13
+      - uses: masseater/ecosystems/.github/shared-actions/setup@20932b161bf9d363805fbc83d1e89e2046588098
         with:
           cache: "true"
           save: "false"
@@ -117,7 +117,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@aa2ce3cb6cd98b40a55964761d5648caa7380d13
+      - uses: masseater/ecosystems/.github/shared-actions/setup@20932b161bf9d363805fbc83d1e89e2046588098
         with:
           cache: "true"
           save: "false"
@@ -152,7 +152,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@aa2ce3cb6cd98b40a55964761d5648caa7380d13
+      - uses: masseater/ecosystems/.github/shared-actions/setup@20932b161bf9d363805fbc83d1e89e2046588098
         with:
           cache: "true"
           save: "false"
@@ -194,10 +194,10 @@ jobs:
         with:
           persist-credentials: false
       - run: git fetch --unshallow --filter=blob:none origin
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@aa2ce3cb6cd98b40a55964761d5648caa7380d13
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@20932b161bf9d363805fbc83d1e89e2046588098
         with:
           only: ""
-      - uses: masseater/ecosystems/.github/shared-actions/setup@aa2ce3cb6cd98b40a55964761d5648caa7380d13
+      - uses: masseater/ecosystems/.github/shared-actions/setup@20932b161bf9d363805fbc83d1e89e2046588098
         with:
           cache: "true"
           save: "false"
@@ -240,10 +240,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@aa2ce3cb6cd98b40a55964761d5648caa7380d13
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@20932b161bf9d363805fbc83d1e89e2046588098
         with:
           only: ""
-      - uses: masseater/ecosystems/.github/shared-actions/setup@aa2ce3cb6cd98b40a55964761d5648caa7380d13
+      - uses: masseater/ecosystems/.github/shared-actions/setup@20932b161bf9d363805fbc83d1e89e2046588098
         with:
           cache: "true"
           save: "false"
@@ -274,7 +274,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@aa2ce3cb6cd98b40a55964761d5648caa7380d13
+      - uses: masseater/ecosystems/.github/shared-actions/setup@20932b161bf9d363805fbc83d1e89e2046588098
         with:
           cache: "true"
           save: "false"

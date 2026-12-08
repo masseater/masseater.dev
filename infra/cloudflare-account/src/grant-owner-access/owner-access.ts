@@ -1,6 +1,6 @@
 import { Access, CloudflareEnvironment } from "@alchemy.run/cloudflare";
 import { OWNER_POLICY_STACK, ownerStack } from "@masseater.dev/owner-stack";
-import { Effect } from "effect";
+import { Effect, Option } from "effect";
 
 export type OwnerAccessProps = Readonly<{
   id: string;
@@ -14,12 +14,14 @@ export type OwnerMcpAccessProps = Readonly<{
   name: string;
   host: string;
   portalServerId: string;
+  serviceToken?: boolean;
 }>;
 
 type OwnerApplication = Readonly<{
   id: string;
   name: string;
   host: string;
+  serviceToken: boolean;
   accessTokenLifetime: string;
   dynamicClientRegistration: Readonly<{
     allowedUris: readonly string[];
@@ -29,6 +31,7 @@ type OwnerApplication = Readonly<{
 }>;
 
 const SESSION_DURATION = "720h";
+const MCP_PORTAL_STACK = { stack: "mcp-portal", stage: "prod" } as const;
 const SITE_TOKEN_LIFETIME = "15m";
 const MCP_TOKEN_LIFETIME = "1h";
 const BROKER_CALLBACK = "https://credentials.masseater.dev/access-oauth/callback";
@@ -51,11 +54,16 @@ const ownerApplication = Effect.fn("ownerApplication")(function* ownerApplicatio
   id,
   name,
   host,
+  serviceToken,
   accessTokenLifetime,
   dynamicClientRegistration,
 }: OwnerApplication) {
   const holder = yield* ownerStack;
   const owner = yield* Access.Policy.ref("OwnerPolicy", OWNER_POLICY_STACK);
+  const agents = yield* Effect.when(
+    Access.Policy.ref("McpServiceTokenPolicy", MCP_PORTAL_STACK),
+    Effect.succeed(serviceToken),
+  );
   const google = yield* Access.IdentityProvider.ref("Google", holder);
   return yield* Access.Application(id, {
     name,
@@ -67,7 +75,7 @@ const ownerApplication = Effect.fn("ownerApplication")(function* ownerApplicatio
     autoRedirectToIdentity: true,
     sameSiteCookieAttribute: "lax",
     httpOnlyCookieAttribute: true,
-    policies: [owner],
+    policies: [owner, ...Option.toArray(agents)],
     oauthConfiguration: {
       enabled: true,
       grant: { sessionDuration: SESSION_DURATION, accessTokenLifetime },
@@ -81,16 +89,25 @@ const ownerApplication = Effect.fn("ownerApplication")(function* ownerApplicatio
   });
 });
 
+const accessBindings = Effect.fn("accessBindings")(function* accessBindings(
+  application: Access.Application,
+) {
+  const holder = yield* ownerStack;
+  const team = yield* Access.Organization.ref("ZeroTrust", holder);
+  return { ACCESS_TEAM_DOMAIN: team.authDomain, ACCESS_AUDIENCE: application.aud };
+});
+
 export const ownerAccess = Effect.fn("ownerAccess")(function* ownerAccess({
   id,
   name,
   host,
   loopbackClients,
 }: OwnerAccessProps) {
-  return yield* ownerApplication({
+  const application = yield* ownerApplication({
     id,
     name,
     host,
+    serviceToken: false,
     accessTokenLifetime: SITE_TOKEN_LIFETIME,
     dynamicClientRegistration: {
       allowedUris: [BROKER_CALLBACK],
@@ -98,6 +115,7 @@ export const ownerAccess = Effect.fn("ownerAccess")(function* ownerAccess({
       allowAnyOnLoopback: loopbackClients,
     },
   });
+  return yield* accessBindings(application);
 });
 
 export const ownerMcpAccess = Effect.fn("ownerMcpAccess")(function* ownerMcpAccess({
@@ -105,14 +123,14 @@ export const ownerMcpAccess = Effect.fn("ownerMcpAccess")(function* ownerMcpAcce
   name,
   host,
   portalServerId,
+  serviceToken = false,
 }: OwnerMcpAccessProps) {
   const { accountId } = yield* yield* CloudflareEnvironment;
-  const holder = yield* ownerStack;
-  const team = yield* Access.Organization.ref("ZeroTrust", holder);
   const application = yield* ownerApplication({
     id,
     name,
     host,
+    serviceToken,
     accessTokenLifetime: MCP_TOKEN_LIFETIME,
     dynamicClientRegistration: {
       allowedUris: [
@@ -124,5 +142,5 @@ export const ownerMcpAccess = Effect.fn("ownerMcpAccess")(function* ownerMcpAcce
       allowAnyOnLoopback: true,
     },
   });
-  return { ACCESS_TEAM_DOMAIN: team.authDomain, ACCESS_AUDIENCE: application.aud };
+  return yield* accessBindings(application);
 });

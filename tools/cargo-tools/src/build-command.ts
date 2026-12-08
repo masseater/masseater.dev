@@ -1,5 +1,5 @@
-import { runMain } from "@r_masseater/masseater-utils/node-main";
-import { mustSucceed, outputOf } from "@r_masseater/masseater-utils/process";
+import { runMain } from "@r_masseater/node-repo/node-main";
+import { mustSucceed, outputOf } from "@r_masseater/node-repo/process";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
 
 const CrateDependency = Schema.Struct({ name: Schema.String });

@@ -1,5 +1,5 @@
-import type { PageSources } from "@r_masseater/masseater-utils/security-headers";
-import { BACKDROP_STYLE_HASH } from "@r_masseater/masseater-utils/ui/backdrop-palette";
+import { BACKDROP_STYLE_HASH } from "@r_masseater/react-ui/backdrop-palette";
+import type { PageSources } from "@r_masseater/workers-otel/security-headers";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 

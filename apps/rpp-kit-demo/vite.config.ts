@@ -1,5 +1,5 @@
 import { pathSiteConfig } from "@masseater.dev/cloudflare-account/run-tasks";
-import { lapse } from "@r_masseater/masseater-utils/lapse";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import { rpp } from "rpp-kit/vite";
 import { defineConfig, mergeConfig } from "vite-plus";
 

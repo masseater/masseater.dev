@@ -3,8 +3,8 @@ import {
   followViewportPointer,
   releasePointer,
   releaseStageLayers,
-} from "@r_masseater/masseater-utils/ui/pointer";
-import type { PointerSource, PointerStage } from "@r_masseater/masseater-utils/ui/pointer";
+} from "@r_masseater/react-ui/pointer";
+import type { PointerSource, PointerStage } from "@r_masseater/react-ui/pointer";
 import { Effect, Stream } from "effect";
 import { Mount } from "effect/ui";
 

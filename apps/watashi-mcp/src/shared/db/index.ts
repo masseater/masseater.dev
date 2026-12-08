@@ -1,5 +1,3 @@
-export { apiToken } from "./api-token.table.ts";
-export type { ApiToken, TokenScope } from "./api-token.table.ts";
 export { StorageFailed } from "./storage-failed.ts";
 export { conversationChunk, conversationSession } from "./conversation.table.ts";
 export type {

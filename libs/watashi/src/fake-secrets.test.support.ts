@@ -41,7 +41,6 @@ const AWS_KEY = 16;
 const GCP_KEY = 35;
 const CLOUDFLARE_TOKEN = 40;
 const PASTED_TOKEN = 48;
-const WATASHI_TOKEN = 43;
 const START = 0;
 const ONE = 1;
 const SESSION = "d2ecb348-3cde-4a66-93b9-6229842073a9";
@@ -147,11 +146,6 @@ const bareSecrets = (): readonly FakeSecret[] => [
     context: "cloudflare token",
   },
   { name: "bare-pasted-token", value: mixed(ALNUM)(PASTED_TOKEN), context: "これ使って" },
-  {
-    name: "watashi-token",
-    value: `wat_${mixed(URL_SAFE)(WATASHI_TOKEN)}`,
-    context: "WATASHI_TOKEN",
-  },
 ];
 
 /** @internal */

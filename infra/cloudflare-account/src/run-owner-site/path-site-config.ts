@@ -1,7 +1,7 @@
 import { siteOgImage } from "@masseater.dev/og-card/vite";
 import type { SiteOgImage } from "@masseater.dev/og-card/vite";
 import { plover } from "@masseater.dev/plover/vite";
-import { portfolio } from "@r_masseater/masseater-utils/ui/portfolio";
+import { portfolio } from "@r_masseater/react-ui/portfolio";
 import type { PluginOption, UserConfig } from "vite-plus";
 
 import { alchemyTasks, deployCheckedBy, servesPage } from "./run-tasks.ts";

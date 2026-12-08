@@ -1,6 +1,6 @@
 import { CredentialsFromEnv } from "@distilled.cloud/github/Credentials";
-import { CommandFailed, fail, finished, mask } from "@r_masseater/masseater-utils/github-workflow";
-import { runMainWith } from "@r_masseater/masseater-utils/node-main";
+import { CommandFailed, fail, finished, mask } from "@r_masseater/node-repo/github-workflow";
+import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { Array as Arr, Config, Console, Effect, String as Str, pipe } from "effect";
 
 import { installedRepositories } from "#/manage-repositories/index.ts";

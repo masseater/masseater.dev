@@ -1,4 +1,4 @@
-import { NATIVE_SELECT_CLASS } from "@r_masseater/masseater-utils/ui/native-select-class";
+import { NATIVE_SELECT_CLASS } from "@r_masseater/react-ui/native-select-class";
 import type { Html } from "effect/ui/html";
 
 import type { HtmlElement } from "#/element-types.ts";

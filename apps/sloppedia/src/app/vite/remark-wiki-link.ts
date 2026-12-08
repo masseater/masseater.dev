@@ -1,6 +1,6 @@
 import { mapTree } from "@masseater.dev/entry-markdown/remark-tree";
 import type { Transform } from "@masseater.dev/entry-markdown/remark-tree";
-import { groupsOf } from "@r_masseater/masseater-utils/text";
+import { groupsOf } from "@r_masseater/node-repo/text";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Link, Root, RootContent } from "mdast";
 import type { MdxJsxAttribute, MdxJsxTextElement } from "mdast-util-mdx-jsx";
