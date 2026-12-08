@@ -1,8 +1,9 @@
-import { Array as Arr, Console, Effect, Option, Path, Stdio, Stream, pipe } from "effect";
+import { handleHook } from "@r_masseater/agent-effect-plugins";
+import { Array as Arr, Console, Effect, Path, pipe } from "effect";
 import { Command, Flag } from "effect/cli";
 
-import { ask } from "#/ask-suggestions/index.ts";
-import { SERVER_FLAG, dataDirectory } from "#/config/index.ts";
+import { SERVER_FLAG } from "#/config/index.ts";
+import { promptHook } from "#/prompt-hook.ts";
 import { serve } from "#/serve-suggestions/index.ts";
 import { monorepoRoots, workspacesIn } from "#/workspace/index.ts";
 import type { Workspace } from "#/workspace/index.ts";
@@ -10,20 +11,10 @@ import type { Workspace } from "#/workspace/index.ts";
 /** @hime5 kogane.cli.root-concurrency */
 const ROOT_CONCURRENCY = 4;
 
-/** @hime5 kogane.cli.read-stdin */
-const readStdin = Effect.service(Stdio.Stdio).pipe(
-  Effect.flatMap((stdio) => stdio.stdin.pipe(Stream.decodeText, Stream.mkString)),
-);
-
 /** @hime5 kogane.cli.hook-command */
-const hookCommand = Command.make("hook", {}, () =>
-  Effect.gen(function* hook() {
-    const directory = yield* dataDirectory;
-    const stdin = yield* readStdin;
-    const output = yield* ask(directory, stdin);
-    yield* Option.match(output, { onNone: () => Effect.void, onSome: Console.log });
-  }).pipe(Effect.ignore),
-).pipe(Command.withDescription("Run as the Claude Code UserPromptSubmit hook"));
+const hookCommand = Command.make("hook", {}, () => handleHook(promptHook).pipe(Effect.ignore)).pipe(
+  Command.withDescription("Run as the UserPromptSubmit hook of Claude Code and Antigravity"),
+);
 
 /** @hime5 kogane.cli.serve-command */
 const serveCommand = Command.make("serve", { data: Flag.String(SERVER_FLAG) }, ({ data }) =>
@@ -55,7 +46,8 @@ const indexCommand = Command.make(
     }),
 ).pipe(Command.withDescription("Print every workspace with its description as Markdown"));
 
-/** @hime5 kogane.cli.kogane @internal */
+/** @internal */
+/** @hime5 kogane.cli.kogane */
 export const kogane = Command.make("kogane").pipe(
   Command.withDescription("Suggest existing monorepo workspaces to Claude Code"),
   Command.withSubcommands([hookCommand, serveCommand, indexCommand]),

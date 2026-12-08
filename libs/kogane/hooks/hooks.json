@@ -1,5 +1,4 @@
 {
-  "description": "kogane plugin hooks",
   "hooks": {
     "UserPromptSubmit": [
       {

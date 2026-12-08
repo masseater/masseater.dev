@@ -86,7 +86,7 @@ const append = Effect.fnUntraced(function* appendTo(test: Setup, text: string) {
 
 const stop = Effect.fnUntraced(function* runStop(test: Setup, env: Env) {
   const stdio = yield* Stdio.Stdio;
-  const input = `{"session_id":"${SESSION}","transcript_path":"${test.transcript}","cwd":"/home/user"}`;
+  const input = `{"session_id":"${SESSION}","transcript_path":"${test.transcript}","cwd":"/home/user","hook_event_name":"Stop","stop_hook_active":false}`;
   const merged = pipe({ ...test.base, ...env }, Rec.filter(Str.isNonEmpty));
   const provider = ConfigProvider.fromEnv({ env: merged });
   const stdin = Stream.make(encoder.encode(input));

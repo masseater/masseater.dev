@@ -23,9 +23,11 @@
     "kogane": "./dist/main.mjs"
   },
   "files": [
+    ".antigravity-plugin",
     ".claude-plugin",
     "dist",
     "hooks",
+    "hooks.json",
     "skills/suggest-workspaces"
   ],
   "type": "module",
@@ -45,6 +47,7 @@
     "@effect/sql-sqlite-node": "catalog:",
     "@pnpm/workspace.projects-reader": "catalog:",
     "@pnpm/workspace.workspace-manifest-reader": "catalog:",
+    "@r_masseater/agent-effect-plugins": "catalog:",
     "@r_masseater/node-repo": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "@types/node": "catalog:",

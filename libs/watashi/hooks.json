@@ -1,0 +1,10 @@
+{
+  "dist/main": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node --use-env-proxy ./dist/main.mjs hook stop"
+      }
+    ]
+  }
+}
