@@ -49,7 +49,7 @@ import { Route } from "effect/ui";
 export const AppRoute = Route.union({ Home: Route.make("/"), NotFound: Route.make("/*") });
 ```
 
-Put it where the pages can import it, such as `src/shared/config/routes.ts`.
+Put it where the pages can import it, such as `src/routes.ts`.
 
 ## Create the first query, command and page
 
