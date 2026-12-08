@@ -1,4 +1,4 @@
-import { lapse } from "@r_masseater/masseater-utils/lapse";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
 const STATE = "--state .persist";
@@ -20,5 +20,6 @@ export default defineConfig({
       "daily:finally": { command: `node bin/nimado-collect.ts save ${STATE}`, cache: false },
     },
   },
+  test: { isolate: false },
   plugins: [lapse()],
 });

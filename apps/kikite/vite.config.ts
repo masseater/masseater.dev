@@ -1,5 +1,5 @@
 import { ownerSiteRun, rejectsUnauthenticated } from "@masseater.dev/cloudflare-account/run-tasks";
-import { lapse } from "@r_masseater/masseater-utils/lapse";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import tailwindcss from "@tailwindcss/vite";
 import viteReact from "@vitejs/plugin-react";
 import { String as Str } from "effect";
@@ -29,7 +29,7 @@ export default defineConfig({
     copy: [{ from: "src/app/server/Containerfile", to: "dist/server" }],
   },
   test: {
-    isolate: true,
+    isolate: false,
     include: ["**/*.test.ts"],
     server: { deps: { inline: ["@effect/vitest"] } },
   },

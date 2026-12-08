@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "@masseater.dev/sashi": "workspace:*",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "effect": "catalog:stack",
     "escape-html": "catalog:"
   },

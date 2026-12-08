@@ -7,7 +7,7 @@ import {
   TableRow,
 } from "@masseater.dev/effect-ui";
 import type { ColumnHeading, HtmlElement } from "@masseater.dev/effect-ui";
-import { buttonVariants } from "@r_masseater/masseater-utils/ui/button-variants";
+import { buttonVariants } from "@r_masseater/react-ui/button-variants";
 import { Array as Arr, Option, Struct, pipe } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import type { Html } from "effect/ui/html";

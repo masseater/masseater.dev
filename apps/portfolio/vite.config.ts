@@ -4,9 +4,9 @@ import {
   deployCheckedBy,
   servesPage,
 } from "@masseater.dev/cloudflare-account/run-tasks";
-import { lapse } from "@r_masseater/masseater-utils/lapse";
-import { portfolio } from "@r_masseater/masseater-utils/ui/portfolio";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
+import { portfolio } from "@r_masseater/react-ui/portfolio";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import { Option } from "effect";
 import { defineConfig } from "vite-plus";
 
@@ -54,6 +54,6 @@ export default defineConfig({
   },
   build: { assetsInlineLimit: 0 },
   preview: { host: "127.0.0.1" },
-  test: { include: ["src/**/*.test.{ts,tsx}"] },
+  test: { isolate: false, include: ["src/**/*.test.{ts,tsx}"] },
   plugins: [lapse(), ...portfolioPlugins()],
 });

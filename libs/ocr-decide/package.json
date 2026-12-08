@@ -41,7 +41,7 @@
     "tesseract.js": "catalog:"
   },
   "devDependencies": {
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "@types/node": "catalog:",
     "effect": "catalog:stack",
     "vite-plus": "catalog:stack"

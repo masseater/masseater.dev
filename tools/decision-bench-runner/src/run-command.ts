@@ -1,4 +1,4 @@
-import { runMainWith } from "@r_masseater/masseater-utils/node-main";
+import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { LabelStatsSchema, SummarySchema } from "bench-summary/schema";
 import type { Summary, Support } from "bench-summary/schema";
 import { DateTime, Effect, Number as Num, Schema, pipe, Array as Arr } from "effect";

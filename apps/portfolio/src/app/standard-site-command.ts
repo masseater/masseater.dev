@@ -1,7 +1,7 @@
 import { entryDates } from "@masseater.dev/entry-markdown/git-date";
 import type { Dates } from "@masseater.dev/entry-markdown/git-date";
-import { runMain } from "@r_masseater/masseater-utils/node-main";
-import { groupsOf } from "@r_masseater/masseater-utils/text";
+import { runMain } from "@r_masseater/node-repo/node-main";
+import { groupsOf } from "@r_masseater/node-repo/text";
 import {
   Array as Arr,
   Effect,

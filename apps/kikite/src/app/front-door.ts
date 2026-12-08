@@ -2,9 +2,9 @@ import { JAPAN_GENERATION, JAPAN_OBJECT } from "@masseater.dev/cloudflare-accoun
 import {
   writesFromAnotherSite,
   writesWithoutJson,
-} from "@r_masseater/masseater-utils/security-headers/request";
-import { browserSpans } from "@r_masseater/masseater-utils/workers-tracing/browser-spans";
-import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
+} from "@r_masseater/workers-otel/security-headers/request";
+import { browserSpans } from "@r_masseater/workers-otel/workers-tracing/browser-spans";
+import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { Effect, Logger, Option } from "effect";
 
 import { CORRECTION_PATH, QUESTION_PATH, RESEARCH_PATH, SUMMARY_PATH } from "#/shared/api/index.ts";

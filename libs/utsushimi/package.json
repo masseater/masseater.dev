@@ -20,7 +20,8 @@
   "devDependencies": {
     "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/react-ui": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "@vitest/browser-playwright": "catalog:",
     "dejavu-fonts-ttf": "catalog:",
     "typescript": "catalog:stack",

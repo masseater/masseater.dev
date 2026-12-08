@@ -1,4 +1,4 @@
-import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
+import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { WorkerEntrypoint } from "cloudflare:workers";
 import { Clock, DateTime, Effect, Logger, Option, Schema } from "effect";
 import {

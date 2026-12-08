@@ -1,5 +1,5 @@
-import { ENDPOINT_FILE } from "@r_masseater/masseater-utils/local-server";
-import { EndpointDirectory, transportLayer } from "@r_masseater/masseater-utils/local-server/node";
+import { ENDPOINT_FILE } from "@r_masseater/node-repo/local-server";
+import { EndpointDirectory, transportLayer } from "@r_masseater/node-repo/local-server/node";
 import { Clock, DateTime, Duration, Effect, FileSystem, Layer, Path, Ref, Schedule } from "effect";
 import type { Rpc, RpcGroup } from "effect/rpc";
 import { RpcServer } from "effect/rpc";

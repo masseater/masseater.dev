@@ -1,4 +1,4 @@
-import { fail, mask } from "@r_masseater/masseater-utils/github-workflow";
+import { fail, mask } from "@r_masseater/node-repo/github-workflow";
 import { Array as Arr, Config, Effect, String as Str, pipe } from "effect";
 
 import { installedRepositories } from "./installed-repositories.ts";

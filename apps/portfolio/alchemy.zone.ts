@@ -1,6 +1,6 @@
 import { DNS, Rum, Ruleset, Zone, providers, state } from "@alchemy.run/cloudflare";
 import { spendLimitProvider, zoneResources } from "@masseater.dev/cloudflare-account/zone";
-import { SECURITY_HEADERS_CREDENTIALLESS as SECURITY_HEADERS } from "@r_masseater/masseater-utils/security-headers";
+import { SECURITY_HEADERS_CREDENTIALLESS as SECURITY_HEADERS } from "@r_masseater/workers-otel/security-headers";
 import { Stack } from "alchemy";
 import type { CompiledStack } from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";

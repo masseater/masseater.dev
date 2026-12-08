@@ -1,4 +1,4 @@
-import { ENDPOINT_FILE } from "@r_masseater/masseater-utils/local-server";
+import { ENDPOINT_FILE } from "@r_masseater/node-repo/local-server";
 import {
   Array as Arr,
   Clock,

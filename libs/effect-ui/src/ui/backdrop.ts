@@ -5,7 +5,7 @@ import {
   meshGradientFragmentShader,
   ShaderFitOptions,
 } from "@paper-design/shaders";
-import { backdropPalette } from "@r_masseater/masseater-utils/ui/backdrop-palette";
+import { backdropPalette } from "@r_masseater/react-ui/backdrop-palette";
 import { Array as Arr, Effect, Record as Rec, Stream, pipe } from "effect";
 import { Mount } from "effect/ui";
 import type { Html } from "effect/ui/html";

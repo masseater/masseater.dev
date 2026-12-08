@@ -1,4 +1,4 @@
-import { runMainWith } from "@r_masseater/masseater-utils/node-main";
+import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { Effect, Array as Arr, pipe } from "effect";
 
 import { outcomeOf, Results, resultsLayer } from "#/measure-documents/index.ts";

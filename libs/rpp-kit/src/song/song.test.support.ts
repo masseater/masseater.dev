@@ -1,5 +1,5 @@
-import { renderSegments } from "@r_masseater/masseater-utils/mapped-import";
-import type { Segment } from "@r_masseater/masseater-utils/mapped-import";
+import { renderSegments } from "@r_masseater/node-repo/mapped-import";
+import type { Segment } from "@r_masseater/node-repo/mapped-import";
 import { Array as Arr, Match, pipe, String as Str } from "effect";
 
 import type { SongOutline } from "./outline.ts";

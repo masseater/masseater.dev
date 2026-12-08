@@ -1,5 +1,5 @@
 import { deleteAccessPolicy, listAccessPolicies } from "@distilled.cloud/cloudflare/zero-trust";
-import { runMainWith } from "@r_masseater/masseater-utils/node-main";
+import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { Array as Arr, Config, Console, Effect, Stream, pipe } from "effect";
 
 import { cloudflare } from "#/cloudflare-layer.ts";

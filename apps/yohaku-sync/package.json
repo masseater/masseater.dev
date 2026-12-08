@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "drizzle-orm": "catalog:stack",
     "effect": "catalog:stack"
   },

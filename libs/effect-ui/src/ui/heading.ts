@@ -2,8 +2,8 @@ import {
   HEADING_MARK_CLASS,
   headingCountVariants,
   headingVariants,
-} from "@r_masseater/masseater-utils/ui/heading-class";
-import type { HeadingVariant } from "@r_masseater/masseater-utils/ui/heading-class";
+} from "@r_masseater/react-ui/heading-class";
+import type { HeadingVariant } from "@r_masseater/react-ui/heading-class";
 import { Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";

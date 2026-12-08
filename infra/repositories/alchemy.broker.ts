@@ -7,7 +7,7 @@ import {
   state,
 } from "@alchemy.run/cloudflare";
 import type { ClaudeRequestsRpc } from "@masseater.dev/exposure-protocol/claude-requests";
-import { withWorkersTracing } from "@r_masseater/masseater-utils/workers-tracing/alchemy";
+import { withWorkersTracing } from "@r_masseater/workers-otel/workers-tracing/alchemy";
 import { Stack } from "alchemy";
 import type { CompiledStack } from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";

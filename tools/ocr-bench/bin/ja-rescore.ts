@@ -1,4 +1,4 @@
-import { runMainWith } from "@r_masseater/masseater-utils/node-main";
+import { runMainWith } from "@r_masseater/node-repo/node-main";
 
 import { resultsLayer } from "#/bench/index.ts";
 import { writeReport } from "#/report-bench/index.ts";

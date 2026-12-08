@@ -1,5 +1,5 @@
 import type { CredentialState, CredentialStatusRpc } from "@masseater.dev/portal-protocol";
-import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
+import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { WorkerEntrypoint } from "cloudflare:workers";
 import { Array as Arr, Effect, Logger, Option, pipe } from "effect";
 

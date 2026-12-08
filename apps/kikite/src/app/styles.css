@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@r_masseater/masseater-utils/ui/theme.css";
+@import "@r_masseater/react-ui/theme.css";
 
 @custom-variant dark (&:is(.dark *));
 

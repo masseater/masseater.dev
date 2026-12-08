@@ -1,4 +1,4 @@
-import { INPUT_CLASS } from "@r_masseater/masseater-utils/ui/input-class";
+import { INPUT_CLASS } from "@r_masseater/react-ui/input-class";
 import { Input as KitInput } from "effect/ui/kit";
 import type { InputElement, InputProps } from "effect/ui/kit";
 

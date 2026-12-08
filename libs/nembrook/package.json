@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@masseater.dev/effect-ui": "workspace:*",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/node-repo": "catalog:",
     "@soundtouchjs/core": "catalog:",
     "effect": "catalog:stack",
     "idb-keyval": "catalog:",
@@ -31,6 +31,7 @@
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "happy-dom": "catalog:",
     "typescript": "catalog:stack",
     "vite": "catalog:",

@@ -1,4 +1,4 @@
-import { contentImport, declarationPathOf } from "@r_masseater/masseater-utils/mapped-import/vite";
+import { contentImport, declarationPathOf } from "@r_masseater/node-repo/mapped-import/vite";
 import { Effect, Match, Option, Schema } from "effect";
 import type { Plugin } from "vite-plus";
 

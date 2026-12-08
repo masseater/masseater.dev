@@ -21,7 +21,7 @@
     "@effect/vitest": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/plover": "workspace:*",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "alchemy": "catalog:stack",
     "msw": "catalog:",
     "typescript": "catalog:stack",

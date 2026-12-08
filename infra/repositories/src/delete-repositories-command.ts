@@ -1,6 +1,6 @@
 import { CredentialsFromEnv } from "@distilled.cloud/github/Credentials";
 import { Delete } from "@distilled.cloud/github/repos";
-import { runMainWith } from "@r_masseater/masseater-utils/node-main";
+import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { Console, Effect } from "effect";
 
 import { OWNER } from "#/credential/index.ts";

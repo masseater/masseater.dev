@@ -6,7 +6,7 @@ import {
   servesPage,
 } from "@masseater.dev/cloudflare-account/run-tasks";
 import { plover } from "@masseater.dev/plover/vite";
-import { lapse } from "@r_masseater/masseater-utils/lapse";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 import type { UserConfig } from "vite-plus";
 
@@ -32,7 +32,7 @@ const appConfig: UserConfig = {
       }),
     },
   },
-  test: { isolate: true, include: ["src/**/*.test.{ts,tsx}"] },
+  test: { isolate: false, include: ["src/**/*.test.{ts,tsx}"] },
   plugins: [lapse(), catalogData(fileURLToPath(new URL("./data", import.meta.url))), plover()],
 };
 

@@ -5,7 +5,7 @@ import {
   rejectsUnauthenticated,
 } from "@masseater.dev/cloudflare-account/run-tasks";
 import { plover } from "@masseater.dev/plover/vite";
-import { lapse } from "@r_masseater/masseater-utils/lapse";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
 import { MCP_URL } from "./src/shared/config/index.ts";
@@ -42,7 +42,7 @@ export default defineConfig(() => ({
     },
   },
   test: {
-    isolate: true,
+    isolate: false,
     include: ["src/**/*.test.{ts,tsx}"],
     server: { deps: { external: ["miniflare", "workerd"] } },
     testTimeout: 30_000,

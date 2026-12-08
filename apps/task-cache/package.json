@@ -9,7 +9,8 @@
   },
   "dependencies": {
     "@masseater.dev/repositories": "workspace:*",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "cborg": "catalog:",
     "drizzle-orm": "catalog:stack",
     "effect": "catalog:stack",

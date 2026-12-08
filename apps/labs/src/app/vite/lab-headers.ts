@@ -1,4 +1,4 @@
-import { staticPageHeaders } from "@r_masseater/masseater-utils/security-headers/vite";
+import { staticPageHeaders } from "@r_masseater/workers-otel/security-headers/vite";
 import type { Plugin } from "vite-plus";
 
 import { ASSETS_DIR, PAGE_PERMISSIONS, PAGE_SCRIPT_SOURCES } from "#/shared/config/index.ts";

@@ -1,4 +1,4 @@
-import { sourceHash } from "@r_masseater/masseater-utils/security-headers/static";
+import { sourceHash } from "@r_masseater/workers-otel/security-headers/static";
 import { Effect, String as Str } from "effect";
 import { describe, expect, test } from "vite-plus/test";
 
