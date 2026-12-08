@@ -11,9 +11,8 @@ import {
 
 import type { StoreFailure } from "#/shared/api/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
-import { TRAIT_KINDS } from "#/shared/db/index.ts";
+import { TRAIT_KINDS, STANCE } from "#/shared/db/index.ts";
 import type { Store } from "#/shared/db/index.ts";
-import { STANCE } from "#/shared/db/owner-trait.table.ts";
 import type { Body } from "#/shared/life-record/index.ts";
 import { timeOut } from "#/shared/life-record/index.ts";
 

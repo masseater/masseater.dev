@@ -2,7 +2,7 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { STAFF_ROLE } from "#/shared/catalog/model/files.ts";
+import { STAFF_ROLE } from "#/shared/catalog/index.ts";
 import type { PartRow, StaffRole } from "#/shared/part/lib/part.ts";
 import { partStart } from "#/shared/video/index.ts";
 import type { Watchable } from "#/shared/video/index.ts";

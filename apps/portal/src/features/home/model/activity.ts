@@ -1,7 +1,7 @@
 import { Array as Arr, Option, Order, Predicate, Record as Rec, String as Str, pipe } from "effect";
 
 import type { ACTIVITY_KINDS } from "#/shared/config/index.ts";
-import { ACTIVITY_KIND } from "#/shared/config/kinds.ts";
+import { ACTIVITY_KIND } from "#/shared/config/index.ts";
 import { dayOf, jstMinute, shownTime } from "#/shared/model/index.ts";
 import type { SettingsValue, TransactionValue } from "#/shared/money/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";

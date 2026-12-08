@@ -3,8 +3,7 @@ import { Array as Arr, Effect, Option, Predicate, Record as Rec, pipe } from "ef
 import type { InvalidRecord } from "#/shared/api/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import type { LifeRecordName, Source, StorageFailed } from "#/shared/db/index.ts";
-import { LIFE_RECORD } from "#/shared/db/life-record.table.ts";
-import { REVISION_OP } from "#/shared/db/revision.table.ts";
+import { REVISION_OP, LIFE_RECORD } from "#/shared/db/index.ts";
 import {
   findNewest,
   scanAll,

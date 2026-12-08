@@ -34,3 +34,6 @@ export type {
 export type { RevisionNotFound } from "./revision-not-found.ts";
 export { ownerProfile } from "./owner-profile.table.ts";
 export type { OwnerProfile } from "./owner-profile.table.ts";
+export { STANCE, TRAIT_ORIGIN, TRAIT_STATUS, TRAIT_STORE } from "./owner-trait.table.ts";
+export { REVISION_ENTITY, REVISION_OP } from "./revision.table.ts";
+export { LIFE_RECORD, RECORD_SOURCE } from "./life-record.table.ts";

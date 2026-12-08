@@ -11,9 +11,8 @@ import {
   Database,
 } from "#/shared/db/index.server.ts";
 import type { WriteFailure } from "#/shared/db/index.server.ts";
-import { memory, MEMORY_KINDS, NO_GROUP } from "#/shared/db/index.ts";
+import { memory, MEMORY_KINDS, NO_GROUP, REVISION_OP } from "#/shared/db/index.ts";
 import type { Memory, RevisionOp, StorageFailed } from "#/shared/db/index.ts";
-import { REVISION_OP } from "#/shared/db/revision.table.ts";
 
 import { MemorySource } from "./memory-source.ts";
 import { evidenceOf, sourcesOf, tagsOf } from "./memory-store.server.ts";

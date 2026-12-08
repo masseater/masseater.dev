@@ -2,8 +2,7 @@ import { Effect, Option, pipe } from "effect";
 
 import type { Database } from "#/shared/db/index.server.ts";
 import type { StorageFailed } from "#/shared/db/index.ts";
-import { LIFE_RECORD } from "#/shared/db/life-record.table.ts";
-import { REVISION_OP } from "#/shared/db/revision.table.ts";
+import { REVISION_OP, LIFE_RECORD } from "#/shared/db/index.ts";
 import { findNewest, snapshotOf, succeedRecord } from "#/shared/life-record/index.server.ts";
 import type { LifeEntry, Notice, NewRecord, Writer } from "#/shared/life-record/index.server.ts";
 import type { ItemResult, Body } from "#/shared/life-record/index.ts";

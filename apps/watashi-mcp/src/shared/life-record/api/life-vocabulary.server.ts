@@ -13,7 +13,7 @@ import { distance } from "fastest-levenshtein";
 import { InvalidRecord } from "#/shared/api/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import type { LifeRecordName, StorageFailed } from "#/shared/db/index.ts";
-import { LIFE_RECORD, RECORD_SOURCE } from "#/shared/db/life-record.table.ts";
+import { LIFE_RECORD, RECORD_SOURCE } from "#/shared/db/index.ts";
 
 import { lower, refOf, stringAt } from "./life-record.ts";
 import type { Body } from "./life-record.ts";

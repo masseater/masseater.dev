@@ -10,3 +10,4 @@ export {
 } from "./model/files.ts";
 export type { CatalogFiles, StaffRole, VideoKind } from "./model/files.ts";
 export { catalogProblems } from "./model/problems.ts";
+export { STAFF_ROLE } from "./model/files.ts";

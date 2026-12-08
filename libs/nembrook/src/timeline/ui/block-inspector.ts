@@ -8,8 +8,7 @@ import { clock, signed } from "#/format.ts";
 import { PlayButton } from "#/preview-audio/index.ts";
 import { endOf } from "#/project/index.ts";
 import type { Picked, Field, Markup, TimelineMessage } from "#/timeline/model/index.ts";
-import { sourceSeconds, TimelinePageMessage, blockPlayId } from "#/timeline/model/index.ts";
-import { FIELD } from "#/timeline/model/messages.ts";
+import { sourceSeconds, TimelinePageMessage, blockPlayId, FIELD } from "#/timeline/model/index.ts";
 
 import type { Board } from "./board.ts";
 

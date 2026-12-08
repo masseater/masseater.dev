@@ -1,7 +1,7 @@
 import { Array as Arr, HashSet, Match, Option, Record as Rec, pipe } from "effect";
 
 import type { Stance } from "#/shared/db/index.ts";
-import { TRAIT_STATUS } from "#/shared/db/owner-trait.table.ts";
+import { TRAIT_STATUS } from "#/shared/db/index.ts";
 import type { ObservationValue, TraitSourceValue } from "#/shared/trait/model/trait-analysis.ts";
 
 import {

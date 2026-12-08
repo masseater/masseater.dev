@@ -3,7 +3,7 @@ import { Array as Arr, Effect, Option, Predicate, Record as Rec, Schema } from "
 import type { StoreFailure } from "#/shared/api/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import { findRevision, nowIso } from "#/shared/db/index.server.ts";
-import { REVISION_OP } from "#/shared/db/revision.table.ts";
+import { REVISION_OP } from "#/shared/db/index.ts";
 import {
   findRecord,
   vocabularyNotices,

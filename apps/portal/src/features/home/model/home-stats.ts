@@ -1,7 +1,7 @@
 import type { CredentialState } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Option, pipe } from "effect";
 
-import { ACTIVITY_KIND } from "#/shared/config/kinds.ts";
+import { ACTIVITY_KIND } from "#/shared/config/index.ts";
 import { jstMinute } from "#/shared/model/index.ts";
 import type { OverviewValue } from "#/shared/money/index.ts";
 import { RECENT_SESSION_LIMIT } from "#/shared/watashi/index.ts";

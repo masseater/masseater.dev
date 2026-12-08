@@ -15,9 +15,9 @@ import {
   ownerTraitEvidence,
   ownerTraitVector,
   traitCursor,
+  REVISION_ENTITY,
 } from "#/shared/db/index.ts";
 import type { TraitOrigin, RevisionOp, StorageFailed } from "#/shared/db/index.ts";
-import { REVISION_ENTITY } from "#/shared/db/revision.table.ts";
 
 import { keyText } from "./trait-state.ts";
 import type { Plan, TraitKey, TraitState } from "./trait-state.ts";

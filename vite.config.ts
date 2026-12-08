@@ -112,6 +112,7 @@ const repository = await repositoryConfig({
       "coverage-gaps": "off",
     },
   },
+  comments: { allow: ["(?:note|pass|text|glyphs|dispatch):", "> statement-breakpoint"] },
   textlint: {
     properNouns: [
       "個人情報保護法",
@@ -210,7 +211,6 @@ export default defineConfig({
     },
   },
   msch: {
-    comments: { allow: ["(?:note|pass|text|glyphs|dispatch):"] },
     devDependencies: {
       "lapse() in every Vitest workspace exports spans through the OpenTelemetry Node SDK, an optional peer of workers-otel":
         { use: ["instrumentation"] },

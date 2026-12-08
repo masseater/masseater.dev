@@ -3,9 +3,8 @@ import { Effect, Option } from "effect";
 
 import type { ConversationObjects } from "#/shared/conversation/index.server.ts";
 import type { Database } from "#/shared/db/index.server.ts";
-import { NOT_RETRACTED } from "#/shared/db/index.ts";
+import { NOT_RETRACTED, TRAIT_STORE } from "#/shared/db/index.ts";
 import type { LifeRow, Memory, StorageFailed } from "#/shared/db/index.ts";
-import { TRAIT_STORE } from "#/shared/db/owner-trait.table.ts";
 import { cursorOf } from "#/shared/trait/index.server.ts";
 import {
   collect,

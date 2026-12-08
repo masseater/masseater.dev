@@ -5,7 +5,7 @@ import type { StoreFailure } from "#/shared/api/index.ts";
 import type { Database, HistoryEntry } from "#/shared/db/index.server.ts";
 import { listHistory } from "#/shared/db/index.server.ts";
 import type { Memory } from "#/shared/db/index.ts";
-import { REVISION_ENTITY } from "#/shared/db/revision.table.ts";
+import { REVISION_ENTITY } from "#/shared/db/index.ts";
 import type { Body } from "#/shared/life-record/index.ts";
 import { timeOut } from "#/shared/life-record/index.ts";
 import {

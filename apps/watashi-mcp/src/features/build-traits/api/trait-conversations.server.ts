@@ -8,7 +8,7 @@ import { ownerUtterances } from "#/shared/conversation/index.ts";
 import type { Utterance } from "#/shared/conversation/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import type { ConversationChunk, StorageFailed } from "#/shared/db/index.ts";
-import { TRAIT_ORIGIN } from "#/shared/db/owner-trait.table.ts";
+import { TRAIT_ORIGIN } from "#/shared/db/index.ts";
 import { cursorOf } from "#/shared/trait/index.server.ts";
 import {
   chunkPositionFrom,

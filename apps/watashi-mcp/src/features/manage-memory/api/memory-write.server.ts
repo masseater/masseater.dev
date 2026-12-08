@@ -6,9 +6,8 @@ import { InvalidRecord, MemoryNotFound, MemoryRestricted } from "#/shared/api/in
 import type { StoreFailure } from "#/shared/api/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import { encodeJson, findRevision, nowIso } from "#/shared/db/index.server.ts";
-import { NOT_RETRACTED, NO_GROUP } from "#/shared/db/index.ts";
+import { NOT_RETRACTED, NO_GROUP, REVISION_OP, REVISION_ENTITY } from "#/shared/db/index.ts";
 import type { Memory } from "#/shared/db/index.ts";
-import { REVISION_OP, REVISION_ENTITY } from "#/shared/db/revision.table.ts";
 import {
   findMemory,
   MemorySnapshot,
