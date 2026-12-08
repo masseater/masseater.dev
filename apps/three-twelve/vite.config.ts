@@ -3,7 +3,7 @@ import {
   deployCheckedBy,
   rejectsUnauthenticated,
 } from "@masseater.dev/cloudflare-account/run-tasks";
-import { lapse } from "@r_masseater/masseater-utils/lapse";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import { String as Str } from "effect";
 import { defineConfig } from "vite-plus";
 

@@ -1,4 +1,4 @@
-import { getJson, writeOutputs } from "@r_masseater/masseater-utils/github-workflow";
+import { getJson, writeOutputs } from "@r_masseater/node-repo/github-workflow";
 import { Array as Arr, Config, Effect, Option, Order, Schema, pipe } from "effect";
 
 const PER_PAGE = 100;

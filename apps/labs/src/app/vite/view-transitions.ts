@@ -1,6 +1,6 @@
 import type { HtmlTagDescriptor, Plugin } from "vite-plus";
 
-const STYLESHEET = "@r_masseater/masseater-utils/ui/view-transition.css";
+const STYLESHEET = "@r_masseater/react-ui/view-transition.css";
 
 export const viewTransitionTags: readonly HtmlTagDescriptor[] = [
   {

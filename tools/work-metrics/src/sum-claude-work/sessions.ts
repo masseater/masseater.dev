@@ -1,4 +1,4 @@
-import { logsInFile } from "@r_masseater/masseater-utils/vitest-otlp/collector-files";
+import { logsInFile } from "@r_masseater/workers-otel/vitest-otlp/collector-files";
 import { Effect, Path } from "effect";
 
 import { directoriesIn, readTelemetry } from "#/api/index.ts";

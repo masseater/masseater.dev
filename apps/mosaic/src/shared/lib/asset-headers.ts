@@ -1,4 +1,4 @@
-import { headersFileFor } from "@r_masseater/masseater-utils/security-headers/static";
+import { headersFileFor } from "@r_masseater/workers-otel/security-headers/static";
 import { FILES_DIR } from "@thumb-mosaic/mosaic";
 
 import { BASE_PATH } from "#/shared/config/index.ts";

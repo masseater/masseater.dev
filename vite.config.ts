@@ -1,5 +1,5 @@
-import { lapse, withOtelEnv } from "@r_masseater/masseater-utils/lapse";
 import { repositoryConfig } from "@r_masseater/msch/config";
+import { lapse, withOtelEnv } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
 const repository = await repositoryConfig({
@@ -216,7 +216,7 @@ export default defineConfig({
   msch: {
     comments: { allow: ["(?:note|pass|text|glyphs|dispatch):"] },
     devDependencies: {
-      "lapse() in every Vitest workspace exports spans through the OpenTelemetry Node SDK, an optional peer of masseater-utils":
+      "lapse() in every Vitest workspace exports spans through the OpenTelemetry Node SDK, an optional peer of workers-otel":
         { use: ["instrumentation"] },
     },
   },

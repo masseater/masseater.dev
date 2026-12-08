@@ -58,6 +58,11 @@ jobs:
       actions: write
       contents: write
       id-token: write
+    env:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://127.0.0.1:4318
+      OTEL_TRACES_EXPORTER: otlp
+      OTEL_LOGS_EXPORTER: otlp
+      OTEL_METRICS_EXPORTER: otlp
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -68,10 +73,10 @@ jobs:
           save: "false"
           session-path: "false"
           native: "false"
-          tools: ""
+          tools: "true"
           rust-cache: "true"
           sccache: "false"
-          telemetry: "false"
+          telemetry: "true"
       - uses: masseater/ecosystems/.github/shared-actions/credentials@aa2ce3cb6cd98b40a55964761d5648caa7380d13
         with:
           only: ""
@@ -131,6 +136,10 @@ jobs:
           if-no-files-found: ignore
           compression-level: 0
           retention-days: 3
+      - if: always()
+        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@aa2ce3cb6cd98b40a55964761d5648caa7380d13
+        with:
+          suffix: -${{ matrix.package.key }}
       - if: ${{ !cancelled() && steps.daily.outputs.resume == 'true' }}
         run: vp run -r continue-daily
         env:

@@ -1,6 +1,6 @@
 import { CredentialsFromEnv } from "@distilled.cloud/cloudflare/Credentials";
 import { queryDatabase } from "@distilled.cloud/cloudflare/d1";
-import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { runMain } from "@r_masseater/node-repo/node-main";
 import { Config, Console, Effect, Layer, Schema } from "effect";
 import { FetchHttpClient } from "effect/http";
 

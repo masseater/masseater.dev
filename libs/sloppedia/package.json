@@ -24,7 +24,7 @@
     "@masseater.dev/effect-ui": "workspace:*"
   },
   "devDependencies": {
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "effect": "catalog:stack",
     "happy-dom": "catalog:",
     "tailwindcss": "catalog:stack",

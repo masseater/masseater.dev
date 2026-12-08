@@ -1,4 +1,4 @@
-import { groupOf } from "@r_masseater/masseater-utils/text";
+import { groupOf } from "@r_masseater/node-repo/text";
 import { Array as Arr, HashSet, Number as Num, Option, Order, Record as Rec, pipe } from "effect";
 
 import { isActive, keyText } from "./trait-state.ts";

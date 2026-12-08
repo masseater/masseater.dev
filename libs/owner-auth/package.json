@@ -18,7 +18,7 @@
     "@better-auth/oauth-provider": "catalog:",
     "@better-auth/passkey": "catalog:",
     "@masseater.dev/effect-ui": "workspace:*",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "better-auth": "catalog:stack",
     "reflect-metadata": "catalog:"
   },

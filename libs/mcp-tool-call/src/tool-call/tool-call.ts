@@ -1,5 +1,5 @@
 import type { CallToolResult } from "@modelcontextprotocol/server";
-import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
+import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { Effect, Layer, Match, Option, Predicate, Schema, pipe } from "effect";
 
 export const ERROR_TAG_META = "dev.masseater/error-tag";

@@ -1,4 +1,4 @@
-import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { runMain } from "@r_masseater/node-repo/node-main";
 import { Array as Arr, Effect, Equal, FileSystem, Option, Order, Schema, pipe } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import { parquetReadObjects } from "hyparquet";

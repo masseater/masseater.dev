@@ -10,7 +10,8 @@
   "dependencies": {
     "@discordjs/voice": "catalog:",
     "@effect/platform-node": "catalog:",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "@snazzah/davey": "catalog:",
     "discord-api-types": "catalog:",
     "discord.js": "catalog:",

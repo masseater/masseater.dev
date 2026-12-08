@@ -1,5 +1,5 @@
 import type { Ruleset } from "@alchemy.run/cloudflare";
-import { portfolio } from "@r_masseater/masseater-utils/ui/portfolio";
+import { portfolio } from "@r_masseater/react-ui/portfolio";
 import { Array as Arr, Record as Rec, String as Str, pipe } from "effect";
 
 const MOVED_STATUS = 301;

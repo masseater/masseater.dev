@@ -1,5 +1,5 @@
-import { runMain } from "@r_masseater/masseater-utils/node-main";
-import { groupOf } from "@r_masseater/masseater-utils/text";
+import { runMain } from "@r_masseater/node-repo/node-main";
+import { groupOf } from "@r_masseater/node-repo/text";
 import {
   Array as Arr,
   Effect,

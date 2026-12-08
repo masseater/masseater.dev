@@ -1,6 +1,6 @@
 import type { PageHead, Site, Visibility } from "@masseater.dev/plover";
-import type { PageSources } from "@r_masseater/masseater-utils/security-headers";
-import { BACKDROP_STYLE_HASH } from "@r_masseater/masseater-utils/ui/backdrop-palette";
+import { BACKDROP_STYLE_HASH } from "@r_masseater/react-ui/backdrop-palette";
+import type { PageSources } from "@r_masseater/workers-otel/security-headers";
 import { Array as Arr, pipe } from "effect";
 
 import { AppRoute, site } from "#/shared/config/index.ts";

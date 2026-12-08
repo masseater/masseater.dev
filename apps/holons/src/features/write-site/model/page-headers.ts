@@ -1,12 +1,12 @@
 import {
   SECURITY_HEADERS_CREDENTIALLESS,
   contentSecurityPolicy,
-} from "@r_masseater/masseater-utils/security-headers";
+} from "@r_masseater/workers-otel/security-headers";
 import {
   headerLines,
   inlineScriptHashes,
   inlineStyleHashes,
-} from "@r_masseater/masseater-utils/security-headers/static";
+} from "@r_masseater/workers-otel/security-headers/static";
 import { Array as Arr, Effect, pipe } from "effect";
 
 import { BASE_PATH, FONT_ORIGIN, FONT_STYLESHEET_ORIGIN } from "#/shared/config/index.ts";

@@ -1,5 +1,5 @@
-import { lapse } from "@r_masseater/masseater-utils/lapse";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
@@ -15,6 +15,7 @@ export default defineConfig({
   plugins: [lapse()],
   test: {
     isolate: false,
+    pool: "threads",
     testTimeout: 60_000,
   },
   run: {

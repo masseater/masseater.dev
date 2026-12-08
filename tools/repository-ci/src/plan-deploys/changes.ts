@@ -1,4 +1,4 @@
-import { outputOf } from "@r_masseater/masseater-utils/github-workflow";
+import { outputOf } from "@r_masseater/node-repo/github-workflow";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 import type { ChildProcessSpawner } from "effect/process";
 

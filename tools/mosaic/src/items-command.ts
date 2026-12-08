@@ -1,5 +1,5 @@
-import { writeOutputs } from "@r_masseater/masseater-utils/github-workflow";
-import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { writeOutputs } from "@r_masseater/node-repo/github-workflow";
+import { runMain } from "@r_masseater/node-repo/node-main";
 import { CHARACTERS } from "@thumb-mosaic/mosaic";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
 

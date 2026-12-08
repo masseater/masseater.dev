@@ -1,4 +1,4 @@
-import { serveWeb } from "@r_masseater/masseater-utils/local-server/serve";
+import { serveWeb } from "@r_masseater/node-repo/local-server/serve";
 import { Effect, Layer } from "effect";
 import { HttpRouter } from "effect/http";
 

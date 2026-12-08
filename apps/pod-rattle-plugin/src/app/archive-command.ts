@@ -1,5 +1,5 @@
-import { runMain } from "@r_masseater/masseater-utils/node-main";
-import { mustSucceed } from "@r_masseater/masseater-utils/process";
+import { runMain } from "@r_masseater/node-repo/node-main";
+import { mustSucceed } from "@r_masseater/node-repo/process";
 import { Effect, FileSystem, Path, String as Str, pipe } from "effect";
 import { Argument, Command } from "effect/cli";
 

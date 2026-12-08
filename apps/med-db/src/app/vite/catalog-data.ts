@@ -1,5 +1,5 @@
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
-import { groupOf } from "@r_masseater/masseater-utils/text";
+import { groupOf } from "@r_masseater/node-repo/text";
 import {
   Array as Arr,
   Effect,

@@ -1,4 +1,4 @@
-import { groupOf } from "@r_masseater/masseater-utils/text";
+import { groupOf } from "@r_masseater/node-repo/text";
 import { parseJsonlLines } from "claude-code-jsonl-parser";
 import type { ParsedLine, UserContentBlock } from "claude-code-jsonl-parser";
 import { Array as Arr, Match, Option, String as Str, pipe } from "effect";

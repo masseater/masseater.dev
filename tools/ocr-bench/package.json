@@ -10,7 +10,7 @@
   "dependencies": {
     "@effect/platform-node": "catalog:",
     "@ocr-decide/measurements": "workspace:*",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/node-repo": "catalog:",
     "@r_masseater/ocr-decide": "workspace:*",
     "effect": "catalog:stack",
     "entities": "catalog:",
@@ -24,6 +24,7 @@
     "@fontsource/noto-sans-jp": "catalog:",
     "@fontsource/noto-serif-jp": "catalog:",
     "@fontsource/zen-kurenaido": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "@types/node": "catalog:",
     "vite-plus": "catalog:stack"
   }

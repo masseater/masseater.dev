@@ -1,5 +1,5 @@
-import { warn } from "@r_masseater/masseater-utils/github-workflow";
-import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { warn } from "@r_masseater/node-repo/github-workflow";
+import { runMain } from "@r_masseater/node-repo/node-main";
 import { CHARACTERS, manifestPath } from "@thumb-mosaic/mosaic";
 import { Effect, FileSystem, Option, Path, Schedule } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";

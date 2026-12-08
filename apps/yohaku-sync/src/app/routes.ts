@@ -1,12 +1,12 @@
 import {
-  writesFromAnotherSite,
-  writesWithoutJson,
-} from "@r_masseater/masseater-utils/security-headers/request";
-import {
   CHANGES_PATH,
   DOCUMENTS_PATH,
   Pushed,
 } from "@r_masseater/masseater-utils/yohaku-protocol/sync";
+import {
+  writesFromAnotherSite,
+  writesWithoutJson,
+} from "@r_masseater/workers-otel/security-headers/request";
 import { Effect, Option, Schema, pipe } from "effect";
 
 import { changesAfter, store } from "#/shared/document/index.ts";

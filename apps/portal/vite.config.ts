@@ -4,7 +4,7 @@ import {
   rejectsUnauthenticated,
 } from "@masseater.dev/cloudflare-account/run-tasks";
 import { plover } from "@masseater.dev/plover/vite";
-import { lapse } from "@r_masseater/masseater-utils/lapse";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
 import { SITE_HOST } from "./src/shared/config/index.ts";
@@ -27,6 +27,6 @@ export default defineConfig(() => ({
       },
     },
   },
-  test: { include: ["src/**/*.test.ts"] },
+  test: { isolate: false, include: ["src/**/*.test.ts"] },
   plugins: [lapse(), plover()],
 }));

@@ -1,4 +1,4 @@
-import { finished } from "@r_masseater/masseater-utils/github-workflow";
+import { finished } from "@r_masseater/node-repo/github-workflow";
 import { Config, Console, Duration, Effect, FileSystem, Path } from "effect";
 import type { ChildProcessSpawner } from "effect/process";
 

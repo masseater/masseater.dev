@@ -14,7 +14,8 @@
     "@masseater.dev/portal-protocol": "workspace:*",
     "@masseater.dev/sashi": "workspace:*",
     "@modelcontextprotocol/server": "catalog:",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "effect": "catalog:stack",
     "yaml": "catalog:"
   },

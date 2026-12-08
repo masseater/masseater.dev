@@ -1,4 +1,4 @@
-import { writeOutputs } from "@r_masseater/masseater-utils/github-workflow";
+import { writeOutputs } from "@r_masseater/node-repo/github-workflow";
 import { Array as Arr, Config, Effect, Option, Record as Rec, Schema, pipe } from "effect";
 
 import { Stacks, deployed, staged } from "#/deployment/index.ts";

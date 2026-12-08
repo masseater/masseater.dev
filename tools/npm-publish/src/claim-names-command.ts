@@ -1,5 +1,5 @@
-import { post, postJson } from "@r_masseater/masseater-utils/github-workflow";
-import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { post, postJson } from "@r_masseater/node-repo/github-workflow";
+import { runMain } from "@r_masseater/node-repo/node-main";
 import {
   Array as Arr,
   Console,

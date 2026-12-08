@@ -1,5 +1,5 @@
 import { pathSiteConfig } from "@masseater.dev/cloudflare-account/run-tasks";
-import { lapse } from "@r_masseater/masseater-utils/lapse";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig, mergeConfig } from "vite-plus";
 
 import { BASE_PATH } from "./src/shared/config/base-path.ts";
@@ -14,5 +14,5 @@ export default mergeConfig(
       face: "sans",
     },
   }),
-  defineConfig({ plugins: [lapse()] }),
+  defineConfig({ test: { isolate: false }, plugins: [lapse()] }),
 );

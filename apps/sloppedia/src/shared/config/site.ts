@@ -1,4 +1,4 @@
-import { portfolio } from "@r_masseater/masseater-utils/ui/portfolio";
+import { portfolio } from "@r_masseater/react-ui/portfolio";
 
 export const BASE_PATH = "/sloppedia";
 

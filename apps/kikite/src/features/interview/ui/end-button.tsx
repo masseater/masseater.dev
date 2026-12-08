@@ -1,4 +1,4 @@
-import { Button } from "@r_masseater/masseater-utils/ui/button";
+import { Button } from "@r_masseater/react-ui/button";
 import type { ReactNode } from "react";
 
 import { useWrapUp } from "#/features/interview/model/session-hooks.ts";

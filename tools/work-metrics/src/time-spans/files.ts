@@ -1,4 +1,4 @@
-import { spansInFile } from "@r_masseater/masseater-utils/vitest-otlp/collector-files";
+import { spansInFile } from "@r_masseater/workers-otel/vitest-otlp/collector-files";
 import { Array as Arr, Effect, FileSystem, Path, pipe } from "effect";
 
 import { readTelemetry } from "#/api/index.ts";

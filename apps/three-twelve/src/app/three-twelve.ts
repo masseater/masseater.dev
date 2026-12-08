@@ -1,5 +1,5 @@
 import { JAPAN_GENERATION, JAPAN_OBJECT } from "@masseater.dev/cloudflare-account/japan";
-import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
+import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { DurableObject } from "cloudflare:workers";
 import type { env as workerEnv } from "cloudflare:workers";
 import { Effect, Logger, Option } from "effect";

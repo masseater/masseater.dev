@@ -10,7 +10,7 @@
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "catalog:",
     "@openrouter/sdk": "catalog:",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/node-repo": "catalog:",
     "bench-summary": "workspace:*",
     "effect": "catalog:stack",
     "forecast-calibration-kit": "catalog:",
@@ -19,6 +19,7 @@
     "simple-statistics": "catalog:"
   },
   "devDependencies": {
+    "@r_masseater/workers-otel": "catalog:",
     "@types/node": "catalog:",
     "@types/seedrandom": "catalog:",
     "vite-plus": "catalog:stack"

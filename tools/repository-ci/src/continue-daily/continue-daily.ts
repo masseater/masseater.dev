@@ -1,4 +1,4 @@
-import { post } from "@r_masseater/masseater-utils/github-workflow";
+import { post } from "@r_masseater/node-repo/github-workflow";
 import { Config, Effect } from "effect";
 
 const WORKFLOW = "daily.yml";

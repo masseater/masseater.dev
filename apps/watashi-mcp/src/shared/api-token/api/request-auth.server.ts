@@ -1,5 +1,5 @@
 import { requireMcpAuth } from "@better-auth/mcp";
-import type { Run } from "@r_masseater/masseater-utils/workers-tracing/effect";
+import type { Run } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { Clock, Duration, Effect, Equal, Option, String as Str, pipe } from "effect";
 
 import { FORBIDDEN, UNAUTHORIZED, storageFailed, withStatus } from "#/shared/api/index.ts";

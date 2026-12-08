@@ -1,4 +1,4 @@
-import { PageHeader } from "@r_masseater/masseater-utils/ui/page-header";
+import { PageHeader } from "@r_masseater/react-ui/page-header";
 import type { ReactNode } from "react";
 
 import { useTheme } from "#/shared/interview/index.ts";
