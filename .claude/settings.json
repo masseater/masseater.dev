@@ -27,9 +27,9 @@
     }
   },
   "enabledPlugins": {
-    "kogane@masseater-dev": true,
     "watashi@masseater-dev": true,
     "cc-jev-teacher@masseater": true,
+    "kogane@masseater": true,
     "mstyle@masseater": true,
     "mstyle-principles@masseater": true
   },
