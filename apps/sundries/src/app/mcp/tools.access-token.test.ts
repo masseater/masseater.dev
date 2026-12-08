@@ -10,6 +10,10 @@ const unusedTailnet: BrokerBindings["TAILNET"] = {
   join: () => Promise.reject(new Error("unused")),
 };
 
+const unusedGitHub: BrokerBindings["AGENT_GITHUB"] = {
+  token: () => Promise.reject(new Error("unused")),
+};
+
 type AccessTokens = BrokerBindings["ACCESS_OAUTH"];
 
 const SITE = "personal.masseater.dev";
@@ -20,7 +24,11 @@ const tokensAnswering = (answer: Awaited<ReturnType<AccessTokens["token"]>>): Ac
 
 const callWith = (tokens: AccessTokens, site: string): ReturnType<typeof callTool> =>
   callTool({
-    register: registerBrokerTools({ ACCESS_OAUTH: tokens, TAILNET: unusedTailnet }),
+    register: registerBrokerTools({
+      ACCESS_OAUTH: tokens,
+      AGENT_GITHUB: unusedGitHub,
+      TAILNET: unusedTailnet,
+    }),
     name: "get_access_token",
     arguments: { site },
   });

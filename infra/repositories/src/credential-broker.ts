@@ -278,7 +278,13 @@ export { AccessOAuth } from "#/access-oauth/index.ts";
 export type { SiteToken } from "#/access-oauth/index.ts";
 export { ClaudeRoutine } from "#/run-claude-routine/index.ts";
 export { CredentialStatus } from "./credential-status.ts";
-export { SloppediaGitHub } from "#/mint-github-token/index.ts";
+export { AgentGitHub, SloppediaGitHub } from "#/mint-github-token/index.ts";
+export type {
+  AgentGitHubRpc,
+  AgentMode,
+  AgentToken,
+  AgentTokenRequest,
+} from "#/mint-github-token/index.ts";
 export { Tailnet } from "./tailnet.ts";
 export type { TailnetRpc } from "./tailnet.ts";
 export type { JoinedTailnet } from "#/join-tailnet/index.ts";

@@ -17,6 +17,7 @@ const SUNDRIES_BODY = `# Using the sundries tools
 ## Credentials
 
 - \`get_access_token\` returns a token for one of the owner's sites. When it returns \`login\`, ask the owner to open \`loginUrl\`, then call again.
+- \`mint_github_token\` returns a GitHub token for one of the owner's repositories that lasts one hour. Use \`write\` to push a branch and open a pull request, \`read\` only to clone. Call again after \`expiresAt\`.
 - \`join_tailnet\` returns short-lived credentials for the owner's PC. Follow the steps in its \`publicKey\` field description.
 `;
 

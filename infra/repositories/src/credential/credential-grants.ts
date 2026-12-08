@@ -111,7 +111,10 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [grantKeyOf("msa")]: "deploy",
 };
 
-type PermissionLevel = "read" | "write";
+/** @msch github-permission-level */
+export const PERMISSION_LEVELS = ["read", "write"] as const;
+
+export type PermissionLevel = (typeof PERMISSION_LEVELS)[number];
 
 export const GITHUB_APP_PERMISSIONS = {
   actions: "read",
