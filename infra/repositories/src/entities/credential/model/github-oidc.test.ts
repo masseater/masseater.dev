@@ -155,14 +155,14 @@ test("the merge queue may also update workflow files when it merges main into a 
 });
 
 test("a workflow outside the workflow table in an unlisted repository is not granted", () => {
-  const release = jobIn({ repository: UNLISTED, workflow: "release.yml" });
+  const deploy = jobIn({ repository: UNLISTED, workflow: "deploy.yml" });
   const outsideWorkflows = {
-    ...release,
+    ...deploy,
     workflow_ref: `masseater/${UNLISTED}/scripts/autofix.yml@refs/heads/main`,
   };
 
-  expect(workflowGrant(BROKER_GRANTS.workflows)(release)).toStrictEqual(Option.none());
-  expect(isGranted(BROKER_GRANTS)(release)).toBe(false);
+  expect(workflowGrant(BROKER_GRANTS.workflows)(deploy)).toStrictEqual(Option.none());
+  expect(isGranted(BROKER_GRANTS)(deploy)).toBe(false);
   expect(workflowGrant(BROKER_GRANTS.workflows)(outsideWorkflows)).toStrictEqual(Option.none());
   expect(isGranted(BROKER_GRANTS)(outsideWorkflows)).toBe(false);
 });
