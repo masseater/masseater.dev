@@ -94,8 +94,6 @@ const grantKeyOf = (repository: GrantedRepository, environment?: string): string
 
 export const EXPOSURE_GRANT_KEY = grantKeyOf("masseater.dev", "exposure");
 
-export const CONSUMERS_GRANT_KEY = grantKeyOf("ecosystems", "consumers");
-
 const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   "1403864815": "access",
   [grantKeyOf("ai-produced")]: "deploy",
@@ -167,7 +165,6 @@ const GITHUB_GRANTS: Readonly<Record<string, GitHubGrant>> = {
     },
   },
   [grantKeyOf("masseater.dev", "private-names")]: { permissions: { metadata: "read" } },
-  [CONSUMERS_GRANT_KEY]: { permissions: { contents: "read", metadata: "read" } },
   [grantKeyOf("zenn")]: { permissions: { metadata: "read" }, repositories: ["zenn"] },
   ...Rec.fromEntries(pipe(RELEASE_REPOSITORIES, Arr.map(releaseGrant))),
 };
