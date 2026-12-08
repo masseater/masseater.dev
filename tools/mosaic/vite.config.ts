@@ -5,7 +5,7 @@ const cache = {
   input: [
     ...(await cargoInputs({ directory: import.meta.dirname })),
     {
-      pattern: "libs/mosaic/src/entities/character/model/characters.json",
+      pattern: "libs/mosaic/src/character/characters.json",
       base: "workspace" as const,
     },
   ],

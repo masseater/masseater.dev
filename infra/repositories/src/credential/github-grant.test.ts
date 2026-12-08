@@ -10,7 +10,7 @@ const ECOSYSTEMS_ID = "1473813525";
 const TABLE = {
   github: {
     [ECOSYSTEMS_ID]: { permissions: { contents: "write" }, repositories: ["ecosystems"] },
-    [`${ECOSYSTEMS_ID}/consumers`]: { permissions: { contents: "read", metadata: "read" } },
+    [`${ECOSYSTEMS_ID}/reader`]: { permissions: { contents: "read", metadata: "read" } },
   },
   workflows: WORKFLOW_GITHUB_GRANTS,
 };
@@ -37,7 +37,7 @@ test("the publish workflow grant covers only its own repository", () => {
 });
 
 test("a job in an environment with its own github grant gets that grant, not the workflow grant", () => {
-  expect(githubGrantOf(TABLE)({ ...PUBLISH, environment: "consumers" })).toStrictEqual(
+  expect(githubGrantOf(TABLE)({ ...PUBLISH, environment: "reader" })).toStrictEqual(
     Option.some({ permissions: { contents: "read", metadata: "read" } }),
   );
 });
