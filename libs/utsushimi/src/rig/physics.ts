@@ -9,8 +9,13 @@ import type { Layer, PhysicsSpec } from "./spec.ts";
 import { stepsOf } from "./sway.ts";
 import type { Motion } from "./sway.ts";
 
+/** @hime5 utsushimi.physics.pulse-rate */
 const PULSE_RATE = 0.0023;
+
+/** @hime5 utsushimi.physics.breath-lift */
 const BREATH_LIFT = 7;
+
+/** @hime5 utsushimi.physics.chain-max */
 const CHAIN_MAX = 4;
 
 const speedOf = (previous: Option.Option<number>, now: number, dt: number): number =>

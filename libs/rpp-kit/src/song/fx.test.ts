@@ -5,14 +5,18 @@ import { readSong } from "./read.ts";
 import { fromSong } from "./song.fixture.ts";
 import type { Fx, FxParam } from "./types.ts";
 
+/** @hime5 rpp-kit.fx.test.first */
 const FIRST = 0;
 
+/** @hime5 rpp-kit.fx.test.second */
 const SECOND = 1;
 
+/** @hime5 rpp-kit.fx.test.third */
 const THIRD = 2;
 
 type Picked = readonly FxParam[];
 
+/** @hime5 rpp-kit.fx.test.perf */
 const PERF: Picked = [
   { slider: 1, value: 1 },
   { slider: 2, value: -1 },
@@ -23,6 +27,7 @@ const PERF: Picked = [
   { slider: 83, value: -2 },
 ];
 
+/** @hime5 rpp-kit.fx.test.scratch */
 const SCRATCH: Picked = [
   { slider: 1, value: 101 },
   { slider: 2, value: "rs_load_a1.wav" },
@@ -34,6 +39,7 @@ const SCRATCH: Picked = [
   { slider: 256, value: 0 },
 ];
 
+/** @hime5 rpp-kit.fx.test.limiter */
 const LIMITER: Picked = [{ slider: 2, value: -1.6 }];
 
 const summaryOf =
@@ -125,6 +131,7 @@ test("使っていないスライダーと、64 本目の後ろの空の値は�
     }),
   ).resolves.toStrictEqual([]));
 
+/** @hime5 rpp-kit.fx.test.chain-rpp */
 const CHAIN_RPP = `<REAPER_PROJECT 0.1 7.0 0
   <TRACK
     NAME Synth

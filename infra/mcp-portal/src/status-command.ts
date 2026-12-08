@@ -25,6 +25,7 @@ const syncServer = Effect.fn("syncServer")(
     ),
 );
 
+/** @hime5 mcp-portal.status-command.status */
 const status = Effect.gen(function* status() {
   const accountId = yield* Config.String("CLOUDFLARE_ACCOUNT_ID");
   const servers = yield* Stream.runCollect(listAccessAiControlMcpServers.items({ accountId }));

@@ -7,12 +7,25 @@ import type { ExpressionSpec } from "#/rig/index.ts";
 
 import { Dom } from "./dom.ts";
 
+/** @hime5 utsushimi.expressions.wanted */
 const WANTED = ["通常", "にこ", "笑顔", "照れ", "怒り", "びっくり", "困り", "ウインク"] as const;
+
+/** @hime5 utsushimi.expressions.enough */
 const ENOUGH = 5;
+
+/** @hime5 utsushimi.expressions.first */
 const FIRST = 0;
+
+/** @hime5 utsushimi.expressions.fallback */
 const FALLBACK = 8;
+
+/** @hime5 utsushimi.expressions.keys */
 const KEYS = 10;
+
+/** @hime5 utsushimi.expressions.step */
 const STEP = 1;
+
+/** @hime5 utsushimi.expressions.needs-own */
 const NEEDS_OWN = /ハート|しいたけ|ぐるぐる/u;
 
 const usable =
@@ -120,4 +133,5 @@ const wire =
     parts.director.watchExpression(markOf(root));
   };
 
+/** @hime5 utsushimi.expressions.expressions */
 export const Expressions = { wire };

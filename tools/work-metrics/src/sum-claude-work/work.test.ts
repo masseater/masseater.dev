@@ -2,8 +2,13 @@ import { expect, test } from "vite-plus/test";
 
 import { workOf } from "./work.ts";
 
+/** @hime5 work-metrics.work.test.output-tokens */
 const OUTPUT_TOKENS = 30;
+
+/** @hime5 work-metrics.work.test.request-millis */
 const REQUEST_MILLIS = 2000;
+
+/** @hime5 work-metrics.work.test.bash-millis */
 const BASH_MILLIS = 500;
 
 test("sums the requests and the tool calls of one session", () => {

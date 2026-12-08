@@ -4,8 +4,10 @@ import { simpleGit } from "simple-git";
 import type { Plugin } from "unified";
 import type { VFile } from "vfile";
 
+/** @hime5 entry-markdown.remark-git-date.date-lines */
 const DATE_LINES = /^(?:date|updated):.*\n?/gmu;
 
+/** @hime5 entry-markdown.remark-git-date.git */
 const git = simpleGit();
 
 export type Dates = Readonly<{ date: string; updated: string }>;
@@ -26,6 +28,7 @@ const commitDates = (path: string): Effect.Effect<readonly string[]> =>
     Effect.orElseSucceed(() => []),
   );
 
+/** @hime5 entry-markdown.remark-git-date.today */
 const today: Effect.Effect<string> = DateTime.now.pipe(Effect.map(DateTime.formatIsoDateUtc));
 
 export const entryDates = (path: string): Effect.Effect<Dates> =>

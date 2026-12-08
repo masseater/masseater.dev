@@ -5,6 +5,7 @@ import { Argument, Command, Flag } from "effect/cli";
 import { SongbookSchema, explore } from "#/explore-songs/index.ts";
 import { SongDataSchema } from "#/song/index.ts";
 
+/** @hime5 nembrook.write-songbook-command.at-least-one */
 const AT_LEAST_ONE = 1;
 
 const decodeSong = Schema.decodeEffect(Schema.fromJsonString(SongDataSchema));
@@ -17,6 +18,7 @@ const readSong = Effect.fn("songbook.read")(function* readSong(file: string) {
   return yield* decodeSong(text);
 });
 
+/** @hime5 nembrook.write-songbook-command.command */
 const command = Command.make(
   "write-songbook",
   {

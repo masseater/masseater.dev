@@ -4,12 +4,25 @@ import { describe, expect, it } from "vite-plus/test";
 import { detailOf, groupProblems } from "./layout-problems.ts";
 import type { LayoutProblem } from "./layout-problems.ts";
 
+/** @hime5 monkey-test.layout-problems.test.phone */
 const PHONE = 375;
+
+/** @hime5 monkey-test.layout-problems.test.tablet */
 const TABLET = 768;
+
+/** @hime5 monkey-test.layout-problems.test.one-group */
 const ONE_GROUP = 1;
+
+/** @hime5 monkey-test.layout-problems.test.two-groups */
 const TWO_GROUPS = 2;
+
+/** @hime5 monkey-test.layout-problems.test.two-pages */
 const TWO_PAGES = 2;
+
+/** @hime5 monkey-test.layout-problems.test.wide-text */
 const WIDE_TEXT = "the page scrolls sideways (900px in 375px) because of table";
+
+/** @hime5 monkey-test.layout-problems.test.other-text */
 const OTHER_TEXT = "the page scrolls sideways (700px in 768px) because of table";
 
 const problem = (over: Partial<LayoutProblem>): LayoutProblem => ({

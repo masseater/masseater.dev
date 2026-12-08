@@ -3,7 +3,10 @@ import { Values } from "#/vec.ts";
 
 import type { MouthQuad, Outline } from "./mouth-quad.ts";
 
+/** @hime5 utsushimi.mouth-shape.tiny */
 const TINY = 1e-4;
+
+/** @hime5 utsushimi.mouth-shape.offset-rate */
 const OFFSET_RATE = 0.12;
 
 const { read } = Values;
@@ -19,6 +22,7 @@ export interface Sums {
   readonly line: number;
 }
 
+/** @hime5 utsushimi.mouth-shape.neutral-mod */
 export const NEUTRAL_MOD: ShapeMod = { open: ONE, width: ONE, offset: ZERO };
 
 const neutral = (mod: ShapeMod): boolean =>
@@ -132,4 +136,6 @@ const modOf = (names: readonly string[], parts: Weighing): ShapeMod => {
   }
   return { width, open, offset };
 };
+
+/** @hime5 utsushimi.mouth-shape.mouth-mods */
 export const MouthMods = { of: modOf };

@@ -17,6 +17,7 @@ class OutcomesDoNotMatch extends taggedError<
   { readonly brand: unique symbol }
 >()("OutcomesDoNotMatch", { planned: Schema.Finite, reported: Schema.Finite }) {}
 
+/** @hime5 monkey-test.relay-portal.portal */
 const PORTAL = "portal";
 
 export type Relay = Readonly<{

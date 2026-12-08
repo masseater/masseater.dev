@@ -9,7 +9,10 @@ import { unseal } from "#/sealed-value.ts";
 import { failed, failedWith } from "./access-oauth-failed.ts";
 import type { AccessOAuthFailed } from "./access-oauth-failed.ts";
 
+/** @hime5 repositories.access-oauth-grant.milliseconds */
 const MILLISECONDS = 1000;
+
+/** @hime5 repositories.access-oauth-grant.no-lifetime */
 const NO_LIFETIME = 0;
 
 const Grant = Schema.Struct({

@@ -2,8 +2,8 @@ import { pathSiteConfig } from "@masseater.dev/cloudflare-account/run-tasks";
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig, mergeConfig } from "vite-plus";
 
-import { GALLERY_DESCRIPTION, GALLERY_TITLE } from "./src/features/gallery/model/title.ts";
-import { BASE_PATH } from "./src/shared/config/site-base-path.ts";
+import { BASE_PATH } from "./src/config/index.ts";
+import { GALLERY_DESCRIPTION, GALLERY_TITLE } from "./src/gallery/index.ts";
 
 export default mergeConfig(
   pathSiteConfig({

@@ -4,9 +4,11 @@ import { Console, Effect, Option } from "effect";
 
 import { brokerIdToken, issued } from "#/credential/index.ts";
 
+/** @hime5 repositories.atproto-password-command.not-yet */
 const NOT_YET =
   "::notice::No AT Protocol app password yet: POST it to https://credentials.masseater.dev/atproto/app-password";
 
+/** @hime5 repositories.atproto-password-command.broker-atproto-password */
 const brokerAtprotoPassword = Effect.gen(function* brokerAtprotoPassword() {
   const oidc = yield* brokerIdToken;
   yield* mask(oidc);

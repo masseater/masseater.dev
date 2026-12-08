@@ -8,34 +8,77 @@ import type { Watch } from "./brief.test.support.ts";
 import { countVisits, mount } from "./mount.test.support.ts";
 import type { Visits } from "./mount.test.support.ts";
 
+/** @hime5 tactics-base.mount.test.noon */
 const NOON = 12;
+
+/** @hime5 tactics-base.mount.test.midnight */
 const MIDNIGHT = 0;
+
+/** @hime5 tactics-base.mount.test.timeout-ms */
 const TIMEOUT_MS = 120_000;
+
+/** @hime5 tactics-base.mount.test.opened-ms */
 const OPENED_MS = 1500;
+
+/** @hime5 tactics-base.mount.test.sliding-ms */
 const SLIDING_MS = 150;
+
+/** @hime5 tactics-base.mount.test.bracketing-ms */
 const BRACKETING_MS = 200;
+
+/** @hime5 tactics-base.mount.test.settled-ms */
 const SETTLED_MS = 1050;
+
+/** @hime5 tactics-base.mount.test.landing-ms */
 const LANDING_MS = 900;
+
+/** @hime5 tactics-base.mount.test.later-ms */
 const LATER_MS = 7300;
+
+/** @hime5 tactics-base.mount.test.idling-ms */
 const IDLING_MS = 700;
+
+/** @hime5 tactics-base.mount.test.launching-ms */
 const LAUNCHING_MS = 400;
+
+/** @hime5 tactics-base.mount.test.splashing-ms */
 const SPLASHING_MS = 900;
+
+/** @hime5 tactics-base.mount.test.captioned-ms */
 const CAPTIONED_MS = 1000;
+
+/** @hime5 tactics-base.mount.test.wiping-ms */
 const WIPING_MS = 800;
+
+/** @hime5 tactics-base.mount.test.inked-ms */
 const INKED_MS = 600;
+
+/** @hime5 tactics-base.mount.test.gone-ms */
 const GONE_MS = 1500;
+
+/** @hime5 tactics-base.mount.test.never */
 const NEVER = 0;
+
+/** @hime5 tactics-base.mount.test.once */
 const ONCE = 1;
+
+/** @hime5 tactics-base.mount.test.wide */
 const WIDE = { width: 960, height: 600 } as const;
+
+/** @hime5 tactics-base.mount.test.tall */
 const TALL = { width: 390, height: 700 } as const;
+
+/** @hime5 tactics-base.mount.test.site */
 const SITE = "https://base.test";
 
 type Card = Readonly<{ name: string; action: RegExp; to: string; href: string }>;
 
 type Stage = Readonly<{ size: Readonly<{ width: number; height: number }>; hour: number }>;
 
+/** @hime5 tactics-base.mount.test.main */
 const main = page.getByRole("main");
 
+/** @hime5 tactics-base.mount.test.drawn */
 const drawn = Effect.promise(() => expect.element(main).toHaveAttribute("data-scene", "drawn"));
 
 const matches = (name: string): Effect.Effect<void> =>

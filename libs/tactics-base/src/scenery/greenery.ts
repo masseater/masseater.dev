@@ -13,9 +13,16 @@ import props from "#/scenery/props.json";
 import { CITY, GROUND, heightOf } from "#/terrain/index.ts";
 import type { Terrain, Tile } from "#/terrain/index.ts";
 
+/** @hime5 tactics-base.greenery.first */
 const FIRST = 0;
+
+/** @hime5 tactics-base.greenery.second */
 const SECOND = 1;
+
+/** @hime5 tactics-base.greenery.pair */
 const PAIR = [FIRST, SECOND] as const;
+
+/** @hime5 tactics-base.greenery.tree */
 const TREE = {
   east: 7,
   south: 11,
@@ -24,12 +31,16 @@ const TREE = {
   town: { base: 0.8, spread: 0.6 },
   grove: { base: 0.9, spread: 0.8 },
 } as const;
+
+/** @hime5 tactics-base.greenery.lamp */
 const LAMP = {
   odds: { columns: 13, shift: 5, rows: 7, lift: 2, floor: 0.5 },
   side: { rows: 3, lift: 1, steps: 6, half: 2 },
   reach: 0.86,
   size: 1,
 } as const;
+
+/** @hime5 tactics-base.greenery.white */
 const WHITE = "#ffffff";
 
 type Growth = Readonly<{ base: number; spread: number }>;

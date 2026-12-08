@@ -20,8 +20,13 @@ import {
 } from "./heads.ts";
 import type { Shell } from "./shell.ts";
 
+/** @hime5 daw-view.controls.none */
 const NONE = 0;
+
+/** @hime5 daw-view.controls.in */
 const IN = 1;
+
+/** @hime5 daw-view.controls.out */
 const OUT = -1;
 
 const syncChrome = ({ parts, model }: Shell): void => {

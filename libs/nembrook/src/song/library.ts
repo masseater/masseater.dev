@@ -22,6 +22,7 @@ export interface Library {
   readonly hot: (key: string) => readonly HotPart[];
 }
 
+/** @hime5 nembrook.library.built */
 const built = new WeakMap<LibrarySource, Library>();
 
 const build = (source: LibrarySource): Library => {

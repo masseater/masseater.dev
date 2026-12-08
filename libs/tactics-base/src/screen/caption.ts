@@ -23,16 +23,29 @@ export type CaptionWriter = Readonly<{
   write: (request: CaptionRequest) => Caption;
 }>;
 
+/** @hime5 tactics-base.caption.sheet */
 const SHEET = { width: 512, height: 128, usable: 500 } as const;
+
+/** @hime5 tactics-base.caption.type */
 const TYPE = {
   font: "16px DotGothic16, 'BIZ UDPGothic', monospace",
   baseline: 14,
   line: 18,
 } as const;
+
+/** @hime5 tactics-base.caption.limits */
 const LIMITS = { wrapped: 2, lines: 5, smallest: 1, gap: 20 } as const;
+
+/** @hime5 tactics-base.caption.tokens */
 const TOKENS = /[A-Za-z0-9_.]+-?|\s+|./gu;
+
+/** @hime5 tactics-base.caption.none */
 const NONE = 0;
+
+/** @hime5 tactics-base.caption.step */
 const STEP = 1;
+
+/** @hime5 tactics-base.caption.empty */
 const EMPTY = "";
 
 type Measure = (text: string) => number;
@@ -133,6 +146,7 @@ const prepare = (context: CanvasRenderingContext2D): void => {
   context.fillStyle = "#fff";
 };
 
+/** @hime5 tactics-base.caption.blank */
 const blank: Caption = {
   lines: STEP,
   width: NONE,

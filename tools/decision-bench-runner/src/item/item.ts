@@ -10,6 +10,7 @@ import type {
 } from "@openrouter/sdk/models";
 import { Array as Arr, Schema, pipe } from "effect";
 
+/** @hime5 decision-bench-runner.item.common */
 const common = {
   id: Schema.String,
   text: Schema.String,
@@ -21,8 +22,10 @@ const common = {
   split: Schema.Literals(["test", "hard"]),
 };
 
+/** @hime5 decision-bench-runner.item.noul-criteria */
 export const NOUL_CRITERIA = { true: "はい", false: "いいえ" };
 
+/** @hime5 decision-bench-runner.item.noul-threshold */
 export const NOUL_THRESHOLD = 0.5;
 
 const ChoiceItemSchema = Schema.Struct({
@@ -60,6 +63,7 @@ export type ScoreItem = typeof ScoreItemSchema.Type;
 
 export type Decision = DecisionsChoiceAnswer | DecisionsNoulAnswer | DecisionsScoreAnswer;
 
+/** @hime5 decision-bench-runner.item.answer-schemas */
 const ANSWER_SCHEMAS = [
   DecisionsChoiceAnswer$inboundSchema,
   DecisionsNoulAnswer$inboundSchema,

@@ -11,9 +11,16 @@ import { layoutOf } from "./roll-layout.ts";
 import type { RollLayout } from "./roll-layout.ts";
 import type { Theme } from "./theme.ts";
 
+/** @hime5 daw-view.model.none */
 const NONE = 0;
+
+/** @hime5 daw-view.model.one */
 const ONE = 1;
+
+/** @hime5 daw-view.model.default-scale */
 const DEFAULT_SCALE = 12;
+
+/** @hime5 daw-view.model.default-bars */
 const DEFAULT_BARS = 4;
 
 export type Phase =
@@ -66,6 +73,7 @@ export const unmixed: (model: Model) => Model = mixedWith(UNMIXED);
 
 export const flippedBy = (change: Change): ((model: Model) => Model) => remixedBy(toggled(change));
 
+/** @hime5 daw-view.model.empty */
 const EMPTY: Size = { width: NONE, height: NONE };
 
 export const initialModel =

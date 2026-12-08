@@ -17,6 +17,7 @@ import { TimelinePageDef } from "./definition.ts";
 import { TIMELINE, TIMELINE_MIDI, TimelinePageMessage } from "./messages.ts";
 import { midiDesign, midiKey } from "./midi-design.ts";
 
+/** @hime5 nembrook.transport-updates.start */
 const START = 0;
 
 const clickedPlayAll = TimelinePageDef.update("ClickedPlayAll", (step) => {
@@ -129,7 +130,7 @@ const clickedBar = TimelinePageDef.update("ClickedBar", (step, { bar }) => {
   return step.evolve({ from });
 });
 
-/** @stability experimental */
+/** @hime5 nembrook.transport-updates.transport-updates @stability experimental */
 export const transportUpdates = {
   ClickedPlayAll: clickedPlayAll,
   ClickedPlayMidi: clickedPlayMidi,

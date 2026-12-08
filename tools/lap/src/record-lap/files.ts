@@ -1,8 +1,13 @@
 import { cacheRootEffect } from "@r_masseater/node-repo/cache";
 import { Clock, DateTime, Effect, FileSystem, Path, String as Str, pipe } from "effect";
 
+/** @hime5 lap.files.task-cache */
 const TASK_CACHE = "node_modules/.vite/task-cache";
+
+/** @hime5 lap.files.summary */
 const SUMMARY = "last-summary.json";
+
+/** @hime5 lap.files.colon */
 const COLON = /:/gu;
 
 /** @internal */

@@ -6,12 +6,14 @@ import type { CompiledStack } from "alchemy";
 import { Effect, Option } from "effect";
 import type { ConfigError } from "effect/Config";
 
-import { APP_NAME, requireAppPrefix } from "./src/app/app-name.ts";
-import { PRODUCTION_STAGE, web } from "./src/app/web-stack.ts";
-import { DOMAIN } from "./src/shared/config/zone.ts";
+import { APP_NAME, requireAppPrefix } from "./src/app-name.ts";
+import { DOMAIN } from "./src/config/index.ts";
+import { PRODUCTION_STAGE, web } from "./src/web-stack.ts";
 
+/** @hime5 portfolio.alchemy.run.owned-zone */
 const OWNED_ZONE = Option.some(DOMAIN);
 
+/** @hime5 portfolio.alchemy.run.stack */
 const stack: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
   APP_NAME,
   tracedStackProps,

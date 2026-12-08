@@ -1,3 +1,3 @@
-import { runStandardSite } from "#/app/standard-site-command.ts";
+import { runStandardSite } from "#/standard-site-command.ts";
 
 runStandardSite();

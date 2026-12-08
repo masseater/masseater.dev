@@ -6,13 +6,15 @@ import { headerLines } from "@r_masseater/workers-otel/security-headers/static";
 import { Stack } from "alchemy";
 import { Array as Arr, Effect, pipe } from "effect";
 
-import { APP_NAME, requireAppPrefix } from "./src/shared/config/app-name.ts";
-import { BASE_PATH } from "./src/shared/config/base-path.ts";
-import { ZONE } from "./src/shared/config/cloudflare.ts";
+import { APP_NAME, requireAppPrefix, BASE_PATH, ZONE } from "./src/config/index.ts";
 
+/** @hime5 nimado.alchemy.data.published-dir */
 const PUBLISHED_DIR = "./published";
+
+/** @hime5 nimado.alchemy.data.data-cache-control */
 const DATA_CACHE_CONTROL = "public, max-age=600";
 
+/** @hime5 nimado.alchemy.data.data-headers */
 const DATA_HEADERS = pipe(
   [
     `${BASE_PATH}/${DATA_DIR}/*`,

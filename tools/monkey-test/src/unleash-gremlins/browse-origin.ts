@@ -8,6 +8,7 @@ import type { Target } from "#/unleash-gremlins/targets.ts";
 import { linksOnPage, unleashOnPage } from "#/unleash-gremlins/unleash-page.ts";
 import { watchPageLog } from "#/unleash-gremlins/watch-page.ts";
 
+/** @hime5 monkey-test.browse-origin.seeds-per-page */
 const SEEDS_PER_PAGE = 10;
 
 const discovered = (

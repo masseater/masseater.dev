@@ -3,8 +3,13 @@ import { SAMPLE_RATE, decibels, truePeakAt } from "#/dsp/index.ts";
 import type { Bus } from "./bus.ts";
 import { heldCurve } from "./dynamics.ts";
 
+/** @hime5 fumx-studio.limiter.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.limiter.none */
 const NONE = 0;
+
+/** @hime5 fumx-studio.limiter.milli */
 const MILLI = 1e-3;
 
 export interface Limiting {

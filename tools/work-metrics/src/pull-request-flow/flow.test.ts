@@ -4,23 +4,51 @@ import { expect, it } from "vite-plus/test";
 import { flowOf } from "./flow.ts";
 import type { PullRequestHistory } from "./flow.ts";
 
+/** @hime5 work-metrics.flow.test.minute */
 const MINUTE = 60_000;
+
+/** @hime5 work-metrics.flow.test.committed */
 const COMMITTED = 0;
+
+/** @hime5 work-metrics.flow.test.last-commit */
 const LAST_COMMIT = 10;
+
+/** @hime5 work-metrics.flow.test.opened */
 const OPENED = 40;
+
+/** @hime5 work-metrics.flow.test.queued */
 const QUEUED = 41;
+
+/** @hime5 work-metrics.flow.test.ejected */
 const EJECTED = 45;
+
+/** @hime5 work-metrics.flow.test.requeued */
 const REQUEUED = 50;
+
+/** @hime5 work-metrics.flow.test.updated */
 const UPDATED = 52;
+
+/** @hime5 work-metrics.flow.test.first-check-end */
 const FIRST_CHECK_END = 44;
+
+/** @hime5 work-metrics.flow.test.updated-check-end */
 const UPDATED_CHECK_END = 56;
+
+/** @hime5 work-metrics.flow.test.rerun-start */
 const RERUN_START = 55;
+
+/** @hime5 work-metrics.flow.test.rerun-end */
 const RERUN_END = 58;
+
+/** @hime5 work-metrics.flow.test.merged */
 const MERGED = 60;
+
+/** @hime5 work-metrics.flow.test.queued-events */
 const QUEUED_EVENTS = 3;
 
 const at = (minutes: number): number => minutes * MINUTE;
 
+/** @hime5 work-metrics.flow.test.history */
 const HISTORY: PullRequestHistory = {
   repository: "masseater/masseater.dev",
   number: 1,

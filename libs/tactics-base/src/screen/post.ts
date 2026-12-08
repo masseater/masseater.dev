@@ -42,9 +42,16 @@ export type Look = Readonly<{
   outdoors: Option.Option<Outdoors>;
 }>;
 
+/** @hime5 tactics-base.post.off */
 const OFF = 0;
+
+/** @hime5 tactics-base.post.on */
 const ON = 1;
+
+/** @hime5 tactics-base.post.bands */
 const BANDS = 5;
+
+/** @hime5 tactics-base.post.power */
 const POWER = 2;
 
 const flag = (on: boolean): number => {

@@ -13,6 +13,7 @@ import type { Layer } from "./spec.ts";
 
 type Rule = (builder: Builder, layer: Layer) => Option.Option<Part>;
 
+/** @hime5 utsushimi.classify.nose-cell */
 const NOSE_CELL = 6;
 
 const when = (test: boolean, make: () => Part): Option.Option<Part> =>
@@ -41,6 +42,7 @@ const clumpRule: Rule = (builder, layer) =>
     ),
   );
 
+/** @hime5 utsushimi.classify.path-rules */
 const pathRules: Readonly<Record<string, Rule>> = {
   後ろ髪: (builder, layer) => Option.some(HairParts.backHair(builder.scene.rig, layer)),
   "頭/耳": (builder) => Option.some(BodyParts.earPart(builder.scene.rig)),
@@ -84,6 +86,7 @@ const eyeRule: Rule = (builder, layer) =>
     Option.map((side) => EyeParts.eyePart(builder.scene, layer, side)),
   );
 
+/** @hime5 utsushimi.classify.rules */
 const RULES: readonly Rule[] = [
   physRule,
   eyeAttachRule,
@@ -101,4 +104,5 @@ const classify = (builder: Builder, layer: Layer): Option.Option<Part> =>
     Arr.findFirst((rule) => rule(builder, layer)),
   );
 
+/** @hime5 utsushimi.classify.classify */
 export const Classify = { classify };

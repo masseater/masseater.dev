@@ -14,9 +14,11 @@ import {
 
 import type { Engine, Page, Reading } from "#/bench/index.ts";
 
+/** @hime5 ocr-bench.read.instructions */
 const INSTRUCTIONS =
   "この画像に写っている文字を、人が読む順にすべて書き写してください。説明や要約はせず、書かれている文字だけを、行ごとに改行して text に入れてください。";
 
+/** @hime5 ocr-bench.read.text-schema */
 const TEXT_SCHEMA = {
   type: "object",
   properties: { text: { type: "string" } },
@@ -24,10 +26,13 @@ const TEXT_SCHEMA = {
   additionalProperties: false,
 } as const;
 
+/** @hime5 ocr-bench.read.one-at-a-time */
 const ONE_AT_A_TIME = { concurrency: 1 } as const;
 
+/** @hime5 ocr-bench.read.vlm-concurrency */
 const VLM_CONCURRENCY = { concurrency: 4 } as const;
 
+/** @hime5 ocr-bench.read.no-cost */
 const NO_COST = 0;
 
 const TextPartSchema = Schema.Struct({ text: Schema.String });
@@ -123,6 +128,7 @@ const throughVlm = ({
     Effect.withSpan("ocr-ja-bench.vlm", { attributes: { model, id: page.id } }),
   );
 
+/** @hime5 ocr-bench.read.make-reader */
 const makeReader = Effect.gen(function* makeReader() {
   const fs = yield* FileSystem.FileSystem;
   const api = yield* ModelApi;
@@ -150,4 +156,5 @@ const makeReader = Effect.gen(function* makeReader() {
   });
 });
 
+/** @hime5 ocr-bench.read.reader-layer */
 export const readerLayer = Layer.effect(Reader, makeReader).pipe(Layer.provide(nodeServices));

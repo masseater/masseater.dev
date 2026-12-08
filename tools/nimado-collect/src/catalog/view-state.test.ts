@@ -4,25 +4,53 @@ import { describe, expect, it } from "vite-plus/test";
 import { keepOnly, observe, pickVideos } from "./view-state.ts";
 import type { ViewStateValue } from "./view-state.ts";
 
+/** @hime5 nimado-collect.view-state.test.hot */
 const HOT = 5000;
+
+/** @hime5 nimado-collect.view-state.test.cold */
 const COLD = 4999;
+
+/** @hime5 nimado-collect.view-state.test.rotation-days */
 const ROTATION_DAYS = 2;
+
+/** @hime5 nimado-collect.view-state.test.everything */
 const EVERYTHING = 10;
+
+/** @hime5 nimado-collect.view-state.test.two */
 const TWO = 2;
+
+/** @hime5 nimado-collect.view-state.test.three */
 const THREE = 3;
+
+/** @hime5 nimado-collect.view-state.test.oldest */
 const OLDEST = "2026-01-01";
+
+/** @hime5 nimado-collect.view-state.test.older */
 const OLDER = "2026-01-02";
+
+/** @hime5 nimado-collect.view-state.test.newer */
 const NEWER = "2026-01-03";
+
+/** @hime5 nimado-collect.view-state.test.newest */
 const NEWEST = "2026-01-04";
+
+/** @hime5 nimado-collect.view-state.test.today */
 const TODAY = "2026-01-10";
+
+/** @hime5 nimado-collect.view-state.test.grace-end */
 const GRACE_END = "2026-01-07";
+
+/** @hime5 nimado-collect.view-state.test.within-grace */
 const WITHIN_GRACE = "2026-01-08";
+
+/** @hime5 nimado-collect.view-state.test.more */
 const MORE = 6000;
 
 const seen = (views: number, at: string): ViewStateValue[string] => [Option.some(views), at];
 
 const missing = (at: string): ViewStateValue[string] => [Option.none(), at];
 
+/** @hime5 nimado-collect.view-state.test.pick-cases */
 const PICK_CASES: readonly Readonly<{
   title: string;
   state: ViewStateValue;
@@ -101,6 +129,7 @@ describe("pickVideos", () => {
   });
 });
 
+/** @hime5 nimado-collect.view-state.test.keep-cases */
 const KEEP_CASES: readonly Readonly<{
   title: string;
   state: ViewStateValue;
@@ -137,6 +166,7 @@ describe("keepOnly", () => {
   });
 });
 
+/** @hime5 nimado-collect.view-state.test.observe-cases */
 const OBSERVE_CASES: readonly Readonly<{
   title: string;
   state: ViewStateValue;

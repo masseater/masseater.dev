@@ -5,6 +5,7 @@ import type { Scope } from "effect";
 import { outcomeOfError } from "#/probe-tools/outcome.ts";
 import type { Outcome } from "#/probe-tools/outcome.ts";
 
+/** @hime5 monkey-test.connect-mcp.mcp-path */
 const MCP_PATH = "/mcp";
 
 export type Endpoint = Readonly<{ host: string; token: string }>;

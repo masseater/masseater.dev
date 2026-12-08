@@ -2,6 +2,7 @@ import { securedResponse } from "@r_masseater/workers-otel/security-headers/resp
 
 export type Route<Env> = (env: Env) => (request: Request) => Promise<Response>;
 
+/** @hime5 mcp-tool-call.mcp-worker.not-found */
 const NOT_FOUND = 404;
 
 const notFound = (): (() => Promise<Response>) => () =>

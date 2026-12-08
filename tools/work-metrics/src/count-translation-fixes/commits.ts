@@ -19,8 +19,13 @@ import type { FileChange } from "#/count-translation-fixes/fixes.ts";
 import { pairsOf } from "#/count-translation-fixes/pairs.ts";
 import type { Commit, Pair } from "#/count-translation-fixes/pairs.ts";
 
+/** @hime5 work-metrics.commits.merge-parents */
 const MERGE_PARENTS = 2;
+
+/** @hime5 work-metrics.commits.none */
 const NONE = 0;
+
+/** @hime5 work-metrics.commits.parallel */
 const PARALLEL = 4;
 
 type Changed = Readonly<{
@@ -30,6 +35,7 @@ type Changed = Readonly<{
   patch?: string | undefined;
 }>;
 
+/** @hime5 work-metrics.commits.whitespace */
 const WHITESPACE = /\s/gu;
 
 const Content = Schema.Struct({ content: Schema.String });

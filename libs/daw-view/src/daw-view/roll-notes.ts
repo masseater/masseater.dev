@@ -16,10 +16,19 @@ import type { GlidePoint, Note, NoteEvent, Track } from "#/song/index.ts";
 
 import type { Roll } from "./roll-grid.ts";
 
+/** @hime5 daw-view.roll-notes.width */
 const WIDTH = { least: 2, gap: 1 } as const;
+
+/** @hime5 daw-view.roll-notes.gain */
 const GAIN = { floor: 0.42, range: 0.5 } as const;
+
+/** @hime5 daw-view.roll-notes.bar */
 const BAR = { least: 2, keyTrim: 1, rowTrim: 1.5, rowInset: 0.75 } as const;
+
+/** @hime5 daw-view.roll-notes.outline */
 const OUTLINE = { inset: 0.5, trim: 1 } as const;
+
+/** @hime5 daw-view.roll-notes.name */
 const NAME = {
   height: 5.5,
   width: 22,
@@ -30,8 +39,14 @@ const NAME = {
   fit: 5,
   nudge: 0.5,
 } as const;
+
+/** @hime5 daw-view.roll-notes.tolerance */
 const TOLERANCE = 1e-6;
+
+/** @hime5 daw-view.roll-notes.two */
 const TWO = 2;
+
+/** @hime5 daw-view.roll-notes.opaque */
 const OPAQUE = 1;
 
 export interface Notes extends Roll {

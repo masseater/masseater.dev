@@ -1,5 +1,6 @@
 import { Array as Arr, Match, Option, pipe } from "effect";
 
+import { PHASE } from "./observation.ts";
 import type { Observation, Phase } from "./observation.ts";
 
 export type LogItem =
@@ -15,12 +16,10 @@ const stepOf = (phase: Phase, item: LogItem): Step =>
     Match.exhaustive,
   );
 
-const STARTING_PHASE = "load" as Phase;
-
 export const observationsOf = (items: readonly LogItem[]): readonly Observation[] =>
   pipe(
     items,
-    Arr.mapAccum(STARTING_PHASE, (phase, item) => stepOf(phase, item)),
+    Arr.mapAccum(PHASE.load, stepOf),
     ([, steps]) => steps,
     Arr.flatMap((step) => Option.toArray(step)),
   );

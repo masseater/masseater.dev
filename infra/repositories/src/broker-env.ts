@@ -15,8 +15,13 @@ import { PREFIX } from "#/config/index.ts";
 import { grantBindings, HUB_SECRETS, WORKFLOW_GITHUB_GRANTS } from "#/credential/index.ts";
 import type { GitHubAppEnv, HubSecretName } from "#/credential/index.ts";
 
+/** @hime5 repositories.broker-env.github-app-database */
 const GITHUB_APP_DATABASE = `${PREFIX}GitHubApp-prod-zcxmorxkzgzaqw2z-japan`;
+
+/** @hime5 repositories.broker-env.japan-database-hint */
 const JAPAN_DATABASE_HINT = "apac";
+
+/** @hime5 repositories.broker-env.seal-key-bytes */
 const SEAL_KEY_BYTES = 32;
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
@@ -86,6 +91,7 @@ export const ciKeys = Effect.fn("ciKeys")(function* ciKeys(store: SecretsStore.S
   };
 });
 
+/** @hime5 repositories.broker-env.github-app-store */
 export const githubAppStore = Effect.all(
   {
     GITHUB_APP: D1.Database("GitHubAppJapan", {

@@ -13,9 +13,13 @@ export type Posting = Readonly<{
   spare: Option.Option<Vector3>;
 }>;
 
+/** @hime5 tactics-base.roster.lead */
 export const LEAD = 0;
 
+/** @hime5 tactics-base.roster.sorties */
 const SORTIES = { share: 0.2, salt: 29 } as const;
+
+/** @hime5 tactics-base.roster.first-pad */
 const FIRST_PAD = 1;
 
 const apart = (left: Cell, right: Cell): number => spotOf(left).distanceTo(spotOf(right));

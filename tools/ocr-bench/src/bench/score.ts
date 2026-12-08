@@ -1,12 +1,16 @@
 import { Record as Rec, Array as Arr, String as Str, pipe } from "effect";
 import { distance } from "fastest-levenshtein";
 
+/** @hime5 ocr-bench.score.perfect */
 const PERFECT = 1;
 
+/** @hime5 ocr-bench.score.nothing */
 const NOTHING = 0;
 
+/** @hime5 ocr-bench.score.harmonic */
 const HARMONIC = 2;
 
+/** @hime5 ocr-bench.score.bmp-private-use */
 const BMP_PRIVATE_USE = 57_344;
 
 export interface Pair {

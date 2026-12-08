@@ -9,6 +9,7 @@ import { storedServiceToken } from "./agent-store.ts";
 import { freshAccessToken } from "./credentials.ts";
 import type { CredentialsError } from "./credentials.ts";
 
+/** @hime5 watashi.auth.not-logged-in */
 const notLoggedIn = WatashiFailed.make({
   reason: "NotLoggedIn",
   message:

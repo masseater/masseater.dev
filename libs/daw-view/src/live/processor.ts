@@ -10,9 +10,16 @@ import type { Store } from "#/store.ts";
 import type { MixPlayer, PlayerFactory } from "./player.ts";
 import { CommandSchema, HEARD, OpeningSchema, PROCESSOR } from "./protocol.ts";
 
+/** @hime5 daw-view.processor.left */
 const LEFT = 0;
+
+/** @hime5 daw-view.processor.right */
 const RIGHT = 1;
+
+/** @hime5 daw-view.processor.first-output */
 const FIRST_OUTPUT = 0;
+
+/** @hime5 daw-view.processor.start */
 const START = 0;
 
 type Outputs = readonly (readonly Float32Array[])[];
@@ -24,6 +31,7 @@ interface Deck {
   readonly cue: number;
 }
 
+/** @hime5 daw-view.processor.empty */
 const EMPTY: Deck = { player: Option.none(), tape: Option.none(), wait: Option.none(), cue: START };
 
 const openingOf = Schema.decodeUnknownOption(OpeningSchema);

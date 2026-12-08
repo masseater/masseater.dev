@@ -5,8 +5,9 @@ import type { CompiledStack } from "alchemy";
 import { Effect } from "effect";
 import type { ConfigError } from "effect/Config";
 
-import { APP_NAME, PREFIX, TRACE_DESTINATION } from "./src/app/app-name.ts";
+import { APP_NAME, PREFIX, TRACE_DESTINATION } from "./src/app-name.ts";
 
+/** @hime5 portfolio.alchemy.traces.stack */
 const stack: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
   `${PREFIX}traces`,
   { providers: providers(), state: state() },

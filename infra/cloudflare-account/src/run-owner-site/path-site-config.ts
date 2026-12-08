@@ -6,8 +6,10 @@ import type { PluginOption, UserConfig } from "vite-plus";
 
 import { alchemyTasks, deployCheckedBy, servesPage } from "./run-tasks.ts";
 
+/** @hime5 cloudflare-account.path-site-config.og-title */
 const OG_TITLE = 'property="og:title"';
 
+/** @hime5 cloudflare-account.path-site-config.paper-card */
 const PAPER_CARD = {
   paper: "#ffffff",
   ink: "#202122",

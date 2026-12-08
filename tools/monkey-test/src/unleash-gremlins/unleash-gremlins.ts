@@ -7,6 +7,7 @@ import type { Finding } from "#/finding/index.ts";
 import type { Target } from "#/unleash-gremlins/targets.ts";
 import { unleashOrigin } from "#/unleash-gremlins/unleash-origin.ts";
 
+/** @hime5 monkey-test.unleash-gremlins.concurrency */
 const CONCURRENCY = 3;
 
 const unleashAll = Effect.fn("monkey.gremlins")(function* unleashAll(targets: readonly Target[]) {

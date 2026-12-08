@@ -15,6 +15,7 @@ export interface Seed {
   readonly data: Fields;
 }
 
+/** @hime5 nembrook.memory-store.no-docs */
 const NO_DOCS: Folder = {};
 
 const byId = Order.mapInput(Order.String, (doc: Doc) => doc.id);

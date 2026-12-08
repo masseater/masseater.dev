@@ -6,11 +6,16 @@ import { findingOfCall } from "./outcome.ts";
 import { outcomeOfReported, portalCallsOf } from "./portal-calls.ts";
 import type { PortalCall, PortalTool, Reported } from "./portal-calls.ts";
 
+/** @hime5 monkey-test.portal-calls.test.seed */
 const SEED = 1;
+
+/** @hime5 monkey-test.portal-calls.test.long-text */
 const LONG_TEXT = 10_000;
 
+/** @hime5 monkey-test.portal-calls.test.text */
 const text = { type: "object", properties: { query: { type: "string" } }, required: ["query"] };
 
+/** @hime5 monkey-test.portal-calls.test.tools */
 const tools: readonly PortalTool[] = [
   { name: "alpha_read", inputSchema: text, annotations: { readOnlyHint: true } },
   { name: "alpha_write", inputSchema: text, annotations: { readOnlyHint: false } },

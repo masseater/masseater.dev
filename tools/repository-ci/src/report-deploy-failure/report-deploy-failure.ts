@@ -11,12 +11,25 @@ import {
   pipe,
 } from "effect";
 
+/** @hime5 repository-ci.report-deploy-failure.label */
 const LABEL = "deploy-failure";
+
+/** @hime5 repository-ci.report-deploy-failure.title */
 const TITLE = "main のデプロイが失敗した";
+
+/** @hime5 repository-ci.report-deploy-failure.color */
 const COLOR = "B60205";
+
+/** @hime5 repository-ci.report-deploy-failure.failure */
 const FAILURE = "failure";
+
+/** @hime5 repository-ci.report-deploy-failure.success */
 const SUCCESS = "success";
+
+/** @hime5 repository-ci.report-deploy-failure.job-line */
 const JOB_LINE = /^- `(?<job>[^`]+)`$/u;
+
+/** @hime5 repository-ci.report-deploy-failure.reporter */
 const REPORTER = "github-actions[bot]";
 
 const Result = Schema.Struct({ result: Schema.String });
@@ -36,16 +49,19 @@ const Named = Schema.Struct({ name: Schema.String });
 
 type Results = typeof Needs.Type;
 
+/** @hime5 repository-ci.report-deploy-failure.run-lines */
 const runLines = Effect.gen(function* runLines() {
   const url = yield* Config.String("RUN_URL");
   const sha = yield* Config.String("GITHUB_SHA");
   return `- 実行: ${url}\n- コミット: ${sha}\n`;
 });
 
+/** @hime5 repository-ci.report-deploy-failure.open-issue */
 const openIssue = getJson(Schema.Array(Numbered))(
   `issues?labels=${LABEL}&state=open&per_page=1`,
 ).pipe(Effect.map((issues) => Option.map(Arr.head(issues), ({ number }) => number)));
 
+/** @hime5 repository-ci.report-deploy-failure.ensure-label */
 const ensureLabel = Effect.gen(function* ensureLabel() {
   const labels = yield* getJson(Schema.Array(Named))("labels?per_page=100");
   const exists = pipe(
@@ -126,7 +142,7 @@ const closeIfPassed = Effect.fn("closeIfPassed")(function* closeIfPassed(
   });
 });
 
-/** @internal */
+/** @hime5 repository-ci.report-deploy-failure.report-deploy-failure @internal */
 export const reportDeployFailure = Effect.gen(function* reportDeployFailure() {
   const needs = yield* Config.String("NEEDS");
   const results = yield* Schema.decodeEffect(Needs)(needs);

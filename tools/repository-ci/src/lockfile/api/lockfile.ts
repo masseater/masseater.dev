@@ -3,6 +3,7 @@ import type { LockfileObject } from "@pnpm/lockfile.types";
 import { outputOf } from "@r_masseater/node-repo/github-workflow";
 import { Effect, FileSystem, Option, Path, Schema } from "effect";
 
+/** @hime5 repository-ci.lockfile.file */
 const FILE = "pnpm-lock.yaml";
 
 const taggedError = Schema.TaggedError;

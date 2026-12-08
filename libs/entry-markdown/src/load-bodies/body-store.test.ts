@@ -6,6 +6,7 @@ import { expect, test } from "vite-plus/test";
 import { bodyStore } from "./body-store.ts";
 import type { BodyLoaders } from "./body-store.ts";
 
+/** @hime5 entry-markdown.body-store.test.path */
 const PATH = "/content/blogs/a.md";
 
 const body = (): Promise<MDXModule> => Promise.resolve({ default: () => createElement("div") });

@@ -4,9 +4,16 @@ import { expect, test } from "vite-plus/test";
 import { MAIN, pull } from "./pull-request.test.support.ts";
 import { checkOf, latestChecks, problemOf, sharedVersions } from "./pull-rules.ts";
 
+/** @hime5 repositories.pull-rules.test.first */
 const FIRST = 1;
+
+/** @hime5 repositories.pull-rules.test.second */
 const SECOND = 2;
+
+/** @hime5 repositories.pull-rules.test.third */
 const THIRD = 3;
+
+/** @hime5 repositories.pull-rules.test.fourth */
 const FOURTH = 4;
 
 const judged = (target: ReturnType<typeof pull>): Option.Option<string> =>

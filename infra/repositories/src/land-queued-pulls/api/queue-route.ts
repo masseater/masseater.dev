@@ -9,8 +9,13 @@ import { landRepository } from "./land-repository.ts";
 import { QUEUE_GRANT, sweepQueues } from "./queue-sweep.ts";
 import type { Swept } from "./queue-sweep.ts";
 
+/** @hime5 repositories.queue-route.path */
 const PATH = "/queue/wake";
+
+/** @hime5 repositories.queue-route.queue-workflow */
 const QUEUE_WORKFLOW = "update-branches.yml";
+
+/** @hime5 repositories.queue-route.branch-prefix */
 const BRANCH_PREFIX = "refs/heads/";
 
 export type QueueEnv = AppStoreEnv;

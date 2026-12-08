@@ -14,10 +14,19 @@ import type { Channel, Stereo } from "#/render-medley/limiter.ts";
 import type { Plan } from "#/render-medley/plan.ts";
 import { BLOCK, SAMPLE_RATE, TAIL_SECONDS } from "#/render-medley/units.ts";
 
+/** @hime5 nembrook.synthesize.slice-blocks */
 const SLICE_BLOCKS = 344;
+
+/** @hime5 nembrook.synthesize.pause-millis */
 const PAUSE_MILLIS = 1;
+
+/** @hime5 nembrook.synthesize.one */
 const ONE = 1;
+
+/** @hime5 nembrook.synthesize.none */
 const NONE = 0;
+
+/** @hime5 nembrook.synthesize.master */
 const MASTER = "Main_Output";
 
 const taggedError = Schema.TaggedError;
@@ -80,6 +89,7 @@ const sliced = (target: Target, slice: number): Effect.Effect<void, RenderFailed
     catch: failure,
   });
 
+/** @hime5 nembrook.synthesize.pause */
 const pause = Effect.sleep(Duration.millis(PAUSE_MILLIS));
 
 const fill = (

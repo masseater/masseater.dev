@@ -7,8 +7,13 @@ import { squashBody } from "#/land-queued-pulls/model/index.ts";
 import { PAGE_SIZE, github, info, warn } from "./scope.ts";
 import type { Scope } from "./scope.ts";
 
+/** @hime5 repositories.pull-actions.squash */
 const SQUASH = "squash";
+
+/** @hime5 repositories.pull-actions.merge-retries */
 const MERGE_RETRIES = 3;
+
+/** @hime5 repositories.pull-actions.pace */
 const PACE = Duration.fromInputUnsafe("3 seconds");
 
 export type Branch = Readonly<{ scope: Scope; branch: string }>;
@@ -62,6 +67,7 @@ export const retarget = ({ scope, pull }: Moved): Effect.Effect<void, GitHubRequ
     ),
   );
 
+/** @hime5 repositories.pull-actions.disable-auto-merge */
 const DISABLE_AUTO_MERGE = `mutation($id: ID!) {
   disablePullRequestAutoMerge(input: { pullRequestId: $id }) { clientMutationId }
 }`;

@@ -4,14 +4,19 @@ import { expect, test } from "vite-plus/test";
 
 import { parseRpp } from "./parse.ts";
 
+/** @hime5 rpp-kit.parse.test.long-chunk-lines */
 const LONG_CHUNK_LINES = 100_000;
 
+/** @hime5 rpp-kit.parse.test.long-chunk-timeout-ms */
 const LONG_CHUNK_TIMEOUT_MS = 20_000;
 
+/** @hime5 rpp-kit.parse.test.outcomes */
 const OUTCOMES = ["ok", "error"];
 
+/** @hime5 rpp-kit.parse.test.fuzz-seed */
 const FUZZ_SEED = 20_261_129;
 
+/** @hime5 rpp-kit.parse.test.long-chunk */
 const longChunk = `<REAPER_PROJECT 0.1 7.0 0
   <ITEM
 ${Arr.join(

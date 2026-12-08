@@ -25,6 +25,7 @@ export interface InputParts extends VoicingParts {
   readonly stage: StageHooks;
 }
 
+/** @hime5 utsushimi.inputs.eye-max */
 const EYE_MAX = 1.2;
 
 export class Inputs {

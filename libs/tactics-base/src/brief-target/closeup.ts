@@ -16,10 +16,19 @@ export type Viewing = Readonly<{
 
 type Model = Readonly<{ plant: Plant; idle: Idle }>;
 
+/** @hime5 tactics-base.closeup.view */
 const VIEW = { yaw: -30, pitch: 12, centre: 0.46, half: 0.62, wide: 0.6, threshold: 0.12 } as const;
+
+/** @hime5 tactics-base.closeup.hangar-yaw */
 const HANGAR_YAW = 32;
+
+/** @hime5 tactics-base.closeup.pace */
 const PACE = 2;
+
+/** @hime5 tactics-base.closeup.ticks */
 const TICKS = 10;
+
+/** @hime5 tactics-base.closeup.middle */
 const MIDDLE = 0;
 
 const yawOf = (kind: FacilityKind): number => {

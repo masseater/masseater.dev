@@ -1,3 +1,3 @@
-import { runArchive } from "#/app/archive-command.ts";
+import { runArchive } from "#/archive-command.ts";
 
 runArchive();

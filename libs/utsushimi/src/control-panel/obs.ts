@@ -10,10 +10,17 @@ import { Num } from "#/num.ts";
 import { Clipboard } from "./clipboard.ts";
 import { Dom } from "./dom.ts";
 
+/** @hime5 utsushimi.obs.same */
 const SAME = 1e-6;
+
+/** @hime5 utsushimi.obs.zoom-half */
 const ZOOM_HALF = 1060;
+
+/** @hime5 utsushimi.obs.tail */
 const TAIL =
   "OBS の「ブラウザ」ソースの URL に貼ってください。調整を変えたら、もう一度コピーして貼り直します（マイクの声の覚えは、URL には入りません）。";
+
+/** @hime5 utsushimi.obs.box-style */
 const BOX_STYLE =
   "width:100%;box-sizing:border-box;margin-top:6px;font:11px/1.4 Consolas,monospace;background:#1b1c22;color:#e8e8ea;border:1px solid #474a58;border-radius:6px;padding:4px 6px";
 
@@ -136,4 +143,5 @@ const wire =
     });
   };
 
+/** @hime5 utsushimi.obs.obs */
 export const Obs = { wire };

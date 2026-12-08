@@ -19,6 +19,7 @@ export type DesignBlock = typeof DesignBlockSchema.Type;
 
 export type Design = typeof DesignSchema.Type;
 
+/** @hime5 nembrook.design.base-layer */
 const BASE_LAYER = 0;
 
 const byAt = Order.mapInput(Order.Number, (block: DesignBlock) => block.at);
@@ -37,6 +38,7 @@ export const guestsOf = (design: Design): readonly DesignBlock[] =>
     (blocks) => Arr.sort(blocks, byAt),
   );
 
+/** @hime5 nembrook.design.one */
 const ONE = 1;
 
 export const hotBars = (design: Design): ReadonlySet<number> =>

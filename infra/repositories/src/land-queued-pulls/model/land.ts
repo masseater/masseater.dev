@@ -12,8 +12,13 @@ import { resolveBatch } from "#/land-queued-pulls/model/resolve-batch.ts";
 
 type Round = Readonly<{ progress: Progress; open: readonly PullRequest[] }>;
 
+/** @hime5 repositories.land.max-rounds */
 const MAX_ROUNDS = 10;
+
+/** @hime5 repositories.land.none */
 const NONE = 0;
+
+/** @hime5 repositories.land.unchecked */
 const UNCHECKED =
   "no required check ran on its head, so the checks that the default branch requires now never reported";
 

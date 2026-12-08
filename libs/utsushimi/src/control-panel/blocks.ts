@@ -24,4 +24,5 @@ const build =
     Placement.wire(parts)(root);
   };
 
+/** @hime5 utsushimi.blocks.blocks */
 export const Blocks = { build };

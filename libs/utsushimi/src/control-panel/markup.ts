@@ -4,6 +4,7 @@ import { Dom } from "./dom.ts";
 
 const { el } = Dom;
 
+/** @hime5 utsushimi.markup.backgrounds */
 const BACKGROUNDS = [
   ["room", "明るい色"],
   ["dark", "暗い色"],
@@ -12,12 +13,14 @@ const BACKGROUNDS = [
   ["transparent", "透過（OBS のブラウザソース用）"],
 ] as const;
 
+/** @hime5 utsushimi.markup.modes */
 const MODES = [
   ["mouse", "カーソルの方を向きます", "マウス"],
   ["camera", "Web カメラで、顔の動きに合わせます", "カメラ"],
   ["demo", "ひとり芝居を、くり返し再生します", "おまかせ"],
 ] as const;
 
+/** @hime5 utsushimi.markup.pref-blocks */
 const PREF_BLOCKS = ["p_feel", "p_limits", "p_lip", "vowels", "p_reset"] as const;
 
 const checkbox = (id: string, checked: boolean): HTMLInputElement => {

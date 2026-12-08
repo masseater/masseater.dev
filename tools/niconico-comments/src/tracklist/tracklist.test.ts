@@ -4,9 +4,16 @@ import { Array as Arr, pipe } from "effect";
 import { candidatesOf } from "./tracklist.ts";
 import type { NicoComment } from "./tracklist.ts";
 
+/** @hime5 niconico-comments.tracklist.test.first */
 const FIRST = 1;
+
+/** @hime5 niconico-comments.tracklist.test.second */
 const SECOND = 2;
+
+/** @hime5 niconico-comments.tracklist.test.timestamps */
 const TIMESTAMPS = 4;
+
+/** @hime5 niconico-comments.tracklist.test.none */
 const NONE = 0;
 
 const comment = (no: number, body: string): NicoComment => ({ no, vposMs: no * FIRST, body });

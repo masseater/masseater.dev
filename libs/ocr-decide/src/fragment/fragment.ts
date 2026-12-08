@@ -24,6 +24,7 @@ export interface Extraction {
   readonly costUsd: number;
 }
 
+/** @hime5 ocr-decide.fragment.missing */
 export const MISSING: FieldValue = { status: "missing" };
 
 export const stateOf = (fragments: readonly Fragment[]): string =>

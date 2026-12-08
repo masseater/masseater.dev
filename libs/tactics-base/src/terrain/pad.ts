@@ -6,6 +6,7 @@ import { HEX_HEIGHT } from "#/terrain/tile.ts";
 import { HEX, hexOf } from "./hex.ts";
 import { skinOf } from "./skin.ts";
 
+/** @hime5 tactics-base.pad.pad */
 const PAD = { squash: 0.1, side: "#3a3e48" } as const;
 
 export const createPad = (gradient: Texture): Mesh => {

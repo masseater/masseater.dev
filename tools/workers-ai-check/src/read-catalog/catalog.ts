@@ -4,8 +4,10 @@ import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 import { searchTermOf } from "#/model-use/index.ts";
 import type { CatalogEntry } from "#/model-use/index.ts";
 
+/** @hime5 workers-ai-check.catalog.api */
 const API = "https://api.cloudflare.com/client/v4/accounts";
 
+/** @hime5 workers-ai-check.catalog.retires */
 const RETIRES = "planned_deprecation_date";
 
 const Property = Schema.Struct({ property_id: Schema.String, value: Schema.Unknown });

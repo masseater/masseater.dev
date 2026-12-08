@@ -4,17 +4,40 @@ import { clamp } from "#/math.ts";
 import type { Span } from "#/math.ts";
 import type { Note, NoteEvent, Session, Track } from "#/song/index.ts";
 
+/** @hime5 daw-view.roll-layout.top */
 const TOP = 20;
+
+/** @hime5 daw-view.roll-layout.least-area */
 const LEAST_AREA = 40;
+
+/** @hime5 daw-view.roll-layout.least-keys */
 const LEAST_KEYS = 13;
+
+/** @hime5 daw-view.roll-layout.row */
 const ROW = { share: 0.42, least: 6, most: 13, alone: 28 } as const;
+
+/** @hime5 daw-view.roll-layout.gap */
 const GAP = 4;
+
+/** @hime5 daw-view.roll-layout.none */
 const NONE = 0;
+
+/** @hime5 daw-view.roll-layout.one */
 const ONE = 1;
+
+/** @hime5 daw-view.roll-layout.half */
 const HALF = 0.5;
+
+/** @hime5 daw-view.roll-layout.narrow */
 const NARROW = 560;
+
+/** @hime5 daw-view.roll-layout.keyboard */
 const KEYBOARD = { narrow: 50, wide: 62 } as const;
+
+/** @hime5 daw-view.roll-layout.least-scale */
 const LEAST_SCALE = 8;
+
+/** @hime5 daw-view.roll-layout.flat */
 const FLAT = 1e-9;
 
 export interface Keys extends Span {

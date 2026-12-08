@@ -42,8 +42,10 @@ export interface Surfaces {
   readonly shell: Shells;
 }
 
+/** @hime5 utsushimi.surfaces.edge-band */
 export const EDGE_BAND = 44;
 
+/** @hime5 utsushimi.surfaces.skin */
 const SKIN = {
   minRadius: 6,
   edgeDepth: 0.8,
@@ -57,10 +59,13 @@ const SKIN = {
   shadeDepth: 0.85,
 };
 
+/** @hime5 utsushimi.surfaces.crown */
 const CROWN = { at: 300, span: 262, floor: 0.04, risingFrom: 40, risingTo: 420, bulge: 0.1 };
 
+/** @hime5 utsushimi.surfaces.clump */
 const CLUMP = { from: 40, to: 620, bulge: 0.08 };
 
+/** @hime5 utsushimi.surfaces.hat */
 const HAT = {
   radius: 960,
   flatDepth: 0.5,
@@ -126,6 +131,7 @@ const crownRadius =
     return radius;
   };
 
+/** @hime5 utsushimi.surfaces.flat */
 const flat = {
   edge: constant(ZERO),
   pitchEdge: Option.none(),
@@ -196,6 +202,7 @@ const plainHat = (head: Head): Surface => ({
   bulge: constant(HAT.bulge),
 });
 
+/** @hime5 utsushimi.surfaces.hat-path */
 const HAT_PATH = "頭/帽子";
 
 const hatOf = (head: Head, spec: AvatarSpec): Surface =>
@@ -209,6 +216,7 @@ const hatOf = (head: Head, spec: AvatarSpec): Surface =>
     }),
   );
 
+/** @hime5 utsushimi.surfaces.shells */
 const SHELLS = {
   bangs: { radius: 440, center: 1.1, depth: 1 },
   side: { radius: 508, center: 1.1, depth: 0.2 },
@@ -218,6 +226,7 @@ const SHELLS = {
   bun: { radius: 508, center: -0.25, depth: 1 },
 };
 
+/** @hime5 utsushimi.surfaces.clumps */
 const CLUMPS = {
   front: { radius: 640, from: 0.55, to: 0.9 },
   back: { radius: 680, from: -0.22, to: -0.46 },
@@ -246,4 +255,5 @@ const makeSurfaces = (head: Head, spec: AvatarSpec): Surfaces => {
   };
 };
 
+/** @hime5 utsushimi.surfaces.surface-set */
 export const SurfaceSet = { make: makeSurfaces };

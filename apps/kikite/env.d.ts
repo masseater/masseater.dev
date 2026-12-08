@@ -1,4 +1,4 @@
-import type { Interviewer } from "./src/app/kikite.ts";
+import type { Interviewer } from "./src/kikite.ts";
 
 declare module "cloudflare:workers" {
   namespace Cloudflare {

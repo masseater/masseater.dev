@@ -41,6 +41,7 @@ export interface Layout {
   readonly diffKeys: readonly string[];
 }
 
+/** @hime5 utsushimi.layout.layout */
 const LAYOUT = {
   diff: "表情差分",
   eyeKey: "目キー_",
@@ -51,6 +52,7 @@ const LAYOUT = {
   noLash: 0,
 };
 
+/** @hime5 utsushimi.layout.iris-after */
 const IRIS_AFTER: Readonly<Record<string, Selector>> = {
   ハイライト1R: EYE_R,
   ハイライト1L: EYE_L,
@@ -210,4 +212,5 @@ const compose = (builder: Builder): Layout => {
   return composer.finish();
 };
 
+/** @hime5 utsushimi.layout.layouts */
 export const Layouts = { compose, masksOf };

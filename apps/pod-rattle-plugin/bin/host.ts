@@ -1,3 +1,3 @@
-import { runHost } from "#/app/host-command.ts";
+import { runHost } from "#/host-command.ts";
 
 runHost();

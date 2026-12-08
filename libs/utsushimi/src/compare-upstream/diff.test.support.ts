@@ -16,11 +16,19 @@ export interface FramePair {
   readonly right: Frame;
 }
 
+/** @hime5 utsushimi.diff.test.support.channels */
 const CHANNELS = 4;
+
+/** @hime5 utsushimi.diff.test.support.alpha */
 const ALPHA = 3;
+
+/** @hime5 utsushimi.diff.test.support.none */
 const NONE = 0;
+
+/** @hime5 utsushimi.diff.test.support.step */
 const STEP = 1;
 
+/** @hime5 utsushimi.diff.test.support.pixel-tolerance */
 export const PIXEL_TOLERANCE = 12;
 
 const painted = (data: Uint8ClampedArray, offset: number): boolean =>
@@ -50,6 +58,7 @@ interface Tally {
   readonly maxDelta: number;
 }
 
+/** @hime5 utsushimi.diff.test.support.empty */
 const EMPTY: Tally = { covered: NONE, mismatched: NONE, maxDelta: NONE };
 
 const tallyAt = (pair: FramePair, tally: Tally, offset: number): Tally => {

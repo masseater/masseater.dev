@@ -30,7 +30,10 @@ export type Flow = Readonly<{
   checkReruns: number;
 }>;
 
+/** @hime5 work-metrics.flow.second */
 const SECOND = 1000;
+
+/** @hime5 work-metrics.flow.none */
 const NONE = 0;
 
 const seconds = (millis: number): number => Math.round(Math.max(millis, NONE) / SECOND);

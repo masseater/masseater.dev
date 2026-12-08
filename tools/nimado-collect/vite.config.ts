@@ -1,6 +1,7 @@
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
+/** @hime5 nimado-collect.vite.config.state */
 const STATE = "--state .persist";
 
 export default defineConfig({

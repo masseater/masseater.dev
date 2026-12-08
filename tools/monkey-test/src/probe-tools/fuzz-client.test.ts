@@ -6,10 +6,19 @@ import { expect } from "vite-plus/test";
 
 import { fuzzClient } from "./fuzz-client.ts";
 
+/** @hime5 monkey-test.probe-tools.fuzz-client.test.seed */
 const SEED = 20_000;
+
+/** @hime5 monkey-test.probe-tools.fuzz-client.test.timeout-milliseconds */
 const TIMEOUT_MILLISECONDS = 300;
+
+/** @hime5 monkey-test.probe-tools.fuzz-client.test.late-milliseconds */
 const LATE_MILLISECONDS = 3000;
+
+/** @hime5 monkey-test.probe-tools.fuzz-client.test.late */
 const LATE = Duration.millis(LATE_MILLISECONDS);
+
+/** @hime5 monkey-test.probe-tools.fuzz-client.test.no-calls */
 const NO_CALLS = 0;
 
 const Query = pipe(
@@ -18,15 +27,20 @@ const Query = pipe(
   Schema.toStandardJSONSchemaV1,
 );
 
+/** @hime5 monkey-test.probe-tools.fuzz-client.test.read */
 const READ = { readOnlyHint: true };
+
+/** @hime5 monkey-test.probe-tools.fuzz-client.test.write */
 const WRITE = { readOnlyHint: false, destructiveHint: true };
 
+/** @hime5 monkey-test.probe-tools.fuzz-client.test.server-calls */
 const serverCalls = { writer: 0 };
 
 const text = (value: string): { content: { type: "text"; text: string }[] } => ({
   content: [{ type: "text", text: value }],
 });
 
+/** @hime5 monkey-test.probe-tools.fuzz-client.test.late-reply */
 const late = Effect.sleep(LATE).pipe(Effect.as(text("late")));
 
 const build = (): McpServer => {

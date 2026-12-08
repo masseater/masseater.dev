@@ -7,6 +7,7 @@ import type { TransformResult } from "ts-content-mapper";
 import { parseRpp, outlineSong, segmentsOf } from "#/song/index.ts";
 import type { Param } from "#/song/index.ts";
 
+/** @hime5 rpp-kit.transform.never-song */
 const NEVER_SONG = "export declare const song: never;\n";
 
 const missingFiles = Effect.fn("missingFiles")(function* missingFiles(
@@ -43,6 +44,7 @@ const transformRpp = Effect.fn("transformRpp")(function* transformRpp(request: R
   });
 });
 
+/** @hime5 rpp-kit.transform.runtime */
 const runtime = ManagedRuntime.make(nodeServices);
 
 export const transform = (request: Request): Promise<TransformResult> =>

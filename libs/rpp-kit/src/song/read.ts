@@ -53,6 +53,7 @@ const allNamed = <Element extends Named>(
     Arr.filter((element) => element.name === name),
   );
 
+/** @hime5 rpp-kit.read.arity */
 const ARITY = 2;
 
 export const trackNamed: {

@@ -6,16 +6,37 @@ import { centerOf } from "#/daw-view/roll-layout.ts";
 import type { Keys, RollLayout } from "#/daw-view/roll-layout.ts";
 import { STEPS_PER_BEAT, isBlackKey, pitchClass, pitchName } from "#/song/index.ts";
 
+/** @hime5 daw-view.roll-grid.detail */
 const DETAIL = { sixteenths: 110, beats: 36, numbers: 28, roots: 60, beatLabels: 200 } as const;
+
+/** @hime5 daw-view.roll-grid.alpha */
 const ALPHA = { beat: 0.7, bar: 0.55 } as const;
+
+/** @hime5 daw-view.roll-grid.header */
 const HEADER = { font: 9, pad: 4, baseline: 10.5 } as const;
+
+/** @hime5 daw-view.roll-grid.phrase */
 const PHRASE = 4;
+
+/** @hime5 daw-view.roll-grid.separator */
 const SEPARATOR = 3;
+
+/** @hime5 daw-view.roll-grid.c-class */
 const C_CLASS = 0;
+
+/** @hime5 daw-view.roll-grid.none */
 const NONE = 0;
+
+/** @hime5 daw-view.roll-grid.one */
 const ONE = 1;
+
+/** @hime5 daw-view.roll-grid.two */
 const TWO = 2;
+
+/** @hime5 daw-view.roll-grid.opaque */
 const OPAQUE = 1;
+
+/** @hime5 daw-view.roll-grid.hairline */
 const HAIRLINE = 1;
 
 export interface Roll {

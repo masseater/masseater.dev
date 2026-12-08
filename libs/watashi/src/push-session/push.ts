@@ -53,8 +53,13 @@ export type PushServices = FileSystem.FileSystem | Path.Path | HttpClient.HttpCl
 
 type Progress = PushResult & Readonly<{ conflicts: number }>;
 
+/** @hime5 watashi.push.max-conflicts */
 const MAX_CONFLICTS = 3;
+
+/** @hime5 watashi.push.none */
 const NONE = 0;
+
+/** @hime5 watashi.push.one */
 const ONE = 1;
 
 const keyOf = ({ kind, session, file }: PushTarget): FileParams => ({ kind, session, file });

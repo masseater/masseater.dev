@@ -17,9 +17,13 @@ import {
 import { LinkForm } from "./link-form.ts";
 import { SongTable } from "./song-table.ts";
 
+/** @hime5 nembrook.songs-page.kind */
 const KIND = "add-song";
+
+/** @hime5 nembrook.songs-page.bars */
 const BARS = { hot: 8, heat: 4 } as const;
 
+/** @hime5 nembrook.songs-page.songs-page-def */
 const SongsPageDef = Html.component({
   name: "SongsPage",
   props: SongsPageProps,

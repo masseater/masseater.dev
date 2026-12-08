@@ -11,13 +11,16 @@ import { benchLayer } from "#/runtime.ts";
 import { metric, usage } from "#/score-decisions/index.ts";
 import { benchPath, dataPath, modelSlug, readJsonl, readText, writeJson } from "#/store.ts";
 
+/** @hime5 decision-bench-runner.run-command.concurrency */
 const CONCURRENCY = 4;
 
+/** @hime5 decision-bench-runner.run-command.tasks */
 const TASKS = [
   { id: "jnli", label: "JNLI 含意関係", format: "choice", metric: "macro-f1" },
   { id: "rules", label: "業務ルール判定", format: "noul", metric: "balanced-accuracy" },
 ] as const;
 
+/** @hime5 decision-bench-runner.run-command.models */
 const MODELS = [
   { provider: "openrouter", id: "typesafe/jev-1.13", label: "Jev 1.13", choiceVia: "choice" },
   { provider: "openrouter", id: "respan/span-01-lite", label: "span-01 lite", choiceVia: "noul" },

@@ -9,10 +9,16 @@ import {
   grantPolicies,
 } from "./credential-grants.ts";
 
+/** @hime5 repositories.credential-grants.test.cloudflare-id */
 const CLOUDFLARE_ID = "0123456789abcdef0123456789abcdef";
+
+/** @hime5 repositories.credential-grants.test.text-binding-limit */
 const TEXT_BINDING_LIMIT = 5120;
 
+/** @hime5 repositories.credential-grants.test.account-resource */
 const ACCOUNT_RESOURCE = "com.cloudflare.api.account.account";
+
+/** @hime5 repositories.credential-grants.test.scopes */
 const SCOPES: readonly string[] = [ACCOUNT_RESOURCE, "com.cloudflare.api.account.zone.zone"];
 
 const resourceKeys = Arr.flatMap(
@@ -62,10 +68,13 @@ test("every grant resolves to account and zone policies with known permission gr
   ).toBe(true);
 });
 
+/** @hime5 repositories.credential-grants.test.production */
 const PRODUCTION = "1411948414/production";
 
+/** @hime5 repositories.credential-grants.test.rule-group-names */
 const RULE_GROUP_NAMES: readonly string[] = ["Account Rulesets Write", "Account Rule Lists Write"];
 
+/** @hime5 repositories.credential-grants.test.rule-group-ids */
 const RULE_GROUP_IDS = pipe(
   PERMISSION_GROUPS,
   Arr.filter(({ name }) => Arr.contains(RULE_GROUP_NAMES, name)),
@@ -92,6 +101,7 @@ test("本番のスタックを当てる環境は access の権限グループだ
   expect(RULE_GROUP_IDS).toHaveLength(RULE_GROUP_NAMES.length);
 });
 
+/** @hime5 repositories.credential-grants.test.app-permissions */
 const APP_PERMISSIONS: Readonly<Record<string, string>> = GITHUB_APP_PERMISSIONS;
 
 test("every GitHub grant stays within the permissions the GitHub App asks for", () => {

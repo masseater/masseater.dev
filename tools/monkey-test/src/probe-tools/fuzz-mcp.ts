@@ -5,6 +5,7 @@ import { connectMcp } from "#/probe-tools/connect-mcp.ts";
 import { findMcpHosts } from "#/probe-tools/find-mcp-hosts.ts";
 import { fuzzClient } from "#/probe-tools/fuzz-client.ts";
 
+/** @hime5 monkey-test.fuzz-mcp.call-timeout-seconds */
 const CALL_TIMEOUT_SECONDS = 30;
 
 const fuzzedHost = (

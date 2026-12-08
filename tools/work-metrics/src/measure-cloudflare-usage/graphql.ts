@@ -7,7 +7,10 @@ import type { Group } from "#/measure-cloudflare-usage/usage.ts";
 
 import { resourceNames } from "./names.ts";
 
+/** @hime5 work-metrics.graphql.graphql-url */
 const GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql";
+
+/** @hime5 work-metrics.graphql.row-limit */
 const ROW_LIMIT = 10_000;
 
 const aliasOf = (index: number): string => `m${String(index)}`;
@@ -15,6 +18,7 @@ const aliasOf = (index: number): string => `m${String(index)}`;
 const fieldOf = (meter: Meter, index: number): string =>
   `${aliasOf(index)}: ${meter.dataset}(limit: ${String(ROW_LIMIT)}, filter: { date_geq: $since, date_leq: $until }) { sum { value: ${meter.metric} } dimensions { key: ${meter.dimension} } }`;
 
+/** @hime5 work-metrics.graphql.query */
 const QUERY = `query ($account: string!, $since: Date!, $until: Date!) {
   viewer { accounts(filter: { accountTag: $account }) {
     ${pipe(METERS, Arr.map(fieldOf), Arr.join("\n    "))}
@@ -32,10 +36,12 @@ const Viewer = Schema.Struct({ accounts: Schema.Array(Account) });
 
 const Result = Schema.Struct({ data: Schema.NullOr(Schema.Struct({ viewer: Viewer })) });
 
+/** @hime5 work-metrics.graphql.account */
 const account = Config.String("CLOUDFLARE_ACCOUNT_ID").pipe(
   Config.orElse(() => Config.String("CF_PERSONAL_ACCOUNT_ID")),
 );
 
+/** @hime5 work-metrics.graphql.token */
 const token = Config.Redacted("CLOUDFLARE_API_TOKEN").pipe(
   Config.orElse(() => Config.Redacted("CF_PERSONAL_API_TOKEN")),
 );

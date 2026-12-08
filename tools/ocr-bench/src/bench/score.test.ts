@@ -2,10 +2,13 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { accuracyOf, charF1Of } from "./score.ts";
 
+/** @hime5 ocr-bench.score.test.all */
 const ALL = 1;
 
+/** @hime5 ocr-bench.score.test.none */
 const NONE = 0;
 
+/** @hime5 ocr-bench.score.test.half */
 const HALF = 0.5;
 
 describe("accuracyOf", () => {

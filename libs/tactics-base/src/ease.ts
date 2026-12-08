@@ -2,7 +2,10 @@ import { MathUtils } from "three";
 
 export type Fade = Readonly<{ full: number; half: number }>;
 
+/** @hime5 tactics-base.ease.quarters */
 const QUARTERS = 4;
+
+/** @hime5 tactics-base.ease.level */
 const LEVEL = { none: 0, half: 0.5, full: 1 } as const;
 
 export const notched = (value: number, notches: number): number =>

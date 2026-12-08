@@ -5,6 +5,7 @@ import { midiNotes } from "./midi.ts";
 import type { MidiClip } from "./midi.ts";
 import { parseRpp } from "./parse.ts";
 
+/** @hime5 rpp-kit.midi.test.mixed-source */
 const MIXED_SOURCE = `<SOURCE MIDI
   HASDATA 1 960 QN
   E 0 90 3c 64
@@ -22,6 +23,7 @@ const MIXED_SOURCE = `<SOURCE MIDI
 >
 `;
 
+/** @hime5 rpp-kit.midi.test.muted-off-source */
 const MUTED_OFF_SOURCE = `<SOURCE MIDI
   HASDATA 1 960 QN
   E 0 90 3c 64
@@ -55,10 +57,13 @@ test("ミュートしたノートオフは、鳴っているノートを閉じ�
   });
 });
 
+/** @hime5 rpp-kit.midi.test.long-clip-notes */
 const LONG_CLIP_NOTES = 50_000;
 
+/** @hime5 rpp-kit.midi.test.long-clip-timeout-ms */
 const LONG_CLIP_TIMEOUT_MS = 20_000;
 
+/** @hime5 rpp-kit.midi.test.long-clip-source */
 const longClipSource = `<SOURCE MIDI
   HASDATA 1 960 QN
 ${Arr.join(

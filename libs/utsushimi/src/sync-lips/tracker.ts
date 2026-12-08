@@ -8,6 +8,7 @@ import type { Analysis } from "./analyse.ts";
 import { FORMANT_CENTERS } from "./vowels.ts";
 import type { Formants, LipSettings } from "./vowels.ts";
 
+/** @hime5 utsushimi.tracker.track */
 const TRACK = {
   levelSpan: 9,
   breath: 3000,

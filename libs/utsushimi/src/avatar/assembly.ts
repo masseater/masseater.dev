@@ -115,4 +115,5 @@ const assemble = (setup: AssemblySetup): Option.Option<Assembly> => {
   );
 };
 
+/** @hime5 utsushimi.assembly.assemblies */
 export const Assemblies = { assemble };

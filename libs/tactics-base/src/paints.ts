@@ -8,6 +8,7 @@ export type Paints = Readonly<{
   window: MeshBasicMaterial;
 }>;
 
+/** @hime5 tactics-base.paints.shades */
 const SHADES = { dark: 70, mid: 150, lit: 255, count: 3, rows: 1 } as const;
 
 const gradientOf = (): DataTexture => {

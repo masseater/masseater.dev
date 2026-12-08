@@ -17,8 +17,13 @@ import type { Mixing } from "./mixing.ts";
 import { PAUSED, idle, offsetIn, positionOf, waitingIn } from "./playback.ts";
 import type { Output, Playback, Player } from "./playback.ts";
 
+/** @hime5 daw-view.transport.lead */
 const LEAD = 0.03;
+
+/** @hime5 daw-view.transport.tail */
 const TAIL = 0.05;
+
+/** @hime5 daw-view.transport.start */
 const START = 0;
 
 export interface TransportOptions {

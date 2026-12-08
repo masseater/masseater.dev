@@ -6,6 +6,7 @@ import { Console, Effect } from "effect";
 import { OWNER } from "#/credential/index.ts";
 import { requestedRepositories } from "#/manage-repositories/index.ts";
 
+/** @hime5 repositories.delete-repositories-command.delete-repositories */
 const deleteRepositories = Effect.gen(function* deleteRepositories() {
   const repositories = yield* requestedRepositories("REPOSITORIES");
   yield* Effect.forEach(

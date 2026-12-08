@@ -1,6 +1,7 @@
 import { Array as Arr, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
 
 import { KEPT_QUERY } from "#/config/index.ts";
+import { LIVE_MODES } from "#/drive-avatar/index.ts";
 import type { Mode } from "#/drive-avatar/index.ts";
 import type { Table } from "#/keep-settings/index.ts";
 import { EYE_TUNE_TABLE, PARAM_TABLE, TUNE_TABLE } from "#/rig/index.ts";
@@ -36,11 +37,14 @@ export interface ViewerQuery {
   };
 }
 
+/** @hime5 utsushimi.query.default */
 const DEFAULT = { model: "kurage02", assets: "/", mode: "mouse" } as const;
 const SetSchema = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
 
+/** @hime5 utsushimi.query.unsafe-name */
 const UNSAFE_NAME = /[^\w-]/gu;
-const LIVE_MODES: readonly Mode[] = ["mouse", "demo", "camera"];
+
+/** @hime5 utsushimi.query.pointer-rest */
 const POINTER_REST = 0;
 
 const textOf = (query: URLSearchParams, key: string): Option.Option<string> =>
@@ -145,4 +149,5 @@ const parseQuery = (search: string): ViewerQuery => {
   };
 };
 
+/** @hime5 utsushimi.query.query */
 export const Query = { parse: parseQuery };

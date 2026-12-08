@@ -7,30 +7,43 @@ import type { Item, NoulItem } from "#/item/index.ts";
 import { askThrice, splitOf, tally, writeLabeled } from "#/label-items/index.ts";
 import { Opus, benchLayer } from "#/runtime.ts";
 
+/** @hime5 decision-bench-runner.build-rules-command.task */
 const TASK: TaskId = "rules";
 
+/** @hime5 decision-bench-runner.build-rules-command.pairs-per-round */
 const PAIRS_PER_ROUND = 5;
 
+/** @hime5 decision-bench-runner.build-rules-command.concurrency */
 const CONCURRENCY = 12;
 
+/** @hime5 decision-bench-runner.build-rules-command.min-articles */
 const MIN_ARTICLES = 8;
 
+/** @hime5 decision-bench-runner.build-rules-command.max-articles */
 const MAX_ARTICLES = 12;
 
+/** @hime5 decision-bench-runner.build-rules-command.max-regulation-chars */
 const MAX_REGULATION_CHARS = 1500;
 
+/** @hime5 decision-bench-runner.build-rules-command.first-article */
 const FIRST_ARTICLE = 1;
 
+/** @hime5 decision-bench-runner.build-rules-command.no-earlier */
 const NO_EARLIER = 0;
 
+/** @hime5 decision-bench-runner.build-rules-command.first-round */
 const FIRST_ROUND = 0;
 
+/** @hime5 decision-bench-runner.build-rules-command.second-round */
 const SECOND_ROUND = 1;
 
+/** @hime5 decision-bench-runner.build-rules-command.source */
 const SOURCE = "Claude Opus 5.5 で生成した架空の社内規程と事例";
 
+/** @hime5 decision-bench-runner.build-rules-command.license */
 const LICENSE = "CC BY-SA 4.0";
 
+/** @hime5 decision-bench-runner.build-rules-command.generator-system */
 const GENERATOR_SYSTEM =
   "あなたは日本企業の社内規程と、その運用で起きる判断事例を作る作成者です。指定の形式で返してください。";
 
@@ -48,6 +61,7 @@ const CasesSchema = Schema.Struct({
   ),
 });
 
+/** @hime5 decision-bench-runner.build-rules-command.regulation-schema */
 const regulationSchema = {
   type: "object",
   properties: {
@@ -75,6 +89,7 @@ const situationSchema = (answer: string): object => ({
   description: `問いの答えが「${answer}」になる、社員や部署が実際に取った行動の事例（2〜5文）`,
 });
 
+/** @hime5 decision-bench-runner.build-rules-command.cases-schema */
 const casesSchema = {
   type: "object",
   properties: {

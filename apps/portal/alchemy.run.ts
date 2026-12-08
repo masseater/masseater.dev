@@ -14,11 +14,12 @@ import type {
 import { Stack } from "alchemy";
 import { Effect } from "effect";
 
-import { APP_NAME, PREFIX, requireAppPrefix } from "./src/shared/config/app-name.ts";
-import { SITE_HOST } from "./src/shared/config/site.ts";
+import { APP_NAME, PREFIX, requireAppPrefix, SITE_HOST } from "./src/config/index.ts";
 
+/** @hime5 portal.alchemy.run.prod */
 const PROD = "prod";
 
+/** @hime5 portal.alchemy.run.upstreams */
 const upstreams = Effect.gen(function* upstreams() {
   const holder = yield* ownerStack;
   const personal = yield* Workers.Worker.ref("Decks", holder);
@@ -56,6 +57,7 @@ const upstreams = Effect.gen(function* upstreams() {
   };
 });
 
+/** @hime5 portal.alchemy.run.web */
 const web = Effect.gen(function* web() {
   const access = yield* ownerAccess({
     id: "PortalAccess",

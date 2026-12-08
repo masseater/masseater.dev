@@ -9,9 +9,16 @@ import { ReleasePageMessage, releasePlayId } from "#/release/messages.ts";
 import type { Markup, ReleaseMessage } from "#/release/messages.ts";
 import { hasChecks } from "#/release/releases.ts";
 
+/** @hime5 nembrook.release-table.heads */
 const HEADS = ["版", "書き出し", "通った検査", "音量"] as const;
+
+/** @hime5 nembrook.release-table.actions */
 const ACTIONS = "操作";
+
+/** @hime5 nembrook.release-table.compare */
 const COMPARE = "原曲と見比べる";
+
+/** @hime5 nembrook.release-table.secure */
 const SECURE = "https://";
 
 /** @stability experimental */

@@ -3,16 +3,26 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { UNMIXED, audible, heardMixers, mixingOf, toggled } from "./mixing.ts";
 
+/** @hime5 daw-view.mixing.test.quiet */
 const QUIET = -6;
+
+/** @hime5 daw-view.mixing.test.left */
 const LEFT = -0.5;
+
+/** @hime5 daw-view.mixing.test.keys */
 const KEYS = 2;
 
+/** @hime5 daw-view.mixing.test.mixing */
 const mixing = mixingOf({ KEYS: { volumeDecibels: QUIET, pan: LEFT, muted: false } })([
   "DRUMS",
   "BASS",
   "KEYS",
 ]);
+
+/** @hime5 daw-view.mixing.test.muted */
 const muted = toggled({ name: "BASS", flip: "mute" })(mixing);
+
+/** @hime5 daw-view.mixing.test.soloed */
 const soloed = toggled({ name: "KEYS", flip: "solo" })(muted);
 
 const silenced = (state: typeof mixing): readonly boolean[] =>

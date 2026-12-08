@@ -3,10 +3,19 @@ import { expect, test } from "vite-plus/test";
 import { ruleCosts } from "./rules.ts";
 import type { RuleSpan } from "./rules.ts";
 
+/** @hime5 work-metrics.rules.test.milli */
 const MILLI = 1_000_000;
+
+/** @hime5 work-metrics.rules.test.start */
 const START = MILLI;
+
+/** @hime5 work-metrics.rules.test.two-millis */
 const TWO_MILLIS = 2;
+
+/** @hime5 work-metrics.rules.test.four-millis */
 const FOUR_MILLIS = 4;
+
+/** @hime5 work-metrics.rules.test.one-milli */
 const ONE_MILLI = 1;
 
 const spanOf = (rule: string, millis: number): RuleSpan => ({
@@ -16,6 +25,7 @@ const spanOf = (rule: string, millis: number): RuleSpan => ({
   attributes: { "y8.rule.id": rule },
 });
 
+/** @hime5 work-metrics.rules.test.diagnostics */
 const diagnostics = {
   name: "lint.diagnostics",
   dataPoints: [

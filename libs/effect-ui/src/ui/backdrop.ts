@@ -12,16 +12,22 @@ import type { Html } from "effect/ui/html";
 
 import type { HtmlElement } from "#/element-types.ts";
 
+/** @hime5 effect-ui.backdrop.colors */
 const COLORS = Rec.values(backdropPalette);
 
+/** @hime5 effect-ui.backdrop.max-pixel-count */
 const MAX_PIXEL_COUNT = 230_400;
 
+/** @hime5 effect-ui.backdrop.speed */
 const SPEED = 0.2;
 
+/** @hime5 effect-ui.backdrop.first-frame */
 const FIRST_FRAME = 0;
 
+/** @hime5 effect-ui.backdrop.min-pixel-ratio */
 const MIN_PIXEL_RATIO = 1;
 
+/** @hime5 effect-ui.backdrop.uniforms */
 const UNIFORMS = {
   u_colors: pipe(
     COLORS,
@@ -43,6 +49,7 @@ const UNIFORMS = {
   u_worldHeight: defaultObjectSizing.worldHeight,
 } as const;
 
+/** @hime5 effect-ui.backdrop.still-colors */
 const STILL_COLORS = {
   "--still-base": backdropPalette.base,
   "--still-sky": backdropPalette.sky,
@@ -76,6 +83,7 @@ const MeshGradient = Mount.makeStream("MeshGradient", {}, (node: HTMLElement) =>
   ),
 );
 
+/** @hime5 effect-ui.backdrop.mesh-gradient */
 const MESH_GRADIENT = MeshGradient();
 
 /** @stability experimental */

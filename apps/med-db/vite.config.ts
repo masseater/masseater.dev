@@ -10,9 +10,10 @@ import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 import type { UserConfig } from "vite-plus";
 
-import { catalogData } from "./src/app/vite/catalog-data.ts";
-import { SITE_ORIGIN } from "./src/shared/config/index.ts";
+import { SITE_ORIGIN } from "./src/config/index.ts";
+import { catalogData } from "./src/vite/index.ts";
 
+/** @hime5 med-db.vite.config.app-config */
 const appConfig: UserConfig = {
   msch: {
     fallow: {

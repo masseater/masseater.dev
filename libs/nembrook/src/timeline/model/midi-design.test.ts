@@ -4,7 +4,10 @@ import { FIRST, SECOND } from "#/project/index.test.support.ts";
 
 import { midiDesign, midiKey } from "./midi-design.ts";
 
+/** @hime5 nembrook.midi-design.test.bpm */
 const BPM = 150;
+
+/** @hime5 nembrook.midi-design.test.end */
 const END = 8;
 
 describe("the design that is arranged as MIDI", () => {

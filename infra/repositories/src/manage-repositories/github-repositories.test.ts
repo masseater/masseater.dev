@@ -7,10 +7,16 @@ import { afterAll, afterEach, beforeAll, expect, test, vi } from "vite-plus/test
 import { unarchive, updateRepository } from "./github-repositories.ts";
 import type { RepositorySettingsProps } from "./github-repositories.ts";
 
+/** @hime5 repositories.github-repositories.test.api */
 const API = "https://api.github.com";
+
+/** @hime5 repositories.github-repositories.test.repository */
 const REPOSITORY = "/repos/masseater/site";
+
+/** @hime5 repositories.github-repositories.test.no-content */
 const NO_CONTENT = 204;
 
+/** @hime5 repositories.github-repositories.test.public */
 const PUBLIC: RepositorySettingsProps = {
   owner: "masseater",
   name: "site",
@@ -23,6 +29,7 @@ const PUBLIC: RepositorySettingsProps = {
   issues: false,
 };
 
+/** @hime5 repositories.github-repositories.test.private */
 const PRIVATE: RepositorySettingsProps = {
   ...PUBLIC,
   secretScanning: false,
@@ -40,6 +47,7 @@ const Update = Schema.fromJsonString(
   }),
 );
 
+/** @hime5 repositories.github-repositories.test.network */
 const network = setupServer();
 
 beforeAll(() => {
@@ -160,10 +168,16 @@ test("only the repository that collects issues keeps the issue tracker", () =>
     }),
   ));
 
+/** @hime5 repositories.github-repositories.test.revived-id */
 const REVIVED_ID = 1;
+
+/** @hime5 repositories.github-repositories.test.resting-id */
 const RESTING_ID = 2;
+
+/** @hime5 repositories.github-repositories.test.active-id */
 const ACTIVE_ID = 3;
 
+/** @hime5 repositories.github-repositories.test.listed */
 const LISTED = {
   total_count: ACTIVE_ID,
   repositories: [

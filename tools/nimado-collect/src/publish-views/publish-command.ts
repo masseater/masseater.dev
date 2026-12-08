@@ -36,8 +36,13 @@ import { writeJson } from "#/files.ts";
 import { dayOf, measureSongs, shardsOf, tableOf } from "./publish.ts";
 import type { Measured, States } from "./publish.ts";
 
+/** @hime5 nimado-collect.publish-command.date-start */
 const DATE_START = 0;
+
+/** @hime5 nimado-collect.publish-command.date-length */
 const DATE_LENGTH = 10;
+
+/** @hime5 nimado-collect.publish-command.platforms */
 const PLATFORMS: readonly PlatformName[] = ["nico", "youtube"];
 
 export interface Output {

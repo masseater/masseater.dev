@@ -19,8 +19,13 @@ export type Skin = Readonly<{
   flat: readonly MeshToonMaterial[];
 }>;
 
+/** @hime5 tactics-base.skin.byte */
 const BYTE = 255;
+
+/** @hime5 tactics-base.skin.radix */
 const RADIX = 36;
+
+/** @hime5 tactics-base.skin.blank */
 const BLANK: readonly number[] = [];
 
 const inkOf = (shade: string): readonly number[] => {
@@ -64,6 +69,7 @@ const coated = (sheet: Sheet, gradientMap: Texture): MeshToonMaterial =>
 const plain = (sheet: Sheet, gradientMap: Texture): MeshToonMaterial =>
   new MeshToonMaterial({ color: sheet.flat, gradientMap });
 
+/** @hime5 tactics-base.skin.water-shade */
 export const waterShade = textures.water.top.flat;
 
 export const skinOf = (kind: TileKind, gradient: Texture): Skin => {

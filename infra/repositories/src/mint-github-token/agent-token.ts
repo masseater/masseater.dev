@@ -5,13 +5,16 @@ import type { PermissionLevel } from "#/credential/index.ts";
 
 export type AgentMode = PermissionLevel;
 
+/** @hime5 repositories.agent-token.agent-permissions */
 export const AGENT_PERMISSIONS = {
   read: { contents: "read", pull_requests: "read", metadata: "read" },
   write: { contents: "write", pull_requests: "write", metadata: "read" },
 } as const satisfies Readonly<Record<AgentMode, Readonly<Record<string, AgentMode>>>>;
 
+/** @hime5 repositories.agent-token.repository-name */
 const REPOSITORY_NAME = /^[\w.-]+$/u;
 
+/** @hime5 repositories.agent-token.repository-pattern */
 const RepositoryPattern = Schema.isPattern(REPOSITORY_NAME);
 
 export const AgentRequest = Schema.Struct({
@@ -31,6 +34,7 @@ export type AgentToken =
     }>
   | Readonly<{ status: "failed"; message: string }>;
 
+/** @hime5 repositories.agent-token.invalid-request */
 export const INVALID_REQUEST =
   'repository must be one repository name without the owner, such as "masseater.dev", and mode must be read or write';
 

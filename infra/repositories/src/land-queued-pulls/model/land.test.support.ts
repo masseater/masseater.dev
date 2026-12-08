@@ -8,9 +8,16 @@ import type { Outcome } from "./progress.ts";
 import { MAIN, pull } from "./pull-request.test.support.ts";
 import type { PullRequest } from "./pull-request.ts";
 
+/** @hime5 repositories.land.test.support.start */
 export const START = Date.parse("2026-11-27T00:10:00Z");
+
+/** @hime5 repositories.land.test.support.passed */
 export const PASSED = [{ name: "up-to-date", result: "SUCCESS", at: "2026-11-27T00:10:00Z" }];
+
+/** @hime5 repositories.land.test.support.required */
 export const REQUIRED: ReadonlySet<string> = new Set(["up-to-date"]);
+
+/** @hime5 repositories.land.test.support.context */
 const CONTEXT = { defaultBranch: MAIN, redMain: false, required: REQUIRED };
 
 export const ready = (number: number): PullRequest => ({ ...pull(number), checks: PASSED });
@@ -40,6 +47,7 @@ const retargeted = (entry: PullRequest, number: number): PullRequest => {
   return entry;
 };
 
+/** @hime5 repositories.land.test.support.fresh */
 const fresh: Effect.Effect<Calls> = Effect.all(
   {
     abandoned: Ref.make<readonly string[]>([]),
@@ -96,8 +104,10 @@ export type Options = Readonly<{
   forwardable: boolean;
 }>;
 
+/** @hime5 repositories.land.test.support.no-batch */
 const NO_BATCH = Option.none<Batch>();
 
+/** @hime5 repositories.land.test.support.defaults */
 const DEFAULTS: Options = {
   stale: new Map(),
   staleOnceMerged: new Map(),
@@ -106,6 +116,7 @@ const DEFAULTS: Options = {
   forwardable: true,
 };
 
+/** @hime5 repositories.land.test.support.batch-number */
 export const BATCH_NUMBER = 99;
 
 export type Built = Readonly<{ members: readonly PullRequest[]; checks: Batch["checks"] }>;
@@ -197,6 +208,7 @@ const fake = (
 
 export type Run = Readonly<{ outcome: Outcome; calls: Calls }>;
 
+/** @hime5 repositories.land.test.support.clock */
 const clock = TestClock.layer();
 
 export type Setup = Partial<Options> & Readonly<{ pulls: readonly PullRequest[] }>;

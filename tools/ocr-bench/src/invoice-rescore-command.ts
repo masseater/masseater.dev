@@ -3,6 +3,7 @@ import { Effect, Array as Arr, pipe } from "effect";
 
 import { outcomeOf, Results, resultsLayer } from "#/measure-documents/index.ts";
 
+/** @hime5 ocr-bench.invoice-rescore-command.rescore */
 const rescore = Effect.gen(function* rescore() {
   const results = yield* Results;
   const documents = yield* results.documents;

@@ -11,8 +11,10 @@ export type Surface = Readonly<{
 
 export type Observed = Readonly<{ inventory: Inventory; remembered: Surface }>;
 
+/** @hime5 exposure-check.surface.access-types */
 const ACCESS_TYPES: readonly string[] = ["self_hosted", "mcp_portal", "mcp"];
 
+/** @hime5 exposure-check.surface.wildcard */
 export const WILDCARD = "*.";
 
 export const hostOf = (destination: string): string =>

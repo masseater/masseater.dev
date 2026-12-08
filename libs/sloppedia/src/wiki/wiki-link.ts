@@ -5,6 +5,7 @@ import type { Html } from "effect/ui/html";
 
 import type { SloppediaConfig, Target } from "#/config/index.ts";
 
+/** @hime5 sloppedia.wiki-link.link-class */
 const LINK_CLASS = "text-wiki-link hover:underline";
 
 const hrefOf = (config: SloppediaConfig, target: Target): string =>

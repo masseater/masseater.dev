@@ -14,6 +14,7 @@ import type { WikiView } from "./wiki-view.ts";
 /** @stability experimental */
 export type Listed<Msg> = WikiView<Msg> & Readonly<{ articles: readonly Article[] }>;
 
+/** @hime5 sloppedia.boxes.list-class */
 const LIST_CLASS = "flex list-disc flex-col gap-1 ps-5 text-sm";
 
 const articleItems = <Msg>(

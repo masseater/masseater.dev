@@ -10,6 +10,7 @@ export const ReleasePageProps = Schema.Struct({ project: ProjectSchema });
 /** @stability experimental */
 export const ReleasePageModel = Schema.Struct({ selected: Schema.String });
 
+/** @hime5 nembrook.release.messages.id */
 const ID = { id: Schema.String } as const;
 
 /** @stability experimental */
@@ -25,6 +26,7 @@ export type ReleaseMessage = typeof ReleasePageMessage.Type;
 /** @stability experimental */
 export type Markup = Html.H<ReleaseMessage>;
 
+/** @hime5 nembrook.release.messages.release */
 export const RELEASE = "release";
 
 export const releasePlayId = (id: string): string => `rel:${id}`;

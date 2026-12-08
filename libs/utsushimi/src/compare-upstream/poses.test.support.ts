@@ -10,10 +10,16 @@ export interface Pose {
   readonly query: string;
 }
 
+/** @hime5 utsushimi.poses.test.support.last-direction */
 const LAST_DIRECTION = 8;
+
+/** @hime5 utsushimi.poses.test.support.static-seconds */
 const STATIC_SECONDS = 2;
+
+/** @hime5 utsushimi.poses.test.support.first-index */
 const FIRST_INDEX = 0;
 
+/** @hime5 utsushimi.poses.test.support.expressions */
 export const EXPRESSIONS = [
   "通常",
   "にこ",
@@ -39,9 +45,13 @@ export const EXPRESSIONS = [
   "てへ",
 ] as const;
 
+/** @hime5 utsushimi.poses.test.support.demo-middle */
 const DEMO_MIDDLE = 7.5;
+
+/** @hime5 utsushimi.poses.test.support.demo-late */
 const DEMO_LATE = 13;
 
+/** @hime5 utsushimi.poses.test.support.demo-seconds */
 export const DEMO_SECONDS = [STATIC_SECONDS, DEMO_MIDDLE, DEMO_LATE] as const;
 
 const staticPose = (id: string, query: string): Pose => ({
@@ -49,6 +59,7 @@ const staticPose = (id: string, query: string): Pose => ({
   query: `${query}&sim=${STATIC_SECONDS}`,
 });
 
+/** @hime5 utsushimi.poses.test.support.poses */
 export const POSES: readonly Pose[] = [
   ...pipe(
     Arr.range(FIRST_INDEX, LAST_DIRECTION),
@@ -69,6 +80,7 @@ export const POSES: readonly Pose[] = [
   ),
 ];
 
+/** @hime5 utsushimi.poses.test.support.common */
 const COMMON = "ui=0&bg=transparent";
 
 export interface Target {

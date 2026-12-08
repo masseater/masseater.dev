@@ -1,17 +1,42 @@
 import { Array as Arr, Effect, Random, Schema, String as Str, pipe } from "effect";
 
+/** @hime5 lap.span.id-parts */
 const ID_PARTS = 6;
+
+/** @hime5 lap.span.part-limit */
 const PART_LIMIT = 16_777_215;
+
+/** @hime5 lap.span.hex-width */
 const HEX_WIDTH = 6;
+
+/** @hime5 lap.span.trace-id-length */
 const TRACE_ID_LENGTH = 32;
+
+/** @hime5 lap.span.span-id-length */
 const SPAN_ID_LENGTH = 16;
+
+/** @hime5 lap.span.from */
 const FROM = 0;
+
+/** @hime5 lap.span.kind-internal */
 const KIND_INTERNAL = 1;
+
+/** @hime5 lap.span.status-ok */
 const STATUS_OK = 1;
+
+/** @hime5 lap.span.status-error */
 const STATUS_ERROR = 2;
+
+/** @hime5 lap.span.success */
 const SUCCESS = 0;
+
+/** @hime5 lap.span.nanos-per-milli */
 const NANOS_PER_MILLI = 1_000_000n;
+
+/** @hime5 lap.span.hex */
 const HEX = 16;
+
+/** @hime5 lap.span.command-separator */
 const COMMAND_SEPARATOR = " ";
 
 /** @internal */

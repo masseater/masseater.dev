@@ -9,13 +9,19 @@ export interface SpringShape {
   readonly lead: number;
 }
 
+/** @hime5 utsushimi.gaze.gaze-springs */
 export const GAZE_SPRINGS = {
   gazeX: { rate: 6.2, damping: 0.82, lead: 0.2 },
   gazeY: { rate: 5.8, damping: 0.84, lead: 0.16 },
 } as const satisfies Readonly<Record<string, SpringShape>>;
 
+/** @hime5 utsushimi.gaze.steps-per-second */
 const STEPS_PER_SECOND = 120;
+
+/** @hime5 utsushimi.gaze.substep */
 const SUBSTEP = ONE / STEPS_PER_SECOND;
+
+/** @hime5 utsushimi.gaze.gaze */
 const GAZE = { limit: 1.2, softest: 0.5 };
 
 export interface GazeStep {

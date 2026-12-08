@@ -1,9 +1,11 @@
 import type { EyeKey, TuneKey, UserKey } from "#/keep-settings/index.ts";
 import type { ParamKey, ShapeKnob } from "#/rig/index.ts";
+import { LIP_KNOB } from "#/sync-lips/index.ts";
 import type { LipKnob } from "#/sync-lips/index.ts";
 import { vowelRecord } from "#/vowels.ts";
 import type { Vowel } from "#/vowels.ts";
 
+/** @hime5 utsushimi.labels.param-labels */
 export const PARAM_LABELS: Readonly<Record<ParamKey, string>> = {
   yaw: "顔の左右",
   pitch: "顔の上下",
@@ -37,6 +39,7 @@ export const PARAM_LABELS: Readonly<Record<ParamKey, string>> = {
   mouthLift: "口の開く向き（上へ）",
 };
 
+/** @hime5 utsushimi.labels.tune-labels */
 export const TUNE_LABELS: Readonly<Record<TuneKey, string>> = {
   yawMax: "左右の上限(°)",
   upMax: "上向きの上限(°)",
@@ -62,10 +65,13 @@ export const TUNE_LABELS: Readonly<Record<TuneKey, string>> = {
   lash: "まつげの張り出し（横向きで、奥の目尻のまつげが輪郭の外へ出る）",
 };
 
+/** @hime5 utsushimi.labels.limit-keys */
 export const LIMIT_KEYS = ["yawMax", "upMax", "downMax", "rollMax"] as const;
 
+/** @hime5 utsushimi.labels.limit-step */
 export const LIMIT_STEP = 0.5;
 
+/** @hime5 utsushimi.labels.eye-labels */
 export const EYE_LABELS: Readonly<Record<EyeKey, string>> = {
   puru: "瞳のぷるん",
   lens: "瞳の中のふくらみ",
@@ -73,26 +79,31 @@ export const EYE_LABELS: Readonly<Record<EyeKey, string>> = {
   gazeBounce: "視線のはずみ",
 };
 
+/** @hime5 utsushimi.labels.user-labels */
 export const USER_LABELS: Readonly<Record<UserKey, string>> = {
   sway: "髪と飾りの揺れ",
   body: "体の動き（呼吸・ゆれ）",
   puru: "瞳のぷるん",
 };
 
+/** @hime5 utsushimi.labels.taste-step */
 export const TASTE_STEP = 0.05;
 
+/** @hime5 utsushimi.labels.phys-labels */
 export const PHYS_LABELS = {
   gain: "大きさ",
   stiffness: "速さ",
   damping: "止まりやすさ",
 } as const;
 
+/** @hime5 utsushimi.labels.shape-labels */
 export const SHAPE_LABELS: Readonly<Record<ShapeKnob, string>> = {
   open: "開き（倍率）",
   width: "幅（倍率）",
   offset: "上下の位置",
 };
 
+/** @hime5 utsushimi.labels.lip-items */
 export const LIP_ITEMS: readonly {
   readonly key: LipKnob;
   readonly label: string;
@@ -100,13 +111,15 @@ export const LIP_ITEMS: readonly {
   readonly max: number;
   readonly def: number;
 }[] = [
-  { key: "gain", label: "口パクの大きさ", min: 0.3, max: 3, def: 1 },
-  { key: "gate", label: "小さい音を無視", min: 0.002, max: 0.06, def: 0.012 },
-  { key: "scale", label: "声の高さ", min: 0.85, max: 1.5, def: 1.15 },
+  { key: LIP_KNOB.gain, label: "口パクの大きさ", min: 0.3, max: 3, def: 1 },
+  { key: LIP_KNOB.gate, label: "小さい音を無視", min: 0.002, max: 0.06, def: 0.012 },
+  { key: LIP_KNOB.scale, label: "声の高さ", min: 0.85, max: 1.5, def: 1.15 },
 ];
 
+/** @hime5 utsushimi.labels.kana */
 const KANA = ["あ", "い", "う", "え", "お"] as const;
 
+/** @hime5 utsushimi.labels.vowel-kana */
 export const VOWEL_KANA: Readonly<Record<Vowel, string>> = vowelRecord(
   (_vowel, index) => KANA[index] ?? "",
 );

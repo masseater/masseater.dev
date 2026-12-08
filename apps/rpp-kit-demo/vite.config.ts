@@ -3,8 +3,8 @@ import { lapse } from "@r_masseater/workers-otel/lapse";
 import { rpp } from "rpp-kit/vite";
 import { defineConfig, mergeConfig } from "vite-plus";
 
-import { gzipTscWasm } from "./src/app/vite/gzip-tsc-wasm.ts";
-import { BASE_PATH, hero, siteName } from "./src/shared/config/index.ts";
+import { BASE_PATH, hero, siteName } from "./src/config/index.ts";
+import { gzipTscWasm } from "./src/vite/index.ts";
 
 export default mergeConfig(
   pathSiteConfig({

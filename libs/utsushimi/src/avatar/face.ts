@@ -3,6 +3,7 @@ import type { ExValues } from "#/drive-avatar/index.ts";
 import { Num } from "#/num.ts";
 import type { Final, Params, Tune } from "#/rig/index.ts";
 
+/** @hime5 utsushimi.face.face */
 const FACE = {
   lookDown: 0.05,
   pitch: 25,

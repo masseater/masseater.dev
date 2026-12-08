@@ -1,0 +1,54 @@
+import { Context } from "effect";
+
+/** @hime5 task-cache.limits.kib */
+const KIB = 1024;
+
+/** @hime5 task-cache.limits.mib */
+const MIB = KIB * KIB;
+
+/** @hime5 task-cache.limits.gib */
+const GIB = MIB * KIB;
+
+/** @hime5 task-cache.limits.request-mib */
+const REQUEST_MIB = 32;
+
+/** @hime5 task-cache.limits.inline-value-kib */
+const INLINE_VALUE_KIB = 256;
+
+/** @hime5 task-cache.limits.response-mib */
+const RESPONSE_MIB = 8;
+
+/** @hime5 task-cache.limits.stored-gib */
+const STORED_GIB = 3;
+
+/** @hime5 task-cache.limits.seconds-per-day */
+export const SECONDS_PER_DAY = 86_400;
+
+export interface LimitValues {
+  readonly requestBytes: number;
+  readonly inlineValueBytes: number;
+  readonly responseBytes: number;
+  readonly entriesPerKey: number;
+  readonly storedBytes: number;
+  readonly retentionDays: number;
+  readonly uploadsPerDay: number;
+  readonly objectReadsPerDay: number;
+  readonly requestsPerMinute: number;
+}
+
+/** @hime5 task-cache.limits.limits */
+export const LIMITS: LimitValues = {
+  requestBytes: REQUEST_MIB * MIB,
+  inlineValueBytes: INLINE_VALUE_KIB * KIB,
+  responseBytes: RESPONSE_MIB * MIB,
+  entriesPerKey: 8,
+  storedBytes: STORED_GIB * GIB,
+  retentionDays: 7,
+  uploadsPerDay: 5000,
+  objectReadsPerDay: 100_000,
+  requestsPerMinute: 1200,
+};
+
+export const Limits = Context.Reference<LimitValues>("task-cache/Limits", {
+  defaultValue: () => LIMITS,
+});

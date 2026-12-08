@@ -4,6 +4,7 @@ import { HttpClient } from "effect/http";
 import { keepAnsweringHosts } from "#/keep-answering-hosts.ts";
 import { isMcpEndpoint } from "#/probe-tools/mcp-endpoint.ts";
 
+/** @hime5 monkey-test.find-mcp-hosts.mcp-path */
 const MCP_PATH = "/mcp";
 
 const probed = Effect.fn("monkey.mcp.probe")(function* probed(hostname: string) {

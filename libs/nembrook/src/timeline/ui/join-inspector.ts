@@ -20,8 +20,13 @@ import type { Markup, TimelineMessage, Crossing } from "#/timeline/model/index.t
 
 import type { Board } from "./board.ts";
 
+/** @hime5 nembrook.join-inspector.next */
 const NEXT = 1;
+
+/** @hime5 nembrook.join-inspector.rows */
 const ROWS = 3;
+
+/** @hime5 nembrook.join-inspector.copy */
 const COPY = {
   out: "出る所",
   into: "入る所",

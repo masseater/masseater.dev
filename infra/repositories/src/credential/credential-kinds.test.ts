@@ -8,13 +8,25 @@ import type { Issued } from "./credential-kinds.ts";
 
 type Issuer = Effect.Effect<Option.Option<Issued>>;
 
+/** @hime5 repositories.credential-kinds.test.all */
 const ALL = ["cloudflare", "github", "npm", "atproto", "shared", "secrets"];
 
+/** @hime5 repositories.credential-kinds.test.cloudflare */
 const CLOUDFLARE = { token: "fake-cloudflare-token", accountId: "fake-account" };
+
+/** @hime5 repositories.credential-kinds.test.github */
 const GITHUB = { githubToken: "fake-github-token" };
+
+/** @hime5 repositories.credential-kinds.test.npm */
 const NPM = { npmToken: "fake-npm-token" };
+
+/** @hime5 repositories.credential-kinds.test.atproto */
 const ATPROTO = { atpAppPassword: `fake-${randomKey()}` };
+
+/** @hime5 repositories.credential-kinds.test.shared */
 const SHARED = { claudeCodeOauthToken: "fake-claude" };
+
+/** @hime5 repositories.credential-kinds.test.secrets */
 const SECRETS = { secrets: { FAKE_SECRET: "fake-secret" } };
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
@@ -22,8 +34,10 @@ const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 const selected = (query: string): ReturnType<typeof selectKinds> =>
   selectKinds(new URLSearchParams(query));
 
+/** @hime5 repositories.credential-kinds.test.uncalled */
 const uncalled: Issuer = Effect.die("this issuer must not run");
 
+/** @hime5 repositories.credential-kinds.test.every-issuer */
 const EVERY_ISSUER = {
   cloudflare: Effect.succeedSome(CLOUDFLARE),
   github: Effect.succeedSome(GITHUB),
@@ -33,6 +47,7 @@ const EVERY_ISSUER = {
   secrets: Effect.succeedSome(SECRETS),
 };
 
+/** @hime5 repositories.credential-kinds.test.no-issuer */
 const NO_ISSUER = {
   cloudflare: uncalled,
   github: uncalled,
@@ -42,6 +57,7 @@ const NO_ISSUER = {
   secrets: uncalled,
 };
 
+/** @hime5 repositories.credential-kinds.test.legacy-response */
 const LEGACY_RESPONSE: unknown = Object.assign(
   {},
   ...pipe([CLOUDFLARE, GITHUB, NPM, ATPROTO], Arr.map(Option.some), Arr.getSomes),

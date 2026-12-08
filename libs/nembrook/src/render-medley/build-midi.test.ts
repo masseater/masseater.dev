@@ -8,9 +8,16 @@ import { SYNC, VOICES } from "#/render-medley/voices.ts";
 
 import { buildMidi, midiBytes } from "./build-midi.ts";
 
+/** @hime5 nembrook.build-midi.test.none */
 const NONE = 0;
+
+/** @hime5 nembrook.build-midi.test.ticks-per-step */
 const TICKS_PER_STEP = 120;
+
+/** @hime5 nembrook.build-midi.test.last */
 const LAST = -1;
+
+/** @hime5 nembrook.build-midi.test.lead */
 const LEAD = pipe(
   VOICES,
   Arr.findFirst((voice) => voice.track === "Lead"),
@@ -21,6 +28,7 @@ const LEAD = pipe(
 const parse = (bytes: Uint8Array): BasicMIDI =>
   BasicMIDI.fromArrayBuffer(new Uint8Array(bytes).buffer);
 
+/** @hime5 nembrook.build-midi.test.everything */
 const everything = Option.none<string>();
 
 describe("the midi file written from a plan", () => {

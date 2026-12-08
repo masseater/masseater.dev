@@ -11,10 +11,19 @@ import { Selection, TimelinePageMessage } from "#/timeline/model/index.ts";
 
 import { opened } from "./opened.test.support.ts";
 
+/** @hime5 nembrook.timeline-page.test.press */
 const PRESS = { id: "b", x: 100, y: 100, button: 0 } as const;
+
+/** @hime5 nembrook.timeline-page.test.release */
 const RELEASE = { x: 144, y: 146 } as const;
+
+/** @hime5 nembrook.timeline-page.test.start */
 const START = { bar: 4 } as const;
+
+/** @hime5 nembrook.timeline-page.test.top */
 const TOP = 0;
+
+/** @hime5 nembrook.timeline-page.test.one */
 const ONE = 1;
 
 it.effect("puts four bars of the hottest part after the last block and selects them", () =>

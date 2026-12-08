@@ -7,6 +7,7 @@ export interface Formants {
   readonly second: number;
 }
 
+/** @hime5 utsushimi.vowels.centers */
 const CENTERS: readonly Formants[] = [
   { first: 780, second: 1250 },
   { first: 290, second: 2300 },
@@ -15,6 +16,7 @@ const CENTERS: readonly Formants[] = [
   { first: 480, second: 850 },
 ];
 
+/** @hime5 utsushimi.vowels.formant-centers */
 export const FORMANT_CENTERS: Readonly<Record<Vowel, Formants>> = vowelRecord(
   (_vowel, index) => CENTERS[index] ?? { first: Number.NaN, second: Number.NaN },
 );
@@ -28,9 +30,16 @@ export interface LipSettings {
   readonly centers: Centers;
 }
 
+/** @hime5 utsushimi.vowels.default-settings */
 export const DEFAULT_SETTINGS: LipSettings = { gate: 0.012, gain: 1, scale: 1.15, centers: {} };
 
-export type LipKnob = "gate" | "gain" | "scale";
+/** @hime5 utsushimi.vowels.lip-knob-by-name */
+export const LIP_KNOB = { gate: "gate", gain: "gain", scale: "scale" } as const;
+
+/** @hime5 utsushimi.vowels.lip-knobs */
+const LIP_KNOBS = [LIP_KNOB.gate, LIP_KNOB.gain, LIP_KNOB.scale] as const;
+
+export type LipKnob = (typeof LIP_KNOBS)[number];
 
 export class LipControls implements LipSettings {
   public readonly knobs: Knobs<LipKnob>;

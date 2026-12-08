@@ -7,6 +7,7 @@ import type { Desk } from "./paste.ts";
 import { pasteOn } from "./pasting.ts";
 import type { Placement, SampleInfo } from "./placement.ts";
 
+/** @hime5 fumx-studio.note.silent */
 const SILENT = 0;
 
 export interface Pitched {

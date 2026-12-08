@@ -3,10 +3,19 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { hostilePackagesOf } from "./hostile-packages.ts";
 
+/** @hime5 monkey-test.hostile-packages.test.seed */
 const SEED = 1;
+
+/** @hime5 monkey-test.hostile-packages.test.other-seed */
 const OTHER_SEED = 2;
+
+/** @hime5 monkey-test.hostile-packages.test.none */
 const NONE = 0;
+
+/** @hime5 monkey-test.hostile-packages.test.long-run */
 const LONG_RUN = /a{150}/u;
+
+/** @hime5 monkey-test.hostile-packages.test.script-scheme */
 const SCRIPT_SCHEME = Arr.join(["java", "script:"], "");
 
 describe("hostilePackagesOf", () => {

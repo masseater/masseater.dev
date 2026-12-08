@@ -5,6 +5,7 @@ type JsonObject = Readonly<Record<string, unknown>>;
 
 type Converter = StandardSchemaWithJSON["~standard"]["jsonSchema"];
 
+/** @hime5 mcp-tool-call.compact-schema.schema-maps */
 const SCHEMA_MAPS: ReadonlySet<string> = new Set([
   "properties",
   "patternProperties",
@@ -12,8 +13,10 @@ const SCHEMA_MAPS: ReadonlySet<string> = new Set([
   "dependentSchemas",
 ]);
 
+/** @hime5 mcp-tool-call.compact-schema.literals */
 const LITERALS: ReadonlySet<string> = new Set(["const", "default", "enum", "examples"]);
 
+/** @hime5 mcp-tool-call.compact-schema.safe-integer-bounds */
 const SAFE_INTEGER_BOUNDS: ReadonlySet<unknown> = new Set([
   Number.MAX_SAFE_INTEGER,
   Number.MIN_SAFE_INTEGER,

@@ -5,6 +5,7 @@ import type { Plugin } from "vite-plus";
 import { mapRpp } from "#/map-rpp/index.ts";
 import { readSong } from "#/song/index.ts";
 
+/** @hime5 rpp-kit.vite.extension */
 const EXTENSION = ".rpp";
 
 export const declarationPath = declarationPathOf(EXTENSION);

@@ -2,6 +2,7 @@ import { HALF, ZERO } from "#/consts.ts";
 
 export type Draw = () => number;
 
+/** @hime5 utsushimi.saccade.saccade */
 const SACCADE = {
   first: 2000,
   across: 0.35,

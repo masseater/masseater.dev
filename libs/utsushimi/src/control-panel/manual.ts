@@ -2,6 +2,7 @@ import { Option, Record as Rec } from "effect";
 
 import { PARAM_LABELS } from "#/control-panel/labels.ts";
 import type { PanelParts } from "#/control-panel/parts.ts";
+import { MODE } from "#/drive-avatar/index.ts";
 import { PARAM_TABLE } from "#/rig/index.ts";
 import type { ParamKey } from "#/rig/index.ts";
 
@@ -9,6 +10,7 @@ import { Dom } from "./dom.ts";
 import { Sliders } from "./sliders.ts";
 import type { Slider } from "./sliders.ts";
 
+/** @hime5 utsushimi.manual.open */
 const OPEN = "open";
 
 export class Manual {
@@ -53,7 +55,7 @@ export class Manual {
         change: (value) => {
           director.params.aim(key, value);
           if (director.mode !== "manual") {
-            director.setMode("manual");
+            director.setMode(MODE.manual);
           }
         },
       },

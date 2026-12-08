@@ -6,6 +6,7 @@ import type { Structure } from "#/song/index.ts";
 import type { Shell } from "./shell.ts";
 import { mark, say } from "./stage-text.ts";
 
+/** @hime5 daw-view.stage-header.just-before */
 const JUST_BEFORE = 1e-6;
 
 const sectionAt = (structure: Structure, time: number): string =>

@@ -8,8 +8,10 @@ import type {
 } from "@masseater.dev/repositories/credential-broker";
 import { Effect } from "effect";
 
+/** @hime5 sundries.alchemy.upstreams.prod */
 const PROD = "prod";
 
+/** @hime5 sundries.alchemy.upstreams.upstreams */
 export const upstreams = Effect.gen(function* upstreams() {
   const holder = yield* ownerStack;
   const SLIDE_INDEX = yield* Vectorize.Index.ref("DeckSearchIndex", holder);

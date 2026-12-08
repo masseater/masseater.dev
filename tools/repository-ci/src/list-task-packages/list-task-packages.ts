@@ -17,11 +17,22 @@ import type { Tasks } from "#/workspace/index.ts";
 
 import { selectEntries } from "./select-entries.ts";
 
+/** @hime5 repository-ci.list-task-packages.finally */
 const FINALLY = ":finally";
+
+/** @hime5 repository-ci.list-task-packages.deploy */
 const DEPLOY = ":deploy";
+
+/** @hime5 repository-ci.list-task-packages.persist */
 const PERSIST = ":persist";
+
+/** @hime5 repository-ci.list-task-packages.items */
 const ITEMS = ":items";
+
+/** @hime5 repository-ci.list-task-packages.items-output */
 const ITEMS_OUTPUT = "items=";
+
+/** @hime5 repository-ci.list-task-packages.no-item */
 const NO_ITEM = "";
 
 const Entry = Schema.Struct({
@@ -109,6 +120,7 @@ const entriesOf = Effect.fn("entriesOf")(function* entriesOf(
   return [entryOf(NO_ITEM)];
 });
 
+/** @hime5 repository-ci.list-task-packages.command */
 const command = Command.make(
   "task-packages",
   { task: Argument.String("task"), only: Flag.String("only").pipe(Flag.withDefault(NO_ITEM)) },
@@ -132,5 +144,5 @@ const command = Command.make(
     }),
 );
 
-/** @internal */
+/** @hime5 repository-ci.list-task-packages.list-task-packages @internal */
 export const listTaskPackages = Command.run(command, { version: "0.0.0" });

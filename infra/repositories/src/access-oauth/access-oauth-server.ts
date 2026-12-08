@@ -16,10 +16,19 @@ import type { AppStoreEnv } from "#/api/index.ts";
 import { targetOf } from "#/oauth-target/index.ts";
 import type { OAuthTargetId } from "#/oauth-target/index.ts";
 
+/** @hime5 repositories.access-oauth-server.broker-origin */
 export const BROKER_ORIGIN = "https://credentials.masseater.dev";
+
+/** @hime5 repositories.access-oauth-server.login-path */
 export const LOGIN_PATH = "/access-oauth/login";
+
+/** @hime5 repositories.access-oauth-server.callback-path */
 export const CALLBACK_PATH = "/access-oauth/callback";
+
+/** @hime5 repositories.access-oauth-server.callback-url */
 export const CALLBACK_URL = `${BROKER_ORIGIN}${CALLBACK_PATH}`;
+
+/** @hime5 repositories.access-oauth-server.client-name */
 const CLIENT_NAME = "masseater.dev credential broker";
 
 export type Connection = Readonly<{ server: AuthorizationServer; client: Client }>;
@@ -116,6 +125,7 @@ const remember = (
     Effect.annotateLogs({ issuer }),
   );
 
+/** @hime5 repositories.access-oauth-server.registration */
 const registration = {
   client_name: CLIENT_NAME,
   redirect_uris: [CALLBACK_URL],

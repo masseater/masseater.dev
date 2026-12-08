@@ -17,9 +17,16 @@ import type {
 import { calibrationOf } from "./calibration.ts";
 import { FULL, NONE, balancedAccuracy, macroF1, macroF1Chance, mean } from "./classification.ts";
 
+/** @hime5 decision-bench-runner.score.noul-options */
 const NOUL_OPTIONS = 2;
+
+/** @hime5 decision-bench-runner.score.p50 */
 const P50 = 0.5;
+
+/** @hime5 decision-bench-runner.score.p95 */
 const P95 = 0.95;
+
+/** @hime5 decision-bench-runner.score.last-offset */
 const LAST_OFFSET = 1;
 
 const choiceCredit = (item: ChoiceItem, decision: Decision): number =>
@@ -105,15 +112,27 @@ const skillOf = (raw: number, chance: number): number => {
   return Num.clamp((raw - chance) / (FULL - chance), { minimum: NONE, maximum: FULL });
 };
 
+/** @hime5 decision-bench-runner.score.pair-member */
 const PAIR_MEMBER = /-\d+[ab]$/u;
+
+/** @hime5 decision-bench-runner.score.pair-size */
 const PAIR_SIZE = 2;
+
+/** @hime5 decision-bench-runner.score.side-length */
 const SIDE_LENGTH = 1;
 
 const pairOf = ({ item }: Readonly<Scored>): string => pipe(item.id, Str.slice(NONE, -SIDE_LENGTH));
 
+/** @hime5 decision-bench-runner.score.resamples */
 const RESAMPLES = 1000;
+
+/** @hime5 decision-bench-runner.score.seed */
 const SEED = "ja-decision-bench";
+
+/** @hime5 decision-bench-runner.score.lower */
 const LOWER = 0.025;
+
+/** @hime5 decision-bench-runner.score.upper */
 const UPPER = 0.975;
 
 type Cluster = readonly Scored[];

@@ -88,6 +88,7 @@ const run = (
   >,
 ): Promise<void> => Effect.runPromise(effect.pipe(Effect.scoped, Effect.provide(nodeServices)));
 
+/** @hime5 repository-ci.lockfile.test.base */
 const BASE = lockText({});
 
 it("a bump that only another importer reaches leaves this importer unchanged", () =>

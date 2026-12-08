@@ -6,9 +6,9 @@ import { RemovalPolicy, Stack } from "alchemy";
 import { map } from "alchemy/Output";
 import { Effect } from "effect";
 
-import { APP_NAME, requireAppPrefix } from "./src/shared/config/app-name.ts";
-import { SITE_HOST } from "./src/shared/config/site.ts";
+import { APP_NAME, requireAppPrefix, SITE_HOST } from "./src/config/index.ts";
 
+/** @hime5 med-db.alchemy.run.sampling */
 const SAMPLING = { traceSampleRate: 0.1, logSampleRate: 0.1 };
 
 export default Stack(

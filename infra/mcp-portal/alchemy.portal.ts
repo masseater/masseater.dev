@@ -44,19 +44,31 @@ import { fromNullishOr, map as mapOption, match } from "effect/Option";
 
 import { viewerPolicies } from "./src/viewer-policies.ts";
 
+/** @hime5 mcp-portal.alchemy.portal.mcp-access-app */
 const MCP_ACCESS_APP = "MasseaterDev.McpAccessApplication";
+
+/** @hime5 mcp-portal.alchemy.portal.portal-servers */
 const PORTAL_SERVERS = "MasseaterDev.McpPortalServers";
+
+/** @hime5 mcp-portal.alchemy.portal.portal-host */
 const PORTAL_HOST = "mcp.masseater.dev";
+
+/** @hime5 mcp-portal.alchemy.portal.portal-gateway */
 const PORTAL_GATEWAY = "gateway.agents.cloudflare.com";
+
+/** @hime5 mcp-portal.alchemy.portal.session-duration */
 const sessionDuration = "720h";
 
+/** @hime5 mcp-portal.alchemy.portal.oauth */
 const oauth = succeed({ authType: "oauth", isSharedOauthCallbackEnabled: true } as const);
 
+/** @hime5 mcp-portal.alchemy.portal.cloudflare-reader */
 const cloudflareReader = ApiToken.AccountApiToken.ref("CloudflareReader", {
   stack: "masseater-dev",
   stage: "prod",
 }).pipe(map(({ value }) => ({ authType: "bearer", authCredentials: value }) as const));
 
+/** @hime5 mcp-portal.alchemy.portal.upstreams */
 const upstreams = [
   { id: "watashi", url: "https://watashi.masseater.dev/mcp", auth: oauth },
   { id: "sundries", url: "https://sundries.masseater.dev/mcp", auth: oauth },
@@ -95,8 +107,10 @@ type PortalServersResource = defineResource<
 
 const portalServers = defineResource<PortalServersResource>(PORTAL_SERVERS);
 
+/** @hime5 mcp-portal.alchemy.portal.account-id-of */
 const accountIdOf = flatten(CloudflareEnvironment).pipe(map(({ accountId }) => accountId));
 
+/** @hime5 mcp-portal.alchemy.portal.mcp-access-application-provider */
 const mcpAccessApplicationProvider = succeedProvider(mcpAccessApplication, {
   reconcile: ({ news, output }) =>
     gen(function* reconcileApplication() {
@@ -116,6 +130,7 @@ const mcpAccessApplicationProvider = succeedProvider(mcpAccessApplication, {
     ),
 });
 
+/** @hime5 mcp-portal.alchemy.portal.portal-servers-provider */
 const portalServersProvider = succeedProvider(portalServers, {
   reconcile: ({ news }) =>
     accountIdOf.pipe(
@@ -139,8 +154,10 @@ const portalServersProvider = succeedProvider(portalServers, {
     ),
 });
 
+/** @hime5 mcp-portal.alchemy.portal.mcp-portal-providers */
 const mcpPortalProviders = mergeAll(mcpAccessApplicationProvider, portalServersProvider);
 
+/** @hime5 mcp-portal.alchemy.portal.portal-dns */
 const portalDns = gen(function* portalDns() {
   const accountId = yield* accountIdOf;
   const zoneId = yield* Zone.resolveZoneId({
@@ -185,6 +202,7 @@ const upstreamServers = fn("upstreamServers")(function* upstreamServers(
   );
 });
 
+/** @hime5 mcp-portal.alchemy.portal.mcp-portal */
 const mcpPortal = gen(function* mcpPortal() {
   yield* portalDns;
   const portal = yield* Access.McpPortal("McpPortal", {
@@ -226,8 +244,10 @@ const mcpPortal = gen(function* mcpPortal() {
   return `https://${PORTAL_HOST}/mcp`;
 });
 
+/** @hime5 mcp-portal.alchemy.portal.stack-providers */
 const stackProviders = mcpPortalProviders.pipe(provideMerge(providers()));
 
+/** @hime5 mcp-portal.alchemy.portal.stack */
 const stack: Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = defineStack(
   "mcp-portal",
   { providers: stackProviders, state: state() },

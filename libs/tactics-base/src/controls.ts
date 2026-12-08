@@ -29,12 +29,25 @@ export type Desk = Readonly<{
   invalidate: () => void;
 }>;
 
+/** @hime5 tactics-base.controls.idle */
 const IDLE: Focus = { status: "idle" };
+
+/** @hime5 tactics-base.controls.unseen */
 const UNSEEN: Focus = { status: "unseen" };
+
+/** @hime5 tactics-base.controls.pressable */
 const PRESSABLE = "a, button";
+
+/** @hime5 tactics-base.controls.first */
 const FIRST = 0;
+
+/** @hime5 tactics-base.controls.primary */
 const PRIMARY = 0;
+
+/** @hime5 tactics-base.controls.step */
 const STEP = { next: 1, back: -1 } as const;
+
+/** @hime5 tactics-base.controls.cycle */
 const CYCLE: ReadonlyMap<string, number> = new Map([
   ["d", STEP.next],
   ["a", STEP.back],

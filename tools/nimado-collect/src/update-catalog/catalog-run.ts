@@ -6,6 +6,7 @@ import { collect } from "#/progress.ts";
 import { PAGE_SIZE, toCatalogSong } from "#/update-catalog/vocadb.ts";
 import type { ActivityValue } from "#/update-catalog/vocadb.ts";
 
+/** @hime5 nimado-collect.catalog-run.deleted */
 const DELETED = "Deleted";
 
 interface Page {

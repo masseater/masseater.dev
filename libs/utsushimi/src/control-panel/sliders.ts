@@ -4,10 +4,19 @@ import { Branch } from "#/branch.ts";
 
 import { Dom } from "./dom.ts";
 
+/** @hime5 utsushimi.sliders.steps */
 const STEPS = 200;
+
+/** @hime5 utsushimi.sliders.whole-from */
 const WHOLE_FROM = 5;
+
+/** @hime5 utsushimi.sliders.whole */
 const WHOLE = 0;
+
+/** @hime5 utsushimi.sliders.fine */
 const FINE = 2;
+
+/** @hime5 utsushimi.sliders.percent */
 const PERCENT = 100;
 
 export interface SliderSpec {
@@ -77,4 +86,5 @@ const slider = (root: HTMLElement, spec: SliderSpec, bind: SliderBind): Slider =
   };
 };
 
+/** @hime5 utsushimi.sliders.sliders */
 export const Sliders = { slider, percent };

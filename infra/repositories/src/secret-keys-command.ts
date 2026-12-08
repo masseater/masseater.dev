@@ -11,6 +11,7 @@ const printKey = Effect.fn("printKey")(function* printKey(repo: string) {
   yield* Console.log(`${repo}:${keyId}:${key}`);
 });
 
+/** @hime5 repositories.secret-keys-command.secret-keys */
 const secretKeys = Effect.gen(function* secretKeys() {
   const repositories = yield* requestedRepositories("REPOSITORIES");
   yield* Effect.forEach(repositories, printKey, { concurrency: 1, discard: true });

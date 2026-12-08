@@ -30,5 +30,5 @@ const runLint = Effect.fn("command.lint")(function* runLint(
   });
 });
 
-/** @internal */
+/** @hime5 work-metrics.lint-command.lint-command @internal */
 export const lintCommand = Command.make("lint", { dir: dirsFlag, out: outFlag }, runLint);

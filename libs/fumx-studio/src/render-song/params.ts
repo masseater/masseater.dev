@@ -4,7 +4,10 @@ import { Array as Arr, Match, Option, pipe } from "effect";
 import { decibels } from "#/dsp/index.ts";
 import type { Placement } from "#/studio/index.ts";
 
+/** @hime5 fumx-studio.params.none */
 const NONE = 0;
+
+/** @hime5 fumx-studio.params.one */
 const ONE = 1;
 
 export interface Send {

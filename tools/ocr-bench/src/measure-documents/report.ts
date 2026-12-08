@@ -16,14 +16,19 @@ import type { Detail } from "./details.ts";
 import type { Outcome } from "./outcome.ts";
 import { GROUPS, summarize } from "./summarize.ts";
 
+/** @hime5 ocr-bench.report.indent */
 const INDENT = { space: 2 } as const;
 
+/** @hime5 ocr-bench.report.data */
 const DATA = new URL("../../data/", import.meta.url);
 
+/** @hime5 ocr-bench.report.documents */
 const DOCUMENTS = new URL("./documents.json", DATA).pathname;
 
+/** @hime5 ocr-bench.report.details */
 const DETAILS = new URL("../../results/details.json", import.meta.url).pathname;
 
+/** @hime5 ocr-bench.report.summary */
 const SUMMARY = new URL("../../../../libs/ocr-measurements/summary.json", import.meta.url).pathname;
 
 interface Report {
@@ -75,6 +80,7 @@ const encodeDetails = (outcomes: readonly Outcome[]): Effect.Effect<string, Resu
     ),
   ).pipe(Effect.mapError(asResultsError));
 
+/** @hime5 ocr-bench.report.make-results */
 const makeResults = Effect.gen(function* makeResults() {
   const fs = yield* FileSystem.FileSystem;
   const write = (path: string, text: string): Effect.Effect<void, ResultsError> =>
@@ -96,4 +102,5 @@ const makeResults = Effect.gen(function* makeResults() {
   });
 });
 
+/** @hime5 ocr-bench.report.results-layer */
 export const resultsLayer = Layer.effect(Results, makeResults).pipe(Layer.provide(nodeServices));

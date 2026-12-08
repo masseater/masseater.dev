@@ -25,6 +25,7 @@ export type Stagehands = Readonly<{
   place: (placement: Placement) => void;
 }>;
 
+/** @hime5 tactics-base.overlay.hidden */
 const HIDDEN: Placement = { status: "hidden" };
 
 export const createOverlay = ({ screen, set, place }: Stagehands): ((sheet: Sheet) => boolean) => {

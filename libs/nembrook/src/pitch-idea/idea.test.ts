@@ -4,7 +4,10 @@ import { library } from "#/song/index.test.support.ts";
 
 import { ideaOf } from "./idea.ts";
 
+/** @hime5 nembrook.idea.test.text */
 const TEXT = "first の上に raised を重ねる";
+
+/** @hime5 nembrook.idea.test.parts */
 const PARTS = [
   { key: "first", seconds: 16 },
   { key: "raised", seconds: 16 },

@@ -14,6 +14,7 @@ import type { Pen } from "#/daw-view/pen.ts";
 import type { Mark, Section } from "#/song/index.ts";
 import { pitchName, RULER_HEIGHT } from "#/song/index.ts";
 
+/** @hime5 daw-view.arrange-ruler.ruler */
 const RULER = {
   sections: 14,
   sectionText: 7.5,
@@ -21,15 +22,35 @@ const RULER = {
   markText: 22.5,
   numberText: 38.5,
 } as const;
+
+/** @hime5 daw-view.arrange-ruler.tick */
 const TICK = 16;
+
+/** @hime5 daw-view.arrange-ruler.detail */
 const DETAIL = { sixteenths: 150, beats: 44, bars: 9, roots: 44, numbers: 26 } as const;
+
+/** @hime5 daw-view.arrange-ruler.font */
 const FONT = { small: 9, mark: 10 } as const;
+
+/** @hime5 daw-view.arrange-ruler.pad */
 const PAD = 4;
+
+/** @hime5 daw-view.arrange-ruler.number-pad */
 const NUMBER_PAD = 3;
+
+/** @hime5 daw-view.arrange-ruler.phrase */
 const PHRASE = 4;
+
+/** @hime5 daw-view.arrange-ruler.edge */
 const EDGE = 0;
+
+/** @hime5 daw-view.arrange-ruler.one */
 const ONE = 1;
+
+/** @hime5 daw-view.arrange-ruler.two */
 const TWO = 2;
+
+/** @hime5 daw-view.arrange-ruler.hairline */
 const HAIRLINE = 1;
 
 interface Label {

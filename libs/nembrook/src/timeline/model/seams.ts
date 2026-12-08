@@ -10,9 +10,13 @@ import type { Library, Song } from "#/song/index.ts";
 import { sourceSeconds } from "./grid.ts";
 import type { TimelineModel } from "./messages.ts";
 
+/** @hime5 nembrook.seams.start */
 const START = 0;
+
+/** @hime5 nembrook.seams.next */
 const NEXT = 1;
 
+/** @hime5 nembrook.seams.kind-names */
 export const KIND_NAMES = {
   cut: "切る",
   stack: "重ねる",

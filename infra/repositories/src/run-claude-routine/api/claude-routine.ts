@@ -7,8 +7,10 @@ import type { AppStoreEnv } from "#/api/index.ts";
 import { fireRoutine, registerRoutine } from "#/run-claude-routine/model/index.ts";
 import type { ClaudeRoutineRpc, FireOutcome } from "#/run-claude-routine/model/index.ts";
 
+/** @hime5 repositories.claude-routine.logger */
 const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
 
+/** @hime5 repositories.claude-routine.services */
 const services = Layer.mergeAll(logger, FetchHttpClient.layer);
 
 export class ClaudeRoutine extends WorkerEntrypoint<AppStoreEnv> implements ClaudeRoutineRpc {

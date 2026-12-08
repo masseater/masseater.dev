@@ -5,14 +5,31 @@ import type { TrackBlock } from "#/live/index.ts";
 
 import { BLOCK_FRAMES, openTape } from "./tape.ts";
 
+/** @hime5 daw-view.tape.test.half */
 const HALF = 0.5;
+
+/** @hime5 daw-view.tape.test.frames */
 const FRAMES = BLOCK_FRAMES + BLOCK_FRAMES * HALF;
+
+/** @hime5 daw-view.tape.test.tracks */
 const TRACKS = 2;
+
+/** @hime5 daw-view.tape.test.later */
 const LATER = 1;
+
+/** @hime5 daw-view.tape.test.mono */
 const MONO = 1;
+
+/** @hime5 daw-view.tape.test.stereo */
 const STEREO = 2;
+
+/** @hime5 daw-view.tape.test.silent */
 const SILENT = 0;
+
+/** @hime5 daw-view.tape.test.precision */
 const PRECISION = 4;
+
+/** @hime5 daw-view.tape.test.probe */
 const PROBE = 100;
 
 const filled = (value: (frame: number) => number): Float32Array<ArrayBuffer> =>
@@ -21,6 +38,7 @@ const filled = (value: (frame: number) => number): Float32Array<ArrayBuffer> =>
 const wave = (frame: number): number => Math.sin(frame / PROBE) * HALF;
 const quiet = (): number => SILENT;
 
+/** @hime5 daw-view.tape.test.empty */
 const EMPTY: TrackBlock = { channels: SILENT, scale: SILENT, data: new Int16Array() };
 
 const trackIn =

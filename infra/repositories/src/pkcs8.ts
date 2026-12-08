@@ -5,10 +5,13 @@ import { Effect, Option, String as Str, pipe } from "effect";
 import { Base64 } from "effect/encoding";
 import type { EncodingError } from "effect/encoding/EncodingError";
 
+/** @hime5 repositories.pkcs8.pem-armor */
 const PEM_ARMOR = /-----[A-Z ]+-----|\s/gu;
 
+/** @hime5 repositories.pkcs8.pkcs8-label */
 const PKCS8_LABEL = "PRIVATE KEY";
 
+/** @hime5 repositories.pkcs8.pkcs8-header */
 const PKCS8_HEADER = `-----BEGIN ${PKCS8_LABEL}-----`;
 
 const wrapPkcs1 = (pkcs1: string): Effect.Effect<string, EncodingError> =>

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { desktopTargetsOf, siteTargetsOf } from "./targets.ts";
 
+/** @hime5 monkey-test.targets.test.seed */
 const SEED = 7;
 
 describe("siteTargetsOf", () => {

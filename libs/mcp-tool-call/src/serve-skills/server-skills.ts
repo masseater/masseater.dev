@@ -6,6 +6,7 @@ import { Array as Arr, Effect, Record as Rec, Schema, pipe } from "effect";
 
 export type ServerSkill = Readonly<{ name: string; description: string; body: string }>;
 
+/** @hime5 mcp-tool-call.server-skills.skill-file */
 const SKILL_FILE = "SKILL.md";
 
 const quoted = Schema.encodeEffect(Schema.fromJsonString(Schema.String));

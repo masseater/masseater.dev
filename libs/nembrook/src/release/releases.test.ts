@@ -7,7 +7,10 @@ import { library } from "#/song/index.test.support.ts";
 
 import { inspected, newestFirst, requestText } from "./releases.ts";
 
+/** @hime5 nembrook.releases.test.old */
 const OLD: Release = { id: "v1", version: "v1", exported: "2026-11-01", audio: "releases/v1.mp3" };
+
+/** @hime5 nembrook.releases.test.checked */
 const CHECKED: Release = {
   id: "v2",
   version: "v2",
@@ -15,7 +18,11 @@ const CHECKED: Release = {
   audio: "releases/v2.mp3",
   checks: [{ label: "LUFS", value: "-9.1" }],
 };
+
+/** @hime5 nembrook.releases.test.new */
 const NEW: Release = { id: "v3", version: "v3", exported: "2026-11-28", audio: "releases/v3.mp3" };
+
+/** @hime5 nembrook.releases.test.releases */
 const releases = [OLD, NEW, CHECKED];
 
 describe("the releases of a medley", () => {

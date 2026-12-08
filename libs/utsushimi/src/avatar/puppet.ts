@@ -25,6 +25,7 @@ export interface PuppetSetup {
   readonly mouthShapes: ReadonlyMap<string, ShapeMod>;
 }
 
+/** @hime5 utsushimi.puppet.mouth */
 const MOUTH = { tiny: 1e-5, rate: 30, snap: 1e9 };
 
 export class Puppet {

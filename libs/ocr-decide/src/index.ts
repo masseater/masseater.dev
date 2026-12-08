@@ -22,6 +22,6 @@ export type { OcrOptions, OcrRequest } from "#/extract-fields/index.ts";
 export { ModelApi } from "#/api/index.ts";
 export type { Part } from "#/api/index.ts";
 export { PRODUCT_NAME, openRouter, openRouterWithKey } from "#/api/index.ts";
-export { METHODS, extract } from "#/extract-fields/index.ts";
+export { METHOD, METHODS, extract } from "#/extract-fields/index.ts";
 export type { ExtractRequest, Method } from "#/extract-fields/index.ts";
 export { BROWSER_SOURCES } from "#/api/index.ts";

@@ -12,11 +12,16 @@ import { Learner } from "./learner.ts";
 import { Sliders } from "./sliders.ts";
 import type { SliderSpec } from "./sliders.ts";
 
+/** @hime5 utsushimi.lip.gate-places */
 const GATE_PLACES = 3;
+
+/** @hime5 utsushimi.lip.keys */
 const KEYS = pipe(
   LIP_ITEMS,
   Arr.map((item) => item.key),
 );
+
+/** @hime5 utsushimi.lip.seconds */
 const SECONDS = 1000;
 
 const nowSeconds = (): number => performance.now() / SECONDS;
@@ -169,4 +174,5 @@ const wire =
     wireDemos(parts, at.view.root);
   };
 
+/** @hime5 utsushimi.lip.lip */
 export const Lip = { wire };

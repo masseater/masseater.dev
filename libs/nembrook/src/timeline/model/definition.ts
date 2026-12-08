@@ -13,7 +13,7 @@ import {
   TimelinePageProps,
 } from "./messages.ts";
 
-/** @stability experimental */
+/** @hime5 nembrook.definition.timeline-page-def @stability experimental */
 export const TimelinePageDef = Html.component({
   name: "TimelinePage",
   props: TimelinePageProps,

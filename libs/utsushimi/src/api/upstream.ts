@@ -23,10 +23,13 @@ import {
 
 const ModelLayers = Schema.Struct({ layers: Schema.Array(Schema.Struct({ src: Schema.String })) });
 
+/** @hime5 utsushimi.upstream.model-concurrency */
 const MODEL_CONCURRENCY = 2;
 
+/** @hime5 utsushimi.upstream.face-landmarker-file */
 const FACE_LANDMARKER_FILE = "face_landmarker.task";
 
+/** @hime5 utsushimi.upstream.download-retries */
 const DOWNLOAD_RETRIES = 4;
 
 const download = Effect.fn("download")(function* download(url: string, destination: string) {
@@ -78,6 +81,7 @@ const fetchUpstream = Effect.fn("fetchUpstream")(function* fetchUpstream(directo
   return directory;
 });
 
+/** @hime5 utsushimi.upstream.runtime */
 export const runtime = ManagedRuntime.make(Layer.mergeAll(nodeServices, FetchHttpClient.layer));
 
 export const ensureUpstream = (directory: string): Promise<string> =>

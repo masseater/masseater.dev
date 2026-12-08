@@ -11,8 +11,13 @@ import type { TimelineMessage } from "#/timeline/model/index.ts";
 
 import type { Board } from "./board.ts";
 
+/** @hime5 nembrook.toolbar.start */
 const START = 0;
+
+/** @hime5 nembrook.toolbar.next */
 const NEXT = 1;
+
+/** @hime5 nembrook.toolbar.copy */
 const COPY = {
   song: "置く曲",
   add: "末尾に置く",

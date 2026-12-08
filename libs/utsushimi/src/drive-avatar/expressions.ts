@@ -2,8 +2,10 @@ import type { AvatarSpec, ExpressionSpec } from "#/rig/index.ts";
 
 import KEYED from "./expressions.json" with { type: "json" };
 
+/** @hime5 utsushimi.expressions.neutral */
 export const NEUTRAL = "通常";
 
+/** @hime5 utsushimi.expressions.ex-keys */
 export const EX_KEYS = [
   "eyeSmile",
   "eyeNarrow",
@@ -26,6 +28,7 @@ export type ExKey = (typeof EX_KEYS)[number];
 
 export type ExpressionTable = Readonly<Record<string, ExpressionSpec>>;
 
+/** @hime5 utsushimi.expressions.built-in */
 const BUILT_IN: ExpressionTable = KEYED;
 
 export const expressionsOf = (spec: AvatarSpec): ExpressionTable => ({

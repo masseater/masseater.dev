@@ -40,6 +40,7 @@ export interface Head {
   readonly tune: Tune;
 }
 
+/** @hime5 utsushimi.head.head */
 export const HEAD = {
   pivotY: 820,
   rollX: 1500,

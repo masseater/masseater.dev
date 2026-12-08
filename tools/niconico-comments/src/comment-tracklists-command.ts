@@ -6,12 +6,16 @@ import type { NicoError, Video } from "#/nico/index.ts";
 import { candidatesOf } from "#/tracklist/index.ts";
 import type { Candidate, NicoComment } from "#/tracklist/index.ts";
 
+/** @hime5 niconico-comments.comment-tracklists-command.none */
 const NONE = 0;
 
+/** @hime5 niconico-comments.comment-tracklists-command.one */
 const ONE = 1;
 
+/** @hime5 niconico-comments.comment-tracklists-command.default-delay-ms */
 const DEFAULT_DELAY_MS = 1500;
 
+/** @hime5 niconico-comments.comment-tracklists-command.failures-shown */
 const FAILURES_SHOWN = 5;
 
 type Outcome = Readonly<{
@@ -22,6 +26,7 @@ type Outcome = Readonly<{
   error: string;
 }>;
 
+/** @hime5 niconico-comments.comment-tracklists-command.settings */
 const settings = Config.all({
   offset: Config.Number("OFFSET").pipe(Config.withDefault(NONE)),
   stride: Config.Number("STRIDE").pipe(Config.withDefault(ONE)),
@@ -89,6 +94,7 @@ const summaryOf = (outcomes: readonly Outcome[]): unknown => {
   };
 };
 
+/** @hime5 niconico-comments.comment-tracklists-command.run */
 const run = Effect.gen(function* run() {
   const niconico = yield* Niconico;
   const config = yield* settings;

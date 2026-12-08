@@ -6,7 +6,7 @@ import { isSilent } from "./chords.ts";
 import type { DesignBlock } from "./design.ts";
 import { trimmed } from "./lead.ts";
 import type { Placed } from "./lead.ts";
-import { byStart } from "./score.ts";
+import { byStart, TRACK } from "./score.ts";
 import type { Span, Voiced } from "./score.ts";
 import { meanPitch, originOf, songOf } from "./sections.ts";
 import type { Songs } from "./sections.ts";
@@ -14,18 +14,43 @@ import { chordAt } from "./segments.ts";
 import type { Harmony } from "./segments.ts";
 import { HALF, NONE, OCTAVE, ONE } from "./units.ts";
 
+/** @hime5 nembrook.counter.lowest */
 const LOWEST = 55;
+
+/** @hime5 nembrook.counter.highest */
 const HIGHEST = 95;
+
+/** @hime5 nembrook.counter.apart */
 const APART = 6;
+
+/** @hime5 nembrook.counter.ideal-apart */
 const IDEAL_APART = 9;
+
+/** @hime5 nembrook.counter.counter-velocity */
 const COUNTER_VELOCITY = 104;
+
+/** @hime5 nembrook.counter.counter-gate */
 const COUNTER_GATE = 0.2;
+
+/** @hime5 nembrook.counter.clash-overlap */
 const CLASH_OVERLAP = 1;
+
+/** @hime5 nembrook.counter.short-note */
 const SHORT_NOTE = 2;
+
+/** @hime5 nembrook.counter.semitone */
 const SEMITONE = 1;
+
+/** @hime5 nembrook.counter.near-bend */
 const NEAR_BEND = 1;
+
+/** @hime5 nembrook.counter.far-bend */
 const FAR_BEND = 2;
+
+/** @hime5 nembrook.counter.bends */
 const BENDS = [-NEAR_BEND, NEAR_BEND, -FAR_BEND, FAR_BEND] as const;
+
+/** @hime5 nembrook.counter.octaves */
 const OCTAVES = [-OCTAVE, NONE, OCTAVE] as const;
 
 export interface CounterInput {
@@ -184,7 +209,7 @@ export const counterOf = (input: CounterInput): readonly Voiced[] => {
     Arr.map((note, index): Voiced => {
       const fitted = trimmed(note, pipe(parts, Arr.get(index + ONE)));
       return {
-        track: "Counter",
+        track: TRACK.counter,
         pitch: fitted.pitch,
         start: fitted.start,
         len: Math.max(HALF, fitted.len - COUNTER_GATE),

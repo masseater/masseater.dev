@@ -2,16 +2,37 @@ import { Array as Arr, pipe } from "effect";
 
 import type { Bus } from "./bus.ts";
 
+/** @hime5 fumx-studio.stem.full-scale */
 const FULL_SCALE = 32_767;
+
+/** @hime5 fumx-studio.stem.half */
 const HALF = 0.5;
+
+/** @hime5 fumx-studio.stem.block */
 const BLOCK = 1024;
+
+/** @hime5 fumx-studio.stem.gap */
 const GAP = 6;
+
+/** @hime5 fumx-studio.stem.mono */
 const MONO = 1;
+
+/** @hime5 fumx-studio.stem.stereo */
 const STEREO = 2;
+
+/** @hime5 fumx-studio.stem.fields */
 const FIELDS = 4;
+
+/** @hime5 fumx-studio.stem.at */
 const AT = { start: 0, length: 1, offset: 2, channels: 3 } as const;
+
+/** @hime5 fumx-studio.stem.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.stem.first */
 const FIRST = 0;
+
+/** @hime5 fumx-studio.stem.silent */
 const SILENT = 0;
 
 export interface Stem {

@@ -4,9 +4,16 @@ import { ChildProcess } from "effect/process";
 
 import { ENDPOINT, HOST, PORT } from "#/config/index.ts";
 
+/** @hime5 lap.collector.ready-every-millis */
 const READY_EVERY_MILLIS = 200;
+
+/** @hime5 lap.collector.ready-every */
 const READY_EVERY = Duration.millis(READY_EVERY_MILLIS);
+
+/** @hime5 lap.collector.ready-attempts */
 const READY_ATTEMPTS = 25;
+
+/** @hime5 lap.collector.stop-after-seconds */
 const STOP_AFTER_SECONDS = 10;
 
 const ready = Effect.fn("lap.ready")(function* ready() {
@@ -20,6 +27,7 @@ const ready = Effect.fn("lap.ready")(function* ready() {
   );
 });
 
+/** @hime5 lap.collector.receiver-address */
 const receiverAddress = `receivers::otlp::protocols::http::endpoint=${HOST}:${String(PORT)}`;
 
 const startCollector = Effect.fn("lap.collector")(function* startCollector(

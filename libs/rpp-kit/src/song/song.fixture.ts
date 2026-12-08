@@ -15,6 +15,7 @@ import type { Song } from "./types.ts";
 
 export type Comparison = Readonly<{ rpp: string; truth: string }>;
 
+/** @hime5 rpp-kit.song.fixture.tolerance */
 const TOLERANCE = 0.001;
 
 const TruthNote = Schema.Struct({ pitch: Schema.Finite, start: Schema.Finite, end: Schema.Finite });
@@ -29,6 +30,7 @@ const Truth = TruthTrack.pipe(Schema.Array, Schema.fromJsonString);
 
 type Played = typeof TruthNote.Type;
 
+/** @hime5 rpp-kit.song.fixture.runtime */
 const runtime = ManagedRuntime.make(nodeServices);
 
 const readFixture = Effect.fn("readFixture")(function* readFixture(name: string) {

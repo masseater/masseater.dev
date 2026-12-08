@@ -9,6 +9,7 @@ export interface TailnetRpc extends Rpc.WorkerEntrypointBranded {
   join: (publicKey: unknown) => Promise<JoinedTailnet>;
 }
 
+/** @hime5 repositories.tailnet.logger */
 const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
 
 export class Tailnet extends WorkerEntrypoint<TailnetEnv> implements TailnetRpc {

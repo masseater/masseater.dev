@@ -8,11 +8,19 @@ import { lockfileAt, sameResolution } from "#/lockfile/index.ts";
 import { closure, neighborsIn } from "#/workspace/index.ts";
 import type { Packages } from "#/workspace/index.ts";
 
+/** @hime5 repository-ci.changes.root */
 const ROOT = ".";
+
+/** @hime5 repository-ci.changes.lock */
 const LOCK = "pnpm-lock.yaml";
+
+/** @hime5 repository-ci.changes.settings */
 const SETTINGS = "pnpm-workspace.yaml";
+
+/** @hime5 repository-ci.changes.head */
 const HEAD = "HEAD";
 
+/** @hime5 repository-ci.changes.shared */
 const SHARED: readonly ((file: string) => boolean)[] = [
   (file): boolean => file === ".github/linux-packages.txt",
   Str.startsWith("patches/"),

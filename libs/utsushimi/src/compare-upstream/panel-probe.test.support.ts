@@ -4,13 +4,28 @@ import type { Cause } from "effect";
 import type { CaptureError } from "#/compare-upstream/capture-error.test.support.ts";
 import { openPage } from "#/compare-upstream/capture.test.support.ts";
 
+/** @hime5 utsushimi.panel-probe.test.support.half-pixel */
 const HALF_PIXEL = 2;
+
+/** @hime5 utsushimi.panel-probe.test.support.poll-ms */
 const POLL_MS = 25;
+
+/** @hime5 utsushimi.panel-probe.test.support.poll */
 const POLL = Duration.millis(POLL_MS);
+
+/** @hime5 utsushimi.panel-probe.test.support.tries */
 const TRIES = 400;
+
+/** @hime5 utsushimi.panel-probe.test.support.spaces */
 const SPACES = /\s+/gu;
+
+/** @hime5 utsushimi.panel-probe.test.support.first */
 const FIRST = 0;
+
+/** @hime5 utsushimi.panel-probe.test.support.nodes */
 const NODES = "#ui, #ui *, #showui, #cam";
+
+/** @hime5 utsushimi.panel-probe.test.support.message */
 const MESSAGE = "obsmsg";
 
 export type Pair = readonly [string, string];
@@ -181,6 +196,8 @@ const slide =
     }
   };
 
+/** @hime5 utsushimi.panel-probe.test.support.steps */
 export const Steps = { click, slide };
 
+/** @hime5 utsushimi.panel-probe.test.support.panels */
 export const Panels = { shoot };

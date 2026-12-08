@@ -2,6 +2,7 @@ import { repositoryConfig } from "@r_masseater/msch/config";
 import { lapse, withOtelEnv } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
+/** @hime5 root.config.repository */
 const repository = await repositoryConfig({
   root: import.meta.dirname,
   usage: { endpoint: "https://telemetry.masseater.dev" },
@@ -77,23 +78,23 @@ const repository = await repositoryConfig({
     },
     framework: [
       {
-        name: "vite-spa-fsd",
+        name: "vite-spa",
         enablers: ["vite-plus"],
         entryPointRole: "runtime",
-        entryPoints: ["src/app/*/main.{ts,tsx}"],
+        entryPoints: ["src/*/main.{ts,tsx}", "src/main.{ts,tsx}"],
       },
       {
         name: "effect-ui-site",
         enablers: ["effect"],
         entryPointRole: "runtime",
-        entryPoints: ["src/app/entry.{server,client}.ts"],
+        entryPoints: ["src/entry.{server,client}.ts"],
       },
       {
         name: "plover",
         enablers: ["@masseater.dev/plover"],
         entryPointRole: "runtime",
         entryPoints: ["src/**/*.server.ts"],
-        alwaysUsed: ["src/app/generated/plover.ts", "src/app/styles.css"],
+        alwaysUsed: ["src/generated/plover.ts", "src/styles.css"],
       },
       {
         name: "alchemy-stacks",
@@ -110,6 +111,20 @@ const repository = await repositoryConfig({
     rules: {
       "coverage-gaps": "off",
     },
+  },
+  comments: {
+    allow: [
+      {
+        files: ["**/*.{frag,glsl,wgsl}"],
+        after: "",
+        text: "// (?:note|pass|text|glyphs|dispatch):.*",
+      },
+      {
+        files: ["apps/*/drizzle/**/*.sql", "apps/*/migrations/**/*.sql"],
+        after: ".*",
+        text: "--> statement-breakpoint",
+      },
+    ],
   },
   textlint: {
     properNouns: [
@@ -209,7 +224,6 @@ export default defineConfig({
     },
   },
   msch: {
-    comments: { allow: ["(?:note|pass|text|glyphs|dispatch):"] },
     devDependencies: {
       "lapse() in every Vitest workspace exports spans through the OpenTelemetry Node SDK, an optional peer of workers-otel":
         { use: ["instrumentation"] },

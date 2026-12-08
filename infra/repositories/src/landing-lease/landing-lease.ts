@@ -3,6 +3,7 @@ import { Clock, Duration, Effect, Option, Random, Schema } from "effect";
 import { readRow, swapRow, takeRow } from "#/api/index.ts";
 import type { AppStoreEnv } from "#/api/index.ts";
 
+/** @hime5 repositories.landing-lease.lease */
 export const LEASE = Duration.toMillis(Duration.fromInputUnsafe("5 minutes"));
 
 const Lease = Schema.Struct({ until: Schema.Finite, holder: Schema.Finite }).pipe(

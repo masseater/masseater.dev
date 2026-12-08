@@ -6,12 +6,16 @@ import type { Rectangle } from "tesseract.js";
 import type { Box } from "#/fragment/index.ts";
 import { ImageError } from "#/image-error.ts";
 
+/** @hime5 ocr-decide.crop.crop-margin */
 const CROP_MARGIN = 4;
 
+/** @hime5 ocr-decide.crop.origin */
 const ORIGIN = 0;
 
+/** @hime5 ocr-decide.crop.byte */
 const BYTE = 8;
 
+/** @hime5 ocr-decide.crop.not-png */
 const NOT_PNG = "the image is not a PNG";
 
 type Pixels = Readonly<Pick<DecodedPng, "width" | "height" | "channels" | "depth" | "data">>;

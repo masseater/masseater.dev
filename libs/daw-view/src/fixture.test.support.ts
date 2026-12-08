@@ -11,27 +11,56 @@ import type {
   Take,
 } from "./index.ts";
 
+/** @hime5 daw-view.fixture.test.support.worklets */
 const worklets = import.meta.glob<string>("./fixture-worklet.test.support.ts", {
   query: "?worker&url",
   import: "default",
   eager: true,
 });
 
+/** @hime5 daw-view.fixture.test.support.worklet */
 const worklet = pipe(Rec.values(worklets), Arr.join(""));
 
+/** @hime5 daw-view.fixture.test.support.sample-rate */
 const SAMPLE_RATE = 44_100;
+
+/** @hime5 daw-view.fixture.test.support.timing */
 const TIMING = { tempo: 120, swing: 0.5, bars: 8, tail: 0.5 } as const;
+
+/** @hime5 daw-view.fixture.test.support.bar */
 const BAR = 2;
+
+/** @hime5 daw-view.fixture.test.support.beat */
 const BEAT = 0.5;
+
+/** @hime5 daw-view.fixture.test.support.step */
 const STEP = 0.125;
+
+/** @hime5 daw-view.fixture.test.support.count */
 const COUNT = { beats: 32, steps: 128, bars: 8 } as const;
+
+/** @hime5 daw-view.fixture.test.support.drop */
 const DROP = 4;
+
+/** @hime5 daw-view.fixture.test.support.kick */
 const KICK = { duration: 0.2, gain: 1 } as const;
+
+/** @hime5 daw-view.fixture.test.support.hat */
 const HAT = { delay: 0.25, duration: 0.08, gain: 0.5 } as const;
+
+/** @hime5 daw-view.fixture.test.support.bass */
 const BASS = { pitch: 36, rise: 2, turn: 4, duration: 1.5, gain: 0.8, fall: -5, land: 1 } as const;
+
+/** @hime5 daw-view.fixture.test.support.lead */
 const LEAD = { pitch: 60, rise: 3, turn: 4, duration: 0.1, gain: 0.6 } as const;
+
+/** @hime5 daw-view.fixture.test.support.voice */
 const VOICE = { bar: 6, duration: 2, gain: 0.7, offset: 0.5 } as const;
+
+/** @hime5 daw-view.fixture.test.support.filter */
 const FILTER = { low: 150, high: 20_000 } as const;
+
+/** @hime5 daw-view.fixture.test.support.tone */
 const TONE = {
   tuning: 440,
   reference: 69,
@@ -40,12 +69,23 @@ const TONE = {
   fixed: 180,
   level: 0.4,
 } as const;
+
+/** @hime5 daw-view.fixture.test.support.none */
 const NONE = 0;
+
+/** @hime5 daw-view.fixture.test.support.one */
 const ONE = 1;
+
+/** @hime5 daw-view.fixture.test.support.two */
 const TWO = 2;
+
+/** @hime5 daw-view.fixture.test.support.half */
 const HALF = 0.5;
+
+/** @hime5 daw-view.fixture.test.support.turn */
 const TURN = Math.PI * TWO;
 
+/** @hime5 daw-view.fixture.test.support.placed */
 const placed = { offset: NONE, reversed: false } as const;
 
 const kick = (beat: number): NoteEvent => ({
@@ -101,6 +141,7 @@ const lead = (step: number): NoteEvent => ({
   glide: [],
 });
 
+/** @hime5 daw-view.fixture.test.support.voice-note */
 const voice: NoteEvent = {
   kind: "hit",
   track: "VOICE SEND",
@@ -112,11 +153,13 @@ const voice: NoteEvent = {
   reversed: true,
 };
 
+/** @hime5 daw-view.fixture.test.support.drums */
 const drums = pipe(
   Arr.range(NONE, COUNT.beats - ONE),
   Arr.flatMap((beat) => [kick(beat), hat(beat)]),
 );
 
+/** @hime5 daw-view.fixture.test.support.filter-automation */
 const filter: Automation = {
   name: "FILTER",
   values: Arr.makeBy(
@@ -130,10 +173,13 @@ const filter: Automation = {
   shade: true,
 };
 
+/** @hime5 daw-view.fixture.test.support.roots */
 const roots = Arr.makeBy(COUNT.bars, (bar) => BASS.pitch + (bar % BASS.turn) * BASS.rise);
 
+/** @hime5 daw-view.fixture.test.support.early */
 const early: Take = { events: drums, automation: [], roots };
 
+/** @hime5 daw-view.fixture.test.support.whole */
 const whole: Take = {
   events: [
     ...drums,
@@ -191,6 +237,7 @@ export interface Fixture {
   readonly heard: () => Samples;
 }
 
+/** @hime5 daw-view.fixture.test.support.song */
 export const SONG = {
   ...TIMING,
   title: "test tone",
@@ -215,6 +262,7 @@ export const SONG = {
   sampleRate: SAMPLE_RATE,
 } as const satisfies Partial<Song>;
 
+/** @hime5 daw-view.fixture.test.support.mixed */
 const MIXED = ["DRUMS", "BASS", "LEAD"] as const;
 
 const liveOf = (samples: Samples): LiveMix => {

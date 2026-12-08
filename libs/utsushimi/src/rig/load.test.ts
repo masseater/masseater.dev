@@ -6,7 +6,10 @@ import { MODEL_NAMES } from "#/config/index.ts";
 
 import { loadAvatar } from "./load.ts";
 
+/** @hime5 utsushimi.load.test.nothing */
 const NOTHING = 0;
+
+/** @hime5 utsushimi.load.test.timeout-ms */
 const TIMEOUT_MS = 60_000;
 
 describe("loading a bundled model", () => {

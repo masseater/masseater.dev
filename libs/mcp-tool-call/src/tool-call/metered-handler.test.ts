@@ -16,12 +16,16 @@ const { runTool } = toolCalls<Missing>({
   describe: ({ key }) => ({ errorTag: "Missing", text: `${key} was not found` }),
 });
 
+/** @hime5 mcp-tool-call.metered-handler.test.found-key */
 const FOUND_KEY = "x";
 
+/** @hime5 mcp-tool-call.metered-handler.test.user-agent */
 const USER_AGENT = "agent/1";
 
+/** @hime5 mcp-tool-call.metered-handler.test.client */
 const CLIENT = "client-a";
 
+/** @hime5 mcp-tool-call.metered-handler.test.no-results */
 const NO_RESULTS = 0;
 
 const measured = (resultCount: number): readonly unknown[] => [
@@ -36,6 +40,7 @@ const Input = Schema.Struct({
   project: Schema.optional(Schema.String),
 });
 
+/** @hime5 mcp-tool-call.metered-handler.test.input-schema */
 const INPUT_SCHEMA = toolSchemaOf(Input);
 
 const lookup = (key: string): Effect.Effect<Readonly<{ found: string }>, Missing> =>

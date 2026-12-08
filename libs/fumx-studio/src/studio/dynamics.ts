@@ -2,14 +2,31 @@ import { SAMPLE_RATE, decibels, isGiven, orDefault } from "#/dsp/index.ts";
 
 import type { Bus } from "./bus.ts";
 
+/** @hime5 fumx-studio.dynamics.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.dynamics.two */
 const TWO = 2;
+
+/** @hime5 fumx-studio.dynamics.half */
 const HALF = 0.5;
+
+/** @hime5 fumx-studio.dynamics.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.dynamics.first */
 const FIRST = 0;
+
+/** @hime5 fumx-studio.dynamics.step */
 const STEP = 1;
+
+/** @hime5 fumx-studio.dynamics.milli */
 const MILLI = 1e-3;
+
+/** @hime5 fumx-studio.dynamics.side-share */
 const SIDE_SHARE = 0.7;
+
+/** @hime5 fumx-studio.dynamics.at */
 const AT = { envelope: 0, highPass: 1, most: 2, side: 3, size: 4 } as const;
 
 export const onePole = (hertz: number): number =>

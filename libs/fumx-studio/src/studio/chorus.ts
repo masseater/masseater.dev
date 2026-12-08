@@ -3,16 +3,37 @@ import { SAMPLE_RATE, orDefault } from "#/dsp/index.ts";
 import { activeIn } from "./activity.ts";
 import type { Bus } from "./bus.ts";
 
+/** @hime5 fumx-studio.chorus.control-rate */
 const CONTROL_RATE = 16;
+
+/** @hime5 fumx-studio.chorus.max-delay-seconds */
 const MAX_DELAY_SECONDS = 0.03;
+
+/** @hime5 fumx-studio.chorus.default-base-ms */
 const DEFAULT_BASE_MS = 9;
+
+/** @hime5 fumx-studio.chorus.milliseconds */
 const MILLISECONDS = 1e3;
+
+/** @hime5 fumx-studio.chorus.pad-seconds */
 const PAD_SECONDS = 0.05;
+
+/** @hime5 fumx-studio.chorus.spread */
 const SPREAD = 2.1;
+
+/** @hime5 fumx-studio.chorus.two */
 const TWO = 2;
+
+/** @hime5 fumx-studio.chorus.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.chorus.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.chorus.step */
 const STEP = 1;
+
+/** @hime5 fumx-studio.chorus.at */
 const AT = { first: 0, second: 1, firstSlope: 2, secondSlope: 3, size: 4 } as const;
 
 export interface Chorusing {
@@ -29,6 +50,7 @@ interface Voice {
   readonly rate: number;
 }
 
+/** @hime5 fumx-studio.chorus.longest */
 const longest = Math.round(MAX_DELAY_SECONDS * SAMPLE_RATE);
 
 const phaseAt = (rate: number, index: number): number =>

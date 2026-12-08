@@ -13,18 +13,37 @@ import { GROUND, heightOf, SEA } from "./tile.ts";
 import type { Site, Terrain, Tile, TileKind } from "./tile.ts";
 import { lotAt } from "./zoning.ts";
 
+/** @hime5 tactics-base.world.root */
 const ROOT = 3;
+
+/** @hime5 tactics-base.world.margin */
 const MARGIN = 1;
+
+/** @hime5 tactics-base.world.step */
 const STEP = { column: 1.5, row: Math.sqrt(ROOT) } as const;
+
+/** @hime5 tactics-base.world.span */
 const SPAN = {
   columns: Math.ceil(CITY.edge / STEP.column),
   rows: Math.ceil(CITY.edge / STEP.row) + MARGIN,
 } as const;
+
+/** @hime5 tactics-base.world.sparse */
 const SPARSE = { columns: 2, rows: 2 } as const;
+
+/** @hime5 tactics-base.world.sparser */
 const SPARSER = { columns: 3, rows: 4 } as const;
+
+/** @hime5 tactics-base.world.kept */
 const KEPT = 0;
+
+/** @hime5 tactics-base.world.dip */
 const DIP = 0.1;
+
+/** @hime5 tactics-base.world.half */
 const HALF = 0.5;
+
+/** @hime5 tactics-base.world.salt */
 const SALT = {
   east: { columns: 7, shift: 1, rows: 3, lift: 5 },
   south: { columns: 3, shift: 8, rows: 7, lift: 2 },

@@ -9,6 +9,7 @@ export type Hour = Readonly<{ now: number; still: boolean }>;
 
 export type Due = "follow" | "open" | "return" | "wait";
 
+/** @hime5 tactics-base.transition.hold */
 const HOLD = 6;
 
 export const ticketFor = (focus: Focus, { now, still }: Hour): Ticket => {

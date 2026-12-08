@@ -1,7 +1,16 @@
+/** @hime5 fumx-studio.fft.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.fft.two */
 const TWO = 2;
+
+/** @hime5 fumx-studio.fft.first */
 const FIRST = 0;
+
+/** @hime5 fumx-studio.fft.step */
 const STEP = 1;
+
+/** @hime5 fumx-studio.fft.silent */
 const SILENT = 0;
 
 const reversedIndex = (index: number, size: number): number => {
@@ -53,6 +62,7 @@ interface Plan {
   readonly backward: Float64Array;
 }
 
+/** @hime5 fumx-studio.fft.plans */
 const plans = new Map<number, Plan>();
 
 const planOf = (size: number): Plan =>

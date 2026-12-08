@@ -5,8 +5,13 @@ import { clamp } from "#/math.ts";
 import { barSeconds, totalBars } from "./song.ts";
 import type { NoteEvent, Structure } from "./song.ts";
 
+/** @hime5 daw-view.clips.none */
 const NONE = 0;
+
+/** @hime5 daw-view.clips.one */
 const ONE = 1;
+
+/** @hime5 daw-view.clips.edge */
 const EDGE = 0.004;
 
 export interface SampleCount {

@@ -1,8 +1,9 @@
-mod app;
-mod features;
-mod shared;
+mod edit_rattle;
+mod plugin;
+mod rattle_params;
+mod telemetry;
 
-pub use app::PodRattle;
-pub use features::edit_rattle::{EDITOR_SIZE, EditorView, RattleEditor};
-pub use shared::lib::Telemetry;
-pub use shared::rattle_params::RattleParams;
+pub use edit_rattle::{EDITOR_SIZE, EditorView, RattleEditor};
+pub use plugin::PodRattle;
+pub use rattle_params::RattleParams;
+pub use telemetry::Telemetry;

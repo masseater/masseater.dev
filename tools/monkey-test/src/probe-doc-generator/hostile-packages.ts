@@ -13,20 +13,49 @@ type Skill = Readonly<{
   references: Readonly<Record<string, string>>;
 }>;
 
+/** @hime5 monkey-test.hostile-packages.description-run */
 const DESCRIPTION_RUN = 200;
+
+/** @hime5 monkey-test.hostile-packages.description-length */
 const DESCRIPTION_LENGTH = 1000;
+
+/** @hime5 monkey-test.hostile-packages.type-length */
 const TYPE_LENGTH = 150;
+
+/** @hime5 monkey-test.hostile-packages.framework-length */
 const FRAMEWORK_LENGTH = 150;
+
+/** @hime5 monkey-test.hostile-packages.version-length */
 const VERSION_LENGTH = 60;
+
+/** @hime5 monkey-test.hostile-packages.required-skills */
 const REQUIRED_SKILLS = 40;
+
+/** @hime5 monkey-test.hostile-packages.source-length */
 const SOURCE_LENGTH = 300;
+
+/** @hime5 monkey-test.hostile-packages.file-name-length */
 const FILE_NAME_LENGTH = 150;
+
+/** @hime5 monkey-test.hostile-packages.bulk-skills */
 const BULK_SKILLS = 90;
+
+/** @hime5 monkey-test.hostile-packages.bulk-long-every */
 const BULK_LONG_EVERY = 7;
+
+/** @hime5 monkey-test.hostile-packages.bulk-name-length */
 const BULK_NAME_LENGTH = 60;
+
+/** @hime5 monkey-test.hostile-packages.none */
 const NONE = 0;
+
+/** @hime5 monkey-test.hostile-packages.index-width */
 const INDEX_WIDTH = 3;
+
+/** @hime5 monkey-test.hostile-packages.types */
 const TYPES = ["core", "sub-skill", "framework", "lifecycle", "composition"];
+
+/** @hime5 monkey-test.hostile-packages.repository */
 const REPOSITORY = "git+https://github.com/example/example.git";
 
 const manifestOf = (input: Readonly<{ name: string; version: string }>): string =>

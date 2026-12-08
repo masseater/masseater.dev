@@ -36,4 +36,5 @@ const wire =
     wireTune(at.root, at.board);
   };
 
+/** @hime5 utsushimi.author.author */
 export const Author = { wire };

@@ -1,5 +1,6 @@
 import { Array as Arr, Function as Fn, String as Str, pipe } from "effect";
 
+/** @hime5 repository-ci.select-entries.arity */
 const ARITY = 2;
 
 export const selectEntries: {

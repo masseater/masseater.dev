@@ -14,14 +14,31 @@ import {
 import type { Song, Spot } from "./song.ts";
 import { SHIFTS } from "./stack.ts";
 
+/** @hime5 nembrook.join.none */
 const NONE = 0;
+
+/** @hime5 nembrook.join.member */
 const MEMBER = 1;
+
+/** @hime5 nembrook.join.previous */
 const PREVIOUS = 1;
+
+/** @hime5 nembrook.join.phrase-bars */
 const PHRASE_BARS = 4;
+
+/** @hime5 nembrook.join.phrase-beats */
 const PHRASE_BEATS = PHRASE_BARS * BEATS_PER_BAR;
+
+/** @hime5 nembrook.join.chord-weight */
 const CHORD_WEIGHT = 2;
+
+/** @hime5 nembrook.join.unknown-cadence */
 const UNKNOWN_CADENCE = 0.4;
+
+/** @hime5 nembrook.join.weight */
 const WEIGHT = { cadence: 1.2, key: 2, shift: 0.04 } as const;
+
+/** @hime5 nembrook.join.cadence */
 const CADENCE: Readonly<Record<number, number>> = {
   0: 0.8,
   1: 0.45,

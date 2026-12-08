@@ -19,18 +19,25 @@ export type TempoMap = Readonly<{
   secondsAt: (beat: number) => number;
 }>;
 
+/** @hime5 rpp-kit.tempo.defaults */
 const DEFAULTS = { bpm: 120, numerator: 4, denominator: 4 } as const;
 
+/** @hime5 rpp-kit.tempo.seconds-per-minute */
 const SECONDS_PER_MINUTE = 60;
 
+/** @hime5 rpp-kit.tempo.meter-base */
 const METER_BASE = 0x1_00_00;
 
+/** @hime5 rpp-kit.tempo.linear-shape */
 const LINEAR_SHAPE = 0;
 
+/** @hime5 rpp-kit.tempo.half */
 const HALF = 2;
 
+/** @hime5 rpp-kit.tempo.next */
 const NEXT = 1;
 
+/** @hime5 rpp-kit.tempo.pt-index */
 const PT_INDEX = { time: 0, bpm: 1, shape: 2, meter: 3 } as const;
 
 const spannedOf = (root: Chunk, index: number, fallback: number): Spanned => {

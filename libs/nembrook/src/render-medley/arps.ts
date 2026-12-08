@@ -5,25 +5,57 @@ import { STEPS_PER_BAR, STEPS_PER_BEAT } from "#/song/index.ts";
 import { pool } from "./chords.ts";
 import type { PlanChord } from "./chords.ts";
 import type { Track, Voiced } from "./score.ts";
+import { TRACK } from "./score.ts";
 import { segmentAt, silentAt } from "./segments.ts";
 import type { Harmony, Segment } from "./segments.ts";
 import { NONE, ONE, THREE, TWO } from "./units.ts";
 
+/** @hime5 nembrook.arps.arp-low */
 const ARP_LOW = 57;
+
+/** @hime5 nembrook.arps.arp-high */
 const ARP_HIGH = 81;
+
+/** @hime5 nembrook.arps.second-low */
 const SECOND_LOW = 72;
+
+/** @hime5 nembrook.arps.second-high */
 const SECOND_HIGH = 96;
+
+/** @hime5 nembrook.arps.arp-len */
 const ARP_LEN = 0.8;
+
+/** @hime5 nembrook.arps.second-len */
 const SECOND_LEN = 0.7;
+
+/** @hime5 nembrook.arps.burst-len */
 const BURST_LEN = 0.42;
+
+/** @hime5 nembrook.arps.accent-arp */
 const ACCENT_ARP = 96;
+
+/** @hime5 nembrook.arps.soft-arp */
 const SOFT_ARP = 76;
+
+/** @hime5 nembrook.arps.accent-second */
 const ACCENT_SECOND = 92;
+
+/** @hime5 nembrook.arps.soft-second */
 const SOFT_SECOND = 70;
+
+/** @hime5 nembrook.arps.burst-from */
 const BURST_FROM = 12;
+
+/** @hime5 nembrook.arps.burst-base */
 const BURST_BASE = 70;
+
+/** @hime5 nembrook.arps.burst-step */
 const BURST_STEP = 4;
+
+/** @hime5 nembrook.arps.skip-order */
 const SKIP_ORDER = [NONE, TWO, ONE, THREE] as const;
+
+/** @hime5 nembrook.arps.skip-cycle */
 const SKIP_CYCLE = 4;
 
 interface Colour {
@@ -66,7 +98,7 @@ const arpNote = (chord: PlanChord, step: number, since: number): readonly Voiced
   return pipe(
     picked(pitches, pingPong(pitches.length, since)),
     Option.map((pitch) =>
-      note("Arp", {
+      note(TRACK.arp, {
         pitch,
         start: step,
         len: ARP_LEN,
@@ -96,7 +128,7 @@ const burstNotes = (chord: PlanChord, step: number): readonly Voiced[] => {
       return pipe(
         picked(pitches, Math.max(NONE, pitches.length - ONE - (index % pitches.length))),
         Option.map((pitch) =>
-          note("Arp 2", {
+          note(TRACK.arp2, {
             pitch,
             start: step + half / TWO,
             len: BURST_LEN,
@@ -117,7 +149,7 @@ const plainSecond = (chord: PlanChord, step: number, played: number): readonly V
   return pipe(
     picked(pitches, skipOf(played) % pitches.length),
     Option.map((pitch) =>
-      note("Arp 2", {
+      note(TRACK.arp2, {
         pitch,
         start: step,
         len: SECOND_LEN,

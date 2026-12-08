@@ -9,10 +9,13 @@ import { expect, test } from "vite-plus/test";
 
 import { ownerAccess } from "./owner-access.ts";
 
+/** @hime5 cloudflare-account.owner-access.test.owner-policy */
 const OWNER_POLICY = "OwnerPolicy";
 
+/** @hime5 cloudflare-account.owner-access.test.slide-index */
 const SLIDE_INDEX = "DeckSearchIndex";
 
+/** @hime5 cloudflare-account.owner-access.test.held */
 const held: CreatedResourceState = {
   resourceType: Access.Policy.Type,
   namespace: Option.getOrUndefined(Option.none()),
@@ -27,6 +30,7 @@ const held: CreatedResourceState = {
   attr: {},
 };
 
+/** @hime5 cloudflare-account.owner-access.test.held-index */
 const heldIndex: CreatedResourceState = {
   ...held,
   resourceType: "Cloudflare.Vectorize.Index",
@@ -42,6 +46,7 @@ const decodeCookie = Schema.decodeUnknownOption(
   }),
 );
 
+/** @hime5 cloudflare-account.owner-access.test.session-cookies */
 const sessionCookies = Stack(
   "site",
   {

@@ -10,6 +10,7 @@ import type { Stem } from "./mixdown.ts";
 import { mixPluginOf, requestOf } from "./request.ts";
 import type { Unplayable } from "./unplayable.ts";
 
+/** @hime5 fumx-studio.plugged.centered */
 const CENTERED: Mixer = { volumeDecibels: 0, pan: 0, muted: false };
 
 const mixerOf =

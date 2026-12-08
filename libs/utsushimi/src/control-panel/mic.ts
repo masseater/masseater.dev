@@ -8,9 +8,16 @@ import type { Vowel } from "#/vowels.ts";
 
 import { Dom } from "./dom.ts";
 
+/** @hime5 utsushimi.mic.meter */
 const METER = { every: 80, gain: 1.8, percent: 100, talkLow: 0.02, talkHigh: 0.22, talkOn: 0.3 };
+
+/** @hime5 utsushimi.mic.every */
 const EVERY = Schedule.spaced(Duration.millis(METER.every));
+
+/** @hime5 utsushimi.mic.none */
 const NONE = 0;
+
+/** @hime5 utsushimi.mic.full */
 const FULL = 1;
 
 const topVowel = (weights: Readonly<Record<Vowel, number>>): Option.Option<Vowel> => {
@@ -90,6 +97,7 @@ const wire =
     meter(parts, view.root).pipe(Effect.repeat(EVERY), Effect.runFork);
   };
 
+/** @hime5 utsushimi.mic.gesture */
 const gesture: Effect.Effect<string> = Effect.callback<string>((resume) => {
   const go = (event: Event): void => {
     globalThis.removeEventListener("pointerdown", go);
@@ -113,4 +121,5 @@ const startOnGesture =
       Effect.andThen(start(parts, view)),
     );
 
+/** @hime5 utsushimi.mic.mic */
 export const Mic = { wire, start, startOnGesture };

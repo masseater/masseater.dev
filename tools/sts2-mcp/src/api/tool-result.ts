@@ -15,7 +15,10 @@ export type Runner = (
   effect: Effect.Effect<CallToolResult, never, Services>,
 ) => Promise<CallToolResult>;
 
+/** @hime5 sts2-mcp.tool-result.success */
 const SUCCESS = 0;
+
+/** @hime5 sts2-mcp.tool-result.index-to-count */
 const INDEX_TO_COUNT = 1;
 
 export const fromOutput = ({ exitCode, output }: Output): CallToolResult => {

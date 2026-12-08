@@ -15,6 +15,7 @@ import type { Library } from "#/song/index.ts";
 
 import { DropIdea } from "./ideas.ts";
 
+/** @hime5 nembrook.cells.place */
 const PLACE = "タイムラインに置く";
 
 /** @stability experimental */

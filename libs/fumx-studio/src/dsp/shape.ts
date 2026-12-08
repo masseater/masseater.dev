@@ -1,14 +1,31 @@
 import { boundsOf, orDefault } from "./number.ts";
 import type { Span } from "./number.ts";
 
+/** @hime5 fumx-studio.shape.limit */
 const LIMIT = 3;
+
+/** @hime5 fumx-studio.shape.pade */
 const PADE = 27;
+
+/** @hime5 fumx-studio.shape.pade-squared */
 const PADE_SQUARED = 9;
+
+/** @hime5 fumx-studio.shape.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.shape.step */
 const STEP = 1;
+
+/** @hime5 fumx-studio.shape.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.shape.first */
 const FIRST = 0;
+
+/** @hime5 fumx-studio.shape.next */
 const NEXT = 1;
+
+/** @hime5 fumx-studio.shape.tiny */
 const TINY = 1e-9;
 
 export const softTanh = (value: number): number => {

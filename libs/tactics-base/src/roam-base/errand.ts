@@ -27,12 +27,15 @@ type HopPlan = Readonly<{ start: number; away: number; back: number }>;
 
 type SortiePlan = Readonly<{ start: number; away: number; period: number }>;
 
+/** @hime5 tactics-base.errand.hop */
 const HOP = {
   span: 1.1,
   land: 0.85,
   start: { base: 2, spread: 7 },
   stay: { base: 4, spread: 7 },
 } as const;
+
+/** @hime5 tactics-base.errand.sortie */
 const SORTIE = {
   lift: 4,
   start: { base: 6, spread: 8 },
@@ -41,12 +44,26 @@ const SORTIE = {
   heading: { base: 150, spread: 55 },
   plume: { from: 0.3, until: 1 },
 } as const;
+
+/** @hime5 tactics-base.errand.slots */
 const SLOTS = { start: 11, away: 12, back: 13, heading: 14 } as const;
+
+/** @hime5 tactics-base.errand.at-home */
 const AT_HOME: Beat = { errand: { kind: "home" }, wisps: [] };
+
+/** @hime5 tactics-base.errand.at-spare */
 const AT_SPARE: Beat = { errand: { kind: "spare" }, wisps: [] };
+
+/** @hime5 tactics-base.errand.gone */
 const GONE: Beat = { errand: { kind: "gone" }, wisps: [] };
+
+/** @hime5 tactics-base.errand.landed */
 const LANDED: Beat = { errand: { kind: "home" }, wisps: [{ kind: "puff", at: "pad" }] };
+
+/** @hime5 tactics-base.errand.twice */
 const TWICE = 2;
+
+/** @hime5 tactics-base.errand.none */
 const NONE = 0;
 
 const rangeOf = (salt: number, slot: number, { base, spread }: Range): number =>

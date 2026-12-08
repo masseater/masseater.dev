@@ -11,10 +11,19 @@ export type Callback = Readonly<{
   code: Effect.Effect<string, WatashiFailed>;
 }>;
 
+/** @hime5 watashi.callback-server.loopback */
 const LOOPBACK = "127.0.0.1";
+
+/** @hime5 watashi.callback-server.callback-path */
 const CALLBACK_PATH = "/callback";
+
+/** @hime5 watashi.callback-server.any-free-port */
 const ANY_FREE_PORT = 0;
+
+/** @hime5 watashi.callback-server.not-found */
 const NOT_FOUND = 404;
+
+/** @hime5 watashi.callback-server.login-timeout */
 const LOGIN_TIMEOUT = "10 minutes";
 
 const loginFailed = (message: string): WatashiFailed =>

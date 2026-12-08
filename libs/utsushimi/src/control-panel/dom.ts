@@ -13,6 +13,7 @@ export type Child = Node | string;
 
 export type Kind<Found extends Element> = abstract new () => Found;
 
+/** @hime5 utsushimi.dom.names */
 const NAMES = ["id", "className", "title"] as const;
 
 const name = (node: HTMLElement, props: Props): void => {
@@ -71,4 +72,5 @@ const find = <Found extends Element>(
   kind: Kind<Found>,
 ): Found => Option.getOrThrow(maybe(root, selector, kind));
 
+/** @hime5 utsushimi.dom.dom */
 export const Dom = { el, all, find, maybe };

@@ -3,6 +3,7 @@ import { UiSchema } from "effect/ui";
 
 import { ProjectSchema } from "#/project/index.ts";
 
+/** @hime5 nembrook.messages.song-link */
 export const SONG_LINK =
   /^https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be|nicovideo\.jp|nico\.ms)\//u;
 
@@ -12,6 +13,7 @@ export const SongsPageProps = Schema.Struct({ project: ProjectSchema });
 /** @stability experimental */
 export const SongsPageModel = Schema.Struct({ link: Schema.String, invalid: Schema.Boolean });
 
+/** @hime5 nembrook.messages.parts */
 export const PARTS = ["hot", "heat"] as const;
 
 /** @stability experimental */
@@ -25,6 +27,7 @@ export type SongsMessage = typeof SongsPageMessage.Type;
 
 export type Spot = typeof SongsPageMessage.cases.ClickedSpot.Type;
 
+/** @hime5 nembrook.messages.plays */
 const PLAYS = { hot: "hot", heat: "aud" } as const;
 
 export const spotId = ({ key, bar, part }: Pick<Spot, "bar" | "key" | "part">): string =>

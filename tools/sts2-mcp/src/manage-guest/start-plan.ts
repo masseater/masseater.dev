@@ -13,6 +13,7 @@ export type Inspection = Readonly<{
   installed: Option.Option<typeof Installed.Type>;
 }>;
 
+/** @hime5 sts2-mcp.start-plan.no-mods */
 const NO_MODS: readonly string[] = [];
 
 const valueOf =

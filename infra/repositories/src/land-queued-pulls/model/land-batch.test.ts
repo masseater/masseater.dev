@@ -12,12 +12,25 @@ import {
   shas,
 } from "./land.test.support.ts";
 
+/** @hime5 repositories.land-batch.test.first */
 const FIRST = 1;
+
+/** @hime5 repositories.land-batch.test.second */
 const SECOND = 2;
+
+/** @hime5 repositories.land-batch.test.third */
 const THIRD = 3;
+
+/** @hime5 repositories.land-batch.test.one */
 const ONE = 1;
+
+/** @hime5 repositories.land-batch.test.at */
 const AT = "2026-11-27T00:10:00Z";
+
+/** @hime5 repositories.land-batch.test.red */
 const RED = [{ name: "up-to-date", result: "FAILURE", at: AT }];
+
+/** @hime5 repositories.land-batch.test.running */
 const RUNNING = [{ name: "up-to-date", result: "PENDING", at: AT }];
 
 test("ready pull requests are tested together as one batch before anything lands", () =>

@@ -13,6 +13,7 @@ export interface DecisionModel {
   readonly via: Via;
 }
 
+/** @hime5 ocr-decide.assign.decision-models */
 export const DECISION_MODELS = [
   { id: "respan/span-01-lite", label: "span-01 lite", via: "noul" },
   { id: "typesafe/jev-1.13", label: "Jev 1.13", via: "choice" },
@@ -22,6 +23,7 @@ export const DECISION_MODELS = [
 
 export const [DEFAULT_DECISION_MODEL] = DECISION_MODELS;
 
+/** @hime5 ocr-decide.assign.cutoff */
 export const CUTOFF = 0.8;
 
 interface Candidate {

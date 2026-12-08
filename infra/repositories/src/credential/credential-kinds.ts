@@ -1,8 +1,13 @@
 import { Array as Arr, Effect, Record as Rec, Schema, String as Str, pipe } from "effect";
 import type { Option } from "effect";
 
+/** @hime5 repositories.credential-kinds.kinds */
 const KINDS = ["cloudflare", "github", "npm", "atproto", "shared", "secrets"] as const;
+
+/** @hime5 repositories.credential-kinds.only */
 const ONLY = "only";
+
+/** @hime5 repositories.credential-kinds.separator */
 const SEPARATOR = ",";
 
 export type Kind = (typeof KINDS)[number];

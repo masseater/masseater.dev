@@ -4,8 +4,13 @@ import { ONE, ZERO } from "#/consts.ts";
 
 import { NO_PIXELS } from "./unbound.ts";
 
+/** @hime5 utsushimi.targets.level */
 const LEVEL = 0;
+
+/** @hime5 utsushimi.targets.max-pixel-ratio */
 const MAX_PIXEL_RATIO = 2;
+
+/** @hime5 utsushimi.targets.smallest */
 const SMALLEST = 2;
 
 export interface Target {
@@ -70,6 +75,7 @@ const contextOf = (canvas: HTMLCanvasElement): WebGL2RenderingContext =>
     () => new Error("WebGL2 is not available"),
   );
 
+/** @hime5 utsushimi.targets.targets */
 export const Targets = {
   clampTexture,
   create: createTarget,

@@ -4,6 +4,7 @@ import { runMain } from "@r_masseater/node-repo/node-main";
 import { Config, Console, Effect, Layer } from "effect";
 import { FetchHttpClient } from "effect/http";
 
+/** @hime5 retire-worker.retire-worker-command.retire-worker */
 const retireWorker = Effect.gen(function* retireWorker() {
   const accountId = yield* Config.String("CLOUDFLARE_ACCOUNT_ID");
   const worker = yield* Config.String("WORKER");
@@ -23,6 +24,7 @@ const retireWorker = Effect.gen(function* retireWorker() {
   );
 });
 
+/** @hime5 retire-worker.retire-worker-command.services */
 const services = CredentialsFromEnv.pipe(Layer.provideMerge(FetchHttpClient.layer));
 
 export const runRetireWorker = (): void => {

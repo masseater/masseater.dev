@@ -16,12 +16,25 @@ export type Launch = Readonly<{ instances: number; mods: readonly string[] }>;
 
 export type Logs = Readonly<{ instance: number; lines: number }>;
 
+/** @hime5 sts2-mcp.guest-scripts.repository */
 const REPOSITORY = String.raw`C:\dev\masseater.dev`;
+
+/** @hime5 sts2-mcp.guest-scripts.dev-loop */
 const DEV_LOOP = String.raw`${REPOSITORY}\apps\sts2-mods\vm\dev-loop.ps1`;
+
+/** @hime5 sts2-mcp.guest-scripts.instances-file */
 const INSTANCES_FILE = String.raw`C:\dev\logs\instances.json`;
+
+/** @hime5 sts2-mcp.guest-scripts.deployed-file */
 const DEPLOYED_FILE = String.raw`C:\dev\logs\deployed.json`;
+
+/** @hime5 sts2-mcp.guest-scripts.installed-prefix */
 export const INSTALLED_PREFIX = "INSTALLED=";
+
+/** @hime5 sts2-mcp.guest-scripts.wanted-prefix */
 export const WANTED_PREFIX = "WANTED=";
+
+/** @hime5 sts2-mcp.guest-scripts.single */
 const SINGLE = 1;
 
 const lines = (parts: readonly string[]): string => pipe(parts, Arr.join("\n"));
@@ -91,6 +104,7 @@ export const deployScript = ({ ref, mods }: Deploy): string =>
 export const launchScript = ({ instances, mods }: Launch): string =>
   lines([devLoop({ mods, instances, launch: true, build: false }), "exit $LASTEXITCODE"]);
 
+/** @hime5 sts2-mcp.guest-scripts.stop-script */
 export const stopScript = lines([
   "Get-Process SlayTheSpire2 -ErrorAction SilentlyContinue | Stop-Process -Force",
   "Start-Sleep 2",

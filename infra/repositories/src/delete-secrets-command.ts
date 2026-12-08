@@ -7,8 +7,10 @@ import { Array as Arr, Console, Effect, Stream } from "effect";
 import { OWNER } from "#/credential/index.ts";
 import { requestedNames, requestedRepositories } from "#/manage-repositories/index.ts";
 
+/** @hime5 repositories.delete-secrets-command.broker-repository */
 const BROKER_REPOSITORY = "masseater.dev";
 
+/** @hime5 repositories.delete-secrets-command.page-size */
 const PAGE_SIZE = 100;
 
 const deleteFrom = Effect.fn("deleteFrom")(function* deleteFrom(
@@ -33,6 +35,7 @@ const deleteFrom = Effect.fn("deleteFrom")(function* deleteFrom(
   );
 });
 
+/** @hime5 repositories.delete-secrets-command.delete-secrets */
 const deleteSecrets = Effect.gen(function* deleteSecrets() {
   const secrets = yield* requestedNames("SECRETS");
   const repositories = yield* requestedRepositories("REPOSITORIES");

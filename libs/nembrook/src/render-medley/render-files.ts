@@ -21,6 +21,7 @@ import { loadBank, renderMedley } from "#/render-medley/synthesize.ts";
 import type { Rendered } from "#/render-medley/synthesize.ts";
 import { SongDataSchema } from "#/song/index.ts";
 
+/** @hime5 nembrook.render-files.master */
 const MASTER = "Main_Output";
 
 const decodeDesign = Schema.decodeEffect(Schema.fromJsonString(DesignSchema));

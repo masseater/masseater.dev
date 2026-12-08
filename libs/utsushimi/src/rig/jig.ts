@@ -5,6 +5,7 @@ import { ONE, TAU, ZERO } from "#/consts.ts";
 import { Num } from "#/num.ts";
 import { Vec } from "#/vec.ts";
 
+/** @hime5 utsushimi.rig.jig.puru */
 const PURU = {
   end: 0.95,
   anticipate: 0.04,
@@ -28,6 +29,7 @@ const PURU = {
   ampY: 0.39,
 };
 
+/** @hime5 utsushimi.rig.jig.jig */
 const JIG = {
   armBelow: 0.4,
   fireAbove: 0.94,
@@ -103,6 +105,7 @@ export interface Gaze {
   readonly gazeY: number;
 }
 
+/** @hime5 utsushimi.rig.jig.puru-vector */
 const puru = new Vec();
 
 export class Jig {

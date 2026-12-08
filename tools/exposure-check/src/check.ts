@@ -9,6 +9,7 @@ import { runProbes } from "#/run-probes/index.ts";
 
 import { readingFrom } from "./unreadable.ts";
 
+/** @hime5 exposure-check.check.nothing */
 const NOTHING = { hosts: [], workers: [], repositories: [] };
 
 const taggedError = Schema.TaggedError;

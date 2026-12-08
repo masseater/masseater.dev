@@ -9,7 +9,10 @@ import type { Survey } from "./survey.ts";
 import { GROUND } from "./tile.ts";
 import type { District, TileKind } from "./tile.ts";
 
+/** @hime5 tactics-base.zoning.paving */
 const PAVING = { concrete: 0.85, plaza: 0.6 } as const;
+
+/** @hime5 tactics-base.zoning.inner */
 const INNER = {
   park: 0.66,
   lowrise: 0.3,
@@ -18,6 +21,8 @@ const INNER = {
   hill: { scale: 0.11, east: 7, south: 3, floor: 0.72 },
   raised: 2,
 } as const;
+
+/** @hime5 tactics-base.zoning.outer */
 const OUTER = {
   park: 0.7,
   towers: 0.3,
@@ -26,7 +31,11 @@ const OUTER = {
   midrise: 0.34,
   dense: 0.1,
 } as const;
+
+/** @hime5 tactics-base.zoning.ring */
 const RING = { towers: 0.4, midrise: 0.03, dense: 0.22, outskirts: 0.66 } as const;
+
+/** @hime5 tactics-base.zoning.far */
 const FAR = {
   thin: 0.56,
   farThin: 0.5,
@@ -38,6 +47,8 @@ const FAR = {
   jitter: 1.6,
   farJitter: 3,
 } as const;
+
+/** @hime5 tactics-base.zoning.full */
 const FULL = 1;
 
 const paving = (survey: Survey): TileKind => {
@@ -172,6 +183,7 @@ const far = (survey: Survey): Lot => {
   });
 };
 
+/** @hime5 tactics-base.zoning.rules */
 const RULES: readonly Rule[] = [...CORE_RULES, inner, outer, ring];
 
 export const lotAt = (survey: Survey): Lot =>

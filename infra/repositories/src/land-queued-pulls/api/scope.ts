@@ -12,6 +12,7 @@ export type Fields = Readonly<Record<string, string | number>>;
 
 export type Note = Readonly<{ event: string; fields: Fields }>;
 
+/** @hime5 repositories.scope.page-size */
 export const PAGE_SIZE = 100;
 
 const isHttpFailure = Schema.is(Schema.Struct({ status: Schema.Finite }));

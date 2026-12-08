@@ -7,6 +7,7 @@ import type { PluggableList } from "unified";
 import { rehypeFootnotePreview } from "./rehype-footnote-preview.ts";
 import { rehypeTableLabel } from "./rehype-table-label.ts";
 
+/** @hime5 entry-markdown.rehype-plugins.rehype-plugins */
 export const rehypePlugins: PluggableList = [
   rehypeSlug,
   rehypeTableLabel,

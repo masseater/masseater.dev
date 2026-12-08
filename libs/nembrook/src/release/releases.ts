@@ -6,6 +6,7 @@ import type { Block, Project, Release } from "#/project/index.ts";
 import { barSeconds } from "#/song/index.ts";
 import type { Library } from "#/song/index.ts";
 
+/** @hime5 nembrook.releases.next */
 const NEXT = 1;
 
 const byExported = Order.mapInput(Order.String, (release: Release) => release.exported);

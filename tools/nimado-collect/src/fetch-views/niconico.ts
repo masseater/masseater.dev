@@ -3,14 +3,31 @@ import type { HttpClient, HttpClientError } from "effect/http";
 
 import { getJson } from "#/api/index.ts";
 
+/** @hime5 nimado-collect.niconico.endpoint */
 const ENDPOINT = "https://snapshot.search.nicovideo.jp/api/v2/snapshot/video/contents/search";
+
+/** @hime5 nimado-collect.niconico.nico-batch */
 export const NICO_BATCH = 100;
+
+/** @hime5 nimado-collect.niconico.context */
 const CONTEXT = "nimado";
+
+/** @hime5 nimado-collect.niconico.backoff-seconds */
 const BACKOFF_SECONDS = 10;
+
+/** @hime5 nimado-collect.niconico.min-pause-millis */
 const MIN_PAUSE_MILLIS = 500;
+
+/** @hime5 nimado-collect.niconico.backoff */
 const BACKOFF = Duration.seconds(BACKOFF_SECONDS);
+
+/** @hime5 nimado-collect.niconico.min-pause */
 const MIN_PAUSE = Duration.millis(MIN_PAUSE_MILLIS);
+
+/** @hime5 nimado-collect.niconico.query-param */
 const QUERY_PARAM = "q";
+
+/** @hime5 nimado-collect.niconico.everything */
 const EVERYTHING = "";
 
 const Hit = Schema.Struct({ contentId: Schema.String, viewCounter: Schema.Int });

@@ -7,28 +7,30 @@ import type { MemoryStore } from "#/api/index.test.support.ts";
 
 import { accessOAuthRoute } from "./access-oauth-login.ts";
 
+/** @hime5 repositories.access-oauth-login.test.support.team */
 const TEAM = "https://masseater.cloudflareaccess.com";
-/** @internal */
+/** @hime5 repositories.access-oauth-login.test.support.site @internal */
 export const SITE = "personal.masseater.dev";
-/** @internal */
+/** @hime5 repositories.access-oauth-login.test.support.broker @internal */
 export const BROKER = "https://credentials.masseater.dev";
-/** @internal */
+/** @hime5 repositories.access-oauth-login.test.support.code @internal */
 export const CODE = "issued-code";
-/** @internal */
+/** @hime5 repositories.access-oauth-login.test.support.created @internal */
 export const CREATED = 201;
-/** @internal */
+/** @hime5 repositories.access-oauth-login.test.support.not-found @internal */
 export const NOT_FOUND = 404;
-/** @internal */
+/** @hime5 repositories.access-oauth-login.test.support.ok @internal */
 export const OK = 200;
-/** @internal */
+/** @hime5 repositories.access-oauth-login.test.support.found @internal */
 export const FOUND = 302;
-/** @internal */
+/** @hime5 repositories.access-oauth-login.test.support.bad-request @internal */
 export const BAD_REQUEST = 400;
 
 /** @internal */
 export const json = (body: unknown, status = OK): Response =>
   Response.json(body, { status, headers: { "cache-control": "no-store" } });
 
+/** @hime5 repositories.access-oauth-login.test.support.server-metadata */
 const SERVER_METADATA = {
   issuer: TEAM,
   authorization_endpoint: `${TEAM}/cdn-cgi/access/oauth/authorization`,
@@ -37,6 +39,7 @@ const SERVER_METADATA = {
   code_challenge_methods_supported: ["S256"],
 };
 
+/** @hime5 repositories.access-oauth-login.test.support.routes */
 const ROUTES: Readonly<Record<string, () => Response>> = {
   [`GET https://${SITE}/.well-known/oauth-protected-resource`]: () =>
     json({ resource: `https://${SITE}`, authorization_servers: [TEAM] }),
@@ -64,6 +67,7 @@ export const fakeAccess = (request: Request): Promise<Response> => {
   );
 };
 
+/** @hime5 repositories.access-oauth-login.test.support.empty */
 const EMPTY = 0;
 
 const workerRequestOf = (request: StrictRequest<DefaultBodyType>, body: ArrayBuffer): Request =>
@@ -83,7 +87,7 @@ const answering =
       ),
     );
 
-/** @internal */
+/** @hime5 repositories.access-oauth-login.test.support.network @internal */
 export const network = setupServer();
 
 /** @internal */

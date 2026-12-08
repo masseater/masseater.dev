@@ -10,10 +10,19 @@ import type { Automation, Track } from "#/song/index.ts";
 import type { Shell } from "./shell.ts";
 import { mark, say } from "./stage-text.ts";
 
+/** @hime5 daw-view.stage-heads.none */
 const NONE = 0;
+
+/** @hime5 daw-view.stage-heads.one */
 const ONE = 1;
+
+/** @hime5 daw-view.stage-heads.shift-decimals */
 const SHIFT_DECIMALS = 2;
+
+/** @hime5 daw-view.stage-heads.just-after */
 const JUST_AFTER = 1e-4;
+
+/** @hime5 daw-view.stage-heads.flash */
 const FLASH = 0.09;
 
 const turn = (scroller: Scroller, target: Option.Option<number>): void => {

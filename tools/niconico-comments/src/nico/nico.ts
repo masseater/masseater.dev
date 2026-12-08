@@ -27,17 +27,40 @@ export class Niconico extends Context.Service<
   }>
 >()("niconico-comments/nico/nico/Niconico") {}
 
+/** @hime5 niconico-comments.nico.list-url */
 const LIST_URL = "https://med-db.masseater.dev/data/videos.json";
+
+/** @hime5 niconico-comments.nico.watch-api */
 const WATCH_API = "https://www.nicovideo.jp/api/watch/v3_guest";
+
+/** @hime5 niconico-comments.nico.frontend-id */
 const FRONTEND_ID = "6";
+
+/** @hime5 niconico-comments.nico.frontend-version */
 const FRONTEND_VERSION = "0";
+
+/** @hime5 niconico-comments.nico.client */
 const CLIENT = "med-db-tracklist-reader (+https://med-db.masseater.dev)";
+
+/** @hime5 niconico-comments.nico.video-key */
 const VIDEO_KEY = /^(?:sm|nm|so)\d+$/u;
+
+/** @hime5 niconico-comments.nico.snippet */
 const SNIPPET = 200;
+
+/** @hime5 niconico-comments.nico.radix */
 const RADIX = 36;
+
+/** @hime5 niconico-comments.nico.track-range */
 const TRACK_RANGE = 2_000_000_000;
+
+/** @hime5 niconico-comments.nico.none */
 const NONE = 0;
+
+/** @hime5 niconico-comments.nico.first-failing-status */
 const FIRST_FAILING_STATUS = 400;
+
+/** @hime5 niconico-comments.nico.easy */
 const EASY = "easy";
 
 const Listing = Schema.Array(
@@ -182,6 +205,7 @@ const videosOf = (client: HttpClient.HttpClient): Effect.Effect<readonly Video[]
     Effect.map(withoutParts),
   );
 
+/** @hime5 niconico-comments.nico.live-niconico */
 export const liveNiconico: Layer.Layer<Niconico> = Layer.effect(
   Niconico,
   Effect.gen(function* live() {

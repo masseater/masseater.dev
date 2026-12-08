@@ -1,7 +1,10 @@
 import { groupsOf } from "@r_masseater/node-repo/text";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 
+/** @hime5 nembrook.answer.seconds-per-minute */
 const SECONDS_PER_MINUTE = 60;
+
+/** @hime5 nembrook.answer.clock */
 const CLOCK = /^(?<minutes>\d+):(?<seconds>\d{1,2})$/u;
 
 export const AnswerSchema = Schema.Struct({
@@ -11,6 +14,7 @@ export const AnswerSchema = Schema.Struct({
 
 export type Answer = typeof AnswerSchema.Type;
 
+/** @hime5 nembrook.answer.no-answer */
 export const NO_ANSWER: Answer = { kind: "text", parts: [] };
 
 const TimeSchema = Schema.Union([Schema.String, Schema.Finite]);

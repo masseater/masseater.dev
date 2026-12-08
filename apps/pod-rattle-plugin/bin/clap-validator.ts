@@ -1,3 +1,3 @@
-import { runClapValidator } from "#/app/clap-validator-command.ts";
+import { runClapValidator } from "#/clap-validator-command.ts";
 
 runClapValidator();

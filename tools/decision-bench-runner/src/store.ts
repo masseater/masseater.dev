@@ -2,6 +2,7 @@ import type { TaskId } from "bench-summary/schema";
 import { Context, Effect, Option, Schema, Array as Arr, pipe, String as Str } from "effect";
 import type { Scope } from "effect";
 
+/** @hime5 decision-bench-runner.store.indent */
 const INDENT = 2;
 
 export type Cached<Value> = (key: unknown, compute: Effect.Effect<Value>) => Effect.Effect<Value>;

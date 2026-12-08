@@ -1,6 +1,9 @@
 import { Option } from "effect";
 
+/** @hime5 daw-view.scroller.slack */
 const SLACK = 1.5;
+
+/** @hime5 daw-view.scroller.near */
 const NEAR = 3;
 
 export interface Scroller {

@@ -5,16 +5,27 @@ import { CREDENTIAL_BROKER_AUDIENCE } from "#/config/index.ts";
 
 import type { GitHubGrant } from "./credential-grants.ts";
 
+/** @hime5 repositories.github-oidc.issuer */
 const ISSUER = "https://token.actions.githubusercontent.com";
+
+/** @hime5 repositories.github-oidc.owner */
 export const OWNER = "masseater";
+
+/** @hime5 repositories.github-oidc.owner-id */
 export const OWNER_ID = "62135405";
+
+/** @hime5 repositories.github-oidc.trusted-events */
 const TRUSTED_EVENTS: ReadonlySet<string> = new Set([
   "push",
   "schedule",
   "workflow_dispatch",
   "repository_dispatch",
 ]);
+
+/** @hime5 repositories.github-oidc.algorithms */
 const ALGORITHMS = ["RS256"];
+
+/** @hime5 repositories.github-oidc.default-branch */
 const DEFAULT_BRANCH = "refs/heads/main";
 
 const jwks = createRemoteJWKSet(new URL(`${ISSUER}/.well-known/jwks`));
@@ -44,6 +55,7 @@ export class Rejected extends taggedError<Rejected, { readonly brand: unique sym
 const bearer = (request: Request): string =>
   Str.replace(/^Bearer /u, "")(request.headers.get("authorization") ?? "");
 
+/** @hime5 repositories.github-oidc.trusted-claims */
 const TRUSTED_CLAIMS = {
   repository_owner_id: OWNER_ID,
   repository_owner: OWNER,
@@ -86,6 +98,7 @@ export const grantKeys = (claims: typeof Claims.Type): readonly string[] =>
     Option.getOrElse(() => [claims.repository_id]),
   );
 
+/** @hime5 repositories.github-oidc.workflows-directory */
 const WORKFLOWS_DIRECTORY = "/.github/workflows/";
 
 export const workflowFile = (claims: typeof Claims.Type): Option.Option<string> =>

@@ -29,13 +29,20 @@ export interface Tuning {
 export type Names = Readonly<Record<string, string>>;
 export type Numbers = Readonly<Record<string, number>>;
 
+/** @hime5 utsushimi.tuning.phys-names */
 export const PHYS_NAMES = { gain: "gain", stiffness: "k", damping: "c" } as const;
+
+/** @hime5 utsushimi.tuning.shape-names */
 export const SHAPE_NAMES = { open: "open", width: "width", offset: "y" } as const;
+
+/** @hime5 utsushimi.tuning.phys-bounds */
 const PHYS_BOUNDS = {
   gain: PHYS_TABLE.gain,
   stiffness: PHYS_TABLE.stiffness,
   damping: PHYS_TABLE.damping,
 } as const;
+
+/** @hime5 utsushimi.tuning.taste */
 const TASTE = { taste: PHYS_TABLE.taste } as const;
 
 const readTable = (key: string): Table =>
@@ -177,6 +184,7 @@ const shapesRounded = (shapes: Shapes): Table => pipe(shapes, Rec.map(roundedSha
 const saveShapes = (keys: ModelKeys, shapes: Shapes): Option.Option<string> =>
   write(keys.shapes, shapesOut(shapes));
 
+/** @hime5 utsushimi.tuning.tunings */
 export const Tunings = {
   loadTuning,
   loadEye,

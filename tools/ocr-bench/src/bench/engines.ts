@@ -5,6 +5,7 @@ export type Engine =
   | Readonly<{ kind: "tesseract"; id: string; label: string }>
   | Readonly<{ kind: "vlm"; id: string; label: string }>;
 
+/** @hime5 ocr-bench.engines.engines */
 export const ENGINES: readonly Engine[] = [
   { kind: "recorded", id: "indra-ocr", label: "Indra OCR 1.1" },
   { kind: "recorded", id: "ndlocr-lite", label: "NDLOCR-Lite 1.3" },

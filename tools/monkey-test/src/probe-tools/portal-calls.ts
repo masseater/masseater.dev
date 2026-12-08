@@ -42,9 +42,16 @@ export type Reported = typeof ReportedCall.Type;
 
 export type PortalCall = Readonly<{ tool: string; label: string; arguments: unknown }>;
 
+/** @hime5 monkey-test.portal-calls.shortest-repeated */
 const SHORTEST_REPEATED = 1000;
+
+/** @hime5 monkey-test.portal-calls.one-character */
 const ONE_CHARACTER = 1;
+
+/** @hime5 monkey-test.portal-calls.server-error */
 const SERVER_ERROR = /HTTP 5\d\d|internal error|-32603|[A-Z]+_ERROR \(code = \d+\)/iu;
+
+/** @hime5 monkey-test.portal-calls.output-violation */
 const OUTPUT_VIOLATION = /^Output validation error|^Tool ".+" not found/u;
 
 type Fields = Readonly<Record<string, unknown>>;

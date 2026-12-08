@@ -2,6 +2,7 @@ import { Array as Arr, pipe } from "effect";
 
 import type { PullRequest } from "#/land-queued-pulls/model/pull-request.ts";
 
+/** @hime5 repositories.pull-request.test.support.main */
 export const MAIN = "main";
 
 export const pull = (number: number): PullRequest => ({

@@ -1,6 +1,9 @@
 import { Schema } from "effect";
 
+/** @hime5 repository-ci.deployment.production */
 const PRODUCTION = "production";
+
+/** @hime5 repository-ci.deployment.stages */
 const STAGES = "stages";
 
 /** @internal */

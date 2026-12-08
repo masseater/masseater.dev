@@ -10,9 +10,16 @@ import { snapshotAfter } from "./snapshot.ts";
 
 type Stack = (typeof Stacks.Type)[number];
 
+/** @hime5 repository-ci.deploy-production.stack-timeout-minutes */
 const STACK_TIMEOUT_MINUTES = 10;
+
+/** @hime5 repository-ci.deploy-production.stack-timeout */
 const STACK_TIMEOUT = Duration.minutes(STACK_TIMEOUT_MINUTES);
+
+/** @hime5 repository-ci.deploy-production.snapshot-after-minutes */
 const SNAPSHOT_AFTER_MINUTES = 7;
+
+/** @hime5 repository-ci.deploy-production.snapshot-after */
 const SNAPSHOT_AFTER = Duration.minutes(SNAPSHOT_AFTER_MINUTES);
 
 const deploy = Effect.fn("deploy")(function* deploy(root: string, { name, filter }: Stack) {
@@ -27,7 +34,7 @@ const deploy = Effect.fn("deploy")(function* deploy(root: string, { name, filter
   yield* record(deployment);
 });
 
-/** @internal */
+/** @hime5 repository-ci.deploy-production.deploy-production @internal */
 export const deployProduction = Effect.gen(function* deployProduction() {
   const stacks = yield* Config.String("STACKS").pipe(Effect.flatMap(Schema.decodeEffect(Stacks)));
   const { workspaceRoot } = yield* workspace;

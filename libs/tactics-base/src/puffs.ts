@@ -8,6 +8,7 @@ import type { Wisp } from "#/roam-base/index.ts";
 import type { Member } from "./cast.ts";
 import type { Focus } from "./focus.ts";
 
+/** @hime5 tactics-base.puffs.departure */
 const DEPARTURE = { from: 0.3, until: 0.8 } as const;
 
 const spotOf = (member: Member, { at }: Wisp): Source["spot"] => {

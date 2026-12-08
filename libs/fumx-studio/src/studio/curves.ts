@@ -1,8 +1,15 @@
 import type { Bus } from "./bus.ts";
 
+/** @hime5 fumx-studio.curves.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.curves.first */
 const FIRST = 0;
+
+/** @hime5 fumx-studio.curves.step */
 const STEP = 1;
+
+/** @hime5 fumx-studio.curves.next */
 const NEXT = 1;
 
 export interface Curve {

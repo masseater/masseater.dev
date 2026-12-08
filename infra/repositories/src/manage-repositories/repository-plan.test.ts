@@ -19,17 +19,26 @@ const repository = (
   ...overrides,
 });
 
+/** @hime5 repositories.repository-plan.test.published */
 const PUBLISHED = 1;
+
+/** @hime5 repositories.repository-plan.test.hidden */
 const HIDDEN = 2;
+
+/** @hime5 repositories.repository-plan.test.site */
 const SITE = 3;
+
+/** @hime5 repositories.repository-plan.test.old */
 const OLD = 4;
 
+/** @hime5 repositories.repository-plan.test.plan */
 const plan: Plan = {
   publishes: new Set([PUBLISHED]),
   archives: new Set([OLD]),
   profiles: { app: { description: "アプリ" } },
 };
 
+/** @hime5 repositories.repository-plan.test.managed */
 const managed: readonly ManagedRepository[] = [
   repository(PUBLISHED, "app"),
   repository(HIDDEN, "notes"),

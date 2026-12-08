@@ -23,15 +23,34 @@ import type { Pairing } from "./subject.ts";
 import { WINDOW_BEATS } from "./windows.ts";
 import type { Window } from "./windows.ts";
 
+/** @hime5 nembrook.cores.none */
 const NONE = 0;
+
+/** @hime5 nembrook.cores.full */
 const FULL = 1;
+
+/** @hime5 nembrook.cores.pair */
 const PAIR = 2;
+
+/** @hime5 nembrook.cores.threshold */
 const THRESHOLD = { vocal: 0.45, sung: 26, overlap: 20, clash: 2 } as const;
+
+/** @hime5 nembrook.cores.weight */
 const WEIGHT = { clash: -1.5, same: 2, chords: 1.5, hot: 1.2, overlap: 0.3 } as const;
+
+/** @hime5 nembrook.cores.full-overlap */
 const FULL_OVERLAP = 32;
+
+/** @hime5 nembrook.cores.kept */
 const KEPT = 4;
+
+/** @hime5 nembrook.cores.near-bars */
 const NEAR_BARS = 3;
+
+/** @hime5 nembrook.cores.signature */
 const SIGNATURE = { notes: 32, stride: 2 } as const;
+
+/** @hime5 nembrook.cores.rest-mark */
 const REST_MARK = ".";
 
 export const ratioDigits = rounded(PAIR);

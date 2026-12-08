@@ -14,6 +14,7 @@ export type Mood = Readonly<{
   disc: Option.Option<Readonly<{ height: number; shade: string }>>;
 }>;
 
+/** @hime5 tactics-base.moods.moods */
 export const MOODS: Readonly<Record<MoodName, Mood>> = {
   day: {
     ambient: { shade: "#aebccc", level: 0.62 },
@@ -47,7 +48,10 @@ export const MOODS: Readonly<Record<MoodName, Mood>> = {
   },
 };
 
+/** @hime5 tactics-base.moods.hours */
 const HOURS = { dawn: 5, morning: 7, evening: 16, nightfall: 19 } as const;
+
+/** @hime5 tactics-base.moods.azimuth */
 const AZIMUTH = -39;
 
 export const moodAt = (hour: number): MoodName => {

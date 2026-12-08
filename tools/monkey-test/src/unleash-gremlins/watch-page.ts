@@ -3,6 +3,7 @@ import type { Page } from "playwright";
 
 import type { LogItem } from "#/unleash-gremlins/observation-log.ts";
 
+/** @hime5 monkey-test.watch-page.server-error */
 const SERVER_ERROR = 500;
 
 const watchPage = Effect.fn("monkey.watchPage")(function* watchPage(page: Page) {

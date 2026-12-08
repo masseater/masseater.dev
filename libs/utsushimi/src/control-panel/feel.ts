@@ -14,13 +14,20 @@ import { Tastes } from "./tastes.ts";
 
 type Taste = Readonly<Record<UserKey, number>>;
 
+/** @hime5 utsushimi.feel.presets */
 const PRESETS: readonly (readonly [string, Taste])[] = [
   ["おちついた", { sway: 0.5, body: 0.6, puru: 0.6 }],
   ["ふつう", { sway: 1, body: 1, puru: 1 }],
   ["元気", { sway: 1.5, body: 1.4, puru: 1.4 }],
 ];
+
+/** @hime5 utsushimi.feel.plain */
 const PLAIN: Taste = { sway: 1, body: 1, puru: 1 };
+
+/** @hime5 utsushimi.feel.near */
 const NEAR = 0.005;
+
+/** @hime5 utsushimi.feel.user-keys */
 const USER_KEYS = Rec.keys(USER_TABLE);
 
 class Feel {
@@ -129,4 +136,5 @@ const wire =
     Tastes.wire(parts)({ root: holder, resets: at.resets });
   };
 
+/** @hime5 utsushimi.feel.feelings */
 export const Feelings = { wire };

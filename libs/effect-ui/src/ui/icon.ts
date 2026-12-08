@@ -4,8 +4,10 @@ import type { IconNode } from "lucide";
 
 import type { SvgIconElement } from "#/element-types.ts";
 
+/** @hime5 effect-ui.icon.icon-size */
 const ICON_SIZE = "24";
 
+/** @hime5 effect-ui.icon.svg-attributes */
 const SVG_ATTRIBUTES = {
   viewBox: `0 0 ${ICON_SIZE} ${ICON_SIZE}`,
   fill: "none",

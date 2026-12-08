@@ -2,6 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { answerOf, carriesBearer } from "./request-rules.ts";
 
+/** @hime5 monkey-test.request-rules.test.origin */
 const ORIGIN = "https://site.test";
 
 describe("answerOf", () => {

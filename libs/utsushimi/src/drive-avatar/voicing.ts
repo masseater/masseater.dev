@@ -23,10 +23,12 @@ export interface VoicingParts {
   readonly lipDemo: boolean;
 }
 
+/** @hime5 utsushimi.voicing.voicing */
 const VOICING = {
   talk: "こんにちは、くらげちゃんです。きょうも いちにち、よろしくおねがいします。えへへ、うまく しゃべれてるかな。みてくれて、ありがとー。",
 };
 
+/** @hime5 utsushimi.voicing.loud */
 const LOUD: Omit<VowelInput, "weights"> = { volume: ONE, voiced: ONE, loud: Option.some(ONE) };
 
 export class Voicing {

@@ -4,11 +4,22 @@ import { tune } from "#/song/index.test.support.ts";
 
 import { chordMoveName, firstSungBar, keyName, preparedOf, sourceUrl } from "./describe.ts";
 
+/** @hime5 nembrook.describe.test.fifth-up */
 const FIFTH_UP = 7;
+
+/** @hime5 nembrook.describe.test.unknown-move */
 const UNKNOWN_MOVE = 12;
+
+/** @hime5 nembrook.describe.test.voice */
 const VOICE = { silent: 0, breath: 0.1, sung: 0.5, loud: 0.9 } as const;
+
+/** @hime5 nembrook.describe.test.quiet */
 const QUIET = [VOICE.silent, VOICE.breath, VOICE.sung, VOICE.loud];
+
+/** @hime5 nembrook.describe.test.sung-from */
 const SUNG_FROM = 2;
+
+/** @hime5 nembrook.describe.test.tonic */
 const TONIC = { key: "first", root: 0 } as const;
 
 describe("describing a song", () => {

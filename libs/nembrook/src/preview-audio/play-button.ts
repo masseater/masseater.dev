@@ -7,6 +7,7 @@ import { Play, Square } from "lucide";
 import { Playback, isActive } from "#/preview-audio/playback.ts";
 import type { AnyPlayback } from "#/preview-audio/playback.ts";
 
+/** @hime5 nembrook.play-button.stop */
 const STOP = "止める";
 
 const captionOf = (playback: AnyPlayback, text: string): string =>

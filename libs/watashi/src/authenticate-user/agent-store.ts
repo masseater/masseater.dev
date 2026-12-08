@@ -10,6 +10,7 @@ import type { HttpClientError } from "effect/http";
 
 import type { AgentStore, ServiceToken } from "#/config/index.ts";
 
+/** @hime5 watashi.agent-store.cloudflare-api */
 const CLOUDFLARE_API = "https://api.cloudflare.com/client/v4";
 
 const objectRequest =

@@ -6,13 +6,28 @@ import type { GitHubRequestFailed } from "#/land-queued-pulls/model/index.ts";
 import type { Scope } from "./scope.ts";
 import { PAGE_SIZE, github } from "./scope.ts";
 
+/** @hime5 repositories.default-branch.verify-workflow */
 const VERIFY_WORKFLOW = "verify.yml";
+
+/** @hime5 repositories.default-branch.verify-job */
 const VERIFY_JOB = "verify";
+
+/** @hime5 repositories.default-branch.recent-runs */
 const RECENT_RUNS = 10;
+
+/** @hime5 repositories.default-branch.completed */
 const COMPLETED = "completed";
+
+/** @hime5 repositories.default-branch.unsettled */
 const UNSETTLED: ReadonlySet<string> = new Set(["cancelled", "skipped"]);
+
+/** @hime5 repositories.default-branch.not-found */
 const NOT_FOUND = 404;
+
+/** @hime5 repositories.default-branch.plan-required */
 const PLAN_REQUIRED = 403;
+
+/** @hime5 repositories.default-branch.red */
 const RED: ReadonlySet<string> = new Set(["failure", "startup_failure", "timed_out"]);
 
 const CheckContext = Schema.Struct({ context: Schema.String });

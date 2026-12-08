@@ -4,6 +4,7 @@ import { Command, Flag } from "effect/cli";
 
 import { sts2 } from "#/generate-bindings/index.ts";
 
+/** @hime5 protocol-codegen.protocol-codegen-command.sts2-output */
 const STS2_OUTPUT = "../../apps/sts2-mods/mods/AgentBridge/AgentBridgeCode/Protocol.g.cs";
 
 const taggedError = Schema.TaggedError;
@@ -31,6 +32,7 @@ const verify = Effect.fn("verify")(function* verify({ path: output, source }: Ou
   );
 });
 
+/** @hime5 protocol-codegen.protocol-codegen-command.command */
 const command = Command.make(
   "protocol-codegen",
   { check: Flag.Boolean("check").pipe(Flag.withDefault(false)) },

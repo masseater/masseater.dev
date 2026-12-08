@@ -9,14 +9,20 @@ import { landRepository } from "./land-repository.ts";
 import { PAGE_SIZE, clientOf, github } from "./scope.ts";
 import type { Target } from "./scope.ts";
 
+/** @hime5 repositories.queue-sweep.queue-workflow */
 const QUEUE_WORKFLOW = ".github/workflows/update-branches.yml";
+
+/** @hime5 repositories.queue-sweep.single */
 const SINGLE = 1;
+
+/** @hime5 repositories.queue-sweep.busy-at-once */
 const BUSY_AT_ONCE = 4;
 
 export type Swept = Readonly<{ repositoryId: string; outcome: Outcome }>;
 
 export type Sweeping = Readonly<{ token: string; env: AppStoreEnv }>;
 
+/** @hime5 repositories.queue-sweep.queue-grant */
 export const QUEUE_GRANT = {
   permissions: {
     actions: "read",

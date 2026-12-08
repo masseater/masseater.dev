@@ -37,6 +37,7 @@ import type { CredentialBrokerEnv } from "./credential-broker-env.ts";
 import { scheduledJobs } from "./scheduled-jobs.ts";
 import { sideRoute } from "./side-routes.ts";
 
+/** @hime5 repositories.credential-broker.token-lifetime */
 const TOKEN_LIFETIME = { hours: 1 } as const;
 
 const PermissionGroups = Schema.Struct({ id: Schema.String }).pipe(Schema.Array, Schema.mutable);
@@ -72,6 +73,7 @@ const Grants = Schema.fromJsonString(
   }),
 );
 
+/** @hime5 repositories.credential-broker.logger */
 const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
 
 const toTokenTime = flow(
@@ -80,6 +82,7 @@ const toTokenTime = flow(
   Str.replace(/\.\d{3}Z$/u, "Z"),
 );
 
+/** @hime5 repositories.credential-broker.expiry */
 const expiry: Effect.Effect<string> = DateTime.now.pipe(Effect.map(toTokenTime));
 
 type BrokerContext = CloudflareOpContext;
@@ -193,6 +196,7 @@ const sharedKeys = (env: CredentialBrokerEnv): Effect.Effect<Option.Option<Issue
     Effect.map((claudeCodeOauthToken) => Option.some({ claudeCodeOauthToken })),
   );
 
+/** @hime5 repositories.credential-broker.bad-request */
 const BAD_REQUEST = 400;
 
 const issue = (
@@ -267,6 +271,7 @@ const run = <Value>(
   effect: Effect.Effect<Value, never, BrokerContext>,
 ): Promise<Value> => runner(Layer.mergeAll(logger, cloudflare(env)))(effect);
 
+/** @hime5 repositories.credential-broker.worker */
 const worker = {
   fetch: (request: Request, env: CredentialBrokerEnv): Promise<Response> =>
     run(env, handle(request, env)),

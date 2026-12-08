@@ -76,6 +76,7 @@ type Policy = Readonly<{
   resources: Readonly<Record<string, unknown>>;
 }>;
 
+/** @hime5 repositories.cloudflare-tokens-command.resource-id */
 const RESOURCE_ID = /[0-9a-f]{32}/gu;
 
 const groupNames = (policy: Policy): string =>
@@ -146,6 +147,7 @@ const grant = (accountId: string): Effect.Effect<void, ConfigError, CloudflareOp
     yield* Console.log(line);
   });
 
+/** @hime5 repositories.cloudflare-tokens-command.program */
 const program = Effect.gen(function* tokens() {
   const accountId = yield* Config.String("CLOUDFLARE_ACCOUNT_ID");
   const deleteTokenIds = yield* Config.String("DELETE_TOKEN_IDS").pipe(Config.withDefault(""));

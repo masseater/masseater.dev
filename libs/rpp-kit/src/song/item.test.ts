@@ -48,6 +48,7 @@ test("SOFFS に拍の数が無ければ、秒をアイテムの位置のテン�
   ]);
 });
 
+/** @hime5 rpp-kit.item.test.rate-rpp */
 const RATE_RPP = `<REAPER_PROJECT 0.1 7.0 0
   TEMPO 120 4 4
   <TEMPOENVEX
@@ -73,6 +74,7 @@ const RATE_RPP = `<REAPER_PROJECT 0.1 7.0 0
 >
 `;
 
+/** @hime5 rpp-kit.item.test.digits */
 const DIGITS = 4;
 
 test("PLAYRATE はテンポの変わり目をまたいでも、プロジェクトの拍に対してかける", () => {

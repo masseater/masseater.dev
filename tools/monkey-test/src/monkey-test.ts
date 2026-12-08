@@ -23,7 +23,10 @@ class FindingsFound extends taggedError<FindingsFound, { readonly brand: unique 
   { count: Schema.Finite },
 ) {}
 
+/** @hime5 monkey-test.monkey-test.none */
 const NONE = 0;
+
+/** @hime5 monkey-test.monkey-test.any-count */
 const ANY_COUNT = 0;
 
 type Portal = Readonly<{
@@ -111,6 +114,7 @@ const monkey = Effect.fn("monkey.run")(function* monkey(options: Options) {
   });
 });
 
+/** @hime5 monkey-test.monkey-test.command */
 const command = Command.make(
   "monkey-test",
   {
@@ -125,5 +129,5 @@ const command = Command.make(
   monkey,
 );
 
-/** @internal */
+/** @hime5 monkey-test.monkey-test.monkey-test @internal */
 export const monkeyTest = Command.run(command, { version: "0.0.0" });

@@ -7,7 +7,10 @@ import { ensureUpstream, runtime } from "#/api/index.ts";
 
 import { route } from "./vite-plugin.ts";
 
+/** @hime5 utsushimi.publish-plugin.wasm */
 const WASM = "mediapipe-wasm";
+
+/** @hime5 utsushimi.publish-plugin.published */
 const PUBLISHED = [
   "models",
   "face_landmarker.task",
@@ -15,8 +18,14 @@ const PUBLISHED = [
   "LICENSES",
   "THIRD_PARTY_NOTICES.md",
 ] as const;
+
+/** @hime5 utsushimi.publish-plugin.wasm-loader */
 const WASM_LOADER = "vision_wasm_internal.js";
+
+/** @hime5 utsushimi.publish-plugin.wasm-files */
 const WASM_FILES = [WASM_LOADER, "vision_wasm_internal.wasm"] as const;
+
+/** @hime5 utsushimi.publish-plugin.sequential */
 const SEQUENTIAL = { concurrency: 1 } as const;
 
 interface Root {
@@ -35,6 +44,7 @@ interface PublishOptions {
   readonly base: string;
 }
 
+/** @hime5 utsushimi.publish-plugin.upstream-cache */
 export const UPSTREAM_CACHE = fileURLToPath(
   new URL("../../node_modules/.cache/upstream", import.meta.url),
 );

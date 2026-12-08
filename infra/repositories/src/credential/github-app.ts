@@ -11,13 +11,28 @@ import { toPkcs8 } from "#/pkcs8.ts";
 import { GITHUB_APP_PERMISSIONS } from "./credential-grants.ts";
 import { OWNER_ID, verify } from "./github-oidc.ts";
 
+/** @hime5 repositories.github-app.app-key */
 export const APP_KEY = "app";
+
+/** @hime5 repositories.github-app.setup-path */
 export const SETUP_PATH = "/github-app";
+
+/** @hime5 repositories.github-app.finish-path */
 const FINISH_PATH = `${SETUP_PATH}/callback`;
+
+/** @hime5 repositories.github-app.import-path */
 const IMPORT_PATH = `${SETUP_PATH}/import`;
+
+/** @hime5 repositories.github-app.homepage */
 const HOMEPAGE = "https://masseater.dev";
+
+/** @hime5 repositories.github-app.install-url */
 const INSTALL_URL = `https://github.com/apps/${GITHUB_APP_NAME}/installations/new`;
+
+/** @hime5 repositories.github-app.conflict */
 const CONFLICT = 409;
+
+/** @hime5 repositories.github-app.forbidden */
 const FORBIDDEN = 403;
 
 export type GitHubAppEnv = Readonly<{
@@ -241,6 +256,7 @@ const importApp = (input: RouteInput): Effect.Effect<Response, GitHubAppFailed> 
     Effect.flatMap((app) => register(input, app)),
   );
 
+/** @hime5 repositories.github-app.handlers */
 const HANDLERS: Readonly<
   Record<string, (input: RouteInput) => Effect.Effect<Response, GitHubAppFailed>>
 > = {

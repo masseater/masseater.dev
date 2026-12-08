@@ -3,10 +3,13 @@ import { expect, it } from "vite-plus/test";
 
 import { findingsOf, modelsIn, searchTermOf } from "./model-use.ts";
 
+/** @hime5 workers-ai-check.model-use.test.flash */
 const FLASH = "@cf/zai-org/glm-5.3-flash";
 
+/** @hime5 workers-ai-check.model-use.test.inkling */
 const INKLING = "@cf/thinkingmachines/inkling-2-small";
 
+/** @hime5 workers-ai-check.model-use.test.gone */
 const GONE = "@cf/meta/llama-2-7b-chat-int8";
 
 it("コードの文字列からモデル名を重ねずに集める", () => {

@@ -7,6 +7,7 @@ import type { Session } from "#/song/index.ts";
 import { grid, ruler } from "./arrange-ruler.ts";
 import { lanes, tracks } from "./arrange-tracks.ts";
 
+/** @hime5 daw-view.arrange.left */
 const LEFT = 0;
 
 export interface ArrangeFrame {

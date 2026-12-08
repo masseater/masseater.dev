@@ -12,6 +12,7 @@ import type { Drawn, KeyQuad, LidShape } from "./key-quad.ts";
 import { KeyWeights } from "./key-weights.ts";
 import type { Axes } from "./key-weights.ts";
 
+/** @hime5 utsushimi.key-eye.eye */
 const EYE = {
   wide: 1.2,
   wideSpan: 0.2,
@@ -78,6 +79,7 @@ const rowY = (row: number, at: Column): number => {
   );
 };
 
+/** @hime5 utsushimi.key-eye.point */
 const point = new Vec();
 
 export class KeyEye {

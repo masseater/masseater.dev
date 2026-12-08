@@ -1,15 +1,31 @@
 import { Action } from "@masseater.dev/sts2-protocol";
 import { Schema } from "effect";
 
+/** @hime5 sts2-mcp.inputs.max-instances */
 const MAX_INSTANCES = 4;
+
+/** @hime5 sts2-mcp.inputs.min-instances */
 export const MIN_INSTANCES = 1;
+
+/** @hime5 sts2-mcp.inputs.host-instance */
 const HOST_INSTANCE = 0;
+
+/** @hime5 sts2-mcp.inputs.last-instance */
 const LAST_INSTANCE = MAX_INSTANCES - MIN_INSTANCES;
+
+/** @hime5 sts2-mcp.inputs.min-log-lines */
 const MIN_LOG_LINES = 1;
+
+/** @hime5 sts2-mcp.inputs.max-log-lines */
 const MAX_LOG_LINES = 2000;
+
+/** @hime5 sts2-mcp.inputs.default-log-lines */
 export const DEFAULT_LOG_LINES = 200;
+
+/** @hime5 sts2-mcp.inputs.default-ref */
 export const DEFAULT_REF = "main";
 
+/** @hime5 sts2-mcp.inputs.instance-range */
 const InstanceRange = Schema.isBetween({ minimum: HOST_INSTANCE, maximum: LAST_INSTANCE });
 
 const Instance = Schema.Int.check(InstanceRange).annotate({

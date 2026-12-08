@@ -10,10 +10,19 @@ import { arrange } from "./arrange.ts";
 import type { Plan } from "./plan.ts";
 import { cutOf, sampleAt, windowPlan, windowsOf } from "./windows.ts";
 
+/** @hime5 nembrook.windows.test.none */
 const NONE = 0;
+
+/** @hime5 nembrook.windows.test.one */
 const ONE = 1;
+
+/** @hime5 nembrook.windows.test.two */
 const TWO = 2;
+
+/** @hime5 nembrook.windows.test.spread-bars */
 const SPREAD_BARS = 24;
+
+/** @hime5 nembrook.windows.test.edited-bar */
 const EDITED_BAR = 13;
 
 const long = (): Plan => {

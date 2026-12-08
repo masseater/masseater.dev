@@ -11,12 +11,14 @@ const frontmatter = (title: string, date: string, published: boolean): unknown =
   published,
 });
 
+/** @hime5 sloppedia.article.test.frontmatters */
 const frontmatters = {
   "/content/wiki/older.md": frontmatter("古い記事", "2026-01-01", true),
   "/content/wiki/draft.mdx": frontmatter("下書き", "2026-03-01", false),
   "/content/wiki/newer.mdx": frontmatter("新しい記事", "2026-02-01", true),
 };
 
+/** @hime5 sloppedia.article.test.malformed */
 const malformed = { "a.md": frontmatter("記事", "2026/01/01", true) };
 
 describe("articlesOf", () => {

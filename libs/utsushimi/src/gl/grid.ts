@@ -64,4 +64,5 @@ const gridData = (rect: Rect, cell: number): GridData => {
   return { rest, uvs, positions: new Float32Array(rest.length), indices: gridIndices(shape) };
 };
 
+/** @hime5 utsushimi.grid.grid */
 export const Grid = { data: gridData };

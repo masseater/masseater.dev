@@ -1,0 +1,28 @@
+import { bodyStore } from "@masseater.dev/entry-markdown/body-store";
+import type { MarkdownModule } from "@masseater.dev/entry-markdown/effect-ui";
+import { Effect, Option, Schema } from "effect";
+import { Query } from "effect/ui";
+
+/** @hime5 sloppedia.body.store */
+const store = bodyStore(() => import.meta.glob<MarkdownModule>("/content/*.md"));
+
+const pathOf = (slug: string): string => `/content/${slug}.md`;
+
+/** @stability experimental */
+export const findLoadedBody = (slug: string): Option.Option<MarkdownModule> =>
+  store.findLoaded(pathOf(slug));
+
+export const preloadBody = (slug: string): Effect.Effect<void> => store.preload(pathOf(slug));
+
+/** @stability experimental */
+export class LoadBody extends Query.Service<LoadBody>()("sloppedia/LoadBody", {
+  args: { slug: Schema.String },
+  success: Schema.Boolean,
+  staleTime: "Infinity",
+}) {
+  public static readonly layer = this.toLayer(
+    Effect.succeed(({ slug }: Readonly<{ slug: string }>) =>
+      preloadBody(slug).pipe(Effect.map(() => Option.isSome(findLoadedBody(slug)))),
+    ),
+  );
+}

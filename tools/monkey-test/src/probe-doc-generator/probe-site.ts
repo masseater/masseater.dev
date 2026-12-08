@@ -20,16 +20,37 @@ import {
 } from "#/probe-doc-generator/shell-script.ts";
 import { SERVED_ORIGIN, serveDirectory } from "#/serve-directory.ts";
 
+/** @hime5 monkey-test.probe-site.small-phone */
 const SMALL_PHONE = 320;
+
+/** @hime5 monkey-test.probe-site.phone */
 const PHONE = 375;
+
+/** @hime5 monkey-test.probe-site.tablet */
 const TABLET = 768;
+
+/** @hime5 monkey-test.probe-site.laptop */
 const LAPTOP = 1280;
+
+/** @hime5 monkey-test.probe-site.desktop */
 const DESKTOP = 1920;
+
+/** @hime5 monkey-test.probe-site.none */
 const NONE = 0;
+
+/** @hime5 monkey-test.probe-site.widths */
 const WIDTHS = [SMALL_PHONE, PHONE, TABLET, LAPTOP, DESKTOP];
+
+/** @hime5 monkey-test.probe-site.schemes */
 const SCHEMES = ["light", "dark"] as const;
+
+/** @hime5 monkey-test.probe-site.height */
 const HEIGHT = 800;
+
+/** @hime5 monkey-test.probe-site.settle-milliseconds */
 const SETTLE_MILLISECONDS = 300;
+
+/** @hime5 monkey-test.probe-site.load-seconds */
 const LOAD_SECONDS = 30;
 
 type Visit = Readonly<{ page: Page; width: number; scheme: string; path: string }>;

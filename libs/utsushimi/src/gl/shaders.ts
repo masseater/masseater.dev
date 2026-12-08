@@ -1,8 +1,10 @@
+/** @hime5 utsushimi.shaders.vertex-shader */
 export const VERTEX_SHADER = `#version 300 es
     in vec2 aPos; in vec2 aUV; out vec2 vUV; out vec2 vScr; uniform vec4 uView;
     void main(){ vec2 p = vec2((aPos.x - uView.x) * uView.z, -(aPos.y - uView.y) * uView.w);
       vUV = aUV; vScr = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }`;
 
+/** @hime5 utsushimi.shaders.fragment-shader */
 export const FRAGMENT_SHADER = `#version 300 es
     precision highp float; in vec2 vUV; in vec2 vScr; out vec4 o;
     uniform sampler2D uTex; uniform sampler2D uMask; uniform float uAlpha; uniform int uMode;

@@ -37,36 +37,52 @@ test("TEMPO 行とテンポの線が食い違えば、テンポの線を使う",
   });
 });
 
+/** @hime5 rpp-kit.tempo.test.min-gap */
 const MIN_GAP = 0;
 
+/** @hime5 rpp-kit.tempo.test.max-gap */
 const MAX_GAP = 8;
 
+/** @hime5 rpp-kit.tempo.test.min-bpm */
 const MIN_BPM = 30;
 
+/** @hime5 rpp-kit.tempo.test.max-bpm */
 const MAX_BPM = 300;
 
+/** @hime5 rpp-kit.tempo.test.max-points */
 const MAX_POINTS = 12;
 
+/** @hime5 rpp-kit.tempo.test.probe-count */
 const PROBE_COUNT = 40;
 
+/** @hime5 rpp-kit.tempo.test.step-seconds */
 const STEP_SECONDS = 0.5;
 
+/** @hime5 rpp-kit.tempo.test.tolerance */
 const TOLERANCE = 1e-6;
 
+/** @hime5 rpp-kit.tempo.test.first */
 const FIRST = 0;
 
+/** @hime5 rpp-kit.tempo.test.next */
 const NEXT = 1;
 
+/** @hime5 rpp-kit.tempo.test.separator */
 const SEPARATOR = "\n";
 
+/** @hime5 rpp-kit.tempo.test.linear */
 const LINEAR = 0;
 
+/** @hime5 rpp-kit.tempo.test.square */
 const SQUARE = 1;
 
+/** @hime5 rpp-kit.tempo.test.shapes */
 const SHAPES = [LINEAR, SQUARE] as const;
 
+/** @hime5 rpp-kit.tempo.test.gaps */
 const GAPS = Schema.isBetween({ minimum: MIN_GAP, maximum: MAX_GAP });
 
+/** @hime5 rpp-kit.tempo.test.bpms */
 const BPMS = Schema.isBetween({ minimum: MIN_BPM, maximum: MAX_BPM });
 
 const TempoPoints = Schema.NonEmptyArray(
@@ -79,6 +95,7 @@ const TempoPoints = Schema.NonEmptyArray(
 
 type PointSpec = (typeof TempoPoints.Type)[number];
 
+/** @hime5 rpp-kit.tempo.test.seconds-to-probe */
 const SECONDS_TO_PROBE = Arr.makeBy(PROBE_COUNT, (index) => index * STEP_SECONDS);
 
 const tempoMapOfPoints = (points: readonly PointSpec[]): TempoMap => {

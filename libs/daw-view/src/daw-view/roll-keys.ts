@@ -8,17 +8,40 @@ import { trackColor, isBlackKey, noteName, pitchClass } from "#/song/index.ts";
 
 import type { Roll } from "./roll-grid.ts";
 
+/** @hime5 daw-view.roll-keys.black-length */
 const BLACK_LENGTH = 0.62;
+
+/** @hime5 daw-view.roll-keys.c-class */
 const C_CLASS = 0;
+
+/** @hime5 daw-view.roll-keys.f-class */
 const F_CLASS = 5;
+
+/** @hime5 daw-view.roll-keys.named-row */
 const NAMED_ROW = 4;
+
+/** @hime5 daw-view.roll-keys.named-lane */
 const NAMED_LANE = 8;
+
+/** @hime5 daw-view.roll-keys.font */
 const FONT = 9;
+
+/** @hime5 daw-view.roll-keys.pad */
 const PAD = 4;
+
+/** @hime5 daw-view.roll-keys.nudge */
 const NUDGE = 0.5;
+
+/** @hime5 daw-view.roll-keys.left */
 const LEFT = 0;
+
+/** @hime5 daw-view.roll-keys.top */
 const TOP = 0;
+
+/** @hime5 daw-view.roll-keys.two */
 const TWO = 2;
+
+/** @hime5 daw-view.roll-keys.hairline */
 const HAIRLINE = 1;
 
 interface Board extends Roll {

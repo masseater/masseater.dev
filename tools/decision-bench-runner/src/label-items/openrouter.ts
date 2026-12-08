@@ -28,11 +28,19 @@ export interface DecisionAdapter {
   readonly decide: (item: Readonly<Item>) => Effect.Effect<Outcome>;
 }
 
+/** @hime5 decision-bench-runner.openrouter.question-id */
 const QUESTION_ID = "q";
+
+/** @hime5 decision-bench-runner.openrouter.no-cost */
 const NO_COST = 0;
+
+/** @hime5 decision-bench-runner.openrouter.min-total */
 const MIN_TOTAL = Number.EPSILON;
+
+/** @hime5 decision-bench-runner.openrouter.readout */
 const READOUT = "probabilities";
 
+/** @hime5 decision-bench-runner.openrouter.attribution */
 const ATTRIBUTION = {
   "HTTP-Referer": "https://github.com/masseater/masseater.dev/bench",
   "X-OpenRouter-Title": "masseater.dev decision-bench",

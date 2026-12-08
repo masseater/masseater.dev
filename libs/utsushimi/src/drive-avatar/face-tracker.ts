@@ -17,12 +17,18 @@ export interface TrackerFiles {
   readonly video: HTMLVideoElement;
 }
 
+/** @hime5 utsushimi.face-tracker.video */
 const VIDEO = { width: 640, height: 480 };
+
+/** @hime5 utsushimi.face-tracker.first */
 const FIRST = 0;
+
+/** @hime5 utsushimi.face-tracker.never */
 const NEVER = -1;
 
 const failure = (cause: unknown): CameraError => CameraError.make({ reason: messageOf(cause) });
 
+/** @hime5 utsushimi.face-tracker.open-stream */
 const openStream = Effect.acquireRelease(
   Effect.tryPromise({
     try: () => navigator.mediaDevices.getUserMedia({ video: VIDEO, audio: false }),

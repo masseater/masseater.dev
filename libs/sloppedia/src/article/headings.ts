@@ -6,6 +6,7 @@ export type Heading = Readonly<{ id: string; value: string; level: Level }>;
 
 export type NumberedHeading = Heading & Readonly<{ number: string }>;
 
+/** @hime5 sloppedia.headings.footnote-label-id */
 const FOOTNOTE_LABEL_ID = "footnote-label";
 
 const SubsectionSchema = Schema.Struct({ id: Schema.String, value: Schema.String });
@@ -36,8 +37,10 @@ export const headingsOf = (tableOfContents: unknown): readonly Heading[] =>
 
 type Counter = Readonly<{ section: number; subsection: number }>;
 
+/** @hime5 sloppedia.headings.step */
 const STEP = 1;
 
+/** @hime5 sloppedia.headings.start */
 const START: Counter = { section: 0, subsection: 0 };
 
 const advance = (counter: Counter, heading: Heading): Counter => {

@@ -15,7 +15,10 @@ export type Lens = Readonly<{
 
 export type SceneCamera = OrthographicCamera | PerspectiveCamera;
 
+/** @hime5 tactics-base.lens.column */
 const COLUMN = { right: 0, up: 1, back: 2 } as const;
+
+/** @hime5 tactics-base.lens.half */
 const HALF = 0.5;
 
 const spanOf = (camera: SceneCamera): Readonly<{ halfWidth: number; halfHeight: number }> => {

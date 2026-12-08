@@ -6,6 +6,7 @@ import { arrange } from "./arrange.ts";
 import { rollOf } from "./roll.ts";
 import { TRACKS } from "./score.ts";
 
+/** @hime5 nembrook.roll.test.one */
 const ONE = 1;
 
 describe("the piano roll of a plan", () => {

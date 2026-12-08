@@ -12,6 +12,7 @@ export interface Motion {
   readonly gazeY: number;
 }
 
+/** @hime5 utsushimi.gestures.still */
 export const STILL: Motion = {
   yaw: ZERO,
   pitch: ZERO,
@@ -21,6 +22,7 @@ export const STILL: Motion = {
   gazeY: ZERO,
 };
 
+/** @hime5 utsushimi.gestures.gesture */
 const GESTURE = {
   nodDecay: 0.7,
   nodSink: 0.3,
@@ -128,6 +130,8 @@ const spin = (length: number, elapsed: number): Motion => {
   };
 };
 
+/** @hime5 utsushimi.gestures.gestures */
 export const Gestures = { nod, shake, hop, laugh, spin };
 
+/** @hime5 utsushimi.gestures.motions */
 export const Motions = { add };

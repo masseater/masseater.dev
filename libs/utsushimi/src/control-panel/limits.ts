@@ -3,14 +3,17 @@ import { Array as Arr, Option, pipe } from "effect";
 import { ZERO } from "#/consts.ts";
 import { LIMIT_KEYS, LIMIT_STEP } from "#/control-panel/labels.ts";
 import type { PanelParts } from "#/control-panel/parts.ts";
+import { MODE } from "#/drive-avatar/index.ts";
 
 import type { PanelTools } from "./block-setup.ts";
 import { Dom } from "./dom.ts";
 import type { Manual } from "./manual.ts";
 import { TuneSpecs } from "./tune-specs.ts";
 
+/** @hime5 utsushimi.limits.aim */
 const AIM = { yaw: 30, pitch: 25 };
 
+/** @hime5 utsushimi.limits.directions */
 const DIRECTIONS = [
   { label: "左上", across: -1, up: 1 },
   { label: "上", across: 0, up: 1 },
@@ -49,7 +52,7 @@ const grid = (parts: PanelParts, manual: Manual): HTMLElement => {
       style: "padding:6px 0;text-align:center",
     });
     button.addEventListener("click", () => {
-      parts.director.setMode("manual");
+      parts.director.setMode(MODE.manual);
       manual.put("yaw", across * AIM.yaw);
       manual.put("pitch", up * AIM.pitch);
       manual.put("roll", ZERO);
@@ -103,4 +106,5 @@ const press = (root: ParentNode, direction: number): void => {
   }
 };
 
+/** @hime5 utsushimi.limits.limits */
 export const Limits = { wire, press };

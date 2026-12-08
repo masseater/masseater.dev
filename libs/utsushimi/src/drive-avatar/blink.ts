@@ -14,6 +14,7 @@ interface Stroke {
   readonly gap: number;
 }
 
+/** @hime5 utsushimi.blink.blink */
 const BLINK = {
   first: 1200,
   double: 0.18,

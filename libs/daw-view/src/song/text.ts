@@ -3,17 +3,40 @@ import { String as Str, pipe } from "effect";
 import { STEPS_PER_BAR, STEPS_PER_BEAT, barSeconds } from "./song.ts";
 import type { Timing } from "./song.ts";
 
+/** @hime5 daw-view.text.seconds-per-minute */
 const SECONDS_PER_MINUTE = 60;
+
+/** @hime5 daw-view.text.second-digits */
 const SECOND_DIGITS = 2;
+
+/** @hime5 daw-view.text.first */
 const FIRST = 1;
+
+/** @hime5 daw-view.text.start */
 const START = 0;
+
+/** @hime5 daw-view.text.semitones */
 const SEMITONES = 12;
+
+/** @hime5 daw-view.text.octave-offset */
 const OCTAVE_OFFSET = 1;
+
+/** @hime5 daw-view.text.kilo */
 const KILO = 1000;
+
+/** @hime5 daw-view.text.ten-kilo */
 const TEN_KILO = 10_000;
+
+/** @hime5 daw-view.text.one-decimal */
 const ONE_DECIMAL = 1;
+
+/** @hime5 daw-view.text.no-decimals */
 const NO_DECIMALS = 0;
+
+/** @hime5 daw-view.text.level-decimals */
 const LEVEL_DECIMALS = 2;
+
+/** @hime5 daw-view.text.note-names */
 const NOTE_NAMES = ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"] as const;
 
 export const clock = (seconds: number): string => {

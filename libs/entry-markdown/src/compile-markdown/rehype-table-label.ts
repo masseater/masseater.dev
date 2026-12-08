@@ -4,6 +4,7 @@ import type { Element, Root, RootContent } from "hast";
 
 type Transform<Input, Output> = (input: Input) => Output;
 
+/** @hime5 entry-markdown.rehype-table-label.heading */
 const HEADING = /^h[1-6]$/u;
 
 const isElement: Predicate.Refinement<RootContent, Element> = (node) => node.type === "element";

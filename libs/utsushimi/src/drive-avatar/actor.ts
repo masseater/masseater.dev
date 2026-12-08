@@ -19,6 +19,7 @@ export interface Stage {
   readonly express: (name: string) => void;
 }
 
+/** @hime5 utsushimi.actor.actor */
 const ACTOR = {
   follow: 0.6,
   duration: 0.5,
@@ -42,14 +43,27 @@ const ACTOR = {
   rollFromYaw: 0.22,
 };
 
+/** @hime5 utsushimi.actor.rates */
 const RATES = { tilt: 5, lean: 3, smile: 6, wink: 16, sink: 2.5 };
 
-const GOALS = ["tilt", "lean", "smile", "eye", "wink", "sink"] as const;
+/** @hime5 utsushimi.actor.goals-by-name */
+const GOAL = {
+  tilt: "tilt",
+  lean: "lean",
+  smile: "smile",
+  eye: "eye",
+  wink: "wink",
+  sink: "sink",
+} as const;
+
+/** @hime5 utsushimi.actor.goals */
+const GOALS = [GOAL.tilt, GOAL.lean, GOAL.smile, GOAL.eye, GOAL.wink, GOAL.sink] as const;
 
 type Goal = (typeof GOALS)[number];
 
 type Goals = Record<Goal, number>;
 
+/** @hime5 utsushimi.actor.rest-goals */
 const REST_GOALS: Goals = { tilt: ZERO, lean: ZERO, smile: ZERO, eye: ONE, wink: ZERO, sink: ZERO };
 
 const ease = (ratio: number): number => {
@@ -129,12 +143,12 @@ export class Actor {
   };
 
   public readonly ease = (dt: number): void => {
-    this.#follow1("tilt", dt, RATES.tilt);
-    this.#follow1("lean", dt, RATES.lean);
-    this.#follow1("smile", dt, RATES.smile);
-    this.#follow1("eye", dt, this.#eyeRate);
-    this.#follow1("wink", dt, RATES.wink);
-    this.#follow1("sink", dt, RATES.sink);
+    this.#follow1(GOAL.tilt, dt, RATES.tilt);
+    this.#follow1(GOAL.lean, dt, RATES.lean);
+    this.#follow1(GOAL.smile, dt, RATES.smile);
+    this.#follow1(GOAL.eye, dt, this.#eyeRate);
+    this.#follow1(GOAL.wink, dt, RATES.wink);
+    this.#follow1(GOAL.sink, dt, RATES.sink);
     this.#eyes = { right: this.#now.eye, left: this.#now.eye * (ONE - this.#now.wink) };
   };
 

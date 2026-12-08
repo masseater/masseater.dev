@@ -9,10 +9,12 @@ import { expect, test } from "vite-plus/test";
 import { issuedToken } from "./issued-token.ts";
 import type { TokenValueMissing } from "./issued-token.ts";
 
+/** @hime5 repositories.issued-token.test.token-value */
 const TOKEN_VALUE = "fake-issued-token-value";
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
+/** @hime5 repositories.issued-token.test.root */
 const ROOT = apiTokenCredentials({ apiToken: Redacted.make("fake-root-token") });
 
 const answering =

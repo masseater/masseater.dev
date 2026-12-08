@@ -1,9 +1,18 @@
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 
+/** @hime5 repositories.squash-message.trailer */
 const TRAILER = /^[A-Za-z][A-Za-z-]*: \S/u;
+
+/** @hime5 repositories.squash-message.single */
 const SINGLE = 1;
+
+/** @hime5 repositories.squash-message.subject-lines */
 const SUBJECT_LINES = 1;
+
+/** @hime5 repositories.squash-message.blank-run */
 const BLANK_RUN = /\n{3,}/gu;
+
+/** @hime5 repositories.squash-message.paragraph-break */
 const PARAGRAPH_BREAK = "\n\n";
 
 const bodyOf = (message: string): string =>

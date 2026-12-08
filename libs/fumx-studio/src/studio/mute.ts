@@ -4,10 +4,19 @@ import { loggedEdit } from "./edits.ts";
 import type { BusSpan } from "./edits.ts";
 import type { Desk } from "./paste.ts";
 
+/** @hime5 fumx-studio.mute.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.mute.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.mute.first */
 const FIRST = 0;
+
+/** @hime5 fumx-studio.mute.step */
 const STEP = 1;
+
+/** @hime5 fumx-studio.mute.default-fade */
 const DEFAULT_FADE = 3e-3;
 
 export interface Mute extends BusSpan {

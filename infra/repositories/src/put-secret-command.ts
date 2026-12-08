@@ -7,6 +7,7 @@ import { Array as Arr, Config, Console, Effect, Schema, String as Str, pipe } fr
 import { OWNER } from "#/credential/index.ts";
 import { requestedNames } from "#/manage-repositories/index.ts";
 
+/** @hime5 repositories.put-secret-command.invalid */
 const INVALID = "SEALED holds an entry that is not repo:key_id:base64 from the secret-keys task";
 
 const Sealed = Schema.Tuple([
@@ -35,6 +36,7 @@ const putOne = Effect.fn("putOne")(function* putOne(
   yield* Console.log(`set ${secret} in ${repo}`);
 });
 
+/** @hime5 repositories.put-secret-command.put-secret */
 const putSecret = Effect.gen(function* putSecret() {
   const [secret] = yield* requestedNames("SECRET");
   const raw = yield* Config.String("SEALED");

@@ -3,14 +3,31 @@ import { describe, expect, it } from "vite-plus/test";
 import { MASTER_LIMITER, limit } from "./limiter.ts";
 import type { LimiterSettings } from "./limiter.ts";
 
+/** @hime5 nembrook.limiter.test.length */
 const LENGTH = 4000;
+
+/** @hime5 nembrook.limiter.test.none */
 const NONE = 0;
+
+/** @hime5 nembrook.limiter.test.settings */
 const SETTINGS: LimiterSettings = { gain: 1.8, ceiling: 0.85, lookahead: 441 };
+
+/** @hime5 nembrook.limiter.test.loud */
 const LOUD = 0.9;
+
+/** @hime5 nembrook.limiter.test.quiet */
 const QUIET = 0.1;
+
+/** @hime5 nembrook.limiter.test.spike */
 const SPIKE = 1;
+
+/** @hime5 nembrook.limiter.test.spike-at */
 const SPIKE_AT = 2000;
+
+/** @hime5 nembrook.limiter.test.tolerance */
 const TOLERANCE = 1e-6;
+
+/** @hime5 nembrook.limiter.test.digits */
 const DIGITS = 5;
 
 const flat = (level: number): Float32Array<ArrayBuffer> => new Float32Array(LENGTH).fill(level);

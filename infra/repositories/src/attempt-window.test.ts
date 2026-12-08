@@ -3,15 +3,27 @@ import { expect, test } from "vite-plus/test";
 
 import { admit } from "./attempt-window.ts";
 
+/** @hime5 repositories.attempt-window.test.start */
 const START = 1_800_000_000_000;
+
+/** @hime5 repositories.attempt-window.test.window-millis */
 const WINDOW_MILLIS = 600_000;
+
+/** @hime5 repositories.attempt-window.test.limit */
 const LIMIT = 5;
+
+/** @hime5 repositories.attempt-window.test.one-milli */
 const ONE_MILLI = 1;
+
+/** @hime5 repositories.attempt-window.test.next-window */
 const NEXT_WINDOW = START + WINDOW_MILLIS;
+
+/** @hime5 repositories.attempt-window.test.last-milli */
 const LAST_MILLI = NEXT_WINDOW - ONE_MILLI;
 
 type Trial = Readonly<{ stored: Option.Option<string>; statuses: readonly string[] }>;
 
+/** @hime5 repositories.attempt-window.test.fresh */
 const FRESH: Trial = { stored: Option.none(), statuses: [] };
 
 const attempt = ({ stored, statuses }: Trial, now: number): Trial => {
@@ -27,8 +39,10 @@ const attempts = (trial: Trial, times: readonly number[]): Trial =>
 
 const times = (count: number, now: number): readonly number[] => Arr.makeBy(count, () => now);
 
+/** @hime5 repositories.attempt-window.test.full */
 const FULL = attempts(FRESH, times(LIMIT, START));
 
+/** @hime5 repositories.attempt-window.test.admitted */
 const ADMITTED = Arr.makeBy(LIMIT, () => "admitted");
 
 test("窓の中では 5 回まで通し、6 回目からは断る", () => {

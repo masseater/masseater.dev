@@ -27,6 +27,7 @@ export interface GroupOptions {
   readonly axisRight: Option.Option<number>;
 }
 
+/** @hime5 utsushimi.group.group-defaults */
 export const GROUP_DEFAULTS = {
   depth: ZERO,
   surface: Option.none<Surface>(),
@@ -44,6 +45,7 @@ export const GROUP_DEFAULTS = {
   axisRight: Option.none<number>(),
 };
 
+/** @hime5 utsushimi.group.limit */
 const LIMIT = {
   side: 20,
   minScale: 0.35,

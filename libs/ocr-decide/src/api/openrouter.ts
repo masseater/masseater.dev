@@ -10,14 +10,19 @@ import { ModelError } from "#/model-error.ts";
 import { ModelApi } from "./model-api.ts";
 import type { Part } from "./model-api.ts";
 
+/** @hime5 ocr-decide.openrouter.product-name */
 export const PRODUCT_NAME = "ocr-decide";
 
+/** @hime5 ocr-decide.openrouter.repository-url */
 const REPOSITORY_URL = "https://github.com/masseater/masseater.dev";
 
+/** @hime5 ocr-decide.openrouter.question-id */
 const QUESTION_ID = "field";
 
+/** @hime5 ocr-decide.openrouter.no-cost */
 const NO_COST = 0;
 
+/** @hime5 ocr-decide.openrouter.no-probability */
 const NO_PROBABILITY = 0;
 
 type Decisions = OpenRouterClient["Service"]["createDecisions"];
@@ -40,6 +45,7 @@ const isChoice = (answer: AnswerTag): answer is ChoiceAnswer => answer.type === 
 
 const isNoul = (answer: AnswerTag): answer is NoulAnswer => answer.type === "noul";
 
+/** @hime5 ocr-decide.openrouter.site */
 const site = {
   siteReferrer: Config.succeed(REPOSITORY_URL),
   siteTitle: Config.succeed(PRODUCT_NAME),
@@ -181,6 +187,7 @@ const generateJson =
       Effect.withSpan("ocr-decide.openrouter.generate", { attributes: { model } }),
     );
 
+/** @hime5 ocr-decide.openrouter.model-api-layer */
 const modelApiLayer = Layer.effect(
   ModelApi,
   Effect.gen(function* makeModelApi() {
@@ -193,8 +200,10 @@ const modelApiLayer = Layer.effect(
   }),
 );
 
+/** @hime5 ocr-decide.openrouter.keyed-client */
 const keyedClient = layerConfig({ apiKey: Config.Redacted("OPENROUTER_API_KEY"), ...site });
 
+/** @hime5 ocr-decide.openrouter.open-router */
 export const openRouter = modelApiLayer.pipe(
   Layer.provide(keyedClient),
   Layer.provide(FetchHttpClient.layer),

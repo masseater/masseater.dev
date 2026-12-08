@@ -8,10 +8,19 @@ import { Array as Arr, pipe } from "effect";
 import { finding, accessApps, hostOf, isCovered } from "#/exposure/index.ts";
 import type { Finding, Scene, AccessApp, AccessPolicy, Inventory } from "#/exposure/index.ts";
 
+/** @hime5 exposure-check.access-findings.allowing-decisions */
 const ALLOWING_DECISIONS: readonly string[] = ["allow"];
+
+/** @hime5 exposure-check.access-findings.restricting-decisions */
 const RESTRICTING_DECISIONS: readonly string[] = ["deny"];
+
+/** @hime5 exposure-check.access-findings.owner-rules */
 const OWNER_RULES: readonly string[] = ["email", "emailList", "group"];
+
+/** @hime5 exposure-check.access-findings.service-decision */
 const SERVICE_DECISION = "non_identity";
+
+/** @hime5 exposure-check.access-findings.service-token-rule */
 const SERVICE_TOKEN_RULE = "serviceToken";
 
 const isServed =

@@ -8,10 +8,19 @@ import { byScore, ratioDigits, scoreDigits } from "./cores.ts";
 import type { Found } from "./stacks.ts";
 import { WINDOW_BARS, WINDOW_BEATS } from "./windows.ts";
 
+/** @hime5 nembrook.triples.none */
 const NONE = 0;
+
+/** @hime5 nembrook.triples.one */
 const ONE = 1;
+
+/** @hime5 nembrook.triples.pair */
 const PAIR = 2;
+
+/** @hime5 nembrook.triples.triple */
 const TRIPLE = 3;
+
+/** @hime5 nembrook.triples.guest-chords */
 const GUEST_CHORDS = 0.5;
 
 interface Role {

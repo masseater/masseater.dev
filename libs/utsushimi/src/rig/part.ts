@@ -24,6 +24,7 @@ export interface Part {
 
 const opaque = (): number => ONE;
 
+/** @hime5 utsushimi.part.part-defaults */
 export const PART_DEFAULTS = {
   first: NONE,
   second: NONE,

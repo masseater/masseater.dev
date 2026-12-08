@@ -15,11 +15,19 @@ export const RollSchema = Schema.Struct({
 
 export type Roll = typeof RollSchema.Type;
 
+/** @hime5 nembrook.roll.min-rows */
 const MIN_ROWS = 6;
+
+/** @hime5 nembrook.roll.drum-width */
 const DRUM_WIDTH = 0.08;
+
+/** @hime5 nembrook.roll.min-width */
 const MIN_WIDTH = 0.04;
+
+/** @hime5 nembrook.roll.digits */
 const DIGITS = 2;
 
+/** @hime5 nembrook.roll.drum-rows */
 const DRUM_ROWS: readonly DrumPart[] = Arr.reverse(DRUM_PARTS);
 
 const rounded = (value: number): number => Num.round(value, DIGITS);

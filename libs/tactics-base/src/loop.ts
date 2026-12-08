@@ -16,11 +16,22 @@ type Tally = Readonly<{ count: number; total: number; worst: number }>;
 
 type Due = Readonly<{ time: number; due: boolean }>;
 
+/** @hime5 tactics-base.loop.ticks */
 const TICKS = 10;
+
+/** @hime5 tactics-base.loop.beats */
 const BEATS = 20;
+
+/** @hime5 tactics-base.loop.none */
 const NONE = 0;
+
+/** @hime5 tactics-base.loop.one */
 const ONE = 1;
+
+/** @hime5 tactics-base.loop.unseen */
 const UNSEEN = -1;
+
+/** @hime5 tactics-base.loop.empty */
 const EMPTY: Tally = { count: NONE, total: NONE, worst: NONE };
 
 const ticker = (pace: Pace): (() => Due) => {

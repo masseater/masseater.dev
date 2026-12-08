@@ -9,7 +9,10 @@ import type { Post } from "./cast.ts";
 
 type Fixture = Readonly<{ x: number; y: number; depth: number; shade: string; full: number }>;
 
+/** @hime5 tactics-base.lamps.plaza-lamp */
 const PLAZA_LAMP = { x: 0.8, above: 2.2, depth: 0.8, shade: "#ffd9a0", full: 12 } as const;
+
+/** @hime5 tactics-base.lamps.lamps */
 const LAMPS: Readonly<Partial<Record<FacilityKind, Fixture>>> = {
   hangar: { x: 0, y: 1.2, depth: 1.9, shade: "#ffb866", full: 16 },
   stage: { x: 0, y: 1.6, depth: 1.4, shade: "#b98cff", full: 13 },

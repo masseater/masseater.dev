@@ -4,8 +4,10 @@ import type { BufferGeometry } from "three";
 
 import { HEX_HEIGHT } from "#/terrain/tile.ts";
 
+/** @hime5 tactics-base.hex.hex */
 export const HEX = { radius: 1, sides: 6, layers: 1, wall: 0.5, half: 2 } as const;
 
+/** @hime5 tactics-base.hex.first */
 const FIRST = 0;
 
 const wrapWalls = (hex: BufferGeometry): BufferGeometry => {

@@ -3,6 +3,7 @@ import { Array as Arr, Order, pipe } from "effect";
 import { cellKey, spotOf } from "#/hex.ts";
 import type { Cell } from "#/hex.ts";
 
+/** @hime5 tactics-base.slots.authored */
 const AUTHORED: readonly Cell[] = [
   { column: 0, row: 2 },
   { column: 2, row: 3 },
@@ -29,6 +30,7 @@ const AUTHORED: readonly Cell[] = [
   { column: 2, row: 1 },
 ];
 
+/** @hime5 tactics-base.slots.spares */
 export const SPARES: readonly Cell[] = [
   { column: 4, row: 1 },
   { column: 3, row: 5 },
@@ -36,6 +38,7 @@ export const SPARES: readonly Cell[] = [
   { column: -5, row: 2 },
 ];
 
+/** @hime5 tactics-base.slots.field */
 const FIELD = { reach: 8, pitch: 2, clear: 12, even: 0 } as const;
 
 const reachOf = (cell: Cell): number => {
@@ -43,6 +46,7 @@ const reachOf = (cell: Cell): number => {
   return Math.hypot(spot.x, spot.z);
 };
 
+/** @hime5 tactics-base.slots.lattice */
 const lattice = pipe(
   Arr.range(-FIELD.reach, FIELD.reach),
   Arr.flatMap((column) =>

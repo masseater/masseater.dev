@@ -11,9 +11,13 @@ import { requested } from "#/story.test.support.ts";
 
 import { ReleasePage } from "./release-page.ts";
 
+/** @hime5 nembrook.release-page.test.release */
 const RELEASE = { id: "v6", version: "v6", exported: "2026-11-28", audio: "releases/v6.mp3" };
+
+/** @hime5 nembrook.release-page.test.released */
 const released = { ...work, releases: [RELEASE] };
 
+/** @hime5 nembrook.release-page.test.opened */
 const opened = Effect.gen(function* open() {
   const scene = yield* HtmlScene.make(ReleasePage, { project });
   return scene

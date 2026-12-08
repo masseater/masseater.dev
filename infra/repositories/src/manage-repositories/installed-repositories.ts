@@ -4,11 +4,12 @@ import { Array as Arr, Effect, Option, Stream } from "effect";
 
 import { OWNER } from "#/credential/index.ts";
 
+/** @hime5 repositories.installed-repositories.page-size */
 const PAGE_SIZE = 100;
 
 export type InstalledRepository = Readonly<{ name: string; private: boolean; archived: boolean }>;
 
-/** @internal */
+/** @hime5 repositories.installed-repositories.installed-repositories @internal */
 export const installedRepositories: Effect.Effect<
   readonly InstalledRepository[],
   never,

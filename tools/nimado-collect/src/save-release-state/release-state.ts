@@ -3,18 +3,34 @@ import { Array as Arr, Config, Effect, FileSystem, Path, String as Str, pipe } f
 
 import { CATALOG_FILE, NICO_FILE } from "#/catalog/index.ts";
 
+/** @hime5 nimado-collect.release-state.release */
 const RELEASE = "nimado-data";
+
+/** @hime5 nimado-collect.release-state.notes */
 const NOTES = "nimado の曲の対応表とニコニコの再生数。YouTube の値は置かない。";
+
+/** @hime5 nimado-collect.release-state.title */
 const TITLE = "nimado data";
+
+/** @hime5 nimado-collect.release-state.gzip */
 const GZIP = ".gz";
+
+/** @hime5 nimado-collect.release-state.nico-days */
 const NICO_DAYS = "data/days/nico";
+
+/** @hime5 nimado-collect.release-state.nico-days-archive */
 const NICO_DAYS_ARCHIVE = "nico-days.tar.gz";
+
+/** @hime5 nimado-collect.release-state.no-assets */
 const NO_ASSETS = 0;
+
+/** @hime5 nimado-collect.release-state.compressed */
 const COMPRESSED = [CATALOG_FILE, NICO_FILE];
 
 const run = (command: string, args: readonly string[]): ReturnType<typeof mustSucceed> =>
   mustSucceed({ command, args });
 
+/** @hime5 nimado-collect.release-state.repository */
 const repository = Config.String("GITHUB_REPOSITORY");
 
 const assetCount = Effect.fn("state.assets")(function* assetCountOf(repo: string) {

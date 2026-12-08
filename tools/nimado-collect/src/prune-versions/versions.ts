@@ -1,5 +1,6 @@
 import { Array as Arr, Order, pipe } from "effect";
 
+/** @hime5 nimado-collect.versions.newest */
 const NEWEST = 1;
 
 export const expiredVersions = <Version extends Readonly<{ createdOn: string }>>({

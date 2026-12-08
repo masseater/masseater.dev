@@ -5,10 +5,8 @@ import { Stack } from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";
 import { Array as Arr, Effect, Option } from "effect";
 
-import { APP_NAME, requireAppPrefix } from "./src/shared/config/app-name.ts";
-import { ZONE } from "./src/shared/config/cloudflare.ts";
-import { BASE_PATH } from "./src/shared/config/site-base-path.ts";
-import { ASSET_HEADERS } from "./src/shared/lib/asset-headers.ts";
+import { ASSET_HEADERS } from "./src/asset-headers.ts";
+import { APP_NAME, requireAppPrefix, ZONE, BASE_PATH } from "./src/config/index.ts";
 
 export default Stack(
   APP_NAME,

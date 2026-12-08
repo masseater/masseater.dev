@@ -4,8 +4,7 @@ import { JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
 import { ownerMcpAccess } from "@masseater.dev/cloudflare-account/owner-access";
 import { Effect } from "effect";
 
-import { PREFIX } from "./src/shared/config/app-name.ts";
-import { SITE_HOST, TRAIT_CRON } from "./src/shared/config/index.ts";
+import { PREFIX, SITE_HOST, TRAIT_CRON } from "./src/config/index.ts";
 
 export type Storage = Readonly<{ DB: D1.Database; CONVERSATIONS: R2.Bucket }>;
 
@@ -16,7 +15,7 @@ export const backgroundWorkers = Effect.fn("backgroundWorkers")(function* backgr
   yield* Workers.Worker("TraitBuilder", {
     limits: { cpuMs: 2000 },
     name: `${PREFIX}trait-builder`,
-    main: "./src/features/build-traits/api/trait-builder.ts",
+    main: "./src/build-traits/trait-builder.ts",
     logpush: true,
     placement: JAPAN_PLACEMENT,
     workersDev: false,
@@ -31,7 +30,7 @@ export const backgroundWorkers = Effect.fn("backgroundWorkers")(function* backgr
   return yield* Workers.Worker("Portal", {
     limits: { cpuMs: 400 },
     name: `${PREFIX}portal`,
-    main: "./src/app/portal/portal.ts",
+    main: "./src/portal/portal.ts",
     logpush: true,
     placement: JAPAN_PLACEMENT,
     workersDev: false,
@@ -39,6 +38,7 @@ export const backgroundWorkers = Effect.fn("backgroundWorkers")(function* backgr
   });
 });
 
+/** @hime5 watashi-mcp.alchemy.workers.mcp-access */
 export const mcpAccess = ownerMcpAccess({
   id: "McpAccess",
   name: `${PREFIX}access`,

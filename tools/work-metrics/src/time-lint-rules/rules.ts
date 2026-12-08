@@ -34,11 +34,22 @@ export type RuleCost = Readonly<{
 
 type Run = Readonly<{ linter: string; rule: string; millis: number }>;
 
+/** @hime5 work-metrics.rules.rule-suffix */
 const RULE_SUFFIX = ".rule";
+
+/** @hime5 work-metrics.rules.diagnostics */
 const DIAGNOSTICS = "lint.diagnostics";
+
+/** @hime5 work-metrics.rules.nanos-per-milli */
 const NANOS_PER_MILLI = 1_000_000;
+
+/** @hime5 work-metrics.rules.digits */
 const DIGITS = 3;
+
+/** @hime5 work-metrics.rules.nothing */
 const NOTHING = 0;
+
+/** @hime5 work-metrics.rules.separator */
 const SEPARATOR = "\u0000";
 
 const DataPoint = Schema.Struct({
@@ -160,6 +171,7 @@ export const ruleCosts =
     return Arr.sort(costs, byTotal);
   };
 
+/** @hime5 work-metrics.rules.columns */
 const COLUMNS = [
   "linter",
   "rule",

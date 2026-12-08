@@ -6,8 +6,13 @@ import { Gestures, Motions, STILL } from "./gestures.ts";
 import type { Motion } from "./gestures.ts";
 import type { Cue, Swing } from "./script.ts";
 
+/** @hime5 utsushimi.playbook.swings */
 const SWINGS = ["nod", "shake"] as const;
+
+/** @hime5 utsushimi.playbook.bursts */
 const BURSTS = ["hop", "laugh", "spin"] as const;
+
+/** @hime5 utsushimi.playbook.order */
 const ORDER = [...SWINGS, ...BURSTS] as const;
 
 type Swinging = (typeof SWINGS)[number];

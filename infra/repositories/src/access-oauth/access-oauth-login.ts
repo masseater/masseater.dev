@@ -38,11 +38,22 @@ import {
   resourceOf,
 } from "./access-oauth-server.ts";
 
+/** @hime5 repositories.access-oauth-login.pending-lifetime-ms */
 const PENDING_LIFETIME_MS = 3_600_000;
+
+/** @hime5 repositories.access-oauth-login.no-state */
 const NO_STATE = "";
+
+/** @hime5 repositories.access-oauth-login.pending-prefix */
 const PENDING_PREFIX = "access_oauth_state:";
+
+/** @hime5 repositories.access-oauth-login.timestamp-digits */
 const TIMESTAMP_DIGITS = 15;
+
+/** @hime5 repositories.access-oauth-login.bad-request */
 const BAD_REQUEST = 400;
+
+/** @hime5 repositories.access-oauth-login.found */
 const FOUND = 302;
 
 export const Site = Schema.Literals(OAUTH_TARGET_IDS);
@@ -218,6 +229,7 @@ const callback = ({ request, env }: RouteInput): Effect.Effect<Response, AccessO
     });
   });
 
+/** @hime5 repositories.access-oauth-login.login-urls */
 const LOGIN_URLS = pipe(
   OAUTH_TARGET_IDS,
   Arr.map((site) => loginUrlOf(site)),
@@ -246,6 +258,7 @@ export const sweepPendingLogins = (env: AppStoreEnv): Effect.Effect<void> =>
     ),
   );
 
+/** @hime5 repositories.access-oauth-login.handlers */
 const HANDLERS: Readonly<
   Record<string, (input: RouteInput) => Effect.Effect<Response, AccessOAuthFailed>>
 > = {

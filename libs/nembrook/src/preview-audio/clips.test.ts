@@ -6,6 +6,8 @@ import { library } from "#/song/index.test.support.ts";
 import { joinClips, renderedClips, stackClips, timelineClips } from "./clips.ts";
 
 const find = library.lookup;
+
+/** @hime5 nembrook.clips.test.bpm */
 const BPM = 120;
 
 describe("the clips that a preview plays", () => {

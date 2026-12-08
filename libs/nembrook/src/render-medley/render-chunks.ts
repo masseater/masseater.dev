@@ -12,9 +12,16 @@ import { HALF } from "#/render-medley/units.ts";
 import { FADE, cutOf, sampleAt, timingOf, windowPlan, windowsOf } from "#/render-medley/windows.ts";
 import type { Window } from "#/render-medley/windows.ts";
 
+/** @hime5 nembrook.render-chunks.engine */
 const ENGINE = "chunks-2";
+
+/** @hime5 nembrook.render-chunks.none */
 const NONE = 0;
+
+/** @hime5 nembrook.render-chunks.one */
 const ONE = 1;
+
+/** @hime5 nembrook.render-chunks.sides */
 const SIDES = [NONE, ONE] as const;
 
 export interface Chunked {

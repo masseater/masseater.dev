@@ -11,6 +11,7 @@ import { Dom } from "./dom.ts";
 import { VowelGroups } from "./vowel-group.ts";
 import type { VowelGroup } from "./vowel-group.ts";
 
+/** @hime5 utsushimi.control-panel.vowels.vector-style */
 const VECTOR_STYLE = 2;
 
 interface Place {
@@ -116,4 +117,5 @@ const wire =
     }
   };
 
+/** @hime5 utsushimi.control-panel.vowels.vowels */
 export const Vowels = { wire };

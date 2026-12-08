@@ -8,8 +8,10 @@ import { TAILNET_STACK } from "./src/join-tailnet/index.ts";
 import type { Federation } from "./src/join-tailnet/index.ts";
 import { agentTrust, tailscaleProviders } from "./src/trust-tailscale/index.ts";
 
+/** @hime5 repositories.alchemy.tailnet.tailnet-providers */
 const tailnetProviders = Layer.provideMerge(tailscaleProviders, providers());
 
+/** @hime5 repositories.alchemy.tailnet.tailnet */
 const tailnet: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
   TAILNET_STACK,
   {

@@ -7,11 +7,22 @@ import { memoryStore, randomKey } from "#/api/index.test.support.ts";
 
 import { fireRoutine, registerRoutine } from "./claude-routine.ts";
 
+/** @hime5 repositories.claude-routine.test.row */
 const ROW = "claude_routine";
+
+/** @hime5 repositories.claude-routine.test.trigger */
 const TRIGGER = "trig_01TestRoutine";
+
+/** @hime5 repositories.claude-routine.test.token */
 const TOKEN = `sk-ant-oat01-${randomKey()}`;
+
+/** @hime5 repositories.claude-routine.test.fire-url */
 const FIRE_URL = `https://api.anthropic.com/v1/claude_code/routines/${TRIGGER}/fire`;
+
+/** @hime5 repositories.claude-routine.test.ok */
 const OK = 200;
+
+/** @hime5 repositories.claude-routine.test.forbidden */
 const FORBIDDEN = 403;
 
 type Sent = Readonly<{
@@ -21,8 +32,10 @@ type Sent = Readonly<{
   carriesText: boolean;
 }>;
 
+/** @hime5 repositories.claude-routine.test.request-text */
 const REQUEST_TEXT = "記事を直して";
 
+/** @hime5 repositories.claude-routine.test.decoder */
 const decoder = new TextDecoder();
 
 const carriesText = (request: HttpClientRequest.HttpClientRequest): boolean =>
@@ -130,8 +143,10 @@ test("API が拒んだら rejected を返す", () =>
     }),
   ));
 
+/** @hime5 repositories.claude-routine.test.other-trigger */
 const OTHER_TRIGGER = "trig_01OtherProject";
 
+/** @hime5 repositories.claude-routine.test.project */
 const PROJECT = "aredoko";
 
 const registerBoth = (env: ReturnType<typeof memoryStore>["env"]): Effect.Effect<void> =>

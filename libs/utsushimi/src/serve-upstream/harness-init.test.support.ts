@@ -2,6 +2,7 @@ import { Option, Predicate, String as Str, pipe } from "effect";
 
 import { HARNESS_SEED, seededDraw } from "#/seeded.test.support.ts";
 
+/** @hime5 utsushimi.harness-init.test.support.name */
 const NAME = "getContext";
 Math.random = seededDraw(HARNESS_SEED);
 

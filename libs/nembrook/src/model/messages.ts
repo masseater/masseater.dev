@@ -4,6 +4,7 @@ import type { Html } from "effect/ui/html";
 
 import { Selection } from "#/timeline/index.ts";
 
+/** @hime5 nembrook.messages.tabs */
 export const TABS = ["songs", "explore", "timeline", "release"] as const;
 
 export type Tab = (typeof TABS)[number];
@@ -22,6 +23,7 @@ export const NembrookModel = Schema.Struct({
 /** @stability experimental */
 export type AnyNembrookModel = typeof NembrookModel.Type;
 
+/** @hime5 nembrook.messages.value */
 const VALUE = { value: Schema.String } as const;
 
 /** @stability experimental */

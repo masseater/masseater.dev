@@ -28,8 +28,10 @@ const ParsedGrant = Schema.Struct({
 
 type Edit = Readonly<{ path: readonly (string | number)[]; value?: unknown; insert?: boolean }>;
 
+/** @hime5 repositories.tailnet-policy.formatting */
 const FORMATTING: FormattingOptions = { insertSpaces: true, tabSize: 2, eol: "\n" };
 
+/** @hime5 repositories.tailnet-policy.parse-options */
 const PARSE_OPTIONS = { allowTrailingComma: true, disallowComments: false };
 
 const decodePolicy = Schema.decodeUnknownOption(ParsedPolicy);

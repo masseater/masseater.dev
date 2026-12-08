@@ -5,6 +5,7 @@ export interface Loop {
   readonly stop: () => void;
 }
 
+/** @hime5 daw-view.loop.none */
 const NONE = 0;
 
 const idle = (): boolean => false;

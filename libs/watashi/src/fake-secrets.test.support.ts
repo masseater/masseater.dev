@@ -14,44 +14,105 @@ export type Placement = Readonly<{
   needle: (secret: FakeSecret) => Effect.Effect<string>;
 }>;
 
-/** @internal */
+/** @hime5 watashi.fake-secrets.test.support.alnum @internal */
 export const ALNUM = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+/** @hime5 watashi.fake-secrets.test.support.lower-alnum */
 const LOWER_ALNUM = "abcdefghijklmnopqrstuvwxyz0123456789";
+
+/** @hime5 watashi.fake-secrets.test.support.upper-base32 */
 const UPPER_BASE32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+
+/** @hime5 watashi.fake-secrets.test.support.hex */
 const HEX = "0123456789abcdef";
+
+/** @hime5 watashi.fake-secrets.test.support.digits */
 const DIGITS = "0123456789";
+
+/** @hime5 watashi.fake-secrets.test.support.url-safe */
 const URL_SAFE = `${ALNUM}_-`;
+
+/** @hime5 watashi.fake-secrets.test.support.mixed-tail */
 const MIXED_TAIL = "Aa0";
+
+/** @hime5 watashi.fake-secrets.test.support.pem-line */
 const PEM_LINE = 64;
+
+/** @hime5 watashi.fake-secrets.test.support.jwt-signature-bytes */
 const JWT_SIGNATURE_BYTES = 32;
+
+/** @hime5 watashi.fake-secrets.test.support.jwt-subject */
 const JWT_SUBJECT = 24;
+
+/** @hime5 watashi.fake-secrets.test.support.issued-at */
 const ISSUED_AT = 1_800_000_000;
+
+/** @hime5 watashi.fake-secrets.test.support.github-pat */
 const GITHUB_PAT = 36;
+
+/** @hime5 watashi.fake-secrets.test.support.fine-grained-head */
 const FINE_GRAINED_HEAD = 22;
+
+/** @hime5 watashi.fake-secrets.test.support.fine-grained-tail */
 const FINE_GRAINED_TAIL = 59;
+
+/** @hime5 watashi.fake-secrets.test.support.anthropic-key */
 const ANTHROPIC_KEY = 93;
+
+/** @hime5 watashi.fake-secrets.test.support.openai-half */
 const OPENAI_HALF = 74;
+
+/** @hime5 watashi.fake-secrets.test.support.openrouter-key */
 const OPENROUTER_KEY = 64;
+
+/** @hime5 watashi.fake-secrets.test.support.npm-token */
 const NPM_TOKEN = 35;
+
+/** @hime5 watashi.fake-secrets.test.support.slack-team */
 const SLACK_TEAM = 12;
+
+/** @hime5 watashi.fake-secrets.test.support.slack-bot */
 const SLACK_BOT = 13;
+
+/** @hime5 watashi.fake-secrets.test.support.slack-secret */
 const SLACK_SECRET = 24;
+
+/** @hime5 watashi.fake-secrets.test.support.stripe-key */
 const STRIPE_KEY = 32;
+
+/** @hime5 watashi.fake-secrets.test.support.aws-key */
 const AWS_KEY = 16;
+
+/** @hime5 watashi.fake-secrets.test.support.gcp-key */
 const GCP_KEY = 35;
+
+/** @hime5 watashi.fake-secrets.test.support.cloudflare-token */
 const CLOUDFLARE_TOKEN = 40;
+
+/** @hime5 watashi.fake-secrets.test.support.pasted-token */
 const PASTED_TOKEN = 48;
+
+/** @hime5 watashi.fake-secrets.test.support.start */
 const START = 0;
+
+/** @hime5 watashi.fake-secrets.test.support.one */
 const ONE = 1;
+
+/** @hime5 watashi.fake-secrets.test.support.session */
 const SESSION = "d2ecb348-3cde-4a66-93b9-6229842073a9";
+
+/** @hime5 watashi.fake-secrets.test.support.ids */
 const IDS = {
   uuid: "00000000-0000-4000-8000-000000000002",
   parentUuid: "00000000-0000-4000-8000-000000000001",
   timestamp: "2026-11-09T14:35:33.548Z",
   sessionId: SESSION,
 };
+
+/** @hime5 watashi.fake-secrets.test.support.tool-use-id */
 const TOOL_USE_ID = "toolu_01CJcqCebo0eaEkGVdkHlGiF";
 
+/** @hime5 watashi.fake-secrets.test.support.encoder */
 const encoder = new TextEncoder();
 
 const charOf =
@@ -77,6 +138,7 @@ const mixed =
 const base64UrlJson = (value: Json): Effect.Effect<string> =>
   encodeJson(value).pipe(Effect.map((text) => Base64Url.encode(encoder.encode(text))));
 
+/** @hime5 watashi.fake-secrets.test.support.jwt */
 const jwt: Effect.Effect<string> = Effect.all(
   [
     base64UrlJson({ alg: "HS256", typ: "JWT" }),
@@ -99,6 +161,7 @@ const pemOf = (der: ArrayBuffer): string => {
   return `-----BEGIN PRIVATE KEY-----\n${Arr.join(lines, "\n")}\n-----END PRIVATE KEY-----\n`;
 };
 
+/** @hime5 watashi.fake-secrets.test.support.private-key */
 const privateKey: Effect.Effect<string> = Effect.promise(() =>
   crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]),
 ).pipe(
@@ -148,7 +211,7 @@ const bareSecrets = (): readonly FakeSecret[] => [
   { name: "bare-pasted-token", value: mixed(ALNUM)(PASTED_TOKEN), context: "これ使って" },
 ];
 
-/** @internal */
+/** @hime5 watashi.fake-secrets.test.support.fake-secrets @internal */
 export const fakeSecrets: Effect.Effect<readonly FakeSecret[]> = Effect.all([jwt, privateKey], {
   concurrency: 1,
 }).pipe(
@@ -163,7 +226,7 @@ export const fakeSecrets: Effect.Effect<readonly FakeSecret[]> = Effect.all([jwt
 /** @internal */
 export const githubToken = (): string => `ghp_${mixed(ALNUM)(GITHUB_PAT)}`;
 
-/** @internal */
+/** @hime5 watashi.fake-secrets.test.support.non-secrets @internal */
 export const NON_SECRETS: readonly string[] = [
   "session_01vHd0ME4KuyZzvP1w9o0XmG",
   TOOL_USE_ID,
@@ -190,7 +253,7 @@ const toolResult = (content: string): Json => ({
   content: [{ type: "tool_result", tool_use_id: TOOL_USE_ID, content }],
 });
 
-/** @internal */
+/** @hime5 watashi.fake-secrets.test.support.user-message @internal */
 export const userMessage: Placement = {
   name: "user message",
   line: ({ value, context }) =>
@@ -202,7 +265,7 @@ export const userMessage: Placement = {
   needle: plain,
 };
 
-/** @internal */
+/** @hime5 watashi.fake-secrets.test.support.placements @internal */
 export const PLACEMENTS: readonly Placement[] = [
   userMessage,
   {
@@ -249,7 +312,7 @@ export const PLACEMENTS: readonly Placement[] = [
   },
 ];
 
-/** @internal */
+/** @hime5 watashi.fake-secrets.test.support.non-secret-line @internal */
 export const nonSecretLine: Effect.Effect<string> = encodeJson({
   type: "assistant",
   ...IDS,

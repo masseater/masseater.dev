@@ -8,7 +8,7 @@ import { Selection } from "#/timeline/model/index.ts";
 
 import { TimelinePage } from "./timeline-page.ts";
 
-/** @stability experimental */
+/** @hime5 nembrook.timeline.opened.test.support.opened @stability experimental */
 export const opened = Effect.gen(function* open() {
   const story = yield* Story.make(TimelinePage, { project, selection: Selection.Nothing() });
   return story.loaded("songbook", book).loaded("work", work).loaded("playback", Playback.Idle());

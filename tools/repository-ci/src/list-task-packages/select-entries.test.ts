@@ -2,6 +2,7 @@ import { expect, it } from "vite-plus/test";
 
 import { selectEntries } from "./select-entries.ts";
 
+/** @hime5 repository-ci.select-entries.test.entries */
 const ENTRIES = [{ key: "monkey-test" }, { key: "mosaic-miku" }, { key: "mosaic-rin" }];
 
 it("keeps every entry when no key is given", () => {

@@ -4,8 +4,13 @@ import { ONE, TAU, ZERO } from "#/consts.ts";
 
 export type Peak = readonly [frequency: number, power: number];
 
+/** @hime5 utsushimi.formants.scan */
 const SCAN = { from: 150, to: 3600, step: 20, lowest: 190 };
+
+/** @hime5 utsushimi.formants.second */
 const SECOND = { gap: 250, floor: 650, ceiling: 3000 };
+
+/** @hime5 utsushimi.formants.arity */
 const ARITY = 2;
 
 const power = (coefficients: Float64Array, angle: number): number => {

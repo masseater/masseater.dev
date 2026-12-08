@@ -5,14 +5,28 @@ import { count, ratio, runs } from "#/tally.ts";
 import { NO_ROOT, PITCH_CLASSES, REST, STEPS_PER_BEAT, TRIAD, pitchClass } from "./song.ts";
 import type { Song } from "./song.ts";
 
+/** @hime5 nembrook.stack.none */
 const NONE = 0;
+
+/** @hime5 nembrook.stack.member */
 const MEMBER = 1;
+
+/** @hime5 nembrook.stack.half */
 const HALF = 0.5;
+
+/** @hime5 nembrook.stack.shared-tones */
 const SHARED_TONES = 2;
+
+/** @hime5 nembrook.stack.interval */
 const INTERVAL = { semitoneUp: 1, toneUp: 2, tritone: 6, toneDown: 10, semitoneDown: 11 } as const;
+
+/** @hime5 nembrook.stack.shift */
 const SHIFT = { lowest: -6, highest: 5, halves: 2 } as const;
+
+/** @hime5 nembrook.stack.weight */
 const WEIGHT = { clash: -1.5, chords: 3, shift: 0.03 } as const;
 
+/** @hime5 nembrook.stack.shifts */
 export const SHIFTS: Arr.NonEmptyReadonlyArray<number> = Arr.range(SHIFT.lowest, SHIFT.highest);
 
 export interface StackSpan {

@@ -20,3 +20,4 @@ export { TimelinePageDef } from "./definition.ts";
 export { dragUpdates } from "./drag-updates.ts";
 export { seamUpdates } from "./seam-updates.ts";
 export { transportUpdates } from "./transport-updates.ts";
+export { FIELD } from "./messages.ts";

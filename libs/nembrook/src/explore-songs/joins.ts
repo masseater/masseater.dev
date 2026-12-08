@@ -9,13 +9,28 @@ import type { Bound, Entry } from "./bounds.ts";
 import { byScore, ratioDigits, scoreDigits } from "./cores.ts";
 import type { Pairing, Subject } from "./subject.ts";
 
+/** @hime5 nembrook.joins.none */
 const NONE = 0;
+
+/** @hime5 nembrook.joins.pair */
 const PAIR = 2;
+
+/** @hime5 nembrook.joins.sung */
 const SUNG = 0.4;
+
+/** @hime5 nembrook.joins.kept */
 const KEPT = 3;
+
+/** @hime5 nembrook.joins.near-bars */
 const NEAR_BARS = 4;
+
+/** @hime5 nembrook.joins.leap */
 const LEAP = { step: 2, skip: 4 } as const;
+
+/** @hime5 nembrook.joins.smooth */
 const SMOOTH = { step: 1, skip: 0.7, leap: 0.4 } as const;
+
+/** @hime5 nembrook.joins.weight */
 const WEIGHT = { melody: 0.6, hot: 0.8 } as const;
 
 interface Exit {

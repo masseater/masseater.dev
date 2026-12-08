@@ -1,3 +1,4 @@
+/** @hime5 cloudflare-account.scanner-probes.scanner-probes */
 export const SCANNER_PROBES = {
   contains: [
     ".php",

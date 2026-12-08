@@ -34,8 +34,13 @@ export type Login = Readonly<{
   open: (url: string) => Effect.Effect<void>;
 }>;
 
+/** @hime5 watashi.oauth.scope */
 const SCOPE = "openid profile offline_access";
+
+/** @hime5 watashi.oauth.state-bytes */
 const STATE_BYTES = 16;
+
+/** @hime5 watashi.oauth.verifier-bytes */
 const VERIFIER_BYTES = 32;
 
 const discover = (

@@ -9,6 +9,7 @@ import type { Source, Placement } from "#/studio/index.ts";
 import { placementOf, sendsOf } from "./params.ts";
 import type { Send } from "./params.ts";
 
+/** @hime5 fumx-studio.placements.cents-per-semitone */
 const CENTS_PER_SEMITONE = 100;
 
 export type SongTrack = Song["tracks"][number];

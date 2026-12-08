@@ -3,6 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { pagesOf } from "./pages.ts";
 
+/** @hime5 monkey-test.pages.test.origin */
 const ORIGIN = "https://site.test";
 
 describe("pagesOf", () => {

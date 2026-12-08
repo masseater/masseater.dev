@@ -10,4 +10,5 @@ export interface WatashiPortalRpc extends Rpc.WorkerEntrypointBranded {
   conversationRead: (input: unknown) => Promise<PortalResult>;
 }
 
+/** @hime5 portal-protocol.watashi.portal-actor */
 export const PORTAL_ACTOR = "portal";

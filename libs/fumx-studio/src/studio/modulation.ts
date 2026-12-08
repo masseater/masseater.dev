@@ -3,13 +3,28 @@ import { SAMPLE_RATE } from "#/dsp/index.ts";
 import { activeIn } from "./activity.ts";
 import type { Bus } from "./bus.ts";
 
+/** @hime5 fumx-studio.modulation.control-rate */
 const CONTROL_RATE = 16;
+
+/** @hime5 fumx-studio.modulation.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.modulation.two */
 const TWO = 2;
+
+/** @hime5 fumx-studio.modulation.half */
 const HALF = 0.5;
+
+/** @hime5 fumx-studio.modulation.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.modulation.stages */
 const STAGES = 4;
+
+/** @hime5 fumx-studio.modulation.phaser-pad */
 const PHASER_PAD = 0.1;
+
+/** @hime5 fumx-studio.modulation.right-phase */
 const RIGHT_PHASE = 1.3;
 
 export interface Tremolo {

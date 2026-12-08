@@ -19,6 +19,7 @@ export interface PhysKind {
   readonly max: number;
 }
 
+/** @hime5 utsushimi.rig.phys.phys-kinds */
 const PHYS_KINDS: Readonly<Record<string, PhysKind>> = {
   jelly: { stiffness: 120, damping: 6, gain: 1, grav: 0, tip: 1.6, squash: 1, pulse: 0, max: 0.35 },
   cloth: {
@@ -54,6 +55,7 @@ const PHYS_KINDS: Readonly<Record<string, PhysKind>> = {
   },
 };
 
+/** @hime5 utsushimi.rig.phys.phys */
 const PHYS = {
   minSize: 8,
   reach: 0.9,
@@ -68,13 +70,16 @@ const PHYS = {
   bounce: 1.3,
 };
 
+/** @hime5 utsushimi.rig.phys.tip */
 const TIP = {
   sprout: { stiffness: 1.8, damping: 1.3, bounceDamping: 1.2 },
   other: { stiffness: 0.55, damping: 0.45, bounceDamping: 0.5 },
 };
 
+/** @hime5 utsushimi.rig.phys.cell */
 const CELL = { swing: 14, cloth: 24, other: 40 };
 
+/** @hime5 utsushimi.rig.phys.default-pivot */
 const DEFAULT_PIVOT: readonly [number, number] = [HALF, ZERO];
 
 export interface PhysDrive {
@@ -157,6 +162,7 @@ const placeOf = (spec: PhysicsSpec, base: Layer): Place => {
   };
 };
 
+/** @hime5 utsushimi.rig.phys.phys-kinds-functions */
 export const PhysKinds = { of: kindOf };
 
 export class Phys implements PhysShape {

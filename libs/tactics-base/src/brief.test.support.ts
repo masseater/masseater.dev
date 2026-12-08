@@ -4,9 +4,13 @@ import type { Brief } from "./brief.ts";
 
 export type Watch = Readonly<{ now: () => number; wind: (millis: number) => Effect.Effect<void> }>;
 
+/** @hime5 tactics-base.brief.test.support.units */
 const UNITS = 23;
+
+/** @hime5 tactics-base.brief.test.support.site */
 const SITE = "https://base.test";
 
+/** @hime5 tactics-base.brief.test.support.frame */
 const frame = Effect.callback<number>((resume) => {
   requestAnimationFrame((stamp) => {
     resume(Effect.succeed(stamp));

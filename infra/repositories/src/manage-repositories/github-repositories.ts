@@ -10,8 +10,13 @@ import type { UpdateRequest } from "@distilled.cloud/github/repos";
 import { Array as Arr, Effect, Layer, ManagedRuntime, Option, pipe } from "effect";
 import { layer as fetchHttpClient } from "effect/http/FetchHttpClient";
 
+/** @hime5 repositories.github-repositories.owner */
 export const OWNER = "masseater";
+
+/** @hime5 repositories.github-repositories.page-size */
 const PAGE_SIZE = 100;
+
+/** @hime5 repositories.github-repositories.first-page */
 const FIRST_PAGE = 1;
 
 export type ManagedRepository = Readonly<{
@@ -41,8 +46,10 @@ const listFrom = (
     }),
   );
 
+/** @hime5 repositories.github-repositories.git-hub-api */
 const gitHubApi = ManagedRuntime.make(Layer.mergeAll(CredentialsFromEnv, fetchHttpClient));
 
+/** @hime5 repositories.github-repositories.repositories */
 export const repositories: Effect.Effect<readonly ManagedRepository[]> = Effect.promise(() =>
   gitHubApi.runPromise(listFrom(FIRST_PAGE)),
 ).pipe(Effect.map(Arr.filter(isManaged)));
@@ -100,6 +107,7 @@ export type RepositorySettingsProps = Readonly<{
   issues: boolean;
 }>;
 
+/** @hime5 repositories.github-repositories.enabled */
 const ENABLED = { status: "enabled" } as const;
 
 const securityOf = (secretScanning: boolean): Pick<UpdateRequest, "security_and_analysis"> => {

@@ -3,7 +3,10 @@ import { Array as Arr, Effect, FileSystem, Option, Order, Path, Schema, pipe } f
 import { TauriConfigJson, devServerOf } from "#/unleash-gremlins/tauri-config.ts";
 import type { DesktopApp } from "#/unleash-gremlins/tauri-config.ts";
 
+/** @hime5 monkey-test.find-desktop-apps.config */
 const CONFIG = "src-tauri/tauri.conf.json";
+
+/** @hime5 monkey-test.find-desktop-apps.repository-root */
 const REPOSITORY_ROOT = "../..";
 
 const decodeConfig = Schema.decodeEffect(TauriConfigJson);

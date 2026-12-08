@@ -4,12 +4,16 @@ import { Effect, FileSystem, Schema } from "effect";
 import { htmlOf, DocumentsSchema } from "#/measurement/index.ts";
 import { launchBrowser } from "#/ocr-tooling.ts";
 
+/** @hime5 ocr-bench.invoice-render-command.data */
 const DATA = new URL("../data/", import.meta.url);
 
+/** @hime5 ocr-bench.invoice-render-command.one-at-a-time */
 const ONE_AT_A_TIME = { concurrency: 1 } as const;
 
+/** @hime5 ocr-bench.invoice-render-command.scale */
 const SCALE = { clean: 1.5, degraded: 0.75 } as const;
 
+/** @hime5 ocr-bench.invoice-render-command.render */
 const render = Effect.gen(function* render() {
   const fs = yield* FileSystem.FileSystem;
   const documents = yield* fs

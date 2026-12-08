@@ -3,9 +3,16 @@ import type { HttpClient, HttpClientError } from "effect/http";
 
 import { getJson } from "#/api/index.ts";
 
+/** @hime5 nimado-collect.youtube.endpoint */
 const ENDPOINT = "https://www.googleapis.com/youtube/v3/videos";
+
+/** @hime5 nimado-collect.youtube.youtube-batch */
 export const YOUTUBE_BATCH = 50;
+
+/** @hime5 nimado-collect.youtube.backoff-seconds */
 const BACKOFF_SECONDS = 5;
+
+/** @hime5 nimado-collect.youtube.backoff */
 const BACKOFF = Duration.seconds(BACKOFF_SECONDS);
 
 const Statistics = Schema.Struct({ viewCount: Schema.optionalKey(Schema.FiniteFromString) });

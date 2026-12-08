@@ -1,5 +1,6 @@
 import { Array as Arr, Effect, Option, Order, pipe } from "effect";
 
+/** @hime5 monkey-test.keep-answering-hosts.concurrency */
 const CONCURRENCY = 8;
 
 export const keepAnsweringHosts = <Failure, Services>(

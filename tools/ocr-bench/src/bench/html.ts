@@ -3,6 +3,7 @@ import { escapeText } from "entities/escape";
 
 import type { SyntheticPage } from "#/bench/page.ts";
 
+/** @hime5 ocr-bench.bench.html.font-css */
 const FONT_CSS: Readonly<Record<string, string>> = {
   "Noto Serif JP": import.meta.resolve("@fontsource/noto-serif-jp/400.css"),
   "Noto Sans JP": import.meta.resolve("@fontsource/noto-sans-jp/400.css"),
@@ -10,11 +11,14 @@ const FONT_CSS: Readonly<Record<string, string>> = {
   "Zen Kurenaido": import.meta.resolve("@fontsource/zen-kurenaido/400.css"),
 };
 
+/** @hime5 ocr-bench.bench.html.noise */
 const NOISE =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
+/** @hime5 ocr-bench.bench.html.no-tilt */
 const NO_TILT = 0;
 
+/** @hime5 ocr-bench.bench.html.writing-mode */
 const WRITING_MODE = { horizontal: "horizontal-tb", vertical: "vertical-rl" } as const;
 
 const conditionStyle = (page: SyntheticPage): string =>

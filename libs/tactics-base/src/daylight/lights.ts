@@ -16,6 +16,7 @@ export type Lights = Readonly<{
   lamps: readonly Lamp[];
 }>;
 
+/** @hime5 tactics-base.lights.shadow */
 const SHADOW = {
   map: 2048,
   reach: 28,
@@ -27,11 +28,23 @@ const SHADOW = {
   pair: 2,
   distance: 70,
 } as const;
+
+/** @hime5 tactics-base.lights.lamp */
 const LAMP = { reach: 9, decay: 2 } as const;
+
+/** @hime5 tactics-base.lights.key */
 const KEY = { shade: "#fff0dc" } as const;
+
+/** @hime5 tactics-base.lights.white */
 const WHITE = "#ffffff";
+
+/** @hime5 tactics-base.lights.off */
 const OFF = 0;
+
+/** @hime5 tactics-base.lights.full */
 const FULL = 1;
+
+/** @hime5 tactics-base.lights.up */
 const UP = new Vector3(OFF, FULL, OFF);
 
 const sunOf = (): DirectionalLight => {

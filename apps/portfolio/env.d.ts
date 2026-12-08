@@ -1,4 +1,4 @@
-import type { WebEnv } from "./src/app/web-stack.ts";
+import type { WebEnv } from "./src/web-stack.ts";
 
 declare module "cloudflare:workers" {
   namespace Cloudflare {

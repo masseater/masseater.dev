@@ -4,8 +4,13 @@ import { Effect, Option } from "effect";
 import { RenderedAudio } from "./rendered-audio.ts";
 import type { Pcm } from "./rendered-audio.ts";
 
+/** @hime5 nembrook.rendered-audio.test.sample-rate */
 const SAMPLE_RATE = 44_100;
+
+/** @hime5 nembrook.rendered-audio.test.length */
 const LENGTH = 4;
+
+/** @hime5 nembrook.rendered-audio.test.level */
 const LEVEL = { old: 0.1, latest: 0.2 } as const;
 
 const pcm = (level: number): Pcm => ({

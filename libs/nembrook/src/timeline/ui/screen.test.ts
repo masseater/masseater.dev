@@ -11,11 +11,22 @@ import { Selection, midiDesign, midiKey } from "#/timeline/model/index.ts";
 import { SettledTable } from "./prepare-mount.ts";
 import { TimelinePage } from "./timeline-page.ts";
 
+/** @hime5 nembrook.screen.test.block */
 const BLOCK = HtmlLocator.role("button", { name: "raised 小節 5 から 4 小節" });
+
+/** @hime5 nembrook.screen.test.fifth-bar */
 const FIFTH_BAR = HtmlLocator.role("button", { name: "小節 5 から" });
+
+/** @hime5 nembrook.screen.test.listen */
 const LISTEN = HtmlLocator.role("button", { name: "通して聴く" });
+
+/** @hime5 nembrook.screen.test.chosen */
 const chosen = Selection.Block({ id: "b" });
+
+/** @hime5 nembrook.screen.test.design */
 const design = midiDesign({ blocks: work.blocks, bpm: project.bpm });
+
+/** @hime5 nembrook.screen.test.preparing */
 const PREPARING = SettledTable({ key: midiKey(design), design });
 
 it.effect("shows the blocks of the project and starts listening from a clicked bar", () =>

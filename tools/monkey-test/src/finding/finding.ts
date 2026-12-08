@@ -1,5 +1,6 @@
 import { Array as Arr, Order, Schema, String as Str, pipe } from "effect";
 
+/** @hime5 monkey-test.finding.max-detail */
 const MAX_DETAIL = 240;
 
 const FindingKind = Schema.Literals([

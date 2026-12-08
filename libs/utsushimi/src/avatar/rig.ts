@@ -56,4 +56,5 @@ const buildRig = (setup: RigSetup): BuiltRig => {
   return { posture, head, hair, clock, rig };
 };
 
+/** @hime5 utsushimi.rig.rigging */
 export const Rigging = { build: buildRig };

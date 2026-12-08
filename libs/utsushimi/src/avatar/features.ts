@@ -26,6 +26,7 @@ export interface FeatureSource {
   readonly mouthShapes: ReadonlyMap<string, ShapeMod>;
 }
 
+/** @hime5 utsushimi.features.no-sharp */
 const NO_SHARP = 0;
 
 const curveOf = (spec: AvatarSpec, side: EyeSide): AvatarSpec["curves"]["eyeR"] => {
@@ -101,4 +102,5 @@ const buildFeatures = (source: FeatureSource): Option.Option<FaceFeatures> => {
   );
 };
 
+/** @hime5 utsushimi.features.features */
 export const Features = { build: buildFeatures };

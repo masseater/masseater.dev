@@ -8,6 +8,7 @@ export type Lookout = Readonly<{
 
 type Shape = "tall" | "unset" | "wide";
 
+/** @hime5 tactics-base.lookout.square */
 const SQUARE = 1;
 
 const shapeOf = (aspect: number): Shape => {

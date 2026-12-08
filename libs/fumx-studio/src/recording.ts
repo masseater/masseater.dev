@@ -13,6 +13,7 @@ import { liveFor } from "./live.ts";
 import { partsIn } from "./parts.ts";
 import type { PartsWorker } from "./parts.ts";
 
+/** @hime5 fumx-studio.recording.unshaded */
 const UNSHADED = "";
 
 export type RecordingSession = Omit<RenderSession, "signal">;

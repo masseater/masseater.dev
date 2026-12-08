@@ -11,7 +11,10 @@ import { sharedVersions } from "#/land-queued-pulls/model/index.ts";
 import { PAGE_SIZE, github } from "./scope.ts";
 import type { Scope } from "./scope.ts";
 
+/** @hime5 repositories.staleness.compare-file-limit */
 const COMPARE_FILE_LIMIT = 300;
+
+/** @hime5 repositories.staleness.single */
 const SINGLE = 1;
 
 export type Stale = Readonly<{ scope: Scope; pull: PullRequest }>;

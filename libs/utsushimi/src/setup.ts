@@ -22,9 +22,13 @@ import type { Vowel } from "#/vowels.ts";
 
 import type { ViewerQuery } from "./query.ts";
 
+/** @hime5 utsushimi.setup.view */
 const VIEW = { cx: 1500, cy: 1010, half: 1060, zoom: 1 };
+
+/** @hime5 utsushimi.setup.nothing */
 const NOTHING: Readonly<Record<string, number>> = {};
 
+/** @hime5 utsushimi.setup.unset */
 const UNSET = 0;
 
 const own = (value: Option.Option<number>, fallback: number): number =>
@@ -184,4 +188,5 @@ const stage = (
   return { director, puppet, tuning, keys, view, showHair };
 };
 
+/** @hime5 utsushimi.setup.stage */
 export const Stage = { stage };

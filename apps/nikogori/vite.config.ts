@@ -7,22 +7,18 @@ import { staticPageHeaders } from "@r_masseater/workers-otel/security-headers/vi
 import { Array as Arr, Record as Rec, pipe } from "effect";
 import { defineConfig } from "vite-plus";
 
-import {
-  ASSETS_DIR,
-  BASE_DIR,
-  DISPLAY_HOST,
-  OUTDIR,
-  PAGES,
-  SITE_URL,
-} from "./src/shared/config/index.ts";
+import { ASSETS_DIR, BASE_DIR, DISPLAY_HOST, OUTDIR, PAGES, SITE_URL } from "./src/config/index.ts";
 
 const pagePath = (page: string): string =>
   decodeURIComponent(new URL(`pages/${BASE_DIR}/${page}/index.html`, import.meta.url).pathname);
 
+/** @hime5 nikogori.vite.config.name */
 const NAME = "Nikogori";
 
+/** @hime5 nikogori.vite.config.description */
 const DESCRIPTION = "AI がコードだけで描いた絵";
 
+/** @hime5 nikogori.vite.config.browser */
 const browser = browserTest({ width: 1000, height: 720 });
 
 export default defineConfig({

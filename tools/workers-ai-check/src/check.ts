@@ -16,6 +16,7 @@ class ModelsRetiring extends taggedError<ModelsRetiring, { readonly brand: uniqu
   },
 ) {}
 
+/** @hime5 workers-ai-check.check.none */
 const NONE = 0;
 
 const judge = (findings: readonly Finding[]): Effect.Effect<number, ModelsRetiring> =>

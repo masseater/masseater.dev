@@ -7,8 +7,10 @@ export type CallContext = Readonly<{
   http?: Readonly<{ authInfo?: Readonly<{ clientId: string }> | undefined }> | undefined;
 }>;
 
+/** @hime5 mcp-tool-call.caller.unknown-client */
 const UNKNOWN_CLIENT = "unknown";
 
+/** @hime5 mcp-tool-call.caller.no-token */
 const NO_TOKEN = "";
 
 export const authInfoOf = (claims: CallerClaims): AuthInfo => ({

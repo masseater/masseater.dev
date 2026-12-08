@@ -12,6 +12,7 @@ export type AccessMcp = Readonly<{
   dataset: AnalyticsEngineDataset;
 }>;
 
+/** @hime5 mcp-tool-call.access-endpoint.forbidden */
 const FORBIDDEN = 403;
 
 const runLogged = runner(Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]));

@@ -42,6 +42,7 @@ type State = Readonly<{
 
 type Span = Readonly<{ text: string; start: number; end: number }>;
 
+/** @hime5 rpp-kit.parse.patterns */
 const PATTERNS = {
   line: { regex: /^[\t ]*(?<body>\S(?:.*\S)?)[\t ]*$/dgmu, groups: ["body"] },
   param: {
@@ -50,14 +51,19 @@ const PATTERNS = {
   },
 } as const;
 
+/** @hime5 rpp-kit.parse.start */
 const START = 0;
 
+/** @hime5 rpp-kit.parse.open */
 const OPEN = "<";
 
+/** @hime5 rpp-kit.parse.close */
 const CLOSE = ">";
 
+/** @hime5 rpp-kit.parse.last */
 const LAST = 1;
 
+/** @hime5 rpp-kit.parse.empty-state */
 const EMPTY_STATE: State = { stack: [], root: Option.none(), error: Option.none() };
 
 const spans = (text: string, kind: keyof typeof PATTERNS, offset: number): readonly Span[] =>
@@ -158,6 +164,7 @@ const unclosed = (state: State): Option.Option<ParseError> =>
     end: frame.start + OPEN.length,
   }));
 
+/** @hime5 rpp-kit.parse.missing-root */
 const MISSING_ROOT: ParseError = {
   message: "<REAPER_PROJECT が見つかりません",
   start: START,

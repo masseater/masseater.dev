@@ -10,18 +10,37 @@ import { writeSealed } from "#/api/index.ts";
 import type { AgentToken } from "./agent-token.ts";
 import { mintAgentToken } from "./github-token.ts";
 
+/** @hime5 repositories.mint-github-token.github-token.agent.test.app-id */
 const APP_ID = 1;
+
+/** @hime5 repositories.mint-github-token.github-token.agent.test.installation-id */
 const INSTALLATION_ID = 7;
+
+/** @hime5 repositories.mint-github-token.github-token.agent.test.installation */
 const INSTALLATION = `https://api.github.com/users/masseater/installation`;
+
+/** @hime5 repositories.mint-github-token.github-token.agent.test.access-tokens */
 const ACCESS_TOKENS = `https://api.github.com/app/installations/${String(INSTALLATION_ID)}/access_tokens`;
+
+/** @hime5 repositories.mint-github-token.github-token.agent.test.token */
 const TOKEN = "obviously-fake-installation-token";
+
+/** @hime5 repositories.mint-github-token.github-token.agent.test.expires-at */
 const EXPIRES_AT = "2026-12-08T04:00:00Z";
+
+/** @hime5 repositories.mint-github-token.github-token.agent.test.unprocessable */
 const UNPROCESSABLE = 422;
+
+/** @hime5 repositories.mint-github-token.github-token.agent.test.key-bits */
 const KEY_BITS = 2048;
+
+/** @hime5 repositories.mint-github-token.github-token.agent.test.both-modes */
 const BOTH_MODES = 2;
 
+/** @hime5 repositories.mint-github-token.github-token.agent.test.allowed-permissions */
 const ALLOWED_PERMISSIONS = ["contents", "pull_requests", "metadata"];
 
+/** @hime5 repositories.mint-github-token.github-token.agent.test.network */
 const network = setupServer();
 
 beforeAll(() => {
@@ -36,11 +55,13 @@ afterAll(() => {
   network.close();
 });
 
+/** @hime5 repositories.mint-github-token.github-token.agent.test.rsa-public-exponent */
 const RSA_PUBLIC_EXPONENT = "010001";
 
 const pemOf = (pkcs8: ArrayBuffer): string =>
   `-----BEGIN PRIVATE KEY-----\n${Base64.encode(new Uint8Array(pkcs8))}\n-----END PRIVATE KEY-----\n`;
 
+/** @hime5 repositories.mint-github-token.github-token.agent.test.private-key-pem */
 const privateKeyPem: Effect.Effect<string> = Effect.gen(function* generatePem() {
   const exponent = yield* Effect.fromResult(Hex.decode(RSA_PUBLIC_EXPONENT));
   const algorithm: RsaHashedKeyGenParams = {
@@ -62,6 +83,7 @@ const encodeApp = Schema.encodeEffect(
   ),
 );
 
+/** @hime5 repositories.mint-github-token.github-token.agent.test.store-with-app */
 const storeWithApp = Effect.gen(function* withApp() {
   const store = memoryStore();
   const pem = yield* privateKeyPem;
@@ -70,6 +92,7 @@ const storeWithApp = Effect.gen(function* withApp() {
   return store.env;
 }).pipe(Effect.orDie);
 
+/** @hime5 repositories.mint-github-token.github-token.agent.test.installation-response */
 const installation = {
   id: INSTALLATION_ID,
   repository_selection: "all",

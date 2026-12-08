@@ -1,37 +1,91 @@
 import { Array as Arr, Boolean as Bool, String as Str, pipe } from "effect";
 
+/** @hime5 monkey-test.kitchen-sink-body.base-length */
 const BASE_LENGTH = 120;
+
+/** @hime5 monkey-test.kitchen-sink-body.length-step */
 const LENGTH_STEP = 70;
+
+/** @hime5 monkey-test.kitchen-sink-body.length-choices */
 const LENGTH_CHOICES = 6;
+
+/** @hime5 monkey-test.kitchen-sink-body.url-segments */
 const URL_SEGMENTS = 40;
+
+/** @hime5 monkey-test.kitchen-sink-body.url-segment-choices */
 const URL_SEGMENT_CHOICES = 20;
+
+/** @hime5 monkey-test.kitchen-sink-body.code-units */
 const CODE_UNITS = 1500;
+
+/** @hime5 monkey-test.kitchen-sink-body.code-lines */
 const CODE_LINES = 2500;
+
+/** @hime5 monkey-test.kitchen-sink-body.small-table-rows */
 const SMALL_TABLE_ROWS = 5;
+
+/** @hime5 monkey-test.kitchen-sink-body.narrow-table-columns */
 const NARROW_TABLE_COLUMNS = 3;
+
+/** @hime5 monkey-test.kitchen-sink-body.tall-table-rows */
 const TALL_TABLE_ROWS = 400;
+
+/** @hime5 monkey-test.kitchen-sink-body.table-columns */
 const TABLE_COLUMNS = 24;
+
+/** @hime5 monkey-test.kitchen-sink-body.table-column-choices */
 const TABLE_COLUMN_CHOICES = 24;
+
+/** @hime5 monkey-test.kitchen-sink-body.nesting */
 const NESTING = 24;
+
+/** @hime5 monkey-test.kitchen-sink-body.nesting-choices */
 const NESTING_CHOICES = 24;
+
+/** @hime5 monkey-test.kitchen-sink-body.long-every */
 const LONG_EVERY = 5;
+
+/** @hime5 monkey-test.kitchen-sink-body.none */
 const NONE = 0;
+
+/** @hime5 monkey-test.kitchen-sink-body.heading-words */
 const HEADING_WORDS = 120;
+
+/** @hime5 monkey-test.kitchen-sink-body.cell-padding */
 const CELL_PADDING = 10;
+
+/** @hime5 monkey-test.kitchen-sink-body.zero-width-run */
 const ZERO_WIDTH_RUN = 400;
+
+/** @hime5 monkey-test.kitchen-sink-body.prose-words */
 const PROSE_WORDS = 3000;
+
+/** @hime5 monkey-test.kitchen-sink-body.backslashes */
 const BACKSLASHES = 300;
+
+/** @hime5 monkey-test.kitchen-sink-body.japanese-run */
 const JAPANESE_RUN = 60;
+
+/** @hime5 monkey-test.kitchen-sink-body.zero-width */
 const ZERO_WIDTH = "\u200B";
+
+/** @hime5 monkey-test.kitchen-sink-body.rtl-override */
 const RTL_OVERRIDE = "\u202E";
+
+/** @hime5 monkey-test.kitchen-sink-body.pop-direction */
 const POP_DIRECTION = "\u202C";
+
+/** @hime5 monkey-test.kitchen-sink-body.script-scheme */
 const SCRIPT_SCHEME = Arr.join(["java", "script:"], "");
 
 const repeated = (unit: string, count: number): string => Str.repeat(count)(unit);
 
 const lengthOf = (seed: number): number => BASE_LENGTH + (seed % LENGTH_CHOICES) * LENGTH_STEP;
 
+/** @hime5 monkey-test.kitchen-sink-body.name-length */
 const NAME_LENGTH = 60;
+
+/** @hime5 monkey-test.kitchen-sink-body.name-step */
 const NAME_STEP = 25;
 
 export const nameLengthOf = (seed: number): number =>

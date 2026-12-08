@@ -1,12 +1,25 @@
 import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
 import { Base64Url, Hex } from "effect/encoding";
 
+/** @hime5 repositories.sealed-value.envelope-version */
 const ENVELOPE_VERSION = "v1";
+
+/** @hime5 repositories.sealed-value.separator */
 const SEPARATOR = ".";
+
+/** @hime5 repositories.sealed-value.envelope-prefix */
 const ENVELOPE_PREFIX = `${ENVELOPE_VERSION}${SEPARATOR}`;
+
+/** @hime5 repositories.sealed-value.version-parts */
 const VERSION_PARTS = 1;
+
+/** @hime5 repositories.sealed-value.algorithm */
 const ALGORITHM = "AES-GCM";
+
+/** @hime5 repositories.sealed-value.key-bytes */
 const KEY_BYTES = 32;
+
+/** @hime5 repositories.sealed-value.iv-bytes */
 const IV_BYTES = 12;
 
 export type Sealable = Readonly<{ key: string; name: string; plaintext: string }>;
@@ -34,8 +47,10 @@ const unsealable = failedWith("the value could not be sealed");
 
 const unopenable = failedWith("the sealed value could not be opened with this key");
 
+/** @hime5 repositories.sealed-value.encoder */
 const encoder = new TextEncoder();
 
+/** @hime5 repositories.sealed-value.decoder */
 const decoder = new TextDecoder("utf-8", { fatal: true });
 
 const importRaw = (bytes: Uint8Array): Effect.Effect<CryptoKey, SealFailed> =>

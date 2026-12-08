@@ -9,6 +9,7 @@ import { requested } from "#/story.test.support.ts";
 
 import { opened } from "./opened.test.support.ts";
 
+/** @hime5 nembrook.songs-page.test.link */
 const LINK = "https://www.nicovideo.jp/watch/sm9";
 
 it.effect("refuses a link that is not a video and asks for nothing", () =>

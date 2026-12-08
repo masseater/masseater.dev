@@ -51,16 +51,29 @@ type Acts = Readonly<{
   word: HTMLElement;
 }>;
 
+/** @hime5 tactics-base.panel.words */
 const WORDS = {
   unit: { to: "出撃先", go: "出撃" },
   facility: { to: "行き先", go: "入る" },
   back: "戻る",
 } as const;
+
+/** @hime5 tactics-base.panel.keys */
 const KEYS = { back: "Esc", go: "Enter" } as const;
+
+/** @hime5 tactics-base.panel.glyph */
 const GLYPH = { narrowest: 255, wide: 1, narrow: 0.5, long: 8.5 } as const;
+
+/** @hime5 tactics-base.panel.web-prefix */
 const WEB_PREFIX = /^www\./u;
+
+/** @hime5 tactics-base.panel.trailing-slash */
 const TRAILING_SLASH = /\/$/u;
+
+/** @hime5 tactics-base.panel.none */
 const NONE = 0;
+
+/** @hime5 tactics-base.panel.empty */
 const EMPTY = "";
 
 const part = <Tag extends keyof HTMLElementTagNameMap>(

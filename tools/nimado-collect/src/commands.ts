@@ -12,13 +12,22 @@ import {
 import { refresh, videosOf } from "#/refresh-views/index.ts";
 import { updateCatalog, activityPage, songPage } from "#/update-catalog/index.ts";
 
+/** @hime5 nimado-collect.commands.vocadb-requests */
 const VOCADB_REQUESTS = 900;
+
+/** @hime5 nimado-collect.commands.nico-requests */
 const NICO_REQUESTS = 5000;
+
+/** @hime5 nimado-collect.commands.youtube-units */
 const YOUTUBE_UNITS = 9000;
+
+/** @hime5 nimado-collect.commands.checkpoint-requests */
 const CHECKPOINT_REQUESTS = 100;
+
+/** @hime5 nimado-collect.commands.epoch */
 const EPOCH = "0000-00-00";
 
-/** @internal */
+/** @hime5 nimado-collect.commands.state-flag @internal */
 export const stateFlag = Flag.String("state").pipe(Flag.withDefault(".state"));
 
 const collectCatalog = Effect.fn("collect.catalog")(function* collectCatalog(state: string) {

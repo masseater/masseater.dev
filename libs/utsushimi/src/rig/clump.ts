@@ -21,8 +21,11 @@ export interface Rig {
 }
 
 const { CLUMP } = ClumpShape;
+
+/** @hime5 utsushimi.clump.unstamped */
 const UNSTAMPED = -1;
 
+/** @hime5 utsushimi.clump.sway-kinds */
 const SWAY_KINDS: ReadonlySet<string> = new Set(["side", "back", "tail", "ahoge", "ribbon"]);
 
 const isSwayKind = (group: string): group is SwayKind => SWAY_KINDS.has(group);

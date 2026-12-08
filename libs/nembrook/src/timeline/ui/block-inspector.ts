@@ -8,13 +8,20 @@ import { clock, signed } from "#/format.ts";
 import { PlayButton } from "#/preview-audio/index.ts";
 import { endOf } from "#/project/index.ts";
 import type { Picked, Field, Markup, TimelineMessage } from "#/timeline/model/index.ts";
-import { sourceSeconds, TimelinePageMessage, blockPlayId } from "#/timeline/model/index.ts";
+import { sourceSeconds, TimelinePageMessage, blockPlayId, FIELD } from "#/timeline/model/index.ts";
 
 import type { Board } from "./board.ts";
 
+/** @hime5 nembrook.block-inspector.start */
 const START = 0;
+
+/** @hime5 nembrook.block-inspector.next */
 const NEXT = 1;
+
+/** @hime5 nembrook.block-inspector.back */
 const BACK = -1;
+
+/** @hime5 nembrook.block-inspector.copy */
 const COPY = { play: "このブロックを聴く", remove: "ブロックを削除" } as const;
 
 interface Stepper {
@@ -60,35 +67,35 @@ const Step = (html: Markup, id: string, stepper: Stepper): Part => {
 
 const steppersOf = ({ block, song }: Picked): readonly Stepper[] => [
   {
-    field: "src",
+    field: FIELD.src,
     label: "原曲の位置",
     value: clock(sourceSeconds({ block, song, offset: START })),
     down: ["原曲の位置を 1 小節前へ", ChevronLeft],
     up: ["原曲の位置を 1 小節後ろへ", ChevronRight],
   },
   {
-    field: "len",
+    field: FIELD.len,
     label: "長さ",
     value: `${block.bars} 小節`,
     down: ["1 小節短くする", Minus],
     up: ["1 小節長くする", Plus],
   },
   {
-    field: "shift",
+    field: FIELD.shift,
     label: "移調",
     value: signed(block.shift),
     down: ["半音下げる", Minus],
     up: ["半音上げる", Plus],
   },
   {
-    field: "at",
+    field: FIELD.at,
     label: "置く小節",
     value: String(block.at + NEXT),
     down: ["1 小節前へ動かす", ChevronLeft],
     up: ["1 小節後ろへ動かす", ChevronRight],
   },
   {
-    field: "layer",
+    field: FIELD.layer,
     label: "レイヤー",
     value: String(block.layer + NEXT),
     down: ["上のレイヤーへ", ChevronUp],

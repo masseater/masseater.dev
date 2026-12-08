@@ -19,6 +19,7 @@ export type Plan = Readonly<{
   levels: ReadonlyMap<string, number>;
 }>;
 
+/** @hime5 tactics-base.plan.mound */
 const MOUND = { top: 3, slope: 2 } as const;
 
 type Paved = readonly [string, TileKind];

@@ -5,11 +5,22 @@ import { SAMPLE_RATE } from "#/dsp/index.ts";
 import { activeIn } from "./activity.ts";
 import type { Bus } from "./bus.ts";
 
+/** @hime5 fumx-studio.send.control-rate */
 const CONTROL_RATE = 256;
+
+/** @hime5 fumx-studio.send.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.send.half */
 const HALF = 0.5;
+
+/** @hime5 fumx-studio.send.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.send.first */
 const FIRST = 0;
+
+/** @hime5 fumx-studio.send.default-edge */
 const DEFAULT_EDGE = 3e-3;
 
 export interface Send {
@@ -59,6 +70,7 @@ interface Gate {
   readonly opens: (value: number, current: number) => boolean;
 }
 
+/** @hime5 fumx-studio.send.gates */
 const GATES: Readonly<Record<GateMode, Gate>> = {
   keep: { closed: SILENT, valueOf: (weight) => weight, opens: (value, current) => value > current },
   cut: {

@@ -18,12 +18,16 @@ export type ImageProps = Readonly<{ src: string; alt: string; width?: number; he
 /** @stability experimental */
 export type TableProps = Children & Readonly<{ "aria-labelledby"?: string }>;
 
+/** @hime5 entry-markdown.markdown-views.open-delay */
 const OPEN_DELAY = 150;
 
+/** @hime5 entry-markdown.markdown-views.close-delay */
 const CLOSE_DELAY = 100;
 
+/** @hime5 entry-markdown.markdown-views.side-offset */
 const SIDE_OFFSET = 6;
 
+/** @hime5 entry-markdown.markdown-views.popup-class */
 const POPUP_CLASS =
   "bg-popover text-popover-foreground z-50 w-72 rounded-xl border px-3 py-2 text-sm leading-relaxed shadow-md outline-hidden [&_a]:underline [&_a]:underline-offset-4 [&_p]:my-0";
 
@@ -78,8 +82,10 @@ const FootnotePreview = Html.component({
     }),
 });
 
+/** @hime5 entry-markdown.markdown-views.table-label */
 const TABLE_LABEL = "表";
 
+/** @hime5 entry-markdown.markdown-views.focusable */
 const FOCUSABLE = "0";
 
 const FootnoteRef: Component<FootnoteProps> =
@@ -123,5 +129,5 @@ const ScrollTable: Component<TableProps> =
       .children(html.table.class("my-0").children(...drawChildren(html)(children))),
   ];
 
-/** @stability experimental */
+/** @hime5 entry-markdown.markdown-views.markdown-views @stability experimental */
 export const markdownViews = { FootnoteRef, img: LazyImage, table: ScrollTable } as const;

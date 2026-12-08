@@ -2,9 +2,11 @@ import { Option, pipe } from "effect";
 
 import { ONE, TAU, ZERO } from "#/consts.ts";
 import { Num } from "#/num.ts";
+import type { ParamKey } from "#/rig/index.ts";
 
 import type { ParamState } from "./params.ts";
 
+/** @hime5 utsushimi.preview.preview */
 const PREVIEW = {
   span: 2.4,
   rise: 0.12,
@@ -52,7 +54,7 @@ export class Preview {
     const mix =
       Num.sstep(ZERO, PREVIEW.rise, elapsed) *
       (ONE - Num.sstep(PREVIEW.span - PREVIEW.fall, PREVIEW.span, elapsed));
-    const toward = (key: "yaw" | "pitch" | "roll" | "bodyX", goal: number): void => {
+    const toward = (key: ParamKey, goal: number): void => {
       params.aim(key, Num.lerp(params.targetOf(key), goal, mix));
     };
     toward("yaw", PREVIEW.yaw * shakeOf(elapsed));

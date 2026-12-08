@@ -16,6 +16,7 @@ export type Sitting = Readonly<{
   still: boolean;
 }>;
 
+/** @hime5 tactics-base.portrait.stand */
 const STAND = {
   yaw: -24,
   pitch: 13,
@@ -26,11 +27,23 @@ const STAND = {
   wide: 1.22,
   threshold: 0.05,
 } as const;
+
+/** @hime5 tactics-base.portrait.salute */
 const SALUTE = { from: 0.45, high: -2.6, out: -0.15, rest: -0.1, left: 0.1 } as const;
+
+/** @hime5 tactics-base.portrait.bob */
 const BOB = { rate: 1.6, drop: -0.5, beats: 2 } as const;
+
+/** @hime5 tactics-base.portrait.glance */
 const GLANCE = { every: 1.4, turns: 3, away: 2, aside: -0.45, front: 0.25 } as const;
+
+/** @hime5 tactics-base.portrait.flag */
 const FLAG = { rate: 2.5, beats: 2 } as const;
+
+/** @hime5 tactics-base.portrait.even */
 const EVEN = 0;
+
+/** @hime5 tactics-base.portrait.flat */
 const FLAT = 0;
 
 const armOf = ({ kind, age }: Sitting): Pose["armRight"] => {
@@ -92,6 +105,7 @@ export type Portraits = Readonly<{
   flying: (flight: Flight) => Texture;
 }>;
 
+/** @hime5 tactics-base.portrait.fly */
 const FLY = {
   yaw: -62,
   pitch: -12,

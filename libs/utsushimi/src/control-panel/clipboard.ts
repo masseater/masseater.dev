@@ -16,4 +16,5 @@ const copy =
     );
   };
 
+/** @hime5 utsushimi.clipboard.clipboard */
 export const Clipboard = { copy };

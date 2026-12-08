@@ -11,6 +11,7 @@ import type { Vowel } from "#/vowels.ts";
 import { Dom } from "./dom.ts";
 import { Mic } from "./mic.ts";
 
+/** @hime5 utsushimi.learner.learn */
 const LEARN = { lead: 700, listen: 1300, tries: 2 };
 
 export interface LearnView {

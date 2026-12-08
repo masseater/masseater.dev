@@ -22,4 +22,5 @@ const jsonOf = (value: unknown): string =>
 const prettyOf = (value: unknown): string =>
   Option.getOrElse(Schema.encodeUnknownOption(PRETTY_TEXT)(value), () => "");
 
+/** @hime5 utsushimi.values.values */
 export const Values = { tableOf, numbersOf, finiteOf, jsonOf, prettyOf };

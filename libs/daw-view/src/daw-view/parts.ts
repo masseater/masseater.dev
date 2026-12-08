@@ -5,6 +5,7 @@ import type { Deck, Header, Heading } from "./page.ts";
 import { creditsOf, rollPanel, tracksPanel } from "./panels.ts";
 import type { Credit, RollPanel, TracksPanel } from "./panels.ts";
 
+/** @hime5 daw-view.parts.root */
 const ROOT = [
   "mx-auto",
   "max-w-[1180px]",

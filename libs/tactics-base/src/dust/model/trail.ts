@@ -3,7 +3,10 @@ import { Array as Arr, Record as Rec, pipe, Number as Num } from "effect";
 import { SPECS, TICK } from "./spec.ts";
 import type { Burst, Source } from "./spec.ts";
 
+/** @hime5 tactics-base.trail.none */
 const NONE = 0;
+
+/** @hime5 tactics-base.trail.longest */
 const LONGEST = pipe(
   Rec.values(SPECS),
   Arr.map(({ life }) => life),

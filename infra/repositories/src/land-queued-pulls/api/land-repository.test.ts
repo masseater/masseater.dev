@@ -7,11 +7,19 @@ import { memoryStore } from "#/api/index.test.support.ts";
 
 import { landRepository } from "./land-repository.ts";
 
+/** @hime5 repositories.land-repository.test.api */
 const API = "https://api.github.com";
+
+/** @hime5 repositories.land-repository.test.token */
 const TOKEN = "obviously-fake-token";
+
+/** @hime5 repositories.land-repository.test.far-future */
 const FAR_FUTURE = Date.parse("2999-01-01T00:00:00Z");
+
+/** @hime5 repositories.land-repository.test.holder */
 const HOLDER = 7;
 
+/** @hime5 repositories.land-repository.test.network */
 const network = setupServer();
 
 beforeAll(() => {

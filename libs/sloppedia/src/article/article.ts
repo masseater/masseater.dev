@@ -49,6 +49,7 @@ export type Article = typeof ArticleSchema.Type;
 
 const decodeFrontmatter = Schema.decodeUnknownEffect(Frontmatter);
 
+/** @hime5 sloppedia.article.extension */
 const EXTENSION = /\.mdx?$/u;
 
 const slugOf = (path: string): string =>

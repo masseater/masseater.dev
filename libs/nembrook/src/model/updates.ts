@@ -9,7 +9,10 @@ import { Selection } from "#/timeline/index.ts";
 import { NembrookDef, currentProject } from "./definition.ts";
 import { NembrookMessage } from "./messages.ts";
 
+/** @hime5 nembrook.updates.new */
 const NEW = { bpm: 170, layers: 2 } as const;
+
+/** @hime5 nembrook.updates.bpm */
 const BPM = { least: 60, most: 240 } as const;
 
 const submittedProject = NembrookDef.update("SubmittedProject", (step) => {
@@ -56,7 +59,7 @@ const changedProjects = NembrookDef.update("ChangedProjects", (step) =>
   ),
 );
 
-/** @stability experimental */
+/** @hime5 nembrook.updates.nembrook-updates @stability experimental */
 export const nembrookUpdates = {
   ChangedProjects: changedProjects,
   ClickedTab: NembrookDef.update("ClickedTab", (step, { tab }) =>

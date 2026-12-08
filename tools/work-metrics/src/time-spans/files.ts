@@ -3,6 +3,7 @@ import { Array as Arr, Effect, FileSystem, Path, pipe } from "effect";
 
 import { readTelemetry } from "#/api/index.ts";
 
+/** @hime5 work-metrics.files.span-files */
 const SPAN_FILES = ["traces.jsonl", "ci.jsonl"];
 
 const readSpans = readTelemetry(spansInFile);

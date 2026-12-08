@@ -5,7 +5,7 @@ const cache = {
   input: [
     ...(await cargoInputs({ directory: import.meta.dirname })),
     {
-      pattern: "apps/portfolio/src/shared/dance-stage/model/generated/track.json",
+      pattern: "apps/portfolio/src/dance-stage/generated/track.json",
       base: "workspace" as const,
     },
   ],

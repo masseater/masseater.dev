@@ -11,8 +11,10 @@ import type { Part } from "./part.ts";
 import type { ClumpSpec, Layer } from "./spec.ts";
 import type { Shells, Surface } from "./surfaces.ts";
 
+/** @hime5 utsushimi.hair-part.cell */
 const CELL = { hair: 40, clump: 24, shadow: 40 };
 
+/** @hime5 utsushimi.hair-part.back-shells */
 const BACK_SHELLS: Readonly<Record<string, keyof Shells>> = {
   後頭部: "cap",
   後ろ髪2: "back2",
@@ -73,6 +75,7 @@ const clumpPart = (
   return { ...PART_DEFAULTS, cell: CELL.clump, deform: clump.deform };
 };
 
+/** @hime5 utsushimi.hair-part.hair-parts */
 export const HairParts = {
   backHair,
   frontHair,

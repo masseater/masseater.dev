@@ -2,12 +2,25 @@ import { SAMPLE_RATE, boundsOf, orDefault } from "./number.ts";
 import type { Span } from "./number.ts";
 import constants from "./tuning.json";
 
+/** @hime5 fumx-studio.biquad.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.biquad.two */
 const TWO = 2;
+
+/** @hime5 fumx-studio.biquad.ten */
 const TEN = 10;
+
+/** @hime5 fumx-studio.biquad.shelf-decibels */
 const SHELF_DECIBELS = 40;
+
+/** @hime5 fumx-studio.biquad.peak-resonance */
 const PEAK_RESONANCE = 1;
+
+/** @hime5 fumx-studio.biquad.step */
 const STEP = 1;
+
+/** @hime5 fumx-studio.biquad.silent */
 const SILENT = 0;
 
 export type BiquadKind = "peak" | "low" | "high";
@@ -82,6 +95,7 @@ const highShelf = (angle: Angle): Coefficients => {
   };
 };
 
+/** @hime5 fumx-studio.biquad.designs */
 const DESIGNS: Readonly<Record<BiquadKind, (angle: Angle) => Coefficients>> = {
   peak,
   low: lowShelf,
@@ -105,6 +119,7 @@ const designed = ({ kind, hertz, gain, resonance }: BiquadOptions): Float64Array
   );
 };
 
+/** @hime5 fumx-studio.biquad.at */
 const AT = { b0: 0, b1: 1, b2: 2, a1: 3, a2: 4, x1: 5, x2: 6, y1: 7, y2: 8, size: 9 } as const;
 
 const slotOf = (state: Float64Array, slot: number): number => state[slot] ?? SILENT;

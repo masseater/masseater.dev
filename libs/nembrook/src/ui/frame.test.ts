@@ -11,8 +11,10 @@ import { requested } from "#/story.test.support.ts";
 
 import { NembrookNoDeps } from "./frame.ts";
 
+/** @hime5 nembrook.frame.test.other */
 const OTHER = { id: "q", name: "another", bpm: 150 };
 
+/** @hime5 nembrook.frame.test.opened */
 const opened = Effect.gen(function* open() {
   const story = yield* Story.make(NembrookNoDeps, {});
   return story.loaded("projects", [project, OTHER]).loaded("work", work);

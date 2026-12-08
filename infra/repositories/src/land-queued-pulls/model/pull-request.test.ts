@@ -4,11 +4,22 @@ import { MAIN, numbers, pull } from "./pull-request.test.support.ts";
 import { orphaned, parentsOf, readyToMerge } from "./pull-request.ts";
 import type { PullRequest } from "./pull-request.ts";
 
+/** @hime5 repositories.pull-request.test.first */
 const FIRST = 1;
+
+/** @hime5 repositories.pull-request.test.second */
 const SECOND = 2;
+
+/** @hime5 repositories.pull-request.test.third */
 const THIRD = 3;
+
+/** @hime5 repositories.pull-request.test.fourth */
 const FOURTH = 4;
+
+/** @hime5 repositories.pull-request.test.fifth */
 const FIFTH = 5;
+
+/** @hime5 repositories.pull-request.test.ordering */
 const ORDERING = { defaultBranch: MAIN, redMain: false };
 
 const ready = (open: readonly PullRequest[], redMain = false): readonly number[] => {

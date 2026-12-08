@@ -1,3 +1,3 @@
-import { runImageSizes } from "#/app/image-sizes-command.ts";
+import { runImageSizes } from "#/image-sizes-command.ts";
 
 runImageSizes();

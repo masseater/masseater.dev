@@ -9,14 +9,25 @@ type Claims = Readonly<{ issuer: string; audience: string; expiresIn: string }>;
 
 type Signer = Readonly<{ sign: (claims: Claims) => Promise<string>; keys: JWTVerifyGetKey }>;
 
+/** @hime5 mcp-tool-call.access.test.access-header */
 const ACCESS_HEADER = "cf-access-jwt-assertion";
+
+/** @hime5 mcp-tool-call.access.test.team */
 const TEAM = "team.cloudflareaccess.com";
+
+/** @hime5 mcp-tool-call.access.test.audience */
 const AUDIENCE = "aud-mcp";
+
+/** @hime5 mcp-tool-call.access.test.key-id */
 const KEY_ID = "key-1";
+
+/** @hime5 mcp-tool-call.access.test.algorithm */
 const ALGORITHM = "RS256";
 
+/** @hime5 mcp-tool-call.access.test.valid */
 const VALID: Claims = { issuer: `https://${TEAM}`, audience: AUDIENCE, expiresIn: "5m" };
 
+/** @hime5 mcp-tool-call.access.test.signer */
 const signer = Effect.promise(() => generateKeyPair(ALGORITHM)).pipe(
   Effect.flatMap(({ privateKey, publicKey }) =>
     Effect.promise(() => exportJWK(publicKey)).pipe(

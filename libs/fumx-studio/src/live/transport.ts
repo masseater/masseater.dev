@@ -6,13 +6,28 @@ import { SAMPLE_RATE, orDefault } from "#/dsp/index.ts";
 import { aimed } from "./targets.ts";
 import type { Targets } from "./targets.ts";
 
+/** @hime5 fumx-studio.transport.buffer */
 const BUFFER = 256;
+
+/** @hime5 fumx-studio.transport.fade-in */
 const FADE_IN = 96;
+
+/** @hime5 fumx-studio.transport.tail */
 const TAIL = 512;
+
+/** @hime5 fumx-studio.transport.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.transport.first */
 const FIRST = 0;
+
+/** @hime5 fumx-studio.transport.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.transport.stop */
 const STOP = -1;
+
+/** @hime5 fumx-studio.transport.heard */
 const HEARD = { silent: 0, started: 1, ended: 2 } as const;
 
 export type Fill = (left: Float32Array, right: Float32Array, frames: number) => void;

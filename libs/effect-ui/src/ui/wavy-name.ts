@@ -6,6 +6,7 @@ import type { Html } from "effect/ui/html";
 import type { HtmlElement } from "#/element-types.ts";
 import { FollowPointer } from "#/pointer-mounts.ts";
 
+/** @hime5 effect-ui.wavy-name.pointer-follower */
 const POINTER_FOLLOWER = FollowPointer();
 
 const Letter = <Msg>(

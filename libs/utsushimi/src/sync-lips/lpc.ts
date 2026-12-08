@@ -2,7 +2,10 @@ import { Function as Fn, Option } from "effect";
 
 import { ONE, ZERO } from "#/consts.ts";
 
+/** @hime5 utsushimi.lpc.arity */
 const ARITY = 2;
+
+/** @hime5 utsushimi.lpc.lpc */
 const LPC = { whiten: 1.0001, silence: 1e-9 };
 
 const at = (values: Float64Array, index: number): number => values[index] ?? ZERO;

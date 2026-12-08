@@ -29,32 +29,38 @@ const sourceOf = (remote: string): ConversationSource => {
   return LOCAL;
 };
 
+/** @hime5 watashi.settings.user-home */
 const userHome = Config.String("HOME").pipe(Config.orElse(() => Config.String("USERPROFILE")));
 
+/** @hime5 watashi.settings.config-directory */
 const configDirectory = Config.String("XDG_CONFIG_HOME").pipe(
   Config.orElse(() => userHome.pipe(Config.map((directory) => `${directory}/.config`))),
 );
 
+/** @hime5 watashi.settings.home */
 const home = Config.String("WATASHI_HOME").pipe(
   Config.orElse(() => configDirectory.pipe(Config.map((directory) => `${directory}/watashi`))),
 );
 
+/** @hime5 watashi.settings.url */
 const url = Config.String("WATASHI_URL").pipe(
   Config.withDefault(SITE_ORIGIN),
   Config.map(Str.replace(/\/+$/u, "")),
 );
 
+/** @hime5 watashi.settings.service */
 const service = Config.all({
   id: Config.String("MCP_ACCESS_CLIENT_ID"),
   secret: Config.Redacted("MCP_ACCESS_CLIENT_SECRET"),
 }).pipe(Config.option);
 
+/** @hime5 watashi.settings.agent-store */
 const agentStore = Config.all({
   accountId: Config.String("CLOUDFLARE_ACCOUNT_ID"),
   apiToken: Config.Redacted("CLOUDFLARE_API_TOKEN"),
 }).pipe(Config.option);
 
-/** @internal */
+/** @hime5 watashi.settings.settings @internal */
 export const settings: Config.Config<Settings> = Config.all({
   url,
   home,

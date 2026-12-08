@@ -8,6 +8,7 @@ import { HEAD } from "./head.ts";
 import type { Head } from "./head.ts";
 import type { Surface } from "./surfaces.ts";
 
+/** @hime5 utsushimi.geometry.surface */
 const SURFACE = {
   fold: 0.8,
   foldPower: 1.5,
@@ -19,6 +20,7 @@ const SURFACE = {
   crownShift: 0.2,
 };
 
+/** @hime5 utsushimi.geometry.face-down */
 const FACE_DOWN = {
   edge: 0.8,
   bulge: 0.14,
@@ -30,8 +32,10 @@ const FACE_DOWN = {
   fadeTo: 1120,
 };
 
+/** @hime5 utsushimi.geometry.pitch */
 const PITCH = { up: 1.3, down: 1.35 };
 
+/** @hime5 utsushimi.geometry.body */
 const BODY = {
   reach: 1200,
   reachMax: 1.3,
@@ -269,4 +273,5 @@ const bodyT = (head: Head, at: Vec): void => {
   );
 };
 
+/** @hime5 utsushimi.geometry.geometry */
 export const Geometry = { surfMap, pitchY, pitchFactor, rotMap, headPose, bodyT, PITCH };

@@ -4,6 +4,7 @@ import { expect, test } from "vite-plus/test";
 import { mapRpp } from "./map.ts";
 import { transform } from "./transform.ts";
 
+/** @hime5 rpp-kit.map.test.source */
 const SOURCE = `<REAPER_PROJECT 0.1 7.0 0
   TEMPO 96 4 4
   MARKER 1 0 Intro 0
@@ -14,6 +15,7 @@ const SOURCE = `<REAPER_PROJECT 0.1 7.0 0
 >
 `;
 
+/** @hime5 rpp-kit.map.test.mapper-output */
 const mapperOutput = Effect.promise(() =>
   transform({ fileName: "/song.rpp", content: SOURCE, positionEncoding: "utf-16" }),
 ).pipe(Effect.map(({ text }) => ({ status: "ok", code: text })));

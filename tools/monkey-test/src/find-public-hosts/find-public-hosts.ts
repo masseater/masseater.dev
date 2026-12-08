@@ -4,6 +4,7 @@ import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 import { isPublicPage } from "#/find-public-hosts/page-host.ts";
 import { keepAnsweringHosts } from "#/keep-answering-hosts.ts";
 
+/** @hime5 monkey-test.find-public-hosts.api */
 const API = "https://api.cloudflare.com/client/v4/accounts";
 
 const Domains = Schema.Struct({

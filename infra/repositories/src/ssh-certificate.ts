@@ -1,18 +1,43 @@
 import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
 import { Base64 } from "effect/encoding";
 
+/** @hime5 repositories.ssh-certificate.key-type */
 const KEY_TYPE = "ssh-ed25519";
+
+/** @hime5 repositories.ssh-certificate.cert-type */
 const CERT_TYPE = "ssh-ed25519-cert-v01@openssh.com";
+
+/** @hime5 repositories.ssh-certificate.ssh-algorithm */
 export const SSH_ALGORITHM = "Ed25519";
+
+/** @hime5 repositories.ssh-certificate.public-key-bytes */
 const PUBLIC_KEY_BYTES = 32;
+
+/** @hime5 repositories.ssh-certificate.nonce-bytes */
 const NONCE_BYTES = 32;
+
+/** @hime5 repositories.ssh-certificate.user-cert */
 const USER_CERT = 1;
+
+/** @hime5 repositories.ssh-certificate.uint32-bytes */
 const UINT32_BYTES = 4;
+
+/** @hime5 repositories.ssh-certificate.uint64-bytes */
 const UINT64_BYTES = 8;
+
+/** @hime5 repositories.ssh-certificate.ms-per-second */
 const MS_PER_SECOND = 1000;
+
+/** @hime5 repositories.ssh-certificate.clock-skew-seconds */
 const CLOCK_SKEW_SECONDS = 60;
+
+/** @hime5 repositories.ssh-certificate.blob-start */
 const BLOB_START = 0;
+
+/** @hime5 repositories.ssh-certificate.encoded-field */
 const ENCODED_FIELD = 1;
+
+/** @hime5 repositories.ssh-certificate.extensions */
 const EXTENSIONS = ["permit-pty", "permit-user-rc"] as const;
 
 const taggedError = Schema.TaggedError;
@@ -36,8 +61,10 @@ export type CertificateRequest = Readonly<{
   lifetimeSeconds: number;
 }>;
 
+/** @hime5 repositories.ssh-certificate.encoder */
 const encoder = new TextEncoder();
 
+/** @hime5 repositories.ssh-certificate.decoder */
 const decoder = new TextDecoder();
 
 const concat = (parts: readonly Uint8Array[]): Uint8Array => {
@@ -119,8 +146,10 @@ const rawPublicKey = (ca: SigningPair): Effect.Effect<Uint8Array, SshCertificate
 export const authorizedKey = (ca: SigningPair): Effect.Effect<string, SshCertificateFailed> =>
   rawPublicKey(ca).pipe(Effect.map((raw) => `${KEY_TYPE} ${Base64.encode(keyBlob(raw))}`));
 
+/** @hime5 repositories.ssh-certificate.empty-string */
 const emptyString = bytesString(new Uint8Array());
 
+/** @hime5 repositories.ssh-certificate.packed-extensions */
 const extensions = packed(
   pipe(
     EXTENSIONS,

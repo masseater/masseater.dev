@@ -1,3 +1,3 @@
-import { runBundle } from "#/app/bundle-command.ts";
+import { runBundle } from "#/bundle-command.ts";
 
 runBundle();

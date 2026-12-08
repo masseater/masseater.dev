@@ -14,23 +14,58 @@ class Unreachable extends taggedError<Unreachable, { readonly brand: unique symb
   { page: Schema.String },
 ) {}
 
+/** @hime5 nimado-collect.catalog-run.test.start */
 const START = 0;
+
+/** @hime5 nimado-collect.catalog-run.test.second-page */
 const SECOND_PAGE = PAGE_SIZE;
+
+/** @hime5 nimado-collect.catalog-run.test.third-page */
 const THIRD_PAGE = PAGE_SIZE + PAGE_SIZE;
+
+/** @hime5 nimado-collect.catalog-run.test.short */
 const SHORT = 30;
+
+/** @hime5 nimado-collect.catalog-run.test.everything */
 const EVERYTHING = 10;
+
+/** @hime5 nimado-collect.catalog-run.test.never */
 const NEVER = 10;
+
+/** @hime5 nimado-collect.catalog-run.test.one */
 const ONE = 1;
+
+/** @hime5 nimado-collect.catalog-run.test.pair */
 const PAIR = 2;
+
+/** @hime5 nimado-collect.catalog-run.test.first-id */
 const FIRST_ID = 1;
+
+/** @hime5 nimado-collect.catalog-run.test.since */
 const SINCE = "2026-01-01T00:00:00Z";
+
+/** @hime5 nimado-collect.catalog-run.test.newest */
 const NEWEST = "2026-01-03T00:00:00Z";
+
+/** @hime5 nimado-collect.catalog-run.test.older */
 const OLDER = "2026-01-02T00:00:00Z";
+
+/** @hime5 nimado-collect.catalog-run.test.latest-page */
 const LATEST_PAGE = "latest";
+
+/** @hime5 nimado-collect.catalog-run.test.updated */
 const UPDATED = "Updated";
+
+/** @hime5 nimado-collect.catalog-run.test.deleted */
 const DELETED = "Deleted";
+
+/** @hime5 nimado-collect.catalog-run.test.kept-id */
 const KEPT_ID = 7;
+
+/** @hime5 nimado-collect.catalog-run.test.deleted-id */
 const DELETED_ID = 8;
+
+/** @hime5 nimado-collect.catalog-run.test.added-id */
 const ADDED_ID = 9;
 
 type Pages<Item> = Readonly<Record<string, readonly Item[]>>;
@@ -94,8 +129,10 @@ const sourceOf = ({
     ),
 });
 
+/** @hime5 nimado-collect.catalog-run.test.crawling */
 const crawling: CatalogValue = { crawl: { next: Option.some(START), since: SINCE }, songs: [] };
 
+/** @hime5 nimado-collect.catalog-run.test.following */
 const following: CatalogValue = {
   crawl: { next: Option.none(), since: SINCE },
   songs: [songOf(KEPT_ID), songOf(DELETED_ID)],
@@ -137,6 +174,7 @@ const update = ({
     }),
   );
 
+/** @hime5 nimado-collect.catalog-run.test.full-activity */
 const fullActivity = pipe(
   Arr.range(FIRST_ID, PAGE_SIZE),
   Arr.map((id) => activityOf({ id, createDate: OLDER, editEvent: UPDATED })),

@@ -1,3 +1,4 @@
+/** @hime5 mosaic.storage.files-dir */
 export const FILES_DIR = "files";
 
 export interface VariantRef {

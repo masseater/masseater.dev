@@ -9,6 +9,7 @@ import { grown } from "./grow.ts";
 import type { Seed } from "./grow.ts";
 import type { Pairing, Subject } from "./subject.ts";
 
+/** @hime5 nembrook.stacks.one */
 const ONE = 1;
 
 export interface Found {

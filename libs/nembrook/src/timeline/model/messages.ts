@@ -5,7 +5,17 @@ import type { Html } from "effect/ui/html";
 import { JOIN_KINDS, ProjectSchema } from "#/project/index.ts";
 import { DesignSchema, RollSchema } from "#/render-medley/index.ts";
 
-export const FIELDS = ["src", "len", "shift", "at", "layer"] as const;
+/** @hime5 nembrook.timeline.messages.fields-by-name */
+export const FIELD = {
+  src: "src",
+  len: "len",
+  shift: "shift",
+  at: "at",
+  layer: "layer",
+} as const;
+
+/** @hime5 nembrook.timeline.messages.fields */
+export const FIELDS = [FIELD.src, FIELD.len, FIELD.shift, FIELD.at, FIELD.layer] as const;
 
 export type Field = (typeof FIELDS)[number];
 
@@ -33,7 +43,6 @@ export const Drag = UiSchema.TaggedEnum({
 });
 
 /** @stability experimental */
-/** @stability experimental */
 export const TimelinePageProps = Schema.Struct({ project: ProjectSchema, selection: Selection });
 
 /** @stability experimental */
@@ -51,7 +60,10 @@ export const TimelinePageModel = Schema.Struct({
 /** @stability experimental */
 export type TimelineModel = typeof TimelinePageModel.Type;
 
+/** @hime5 nembrook.timeline.messages.id */
 const ID = { id: Schema.String } as const;
+
+/** @hime5 nembrook.timeline.messages.point */
 const POINT = { x: Schema.Finite, y: Schema.Finite } as const;
 
 /** @stability experimental */
@@ -102,10 +114,13 @@ export const TimelinePageEvents = UiSchema.TaggedEnum({ Selected: { selection: S
 /** @stability experimental */
 export type Markup = Html.H<TimelineMessage>;
 
+/** @hime5 nembrook.timeline.messages.timeline */
 export const TIMELINE = "timeline";
 
+/** @hime5 nembrook.timeline.messages.timeline-midi */
 export const TIMELINE_MIDI = "timeline-midi";
 
+/** @hime5 nembrook.timeline.messages.prototype */
 export const PROTOTYPE = "prototype";
 
 export const blockPlayId = (id: string): string => `blk:${id}`;

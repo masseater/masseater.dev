@@ -13,6 +13,7 @@ export type TocOptions<Msg> = Readonly<{
   headings: readonly Heading[];
 }>;
 
+/** @hime5 sloppedia.toc.item-class */
 const ITEM_CLASS = { section: "", subsection: "ps-4" } as const;
 
 const tocItem = <Msg>(html: Html.H<Msg>, heading: NumberedHeading): HtmlElement<Msg, "li"> =>

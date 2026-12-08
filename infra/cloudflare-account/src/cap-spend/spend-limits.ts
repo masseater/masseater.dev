@@ -15,9 +15,16 @@ import { succeed } from "alchemy/Provider";
 import { Resource } from "alchemy/Resource";
 import { Array as Arr, Effect, Option } from "effect";
 
+/** @hime5 cloudflare-account.spend-limits.spend-limit */
 const SPEND_LIMIT = "MasseaterDev.Cloudflare.SpendLimit";
+
+/** @hime5 cloudflare-account.spend-limits.block */
 const BLOCK = "usage_block";
+
+/** @hime5 cloudflare-account.spend-limits.overage-cents */
 const OVERAGE_CENTS = 100;
+
+/** @hime5 cloudflare-account.spend-limits.products */
 const PRODUCTS = ["workers", "durable_objects"] as const;
 
 type Product = (typeof PRODUCTS)[number];
@@ -32,6 +39,7 @@ type SpendLimitResource = Resource<typeof SPEND_LIMIT, SpendLimitProps, SpendLim
 
 const SpendLimit = Resource<SpendLimitResource>(SPEND_LIMIT);
 
+/** @hime5 cloudflare-account.spend-limits.account-id-of */
 const accountIdOf = Effect.flatten(CloudflareEnvironment).pipe(
   Effect.map(({ accountId }) => accountId),
 );
@@ -61,7 +69,7 @@ const existingPolicy = (
 const isTracked = (output: SpendLimitOutput | undefined, policy: PolicyKey): boolean =>
   Option.exists(Option.fromNullishOr(output), ({ policyId }) => policyId === policy.id);
 
-/** @internal */
+/** @hime5 cloudflare-account.spend-limits.spend-limit-provider @internal */
 export const spendLimitProvider = succeed(SpendLimit, {
   reconcile: ({ news, output }) =>
     Effect.gen(function* reconcileSpendLimit() {
@@ -96,6 +104,7 @@ export const spendLimitProvider = succeed(SpendLimit, {
     ),
 });
 
+/** @hime5 cloudflare-account.spend-limits.spend-limits */
 export const spendLimits = Effect.forEach(
   PRODUCTS,
   (product) => SpendLimit(`SpendLimit-${product}`, { product, thresholdCents: OVERAGE_CENTS }),

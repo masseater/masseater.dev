@@ -19,15 +19,34 @@ export type Work = Readonly<{
   tools: readonly ToolWork[];
 }>;
 
+/** @hime5 work-metrics.work.prefix */
 const PREFIX = "claude_code.";
+
+/** @hime5 work-metrics.work.api-request */
 const API_REQUEST = "api_request";
+
+/** @hime5 work-metrics.work.api-error */
 const API_ERROR = "api_error";
+
+/** @hime5 work-metrics.work.tool-result */
 const TOOL_RESULT = "tool_result";
+
+/** @hime5 work-metrics.work.millis */
 const MILLIS = 1000;
+
+/** @hime5 work-metrics.work.nothing */
 const NOTHING = 0;
+
+/** @hime5 work-metrics.work.top-tools */
 const TOP_TOOLS = 5;
+
+/** @hime5 work-metrics.work.cost-digits */
 const COST_DIGITS = 2;
+
+/** @hime5 work-metrics.work.whole */
 const WHOLE = 0;
+
+/** @hime5 work-metrics.work.unknown-tool */
 const UNKNOWN_TOOL = "unknown";
 
 const textOf = (value: unknown): Option.Option<string> =>
@@ -118,6 +137,7 @@ const rowOf = (work: Work): Readonly<Record<string, string | number>> => ({
   tools: toolsCell(work.tools),
 });
 
+/** @hime5 work-metrics.work.columns */
 const COLUMNS = [
   "session",
   "requests",

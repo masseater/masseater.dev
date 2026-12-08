@@ -11,6 +11,7 @@ import {
   workflowGrant,
 } from "./github-oidc.ts";
 
+/** @hime5 repositories.github-oidc.test.push */
 const PUSH: typeof Claims.Type = {
   repository_owner: "masseater",
   repository_owner_id: "62135405",
@@ -25,6 +26,7 @@ const PUSH: typeof Claims.Type = {
 
 const inEnvironment = (environment: string): typeof Claims.Type => ({ ...PUSH, environment });
 
+/** @hime5 repositories.github-oidc.test.grants */
 const GRANTS: Readonly<Record<string, string>> = {
   "1411948414": "deploy",
   "1411948414/github": "github",
@@ -50,6 +52,7 @@ test("an environment without its own grant falls back to the repository", () => 
   expect(grantFor(inEnvironment("production"))).toStrictEqual(Option.some("deploy"));
 });
 
+/** @hime5 repositories.github-oidc.test.unlisted-id */
 const UNLISTED_ID = "42";
 
 test("a repository that takes the name of a granted one is not granted by that name", () => {
@@ -69,13 +72,16 @@ test("the workflow file is read from the workflow ref", () => {
   expect(workflowFile({ ...PUSH, workflow_ref: "malformed" })).toStrictEqual(Option.none());
 });
 
+/** @hime5 repositories.github-oidc.test.broker-grants */
 const BROKER_GRANTS = {
   ...grantPolicies({ accountId: "account", zoneId: "zone" }),
   workflows: WORKFLOW_GITHUB_GRANTS,
 };
 
+/** @hime5 repositories.github-oidc.test.unlisted */
 const UNLISTED = "not-listed";
 
+/** @hime5 repositories.github-oidc.test.bot-permission-names */
 const BOT_PERMISSION_NAMES = ["contents", "metadata", "pull_requests"];
 
 const jobIn = ({
@@ -215,6 +221,7 @@ const asked = (answer: boolean) => (): Effect.Effect<boolean> => Effect.succeed(
 const unasked = (repository: string): Effect.Effect<boolean> =>
   Effect.die(`${repository} must not be looked up`);
 
+/** @hime5 repositories.github-oidc.test.autofix */
 const AUTOFIX = jobIn({ repository: UNLISTED, workflow: "autofix.yml" });
 
 test("a bot workflow in a fork of someone else's repository gets no workflow grant and is not granted", () =>

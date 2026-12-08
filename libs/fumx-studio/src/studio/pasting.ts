@@ -10,12 +10,25 @@ import { isLowPassed, needsScratch, planOf, played, writerOf } from "./paste.ts"
 import type { Desk, Paste, Plan } from "./paste.ts";
 import type { Logged, Sweep } from "./placement.ts";
 
+/** @hime5 fumx-studio.pasting.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.pasting.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.pasting.first */
 const FIRST = 0;
+
+/** @hime5 fumx-studio.pasting.step */
 const STEP = 1;
+
+/** @hime5 fumx-studio.pasting.tail */
 const TAIL = 64;
+
+/** @hime5 fumx-studio.pasting.octave */
 const OCTAVE = 12;
+
+/** @hime5 fumx-studio.pasting.unknown */
 const UNKNOWN = "?";
 
 const keyOf = (desk: Desk, plan: Plan, name: string): number | undefined => {

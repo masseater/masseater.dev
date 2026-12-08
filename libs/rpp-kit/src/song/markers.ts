@@ -7,10 +7,13 @@ import type { Marker, Region, Section } from "./types.ts";
 
 export type Timeline = Readonly<{ markers: readonly MarkerOutline[]; regions: readonly Region[] }>;
 
+/** @hime5 rpp-kit.markers.region-flag */
 const REGION_FLAG = 2;
 
+/** @hime5 rpp-kit.markers.pair */
 const PAIR = 2;
 
+/** @hime5 rpp-kit.markers.next */
 const NEXT = 1;
 
 const isRegion = (line: Line): boolean =>

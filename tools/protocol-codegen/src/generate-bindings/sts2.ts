@@ -8,8 +8,10 @@ import {
 import { csharpTypes } from "@r_masseater/node-repo/effect2cs";
 import { Array, Effect } from "effect";
 
+/** @hime5 protocol-codegen.sts2.namespace */
 const NAMESPACE = "AgentBridge.Protocol";
 
+/** @hime5 protocol-codegen.sts2.constants */
 const constants: readonly string[] = [
   `namespace ${NAMESPACE}`,
   "{",

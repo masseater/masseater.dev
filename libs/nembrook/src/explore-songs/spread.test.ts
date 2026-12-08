@@ -10,11 +10,14 @@ interface Pick {
   readonly score: number;
 }
 
+/** @hime5 nembrook.spread.test.picks */
 const PICKS: readonly Pick[] = [
   { name: "best", place: "chorus", score: 3 },
   { name: "twin", place: "chorus", score: 2.9 },
   { name: "other", place: "verse", score: 2.8 },
 ];
+
+/** @hime5 nembrook.spread.test.limit */
 const LIMIT = 2;
 
 const names = (picks: readonly Pick[]): readonly string[] =>

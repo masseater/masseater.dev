@@ -8,9 +8,13 @@ import { NONE, ONE } from "./units.ts";
 import { CONTROLLER, DRUM_CHANNEL, DRUM_NOTES, DRUM_VOICE, FINE_TUNE, VOICES } from "./voices.ts";
 import type { Control, Voice } from "./voices.ts";
 
+/** @hime5 nembrook.midi.ticks-per-quarter */
 export const TICKS_PER_QUARTER = 480;
+
+/** @hime5 nembrook.midi.drums */
 export const DRUMS = "Drums";
 
+/** @hime5 nembrook.midi.ticks-per-step */
 const TICKS_PER_STEP = TICKS_PER_QUARTER / STEPS_PER_BEAT;
 
 export interface Timing {
@@ -18,13 +22,22 @@ export interface Timing {
   readonly lead: number;
 }
 
+/** @hime5 nembrook.midi.natural-timing */
 export const NATURAL_TIMING: Timing = { scale: 1, lead: 0 };
 
 const tickOf = (step: number, timing: Timing): number =>
   Math.round(step * TICKS_PER_STEP * timing.scale) + timing.lead;
+
+/** @hime5 nembrook.midi.drum-release */
 const DRUM_RELEASE = 30;
+
+/** @hime5 nembrook.midi.centre */
 const CENTRE = 8192;
+
+/** @hime5 nembrook.midi.cents */
 const CENTS = 100;
+
+/** @hime5 nembrook.midi.seven-bits */
 const SEVEN_BITS = 128;
 
 export interface TickEvent {

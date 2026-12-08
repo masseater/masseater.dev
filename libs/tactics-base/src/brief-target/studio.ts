@@ -20,14 +20,23 @@ export type Studio = Readonly<{ shoot: (take: Take) => Texture }>;
 
 type Lamp = Readonly<{ back: number; side: number; lift: number }>;
 
+/** @hime5 tactics-base.studio.light */
 const LIGHT = {
   ambient: { shade: "#b8c4d8", level: 0.62 },
   key: { shade: "#fff4e0", level: 0.55, back: 6, side: -4, lift: 5 },
   rim: { shade: "#ffffff", level: 0.85, back: -6, side: 4, lift: 2 },
 } as const;
+
+/** @hime5 tactics-base.studio.lens */
 const LENS = { near: 0.1, far: 80, distance: 30 } as const;
+
+/** @hime5 tactics-base.studio.look */
 const LOOK = { highlight: 1.25, reference: 1_000_000 } as const;
+
+/** @hime5 tactics-base.studio.column */
 const COLUMN = { right: 0, up: 1 } as const;
+
+/** @hime5 tactics-base.studio.square */
 const SQUARE = 1;
 
 const aim = (camera: OrthographicCamera, { angle, size }: Take): void => {

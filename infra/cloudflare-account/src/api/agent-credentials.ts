@@ -11,8 +11,10 @@ import { Effect, Option, Redacted } from "effect";
 
 import { BucketObject } from "./bucket-object.ts";
 
+/** @hime5 cloudflare-account.agent-credentials.workers-ai-token-key */
 const WORKERS_AI_TOKEN_KEY = "workers-ai-token";
 
+/** @hime5 cloudflare-account.agent-credentials.mcp-portal-stack */
 const MCP_PORTAL_STACK = { stack: "mcp-portal", stage: "prod" } as const;
 
 const issued = (secret: Redacted.Redacted | undefined): Effect.Effect<Redacted.Redacted> =>

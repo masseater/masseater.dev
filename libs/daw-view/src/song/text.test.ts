@@ -2,10 +2,19 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { barBeat, clock, hertz, level, noteName } from "./text.ts";
 
+/** @hime5 daw-view.text.test.timing */
 const TIMING = { tempo: 160, swing: 0.62, bars: 80, tail: 1.6 } as const;
+
+/** @hime5 daw-view.text.test.seconds */
 const SECONDS = { start: 0, long: 121.4, secondBar: 1.5, offBeat: 2.3 } as const;
+
+/** @hime5 daw-view.text.test.pitch */
 const PITCH = { middle: 60, flat: 61, low: 36 } as const;
+
+/** @hime5 daw-view.text.test.hertz */
 const HERTZ = { low: 150, middle: 1900, high: 20_000 } as const;
+
+/** @hime5 daw-view.text.test.half */
 const HALF = 0.5;
 
 describe("text", () => {

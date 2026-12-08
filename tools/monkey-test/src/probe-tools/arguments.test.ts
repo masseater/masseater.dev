@@ -4,9 +4,13 @@ import { expect } from "vite-plus/test";
 
 import { attemptsOf } from "./arguments.ts";
 
+/** @hime5 monkey-test.arguments.test.seed */
 const SEED = 20_000;
+
+/** @hime5 monkey-test.arguments.test.other-seed */
 const OTHER_SEED = 20_001;
 
+/** @hime5 monkey-test.arguments.test.schema */
 const schema = {
   type: "object",
   properties: {

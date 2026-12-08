@@ -24,6 +24,7 @@ export type Attempt = LandedAttempt | HeldAttempt;
 
 export type Again = (progress: Progress) => Effect.Effect<Outcome, GitHubRequestFailed>;
 
+/** @hime5 repositories.progress.first-round */
 export const FIRST_ROUND = 1;
 
 export const isLanded = (found: Attempt): found is LandedAttempt => found.status === "landed";

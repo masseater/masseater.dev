@@ -3,7 +3,7 @@ import { fumx } from "@r_masseater/fumx/vite";
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig, mergeConfig } from "vite-plus";
 
-import { BASE_PATH, site } from "./src/shared/config/site.ts";
+import { BASE_PATH, site } from "./src/config/index.ts";
 
 export default mergeConfig(
   pathSiteConfig({
@@ -23,8 +23,8 @@ export default mergeConfig(
     msch: {
       fallow: {
         ignoreExports: [
-          { file: "src/shared/song/model/catalog/*/work.ts", exports: ["work"] },
-          { file: "src/shared/song/model/catalog/*/plugins/*.ts", exports: ["plugin"] },
+          { file: "src/song/catalog/*/work.ts", exports: ["work"] },
+          { file: "src/song/catalog/*/plugins/*.ts", exports: ["plugin"] },
         ],
       },
     },

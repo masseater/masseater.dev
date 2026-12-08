@@ -5,22 +5,46 @@ import { Array as Arr, Effect, pipe } from "effect";
 
 import { clockOf } from "./clock.ts";
 
+/** @hime5 fumx-studio.clock.test.entry */
 const ENTRY = "/song.fumx";
+
+/** @hime5 fumx-studio.clock.test.digits */
 const DIGITS = 9;
+
+/** @hime5 fumx-studio.clock.test.seconds-per-minute */
 const SECONDS_PER_MINUTE = 60;
+
+/** @hime5 fumx-studio.clock.test.quarters-per-bar */
 const QUARTERS_PER_BAR = 4;
+
+/** @hime5 fumx-studio.clock.test.slow */
 const SLOW = 60;
+
+/** @hime5 fumx-studio.clock.test.middle */
 const MIDDLE = 90;
+
+/** @hime5 fumx-studio.clock.test.fast */
 const FAST = 120;
+
+/** @hime5 fumx-studio.clock.test.start */
 const START = 0;
+
+/** @hime5 fumx-studio.clock.test.fast-bar */
 const FAST_BAR = (SECONDS_PER_MINUTE * QUARTERS_PER_BAR) / FAST;
 
 const barSeconds = (from: number, to: number): number =>
   ((SECONDS_PER_MINUTE * QUARTERS_PER_BAR) / (to - from)) * Math.log(to / from);
 
+/** @hime5 fumx-studio.clock.test.first */
 const FIRST = barSeconds(SLOW, MIDDLE);
+
+/** @hime5 fumx-studio.clock.test.second */
 const SECOND = barSeconds(MIDDLE, FAST);
+
+/** @hime5 fumx-studio.clock.test.whole */
 const WHOLE = barSeconds(SLOW, FAST);
+
+/** @hime5 fumx-studio.clock.test.both */
 const BOTH = FIRST + SECOND;
 
 interface Case {
@@ -63,6 +87,7 @@ const startsOf = (song: Song): readonly string[] => {
   return pipe([...starts, clock.end], Arr.map(rounded));
 };
 
+/** @hime5 fumx-studio.clock.test.cases */
 const CASES: readonly Case[] = [
   {
     name: "a steady tempo",

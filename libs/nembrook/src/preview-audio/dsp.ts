@@ -1,12 +1,27 @@
 import { SoundTouch } from "@soundtouchjs/core";
 
+/** @hime5 nembrook.dsp.none */
 const NONE = 0;
+
+/** @hime5 nembrook.dsp.one */
 const ONE = 1;
+
+/** @hime5 nembrook.dsp.same */
 const SAME = 0.002;
+
+/** @hime5 nembrook.dsp.octave */
 const OCTAVE = 12;
+
+/** @hime5 nembrook.dsp.half */
 const HALF = 2;
+
+/** @hime5 nembrook.dsp.channels */
 const CHANNELS = 2;
+
+/** @hime5 nembrook.dsp.chunk */
 const CHUNK = 4096;
+
+/** @hime5 nembrook.dsp.seconds */
 const SECONDS = { pad: 0.3, fade: 0.012 } as const;
 
 export interface Cut {

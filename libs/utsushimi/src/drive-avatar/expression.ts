@@ -14,6 +14,7 @@ interface Dynamics {
   readonly damping: number;
 }
 
+/** @hime5 utsushimi.expression.dynamics */
 const DYNAMICS: Readonly<Partial<Record<ExKey, Dynamics>>> = {
   eyeSmile: { delay: 0, rate: 5, damping: 0.9 },
   browShow: { delay: 0, rate: 5, damping: 1 },
@@ -23,8 +24,10 @@ const DYNAMICS: Readonly<Partial<Record<ExKey, Dynamics>>> = {
   mouthForm: { delay: 0.09, rate: 3.6, damping: 0.5 },
 };
 
+/** @hime5 utsushimi.expression.fallback */
 const FALLBACK: Dynamics = { delay: 0.06, rate: 4, damping: 0.8 };
 
+/** @hime5 utsushimi.expression.expression */
 const EXPRESSION = {
   never: -1e9,
   millis: 1000,
@@ -36,6 +39,7 @@ const EXPRESSION = {
   overLive: 0.6,
 };
 
+/** @hime5 utsushimi.expression.iris-diff */
 const IRIS_DIFF = /ハート|しいたけ|ぐるぐる|闇|黒/u;
 
 export type ExValues = Record<ExKey, number> & {

@@ -3,16 +3,37 @@ import { Array as Arr, Duration, Effect, Option, Order, Schema, String as Str, p
 import { getJson } from "#/api/index.ts";
 import type { CatalogSongValue } from "#/catalog/index.ts";
 
+/** @hime5 nimado-collect.vocadb.api */
 const API = "https://vocadb.net/api";
+
+/** @hime5 nimado-collect.vocadb.page-size */
 export const PAGE_SIZE = 100;
+
+/** @hime5 nimado-collect.vocadb.pause-seconds */
 const PAUSE_SECONDS = 1;
+
+/** @hime5 nimado-collect.vocadb.backoff-seconds */
 const BACKOFF_SECONDS = 5;
+
+/** @hime5 nimado-collect.vocadb.pause */
 const PAUSE = Duration.seconds(PAUSE_SECONDS);
+
+/** @hime5 nimado-collect.vocadb.backoff */
 const BACKOFF = Duration.seconds(BACKOFF_SECONDS);
+
+/** @hime5 nimado-collect.vocadb.nico */
 const NICO = "NicoNicoDouga";
+
+/** @hime5 nimado-collect.vocadb.youtube */
 const YOUTUBE = "Youtube";
+
+/** @hime5 nimado-collect.vocadb.original */
 const ORIGINAL = "Original";
+
+/** @hime5 nimado-collect.vocadb.date-start */
 const DATE_START = 0;
+
+/** @hime5 nimado-collect.vocadb.date-length */
 const DATE_LENGTH = 10;
 
 const Pv = Schema.Struct({

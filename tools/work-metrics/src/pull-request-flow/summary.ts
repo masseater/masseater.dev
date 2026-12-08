@@ -6,6 +6,7 @@ import { MAXIMUM, MEDIAN, TAIL, percentile } from "#/stats.ts";
 
 import type { Flow } from "./flow.ts";
 
+/** @hime5 work-metrics.summary.phases */
 const PHASES = [
   "totalSeconds",
   "beforeQueueSeconds",
@@ -18,6 +19,7 @@ const PHASES = [
   "checkReruns",
 ] as const;
 
+/** @hime5 work-metrics.summary.missing */
 const MISSING = "-";
 
 const cell = (value: Option.Option<number>): string | number =>

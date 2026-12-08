@@ -2,15 +2,34 @@ import { Array as Arr, Option, pipe } from "effect";
 
 import type { Chord, SongData } from "./song.ts";
 
+/** @hime5 nembrook.tune.test.support.shape */
 const SHAPE = { bars: 32, bpm: 120, phrase: 4, notes: 8, rested: 2, noteSteps: 2 } as const;
+
+/** @hime5 nembrook.tune.test.support.beats */
 const BEATS = 4;
+
+/** @hime5 nembrook.tune.test.support.steps */
 const STEPS = 16;
+
+/** @hime5 nembrook.tune.test.support.tones */
 const TONES = 12;
+
+/** @hime5 nembrook.tune.test.support.middle */
 const MIDDLE = 60;
+
+/** @hime5 nembrook.tune.test.support.fifth */
 const FIFTH = 7;
+
+/** @hime5 nembrook.tune.test.support.none */
 const NONE = 0;
+
+/** @hime5 nembrook.tune.test.support.one */
 const ONE = 1;
+
+/** @hime5 nembrook.tune.test.support.heat */
 const HEAT = { hot: 0.9, cool: 0.2, from: 8, to: 16 } as const;
+
+/** @hime5 nembrook.tune.test.support.progression */
 const PROGRESSION = [
   { degree: 0, third: 4, suffix: "" },
   { degree: 7, third: 4, suffix: "" },

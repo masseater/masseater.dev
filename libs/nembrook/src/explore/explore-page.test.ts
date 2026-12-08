@@ -10,7 +10,10 @@ import { requested } from "#/story.test.support.ts";
 
 import { opened } from "./opened.test.support.ts";
 
+/** @hime5 nembrook.explore-page.test.idea */
 const IDEA = "first の上に raised を重ねる";
+
+/** @hime5 nembrook.explore-page.test.join */
 const JOIN = Pick.Join({
   play: "j",
   from: { key: "first", bar: 16 },

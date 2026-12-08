@@ -5,14 +5,31 @@ import type { Structure } from "#/song/index.ts";
 
 import type { Theme } from "./theme.ts";
 
+/** @hime5 daw-view.pen.origin */
 const ORIGIN = 0;
+
+/** @hime5 daw-view.pen.identity */
 const IDENTITY = 1;
+
+/** @hime5 daw-view.pen.no-skew */
 const NO_SKEW = 0;
+
+/** @hime5 daw-view.pen.hairline */
 const HAIRLINE = 1;
+
+/** @hime5 daw-view.pen.one */
 const ONE = 1;
+
+/** @hime5 daw-view.pen.too-narrow */
 const TOO_NARROW = 8;
+
+/** @hime5 daw-view.pen.ellipsis */
 const ELLIPSIS = "…";
+
+/** @hime5 daw-view.pen.last-step */
 const LAST_STEP = STEPS_PER_BAR - ONE;
+
+/** @hime5 daw-view.pen.last-beat */
 const LAST_BEAT = STEPS_PER_BEAT - ONE;
 
 export interface Size {
@@ -116,11 +133,13 @@ export const everyBar =
       Arr.filter((bar) => bar % step === ORIGIN),
     );
 
+/** @hime5 daw-view.pen.off-beats */
 const OFF_BEATS = pipe(
   Arr.range(ONE, LAST_STEP),
   Arr.filter((step) => step % STEPS_PER_BEAT !== ORIGIN),
 );
 
+/** @hime5 daw-view.pen.beats */
 const BEATS = pipe(
   Arr.range(ONE, LAST_BEAT),
   Arr.map((beat) => beat / STEPS_PER_BEAT),

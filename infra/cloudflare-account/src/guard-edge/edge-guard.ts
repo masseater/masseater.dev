@@ -7,12 +7,15 @@ import { SCANNER_PROBES } from "#/guard-edge/scanner-probes.ts";
 
 import { rateLimitRules } from "./rate-limit.ts";
 
+/** @hime5 cloudflare-account.edge-guard.honeypot-paths */
 const HONEYPOT_PATHS = ["/.env", "/wp-login.php"] as const;
 
+/** @hime5 cloudflare-account.edge-guard.path */
 const PATH = "lower(http.request.uri.path)";
 
 const quote = (value: string): string => `"${value}"`;
 
+/** @hime5 cloudflare-account.edge-guard.scanner-conditions */
 const SCANNER_CONDITIONS = {
   contains: [
     ...pipe(

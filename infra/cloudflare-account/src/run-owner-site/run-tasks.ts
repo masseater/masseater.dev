@@ -3,8 +3,10 @@ import type { UserConfig } from "vite-plus";
 
 type Tasks = NonNullable<NonNullable<UserConfig["run"]>["tasks"]>;
 
+/** @hime5 cloudflare-account.run-tasks.podman */
 const PODMAN = "DOCKER_BIN=podman";
 
+/** @hime5 cloudflare-account.run-tasks.alchemy-tasks */
 export const alchemyTasks = {
   dev: { command: `${PODMAN} alchemy dev`, cache: false },
   deploy: { command: `${PODMAN} alchemy deploy`, cache: false },
@@ -24,6 +26,7 @@ export const deployTo = (
   cache: false,
 });
 
+/** @hime5 cloudflare-account.run-tasks.d1-tasks */
 export const d1Tasks = {
   "db:generate": "drizzle-kit generate",
   "db:check": [
@@ -32,19 +35,34 @@ export const d1Tasks = {
   ],
 } satisfies Tasks;
 
+/** @hime5 cloudflare-account.run-tasks.unauthenticated */
 const UNAUTHENTICATED = 401;
+
+/** @hime5 cloudflare-account.run-tasks.retries */
 const RETRIES = 5;
+
+/** @hime5 cloudflare-account.run-tasks.retry-delay-seconds */
 const RETRY_DELAY_SECONDS = 5;
+
+/** @hime5 cloudflare-account.run-tasks.connect-timeout-seconds */
 const CONNECT_TIMEOUT_SECONDS = 10;
+
+/** @hime5 cloudflare-account.run-tasks.attempt-timeout-seconds */
 const ATTEMPT_TIMEOUT_SECONDS = 30;
+
+/** @hime5 cloudflare-account.run-tasks.total-timeout-seconds */
 const TOTAL_TIMEOUT_SECONDS = 180;
+
+/** @hime5 cloudflare-account.run-tasks.page-attempts */
 const PAGE_ATTEMPTS = TOTAL_TIMEOUT_SECONDS / RETRY_DELAY_SECONDS;
 
+/** @hime5 cloudflare-account.run-tasks.patient-curl */
 const PATIENT_CURL = `curl --silent --show-error --retry ${RETRIES} --retry-delay ${RETRY_DELAY_SECONDS} --retry-all-errors --retry-max-time ${TOTAL_TIMEOUT_SECONDS} --connect-timeout ${CONNECT_TIMEOUT_SECONDS} --max-time ${ATTEMPT_TIMEOUT_SECONDS}`;
 
 export const rejectsUnauthenticated = (mcpUrl: string): string =>
   `test "$(${PATIENT_CURL} --output /dev/null --write-out '%{http_code}' --request POST --header 'content-type: application/json' --data '{}' ${mcpUrl})" = ${UNAUTHENTICATED}`;
 
+/** @hime5 cloudflare-account.run-tasks.one-curl */
 const ONE_CURL = `curl --silent --show-error --fail --connect-timeout ${CONNECT_TIMEOUT_SECONDS} --max-time ${ATTEMPT_TIMEOUT_SECONDS}`;
 
 export const servesPage = ({ url, marker }: Readonly<{ url: string; marker: string }>): string =>

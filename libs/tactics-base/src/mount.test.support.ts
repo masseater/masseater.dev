@@ -34,10 +34,16 @@ export const mount = (stand: Stand): Effect.Effect<Mounted, never, Scope.Scope> 
 
 export type Visits = Readonly<{ count: () => number }>;
 
+/** @hime5 tactics-base.mount.test.support.link */
 const LINK = "a[href], a[href] *";
+
+/** @hime5 tactics-base.mount.test.support.none */
 const NONE = 0;
+
+/** @hime5 tactics-base.mount.test.support.one */
 const ONE = 1;
 
+/** @hime5 tactics-base.mount.test.support.count-visits */
 export const countVisits: Effect.Effect<Visits, never, Scope.Scope> = Effect.gen(function* count() {
   let visits = NONE;
   const note = (event: MouseEvent): void => {

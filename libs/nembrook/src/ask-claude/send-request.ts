@@ -4,9 +4,13 @@ import { Command } from "effect/ui";
 import { Claude, Store } from "#/api/index.ts";
 import type { Comments } from "#/api/index.ts";
 
+/** @hime5 nembrook.send-request.prefix */
 const PREFIX = "r";
+
+/** @hime5 nembrook.send-request.open */
 const OPEN = "open";
 
+/** @hime5 nembrook.send-request.args */
 const ARGS = {
   project: Schema.String,
   kind: Schema.String,

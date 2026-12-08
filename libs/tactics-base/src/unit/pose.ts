@@ -12,11 +12,19 @@ export type Pose = Readonly<{
   flame: number;
 }>;
 
+/** @hime5 tactics-base.pose.flame */
 const FLAME = { root: 6.6, off: 0, plain: 1 } as const;
+
+/** @hime5 tactics-base.pose.straight */
 const STRAIGHT = 0;
+
+/** @hime5 tactics-base.pose.short-reach */
 const SHORT_REACH = -1.5;
+
+/** @hime5 tactics-base.pose.at-ease */
 const AT_EASE: Limb = { swing: 0, spread: 0 };
 
+/** @hime5 tactics-base.pose.rest */
 export const REST: Pose = {
   armLeft: AT_EASE,
   armRight: AT_EASE,

@@ -12,11 +12,22 @@ import type { Harmony, Segment } from "./segments.ts";
 import { fromMelody } from "./triads.ts";
 import { NONE, ONE, TWO } from "./units.ts";
 
+/** @hime5 nembrook.harmony.min-sounding */
 const MIN_SOUNDING = 4;
+
+/** @hime5 nembrook.harmony.min-fit */
 const MIN_FIT = 0.6;
+
+/** @hime5 nembrook.harmony.half-bar */
 const HALF_BAR = 8;
+
+/** @hime5 nembrook.harmony.no-preference */
 const NO_PREFERENCE = -1;
+
+/** @hime5 nembrook.harmony.tail-steps */
 const TAIL_STEPS = 8;
+
+/** @hime5 nembrook.harmony.halves */
 const HALVES = [NONE, ONE] as const;
 
 const shifted = (chord: Chord, shift: number): PlanChord => ({

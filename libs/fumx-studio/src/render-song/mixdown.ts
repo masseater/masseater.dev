@@ -8,7 +8,10 @@ import type { Bus } from "#/studio/index.ts";
 import type { Send } from "./params.ts";
 import { routesOf } from "./routes.ts";
 
+/** @hime5 fumx-studio.mixdown.none */
 const NONE = 0;
+
+/** @hime5 fumx-studio.mixdown.one */
 const ONE = 1;
 
 export interface Stem extends PlayedTrack {

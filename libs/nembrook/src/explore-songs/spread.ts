@@ -1,7 +1,12 @@
 import { Array as Arr, Number as Num, Order, pipe } from "effect";
 
+/** @hime5 nembrook.spread.none */
 const NONE = 0;
+
+/** @hime5 nembrook.spread.one */
 const ONE = 1;
+
+/** @hime5 nembrook.spread.repeat-cost */
 const REPEAT_COST = 0.45;
 
 export interface Scored {

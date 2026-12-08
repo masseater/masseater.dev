@@ -7,10 +7,19 @@ import { TICKS_PER_QUARTER } from "#/render-medley/midi.ts";
 import { loadBank } from "#/render-medley/synthesize.ts";
 import type { RenderFailed } from "#/render-medley/synthesize.ts";
 
+/** @hime5 nembrook.trim-bank.format */
 const FORMAT = 1;
+
+/** @hime5 nembrook.trim-bank.tempo */
 const TEMPO = 120;
+
+/** @hime5 nembrook.trim-bank.setup-tick */
 const SETUP_TICK = 0;
+
+/** @hime5 nembrook.trim-bank.note-ticks */
 const NOTE_TICKS = 2;
+
+/** @hime5 nembrook.trim-bank.release */
 const RELEASE = 1;
 
 const writePart = (builder: MIDIBuilder, part: Coverage, track: number): void => {

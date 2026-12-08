@@ -8,7 +8,10 @@ import type { BasicSoundBank } from "spessasynth_core";
 import type { Songs } from "#/render-medley/sections.ts";
 import { SongDataSchema } from "#/song/index.ts";
 
+/** @hime5 nembrook.fetch-assets.songbook */
 const SONGBOOK = "data.json";
+
+/** @hime5 nembrook.fetch-assets.sound-font */
 const SOUND_FONT = "audio/medley-gm.sf2.txt";
 
 const SongsSchema = Schema.Struct({ songs: Schema.Array(SongDataSchema) });

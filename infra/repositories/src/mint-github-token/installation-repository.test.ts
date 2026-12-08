@@ -5,10 +5,16 @@ import { afterAll, afterEach, beforeAll, expect, test } from "vite-plus/test";
 
 import { isSourceRepository } from "./installation-repository.ts";
 
+/** @hime5 repositories.installation-repository.test.repository */
 const REPOSITORY = "https://api.github.com/repos/masseater/site";
+
+/** @hime5 repositories.installation-repository.test.token */
 const TOKEN = "obviously-fake-installation-token";
+
+/** @hime5 repositories.installation-repository.test.not-found */
 const NOT_FOUND = 404;
 
+/** @hime5 repositories.installation-repository.test.network */
 const network = setupServer();
 
 beforeAll(() => {

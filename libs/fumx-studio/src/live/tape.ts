@@ -1,7 +1,12 @@
 import { Predicate } from "effect";
 
+/** @hime5 fumx-studio.tape.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.tape.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.tape.stereo */
 const STEREO = 2;
 
 export interface Block {

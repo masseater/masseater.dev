@@ -1,3 +1,3 @@
-import { runPluginval } from "#/app/pluginval-command.ts";
+import { runPluginval } from "#/pluginval-command.ts";
 
 runPluginval();

@@ -12,6 +12,7 @@ import { HEAD } from "./head.ts";
 import { PART_DEFAULTS } from "./part.ts";
 import type { Part } from "./part.ts";
 
+/** @hime5 utsushimi.body-part.neck */
 const NECK = {
   cell: 40,
   pinchFrom: 985,
@@ -24,9 +25,13 @@ const NECK = {
   hideTo: 1045,
 };
 
+/** @hime5 utsushimi.body-part.cell */
 const CELL = { body: 60, skin: 28, contour: 24, line: 20, ear: 24 };
 
+/** @hime5 utsushimi.body-part.head-point */
 const headPoint = new Vec();
+
+/** @hime5 utsushimi.body-part.skin-point */
 const skinPoint = new Vec();
 
 const neckX = (complete: boolean, at: Vec): number => {
@@ -121,4 +126,5 @@ const earPart = (rig: Rig): Part => ({
   deform: earDeform(rig),
 });
 
+/** @hime5 utsushimi.body-part.body-parts */
 export const BodyParts = { neckPart, bodyPart, skinPart, contourPart, earPart };

@@ -1,5 +1,6 @@
 import { Array as Arr, Config, Effect, Option, Record as Rec, pipe } from "effect";
 
+/** @hime5 monkey-test.process-env.passed-through */
 const PASSED_THROUGH = [
   "PATH",
   "HTTPS_PROXY",
@@ -26,6 +27,7 @@ const optionalValue = (
     ),
   );
 
+/** @hime5 monkey-test.process-env.passed-env */
 export const passedEnv: Effect.Effect<Readonly<Record<string, string>>, Config.ConfigError> = pipe(
   Effect.forEach(PASSED_THROUGH, optionalValue, { concurrency: 1 }),
   Effect.map((pairs) => pipe(Arr.flatten(pairs), Rec.fromEntries)),

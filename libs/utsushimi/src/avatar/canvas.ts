@@ -6,6 +6,7 @@ import type { GridMesh, Mesh, Renderer } from "#/gl/index.ts";
 import type { Drawn, Layer, Picture, Strip } from "#/rig/index.ts";
 import { Vec } from "#/vec.ts";
 
+/** @hime5 utsushimi.canvas.blank-size */
 const BLANK_SIZE = 1;
 
 export class Canvas {

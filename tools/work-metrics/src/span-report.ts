@@ -13,6 +13,7 @@ const SpanRow = Schema.Struct({
   maxSeconds: Schema.Finite,
 });
 
+/** @hime5 work-metrics.span-report.note */
 const NOTE =
   "totalSeconds adds up every span of that name, and a span that holds other spans counts their time again, so compare rows of the same kind.";
 

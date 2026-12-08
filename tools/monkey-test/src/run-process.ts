@@ -12,7 +12,10 @@ export type ProcessInput = Readonly<{
 
 export type ProcessResult = Readonly<{ exit: Option.Option<number>; output: string }>;
 
+/** @hime5 monkey-test.run-process.not-started */
 const NOT_STARTED = 127;
+
+/** @hime5 monkey-test.run-process.kill-after-seconds */
 const KILL_AFTER_SECONDS = 2;
 
 const finished = (
@@ -45,6 +48,7 @@ const failedToStart = (error: PlatformError.PlatformError): ProcessResult => ({
   output: error.message,
 });
 
+/** @hime5 monkey-test.run-process.hung */
 const hung: ProcessResult = { exit: Option.none(), output: "" };
 
 const orHung = Option.getOrElse(Fn.constant(hung));

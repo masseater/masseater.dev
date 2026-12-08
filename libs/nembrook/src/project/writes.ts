@@ -5,7 +5,10 @@ import type { DocWrite } from "#/api/index.ts";
 
 import type { Block, IdeaDraft, JoinNote, Project } from "./docs.ts";
 
+/** @hime5 nembrook.writes.projects */
 const PROJECTS = "projects";
+
+/** @hime5 nembrook.writes.prefix */
 const PREFIX = { project: "p", block: "b", idea: "i" } as const;
 
 const folder = (project: string, name: string): string => `${PROJECTS}/${project}/${name}`;

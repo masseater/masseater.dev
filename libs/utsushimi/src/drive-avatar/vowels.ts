@@ -8,6 +8,7 @@ import type { Vowel, VowelWeights } from "#/vowels.ts";
 
 import SHAPES from "./vowel-shapes.json" with { type: "json" };
 
+/** @hime5 utsushimi.vowels.shape-targets */
 export const SHAPE_TARGETS = {
   open: "mouthOpen",
   width: "mouthWidth",
@@ -25,6 +26,7 @@ export type MouthTargets = Readonly<Record<ShapeKey, number>>;
 
 type Shape = Readonly<Record<ShapeKey, number>>;
 
+/** @hime5 utsushimi.vowels.voice */
 const VOICE = {
   power: 0.55,
   breathy: 0.55,
@@ -141,4 +143,5 @@ export class VowelMouth {
   };
 }
 
+/** @hime5 utsushimi.vowels.silent */
 export const SILENT: VowelWeights = vowelRecord(() => ZERO);

@@ -13,7 +13,10 @@ import type { SongsMessage } from "#/songs/messages.ts";
 import { Heat, HotChips } from "./song-cells.ts";
 import type { Listing, Markup } from "./song-cells.ts";
 
+/** @hime5 nembrook.song-table.heads */
 const HEADS = ["曲", "原曲 BPM", "キー", "長さ", "再生が集まる所", "熱い所"] as const;
+
+/** @hime5 nembrook.song-table.rest */
 const REST = "5";
 
 type Row = HtmlElement<SongsMessage, "tr">;
