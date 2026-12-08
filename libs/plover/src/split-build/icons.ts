@@ -5,7 +5,7 @@ import type { PlatformError } from "effect";
 import { BuildError } from "./build-error.ts";
 
 /** @hime5 plover.icons.icon @internal */
-export const ICON = "src/app/icon.svg";
+export const ICON = "src/icon.svg";
 
 /** @hime5 plover.icons.favicon */
 const FAVICON = { file: "favicon.ico", size: 32 };

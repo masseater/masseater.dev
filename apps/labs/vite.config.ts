@@ -10,9 +10,8 @@ import { Array as Arr, Record as Rec, pipe } from "effect";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 import { defineConfig } from "vite-plus";
 
-import { labHeaders } from "./src/app/vite/lab-headers.ts";
-import { viewTransitions } from "./src/app/vite/view-transitions.ts";
-import { ASSETS_DIR, PAGES, ZONE } from "./src/shared/config/index.ts";
+import { ASSETS_DIR, PAGES, ZONE } from "./src/config/index.ts";
+import { labHeaders, viewTransitions } from "./src/vite/index.ts";
 
 const [FIRST_PAGE] = PAGES;
 

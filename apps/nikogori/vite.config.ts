@@ -7,14 +7,7 @@ import { staticPageHeaders } from "@r_masseater/workers-otel/security-headers/vi
 import { Array as Arr, Record as Rec, pipe } from "effect";
 import { defineConfig } from "vite-plus";
 
-import {
-  ASSETS_DIR,
-  BASE_DIR,
-  DISPLAY_HOST,
-  OUTDIR,
-  PAGES,
-  SITE_URL,
-} from "./src/shared/config/index.ts";
+import { ASSETS_DIR, BASE_DIR, DISPLAY_HOST, OUTDIR, PAGES, SITE_URL } from "./src/config/index.ts";
 
 const pagePath = (page: string): string =>
   decodeURIComponent(new URL(`pages/${BASE_DIR}/${page}/index.html`, import.meta.url).pathname);

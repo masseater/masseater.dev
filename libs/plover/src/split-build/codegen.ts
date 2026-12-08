@@ -219,7 +219,7 @@ const unlessEntry = (entry: boolean, parts: readonly string[]): readonly string[
   onlyWhen(!entry, parts);
 
 /** @hime5 plover.codegen.app-type */
-const APP_TYPE = 'import type { app } from "#/app/app.ts";';
+const APP_TYPE = 'import type { app } from "#/app.ts";';
 
 /** @hime5 plover.codegen.app-export */
 const APP_EXPORT = ["", "/** @stability experimental */", "export type App = typeof app;"];

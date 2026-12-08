@@ -1,4 +1,4 @@
 #!/usr/bin/env node
-import { runWriteSite } from "#/app/write-site-command.ts";
+import { runWriteSite } from "#/write-site-command.ts";
 
 runWriteSite();

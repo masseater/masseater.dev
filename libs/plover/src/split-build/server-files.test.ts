@@ -5,7 +5,7 @@ import { parseServerFile } from "./server-files.ts";
 import type { ServerFile } from "./server-files.ts";
 
 /** @hime5 plover.server-files.test.file */
-const FILE = "/app/src/app/todos.server.ts";
+const FILE = "/app/src/todos.server.ts";
 
 /** @hime5 plover.server-files.test.import */
 const IMPORT = 'import { ListTodos } from "#/entities/todo/index.ts";';

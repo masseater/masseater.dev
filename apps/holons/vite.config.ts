@@ -6,7 +6,7 @@ import {
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
-import { PAGE_URL } from "./src/shared/config/index.ts";
+import { PAGE_URL } from "./src/config/index.ts";
 
 /** @hime5 holons.vite.config.page */
 const PAGE = PAGE_URL;

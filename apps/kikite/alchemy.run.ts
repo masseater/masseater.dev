@@ -7,8 +7,7 @@ import { Stack } from "alchemy";
 import { Build } from "alchemy/Command";
 import { Effect, FileSystem, Option, Schema } from "effect";
 
-import { APP_NAME, PREFIX, requireAppPrefix } from "./src/shared/config/app-name.ts";
-import { HOST, INTERVIEWER_IMAGE } from "./src/shared/config/kikite.ts";
+import { APP_NAME, PREFIX, requireAppPrefix, HOST, INTERVIEWER_IMAGE } from "./src/config/index.ts";
 
 /** @hime5 kikite.alchemy.run.prod */
 const PROD = "prod";
@@ -40,14 +39,14 @@ const InterviewerImage = Containers.Container(
       outdir: BUNDLE_DIR,
       memo: {
         include: [
-          "src/app/server/**",
-          "src/features/generate-interview/**",
-          "src/shared/api/**",
-          "src/shared/config/**",
+          "src/server/**",
+          "src/generate-interview/**",
+          "src/api/**",
+          "src/config/**",
           "*.ts",
           "package.json",
         ],
-        exclude: ["**/*.test.ts", "alchemy.run.ts", "src/app/server/dev.ts"],
+        exclude: ["**/*.test.ts", "alchemy.run.ts", "src/server/dev.ts"],
       },
     });
     return {
@@ -84,7 +83,7 @@ export default Stack(
     });
     const { url } = yield* Workers.Worker("Kikite", {
       limits: { cpuMs: 200 },
-      main: "./src/app/kikite.ts",
+      main: "./src/kikite.ts",
       logpush: true,
       placement: JAPAN_PLACEMENT,
       domain: HOST,

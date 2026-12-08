@@ -1,3 +1,3 @@
-import type { PersonSummary } from "#/shared/catalog-views/index.ts";
+import type { PersonSummary } from "#/catalog-views/index.ts";
 
 export declare const data: readonly PersonSummary[];

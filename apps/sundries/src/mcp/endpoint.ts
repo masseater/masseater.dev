@@ -1,0 +1,13 @@
+import { accessMcpRoute } from "@masseater.dev/mcp-tool-call";
+
+import type { AppEnv } from "#/config/index.ts";
+
+import { sundriesFactory } from "./skills.ts";
+import { registerTools } from "./tools.ts";
+
+export const serveMcp = accessMcpRoute<AppEnv>((env) => ({
+  teamDomain: env.ACCESS_TEAM_DOMAIN,
+  audience: env.ACCESS_AUDIENCE,
+  register: sundriesFactory(() => registerTools(env)),
+  dataset: env.TOOL_CALLS,
+}));

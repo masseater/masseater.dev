@@ -6,8 +6,15 @@ import { Stack } from "alchemy";
 import { Build } from "alchemy/Command";
 import { Effect, Hash, Option } from "effect";
 
-import { APP_NAME, PREFIX, requireAppPrefix } from "./src/shared/config/app-name.ts";
-import { BASE_PATH, CRON, PLAYER_IMAGE, ZONE } from "./src/shared/config/three-twelve.ts";
+import {
+  APP_NAME,
+  PREFIX,
+  requireAppPrefix,
+  BASE_PATH,
+  CRON,
+  PLAYER_IMAGE,
+  ZONE,
+} from "./src/config/index.ts";
 
 /** @hime5 three-twelve.alchemy.run.bundle-dir */
 const BUNDLE_DIR = "dist/player";
@@ -29,10 +36,10 @@ const PlayerImage = Containers.Container(
       outdir: BUNDLE_DIR,
       memo: {
         include: [
-          "src/app/player/**",
-          "src/features/play-voice/**",
-          "src/shared/outcome/**",
-          "src/shared/config/**",
+          "src/player/**",
+          "src/play-voice/**",
+          "src/outcome/**",
+          "src/config/**",
           "*.ts",
           "package.json",
         ],
@@ -59,7 +66,7 @@ export default Stack(
     const { url } = yield* Workers.Worker("ThreeTwelve", {
       limits: { cpuMs: 200 },
       name: `${PREFIX}worker`,
-      main: "./src/app/three-twelve.ts",
+      main: "./src/three-twelve.ts",
       logpush: true,
       workersDev: false,
       crons: [CRON],

@@ -1,0 +1,8 @@
+import { runMain } from "@r_masseater/node-repo/node-main";
+import { Layer } from "effect";
+
+import { API_PORT } from "#/config/index.ts";
+
+import { serveApi } from "./serve.ts";
+
+runMain("kikite")(serveApi(API_PORT).pipe(Layer.launch));

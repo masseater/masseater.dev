@@ -11,7 +11,7 @@ import {
   PREFIX,
   SECONDS_PER_DAY,
   requireAppPrefix,
-} from "./src/shared/config/index.ts";
+} from "./src/config/index.ts";
 
 /** @hime5 task-cache.alchemy.run.orphan-grace-days */
 const ORPHAN_GRACE_DAYS = 1;
@@ -45,7 +45,7 @@ const worker = Effect.gen(function* worker() {
   return yield* Workers.Worker("Cache", {
     limits: { cpuMs: 1000 },
     name: `${PREFIX}worker`,
-    main: "./src/app/cache.ts",
+    main: "./src/cache.ts",
     logpush: true,
     domain: CACHE_HOST,
     workersDev: false,

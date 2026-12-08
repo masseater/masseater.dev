@@ -7,8 +7,15 @@ import type { ClaudeRoutine } from "@masseater.dev/repositories/credential-broke
 import { RemovalPolicy, Stack } from "alchemy";
 import { Effect } from "effect";
 
-import { APP_NAME, PREFIX, requireAppPrefix } from "./src/shared/config/app-name.ts";
-import { MCP_URL, SERVER_NAME, SITE_HOST, TOOL_CALL_DATASET } from "./src/shared/config/index.ts";
+import {
+  APP_NAME,
+  PREFIX,
+  requireAppPrefix,
+  MCP_URL,
+  SERVER_NAME,
+  SITE_HOST,
+  TOOL_CALL_DATASET,
+} from "./src/config/index.ts";
 
 /** @hime5 holon-mcp.alchemy.run.routine */
 const routine = Effect.gen(function* routine() {
@@ -37,7 +44,7 @@ const worker = Effect.gen(function* worker() {
   return yield* Workers.Worker("Mcp", {
     limits: { cpuMs: 200 },
     name: `${PREFIX}worker`,
-    main: "./src/app/holon.ts",
+    main: "./src/holon.ts",
     logpush: true,
     placement: JAPAN_PLACEMENT,
     domain: SITE_HOST,

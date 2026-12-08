@@ -5,16 +5,16 @@ import type { PlatformError } from "effect";
 export const SOURCE = "src";
 
 /** @hime5 plover.app-files.types @internal */
-export const TYPES = "src/app/generated/plover.ts";
+export const TYPES = "src/generated/plover.ts";
 
 /** @hime5 plover.app-files.entry @internal */
-export const ENTRY = "src/app/entry.server.ts";
+export const ENTRY = "src/entry.server.ts";
 
 /** @hime5 plover.app-files.app @internal */
-export const APP = "src/app/app.ts";
+export const APP = "src/app.ts";
 
 /** @hime5 plover.app-files.styles @internal */
-export const STYLES = "src/app/styles.css";
+export const STYLES = "src/styles.css";
 
 /** @hime5 plover.app-files.client-entry @internal */
 export const CLIENT_ENTRY = "virtual:plover/client";

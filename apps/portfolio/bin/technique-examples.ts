@@ -1,3 +1,3 @@
-import { runTechniqueExamples } from "#/app/technique-examples-command.ts";
+import { runTechniqueExamples } from "#/technique-examples-command.ts";
 
 runTechniqueExamples();

@@ -8,7 +8,7 @@ import { plover } from "@masseater.dev/plover/vite";
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
-import { MCP_URL } from "./src/shared/config/index.ts";
+import { MCP_URL } from "./src/config/index.ts";
 
 export default defineConfig(() => ({
   msch: {
@@ -18,8 +18,8 @@ export default defineConfig(() => ({
           files: ["src/**/*.{ts,tsx}"],
           excludeFiles: [
             "src/**/*-writer.server.ts",
-            "src/shared/ledger/**",
-            "src/features/{categorize,import-statements,report}/**",
+            "src/ledger/**",
+            "src/{categorize,import-statements,report}/**",
           ],
           rules: { "msch-lint/db-writes-in-writers": "error" },
         },

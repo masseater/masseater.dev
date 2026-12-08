@@ -2,8 +2,8 @@ import { pathSiteConfig } from "@masseater.dev/cloudflare-account/run-tasks";
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig, mergeConfig } from "vite-plus";
 
-import { BASE_PATH } from "./src/shared/config/base-path.ts";
-import { TEXT } from "./src/shared/ranking/model/labels.ts";
+import { BASE_PATH } from "./src/config/index.ts";
+import { TEXT } from "./src/ranking/index.ts";
 
 export default mergeConfig(
   pathSiteConfig({

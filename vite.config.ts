@@ -78,23 +78,23 @@ const repository = await repositoryConfig({
     },
     framework: [
       {
-        name: "vite-spa-fsd",
+        name: "vite-spa",
         enablers: ["vite-plus"],
         entryPointRole: "runtime",
-        entryPoints: ["src/app/*/main.{ts,tsx}"],
+        entryPoints: ["src/*/main.{ts,tsx}", "src/main.{ts,tsx}"],
       },
       {
         name: "effect-ui-site",
         enablers: ["effect"],
         entryPointRole: "runtime",
-        entryPoints: ["src/app/entry.{server,client}.ts"],
+        entryPoints: ["src/entry.{server,client}.ts"],
       },
       {
         name: "plover",
         enablers: ["@masseater.dev/plover"],
         entryPointRole: "runtime",
         entryPoints: ["src/**/*.server.ts"],
-        alwaysUsed: ["src/app/generated/plover.ts", "src/app/styles.css"],
+        alwaysUsed: ["src/generated/plover.ts", "src/styles.css"],
       },
       {
         name: "alchemy-stacks",

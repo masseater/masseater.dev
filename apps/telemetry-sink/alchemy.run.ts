@@ -11,7 +11,7 @@ import {
   SECONDS_PER_DAY,
   TELEMETRY_HOST,
   requireAppPrefix,
-} from "./src/shared/config/index.ts";
+} from "./src/config/index.ts";
 
 /** @hime5 telemetry-sink.alchemy.run.limiter */
 const LIMITER = Workers.RateLimit("LIMITER", {
@@ -41,7 +41,7 @@ const worker = Effect.gen(function* worker() {
   return yield* Workers.Worker("Telemetry", {
     limits: { cpuMs: 200 },
     name: `${PREFIX}worker`,
-    main: "./src/app/telemetry.ts",
+    main: "./src/telemetry.ts",
     logpush: true,
     domain: TELEMETRY_HOST,
     workersDev: false,

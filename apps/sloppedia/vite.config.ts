@@ -3,8 +3,8 @@ import { effectUiMarkdownPlugin } from "@masseater.dev/entry-markdown/vite";
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig, mergeConfig } from "vite-plus";
 
-import { remarkWikiLink } from "./src/app/vite/remark-wiki-link.ts";
-import { BASE_PATH, site } from "./src/shared/config/site.ts";
+import { BASE_PATH, site } from "./src/config/index.ts";
+import { remarkWikiLink } from "./src/vite/index.ts";
 
 export default mergeConfig(
   pathSiteConfig({

@@ -7,7 +7,7 @@ import { lapse } from "@r_masseater/workers-otel/lapse";
 import { String as Str } from "effect";
 import { defineConfig } from "vite-plus";
 
-import { BASE_PATH, ZONE } from "./src/shared/config/index.ts";
+import { BASE_PATH, ZONE } from "./src/config/index.ts";
 
 /** @hime5 three-twelve.vite.config.native */
 const NATIVE = "@snazzah/davey";
@@ -23,7 +23,7 @@ export default defineConfig({
     },
   },
   pack: {
-    entry: { player: "src/app/player/main.ts" },
+    entry: { player: "src/player/main.ts" },
     outDir: "dist/player",
     platform: "node",
     format: "esm",
@@ -33,7 +33,7 @@ export default defineConfig({
       neverBundle: [NATIVE],
       alwaysBundle: (id) => !Str.startsWith(NATIVE)(id),
     },
-    copy: [{ from: "src/app/player/Containerfile", to: "dist/player" }],
+    copy: [{ from: "src/player/Containerfile", to: "dist/player" }],
   },
   plugins: [lapse()],
   test: { include: ["**/*.test.ts"] },

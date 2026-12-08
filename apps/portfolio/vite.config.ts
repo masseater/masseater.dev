@@ -10,7 +10,7 @@ import { lapse } from "@r_masseater/workers-otel/lapse";
 import { Option } from "effect";
 import { defineConfig } from "vite-plus";
 
-import { portfolioPlugins } from "./src/app/vite/plugins.ts";
+import { portfolioPlugins } from "./src/vite/index.ts";
 
 /** @hime5 portfolio.vite.config.og-title */
 const OG_TITLE = 'property="og:title"';

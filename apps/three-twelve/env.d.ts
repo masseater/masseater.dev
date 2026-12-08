@@ -1,4 +1,4 @@
-import type { Player } from "./src/app/three-twelve.ts";
+import type { Player } from "./src/three-twelve.ts";
 
 declare module "cloudflare:workers" {
   namespace Cloudflare {

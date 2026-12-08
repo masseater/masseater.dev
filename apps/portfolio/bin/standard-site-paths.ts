@@ -1,3 +1,3 @@
-import { runStandardSitePaths } from "#/app/standard-site-paths-command.ts";
+import { runStandardSitePaths } from "#/standard-site-paths-command.ts";
 
 runStandardSitePaths();

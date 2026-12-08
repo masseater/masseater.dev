@@ -5,17 +5,17 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "src/app/styles.css",
+    "css": "src/styles.css",
     "baseColor": "neutral",
     "cssVariables": true,
     "prefix": ""
   },
   "aliases": {
-    "components": "#/shared/ui",
+    "components": "#/ui",
     "utils": "@r_masseater/react-ui/cn",
-    "ui": "#/shared/ui",
-    "lib": "#/shared/lib",
-    "hooks": "#/shared/lib"
+    "ui": "#/ui",
+    "lib": "#",
+    "hooks": "#"
   },
   "iconLibrary": "lucide"
 }
