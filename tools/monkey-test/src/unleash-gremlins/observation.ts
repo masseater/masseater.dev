@@ -5,7 +5,13 @@ import type { Finding } from "#/finding/index.ts";
 
 export type Surface = "page" | "desktop";
 
-export type Phase = "load" | "monkey";
+/** @hime5 monkey-test.observation.phase-by-name */
+export const PHASE = { load: "load", monkey: "monkey" } as const;
+
+/** @hime5 monkey-test.observation.phases */
+const PHASES = [PHASE.load, PHASE.monkey] as const;
+
+export type Phase = (typeof PHASES)[number];
 
 export type Observation = Readonly<{
   phase: Phase;
@@ -39,12 +45,12 @@ export const findingsOfObservations = (
   const reportable = pipe(input.observations, Arr.filter(isReportable));
   const known = pipe(
     reportable,
-    Arr.filter(({ phase }) => phase === "load"),
+    Arr.filter(({ phase }) => phase === PHASE.load),
     Arr.map(keyOf),
   );
   return pipe(
     reportable,
-    Arr.filter(({ phase }) => phase === "monkey"),
+    Arr.filter(({ phase }) => phase === PHASE.monkey),
     Arr.filter((observation) => !Arr.contains(known, keyOf(observation))),
     Arr.dedupeWith((left, right) => keyOf(left) === keyOf(right)),
     Arr.map(({ source, text }) =>
