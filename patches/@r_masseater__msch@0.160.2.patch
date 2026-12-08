@@ -20,7 +20,7 @@ index 3f8fcc0d4fadf0b0b911d29a540a1260b74fc7ec..aac8be11d083fef1d027058d3e0e3d4c
  	}).pipe(Effect.mapError(reasonOf$2));
  });
 diff --git a/dist/config.mjs b/dist/config.mjs
-index 876a91e7a48b5680f05fda0ac89c9a81fdea7ae3..8d4f135fd8de9a15465303845ea01148c79b655f 100644
+index 876a91e7a48b5680f05fda0ac89c9a81fdea7ae3..0226d53cbb05e458ff79d89d44b9a38ee2794ad2 100644
 --- a/dist/config.mjs
 +++ b/dist/config.mjs
 @@ -385,19 +385,30 @@ const tracedRules = {
@@ -55,6 +55,18 @@ index 876a91e7a48b5680f05fda0ac89c9a81fdea7ae3..8d4f135fd8de9a15465303845ea01148
  			skill()
  		],
  		ignores: pipe(ignorePatterns, Array.filter(isIgnore))
+@@ -580,6 +591,11 @@ const PRESET = {
+ 				"textlint-rule-preset-ja-technical-writing"
+ 			]
+ 		},
++		{
++			name: "agent-effect-plugins",
++			enablers: ["@r_masseater/agent-effect-plugins"],
++			entryPoints: ["plugin.ts"]
++		},
+ 		{
+ 			name: "oxlint-plugin-decision",
+ 			enablers: ["@r_masseater/msch"],
 diff --git a/dist/repository-text-BArt4OOC.mjs b/dist/repository-text-BArt4OOC.mjs
 index af5344f6fa6081735c84a1696c28aa349af237a1..20e2cc38b5a79402ec0d985808a1cdb15446d815 100644
 --- a/dist/repository-text-BArt4OOC.mjs

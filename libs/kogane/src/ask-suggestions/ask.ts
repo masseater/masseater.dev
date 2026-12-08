@@ -79,7 +79,7 @@ const askServer = Effect.fn("askServer")(function* askServer(
 ) {
   const found = yield* suggestOnce(dataDirectory, request).pipe(
     Effect.timeoutOption(ANSWER_LIMIT),
-    Effect.catch(() => Effect.asSome(restartServer(dataDirectory))),
+    Effect.catchTag("RpcClientError", () => Effect.asSome(restartServer(dataDirectory))),
   );
   return Option.getOrElse(found, () => NO_SUGGESTIONS);
 });
