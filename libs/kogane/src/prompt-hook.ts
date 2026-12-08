@@ -17,5 +17,5 @@ export const promptHook = defineHook({
         onNone: () => ({}),
         onSome: (found) => addContext("UserPromptSubmit", found),
       });
-    }).pipe(Effect.orElseSucceed(() => ({}))),
+    }),
 });

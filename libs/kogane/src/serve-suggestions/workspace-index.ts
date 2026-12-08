@@ -5,6 +5,7 @@ import type { Suggestion } from "#/api/index.ts";
 import { Embedder } from "#/embedder.ts";
 import type { EmbeddingFailed } from "#/embedding-failed.ts";
 import { monorepoRoots, workspacesIn } from "#/workspace/index.ts";
+import type { WorkspaceUnreadable } from "#/workspace/index.ts";
 
 import { rank } from "./rank.ts";
 import type { Scored } from "./rank.ts";
@@ -20,7 +21,7 @@ export class WorkspaceIndex extends Context.Service<
     readonly suggest: (
       directory: string,
       prompt: string,
-    ) => Effect.Effect<readonly Suggestion[], EmbeddingFailed>;
+    ) => Effect.Effect<readonly Suggestion[], EmbeddingFailed | WorkspaceUnreadable>;
   }
 >()("@r_masseater/kogane/serve-suggestions/workspace-index/WorkspaceIndex") {}
 
