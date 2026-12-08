@@ -32,7 +32,12 @@ const appOf = (name: string, type: string): AccessApp => ({
 const inventory: Inventory = {
   zones: ["masseater.dev"],
   workersSubdomain: "owner",
-  apps: [appOf("portal", "mcp_portal"), appOf("watashi", "mcp"), appOf("kikite", "self_hosted")],
+  apps: [
+    appOf("portal", "mcp_portal"),
+    appOf("holon", "mcp"),
+    appOf("watashi", "self_hosted"),
+    appOf("kikite", "self_hosted"),
+  ],
   scripts: [],
   domains: [],
   routes: [],
@@ -43,7 +48,7 @@ const inventory: Inventory = {
   repositories: [],
 };
 
-test("宣言した service token のポリシーは MCP のアプリでだけ通し、ほかの機械向けポリシーは見つける", () => {
+test("宣言した service token のポリシーは MCP のアプリと宣言したホストでだけ通し、ほかの機械向けポリシーは見つける", () => {
   const found = pipe(
     accessFindings({ inventory, surface: { hosts: [], workers: [], repositories: [] } }),
     Arr.map(fingerprint),
@@ -52,6 +57,8 @@ test("宣言した service token のポリシーは MCP のアプリでだけ通
   expect(found).toStrictEqual([
     "access-policy:portal/any token",
     "access-policy:portal/with ip",
+    "access-policy:holon/any token",
+    "access-policy:holon/with ip",
     "access-policy:watashi/any token",
     "access-policy:watashi/with ip",
     `access-policy:kikite/${MCP_SERVICE_TOKEN_POLICY}`,

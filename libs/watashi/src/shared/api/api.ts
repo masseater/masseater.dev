@@ -4,14 +4,9 @@ import {
   Committed,
   Conflict,
   FileQuery,
-  IssuedToken,
-  Revoked,
-  TOKENS_PATH,
-  TokenBody,
-  TokenList,
 } from "@masseater.dev/watashi-protocol";
-import type { ChunkParams, FileParams, TokenFields } from "@masseater.dev/watashi-protocol";
-import { Context, Effect, Redacted, Schedule, Schema } from "effect";
+import type { ChunkParams, FileParams } from "@masseater.dev/watashi-protocol";
+import { Context, Effect, Match, Redacted, Schedule, Schema } from "effect";
 import type { Duration } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
@@ -25,7 +20,12 @@ export type Upload =
   | Readonly<{ status: "conflict"; expected: number }>;
 
 /** @internal */
-export type Target = Readonly<{ url: string; authorization: Redacted.Redacted }>;
+export type Credential =
+  | Readonly<{ kind: "bearer"; token: Redacted.Redacted }>
+  | Readonly<{ kind: "service"; id: string; secret: Redacted.Redacted }>;
+
+/** @internal */
+export type Target = Readonly<{ url: string; credential: Credential }>;
 
 const RETRIES = 3;
 const CONFLICT = 409;
@@ -35,16 +35,29 @@ export const RetryDelay = Context.Reference<Duration.Input>("watashi/RetryDelay"
   defaultValue: () => "1 second",
 });
 
+const signed = (
+  credential: Credential,
+): ((request: HttpClientRequest.HttpClientRequest) => HttpClientRequest.HttpClientRequest) =>
+  Match.value(credential).pipe(
+    Match.discriminatorsExhaustive("kind")({
+      bearer: ({ token }) => HttpClientRequest.bearerToken(Redacted.value(token)),
+      service: ({ id, secret }) =>
+        HttpClientRequest.setHeaders({
+          "cf-access-client-id": id,
+          "cf-access-client-secret": Redacted.value(secret),
+        }),
+    }),
+  );
+
 const watashiClient = (
   target: Target,
 ): Effect.Effect<HttpClient.HttpClient, never, HttpClient.HttpClient> =>
   Effect.gen(function* client() {
     const base = yield* HttpClient.HttpClient;
     const delay = yield* RetryDelay;
-    const token = Redacted.value(target.authorization);
     return base.pipe(
       HttpClient.mapRequest(HttpClientRequest.prependUrl(target.url)),
-      HttpClient.mapRequest(HttpClientRequest.bearerToken(token)),
+      HttpClient.mapRequest(signed(target.credential)),
       HttpClient.retryTransient({
         retryOn: "errors-and-responses",
         schedule: Schedule.exponential(delay),
@@ -97,26 +110,4 @@ export const uploadChunk = (
     ),
     Effect.flatMap(HttpClient.execute),
     Effect.flatMap(uploaded),
-  );
-
-/** @internal */
-export const issueToken = (
-  fields: TokenFields,
-): Effect.Effect<typeof IssuedToken.Type, JsonError, HttpClient.HttpClient> =>
-  HttpClientRequest.post(TOKENS_PATH).pipe(
-    HttpClientRequest.schemaBodyJson(TokenBody)(fields),
-    Effect.flatMap(HttpClient.execute),
-    Effect.flatMap(okBody({ schema: IssuedToken, url: TOKENS_PATH })),
-  );
-
-/** @internal */
-export const listTokens: Effect.Effect<typeof TokenList.Type, JsonError, HttpClient.HttpClient> =
-  HttpClient.get(TOKENS_PATH).pipe(Effect.flatMap(okBody({ schema: TokenList, url: TOKENS_PATH })));
-
-/** @internal */
-export const revokeToken = (
-  id: string,
-): Effect.Effect<typeof Revoked.Type, JsonError, HttpClient.HttpClient> =>
-  HttpClient.execute(HttpClientRequest.delete(TOKENS_PATH, { urlParams: { id } })).pipe(
-    Effect.flatMap(okBody({ schema: Revoked, url: TOKENS_PATH })),
   );

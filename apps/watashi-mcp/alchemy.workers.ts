@@ -5,7 +5,7 @@ import { ownerMcpAccess } from "@masseater.dev/cloudflare-account/owner-access";
 import { Effect } from "effect";
 
 import { PREFIX } from "./src/shared/config/app-name.ts";
-import { INTAKE_HOST, SITE_HOST, TRAIT_CRON } from "./src/shared/config/index.ts";
+import { SITE_HOST, TRAIT_CRON } from "./src/shared/config/index.ts";
 
 type Storage = Readonly<{ DB: D1.Database; CONVERSATIONS: R2.Bucket }>;
 
@@ -39,22 +39,10 @@ export const backgroundWorkers = Effect.fn("backgroundWorkers")(function* backgr
   });
 });
 
-export const intakeWorker = Effect.fn("intakeWorker")(function* intakeWorker(site: Workers.Worker) {
-  return yield* Workers.Worker("Intake", {
-    limits: { cpuMs: 50 },
-    name: `${PREFIX}intake`,
-    main: "./src/app/intake/intake.ts",
-    logpush: true,
-    placement: JAPAN_PLACEMENT,
-    domain: INTAKE_HOST,
-    workersDev: false,
-    env: { WATASHI: Workers.WorkerEntrypoint(site) },
-  });
-});
-
 export const mcpAccess = ownerMcpAccess({
   id: "McpAccess",
   name: `${PREFIX}access`,
   host: SITE_HOST,
   portalServerId: "watashi",
+  serviceToken: true,
 });

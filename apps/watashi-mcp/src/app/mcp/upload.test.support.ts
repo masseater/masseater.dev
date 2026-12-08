@@ -1,21 +1,21 @@
 import { makeD1 } from "@masseater.dev/d1-test";
 import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
-import { Effect, Layer } from "effect";
+import { Effect, Layer, Option } from "effect";
 
-import type { Gate } from "#/entities/api-token/index.server.ts";
 import { ConversationObjects } from "#/entities/conversation/index.server.ts";
 import type { ObjectStore } from "#/entities/conversation/index.server.ts";
 import { Embedder } from "#/entities/trait/index.server.ts";
 import { UploadMetrics } from "#/features/store-conversations/index.server.ts";
 import type { MetricsSink } from "#/features/store-conversations/index.server.ts";
 import { services } from "#/shared/api/index.server.ts";
+import type { Gate, Principal } from "#/shared/auth/index.server.ts";
 import { Database, databaseOf } from "#/shared/db/index.server.ts";
 
 import type { WatashiServices } from "./layer.server.ts";
 
 const testD1 = makeD1({
   migrations: new URL("../../../drizzle/", import.meta.url).href,
-  tables: ["conversation_chunk", "conversation_session", "api_token"],
+  tables: ["conversation_chunk", "conversation_session"],
 });
 
 export const { resetDatabase } = testD1;
@@ -60,13 +60,21 @@ const testLayer: Layer.Layer<WatashiServices> = Layer.mergeAll(
   Layer.succeed(Embedder, unusedEmbedder),
 );
 
-const ownerRefused = (): Promise<Response> =>
-  Promise.resolve(new Response("owner login is not part of these tests", { status: 401 }));
+const SERVICE: Principal = { via: "service" };
+
+/** Access の検証の代わりに、このヘッダーがあれば Service Token で通ったものとして扱う。 */
+export const SIGNED_IN = "x-test-principal";
+
+const signedIn = (request: Request): Option.Option<Principal> =>
+  Option.fromNullishOr(request.headers.get(SIGNED_IN)).pipe(Option.as(SERVICE));
+
+const verify = (request: Request): Effect.Effect<Option.Option<Principal>> =>
+  Effect.succeed(signedIn(request));
 
 const run = runner(testLayer);
 
 /** @internal */
-export const gate: Gate<WatashiServices> = { guard: () => ownerRefused, run };
+export const gate: Gate<WatashiServices> = { verify, run };
 
 /** @internal */
 export const provided = <Success, Failure>(

@@ -2,7 +2,7 @@ import { DateTime, Effect, FileSystem, Option, Path, Schema } from "effect";
 import type { PlatformError, Stdio } from "effect";
 import { Command } from "effect/cli";
 
-import { pushToken } from "#/features/authenticate-user/index.ts";
+import { credential } from "#/features/authenticate-user/index.ts";
 import type { PushError } from "#/features/push-session/index.ts";
 import { pushSession } from "#/features/push-session/index.ts";
 import { asWatashi } from "#/shared/api/index.ts";
@@ -37,8 +37,8 @@ const logHookError = (
 
 const send = (current: Settings, input: Stop): Effect.Effect<void, PushError, Services> =>
   Effect.gen(function* sendSession() {
-    const token = yield* pushToken(current);
-    if (Option.isNone(token)) {
+    const found = yield* credential(current);
+    if (Option.isNone(found)) {
       return;
     }
     const held = yield* lock({ home: current.home, name: `claude-code-${input.session_id}` });
@@ -51,9 +51,7 @@ const send = (current: Settings, input: Stop): Effect.Effect<void, PushError, Se
       transcript: input.transcript_path,
       cwd: input.cwd,
     };
-    yield* asWatashi({ url: current.intake, authorization: token.value })(
-      pushSession(current)(request),
-    );
+    yield* asWatashi({ url: current.url, credential: found.value })(pushSession(current)(request));
   }).pipe(Effect.scoped);
 
 const decodeStop = Schema.decodeEffect(StopInput);

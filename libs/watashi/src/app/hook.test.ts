@@ -19,7 +19,7 @@ import { HttpClient } from "effect/http";
 import { expect } from "vite-plus/test";
 
 import { githubToken } from "#/shared/lib/fake-secrets.test.support.ts";
-import { ISSUED_TOKEN, fakeWatashi } from "#/shared/lib/fake-watashi.test.support.ts";
+import { fakeWatashi } from "#/shared/lib/fake-watashi.test.support.ts";
 import type { FakeWatashi } from "#/shared/lib/fake-watashi.test.support.ts";
 
 import { watashi } from "./cli.ts";
@@ -29,11 +29,13 @@ type Env = Readonly<Record<string, string>>;
 type Setup = Readonly<{ root: string; transcript: string; base: Env; server: FakeWatashi }>;
 
 const SESSION = "d2ecb348-3cde-4a66-93b9-6229842073a9";
-const TOKEN = "wat_test";
+const CLIENT_ID = "client.access";
+const CLIENT_SECRET = "client-secret";
 const SUBAGENT = "agent-abc";
 const PUT_COUNT = 2;
 const GET_COUNT = 2;
 const NONE = 0;
+const WITHOUT_SERVICE: Env = { MCP_ACCESS_CLIENT_ID: "", MCP_ACCESS_CLIENT_SECRET: "" };
 
 const encoder = new TextEncoder();
 
@@ -53,7 +55,8 @@ const setup = Effect.gen(function* prepare() {
     WATASHI_HOME: path.join(root, "home"),
     WATASHI_URL: "https://watashi.test",
     WATASHI_SEND_CONVERSATIONS: "1",
-    WATASHI_TOKEN: TOKEN,
+    MCP_ACCESS_CLIENT_ID: CLIENT_ID,
+    MCP_ACCESS_CLIENT_SECRET: CLIENT_SECRET,
   };
   const prepared: Setup = { root, transcript, base, server: fakeWatashi() };
   return prepared;
@@ -92,7 +95,7 @@ const sendsCompleteLines = Effect.gen(function* partial() {
 
   const authorized = pipe(
     test.server.requests(),
-    Arr.every((request) => request.authorization === `Bearer ${TOKEN}`),
+    Arr.every((request) => request.client === `${CLIENT_ID}:${CLIENT_SECRET}`),
   );
 
   expect(authorized).toBe(true);
@@ -178,14 +181,12 @@ const respectsOptOut = Effect.gen(function* disabled() {
 const needsLogin = Effect.gen(function* anonymous() {
   const test = yield* setup;
   yield* append(test, lineOf("1"));
-  yield* stop(test, { WATASHI_TOKEN: "" });
+  yield* stop(test, WITHOUT_SERVICE);
 
   expect(test.server.requests()).toHaveLength(NONE);
 }).pipe(Effect.scoped);
 
 const HOUR = 3_600_000;
-
-const ONCE = 1;
 
 const loggedIn = Effect.fnUntraced(function* writeLogin(test: Setup) {
   const fs = yield* FileSystem.FileSystem;
@@ -205,23 +206,13 @@ const pushesOf = (server: FakeWatashi): readonly string[] =>
     Arr.map((request) => request.authorization),
   );
 
-const stopWithoutToken = Effect.fnUntraced(function* appendAndStop(test: Setup, line: string) {
-  yield* append(test, line);
-  yield* stop(test, { WATASHI_TOKEN: "" });
-});
-
-const issuesPushToken = Effect.gen(function* issues() {
-  const fs = yield* FileSystem.FileSystem;
-  const path = yield* Path.Path;
+const usesLogin = Effect.gen(function* login() {
   const test = yield* setup;
-  const home = yield* loggedIn(test);
-  yield* stopWithoutToken(test, lineOf("1"));
-  yield* stopWithoutToken(test, lineOf("2"));
-  const saved = yield* fs.readFileString(path.join(home, "push-token"));
+  yield* loggedIn(test);
+  yield* append(test, lineOf("1"));
+  yield* stop(test, WITHOUT_SERVICE);
 
-  expect(test.server.count("POST")).toBe(ONCE);
-  expect(pushesOf(test.server)).toStrictEqual([`Bearer ${ISSUED_TOKEN}`, `Bearer ${ISSUED_TOKEN}`]);
-  expect(saved).toBe(ISSUED_TOKEN);
+  expect(pushesOf(test.server)).toStrictEqual(["Bearer access"]);
 }).pipe(Effect.scoped);
 
 layer(nodeServices)("hook stop sends what grew", (it) => {
@@ -247,5 +238,5 @@ layer(nodeServices)("hook stop sends what grew", (it) => {
 
   it.effect("does nothing without a login", () => needsLogin);
 
-  it.effect("issues a push token once with the login and keeps using it", () => issuesPushToken);
+  it.effect("sends with the login's access token without a service token", () => usesLogin);
 });

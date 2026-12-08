@@ -22,15 +22,6 @@ const NO_STORE = { "cache-control": "no-store" } as const;
 
 const SIGNED_OUT = "Sign in to use this app.";
 
-/** @stability experimental */
-export type OpenPath = `/${string}`;
-
-/** @internal */
-export interface Guarded {
-  readonly page: Option.Option<string>;
-  readonly open: readonly OpenPath[];
-}
-
 /** @internal */
 export type Fetch = Effect.Effect<
   HttpServerResponse.HttpServerResponse,
@@ -105,7 +96,7 @@ const toSignIn = (
 
 /** @internal */
 export const privateGuarded =
-  ({ page, open }: Guarded) =>
+  (page: Option.Option<string>) =>
   (fetch: Fetch): Fetch =>
     Effect.gen(function* guarded() {
       const request = yield* HttpServerRequest.HttpServerRequest;
@@ -120,7 +111,7 @@ export const privateGuarded =
         path: url.pathname,
         token: Option.fromNullishOr(request.headers[ACCESS_HEADER]),
       };
-      const verdict = yield* verdictOf(arrival, { access, login, open, keysOf: remoteKeys }).pipe(
+      const verdict = yield* verdictOf(arrival, { access, login, keysOf: remoteKeys }).pipe(
         Effect.withSpan("plover.private"),
       );
       return yield* Verdicts.$match(verdict, {

@@ -2,7 +2,7 @@
 
 This workspace is the MCP server `watashi.masseater.dev/mcp`. It holds the owner's personal data: life records, AI agents' work notes and the household ledger.
 
-The whole of `watashi.masseater.dev` sits behind Cloudflare Access (`ownerMcpAccess`), and its Managed OAuth signs in MCP clients and the CLI. API tokens (`wat_`) reach only the paths in `INTAKE_PATHS`, through the intake Worker on `watashi-intake.masseater.dev`: it holds no storage and hands those paths to the site Worker over a service binding, where plover lets them through as `open` paths. Do not add a bypass to the Access app, and do not give the intake Worker a binding to the database or the bucket.
+The whole of `watashi.masseater.dev` sits behind Cloudflare Access (`ownerMcpAccess` with `serviceToken: true`). Its Managed OAuth signs in MCP clients and the local CLI, and agents without a browser, such as the cloud hook that sends conversations, pass the shared `MCP service token` with the `CF-Access-Client-Id` and `CF-Access-Client-Secret` headers. The app keeps no login or tokens of its own: the API reads the Access JWT and treats one without an email as the service token. Do not add a bypass to the Access app.
 
 Do not write life records from work notes. The reverse is fine; keep the grounds in `evidence`. Tools for what the owner makes and publishes go in sundries, not here.
 

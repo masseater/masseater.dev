@@ -74,10 +74,8 @@ export const forgetCredentials = (
 ): Effect.Effect<void, PlatformError.PlatformError, FileSystem.FileSystem | Path.Path> =>
   Effect.gen(function* forget() {
     const fs = yield* FileSystem.FileSystem;
-    const path = yield* Path.Path;
     const file = yield* credentialsPath(home);
     yield* fs.remove(file, { force: true });
-    yield* fs.remove(path.join(home, "push-token"), { force: true });
   });
 
 const expiresInMillisOf = (token: TokenResponse): number =>

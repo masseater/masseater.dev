@@ -1,6 +1,6 @@
 import { accessMcpRoute } from "@masseater.dev/mcp-tool-call";
 
-import type { AccessBindings } from "#/entities/api-token/index.server.ts";
+import type { AccessBindings } from "#/shared/auth/index.server.ts";
 
 import type { WatashiBindings } from "./layer.server.ts";
 import { toolRunOf } from "./layer.server.ts";

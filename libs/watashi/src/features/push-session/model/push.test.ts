@@ -48,7 +48,10 @@ const splitsAtLines = Effect.gen(function* splits() {
     home: root,
     maxChunkBytes: SMALL_CHUNK,
   }).pipe(
-    asWatashi({ url: "https://watashi.test", authorization: Redacted.make("wat_test") }),
+    asWatashi({
+      url: "https://watashi.test",
+      credential: { kind: "bearer", token: Redacted.make("access") },
+    }),
     Effect.provideService(HttpClient.HttpClient, server.client),
   );
 

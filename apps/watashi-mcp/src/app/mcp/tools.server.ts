@@ -1,7 +1,6 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { pipe } from "effect";
 
-import { registerTokenTools } from "#/features/issue-tokens/index.server.ts";
 import { registerWatashiTools } from "#/features/manage-memory/index.server.ts";
 import { registerLifeTools } from "#/features/record-life/index.server.ts";
 import { registerConversationTools } from "#/features/store-conversations/index.server.ts";
@@ -20,6 +19,5 @@ export const registerTools = (runTool: ToolRun<WatashiServices>) => (): McpServe
     registerLifeTools(runTool),
     registerWatashiTools(runTool),
     registerConversationTools(runTool),
-    registerTokenTools(runTool),
     registerMoneyTools(runTool),
   );

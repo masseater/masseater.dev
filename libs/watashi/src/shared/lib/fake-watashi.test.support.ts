@@ -1,4 +1,4 @@
-import { CONVERSATIONS_PATH, TOKENS_PATH } from "@masseater.dev/watashi-protocol";
+import { CONVERSATIONS_PATH } from "@masseater.dev/watashi-protocol";
 import { Array as Arr, Effect, Option, Record as Rec, Ref, String as Str, pipe } from "effect";
 import { Headers, HttpClient, HttpClientRequest, HttpClientResponse, UrlParams } from "effect/http";
 
@@ -9,7 +9,12 @@ export type Query = Readonly<Record<string, string>>;
 export type Stored = Readonly<{ start: number; end: number; body: string; query: Query }>;
 
 /** @internal */
-export type Recorded = Readonly<{ method: string; path: string; authorization: string }>;
+export type Recorded = Readonly<{
+  method: string;
+  path: string;
+  authorization: string;
+  client: string;
+}>;
 
 type State = Readonly<{
   requests: readonly Recorded[];
@@ -31,17 +36,6 @@ export type FakeWatashi = Readonly<{
 const CONFLICT = 409;
 const NOT_FOUND = 404;
 const NONE = 0;
-
-/** @internal */
-export const ISSUED_TOKEN = "wat_issued";
-
-const issuedResponse = (): Response =>
-  Response.json({
-    id: "t1",
-    token: ISSUED_TOKEN,
-    scope: "conversation:write",
-    label: "watashi CLI",
-  });
 
 const queryOf = (request: HttpClientRequest.HttpClientRequest): Query =>
   Rec.fromEntries(new URLSearchParams(UrlParams.toString(request.urlParams)));
@@ -110,8 +104,14 @@ const record = (
   request: HttpClientRequest.HttpClientRequest,
 ): Effect.Effect<string> => {
   const path = new URL(request.url).pathname;
-  const authorization = Option.getOrElse(Headers.get(request.headers, "authorization"), () => "");
-  const recorded = { method: request.method, path, authorization };
+  const header = (name: string): string =>
+    Option.getOrElse(Headers.get(request.headers, name), () => "");
+  const recorded = {
+    method: request.method,
+    path,
+    authorization: header("authorization"),
+    client: `${header("cf-access-client-id")}:${header("cf-access-client-secret")}`,
+  };
   return Ref.update(ref, (state) => ({ ...state, requests: [...state.requests, recorded] })).pipe(
     Effect.as(path),
   );
@@ -121,9 +121,6 @@ const clientOf = (ref: Ref.Ref<State>): HttpClient.HttpClient =>
   HttpClient.make((request) =>
     record(ref, request).pipe(
       Effect.flatMap((path) => {
-        if (path === TOKENS_PATH && request.method === "POST") {
-          return Effect.succeed(issuedResponse());
-        }
         if (path !== CONVERSATIONS_PATH) {
           return Effect.succeed(new Response("not found", { status: NOT_FOUND }));
         }

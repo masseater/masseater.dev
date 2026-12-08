@@ -31,4 +31,5 @@ DROP TABLE `verification`;--> statement-breakpoint
 DROP TABLE `jwks`;--> statement-breakpoint
 DROP TABLE `oauth_client_assertion`;--> statement-breakpoint
 DROP TABLE `user`;--> statement-breakpoint
-DELETE FROM `api_token` WHERE `scope` = 'mcp:read';
+DROP INDEX IF EXISTS `api_token_hash_idx`;--> statement-breakpoint
+DROP TABLE `api_token`;

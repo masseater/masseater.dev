@@ -1,14 +1,16 @@
-import { CONVERSATION_SOURCES, INTAKE_ORIGIN, SITE_ORIGIN } from "@masseater.dev/watashi-protocol";
+import { CONVERSATION_SOURCES, SITE_ORIGIN } from "@masseater.dev/watashi-protocol";
 import type { ConversationSource } from "@masseater.dev/watashi-protocol";
 import { Config, String as Str } from "effect";
 import type { Option, Redacted } from "effect";
 
 /** @internal */
+export type ServiceToken = Readonly<{ id: string; secret: Redacted.Redacted }>;
+
+/** @internal */
 export type Settings = Readonly<{
   url: string;
-  intake: string;
   home: string;
-  token: Option.Option<Redacted.Redacted>;
+  service: Option.Option<ServiceToken>;
   send: boolean;
   source: ConversationSource;
   remoteSession: string;
@@ -33,15 +35,21 @@ const home = Config.String("WATASHI_HOME").pipe(
   Config.orElse(() => configDirectory.pipe(Config.map((directory) => `${directory}/watashi`))),
 );
 
-const originOf = (name: string, fallback: string): Config.Config<string> =>
-  Config.String(name).pipe(Config.withDefault(fallback), Config.map(Str.replace(/\/+$/u, "")));
+const url = Config.String("WATASHI_URL").pipe(
+  Config.withDefault(SITE_ORIGIN),
+  Config.map(Str.replace(/\/+$/u, "")),
+);
+
+const service = Config.all({
+  id: Config.String("MCP_ACCESS_CLIENT_ID"),
+  secret: Config.Redacted("MCP_ACCESS_CLIENT_SECRET"),
+}).pipe(Config.option);
 
 /** @internal */
 export const settings: Config.Config<Settings> = Config.all({
-  url: originOf("WATASHI_URL", SITE_ORIGIN),
-  intake: originOf("WATASHI_INTAKE_URL", INTAKE_ORIGIN),
+  url,
   home,
-  token: Config.option(Config.Redacted("WATASHI_TOKEN")),
+  service,
   send: Config.Boolean("WATASHI_SEND_CONVERSATIONS").pipe(Config.withDefault(false)),
   source: Config.String("CLAUDE_CODE_REMOTE").pipe(Config.withDefault(""), Config.map(sourceOf)),
   remoteSession: Config.String("CLAUDE_CODE_REMOTE_SESSION_ID").pipe(Config.withDefault("")),

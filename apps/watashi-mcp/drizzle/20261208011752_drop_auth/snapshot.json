@@ -1,7 +1,7 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "bc9f5556-ade7-4bee-9694-b9fddb192d9a",
+  "id": "1772f61b-cdf6-4768-9174-ad6394a88cca",
   "prevIds": [
     "3f26ba27-c42b-4f48-9bbb-54cb9c8a090f"
   ],
@@ -24,10 +24,6 @@
     },
     {
       "name": "ledger_transaction",
-      "entityType": "tables"
-    },
-    {
-      "name": "api_token",
       "entityType": "tables"
     },
     {
@@ -333,66 +329,6 @@
       "name": "hash",
       "entityType": "columns",
       "table": "ledger_transaction"
-    },
-    {
-      "type": "text",
-      "notNull": false,
-      "autoincrement": false,
-      "default": null,
-      "generated": null,
-      "name": "id",
-      "entityType": "columns",
-      "table": "api_token"
-    },
-    {
-      "type": "text",
-      "notNull": true,
-      "autoincrement": false,
-      "default": null,
-      "generated": null,
-      "name": "scope",
-      "entityType": "columns",
-      "table": "api_token"
-    },
-    {
-      "type": "text",
-      "notNull": true,
-      "autoincrement": false,
-      "default": null,
-      "generated": null,
-      "name": "label",
-      "entityType": "columns",
-      "table": "api_token"
-    },
-    {
-      "type": "text",
-      "notNull": true,
-      "autoincrement": false,
-      "default": null,
-      "generated": null,
-      "name": "token_hash",
-      "entityType": "columns",
-      "table": "api_token"
-    },
-    {
-      "type": "text",
-      "notNull": true,
-      "autoincrement": false,
-      "default": null,
-      "generated": null,
-      "name": "created_at",
-      "entityType": "columns",
-      "table": "api_token"
-    },
-    {
-      "type": "text",
-      "notNull": false,
-      "autoincrement": false,
-      "default": null,
-      "generated": null,
-      "name": "revoked_at",
-      "entityType": "columns",
-      "table": "api_token"
     },
     {
       "type": "text",
@@ -1408,15 +1344,6 @@
         "id"
       ],
       "nameExplicit": false,
-      "name": "api_token_pk",
-      "table": "api_token",
-      "entityType": "pks"
-    },
-    {
-      "columns": [
-        "id"
-      ],
-      "nameExplicit": false,
       "name": "life_record_pk",
       "table": "life_record",
       "entityType": "pks"
@@ -1516,20 +1443,6 @@
       "name": "ledger_transaction_import_idx",
       "entityType": "indexes",
       "table": "ledger_transaction"
-    },
-    {
-      "columns": [
-        {
-          "value": "token_hash",
-          "isExpression": false
-        }
-      ],
-      "isUnique": true,
-      "where": null,
-      "origin": "manual",
-      "name": "api_token_hash_idx",
-      "entityType": "indexes",
-      "table": "api_token"
     },
     {
       "columns": [

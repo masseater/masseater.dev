@@ -4,7 +4,6 @@ import { ChildProcessSpawner } from "effect/process";
 
 import { conversationCommand, maskCommand } from "#/app/commands/conversation-commands.ts";
 import { hookCommand } from "#/app/commands/hook-command.ts";
-import { tokenCommand } from "#/app/commands/token-commands.ts";
 import { forgetCredentials, login } from "#/features/authenticate-user/index.ts";
 import { settings } from "#/shared/config/index.ts";
 import { openBrowser } from "#/shared/lib/browser.ts";
@@ -36,12 +35,11 @@ const logoutCommand = Command.make("logout", {}, () =>
 /** @internal */
 export const watashi = Command.make("watashi").pipe(
   Command.withDescription(
-    "watashi（watashi.masseater.dev）の CLI。環境変数は WATASHI_SEND_CONVERSATIONS・WATASHI_TOKEN・WATASHI_URL・WATASHI_INTAKE_URL・WATASHI_HOME",
+    "watashi（watashi.masseater.dev）の CLI。環境変数は WATASHI_SEND_CONVERSATIONS・WATASHI_URL・WATASHI_HOME・MCP_ACCESS_CLIENT_ID・MCP_ACCESS_CLIENT_SECRET",
   ),
   Command.withSubcommands([
     loginCommand,
     logoutCommand,
-    tokenCommand,
     conversationCommand,
     maskCommand,
     hookCommand,

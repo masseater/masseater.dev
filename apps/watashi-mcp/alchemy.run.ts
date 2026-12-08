@@ -7,7 +7,7 @@ import { Stack } from "alchemy";
 import { Effect } from "effect";
 
 import { storage } from "./alchemy.storage.ts";
-import { backgroundWorkers, intakeWorker, mcpAccess } from "./alchemy.workers.ts";
+import { backgroundWorkers, mcpAccess } from "./alchemy.workers.ts";
 import { APP_NAME, PREFIX, requireAppPrefix } from "./src/shared/config/app-name.ts";
 import { MCP_URL, SITE_HOST, TOOL_CALL_DATASET } from "./src/shared/config/index.ts";
 
@@ -30,7 +30,6 @@ const web = Effect.gen(function* web() {
       ...access,
     },
   });
-  yield* intakeWorker(site);
   return site;
 });
 
