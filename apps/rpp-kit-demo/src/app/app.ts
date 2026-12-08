@@ -1,8 +1,8 @@
 import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
 import { page, pages } from "@masseater.dev/plover";
 
-import { DemoPage } from "#/pages/demo/index.ts";
-import { NotFoundPage } from "#/pages/not-found/index.ts";
+import { DemoPage } from "#/features/demo/index.ts";
+import { NotFoundPage } from "#/features/not-found/index.ts";
 import { AppRoute, BASE_PATH, hero, notFound, siteName } from "#/shared/config/index.ts";
 
 /** @stability experimental */

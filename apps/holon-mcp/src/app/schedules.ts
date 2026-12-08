@@ -3,8 +3,8 @@ import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { WorkerEntrypoint } from "cloudflare:workers";
 import { Effect, Logger, Option } from "effect";
 
-import { provideRequests } from "#/entities/claude-request/index.ts";
 import { scheduleDetail, scheduleViews } from "#/features/run-schedules/index.ts";
+import { provideRequests } from "#/shared/claude-request/index.ts";
 
 const runLogged = runner(Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]));
 

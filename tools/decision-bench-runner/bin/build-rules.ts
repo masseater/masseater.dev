@@ -1,3 +1,3 @@
-import { runBuildRules } from "#/app/build-rules-command.ts";
+import { runBuildRules } from "#/build-rules-command.ts";
 
 runBuildRules();

@@ -1,3 +1,3 @@
-import { runSts2Mcp } from "#/app/sts2-mcp-command.ts";
+import { runSts2Mcp } from "#/sts2-mcp-command.ts";
 
 runSts2Mcp();

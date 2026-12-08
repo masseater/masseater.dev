@@ -1,12 +1,12 @@
 import { Array as Arr, Effect, Option, Schema } from "effect";
 
-import { isUserMd, ProfileAuthor, renderUserMd } from "#/entities/owner-profile/index.ts";
-import type { TraitTranslator } from "#/entities/trait/index.ts";
 import { assemble } from "#/features/build-traits/model/profile-assemble.ts";
 import { Edited, Merged } from "#/features/build-traits/model/profile-outline.ts";
 import { editInputOf, rulesOf } from "#/features/build-traits/model/profile-rules.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import { encodeJson } from "#/shared/db/index.server.ts";
+import { isUserMd, ProfileAuthor, renderUserMd } from "#/shared/owner-profile/index.ts";
+import type { TraitTranslator } from "#/shared/trait/index.ts";
 
 import { EDIT_INSTRUCTIONS, MERGE_INSTRUCTIONS } from "./profile-prompt.ts";
 import { saveTranslated } from "./profile-save.server.ts";

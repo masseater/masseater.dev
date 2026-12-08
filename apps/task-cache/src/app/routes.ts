@@ -2,15 +2,15 @@ import { Effect, Option } from "effect";
 
 import { bodyOf, routeOf } from "#/app/route.ts";
 import type { Routed } from "#/app/route.ts";
-import { isPublic } from "#/entities/entry/index.ts";
-import { spendUpload } from "#/entities/spending/index.ts";
 import { admitsWriter } from "#/features/admit-caller/index.ts";
 import { fetchEntries, readBlob, storeEntry } from "#/features/serve-entries/index.ts";
+import { isPublic } from "#/shared/entry/index.ts";
 import { limited } from "#/shared/lib/cache-store.ts";
 import type { CacheStore } from "#/shared/lib/cache-store.ts";
 import type { Malformed } from "#/shared/lib/malformed.ts";
 import { STATUS, status } from "#/shared/lib/responses.ts";
 import type { StoreFailed } from "#/shared/lib/store-failed.ts";
+import { spendUpload } from "#/shared/spending/index.ts";
 
 const FETCH = "POST fetch";
 const STORE = "POST store";

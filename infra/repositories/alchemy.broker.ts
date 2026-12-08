@@ -14,15 +14,15 @@ import { adopt } from "alchemy/AdoptPolicy";
 import { Config, Effect } from "effect";
 import type { ConfigError } from "effect/Config";
 
-import { ciKeys, encodedGrants, githubAppStore } from "./src/app/broker-env.ts";
-import { tailnetFederation } from "./src/features/join-tailnet/model/tailnet-federation.ts";
+import { ciKeys, encodedGrants, githubAppStore } from "./src/broker-env.ts";
 import {
   CREDENTIAL_BROKER_AUDIENCE,
   HOURLY_CRON,
   PREFIX,
   QUEUE_CRON,
   TRACE_DESTINATION,
-} from "./src/shared/config/broker-names.ts";
+} from "./src/config/index.ts";
+import { tailnetFederation } from "./src/join-tailnet/index.ts";
 
 const DOMAIN = "masseater.dev";
 const CREDENTIAL_BROKER_HOST = `credentials.${DOMAIN}`;
@@ -57,7 +57,7 @@ const broker: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
     const { url } = yield* Workers.Worker("CredentialBroker", {
       limits: { cpuMs: 400 },
       name: CREDENTIAL_BROKER_AUDIENCE,
-      main: "./src/app/credential-broker.ts",
+      main: "./src/credential-broker.ts",
       logpush: true,
       domain: CREDENTIAL_BROKER_HOST,
       workersDev: false,

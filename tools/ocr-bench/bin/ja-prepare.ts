@@ -1,3 +1,3 @@
-import { runJaPrepare } from "#/app/ja-prepare-command.ts";
+import { runJaPrepare } from "#/ja-prepare-command.ts";
 
 runJaPrepare();

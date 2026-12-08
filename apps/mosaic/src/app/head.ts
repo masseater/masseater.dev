@@ -3,13 +3,13 @@ import { CHARACTERS } from "@thumb-mosaic/mosaic";
 import { Array as Arr, Option, pipe } from "effect";
 import type { HtmlHead } from "effect/ui/html";
 
-import { mosaicTitle } from "#/entities/mosaic/index.ts";
-import { creditsTitle } from "#/pages/credits/index.ts";
-import { GALLERY_DESCRIPTION, GALLERY_TITLE } from "#/pages/gallery/index.ts";
-import { cardHead, mosaicHead } from "#/pages/mosaic/index.ts";
-import { NOT_FOUND } from "#/pages/not-found/index.ts";
+import { creditsTitle } from "#/features/credits/index.ts";
+import { GALLERY_DESCRIPTION, GALLERY_TITLE } from "#/features/gallery/index.ts";
+import { cardHead, mosaicHead } from "#/features/mosaic/index.ts";
+import { NOT_FOUND } from "#/features/not-found/index.ts";
 import { AppRoute } from "#/shared/config/index.ts";
 import type { AppRouteType, CreditsRoute, MosaicRoute } from "#/shared/config/index.ts";
+import { mosaicTitle } from "#/shared/mosaic/index.ts";
 
 const characterName = (slug: string): string =>
   pipe(

@@ -2,9 +2,9 @@ use nice_plug::prelude::*;
 use pod_rattle_engine::{Engine, Snapshot};
 use std::sync::Arc;
 
-use crate::entities::rattle_params::RattleParams;
 use crate::features::edit_rattle;
 use crate::shared::lib::Telemetry;
+use crate::shared::rattle_params::RattleParams;
 
 const SNAPSHOT_RATE: f32 = 60.0;
 

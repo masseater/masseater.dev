@@ -1,3 +1,3 @@
-import { runExtract } from "#/app/extract-command.ts";
+import { runExtract } from "#/index.ts";
 
 runExtract();

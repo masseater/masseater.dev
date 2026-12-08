@@ -1,9 +1,9 @@
 import { READ_ONLY, registeredTool, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
 import { Effect } from "effect";
 
-import { provideRequests } from "#/entities/claude-request/index.ts";
-import type { Register, RequestBindings } from "#/entities/claude-request/index.ts";
 import { runTool } from "#/shared/api/index.ts";
+import { provideRequests } from "#/shared/claude-request/index.ts";
+import type { Register, RequestBindings } from "#/shared/claude-request/index.ts";
 
 import { ListSchedulesInput, SchedulesOutput } from "./schedule-output.ts";
 import { scheduleViews } from "./schedule-views.ts";

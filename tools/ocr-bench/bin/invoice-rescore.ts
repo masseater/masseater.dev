@@ -1,3 +1,3 @@
-import { runInvoiceRescore } from "#/app/invoice-rescore-command.ts";
+import { runInvoiceRescore } from "#/invoice-rescore-command.ts";
 
 runInvoiceRescore();

@@ -1,8 +1,8 @@
 import { FailedPage } from "@masseater.dev/effect-ui";
 import { pages } from "@masseater.dev/plover";
 
+import { NotFound } from "#/features/not-found/index.ts";
 import { AppRoute } from "#/shared/config/index.ts";
-import { NotFound } from "#/widgets/not-found/index.ts";
 
 import { entryPages } from "./entry-pages.ts";
 import { PortfolioShell } from "./portfolio-shell.ts";

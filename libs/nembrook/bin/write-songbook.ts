@@ -1,4 +1,4 @@
 #!/usr/bin/env node
-import { runWriteSongbook } from "#/app/write-songbook-command.ts";
+import { runWriteSongbook } from "#/write-songbook-command.ts";
 
 runWriteSongbook();

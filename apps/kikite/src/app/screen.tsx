@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
-import { usePhase } from "#/entities/interview/index.ts";
-import { InterviewPage } from "#/pages/interview/index.ts";
-import { ReportView } from "#/pages/report/index.ts";
+import { InterviewPage } from "#/features/interview/index.ts";
+import { ReportView } from "#/features/report/index.ts";
+import { usePhase } from "#/shared/interview/index.ts";
 
 export const Screen = (): ReactNode => {
   const { status } = usePhase();

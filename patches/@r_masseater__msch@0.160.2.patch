@@ -1,0 +1,36 @@
+diff --git a/dist/config.mjs b/dist/config.mjs
+index 876a91e..d818feb 100644
+--- a/dist/config.mjs
++++ b/dist/config.mjs
+@@ -385,19 +385,30 @@ const tracedRules = {
+ // src/features/define-lint-preset/config/structure.config.ts
+ const isIgnore = Predicate.not(String.startsWith("!"));
+ const isSliced = (kinds) => (directory) => Option.contains(Record.get(kinds, directory), VERTICAL_SLICE_ARCHITECTURE);
++const MEMBER_ROOT = ".";
++const withNested = (directory) => pipe([directory, `${directory}/**`], Array.filter((path) => path !== `${MEMBER_ROOT}/**`));
+ const structureOf = ({ members, plugins, kinds, ignorePatterns }) => {
+ 	const sliced = isSliced(kinds);
+ 	const slices = pipe(members, Array.filter(sliced));
+ 	const trees = pipe(members, Array.filter(Predicate.not(sliced)));
++	const sliceCrates = pipe(slices, Array.flatMap(withNested));
++	const treeCrates = pipe(trees, Array.flatMap(withNested));
+ 	return structure({
+ 		kinds: [
+ 			verticalSliceArchitecture({ paths: slices }),
++			verticalSliceArchitecture({
++				paths: sliceCrates,
++				language: "rust"
++			}),
+ 			moduleTree({ paths: trees }),
+ 			moduleTree({
+ 				paths: plugins,
+ 				dir: ""
+ 			}),
+-			moduleTree({ language: "rust" }),
++			moduleTree({
++				paths: treeCrates,
++				language: "rust"
++			}),
+ 			skill()
+ 		],
+ 		ignores: pipe(ignorePatterns, Array.filter(isIgnore))

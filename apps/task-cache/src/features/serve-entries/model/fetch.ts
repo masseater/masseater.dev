@@ -1,15 +1,15 @@
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
-import { blobIdOf, isInline, newest, valueOf } from "#/entities/entry/index.ts";
-import type { Entry } from "#/entities/entry/index.ts";
-import { spendObjectReads } from "#/entities/spending/index.ts";
 import { Limits } from "#/shared/config/index.ts";
+import { blobIdOf, isInline, newest, valueOf } from "#/shared/entry/index.ts";
+import type { Entry } from "#/shared/entry/index.ts";
 import { digestOf } from "#/shared/lib/bytes.ts";
 import type { CacheStore } from "#/shared/lib/cache-store.ts";
 import { decodeLookup, encodeCandidates } from "#/shared/lib/envelope.ts";
 import type { Candidate } from "#/shared/lib/envelope.ts";
 import { STATUS, cbor, status } from "#/shared/lib/responses.ts";
 import type { StoreFailed } from "#/shared/lib/store-failed.ts";
+import { spendObjectReads } from "#/shared/spending/index.ts";
 
 const NOTHING = 0;
 const FIRST = 0;

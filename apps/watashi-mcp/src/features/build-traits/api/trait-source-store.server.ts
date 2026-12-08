@@ -2,12 +2,12 @@ import { and, asc, eq, gt, lt, or } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
 import type { Effect } from "effect";
 
-import { SELF } from "#/entities/life-record/index.ts";
-import type { ChunkPositionValue, RowPositionValue } from "#/entities/trait/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import { query } from "#/shared/db/index.server.ts";
 import { conversationChunk, lifeRecord, memory } from "#/shared/db/index.ts";
 import type { ConversationChunk, LifeRow, Memory, StorageFailed } from "#/shared/db/index.ts";
+import { SELF } from "#/shared/life-record/index.ts";
+import type { ChunkPositionValue, RowPositionValue } from "#/shared/trait/index.ts";
 
 export type Window<Position> = Readonly<{ position: Position; before: string }>;
 

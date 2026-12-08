@@ -1,7 +1,7 @@
-import { ProfileAuthor } from "#/entities/owner-profile/index.ts";
-import type { ProfileRequest } from "#/entities/owner-profile/index.ts";
 import { chatAnswer } from "#/shared/api/index.server.ts";
 import type { ChatModel } from "#/shared/api/index.server.ts";
+import { ProfileAuthor } from "#/shared/owner-profile/index.ts";
+import type { ProfileRequest } from "#/shared/owner-profile/index.ts";
 
 export const PROFILE_MODEL = "@cf/thinkingmachines/inkling-2-small";
 

@@ -1,3 +1,3 @@
-import { runJaRender } from "#/app/ja-render-command.ts";
+import { runJaRender } from "#/ja-render-command.ts";
 
 runJaRender();

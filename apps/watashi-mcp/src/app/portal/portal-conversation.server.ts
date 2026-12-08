@@ -1,10 +1,10 @@
 import { Effect, Option } from "effect";
 
-import { listSessions, readConversation } from "#/entities/conversation/index.server.ts";
-import type { ConversationObjects } from "#/entities/conversation/index.server.ts";
-import { ReadInput, listRequestOf, readRequestOf } from "#/entities/conversation/index.ts";
-import type { Input } from "#/entities/conversation/index.ts";
 import type { ToolFailure } from "#/shared/api/index.ts";
+import { listSessions, readConversation } from "#/shared/conversation/index.server.ts";
+import type { ConversationObjects } from "#/shared/conversation/index.server.ts";
+import { ReadInput, listRequestOf, readRequestOf } from "#/shared/conversation/index.ts";
+import type { Input } from "#/shared/conversation/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 
 import { decoded } from "./portal-decode.ts";

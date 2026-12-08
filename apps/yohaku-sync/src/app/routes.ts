@@ -9,8 +9,8 @@ import {
 } from "@r_masseater/masseater-utils/yohaku-protocol/sync";
 import { Effect, Option, Schema, pipe } from "effect";
 
-import { changesAfter, store } from "#/entities/document/index.ts";
-import type { DocumentsDb } from "#/entities/document/index.ts";
+import { changesAfter, store } from "#/shared/document/index.ts";
+import type { DocumentsDb } from "#/shared/document/index.ts";
 
 const BAD_REQUEST = 400;
 const FORBIDDEN = 403;

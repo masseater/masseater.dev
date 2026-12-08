@@ -55,4 +55,4 @@ npx @r_masseater/watashi token issue --scope conversation:write --label cloud
 Keep the token in the environment's secrets, never in a repository or a transcript.
 The hook sends nothing until `WATASHI_SEND_CONVERSATIONS=1` is set.
 
-This skill describes [`src/app`](../../src/app), [`hooks`](../../hooks), [`.claude-plugin`](../../.claude-plugin) and [`README.md`](../../README.md).
+This skill describes [`src/app`](../../src), [`hooks`](../../hooks), [`.claude-plugin`](../../.claude-plugin) and [`README.md`](../../README.md).

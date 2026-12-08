@@ -42,7 +42,7 @@ import type { Effect, Success } from "effect/Effect";
 import { mergeAll, provideMerge } from "effect/Layer";
 import { fromNullishOr, map as mapOption, match } from "effect/Option";
 
-import { viewerPolicies } from "./src/app/viewer-policies.ts";
+import { viewerPolicies } from "./src/viewer-policies.ts";
 
 const MCP_ACCESS_APP = "MasseaterDev.McpAccessApplication";
 const PORTAL_SERVERS = "MasseaterDev.McpPortalServers";

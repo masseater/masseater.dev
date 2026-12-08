@@ -1,8 +1,8 @@
 import { expect, it } from "@effect/vitest";
 import { Effect } from "effect";
 
-import { asTokenHolder } from "#/entities/api-token/index.server.ts";
 import { mintToken } from "#/features/issue-tokens/index.test.support.ts";
+import { asTokenHolder } from "#/shared/api-token/index.server.ts";
 import type { TokenScope } from "#/shared/db/index.ts";
 
 import { gate, provided, resetDatabase, sql } from "./upload.test.support.ts";

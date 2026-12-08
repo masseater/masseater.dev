@@ -1,4 +1,4 @@
 #!/usr/bin/env node
-import { runPrivateNames } from "#/app/private-names-command.ts";
+import { runPrivateNames } from "#/private-names-command.ts";
 
 runPrivateNames();

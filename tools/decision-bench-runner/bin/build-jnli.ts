@@ -1,3 +1,3 @@
-import { runBuildJnli } from "#/app/build-jnli-command.ts";
+import { runBuildJnli } from "#/build-jnli-command.ts";
 
 runBuildJnli();

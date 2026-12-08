@@ -1,14 +1,14 @@
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 import { TestClock } from "effect/testing";
 
-import type { ConversationObjects } from "#/entities/conversation/index.server.ts";
-import type { Embedder } from "#/entities/trait/index.server.ts";
-import type { ObservationValue } from "#/entities/trait/index.test.support.ts";
-import type { AnalysisRequestValue } from "#/entities/trait/index.ts";
-import { TraitAnalyst } from "#/entities/trait/index.ts";
 import { buildStep } from "#/features/build-traits/index.test.support.ts";
 import type { StepFailure, StepOutcome } from "#/features/build-traits/index.test.support.ts";
+import type { ConversationObjects } from "#/shared/conversation/index.server.ts";
 import type { Database } from "#/shared/db/index.server.ts";
+import type { Embedder } from "#/shared/trait/index.server.ts";
+import type { ObservationValue } from "#/shared/trait/index.test.support.ts";
+import type { AnalysisRequestValue } from "#/shared/trait/index.ts";
+import { TraitAnalyst } from "#/shared/trait/index.ts";
 
 export type Respond = (request: AnalysisRequestValue) => readonly ObservationValue[];
 

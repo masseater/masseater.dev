@@ -1,11 +1,11 @@
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { Array as Arr, Effect, Record as Rec, pipe } from "effect";
 
-import type { Embedder, VectorTexts } from "#/entities/trait/index.server.ts";
-import { embedTexts } from "#/entities/trait/index.server.ts";
-import { planTraits, isActive, keyText, supportsOf } from "#/entities/trait/index.ts";
-import type { Plan, Step } from "#/entities/trait/index.ts";
 import { encodeJson } from "#/shared/db/index.server.ts";
+import type { Embedder, VectorTexts } from "#/shared/trait/index.server.ts";
+import { embedTexts } from "#/shared/trait/index.server.ts";
+import { planTraits, isActive, keyText, supportsOf } from "#/shared/trait/index.ts";
+import type { Plan, Step } from "#/shared/trait/index.ts";
 
 export type Settled = Readonly<{ plan: Plan; vectors: VectorTexts }>;
 

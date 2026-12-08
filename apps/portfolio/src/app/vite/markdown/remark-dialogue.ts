@@ -7,7 +7,7 @@ import type { ContainerDirective, LeafDirective, TextDirective } from "mdast-uti
 import type { MdxJsxFlowElement } from "mdast-util-mdx-jsx";
 import type { Plugin } from "unified";
 
-import { SpeakerSchema } from "#/entities/entry/index.server.ts";
+import { SpeakerSchema } from "#/shared/entry/index.server.ts";
 
 const COMPONENT = "Speech";
 

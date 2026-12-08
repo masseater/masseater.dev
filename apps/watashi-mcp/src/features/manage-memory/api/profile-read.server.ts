@@ -1,11 +1,11 @@
 import { Array as Arr, Effect, Option } from "effect";
 
-import type { Body } from "#/entities/life-record/index.ts";
-import type { ProfileValue } from "#/entities/memory/index.ts";
-import type { Embedder } from "#/entities/trait/index.server.ts";
-import { embedTexts, profileTraits } from "#/entities/trait/index.server.ts";
 import type { ToolFailure } from "#/shared/api/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
+import type { Body } from "#/shared/life-record/index.ts";
+import type { ProfileValue } from "#/shared/memory/index.ts";
+import type { Embedder } from "#/shared/trait/index.server.ts";
+import { embedTexts, profileTraits } from "#/shared/trait/index.server.ts";
 
 import { userMd } from "./profile-document.server.ts";
 

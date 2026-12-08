@@ -1,11 +1,11 @@
 import { Effect, Option, pipe } from "effect";
 import { Hex } from "effect/encoding";
 
-import { latestProfile } from "#/entities/owner-profile/index.server.ts";
-import type { ProfileAuthor } from "#/entities/owner-profile/index.ts";
-import type { TraitTranslator } from "#/entities/trait/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import { encodeJson } from "#/shared/db/index.server.ts";
+import { latestProfile } from "#/shared/owner-profile/index.server.ts";
+import type { ProfileAuthor } from "#/shared/owner-profile/index.ts";
+import type { TraitTranslator } from "#/shared/trait/index.ts";
 
 import type { ProfileFailure, ProfileOutcome } from "./profile-save.server.ts";
 import { profileSource } from "./profile-source.server.ts";

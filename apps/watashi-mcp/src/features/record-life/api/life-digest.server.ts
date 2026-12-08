@@ -1,6 +1,8 @@
 import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
 
-import { loadStatsData, scanAll } from "#/entities/life-record/index.server.ts";
+import type { StoreFailure } from "#/shared/api/index.ts";
+import type { Database } from "#/shared/db/index.server.ts";
+import { loadStatsData, scanAll } from "#/shared/life-record/index.server.ts";
 import {
   previousPeriod,
   shiftDays,
@@ -10,10 +12,8 @@ import {
   dayBound,
   jstDayOf,
   todayJst,
-} from "#/entities/life-record/index.ts";
-import type { Period, Body, Entry, MetricStats, StatsData } from "#/entities/life-record/index.ts";
-import type { StoreFailure } from "#/shared/api/index.ts";
-import type { Database } from "#/shared/db/index.server.ts";
+} from "#/shared/life-record/index.ts";
+import type { Period, Body, Entry, MetricStats, StatsData } from "#/shared/life-record/index.ts";
 
 export type DigestInput = Readonly<{ from?: string; to?: string }>;
 
