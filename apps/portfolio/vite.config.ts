@@ -32,7 +32,7 @@ export default defineConfig({
         config: Option.some("alchemy.traces.ts"),
         checks: [
           servesPage({ url: `${portfolio.url}/`, marker: OG_TITLE }),
-          "WORKERS_TRACES_SINK=masseater-dev-trace-sink workers-traces --request https://masseater.dev/ --expect GET --wait 300",
+          "WORKERS_TRACES_SINK=masseater-dev-trace-sink workers-traces --request https://masseater.dev/_speculation-rules --expect GET --wait 300",
         ],
       }),
       "deploy:zone": {
