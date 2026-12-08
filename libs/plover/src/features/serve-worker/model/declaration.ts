@@ -4,14 +4,15 @@ import type { Worker as Declared } from "@alchemy.run/cloudflare/Workers/Worker"
 import type { Named } from "alchemy/Named";
 import type { PlatformIdentity } from "alchemy/Platform";
 import type { Rpc } from "alchemy/Rpc";
-import { Effect } from "effect";
-import type { Layer, Scope } from "effect";
+import { Effect, Layer } from "effect";
+import type { Scope } from "effect";
 import { HttpRouter } from "effect/http";
 import type { HttpServerError, HttpServerRequest, HttpServerResponse } from "effect/http";
 
 import { service } from "#/shared/remotes/index.ts";
 
 import { tracing } from "./telemetry.ts";
+import { metrics, metricsReceiver } from "./worker-metrics.ts";
 
 /** @internal */
 export interface Fetch {
@@ -37,7 +38,8 @@ export const workerOf = (
     {},
     Effect.gen(function* construct() {
       yield* tracing;
-      const fetch = yield* HttpRouter.toHttpEffect(app);
-      return { fetch: guarded(fetch) };
+      const flush = yield* metrics;
+      const fetch = yield* app.pipe(Layer.merge(metricsReceiver), HttpRouter.toHttpEffect);
+      return { fetch: guarded(Effect.ensuring(fetch, flush)) };
     }),
   );

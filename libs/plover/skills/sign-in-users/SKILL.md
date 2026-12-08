@@ -20,8 +20,6 @@ This skill exists to let an AI guard a private app and sign people in with the p
 
 An app whose `visibility` is `"private"` is guarded by its Worker. A request passes when it carries a valid Cloudflare Access token for the app, or, when the app uses plover's login, when it carries the session of an allowed person. With neither configured, the Worker answers every request with 403 and a message that names the fix. Requests to `localhost` are not checked, so `vp dev` and tests that open `127.0.0.1` need no login.
 
-`server({ http, open })` names paths that skip the guard, such as an endpoint that checks its own API tokens. Access still sits in front of them on the app's host, so a caller without an Access login reaches them only through another Worker that forwards them over a service binding and holds no storage.
-
 | Who signs in                                     | Use                                                         |
 | ------------------------------------------------ | ----------------------------------------------------------- |
 | Only the owner, in a browser or through an agent | Cloudflare Access through `ownerAccess` or `ownerMcpAccess` |

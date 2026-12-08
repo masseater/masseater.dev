@@ -20,6 +20,12 @@ export default defineConfig({
         find: /^#\/shared\/remotes\/index\.ts$/u,
         replacement: fileURLToPath(new URL("./src/shared/doubles/index.ts", import.meta.url)),
       },
+      {
+        find: /^cloudflare:workers$/u,
+        replacement: fileURLToPath(
+          new URL("./src/shared/doubles/workers-env.double.ts", import.meta.url),
+        ),
+      },
     ],
   },
   plugins: [lapse()],

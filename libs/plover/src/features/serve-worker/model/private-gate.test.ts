@@ -69,7 +69,8 @@ const gateOf = (
 const tagsOf = (gate: Gate, arrivals: readonly Arrival[]): Effect.Effect<readonly string[]> =>
   pipe(
     arrivals,
-    Effect.forEach((arrived) => verdictOf(arrived, gate), { concurrency: 1 }),
+    Arr.map((arrived) => verdictOf(arrived, gate)),
+    (verdicts) => Effect.all(verdicts, { concurrency: 1 }),
     Effect.map(Arr.map(tagOf)),
   );
 

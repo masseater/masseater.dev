@@ -64,6 +64,7 @@ catalog:
   "@r_masseater/masseater-utils": 0.20.1
   "@r_masseater/msch": 0.154.1
   "@r_masseater/fumx": 0.1.2
+  "@r_masseater/workers-otel": 0.2.0
   srvx: 1.0.8
   publint: 0.3.25
   "@discordjs/voice": 0.19.2

@@ -1,4 +1,13 @@
-import { Array as Arr, Effect, FileSystem, Option, Path, String as Str, pipe } from "effect";
+import {
+  Array as Arr,
+  Effect,
+  FileSystem,
+  Option,
+  Path,
+  Record as Rec,
+  String as Str,
+  pipe,
+} from "effect";
 import type { PlatformError, Scope } from "effect";
 import { Miniflare } from "miniflare";
 import type { WorkerOptions } from "miniflare";
@@ -45,7 +54,8 @@ export interface Mailbox {
 const fileIn = (chunk: string): Option.Option<string> =>
   pipe(
     Option.fromNullishOr(TEXT_FILE.exec(chunk)),
-    Option.flatMap(({ groups }) => Option.fromNullishOr(groups?.["file"])),
+    Option.flatMap(({ groups }) => Option.fromNullishOr(groups)),
+    Option.flatMap(Rec.get("file")),
   );
 
 const mailbox = (): Mailbox => {
