@@ -5,7 +5,7 @@ const cache = {
   input: [
     ...(await cargoInputs({ directory: import.meta.dirname })),
     {
-      pattern: "apps/portfolio/src/features/dance-stage/model/generated/track.json",
+      pattern: "apps/portfolio/src/shared/dance-stage/model/generated/track.json",
       base: "workspace" as const,
     },
   ],
@@ -16,7 +16,7 @@ export default defineConfig({
   msch: {
     fallow: {
       ignoreDependencies: ["@mediapipe/tasks-vision"],
-      ignorePatterns: ["src/features/track_poses/landmark.html"],
+      ignorePatterns: ["src/track_poses/landmark.html"],
     },
   },
   run: {
