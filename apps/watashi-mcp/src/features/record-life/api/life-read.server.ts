@@ -18,8 +18,8 @@ import {
   itemOf,
   dayBound,
   todayJst,
+  READ_RECORD,
 } from "#/shared/life-record/index.ts";
-import { READ_RECORD } from "#/shared/life-record/index.ts";
 import type { Body, Entry, LifeReadValue } from "#/shared/life-record/index.ts";
 
 import { extrasOf } from "./life-read-extras.server.ts";
