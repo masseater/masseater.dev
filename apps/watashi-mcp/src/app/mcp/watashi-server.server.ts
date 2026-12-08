@@ -19,7 +19,7 @@ watashi holds the owner's life records, AI work memos, past conversations and ho
 - Call \`memory_write\` when the owner decides something (\`kind: decision\`) or you verify a conclusion from sources (\`kind: finding\`, with \`sources\` and \`asOf\`). One memo per subject, replacing the memo of the same name. Always pass \`tags\`.
 - A memo with a \`group\` is restricted. Pass the same \`group\` to read or write it, and never a group you were not given.
 - Call \`memory_revise\` only to retract a wrong memo, restore an earlier revision or unrestrict a memo at the owner's word.
-- To copy many memos from elsewhere, such as a claude.ai project memory, do not call \`memory_write\` once per memo. Issue a token with \`api_token_issue\` and \`scope: "memory:write"\`, then send \`PUT /api/memories\` with \`{"memos": [...]}\`, each element shaped like the \`memory_write\` input, about 50 per request. Retract a memo that is gone with \`retract: true\` and a \`reason\`. Writes are idempotent, so after a 422 fix the element that \`errorTag\` names and send the whole batch again.
+- To copy many memos from elsewhere, such as a claude.ai project memory, do not call \`memory_write\` once per memo. Send \`PUT https://watashi.masseater.dev/api/memories\` with the Access service token headers \`CF-Access-Client-Id\` and \`CF-Access-Client-Secret\` and the body \`{"memos": [...]}\`, each element shaped like the \`memory_write\` input, about 50 per request. Retract a memo that is gone with \`retract: true\` and a \`reason\`. Writes are idempotent, so after a 422 fix the element that \`errorTag\` names and send the whole batch again.
 - Call \`profile\` to learn how the owner wants to be worked with. Pass a topic to get only the related traits.
 
 ## Conversations

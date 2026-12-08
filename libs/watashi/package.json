@@ -1,6 +1,6 @@
 {
   "name": "@r_masseater/watashi",
-  "version": "0.1.20",
+  "version": "0.1.21",
   "description": "CLI for watashi (watashi.masseater.dev). Sends Claude Code transcripts from a Stop hook after masking secrets locally with h56m, and manages login and API tokens.",
   "keywords": [
     "claude-code",

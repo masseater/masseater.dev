@@ -6,7 +6,6 @@ import { forgetCredentials, login } from "#/authenticate-user/index.ts";
 import { openBrowser } from "#/browser.ts";
 import { conversationCommand, maskCommand } from "#/commands/conversation-commands.ts";
 import { hookCommand } from "#/commands/hook-command.ts";
-import { tokenCommand } from "#/commands/token-commands.ts";
 import { settings } from "#/config/index.ts";
 
 const loginCommand = Command.make("login", {}, () =>
@@ -36,12 +35,11 @@ const logoutCommand = Command.make("logout", {}, () =>
 /** @internal */
 export const watashi = Command.make("watashi").pipe(
   Command.withDescription(
-    "watashi（watashi.masseater.dev）の CLI。環境変数は WATASHI_SEND_CONVERSATIONS・WATASHI_TOKEN・WATASHI_URL・WATASHI_HOME",
+    "watashi（watashi.masseater.dev）の CLI。環境変数は WATASHI_SEND_CONVERSATIONS・WATASHI_URL・WATASHI_HOME・MCP_ACCESS_CLIENT_ID・MCP_ACCESS_CLIENT_SECRET",
   ),
   Command.withSubcommands([
     loginCommand,
     logoutCommand,
-    tokenCommand,
     conversationCommand,
     maskCommand,
     hookCommand,

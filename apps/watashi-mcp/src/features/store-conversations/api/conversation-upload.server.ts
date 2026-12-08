@@ -2,7 +2,6 @@ import { ChunkQuery, FileQuery } from "@masseater.dev/watashi-protocol";
 import type { ChunkParams } from "@masseater.dev/watashi-protocol";
 import { Clock, Effect, Option, Schema, String as Str, pipe } from "effect";
 
-import type { Principal } from "#/shared/api-token/index.server.ts";
 import {
   BAD_REQUEST,
   CONFLICT,
@@ -11,6 +10,7 @@ import {
   storageFailed,
   withStatus,
 } from "#/shared/api/index.ts";
+import type { Principal } from "#/shared/auth/index.server.ts";
 import {
   ConversationObjects,
   appendChunk,

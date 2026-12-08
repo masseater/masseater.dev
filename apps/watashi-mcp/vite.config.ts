@@ -33,12 +33,7 @@ export default defineConfig(() => ({
         stage: "prod",
         checks: [rejectsUnauthenticated(MCP_URL)],
       }),
-      verify: { command: [], dependsOn: ["auth:check"] },
       ...d1Tasks,
-      "auth:generate":
-        "auth generate --config auth.config.ts --output src/shared/auth/generated/auth.table.ts --yes",
-      "auth:check":
-        "auth generate --config auth.config.ts --output node_modules/.cache/auth.table.ts --yes && diff -u src/shared/auth/generated/auth.table.ts node_modules/.cache/auth.table.ts",
     },
   },
   test: {

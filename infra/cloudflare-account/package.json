@@ -10,7 +10,6 @@
   "exports": {
     "./account": "./src/provision-account/index.ts",
     "./zone": "./src/zone.ts",
-    "./auth-site": "./src/provision-auth-site/index.ts",
     "./edge-guard": "./src/guard-edge/index.ts",
     "./traced-providers": "./src/trace-stacks/index.ts",
     "./owner-access": "./src/grant-owner-access/index.ts",
