@@ -13,7 +13,7 @@ export interface Workspace {
 
 const unreadable = (cause: unknown): WorkspaceUnreadable => WorkspaceUnreadable.make({ cause });
 
-const patternsIn = (root: string): Effect.Effect<readonly string[]> =>
+const patternsIn = (root: string): Effect.Effect<readonly string[], WorkspaceUnreadable> =>
   Effect.tryPromise({ try: () => readWorkspaceManifest(root), catch: unreadable }).pipe(
     Effect.map((manifest) =>
       pipe(
@@ -22,14 +22,16 @@ const patternsIn = (root: string): Effect.Effect<readonly string[]> =>
         Option.getOrElse((): readonly string[] => []),
       ),
     ),
-    Effect.orElseSucceed((): readonly string[] => []),
   );
 
-const projectsIn = (root: string, patterns: readonly string[]): Effect.Effect<readonly Project[]> =>
+const projectsIn = (
+  root: string,
+  patterns: readonly string[],
+): Effect.Effect<readonly Project[], WorkspaceUnreadable> =>
   Effect.tryPromise({
     try: () => findWorkspaceProjectsNoCheck(root, { patterns: [...patterns] }),
     catch: unreadable,
-  }).pipe(Effect.orElseSucceed((): readonly Project[] => []));
+  });
 
 /** @internal */
 export const workspacesIn = Effect.fn("workspacesIn")(function* workspacesIn(root: string) {

@@ -4,7 +4,7 @@ import { Clock, DateTime, Duration, Effect, FileSystem, Layer, Path, Ref, Schedu
 import type { Rpc, RpcGroup } from "effect/rpc";
 import { RpcServer } from "effect/rpc";
 
-import { KoganeRpcs } from "#/api/index.ts";
+import { KoganeRpcs, SuggestFailed } from "#/api/index.ts";
 import { IDLE_LIMIT } from "#/config/index.ts";
 import { embedderLayer } from "#/embedder.ts";
 
@@ -44,7 +44,7 @@ const handlersLayer = (
           const suggest = Effect.uninterruptible(index.suggest(directory, prompt));
           return touch.pipe(
             Effect.andThen(suggest),
-            Effect.orElseSucceed(() => []),
+            Effect.mapError((failure) => SuggestFailed.make({ message: String(failure) })),
           );
         },
       });

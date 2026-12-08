@@ -10,7 +10,7 @@ import type { Workspace } from "#/workspace/index.ts";
 
 const ROOT_CONCURRENCY = 4;
 
-const hookCommand = Command.make("hook", {}, () => handleHook(promptHook).pipe(Effect.ignore)).pipe(
+const hookCommand = Command.make("hook", {}, () => handleHook(promptHook)).pipe(
   Command.withDescription("Run as the UserPromptSubmit hook of Claude Code and Antigravity"),
 );
 

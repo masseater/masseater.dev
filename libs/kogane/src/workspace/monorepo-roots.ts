@@ -1,14 +1,14 @@
 import { Array as Arr, Effect, FileSystem, Option, Path, pipe } from "effect";
 
+import { WorkspaceUnreadable } from "./workspace-unreadable.ts";
+
 const WORKSPACE_FILE = "pnpm-workspace.yaml";
 const READ_CONCURRENCY = 16;
 
 const isRoot = Effect.fn("isRoot")(function* isRoot(directory: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  return yield* fs
-    .exists(path.join(directory, WORKSPACE_FILE))
-    .pipe(Effect.orElseSucceed(() => false));
+  return yield* fs.exists(path.join(directory, WORKSPACE_FILE));
 });
 
 const ancestorsOf = (path: Path.Path, directory: string): readonly string[] =>
@@ -34,7 +34,7 @@ const firstRoot = Effect.fn("firstRoot")(function* firstRoot(candidates: readonl
 const childRoots = Effect.fn("childRoots")(function* childRoots(directory: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const names = yield* fs.readDirectory(directory).pipe(Effect.orElseSucceed(() => []));
+  const names = yield* fs.readDirectory(directory);
   const children = pipe(
     names,
     Arr.map((name) => path.join(directory, name)),
@@ -52,11 +52,14 @@ const childRoots = Effect.fn("childRoots")(function* childRoots(directory: strin
 });
 
 /** @internal */
-export const monorepoRoots = Effect.fn("monorepoRoots")(function* monorepoRoots(directory: string) {
-  const path = yield* Path.Path;
-  const enclosing = yield* firstRoot([directory, ...ancestorsOf(path, directory)]);
-  if (Option.isSome(enclosing)) {
-    return [enclosing.value];
-  }
-  return yield* childRoots(directory);
-});
+export const monorepoRoots = Effect.fn("monorepoRoots")(
+  function* monorepoRoots(directory: string) {
+    const path = yield* Path.Path;
+    const enclosing = yield* firstRoot([directory, ...ancestorsOf(path, directory)]);
+    if (Option.isSome(enclosing)) {
+      return [enclosing.value];
+    }
+    return yield* childRoots(directory);
+  },
+  Effect.mapError((cause) => WorkspaceUnreadable.make({ cause })),
+);
