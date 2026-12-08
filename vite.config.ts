@@ -7,7 +7,7 @@ const repository = await repositoryConfig({
   usage: { endpoint: "https://telemetry.masseater.dev" },
   fallow: {
     production: true,
-    entry: ["*/*/bin/*.ts", "**/*.test.html", "apps/*/*/index.html"],
+    entry: ["*/*/bin/*.ts", "libs/*/plugin.ts", "**/*.test.html", "apps/*/*/index.html"],
     ignoreUnresolvedImports: ["/vision/**"],
     dynamicallyLoaded: ["**/*.d.*.ts"],
     ignoreExports: [

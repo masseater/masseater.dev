@@ -9,7 +9,6 @@ import {
   Layer,
   Option,
   Path,
-  Schema,
   pipe,
 } from "effect";
 
@@ -20,25 +19,15 @@ import { runDetached } from "#/detach.ts";
 import { KoganeClient, koganeClientLayer } from "./client.ts";
 import { suggestionsText } from "./suggestions-text.ts";
 
+/** @internal */
+export type Request = Readonly<{ directory: string; prompt: string }>;
+
 const STARTING_FILE = "starting";
 const START_GRACE_MINUTES = 1;
 const ANSWER_SECONDS = 3;
 const START_GRACE = Duration.minutes(START_GRACE_MINUTES);
 const ANSWER_LIMIT = Duration.seconds(ANSWER_SECONDS);
 const NO_SUGGESTIONS: readonly Suggestion[] = [];
-
-const PromptInput = Schema.Struct({ prompt: Schema.String, cwd: Schema.String });
-
-const decodeInput = Schema.decodeUnknownEffect(Schema.fromJsonString(PromptInput));
-
-const HookOutput = Schema.Struct({
-  hookSpecificOutput: Schema.Struct({
-    hookEventName: Schema.Literal("UserPromptSubmit"),
-    additionalContext: Schema.String,
-  }),
-});
-
-const encodeOutput = Schema.encodeEffect(Schema.fromJsonString(HookOutput));
 
 const youngerThan = Effect.fn("youngerThan")(function* youngerThan(
   file: string,
@@ -67,25 +56,9 @@ const startServer = Effect.fn("startServer")(function* startServer(dataDirectory
   yield* runDetached(["serve", `--${SERVER_FLAG}`, dataDirectory]);
 });
 
-const answer = (
-  suggestions: readonly Suggestion[],
-): Effect.Effect<Option.Option<string>, Schema.SchemaError> => {
-  if (!Arr.isReadonlyArrayNonEmpty(suggestions)) {
-    return Effect.succeedNone;
-  }
-  return Effect.asSome(
-    encodeOutput({
-      hookSpecificOutput: {
-        hookEventName: "UserPromptSubmit",
-        additionalContext: suggestionsText(suggestions),
-      },
-    }),
-  );
-};
-
 const suggestOnce = Effect.fn("suggestOnce")(function* suggestOnce(
   dataDirectory: string,
-  request: Readonly<{ directory: string; prompt: string }>,
+  request: Request,
 ) {
   const context = yield* Layer.build(koganeClientLayer(dataDirectory));
   const client = Context.get(context, KoganeClient);
@@ -102,7 +75,7 @@ const restartServer = Effect.fn("restartServer")(function* restartServer(dataDir
 
 const askServer = Effect.fn("askServer")(function* askServer(
   dataDirectory: string,
-  request: Readonly<{ directory: string; prompt: string }>,
+  request: Request,
 ) {
   const found = yield* suggestOnce(dataDirectory, request).pipe(
     Effect.timeoutOption(ANSWER_LIMIT),
@@ -112,18 +85,17 @@ const askServer = Effect.fn("askServer")(function* askServer(
 });
 
 /** @internal */
-export const ask = Effect.fn("ask")(function* ask(dataDirectory: string, stdin: string) {
+export const ask = Effect.fn("ask")(function* ask(dataDirectory: string, request: Request) {
   const path = yield* Path.Path;
-  const input = yield* decodeInput(stdin);
   const endpointFile = path.join(dataDirectory, ENDPOINT_FILE);
   const alive = yield* youngerThan(endpointFile, Duration.sum(IDLE_LIMIT, START_GRACE));
   if (!alive) {
     yield* startServer(dataDirectory);
     return Option.none<string>();
   }
-  const suggestions = yield* askServer(dataDirectory, {
-    directory: input.cwd,
-    prompt: input.prompt,
-  });
-  return yield* answer(suggestions);
+  const suggestions = yield* askServer(dataDirectory, request);
+  return pipe(
+    Option.liftPredicate(suggestions, Arr.isReadonlyArrayNonEmpty),
+    Option.map(suggestionsText),
+  );
 });

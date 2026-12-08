@@ -1,5 +1,26 @@
+diff --git a/dist/cli.mjs b/dist/cli.mjs
+index 3f8fcc0d4fadf0b0b911d29a540a1260b74fc7ec..aac8be11d083fef1d027058d3e0e3d4c9fb5a4ef 100755
+--- a/dist/cli.mjs
++++ b/dist/cli.mjs
+@@ -11216,11 +11216,16 @@ const rewrite = Effect.fn("rewrite")(function* rewrite(directory, { path, text }
+ const filesOf = (project, definition) => Effect.gen(function* generate() {
+ 	const name = yield* Effect.fromOption(project.packageName).pipe(Effect.mapError(() => `${project.directory}/package.json has no name for plugin.json.`));
+ 	const loaded = yield* load(definition);
++	const version = pipe(project.version, Option.filter(() => project.published));
+ 	return yield* moduleFiles(loaded, {
+ 		name: pluginNameOf(name),
+ 		...Option.match(project.description, {
+ 			onNone: () => ({}),
+ 			onSome: (description) => ({ description })
++		}),
++		...Option.match(version, {
++			onNone: () => ({}),
++			onSome: (shipped) => ({ version: shipped })
+ 		})
+ 	}).pipe(Effect.mapError(reasonOf$2));
+ });
 diff --git a/dist/config.mjs b/dist/config.mjs
-index 876a91e..d818feb 100644
+index 876a91e7a48b5680f05fda0ac89c9a81fdea7ae3..8d4f135fd8de9a15465303845ea01148c79b655f 100644
 --- a/dist/config.mjs
 +++ b/dist/config.mjs
 @@ -385,19 +385,30 @@ const tracedRules = {
@@ -34,3 +55,23 @@ index 876a91e..d818feb 100644
  			skill()
  		],
  		ignores: pipe(ignorePatterns, Array.filter(isIgnore))
+diff --git a/dist/repository-text-BArt4OOC.mjs b/dist/repository-text-BArt4OOC.mjs
+index af5344f6fa6081735c84a1696c28aa349af237a1..20e2cc38b5a79402ec0d985808a1cdb15446d815 100644
+--- a/dist/repository-text-BArt4OOC.mjs
++++ b/dist/repository-text-BArt4OOC.mjs
+@@ -381,6 +381,7 @@ const workspaceProjects = Effect.fn("workspaceProjects")(function* workspaceProj
+ 		directory: files.relative(root, rootDir),
+ 		packageName: Option.fromUndefinedOr(own.name),
+ 		description: Option.filter(Option.fromUndefinedOr(own.description), String$1.isNonEmpty),
++		version: Option.fromUndefinedOr(own.version),
+ 		published: own.private !== true,
+ 		keywords: Option.getOrElse(Option.fromUndefinedOr(own.keywords), () => []),
+ 		files: Option.fromUndefinedOr(own.files)
+@@ -399,6 +400,7 @@ const rootProject = Effect.fn("rootProject")(function* rootProject(root) {
+ 		directory: ROOT_DIRECTORY,
+ 		packageName: Option.fromUndefinedOr(own.name),
+ 		description: Option.filter(Option.fromUndefinedOr(own.description), String$1.isNonEmpty),
++		version: Option.fromUndefinedOr(own.version),
+ 		published: own.private !== true,
+ 		keywords: own.keywords ?? [],
+ 		files: Option.fromUndefinedOr(own.files)

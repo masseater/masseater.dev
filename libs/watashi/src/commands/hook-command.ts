@@ -1,5 +1,5 @@
-import { DateTime, Effect, FileSystem, Option, Path, Schema } from "effect";
-import type { PlatformError, Stdio } from "effect";
+import { defineHook, handleHook } from "@r_masseater/agent-effect-plugins";
+import { DateTime, Effect, FileSystem, Option, Path } from "effect";
 import { Command } from "effect/cli";
 
 import { asWatashi } from "#/api/index.ts";
@@ -11,17 +11,7 @@ import type { PushError } from "#/push-session/index.ts";
 import { pushSession } from "#/push-session/index.ts";
 import type { Services } from "#/services.ts";
 
-import { readStdin } from "./conversation-commands.ts";
-
-const EMPTY = Effect.succeed("");
-
-const Cwd = Schema.String.pipe(Schema.withDecodingDefaultKey(EMPTY));
-
-const StopInput = Schema.fromJsonString(
-  Schema.Struct({ session_id: Schema.String, transcript_path: Schema.String, cwd: Cwd }),
-);
-
-type Stop = typeof StopInput.Type;
+type Stop = Readonly<{ session_id: string; transcript_path: string; cwd: string }>;
 
 const logHookError = (
   failure: Readonly<{ home: string; message: string }>,
@@ -54,27 +44,27 @@ const send = (current: Settings, input: Stop): Effect.Effect<void, PushError, Se
     yield* asWatashi({ url: current.url, credential: found.value })(pushSession(current)(request));
   }).pipe(Effect.scoped);
 
-const decodeStop = Schema.decodeEffect(StopInput);
-
-const stop = (
-  current: Settings,
-): Effect.Effect<
-  void,
-  PushError | PlatformError.PlatformError | Schema.SchemaError,
-  Services | Stdio.Stdio
-> =>
-  Effect.gen(function* stopHook() {
-    if (!current.send) {
-      return;
-    }
-    const input = yield* readStdin.pipe(Effect.flatMap(decodeStop));
-    yield* send(current, input);
-  });
+/** @internal */
+export const stopHook = defineHook({
+  entry: import.meta.url,
+  on: { Stop: {} },
+  command: ["dist/main.mjs", "hook", "stop"],
+  node: ["--use-env-proxy"],
+  async: true,
+  run: (input) =>
+    Effect.gen(function* sendOnStop() {
+      const current = yield* settings;
+      if (current.send) {
+        yield* send(current, input);
+      }
+      return {};
+    }),
+});
 
 const stopCommand = Command.make("stop", {}, () =>
   Effect.gen(function* runStop() {
     const current = yield* settings;
-    yield* stop(current).pipe(
+    yield* handleHook(stopHook).pipe(
       Effect.catchCause((cause) => logHookError({ home: current.home, message: String(cause) })),
     );
   }),
