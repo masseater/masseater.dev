@@ -1,4 +1,4 @@
 #!/usr/bin/env node
-import { runGithubToken } from "#/app/github-token-command.ts";
+import { runGithubToken } from "#/github-token-command.ts";
 
 runGithubToken();

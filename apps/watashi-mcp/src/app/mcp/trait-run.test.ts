@@ -2,7 +2,6 @@ import { compile } from "@earendil-works/pi-schema";
 import { expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Option, Record as Rec, Schema, pipe } from "effect";
 
-import { profileTraits } from "#/entities/trait/index.server.ts";
 import {
   RECORD_TOOL,
   traitRegistry,
@@ -11,6 +10,7 @@ import {
 import type { Conversation } from "#/features/build-traits/index.test.support.ts";
 import { watashiProfile, writeMemory } from "#/features/manage-memory/index.test.support.ts";
 import { encodeJson } from "#/shared/db/index.server.ts";
+import { profileTraits } from "#/shared/trait/index.server.ts";
 
 import { pastBudget, settle } from "./trait-build.test.support.ts";
 import { resetDatabase, provided } from "./trait.test.support.ts";

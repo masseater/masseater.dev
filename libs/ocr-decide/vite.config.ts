@@ -11,7 +11,7 @@ export default defineConfig({
     },
   },
   pack: {
-    entry: ["src/app/index.ts"],
+    entry: ["src/index.ts"],
     platform: "neutral",
     sourcemap: true,
     dts: {

@@ -1,17 +1,17 @@
 import { expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, pipe } from "effect";
 
+import { writeMemory } from "#/features/manage-memory/index.test.support.ts";
+import { routeLifeRead } from "#/features/record-life/index.test.support.ts";
+import type { Database } from "#/shared/db/index.server.ts";
+import type { StorageFailed } from "#/shared/db/index.ts";
 import {
   findRecord,
   insertRecord,
   replaceRecord,
   snapshotOf,
-} from "#/entities/life-record/index.server.ts";
-import type { MemoryWriteValue } from "#/entities/memory/index.ts";
-import { writeMemory } from "#/features/manage-memory/index.test.support.ts";
-import { routeLifeRead } from "#/features/record-life/index.test.support.ts";
-import type { Database } from "#/shared/db/index.server.ts";
-import type { StorageFailed } from "#/shared/db/index.ts";
+} from "#/shared/life-record/index.server.ts";
+import type { MemoryWriteValue } from "#/shared/memory/index.ts";
 
 import { resetDatabase, provided } from "./d1.test.support.ts";
 

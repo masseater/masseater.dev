@@ -2,8 +2,8 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
+import { SectionLinkList, SiteLogo } from "#/features/site-nav/index.ts";
 import type { Section } from "#/shared/config/index.ts";
-import { SectionLinkList, SiteLogo } from "#/widgets/site-nav/index.ts";
 
 /** @stability experimental */
 export const SiteHeader = <Msg>({

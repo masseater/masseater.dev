@@ -1,9 +1,9 @@
 import type { BatchItem } from "drizzle-orm/batch";
 import { Array as Arr, Option, pipe } from "effect";
 
-import { decide, transactions } from "#/entities/ledger/index.ts";
-import type { Rule, Entry, Fingerprint } from "#/entities/ledger/index.ts";
 import type { Build } from "#/shared/db/index.server.ts";
+import { decide, transactions } from "#/shared/ledger/index.ts";
+import type { Rule, Entry, Fingerprint } from "#/shared/ledger/index.ts";
 
 export type LedgerEntry = Entry & Readonly<{ memo: Option.Option<string> }>;
 

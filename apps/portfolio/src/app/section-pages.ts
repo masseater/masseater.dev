@@ -2,13 +2,13 @@ import { page } from "@masseater.dev/plover";
 import type { PageMap } from "@masseater.dev/plover";
 import { Option } from "effect";
 
-import { techniqueOf } from "#/entities/technique/index.ts";
-import { HomePage } from "#/pages/home/index.ts";
-import { ProjectsPage } from "#/pages/projects/index.ts";
-import { SeikinIndexPage, seikinIndexSummary } from "#/pages/seikin-index/index.ts";
-import { TechniquePage, techniqueSummary } from "#/pages/seikin-technique/index.ts";
+import { HomePage } from "#/features/home/index.ts";
+import { ProjectsPage } from "#/features/projects/index.ts";
+import { SeikinIndexPage, seikinIndexSummary } from "#/features/seikin-index/index.ts";
+import { TechniquePage, techniqueSummary } from "#/features/seikin-technique/index.ts";
 import { sectionMeta, site } from "#/shared/config/index.ts";
 import type { AppRoute } from "#/shared/config/index.ts";
+import { techniqueOf } from "#/shared/technique/index.ts";
 
 import { NOT_FOUND_HEAD } from "./site-options.ts";
 

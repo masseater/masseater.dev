@@ -1,8 +1,8 @@
 use std::process::ExitCode;
 
-mod app;
-mod entities;
+mod cli;
+mod plugin;
 
 fn main() -> ExitCode {
-    app::run()
+    cli::run()
 }

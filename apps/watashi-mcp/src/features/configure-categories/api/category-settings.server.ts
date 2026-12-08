@@ -1,8 +1,8 @@
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
-import { listAccounts, userRules } from "#/entities/ledger/index.server.ts";
-import { BUILT_IN_RULES, CATEGORIES, CATEGORY_LABELS, flowOf } from "#/entities/ledger/index.ts";
-import type { Rule } from "#/entities/ledger/index.ts";
+import { listAccounts, userRules } from "#/shared/ledger/index.server.ts";
+import { BUILT_IN_RULES, CATEGORIES, CATEGORY_LABELS, flowOf } from "#/shared/ledger/index.ts";
+import type { Rule } from "#/shared/ledger/index.ts";
 
 const CATEGORY_LIST = pipe(
   CATEGORIES,

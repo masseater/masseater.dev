@@ -9,9 +9,9 @@ import {
 import type { Cursor, Extension, Registry } from "@earendil-works/pi-durable";
 import { Array as Arr, Effect, Number as Num, Option, Result, Schema, pipe } from "effect";
 
-import { AnalysisResult } from "#/entities/trait/index.ts";
-import type { AnalysisResultValue } from "#/entities/trait/index.ts";
 import { NUDGE, RECORD_TOOL, needsNudge } from "#/features/build-traits/model/analyst-nudge.ts";
+import { AnalysisResult } from "#/shared/trait/index.ts";
+import type { AnalysisResultValue } from "#/shared/trait/index.ts";
 
 export const TRAIT_MODEL = "@cf/thinkingmachines/inkling-2-small";
 

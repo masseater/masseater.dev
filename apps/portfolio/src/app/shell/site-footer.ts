@@ -1,8 +1,8 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Html } from "effect/ui/html";
 
+import { SocialLinkList } from "#/features/site-nav/index.ts";
 import { site } from "#/shared/config/index.ts";
-import { SocialLinkList } from "#/widgets/site-nav/index.ts";
 
 const FEED_LABEL = "RSS";
 

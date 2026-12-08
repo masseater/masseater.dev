@@ -8,9 +8,9 @@
     "#/*": "./src/*"
   },
   "exports": {
-    "./vite": "./src/app/vite.ts",
-    "./head": "./src/app/head.ts",
-    "./render": "./src/app/render.ts"
+    "./vite": "./src/vite.ts",
+    "./head": "./src/head.ts",
+    "./render": "./src/render.ts"
   },
   "dependencies": {
     "@fontsource/noto-sans-jp": "catalog:",

@@ -9,6 +9,7 @@ import {
 import type { McpServer } from "@modelcontextprotocol/server";
 import { pipe } from "effect";
 
+import type { ToolRun } from "#/shared/api/index.server.ts";
 import {
   MemoryReadOutput,
   MemoryReadToolInput,
@@ -16,8 +17,7 @@ import {
   MemoryWriteToolInput,
   ProfileInput,
   ProfileOutput,
-} from "#/entities/memory/index.ts";
-import type { ToolRun } from "#/shared/api/index.server.ts";
+} from "#/shared/memory/index.ts";
 
 import { readMemory } from "./memory-read.server.ts";
 import { reviseMemo, saveMemo } from "./memory-saved.server.ts";

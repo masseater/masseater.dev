@@ -1,9 +1,9 @@
 import type { Effect } from "effect";
 import { Option, pipe } from "effect";
 
-import type { LifeReadValue, Body } from "#/entities/life-record/index.ts";
 import type { StoreFailure } from "#/shared/api/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
+import type { LifeReadValue, Body } from "#/shared/life-record/index.ts";
 
 import { lifeDigest } from "./life-digest.server.ts";
 import { lifeRead } from "./life-read.server.ts";

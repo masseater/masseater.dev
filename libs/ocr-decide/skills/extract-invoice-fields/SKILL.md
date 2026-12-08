@@ -70,4 +70,4 @@ A field is `{ id, label, description }`.
 The description tells the model what the field is and what it is not.
 An example is "the total including tax, not the subtotal". Write it the same way for fields of your own.
 
-This skill describes [`src/app/index.ts`](../../src/app/index.ts), [`src/features/extract-fields`](../../src/features/extract-fields), [`src/entities/fragment`](../../src/entities/fragment) and [`src/shared/api`](../../src/shared/api).
+This skill describes [`src/index.ts`](../../src/index.ts), [`src/extract-fields`](../../src/extract-fields), [`src/fragment`](../../src/fragment) and [`src/api`](../../src/api).

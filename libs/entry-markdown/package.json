@@ -11,12 +11,12 @@
     "#/*": "./src/*"
   },
   "exports": {
-    "./vite": "./src/app/vite.ts",
-    "./effect-ui": "./src/app/effect-ui.ts",
-    "./effect-ui/jsx-runtime": "./src/app/effect-ui-jsx-runtime.ts",
-    "./remark-tree": "./src/app/remark-tree.ts",
-    "./body-store": "./src/app/body-store.ts",
-    "./git-date": "./src/app/git-date.ts",
+    "./vite": "./src/vite.ts",
+    "./effect-ui": "./src/effect-ui.ts",
+    "./effect-ui/jsx-runtime": "./src/effect-ui-jsx-runtime.ts",
+    "./remark-tree": "./src/remark-tree.ts",
+    "./body-store": "./src/body-store.ts",
+    "./git-date": "./src/git-date.ts",
     "./styles.css": "./src/styles.css"
   },
   "dependencies": {

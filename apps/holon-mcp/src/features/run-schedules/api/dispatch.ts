@@ -1,8 +1,8 @@
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { Array as Arr, Clock, Cron, Duration, Effect, Iterable, Option, pipe } from "effect";
 
-import { queueSlots } from "#/entities/claude-request/index.ts";
-import type { Dispatched, QueuedSlot, Services } from "#/entities/claude-request/index.ts";
+import { queueSlots } from "#/shared/claude-request/index.ts";
+import type { Dispatched, QueuedSlot, Services } from "#/shared/claude-request/index.ts";
 import { SCHEDULES } from "#/shared/config/index.ts";
 
 import { cronOf, requestOf } from "./schedules.ts";

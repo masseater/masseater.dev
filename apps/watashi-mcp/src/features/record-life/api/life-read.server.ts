@@ -1,7 +1,10 @@
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
-import { SCAN_LIMIT, findRecord, scanCapped } from "#/entities/life-record/index.server.ts";
-import type { RecordScan } from "#/entities/life-record/index.server.ts";
+import type { StoreFailure } from "#/shared/api/index.ts";
+import type { Database } from "#/shared/db/index.server.ts";
+import { termsOf } from "#/shared/db/index.server.ts";
+import { SCAN_LIMIT, findRecord, scanCapped } from "#/shared/life-record/index.server.ts";
+import type { RecordScan } from "#/shared/life-record/index.server.ts";
 import {
   lifeKeyOf,
   defaultOrder,
@@ -15,11 +18,8 @@ import {
   itemOf,
   dayBound,
   todayJst,
-} from "#/entities/life-record/index.ts";
-import type { Body, Entry, LifeReadValue } from "#/entities/life-record/index.ts";
-import type { StoreFailure } from "#/shared/api/index.ts";
-import type { Database } from "#/shared/db/index.server.ts";
-import { termsOf } from "#/shared/db/index.server.ts";
+} from "#/shared/life-record/index.ts";
+import type { Body, Entry, LifeReadValue } from "#/shared/life-record/index.ts";
 
 import { extrasOf } from "./life-read-extras.server.ts";
 

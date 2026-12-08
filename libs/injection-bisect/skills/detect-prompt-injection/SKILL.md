@@ -65,4 +65,4 @@ Pass `document.text` and `document.format` to `detect`, so the sentences are spl
 - Treating `clean` as proof. The model judges probability; keep the agent's own guardrails.
 - Calling `detect` on a whole mailbox at once. Read each message separately with the mbox or email reader, so a finding points at one message.
 
-This skill describes [`src/app/index.ts`](../../src/app/index.ts), [`src/features/detect-injection`](../../src/features/detect-injection), [`src/features/read-document`](../../src/features/read-document), [`src/entities/document`](../../src/entities/document) and [`README.md`](../../README.md).
+This skill describes [`src/index.ts`](../../src/index.ts), [`src/detect-injection`](../../src/detect-injection), [`src/read-document`](../../src/read-document), [`src/document`](../../src/document) and [`README.md`](../../README.md).

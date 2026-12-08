@@ -1,11 +1,11 @@
 import { page } from "@masseater.dev/plover";
 import type { PageMap } from "@masseater.dev/plover";
 
-import { listMetas } from "#/entities/catalog/index.ts";
-import { HomePage } from "#/pages/home/index.ts";
-import { SearchPage } from "#/pages/search/index.ts";
-import { TablesPage } from "#/pages/tables/index.ts";
-import { VideosPage } from "#/pages/videos/index.ts";
+import { HomePage } from "#/features/home/index.ts";
+import { SearchPage } from "#/features/search/index.ts";
+import { TablesPage } from "#/features/tables/index.ts";
+import { VideosPage } from "#/features/videos/index.ts";
+import { listMetas } from "#/shared/catalog-views/index.ts";
 import { SITE_DESCRIPTION, SITE_NAME } from "#/shared/config/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
 

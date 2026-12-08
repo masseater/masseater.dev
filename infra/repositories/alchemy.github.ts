@@ -18,8 +18,8 @@ import {
   targetsOf,
   unarchive,
   workflowFilesOf,
-} from "./src/features/manage-repositories/index.ts";
-import type { Plan, Profiles } from "./src/features/manage-repositories/index.ts";
+} from "./src/manage-repositories/index.ts";
+import type { Plan, Profiles } from "./src/manage-repositories/index.ts";
 
 const GITHUB_ACTIONS_APP_ID = 15_368;
 const REUSABLE_WORKFLOWS_REPOSITORY = "ecosystems";

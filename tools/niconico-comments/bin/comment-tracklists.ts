@@ -1,3 +1,3 @@
-import { runCommentTracklists } from "#/app/comment-tracklists-command.ts";
+import { runCommentTracklists } from "#/comment-tracklists-command.ts";
 
 runCommentTracklists();

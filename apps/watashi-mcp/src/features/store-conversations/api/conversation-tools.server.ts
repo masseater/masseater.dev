@@ -2,16 +2,16 @@ import { one, READ_ONLY, toolSchemaOf, registeredTool } from "@masseater.dev/mcp
 import type { McpServer } from "@modelcontextprotocol/server";
 import { Option, pipe } from "effect";
 
-import { readConversation, searchConversations } from "#/entities/conversation/index.server.ts";
-import type { ConversationObjects } from "#/entities/conversation/index.server.ts";
+import type { ToolRun } from "#/shared/api/index.server.ts";
+import { readConversation, searchConversations } from "#/shared/conversation/index.server.ts";
+import type { ConversationObjects } from "#/shared/conversation/index.server.ts";
 import {
   ConversationReadOutput,
   ConversationReadToolInput,
   ConversationSearchInput,
   ConversationSearchOutput,
   ownerRequestOf,
-} from "#/entities/conversation/index.ts";
-import type { ToolRun } from "#/shared/api/index.server.ts";
+} from "#/shared/conversation/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 
 export type Run = ToolRun<Database | ConversationObjects>;

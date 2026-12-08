@@ -2,14 +2,14 @@ import { makeD1 } from "@masseater.dev/d1-test";
 import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Effect, Layer } from "effect";
 
-import type { Gate } from "#/entities/api-token/index.server.ts";
-import { ConversationObjects } from "#/entities/conversation/index.server.ts";
-import type { ObjectStore } from "#/entities/conversation/index.server.ts";
-import { Embedder } from "#/entities/trait/index.server.ts";
 import { UploadMetrics } from "#/features/store-conversations/index.server.ts";
 import type { MetricsSink } from "#/features/store-conversations/index.server.ts";
+import type { Gate } from "#/shared/api-token/index.server.ts";
 import { services } from "#/shared/api/index.server.ts";
+import { ConversationObjects } from "#/shared/conversation/index.server.ts";
+import type { ObjectStore } from "#/shared/conversation/index.server.ts";
 import { Database, databaseOf } from "#/shared/db/index.server.ts";
+import { Embedder } from "#/shared/trait/index.server.ts";
 
 import type { WatashiServices } from "./layer.server.ts";
 

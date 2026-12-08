@@ -1,3 +1,3 @@
-import { runRun } from "#/app/run-command.ts";
+import { runRun } from "#/run-command.ts";
 
 runRun();

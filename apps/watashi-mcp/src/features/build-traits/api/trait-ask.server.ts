@@ -1,24 +1,24 @@
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
 
-import type { Embedder } from "#/entities/trait/index.server.ts";
-import { embedTexts, loadTraitVectors, loadTraits } from "#/entities/trait/index.server.ts";
+import type { Database } from "#/shared/db/index.server.ts";
+import type { StorageFailed } from "#/shared/db/index.ts";
+import type { Embedder } from "#/shared/trait/index.server.ts";
+import { embedTexts, loadTraitVectors, loadTraits } from "#/shared/trait/index.server.ts";
 import type {
   AnalystFailed,
   BatchSource,
   Candidates,
   Checked,
   TraitState,
-} from "#/entities/trait/index.ts";
+} from "#/shared/trait/index.ts";
 import {
   TraitAnalyst,
   checkObservations,
   knownTraits,
   candidatesOf,
   unionOf,
-} from "#/entities/trait/index.ts";
-import type { Database } from "#/shared/db/index.server.ts";
-import type { StorageFailed } from "#/shared/db/index.ts";
+} from "#/shared/trait/index.ts";
 
 export type Asked = Readonly<{ traits: readonly TraitState[]; checked: Checked }>;
 

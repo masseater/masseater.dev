@@ -13,7 +13,7 @@
     "#/*": "./src/*"
   },
   "exports": {
-    ".": "./src/app/index.ts"
+    ".": "./src/index.ts"
   },
   "dependencies": {
     "effect": "catalog:stack"

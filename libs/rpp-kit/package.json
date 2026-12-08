@@ -8,8 +8,8 @@
     "#/*": "./src/*"
   },
   "exports": {
-    ".": "./src/app/index.ts",
-    "./vite": "./src/app/vite.ts"
+    ".": "./src/index.ts",
+    "./vite": "./src/vite.ts"
   },
   "dependencies": {
     "@effect/platform-node": "catalog:",
@@ -29,7 +29,7 @@
       "dynamicConfig": false,
       "exec": [
         "node",
-        "src/app/mapper.ts"
+        "src/mapper.ts"
       ]
     }
   }

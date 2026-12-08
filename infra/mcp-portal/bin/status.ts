@@ -1,3 +1,3 @@
-import { runStatus } from "#/app/status-command.ts";
+import { runStatus } from "#/status-command.ts";
 
 runStatus();
