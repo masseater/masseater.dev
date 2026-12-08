@@ -73,7 +73,7 @@ interface Cursor {
 class LineBuilder {
   readonly #beats: Beat[] = [];
   readonly #phrases: number[] = [];
-  readonly #cursor: Cursor = { time: ZERO, previous: VOWEL.a, count: ZERO };
+  readonly #cursor: Cursor = { time: ZERO, previous: VOWEL.ah, count: ZERO };
 
   public constructor() {
     this.#phrases.push(this.#cursor.time);
@@ -100,7 +100,7 @@ class LineBuilder {
       return;
     }
     if (char === KANA.hum) {
-      this.#held(BEAT.hum, { vowel: VOWEL.u, volume: BEAT.humVolume });
+      this.#held(BEAT.hum, { vowel: VOWEL.oo, volume: BEAT.humVolume });
       return;
     }
     this.#pause(char);
