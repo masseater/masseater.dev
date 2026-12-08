@@ -1,4 +1,4 @@
 #!/usr/bin/env node
-import { runWebVitalsFlow } from "#/app/web-vitals-flow-command.ts";
+import { runWebVitalsFlow } from "#/web-vitals-flow-command.ts";
 
 runWebVitalsFlow();

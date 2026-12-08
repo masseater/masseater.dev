@@ -1,13 +1,13 @@
 import { page } from "@masseater.dev/plover";
 import type { PageMap } from "@masseater.dev/plover";
 
-import { CredentialsPage } from "#/pages/credentials/index.ts";
-import { HomePage } from "#/pages/home/index.ts";
-import { MoneyPage } from "#/pages/money/index.ts";
-import { SchedulePage } from "#/pages/schedule/index.ts";
-import { SchedulesPage } from "#/pages/schedules/index.ts";
-import { SearchPage } from "#/pages/search/index.ts";
-import { SlidesPage } from "#/pages/slides/index.ts";
+import { CredentialsPage } from "#/features/credentials/index.ts";
+import { HomePage } from "#/features/home/index.ts";
+import { MoneyPage } from "#/features/money/index.ts";
+import { SchedulePage } from "#/features/schedule/index.ts";
+import { SchedulesPage } from "#/features/schedules/index.ts";
+import { SearchPage } from "#/features/search/index.ts";
+import { SlidesPage } from "#/features/slides/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
 
 import { described } from "./page-head.ts";

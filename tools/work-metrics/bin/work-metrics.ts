@@ -1,8 +1,8 @@
 import { runMainWith } from "@r_masseater/masseater-utils/node-main";
 import { Command } from "effect/cli";
 
-import { cli } from "#/app/cli.ts";
-import { githubCredentials } from "#/shared/api/index.ts";
+import { githubCredentials } from "#/api/index.ts";
+import { cli } from "#/cli.ts";
 import pkg from "#package.json" with { type: "json" };
 
 cli.pipe(

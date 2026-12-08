@@ -49,4 +49,4 @@ A cloud session has no browser, so it cannot run `login`. Set `MCP_ACCESS_CLIENT
 Keep the service token in the environment's settings, never in a repository or a transcript.
 The hook sends nothing until `WATASHI_SEND_CONVERSATIONS=1` is set.
 
-This skill describes [`src/app`](../../src/app), [`hooks`](../../hooks), [`.claude-plugin`](../../.claude-plugin) and [`README.md`](../../README.md).
+This skill describes [`src/app`](../../src), [`hooks`](../../hooks), [`.claude-plugin`](../../.claude-plugin) and [`README.md`](../../README.md).

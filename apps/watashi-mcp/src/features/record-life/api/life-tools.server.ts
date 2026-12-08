@@ -9,6 +9,8 @@ import {
 import type { McpServer } from "@modelcontextprotocol/server";
 import { pipe } from "effect";
 
+import type { ToolRun } from "#/shared/api/index.server.ts";
+import type { Database } from "#/shared/db/index.server.ts";
 import {
   LifeRecallInput,
   LifeRecallOutput,
@@ -18,9 +20,7 @@ import {
   LifeTrendOutput,
   LifeWriteInput,
   LifeWriteOutput,
-} from "#/entities/life-record/index.ts";
-import type { ToolRun } from "#/shared/api/index.server.ts";
-import type { Database } from "#/shared/db/index.server.ts";
+} from "#/shared/life-record/index.ts";
 
 import { lifeDigest } from "./life-digest.server.ts";
 import { lifeRecall } from "./life-recall.server.ts";

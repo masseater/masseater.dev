@@ -8,7 +8,7 @@ export default defineConfig({
     lint: {
       overrides: [
         {
-          files: ["src/entities/document/model/code.ts"],
+          files: ["src/document/code.ts"],
           rules: { "import/no-namespace": ["error", { ignore: ["linguist-languages"] }] },
         },
       ],
@@ -22,7 +22,7 @@ export default defineConfig({
   },
   pack: [
     {
-      entry: ["src/app/index.ts"],
+      entry: ["src/index.ts"],
       platform: "neutral",
       sourcemap: true,
       publint: { strict: true },

@@ -1,12 +1,12 @@
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { Effect, Option } from "effect";
 
-import type { ConversationObjects } from "#/entities/conversation/index.server.ts";
-import type { Embedder } from "#/entities/trait/index.server.ts";
-import { saveTraits } from "#/entities/trait/index.server.ts";
-import type { AnalystFailed, TraitAnalyst, Collected } from "#/entities/trait/index.ts";
+import type { ConversationObjects } from "#/shared/conversation/index.server.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import type { StorageFailed } from "#/shared/db/index.ts";
+import type { Embedder } from "#/shared/trait/index.server.ts";
+import { saveTraits } from "#/shared/trait/index.server.ts";
+import type { AnalystFailed, TraitAnalyst, Collected } from "#/shared/trait/index.ts";
 
 import { askAbout } from "./trait-ask.server.ts";
 import { settle } from "./trait-settle.server.ts";

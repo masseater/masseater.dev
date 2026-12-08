@@ -1,11 +1,11 @@
 import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
 import { page, pages } from "@masseater.dev/plover";
 
-import { TEXT } from "#/entities/ranking/index.ts";
-import { ABOUT_TEXT, AboutPage } from "#/pages/about/index.ts";
-import { NotFoundPage } from "#/pages/not-found/index.ts";
-import { RankingPage } from "#/pages/ranking/index.ts";
+import { ABOUT_TEXT, AboutPage } from "#/features/about/index.ts";
+import { NotFoundPage } from "#/features/not-found/index.ts";
+import { RankingPage } from "#/features/ranking/index.ts";
 import { AppRoute, BASE_PATH } from "#/shared/config/index.ts";
+import { TEXT } from "#/shared/ranking/index.ts";
 
 /** @stability experimental */
 export const app = pages(AppRoute, {

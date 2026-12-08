@@ -1,7 +1,7 @@
 import { layout } from "@masseater.dev/plover";
 import { WikiLayout } from "@masseater.dev/sloppedia";
 
-import { articleTimes } from "#/pages/wiki/index.ts";
+import { articleTimes } from "#/features/wiki/index.ts";
 import { AppRoute } from "#/shared/config/index.ts";
 import { wiki } from "#/shared/wiki/index.ts";
 

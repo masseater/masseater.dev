@@ -12,8 +12,8 @@ import {
   pipe,
 } from "effect";
 
-import { lastScheduleRuns, scheduleRuns } from "#/entities/claude-request/index.ts";
-import type { QueuedRun, Services } from "#/entities/claude-request/index.ts";
+import { lastScheduleRuns, scheduleRuns } from "#/shared/claude-request/index.ts";
+import type { QueuedRun, Services } from "#/shared/claude-request/index.ts";
 import { SCHEDULES } from "#/shared/config/index.ts";
 
 import { cronOf, nextRun } from "./schedules.ts";

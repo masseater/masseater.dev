@@ -17,14 +17,12 @@ export default defineConfig({
     include: ["src/**/*.test.ts"],
     alias: [
       {
-        find: /^#\/shared\/remotes\/index\.ts$/u,
-        replacement: fileURLToPath(new URL("./src/shared/doubles/index.ts", import.meta.url)),
+        find: /^#\/remotes\/index\.ts$/u,
+        replacement: fileURLToPath(new URL("./src/doubles/index.ts", import.meta.url)),
       },
       {
         find: /^cloudflare:workers$/u,
-        replacement: fileURLToPath(
-          new URL("./src/shared/doubles/workers-env.double.ts", import.meta.url),
-        ),
+        replacement: fileURLToPath(new URL("./src/doubles/workers-env.double.ts", import.meta.url)),
       },
     ],
   },

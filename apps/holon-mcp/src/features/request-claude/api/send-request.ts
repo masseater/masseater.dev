@@ -1,8 +1,8 @@
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { Effect, Option } from "effect";
 
-import { enqueue, wakeIfDue } from "#/entities/claude-request/index.ts";
-import type { NewRequest, Services, Woken } from "#/entities/claude-request/index.ts";
+import { enqueue, wakeIfDue } from "#/shared/claude-request/index.ts";
+import type { NewRequest, Services, Woken } from "#/shared/claude-request/index.ts";
 
 export type Sent = Effect.Effect<Readonly<{ id: number; woke: Woken }>, UpstreamFailed, Services>;
 

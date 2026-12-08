@@ -15,7 +15,7 @@ import {
 import type { PlatformError } from "effect";
 import type { Plugin } from "vite-plus";
 
-import { summariesOf } from "#/entities/catalog/index.ts";
+import { summariesOf } from "#/shared/catalog-views/index.ts";
 import {
   PersonFile,
   SongFile,

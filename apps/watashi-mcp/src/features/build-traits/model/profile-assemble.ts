@@ -1,6 +1,6 @@
 import { Array as Arr, HashSet, Option, Record as Rec, String as Str, pipe } from "effect";
 
-import type { ProfileSection, ProfileTopic } from "#/entities/owner-profile/index.ts";
+import type { ProfileSection, ProfileTopic } from "#/shared/owner-profile/index.ts";
 
 import type {
   EditedSectionValue,

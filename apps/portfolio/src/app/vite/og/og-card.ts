@@ -5,9 +5,9 @@ import { Array as Arr, String as Str, pipe } from "effect";
 import { createElement } from "react";
 import type { ReactNode } from "react";
 
-import { categoryMeta } from "#/entities/entry/index.server.ts";
-import type { Category } from "#/entities/entry/index.server.ts";
 import { sectionMeta, sections, site } from "#/shared/config/index.ts";
+import { categoryMeta } from "#/shared/entry/index.server.ts";
+import type { Category } from "#/shared/entry/index.server.ts";
 
 const TITLE_LINES = 4;
 const TITLE_LINE_HEIGHT = 1.4;

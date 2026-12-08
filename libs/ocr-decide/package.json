@@ -32,7 +32,7 @@
     "#/*": "./src/*"
   },
   "exports": {
-    ".": "./src/app/index.ts",
+    ".": "./src/index.ts",
     "./package.json": "./package.json"
   },
   "dependencies": {

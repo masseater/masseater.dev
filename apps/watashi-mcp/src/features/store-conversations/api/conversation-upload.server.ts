@@ -3,14 +3,6 @@ import type { ChunkParams } from "@masseater.dev/watashi-protocol";
 import { Clock, Effect, Option, Schema, String as Str, pipe } from "effect";
 
 import {
-  ConversationObjects,
-  appendChunk,
-  chunkAt,
-  committedEnd,
-} from "#/entities/conversation/index.server.ts";
-import type { FileKey } from "#/entities/conversation/index.server.ts";
-import { fileKeyOf, paramsOf } from "#/entities/conversation/index.ts";
-import {
   BAD_REQUEST,
   CONFLICT,
   TOO_LARGE,
@@ -19,6 +11,14 @@ import {
   withStatus,
 } from "#/shared/api/index.ts";
 import type { Principal } from "#/shared/auth/index.server.ts";
+import {
+  ConversationObjects,
+  appendChunk,
+  chunkAt,
+  committedEnd,
+} from "#/shared/conversation/index.server.ts";
+import type { FileKey } from "#/shared/conversation/index.server.ts";
+import { fileKeyOf, paramsOf } from "#/shared/conversation/index.ts";
 import type { Database, WriteFailure } from "#/shared/db/index.server.ts";
 import { nowIso, query } from "#/shared/db/index.server.ts";
 

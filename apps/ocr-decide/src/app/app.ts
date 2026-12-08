@@ -6,9 +6,9 @@ import type { PageHead } from "@masseater.dev/plover";
 import { BROWSER_SOURCES } from "@r_masseater/ocr-decide";
 import type { Html } from "effect/ui/html";
 
-import { ExtractPage } from "#/pages/extract/index.ts";
-import { MeasurementsPage } from "#/pages/measurements/index.ts";
-import { OcrEnginesPage } from "#/pages/ocr-engines/index.ts";
+import { ExtractPage } from "#/features/extract/index.ts";
+import { MeasurementsPage } from "#/features/measurements/index.ts";
+import { OcrEnginesPage } from "#/features/ocr-engines/index.ts";
 import { AppRoute, BASE_PATH, COPY } from "#/shared/config/index.ts";
 
 const headOf = (title: string) => (): PageHead => ({ title, description: COPY.description });

@@ -64,8 +64,7 @@ Bind the login in the stack with `loginBindings`. It takes a D1 database migrate
 ```ts no-check
 const PLOVER_LOGIN_DB =
   yield * japanDatabase("Login", { migrations: loginMigrations, name: Option.none() });
-const login =
-  yield * loginBindings({ database: PLOVER_LOGIN_DB, from: "login@example.com", emails });
+const login = yield * loginBindings({ database: PLOVER_LOGIN_DB, from: sender, emails });
 return yield * website("Web", { domain: host, env: { ...login, ...others } });
 ```
 

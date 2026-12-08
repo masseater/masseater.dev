@@ -8,8 +8,8 @@
     "#/*": "./src/*"
   },
   "exports": {
-    ".": "./src/app/index.ts",
-    "./worklet": "./src/app/worklet.ts",
+    ".": "./src/index.ts",
+    "./worklet": "./src/worklet.ts",
     "./styles.css": "./src/styles.css"
   },
   "dependencies": {

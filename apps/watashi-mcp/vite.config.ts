@@ -18,7 +18,7 @@ export default defineConfig(() => ({
           files: ["src/**/*.{ts,tsx}"],
           excludeFiles: [
             "src/**/*-writer.server.ts",
-            "src/entities/ledger/**",
+            "src/shared/ledger/**",
             "src/features/{categorize,import-statements,report}/**",
           ],
           rules: { "msch-lint/db-writes-in-writers": "error" },

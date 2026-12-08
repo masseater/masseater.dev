@@ -4,7 +4,7 @@ import { createMcpHandler } from "@modelcontextprotocol/server";
 import { groupOf } from "@r_masseater/masseater-utils/text";
 import { Array as Arr, Boolean as Bool, Effect, Option, Schema, pipe } from "effect";
 
-import type { RequestBindings } from "#/entities/claude-request/index.ts";
+import type { RequestBindings } from "#/shared/claude-request/index.ts";
 
 import { registerTools } from "./tools.ts";
 

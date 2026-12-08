@@ -3,10 +3,10 @@ import { env } from "cloudflare:workers";
 import { Effect, Layer } from "effect";
 import { HttpRouter, HttpServerResponse } from "effect/http";
 
-import { entries, feedXml } from "#/entities/entry/index.ts";
-import { servedStars } from "#/features/star-songs/index.server.ts";
 import { site } from "#/shared/config/index.ts";
+import { entries, feedXml } from "#/shared/entry/index.ts";
 import { securityTxt } from "#/shared/lib/security-txt.ts";
+import { servedStars } from "#/shared/star-songs/index.server.ts";
 
 const feed = HttpRouter.add(
   "GET",

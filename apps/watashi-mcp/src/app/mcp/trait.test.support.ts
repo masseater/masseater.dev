@@ -1,12 +1,12 @@
 import { makeD1 } from "@masseater.dev/d1-test";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 
-import { ConversationObjects } from "#/entities/conversation/index.server.ts";
-import type { ObjectStore } from "#/entities/conversation/index.server.ts";
-import type { StoredObject } from "#/entities/conversation/index.test.support.ts";
-import { Embedder } from "#/entities/trait/index.server.ts";
-import type { Embed } from "#/entities/trait/index.test.support.ts";
+import { ConversationObjects } from "#/shared/conversation/index.server.ts";
+import type { ObjectStore } from "#/shared/conversation/index.server.ts";
+import type { StoredObject } from "#/shared/conversation/index.test.support.ts";
 import { Database, databaseOf } from "#/shared/db/index.server.ts";
+import { Embedder } from "#/shared/trait/index.server.ts";
+import type { Embed } from "#/shared/trait/index.test.support.ts";
 
 const testD1 = makeD1({
   migrations: new URL("../../../drizzle/", import.meta.url).href,

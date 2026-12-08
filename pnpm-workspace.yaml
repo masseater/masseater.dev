@@ -62,7 +62,7 @@ catalog:
   "@r_masseater/h56m": 0.6.2
   "@r_masseater/intent-book": 0.5.0
   "@r_masseater/masseater-utils": 0.20.1
-  "@r_masseater/msch": 0.154.1
+  "@r_masseater/msch": 0.160.2
   "@r_masseater/fumx": 0.1.2
   "@r_masseater/workers-otel": 0.2.0
   srvx: 1.0.8
@@ -315,6 +315,7 @@ patchedDependencies:
   "fallow-type-aware@3.54.0": patches/fallow-type-aware@3.54.0.patch # exit: npm:fallow-type-aware@>3.54.0
   "@alchemy.run/cloudflare@2.0.0-beta.88": patches/@alchemy.run__cloudflare@2.0.0-beta.88.patch # exit: npm:@alchemy.run/cloudflare@>2.0.0-beta.88
   "effect@4.2.1": patches/effect@4.2.1.patch # exit: npm:effect@>4.2.1
+  "@r_masseater/msch@0.160.2": patches/@r_masseater__msch@0.160.2.patch # exit: npm:@r_masseater/msch@>0.161.0
 minimumReleaseAgeExclude:
   - "@voidzero-dev/vite-plus-core@8.4.0"
   - "@voidzero-dev/vite-plus-darwin-arm64@1.9.0"

@@ -1,8 +1,10 @@
 import { Effect, Option, pipe } from "effect";
 
-import { findNewest, snapshotOf, succeedRecord } from "#/entities/life-record/index.server.ts";
-import type { LifeEntry, Notice, NewRecord, Writer } from "#/entities/life-record/index.server.ts";
-import type { ItemResult, Body } from "#/entities/life-record/index.ts";
+import type { Database } from "#/shared/db/index.server.ts";
+import type { StorageFailed } from "#/shared/db/index.ts";
+import { findNewest, snapshotOf, succeedRecord } from "#/shared/life-record/index.server.ts";
+import type { LifeEntry, Notice, NewRecord, Writer } from "#/shared/life-record/index.server.ts";
+import type { ItemResult, Body } from "#/shared/life-record/index.ts";
 import {
   NONE,
   SELF,
@@ -11,9 +13,7 @@ import {
   stringAt,
   textAt,
   todayJst,
-} from "#/entities/life-record/index.ts";
-import type { Database } from "#/shared/db/index.server.ts";
-import type { StorageFailed } from "#/shared/db/index.ts";
+} from "#/shared/life-record/index.ts";
 
 import { plainInsert } from "./life-create.server.ts";
 import type { Creator } from "./life-create.server.ts";

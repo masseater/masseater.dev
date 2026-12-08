@@ -1,10 +1,10 @@
 import { Effect, Match, Option } from "effect";
 
-import type { Body } from "#/entities/life-record/index.ts";
-import type { Writer } from "#/entities/memory/index.server.ts";
-import type { MemoryReviseValue, MemoryWriteToolValue } from "#/entities/memory/index.ts";
 import type { StoreFailure } from "#/shared/api/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
+import type { Body } from "#/shared/life-record/index.ts";
+import type { Writer } from "#/shared/memory/index.server.ts";
+import type { MemoryReviseValue, MemoryWriteToolValue } from "#/shared/memory/index.ts";
 
 import { readMemory } from "./memory-read.server.ts";
 import { unrestrictMemory, writeMemory } from "./memory-write.server.ts";

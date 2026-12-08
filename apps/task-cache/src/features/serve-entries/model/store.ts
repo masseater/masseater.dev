@@ -1,6 +1,6 @@
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
-import { blobIdOf, dropOverflow, save } from "#/entities/entry/index.ts";
+import { blobIdOf, dropOverflow, save } from "#/shared/entry/index.ts";
 import { digestOf, joined } from "#/shared/lib/bytes.ts";
 import { nowSeconds } from "#/shared/lib/clock.ts";
 import { decodeStored, encodeStoredReply } from "#/shared/lib/envelope.ts";

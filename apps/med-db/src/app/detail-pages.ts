@@ -1,9 +1,9 @@
 import { page } from "@masseater.dev/plover";
 import type { PageMap } from "@masseater.dev/plover";
 
-import { PersonPage } from "#/pages/person/index.ts";
-import { SongPage } from "#/pages/song/index.ts";
-import { VideoPage } from "#/pages/video/index.ts";
+import { PersonPage } from "#/features/person/index.ts";
+import { SongPage } from "#/features/song/index.ts";
+import { VideoPage } from "#/features/video/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
 
 import { numbered } from "./page-head.ts";

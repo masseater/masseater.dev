@@ -1,8 +1,8 @@
 import { Effect, Option } from "effect";
 
-import { entryOf, preloadBody } from "#/entities/entry/index.ts";
 import { AppRoute } from "#/shared/config/index.ts";
 import type { AppRouteValue } from "#/shared/config/index.ts";
+import { entryOf, preloadBody } from "#/shared/entry/index.ts";
 
 /** @stability experimental */
 export const preload = (route: AppRouteValue): Effect.Effect<void> =>

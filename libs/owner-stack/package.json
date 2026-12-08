@@ -8,7 +8,7 @@
     "#/*": "./src/*"
   },
   "exports": {
-    ".": "./src/features/reference-owner-stack/index.ts"
+    ".": "./src/reference-owner-stack/index.ts"
   },
   "dependencies": {
     "alchemy": "catalog:stack",

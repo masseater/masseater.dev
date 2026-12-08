@@ -1,12 +1,12 @@
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { Array as Arr, Clock, Effect, Option, String as Str, pipe } from "effect";
 
-import { saveTraitJa, loadTraitJa, loadTraits } from "#/entities/trait/index.server.ts";
-import { idOf, isActive, japaneseOf, TraitTranslator } from "#/entities/trait/index.ts";
-import type { JaRows, TraitState } from "#/entities/trait/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import { nowIso } from "#/shared/db/index.server.ts";
 import type { StorageFailed } from "#/shared/db/index.ts";
+import { saveTraitJa, loadTraitJa, loadTraits } from "#/shared/trait/index.server.ts";
+import { idOf, isActive, japaneseOf, TraitTranslator } from "#/shared/trait/index.ts";
+import type { JaRows, TraitState } from "#/shared/trait/index.ts";
 
 type Pending = Readonly<{ id: number; trait: TraitState }>;
 

@@ -1,8 +1,8 @@
 import { makeD1 } from "@masseater.dev/d1-test";
 import { Effect } from "effect";
 
-import { Embedder } from "#/entities/trait/index.server.ts";
 import { Database, databaseOf } from "#/shared/db/index.server.ts";
+import { Embedder } from "#/shared/trait/index.server.ts";
 
 const testD1 = makeD1({
   migrations: new URL("../../../drizzle/", import.meta.url).href,

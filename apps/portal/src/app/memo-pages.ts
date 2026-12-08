@@ -1,10 +1,10 @@
 import { page } from "@masseater.dev/plover";
 import type { PageMap } from "@masseater.dev/plover";
 
-import { MemoPage } from "#/pages/memo/index.ts";
-import { MemosPage } from "#/pages/memos/index.ts";
-import { RecordsPage } from "#/pages/records/index.ts";
-import { WeeksPage } from "#/pages/weeks/index.ts";
+import { MemoPage } from "#/features/memo/index.ts";
+import { MemosPage } from "#/features/memos/index.ts";
+import { RecordsPage } from "#/features/records/index.ts";
+import { WeeksPage } from "#/features/weeks/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
 
 import { described } from "./page-head.ts";

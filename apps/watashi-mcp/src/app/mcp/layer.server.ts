@@ -1,14 +1,14 @@
 import { Layer } from "effect";
 import type { Digest, SecureRandom } from "effect/crypto";
 
-import { ConversationObjects } from "#/entities/conversation/index.server.ts";
-import type { ObjectStore } from "#/entities/conversation/index.server.ts";
-import { Embedder, workersEmbedder } from "#/entities/trait/index.server.ts";
 import { UploadMetrics } from "#/features/store-conversations/index.server.ts";
 import type { MetricsSink } from "#/features/store-conversations/index.server.ts";
 import { runToolIn, services } from "#/shared/api/index.server.ts";
 import type { ToolRun } from "#/shared/api/index.server.ts";
+import { ConversationObjects } from "#/shared/conversation/index.server.ts";
+import type { ObjectStore } from "#/shared/conversation/index.server.ts";
 import { Database, databaseOf } from "#/shared/db/index.server.ts";
+import { Embedder, workersEmbedder } from "#/shared/trait/index.server.ts";
 
 export type WatashiBindings = Readonly<{
   DB: D1Database;

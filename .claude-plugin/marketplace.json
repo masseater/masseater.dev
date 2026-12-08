@@ -22,7 +22,7 @@
         "source": "npm",
         "package": "@r_masseater/watashi"
       },
-      "description": "CLI for watashi (watashi.masseater.dev). Sends Claude Code transcripts from a Stop hook after masking secrets locally with h56m, and signs in through Cloudflare Access."
+      "description": "CLI for watashi (watashi.masseater.dev). Sends Claude Code transcripts from a Stop hook after masking secrets locally with h56m, and manages login and API tokens."
     }
   ]
 }

@@ -1,0 +1,113 @@
+import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
+
+import { OWNER } from "#/credential/index.ts";
+import type {
+  GitHubRequestFailed,
+  PullRequest,
+  ChangedFile,
+} from "#/land-queued-pulls/model/index.ts";
+import { sharedVersions } from "#/land-queued-pulls/model/index.ts";
+
+import { PAGE_SIZE, github } from "./scope.ts";
+import type { Scope } from "./scope.ts";
+
+const COMPARE_FILE_LIMIT = 300;
+const SINGLE = 1;
+
+export type Stale = Readonly<{ scope: Scope; pull: PullRequest }>;
+
+export type Against = Stale & Readonly<{ against: string }>;
+
+const defaultChangesOf = ({
+  scope,
+  pull,
+  against,
+}: Against): Effect.Effect<readonly ChangedFile[], GitHubRequestFailed> =>
+  github(() =>
+    scope.client.rest.repos.compareCommitsWithBasehead({
+      owner: OWNER,
+      repo: scope.repo,
+      basehead: `${pull.head}...${against}`,
+      per_page: SINGLE,
+    }),
+  ).pipe(
+    Effect.map(({ data }) =>
+      pipe(
+        data.files ?? [],
+        Arr.map((file) => ({ filename: file.filename, patch: file.patch ?? "" })),
+      ),
+    ),
+  );
+
+const pullFilesOf = ({
+  scope,
+  pull,
+}: Stale): Effect.Effect<readonly string[], GitHubRequestFailed> =>
+  github(() =>
+    scope.client.paginate(scope.client.rest.pulls.listFiles, {
+      owner: OWNER,
+      repo: scope.repo,
+      pull_number: pull.number,
+      per_page: PAGE_SIZE,
+    }),
+  ).pipe(Effect.map(Arr.map(({ filename }) => filename)));
+
+const places = (shared: Arr.NonEmptyReadonlyArray<string>): string =>
+  pipe(
+    shared,
+    Arr.map((directory) => `\`/${directory}\``),
+    Arr.join(", "),
+  );
+
+const reasonOf = (
+  against: string,
+  changes: readonly ChangedFile[],
+  pullFiles: readonly string[],
+): Option.Option<string> =>
+  pipe(
+    sharedVersions({ defaultChanges: changes, pullFiles }),
+    Arr.match({
+      onEmpty: () => Option.none<string>(),
+      onNonEmpty: (shared) =>
+        Option.some(
+          `\`${against}\` changed the version of ${places(shared)}, which this pull request also changes`,
+        ),
+    }),
+  );
+
+const manifestsOf = (changes: readonly ChangedFile[]): readonly ChangedFile[] =>
+  pipe(
+    changes,
+    Arr.filter((file) => Str.endsWith("package.json")(file.filename)),
+  );
+
+const compared = (input: Against): Effect.Effect<Option.Option<string>, GitHubRequestFailed> =>
+  defaultChangesOf(input).pipe(
+    Effect.flatMap((changes) => {
+      if (changes.length >= COMPARE_FILE_LIMIT) {
+        return Effect.succeedSome(
+          `\`${input.against}\` changed ${String(COMPARE_FILE_LIMIT)} files or more since this branch left it`,
+        );
+      }
+      const manifests = manifestsOf(changes);
+      if (!Arr.isReadonlyArrayNonEmpty(manifests)) {
+        return Effect.succeedNone;
+      }
+      return pullFilesOf(input).pipe(
+        Effect.map((pullFiles) => reasonOf(input.against, manifests, pullFiles)),
+      );
+    }),
+  );
+
+export const stalenessAgainst = (input: Against): Effect.Effect<Option.Option<string>> =>
+  compared(input).pipe(
+    Effect.catchCause(() =>
+      Effect.logWarning("queue.compare_failed").pipe(
+        Effect.annotateLogs({ repo: input.scope.repo, pull: input.pull.number }),
+        Effect.as(Option.none<string>()),
+      ),
+    ),
+  );
+
+export const staleness = (input: Stale): Effect.Effect<Option.Option<string>> =>
+  stalenessAgainst({ ...input, against: input.scope.defaultBranch });

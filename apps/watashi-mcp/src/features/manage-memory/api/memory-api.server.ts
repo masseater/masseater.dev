@@ -1,12 +1,12 @@
 import { Clock, Effect, Match, Option, Result, Schema } from "effect";
 
-import { MemoryWriteInput } from "#/entities/memory/index.ts";
-import type { MemoryWriteValue } from "#/entities/memory/index.ts";
 import { describeFailure } from "#/shared/api/index.server.ts";
 import type { StoreFailure } from "#/shared/api/index.ts";
 import { BAD_REQUEST, json, storageFailed, withStatus } from "#/shared/api/index.ts";
 import type { Principal } from "#/shared/auth/index.server.ts";
 import type { Database } from "#/shared/db/index.server.ts";
+import { MemoryWriteInput } from "#/shared/memory/index.ts";
+import type { MemoryWriteValue } from "#/shared/memory/index.ts";
 
 import { writeMemory } from "./memory-write.server.ts";
 

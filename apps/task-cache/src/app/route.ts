@@ -1,9 +1,9 @@
 import { groupsOf } from "@r_masseater/masseater-utils/text";
 import { Effect, Option, pipe } from "effect";
 
-import type { BlobRef } from "#/entities/entry/index.ts";
 import type { Target } from "#/features/admit-caller/index.ts";
 import { Limits } from "#/shared/config/index.ts";
+import type { BlobRef } from "#/shared/entry/index.ts";
 
 const ROUTE =
   /^\/projects\/(?<namespace>[a-z0-9][a-z0-9._-]{0,62})\/(?:(?<plain>fetch|store)|blob\/(?<blob>[0-9]{1,15})-(?<key>[0-9a-f]{64}))$/u;

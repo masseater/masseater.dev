@@ -1,19 +1,22 @@
 import { Array as Arr, Effect, Option, Predicate, Record as Rec, Schema } from "effect";
 
+import type { StoreFailure } from "#/shared/api/index.ts";
+import type { Database } from "#/shared/db/index.server.ts";
+import { findRevision, nowIso } from "#/shared/db/index.server.ts";
 import {
   findRecord,
   vocabularyNotices,
   Snapshot,
   replaceRecord,
   snapshotOf,
-} from "#/entities/life-record/index.server.ts";
+} from "#/shared/life-record/index.server.ts";
 import type {
   LifeEntry,
   Notice,
   ValuesCheck,
   SnapshotValue,
   Writer,
-} from "#/entities/life-record/index.server.ts";
+} from "#/shared/life-record/index.server.ts";
 import {
   assumedNotices,
   invalid,
@@ -21,11 +24,8 @@ import {
   normalize,
   validateBody,
   refOf,
-} from "#/entities/life-record/index.ts";
-import type { ItemResult, ChangeValue, Body } from "#/entities/life-record/index.ts";
-import type { StoreFailure } from "#/shared/api/index.ts";
-import type { Database } from "#/shared/db/index.server.ts";
-import { findRevision, nowIso } from "#/shared/db/index.server.ts";
+} from "#/shared/life-record/index.ts";
+import type { ItemResult, ChangeValue, Body } from "#/shared/life-record/index.ts";
 
 export type ChangeFailure = Exclude<
   StoreFailure,

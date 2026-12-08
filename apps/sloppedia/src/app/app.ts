@@ -2,7 +2,6 @@ import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages
 import { page, pages } from "@masseater.dev/plover";
 import { Array as Arr, Effect } from "effect";
 
-import { articleSlugs, preloadBody } from "#/entities/article/index.ts";
 import {
   ArticlePage,
   CategoriesPage,
@@ -12,7 +11,8 @@ import {
   categoriesHead,
   mainHead,
   notFoundHead,
-} from "#/pages/wiki/index.ts";
+} from "#/features/wiki/index.ts";
+import { articleSlugs, preloadBody } from "#/shared/article/index.ts";
 import { AppRoute, BASE_PATH, site } from "#/shared/config/index.ts";
 
 import { WikiShell } from "./shell.ts";

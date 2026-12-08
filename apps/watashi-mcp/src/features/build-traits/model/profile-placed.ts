@@ -8,7 +8,7 @@ import {
   pipe,
 } from "effect";
 
-import type { ProfileLine } from "#/entities/owner-profile/index.ts";
+import type { ProfileLine } from "#/shared/owner-profile/index.ts";
 
 import type { ItemValue, Rule } from "./profile-outline.ts";
 import { ruleKey } from "./profile-rules.ts";

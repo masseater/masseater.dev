@@ -1,3 +1,3 @@
-import { runBuild } from "#/app/build-command.ts";
+import { runBuild } from "#/index.ts";
 
 runBuild();
