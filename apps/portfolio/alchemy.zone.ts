@@ -7,7 +7,7 @@ import { adopt } from "alchemy/AdoptPolicy";
 import { Effect, Layer, Record as Rec, pipe } from "effect";
 import type { ConfigError } from "effect/Config";
 
-import { APP_NAME, PREFIX } from "./src-name.ts";
+import { APP_NAME, PREFIX } from "./src/app-name.ts";
 import { DOMAIN, MOVED_HOSTS, MOVED_HOST_RULES } from "./src/config/index.ts";
 
 /** @hime5 portfolio.alchemy.zone.cloudflare-responses */
