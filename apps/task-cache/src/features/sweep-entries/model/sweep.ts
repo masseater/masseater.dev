@@ -1,5 +1,6 @@
 import { Array as Arr, Effect, pipe } from "effect";
 
+import { Limits, SECONDS_PER_DAY } from "#/shared/config/index.ts";
 import {
   REMOVED_AT_ONCE,
   oldest,
@@ -7,11 +8,10 @@ import {
   remove,
   sizeOf,
   storedBytes,
-} from "#/entities/entry/index.ts";
-import type { Sized } from "#/entities/entry/index.ts";
-import { forgetPastDays } from "#/entities/spending/index.ts";
-import { Limits, SECONDS_PER_DAY } from "#/shared/config/index.ts";
+} from "#/shared/entry/index.ts";
+import type { Sized } from "#/shared/entry/index.ts";
 import { nowSeconds } from "#/shared/lib/clock.ts";
+import { forgetPastDays } from "#/shared/spending/index.ts";
 
 const NOTHING = 0;
 const EXTRA_ROUNDS = 20;

@@ -1,4 +1,4 @@
 #!/usr/bin/env node
-import { runWorkersTraces } from "#/app/workers-traces-command.ts";
+import { runWorkersTraces } from "#/workers-traces-command.ts";
 
 runWorkersTraces();

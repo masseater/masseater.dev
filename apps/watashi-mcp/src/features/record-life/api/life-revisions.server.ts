@@ -1,12 +1,12 @@
 import { Effect, Schema, pipe } from "effect";
 
-import { findRecord, Snapshot } from "#/entities/life-record/index.server.ts";
-import type { IdKey } from "#/entities/life-record/index.server.ts";
-import { lifeKeyOf, timesOut, timeOut } from "#/entities/life-record/index.ts";
-import type { Body } from "#/entities/life-record/index.ts";
 import type { StoreFailure } from "#/shared/api/index.ts";
 import type { Database, HistoryEntry } from "#/shared/db/index.server.ts";
 import { listHistory } from "#/shared/db/index.server.ts";
+import { findRecord, Snapshot } from "#/shared/life-record/index.server.ts";
+import type { IdKey } from "#/shared/life-record/index.server.ts";
+import { lifeKeyOf, timesOut, timeOut } from "#/shared/life-record/index.ts";
+import type { Body } from "#/shared/life-record/index.ts";
 
 const HISTORY_LIMIT = 100;
 

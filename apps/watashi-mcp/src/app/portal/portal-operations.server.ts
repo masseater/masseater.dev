@@ -1,8 +1,6 @@
 import { PORTAL_ACTOR } from "@masseater.dev/portal-protocol";
 import { Effect } from "effect";
 
-import { LifeReadInput } from "#/entities/life-record/index.ts";
-import { MemoryReadInput, MemoryWriteInput } from "#/entities/memory/index.ts";
 import {
   profileDocument,
   readMemoryAsOwner,
@@ -11,6 +9,8 @@ import {
 import { routeLifeRead } from "#/features/record-life/index.server.ts";
 import type { ToolFailure } from "#/shared/api/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
+import { LifeReadInput } from "#/shared/life-record/index.ts";
+import { MemoryReadInput, MemoryWriteInput } from "#/shared/memory/index.ts";
 
 import { decoded } from "./portal-decode.ts";
 

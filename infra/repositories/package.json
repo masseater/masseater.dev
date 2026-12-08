@@ -8,10 +8,10 @@
     "#/*": "./src/*"
   },
   "exports": {
-    "./access-sites": "./src/app/access-sites.ts",
-    "./oauth-targets": "./src/app/oauth-targets.ts",
-    "./github-oidc": "./src/app/github-oidc.ts",
-    "./credential-broker": "./src/app/credential-broker.ts"
+    "./access-sites": "./src/access-sites.ts",
+    "./oauth-targets": "./src/oauth-targets.ts",
+    "./github-oidc": "./src/github-oidc.ts",
+    "./credential-broker": "./src/credential-broker.ts"
   },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",

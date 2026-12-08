@@ -1,19 +1,19 @@
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { Effect, Option } from "effect";
 
-import type { ConversationObjects } from "#/entities/conversation/index.server.ts";
-import { cursorOf } from "#/entities/trait/index.server.ts";
+import type { ConversationObjects } from "#/shared/conversation/index.server.ts";
+import type { Database } from "#/shared/db/index.server.ts";
+import { NOT_RETRACTED } from "#/shared/db/index.ts";
+import type { LifeRow, Memory, StorageFailed } from "#/shared/db/index.ts";
+import { cursorOf } from "#/shared/trait/index.server.ts";
 import {
   collect,
   rowPositionFrom,
   rowPositionText,
   settledBefore,
   GLOBAL,
-} from "#/entities/trait/index.ts";
-import type { Collected, BatchSource } from "#/entities/trait/index.ts";
-import type { Database } from "#/shared/db/index.server.ts";
-import { NOT_RETRACTED } from "#/shared/db/index.ts";
-import type { LifeRow, Memory, StorageFailed } from "#/shared/db/index.ts";
+} from "#/shared/trait/index.ts";
+import type { Collected, BatchSource } from "#/shared/trait/index.ts";
 
 import { collectConversations } from "./trait-conversations.server.ts";
 import { lifeAfter, memoriesAfter } from "./trait-source-store.server.ts";

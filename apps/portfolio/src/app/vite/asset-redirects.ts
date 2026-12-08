@@ -1,8 +1,8 @@
 import { Array as Arr, Effect, Order, String as Str, pipe } from "effect";
 import type { Plugin } from "vite-plus";
 
-import { categoryDirectory } from "#/entities/entry/index.server.ts";
 import { sectionPath } from "#/shared/config/index.ts";
+import { categoryDirectory } from "#/shared/entry/index.server.ts";
 
 const CLIENT_ENVIRONMENT = "client";
 

@@ -8,14 +8,14 @@
     "#/*": "./src/*"
   },
   "exports": {
-    ".": "./src/app/index.ts",
-    "./worklet": "./src/app/worklet.ts",
-    "./parts-worker": "./src/app/parts-worker.ts",
-    "./daw/*": "./src/shared/lib/daw/*.ts",
-    "./dsp/*": "./src/shared/lib/dsp/*.ts",
-    "./live/*": "./src/shared/lib/live/*.ts",
-    "./plugin/*": "./src/shared/lib/plugin/*.ts",
-    "./studio/*": "./src/shared/lib/studio/*.ts"
+    ".": "./src/index.ts",
+    "./worklet": "./src/worklet.ts",
+    "./parts-worker": "./src/parts-worker.ts",
+    "./daw": "./src/daw/index.ts",
+    "./dsp": "./src/dsp/index.ts",
+    "./live": "./src/live/index.ts",
+    "./plugin": "./src/plugin/index.ts",
+    "./studio": "./src/studio/index.ts"
   },
   "dependencies": {
     "@masseater.dev/daw-view": "workspace:*",

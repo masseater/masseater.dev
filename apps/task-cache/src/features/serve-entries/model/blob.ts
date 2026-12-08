@@ -1,9 +1,9 @@
 import { Effect, Option, pipe } from "effect";
 
-import { blobIdOf, blobOf, entryOf } from "#/entities/entry/index.ts";
-import type { BlobRef } from "#/entities/entry/index.ts";
-import { spendObjectReads } from "#/entities/spending/index.ts";
+import { blobIdOf, blobOf, entryOf } from "#/shared/entry/index.ts";
+import type { BlobRef } from "#/shared/entry/index.ts";
 import { STATUS, status, stream } from "#/shared/lib/responses.ts";
+import { spendObjectReads } from "#/shared/spending/index.ts";
 
 const ONCE = 1;
 

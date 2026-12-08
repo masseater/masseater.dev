@@ -1,6 +1,6 @@
 import { Array as Arr, Cron, DateTime, Option, Result, pipe } from "effect";
 
-import type { QueuedSlot } from "#/entities/claude-request/index.ts";
+import type { QueuedSlot } from "#/shared/claude-request/index.ts";
 import type { ScheduleDefinition } from "#/shared/config/index.ts";
 
 export type Schedule = ScheduleDefinition;

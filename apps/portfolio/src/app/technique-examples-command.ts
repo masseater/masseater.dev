@@ -26,7 +26,7 @@ import type {
 
 const ARTICLE = "content/slogs/video-vj-techniques.md";
 
-const OUTPUT = "src/entities/technique/model/generated/examples.json";
+const OUTPUT = "src/shared/technique/model/generated/examples.json";
 
 const WIKI = /\]\((?<url>https:\/\/(?<lang>en|ja)\.wikipedia\.org\/wiki\/[^)\s]+)\)/gu;
 

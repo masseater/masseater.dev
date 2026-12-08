@@ -1,0 +1,53 @@
+import { expect, layer } from "@effect/vitest";
+import { Effect, Option, Stream } from "effect";
+
+import { Write, applyWrites } from "./doc-write.ts";
+import type { Doc } from "./doc.ts";
+import { Store } from "./store.ts";
+
+const PATH = "projects/p/blocks";
+const SEEDS = [
+  { path: PATH, id: "a", data: { at: 0, bars: 4 } },
+  { path: "projects/other/blocks", id: "z", data: { at: 0, bars: 2 } },
+];
+
+const stored = Effect.gen(function* read() {
+  const store = yield* Store;
+  const head = yield* store.watch(PATH).pipe(Stream.runHead);
+  return Option.getOrElse(head, (): readonly Doc[] => []);
+});
+
+layer(Store.memory(SEEDS))("writes to the documents of a folder", (it) => {
+  it.effect("merges an update into the stored document and stamps what it adds", () =>
+    Effect.gen(function* body() {
+      const store = yield* Store;
+      const writes = [
+        Write.Update({ path: PATH, id: "a", data: { bars: 8 } }),
+        Write.Add({ path: PATH, prefix: "b", data: { at: 4 } }),
+      ];
+      const { ids } = yield* applyWrites({ store, writes });
+      const docs = yield* stored;
+
+      expect(ids).toStrictEqual(["a", expect.stringMatching(/^b/u)]);
+      expect(docs).toMatchObject([
+        { id: "a", data: { at: 0, bars: 8 } },
+        { data: { at: 4, created: "1970-01-01T00:00:00.000Z" } },
+      ]);
+    }),
+  );
+});
+
+layer(Store.memory(SEEDS))("a document that is set or removed", (it) => {
+  it.effect("is replaced whole, then gone", () =>
+    Effect.gen(function* body() {
+      const store = yield* Store;
+      yield* applyWrites({ store, writes: [Write.Set({ path: PATH, id: "a", data: { at: 2 } })] });
+      const replaced = yield* stored;
+      yield* applyWrites({ store, writes: [Write.Remove({ path: PATH, id: "a" })] });
+      const emptied = yield* stored;
+
+      expect(replaced).toStrictEqual([{ id: "a", data: { at: 2 } }]);
+      expect(emptied).toStrictEqual([]);
+    }),
+  );
+});

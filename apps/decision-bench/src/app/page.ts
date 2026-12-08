@@ -3,9 +3,9 @@ import type { PageHead } from "@masseater.dev/plover";
 import { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { LeaderboardPage } from "#/pages/leaderboard/index.ts";
-import { NOT_FOUND_TITLE, NotFoundPage } from "#/pages/not-found/index.ts";
-import { TaskPage, taskOf } from "#/pages/task/index.ts";
+import { LeaderboardPage } from "#/features/leaderboard/index.ts";
+import { NOT_FOUND_TITLE, NotFoundPage } from "#/features/not-found/index.ts";
+import { TaskPage, taskOf } from "#/features/task/index.ts";
 import { AppRoute, SITE_TITLE } from "#/shared/config/index.ts";
 import type { AppRouteType } from "#/shared/config/index.ts";
 

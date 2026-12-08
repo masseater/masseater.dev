@@ -1,5 +1,5 @@
-use crate::entities::rattle_params::RattleParams;
 use crate::shared::lib::Telemetry;
+use crate::shared::rattle_params::RattleParams;
 use egui::{
     Align2, Color32, CornerRadius, FontId, Margin, Pos2, Rect, Response, Role, Sense, Shape,
     Stroke, Vec2, WidgetInfo,

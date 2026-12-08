@@ -11,7 +11,7 @@ import type { LeafDirective } from "mdast-util-directive";
 import type { MdxJsxFlowElement } from "mdast-util-mdx-jsx";
 import type { Plugin } from "unified";
 
-import { FigureNameSchema } from "#/entities/entry/index.server.ts";
+import { FigureNameSchema } from "#/shared/entry/index.server.ts";
 
 const decodeFigureName = Schema.decodeUnknownOption(FigureNameSchema);
 

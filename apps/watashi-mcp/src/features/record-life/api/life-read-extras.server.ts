@@ -1,6 +1,8 @@
 import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
 
-import { loadStatsData, scanAll, readVocabulary } from "#/entities/life-record/index.server.ts";
+import type { Database } from "#/shared/db/index.server.ts";
+import type { LifeRecordName, StorageFailed } from "#/shared/db/index.ts";
+import { loadStatsData, scanAll, readVocabulary } from "#/shared/life-record/index.server.ts";
 import {
   peopleFilter,
   goalPeriods,
@@ -8,10 +10,8 @@ import {
   SELF,
   refOf,
   textAt,
-} from "#/entities/life-record/index.ts";
-import type { Entry, Body } from "#/entities/life-record/index.ts";
-import type { Database } from "#/shared/db/index.server.ts";
-import type { LifeRecordName, StorageFailed } from "#/shared/db/index.ts";
+} from "#/shared/life-record/index.ts";
+import type { Entry, Body } from "#/shared/life-record/index.ts";
 
 export type ExtrasInput = Readonly<{
   record: Option.Option<LifeRecordName>;

@@ -1,6 +1,8 @@
 import { Array as Arr, Effect, Option, Record as Rec, Result, pipe } from "effect";
 
-import { loadStatsData } from "#/entities/life-record/index.server.ts";
+import type { InvalidRecord, StoreFailure } from "#/shared/api/index.ts";
+import type { Database } from "#/shared/db/index.server.ts";
+import { loadStatsData } from "#/shared/life-record/index.server.ts";
 import {
   previousPeriod,
   invalid,
@@ -8,15 +10,8 @@ import {
   dayRangeOf,
   parseTime,
   storedOf,
-} from "#/entities/life-record/index.ts";
-import type {
-  Period,
-  LifeTrendValue,
-  MetricStats,
-  StatsData,
-} from "#/entities/life-record/index.ts";
-import type { InvalidRecord, StoreFailure } from "#/shared/api/index.ts";
-import type { Database } from "#/shared/db/index.server.ts";
+} from "#/shared/life-record/index.ts";
+import type { Period, LifeTrendValue, MetricStats, StatsData } from "#/shared/life-record/index.ts";
 
 const COUNT_PREFIX = "count:";
 

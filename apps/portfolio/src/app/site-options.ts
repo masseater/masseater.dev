@@ -3,9 +3,9 @@ import type { PageSources } from "@r_masseater/masseater-utils/security-headers"
 import { BACKDROP_STYLE_HASH } from "@r_masseater/masseater-utils/ui/backdrop-palette";
 import { Array as Arr, pipe } from "effect";
 
-import { categories, entries } from "#/entities/entry/index.ts";
-import { techniqueList } from "#/entities/technique/index.ts";
 import { AppRoute, site } from "#/shared/config/index.ts";
+import { categories, entries } from "#/shared/entry/index.ts";
+import { techniqueList } from "#/shared/technique/index.ts";
 
 /** @stability experimental */
 export const SITE: Site = {

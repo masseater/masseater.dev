@@ -4,7 +4,7 @@ import type { SyncDocument } from "@r_masseater/masseater-utils/yohaku-protocol/
 import { Array, Effect, Option, Schema, pipe } from "effect";
 import { beforeEach } from "vite-plus/test";
 
-import { DocumentsDb, documentsDbOf } from "#/entities/document/index.ts";
+import { DocumentsDb, documentsDbOf } from "#/shared/document/index.ts";
 import { database, resetDatabase } from "#/shared/lib/d1.test.support.ts";
 
 import { routed } from "./routes.ts";

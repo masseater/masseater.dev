@@ -1,13 +1,13 @@
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 
-import { saveProfile } from "#/entities/owner-profile/index.server.ts";
-import { renderUserMd } from "#/entities/owner-profile/index.ts";
-import type { ProfileLine, ProfileSection, ProfileTopic } from "#/entities/owner-profile/index.ts";
-import { TraitTranslator } from "#/entities/trait/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import { nowIso } from "#/shared/db/index.server.ts";
 import type { StorageFailed } from "#/shared/db/index.ts";
+import { saveProfile } from "#/shared/owner-profile/index.server.ts";
+import { renderUserMd } from "#/shared/owner-profile/index.ts";
+import type { ProfileLine, ProfileSection, ProfileTopic } from "#/shared/owner-profile/index.ts";
+import { TraitTranslator } from "#/shared/trait/index.ts";
 
 export type ProfileOutcome = "unchanged" | "written" | "rejected";
 

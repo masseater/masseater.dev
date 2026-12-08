@@ -2,14 +2,10 @@ import { TOKEN_SCOPES, TokenRequest } from "@masseater.dev/watashi-protocol";
 import type { TokenFields } from "@masseater.dev/watashi-protocol";
 import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 
-import {
-  listApiTokens,
-  createApiToken,
-  revokeApiToken,
-} from "#/entities/api-token/index.server.ts";
-import { hashApiToken, newApiToken } from "#/entities/api-token/index.ts";
-import { paramsOf } from "#/entities/conversation/index.ts";
+import { listApiTokens, createApiToken, revokeApiToken } from "#/shared/api-token/index.server.ts";
+import { hashApiToken, newApiToken } from "#/shared/api-token/index.ts";
 import { BAD_REQUEST, NOT_FOUND, json, withStatus } from "#/shared/api/index.ts";
+import { paramsOf } from "#/shared/conversation/index.ts";
 import { nowIso } from "#/shared/db/index.server.ts";
 
 const NONE_REVOKED = 0;

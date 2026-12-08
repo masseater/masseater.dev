@@ -2,7 +2,7 @@ import { pathSiteConfig } from "@masseater.dev/cloudflare-account/run-tasks";
 import { lapse } from "@r_masseater/masseater-utils/lapse";
 import { defineConfig, mergeConfig } from "vite-plus";
 
-import { GALLERY_DESCRIPTION, GALLERY_TITLE } from "./src/pages/gallery/model/title.ts";
+import { GALLERY_DESCRIPTION, GALLERY_TITLE } from "./src/features/gallery/model/title.ts";
 import { BASE_PATH } from "./src/shared/config/site-base-path.ts";
 
 export default mergeConfig(

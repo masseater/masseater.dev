@@ -14,7 +14,7 @@ import type { LeafDirective } from "mdast-util-directive";
 import { toString } from "mdast-util-to-string";
 
 import { remoteSizeOf } from "#/app/vite/markdown/image-sizes.ts";
-import type { CatalogExample, CatalogItem, ImageCredit } from "#/entities/technique/index.ts";
+import type { CatalogExample, CatalogItem, ImageCredit } from "#/shared/technique/index.ts";
 
 import { parsedMarkdown } from "./parse-markdown.ts";
 

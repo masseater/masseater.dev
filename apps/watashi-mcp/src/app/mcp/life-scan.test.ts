@@ -1,8 +1,8 @@
 import { expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, pipe } from "effect";
 
-import { SCAN_LIMIT } from "#/entities/life-record/index.server.ts";
 import { lifeRecall, routeLifeRead, writeLife } from "#/features/record-life/index.test.support.ts";
+import { SCAN_LIMIT } from "#/shared/life-record/index.server.ts";
 
 import { resetDatabase, provided, sql } from "./d1.test.support.ts";
 

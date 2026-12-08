@@ -4,9 +4,9 @@ import { Array as Arr, Cron, DateTime, Effect, Option, Schema, String as Str, pi
 import { TestClock } from "effect/testing";
 import { beforeEach } from "vite-plus/test";
 
-import { provideRequests } from "#/entities/claude-request/index.ts";
-import type { Services } from "#/entities/claude-request/index.ts";
 import { dispatchSchedules, scheduleDetail } from "#/features/run-schedules/index.ts";
+import { provideRequests } from "#/shared/claude-request/index.ts";
+import type { Services } from "#/shared/claude-request/index.ts";
 import { SCHEDULES } from "#/shared/config/index.ts";
 
 import { bindings, resetDatabase, toolValue } from "./tools.test.support.ts";

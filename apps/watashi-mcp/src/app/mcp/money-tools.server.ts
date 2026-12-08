@@ -9,24 +9,6 @@ import {
 import type { McpServer } from "@modelcontextprotocol/server";
 import { Effect, Match, Option, pipe } from "effect";
 
-import {
-  deleteRule,
-  recordBalance,
-  setCategory,
-  setRule,
-  upsertAccount,
-} from "#/entities/ledger/index.server.ts";
-import type { Failure, Services } from "#/entities/ledger/index.server.ts";
-import {
-  MoneyImportInput,
-  MoneyImportOutput,
-  MoneyReadInput,
-  MoneyReportInput,
-  MoneyReportOutput,
-  MoneySettingsInput,
-  MoneySettingsOutput,
-} from "#/entities/ledger/index.ts";
-import type { MoneyRead, MoneyReport, MoneySettings } from "#/entities/ledger/index.ts";
 import { settings } from "#/features/configure-categories/index.server.ts";
 import { importCsv } from "#/features/import-statements/index.server.ts";
 import {
@@ -38,6 +20,24 @@ import {
 } from "#/features/report-money/index.server.ts";
 import { tool } from "#/shared/api/index.server.ts";
 import type { ToolRun } from "#/shared/api/index.server.ts";
+import {
+  deleteRule,
+  recordBalance,
+  setCategory,
+  setRule,
+  upsertAccount,
+} from "#/shared/ledger/index.server.ts";
+import type { Failure, Services } from "#/shared/ledger/index.server.ts";
+import {
+  MoneyImportInput,
+  MoneyImportOutput,
+  MoneyReadInput,
+  MoneyReportInput,
+  MoneyReportOutput,
+  MoneySettingsInput,
+  MoneySettingsOutput,
+} from "#/shared/ledger/index.ts";
+import type { MoneyRead, MoneyReport, MoneySettings } from "#/shared/ledger/index.ts";
 
 type Run<Input> = (input: Input) => Effect.Effect<unknown, Failure, Services>;
 

@@ -5,7 +5,7 @@ import { Effect, Layer, Logger, Match } from "effect";
 
 import { watashiLayer } from "#/app/mcp/layer.server.ts";
 import { MONEY_READ } from "#/app/mcp/money-tools.server.ts";
-import type { Failure, Services } from "#/entities/ledger/index.server.ts";
+import type { Failure, Services } from "#/shared/ledger/index.server.ts";
 
 type Described = Readonly<{ errorTag: string; text: string }>;
 

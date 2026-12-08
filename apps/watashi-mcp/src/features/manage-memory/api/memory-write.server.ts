@@ -2,6 +2,12 @@ import { MemoView } from "@masseater.dev/watashi-protocol";
 import type { MemoViewValue } from "@masseater.dev/watashi-protocol";
 import { Array as Arr, Effect, Option, Schema } from "effect";
 
+import { InvalidRecord, MemoryNotFound, MemoryRestricted } from "#/shared/api/index.ts";
+import type { StoreFailure } from "#/shared/api/index.ts";
+import type { Database } from "#/shared/db/index.server.ts";
+import { encodeJson, findRevision, nowIso } from "#/shared/db/index.server.ts";
+import { NOT_RETRACTED, NO_GROUP } from "#/shared/db/index.ts";
+import type { Memory } from "#/shared/db/index.ts";
 import {
   findMemory,
   MemorySnapshot,
@@ -12,20 +18,14 @@ import {
   resultOf,
   save,
   snapshotOf,
-} from "#/entities/memory/index.server.ts";
+} from "#/shared/memory/index.server.ts";
 import type {
   MemoryResult,
   MemorySnapshotValue,
   Reach,
   Writer,
-} from "#/entities/memory/index.server.ts";
-import type { MemoryWriteValue } from "#/entities/memory/index.ts";
-import { InvalidRecord, MemoryNotFound, MemoryRestricted } from "#/shared/api/index.ts";
-import type { StoreFailure } from "#/shared/api/index.ts";
-import type { Database } from "#/shared/db/index.server.ts";
-import { encodeJson, findRevision, nowIso } from "#/shared/db/index.server.ts";
-import { NOT_RETRACTED, NO_GROUP } from "#/shared/db/index.ts";
-import type { Memory } from "#/shared/db/index.ts";
+} from "#/shared/memory/index.server.ts";
+import type { MemoryWriteValue } from "#/shared/memory/index.ts";
 
 const decodeSnapshot = Schema.decodeUnknownEffect(Schema.fromJsonString(MemorySnapshot));
 

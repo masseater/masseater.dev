@@ -2,10 +2,10 @@ import { page } from "@masseater.dev/plover";
 import type { PageMap } from "@masseater.dev/plover";
 import { Option } from "effect";
 
-import { categoryMeta, categoryOf, entryOf } from "#/entities/entry/index.ts";
-import { CollectionPage } from "#/pages/collection/index.ts";
-import { EntryPage } from "#/pages/entry/index.ts";
+import { CollectionPage } from "#/features/collection/index.ts";
+import { EntryPage } from "#/features/entry/index.ts";
 import type { AppRoute } from "#/shared/config/index.ts";
+import { categoryMeta, categoryOf, entryOf } from "#/shared/entry/index.ts";
 
 import { NOT_FOUND_HEAD } from "./site-options.ts";
 

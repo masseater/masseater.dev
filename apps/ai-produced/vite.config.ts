@@ -23,8 +23,8 @@ export default mergeConfig(
     msch: {
       fallow: {
         ignoreExports: [
-          { file: "src/entities/song/model/catalog/*/work.ts", exports: ["work"] },
-          { file: "src/entities/song/model/catalog/*/plugins/*.ts", exports: ["plugin"] },
+          { file: "src/shared/song/model/catalog/*/work.ts", exports: ["work"] },
+          { file: "src/shared/song/model/catalog/*/plugins/*.ts", exports: ["plugin"] },
         ],
       },
     },

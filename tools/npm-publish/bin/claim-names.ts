@@ -1,3 +1,3 @@
-import { runClaimNames } from "#/app/claim-names-command.ts";
+import { runClaimNames } from "#/claim-names-command.ts";
 
 runClaimNames();

@@ -3,10 +3,10 @@ import { run, runner } from "@r_masseater/masseater-utils/workers-tracing/effect
 import type { Run } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Effect, Layer, Logger } from "effect";
 
-import { ConversationObjects } from "#/entities/conversation/index.server.ts";
-import type { ObjectStore } from "#/entities/conversation/index.server.ts";
-import { Embedder, workersEmbedder } from "#/entities/trait/index.server.ts";
+import { ConversationObjects } from "#/shared/conversation/index.server.ts";
+import type { ObjectStore } from "#/shared/conversation/index.server.ts";
 import { Database, databaseOf } from "#/shared/db/index.server.ts";
+import { Embedder, workersEmbedder } from "#/shared/trait/index.server.ts";
 
 export type TraitBindings = Readonly<{ DB: D1Database; AI: Ai; CONVERSATIONS: ObjectStore }>;
 

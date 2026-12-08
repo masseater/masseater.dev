@@ -1,8 +1,8 @@
 import { expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
 
-import { profileTraits } from "#/entities/trait/index.server.ts";
 import { writeMemory } from "#/features/manage-memory/index.test.support.ts";
+import { profileTraits } from "#/shared/trait/index.server.ts";
 
 import {
   drain,

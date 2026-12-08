@@ -1,3 +1,3 @@
-import { runCloudflareTokens } from "#/app/cloudflare-tokens-command.ts";
+import { runCloudflareTokens } from "#/cloudflare-tokens-command.ts";
 
 runCloudflareTokens();

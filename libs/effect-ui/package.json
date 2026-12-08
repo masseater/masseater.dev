@@ -8,9 +8,9 @@
     "#/*": "./src/*"
   },
   "exports": {
-    ".": "./src/app/index.ts",
-    "./site.css": "./src/app/site.css",
-    "./sources.css": "./src/app/sources.css"
+    ".": "./src/index.ts",
+    "./site.css": "./src/site.css",
+    "./sources.css": "./src/sources.css"
   },
   "dependencies": {
     "@fontsource-variable/roboto-flex": "catalog:",

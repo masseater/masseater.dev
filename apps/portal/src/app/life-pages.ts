@@ -1,10 +1,10 @@
 import { page } from "@masseater.dev/plover";
 import type { PageMap } from "@masseater.dev/plover";
 
-import { ConversationPage } from "#/pages/conversation/index.ts";
-import { ConversationsPage } from "#/pages/conversations/index.ts";
-import { ProfilePage } from "#/pages/profile/index.ts";
-import { TimelinePage } from "#/pages/timeline/index.ts";
+import { ConversationPage } from "#/features/conversation/index.ts";
+import { ConversationsPage } from "#/features/conversations/index.ts";
+import { ProfilePage } from "#/features/profile/index.ts";
+import { TimelinePage } from "#/features/timeline/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
 
 import { described } from "./page-head.ts";

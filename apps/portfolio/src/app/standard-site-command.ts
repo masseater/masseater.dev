@@ -16,7 +16,7 @@ import {
 import type { PlatformError } from "effect/PlatformError";
 import { parse, stringify } from "yaml";
 
-import { Frontmatter } from "#/entities/entry/index.server.ts";
+import { Frontmatter } from "#/shared/entry/index.server.ts";
 
 const SOURCE_DIR = "content/slogs";
 

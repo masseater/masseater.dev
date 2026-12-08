@@ -16,8 +16,8 @@
     "#/*": "./src/*"
   },
   "exports": {
-    ".": "./src/app/index.ts",
-    "./schema": "./src/app/frontmatter.ts",
+    ".": "./src/index.ts",
+    "./schema": "./src/frontmatter.ts",
     "./styles.css": "./src/styles.css"
   },
   "dependencies": {

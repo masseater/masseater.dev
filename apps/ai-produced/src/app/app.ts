@@ -3,11 +3,11 @@ import { page, pages } from "@masseater.dev/plover";
 import type { PageHead } from "@masseater.dev/plover";
 import { Array as Arr, Option, pipe } from "effect";
 
-import { songOf, songs } from "#/entities/song/index.ts";
-import { NOT_FOUND_TITLE, NotFoundView } from "#/pages/not-found/index.ts";
-import { SongListPage } from "#/pages/song-list/index.ts";
-import { SongPage } from "#/pages/song/index.ts";
+import { NOT_FOUND_TITLE, NotFoundView } from "#/features/not-found/index.ts";
+import { SongListPage } from "#/features/song-list/index.ts";
+import { SongPage } from "#/features/song/index.ts";
 import { BASE_PATH, site } from "#/shared/config/index.ts";
+import { songOf, songs } from "#/shared/song/index.ts";
 
 import { AppRoute } from "./routes.ts";
 

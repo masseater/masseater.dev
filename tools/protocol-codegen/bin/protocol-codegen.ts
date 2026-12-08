@@ -1,3 +1,3 @@
-import { runProtocolCodegen } from "#/app/protocol-codegen-command.ts";
+import { runProtocolCodegen } from "#/protocol-codegen-command.ts";
 
 runProtocolCodegen();

@@ -1,3 +1,3 @@
-import { runInvoiceMeasure } from "#/app/invoice-measure-command.ts";
+import { runInvoiceMeasure } from "#/invoice-measure-command.ts";
 
 runInvoiceMeasure();

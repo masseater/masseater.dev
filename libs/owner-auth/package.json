@@ -8,9 +8,9 @@
     "#/*": "./src/*"
   },
   "exports": {
-    "./server": "./src/app/index.server.ts",
-    "./sources.css": "./src/app/sources.css",
-    "./ui": "./src/app/consent-screen.ts"
+    "./server": "./src/index.server.ts",
+    "./sources.css": "./src/sources.css",
+    "./ui": "./src/consent-screen.ts"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "catalog:",

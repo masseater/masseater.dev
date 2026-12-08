@@ -3,13 +3,13 @@ import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 import { TestClock } from "effect/testing";
 import { beforeEach } from "vite-plus/test";
 
-import type { QueuedSlot } from "#/entities/claude-request/index.ts";
+import type { QueuedSlot } from "#/shared/claude-request/index.ts";
 import {
   lastScheduleRuns,
   provideRequests,
   queueSlots,
   scheduleRuns,
-} from "#/entities/claude-request/index.ts";
+} from "#/shared/claude-request/index.ts";
 
 import { bindings, resetDatabase, value, wakes } from "./tools.test.support.ts";
 

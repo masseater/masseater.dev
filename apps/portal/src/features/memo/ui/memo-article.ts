@@ -1,0 +1,214 @@
+import { Button } from "@masseater.dev/effect-ui";
+import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Array as Arr, Option, pipe } from "effect";
+import type { Html } from "effect/ui/html";
+
+import { shownTime } from "#/shared/model/index.ts";
+import { Row, RowList, Section, TagList } from "#/shared/ui/index.ts";
+import { ChangeMemo, RetractedNote } from "#/shared/watashi/index.ts";
+import type { MemoValue, RevisionValue } from "#/shared/watashi/index.ts";
+
+import { MemoMessage } from "./memo-message.ts";
+import type { MemoMessageValue } from "./memo-message.ts";
+
+type Entries = readonly (readonly [string, string])[];
+
+const TEXT = {
+  description: "説明",
+  content: "本文",
+  save: "保存",
+  reason: "取り消す理由",
+  retract: "取り消す",
+  restore: "この版に戻す",
+  history: "履歴",
+  shown: "本文",
+} as const;
+
+const FIELD =
+  "border-input focus-visible:ring-ring w-full rounded-md border bg-white px-3 py-2 outline-hidden focus-visible:ring-2";
+
+const entryOf = (entries: Entries, name: string): string =>
+  pipe(
+    Arr.findFirst(entries, ([key]) => key === name),
+    Option.map(([, value]) => value),
+    Option.getOrElse(() => ""),
+  );
+
+const FailedNote = (
+  html: Html.H<MemoMessageValue>,
+  failure: Option.Option<string>,
+): HtmlElement<MemoMessageValue, "p"> | null =>
+  pipe(
+    failure,
+    Option.map((text) =>
+      html.p.class("text-destructive text-sm").attr("role", "alert").children(text),
+    ),
+    Option.getOrNull,
+  );
+
+const Editor = ({
+  html,
+  memo,
+  failure,
+}: Readonly<{
+  html: Html.H<MemoMessageValue>;
+  memo: MemoValue;
+  failure: Option.Option<string>;
+}>): HtmlElement<MemoMessageValue, "form"> =>
+  html.form
+    .key(memo.content)
+    .class("flex flex-col gap-4")
+    .on("submit", ({ entries }) =>
+      MemoMessage.SubmittedMemoForm({
+        description: entryOf(entries, "description"),
+        content: entryOf(entries, "content"),
+      }),
+    )
+    .children(
+      html.input
+        .class(FIELD, "text-sm")
+        .attrs({ "aria-label": TEXT.description, name: "description", required: "" })
+        .value(memo.description),
+      html.textarea
+        .class(FIELD, "field-sizing-content min-h-60 font-mono text-sm leading-relaxed")
+        .attrs({ "aria-label": TEXT.content, name: "content", required: "" })
+        .value(memo.content),
+      FailedNote(html, failure),
+      Button({ html })
+        .class("self-end")
+        .attr("type", "submit")
+        .disabled(html.isRunning(ChangeMemo))
+        .children(TEXT.save),
+    );
+
+const RetractForm = (html: Html.H<MemoMessageValue>): HtmlElement<MemoMessageValue, "form"> =>
+  html.form
+    .class("flex items-center gap-2")
+    .on("submit", ({ entries }) =>
+      MemoMessage.SubmittedRetractForm({ reason: entryOf(entries, "reason") }),
+    )
+    .children(
+      html.input
+        .class(
+          "border-input focus-visible:ring-ring h-10 min-w-0 flex-1 rounded-md border bg-white px-3 text-sm outline-hidden focus-visible:ring-2",
+        )
+        .attrs({
+          "aria-label": TEXT.reason,
+          name: "reason",
+          placeholder: TEXT.reason,
+          required: "",
+        }),
+      Button({ html, variant: "destructive" })
+        .attr("type", "submit")
+        .disabled(html.isRunning(ChangeMemo))
+        .children(TEXT.retract),
+    );
+
+const Retract = ({
+  html,
+  memo,
+}: Readonly<{ html: Html.H<MemoMessageValue>; memo: MemoValue }>): HtmlElement<
+  MemoMessageValue,
+  "form"
+> | null =>
+  pipe(
+    Option.liftPredicate(html, () => Option.isNone(Option.fromUndefinedOr(memo.retracted))),
+    Option.map(RetractForm),
+    Option.getOrNull,
+  );
+
+const leadOf = (revision: RevisionValue): string =>
+  `${shownTime(revision.at)} r${String(revision.rev)} ${revision.op} ${revision.actor}`;
+
+const RevisionRow = ({
+  html,
+  revision,
+}: Readonly<{ html: Html.H<MemoMessageValue>; revision: RevisionValue }>): HtmlElement<
+  MemoMessageValue,
+  "li"
+> =>
+  Row({
+    html,
+    lead: leadOf(revision),
+    children: [
+      html.p.class("text-muted-foreground text-sm").children(revision.body.description ?? ""),
+      html.details.children(
+        html.summary.class("text-muted-foreground cursor-pointer text-xs").children(TEXT.shown),
+        html.pre
+          .class("text-foreground mt-2 text-xs leading-relaxed break-words whitespace-pre-wrap")
+          .children(revision.body.content ?? ""),
+      ),
+      Button({
+        html,
+        variant: "outline",
+        size: "sm",
+        onPress: MemoMessage.ClickedRestore({ rev: revision.rev }),
+      })
+        .class("self-start")
+        .attr("type", "button")
+        .disabled(html.isRunning(ChangeMemo))
+        .children(TEXT.restore),
+    ],
+  }).key(String(revision.rev));
+
+const MemoHeader = ({
+  html,
+  memo,
+}: Readonly<{ html: Html.H<MemoMessageValue>; memo: MemoValue }>): HtmlElement<
+  MemoMessageValue,
+  "header"
+> => {
+  const project = html.p.class("text-muted-foreground text-xs").children(memo.project);
+  const title = html.h1.class("text-std-24B-150 break-words").children(memo.name);
+  return html.header
+    .class("flex flex-col gap-2")
+    .children(
+      project,
+      title,
+      TagList({ html, tags: memo.evidence }),
+      RetractedNote({ html, memo }),
+    );
+};
+
+const revisionRows = ({
+  html,
+  revisions,
+}: Readonly<{
+  html: Html.H<MemoMessageValue>;
+  revisions: readonly RevisionValue[];
+}>): readonly HtmlElement<MemoMessageValue, "li">[] =>
+  pipe(
+    revisions,
+    Arr.map((revision) => RevisionRow({ html, revision })),
+  );
+
+/** @stability experimental */
+export const MemoArticle = ({
+  html,
+  memo,
+  revisions,
+  failure,
+}: Readonly<{
+  html: Html.H<MemoMessageValue>;
+  memo: MemoValue;
+  revisions: readonly RevisionValue[];
+  failure: Option.Option<string>;
+}>): HtmlElement<MemoMessageValue, "div"> => {
+  const history = RowList({ html, label: TEXT.history }).children(
+    revisionRows({ html, revisions }),
+  );
+  return html.div.class("grid items-start gap-5 xl:grid-cols-3").children(
+    html.article
+      .class("bg-card flex min-w-0 flex-col gap-6 rounded-xl border p-5 sm:p-6 xl:col-span-2")
+      .children(
+        MemoHeader({ html, memo }),
+        Editor({ html, memo, failure }),
+        Retract({ html, memo }),
+      ),
+    Section({
+      html,
+      title: TEXT.history,
+      children: [history],
+    }),
+  );
+};

@@ -1,9 +1,9 @@
 import { Array as Arr, Option, Record as Rec, Schema, pipe } from "effect";
 import { UiSchema } from "effect/ui";
 
-import { Scope } from "#/features/filter-models/index.ts";
-import { Sort, SortTables, nextSort } from "#/features/sort-table/index.ts";
-import type { SortState } from "#/features/sort-table/index.ts";
+import { Scope } from "#/shared/filter-models/index.ts";
+import { Sort, SortTables, nextSort } from "#/shared/sort-table/index.ts";
+import type { SortState } from "#/shared/sort-table/index.ts";
 
 const Hovered = Schema.Struct({ chart: Schema.String, key: Schema.String });
 

@@ -9,9 +9,9 @@
   },
   "exports": {
     "./summary": "./summary.json",
-    "./schema": "./src/entities/summary/index.ts",
+    "./schema": "./src/summary/index.ts",
     "./ja-bench": "./ja-bench.json",
-    "./ja-bench-schema": "./src/entities/ja-bench/index.ts"
+    "./ja-bench-schema": "./src/ja-bench/index.ts"
   },
   "dependencies": {
     "@r_masseater/ocr-decide": "workspace:*",

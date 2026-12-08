@@ -2,6 +2,6 @@
 import { runMain } from "@r_masseater/masseater-utils/node-main";
 import { Effect } from "effect";
 
-import { lap } from "#/app/lap.ts";
+import { lap } from "#/lap.ts";
 
 lap.pipe(Effect.scoped, runMain("lap"));

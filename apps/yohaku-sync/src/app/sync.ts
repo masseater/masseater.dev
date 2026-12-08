@@ -1,8 +1,8 @@
 import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Effect, Logger } from "effect";
 
-import { DocumentsDb, documentsDbOf } from "#/entities/document/index.ts";
 import type { AppEnv } from "#/shared/config/index.ts";
+import { DocumentsDb, documentsDbOf } from "#/shared/document/index.ts";
 
 import { routed } from "./routes.ts";
 

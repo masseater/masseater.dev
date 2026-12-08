@@ -1,10 +1,10 @@
 import { Array as Arr, Effect, String as Str, pipe } from "effect";
 
-import { checkEventValues } from "#/entities/life-record/index.server.ts";
-import type { Notice, ValuesCheck, Writer } from "#/entities/life-record/index.server.ts";
-import type { ItemResult, ChangeValue, WriteItemValue } from "#/entities/life-record/index.ts";
 import type { StoreFailure } from "#/shared/api/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
+import { checkEventValues } from "#/shared/life-record/index.server.ts";
+import type { Notice, ValuesCheck, Writer } from "#/shared/life-record/index.server.ts";
+import type { ItemResult, ChangeValue, WriteItemValue } from "#/shared/life-record/index.ts";
 
 import { changeItem, checkChange } from "./life-change.server.ts";
 import {

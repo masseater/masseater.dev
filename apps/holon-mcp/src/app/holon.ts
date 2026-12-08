@@ -3,9 +3,9 @@ import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Effect, Logger } from "effect";
 
 import { serveMcp } from "#/app/mcp/index.ts";
-import { provideRequests } from "#/entities/claude-request/index.ts";
-import type { RequestBindings } from "#/entities/claude-request/index.ts";
 import { dispatchSchedules } from "#/features/run-schedules/index.ts";
+import { provideRequests } from "#/shared/claude-request/index.ts";
+import type { RequestBindings } from "#/shared/claude-request/index.ts";
 import { MCP_PATH } from "#/shared/config/index.ts";
 import type { AppEnv } from "#/shared/config/index.ts";
 
