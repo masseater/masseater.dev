@@ -4,6 +4,7 @@
   "private": true,
   "description": "Types and tags exposure-check, the credential broker, holon-mcp and the stacks use to exchange found exposures, requests to Claude and public declarations of buckets and repositories, and the one service token policy that Access allows.",
   "type": "module",
+  "sideEffects": false,
   "imports": {
     "#/*": "./src/*"
   },

@@ -122,12 +122,28 @@ const record = (
   );
 };
 
-const clientOf = (ref: Ref.Ref<State>): HttpClient.HttpClient =>
+/** @hime5 watashi.fake-watashi.test.support.objects */
+const OBJECTS = "/objects/";
+
+const objectIn =
+  (objects: Objects) =>
+  (path: string): Response =>
+    pipe(
+      Option.liftPredicate(path, Str.includes(OBJECTS)),
+      Option.flatMap((matched) => Arr.last(Str.split(OBJECTS)(matched))),
+      Option.flatMap((key) => Rec.get(objects, key)),
+      Option.match({
+        onNone: () => new Response("not found", { status: NOT_FOUND }),
+        onSome: (text) => new Response(text),
+      }),
+    );
+
+const clientOf = (ref: Ref.Ref<State>, objects: Objects): HttpClient.HttpClient =>
   HttpClient.make((request) =>
     record(ref, request).pipe(
       Effect.flatMap((path) => {
         if (path !== CONVERSATIONS_PATH) {
-          return Effect.succeed(new Response("not found", { status: NOT_FOUND }));
+          return Effect.succeed(objectIn(objects)(path));
         }
         return respond(ref, request);
       }),
@@ -136,7 +152,10 @@ const clientOf = (ref: Ref.Ref<State>): HttpClient.HttpClient =>
   );
 
 /** @internal */
-export const fakeWatashi = (): FakeWatashi => {
+export type Objects = Readonly<Record<string, string>>;
+
+/** @internal */
+export const fakeWatashi = (objects: Objects = {}): FakeWatashi => {
   const ref = Ref.makeUnsafe<State>({ requests: [], chunks: {}, conflictNext: false });
   const now = (): State => Ref.getUnsafe(ref);
   const chunksOf = (key: string): readonly Stored[] => chunksIn(now())(key);
@@ -145,7 +164,7 @@ export const fakeWatashi = (): FakeWatashi => {
     (name: string): Option.Option<string> =>
       Arr.head(chunksOf(key)).pipe(Option.flatMap((chunk) => Rec.get(chunk.query, name)));
   return {
-    client: clientOf(ref),
+    client: clientOf(ref, objects),
     count: (method) =>
       pipe(
         now().requests,

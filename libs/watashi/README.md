@@ -36,6 +36,9 @@ npx @r_masseater/watashi mask < transcript.jsonl
 
 A cloud session has no browser. There, set `MCP_ACCESS_CLIENT_ID` and
 `MCP_ACCESS_CLIENT_SECRET` to an Access service token that watashi admits.
+Without them and without a login, the CLI reads that service token from the
+`masseater-dev-agent-credentials` R2 bucket with `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID`.
 
 ## License
 

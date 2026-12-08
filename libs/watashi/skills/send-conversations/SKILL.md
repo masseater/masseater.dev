@@ -31,7 +31,7 @@ When h56m cannot load or a finding survives masking, the CLI refuses to send, so
 
 ## Cloud sessions
 
-A cloud session has no browser, so it cannot run `login`. Set `MCP_ACCESS_CLIENT_ID` and `MCP_ACCESS_CLIENT_SECRET` in the cloud environment to the agent service token shown on portal.masseater.dev/credentials. The CLI then sends them as `CF-Access-Client-Id` and `CF-Access-Client-Secret` instead of the login.
+A cloud session has no browser, so it cannot run `login`. Without `MCP_ACCESS_CLIENT_ID`, `MCP_ACCESS_CLIENT_SECRET` and a login, the CLI reads the agent service token from the `masseater-dev-agent-credentials` R2 bucket through the Cloudflare API with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, which the owner's cloud environment already has. It sends the token as `CF-Access-Client-Id` and `CF-Access-Client-Secret` instead of the login.
 
 ## Commands
 
@@ -46,7 +46,7 @@ A cloud session has no browser, so it cannot run `login`. Set `MCP_ACCESS_CLIENT
 
 ## Common mistakes
 
-Keep the service token in the environment's settings, never in a repository or a transcript.
+Keep the service token out of repositories and transcripts. The cloud environment needs no `MCP_ACCESS_*` variables.
 The hook sends nothing until `WATASHI_SEND_CONVERSATIONS=1` is set.
 
 This skill describes [`src/app`](../../src), [`hooks`](../../hooks), [`.claude-plugin`](../../.claude-plugin) and [`README.md`](../../README.md).
