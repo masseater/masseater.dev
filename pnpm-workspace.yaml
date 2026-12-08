@@ -60,7 +60,6 @@ catalog:
   "@modelcontextprotocol/server": 2.4.0
   "@r_masseater/h56m": 0.6.2
   "@r_masseater/intent-book": 0.5.2
-  "@r_masseater/masseater-utils": 0.20.1
   "@r_masseater/node-repo": 0.2.0
   "@r_masseater/react-ui": 0.1.0
   "@r_masseater/workers-otel": 0.2.0
@@ -241,8 +240,6 @@ permissions:
   "@r_masseater/intent-book":
     skills: true
   "@r_masseater/kogane":
-    skills: true
-  "@r_masseater/masseater-utils":
     skills: true
   "@r_masseater/msch":
     skills: true
