@@ -49,6 +49,7 @@ export const stopHook = defineHook({
   entry: import.meta.url,
   on: { Stop: {} },
   command: ["dist/main.mjs", "hook", "stop"],
+  node: ["--use-env-proxy"],
   async: true,
   run: (input) =>
     Effect.gen(function* sendOnStop() {
