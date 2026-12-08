@@ -16,12 +16,12 @@ const stepOf = (phase: Phase, item: LogItem): Step =>
   );
 
 /** @hime5 monkey-test.observation-log.starting-phase */
-const STARTING_PHASE = "load" satisfies Phase;
+const STARTING_PHASE: Phase = "load";
 
 export const observationsOf = (items: readonly LogItem[]): readonly Observation[] =>
   pipe(
     items,
-    Arr.mapAccum(STARTING_PHASE, (phase, item) => stepOf(phase, item)),
+    Arr.mapAccum(STARTING_PHASE, stepOf),
     ([, steps]) => steps,
     Arr.flatMap((step) => Option.toArray(step)),
   );
