@@ -112,7 +112,20 @@ const repository = await repositoryConfig({
       "coverage-gaps": "off",
     },
   },
-  comments: { allow: ["(?:note|pass|text|glyphs|dispatch):", "> statement-breakpoint"] },
+  comments: {
+    allow: [
+      {
+        files: ["**/*.{frag,glsl,wgsl}"],
+        after: "",
+        text: "// (?:note|pass|text|glyphs|dispatch):.*",
+      },
+      {
+        files: ["apps/*/drizzle/**/*.sql", "apps/*/migrations/**/*.sql"],
+        after: ".*",
+        text: "--> statement-breakpoint",
+      },
+    ],
+  },
   textlint: {
     properNouns: [
       "個人情報保護法",

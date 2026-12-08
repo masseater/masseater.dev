@@ -8,5 +8,3 @@ export const MemoDetailSchema = Schema.Struct({
   memo: Schema.Array(Memo),
   revisions: Revisions.fields.revisions,
 });
-
-/** @stability experimental */

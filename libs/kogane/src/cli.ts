@@ -46,8 +46,7 @@ const indexCommand = Command.make(
     }),
 ).pipe(Command.withDescription("Print every workspace with its description as Markdown"));
 
-/** @internal */
-/** @hime5 kogane.cli.kogane */
+/** @hime5 kogane.cli.kogane @internal */
 export const kogane = Command.make("kogane").pipe(
   Command.withDescription("Suggest existing monorepo workspaces to Claude Code"),
   Command.withSubcommands([hookCommand, serveCommand, indexCommand]),

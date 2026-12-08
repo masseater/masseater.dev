@@ -43,7 +43,6 @@ export const Drag = UiSchema.TaggedEnum({
 });
 
 /** @stability experimental */
-/** @stability experimental */
 export const TimelinePageProps = Schema.Struct({ project: ProjectSchema, selection: Selection });
 
 /** @stability experimental */

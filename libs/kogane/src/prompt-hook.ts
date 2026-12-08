@@ -4,8 +4,7 @@ import { Effect, Option } from "effect";
 import { ask } from "#/ask-suggestions/index.ts";
 import { dataDirectory } from "#/config/index.ts";
 
-/** @internal */
-/** @hime5 kogane.prompt-hook.prompt-hook */
+/** @hime5 kogane.prompt-hook.prompt-hook @internal */
 export const promptHook = defineHook({
   entry: import.meta.url,
   on: { UserPromptSubmit: { timeout: 15 } },
