@@ -1,4 +1,4 @@
-import { serveWeb } from "@r_masseater/masseater-utils/local-server/serve";
+import { serveWeb } from "@r_masseater/node-repo/local-server/serve";
 import { Deferred, Effect, Option, Record as Rec } from "effect";
 import type { Scope } from "effect";
 import { HttpEffect, HttpServerRequest, HttpServerResponse } from "effect/http";

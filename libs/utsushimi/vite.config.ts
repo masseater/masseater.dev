@@ -1,6 +1,6 @@
-import { browserTest } from "@r_masseater/masseater-utils/browser-test/vite";
-import { lapse } from "@r_masseater/masseater-utils/lapse";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
+import { browserTest } from "@r_masseater/react-ui/browser-test/vite";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
 import { VIEW_SIZE } from "./src/compare-upstream/index.ts";

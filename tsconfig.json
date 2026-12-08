@@ -49,7 +49,7 @@
           "portfolio",
           "rpp-kit-demo",
           "sloppedia",
-          "@r_masseater/masseater-utils/security-headers",
+          "@r_masseater/workers-otel/security-headers",
           "watashi-mcp"
         ],
         "allowedUnstableApis": [

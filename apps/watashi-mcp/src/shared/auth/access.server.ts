@@ -1,5 +1,5 @@
 import { accessVerifierOf, verifyAccess } from "@masseater.dev/mcp-tool-call";
-import type { Run } from "@r_masseater/masseater-utils/workers-tracing/effect";
+import type { Run } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { Effect, Option, Predicate } from "effect";
 
 import { UNAUTHORIZED, withStatus } from "#/shared/api/index.ts";

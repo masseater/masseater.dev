@@ -1,5 +1,5 @@
-import { mask, setEnv } from "@r_masseater/masseater-utils/github-workflow";
-import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { mask, setEnv } from "@r_masseater/node-repo/github-workflow";
+import { runMain } from "@r_masseater/node-repo/node-main";
 import { Console, Effect, Option } from "effect";
 
 import { brokerIdToken, issued } from "#/credential/index.ts";

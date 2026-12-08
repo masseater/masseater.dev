@@ -1,7 +1,7 @@
 import { CloudflareEnvironment, providers, state } from "@alchemy.run/cloudflare";
 import { deleteBucketObject, uploadBucketObject } from "@distilled.cloud/cloudflare/r2";
-import { withWorkersTracing } from "@r_masseater/masseater-utils/workers-tracing/alchemy";
-import type { TracingOptions } from "@r_masseater/masseater-utils/workers-tracing/alchemy";
+import { withWorkersTracing } from "@r_masseater/workers-otel/workers-tracing/alchemy";
+import type { TracingOptions } from "@r_masseater/workers-otel/workers-tracing/alchemy";
 import { succeed as succeedProvider } from "alchemy/Provider";
 import { Effect, Layer, Redacted } from "effect";
 

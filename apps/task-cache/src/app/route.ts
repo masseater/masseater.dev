@@ -1,4 +1,4 @@
-import { groupsOf } from "@r_masseater/masseater-utils/text";
+import { groupsOf } from "@r_masseater/node-repo/text";
 import { Effect, Option, pipe } from "effect";
 
 import type { Target } from "#/features/admit-caller/index.ts";

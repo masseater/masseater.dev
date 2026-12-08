@@ -1,4 +1,4 @@
-import { mustSucceed, outputOf } from "@r_masseater/masseater-utils/process";
+import { mustSucceed, outputOf } from "@r_masseater/node-repo/process";
 import { Array as Arr, Effect, FileSystem, Order, Path, String as Str, pipe } from "effect";
 
 /** @internal */

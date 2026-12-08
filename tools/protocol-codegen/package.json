@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@masseater.dev/sts2-protocol": "workspace:*",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/node-repo": "catalog:",
     "effect": "catalog:stack",
     "quicktype-core": "catalog:"
   },

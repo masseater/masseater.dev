@@ -1,6 +1,6 @@
 import { pathSiteConfig } from "@masseater.dev/cloudflare-account/run-tasks";
 import { fumx } from "@r_masseater/fumx/vite";
-import { lapse } from "@r_masseater/masseater-utils/lapse";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig, mergeConfig } from "vite-plus";
 
 import { BASE_PATH, site } from "./src/shared/config/site.ts";
@@ -28,6 +28,7 @@ export default mergeConfig(
         ],
       },
     },
+    test: { pool: "threads" },
     plugins: [lapse()],
     worker: { format: "es", plugins: () => [fumx()] },
   }),

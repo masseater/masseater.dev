@@ -1,6 +1,6 @@
 import { getRepoPublicKey } from "@distilled.cloud/github/actions";
 import { CredentialsFromEnv } from "@distilled.cloud/github/Credentials";
-import { runMainWith } from "@r_masseater/masseater-utils/node-main";
+import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { Console, Effect } from "effect";
 
 import { OWNER } from "#/credential/index.ts";

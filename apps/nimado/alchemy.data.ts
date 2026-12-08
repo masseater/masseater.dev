@@ -1,8 +1,8 @@
 import { Workers } from "@alchemy.run/cloudflare";
 import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { DATA_DIR, DATA_WORKER } from "@masseater.dev/nimado";
-import { SECURITY_HEADERS } from "@r_masseater/masseater-utils/security-headers";
-import { headerLines } from "@r_masseater/masseater-utils/security-headers/static";
+import { SECURITY_HEADERS } from "@r_masseater/workers-otel/security-headers";
+import { headerLines } from "@r_masseater/workers-otel/security-headers/static";
 import { Stack } from "alchemy";
 import { Array as Arr, Effect, pipe } from "effect";
 

@@ -1,4 +1,4 @@
-import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { runMain } from "@r_masseater/node-repo/node-main";
 import { Match, pipe } from "effect";
 
 import { cargo } from "#/shared/lib/bundled.ts";

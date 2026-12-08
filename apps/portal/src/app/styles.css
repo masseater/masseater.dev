@@ -3,7 +3,7 @@
 @import "@digital-go-jp/tailwind-theme-plugin/v4";
 @import "@fontsource-variable/noto-sans-jp";
 
-@import "@r_masseater/masseater-utils/ui/theme.css";
+@import "@r_masseater/react-ui/theme.css";
 @import "@masseater.dev/effect-ui/sources.css";
 
 @source "../";

@@ -3,7 +3,7 @@ import {
   deployCheckedBy,
   rejectsUnauthenticated,
 } from "@masseater.dev/cloudflare-account/run-tasks";
-import { lapse } from "@r_masseater/masseater-utils/lapse";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
 import { MCP_URL } from "./src/shared/config/index.ts";
@@ -19,5 +19,5 @@ export default defineConfig({
     },
   },
   plugins: [lapse()],
-  test: { isolate: true, include: ["src/**/*.test.ts"] },
+  test: { isolate: false, include: ["src/**/*.test.ts"] },
 });

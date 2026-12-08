@@ -12,7 +12,7 @@
     "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/nimado": "workspace:*",
     "@masseater.dev/plover": "workspace:*",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "effect": "catalog:stack",
     "tailwindcss": "catalog:stack"
   },

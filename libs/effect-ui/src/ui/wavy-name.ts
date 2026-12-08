@@ -1,5 +1,5 @@
-import { toWavyLetters } from "@r_masseater/masseater-utils/ui/to-wavy-letters";
-import type { WavyLetter } from "@r_masseater/masseater-utils/ui/to-wavy-letters";
+import { toWavyLetters } from "@r_masseater/react-ui/to-wavy-letters";
+import type { WavyLetter } from "@r_masseater/react-ui/to-wavy-letters";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 

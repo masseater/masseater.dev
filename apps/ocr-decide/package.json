@@ -11,8 +11,8 @@
     "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/plover": "workspace:*",
     "@ocr-decide/measurements": "workspace:*",
-    "@r_masseater/masseater-utils": "catalog:",
     "@r_masseater/ocr-decide": "workspace:*",
+    "@r_masseater/workers-otel": "catalog:",
     "effect": "catalog:stack",
     "lucide": "catalog:",
     "tailwindcss": "catalog:stack"

@@ -1,4 +1,4 @@
-import { mustSucceed } from "@r_masseater/masseater-utils/github-workflow";
+import { mustSucceed } from "@r_masseater/node-repo/github-workflow";
 import { Config, Effect, FileSystem, Path } from "effect";
 
 import { workspace } from "#/workspace/index.ts";

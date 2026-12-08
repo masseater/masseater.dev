@@ -1,4 +1,4 @@
-import { renderSegments } from "@r_masseater/masseater-utils/mapped-import";
+import { renderSegments } from "@r_masseater/node-repo/mapped-import";
 
 import { parseRpp, outlineSong, segmentsOf } from "#/song/index.ts";
 import type { ParseError } from "#/song/index.ts";

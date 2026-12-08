@@ -1,7 +1,7 @@
 import { createOrUpdateRepoSecret } from "@distilled.cloud/github/actions";
 import { CredentialsFromEnv } from "@distilled.cloud/github/Credentials";
-import { fail } from "@r_masseater/masseater-utils/github-workflow";
-import { runMainWith } from "@r_masseater/masseater-utils/node-main";
+import { fail } from "@r_masseater/node-repo/github-workflow";
+import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { Array as Arr, Config, Console, Effect, Schema, String as Str, pipe } from "effect";
 
 import { OWNER } from "#/credential/index.ts";

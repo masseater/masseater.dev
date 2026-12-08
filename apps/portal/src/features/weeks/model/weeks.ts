@@ -1,4 +1,4 @@
-import { groupOf } from "@r_masseater/masseater-utils/text";
+import { groupOf } from "@r_masseater/node-repo/text";
 import { Array as Arr, DateTime, Option, Order, Record as Rec, String as Str, pipe } from "effect";
 
 import type { MemoValue } from "#/shared/watashi/index.ts";

@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "@effect/platform-node": "catalog:",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "@types/react": "catalog:",
     "typescript": "catalog:stack",
     "vite-plus": "catalog:stack"

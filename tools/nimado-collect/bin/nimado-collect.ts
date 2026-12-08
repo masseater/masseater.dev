@@ -1,5 +1,5 @@
 import { CredentialsFromEnv } from "@distilled.cloud/cloudflare/Credentials";
-import { runMainWith } from "@r_masseater/masseater-utils/node-main";
+import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { Command } from "effect/cli";
 
 import { dailyCommand, saveCommand } from "#/daily-command.ts";

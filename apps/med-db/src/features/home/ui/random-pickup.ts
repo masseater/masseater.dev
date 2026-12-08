@@ -1,6 +1,6 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { NearEnd } from "@masseater.dev/plover";
-import { buttonVariants } from "@r_masseater/masseater-utils/ui/button-variants";
+import { buttonVariants } from "@r_masseater/react-ui/button-variants";
 import { Option, pipe } from "effect";
 import { Mount } from "effect/ui";
 import type { Html } from "effect/ui/html";

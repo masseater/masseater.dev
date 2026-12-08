@@ -26,7 +26,7 @@
   "devDependencies": {
     "@bufbuild/protobuf": "catalog:",
     "@effect/vitest": "catalog:",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "typescript": "catalog:stack",
     "vite-plus": "catalog:stack"
   }

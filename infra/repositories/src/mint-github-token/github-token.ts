@@ -6,7 +6,7 @@ import type {
   Installation,
 } from "@distilled.cloud/github/apps";
 import { createDispatchEvent } from "@distilled.cloud/github/repos";
-import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
+import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { DateTime, Effect, Layer, Logger, Option, Schema, pipe } from "effect";
 import { layer as fetchHttpClient } from "effect/http/FetchHttpClient";
 

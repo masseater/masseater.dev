@@ -1,4 +1,4 @@
-import { getJson, post, postJson, warn } from "@r_masseater/masseater-utils/github-workflow";
+import { getJson, post, postJson, warn } from "@r_masseater/node-repo/github-workflow";
 import { Array as Arr, Config, Effect, Option, Schema, pipe } from "effect";
 
 import { isProduction } from "#/deployment/deployment.ts";

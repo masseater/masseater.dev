@@ -1,4 +1,4 @@
-import { groupsOf } from "@r_masseater/masseater-utils/text";
+import { groupsOf } from "@r_masseater/node-repo/text";
 import { DateTime, Option, String as Str, pipe } from "effect";
 
 const DATE_PARTS = /^(?<year>\d{4})[/.\-年](?<month>\d{1,2})[/.\-月](?<day>\d{1,2})日?$/u;

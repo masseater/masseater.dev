@@ -1,5 +1,5 @@
-import { Button } from "@r_masseater/masseater-utils/ui/button";
-import { cn } from "@r_masseater/masseater-utils/ui/cn";
+import { Button } from "@r_masseater/react-ui/button";
+import { cn } from "@r_masseater/react-ui/cn";
 import { ThumbsDown, ThumbsUp } from "lucide-react";
 import type { ReactNode } from "react";
 import { useCallback } from "react";

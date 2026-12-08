@@ -1,5 +1,5 @@
 import { FailedPage } from "@masseater.dev/effect-ui";
-import { portfolio } from "@r_masseater/masseater-utils/ui/portfolio";
+import { portfolio } from "@r_masseater/react-ui/portfolio";
 
 /** @stability experimental */
 export type PathSite = Readonly<{ basePath: `/${string}`; name: string; indexed: boolean }>;

@@ -4,7 +4,7 @@ import {
   servesPage,
 } from "@masseater.dev/cloudflare-account/run-tasks";
 import { publishUpstream } from "@masseater.dev/utsushimi/vite";
-import { lapse } from "@r_masseater/masseater-utils/lapse";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import tailwindcss from "@tailwindcss/vite";
 import { Array as Arr, Record as Rec, pipe } from "effect";
 import { viteStaticCopy } from "vite-plugin-static-copy";
@@ -60,7 +60,7 @@ export default defineConfig({
       ),
     },
   },
-  test: { include: ["../src/**/*.test.ts"] },
+  test: { pool: "threads", include: ["../src/**/*.test.ts"] },
   plugins: [
     lapse(),
     tailwindcss(),

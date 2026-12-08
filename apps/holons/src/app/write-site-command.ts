@@ -1,4 +1,4 @@
-import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { runMain } from "@r_masseater/node-repo/node-main";
 import { Effect, FileSystem, Path } from "effect";
 
 import { pageHeaders } from "#/features/write-site/index.ts";

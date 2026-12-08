@@ -1,5 +1,5 @@
 import { BOLD, JAPANESE, LATIN } from "@masseater.dev/og-card/render";
-import { backdropPalette } from "@r_masseater/masseater-utils/ui/backdrop-palette";
+import { backdropPalette } from "@r_masseater/react-ui/backdrop-palette";
 import { loadDefaultJapaneseParser } from "budoux";
 import { Array as Arr, String as Str, pipe } from "effect";
 import { createElement } from "react";

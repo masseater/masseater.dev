@@ -1,5 +1,5 @@
-import { getJson, patch, post } from "@r_masseater/masseater-utils/github-workflow";
-import { groupOf } from "@r_masseater/masseater-utils/text";
+import { getJson, patch, post } from "@r_masseater/node-repo/github-workflow";
+import { groupOf } from "@r_masseater/node-repo/text";
 import {
   Array as Arr,
   Config,

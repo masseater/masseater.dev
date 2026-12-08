@@ -1,6 +1,6 @@
 import { CredentialsFromEnv } from "@distilled.cloud/cloudflare/Credentials";
 import { deleteDomain, deleteScript, listDomains } from "@distilled.cloud/cloudflare/workers";
-import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { runMain } from "@r_masseater/node-repo/node-main";
 import { Config, Console, Effect, Layer } from "effect";
 import { FetchHttpClient } from "effect/http";
 

@@ -11,10 +11,11 @@
     "#/*": "./src/*"
   },
   "dependencies": {
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/node-repo": "catalog:",
     "effect": "catalog:stack"
   },
   "devDependencies": {
+    "@r_masseater/workers-otel": "catalog:",
     "@types/node": "catalog:",
     "vite-plus": "catalog:stack"
   }

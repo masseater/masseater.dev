@@ -27,7 +27,8 @@
     "@masseater.dev/og-card": "workspace:*",
     "@masseater.dev/owner-stack": "workspace:*",
     "@masseater.dev/plover": "workspace:*",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/react-ui": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "alchemy": "catalog:stack",
     "effect": "catalog:stack"
   },

@@ -1,5 +1,5 @@
-import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
-import type { Run } from "@r_masseater/masseater-utils/workers-tracing/effect";
+import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
+import type { Run } from "@r_masseater/workers-otel/workers-tracing/effect";
 
 import { accessVerify } from "#/shared/auth/index.server.ts";
 import type { AccessBindings, Gate } from "#/shared/auth/index.server.ts";

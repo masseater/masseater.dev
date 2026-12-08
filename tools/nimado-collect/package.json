@@ -11,11 +11,12 @@
   "dependencies": {
     "@distilled.cloud/cloudflare": "catalog:stack",
     "@masseater.dev/nimado": "workspace:*",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/node-repo": "catalog:",
     "effect": "catalog:stack"
   },
   "devDependencies": {
     "@effect/platform-node": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "@types/node": "catalog:",
     "vite-plus": "catalog:stack"
   }

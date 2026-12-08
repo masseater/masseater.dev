@@ -1,5 +1,5 @@
 import { loadFonts, renderPng, sansFontFiles } from "@masseater.dev/og-card/render";
-import { groupOf } from "@r_masseater/masseater-utils/text";
+import { groupOf } from "@r_masseater/node-repo/text";
 import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
 import { Base64 } from "effect/encoding";
 import type { ReactNode } from "react";

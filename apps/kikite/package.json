@@ -10,7 +10,9 @@
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "catalog:",
     "@effect/atom-react": "catalog:stack",
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/react-ui": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "drizzle-orm": "catalog:stack",
     "effect": "catalog:stack",
     "lucide-react": "catalog:",

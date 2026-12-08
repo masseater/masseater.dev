@@ -1,10 +1,5 @@
-import {
-  mustSucceed,
-  succeeds,
-  warn,
-  writeOutputs,
-} from "@r_masseater/masseater-utils/github-workflow";
-import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { mustSucceed, succeeds, warn, writeOutputs } from "@r_masseater/node-repo/github-workflow";
+import { runMain } from "@r_masseater/node-repo/node-main";
 import { Config, Duration, Effect, FileSystem, Option, Path, pipe } from "effect";
 
 const CACHE = "tools/mosaic/.cache";

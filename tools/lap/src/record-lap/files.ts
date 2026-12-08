@@ -1,4 +1,4 @@
-import { cacheRootEffect } from "@r_masseater/masseater-utils/cache";
+import { cacheRootEffect } from "@r_masseater/node-repo/cache";
 import { Clock, DateTime, Effect, FileSystem, Path, String as Str, pipe } from "effect";
 
 const TASK_CACHE = "node_modules/.vite/task-cache";

@@ -1,6 +1,6 @@
 import { Credentials } from "@distilled.cloud/github/Credentials";
-import { fail, mask, setEnv } from "@r_masseater/masseater-utils/github-workflow";
-import { runMain } from "@r_masseater/masseater-utils/node-main";
+import { fail, mask, setEnv } from "@r_masseater/node-repo/github-workflow";
+import { runMain } from "@r_masseater/node-repo/node-main";
 import { Array as Arr, Effect, Option, Redacted, pipe } from "effect";
 
 import { brokerIdToken, issued } from "#/credential/index.ts";

@@ -8,7 +8,7 @@
     "#/*": "./src/*"
   },
   "devDependencies": {
-    "@r_masseater/masseater-utils": "catalog:",
+    "@r_masseater/node-repo": "catalog:",
     "@types/node": "catalog:",
     "effect": "catalog:stack",
     "vite-plus": "catalog:stack"

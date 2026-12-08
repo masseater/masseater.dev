@@ -1,6 +1,6 @@
 import { mountBase } from "@masseater.dev/tactics-base";
 import type { BaseEvent, Brief } from "@masseater.dev/tactics-base";
-import { browserRuntime } from "@r_masseater/masseater-utils/ui/browser-runtime";
+import { browserRuntime } from "@r_masseater/react-ui/browser-runtime";
 import { DateTime, Effect } from "effect";
 
 import { facilities, lead, units } from "./base.ts";

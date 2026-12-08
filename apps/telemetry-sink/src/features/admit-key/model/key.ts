@@ -1,4 +1,4 @@
-import { groupOf } from "@r_masseater/masseater-utils/text";
+import { groupOf } from "@r_masseater/node-repo/text";
 import { Effect, Option } from "effect";
 
 import { sha256Hex } from "#/shared/lib/digest.ts";

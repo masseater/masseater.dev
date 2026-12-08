@@ -1,5 +1,5 @@
-import { browserTest } from "@r_masseater/masseater-utils/browser-test/vite";
-import { lapse } from "@r_masseater/masseater-utils/lapse";
+import { browserTest } from "@r_masseater/react-ui/browser-test/vite";
+import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({

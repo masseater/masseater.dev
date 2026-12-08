@@ -1,5 +1,5 @@
-import { runMain } from "@r_masseater/masseater-utils/node-main";
-import { mustSucceed } from "@r_masseater/masseater-utils/process";
+import { runMain } from "@r_masseater/node-repo/node-main";
+import { mustSucceed } from "@r_masseater/node-repo/process";
 import { Array as Arr, Effect } from "effect";
 
 import { CLAP, VST3, bundlesWith } from "#/shared/lib/bundled.ts";

@@ -1,6 +1,6 @@
 import { readWantedLockfile } from "@pnpm/lockfile.fs";
 import type { LockfileObject } from "@pnpm/lockfile.types";
-import { outputOf } from "@r_masseater/masseater-utils/github-workflow";
+import { outputOf } from "@r_masseater/node-repo/github-workflow";
 import { Effect, FileSystem, Option, Path, Schema } from "effect";
 
 const FILE = "pnpm-lock.yaml";
