@@ -9,7 +9,12 @@ export type Query = Readonly<Record<string, string>>;
 export type Stored = Readonly<{ start: number; end: number; body: string; query: Query }>;
 
 /** @internal */
-export type Recorded = Readonly<{ method: string; path: string; authorization: string }>;
+export type Recorded = Readonly<{
+  method: string;
+  path: string;
+  authorization: string;
+  client: string;
+}>;
 
 type State = Readonly<{
   requests: readonly Recorded[];
@@ -99,8 +104,14 @@ const record = (
   request: HttpClientRequest.HttpClientRequest,
 ): Effect.Effect<string> => {
   const path = new URL(request.url).pathname;
-  const authorization = Option.getOrElse(Headers.get(request.headers, "authorization"), () => "");
-  const recorded = { method: request.method, path, authorization };
+  const header = (name: string): string =>
+    Option.getOrElse(Headers.get(request.headers, name), () => "");
+  const recorded = {
+    method: request.method,
+    path,
+    authorization: header("authorization"),
+    client: `${header("cf-access-client-id")}:${header("cf-access-client-secret")}`,
+  };
   return Ref.update(ref, (state) => ({ ...state, requests: [...state.requests, recorded] })).pipe(
     Effect.as(path),
   );

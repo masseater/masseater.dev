@@ -1,14 +1,14 @@
 import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import type { Run } from "@r_masseater/workers-otel/workers-tracing/effect";
 
-import { ownerGuard } from "#/shared/api-token/index.server.ts";
-import type { Gate } from "#/shared/api-token/index.server.ts";
+import { accessVerify } from "#/shared/auth/index.server.ts";
+import type { AccessBindings, Gate } from "#/shared/auth/index.server.ts";
 
 import { watashiLayer } from "./layer.server.ts";
 import type { WatashiBindings, WatashiServices } from "./layer.server.ts";
 
 /** @internal */
-export const gateOf = (bindings: WatashiBindings): Gate<WatashiServices> => {
+export const gateOf = (bindings: WatashiBindings & AccessBindings): Gate<WatashiServices> => {
   const run: Run<WatashiServices> = runner(watashiLayer(bindings));
-  return { guard: ownerGuard(bindings), run };
+  return { verify: accessVerify(bindings), run };
 };

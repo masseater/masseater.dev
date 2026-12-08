@@ -1,7 +1,7 @@
 export { accessMcpRoute } from "#/serve-access-mcp/index.ts";
 export { meteredMcpHandler } from "#/tool-call/index.ts";
 export { authInfoOf, clientOf, compactInput, toolSchemaOf } from "#/tool-call/index.ts";
-export { readOnlyTools, registeredTool } from "#/register-tool/index.ts";
+export { registeredTool } from "#/register-tool/index.ts";
 export { mcpWorker } from "#/mcp-worker.ts";
 export {
   NO_PROJECT,
@@ -15,3 +15,5 @@ export {
 export type { ToolRunner } from "#/tool-call/index.ts";
 export { UpstreamFailed, failedAt } from "#/upstream-failed.ts";
 export { skillCatalog, withSkills } from "#/serve-skills/index.ts";
+export { accessVerifierOf, verifyAccess } from "#/access.ts";
+export type { AccessVerifier } from "#/access.ts";

@@ -1,6 +1,7 @@
 import {
   MCP_SERVICE_TOKEN_POLICY,
   SERVICE_TOKEN_APP_TYPES,
+  SERVICE_TOKEN_HOSTS,
 } from "@masseater.dev/exposure-protocol/service-token";
 import { Array as Arr, pipe } from "effect";
 
@@ -51,10 +52,18 @@ const isOwnerOnly = (policy: AccessPolicy): boolean =>
     Arr.every((rule) => Arr.contains(OWNER_RULES, rule)),
   );
 
+const admitsServiceToken = (app: AccessApp): boolean =>
+  Arr.contains(SERVICE_TOKEN_APP_TYPES, app.type) ||
+  (Arr.isReadonlyArrayNonEmpty(app.destinations) &&
+    pipe(
+      app.destinations,
+      Arr.every((destination) => Arr.contains(SERVICE_TOKEN_HOSTS, hostOf(destination))),
+    ));
+
 const isDeclaredServiceToken =
   (app: AccessApp) =>
   (policy: AccessPolicy): boolean =>
-    Arr.contains(SERVICE_TOKEN_APP_TYPES, app.type) &&
+    admitsServiceToken(app) &&
     policy.name === MCP_SERVICE_TOKEN_POLICY &&
     policy.decision === SERVICE_DECISION &&
     Arr.join(policy.include, " ") === SERVICE_TOKEN_RULE;

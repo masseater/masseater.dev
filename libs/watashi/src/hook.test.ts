@@ -2,6 +2,7 @@ import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { layer } from "@effect/vitest";
 import {
   Array as Arr,
+  Clock,
   ConfigProvider,
   Effect,
   FileSystem,
@@ -28,11 +29,13 @@ type Env = Readonly<Record<string, string>>;
 type Setup = Readonly<{ root: string; transcript: string; base: Env; server: FakeWatashi }>;
 
 const SESSION = "d2ecb348-3cde-4a66-93b9-6229842073a9";
-const TOKEN = "wat_test";
+const CLIENT_ID = "client.access";
+const CLIENT_SECRET = "client-secret";
 const SUBAGENT = "agent-abc";
 const PUT_COUNT = 2;
 const GET_COUNT = 2;
 const NONE = 0;
+const WITHOUT_SERVICE: Env = { MCP_ACCESS_CLIENT_ID: "", MCP_ACCESS_CLIENT_SECRET: "" };
 
 const encoder = new TextEncoder();
 
@@ -52,7 +55,8 @@ const setup = Effect.gen(function* prepare() {
     WATASHI_HOME: path.join(root, "home"),
     WATASHI_URL: "https://watashi.test",
     WATASHI_SEND_CONVERSATIONS: "1",
-    WATASHI_TOKEN: TOKEN,
+    MCP_ACCESS_CLIENT_ID: CLIENT_ID,
+    MCP_ACCESS_CLIENT_SECRET: CLIENT_SECRET,
   };
   const prepared: Setup = { root, transcript, base, server: fakeWatashi() };
   return prepared;
@@ -91,7 +95,7 @@ const sendsCompleteLines = Effect.gen(function* partial() {
 
   const authorized = pipe(
     test.server.requests(),
-    Arr.every((request) => request.authorization === `Bearer ${TOKEN}`),
+    Arr.every((request) => request.client === `${CLIENT_ID}:${CLIENT_SECRET}`),
   );
 
   expect(authorized).toBe(true);
@@ -177,9 +181,38 @@ const respectsOptOut = Effect.gen(function* disabled() {
 const needsLogin = Effect.gen(function* anonymous() {
   const test = yield* setup;
   yield* append(test, lineOf("1"));
-  yield* stop(test, { WATASHI_TOKEN: "" });
+  yield* stop(test, WITHOUT_SERVICE);
 
   expect(test.server.requests()).toHaveLength(NONE);
+}).pipe(Effect.scoped);
+
+const HOUR = 3_600_000;
+
+const loggedIn = Effect.fnUntraced(function* writeLogin(test: Setup) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const home = path.join(test.root, "home");
+  const now = yield* Clock.currentTimeMillis;
+  const credentials = `{"tokenEndpoint":"https://watashi.test/token","clientId":"cli","resource":"https://watashi.test","accessToken":"access","expiresAt":${String(now + HOUR)}}`;
+  yield* fs.makeDirectory(home, { recursive: true });
+  yield* fs.writeFileString(path.join(home, "oauth.json"), credentials);
+  return home;
+});
+
+const pushesOf = (server: FakeWatashi): readonly string[] =>
+  pipe(
+    server.requests(),
+    Arr.filter((request) => request.method === "PUT"),
+    Arr.map((request) => request.authorization),
+  );
+
+const usesLogin = Effect.gen(function* login() {
+  const test = yield* setup;
+  yield* loggedIn(test);
+  yield* append(test, lineOf("1"));
+  yield* stop(test, WITHOUT_SERVICE);
+
+  expect(pushesOf(test.server)).toStrictEqual(["Bearer access"]);
 }).pipe(Effect.scoped);
 
 layer(nodeServices)("hook stop sends what grew", (it) => {
@@ -204,4 +237,6 @@ layer(nodeServices)("hook stop sends what grew", (it) => {
   it.effect("does nothing unless sending is allowed", () => respectsOptOut);
 
   it.effect("does nothing without a login", () => needsLogin);
+
+  it.effect("sends with the login's access token without a service token", () => usesLogin);
 });

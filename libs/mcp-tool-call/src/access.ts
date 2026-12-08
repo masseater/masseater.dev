@@ -1,5 +1,5 @@
 import { Effect, Option, Schema } from "effect";
-import { jwtVerify } from "jose";
+import { createRemoteJWKSet, jwtVerify } from "jose";
 import type { JWTVerifyGetKey } from "jose";
 
 export type AccessVerifier = Readonly<{
@@ -23,6 +23,12 @@ const issuerOf = (teamDomain: string): string => `https://${teamDomain}`;
 
 export const certsUrl = (teamDomain: string): URL =>
   new URL(`${issuerOf(teamDomain)}/cdn-cgi/access/certs`);
+
+export const accessVerifierOf = (teamDomain: string, audience: string): AccessVerifier => ({
+  keys: createRemoteJWKSet(certsUrl(teamDomain)),
+  teamDomain,
+  audience,
+});
 
 export const verifyAccess = Effect.fn("verifyAccess")(function* verifyAccess(
   request: Request,

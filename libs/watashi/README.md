@@ -6,7 +6,7 @@ the owner's personal data service.
 A Stop hook sends Claude Code transcripts to
 it. Secrets are masked on the local machine first, with
 [h56m](https://www.npmjs.com/package/@r_masseater/h56m). The client also signs
-in and manages API tokens.
+in through Cloudflare Access.
 
 It needs Node.js 26 or later.
 
@@ -30,13 +30,12 @@ The hook sends nothing unless `WATASHI_SEND_CONVERSATIONS=1` is set.
 
 ```sh
 npx @r_masseater/watashi login
-npx @r_masseater/watashi token issue --scope conversation:write --label cloud
 npx @r_masseater/watashi conversation push --kind claude-code --session <id> <transcript.jsonl>
 npx @r_masseater/watashi mask < transcript.jsonl
 ```
 
-A cloud session has no browser. There, issue a long-lived token on a
-machine that is signed in, and set it as `WATASHI_TOKEN`.
+A cloud session has no browser. There, set `MCP_ACCESS_CLIENT_ID` and
+`MCP_ACCESS_CLIENT_SECRET` to an Access service token that watashi admits.
 
 ## License
 
@@ -46,8 +45,8 @@ AGPL-3.0-only
 
 <!-- skills:generated -->
 
-| Command                       | When to use                                                                                                                                                                                                                                                                  | Skill it runs |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| `/watashi:send-conversations` | Use when sending Claude Code transcripts to watashi (watashi.masseater.dev) with the @r_masseater/watashi CLI or its Claude Code plugin: login, API tokens for cloud sessions, the Stop hook, conversation push, local secret masking with h56m and the WATASHI_* variables. |               |
+| Command                       | When to use                                                                                                                                                                                                                                                                                | Skill it runs |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
+| `/watashi:send-conversations` | Use when sending Claude Code transcripts to watashi (watashi.masseater.dev) with the @r_masseater/watashi CLI or its Claude Code plugin: login, the Access service token for cloud sessions, the Stop hook, conversation push, local secret masking with h56m and the WATASHI_* variables. |               |
 
 <!-- /skills:generated -->

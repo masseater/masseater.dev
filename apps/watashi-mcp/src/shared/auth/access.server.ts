@@ -1,0 +1,51 @@
+import { accessVerifierOf, verifyAccess } from "@masseater.dev/mcp-tool-call";
+import type { Run } from "@r_masseater/workers-otel/workers-tracing/effect";
+import { Effect, Option, Predicate } from "effect";
+
+import { UNAUTHORIZED, withStatus } from "#/shared/api/index.ts";
+
+export type AccessBindings = Readonly<{ ACCESS_TEAM_DOMAIN: string; ACCESS_AUDIENCE: string }>;
+
+export type Principal = Readonly<{ via: "owner" | "service" }>;
+
+export type Serve = (request: Request) => Promise<Response>;
+
+export type Verify = (request: Request) => Effect.Effect<Option.Option<Principal>>;
+
+export type Gate<Services> = Readonly<{ verify: Verify; run: Run<Services> }>;
+
+export type Handler<Services> = (
+  request: Request,
+  principal: Principal,
+) => Effect.Effect<Response, never, Services>;
+
+const OWNER: Principal = { via: "owner" };
+
+const SERVICE: Principal = { via: "service" };
+
+const principalOf = (claims: Readonly<Record<string, unknown>>): Principal =>
+  Option.liftPredicate(claims["email"], Predicate.isString).pipe(
+    Option.match({ onNone: () => SERVICE, onSome: () => OWNER }),
+  );
+
+const unauthorized = (): Response => withStatus(UNAUTHORIZED)({ error: "not signed in" });
+
+export const accessVerify = (bindings: AccessBindings): Verify => {
+  const verifier = accessVerifierOf(bindings.ACCESS_TEAM_DOMAIN, bindings.ACCESS_AUDIENCE);
+  return (request) =>
+    verifyAccess(request, verifier).pipe(
+      Effect.map((claims) => Option.some(principalOf(claims))),
+      Effect.orElseSucceed(Option.none),
+    );
+};
+
+export const guarded =
+  <Services>({ verify, run }: Gate<Services>) =>
+  (handle: Handler<Services>): Serve =>
+  (request) => {
+    const answer = Option.match({
+      onNone: () => Effect.succeed(unauthorized()),
+      onSome: (principal: Principal) => handle(request, principal),
+    });
+    return run(verify(request).pipe(Effect.flatMap(answer)));
+  };
