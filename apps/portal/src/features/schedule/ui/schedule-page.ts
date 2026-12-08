@@ -18,6 +18,7 @@ import {
 } from "#/shared/schedule/index.ts";
 import { Card, CardHeader, Loaded, Row, RowList } from "#/shared/ui/index.ts";
 
+/** @hime5 portal.schedule-page.text */
 const TEXT = {
   missing: "見つからない",
   prompt: "実行される指示",

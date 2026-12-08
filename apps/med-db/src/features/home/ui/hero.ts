@@ -8,14 +8,17 @@ import { KeywordForm } from "#/shared/ui/index.ts";
 
 import { Danmaku } from "./danmaku.ts";
 
+/** @hime5 med-db.hero.control */
 const CONTROL = {
   playing: { mark: "❚❚", label: "弾幕を止める" },
   paused: { mark: "▶", label: "弾幕を流す" },
 } as const;
 
+/** @hime5 med-db.hero.chip */
 const CHIP =
   "bg-background/70 hover:border-primary rounded-full border px-4 py-1.5 text-sm font-bold backdrop-blur transition-colors";
 
+/** @hime5 med-db.hero.search-label */
 const SEARCH_LABEL = "曲・メドレー・担当者";
 
 /** @stability experimental */
@@ -34,6 +37,7 @@ const statLink = <Msg>(
   { href, text }: Readonly<{ href: string; text: string }>,
 ): HtmlElement<Msg, "a"> => html.a.class(CHIP).attr("href", href).children(text);
 
+/** @hime5 med-db.hero.links */
 const LINKS = {
   videos: AppRoute.print(AppRoute.Videos({ search: {} })),
   songs: AppRoute.print(AppRoute.Songs({ search: {} })),

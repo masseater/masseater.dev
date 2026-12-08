@@ -9,11 +9,19 @@ import { sectionMeta, sections, site } from "#/shared/config/index.ts";
 import { categoryMeta } from "#/shared/entry/index.server.ts";
 import type { Category } from "#/shared/entry/index.server.ts";
 
+/** @hime5 portfolio.og-card.title-lines */
 const TITLE_LINES = 4;
+
+/** @hime5 portfolio.og-card.title-line-height */
 const TITLE_LINE_HEIGHT = 1.4;
+
+/** @hime5 portfolio.og-card.long-title */
 const LONG_TITLE = 32;
+
+/** @hime5 portfolio.og-card.section-separator */
 const SECTION_SEPARATOR = "   ·   ";
 
+/** @hime5 portfolio.og-card.sizes */
 const sizes = {
   stageMargin: 48,
   cardRadius: 40,
@@ -29,6 +37,7 @@ const sizes = {
   sections: 28,
 } as const;
 
+/** @hime5 portfolio.og-card.colors */
 const colors = {
   foreground: "#18181b",
   muted: "#52525b",
@@ -38,6 +47,7 @@ const colors = {
   shadow: "rgba(99, 102, 241, 0.12)",
 } as const;
 
+/** @hime5 portfolio.og-card.backdrop */
 const backdrop = pipe(
   [
     `radial-gradient(circle at 12% 18%, ${backdropPalette.sky}, transparent 55%)`,
@@ -49,6 +59,7 @@ const backdrop = pipe(
   Arr.join(", "),
 );
 
+/** @hime5 portfolio.og-card.phrases */
 const phrases = loadDefaultJapaneseParser();
 
 export type Card = Readonly<{ category: Category; slug: string; title: string }>;
@@ -147,6 +158,7 @@ const byline = (avatar: string): ReactNode =>
     ),
   );
 
+/** @hime5 portfolio.og-card.panel-box */
 const panelBox = {
   display: "flex",
   flexGrow: 1,
@@ -169,6 +181,7 @@ const glassPanel = (...children: readonly ReactNode[]): ReactNode =>
     ...children,
   );
 
+/** @hime5 portfolio.og-card.card-backdrop-element */
 export const cardBackdropElement: ReactNode = stage(
   backdrop,
   createElement("div", { style: { ...panelBox, boxShadow: `0 24px 64px ${colors.shadow}` } }),
@@ -188,12 +201,14 @@ export const cardElement =
       ),
     );
 
+/** @hime5 portfolio.og-card.section-titles */
 const sectionTitles = pipe(
   sections,
   Arr.map((section) => sectionMeta[section].title),
   Arr.join(SECTION_SEPARATOR),
 );
 
+/** @hime5 portfolio.og-card.site-name */
 const siteName = createElement(
   "div",
   {

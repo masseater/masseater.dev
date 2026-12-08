@@ -9,7 +9,7 @@ import { AppRoute } from "#/shared/routes/index.ts";
 
 import { described } from "./page-head.ts";
 
-/** @stability experimental */
+/** @hime5 portal.life-pages.life-pages @stability experimental */
 export const lifePages: Pick<
   PageMap<typeof AppRoute>,
   "Timeline" | "Profile" | "Conversations" | "Conversation"

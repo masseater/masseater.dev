@@ -12,8 +12,13 @@ import { sessionOf } from "#/song/index.ts";
 import { rebuildChrome } from "./controls.ts";
 import type { Shell } from "./shell.ts";
 
+/** @hime5 daw-view.produce.sample-share */
 const SAMPLE_SHARE = 0.15;
+
+/** @hime5 daw-view.produce.full */
 const FULL = 1;
+
+/** @hime5 daw-view.produce.first-paint */
 const FIRST_PAINT = "80 millis";
 
 export interface Production<Failure, Requirements> {

@@ -1,6 +1,7 @@
 import { Array as Arr, Option, Order, Predicate, Record as Rec, String as Str, pipe } from "effect";
 
 import type { ACTIVITY_KINDS } from "#/shared/config/index.ts";
+import { ACTIVITY_KIND } from "#/shared/config/kinds.ts";
 import { dayOf, jstMinute, shownTime } from "#/shared/model/index.ts";
 import type { SettingsValue, TransactionValue } from "#/shared/money/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
@@ -11,6 +12,7 @@ import { datedOf, placeOf } from "#/shared/watashi/index.ts";
 
 export type ActivityKind = (typeof ACTIVITY_KINDS)[number];
 
+/** @hime5 portal.activity.kind-labels */
 export const KIND_LABELS: Readonly<Record<ActivityKind, string>> = {
   record: "記録",
   memo: "作業メモ",
@@ -29,8 +31,10 @@ export type Activity = Readonly<{
   link: AppRouteValue;
 }>;
 
+/** @hime5 portal.activity.time-start */
 const TIME_START = 11;
 
+/** @hime5 portal.activity.time-end */
 const TIME_END = 16;
 
 const activityDay = (activity: Activity): string => dayOf(activity.stamp);
@@ -54,7 +58,7 @@ const fromRecord = (item: LifeItemValue): Option.Option<Activity> =>
 
 const fromMemo = (memo: MemoValue): Activity => ({
   key: memo.ref,
-  kind: "memo",
+  kind: ACTIVITY_KIND.memo,
   stamp: shownTime(memo.updatedAt),
   title: memo.name,
   context: memo.project,
@@ -63,7 +67,7 @@ const fromMemo = (memo: MemoValue): Activity => ({
 
 const fromSession = (session: SessionValue): Activity => ({
   key: session.sessionId,
-  kind: "conversation",
+  kind: ACTIVITY_KIND.conversation,
   stamp: jstMinute(session.lastAt),
   title: placeOf(session),
   context: session.source,
@@ -74,7 +78,7 @@ const fromTransaction =
   (categoryOf: (id: string) => string) =>
   (transaction: TransactionValue): Activity => ({
     key: `transaction:${String(transaction.id)}`,
-    kind: "transaction",
+    kind: ACTIVITY_KIND.transaction,
     stamp: transaction.date,
     title: transaction.description,
     context: transaction.label ?? categoryOf(transaction.category),
@@ -83,7 +87,7 @@ const fromTransaction =
 
 const fromDeck = (deck: DeckValue): Activity => ({
   key: deck.file,
-  kind: "slide",
+  kind: ACTIVITY_KIND.slide,
   stamp: dayOf(deck.updatedAt),
   title: deck.title,
   context: pipe(deck.tags, Arr.join("・")),
@@ -152,8 +156,10 @@ export const countSince = ({
     Arr.length,
   );
 
+/** @hime5 portal.activity.places-shown */
 const PLACES_SHOWN = 3;
 
+/** @hime5 portal.activity.single */
 const SINGLE = 1;
 
 const isConversation = (activity: Activity): boolean => activity.kind === "conversation";
@@ -163,7 +169,7 @@ const summaryOf = ([day, group]: readonly [
   Arr.NonEmptyReadonlyArray<Activity>,
 ]): Activity => ({
   key: `conversations:${day}`,
-  kind: "conversation",
+  kind: ACTIVITY_KIND.conversation,
   stamp: Arr.headNonEmpty(group).stamp,
   title: `${String(Arr.length(group))} 件の会話`,
   context: pipe(

@@ -7,8 +7,10 @@ export type Side = Exclude<Flow, "transfer">;
 
 export type Signed = Readonly<{ category: Category; amount: number }>;
 
+/** @hime5 watashi-mcp.sides.sign */
 const SIGN: Readonly<Record<Side, number>> = { income: 1, expense: -1 };
 
+/** @hime5 watashi-mcp.sides.sides */
 const SIDES: Readonly<Record<ReturnType<typeof flowOf>, Option.Option<Side>>> = {
   income: Option.some("income"),
   expense: Option.some("expense"),

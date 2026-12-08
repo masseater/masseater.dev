@@ -16,8 +16,13 @@ export type Angle = Readonly<{ focus: Focus; age: number; aspect: number; framin
 
 type Plan = Shot & Readonly<{ focus: Focus }>;
 
+/** @hime5 tactics-base.cutaway.key */
 const KEY = { ahead: 4, aside: -3, above: 3.5, level: 0.2 } as const;
+
+/** @hime5 tactics-base.cutaway.off */
 const OFF = 0;
+
+/** @hime5 tactics-base.cutaway.one */
 const ONE = 1;
 
 const yawOf = (target: Target, framing: Framing): number => {

@@ -30,11 +30,22 @@ type OwnerApplication = Readonly<{
   }>;
 }>;
 
+/** @hime5 cloudflare-account.owner-access.session-duration */
 const SESSION_DURATION = "720h";
+
+/** @hime5 cloudflare-account.owner-access.mcp-portal-stack */
 const MCP_PORTAL_STACK = { stack: "mcp-portal", stage: "prod" } as const;
+
+/** @hime5 cloudflare-account.owner-access.site-token-lifetime */
 const SITE_TOKEN_LIFETIME = "15m";
+
+/** @hime5 cloudflare-account.owner-access.mcp-token-lifetime */
 const MCP_TOKEN_LIFETIME = "1h";
+
+/** @hime5 cloudflare-account.owner-access.broker-callback */
 const BROKER_CALLBACK = "https://credentials.masseater.dev/access-oauth/callback";
+
+/** @hime5 cloudflare-account.owner-access.mcp-client-callbacks */
 const MCP_CLIENT_CALLBACKS = [
   "https://claude.ai/api/mcp/auth_callback",
   "https://agent.meta.ai/api/hatch/oauth/callback",

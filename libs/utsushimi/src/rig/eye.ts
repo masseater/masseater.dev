@@ -12,6 +12,7 @@ import type { EyeSide } from "./key-eye-build.ts";
 import type { EyeInput, EyeMap, KeyEye } from "./key-eye.ts";
 import type { EyeCurve, Layer } from "./spec.ts";
 
+/** @hime5 utsushimi.eye.eye */
 const EYE = {
   depth: 0.65,
   narrow: 0.55,

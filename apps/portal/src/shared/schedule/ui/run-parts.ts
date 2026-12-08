@@ -5,6 +5,7 @@ import type { Html } from "effect/ui/html";
 
 import { RUN_LABELS, stateOf } from "#/shared/schedule/model/runs.ts";
 
+/** @hime5 portal.run-parts.thread */
 const THREAD = "スレッド";
 
 /** @stability experimental */

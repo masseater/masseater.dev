@@ -1,5 +1,6 @@
 import { index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
+/** @hime5 watashi-mcp.owner-trait.table.trait-kinds */
 export const TRAIT_KINDS = [
   "rule",
   "preference",
@@ -10,16 +11,49 @@ export const TRAIT_KINDS = [
   "background",
 ] as const;
 
-export const TRAIT_STATUSES = ["active", "superseded", "retracted"] as const;
+/** @hime5 watashi-mcp.owner-trait.table.trait-statuses-by-name */
+export const TRAIT_STATUS = {
+  active: "active",
+  superseded: "superseded",
+  retracted: "retracted",
+} as const;
 
-export const STANCES = ["supports", "contradicts"] as const;
+/** @hime5 watashi-mcp.owner-trait.table.trait-statuses */
+export const TRAIT_STATUSES = [
+  TRAIT_STATUS.active,
+  TRAIT_STATUS.superseded,
+  TRAIT_STATUS.retracted,
+] as const;
 
-const STORES = ["memory", "life"] as const;
+/** @hime5 watashi-mcp.owner-trait.table.stances-by-name */
+export const STANCE = {
+  supports: "supports",
+  contradicts: "contradicts",
+} as const;
+
+/** @hime5 watashi-mcp.owner-trait.table.stances */
+export const STANCES = [STANCE.supports, STANCE.contradicts] as const;
+
+/** @hime5 watashi-mcp.owner-trait.table.stores-by-name */
+export const TRAIT_STORE = {
+  memory: "memory",
+  life: "life",
+} as const;
+
+/** @hime5 watashi-mcp.owner-trait.table.stores */
+const STORES = [TRAIT_STORE.memory, TRAIT_STORE.life] as const;
 
 export type Store = (typeof STORES)[number];
 
-export const TRAIT_ORIGINS = [...STORES, "conversation"] as const;
+/** @hime5 watashi-mcp.owner-trait.table.trait-origins-by-name */
+export const TRAIT_ORIGIN = {
+  conversation: "conversation",
+} as const;
 
+/** @hime5 watashi-mcp.owner-trait.table.trait-origins */
+export const TRAIT_ORIGINS = [...STORES, TRAIT_ORIGIN.conversation] as const;
+
+/** @hime5 watashi-mcp.owner-trait.table.owner-trait */
 export const ownerTrait = sqliteTable(
   "owner_trait",
   {
@@ -36,6 +70,7 @@ export const ownerTrait = sqliteTable(
   (table) => [index("owner_trait_status_idx").on(table.status, table.kind)],
 );
 
+/** @hime5 watashi-mcp.owner-trait.table.owner-trait-evidence */
 export const ownerTraitEvidence = sqliteTable(
   "owner_trait_evidence",
   {
@@ -52,12 +87,14 @@ export const ownerTraitEvidence = sqliteTable(
   ],
 );
 
+/** @hime5 watashi-mcp.owner-trait.table.owner-trait-vector */
 export const ownerTraitVector = sqliteTable("owner_trait_vector", {
   traitId: integer("trait_id").primaryKey(),
   vector: text("vector").notNull(),
   updatedAt: text("updated_at").notNull(),
 });
 
+/** @hime5 watashi-mcp.owner-trait.table.owner-trait-ja */
 export const ownerTraitJa = sqliteTable("owner_trait_ja", {
   traitId: integer("trait_id").primaryKey(),
   sourceStatement: text("source_statement").notNull(),
@@ -67,6 +104,7 @@ export const ownerTraitJa = sqliteTable("owner_trait_ja", {
   updatedAt: text("updated_at").notNull(),
 });
 
+/** @hime5 watashi-mcp.owner-trait.table.trait-cursor */
 export const traitCursor = sqliteTable("trait_cursor", {
   origin: text("origin", { enum: TRAIT_ORIGINS }).primaryKey(),
   position: text("position").notNull(),

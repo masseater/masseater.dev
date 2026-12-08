@@ -9,8 +9,10 @@ import type { Pickup } from "#/shared/catalog-views/index.ts";
 import { SectionHeading } from "#/shared/ui/index.ts";
 import { VideoRow } from "#/shared/video/index.ts";
 
+/** @hime5 med-db.random-pickup.title */
 const TITLE = "ランダムピックアップ";
 
+/** @hime5 med-db.random-pickup.redraw */
 const REDRAW = "もう一度引く";
 
 type Posted = Readonly<{ uploader: string | null; publishedAt: string | null }>;

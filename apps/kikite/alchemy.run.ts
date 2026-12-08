@@ -10,12 +10,15 @@ import { Effect, FileSystem, Option, Schema } from "effect";
 import { APP_NAME, PREFIX, requireAppPrefix } from "./src/shared/config/app-name.ts";
 import { HOST, INTERVIEWER_IMAGE } from "./src/shared/config/kikite.ts";
 
+/** @hime5 kikite.alchemy.run.prod */
 const PROD = "prod";
 
+/** @hime5 kikite.alchemy.run.broker */
 const broker = { stack: "masseater-dev-credential-broker", stage: PROD };
 
 const SdkPackage = Schema.fromJsonString(Schema.Struct({ version: Schema.String }));
 
+/** @hime5 kikite.alchemy.run.agent-sdk-version */
 const agentSdkVersion = Effect.gen(function* agentSdkVersion() {
   const fs = yield* FileSystem.FileSystem;
   const json = yield* fs.readFileString(
@@ -25,6 +28,7 @@ const agentSdkVersion = Effect.gen(function* agentSdkVersion() {
   return version;
 }).pipe(Effect.orDie);
 
+/** @hime5 kikite.alchemy.run.bundle-dir */
 const BUNDLE_DIR = "dist/server";
 
 const InterviewerImage = Containers.Container(

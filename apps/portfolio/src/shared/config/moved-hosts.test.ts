@@ -2,6 +2,7 @@ import { expect, test } from "vite-plus/test";
 
 import { movedHostRules, movedHosts } from "./moved-hosts.ts";
 
+/** @hime5 portfolio.moved-hosts.test.hosts */
 const hosts = movedHosts("example.test");
 
 test("every external section's old subdomain maps to its path on the zone", () => {

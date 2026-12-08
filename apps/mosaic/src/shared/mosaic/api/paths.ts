@@ -12,6 +12,7 @@ export interface VariantFile {
   readonly variant: number;
 }
 
+/** @hime5 mosaic.paths.missing */
 const MISSING = "";
 
 export const candidatesPath = ({ slug, mosaic }: Omit<VariantFile, "variant">): string =>

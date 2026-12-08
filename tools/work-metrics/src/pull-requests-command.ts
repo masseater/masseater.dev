@@ -37,7 +37,7 @@ const runPullRequests = Effect.fn("command.pullRequests")(function* runPullReque
   });
 });
 
-/** @internal */
+/** @hime5 work-metrics.pull-requests-command.pull-requests-command @internal */
 export const pullRequestsCommand = Command.make(
   "pull-requests",
   { repo: repoFlag, days: daysFlag, out: outFlag },

@@ -1,7 +1,9 @@
 import { Option, Record as Rec, String as Str, pipe } from "effect";
 
+/** @hime5 portal.inputs.record-limit */
 const RECORD_LIMIT = 200;
 
+/** @hime5 portal.inputs.memo-limit */
 const MEMO_LIMIT = 100;
 
 const wanted = (keyword: string | undefined): Option.Option<string> =>

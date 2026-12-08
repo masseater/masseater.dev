@@ -6,6 +6,7 @@ import type { HtmlElement } from "#/element-types.ts";
 
 import { Icon } from "./icon.ts";
 
+/** @hime5 effect-ui.file-button.file-button-class */
 const FILE_BUTTON_CLASS =
   "border-input hover:bg-accent dark:bg-input/30 has-focus-visible:border-ring has-focus-visible:ring-ring/50 inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border px-3 text-sm shadow-xs has-focus-visible:ring-3 [&_svg]:size-4";
 

@@ -5,10 +5,19 @@ import type { Core } from "./cores.ts";
 import type { Pairing, Subject } from "./subject.ts";
 import { WINDOW_BARS, contiguous } from "./windows.ts";
 
+/** @hime5 nembrook.grow.none */
 const NONE = 0;
+
+/** @hime5 nembrook.grow.one */
 const ONE = 1;
+
+/** @hime5 nembrook.grow.longest */
 const LONGEST = 16;
+
+/** @hime5 nembrook.grow.agreeing */
 const AGREEING = 0.5;
+
+/** @hime5 nembrook.grow.sung */
 const SUNG = 0.3;
 
 export interface Grown {

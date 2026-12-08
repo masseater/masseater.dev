@@ -6,6 +6,7 @@ import type {
 } from "@modelcontextprotocol/server";
 import { Function as Fn, Option } from "effect";
 
+/** @hime5 mcp-tool-call.registered-tool.arity */
 const ARITY = 3;
 
 export type ToolSpec<Input extends StandardSchemaWithJSON> = Readonly<{

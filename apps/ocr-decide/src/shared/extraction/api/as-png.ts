@@ -1,11 +1,15 @@
 import { Effect, Schema } from "effect";
 
+/** @hime5 ocr-decide.as-png.png */
 const PNG = "image/png";
 
+/** @hime5 ocr-decide.as-png.longest-side */
 const LONGEST_SIDE = 2000;
 
+/** @hime5 ocr-decide.as-png.origin */
 const ORIGIN = 0;
 
+/** @hime5 ocr-decide.as-png.full-size */
 const FULL_SIZE = 1;
 
 const taggedError = Schema.TaggedError;

@@ -1,4 +1,7 @@
+/** @hime5 nembrook.tally.none */
 const NONE = 0;
+
+/** @hime5 nembrook.tally.one */
 const ONE = 1;
 
 export const sum =

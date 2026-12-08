@@ -1,9 +1,18 @@
 import { Effect, Record as Rec } from "effect";
 
+/** @hime5 daw-view.samples.mono */
 const MONO = 1;
+
+/** @hime5 daw-view.samples.first */
 const FIRST = 0;
+
+/** @hime5 daw-view.samples.none */
 const NONE = 0;
+
+/** @hime5 daw-view.samples.one */
 const ONE = 1;
+
+/** @hime5 daw-view.samples.concurrency */
 const CONCURRENCY = 8;
 
 export type Samples = Readonly<Record<string, Float32Array>>;

@@ -13,14 +13,17 @@ import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http";
 import { createChecker } from "./checker.ts";
 import type { At, Checker, Completion, Hover, Lint, Source } from "./checker.ts";
 
+/** @hime5 rpp-kit-demo.checker-runner.song-types */
 const SONG_TYPES = import.meta.glob<string>("/node_modules/rpp-kit/src/song/types.ts", {
   query: "?raw",
   import: "default",
   eager: true,
 });
 
+/** @hime5 rpp-kit-demo.checker-runner.runtime */
 const runtime = ManagedRuntime.make(FetchHttpClient.layer);
 
+/** @hime5 rpp-kit-demo.checker-runner.ready */
 const ready = Deferred.makeUnsafe<Checker>();
 
 const files = (): readonly (readonly [string, string])[] =>
@@ -56,6 +59,7 @@ const load = (url: string): Effect.Effect<Checker, never, HttpClient.HttpClient>
 const using = <Value>(use: (checker: Checker) => Value): Promise<Value> =>
   ready.pipe(Deferred.await, Effect.map(use), Effect.runPromise);
 
+/** @hime5 rpp-kit-demo.checker-runner.checker */
 const checker = {
   initialize: (wasmUrl: string): Promise<void> =>
     runtime.runPromise(Deferred.complete(ready, load(wasmUrl)).pipe(Effect.asVoid)),

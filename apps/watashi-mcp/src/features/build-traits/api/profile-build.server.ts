@@ -16,6 +16,7 @@ const hashOf = (text: string): Effect.Effect<string> =>
     Effect.map((digest) => Hex.encode(new Uint8Array(digest))),
   );
 
+/** @hime5 watashi-mcp.profile-build.server.build-profile */
 export const buildProfile: Effect.Effect<
   ProfileOutcome,
   ProfileFailure,

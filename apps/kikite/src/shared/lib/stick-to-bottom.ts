@@ -2,7 +2,10 @@ import { Function as Fn } from "effect";
 import { useEffect, useRef } from "react";
 import type { RefObject } from "react";
 
+/** @hime5 kikite.stick-to-bottom.slack */
 const SLACK = 48;
+
+/** @hime5 kikite.stick-to-bottom.watched */
 const WATCHED = { childList: true, subtree: true, characterData: true } as const;
 
 const nearBottom = (element: HTMLElement): boolean =>

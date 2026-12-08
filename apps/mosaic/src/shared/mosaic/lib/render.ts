@@ -5,13 +5,28 @@ import { planImages, planOutlines } from "./plan.ts";
 import type { Outline, Source, Span } from "./plan.ts";
 import type { Scene } from "./scene.ts";
 
+/** @hime5 mosaic.render.origin */
 const ORIGIN = 0;
+
+/** @hime5 mosaic.render.identity */
 const IDENTITY = 1;
+
+/** @hime5 mosaic.render.no-skew */
 const NO_SKEW = 0;
+
+/** @hime5 mosaic.render.hidden */
 const HIDDEN = 0;
+
+/** @hime5 mosaic.render.landed */
 const LANDED = 1;
+
+/** @hime5 mosaic.render.fade-ms */
 const FADE_MS = 600;
+
+/** @hime5 mosaic.render.hover-color */
 const HOVER_COLOR = "rgba(255, 255, 255, 0.95)";
+
+/** @hime5 mosaic.render.draw */
 const DRAW = "source-over";
 
 export interface Frame extends Source {

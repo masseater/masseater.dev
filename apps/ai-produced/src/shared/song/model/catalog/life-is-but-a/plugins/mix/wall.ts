@@ -6,8 +6,10 @@ import { Array as Arr, Predicate, pipe } from "effect";
 import automation from "./automation.json";
 import type { Life } from "./context.ts";
 
+/** @hime5 ai-produced.wall.none */
 const NONE = 0;
 
+/** @hime5 ai-produced.wall.wall */
 const WALL = { first: 0.75, second: 0.6, rise: 0.8 };
 
 interface Anchor {

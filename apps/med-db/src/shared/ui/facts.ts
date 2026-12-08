@@ -2,6 +2,7 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, Predicate, String as Str, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 med-db.facts.separator */
 const SEPARATOR = "・";
 
 /** @stability experimental */

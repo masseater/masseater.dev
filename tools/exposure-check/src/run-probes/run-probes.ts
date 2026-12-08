@@ -5,11 +5,22 @@ import type { HttpClientError } from "effect/http";
 import { MCP_LIST_TOOLS } from "#/exposure/index.ts";
 import type { Probe, ProbeOutcome, ProbeResult } from "#/exposure/index.ts";
 
+/** @hime5 exposure-check.run-probes.timeout */
 const TIMEOUT = Duration.fromInputUnsafe("20 seconds");
+
+/** @hime5 exposure-check.run-probes.backoff */
 const BACKOFF = Duration.fromInputUnsafe("1 second");
+
+/** @hime5 exposure-check.run-probes.retries */
 const RETRIES = 3;
+
+/** @hime5 exposure-check.run-probes.concurrency */
 const CONCURRENCY = 8;
+
+/** @hime5 exposure-check.run-probes.dns-missing */
 const DNS_MISSING = "ENOTFOUND";
+
+/** @hime5 exposure-check.run-probes.mcp-accept */
 const MCP_ACCEPT = "application/json, text/event-stream";
 
 const links = (value: unknown, field: string): readonly unknown[] =>

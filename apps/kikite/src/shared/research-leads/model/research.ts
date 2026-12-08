@@ -14,6 +14,7 @@ import {
 import type { Lead } from "#/shared/interview/index.ts";
 import { modify, read, write } from "#/shared/lib/registry.ts";
 
+/** @hime5 kikite.research.kept-leads */
 const KEPT_LEADS = 12;
 
 const keyOf = ({ theme, points }: InterviewSummary): string =>

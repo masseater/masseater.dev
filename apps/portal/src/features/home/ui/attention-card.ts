@@ -11,12 +11,14 @@ import { Card, RowList } from "#/shared/ui/index.ts";
 
 import { LinkedHeader } from "./linked-header.ts";
 
+/** @hime5 portal.attention-card.text */
 const TEXT = {
   attention: "要対応",
   clear: "対応が必要なものはありません",
   allCredentials: "認証情報をすべて見る",
 } as const;
 
+/** @hime5 portal.attention-card.actions */
 const ACTIONS: Readonly<Record<CredentialState["kind"], string>> = {
   key: "鍵を登録する",
   login: "ログインする",

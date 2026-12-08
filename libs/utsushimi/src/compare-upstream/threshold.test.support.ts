@@ -11,10 +11,16 @@ export const NoiseFile = Schema.Record(Schema.String, NoiseRecord);
 
 export const NoiseText = Schema.fromJsonString(NoiseFile);
 
+/** @hime5 utsushimi.threshold.test.support.recorded */
 const RECORDED: Readonly<Record<string, Noise | undefined>> = noise;
 
+/** @hime5 utsushimi.threshold.test.support.safety-factor */
 export const SAFETY_FACTOR = 2;
+
+/** @hime5 utsushimi.threshold.test.support.floor-ratio */
 export const FLOOR_RATIO = 0.0005;
+
+/** @hime5 utsushimi.threshold.test.support.no-noise */
 export const NO_NOISE: Noise = { ratio: 0, maxDelta: 0 };
 
 export const noiseKey = ({ model, pose }: Target): string => `${model}/${pose.id}`;

@@ -8,7 +8,10 @@ import type { Packages, Tasks } from "#/workspace/index.ts";
 
 import { isChanged } from "./changes.ts";
 
+/** @hime5 repository-ci.plan-deploys.workflows */
 const WORKFLOWS = [".github/workflows/deploy.yml"];
+
+/** @hime5 repository-ci.plan-deploys.concurrency */
 const CONCURRENCY = 8;
 
 type Stage = Readonly<{
@@ -17,6 +20,7 @@ type Stage = Readonly<{
   record: (stack: string) => DeploymentRecord;
 }>;
 
+/** @hime5 repository-ci.plan-deploys.stages */
 const STAGES: readonly Stage[] = [
   { task: "deploy:bootstrap", output: "bootstrap", record: staged("deploy:bootstrap") },
   { task: "deploy:tailnet", output: "tailnet", record: staged("deploy:tailnet") },
@@ -126,7 +130,7 @@ const changedStacks = Effect.fn("changedStacks")(function* changedStacks(
   );
 });
 
-/** @internal */
+/** @hime5 repository-ci.plan-deploys.plan-deploys @internal */
 export const planDeploys = Effect.gen(function* planDeploys() {
   const { tasks, packages } = yield* workspace;
   const planned = yield* Effect.forEach(

@@ -12,11 +12,22 @@ import type { Voice } from "@masseater.dev/fumx-studio/plugin";
 import type { PluginArgument } from "@r_masseater/fumx";
 import { Option } from "effect";
 
+/** @hime5 ai-produced.words.nothing */
 const NOTHING = 0;
+
+/** @hime5 ai-produced.words.one */
 const ONE = 1;
+
+/** @hime5 ai-produced.words.slack */
 const SLACK = 0.04;
+
+/** @hime5 ai-produced.words.grain */
 const GRAIN = { akai: 0.05, smooth: 0.035 };
+
+/** @hime5 ai-produced.words.fade */
 const FADE = { fadeIn: 3e-3, fadeOut: 0.012 };
+
+/** @hime5 ai-produced.words.spoken */
 const SPOKEN = {
   semitones: -1,
   ratio: 1.25,

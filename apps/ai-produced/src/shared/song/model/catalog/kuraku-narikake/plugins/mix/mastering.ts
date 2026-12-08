@@ -62,4 +62,5 @@ const MasteringSchema = Schema.Struct({
   ceiling: Schema.Finite,
 });
 
+/** @hime5 ai-produced.mastering.mastering */
 export const MASTERING = scoreOf(MasteringSchema)("mastering", mastering);

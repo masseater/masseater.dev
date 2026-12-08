@@ -24,15 +24,22 @@ import {
 } from "./src/config/index.ts";
 import { tailnetFederation } from "./src/join-tailnet/index.ts";
 
+/** @hime5 repositories.alchemy.broker.domain */
 const DOMAIN = "masseater.dev";
+
+/** @hime5 repositories.alchemy.broker.credential-broker-host */
 const CREDENTIAL_BROKER_HOST = `credentials.${DOMAIN}`;
+
+/** @hime5 repositories.alchemy.broker.holon */
 const HOLON = { stack: "masseater-dev-holon", stage: "prod" } as const;
 
+/** @hime5 repositories.alchemy.broker.traced-providers */
 const tracedProviders = withWorkersTracing({
   destinations: [TRACE_DESTINATION],
   traceSampleRate: 0.1,
 })(providers());
 
+/** @hime5 repositories.alchemy.broker.broker */
 const broker: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
   CREDENTIAL_BROKER_AUDIENCE,
   {

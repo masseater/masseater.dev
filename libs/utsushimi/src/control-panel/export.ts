@@ -10,11 +10,18 @@ import { Clipboard } from "./clipboard.ts";
 import { Dom } from "./dom.ts";
 import type { SectionState } from "./sections.ts";
 
+/** @hime5 utsushimi.export.face-keys */
 const FACE_KEYS = ["mouthForm", "mouthWidth"] as const;
+
+/** @hime5 utsushimi.export.note */
 const NOTE =
   "char.json の同じ名前の項目（tune・params・mouthVector・hat・physics_tune・mouthShapes・keyMouthShapes・eyeTune）と置き換えて、モデルを書き出し直すと初期値になります。口の形・口の幅は、「手で動かす」で動かしているときは、そのスライダーの今の値、それ以外のときは、今の初期値です。「動きの好み」の % は、使う人の好みなので、入りません。";
+
+/** @hime5 utsushimi.export.area-style */
 const AREA_STYLE =
   "width:100%;box-sizing:border-box;margin-top:6px;font:11px/1.4 Consolas,monospace;background:#1b1c22;color:#e8e8ea;border:1px solid #474a58;border-radius:6px";
+
+/** @hime5 utsushimi.export.area-rows */
 const AREA_ROWS = 9;
 
 const faceOf = (parts: PanelParts): Table => {
@@ -80,4 +87,5 @@ const wire =
     root.append(button, message);
   };
 
+/** @hime5 utsushimi.export.export */
 export const Export = { wire };

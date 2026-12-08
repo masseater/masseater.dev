@@ -28,8 +28,10 @@ export type DeckValue = typeof Deck.Type;
 
 export type HitValue = typeof Hit.Type;
 
+/** @hime5 portal.slides.excerpt */
 const EXCERPT = 160;
 
+/** @hime5 portal.slides.start */
 const START = 0;
 
 export const deckUrl = (file: string): string => `${PERSONAL_ORIGIN}/decks/${file}.html`;

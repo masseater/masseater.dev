@@ -27,8 +27,10 @@ export interface Trace {
   readonly elapsed: number;
 }
 
+/** @hime5 injection-bisect-demo.trace.start */
 const START = 0;
 
+/** @hime5 injection-bisect-demo.trace.pending */
 const PENDING: Answer = { status: "pending" };
 
 const answerRow = (row: Row, event: Extract<InspectEvent, { type: "answered" }>): Row => {

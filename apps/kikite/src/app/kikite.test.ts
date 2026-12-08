@@ -11,15 +11,34 @@ type Sent = Readonly<{
   headers: Readonly<Record<string, string>>;
 }>;
 
+/** @hime5 kikite.kikite.test.origin */
 const ORIGIN = "https://kikite.test";
+
+/** @hime5 kikite.kikite.test.ok */
 const OK = 200;
+
+/** @hime5 kikite.kikite.test.forbidden */
 const FORBIDDEN = 403;
+
+/** @hime5 kikite.kikite.test.not-found */
 const NOT_FOUND = 404;
+
+/** @hime5 kikite.kikite.test.unsupported-media-type */
 const UNSUPPORTED_MEDIA_TYPE = 415;
+
+/** @hime5 kikite.kikite.test.json-body */
 const JSON_BODY = { "content-type": "application/json" };
+
+/** @hime5 kikite.kikite.test.from-another-site */
 const FROM_ANOTHER_SITE = { ...JSON_BODY, origin: "https://evil.example" };
+
+/** @hime5 kikite.kikite.test.as-a-form */
 const AS_A_FORM = { "content-type": "text/plain" };
+
+/** @hime5 kikite.kikite.test.correction */
 const CORRECTION = "/api/correction";
+
+/** @hime5 kikite.kikite.test.writes */
 const WRITES = [
   { path: CORRECTION, method: "POST" },
   { path: "/api/research", method: "POST" },

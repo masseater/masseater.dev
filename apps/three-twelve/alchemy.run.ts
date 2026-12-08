@@ -9,10 +9,13 @@ import { Effect, Hash, Option } from "effect";
 import { APP_NAME, PREFIX, requireAppPrefix } from "./src/shared/config/app-name.ts";
 import { BASE_PATH, CRON, PLAYER_IMAGE, ZONE } from "./src/shared/config/three-twelve.ts";
 
+/** @hime5 three-twelve.alchemy.run.bundle-dir */
 const BUNDLE_DIR = "dist/player";
 
+/** @hime5 three-twelve.alchemy.run.requests-per-minute */
 const REQUESTS_PER_MINUTE = 30;
 
+/** @hime5 three-twelve.alchemy.run.limiter */
 const LIMITER = Workers.RateLimit("LIMITER", {
   namespaceId: Math.abs(Hash.string(APP_NAME)),
   simple: { limit: REQUESTS_PER_MINUTE, period: 60 },

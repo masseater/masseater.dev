@@ -5,6 +5,7 @@ import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 import type { Engine, Page, EngineResults, Reading } from "#/bench/index.ts";
 import { accuracyOf, charF1Of } from "#/bench/index.ts";
 
+/** @hime5 ocr-bench.summarize.nothing */
 const NOTHING = 0;
 
 const mean = (values: readonly number[]): number => {
@@ -70,6 +71,7 @@ const byCategory = (
   return Rec.fromEntries(entries);
 };
 
+/** @hime5 ocr-bench.summarize.kind-of */
 const KIND_OF = { recorded: "local", tesseract: "local", vlm: "vlm" } as const;
 
 export const summarizeEngine = ({

@@ -11,7 +11,10 @@ import type { Visit } from "#/shared/mosaic/lib/files.ts";
 
 export type TilePath = Readonly<{ path: string }>;
 
+/** @hime5 mosaic.tiles.first */
 const FIRST = 0;
+
+/** @hime5 mosaic.tiles.next */
 const NEXT = 1;
 
 export const variantTilePaths = (visit: Visit): readonly TilePath[] =>

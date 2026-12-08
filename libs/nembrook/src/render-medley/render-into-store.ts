@@ -31,6 +31,7 @@ export interface Rendered {
   readonly roll: readonly Roll[];
 }
 
+/** @hime5 nembrook.render-into-store.none */
 const NONE = 0;
 
 const mixed = (

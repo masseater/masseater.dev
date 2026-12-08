@@ -17,8 +17,10 @@ import { inspected, newestFirst, requestText } from "#/release/releases.ts";
 
 import { Checks, ReleaseTable } from "./release-table.ts";
 
+/** @hime5 nembrook.release-page.ask */
 const ASK = "LUNA に組んで検査する";
 
+/** @hime5 nembrook.release-page.release-page-def */
 const ReleasePageDef = Html.component({
   name: "ReleasePage",
   props: ReleasePageProps,

@@ -11,6 +11,7 @@ import { AppRoute, BASE_PATH, SITE_TITLE } from "#/shared/config/index.ts";
 import { AppMessage, AppModel, sortedBy, toggledSeries } from "./model.ts";
 import { NOT_FOUND_HEAD, pageHeadOf, pageOf } from "./page.ts";
 
+/** @hime5 decision-bench.app.unhovered */
 const UNHOVERED = { focus: Option.none, hovered: Option.none } as const;
 
 const BenchPage = Html.component({
@@ -44,7 +45,7 @@ const BenchPage = Html.component({
   view: (html, model) => pageOf(html, model, html.props.route),
 });
 
-/** @stability experimental */
+/** @hime5 decision-bench.app.app @stability experimental */
 export const app = pages(AppRoute, {
   shell: layout(AppRoute, {
     name: "SiteStage",

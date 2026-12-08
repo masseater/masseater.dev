@@ -8,12 +8,16 @@ import type { Engine, Page } from "#/bench/index.ts";
 import { Reader, readerLayer } from "#/read-pages/index.ts";
 import { writeReport } from "#/report-bench/index.ts";
 
+/** @hime5 ocr-bench.ja-measure-command.one-at-a-time */
 const ONE_AT_A_TIME = { concurrency: 1 } as const;
 
+/** @hime5 ocr-bench.ja-measure-command.no-engines */
 const NO_ENGINES = 0;
 
+/** @hime5 ocr-bench.ja-measure-command.openrouter */
 const OPENROUTER = "OpenRouter";
 
+/** @hime5 ocr-bench.ja-measure-command.local-machine */
 const LOCAL_MACHINE = `${process.platform} ${process.arch}, ${navigator.hardwareConcurrency} CPUs`;
 
 const machineOf = (engine: Engine): string => {
@@ -81,6 +85,7 @@ const measure = Effect.fn("measure")(function* measure(names: readonly string[])
   yield* writeReport;
 });
 
+/** @hime5 ocr-bench.ja-measure-command.command */
 const command = Command.make(
   "ja-measure",
   {
@@ -92,6 +97,7 @@ const command = Command.make(
   ({ engines }) => measure(engines),
 );
 
+/** @hime5 ocr-bench.ja-measure-command.services */
 const services = Layer.mergeAll(readerLayer.pipe(Layer.provide(openRouter)), resultsLayer);
 
 export const runJaMeasure = (): void => {

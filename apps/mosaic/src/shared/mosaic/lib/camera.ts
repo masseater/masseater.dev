@@ -1,11 +1,24 @@
 import { Option, Number as Num } from "effect";
 
+/** @hime5 mosaic.camera.cell-width */
 export const CELL_WIDTH = 16;
+
+/** @hime5 mosaic.camera.cell-height */
 export const CELL_HEIGHT = 9;
+
+/** @hime5 mosaic.camera.fit-margin */
 const FIT_MARGIN = 0.94;
+
+/** @hime5 mosaic.camera.min-zoom-of-fit */
 const MIN_ZOOM_OF_FIT = 0.6;
+
+/** @hime5 mosaic.camera.max-tile-pixels */
 const MAX_TILE_PIXELS = 640;
+
+/** @hime5 mosaic.camera.half */
 const HALF = 0.5;
+
+/** @hime5 mosaic.camera.first */
 const FIRST = 0;
 
 export interface Size {

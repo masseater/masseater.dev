@@ -40,6 +40,7 @@ const articleView = <Msg>(html: Html.H<Msg>, article: Article): View.Content<Msg
 
 const NoModel = Schema.Struct({});
 
+/** @hime5 sloppedia.wiki-page.articles */
 const ARTICLES = { articles: { query: ListArticles, args: () => ({}) } } as const;
 
 const MainPageNoDeps = Html.component({

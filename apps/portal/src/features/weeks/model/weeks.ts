@@ -19,14 +19,19 @@ export type MonthValue = Readonly<{ key: string; label: string; weeks: readonly 
 
 type Dated = Readonly<{ start: string; memo: MemoValue }>;
 
+/** @hime5 portal.weeks.week-name */
 const WEEK_NAME = /^weekly-(?<start>\d{4}-\d{2}-\d{2})$/u;
 
+/** @hime5 portal.weeks.last-day */
 const LAST_DAY = { days: 6 } as const;
 
+/** @hime5 portal.weeks.month-key */
 const MONTH_KEY = { from: 0, to: 7 } as const;
 
+/** @hime5 portal.weeks.recent-weeks */
 const RECENT_WEEKS = 2;
 
+/** @hime5 portal.weeks.any */
 const ANY = "";
 
 const startOf = (memo: MemoValue): Option.Option<Dated> =>

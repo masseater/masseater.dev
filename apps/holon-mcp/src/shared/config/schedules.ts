@@ -3,8 +3,10 @@ import type { ScheduleDefinition } from "./schedule-definition.ts";
 import { JST } from "./schedule-definition.ts";
 import { promptOf } from "./schedule-prompt.ts";
 
+/** @hime5 holon-mcp.schedules.opus */
 const OPUS = "claude-opus-5-5";
 
+/** @hime5 holon-mcp.schedules.schedules */
 export const SCHEDULES: readonly ScheduleDefinition[] = [
   ...COLLECTOR_SCHEDULES,
   {

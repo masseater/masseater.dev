@@ -7,6 +7,7 @@ import {
   extractFromImage,
   readFragments,
   rereadLowConfidence,
+  METHOD,
 } from "@r_masseater/ocr-decide";
 import type { DecisionModel, Extraction, Fragment, ModelApi } from "@r_masseater/ocr-decide";
 import { Array as Arr, Effect, Option } from "effect";
@@ -14,8 +15,10 @@ import { Array as Arr, Effect, Option } from "effect";
 import { costOf, skipped, timed } from "#/measurement/index.ts";
 import type { Attempt, Timed, Document } from "#/measurement/index.ts";
 
+/** @hime5 ocr-bench.outcome.generator-label */
 const GENERATOR_LABEL = "Gemini 3.5 Flash Lite";
 
+/** @hime5 ocr-bench.outcome.one-at-a-time */
 const ONE_AT_A_TIME = { concurrency: 1 } as const;
 
 export const labelOf = (model: string): string =>
@@ -69,14 +72,14 @@ const decisionOutcomes = Effect.fn("ocr-measure.decision")(function* decisionOut
   const outcomes: readonly Outcome[] = [
     {
       ...base,
-      method: "ocr-decision",
+      method: METHOD.ocrDecision,
       seconds: ocr.seconds + plain.seconds,
       costUsd: costOf(plain.attempt),
       extraction: plain.attempt,
     },
     {
       ...base,
-      method: "ocr-reread-decision",
+      method: METHOD.ocrRereadDecision,
       seconds: ocr.seconds + reread.seconds + corrected.seconds,
       costUsd: costOf(reread.attempt) + costOf(corrected.attempt),
       extraction: corrected.attempt,
@@ -91,7 +94,7 @@ const generationOutcome = Effect.fn("ocr-measure.generation")(function* generati
   const direct = yield* timed(extractFromImage({ image: request.image, fields: INVOICE_FIELDS }));
   const outcome: Outcome = {
     id: request.id,
-    method: "image-generation",
+    method: METHOD.imageGeneration,
     model: DEFAULT_GENERATOR_MODEL,
     label: GENERATOR_LABEL,
     seconds: direct.seconds,

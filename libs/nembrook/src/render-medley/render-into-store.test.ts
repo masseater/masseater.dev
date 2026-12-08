@@ -7,10 +7,16 @@ import { design, songs } from "#/render-medley/arrange.test.support.ts";
 import { renderInto } from "./render-into-store.ts";
 import type { StoreJob } from "./render-into-store.ts";
 
+/** @hime5 nembrook.render-into-store.test.key */
 const KEY = "design";
+
+/** @hime5 nembrook.render-into-store.test.missing */
 const MISSING = "no SoundFont at audio/medley-gm.sf2";
+
+/** @hime5 nembrook.render-into-store.test.unknown */
 const UNKNOWN = "unknown";
 
+/** @hime5 nembrook.render-into-store.test.bank */
 const BANK = Effect.fail(MISSING);
 
 const job = (named: string): StoreJob => ({

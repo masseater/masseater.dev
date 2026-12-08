@@ -11,6 +11,7 @@ import {
 } from "#/shared/owner-profile/index.ts";
 import type { ProfileSection } from "#/shared/owner-profile/index.ts";
 
+/** @hime5 watashi-mcp.profile-document.server.not-built */
 const NOT_BUILT = `${DOCUMENT_TITLE}\n\nThe profile has not been built yet.\n`;
 
 export type ProfileDocument = Readonly<{
@@ -19,6 +20,7 @@ export type ProfileDocument = Readonly<{
   sectionsJa: readonly ProfileSection[];
 }>;
 
+/** @hime5 watashi-mcp.profile-document.server.empty */
 const EMPTY: ProfileDocument = { builtAt: "", sections: [], sectionsJa: [] };
 
 export const userMd = (
@@ -33,6 +35,7 @@ export const userMd = (
     ),
   );
 
+/** @hime5 watashi-mcp.profile-document.server.profile-document */
 export const profileDocument: Effect.Effect<ProfileDocument, StorageFailed, Database> =
   latestProfile.pipe(
     Effect.map(

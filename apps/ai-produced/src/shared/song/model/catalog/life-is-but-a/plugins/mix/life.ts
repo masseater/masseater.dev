@@ -8,12 +8,25 @@ import { Array as Arr, Option, String as Str, pipe } from "effect";
 import type { Life, Sink, Times } from "./context.ts";
 import { sweepOf } from "./sweep.ts";
 
+/** @hime5 ai-produced.life.seconds-per-bar-at-one-bpm */
 const SECONDS_PER_BAR_AT_ONE_BPM = 240;
+
+/** @hime5 ai-produced.life.control-rate */
 const CONTROL_RATE = 16;
+
+/** @hime5 ai-produced.life.spare */
 const SPARE = 2;
+
+/** @hime5 ai-produced.life.resting-cutoff */
 const RESTING_CUTOFF = 160;
+
+/** @hime5 ai-produced.life.none */
 const NONE = 0;
+
+/** @hime5 ai-produced.life.straight */
 const STRAIGHT = 0.5;
+
+/** @hime5 ai-produced.life.words */
 const WORDS = " ";
 
 const trackOf = (name: string): string => pipe(name, Str.toLowerCase, Str.replaceAll(" ", "-"));

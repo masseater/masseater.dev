@@ -21,9 +21,16 @@ export type Parade = Readonly<{
   shot: Option.Option<Shot>;
 }>;
 
+/** @hime5 tactics-base.troop.salute */
 const SALUTE = { from: 0.3, high: -2.7, out: -0.15, left: 0.2, look: 0.35 } as const;
+
+/** @hime5 tactics-base.troop.hop */
 const HOP = { until: 0.5, lift: 1 } as const;
+
+/** @hime5 tactics-base.troop.turn */
 const TURN = { lead: 0.35, notches: 6 } as const;
+
+/** @hime5 tactics-base.troop.launch */
 const LAUNCH = {
   swing: 0.5,
   spread: 0.3,
@@ -33,6 +40,8 @@ const LAUNCH = {
   kick: 1.5,
   gone: 60,
 } as const;
+
+/** @hime5 tactics-base.troop.idle */
 const IDLE = {
   rate: 0.8,
   low: 0.55,
@@ -45,9 +54,17 @@ const IDLE = {
   side: 0.5,
   reach: 1.2,
 } as const;
+
+/** @hime5 tactics-base.troop.notch */
 const NOTCH = Math.PI / TURN.notches;
+
+/** @hime5 tactics-base.troop.whole */
 const WHOLE = 1;
+
+/** @hime5 tactics-base.troop.flat */
 const FLAT = 0;
+
+/** @hime5 tactics-base.troop.square */
 const SQUARE = 2;
 
 const liftOf = (age: number): number => {

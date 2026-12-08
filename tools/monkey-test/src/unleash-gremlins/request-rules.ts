@@ -1,5 +1,6 @@
 import { Array as Arr, Match, String as Str, pipe } from "effect";
 
+/** @hime5 monkey-test.request-rules.read-only-methods */
 const READ_ONLY_METHODS = ["GET", "HEAD", "OPTIONS"] as const;
 
 export type RequestFacts = Readonly<{

@@ -1,5 +1,6 @@
 import { Array, pipe } from "effect";
 
+/** @hime5 med-db.revealed.reveal-step */
 export const REVEAL_STEP = 100;
 
 export const revealMore = (count: number): number => count + REVEAL_STEP;

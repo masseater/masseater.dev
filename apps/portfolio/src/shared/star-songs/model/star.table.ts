@@ -1,5 +1,6 @@
 import { primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
+/** @hime5 portfolio.star.table.star */
 export const star = sqliteTable(
   "star",
   {

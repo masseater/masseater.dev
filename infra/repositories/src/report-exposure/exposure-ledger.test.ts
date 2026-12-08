@@ -9,6 +9,7 @@ import type { Claims } from "#/credential/index.ts";
 
 import { ReportJson, notify, remember } from "./exposure-ledger.ts";
 
+/** @hime5 repositories.exposure-ledger.test.claims */
 const CLAIMS: typeof Claims.Type = {
   repository_owner: "masseater",
   repository_owner_id: "62135405",
@@ -22,18 +23,27 @@ const CLAIMS: typeof Claims.Type = {
   environment: "exposure",
 };
 
+/** @hime5 repositories.exposure-ledger.test.found */
 const FOUND = {
   fingerprint: "open-host:kikite.masseater.dev",
   line: "認証なしの GET が 200 を返した",
 };
 
+/** @hime5 repositories.exposure-ledger.test.almost-a-day */
 const ALMOST_A_DAY = Duration.fromInputUnsafe("23 hours");
+
+/** @hime5 repositories.exposure-ledger.test.an-hour */
 const AN_HOUR = Duration.fromInputUnsafe("1 hour");
+
+/** @hime5 repositories.exposure-ledger.test.once */
 const ONCE = 1;
+
+/** @hime5 repositories.exposure-ledger.test.twice */
 const TWICE = 2;
 
 type Queue = Readonly<{ env: QueuedEnv; sent: Ref.Ref<readonly ClaudeRequest[]> }>;
 
+/** @hime5 repositories.exposure-ledger.test.with-queue */
 const withQueue: Effect.Effect<Queue> = Effect.gen(function* withQueue() {
   const sent = yield* Ref.make<readonly ClaudeRequest[]>([]);
   const context = yield* Effect.context();
@@ -46,6 +56,7 @@ const withQueue: Effect.Effect<Queue> = Effect.gen(function* withQueue() {
   return { env, sent };
 });
 
+/** @hime5 repositories.exposure-ledger.test.clock */
 const clock = TestClock.layer();
 
 const run = <Value>(effect: Effect.Effect<Value>): Promise<Value> =>
@@ -117,6 +128,7 @@ test("何も見つからなければ知らせない", () =>
     }),
   ));
 
+/** @hime5 repositories.exposure-ledger.test.emitted */
 const EMITTED = [
   "認証なしの GET https://kikite.masseater.dev/api/sessions?limit=1 が 200 を返した",
   "POST https://portal.masseater.dev/mcp に届かなかった（RequestError: Transport error (POST https://portal.masseater.dev/mcp)）",
@@ -126,7 +138,10 @@ const EMITTED = [
   "api.masseater.dev の DNS がプロキシを通らず、Access を飛ばして 203.0.113.7 に届く",
 ];
 
+/** @hime5 repositories.exposure-ledger.test.max-findings */
 const MAX_FINDINGS = 200;
+
+/** @hime5 repositories.exposure-ledger.test.max-length */
 const MAX_LENGTH = 500;
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));

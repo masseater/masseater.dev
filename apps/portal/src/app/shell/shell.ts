@@ -10,8 +10,10 @@ import type { ShellMessageValue } from "./shell-message.ts";
 import type { ShellState } from "./shell-state.ts";
 import { ReadSidebar } from "./sidebar-store.ts";
 
+/** @hime5 portal.shell.skip */
 const SKIP = "本文へ移動";
 
+/** @hime5 portal.shell.restored */
 const restored = ReadSidebar().pipe(
   Mount.map(({ open, width }) => ShellMessage.RestoredSidebar({ open, width })),
 );

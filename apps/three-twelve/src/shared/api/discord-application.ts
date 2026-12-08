@@ -13,6 +13,7 @@ const Application = Schema.Struct({
   team: Schema.NullOr(Schema.Struct({ owner_user_id: Schema.String })),
 });
 
+/** @hime5 three-twelve.discord-application.ok */
 const OK = 200;
 
 const BotToken = Schema.String.check(Schema.isPattern(/^[\w.-]+$/u));

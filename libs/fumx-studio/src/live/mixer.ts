@@ -9,10 +9,19 @@ import { slide, targetsOf } from "./targets.ts";
 import type { Targets } from "./targets.ts";
 import { transportOf } from "./transport.ts";
 
+/** @hime5 fumx-studio.mixer.ramp */
 const RAMP = 256;
+
+/** @hime5 fumx-studio.mixer.slew-seconds */
 const SLEW_SECONDS = 6e-3;
+
+/** @hime5 fumx-studio.mixer.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.mixer.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.mixer.step */
 const STEP = ONE / (SLEW_SECONDS * SAMPLE_RATE);
 
 export type Mastering = (channel: Float32Array, at: readonly [number, number]) => void;

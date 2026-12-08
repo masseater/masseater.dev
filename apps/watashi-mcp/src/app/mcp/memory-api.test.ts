@@ -7,17 +7,30 @@ import type { Database } from "#/shared/db/index.server.ts";
 import { serveMemories } from "./conversation-api.server.ts";
 import { resetDatabase, provided, gate, SIGNED_IN } from "./upload.test.support.ts";
 
+/** @hime5 watashi-mcp.memory-api.test.endpoint */
 const ENDPOINT = "https://watashi.masseater.dev/api/memories";
 
+/** @hime5 watashi-mcp.memory-api.test.ok */
 const OK = 200;
+
+/** @hime5 watashi-mcp.memory-api.test.bad-request */
 const BAD_REQUEST = 400;
+
+/** @hime5 watashi-mcp.memory-api.test.method-not-allowed */
 const METHOD_NOT_ALLOWED = 405;
+
+/** @hime5 watashi-mcp.memory-api.test.unprocessable */
 const UNPROCESSABLE = 422;
+
+/** @hime5 watashi-mcp.memory-api.test.one-revision */
 const ONE_REVISION = 1;
+
+/** @hime5 watashi-mcp.memory-api.test.two-revisions */
 const TWO_REVISIONS = 2;
 
 type Reply = Readonly<{ status: number; body: unknown }>;
 
+/** @hime5 watashi-mcp.memory-api.test.bicycle */
 const bicycle = {
   project: "個人PJ",
   name: "bicycle",
@@ -25,6 +38,7 @@ const bicycle = {
   content: "週末だけ乗る",
 };
 
+/** @hime5 watashi-mcp.memory-api.test.train */
 const train = { project: "個人PJ", name: "train", description: "電車", content: "平日に乗る" };
 
 const replyOf = (response: Response): Effect.Effect<Reply> =>
@@ -32,6 +46,7 @@ const replyOf = (response: Response): Effect.Effect<Reply> =>
     Effect.map((parsed) => ({ status: response.status, body: parsed })),
   );
 
+/** @hime5 watashi-mcp.memory-api.test.signed */
 const SIGNED: HeadersInit = { [SIGNED_IN]: "yes" };
 
 const put = (body: unknown): Effect.Effect<Reply> =>

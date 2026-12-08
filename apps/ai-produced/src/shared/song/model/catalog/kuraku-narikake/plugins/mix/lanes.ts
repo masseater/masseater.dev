@@ -3,7 +3,10 @@ import type { Bus } from "@masseater.dev/fumx-studio/studio";
 import { groupsOf } from "@r_masseater/node-repo/text";
 import { Option, String as Str, pipe } from "effect";
 
+/** @hime5 ai-produced.lanes.lane */
 const LANE = /^(?:@(?<send>[a-z]+)|(?<part>[a-z]+)):/u;
+
+/** @hime5 ai-produced.lanes.continued */
 const CONTINUED = /^-\d+$/u;
 
 export const trackNameOf = (name: string): string =>

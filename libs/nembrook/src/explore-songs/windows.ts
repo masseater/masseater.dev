@@ -4,10 +4,16 @@ import { BEATS_PER_BAR, REST, STEPS_PER_BAR, STEPS_PER_BEAT, barBeat } from "#/s
 import type { Song } from "#/song/index.ts";
 import { count, sum } from "#/tally.ts";
 
+/** @hime5 nembrook.explore-songs.windows.none */
 const NONE = 0;
+
+/** @hime5 nembrook.explore-songs.windows.one */
 const ONE = 1;
 
+/** @hime5 nembrook.explore-songs.windows.window-bars */
 export const WINDOW_BARS = 4;
+
+/** @hime5 nembrook.explore-songs.windows.window-beats */
 export const WINDOW_BEATS = WINDOW_BARS * BEATS_PER_BAR;
 
 export interface Window {

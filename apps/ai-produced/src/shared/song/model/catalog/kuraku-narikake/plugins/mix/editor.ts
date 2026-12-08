@@ -6,8 +6,13 @@ import type { Kuraku } from "./kuraku.ts";
 import { looped } from "./loop.ts";
 import type { CueEdit } from "./score-schema.ts";
 
+/** @hime5 ai-produced.editor.mute-fade */
 const MUTE_FADE = 3e-3;
+
+/** @hime5 ai-produced.editor.no-pitch */
 const NO_PITCH = 0;
+
+/** @hime5 ai-produced.editor.loop-label */
 const LOOP_LABEL = "loop, halving";
 
 export interface Editing {

@@ -9,6 +9,7 @@ import type { Plugin } from "unified";
 
 import { SpeakerSchema } from "#/shared/entry/index.server.ts";
 
+/** @hime5 portfolio.remark-dialogue.component */
 const COMPONENT = "Speech";
 
 const decodeSpeaker = Schema.decodeUnknownOption(SpeakerSchema);

@@ -29,18 +29,23 @@ export type Normalized = Readonly<{ body: Body; assumed: readonly string[] }>;
 
 type Span = Readonly<{ start: string; end: string; open: boolean; untilStart: boolean }>;
 
+/** @hime5 watashi-mcp.life-record.referable */
 const REFERABLE = [...LIFE_RECORDS, "memory"] as const;
 
 export type Referable = (typeof REFERABLE)[number];
 
 export type Ref = Readonly<{ record: Referable; id: number }>;
 
+/** @hime5 watashi-mcp.life-record.none */
 export const NONE = "";
 
+/** @hime5 watashi-mcp.life-record.self */
 export const SELF = "self";
 
+/** @hime5 watashi-mcp.life-record.ref-pattern */
 const REF_PATTERN = /^(?<record>[a-z_]+):(?<id>\d+)$/u;
 
+/** @hime5 watashi-mcp.life-record.time-fields */
 const TIME_FIELDS: Readonly<Record<LifeRecordName, readonly string[]>> = {
   life_event: ["at", "until"],
   media_item: ["firstAt", "lastAt", "acquiredAt"],
@@ -52,6 +57,7 @@ const TIME_FIELDS: Readonly<Record<LifeRecordName, readonly string[]>> = {
   metric_definition: [],
 };
 
+/** @hime5 watashi-mcp.life-record.spans */
 const SPANS: Readonly<Record<LifeRecordName, Span>> = {
   life_event: { start: "at", end: "until", open: false, untilStart: false },
   media_item: { start: "firstAt", end: "lastAt", open: false, untilStart: false },
@@ -63,6 +69,7 @@ const SPANS: Readonly<Record<LifeRecordName, Span>> = {
   metric_definition: { start: NONE, end: NONE, open: true, untilStart: false },
 };
 
+/** @hime5 watashi-mcp.life-record.label-fields */
 const LABEL_FIELDS: Readonly<Record<LifeRecordName, string>> = {
   life_event: "kind",
   media_item: "mediaType",
@@ -74,6 +81,7 @@ const LABEL_FIELDS: Readonly<Record<LifeRecordName, string>> = {
   metric_definition: "metric",
 };
 
+/** @hime5 watashi-mcp.life-record.about-fields */
 const ABOUT_FIELDS: Readonly<Record<LifeRecordName, string>> = {
   life_event: NONE,
   media_item: "title",
@@ -85,6 +93,7 @@ const ABOUT_FIELDS: Readonly<Record<LifeRecordName, string>> = {
   metric_definition: NONE,
 };
 
+/** @hime5 watashi-mcp.life-record.defaults */
 const DEFAULTS: Readonly<Record<LifeRecordName, Body>> = {
   life_event: {},
   media_item: {},

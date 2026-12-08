@@ -7,10 +7,19 @@ import { authorizedKey, signCertificate } from "#/ssh-certificate.ts";
 
 import { SSH_CA, signingKey } from "./signing-keys.ts";
 
+/** @hime5 repositories.ssh-certificate.test.issued-at */
 const ISSUED_AT = 1_800_000_000_000;
+
+/** @hime5 repositories.ssh-certificate.test.lifetime-seconds */
 const LIFETIME_SECONDS = 3600;
+
+/** @hime5 repositories.ssh-certificate.test.ms-per-second */
 const MS_PER_SECOND = 1000;
+
+/** @hime5 repositories.ssh-certificate.test.key-id */
 const KEY_ID = "sundries";
+
+/** @hime5 repositories.ssh-certificate.test.principal */
 const PRINCIPAL = "u1";
 
 const generateKey = (): ReturnType<ReturnType<typeof signingKey>> =>
@@ -20,6 +29,7 @@ const ExtensionNames = Schema.Array(Schema.Struct({ name: Schema.String }));
 
 const extensionNames = Schema.decodeUnknownEffect(ExtensionNames);
 
+/** @hime5 repositories.ssh-certificate.test.issue */
 const issue = Effect.gen(function* issue() {
   const ca = yield* generateKey();
   const subject = yield* generateKey();

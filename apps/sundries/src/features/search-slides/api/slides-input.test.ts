@@ -5,9 +5,16 @@ import { DeckInput } from "./slides-input.ts";
 
 const readable = Schema.is(DeckInput);
 
+/** @hime5 sundries.slides-input.test.leaves-room */
 const LEAVES_ROOM = 56;
+
+/** @hime5 sundries.slides-input.test.too-long */
 const TOO_LONG = 57;
+
+/** @hime5 sundries.slides-input.test.multibyte-fits */
 const MULTIBYTE_FITS = 18;
+
+/** @hime5 sundries.slides-input.test.multibyte-too-long */
 const MULTIBYTE_TOO_LONG = 19;
 
 const deckOf =

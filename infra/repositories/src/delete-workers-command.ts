@@ -5,6 +5,7 @@ import { Array as Arr, Config, Console, Effect, Stream } from "effect";
 import { cloudflare } from "#/cloudflare-layer.ts";
 import { requestedNames } from "#/manage-repositories/index.ts";
 
+/** @hime5 repositories.delete-workers-command.delete-workers */
 const deleteWorkers = Effect.gen(function* deleteWorkers() {
   const accountId = yield* Config.String("CLOUDFLARE_ACCOUNT_ID");
   const names = yield* requestedNames("WORKERS");

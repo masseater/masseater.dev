@@ -7,6 +7,7 @@ export const ViewState = Schema.Record(Schema.String, Observation);
 type ObservationValue = typeof Observation.Type;
 export type ViewStateValue = typeof ViewState.Type;
 
+/** @hime5 nimado-collect.view-state.hot-views */
 const HOT_VIEWS = 5000;
 
 const isHot = ([views]: ObservationValue): boolean =>

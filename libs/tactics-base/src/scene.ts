@@ -34,7 +34,10 @@ export type World = Readonly<{
   step: (pulse: Pulse, alertOf: (id: string) => Alert) => void;
 }>;
 
+/** @hime5 tactics-base.scene.blink */
 const BLINK = { period: 20, lit: 10 } as const;
+
+/** @hime5 tactics-base.scene.flag */
 const FLAG = { rate: 2.5, pair: 2, raised: 0 } as const;
 
 const waveFlag = (members: readonly Member[], time: number, still: boolean): void => {

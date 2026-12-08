@@ -3,6 +3,7 @@ import { Array as Arr, pipe } from "effect";
 
 import type { ManagedRepository } from "./github-repositories.ts";
 
+/** @hime5 repositories.repository-plan.merge-policy */
 export const MERGE_POLICY = {
   allowSquashMerge: true,
   allowMergeCommit: false,
@@ -10,6 +11,7 @@ export const MERGE_POLICY = {
   deleteBranchOnMerge: true,
 } as const satisfies Partial<RepositoryProps>;
 
+/** @hime5 repositories.repository-plan.public-policy */
 export const PUBLIC_POLICY = {
   ...MERGE_POLICY,
   allowAutoMerge: true,

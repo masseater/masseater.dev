@@ -5,14 +5,17 @@ import { ENGINES, Results } from "#/bench/index.ts";
 
 import { summarizeEngine } from "./summarize.ts";
 
+/** @hime5 ocr-bench.report.nothing */
 const NOTHING = 0;
 
+/** @hime5 ocr-bench.report.one-at-a-time */
 const ONE_AT_A_TIME = { concurrency: 1 } as const;
 
 const byAccuracyDescending = Order.flip(
   Order.mapInput(Order.Number, (run: ReturnType<typeof summarizeEngine>) => run.accuracy),
 );
 
+/** @hime5 ocr-bench.report.write-report */
 export const writeReport = Effect.gen(function* writeReport() {
   const results = yield* Results;
   const pages = yield* results.pages;

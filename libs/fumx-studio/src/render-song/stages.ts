@@ -8,11 +8,22 @@ import { compressionCurve, heldCurve, limitCurve } from "#/studio/index.ts";
 import type { EffectOf } from "./effect-kinds.ts";
 import { Unplayable } from "./unplayable.ts";
 
+/** @hime5 fumx-studio.stages.every */
 export const EVERY = 64;
+
+/** @hime5 fumx-studio.stages.none */
 const NONE = 0;
+
+/** @hime5 fumx-studio.stages.default-attack-ms */
 const DEFAULT_ATTACK_MS = 10;
+
+/** @hime5 fumx-studio.stages.default-release-ms */
 const DEFAULT_RELEASE_MS = 120;
+
+/** @hime5 fumx-studio.stages.default-lookahead-ms */
 const DEFAULT_LOOKAHEAD_MS = 5;
+
+/** @hime5 fumx-studio.stages.default-limit-release-ms */
 const DEFAULT_LIMIT_RELEASE_MS = 80;
 
 export type Curve = Float32Array<ArrayBuffer>;

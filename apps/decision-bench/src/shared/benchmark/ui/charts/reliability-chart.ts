@@ -40,13 +40,25 @@ export type SeriesControls<Msg> = Readonly<{
   onPoint: (point: Readonly<{ model: string; key: string }>) => Msg;
 }>;
 
+/** @hime5 decision-bench.reliability-chart.x-label */
 const X_LABEL = "確信度";
+
+/** @hime5 decision-bench.reliability-chart.y-label */
 const Y_LABEL = "実際の正解率";
+
+/** @hime5 decision-bench.reliability-chart.dash */
 const DASH = "4 4";
+
+/** @hime5 decision-bench.reliability-chart.next-point */
 const NEXT_POINT = 1;
+
+/** @hime5 decision-bench.reliability-chart.radius */
 const RADIUS = "4";
+
+/** @hime5 decision-bench.reliability-chart.hit-radius */
 const HIT_RADIUS = "10";
 
+/** @hime5 decision-bench.reliability-chart.emphasis */
 const EMPHASIS = {
   plain: { width: "2", opacity: "1" },
   focused: { width: "3", opacity: "1" },

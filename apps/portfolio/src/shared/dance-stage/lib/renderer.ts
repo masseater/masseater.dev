@@ -6,17 +6,40 @@ import type { Fn } from "./fn.ts";
 import { contextOf, link, makeBuffer, makeQuad, makeTexture } from "./gl.ts";
 import type { Buffer, Gl, Size } from "./gl.ts";
 
+/** @hime5 portfolio.renderer.quad-vertices */
 const QUAD_VERTICES = 4;
+
+/** @hime5 portfolio.renderer.origin */
 const ORIGIN = 0;
+
+/** @hime5 portfolio.renderer.pose-points */
 export const POSE_POINTS = 33;
+
+/** @hime5 portfolio.renderer.pose-fields */
 export const POSE_FIELDS = 4;
+
+/** @hime5 portfolio.renderer.bands */
 export const BANDS = 8;
+
+/** @hime5 portfolio.renderer.text-rows */
 export const TEXT_ROWS = 8;
+
+/** @hime5 portfolio.renderer.ping-pong */
 const PING_PONG = 2;
+
+/** @hime5 portfolio.renderer.single */
 const SINGLE = 1;
+
+/** @hime5 portfolio.renderer.next */
 const NEXT = 1;
+
+/** @hime5 portfolio.renderer.first-tick */
 const FIRST_TICK = 0;
+
+/** @hime5 portfolio.renderer.units */
 const UNITS = { dance: 0, history: 1, glyphs: 2 } as const;
+
+/** @hime5 portfolio.renderer.first-input-unit */
 const FIRST_INPUT_UNIT = 3;
 
 export const emptyPose = (): Float32Array => new Float32Array(POSE_POINTS * POSE_FIELDS);

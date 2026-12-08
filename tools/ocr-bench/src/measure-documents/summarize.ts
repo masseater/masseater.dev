@@ -7,17 +7,22 @@ import type { Document, FieldId } from "#/measurement/index.ts";
 
 import type { Outcome } from "./outcome.ts";
 
+/** @hime5 ocr-bench.summarize.kind-labels */
 const KIND_LABELS = { receipt: "レシート", invoice: "請求書" } as const;
 
+/** @hime5 ocr-bench.summarize.condition-labels */
 const CONDITION_LABELS = { clean: "", degraded: "（劣化）" } as const;
 
+/** @hime5 ocr-bench.summarize.none */
 const NONE = 0;
 
+/** @hime5 ocr-bench.summarize.field-ids */
 const FIELD_IDS: readonly FieldId[] = pipe(
   INVOICE_FIELDS,
   Arr.map(({ id }) => id),
 );
 
+/** @hime5 ocr-bench.summarize.groups */
 export const GROUPS = pipe(
   KINDS,
   Arr.flatMap((kind) =>

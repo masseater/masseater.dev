@@ -3,6 +3,7 @@ import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 
 import { BASE_PATH, PAGES } from "./site.ts";
 
+/** @hime5 nikogori.site.test.untyped-inputs */
 const UNTYPED_INPUTS = [
   "keydown",
   "keyup",
@@ -19,7 +20,11 @@ const UNTYPED_INPUTS = [
   "deviceorientation",
   "resize",
 ] as const;
+
+/** @hime5 nikogori.site.test.timeout-ms */
 const TIMEOUT_MS = 20_000;
+
+/** @hime5 nikogori.site.test.settle-ms */
 const SETTLE_MS = 300;
 
 type Loaded = Readonly<{ frame: HTMLIFrameElement; view: Window; errors: readonly string[] }>;

@@ -3,6 +3,7 @@ import { expect, test } from "vite-plus/test";
 
 import { pickRoom } from "./voice-room.ts";
 
+/** @hime5 three-twelve.voice-room.test.room */
 const room = { id: "1", name: "雑談", listeners: 1, joinable: true, afk: false } as const;
 
 test("いちばん人の多い部屋を選ぶ", () => {

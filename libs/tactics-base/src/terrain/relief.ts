@@ -1,7 +1,12 @@
 import type { Terrain } from "./tile.ts";
 
+/** @hime5 tactics-base.relief.near */
 const NEAR = 1.3;
+
+/** @hime5 tactics-base.relief.sea-floor */
 const SEA_FLOOR = 0;
+
+/** @hime5 tactics-base.relief.square */
 const SQUARE = 2;
 
 export const groundAt =

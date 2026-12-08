@@ -7,12 +7,25 @@ import { designed } from "./coefficients.ts";
 import type { Coefficients } from "./coefficients.ts";
 import { MASTERING } from "./mastering.ts";
 
+/** @hime5 ai-produced.core-state.one */
 const ONE = 1;
+
+/** @hime5 ai-produced.core-state.two */
 const TWO = 2;
+
+/** @hime5 ai-produced.core-state.bands */
 const BANDS = 3;
+
+/** @hime5 ai-produced.core-state.state-slots */
 const STATE_SLOTS = 256;
+
+/** @hime5 ai-produced.core-state.envelopes */
 const ENVELOPES = 8;
+
+/** @hime5 ai-produced.core-state.silent */
 const SILENT = 0;
+
+/** @hime5 ai-produced.core-state.cursor */
 const CURSOR = { position: 0, sideLow: 1, size: 2 } as const;
 
 export const CurvesSchema = Schema.Struct({

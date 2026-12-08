@@ -20,18 +20,25 @@ beforeEach(() => {
   return Effect.runPromise(resetDatabase);
 });
 
+/** @hime5 holon-mcp.mcp.schedule-queue.test.minute */
 const MINUTE = 60_000;
 
+/** @hime5 holon-mcp.mcp.schedule-queue.test.slot */
 const SLOT = 1_795_957_200_000;
 
+/** @hime5 holon-mcp.mcp.schedule-queue.test.one */
 const ONE = 1;
 
+/** @hime5 holon-mcp.mcp.schedule-queue.test.nothing */
 const NOTHING = 0;
 
+/** @hime5 holon-mcp.mcp.schedule-queue.test.twice */
 const TWICE = 2;
 
+/** @hime5 holon-mcp.mcp.schedule-queue.test.unanswered */
 const UNANSWERED = Option.getOrNull(Option.none());
 
+/** @hime5 holon-mcp.mcp.schedule-queue.test.queued-slot */
 const slot: QueuedSlot = {
   text: "定期タスク「メモリ整理」(memory-tidy)",
   sender: "schedule",
@@ -48,6 +55,7 @@ const Row = Schema.Struct({
 
 const decodeRows = Schema.decodeUnknownEffect(Schema.Struct({ requests: Schema.Array(Row) }));
 
+/** @hime5 holon-mcp.mcp.schedule-queue.test.take */
 const take = value("claude-code")("take_claude_requests")({}).pipe(
   Effect.flatMap(decodeRows),
   Effect.map(({ requests }) => requests),
@@ -65,16 +73,22 @@ const queueSlotsAt =
 
 const queueAt = queueSlotsAt([slot]);
 
+/** @hime5 holon-mcp.mcp.schedule-queue.test.minutes-per-hour */
 const MINUTES_PER_HOUR = 60;
 
+/** @hime5 holon-mcp.mcp.schedule-queue.test.hour */
 const HOUR = MINUTES_PER_HOUR * MINUTE;
 
+/** @hime5 holon-mcp.mcp.schedule-queue.test.hours-between-slots */
 const HOURS_BETWEEN_SLOTS = 6;
 
+/** @hime5 holon-mcp.mcp.schedule-queue.test.later */
 const LATER = SLOT + HOURS_BETWEEN_SLOTS * HOUR;
 
+/** @hime5 holon-mcp.mcp.schedule-queue.test.later-queued-slot */
 const later: QueuedSlot = { ...slot, slot: LATER };
 
+/** @hime5 holon-mcp.mcp.schedule-queue.test.other */
 const other: QueuedSlot = { ...slot, scheduleId: "push-idle-threads", text: "定期タスク" };
 
 it.effect("同じ枠は 1 度だけ積み、起こしたプロジェクトは 60 分は起こし直さない", () =>
@@ -114,8 +128,10 @@ it.effect("起こしてから 60 分たっても取られていなければ、�
   }),
 );
 
+/** @hime5 holon-mcp.mcp.schedule-queue.test.latest */
 const LATEST = LATER + HOURS_BETWEEN_SLOTS * HOUR;
 
+/** @hime5 holon-mcp.mcp.schedule-queue.test.latest-queued-slot */
 const latest: QueuedSlot = { ...slot, slot: LATEST };
 
 it.effect("溜まった 3 回は、新しい回を積んだときに最新の 1 回だけを残し、古い回を閉じる", () =>

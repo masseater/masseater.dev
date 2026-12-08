@@ -1,10 +1,22 @@
+/** @hime5 exposure-protocol.public-repositories.yogoto-id */
 const YOGOTO_ID = 1_481_248_095;
+
+/** @hime5 exposure-protocol.public-repositories.shirushi-id */
 const SHIRUSHI_ID = 1_481_248_166;
+
+/** @hime5 exposure-protocol.public-repositories.yohaku-id */
 const YOHAKU_ID = 1_481_248_224;
+
+/** @hime5 exposure-protocol.public-repositories.yakusu-id */
 const YAKUSU_ID = 1_481_248_295;
+
+/** @hime5 exposure-protocol.public-repositories.fushi-id */
 const FUSHI_ID = 1_481_570_975;
+
+/** @hime5 exposure-protocol.public-repositories.zenn-id */
 const ZENN_ID = 1_486_260_922;
 
+/** @hime5 exposure-protocol.public-repositories.publishes */
 export const PUBLISHES: ReadonlySet<number> = new Set([
   YOGOTO_ID,
   SHIRUSHI_ID,

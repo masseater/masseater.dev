@@ -5,11 +5,22 @@ import { DeliverySchema } from "#/live/protocol.ts";
 
 import type { Link } from "./link.ts";
 
+/** @hime5 daw-view.tape-reader.ahead */
 const AHEAD = 8;
+
+/** @hime5 daw-view.tape-reader.behind */
 const BEHIND = 1;
+
+/** @hime5 daw-view.tape-reader.unset */
 const UNSET = -2;
+
+/** @hime5 daw-view.tape-reader.first */
 const FIRST = 0;
+
+/** @hime5 daw-view.tape-reader.step */
 const STEP = 1;
+
+/** @hime5 daw-view.tape-reader.nothing */
 const NOTHING: readonly TrackBlock[] = [];
 
 export interface TapeReader extends TapeSource {
@@ -95,6 +106,7 @@ export const tapeReaderOf = (layout: TapeLayout): TapeReader => {
   };
 };
 
+/** @hime5 daw-view.tape-reader.no-tape */
 export const NO_TAPE: TapeReader = {
   frames: STEP,
   block: () => NOTHING,

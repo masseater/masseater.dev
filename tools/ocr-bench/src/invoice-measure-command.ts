@@ -4,8 +4,10 @@ import { Effect, Layer } from "effect";
 
 import { measureDocument, Results, resultsLayer } from "#/measure-documents/index.ts";
 
+/** @hime5 ocr-bench.invoice-measure-command.one-at-a-time */
 const ONE_AT_A_TIME = { concurrency: 1 } as const;
 
+/** @hime5 ocr-bench.invoice-measure-command.measure */
 const measure = Effect.gen(function* measure() {
   const results = yield* Results;
   const documents = yield* results.documents;
@@ -19,6 +21,7 @@ const measure = Effect.gen(function* measure() {
   yield* results.writeSummary({ outcomes, documents });
 });
 
+/** @hime5 ocr-bench.invoice-measure-command.services */
 const services = Layer.mergeAll(openRouter, resultsLayer);
 
 export const runInvoiceMeasure = (): void => {

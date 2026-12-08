@@ -6,7 +6,10 @@ import type { TileList } from "#/shared/mosaic/index.ts";
 import { hasQuery, searchTiles } from "#/shared/search-tiles/lib/search.ts";
 import type { Hit } from "#/shared/search-tiles/lib/search.ts";
 
+/** @hime5 mosaic.tile-search.placeholder */
 const PLACEHOLDER = "曲名やボカロPで探す";
+
+/** @hime5 mosaic.tile-search.nothing */
 const NOTHING = "見つかりませんでした";
 
 type ResultsInput<Msg> = Readonly<{

@@ -1,8 +1,15 @@
 import { Clock, Effect, Random, String as Str, pipe } from "effect";
 
+/** @hime5 nembrook.new-id.radix */
 const RADIX = 36;
+
+/** @hime5 nembrook.new-id.salt-digits */
 const SALT_DIGITS = 4;
+
+/** @hime5 nembrook.new-id.none */
 const NONE = 0;
+
+/** @hime5 nembrook.new-id.salts */
 const SALTS = RADIX ** SALT_DIGITS;
 
 export const newId = (prefix: string): Effect.Effect<string> =>

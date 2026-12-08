@@ -10,8 +10,10 @@ import {
 import type { SearchResults } from "#/shared/catalog-views/index.ts";
 import { SEARCHED } from "#/shared/read-catalog/model/freshness.ts";
 
+/** @hime5 med-db.search-catalog.search-limit */
 const SEARCH_LIMIT = 20;
 
+/** @hime5 med-db.search-catalog.lists */
 const lists = Effect.all(
   {
     videos: Effect.promise(() => import("virtual:med-db/videos")),

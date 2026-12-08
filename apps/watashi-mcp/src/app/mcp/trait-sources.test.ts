@@ -15,28 +15,40 @@ import {
 } from "./trait-build.test.support.ts";
 import { resetDatabase, transcripts, provided, sql } from "./trait.test.support.ts";
 
+/** @hime5 watashi-mcp.trait-sources.test.writer */
 const writer = { actor: "test" };
 
+/** @hime5 watashi-mcp.trait-sources.test.at */
 const AT = "2026-11-09T15:19:34.000Z";
 
+/** @hime5 watashi-mcp.trait-sources.test.object */
 const OBJECT = "claude-code/s1/main/0.jsonl.gz";
 
+/** @hime5 watashi-mcp.trait-sources.test.first */
 const FIRST = 0;
 
+/** @hime5 watashi-mcp.trait-sources.test.second */
 const SECOND = 1;
 
+/** @hime5 watashi-mcp.trait-sources.test.half */
 const HALF = 2;
 
+/** @hime5 watashi-mcp.trait-sources.test.margin */
 const MARGIN = 10;
 
+/** @hime5 watashi-mcp.trait-sources.test.past-limit */
 const PAST_LIMIT = 1;
 
+/** @hime5 watashi-mcp.trait-sources.test.many */
 const MANY = 20;
 
+/** @hime5 watashi-mcp.trait-sources.test.topic-hits */
 const TOPIC_HITS = 15;
 
+/** @hime5 watashi-mcp.trait-sources.test.nearest */
 const NEAREST = 8;
 
+/** @hime5 watashi-mcp.trait-sources.test.fresh */
 const fresh = forgetRequests.pipe(Effect.andThen(resetDatabase));
 
 const textsOf = (index: number): readonly string[] =>
@@ -71,10 +83,13 @@ it.effect("人生の記録の本人の事実も読む", () =>
   ),
 );
 
+/** @hime5 watashi-mcp.trait-sources.test.user */
 const user = `{"type":"user","cwd":"/home/user","entrypoint":"cli","gitBranch":"main","isSidechain":false,"parentUuid":null,"sessionId":"s1","userType":"external","version":"2.1.0","uuid":"u1","timestamp":"${AT}","message":{"role":"user","content":"テストは先に書いて"}}`;
 
+/** @hime5 watashi-mcp.trait-sources.test.assistant */
 const assistant = `{"type":"assistant","uuid":"a1","timestamp":"${AT}","message":{"content":"テストを足しました"}}`;
 
+/** @hime5 watashi-mcp.trait-sources.test.insert-chunk */
 const insertChunk = Effect.sync(() => {
   transcripts.set(OBJECT, `${user}\n${assistant}\n`);
 }).pipe(
@@ -155,11 +170,13 @@ it.effect("一度に読める量を超える源も切り捨てずにすべて読
   ),
 );
 
+/** @hime5 watashi-mcp.trait-sources.test.topics */
 const topics = Arr.makeBy(
   MANY,
   (index) => `topic-${String(index)} ${Str.repeat(index + PAST_LIMIT)("x")}`,
 );
 
+/** @hime5 watashi-mcp.trait-sources.test.learns-each */
 const learnsEach = drain((request) =>
   pipe(
     request.sources,

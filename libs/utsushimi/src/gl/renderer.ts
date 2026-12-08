@@ -32,16 +32,29 @@ export interface Selection {
 
 export type Tint = readonly [number, number, number];
 
+/** @hime5 utsushimi.renderer.mode */
 const MODE = { normal: 0, multiply: 1, mask: 2 };
+
+/** @hime5 utsushimi.renderer.slot */
 const SLOT = { texture: 0, mask: 1 };
+
+/** @hime5 utsushimi.renderer.invisible */
 const INVISIBLE = 0.003;
+
+/** @hime5 utsushimi.renderer.level */
 const LEVEL = 0;
+
+/** @hime5 utsushimi.renderer.quad */
 const QUAD = {
   positions: [-ONE, ONE, ONE, ONE, -ONE, -ONE, ONE, -ONE],
   uvs: [ZERO, ZERO, ONE, ZERO, ZERO, ONE, ONE, ONE],
   indices: [ZERO, ONE, TWO, ONE, TWO + ONE, TWO],
 };
+
+/** @hime5 utsushimi.renderer.screen */
 const SCREEN: View = { cx: ZERO, cy: ZERO, half: ONE };
+
+/** @hime5 utsushimi.renderer.no-tint */
 const NO_TINT: Tint = [ONE, ONE, ONE];
 
 const screenQuad = (): MeshData => ({

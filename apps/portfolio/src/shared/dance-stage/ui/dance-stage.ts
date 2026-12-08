@@ -9,7 +9,10 @@ import { parseEffect } from "#/shared/dance-effect/index.ts";
 import { startStage } from "#/shared/dance-stage/lib/stage.ts";
 import { loadTrack } from "#/shared/dance-stage/model/track.ts";
 
+/** @hime5 portfolio.dance-stage.width */
 const WIDTH = "960";
+
+/** @hime5 portfolio.dance-stage.height */
 const HEIGHT = "540";
 
 const PlayStage = Mount.make(

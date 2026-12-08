@@ -16,6 +16,7 @@ export type Tool = Readonly<{ name: string; fixed: Args }>;
 
 export type Decodable = Schema.ConstraintDecoder<unknown> & Schema.Constraint;
 
+/** @hime5 watashi-mcp.money-client.test.support.data-line */
 const DATA_LINE = /^data: (?<json>.+)$/mu;
 
 const CallResult = Schema.Struct({
@@ -57,16 +58,20 @@ const respond = (body: string): Promise<Response> =>
     authInfo: authInfoOf({ azp: "claude-code" }),
   });
 
+/** @hime5 watashi-mcp.money-client.test.support.report-keys */
 const REPORT_KEYS: Readonly<Record<string, string>> = {
   monthly: "months",
   flow: "flow",
   balance_sheet: "balanceSheet",
 };
 
+/** @hime5 watashi-mcp.money-client.test.support.settings */
 const SETTINGS = "money_settings";
 
+/** @hime5 watashi-mcp.money-client.test.support.import */
 const IMPORT: Tool = { name: "money_import", fixed: {} };
 
+/** @hime5 watashi-mcp.money-client.test.support.report */
 const REPORT = "money_report";
 
 export const call =

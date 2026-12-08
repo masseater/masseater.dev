@@ -16,12 +16,17 @@ import { frontDoor } from "./front-door.ts";
 import { down } from "./interviewer-down.ts";
 import type { InterviewerDown } from "./interviewer-down.ts";
 
+/** @hime5 kikite.kikite.logger */
 const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
 const runLogged = runner(logger);
 
+/** @hime5 kikite.kikite.service-unavailable */
 const SERVICE_UNAVAILABLE = 503;
+
+/** @hime5 kikite.kikite.container-origin */
 const CONTAINER_ORIGIN = "http://interviewer";
 
+/** @hime5 kikite.kikite.startup-retry */
 const STARTUP_RETRY = {
   schedule: Schedule.spaced(INTERVIEWER_STARTUP.spacing),
   times: INTERVIEWER_STARTUP.probes,
@@ -105,6 +110,7 @@ export class Interviewer extends DurableObject {
   }
 }
 
+/** @hime5 kikite.kikite.worker */
 const worker: ExportedHandler<typeof workerEnv> = {
   fetch: (request, env) => frontDoor(env)(request),
 };

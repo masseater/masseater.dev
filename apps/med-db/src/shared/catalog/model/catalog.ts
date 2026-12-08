@@ -77,6 +77,7 @@ export interface PageTitles {
 const orNull = <Value>(value: Value | undefined): Value | null =>
   Option.getOrNull(Option.fromUndefinedOr(value));
 
+/** @hime5 med-db.catalog.none */
 const NONE: readonly never[] = [];
 
 const listOf = <Value>(value: readonly Value[] | undefined): readonly Value[] =>
@@ -95,6 +96,7 @@ const videoRow = ({ parts: _parts, ...video }: VideoInput): VideoRow => ({
   partsOrdered: video.partsOrdered === true,
 });
 
+/** @hime5 med-db.catalog.first */
 const FIRST = 1;
 
 const partRow =
@@ -164,6 +166,7 @@ const creditsOf = (parts: readonly PartRow[]): ReadonlyMap<number, readonly Cred
 
 type Named = Readonly<{ kind: keyof PageTitles; id: number; name: string; detail: string }>;
 
+/** @hime5 med-db.catalog.single */
 const SINGLE = 1;
 
 const qualified = (title: string, detail: string): string => `${title}（${detail}）`;

@@ -72,7 +72,7 @@ const frontmatters = (): Record<string, unknown> =>
 const isVisible = ({ status }: Readonly<Pick<Entry, "status">>): boolean =>
   import.meta.env.DEV || status !== "draft";
 
-/** @stability experimental */
+/** @hime5 portfolio.entries.all-entries @stability experimental */
 export const allEntries: Effect.Effect<
   readonly Entry[],
   Schema.SchemaError | Cause.NoSuchElementError
@@ -88,7 +88,7 @@ export const allEntries: Effect.Effect<
   ),
 );
 
-/** @stability experimental */
+/** @hime5 portfolio.entries.entries @stability experimental */
 export const entries: readonly Entry[] = pipe(allEntries, Effect.orDie, Effect.runSync);
 
 /** @stability experimental */

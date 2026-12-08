@@ -2,6 +2,7 @@ import { repositoryConfig } from "@r_masseater/msch/config";
 import { lapse, withOtelEnv } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
+/** @hime5 root.config.repository */
 const repository = await repositoryConfig({
   root: import.meta.dirname,
   usage: { endpoint: "https://telemetry.masseater.dev" },

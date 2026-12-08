@@ -13,12 +13,22 @@ import { Figure, Section } from "#/shared/ui/index.ts";
 
 import { rowsOf } from "./index-rows.ts";
 
+/** @hime5 decision-bench.index-section.chart-title */
 const CHART_TITLE = "指数";
+
+/** @hime5 decision-bench.index-section.caption */
 const CAPTION = "指数と費用";
+
+/** @hime5 decision-bench.index-section.label */
 const LABEL = "モデル";
+
+/** @hime5 decision-bench.index-section.table-id */
 const TABLE_ID = "index";
+
+/** @hime5 decision-bench.index-section.chart-id */
 const CHART_ID = "index-chart";
 
+/** @hime5 decision-bench.index-section.columns */
 const COLUMNS: readonly TableColumn<ModelResult>[] = [
   {
     id: "index",

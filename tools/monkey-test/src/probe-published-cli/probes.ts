@@ -12,8 +12,10 @@ export type BinRun = Readonly<{ target: string; probe: Probe; result: ProcessRes
 
 type Kind = Finding["kind"];
 
+/** @hime5 monkey-test.probes.not-exited */
 const NOT_EXITED = -1;
 
+/** @hime5 monkey-test.probes.crash-signs */
 const CRASH_SIGNS: readonly RegExp[] = [
   /\n\s+at\s.+:\d+:\d+/u,
   /ERR_MODULE_NOT_FOUND/u,
@@ -25,6 +27,7 @@ const CRASH_SIGNS: readonly RegExp[] = [
   /Segmentation fault/u,
 ];
 
+/** @hime5 monkey-test.probes.startup-signs */
 const STARTUP_SIGNS: readonly RegExp[] = [
   /ERR_MODULE_NOT_FOUND/u,
   /ERR_PACKAGE_PATH_NOT_EXPORTED/u,

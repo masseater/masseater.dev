@@ -5,8 +5,10 @@ import { AppRoute } from "#/shared/routes/index.ts";
 import { Card, CardHeader, Loaded, SearchField } from "#/shared/ui/index.ts";
 import { LifeList, ReadRecords } from "#/shared/watashi/index.ts";
 
+/** @hime5 portal.records-page.text */
 const TEXT = { search: "記録を探す", list: "ライフ記録" } as const;
 
+/** @hime5 portal.records-page.action */
 const ACTION = AppRoute.print(AppRoute.Records({ search: {} }));
 
 /** @stability experimental */

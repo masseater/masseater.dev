@@ -16,9 +16,16 @@ import type { TimelineMessage } from "#/timeline/model/index.ts";
 
 import type { Board } from "./board.ts";
 
+/** @hime5 nembrook.lanes.base-layer */
 const BASE_LAYER = 0;
+
+/** @hime5 nembrook.lanes.next */
 const NEXT = 1;
+
+/** @hime5 nembrook.lanes.first */
 const FIRST = 0;
+
+/** @hime5 nembrook.lanes.cold */
 const COLD = 0;
 const isHeld = Drag.is("Held");
 const isBlock = Selection.is("Block");

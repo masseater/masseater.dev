@@ -14,8 +14,10 @@ import { settled } from "./portal-settled.server.ts";
 
 export { MoneyPortal } from "./money-portal.server.ts";
 
+/** @hime5 watashi-mcp.portal.not-found */
 const NOT_FOUND = 404;
 
+/** @hime5 watashi-mcp.portal.logger */
 const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
 
 export class WatashiPortal extends WorkerEntrypoint implements WatashiPortalRpc {
@@ -60,6 +62,7 @@ export class WatashiPortal extends WorkerEntrypoint implements WatashiPortalRpc 
   }
 }
 
+/** @hime5 watashi-mcp.portal.worker */
 const worker = {
   fetch: (): Response => new Response("Not Found", { status: NOT_FOUND }),
 };

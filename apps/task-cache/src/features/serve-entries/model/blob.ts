@@ -5,6 +5,7 @@ import type { BlobRef } from "#/shared/entry/index.ts";
 import { STATUS, status, stream } from "#/shared/lib/responses.ts";
 import { spendObjectReads } from "#/shared/spending/index.ts";
 
+/** @hime5 task-cache.blob.once */
 const ONCE = 1;
 
 export const readBlob = Effect.fn("serveEntries.readBlob")(function* readBlob(

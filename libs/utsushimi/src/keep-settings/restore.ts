@@ -30,4 +30,5 @@ const place = <Key extends string>(
   }
 };
 
+/** @hime5 utsushimi.restore.restore */
 export const Restore = { fill, place };

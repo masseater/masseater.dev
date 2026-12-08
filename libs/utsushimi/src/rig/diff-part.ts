@@ -9,8 +9,13 @@ import { EyeParts } from "./eye-part.ts";
 import type { Part, Scene } from "./part.ts";
 import type { Layer } from "./spec.ts";
 
+/** @hime5 utsushimi.diff-part.iris-diff */
 const IRIS_DIFF = /ハート|しいたけ|ぐるぐる|闇/u;
+
+/** @hime5 utsushimi.diff-part.bare-diff */
 const BARE_DIFF = /汗|涙/u;
+
+/** @hime5 utsushimi.diff-part.side-suffix */
 const SIDE_SUFFIX = /[RL]$/u;
 
 const attachedToEye = (scene: Scene, key: string): boolean =>
@@ -48,4 +53,5 @@ const diffPart = (scene: Scene, layer: Layer): Part => {
   };
 };
 
+/** @hime5 utsushimi.diff-part.diff-parts */
 export const DiffParts = { diffPart };

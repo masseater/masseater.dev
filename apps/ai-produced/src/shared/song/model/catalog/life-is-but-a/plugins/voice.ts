@@ -4,6 +4,7 @@ import { Option } from "effect";
 
 import { spokenOf, wordIn } from "./voice/words.ts";
 
+/** @hime5 ai-produced.voice.cache */
 const cache = new Map<string, Voice>();
 
 const voiceOf = ({ args, samples }: VoiceRequest): Voice => {
@@ -14,6 +15,7 @@ const voiceOf = ({ args, samples }: VoiceRequest): Voice => {
   return wordIn(args)(source);
 };
 
+/** @hime5 ai-produced.voice.plugin */
 export const plugin: InstrumentPlugin = {
   kind: "instrument",
   voice: (request) => cache.getOrInsertComputed(keyOf(request.args), () => voiceOf(request)),

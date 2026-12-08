@@ -14,6 +14,7 @@ import {
 
 import { Stage, respond, schedule } from "./routes.ts";
 
+/** @hime5 three-twelve.three-twelve.logger */
 const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
 const runLogged = runner(logger);
 
@@ -39,6 +40,7 @@ export class Player extends DurableObject {
   }
 }
 
+/** @hime5 three-twelve.three-twelve.worker */
 const worker: ExportedHandler<typeof workerEnv> = {
   fetch: (request, env) => {
     const stage = {

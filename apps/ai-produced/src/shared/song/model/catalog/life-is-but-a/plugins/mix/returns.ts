@@ -6,7 +6,10 @@ import { LEVEL } from "./levels.ts";
 import { shaped } from "./shaping.ts";
 import { kept } from "./tone.ts";
 
+/** @hime5 ai-produced.life-is-but-a.plugins.mix.returns.first */
 const FIRST = 0;
+
+/** @hime5 ai-produced.life-is-but-a.plugins.mix.returns.delay */
 const DELAY = {
   rumble: { kind: SVF.high, cutoff: 300, resonance: 0.7 },
   sixteenths: 3,
@@ -14,6 +17,8 @@ const DELAY = {
   plate: 0.3,
   duck: 0.3,
 } as const;
+
+/** @hime5 ai-produced.life-is-but-a.plugins.mix.returns.plate */
 const PLATE = {
   predelay: 0.018,
   rumble: { kind: SVF.high, cutoff: 280, resonance: 0.7 },

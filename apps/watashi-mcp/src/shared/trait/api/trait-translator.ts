@@ -4,12 +4,16 @@ import { Array as Arr, Context, Effect, String as Str } from "effect";
 import { chatAnswer } from "#/shared/api/index.server.ts";
 import type { ChatModel } from "#/shared/api/index.server.ts";
 
+/** @hime5 watashi-mcp.trait-translator.translate-model */
 export const TRANSLATE_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
+/** @hime5 watashi-mcp.trait-translator.max-tokens */
 const MAX_TOKENS = 4096;
 
+/** @hime5 watashi-mcp.trait-translator.agent */
 const AGENT = "trait-translator";
 
+/** @hime5 watashi-mcp.trait-translator.instructions */
 const INSTRUCTIONS = Arr.join(
   [
     "Translate the user's English text into natural Japanese.",

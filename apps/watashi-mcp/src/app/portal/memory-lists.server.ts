@@ -14,18 +14,23 @@ import { memoryItem } from "#/shared/memory/index.server.ts";
 
 import { decoded } from "./portal-decode.ts";
 
+/** @hime5 watashi-mcp.memory-lists.server.not-retracted */
 const NOT_RETRACTED = "";
 
+/** @hime5 watashi-mcp.memory-lists.server.no-view */
 const NO_VIEW = "";
 
+/** @hime5 watashi-mcp.memory-lists.server.view-limit */
 const VIEW_LIMIT = 500;
 
+/** @hime5 watashi-mcp.memory-lists.server.last-updated */
 const lastUpdated = max(memory.updatedAt);
 
 const MemoryViewsInput = Schema.Struct({
   prefix: Schema.String.check(Schema.isPattern(/^[a-z0-9-]+$/u)),
 });
 
+/** @hime5 watashi-mcp.memory-lists.server.memory-projects */
 export const memoryProjects: Effect.Effect<Body, StorageFailed, Database> = query((db) =>
   db
     .select({ project: memory.project, memos: count(), updatedAt: lastUpdated })

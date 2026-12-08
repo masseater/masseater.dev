@@ -10,6 +10,7 @@ export type TableColumn<Row> = Readonly<{
   display: (row: Row) => string;
 }>;
 
+/** @hime5 decision-bench.sorting.label-id */
 export const LABEL_ID = "label";
 
 /** @stability experimental */

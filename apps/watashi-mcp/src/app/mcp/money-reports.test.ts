@@ -63,6 +63,7 @@ const sheet = decoded(SheetSchema);
 
 const flowOf = decoded(FlowSchema)(report("flow"));
 
+/** @hime5 watashi-mcp.money-reports.test.set-up-rules */
 const setUpRules = Effect.gen(function* setUpRules() {
   yield* settings("rule")({ pattern: "ヤチン", category: "housing" });
   yield* settings("rule")({ pattern: "キユウヨ", category: "salary" });

@@ -1,6 +1,7 @@
 import { Array as Arr, Effect, Match, Record as Rec, String as Str, pipe } from "effect";
 import type { Plugin, Rolldown } from "vite-plus";
 
+/** @hime5 rpp-kit-demo.gzip-tsc-wasm.tsc-wasm */
 const TSC_WASM = "@typescript/typescript-wasip1-wasm/lib/tsc.wasm";
 
 const bytesOf = (source: string | Uint8Array): Uint8Array<ArrayBuffer> =>

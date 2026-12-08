@@ -21,6 +21,7 @@ import { locating } from "./life-write-failure.ts";
 
 export type WriteResult = Readonly<{ written: readonly string[]; notices: readonly Notice[] }>;
 
+/** @hime5 watashi-mcp.life-write.server.creators */
 const CREATORS: Creators = {
   life_event: createEvent,
   media_item: upsertMedia,
@@ -32,6 +33,7 @@ const CREATORS: Creators = {
   metric_definition: upsertDefinition,
 };
 
+/** @hime5 watashi-mcp.life-write.server.kind-ref-prefix */
 const KIND_REF_PREFIX = "event_kind:";
 
 const skipValues: ValuesCheck = () => Effect.void;

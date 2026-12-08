@@ -1,5 +1,6 @@
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
+/** @hime5 watashi-mcp.owner-profile.table.owner-profile */
 export const ownerProfile = sqliteTable("owner_profile", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   sourceHash: text("source_hash").notNull(),

@@ -2,6 +2,7 @@ import { Array as Arr, DateTime, Effect } from "effect";
 
 import { site } from "#/shared/config/index.ts";
 
+/** @hime5 portfolio.security-txt.valid-for */
 const VALID_FOR = { days: 270 } as const;
 
 const securityTxtLines = (expires: DateTime.Utc): readonly string[] => [
@@ -19,4 +20,5 @@ const securityTxtOn = (now: DateTime.Utc): Response => {
   });
 };
 
+/** @hime5 portfolio.security-txt.security-txt */
 export const securityTxt: Effect.Effect<Response> = DateTime.now.pipe(Effect.map(securityTxtOn));

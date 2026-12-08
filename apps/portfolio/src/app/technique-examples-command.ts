@@ -24,10 +24,13 @@ import type {
   Licensed,
 } from "#/features/fetch-technique-examples/index.ts";
 
+/** @hime5 portfolio.technique-examples-command.article */
 const ARTICLE = "content/slogs/video-vj-techniques.md";
 
+/** @hime5 portfolio.technique-examples-command.output */
 const OUTPUT = "src/shared/technique/model/generated/examples.json";
 
+/** @hime5 portfolio.technique-examples-command.wiki */
 const WIKI = /\]\((?<url>https:\/\/(?<lang>en|ja)\.wikipedia\.org\/wiki\/[^)\s]+)\)/gu;
 
 type Link = Readonly<{ url: string; lang: string; title: string }>;
@@ -111,6 +114,7 @@ const collectImages = Effect.fn("collectImages")(function* collectImages(links: 
   return examplesOf(images, licensed);
 });
 
+/** @hime5 portfolio.technique-examples-command.program */
 const program = Effect.gen(function* collectExamples() {
   const fileSystem = yield* FileSystem.FileSystem;
   const article = yield* fileSystem.readFileString(ARTICLE);

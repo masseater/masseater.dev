@@ -5,14 +5,19 @@ import { seedCatalog, thumbnailOf, withCatalog } from "#/shared/catalog/index.te
 
 import { rankSongs, rankVideos } from "./ranking.server.ts";
 
+/** @hime5 med-db.ranking.test.top-two */
 const TOP_TWO = 2;
 
+/** @hime5 med-db.ranking.test.top-three */
 const TOP_THREE = 3;
 
+/** @hime5 med-db.ranking.test.once */
 const ONCE = 1;
 
+/** @hime5 med-db.ranking.test.twice */
 const TWICE = 2;
 
+/** @hime5 med-db.ranking.test.three-parts */
 const THREE_PARTS = 3;
 
 it.effect("曲の順位は使った動画の本数の多い順に、指定した件数だけを返す", () =>

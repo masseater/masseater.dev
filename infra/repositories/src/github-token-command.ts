@@ -6,10 +6,13 @@ import { Array as Arr, Effect, Option, Redacted, pipe } from "effect";
 import { brokerIdToken, issued } from "#/credential/index.ts";
 import { installedRepositories } from "#/manage-repositories/index.ts";
 
+/** @hime5 repositories.github-token-command.github-api */
 const GITHUB_API = "https://api.github.com";
 
+/** @hime5 repositories.github-token-command.user-agent */
 const USER_AGENT = "masseater.dev";
 
+/** @hime5 repositories.github-token-command.missing-from-broker */
 const MISSING_FROM_BROKER =
   "The credential broker returned no GitHub token: check https://credentials.masseater.dev/github-app and the broker logs";
 
@@ -29,6 +32,7 @@ const maskPrivateNames = Effect.fn("maskPrivateNames")(function* maskPrivateName
   yield* Effect.forEach(hidden, ({ name }) => mask(name), { concurrency: 1, discard: true });
 });
 
+/** @hime5 repositories.github-token-command.broker-git-hub-token */
 const brokerGitHubToken = Effect.gen(function* brokerGitHubToken() {
   const oidc = yield* brokerIdToken;
   yield* mask(oidc);

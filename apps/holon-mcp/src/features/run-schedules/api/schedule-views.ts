@@ -29,8 +29,13 @@ const runOf = (request: QueuedRun): ScheduleRun => ({
   reply: request.reply,
 });
 
+/** @hime5 holon-mcp.schedule-views.clock-digits */
 const CLOCK_DIGITS = 2;
+
+/** @hime5 holon-mcp.schedule-views.recent-runs */
 const RECENT_RUNS = 10;
+
+/** @hime5 holon-mcp.schedule-views.upcoming-runs */
 const UPCOMING_RUNS = 3;
 
 const clock = (value: number): string => Str.padStart(CLOCK_DIGITS, "0")(`${value}`);
@@ -78,6 +83,7 @@ const viewOf =
     ),
   });
 
+/** @hime5 holon-mcp.schedule-views.schedule-views */
 export const scheduleViews: Effect.Effect<readonly ScheduleView[], UpstreamFailed, Services> =
   Effect.all([lastScheduleRuns, Clock.currentTimeMillis], { concurrency: 1 }).pipe(
     Effect.map(([runs, now]) => pipe(SCHEDULES, Arr.map(viewOf({ runs, now })))),

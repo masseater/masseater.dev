@@ -1,10 +1,21 @@
 import { SAMPLE_RATE } from "./number.ts";
 
+/** @hime5 fumx-studio.sampling.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.sampling.two */
 const TWO = 2;
+
+/** @hime5 fumx-studio.sampling.half */
 const HALF = 0.5;
+
+/** @hime5 fumx-studio.sampling.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.sampling.step */
 const STEP = 1;
+
+/** @hime5 fumx-studio.sampling.first */
 const FIRST = 0;
 
 const sampleAt = (x: Float32Array, index: number): number => x[index] ?? SILENT;

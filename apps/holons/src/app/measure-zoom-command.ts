@@ -21,10 +21,13 @@ import {
   tableOf,
 } from "#/features/measure-zoom/index.ts";
 
+/** @hime5 holons.measure-zoom-command.runs */
 const RUNS = 5;
 
+/** @hime5 holons.measure-zoom-command.report-directory */
 const REPORT_DIRECTORY = "report/zoom";
 
+/** @hime5 holons.measure-zoom-command.report */
 const REPORT = "zoom.json";
 
 const encodeJson = Schema.encodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
@@ -41,6 +44,7 @@ const writeReport = Effect.fn("holons.zoom.report")(function* writeReport(
   yield* fileSystem.writeFileString(path.join(reportDirectory, REPORT), json);
 });
 
+/** @hime5 holons.measure-zoom-command.command */
 const command = Command.make(
   "measure-zoom",
   {

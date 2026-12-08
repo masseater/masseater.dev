@@ -4,8 +4,13 @@ import { Array, Option, pipe } from "effect";
 import { BASE_PATH } from "#/shared/config/index.ts";
 import type { Mosaic } from "#/shared/mosaic/api/paths.ts";
 
+/** @hime5 mosaic.files.first */
 const FIRST = 0;
+
+/** @hime5 mosaic.files.block-file */
 const BLOCK_FILE = 2;
+
+/** @hime5 mosaic.files.missing */
 const MISSING = "";
 
 export interface Visit {

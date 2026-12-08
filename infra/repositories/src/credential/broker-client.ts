@@ -3,7 +3,10 @@ import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
 import { CREDENTIAL_BROKER_AUDIENCE } from "#/config/index.ts";
 
+/** @hime5 repositories.broker-client.broker */
 const BROKER = "https://credentials.masseater.dev/";
+
+/** @hime5 repositories.broker-client.retries */
 const RETRIES = 3;
 
 const IdToken = Schema.Struct({ value: Schema.String });
@@ -14,6 +17,7 @@ const send = Effect.fn("send")(function* send(request: HttpClientRequest.HttpCli
   return yield* HttpClientResponse.filterStatusOk(response);
 });
 
+/** @hime5 repositories.broker-client.id-token */
 const idToken = Effect.gen(function* idToken() {
   const url = yield* Config.String("ACTIONS_ID_TOKEN_REQUEST_URL");
   const requestToken = yield* Config.Redacted("ACTIONS_ID_TOKEN_REQUEST_TOKEN");
@@ -41,7 +45,7 @@ const issuedBy = Effect.fn("issuedBy")(function* issuedBy(
   );
 });
 
-/** @internal */
+/** @hime5 repositories.broker-client.broker-id-token @internal */
 export const brokerIdToken = idToken;
 
 /** @internal */

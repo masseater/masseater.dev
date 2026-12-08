@@ -39,19 +39,32 @@ export type PublishTool<Encoded, Decoded> = Readonly<{
 
 type Pull = Readonly<{ node_id: string; number: number; html_url: string }>;
 
+/** @hime5 sundries.github-publish.owner */
 const OWNER = "masseater";
+
+/** @hime5 sundries.github-publish.repo */
 const REPO = "masseater.dev";
+
+/** @hime5 sundries.github-publish.base */
 const BASE = "main";
+
+/** @hime5 sundries.github-publish.broker-url */
 const BROKER_URL = "https://credentials.masseater.dev/";
+
+/** @hime5 sundries.github-publish.graphql-url */
 const GRAPHQL_URL = "https://api.github.com/graphql";
+
+/** @hime5 sundries.github-publish.user-agent */
 const USER_AGENT = "sundries";
 
+/** @hime5 sundries.github-publish.enable-auto-merge */
 const ENABLE_AUTO_MERGE = `mutation ($id: ID!, $headline: String!) {
   enablePullRequestAutoMerge(input: { pullRequestId: $id, mergeMethod: SQUASH, commitHeadline: $headline }) {
     clientMutationId
   }
 }`;
 
+/** @hime5 sundries.github-publish.published-output */
 const PublishedOutput = toolSchemaOf(
   Schema.Struct({
     pull: Schema.String.annotate({ description: "The pull request that auto-merges" }),
@@ -63,6 +76,7 @@ const GraphqlErrors = Schema.Array(Schema.Struct({ message: Schema.String }));
 
 const GraphqlResult = Schema.Struct({ errors: Schema.optionalKey(GraphqlErrors) });
 
+/** @hime5 sundries.github-publish.github-layer */
 const githubLayer = FetchHttpClient.layer;
 
 const failedStep = (step: string): ((cause: unknown) => UpstreamFailed) =>

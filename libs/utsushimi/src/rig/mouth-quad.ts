@@ -5,11 +5,18 @@ import { Values } from "#/vec.ts";
 import type { Strip } from "./key-quad.ts";
 import type { KeyMouthShape, Layer } from "./spec.ts";
 
+/** @hime5 utsushimi.mouth-quad.mouth-grid */
 export const MOUTH_GRID = { columns: 24, rows: 7, padX: 9, padY: 7, stroke: 6 };
 
 const { read } = Values;
+
+/** @hime5 utsushimi.mouth-quad.mouth-columns */
 export const MOUTH_COLUMNS = MOUTH_GRID.columns + TWO + ONE;
+
+/** @hime5 utsushimi.mouth-quad.before */
 const BEFORE = -ONE;
+
+/** @hime5 utsushimi.mouth-quad.after */
 const AFTER = TWO;
 
 export interface Outline {
@@ -139,4 +146,5 @@ export class MouthQuad {
   };
 }
 
+/** @hime5 utsushimi.mouth-quad.mouth-outline */
 export const MouthOutline = { rows: outlineRows, x: outlineX };

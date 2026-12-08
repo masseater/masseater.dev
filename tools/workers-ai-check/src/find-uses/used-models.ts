@@ -3,6 +3,7 @@ import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import { modelsIn } from "#/model-use/index.ts";
 
+/** @hime5 workers-ai-check.used-models.grep */
 const GREP = [
   "grep",
   "-I",

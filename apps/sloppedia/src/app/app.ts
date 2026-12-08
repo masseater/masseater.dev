@@ -17,7 +17,7 @@ import { AppRoute, BASE_PATH, site } from "#/shared/config/index.ts";
 
 import { WikiShell } from "./shell.ts";
 
-/** @stability experimental */
+/** @hime5 sloppedia.app.app @stability experimental */
 export const app = pages(AppRoute, {
   shell: WikiShell,
   pages: {

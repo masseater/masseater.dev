@@ -9,6 +9,7 @@ export type Look = Readonly<{ Icon: LucideIcon; label: string }>;
 
 export type Signals = Readonly<{ listening: Listening; asking: Asking; hearing: boolean }>;
 
+/** @hime5 kikite.ring-look.looks */
 export const LOOKS: Readonly<Record<RingState, Look>> = {
   listening: { Icon: Mic, label: "聞いている" },
   hearing: { Icon: Mic, label: "聞いている" },
@@ -18,6 +19,7 @@ export const LOOKS: Readonly<Record<RingState, Look>> = {
   deaf: { Icon: MicOff, label: "マイクが使えません" },
 };
 
+/** @hime5 kikite.ring-look.by-listening */
 const BY_LISTENING: Readonly<Record<Listening["status"], RingState>> = {
   off: "deaf",
   unsupported: "deaf",

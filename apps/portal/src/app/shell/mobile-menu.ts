@@ -9,6 +9,7 @@ import type { ShellMessageValue } from "./shell-message.ts";
 import type { ShellState } from "./shell-state.ts";
 import { SheetNav } from "./sidebar-nav.ts";
 
+/** @hime5 portal.mobile-menu.menu */
 const MENU = "メニュー";
 
 /** @stability experimental */

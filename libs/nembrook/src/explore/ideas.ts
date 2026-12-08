@@ -9,6 +9,7 @@ import type { ExploreMessage, ExploreModel, Markup } from "#/explore/messages.ts
 import { openRequest } from "#/project/index.ts";
 import type { Idea, Request } from "#/project/index.ts";
 
+/** @hime5 nembrook.ideas.copy */
 const COPY = {
   idea: "自分のアイデア",
   add: "候補に加える",

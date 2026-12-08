@@ -10,6 +10,7 @@ import { SITE_NAME, SITE_ORIGIN } from "#/shared/config/index.ts";
 import type { WatashiServices } from "./layer.server.ts";
 import { registerMoneyTools } from "./money-tools.server.ts";
 
+/** @hime5 watashi-mcp.tools.server.server-info */
 const SERVER_INFO = { name: SITE_NAME, version: "0.0.0", websiteUrl: SITE_ORIGIN };
 
 /** @internal */

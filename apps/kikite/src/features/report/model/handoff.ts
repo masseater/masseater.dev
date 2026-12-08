@@ -2,6 +2,7 @@ import { Array as Arr, pipe } from "effect";
 
 import type { InterviewSummary } from "#/shared/api/index.ts";
 
+/** @hime5 kikite.handoff.sections */
 export const SECTIONS = [
   { key: "points", heading: "分かったこと" },
   { key: "open", heading: "気になること" },

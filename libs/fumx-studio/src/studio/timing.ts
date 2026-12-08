@@ -1,11 +1,24 @@
 import { orDefault } from "#/dsp/index.ts";
 
+/** @hime5 fumx-studio.timing.seconds-per-minute */
 const SECONDS_PER_MINUTE = 60;
+
+/** @hime5 fumx-studio.timing.steps-per-beat */
 const STEPS_PER_BEAT = 4;
+
+/** @hime5 fumx-studio.timing.steps-per-bar */
 const STEPS_PER_BAR = 16;
+
+/** @hime5 fumx-studio.timing.last-step */
 const LAST_STEP = 15;
+
+/** @hime5 fumx-studio.timing.pair */
 const PAIR = 2;
+
+/** @hime5 fumx-studio.timing.next */
 const NEXT = 1;
+
+/** @hime5 fumx-studio.timing.silent */
 const SILENT = 0;
 
 export interface Feel {

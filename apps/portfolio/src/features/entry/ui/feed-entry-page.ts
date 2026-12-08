@@ -8,6 +8,7 @@ import type { Entry } from "#/shared/entry/index.ts";
 
 import { EntryProse } from "./entry-prose.ts";
 
+/** @hime5 portfolio.feed-entry-page.author-label */
 const AUTHOR_LABEL = "AI（Claude）が書いた文章";
 
 /** @stability experimental */

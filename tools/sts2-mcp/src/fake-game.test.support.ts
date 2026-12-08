@@ -32,9 +32,16 @@ export type FakeGame = Readonly<{
   now: () => Fake;
 }>;
 
+/** @hime5 sts2-mcp.fake-game.test.support.ok */
 const OK = 200;
+
+/** @hime5 sts2-mcp.fake-game.test.support.server-error */
 const SERVER_ERROR = 500;
+
+/** @hime5 sts2-mcp.fake-game.test.support.next */
 const NEXT = 1;
+
+/** @hime5 sts2-mcp.fake-game.test.support.png-bytes */
 const PNG_BYTES = new TextEncoder().encode("PNG");
 
 /** @internal */

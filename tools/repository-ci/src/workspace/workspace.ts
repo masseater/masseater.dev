@@ -27,7 +27,7 @@ export type Packages = (typeof Workspace.Type)["packages"];
 /** @internal */
 export type Tasks = (typeof Workspace.Type)["tasks"];
 
-/** @internal */
+/** @hime5 repository-ci.workspace.workspace @internal */
 export const workspace = outputOf({ command: "vp", args: ["run", "--json"] }).pipe(
   Effect.flatMap(Schema.decodeEffect(Workspace)),
 );

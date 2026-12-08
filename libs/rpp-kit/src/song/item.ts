@@ -13,16 +13,22 @@ type Window = Readonly<{ base: number; length: number; offset: number; rate: num
 
 type Placement = Readonly<{ window: Window; loop: boolean; tempo: TempoMap }>;
 
+/** @hime5 rpp-kit.item.no-source */
 const NO_SOURCE: Source = { kind: "other", type: "" };
 
+/** @hime5 rpp-kit.item.loop-on */
 const LOOP_ON = 1;
 
+/** @hime5 rpp-kit.item.normal-rate */
 const NORMAL_RATE = 1;
 
+/** @hime5 rpp-kit.item.epsilon */
 const EPSILON = 1e-9;
 
+/** @hime5 rpp-kit.item.next */
 const NEXT = 1;
 
+/** @hime5 rpp-kit.item.before-first */
 const BEFORE_FIRST = -1;
 
 const firstParam = (chunk: Chunk, token: string): Option.Option<Param> =>

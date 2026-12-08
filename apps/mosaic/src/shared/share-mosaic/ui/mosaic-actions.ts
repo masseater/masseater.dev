@@ -8,6 +8,7 @@ import { AppRoute } from "#/shared/config/index.ts";
 import { SHARE_TARGETS, shareText } from "#/shared/share-mosaic/lib/share.ts";
 import { BrandIcon } from "#/shared/ui/index.ts";
 
+/** @hime5 mosaic.mosaic-actions.regenerate */
 const REGENERATE = "再構成";
 
 /** @stability experimental */

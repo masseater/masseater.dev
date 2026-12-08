@@ -7,6 +7,7 @@ import { PanelTab } from "./panel-tab.tsx";
 import { PANELS } from "./panels.ts";
 import type { PanelLabel } from "./panels.ts";
 
+/** @hime5 kikite.panel-tab-list.none */
 const NONE = 0;
 
 const countOf = (panel: PanelLabel, open: number): number => {

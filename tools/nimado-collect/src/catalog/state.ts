@@ -7,13 +7,28 @@ import type { CatalogValue } from "./catalog.ts";
 import { ViewState } from "./view-state.ts";
 import type { ViewStateValue } from "./view-state.ts";
 
+/** @hime5 nimado-collect.state.jst-offset-hours */
 const JST_OFFSET_HOURS = 9;
+
+/** @hime5 nimado-collect.state.date-start */
 const DATE_START = 0;
+
+/** @hime5 nimado-collect.state.date-length */
 const DATE_LENGTH = 10;
+
+/** @hime5 nimado-collect.state.first-page */
 const FIRST_PAGE = 0;
+
+/** @hime5 nimado-collect.state.today */
 export const TODAY = 0;
+
+/** @hime5 nimado-collect.state.catalog-file */
 export const CATALOG_FILE = "catalog.json";
+
+/** @hime5 nimado-collect.state.nico-file */
 export const NICO_FILE = "nico.json";
+
+/** @hime5 nimado-collect.state.youtube-file */
 export const YOUTUBE_FILE = "youtube.json";
 
 export const jstDate = (offsetDays: number): Effect.Effect<string> =>

@@ -7,6 +7,7 @@ import type { Project, Work } from "#/project/index.ts";
 
 import { NembrookMessage, NembrookModel } from "./messages.ts";
 
+/** @hime5 nembrook.definition.empty */
 const EMPTY = 0;
 
 /** @stability experimental */
@@ -28,7 +29,7 @@ export const currentProject = ({
   );
 };
 
-/** @stability experimental */
+/** @hime5 nembrook.definition.nembrook-def @stability experimental */
 export const NembrookDef = Html.component({
   name: "Nembrook",
   model: NembrookModel,

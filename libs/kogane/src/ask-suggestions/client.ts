@@ -24,6 +24,7 @@ const serverUrlLayer = (
     }),
   );
 
+/** @hime5 kogane.client.socket-layer */
 const socketLayer = Layer.unwrap(
   Effect.gen(function* socket() {
     const { url } = yield* ServerUrl;
@@ -31,6 +32,7 @@ const socketLayer = Layer.unwrap(
   }),
 );
 
+/** @hime5 kogane.client.protocol-layer */
 const protocolLayer = RpcClient.layerProtocolSocket({ retryTransientErrors: false }).pipe(
   Layer.provide(RpcSerialization.layerJsonRpc()),
   Layer.provide(socketLayer),

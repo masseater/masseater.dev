@@ -9,6 +9,7 @@ import { summary } from "#/shared/benchmark/model/summary.ts";
 import type { LabelStats } from "#/shared/benchmark/model/summary.ts";
 import type { Note } from "#/shared/ui/index.ts";
 
+/** @hime5 decision-bench.task-notes.split-note */
 const SPLIT_NOTE: Note = {
   icon: Asterisk,
   text: `${SPLIT_MARK} は選択肢ごとに Noul で聞いた結果`,

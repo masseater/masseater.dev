@@ -69,7 +69,10 @@ export type Heard = Readonly<{
   withdrawn: number;
 }>;
 
+/** @hime5 kikite.atoms.nothing-summarized */
 const NOTHING_SUMMARIZED = -1;
+
+/** @hime5 kikite.atoms.never */
 const NEVER = 0;
 
 /** @internal */
@@ -85,43 +88,43 @@ export const freshHeard = (now: number): Heard => ({
 
 const keep = <Value>(initial: Value): Atom.Writable<Value> => Atom.keepAlive(Atom.make(initial));
 
-/** @internal */
+/** @hime5 kikite.atoms.phase-atom @internal */
 export const phaseAtom = keep<Phase>({ status: "interview" });
-/** @internal */
+/** @hime5 kikite.atoms.entries-atom @internal */
 export const entriesAtom = keep<readonly Entry[]>([]);
-/** @internal */
+/** @hime5 kikite.atoms.interim-atom @internal */
 export const interimAtom = keep("");
-/** @internal */
+/** @hime5 kikite.atoms.hearing-atom @internal */
 export const hearingAtom = keep(false);
-/** @internal */
+/** @hime5 kikite.atoms.asking-atom @internal */
 export const askingAtom = keep<Asking>({ status: "idle" });
-/** @internal */
+/** @hime5 kikite.atoms.summary-atom @internal */
 export const summaryAtom = keep<SummaryState>({ status: "empty" });
-/** @internal */
+/** @hime5 kikite.atoms.listening-atom @internal */
 export const listeningAtom = keep<Listening>({ status: "off" });
-/** @internal */
+/** @hime5 kikite.atoms.heard-atom @internal */
 export const heardAtom = keep<Heard>(freshHeard(NEVER));
-/** @internal */
+/** @hime5 kikite.atoms.recognition-atom @internal */
 export const recognitionAtom = keep<Option.Option<Recognition>>(Option.none());
-/** @internal */
+/** @hime5 kikite.atoms.answer-draft-atom @internal */
 export const answerDraftAtom = keep("");
-/** @internal */
+/** @hime5 kikite.atoms.progress-atom @internal */
 export const progressAtom = keep<readonly Progress[]>([]);
-/** @internal */
+/** @hime5 kikite.atoms.nudge-atom @internal */
 export const nudgeAtom = keep<Option.Option<Nudge>>(Option.none());
-/** @internal */
+/** @hime5 kikite.atoms.stale-atom @internal */
 export const staleAtom = keep(false);
-/** @internal */
+/** @hime5 kikite.atoms.previous-theme-atom @internal */
 export const previousThemeAtom = keep(storedPrevious());
-/** @internal */
+/** @hime5 kikite.atoms.panel-atom @internal */
 export const panelAtom = keep<Panel>("points");
-/** @internal */
+/** @hime5 kikite.atoms.saving-atom @internal */
 export const savingAtom = keep<Saving>({ status: "idle" });
-/** @internal */
+/** @hime5 kikite.atoms.recording-atom @internal */
 export const recordingAtom = keep<Recording>({ id: "", startedAt: NEVER });
-/** @internal */
+/** @hime5 kikite.atoms.leads-atom @internal */
 export const leadsAtom = keep<readonly Lead[]>([]);
-/** @internal */
+/** @hime5 kikite.atoms.researching-atom @internal */
 export const researchingAtom = keep<Researching>({ status: "idle" });
 
 /** @internal */

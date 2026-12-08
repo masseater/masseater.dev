@@ -7,9 +7,16 @@ import type { Level } from "./compose.ts";
 import { variantFile } from "./files.ts";
 import type { Visit } from "./files.ts";
 
+/** @hime5 mosaic.sprites.no-width */
 const NO_WIDTH = 0;
+
+/** @hime5 mosaic.sprites.sharper */
 const SHARPER = 1.2;
+
+/** @hime5 mosaic.sprites.overview */
 const OVERVIEW = 0;
+
+/** @hime5 mosaic.sprites.best-variant */
 const BEST_VARIANT = 0;
 
 export interface BlockAt {

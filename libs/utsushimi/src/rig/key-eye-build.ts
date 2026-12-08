@@ -9,6 +9,7 @@ import type { EyeSpan, LidShape } from "./key-quad.ts";
 import type { Base } from "./key-weights.ts";
 import type { AvatarSpec, Layer } from "./spec.ts";
 
+/** @hime5 utsushimi.rig.key-eye-build.eye-sides */
 export const EYE_SIDES = ["R", "L"] as const;
 
 export type EyeSide = (typeof EYE_SIDES)[number];
@@ -20,14 +21,22 @@ const bySide = <Value>(make: (side: EyeSide) => Value): Record<EyeSide, Value> =
     Rec.fromEntries,
   );
 
+/** @hime5 utsushimi.rig.key-eye-build.eye-sides-functions */
 export const EyeSides = { bySide };
 
+/** @hime5 utsushimi.rig.key-eye-build.base */
 const BASE: Base = Rec.toEntries({ closed: 0, o20: 0.2, o50: 0.5, o70: 0.7, open: 1, wide: 1.2 });
 
+/** @hime5 utsushimi.rig.key-eye-build.ends */
 const ENDS = new Set(["closed", "open", "wide"]);
 
+/** @hime5 utsushimi.rig.key-eye-build.calibrate */
 const CALIBRATE = { from: 0.25, to: 0.75, low: 0.03, high: 0.97, step: 0.03 };
+
+/** @hime5 utsushimi.rig.key-eye-build.rest */
 const REST = { min: 0.6, max: 1 };
+
+/** @hime5 utsushimi.rig.key-eye-build.follow */
 const FOLLOW = { lash: 1, line: 0.4 };
 
 export interface KeyEyeParts {
@@ -187,4 +196,5 @@ const make = (source: Source): Option.Option<KeyEyeParts> => {
   );
 };
 
+/** @hime5 utsushimi.rig.key-eye-build.key-eye-build */
 export const KeyEyeBuild = { make };

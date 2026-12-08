@@ -19,24 +19,27 @@ import {
   dayBound,
   todayJst,
 } from "#/shared/life-record/index.ts";
+import { READ_RECORD } from "#/shared/life-record/index.ts";
 import type { Body, Entry, LifeReadValue } from "#/shared/life-record/index.ts";
 
 import { extrasOf } from "./life-read-extras.server.ts";
 
 type LifeRecordName = Entry["row"]["record"];
 
+/** @hime5 watashi-mcp.life-read.server.default-records */
 const DEFAULT_RECORDS: readonly LifeRecordName[] = [
   "life_event",
   "profile_fact",
   "owner_reflection",
 ];
 
+/** @hime5 watashi-mcp.life-read.server.no-query */
 const NO_QUERY = "";
 
 const singleRecord = (input: LifeReadValue): Option.Option<LifeRecordName> =>
   pipe(
     Option.fromUndefinedOr(input.record),
-    Option.filter((record): record is LifeRecordName => record !== "digest"),
+    Option.filter((record): record is LifeRecordName => record !== READ_RECORD.digest),
   );
 
 const scanOf = (input: LifeReadValue): RecordScan => ({

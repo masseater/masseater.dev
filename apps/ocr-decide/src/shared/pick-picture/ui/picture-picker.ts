@@ -19,6 +19,7 @@ const statusText = PicturePickerStatus.match({
   Ready: ({ name }) => name,
 });
 
+/** @hime5 ocr-decide.picture-picker.cleared */
 const CLEARED = PicturePickerEvents.ChangedPicture({ picture: Option.none() });
 
 /** @stability experimental */

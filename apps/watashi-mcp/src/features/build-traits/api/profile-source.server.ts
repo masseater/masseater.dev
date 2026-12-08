@@ -13,14 +13,18 @@ import { loadTraits } from "#/shared/trait/index.server.ts";
 import { GLOBAL, idOf, isActive, supportsOf } from "#/shared/trait/index.ts";
 import type { TraitState } from "#/shared/trait/index.ts";
 
+/** @hime5 watashi-mcp.build-traits.profile-source.server.recent-memos */
 const RECENT_MEMOS = 40;
 
+/** @hime5 watashi-mcp.build-traits.profile-source.server.day-start */
 const DAY_START = 0;
 
+/** @hime5 watashi-mcp.build-traits.profile-source.server.day-end */
 const DAY_END = 10;
 
 const dayOf = Str.slice(DAY_START, DAY_END);
 
+/** @hime5 watashi-mcp.build-traits.profile-source.server.never-seen */
 const NEVER_SEEN = "";
 
 const lastSeenOf = (trait: TraitState): string =>
@@ -53,6 +57,7 @@ const ownerFacts = (today: string): Effect.Effect<readonly Body[], StorageFailed
     Effect.map((entries) => pipe(entries, Arr.filter(isOwnerFact(today)), Arr.map(itemOf(today)))),
   );
 
+/** @hime5 watashi-mcp.build-traits.profile-source.server.recent-memos-query */
 const recentMemos: Effect.Effect<readonly Body[], StorageFailed, Database> = query((db) =>
   db
     .select({
@@ -72,6 +77,7 @@ export type ProfileSource = Readonly<{
   traits: readonly TraitInput[];
 }>;
 
+/** @hime5 watashi-mcp.build-traits.profile-source.server.profile-source */
 export const profileSource: Effect.Effect<ProfileSource, StorageFailed, Database> = Effect.gen(
   function* profileSourceOf() {
     const today = yield* todayJst;

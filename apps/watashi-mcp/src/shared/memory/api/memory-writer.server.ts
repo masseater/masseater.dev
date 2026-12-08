@@ -13,6 +13,7 @@ import {
 import type { WriteFailure } from "#/shared/db/index.server.ts";
 import { memory, MEMORY_KINDS, NO_GROUP } from "#/shared/db/index.ts";
 import type { Memory, RevisionOp, StorageFailed } from "#/shared/db/index.ts";
+import { REVISION_OP } from "#/shared/db/revision.table.ts";
 
 import { MemorySource } from "./memory-source.ts";
 import { evidenceOf, sourcesOf, tagsOf } from "./memory-store.server.ts";
@@ -49,6 +50,7 @@ export type Saved = Readonly<{ id: number; snapshot: MemorySnapshotValue }>;
 
 export type MemoryResult = Readonly<{ written: readonly string[]; notices: readonly never[] }>;
 
+/** @hime5 watashi-mcp.memory-writer.server.next-id */
 const nextId: Effect.Effect<number, WriteFailure, Database> = attempt((db) =>
   db.select({ max: max(memory.id) }).from(memory),
 ).pipe(Effect.map(nextAfterMax));
@@ -117,6 +119,6 @@ export const create =
   (writer: Writer) =>
   (snapshot: MemorySnapshotValue): Effect.Effect<MemoryResult, StorageFailed, Database> =>
     nextId.pipe(
-      Effect.flatMap((id) => write({ writer, op: "create" })({ id, snapshot })),
+      Effect.flatMap((id) => write({ writer, op: REVISION_OP.create })({ id, snapshot })),
       numbered,
     );

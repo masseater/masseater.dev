@@ -2,20 +2,25 @@ import type { StandardSchemaWithJSON } from "@modelcontextprotocol/server";
 import { Schema, String as Str, pipe } from "effect";
 
 import { AccountClassSchema } from "#/shared/ledger/model/accounts.ts";
-import { CategorySchema } from "#/shared/ledger/model/categories.ts";
+import { CategoryChoiceSchema, CategorySchema } from "#/shared/ledger/model/categories.ts";
 import { ColumnsSchema } from "#/shared/ledger/model/csv-columns.ts";
 import { MONTH, isCalendarDay } from "#/shared/lib/index.ts";
 
 type InputSchema = Schema.ConstraintDecoder<unknown> & Schema.Constraint;
 
+/** @hime5 watashi-mcp.input.cursor */
 const CURSOR = /^\d{4}-\d{2}-\d{2}\|[1-9]\d{0,14}$/u;
 
+/** @hime5 watashi-mcp.input.day-length */
 const DAY_LENGTH = 10;
 
+/** @hime5 watashi-mcp.input.account-id */
 const ACCOUNT_ID = /^[a-z0-9][a-z0-9-]*$/u;
 
+/** @hime5 watashi-mcp.input.first-line */
 const FIRST_LINE = 1;
 
+/** @hime5 watashi-mcp.input.first-id */
 const FIRST_ID = 1;
 
 const AccountId = Schema.String.check(Schema.isPattern(ACCOUNT_ID)).annotate({
@@ -51,11 +56,13 @@ const LineNumber = Schema.Int.check(Schema.isGreaterThanOrEqualTo(FIRST_LINE));
 
 const TransactionId = Schema.Int.check(Schema.isGreaterThanOrEqualTo(FIRST_ID));
 
+/** @hime5 watashi-mcp.input.ordered */
 const ordered = Schema.makeFilter(
   ({ from, to = from }: Readonly<{ from: string; to?: string }>) =>
     from <= to || "to must be the same month as from or later",
 );
 
+/** @hime5 watashi-mcp.input.period-fields */
 const PERIOD_FIELDS = {
   from: Month,
   to: Month,
@@ -87,7 +94,7 @@ const RecordBalanceInputSchema = Schema.Struct({
 
 const SetCategoryInputSchema = Schema.Struct({
   transactionId: TransactionId,
-  category: Schema.Union([CategorySchema, Schema.Literal("auto")]).annotate({
+  category: CategoryChoiceSchema.annotate({
     description: "auto returns the transaction to the rules",
   }),
   label: Schema.optionalKey(Label),
@@ -103,6 +110,7 @@ const SetRuleInputSchema = Schema.Struct({
 
 const DeleteRuleInputSchema = Schema.Struct({ pattern: Schema.NonEmptyString });
 
+/** @hime5 watashi-mcp.input.list-transactions-fields */
 const ListTransactionsFields = {
   ...PERIOD_FIELDS,
   account: Schema.optionalKey(AccountId),

@@ -4,6 +4,7 @@ export {
   DEFAULT_PERIODS,
   DEFAULT_READ_LIMIT,
   LifeReadInput,
+  READ_RECORD,
   LifeWriteInput,
 } from "./api/life-input.ts";
 export { LifeRecallInput, LifeReviewInput, LifeTrendInput } from "./api/life-tool-input.ts";

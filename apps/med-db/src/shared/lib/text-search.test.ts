@@ -3,8 +3,10 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { Keyword, TextSearch } from "./text-search.ts";
 
+/** @hime5 med-db.text-search.test.max-keyword */
 const MAX_KEYWORD = 100;
 
+/** @hime5 med-db.text-search.test.longest */
 const LONGEST = Str.repeat(MAX_KEYWORD)("あ");
 
 const accepts = Schema.is(TextSearch);

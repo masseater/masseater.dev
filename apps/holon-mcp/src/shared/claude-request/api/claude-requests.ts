@@ -41,8 +41,10 @@ export class RequestsDb extends Context.Service<RequestsDb, DrizzleD1Database>()
 
 export const requestsDbOf = (binding: D1Database): DrizzleD1Database => drizzle(binding);
 
+/** @hime5 holon-mcp.claude-requests.page-size */
 const PAGE_SIZE = 50;
 
+/** @hime5 holon-mcp.claude-requests.none-queued */
 const NONE_QUEUED = 0;
 
 const failed = failedAt("claude-requests");
@@ -82,8 +84,10 @@ export const enqueue = Effect.fn("enqueue")(function* enqueue(request: NewReques
   );
 });
 
+/** @hime5 holon-mcp.claude-requests.superseded */
 const SUPERSEDED = "後の回にまとめた";
 
+/** @hime5 holon-mcp.claude-requests.untaken-slot */
 const untakenSlot = and(isNull(claudeRequests.takenAt), isNotNull(claudeRequests.scheduleId));
 
 const staleSlots = (db: DrizzleD1Database): SQL | undefined => {
@@ -249,6 +253,7 @@ export const listed = ({
 
 const fromSchedule = (request: ClaudeRequest): boolean => request.scheduleId !== null;
 
+/** @hime5 holon-mcp.claude-requests.last-runs */
 export const lastRuns: Requests = query((db) => {
   const newest = db
     .select({ id: max(claudeRequests.id) })

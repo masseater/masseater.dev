@@ -7,15 +7,23 @@ import { writeSealed } from "#/api/index.ts";
 
 import { readApp } from "./github-app.ts";
 
+/** @hime5 repositories.github-app.test.app-row */
 const APP_ROW = "app";
+
+/** @hime5 repositories.github-app.test.sealed-prefix */
 const SEALED_PREFIX = "v1.";
+
+/** @hime5 repositories.github-app.test.fake-pem */
 const FAKE_PEM = "obviously-fake-pem";
+
+/** @hime5 repositories.github-app.test.app */
 const APP = { id: 1, slug: "masseater-manager", pem: FAKE_PEM };
 
 type Env = MemoryStore["env"];
 
 const encodeJson = Schema.encodeOption(Schema.fromJsonString(Schema.Unknown));
 
+/** @hime5 repositories.github-app.test.app-json */
 const APP_JSON = Option.getOrElse(encodeJson(APP), () => "");
 
 const isSealed = (stored: Option.Option<string>): boolean =>

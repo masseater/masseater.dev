@@ -8,6 +8,7 @@ export interface ShareTarget {
   readonly href: (text: string) => string;
 }
 
+/** @hime5 mosaic.share.share-targets */
 export const SHARE_TARGETS: readonly ShareTarget[] = [
   {
     name: siX.title,

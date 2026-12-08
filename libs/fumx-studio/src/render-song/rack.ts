@@ -1,7 +1,10 @@
 import type { Clock } from "#/clock/index.ts";
 import type { Bus } from "#/studio/index.ts";
 
+/** @hime5 fumx-studio.rack.none */
 const NONE = 0;
+
+/** @hime5 fumx-studio.rack.one */
 const ONE = 1;
 
 export interface Rack {

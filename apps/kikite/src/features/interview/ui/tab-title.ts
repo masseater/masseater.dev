@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 
+/** @hime5 kikite.tab-title.title */
 const TITLE = "kikite";
 
 export const useTabTitle = (question: string): void => {

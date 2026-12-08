@@ -1,21 +1,46 @@
 import { Array as Arr, Boolean as Bool, Option, Schema, String as Str, pipe } from "effect";
 
+/** @hime5 watashi-mcp.categories.categories-by-name */
+export const CATEGORY = {
+  salary: "salary",
+  business: "business",
+  otherIncome: "other-income",
+  housing: "housing",
+  food: "food",
+  living: "living",
+  infrastructure: "infrastructure",
+  hobby: "hobby",
+  otherExpense: "other-expense",
+  transfer: "transfer",
+} as const;
+
+/** @hime5 watashi-mcp.categories.categories */
 export const CATEGORIES = [
-  "salary",
-  "business",
-  "other-income",
-  "housing",
-  "food",
-  "living",
-  "infrastructure",
-  "hobby",
-  "other-expense",
-  "transfer",
+  CATEGORY.salary,
+  CATEGORY.business,
+  CATEGORY.otherIncome,
+  CATEGORY.housing,
+  CATEGORY.food,
+  CATEGORY.living,
+  CATEGORY.infrastructure,
+  CATEGORY.hobby,
+  CATEGORY.otherExpense,
+  CATEGORY.transfer,
 ] as const;
 
 export const CategorySchema = Schema.Literals(CATEGORIES);
 
 export type Category = typeof CategorySchema.Type;
+
+/** @hime5 watashi-mcp.categories.category-choice-by-name */
+export const CATEGORY_CHOICE = { auto: "auto" } as const;
+
+/** @hime5 watashi-mcp.categories.category-choices */
+export const CATEGORY_CHOICES = [...CATEGORIES, CATEGORY_CHOICE.auto] as const;
+
+export const CategoryChoiceSchema = Schema.Literals(CATEGORY_CHOICES);
+
+export type CategoryChoiceValue = typeof CategoryChoiceSchema.Type;
 
 export type Flow = "income" | "expense" | "transfer";
 
@@ -25,6 +50,7 @@ export type Decision = Readonly<{ category: Category; label: Option.Option<strin
 
 export type Described = Readonly<{ amount: number; normalized: string }>;
 
+/** @hime5 watashi-mcp.categories.flows */
 const FLOWS: Readonly<Record<Category, Flow>> = {
   salary: "income",
   business: "income",
@@ -38,6 +64,7 @@ const FLOWS: Readonly<Record<Category, Flow>> = {
   transfer: "transfer",
 };
 
+/** @hime5 watashi-mcp.categories.category-labels */
 export const CATEGORY_LABELS: Readonly<Record<Category, string>> = {
   salary: "給与",
   business: "事業・副業",
@@ -51,16 +78,18 @@ export const CATEGORY_LABELS: Readonly<Record<Category, string>> = {
   transfer: "振替",
 };
 
+/** @hime5 watashi-mcp.categories.no-amount */
 const NO_AMOUNT = 0;
 
 export const flowOf = (category: Category): Flow => FLOWS[category];
 
 const infrastructure = (pattern: string, label: string): Rule => ({
   pattern,
-  category: "infrastructure",
+  category: CATEGORY.infrastructure,
   label: Option.some(label),
 });
 
+/** @hime5 watashi-mcp.categories.built-in-rules */
 export const BUILT_IN_RULES: readonly Rule[] = [
   infrastructure("CLOUDFLARE", "Cloudflare"),
   infrastructure("ANTHROPIC", "Claude"),

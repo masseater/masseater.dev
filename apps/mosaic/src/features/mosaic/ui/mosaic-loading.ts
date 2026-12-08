@@ -2,16 +2,34 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 mosaic.mosaic-loading.label */
 const LABEL = "読み込み中";
+
+/** @hime5 mosaic.mosaic-loading.side */
 const SIDE = 3;
+
+/** @hime5 mosaic.mosaic-loading.gap */
 const GAP = 3;
+
+/** @hime5 mosaic.mosaic-loading.width */
 const WIDTH = 16;
+
+/** @hime5 mosaic.mosaic-loading.height */
 const HEIGHT = 9;
+
+/** @hime5 mosaic.mosaic-loading.radius */
 const RADIUS = "1";
+
+/** @hime5 mosaic.mosaic-loading.dim */
 const DIM = "0.15";
+
+/** @hime5 mosaic.mosaic-loading.view-box */
 const VIEW_BOX = `0 0 ${SIDE * (WIDTH + GAP) - GAP} ${SIDE * (HEIGHT + GAP) - GAP}`;
+
+/** @hime5 mosaic.mosaic-loading.still */
 const STILL = "";
 
+/** @hime5 mosaic.mosaic-loading.pulses */
 const PULSES = [
   "animate-cell-pulse-0 motion-reduce:animate-cell-pulse-slow-0",
   "animate-cell-pulse-1 motion-reduce:animate-cell-pulse-slow-1",
@@ -20,6 +38,7 @@ const PULSES = [
   "animate-cell-pulse-4 motion-reduce:animate-cell-pulse-slow-4",
 ] as const;
 
+/** @hime5 mosaic.mosaic-loading.cells */
 const cells = Array.makeBy(SIDE * SIDE, (index) => ({
   index,
   left: (index % SIDE) * (WIDTH + GAP),

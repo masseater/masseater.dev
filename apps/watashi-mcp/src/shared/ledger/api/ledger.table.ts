@@ -10,12 +10,14 @@ import {
 import { ACCOUNT_CLASSES } from "#/shared/ledger/model/accounts.ts";
 import { CATEGORIES } from "#/shared/ledger/model/categories.ts";
 
+/** @hime5 watashi-mcp.ledger.table.accounts */
 export const accounts = sqliteTable("ledger_account", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
   class: text("class", { enum: ACCOUNT_CLASSES }).notNull(),
 });
 
+/** @hime5 watashi-mcp.ledger.table.imports */
 export const imports = sqliteTable("ledger_import", {
   id: text("id").primaryKey(),
   accountId: text("account_id")
@@ -25,6 +27,7 @@ export const imports = sqliteTable("ledger_import", {
   createdAt: integer("created_at").notNull(),
 });
 
+/** @hime5 watashi-mcp.ledger.table.transactions */
 export const transactions = sqliteTable(
   "ledger_transaction",
   {
@@ -52,6 +55,7 @@ export const transactions = sqliteTable(
   ],
 );
 
+/** @hime5 watashi-mcp.ledger.table.balances */
 export const balances = sqliteTable(
   "ledger_balance",
   {
@@ -64,6 +68,7 @@ export const balances = sqliteTable(
   (table) => [primaryKey({ columns: [table.accountId, table.date] })],
 );
 
+/** @hime5 watashi-mcp.ledger.table.category-rules */
 export const categoryRules = sqliteTable("ledger_category_rule", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   pattern: text("pattern").notNull().unique(),

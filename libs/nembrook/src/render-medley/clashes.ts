@@ -17,6 +17,7 @@ import {
 import type { Index } from "./sounding.ts";
 import { ONE } from "./units.ts";
 
+/** @hime5 nembrook.clashes.bass-min-len */
 const BASS_MIN_LEN = 2.5;
 
 export interface Clash {

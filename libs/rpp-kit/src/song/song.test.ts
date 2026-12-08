@@ -148,6 +148,7 @@ test("名前の無いマーカーは、前の区間を切るが、マーカー�
   );
 });
 
+/** @hime5 rpp-kit.song.test.media-rpp */
 const MEDIA_RPP = `<REAPER_PROJECT 0.1 7.0 0
   <TRACK
     NAME Media

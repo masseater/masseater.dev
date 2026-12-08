@@ -7,15 +7,18 @@ import { sundriesFactory } from "./skills.ts";
 import { registerTools } from "./tools.ts";
 import type { ToolBindings } from "./tools.ts";
 
+/** @hime5 sundries.server.list.test.ok */
 const OK = 200;
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
+/** @hime5 sundries.server.list.test.candidate */
 const candidate: unknown = Object.create(null);
 
 const isBindings = (value: unknown): value is ToolBindings =>
   typeof value === "object" && value !== null;
 
+/** @hime5 sundries.server.list.test.unbound */
 const unbound = Effect.succeed(candidate).pipe(
   Effect.filterOrFail(isBindings, () => new Error("no bindings")),
   Effect.orDie,

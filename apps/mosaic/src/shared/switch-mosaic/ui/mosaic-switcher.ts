@@ -7,9 +7,13 @@ import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/shared/config/index.ts";
 
+/** @hime5 mosaic.mosaic-switcher.nearest */
 const NEAREST: ScrollIntoViewOptions = { block: "nearest", inline: "center" };
 
+/** @hime5 mosaic.mosaic-switcher.current */
 const CURRENT = "text-foreground font-medium";
+
+/** @hime5 mosaic.mosaic-switcher.other */
 const OTHER = "underline underline-offset-2";
 
 const RevealCurrent = Mount.make("RevealCurrent", {}, (link: HTMLAnchorElement) =>

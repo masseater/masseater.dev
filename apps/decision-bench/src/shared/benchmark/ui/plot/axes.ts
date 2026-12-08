@@ -7,12 +7,25 @@ import { percentOf } from "./scale.ts";
 
 export type Tick = Readonly<{ position: number; text: string }>;
 
+/** @hime5 decision-bench.axes.full */
 const FULL = "100%";
+
+/** @hime5 decision-bench.axes.start */
 const START = "0";
+
+/** @hime5 decision-bench.axes.tick-gap */
 const TICK_GAP = "16";
+
+/** @hime5 decision-bench.axes.label-gap */
 const LABEL_GAP = "34";
+
+/** @hime5 decision-bench.axes.side-gap */
 const SIDE_GAP = "-8";
+
+/** @hime5 decision-bench.axes.side-label-shift */
 const SIDE_LABEL_SHIFT = "translate(-40 0) rotate(-90)";
+
+/** @hime5 decision-bench.axes.grid-opacity */
 const GRID_OPACITY = "0.5";
 
 const gridLine = <Msg>(html: Html.H<Msg>): Html.SvgElement<Msg, never, SVGLineElement, "line"> =>
@@ -49,6 +62,7 @@ const tickText = <Msg>(html: Html.H<Msg>): Html.SvgElement<Msg, never, SVGTextEl
 
 export type TickSide = "bottom" | "left";
 
+/** @hime5 decision-bench.axes.tick-placement */
 const TICK_PLACEMENT: Readonly<
   Record<TickSide, (position: number) => Readonly<Record<string, string>>>
 > = {
@@ -101,6 +115,7 @@ export const axisLabels = <Msg>({
     ),
 ];
 
+/** @hime5 decision-bench.axes.cartesian-inset */
 export const CARTESIAN_INSET = { top: 16, right: 24, bottom: 44, left: 56 } as const;
 
 export const ticksAlong = ({

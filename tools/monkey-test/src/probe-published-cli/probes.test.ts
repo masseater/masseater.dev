@@ -6,8 +6,13 @@ import type { ProcessResult } from "#/run-process.ts";
 import { findingOfRun, hasCrashSign, probesOf } from "./probes.ts";
 import type { Probe, ProbeName } from "./probes.ts";
 
+/** @hime5 monkey-test.probes.test.ok */
 const OK = 0;
+
+/** @hime5 monkey-test.probes.test.failed */
 const FAILED = 1;
+
+/** @hime5 monkey-test.probes.test.usage-error */
 const USAGE_ERROR = 2;
 
 const probeOf = (name: ProbeName): Probe => ({ name, args: [] });

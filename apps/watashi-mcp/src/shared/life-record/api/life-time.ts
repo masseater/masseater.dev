@@ -2,6 +2,7 @@ import { DateTime, Effect, Option, Result, String as Str, pipe } from "effect";
 
 import { MONTH, isCalendarDay } from "#/shared/lib/index.ts";
 
+/** @hime5 watashi-mcp.life-time.precisions */
 const PRECISIONS = ["day", "month", "year"] as const;
 
 export type Precision = (typeof PRECISIONS)[number];
@@ -16,28 +17,40 @@ export type TimeOut =
 
 export type DayRange = Readonly<{ start: string; end: string }>;
 
+/** @hime5 watashi-mcp.life-time.millis-per-hour */
 const MILLIS_PER_HOUR = 3_600_000;
 
+/** @hime5 watashi-mcp.life-time.jst-hours */
 const JST_HOURS = 9;
 
+/** @hime5 watashi-mcp.life-time.jst-offset */
 const JST_OFFSET = JST_HOURS * MILLIS_PER_HOUR;
 
+/** @hime5 watashi-mcp.life-time.jst-suffix */
 const JST_SUFFIX = "+09:00";
 
+/** @hime5 watashi-mcp.life-time.year */
 const YEAR = /^\d{4}$/u;
 
+/** @hime5 watashi-mcp.life-time.instant */
 const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,9})?)?(?:Z|[+-]\d{2}:?\d{2})?$/u;
 
+/** @hime5 watashi-mcp.life-time.last-month */
 const LAST_MONTH = "12";
 
+/** @hime5 watashi-mcp.life-time.first-day */
 const FIRST_DAY = "01";
 
+/** @hime5 watashi-mcp.life-time.last-day */
 const LAST_DAY = "31";
 
+/** @hime5 watashi-mcp.life-time.minutes-end */
 const MINUTES_END = 16;
 
+/** @hime5 watashi-mcp.life-time.date-length */
 const DATE_LENGTH = 10;
 
+/** @hime5 watashi-mcp.life-time.time-format */
 const TIME_FORMAT =
   "Use ISO 8601: 2026-11-08T19:00+09:00, 2026-11-08T10:00Z, 2026-11-08, 2024-03 or 2010.";
 
@@ -51,6 +64,7 @@ const parseInstant = (input: string, assumedZone: boolean): Result.Result<TimeVa
     }),
   );
 
+/** @hime5 watashi-mcp.life-time.zone */
 const ZONE = /(?:Z|[+-]\d{2}:?\d{2})$/u;
 
 const precisionOf = (date: string): Precision => {
@@ -149,6 +163,7 @@ export const dayRangeOf = (stored: string): DayRange => {
   return { start: stored, end: stored };
 };
 
+/** @hime5 watashi-mcp.life-time.today-jst */
 export const todayJst: Effect.Effect<string> = DateTime.now.pipe(
   Effect.map((now) => now.pipe(DateTime.formatIso, jstDayOf)),
 );

@@ -14,10 +14,19 @@ type Rect = Readonly<{ x: number; y: number; width: number; height: number }>;
 
 export type Draft = Readonly<{ sitter: Sitter; board: Board; moment: Moment }>;
 
+/** @hime5 tactics-base.band.wide */
 const WIDE = { x: 0.03, y: 0.03, width: 0.52, height: 0.94 } as const;
+
+/** @hime5 tactics-base.band.tall */
 const TALL = { x: 4, y: 0.44, margin: 8, height: 0.55 } as const;
+
+/** @hime5 tactics-base.band.hex */
 const HEX = { across: 0.5, along: 0.56, from: 0.04, grow: 0.14, least: 0.6, rest: 0.4 } as const;
+
+/** @hime5 tactics-base.band.bust */
 const BUST = { from: 0.12, slide: 0.14, travel: 60, full: 0.18, half: 0.24 } as const;
+
+/** @hime5 tactics-base.band.panel */
 const PANEL = {
   from: 0.1,
   slide: 0.2,
@@ -28,9 +37,17 @@ const PANEL = {
   rise: 0.43,
   lean: 8,
 } as const;
+
+/** @hime5 tactics-base.band.acts-from */
 const ACTS_FROM = 0.5;
+
+/** @hime5 tactics-base.band.half */
 const HALF = 2;
+
+/** @hime5 tactics-base.band.on */
 const ON = 1;
+
+/** @hime5 tactics-base.band.off */
 const OFF = 0;
 
 const frameOf = ({ width, height, wide }: Board): Rect => {

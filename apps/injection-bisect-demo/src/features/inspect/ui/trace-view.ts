@@ -9,6 +9,7 @@ import type { Trace } from "#/shared/inspection/index.ts";
 import { Legend } from "./legend.ts";
 import { TraceRow } from "./trace-row.ts";
 
+/** @hime5 injection-bisect-demo.trace-view.min-span */
 const MIN_SPAN = 1;
 
 const rowsOf = ({

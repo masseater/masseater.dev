@@ -24,6 +24,7 @@ export type Asked = Readonly<{ traits: readonly TraitState[]; checked: Checked }
 
 type Present = Arr.NonEmptyReadonlyArray<BatchSource>;
 
+/** @hime5 watashi-mcp.trait-ask.server.nothing-checked */
 const NOTHING_CHECKED: Checked = { accepted: [], rejected: 0 };
 
 const presentOf = (batch: readonly BatchSource[]): readonly BatchSource[] =>

@@ -2,12 +2,23 @@ import { Effect, Option, Schema } from "effect";
 
 import { SealFailed, seal, unseal } from "#/sealed-value.ts";
 
+/** @hime5 repositories.app-store.select */
 const SELECT = "SELECT value FROM github_app WHERE key = ?";
+
+/** @hime5 repositories.app-store.upsert */
 const UPSERT =
   "INSERT INTO github_app (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value";
+
+/** @hime5 repositories.app-store.swap */
 const SWAP = `${UPSERT} WHERE github_app.value = ? RETURNING key`;
+
+/** @hime5 repositories.app-store.take */
 const TAKE = "DELETE FROM github_app WHERE key = ? AND value = ? RETURNING key";
+
+/** @hime5 repositories.app-store.delete-range */
 const DELETE_RANGE = "DELETE FROM github_app WHERE key >= ? AND key < ?";
+
+/** @hime5 repositories.app-store.absent */
 const ABSENT = "";
 
 export type BoundStatement = Readonly<{

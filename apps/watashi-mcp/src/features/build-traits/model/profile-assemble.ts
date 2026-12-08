@@ -20,20 +20,26 @@ import {
 } from "./profile-placed.ts";
 import type { Lookup, Placed } from "./profile-placed.ts";
 
+/** @hime5 watashi-mcp.profile-assemble.single */
 const SINGLE = 1;
 
+/** @hime5 watashi-mcp.profile-assemble.keep-weight */
 const KEEP_WEIGHT = 3;
 
+/** @hime5 watashi-mcp.profile-assemble.other-topic */
 const OTHER_TOPIC = "Other";
 
+/** @hime5 watashi-mcp.profile-assemble.scope-mark */
 const SCOPE_MARK = "In ";
 
+/** @hime5 watashi-mcp.profile-assemble.shared-titles */
 const SHARED_TITLES = {
   limits: "Hard limits",
   work: "How to work with me",
   communication: "Communication",
 } as const;
 
+/** @hime5 watashi-mcp.profile-assemble.shared-order */
 const SHARED_ORDER: readonly string[] = [
   SHARED_TITLES.limits,
   SHARED_TITLES.work,

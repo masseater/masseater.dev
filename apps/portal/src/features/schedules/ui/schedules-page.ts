@@ -24,6 +24,7 @@ import {
 } from "#/shared/schedule/index.ts";
 import { LoadedList, Section } from "#/shared/ui/index.ts";
 
+/** @hime5 portal.schedules-page.text */
 const TEXT = {
   title: "定期タスク",
   empty: "定期タスクはまだありません",
@@ -31,6 +32,7 @@ const TEXT = {
   stopped: "—",
 } as const;
 
+/** @hime5 portal.schedules-page.columns */
 const COLUMNS: readonly ColumnHeading[] = [
   { label: "名前" },
   { label: "何をするか" },

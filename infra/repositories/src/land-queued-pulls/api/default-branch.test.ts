@@ -6,12 +6,22 @@ import { afterAll, afterEach, beforeAll, expect, test } from "vite-plus/test";
 import { redVerify, requiredChecks } from "./default-branch.ts";
 import { clientOf } from "./scope.ts";
 
+/** @hime5 repositories.default-branch.test.runs */
 const RUNS = "https://api.github.com/repos/masseater/site/actions/workflows/verify.yml/runs";
+
+/** @hime5 repositories.default-branch.test.rules */
 const RULES = "https://api.github.com/repos/masseater/site/rules/branches/main";
+
+/** @hime5 repositories.default-branch.test.not-found */
 const NOT_FOUND = 404;
+
+/** @hime5 repositories.default-branch.test.plan-required */
 const PLAN_REQUIRED = 403;
+
+/** @hime5 repositories.default-branch.test.broken */
 const BROKEN = 500;
 
+/** @hime5 repositories.default-branch.test.network */
 const network = setupServer();
 
 beforeAll(() => {
@@ -26,6 +36,7 @@ afterAll(() => {
   network.close();
 });
 
+/** @hime5 repositories.default-branch.test.scope */
 const scope = { client: clientOf("obviously-fake-token"), repo: "site", defaultBranch: "main" };
 
 test("a repository without a verify workflow has no red main", () =>

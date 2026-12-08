@@ -6,6 +6,7 @@ import { byScore } from "./cores.ts";
 import { spread } from "./spread.ts";
 import { WINDOW_BARS } from "./windows.ts";
 
+/** @hime5 nembrook.ranking.triples */
 const TRIPLES = 120;
 
 export interface Stacks {

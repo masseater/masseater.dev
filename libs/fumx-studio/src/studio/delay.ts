@@ -3,10 +3,19 @@ import { SAMPLE_RATE } from "#/dsp/index.ts";
 import { busOf } from "./bus.ts";
 import type { Bus } from "./bus.ts";
 
+/** @hime5 fumx-studio.delay.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.delay.two */
 const TWO = 2;
+
+/** @hime5 fumx-studio.delay.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.delay.step */
 const STEP = 1;
+
+/** @hime5 fumx-studio.delay.at */
 const AT = {
   left: 0,
   right: 1,

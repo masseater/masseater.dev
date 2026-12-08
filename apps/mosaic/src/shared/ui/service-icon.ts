@@ -4,11 +4,13 @@ import type { Html } from "effect/ui/html";
 import { siNiconico, siYoutube } from "simple-icons";
 import type { SimpleIcon } from "simple-icons";
 
+/** @hime5 mosaic.service-icon.icons */
 const ICONS: Readonly<Record<string, SimpleIcon>> = {
   YouTube: siYoutube,
   ニコニコ: siNiconico,
 };
 
+/** @hime5 mosaic.service-icon.sizes */
 const SIZES = { small: "size-4", medium: "size-5" } as const;
 
 /** @stability experimental */

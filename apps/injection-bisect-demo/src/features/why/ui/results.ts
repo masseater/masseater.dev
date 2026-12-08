@@ -6,10 +6,13 @@ import type { Html } from "effect/ui/html";
 import { COPY } from "#/features/why/model/copy.ts";
 import { ROWS } from "#/features/why/model/results.ts";
 
+/** @hime5 injection-bisect-demo.results.cell */
 const CELL = "px-3 py-2 text-left font-medium";
 
+/** @hime5 injection-bisect-demo.results.value */
 const VALUE = "px-3 py-2 font-mono whitespace-nowrap";
 
+/** @hime5 injection-bisect-demo.results.focusable */
 const FOCUSABLE = "0";
 
 const head = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "thead"> =>

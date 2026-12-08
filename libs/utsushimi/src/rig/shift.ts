@@ -20,9 +20,16 @@ export interface PhysShape {
   readonly pulse: number;
 }
 
+/** @hime5 utsushimi.rig.shift.arc */
 const ARC = { flat: 1e-4 };
+
+/** @hime5 utsushimi.rig.shift.sprout */
 const SPROUT = { stretch: 0.07, thin: 0.5 };
+
+/** @hime5 utsushimi.rig.shift.cloth */
 const CLOTH = { phi: 0.7, phiPower: 1.6, tip: 0.5, dropPower: 1.3 };
+
+/** @hime5 utsushimi.rig.shift.jelly */
 const JELLY = {
   pulseSquash: 0.01,
   squash: 0.2,
@@ -41,6 +48,7 @@ const JELLY = {
   dropEdge: 0.4,
 };
 
+/** @hime5 utsushimi.rig.shift.arc-vector */
 const arc = new Vec();
 
 const rigid = (shape: PhysShape, at: Vec): void => {
@@ -160,6 +168,7 @@ const jelly = (shape: PhysShape, at: Vec, pulse: number): void => {
   jellyBottom(shape, at, jellyOf(shape, pulse));
 };
 
+/** @hime5 utsushimi.rig.shift.shifts */
 const SHIFTS: Readonly<Record<string, (shape: PhysShape, at: Vec) => void>> = {
   rigid,
   pendulum,
@@ -182,4 +191,5 @@ const shift = (shape: PhysShape, at: Vec, pulse: number): void => {
   );
 };
 
+/** @hime5 utsushimi.rig.shift.phys-shift */
 export const PhysShift = { shift };

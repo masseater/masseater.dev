@@ -1,5 +1,6 @@
 import type { Field } from "./fragment.ts";
 
+/** @hime5 ocr-decide.fields.invoice-fields */
 export const INVOICE_FIELDS = [
   { id: "issuer", label: "発行者", description: "この帳票を発行した会社や店の名前。宛名ではない" },
   { id: "issueDate", label: "発行日", description: "帳票を発行した日付。支払期限ではない" },

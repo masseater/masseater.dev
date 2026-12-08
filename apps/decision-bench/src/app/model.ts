@@ -37,6 +37,7 @@ export const AppMessage = UiSchema.TaggedEnum({
 /** @stability experimental */
 export type AppMsg = typeof AppMessage.Type;
 
+/** @hime5 decision-bench.model.nothing-hidden */
 const NOTHING_HIDDEN: readonly string[] = [];
 
 /** @stability experimental */

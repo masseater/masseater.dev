@@ -14,7 +14,7 @@ import { MosaicShell } from "./shell.ts";
 const seedKey = (seed: number | undefined): string =>
   Option.match(Option.fromUndefinedOr(seed), { onNone: () => "", onSome: (value) => `${value}` });
 
-/** @stability experimental */
+/** @hime5 mosaic.app.app @stability experimental */
 export const app = pages(AppRoute, {
   shell: MosaicShell,
   pages: {

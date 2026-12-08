@@ -15,28 +15,40 @@ import { HttpBody, HttpClient, HttpClientRequest } from "effect/http";
 
 import { cloudflare } from "#/cloudflare-layer.ts";
 
+/** @hime5 repositories.verify-gateway-cap-command.gateway-id */
 const GATEWAY_ID = "cap-check";
 
+/** @hime5 repositories.verify-gateway-cap-command.spend-limit-dollars */
 const SPEND_LIMIT_DOLLARS = 1e-6;
 
+/** @hime5 repositories.verify-gateway-cap-command.window-seconds */
 const WINDOW_SECONDS = 86_400;
 
+/** @hime5 repositories.verify-gateway-cap-command.model */
 const MODEL = "@cf/baai/bge-m3";
 
+/** @hime5 repositories.verify-gateway-cap-command.max-calls */
 const MAX_CALLS = 40;
 
+/** @hime5 repositories.verify-gateway-cap-command.pause-seconds */
 const PAUSE_SECONDS = 3;
 
+/** @hime5 repositories.verify-gateway-cap-command.pause */
 const PAUSE = Duration.seconds(PAUSE_SECONDS);
 
+/** @hime5 repositories.verify-gateway-cap-command.first-call */
 const FIRST_CALL = 1;
 
+/** @hime5 repositories.verify-gateway-cap-command.disabled */
 const DISABLED = 0;
 
+/** @hime5 repositories.verify-gateway-cap-command.metadata */
 const METADATA = '{"tool":"verify-gateway-cap"}';
 
+/** @hime5 repositories.verify-gateway-cap-command.words-per-call */
 const WORDS_PER_CALL = 1500;
 
+/** @hime5 repositories.verify-gateway-cap-command.blocked */
 const BLOCKED = 429;
 
 const taggedError = Schema.TaggedError;
@@ -46,6 +58,7 @@ class CapNotReached extends taggedError<CapNotReached, { readonly brand: unique 
   { message: Schema.String },
 ) {}
 
+/** @hime5 repositories.verify-gateway-cap-command.text */
 const text = pipe(Arr.replicate("gateway", WORDS_PER_CALL), Arr.join(" "));
 
 const callOnce = Effect.fn("callOnce")(function* callOnce(accountId: string, call: number) {
@@ -76,6 +89,7 @@ const callUntilBlocked = Effect.fn("callUntilBlocked")(function* callUntilBlocke
   );
 });
 
+/** @hime5 repositories.verify-gateway-cap-command.verify-gateway-cap */
 const verifyGatewayCap = Effect.gen(function* verifyGatewayCap() {
   const accountId = yield* Config.String("CLOUDFLARE_ACCOUNT_ID");
   const recorded = yield* Effect.acquireUseRelease(

@@ -27,7 +27,10 @@ export type Credential =
 /** @internal */
 export type Target = Readonly<{ url: string; credential: Credential }>;
 
+/** @hime5 watashi.api.retries */
 const RETRIES = 3;
+
+/** @hime5 watashi.api.conflict */
 const CONFLICT = 409;
 
 /** @internal */

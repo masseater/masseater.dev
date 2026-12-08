@@ -6,6 +6,7 @@ const maybe = Schema.optionalKey;
 const Times = Schema.Array(Schema.Finite);
 const LoopPart = Schema.Struct({ steps: Schema.Finite, count: Schema.Finite });
 
+/** @hime5 ai-produced.score-schema.timed */
 const Timed = { at: AtSchema, seconds: Schema.Finite };
 
 const EditSchema = Schema.Union([
@@ -82,6 +83,7 @@ const FilterSchema = Schema.Union([
 
 export type Filter = typeof FilterSchema.Type;
 
+/** @hime5 ai-produced.score-schema.window */
 const Window = { from: AtSchema, to: AtSchema };
 const Boost = Schema.Struct({ ...Window, gain: Schema.Finite });
 

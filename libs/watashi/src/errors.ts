@@ -3,6 +3,7 @@ import type { HttpBody, HttpClientError } from "effect/http";
 
 const taggedError = Schema.TaggedError;
 
+/** @hime5 watashi.errors.reasons */
 const REASONS = ["NotLoggedIn", "Api", "Secrets", "Masking", "Login", "Conflicts"] as const;
 
 /** @internal */

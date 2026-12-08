@@ -2,6 +2,7 @@ import { Schema } from "effect";
 
 import { EdgeSchema, PlacedSchema } from "#/candidate/index.ts";
 
+/** @hime5 nembrook.docs.join-kinds */
 export const JOIN_KINDS = ["cut", "stack", "borrow", "modulate"] as const;
 
 export const ProjectSchema = Schema.Struct({
@@ -29,6 +30,7 @@ export const JoinNoteSchema = Schema.Struct({
   memo: Schema.String,
 });
 
+/** @hime5 nembrook.docs.idea */
 const IDEA = {
   id: Schema.String,
   text: Schema.String,

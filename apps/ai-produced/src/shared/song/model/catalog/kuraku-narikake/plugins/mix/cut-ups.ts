@@ -9,11 +9,22 @@ import type { CueEdit } from "./score-schema.ts";
 import { CUES, SECTIONS } from "./score.ts";
 import { sweptAll } from "./sweeps.ts";
 
+/** @hime5 ai-produced.cut-ups.one */
 const ONE = 1;
+
+/** @hime5 ai-produced.cut-ups.first */
 const FIRST = 0;
+
+/** @hime5 ai-produced.cut-ups.silent */
 const SILENT = 0;
+
+/** @hime5 ai-produced.cut-ups.drum-low */
 const DRUM_LOW = { kind: SVF.low, resonance: 0.7 } as const;
+
+/** @hime5 ai-produced.cut-ups.drum-high */
 const DRUM_HIGH = { kind: SVF.high, resonance: 0.8 } as const;
+
+/** @hime5 ai-produced.cut-ups.museum-low */
 const MUSEUM_LOW = { kind: SVF.low, resonance: 0.7 } as const;
 
 const editedAll = (editing: Editing, edits: readonly CueEdit[]): void => {

@@ -10,12 +10,25 @@ export type Spark = Readonly<{ at: Vector3; size: number; colour: string }>;
 
 type Place = (burst: Burst, index: number) => Vector3;
 
+/** @hime5 tactics-base.dust.ring */
 const RING = { reach: 0.25, lift: 0.06, speed: 0.9, rise: 0.25 } as const;
+
+/** @hime5 tactics-base.dust.scatter */
 const SCATTER = { reach: 0.5, lift: 0.1, speed: 1.6, rise: 0.3 } as const;
+
+/** @hime5 tactics-base.dust.salts */
 const SALTS = { across: 3, along: 5 } as const;
+
+/** @hime5 tactics-base.dust.turns */
 const TURNS = 2;
+
+/** @hime5 tactics-base.dust.whole */
 const WHOLE = Math.PI * TURNS;
+
+/** @hime5 tactics-base.dust.half */
 const HALF = 0.5;
+
+/** @hime5 tactics-base.dust.none */
 const NONE = 0;
 
 const jitter = (first: number, second: number): number => hash(first, second) - HALF;
@@ -44,6 +57,7 @@ const scatterOf: Place = ({ spot, age, salt }, index) => {
   return spot.clone().add(offset).addScaledVector(drift, age);
 };
 
+/** @hime5 tactics-base.dust.places */
 const PLACES: Readonly<Record<Shape, Place>> = { ring: ringOf, scatter: scatterOf };
 
 const sparkOf = (burst: Burst, index: number): Spark => {

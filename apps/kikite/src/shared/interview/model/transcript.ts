@@ -2,6 +2,7 @@ import { Array as Arr, Option, String as Str, pipe } from "effect";
 
 import type { Entry } from "./atoms.ts";
 
+/** @hime5 kikite.transcript.recent-chars */
 const RECENT_CHARS = 1200;
 
 const lineOf = (entry: Entry): string => {

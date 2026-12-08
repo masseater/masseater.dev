@@ -4,6 +4,7 @@ import { describe, expect, it } from "vite-plus/test";
 import { computeStats } from "./life-stats.ts";
 import type { MetricStats, StatsData, StatsRequest } from "./life-stats.ts";
 
+/** @hime5 watashi-mcp.life-stats.test.data */
 const data: StatsData = {
   aggregates: { hours: "avg", cups: "sum" },
   events: [
@@ -16,6 +17,7 @@ const data: StatsData = {
   ],
 };
 
+/** @hime5 watashi-mcp.life-stats.test.base */
 const base: StatsRequest = {
   metrics: ["hours"],
   period: { from: "2026-11-02", to: "2026-11-05" },

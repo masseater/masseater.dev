@@ -11,11 +11,16 @@ import type { Deform } from "./hair.ts";
 import type { FrameSpec } from "./spec.ts";
 import { EDGE_BAND } from "./surfaces.ts";
 
+/** @hime5 utsushimi.frame.ear */
 const EAR = { tuck: 150, tuckTurn: 0.42, stay: 0.25, stayReach: 80, depth: -0.79 };
 
+/** @hime5 utsushimi.frame.frame-step */
 const FRAME_STEP = 12;
+
+/** @hime5 utsushimi.frame.unstamped */
 const UNSTAMPED = -1;
 
+/** @hime5 utsushimi.frame.ear-point */
 const earPoint = new Vec();
 
 const earX = (

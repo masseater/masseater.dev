@@ -11,6 +11,7 @@ import type { Line } from "./talk.ts";
 import { SILENT } from "./vowels.ts";
 import type { VowelInput } from "./vowels.ts";
 
+/** @hime5 utsushimi.drive-avatar.rehearse.rehearse */
 const REHEARSE = {
   millis: 1000,
   beat: 0.5,
@@ -21,6 +22,7 @@ const REHEARSE = {
 
 export const oneHot = (vowel: Vowel): VowelWeights => vowelRecord((each) => Number(each === vowel));
 
+/** @hime5 utsushimi.drive-avatar.rehearse.quiet-input */
 export const quietInput: VowelInput = {
   weights: SILENT,
   volume: ZERO,
@@ -66,4 +68,5 @@ const lipAt = (at: { readonly time: number; readonly start: number }): LipRound 
 
 const seconds = (time: number): number => time / REHEARSE.millis;
 
+/** @hime5 utsushimi.drive-avatar.rehearse.rehearse-functions */
 export const Rehearse = { talkAt, lipAt, seconds, lineOf: Talk.lineOf };

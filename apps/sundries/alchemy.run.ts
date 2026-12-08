@@ -10,6 +10,7 @@ import { upstreams } from "./alchemy.upstreams.ts";
 import { APP_NAME, PREFIX, requireAppPrefix } from "./src/shared/config/app-name.ts";
 import { MCP_URL, SERVER_NAME, SITE_HOST, TOOL_CALL_DATASET } from "./src/shared/config/index.ts";
 
+/** @hime5 sundries.alchemy.run.owner-access */
 const ownerAccess = Effect.gen(function* ownerAccess() {
   const { accountId } = yield* yield* CloudflareEnvironment;
   const access = yield* ownerMcpAccess({
@@ -21,6 +22,7 @@ const ownerAccess = Effect.gen(function* ownerAccess() {
   return { CLOUDFLARE_ACCOUNT_ID: accountId, ...access };
 });
 
+/** @hime5 sundries.alchemy.run.worker */
 const worker = Effect.gen(function* worker() {
   const TOOL_CALLS = yield* AnalyticsEngine.Dataset("ToolCalls", { dataset: TOOL_CALL_DATASET });
   return yield* Workers.Worker("Mcp", {

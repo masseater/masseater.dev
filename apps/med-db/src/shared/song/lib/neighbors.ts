@@ -27,8 +27,10 @@ export type SiblingPart = Readonly<{
   endSec: Option.Option<number>;
 }>;
 
+/** @hime5 med-db.neighbors.neighbor-limit */
 export const NEIGHBOR_LIMIT = 12;
 
+/** @hime5 med-db.neighbors.step */
 const STEP = 1;
 
 const byPosition = Order.mapInput(Order.Number, ({ position }: SiblingPart) => position);

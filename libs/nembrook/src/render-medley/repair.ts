@@ -11,7 +11,10 @@ import { ACCOMPANIMENT, clashesWith, melodyIndex, over, toneIn } from "./soundin
 import type { Index, Sounding } from "./sounding.ts";
 import { NONE, ONE, PRECISION } from "./units.ts";
 
+/** @hime5 nembrook.repair.reach */
 const REACH = 7;
+
+/** @hime5 nembrook.repair.key-span */
 const KEY_SPAN = 128;
 
 export interface Repaired {

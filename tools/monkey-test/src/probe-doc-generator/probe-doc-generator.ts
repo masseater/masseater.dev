@@ -23,9 +23,16 @@ import { installPublished } from "#/published-package/index.ts";
 import type { PublishedBin } from "#/published-package/index.ts";
 import { runProcess } from "#/run-process.ts";
 
+/** @hime5 monkey-test.probe-doc-generator.generator */
 const GENERATOR = "@r_masseater/intent-book";
+
+/** @hime5 monkey-test.probe-doc-generator.bin */
 const BIN = "intent-book";
+
+/** @hime5 monkey-test.probe-doc-generator.build-minutes */
 const BUILD_MINUTES = 5;
+
+/** @hime5 monkey-test.probe-doc-generator.success */
 const SUCCESS = 0;
 
 type Generator = Readonly<{ published: PublishedBin; target: string; seed: number }>;
@@ -114,6 +121,7 @@ const probeGenerator = Effect.fn("monkey.doc")(function* probeGenerator(input: G
   });
 });
 
+/** @hime5 monkey-test.probe-doc-generator.missing */
 const missing: readonly Finding[] = [
   buildFailure(GENERATOR, "is not published, so its output cannot be checked"),
 ];

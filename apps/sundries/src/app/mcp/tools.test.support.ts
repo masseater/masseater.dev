@@ -38,24 +38,32 @@ type Route = Readonly<{
   answer: (scene: Scene, match: readonly string[], body: unknown) => Answer;
 }>;
 
+/** @hime5 sundries.tools.test.support.repo */
 export const REPO = "/repos/masseater/masseater.dev";
 
+/** @hime5 sundries.tools.test.support.main-sha */
 export const MAIN_SHA = "main-sha";
 
+/** @hime5 sundries.tools.test.support.new-pull */
 export const NEW_PULL = 41;
 
+/** @hime5 sundries.tools.test.support.ok */
 const OK = 200;
 
+/** @hime5 sundries.tools.test.support.created */
 const CREATED = 201;
 
+/** @hime5 sundries.tools.test.support.not-found */
 const NOT_FOUND = 404;
 
+/** @hime5 sundries.tools.test.support.unprocessable */
 const UNPROCESSABLE = 422;
 
 const ok = (body: unknown): Answer => ({ status: OK, body });
 
 const created = (body: unknown): Answer => ({ status: CREATED, body });
 
+/** @hime5 sundries.tools.test.support.missing */
 const missing: Answer = { status: NOT_FOUND, body: { message: "Not Found" } };
 
 const refAt = (ref: string, sha: string): unknown => ({
@@ -82,6 +90,7 @@ const refNameOf = (body: unknown): string =>
     }),
   );
 
+/** @hime5 sundries.tools.test.support.default-scene */
 const DEFAULT_SCENE: Scene = {
   branches: [],
   files: {},
@@ -91,10 +100,13 @@ const DEFAULT_SCENE: Scene = {
   sashi: ok({ references: [] }),
 };
 
+/** @hime5 sundries.tools.test.support.scene */
 const scene = MutableRef.make(DEFAULT_SCENE);
 
+/** @hime5 sundries.tools.test.support.sent */
 const sent = MutableRef.make<readonly Sent[]>([]);
 
+/** @hime5 sundries.tools.test.support.routes */
 const routes: readonly Route[] = [
   {
     method: "GET",
@@ -200,6 +212,7 @@ const fakeGithub = (request: Request): Promise<Response> =>
     }),
   );
 
+/** @hime5 sundries.tools.test.support.empty */
 const EMPTY = 0;
 
 const workerRequestOf = (request: StrictRequest<DefaultBodyType>, body: ArrayBuffer): Request =>
@@ -219,6 +232,7 @@ const answering =
       ),
     );
 
+/** @hime5 sundries.tools.test.support.github */
 export const github = setupServer(http.all("*", answering(fakeGithub)));
 
 export const setScene = (overrides: Partial<Scene>): void => {
@@ -228,6 +242,7 @@ export const setScene = (overrides: Partial<Scene>): void => {
 
 export const sentRequests = (): readonly Sent[] => MutableRef.get(sent);
 
+/** @hime5 sundries.tools.test.support.broker */
 export const broker: ContentBroker = {
   fetch: (): Promise<Response> => Promise.resolve(new Response("token")),
 };
@@ -243,6 +258,7 @@ const ToolResult = Schema.fromJsonString(Schema.Struct({ result: CallResult }));
 
 const decodeToolResult = Schema.decodeEffect(ToolResult);
 
+/** @hime5 sundries.tools.test.support.data-line */
 const DATA_LINE = /^data: (?<json>.+)$/mu;
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));

@@ -7,14 +7,19 @@ import { openDocument } from "./open-document.ts";
 import type { Picked, Read } from "./open-document.ts";
 import { Opened } from "./opened.ts";
 
+/** @hime5 injection-bisect-demo.open-document.test.encoder */
 const encoder = new TextEncoder();
 
+/** @hime5 injection-bisect-demo.open-document.test.decoder */
 const decoder = new TextDecoder();
 
+/** @hime5 injection-bisect-demo.open-document.test.text */
 const TEXT = "text";
 
+/** @hime5 injection-bisect-demo.open-document.test.over */
 const OVER = 10;
 
+/** @hime5 injection-bisect-demo.open-document.test.one-note */
 const ONE_NOTE = 1;
 
 const bufferOf = (text: string): ArrayBuffer => {

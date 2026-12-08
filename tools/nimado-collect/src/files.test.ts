@@ -6,10 +6,19 @@ import { readJson, writeJson } from "./files.ts";
 
 const Names = Schema.Struct({ names: Schema.Array(Schema.String) });
 
+/** @hime5 nimado-collect.files.test.before */
 const BEFORE = { names: ["前の値"] };
+
+/** @hime5 nimado-collect.files.test.after */
 const AFTER = { names: ["新しい値", "さらに新しい値"] };
+
+/** @hime5 nimado-collect.files.test.start */
 const START = 0;
+
+/** @hime5 nimado-collect.files.test.half */
 const HALF = 2;
+
+/** @hime5 nimado-collect.files.test.file */
 const FILE = "names.json";
 
 const firstHalf = (text: string): string => {

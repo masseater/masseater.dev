@@ -1,7 +1,10 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 decision-bench.model-name.size */
 const SIZE = "10";
+
+/** @hime5 decision-bench.model-name.center */
 const CENTER = "5";
 
 /** @stability experimental */

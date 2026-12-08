@@ -33,8 +33,13 @@ import { discordFailed, pickRoom } from "#/features/play-voice/index.ts";
 import type { DiscordFailed, VoiceRoom } from "#/features/play-voice/index.ts";
 import { Outcomes } from "#/shared/outcome/index.ts";
 
+/** @hime5 three-twelve.player.connect-timeout */
 const CONNECT_TIMEOUT = Duration.toMillis("30 seconds");
+
+/** @hime5 three-twelve.player.start-timeout */
 const START_TIMEOUT = Duration.toMillis("10 seconds");
+
+/** @hime5 three-twelve.player.song-timeout */
 const SONG_TIMEOUT = Duration.toMillis("15 minutes");
 
 type Outcome = (typeof Outcomes.Type)[number];
@@ -154,6 +159,7 @@ const play = Effect.fn("player.play")(function* play() {
   yield* Stream.make(encoded).pipe(Stream.run(stdio.stdout()));
 });
 
+/** @hime5 three-twelve.player.services */
 const services = Logger.layer([Logger.withConsoleError(Logger.formatJson)]);
 
 play().pipe(Effect.scoped, runMainWith({ serviceName: "three-twelve-player", services }));

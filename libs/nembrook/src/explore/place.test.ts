@@ -6,7 +6,11 @@ import { Pick } from "./messages.ts";
 import { placedWrites } from "./place.ts";
 
 const { blocks } = work;
+
+/** @hime5 nembrook.place.test.blocks */
 const BLOCKS = "projects/p/blocks";
+
+/** @hime5 nembrook.place.test.stack */
 const STACK = Pick.Stack({
   play: "s",
   songs: [
@@ -16,6 +20,8 @@ const STACK = Pick.Stack({
   bars: 8,
   chords: "first",
 });
+
+/** @hime5 nembrook.place.test.join */
 const JOIN = Pick.Join({
   play: "j",
   from: { key: "first", bar: 16 },

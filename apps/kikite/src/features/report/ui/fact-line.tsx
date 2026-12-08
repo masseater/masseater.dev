@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import type { Fact } from "./facts.ts";
 
+/** @hime5 kikite.fact-line.icons */
 const ICONS = { wait: Timer, withdrawn: Undo2, open: CircleHelp, next: ListTodo } as const;
 
 export const FactLine = ({ fact }: Readonly<{ fact: Fact }>): ReactNode => {

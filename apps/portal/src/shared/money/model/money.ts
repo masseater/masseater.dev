@@ -17,6 +17,7 @@ export const TransactionsInput = Schema.Struct({
   category: Schema.optional(Schema.String),
 });
 
+/** @hime5 portal.money.node-types */
 const NODE_TYPES = ["income", "income-sub", "total", "expense", "expense-sub"] as const;
 
 const FlowNode = Schema.Struct({

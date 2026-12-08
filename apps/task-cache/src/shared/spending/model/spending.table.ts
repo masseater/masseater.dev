@@ -1,5 +1,6 @@
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
+/** @hime5 task-cache.spending.table.uploads */
 export const uploads = sqliteTable(
   "uploads",
   {
@@ -9,6 +10,7 @@ export const uploads = sqliteTable(
   (table) => [index("uploads_day_idx").on(table.day, table.id)],
 );
 
+/** @hime5 task-cache.spending.table.object-reads */
 export const objectReads = sqliteTable(
   "object_reads",
   {

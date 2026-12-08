@@ -9,8 +9,13 @@ import { done, optional } from "./played.ts";
 import type { Played } from "./played.ts";
 import type { Rack } from "./rack.ts";
 
+/** @hime5 fumx-studio.motion.none */
 const NONE = 0;
+
+/** @hime5 fumx-studio.motion.half */
 const HALF = 0.5;
+
+/** @hime5 fumx-studio.motion.default-phaser-feedback */
 const DEFAULT_PHASER_FEEDBACK = 0.4;
 
 export const widened =

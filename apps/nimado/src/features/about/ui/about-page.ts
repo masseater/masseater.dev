@@ -41,6 +41,7 @@ const section = <Msg>(
       ),
     );
 
+/** @hime5 nimado.about-page.ranking-route */
 const RANKING_ROUTE = AppRoute.Ranking({ search: {} });
 
 const aboutView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>

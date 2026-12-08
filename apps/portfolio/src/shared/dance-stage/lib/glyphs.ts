@@ -5,11 +5,22 @@ import type { TextRow } from "#/shared/dance-effect/index.ts";
 import type { Fn } from "./fn.ts";
 import { TEXT_ROWS } from "./renderer.ts";
 
+/** @hime5 portfolio.glyphs.width */
 const WIDTH = 2048;
+
+/** @hime5 portfolio.glyphs.row-height */
 const ROW_HEIGHT = 128;
+
+/** @hime5 portfolio.glyphs.font */
 const FONT = '700 96px "Noto Sans JP", "Hiragino Sans", sans-serif';
+
+/** @hime5 portfolio.glyphs.half */
 const HALF = 0.5;
+
+/** @hime5 portfolio.glyphs.left */
 const LEFT = 0;
+
+/** @hime5 portfolio.glyphs.cell */
 const CELL = ROW_HEIGHT;
 
 export type Glyphs = Readonly<{ canvas: HTMLCanvasElement; widths: readonly number[] }>;

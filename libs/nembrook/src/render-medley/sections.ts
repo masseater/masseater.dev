@@ -7,9 +7,16 @@ import { sectionsOf } from "./design.ts";
 import type { Design, DesignBlock } from "./design.ts";
 import { NONE, OCTAVE, ONE } from "./units.ts";
 
+/** @hime5 nembrook.sections.pickup-steps */
 const PICKUP_STEPS = 8;
+
+/** @hime5 nembrook.sections.lead-center */
 const LEAD_CENTER = 76;
+
+/** @hime5 nembrook.sections.min-weight */
 const MIN_WEIGHT = 1e-9;
+
+/** @hime5 nembrook.sections.mean-fallback */
 const MEAN_FALLBACK = 80;
 
 export interface Weighted {

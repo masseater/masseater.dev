@@ -13,6 +13,7 @@ import type { StoreFailure } from "#/shared/api/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import { TRAIT_KINDS } from "#/shared/db/index.ts";
 import type { Store } from "#/shared/db/index.ts";
+import { STANCE } from "#/shared/db/owner-trait.table.ts";
 import type { Body } from "#/shared/life-record/index.ts";
 import { timeOut } from "#/shared/life-record/index.ts";
 
@@ -22,8 +23,10 @@ import { loadTraitJa, loadTraitVectors, loadTraits } from "./trait-store.server.
 import { relatedTo } from "./trait-vector.ts";
 import type { Vector } from "./trait-vector.ts";
 
+/** @hime5 watashi-mcp.trait-read.server.store */
 const STORE: Store = "memory";
 
+/** @hime5 watashi-mcp.trait-read.server.none */
 const NONE = 0;
 
 const fieldOf = <Value>(key: string, value: Option.Option<Value>): Body =>
@@ -63,10 +66,10 @@ const summaryOf =
     statement: trait.statement,
     ...textField("why", trait.why),
     ...fieldOf("ja", pipe(japaneseOf(rows)(trait), Option.map(japaneseField))),
-    supports: countOf("supports")(trait),
+    supports: countOf(STANCE.supports)(trait),
     ...fieldOf(
       "contradicts",
-      Option.liftPredicate(countOf("contradicts")(trait), (count) => count > NONE),
+      Option.liftPredicate(countOf(STANCE.contradicts)(trait), (count) => count > NONE),
     ),
     ...fieldOf("lastSeen", pipe(lastSeenOf(trait), Option.map(timeOut))),
   });
@@ -115,7 +118,7 @@ const grouped = (
     Arr.filter(isActive),
     Arr.filter(inScope(scope)),
     Arr.filter(inTopic(related)),
-    Arr.sortWith(countOf("supports"), Order.flip(Order.Number)),
+    Arr.sortWith(countOf(STANCE.supports), Order.flip(Order.Number)),
   );
   return pipe(
     TRAIT_KINDS,

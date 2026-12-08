@@ -7,6 +7,7 @@ import { installPublished } from "#/published-package/index.ts";
 import type { PublishedBin } from "#/published-package/index.ts";
 import { runProcess } from "#/run-process.ts";
 
+/** @hime5 monkey-test.probe-package.probe-minutes */
 const PROBE_MINUTES = 2;
 
 type Workplace = Readonly<{

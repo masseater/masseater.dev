@@ -23,7 +23,7 @@ const listed = ({ blogs, ...project }: Project): ListedProject => ({
   ),
 });
 
-/** @stability experimental */
+/** @hime5 portfolio.listed-projects.listed-projects @stability experimental */
 export const listedProjects: readonly ListedProject[] = pipe(
   projects,
   Arr.map((project) => listed(project)),

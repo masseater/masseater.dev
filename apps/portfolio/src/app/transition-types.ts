@@ -3,6 +3,7 @@ import { Array as Arr, Option, String as Str, pipe } from "effect";
 import { AppRoute, internalSections, sectionPath } from "#/shared/config/index.ts";
 import type { AppRouteValue } from "#/shared/config/index.ts";
 
+/** @hime5 portfolio.transition-types.section-paths */
 const sectionPaths = pipe(internalSections, Arr.map(sectionPath));
 
 const sectionIndex = (route: AppRouteValue): Option.Option<number> => {

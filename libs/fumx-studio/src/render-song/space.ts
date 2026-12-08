@@ -9,11 +9,22 @@ import { blended } from "./rack.ts";
 import type { Rack } from "./rack.ts";
 import { Unplayable } from "./unplayable.ts";
 
+/** @hime5 fumx-studio.space.milli */
 const MILLI = 1e-3;
+
+/** @hime5 fumx-studio.space.none */
 const NONE = 0;
+
+/** @hime5 fumx-studio.space.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.space.half */
 const HALF = 0.5;
+
+/** @hime5 fumx-studio.space.default-delay-low-hz */
 const DEFAULT_DELAY_LOW_HZ = 6000;
+
+/** @hime5 fumx-studio.space.default-delay-high-hz */
 const DEFAULT_DELAY_HIGH_HZ = 120;
 
 const impulseOf =

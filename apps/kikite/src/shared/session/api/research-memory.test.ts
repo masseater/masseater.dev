@@ -9,12 +9,22 @@ import { researched } from "./research-memory.ts";
 import { sessionRoutes } from "./session-routes.ts";
 import { resetDatabase, withSessions } from "./sessions.test.support.ts";
 
+/** @hime5 kikite.research-memory.test.origin */
 const ORIGIN = "https://kikite.test";
+
+/** @hime5 kikite.research-memory.test.id */
 const ID = "0b6f7c1e-2f3a-4d5b-8c9d-0e1f2a3b4c5d";
+
+/** @hime5 kikite.research-memory.test.started */
 const STARTED = 1000;
+
+/** @hime5 kikite.research-memory.test.ok */
 const OK = 200;
+
+/** @hime5 kikite.research-memory.test.bad-request */
 const BAD_REQUEST = 400;
 
+/** @hime5 kikite.research-memory.test.past */
 const PAST: RecordedSession = {
   startedAt: STARTED,
   entries: [],
@@ -28,6 +38,7 @@ const PAST: RecordedSession = {
   }),
 };
 
+/** @hime5 kikite.research-memory.test.ask */
 const ASK = {
   summary: { theme: "メモの置き場", points: ["散らかる"], open: [], next: [] },
   recent: "本人: メモが散らかっている",
@@ -38,6 +49,7 @@ const encodeRecord = Schema.encodeEffect(Schema.fromJsonString(SessionRecord));
 const encodeAsk = Schema.encodeEffect(Schema.fromJsonString(ResearchAsk));
 const decodeForwarded = Schema.decodeUnknownEffect(Schema.fromJsonString(ResearchRequest));
 
+/** @hime5 kikite.research-memory.test.forwarded */
 const forwarded = MutableRef.make(Option.none<Request>());
 
 const forward = (next: Request): Promise<Response> => {
@@ -45,6 +57,7 @@ const forward = (next: Request): Promise<Response> => {
   return Promise.resolve(Response.json({ leads: [] }));
 };
 
+/** @hime5 kikite.research-memory.test.forwarded-text */
 const forwardedText = Effect.suspend(() => forwarded.pipe(MutableRef.get, Effect.fromOption)).pipe(
   Effect.flatMap((next) => Effect.promise(() => next.text())),
 );

@@ -6,9 +6,13 @@ const div = make("div");
 const span = make("span");
 const canvas = make("canvas");
 
+/** @hime5 daw-view.page.wave-size */
 const WAVE_SIZE = { width: "1600", height: "240" } as const;
+
+/** @hime5 daw-view.page.spectrum-size */
 const SPECTRUM_SIZE = { width: "1600", height: "112" } as const;
 
+/** @hime5 daw-view.page.class */
 const CLASS = {
   title:
     "m-0 font-display text-[clamp(2.625rem,1rem_+_9vw,6.5rem)] leading-[0.92] font-extrabold tracking-[-0.045em]",

@@ -7,6 +7,7 @@ import { recentMonths } from "#/features/money/model/months.ts";
 import type { PeriodValue } from "#/shared/money/index.ts";
 import { AppRoute } from "#/shared/routes/index.ts";
 
+/** @hime5 portal.period-form.text */
 const TEXT = {
   from: "最初の月",
   to: "最後の月",
@@ -15,6 +16,7 @@ const TEXT = {
   asOf: "時点",
 } as const;
 
+/** @hime5 portal.period-form.action */
 const ACTION = AppRoute.printPath(AppRoute.Money({ search: {} }));
 
 const MonthOption = <Msg>({

@@ -6,6 +6,7 @@ import type { Link, Root, RootContent } from "mdast";
 import type { MdxJsxAttribute, MdxJsxTextElement } from "mdast-util-mdx-jsx";
 import type { Plugin } from "unified";
 
+/** @hime5 sloppedia.remark-wiki-link.article-url */
 const ARTICLE_URL = /^\/(?<slug>[a-z0-9-]+)(?:#(?<hash>.+))?$/u;
 
 const attribute = (name: string, value: string): MdxJsxAttribute => ({

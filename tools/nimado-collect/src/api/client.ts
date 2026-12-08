@@ -2,7 +2,10 @@ import { Effect, Schedule, pipe } from "effect";
 import type { Duration, Schema } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
+/** @hime5 nimado-collect.client.user-agent */
 const USER_AGENT = "nimado/0.0 (+https://masseater.dev/nimado/)";
+
+/** @hime5 nimado-collect.client.retries */
 const RETRIES = 3;
 
 /** @internal */

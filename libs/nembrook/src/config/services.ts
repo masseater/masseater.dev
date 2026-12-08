@@ -8,12 +8,13 @@ import { Player, StopPlayback, TogglePlayback, WatchPlayback } from "#/preview-a
 import { WatchProjects, WatchWork } from "#/project/index.ts";
 import { RenderMidi } from "#/render-medley/index.ts";
 
+/** @hime5 nembrook.services.platform */
 const platform = Layer.mergeAll(Layer.provideMerge(Store.live, Claude.layer), Player.live).pipe(
   Layer.provideMerge(RenderedAudio.layer),
   Layer.provideMerge(ChunkCache.browser),
 );
 
-/** @stability experimental */
+/** @hime5 nembrook.services.services @stability experimental */
 export const services = Layer.mergeAll(
   WatchProjects.layer,
   WatchWork.layer,

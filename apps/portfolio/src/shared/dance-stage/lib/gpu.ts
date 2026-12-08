@@ -12,10 +12,19 @@ import { blockOf, extentOf, unavailable, GROUPS, imageOf, setUp, targetsOf } fro
 import type { GpuUnavailable, Setup } from "./gpu-setup.ts";
 import type { Asset, Frame, Renderer, Source } from "./renderer.ts";
 
+/** @hime5 portfolio.gpu.triangle */
 const TRIANGLE = 3;
+
+/** @hime5 portfolio.gpu.next */
 const NEXT = 1;
+
+/** @hime5 portfolio.gpu.first-tick */
 const FIRST_TICK = 0;
+
+/** @hime5 portfolio.gpu.empty */
 const EMPTY = 1;
+
+/** @hime5 portfolio.gpu.start */
 const START = 0;
 
 const replaceImage: Fn<

@@ -12,10 +12,19 @@ import { STATUS, status } from "#/shared/lib/responses.ts";
 import type { StoreFailed } from "#/shared/lib/store-failed.ts";
 import { spendUpload } from "#/shared/spending/index.ts";
 
+/** @hime5 task-cache.routes.fetch */
 const FETCH = "POST fetch";
+
+/** @hime5 task-cache.routes.store */
 const STORE = "POST store";
+
+/** @hime5 task-cache.routes.blob */
 const BLOB = "GET blob";
+
+/** @hime5 task-cache.routes.no-type */
 const NO_TYPE = "";
+
+/** @hime5 task-cache.routes.unknown-caller */
 const UNKNOWN_CALLER = "unknown";
 
 const stored = Effect.fn("routes.stored")(function* stored(request: Request, route: Routed) {
@@ -58,6 +67,7 @@ const blobRead = Effect.fn("routes.blobRead")(function* blobRead(_request: Reque
   return yield* readBlob(route.namespace, route.blob.value);
 });
 
+/** @hime5 task-cache.routes.handlers */
 const HANDLERS: ReadonlyMap<
   string,
   (request: Request, route: Routed) => Effect.Effect<Response, Malformed | StoreFailed, CacheStore>

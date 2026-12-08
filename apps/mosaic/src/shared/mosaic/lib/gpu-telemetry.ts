@@ -4,11 +4,16 @@ import { runtime } from "#/shared/lib/telemetry.ts";
 
 export type Releasable = Pick<GPUDevice, "destroy">;
 
+/** @hime5 mosaic.gpu-telemetry.none */
 const NONE = 0;
+
+/** @hime5 mosaic.gpu-telemetry.one */
 const ONE = 1;
 
+/** @hime5 mosaic.gpu-telemetry.live */
 const live = { devices: NONE, watching: false };
 
+/** @hime5 mosaic.gpu-telemetry.tracked */
 const tracked = new WeakSet<Releasable>();
 
 const persistedOf = (event: unknown): boolean =>

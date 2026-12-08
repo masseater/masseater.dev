@@ -1,6 +1,7 @@
 import type { Tile } from "@thumb-mosaic/mosaic";
 import { Array, String, pipe } from "effect";
 
+/** @hime5 mosaic.search.max-results */
 const MAX_RESULTS = 8;
 
 export interface Hit {

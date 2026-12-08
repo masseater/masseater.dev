@@ -1,3 +1,4 @@
+/** @hime5 decision-bench-runner.rule-themes.rule-themes */
 export const RULE_THEMES = [
   "経費精算",
   "出張旅費",

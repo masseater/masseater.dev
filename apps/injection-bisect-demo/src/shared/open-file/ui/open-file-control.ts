@@ -8,8 +8,10 @@ import { COPY } from "#/shared/config/index.ts";
 import { Opening } from "#/shared/inspection/index.ts";
 import type { OpeningState } from "#/shared/inspection/index.ts";
 
+/** @hime5 injection-bisect-demo.open-file-control.shown-names */
 const SHOWN_NAMES = 3;
 
+/** @hime5 injection-bisect-demo.open-file-control.space */
 const SPACE = "　";
 
 const namesOf = (unreadable: readonly Unreadable[]): string => {

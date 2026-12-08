@@ -5,10 +5,19 @@ import type { GpuCompute } from "#/shared/dance-effect/index.ts";
 
 import type { Fn } from "./fn.ts";
 
+/** @hime5 portfolio.gpu-compute.entry */
 const ENTRY = "main";
+
+/** @hime5 portfolio.gpu-compute.channels */
 const CHANNELS = 2;
+
+/** @hime5 portfolio.gpu-compute.empty-bytes */
 const EMPTY_BYTES = 8;
+
+/** @hime5 portfolio.gpu-compute.start */
 const START = 0;
+
+/** @hime5 portfolio.gpu-compute.bindings */
 const BINDINGS = { block: 0, density: 1, sampler: 2, dance: 3 } as const;
 
 export type ComputeStage = Readonly<{ pipeline: GPUComputePipeline; workgroups: number }>;

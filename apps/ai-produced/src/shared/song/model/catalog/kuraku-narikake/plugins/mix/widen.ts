@@ -2,10 +2,19 @@ import { SAMPLE_RATE } from "@masseater.dev/fumx-studio/dsp";
 import { activeIn, onePole } from "@masseater.dev/fumx-studio/studio";
 import type { Bus } from "@masseater.dev/fumx-studio/studio";
 
+/** @hime5 ai-produced.widen.pad */
 const PAD = 0.05;
+
+/** @hime5 ai-produced.widen.milli */
 const MILLI = 1e3;
+
+/** @hime5 ai-produced.widen.half */
 const HALF = 0.5;
+
+/** @hime5 ai-produced.widen.one */
 const ONE = 1;
+
+/** @hime5 ai-produced.widen.silent */
 const SILENT = 0;
 
 export interface Spread {

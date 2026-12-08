@@ -10,4 +10,5 @@ export interface Character {
   readonly variants: number;
 }
 
+/** @hime5 mosaic.characters.characters */
 export const CHARACTERS: readonly Character[] = characters;

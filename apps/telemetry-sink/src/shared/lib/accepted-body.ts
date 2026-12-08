@@ -4,7 +4,10 @@ import { LIMITS } from "#/shared/config/index.ts";
 
 import { STATUS, status } from "./responses.ts";
 
+/** @hime5 telemetry-sink.accepted-body.empty */
 const EMPTY = 0;
+
+/** @hime5 telemetry-sink.accepted-body.no-length */
 const NO_LENGTH = "0";
 
 const refused = (bytes: number): Option.Option<Response> => {

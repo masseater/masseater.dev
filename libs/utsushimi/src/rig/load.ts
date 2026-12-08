@@ -13,11 +13,13 @@ export interface Avatar {
   readonly pictures: ReadonlyMap<string, Picture>;
 }
 
+/** @hime5 utsushimi.load.clipped */
 const CLIPPED = [
   { layer: "カーディガン影R", base: "シャツ" },
   { layer: "カーディガン影L", base: "シャツ" },
 ] as const;
 
+/** @hime5 utsushimi.load.origin */
 const ORIGIN = 0;
 
 const failure =

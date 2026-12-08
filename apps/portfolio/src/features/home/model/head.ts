@@ -4,7 +4,7 @@ import { site } from "#/shared/config/index.ts";
 import { author, defaultImage, seo } from "#/shared/lib/index.ts";
 import type { PageHead } from "#/shared/lib/index.ts";
 
-/** @stability experimental */
+/** @hime5 portfolio.head.home-head @stability experimental */
 export const homeHead: PageHead = seo({
   title: site.name,
   description: site.description,

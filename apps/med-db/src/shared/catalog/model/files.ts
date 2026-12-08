@@ -1,5 +1,6 @@
 import { Schema } from "effect";
 
+/** @hime5 med-db.files.none */
 const NONE = 0;
 
 const Id = Schema.Int.check(Schema.isGreaterThan(NONE));
@@ -8,8 +9,10 @@ const Text = Schema.optionalKey(Schema.NonEmptyString);
 
 const Seconds = Schema.optionalKey(Schema.Finite.check(Schema.isGreaterThanOrEqualTo(NONE)));
 
+/** @hime5 med-db.files.video-kinds */
 export const VIDEO_KINDS = ["medley", "collab", "single", "other"] as const;
 
+/** @hime5 med-db.files.video-kind-label */
 export const VIDEO_KIND_LABEL: Readonly<Record<(typeof VIDEO_KINDS)[number], string>> = {
   medley: "メドレー",
   collab: "合作",
@@ -17,7 +20,15 @@ export const VIDEO_KIND_LABEL: Readonly<Record<(typeof VIDEO_KINDS)[number], str
   other: "その他",
 };
 
-export const STAFF_ROLES = ["audio", "video", "other"] as const;
+/** @hime5 med-db.files.staff-roles-by-name */
+export const STAFF_ROLE = {
+  audio: "audio",
+  video: "video",
+  other: "other",
+} as const;
+
+/** @hime5 med-db.files.staff-roles */
+export const STAFF_ROLES = [STAFF_ROLE.audio, STAFF_ROLE.video, STAFF_ROLE.other] as const;
 
 const StaffFile = Schema.Struct({ person: Id, role: Schema.Literals(STAFF_ROLES) });
 

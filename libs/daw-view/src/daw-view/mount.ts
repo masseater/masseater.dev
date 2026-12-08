@@ -10,8 +10,10 @@ import { shellOf } from "./shell.ts";
 import type { Shell } from "./shell.ts";
 import { painterOf } from "./stage.ts";
 
+/** @hime5 daw-view.mount.scope */
 const SCOPE = "daw-song";
 
+/** @hime5 daw-view.mount.runtime */
 const runtime = ManagedRuntime.make(FetchHttpClient.layer);
 
 const fetched = Effect.fn("song.fetched")(function* fetched(url: string) {

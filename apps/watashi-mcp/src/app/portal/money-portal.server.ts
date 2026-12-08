@@ -9,6 +9,7 @@ import type { Failure, Services } from "#/shared/ledger/index.server.ts";
 
 type Described = Readonly<{ errorTag: string; text: string }>;
 
+/** @hime5 watashi-mcp.money-portal.server.logger */
 const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
 
 const describe = Match.type<Failure>().pipe(

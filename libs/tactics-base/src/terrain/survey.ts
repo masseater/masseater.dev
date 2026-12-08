@@ -5,6 +5,7 @@ import { hash, valueNoise } from "#/hash.ts";
 import { axialOf, spotOf } from "#/hex.ts";
 import type { Cell } from "#/hex.ts";
 
+/** @hime5 tactics-base.survey.city */
 export const CITY = {
   plaza: 13.5,
   apron: 19,
@@ -18,14 +19,25 @@ export const CITY = {
   rail: -11,
 } as const;
 
+/** @hime5 tactics-base.survey.sector */
 export const SECTOR = { seaEnd: 215, woodEnd: 264, quarter: 90, turn: 360 } as const;
 
+/** @hime5 tactics-base.survey.sea-start */
 export const SEA_START = SECTOR.quarter + MathUtils.radToDeg(Math.asin(CITY.quay / CITY.shore));
 
+/** @hime5 tactics-base.survey.street */
 const STREET = { columns: 4, rises: 5, none: 0 } as const;
+
+/** @hime5 tactics-base.survey.roll */
 const ROLL = { columns: 17, shift: 3, rows: 29, lift: 11 } as const;
+
+/** @hime5 tactics-base.survey.park */
 const PARK = { scale: 0.16, east: 80, south: 20 } as const;
+
+/** @hime5 tactics-base.survey.density */
 const DENSITY = { scale: 0.035, east: 31, south: 57, floor: 0.68, gain: 5 } as const;
+
+/** @hime5 tactics-base.survey.core */
 const CORE = {
   east: 0.6,
   south: 0.8,
@@ -35,6 +47,8 @@ const CORE = {
   fade: 88,
   span: 30,
 } as const;
+
+/** @hime5 tactics-base.survey.unit */
 const UNIT = { low: 0, high: 1 } as const;
 
 export type Survey = Readonly<{

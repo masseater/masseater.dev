@@ -8,6 +8,7 @@ import { ownerUtterances } from "#/shared/conversation/index.ts";
 import type { Utterance } from "#/shared/conversation/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import type { ConversationChunk, StorageFailed } from "#/shared/db/index.ts";
+import { TRAIT_ORIGIN } from "#/shared/db/owner-trait.table.ts";
 import { cursorOf } from "#/shared/trait/index.server.ts";
 import {
   chunkPositionFrom,
@@ -66,17 +67,18 @@ const positionOfChunk = ({ chunk }: ReadChunk): Effect.Effect<string> =>
     start: chunk.start,
   });
 
+/** @hime5 watashi-mcp.trait-conversations.server.collect-conversations */
 export const collectConversations: Effect.Effect<
   Option.Option<Collected>,
   StorageFailed | UpstreamFailed,
   Database | ConversationObjects
 > = Effect.gen(function* collectConversations() {
-  const stored = yield* cursorOf("conversation");
+  const stored = yield* cursorOf(TRAIT_ORIGIN.conversation);
   const before = yield* settledBefore;
   const chunks = yield* chunksAfter({ position: chunkPositionFrom(stored), before });
   const items = yield* Effect.forEach(chunks, readChunk, { concurrency: 1 });
   return yield* collect({
-    origin: "conversation",
+    origin: TRAIT_ORIGIN.conversation,
     items,
     batchOf: batchOfChunk,
     positionOf: positionOfChunk,

@@ -14,8 +14,10 @@ import type { Note } from "#/shared/ui/index.ts";
 
 import { TaskTables } from "./task-tables.ts";
 
+/** @hime5 decision-bench.task-page.reliability-title */
 const RELIABILITY_TITLE = "確信度と実際の正解率";
 
+/** @hime5 decision-bench.task-page.reliability-notes */
 const RELIABILITY_NOTES: readonly Note[] = [
   { icon: TrendingDown, text: "対角線より下は過信" },
   { icon: MousePointerClick, text: "凡例をクリックで表示を切り替え、ホバーでそのモデルを強調" },

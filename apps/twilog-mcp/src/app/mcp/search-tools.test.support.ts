@@ -8,6 +8,7 @@ import type { SetupServer } from "msw/node";
 
 import type { TokenBroker } from "#/features/search-posts/index.ts";
 
+/** @hime5 twilog-mcp.mcp.search-tools.test.support.tokens */
 export const TOKENS: Readonly<Record<string, SiteToken>> = {
   "twilog/r_masseater": {
     status: "ok",
@@ -22,13 +23,16 @@ export const TOKENS: Readonly<Record<string, SiteToken>> = {
   },
 };
 
+/** @hime5 twilog-mcp.mcp.search-tools.test.support.current-tokens */
 export const tokens = { current: TOKENS };
 
+/** @hime5 twilog-mcp.mcp.search-tools.test.support.broker */
 export const broker: TokenBroker = {
   token: (site: OAuthTargetId): Promise<SiteToken> =>
     Promise.resolve(tokens.current[site] ?? { status: "failed", site, message: "unknown target" }),
 };
 
+/** @hime5 twilog-mcp.mcp.search-tools.test.support.empty */
 const EMPTY = 0;
 
 const workerRequestOf = (request: StrictRequest<DefaultBodyType>, body: ArrayBuffer): Request =>

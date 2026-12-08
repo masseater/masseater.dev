@@ -21,9 +21,13 @@ import {
 } from "./src/manage-repositories/index.ts";
 import type { Plan, Profiles } from "./src/manage-repositories/index.ts";
 
+/** @hime5 repositories.alchemy.github.github-actions-app-id */
 const GITHUB_ACTIONS_APP_ID = 15_368;
+
+/** @hime5 repositories.alchemy.github.reusable-workflows-repository */
 const REUSABLE_WORKFLOWS_REPOSITORY = "ecosystems";
 
+/** @hime5 repositories.alchemy.github.public-profiles */
 const PUBLIC_PROFILES: Profiles = {
   "masseater.dev": {
     description: "Portfolio at https://masseater.dev",
@@ -71,12 +75,16 @@ const PUBLIC_PROFILES: Profiles = {
   },
 };
 
+/** @hime5 repositories.alchemy.github.archives */
 const ARCHIVES: ReadonlySet<number> = new Set<number>();
 
+/** @hime5 repositories.alchemy.github.unarchives */
 const UNARCHIVES: ReadonlySet<number> = new Set<number>();
 
+/** @hime5 repositories.alchemy.github.workflows-directory */
 const WORKFLOWS_DIRECTORY = ".github/workflows";
 
+/** @hime5 repositories.alchemy.github.required-workflows */
 const REQUIRED_WORKFLOWS = ["up-to-date", "verify-renovate"] as const;
 
 const contextOf = (repository: string, workflow: string): string => {
@@ -108,12 +116,14 @@ const rulesOf = (
   };
 };
 
+/** @hime5 repositories.alchemy.github.plan */
 const PLAN: Plan = {
   publishes: PUBLISHES,
   archives: ARCHIVES,
   profiles: PUBLIC_PROFILES,
 };
 
+/** @hime5 repositories.alchemy.github.github */
 const github: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
   "masseater-dev-github",
   {

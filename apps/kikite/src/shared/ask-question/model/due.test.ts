@@ -5,24 +5,58 @@ import type { Entry } from "#/shared/interview/index.ts";
 
 import { dueAt } from "./due.ts";
 
+/** @hime5 kikite.due.test.opened-at */
 const OPENED_AT = 0;
+
+/** @hime5 kikite.due.test.spoke-at */
 const SPOKE_AT = 10_000;
+
+/** @hime5 kikite.due.test.too-soon */
 const TOO_SOON = 12_000;
+
+/** @hime5 kikite.due.test.before-nudge */
 const BEFORE_NUDGE = 5000;
+
+/** @hime5 kikite.due.test.after-silence */
 const AFTER_SILENCE = 13_000;
+
+/** @hime5 kikite.due.test.before-summary */
 const BEFORE_SUMMARY = 7000;
+
+/** @hime5 kikite.due.test.summary-due */
 const SUMMARY_DUE = 8000;
+
+/** @hime5 kikite.due.test.summarized-at */
 const SUMMARIZED_AT = 12_000;
+
+/** @hime5 kikite.due.test.first-nudge */
 const FIRST_NUDGE = 10_000;
+
+/** @hime5 kikite.due.test.second-nudge */
 const SECOND_NUDGE = 30_000;
+
+/** @hime5 kikite.due.test.asked-at */
 const ASKED_AT = 30_000;
+
+/** @hime5 kikite.due.test.stale */
 const STALE = 45_000;
+
+/** @hime5 kikite.due.test.nothing-summarized */
 const NOTHING_SUMMARIZED = -1;
+
+/** @hime5 kikite.due.test.no-nudge */
 const NO_NUDGE = 0;
+
+/** @hime5 kikite.due.test.first */
 const FIRST = 1;
+
+/** @hime5 kikite.due.test.second */
 const SECOND = 2;
 
+/** @hime5 kikite.due.test.speech */
 const SPEECH: Entry = { kind: "speech", id: 0, at: SPOKE_AT, text: "電車", by: "voice" };
+
+/** @hime5 kikite.due.test.question */
 const QUESTION: Entry = {
   kind: "question",
   id: 1,
@@ -33,6 +67,7 @@ const QUESTION: Entry = {
   rating: "unrated",
 };
 
+/** @hime5 kikite.due.test.base */
 const base = {
   now: AFTER_SILENCE,
   heard: {
@@ -52,6 +87,7 @@ const base = {
   asking: { status: "idle" },
 } as const;
 
+/** @hime5 kikite.due.test.opened */
 const opened = {
   ...base,
   heard: { ...base.heard, lastActivityAt: OPENED_AT, spokeSinceQuestion: false },

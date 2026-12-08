@@ -8,10 +8,19 @@ import { OIDC_SIGNER, signingKey } from "./signing-keys.ts";
 import { joinTailnet } from "./tailnet-join.ts";
 import type { TailnetEnv } from "./tailnet-join.ts";
 
+/** @hime5 repositories.tailnet-join.test.broker */
 const BROKER = "https://credentials.masseater.dev";
+
+/** @hime5 repositories.tailnet-join.test.audience */
 const AUDIENCE = "api.tailscale.com/k-test";
+
+/** @hime5 repositories.tailnet-join.test.client-id */
 const CLIENT_ID = "k-test";
+
+/** @hime5 repositories.tailnet-join.test.not-a-key */
 const NOT_A_KEY = { key: "ssh-ed25519" };
+
+/** @hime5 repositories.tailnet-join.test.user-key */
 const USER_KEY =
   "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl agent";
 

@@ -10,6 +10,7 @@ import type { ColumnNote, LegendItem } from "#/shared/ui/index.ts";
 
 import { MonthlyTable } from "./monthly-table.ts";
 
+/** @hime5 portal.monthly-card.text */
 const TEXT = {
   title: "毎月の収支推移",
   empty: "この期間の取引はありません",
@@ -18,24 +19,50 @@ const TEXT = {
   balance: "収支",
 } as const;
 
+/** @hime5 portal.monthly-card.legend */
 const LEGEND: readonly LegendItem[] = [
   { label: TEXT.income, swatch: "bg-income size-3 rounded-xs" },
   { label: TEXT.expense, swatch: "bg-expense size-3 rounded-xs" },
   { label: TEXT.balance, swatch: "bg-balance-line h-0.5 w-4" },
 ];
 
+/** @hime5 portal.monthly-card.width */
 const WIDTH = 720;
+
+/** @hime5 portal.monthly-card.height */
 const HEIGHT = 320;
+
+/** @hime5 portal.monthly-card.plot */
 const PLOT = { top: 12, right: 8, bottom: 28, left: 56 } as const;
+
+/** @hime5 portal.monthly-card.tick-count */
 const TICK_COUNT = 5;
+
+/** @hime5 portal.monthly-card.bar-width */
 const BAR_WIDTH = 20;
+
+/** @hime5 portal.monthly-card.line-width */
 const LINE_WIDTH = 2;
+
+/** @hime5 portal.monthly-card.dot */
 const DOT = 3;
+
+/** @hime5 portal.monthly-card.label-gap */
 const LABEL_GAP = 8;
+
+/** @hime5 portal.monthly-card.half */
 const HALF = 2;
+
+/** @hime5 portal.monthly-card.zero */
 const ZERO = 0;
+
+/** @hime5 portal.monthly-card.label */
 const LABEL = { y: HEIGHT - LABEL_GAP, size: "text-xs" } as const;
+
+/** @hime5 portal.monthly-card.min-columns */
 const MIN_COLUMNS = 1;
+
+/** @hime5 portal.monthly-card.man */
 const MAN = 10_000;
 
 type Scale = (value: number) => number;
@@ -211,6 +238,7 @@ const MonthlySvg = <Msg>({
     );
 };
 
+/** @hime5 portal.monthly-card.notes-inset */
 const NOTES_INSET = "top-[3.75%] right-[1.1111%] bottom-[8.75%] left-[7.7778%]";
 
 const notesOf = (rows: readonly MonthTotalValue[]): readonly ColumnNote[] =>

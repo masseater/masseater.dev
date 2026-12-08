@@ -25,8 +25,10 @@ type Draft = Readonly<{
   merged: typeof Merged.Type;
 }>;
 
+/** @hime5 watashi-mcp.profile-write.server.merge-format */
 const MERGE_FORMAT = Schema.toJsonSchemaDocument(Merged).schema;
 
+/** @hime5 watashi-mcp.profile-write.server.edit-format */
 const EDIT_FORMAT = Schema.toJsonSchemaDocument(Edited).schema;
 
 const decodeMerged = Schema.decodeUnknownOption(Schema.fromJsonString(Merged));
@@ -100,4 +102,5 @@ export const writeProfile = ({
     });
   });
 
+/** @hime5 watashi-mcp.profile-write.server.profile-instructions */
 export const PROFILE_INSTRUCTIONS: readonly string[] = [MERGE_INSTRUCTIONS, EDIT_INSTRUCTIONS];

@@ -8,6 +8,7 @@ import { GROUPS, PING_PONG, SHARED, SINGLE } from "./gpu-setup.ts";
 import type { Setup } from "./gpu-setup.ts";
 import type { Asset } from "./renderer.ts";
 
+/** @hime5 portfolio.gpu-groups.next */
 const NEXT = 1;
 
 export type Images = Record<"dance" | Asset, GPUTexture>;

@@ -4,7 +4,10 @@ import { Effect } from "effect";
 
 import { BucketObject } from "./bucket-object.ts";
 
+/** @hime5 cloudflare-account.workers-ai-caller.agent-credentials-name */
 export const AGENT_CREDENTIALS_NAME = "agent-credentials";
+
+/** @hime5 cloudflare-account.workers-ai-caller.workers-ai-token-key */
 export const WORKERS_AI_TOKEN_KEY = "workers-ai-token";
 
 export const workersAiCaller = Effect.fn("workersAiCaller")(function* workersAiCaller(

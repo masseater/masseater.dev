@@ -1,9 +1,18 @@
 import { Option, pipe, String as Str } from "effect";
 
+/** @hime5 med-db.watch-url.unknown-url */
 const UNKNOWN_URL = "urn:med-db:unknown";
+
+/** @hime5 med-db.watch-url.niconico-id */
 const NICONICO_ID = /^(?:sm|nm|so)\d+$/u;
+
+/** @hime5 med-db.watch-url.youtube-id */
 const YOUTUBE_ID = /^[\w-]{11}$/u;
+
+/** @hime5 med-db.watch-url.seconds-per-minute */
 const SECONDS_PER_MINUTE = 60;
+
+/** @hime5 med-db.watch-url.time-digits */
 const TIME_DIGITS = 2;
 
 export type Watchable = Readonly<{ videoId: string | null; url: string }>;
@@ -53,6 +62,7 @@ const videoSource = (target: Watchable): Option.Option<VideoSource> =>
     ),
   );
 
+/** @hime5 med-db.watch-url.embed-base */
 const EMBED_BASE: Readonly<Record<VideoSource["site"], string>> = {
   niconico: "https://embed.nicovideo.jp/watch/",
   youtube: "https://www.youtube-nocookie.com/embed/",

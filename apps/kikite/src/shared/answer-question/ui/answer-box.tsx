@@ -9,6 +9,7 @@ import { useAnswerDraft } from "#/shared/interview/index.ts";
 import { SendButton } from "./send-button.tsx";
 import { ANSWER_ID } from "./type-anywhere.ts";
 
+/** @hime5 kikite.answer-box.label */
 const LABEL = "文字で答える";
 
 export const AnswerBox = ({ answering }: Readonly<{ answering: Answering }>): ReactNode => {

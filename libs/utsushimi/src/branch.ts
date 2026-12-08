@@ -5,4 +5,5 @@ const pick = <Value>(condition: boolean, yes: Value, no: Value): Value => {
   return no;
 };
 
+/** @hime5 utsushimi.branch.branch */
 export const Branch = { pick };

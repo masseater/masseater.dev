@@ -1,8 +1,10 @@
 import type { Region } from "@r_masseater/injection-bisect";
 import { Schema } from "effect";
 
+/** @hime5 injection-bisect-demo.event.span */
 const SPAN = { start: Schema.Finite, end: Schema.Finite };
 
+/** @hime5 injection-bisect-demo.event.probe */
 const PROBE = {
   ...SPAN,
   probability: Schema.Finite,

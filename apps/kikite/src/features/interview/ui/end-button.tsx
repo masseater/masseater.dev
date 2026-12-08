@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { useWrapUp } from "#/features/interview/model/session-hooks.ts";
 
+/** @hime5 kikite.end-button.label */
 const LABEL = "切り上げる";
 
 export const EndButton = (): ReactNode => {

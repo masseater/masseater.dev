@@ -1,7 +1,9 @@
 import { Schema } from "effect";
 
+/** @hime5 daw-view.protocol.processor */
 export const PROCESSOR = "daw-view-mix";
 
+/** @hime5 daw-view.protocol.heard */
 export const HEARD = { silent: 0, started: 1, ended: 2 } as const;
 
 export const MixerSchema = Schema.Struct({

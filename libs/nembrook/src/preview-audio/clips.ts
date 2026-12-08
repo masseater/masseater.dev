@@ -7,12 +7,25 @@ import type { Song } from "#/song/index.ts";
 import { Clip } from "./playback.ts";
 import type { AnyClip } from "./playback.ts";
 
+/** @hime5 nembrook.clips.none */
 const NONE = 0;
+
+/** @hime5 nembrook.clips.last */
 const LAST = 1;
+
+/** @hime5 nembrook.clips.seconds-per-bar-at-one-bpm */
 const SECONDS_PER_BAR_AT_ONE_BPM = 240;
+
+/** @hime5 nembrook.clips.base-layer */
 const BASE_LAYER = 0;
+
+/** @hime5 nembrook.clips.gain */
 const GAIN = { base: 0.8, layer: 1, chords: 0.75, voice: 1, audition: 0.9 } as const;
+
+/** @hime5 nembrook.clips.bars */
 const BARS = { stack: 8, join: 4 } as const;
+
+/** @hime5 nembrook.clips.stem */
 const STEM = { mix: "", vocals: "-v" } as const;
 
 type Stem = keyof typeof STEM;

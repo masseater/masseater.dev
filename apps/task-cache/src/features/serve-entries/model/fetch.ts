@@ -11,8 +11,13 @@ import { STATUS, cbor, status } from "#/shared/lib/responses.ts";
 import type { StoreFailed } from "#/shared/lib/store-failed.ts";
 import { spendObjectReads } from "#/shared/spending/index.ts";
 
+/** @hime5 task-cache.fetch.nothing */
 const NOTHING = 0;
+
+/** @hime5 task-cache.fetch.first */
 const FIRST = 0;
+
+/** @hime5 task-cache.fetch.self */
 const SELF = 1;
 
 const withinBudget =

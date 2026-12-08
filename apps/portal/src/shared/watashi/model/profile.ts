@@ -31,8 +31,10 @@ export type ProfileSectionValue = typeof ProfileSection.Type;
 
 export type ProfileSearchValue = typeof ProfileSearch.Type;
 
+/** @hime5 portal.profile.scope-mark */
 const SCOPE_MARK = "In ";
 
+/** @hime5 portal.profile.bullet */
 const BULLET = "- ";
 
 const scopeOf = (section: ProfileSectionValue): Option.Option<string> =>
@@ -77,6 +79,7 @@ const lineText = ({ text, refs }: ProfileLineValue): string =>
     onNonEmpty: (some) => `${BULLET}${text} [${refsLabel(some)}]`,
   });
 
+/** @hime5 portal.profile.no-topics */
 const NO_TOPICS: readonly ProfileTopicValue[] = [];
 
 export const topicsOf = (section: ProfileSectionValue): readonly ProfileTopicValue[] =>

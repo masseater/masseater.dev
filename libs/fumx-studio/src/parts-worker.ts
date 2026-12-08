@@ -7,6 +7,7 @@ import { renderPart } from "#/render-song/index.ts";
 import type { Session } from "#/render-song/index.ts";
 import type { Ledger, Logged } from "#/studio/index.ts";
 
+/** @hime5 fumx-studio.parts-worker.first */
 const FIRST = 0;
 
 export interface PartSource {

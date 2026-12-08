@@ -28,18 +28,25 @@ afterAll(() => {
   github.close();
 });
 
+/** @hime5 sundries.tools.sloppedia.test.branch */
 const BRANCH = "sloppedia/web-dev";
 
+/** @hime5 sundries.tools.sloppedia.test.open-pull */
 const OPEN_PULL = 7;
 
+/** @hime5 sundries.tools.sloppedia.test.unauthorized */
 const UNAUTHORIZED = 401;
 
+/** @hime5 sundries.tools.sloppedia.test.conflict */
 const CONFLICT = 409;
 
+/** @hime5 sundries.tools.sloppedia.test.ok */
 const OK = 200;
 
+/** @hime5 sundries.tools.sloppedia.test.once */
 const ONCE = 1;
 
+/** @hime5 sundries.tools.sloppedia.test.article */
 const ARTICLE = {
   slug: "web-dev",
   title: "Web 開発",
@@ -47,6 +54,7 @@ const ARTICLE = {
   body: "Web 開発は、Web の開発である。\n",
 };
 
+/** @hime5 sundries.tools.sloppedia.test.write-article */
 const writeArticle = callTool({
   register: registerSloppediaTools({ SLOPPEDIA_GITHUB: broker }),
   name: "write_sloppedia_article",

@@ -8,8 +8,10 @@ import type { Answer, Row } from "#/shared/inspection/index.ts";
 
 import { ProbeBar } from "./probe-bar.ts";
 
+/** @hime5 injection-bisect-demo.trace-row.depth-indent */
 const DEPTH_INDENT = ["pl-0", "pl-3", "pl-6", "pl-9", "pl-12", "pl-15", "pl-18", "pl-21"];
 
+/** @hime5 injection-bisect-demo.trace-row.deepest */
 const DEEPEST = DEPTH_INDENT.length - DEPTH_INDENT.indexOf("pl-3");
 
 const probabilityOf = (answer: Answer): string => {

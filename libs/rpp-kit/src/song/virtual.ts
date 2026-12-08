@@ -7,6 +7,7 @@ import type { Param } from "./parse.ts";
 
 export type VirtualInput = Readonly<{ outline: SongOutline; missing: readonly Param[] }>;
 
+/** @hime5 rpp-kit.virtual.numeric */
 const NUMERIC = /^-?\d+(?:\.\d+)?$/u;
 
 const keyOf = (param: Option.Option<Param>, fallback: string): readonly Segment[] =>

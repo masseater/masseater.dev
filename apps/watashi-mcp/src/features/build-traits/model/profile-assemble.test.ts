@@ -15,22 +15,31 @@ const trait = ({ ref, supports }: Readonly<{ ref: number; supports: number }>): 
   lastSeen: "2026-11-16",
 });
 
+/** @hime5 watashi-mcp.profile-assemble.test.one */
 const ONE = 1;
 
+/** @hime5 watashi-mcp.profile-assemble.test.unknown */
 const UNKNOWN = 999;
 
+/** @hime5 watashi-mcp.profile-assemble.test.python */
 const PYTHON = 9;
 
+/** @hime5 watashi-mcp.profile-assemble.test.python-ci */
 const PYTHON_CI = 57;
 
+/** @hime5 watashi-mcp.profile-assemble.test.python-uvx */
 const PYTHON_UVX = 86;
 
+/** @hime5 watashi-mcp.profile-assemble.test.comments */
 const COMMENTS = 12;
 
+/** @hime5 watashi-mcp.profile-assemble.test.links */
 const LINKS = 40;
 
+/** @hime5 watashi-mcp.profile-assemble.test.japanese */
 const JAPANESE = 70;
 
+/** @hime5 watashi-mcp.profile-assemble.test.traits */
 const TRAITS = [
   trait({ ref: PYTHON, supports: 3 }),
   trait({ ref: PYTHON_CI, supports: 2 }),
@@ -40,6 +49,7 @@ const TRAITS = [
   trait({ ref: JAPANESE, supports: 1 }),
 ];
 
+/** @hime5 watashi-mcp.profile-assemble.test.merged */
 const MERGED = {
   rules: [
     {
@@ -54,6 +64,7 @@ const MERGED = {
   ],
 } as const;
 
+/** @hime5 watashi-mcp.profile-assemble.test.rules */
 const RULES = rulesOf({ merged: MERGED, traits: TRAITS });
 
 it("知らない参照と先に使われた参照を外し、重みを支持の数から足す", () => {
@@ -93,6 +104,7 @@ it("知らない参照と先に使われた参照を外し、重みを支持の�
   ]);
 });
 
+/** @hime5 watashi-mcp.profile-assemble.test.edited */
 const EDITED: EditedValue = {
   summary: ["The owner builds personal tools."],
   who: [

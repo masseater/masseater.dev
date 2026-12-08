@@ -5,14 +5,22 @@ import { Outcomes } from "#/shared/outcome/index.ts";
 
 import { PlayerFailed, playerFailed } from "./player-failed.ts";
 
+/** @hime5 three-twelve.run-player.idle */
 const IDLE = ["sleep", "infinity"];
+
+/** @hime5 three-twelve.run-player.probe */
 const PROBE = ["true"];
+
+/** @hime5 three-twelve.run-player.startup-retry */
 const STARTUP_RETRY = {
   schedule: Schedule.spaced(STARTUP.spacing),
   times: STARTUP.probes,
 } as const;
+
+/** @hime5 three-twelve.run-player.exit-ok */
 const EXIT_OK = 0;
 
+/** @hime5 three-twelve.run-player.decoder */
 const decoder = new TextDecoder();
 
 export type PlayRequest = Readonly<{ token: string; startAt: number; audio: ReadableStream }>;

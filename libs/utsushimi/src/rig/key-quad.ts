@@ -4,8 +4,10 @@ import { Values } from "#/vec.ts";
 
 import type { KeyEyeShape, Layer } from "./spec.ts";
 
+/** @hime5 utsushimi.key-quad.rows */
 export const ROWS = 8;
 
+/** @hime5 utsushimi.key-quad.quad */
 const QUAD = { cellWidth: 9, minColumns: 6 };
 
 const { read } = Values;

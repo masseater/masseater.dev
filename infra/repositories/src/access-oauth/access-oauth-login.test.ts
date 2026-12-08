@@ -72,9 +72,13 @@ test("同じ state で 2 回戻ってきたら 2 回目は断る", () =>
     }),
   ));
 
+/** @hime5 repositories.access-oauth-login.test.twilog */
 const TWILOG = "https://twilog-mcp.togetter.dev";
+
+/** @hime5 repositories.access-oauth-login.test.twilog-site */
 const TWILOG_SITE = "twilog/u1_mas";
 
+/** @hime5 repositories.access-oauth-login.test.twilog-routes */
 const TWILOG_ROUTES: Readonly<Record<string, () => Response>> = {
   [`GET ${TWILOG}/.well-known/oauth-protected-resource/mcp`]: () =>
     json({ resource: `${TWILOG}/mcp`, authorization_servers: [TWILOG] }),
@@ -154,10 +158,19 @@ test("twilog のアカウントごとに別のトークンとして保存する"
     }),
   ));
 
+/** @hime5 repositories.access-oauth-login.test.state-prefix */
 const STATE_PREFIX = "access_oauth_state:";
+
+/** @hime5 repositories.access-oauth-login.test.login */
 const LOGIN = `${BROKER}/access-oauth/login?site=${SITE}`;
+
+/** @hime5 repositories.access-oauth-login.test.past-lifetime */
 const PAST_LIFETIME = Duration.fromInputUnsafe("61 minutes");
+
+/** @hime5 repositories.access-oauth-login.test.one-row */
 const ONE_ROW = 1;
+
+/** @hime5 repositories.access-oauth-login.test.two-rows */
 const TWO_ROWS = 2;
 
 const pendingRows = (rows: MemoryStore["rows"]): readonly string[] =>
@@ -177,6 +190,7 @@ test("使い終えた state の行は残さない", () =>
     }),
   ));
 
+/** @hime5 repositories.access-oauth-login.test.clock */
 const clock = TestClock.layer();
 
 const abandon = (env: Env): Effect.Effect<void> =>
@@ -204,12 +218,14 @@ test("戻ってこなかったログインの state は、期限を過ぎたら�
 const unreachable = (): Promise<Response> =>
   Promise.resolve(new Response("upstream-secret-detail", { status: NOT_FOUND }));
 
+/** @hime5 repositories.access-oauth-login.test.failing */
 const FAILING = [
   LOGIN,
   `${BROKER}/access-oauth/login?site=unknown`,
   `${BROKER}/access-oauth/callback?state=x`,
 ];
 
+/** @hime5 repositories.access-oauth-login.test.rejection */
 const REJECTION = [BAD_REQUEST, "ログインに失敗しました", "最初からやり直す:"];
 
 const headOf = (response: Response): Effect.Effect<readonly (number | string)[]> =>

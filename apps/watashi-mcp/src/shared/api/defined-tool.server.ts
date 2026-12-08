@@ -46,7 +46,7 @@ export type DefinedTool = Readonly<{
   call: (input: unknown) => Effect.Effect<unknown, Failure, Services>;
 }>;
 
-/** @internal */
+/** @hime5 watashi-mcp.defined-tool.server.services @internal */
 export const services = Layer.mergeAll(Digest.layerWebCrypto, SecureRandom.layerWebCrypto);
 
 const issuesOf = (issues: readonly Readonly<{ message: string }>[]): string =>

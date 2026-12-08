@@ -1,5 +1,6 @@
 export type Horde = Readonly<{ seed: number; actions: number }>;
 
+/** @hime5 monkey-test.horde-script.delay-milliseconds */
 const DELAY_MILLISECONDS = 8;
 
 export const hordeScript = ({ seed, actions }: Horde): string => `

@@ -8,7 +8,10 @@ import type { TimelineMessage } from "#/timeline/model/index.ts";
 
 import type { Sheet } from "./board.ts";
 
+/** @hime5 nembrook.prepare-mount.none */
 const NONE = 0;
+
+/** @hime5 nembrook.prepare-mount.settle */
 const SETTLE = "700 millis";
 
 /** @stability experimental */

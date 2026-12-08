@@ -11,10 +11,19 @@ type Handler = (
   id: string,
 ) => Effect.Effect<Response, Schema.SchemaError | StoreFailed, SessionsDb>;
 
+/** @hime5 kikite.session-routes.bad-request */
 const BAD_REQUEST = 400;
+
+/** @hime5 kikite.session-routes.not-found */
 const NOT_FOUND = 404;
+
+/** @hime5 kikite.session-routes.server-error */
 const SERVER_ERROR = 500;
+
+/** @hime5 kikite.session-routes.one */
 const ONE = `${SESSIONS_PATH}/`;
+
+/** @hime5 kikite.session-routes.all */
 const ALL = `${SESSIONS_PATH}/all`;
 
 const ExportedSession = Schema.Struct({ id: Schema.String, record: SessionRecord });
@@ -39,8 +48,10 @@ const storeFailed = ({ message }: Readonly<{ message: string }>): Effect.Effect<
 const json = (body: string): Response =>
   new Response(body, { headers: { "Content-Type": "application/json" } });
 
+/** @hime5 kikite.session-routes.listed */
 const listed = listSessions.pipe(Effect.flatMap(encodeListing), Effect.map(json));
 
+/** @hime5 kikite.session-routes.exported */
 const exported = allRecords.pipe(
   Effect.flatMap((items) =>
     Effect.forEach(
@@ -78,6 +89,7 @@ const stored: Handler = Effect.fn("kikite.storeSession")(function* stored(reques
   return Response.json({ id, updatedAt });
 });
 
+/** @hime5 kikite.session-routes.one-routes */
 const ONE_ROUTES: ReadonlyMap<string, Handler> = new Map([
   ["GET", fetched],
   ["PUT", stored],

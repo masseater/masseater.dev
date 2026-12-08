@@ -1,5 +1,6 @@
 import { Schema } from "effect";
 
+/** @hime5 bench-summary.summary.task-ids */
 export const TASK_IDS = ["jnli", "rules"] as const;
 
 const TaskIdSchema = Schema.Literals(TASK_IDS);

@@ -10,8 +10,13 @@ import type { Ranked, RankingSearch } from "#/shared/ranking/index.ts";
 import { Pager } from "./pager.ts";
 import { RankingHead } from "./ranking-head.ts";
 
+/** @hime5 nimado.ranking-list.page-size */
 const PAGE_SIZE = 100;
+
+/** @hime5 nimado.ranking-list.first-page */
 const FIRST_PAGE = 1;
+
+/** @hime5 nimado.ranking-list.first-rank */
 const FIRST_RANK = 1;
 
 /** @stability experimental */

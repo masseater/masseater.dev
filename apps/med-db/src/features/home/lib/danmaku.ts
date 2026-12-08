@@ -1,5 +1,6 @@
 import { Array as Arr, Option, pipe } from "effect";
 
+/** @hime5 med-db.danmaku.comment-colors */
 const COMMENT_COLORS: readonly string[] = [
   "text-foreground",
   "text-comment-yellow",
@@ -11,7 +12,10 @@ const COMMENT_COLORS: readonly string[] = [
   "text-comment-purple",
 ];
 
+/** @hime5 med-db.danmaku.lane-count */
 const LANE_COUNT = 4;
+
+/** @hime5 med-db.danmaku.songs-per-lane */
 const SONGS_PER_LANE = 8;
 
 /** @stability experimental */

@@ -6,8 +6,10 @@ import { SCAN_LIMIT } from "#/shared/life-record/index.server.ts";
 
 import { resetDatabase, provided, sql } from "./d1.test.support.ts";
 
+/** @hime5 watashi-mcp.life-scan.test.writer */
 const writer = { actor: "test" };
 
+/** @hime5 watashi-mcp.life-scan.test.book */
 const book = { record: "media_item", source: "said", mediaType: "book", title: "三体" } as const;
 
 const fillers = (record: string, count: number): string => `WITH RECURSIVE numbers(n) AS (
@@ -19,6 +21,7 @@ SELECT '${record}', 'said', 'book', 'filler ' || n,
   'filler ' || n, '2026-11-08T00:00:00.000Z', '2026-11-08T00:00:00.000Z'
 FROM numbers`;
 
+/** @hime5 watashi-mcp.life-scan.test.other-facts */
 const OTHER_FACTS = `WITH RECURSIVE numbers(n) AS (
   SELECT 1 UNION ALL SELECT n + 1 FROM numbers WHERE n < ${SCAN_LIMIT}
 )
@@ -37,6 +40,7 @@ const typesOf = (notices: readonly Readonly<{ type: string }>[]): readonly strin
     Arr.map((notice) => notice.type),
   );
 
+/** @hime5 watashi-mcp.life-scan.test.scan-notice */
 const SCAN_NOTICE = { notices: [{ type: "scan_limit" }] };
 
 it.effect("1 回の走査に収まらない数の作品があっても、同じ作品は更新として扱う", () =>

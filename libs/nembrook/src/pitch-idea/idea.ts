@@ -17,12 +17,25 @@ import { ratio, rounded } from "#/tally.ts";
 
 import type { Answer } from "./answer.ts";
 
+/** @hime5 nembrook.idea.none */
 const NONE = 0;
+
+/** @hime5 nembrook.idea.first */
 const FIRST = 0;
+
+/** @hime5 nembrook.idea.first-guest */
 const FIRST_GUEST = 1;
+
+/** @hime5 nembrook.idea.half */
 const HALF = 2;
+
+/** @hime5 nembrook.idea.bars */
 const BARS = 4;
+
+/** @hime5 nembrook.idea.digits */
 const DIGITS = 2;
+
+/** @hime5 nembrook.idea.pair */
 const PAIR = 2;
 
 const total = (values: readonly number[]): number => {

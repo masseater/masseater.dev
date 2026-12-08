@@ -3,6 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { formatTime, watchUrl } from "./watch-url.ts";
 
+/** @hime5 med-db.watch-url.test.start */
 const START = 83;
 
 describe("watchUrl", () => {

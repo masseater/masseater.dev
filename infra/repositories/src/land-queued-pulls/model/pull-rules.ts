@@ -3,12 +3,16 @@ import { Array as Arr, Option, Order, String as Str, pipe } from "effect";
 import { PENDING, isBroken, isPending } from "#/land-queued-pulls/model/pull-request.ts";
 import type { Check, PullRequest } from "#/land-queued-pulls/model/pull-request.ts";
 
+/** @hime5 repositories.pull-rules.pending-first-then-latest */
 const pendingFirstThenLatest: readonly [Order.Order<Check>, Order.Order<Check>] = [
   Order.mapInput(Order.flip(Order.Boolean), isPending),
   Order.mapInput(Order.flip(Order.String), (check: Check) => check.at),
 ];
 
+/** @hime5 repositories.pull-rules.newest */
 const NEWEST = 1;
+
+/** @hime5 repositories.pull-rules.completed */
 const COMPLETED = "completed";
 
 export type Job = Readonly<{
@@ -86,8 +90,13 @@ export type Shared = Readonly<{
   pullFiles: readonly string[];
 }>;
 
+/** @hime5 repositories.pull-rules.manifest */
 const MANIFEST = /(?:^|\/)package\.json$/u;
+
+/** @hime5 repositories.pull-rules.version-change */
 const VERSION_CHANGE = /^[+-]\s*"version"\s*:/mu;
+
+/** @hime5 repositories.pull-rules.last-segment */
 const LAST_SEGMENT = /[^/]*$/u;
 
 export const sharedVersions = ({ defaultChanges, pullFiles }: Shared): readonly string[] =>

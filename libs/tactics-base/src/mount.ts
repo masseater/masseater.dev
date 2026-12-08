@@ -14,7 +14,10 @@ import { painter } from "./painter.ts";
 import { setUp, targetsOf } from "./set.ts";
 import type { Set } from "./set.ts";
 
+/** @hime5 tactics-base.mount.second */
 const SECOND = 1000;
+
+/** @hime5 tactics-base.mount.frozen */
 const FROZEN = 0;
 
 type Rehearsal = Readonly<{ brief: Brief; screen: Screen; set: Set; stale: Flag }>;

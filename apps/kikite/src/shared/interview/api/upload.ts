@@ -6,6 +6,7 @@ import { encodeRecord, recordOf } from "#/shared/interview/model/record.ts";
 import { read, write } from "#/shared/lib/registry.ts";
 import { runtime } from "#/shared/lib/runtime.ts";
 
+/** @hime5 kikite.upload.save-every */
 const SAVE_EVERY = "3 seconds";
 
 /** @internal */
@@ -37,11 +38,11 @@ const saveIfChanged = Effect.fn("kikite.saveIfChanged")(function* saveIfChanged(
   }
 });
 
-/** @internal */
+/** @hime5 kikite.upload.autosaving @internal */
 export const autosaving = Effect.gen(function* autosaving() {
   const last = yield* Ref.make("");
   yield* last.pipe(saveIfChanged, Effect.repeat(Schedule.spaced(SAVE_EVERY)));
 });
 
-/** @internal */
+/** @hime5 kikite.upload.upload-atom @internal */
 export const uploadAtom = runtime.fn(() => upload());

@@ -8,6 +8,7 @@ import { songs } from "#/shared/song/index.ts";
 
 import { SongItem } from "./song-item.ts";
 
+/** @hime5 ai-produced.song-list-view.home-class */
 const HOME_CLASS =
   "text-foreground/70 hover:text-foreground text-sm underline-offset-4 hover:underline";
 

@@ -3,12 +3,16 @@ import type { TwilogAccount } from "@masseater.dev/repositories/oauth-targets";
 import { Array as Arr, Effect, Option, Result, Schema, pipe } from "effect";
 import { Base64Url } from "effect/encoding";
 
+/** @hime5 twilog-mcp.search-cursor.first-page */
 const FIRST_PAGE = 1;
 
+/** @hime5 twilog-mcp.search-cursor.none-skipped */
 const NONE_SKIPPED = 0;
 
+/** @hime5 twilog-mcp.search-cursor.first-page-check */
 const FIRST_PAGE_CHECK = Schema.isGreaterThanOrEqualTo(FIRST_PAGE);
 
+/** @hime5 twilog-mcp.search-cursor.skip-check */
 const SKIP_CHECK = Schema.isGreaterThanOrEqualTo(NONE_SKIPPED);
 
 const CursorPosition = Schema.Struct({

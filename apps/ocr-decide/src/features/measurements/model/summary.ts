@@ -1,11 +1,15 @@
 import type { Run } from "@ocr-decide/measurements/schema";
 
+/** @hime5 ocr-decide.summary.percent */
 const PERCENT = 100;
 
+/** @hime5 ocr-decide.summary.cost-digits */
 const COST_DIGITS = 5;
 
+/** @hime5 ocr-decide.summary.second-digits */
 const SECOND_DIGITS = 1;
 
+/** @hime5 ocr-decide.summary.none */
 const NONE = 0;
 
 export const percent = (rate: number): string => `${Math.round(rate * PERCENT)}%`;

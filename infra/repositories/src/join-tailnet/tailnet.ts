@@ -10,9 +10,16 @@ import type { SealFailed } from "#/sealed-value.ts";
 import { authorizedKey } from "#/ssh-certificate.ts";
 import type { SigningPair, SshCertificateFailed } from "#/ssh-certificate.ts";
 
+/** @hime5 repositories.tailnet.discovery-path */
 const DISCOVERY_PATH = "/.well-known/openid-configuration";
+
+/** @hime5 repositories.tailnet.jwks-path */
 const JWKS_PATH = "/.well-known/jwks.json";
+
+/** @hime5 repositories.tailnet.ssh-ca-path */
 const SSH_CA_PATH = "/tailnet/ssh-ca.pub";
+
+/** @hime5 repositories.tailnet.cache-control */
 const CACHE_CONTROL = "public, max-age=300";
 
 export const oidcSigner = signingKey(OIDC_SIGNER);
@@ -27,6 +34,7 @@ export const publicJwk = (pair: SigningPair): Effect.Effect<JWK> =>
     return { ...jwk, kid, alg: JWT_ALGORITHM, use: "sig" };
   });
 
+/** @hime5 repositories.tailnet.discovery */
 const discovery = {
   issuer: TAILNET_ISSUER,
   jwks_uri: `${TAILNET_ISSUER}${JWKS_PATH}`,

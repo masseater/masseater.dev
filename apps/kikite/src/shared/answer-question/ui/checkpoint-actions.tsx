@@ -7,8 +7,13 @@ import { useCheckpoint } from "#/shared/interview/index.ts";
 
 import { focusAnswer } from "./type-anywhere.ts";
 
+/** @hime5 kikite.checkpoint-actions.agree */
 const AGREE = "合っている";
+
+/** @hime5 kikite.checkpoint-actions.agreed */
 const AGREED = "合っています";
+
+/** @hime5 kikite.checkpoint-actions.fix */
 const FIX = "直す";
 
 export const CheckpointActions = ({ answering }: Readonly<{ answering: Answering }>): ReactNode => {

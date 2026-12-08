@@ -19,6 +19,7 @@ export interface Theme {
   readonly tint: Tint;
 }
 
+/** @hime5 daw-view.theme.prefix */
 const PREFIX = "--daw-";
 
 export const readTheme = (node: HTMLElement): Theme => {

@@ -6,7 +6,7 @@ import type { ById } from "#/shared/read-catalog/lib/served.server.ts";
 
 import { ReadPerson } from "./read-person.ts";
 
-/** @stability experimental */
+/** @hime5 med-db.read-person.server.read-person-live @stability experimental */
 export const ReadPersonLive = ReadPerson.toLayer(
   served(({ id }: ById) => getPerson(id).pipe(Effect.map(Option.getOrNull))),
 );

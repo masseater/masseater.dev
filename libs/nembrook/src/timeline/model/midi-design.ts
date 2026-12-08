@@ -3,6 +3,7 @@ import { Array as Arr, Order, pipe } from "effect";
 import { baseRow, endOf } from "#/project/index.ts";
 import type { Block } from "#/project/index.ts";
 
+/** @hime5 nembrook.midi-design.none */
 const NONE = 0;
 
 const highest = (values: readonly number[]): number =>

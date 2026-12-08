@@ -8,16 +8,19 @@ import type { RingState } from "./ring-look.ts";
 
 export type RingSize = "sm" | "lg";
 
+/** @hime5 kikite.ring.sizes */
 const SIZES: Readonly<Record<RingSize, string>> = {
   sm: "size-8 border-2 [&_svg]:size-4",
   lg: "size-24 border-4 [&_svg]:size-9",
 };
 
+/** @hime5 kikite.ring.spinners */
 const SPINNERS: Readonly<Record<RingSize, string>> = {
   sm: "border-2",
   lg: "border-4",
 };
 
+/** @hime5 kikite.ring.halos */
 const HALOS: Readonly<Record<RingState, string>> = {
   listening: "ring-4 ring-muted",
   hearing: "ring-12 ring-primary/15",

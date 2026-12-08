@@ -11,6 +11,7 @@ import type { Sidebar } from "./shell-state.ts";
 import { Shell } from "./shell.ts";
 import { SaveSidebar } from "./sidebar-store.ts";
 
+/** @hime5 portal.portal-shell.desktop */
 const DESKTOP = "(min-width: 48rem)";
 
 const ShellModel = Schema.Struct({

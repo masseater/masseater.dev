@@ -6,10 +6,19 @@ import type { Automation, Structure } from "#/song/index.ts";
 import type { Size } from "./pen.ts";
 import type { Theme } from "./theme.ts";
 
+/** @hime5 daw-view.mix.shade */
 const SHADE = { least: 0.02, most: 0.5, strength: 0.75 } as const;
+
+/** @hime5 daw-view.mix.bar */
 const BAR = { step: 3, width: 2, least: 2, fill: 0.96 } as const;
+
+/** @hime5 daw-view.mix.head */
 const HEAD = 2;
+
+/** @hime5 daw-view.mix.stride */
 const STRIDE = 16;
+
+/** @hime5 daw-view.mix.bands */
 const BANDS = {
   count: 96,
   lowest: 30,
@@ -19,11 +28,23 @@ const BANDS = {
   floor: 0.35,
   range: 0.65,
 } as const;
+
+/** @hime5 daw-view.mix.byte */
 const BYTE = 255;
+
+/** @hime5 daw-view.mix.none */
 const NONE = 0;
+
+/** @hime5 daw-view.mix.one */
 const ONE = 1;
+
+/** @hime5 daw-view.mix.two */
 const TWO = 2;
+
+/** @hime5 daw-view.mix.full */
 const FULL = 1;
+
+/** @hime5 daw-view.mix.hairline */
 const HAIRLINE = 1;
 
 export interface Shade {

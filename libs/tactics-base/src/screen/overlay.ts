@@ -14,11 +14,22 @@ import NOISE from "#/screen/shaders/noise.glsl?raw";
 import FRAGMENT from "#/screen/shaders/overlay.frag?raw";
 import VERTEX from "#/screen/shaders/quad.vert?raw";
 
+/** @hime5 tactics-base.screen.overlay.off */
 const OFF = 0;
+
+/** @hime5 tactics-base.screen.overlay.hidden */
 const HIDDEN = -1;
+
+/** @hime5 tactics-base.screen.overlay.row-slant */
 const ROW_SLANT = 0.45;
+
+/** @hime5 tactics-base.screen.overlay.cell */
 const CELL = 14;
+
+/** @hime5 tactics-base.screen.overlay.far */
 const FAR = 100;
+
+/** @hime5 tactics-base.screen.overlay.ink */
 const INK = "#0c0d11";
 
 export class OverlayValues {
@@ -63,6 +74,7 @@ export type Overlay = Readonly<{ material: ShaderMaterial; uniforms: OverlayUnif
 
 export type Board = Readonly<{ width: number; height: number; wide: boolean; dot: number }>;
 
+/** @hime5 tactics-base.screen.overlay.wipe-cell */
 const WIPE_CELL = { wide: 21, tall: 17 } as const;
 
 const cellOf = (board: Board): number => {
@@ -95,6 +107,7 @@ export type Wipe = Readonly<{
   kind: number;
 }>;
 
+/** @hime5 tactics-base.screen.overlay.on */
 const ON = 1;
 
 const flagOf = (on: boolean): number => {

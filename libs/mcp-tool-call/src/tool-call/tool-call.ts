@@ -2,8 +2,10 @@ import type { CallToolResult } from "@modelcontextprotocol/server";
 import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { Effect, Layer, Match, Option, Predicate, Schema, pipe } from "effect";
 
+/** @hime5 mcp-tool-call.tool-call.error-tag-meta */
 export const ERROR_TAG_META = "dev.masseater/error-tag";
 
+/** @hime5 mcp-tool-call.tool-call.result-count-meta */
 export const RESULT_COUNT_META = "dev.masseater/result-count";
 
 export type FailureText = Readonly<{ errorTag: string; text: string }>;
@@ -30,14 +32,19 @@ export type ToolCalls<Failure> = Readonly<{
   runTool: ToolRunner<Failure, never>;
 }>;
 
+/** @hime5 mcp-tool-call.tool-call.one */
 const ONE = 1;
 
+/** @hime5 mcp-tool-call.tool-call.no-project */
 export const NO_PROJECT = "";
 
+/** @hime5 mcp-tool-call.tool-call.write */
 export const WRITE = { readOnlyHint: false, destructiveHint: false, openWorldHint: false };
 
+/** @hime5 mcp-tool-call.tool-call.overwrite */
 export const OVERWRITE = { readOnlyHint: false, destructiveHint: true, openWorldHint: false };
 
+/** @hime5 mcp-tool-call.tool-call.read-only */
 export const READ_ONLY = { readOnlyHint: true, openWorldHint: false };
 
 export const one = (): number => ONE;

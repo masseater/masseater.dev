@@ -9,12 +9,22 @@ export interface ChunkCacheShape {
   readonly put: (key: string, samples: Samples) => Effect.Effect<void>;
 }
 
+/** @hime5 nembrook.chunk-cache.keep */
 const KEEP = 160;
+
+/** @hime5 nembrook.chunk-cache.memory-keep */
 const MEMORY_KEEP = 48;
+
+/** @hime5 nembrook.chunk-cache.none */
 const NONE = 0;
 
+/** @hime5 nembrook.chunk-cache.data */
 const DATA = "nembrook-chunks";
+
+/** @hime5 nembrook.chunk-cache.index */
 const INDEX = "nembrook-chunk-times";
+
+/** @hime5 nembrook.chunk-cache.store */
 const STORE = "kept";
 
 const byTime = Order.mapInput(Order.Number, ([, at]: readonly [string, number]) => at);

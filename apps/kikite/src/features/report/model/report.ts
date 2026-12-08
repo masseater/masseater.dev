@@ -31,8 +31,13 @@ export type Sources = Readonly<{
   withdrawn: number;
 }>;
 
+/** @hime5 kikite.report.half */
 const HALF = 2;
+
+/** @hime5 kikite.report.none */
 const NONE = 0;
+
+/** @hime5 kikite.report.previous */
 const PREVIOUS = 1;
 
 const isQuestion = (entry: Entry): entry is QuestionEntry => entry.kind === "question";

@@ -2,12 +2,19 @@ import { CHARACTERS } from "@thumb-mosaic/mosaic";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
 import { Route } from "effect/ui";
 
+/** @hime5 mosaic.routes.default-seed */
 const DEFAULT_SEED = 0;
+
+/** @hime5 mosaic.routes.slugs */
 const SLUGS = pipe(
   CHARACTERS,
   Arr.map(({ slug }) => slug),
 );
+
+/** @hime5 mosaic.routes.slug */
 const Slug = { slug: Schema.Literals(SLUGS) };
+
+/** @hime5 mosaic.routes.zero-seed */
 const zeroSeed = Effect.succeed(DEFAULT_SEED);
 const SeedOrZero = Schema.Int.pipe(Schema.withDecodingDefaultKey(zeroSeed));
 
@@ -33,7 +40,7 @@ export const MosaicRoute = AppRoute.subset(["Mosaic"]);
 /** @stability experimental */
 export const CreditsRoute = AppRoute.subset(["Credits"]);
 
-/** @stability experimental */
+/** @hime5 mosaic.routes.prerendered @stability experimental */
 export const PRERENDERED: readonly string[] = [
   AppRoute.print(AppRoute.Gallery()),
   ...pipe(

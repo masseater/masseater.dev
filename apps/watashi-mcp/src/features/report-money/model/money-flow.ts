@@ -30,21 +30,28 @@ type Bucket = Readonly<{
 
 type Edge = Readonly<{ side: Side; outer: string; inner: string; value: number }>;
 
+/** @hime5 watashi-mcp.money-flow.total-id */
 const TOTAL_ID = "total";
 
+/** @hime5 watashi-mcp.money-flow.savings */
 const SAVINGS = "savings";
 
+/** @hime5 watashi-mcp.money-flow.savings-labels */
 const SAVINGS_LABELS: Readonly<Record<Side, string>> = { income: "貯金から", expense: "貯金へ" };
 
+/** @hime5 watashi-mcp.money-flow.sub-types */
 const SUB_TYPES: Readonly<Record<Side, NodeType>> = {
   income: "income-sub",
   expense: "expense-sub",
 };
 
+/** @hime5 watashi-mcp.money-flow.nothing */
 const NOTHING = 0;
 
+/** @hime5 watashi-mcp.money-flow.more */
 const MORE = 1;
 
+/** @hime5 watashi-mcp.money-flow.less */
 const LESS = -1;
 
 const DESCENDING = Order.flip(Order.Number);

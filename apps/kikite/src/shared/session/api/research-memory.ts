@@ -20,6 +20,7 @@ const summaryIn = (record: string): Effect.Effect<Option.Option<InterviewSummary
     Effect.orElseSucceed(Option.none<InterviewSummary>),
   );
 
+/** @hime5 kikite.research-memory.memory */
 const memory = recentRecords.pipe(
   Effect.flatMap((items) => Effect.forEach(items, summaryIn, { concurrency: 1 })),
   Effect.map(Arr.getSomes),
@@ -41,7 +42,10 @@ const withMemory = Effect.fn("kikite.researchMemory")(function* withMemory(reque
   request: Request,
 ) => Effect.Effect<Request, Schema.SchemaError | StoreFailed, SessionsDb>;
 
+/** @hime5 kikite.research-memory.bad-request */
 const BAD_REQUEST = 400;
+
+/** @hime5 kikite.research-memory.server-error */
 const SERVER_ERROR = 500;
 
 const rejected = (code: number) => (): Effect.Effect<Response> =>

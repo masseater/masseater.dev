@@ -1,10 +1,19 @@
 import { SVF, svf, resample } from "@masseater.dev/fumx-studio/dsp";
 import type { Impulse } from "@masseater.dev/fumx-studio/dsp";
 
+/** @hime5 ai-produced.impulses.plate-tail */
 const PLATE_TAIL = 2048;
+
+/** @hime5 ai-produced.impulses.hall-tail */
 const HALL_TAIL = 4096;
+
+/** @hime5 ai-produced.impulses.hall-rate */
 const HALL_RATE = 0.5;
+
+/** @hime5 ai-produced.impulses.plate */
 const PLATE = { low: 300, high: 8500, resonance: 0.7 } as const;
+
+/** @hime5 ai-produced.impulses.hall-low */
 const HALL_LOW = 220;
 
 export type ImpulseSamples = Readonly<Record<string, Float32Array>>;

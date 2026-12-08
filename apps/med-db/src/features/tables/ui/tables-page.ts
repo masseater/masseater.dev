@@ -9,6 +9,7 @@ import { FilteredList, PageTitle } from "#/shared/ui/index.ts";
 
 import { PeopleTable, SongsTable } from "./catalog-tables.ts";
 
+/** @hime5 med-db.tables-page.tables */
 const TABLES = {
   Songs: {
     title: "曲",

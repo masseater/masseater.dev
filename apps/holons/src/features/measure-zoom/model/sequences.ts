@@ -10,14 +10,17 @@ export type Step =
 
 export type Sequence = Readonly<{ name: string; steps: readonly Step[] }>;
 
+/** @hime5 holons.sequences.pointer */
 export const POINTER = { x: 900, y: 450 } as const;
 
+/** @hime5 holons.sequences.viewport */
 export const VIEWPORT = { width: 1400, height: 860 } as const;
 
 export type Scale =
   | Readonly<{ kind: "device"; factor: number }>
   | Readonly<{ kind: "emulated"; factor: number }>;
 
+/** @hime5 holons.sequences.scales */
 export const SCALES: readonly Scale[] = [
   { kind: "device", factor: 1 },
   { kind: "device", factor: 3 },
@@ -26,12 +29,25 @@ export const SCALES: readonly Scale[] = [
 
 export const scaleLabelOf = ({ kind, factor }: Scale): string => `DSF ${factor.toString()} ${kind}`;
 
+/** @hime5 holons.sequences.notch */
 const NOTCH = 120;
+
+/** @hime5 holons.sequences.fine */
 const FINE = 60;
+
+/** @hime5 holons.sequences.notches */
 const NOTCHES = 9;
+
+/** @hime5 holons.sequences.fine-steps */
 const FINE_STEPS = 30;
+
+/** @hime5 holons.sequences.fast-gap-ms */
 const FAST_GAP_MS = 20;
+
+/** @hime5 holons.sequences.slow-gap-ms */
 const SLOW_GAP_MS = 250;
+
+/** @hime5 holons.sequences.frame-gap-ms */
 const FRAME_GAP_MS = 16;
 
 const notches = (gapMs: number): Sequence => ({
@@ -39,6 +55,7 @@ const notches = (gapMs: number): Sequence => ({
   steps: [{ kind: "wheel", deltaY: -NOTCH, count: NOTCHES, gapMs }],
 });
 
+/** @hime5 holons.sequences.sequences */
 export const SEQUENCES: readonly Sequence[] = [
   notches(FAST_GAP_MS),
   notches(SLOW_GAP_MS),
@@ -61,6 +78,7 @@ export const SEQUENCES: readonly Sequence[] = [
   },
 ];
 
+/** @hime5 holons.sequences.button-inputs */
 const BUTTON_INPUTS: Readonly<Record<string, ZoomInput>> = {
   "#zin": { kind: "zoomIn" },
   "#zout": { kind: "zoomOut" },

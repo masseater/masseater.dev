@@ -6,9 +6,16 @@ import type { SongDetail } from "#/shared/catalog-views/index.ts";
 import { SongLink } from "#/shared/song/index.ts";
 import { PillItem, Titled, TitledWhenAny } from "#/shared/ui/index.ts";
 
+/** @hime5 med-db.song-neighbors.adjacent */
 const ADJACENT = "この曲の前後で使われている曲";
+
+/** @hime5 med-db.song-neighbors.layered */
 const LAYERED = "重ねて使われている曲";
+
+/** @hime5 med-db.song-neighbors.layered-label */
 const LAYERED_LABEL = "同じ時間に流れている曲";
+
+/** @hime5 med-db.song-neighbors.empty */
 const EMPTY = "まだありません";
 
 /** @stability experimental */

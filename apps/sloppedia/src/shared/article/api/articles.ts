@@ -25,6 +25,7 @@ export class ListArticles extends Query.Service<ListArticles>()("sloppedia/ListA
   );
 }
 
+/** @hime5 sloppedia.articles.slug */
 const SLUG = /^\/content\/(?<slug>.+)\.md$/u;
 
 export const articleSlugs = (): readonly string[] =>

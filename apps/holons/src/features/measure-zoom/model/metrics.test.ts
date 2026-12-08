@@ -3,20 +3,49 @@ import { describe, expect, test } from "vite-plus/test";
 import { measurementOf, quantile, summarize } from "./metrics.ts";
 import type { Recording } from "./recording.ts";
 
+/** @hime5 holons.metrics.test.full-width */
 const FULL_WIDTH = 2100;
+
+/** @hime5 holons.metrics.test.device-pixel-ratio */
 const DEVICE_PIXEL_RATIO = 3;
+
+/** @hime5 holons.metrics.test.notch */
 const NOTCH = -120;
+
+/** @hime5 holons.metrics.test.scaled-notch */
 const SCALED_NOTCH = -40;
+
+/** @hime5 holons.metrics.test.first-wheel-ms */
 const FIRST_WHEEL_MS = 100;
+
+/** @hime5 holons.metrics.test.second-wheel-ms */
 const SECOND_WHEEL_MS = 120;
+
+/** @hime5 holons.metrics.test.handler-delay-ms */
 const HANDLER_DELAY_MS = 2;
+
+/** @hime5 holons.metrics.test.frame-ms */
 const FRAME_MS = 20;
+
+/** @hime5 holons.metrics.test.commit-frame-start-ms */
 const COMMIT_FRAME_START_MS = 150;
+
+/** @hime5 holons.metrics.test.commit-frame-ms */
 const COMMIT_FRAME_MS = 150;
+
+/** @hime5 holons.metrics.test.commit-ms */
 const COMMIT_MS = 265;
+
+/** @hime5 holons.metrics.test.blocking-ms */
 const BLOCKING_MS = 100;
+
+/** @hime5 holons.metrics.test.frame-before-ms */
 const FRAME_BEFORE_MS = 90;
+
+/** @hime5 holons.metrics.test.frame-after-ms */
 const FRAME_AFTER_MS = 320;
+
+/** @hime5 holons.metrics.test.frames */
 const FRAMES = [
   FRAME_BEFORE_MS,
   FRAME_BEFORE_MS + FRAME_MS,
@@ -25,12 +54,26 @@ const FRAMES = [
   COMMIT_FRAME_START_MS + COMMIT_FRAME_MS,
   FRAME_AFTER_MS,
 ] as const;
+
+/** @hime5 holons.metrics.test.zoom-from-scaled */
 const ZOOM_FROM_SCALED = 1.155;
+
+/** @hime5 holons.metrics.test.zoom-from-sent */
 const ZOOM_FROM_SENT = 1.54;
+
+/** @hime5 holons.metrics.test.ratio */
 const RATIO = 0.75;
+
+/** @hime5 holons.metrics.test.middle */
 const MIDDLE = 2;
+
+/** @hime5 holons.metrics.test.half */
 const HALF = 0.5;
+
+/** @hime5 holons.metrics.test.median-zoom */
 const MEDIAN_ZOOM = 3;
+
+/** @hime5 holons.metrics.test.highest-zoom */
 const HIGHEST_ZOOM = 5;
 
 const wheel = (at: number): Recording["inputs"][number] => ({
@@ -42,6 +85,7 @@ const wheel = (at: number): Recording["inputs"][number] => ({
   handledAt: at + HANDLER_DELAY_MS,
 });
 
+/** @hime5 holons.metrics.test.recording */
 const recording: Recording = {
   inputs: [wheel(FIRST_WHEEL_MS), wheel(SECOND_WHEEL_MS)],
   frames: FRAMES,
@@ -57,6 +101,7 @@ const recording: Recording = {
   commits: [{ at: COMMIT_MS, viewBox: "0 0 1818 1047" }],
 };
 
+/** @hime5 holons.metrics.test.sent-wheel */
 const sentWheel = { kind: "wheel", deltaY: NOTCH, ctrlKey: false } as const;
 
 describe("measurementOf", () => {

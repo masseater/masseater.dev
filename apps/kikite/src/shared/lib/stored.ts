@@ -1,5 +1,6 @@
 import { Effect, Option, Result, Schema, pipe } from "effect";
 
+/** @hime5 kikite.stored.prefix */
 const PREFIX = "kikite.";
 
 const taggedError = Schema.TaggedError;

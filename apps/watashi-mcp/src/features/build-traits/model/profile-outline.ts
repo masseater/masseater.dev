@@ -1,11 +1,14 @@
 import { Array as Arr, Schema, pipe } from "effect";
 
+/** @hime5 watashi-mcp.profile-outline.rule-sections */
 export const RULE_SECTIONS = ["limits", "work", "communication", "who", "repo"] as const;
 
 export type RuleSection = (typeof RULE_SECTIONS)[number];
 
+/** @hime5 watashi-mcp.profile-outline.unedited-section */
 const UNEDITED_SECTION = "who";
 
+/** @hime5 watashi-mcp.profile-outline.edited-sections */
 const EDITED_SECTIONS = pipe(
   RULE_SECTIONS,
   Arr.filter(

@@ -30,6 +30,7 @@ export const categoriesOf = <Item extends Article>(
     Arr.sortWith(({ name }) => name, Order.String),
   );
 
+/** @hime5 sloppedia.categories.box-count */
 const BOX_COUNT = 8;
 
 export const recentOf = <Item extends Article>(articles: readonly Item[]): readonly Item[] =>

@@ -11,11 +11,22 @@ interface Edge {
 type Options = readonly (readonly Edge[])[];
 type Owner = (cell: number) => Option.Option<number>;
 
+/** @hime5 mosaic.assign.temperature */
 const TEMPERATURE = 40;
+
+/** @hime5 mosaic.assign.ban-rate */
 const BAN_RATE = 0.5;
+
+/** @hime5 mosaic.assign.ban-penalty */
 const BAN_PENALTY = 1_000_000;
+
+/** @hime5 mosaic.assign.no-penalty */
 const NO_PENALTY = 0;
+
+/** @hime5 mosaic.assign.first */
 const FIRST = 0;
+
+/** @hime5 mosaic.assign.next */
 const NEXT = 1;
 
 const byScore = (edges: readonly Edge[]): readonly Edge[] =>
@@ -24,6 +35,7 @@ const byScore = (edges: readonly Edge[]): readonly Edge[] =>
     Array.sortWith((edge: Edge) => edge.score, Order.Number),
   );
 
+/** @hime5 mosaic.assign.gumbel */
 const gumbel = pipe(
   Random.next,
   Effect.map((uniform) => -Math.log(-Math.log(Math.max(uniform, Number.EPSILON)))),

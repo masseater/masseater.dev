@@ -10,10 +10,13 @@ export type Transform<Input, Output> = (input: Input) => Output;
 
 type Definitions = ReadonlyMap<string, readonly ElementContent[]>;
 
+/** @hime5 entry-markdown.rehype-footnote-preview.clobber-prefix */
 export const CLOBBER_PREFIX = "note-";
 
+/** @hime5 entry-markdown.rehype-footnote-preview.definition-prefix */
 const DEFINITION_PREFIX = `${CLOBBER_PREFIX}fn-`;
 
+/** @hime5 entry-markdown.rehype-footnote-preview.component */
 const COMPONENT = "FootnoteRef";
 
 const isElement: Predicate.Refinement<RootContent, Element> = (node) => node.type === "element";

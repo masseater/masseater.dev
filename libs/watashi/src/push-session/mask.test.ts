@@ -26,14 +26,28 @@ import { maskWith } from "./mask.ts";
 
 type Finding = Effect.Success<ReturnType<Detector>>[number];
 
+/** @hime5 watashi.mask.test.image-length */
 const IMAGE_LENGTH = 4000;
+
+/** @hime5 watashi.mask.test.signature-length */
 const SIGNATURE_LENGTH = 400;
+
+/** @hime5 watashi.mask.test.crossing-start */
 const CROSSING_START = 4;
+
+/** @hime5 watashi.mask.test.crossing-end */
 const CROSSING_END = 5;
+
+/** @hime5 watashi.mask.test.repeated */
 const REPEATED = 3;
+
+/** @hime5 watashi.mask.test.none */
 const NONE = 0;
+
+/** @hime5 watashi.mask.test.one */
 const ONE = 1;
 
+/** @hime5 watashi.mask.test.real-detector */
 const realDetector = secretDetector;
 
 const stringsOf = (value: Json): readonly string[] => {
@@ -129,6 +143,7 @@ const masksEverySecret = (
     yield* Effect.forEach(secrets, masksSecret(detect, placement), { concurrency: 1 });
   }).pipe(Effect.scoped);
 
+/** @hime5 watashi.mask.test.keeps-lines */
 const keepsLines = Effect.gen(function* keepsLineOrder() {
   const detect = yield* realDetector;
   const secrets = yield* fakeSecrets;
@@ -153,6 +168,7 @@ const keepsLines = Effect.gen(function* keepsLineOrder() {
   expect(Arr.head(out).pipe(Option.map((line) => line.raw))).toStrictEqual(Option.some(header));
 }).pipe(Effect.scoped);
 
+/** @hime5 watashi.mask.test.keeps-non-secrets */
 const keepsNonSecrets = Effect.gen(function* keepsIdentifiers() {
   const detect = yield* realDetector;
   const input = `${yield* nonSecretLine}\n`;
@@ -167,6 +183,7 @@ const keepsNonSecrets = Effect.gen(function* keepsIdentifiers() {
   ).toBe(true);
 }).pipe(Effect.scoped);
 
+/** @hime5 watashi.mask.test.masks-repeats */
 const masksRepeats = Effect.gen(function* repeated() {
   const input = `${yield* encodeJson({ first: "x SECRET y SECRET", second: ["SECRET"] })}\n`;
   const masked = yield* maskWith(detectWord("SECRET"))(input);
@@ -176,6 +193,7 @@ const masksRepeats = Effect.gen(function* repeated() {
   expect(masked.text).toContain("[REDACTED:fake]");
 });
 
+/** @hime5 watashi.mask.test.redacts-crossing-line */
 const redactsCrossingLine = Effect.gen(function* crossing() {
   const line = yield* encodeJson({
     type: "user",
@@ -201,6 +219,7 @@ const redactsCrossingLine = Effect.gen(function* crossing() {
   );
 });
 
+/** @hime5 watashi.mask.test.refuses-ghost */
 const refusesGhost = Effect.gen(function* ghost() {
   const input = `${yield* encodeJson({ key: "value" })}\n`;
   const exit = yield* Effect.exit(maskWith(ghostDetector)(input));
@@ -208,6 +227,7 @@ const refusesGhost = Effect.gen(function* ghost() {
   expect(Exit.isFailure(exit)).toBe(true);
 });
 
+/** @hime5 watashi.mask.test.skips-images */
 const skipsImages = Effect.gen(function* image() {
   const data = pick(ALNUM)(IMAGE_LENGTH);
   const recorded = recorder();
@@ -232,6 +252,7 @@ const thinkingLine =
       },
     });
 
+/** @hime5 watashi.mask.test.skips-signatures */
 const skipsSignatures = Effect.gen(function* thinking() {
   const signature = pick(ALNUM)(SIGNATURE_LENGTH);
   const line = thinkingLine(signature);
@@ -242,6 +263,7 @@ const skipsSignatures = Effect.gen(function* thinking() {
   expect(recorded.seen()).not.toContain(signature);
 });
 
+/** @hime5 watashi.mask.test.masks-plain-lines */
 const masksPlainLines = Effect.gen(function* plainText() {
   const masked = yield* maskWith(detectWord("TOKEN123"))("plain TOKEN123 line\n");
 

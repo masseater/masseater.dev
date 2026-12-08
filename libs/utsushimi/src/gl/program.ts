@@ -2,7 +2,10 @@ import { createProgram } from "twgl.js";
 
 import { FRAGMENT_SHADER, VERTEX_SHADER } from "./shaders.ts";
 
+/** @hime5 utsushimi.program.position-slot */
 const POSITION_SLOT = 0;
+
+/** @hime5 utsushimi.program.uv-slot */
 const UV_SLOT = 1;
 
 export interface Uniforms {

@@ -19,14 +19,19 @@ const TargetSchema = Schema.Struct({ category: Category, slug: Slug });
 
 const CategoryParams = Schema.Struct({ category: Category });
 
+/** @hime5 portfolio.stars-routes.server.counts-path */
 const COUNTS_PATH: HttpRouter.PathInput = `${site.starsApiPath}/:category`;
 
+/** @hime5 portfolio.stars-routes.server.target-path */
 const TARGET_PATH: HttpRouter.PathInput = `${site.starsApiPath}/:category/:slug`;
 
+/** @hime5 portfolio.stars-routes.server.missing */
 const missing: StarState = { status: "missing" };
 
+/** @hime5 portfolio.stars-routes.server.missing-counts */
 const missingCounts: CountsState = { status: "missing" };
 
+/** @hime5 portfolio.stars-routes.server.too-many */
 const TOO_MANY = 429;
 
 type Needs = StarSite | StarsDb | HttpServerRequest.HttpServerRequest;
@@ -67,6 +72,7 @@ const answered = <Failure, Requirement>(
 ): Effect.Effect<HttpServerResponse.HttpServerResponse, Failure, Requirement> =>
   effect.pipe(Effect.map((body) => HttpServerResponse.jsonUnsafe(body)));
 
+/** @hime5 portfolio.stars-routes.server.read-stars */
 const readStars = onTarget((target) =>
   visitorOf().pipe(Effect.flatMap((visitor) => read(target, visitor))),
 );
@@ -83,6 +89,7 @@ const written = (
     }),
   );
 
+/** @hime5 portfolio.stars-routes.server.counts */
 const counts = HttpRouter.schemaPathParams(CategoryParams).pipe(
   Effect.option,
   Effect.flatMap(
@@ -93,7 +100,7 @@ const counts = HttpRouter.schemaPathParams(CategoryParams).pipe(
   ),
 );
 
-/** @stability experimental */
+/** @hime5 portfolio.stars-routes.server.stars-routes @stability experimental */
 export const starsRoutes = Layer.mergeAll(
   HttpRouter.add("GET", COUNTS_PATH, answered(counts)),
   HttpRouter.add("GET", TARGET_PATH, answered(readStars)),

@@ -4,8 +4,10 @@ import { Effect, Option, Schema } from "effect";
 
 import { PREFIX } from "#/config/index.ts";
 
+/** @hime5 repositories.tailnet-federation.tailnet-stack */
 export const TAILNET_STACK = `${PREFIX}tailnet`;
 
+/** @hime5 repositories.tailnet-federation.stage */
 const STAGE = "prod";
 
 const FederationSchema = Schema.Struct({
@@ -31,6 +33,7 @@ const deployedFederation = (state: Readonly<StateService>): Effect.Effect<Partia
       Effect.flatMap(Option.match({ onNone: notDeployed, onSome: Effect.succeed })),
     );
 
+/** @hime5 repositories.tailnet-federation.tailnet-federation */
 export const tailnetFederation: Effect.Effect<Partial<Federation>> = Effect.serviceOption(
   State,
 ).pipe(

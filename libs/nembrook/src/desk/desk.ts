@@ -13,7 +13,7 @@ export interface DeskOwner {
   readonly props: { readonly project: Project };
 }
 
-/** @stability experimental */
+/** @hime5 nembrook.desk.desk-queries @stability experimental */
 export const deskQueries = {
   songbook: { query: GetSongbook, args: () => ({}) },
   work: { query: WatchWork, args: ({ props }: DeskOwner) => ({ project: props.project.id }) },

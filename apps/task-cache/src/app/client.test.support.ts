@@ -13,13 +13,22 @@ import { routed as served } from "./routes.ts";
 const routed = (request: Request): Effect.Effect<Response> =>
   withStore(served(request).pipe(Effect.provideService(TokenVerifier, verifyToken)));
 
+/** @hime5 task-cache.client.test.support.task */
 const TASK = "write";
+
+/** @hime5 task-cache.client.test.support.output */
 const OUTPUT = "out.txt";
+
+/** @hime5 task-cache.client.test.support.local-state */
 const LOCAL_STATE = "node_modules";
+
+/** @hime5 task-cache.client.test.support.token-path */
 const TOKEN_PATH = "/token";
 
+/** @hime5 task-cache.client.test.support.script */
 const SCRIPT = "write.mjs";
 
+/** @hime5 task-cache.client.test.support.files */
 const FILES = {
   "package.json": `{ "name": "${NAMESPACE}", "private": true, "type": "module" }\n`,
   "vite.config.ts": `export default { run: { tasks: { ${TASK}: { command: "node ${SCRIPT}", cache: { input: ["${SCRIPT}"], output: ["${OUTPUT}"] } } } } };\n`,
@@ -32,6 +41,7 @@ export interface TaskRun {
   readonly output: string;
 }
 
+/** @hime5 task-cache.client.test.support.bridged */
 const bridged = Effect.gen(function* bridged() {
   const request = yield* HttpServerRequest.HttpServerRequest;
   const web = yield* HttpServerRequest.toWeb(request);
@@ -39,8 +49,10 @@ const bridged = Effect.gen(function* bridged() {
   return HttpServerResponse.fromWeb(answer);
 });
 
+/** @hime5 task-cache.client.test.support.minted */
 const minted = Effect.succeed(HttpServerResponse.jsonUnsafe({ value: CI_TOKEN }));
 
+/** @hime5 task-cache.client.test.support.routes */
 const routes = HttpRouter.serve(
   Layer.mergeAll(
     HttpRouter.add("GET", TOKEN_PATH, minted),
@@ -49,13 +61,13 @@ const routes = HttpRouter.serve(
   { disableLogger: true, disableListenLog: true },
 );
 
-/** @internal */
+/** @hime5 task-cache.client.test.support.client-layer @internal */
 export const ClientLayer = routes.pipe(
   Layer.provideMerge(layerTest),
   Layer.provideMerge(nodeServices),
 );
 
-/** @internal */
+/** @hime5 task-cache.client.test.support.fixture-project @internal */
 export const fixtureProject = Effect.gen(function* fixtureProject() {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;

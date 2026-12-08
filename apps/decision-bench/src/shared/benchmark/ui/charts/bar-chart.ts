@@ -25,18 +25,40 @@ import type { Detail, Hover } from "#/shared/benchmark/ui/plot/index.ts";
 
 import type { ChartRow } from "./chart-row.ts";
 
+/** @hime5 decision-bench.bar-chart.label-width */
 const LABEL_WIDTH = 104;
+
+/** @hime5 decision-bench.bar-chart.value-width */
 const VALUE_WIDTH = 48;
+
+/** @hime5 decision-bench.bar-chart.row-height */
 const ROW_HEIGHT = 36;
+
+/** @hime5 decision-bench.bar-chart.axis-height */
 const AXIS_HEIGHT = 32;
+
+/** @hime5 decision-bench.bar-chart.bar-size */
 const BAR_SIZE = 14;
+
+/** @hime5 decision-bench.bar-chart.half */
 const HALF = 2;
+
+/** @hime5 decision-bench.bar-chart.label-gap */
 const LABEL_GAP = "-8";
+
+/** @hime5 decision-bench.bar-chart.value-gap */
 const VALUE_GAP = "8";
+
+/** @hime5 decision-bench.bar-chart.hover-opacity */
 const HOVER_OPACITY = "0.5";
+
+/** @hime5 decision-bench.bar-chart.hidden-opacity */
 const HIDDEN_OPACITY = "0";
+
+/** @hime5 decision-bench.bar-chart.next-row */
 const NEXT_ROW = 1;
 
+/** @hime5 decision-bench.bar-chart.inset */
 const INSET = { top: ORIGIN, right: VALUE_WIDTH, bottom: AXIS_HEIGHT, left: LABEL_WIDTH } as const;
 
 type Interval = Readonly<{ lower: number; upper: number }>;

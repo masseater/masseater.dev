@@ -47,6 +47,7 @@ const corrected =
     );
   };
 
+/** @hime5 kikite.correction.pending-lines */
 const pendingLines = Effect.gen(function* pendingLines() {
   const heard = yield* read(heardAtom);
   const entries = yield* read(entriesAtom);
@@ -57,6 +58,7 @@ const pendingLines = Effect.gen(function* pendingLines() {
   );
 });
 
+/** @hime5 kikite.correction.context-now */
 const contextNow = Effect.gen(function* contextNow() {
   const summary = yield* read(summaryAtom);
   const leads = yield* read(leadsAtom);

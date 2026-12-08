@@ -33,8 +33,13 @@ import {
 type Failure = Readonly<{ _tag: string; message: string }>;
 type Response = HttpServerResponse.HttpServerResponse;
 
+/** @hime5 kikite.routes.bad-request */
 const BAD_REQUEST = 400;
+
+/** @hime5 kikite.routes.bad-gateway */
 const BAD_GATEWAY = 502;
+
+/** @hime5 kikite.routes.closing-brace */
 const CLOSING_BRACE = 1;
 
 const decodeSummary = Schema.decodeEffect(Schema.fromJsonString(Summary));
@@ -50,6 +55,7 @@ const jsonObjectIn = (text: string): string =>
     onSome: ([start, end]) => Str.slice(start, end + CLOSING_BRACE)(text),
   });
 
+/** @hime5 kikite.routes.summarize */
 const summarize = Effect.gen(function* summarize() {
   const request = yield* HttpServerRequest.schemaBodyJson(SummaryRequest);
   const generator = yield* Generator;
@@ -60,6 +66,7 @@ const summarize = Effect.gen(function* summarize() {
   return HttpServerResponse.jsonUnsafe(summary);
 });
 
+/** @hime5 kikite.routes.research */
 const research = Effect.gen(function* research() {
   const request = yield* HttpServerRequest.schemaBodyJson(ResearchRequest);
   const generator = yield* Generator;
@@ -71,6 +78,7 @@ const research = Effect.gen(function* research() {
   return HttpServerResponse.jsonUnsafe(found);
 });
 
+/** @hime5 kikite.routes.correct */
 const correct = Effect.gen(function* correct() {
   const request = yield* HttpServerRequest.schemaBodyJson(CorrectionRequest);
   const generator = yield* Generator;
@@ -84,6 +92,7 @@ const correct = Effect.gen(function* correct() {
 const errorLine = (failure: Readonly<{ message: string }>): Stream.Stream<string> =>
   Stream.make(`\n${ERROR_LABEL}: ${failure.message}`);
 
+/** @hime5 kikite.routes.ask */
 const ask = Effect.gen(function* ask() {
   const request = yield* HttpServerRequest.schemaBodyJson(QuestionRequest);
   const generator = yield* Generator;
@@ -104,6 +113,7 @@ const rejected =
 const badRequest = rejected(BAD_REQUEST);
 const badGateway = rejected(BAD_GATEWAY);
 
+/** @hime5 kikite.routes.answer-summary */
 const answerSummary = summarize.pipe(
   Effect.catchTags({
     SchemaError: badRequest,
@@ -112,6 +122,7 @@ const answerSummary = summarize.pipe(
   }),
 );
 
+/** @hime5 kikite.routes.answer-research */
 const answerResearch = research.pipe(
   Effect.catchTags({
     SchemaError: badRequest,
@@ -120,6 +131,7 @@ const answerResearch = research.pipe(
   }),
 );
 
+/** @hime5 kikite.routes.answer-correction */
 const answerCorrection = correct.pipe(
   Effect.catchTags({
     SchemaError: badRequest,
@@ -128,11 +140,12 @@ const answerCorrection = correct.pipe(
   }),
 );
 
+/** @hime5 kikite.routes.answer-question */
 const answerQuestion = ask.pipe(
   Effect.catchTags({ SchemaError: badRequest, HttpServerError: badRequest }),
 );
 
-/** @internal */
+/** @hime5 kikite.routes.routes @internal */
 export const routes = HttpRouter.addAll([
   HttpRouter.route("POST", SUMMARY_PATH, answerSummary),
   HttpRouter.route("POST", QUESTION_PATH, answerQuestion),

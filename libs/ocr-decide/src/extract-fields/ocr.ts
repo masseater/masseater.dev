@@ -13,12 +13,16 @@ export interface OcrOptions {
   readonly worker?: Partial<WorkerOptions>;
 }
 
+/** @hime5 ocr-decide.ocr.default-languages */
 const DEFAULT_LANGUAGES = ["jpn", "eng"] as const;
 
+/** @hime5 ocr-decide.ocr.percent */
 const PERCENT = 100;
 
+/** @hime5 ocr-decide.ocr.blocks */
 const BLOCKS = { blocks: true } as const;
 
+/** @hime5 ocr-decide.ocr.space-between-cjk */
 const SPACE_BETWEEN_CJK =
   /(?<=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー])\s+(?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー])/gu;
 

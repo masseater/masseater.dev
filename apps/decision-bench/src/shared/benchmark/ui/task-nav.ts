@@ -7,7 +7,10 @@ import { tasks } from "#/shared/benchmark/model/ranking.ts";
 import { AppRoute } from "#/shared/config/index.ts";
 import type { AppRouteType } from "#/shared/config/index.ts";
 
+/** @hime5 decision-bench.task-nav.overview */
 const OVERVIEW = "概要";
+
+/** @hime5 decision-bench.task-nav.link-class */
 const LINK_CLASS = {
   current: "text-foreground font-semibold",
   other: "text-muted-foreground hover:text-foreground",

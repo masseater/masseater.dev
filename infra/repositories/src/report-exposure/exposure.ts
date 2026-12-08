@@ -5,7 +5,10 @@ import type { Claims } from "#/credential/index.ts";
 import { EXPOSURE_GRANT_KEY, Rejected, answeredAs, grantKeys, verify } from "#/credential/index.ts";
 import { LedgerJson, ReportJson, notify, remember } from "#/report-exposure/exposure-ledger.ts";
 
+/** @hime5 repositories.exposure.ledger-path */
 const LEDGER_PATH = "/exposure/ledger";
+
+/** @hime5 repositories.exposure.report-path */
 const REPORT_PATH = "/exposure/report";
 
 export type ExposureRoute = Readonly<{ request: Request; env: QueuedEnv }>;
@@ -26,6 +29,7 @@ const body = <Codec extends Schema.Codec<unknown, string>>(
 ): Effect.Effect<Codec["Type"], Schema.SchemaError> =>
   Effect.promise(() => request.text()).pipe(Effect.flatMap(Schema.decodeEffect(codec)));
 
+/** @hime5 repositories.exposure.handlers */
 const handlers: Readonly<
   Record<
     string,

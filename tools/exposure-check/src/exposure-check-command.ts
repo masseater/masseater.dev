@@ -6,10 +6,12 @@ import { FetchHttpClient } from "effect/http";
 
 import { check } from "#/check.ts";
 
+/** @hime5 exposure-check.exposure-check-command.services */
 const services = Layer.mergeAll(CloudflareCredentials, GitHubCredentials).pipe(
   Layer.provideMerge(FetchHttpClient.layer),
 );
 
+/** @hime5 exposure-check.exposure-check-command.program */
 const program = Config.String("CLOUDFLARE_ACCOUNT_ID").pipe(Effect.flatMap(check));
 
 export const runExposureCheck = (): void => {

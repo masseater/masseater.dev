@@ -7,11 +7,13 @@ import { COPY } from "#/shared/config/index.ts";
 import { EXAMPLES } from "#/shared/inspection/index.ts";
 import type { Example } from "#/shared/inspection/index.ts";
 
+/** @hime5 injection-bisect-demo.example-list.groups */
 const GROUPS = [
   { kind: "injected", label: COPY.injected },
   { kind: "clean", label: COPY.clean },
 ] as const satisfies readonly { kind: Example["kind"]; label: string }[];
 
+/** @hime5 injection-bisect-demo.example-list.unpicked */
 const UNPICKED = "";
 
 const pickedOf = (text: string): string =>

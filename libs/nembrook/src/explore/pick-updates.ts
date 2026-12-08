@@ -42,7 +42,7 @@ const completedPlace = ExplorePageDef.update("CompletedPlace", (step, { ids }) =
   ),
 );
 
-/** @stability experimental */
+/** @hime5 nembrook.pick-updates.pick-updates @stability experimental */
 export const pickUpdates = {
   ClickedListen: clickedListen,
   ClickedPlace: clickedPlace,

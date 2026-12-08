@@ -5,6 +5,7 @@ import { Badge } from "#/shared/ui/badge.ts";
 import { VIDEO_KIND_LABEL } from "#/shared/video/lib/video-kind.ts";
 import type { VideoKind } from "#/shared/video/lib/video-kind.ts";
 
+/** @hime5 med-db.kind-badge.kind-variant */
 const KIND_VARIANT = {
   medley: "pink",
   collab: "cyan",

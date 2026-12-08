@@ -26,8 +26,13 @@ export type LayoutGroup = Readonly<{
   pages: number;
 }>;
 
+/** @hime5 monkey-test.layout-problems.shape-digits */
 const SHAPE_DIGITS = /\d+/gu;
+
+/** @hime5 monkey-test.layout-problems.path-tail */
 const PATH_TAIL = 70;
+
+/** @hime5 monkey-test.layout-problems.one-page */
 const ONE_PAGE = 1;
 
 const shapeOf = (text: string): string => pipe(text, Str.replaceAll(SHAPE_DIGITS, "0"));

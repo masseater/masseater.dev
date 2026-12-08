@@ -21,6 +21,7 @@ type Raised = Readonly<{ site: Site; kind: BuildingKind; far: boolean }>;
 
 export type Town = Readonly<{ group: Group; beacons: readonly Object3D[] }>;
 
+/** @hime5 tactics-base.town.districts */
 const DISTRICTS: Readonly<Record<Exclude<District, "open">, readonly BuildingKind[]>> = {
   lowrise: ["office", "utility", "warehouse", "office", "shop", "tanks", "solar", "office"],
   midrise: ["midriseSlab", "midriseStep"],
@@ -30,8 +31,14 @@ const DISTRICTS: Readonly<Record<Exclude<District, "open">, readonly BuildingKin
   gantry: ["gantry"],
   outskirts: ["farBlock", "farBlock", "farShed"],
 };
+
+/** @hime5 tactics-base.town.level */
 const LEVEL: Curve = { base: 1, gain: 0, power: 1 };
+
+/** @hime5 tactics-base.town.low */
 const LOW: Shape = { near: LEVEL, far: LEVEL, low: true, widen: 0, turned: true };
+
+/** @hime5 tactics-base.town.tall */
 const TALL: Shape = {
   near: { base: 0.75, gain: 0.7, power: 1 },
   far: { base: 0.5, gain: 0.4, power: 1 },
@@ -39,8 +46,14 @@ const TALL: Shape = {
   widen: 0,
   turned: true,
 };
+
+/** @hime5 tactics-base.town.block */
 const BLOCK: Curve = { base: 0.6, gain: 1.6, power: 2 };
+
+/** @hime5 tactics-base.town.shed */
 const SHED: Curve = { base: 0.8, gain: 0.6, power: 1 };
+
+/** @hime5 tactics-base.town.shapes */
 const SHAPES: Readonly<Record<BuildingKind, Shape>> = {
   warehouse: LOW,
   tanks: LOW,
@@ -58,18 +71,34 @@ const SHAPES: Readonly<Record<BuildingKind, Shape>> = {
   farShed: { ...TALL, near: SHED, far: SHED },
   farTower: { ...TALL, widen: 0.5 },
 };
+
+/** @hime5 tactics-base.town.windows */
 const WINDOWS = ["#ffe2a8", "#ffd27a", "#bfe9ff", "#fff3d8"] as const;
+
+/** @hime5 tactics-base.town.lit */
 const LIT = {
   salt: 97,
   seed: 77,
   near: { dark: 0.25, dim: 0.35, lit: 1 },
   far: { dark: 0.45, dim: 0.35, lit: 0.7 },
 } as const;
+
+/** @hime5 tactics-base.town.tint */
 const TINT = { base: 0.85, spread: 0.3 } as const;
+
+/** @hime5 tactics-base.town.stretch */
 const STRETCH = 0.2;
+
+/** @hime5 tactics-base.town.unit */
 const UNIT = 1;
+
+/** @hime5 tactics-base.town.still */
 const STILL = 0;
+
+/** @hime5 tactics-base.town.turn */
 const TURN = { steps: 6, half: 2 } as const;
+
+/** @hime5 tactics-base.town.beacon */
 const BEACON = {
   kind: "towerSpire",
   floor: 0.4,

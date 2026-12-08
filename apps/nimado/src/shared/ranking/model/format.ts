@@ -1,13 +1,22 @@
 import { DateTime, Option, pipe } from "effect";
 
+/** @hime5 nimado.format.number-format */
 const NUMBER_FORMAT = new Intl.NumberFormat("ja-JP", { signDisplay: "never" });
+
+/** @hime5 nimado.format.compact-format */
 const COMPACT_FORMAT = new Intl.NumberFormat("ja-JP", {
   notation: "compact",
   maximumFractionDigits: 1,
   signDisplay: "never",
 });
+
+/** @hime5 nimado.format.none */
 const NONE = "–";
+
+/** @hime5 nimado.format.zero */
 const ZERO = 0;
+
+/** @hime5 nimado.format.generated-format */
 const GENERATED_FORMAT = new Intl.DateTimeFormat("ja-JP", {
   timeZone: "Asia/Tokyo",
   dateStyle: "medium",
@@ -16,6 +25,7 @@ const GENERATED_FORMAT = new Intl.DateTimeFormat("ja-JP", {
 
 type Style = "full" | "compact";
 
+/** @hime5 nimado.format.formats */
 const FORMATS: Readonly<Record<Style, (count: number) => string>> = {
   full: (count) => NUMBER_FORMAT.format(count),
   compact: (count) => COMPACT_FORMAT.format(count),

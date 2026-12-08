@@ -6,6 +6,7 @@ import type { ImagePriority } from "#/shared/lib/index.ts";
 import { THUMBNAIL, summaryOf } from "#/shared/song/index.ts";
 import type { Song } from "#/shared/song/index.ts";
 
+/** @hime5 ai-produced.song-item.title-class */
 const TITLE_CLASS =
   "font-display group-hover:text-foreground/70 text-xl font-light transition-colors";
 

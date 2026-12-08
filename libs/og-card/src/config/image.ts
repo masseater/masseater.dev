@@ -1,7 +1,9 @@
 import { Array as Arr, String as Str, pipe } from "effect";
 
+/** @hime5 og-card.image.file-name */
 const FILE_NAME = "og.png";
 
+/** @hime5 og-card.image.og-image */
 export const OG_IMAGE = {
   fileName: FILE_NAME,
   path: `/${FILE_NAME}`,

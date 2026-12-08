@@ -14,6 +14,7 @@ import type { Note } from "#/shared/ui/index.ts";
 import { EnglishSection } from "./english-section.ts";
 import { IndexSection } from "./index-section.ts";
 
+/** @hime5 decision-bench.leaderboard-page.notes */
 const NOTES: readonly Note[] = [
   { icon: Tag, text: "正解ラベルは Claude Opus 5.5 が付けたもの（JNLI は人のラベル）" },
   { icon: FlaskConical, text: "勉強目的の実験" },

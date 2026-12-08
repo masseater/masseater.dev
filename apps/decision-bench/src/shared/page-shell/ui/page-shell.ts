@@ -9,6 +9,7 @@ import { summary, TaskNav } from "#/shared/benchmark/index.ts";
 import { ModelFilter } from "#/shared/filter-models/index.ts";
 import type { PageControls } from "#/shared/page-shell/model/controls.ts";
 
+/** @hime5 decision-bench.page-shell.updated-at */
 const updatedAt = pipe(
   summary.generatedAt,
   Str.replace(/T(?<time>\d{2}:\d{2}).*$/u, " $<time> UTC"),

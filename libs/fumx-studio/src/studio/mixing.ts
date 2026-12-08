@@ -3,13 +3,28 @@ import { SAMPLE_RATE } from "#/dsp/index.ts";
 import { activeIn } from "./activity.ts";
 import type { Bus } from "./bus.ts";
 
+/** @hime5 fumx-studio.mixing.control-rate */
 const CONTROL_RATE = 16;
+
+/** @hime5 fumx-studio.mixing.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.mixing.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.mixing.first */
 const FIRST = 0;
+
+/** @hime5 fumx-studio.mixing.step */
 const STEP = 1;
+
+/** @hime5 fumx-studio.mixing.no-pad */
 const NO_PAD = 0;
+
+/** @hime5 fumx-studio.mixing.lead-seconds */
 const LEAD_SECONDS = 4e-3;
+
+/** @hime5 fumx-studio.mixing.smooth */
 const SMOOTH = { three: 3, two: 2 } as const;
 
 export interface Sending {

@@ -5,7 +5,10 @@ import { SETTLE } from "./batch.ts";
 import { START, check, landedNumbers, ready, scenario, shas } from "./land.test.support.ts";
 import { pull } from "./pull-request.test.support.ts";
 
+/** @hime5 repositories.land.test.first */
 const FIRST = 1;
+
+/** @hime5 repositories.land.test.second */
 const SECOND = 2;
 
 test("a single ready pull request is merged directly", () =>

@@ -17,12 +17,16 @@ import {
 
 beforeEach(() => Effect.runPromise(resetDatabase));
 
+/** @hime5 watashi-mcp.money-ledger.test.many */
 const MANY = 150;
 
+/** @hime5 watashi-mcp.money-ledger.test.first */
 const FIRST = 1;
 
+/** @hime5 watashi-mcp.money-ledger.test.page-size */
 const PAGE_SIZE = 100;
 
+/** @hime5 watashi-mcp.money-ledger.test.bank-rows */
 const BANK_ROWS = 4;
 
 it.effect("銀行の CSV の前置きと合計行を飛ばし、同じ日の同じ行も 2 件として取り込む", () =>

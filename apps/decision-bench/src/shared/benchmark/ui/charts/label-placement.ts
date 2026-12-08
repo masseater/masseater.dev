@@ -11,20 +11,40 @@ export type Anchor = Readonly<{
 
 export type LabelSpot = Readonly<{ dx: number; dy: number; ring: "near" | "far" }>;
 
+/** @hime5 decision-bench.label-placement.near-radius */
 const NEAR_RADIUS = 16;
+
+/** @hime5 decision-bench.label-placement.far-radius */
 const FAR_RADIUS = 32;
+
+/** @hime5 decision-bench.label-placement.center */
 const CENTER = 0;
+
+/** @hime5 decision-bench.label-placement.rings */
 const RINGS = [
   { ring: "near", radius: NEAR_RADIUS },
   { ring: "far", radius: FAR_RADIUS },
 ] as const;
+
+/** @hime5 decision-bench.label-placement.slots */
 const SLOTS = 8;
+
+/** @hime5 decision-bench.label-placement.label-width */
 const LABEL_WIDTH = 14;
+
+/** @hime5 decision-bench.label-placement.label-height */
 const LABEL_HEIGHT = 12;
+
+/** @hime5 decision-bench.label-placement.marker */
 const MARKER = 6;
+
+/** @hime5 decision-bench.label-placement.whisker */
 const WHISKER = 4;
+
+/** @hime5 decision-bench.label-placement.half */
 const HALF = 2;
 
+/** @hime5 decision-bench.label-placement.candidates */
 const CANDIDATES: readonly LabelSpot[] = pipe(
   RINGS,
   Arr.flatMap(({ ring, radius }) =>
@@ -39,6 +59,7 @@ const CANDIDATES: readonly LabelSpot[] = pipe(
   ),
 );
 
+/** @hime5 decision-bench.label-placement.fallback */
 const FALLBACK: LabelSpot = { dx: FAR_RADIUS, dy: CENTER, ring: "far" };
 
 const obstaclesOf = ({ across, down, whiskerTop, whiskerBottom }: Anchor): readonly Box[] => [

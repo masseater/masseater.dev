@@ -6,9 +6,16 @@ import { reach, sum } from "#/tally.ts";
 
 import { WINDOW_BARS, contiguous } from "./windows.ts";
 
+/** @hime5 nembrook.bounds.none */
 const NONE = 0;
+
+/** @hime5 nembrook.bounds.one */
 const ONE = 1;
+
+/** @hime5 nembrook.bounds.scan */
 const SCAN = { before: 8, after: 3, shortest: 3 } as const;
+
+/** @hime5 nembrook.bounds.look */
 const LOOK = { back: 32, ahead: 15 } as const;
 
 export interface Edge extends Side {

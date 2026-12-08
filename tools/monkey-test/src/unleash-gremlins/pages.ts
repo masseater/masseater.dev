@@ -1,6 +1,9 @@
 import { Array as Arr, Option, Order, pipe } from "effect";
 
+/** @hime5 monkey-test.pages.page-limit */
 const PAGE_LIMIT = 12;
+
+/** @hime5 monkey-test.pages.document-path */
 const DOCUMENT_PATH = /^(?:[^.]*|.*\.html?)$/u;
 
 const parsed = (href: string, base: string): Option.Option<URL> =>

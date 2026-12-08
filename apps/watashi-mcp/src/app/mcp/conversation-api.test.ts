@@ -13,25 +13,46 @@ import {
   SIGNED_IN,
 } from "./upload.test.support.ts";
 
+/** @hime5 watashi-mcp.conversation-api.test.endpoint */
 const ENDPOINT = "https://watashi.masseater.dev/api/conversations";
 
+/** @hime5 watashi-mcp.conversation-api.test.file */
 const FILE = "kind=claude-code&session=session-1&file=main";
 
+/** @hime5 watashi-mcp.conversation-api.test.first-object */
 const FIRST_OBJECT = "claude-code/session-1/main/000000000000-10.jsonl.gz";
 
+/** @hime5 watashi-mcp.conversation-api.test.gzip-first */
 const GZIP_FIRST = 31;
+
+/** @hime5 watashi-mcp.conversation-api.test.gzip-second */
 const GZIP_SECOND = 139;
 
+/** @hime5 watashi-mcp.conversation-api.test.gzip */
 const GZIP = new Uint8Array([GZIP_FIRST, GZIP_SECOND]);
 
+/** @hime5 watashi-mcp.conversation-api.test.ok */
 const OK = 200;
+
+/** @hime5 watashi-mcp.conversation-api.test.unauthorized */
 const UNAUTHORIZED = 401;
+
+/** @hime5 watashi-mcp.conversation-api.test.conflict */
 const CONFLICT = 409;
+
+/** @hime5 watashi-mcp.conversation-api.test.server-error */
 const SERVER_ERROR = 500;
+
+/** @hime5 watashi-mcp.conversation-api.test.no-objects */
 const NO_OBJECTS = 0;
+
+/** @hime5 watashi-mcp.conversation-api.test.last */
 const LAST = -1;
+
+/** @hime5 watashi-mcp.conversation-api.test.one-object */
 const ONE_OBJECT = 1;
 
+/** @hime5 watashi-mcp.conversation-api.test.refuse-chunks */
 const REFUSE_CHUNKS = `CREATE TRIGGER refuse_chunks BEFORE INSERT ON conversation_chunk
 BEGIN SELECT RAISE(ABORT, 'refused by the test'); END`;
 
@@ -45,11 +66,13 @@ const replyOf = (response: Response): Effect.Effect<Reply> =>
 const send = (request: Request): Effect.Effect<Reply> =>
   Effect.promise(() => serveConversations(gate)(request)).pipe(Effect.flatMap(replyOf));
 
+/** @hime5 watashi-mcp.conversation-api.test.signed */
 const SIGNED: HeadersInit = { [SIGNED_IN]: "yes" };
 
 const offsetWith = (headers: HeadersInit): Effect.Effect<Reply> =>
   send(new Request(`${ENDPOINT}?${FILE}`, { headers }));
 
+/** @hime5 watashi-mcp.conversation-api.test.offset */
 const offset = offsetWith(SIGNED);
 
 const chunk = (range: Readonly<{ start: number; end: number }>): Request =>
@@ -58,8 +81,10 @@ const chunk = (range: Readonly<{ start: number; end: number }>): Request =>
     { method: "PUT", headers: SIGNED, body: GZIP },
   );
 
+/** @hime5 watashi-mcp.conversation-api.test.first */
 const FIRST = { start: 0, end: 10 };
 
+/** @hime5 watashi-mcp.conversation-api.test.reset */
 const reset = Effect.sync(() => {
   objects.clear();
   refusedPuts.clear();

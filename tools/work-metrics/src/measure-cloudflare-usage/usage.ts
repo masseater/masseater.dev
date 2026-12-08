@@ -13,8 +13,13 @@ export type Share = Readonly<{ resource: string; amount: number; percent: number
 
 export type MeterUsage = Readonly<{ meter: string; total: number; resources: readonly Share[] }>;
 
+/** @hime5 work-metrics.usage.top */
 const TOP = 10;
+
+/** @hime5 work-metrics.usage.digits */
 const DIGITS = 1;
+
+/** @hime5 work-metrics.usage.unnamed */
 const UNNAMED = "(none)";
 
 const byAmount = Order.flip(Order.mapInput(Num.Order, (share: Share) => share.amount));

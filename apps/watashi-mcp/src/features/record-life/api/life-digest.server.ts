@@ -19,10 +19,13 @@ export type DigestInput = Readonly<{ from?: string; to?: string }>;
 
 type DigestContext = Readonly<{ period: Period; today: string; entries: readonly Entry[] }>;
 
+/** @hime5 watashi-mcp.life-digest.server.default-days */
 const DEFAULT_DAYS = 6;
 
+/** @hime5 watashi-mcp.life-digest.server.goal-lookback */
 const GOAL_LOOKBACK = 6;
 
+/** @hime5 watashi-mcp.life-digest.server.no-values */
 const NO_VALUES = 0;
 
 const ofRecord =

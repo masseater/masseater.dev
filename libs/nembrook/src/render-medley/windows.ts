@@ -8,12 +8,25 @@ import type { Plan } from "./plan.ts";
 import { scoreOf, voicedOf } from "./score.ts";
 import { BLOCK, SAMPLE_RATE, TAIL_SECONDS } from "./units.ts";
 
+/** @hime5 nembrook.render-medley.windows.chunk-bars */
 const CHUNK_BARS = 4;
+
+/** @hime5 nembrook.render-medley.windows.pre-bars */
 const PRE_BARS = 2;
+
+/** @hime5 nembrook.render-medley.windows.tick-scale */
 const TICK_SCALE = 16;
+
+/** @hime5 nembrook.render-medley.windows.fade */
 export const FADE = 2048;
+
+/** @hime5 nembrook.render-medley.windows.none */
 const NONE = 0;
+
+/** @hime5 nembrook.render-medley.windows.one */
 const ONE = 1;
+
+/** @hime5 nembrook.render-medley.windows.seconds-per-minute */
 const SECONDS_PER_MINUTE = 60;
 
 export interface Window {

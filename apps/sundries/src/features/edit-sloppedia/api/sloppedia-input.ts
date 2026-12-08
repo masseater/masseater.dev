@@ -1,19 +1,43 @@
 import { Schema } from "effect";
 import type { SchemaAST } from "effect";
 
+/** @hime5 sundries.sloppedia-input.max-title */
 const MAX_TITLE = 60;
+
+/** @hime5 sundries.sloppedia-input.max-description */
 const MAX_DESCRIPTION = 120;
+
+/** @hime5 sundries.sloppedia-input.max-tags */
 const MAX_TAGS = 5;
+
+/** @hime5 sundries.sloppedia-input.max-infobox */
 const MAX_INFOBOX = 10;
 
+/** @hime5 sundries.sloppedia-input.slug */
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
+
+/** @hime5 sundries.sloppedia-input.sentence-end */
 const SENTENCE_END = /[。！？]$/u;
+
+/** @hime5 sundries.sloppedia-input.bare-url */
 const BARE_URL = /(?<!\]\()https?:\/\//u;
+
+/** @hime5 sundries.sloppedia-input.mdx-syntax */
 const MDX_SYNTAX = /[{}<]/u;
+
+/** @hime5 sundries.sloppedia-input.markdown-link */
 const MARKDOWN_LINK = /\[[^\]]*\]\(/u;
+
+/** @hime5 sundries.sloppedia-input.numeric-footnote */
 const NUMERIC_FOOTNOTE = /\[\^\d+\]/u;
+
+/** @hime5 sundries.sloppedia-input.top-heading */
 const TOP_HEADING = /^#\s/mu;
+
+/** @hime5 sundries.sloppedia-input.bold-lead */
 const BOLD_LEAD = /^\s*\*\*/u;
+
+/** @hime5 sundries.sloppedia-input.web-url */
 const WEB_URL = /^https?:\/\//u;
 
 const requires = (matches: (text: string) => boolean, message: string): SchemaAST.Filter<string> =>

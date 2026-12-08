@@ -9,7 +9,7 @@ import { categoryMeta, categoryOf, entryOf } from "#/shared/entry/index.ts";
 
 import { NOT_FOUND_HEAD } from "./site-options.ts";
 
-/** @stability experimental */
+/** @hime5 portfolio.entry-pages.entry-pages @stability experimental */
 export const entryPages: Pick<PageMap<typeof AppRoute>, "Collection" | "Entry"> = {
   Collection: page(CollectionPage, {
     props: ({ params, search }) => ({

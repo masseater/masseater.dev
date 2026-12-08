@@ -31,16 +31,31 @@ type Lettering = Readonly<{ caption: Caption; x: number; y: number }>;
 
 type Spot = "caption" | "centre" | "corner";
 
+/** @hime5 tactics-base.titles.type */
 const TYPE = { wide: 2, tall: 1, margin: 30, letter: 8 } as const;
+
+/** @hime5 tactics-base.titles.spots */
 const SPOTS = {
   caption: { wide: 22, tall: 12, rise: 0.11, lift: 10 },
   corner: { wide: { x: 16, y: 14 }, tall: { x: 7, y: 8 } },
 } as const;
+
+/** @hime5 tactics-base.titles.plate */
 const PLATE = { side: 8, top: 4, pad: 14, under: 3 } as const;
+
+/** @hime5 tactics-base.titles.bars */
 const BARS = { share: 0.11, grow: 0.15 } as const;
+
+/** @hime5 tactics-base.titles.flash */
 const FLASH = { ground: 0.06, strong: 0.7, splash: 0.05, stronger: 0.8 } as const;
+
+/** @hime5 tactics-base.titles.speed */
 const SPEED = { from: 0.3, ramp: 0.3 } as const;
+
+/** @hime5 tactics-base.titles.caption */
 const CAPTION = { from: 0.25, grow: 0.12, type: 0.37, typing: 0.4, ink: 0.25 } as const;
+
+/** @hime5 tactics-base.titles.splash */
 const SPLASH = {
   slant: 0.45,
   enter: 0.2,
@@ -52,9 +67,17 @@ const SPLASH = {
   full: 0.06,
   half: 0.12,
 } as const;
+
+/** @hime5 tactics-base.titles.hex-wipe */
 const HEX_WIPE = { x: 0.78, y: 0.72, kind: 0 } as const;
+
+/** @hime5 tactics-base.titles.half */
 const HALF = 2;
+
+/** @hime5 tactics-base.titles.on */
 const ON = 1;
+
+/** @hime5 tactics-base.titles.off */
 const OFF = 0;
 
 const scaleOf = ({ wide }: Board): number => {
@@ -246,6 +269,7 @@ const ink = (screen: Screen, reel: Reel): void => {
   put(screen, lettering, Math.min(lettering.caption.lines, typed));
 };
 
+/** @hime5 tactics-base.titles.scenes */
 const SCENES = { ground, splash, wipeout: wipeOut, ink } as const;
 
 export const drawTitles = (screen: Screen, reel: Reel): void => {

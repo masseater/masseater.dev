@@ -2,7 +2,10 @@ import { State } from "alchemy/State";
 import type { StateService } from "alchemy/State";
 import { Array as Arr, Effect, Option, Predicate } from "effect";
 
+/** @hime5 owner-stack.owner-stack.prod */
 const PROD = "prod";
+
+/** @hime5 owner-stack.owner-stack.slide-index */
 const SLIDE_INDEX = "DeckSearchIndex";
 
 export type StackRef = Readonly<{ stack: string; stage: string }>;
@@ -38,6 +41,7 @@ const stateOf = Option.match({
   onSome: (state: Effect.Effect<StateService>) => state,
 });
 
+/** @hime5 owner-stack.owner-stack.owner-stack */
 export const ownerStack: Effect.Effect<StackRef> = Effect.serviceOption(State).pipe(
   Effect.flatMap(stateOf),
   Effect.flatMap(holdersOf),

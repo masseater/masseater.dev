@@ -33,6 +33,7 @@ export interface Tuning {
   readonly seed: number;
 }
 
+/** @hime5 utsushimi.spring.spring */
 const SPRING = {
   turnBase: 150,
   smoothing: 14,

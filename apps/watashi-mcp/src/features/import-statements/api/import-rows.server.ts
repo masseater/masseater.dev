@@ -21,10 +21,13 @@ export type Prepared = Readonly<{
   request: ImportRequest;
 }>;
 
+/** @hime5 watashi-mcp.import-rows.server.columns-per-row */
 const COLUMNS_PER_ROW = 11;
 
+/** @hime5 watashi-mcp.import-rows.server.max-parameters */
 const MAX_PARAMETERS = 100;
 
+/** @hime5 watashi-mcp.import-rows.server.rows-per-insert */
 export const ROWS_PER_INSERT = Math.floor(MAX_PARAMETERS / COLUMNS_PER_ROW);
 
 export const rowOf = ({ importId, rules, request }: Prepared) => {

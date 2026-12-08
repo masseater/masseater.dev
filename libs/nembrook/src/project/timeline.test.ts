@@ -24,6 +24,7 @@ const block = (id: string, patch: Partial<Block>): Block => ({
   ...patch,
 });
 
+/** @hime5 nembrook.timeline.test.blocks */
 const BLOCKS = [
   block("b", { at: 4 }),
   block("a", {}),
@@ -32,12 +33,14 @@ const BLOCKS = [
   block("w", { layer: 1, at: 8, from: "s:x" }),
 ];
 
+/** @hime5 nembrook.timeline.test.requests */
 const REQUESTS: readonly Request[] = [
   { id: "r1", kind: "idea", text: "", state: "open", ref: "i1" },
   { id: "r2", kind: "idea", text: "", state: "done", ref: "i2" },
   { id: "r3", kind: "release", text: "", state: "open" },
 ];
 
+/** @hime5 nembrook.timeline.test.expected */
 const EXPECTED = {
   bars: 14,
   empty: 0,
@@ -48,6 +51,7 @@ const EXPECTED = {
   seamAt: 4,
 } as const;
 
+/** @hime5 nembrook.timeline.test.tempo */
 const TEMPO = { bars: 4, bpm: 120 } as const;
 
 const idsOf = (items: readonly Readonly<{ id: string }>[]): readonly string[] =>

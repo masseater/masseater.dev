@@ -1,6 +1,7 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 portfolio.arrow.variants */
 const VARIANTS = {
   back: { glyph: "←", className: "nudge-back inline-block" },
   tile: {

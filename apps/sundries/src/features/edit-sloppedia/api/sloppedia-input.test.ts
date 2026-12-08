@@ -3,6 +3,7 @@ import { describe, expect, test } from "vite-plus/test";
 
 import { ArticleInput } from "./sloppedia-input.ts";
 
+/** @hime5 sundries.sloppedia-input.test.valid */
 const VALID = {
   slug: "web-dev",
   title: "Web 開発",
@@ -12,14 +13,17 @@ const VALID = {
   infobox: [{ label: "公開", value: "2026年", href: "https://example.com" }],
 };
 
+/** @hime5 sundries.sloppedia-input.test.long-title-length */
 const LONG_TITLE_LENGTH = 61;
 
+/** @hime5 sundries.sloppedia-input.test.too-many-tags */
 const TOO_MANY_TAGS = 6;
 
 const decode = Schema.decodeUnknownResult(ArticleInput);
 
 const accepts = (input: unknown): boolean => Result.isSuccess(decode(input));
 
+/** @hime5 sundries.sloppedia-input.test.rejected */
 const rejected: readonly (readonly [string, Readonly<Record<string, unknown>>])[] = [
   ["slug に大文字がある", { slug: "Web-Dev" }],
   ["slug にアンダースコアがある", { slug: "web_dev" }],

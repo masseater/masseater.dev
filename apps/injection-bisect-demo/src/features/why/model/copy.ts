@@ -1,5 +1,6 @@
 import { PRODUCT_NAME } from "@r_masseater/injection-bisect";
 
+/** @hime5 injection-bisect-demo.why.copy.copy */
 export const COPY = {
   title: "いちばん確かな注入対策は、AI に渡さないこと",
   demo: "デモで試す",
@@ -32,6 +33,7 @@ const clean =
   },
 } as const;
 
+/** @hime5 injection-bisect-demo.why.copy.sample */
 export const SAMPLE = [
   { text: "このイヤホンは通勤用に買いました。", kind: "kept" },
   { text: "低音がしっかりしていて、通話もクリアです。", kind: "kept" },

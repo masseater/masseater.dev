@@ -1,7 +1,10 @@
 import { PERCENT, PERCENT_DIGITS, percent, percentRange, usdAmount } from "bench-summary/schema";
 import type { Interval } from "bench-summary/schema";
 
+/** @hime5 decision-bench.format.score-digits */
 const SCORE_DIGITS = 3;
+
+/** @hime5 decision-bench.format.no-change */
 const NO_CHANGE = 0;
 
 export const gap = (value: number): string => {

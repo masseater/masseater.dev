@@ -15,8 +15,13 @@ const SectionsSchema = Schema.Record(Schema.String, Schema.Boolean);
 
 export type Sections = typeof SectionsSchema.Type;
 
+/** @hime5 utsushimi.screen.half */
 const HALF = { min: 60, max: 6000 };
+
+/** @hime5 utsushimi.screen.open */
 const OPEN = "1";
+
+/** @hime5 utsushimi.screen.closed */
 const CLOSED = "0";
 
 const loadView = (keys: ModelKeys, view: Knobs<ViewKnob>): void => {
@@ -47,6 +52,7 @@ const saveExprsOpen = (open: boolean): Option.Option<string> => {
   return Storage.writeText(SHARED_KEYS.exprs, CLOSED);
 };
 
+/** @hime5 utsushimi.screen.screen */
 export const Screen = {
   loadView,
   saveView,

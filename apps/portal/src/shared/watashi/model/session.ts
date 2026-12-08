@@ -22,8 +22,10 @@ export const Sessions = Schema.Struct({ sessions: Schema.Array(Session) });
 
 export type SessionValue = typeof Session.Type;
 
+/** @hime5 portal.session.kib */
 const KIB = 1024;
 
+/** @hime5 portal.session.min-kb */
 const MIN_KB = 1;
 
 export const sizeOf = (session: SessionValue): string => {
@@ -35,6 +37,7 @@ export const sizeOf = (session: SessionValue): string => {
   return `${String(Math.max(MIN_KB, Math.round(bytes / KIB)))} KB`;
 };
 
+/** @hime5 portal.session.recent-session-limit */
 export const RECENT_SESSION_LIMIT = 100;
 
 export const placeOf = (session: SessionValue): string =>

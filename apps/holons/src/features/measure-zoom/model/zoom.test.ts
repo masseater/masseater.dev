@@ -4,17 +4,37 @@ import { describe, expect, test } from "vite-plus/test";
 import type { ReceivedInput } from "./recording.ts";
 import { expectedZoom, zoomInputsOf, zoomOf } from "./zoom.ts";
 
+/** @hime5 holons.zoom.test.full-width */
 const FULL_WIDTH = 2100;
+
+/** @hime5 holons.zoom.test.min-width */
 const MIN_WIDTH = 14;
+
+/** @hime5 holons.zoom.test.notch */
 const NOTCH = -120;
+
+/** @hime5 holons.zoom.test.notches */
 const NOTCHES = 9;
+
+/** @hime5 holons.zoom.test.nine-notches */
 const NINE_NOTCHES = 6.987;
+
+/** @hime5 holons.zoom.test.digits */
 const DIGITS = 3;
+
+/** @hime5 holons.zoom.test.double-clicks */
 const DOUBLE_CLICKS = 20;
+
+/** @hime5 holons.zoom.test.unzoomed */
 const UNZOOMED = 1;
+
+/** @hime5 holons.zoom.test.seven-times */
 const SEVEN_TIMES = 7;
+
+/** @hime5 holons.zoom.test.still */
 const STILL = 0;
 
+/** @hime5 holons.zoom.test.wheel */
 const wheel = { kind: "wheel", deltaY: NOTCH, ctrlKey: false } as const;
 
 const received = (type: string, target: string, deltaY: number): ReceivedInput => ({

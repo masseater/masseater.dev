@@ -32,6 +32,7 @@ export const personal =
   ({ PERSONAL }: UpstreamBindings): Promise<Response> =>
     PERSONAL.fetch(`${PERSONAL_ORIGIN}${path}`);
 
+/** @hime5 portal.bindings.server.upstreams-layer */
 export const upstreamsLayer: Layer.Layer<Upstreams> = Layer.sync(
   Upstreams,
   (): UpstreamBindings => env,

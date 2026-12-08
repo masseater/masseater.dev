@@ -6,11 +6,22 @@ import type { Kuraku } from "./kuraku.ts";
 import { CUES, SECTIONS } from "./score.ts";
 import { windowsOf } from "./shared.ts";
 
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.automation.steps-per-bar */
 const STEPS_PER_BAR = 16;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.automation.one */
 const ONE = 1;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.automation.first */
 const FIRST = 0;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.automation.silent */
 const SILENT = 0;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.automation.open-cutoff */
 const OPEN_CUTOFF = 2e4;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.automation.lanes */
 const LANES = {
   master: { low: 300, high: 2e4, log: 1, unit: "Hz" },
   drums: { low: 2500, high: 2e4, log: 1, unit: "Hz" },

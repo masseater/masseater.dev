@@ -9,6 +9,7 @@ import {
 } from "effect";
 
 import type { Aggregate } from "#/shared/life-record/model/life-body.ts";
+import { AGGREGATE } from "#/shared/life-record/model/life-body.ts";
 
 export type StatEvent = Readonly<{
   kind: string;
@@ -39,14 +40,19 @@ export type DailyInput = Readonly<{
   events: readonly StatEvent[];
 }>;
 
+/** @hime5 watashi-mcp.life-daily.count-prefix */
 const COUNT_PREFIX = "count:";
 
+/** @hime5 watashi-mcp.life-daily.days-prefix */
 const DAYS_PREFIX = "days:";
 
+/** @hime5 watashi-mcp.life-daily.zero */
 const ZERO = 0;
 
+/** @hime5 watashi-mcp.life-daily.present */
 const PRESENT = 1;
 
+/** @hime5 watashi-mcp.life-daily.default-aggregate */
 export const DEFAULT_AGGREGATE: Aggregate = "sum";
 
 export const parseSpec = (spec: string): MetricSpec => {
@@ -172,8 +178,8 @@ export const summarize =
       total,
       ...field("perLoggedDay", ratio(total, daysLogged)),
       ...field("perCalendarDay", ratio(total, Arr.length(days))),
-      ...field("min", combine("min", values)),
-      ...field("max", combine("max", values)),
+      ...field("min", combine(AGGREGATE.min, values)),
+      ...field("max", combine(AGGREGATE.max, values)),
       daysLogged,
     };
   };

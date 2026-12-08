@@ -10,6 +10,7 @@ import { YEN } from "#/shared/money/index.ts";
 import type { BalanceSheetValue } from "#/shared/money/index.ts";
 import { Section } from "#/shared/ui/index.ts";
 
+/** @hime5 portal.sheet-card.text */
 const TEXT = {
   title: "貸借対照表",
   empty: "残高の記録がありません",
@@ -17,17 +18,40 @@ const TEXT = {
   liabilities: "負債・純資産",
 } as const;
 
+/** @hime5 portal.sheet-card.width */
 const WIDTH = 480;
+
+/** @hime5 portal.sheet-card.height */
 const HEIGHT = 320;
+
+/** @hime5 portal.sheet-card.header */
 const HEADER = 28;
+
+/** @hime5 portal.sheet-card.gap */
 const GAP = 16;
+
+/** @hime5 portal.sheet-card.half */
 const HALF = 2;
+
+/** @hime5 portal.sheet-card.one-line */
 const ONE_LINE = 20;
+
+/** @hime5 portal.sheet-card.two-lines */
 const TWO_LINES = 40;
+
+/** @hime5 portal.sheet-card.line */
 const LINE = 8;
+
+/** @hime5 portal.sheet-card.dash */
 const DASH = "6 4";
+
+/** @hime5 portal.sheet-card.stroke-width */
 const STROKE_WIDTH = 2;
+
+/** @hime5 portal.sheet-card.none */
 const NONE = 0;
+
+/** @hime5 portal.sheet-card.column */
 const COLUMN = (WIDTH - GAP) / HALF;
 
 type PlacedBlock = Readonly<{ block: SheetBlock; series: SheetSeries; y: number; height: number }>;

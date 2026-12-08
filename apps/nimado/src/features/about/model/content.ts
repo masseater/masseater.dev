@@ -16,11 +16,13 @@ export interface AboutSection {
   readonly paragraphs: readonly (readonly Segment[])[];
 }
 
+/** @hime5 nimado.content.text */
 export const TEXT = {
   title: "nimado について",
   back: "ランキング",
 } as const;
 
+/** @hime5 nimado.content.sections */
 export const SECTIONS: readonly AboutSection[] = [
   {
     title: "データ",

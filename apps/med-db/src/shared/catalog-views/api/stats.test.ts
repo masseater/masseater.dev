@@ -11,8 +11,10 @@ import {
 import { rankSongs } from "./ranking.server.ts";
 import { getStats } from "./stats.server.ts";
 
+/** @hime5 med-db.stats.test.every-song */
 const EVERY_SONG = 10;
 
+/** @hime5 med-db.stats.test.long-later */
 const LONG_LATER = 3;
 
 const withoutLongLater = withFiles({

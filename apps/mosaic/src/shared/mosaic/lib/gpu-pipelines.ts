@@ -3,15 +3,34 @@ import { Number as Num } from "effect";
 import type { Gpu } from "./gpu-device.ts";
 import { SHADER } from "./gpu-shader.ts";
 
+/** @hime5 mosaic.gpu-pipelines.slot-bytes */
 export const SLOT_BYTES = 256;
+
+/** @hime5 mosaic.gpu-pipelines.max-draws */
 export const MAX_DRAWS = 1024;
+
+/** @hime5 mosaic.gpu-pipelines.frame-bytes */
 const FRAME_BYTES = 64;
+
+/** @hime5 mosaic.gpu-pipelines.frame-binding */
 const FRAME_BINDING = 0;
+
+/** @hime5 mosaic.gpu-pipelines.sampler-binding */
 const SAMPLER_BINDING = 1;
+
+/** @hime5 mosaic.gpu-pipelines.cells-binding */
 const CELLS_BINDING = 2;
+
+/** @hime5 mosaic.gpu-pipelines.draw-binding */
 const DRAW_BINDING = 0;
+
+/** @hime5 mosaic.gpu-pipelines.source-binding */
 const SOURCE_BINDING = 1;
+
+/** @hime5 mosaic.gpu-pipelines.start */
 const START = 0;
+
+/** @hime5 mosaic.gpu-pipelines.blend */
 const BLEND: GPUBlendState = {
   color: { srcFactor: "one", dstFactor: "one-minus-src-alpha" },
   alpha: { srcFactor: "one", dstFactor: "one-minus-src-alpha" },

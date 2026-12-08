@@ -4,6 +4,7 @@ import { expect, test } from "vite-plus/test";
 
 import { WikiLink } from "./wiki-link.ts";
 
+/** @hime5 sloppedia.wiki-link.test.label */
 const LABEL = "文言";
 
 const rendered = (props: Readonly<{ slug: string; hash?: string }>): Effect.Effect<string> => {

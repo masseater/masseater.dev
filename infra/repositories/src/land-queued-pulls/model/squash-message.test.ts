@@ -3,9 +3,16 @@ import { expect, test } from "vite-plus/test";
 
 import { squashBody } from "./squash-message.ts";
 
+/** @hime5 repositories.squash-message.test.subject-width */
 const SUBJECT_WIDTH = 80;
+
+/** @hime5 repositories.squash-message.test.none */
 const NONE = 0;
+
+/** @hime5 repositories.squash-message.test.once */
 const ONCE = 1;
+
+/** @hime5 repositories.squash-message.test.long-subject */
 const LONG_SUBJECT = `fix(verify): ${pipe("あ", Str.repeat(SUBJECT_WIDTH))}`;
 
 const linesStarting = (body: string, prefix: string): number =>

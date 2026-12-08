@@ -3,12 +3,22 @@ import type { BrowserContext, Route } from "playwright";
 
 import { inBrowser } from "#/browser.ts";
 
+/** @hime5 monkey-test.serve-directory.served-origin */
 export const SERVED_ORIGIN = "https://served.monkey.test";
 
+/** @hime5 monkey-test.serve-directory.not-found */
 const NOT_FOUND = 404;
+
+/** @hime5 monkey-test.serve-directory.ok */
 const OK = 200;
+
+/** @hime5 monkey-test.serve-directory.index */
 const INDEX = "index.html";
+
+/** @hime5 monkey-test.serve-directory.plain */
 const PLAIN = "text/plain";
+
+/** @hime5 monkey-test.serve-directory.types */
 const TYPES: Readonly<Record<string, string>> = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",

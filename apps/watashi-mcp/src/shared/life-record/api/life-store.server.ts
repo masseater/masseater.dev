@@ -35,10 +35,13 @@ export type CappedScan = Readonly<{ entries: readonly LifeEntry[]; limited: Body
 
 export type IdKey = Readonly<{ record: LifeRecordName; id: number }>;
 
+/** @hime5 watashi-mcp.life-store.server.scan-limit */
 export const SCAN_LIMIT = 5000;
 
+/** @hime5 watashi-mcp.life-store.server.one-row */
 const ONE_ROW = 1;
 
+/** @hime5 watashi-mcp.life-store.server.no-offset */
 const NO_OFFSET = 0;
 
 const decodeBody = Schema.decodeUnknownEffect(
@@ -54,6 +57,7 @@ const entryOf = (row: LifeRow): Effect.Effect<LifeEntry> =>
 const entriesOf = (rows: readonly LifeRow[]): Effect.Effect<readonly LifeEntry[]> =>
   Effect.forEach(rows, entryOf, { concurrency: 1 });
 
+/** @hime5 watashi-mcp.life-store.server.not-retracted */
 const notRetracted = eq(lifeRecord.retractedAt, NOT_RETRACTED);
 
 const endsAfter = (from: string): SQL | undefined =>

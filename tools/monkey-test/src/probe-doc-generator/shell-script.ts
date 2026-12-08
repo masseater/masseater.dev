@@ -1,3 +1,4 @@
+/** @hime5 monkey-test.shell-script.navigation-script */
 export const navigationScript = `(() => {
   const side = document.querySelector(".side");
   if (!side) return [];
@@ -8,6 +9,7 @@ export const navigationScript = `(() => {
   return problems;
 })()`;
 
+/** @hime5 monkey-test.shell-script.dialog-script */
 export const dialogScript = `(() => {
   const dialog = document.querySelector("dialog[open]");
   if (!dialog) return ["the search dialog did not open"];
@@ -18,5 +20,8 @@ export const dialogScript = `(() => {
   return problems;
 })()`;
 
+/** @hime5 monkey-test.shell-script.search-query-length */
 export const SEARCH_QUERY_LENGTH = 3000;
+
+/** @hime5 monkey-test.shell-script.narrow-limit */
 export const NARROW_LIMIT = 820;

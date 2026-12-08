@@ -29,4 +29,5 @@ const read = (values: Float32Array, index: number): number => values[index] ?? Z
 
 const at = (values: readonly number[], index: number): number => values[index] ?? ZERO;
 
+/** @hime5 utsushimi.vec.values */
 export const Values = { read, at };

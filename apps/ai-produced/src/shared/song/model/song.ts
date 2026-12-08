@@ -17,6 +17,7 @@ export type Song = Work &
     thumbnail: string;
   }>;
 
+/** @hime5 ai-produced.song.thumbnail */
 export const THUMBNAIL = { width: 1600, height: 900 } as const;
 
 export const factsOf = ({ style, tempo, length, key }: Work): readonly string[] => [

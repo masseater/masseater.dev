@@ -6,8 +6,13 @@ import type { MidiTrack, Timing } from "#/render-medley/midi.ts";
 import type { Plan } from "#/render-medley/plan.ts";
 import { SYNC } from "#/render-medley/voices.ts";
 
+/** @hime5 nembrook.build-midi.format */
 const FORMAT = 1;
+
+/** @hime5 nembrook.build-midi.sync-release */
 const SYNC_RELEASE = 1;
+
+/** @hime5 nembrook.build-midi.setup-tick */
 const SETUP_TICK = 0;
 
 const writeTrack = (builder: MIDIBuilder, track: MidiTrack, index: number): void => {

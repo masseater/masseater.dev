@@ -8,6 +8,7 @@ export type VoiceRoom = Readonly<{
   afk: boolean;
 }>;
 
+/** @hime5 three-twelve.voice-room.nobody */
 const NOBODY = 0;
 
 const byListeners = Order.mapInput(Order.Number, (room: VoiceRoom) => room.listeners);

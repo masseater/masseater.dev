@@ -33,6 +33,7 @@ export type Shot = Readonly<{ subject: Subject; cut: Cut }>;
 
 type Rig = Readonly<{ target: Vector3; distance: number; side: number; floor: number }>;
 
+/** @hime5 tactics-base.cut.offsets */
 const OFFSETS = {
   unit: [
     { by: 0 },
@@ -46,25 +47,47 @@ const OFFSETS = {
   ],
   facility: [{ by: 28 }, { by: -28 }, { by: 55 }, { by: -55 }, { by: 0 }, { by: 85 }, { by: -85 }],
 } as const;
+
+/** @hime5 tactics-base.cut.cost */
 const COST = {
   unit: { blocker: 3, turn: 50 },
   facility: { blocker: 0.2, turn: 15 },
   raise: 8,
 } as const;
+
+/** @hime5 tactics-base.cut.facility */
 const FACILITY = { aim: 0.5, back: 3, fill: 1.2, half: 16, floor: 0.18 } as const;
+
+/** @hime5 tactics-base.cut.unit */
 const UNIT = {
   aim: 0.6,
   floor: 0.25,
   wide: { aside: 0.7, back: 2.7, side: -0.9 },
   tall: { aside: 0, back: 3.4, side: -0.5 },
 } as const;
+
+/** @hime5 tactics-base.cut.samples */
 const SAMPLES = { last: 8, parts: 10, clear: 0.15 } as const;
+
+/** @hime5 tactics-base.cut.lens */
 const LENS = { fov: 32, near: 0.2, far: 950 } as const;
+
+/** @hime5 tactics-base.cut.fog */
 const FOG = { near: 26, far: 150, strength: 0.8 } as const;
+
+/** @hime5 tactics-base.cut.ahead */
 const AHEAD = 0.5;
+
+/** @hime5 tactics-base.cut.pair */
 const PAIR = 2;
+
+/** @hime5 tactics-base.cut.whole */
 const WHOLE = 1;
+
+/** @hime5 tactics-base.cut.level */
 const LEVEL = 0;
+
+/** @hime5 tactics-base.cut.square */
 const SQUARE = 1;
 
 const unitRig = ({ at, height }: Subject, right: Vector3, aspect: number): Rig => {

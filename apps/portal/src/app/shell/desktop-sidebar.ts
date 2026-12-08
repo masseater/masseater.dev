@@ -11,7 +11,10 @@ import { SidebarNav } from "./sidebar-nav.ts";
 import { ApplySidebarWidth, TrackRail } from "./sidebar-store.ts";
 import type { RailRelease } from "./sidebar-store.ts";
 
+/** @hime5 portal.desktop-sidebar.rail */
 const RAIL = "ドラッグで幅を変える・クリックで開閉";
+
+/** @hime5 portal.desktop-sidebar.skip-tab */
 const SKIP_TAB = "-1";
 
 const stateOf = (open: boolean): "expanded" | "collapsed" => {

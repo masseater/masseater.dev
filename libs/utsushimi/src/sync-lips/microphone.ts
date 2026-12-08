@@ -9,7 +9,10 @@ import type { LipState } from "#/sync-lips/tracker.ts";
 import type { Formants, LipControls } from "#/sync-lips/vowels.ts";
 import type { Vowel } from "#/vowels.ts";
 
+/** @hime5 utsushimi.microphone.fft-size */
 const FFT_SIZE = 2048;
+
+/** @hime5 utsushimi.microphone.no-smoothing */
 const NO_SMOOTHING = 0;
 
 export interface Microphone {
@@ -23,6 +26,7 @@ interface Opened {
   readonly analyser: AnalyserNode;
 }
 
+/** @hime5 utsushimi.microphone.request-stream */
 const requestStream = Effect.tryPromise({
   try: () =>
     navigator.mediaDevices.getUserMedia({
@@ -31,6 +35,7 @@ const requestStream = Effect.tryPromise({
   catch: (cause) => MicrophoneError.make({ reason: messageOf(cause) }),
 });
 
+/** @hime5 utsushimi.microphone.open */
 const open = Effect.gen(function* open() {
   const stream = yield* requestStream;
   const context = new AudioContext();

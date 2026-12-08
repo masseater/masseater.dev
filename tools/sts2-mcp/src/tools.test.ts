@@ -30,15 +30,28 @@ const decodeResult = Schema.decodeEffect(
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
+/** @hime5 sts2-mcp.tools.test.data-line */
 const DATA_LINE = /^data: (?<json>.+)$/mu;
 
+/** @hime5 sts2-mcp.tools.test.host-port */
 const HOST_PORT = 47_100;
+
+/** @hime5 sts2-mcp.tools.test.second-port */
 const SECOND_PORT = 47_101;
+
+/** @hime5 sts2-mcp.tools.test.one-instance */
 const ONE_INSTANCE = 1;
+
+/** @hime5 sts2-mcp.tools.test.two-instances */
 const TWO_INSTANCES = 2;
+
+/** @hime5 sts2-mcp.tools.test.failed */
 const FAILED = 1;
+
+/** @hime5 sts2-mcp.tools.test.play-first-card */
 const PLAY_FIRST_CARD = { _tag: "play_card", card: 0, target: 2 } as const;
 
+/** @hime5 sts2-mcp.tools.test.settling */
 const SETTLING = [
   gameState({ busy: true, frame: 1 }),
   gameState({ scene: "NCombat", frame: 2 }),
@@ -121,6 +134,7 @@ it.live("sts2_act は操作を送り、画面が落ち着くまで待ってか�
   }),
 );
 
+/** @hime5 sts2-mcp.tools.test.not-built */
 const NOT_BUILT = 'INSTALLED={"sha":"abc","mods":["Sample"]}\nWANTED=abc';
 
 const guestFor =
@@ -132,6 +146,7 @@ const guestFor =
     return rest;
   };
 
+/** @hime5 sts2-mcp.tools.test.launched */
 const LAUNCHED: Output = { exitCode: 0, output: "launched" };
 
 it.live("sts2_start はビルド済みと同じ ref と mod なら作り直さずに起動し、インスタンスを返す", () =>

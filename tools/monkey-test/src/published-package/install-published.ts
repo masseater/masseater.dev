@@ -4,7 +4,10 @@ import { passedEnv } from "#/process-env.ts";
 import type { PublishedBin } from "#/published-package/bins.ts";
 import { runProcess } from "#/run-process.ts";
 
+/** @hime5 monkey-test.install-published.install-minutes */
 const INSTALL_MINUTES = 10;
+
+/** @hime5 monkey-test.install-published.success */
 const SUCCESS = 0;
 
 export type Installed = Readonly<{

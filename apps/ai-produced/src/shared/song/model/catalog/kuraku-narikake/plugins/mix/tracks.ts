@@ -9,6 +9,7 @@ import { kurakuOf } from "./kuraku.ts";
 import { MIX } from "./score.ts";
 import { trackOf } from "./track.ts";
 
+/** @hime5 ai-produced.tracks.track-share */
 const TRACK_SHARE = 0.84;
 
 export interface Tracking {
@@ -16,11 +17,13 @@ export interface Tracking {
   readonly held: Held;
 }
 
+/** @hime5 ai-produced.tracks.names */
 const NAMES = pipe(
   MIX.tracks,
   Arr.map(({ name }) => name),
 );
 
+/** @hime5 ai-produced.tracks.drums */
 const DRUMS = new Set(
   pipe(
     MIX.tracks,

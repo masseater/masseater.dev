@@ -1,3 +1,4 @@
+/** @hime5 ocr-decide.measurements.copy.copy */
 export const COPY = {
   title: "20 枚で比べた結果",
   way: "読み方",

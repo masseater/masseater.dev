@@ -5,16 +5,37 @@ import type { Core, Smoothing } from "./core-state.ts";
 import { positionOf } from "./core-state.ts";
 import { MASTERING } from "./mastering.ts";
 
+/** @hime5 ai-produced.core-bands.one */
 const ONE = 1;
+
+/** @hime5 ai-produced.core-bands.two */
 const TWO = 2;
+
+/** @hime5 ai-produced.core-bands.decibels */
 const DECIBELS = 20;
+
+/** @hime5 ai-produced.core-bands.floor */
 const FLOOR = 1e-9;
+
+/** @hime5 ai-produced.core-bands.silent */
 const SILENT = 0;
+
+/** @hime5 ai-produced.core-bands.first */
 const FIRST = 0;
+
+/** @hime5 ai-produced.core-bands.envelope */
 const ENVELOPE = 2;
+
+/** @hime5 ai-produced.core-bands.low */
 const LOW = 0;
+
+/** @hime5 ai-produced.core-bands.mid */
 const MID = 1;
+
+/** @hime5 ai-produced.core-bands.high */
 const HIGH = 2;
+
+/** @hime5 ai-produced.core-bands.bands */
 const BANDS = [LOW, MID, HIGH] as const;
 
 type Band = (typeof MASTERING.bands)[number];

@@ -39,6 +39,7 @@ export const backgroundWorkers = Effect.fn("backgroundWorkers")(function* backgr
   });
 });
 
+/** @hime5 watashi-mcp.alchemy.workers.mcp-access */
 export const mcpAccess = ownerMcpAccess({
   id: "McpAccess",
   name: `${PREFIX}access`,

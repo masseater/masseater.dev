@@ -10,8 +10,10 @@ import { TimelinePageDef } from "./definition.ts";
 import { PROTOTYPE, Selection, TimelinePageEvents, seamPlayId } from "./messages.ts";
 import { crossingOf, memoOf, noteWrites, prototypeText } from "./seams.ts";
 
+/** @hime5 nembrook.seam-updates.start */
 const START = 0;
 
+/** @hime5 nembrook.seam-updates.around */
 const AROUND = 2;
 
 const clickedJoin = TimelinePageDef.update("ClickedJoin", (step, { id }) =>
@@ -67,7 +69,7 @@ const clickedAskSeam = TimelinePageDef.update("ClickedAskSeam", (step, { id }) =
   return step.run(request);
 });
 
-/** @stability experimental */
+/** @hime5 nembrook.seam-updates.seam-updates @stability experimental */
 export const seamUpdates = {
   ClickedJoin: clickedJoin,
   ClickedJoinKind: clickedJoinKind,

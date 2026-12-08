@@ -3,6 +3,7 @@ import { Effect } from "effect";
 
 import { SessionsDb, sessionsDbOf } from "./session-store.ts";
 
+/** @hime5 kikite.sessions.test.support.test-d1 */
 const testD1 = makeD1({
   migrations: new URL("../../../../migrations/", import.meta.url).href,
   tables: ["sessions"],
@@ -10,6 +11,7 @@ const testD1 = makeD1({
 
 export const { resetDatabase } = testD1;
 
+/** @hime5 kikite.sessions.test.support.sessions-db */
 const sessionsDb = testD1.database.pipe(Effect.map(sessionsDbOf));
 
 export const withSessions = <Success, Failure>(

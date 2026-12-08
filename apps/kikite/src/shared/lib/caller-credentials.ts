@@ -1,5 +1,6 @@
 import { Record as Rec, String as Str, pipe } from "effect";
 
+/** @hime5 kikite.caller-credentials.credentials */
 const CREDENTIALS: ReadonlySet<string> = new Set(["authorization", "cookie"]);
 
 const isCredential = (name: string): boolean =>

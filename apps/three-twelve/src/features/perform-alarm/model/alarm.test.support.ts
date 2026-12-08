@@ -15,12 +15,19 @@ export type Scene = Readonly<{
   plays: () => number;
 }>;
 
+/** @hime5 three-twelve.alarm.test.support.exit-ok */
 const EXIT_OK = 0;
+
+/** @hime5 three-twelve.alarm.test.support.no-plays */
 const NO_PLAYS = 0;
+
+/** @hime5 three-twelve.alarm.test.support.pid */
 const PID = 1;
 
+/** @hime5 three-twelve.alarm.test.support.outcomes */
 export const OUTCOMES = [{ status: "empty", guildId: "1", guildName: "作業鯖" }] as const;
 
+/** @hime5 three-twelve.alarm.test.support.encoder */
 const encoder = new TextEncoder();
 
 const encodeOutcomes = Schema.encodeEffect(Schema.fromJsonString(Outcomes));
@@ -110,6 +117,7 @@ export const sceneWithBrokenContainer = (startAt: number): Scene => {
   };
 };
 
+/** @hime5 three-twelve.alarm.test.support.audio */
 export const audio: AudioBucket = { get: () => Promise.resolve({ body: new ReadableStream() }) };
 
 export const audioRejecting = (reason: string): AudioBucket => ({

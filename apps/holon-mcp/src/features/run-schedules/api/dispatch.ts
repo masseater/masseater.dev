@@ -8,8 +8,13 @@ import { SCHEDULES } from "#/shared/config/index.ts";
 import { cronOf, requestOf } from "./schedules.ts";
 import type { Schedule } from "./schedules.ts";
 
+/** @hime5 holon-mcp.dispatch.lookback-minutes */
 const LOOKBACK_MINUTES = 10;
+
+/** @hime5 holon-mcp.dispatch.lookback */
 const LOOKBACK = Duration.toMillis(Duration.minutes(LOOKBACK_MINUTES));
+
+/** @hime5 holon-mcp.dispatch.sender */
 const SENDER = "schedule";
 
 type Window = Readonly<{ from: number; until: number }>;
@@ -35,6 +40,7 @@ const slotRequestsOf =
     );
   };
 
+/** @hime5 holon-mcp.dispatch.dispatch-schedules */
 export const dispatchSchedules: Effect.Effect<Dispatched, UpstreamFailed, Services> = Effect.gen(
   function* dispatchSchedules() {
     const now = yield* Clock.currentTimeMillis;

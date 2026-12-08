@@ -11,8 +11,13 @@ export type ParsedDraft = Readonly<{
   error: Option.Option<string>;
 }>;
 
+/** @hime5 kikite.draft.labels */
 const LABELS = [STRATEGY_LABEL, REASON_LABEL, QUESTION_LABEL, ERROR_LABEL] as const;
+
+/** @hime5 kikite.draft.body-group */
 const BODY_GROUP = 1;
+
+/** @hime5 kikite.draft.start */
 const START = 0;
 
 const sectionPattern = (label: string): RegExp =>

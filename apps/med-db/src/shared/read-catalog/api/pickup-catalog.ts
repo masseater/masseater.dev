@@ -5,8 +5,10 @@ import { PICKUP_SIZE, PickupJson } from "#/shared/catalog-views/index.ts";
 import type { Pickup } from "#/shared/catalog-views/index.ts";
 import { PUBLISHED } from "#/shared/read-catalog/model/freshness.ts";
 
+/** @hime5 med-db.pickup-catalog.medley */
 const MEDLEY = "medley";
 
+/** @hime5 med-db.pickup-catalog.drawn */
 const drawn: Effect.Effect<Pickup> = Effect.promise(() => import("virtual:med-db/videos")).pipe(
   Effect.map(({ data: videos }) =>
     pipe(

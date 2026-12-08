@@ -33,7 +33,7 @@ export type ListNext<Queries> = Component.Step<ListState, ListMsg, never, Search
 /** @stability experimental */
 export const listInit = (): ListState => ({ shown: REVEAL_STEP });
 
-/** @stability experimental */
+/** @hime5 med-db.list-update.list-update @stability experimental */
 export const listUpdate = {
   ReachedEnd: <Queries>(step: ListStep<Queries>): ListNext<Queries> =>
     step.evolve({ shown: revealMore }),

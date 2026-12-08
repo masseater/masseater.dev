@@ -19,8 +19,10 @@ import { ModelName } from "#/shared/benchmark/index.ts";
 import { LABEL_ID, directionOf, sortRows } from "#/shared/sort-table/model/sorting.ts";
 import type { SortState, SortDirection, TableColumn } from "#/shared/sort-table/model/sorting.ts";
 
+/** @hime5 decision-bench.sortable-table.aria-sort */
 const ARIA_SORT = { asc: "ascending", desc: "descending", none: "none" } as const;
 
+/** @hime5 decision-bench.sortable-table.icons */
 const ICONS = { asc: ArrowUp, desc: ArrowDown, none: ArrowUpDown } as const;
 
 /** @stability experimental */

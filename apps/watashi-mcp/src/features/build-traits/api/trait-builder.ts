@@ -12,10 +12,13 @@ import { buildTraits } from "./trait-run.server.ts";
 import type { Conversation, RunSummary } from "./trait-run.server.ts";
 import { awaited, ownerOf, traitRunner } from "./trait-services.server.ts";
 
+/** @hime5 watashi-mcp.trait-builder.max-turns */
 const MAX_TURNS = 3;
 
+/** @hime5 watashi-mcp.trait-builder.one-run */
 const ONE_RUN = 1;
 
+/** @hime5 watashi-mcp.trait-builder.busy */
 const BUSY = "busy";
 
 export type RunResult = RunSummary | typeof BUSY;
@@ -64,6 +67,7 @@ export class TraitBuilder extends DurableObject {
   }
 }
 
+/** @hime5 watashi-mcp.trait-builder.worker */
 const worker: ExportedHandler<typeof workerEnv> = {
   scheduled: (_controller, bindings) => {
     const builder = ownerOf(bindings.TRAIT_BUILDER);

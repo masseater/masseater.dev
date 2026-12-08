@@ -18,6 +18,7 @@ const day = (text: string): typeof DayViews.Type =>
     Option.getOrElse(() => []),
   );
 
+/** @hime5 nimado.ranking.test.rows */
 const rows = pipe(
   decodeTable(`[
   [1, "A", "P1", "Original", "2010-01-01", 500000, 100000],

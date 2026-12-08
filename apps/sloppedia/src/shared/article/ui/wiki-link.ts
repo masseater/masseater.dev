@@ -8,6 +8,7 @@ import { BASE_PATH } from "#/shared/config/index.ts";
 /** @stability experimental */
 export type WikiLinkProps = Readonly<{ slug: string; hash?: string; children?: Child }>;
 
+/** @hime5 sloppedia.wiki-link.missing */
 const MISSING = "未作成の記事";
 
 /** @stability experimental */

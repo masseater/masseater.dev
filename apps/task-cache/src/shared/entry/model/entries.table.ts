@@ -1,5 +1,6 @@
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
+/** @hime5 task-cache.entries.table.entries */
 export const entries = sqliteTable(
   "entries",
   {
@@ -14,6 +15,7 @@ export const entries = sqliteTable(
   (table) => [index("entries_namespace_key_idx").on(table.namespace, table.key, table.id)],
 );
 
+/** @hime5 task-cache.entries.table.public-namespaces */
 export const publicNamespaces = sqliteTable("public_namespaces", {
   name: text("name").primaryKey(),
 });

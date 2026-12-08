@@ -3,6 +3,7 @@ import { expect, test } from "vite-plus/test";
 
 import { ogImageMeta, ogImageTags } from "./head.ts";
 
+/** @hime5 og-card.head.test.image */
 const IMAGE = { siteUrl: "https://example.test/site", alt: "Example" } as const;
 
 test("サイトの URL の下にある画像の絶対 URL と寸法を og:image に載せる", () => {

@@ -8,6 +8,7 @@ import type { Scene } from "./scene.ts";
 import { settle } from "./scene.ts";
 import type { Sprites } from "./sprites.ts";
 
+/** @hime5 mosaic.loop.reduced-motion */
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 const prefersReducedMotion = (): boolean => globalThis.matchMedia(REDUCED_MOTION).matches;

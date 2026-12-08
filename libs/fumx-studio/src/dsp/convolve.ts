@@ -1,13 +1,28 @@
 import { fft } from "./fft.ts";
 import type { Spectrum } from "./fft.ts";
 
+/** @hime5 fumx-studio.convolve.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.convolve.two */
 const TWO = 2;
+
+/** @hime5 fumx-studio.convolve.first */
 const FIRST = 0;
+
+/** @hime5 fumx-studio.convolve.step */
 const STEP = 1;
+
+/** @hime5 fumx-studio.convolve.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.convolve.long-factor */
 const LONG_FACTOR = 4;
+
+/** @hime5 fumx-studio.convolve.short-factor */
 const SHORT_FACTOR = 2;
+
+/** @hime5 fumx-studio.convolve.largest */
 const LARGEST = 524_288;
 
 const forward = fft(false);

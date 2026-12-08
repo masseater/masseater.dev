@@ -10,10 +10,13 @@ import { lifeRecall, routeLifeRead, writeLife } from "#/features/record-life/ind
 
 import { resetDatabase, provided } from "./d1.test.support.ts";
 
+/** @hime5 watashi-mcp.mcp.memory-store.test.writer */
 const writer = { actor: "test" };
 
+/** @hime5 watashi-mcp.mcp.memory-store.test.night */
 const NIGHT = "2026-11-08";
 
+/** @hime5 watashi-mcp.mcp.memory-store.test.night-memory */
 const night = {
   record: "life_event",
   source: "said",
@@ -25,8 +28,10 @@ const night = {
   values: { drinks: 5 },
 } as const;
 
+/** @hime5 watashi-mcp.mcp.memory-store.test.write-night */
 const writeNight = resetDatabase.pipe(Effect.andThen(writeLife(writer)([night])));
 
+/** @hime5 watashi-mcp.mcp.memory-store.test.book */
 const book = { record: "media_item", source: "said", mediaType: "book", title: "三体" } as const;
 
 it.effect("語彙・振り返りの材料・概要を返す", () =>
@@ -54,6 +59,7 @@ it.effect("語彙・振り返りの材料・概要を返す", () =>
   ),
 );
 
+/** @hime5 watashi-mcp.mcp.memory-store.test.bicycle */
 const bicycle = { project: "assistant", name: "bicycle" } as const;
 
 it.effect("作業メモは無ければ作り、あれば渡した項目だけを置き換える", () =>
@@ -76,8 +82,10 @@ it.effect("作業メモは無ければ作り、あれば渡した項目だけを
   ),
 );
 
+/** @hime5 watashi-mcp.mcp.memory-store.test.week */
 const week = { project: "個人PJ", name: "weekly-2026-11-16" } as const;
 
+/** @hime5 watashi-mcp.mcp.memory-store.test.week-view */
 const weekView = [
   { type: "Headline", text: "監査をまとめた週" },
   { type: "Point", theme: "CI", text: "マージキューを通るようになった", days: "水" },
@@ -137,6 +145,7 @@ it.effect("人生の記録と作業メモを store で分けて返す", () =>
   ),
 );
 
+/** @hime5 watashi-mcp.mcp.memory-store.test.long-term */
 const LONG_TERM = "あいうえおかきくけこさしすせそたちつてとなにぬねの";
 
 it.effect("LIKE のパターン長の上限を超える検索語でも、先頭部分で探して失敗しない", () =>
@@ -159,6 +168,7 @@ it.effect("LIKE のパターン長の上限を超える検索語でも、先頭�
 const memo = (name: string, description: string, content: string) =>
   ({ project: "assistant", name, description, content }) as const;
 
+/** @hime5 watashi-mcp.mcp.memory-store.test.write-wildcards */
 const writeWildcards = Effect.gen(function* writesWildcards() {
   yield* resetDatabase;
   yield* Effect.forEach(

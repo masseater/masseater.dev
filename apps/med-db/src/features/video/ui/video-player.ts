@@ -4,8 +4,10 @@ import type { Html } from "effect/ui/html";
 
 import { VideoThumbnail, embedUrl } from "#/shared/video/index.ts";
 
+/** @hime5 med-db.video-player.play */
 const PLAY = "再生";
 
+/** @hime5 med-db.video-player.autoplay */
 const AUTOPLAY = "autoplay=1";
 
 /** @stability experimental */

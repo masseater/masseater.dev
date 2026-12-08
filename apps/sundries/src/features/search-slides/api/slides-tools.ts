@@ -7,12 +7,23 @@ import { runTool } from "#/shared/api/index.ts";
 
 import { DEFAULT_SLIDE_LIMIT, DeckInput, SlideSearchInput } from "./slides-input.ts";
 
+/** @hime5 sundries.slides-tools.embedding-model */
 const EMBEDDING_MODEL = "@cf/qwen/qwen3-embedding-0.6b";
+
+/** @hime5 sundries.slides-tools.query-instruction */
 const QUERY_INSTRUCTION =
   "Given a search query written in Japanese or English, retrieve presentation slides that answer the query";
+
+/** @hime5 sundries.slides-tools.slides-url */
 const SLIDES_URL = "https://personal.masseater.dev/decks";
+
+/** @hime5 sundries.slides-tools.first-page */
 const FIRST_PAGE = 1;
+
+/** @hime5 sundries.slides-tools.no-pages */
 const NO_PAGES = 0;
+
+/** @hime5 sundries.slides-tools.get-by-ids-limit */
 const GET_BY_IDS_LIMIT = 20;
 
 const SlideMetadata = Schema.Struct({
@@ -31,9 +42,13 @@ const SlideOutput = Schema.Struct({
   score: Schema.optionalKey(Schema.Finite),
 });
 
+/** @hime5 sundries.slides-tools.slides-output */
 const SlidesOutput = toolSchemaOf(Schema.Struct({ slides: Schema.Array(SlideOutput) }));
 
+/** @hime5 sundries.slides-tools.search-schema */
 const SEARCH_SCHEMA = toolSchemaOf(SlideSearchInput);
+
+/** @hime5 sundries.slides-tools.deck-schema */
 const DECK_SCHEMA = toolSchemaOf(DeckInput);
 
 const fail = failedAt("slide index");

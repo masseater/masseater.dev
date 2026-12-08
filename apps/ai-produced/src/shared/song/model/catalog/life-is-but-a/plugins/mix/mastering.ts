@@ -1,3 +1,4 @@
+/** @hime5 ai-produced.mastering.master */
 export const MASTER = {
   compression: {
     threshold: -9,

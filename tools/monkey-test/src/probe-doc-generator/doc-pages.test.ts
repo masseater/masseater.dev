@@ -3,12 +3,22 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { chooseDocPages, pagesOfSite } from "./doc-pages.ts";
 
+/** @hime5 monkey-test.doc-pages.test.bulk-count */
 const BULK_COUNT = 90;
+
+/** @hime5 monkey-test.doc-pages.test.sample */
 const SAMPLE = 6;
+
+/** @hime5 monkey-test.doc-pages.test.seed */
 const SEED = 3;
+
+/** @hime5 monkey-test.doc-pages.test.other-seed */
 const OTHER_SEED = 4;
+
+/** @hime5 monkey-test.doc-pages.test.japanese */
 const JAPANESE = encodeURI("日本");
 
+/** @hime5 monkey-test.doc-pages.test.routes */
 const routes = [
   "/",
   "/hostile/a/",

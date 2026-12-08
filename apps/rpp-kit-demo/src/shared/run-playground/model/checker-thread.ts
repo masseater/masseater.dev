@@ -7,6 +7,7 @@ import type { Scope } from "effect";
 import type { CheckerWorker } from "./checker-runner.ts";
 import { GENERATED_PATH } from "./editors.ts";
 
+/** @hime5 rpp-kit-demo.checker-thread.spawn */
 const spawn = Effect.acquireRelease(
   Effect.sync(
     () => new Worker(new URL("./checker-runner.ts", import.meta.url), { type: "module" }),

@@ -10,6 +10,7 @@ import { KindBadge, embedUrl, watchUrl } from "#/shared/video/index.ts";
 
 import { VideoPlayer } from "./video-player.ts";
 
+/** @hime5 med-db.video-header.open */
 const OPEN = "元動画を開く ↗";
 
 const watchLink = <Msg>(html: Html.H<Msg>, video: VideoDetail): readonly HtmlElement<Msg, "a">[] =>

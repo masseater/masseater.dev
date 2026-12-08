@@ -12,8 +12,10 @@ import type { Fx, FxParam, FxState } from "./types.ts";
 
 type Placed = Readonly<{ chunk: Chunk; tempo: TempoMap }>;
 
+/** @hime5 rpp-kit.song.default-sample-rate */
 const DEFAULT_SAMPLE_RATE = 44_100;
 
+/** @hime5 rpp-kit.song.next */
 const NEXT = 1;
 
 const firstParam = (chunk: Chunk, token: string): Option.Option<Param> =>
@@ -27,12 +29,16 @@ const filesOf = (root: Chunk): readonly Param[] =>
     Arr.flatMap((source) => Arr.fromOption(firstParam(innermost(source), "FILE"))),
   );
 
+/** @hime5 rpp-kit.song.sliders-before-gap */
 const SLIDERS_BEFORE_GAP = 64;
 
+/** @hime5 rpp-kit.song.first-slider */
 const FIRST_SLIDER = 1;
 
+/** @hime5 rpp-kit.song.unused */
 const UNUSED = "-";
 
+/** @hime5 rpp-kit.song.on */
 const ON = 1;
 
 const isOn = (line: Option.Option<Line>, index: number): boolean =>

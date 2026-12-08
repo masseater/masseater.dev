@@ -33,8 +33,13 @@ export type FakeWatashi = Readonly<{
   conflictOnce: Effect.Effect<void>;
 }>;
 
+/** @hime5 watashi.fake-watashi.test.support.conflict */
 const CONFLICT = 409;
+
+/** @hime5 watashi.fake-watashi.test.support.not-found */
 const NOT_FOUND = 404;
+
+/** @hime5 watashi.fake-watashi.test.support.none */
 const NONE = 0;
 
 const queryOf = (request: HttpClientRequest.HttpClientRequest): Query =>

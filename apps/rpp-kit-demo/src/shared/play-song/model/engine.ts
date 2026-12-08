@@ -25,6 +25,7 @@ export type Engine = Readonly<{
   close: () => Promise<void>;
 }>;
 
+/** @hime5 rpp-kit-demo.engine.voices */
 const VOICES: Readonly<Record<string, Voice>> = {
   Bass: { wave: "sawtooth", gain: 0.2, attack: 0.005, release: 0.08 },
   Piano: { wave: "triangle", gain: 0.12, attack: 0.002, release: 0.3 },
@@ -33,33 +34,46 @@ const VOICES: Readonly<Record<string, Voice>> = {
   Melody: { wave: "square", gain: 0.07, attack: 0.01, release: 0.1 },
 };
 
+/** @hime5 rpp-kit-demo.engine.default-voice */
 const DEFAULT_VOICE: Voice = { wave: "triangle", gain: 0.1, attack: 0.01, release: 0.1 };
 
+/** @hime5 rpp-kit-demo.engine.drums */
 const DRUMS = "Drums";
 
+/** @hime5 rpp-kit-demo.engine.kick */
 const KICK = 36;
 
+/** @hime5 rpp-kit-demo.engine.snare-pitches */
 const SNARE_PITCHES = { sideStick: 37, snare: 38, clap: 39, electricSnare: 40 } as const;
 
+/** @hime5 rpp-kit-demo.engine.snares */
 const SNARES = new Set<number>(Rec.values(SNARE_PITCHES));
 
+/** @hime5 rpp-kit-demo.engine.max-velocity */
 const MAX_VELOCITY = 127;
 
+/** @hime5 rpp-kit-demo.engine.tuning */
 const TUNING = { a4: 440, a4Note: 69, semitones: 12, octave: 2 } as const;
 
+/** @hime5 rpp-kit-demo.engine.master-gain */
 const MASTER_GAIN = 0.8;
 
+/** @hime5 rpp-kit-demo.engine.silence */
 const SILENCE = 0;
 
+/** @hime5 rpp-kit-demo.engine.fade-floor */
 const FADE_FLOOR = 0.001;
 
+/** @hime5 rpp-kit-demo.engine.kick-shape */
 const KICK_SHAPE = { from: 150, to: 40, sweep: 0.12, length: 0.25, gain: 0.6 } as const;
 
+/** @hime5 rpp-kit-demo.engine.noise-shape */
 const NOISE_SHAPE = {
   snare: { filter: "bandpass", frequency: 1800, length: 0.18, gain: 0.35 },
   hat: { filter: "highpass", frequency: 7000, length: 0.05, gain: 0.12 },
 } as const;
 
+/** @hime5 rpp-kit-demo.engine.noise-seed */
 const NOISE_SEED = { scale: 12.9898, spread: 43_758.5453, range: 2, offset: 1 } as const;
 
 const frequency = (pitch: number): number =>
@@ -70,6 +84,7 @@ const noiseSample = (index: number): number => {
   return (value - Math.floor(value)) * NOISE_SEED.range - NOISE_SEED.offset;
 };
 
+/** @hime5 rpp-kit-demo.engine.mono */
 const MONO = 1;
 
 const level = (note: Note, gain: number): number => gain * (note.velocity / MAX_VELOCITY);

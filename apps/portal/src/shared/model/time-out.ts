@@ -8,8 +8,10 @@ export const TimeOut = Schema.Union([Instant, DateOnly]);
 
 export type TimeOutValue = typeof TimeOut.Type;
 
+/** @hime5 portal.time-out.start */
 const START = 0;
 
+/** @hime5 portal.time-out.minute-end */
 const MINUTE_END = 16;
 
 export const shownTime = (time: TimeOutValue): string => {

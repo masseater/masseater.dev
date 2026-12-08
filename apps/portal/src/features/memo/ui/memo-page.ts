@@ -10,6 +10,7 @@ import type { MemoChangeValue } from "#/shared/watashi/index.ts";
 import { MemoArticle } from "./memo-article.ts";
 import { MemoMessage } from "./memo-message.ts";
 
+/** @hime5 portal.memo-page.text */
 const TEXT = { missing: "見つからない", empty: "説明と本文と理由は空にできない" } as const;
 
 type MemoCommand = Command.Issued<

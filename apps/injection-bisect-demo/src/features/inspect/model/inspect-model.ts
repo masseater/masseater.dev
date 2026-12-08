@@ -5,6 +5,7 @@ import { UiSchema } from "effect/ui";
 import { EXAMPLES, InspectEventSchema, Opening, traceOf } from "#/shared/inspection/index.ts";
 import { Opened } from "#/shared/open-file/index.ts";
 
+/** @hime5 injection-bisect-demo.inspect-model.non-blank */
 const NON_BLANK = /\S/u;
 
 const [FIRST_EXAMPLE] = EXAMPLES;
@@ -49,7 +50,7 @@ export const InspectMessage = UiSchema.TaggedEnum({
 /** @stability experimental */
 export type InspectMsg = typeof InspectMessage.Type;
 
-/** @stability experimental */
+/** @hime5 injection-bisect-demo.inspect-model.initial @stability experimental */
 export const INITIAL: InspectState = {
   text: FIRST_EXAMPLE.text,
   model: DEFAULT_MODEL,

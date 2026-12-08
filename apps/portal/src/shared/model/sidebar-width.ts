@@ -1,9 +1,12 @@
 import { Number as Num } from "effect";
 
+/** @hime5 portal.sidebar-width.default-sidebar-width */
 export const DEFAULT_SIDEBAR_WIDTH = 256;
 
+/** @hime5 portal.sidebar-width.min-width */
 const MIN_WIDTH = 200;
 
+/** @hime5 portal.sidebar-width.max-width */
 const MAX_WIDTH = 480;
 
 export const sidebarWidthOf = (width: number): number => {

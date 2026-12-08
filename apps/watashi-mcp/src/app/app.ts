@@ -6,6 +6,7 @@ import { AppRoute } from "#/shared/routes/index.ts";
 
 import { HomePage } from "./home-page.ts";
 
+/** @hime5 watashi-mcp.app.site */
 const SITE = {
   name: SITE_NAME,
   lang: "ja",
@@ -13,6 +14,7 @@ const SITE = {
   colorScheme: "light dark",
 } as const;
 
+/** @hime5 watashi-mcp.app.owner */
 const OWNER = "watashi-mcp の持ち主だけが使う画面です。";
 
 const titled = (title: string) => (): Readonly<{ title: string; description: string }> => ({
@@ -20,7 +22,7 @@ const titled = (title: string) => (): Readonly<{ title: string; description: str
   description: OWNER,
 });
 
-/** @stability experimental */
+/** @hime5 watashi-mcp.app.app @stability experimental */
 export const app = pages(AppRoute, {
   pages: {
     Home: page(HomePage, { head: titled(SITE_NAME) }),

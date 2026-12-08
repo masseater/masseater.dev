@@ -6,15 +6,27 @@ import type { CatalogSongValue, ViewStateValue } from "#/catalog/index.ts";
 import { measureSongs } from "./publish.ts";
 import type { States } from "./publish.ts";
 
+/** @hime5 nimado-collect.publish.test.reached */
 const REACHED = 10_000;
+
+/** @hime5 nimado-collect.publish.test.higher */
 const HIGHER = 20_000;
+
+/** @hime5 nimado-collect.publish.test.short */
 const SHORT = 9999;
+
+/** @hime5 nimado-collect.publish.test.first */
 const FIRST = 1;
+
+/** @hime5 nimado-collect.publish.test.second */
 const SECOND = 2;
+
+/** @hime5 nimado-collect.publish.test.date */
 const DATE = "2026-01-01";
 
 const seen = (views: number): ViewStateValue[string] => [Option.some(views), DATE];
 
+/** @hime5 nimado-collect.publish.test.missing */
 const missing: ViewStateValue[string] = [Option.none(), DATE];
 
 const song = ({
@@ -35,6 +47,7 @@ const song = ({
   youtube,
 });
 
+/** @hime5 nimado-collect.publish.test.cases */
 const CASES: readonly Readonly<{
   title: string;
   songs: readonly CatalogSongValue[];

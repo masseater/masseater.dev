@@ -6,15 +6,34 @@ import type { Bus } from "./bus.ts";
 import { fieldOf } from "./field.ts";
 import type { Desk } from "./paste.ts";
 
+/** @hime5 fumx-studio.edits.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.edits.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.edits.first */
 const FIRST = 0;
+
+/** @hime5 fumx-studio.edits.step */
 const STEP = 1;
+
+/** @hime5 fumx-studio.edits.edge */
 const EDGE = 64;
+
+/** @hime5 fumx-studio.edits.longest-fade */
 const LONGEST_FADE = 96;
+
+/** @hime5 fumx-studio.edits.fade-share */
 const FADE_SHARE = 8;
+
+/** @hime5 fumx-studio.edits.stopping */
 const STOPPING = 0.2;
+
+/** @hime5 fumx-studio.edits.stop-curve */
 const STOP_CURVE = 6;
+
+/** @hime5 fumx-studio.edits.edit */
 const EDIT = "EDIT";
 
 export interface Edit {

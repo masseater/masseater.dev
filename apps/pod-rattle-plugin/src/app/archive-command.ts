@@ -5,10 +5,12 @@ import { Argument, Command } from "effect/cli";
 
 import { CLAP, VST3, bundlesWith } from "#/shared/lib/bundled.ts";
 
+/** @hime5 pod-rattle-plugin.archive-command.output */
 const OUTPUT = "release-assets";
 
 const slugOf = (name: string): string => pipe(name, Str.toLowerCase, Str.replaceAll(" ", "-"));
 
+/** @hime5 pod-rattle-plugin.archive-command.command */
 const command = Command.make(
   "pod-rattle-archive",
   { platform: Argument.String("platform") },

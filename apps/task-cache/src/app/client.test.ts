@@ -12,9 +12,13 @@ import {
   runTask,
 } from "./client.test.support.ts";
 
+/** @hime5 task-cache.client.test.timeout */
 const TIMEOUT = 60_000;
+
+/** @hime5 task-cache.client.test.succeeded */
 const SUCCEEDED = 0;
 
+/** @hime5 task-cache.client.test.restores-what-another-checkout-stored */
 const restoresWhatAnotherCheckoutStored = Effect.gen(function* restoresWhatAnotherCheckoutStored() {
   const project = yield* fixtureProject;
   const stored = yield* runTask(project, "read-write");

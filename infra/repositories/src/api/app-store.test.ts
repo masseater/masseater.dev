@@ -4,9 +4,16 @@ import { expect, test } from "vite-plus/test";
 import { fails, memoryStore, randomKey } from "./app-store.test.support.ts";
 import { readRow, readSealed, swapRow, writeSealed } from "./app-store.ts";
 
+/** @hime5 repositories.app-store.test.name */
 const NAME = "app";
+
+/** @hime5 repositories.app-store.test.plaintext */
 const PLAINTEXT = "obviously-fake-plaintext";
+
+/** @hime5 repositories.app-store.test.sealed-prefix */
 const SEALED_PREFIX = "v1.";
+
+/** @hime5 repositories.app-store.test.malformed */
 const MALFORMED = `${SEALED_PREFIX}broken`;
 
 const isSealed = (stored: Option.Option<string>): boolean =>

@@ -6,6 +6,7 @@ import { Array as Arr, Record as Rec, pipe } from "effect";
 import type { Automation, CurveName } from "./score-schema.ts";
 import { AUTOMATION } from "./score.ts";
 
+/** @hime5 ai-produced.curves.no-shift */
 const NO_SHIFT = 0;
 
 export type Curves = Readonly<Record<CurveName, (seconds: number) => number>>;

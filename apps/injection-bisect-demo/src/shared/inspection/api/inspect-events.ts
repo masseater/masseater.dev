@@ -24,6 +24,7 @@ export interface Request {
   readonly unreadable: readonly Unreadable[];
 }
 
+/** @hime5 injection-bisect-demo.inspect-events.start */
 const START = 0;
 
 const finish = ({

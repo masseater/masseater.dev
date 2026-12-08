@@ -4,13 +4,28 @@ import type { Camera } from "./camera.ts";
 import type { Scene, Step } from "./scene.ts";
 import { settle } from "./scene.ts";
 
+/** @hime5 mosaic.motion.flight-ms */
 const FLIGHT_MS = 900;
+
+/** @hime5 mosaic.motion.done */
 const DONE = 1;
+
+/** @hime5 mosaic.motion.half */
 const HALF = 0.5;
+
+/** @hime5 mosaic.motion.ease-in */
 const EASE_IN = 4;
+
+/** @hime5 mosaic.motion.ease-out-base */
 const EASE_OUT_BASE = -2;
+
+/** @hime5 mosaic.motion.ease-out-offset */
 const EASE_OUT_OFFSET = 2;
+
+/** @hime5 mosaic.motion.cubic */
 const CUBIC = 3;
+
+/** @hime5 mosaic.motion.halves */
 const HALVES = 2;
 
 const easeInOut = (progress: number): number => {

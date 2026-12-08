@@ -2,6 +2,7 @@ import { DateTime } from "effect";
 
 import { PLAY_AT } from "#/shared/config/index.ts";
 
+/** @hime5 three-twelve.play-time.late-start */
 const LATE_START = { minutes: 10 } as const;
 
 export const nextPlayAt = (now: DateTime.Utc): number => {

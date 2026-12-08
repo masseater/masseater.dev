@@ -5,7 +5,10 @@ import { catalogOf } from "./catalog-markdown.ts";
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
+/** @hime5 portfolio.technique-catalog.query */
 const QUERY = "?technique-catalog";
+
+/** @hime5 portfolio.technique-catalog.prefix */
 const PREFIX = "\0technique-catalog:";
 
 type Resolve = (source: string) => Promise<Readonly<{ id: string }> | null>;

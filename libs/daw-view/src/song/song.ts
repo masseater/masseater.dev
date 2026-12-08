@@ -1,12 +1,24 @@
 import { Number as Num } from "effect";
 
+/** @hime5 daw-view.song.seconds-per-minute */
 const SECONDS_PER_MINUTE = 60;
+
+/** @hime5 daw-view.song.beats-per-bar */
 const BEATS_PER_BAR = 4;
+
+/** @hime5 daw-view.song.pair */
 const PAIR = 2;
+
+/** @hime5 daw-view.song.no-offset */
 const NO_OFFSET = 0;
+
+/** @hime5 daw-view.song.full */
 const FULL = 1;
 
+/** @hime5 daw-view.song.steps-per-bar */
 export const STEPS_PER_BAR = 16;
+
+/** @hime5 daw-view.song.steps-per-beat */
 export const STEPS_PER_BEAT = 4;
 
 export interface Section {
@@ -111,6 +123,7 @@ export const stepBars =
   ({ bar, step }: Step): number =>
     bar + (Math.floor(step / PAIR) * PAIR + swung(timing, step)) / STEPS_PER_BAR;
 
+/** @hime5 daw-view.song.empty-take */
 export const EMPTY_TAKE: Take = { events: [], automation: [], roots: [] };
 
 const linear = ({ low, high }: Automation, value: number): number => (value - low) / (high - low);

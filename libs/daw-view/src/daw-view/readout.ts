@@ -5,14 +5,28 @@ import { make } from "#/dom.ts";
 import { trackColor, barBeat, noteName, eventsBetween } from "#/song/index.ts";
 import type { Tint, NoteEvent, Timing, Track } from "#/song/index.ts";
 
+/** @hime5 daw-view.readout.limit */
 const LIMIT = 5;
+
+/** @hime5 daw-view.readout.none */
 const NONE = 0;
+
+/** @hime5 daw-view.readout.milliseconds */
 const MILLISECONDS = 1000;
+
+/** @hime5 daw-view.readout.gain-decimals */
 const GAIN_DECIMALS = 2;
+
+/** @hime5 daw-view.readout.swatch */
 const SWATCH = "--daw-swatch";
+
+/** @hime5 daw-view.readout.key */
 const KEY = "readout";
+
+/** @hime5 daw-view.readout.separator */
 const SEPARATOR = " · ";
 
+/** @hime5 daw-view.readout.class */
 const CLASS = {
   track: "font-semibold text-(--daw-swatch)",
   text: "text-ink",

@@ -9,6 +9,7 @@ import { HitRow, SearchSlides } from "#/shared/slide/index.ts";
 import { Loaded, RowList, SearchField, Section } from "#/shared/ui/index.ts";
 import { LifeList, MemoRow, ReadMemos, ReadRecords } from "#/shared/watashi/index.ts";
 
+/** @hime5 portal.search-page.text */
 const TEXT = {
   label: "記録・メモ・スライドを検索",
   ask: "探す言葉を入れてください",
@@ -17,6 +18,7 @@ const TEXT = {
   slides: "スライド",
 } as const;
 
+/** @hime5 portal.search-page.action */
 const ACTION = AppRoute.print(AppRoute.Search({ search: {} }));
 
 const keywordOf = (keyword: string | undefined): Option.Option<string> =>

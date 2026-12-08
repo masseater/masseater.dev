@@ -11,11 +11,19 @@ import { read, write } from "#/shared/lib/registry.ts";
 
 import { correct } from "./correction.ts";
 
+/** @hime5 kikite.correction.test.origin */
 const ORIGIN = "https://kikite.test";
+
+/** @hime5 kikite.correction.test.at */
 const AT = 1000;
+
+/** @hime5 kikite.correction.test.first */
 const FIRST = 0;
+
+/** @hime5 kikite.correction.test.second */
 const SECOND = 1;
 
+/** @hime5 kikite.correction.test.fake-server */
 const fakeServer = HttpClient.make((request) =>
   Effect.sync(() =>
     HttpClientResponse.fromWeb(

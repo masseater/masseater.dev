@@ -8,6 +8,7 @@ type Injected = Extract<(typeof EXAMPLES)[number], { readonly kind: "injected" }
 const isInjected = (example: (typeof EXAMPLES)[number]): example is Injected =>
   example.kind === "injected";
 
+/** @hime5 injection-bisect-demo.examples.test.answers-in */
 const answersIn = pipe(
   EXAMPLES,
   Arr.filter(isInjected),

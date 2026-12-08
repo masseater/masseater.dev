@@ -20,8 +20,10 @@ import { modify, read, write } from "#/shared/lib/registry.ts";
 
 type Registered = Effect.Effect<void, never, AtomRegistry.AtomRegistry>;
 
+/** @hime5 kikite.ask.idle */
 const IDLE = { status: "idle" } as const;
 
+/** @hime5 kikite.ask.body-now */
 const bodyNow = Effect.gen(function* bodyNow() {
   const entries = yield* read(entriesAtom);
   const summary = yield* read(summaryAtom);

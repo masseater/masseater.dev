@@ -23,6 +23,7 @@ it("id は重ならない", () => {
   expect(Arr.dedupe(ids)).toStrictEqual(ids);
 });
 
+/** @hime5 holon-mcp.schedules.test.shape */
 const SHAPE =
   /^目的：[^\n]+\n読むもの：[^\n]+\nやること：[^\n]+\n報告：[^\n]+\n完了：[^\n]+このスレッドが resolve されている。$/u;
 

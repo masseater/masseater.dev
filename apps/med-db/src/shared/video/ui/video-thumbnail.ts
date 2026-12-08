@@ -2,10 +2,13 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 med-db.video-thumbnail.play-mark */
 const PLAY_MARK = "▶";
 
+/** @hime5 med-db.video-thumbnail.size */
 const SIZE = { width: "320", height: "180" } as const;
 
+/** @hime5 med-db.video-thumbnail.loading */
 const LOADING = {
   lcp: { loading: "eager", fetchpriority: "high" },
   lazy: { loading: "lazy", fetchpriority: "auto" },

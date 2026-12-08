@@ -2,6 +2,7 @@ import { Option, String as Str, pipe } from "effect";
 
 import { ZERO } from "#/consts.ts";
 
+/** @hime5 utsushimi.keys.hash */
 const HASH = { factor: 31, radix: 36, span: 4_294_967_296 };
 
 const hashOf = (text: string): string => {
@@ -37,9 +38,11 @@ const keysOf = (model: string): ModelKeys => ({
   phys: (defaults) => `${model}.phys.v1.${hashOf(defaults)}`,
 });
 
+/** @hime5 utsushimi.keys.shared-keys */
 export const SHARED_KEYS = {
   sections: "keshin2d.ui.sections.v1",
   exprs: "keshin2d.ui.exprs.v1",
 } as const;
 
+/** @hime5 utsushimi.keys.keys */
 export const Keys = { of: keysOf };

@@ -7,9 +7,16 @@ import { BARS, design, songs } from "./arrange.test.support.ts";
 import { arrange } from "./arrange.ts";
 import { TRACKS } from "./score.ts";
 
+/** @hime5 nembrook.arrange.test.none */
 const NONE = 0;
+
+/** @hime5 nembrook.arrange.test.one */
 const ONE = 1;
+
+/** @hime5 nembrook.arrange.test.two */
 const TWO = 2;
+
+/** @hime5 nembrook.arrange.test.end-cymbal */
 const END_CYMBAL = 70;
 
 describe("arranging a medley from whole songs", () => {
@@ -75,10 +82,19 @@ describe("the counter line of a guest block", () => {
   });
 });
 
+/** @hime5 nembrook.arrange.test.gap-bars */
 const GAP_BARS = 2;
+
+/** @hime5 nembrook.arrange.test.pickup-steps */
 const PICKUP_STEPS = 8;
+
+/** @hime5 nembrook.arrange.test.gap-at */
 const GAP_AT = 4;
+
+/** @hime5 nembrook.arrange.test.second-at */
 const SECOND_AT = 6;
+
+/** @hime5 nembrook.arrange.test.orphan-at */
 const ORPHAN_AT = 20;
 
 describe("a table with gaps in its base row", () => {

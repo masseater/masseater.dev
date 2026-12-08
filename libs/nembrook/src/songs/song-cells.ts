@@ -10,6 +10,7 @@ import type { HotPart, Library, Song } from "#/song/index.ts";
 import { SongsPageMessage, spotId } from "#/songs/messages.ts";
 import type { SongsMessage } from "#/songs/messages.ts";
 
+/** @hime5 nembrook.song-cells.percent */
 const PERCENT = 100;
 
 /** @stability experimental */

@@ -17,12 +17,16 @@ import { IMAGE_SIZES_FILE, ImageSizesFile } from "#/app/vite/markdown/image-size
 import type { ImageSize } from "#/app/vite/markdown/image-sizes.ts";
 import { commonsSizes, underscored } from "#/features/fetch-technique-examples/index.ts";
 
+/** @hime5 portfolio.image-sizes-command.content */
 const CONTENT = "content";
 
+/** @hime5 portfolio.image-sizes-command.image */
 const IMAGE = /!\[[^\]]*\]\((?<url>https:\/\/upload\.wikimedia\.org\/[^)\s]+)\)/gu;
 
+/** @hime5 portfolio.image-sizes-command.thumb */
 const THUMB = /\/thumb\/\w\/\w\w\/(?<file>[^/]+)\/(?<width>\d+)px-[^/]+$/u;
 
+/** @hime5 portfolio.image-sizes-command.original */
 const ORIGINAL = /\/commons\/\w\/\w\w\/(?<file>[^/]+)$/u;
 
 type Wanted = Readonly<{ url: string; file: string; width: Option.Option<number> }>;
@@ -53,6 +57,7 @@ const wantedOf = (url: string): Option.Option<Wanted> => {
 const urlsIn = (text: string): readonly string[] =>
   pipe(Arr.fromIterable(Str.matchAll(IMAGE)(text)), Arr.map(groupOf("url")), Arr.getSomes);
 
+/** @hime5 portfolio.image-sizes-command.markdown-urls */
 const markdownUrls = Effect.gen(function* markdownUrls() {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -94,6 +99,7 @@ const sizesOf = Effect.fn("sizesOf")(function* sizesOf(group: readonly Wanted[])
 
 const byUrl = Order.mapInput(Order.String, ([url]: readonly [string, ImageSize]) => url);
 
+/** @hime5 portfolio.image-sizes-command.program */
 const program = Effect.gen(function* recordImageSizes() {
   const fileSystem = yield* FileSystem.FileSystem;
   const urls = yield* markdownUrls;

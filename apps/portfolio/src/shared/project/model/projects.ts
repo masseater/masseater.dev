@@ -2,6 +2,7 @@ export type ProjectLink = Readonly<{ label: string; href: string }>;
 
 export type BlogRef = Readonly<{ category: "slog"; slug: string }>;
 
+/** @hime5 portfolio.projects.project-tags */
 const projectTags = ["site", "package", "plugin", "app", "mcp", "skill"] as const;
 
 export type ProjectTag = (typeof projectTags)[number];
@@ -15,15 +16,23 @@ export type Project = Readonly<{
   blogs: readonly BlogRef[];
 }>;
 
+/** @hime5 portfolio.projects.site */
 const SITE = "https://masseater.dev";
+
+/** @hime5 portfolio.projects.github */
 const GITHUB = "https://github.com/masseater";
+
+/** @hime5 portfolio.projects.npm */
 const NPM = "https://www.npmjs.com/package";
+
+/** @hime5 portfolio.projects.source */
 const SOURCE = `${GITHUB}/masseater.dev/tree/main`;
 
 const npm = (name: string): ProjectLink => ({ label: "npm", href: `${NPM}/${name}` });
 
 const blog = (slug: string): BlogRef => ({ category: "slog", slug });
 
+/** @hime5 portfolio.projects.projects */
 export const projects: readonly Project[] = [
   {
     name: "Pod Rattle",

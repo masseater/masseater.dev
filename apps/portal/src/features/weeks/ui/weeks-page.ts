@@ -13,6 +13,7 @@ import type { Choice } from "#/shared/ui/index.ts";
 import { ReadWeeks, ViewNodes } from "#/shared/watashi/index.ts";
 import type { MemoValue } from "#/shared/watashi/index.ts";
 
+/** @hime5 portal.weeks-page.text */
 const TEXT = {
   search: "振り返りを探す",
   project: "プロジェクト",
@@ -20,8 +21,10 @@ const TEXT = {
   apply: "絞り込む",
 } as const;
 
+/** @hime5 portal.weeks-page.action */
 const ACTION = AppRoute.print(AppRoute.Weeks({ search: {} }));
 
+/** @hime5 portal.weeks-page.separator */
 const SEPARATOR = " ／ ";
 
 const isBody = (node: ViewNode): boolean => node.type !== "Headline";

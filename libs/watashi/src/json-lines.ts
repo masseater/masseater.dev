@@ -111,6 +111,7 @@ export const scanView = (lines: readonly Line[]): View => {
   };
 };
 
+/** @hime5 watashi.json-lines.kept-keys */
 const KEPT_KEYS = ["type", "uuid", "parentUuid", "timestamp", "sessionId"];
 
 const keptName = (key: string): string => {

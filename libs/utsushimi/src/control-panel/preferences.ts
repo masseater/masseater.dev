@@ -36,4 +36,5 @@ const build =
     resetAll(setup);
   };
 
+/** @hime5 utsushimi.preferences.preferences */
 export const Preferences = { build };

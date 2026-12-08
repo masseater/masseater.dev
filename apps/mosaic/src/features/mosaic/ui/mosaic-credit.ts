@@ -5,8 +5,13 @@ import type { Html } from "effect/ui/html";
 
 import { AppRoute, SOURCE_URL, THUMBNAIL_RIGHTS } from "#/shared/config/index.ts";
 
+/** @hime5 mosaic.mosaic-credit.credits */
 const CREDITS = "クレジット";
+
+/** @hime5 mosaic.mosaic-credit.source */
 const SOURCE = "ソースコード";
+
+/** @hime5 mosaic.mosaic-credit.link */
 const LINK = "pointer-events-auto underline underline-offset-2";
 
 const creditsOf = <Msg>({

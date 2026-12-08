@@ -2,10 +2,13 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 portfolio.entry-stars.star */
 const STAR = "☆";
 
+/** @hime5 portfolio.entry-stars.star-label */
 const STAR_LABEL = "スター";
 
+/** @hime5 portfolio.entry-stars.pending-count */
 const PENDING_COUNT = 0;
 
 /** @stability experimental */

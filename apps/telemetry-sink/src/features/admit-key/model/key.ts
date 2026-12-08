@@ -3,7 +3,10 @@ import { Effect, Option } from "effect";
 
 import { sha256Hex } from "#/shared/lib/digest.ts";
 
+/** @hime5 telemetry-sink.key.bearer */
 const BEARER = /^Bearer (?<key>\S+)$/u;
+
+/** @hime5 telemetry-sink.key.no-header */
 const NO_HEADER = "";
 
 export const sha256 = (text: string): Effect.Effect<string> =>

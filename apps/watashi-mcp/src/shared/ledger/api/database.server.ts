@@ -16,8 +16,10 @@ export type Failure = StorageFailed | InvalidRecord;
 /** @internal */
 export type Services = Database | Digest.Digest | SecureRandom.SecureRandom;
 
+/** @hime5 watashi-mcp.database.server.no-yen */
 const NO_YEN = 0;
 
+/** @hime5 watashi-mcp.database.server.summed-amount */
 export const summedAmount = sum(transactions.amount).mapWith(Number);
 
 export const yenOf = (value: number | null): number =>

@@ -7,7 +7,10 @@ import { Num } from "#/num.ts";
 
 import { Dom } from "./dom.ts";
 
+/** @hime5 utsushimi.placement.wheel */
 const WHEEL = 0.0012;
+
+/** @hime5 utsushimi.placement.left */
 const LEFT = 0;
 
 interface Point {
@@ -94,4 +97,5 @@ const wire =
     Dom.find(root, "#viewreset", HTMLElement).addEventListener("click", reset(parts));
   };
 
+/** @hime5 utsushimi.placement.placement */
 export const Placement = { wire };

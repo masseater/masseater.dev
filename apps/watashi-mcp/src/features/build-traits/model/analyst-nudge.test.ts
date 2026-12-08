@@ -2,17 +2,22 @@ import { describe, expect, it } from "@effect/vitest";
 
 import { NUDGE, RECORD_TOOL, needsNudge } from "./analyst-nudge.ts";
 
+/** @hime5 watashi-mcp.analyst-nudge.test.input */
 const input = { role: "user", content: '{"sources":[]}' };
 
+/** @hime5 watashi-mcp.analyst-nudge.test.nudged */
 const nudged = { role: "user", content: NUDGE };
 
+/** @hime5 watashi-mcp.analyst-nudge.test.done */
 const done = { role: "assistant", content: [{ type: "text", text: "done" }] };
 
+/** @hime5 watashi-mcp.analyst-nudge.test.recorded */
 const recorded = {
   role: "assistant",
   content: [{ type: "toolCall", name: RECORD_TOOL, arguments: { observations: [] } }],
 };
 
+/** @hime5 watashi-mcp.analyst-nudge.test.result */
 const result = { role: "toolResult", content: [{ type: "text", text: "recorded" }] };
 
 describe("needsNudge", () => {

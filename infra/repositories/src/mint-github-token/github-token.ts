@@ -36,8 +36,10 @@ import { installationCredentials, isSourceRepository } from "./installation-repo
 
 export type MintInput = Readonly<{ env: GitHubAppEnv; grant: GitHubGrant }>;
 
+/** @hime5 repositories.github-token.logger */
 const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
 
+/** @hime5 repositories.github-token.find-installation */
 const findInstallation: Effect.Effect<
   Option.Option<Installation>,
   never,
@@ -94,8 +96,10 @@ const runMint = <Value>(
 ): Promise<Value> =>
   runner(Layer.mergeAll(logger, fetchHttpClient, gitHubAppCredentials(env)))(effect);
 
+/** @hime5 repositories.github-token.exposure-repository */
 const EXPOSURE_REPOSITORY = "masseater.dev";
 
+/** @hime5 repositories.github-token.dispatch-grant */
 const DISPATCH_GRANT: GitHubGrant = {
   permissions: { contents: "write", metadata: "read" },
   repositories: [EXPOSURE_REPOSITORY],
@@ -147,6 +151,7 @@ const isSource = ({
 export const ownsSource = (input: SourceInput): Promise<boolean> =>
   runMint(input.env, isSource(input).pipe(Effect.orDie));
 
+/** @hime5 repositories.github-token.bad-gateway */
 const BAD_GATEWAY = 502;
 
 const sloppediaToken = (env: GitHubAppEnv): Effect.Effect<Response, never, GithubOpContext> =>
@@ -167,6 +172,7 @@ const sloppediaToken = (env: GitHubAppEnv): Effect.Effect<Response, never, Githu
 export const sloppediaResponse = (env: GitHubAppEnv): Promise<Response> =>
   runMint(env, sloppediaToken(env));
 
+/** @hime5 repositories.github-token.not-installed */
 const NOT_INSTALLED = "the GitHub App is not set up or not installed on the owner's account";
 
 const agentToken = (

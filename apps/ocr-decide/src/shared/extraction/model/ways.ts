@@ -1,4 +1,4 @@
-import { DECISION_MODELS, DEFAULT_GENERATOR_MODEL } from "@r_masseater/ocr-decide";
+import { DECISION_MODELS, DEFAULT_GENERATOR_MODEL, METHOD } from "@r_masseater/ocr-decide";
 import type { DecisionModel, Method } from "@r_masseater/ocr-decide";
 import { Array as Arr, pipe } from "effect";
 
@@ -11,13 +11,15 @@ export interface Way {
 
 const [CHEAPEST] = DECISION_MODELS;
 
+/** @hime5 ocr-decide.ways.direct */
 export const DIRECT: Way = {
   key: `image-generation ${DEFAULT_GENERATOR_MODEL}`,
-  method: "image-generation",
+  method: METHOD.imageGeneration,
   model: CHEAPEST,
   label: `${DEFAULT_GENERATOR_MODEL} に画像を渡す`,
 };
 
+/** @hime5 ocr-decide.ways.ways */
 export const WAYS: readonly [Way, ...Way[]] = [
   DIRECT,
   ...pipe(
@@ -25,13 +27,13 @@ export const WAYS: readonly [Way, ...Way[]] = [
     Arr.flatMap((model): readonly Way[] => [
       {
         key: `ocr-decision ${model.id}`,
-        method: "ocr-decision",
+        method: METHOD.ocrDecision,
         model,
         label: `OCR してから ${model.id} が選ぶ`,
       },
       {
         key: `ocr-reread-decision ${model.id}`,
-        method: "ocr-reread-decision",
+        method: METHOD.ocrRereadDecision,
         model,
         label: `OCR、${DEFAULT_GENERATOR_MODEL} で読み直し、${model.id} が選ぶ`,
       },

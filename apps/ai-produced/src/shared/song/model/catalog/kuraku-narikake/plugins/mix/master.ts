@@ -8,11 +8,22 @@ import type { Core, MasterCurves } from "./core-state.ts";
 import { finished, processed } from "./core.ts";
 import { MASTERING } from "./mastering.ts";
 
+/** @hime5 ai-produced.master.chunk */
 const CHUNK = 262_144;
+
+/** @hime5 ai-produced.master.report-every */
 const REPORT_EVERY = 8;
+
+/** @hime5 ai-produced.master.last-of-report */
 const LAST_OF_REPORT = 7;
+
+/** @hime5 ai-produced.master.one */
 const ONE = 1;
+
+/** @hime5 ai-produced.master.first */
 const FIRST = 0;
+
+/** @hime5 ai-produced.master.stages */
 const STAGES = {
   master: { share: 0.84, label: "master" },
   span: 0.12,

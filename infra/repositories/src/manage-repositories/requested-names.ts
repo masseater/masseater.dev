@@ -3,6 +3,7 @@ import { Array as Arr, Config, Effect, String as Str, pipe } from "effect";
 
 import { installedRepositories } from "./installed-repositories.ts";
 
+/** @hime5 repositories.requested-names.name */
 const NAME = /^[A-Za-z0-9._-]+$/u;
 
 const namesIn = Effect.fn("namesIn")(function* namesIn(variable: string) {

@@ -14,12 +14,16 @@ export type Step = Readonly<{ result: AccountOutput; next: Option.Option<Positio
 
 export type AccountSearch = Readonly<{ position: Position; request: SearchRequest }>;
 
+/** @hime5 twilog-mcp.search-step.upstream-fields */
 const UPSTREAM_FIELDS = ["keyword", "timeline", "startDate", "endDate", "includeRetweets"] as const;
 
+/** @hime5 twilog-mcp.search-step.no-posts */
 const NO_POSTS = 0;
 
+/** @hime5 twilog-mcp.search-step.next-page */
 const NEXT_PAGE = 1;
 
+/** @hime5 twilog-mcp.search-step.post-of */
 const POST_OF = { concise: conciseOf, full: fullOf };
 
 const linkedAccount = (posts: TwilogPosts): Option.Option<string> =>

@@ -10,10 +10,16 @@ import { read, write } from "#/shared/lib/registry.ts";
 
 import { research } from "./research.ts";
 
+/** @hime5 kikite.research.test.origin */
 const ORIGIN = "https://kikite.test";
+
+/** @hime5 kikite.research.test.once */
 const ONCE = 1;
+
+/** @hime5 kikite.research.test.lead */
 const LEAD = { topic: "VR 酔い対策", detail: "視野を狭める", source: "https://example.com" };
 
+/** @hime5 kikite.research.test.sent */
 const sent = MutableRef.make<readonly string[]>([]);
 
 const answered = (
@@ -23,8 +29,10 @@ const answered = (
   return HttpClientResponse.fromWeb(request, Response.json({ leads: [LEAD] }));
 };
 
+/** @hime5 kikite.research.test.fake-server */
 const fakeServer = HttpClient.make((request) => Effect.sync(() => answered(request)));
 
+/** @hime5 kikite.research.test.summary */
 const SUMMARY = { theme: "3D 酔い", points: ["エルデンリングで酔う"], open: [], next: [] };
 
 layer(

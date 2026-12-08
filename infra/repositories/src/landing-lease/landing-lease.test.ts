@@ -6,9 +6,16 @@ import { memoryStore } from "#/api/index.test.support.ts";
 
 import { LEASE, whileLeased } from "./landing-lease.ts";
 
+/** @hime5 repositories.landing-lease.test.repository */
 const REPOSITORY = "1";
+
+/** @hime5 repositories.landing-lease.test.done */
 const DONE = "landed";
+
+/** @hime5 repositories.landing-lease.test.holder */
 const HOLDER = 7;
+
+/** @hime5 repositories.landing-lease.test.past-lease */
 const PAST_LEASE = Duration.millis(LEASE + LEASE);
 
 const check = (effect: Effect.Effect<void>): Promise<void> =>

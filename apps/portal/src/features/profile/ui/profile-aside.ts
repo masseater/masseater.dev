@@ -9,6 +9,7 @@ import type { ProfileSearchValue, ProfileSectionValue } from "#/shared/watashi/i
 import { ProfileLink } from "./profile-link.ts";
 import type { ProfileMessageValue } from "./profile-message.ts";
 
+/** @hime5 portal.profile-aside.text */
 const TEXT = {
   scope: "範囲",
   all: "すべて",
@@ -16,9 +17,11 @@ const TEXT = {
   built: "最終ビルド",
 } as const;
 
+/** @hime5 portal.profile-aside.scope-pill */
 const SCOPE_PILL =
   "hover:bg-accent aria-[current=page]:bg-accent aria-[current=page]:font-bold block rounded-md px-3 py-1.5 text-sm";
 
+/** @hime5 portal.profile-aside.nav-title */
 const NAV_TITLE = "text-muted-foreground px-3 text-xs font-bold";
 
 const ScopeItem = ({

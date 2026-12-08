@@ -7,8 +7,13 @@ import { Setlist } from "#/shared/part/index.ts";
 import { Titled, TitledWhenAny } from "#/shared/ui/index.ts";
 import { VideoList } from "#/shared/video/index.ts";
 
+/** @hime5 med-db.video-sections.empty */
 const EMPTY = "このメドレーのセトリはまだ登録されていません。";
+
+/** @hime5 med-db.video-sections.setlist */
 const SETLIST = "セトリ";
+
+/** @hime5 med-db.video-sections.quoted-by */
 const QUOTED_BY = "このメドレーを引用しているメドレー";
 
 /** @stability experimental */

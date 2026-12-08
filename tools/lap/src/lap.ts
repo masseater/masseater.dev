@@ -11,8 +11,13 @@ import {
 } from "#/record-lap/index.ts";
 import type { Invocation, Lap } from "#/record-lap/index.ts";
 
+/** @hime5 lap.lap.usage-exit */
 const USAGE_EXIT = 2;
+
+/** @hime5 lap.lap.repository-root */
 const REPOSITORY_ROOT = ["..", "..", "..", ".."];
+
+/** @hime5 lap.lap.collector-config */
 const COLLECTOR_CONFIG = [".claude", "hooks", "otelcol.yaml"];
 
 const setExitCode = (exitCode: number): Effect.Effect<void> =>
@@ -37,6 +42,7 @@ const timed = Effect.fn("lap.timed")(function* timed(invocation: Invocation) {
   return timing.exitCode;
 });
 
+/** @hime5 lap.lap.command */
 const command = Command.make(
   "lap",
   {
@@ -53,5 +59,5 @@ const command = Command.make(
     }).pipe(Effect.flatMap(setExitCode)),
 );
 
-/** @internal */
+/** @hime5 lap.lap.lap @internal */
 export const lap = Command.run(command, { version: "0.0.0" });

@@ -32,11 +32,16 @@ export type Listeners = Readonly<{
   sound: (hearing: boolean) => void;
 }>;
 
+/** @hime5 kikite.lifecycle.unsupported */
 const UNSUPPORTED: Listening = { status: "unsupported" };
+
+/** @hime5 kikite.lifecycle.listening */
 const LISTENING: Listening = { status: "listening" };
+
+/** @hime5 kikite.lifecycle.idle */
 const IDLE = { status: "idle" } as const;
 
-/** @internal */
+/** @hime5 kikite.lifecycle.reset @internal */
 export const reset = Effect.gen(function* reset() {
   const now = yield* Clock.currentTimeMillis;
   const random = yield* SecureRandom.SecureRandom;
@@ -61,7 +66,7 @@ export const reset = Effect.gen(function* reset() {
   );
 });
 
-/** @internal */
+/** @hime5 kikite.lifecycle.release @internal */
 export const release = Effect.all(
   [
     write(listeningAtom, { status: "off" }),

@@ -10,8 +10,10 @@ import { entryPath } from "#/shared/entry/index.ts";
 import { TagFilter, tagCounts, withTag } from "#/shared/filter-by-tag/index.ts";
 import { TagList } from "#/shared/ui/index.ts";
 
+/** @hime5 portfolio.projects-page.link-class */
 const LINK_CLASS = "hover:text-foreground transition-colors";
 
+/** @hime5 portfolio.projects-page.blog-label */
 const BLOG_LABEL = "Blog";
 
 const hrefOf = (tag: Option.Option<string>): string =>

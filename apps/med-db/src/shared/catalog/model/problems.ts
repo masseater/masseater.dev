@@ -14,10 +14,13 @@ interface Known {
   readonly people: Ids;
 }
 
+/** @hime5 med-db.problems.single */
 const SINGLE = 1;
 
+/** @hime5 med-db.problems.no-staff */
 const NO_STAFF: NonNullable<Part["staff"]> = [];
 
+/** @hime5 med-db.problems.no-parts */
 const NO_PARTS: NonNullable<Video["parts"]> = [];
 
 const idsOf = (rows: readonly Readonly<{ id: number }>[]): Ids =>

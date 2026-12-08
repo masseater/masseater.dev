@@ -11,7 +11,10 @@ import { grid, rows } from "./roll-grid.ts";
 import { keyboard } from "./roll-keys.ts";
 import { notes } from "./roll-notes.ts";
 
+/** @hime5 daw-view.roll.top */
 const TOP = 0;
+
+/** @hime5 daw-view.roll.head */
 const HEAD = { width: 2, half: 1 } as const;
 
 export interface RollFrame {

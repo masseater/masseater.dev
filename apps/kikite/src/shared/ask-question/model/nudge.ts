@@ -4,8 +4,13 @@ import { nudgeAtom, previousThemeAtom } from "#/shared/interview/index.ts";
 import type { Nudge } from "#/shared/interview/index.ts";
 import { read, write } from "#/shared/lib/registry.ts";
 
+/** @hime5 kikite.nudge.first */
 const FIRST = 1;
+
+/** @hime5 kikite.nudge.first-time */
 const FIRST_TIME = "さっきまで、何をしていましたか？";
+
+/** @hime5 kikite.nudge.smaller */
 const SMALLER = "今日は何時に起きましたか？";
 
 const textFor = (level: number, previous: Option.Option<string>): string => {
@@ -18,6 +23,7 @@ const textFor = (level: number, previous: Option.Option<string>): string => {
   });
 };
 
+/** @hime5 kikite.nudge.none */
 const NONE = 0;
 
 const levelOf = (shown: Option.Option<Nudge>): number =>

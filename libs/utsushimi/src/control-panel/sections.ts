@@ -5,7 +5,10 @@ import type { Sections } from "#/keep-settings/index.ts";
 
 import { Dom } from "./dom.ts";
 
+/** @hime5 utsushimi.sections.open */
 const OPEN = "open";
+
+/** @hime5 utsushimi.sections.section */
 const SECTION = ".sec";
 
 const outerOf = (section: HTMLElement): Option.Option<HTMLElement> =>

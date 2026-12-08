@@ -20,15 +20,23 @@ export type Rig = Readonly<{
   flagFolded: Object3D;
 }>;
 
+/** @hime5 tactics-base.rig.voxel */
 export const VOXEL = 0.105;
+
+/** @hime5 tactics-base.rig.joint */
 const JOINT = { shoulder: 4.3, chest: 10, neck: 10.9, middle: 0 } as const;
+
+/** @hime5 tactics-base.rig.hit */
 const HIT = { width: 1.15, height: 1.9, half: 2 } as const;
 
+/** @hime5 tactics-base.rig.hit-shape */
 const hitShape = new BoxGeometry(HIT.width, HIT.height, HIT.width).translate(
   JOINT.middle,
   HIT.height / HIT.half,
   JOINT.middle,
 );
+
+/** @hime5 tactics-base.rig.hit-paint */
 const hitPaint = new MeshBasicMaterial();
 
 const jointAt = (x: number, y: number, ...parts: readonly Object3D[]): Group => {

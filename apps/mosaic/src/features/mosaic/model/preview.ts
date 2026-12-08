@@ -5,8 +5,13 @@ import { SITE_ORIGIN } from "#/shared/config/index.ts";
 import { bundledMosaic, slugFile, variantFile } from "#/shared/mosaic/index.ts";
 import type { Mosaic } from "#/shared/mosaic/index.ts";
 
+/** @hime5 mosaic.preview.overview */
 const OVERVIEW = 0;
+
+/** @hime5 mosaic.preview.best-variant */
 const BEST_VARIANT = 0;
+
+/** @hime5 mosaic.preview.block-file */
 const BLOCK_FILE = 2;
 
 type Found = Readonly<{ slug: string; mosaic: Mosaic }>;

@@ -10,8 +10,10 @@ export type Script = Readonly<{ code: string; song: string }>;
 
 const Lines = Schema.Array(LineSchema);
 
+/** @hime5 rpp-kit-demo.runner.timeout */
 const TIMEOUT = "3 seconds";
 
+/** @hime5 rpp-kit-demo.runner.harness */
 const HARNESS = `"use strict";
 const __lines = [];
 const __format = (value) => {

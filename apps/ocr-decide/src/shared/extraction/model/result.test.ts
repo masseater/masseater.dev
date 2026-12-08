@@ -5,6 +5,7 @@ import { COPY } from "#/shared/config/index.ts";
 
 import { linesOf } from "./result.ts";
 
+/** @hime5 ocr-decide.result.test.field-labels */
 const FIELD_LABELS = ["発行者", "発行日", "合計金額", "消費税額", "登録番号"];
 
 const valuesOf = (lines: ReturnType<typeof linesOf>): Readonly<Record<string, string>> =>

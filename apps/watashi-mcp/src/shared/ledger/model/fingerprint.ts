@@ -9,10 +9,13 @@ export type Fingerprint = Readonly<{ normalized: string; hash: string }>;
 
 export type Source = Readonly<{ accountId: string; entries: readonly Entry[] }>;
 
+/** @hime5 watashi-mcp.fingerprint.separator */
 const SEPARATOR = "\u0000";
 
+/** @hime5 watashi-mcp.fingerprint.first */
 const FIRST = 0;
 
+/** @hime5 watashi-mcp.fingerprint.step */
 const STEP = 1;
 
 const keyOf =

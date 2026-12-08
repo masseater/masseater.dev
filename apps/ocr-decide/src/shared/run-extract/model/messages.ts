@@ -4,6 +4,7 @@ import { UiSchema } from "effect/ui";
 import { LineSchema, PictureSchema, WAYS } from "#/shared/extraction/index.ts";
 import type { Source } from "#/shared/extraction/index.ts";
 
+/** @hime5 ocr-decide.messages.no-key */
 const NO_KEY = "";
 
 /** @stability experimental */
@@ -34,6 +35,7 @@ export const RunPanelModel = Schema.Struct({
   run: RunState,
 });
 
+/** @hime5 ocr-decide.messages.empty-key */
 export const EMPTY_KEY = Redacted.make(NO_KEY);
 
 export interface Request {

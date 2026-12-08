@@ -3,9 +3,16 @@ import type { Html } from "effect/ui/html";
 
 import { Arrow } from "#/shared/ui/index.ts";
 
+/** @hime5 portfolio.not-found.code */
 const CODE = "404";
+
+/** @hime5 portfolio.not-found.title */
 const TITLE = "ページが見つからない";
+
+/** @hime5 portfolio.not-found.message */
 const MESSAGE = "URL が間違っているか、ページが移動した可能性がある。";
+
+/** @hime5 portfolio.not-found.back */
 const BACK = "トップへ戻る";
 
 /** @stability experimental */

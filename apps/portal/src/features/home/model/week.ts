@@ -1,7 +1,9 @@
 import { DateTime, Option, pipe } from "effect";
 
+/** @hime5 portal.week.week */
 const WEEK = { days: 6 } as const;
 
+/** @hime5 portal.week.previous */
 const PREVIOUS = { days: 7 } as const;
 
 const shift = ({ day, by }: Readonly<{ day: string; by: Readonly<{ days: number }> }>): string =>

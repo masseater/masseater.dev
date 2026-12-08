@@ -12,10 +12,19 @@ import {
 } from "#/shared/ranking/index.ts";
 import type { Ranked } from "#/shared/ranking/index.ts";
 
+/** @hime5 nimado.summary-row.youtube-leads */
 const YOUTUBE_LEADS = "text-youtube-lead";
+
+/** @hime5 nimado.summary-row.nico-leads */
 const NICO_LEADS = "text-nico-lead";
+
+/** @hime5 nimado.summary-row.no-gap */
 const NO_GAP = "text-muted-foreground";
+
+/** @hime5 nimado.summary-row.no-tone */
 const NO_TONE = "";
+
+/** @hime5 nimado.summary-row.zero */
 const ZERO = 0;
 
 const gapTone = (value: Option.Option<number>): string =>

@@ -13,8 +13,10 @@ import { NUDGE, RECORD_TOOL, needsNudge } from "#/features/build-traits/model/an
 import { AnalysisResult } from "#/shared/trait/index.ts";
 import type { AnalysisResultValue } from "#/shared/trait/index.ts";
 
+/** @hime5 watashi-mcp.trait-pi.trait-model */
 export const TRAIT_MODEL = "@cf/thinkingmachines/inkling-2-small";
 
+/** @hime5 watashi-mcp.trait-pi.instructions */
 const INSTRUCTIONS = Arr.join(
   [
     "You read notes and records written by one person, the owner, and link them to the owner's traits.",
@@ -28,6 +30,7 @@ const INSTRUCTIONS = Arr.join(
   "\n",
 );
 
+/** @hime5 watashi-mcp.trait-pi.record-tool */
 const recordTool = defineTool({
   name: RECORD_TOOL,
   description: "Record the observations found in the sources. Call it once with all of them.",
@@ -168,6 +171,7 @@ export const missingCallText = ({
 }: Readonly<{ outcome: string; entries: readonly unknown[] }>): string =>
   `no ${RECORD_TOOL} call (${outcome}): ${lastSaid(entries)}`;
 
+/** @hime5 watashi-mcp.trait-pi.recent */
 const RECENT = 20;
 
 const newestFirstOf = (entries: readonly unknown[]): readonly unknown[] =>
@@ -176,8 +180,10 @@ const newestFirstOf = (entries: readonly unknown[]): readonly unknown[] =>
     Arr.flatMap((entry) => Arr.reverse(messagesOf(entry))),
   );
 
+/** @hime5 watashi-mcp.trait-pi.from-newest */
 const FROM_NEWEST = Option.getOrUndefined(Option.none<Cursor>());
 
+/** @hime5 watashi-mcp.trait-pi.nudge-decision */
 const NUDGE_DECISION: Readonly<{ kind: "continue"; continue: string }> = {
   kind: "continue",
   continue: NUDGE,
@@ -189,6 +195,7 @@ const nudgeOf = (needed: boolean): Option.Option<typeof NUDGE_DECISION> =>
     Option.filter(() => needed),
   );
 
+/** @hime5 watashi-mcp.trait-pi.nudge-hook */
 const nudgeHook = hook(GenerationTask, {
   onYield: (answer, api, context) =>
     Effect.runPromise(

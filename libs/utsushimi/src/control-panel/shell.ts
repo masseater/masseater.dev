@@ -26,4 +26,5 @@ const sectionsOf = (parts: PanelParts, root: HTMLElement): SectionState => {
   return sections;
 };
 
+/** @hime5 utsushimi.shell.shell */
 export const Shell = { insert, sectionsOf };

@@ -12,9 +12,16 @@ export interface Analysis {
   readonly second: number;
 }
 
+/** @hime5 utsushimi.analyse.rate */
 const RATE = { target: 11_025, orderPerKilohertz: 1000, orderExtra: 3 };
+
+/** @hime5 utsushimi.analyse.window */
 const WINDOW = { emphasis: 0.97, hammingBase: 0.54, hammingSwing: 0.46 };
+
+/** @hime5 utsushimi.analyse.first */
 const FIRST = { low: 220, high: 1200, gateShare: 0.6 };
+
+/** @hime5 utsushimi.analyse.arity */
 const ARITY = 2;
 
 export interface Decimation {

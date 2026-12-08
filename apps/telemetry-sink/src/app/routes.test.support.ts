@@ -8,13 +8,19 @@ import { sha256Hex } from "#/shared/lib/digest.ts";
 
 import { routed } from "./routes.ts";
 
+/** @hime5 telemetry-sink.routes.test.support.origin */
 const ORIGIN = "https://telemetry.masseater.dev";
+
+/** @hime5 telemetry-sink.routes.test.support.now */
 const NOW = Date.parse("2026-12-02T05:00:00Z");
 
+/** @hime5 telemetry-sink.routes.test.support.key */
 export const KEY = "test-key";
 
+/** @hime5 telemetry-sink.routes.test.support.open */
 const OPEN: Limiter = { limit: () => Promise.resolve({ success: true }) };
 
+/** @hime5 telemetry-sink.routes.test.support.flooded */
 export const FLOODED: Limiter = { limit: () => Promise.resolve({ success: false }) };
 
 export interface MemoryBucket extends Bucket {

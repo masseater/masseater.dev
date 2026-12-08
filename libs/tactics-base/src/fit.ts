@@ -10,12 +10,25 @@ export type Fit = Readonly<{
   dot: number;
 }>;
 
+/** @hime5 tactics-base.fit.dot */
 const DOT = 2;
+
+/** @hime5 tactics-base.fit.least */
 const LEAST = 16;
+
+/** @hime5 tactics-base.fit.slack */
 const SLACK = 0.02;
+
+/** @hime5 tactics-base.fit.limit */
 const LIMIT = 4096;
+
+/** @hime5 tactics-base.fit.sharpest */
 const SHARPEST = 8;
+
+/** @hime5 tactics-base.fit.one */
 const ONE = 1;
+
+/** @hime5 tactics-base.fit.draft */
 const DRAFT = {
   wide: { width: 1440, height: 900 },
   tall: { width: 390, height: 844 },

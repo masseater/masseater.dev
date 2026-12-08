@@ -1,9 +1,18 @@
 import { useEffect } from "react";
 
+/** @hime5 kikite.type-anywhere.answer-id */
 export const ANSWER_ID = "answer";
+
+/** @hime5 kikite.type-anywhere.interactive */
 const INTERACTIVE = "button, a, input, textarea";
+
+/** @hime5 kikite.type-anywhere.field */
 const FIELD = "input, textarea";
+
+/** @hime5 kikite.type-anywhere.character */
 const CHARACTER = 1;
+
+/** @hime5 kikite.type-anywhere.ime */
 const IME = "Process";
 
 export const focusAnswer = (): void => {

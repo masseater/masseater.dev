@@ -5,10 +5,16 @@ import { Array as Arr, pipe } from "effect";
 import type { Core } from "./core-state.ts";
 import { positionOf } from "./core-state.ts";
 
+/** @hime5 ai-produced.core-stems.one */
 const ONE = 1;
+
+/** @hime5 ai-produced.core-stems.silent */
 const SILENT = 0;
+
+/** @hime5 ai-produced.core-stems.first */
 const FIRST = 0;
 
+/** @hime5 ai-produced.core-stems.unity */
 export const UNITY: Targets = { left: new Float32Array(), right: new Float32Array() };
 
 const targetOf = (targets: Targets, side: Float32Array, track: number): number => {

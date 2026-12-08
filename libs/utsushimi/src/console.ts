@@ -46,5 +46,5 @@ const open = (
   );
 };
 
-/** @internal */
+/** @hime5 utsushimi.console.console @internal */
 export const Console = { open };

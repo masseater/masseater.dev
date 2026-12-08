@@ -6,6 +6,7 @@ import type { Html } from "effect/ui/html";
 
 import { COPY } from "#/shared/config/index.ts";
 
+/** @hime5 injection-bisect-demo.format-field.text-formats */
 const TEXT_FORMATS = formatsOf({ readers: [] });
 
 const [AUTO_FORMAT] = TEXT_FORMATS;

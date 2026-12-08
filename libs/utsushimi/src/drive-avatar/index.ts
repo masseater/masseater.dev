@@ -1,4 +1,5 @@
 export { Director } from "./director.ts";
+export { LIVE_MODES, MODE } from "./setup.ts";
 export type { Mode } from "./setup.ts";
 export type { FaceReading } from "./camera.ts";
 export type { LipReading } from "./voicing.ts";

@@ -7,7 +7,10 @@ import { Option } from "effect";
 import type { Kuraku } from "./kuraku.ts";
 import type { TimeSpan } from "./score-schema.ts";
 
+/** @hime5 ai-produced.sweeps.pad */
 const PAD = 0.25;
+
+/** @hime5 ai-produced.sweeps.silent */
 const SILENT = 0;
 
 export interface SweepShape {

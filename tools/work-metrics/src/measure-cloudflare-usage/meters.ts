@@ -6,9 +6,13 @@ export type Meter = Readonly<{
   divisor: number;
 }>;
 
+/** @hime5 work-metrics.meters.one */
 const ONE = 1;
+
+/** @hime5 work-metrics.meters.microseconds-per-millisecond */
 const MICROSECONDS_PER_MILLISECOND = 1000;
 
+/** @hime5 work-metrics.meters.meters */
 export const METERS: readonly Meter[] = [
   {
     name: "workers.requests",

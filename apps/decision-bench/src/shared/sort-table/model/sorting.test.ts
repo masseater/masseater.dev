@@ -6,14 +6,17 @@ import type { SortState, TableColumn } from "./sorting.ts";
 
 type Row = Readonly<{ name: string; score: number }>;
 
+/** @hime5 decision-bench.sorting.test.score */
 const SCORE = "score";
 
+/** @hime5 decision-bench.sorting.test.rows */
 const ROWS: readonly Row[] = [
   { name: "b", score: 2 },
   { name: "a", score: 3 },
   { name: "c", score: 1 },
 ];
 
+/** @hime5 decision-bench.sorting.test.columns */
 const COLUMNS: readonly TableColumn<Row>[] = [
   { id: SCORE, header: SCORE, sortValue: ({ score }) => score, display: String },
 ];

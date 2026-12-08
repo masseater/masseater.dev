@@ -23,13 +23,13 @@ export type NavItem = Readonly<{ label: string; route: AppRouteValue; icon: Icon
 /** @stability experimental */
 export type NavGroup = Readonly<{ label: string; items: readonly NavItem[] }>;
 
-/** @stability experimental */
+/** @hime5 portal.nav.home @stability experimental */
 export const HOME: NavItem = { label: "ホーム", route: AppRoute.Home({ search: {} }), icon: House };
 
-/** @stability experimental */
+/** @hime5 portal.nav.top-group @stability experimental */
 export const TOP_GROUP: NavGroup = { label: "トップ", items: [HOME] };
 
-/** @stability experimental */
+/** @hime5 portal.nav.nav-groups @stability experimental */
 export const NAV_GROUPS: readonly NavGroup[] = [
   {
     label: "watashi",
@@ -87,6 +87,7 @@ const pairsOf = (group: NavGroup): readonly (readonly [NavGroup, NavItem])[] =>
     Arr.map((item) => [group, item] as const),
   );
 
+/** @hime5 portal.nav.items */
 const ITEMS: readonly (readonly [NavGroup, NavItem])[] = pipe(
   NAV_GROUPS,
   Arr.flatMap((group) => pairsOf(group)),

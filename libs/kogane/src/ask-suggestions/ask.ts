@@ -20,11 +20,22 @@ import { runDetached } from "#/detach.ts";
 import { KoganeClient, koganeClientLayer } from "./client.ts";
 import { suggestionsText } from "./suggestions-text.ts";
 
+/** @hime5 kogane.ask.starting-file */
 const STARTING_FILE = "starting";
+
+/** @hime5 kogane.ask.start-grace-minutes */
 const START_GRACE_MINUTES = 1;
+
+/** @hime5 kogane.ask.answer-seconds */
 const ANSWER_SECONDS = 3;
+
+/** @hime5 kogane.ask.start-grace */
 const START_GRACE = Duration.minutes(START_GRACE_MINUTES);
+
+/** @hime5 kogane.ask.answer-limit */
 const ANSWER_LIMIT = Duration.seconds(ANSWER_SECONDS);
+
+/** @hime5 kogane.ask.no-suggestions */
 const NO_SUGGESTIONS: readonly Suggestion[] = [];
 
 const PromptInput = Schema.Struct({ prompt: Schema.String, cwd: Schema.String });

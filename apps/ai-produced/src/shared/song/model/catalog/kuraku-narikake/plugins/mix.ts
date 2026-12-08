@@ -32,4 +32,5 @@ const mixed = Effect.fn("kuraku.mix")(function* mixed(request: MixRequest) {
   return mix;
 });
 
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.plugin */
 export const plugin: MixPlugin = { kind: "mix", mix: mixed, part: trackPart };

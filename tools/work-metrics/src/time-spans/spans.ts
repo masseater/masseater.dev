@@ -28,13 +28,28 @@ export type SpanCost = Readonly<{
   maxSeconds: number;
 }>;
 
+/** @hime5 work-metrics.spans.nanos-per-second */
 const NANOS_PER_SECOND = 1_000_000_000;
+
+/** @hime5 work-metrics.spans.digits */
 const DIGITS = 1;
+
+/** @hime5 work-metrics.spans.nothing */
 const NOTHING = 0;
+
+/** @hime5 work-metrics.spans.separator */
 const SEPARATOR = "\u0000";
+
+/** @hime5 work-metrics.spans.queued-suffix */
 const QUEUED_SUFFIX = " (queued)";
+
+/** @hime5 work-metrics.spans.name-limit */
 const NAME_LIMIT = 80;
+
+/** @hime5 work-metrics.spans.commit */
 const COMMIT = /@[0-9a-f]{7,40}/gu;
+
+/** @hime5 work-metrics.spans.spaces */
 const SPACES = /\s+/gu;
 
 const has =
@@ -42,6 +57,7 @@ const has =
   (span: TimedSpan): boolean =>
     key in span.attributes;
 
+/** @hime5 work-metrics.spans.kinds */
 const KINDS: readonly (readonly [string, (span: TimedSpan) => boolean])[] = [
   ["task", has("vp.task.command")],
   ["action", has("github.action.id")],
@@ -51,6 +67,7 @@ const KINDS: readonly (readonly [string, (span: TimedSpan) => boolean])[] = [
   ["pipeline", has("cicd.pipeline.result")],
 ];
 
+/** @hime5 work-metrics.spans.other */
 const OTHER = "span";
 
 const kindOf = (span: TimedSpan): string =>
@@ -116,6 +133,7 @@ export const spanCosts = (spans: readonly TimedSpan[]): readonly SpanCost[] =>
     byTotal,
   );
 
+/** @hime5 work-metrics.spans.columns */
 const COLUMNS = ["name", "runs", "totalSeconds", "p50Seconds", "p90Seconds", "maxSeconds"];
 
 const sectionOf =

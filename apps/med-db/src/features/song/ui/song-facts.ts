@@ -6,6 +6,7 @@ import type { Html } from "effect/ui/html";
 import type { SongDetail } from "#/shared/catalog-views/index.ts";
 import { Cell, Row } from "#/shared/ui/index.ts";
 
+/** @hime5 med-db.song-facts.label */
 const LABEL = "原曲情報";
 
 /** @stability experimental */

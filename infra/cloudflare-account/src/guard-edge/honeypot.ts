@@ -21,6 +21,7 @@ const toDataPoint = (request: Request): AnalyticsEngineDataPoint => {
   };
 };
 
+/** @hime5 cloudflare-account.honeypot.worker */
 const worker = {
   fetch: (request: Request, env: Readonly<HoneypotEnv>): Response => {
     env.HONEYPOT.writeDataPoint(toDataPoint(request));

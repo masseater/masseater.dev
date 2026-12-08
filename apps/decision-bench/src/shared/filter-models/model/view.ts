@@ -9,7 +9,10 @@ export type ScopeValue = typeof Scope.Type;
 
 export type ModelView = Readonly<{ scope: ScopeValue; query: string }>;
 
+/** @hime5 decision-bench.view.top-count */
 export const TOP_COUNT = 10;
+
+/** @hime5 decision-bench.view.first */
 const FIRST = 0;
 
 const narrow = <Item>({

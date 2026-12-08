@@ -60,6 +60,7 @@ const AnalysisRequest = Schema.Struct({
   traits: Schema.Array(KnownTrait),
 });
 
+/** @hime5 watashi-mcp.trait-analysis.draft */
 const Draft = {
   kind: TraitKind,
   limited: Limited,

@@ -14,6 +14,7 @@ import { SCRIPT_LENGTH, TIMELINE } from "./script.ts";
 import { QUIET } from "./speech.ts";
 import type { Speech, Spoken } from "./speech.ts";
 
+/** @hime5 utsushimi.drive-avatar.demo.demo */
 const DEMO = {
   millis: 1000,
   frameMax: 0.1,
@@ -30,6 +31,7 @@ const DEMO = {
   smile: 0.42,
 };
 
+/** @hime5 utsushimi.drive-avatar.demo.wobble */
 const WOBBLE = {
   first: 0.61,
   second: 1.37,
@@ -41,6 +43,7 @@ const WOBBLE = {
   thirdSeed: 3.3,
 };
 
+/** @hime5 utsushimi.drive-avatar.demo.sways */
 const SWAYS = {
   yaw: { big: 1.5, small: 1.2, bigRate: 1, smallRate: 0.23, bigSeed: 1, smallSeed: 5 },
   pitch: { big: 2.4, small: 1.6, bigRate: 1, smallRate: 0.2, bigSeed: 2.7, smallSeed: 9 },
@@ -223,4 +226,5 @@ export class Demo {
   };
 }
 
+/** @hime5 utsushimi.drive-avatar.demo.wobble-functions */
 export const Wobble = { wob };

@@ -7,13 +7,26 @@ export type Utterance = Readonly<{ uuid: string; timestamp: string; text: string
 
 type Candidate = Readonly<{ uuid: string; timestamp: string; owner: boolean; text: string }>;
 
+/** @hime5 watashi-mcp.owner-utterance.wake */
 const WAKE = /<wake[\s>]/u;
+
+/** @hime5 watashi-mcp.owner-utterance.relay */
 const RELAY = /<relay[\s>]/u;
+
+/** @hime5 watashi-mcp.owner-utterance.spoken */
 const SPOKEN =
   /<message\b[^>]*\bfrom="human"[^>]*>(?<message>[\s\S]*?)<\/message>|<cited\b[^>]*\bauthor="user"[^>]*>(?<cited>[\s\S]*?)<\/cited>/gu;
+
+/** @hime5 watashi-mcp.owner-utterance.reminder */
 const REMINDER = /<system-reminder>[\s\S]*?<\/system-reminder>/gu;
+
+/** @hime5 watashi-mcp.owner-utterance.machine */
 const MACHINE = /^<(?:local-command-|bash-stdout|bash-stderr|task-notification)/u;
+
+/** @hime5 watashi-mcp.owner-utterance.human */
 const HUMAN = "human";
+
+/** @hime5 watashi-mcp.owner-utterance.entities */
 const ENTITIES: readonly (readonly [RegExp, string])[] = [
   [/&lt;/gu, "<"],
   [/&gt;/gu, ">"],

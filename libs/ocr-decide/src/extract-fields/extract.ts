@@ -11,7 +11,19 @@ import { assignFields } from "./assign.ts";
 import type { DecisionModel } from "./assign.ts";
 import { extractFromImage, rereadLowConfidence } from "./generate.ts";
 
-export const METHODS = ["ocr-decision", "ocr-reread-decision", "image-generation"] as const;
+/** @hime5 ocr-decide.extract.methods-by-name */
+export const METHOD = {
+  ocrDecision: "ocr-decision",
+  ocrRereadDecision: "ocr-reread-decision",
+  imageGeneration: "image-generation",
+} as const;
+
+/** @hime5 ocr-decide.extract.methods */
+export const METHODS = [
+  METHOD.ocrDecision,
+  METHOD.ocrRereadDecision,
+  METHOD.imageGeneration,
+] as const;
 
 export type Method = (typeof METHODS)[number];
 
@@ -22,6 +34,7 @@ export interface ExtractRequest {
   readonly model: DecisionModel;
 }
 
+/** @hime5 ocr-decide.extract.no-cost */
 const NO_COST = 0;
 
 const correct = (

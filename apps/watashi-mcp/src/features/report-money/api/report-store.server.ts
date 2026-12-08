@@ -23,12 +23,16 @@ export type TransactionPage = Readonly<{
   next: string | null;
 }>;
 
+/** @hime5 watashi-mcp.report-store.server.page-size */
 const PAGE_SIZE = 100;
 
+/** @hime5 watashi-mcp.report-store.server.peek */
 const PEEK = 1;
 
+/** @hime5 watashi-mcp.report-store.server.cursor-separator */
 const CURSOR_SEPARATOR = "|";
 
+/** @hime5 watashi-mcp.report-store.server.decimal */
 const DECIMAL = 10;
 
 const inPeriod = ({ from, to }: Period): SQL | undefined =>

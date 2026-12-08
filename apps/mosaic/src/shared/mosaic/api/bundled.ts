@@ -3,6 +3,7 @@ import { Option, Record, Schema } from "effect";
 
 import type { Mosaic } from "./paths.ts";
 
+/** @hime5 mosaic.bundled.public */
 const PUBLIC = "../../../../public";
 
 const decodeMosaic = Schema.decodeUnknownOption(PublishedMosaic);

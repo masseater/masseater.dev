@@ -9,6 +9,7 @@ import { defineConfig } from "vite-plus";
 
 import { CACHE_HOST } from "./src/shared/config/index.ts";
 
+/** @hime5 task-cache.vite.config.probe-namespace */
 const PROBE_NAMESPACE = "probe";
 
 export default defineConfig({

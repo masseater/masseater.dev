@@ -6,14 +6,31 @@ import constants from "#/dsp/tuning.json";
 import type { Bus } from "./bus.ts";
 import type { Label, Ledger, Placement, SampleInfo, Sweep } from "./placement.ts";
 
+/** @hime5 fumx-studio.paste.control-rate */
 const CONTROL_RATE = 16;
+
+/** @hime5 fumx-studio.paste.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.paste.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.paste.first */
 const FIRST = 0;
+
+/** @hime5 fumx-studio.paste.step */
 const STEP = 1;
+
+/** @hime5 fumx-studio.paste.quarter-turn */
 const QUARTER_TURN = 4;
+
+/** @hime5 fumx-studio.paste.spare */
 const SPARE = 2;
+
+/** @hime5 fumx-studio.paste.default-attack */
 const DEFAULT_ATTACK = 8e-4;
+
+/** @hime5 fumx-studio.paste.default-release */
 const DEFAULT_RELEASE = 4e-3;
 
 export interface Desk {

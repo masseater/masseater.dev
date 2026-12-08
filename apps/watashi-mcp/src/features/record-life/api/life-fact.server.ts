@@ -2,6 +2,8 @@ import { Effect, Option, pipe } from "effect";
 
 import type { Database } from "#/shared/db/index.server.ts";
 import type { StorageFailed } from "#/shared/db/index.ts";
+import { LIFE_RECORD } from "#/shared/db/life-record.table.ts";
+import { REVISION_OP } from "#/shared/db/revision.table.ts";
 import { findNewest, snapshotOf, succeedRecord } from "#/shared/life-record/index.server.ts";
 import type { LifeEntry, Notice, NewRecord, Writer } from "#/shared/life-record/index.server.ts";
 import type { ItemResult, Body } from "#/shared/life-record/index.ts";
@@ -22,7 +24,7 @@ type FactKey = Readonly<{ about: string; topic: string; start: string }>;
 
 type Successor = Readonly<{ writer: Writer; input: NewRecord; until: string }>;
 
-const isOpen = (body: Body): boolean => columnsOf("profile_fact")(body).dayEnd === NONE;
+const isOpen = (body: Body): boolean => columnsOf(LIFE_RECORD.profileFact)(body).dayEnd === NONE;
 
 const factToEnd = (
   body: Body,
@@ -30,7 +32,7 @@ const factToEnd = (
 ): Effect.Effect<Option.Option<LifeEntry>, StorageFailed, Database> => {
   if (isOpen(body)) {
     return findNewest({
-      record: "profile_fact",
+      record: LIFE_RECORD.profileFact,
       label: key.topic,
       open: { about: key.about, startedBy: key.start },
     });
@@ -52,7 +54,7 @@ const succeedFact =
       ended: {
         entry,
         snapshot: { ...snapshotOf(entry), body: { ...entry.body, until } },
-        op: "update",
+        op: REVISION_OP.update,
       },
       created: input,
     }).pipe(
@@ -72,7 +74,7 @@ const scheduledNotices =
   };
 
 const startOrToday = (body: Body, today: string): string => {
-  const start = columnsOf("profile_fact")(body).dayStart;
+  const start = columnsOf(LIFE_RECORD.profileFact)(body).dayStart;
   if (start === NONE) {
     return today;
   }

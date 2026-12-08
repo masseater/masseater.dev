@@ -2,10 +2,13 @@ import { Website } from "@alchemy.run/cloudflare";
 import { website } from "@masseater.dev/plover/stack";
 import { Effect } from "effect";
 
+/** @hime5 cloudflare-account.path-site.zone */
 const ZONE = "masseater.dev";
 
+/** @hime5 cloudflare-account.path-site.plover-cpu-ms */
 const PLOVER_CPU_MS = 5000;
 
+/** @hime5 cloudflare-account.path-site.plover-worker */
 const PLOVER_WORKER = "Web";
 
 const routesUnder = (basePath: string): { pattern: string; zoneName: string }[] => [

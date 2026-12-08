@@ -8,7 +8,10 @@ import type { Idea, JoinIdea, StackIdea } from "#/project/index.ts";
 import { Pick } from "./messages.ts";
 import type { AnyPick, ExploreModel } from "./messages.ts";
 
+/** @hime5 nembrook.rows.hot */
 const HOT = 0.6;
+
+/** @hime5 nembrook.rows.all */
 const ALL = "";
 
 export type StackLike = Pick<Stack, "bars" | "chordAgree" | "chords" | "clash" | "songs">;

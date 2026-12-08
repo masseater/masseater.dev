@@ -3,8 +3,10 @@ import { UiSchema } from "effect/ui";
 
 import { song } from "#/shared/song/index.ts";
 
+/** @hime5 rpp-kit-demo.playback.start */
 const START = 0;
 
+/** @hime5 rpp-kit-demo.playback.next */
 const NEXT = 1;
 
 /** @stability experimental */
@@ -32,7 +34,7 @@ export const PlayerEvent = UiSchema.TaggedEnum({
 /** @stability experimental */
 export type PlayerEventValue = typeof PlayerEvent.Type;
 
-/** @stability experimental */
+/** @hime5 rpp-kit-demo.playback.stopped @stability experimental */
 export const STOPPED: PlaybackValue = { run: Option.none(), position: START, runs: START };
 
 const begin = (playback: PlaybackValue, from: number): PlaybackValue => ({

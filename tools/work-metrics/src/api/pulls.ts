@@ -5,6 +5,7 @@ import { millis } from "#/time.ts";
 
 export type Repository = Readonly<{ owner: string; repo: string }>;
 
+/** @hime5 work-metrics.pulls.page-size */
 export const PAGE_SIZE = 100;
 
 const mergedSince =

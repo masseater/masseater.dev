@@ -9,17 +9,40 @@ import { writeSealed } from "#/api/index.ts";
 
 import { atprotoRoute, issueAppPassword } from "./atproto.ts";
 
+/** @hime5 repositories.atproto.test.password-row */
 const PASSWORD_ROW = "atp_app_password";
+
+/** @hime5 repositories.atproto.test.attempts-row */
 const ATTEMPTS_ROW = "atp_attempts";
+
+/** @hime5 repositories.atproto.test.sealed-prefix */
 const SEALED_PREFIX = "v1.";
+
+/** @hime5 repositories.atproto.test.password */
 const PASSWORD = `fake-${randomKey()}`;
+
+/** @hime5 repositories.atproto.test.issued */
 const ISSUED = Option.some({ atpAppPassword: PASSWORD });
+
+/** @hime5 repositories.atproto.test.broker-url */
 const BROKER_URL = "https://credentials.masseater.dev/";
+
+/** @hime5 repositories.atproto.test.submit-url */
 const SUBMIT_URL = `${BROKER_URL}atproto/app-password`;
+
+/** @hime5 repositories.atproto.test.limit */
 const LIMIT = 5;
+
+/** @hime5 repositories.atproto.test.over-limit */
 const OVER_LIMIT = 7;
+
+/** @hime5 repositories.atproto.test.unhandled */
 const UNHANDLED = 0;
+
+/** @hime5 repositories.atproto.test.unauthorized */
 const UNAUTHORIZED = 401;
+
+/** @hime5 repositories.atproto.test.too-many-requests */
 const TOO_MANY_REQUESTS = 429;
 
 type Env = MemoryStore["env"];
@@ -47,8 +70,13 @@ const submitWrong = (env: Env): Effect.Effect<number> =>
     Option.getOrElse(encodeJson({ password: `wrong-${PASSWORD}` }), () => ""),
   );
 
+/** @hime5 repositories.atproto.test.owner-did */
 const OWNER_DID = "did:plc:sz2kxumpsjbch3kgnsjjed5z";
+
+/** @hime5 repositories.atproto.test.fake-jwt */
 const FAKE_JWT = "eyJhbGciOiJub25lIn0.e30.";
+
+/** @hime5 repositories.atproto.test.no-content */
 const NO_CONTENT = 204;
 
 const Credentials = Schema.Struct({ password: Schema.String });
@@ -68,6 +96,7 @@ const session = (submitted: unknown): Response => {
   );
 };
 
+/** @hime5 repositories.atproto.test.network */
 const network = setupServer(
   http.post("https://bsky.social/xrpc/com.atproto.server.createSession", ({ request }) =>
     Effect.runPromise(Effect.promise(() => request.json()).pipe(Effect.map(session))),

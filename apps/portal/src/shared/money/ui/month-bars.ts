@@ -4,9 +4,13 @@ import type { MonthTotalValue } from "#/shared/money/model/money.ts";
 import { monthLabel } from "#/shared/money/model/month-label.ts";
 import { YEN } from "#/shared/money/model/yen.ts";
 
+/** @hime5 portal.month-bars.text */
 const TEXT = { income: "収入", expense: "支出" } as const;
 
+/** @hime5 portal.month-bars.half */
 const HALF = 2;
+
+/** @hime5 portal.month-bars.zero */
 const ZERO = 0;
 
 export const monthLines = (month: MonthTotalValue): readonly string[] => [

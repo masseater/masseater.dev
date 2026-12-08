@@ -5,6 +5,7 @@ import { Base64 } from "effect/encoding";
 
 import { trimmedSoundFont } from "#/render-medley/index.server.ts";
 
+/** @hime5 nembrook.trim-soundfont-command.command */
 const command = Command.make(
   "trim-soundfont",
   {

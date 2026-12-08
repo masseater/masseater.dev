@@ -8,6 +8,7 @@ import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import { TokenNotGrantable } from "./token-not-grantable.ts";
 
+/** @hime5 repositories.grant-permissions.account-scope */
 const ACCOUNT_SCOPE = "com.cloudflare.api.account";
 
 export type NextPolicies = UpdateTokenRequest["policies"];

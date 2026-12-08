@@ -14,7 +14,10 @@ import { STRATEGIES, STRATEGY_IDS } from "#/shared/config/index.ts";
 
 export type Prompt = Readonly<{ system: string; user: string }>;
 
+/** @hime5 kikite.prompts.none */
 const NONE = "（まだ無い）";
+
+/** @hime5 kikite.prompts.unknown-theme */
 const UNKNOWN_THEME = "（まだ分からない）";
 
 const bullets = (items: readonly string[]): string => {
@@ -58,6 +61,7 @@ const leadLine = ({ topic, detail, source }: InterviewLead): string =>
 const leadLines = (leads: readonly InterviewLead[]): string =>
   pipe(leads, Arr.map(leadLine), bullets);
 
+/** @hime5 kikite.prompts.summary-system */
 const SUMMARY_SYSTEM = pipe(
   [
     "あなたはヒアリングの記録係である。話し手は 1 人で、何を話したいのかを決めずに話し始めている。発言は音声認識の文字起こしや手で打った文字で、誤変換や言いよどみを含む。",
@@ -79,12 +83,14 @@ export const summaryPrompt = (request: SummaryBody): Prompt => ({
   ),
 });
 
+/** @hime5 kikite.prompts.policy-lines */
 const policyLines = pipe(
   STRATEGY_IDS,
   Arr.map((id) => `- ${id}（${STRATEGIES[id].label}）: ${STRATEGIES[id].policy}`),
   Arr.join("\n"),
 );
 
+/** @hime5 kikite.prompts.question-system */
 const QUESTION_SYSTEM = pipe(
   [
     "あなたは話し手本人の考えを引き出す聞き手である。話し手は何を話したいのかを決めずに来ていて、テーマを見つけるところから付き合う。発言は音声認識の文字起こしや手で打った文字で、誤変換を含む。",
@@ -125,6 +131,7 @@ export const questionPrompt = (request: QuestionBody): Prompt => ({
   ),
 });
 
+/** @hime5 kikite.prompts.research-system */
 const RESEARCH_SYSTEM = pipe(
   [
     "あなたはヒアリングの裏方の調査係である。聞き手が話を広げるために使う手がかりを探す。話し手は何を話したいのかを自分でも分からないまま話している。",
@@ -150,6 +157,7 @@ export const researchPrompt = (request: ResearchBody): Prompt => ({
   ),
 });
 
+/** @hime5 kikite.prompts.correction-system */
 const CORRECTION_SYSTEM = pipe(
   [
     "あなたは音声認識の文字起こしを直す係である。発言は日本語の話し言葉で、固有名詞や技術用語が誤変換されている。",

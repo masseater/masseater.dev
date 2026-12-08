@@ -3,8 +3,10 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { ownerUtterances } from "./owner-utterance.ts";
 
+/** @hime5 watashi-mcp.owner-utterance.test.at */
 const AT = "2026-11-09T15:19:34.000Z";
 
+/** @hime5 watashi-mcp.owner-utterance.test.base */
 const BASE =
   '"cwd":"/home/user","entrypoint":"cli","gitBranch":"main","isSidechain":false,"parentUuid":null,"sessionId":"s1","userType":"external","version":"2.1.0"';
 

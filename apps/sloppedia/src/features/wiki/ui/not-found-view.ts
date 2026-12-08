@@ -3,10 +3,13 @@ import type { Html } from "effect/ui/html";
 
 import { BASE_PATH } from "#/shared/config/index.ts";
 
+/** @hime5 sloppedia.not-found-view.title */
 const TITLE = "ページが見つからない";
 
+/** @hime5 sloppedia.not-found-view.message */
 const MESSAGE = "URL が間違っているか、記事が移動した可能性がある。";
 
+/** @hime5 sloppedia.not-found-view.back */
 const BACK = "メインページへ戻る";
 
 /** @stability experimental */

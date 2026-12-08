@@ -12,22 +12,29 @@ import { TraitAnalyst } from "#/shared/trait/index.ts";
 
 export type Respond = (request: AnalysisRequestValue) => readonly ObservationValue[];
 
+/** @hime5 watashi-mcp.mcp.trait-build.test.support.settled */
 const SETTLED = "2 minutes";
 
+/** @hime5 watashi-mcp.mcp.trait-build.test.support.no-requests */
 const NO_REQUESTS = 0;
 
+/** @hime5 watashi-mcp.mcp.trait-build.test.support.requests */
 export const requests: AnalysisRequestValue[] = [];
 
 export const nothing: Respond = () => [];
 
+/** @hime5 watashi-mcp.mcp.trait-build.test.support.forget-requests */
 export const forgetRequests = Effect.sync(() => {
   requests.splice(NO_REQUESTS);
 });
 
+/** @hime5 watashi-mcp.mcp.trait-build.test.support.settle */
 export const settle = TestClock.adjust(SETTLED);
 
+/** @hime5 watashi-mcp.mcp.trait-build.test.support.past-budget */
 const PAST_BUDGET = "11 minutes";
 
+/** @hime5 watashi-mcp.mcp.trait-build.test.support.advance-past-budget */
 export const pastBudget = TestClock.adjust(PAST_BUDGET);
 
 export const step = (

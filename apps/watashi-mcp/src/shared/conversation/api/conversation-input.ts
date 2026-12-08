@@ -3,12 +3,25 @@ import { Schema } from "effect";
 
 import type { ConversationKind } from "#/shared/db/index.ts";
 
+/** @hime5 watashi-mcp.conversation-input.default-session-limit */
 const DEFAULT_SESSION_LIMIT = 20;
+
+/** @hime5 watashi-mcp.conversation-input.max-session-limit */
 const MAX_SESSION_LIMIT = 100;
+
+/** @hime5 watashi-mcp.conversation-input.min-session-limit */
 const MIN_SESSION_LIMIT = 1;
+
+/** @hime5 watashi-mcp.conversation-input.default-max-bytes */
 const DEFAULT_MAX_BYTES = 200_000;
+
+/** @hime5 watashi-mcp.conversation-input.min-max-bytes */
 const MIN_MAX_BYTES = 1000;
+
+/** @hime5 watashi-mcp.conversation-input.max-max-bytes */
 const MAX_MAX_BYTES = 2_000_000;
+
+/** @hime5 watashi-mcp.conversation-input.first-offset */
 const FIRST_OFFSET = 0;
 
 const Kind = Schema.Literals(CONVERSATION_KINDS).annotate({
@@ -23,25 +36,35 @@ const File = Schema.String.annotate({
   description: "Default: the main transcript. Subagents: subagents/agent-<id>",
 });
 
+/** @hime5 watashi-mcp.conversation-input.non-negative */
 const NonNegative = Schema.isGreaterThanOrEqualTo(FIRST_OFFSET);
 
 const Cursor = Schema.Int.check(NonNegative).annotate({
   description: "nextCursor from the previous call",
 });
 
+/** @hime5 watashi-mcp.conversation-input.byte-range */
 const ByteRange = Schema.isBetween({ minimum: MIN_MAX_BYTES, maximum: MAX_MAX_BYTES });
 
 const MaxBytes = Schema.Int.check(ByteRange).annotate({
   description: `Default ${DEFAULT_MAX_BYTES}`,
 });
 
+/** @hime5 watashi-mcp.conversation-input.session-range */
 const SessionRange = Schema.isBetween({ minimum: MIN_SESSION_LIMIT, maximum: MAX_SESSION_LIMIT });
 
 const Limit = Schema.Int.check(SessionRange).annotate({
   description: `Default ${DEFAULT_SESSION_LIMIT}`,
 });
 
-const VIEWS = ["raw", "owner"] as const;
+/** @hime5 watashi-mcp.conversation-input.views-by-name */
+const CONVERSATION_VIEW = {
+  raw: "raw",
+  owner: "owner",
+} as const;
+
+/** @hime5 watashi-mcp.conversation-input.views */
+const VIEWS = [CONVERSATION_VIEW.raw, CONVERSATION_VIEW.owner] as const;
 
 const ViewSchema = Schema.Literals(VIEWS).annotate({
   description: "raw (default): the JSONL as text. owner: only the owner's utterances",
@@ -89,6 +112,7 @@ export type View = typeof ViewSchema.Type;
 
 export type ListRequest = Readonly<{ kind: ConversationKind; limit: number }>;
 
+/** @hime5 watashi-mcp.conversation-input.default-kind */
 const DEFAULT_KIND: ConversationKind = "claude-code";
 
 export const listRequestOf = (input: Input): ListRequest => ({
@@ -102,7 +126,7 @@ export const ownerRequestOf = (input: ConversationReadToolValue): ReadRequest =>
   file: input.sessionId,
   cursor: input.cursor ?? FIRST_OFFSET,
   maxBytes: DEFAULT_MAX_BYTES,
-  view: "owner",
+  view: CONVERSATION_VIEW.owner,
 });
 
 export const readRequestOf = (

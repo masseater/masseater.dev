@@ -4,7 +4,8 @@ export type SortValue = RankingSearch["sort"];
 export type PeriodValue = RankingSearch["period"];
 export type KindValue = RankingSearch["kind"];
 
-const NICO_SORT: SortValue = "nico";
+/** @hime5 nimado.search.nico-sort */
+const NICO_SORT = "nico" satisfies SortValue;
 
 export const usableSearch = ({
   search,

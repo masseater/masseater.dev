@@ -4,19 +4,39 @@ import { BEATS_PER_BAR, STEPS_PER_BAR, STEPS_PER_BEAT } from "#/song/index.ts";
 
 import { isSilent, lowRoot } from "./chords.ts";
 import type { Voiced } from "./score.ts";
+import { TRACK } from "./score.ts";
 import { segmentAt, silentAt } from "./segments.ts";
 import type { Harmony, Segment } from "./segments.ts";
 import { NONE, OCTAVE, ONE, TWO } from "./units.ts";
 
+/** @hime5 nembrook.bass.root-len */
 const ROOT_LEN = 1.7;
+
+/** @hime5 nembrook.bass.offbeat-len */
 const OFFBEAT_LEN = 1.55;
+
+/** @hime5 nembrook.bass.downbeat-velocity */
 const DOWNBEAT_VELOCITY = 118;
+
+/** @hime5 nembrook.bass.beat-velocity */
 const BEAT_VELOCITY = 110;
+
+/** @hime5 nembrook.bass.offbeat-velocity */
 const OFFBEAT_VELOCITY = 100;
+
+/** @hime5 nembrook.bass.handoff-gap */
 const HANDOFF_GAP = 0.15;
+
+/** @hime5 nembrook.bass.handoff-trim */
 const HANDOFF_TRIM = 0.3;
+
+/** @hime5 nembrook.bass.handoff-velocity */
 const HANDOFF_VELOCITY = 108;
+
+/** @hime5 nembrook.bass.tail-len */
 const TAIL_LEN = 6;
+
+/** @hime5 nembrook.bass.tail-velocity */
 const TAIL_VELOCITY = 100;
 
 interface Pulse {
@@ -33,7 +53,7 @@ interface Hit {
   readonly vel: number;
 }
 
-const bassNote = (hit: Hit): Voiced => ({ track: "Bass", ...hit });
+const bassNote = (hit: Hit): Voiced => ({ track: TRACK.bass, ...hit });
 
 const pulsesOf = (beat: number): readonly Pulse[] => [
   {

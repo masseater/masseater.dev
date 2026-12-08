@@ -1,6 +1,7 @@
 import { Array as Arr, HashSet, Match, Option, Record as Rec, pipe } from "effect";
 
 import type { Stance } from "#/shared/db/index.ts";
+import { TRAIT_STATUS } from "#/shared/db/owner-trait.table.ts";
 import type { ObservationValue, TraitSourceValue } from "#/shared/trait/model/trait-analysis.ts";
 
 import {
@@ -23,10 +24,13 @@ type Placed = Readonly<{ traits: readonly TraitState[]; key: TraitKey }>;
 
 type SourceOf = (ref: string) => Option.Option<TraitSourceValue>;
 
+/** @hime5 watashi-mcp.trait-plan.no-evidence */
 const NO_EVIDENCE = 0;
 
+/** @hime5 watashi-mcp.trait-plan.field */
 const FIELD = "\u0001";
 
+/** @hime5 watashi-mcp.trait-plan.item */
 const ITEM = "\u0002";
 
 const sourceOf =
@@ -58,7 +62,7 @@ const createdFrom = (observation: Drafted, evidence: Evidence, index: number): T
   scope: draftScope(observation, evidence),
   statement: observation.statement,
   why: observation.why,
-  status: "active",
+  status: TRAIT_STATUS.active,
   supersededBy: Option.none(),
   evidence: [evidence],
 });
@@ -141,7 +145,7 @@ const withoutSources =
 
 const retractUnsupported = (trait: TraitState): TraitState => {
   if (isActive(trait) && supportsOf(trait).length === NO_EVIDENCE) {
-    return { ...trait, status: "retracted" };
+    return { ...trait, status: TRAIT_STATUS.retracted };
   }
   return trait;
 };

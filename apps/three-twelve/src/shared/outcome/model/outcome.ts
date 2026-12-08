@@ -1,5 +1,6 @@
 import { Schema } from "effect";
 
+/** @hime5 three-twelve.outcome.guild */
 const Guild = { guildId: Schema.String, guildName: Schema.String };
 
 const Played = Schema.Struct({

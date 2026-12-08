@@ -1,8 +1,13 @@
 import { Option, pipe } from "effect";
 import type { ReactNode } from "react";
 
+/** @hime5 kikite.lead-source.memory */
 const MEMORY = "memory";
+
+/** @hime5 kikite.lead-source.memory-label */
 const MEMORY_LABEL = "前の会話から";
+
+/** @hime5 kikite.lead-source.web */
 const WEB = new Set(["http:", "https:"]);
 
 const hostOf = (source: string): Option.Option<string> =>

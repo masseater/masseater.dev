@@ -35,13 +35,16 @@ export type EnglishRow = Readonly<{
   japanese: Scores;
 }>;
 
+/** @hime5 decision-bench.english.japanese-task */
 const JAPANESE_TASK: TaskId = "rules";
 
+/** @hime5 decision-bench.english.empty */
 const EMPTY: Reference = {
   source: { name: "", url: "", commit: "", retrievedAt: "", license: "" },
   models: [],
 };
 
+/** @hime5 decision-bench.english.reference */
 const reference = Option.getOrElse(
   Schema.decodeOption(ReferenceSchema)(referenceJson),
   (): Reference => EMPTY,
@@ -67,6 +70,7 @@ const rowsOf = (model: ModelResult, score: EnglishScore): readonly EnglishRow[] 
     })),
   );
 
+/** @hime5 decision-bench.english.english-rows */
 export const englishRows: readonly EnglishRow[] = pipe(
   rankedModels,
   Arr.flatMap((model) =>
@@ -78,4 +82,5 @@ export const englishRows: readonly EnglishRow[] = pipe(
   ),
 );
 
+/** @hime5 decision-bench.english.english-source */
 export const englishSource = reference.source;

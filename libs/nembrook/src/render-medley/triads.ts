@@ -6,11 +6,22 @@ import type { PlanChord } from "./chords.ts";
 import type { Placed } from "./lead.ts";
 import { NONE, ONE } from "./units.ts";
 
+/** @hime5 nembrook.triads.names */
 const NAMES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"] as const;
+
+/** @hime5 nembrook.triads.minor-third */
 const MINOR_THIRD = 3;
+
+/** @hime5 nembrook.triads.major-third */
 const MAJOR_THIRD = 4;
+
+/** @hime5 nembrook.triads.fifth */
 const FIFTH = 7;
+
+/** @hime5 nembrook.triads.preferred-bonus */
 const PREFERRED_BONUS = 0.4;
+
+/** @hime5 nembrook.triads.clash-penalty */
 const CLASH_PENALTY = -0.9;
 
 interface Triad {
@@ -33,6 +44,7 @@ const triadOf = (root: number, minor: boolean): Triad => ({
   pcs: [root, (root + third(minor)) % PITCH_CLASSES, (root + FIFTH) % PITCH_CLASSES],
 });
 
+/** @hime5 nembrook.triads.triads */
 const TRIADS = pipe(
   Arr.range(NONE, PITCH_CLASSES - ONE),
   Arr.flatMap((root) => Arr.make(triadOf(root, false), triadOf(root, true))),

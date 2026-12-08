@@ -5,19 +5,37 @@ import { fails, randomKey } from "#/api/index.test.support.ts";
 
 import { seal, unseal } from "./sealed-value.ts";
 
+/** @hime5 repositories.sealed-value.test.sealed-prefix */
 const SEALED_PREFIX = "v1.";
+
+/** @hime5 repositories.sealed-value.test.separator */
 const SEPARATOR = ".";
+
+/** @hime5 repositories.sealed-value.test.plaintext */
 const PLAINTEXT = "obviously-fake-plaintext";
+
+/** @hime5 repositories.sealed-value.test.name */
 const NAME = "app";
+
+/** @hime5 repositories.sealed-value.test.short-key */
 const SHORT_KEY = "00112233445566778899aabbccddeeff";
+
+/** @hime5 repositories.sealed-value.test.broken-key */
 const BROKEN_KEY = "not-a-key";
+
+/** @hime5 repositories.sealed-value.test.ciphertext-part */
 const CIPHERTEXT_PART = 2;
+
+/** @hime5 repositories.sealed-value.test.first-character */
 const FIRST_CHARACTER = 1;
 
+/** @hime5 repositories.sealed-value.test.sealing */
 const SEALING = { key: randomKey(), name: NAME };
 
+/** @hime5 repositories.sealed-value.test.sealed */
 const SEALED = { status: "sealed", plaintext: PLAINTEXT };
 
+/** @hime5 repositories.sealed-value.test.legacy */
 const LEGACY = { status: "legacy", plaintext: PLAINTEXT };
 
 const flipFirst = (text: string): string => {
@@ -40,6 +58,7 @@ const tamper = (stored: string): string =>
     Arr.join(SEPARATOR),
   );
 
+/** @hime5 repositories.sealed-value.test.sealed-plaintext */
 const sealed = seal({ ...SEALING, plaintext: PLAINTEXT });
 
 test("封をした値は v1 の封筒になり、同じ鍵と名前で元に戻る", () =>

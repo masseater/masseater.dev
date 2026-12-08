@@ -6,14 +6,25 @@ import { fixtureOf, mixedFixtureOf } from "./fixture.test.support.ts";
 import { mount } from "./mount.test.support.ts";
 import { pendingFixtureOf } from "./pending.test.support.ts";
 
+/** @hime5 daw-view.mount.test.click */
 const CLICK = new URL("./click.wav", import.meta.url).href;
+
+/** @hime5 daw-view.mount.test.click-frames */
 const CLICK_FRAMES = 2205;
 
+/** @hime5 daw-view.mount.test.main */
 const main = page.getByRole("main");
+
+/** @hime5 daw-view.mount.test.play */
 const play = page.getByRole("button", { name: "再生", exact: true });
+
+/** @hime5 daw-view.mount.test.pause */
 const pause = page.getByRole("button", { name: "一時停止" });
+
+/** @hime5 daw-view.mount.test.total */
 const total = page.getByText("0:16", { exact: true });
 
+/** @hime5 daw-view.mount.test.ready */
 const ready = Effect.promise(() => expect.element(total).toBeVisible());
 
 describe("a mounted song", () => {
@@ -78,10 +89,16 @@ describe("the transport of a mounted song", () => {
   );
 });
 
+/** @hime5 daw-view.mount.test.narrow */
 const NARROW = { width: 520, height: 1400 } as const;
+
+/** @hime5 daw-view.mount.test.wide */
 const WIDE = { width: 1180, height: 1400 } as const;
+
+/** @hime5 daw-view.mount.test.frames */
 const FRAMES = "200 millis";
 
+/** @hime5 daw-view.mount.test.widened-timeline */
 const widenedTimeline = Effect.gen(function* widenedTimeline() {
   yield* Effect.promise(() => page.viewport(NARROW.width, NARROW.height));
   yield* mount(fixtureOf({}).song);
@@ -110,9 +127,13 @@ describe("the tracks of a mounted song", () => {
   );
 });
 
+/** @hime5 daw-view.mount.test.solo */
 const solo = page.getByRole("button", { name: "BASS をソロ" });
+
+/** @hime5 daw-view.mount.test.mute */
 const mute = page.getByRole("button", { name: "DRUMS をミュート" });
 
+/** @hime5 daw-view.mount.test.mixed */
 const mixed = Effect.gen(function* mixed() {
   yield* mount(mixedFixtureOf({}).song);
   yield* ready;

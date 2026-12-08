@@ -17,6 +17,7 @@ import {
   traitCursor,
 } from "#/shared/db/index.ts";
 import type { TraitOrigin, RevisionOp, StorageFailed } from "#/shared/db/index.ts";
+import { REVISION_ENTITY } from "#/shared/db/revision.table.ts";
 
 import { keyText } from "./trait-state.ts";
 import type { Plan, TraitKey, TraitState } from "./trait-state.ts";
@@ -36,6 +37,7 @@ type Stamp = Readonly<{
 
 type TraitWrite = Readonly<{ revised: RevisedWrite; extra: readonly Statement[] }>;
 
+/** @hime5 watashi-mcp.trait-writer.server.next-id */
 const nextId: Effect.Effect<number, WriteFailure, Database> = attempt((db) =>
   db.select({ max: max(ownerTrait.id) }).from(ownerTrait),
 ).pipe(Effect.map(nextAfterMax));
@@ -84,10 +86,13 @@ const traitStatement =
     return db.update(ownerTrait).set(row).where(eq(ownerTrait.id, id));
   };
 
+/** @hime5 watashi-mcp.trait-writer.server.max-parameters */
 const MAX_PARAMETERS = 100;
 
+/** @hime5 watashi-mcp.trait-writer.server.evidence-columns */
 const EVIDENCE_COLUMNS = 6;
 
+/** @hime5 watashi-mcp.trait-writer.server.evidence-per-insert */
 const EVIDENCE_PER_INSERT = Math.floor(MAX_PARAMETERS / EVIDENCE_COLUMNS);
 
 type EvidenceRow = typeof ownerTraitEvidence.$inferInsert;
@@ -138,7 +143,7 @@ const writesOf =
     return {
       revised: {
         record: {
-          entity: "owner_trait",
+          entity: REVISION_ENTITY.ownerTrait,
           entityId: String(id),
           op: opOf(trait),
           body: { ...snapshot, evidence: trait.evidence },

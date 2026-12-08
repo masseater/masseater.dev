@@ -1,13 +1,18 @@
 import { Array as Arr } from "effect";
 
+/** @hime5 watashi-mcp.profile-prompt.profile-target-characters */
 const PROFILE_TARGET_CHARACTERS = 6000;
 
+/** @hime5 watashi-mcp.profile-prompt.profile-target-items */
 const PROFILE_TARGET_ITEMS = 50;
 
+/** @hime5 watashi-mcp.profile-prompt.merge-target-rules */
 const MERGE_TARGET_RULES = 80;
 
+/** @hime5 watashi-mcp.profile-prompt.max-words */
 const MAX_WORDS = 25;
 
+/** @hime5 watashi-mcp.profile-prompt.merge-instructions */
 export const MERGE_INSTRUCTIONS = Arr.join(
   [
     "You organize the rules and tastes of one person, the owner, for USER.md, the profile that coding agents read at the start of every session.",
@@ -32,6 +37,7 @@ export const MERGE_INSTRUCTIONS = Arr.join(
   "\n",
 );
 
+/** @hime5 watashi-mcp.profile-prompt.edit-instructions */
 export const EDIT_INSTRUCTIONS = Arr.join(
   [
     "You edit USER.md, the profile of one person, the owner, that coding agents read at the start of every session so they can work with the owner without asking again.",

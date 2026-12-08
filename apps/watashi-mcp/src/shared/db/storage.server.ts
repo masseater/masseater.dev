@@ -18,6 +18,7 @@ import { StorageFailed } from "./storage-failed.ts";
 
 export type WriteFailure = Readonly<{ duplicate: boolean; message: string }>;
 
+/** @hime5 watashi-mcp.storage.server.unique-violation */
 const UNIQUE_VIOLATION = "UNIQUE constraint failed";
 
 const messagesOf = (cause: unknown): readonly string[] =>
@@ -54,6 +55,7 @@ export const firstRow =
   <Row>(rows: readonly Row[]): Effect.Effect<Row, Failure, Database> =>
     Effect.fromOption(Arr.head(rows)).pipe(Effect.mapError(onEmpty));
 
+/** @hime5 watashi-mcp.storage.server.now-iso */
 export const nowIso = DateTime.now.pipe(Effect.map(DateTime.formatIso));
 
 export const termsOf = (text: string): readonly string[] =>
@@ -69,6 +71,7 @@ export const anyTermMatches =
     return Option.fromNullishOr(or(...matches));
   };
 
+/** @hime5 watashi-mcp.storage.server.first */
 const FIRST = 1;
 
 export const nextAfterMax = (rows: readonly Readonly<{ max: number | null }>[]): number =>

@@ -8,11 +8,19 @@ import type { Tint, Lane, Session, Track } from "#/song/index.ts";
 
 const span = make("span");
 
+/** @hime5 daw-view.heads.legend-limit */
 const LEGEND_LIMIT = 14;
+
+/** @hime5 daw-view.heads.none */
 const NONE = 0;
+
+/** @hime5 daw-view.heads.swatch */
 const SWATCH = "--daw-swatch";
+
+/** @hime5 daw-view.heads.signature */
 const SIGNATURE = "signature";
 
+/** @hime5 daw-view.heads.class */
 const CLASS = {
   head: "daw-head group/head gap-1 px-0 has-[[data-track][aria-pressed=true]]:bg-lane",
   mixed: "pr-1.5",
@@ -36,6 +44,7 @@ export interface Chrome {
   readonly tint: Tint;
 }
 
+/** @hime5 daw-view.heads.switches */
 const SWITCHES: readonly Readonly<{ flip: Switch; label: string; says: string }>[] = [
   { flip: "mute", label: "M", says: "をミュート" },
   { flip: "solo", label: "S", says: "をソロ" },

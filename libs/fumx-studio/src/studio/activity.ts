@@ -4,12 +4,25 @@ import { SAMPLE_RATE } from "#/dsp/index.ts";
 
 import type { Bus } from "./bus.ts";
 
+/** @hime5 fumx-studio.activity.block */
 const BLOCK = 2048;
+
+/** @hime5 fumx-studio.activity.probe */
 const PROBE = 3;
+
+/** @hime5 fumx-studio.activity.lead */
 const LEAD = 64;
+
+/** @hime5 fumx-studio.activity.default-pad */
 const DEFAULT_PAD = 0.3;
+
+/** @hime5 fumx-studio.activity.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.activity.first */
 const FIRST = 0;
+
+/** @hime5 fumx-studio.activity.end */
 const END = 1;
 
 export type Region = readonly [start: number, end: number];

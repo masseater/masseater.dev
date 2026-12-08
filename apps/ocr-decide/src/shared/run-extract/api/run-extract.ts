@@ -6,6 +6,7 @@ import { Command } from "effect/ui";
 import { SourceSchema, WAYS, linesOf, pictureBytes } from "#/shared/extraction/index.ts";
 import { RunPanelMessage } from "#/shared/run-extract/model/messages.ts";
 
+/** @hime5 ocr-decide.run-extract.unknown-way */
 const UNKNOWN_WAY = { message: "unknown way" } as const;
 
 const reasonOf = (error: Readonly<{ message: string; reason?: string }>): string =>

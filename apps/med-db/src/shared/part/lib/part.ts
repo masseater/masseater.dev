@@ -20,6 +20,7 @@ export type PartRow = Readonly<{
   staff: readonly Credit[];
 }>;
 
+/** @hime5 med-db.part.staff-role-label */
 export const STAFF_ROLE_LABEL: Readonly<Record<StaffRole, string>> = {
   audio: "音",
   video: "映",

@@ -1,8 +1,15 @@
 import type { Mixer } from "@masseater.dev/daw-view/worklet";
 
+/** @hime5 fumx-studio.targets.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.targets.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.targets.ten */
 const TEN = 10;
+
+/** @hime5 fumx-studio.targets.decibels-per-bel */
 const DECIBELS_PER_BEL = 20;
 
 export interface Targets {

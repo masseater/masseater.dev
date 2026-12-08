@@ -18,8 +18,10 @@ const sectionAt = (position: number): string =>
     { onNone: () => "", onSome: ({ name }) => name },
   );
 
+/** @hime5 rpp-kit-demo.transport.bpm */
 const BPM = `${String(song.tempo.bpm)} ${transport.bpm}`;
 
+/** @hime5 rpp-kit-demo.transport.meter */
 const METER = `${String(song.tempo.numerator)}/${String(song.tempo.denominator)}`;
 
 /** @stability experimental */

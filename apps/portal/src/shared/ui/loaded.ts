@@ -9,7 +9,10 @@ import type { Html } from "effect/ui/html";
 
 import { messageOf } from "#/shared/model/index.ts";
 
+/** @hime5 portal.loaded.loading */
 const LOADING = "読み込み中…";
+
+/** @hime5 portal.loaded.failed */
 const FAILED = "読み込めませんでした";
 
 const reasonOf = <Failure>(cause: Cause.Cause<Failure>): string =>

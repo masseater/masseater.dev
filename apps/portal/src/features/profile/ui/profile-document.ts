@@ -16,6 +16,7 @@ import { ProfileLink } from "./profile-link.ts";
 import { ProfileMessage } from "./profile-message.ts";
 import type { ProfileMessageValue } from "./profile-message.ts";
 
+/** @hime5 portal.profile-document.text */
 const TEXT = {
   english: "English",
   japanese: "日本語",
@@ -24,6 +25,7 @@ const TEXT = {
   empty: "まだ作られていない",
 } as const;
 
+/** @hime5 portal.profile-document.tab */
 const TAB =
   "text-muted-foreground hover:text-foreground aria-[current=page]:border-foreground aria-[current=page]:text-foreground -mb-px border-b-4 border-transparent pb-2 text-sm font-bold";
 

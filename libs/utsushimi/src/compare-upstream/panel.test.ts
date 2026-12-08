@@ -6,15 +6,34 @@ import { MODEL_NAMES } from "#/config/index.ts";
 import { Panels, Steps } from "./panel-probe.test.support.ts";
 import type { Step } from "./panel-probe.test.support.ts";
 
+/** @hime5 utsushimi.panel.test.timeout-ms */
 const TIMEOUT_MS = 120_000;
+
+/** @hime5 utsushimi.panel.test.all-open */
 const ALL_OPEN = "open=prefs,author,manual,tune,physics,eye,export";
+
+/** @hime5 utsushimi.panel.test.port */
 const PORT = "/src/compare-upstream/port.test.html";
+
+/** @hime5 utsushimi.panel.test.server-window */
 const SERVER_WINDOW = "起動した黒い窓（サーバー）は、開いたままにします。";
+
+/** @hime5 utsushimi.panel.test.first */
 const FIRST = 0;
+
+/** @hime5 utsushimi.panel.test.third */
 const THIRD = 2;
+
+/** @hime5 utsushimi.panel.test.limit */
 const LIMIT = 30;
+
+/** @hime5 utsushimi.panel.test.open */
 const OPEN = 1.3;
+
+/** @hime5 utsushimi.panel.test.taste */
 const TASTE = 1.5;
+
+/** @hime5 utsushimi.panel.test.tune */
 const TUNE = 0.9;
 
 interface Scenario {
@@ -24,6 +43,7 @@ interface Scenario {
   readonly touched: boolean;
 }
 
+/** @hime5 utsushimi.panel.test.scenarios */
 const SCENARIOS: readonly Scenario[] = [
   { id: "closed", query: "sim=2", steps: [], touched: false },
   { id: "open", query: `exp=通常&${ALL_OPEN}`, steps: [], touched: false },
@@ -49,6 +69,7 @@ const SCENARIOS: readonly Scenario[] = [
   },
 ];
 
+/** @hime5 utsushimi.panel.test.cases */
 const CASES = pipe(
   MODEL_NAMES,
   Arr.flatMap((model) =>

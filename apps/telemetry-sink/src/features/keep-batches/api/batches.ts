@@ -5,8 +5,13 @@ import { BatchStore } from "#/shared/lib/batch-store.ts";
 import { STATUS, status } from "#/shared/lib/responses.ts";
 import { storeFailed } from "#/shared/lib/store-failed.ts";
 
+/** @hime5 telemetry-sink.batches.date-start */
 const DATE_START = 0;
+
+/** @hime5 telemetry-sink.batches.date-width */
 const DATE_WIDTH = 10;
+
+/** @hime5 telemetry-sink.batches.root */
 const ROOT = "batches/";
 
 const failed = (cause: unknown): Effect.Effect<Response> =>

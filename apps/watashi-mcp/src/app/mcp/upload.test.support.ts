@@ -13,6 +13,7 @@ import { Embedder } from "#/shared/trait/index.server.ts";
 
 import type { WatashiServices } from "./layer.server.ts";
 
+/** @hime5 watashi-mcp.upload.test.support.test-d1 */
 const testD1 = makeD1({
   migrations: new URL("../../../drizzle/", import.meta.url).href,
   tables: ["conversation_chunk", "conversation_session"],
@@ -20,10 +21,13 @@ const testD1 = makeD1({
 
 export const { resetDatabase } = testD1;
 
+/** @hime5 watashi-mcp.upload.test.support.objects */
 export const objects = new Map<string, Uint8Array>();
 
+/** @hime5 watashi-mcp.upload.test.support.refused-puts */
 export const refusedPuts = new Set<string>();
 
+/** @hime5 watashi-mcp.upload.test.support.store */
 const store: ObjectStore = {
   get: () => Promise.reject(new Error("the upload API does not read objects")),
   put: (key, body) => {
@@ -39,8 +43,10 @@ const store: ObjectStore = {
   },
 };
 
+/** @hime5 watashi-mcp.upload.test.support.points */
 export const points: unknown[] = [];
 
+/** @hime5 watashi-mcp.upload.test.support.metrics */
 const metrics: MetricsSink = {
   writeDataPoint: (point) => {
     points.push(point);
@@ -50,8 +56,10 @@ const metrics: MetricsSink = {
 const unusedEmbedder = (): Promise<never> =>
   Promise.reject(new Error("the upload API does not embed"));
 
+/** @hime5 watashi-mcp.upload.test.support.drizzled */
 const drizzled = testD1.database.pipe(Effect.map(databaseOf));
 
+/** @hime5 watashi-mcp.upload.test.support.test-layer */
 const testLayer: Layer.Layer<WatashiServices> = Layer.mergeAll(
   services,
   Layer.effect(Database, drizzled),
@@ -60,8 +68,10 @@ const testLayer: Layer.Layer<WatashiServices> = Layer.mergeAll(
   Layer.succeed(Embedder, unusedEmbedder),
 );
 
+/** @hime5 watashi-mcp.upload.test.support.service */
 const SERVICE: Principal = { via: "service" };
 
+/** @hime5 watashi-mcp.upload.test.support.signed-in */
 export const SIGNED_IN = "x-test-principal";
 
 const signedIn = (request: Request): Option.Option<Principal> =>
@@ -72,7 +82,7 @@ const verify = (request: Request): Effect.Effect<Option.Option<Principal>> =>
 
 const run = runner(testLayer);
 
-/** @internal */
+/** @hime5 watashi-mcp.upload.test.support.gate @internal */
 export const gate: Gate<WatashiServices> = { verify, run };
 
 /** @internal */

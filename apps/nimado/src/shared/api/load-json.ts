@@ -6,6 +6,7 @@ import { BASE_PATH } from "#/shared/config/index.ts";
 
 import { DataUnavailable } from "./data-unavailable.ts";
 
+/** @hime5 nimado.load-json.stale-time */
 export const STALE_TIME = "10 minutes";
 
 /** @stability experimental */

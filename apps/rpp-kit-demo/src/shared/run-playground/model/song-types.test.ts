@@ -18,16 +18,19 @@ import { song } from "#/shared/song/index.ts";
 import { createChecker } from "./checker.ts";
 import type { Checker } from "./checker.ts";
 
+/** @hime5 rpp-kit-demo.song-types.test.rpp-kit */
 const RPP_KIT = import.meta.glob<string>(
   ["/node_modules/rpp-kit/package.json", "/node_modules/rpp-kit/src/**/*.ts", "!**/*.test.ts"],
   { query: "?raw", import: "default", eager: true },
 );
 
+/** @hime5 rpp-kit-demo.song-types.test.model */
 const MODEL = import.meta.glob<string>(
   ["/src/shared/song/model/song.ts", "/src/shared/song/model/*.d.rpp.ts"],
   { query: "?raw", import: "default", eager: true },
 );
 
+/** @hime5 rpp-kit-demo.song-types.test.track-names */
 const TRACK_NAMES = [
   "Midi GM",
   "Bass    (BB)",
@@ -37,16 +40,22 @@ const TRACK_NAMES = [
   "Melody  (BB)",
 ] as const;
 
+/** @hime5 rpp-kit-demo.song-types.test.marker-names */
 const MARKER_NAMES = ["Gm9", "Cm9", "Bb2", "Gm7", "Ebm9", "Ebm11", "Fm9"] as const;
 
+/** @hime5 rpp-kit-demo.song-types.test.marker-count */
 const MARKER_COUNT = 25;
 
+/** @hime5 rpp-kit-demo.song-types.test.cm9-time */
 const CM9_TIME = 16;
 
+/** @hime5 rpp-kit-demo.song-types.test.probe-path */
 const PROBE_PATH = "/probe.ts";
 
+/** @hime5 rpp-kit-demo.song-types.test.model-directory */
 const MODEL_DIRECTORY = "/src/shared/song/model/";
 
+/** @hime5 rpp-kit-demo.song-types.test.probe */
 const PROBE = pipe(
   [
     'import { markerNamed, markersNamed, trackNamed, tracksNamed } from "rpp-kit";',
@@ -63,12 +72,15 @@ const PROBE = pipe(
   Arr.join("\n"),
 );
 
+/** @hime5 rpp-kit-demo.song-types.test.empty-argument */
 const EMPTY_ARGUMENT = /""\)/gu;
 
+/** @hime5 rpp-kit-demo.song-types.test.closing-quote */
 const CLOSING_QUOTE = '")'.length - '"'.length;
 
 type Probed = Readonly<{ errors: readonly string[]; completions: readonly (readonly string[])[] }>;
 
+/** @hime5 rpp-kit-demo.song-types.test.cache */
 const cache: Probed[] = [];
 
 const files = (): readonly (readonly [string, string])[] => [
@@ -79,6 +91,7 @@ const files = (): readonly (readonly [string, string])[] => [
   ),
 ];
 
+/** @hime5 rpp-kit-demo.song-types.test.checker-of */
 const checkerOf: Effect.Effect<Checker, never, FileSystem.FileSystem> = FileSystem.FileSystem.pipe(
   Effect.flatMap((fileSystem) => fileSystem.readFile(wasmURL.pathname)),
   Effect.flatMap((bytes) => createChecker({ wasm: new Uint8Array(bytes).buffer, files: files() })),

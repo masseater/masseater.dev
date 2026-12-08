@@ -12,9 +12,16 @@ import { categories, categoryDirectory, entryOgImagePath } from "#/shared/entry/
 import { cardBackdropElement, cardElement, siteElement } from "./og-card.ts";
 import type { Card, CardArt } from "./og-card.ts";
 
+/** @hime5 portfolio.og-image.client-environment */
 const CLIENT_ENVIRONMENT = "client";
+
+/** @hime5 portfolio.og-image.frontmatter */
 const FRONTMATTER = /^---\n(?<yaml>[\s\S]*?)\n---/u;
+
+/** @hime5 portfolio.og-image.markdown */
 const MARKDOWN = /\.md$/u;
+
+/** @hime5 portfolio.og-image.leading-slash */
 const LEADING_SLASH = /^\//u;
 
 const OgFrontmatter = Schema.Struct({ title: Schema.String, published: Schema.Boolean });

@@ -3,6 +3,7 @@ import { expect, test } from "vite-plus/test";
 
 import { movedDocumentPath } from "./standard-site-paths.ts";
 
+/** @hime5 portfolio.standard-site-paths.test.slugs */
 const SLUGS = ["piper"];
 
 test("a blog path of a post that now lives in Slog moves to /slog", () => {

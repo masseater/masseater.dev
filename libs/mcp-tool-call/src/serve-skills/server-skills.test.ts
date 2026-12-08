@@ -4,6 +4,7 @@ import { Array as Arr, Effect, pipe } from "effect";
 
 import { skillCatalog } from "./server-skills.ts";
 
+/** @hime5 mcp-tool-call.server-skills.test.catalog */
 const catalog = skillCatalog([
   {
     name: "sample-server",

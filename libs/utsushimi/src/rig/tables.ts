@@ -15,6 +15,7 @@ export interface ParamRange extends Range {
   readonly rate: number;
 }
 
+/** @hime5 utsushimi.tables.param-table */
 export const PARAM_TABLE = {
   yaw: { min: -30, max: 30, def: 0, rate: 9 },
   pitch: { min: -25, max: 25, def: 0, rate: 9 },
@@ -52,6 +53,7 @@ export type ParamKey = keyof typeof PARAM_TABLE;
 
 export type Params = Record<ParamKey, number>;
 
+/** @hime5 utsushimi.tables.tune-table */
 export const TUNE_TABLE = {
   yawMax: { min: 5, max: 33, def: 20 },
   upMax: { min: 0, max: 16, def: 5 },
@@ -79,6 +81,7 @@ export const TUNE_TABLE = {
 
 export type Tune = Readonly<Record<keyof typeof TUNE_TABLE, number>>;
 
+/** @hime5 utsushimi.tables.eye-tune-table */
 export const EYE_TUNE_TABLE = {
   puru: { min: 0, max: 2, def: 1 },
   lens: { min: 0, max: 2, def: 1 },
@@ -88,6 +91,7 @@ export const EYE_TUNE_TABLE = {
 
 export type EyeTune = Readonly<Record<keyof typeof EYE_TUNE_TABLE, number>>;
 
+/** @hime5 utsushimi.tables.user-table */
 export const USER_TABLE = {
   sway: { min: 0, max: 1.5, def: 1 },
   body: { min: 0, max: 1.5, def: 1 },
@@ -96,6 +100,7 @@ export const USER_TABLE = {
 
 export type UserTaste = Readonly<Record<keyof typeof USER_TABLE, number>>;
 
+/** @hime5 utsushimi.tables.phys-table */
 export const PHYS_TABLE = {
   gain: { min: 0, max: 3 },
   stiffness: { min: 15, max: 300 },
@@ -103,6 +108,7 @@ export const PHYS_TABLE = {
   taste: { min: 0, max: 2 },
 } as const satisfies Readonly<Record<string, Bounds>>;
 
+/** @hime5 utsushimi.tables.shape-table */
 export const SHAPE_TABLE = {
   open: { min: 0.4, max: 1.6 },
   width: { min: 0.6, max: 1.4 },
@@ -129,4 +135,5 @@ const resolve = <Key extends string>(
   overrides: Overrides,
 ): Record<Key, number> => pipe(table, Rec.map(valueOf(overrides)));
 
+/** @hime5 utsushimi.tables.tables */
 export const Tables = { resolve };

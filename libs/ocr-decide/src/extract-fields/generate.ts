@@ -8,12 +8,16 @@ import type { Extraction, Field, FieldValue, Fragment } from "#/fragment/index.t
 import type { ImageError } from "#/image-error.ts";
 import { ModelError } from "#/model-error.ts";
 
+/** @hime5 ocr-decide.generate.default-generator-model */
 export const DEFAULT_GENERATOR_MODEL = "google/gemini-3.5-flash-lite";
 
+/** @hime5 ocr-decide.generate.reread-below */
 export const REREAD_BELOW = 0.8;
 
+/** @hime5 ocr-decide.generate.nothing-reread */
 const NOTHING_REREAD = 0;
 
+/** @hime5 ocr-decide.generate.first-line */
 const FIRST_LINE = 1;
 
 const text = (value: string): Part => ({ type: "text", text: value });
@@ -46,6 +50,7 @@ const askJson = <Codec extends Schema.Codec<unknown, string>>({
 
 const LinesSchema = Schema.fromJsonString(Schema.Struct({ lines: Schema.Array(Schema.String) }));
 
+/** @hime5 ocr-decide.generate.lines-json-schema */
 const LINES_JSON_SCHEMA = {
   type: "object",
   properties: { lines: { type: "array", items: { type: "string" } } },
@@ -53,6 +58,7 @@ const LINES_JSON_SCHEMA = {
   additionalProperties: false,
 } as const;
 
+/** @hime5 ocr-decide.generate.reread-prompt */
 const REREAD_PROMPT =
   "帳票の画像から切り出した行を順に渡す。それぞれの行に書かれている文字を、画像のとおりに書き起こして lines に同じ順で入れる。";
 

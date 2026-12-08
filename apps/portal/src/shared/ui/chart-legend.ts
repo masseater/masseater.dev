@@ -4,6 +4,7 @@ import type { Html } from "effect/ui/html";
 
 export type LegendItem = Readonly<{ label: string; swatch: string }>;
 
+/** @hime5 portal.chart-legend.label */
 const LABEL = "凡例";
 
 /** @stability experimental */

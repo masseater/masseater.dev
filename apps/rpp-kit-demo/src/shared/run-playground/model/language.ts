@@ -12,6 +12,7 @@ import type { Completion, Hover, Lint } from "./checker.ts";
 
 export type Pane = Readonly<{ worker: Remote<CheckerWorker>; path: string }>;
 
+/** @hime5 rpp-kit-demo.language.completion-trigger */
 const COMPLETION_TRIGGER = /[\w$]+|[."'`]/u;
 
 const hoverDom = ({ text, documentation }: Hover): HTMLElement => {

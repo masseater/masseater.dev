@@ -9,6 +9,7 @@ import { registerScheduleTools } from "#/features/run-schedules/index.ts";
 import type { RequestBindings } from "#/shared/claude-request/index.ts";
 import { SERVER_NAME } from "#/shared/config/index.ts";
 
+/** @hime5 holon-mcp.tools.server-info */
 const SERVER_INFO = { name: SERVER_NAME, version: "0.0.0" };
 
 const serverOf = (): McpServer => new McpServer(SERVER_INFO);

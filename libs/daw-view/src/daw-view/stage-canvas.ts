@@ -10,6 +10,7 @@ import type { Surfaces } from "./parts.ts";
 import { drawRoll } from "./roll.ts";
 import type { Shell } from "./shell.ts";
 
+/** @hime5 daw-view.stage-canvas.none */
 const NONE = 0;
 
 const sizeOf = ({

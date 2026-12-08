@@ -2,11 +2,22 @@ import { Array as Arr, Option, Order, pipe } from "effect";
 
 import type { Block, Project, Request } from "./docs.ts";
 
+/** @hime5 nembrook.timeline.none */
 const NONE = 0;
+
+/** @hime5 nembrook.timeline.one */
 const ONE = 1;
+
+/** @hime5 nembrook.timeline.base-layer */
 const BASE_LAYER = 0;
+
+/** @hime5 nembrook.timeline.beats-per-bar */
 const BEATS_PER_BAR = 4;
+
+/** @hime5 nembrook.timeline.seconds-per-minute */
 const SECONDS_PER_MINUTE = 60;
+
+/** @hime5 nembrook.timeline.open */
 const OPEN = "open";
 
 export interface Seam {

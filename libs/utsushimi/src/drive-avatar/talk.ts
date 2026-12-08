@@ -2,13 +2,17 @@ import { Array as Arr, Option, Record as Rec, String as Str, pipe } from "effect
 
 import { ONE, ZERO } from "#/consts.ts";
 import type { Vowel } from "#/vowels.ts";
+import { VOWEL } from "#/vowels.ts";
 
 import KANA from "./kana.json" with { type: "json" };
 
+/** @hime5 utsushimi.talk.vowel-kana */
 const VOWEL_KANA: Readonly<Record<Vowel, string>> = KANA.vowels;
 
+/** @hime5 utsushimi.talk.pauses */
 const PAUSES: Readonly<Record<string, number>> = KANA.pauses;
 
+/** @hime5 utsushimi.talk.beat */
 const BEAT = {
   base: 0.125,
   spread: 0.035,
@@ -26,8 +30,10 @@ const BEAT = {
   volumeSeed: 2,
 };
 
+/** @hime5 utsushimi.talk.phrase-breaks */
 const PHRASE_BREAKS = new Set(KANA.breaks);
 
+/** @hime5 utsushimi.talk.longs */
 const LONGS = new Set(KANA.longs);
 
 export interface Beat {
@@ -67,7 +73,7 @@ interface Cursor {
 class LineBuilder {
   readonly #beats: Beat[] = [];
   readonly #phrases: number[] = [];
-  readonly #cursor: Cursor = { time: ZERO, previous: "a", count: ZERO };
+  readonly #cursor: Cursor = { time: ZERO, previous: VOWEL.a, count: ZERO };
 
   public constructor() {
     this.#phrases.push(this.#cursor.time);
@@ -94,7 +100,7 @@ class LineBuilder {
       return;
     }
     if (char === KANA.hum) {
-      this.#held(BEAT.hum, { vowel: "u", volume: BEAT.humVolume });
+      this.#held(BEAT.hum, { vowel: VOWEL.u, volume: BEAT.humVolume });
       return;
     }
     this.#pause(char);
@@ -159,4 +165,5 @@ const beatAt = (line: Line, time: number): Option.Option<Beat> =>
     Arr.findFirst((beat) => time >= beat.start && time < beat.end),
   );
 
+/** @hime5 utsushimi.talk.talk */
 export const Talk = { lineOf, beatAt };

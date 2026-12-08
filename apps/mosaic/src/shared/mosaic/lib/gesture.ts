@@ -4,10 +4,19 @@ import type { Camera, Point } from "./camera.ts";
 import type { Scene, Step } from "./scene.ts";
 import { NO_GESTURE, STILL, tileAt, zoomAt } from "./scene.ts";
 
+/** @hime5 mosaic.gesture.drag-threshold */
 const DRAG_THRESHOLD = 5;
+
+/** @hime5 mosaic.gesture.tap-ms */
 const TAP_MS = 500;
+
+/** @hime5 mosaic.gesture.pinch-pointers */
 const PINCH_POINTERS = 2;
+
+/** @hime5 mosaic.gesture.first */
 const FIRST = 0;
+
+/** @hime5 mosaic.gesture.second */
 const SECOND = 1;
 
 export interface PointerInput {

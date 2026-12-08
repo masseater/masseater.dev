@@ -1,8 +1,15 @@
 import { Duration, Option, Schema, pipe } from "effect";
 
+/** @hime5 repositories.attempt-window.max-attempts */
 const MAX_ATTEMPTS = 5;
+
+/** @hime5 repositories.attempt-window.window-minutes */
 const WINDOW_MINUTES = 10;
+
+/** @hime5 repositories.attempt-window.window-millis */
 const WINDOW_MILLIS = Duration.toMillis(Duration.minutes(WINDOW_MINUTES));
+
+/** @hime5 repositories.attempt-window.one-attempt */
 const ONE_ATTEMPT = 1;
 
 const Window = Schema.Struct({ start: Schema.Finite, count: Schema.Finite });
@@ -19,6 +26,7 @@ export type Admission =
 
 export type Attempt = Readonly<{ now: number; stored: Option.Option<string> }>;
 
+/** @hime5 repositories.attempt-window.limited */
 const LIMITED: Admission = { status: "limited" };
 
 const isOpen =

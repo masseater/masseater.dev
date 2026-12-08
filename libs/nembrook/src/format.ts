@@ -1,11 +1,21 @@
 import { DateTime, Option, String as Str, pipe } from "effect";
 
+/** @hime5 nembrook.format.none */
 const NONE = 0;
+
+/** @hime5 nembrook.format.seconds-per-minute */
 const SECONDS_PER_MINUTE = 60;
+
+/** @hime5 nembrook.format.two-digits */
 const TWO_DIGITS = 2;
+
+/** @hime5 nembrook.format.percent */
 const PERCENT = 100;
+
+/** @hime5 nembrook.format.minus */
 const MINUS = "−";
 
+/** @hime5 nembrook.format.jst */
 const JST = new Intl.DateTimeFormat("ja-JP", {
   timeZone: "Asia/Tokyo",
   month: "numeric",

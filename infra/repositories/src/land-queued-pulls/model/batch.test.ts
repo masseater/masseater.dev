@@ -4,14 +4,27 @@ import { SETTLE, lacksRequiredChecks, planBatch } from "./batch.ts";
 import { MAIN, numbers, pull } from "./pull-request.test.support.ts";
 import type { PullRequest } from "./pull-request.ts";
 
+/** @hime5 repositories.batch.test.first */
 const FIRST = 1;
+
+/** @hime5 repositories.batch.test.second */
 const SECOND = 2;
+
+/** @hime5 repositories.batch.test.third */
 const THIRD = 3;
+
+/** @hime5 repositories.batch.test.ordering */
 const ORDERING = { defaultBranch: MAIN, redMain: false };
+
+/** @hime5 repositories.batch.test.passed-at */
 const PASSED_AT = Date.parse("2026-11-27T00:10:00Z");
+
+/** @hime5 repositories.batch.test.passed */
 const PASSED = [{ name: "up-to-date", result: "SUCCESS", at: "2026-11-27T00:10:00Z" }];
 const ready = (number: number): PullRequest => ({ ...pull(number), checks: PASSED });
 const slow = (number: number): PullRequest => ({ ...pull(number), state: "BLOCKED" });
+
+/** @hime5 repositories.batch.test.half */
 const HALF = SETTLE / SECOND;
 
 test("nothing queued is idle", () => {

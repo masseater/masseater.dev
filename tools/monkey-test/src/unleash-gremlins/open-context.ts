@@ -16,7 +16,10 @@ export type Setup = Readonly<{
   init: Option.Option<string>;
 }>;
 
+/** @hime5 monkey-test.open-context.no-content */
 const NO_CONTENT = 204;
+
+/** @hime5 monkey-test.open-context.gremlins */
 const GREMLINS = createRequire(import.meta.url).resolve("gremlins.js/dist/gremlins.min.js");
 
 const continued = (

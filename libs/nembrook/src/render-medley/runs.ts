@@ -3,29 +3,62 @@ import { Array as Arr, Boolean as Bool, Option, pipe } from "effect";
 import { STEPS_PER_BAR } from "#/song/index.ts";
 
 import { pool } from "./chords.ts";
-import { roundStep } from "./score.ts";
+import { roundStep, TRACK } from "./score.ts";
 import type { Voiced } from "./score.ts";
 import type { Section } from "./sections.ts";
 import { chordAt, silentAt } from "./segments.ts";
 import type { Harmony } from "./segments.ts";
 import { NONE, ONE, TWO } from "./units.ts";
 
+/** @hime5 nembrook.runs.run-low */
 const RUN_LOW = 60;
+
+/** @hime5 nembrook.runs.run-high */
 const RUN_HIGH = 91;
+
+/** @hime5 nembrook.runs.fill-low */
 const FILL_LOW = 72;
+
+/** @hime5 nembrook.runs.run-len */
 const RUN_LEN = 0.42;
+
+/** @hime5 nembrook.runs.run-base */
 const RUN_BASE = 70;
+
+/** @hime5 nembrook.runs.run-start */
 const RUN_START = 82;
+
+/** @hime5 nembrook.runs.run-rise */
 const RUN_RISE = 2;
+
+/** @hime5 nembrook.runs.fill-accent */
 const FILL_ACCENT = 92;
+
+/** @hime5 nembrook.runs.accent-period */
 const ACCENT_PERIOD = 8;
+
+/** @hime5 nembrook.runs.long-run */
 const LONG_RUN = 16;
+
+/** @hime5 nembrook.runs.short-run */
 const SHORT_RUN = 8;
+
+/** @hime5 nembrook.runs.lead-long */
 const LEAD_LONG = 8;
+
+/** @hime5 nembrook.runs.lead-short */
 const LEAD_SHORT = 4;
+
+/** @hime5 nembrook.runs.big-section */
 const BIG_SECTION = 8;
+
+/** @hime5 nembrook.runs.fill-half */
 const FILL_HALF = 8;
+
+/** @hime5 nembrook.runs.fill-steps */
 const FILL_STEPS = 32;
+
+/** @hime5 nembrook.runs.fill-top */
 const FILL_TOP = 7;
 
 export interface RunContext {
@@ -36,7 +69,7 @@ export interface RunContext {
 }
 
 const runNote = (pitch: number, start: number, vel: number): Voiced => ({
-  track: "Run",
+  track: TRACK.run,
   pitch,
   start,
   len: RUN_LEN,

@@ -25,7 +25,7 @@ const typedAnswer = Effect.fn("kikite.typedAnswer")(function* typedAnswer(text: 
   yield* typing("");
 });
 
-/** @internal */
+/** @hime5 kikite.actions.actions-for @internal */
 export const actionsFor = Effect.gen(function* actionsFor() {
   const run = yield* runners;
   const asked = Effect.andThen(ask(), wrapUpIfAsked());

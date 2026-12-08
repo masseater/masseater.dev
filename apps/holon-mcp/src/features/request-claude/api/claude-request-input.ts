@@ -1,10 +1,21 @@
 import { Schema } from "effect";
 
+/** @hime5 holon-mcp.claude-request-input.max-text */
 const MAX_TEXT = 65_536;
+
+/** @hime5 holon-mcp.claude-request-input.max-request */
 const MAX_REQUEST = 60_000;
+
+/** @hime5 holon-mcp.claude-request-input.first-id */
 const FIRST_ID = 1;
+
+/** @hime5 holon-mcp.claude-request-input.before-first */
 const BEFORE_FIRST = 0;
+
+/** @hime5 holon-mcp.claude-request-input.https */
 const HTTPS = /^https:\/\//u;
+
+/** @hime5 holon-mcp.claude-request-input.slug */
 const SLUG = /^[a-z0-9][a-z0-9-]{0,39}$/u;
 
 const Slug = Schema.String.check(Schema.isPattern(SLUG));

@@ -4,6 +4,7 @@ import { describe, expect, it } from "vite-plus/test";
 import { coverage } from "./coverage.ts";
 import { DRUM_NOTES, DRUM_VOICE, VOICES } from "./voices.ts";
 
+/** @hime5 nembrook.coverage.test.loudest */
 const LOUDEST = 127;
 
 describe("what a trimmed SoundFont has to keep", () => {

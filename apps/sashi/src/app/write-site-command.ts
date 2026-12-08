@@ -18,12 +18,16 @@ import { pageHeaders, pagesOf } from "#/features/write-site/index.ts";
 import type { Page } from "#/features/write-site/index.ts";
 import { CONTENT_DIR, OUTDIR, REFERENCES_FILE, SITE_DIR } from "#/shared/config/index.ts";
 
+/** @hime5 sashi.write-site-command.style */
 const STYLE = "style.css";
 
+/** @hime5 sashi.write-site-command.style-source */
 const STYLE_SOURCE = new URL("../../public/style.css", import.meta.url);
 
+/** @hime5 sashi.write-site-command.headers-file */
 const HEADERS_FILE = "_headers";
 
+/** @hime5 sashi.write-site-command.index */
 const INDEX = "index.html";
 
 const Shelf = Schema.Struct({ references: Schema.Array(ReferenceSchema) });
@@ -32,6 +36,7 @@ const encodeShelf = Schema.encodeEffect(Schema.fromJsonString(Shelf));
 
 const decodeJson = Schema.decodeEffect(Schema.fromJsonString(Schema.Unknown));
 
+/** @hime5 sashi.write-site-command.read-shelf */
 const readShelf: Effect.Effect<readonly Reference[], never, FileSystem.FileSystem | Path.Path> =
   Effect.gen(function* readShelf() {
     const fileSystem = yield* FileSystem.FileSystem;
@@ -67,6 +72,7 @@ const writePage = ({
     yield* fileSystem.writeFileString(path.join(directory, INDEX), html);
   });
 
+/** @hime5 sashi.write-site-command.program */
 const program = Effect.gen(function* writeSite() {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;

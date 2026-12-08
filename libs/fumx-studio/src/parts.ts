@@ -4,11 +4,22 @@ import type { Scope } from "effect";
 import { PartReplySchema } from "#/plugin/index.ts";
 import type { PartAsk, PartDone, PartReply, PartRunner, Samples } from "#/plugin/index.ts";
 
+/** @hime5 fumx-studio.parts.phone */
 const PHONE = /iPhone|iPad|iPod|Android/u;
+
+/** @hime5 fumx-studio.parts.cores */
 const CORES = 4;
+
+/** @hime5 fumx-studio.parts.memory */
 const MEMORY = { assumed: 8, low: 4, mid: 8 } as const;
+
+/** @hime5 fumx-studio.parts.pool */
 const POOL = { low: 1, mid: 2, high: 4 } as const;
+
+/** @hime5 fumx-studio.parts.reserved */
 const RESERVED = 1;
+
+/** @hime5 fumx-studio.parts.alone */
 const ALONE = 1;
 
 export interface PartsWorker {

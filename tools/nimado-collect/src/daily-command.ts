@@ -6,7 +6,7 @@ import { restoreState, saveState } from "#/save-release-state/index.ts";
 
 import { collectAll, stateFlag } from "./commands.ts";
 
-/** @internal */
+/** @hime5 nimado-collect.daily-command.daily-command @internal */
 export const dailyCommand = Command.make(
   "daily",
   { state: stateFlag, out: Flag.String("out") },
@@ -17,7 +17,7 @@ export const dailyCommand = Command.make(
   }),
 );
 
-/** @internal */
+/** @hime5 nimado-collect.daily-command.save-command @internal */
 export const saveCommand = Command.make("save", { state: stateFlag }, ({ state }) =>
   saveState(state),
 );

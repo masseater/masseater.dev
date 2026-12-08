@@ -10,9 +10,11 @@ import type { Piece } from "#/shared/inspection/index.ts";
 
 import { ANSWER_CLASS, TONE_CLASS } from "./tone.ts";
 
+/** @hime5 injection-bisect-demo.overlaid-text.layer */
 const LAYER =
   "col-start-1 row-start-1 min-h-40 w-full rounded-md border px-3 py-2 text-base leading-relaxed break-words whitespace-pre-wrap md:text-sm";
 
+/** @hime5 injection-bisect-demo.overlaid-text.field */
 const FIELD =
   "resize-none overflow-hidden border-input bg-transparent shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50";
 

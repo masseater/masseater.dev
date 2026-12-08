@@ -8,14 +8,28 @@ import { pull } from "#/land-queued-pulls/model/index.test.support.ts";
 
 import { openBatch } from "./batch-pull.ts";
 
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.api */
 const API = "https://api.github.com";
+
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.repository */
 const REPOSITORY = "/repos/masseater/site";
+
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.batch-ref */
 const BATCH_REF = `${REPOSITORY}/git/refs/heads/queue/batch`;
+
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.unprocessable */
 const UNPROCESSABLE = 422;
+
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.broken */
 const BROKEN = 500;
+
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.first */
 const FIRST = 1;
+
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.second */
 const SECOND = 2;
 
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.network */
 const network = setupServer();
 
 beforeAll(() => {
@@ -30,6 +44,7 @@ afterAll(() => {
   network.close();
 });
 
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.scope */
 const scope = {
   client: new Octokit({ auth: "obviously-fake-token" }),
   repo: "site",

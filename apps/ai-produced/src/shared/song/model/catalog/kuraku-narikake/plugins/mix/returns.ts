@@ -6,21 +6,49 @@ import { Option, pipe } from "effect";
 import type { Kuraku } from "./kuraku.ts";
 import { MIX } from "./score.ts";
 
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.returns.echo-sixteenths */
 const ECHO_SIXTEENTHS = 3;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.returns.feedback */
 const FEEDBACK = 0.5;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.returns.cross */
 const CROSS = 0.85;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.returns.echo */
 const ECHO = { low: 380, high: 3800 } as const;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.returns.denormal */
 const DENORMAL = 1e-9;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.returns.echo-to-plate */
 const ECHO_TO_PLATE = 0.3;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.returns.echo-duck */
 const ECHO_DUCK = 0.3;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.returns.pre-delay */
 const PRE_DELAY = 0.02;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.returns.plate-gain */
 const PLATE_GAIN = 0.01;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.returns.plate-mix */
 const PLATE_MIX = { dry: 0.6, ducked: 0.4 } as const;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.returns.one */
 const ONE = 1;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.returns.silent */
 const SILENT = 0;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.returns.first */
 const FIRST = 0;
 
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.returns.state */
 const STATE = { left: 0, right: 1, leftLow: 2, rightLow: 3, size: 4 } as const;
+
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.returns.poles */
 const POLES = { low: onePole(ECHO.high), high: onePole(ECHO.low) } as const;
 
 const heard = (channel: Float32Array): boolean => channel.some((value) => value !== SILENT);
@@ -106,6 +134,7 @@ const spanOf = (channel: Float32Array): readonly [number, number] => {
   return [start, end];
 };
 
+/** @hime5 ai-produced.kuraku-narikake.plugins.mix.returns.plate-levels */
 const PLATE_LEVELS = {
   dry: PLATE_MIX.dry * MIX.returns.reverb,
   ducked: PLATE_MIX.ducked * MIX.returns.reverb,

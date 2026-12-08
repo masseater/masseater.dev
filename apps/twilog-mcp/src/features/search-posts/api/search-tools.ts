@@ -17,15 +17,20 @@ import type { AccountOutput, SearchResult } from "./search-output.ts";
 import { stopped, withToken } from "./search-step.ts";
 import type { AccountSearch, Step } from "./search-step.ts";
 
+/** @hime5 twilog-mcp.search-tools.tool */
 const TOOL = "search_posts";
 
+/** @hime5 twilog-mcp.search-tools.no-posts */
 const NO_POSTS = 0;
 
+/** @hime5 twilog-mcp.search-tools.description */
 const DESCRIPTION =
   "Search the owner's X (Twitter) posts, likes and bookmarks on Twilog across all linked accounts.";
 
+/** @hime5 twilog-mcp.search-tools.input-schema */
 const INPUT_SCHEMA = toolSchemaOf(SearchInput);
 
+/** @hime5 twilog-mcp.search-tools.output-schema */
 const OUTPUT_SCHEMA = toolSchemaOf(SearchOutput);
 
 const badCursor = failedAt("search");

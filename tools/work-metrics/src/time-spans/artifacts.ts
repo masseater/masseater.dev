@@ -15,8 +15,13 @@ import { unzip } from "fflate";
 import { PAGE_SIZE, githubToken } from "#/api/index.ts";
 import type { Repository } from "#/api/index.ts";
 
+/** @hime5 work-metrics.artifacts.artifact-prefix */
 const ARTIFACT_PREFIX = "telemetry-run-";
+
+/** @hime5 work-metrics.artifacts.file-name */
 const FILE_NAME = "ci.jsonl";
+
+/** @hime5 work-metrics.artifacts.api */
 const API = "https://api.github.com";
 
 const startOf = (since: number): string => DateTime.formatIso(DateTime.makeUnsafe(since));

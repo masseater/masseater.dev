@@ -18,11 +18,22 @@ import { arm, lastRun } from "./player-state.ts";
 
 type Seen = Readonly<{ plays: number; lastRun: unknown }>;
 
+/** @hime5 three-twelve.alarm.test.not-yet */
 const NOT_YET = Number.MAX_SAFE_INTEGER;
+
+/** @hime5 three-twelve.alarm.test.long-ago */
 const LONG_AGO = 1;
+
+/** @hime5 three-twelve.alarm.test.once */
 const ONCE = 1;
+
+/** @hime5 three-twelve.alarm.test.twice */
 const TWICE = 2;
+
+/** @hime5 three-twelve.alarm.test.never */
 const NEVER = 0;
+
+/** @hime5 three-twelve.alarm.test.margin */
 const MARGIN = { minutes: 1 } as const;
 
 const ring = (scene: Scene, bucket: AudioBucket, times: number): Promise<Seen> =>

@@ -9,9 +9,13 @@ import { PostsJson } from "#/features/search-posts/index.test.support.ts";
 import { broker, networkAnswering } from "./search-tools.test.support.ts";
 import { registerTools } from "./tools.ts";
 
+/** @hime5 twilog-mcp.tools.search.test.support.twilog-mcp */
 const TWILOG_MCP = "https://twilog-mcp.togetter.dev/mcp";
+
+/** @hime5 twilog-mcp.tools.search.test.support.unauthorized */
 const UNAUTHORIZED = 401;
 
+/** @hime5 twilog-mcp.tools.search.test.support.self-of */
 const SELF_OF: Readonly<Record<string, string>> = {
   "Bearer token-r_masseater": "r_masseater",
   "Bearer token-u1_mas": "u1_mas",
@@ -24,7 +28,7 @@ const UpstreamInput = Schema.Struct({
   page: Schema.optionalKey(Schema.Finite),
 });
 
-/** @internal */
+/** @hime5 twilog-mcp.tools.search.test.support.received @internal */
 export const received: { current: readonly unknown[] } = { current: [] };
 
 const postsBy = (self: string, keyword: string): Effect.Effect<string> =>
@@ -81,7 +85,7 @@ const upstream = (request: Request): Promise<Response> => {
   return Promise.resolve(createMcpHandler(() => fakeTwilog(self.value)).fetch(request));
 };
 
-/** @internal */
+/** @hime5 twilog-mcp.tools.search.test.support.twilog @internal */
 export const twilog = networkAnswering(upstream);
 
 const OptionalString = Schema.optionalKey(Schema.String);

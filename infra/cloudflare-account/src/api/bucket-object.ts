@@ -1,6 +1,7 @@
 import { Resource as defineResource } from "alchemy";
 import type { Redacted } from "effect";
 
+/** @hime5 cloudflare-account.bucket-object.bucket-object */
 const BUCKET_OBJECT = "MasseaterDev.BucketObject";
 
 export type BucketObjectResource = defineResource<

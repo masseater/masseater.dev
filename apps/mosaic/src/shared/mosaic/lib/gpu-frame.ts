@@ -10,12 +10,25 @@ import { overview, planImages, planOutlines } from "./plan.ts";
 import type { Item, Outline, Source, Span } from "./plan.ts";
 import type { Scene } from "./scene.ts";
 
+/** @hime5 mosaic.gpu-frame.floats-per-slot */
 const FLOATS_PER_SLOT = SLOT_BYTES / Float32Array.BYTES_PER_ELEMENT;
+
+/** @hime5 mosaic.gpu-frame.radius-of-diagonal */
 const RADIUS_OF_DIAGONAL = 0.75;
+
+/** @hime5 mosaic.gpu-frame.opaque */
 const OPAQUE = 1;
+
+/** @hime5 mosaic.gpu-frame.none */
 const NONE = 0;
+
+/** @hime5 mosaic.gpu-frame.single */
 const SINGLE = 1;
+
+/** @hime5 mosaic.gpu-frame.quad-vertices */
 const QUAD_VERTICES = 6;
+
+/** @hime5 mosaic.gpu-frame.hover-light */
 const HOVER_LIGHT = 0.95;
 
 export type Color = readonly [number, number, number, number];
@@ -43,7 +56,10 @@ export interface Bound {
   readonly accent: Color;
 }
 
+/** @hime5 mosaic.gpu-frame.clear */
 const CLEAR: Color = [NONE, NONE, NONE, NONE];
+
+/** @hime5 mosaic.gpu-frame.hover-color */
 const HOVER_COLOR: Color = [HOVER_LIGHT, HOVER_LIGHT, HOVER_LIGHT, HOVER_LIGHT];
 
 const writeFrame = ({ gpu, pipelines }: Bound, { scene, now }: GpuFrame): void => {

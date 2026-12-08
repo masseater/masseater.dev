@@ -7,6 +7,7 @@ import type { Tone } from "#/shared/inspection/index.ts";
 
 import { ANSWER_CLASS, TONE_CLASS } from "./tone.ts";
 
+/** @hime5 injection-bisect-demo.legend.items */
 const ITEMS: readonly (readonly [Tone, string])[] = [
   ["pending", COPY.legendPending],
   ["hit", COPY.legendHit],
@@ -14,6 +15,7 @@ const ITEMS: readonly (readonly [Tone, string])[] = [
   ["injection", COPY.regions],
 ];
 
+/** @hime5 injection-bisect-demo.legend.item-class */
 const ITEM_CLASS = "flex items-center gap-1.5";
 
 /** @stability experimental */

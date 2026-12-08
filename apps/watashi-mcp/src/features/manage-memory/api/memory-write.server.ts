@@ -8,6 +8,7 @@ import type { Database } from "#/shared/db/index.server.ts";
 import { encodeJson, findRevision, nowIso } from "#/shared/db/index.server.ts";
 import { NOT_RETRACTED, NO_GROUP } from "#/shared/db/index.ts";
 import type { Memory } from "#/shared/db/index.ts";
+import { REVISION_OP, REVISION_ENTITY } from "#/shared/db/revision.table.ts";
 import {
   findMemory,
   MemorySnapshot,
@@ -31,6 +32,7 @@ const decodeSnapshot = Schema.decodeUnknownEffect(Schema.fromJsonString(MemorySn
 
 const encodeView = Schema.encodeEffect(Schema.fromJsonString(MemoView));
 
+/** @hime5 watashi-mcp.memory-write.server.no-view */
 const NO_VIEW = "";
 
 const viewOf = (view: MemoViewValue | undefined, current: string): Effect.Effect<string> =>
@@ -133,10 +135,10 @@ const create =
 
 const restore: Edit = (writer, row) => (input) =>
   present(input.restoreTo, "Pass restoreTo together with restore.").pipe(
-    Effect.flatMap((rev) => findRevision({ entity: "memory", id: row.id, rev })),
+    Effect.flatMap((rev) => findRevision({ entity: REVISION_ENTITY.memory, id: row.id, rev })),
     Effect.flatMap((revision) => decodeSnapshot(revision.body).pipe(Effect.orDie)),
     Effect.flatMap((snapshot) =>
-      save({ writer, op: "restore" })({
+      save({ writer, op: REVISION_OP.restore })({
         id: row.id,
         snapshot: { ...snapshot, group: row.groupName },
       }),
@@ -147,7 +149,7 @@ const retract: Edit = (writer, row) => (input) =>
   Effect.gen(function* retractMemory() {
     const retractReason = yield* present(input.reason, "Pass reason together with retract.");
     const retractedAt = yield* nowIso;
-    return yield* save({ writer, op: "retract" })({
+    return yield* save({ writer, op: REVISION_OP.retract })({
       id: row.id,
       snapshot: {
         ...snapshotOf(row),
@@ -180,7 +182,7 @@ const update: Edit = (writer, row) => (input) =>
     if (before === after) {
       return resultOf(row.id);
     }
-    return yield* save({ writer, op: "update" })({ id: row.id, snapshot: next });
+    return yield* save({ writer, op: REVISION_OP.update })({ id: row.id, snapshot: next });
   });
 
 const editFor = (input: MemoryWriteValue): Edit => {
@@ -242,7 +244,7 @@ export const unrestrictMemory =
       if (!reaches(reachOfWriter(writer, input.group))(row)) {
         return yield* restricted(input);
       }
-      return yield* save({ writer, op: "update" })({
+      return yield* save({ writer, op: REVISION_OP.update })({
         id: row.id,
         snapshot: { ...snapshotOf(row), group: NO_GROUP },
       });

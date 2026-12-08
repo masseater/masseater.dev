@@ -7,7 +7,7 @@ import { RankingPage } from "#/features/ranking/index.ts";
 import { AppRoute, BASE_PATH } from "#/shared/config/index.ts";
 import { TEXT } from "#/shared/ranking/index.ts";
 
-/** @stability experimental */
+/** @hime5 nimado.app.app @stability experimental */
 export const app = pages(AppRoute, {
   pages: {
     Ranking: page(RankingPage, {

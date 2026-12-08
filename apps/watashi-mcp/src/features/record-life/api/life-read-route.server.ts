@@ -3,6 +3,7 @@ import { Option, pipe } from "effect";
 
 import type { StoreFailure } from "#/shared/api/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
+import { READ_RECORD } from "#/shared/life-record/index.ts";
 import type { LifeReadValue, Body } from "#/shared/life-record/index.ts";
 
 import { lifeDigest } from "./life-digest.server.ts";
@@ -16,7 +17,7 @@ const revisionsRef = (input: LifeReadValue): Option.Option<string> =>
   );
 
 const listing = (input: LifeReadValue): Effect.Effect<Body, StoreFailure, Database> => {
-  if (input.record === "digest") {
+  if (input.record === READ_RECORD.digest) {
     return lifeDigest(input);
   }
   return lifeRead(input);

@@ -9,6 +9,7 @@ import { RunPanelMessage } from "#/shared/run-extract/model/messages.ts";
 
 import { RunPanelNoDeps } from "./run-panel.ts";
 
+/** @hime5 ocr-decide.run-panel.test.props */
 const PROPS = {
   picture: Option.some({
     name: "invoice.png",
@@ -18,10 +19,13 @@ const PROPS = {
   way: DIRECT.key,
 };
 
+/** @hime5 ocr-decide.run-panel.test.run */
 const RUN = HtmlLocator.role("button", { name: COPY.run });
 
+/** @hime5 ocr-decide.run-panel.test.key */
 const KEY = HtmlLocator.placeholder(COPY.apiKey);
 
+/** @hime5 ocr-decide.run-panel.test.with-key */
 const withKey = Effect.gen(function* withKey() {
   const scene = yield* HtmlScene.make(RunPanelNoDeps, PROPS);
   return scene.type(KEY, "sk-test");

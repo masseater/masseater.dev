@@ -2,6 +2,7 @@ import type { Choices } from "#/shared/ui/index.ts";
 
 import type { KindValue, PeriodValue, SortValue } from "./search.ts";
 
+/** @hime5 nimado.labels.sort-labels */
 export const SORT_LABELS: Choices<SortValue> = [
   ["youtube", "YouTube"],
   ["nico", "ニコニコ"],
@@ -9,6 +10,7 @@ export const SORT_LABELS: Choices<SortValue> = [
   ["nico-lead", "ニコニコが多い"],
 ];
 
+/** @hime5 nimado.labels.period-labels */
 export const PERIOD_LABELS: Choices<PeriodValue> = [
   ["all", "累計"],
   ["1", "1 日"],
@@ -17,11 +19,13 @@ export const PERIOD_LABELS: Choices<PeriodValue> = [
   ["custom", "期間指定"],
 ];
 
+/** @hime5 nimado.labels.kind-labels */
 export const KIND_LABELS: Choices<KindValue> = [
   ["original", "オリジナル"],
   ["all", "カバーも含む"],
 ];
 
+/** @hime5 nimado.labels.text */
 export const TEXT = {
   title: "nimado",
   description: "ボカロ曲のニコニコ動画と YouTube の再生数を並べて比べる",

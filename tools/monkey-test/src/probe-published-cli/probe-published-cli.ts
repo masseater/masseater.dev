@@ -4,6 +4,7 @@ import type { PublishedBin } from "#/published-package/index.ts";
 
 import { probeInstalledPackage } from "./probe-package.ts";
 
+/** @hime5 monkey-test.probe-published-cli.concurrency */
 const CONCURRENCY = 3;
 
 const probeAll = Effect.fn("monkey.cli")(function* probeAll(published: readonly PublishedBin[]) {

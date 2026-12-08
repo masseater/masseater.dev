@@ -3,16 +3,32 @@ import type { Connect, Plugin } from "vite";
 
 import { ensureUpstream, runtime } from "#/api/index.ts";
 
+/** @hime5 utsushimi.vite-plugin.mount */
 const MOUNT = "/upstream/";
+
+/** @hime5 utsushimi.vite-plugin.index */
 const INDEX = "index.html";
+
+/** @hime5 utsushimi.vite-plugin.init-tag */
 const INIT_TAG =
   '<script type="module" src="/src/serve-upstream/harness-init.test.support.ts"></script>';
+
+/** @hime5 utsushimi.vite-plugin.found */
 const FOUND = 200;
+
+/** @hime5 utsushimi.vite-plugin.not-found */
 const NOT_FOUND = 404;
+
+/** @hime5 utsushimi.vite-plugin.base */
 const BASE = "http://localhost";
+
+/** @hime5 utsushimi.vite-plugin.root */
 const ROOT = "/";
+
+/** @hime5 utsushimi.vite-plugin.fallback-type */
 const FALLBACK_TYPE = "application/octet-stream";
 
+/** @hime5 utsushimi.vite-plugin.media-types */
 const MEDIA_TYPES: Readonly<Record<string, string>> = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -28,6 +44,7 @@ interface Reply {
   readonly body: Uint8Array | string;
 }
 
+/** @hime5 utsushimi.vite-plugin.missing */
 const MISSING: Reply = { status: NOT_FOUND, type: "text/plain", body: "" };
 
 const pathOf = (url: string): string => {

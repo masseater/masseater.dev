@@ -17,10 +17,13 @@ export type ElementProps = Readonly<Record<string, unknown>> & Readonly<{ childr
 /** @stability experimental */
 export type Type = string | typeof Fragment | Component<ElementProps>;
 
+/** @hime5 entry-markdown.jsx-runtime.data-first-arity */
 const DATA_FIRST_ARITY = 2;
 
+/** @hime5 entry-markdown.jsx-runtime.children */
 const CHILDREN = "children";
 
+/** @hime5 entry-markdown.jsx-runtime.style */
 const STYLE = "style";
 
 const isChildren = (child: Child): child is readonly Child[] => Arr.isArray(child);
@@ -68,7 +71,7 @@ export const drawChildren =
     return Option.toArray(textOf(child));
   };
 
-/** @stability experimental */
+/** @hime5 entry-markdown.jsx-runtime.fragment @stability experimental */
 export const Fragment: unique symbol = Symbol.for("@masseater.dev/entry-markdown/Fragment");
 
 const element =

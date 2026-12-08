@@ -9,7 +9,10 @@ import type { Step, Track } from "./score-schema.ts";
 import { tones } from "./tones.ts";
 import type { ToneOp } from "./tones.ts";
 
+/** @hime5 ai-produced.chain.one */
 const ONE = 1;
+
+/** @hime5 ai-produced.chain.silent */
 const SILENT = 0;
 
 const scaled = ({

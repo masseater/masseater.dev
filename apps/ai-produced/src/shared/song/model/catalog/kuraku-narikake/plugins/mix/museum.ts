@@ -7,17 +7,37 @@ import type { Kuraku } from "./kuraku.ts";
 import { SECTIONS } from "./score.ts";
 import type { Shared } from "./shared.ts";
 
+/** @hime5 ai-produced.museum.pre-delay */
 const PRE_DELAY = 0.045;
+
+/** @hime5 ai-produced.museum.hall-share */
 const HALL_SHARE = 0.55;
+
+/** @hime5 ai-produced.museum.rise */
 const RISE = 3;
+
+/** @hime5 ai-produced.museum.half */
 const HALF = 0.5;
+
+/** @hime5 ai-produced.museum.one */
 const ONE = 1;
+
+/** @hime5 ai-produced.museum.silent */
 const SILENT = 0;
+
+/** @hime5 ai-produced.museum.first */
 const FIRST = 0;
+
+/** @hime5 ai-produced.museum.hall-gain */
 const HALL_GAIN = 56e-4;
+
+/** @hime5 ai-produced.museum.museum-cut */
 const MUSEUM_CUT = { hertz: 75, resonance: 0.7, pad: 0.2 } as const;
+
+/** @hime5 ai-produced.museum.delay */
 const DELAY = Math.round(PRE_DELAY * SAMPLE_RATE);
 
+/** @hime5 ai-produced.museum.heard */
 const HEARD = 1;
 
 interface Hall {

@@ -3,10 +3,19 @@ import { Array as Arr, Option, String as Str, pipe } from "effect";
 import { prepare } from "./song.ts";
 import type { Song, SongData } from "./song.ts";
 
+/** @hime5 nembrook.describe.sung */
 const SUNG = 0.3;
+
+/** @hime5 nembrook.describe.first */
 const FIRST = 0;
+
+/** @hime5 nembrook.describe.niconico */
 const NICONICO = "sm";
+
+/** @hime5 nembrook.describe.modes */
 const MODES: Readonly<Record<string, string>> = { minor: " マイナー", major: " メジャー" };
+
+/** @hime5 nembrook.describe.moves */
 const MOVES = [
   "同じコード",
   "半音上",
@@ -22,6 +31,7 @@ const MOVES = [
   "半音下",
 ] as const;
 
+/** @hime5 nembrook.describe.prepared */
 const prepared = new WeakMap<SongData, Song>();
 
 export const preparedOf = (data: SongData): Song => prepared.getOrInsertComputed(data, prepare);

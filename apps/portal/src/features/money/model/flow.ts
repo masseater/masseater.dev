@@ -6,14 +6,19 @@ export type Placement = Readonly<{ anchor: "start" | "end"; side: "left" | "righ
 
 export type Tone = "income" | "expense" | "total" | "savings";
 
+/** @hime5 portal.flow.row-height */
 const ROW_HEIGHT = 44;
 
+/** @hime5 portal.flow.min-height */
 const MIN_HEIGHT = 360;
 
+/** @hime5 portal.flow.savings */
 const SAVINGS = ":savings";
 
+/** @hime5 portal.flow.subs */
 const SUBS: readonly FlowNodeValue["nodeType"][] = ["income-sub", "expense-sub"];
 
+/** @hime5 portal.flow.tones */
 const TONES: Readonly<Record<FlowNodeValue["nodeType"], Tone>> = {
   income: "income",
   "income-sub": "income",
@@ -29,6 +34,7 @@ export const toneOf = (node: FlowNodeValue): Tone => {
   return TONES[node.nodeType];
 };
 
+/** @hime5 portal.flow.fills */
 export const FILLS: Readonly<Record<Tone, string>> = {
   income: "var(--income)",
   expense: "var(--expense)",
@@ -36,6 +42,7 @@ export const FILLS: Readonly<Record<Tone, string>> = {
   savings: "var(--color-solid-gray-536)",
 };
 
+/** @hime5 portal.flow.link-fills */
 export const LINK_FILLS: Readonly<Record<Tone, string>> = {
   income: "var(--color-green-100)",
   expense: "var(--color-red-100)",
@@ -43,6 +50,7 @@ export const LINK_FILLS: Readonly<Record<Tone, string>> = {
   savings: "var(--color-solid-gray-100)",
 };
 
+/** @hime5 portal.flow.text-fills */
 export const TEXT_FILLS: Readonly<Record<Tone, string>> = {
   income: "var(--color-green-800)",
   expense: "var(--color-red-900)",
@@ -50,10 +58,13 @@ export const TEXT_FILLS: Readonly<Record<Tone, string>> = {
   savings: "var(--color-solid-gray-700)",
 };
 
+/** @hime5 portal.flow.left */
 const LEFT: Placement = { anchor: "start", side: "left" };
 
+/** @hime5 portal.flow.right */
 const RIGHT: Placement = { anchor: "end", side: "right" };
 
+/** @hime5 portal.flow.placements */
 export const PLACEMENTS: Readonly<Record<FlowNodeValue["nodeType"], Placement>> = {
   income: LEFT,
   "income-sub": LEFT,
@@ -108,10 +119,13 @@ export const flowHeight = (flow: MoneyFlowValue): number => {
   return Math.max(MIN_HEIGHT, Math.max(flow.nodes.length - right, right) * ROW_HEIGHT);
 };
 
+/** @hime5 portal.flow.percent */
 const PERCENT = 100;
 
+/** @hime5 portal.flow.none */
 const NONE = 0;
 
+/** @hime5 portal.flow.tiny */
 const TINY = 1;
 
 export const shareOf = ({ value, whole }: Readonly<{ value: number; whole: number }>): string => {

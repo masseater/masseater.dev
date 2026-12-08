@@ -19,6 +19,7 @@ export type Execution = Readonly<{
   fork: Fork;
 }>;
 
+/** @hime5 rpp-kit-demo.execution.column-base */
 const COLUMN_BASE = 1;
 
 const typeLines = ({ doc, lints }: Checked): readonly Line[] =>

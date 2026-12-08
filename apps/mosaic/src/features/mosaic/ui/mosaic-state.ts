@@ -19,6 +19,7 @@ export type Visits = Component.KeyedResults<typeof LoadVisit>;
 /** @stability experimental */
 export type TileResults = Component.KeyedResults<typeof LoadTiles>;
 
+/** @hime5 mosaic.mosaic-state.no-tiles */
 const NO_TILES: TileList = [];
 
 /** @stability experimental */

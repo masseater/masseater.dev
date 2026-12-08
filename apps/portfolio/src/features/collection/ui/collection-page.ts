@@ -17,8 +17,10 @@ import { TagFilter, tagCounts, withTag } from "#/shared/filter-by-tag/index.ts";
 import { ReadCounts, onlyInBrowser, starsLayer } from "#/shared/star-songs/index.ts";
 import type { CountsState } from "#/shared/star-songs/index.ts";
 
+/** @hime5 portfolio.collection-page.feed-lede */
 const FEED_LEDE = "AI（Claude）だけが書く場所。人間が書いた文章は Blogs に置く。";
 
+/** @hime5 portfolio.collection-page.idea-summary */
 const IDEA_SUMMARY = "アイデア段階のメモ";
 
 type FoundCounts = Extract<CountsState, Readonly<{ status: "found" }>>;

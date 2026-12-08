@@ -22,24 +22,55 @@ import {
 } from "./routes.test.support.ts";
 import type { Found } from "./routes.test.support.ts";
 
+/** @hime5 task-cache.routes.test.ok */
 const OK = 200;
+
+/** @hime5 task-cache.routes.test.unauthorized */
 const UNAUTHORIZED = 401;
+
+/** @hime5 task-cache.routes.test.not-found */
 const NOT_FOUND = 404;
+
+/** @hime5 task-cache.routes.test.too-many */
 const TOO_MANY = 429;
+
+/** @hime5 task-cache.routes.test.kept-per-key */
 const KEPT_PER_KEY = 8;
+
+/** @hime5 task-cache.routes.test.stored-per-key */
 const STORED_PER_KEY = 10;
+
+/** @hime5 task-cache.routes.test.large */
 const LARGE = 300_000;
+
+/** @hime5 task-cache.routes.test.byte-values */
 const BYTE_VALUES = 256;
+
+/** @hime5 task-cache.routes.test.no-objects */
 const NO_OBJECTS = 0;
+
+/** @hime5 task-cache.routes.test.one-object */
 const ONE_OBJECT = 1;
+
+/** @hime5 task-cache.routes.test.first-version */
 const FIRST_VERSION = 1;
+
+/** @hime5 task-cache.routes.test.no-blob */
 const NO_BLOB = "";
 
+/** @hime5 task-cache.routes.test.encoder */
 const encoder = new TextEncoder();
 
+/** @hime5 task-cache.routes.test.key */
 const KEY = encoder.encode("key");
+
+/** @hime5 task-cache.routes.test.other-key */
 const OTHER_KEY = encoder.encode("other key");
+
+/** @hime5 task-cache.routes.test.small */
 const SMALL = encoder.encode("v");
+
+/** @hime5 task-cache.routes.test.binary */
 const BINARY = encoder.encode("\u0000ÿ\r\n--\u0080\r\n\r\nÈ");
 
 const patterned = (length: number): Uint8Array =>
@@ -60,6 +91,7 @@ const valuesOf = (hit: Found): readonly Uint8Array[] =>
 
 const statusOf = (response: Response): number => response.status;
 
+/** @hime5 task-cache.routes.test.returns-a-stored-value */
 const returnsAStoredValue = Effect.gen(function* returnsAStoredValue() {
   const stored = yield* store({ key: KEY, value: BINARY, blob: Option.none() });
 
@@ -76,6 +108,7 @@ const returnsAStoredValue = Effect.gen(function* returnsAStoredValue() {
   expect(objectsLeft).toBe(NO_OBJECTS);
 });
 
+/** @hime5 task-cache.routes.test.misses-an-unknown-key */
 const missesAnUnknownKey = Effect.gen(function* missesAnUnknownKey() {
   yield* store({ key: KEY, value: BINARY, blob: Option.none() });
   const missed = yield* lookup(OTHER_KEY);
@@ -83,6 +116,7 @@ const missesAnUnknownKey = Effect.gen(function* missesAnUnknownKey() {
   expect(missed.status).toBe(NOT_FOUND);
 });
 
+/** @hime5 task-cache.routes.test.hands-back-a-blob */
 const handsBackABlob = Effect.gen(function* handsBackABlob() {
   yield* store({ key: KEY, value: SMALL, blob: Option.some(BINARY) });
   const hit = yield* found(KEY);
@@ -91,10 +125,16 @@ const handsBackABlob = Effect.gen(function* handsBackABlob() {
   expect(bytes).toStrictEqual(BINARY);
 });
 
+/** @hime5 task-cache.routes.test.key-hex */
 const KEY_HEX = /[0-9a-f]{64}$/u;
+
+/** @hime5 task-cache.routes.test.key-hex-length */
 const KEY_HEX_LENGTH = 64;
+
+/** @hime5 task-cache.routes.test.wrong-key */
 const WRONG_KEY = pipe("0", Str.repeat(KEY_HEX_LENGTH));
 
+/** @hime5 task-cache.routes.test.refuses-a-blob-id-without-its-key */
 const refusesABlobIdWithoutItsKey = Effect.gen(function* refusesABlobIdWithoutItsKey() {
   yield* store({ key: KEY, value: SMALL, blob: Option.some(BINARY) });
   const hit = yield* found(KEY);
@@ -111,6 +151,7 @@ const refusesABlobIdWithoutItsKey = Effect.gen(function* refusesABlobIdWithoutIt
   expect(bare.status).toBe(NOT_FOUND);
 });
 
+/** @hime5 task-cache.routes.test.keeps-a-large-value-and-its-blob-apart */
 const keepsALargeValueAndItsBlobApart = Effect.gen(function* keepsALargeValueAndItsBlobApart() {
   const value = patterned(LARGE);
   yield* store({ key: KEY, value, blob: Option.some(BINARY) });
@@ -129,6 +170,7 @@ const keepsALargeValueAndItsBlobApart = Effect.gen(function* keepsALargeValueAnd
 
 const versioned = (version: number): Uint8Array => encoder.encode(`version ${String(version)}`);
 
+/** @hime5 task-cache.routes.test.lists-the-newest-first */
 const listsTheNewestFirst = Effect.gen(function* listsTheNewestFirst() {
   yield* Effect.forEach(
     Arr.range(FIRST_VERSION, STORED_PER_KEY),
@@ -147,6 +189,7 @@ const listsTheNewestFirst = Effect.gen(function* listsTheNewestFirst() {
   expect(objectsLeft).toBe(KEPT_PER_KEY);
 });
 
+/** @hime5 task-cache.routes.test.refuses-a-store-without-a-main-branch-run */
 const refusesAStoreWithoutAMainBranchRun = Effect.gen(
   function* refusesAStoreWithoutAMainBranchRun() {
     const entry = { key: KEY, value: BINARY, blob: Option.none() };
@@ -170,6 +213,7 @@ const refusesAStoreWithoutAMainBranchRun = Effect.gen(
   },
 );
 
+/** @hime5 task-cache.routes.test.admits-every-storing-event */
 const admitsEveryStoringEvent = Effect.gen(function* admitsEveryStoringEvent() {
   const entry = { key: KEY, value: BINARY, blob: Option.none() };
   const admitted = yield* Effect.forEach(
@@ -181,6 +225,7 @@ const admitsEveryStoringEvent = Effect.gen(function* admitsEveryStoringEvent() {
   expect(pipe(admitted, Arr.map(statusOf))).toStrictEqual(Arr.replicate(OK, STORING_EVENTS.length));
 });
 
+/** @hime5 task-cache.routes.test.hides-a-private-repository */
 const hidesAPrivateRepository = Effect.gen(function* hidesAPrivateRepository() {
   const privateRun = Option.some(PRIVATE_CI_TOKEN);
   yield* storeAs(privateRun)({ key: KEY, value: BINARY, blob: Option.none() });
@@ -194,6 +239,7 @@ const hidesAPrivateRepository = Effect.gen(function* hidesAPrivateRepository() {
   expect(open.status).toBe(OK);
 });
 
+/** @hime5 task-cache.routes.test.refuses-a-flood */
 const refusesAFlood = Effect.gen(function* refusesAFlood() {
   yield* store({ key: KEY, value: BINARY, blob: Option.none() });
   yield* flood;

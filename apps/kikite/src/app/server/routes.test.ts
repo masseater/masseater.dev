@@ -31,8 +31,13 @@ type Reply = (generation: Generation) => Stream.Stream<string, GenerationFailed>
 type Scripted = Readonly<{ generations: Generation[]; layer: Layer.Layer<Generator> }>;
 type Answer = Readonly<{ status: number; text: string }>;
 
+/** @hime5 kikite.routes.test.ok */
 const OK = 200;
+
+/** @hime5 kikite.routes.test.bad-request */
 const BAD_REQUEST = 400;
+
+/** @hime5 kikite.routes.test.question */
 const QUESTION: QuestionBody = {
   summary: Option.none(),
   recent: "本人: メモが散らかっている",
@@ -40,6 +45,7 @@ const QUESTION: QuestionBody = {
   leads: [{ topic: "メモの整理術", detail: "置き場を 1 つに決める", source: "" }],
 };
 
+/** @hime5 kikite.routes.test.research */
 const RESEARCH: ResearchBody = {
   summary: { theme: "メモの置き場", points: ["散らかる"], open: [], next: [] },
   recent: "本人: メモが散らかっている",
@@ -47,19 +53,28 @@ const RESEARCH: ResearchBody = {
   memory: ["前回のテーマ: 3D 酔い"],
 };
 
+/** @hime5 kikite.routes.test.correction */
 const CORRECTION: CorrectionBody = {
   context: "テーマ: 文字起こし",
   lines: [{ id: 3, text: "右にオゾンコシが出る" }],
 };
 
+/** @hime5 kikite.routes.test.summary */
 const SUMMARY: SummaryBody = {
   previous: Option.none(),
   transcript: "本人: メモが散らかっている",
 };
 
+/** @hime5 kikite.routes.test.question-json */
 const questionJson = Schema.encodeEffect(Schema.fromJsonString(QuestionRequest))(QUESTION);
+
+/** @hime5 kikite.routes.test.summary-json */
 const summaryJson = Schema.encodeEffect(Schema.fromJsonString(SummaryRequest))(SUMMARY);
+
+/** @hime5 kikite.routes.test.research-json */
 const researchJson = Schema.encodeEffect(Schema.fromJsonString(ResearchRequest))(RESEARCH);
+
+/** @hime5 kikite.routes.test.correction-json */
 const correctionJson = Schema.encodeEffect(Schema.fromJsonString(CorrectionRequest))(CORRECTION);
 
 const scripted = (reply: Reply, found = ""): Scripted => {
@@ -111,6 +126,7 @@ const firstOf = (
   generations: readonly Generation[],
 ): Effect.Effect<Generation, Cause.NoSuchElementError> => Effect.fromOption(Arr.head(generations));
 
+/** @hime5 kikite.routes.test.streams-question */
 const streamsQuestion = Effect.gen(function* streamsQuestion() {
   const { generations, layer } = scripted(() =>
     Stream.make("方針: concrete\n根拠: 「散らかっている」", "\n質問: どこに？"),
@@ -131,6 +147,7 @@ const streamsQuestion = Effect.gen(function* streamsQuestion() {
   expect(generation.prompt.user).toContain("メモの整理術 / 置き場を 1 つに決める");
 });
 
+/** @hime5 kikite.routes.test.appends-failure */
 const appendsFailure = Effect.gen(function* appendsFailure() {
   const { layer } = scripted(() => Stream.fail(GenerationFailed.make({ message: "401" })));
   const body = yield* questionJson;
@@ -139,6 +156,7 @@ const appendsFailure = Effect.gen(function* appendsFailure() {
   expect(response.text).toBe("\nエラー: 401");
 });
 
+/** @hime5 kikite.routes.test.decodes-summary */
 const decodesSummary = Effect.gen(function* decodesSummary() {
   const { generations, layer } = scripted(() =>
     Stream.make(
@@ -158,6 +176,7 @@ const decodesSummary = Effect.gen(function* decodesSummary() {
   expect(generation.model).toBe("opus");
 });
 
+/** @hime5 kikite.routes.test.decodes-research */
 const decodesResearch = Effect.gen(function* decodesResearch() {
   const { generations, layer } = scripted(
     () => Stream.empty,
@@ -176,6 +195,7 @@ const decodesResearch = Effect.gen(function* decodesResearch() {
   expect(generation.prompt.user).toContain("前回のテーマ: 3D 酔い");
 });
 
+/** @hime5 kikite.routes.test.decodes-correction */
 const decodesCorrection = Effect.gen(function* decodesCorrection() {
   const { generations, layer } = scripted(() =>
     Stream.make('{"lines":[{"id":3,"text":"右に文字起こしが出る"}]}'),
@@ -193,6 +213,7 @@ const decodesCorrection = Effect.gen(function* decodesCorrection() {
   expect(generation.model).toBe("sonnet");
 });
 
+/** @hime5 kikite.routes.test.rejects-body */
 const rejectsBody = Effect.gen(function* rejectsBody() {
   const { generations, layer } = scripted(() => Stream.empty);
   const response = yield* post(layer, QUESTION_PATH, '{"recent":1}');

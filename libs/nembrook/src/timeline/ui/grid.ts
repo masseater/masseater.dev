@@ -16,9 +16,16 @@ import type { TimelineMessage } from "#/timeline/model/index.ts";
 import type { Board } from "./board.ts";
 import { JoinLane, Lane } from "./lanes.ts";
 
+/** @hime5 nembrook.grid.first */
 const FIRST = 0;
+
+/** @hime5 nembrook.grid.next */
 const NEXT = 1;
+
+/** @hime5 nembrook.grid.lead-every */
 const LEAD_EVERY = 4;
+
+/** @hime5 nembrook.grid.joins */
 const JOINS = "つなぎ";
 const isPlaying = Playback.is("Playing");
 

@@ -10,6 +10,7 @@ import { DataLayer, dayArgs } from "./ranking-data.ts";
 import { RankingMain } from "./ranking-main.ts";
 import { RankingMessage } from "./ranking-message.ts";
 
+/** @hime5 nimado.ranking-page.first-page */
 const FIRST_PAGE = 1;
 
 const RankingPageNoDeps = Html.component({

@@ -1,6 +1,7 @@
 import { skillCatalog, withSkills } from "@masseater.dev/mcp-tool-call";
 import type { McpServer, McpServerFactory } from "@modelcontextprotocol/server";
 
+/** @hime5 sundries.skills.sundries-body */
 const SUNDRIES_BODY = `# Using the sundries tools
 
 ## Writing for the owner
@@ -21,6 +22,7 @@ const SUNDRIES_BODY = `# Using the sundries tools
 - \`join_tailnet\` returns short-lived credentials for the owner's PC. Follow the steps in its \`publicKey\` field description.
 `;
 
+/** @hime5 sundries.skills.sundries-skills */
 const sundriesSkills = skillCatalog([
   {
     name: "using-sundries",

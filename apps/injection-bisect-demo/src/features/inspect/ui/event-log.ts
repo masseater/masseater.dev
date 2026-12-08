@@ -9,6 +9,7 @@ import { COPY } from "#/shared/config/index.ts";
 import { logOf } from "#/shared/inspection/index.ts";
 import type { InspectEvent, LogLine } from "#/shared/inspection/index.ts";
 
+/** @hime5 injection-bisect-demo.event-log.line-class */
 const LINE_CLASS: Readonly<Record<LogLine["tone"], string>> = {
   asked: "text-muted-foreground",
   answered: "",
@@ -16,6 +17,7 @@ const LINE_CLASS: Readonly<Record<LogLine["tone"], string>> = {
   failed: "text-destructive",
 };
 
+/** @hime5 injection-bisect-demo.event-log.line-icon */
 const LINE_ICON: Readonly<Record<LogLine["tone"], IconNode>> = {
   asked: ArrowUpRight,
   answered: ArrowDownLeft,

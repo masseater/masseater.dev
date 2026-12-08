@@ -3,12 +3,15 @@ import type { ChatModel } from "#/shared/api/index.server.ts";
 import { ProfileAuthor } from "#/shared/owner-profile/index.ts";
 import type { ProfileRequest } from "#/shared/owner-profile/index.ts";
 
+/** @hime5 watashi-mcp.profile-ai.server.profile-model */
 export const PROFILE_MODEL = "@cf/thinkingmachines/inkling-2-small";
 
 export type ProfileModel = ChatModel;
 
+/** @hime5 watashi-mcp.profile-ai.server.max-tokens */
 const MAX_TOKENS = 40_000;
 
+/** @hime5 watashi-mcp.profile-ai.server.agent */
 const AGENT = "profile-writer";
 
 const inputsOf = (request: ProfileRequest): object => ({

@@ -33,6 +33,7 @@ const toggleMic = Effect.fn("kikite.toggleMic")(function* toggleMic() {
   }
 });
 
+/** @hime5 kikite.mic-toggle.toggle-mic-atom */
 const toggleMicAtom = Atom.fn(() => toggleMic());
 
 export const useToggleMic = (): (() => void) => {

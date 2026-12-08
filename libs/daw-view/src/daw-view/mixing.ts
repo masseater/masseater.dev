@@ -3,6 +3,7 @@ import { Array as Arr, Option, pipe } from "effect";
 import type { Mixer } from "#/live/index.ts";
 import type { Session, Track } from "#/song/index.ts";
 
+/** @hime5 daw-view.mixing.none */
 const NONE = 0;
 
 export type Switch = "mute" | "solo";
@@ -22,8 +23,10 @@ export interface Mixing {
   readonly soloed: readonly string[];
 }
 
+/** @hime5 daw-view.mixing.unity */
 export const UNITY: Mixer = { volumeDecibels: 0, pan: 0, muted: false };
 
+/** @hime5 daw-view.mixing.unmixed */
 export const UNMIXED: Mixing = { channels: [], soloed: [] };
 
 const channelIn =

@@ -6,6 +6,7 @@ import { describe, expect, test } from "vite-plus/test";
 import { ArticleView, CategoriesView, WikiLayout, defineSloppedia, githubSource } from "./index.ts";
 import type { Article, Heading } from "./index.ts";
 
+/** @hime5 sloppedia.views.test.config */
 const config = defineSloppedia({
   name: "Testpedia",
   tagline: "試しの百科事典",
@@ -14,10 +15,13 @@ const config = defineSloppedia({
   ...githubSource({ repository: "https://github.com/example/site", directory: "content" }),
 });
 
+/** @hime5 sloppedia.views.test.body */
 const BODY = "本文";
 
+/** @hime5 sloppedia.views.test.no-headings */
 const NO_HEADINGS: readonly Heading[] = [];
 
+/** @hime5 sloppedia.views.test.article */
 const article: Article = {
   slug: "hello",
   title: "ハロー",
@@ -28,6 +32,7 @@ const article: Article = {
   infobox: [{ label: "種類", value: "挨拶" }],
 };
 
+/** @hime5 sloppedia.views.test.articles */
 const ARTICLES: readonly Article[] = [article];
 
 const rendered = (

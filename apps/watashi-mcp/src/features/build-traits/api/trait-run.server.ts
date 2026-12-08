@@ -33,14 +33,19 @@ export type BuildSummary = Readonly<{ steps: number; idle: boolean }>;
 export type RunSummary = BuildSummary &
   Readonly<{ translated: number; profile: ProfileOutcome | "failed" }>;
 
+/** @hime5 watashi-mcp.trait-run.server.agent */
 const AGENT = "trait-builder";
 
+/** @hime5 watashi-mcp.trait-run.server.budget-minutes */
 const BUDGET_MINUTES = 5;
 
+/** @hime5 watashi-mcp.trait-run.server.budget */
 const BUDGET = Duration.minutes(BUDGET_MINUTES);
 
+/** @hime5 watashi-mcp.trait-run.server.none-yet */
 const NONE_YET = 0;
 
+/** @hime5 watashi-mcp.trait-run.server.one-more */
 const ONE_MORE = 1;
 
 const reasonOf = (answer: Answer): string =>

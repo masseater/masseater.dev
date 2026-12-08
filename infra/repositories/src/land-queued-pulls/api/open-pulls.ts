@@ -8,9 +8,16 @@ import type { GitHubRequestFailed, Check, PullRequest } from "#/land-queued-pull
 import { PAGE_SIZE, github } from "./scope.ts";
 import type { Scope } from "./scope.ts";
 
+/** @hime5 repositories.open-pulls.unknown */
 const UNKNOWN = "unknown";
+
+/** @hime5 repositories.open-pulls.state-retries */
 const STATE_RETRIES = 5;
+
+/** @hime5 repositories.open-pulls.pace */
 const PACE = Duration.fromInputUnsafe("3 seconds");
+
+/** @hime5 repositories.open-pulls.all-at-once */
 const ALL_AT_ONCE = 4;
 
 type Numbered = Readonly<{ client: Octokit; repo: string; number: number }>;

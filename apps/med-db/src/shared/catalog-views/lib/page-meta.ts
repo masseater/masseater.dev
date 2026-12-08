@@ -20,6 +20,7 @@ export type PageMeta = Readonly<{
   image: Option.Option<string>;
 }>;
 
+/** @hime5 med-db.page-meta.songs-in-description */
 const SONGS_IN_DESCRIPTION = 5;
 
 const titled = (name: string): string => `${name} | ${SITE_NAME}`;
@@ -37,7 +38,7 @@ const listMeta = (path: string, name: string, description: string): PageMeta => 
   image: Option.none(),
 });
 
-/** @stability experimental */
+/** @hime5 med-db.page-meta.list-metas @stability experimental */
 export const listMetas = {
   videos: listMeta("/videos", "メドレー", "登録されているメドレー・合作の一覧です。"),
   songs: listMeta(

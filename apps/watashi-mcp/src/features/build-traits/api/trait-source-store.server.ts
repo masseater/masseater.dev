@@ -11,8 +11,10 @@ import type { ChunkPositionValue, RowPositionValue } from "#/shared/trait/index.
 
 export type Window<Position> = Readonly<{ position: Position; before: string }>;
 
+/** @hime5 watashi-mcp.trait-source-store.server.row-page */
 const ROW_PAGE = 100;
 
+/** @hime5 watashi-mcp.trait-source-store.server.chunk-page */
 const CHUNK_PAGE = 16;
 
 const memoryAfter = ({ at, id }: RowPositionValue): SQL | undefined =>
@@ -47,6 +49,7 @@ export const memoriesAfter = ({
       .limit(ROW_PAGE),
   );
 
+/** @hime5 watashi-mcp.trait-source-store.server.trait-bearing */
 const traitBearing = or(
   eq(lifeRecord.record, "owner_reflection"),
   and(eq(lifeRecord.record, "profile_fact"), eq(lifeRecord.about, SELF)),

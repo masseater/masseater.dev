@@ -3,11 +3,13 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Html } from "effect/ui/html";
 import { Play } from "lucide";
 
+/** @hime5 portfolio.youtube-link.new-tab-hint */
 const NEW_TAB_HINT = "（新しいタブで開く）";
 
 const watchUrl = (id: string): string =>
   `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
 
+/** @hime5 portfolio.youtube-link.thumbnail */
 const THUMBNAIL = { width: "480", height: "360" } as const;
 
 const thumbnailUrl = (id: string): string =>

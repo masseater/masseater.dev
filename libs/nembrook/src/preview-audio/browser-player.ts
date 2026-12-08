@@ -19,12 +19,25 @@ import type { Cut } from "#/preview-audio/dsp.ts";
 import { Clip, Playback, isActive } from "#/preview-audio/playback.ts";
 import type { AnyClip, AnyPlayback, PlayRequest, PlayerShape } from "#/preview-audio/playback.ts";
 
+/** @hime5 nembrook.browser-player.none */
 const NONE = 0;
+
+/** @hime5 nembrook.browser-player.one */
 const ONE = 1;
+
+/** @hime5 nembrook.browser-player.mono */
 const MONO = 1;
+
+/** @hime5 nembrook.browser-player.stereo */
 const STEREO = 2;
+
+/** @hime5 nembrook.browser-player.kept */
 const KEPT = 96;
+
+/** @hime5 nembrook.browser-player.seconds */
 const SECONDS = { lead: 0.12, tail: 0.2 } as const;
+
+/** @hime5 nembrook.browser-player.limiter */
 const LIMITER = {
   threshold: -4,
   knee: 2,
@@ -85,6 +98,7 @@ const kept = <Value>(exit: Exit.Exit<Value, string>): Duration.Duration => {
   return Duration.zero;
 };
 
+/** @hime5 nembrook.browser-player.cached */
 const CACHED = { capacity: KEPT, timeToLive: kept } as const;
 
 const bufferOf = ({ context }: Output, samples: Float32Array<ArrayBuffer>): AudioBuffer => {
@@ -153,6 +167,7 @@ const pcmBuffer = ({ context }: Output, pcm: Pcm): AudioBuffer => {
   return buffer;
 };
 
+/** @hime5 nembrook.browser-player.open-deck */
 const openDeck = Effect.gen(function* open() {
   const http = yield* HttpClient.HttpClient;
   const store = yield* RenderedAudio;
@@ -243,7 +258,7 @@ const toggled = ({ deck, stop, start }: Transport): PlayerShape["toggle"] =>
     }
   });
 
-/** @stability experimental */
+/** @hime5 nembrook.browser-player.browser-player @stability experimental */
 export const browserPlayer: Effect.Effect<
   PlayerShape,
   never,

@@ -12,14 +12,19 @@ beforeEach(() => {
   return Effect.runPromise(resetDatabase);
 });
 
+/** @hime5 holon-mcp.tools.claude-request.test.muse */
 const MUSE = "muse";
 
+/** @hime5 holon-mcp.tools.claude-request.test.thread */
 const THREAD = "claude-code";
 
+/** @hime5 holon-mcp.tools.claude-request.test.thread-url */
 const THREAD_URL = "https://claude.ai/code/project/p?thread=t";
 
+/** @hime5 holon-mcp.tools.claude-request.test.missing-id */
 const MISSING_ID = 99;
 
+/** @hime5 holon-mcp.tools.claude-request.test.sent-once */
 const SENT_ONCE = 1;
 
 const RequestRow = Schema.Struct({
@@ -48,6 +53,7 @@ const send = (text: string): Effect.Effect<number> =>
     Effect.orDie,
   );
 
+/** @hime5 holon-mcp.tools.claude-request.test.take */
 const take = value(THREAD)("take_claude_requests")({}).pipe(
   Effect.flatMap(decodeRows),
   Effect.map(({ requests }) => requests),

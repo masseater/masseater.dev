@@ -29,8 +29,10 @@ export type StepFailure = StorageFailed | UpstreamFailed | AnalystFailed;
 
 export type StepServices = Database | Embedder | ConversationObjects;
 
+/** @hime5 watashi-mcp.trait-build.server.actor */
 const ACTOR = "trait-builder";
 
+/** @hime5 watashi-mcp.trait-build.server.idle */
 const IDLE: StepOutcome = { status: "idle" };
 
 const advance = ({
@@ -55,6 +57,7 @@ const advance = ({
     return outcome;
   });
 
+/** @hime5 watashi-mcp.trait-build.server.build-step */
 export const buildStep: Effect.Effect<
   StepOutcome,
   StepFailure,

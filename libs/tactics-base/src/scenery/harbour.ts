@@ -24,11 +24,22 @@ type Course =
 
 type Ship = Readonly<{ hull: "boat" | "cargo"; scale: number; course: Course }>;
 
+/** @hime5 tactics-base.harbour.draft */
 const DRAFT = 0.1;
+
+/** @hime5 tactics-base.harbour.half */
 const HALF = 2;
+
+/** @hime5 tactics-base.harbour.abeam */
 const ABEAM = Math.PI / HALF;
+
+/** @hime5 tactics-base.harbour.line */
 const LINE = { span: 260, lead: 60 } as const;
+
+/** @hime5 tactics-base.harbour.ahead */
 const AHEAD = 0;
+
+/** @hime5 tactics-base.harbour.ships */
 const SHIPS: readonly Ship[] = [
   {
     hull: "cargo",
@@ -77,6 +88,7 @@ const SHIPS: readonly Ship[] = [
   },
 ];
 
+/** @hime5 tactics-base.harbour.level */
 const level = heightOf(SEA) - DRAFT;
 
 const bearingOf = (speed: number): number => {

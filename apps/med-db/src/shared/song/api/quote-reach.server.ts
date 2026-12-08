@@ -14,8 +14,13 @@ type Expansion = Readonly<{
 
 export type VideoSummary = Pick<VideoRow, "id" | "title" | "kind" | "thumbnailUrl">;
 
+/** @hime5 med-db.quote-reach.server.max-quote-depth */
 const MAX_QUOTE_DEPTH = 10;
+
+/** @hime5 med-db.quote-reach.server.first-depth */
 const FIRST_DEPTH = 1;
+
+/** @hime5 med-db.quote-reach.server.no-sources */
 const NO_SOURCES: readonly number[] = [];
 
 const pairKey = ([videoId, source]: QuotePair): string =>

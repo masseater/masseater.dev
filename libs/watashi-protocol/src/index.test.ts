@@ -3,8 +3,10 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { ChunkQuery, FileQuery } from "./index.ts";
 
+/** @hime5 watashi-protocol.watashi-protocol.test.session */
 const SESSION = "6df4989a-c0a7-5129-89d5-965ab358d4fe";
 
+/** @hime5 watashi-protocol.watashi-protocol.test.chunk */
 const chunk = {
   kind: "claude-code",
   session: SESSION,

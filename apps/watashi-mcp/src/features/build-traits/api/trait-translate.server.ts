@@ -12,8 +12,10 @@ type Pending = Readonly<{ id: number; trait: TraitState }>;
 
 export type TranslateFailure = StorageFailed | UpstreamFailed;
 
+/** @hime5 watashi-mcp.trait-translate.server.none-yet */
 const NONE_YET = 0;
 
+/** @hime5 watashi-mcp.trait-translate.server.one-more */
 const ONE_MORE = 1;
 
 const translated = (text: string): Effect.Effect<string, UpstreamFailed, TraitTranslator> =>

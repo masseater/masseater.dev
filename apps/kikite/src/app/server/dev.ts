@@ -19,4 +19,5 @@ export const interviewerDev = (): Plugin => ({
   },
 });
 
+/** @hime5 kikite.dev.dev-proxy */
 export const DEV_PROXY = { "/api": `http://127.0.0.1:${DEV_API_PORT}` };

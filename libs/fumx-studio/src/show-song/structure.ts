@@ -6,12 +6,25 @@ import { Chord, Note } from "tonal";
 
 import { clockOf } from "#/clock/index.ts";
 
+/** @hime5 fumx-studio.structure.straight */
 const STRAIGHT = 0.5;
+
+/** @hime5 fumx-studio.structure.first-bar */
 const FIRST_BAR = 1;
+
+/** @hime5 fumx-studio.structure.full-turn */
 const FULL_TURN = 360;
+
+/** @hime5 fumx-studio.structure.hue-start */
 const HUE_START = 28;
+
+/** @hime5 fumx-studio.structure.none */
 const NONE = 0;
+
+/** @hime5 fumx-studio.structure.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.structure.default-bpm */
 const DEFAULT_BPM = 120;
 
 interface Start {

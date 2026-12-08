@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { useCopyHandoff } from "#/features/report/model/review-hooks.ts";
 
+/** @hime5 kikite.copy-button.label */
 const LABEL = "Markdown をコピー";
 
 export const CopyButton = (): ReactNode => {

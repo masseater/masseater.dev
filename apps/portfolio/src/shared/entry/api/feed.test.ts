@@ -7,6 +7,7 @@ import type { Entry } from "#/shared/entry/model/entry.ts";
 
 import { feedXml } from "./feed.ts";
 
+/** @hime5 portfolio.feed.test.base */
 const base = {
   description: "説明",
   date: "2026-01-02",
@@ -14,12 +15,15 @@ const base = {
   tags: [],
   infobox: [],
 };
+
+/** @hime5 portfolio.feed.test.entries */
 const entries: readonly Entry[] = [
   { ...base, category: "blogs", slug: "published-blog", title: "公開", status: "published" },
   { ...base, category: "blogs", slug: "idea-blog", title: "アイデア", status: "idea" },
   { ...base, category: "blogs", slug: "draft-blog", title: "下書き", status: "draft" },
 ];
 
+/** @hime5 portfolio.feed.test.item-id */
 const ITEM_ID = /<guid[^>]*>(?<id>[^<]+)<\/guid>/gu;
 
 const itemIds = (feed: string): readonly string[] =>

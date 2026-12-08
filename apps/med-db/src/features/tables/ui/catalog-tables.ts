@@ -8,6 +8,7 @@ import { SongLink } from "#/shared/song/index.ts";
 import { Cell, DataTable, Row } from "#/shared/ui/index.ts";
 import type { HtmlRow } from "#/shared/ui/index.ts";
 
+/** @hime5 med-db.catalog-tables.song-headings */
 const SONG_HEADINGS = ["曲", "アーティスト", "使用メドレー"];
 
 const songRow = <Msg>(html: Html.H<Msg>, song: SongSummary): HtmlRow<Msg> =>
@@ -31,6 +32,7 @@ export const SongsTable = <Msg>(
   return DataTable(html, { label, headings: SONG_HEADINGS, rows });
 };
 
+/** @hime5 med-db.catalog-tables.person-headings */
 const PERSON_HEADINGS = ["名前", "担当パート"];
 
 const personRow = <Msg>(html: Html.H<Msg>, person: PersonSummary): HtmlRow<Msg> =>

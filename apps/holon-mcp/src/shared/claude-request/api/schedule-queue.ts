@@ -12,6 +12,7 @@ import type { ClaudeRequest, NewRequest, Requests, RequestsDb } from "./claude-r
 import { projectsDue, wakeProject } from "./claude-routine.ts";
 import type { RoutineService, Woken } from "./claude-routine.ts";
 
+/** @hime5 holon-mcp.schedule-queue.no-project */
 const NO_PROJECT = "-";
 
 const requestOf = (slot: QueuedSlot): NewRequest => ({
@@ -58,6 +59,7 @@ const runsOf = (
 ): Effect.Effect<readonly QueuedRun[], UpstreamFailed, RequestsDb> =>
   requests.pipe(Effect.map((rows) => pipe(rows, Arr.map(runOf), Arr.getSomes)));
 
+/** @hime5 holon-mcp.schedule-queue.last-schedule-runs */
 export const lastScheduleRuns = runsOf(lastRuns);
 
 export const scheduleRuns = (

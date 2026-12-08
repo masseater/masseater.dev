@@ -6,7 +6,10 @@ import { AppRoute } from "#/shared/config/index.ts";
 import { TEXT, pageLabel } from "#/shared/ranking/index.ts";
 import type { RankingSearch } from "#/shared/ranking/index.ts";
 
+/** @hime5 nimado.pager.step */
 const STEP = 1;
+
+/** @hime5 nimado.pager.first-page */
 const FIRST_PAGE = 1;
 
 const pagerLink = <Msg>({

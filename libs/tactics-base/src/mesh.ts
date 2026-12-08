@@ -46,7 +46,10 @@ export type MeshData = Readonly<{
   }>[];
 }>;
 
+/** @hime5 tactics-base.mesh.color-size */
 const COLOR_SIZE = 3;
+
+/** @hime5 tactics-base.mesh.midway */
 const MIDWAY = 0.5;
 
 const vector = (triple: Triple): Vector3 => new Vector3().fromArray(triple);

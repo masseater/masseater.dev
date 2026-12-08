@@ -7,13 +7,16 @@ import type { Side, Speaker } from "#/shared/entry/model/speaker.ts";
 /** @stability experimental */
 export type SpeechProps = Readonly<{ speaker: Speaker; children?: Child }>;
 
+/** @hime5 portfolio.speech.avatar-size */
 const AVATAR_SIZE = "40";
 
+/** @hime5 portfolio.speech.row-class */
 const rowClass = {
   start: "flex-row",
   end: "flex-row-reverse",
 } as const satisfies Record<Side, string>;
 
+/** @hime5 portfolio.speech.bubble-class */
 const bubbleClass = {
   start: "bg-card ring-foreground/10 rounded-tl-sm ring-1",
   end: "bg-muted rounded-tr-sm",

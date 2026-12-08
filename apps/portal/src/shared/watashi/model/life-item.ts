@@ -28,6 +28,7 @@ export const LifePage = Schema.Struct({ total: Schema.Int, items: Schema.Array(L
 
 export type LifeItemValue = typeof LifeItem.Type;
 
+/** @hime5 portal.life-item.record-labels */
 const RECORD_LABELS: Readonly<Record<string, string>> = {
   life_event: "出来事",
   media_item: "作品",

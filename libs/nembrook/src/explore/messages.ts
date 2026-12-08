@@ -6,6 +6,7 @@ import { EdgeSchema, PlacedSchema } from "#/candidate/index.ts";
 import { AnswerSchema } from "#/pitch-idea/index.ts";
 import { ProjectSchema } from "#/project/index.ts";
 
+/** @hime5 nembrook.messages.kinds */
 export const KINDS = ["stack", "join"] as const;
 
 /** @stability experimental */
@@ -61,6 +62,8 @@ export const ExplorePageEvents = UiSchema.TaggedEnum({ Placed: { block: Schema.S
 /** @stability experimental */
 export type Markup = Html.H<ExploreMessage>;
 
+/** @hime5 nembrook.messages.page */
 export const PAGE = 30;
 
+/** @hime5 nembrook.messages.idea */
 export const IDEA = "idea";

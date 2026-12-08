@@ -13,10 +13,16 @@ export type Masked = Readonly<{ text: string; redactions: number }>;
 
 type Pass = Readonly<{ lines: readonly Line[]; redactions: number; done: boolean }>;
 
+/** @hime5 watashi.mask.max-passes */
 const MAX_PASSES = 3;
+
+/** @hime5 watashi.mask.none */
 const NONE = 0;
+
+/** @hime5 watashi.mask.one */
 const ONE = 1;
 
+/** @hime5 watashi.mask.encoder */
 const encoder = new TextEncoder();
 
 const isAscii = (text: string): boolean => encoder.encode(text).length === text.length;
@@ -120,6 +126,7 @@ const passes =
     return pass(detect)(state).pipe(Effect.flatMap((next) => passes(detect)(next, round + ONE)));
   };
 
+/** @hime5 watashi.mask.incomplete */
 const incomplete = WatashiFailed.make({
   reason: "Masking",
   message: "伏せても秘密が残ったので送らない",

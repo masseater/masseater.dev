@@ -10,9 +10,16 @@ import { lanePlayed } from "./lanes.ts";
 import { sharedOf } from "./shared.ts";
 import type { Shared } from "./shared.ts";
 
+/** @hime5 ai-produced.kuraku.seconds-per-bar-at-one-bpm */
 const SECONDS_PER_BAR_AT_ONE_BPM = 240;
+
+/** @hime5 ai-produced.kuraku.none */
 const NONE = 0;
+
+/** @hime5 ai-produced.kuraku.straight */
 const STRAIGHT = 0.5;
+
+/** @hime5 ai-produced.kuraku.impulses */
 const IMPULSES = { irL: "plate-left", irR: "plate-right" } as const;
 
 export interface Kuraku {

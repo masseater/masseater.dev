@@ -42,8 +42,10 @@ export type Japanese = Readonly<{ statement: string; why: string }>;
 
 export type JaRows = Readonly<Record<string, OwnerTraitJa>>;
 
+/** @hime5 watashi-mcp.trait-state.trait-prefix */
 export const TRAIT_PREFIX = "owner_trait:";
 
+/** @hime5 watashi-mcp.trait-state.global */
 export const GLOBAL = "global";
 
 export const traitRefOf = (id: number): string => `${TRAIT_PREFIX}${id}`;

@@ -5,8 +5,13 @@ import type { Html } from "effect/ui/html";
 
 import type { SongDetail } from "#/shared/catalog-views/index.ts";
 
+/** @hime5 med-db.song-header.kicker */
 const KICKER = "♪ 曲";
+
+/** @hime5 med-db.song-header.open-original */
 const OPEN_ORIGINAL = "原曲を開く ↗";
+
+/** @hime5 med-db.song-header.unit */
 const UNIT = "本";
 
 const counter = <Msg>(

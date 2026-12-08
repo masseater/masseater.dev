@@ -6,6 +6,7 @@ import { FetchHttpClient } from "effect/http";
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
+/** @hime5 d1-query.d1-query-command.d1-query */
 const d1Query = Effect.gen(function* d1Query() {
   const accountId = yield* Config.String("CLOUDFLARE_ACCOUNT_ID");
   const databaseId = yield* Config.String("DATABASE_ID");
@@ -15,6 +16,7 @@ const d1Query = Effect.gen(function* d1Query() {
   yield* Console.log(json);
 });
 
+/** @hime5 d1-query.d1-query-command.services */
 const services = CredentialsFromEnv.pipe(Layer.provideMerge(FetchHttpClient.layer));
 
 export const runD1Query = (): void => {

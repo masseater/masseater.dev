@@ -1,6 +1,7 @@
 import { cargoInputs } from "@r_masseater/msch/cargo-inputs";
 import { defineConfig } from "vite-plus";
 
+/** @hime5 pod-rattle-plugin.vite.config.cache */
 const cache = {
   input: [...(await cargoInputs({ directory: import.meta.dirname }))],
   output: [],

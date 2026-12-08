@@ -6,18 +6,31 @@ import type { HotPart, Song } from "#/song/index.ts";
 
 import type { Field } from "./messages.ts";
 
+/** @hime5 nembrook.grid.none */
 const NONE = 0;
+
+/** @hime5 nembrook.grid.one */
 const ONE = 1;
+
+/** @hime5 nembrook.grid.shift-limit */
 const SHIFT_LIMIT = 12;
+
+/** @hime5 nembrook.grid.threshold */
 const THRESHOLD = 5;
 
+/** @hime5 nembrook.grid.bar-width */
 export const BAR_WIDTH = 22;
 
+/** @hime5 nembrook.grid.lane-height */
 export const LANE_HEIGHT = 45;
 
+/** @hime5 nembrook.grid.new-bars */
 export const NEW_BARS = 4;
 
+/** @hime5 nembrook.grid.tail-bars */
 const TAIL_BARS = 8;
+
+/** @hime5 nembrook.grid.least-bars */
 const LEAST_BARS = 40;
 
 export interface Edit {

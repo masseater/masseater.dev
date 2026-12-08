@@ -12,15 +12,28 @@ export type Framing = Readonly<{
   focus: Vector3;
 }>;
 
+/** @hime5 tactics-base.framing.eye */
 const EYE = 1.1;
+
+/** @hime5 tactics-base.framing.presets */
 const PRESETS = {
   wide: { yaw: 28, pitch: 15, zoom: 11.4, fov: 42, x: -2, depth: -3.4 },
   tall: { yaw: 28, pitch: 19, zoom: 14, fov: 42, x: -1.6, depth: -3 },
 } as const;
+
+/** @hime5 tactics-base.framing.square */
 const SQUARE = 1;
+
+/** @hime5 tactics-base.framing.zoom */
 const ZOOM = { near: 3.2, far: 30, fit: 38 } as const;
+
+/** @hime5 tactics-base.framing.range */
 const RANGE = 14.5;
+
+/** @hime5 tactics-base.framing.lens */
 const LENS = { near: 0.5, far: 950, half: 2 } as const;
+
+/** @hime5 tactics-base.framing.fog */
 const FOG = { near: 34, margin: 8, depth: 120, strength: 0.8 } as const;
 
 export const presetFor = (aspect: number): Framing => {

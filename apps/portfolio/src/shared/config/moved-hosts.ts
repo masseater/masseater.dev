@@ -2,17 +2,21 @@ import type { Ruleset } from "@alchemy.run/cloudflare";
 import { portfolio } from "@r_masseater/react-ui/portfolio";
 import { Array as Arr, Record as Rec, String as Str, pipe } from "effect";
 
+/** @hime5 portfolio.moved-hosts.moved-status */
 const MOVED_STATUS = 301;
 
+/** @hime5 portfolio.moved-hosts.trailing-slash */
 const TRAILING_SLASH = /\/$/u;
 
 export type MovedHost = Readonly<{ id: string; host: string; target: string }>;
 
+/** @hime5 portfolio.moved-hosts.path-only-targets */
 const pathOnlyTargets: Readonly<Record<string, string>> = {
   holons: `${portfolio.url}/holons`,
   sashi: `${portfolio.url}/sashi`,
 };
 
+/** @hime5 portfolio.moved-hosts.targets */
 const targets: Readonly<Record<string, string>> = {
   ...pipe(
     portfolio.externalSections,

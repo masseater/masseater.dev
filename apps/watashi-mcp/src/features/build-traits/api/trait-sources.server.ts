@@ -5,6 +5,7 @@ import type { ConversationObjects } from "#/shared/conversation/index.server.ts"
 import type { Database } from "#/shared/db/index.server.ts";
 import { NOT_RETRACTED } from "#/shared/db/index.ts";
 import type { LifeRow, Memory, StorageFailed } from "#/shared/db/index.ts";
+import { TRAIT_STORE } from "#/shared/db/owner-trait.table.ts";
 import { cursorOf } from "#/shared/trait/index.server.ts";
 import {
   collect,
@@ -47,13 +48,14 @@ const lifeSource = (row: LifeRow): readonly BatchSource[] => [
 const positionOfRow = (row: Readonly<{ updatedAt: string; id: number }>): Effect.Effect<string> =>
   rowPositionText({ at: row.updatedAt, id: row.id });
 
+/** @hime5 watashi-mcp.trait-sources.server.collect-memory */
 const collectMemory: Effect.Effect<Option.Option<Collected>, StorageFailed, Database> = Effect.gen(
   function* collectMemory() {
-    const stored = yield* cursorOf("memory");
+    const stored = yield* cursorOf(TRAIT_STORE.memory);
     const before = yield* settledBefore;
     const rows = yield* memoriesAfter({ position: rowPositionFrom(stored), before });
     return yield* collect({
-      origin: "memory",
+      origin: TRAIT_STORE.memory,
       items: rows,
       batchOf: memorySource,
       positionOf: positionOfRow,
@@ -61,13 +63,14 @@ const collectMemory: Effect.Effect<Option.Option<Collected>, StorageFailed, Data
   },
 );
 
+/** @hime5 watashi-mcp.trait-sources.server.collect-life */
 const collectLife: Effect.Effect<Option.Option<Collected>, StorageFailed, Database> = Effect.gen(
   function* collectLife() {
-    const stored = yield* cursorOf("life");
+    const stored = yield* cursorOf(TRAIT_STORE.life);
     const before = yield* settledBefore;
     const rows = yield* lifeAfter({ position: rowPositionFrom(stored), before });
     return yield* collect({
-      origin: "life",
+      origin: TRAIT_STORE.life,
       items: rows,
       batchOf: lifeSource,
       positionOf: positionOfRow,
@@ -75,6 +78,7 @@ const collectLife: Effect.Effect<Option.Option<Collected>, StorageFailed, Databa
   },
 );
 
+/** @hime5 watashi-mcp.trait-sources.server.collect-sources */
 export const collectSources: Effect.Effect<
   Option.Option<Collected>,
   StorageFailed | UpstreamFailed,

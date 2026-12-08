@@ -6,6 +6,7 @@ import type { Html } from "effect/ui/html";
 import { COPY, SAMPLE } from "#/features/why/model/copy.ts";
 import { AppRoute } from "#/shared/config/index.ts";
 
+/** @hime5 injection-bisect-demo.intro.look */
 const LOOK = {
   kept: "",
   removed: "text-muted-foreground line-through",
@@ -19,6 +20,7 @@ const example = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "p"> =>
     ),
   );
 
+/** @hime5 injection-bisect-demo.intro.demo-href */
 const DEMO_HREF = AppRoute.print(AppRoute.Inspect());
 
 const actions = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>

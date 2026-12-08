@@ -10,8 +10,10 @@ import { LINK_CLASS } from "./link-class.ts";
 import { LinkList } from "./link-list.ts";
 import { NavLabel } from "./nav-label.ts";
 
+/** @hime5 portfolio.section-link-list.label */
 const LABEL = "セクション";
 
+/** @hime5 portfolio.section-link-list.nav-class */
 const NAV_CLASS = { row: "", header: "max-sm:basis-full" } as const;
 
 const SectionLink = <Msg>({

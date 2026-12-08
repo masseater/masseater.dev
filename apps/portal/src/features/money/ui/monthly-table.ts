@@ -13,6 +13,7 @@ import type { Html } from "effect/ui/html";
 import { SIGNED_YEN, YEN } from "#/shared/money/index.ts";
 import type { MonthTotalValue } from "#/shared/money/index.ts";
 
+/** @hime5 portal.monthly-table.text */
 const TEXT = {
   open: "表で見る",
   table: "月ごとの収支",
@@ -21,6 +22,7 @@ const TEXT = {
   balance: "収支",
 } as const;
 
+/** @hime5 portal.monthly-table.columns */
 const COLUMNS: readonly ColumnHeading[] = [
   { label: "月" },
   { label: TEXT.income, className: "text-right" },

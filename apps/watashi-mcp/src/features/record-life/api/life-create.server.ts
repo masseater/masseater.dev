@@ -3,6 +3,8 @@ import { Array as Arr, Effect, Option, Predicate, Record as Rec, pipe } from "ef
 import type { InvalidRecord } from "#/shared/api/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import type { LifeRecordName, Source, StorageFailed } from "#/shared/db/index.ts";
+import { LIFE_RECORD } from "#/shared/db/life-record.table.ts";
+import { REVISION_OP } from "#/shared/db/revision.table.ts";
 import {
   findNewest,
   scanAll,
@@ -42,6 +44,7 @@ export type Creator = (
   writer: Writer,
 ) => (input: NewRecord) => Effect.Effect<ItemResult, CreateFailure, Database>;
 
+/** @hime5 watashi-mcp.life-create.server.duplicate-scan */
 const DUPLICATE_SCAN = 200;
 
 const sourceOf = (item: CreateItem): Source => {
@@ -68,7 +71,7 @@ const updatedExisting =
     return replaceRecord(writer)({
       entry,
       snapshot: { ...snapshotOf(entry), body },
-      op: "update",
+      op: REVISION_OP.update,
     }).pipe(
       Effect.as({
         ref,
@@ -95,7 +98,7 @@ const duplicateNotice =
   });
 
 const duplicatesOf = (body: Body): Effect.Effect<readonly LifeEntry[], StorageFailed, Database> => {
-  const day = Option.some(columnsOf("life_event")(body).dayEnd);
+  const day = Option.some(columnsOf(LIFE_RECORD.lifeEvent)(body).dayEnd);
   const same = isSameEvent(body);
   return scanRecords({
     records: ["life_event"],
@@ -148,7 +151,7 @@ const mediaCandidates = (
   body: Body,
 ): Effect.Effect<readonly LifeEntry[], StorageFailed, Database> => {
   if (Rec.isEmptyRecord(idsOf(body))) {
-    return scanLabel({ record: "media_item", label: textAt("mediaType")(body) });
+    return scanLabel({ record: LIFE_RECORD.mediaItem, label: textAt("mediaType")(body) });
   }
   return scanAll(["media_item"]);
 };

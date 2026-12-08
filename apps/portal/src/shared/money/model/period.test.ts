@@ -3,6 +3,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { asOfOf, periodOf, todayJst } from "./period.ts";
 
+/** @hime5 portal.period.test.today */
 const TODAY = "2026-11-15";
 
 describe("periodOf", () => {

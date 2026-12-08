@@ -8,6 +8,7 @@ import type { Entry } from "./entry.ts";
 /** @stability experimental */
 export type Location = Readonly<Pick<Entry, "category" | "slug">>;
 
+/** @hime5 portfolio.body.store */
 const store = bodyStore(() => import.meta.glob<MarkdownModule>("/content/*/*.md"));
 
 /** @stability experimental */

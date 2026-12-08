@@ -1,24 +1,34 @@
 import { groupsOf } from "@r_masseater/node-repo/text";
 import { DateTime, Option, String as Str, pipe } from "effect";
 
+/** @hime5 watashi-mcp.csv-cells.date-parts */
 const DATE_PARTS = /^(?<year>\d{4})[/.\-年](?<month>\d{1,2})[/.\-月](?<day>\d{1,2})日?$/u;
 
+/** @hime5 watashi-mcp.csv-cells.compact-date */
 const COMPACT_DATE = /^(?<year>\d{4})(?<month>\d{2})(?<day>\d{2})$/u;
 
+/** @hime5 watashi-mcp.csv-cells.integer */
 const INTEGER = /^-?\d+$/u;
 
+/** @hime5 watashi-mcp.csv-cells.minus-mark */
 const MINUS_MARK = /^[▲△]/u;
 
+/** @hime5 watashi-mcp.csv-cells.noise */
 const NOISE = /[\s,¥\\円]/gu;
 
+/** @hime5 watashi-mcp.csv-cells.part-width */
 const PART_WIDTH = 2;
 
+/** @hime5 watashi-mcp.csv-cells.decimal */
 const DECIMAL = 10;
 
+/** @hime5 watashi-mcp.csv-cells.negative */
 const NEGATIVE = -1;
 
+/** @hime5 watashi-mcp.csv-cells.positive */
 const POSITIVE = 1;
 
+/** @hime5 watashi-mcp.csv-cells.zero */
 const ZERO = 0;
 
 export const clean = (cell: string): string => pipe(cell, Str.normalize("NFKC"), Str.trim);

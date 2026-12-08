@@ -4,10 +4,13 @@ import type { Plugin } from "vite-plus";
 import { sectionPath } from "#/shared/config/index.ts";
 import { categoryDirectory } from "#/shared/entry/index.server.ts";
 
+/** @hime5 portfolio.asset-redirects.client-environment */
 const CLIENT_ENVIRONMENT = "client";
 
+/** @hime5 portfolio.asset-redirects.markdown */
 const MARKDOWN = /\.md$/u;
 
+/** @hime5 portfolio.asset-redirects.moved-status */
 const MOVED_STATUS = 301;
 
 const slugsOf = (names: readonly string[]): readonly string[] =>

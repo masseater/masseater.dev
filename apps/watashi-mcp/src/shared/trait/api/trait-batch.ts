@@ -29,8 +29,10 @@ export type Packing<Item> = Readonly<{
 
 type Packed<Item> = Readonly<{ items: readonly Item[]; size: number; full: boolean }>;
 
+/** @hime5 watashi-mcp.trait-batch.settle-minutes */
 const SETTLE_MINUTES = 1;
 
+/** @hime5 watashi-mcp.trait-batch.settled-before */
 export const settledBefore: Effect.Effect<string> = DateTime.now.pipe(
   Effect.map(DateTime.subtract({ minutes: SETTLE_MINUTES })),
   Effect.map(DateTime.formatIso),
@@ -49,8 +51,10 @@ export type RowPositionValue = typeof RowPosition.Type;
 
 export type ChunkPositionValue = typeof ChunkPosition.Type;
 
+/** @hime5 watashi-mcp.trait-batch.row-start */
 const ROW_START: RowPositionValue = { at: "", id: 0 };
 
+/** @hime5 watashi-mcp.trait-batch.chunk-start */
 const CHUNK_START: ChunkPositionValue = { at: "", sessionId: "", file: "", start: -1 };
 
 const RowJson = Schema.fromJsonString(RowPosition);

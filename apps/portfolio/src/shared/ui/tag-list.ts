@@ -2,6 +2,7 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 portfolio.tag-list.label */
 const LABEL = "タグ";
 
 /** @stability experimental */

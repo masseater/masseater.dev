@@ -20,6 +20,7 @@ type Rendered = Readonly<{ content: string; code: string }>;
 
 type Problem = Readonly<{ start: number; end: number; message: string }>;
 
+/** @hime5 rpp-kit-demo.rpp-pane.min-error-length */
 const MIN_ERROR_LENGTH = 1;
 
 const encodeSong = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));

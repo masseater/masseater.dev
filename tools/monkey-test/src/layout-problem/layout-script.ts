@@ -1,3 +1,4 @@
+/** @hime5 monkey-test.layout-script.layout-script */
 export const layoutScript = `(() => {
   const root = document.documentElement;
   const width = root.clientWidth;

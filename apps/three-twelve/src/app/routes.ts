@@ -76,16 +76,19 @@ const playSoon = Effect.fn("three-twelve.playSoon")(function* playSoon() {
   return Response.json({ startAt }, { status: 202 });
 });
 
+/** @hime5 three-twelve.routes.status */
 const status = onPlayer((player) => player.lastRun()).pipe(
   Effect.map((last) => Response.json({ lastRun: last }, { status: 200 })),
 );
 
+/** @hime5 three-twelve.routes.authorized */
 const authorized: Readonly<Record<string, Handler>> = {
   "PUT /audio": storeAudio,
   "POST /play": () => playSoon(),
   "GET /status": () => status,
 };
 
+/** @hime5 three-twelve.routes.unknown-caller */
 const UNKNOWN_CALLER = "unknown";
 
 const flooded = Effect.fn("three-twelve.flooded")(function* flooded(request: Request) {

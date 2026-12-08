@@ -21,6 +21,7 @@ import { traitRefOf } from "./trait-state.ts";
 import type { Evidence, JaRows, TraitState } from "./trait-state.ts";
 import type { Vector } from "./trait-vector.ts";
 
+/** @hime5 watashi-mcp.trait-store.server.one-row */
 const ONE_ROW = 1;
 
 const VectorJson = Schema.Finite.pipe(Schema.Array, Schema.fromJsonString);
@@ -55,6 +56,7 @@ const stateOf =
     ),
   });
 
+/** @hime5 watashi-mcp.trait-store.server.load-traits */
 export const loadTraits: Effect.Effect<readonly TraitState[], StorageFailed, Database> = Effect.gen(
   function* loadAllTraits() {
     const rows = yield* query((db) => db.select().from(ownerTrait).orderBy(asc(ownerTrait.id)));
@@ -63,6 +65,7 @@ export const loadTraits: Effect.Effect<readonly TraitState[], StorageFailed, Dat
   },
 );
 
+/** @hime5 watashi-mcp.trait-store.server.load-trait-vectors */
 export const loadTraitVectors: Effect.Effect<
   Readonly<Record<string, Vector>>,
   StorageFailed,
@@ -102,6 +105,7 @@ export const cursorOf = (
     ),
   );
 
+/** @hime5 watashi-mcp.trait-store.server.load-trait-ja */
 export const loadTraitJa: Effect.Effect<JaRows, StorageFailed, Database> = query((db) =>
   db.select().from(ownerTraitJa),
 ).pipe(

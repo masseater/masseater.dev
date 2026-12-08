@@ -2,6 +2,7 @@ import { Array as Arr, Option, pipe } from "effect";
 
 import { previousWeekStart, weekStart } from "./week.ts";
 
+/** @hime5 portal.bounded-count.none */
 const NONE = 0;
 
 export type BoundedCount = Readonly<{ count: number; exact: boolean }>;

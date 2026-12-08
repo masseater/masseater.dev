@@ -10,12 +10,16 @@ import { Effect, Match, Schema } from "effect";
 
 import { brokerFailed, runTool } from "#/shared/api/index.ts";
 
+/** @hime5 sundries.github-token-tools.one-token */
 const ONE_TOKEN = 1;
 
+/** @hime5 sundries.github-token-tools.modes */
 const MODES = ["read", "write"] as const satisfies readonly AgentMode[];
 
+/** @hime5 sundries.github-token-tools.repository-name */
 const REPOSITORY_NAME = /^[\w.-]+$/u;
 
+/** @hime5 sundries.github-token-tools.description */
 const DESCRIPTION =
   "Return a GitHub token that lasts one hour and reaches only one of the owner's repositories, to clone, push a branch and open a pull request.";
 
@@ -29,8 +33,10 @@ const GitHubTokenInput = Schema.Struct({
   }),
 });
 
+/** @hime5 sundries.github-token-tools.input-schema */
 const INPUT_SCHEMA = toolSchemaOf(GitHubTokenInput);
 
+/** @hime5 sundries.github-token-tools.output-schema */
 const OUTPUT_SCHEMA = toolSchemaOf(
   Schema.Struct({
     repository: Schema.String,

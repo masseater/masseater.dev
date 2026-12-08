@@ -12,14 +12,17 @@ type Request = Parameters<GitHubTokens["token"]>[number];
 
 type Answer = Awaited<ReturnType<GitHubTokens["token"]>>;
 
+/** @hime5 sundries.tools.github-token.test.unused-tailnet */
 const unusedTailnet: BrokerBindings["TAILNET"] = {
   join: () => Promise.reject(new Error("unused")),
 };
 
+/** @hime5 sundries.tools.github-token.test.unused-access */
 const unusedAccess: BrokerBindings["ACCESS_OAUTH"] = {
   token: () => Promise.reject(new Error("unused")),
 };
 
+/** @hime5 sundries.tools.github-token.test.expires-at */
 const EXPIRES_AT = "2026-12-08T04:00:00Z";
 
 const recording = (

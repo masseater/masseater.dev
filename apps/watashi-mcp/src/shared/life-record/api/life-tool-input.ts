@@ -6,8 +6,10 @@ import { BUCKETS } from "./life-groups.ts";
 
 const Text = Schema.NonEmptyString;
 
+/** @hime5 watashi-mcp.life-tool-input.max-name-length */
 const MAX_NAME_LENGTH = 64;
 
+/** @hime5 watashi-mcp.life-tool-input.day-time */
 const DAY_TIME = "ISO 8601. A time without a zone is Asia/Tokyo";
 
 export const LifeRecallInput = Schema.Struct({

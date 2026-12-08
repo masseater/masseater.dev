@@ -2,10 +2,13 @@ import type { FumxPlugin, Plugins } from "@masseater.dev/fumx-studio/plugin";
 import type { Song as FumxSong } from "@r_masseater/fumx";
 import { Array as Arr, Effect, Option, Record as Rec, String as Str, pipe } from "effect";
 
+/** @hime5 ai-produced.fumx-sources.slug */
 const SLUG = 2;
 
+/** @hime5 ai-produced.fumx-sources.fumx-songs */
 const fumxSongs = import.meta.glob<FumxSong>("./catalog/*/song.fumx", { import: "song" });
 
+/** @hime5 ai-produced.fumx-sources.plugin-modules */
 const pluginModules = import.meta.glob<FumxPlugin>("./catalog/*/plugins/*.ts", {
   import: "plugin",
 });
@@ -26,6 +29,7 @@ export const bySlug = <Value>(found: Readonly<Record<string, Value>>): ReadonlyM
     ),
   );
 
+/** @hime5 ai-produced.fumx-sources.fumx-by-slug */
 export const fumxBySlug = bySlug(fumxSongs);
 
 type Loaded = readonly [string, FumxPlugin];

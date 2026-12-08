@@ -24,10 +24,16 @@ export interface Blob {
   readonly length: number;
 }
 
+/** @hime5 task-cache.entries.removal-batch */
 const REMOVAL_BATCH = 90;
+
+/** @hime5 task-cache.entries.nothing */
 const NOTHING = 0;
+
+/** @hime5 task-cache.entries.no-chunks */
 const NO_CHUNKS: readonly Uint8Array[] = [];
 
+/** @hime5 task-cache.entries.sized */
 const sized = {
   id: entries.id,
   namespace: entries.namespace,
@@ -220,6 +226,7 @@ export const olderThan = (
       .limit(REMOVAL_BATCH),
   );
 
+/** @hime5 task-cache.entries.oldest */
 export const oldest: Effect.Effect<readonly Sized[], StoreFailed, CacheStore> = queried((db) =>
   db.select(sized).from(entries).orderBy(asc(entries.id)).limit(REMOVAL_BATCH),
 );
@@ -227,6 +234,7 @@ export const oldest: Effect.Effect<readonly Sized[], StoreFailed, CacheStore> = 
 const summed = (total: number | null): number =>
   Option.getOrElse(Option.fromNullishOr(total), () => NOTHING);
 
+/** @hime5 task-cache.entries.stored-bytes */
 export const storedBytes: Effect.Effect<number, StoreFailed, CacheStore> = queried((db) =>
   db
     .select({
@@ -244,4 +252,5 @@ export const storedBytes: Effect.Effect<number, StoreFailed, CacheStore> = queri
   ),
 );
 
+/** @hime5 task-cache.entries.removed-at-once */
 export const REMOVED_AT_ONCE = REMOVAL_BATCH;

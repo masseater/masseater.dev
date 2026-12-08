@@ -6,7 +6,10 @@ import { DETAIL_LAYER } from "#/layers.ts";
 
 export type Dust = Readonly<{ group: Group; show: (sparks: readonly Spark[]) => void }>;
 
+/** @hime5 tactics-base.dust.limit */
 const LIMIT = 160;
+
+/** @hime5 tactics-base.dust.fallback */
 const FALLBACK = "#d8d2c4";
 
 const paintOf = (colour: string): MeshBasicMaterial =>

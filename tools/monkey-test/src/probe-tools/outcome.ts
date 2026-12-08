@@ -22,6 +22,7 @@ export type Call = Readonly<{ host: string; tool: string; label: string; outcome
 
 type Verdict = Readonly<{ kind: Finding["kind"]; detail: string }>;
 
+/** @hime5 monkey-test.outcome.by-sdk-code */
 const BY_SDK_CODE: Readonly<Record<string, (message: string) => Outcome>> = {
   [SdkErrorCode.RequestTimeout]: () => ({ _tag: "TimedOut" }),
   [SdkErrorCode.ConnectionClosed]: (message) => ({ _tag: "Dropped", message }),

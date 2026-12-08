@@ -1,5 +1,7 @@
+/** @hime5 mosaic.gpu-shader.intro-ms */
 export const INTRO_MS = 1600;
 
+/** @hime5 mosaic.gpu-shader.shader */
 export const SHADER = `
 struct Frame {
   camera: vec4f,

@@ -10,19 +10,36 @@ export type Steering = Readonly<{
   hover: (point: Vector2) => void;
 }>;
 
+/** @hime5 tactics-base.steer.slop */
 const SLOP = 4;
+
+/** @hime5 tactics-base.steer.pair */
 const PAIR = 2;
+
+/** @hime5 tactics-base.steer.zoom */
 const ZOOM = { step: 1.12, notch: 40 } as const;
+
+/** @hime5 tactics-base.steer.tilt-floor */
 const TILT_FLOOR = 0.2;
+
+/** @hime5 tactics-base.steer.nudge */
 const NUDGE = 24;
+
+/** @hime5 tactics-base.steer.still */
 const STILL = 0;
+
+/** @hime5 tactics-base.steer.unit */
 const UNIT = 1;
+
+/** @hime5 tactics-base.steer.keys */
 const KEYS: Readonly<Record<string, Vector2>> = {
   ArrowLeft: new Vector2(NUDGE, STILL),
   ArrowRight: new Vector2(-NUDGE, STILL),
   ArrowUp: new Vector2(STILL, NUDGE),
   ArrowDown: new Vector2(STILL, -NUDGE),
 };
+
+/** @hime5 tactics-base.steer.scales */
 const SCALES: Readonly<Record<string, number>> = {
   "+": UNIT / ZOOM.step,
   "=": UNIT / ZOOM.step,

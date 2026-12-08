@@ -10,6 +10,7 @@ import { ReadMoney, SIGNED_YEN, YEN } from "#/shared/money/index.ts";
 import { Loaded, Stat } from "#/shared/ui/index.ts";
 import { ReadRecords, ReadSessions } from "#/shared/watashi/index.ts";
 
+/** @hime5 portal.home-stats.text */
 const TEXT = {
   balance: "今月の収支",
   records: "今週のライフ記録",
@@ -20,6 +21,7 @@ const TEXT = {
   unit: "件",
 } as const;
 
+/** @hime5 portal.home-stats.no-filter */
 const NO_FILTER = {} as const;
 
 const StatGrid = <Msg>({

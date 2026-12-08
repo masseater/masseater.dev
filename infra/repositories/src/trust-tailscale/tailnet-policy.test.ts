@@ -4,10 +4,13 @@ import { expect, test } from "vite-plus/test";
 
 import { ensureEntries, grantFor, removeEntries, replaceEntries } from "./tailnet-policy.ts";
 
+/** @hime5 repositories.tailnet-policy.test.grant */
 const GRANT = { src: ["tag:agent"], dst: ["autogroup:member"], ip: ["tcp:22"] };
 
+/** @hime5 repositories.tailnet-policy.test.entries */
 const ENTRIES = { tagOwners: { "tag:agent": ["autogroup:admin"] }, grants: [GRANT] };
 
+/** @hime5 repositories.tailnet-policy.test.policy */
 const POLICY = `{
   // 持ち主が書いたコメント
   "tagOwners": {

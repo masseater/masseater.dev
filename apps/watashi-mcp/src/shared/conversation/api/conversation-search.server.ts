@@ -33,26 +33,37 @@ export type SearchResult = Readonly<{
   limited: boolean;
 }>;
 
+/** @hime5 watashi-mcp.conversation-search.server.session-limit */
 const SESSION_LIMIT = 30;
 
+/** @hime5 watashi-mcp.conversation-search.server.chunks-per-session */
 const CHUNKS_PER_SESSION = 64;
 
+/** @hime5 watashi-mcp.conversation-search.server.session-concurrency */
 const SESSION_CONCURRENCY = 2;
 
+/** @hime5 watashi-mcp.conversation-search.server.chunk-concurrency */
 const CHUNK_CONCURRENCY = 4;
 
+/** @hime5 watashi-mcp.conversation-search.server.hit-limit */
 const HIT_LIMIT = 20;
 
+/** @hime5 watashi-mcp.conversation-search.server.snippet-length */
 const SNIPPET_LENGTH = 300;
 
+/** @hime5 watashi-mcp.conversation-search.server.first-cursor */
 const FIRST_CURSOR = 0;
 
+/** @hime5 watashi-mcp.conversation-search.server.first */
 const FIRST = 0;
 
+/** @hime5 watashi-mcp.conversation-search.server.nothing */
 const NOTHING = 0;
 
+/** @hime5 watashi-mcp.conversation-search.server.peek */
 const PEEK = 1;
 
+/** @hime5 watashi-mcp.conversation-search.server.day-length */
 const DAY_LENGTH = 10;
 
 const containing =

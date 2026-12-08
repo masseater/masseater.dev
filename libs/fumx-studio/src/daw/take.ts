@@ -5,7 +5,10 @@ import type { Ledger, Logged } from "#/studio/index.ts";
 
 import type { Lane, View } from "./view.ts";
 
+/** @hime5 fumx-studio.take.hertz */
 const HERTZ = "Hz";
+
+/** @hime5 fumx-studio.take.none */
 const NONE = 0;
 
 const eventOf = (entry: Logged): NoteEvent => {

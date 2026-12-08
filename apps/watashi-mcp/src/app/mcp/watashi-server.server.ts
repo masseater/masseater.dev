@@ -1,6 +1,7 @@
 import { skillCatalog, withSkills } from "@masseater.dev/mcp-tool-call";
 import type { McpServer, McpServerFactory } from "@modelcontextprotocol/server";
 
+/** @hime5 watashi-mcp.watashi-server.server.body */
 const BODY = `# Using the watashi tools
 
 watashi holds the owner's life records, AI work memos, past conversations and household ledger.
@@ -33,6 +34,7 @@ watashi holds the owner's life records, AI work memos, past conversations and ho
 - Call \`money_settings\` to create accounts, record balances, fix a category or add a rule. Create an account before importing to it.
 `;
 
+/** @hime5 watashi-mcp.watashi-server.server.watashi-skills */
 const watashiSkills = skillCatalog([
   {
     name: "using-watashi",

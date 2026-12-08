@@ -18,12 +18,16 @@ import { ListInput } from "./sashi-input.ts";
 
 export type SashiBindings = Readonly<{ SLOPPEDIA_GITHUB: ContentBroker }>;
 
+/** @hime5 sundries.sashi-tools.site */
 const SITE = "https://masseater.dev/sashi";
 
+/** @hime5 sundries.sashi-tools.references-url */
 const REFERENCES_URL = `${SITE}/references.json`;
 
+/** @hime5 sundries.sashi-tools.list-input */
 const LIST_INPUT = toolSchemaOf(ListInput);
 
+/** @hime5 sundries.sashi-tools.list-output */
 const LIST_OUTPUT = toolSchemaOf(Schema.Struct({ references: Schema.Array(ReferenceSchema) }));
 
 const ReferencesBody = Schema.Struct({ references: Schema.Array(ReferenceSchema) });

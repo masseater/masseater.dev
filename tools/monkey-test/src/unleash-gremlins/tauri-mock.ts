@@ -1,3 +1,4 @@
+/** @hime5 monkey-test.tauri-mock.tauri-mock-script */
 export const tauriMockScript = `
 (() => {
   let nextCallback = 0;

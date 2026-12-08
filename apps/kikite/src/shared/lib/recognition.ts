@@ -30,10 +30,19 @@ export type RecognizerClass = new () => Recognizer;
 
 type Later = (effect: Effect.Effect<void>) => unknown;
 
+/** @hime5 kikite.recognition.language */
 const LANGUAGE = "ja-JP";
+
+/** @hime5 kikite.recognition.retry */
 const RETRY = "500 millis";
+
+/** @hime5 kikite.recognition.start-timeout */
 const START_TIMEOUT = "3 seconds";
+
+/** @hime5 kikite.recognition.unconfirmed */
 const UNCONFIRMED = "start was not confirmed";
+
+/** @hime5 kikite.recognition.fatal-errors */
 const FATAL_ERRORS: ReadonlySet<string> = new Set([
   "not-allowed",
   "service-not-allowed",

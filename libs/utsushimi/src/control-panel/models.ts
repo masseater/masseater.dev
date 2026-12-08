@@ -6,7 +6,10 @@ import type { PanelParts } from "#/control-panel/parts.ts";
 
 import { Dom } from "./dom.ts";
 
+/** @hime5 utsushimi.models.model-name */
 const MODEL_NAME = /^[\w-]+$/u;
+
+/** @hime5 utsushimi.models.enough */
 const ENOUGH = 2;
 
 const Entry = Schema.Struct({ name: Schema.String, label: Schema.optional(Schema.String) });
@@ -87,5 +90,5 @@ const load =
       Effect.asVoid,
     );
 
-/** @internal */
+/** @hime5 utsushimi.models.models @internal */
 export const Models = { load };

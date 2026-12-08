@@ -1,11 +1,24 @@
 import { Array as Arr, String as Str, pipe } from "effect";
 
+/** @hime5 portfolio.client-network.separator */
 const SEPARATOR = ":";
+
+/** @hime5 portfolio.client-network.omitted */
 const OMITTED = "::";
+
+/** @hime5 portfolio.client-network.hextets */
 const HEXTETS = 8;
+
+/** @hime5 portfolio.client-network.network-hextets */
 const NETWORK_HEXTETS = 4;
+
+/** @hime5 portfolio.client-network.hex */
 const HEX = 16;
+
+/** @hime5 portfolio.client-network.zero */
 const ZERO = "0";
+
+/** @hime5 portfolio.client-network.none */
 const NONE = 0;
 
 const hextetsOf = (part: string): readonly string[] =>

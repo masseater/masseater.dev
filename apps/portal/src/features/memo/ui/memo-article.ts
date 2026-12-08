@@ -13,6 +13,7 @@ import type { MemoMessageValue } from "./memo-message.ts";
 
 type Entries = readonly (readonly [string, string])[];
 
+/** @hime5 portal.memo-article.text */
 const TEXT = {
   description: "説明",
   content: "本文",
@@ -24,6 +25,7 @@ const TEXT = {
   shown: "本文",
 } as const;
 
+/** @hime5 portal.memo-article.field */
 const FIELD =
   "border-input focus-visible:ring-ring w-full rounded-md border bg-white px-3 py-2 outline-hidden focus-visible:ring-2";
 

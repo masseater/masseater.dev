@@ -6,9 +6,13 @@ import type { TableColumn } from "#/shared/sort-table/index.ts";
 
 import type { TaskTable } from "./task-entry.ts";
 
+/** @hime5 decision-bench.profile-table.caption */
 const CAPTION = "確信度・速度・費用";
 
+/** @hime5 decision-bench.profile-table.missing */
 const MISSING = "-";
+
+/** @hime5 decision-bench.profile-table.bottom */
 const BOTTOM = -1;
 
 type Calibration = "ece" | "brier";
@@ -37,6 +41,7 @@ const supportedOf = (entries: readonly TaskEntry[]): readonly TaskEntry[] =>
     Arr.filter(({ result }) => result.support === "supported"),
   );
 
+/** @hime5 decision-bench.profile-table.columns */
 const COLUMNS: readonly TableColumn<TaskEntry>[] = [
   { id: "ece", header: "ECE", sortValue: calibrationValue("ece"), display: calibrationText("ece") },
   {
@@ -59,6 +64,7 @@ const COLUMNS: readonly TableColumn<TaskEntry>[] = [
   },
 ];
 
+/** @hime5 decision-bench.profile-table.profile-table */
 export const PROFILE_TABLE: TaskTable = {
   name: "profile",
   caption: CAPTION,

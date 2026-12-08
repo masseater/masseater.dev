@@ -9,6 +9,7 @@ import { routed } from "./routes.ts";
 
 const runLogged = runner(Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]));
 
+/** @hime5 task-cache.cache.worker */
 const worker: ExportedHandler<CacheBindings> = {
   fetch: (request, env) => {
     const store = cacheStoreOf(env);

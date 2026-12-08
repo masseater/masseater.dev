@@ -21,6 +21,7 @@ import { checksOf } from "./open-pulls.ts";
 import { github, info, warn } from "./scope.ts";
 import type { Scope } from "./scope.ts";
 
+/** @hime5 repositories.batch-pull.single */
 const SINGLE = 1;
 
 export type InFlight = Readonly<{ scope: Scope; required: ReadonlySet<string> }>;

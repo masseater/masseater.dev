@@ -1,5 +1,5 @@
 import { layerGlobal } from "@effect/opentelemetry/OtelTracer";
 import { ManagedRuntime } from "effect";
 
-/** @internal */
+/** @hime5 mosaic.telemetry.runtime @internal */
 export const runtime = ManagedRuntime.make(layerGlobal);

@@ -19,30 +19,43 @@ import { ChildProcess } from "effect/process";
 import { REGISTRY, RawManifest, isOnRegistry, missingNames } from "./missing-names.ts";
 import type { Candidate } from "./missing-names.ts";
 
+/** @hime5 npm-publish.claim-names-command.workflow */
 const WORKFLOW = "publish.yml";
 
+/** @hime5 npm-publish.claim-names-command.success */
 const SUCCESS = 0;
 
+/** @hime5 npm-publish.claim-names-command.environment */
 const ENVIRONMENT = "npm";
 
+/** @hime5 npm-publish.claim-names-command.repository */
 const REPOSITORY = "masseater/masseater.dev";
 
+/** @hime5 npm-publish.claim-names-command.placeholder-version */
 const PLACEHOLDER_VERSION = "0.0.0";
 
+/** @hime5 npm-publish.claim-names-command.tty-seconds */
 const TTY_SECONDS = 3600;
 
+/** @hime5 npm-publish.claim-names-command.approval-minutes */
 const APPROVAL_MINUTES = 5;
 
+/** @hime5 npm-publish.claim-names-command.approval-window */
 const APPROVAL_WINDOW = Duration.minutes(APPROVAL_MINUTES);
 
+/** @hime5 npm-publish.claim-names-command.attempts */
 const ATTEMPTS = 6;
 
+/** @hime5 npm-publish.claim-names-command.visible-attempts */
 const VISIBLE_ATTEMPTS = 20;
 
+/** @hime5 npm-publish.claim-names-command.visible-seconds */
 const VISIBLE_SECONDS = 15;
 
+/** @hime5 npm-publish.claim-names-command.visible-interval */
 const VISIBLE_INTERVAL = Duration.seconds(VISIBLE_SECONDS);
 
+/** @hime5 npm-publish.claim-names-command.auth-url */
 const AUTH_URL = /https:\/\/www\.npmjs\.com\/\S+/u;
 
 const taggedError = Schema.TaggedError;

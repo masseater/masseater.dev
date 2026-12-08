@@ -8,8 +8,13 @@ import type { Block, Project } from "#/project/index.ts";
 import { Pick } from "./messages.ts";
 import type { AnyPick } from "./messages.ts";
 
+/** @hime5 nembrook.place.base */
 const BASE = 0;
+
+/** @hime5 nembrook.place.one */
 const ONE = 1;
+
+/** @hime5 nembrook.place.join-bars */
 const JOIN_BARS = 4;
 
 type Draft = Omit<Block, "id">;

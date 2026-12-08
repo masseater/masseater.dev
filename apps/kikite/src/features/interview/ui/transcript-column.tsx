@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 
 import { Transcript } from "./transcript.tsx";
 
+/** @hime5 kikite.transcript-column.label */
 const LABEL = "文字起こし";
 
 export const TranscriptColumn = (): ReactNode => (

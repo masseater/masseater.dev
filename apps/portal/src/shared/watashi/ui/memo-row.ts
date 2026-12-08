@@ -8,6 +8,7 @@ import { AppRoute } from "#/shared/routes/index.ts";
 import { Row } from "#/shared/ui/index.ts";
 import type { MemoValue } from "#/shared/watashi/model/memo.ts";
 
+/** @hime5 portal.memo-row.retracted */
 const RETRACTED = "取り消し済み";
 
 /** @stability experimental */

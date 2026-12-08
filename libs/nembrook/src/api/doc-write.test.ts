@@ -5,12 +5,16 @@ import { Write, applyWrites } from "./doc-write.ts";
 import type { Doc } from "./doc.ts";
 import { Store } from "./store.ts";
 
+/** @hime5 nembrook.doc-write.test.path */
 const PATH = "projects/p/blocks";
+
+/** @hime5 nembrook.doc-write.test.seeds */
 const SEEDS = [
   { path: PATH, id: "a", data: { at: 0, bars: 4 } },
   { path: "projects/other/blocks", id: "z", data: { at: 0, bars: 2 } },
 ];
 
+/** @hime5 nembrook.doc-write.test.stored */
 const stored = Effect.gen(function* read() {
   const store = yield* Store;
   const head = yield* store.watch(PATH).pipe(Stream.runHead);

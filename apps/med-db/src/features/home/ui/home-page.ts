@@ -13,10 +13,13 @@ import { RandomPickup } from "./random-pickup.ts";
 
 const HomeMessage = UiSchema.TaggedEnum({ ToggledDanmaku: {}, ReachedPickup: {}, Redrew: {} });
 
+/** @hime5 med-db.home-page.undrawn */
 const UNDRAWN = 0;
 
+/** @hime5 med-db.home-page.next */
 const NEXT = 1;
 
+/** @hime5 med-db.home-page.featured */
 const FEATURED = "セトリが見られるメドレー";
 
 const partCount = ({ partCount: count }: Readonly<{ partCount: number }>): string =>

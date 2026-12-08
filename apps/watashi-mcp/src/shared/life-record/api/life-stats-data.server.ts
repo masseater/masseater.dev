@@ -36,6 +36,7 @@ const aggregateOf = (entry: LifeEntry): Aggregate =>
     Option.getOrElse((): Aggregate => "sum"),
   );
 
+/** @hime5 watashi-mcp.life-stats-data.server.load-stats-data */
 export const loadStatsData: Effect.Effect<StatsData, StorageFailed, Database> = Effect.all(
   {
     events: scanAll(["life_event"]).pipe(Effect.map(statEventsOf)),

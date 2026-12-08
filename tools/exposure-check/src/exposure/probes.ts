@@ -20,21 +20,49 @@ export type ProbeOutcome =
 
 export type ProbeResult = Readonly<{ probe: Probe; outcome: ProbeOutcome }>;
 
+/** @hime5 exposure-check.probes.mcp-path */
 const MCP_PATH = "/mcp";
+
+/** @hime5 exposure-check.probes.oauth-discovery-path */
 const OAUTH_DISCOVERY_PATH = "/.well-known/oauth-protected-resource";
+
+/** @hime5 exposure-check.probes.mcp-portal */
 const MCP_PORTAL = "mcp_portal";
+
+/** @hime5 exposure-check.probes.mcp-list-tools */
 export const MCP_LIST_TOOLS = '{"jsonrpc":"2.0","id":1,"method":"tools/list"}';
 
+/** @hime5 exposure-check.probes.access-login-suffix */
 const ACCESS_LOGIN_SUFFIX = ".cloudflareaccess.com";
+
+/** @hime5 exposure-check.probes.unauthorized */
 const UNAUTHORIZED = 401;
+
+/** @hime5 exposure-check.probes.forbidden */
 const FORBIDDEN = 403;
+
+/** @hime5 exposure-check.probes.moved */
 const MOVED = 301;
+
+/** @hime5 exposure-check.probes.found */
 const FOUND = 302;
+
+/** @hime5 exposure-check.probes.see-other */
 const SEE_OTHER = 303;
+
+/** @hime5 exposure-check.probes.temporary-redirect */
 const TEMPORARY_REDIRECT = 307;
+
+/** @hime5 exposure-check.probes.permanent-redirect */
 const PERMANENT_REDIRECT = 308;
+
+/** @hime5 exposure-check.probes.ok */
 export const OK = 200;
+
+/** @hime5 exposure-check.probes.refused */
 const REFUSED: readonly number[] = [UNAUTHORIZED, FORBIDDEN];
+
+/** @hime5 exposure-check.probes.redirects */
 const REDIRECTS: readonly number[] = [
   MOVED,
   FOUND,

@@ -7,12 +7,15 @@ import { AppRoute } from "#/shared/routes/index.ts";
 import type { AppRouteType } from "#/shared/routes/index.ts";
 import { KeywordForm } from "#/shared/ui/index.ts";
 
+/** @hime5 med-db.site-header.play-mark */
 const PLAY_MARK = "▶";
 
+/** @hime5 med-db.site-header.label-search */
 const LABEL_SEARCH = "曲・メドレー・担当者";
 
 type NavItem = Readonly<{ tags: readonly AppRouteType["_tag"][]; label: string; href: string }>;
 
+/** @hime5 med-db.site-header.nav */
 const NAV: readonly NavItem[] = [
   {
     tags: ["Videos", "Video"],
@@ -27,11 +30,14 @@ const NAV: readonly NavItem[] = [
   },
 ];
 
+/** @hime5 med-db.site-header.link */
 const LINK =
   "text-muted-foreground hover:bg-secondary hover:text-foreground rounded-full px-3 py-1.5 text-sm font-bold transition-colors";
 
+/** @hime5 med-db.site-header.active */
 const ACTIVE = "bg-secondary text-foreground";
 
+/** @hime5 med-db.site-header.mark */
 const MARK =
   "bg-primary text-primary-foreground flex size-8 -rotate-6 items-center justify-center rounded-lg text-sm";
 

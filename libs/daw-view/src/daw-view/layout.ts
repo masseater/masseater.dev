@@ -16,15 +16,34 @@ import { settled } from "./model.ts";
 import type { Metrics, Model } from "./model.ts";
 import { keyboardWidth, rollScale } from "./roll-layout.ts";
 
+/** @hime5 daw-view.layout.ratio */
 const RATIO = { dense: 2, plain: 1 } as const;
+
+/** @hime5 daw-view.layout.dense */
 const DENSE = "(min-resolution: 1.1dppx)";
+
+/** @hime5 daw-view.layout.least-width */
 const LEAST_WIDTH = 40;
+
+/** @hime5 daw-view.layout.waiting-height */
 const WAITING_HEIGHT = 560;
+
+/** @hime5 daw-view.layout.narrow */
 const NARROW = 560;
+
+/** @hime5 daw-view.layout.narrow-bars */
 const NARROW_BARS = 2;
+
+/** @hime5 daw-view.layout.quiet */
 const QUIET = 300;
+
+/** @hime5 daw-view.layout.half */
 const HALF = 2;
+
+/** @hime5 daw-view.layout.none */
 const NONE = 0;
+
+/** @hime5 daw-view.layout.close */
 const CLOSE = 1e-6;
 
 const arrangeHeight = ({ session, phase }: Model): number => {

@@ -64,6 +64,7 @@ export interface ClaudeShape {
   ) => Effect.Effect<Option.Option<Capabilities[Name]>>;
 }
 
+/** @hime5 nembrook.claude.absent */
 const absent: ClaudeShape = { use: () => Effect.succeedNone };
 
 const present = (runtime: Runtime): ClaudeShape => ({

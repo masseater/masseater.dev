@@ -4,6 +4,7 @@ import { Base64, Hex } from "effect/encoding";
 import { storeFailed } from "./store-failed.ts";
 import type { StoreFailed } from "./store-failed.ts";
 
+/** @hime5 task-cache.bytes.sha-256 */
 const SHA_256 = "SHA-256";
 
 export const byteLength = (chunks: readonly Uint8Array[]): number =>

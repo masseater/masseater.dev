@@ -1,15 +1,36 @@
 import { MathUtils } from "three";
 
+/** @hime5 tactics-base.hash.word */
 const WORD = 4_294_967_296;
+
+/** @hime5 tactics-base.hash.nibble */
 const NIBBLE = 16;
+
+/** @hime5 tactics-base.hash.nibbles */
 const NIBBLES = 8;
+
+/** @hime5 tactics-base.hash.bit */
 const BIT = 2;
+
+/** @hime5 tactics-base.hash.bits */
 const BITS = 4;
+
+/** @hime5 tactics-base.hash.keep */
 const KEEP = 1;
+
+/** @hime5 tactics-base.hash.next */
 const NEXT = 1;
+
+/** @hime5 tactics-base.hash.start */
 const START = 0;
+
+/** @hime5 tactics-base.hash.seed */
 const SEED = { x: 374_761_393, y: 668_265_263, mix: 1_274_126_177 } as const;
+
+/** @hime5 tactics-base.hash.shift */
 const SHIFT = { first: 8192, second: 65_536 } as const;
+
+/** @hime5 tactics-base.hash.unit */
 const UNIT = { low: 0, high: 1 } as const;
 
 const unsigned = (value: number): number => (Math.imul(value, KEEP) + WORD) % WORD;
@@ -24,6 +45,7 @@ const nibbleXor = (left: number, right: number): number => {
   return result;
 };
 
+/** @hime5 tactics-base.hash.xor */
 const XOR = Uint8Array.from({ length: NIBBLE * NIBBLE }, (_unused, index) =>
   nibbleXor(Math.floor(index / NIBBLE), index % NIBBLE),
 );

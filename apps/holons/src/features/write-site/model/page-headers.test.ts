@@ -4,10 +4,16 @@ import { describe, expect, test } from "vite-plus/test";
 
 import { pageHeaders } from "./page-headers.ts";
 
+/** @hime5 holons.page-headers.test.script */
 const SCRIPT = "document.title = 'x';";
+
+/** @hime5 holons.page-headers.test.style */
 const STYLE = "body { margin: 0; }";
+
+/** @hime5 holons.page-headers.test.html */
 const HTML = `<style>${STYLE}</style><p style="color: red"></p><script>${SCRIPT}</script>`;
 
+/** @hime5 holons.page-headers.test.policy-parts */
 const policyParts = Effect.all([pageHeaders(HTML), sourceHash(SCRIPT), sourceHash(STYLE)], {
   concurrency: 1,
 }).pipe(

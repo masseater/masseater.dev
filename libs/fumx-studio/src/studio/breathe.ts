@@ -1,8 +1,12 @@
 import { Duration, Effect } from "effect";
 
+/** @hime5 fumx-studio.breathe.breath-millis */
 const BREATH_MILLIS = 1;
+
+/** @hime5 fumx-studio.breathe.breath */
 const BREATH = Duration.millis(BREATH_MILLIS);
 
+/** @hime5 fumx-studio.breathe.breathe */
 export const breathe = Effect.sleep(BREATH);
 
 export interface Stage {

@@ -12,9 +12,16 @@ import type { SshCertificateFailed } from "#/ssh-certificate.ts";
 
 import type { Federation } from "./tailnet-federation.ts";
 
+/** @hime5 repositories.tailnet-join.id-token-lifetime */
 const ID_TOKEN_LIFETIME = "5m";
+
+/** @hime5 repositories.tailnet-join.certificate-lifetime-seconds */
 const CERTIFICATE_LIFETIME_SECONDS = 3600;
+
+/** @hime5 repositories.tailnet-join.ms-per-second */
 const MS_PER_SECOND = 1000;
+
+/** @hime5 repositories.tailnet-join.node-options */
 const NODE_OPTIONS = "ephemeral=true&preauthorized=true";
 
 export type TailnetEnv = AppStoreEnv & Readonly<Partial<Federation>>;

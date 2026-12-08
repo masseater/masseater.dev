@@ -13,8 +13,13 @@ import type { Sized } from "#/shared/entry/index.ts";
 import { nowSeconds } from "#/shared/lib/clock.ts";
 import { forgetPastDays } from "#/shared/spending/index.ts";
 
+/** @hime5 task-cache.sweep.nothing */
 const NOTHING = 0;
+
+/** @hime5 task-cache.sweep.extra-rounds */
 const EXTRA_ROUNDS = 20;
+
+/** @hime5 task-cache.sweep.no-entries */
 const NO_ENTRIES: readonly Sized[] = [];
 
 const leading = (candidates: readonly Sized[], surplus: number): readonly Sized[] => {
@@ -26,6 +31,7 @@ const leading = (candidates: readonly Sized[], surplus: number): readonly Sized[
   );
 };
 
+/** @hime5 task-cache.sweep.over-budget */
 const overBudget = Effect.gen(function* overBudget() {
   const limits = yield* Limits;
   const total = yield* storedBytes;
@@ -36,6 +42,7 @@ const overBudget = Effect.gen(function* overBudget() {
   return leading(candidates, total - limits.storedBytes);
 });
 
+/** @hime5 task-cache.sweep.sweep-once */
 const sweepOnce = Effect.gen(function* sweepOnce() {
   const { retentionDays } = yield* Limits;
   const now = yield* nowSeconds;
@@ -46,6 +53,7 @@ const sweepOnce = Effect.gen(function* sweepOnce() {
   return expired.length + surplus.length;
 });
 
+/** @hime5 task-cache.sweep.sweep */
 export const sweep = Effect.gen(function* sweep() {
   yield* forgetPastDays;
   const removed = yield* Effect.repeat(sweepOnce, {

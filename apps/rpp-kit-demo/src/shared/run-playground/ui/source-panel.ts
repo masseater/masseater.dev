@@ -5,18 +5,19 @@ import type { Component } from "effect/ui";
 import { Html, HtmlCommand } from "effect/ui/html";
 
 import { playground } from "#/shared/config/index.ts";
-import { tabAfterKey } from "#/shared/run-playground/model/tabs.ts";
+import { SOURCE_TABS, tabAfterKey } from "#/shared/run-playground/model/tabs.ts";
 import type { SourceTabValue } from "#/shared/run-playground/model/tabs.ts";
 
 import { Pane } from "./pane.ts";
 import { Panel, PanelBody } from "./panel.ts";
 
+/** @hime5 rpp-kit-demo.source-panel.source-tab-ref */
 const SourceTabRef = Html.ref("SourceTab", "button");
 
-const TABS: readonly SourceTabValue[] = ["main", "rpp"];
-
+/** @hime5 rpp-kit-demo.source-panel.focusable */
 const FOCUSABLE = "0";
 
+/** @hime5 rpp-kit-demo.source-panel.skipped */
 const SKIPPED = "-1";
 
 const tabIndexOf = (active: boolean): string => {
@@ -89,13 +90,13 @@ const TabPane = <Msg>({
 
 const tabButtons = <Msg>(input: TabInput<Msg>): readonly HtmlElement<Msg, "button">[] =>
   pipe(
-    TABS,
+    SOURCE_TABS,
     Arr.map((name) => TabButton({ ...input, name })),
   );
 
 const tabPanes = <Msg>({ html, tab }: TabInput<Msg>): readonly HtmlElement<Msg, "div">[] =>
   pipe(
-    TABS,
+    SOURCE_TABS,
     Arr.map((name) => TabPane({ html, tab, name })),
   );
 

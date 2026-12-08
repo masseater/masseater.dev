@@ -15,14 +15,19 @@ import { profileTraits } from "#/shared/trait/index.server.ts";
 import { pastBudget, settle } from "./trait-build.test.support.ts";
 import { resetDatabase, provided } from "./trait.test.support.ts";
 
+/** @hime5 watashi-mcp.trait-run.test.editor */
 const EDITOR = "毎日 Neovim で書いている";
 
+/** @hime5 watashi-mcp.trait-run.test.usage */
 const USAGE = { input: 120, output: 30, cacheRead: 0, cacheWrite: 0 };
 
+/** @hime5 watashi-mcp.trait-run.test.source */
 const SOURCE = "memory:1";
 
+/** @hime5 watashi-mcp.trait-run.test.once */
 const ONCE = 1;
 
+/** @hime5 watashi-mcp.trait-run.test.none */
 const NONE = 0;
 
 const assistant = (content: readonly unknown[]): unknown => ({
@@ -46,14 +51,18 @@ const created = (source: string): unknown => ({
   ],
 });
 
+/** @hime5 watashi-mcp.trait-run.test.japanese */
 const JAPANESE = "エディタは Neovim を使う。";
 
+/** @hime5 watashi-mcp.trait-run.test.translator */
 const translator = {
   run: (): Promise<unknown> => Promise.resolve({ choices: [{ message: { content: JAPANESE } }] }),
 };
 
+/** @hime5 watashi-mcp.trait-run.test.first-trait */
 const FIRST_TRAIT = 1;
 
+/** @hime5 watashi-mcp.trait-run.test.merged */
 const MERGED = {
   rules: [
     { section: "limits", repo: "", rule: "Never use Python.", refs: [FIRST_TRAIT] },
@@ -61,6 +70,7 @@ const MERGED = {
   ],
 };
 
+/** @hime5 watashi-mcp.trait-run.test.edited */
 const EDITED = {
   summary: ["The owner writes code in Neovim."],
   who: [],
@@ -95,6 +105,7 @@ const STEP = Schema.Struct({
   response_format: Schema.Struct({ json_schema: Schema.Struct({ name: Schema.String }) }),
 });
 
+/** @hime5 watashi-mcp.trait-run.test.asked */
 const asked = { merges: 0 };
 
 const isStep = Schema.is(STEP);
@@ -107,6 +118,7 @@ const answerFor = (inputs: unknown): unknown => {
   return EDITED;
 };
 
+/** @hime5 watashi-mcp.trait-run.test.ai */
 const ai = {
   run: (_model: string, inputs: unknown): Promise<unknown> =>
     Effect.runPromise(
@@ -119,6 +131,7 @@ const ai = {
     ),
 };
 
+/** @hime5 watashi-mcp.trait-run.test.recorded */
 const recorded = assistant([{ type: "text", text: "retrying" }, call(created(SOURCE))]);
 
 type Fake = Readonly<{ conversation: Conversation; resets: () => number }>;
@@ -138,6 +151,7 @@ const fake = (answer: (input: string) => readonly unknown[]): Fake => {
   };
 };
 
+/** @hime5 watashi-mcp.trait-run.test.set-up */
 const setUp = resetDatabase.pipe(
   Effect.andThen(
     writeMemory({ actor: "test" })({
@@ -187,10 +201,13 @@ it.effect("会話の最後の正しい記録の呼び出しから特性を作る
   ),
 );
 
+/** @hime5 watashi-mcp.trait-run.test.silent */
 const silent = fake(() => [assistant([{ type: "text", text: "done" }])]);
 
+/** @hime5 watashi-mcp.trait-run.test.retried */
 const retried = fake(() => [recorded]);
 
+/** @hime5 watashi-mcp.trait-run.test.written */
 const WRITTEN = { steps: ONCE, idle: true, translated: ONCE, profile: "written" };
 
 it.effect("記録の呼び出しが無ければ失敗し、源を読んだ印を進めないが、人物像は作る", () =>
@@ -221,8 +238,10 @@ it.effect("記録の呼び出しが無ければ失敗し、源を読んだ印を
   ),
 );
 
+/** @hime5 watashi-mcp.trait-run.test.nothing-found */
 const nothingFound = assistant([call({ observations: [] })]);
 
+/** @hime5 watashi-mcp.trait-run.test.refusing */
 const refusing = {
   run: (): Promise<unknown> => Promise.reject(new Error("down")),
 };

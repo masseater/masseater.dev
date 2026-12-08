@@ -7,6 +7,7 @@ import { TUNE_TABLE } from "#/rig/index.ts";
 import type { KnobSpecs } from "./knob-board.ts";
 import type { SliderSpec } from "./sliders.ts";
 
+/** @hime5 utsushimi.tune-specs.keys */
 const keys: readonly TuneKey[] = Rec.keys(TUNE_TABLE);
 
 const specs = (list: readonly TuneKey[], step: Option.Option<number>): KnobSpecs<TuneKey> =>
@@ -21,4 +22,5 @@ const specs = (list: readonly TuneKey[], step: Option.Option<number>): KnobSpecs
     }),
   );
 
+/** @hime5 utsushimi.tune-specs.tune-specs */
 export const TuneSpecs = { keys, specs };

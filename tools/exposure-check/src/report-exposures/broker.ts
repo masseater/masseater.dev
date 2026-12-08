@@ -6,7 +6,10 @@ import type { HttpBody, HttpClientError } from "effect/http";
 
 import type { Surface } from "#/exposure/index.ts";
 
+/** @hime5 exposure-check.broker.broker */
 const BROKER = "https://credentials.masseater.dev";
+
+/** @hime5 exposure-check.broker.audience */
 const AUDIENCE = "masseater-dev-credential-broker";
 
 const IdToken = Schema.Struct({ value: Schema.String });
@@ -28,6 +31,7 @@ type Posted<
   answer: Answer;
 }>;
 
+/** @hime5 exposure-check.broker.id-token */
 const idToken = Effect.gen(function* requestIdToken() {
   const url = yield* Config.String("ACTIONS_ID_TOKEN_REQUEST_URL");
   const token = yield* Config.Redacted("ACTIONS_ID_TOKEN_REQUEST_TOKEN");

@@ -75,7 +75,7 @@ const settingsOf: Run<MoneySettings> = Match.type<MoneySettings>().pipe(
   }),
 );
 
-/** @internal */
+/** @hime5 watashi-mcp.money-tools.server.money-read @internal */
 export const MONEY_READ = tool({
   name: "money_read",
   description: "Read the owner's household ledger.",

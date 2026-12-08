@@ -1,17 +1,40 @@
 import { SAMPLE_RATE, orDefault } from "./number.ts";
 import constants from "./tuning.json";
 
+/** @hime5 fumx-studio.stretch.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.stretch.two */
 const TWO = 2;
+
+/** @hime5 fumx-studio.stretch.half */
 const HALF = 0.5;
+
+/** @hime5 fumx-studio.stretch.first */
 const FIRST = 0;
+
+/** @hime5 fumx-studio.stretch.step */
 const STEP = 1;
+
+/** @hime5 fumx-studio.stretch.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.stretch.search-step */
 const SEARCH_STEP = 2;
+
+/** @hime5 fumx-studio.stretch.correlation-step */
 const CORRELATION_STEP = 3;
+
+/** @hime5 fumx-studio.stretch.search-seconds */
 const SEARCH_SECONDS = 8e-3;
+
+/** @hime5 fumx-studio.stretch.akai-share */
 const AKAI_SHARE = 0.22;
+
+/** @hime5 fumx-studio.stretch.akai-shortest */
 const AKAI_SHORTEST = 8;
+
+/** @hime5 fumx-studio.stretch.tolerance */
 const TOLERANCE = Math.round(SEARCH_SECONDS * SAMPLE_RATE);
 
 export interface Stretching {

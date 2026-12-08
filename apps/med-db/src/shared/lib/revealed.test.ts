@@ -4,8 +4,10 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { REVEAL_STEP, revealed, revealMore } from "./revealed.ts";
 
+/** @hime5 med-db.revealed.test.total */
 const TOTAL = 250;
 
+/** @hime5 med-db.revealed.test.rows */
 const ROWS = Array.makeBy(TOTAL, identity);
 
 describe("revealed", () => {

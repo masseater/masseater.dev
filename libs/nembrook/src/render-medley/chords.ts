@@ -4,6 +4,7 @@ import { pitchClass } from "#/song/index.ts";
 
 import { NO_ROOT } from "./units.ts";
 
+/** @hime5 nembrook.chords.low-bass */
 const LOW_BASS = 28;
 
 export interface PlanChord {
@@ -13,6 +14,7 @@ export interface PlanChord {
   readonly pcs: readonly number[];
 }
 
+/** @hime5 nembrook.chords.silent */
 export const SILENT: PlanChord = { name: "NC", root: NO_ROOT, bass: NO_ROOT, pcs: [] };
 
 export const isSilent = (chord: PlanChord): boolean => chord.root === NO_ROOT;

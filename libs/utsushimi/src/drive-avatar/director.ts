@@ -11,8 +11,10 @@ import type { InputParts, Sources } from "./inputs.ts";
 import { MouthKeys } from "./mouth-keys.ts";
 import type { MouthView } from "./mouth-keys.ts";
 import { ParamState } from "./params.ts";
+import { MODE } from "./setup.ts";
 import type { DirectorSetup, Mode } from "./setup.ts";
 
+/** @hime5 utsushimi.director.director */
 const DIRECTOR = { hideFor: 0.4, millis: 1000 };
 
 export class Director {
@@ -99,7 +101,7 @@ export class Director {
 
   public readonly blinkNow = (): void => {
     if (this.#mode === "manual" || this.#mode === "camera") {
-      this.setMode("mouse");
+      this.setMode(MODE.mouse);
     }
     if (!this.#blink.running) {
       this.#blink.schedule(ZERO);

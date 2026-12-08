@@ -25,12 +25,25 @@ export type Snapshot = Readonly<{
 
 export type Due = Readonly<{ ask: boolean; summarize: boolean; nudge: number; stale: boolean }>;
 
+/** @hime5 kikite.due.silence-seconds */
 const SILENCE_SECONDS = 2.5;
+
+/** @hime5 kikite.due.summary-seconds */
 const SUMMARY_SECONDS = 8;
+
+/** @hime5 kikite.due.stale-seconds */
 const STALE_SECONDS = 15;
+
+/** @hime5 kikite.due.first-nudge-seconds */
 const FIRST_NUDGE_SECONDS = 10;
+
+/** @hime5 kikite.due.second-nudge-seconds */
 const SECOND_NUDGE_SECONDS = 30;
+
+/** @hime5 kikite.due.nudge-seconds */
 const NUDGE_SECONDS = [SECOND_NUDGE_SECONDS, FIRST_NUDGE_SECONDS] as const;
+
+/** @hime5 kikite.due.no-nudge */
 const NO_NUDGE = 0;
 
 const elapsed = (now: number, since: number, seconds: number): boolean =>
@@ -85,7 +98,7 @@ export const dueAt = (snapshot: Snapshot): Due => ({
   stale: staleAt(snapshot),
 });
 
-/** @internal */
+/** @hime5 kikite.due.due @internal */
 export const due = Effect.gen(function* due() {
   const snapshot: Snapshot = {
     now: yield* Clock.currentTimeMillis,

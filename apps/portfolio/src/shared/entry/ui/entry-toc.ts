@@ -3,8 +3,10 @@ import type { Heading } from "@masseater.dev/sloppedia";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 portfolio.entry-toc.label */
 const LABEL = "目次";
 
+/** @hime5 portfolio.entry-toc.item-class */
 const ITEM_CLASS = {
   section: "",
   subsection: "ps-4",

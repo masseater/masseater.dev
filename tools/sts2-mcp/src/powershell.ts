@@ -1,6 +1,9 @@
 import { Array as Arr, String as Str, pipe } from "effect";
 
+/** @hime5 sts2-mcp.powershell.utf16 */
 const UTF16 = "utf16le";
+
+/** @hime5 sts2-mcp.powershell.base64 */
 const BASE64 = "base64";
 
 export const encodePowerShell = (script: string): string =>

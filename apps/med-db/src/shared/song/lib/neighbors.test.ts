@@ -4,17 +4,30 @@ import { HashSet, Option } from "effect";
 import { neighborsOf } from "./neighbors.ts";
 import type { SiblingPart } from "./neighbors.ts";
 
+/** @hime5 med-db.neighbors.test.self */
 const SELF = 1;
+
+/** @hime5 med-db.neighbors.test.song */
 const SONG = { alpha: 2, bravo: 3, charlie: 4, delta: 5, echo: 6, foxtrot: 7, golf: 8 };
+
+/** @hime5 med-db.neighbors.test.video */
 const VIDEO = { one: 10, two: 11, three: 12, layered: 20, repeat: 30 };
+
+/** @hime5 med-db.neighbors.test.at */
 const AT = { first: 1, second: 2, third: 3, fourth: 4 };
+
+/** @hime5 med-db.neighbors.test.span */
 const SPAN = {
   long: { start: 10, end: 40 },
   over: { start: 30, end: 60 },
   touching: { start: 40, end: 70 },
   later: { start: 100, end: 110 },
 };
+
+/** @hime5 med-db.neighbors.test.twice */
 const TWICE = 2;
+
+/** @hime5 med-db.neighbors.test.once */
 const ONCE = 1;
 
 type Span = Readonly<{ start: number; end: number }>;

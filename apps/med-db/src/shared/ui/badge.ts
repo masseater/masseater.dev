@@ -1,9 +1,11 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 med-db.badge.base */
 const BASE =
   "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 py-0.5 text-xs font-bold whitespace-nowrap";
 
+/** @hime5 med-db.badge.variants */
 const VARIANTS = {
   default: "bg-primary text-primary-foreground",
   secondary: "bg-secondary text-secondary-foreground",

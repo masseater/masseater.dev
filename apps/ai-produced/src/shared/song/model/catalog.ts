@@ -7,15 +7,20 @@ import { dawSongOfFumx } from "./fumx.ts";
 import type { Listing } from "./fumx.ts";
 import type { Song, Work } from "./song.ts";
 
+/** @hime5 ai-produced.catalog.works */
 const works = import.meta.glob<Work>("./catalog/*/work.ts", { eager: true, import: "work" });
 
+/** @hime5 ai-produced.catalog.thumbnails */
 const thumbnails = import.meta.glob<string>("./catalog/*/thumb.webp", {
   eager: true,
   query: "?url",
   import: "default",
 });
 
+/** @hime5 ai-produced.catalog.thumbnail-by-slug */
 const thumbnailBySlug = bySlug(thumbnails);
+
+/** @hime5 ai-produced.catalog.work-by-slug */
 const workBySlug = bySlug(works);
 
 const loadedSong =
@@ -39,6 +44,7 @@ export const recordingOf = (slug: string): Option.Option<() => Promise<DawSong>>
     ),
   );
 
+/** @hime5 ai-produced.catalog.songs */
 export const songs: readonly Song[] = pipe(
   [...workBySlug],
   Arr.flatMap(([slug, work]) =>

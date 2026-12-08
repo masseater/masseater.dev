@@ -9,7 +9,10 @@ import type { AnyNembrookMessage, AnyNembrookModel, Markup, Tab } from "#/model/
 import { barsToSeconds } from "#/project/index.ts";
 import type { Project } from "#/project/index.ts";
 
+/** @hime5 nembrook.header.next */
 const NEXT = 1;
+
+/** @hime5 nembrook.header.copy */
 const COPY = {
   project: "メドレー",
   name: "新しいメドレーの名前",
@@ -18,6 +21,8 @@ const COPY = {
   bpm: "BPM",
   bars: "小節",
 } as const;
+
+/** @hime5 nembrook.header.names */
 const NAMES = {
   songs: "曲",
   explore: "探索",

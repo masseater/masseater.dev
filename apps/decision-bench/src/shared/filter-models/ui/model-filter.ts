@@ -11,21 +11,27 @@ import { summary } from "#/shared/benchmark/index.ts";
 import { Scope, TOP_COUNT } from "#/shared/filter-models/model/view.ts";
 import type { ModelView, ScopeValue } from "#/shared/filter-models/model/view.ts";
 
+/** @hime5 decision-bench.model-filter.total */
 const TOTAL = summary.models.length;
+
+/** @hime5 decision-bench.model-filter.placeholder */
 const PLACEHOLDER = "モデル名で絞り込む";
 
 const ScopeToggle = makeToggleGroup({ value: Scope });
 
+/** @hime5 decision-bench.model-filter.scopes */
 const SCOPES = [
   { value: "top", text: `上位 ${TOP_COUNT}` },
   { value: "all", text: `すべて（${TOTAL}）` },
 ] as const;
 
+/** @hime5 decision-bench.model-filter.items */
 const ITEMS = pipe(
   SCOPES,
   Arr.map(({ value }) => ({ value })),
 );
 
+/** @hime5 decision-bench.model-filter.item-class */
 const ITEM_CLASS =
   "rounded-none border-l-0 shadow-none first:rounded-l-md first:border-l last:rounded-r-md focus-visible:z-10 aria-pressed:bg-accent aria-pressed:text-accent-foreground";
 

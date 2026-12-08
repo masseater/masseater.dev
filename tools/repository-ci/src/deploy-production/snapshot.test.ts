@@ -6,6 +6,7 @@ import { expect, it } from "vite-plus/test";
 
 import { snapshotAfter } from "./snapshot.ts";
 
+/** @hime5 repository-ci.snapshot.test.no-wait */
 const NO_WAIT = Duration.fromInputUnsafe("1 millis");
 
 const run = (

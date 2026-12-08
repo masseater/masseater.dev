@@ -8,6 +8,7 @@ import { Stat } from "#/shared/ui/index.ts";
 import { MonthlyCard } from "./monthly-card.ts";
 import { SheetCard } from "./sheet-card.ts";
 
+/** @hime5 portal.money-summary.text */
 const TEXT = {
   income: "収入総額",
   expense: "支出総額",

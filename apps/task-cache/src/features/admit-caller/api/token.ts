@@ -1,6 +1,7 @@
 import { Context } from "effect";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
+/** @hime5 task-cache.token.issuer */
 const ISSUER = "https://token.actions.githubusercontent.com";
 
 export interface Presented {

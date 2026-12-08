@@ -4,9 +4,11 @@ import type { Html } from "effect/ui/html";
 
 export type Choice = Readonly<{ value: string; label: string }>;
 
+/** @hime5 portal.select-field.select */
 const SELECT =
   "border-input focus-visible:ring-ring h-10 min-w-36 rounded-md border bg-white px-3 text-sm font-normal outline-hidden focus-visible:ring-2";
 
+/** @hime5 portal.select-field.every */
 const EVERY = "";
 
 const ChoiceOption = <Msg>({

@@ -8,8 +8,13 @@ import type { Send } from "./params.ts";
 import type { Placed } from "./placements.ts";
 import { routesOf } from "./routes.ts";
 
+/** @hime5 fumx-studio.desk.extension */
 const EXTENSION = /\.[a-z0-9]+$/u;
+
+/** @hime5 fumx-studio.desk.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.desk.unnamed */
 const UNNAMED = "";
 
 const sampleName = (path: string): string =>

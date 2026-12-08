@@ -5,6 +5,7 @@ import type { Section } from "rpp-kit";
 import { Playhead } from "#/shared/play-song/index.ts";
 import { fillOf, percentOf, song } from "#/shared/song/index.ts";
 
+/** @hime5 rpp-kit-demo.section-strip.label-offset */
 const LABEL_OFFSET = "4";
 
 /** @stability experimental */

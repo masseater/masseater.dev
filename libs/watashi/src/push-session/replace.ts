@@ -14,7 +14,10 @@ export type Target = readonly [secret: string, ruleId: string];
 /** @internal */
 export type Targets = readonly Target[];
 
+/** @hime5 watashi.replace.none */
 const NONE = 0;
+
+/** @hime5 watashi.replace.one */
 const ONE = 1;
 
 const countOf = <Value>(items: readonly Replaced<Value>[]): number =>

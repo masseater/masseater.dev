@@ -22,10 +22,13 @@ import {
 } from "#/shared/technique/index.ts";
 import type { Origin, Technique } from "#/shared/technique/index.ts";
 
+/** @hime5 portfolio.technique-sections.previous */
 const PREVIOUS = -1;
 
+/** @hime5 portfolio.technique-sections.next */
 const NEXT = 1;
 
+/** @hime5 portfolio.technique-sections.heading-class */
 const HEADING_CLASS = "font-display text-2xl font-light";
 
 /** @stability experimental */

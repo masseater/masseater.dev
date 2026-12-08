@@ -4,8 +4,10 @@ import { Option, Array as Arr, Schema, pipe } from "effect";
 
 import { COPY } from "#/shared/config/index.ts";
 
+/** @hime5 ocr-decide.result.cost-digits */
 const COST_DIGITS = 5;
 
+/** @hime5 ocr-decide.result.second-digits */
 const SECOND_DIGITS = 1;
 
 export const LineSchema = Schema.Struct({ label: Schema.String, value: Schema.String });

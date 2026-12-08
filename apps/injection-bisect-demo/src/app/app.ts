@@ -8,7 +8,7 @@ import { NotFoundPage } from "#/features/not-found/index.ts";
 import { WHY_COPY, WhyPage } from "#/features/why/index.ts";
 import { AppRoute, BASE_PATH, COPY } from "#/shared/config/index.ts";
 
-/** @stability experimental */
+/** @hime5 injection-bisect-demo.app.app @stability experimental */
 export const app = pages(AppRoute, {
   shell: layout(AppRoute, {
     name: "SiteStage",

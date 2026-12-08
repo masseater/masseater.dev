@@ -5,14 +5,18 @@ import { routeLifeRead, writeLife } from "#/features/record-life/index.test.supp
 
 import { resetDatabase, provided, sql } from "./d1.test.support.ts";
 
+/** @hime5 watashi-mcp.life-write.test.writer */
 const writer = { actor: "test" };
 
+/** @hime5 watashi-mcp.life-write.test.night */
 const NIGHT = "2026-11-08";
 
+/** @hime5 watashi-mcp.life-write.test.kind-and-event */
 const KIND_AND_EVENT = 2;
 
 const todo = (title: string) => ({ record: "todo", source: "said", title }) as const;
 
+/** @hime5 watashi-mcp.life-write.test.foreign-ids */
 const foreignIds = {
   record: "media_item",
   source: "said",
@@ -28,6 +32,7 @@ const sleepKind = (properties: Readonly<Record<string, unknown>>) =>
     valuesSchema: { type: "object", additionalProperties: false, properties },
   }) as const;
 
+/** @hime5 watashi-mcp.life-write.test.hours */
 const HOURS = { sleep_hours: { type: "number", minimum: 0 } };
 
 const slept = (values: Readonly<Record<string, number>>) =>
@@ -40,10 +45,12 @@ const slept = (values: Readonly<Record<string, number>>) =>
     values,
   }) as const;
 
+/** @hime5 watashi-mcp.life-write.test.refuse-failing-todo */
 const REFUSE_FAILING_TODO = `CREATE TRIGGER refuse_failing_todo BEFORE INSERT ON life_record
 WHEN NEW.record = 'todo' AND NEW.about = '失敗する'
 BEGIN SELECT RAISE(ABORT, 'refused by the test'); END`;
 
+/** @hime5 watashi-mcp.life-write.test.todos */
 const todos = routeLifeRead({ record: "todo" });
 
 it.effect("通らない記録が 1 件でもあれば、どの記録も書かない", () =>

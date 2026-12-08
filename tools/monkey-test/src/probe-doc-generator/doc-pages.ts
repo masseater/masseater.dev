@@ -1,9 +1,18 @@
 import { Array as Arr, Boolean as Bool, Option, Order, String as Str, pipe } from "effect";
 
+/** @hime5 monkey-test.doc-pages.bulk-prefix */
 const BULK_PREFIX = encodeURI("/bulk-skills/");
+
+/** @hime5 monkey-test.doc-pages.bulk-pages */
 const BULK_PAGES = 6;
+
+/** @hime5 monkey-test.doc-pages.at-least-one */
 const AT_LEAST_ONE = 1;
+
+/** @hime5 monkey-test.doc-pages.index */
 const INDEX = "index.html";
+
+/** @hime5 monkey-test.doc-pages.root */
 const ROOT = "/";
 
 const routeOf = (file: string): string =>

@@ -3,7 +3,10 @@ import { String as Str } from "effect";
 
 import { phrased } from "./phrases.ts";
 
+/** @hime5 kikite.phrases.test.zero-width-space */
 const ZERO_WIDTH_SPACE = 8203;
+
+/** @hime5 kikite.phrases.test.break */
 const BREAK = String.fromCodePoint(ZERO_WIDTH_SPACE);
 
 describe("phrased", () => {

@@ -33,11 +33,22 @@ type Upload = Readonly<{ params: ChunkParams; body: Uint8Array }>;
 
 type Placed = Upload & Readonly<{ key: FileKey; objectKey: string }>;
 
+/** @hime5 watashi-mcp.conversation-upload.server.max-body-bytes */
 const MAX_BODY_BYTES = 16_777_216;
+
+/** @hime5 watashi-mcp.conversation-upload.server.offset-width */
 const OFFSET_WIDTH = 12;
+
+/** @hime5 watashi-mcp.conversation-upload.server.first-byte */
 const FIRST_BYTE = 0;
+
+/** @hime5 watashi-mcp.conversation-upload.server.second-byte */
 const SECOND_BYTE = 1;
+
+/** @hime5 watashi-mcp.conversation-upload.server.gzip-first */
 const GZIP_FIRST = 31;
+
+/** @hime5 watashi-mcp.conversation-upload.server.gzip-second */
 const GZIP_SECOND = 139;
 
 const isGzip = (body: Uint8Array): boolean =>

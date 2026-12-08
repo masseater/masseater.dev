@@ -26,12 +26,16 @@ export type MainPane = Readonly<{
 
 export type Replacement = Readonly<{ view: EditorView; code: string }>;
 
+/** @hime5 rpp-kit-demo.editors.generated-path */
 export const GENERATED_PATH = `/${playground.panes.generated}`;
 
+/** @hime5 rpp-kit-demo.editors.main-path */
 const MAIN_PATH = `/${playground.panes.main}`;
 
+/** @hime5 rpp-kit-demo.editors.song-changed */
 const songChanged = StateEffect.define<true>();
 
+/** @hime5 rpp-kit-demo.editors.theme */
 const theme = EditorView.theme({
   "&": { height: "100%", fontSize: "0.8125rem" },
   ".cm-scroller": { overflow: "auto" },

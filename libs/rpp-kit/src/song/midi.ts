@@ -27,22 +27,31 @@ type MidiState = Readonly<{
   notes: Seq.Chunk<SourceNote>;
 }>;
 
+/** @hime5 rpp-kit.midi.default-ticks-per-quarter */
 const DEFAULT_TICKS_PER_QUARTER = 960;
 
+/** @hime5 rpp-kit.midi.hex */
 const HEX = 16;
 
+/** @hime5 rpp-kit.midi.initial-total */
 const INITIAL_TOTAL = 1;
 
+/** @hime5 rpp-kit.midi.note-on */
 const NOTE_ON = 0x90;
 
+/** @hime5 rpp-kit.midi.note-off */
 const NOTE_OFF = 0x80;
 
+/** @hime5 rpp-kit.midi.silent */
 const SILENT = 0;
 
+/** @hime5 rpp-kit.midi.note-events */
 const NOTE_EVENTS: ReadonlySet<string> = new Set(["E", "e"]);
 
+/** @hime5 rpp-kit.midi.muted-events */
 const MUTED_EVENTS: ReadonlySet<string> = new Set(["Em", "em"]);
 
+/** @hime5 rpp-kit.midi.extended-events */
 const EXTENDED_EVENTS: ReadonlySet<string> = new Set(["X", "x", "Xm", "xm"]);
 
 const byStart = Order.mapInput(Order.Number, (note: SourceNote) => note.start);

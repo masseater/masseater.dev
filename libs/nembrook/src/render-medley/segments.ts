@@ -15,6 +15,8 @@ export interface Harmony {
   readonly end: number;
   readonly rewritten: number;
 }
+
+/** @hime5 nembrook.segments.no-segment */
 const NO_SEGMENT: Segment = { at: NONE, len: NONE, chord: SILENT };
 
 export const segmentAt = (harmony: Harmony, step: number): Segment =>

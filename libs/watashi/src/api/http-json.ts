@@ -11,9 +11,16 @@ export type Decodable = Schema.Constraint & { readonly DecodingServices: never }
 /** @internal */
 export type Expect<Shape extends Decodable> = Readonly<{ url: string; schema: Shape }>;
 
+/** @hime5 watashi.http-json.start */
 const START = 0;
+
+/** @hime5 watashi.http-json.shown-body */
 const SHOWN_BODY = 500;
+
+/** @hime5 watashi.http-json.ok-first */
 const OK_FIRST = 200;
+
+/** @hime5 watashi.http-json.ok-last */
 const OK_LAST = 299;
 
 const unexpected =

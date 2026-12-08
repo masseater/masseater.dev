@@ -5,6 +5,7 @@ import type { Html } from "effect/ui/html";
 
 import { WikiLink } from "./wiki-link.ts";
 
+/** @hime5 sloppedia.article-body.components */
 const components = { ...markdownViews, WikiLink };
 
 /** @stability experimental */

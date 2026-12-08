@@ -21,9 +21,13 @@ export type Away = Extract<Focus, Readonly<{ status: "leaving" | "left" }>>;
 
 export type Moment = Readonly<{ age: number; time: number; still: boolean }>;
 
+/** @hime5 tactics-base.focus.shade */
 const SHADE = { fade: 0.2, facility: 0.75, unit: 1, accent: "#e0b84a", none: 0, calm: 1 } as const;
+
+/** @hime5 tactics-base.focus.settled */
 const SETTLED = 9;
 
+/** @hime5 tactics-base.focus.calm */
 const CALM: Glow = {
   dim: SHADE.none,
   center: new Vector3(),

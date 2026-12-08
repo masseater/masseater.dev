@@ -8,7 +8,10 @@ import type { Deck } from "./deck.ts";
 import type { LiveNode } from "./live.ts";
 import type { Mixdown } from "./mix.ts";
 
+/** @hime5 daw-view.playback.tail */
 const TAIL = 0.05;
+
+/** @hime5 daw-view.playback.start */
 const START = 0;
 
 export type Output =
@@ -38,6 +41,7 @@ export interface Player {
   readonly wanted: boolean;
 }
 
+/** @hime5 daw-view.playback.paused */
 export const PAUSED: Playback = { status: "paused", offset: START };
 
 export const idle = (sampleRate: number): Player => ({

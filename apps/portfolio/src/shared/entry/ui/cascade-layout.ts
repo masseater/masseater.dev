@@ -36,20 +36,28 @@ export type EdgeShape = Readonly<{
   delay: number;
 }>;
 
+/** @hime5 portfolio.cascade-layout.node-width */
 const NODE_WIDTH = 160;
 
+/** @hime5 portfolio.cascade-layout.node-height */
 const NODE_HEIGHT = 56;
 
+/** @hime5 portfolio.cascade-layout.half */
 const HALF = 2;
 
+/** @hime5 portfolio.cascade-layout.percent */
 const PERCENT = 100;
 
+/** @hime5 portfolio.cascade-layout.corner */
 const CORNER = 8;
 
+/** @hime5 portfolio.cascade-layout.no-delay */
 const NO_DELAY = 0;
 
+/** @hime5 portfolio.cascade-layout.origin */
 const ORIGIN = 0;
 
+/** @hime5 portfolio.cascade-layout.column-x */
 const columnX = { left: 16, right: 276 } as const satisfies Record<Column, number>;
 
 const stageTopOf = (stage: string): number =>
@@ -82,7 +90,7 @@ export const placement = ({ x, y, width, height }: Box): Readonly<Record<string,
   height: percent(height, FLOW_HEIGHT),
 });
 
-/** @stability experimental */
+/** @hime5 portfolio.cascade-layout.stage-boxes @stability experimental */
 export const stageBoxes: readonly StageBox[] = pipe(
   stages,
   Arr.zip(stageTops),

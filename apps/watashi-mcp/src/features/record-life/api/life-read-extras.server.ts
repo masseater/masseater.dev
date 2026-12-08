@@ -26,6 +26,7 @@ export type Extras = Readonly<{ items: readonly Body[]; summary: Body }>;
 
 type Extra = (input: ExtrasInput) => Effect.Effect<Extras, StorageFailed, Database>;
 
+/** @hime5 watashi-mcp.life-read-extras.server.recent-events */
 const RECENT_EVENTS = 5;
 
 const plainItems = ({ page, today }: ExtrasInput): readonly Body[] =>
@@ -114,6 +115,7 @@ const goalExtras: Extra = (input) =>
 const vocabularyExtras: Extra = () =>
   readVocabulary.pipe(Effect.map((summary) => ({ items: [], summary })));
 
+/** @hime5 watashi-mcp.life-read-extras.server.extras */
 const EXTRAS: Readonly<Record<LifeRecordName, Extra>> = {
   life_event: plain,
   media_item: mediaExtras,

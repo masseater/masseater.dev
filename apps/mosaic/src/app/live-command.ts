@@ -6,10 +6,13 @@ import { HttpClient, HttpClientResponse } from "effect/http";
 
 import { BASE_PATH } from "#/shared/config/index.ts";
 
+/** @hime5 mosaic.live-command.origin */
 const ORIGIN = `https://masseater.dev${BASE_PATH}`;
 
+/** @hime5 mosaic.live-command.retries */
 const RETRIES = 3;
 
+/** @hime5 mosaic.live-command.published */
 const PUBLISHED = "../../public";
 
 const fetched = Effect.fn("fetched")(function* fetched(file: string) {
@@ -42,6 +45,7 @@ const prerendered = Effect.fn("prerendered")(function* prerendered(slug: string)
   });
 });
 
+/** @hime5 mosaic.live-command.live */
 const live = Effect.forEach(CHARACTERS, ({ slug }) => prerendered(slug), {
   concurrency: 1,
   discard: true,

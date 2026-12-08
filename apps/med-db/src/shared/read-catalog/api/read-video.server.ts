@@ -6,7 +6,7 @@ import { getVideo } from "#/shared/video/index.server.ts";
 
 import { ReadVideo } from "./read-video.ts";
 
-/** @stability experimental */
+/** @hime5 med-db.read-video.server.read-video-live @stability experimental */
 export const ReadVideoLive = ReadVideo.toLayer(
   served(({ id }: ById) => getVideo(id).pipe(Effect.map(Option.getOrNull))),
 );

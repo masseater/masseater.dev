@@ -26,15 +26,22 @@ export type FrontDoorBindings = Readonly<{
   }>;
 }>;
 
+/** @hime5 kikite.front-door.logger */
 const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
 const runLogged = runner(logger);
 
+/** @hime5 kikite.front-door.forbidden */
 const FORBIDDEN = 403;
+
+/** @hime5 kikite.front-door.not-found */
 const NOT_FOUND = 404;
+
+/** @hime5 kikite.front-door.unsupported-media-type */
 const UNSUPPORTED_MEDIA_TYPE = 415;
 
 const receiveSpans = browserSpans({ service: TELEMETRY_SERVICE });
 
+/** @hime5 kikite.front-door.interviewer-paths */
 const INTERVIEWER_PATHS: ReadonlySet<string> = new Set([
   SUMMARY_PATH,
   QUESTION_PATH,

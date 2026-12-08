@@ -13,7 +13,10 @@ import { read, write } from "#/shared/lib/registry.ts";
 
 type Registered<Value> = Effect.Effect<Value, never, AtomRegistry.AtomRegistry>;
 
+/** @hime5 kikite.typing.listening */
 const LISTENING: Listening = { status: "listening" };
+
+/** @hime5 kikite.typing.typing */
 const TYPING: Listening = { status: "typing" };
 
 const switchMic = (recognition: Recognition, text: string): Registered<void> => {

@@ -8,6 +8,7 @@ const Notices = Schema.optionalKey(Items);
 
 const Count = Schema.Int;
 
+/** @hime5 watashi-mcp.life-tool-output.summary */
 const Summary = {
   value: Schema.optionalKey(Schema.Finite),
   total: Schema.Finite,

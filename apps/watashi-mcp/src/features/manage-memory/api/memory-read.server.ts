@@ -5,6 +5,7 @@ import type { StoreFailure } from "#/shared/api/index.ts";
 import type { Database, HistoryEntry } from "#/shared/db/index.server.ts";
 import { listHistory } from "#/shared/db/index.server.ts";
 import type { Memory } from "#/shared/db/index.ts";
+import { REVISION_ENTITY } from "#/shared/db/revision.table.ts";
 import type { Body } from "#/shared/life-record/index.ts";
 import { timeOut } from "#/shared/life-record/index.ts";
 import {
@@ -22,8 +23,10 @@ import type { MemoryReadValue } from "#/shared/memory/index.ts";
 
 type Named = Readonly<{ project: string; name: string }>;
 
+/** @hime5 watashi-mcp.memory-read.server.history-limit */
 const HISTORY_LIMIT = 100;
 
+/** @hime5 watashi-mcp.memory-read.server.no-query */
 const NO_QUERY = "";
 
 const revisionItem = (entry: HistoryEntry): Body => ({
@@ -42,7 +45,7 @@ const withRetraction = (row: Memory): Body => {
 };
 
 const revisionsOf = (row: Memory): Effect.Effect<Body, StoreFailure, Database> =>
-  listHistory({ entity: "memory", id: row.id, limit: HISTORY_LIMIT }).pipe(
+  listHistory({ entity: REVISION_ENTITY.memory, id: row.id, limit: HISTORY_LIMIT }).pipe(
     Effect.map((entries) => ({
       ref: `memory:${row.id}`,
       revisions: pipe(entries, Arr.map(revisionItem)),
@@ -50,7 +53,7 @@ const revisionsOf = (row: Memory): Effect.Effect<Body, StoreFailure, Database> =
   );
 
 const revisionNumbers = (row: Memory): Effect.Effect<readonly number[], StoreFailure, Database> =>
-  listHistory({ entity: "memory", id: row.id, limit: HISTORY_LIMIT }).pipe(
+  listHistory({ entity: REVISION_ENTITY.memory, id: row.id, limit: HISTORY_LIMIT }).pipe(
     Effect.map(Arr.map((entry) => entry.rev)),
   );
 

@@ -4,11 +4,22 @@ import type { Core } from "./core-state.ts";
 import { keepSideLow, sideLowOf } from "./core-state.ts";
 import { MASTERING } from "./mastering.ts";
 
+/** @hime5 ai-produced.core-tone.one */
 const ONE = 1;
+
+/** @hime5 ai-produced.core-tone.half */
 const HALF = 0.5;
+
+/** @hime5 ai-produced.core-tone.slots */
 const SLOTS = 2;
+
+/** @hime5 ai-produced.core-tone.channel-slots */
 const CHANNEL_SLOTS = 4;
+
+/** @hime5 ai-produced.core-tone.silent */
 const SILENT = 0;
+
+/** @hime5 ai-produced.core-tone.first */
 const FIRST = 0;
 
 const pairFiltered = (
@@ -56,7 +67,10 @@ export const coreToned =
     return slot;
   };
 
+/** @hime5 ai-produced.core-tone.band-slots */
 const BAND_SLOTS = 18;
+
+/** @hime5 ai-produced.core-tone.at */
 const AT = {
   low: 0,
   lowAgain: 2,

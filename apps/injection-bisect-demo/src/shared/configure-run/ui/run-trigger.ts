@@ -5,6 +5,7 @@ import { Html } from "effect/ui/html";
 
 import { COPY } from "#/shared/config/index.ts";
 
+/** @hime5 injection-bisect-demo.run-trigger.no-key */
 const NO_KEY = "";
 
 const RunTriggerMessage = UiSchema.TaggedEnum({

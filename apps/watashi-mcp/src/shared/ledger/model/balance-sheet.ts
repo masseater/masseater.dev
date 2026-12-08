@@ -1,6 +1,6 @@
 import { Array as Arr, Number as Num, Option, pipe } from "effect";
 
-import { directionOf } from "./accounts.ts";
+import { directionOf, ACCOUNT_CLASS } from "./accounts.ts";
 import type { AccountClass } from "./accounts.ts";
 
 export type Snapshot = Readonly<{ date: string; balance: number }>;
@@ -29,6 +29,7 @@ export type BalanceSheet = Readonly<{
   accounts: readonly AccountBalance[];
 }>;
 
+/** @hime5 watashi-mcp.balance-sheet.nothing */
 const NOTHING = 0;
 
 const balanceOf = (position: AccountPosition): AccountBalance => {
@@ -61,18 +62,18 @@ const sumOf =
 export const balanceSheet = (positions: readonly AccountPosition[]): BalanceSheet => {
   const accounts = pipe(positions, Arr.map(balanceOf));
   const sum = sumOf(accounts);
-  const assets = sum("current-asset") + sum("fixed-asset");
-  const liabilities = sum("current-liability") + sum("fixed-liability");
+  const assets = sum(ACCOUNT_CLASS.currentAsset) + sum(ACCOUNT_CLASS.fixedAsset);
+  const liabilities = sum(ACCOUNT_CLASS.currentLiability) + sum(ACCOUNT_CLASS.fixedLiability);
   const net = assets - liabilities;
   return {
     left: {
-      currentAssets: sum("current-asset"),
-      fixedAssets: sum("fixed-asset"),
+      currentAssets: sum(ACCOUNT_CLASS.currentAsset),
+      fixedAssets: sum(ACCOUNT_CLASS.fixedAsset),
       debtExcess: Math.max(-net, NOTHING),
     },
     right: {
-      currentLiabilities: sum("current-liability"),
-      fixedLiabilities: sum("fixed-liability"),
+      currentLiabilities: sum(ACCOUNT_CLASS.currentLiability),
+      fixedLiabilities: sum(ACCOUNT_CLASS.fixedLiability),
       netAssets: Math.max(net, NOTHING),
     },
     accounts,

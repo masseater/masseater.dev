@@ -9,9 +9,16 @@ import type { AvatarSpec, Eye, EyeSide, KeyMouth, Tune } from "#/rig/index.ts";
 
 import type { Canvas } from "./canvas.ts";
 
+/** @hime5 utsushimi.painter.hair */
 const HAIR = /^(?:結び髪|後ろ髪|頭\/前髪|頭\/帽子|頭\/ピン留め|頭\/顔\/輪郭\/前髪影)/u;
+
+/** @hime5 utsushimi.painter.invisible */
 const INVISIBLE = 0.003;
+
+/** @hime5 utsushimi.painter.multiply */
 const MULTIPLY = "multiply";
+
+/** @hime5 utsushimi.painter.flat */
 const FLAT = 0;
 
 export interface PaintScene {

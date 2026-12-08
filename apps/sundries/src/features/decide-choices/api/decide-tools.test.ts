@@ -4,8 +4,10 @@ import { Array as Arr, Effect, Exit, Record as Rec, Schema, String as Str } from
 import { MAX_QUESTIONS, DecideInput } from "./decide-input.ts";
 import { decide } from "./decide-tools.ts";
 
+/** @hime5 sundries.decide-tools.test.calls */
 const calls: unknown[][] = [];
 
+/** @hime5 sundries.decide-tools.test.answers */
 const answers: unknown[] = [];
 
 const decideWith = decide({
@@ -17,18 +19,26 @@ const decideWith = decide({
   },
 });
 
+/** @hime5 sundries.decide-tools.test.question */
 const QUESTION = {
   type: "choice",
   instructions: "Which role does snippet s0 play?",
   criteria: { done: "The final result", detail: "An intermediate step" },
 } as const;
 
+/** @hime5 sundries.decide-tools.test.input */
 const INPUT = { snippets: { s0: "完了：PR を作成した。" }, questions: { s0: QUESTION } };
 
+/** @hime5 sundries.decide-tools.test.answer */
 const ANSWER = { answers: { s0: { choice: "done", probabilities: { done: 0.93, detail: 0.07 } } } };
 
+/** @hime5 sundries.decide-tools.test.nearly-full */
 const NEARLY_FULL = 7000;
+
+/** @hime5 sundries.decide-tools.test.snippets */
 const SNIPPETS = 4;
+
+/** @hime5 sundries.decide-tools.test.over */
 const OVER = 1;
 
 const questions = (count: number): (typeof DecideInput.Type)["questions"] =>

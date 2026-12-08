@@ -9,6 +9,7 @@ export type DanceTrack = Readonly<{
   beats: readonly number[];
 }>;
 
+/** @hime5 portfolio.track.load-track */
 export const loadTrack: Effect.Effect<DanceTrack> = Effect.promise(
   () => import("./generated/track.json"),
 ).pipe(Effect.map(({ default: track }): DanceTrack => track));

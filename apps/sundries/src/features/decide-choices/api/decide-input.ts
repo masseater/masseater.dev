@@ -1,12 +1,27 @@
 import { Array as Arr, Record as Rec, Schema } from "effect";
 
+/** @hime5 sundries.decide-input.max-questions */
 export const MAX_QUESTIONS = 64;
+
+/** @hime5 sundries.decide-input.min-questions */
 const MIN_QUESTIONS = 1;
+
+/** @hime5 sundries.decide-input.max-snippet-chars */
 const MAX_SNIPPET_CHARS = 8000;
+
+/** @hime5 sundries.decide-input.max-state-chars */
 const MAX_STATE_CHARS = 24_000;
+
+/** @hime5 sundries.decide-input.min-options */
 const MIN_OPTIONS = 2;
+
+/** @hime5 sundries.decide-input.max-options */
 const MAX_OPTIONS = 16;
+
+/** @hime5 sundries.decide-input.max-chars */
 const MAX_CHARS = 1000;
+
+/** @hime5 sundries.decide-input.no-chars */
 const NO_CHARS = 0;
 
 const Text = Schema.NonEmptyString.check(Schema.isMaxLength(MAX_CHARS));

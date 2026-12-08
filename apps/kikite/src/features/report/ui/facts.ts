@@ -6,7 +6,10 @@ export type FactKey = "wait" | "withdrawn" | "open" | "next";
 
 export type Fact = Readonly<{ key: FactKey; label: string; value: string }>;
 
+/** @hime5 kikite.facts.ms-per-second */
 const MS_PER_SECOND = 1000;
+
+/** @hime5 kikite.facts.digits */
 const DIGITS = 1;
 
 const seconds = (ms: number): string => `${(ms / MS_PER_SECOND).toFixed(DIGITS)} 秒`;

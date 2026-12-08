@@ -1,12 +1,16 @@
 import { TWILOG_ACCOUNTS } from "@masseater.dev/repositories/oauth-targets";
 import { DateTime, Option, Schema, String as Str, pipe } from "effect";
 
+/** @hime5 twilog-mcp.search-input.date */
 const DATE = /^(?<year>20\d{2})(?<month>\d{2})(?<day>\d{2})$/u;
 
+/** @hime5 twilog-mcp.search-input.min-limit */
 const MIN_LIMIT = 1;
 
+/** @hime5 twilog-mcp.search-input.max-limit */
 const MAX_LIMIT = 100;
 
+/** @hime5 twilog-mcp.search-input.default-limit */
 export const DEFAULT_LIMIT = 20;
 
 const Account = Schema.Literals(TWILOG_ACCOUNTS);
@@ -26,6 +30,7 @@ const Day = Schema.String.check(
   Schema.makeFilter((text: string) => isCalendarDay(text) || `"${text}" is not a day in YYYYMMDD`),
 );
 
+/** @hime5 twilog-mcp.search-input.ordered */
 const ordered = Schema.makeFilter(
   ({ startDate, endDate }: Readonly<{ startDate?: string; endDate?: string }>) =>
     pipe(

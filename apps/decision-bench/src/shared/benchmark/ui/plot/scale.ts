@@ -4,6 +4,7 @@ import { FULL_PERCENT } from "./chart-style.ts";
 
 export type Domain = readonly [number, number];
 
+/** @hime5 decision-bench.scale.tick-count */
 const TICK_COUNT = 5;
 
 export const across =

@@ -12,6 +12,7 @@ import { countOf, usageOf } from "./life-usage.ts";
 import type { Usage } from "./life-usage.ts";
 import { metricKeysOf } from "./life-vocabulary.server.ts";
 
+/** @hime5 watashi-mcp.life-vocabulary-read.server.no-use */
 const NO_USE: Usage = { count: 0, first: "", last: "" };
 
 const ofRecord =
@@ -60,6 +61,7 @@ const vocabularyOf = (entries: readonly Entry[]): Body => {
   };
 };
 
+/** @hime5 watashi-mcp.life-vocabulary-read.server.read-vocabulary */
 export const readVocabulary: Effect.Effect<Body, StorageFailed, Database> = scanAll([
   "event_kind",
   "metric_definition",

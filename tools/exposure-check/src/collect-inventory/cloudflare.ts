@@ -25,7 +25,10 @@ import type { Bucket, DnsRecord, Inventory, WorkerRoute, WorkerScript } from "#/
 
 import { appOf } from "./access-apps.ts";
 
+/** @hime5 exposure-check.cloudflare.bucket-page */
 const BUCKET_PAGE = 1000;
+
+/** @hime5 exposure-check.cloudflare.concurrency */
 const CONCURRENCY = 8;
 
 const collect = <Item, Failure, Context>(
@@ -42,6 +45,7 @@ type RawBinding = Readonly<{
   id?: string | null | undefined;
 }>;
 
+/** @hime5 exposure-check.cloudflare.storage-keys */
 const STORAGE_KEYS: Readonly<Record<string, keyof RawBinding>> = {
   d1: "databaseId",
   kv_namespace: "namespaceId",

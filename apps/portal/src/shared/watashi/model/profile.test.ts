@@ -2,8 +2,10 @@ import { expect, it } from "@effect/vitest";
 
 import { markdownOf } from "./profile.ts";
 
+/** @hime5 portal.profile.test.plan */
 const PLAN = 26;
 
+/** @hime5 portal.profile.test.writing */
 const WRITING = 118;
 
 it("小見出しの行を節の行の後に ### で書く", () => {

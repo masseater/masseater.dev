@@ -29,11 +29,16 @@ export const webAnalyticsReader = Effect.fn("webAnalyticsReader")(function* webA
   });
 });
 
+/** @hime5 cloudflare-account.account-readers.cloudflare-reader */
 const CLOUDFLARE_READER = "CloudflareReader";
 
+/** @hime5 cloudflare-account.account-readers.account-scope */
 const ACCOUNT_SCOPE = "com.cloudflare.api.account";
+
+/** @hime5 cloudflare-account.account-readers.zone-scope */
 const ZONE_SCOPE = "com.cloudflare.api.account.zone";
 
+/** @hime5 cloudflare-account.account-readers.sub-token-forbidden */
 const SUB_TOKEN_FORBIDDEN = new Set(["Account API Tokens Read"]);
 
 const isReadPermission = (name: string): boolean =>

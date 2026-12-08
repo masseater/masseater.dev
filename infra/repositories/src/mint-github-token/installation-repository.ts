@@ -11,6 +11,7 @@ export type InstallationToken = Readonly<{ token: string; issuedAt: number }>;
 
 export type InstallationRepository = Readonly<{ token: string; repository: string }>;
 
+/** @hime5 repositories.installation-repository.logger */
 const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
 
 const isSource = Schema.is(Schema.Struct({ fork: Schema.Literal(false) }));

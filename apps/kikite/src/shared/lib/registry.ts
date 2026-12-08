@@ -3,6 +3,7 @@ import { dual } from "effect/Function";
 import { AtomRegistry } from "effect/reactivity";
 import type { Atom } from "effect/reactivity";
 
+/** @hime5 kikite.registry.data-first-arity */
 const DATA_FIRST_ARITY = 2;
 
 /** @internal */

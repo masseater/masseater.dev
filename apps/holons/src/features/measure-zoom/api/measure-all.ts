@@ -8,6 +8,7 @@ import { SCALES, SEQUENCES, scaleLabelOf } from "#/features/measure-zoom/model/s
 import type { Scale } from "#/features/measure-zoom/model/sequences.ts";
 import type { SummaryRow } from "#/features/measure-zoom/model/table.ts";
 
+/** @hime5 holons.measure-all.first-run */
 const FIRST_RUN = 1;
 
 type Target = Readonly<{ url: string; chromeFlags: readonly string[] }>;

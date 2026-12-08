@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { useSave } from "#/shared/save-session/model/save.ts";
 
+/** @hime5 kikite.save-button.label */
 const LABEL = "JSON を書き出す";
 
 export const SaveButton = (): ReactNode => {

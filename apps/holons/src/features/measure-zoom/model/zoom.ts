@@ -10,13 +10,28 @@ import {
 
 import type { ReceivedInput } from "./recording.ts";
 
+/** @hime5 holons.zoom.wheel-per-pixel */
 const WHEEL_PER_PIXEL = 0.0018;
+
+/** @hime5 holons.zoom.pinch-per-pixel */
 const PINCH_PER_PIXEL = 0.01;
+
+/** @hime5 holons.zoom.double-click-factor */
 const DOUBLE_CLICK_FACTOR = 2.5;
+
+/** @hime5 holons.zoom.button-factor */
 const BUTTON_FACTOR = 1.8;
+
+/** @hime5 holons.zoom.min-width */
 const MIN_WIDTH = 14;
+
+/** @hime5 holons.zoom.unzoomed */
 const UNZOOMED = 1;
+
+/** @hime5 holons.zoom.width-index */
 const WIDTH_INDEX = 2;
+
+/** @hime5 holons.zoom.no-width */
 const NO_WIDTH = 0;
 
 export type ZoomInput =
@@ -54,6 +69,7 @@ export const expectedZoom = ({
     Arr.lastNonEmpty,
   );
 
+/** @hime5 holons.zoom.buttons */
 const BUTTONS: Readonly<Record<string, ZoomInput>> = {
   zin: { kind: "zoomIn" },
   zout: { kind: "zoomOut" },

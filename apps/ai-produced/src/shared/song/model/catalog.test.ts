@@ -5,10 +5,13 @@ import { describe, expect, test } from "vite-plus/test";
 
 import { recordingOf, songs } from "./catalog.ts";
 
+/** @hime5 ai-produced.catalog.test.works */
 const works = import.meta.glob("./catalog/*/work.ts");
 
+/** @hime5 ai-produced.catalog.test.sample-files */
 const sampleFiles = import.meta.glob("./catalog/*/samples/*.flac");
 
+/** @hime5 ai-produced.catalog.test.fumx-songs */
 const fumxSongs = import.meta.glob<FumxSong>("./catalog/*/song.fumx", {
   eager: true,
   import: "song",

@@ -3,9 +3,16 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { expiredVersions } from "./versions.ts";
 
+/** @hime5 nimado-collect.versions.test.cutoff */
 const CUTOFF = "2026-02-01T00:00:00.000Z";
+
+/** @hime5 nimado-collect.versions.test.before */
 const BEFORE = "2026-01-31T23:59:59.999Z";
+
+/** @hime5 nimado-collect.versions.test.long-before */
 const LONG_BEFORE = "2026-01-01T00:00:00.000Z";
+
+/** @hime5 nimado-collect.versions.test.after */
 const AFTER = "2026-02-02T00:00:00.000Z";
 
 type Version = Readonly<{ id: string; createdOn: string }>;
@@ -15,6 +22,7 @@ const version = (id: string, createdOn: string): Version => ({
   createdOn,
 });
 
+/** @hime5 nimado-collect.versions.test.cases */
 const CASES: readonly Readonly<{
   title: string;
   versions: readonly Version[];

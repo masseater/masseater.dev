@@ -18,19 +18,25 @@ import type { Body, Entry, LifeRecallValue } from "#/shared/life-record/index.ts
 
 import { lifeRevisionList } from "./life-revisions.server.ts";
 
+/** @hime5 watashi-mcp.life-recall.server.recalled */
 const RECALLED = pipe(
   LIFE_RECORDS,
   Arr.filter((record) => record !== "event_kind" && record !== "metric_definition"),
 );
 
+/** @hime5 watashi-mcp.life-recall.server.recall-limit */
 const RECALL_LIMIT = 20;
 
+/** @hime5 watashi-mcp.life-recall.server.summary-length */
 const SUMMARY_LENGTH = 160;
 
+/** @hime5 watashi-mcp.life-recall.server.first */
 const FIRST = 0;
 
+/** @hime5 watashi-mcp.life-recall.server.ref */
 const REF = /^[a-z_]+:\d+$/u;
 
+/** @hime5 watashi-mcp.life-recall.server.blanks */
 const BLANKS = /\s+/gu;
 
 const summaryOf = (entry: Entry): string =>

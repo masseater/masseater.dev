@@ -6,6 +6,7 @@ import { LEVEL } from "./levels.ts";
 import { shaped } from "./shaping.ts";
 import { kept } from "./tone.ts";
 
+/** @hime5 ai-produced.keys-bus.organ */
 const ORGAN = {
   rumble: { kind: SVF.high, cutoff: 190, resonance: 0.7 },
   drive: { pre: 1.7, post: 0.66 },
@@ -14,18 +15,24 @@ const ORGAN = {
   chorus: { depth: 2.2, rate: 0.6, amount: 0.55 },
   duck: 0.35,
 } as const;
+
+/** @hime5 ai-produced.keys-bus.piano */
 const PIANO = {
   rumble: { kind: SVF.high, cutoff: 210, resonance: 0.7 },
   presence: { kind: "peak", hertz: 2500, gain: 2, resonance: 0.8 },
   chorus: { depth: 3, rate: 0.35, amount: 0.5, base: 12 },
   duck: 0.4,
 } as const;
+
+/** @hime5 ai-produced.keys-bus.pad */
 const PAD = {
   rumble: { kind: SVF.high, cutoff: 230, resonance: 0.7 },
   chorus: { depth: 4, rate: 0.22, amount: 0.7, base: 14 },
   width: { width: 1.15, monoBelow: 250 },
   duck: 0.72,
 } as const;
+
+/** @hime5 ai-produced.keys-bus.sends */
 const SENDS = [
   { from: "ORGAN", to: "PLATE SEND", gain: 0.2 },
   { from: "FM PIANO", to: "PLATE SEND", gain: 0.2 },
@@ -33,6 +40,8 @@ const SENDS = [
   { from: "ORGAN", to: "DELAY SEND", gain: 0.1 },
   { from: "FM PIANO", to: "DELAY SEND", gain: 0.16 },
 ] as const;
+
+/** @hime5 ai-produced.keys-bus.mixed */
 const MIXED = [
   { name: "ORGAN", level: LEVEL.organ },
   { name: "FM PIANO", level: LEVEL.keys },

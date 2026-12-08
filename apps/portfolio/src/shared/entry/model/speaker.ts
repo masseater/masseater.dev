@@ -1,5 +1,6 @@
 import { Schema } from "effect";
 
+/** @hime5 portfolio.speaker.speakers */
 export const speakers = {
   masseater: { name: "masseater", avatar: "/avatars/masseater.png", side: "end" },
   claude: { name: "Claude", avatar: "/avatars/claude.svg", side: "start" },

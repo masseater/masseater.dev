@@ -8,6 +8,7 @@ import type { Vowel } from "#/vowels.ts";
 import { Talk } from "./talk.ts";
 import type { Beat, Line } from "./talk.ts";
 
+/** @hime5 utsushimi.speech.speech */
 const SPEECH = {
   accentSpan: 0.34,
   linger: 0.5,
@@ -28,6 +29,7 @@ export interface Speech {
   readonly voice: Option.Option<Option.Option<Spoken>>;
 }
 
+/** @hime5 utsushimi.speech.quiet */
 export const QUIET: Speech = { accents: [], envelope: ZERO, voice: Option.none() };
 
 const loudnessOf = (beat: Beat, ratio: number): number => {
@@ -92,4 +94,5 @@ const hear = (line: Option.Option<Line>, elapsed: number): Heard =>
     }),
   );
 
+/** @hime5 utsushimi.speech.hearing */
 export const Hearing = { hear };

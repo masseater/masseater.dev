@@ -7,9 +7,16 @@ import { expect, test } from "vite-plus/test";
 
 import { logArchive } from "./log-archive.ts";
 
+/** @hime5 cloudflare-account.log-archive.test.app-name */
 const APP_NAME = "example";
+
+/** @hime5 cloudflare-account.log-archive.test.account-id */
 const ACCOUNT_ID = "0123456789abcdef0123456789abcdef";
+
+/** @hime5 cloudflare-account.log-archive.test.bucket-name */
 const BUCKET_NAME = `${APP_NAME}-worker-logs`;
+
+/** @hime5 cloudflare-account.log-archive.test.japan-bucket-name */
 const JAPAN_BUCKET_NAME = `${BUCKET_NAME}-japan`;
 
 const Declared = Schema.Struct({
@@ -27,8 +34,10 @@ const decodeLifecycle = (props: unknown): Option.Option<typeof Lifecycle.Type> =
 
 const decodeProps = Schema.decodeUnknownOption(Declared);
 
+/** @hime5 cloudflare-account.log-archive.test.unused-token */
 const UNUSED_TOKEN = Redacted.make("unused");
 
+/** @hime5 cloudflare-account.log-archive.test.environment */
 const ENVIRONMENT = Effect.succeed({
   type: "apiToken" as const,
   apiToken: UNUSED_TOKEN,
@@ -36,12 +45,15 @@ const ENVIRONMENT = Effect.succeed({
   source: { type: "env" as const },
 });
 
+/** @hime5 cloudflare-account.log-archive.test.archive */
 const archive = logArchive(APP_NAME).pipe(
   Effect.provideService(CloudflareEnvironment, ENVIRONMENT),
 );
 
+/** @hime5 cloudflare-account.log-archive.test.registered */
 const REGISTERED: Readonly<Record<string, never>> = {};
 
+/** @hime5 cloudflare-account.log-archive.test.no-providers */
 const NO_PROVIDERS = Layer.succeed(Providers, {
   kind: "ProviderCollection",
   get: (service: string) => REGISTERED[service],

@@ -20,25 +20,61 @@ export type SiteCard = Readonly<{
   ornament: Ornament;
 }>;
 
+/** @hime5 og-card.card.padding */
 const PADDING = 80;
+
+/** @hime5 og-card.card.frame-inset */
 const FRAME_INSET = 36;
+
+/** @hime5 og-card.card.frame-width */
 const FRAME_WIDTH = 6;
+
+/** @hime5 og-card.card.frame-span */
 const FRAME_SPAN = FRAME_INSET + FRAME_INSET;
+
+/** @hime5 og-card.card.name-size */
 const NAME_SIZE = 144;
+
+/** @hime5 og-card.card.description-size */
 const DESCRIPTION_SIZE = 44;
+
+/** @hime5 og-card.card.host-size */
 const HOST_SIZE = 28;
+
+/** @hime5 og-card.card.bars */
 const BARS = 44;
+
+/** @hime5 og-card.card.swell-rate */
 const SWELL_RATE = 0.47;
+
+/** @hime5 og-card.card.carrier-rate */
 const CARRIER_RATE = 0.13;
+
+/** @hime5 og-card.card.carrier-phase */
 const CARRIER_PHASE = 0.6;
+
+/** @hime5 og-card.card.bar-width */
 const BAR_WIDTH = 14;
+
+/** @hime5 og-card.card.bar-gap */
 const BAR_GAP = 12;
+
+/** @hime5 og-card.card.bar-max */
 const BAR_MAX = 132;
+
+/** @hime5 og-card.card.bar-min */
 const BAR_MIN = 12;
+
+/** @hime5 og-card.card.rule-thick */
 const RULE_THICK = 4;
+
+/** @hime5 og-card.card.rule-thin */
 const RULE_THIN = 1;
+
+/** @hime5 og-card.card.rule-gap */
 const RULE_GAP = 6;
 
+/** @hime5 og-card.card.families */
 const families = {
   sans: `${LATIN}, ${JAPANESE}`,
   serif: `${SERIF_LATIN}, ${SERIF_JAPANESE}`,
@@ -101,6 +137,7 @@ const frame = ({ ink }: SiteCard): ReactNode =>
     },
   });
 
+/** @hime5 og-card.card.ornaments */
 const ornaments = { bars, rule, frame } as const satisfies Record<
   Ornament,
   (card: SiteCard) => ReactNode

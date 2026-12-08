@@ -1,15 +1,27 @@
 import { Schema } from "effect";
 
+/** @hime5 sundries.slides-input.default-slide-limit */
 export const DEFAULT_SLIDE_LIMIT = 8;
+
+/** @hime5 sundries.slides-input.max-slide-limit */
 const MAX_SLIDE_LIMIT = 20;
+
+/** @hime5 sundries.slides-input.min-slide-limit */
 const MIN_SLIDE_LIMIT = 1;
 
+/** @hime5 sundries.slides-input.vector-id-bytes */
 const VECTOR_ID_BYTES = 64;
+
+/** @hime5 sundries.slides-input.page-suffix-bytes */
 const PAGE_SUFFIX_BYTES = 8;
+
+/** @hime5 sundries.slides-input.max-deck-bytes */
 const MAX_DECK_BYTES = VECTOR_ID_BYTES - PAGE_SUFFIX_BYTES;
 
+/** @hime5 sundries.slides-input.encoder */
 const encoder = new TextEncoder();
 
+/** @hime5 sundries.slides-input.fits-in-vector-id */
 const FitsInVectorId = Schema.makeFilter(
   (name: string) =>
     encoder.encode(name).length <= MAX_DECK_BYTES ||
@@ -20,6 +32,7 @@ const Deck = Schema.NonEmptyString.check(FitsInVectorId).annotate({
   description: "Such as gisou-ukeoi, from search_slides",
 });
 
+/** @hime5 sundries.slides-input.limit-range */
 const LimitRange = Schema.isBetween({ minimum: MIN_SLIDE_LIMIT, maximum: MAX_SLIDE_LIMIT });
 
 const Limit = Schema.Int.check(LimitRange).annotate({

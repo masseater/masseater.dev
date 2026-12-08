@@ -7,7 +7,10 @@ import type { Repository } from "#/api/index.ts";
 import type { CheckRun, FlowEvent, PullRequestHistory } from "#/pull-request-flow/flow.ts";
 import { millis } from "#/time.ts";
 
+/** @hime5 work-metrics.history.merge-subject */
 const MERGE_SUBJECT = /^Merge (?:branch|remote-tracking branch|pull request) /u;
+
+/** @hime5 work-metrics.history.queued */
 const QUEUED = new Set(["auto_merge_enabled", "auto_squash_enabled", "auto_rebase_enabled"]);
 
 const Committed = Schema.Struct({

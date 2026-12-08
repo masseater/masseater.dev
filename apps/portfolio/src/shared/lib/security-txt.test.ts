@@ -3,8 +3,10 @@ import { expect, test } from "vite-plus/test";
 
 import { securityTxt } from "./security-txt.ts";
 
+/** @hime5 portfolio.security-txt.test.canonical */
 const CANONICAL = "https://masseater.dev/.well-known/security.txt";
 
+/** @hime5 portfolio.security-txt.test.validity */
 const VALIDITY = { minimum: 15_552_000_000, maximum: 31_536_000_000 };
 
 const expiresIn = (lines: readonly string[], now: number): Option.Option<number> =>

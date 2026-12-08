@@ -7,14 +7,28 @@ import { memoryStore } from "#/api/index.test.support.ts";
 
 import { sweepQueues } from "./queue-sweep.ts";
 
+/** @hime5 repositories.queue-sweep.test.api */
 const API = "https://api.github.com";
+
+/** @hime5 repositories.queue-sweep.test.repository */
 const REPOSITORY = "/repos/masseater/site";
+
+/** @hime5 repositories.queue-sweep.test.not-found */
 const NOT_FOUND = 404;
+
+/** @hime5 repositories.queue-sweep.test.broken */
 const BROKEN = 500;
+
+/** @hime5 repositories.queue-sweep.test.token */
 const TOKEN = "obviously-fake-token";
+
+/** @hime5 repositories.queue-sweep.test.far-future */
 const FAR_FUTURE = Date.parse("2999-01-01T00:00:00Z");
+
+/** @hime5 repositories.queue-sweep.test.holder */
 const HOLDER = 7;
 
+/** @hime5 repositories.queue-sweep.test.network */
 const network = setupServer();
 
 beforeAll(() => {
@@ -29,6 +43,7 @@ afterAll(() => {
   network.close();
 });
 
+/** @hime5 repositories.queue-sweep.test.installation */
 const installation = Response.json({
   total_count: 1,
   repositories: [

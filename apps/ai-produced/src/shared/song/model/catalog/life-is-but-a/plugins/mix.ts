@@ -6,6 +6,7 @@ import { masterPass, returnPass } from "./mix/finish.ts";
 import { lifeOf } from "./mix/life.ts";
 import { melodyPass, rhythmPass } from "./mix/passes.ts";
 
+/** @hime5 ai-produced.life-is-but-a.plugins.mix.progress */
 const PROGRESS = {
   rhythm: 0.1,
   melody: 0.4,
@@ -45,4 +46,5 @@ const mixed = Effect.fn("life.mix")(function* mixed(request: MixRequest) {
   return masterPass(pass);
 });
 
+/** @hime5 ai-produced.life-is-but-a.plugins.mix.plugin */
 export const plugin: MixPlugin = { kind: "mix", mix: mixed };

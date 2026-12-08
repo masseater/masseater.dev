@@ -9,10 +9,13 @@ import {
 
 import { resetDatabase, provided } from "./d1.test.support.ts";
 
+/** @hime5 watashi-mcp.memory-handoff.test.writer */
 const writer = { actor: "test" };
 
+/** @hime5 watashi-mcp.memory-handoff.test.nda */
 const nda = { project: "案件", name: "kickoff", group: "grp-a" } as const;
 
+/** @hime5 watashi-mcp.memory-handoff.test.write-nda */
 const writeNda = Effect.gen(function* writesNda() {
   yield* resetDatabase;
   yield* writeMemory(writer)({
@@ -139,6 +142,7 @@ it.effect("finding は出典と asOf を、decision は asOf を求める", () =
   ),
 );
 
+/** @hime5 watashi-mcp.memory-handoff.test.seed-kinds */
 const seedKinds = Effect.gen(function* seedsKinds() {
   yield* resetDatabase;
   const base = { project: "調査", description: "d", content: "c" };

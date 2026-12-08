@@ -9,6 +9,7 @@ import { gradeOf } from "#/shared/inspection/index.ts";
 import type { Grade, Phase } from "#/shared/inspection/index.ts";
 import { Note } from "#/shared/ui/index.ts";
 
+/** @hime5 injection-bisect-demo.phase-notes.space */
 const SPACE = "　";
 
 const lineOf = ({ name, reason }: Unreadable): string => `${name}${SPACE}${reason}`;

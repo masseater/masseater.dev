@@ -1,5 +1,6 @@
 import { String as Str } from "effect";
 
+/** @hime5 kikite.filler.filler */
 const FILLER =
   /えーっと|えっと|えーと|えー|あのー|あの|うーん|うん|んー|なんだろう|なんだろ|そうですね|まあ|[、。,.!?！？…・〜ー\s]/gu;
 

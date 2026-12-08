@@ -13,16 +13,19 @@ import {
   requireAppPrefix,
 } from "./src/shared/config/index.ts";
 
+/** @hime5 telemetry-sink.alchemy.run.limiter */
 const LIMITER = Workers.RateLimit("LIMITER", {
   namespaceId: Math.abs(Hash.string(APP_NAME)),
   simple: { limit: LIMITS.requestsPerMinute, period: 60 },
 });
 
+/** @hime5 telemetry-sink.alchemy.run.otlp-limiter */
 const OTLP_LIMITER = Workers.RateLimit("OTLP_LIMITER", {
   namespaceId: Math.abs(Hash.string(`${APP_NAME}-otlp`)),
   simple: { limit: LIMITS.otlpPerMinute, period: 60 },
 });
 
+/** @hime5 telemetry-sink.alchemy.run.worker */
 const worker = Effect.gen(function* worker() {
   const BUCKET = yield* R2.Bucket("Batches", {
     name: `${PREFIX}batches`,

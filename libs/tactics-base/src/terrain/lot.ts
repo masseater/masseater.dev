@@ -19,11 +19,22 @@ export type Lot = Readonly<{
 
 export type Rule = (survey: Survey) => Option.Option<Lot>;
 
+/** @hime5 tactics-base.lot.plain */
 const PLAIN = { level: GROUND, district: "open", grove: false, spread: 1, jitter: 0 } as const;
+
+/** @hime5 tactics-base.lot.pier */
 const PIER = { length: 12, west: 2, east: 10 } as const;
+
+/** @hime5 tactics-base.lot.shore */
 const SHORE = { scale: 0.15, seed: 4.2, middle: 0.5, sway: 6 } as const;
+
+/** @hime5 tactics-base.lot.roads */
 const ROADS = { column: 12, rise: 10, clear: 3 } as const;
+
+/** @hime5 tactics-base.lot.apron */
 const APRON = { salt: { columns: 3, shift: 7, rows: 5, lift: 1 }, concrete: 0.7 } as const;
+
+/** @hime5 tactics-base.lot.harbour */
 const HARBOUR = {
   south: -15,
   west: -19,
@@ -35,6 +46,8 @@ const HARBOUR = {
   concrete: 0.5,
   stacks: 0.38,
 } as const;
+
+/** @hime5 tactics-base.lot.woods */
 const WOODS = { margin: 1, west: -19, south: -8 } as const;
 
 export const lot = (kind: TileKind, extra: Partial<Lot>): Lot => ({ ...PLAIN, kind, ...extra });
@@ -132,4 +145,5 @@ const isWoods = ({ spot, reach, bearing }: Survey): boolean => {
 
 const woods: Rule = (survey) => when(isWoods(survey), () => plain("grass"));
 
+/** @hime5 tactics-base.lot.core-rules */
 export const CORE_RULES: readonly Rule[] = [plaza, pier, sea, rail, roads, apron, harbour, woods];

@@ -4,8 +4,10 @@ import type { Html } from "effect/ui/html";
 import { SocialLinkList } from "#/features/site-nav/index.ts";
 import { site } from "#/shared/config/index.ts";
 
+/** @hime5 portfolio.site-footer.feed-label */
 const FEED_LABEL = "RSS";
 
+/** @hime5 portfolio.site-footer.feed-region */
 const FEED_REGION = "フィード";
 
 /** @stability experimental */

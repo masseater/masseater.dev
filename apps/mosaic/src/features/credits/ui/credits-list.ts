@@ -8,10 +8,16 @@ import { CreditItem } from "./credit-item.ts";
 /** @stability experimental */
 export type Entry = typeof Tile.Type;
 
+/** @hime5 mosaic.credits-list.collator */
 const collator = new Intl.Collator("ja-JP");
 
+/** @hime5 mosaic.credits-list.same */
 const SAME = 0;
+
+/** @hime5 mosaic.credits-list.artist */
 const ARTIST = 2;
+
+/** @hime5 mosaic.credits-list.name */
 const NAME = 1;
 
 const japanese = Order.make<string>((left, right) =>

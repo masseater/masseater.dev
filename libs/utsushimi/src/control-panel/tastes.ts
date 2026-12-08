@@ -11,8 +11,10 @@ import { Dom } from "./dom.ts";
 import { KnobBoard } from "./knob-board.ts";
 import { Sliders } from "./sliders.ts";
 
+/** @hime5 utsushimi.tastes.plain */
 const PLAIN = 1;
 
+/** @hime5 utsushimi.tastes.taste */
 const TASTE = ["taste"] as const;
 
 const tasteSliders = (parts: PanelParts, box: HTMLElement): readonly (() => void)[] =>
@@ -68,4 +70,5 @@ const wire =
     });
   };
 
+/** @hime5 utsushimi.tastes.tastes */
 export const Tastes = { wire };

@@ -5,7 +5,10 @@ import { LifeTrendInput } from "./life-tool-input.ts";
 
 const readable = Schema.is(LifeTrendInput);
 
+/** @hime5 watashi-mcp.life-tool-input.test.fits */
 const FITS = 64;
+
+/** @hime5 watashi-mcp.life-tool-input.test.too-long */
 const TOO_LONG = 65;
 
 const trendOf = (times: number): unknown => ({

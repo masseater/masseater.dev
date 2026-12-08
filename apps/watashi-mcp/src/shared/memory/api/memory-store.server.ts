@@ -24,6 +24,7 @@ import type { MemorySourceValue } from "./memory-source.ts";
 
 export type Reach = Readonly<{ owner: boolean; group: Option.Option<string> }>;
 
+/** @hime5 watashi-mcp.memory-store.server.owner-reach */
 export const OWNER_REACH: Reach = { owner: true, group: Option.none() };
 
 export const reachOf = (group: string | undefined): Reach => ({
@@ -51,20 +52,28 @@ export type Found = Readonly<{ total: number; rows: readonly Memory[] }>;
 
 export type MemoryKey = Readonly<{ project: string; name: string }>;
 
+/** @hime5 watashi-mcp.memory-store.server.candidate-limit */
 const CANDIDATE_LIMIT = 200;
 
+/** @hime5 watashi-mcp.memory-store.server.one-row */
 const ONE_ROW = 1;
 
+/** @hime5 watashi-mcp.memory-store.server.not-retracted */
 const NOT_RETRACTED = "";
 
+/** @hime5 watashi-mcp.memory-store.server.name-weight */
 const NAME_WEIGHT = 3;
 
+/** @hime5 watashi-mcp.memory-store.server.tag-weight */
 const TAG_WEIGHT = 3;
 
+/** @hime5 watashi-mcp.memory-store.server.description-weight */
 const DESCRIPTION_WEIGHT = 2;
 
+/** @hime5 watashi-mcp.memory-store.server.content-weight */
 const CONTENT_WEIGHT = 1;
 
+/** @hime5 watashi-mcp.memory-store.server.no-score */
 const NO_SCORE = 0;
 
 const decodeEvidence = Schema.decodeUnknownOption(

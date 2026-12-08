@@ -2,8 +2,10 @@ import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import type { Note } from "rpp-kit";
 
+/** @hime5 rpp-kit-demo.note-rects.min-width */
 const MIN_WIDTH = 0.05;
 
+/** @hime5 rpp-kit-demo.note-rects.row */
 const ROW = 1;
 
 /** @stability experimental */

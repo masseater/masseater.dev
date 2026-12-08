@@ -2,6 +2,7 @@ import { isSplitChoice } from "bench-summary/schema";
 
 import type { ModelResult, TaskResult } from "./summary.ts";
 
+/** @hime5 decision-bench.display-label.split-mark */
 export const SPLIT_MARK = "*";
 
 export const displayLabel = ({

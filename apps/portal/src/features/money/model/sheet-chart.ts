@@ -7,8 +7,10 @@ export type SheetSeries = Readonly<{
   stroke: string;
 }>;
 
+/** @hime5 portal.sheet-chart.no-stroke */
 const NO_STROKE = "none";
 
+/** @hime5 portal.sheet-chart.sheet-series */
 export const SHEET_SERIES: readonly SheetSeries[] = [
   { tone: "debt-excess", label: "債務超過", fill: "var(--card)", stroke: "var(--expense-strong)" },
   { tone: "net-assets", label: "純資産", fill: "var(--net-assets)", stroke: NO_STROKE },

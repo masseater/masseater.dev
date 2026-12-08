@@ -10,8 +10,13 @@ import { UNITY, stemsMixed } from "./core-stems.ts";
 import { split, coreToned } from "./core-tone.ts";
 import { MASTERING } from "./mastering.ts";
 
+/** @hime5 ai-produced.core.one */
 const ONE = 1;
+
+/** @hime5 ai-produced.core.silent */
 const SILENT = 0;
+
+/** @hime5 ai-produced.core.first */
 const FIRST = 0;
 
 const cleared = ({ buffers }: Core, frames: number): void => {
@@ -23,6 +28,7 @@ const cleared = ({ buffers }: Core, frames: number): void => {
 const clamped = (value: number): number =>
   Num.clamp(value, { minimum: -MASTERING.ceiling, maximum: MASTERING.ceiling });
 
+/** @hime5 ai-produced.core.fade */
 const FADE = {
   before: Math.round(MASTERING.fade.before * SAMPLE_RATE),
   length: Math.round(MASTERING.fade.length * SAMPLE_RATE),

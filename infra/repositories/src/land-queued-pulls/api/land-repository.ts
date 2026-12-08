@@ -12,6 +12,7 @@ import type { Scope, Target } from "./scope.ts";
 
 export type Landing = Readonly<{ token: string; target: Target; env: AppStoreEnv }>;
 
+/** @hime5 repositories.land-repository.nothing */
 const NOTHING: Outcome = { landed: [], waitUntil: Option.none() };
 
 const landIn = (scope: Scope): Effect.Effect<Outcome, GitHubRequestFailed> =>

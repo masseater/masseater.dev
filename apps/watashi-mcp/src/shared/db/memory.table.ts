@@ -3,10 +3,13 @@ import { integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core
 
 import { retractableColumns } from "./retractable.ts";
 
+/** @hime5 watashi-mcp.memory.table.memory-kinds */
 export const MEMORY_KINDS = ["note", "finding", "decision", "context"] as const;
 
+/** @hime5 watashi-mcp.memory.table.no-group */
 export const NO_GROUP = "";
 
+/** @hime5 watashi-mcp.memory.table.memory */
 export const memory = sqliteTable(
   "memory",
   {

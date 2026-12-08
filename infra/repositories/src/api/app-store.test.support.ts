@@ -4,6 +4,7 @@ import { Hex } from "effect/encoding";
 import type { BoundStatement } from "./app-store.ts";
 import type { AppStoreEnv } from "./index.ts";
 
+/** @hime5 repositories.app-store.test.support.key-bytes */
 const KEY_BYTES = 32;
 
 export type MemoryStore = Readonly<{
@@ -79,6 +80,7 @@ const sweeping = (rows: Rows, [from = "", to = ""]: readonly string[]): BoundSta
   },
 });
 
+/** @hime5 repositories.app-store.test.support.deletions */
 const DELETIONS: Readonly<
   Record<string, (rows: Rows, values: readonly string[]) => BoundStatement>
 > = {

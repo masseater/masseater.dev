@@ -13,6 +13,7 @@ import type { Services } from "#/services.ts";
 
 import { readStdin } from "./conversation-commands.ts";
 
+/** @hime5 watashi.hook-command.empty */
 const EMPTY = Effect.succeed("");
 
 const Cwd = Schema.String.pipe(Schema.withDecodingDefaultKey(EMPTY));
@@ -71,6 +72,7 @@ const stop = (
     yield* send(current, input);
   });
 
+/** @hime5 watashi.hook-command.stop-command */
 const stopCommand = Command.make("stop", {}, () =>
   Effect.gen(function* runStop() {
     const current = yield* settings;
@@ -84,7 +86,7 @@ const stopCommand = Command.make("stop", {}, () =>
   ),
 );
 
-/** @internal */
+/** @hime5 watashi.hook-command.hook-command @internal */
 export const hookCommand = Command.make("hook").pipe(
   Command.withDescription("Claude Code のフックとして動く"),
   Command.withSubcommands([stopCommand]),

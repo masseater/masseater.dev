@@ -16,13 +16,18 @@ import type { Skin } from "./skin.ts";
 
 export type Ground = Readonly<{ group: Group; flatten: (flat: boolean) => void }>;
 
+/** @hime5 tactics-base.ground.turn */
 const TURN = { salt: { columns: 3, shift: 1, rows: 5, lift: 2 }, steps: 6 } as const;
+
+/** @hime5 tactics-base.ground.tint */
 const TINT = {
   salt: { columns: 7, shift: 3, rows: 13, lift: 1 },
   base: 0.93,
   spread: 0.12,
   plain: 1,
 } as const;
+
+/** @hime5 tactics-base.ground.rim */
 const RIM = {
   outer: 900,
   land: 64,
@@ -33,6 +38,8 @@ const RIM = {
   woods: "#3f5f38",
   town: "#3e4149",
 } as const;
+
+/** @hime5 tactics-base.ground.still */
 const STILL = 0;
 
 const isTurned = (kind: TileKind): boolean => kind !== "concrete" && kind !== "pad";
@@ -95,6 +102,7 @@ const rimOf =
     return rim;
   };
 
+/** @hime5 tactics-base.ground.rims */
 const RIMS: readonly Rim[] = [
   {
     from: SECTOR.seaEnd,

@@ -17,7 +17,7 @@ const characterName = (slug: string): string =>
     Option.match({ onNone: () => slug, onSome: ({ name }) => name }),
   );
 
-/** @stability experimental */
+/** @hime5 mosaic.head.not-found-head @stability experimental */
 export const NOT_FOUND_HEAD: PageHead = { title: NOT_FOUND, description: GALLERY_DESCRIPTION };
 
 /** @stability experimental */
@@ -38,6 +38,7 @@ export const creditsHead = ({ params }: typeof CreditsRoute.Type): PageHead => (
   description: `${mosaicTitle(params.slug)} に使用したサムネイルの動画と作者の一覧`,
 });
 
+/** @hime5 mosaic.head.cover */
 const cover = pipe(
   Arr.head(CHARACTERS),
   Option.match({

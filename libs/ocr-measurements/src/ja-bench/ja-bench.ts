@@ -1,5 +1,6 @@
 import { Schema, Array as Arr, pipe } from "effect";
 
+/** @hime5 ocr-measurements.ja-bench.categories */
 export const CATEGORIES = [
   { id: "horizontal-mincho", label: "横書き（明朝）", source: "synthetic" },
   { id: "horizontal-gothic", label: "横書き（ゴシック）", source: "synthetic" },

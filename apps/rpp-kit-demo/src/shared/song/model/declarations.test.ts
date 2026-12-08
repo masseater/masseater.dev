@@ -3,12 +3,14 @@ import { mapRpp } from "rpp-kit";
 import { declarationPath } from "rpp-kit/vite";
 import { describe, expect, it } from "vite-plus/test";
 
+/** @hime5 rpp-kit-demo.declarations.test.sources */
 const SOURCES = import.meta.glob<string>("./*.rpp", {
   query: "?raw",
   import: "default",
   eager: true,
 });
 
+/** @hime5 rpp-kit-demo.declarations.test.declarations */
 const DECLARATIONS = import.meta.glob<string>("./*.d.rpp.ts", {
   query: "?raw",
   import: "default",

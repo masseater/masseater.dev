@@ -18,10 +18,13 @@ import { parse, stringify } from "yaml";
 
 import { Frontmatter } from "#/shared/entry/index.server.ts";
 
+/** @hime5 portfolio.standard-site-command.source-dir */
 const SOURCE_DIR = "content/slogs";
 
+/** @hime5 portfolio.standard-site-command.output-dir */
 const OUTPUT_DIR = "node_modules/.cache/standard-site/slogs";
 
+/** @hime5 portfolio.standard-site-command.frontmatter */
 const FRONTMATTER = /^---\n(?<yaml>[\s\S]*?)\n---\n(?<body>[\s\S]*)$/u;
 
 const BlogFrontmatter = Schema.Struct(Struct.omit(Frontmatter.fields, ["date", "updated"]));
@@ -87,6 +90,7 @@ const stage = (
     return true;
   });
 
+/** @hime5 portfolio.standard-site-command.program */
 const program = Effect.gen(function* stageBlogs() {
   const fileSystem = yield* FileSystem.FileSystem;
   yield* fileSystem.remove(OUTPUT_DIR, { recursive: true, force: true });

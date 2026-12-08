@@ -5,7 +5,10 @@ import { STEPS_PER_BAR, pitchClass } from "#/song/index.ts";
 import type { PlannedNote, Score, Span, Track } from "./score.ts";
 import { NONE, OCTAVE } from "./units.ts";
 
+/** @hime5 nembrook.sounding.melodic */
 export const MELODIC = ["Lead", "Counter"] as const satisfies readonly Track[];
+
+/** @hime5 nembrook.sounding.accompaniment */
 export const ACCOMPANIMENT = [
   "Pad",
   "Stab",
@@ -14,10 +17,19 @@ export const ACCOMPANIMENT = [
   "Run",
 ] as const satisfies readonly Track[];
 
+/** @hime5 nembrook.sounding.min-overlap */
 export const MIN_OVERLAP = 0.7;
+
+/** @hime5 nembrook.sounding.share */
 const SHARE = 0.8;
+
+/** @hime5 nembrook.sounding.end-trim */
 const END_TRIM = 0.01;
+
+/** @hime5 nembrook.sounding.semitone */
 const SEMITONE = 1;
+
+/** @hime5 nembrook.sounding.octave-shifts */
 const OCTAVE_SHIFTS = [-OCTAVE, NONE, OCTAVE] as const;
 
 export interface Sounding extends PlannedNote {

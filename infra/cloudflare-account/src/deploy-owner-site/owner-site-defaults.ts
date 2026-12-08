@@ -1,3 +1,4 @@
+/** @hime5 cloudflare-account.owner-site-defaults.owner-site-defaults */
 export const ownerSiteDefaults = {
   command: "vp build",
   outdir: "dist",

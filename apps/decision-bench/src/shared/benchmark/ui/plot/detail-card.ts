@@ -8,8 +8,10 @@ export type Detail = Readonly<{ title: string; rows: readonly DetailRow[] }>;
 
 export type CardSide = Readonly<{ horizontal: "left" | "right"; vertical: "top" | "bottom" }>;
 
+/** @hime5 decision-bench.detail-card.half */
 const HALF = 50;
 
+/** @hime5 decision-bench.detail-card.side-class */
 const SIDE_CLASS = { left: "left-0", right: "right-0", top: "top-0", bottom: "bottom-0" } as const;
 
 const horizontalAway = (across: number): CardSide["horizontal"] => {

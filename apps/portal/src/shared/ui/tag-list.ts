@@ -2,6 +2,7 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 portal.tag-list.label */
 const LABEL = "タグ";
 
 const Tag = <Msg>({

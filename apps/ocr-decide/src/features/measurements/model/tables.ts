@@ -16,6 +16,7 @@ export interface Table {
   readonly columns: readonly RunColumn[];
 }
 
+/** @hime5 ocr-decide.measurements.tables.overall */
 const OVERALL: Table = {
   id: "overall",
   title: COPY.overall,

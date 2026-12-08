@@ -2,11 +2,15 @@ import { Array as Arr, Option, pipe, Number as Numeric } from "effect";
 
 import { HALF, ONE, THREE, TWO, ZERO } from "./consts.ts";
 
+/** @hime5 utsushimi.num.smoother */
 const SMOOTHER = { six: 6, fifteen: 15, ten: 10 };
+
+/** @hime5 utsushimi.num.round */
 const ROUND = { hundredths: 100, thousandths: 1000 };
 
 export type Knot = readonly [number, number];
 
+/** @hime5 utsushimi.num.no-knot */
 const NO_KNOT: Knot = [ZERO, ZERO];
 
 const clamp = (value: number, low: number, high: number): number =>
@@ -60,4 +64,5 @@ const round2 = (value: number): number => Math.round(value * ROUND.hundredths) /
 
 const round3 = (value: number): number => Math.round(value * ROUND.thousandths) / ROUND.thousandths;
 
+/** @hime5 utsushimi.num.num */
 export const Num = { clamp, lerp, sstep, smoother, knots, signOf, mid, round2, round3 };

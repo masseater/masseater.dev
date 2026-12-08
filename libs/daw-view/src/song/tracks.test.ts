@@ -4,6 +4,7 @@ import { describe, expect, it } from "vite-plus/test";
 import type { NoteEvent, Structure } from "./song.ts";
 import { RULER_HEIGHT, eventsBetween, sessionOf } from "./tracks.ts";
 
+/** @hime5 daw-view.tracks.test.structure */
 const STRUCTURE: Structure = {
   tempo: 120,
   swing: 0.5,
@@ -17,8 +18,10 @@ const STRUCTURE: Structure = {
   ],
 };
 
+/** @hime5 daw-view.tracks.test.placed */
 const placed = { duration: 0.5, gain: 1, offset: 0, reversed: false } as const;
 
+/** @hime5 daw-view.tracks.test.events */
 const EVENTS: readonly NoteEvent[] = [
   { ...placed, kind: "note", track: "EXTRA", sample: "bell", start: 3, pitch: 72, glide: [] },
   { ...placed, kind: "note", track: "BASS", sample: "sub", start: 2, pitch: 36, glide: [] },
@@ -27,8 +30,10 @@ const EVENTS: readonly NoteEvent[] = [
   { ...placed, kind: "hit", track: "DRUMS", sample: "hat", start: 0.25 },
 ];
 
+/** @hime5 daw-view.tracks.test.window */
 const WINDOW = { from: 1.2, to: 1.3 } as const;
 
+/** @hime5 daw-view.tracks.test.session */
 const session = sessionOf(STRUCTURE)({ events: EVENTS, automation: [], roots: [] });
 
 describe("a session", () => {

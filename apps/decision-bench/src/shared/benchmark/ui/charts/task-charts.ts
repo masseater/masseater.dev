@@ -11,6 +11,7 @@ import { COST_AXIS, LATENCY_AXIS } from "./scatter-points.ts";
 import { ScoreScatter } from "./score-scatter.ts";
 import { skillRows } from "./skill-rows.ts";
 
+/** @hime5 decision-bench.task-charts.skill-title */
 const SKILL_TITLE = "skill";
 
 /** @stability experimental */

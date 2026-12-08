@@ -15,8 +15,13 @@ import {
   zoomAround,
 } from "./camera.ts";
 
+/** @hime5 mosaic.scene.focus-tile-pixels */
 const FOCUS_TILE_PIXELS = 160;
+
+/** @hime5 mosaic.scene.double-tap-zoom */
 const DOUBLE_TAP_ZOOM = 3;
+
+/** @hime5 mosaic.scene.empty */
 const EMPTY = -1;
 
 export type Motion =
@@ -46,7 +51,10 @@ export interface Scene {
 
 export type Step = (scene: Scene) => Scene;
 
+/** @hime5 mosaic.scene.still */
 export const STILL: Motion = { status: "still" };
+
+/** @hime5 mosaic.scene.no-gesture */
 export const NO_GESTURE: Gesture = { status: "none" };
 
 const fitOf = (scene: Scene): number => fitScale({ viewport: scene.viewport, grid: scene.grid });

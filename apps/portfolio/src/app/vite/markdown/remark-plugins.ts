@@ -6,6 +6,7 @@ import { remarkFigure } from "./remark-figure.ts";
 import { remarkImageSizes } from "./remark-image-sizes.ts";
 import { remarkYouTube } from "./remark-youtube.ts";
 
+/** @hime5 portfolio.remark-plugins.remark-site-plugins */
 export const remarkSitePlugins: PluggableList = [
   remarkDirective,
   remarkYouTube,

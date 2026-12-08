@@ -11,11 +11,22 @@ import type { LogItem } from "#/unleash-gremlins/observation-log.ts";
 import { findingsOfObservations } from "#/unleash-gremlins/observation.ts";
 import type { Surface } from "#/unleash-gremlins/observation.ts";
 
+/** @hime5 monkey-test.unleash-page.load-timeout-seconds */
 const LOAD_TIMEOUT_SECONDS = 30;
+
+/** @hime5 monkey-test.unleash-page.settle-seconds */
 const SETTLE_SECONDS = 2;
+
+/** @hime5 monkey-test.unleash-page.chunks */
 const CHUNKS = 4;
+
+/** @hime5 monkey-test.unleash-page.actions-per-chunk */
 const ACTIONS_PER_CHUNK = 100;
+
+/** @hime5 monkey-test.unleash-page.bad-status */
 const BAD_STATUS = 400;
+
+/** @hime5 monkey-test.unleash-page.horde-timeout-seconds */
 const HORDE_TIMEOUT_SECONDS = 120;
 
 const Links = Schema.Array(Schema.String);

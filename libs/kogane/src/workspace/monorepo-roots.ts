@@ -1,6 +1,9 @@
 import { Array as Arr, Effect, FileSystem, Option, Path, pipe } from "effect";
 
+/** @hime5 kogane.monorepo-roots.workspace-file */
 const WORKSPACE_FILE = "pnpm-workspace.yaml";
+
+/** @hime5 kogane.monorepo-roots.read-concurrency */
 const READ_CONCURRENCY = 16;
 
 const isRoot = Effect.fn("isRoot")(function* isRoot(directory: string) {

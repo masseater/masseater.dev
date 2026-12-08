@@ -7,8 +7,10 @@ import { AppRoute } from "#/shared/routes/index.ts";
 import { VIDEO_KINDS, VIDEO_KIND_LABEL } from "#/shared/video/index.ts";
 import type { VideoKind } from "#/shared/video/index.ts";
 
+/** @hime5 med-db.kind-filter.all */
 const ALL = "すべて";
 
+/** @hime5 med-db.kind-filter.label */
 const LABEL = "種類";
 
 type Chip = Readonly<{ kind: Option.Option<VideoKind>; label: string; selected: boolean }>;

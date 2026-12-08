@@ -7,7 +7,7 @@ import { AppRoute, site } from "#/shared/config/index.ts";
 import { categories, entries } from "#/shared/entry/index.ts";
 import { techniqueList } from "#/shared/technique/index.ts";
 
-/** @stability experimental */
+/** @hime5 portfolio.site-options.site @stability experimental */
 export const SITE: Site = {
   name: site.name,
   lang: "ja",
@@ -15,16 +15,16 @@ export const SITE: Site = {
   colorScheme: "light",
 };
 
-/** @stability experimental */
+/** @hime5 portfolio.site-options.visibility @stability experimental */
 export const VISIBILITY: Visibility = { origin: site.url, image: site.ogImage.path, indexed: true };
 
-/** @stability experimental */
+/** @hime5 portfolio.site-options.not-found-head @stability experimental */
 export const NOT_FOUND_HEAD: PageHead = {
   title: "Not Found",
   description: "このアドレスにはページがない。",
 };
 
-/** @stability experimental */
+/** @hime5 portfolio.site-options.csp @stability experimental */
 export const CSP: PageSources = {
   style: [BACKDROP_STYLE_HASH, "https://fonts.googleapis.com"],
   font: ["https://fonts.gstatic.com"],
@@ -32,7 +32,7 @@ export const CSP: PageSources = {
   worker: ["blob:"],
 };
 
-/** @stability experimental */
+/** @hime5 portfolio.site-options.prerender @stability experimental */
 export const PRERENDER: readonly string[] = [
   AppRoute.print(AppRoute.Home()),
   AppRoute.print(AppRoute.Projects({ search: {} })),

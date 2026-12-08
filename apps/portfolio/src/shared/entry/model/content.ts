@@ -3,7 +3,10 @@ import { String as Str, pipe } from "effect";
 import { categoryDirectory } from "./category.ts";
 import type { Entry } from "./entry.ts";
 
+/** @hime5 portfolio.content.content-root */
 const CONTENT_ROOT = "/content/";
+
+/** @hime5 portfolio.content.extension */
 const EXTENSION = ".md";
 
 export const contentPath = ({

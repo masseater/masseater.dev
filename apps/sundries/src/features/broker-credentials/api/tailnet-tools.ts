@@ -6,8 +6,10 @@ import { Effect, Schema } from "effect";
 
 import { brokerFailed, runTool } from "#/shared/api/index.ts";
 
+/** @hime5 sundries.tailnet-tools.one-join */
 const ONE_JOIN = 1;
 
+/** @hime5 sundries.tailnet-tools.description */
 const DESCRIPTION =
   "Return short-lived credentials to SSH into the owner's Windows PC over the tailnet.";
 
@@ -18,8 +20,10 @@ const TailnetInput = Schema.Struct({
   }),
 });
 
+/** @hime5 sundries.tailnet-tools.input-schema */
 const INPUT_SCHEMA = toolSchemaOf(TailnetInput);
 
+/** @hime5 sundries.tailnet-tools.output-schema */
 const OUTPUT_SCHEMA = toolSchemaOf(
   Schema.Struct({
     clientId: Schema.String,

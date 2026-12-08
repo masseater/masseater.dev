@@ -19,8 +19,10 @@ export type Handler<Services> = (
   principal: Principal,
 ) => Effect.Effect<Response, never, Services>;
 
+/** @hime5 watashi-mcp.access.server.owner */
 const OWNER: Principal = { via: "owner" };
 
+/** @hime5 watashi-mcp.access.server.service */
 const SERVICE: Principal = { via: "service" };
 
 const principalOf = (claims: Readonly<Record<string, unknown>>): Principal =>

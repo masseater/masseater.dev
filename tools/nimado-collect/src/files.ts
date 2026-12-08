@@ -1,5 +1,6 @@
 import { Effect, FileSystem, Option, Path, Schema } from "effect";
 
+/** @hime5 nimado-collect.files.unfinished */
 const UNFINISHED = ".tmp";
 
 /** @internal */

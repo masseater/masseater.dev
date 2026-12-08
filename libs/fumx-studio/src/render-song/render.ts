@@ -13,7 +13,10 @@ import { pluggedMix } from "./plugged.ts";
 import { busStem, trackStem } from "./stems.ts";
 import { Unplayable } from "./unplayable.ts";
 
+/** @hime5 fumx-studio.render.tail-seconds */
 const TAIL_SECONDS = 2;
+
+/** @hime5 fumx-studio.render.unplayed */
 const UNPLAYED = ["slices", "edits", "automations", "ducks", "controls"] as const;
 
 const declared = (items: readonly unknown[]): boolean => Arr.isReadonlyArrayNonEmpty(items);

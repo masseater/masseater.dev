@@ -2,6 +2,7 @@ import { Effect, Option, Record as Rec, pipe } from "effect";
 
 import { HARNESS_SEED, seededDraw } from "#/seeded.test.support.ts";
 
+/** @hime5 utsushimi.port.test.support.started */
 const STARTED = "started";
 
 interface Viewer {
@@ -30,6 +31,7 @@ const start = (viewer: Viewer): Effect.Effect<string> =>
     }),
   );
 
+/** @hime5 utsushimi.port.test.support.viewers */
 const viewers = import.meta.glob<Viewer>("/src/viewer.ts", { eager: true });
 
 pipe(

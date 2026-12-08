@@ -7,8 +7,10 @@ import { Array as Arr, Context, Effect, pipe } from "effect";
 import { meanOf, piecesOf } from "./trait-vector.ts";
 import type { Vector } from "./trait-vector.ts";
 
+/** @hime5 watashi-mcp.trait-embed.server.embedding-model */
 const EMBEDDING_MODEL = "@cf/pfnet/plamo-embedding-1b";
 
+/** @hime5 watashi-mcp.trait-embed.server.embed-batch */
 const EMBED_BATCH = 32;
 
 const fail = failedAt("workers ai");

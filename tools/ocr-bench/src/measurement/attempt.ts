@@ -9,6 +9,7 @@ export interface Timed<Value> {
   readonly attempt: Attempt<Value>;
 }
 
+/** @hime5 ocr-bench.attempt.nothing */
 const NOTHING = 0;
 
 export const timed = <Value, Failure extends Readonly<{ reason: string }>, Requirements>(

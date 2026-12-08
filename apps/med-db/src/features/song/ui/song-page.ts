@@ -11,7 +11,10 @@ import { SongFacts } from "./song-facts.ts";
 import { SongHeader } from "./song-header.ts";
 import { AdjacentSongs, LayeredSongs } from "./song-neighbors.ts";
 
+/** @hime5 med-db.song-page.direct */
 const DIRECT = "この曲が使われたメドレー";
+
+/** @hime5 med-db.song-page.indirect */
 const INDIRECT = "引用を経由して使ったメドレー";
 
 type UsedAt = Readonly<{ position: number; startSec: number | null }>;

@@ -4,6 +4,7 @@ import { Command, Flag } from "effect/cli";
 
 import { arrangeFrom, requirePassing, writeRender } from "#/render-medley/index.server.ts";
 
+/** @hime5 nembrook.render-medley-command.command */
 const command = Command.make(
   "render-medley",
   {

@@ -20,5 +20,5 @@ const begin =
       }
     });
 
-/** @internal */
+/** @hime5 utsushimi.starts.starts @internal */
 export const Starts = { begin };

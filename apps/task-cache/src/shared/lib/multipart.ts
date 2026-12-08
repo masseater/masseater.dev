@@ -14,6 +14,7 @@ interface Collected {
   failed: boolean;
 }
 
+/** @hime5 task-cache.multipart.content-type */
 const CONTENT_TYPE = "content-type";
 
 const collect = (contentType: string, body: Uint8Array): Collected => {

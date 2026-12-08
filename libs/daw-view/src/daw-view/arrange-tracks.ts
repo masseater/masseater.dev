@@ -13,17 +13,40 @@ import {
   levelOf,
 } from "#/song/index.ts";
 
+/** @hime5 daw-view.arrange-tracks.clip */
 const CLIP = { inset: 2, gap: 1, title: 10, titled: 30, body: 0.14, head: 0.34 } as const;
+
+/** @hime5 daw-view.arrange-tracks.name */
 const NAME = { least: 30, font: 8, pad: 3, nudge: 0.5 } as const;
+
+/** @hime5 daw-view.arrange-tracks.note */
 const NOTE = { least: 1.5, most: 3, hit: 2, lift: 5, ghost: 1.5, rowGap: 0.6 } as const;
+
+/** @hime5 daw-view.arrange-tracks.gain */
 const GAIN = { floor: 0.5, range: 0.5 } as const;
+
+/** @hime5 daw-view.arrange-tracks.tight */
 const TIGHT = 40;
+
+/** @hime5 daw-view.arrange-tracks.body-trim */
 const BODY_TRIM = 5;
+
+/** @hime5 daw-view.arrange-tracks.curve */
 const CURVE = { inset: 4, stroke: 1.25, fill: 0.12, base: 2 } as const;
+
+/** @hime5 daw-view.arrange-tracks.none */
 const NONE = 0;
+
+/** @hime5 daw-view.arrange-tracks.one */
 const ONE = 1;
+
+/** @hime5 daw-view.arrange-tracks.two */
 const TWO = 2;
+
+/** @hime5 daw-view.arrange-tracks.opaque */
 const OPAQUE = 1;
+
+/** @hime5 daw-view.arrange-tracks.hairline */
 const HAIRLINE = 1;
 
 interface Row {

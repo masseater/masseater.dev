@@ -14,11 +14,16 @@ export type Timing = Readonly<{
   now: number;
 }>;
 
+/** @hime5 repositories.batch.settle */
 export const SETTLE = Duration.toMillis(Duration.fromInputUnsafe("3 minutes"));
 
+/** @hime5 repositories.batch.never */
 const NEVER = 0;
+
+/** @hime5 repositories.batch.blocked */
 const BLOCKED = "BLOCKED";
 
+/** @hime5 repositories.batch.idle */
 const IDLE: Plan = { status: "idle" };
 
 const epochOf = (text: string): number =>

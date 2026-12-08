@@ -7,15 +7,20 @@ import { Array as Arr, Boolean as Bool, Effect, Match, Option, pipe } from "effe
 import { InvalidRecord } from "#/shared/api/index.ts";
 import { query } from "#/shared/db/index.server.ts";
 import type { Build } from "#/shared/db/index.server.ts";
-import { decide, normalized } from "#/shared/ledger/model/categories.ts";
-import type { Category, Decision, Rule } from "#/shared/ledger/model/categories.ts";
+import { CATEGORY_CHOICE, decide, normalized } from "#/shared/ledger/model/categories.ts";
+import type {
+  Category,
+  CategoryChoiceValue,
+  Decision,
+  Rule,
+} from "#/shared/ledger/model/categories.ts";
 
 import { runAll } from "./database.server.ts";
 import { categoryRules, transactions } from "./ledger.table.ts";
 
 export type CategoryChoice = Readonly<{
   transactionId: number;
-  category: Category | "auto";
+  category: CategoryChoiceValue;
   label: Option.Option<string>;
 }>;
 
@@ -31,10 +36,13 @@ type Choice = Partial<typeof transactions.$inferInsert>;
 
 type Change = Readonly<{ id: number; decision: Decision }>;
 
+/** @hime5 watashi-mcp.category-store.server.ids-per-update */
 const IDS_PER_UPDATE = 90;
 
+/** @hime5 watashi-mcp.category-store.server.key-separator */
 const KEY_SEPARATOR = "\u0000";
 
+/** @hime5 watashi-mcp.category-store.server.user-rules */
 export const userRules = query((db) =>
   db
     .select({
@@ -94,9 +102,9 @@ const updatesOf =
       ),
     );
 
-const choiceOf = (category: Category | "auto", label: Option.Option<string>): Choice =>
+const choiceOf = (category: CategoryChoiceValue, label: Option.Option<string>): Choice =>
   Match.value(category).pipe(
-    Match.when("auto", () => ({ manual: false })),
+    Match.when(CATEGORY_CHOICE.auto, () => ({ manual: false })),
     Match.orElse((chosen) => ({ category: chosen, label: Option.getOrNull(label), manual: true })),
   );
 
@@ -111,6 +119,7 @@ const existing = (
     Effect.mapError(() => InvalidRecord.make({ message })),
   );
 
+/** @hime5 watashi-mcp.category-store.server.every-row */
 const EVERY_ROW = "%";
 
 const containing = (text: string): SQL => {

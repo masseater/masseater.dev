@@ -6,8 +6,10 @@ import type { MoneyImport } from "#/shared/ledger/index.ts";
 
 import { importEntries, unmatchedIn } from "./import-store.server.ts";
 
+/** @hime5 watashi-mcp.ledger-writes.server.default-header-row */
 const DEFAULT_HEADER_ROW = 1;
 
+/** @hime5 watashi-mcp.ledger-writes.server.default-source */
 const DEFAULT_SOURCE = "csv";
 
 /** @internal */

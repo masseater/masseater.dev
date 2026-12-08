@@ -1,11 +1,24 @@
 import { SAMPLE_RATE } from "@masseater.dev/fumx-studio/dsp";
 
+/** @hime5 ai-produced.coefficients.one */
 const ONE = 1;
+
+/** @hime5 ai-produced.coefficients.two */
 const TWO = 2;
+
+/** @hime5 ai-produced.coefficients.ten */
 const TEN = 10;
+
+/** @hime5 ai-produced.coefficients.shelf-step */
 const SHELF_STEP = 40;
+
+/** @hime5 ai-produced.coefficients.denormal */
 const DENORMAL = 1e-25;
+
+/** @hime5 ai-produced.coefficients.silent */
 const SILENT = 0;
+
+/** @hime5 ai-produced.coefficients.first */
 const FIRST = 0;
 
 export type Coefficients = readonly [b0: number, b1: number, b2: number, a1: number, a2: number];
@@ -39,6 +52,7 @@ const highShelf = ({ cosine, sine, amplitude, resonance }: Angle): Raw => {
   ];
 };
 
+/** @hime5 ai-produced.coefficients.designs */
 const DESIGNS: Readonly<Record<Kind, (angle: Angle) => Raw>> = {
   lp: ({ cosine, alpha }) => [
     (ONE - cosine) / TWO,

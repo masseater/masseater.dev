@@ -10,7 +10,10 @@ import { Dom } from "./dom.ts";
 import { KnobBoard } from "./knob-board.ts";
 import type { SectionState } from "./sections.ts";
 
+/** @hime5 utsushimi.rig-sections.phys-keys */
 const PHYS_KEYS = ["gain", "stiffness", "damping"] as const satisfies readonly PhysKnob[];
+
+/** @hime5 utsushimi.rig-sections.eye-keys */
 const EYE_KEYS = Rec.keys(EYE_TUNE_TABLE);
 
 const physRows = (parts: PanelParts, root: HTMLElement, phys: Phys): (() => void) => {
@@ -94,4 +97,5 @@ const wire =
     eyeSection(parts, sections);
   };
 
+/** @hime5 utsushimi.rig-sections.rig-sections */
 export const RigSections = { wire };

@@ -6,7 +6,10 @@ import type { ExploreMessage, ExploreModel, Markup } from "#/explore/messages.ts
 import { SongOptions } from "#/song/index.ts";
 import type { Song } from "#/song/index.ts";
 
+/** @hime5 nembrook.filters.names */
 const NAMES = { stack: "重ねる", join: "つなぐ" } as const;
+
+/** @hime5 nembrook.filters.copy */
 const COPY = {
   kinds: "候補の種類",
   hot: "熱い所どうし",

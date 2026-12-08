@@ -9,6 +9,7 @@ import { memoPages } from "./memo-pages.ts";
 import { PortalShell } from "./shell/portal-shell.ts";
 import { toolPages } from "./tool-pages.ts";
 
+/** @hime5 portal.app.site */
 const SITE = {
   name: SITE_NAME,
   lang: "ja",
@@ -16,7 +17,7 @@ const SITE = {
   colorScheme: "light dark",
 } as const;
 
-/** @stability experimental */
+/** @hime5 portal.app.app @stability experimental */
 export const app = pages(AppRoute, {
   shell: PortalShell,
   pages: { ...toolPages, ...memoPages, ...lifePages },

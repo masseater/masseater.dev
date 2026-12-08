@@ -5,11 +5,22 @@ import { STATUS } from "#/shared/lib/responses.ts";
 
 import { FLOODED, anonymous, keyed, memoryBucket, served } from "./routes.test.support.ts";
 
+/** @hime5 telemetry-sink.routes.test.stored */
 const STORED = "batches/2026-12-02/session_1/3.json.gz";
+
+/** @hime5 telemetry-sink.routes.test.body */
 const BODY = "gzipped";
+
+/** @hime5 telemetry-sink.routes.test.spans */
 const SPANS = '{"resourceSpans":[]}';
+
+/** @hime5 telemetry-sink.routes.test.logs */
 const LOGS = '{"resourceLogs":[]}';
+
+/** @hime5 telemetry-sink.routes.test.metrics */
 const METRICS = '{"resourceMetrics":[]}';
+
+/** @hime5 telemetry-sink.routes.test.digest */
 const DIGEST = /[0-9a-f]{64}/u;
 const withoutId = (key: string): string => Str.replace(DIGEST, "ID")(key);
 

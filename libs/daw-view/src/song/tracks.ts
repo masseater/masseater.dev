@@ -8,15 +8,31 @@ import type { Bars, Clip, SampleCount } from "./clips.ts";
 import { nameHue } from "./color.ts";
 import type { Automation, Note, NoteEvent, Structure, Take, TrackStyle } from "./song.ts";
 
+/** @hime5 daw-view.tracks.none */
 const NONE = 0;
+
+/** @hime5 daw-view.tracks.one */
 const ONE = 1;
+
+/** @hime5 daw-view.tracks.half */
 const HALF = 2;
+
+/** @hime5 daw-view.tracks.silent */
 const SILENT = 1e-9;
+
+/** @hime5 daw-view.tracks.lane-height */
 const LANE_HEIGHT = 26;
+
+/** @hime5 daw-view.tracks.quiet */
 const QUIET = 0.28;
+
+/** @hime5 daw-view.tracks.note-track */
 const NOTE_TRACK = { base: 14, perSemitone: 1.15, least: 34, most: 52 } as const;
+
+/** @hime5 daw-view.tracks.hit-track */
 const HIT_TRACK = { base: 12, perRow: 2.6, least: 24, most: 68 } as const;
 
+/** @hime5 daw-view.tracks.ruler-height */
 export const RULER_HEIGHT = 46;
 
 export interface Track extends TrackStyle {

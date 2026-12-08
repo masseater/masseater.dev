@@ -11,11 +11,22 @@ import { TARGETS } from "./targets.test.support.ts";
 import { NoiseText, noiseKey, recordedNoise } from "./threshold.test.support.ts";
 import type { Noise } from "./threshold.test.support.ts";
 
+/** @hime5 utsushimi.noise.test.noise-file */
 const NOISE_FILE = "src/compare-upstream/noise.json";
+
+/** @hime5 utsushimi.noise.test.recording */
 const RECORDING = import.meta.env["VITE_RECORD_NOISE"] === "1";
+
+/** @hime5 utsushimi.noise.test.timeout-ms */
 const TIMEOUT_MS = 300_000;
+
+/** @hime5 utsushimi.noise.test.record-timeout-ms */
 const RECORD_TIMEOUT_MS = 5_400_000;
+
+/** @hime5 utsushimi.noise.test.guarded-poses */
 const GUARDED_POSES = 3;
+
+/** @hime5 utsushimi.noise.test.sequential */
 const SEQUENTIAL = 1;
 
 const measure = Effect.fn("measure")(function* measure(target: Target) {

@@ -12,8 +12,10 @@ import { PhaseNotes } from "./phase-notes.ts";
 
 type Answered = Extract<Answer, Readonly<{ status: "answered" }>>;
 
+/** @hime5 injection-bisect-demo.run-summary.nothing */
 const NOTHING = 0;
 
+/** @hime5 injection-bisect-demo.run-summary.outcome-label */
 const OUTCOME_LABEL = {
   clean: COPY.clean,
   injected: COPY.injected,

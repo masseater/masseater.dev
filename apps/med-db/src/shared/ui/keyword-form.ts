@@ -2,10 +2,13 @@ import type { HtmlElement, VoidHtmlElement } from "@masseater.dev/effect-ui";
 import { buttonVariants } from "@r_masseater/react-ui/button-variants";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 med-db.keyword-form.submit */
 const SUBMIT = "検索";
 
+/** @hime5 med-db.keyword-form.name */
 const NAME = "keyword";
 
+/** @hime5 med-db.keyword-form.input */
 const INPUT =
   "border-input bg-muted selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground dark:bg-input/30 focus-visible:border-ring focus-visible:ring-ring/50 h-10 w-full min-w-0 rounded-full border px-4 py-1 text-base shadow-xs outline-hidden transition-colors focus-visible:ring-3 md:text-sm";
 

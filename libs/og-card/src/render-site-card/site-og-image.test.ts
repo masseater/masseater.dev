@@ -6,11 +6,22 @@ import type { Ornament, SiteCard } from "#/render-site-card/card.ts";
 
 import { renderSiteCard } from "./site-og-image.ts";
 
+/** @hime5 og-card.site-og-image.test.signature-start */
 const SIGNATURE_START = 1;
+
+/** @hime5 og-card.site-og-image.test.signature-end */
 const SIGNATURE_END = 4;
+
+/** @hime5 og-card.site-og-image.test.width-offset */
 const WIDTH_OFFSET = 16;
+
+/** @hime5 og-card.site-og-image.test.height-offset */
 const HEIGHT_OFFSET = 20;
+
+/** @hime5 og-card.site-og-image.test.width */
 const WIDTH = 1200;
+
+/** @hime5 og-card.site-og-image.test.height */
 const HEIGHT = 630;
 
 const readFile = (path: string): Promise<Uint8Array> =>

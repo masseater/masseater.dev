@@ -1,5 +1,6 @@
 import { PRODUCT_NAME } from "@r_masseater/injection-bisect";
 
+/** @hime5 injection-bisect-demo.config.copy.copy */
 export const COPY = {
   title: PRODUCT_NAME,
   description:

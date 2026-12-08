@@ -10,12 +10,16 @@ import {
 } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
+/** @hime5 npm-publish.missing-names.libs */
 const LIBS = "../../libs";
 
+/** @hime5 npm-publish.missing-names.registry */
 export const REGISTRY = "https://registry.npmjs.org/";
 
+/** @hime5 npm-publish.missing-names.success */
 const SUCCESS = 0;
 
+/** @hime5 npm-publish.missing-names.kept-fields */
 const KEPT_FIELDS: readonly string[] = ["license", "repository", "homepage", "bugs"];
 
 const Native = Schema.Struct({ targets: Schema.Array(Schema.String) });

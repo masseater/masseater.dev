@@ -4,11 +4,22 @@ import type { Core } from "./core-state.ts";
 import { positionOf } from "./core-state.ts";
 import { MASTERING } from "./mastering.ts";
 
+/** @hime5 ai-produced.core-drums.one */
 const ONE = 1;
+
+/** @hime5 ai-produced.core-drums.half */
 const HALF = 0.5;
+
+/** @hime5 ai-produced.core-drums.side-share */
 const SIDE_SHARE = 0.7;
+
+/** @hime5 ai-produced.core-drums.silent */
 const SILENT = 0;
+
+/** @hime5 ai-produced.core-drums.first */
 const FIRST = 0;
+
+/** @hime5 ai-produced.core-drums.at */
 const AT = { envelope: 0, highPass: 1 } as const;
 
 export interface Knee {

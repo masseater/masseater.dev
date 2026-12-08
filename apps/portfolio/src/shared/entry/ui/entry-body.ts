@@ -7,6 +7,7 @@ import { Figure } from "./figure.ts";
 import { Speech } from "./speech.ts";
 import { YouTube } from "./you-tube.ts";
 
+/** @hime5 portfolio.entry-body.components */
 const components = { ...markdownViews, Figure, Speech, YouTube };
 
 /** @stability experimental */

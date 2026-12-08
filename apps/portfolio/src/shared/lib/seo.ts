@@ -16,7 +16,7 @@ export type Image = Readonly<{ path: string; alt: string }>;
 /** @stability experimental */
 export const absoluteUrl = (path: string): string => new URL(path, site.url).href;
 
-/** @stability experimental */
+/** @hime5 portfolio.seo.default-image @stability experimental */
 export const defaultImage: Image = { path: site.ogImage.path, alt: site.name };
 
 /** @stability experimental */
@@ -74,8 +74,8 @@ export const seo = ({
 /** @stability experimental */
 export const pageTitle = (title: string): string => `${title} | ${site.name}`;
 
-/** @stability experimental */
+/** @hime5 portfolio.seo.not-found-head @stability experimental */
 export const notFoundHead: PageHead = [Head.title(pageTitle("Not Found"))];
 
-/** @stability experimental */
+/** @hime5 portfolio.seo.author @stability experimental */
 export const author: JsonLd = { "@type": "Person", name: site.name, url: site.url };

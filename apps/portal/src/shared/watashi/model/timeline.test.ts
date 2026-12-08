@@ -3,12 +3,14 @@ import { Array as Arr, pipe } from "effect";
 
 import { mergeTimeline } from "./timeline.ts";
 
+/** @hime5 portal.timeline.test.personal */
 const personal = [
   { occurredOn: "1999-10-22", title: "生まれる", note: "", topics: ["生活"] },
   { occurredOn: "小学生", title: "GBA", note: "エメラルド", topics: ["ゲーム"] },
   { occurredOn: "2026-08", title: "転職", note: "", topics: [] },
 ];
 
+/** @hime5 portal.timeline.test.life */
 const life = [
   {
     ref: "life_event:2",

@@ -16,8 +16,10 @@ export interface Axes {
   readonly shut: number;
 }
 
+/** @hime5 utsushimi.key-weights.swap */
 const SWAP = { from: 0.38, to: 0.62, tiny: 1e-6, power: 4 };
 
+/** @hime5 utsushimi.key-weights.open-pictures */
 const OPEN_PICTURES = new Set(["o20", "o50", "o70", "wide"]);
 
 export const swap = (ratio: number): number => Num.sstep(SWAP.from, SWAP.to, ratio);
@@ -165,4 +167,5 @@ const pictureWeights = (
   moodFrames(weights, at.axes);
 };
 
+/** @hime5 utsushimi.key-weights.key-weights */
 export const KeyWeights = { lineWeights, pictureWeights };

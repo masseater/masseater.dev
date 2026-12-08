@@ -3,10 +3,13 @@ import { Array as Arr, Equivalence, Option, String as Str, pipe } from "effect";
 
 export type FieldId = (typeof INVOICE_FIELDS)[number]["id"];
 
+/** @hime5 ocr-bench.score.reiwa-offset */
 const REIWA_OFFSET = 2018;
 
+/** @hime5 ocr-bench.score.date-parts */
 const DATE_PARTS = 3;
 
+/** @hime5 ocr-bench.score.year-part */
 const YEAR_PART = 1;
 
 const compact = (text: string): string =>

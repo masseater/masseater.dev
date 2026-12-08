@@ -9,14 +9,19 @@ export type Month = Readonly<{ month: string; income: number; expense: number; b
 
 export type MonthRange = Readonly<{ from: string; to: string; totals: readonly DayTotal[] }>;
 
+/** @hime5 watashi-mcp.monthly.months-per-year */
 const MONTHS_PER_YEAR = 12;
 
+/** @hime5 watashi-mcp.monthly.first-month */
 const FIRST_MONTH = 1;
 
+/** @hime5 watashi-mcp.monthly.month-length */
 const MONTH_LENGTH = 7;
 
+/** @hime5 watashi-mcp.monthly.month-width */
 const MONTH_WIDTH = 2;
 
+/** @hime5 watashi-mcp.monthly.decimal */
 const DECIMAL = 10;
 
 const indexOf = (month: string): number => {
@@ -35,6 +40,7 @@ const monthAt = (index: number): string => {
   return `${year}-${month}`;
 };
 
+/** @hime5 watashi-mcp.monthly.month-start */
 const MONTH_START = 0;
 
 const monthOf = (date: string): string => pipe(date, Str.slice(MONTH_START, MONTH_LENGTH));

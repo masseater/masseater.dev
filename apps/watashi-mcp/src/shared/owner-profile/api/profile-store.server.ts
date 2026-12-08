@@ -7,8 +7,10 @@ import { query } from "#/shared/db/index.server.ts";
 import { ownerProfile } from "#/shared/db/index.ts";
 import type { OwnerProfile, StorageFailed } from "#/shared/db/index.ts";
 
+/** @hime5 watashi-mcp.profile-store.server.latest */
 const LATEST = 1;
 
+/** @hime5 watashi-mcp.profile-store.server.latest-profile */
 export const latestProfile: Effect.Effect<
   Option.Option<OwnerProfile>,
   StorageFailed,

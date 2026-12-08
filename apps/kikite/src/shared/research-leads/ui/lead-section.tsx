@@ -6,7 +6,10 @@ import { useLeads, useResearching } from "#/shared/interview/index.ts";
 
 import { LeadItem } from "./lead-item.tsx";
 
+/** @hime5 kikite.lead-section.label */
 const LABEL = "調べたこと";
+
+/** @hime5 kikite.lead-section.running */
 const RUNNING = "調べています";
 
 export const LeadSection = ({ className }: Readonly<{ className?: string }>): ReactNode => {

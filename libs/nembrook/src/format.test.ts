@@ -2,8 +2,13 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { clock, jst, percent, signed } from "./format.ts";
 
+/** @hime5 nembrook.format.test.seconds */
 const SECONDS = { short: 5, long: 125.9 } as const;
+
+/** @hime5 nembrook.format.test.shift */
 const SHIFT = { up: 3, down: -2, none: 0 } as const;
+
+/** @hime5 nembrook.format.test.share */
 const SHARE = 0.756;
 
 describe("format", () => {

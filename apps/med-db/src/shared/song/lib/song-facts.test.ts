@@ -3,6 +3,7 @@ import { Option } from "effect";
 
 import { songFacts } from "./song-facts.ts";
 
+/** @hime5 med-db.song-facts.test.none */
 const none = { artist: Option.none(), genre: Option.none(), facts: [] } as const;
 
 const noted = (note: string): Option.Option<string> => Option.some(note);

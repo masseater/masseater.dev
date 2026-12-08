@@ -6,6 +6,7 @@ import { served } from "#/shared/read-catalog/lib/served.server.ts";
 
 import { ReadHome } from "./read-home.ts";
 
+/** @hime5 med-db.read-home.server.home-data */
 const homeData = Effect.all(
   {
     stats: getStats,
@@ -15,5 +16,5 @@ const homeData = Effect.all(
   { concurrency: "unbounded" },
 );
 
-/** @stability experimental */
+/** @hime5 med-db.read-home.server.read-home-live @stability experimental */
 export const ReadHomeLive = ReadHome.toLayer(served(() => homeData));

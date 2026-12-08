@@ -5,21 +5,35 @@ import { tune } from "#/song/index.test.support.ts";
 
 import { SongbookSchema, explore } from "./songbook.ts";
 
+/** @hime5 nembrook.songbook.test.root */
 const ROOT = { first: 0, raised: 3, fifth: 7 } as const;
+
+/** @hime5 nembrook.songbook.test.shift */
 const SHIFT = { raised: -3, fifth: 5 } as const;
+
+/** @hime5 nembrook.songbook.test.hot */
 const HOT = { bar: 8, bars: 8, heat: 0.9 } as const;
+
+/** @hime5 nembrook.songbook.test.full */
 const FULL = 1;
+
+/** @hime5 nembrook.songbook.test.none */
 const NONE = 0;
+
+/** @hime5 nembrook.songbook.test.tones */
 const TONES = 12;
 
+/** @hime5 nembrook.songbook.test.book */
 const book = explore([
   tune({ key: "first", root: ROOT.first }),
   tune({ key: "raised", root: ROOT.raised }),
   tune({ key: "fifth", root: ROOT.fifth }),
 ]);
 
+/** @hime5 nembrook.songbook.test.top-stack */
 const topStack = pipe(book.stacks, Arr.head, Option.getOrThrow);
 
+/** @hime5 nembrook.songbook.test.top-join */
 const topJoin = pipe(book.joins, Arr.head, Option.getOrThrow);
 
 const shiftOf = (key: string): number =>

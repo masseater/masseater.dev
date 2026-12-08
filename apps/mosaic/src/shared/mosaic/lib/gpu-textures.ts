@@ -4,11 +4,22 @@ import { runtime } from "#/shared/lib/telemetry.ts";
 
 import type { Pipelines } from "./gpu-pipelines.ts";
 
+/** @hime5 mosaic.gpu-textures.max-mip-levels */
 const MAX_MIP_LEVELS = 4;
+
+/** @hime5 mosaic.gpu-textures.texture-limit */
 const TEXTURE_LIMIT = 160;
+
+/** @hime5 mosaic.gpu-textures.smallest */
 const SMALLEST = 1;
+
+/** @hime5 mosaic.gpu-textures.halving */
 const HALVING = 2;
+
+/** @hime5 mosaic.gpu-textures.first */
 const FIRST = 0;
+
+/** @hime5 mosaic.gpu-textures.unused */
 const UNUSED = -1;
 
 export interface Uploaded {

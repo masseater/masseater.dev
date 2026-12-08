@@ -15,6 +15,7 @@ type Leg = Readonly<{ from: Vector3; to: Vector3; progress: number }>;
 type Flight = Readonly<{ surge: number; burning: boolean }>;
 type Arms = Readonly<{ swing: number; spread: number }>;
 
+/** @hime5 tactics-base.roam.hop */
 const HOP = {
   crouch: 0.2,
   land: 0.85,
@@ -23,6 +24,8 @@ const HOP = {
   arc: 4,
   arms: { swing: 0, spread: 0.25 },
 } as const;
+
+/** @hime5 tactics-base.roam.sortie */
 const SORTIE = {
   charge: 0.3,
   surge: 0.9,
@@ -33,12 +36,26 @@ const SORTIE = {
   lean: 0.9,
   arms: { swing: 0.5, spread: 0.3 },
 } as const;
+
+/** @hime5 tactics-base.roam.crouch */
 const CROUCH = -1.5;
+
+/** @hime5 tactics-base.roam.flat */
 const FLAT = 0;
+
+/** @hime5 tactics-base.roam.whole */
 const WHOLE = 1;
+
+/** @hime5 tactics-base.roam.square */
 const SQUARE = 2;
+
+/** @hime5 tactics-base.roam.outward */
 const OUTWARD = 1;
+
+/** @hime5 tactics-base.roam.inward */
 const INWARD = -1;
+
+/** @hime5 tactics-base.roam.order */
 const ORDER = "YXZ";
 
 const hopFlight = (leg: Leg): Vector3 => {

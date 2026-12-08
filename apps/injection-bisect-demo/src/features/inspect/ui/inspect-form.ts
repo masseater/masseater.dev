@@ -12,6 +12,7 @@ import { Note } from "#/shared/ui/index.ts";
 
 import { OverlaidText } from "./overlaid-text.ts";
 
+/** @hime5 injection-bisect-demo.inspect-form.row */
 const ROW = "flex flex-wrap gap-2";
 
 /** @stability experimental */

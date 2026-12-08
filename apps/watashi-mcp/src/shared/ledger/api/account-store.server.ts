@@ -15,6 +15,7 @@ export type Account = typeof accounts.$inferSelect;
 
 export type Balance = typeof balances.$inferSelect;
 
+/** @hime5 watashi-mcp.account-store.server.one-row */
 const ONE_ROW = 1;
 
 type DailyMovement = Readonly<{ accountId: string; date: string; amount: number | null }>;
@@ -109,4 +110,5 @@ export const positions = Effect.fn("positions")(function* positions(asOf: string
   );
 });
 
+/** @hime5 watashi-mcp.account-store.server.list-accounts */
 export const listAccounts = query((db) => db.select().from(accounts).orderBy(asc(accounts.id)));

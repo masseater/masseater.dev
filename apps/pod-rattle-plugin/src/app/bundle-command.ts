@@ -3,6 +3,7 @@ import { Match, pipe } from "effect";
 
 import { cargo } from "#/shared/lib/bundled.ts";
 
+/** @hime5 pod-rattle-plugin.bundle-command.task */
 const task = pipe(
   Match.value(process.platform),
   Match.when("darwin", () => "bundle-universal-all"),

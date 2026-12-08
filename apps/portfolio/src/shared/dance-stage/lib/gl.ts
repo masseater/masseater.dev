@@ -7,13 +7,28 @@ import VERTEX from "#/shared/dance-stage/shaders/vertex.glsl?raw";
 
 import type { Fn } from "./fn.ts";
 
+/** @hime5 portfolio.gl.low */
 const LOW = -1;
+
+/** @hime5 portfolio.gl.high */
 const HIGH = 1;
+
+/** @hime5 portfolio.gl.quad */
 const QUAD = new Float32Array([LOW, LOW, HIGH, LOW, LOW, HIGH, HIGH, HIGH]);
+
+/** @hime5 portfolio.gl.corner */
 const CORNER = 0;
+
+/** @hime5 portfolio.gl.corner-size */
 const CORNER_SIZE = 2;
+
+/** @hime5 portfolio.gl.origin */
 const ORIGIN = 0;
+
+/** @hime5 portfolio.gl.levels */
 const LEVELS = 1;
+
+/** @hime5 portfolio.gl.transparent */
 const TRANSPARENT = 0;
 
 export type Gl = WebGL2RenderingContext;

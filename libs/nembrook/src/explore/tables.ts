@@ -9,12 +9,19 @@ import { chordMoveName } from "#/song/index.ts";
 import { Actions, PlacedCell, Where } from "./cells.ts";
 import type { Listing } from "./cells.ts";
 
+/** @hime5 nembrook.tables.none */
 const NONE = 0;
+
+/** @hime5 nembrook.tables.actions */
 const ACTIONS = "操作";
+
+/** @hime5 nembrook.tables.heads */
 const HEADS = {
   stack: ["重ねる曲、原曲の位置、移調", "半音のぶつかり", "コードの一致", "長さ", "置いた小節"],
   join: ["出る所", "入る所と移調", "コードの動き", "キーの近さ", "置いた小節"],
 } as const;
+
+/** @hime5 nembrook.tables.listen */
 const LISTEN = { stack: "重ねを聴く", join: "つなぎを聴く" } as const;
 
 type Row = HtmlElement<ExploreMessage, "tr">;

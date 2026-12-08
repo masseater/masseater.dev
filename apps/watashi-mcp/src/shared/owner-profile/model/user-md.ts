@@ -11,26 +11,37 @@ export type ProfileSection = Readonly<{
   topics: readonly ProfileTopic[];
 }>;
 
+/** @hime5 watashi-mcp.user-md.document-title */
 export const DOCUMENT_TITLE = "# USER.md";
 
+/** @hime5 watashi-mcp.user-md.required-sections */
 const REQUIRED_SECTIONS = ["Hard limits", "How to work with me", "Communication"];
 
+/** @hime5 watashi-mcp.user-md.section-start */
 const SECTION_START = /^## /mu;
 
+/** @hime5 watashi-mcp.user-md.topic-start */
 const TOPIC_START = /^### /mu;
 
+/** @hime5 watashi-mcp.user-md.section-mark */
 const SECTION_MARK = "## ";
 
+/** @hime5 watashi-mcp.user-md.topic-mark */
 const TOPIC_MARK = "### ";
 
+/** @hime5 watashi-mcp.user-md.bullet */
 const BULLET = "- ";
 
+/** @hime5 watashi-mcp.user-md.scope-mark */
 const SCOPE_MARK = "In ";
 
+/** @hime5 watashi-mcp.user-md.preamble */
 const PREAMBLE = 1;
 
+/** @hime5 watashi-mcp.user-md.refs */
 const REFS = /\s*\[(?<refs>\d+(?:[\s,]+\d+)*)\]\s*$/u;
 
+/** @hime5 watashi-mcp.user-md.ref-separator */
 const REF_SEPARATOR = /[\s,]+/u;
 
 const refNumbers = (refs: string): readonly number[] =>

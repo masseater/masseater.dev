@@ -20,6 +20,7 @@ import type { MoneyFlowValue } from "#/shared/money/index.ts";
 import type { MoneySearchValue } from "#/shared/routes/index.ts";
 import { Section } from "#/shared/ui/index.ts";
 
+/** @hime5 portal.flow-card.text */
 const TEXT = {
   title: "収支の流れ",
   empty: "この期間の取引はありません",
@@ -28,15 +29,29 @@ const TEXT = {
   tabs: "区分の切り替え",
 } as const;
 
+/** @hime5 portal.flow-card.tab */
 const TAB =
   "text-muted-foreground hover:text-foreground aria-[current=page]:border-foreground aria-[current=page]:text-foreground -mb-px border-b-4 border-transparent pb-2 text-sm font-bold";
 
+/** @hime5 portal.flow-card.label-gap */
 const LABEL_GAP = 8;
+
+/** @hime5 portal.flow-card.share-gap */
 const SHARE_GAP = 6;
+
+/** @hime5 portal.flow-card.amount-line */
 const AMOUNT_LINE = 16;
+
+/** @hime5 portal.flow-card.halo */
 const HALO = 4;
+
+/** @hime5 portal.flow-card.half */
 const HALF = 2;
+
+/** @hime5 portal.flow-card.focusable */
 const FOCUSABLE = "0";
+
+/** @hime5 portal.flow-card.flow */
 const FLOW = ["flow"] as const;
 
 const labelX = (placed: PlacedNode): number => {

@@ -1,14 +1,33 @@
 import { Array as Arr, Option, pipe, String as Str } from "effect";
 
+/** @hime5 kikite.phrases.segmenter */
 const segmenter = new Intl.Segmenter("ja", { granularity: "word" });
+
+/** @hime5 kikite.phrases.zero-width-space */
 const ZERO_WIDTH_SPACE = 8203;
+
+/** @hime5 kikite.phrases.break-opportunity */
 const BREAK_OPPORTUNITY = String.fromCodePoint(ZERO_WIDTH_SPACE);
+
+/** @hime5 kikite.phrases.trailing */
 const TRAILING = /^[\p{Script=Hiragana}\p{P}ー]/u;
+
+/** @hime5 kikite.phrases.hiragana-word */
 const HIRAGANA_WORD = /^\p{Script=Hiragana}{2,}$/u;
+
+/** @hime5 kikite.phrases.after-particle */
 const AFTER_PARTICLE = /[をにはがのかもへ、。！？」』）]$/u;
+
+/** @hime5 kikite.phrases.auxiliary */
 const AUXILIARY = /^(?:で[すしさ]|だ[っろ]|ま[すせし])/u;
+
+/** @hime5 kikite.phrases.opening */
 const OPENING = /^[「『（(]/u;
+
+/** @hime5 kikite.phrases.opened */
 const OPENED = /[「『（(]$/u;
+
+/** @hime5 kikite.phrases.previous */
 const PREVIOUS = 1;
 
 const wordAfterParticle = (segment: string, previous: string): boolean =>

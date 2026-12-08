@@ -15,16 +15,22 @@ import {
 
 beforeEach(resetCalls);
 
+/** @hime5 three-twelve.three-twelve.test.origin */
 const ORIGIN = "https://masseater.dev";
 
+/** @hime5 three-twelve.three-twelve.test.ok */
 const OK = 200;
 
+/** @hime5 three-twelve.three-twelve.test.unauthorized */
 const UNAUTHORIZED = 401;
 
+/** @hime5 three-twelve.three-twelve.test.not-found */
 const NOT_FOUND = 404;
 
+/** @hime5 three-twelve.three-twelve.test.too-many */
 const TOO_MANY = 429;
 
+/** @hime5 three-twelve.three-twelve.test.ip */
 const IP = "192.0.2.1";
 
 const call = (

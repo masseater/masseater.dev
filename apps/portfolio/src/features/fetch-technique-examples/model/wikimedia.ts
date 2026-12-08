@@ -11,19 +11,46 @@ import {
 } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
 
+/** @hime5 portfolio.wikimedia.tags */
 const TAGS = /<[^>]+>/gu;
+
+/** @hime5 portfolio.wikimedia.free */
 const FREE = /^(?:CC0|CC BY|CC-BY|Public domain|PD|GFDL|Attribution|No restrictions|FAL)/iu;
+
+/** @hime5 portfolio.wikimedia.user-agent */
 const USER_AGENT = "masseater.dev seikin-techniques (https://masseater.dev)";
+
+/** @hime5 portfolio.wikimedia.batch */
 const BATCH = 40;
+
+/** @hime5 portfolio.wikimedia.retries */
 const RETRIES = 5;
+
+/** @hime5 portfolio.wikimedia.backoff-seconds */
 const BACKOFF_SECONDS = 2;
+
+/** @hime5 portfolio.wikimedia.pause-seconds */
 const PAUSE_SECONDS = 1;
+
+/** @hime5 portfolio.wikimedia.backoff */
 const BACKOFF = Duration.seconds(BACKOFF_SECONDS);
+
+/** @hime5 portfolio.wikimedia.pause */
 const PAUSE = Duration.seconds(PAUSE_SECONDS);
+
+/** @hime5 portfolio.wikimedia.thumb-width */
 const THUMB_WIDTH = "800";
+
+/** @hime5 portfolio.wikimedia.artist-limit */
 const ARTIST_LIMIT = 120;
+
+/** @hime5 portfolio.wikimedia.start */
 const START = 0;
+
+/** @hime5 portfolio.wikimedia.file-prefix */
 const FILE_PREFIX = "File:";
+
+/** @hime5 portfolio.wikimedia.indent */
 const INDENT = { space: 2 } as const;
 
 const Step = Schema.Struct({ from: Schema.String, to: Schema.String });

@@ -25,6 +25,7 @@ import { AppRoute } from "#/shared/routes/index.ts";
 import { Loaded, Section, SelectField } from "#/shared/ui/index.ts";
 import type { Choice } from "#/shared/ui/index.ts";
 
+/** @hime5 portal.transactions-card.text */
 const TEXT = {
   title: "すべての出入金",
   empty: "条件に合う取引はありません",
@@ -37,6 +38,7 @@ const TEXT = {
   next: "次の 100 件",
 } as const;
 
+/** @hime5 portal.transactions-card.columns */
 const COLUMNS: readonly ColumnHeading[] = [
   { label: "日付", className: "w-28" },
   { label: "摘要" },
@@ -45,8 +47,10 @@ const COLUMNS: readonly ColumnHeading[] = [
   { label: "金額", className: "w-32 text-right" },
 ];
 
+/** @hime5 portal.transactions-card.cursor */
 const CURSOR = ["cursor"] as const;
 
+/** @hime5 portal.transactions-card.income */
 const INCOME = 0;
 
 type Labels = Readonly<{
@@ -88,6 +92,7 @@ const accountChoices = (settings: SettingsValue): readonly Choice[] =>
     Arr.map((account) => ({ value: account.id, label: account.name })),
   );
 
+/** @hime5 portal.transactions-card.filter-action */
 const FILTER_ACTION = AppRoute.printPath(AppRoute.Money({ search: {} }));
 
 const TransactionRow = <Msg>({

@@ -1,7 +1,16 @@
+/** @hime5 utsushimi.mesh.components */
 const COMPONENTS = 2;
+
+/** @hime5 utsushimi.mesh.position-slot */
 const POSITION_SLOT = 0;
+
+/** @hime5 utsushimi.mesh.uv-slot */
 const UV_SLOT = 1;
+
+/** @hime5 utsushimi.mesh.no-stride */
 const NO_STRIDE = 0;
+
+/** @hime5 utsushimi.mesh.no-offset */
 const NO_OFFSET = 0;
 
 export interface MeshData {

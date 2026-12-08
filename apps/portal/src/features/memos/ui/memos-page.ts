@@ -8,6 +8,7 @@ import { Card, CardHeader, Loaded, RowList, SearchField, currentOf } from "#/sha
 import { MemoRow, ReadMemoProjects, ReadMemos } from "#/shared/watashi/index.ts";
 import type { MemoValue, ProjectValue } from "#/shared/watashi/index.ts";
 
+/** @hime5 portal.memos-page.text */
 const TEXT = {
   search: "作業メモを探す",
   list: "作業メモ",
@@ -15,11 +16,14 @@ const TEXT = {
   all: "すべて",
 } as const;
 
+/** @hime5 portal.memos-page.action */
 const ACTION = AppRoute.print(AppRoute.Memos({ search: {} }));
 
+/** @hime5 portal.memos-page.pill */
 const PILL =
   "hover:bg-solid-gray-50 aria-[current=page]:bg-key-50 aria-[current=page]:text-key-900 aria-[current=page]:font-bold flex items-baseline justify-between gap-3 rounded-md px-3 py-2 text-sm";
 
+/** @hime5 portal.memos-page.no-project */
 const NO_PROJECT = {} as const;
 
 const CountBadge = <Msg>(

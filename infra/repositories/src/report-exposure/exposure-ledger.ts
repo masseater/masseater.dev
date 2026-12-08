@@ -17,12 +17,25 @@ import { queueRequest, readRow, swapRow } from "#/api/index.ts";
 import type { QueuedEnv } from "#/api/index.ts";
 import type { Claims } from "#/credential/index.ts";
 
+/** @hime5 repositories.exposure-ledger.ledger-key */
 const LEDGER_KEY = "exposure_ledger";
+
+/** @hime5 repositories.exposure-ledger.reported-key */
 const REPORTED_KEY = "exposure_reported";
+
+/** @hime5 repositories.exposure-ledger.sender */
 const SENDER = "exposure-check";
+
+/** @hime5 repositories.exposure-ledger.renotify-after */
 const RENOTIFY_AFTER = Duration.toMillis(Duration.fromInputUnsafe("1 day"));
+
+/** @hime5 repositories.exposure-ledger.max-findings */
 const MAX_FINDINGS = 200;
+
+/** @hime5 repositories.exposure-ledger.max-text-length */
 const MAX_TEXT_LENGTH = 500;
+
+/** @hime5 repositories.exposure-ledger.printable-line */
 const PRINTABLE_LINE = /^[\p{L}\p{M}\p{N}\p{P}\p{S} ]+$/u;
 
 const InstructionText = Schema.String.check(

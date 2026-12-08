@@ -32,12 +32,25 @@ type VmShape = Readonly<{
   openTunnel: (instances: number) => Effect.Effect<void, Sts2Failed>;
 }>;
 
+/** @hime5 sts2-mcp.vm.ssh-host */
 const SSH_HOST = "win";
+
+/** @hime5 sts2-mcp.vm.host-script */
 const HOST_SCRIPT = new URL("../../vm/host.ps1", import.meta.url);
+
+/** @hime5 sts2-mcp.vm.ssh-options */
 const SSH_OPTIONS = ["-o", "BatchMode=yes", "-o", "ServerAliveInterval=15"] as const;
+
+/** @hime5 sts2-mcp.vm.success */
 const SUCCESS = 0;
+
+/** @hime5 sts2-mcp.vm.tunnel-ready */
 const TUNNEL_READY = "sts2-mcp tunnel ready";
+
+/** @hime5 sts2-mcp.vm.tunnel-timeout */
 const TUNNEL_TIMEOUT = "1 minute";
+
+/** @hime5 sts2-mcp.vm.host-prelude */
 const HOST_PRELUDE =
   "[Console]::OutputEncoding = [Text.Encoding]::UTF8; $PSStyle.OutputRendering = 'PlainText'; $ProgressPreference = 'SilentlyContinue'";
 
@@ -129,6 +142,7 @@ const spawnTunnel = Effect.fn("vm.spawnTunnel")(function* spawnTunnel(
   return tunnel;
 });
 
+/** @hime5 sts2-mcp.vm.make */
 const make = Effect.gen(function* makeVm() {
   const fs = yield* FileSystem.FileSystem;
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
@@ -162,5 +176,5 @@ const make = Effect.gen(function* makeVm() {
   });
 });
 
-/** @internal */
+/** @hime5 sts2-mcp.vm.vm-layer @internal */
 export const vmLayer = Layer.effect(Vm, make);

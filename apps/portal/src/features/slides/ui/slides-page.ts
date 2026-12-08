@@ -28,6 +28,7 @@ import {
   currentOf,
 } from "#/shared/ui/index.ts";
 
+/** @hime5 portal.slides-page.text */
 const TEXT = {
   title: "スライド",
   search: "スライドを探す",
@@ -40,8 +41,10 @@ const TEXT = {
   pdf: "PDF",
 } as const;
 
+/** @hime5 portal.slides-page.action */
 const ACTION = AppRoute.print(AppRoute.Slides({ search: {} }));
 
+/** @hime5 portal.slides-page.no-args */
 const NO_ARGS = {} as const;
 
 const keywordOf = (keyword: string | undefined): Option.Option<string> =>

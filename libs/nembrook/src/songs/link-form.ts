@@ -4,6 +4,7 @@ import type { Html } from "effect/ui/html";
 import { SongsPageMessage } from "#/songs/messages.ts";
 import type { SongsMessage } from "#/songs/messages.ts";
 
+/** @hime5 nembrook.link-form.copy */
 const COPY = {
   link: "YouTube かニコニコのリンク",
   add: "曲を追加",

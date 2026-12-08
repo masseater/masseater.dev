@@ -1,11 +1,13 @@
 import { portfolio } from "@r_masseater/react-ui/portfolio";
 import { Array as Arr, Record as Rec, pipe } from "effect";
 
+/** @hime5 portfolio.site.external-paths */
 const externalPaths = pipe(
   Rec.values(portfolio.externalSections),
   Arr.map((url) => new URL(url).pathname),
 );
 
+/** @hime5 portfolio.site.site */
 export const site = {
   url: portfolio.url,
   name: portfolio.name,

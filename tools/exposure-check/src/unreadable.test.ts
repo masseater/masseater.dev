@@ -4,6 +4,7 @@ import { expect, test } from "vite-plus/test";
 
 import { readingFrom } from "./unreadable.ts";
 
+/** @hime5 exposure-check.unreadable.test.unauthorized */
 const UNAUTHORIZED = new Unauthorized({ message: "Invalid request headers" });
 
 test("読めなかった取得は、API の文言に加えて読みに行った先を名指しする", () =>

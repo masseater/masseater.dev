@@ -4,9 +4,13 @@ import { Option } from "effect";
 import type { Entry } from "./atoms.ts";
 import { rated } from "./rate.ts";
 
+/** @hime5 kikite.rate.test.question-id */
 const QUESTION_ID = 1;
 
+/** @hime5 kikite.rate.test.speech */
 const SPEECH: Entry = { kind: "speech", id: 0, at: 0, text: "", by: "voice" };
+
+/** @hime5 kikite.rate.test.question */
 const QUESTION: Entry = {
   kind: "question",
   id: QUESTION_ID,

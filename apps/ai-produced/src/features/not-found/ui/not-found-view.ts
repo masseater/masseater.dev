@@ -3,8 +3,10 @@ import type { Html } from "effect/ui/html";
 
 import { BASE_PATH } from "#/shared/config/index.ts";
 
+/** @hime5 ai-produced.not-found-view.not-found-title */
 export const NOT_FOUND_TITLE = "ページが見つからない";
 
+/** @hime5 ai-produced.not-found-view.back */
 const BACK = "曲の一覧へ戻る";
 
 /** @stability experimental */

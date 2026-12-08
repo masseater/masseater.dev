@@ -15,6 +15,7 @@ import type { PlayerStorage } from "./player-state.ts";
 import { runPlayer } from "./run-player.ts";
 import type { PlayRequest, PlayerContainer } from "./run-player.ts";
 
+/** @hime5 three-twelve.perform.on-time */
 const ON_TIME = 0;
 
 export type Stage = Readonly<{ storage: PlayerStorage; container?: PlayerContainer }>;

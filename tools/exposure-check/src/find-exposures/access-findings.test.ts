@@ -7,17 +7,24 @@ import type { AccessApp, Inventory } from "#/exposure/index.ts";
 
 import { accessFindings } from "./access-findings.ts";
 
+/** @hime5 exposure-check.access-findings.test.owner */
 const OWNER = { name: "owner", decision: "allow", include: ["email"] };
+
+/** @hime5 exposure-check.access-findings.test.service-token */
 const SERVICE_TOKEN = {
   name: MCP_SERVICE_TOKEN_POLICY,
   decision: "non_identity",
   include: ["serviceToken"],
 };
+
+/** @hime5 exposure-check.access-findings.test.any-token */
 const ANY_TOKEN = {
   name: "any token",
   decision: "non_identity",
   include: ["anyValidServiceToken"],
 };
+
+/** @hime5 exposure-check.access-findings.test.looser */
 const LOOSER = { name: "with ip", decision: "non_identity", include: ["serviceToken", "ip"] };
 
 const appOf = (name: string, type: string): AccessApp => ({
@@ -29,6 +36,7 @@ const appOf = (name: string, type: string): AccessApp => ({
   oauth: true,
 });
 
+/** @hime5 exposure-check.access-findings.test.inventory */
 const inventory: Inventory = {
   zones: ["masseater.dev"],
   workersSubdomain: "owner",

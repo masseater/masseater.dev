@@ -1,5 +1,6 @@
 import type { Work } from "#/shared/song/model/song.ts";
 
+/** @hime5 ai-produced.life-is-but-a.work.work */
 export const work: Work = {
   title: "life is but a",
   style: "speed garage",

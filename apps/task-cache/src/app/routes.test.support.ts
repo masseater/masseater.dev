@@ -11,8 +11,13 @@ import { routed as served } from "./routes.ts";
 const routed = (request: Request): Effect.Effect<Response> =>
   withStore(served(request).pipe(Effect.provideService(TokenVerifier, verifyToken)));
 
+/** @hime5 task-cache.routes.test.support.boundary */
 const BOUNDARY = "vp-boundary";
+
+/** @hime5 task-cache.routes.test.support.endpoint */
 const ENDPOINT = `https://task-cache.masseater.dev/projects/${NAMESPACE}`;
+
+/** @hime5 task-cache.routes.test.support.encoder */
 const encoder = new TextEncoder();
 
 const Candidate = Schema.Struct({
@@ -24,8 +29,10 @@ const Candidates = Schema.Struct({ kind: Schema.String, entries: Schema.Array(Ca
 
 export type Found = typeof Candidates.Type;
 
+/** @hime5 task-cache.routes.test.support.anonymous */
 export const anonymous: Option.Option<string> = Option.none();
 
+/** @hime5 task-cache.routes.test.support.ci */
 const ci: Option.Option<string> = Option.some(CI_TOKEN);
 
 const headersOf = (caller: Option.Option<string>, contentType: string): Record<string, string> => ({
@@ -41,6 +48,7 @@ const partHead = (name: string, type: string): Uint8Array =>
     `--${BOUNDARY}\r\nContent-Disposition: form-data; name="${name}"\r\nContent-Type: ${type}\r\n\r\n`,
   );
 
+/** @hime5 task-cache.routes.test.support.crlf */
 const CRLF = encoder.encode("\r\n");
 
 export interface Stored {
@@ -49,6 +57,7 @@ export interface Stored {
   readonly blob: Option.Option<Uint8Array>;
 }
 
+/** @hime5 task-cache.routes.test.support.task */
 const TASK = encoder.encode("task");
 
 const multipartOf = ({ key, value, blob }: Stored): Uint8Array<ArrayBuffer> =>

@@ -11,7 +11,10 @@ import type { Framing } from "#/view/index.ts";
 
 export type Weather = Readonly<{ framing: Framing; mood: Mood; glow: Glow }>;
 
+/** @hime5 tactics-base.look.look */
 const LOOK = { threshold: 0.25, highlight: 1.1, accent: "#e0b84a" } as const;
+
+/** @hime5 tactics-base.look.close */
 const CLOSE = { threshold: 0.07, highlight: 1.22 } as const;
 
 const sunOf = (mood: Mood): Option.Option<Readonly<{ direction: Vector3; color: string }>> =>

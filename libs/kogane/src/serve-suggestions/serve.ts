@@ -10,8 +10,13 @@ import { embedderLayer } from "#/embedder.ts";
 
 import { WorkspaceIndex, workspaceIndexLayer } from "./workspace-index.ts";
 
+/** @hime5 kogane.serve.model-directory */
 const MODEL_DIRECTORY = "models";
+
+/** @hime5 kogane.serve.idle-check-minutes */
 const IDLE_CHECK_MINUTES = 1;
+
+/** @hime5 kogane.serve.idle-check */
 const IDLE_CHECK = Duration.minutes(IDLE_CHECK_MINUTES);
 
 const touchWith = (

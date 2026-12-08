@@ -19,16 +19,22 @@ import {
 
 import { dayBound, parseTime } from "./life-time.ts";
 
+/** @hime5 watashi-mcp.life-input.min-one */
 const MIN_ONE = 1;
 
+/** @hime5 watashi-mcp.life-input.default-read-limit */
 export const DEFAULT_READ_LIMIT = 20;
 
+/** @hime5 watashi-mcp.life-input.max-read-limit */
 const MAX_READ_LIMIT = 1000;
 
+/** @hime5 watashi-mcp.life-input.default-periods */
 export const DEFAULT_PERIODS = 4;
 
+/** @hime5 watashi-mcp.life-input.max-periods */
 const MAX_PERIODS = 24;
 
+/** @hime5 watashi-mcp.life-input.read-orders */
 const READ_ORDERS = ["time", "recent", "relevance"] as const;
 
 const Text = Schema.NonEmptyString;
@@ -51,6 +57,7 @@ const inOrder = ({ from, to }: Span): boolean =>
     Option.match({ onNone: () => true, onSome: ([start, end]) => start <= end }),
   );
 
+/** @hime5 watashi-mcp.life-input.ordered */
 const ordered = Schema.makeFilter(
   (span: Span) => inOrder(span) || "to must be the same day as from or later",
 );
@@ -149,11 +156,17 @@ const ReadLimit = Schema.Int.check(
 
 const Periods = Schema.Int.check(Schema.isBetween({ minimum: MIN_ONE, maximum: MAX_PERIODS }));
 
+/** @hime5 watashi-mcp.life-input.read-record-by-name */
+export const READ_RECORD = { digest: "digest" } as const;
+
+/** @hime5 watashi-mcp.life-input.read-records */
+const READ_RECORDS = [...LIFE_RECORDS, READ_RECORD.digest] as const;
+
 export const LifeReadInput = Schema.Struct({
   ref: Schema.optionalKey(Ref),
   revisions: Schema.optionalKey(Schema.Boolean),
   record: Schema.optionalKey(
-    Schema.Literals([...LIFE_RECORDS, "digest"]).annotate({
+    Schema.Literals(READ_RECORDS).annotate({
       description:
         "Omit to search life_event, profile_fact and owner_reflection. digest: material to review from–to. event_kind: lists kinds, metrics, people, places, tags and topics",
     }),

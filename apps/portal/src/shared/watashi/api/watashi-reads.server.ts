@@ -12,10 +12,13 @@ import type { MemoValue } from "#/shared/watashi/model/memo.ts";
 import { PersonalTimeline, mergeTimeline } from "#/shared/watashi/model/timeline.ts";
 import type { TimelineEntry } from "#/shared/watashi/model/timeline.ts";
 
+/** @hime5 portal.watashi-reads.server.life-events */
 const LIFE_EVENTS = { record: "life_event", order: "time", limit: 1000 } as const;
 
+/** @hime5 portal.watashi-reads.server.owner-view */
 const OWNER_VIEW = "owner";
 
+/** @hime5 portal.watashi-reads.server.timeline */
 export const timeline: Effect.Effect<readonly TimelineEntry[], PortalFailed, Upstreams> =
   Effect.all(
     {

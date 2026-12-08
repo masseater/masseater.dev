@@ -6,15 +6,28 @@ import { prepare } from "#/song/index.ts";
 
 import { dropped, hasMoved, hottestBar, shownBars, stepped, stepsOf } from "./grid.ts";
 
+/** @hime5 nembrook.grid.test.song */
 const song = prepare(tune({ key: "first", root: 0 }));
+
+/** @hime5 nembrook.grid.test.layers */
 const LAYERS = 3;
+
+/** @hime5 nembrook.grid.test.block */
 const BLOCK: Block = { id: "b", layer: 1, song: "first", srcBar: 30, bars: 2, at: 4, shift: 11 };
+
+/** @hime5 nembrook.grid.test.edit */
 const EDIT = { block: BLOCK, song, layers: LAYERS } as const;
+
+/** @hime5 nembrook.grid.test.hot */
 const HOT = [
   { bar: 2, bars: 4, heat: 0.4 },
   { bar: 9, bars: 4, heat: 0.9 },
 ];
+
+/** @hime5 nembrook.grid.test.drag */
 const DRAG = { near: { dx: 3, dy: 3 }, far: { dx: 50, dy: -40 } } as const;
+
+/** @hime5 nembrook.grid.test.expected */
 const EXPECTED = {
   lastBars: 2,
   limit: 12,

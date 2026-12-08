@@ -27,8 +27,10 @@ export const TimelineEntrySchema = Schema.Struct({
 
 export type TimelineEntry = typeof TimelineEntrySchema.Type;
 
+/** @hime5 portal.timeline.dated */
 const DATED = /^\d{4}/u;
 
+/** @hime5 portal.timeline.start */
 const START = "";
 
 const fromPersonal = (events: readonly PersonalEventValue[]): readonly TimelineEntry[] =>

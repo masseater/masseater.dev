@@ -7,11 +7,19 @@ import type { RecognizerClass } from "./recognition.ts";
 
 type Behavior = "starts" | "throws" | "silent";
 
+/** @hime5 kikite.recognition.test.after-start */
 const AFTER_START = "10 millis";
+
+/** @hime5 kikite.recognition.test.after-retries */
 const AFTER_RETRIES = "5 seconds";
+
+/** @hime5 kikite.recognition.test.after-timeout */
 const AFTER_TIMEOUT = "10 seconds";
+
+/** @hime5 kikite.recognition.test.started-twice */
 const STARTED_TWICE = 2;
 
+/** @hime5 kikite.recognition.test.handlers */
 const handlers = {
   onFinal: Fn.constVoid,
   onInterim: Fn.constVoid,

@@ -1,20 +1,48 @@
 import { Array as Arr, Option, Order, Schema, pipe } from "effect";
 
+/** @hime5 nembrook.song.pitch-classes */
 export const PITCH_CLASSES = 12;
+
+/** @hime5 nembrook.song.steps-per-beat */
 export const STEPS_PER_BEAT = 4;
+
+/** @hime5 nembrook.song.beats-per-bar */
 export const BEATS_PER_BAR = 4;
+
+/** @hime5 nembrook.song.steps-per-bar */
 export const STEPS_PER_BAR = 16;
+
+/** @hime5 nembrook.song.rest */
 export const REST = -1;
+
+/** @hime5 nembrook.song.no-root */
 export const NO_ROOT = -1;
 
+/** @hime5 nembrook.song.seconds-per-minute */
 const SECONDS_PER_MINUTE = 60;
+
+/** @hime5 nembrook.song.triad */
 export const TRIAD = 3;
+
+/** @hime5 nembrook.song.minor-third */
 const MINOR_THIRD = 3;
+
+/** @hime5 nembrook.song.major-third */
 const MAJOR_THIRD = 4;
+
+/** @hime5 nembrook.song.no-third */
 const NO_THIRD = 0;
+
+/** @hime5 nembrook.song.neighbor */
 const NEIGHBOR = 1;
+
+/** @hime5 nembrook.song.member */
 const MEMBER = 1;
+
+/** @hime5 nembrook.song.first */
 const FIRST = 0;
+
+/** @hime5 nembrook.song.last */
 const LAST = 1;
 
 export const NoteSchema = Schema.Struct({

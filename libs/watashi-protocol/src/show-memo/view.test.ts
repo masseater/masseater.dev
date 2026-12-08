@@ -5,6 +5,7 @@ import { MemoView } from "./view.ts";
 
 const decode = Schema.decodeUnknownOption(MemoView);
 
+/** @hime5 watashi-protocol.view.test.week */
 const week = [
   { type: "Headline", text: "監査の定期タスクを4つにまとめた週" },
   {

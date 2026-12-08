@@ -7,15 +7,18 @@ import type { Database } from "#/shared/db/index.server.ts";
 import { query } from "#/shared/db/index.server.ts";
 import { accountNamed, userRules, runAll } from "#/shared/ledger/index.server.ts";
 import type { Failure } from "#/shared/ledger/index.server.ts";
-import { fingerprints, imports, transactions } from "#/shared/ledger/index.ts";
+import { CATEGORY, fingerprints, imports, transactions } from "#/shared/ledger/index.ts";
 
 import { ROWS_PER_INSERT, insertsOf, rowOf } from "./import-rows.server.ts";
 import type { ImportRequest, NewRow, Prepared } from "./import-rows.server.ts";
 
+/** @hime5 watashi-mcp.import-store.server.nothing */
 const NOTHING = 0;
 
+/** @hime5 watashi-mcp.import-store.server.max-statements */
 const MAX_STATEMENTS = 900;
 
+/** @hime5 watashi-mcp.import-store.server.max-rows */
 const MAX_ROWS = ROWS_PER_INSERT * MAX_STATEMENTS;
 
 const withinLimit = (size: number): Effect.Effect<number, InvalidRecord> =>
@@ -75,6 +78,7 @@ export const importEntries = Effect.fn("importEntries")(function* importEntries(
   };
 });
 
+/** @hime5 watashi-mcp.import-store.server.unmatched-limit */
 const UNMATCHED_LIMIT = 50;
 
 /** @internal */
@@ -97,7 +101,7 @@ export const unmatchedIn = (
       .where(
         and(
           eq(transactions.importId, importId),
-          inArray(transactions.category, ["other-income", "other-expense"]),
+          inArray(transactions.category, [CATEGORY.otherIncome, CATEGORY.otherExpense]),
           isNull(transactions.label),
         ),
       )

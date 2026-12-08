@@ -15,10 +15,13 @@ import type { MemoryWriteValue } from "#/shared/memory/index.ts";
 
 import { resetDatabase, provided } from "./d1.test.support.ts";
 
+/** @hime5 watashi-mcp.life-writer.test.writer */
 const writer = { actor: "test" };
 
+/** @hime5 watashi-mcp.life-writer.test.writers */
 const WRITERS = 2;
 
+/** @hime5 watashi-mcp.life-writer.test.at-once */
 const AT_ONCE = { concurrency: WRITERS } as const;
 
 const todo = (title: string) =>

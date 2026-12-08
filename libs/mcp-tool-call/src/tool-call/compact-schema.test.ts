@@ -3,8 +3,10 @@ import { Record as Rec, Schema, pipe } from "effect";
 
 import { compactInput } from "./compact-schema.ts";
 
+/** @hime5 mcp-tool-call.compact-schema.test.target */
 const TARGET = { target: "draft-2020-12" } as const;
 
+/** @hime5 mcp-tool-call.compact-schema.test.min-count */
 const MIN_COUNT = 1;
 
 const Change = Schema.StructWithRest(Schema.Struct({ ref: Schema.String }), [
@@ -69,10 +71,13 @@ const compacted = (node: Node): unknown => {
   })["~standard"].jsonSchema.input(TARGET);
 };
 
+/** @hime5 mcp-tool-call.compact-schema.test.unsafe-maximum */
 const UNSAFE_MAXIMUM = Number.MAX_VALUE;
 
+/** @hime5 mcp-tool-call.compact-schema.test.safe-maximum */
 const SAFE_MAXIMUM = 100;
 
+/** @hime5 mcp-tool-call.compact-schema.test.meaningful */
 const MEANINGFUL = {
   "additionalProperties with a schema": {
     type: "object",
@@ -97,6 +102,7 @@ it.each(Rec.toEntries(MEANINGFUL))("keeps %s", (_name, node) => {
   expect(compacted(node)).toStrictEqual(node);
 });
 
+/** @hime5 mcp-tool-call.compact-schema.test.noise */
 const NOISE: readonly (readonly [Node, Node])[] = [
   [{ type: "object", additionalProperties: true }, { type: "object" }],
   [{ type: "object", additionalProperties: {} }, { type: "object" }],

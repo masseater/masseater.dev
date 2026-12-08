@@ -13,6 +13,7 @@ import { Preview } from "./preview.ts";
 import { Saccade } from "./saccade.ts";
 import type { Spoken } from "./speech.ts";
 
+/** @hime5 utsushimi.performer.mouse */
 const MOUSE = {
   millis: 1000,
   yaw: 28,
@@ -40,6 +41,7 @@ const MOUSE = {
 
 const { wob } = Wobble;
 
+/** @hime5 utsushimi.performer.camera-params */
 const CAMERA_PARAMS = [
   "yaw",
   "pitch",
@@ -56,6 +58,7 @@ const CAMERA_PARAMS = [
   "mouthWidth",
 ] as const;
 
+/** @hime5 utsushimi.performer.open-eyes */
 const OPEN_EYES = { right: ONE, left: ONE };
 
 export class Performer {

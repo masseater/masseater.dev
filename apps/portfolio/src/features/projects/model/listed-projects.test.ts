@@ -5,6 +5,7 @@ import { projects } from "#/shared/project/index.ts";
 
 import { listedProjects } from "./listed-projects.ts";
 
+/** @hime5 portfolio.listed-projects.test.referenced */
 const referenced = pipe(
   projects,
   Arr.map(({ name, blogs }) => ({

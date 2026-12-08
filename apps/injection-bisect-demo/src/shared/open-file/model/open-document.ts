@@ -7,6 +7,7 @@ import { COUNT, MAX_CHARS } from "#/shared/inspection/index.ts";
 import { Opened } from "./opened.ts";
 import type { OpenedState } from "./opened.ts";
 
+/** @hime5 injection-bisect-demo.open-document.first */
 const FIRST = 0;
 
 export type Read = (input: ReadInput) => Effect.Effect<Document, ReadError>;

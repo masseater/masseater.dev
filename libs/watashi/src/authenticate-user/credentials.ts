@@ -36,9 +36,16 @@ export type TokenResponse = typeof TokenShape.Type;
 /** @internal */
 export type CredentialsError = JsonError | PlatformError.PlatformError;
 
+/** @hime5 watashi.credentials.refresh-margin-millis */
 const REFRESH_MARGIN_MILLIS = 60_000;
+
+/** @hime5 watashi.credentials.default-expires-in-seconds */
 const DEFAULT_EXPIRES_IN_SECONDS = 3600;
+
+/** @hime5 watashi.credentials.millis-per-second */
 const MILLIS_PER_SECOND = 1000;
+
+/** @hime5 watashi.credentials.owner-only */
 const OWNER_ONLY = 0o600;
 
 const credentialsPath = (home: string): Effect.Effect<string, never, Path.Path> =>

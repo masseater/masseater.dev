@@ -24,10 +24,13 @@ type ArgumentValue = string | number | boolean;
 
 type ArgumentEntry = readonly [string, ArgumentValue];
 
+/** @hime5 twilog-mcp.twilog-upstream.tool */
 const TOOL = "get_twitter_posts";
 
+/** @hime5 twilog-mcp.twilog-upstream.client-info */
 const CLIENT_INFO = { name: SERVER_NAME, version: "0.0.0" };
 
+/** @hime5 twilog-mcp.twilog-upstream.argument-names */
 const ARGUMENT_NAMES = {
   keyword: "keyword",
   timeline: "timeline_filter",

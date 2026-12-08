@@ -36,6 +36,7 @@ export type Setup = Readonly<{ wasm: ArrayBuffer; files: readonly (readonly [str
 
 type Session = Readonly<{ transport: WasmTransport; api: API }>;
 
+/** @hime5 rpp-kit-demo.checker.options */
 const OPTIONS = {
   lib: ["lib.es2024.d.ts", "lib.webworker.d.ts"],
   module: ModuleKind.ESNext,
@@ -45,22 +46,31 @@ const OPTIONS = {
   noEmit: true,
 };
 
+/** @hime5 rpp-kit-demo.checker.transpile-options */
 const TRANSPILE_OPTIONS = { compilerOptions: { module: ModuleKind.CommonJS } };
 
+/** @hime5 rpp-kit-demo.checker.chain-indent */
 const CHAIN_INDENT = "  ";
 
+/** @hime5 rpp-kit-demo.checker.top-level */
 const TOP_LEVEL = 0;
 
+/** @hime5 rpp-kit-demo.checker.next-level */
 const NEXT_LEVEL = 1;
 
+/** @hime5 rpp-kit-demo.checker.start */
 const START = 0;
 
+/** @hime5 rpp-kit-demo.checker.quote-pair */
 const QUOTE_PAIR = 2;
 
+/** @hime5 rpp-kit-demo.checker.word-before */
 const WORD_BEFORE = /[\w$]*$/u;
 
+/** @hime5 rpp-kit-demo.checker.in-string */
 const IN_STRING = /["'`](?<rest>[^"'`]*)$/u;
 
+/** @hime5 rpp-kit-demo.checker.quotes */
 const QUOTES = /["'`]/gu;
 
 const severityOf = (category: number): Severity =>

@@ -15,18 +15,37 @@ const traitOf = (id: number): TraitState => ({
   evidence: [],
 });
 
+/** @hime5 watashi-mcp.trait-vector.test.east */
 const EAST = 1;
+
+/** @hime5 watashi-mcp.trait-vector.test.north */
 const NORTH = 2;
+
+/** @hime5 watashi-mcp.trait-vector.test.west */
 const WEST = 3;
+
+/** @hime5 watashi-mcp.trait-vector.test.unembedded */
 const UNEMBEDDED = 4;
 
+/** @hime5 watashi-mcp.trait-vector.test.none */
 const NONE = 0;
+
+/** @hime5 watashi-mcp.trait-vector.test.unit */
 const UNIT = 1;
+
+/** @hime5 watashi-mcp.trait-vector.test.long */
 const LONG = 100;
+
+/** @hime5 watashi-mcp.trait-vector.test.short */
 const SHORT = 0.01;
+
+/** @hime5 watashi-mcp.trait-vector.test.back */
 const BACK = -1;
+
+/** @hime5 watashi-mcp.trait-vector.test.steep */
 const STEEP = 5;
 
+/** @hime5 watashi-mcp.trait-vector.test.neighbourhood */
 const neighbourhood = {
   traits: [traitOf(EAST), traitOf(NORTH), traitOf(WEST)],
   vectors: {

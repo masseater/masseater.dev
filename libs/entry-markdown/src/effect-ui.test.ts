@@ -9,6 +9,7 @@ import { markdownViews } from "./effect-ui.ts";
 import type { Drawn } from "./effect-ui.ts";
 import { effectUiMarkdownOptions } from "./vite.ts";
 
+/** @hime5 entry-markdown.effect-ui.test.article */
 const ARTICLE = `---
 title: 記事
 ---
@@ -26,6 +27,7 @@ title: 記事
 [^1]: 注釈の**中身**
 `;
 
+/** @hime5 entry-markdown.effect-ui.test.shiki-load */
 const SHIKI_LOAD = 30_000;
 
 const NOTHING: Drawn = () => [];

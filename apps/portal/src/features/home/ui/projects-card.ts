@@ -8,12 +8,14 @@ import { AppRoute } from "#/shared/routes/index.ts";
 import { RowList, Section } from "#/shared/ui/index.ts";
 import type { ProjectValue } from "#/shared/watashi/index.ts";
 
+/** @hime5 portal.projects-card.text */
 const TEXT = {
   projects: "作業中のプロジェクト",
   memos: "メモ",
   latest: "更新",
 } as const;
 
+/** @hime5 portal.projects-card.projects-shown */
 const PROJECTS_SHOWN = 6;
 
 const ProjectLine = <Msg>({

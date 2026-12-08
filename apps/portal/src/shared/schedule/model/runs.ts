@@ -5,6 +5,7 @@ import { jstMinute } from "#/shared/model/index.ts";
 
 export type RunState = "replied" | "taken" | "waiting";
 
+/** @hime5 portal.runs.run-labels */
 export const RUN_LABELS: Readonly<Record<RunState, string>> = {
   replied: "返信あり",
   taken: "作業中",

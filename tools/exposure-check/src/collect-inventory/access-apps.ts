@@ -2,6 +2,7 @@ import { Array as Arr, Option, Predicate, Record as Rec, pipe } from "effect";
 
 import type { AccessApp, AccessPolicy } from "#/exposure/index.ts";
 
+/** @hime5 exposure-check.access-apps.public-override */
 const PUBLIC_OVERRIDE = "public";
 
 const fieldOf = (value: unknown, field: string): Option.Option<unknown> =>

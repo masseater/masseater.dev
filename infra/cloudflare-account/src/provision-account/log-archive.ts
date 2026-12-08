@@ -6,12 +6,16 @@ import { Effect, Option, Redacted } from "effect";
 
 import { japanBucket, japanBucketName } from "#/api/index.ts";
 
+/** @hime5 cloudflare-account.log-archive.retention-days */
 const RETENTION_DAYS = 30;
 
+/** @hime5 cloudflare-account.log-archive.abort-multipart-days */
 const ABORT_MULTIPART_DAYS = 7;
 
+/** @hime5 cloudflare-account.log-archive.seconds-per-day */
 const SECONDS_PER_DAY = 86_400;
 
+/** @hime5 cloudflare-account.log-archive.lifecycle-rules */
 const LIFECYCLE_RULES: R2.BucketLifecycleRule[] = [
   {
     id: "expire",
@@ -27,8 +31,10 @@ const LIFECYCLE_RULES: R2.BucketLifecycleRule[] = [
   },
 ];
 
+/** @hime5 cloudflare-account.log-archive.normal-sample-rate */
 const NORMAL_SAMPLE_RATE = 0.01;
 
+/** @hime5 cloudflare-account.log-archive.archives */
 const ARCHIVES = [
   {
     id: "WorkerFailures",
@@ -39,6 +45,7 @@ const ARCHIVES = [
   { id: "WorkerSample", prefix: "sample", filter: "", sampleRate: NORMAL_SAMPLE_RATE },
 ] as const;
 
+/** @hime5 cloudflare-account.log-archive.field-names */
 const FIELD_NAMES = [
   "EventTimestampMs",
   "EventType",
@@ -49,6 +56,7 @@ const FIELD_NAMES = [
   "Exceptions",
 ];
 
+/** @hime5 cloudflare-account.log-archive.default-jurisdiction */
 const DEFAULT_JURISDICTION = "default";
 
 const bucketNameOf = (appName: string): string => `${appName}-worker-logs`;

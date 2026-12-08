@@ -3,7 +3,10 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { findingOf, lineOf, sortedFindings } from "./finding.ts";
 
+/** @hime5 monkey-test.finding.test.long-detail */
 const LONG_DETAIL = 400;
+
+/** @hime5 monkey-test.finding.test.max-line-detail */
 const MAX_LINE_DETAIL = 240;
 
 describe("finding", () => {

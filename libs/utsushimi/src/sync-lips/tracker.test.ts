@@ -8,19 +8,46 @@ import { analyseFrame } from "./analyse.ts";
 import { VowelTracker } from "./tracker.ts";
 import { DEFAULT_SETTINGS, FORMANT_CENTERS } from "./vowels.ts";
 
+/** @hime5 utsushimi.tracker.test.sample-rate */
 const SAMPLE_RATE = 48_000;
+
+/** @hime5 utsushimi.tracker.test.frame */
 const FRAME = 2048;
+
+/** @hime5 utsushimi.tracker.test.pitch */
 const PITCH = 130;
+
+/** @hime5 utsushimi.tracker.test.bandwidth */
 const BANDWIDTH = 90;
+
+/** @hime5 utsushimi.tracker.test.loudness */
 const LOUDNESS = 0.2;
+
+/** @hime5 utsushimi.tracker.test.frames */
 const FRAMES = 30;
+
+/** @hime5 utsushimi.tracker.test.frames-per-second */
 const FRAMES_PER_SECOND = 60;
+
+/** @hime5 utsushimi.tracker.test.second */
 const SECOND = 1;
+
+/** @hime5 utsushimi.tracker.test.frame-seconds */
 const FRAME_SECONDS = SECOND / FRAMES_PER_SECOND;
+
+/** @hime5 utsushimi.tracker.test.none */
 const NONE = 0;
+
+/** @hime5 utsushimi.tracker.test.step */
 const STEP = 1;
+
+/** @hime5 utsushimi.tracker.test.previous */
 const PREVIOUS = 1;
+
+/** @hime5 utsushimi.tracker.test.before-previous */
 const BEFORE_PREVIOUS = 2;
+
+/** @hime5 utsushimi.tracker.test.pole */
 const POLE = 2;
 
 const resonate = (input: Float64Array, frequency: number): Float64Array => {

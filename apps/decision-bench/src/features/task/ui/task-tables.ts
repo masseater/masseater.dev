@@ -9,6 +9,7 @@ import { PROFILE_TABLE } from "./profile-table.ts";
 import { SCORE_TABLE } from "./score-table.ts";
 import { TaskEntryTable } from "./task-entry.ts";
 
+/** @hime5 decision-bench.task-tables.tables */
 const TABLES = [SCORE_TABLE, PROFILE_TABLE];
 
 /** @stability experimental */

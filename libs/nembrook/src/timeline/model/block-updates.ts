@@ -25,9 +25,16 @@ import {
   blockSelected,
 } from "./messages.ts";
 
+/** @hime5 nembrook.block-updates.base-layer */
 const BASE_LAYER = 0;
+
+/** @hime5 nembrook.block-updates.no-shift */
 const NO_SHIFT = 0;
+
+/** @hime5 nembrook.block-updates.one */
 const ONE = 1;
+
+/** @hime5 nembrook.block-updates.no-pointer */
 const NO_POINTER = "";
 
 const submittedAddBlock = TimelinePageDef.update("SubmittedAddBlock", (step, { song }) => {
@@ -112,7 +119,7 @@ const clickedBlock = TimelinePageDef.update("ClickedBlock", (step, { id, pointer
   return step.emit(blockSelected(id));
 });
 
-/** @stability experimental */
+/** @hime5 nembrook.block-updates.block-updates @stability experimental */
 export const blockUpdates = {
   SubmittedAddBlock: submittedAddBlock,
   CompletedAddBlock: completedAddBlock,

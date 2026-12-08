@@ -22,10 +22,16 @@ export type Ordering = Readonly<{ defaultBranch: string; redMain: boolean }>;
 
 export type Stacked = Readonly<{ pull: PullRequest; open: readonly PullRequest[] }>;
 
+/** @hime5 repositories.pull-request.pending */
 export const PENDING = "PENDING";
 
+/** @hime5 repositories.pull-request.mergeable */
 const MERGEABLE: ReadonlySet<string> = new Set(["CLEAN", "UNSTABLE", "HAS_HOOKS"]);
+
+/** @hime5 repositories.pull-request.broken */
 const BROKEN: ReadonlySet<string> = new Set(["ERROR", "FAILURE", "STARTUP_FAILURE", "TIMED_OUT"]);
+
+/** @hime5 repositories.pull-request.awaiting */
 const AWAITING: ReadonlySet<string> = new Set(["BLOCKED", "UNKNOWN"]);
 
 export const isMergeable = (pull: PullRequest): boolean => MERGEABLE.has(pull.state);
@@ -53,6 +59,7 @@ export const parentsOf = ({ pull, open }: Stacked): readonly PullRequest[] =>
     ),
   );
 
+/** @hime5 repositories.pull-request.queue-order */
 const queueOrder: readonly [Order.Order<PullRequest>, Order.Order<PullRequest>] = [
   Order.mapInput(Order.String, (pull: PullRequest) => pull.createdAt),
   Order.mapInput(Order.Number, (pull: PullRequest) => pull.number),

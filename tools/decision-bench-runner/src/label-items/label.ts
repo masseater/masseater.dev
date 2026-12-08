@@ -7,9 +7,13 @@ import type { Item, Question } from "#/item/index.ts";
 import { Opus } from "#/runtime.ts";
 import { dataPath, toJson, writeJson, writeJsonl } from "#/store.ts";
 
+/** @hime5 decision-bench-runner.label.sample-count */
 const SAMPLE_COUNT = 3;
+
+/** @hime5 decision-bench-runner.label.unanimous */
 const UNANIMOUS = 1;
 
+/** @hime5 decision-bench-runner.label.system */
 const SYSTEM =
   "あなたは日本語の判定タスクに答える評価者です。state を読み、question に指定された形式で答えだけを返してください。";
 

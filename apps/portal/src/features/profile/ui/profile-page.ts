@@ -11,8 +11,10 @@ import { ProfileAside } from "./profile-aside.ts";
 import { ProfileDocument } from "./profile-document.ts";
 import { ProfileMessage } from "./profile-message.ts";
 
+/** @hime5 portal.profile-page.cleared */
 const CLEARED = "";
 
+/** @hime5 portal.profile-page.next */
 const NEXT = 1;
 
 /** @stability experimental */

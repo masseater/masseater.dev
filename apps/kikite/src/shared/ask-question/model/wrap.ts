@@ -6,6 +6,7 @@ import { read, write } from "#/shared/lib/registry.ts";
 
 import { summarize } from "./summarize.ts";
 
+/** @hime5 kikite.wrap.wrap */
 const WRAP = "wrap";
 
 /** @internal */

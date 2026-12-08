@@ -16,14 +16,19 @@ import {
 import type { Respond } from "./trait-build.test.support.ts";
 import { resetDatabase, provided } from "./trait.test.support.ts";
 
+/** @hime5 watashi-mcp.trait-build.test.writer */
 const writer = { actor: "test" };
 
+/** @hime5 watashi-mcp.trait-build.test.editor */
 const EDITOR = "毎日 Neovim で書いている。VS Code は重いので使わない";
 
+/** @hime5 watashi-mcp.trait-build.test.lint */
 const LINT = "lint の抑止コメントで検査を通してはいけない";
 
+/** @hime5 watashi-mcp.trait-build.test.once */
 const ONCE = 1;
 
+/** @hime5 watashi-mcp.trait-build.test.everything */
 const everything = { scope: Option.none(), topic: Option.none() };
 
 const learnsBoth: Respond = (request) => [
@@ -47,6 +52,7 @@ const learnsBoth: Respond = (request) => [
   },
 ];
 
+/** @hime5 watashi-mcp.trait-build.test.set-up */
 const setUp = forgetRequests.pipe(
   Effect.andThen(resetDatabase),
   Effect.andThen(
@@ -62,6 +68,7 @@ const setUp = forgetRequests.pipe(
   ),
 );
 
+/** @hime5 watashi-mcp.trait-build.test.learned */
 const learned = setUp.pipe(Effect.andThen(drain(learnsBoth)));
 
 it.effect("作業メモから特性を作り、種類ごとにまとめて返す", () =>
@@ -231,8 +238,10 @@ it.effect("別のプロジェクトの根拠にも支えられた特性は globa
   ),
 );
 
+/** @hime5 watashi-mcp.trait-build.test.many-sources */
 const MANY_SOURCES = 20;
 
+/** @hime5 watashi-mcp.trait-build.test.supported */
 const SUPPORTED = MANY_SOURCES + ONCE;
 
 const supportsFromAll: Respond = (request) =>

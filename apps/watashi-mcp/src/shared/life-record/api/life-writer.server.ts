@@ -39,8 +39,10 @@ type Stamp = Readonly<{ actor: string; now: string }>;
 
 type Numbered = NewRecord & Readonly<{ id: number }>;
 
+/** @hime5 watashi-mcp.life-writer.server.no-reason */
 const NO_REASON = "";
 
+/** @hime5 watashi-mcp.life-writer.server.next-id */
 const nextId: Effect.Effect<number, WriteFailure, Database> = attempt((db) =>
   db.select({ max: max(lifeRecord.id) }).from(lifeRecord),
 ).pipe(Effect.map(nextAfterMax));

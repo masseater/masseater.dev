@@ -7,6 +7,7 @@ import type { Size } from "./gl.ts";
 import { computeLayoutOf, computePipelinesOf } from "./gpu-compute.ts";
 import type { ComputeStage } from "./gpu-compute.ts";
 
+/** @hime5 portfolio.gpu-setup.vertex */
 const VERTEX = `
 struct Corner {
   @builtin(position) position: vec4<f32>,
@@ -20,11 +21,22 @@ fn main(@builtin(vertex_index) index: u32) -> Corner {
 }
 `;
 
+/** @hime5 portfolio.gpu-setup.entry */
 const ENTRY = "main";
+
+/** @hime5 portfolio.gpu-setup.target-format */
 const TARGET_FORMAT: GPUTextureFormat = "rgba16float";
+
+/** @hime5 portfolio.gpu-setup.image-format */
 const IMAGE_FORMAT: GPUTextureFormat = "rgba8unorm";
+
+/** @hime5 portfolio.gpu-setup.ping-pong */
 export const PING_PONG = 2;
+
+/** @hime5 portfolio.gpu-setup.single */
 export const SINGLE = 1;
+
+/** @hime5 portfolio.gpu-setup.shared */
 export const SHARED = {
   block: 0,
   sampler: 1,
@@ -33,6 +45,8 @@ export const SHARED = {
   glyphs: 4,
   density: 5,
 } as const;
+
+/** @hime5 portfolio.gpu-setup.groups */
 export const GROUPS = { shared: 0, inputs: 1 } as const;
 
 const taggedError = Schema.TaggedError;
@@ -124,6 +138,7 @@ const formatOf: Fn<Readonly<{ pass: Pass; screen: GPUTextureFormat }>, GPUTextur
     onSome: () => TARGET_FORMAT,
   });
 
+/** @hime5 portfolio.gpu-setup.request-adapter */
 const requestAdapter: Effect.Effect<GPUAdapter, GpuUnavailable> = Effect.gen(
   function* requestAdapter() {
     if (!("gpu" in navigator)) {

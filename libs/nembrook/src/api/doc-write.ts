@@ -5,6 +5,7 @@ import type { StoreShape } from "./doc.ts";
 
 const FieldsSchema = Schema.Record(Schema.String, Schema.Unknown);
 
+/** @hime5 nembrook.doc-write.place */
 const PLACE = { path: Schema.String, id: Schema.String } as const;
 
 /** @stability experimental */

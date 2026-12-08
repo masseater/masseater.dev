@@ -27,17 +27,34 @@ class QuotaExceeded extends taggedError<QuotaExceeded, { readonly brand: unique 
   { ids: Schema.Array(Schema.String) },
 ) {}
 
+/** @hime5 nimado-collect.refresh.test.epoch */
 const EPOCH = "0000-00-00";
+
+/** @hime5 nimado-collect.refresh.test.everything */
 const EVERYTHING = 100;
+
+/** @hime5 nimado-collect.refresh.test.never */
 const NEVER = 100;
+
+/** @hime5 nimado-collect.refresh.test.one */
 const ONE = 1;
+
+/** @hime5 nimado-collect.refresh.test.pair */
 const PAIR = 2;
+
+/** @hime5 nimado-collect.refresh.test.views */
 const VIEWS = 9000;
+
+/** @hime5 nimado-collect.refresh.test.within-grace */
 const WITHIN_GRACE = -2;
+
+/** @hime5 nimado-collect.refresh.test.grace-end */
 const GRACE_END = -3;
 
+/** @hime5 nimado-collect.refresh.test.views-of */
 const VIEWS_OF = { sm1: 1, sm2: 2, sm3: 3, sm4: 4, sm5: 5 };
 
+/** @hime5 nimado-collect.refresh.test.environment */
 const environment = Layer.merge(nodeServices, TestClock.layer());
 
 const found = (ids: readonly string[]): Readonly<Record<string, number>> =>

@@ -5,7 +5,7 @@ import { DemoPage } from "#/features/demo/index.ts";
 import { NotFoundPage } from "#/features/not-found/index.ts";
 import { AppRoute, BASE_PATH, hero, notFound, siteName } from "#/shared/config/index.ts";
 
-/** @stability experimental */
+/** @hime5 rpp-kit-demo.app.app @stability experimental */
 export const app = pages(AppRoute, {
   pages: {
     Demo: page(DemoPage, { head: () => ({ title: siteName, description: hero.title }) }),

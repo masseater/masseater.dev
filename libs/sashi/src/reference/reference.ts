@@ -1,19 +1,31 @@
 import { Array as Arr, Effect, Option, Order, Record as Rec, Schema, pipe } from "effect";
 
+/** @hime5 sashi.reference.max-title */
 const MAX_TITLE = 80;
+
+/** @hime5 sashi.reference.max-note */
 const MAX_NOTE = 200;
 
+/** @hime5 sashi.reference.slug */
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
+
+/** @hime5 sashi.reference.web-url */
 const WEB_URL = /^https?:\/\//u;
+
+/** @hime5 sashi.reference.image-url */
 const IMAGE_URL = /^https:\/\//u;
+
+/** @hime5 sashi.reference.date */
 const DATE = /^\d{4}-\d{2}-\d{2}$/u;
 
+/** @hime5 sashi.reference.kinds */
 export const KINDS = ["site", "ui", "video", "music", "image", "concept"] as const;
 
 export const KindSchema = Schema.Literals(KINDS);
 
 export type Kind = typeof KindSchema.Type;
 
+/** @hime5 sashi.reference.kind-labels */
 export const kindLabels = {
   site: "サイト",
   ui: "UI",

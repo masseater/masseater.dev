@@ -9,6 +9,7 @@ import { defineConfig } from "vite-plus";
 
 import { BASE_PATH, ZONE } from "./src/shared/config/index.ts";
 
+/** @hime5 three-twelve.vite.config.native */
 const NATIVE = "@snazzah/davey";
 
 export default defineConfig({

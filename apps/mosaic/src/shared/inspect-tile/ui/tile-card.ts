@@ -7,6 +7,7 @@ import { ServiceIcon } from "#/shared/ui/index.ts";
 
 import { TileCrop } from "./tile-crop.ts";
 
+/** @hime5 mosaic.tile-card.close */
 const CLOSE = "閉じる";
 
 /** @stability experimental */

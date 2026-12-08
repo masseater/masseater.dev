@@ -7,6 +7,7 @@ import { TagList } from "#/shared/ui/index.ts";
 
 import { entryMetaTransition } from "./entry-transition.ts";
 
+/** @hime5 portfolio.entry-meta.status-label */
 const STATUS_LABEL = {
   draft: Option.some({ label: "下書き", className: "text-destructive" }),
   idea: Option.some({ label: "アイデア", className: "" }),

@@ -33,18 +33,25 @@ class CatalogDataError extends taggedError<CatalogDataError, { readonly brand: u
   { identifier: "CatalogDataError" },
 ) {}
 
+/** @hime5 med-db.catalog-data.prefix */
 const PREFIX = "virtual:med-db/";
 
+/** @hime5 med-db.catalog-data.resolved */
 const RESOLVED = "\0virtual:med-db/";
 
+/** @hime5 med-db.catalog-data.file */
 const FILE = /^(?<id>[1-9]\d*)\.json$/u;
 
+/** @hime5 med-db.catalog-data.read-at-once */
 const READ_AT_ONCE = 64;
 
+/** @hime5 med-db.catalog-data.shown-problems */
 const SHOWN_PROBLEMS = 20;
 
+/** @hime5 med-db.catalog-data.server-only */
 const SERVER_ONLY = ["catalog", "pages"];
 
+/** @hime5 med-db.catalog-data.list-pages */
 const LIST_PAGES = ["/videos", "/songs", "/people", "/search"];
 
 type Decode<Row> = (text: string) => Effect.Effect<Row, Schema.SchemaError>;

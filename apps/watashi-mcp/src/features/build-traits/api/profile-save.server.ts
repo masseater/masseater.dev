@@ -13,6 +13,7 @@ export type ProfileOutcome = "unchanged" | "written" | "rejected";
 
 export type ProfileFailure = StorageFailed | UpstreamFailed;
 
+/** @hime5 watashi-mcp.profile-save.server.bullet */
 const BULLET = "- ";
 
 type Block = Readonly<{ title: Option.Option<string>; lines: readonly ProfileLine[] }>;

@@ -14,14 +14,19 @@ export type Neighbourhood = Readonly<{
   sources: readonly Located[];
 }>;
 
+/** @hime5 watashi-mcp.trait-vector.nearest */
 const NEAREST = 8;
 
+/** @hime5 watashi-mcp.trait-vector.embed-characters */
 const EMBED_CHARACTERS = 2000;
 
+/** @hime5 watashi-mcp.trait-vector.session */
 const SESSION = /^(?<group>conversation:[^/]+)\//u;
 
+/** @hime5 watashi-mcp.trait-vector.nothing */
 const NOTHING = 0;
 
+/** @hime5 watashi-mcp.trait-vector.step */
 const STEP = 1;
 
 const dot = (left: Vector, right: Vector): number => {
@@ -135,6 +140,7 @@ export const candidatesOf = ({ traits, vectors, sources }: Neighbourhood): Candi
   );
 };
 
+/** @hime5 watashi-mcp.trait-vector.topic-hits */
 const TOPIC_HITS = 15;
 
 export const relatedTo = ({

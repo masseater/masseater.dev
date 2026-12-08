@@ -19,22 +19,31 @@ import { ERROR_TAG_META, RESULT_COUNT_META, encodeJson } from "./tool-call.ts";
 
 export type MeteredFetch = (request: Request, claims: CallerClaims) => Promise<Response>;
 
+/** @hime5 mcp-tool-call.metered-handler.tools-call */
 const TOOLS_CALL = "tools/call";
 
+/** @hime5 mcp-tool-call.metered-handler.post */
 const POST = "POST";
 
+/** @hime5 mcp-tool-call.metered-handler.data-prefix */
 const DATA_PREFIX = "data:";
 
+/** @hime5 mcp-tool-call.metered-handler.line-break */
 const LINE_BREAK = "\n";
 
+/** @hime5 mcp-tool-call.metered-handler.no-text */
 const NO_TEXT = "";
 
+/** @hime5 mcp-tool-call.metered-handler.no-results */
 const NO_RESULTS = 0;
 
+/** @hime5 mcp-tool-call.metered-handler.tool-error */
 const TOOL_ERROR = "ToolError";
 
+/** @hime5 mcp-tool-call.metered-handler.protocol-error */
 const PROTOCOL_ERROR = "ProtocolError";
 
+/** @hime5 mcp-tool-call.metered-handler.no-response */
 const NO_RESPONSE = "NoResponse";
 
 const RequestId = Schema.Union([Schema.String, Schema.Finite]);

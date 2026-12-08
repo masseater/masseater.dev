@@ -5,14 +5,19 @@ import { Array as Arr, Config, Console, Effect, String as Str, pipe } from "effe
 
 import { installedRepositories } from "#/manage-repositories/index.ts";
 
+/** @hime5 repositories.private-names-command.special */
 const SPECIAL = /[.[\]*^$()+?{}|\\]/gu;
 
+/** @hime5 repositories.private-names-command.separator */
 const SEPARATOR = /[-_]/gu;
 
+/** @hime5 repositories.private-names-command.success */
 const SUCCESS = 0;
 
+/** @hime5 repositories.private-names-command.no-match */
 const NO_MATCH = 1;
 
+/** @hime5 repositories.private-names-command.file-and-line */
 const FILE_AND_LINE = 2;
 
 const outsideIdentifiers = (pattern: string): string =>
@@ -47,6 +52,7 @@ const hitsIn = Effect.fn("hitsIn")(function* hitsIn(
   );
 });
 
+/** @hime5 repositories.private-names-command.private-regex */
 const privateRegex = Effect.gen(function* privateRegex() {
   const repositories = yield* installedRepositories;
   const names = pipe(
@@ -61,6 +67,7 @@ const privateRegex = Effect.gen(function* privateRegex() {
   return pipe(names, Arr.flatMap(patternsOf), Arr.join("|"));
 });
 
+/** @hime5 repositories.private-names-command.private-names */
 const privateNames = Effect.gen(function* privateNames() {
   const checkouts = yield* Config.String("CHECKOUTS");
   const regex = yield* privateRegex;

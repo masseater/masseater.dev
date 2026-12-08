@@ -10,6 +10,7 @@ import { SongLink } from "#/shared/song/index.ts";
 import { KeywordForm, Loaded, PageSections, PillItem, Titled } from "#/shared/ui/index.ts";
 import { VideoList } from "#/shared/video/index.ts";
 
+/** @hime5 med-db.search-page.label */
 const LABEL = "曲・メドレー・担当者";
 
 const pills = <Msg>(

@@ -4,6 +4,7 @@ import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/shared/config/index.ts";
 
+/** @hime5 decision-bench.not-found-page.not-found-title */
 export const NOT_FOUND_TITLE = "ページが見つからない";
 
 /** @stability experimental */

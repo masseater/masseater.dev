@@ -1,7 +1,9 @@
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 
+/** @hime5 portfolio.standard-site-paths.blogs-prefix */
 const BLOGS_PREFIX = "/blogs/";
 
+/** @hime5 portfolio.standard-site-paths.slog-prefix */
 const SLOG_PREFIX = "/slog/";
 
 export const movedDocumentPath = ({

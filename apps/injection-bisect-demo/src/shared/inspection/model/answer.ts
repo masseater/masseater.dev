@@ -18,8 +18,10 @@ export type Grade =
   | { readonly status: "missed" }
   | { readonly status: "found"; readonly covered: number; readonly extra: number };
 
+/** @hime5 injection-bisect-demo.answer.percent */
 const PERCENT = 100;
 
+/** @hime5 injection-bisect-demo.answer.not-found */
 const NOT_FOUND = -1;
 
 const exampleOf = (text: string): Option.Option<Example> =>

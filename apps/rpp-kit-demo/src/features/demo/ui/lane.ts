@@ -10,8 +10,10 @@ import { fillOf, song } from "#/shared/song/index.ts";
 import { noteRects } from "./note-rects.ts";
 import type { LaneNotes } from "./note-rects.ts";
 
+/** @hime5 rpp-kit-demo.lane.height */
 const HEIGHT = "40";
 
+/** @hime5 rpp-kit-demo.lane.row */
 const ROW = 1;
 
 const notesOf = (track: Track): readonly Note[] =>
@@ -39,6 +41,7 @@ const laneNotesOf = (track: Track): Option.Option<LaneNotes> => {
   return Option.some({ notes, low, span, fill: fillOf(track.index) });
 };
 
+/** @hime5 rpp-kit-demo.lane.lanes */
 const LANES = pipe(
   song.tracks,
   Arr.map((track) => ({ track, notes: laneNotesOf(track) })),

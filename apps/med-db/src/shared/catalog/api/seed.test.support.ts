@@ -5,10 +5,13 @@ import type { CatalogFiles } from "#/shared/catalog/model/files.ts";
 
 import { CatalogData } from "./catalog.server.ts";
 
+/** @hime5 med-db.seed.test.support.songs */
 const songs = { unused: 1, once: 2, twiceLater: 3, twiceEarlier: 4 } as const;
 
+/** @hime5 med-db.seed.test.support.videos */
 const videos = { empty: 1, short: 2, longLater: 3, longEarlier: 4 } as const;
 
+/** @hime5 med-db.seed.test.support.people */
 const people = { idle: 1, single: 2, doubleLater: 3, doubleEarlier: 4 } as const;
 
 export const thumbnailOf = (title: string): string => `https://example.com/thumbnail/${title}.jpg`;
@@ -33,11 +36,13 @@ const video = (
   parts,
 });
 
+/** @hime5 med-db.seed.test.support.credited */
 const credited = [
   { person: people.doubleLater, role: "audio" },
   { person: people.doubleEarlier, role: "video" },
 ] as const;
 
+/** @hime5 med-db.seed.test.support.seed-files */
 export const seedFiles: CatalogFiles = {
   songs: [
     song(songs.unused, "使われない曲"),
@@ -70,6 +75,7 @@ export const seedFiles: CatalogFiles = {
   ],
 };
 
+/** @hime5 med-db.seed.test.support.seed-catalog */
 export const seedCatalog = Effect.succeed({ songs, videos, people });
 
 export const withFiles =

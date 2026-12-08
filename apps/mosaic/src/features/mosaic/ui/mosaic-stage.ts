@@ -12,6 +12,7 @@ import type { MosaicMessageValue } from "./mosaic-message.ts";
 import { MosaicOverlay } from "./mosaic-overlay.ts";
 import type { OverlayState } from "./mosaic-overlay.ts";
 
+/** @hime5 mosaic.mosaic-stage.label */
 const LABEL =
   "モザイクアート。ドラッグで移動、ホイールかピンチで拡大、サムネイルを押すと動画の情報が出ます";
 

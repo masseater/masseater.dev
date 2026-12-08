@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { useSaving } from "#/shared/interview/index.ts";
 import type { Saving } from "#/shared/interview/index.ts";
 
+/** @hime5 kikite.save-status.labels */
 const LABELS: Readonly<Record<Saving["status"], string>> = {
   idle: "",
   saving: "保存中",
@@ -10,6 +11,7 @@ const LABELS: Readonly<Record<Saving["status"], string>> = {
   failed: "保存できていません",
 };
 
+/** @hime5 kikite.save-status.tones */
 const TONES: Readonly<Record<Saving["status"], string>> = {
   idle: "text-muted-foreground",
   saving: "text-muted-foreground",

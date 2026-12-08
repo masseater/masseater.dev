@@ -54,11 +54,22 @@ export type Post = Readonly<{ target: Target; plant: Plant; idle: (beat: Beat) =
 
 export type Stage = Readonly<{ terrain: Terrain; paints: Paints }>;
 
+/** @hime5 tactics-base.cast.face */
 const FACE = { front: 0.49, sway: 0.9, salt: 3, half: 0.5 } as const;
+
+/** @hime5 tactics-base.cast.unit-height */
 const UNIT_HEIGHT = 1.9;
+
+/** @hime5 tactics-base.cast.own-cell */
 const OWN_CELL = 1;
+
+/** @hime5 tactics-base.cast.world-pace */
 const WORLD_PACE = 1;
+
+/** @hime5 tactics-base.cast.phase */
 const PHASE = { step: 13, shift: 5, salt: 77 } as const;
+
+/** @hime5 tactics-base.cast.body */
 const BODY = { lead: 17, crew: 15, slim: 0 } as const;
 
 const kindOf = (kind: string): UnitKind => {

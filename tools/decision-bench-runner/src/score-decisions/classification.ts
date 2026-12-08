@@ -4,8 +4,13 @@ import { ConfusionMatrix } from "ml-confusion-matrix";
 import { NOUL_THRESHOLD } from "#/item/index.ts";
 import type { Item, Scored } from "#/item/index.ts";
 
+/** @hime5 decision-bench-runner.classification.none */
 export const NONE = 0;
+
+/** @hime5 decision-bench-runner.classification.full */
 export const FULL = 1;
+
+/** @hime5 decision-bench-runner.classification.two */
 const TWO = 2;
 
 export const mean = (values: readonly number[]): number => {
@@ -15,6 +20,7 @@ export const mean = (values: readonly number[]): number => {
   return Num.sumAll(values) / values.length;
 };
 
+/** @hime5 decision-bench-runner.classification.unanswered */
 const UNANSWERED = "unanswered";
 
 const predictedChoice = ({ outcome }: Readonly<Scored>): string => {

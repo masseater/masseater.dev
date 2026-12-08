@@ -8,7 +8,7 @@ import { AppRoute } from "#/shared/routes/index.ts";
 
 import { numbered } from "./page-head.ts";
 
-/** @stability experimental */
+/** @hime5 med-db.detail-pages.detail-pages @stability experimental */
 export const detailPages: Pick<PageMap<typeof AppRoute>, "Video" | "Song" | "Person"> = {
   Video: page(VideoPage, {
     props: (route) => ({ route }),

@@ -1,5 +1,6 @@
 import { Array as Arr, Effect, Ref, Stream } from "effect";
 
+/** @hime5 nimado-collect.progress.saved */
 const SAVED = 0;
 
 type Progress<Item> = Readonly<{ items: readonly Item[]; unsaved: boolean }>;

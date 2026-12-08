@@ -2,12 +2,25 @@ import type { Bar, Song } from "@r_masseater/fumx";
 import { TICKS_PER_WHOLE } from "@r_masseater/fumx";
 import { Array as Arr, Option, pipe } from "effect";
 
+/** @hime5 fumx-studio.clock.seconds-per-minute */
 const SECONDS_PER_MINUTE = 60;
+
+/** @hime5 fumx-studio.clock.quarters-per-whole */
 const QUARTERS_PER_WHOLE = 4;
+
+/** @hime5 fumx-studio.clock.ticks-per-quarter */
 const TICKS_PER_QUARTER = TICKS_PER_WHOLE / QUARTERS_PER_WHOLE;
+
+/** @hime5 fumx-studio.clock.pair */
 const PAIR = 2;
+
+/** @hime5 fumx-studio.clock.none */
 const NONE = 0;
+
+/** @hime5 fumx-studio.clock.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.clock.steady */
 const STEADY = 1e-9;
 
 interface Span {
@@ -93,6 +106,7 @@ export interface Clock {
   readonly end: number;
 }
 
+/** @hime5 fumx-studio.clock.resting */
 const RESTING: Timed = { start: NONE, length: NONE, from: ONE, to: ONE, seconds: NONE };
 
 const plainOf =

@@ -15,6 +15,7 @@ import type { Html } from "effect/ui/html";
 
 import type { HtmlElement } from "#/element-types.ts";
 
+/** @hime5 effect-ui.table.focusable */
 const FOCUSABLE = "0";
 
 /** @stability experimental */

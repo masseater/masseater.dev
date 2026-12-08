@@ -10,11 +10,13 @@ export class BrowserFailure extends taggedError<
   { readonly brand: unique symbol }
 >()("BrowserFailure", { message: Schema.String }) {}
 
+/** @hime5 monkey-test.browser.launched */
 const launched: Effect.Effect<Browser, never, Scope.Scope> = Effect.acquireRelease(
   Effect.promise(() => chromium.launch()),
   (browser) => Effect.promise(() => browser.close()),
 );
 
+/** @hime5 monkey-test.browser.launch-browser */
 export const launchBrowser = launched;
 
 export const inBrowser = <Value>(run: () => Promise<Value>): Effect.Effect<Value, BrowserFailure> =>

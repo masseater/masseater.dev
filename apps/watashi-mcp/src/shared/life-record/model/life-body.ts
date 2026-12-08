@@ -1,7 +1,9 @@
 import { Schema } from "effect";
 
+/** @hime5 watashi-mcp.life-body.times-of-day */
 const TIMES_OF_DAY = ["morning", "afternoon", "evening", "night"] as const;
 
+/** @hime5 watashi-mcp.life-body.media-types */
 export const MEDIA_TYPES = [
   "book",
   "comic",
@@ -14,12 +16,16 @@ export const MEDIA_TYPES = [
   "podcast",
 ] as const;
 
+/** @hime5 watashi-mcp.life-body.media-statuses */
 export const MEDIA_STATUSES = ["want", "doing", "done", "tried", "dropped", "owned"] as const;
 
+/** @hime5 watashi-mcp.life-body.book-id-keys */
 const BOOK_ID_KEYS = ["isbn", "asin", "ndlBibId"] as const;
 
+/** @hime5 watashi-mcp.life-body.screen-id-keys */
 const SCREEN_ID_KEYS = ["tmdbId", "imdbId"] as const;
 
+/** @hime5 watashi-mcp.life-body.media-id-keys */
 export const MEDIA_ID_KEYS = {
   book: BOOK_ID_KEYS,
   comic: BOOK_ID_KEYS,
@@ -32,22 +38,46 @@ export const MEDIA_ID_KEYS = {
   podcast: ["applePodcastsId", "spotifyId"],
 } as const;
 
+/** @hime5 watashi-mcp.life-body.shared-media-id-keys */
 export const SHARED_MEDIA_ID_KEYS = ["konomiKey", "url"] as const;
 
+/** @hime5 watashi-mcp.life-body.comparisons */
 const COMPARISONS = ["atLeast", "atMost"] as const;
 
+/** @hime5 watashi-mcp.life-body.goal-periods */
 export const GOAL_PERIODS = ["day", "week", "month"] as const;
 
+/** @hime5 watashi-mcp.life-body.todo-statuses */
 export const TODO_STATUSES = ["open", "done", "canceled"] as const;
 
+/** @hime5 watashi-mcp.life-body.todo-priorities */
 const TODO_PRIORITIES = ["high", "normal", "low"] as const;
 
-export const AGGREGATES = ["sum", "avg", "last", "max", "min"] as const;
+/** @hime5 watashi-mcp.life-body.aggregates-by-name */
+export const AGGREGATE = {
+  sum: "sum",
+  avg: "avg",
+  last: "last",
+  max: "max",
+  min: "min",
+} as const;
 
+/** @hime5 watashi-mcp.life-body.aggregates */
+export const AGGREGATES = [
+  AGGREGATE.sum,
+  AGGREGATE.avg,
+  AGGREGATE.last,
+  AGGREGATE.max,
+  AGGREGATE.min,
+] as const;
+
+/** @hime5 watashi-mcp.life-body.min-rating */
 const MIN_RATING = 1;
 
+/** @hime5 watashi-mcp.life-body.max-rating */
 const MAX_RATING = 5;
 
+/** @hime5 watashi-mcp.life-body.min-times */
 const MIN_TIMES = 0;
 
 const Text = Schema.NonEmptyString;

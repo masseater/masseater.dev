@@ -5,8 +5,13 @@ import type { Heard, MixMessage } from "#/live/index.ts";
 
 import type { LiveMix } from "./contract.ts";
 
+/** @hime5 daw-view.live.none */
 const NONE = 0;
+
+/** @hime5 daw-view.live.one */
 const ONE = 1;
+
+/** @hime5 daw-view.live.stereo */
 const STEREO = 2;
 
 const taggedError = Schema.TaggedError;

@@ -2,8 +2,13 @@ import { Array as Arr, Number as Num, Order, pipe } from "effect";
 
 import type { Vector } from "#/embedder.ts";
 
+/** @hime5 kogane.rank.threshold */
 const THRESHOLD = 0.69;
+
+/** @hime5 kogane.rank.margin */
 const MARGIN = 0.06;
+
+/** @hime5 kogane.rank.limit */
 const LIMIT = 3;
 
 export interface Scored<Item> {

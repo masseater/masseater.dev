@@ -28,4 +28,5 @@ const write = <Type>(
     Option.flatMap((text) => setItem(key, text)),
   );
 
+/** @hime5 utsushimi.storage.storage */
 export const Storage = { readText, writeText: setItem, read, write };

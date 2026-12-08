@@ -20,6 +20,7 @@ export type Resolved =
 /** @stability experimental */
 export type SitePage = Exclude<Resolved, Readonly<{ kind: "home" }>>;
 
+/** @hime5 portfolio.resolve.missing */
 const MISSING: Resolved = { kind: "missing" };
 
 const found = <Value>(value: Option.Option<Value>, make: (found: Value) => Resolved): Resolved =>

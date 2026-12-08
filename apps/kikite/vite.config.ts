@@ -8,6 +8,7 @@ import { defineConfig } from "vite-plus";
 import { DEV_PROXY, interviewerDev } from "./src/app/server/dev.ts";
 import { HOST } from "./src/shared/config/index.ts";
 
+/** @hime5 kikite.vite.config.agent-sdk */
 const AGENT_SDK = "@anthropic-ai/claude-agent-sdk";
 
 export default defineConfig({

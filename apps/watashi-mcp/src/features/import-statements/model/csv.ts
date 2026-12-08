@@ -22,8 +22,10 @@ type Cells = readonly string[];
 
 type Line = Readonly<{ cells: Cells; line: number }>;
 
+/** @hime5 watashi-mcp.csv.first-line */
 const FIRST_LINE = 1;
 
+/** @hime5 watashi-mcp.csv.zero */
 const ZERO = 0;
 
 const cellAt =

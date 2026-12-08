@@ -20,7 +20,10 @@ import type { Actions } from "./actions.ts";
 
 export type Session = Pick<Actions, "typed" | "typing" | "wrapUp">;
 
+/** @hime5 kikite.session.tick */
 const TICK = "250 millis";
+
+/** @hime5 kikite.session.no-nudge */
 const NO_NUDGE = 0;
 
 const fadeIfStale = Effect.fn("kikite.fadeIfStale")(function* fadeIfStale(stale: boolean) {
@@ -58,7 +61,7 @@ const interviewing = (phase: Phase): Effect.Effect<void> => {
   return Effect.interrupt;
 };
 
-/** @internal */
+/** @hime5 kikite.session.session-atom @internal */
 export const sessionAtom = runtime.atom(
   Effect.fnUntraced(function* session(get) {
     yield* interviewing(get(phaseAtom));

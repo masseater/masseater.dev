@@ -5,6 +5,7 @@ import { newId } from "#/new-id.ts";
 import type { Db } from "./claude.ts";
 import type { Doc, StoreShape } from "./doc.ts";
 
+/** @hime5 nembrook.claude-store.quiet */
 const quiet = { log: "Warn", message: "the page database refused a write" } as const;
 
 const wrote = (write: () => Promise<unknown>): Effect.Effect<void> =>

@@ -24,6 +24,7 @@ export type Statement = BatchItem<"sqlite">;
 
 export type RevisedWrite = Readonly<{ record: RevisionRecord; write: Statement }>;
 
+/** @hime5 watashi-mcp.revision-writer.server.collision-retries */
 const COLLISION_RETRIES = 2;
 
 const nextRev = ({ entity, entityId }: RecordKey): Effect.Effect<number, WriteFailure, Database> =>

@@ -7,6 +7,7 @@ import { SealFailed } from "#/sealed-value.ts";
 import { SSH_ALGORITHM } from "#/ssh-certificate.ts";
 import type { SigningPair } from "#/ssh-certificate.ts";
 
+/** @hime5 repositories.signing-keys.jwt-algorithm */
 export const JWT_ALGORITHM = "RS256";
 
 export type SigningKeyKind = Readonly<{
@@ -14,19 +15,24 @@ export type SigningKeyKind = Readonly<{
   algorithm: typeof SSH_ALGORITHM | typeof JWT_ALGORITHM;
 }>;
 
+/** @hime5 repositories.signing-keys.ssh-ca */
 export const SSH_CA: SigningKeyKind = { name: "tailnet_ssh_ca", algorithm: SSH_ALGORITHM };
 
+/** @hime5 repositories.signing-keys.oidc-signer */
 export const OIDC_SIGNER: SigningKeyKind = {
   name: "tailnet_oidc_signer",
   algorithm: JWT_ALGORITHM,
 };
 
+/** @hime5 repositories.signing-keys.rs256-modulus-bits */
 const RS256_MODULUS_BITS = 2048;
 
+/** @hime5 repositories.signing-keys.rs256-public-exponent */
 const RS256_PUBLIC_EXPONENT = new Uint8Array(
   Result.getOrElse(Hex.decode("010001"), () => new Uint8Array()),
 );
 
+/** @hime5 repositories.signing-keys.parameters */
 const PARAMETERS: Readonly<Record<SigningKeyKind["algorithm"], RsaHashedKeyGenParams | Algorithm>> =
   {
     Ed25519: { name: "Ed25519" },

@@ -11,7 +11,10 @@ import { MosaicMessage, ViewerStatus } from "./mosaic-message.ts";
 import { chunkPaths, tileListPaths } from "./mosaic-state.ts";
 import { NewSeed } from "./new-seed.ts";
 
+/** @hime5 mosaic.mosaic-page.next */
 const NEXT = 1;
+
+/** @hime5 mosaic.mosaic-page.first */
 const FIRST = 0;
 
 const MosaicPageNoDeps = Html.component({

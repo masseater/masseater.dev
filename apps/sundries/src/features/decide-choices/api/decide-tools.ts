@@ -9,14 +9,20 @@ import { runTool } from "#/shared/api/index.ts";
 
 import { DecideInput, Decided } from "./decide-input.ts";
 
+/** @hime5 sundries.decide-tools.model */
 const MODEL = "@cf/cloudflare/clef-flash";
+
+/** @hime5 sundries.decide-tools.model-selector */
 const MODEL_SELECTOR = "clef-flash";
 
+/** @hime5 sundries.decide-tools.description */
 const DESCRIPTION =
   "Answer choice questions about given text with the Clef Flash decision model. Returns the chosen option and each option's probability per question. Selects only; never writes text.";
 
+/** @hime5 sundries.decide-tools.input-schema */
 const INPUT_SCHEMA = toolSchemaOf(DecideInput);
 
+/** @hime5 sundries.decide-tools.output-schema */
 const OUTPUT_SCHEMA = toolSchemaOf(Decided);
 
 const fail = failedAt("decision model");

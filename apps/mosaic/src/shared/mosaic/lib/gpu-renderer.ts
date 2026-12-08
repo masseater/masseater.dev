@@ -11,11 +11,22 @@ import type { Textures } from "./gpu-textures.ts";
 import type { Renderer, Target } from "./renderer-contract.ts";
 import type { Sprites } from "./sprites.ts";
 
+/** @hime5 mosaic.gpu-renderer.channel */
 const CHANNEL = 255;
+
+/** @hime5 mosaic.gpu-renderer.one-pixel */
 const ONE_PIXEL = 1;
+
+/** @hime5 mosaic.gpu-renderer.origin */
 const ORIGIN = 0;
+
+/** @hime5 mosaic.gpu-renderer.overview */
 const OVERVIEW = 0;
+
+/** @hime5 mosaic.gpu-renderer.opaque */
 const OPAQUE = 1;
+
+/** @hime5 mosaic.gpu-renderer.fallback */
 const FALLBACK: Color = [ORIGIN, ORIGIN, ORIGIN, OPAQUE];
 
 interface Parts {

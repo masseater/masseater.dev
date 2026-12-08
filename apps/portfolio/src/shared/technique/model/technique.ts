@@ -6,6 +6,7 @@ import type { CatalogExample, CatalogItem } from "./catalog.ts";
 import examples from "./generated/examples.json";
 import slugTable from "./slugs.json";
 
+/** @hime5 portfolio.technique.root */
 export const ROOT = "/seikin-techniques";
 
 export type WikiImage = Readonly<{
@@ -36,10 +37,13 @@ export type Technique = Readonly<{
   examples: readonly Example[];
 }>;
 
+/** @hime5 portfolio.technique.wiki-images */
 const wikiImages: Readonly<Record<string, WikiImage>> = examples;
 
+/** @hime5 portfolio.technique.slugs */
 const slugs: Readonly<Record<string, string>> = slugTable;
 
+/** @hime5 portfolio.technique.catalogs */
 const catalogs = import.meta.glob<readonly CatalogItem[]>(
   ["/content/slogs/laborious-techniques.md", "/content/slogs/video-vj-techniques.md"],
   { query: "?technique-catalog", import: "default", eager: true },
@@ -68,6 +72,7 @@ const slugOf = (name: string): string =>
     Option.getOrElse(() => pipe(name, Str.toLowerCase)),
   );
 
+/** @hime5 portfolio.technique.entries */
 const entries: readonly Entry[] = pipe(
   articles,
   Arr.flatMap((article) =>
@@ -100,11 +105,13 @@ const techniqueFrom = (group: Arr.NonEmptyReadonlyArray<Entry>): Technique => {
   };
 };
 
+/** @hime5 portfolio.technique.grouped */
 const grouped = Arr.groupBy(entries, ({ slug }) => slug);
 
 export const techniqueOf = (slug: string): Option.Option<Technique> =>
   pipe(Rec.get(grouped, slug), Option.map(techniqueFrom));
 
+/** @hime5 portfolio.technique.technique-list */
 export const techniqueList: readonly Technique[] = pipe(
   entries,
   Arr.map(({ slug }) => slug),

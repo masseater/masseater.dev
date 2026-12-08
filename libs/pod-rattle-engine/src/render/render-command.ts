@@ -5,18 +5,25 @@ import type { PlatformError } from "effect/PlatformError";
 import { createEngine } from "#engine";
 import type { Engine } from "#engine";
 
+/** @hime5 pod-rattle-engine.render-command.block */
 const BLOCK = 128;
 
+/** @hime5 pod-rattle-engine.render-command.channels */
 const CHANNELS = 2;
 
+/** @hime5 pod-rattle-engine.render-command.right */
 const RIGHT = 1;
 
+/** @hime5 pod-rattle-engine.render-command.silence */
 const SILENCE = 0;
 
+/** @hime5 pod-rattle-engine.render-command.step */
 const STEP = 1;
 
+/** @hime5 pod-rattle-engine.render-command.scenarios */
 const SCENARIOS = "scenarios.json";
 
+/** @hime5 pod-rattle-engine.render-command.output-dir */
 const OUTPUT_DIR = "reference";
 
 const Event = Schema.StructWithRest(Schema.Struct({ at: Schema.Finite, type: Schema.String }), [
@@ -99,6 +106,7 @@ const write =
       new Uint8Array(render(scenario).buffer),
     );
 
+/** @hime5 pod-rattle-engine.render-command.program */
 const program = Effect.gen(function* renderReference() {
   const fileSystem = yield* FileSystem.FileSystem;
   const text = yield* fileSystem.readFileString(SCENARIOS);

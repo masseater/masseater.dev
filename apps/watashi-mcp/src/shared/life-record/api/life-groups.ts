@@ -7,7 +7,13 @@ import { monthOf, weekStartOf } from "./life-calendar.ts";
 import { aggregateFor, dailyOf, summarize } from "./life-daily.ts";
 import type { Daily, MetricSpec, StatEvent, Summary } from "./life-daily.ts";
 
-export const BUCKETS = [...GOAL_PERIODS, "none"] as const;
+/** @hime5 watashi-mcp.life-groups.buckets-by-name */
+export const LIFE_BUCKET = {
+  none: "none",
+} as const;
+
+/** @hime5 watashi-mcp.life-groups.buckets */
+export const BUCKETS = [...GOAL_PERIODS, LIFE_BUCKET.none] as const;
 
 export type Bucket = (typeof BUCKETS)[number];
 

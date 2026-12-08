@@ -25,6 +25,7 @@ import {
 import type { LogsRequest, StartRequest } from "#/request/index.ts";
 import { json } from "#/tool-result.ts";
 
+/** @hime5 sts2-mcp.guest-tools.success */
 const SUCCESS = 0;
 
 const succeeded = Effect.fn("tools.succeeded")(function* succeeded(script: string) {
@@ -97,7 +98,7 @@ const logs = Effect.fn("tools.logs")(
   Effect.catchTag("Sts2Failed", recovered),
 );
 
-/** @internal */
+/** @hime5 sts2-mcp.guest-tools.guest-tools @internal */
 export const guestTools = [
   defineTool({
     name: "sts2_start",

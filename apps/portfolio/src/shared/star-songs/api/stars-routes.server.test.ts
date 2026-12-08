@@ -14,30 +14,43 @@ import {
   storedVisitors,
 } from "./stars.test.support.ts";
 
+/** @hime5 portfolio.stars-routes.server.test.article */
 const ARTICLE = "/api/stars/blogs/hello";
 
+/** @hime5 portfolio.stars-routes.server.test.ip */
 const IP = "192.0.2.1";
 
+/** @hime5 portfolio.stars-routes.server.test.other-ip */
 const OTHER_IP = "198.51.100.7";
 
+/** @hime5 portfolio.stars-routes.server.test.third-ip */
 const THIRD_IP = "203.0.113.9";
 
+/** @hime5 portfolio.stars-routes.server.test.ipv6 */
 const IPV6 = "2001:db8:12:34::1";
 
+/** @hime5 portfolio.stars-routes.server.test.same-network-ipv6 */
 const SAME_NETWORK_IPV6 = "2001:db8:12:34:aaaa:bbbb:cccc:dddd";
 
+/** @hime5 portfolio.stars-routes.server.test.other-network-ipv6 */
 const OTHER_NETWORK_IPV6 = "2001:db8:12:35::1";
 
+/** @hime5 portfolio.stars-routes.server.test.ipv6-network */
 const IPV6_NETWORK = "2001:db8:12:34";
 
+/** @hime5 portfolio.stars-routes.server.test.not-found */
 const NOT_FOUND = 404;
 
+/** @hime5 portfolio.stars-routes.server.test.too-many */
 const TOO_MANY = 429;
 
+/** @hime5 portfolio.stars-routes.server.test.one-row */
 const ONE_ROW = 1;
 
+/** @hime5 portfolio.stars-routes.server.test.both-salts */
 const BOTH_SALTS = 2;
 
+/** @hime5 portfolio.stars-routes.server.test.sha256-hex */
 const SHA256_HEX = /^[0-9a-f]{64}$/u;
 
 beforeEach(() => Effect.runPromise(resetSite));

@@ -20,7 +20,7 @@ export type RankingQueries = Readonly<{
   shards: Component.KeyedResults<typeof LoadShard>;
 }>;
 
-/** @stability experimental */
+/** @hime5 nimado.ranking-data.data-layer @stability experimental */
 export const DataLayer = Layer.mergeAll(
   LoadMeta.layer,
   LoadTable.layer,

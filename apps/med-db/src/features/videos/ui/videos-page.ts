@@ -10,8 +10,13 @@ import { VideoList } from "#/shared/video/index.ts";
 
 import { KindFilter } from "./kind-filter.ts";
 
+/** @hime5 med-db.videos-page.title */
 const TITLE = "メドレー";
+
+/** @hime5 med-db.videos-page.description */
 const DESCRIPTION = "登録されているメドレー・合作の一覧です。";
+
+/** @hime5 med-db.videos-page.filter-label */
 const FILTER_LABEL = "タイトル・動画ID・投稿者";
 
 const describe = ({

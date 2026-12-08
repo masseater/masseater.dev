@@ -4,7 +4,10 @@ import type { Html } from "effect/ui/html";
 
 export type Choices<Value extends string> = readonly (readonly [Value, string])[];
 
+/** @hime5 nimado.choice-group.active */
 const ACTIVE = "bg-foreground text-background border-foreground";
+
+/** @hime5 nimado.choice-group.idle */
 const IDLE = "hover:bg-muted text-muted-foreground";
 
 const choiceButton = <Msg>({

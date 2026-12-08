@@ -3,12 +3,25 @@ import { Command, Component, Mount } from "effect/ui";
 
 import { DEFAULT_SIDEBAR_WIDTH, sidebarWidthOf } from "#/shared/model/index.ts";
 
+/** @hime5 portal.sidebar-store.open-key */
 const OPEN_KEY = "portal.sidebar.open";
+
+/** @hime5 portal.sidebar-store.width-key */
 const WIDTH_KEY = "portal.sidebar.width";
+
+/** @hime5 portal.sidebar-store.closed */
 const CLOSED = "false";
+
+/** @hime5 portal.sidebar-store.width-variable */
 const WIDTH_VARIABLE = "--spacing-sidebar";
+
+/** @hime5 portal.sidebar-store.resizing */
 const RESIZING = "data-sidebar-resizing";
+
+/** @hime5 portal.sidebar-store.click-slop */
 const CLICK_SLOP = 3;
+
+/** @hime5 portal.sidebar-store.primary */
 const PRIMARY = 0;
 
 export type SidebarLayout = Readonly<{ open: boolean; width: number }>;
@@ -59,7 +72,7 @@ export const ApplySidebarWidth = Mount.make(
     ).pipe(Effect.as(Component.noop)),
 );
 
-/** @stability experimental */
+/** @hime5 portal.sidebar-store.save-sidebar @stability experimental */
 export const SaveSidebar = Command.make(
   "SaveSidebar",
   { args: { open: Schema.Boolean, width: Schema.Finite } },

@@ -1,7 +1,9 @@
 import { Option, Schema } from "effect";
 
+/** @hime5 ocr-bench.sample.kinds */
 export const KINDS = ["receipt", "invoice"] as const;
 
+/** @hime5 ocr-bench.sample.conditions */
 export const CONDITIONS = ["clean", "degraded"] as const;
 
 const DocumentSchema = Schema.Struct({

@@ -18,6 +18,7 @@ export type Ranked = Readonly<{
   gap: Option.Option<number>;
 }>;
 
+/** @hime5 nimado.ranking.original */
 const ORIGINAL = "Original";
 
 const songOf = ([id, name, artist, type, published, nico, youtube]: Row): Ranked => ({
@@ -73,6 +74,7 @@ export const growth = ({
     }),
   );
 
+/** @hime5 nimado.ranking.sort-keys */
 const SORT_KEYS: Readonly<Record<SortValue, (entry: Ranked) => Option.Option<number>>> = {
   nico: ({ nico }) => nico,
   youtube: ({ youtube }) => youtube,

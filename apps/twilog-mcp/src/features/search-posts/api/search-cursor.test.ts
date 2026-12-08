@@ -6,16 +6,22 @@ import { expect } from "vite-plus/test";
 
 import { decodeCursor, encodeCursor } from "./search-cursor.ts";
 
+/** @hime5 twilog-mcp.search-cursor.test.fuzz-seed */
 const FUZZ_SEED = 20_261_129;
 
+/** @hime5 twilog-mcp.search-cursor.test.fuzz-runs */
 const FUZZ_RUNS = 300;
 
+/** @hime5 twilog-mcp.search-cursor.test.repeated */
 const REPEATED = 50;
 
+/** @hime5 twilog-mcp.search-cursor.test.first */
 const FIRST = 1;
 
+/** @hime5 twilog-mcp.search-cursor.test.none */
 const NONE = 0;
 
+/** @hime5 twilog-mcp.search-cursor.test.account */
 const ACCOUNT = pipe(TWILOG_ACCOUNTS, Arr.headNonEmpty);
 
 const positionText = (account: string, page: string, skip: string): string =>

@@ -3,7 +3,10 @@ import type { Schema } from "effect";
 
 import type { Rejected } from "./github-oidc.ts";
 
+/** @hime5 repositories.route-response.unauthorized */
 const UNAUTHORIZED = 401;
+
+/** @hime5 repositories.route-response.bad-gateway */
 const BAD_GATEWAY = 502;
 
 export const answeredAs =

@@ -7,8 +7,10 @@ const span = make("span");
 const canvas = make("canvas");
 const section = make("section");
 
+/** @hime5 daw-view.panels.scheme */
 const SCHEME = /^https?:\/\//u;
 
+/** @hime5 daw-view.panels.class */
 const CLASS = {
   panel: "mt-4 overflow-hidden rounded-[14px] border border-line bg-card",
   head: "flex min-w-0 items-center gap-2 px-3 py-2.5",

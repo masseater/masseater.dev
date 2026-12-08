@@ -5,6 +5,7 @@ import { Storage } from "#/storage.ts";
 import { DEFAULT_SETTINGS, LipControls } from "./vowels.ts";
 import type { Centers, Formants } from "./vowels.ts";
 
+/** @hime5 utsushimi.settings.slot */
 const SLOT = "keshin2d.lipsync.v1";
 
 const Pair = Schema.Tuple([Schema.Finite, Schema.Finite]);
@@ -53,4 +54,5 @@ const saveLip = (lip: LipControls): Option.Option<string> =>
     centers: pipe(Option.liftPredicate(lip.centers, hasCenters), Option.map(pairsOf)),
   });
 
+/** @hime5 utsushimi.settings.lip-saved */
 export const LipSaved = { load: loadLip, save: saveLip };

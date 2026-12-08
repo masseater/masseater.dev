@@ -8,8 +8,10 @@ import type { RequestBindings } from "#/shared/claude-request/index.ts";
 
 import { registerTools } from "./tools.ts";
 
+/** @hime5 holon-mcp.tools.test.support.migrations */
 const MIGRATIONS = new URL("../../../migrations/", import.meta.url).href;
 
+/** @hime5 holon-mcp.tools.test.support.d1 */
 const d1 = makeD1({
   migrations: MIGRATIONS,
   tables: ["claude_requests"],
@@ -17,6 +19,7 @@ const d1 = makeD1({
 
 export const { resetDatabase } = d1;
 
+/** @hime5 holon-mcp.tools.test.support.wakes */
 export const wakes: {
   outcome: "fired" | "rejected";
   count: number;
@@ -27,6 +30,7 @@ export const wakes: {
   projects: [],
 };
 
+/** @hime5 holon-mcp.tools.test.support.routine */
 const routine: RequestBindings["CLAUDE_ROUTINE"] = {
   fire: (project) => {
     wakes.count += 1;
@@ -36,6 +40,7 @@ const routine: RequestBindings["CLAUDE_ROUTINE"] = {
   register: () => Promise.resolve(true),
 };
 
+/** @hime5 holon-mcp.tools.test.support.bindings */
 export const bindings: Effect.Effect<RequestBindings> = d1.database.pipe(
   Effect.map((database) => ({ CLAUDE_REQUESTS: database, CLAUDE_ROUTINE: routine })),
 );
@@ -44,6 +49,7 @@ export type Args = Readonly<Record<string, unknown>>;
 
 export type Called = Readonly<{ isError: boolean; text: string }>;
 
+/** @hime5 holon-mcp.tools.test.support.data-line */
 const DATA_LINE = /^data: (?<json>.+)$/mu;
 
 const CallResult = Schema.Struct({

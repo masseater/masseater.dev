@@ -13,8 +13,10 @@ export interface LogLine {
   readonly text: string;
 }
 
+/** @hime5 injection-bisect-demo.log.time-width */
 const TIME_WIDTH = 6;
 
+/** @hime5 injection-bisect-demo.log.next */
 const NEXT = 1;
 
 const stamp = (at: number): string => `+${Str.padStart(TIME_WIDTH)(String(Math.round(at)))}ms`;

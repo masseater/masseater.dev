@@ -12,6 +12,7 @@ import { Query } from "./query.ts";
 import { Stage } from "./setup.ts";
 import { ViewerError } from "./viewer-error.ts";
 
+/** @hime5 utsushimi.viewer.canvas */
 const CANVAS = "#view";
 
 interface Surface {

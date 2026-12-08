@@ -4,6 +4,7 @@ import { OWNER_POLICY_STACK } from "@masseater.dev/owner-stack";
 import { map, mapEffect } from "alchemy/Output";
 import { Effect, Option, Redacted } from "effect";
 
+/** @hime5 mcp-portal.viewer-policies.credential-broker-stack */
 const CREDENTIAL_BROKER_STACK = {
   stack: "masseater-dev-credential-broker",
   stage: "prod",
@@ -12,6 +13,7 @@ const CREDENTIAL_BROKER_STACK = {
 const issued = (secret: Redacted.Redacted | undefined): Effect.Effect<Redacted.Redacted> =>
   Effect.fromOption(Option.fromNullishOr(secret)).pipe(Effect.orDie);
 
+/** @hime5 mcp-portal.viewer-policies.service-token-policy */
 const serviceTokenPolicy = Effect.gen(function* serviceTokenPolicy() {
   const token = yield* Access.ServiceToken("McpServiceToken", {
     name: "mcp-portal-agents",
@@ -35,6 +37,7 @@ const serviceTokenPolicy = Effect.gen(function* serviceTokenPolicy() {
   });
 });
 
+/** @hime5 mcp-portal.viewer-policies.viewer-policies */
 export const viewerPolicies = Effect.gen(function* viewerPolicies() {
   const owner = yield* Access.Policy.ref("OwnerPolicy", OWNER_POLICY_STACK);
   const agents = yield* serviceTokenPolicy;

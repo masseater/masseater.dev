@@ -4,6 +4,7 @@ import { Effect } from "effect";
 import { Database, databaseOf } from "#/shared/db/index.server.ts";
 import { Embedder } from "#/shared/trait/index.server.ts";
 
+/** @hime5 watashi-mcp.d1.test.support.test-d1 */
 const testD1 = makeD1({
   migrations: new URL("../../../drizzle/", import.meta.url).href,
   tables: [
@@ -18,6 +19,7 @@ const testD1 = makeD1({
 
 export const { resetDatabase } = testD1;
 
+/** @hime5 watashi-mcp.d1.test.support.drizzled */
 const drizzled = testD1.database.pipe(Effect.map(databaseOf));
 
 const unusedEmbedder = (): Promise<never> => Promise.reject(new Error("these tests do not embed"));

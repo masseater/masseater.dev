@@ -5,6 +5,7 @@ import { Array as Arr, Effect, Schema, pipe } from "effect";
 
 const encodeSlugs = Schema.encodeEffect(Schema.fromJsonString(Schema.Array(Schema.String)));
 
+/** @hime5 mosaic.items-command.items */
 const items = Effect.gen(function* items() {
   const slugs = yield* encodeSlugs(
     pipe(

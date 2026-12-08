@@ -12,8 +12,13 @@ import { DataTable, LoadedFound, MoreRows, PageSections, Titled } from "#/shared
 
 import { creditRow } from "./credit-row.ts";
 
+/** @hime5 med-db.person-page.kicker */
 const KICKER = "✎ 担当者";
+
+/** @hime5 med-db.person-page.credits */
 const CREDITS = "担当したパート";
+
+/** @hime5 med-db.person-page.headings */
 const HEADINGS = ["メドレー", "No.", "曲", "担当"];
 
 type RevealMsg = typeof RevealMessage.Type;

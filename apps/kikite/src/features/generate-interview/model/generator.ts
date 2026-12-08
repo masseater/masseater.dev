@@ -35,6 +35,7 @@ const agentResearch = (
 ): Effect.Effect<string, GenerationFailed> =>
   toolResult(tooling)({ prompt: prompt.user, system: prompt.system, model, failure: failed });
 
+/** @hime5 kikite.generator.agent-generator */
 export const agentGenerator = Layer.succeed(
   Generator,
   Generator.of({ stream: agentStream, research: agentResearch }),

@@ -111,13 +111,29 @@ export type ResearchAskBody = typeof ResearchAsk.Type;
 export type CorrectionBody = typeof CorrectionRequest.Type;
 export type HeardText = typeof HeardLine.Type;
 
+/** @hime5 kikite.protocol.summary-path */
 export const SUMMARY_PATH = "/api/summary";
+
+/** @hime5 kikite.protocol.question-path */
 export const QUESTION_PATH = "/api/question";
+
+/** @hime5 kikite.protocol.sessions-path */
 export const SESSIONS_PATH = "/api/sessions";
+
+/** @hime5 kikite.protocol.research-path */
 export const RESEARCH_PATH = "/api/research";
+
+/** @hime5 kikite.protocol.correction-path */
 export const CORRECTION_PATH = "/api/correction";
 
+/** @hime5 kikite.protocol.strategy-label */
 export const STRATEGY_LABEL = "方針";
+
+/** @hime5 kikite.protocol.reason-label */
 export const REASON_LABEL = "根拠";
+
+/** @hime5 kikite.protocol.question-label */
 export const QUESTION_LABEL = "質問";
+
+/** @hime5 kikite.protocol.error-label */
 export const ERROR_LABEL = "エラー";

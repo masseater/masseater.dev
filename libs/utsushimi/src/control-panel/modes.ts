@@ -1,28 +1,31 @@
 import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
 
 import type { CameraStart, PanelParts, PanelView } from "#/control-panel/parts.ts";
+import { LIVE_MODES, MODE } from "#/drive-avatar/index.ts";
 import type { Mode } from "#/drive-avatar/index.ts";
 
 import { Dom } from "./dom.ts";
 
+/** @hime5 utsushimi.modes.mode-status */
 const MODE_STATUS: Readonly<Record<string, string>> = {
   mouse: "マウスカーソルの方を向きます",
   demo: "ひとり芝居を、くり返し再生します（声は出ません）",
   manual: "向きや表情を、手で止めています（上の「動かし方」を押すと、戻ります）",
 };
 
+/** @hime5 utsushimi.modes.status */
 const STATUS = {
   preparing: "カメラとモデルを準備中…",
   tracking: "カメラで追従中",
   failed: "カメラを開始できませんでした: ",
 };
 
+/** @hime5 utsushimi.modes.neutral */
 const NEUTRAL = "通常";
-const LIVE: readonly Mode[] = ["mouse", "camera", "demo"];
 
 const fail = (parts: PanelParts, view: PanelView, reason: string): void => {
   if (parts.director.mode === "camera") {
-    parts.director.setMode("mouse");
+    parts.director.setMode(MODE.mouse);
   }
   view.status(`${STATUS.failed}${reason}`);
 };
@@ -80,7 +83,7 @@ const wireButtons = (parts: PanelParts, root: ParentNode): void => {
   for (const button of Dom.all(root, "#modes button", HTMLElement)) {
     button.addEventListener("click", () => {
       const mode = pipe(
-        LIVE,
+        LIVE_MODES,
         Arr.findFirst((live) => live === button.dataset["mode"]),
       );
       if (Option.contains(mode, "mouse")) {
@@ -104,4 +107,5 @@ const wire =
     parts.director.watchMode(show(parts, view));
   };
 
+/** @hime5 utsushimi.modes.modes */
 export const Modes = { wire };

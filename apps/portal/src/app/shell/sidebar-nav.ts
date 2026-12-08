@@ -14,9 +14,13 @@ import { ShellMessage } from "./shell-message.ts";
 import type { ShellMessageValue } from "./shell-message.ts";
 import type { Sidebar } from "./shell-state.ts";
 
+/** @hime5 portal.sidebar-nav.tip-gap */
 const TIP_GAP = 4;
+
+/** @hime5 portal.sidebar-nav.no-delay */
 const NO_DELAY = 0;
 
+/** @hime5 portal.sidebar-nav.link-class */
 const LINK_CLASS =
   "ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground flex h-9 w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-hidden transition-all group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 aria-[current=page]:font-bold";
 
@@ -116,6 +120,7 @@ const Group = ({
         .children(itemsOf({ html, items: group.items, link })),
     );
 
+/** @hime5 portal.sidebar-nav.groups */
 const GROUPS: readonly NavGroup[] = [TOP_GROUP, ...NAV_GROUPS];
 
 const groupsOf = ({

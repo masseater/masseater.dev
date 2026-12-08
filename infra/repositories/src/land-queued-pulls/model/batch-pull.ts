@@ -3,10 +3,13 @@ import { Array as Arr, Duration, Effect, Option, Schema, String as Str, pipe } f
 import { isBroken } from "#/land-queued-pulls/model/pull-request.ts";
 import type { Check, PullRequest } from "#/land-queued-pulls/model/pull-request.ts";
 
+/** @hime5 repositories.batch-pull.batch-branch */
 export const BATCH_BRANCH = "queue/batch";
 
+/** @hime5 repositories.batch-pull.batch-timeout */
 export const BATCH_TIMEOUT = Duration.toMillis(Duration.fromInputUnsafe("10 minutes"));
 
+/** @hime5 repositories.batch-pull.min-batch */
 export const MIN_BATCH = 2;
 
 const MemberShape = Schema.Struct({
@@ -34,7 +37,10 @@ export type Evidence = Readonly<{
   age: number;
 }>;
 
+/** @hime5 repositories.batch-pull.opening */
 const OPENING = "<!-- update-branches:batch:";
+
+/** @hime5 repositories.batch-pull.closing */
 const CLOSING = " -->";
 
 const MemberList = MemberShape.pipe(Schema.Array, Schema.fromJsonString);
@@ -43,6 +49,7 @@ const encodeMembers = Schema.encodeEffect(MemberList);
 
 const decodeMembers = Schema.decodeOption(MemberList);
 
+/** @hime5 repositories.batch-pull.success */
 const SUCCESS: ReadonlySet<string> = new Set(["SUCCESS", "SKIPPED", "NEUTRAL"]);
 
 export const bodyOf = (members: readonly Member[]): Effect.Effect<string> =>

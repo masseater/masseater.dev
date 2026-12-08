@@ -4,5 +4,5 @@ import { served } from "#/shared/read-catalog/lib/served.server.ts";
 
 import { ReadPeople } from "./read-people.ts";
 
-/** @stability experimental */
+/** @hime5 med-db.read-people.server.read-people-live @stability experimental */
 export const ReadPeopleLive = ReadPeople.toLayer(served(() => fromCatalog(personSummaries)));

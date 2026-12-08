@@ -1,13 +1,17 @@
+/** @hime5 rpp-kit-demo.content.site-name */
 export const siteName = "rpp-kit";
 
+/** @hime5 rpp-kit-demo.content.not-found */
 export const notFound = { title: "ページが見つかりません", back: "デモに戻る" };
 
+/** @hime5 rpp-kit-demo.content.hero */
 export const hero = {
   title: "REAPER のプロジェクトを、そのまま import する",
   source: "GitHub で見る",
   href: "https://github.com/masseater/masseater.dev/tree/main/libs/rpp-kit",
 };
 
+/** @hime5 rpp-kit-demo.content.credit */
 export const credit = {
   mark: "♪",
   title: "Timmy Time Adventure / intro.rpp",
@@ -16,10 +20,13 @@ export const credit = {
   license: "GPLv3",
 };
 
+/** @hime5 rpp-kit-demo.content.transport */
 export const transport = { play: "再生", stop: "停止", bpm: "BPM" };
 
+/** @hime5 rpp-kit-demo.content.lane */
 export const lane = { notes: "ノート" };
 
+/** @hime5 rpp-kit-demo.content.playground */
 export const playground = {
   panes: {
     rpp: "intro.rpp",

@@ -1,3 +1,4 @@
+/** @hime5 monkey-test.guard-script.guard-script */
 export const guardScript = `
 window.alert = () => undefined;
 window.confirm = () => false;
@@ -9,5 +10,6 @@ document.addEventListener("click", (event) => {
 }, true);
 `;
 
+/** @hime5 monkey-test.guard-script.links-script */
 export const linksScript =
   "Array.from(document.querySelectorAll('a[href]'), (anchor) => anchor.href)";

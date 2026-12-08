@@ -6,11 +6,22 @@ import { sha256Hex } from "#/shared/lib/digest.ts";
 import { STATUS, status } from "#/shared/lib/responses.ts";
 import { storeFailed } from "#/shared/lib/store-failed.ts";
 
+/** @hime5 telemetry-sink.otlp.date-start */
 const DATE_START = 0;
+
+/** @hime5 telemetry-sink.otlp.date-width */
 const DATE_WIDTH = 10;
+
+/** @hime5 telemetry-sink.otlp.gzip */
 const GZIP = "gzip";
+
+/** @hime5 telemetry-sink.otlp.root */
 const ROOT = "otlp/";
+
+/** @hime5 telemetry-sink.otlp.plain */
 const PLAIN = ".jsonl";
+
+/** @hime5 telemetry-sink.otlp.gzipped */
 const GZIPPED = ".jsonl.gz";
 
 export interface OtlpObject {

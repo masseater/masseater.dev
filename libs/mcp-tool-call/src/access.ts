@@ -8,8 +8,10 @@ export type AccessVerifier = Readonly<{
   audience: string;
 }>;
 
+/** @hime5 mcp-tool-call.access.access-header */
 const ACCESS_HEADER = "cf-access-jwt-assertion";
 
+/** @hime5 mcp-tool-call.access.algorithms */
 const ALGORITHMS = ["RS256"];
 
 const taggedError = Schema.TaggedError;

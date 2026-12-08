@@ -22,7 +22,10 @@ interface Member {
   readonly variant: number;
 }
 
+/** @hime5 mosaic.compose.png */
 const PNG = "image/png";
+
+/** @hime5 mosaic.compose.empty */
 const EMPTY = 0;
 
 const memberOf =

@@ -13,8 +13,10 @@ const route = (path: string): Readonly<{ pattern: string; zoneName: string }> =>
   zoneName: ZONE,
 });
 
+/** @hime5 labs.alchemy.run.routes */
 const routes = pipe([...PAGES, ASSETS_DIR], Arr.map(route));
 
+/** @hime5 labs.alchemy.run.site */
 const site = Website.StaticSite("Labs", { ...ownerSiteDefaults, logpush: true, routes });
 
 export default Stack(

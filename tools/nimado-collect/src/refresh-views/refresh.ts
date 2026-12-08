@@ -4,8 +4,13 @@ import type { CatalogSongValue, CatalogValue } from "#/catalog/index.ts";
 import { jstDate, loadViews, saveViews, keepOnly, observe, pickVideos } from "#/catalog/index.ts";
 import { collect } from "#/progress.ts";
 
+/** @hime5 nimado-collect.refresh.rotation-days */
 const ROTATION_DAYS = 30;
+
+/** @hime5 nimado-collect.refresh.miss-grace-days */
 const MISS_GRACE_DAYS = 3;
+
+/** @hime5 nimado-collect.refresh.today */
 const TODAY = 0;
 
 type Batch = Readonly<{ ids: readonly string[]; views: Readonly<Record<string, number>> }>;

@@ -12,6 +12,7 @@ import { KnobBoard } from "./knob-board.ts";
 import { Sliders } from "./sliders.ts";
 import type { SliderSpec } from "./sliders.ts";
 
+/** @hime5 utsushimi.vowel-group.shape-keys */
 const SHAPE_KEYS: readonly ShapeKnob[] = ["open", "width", "offset"];
 
 export interface VowelGroup {
@@ -56,4 +57,5 @@ const vowelGroup = (parts: PanelParts, vowel: Vowel, box: HTMLElement): VowelGro
   };
 };
 
+/** @hime5 utsushimi.vowel-group.vowel-groups */
 export const VowelGroups = { make: vowelGroup };

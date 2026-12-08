@@ -5,12 +5,16 @@ import { HttpRouter } from "effect/http";
 import type { StarBindings } from "./star-site.server.ts";
 import { starsContext, starsRoutes } from "./stars-routes.server.ts";
 
+/** @hime5 portfolio.stars.test.support.first-salt */
 const FIRST_SALT = "first-salt";
 
+/** @hime5 portfolio.stars.test.support.missing-article */
 export const MISSING_ARTICLE = "/blogs/missing";
 
+/** @hime5 portfolio.stars.test.support.not-found */
 const NOT_FOUND = 404;
 
+/** @hime5 portfolio.stars.test.support.test-d1 */
 const testD1 = makeD1({
   migrations: new URL("../../../../drizzle/", import.meta.url).href,
   tables: ["star"],
@@ -18,12 +22,16 @@ const testD1 = makeD1({
 
 const { database, resetDatabase } = testD1;
 
+/** @hime5 portfolio.stars.test.support.salt */
 const salt = MutableRef.make(FIRST_SALT);
 
+/** @hime5 portfolio.stars.test.support.flooded */
 const flooded = MutableRef.make(false);
 
+/** @hime5 portfolio.stars.test.support.limited */
 const limited = MutableRef.make<readonly string[]>([]);
 
+/** @hime5 portfolio.stars.test.support.returned */
 const returned = MutableRef.make<readonly number[]>([]);
 
 const tallied = (length: number): void => {
@@ -78,6 +86,7 @@ const countingRows = (binding: Readonly<D1Database>): D1Database =>
       ),
   });
 
+/** @hime5 portfolio.stars.test.support.limiter */
 const limiter = {
   limit: ({ key }: Readonly<{ key: string }>): Promise<{ success: boolean }> => {
     MutableRef.update(limited, Arr.append(key));
@@ -97,6 +106,7 @@ const assetFor = (request: Request): Response => {
   return page();
 };
 
+/** @hime5 portfolio.stars.test.support.assets */
 const assets = {
   fetch: (input: Request | string, init?: Readonly<{ method: string }>): Promise<Response> => {
     const request = new Request(input, init);
@@ -109,6 +119,7 @@ export const changeSalt = (next: string): Effect.Effect<void> =>
     MutableRef.set(salt, next);
   });
 
+/** @hime5 portfolio.stars.test.support.reset-site */
 export const resetSite = Effect.sync(() => {
   MutableRef.set(salt, FIRST_SALT);
   MutableRef.set(flooded, false);
@@ -116,22 +127,27 @@ export const resetSite = Effect.sync(() => {
   MutableRef.set(returned, []);
 }).pipe(Effect.andThen(resetDatabase));
 
+/** @hime5 portfolio.stars.test.support.flood */
 export const flood = Effect.sync(() => {
   MutableRef.set(flooded, true);
 });
 
+/** @hime5 portfolio.stars.test.support.limited-keys */
 export const limitedKeys = Effect.sync(() => MutableRef.get(limited));
 
+/** @hime5 portfolio.stars.test.support.forget-returned-rows */
 export const forgetReturnedRows = Effect.sync(() => {
   MutableRef.set(returned, []);
 });
 
+/** @hime5 portfolio.stars.test.support.returned-rows */
 export const returnedRows = Effect.sync(() => MutableRef.get(returned));
 
 const StoredStars = Schema.Array(Schema.Struct({ visitor: Schema.String }));
 
 const decodeStoredStars = Schema.decodeUnknownEffect(StoredStars);
 
+/** @hime5 portfolio.stars.test.support.stored-visitors */
 export const storedVisitors = database.pipe(
   Effect.flatMap((stars) => Effect.promise(() => stars.prepare("SELECT visitor FROM star").all())),
   Effect.flatMap(({ results }) => decodeStoredStars(results)),
@@ -141,6 +157,7 @@ export const storedVisitors = database.pipe(
 
 const { handler } = HttpRouter.toWebHandler(starsRoutes, { disableLogger: true });
 
+/** @hime5 portfolio.stars.test.support.bindings */
 const bindings: Effect.Effect<StarBindings> = database.pipe(
   Effect.map((stars) => ({
     STARS: countingRows(stars),
@@ -150,6 +167,7 @@ const bindings: Effect.Effect<StarBindings> = database.pipe(
   })),
 );
 
+/** @hime5 portfolio.stars.test.support.origin */
 export const ORIGIN = "https://masseater.dev";
 
 export const fromIp = (path: string, method: string, ip: string): Effect.Effect<Response> =>

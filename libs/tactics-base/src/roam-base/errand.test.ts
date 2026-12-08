@@ -4,19 +4,40 @@ import { Array as Arr, pipe } from "effect";
 import { beatAt } from "./errand.ts";
 import type { Assignment, Beat, Duty } from "./errand.ts";
 
+/** @hime5 tactics-base.errand.test.first-salt */
 const FIRST_SALT = 1;
+
+/** @hime5 tactics-base.errand.test.salt-count */
 const SALT_COUNT = 6;
+
+/** @hime5 tactics-base.errand.test.salt-stride */
 const SALT_STRIDE = 3;
+
+/** @hime5 tactics-base.errand.test.salts */
 const SALTS = pipe(
   Arr.range(FIRST_SALT, SALT_COUNT),
   Arr.map((salt) => salt * SALT_STRIDE),
 );
+
+/** @hime5 tactics-base.errand.test.step */
 const STEP = 0.05;
+
+/** @hime5 tactics-base.errand.test.tick */
 const TICK = 0.1;
+
+/** @hime5 tactics-base.errand.test.span */
 const SPAN = 400;
+
+/** @hime5 tactics-base.errand.test.begin */
 const BEGIN = 0;
+
+/** @hime5 tactics-base.errand.test.at-least */
 const AT_LEAST = 4;
+
+/** @hime5 tactics-base.errand.test.pair */
 const PAIR = 2;
+
+/** @hime5 tactics-base.errand.test.errands */
 const ERRANDS: readonly Duty[] = ["hop", "sortie"];
 
 const sampled = (step: number): readonly number[] =>

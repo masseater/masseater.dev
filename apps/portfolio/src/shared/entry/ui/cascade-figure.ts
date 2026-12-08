@@ -17,28 +17,37 @@ import { FLOW_HEIGHT, STAGE_WIDTH } from "./cascade-frame.ts";
 import { edgeShapes, placement, serviceBoxes, stageBoxes } from "./cascade-layout.ts";
 import type { EdgeShape, ServiceBox, StageBox, Status } from "./cascade-layout.ts";
 
+/** @hime5 portfolio.cascade-figure.replay-label */
 const REPLAY_LABEL = "連鎖を再生";
 
+/** @hime5 portfolio.cascade-figure.arrow */
 const ARROW = "cascade-arrow";
 
+/** @hime5 portfolio.cascade-figure.visible */
 const VISIBLE = { threshold: 0.4 };
 
+/** @hime5 portfolio.cascade-figure.arrow-size */
 const ARROW_SIZE = "8";
 
+/** @hime5 portfolio.cascade-figure.arrow-tip */
 const ARROW_TIP = "4";
 
+/** @hime5 portfolio.cascade-figure.service-class */
 const serviceClass = {
   running: "cascade-service",
   stopped: "cascade-service cascade-service-stopped",
 } as const satisfies Record<Status, string>;
 
+/** @hime5 portfolio.cascade-figure.edge-class */
 const edgeClass = {
   running: "cascade-edge",
   stopped: "cascade-edge cascade-edge-stopped",
 } as const satisfies Record<Status, string>;
 
+/** @hime5 portfolio.cascade-figure.marker-end */
 const MARKER_END = `url(#${ARROW})`;
 
+/** @hime5 portfolio.cascade-figure.arrow-path */
 const ARROW_PATH = `M0,0L${ARROW_SIZE},${ARROW_TIP}L0,${ARROW_SIZE}Z`;
 
 const delayStyle = (delay: number): Readonly<Record<`--${string}`, string>> => ({
@@ -154,8 +163,10 @@ const ArrowMarker = <Msg>(html: Html.H<Msg>): Html.SvgElement<Msg, never, SVGDef
 
 const toEdges = edgeShapes(cascadeLinks);
 
+/** @hime5 portfolio.cascade-figure.view-box */
 const VIEW_BOX = `0 0 ${STAGE_WIDTH} ${FLOW_HEIGHT}`;
 
+/** @hime5 portfolio.cascade-figure.aspect-ratio */
 const ASPECT_RATIO = `${STAGE_WIDTH} / ${FLOW_HEIGHT}`;
 
 const clickedOn = (id: string): typeof CascadeMessage.Type => CascadeMessage.Clicked({ id });

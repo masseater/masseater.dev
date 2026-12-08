@@ -7,7 +7,10 @@ import { DRUMS, midiTracks } from "./midi.ts";
 import type { MidiTrack } from "./midi.ts";
 import { VOICES } from "./voices.ts";
 
+/** @hime5 nembrook.midi.test.one */
 const ONE = 1;
+
+/** @hime5 nembrook.midi.test.two */
 const TWO = 2;
 
 const namesOf = (tracks: readonly MidiTrack[]): readonly string[] =>

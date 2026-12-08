@@ -6,6 +6,7 @@ import { LEVEL } from "./levels.ts";
 import { shaped } from "./shaping.ts";
 import { kept } from "./tone.ts";
 
+/** @hime5 ai-produced.voice-bus.voice */
 const VOICE = {
   rumble: { kind: SVF.high, cutoff: 160, resonance: 0.7 },
   presence: { kind: "peak", hertz: 3400, gain: 1.5, resonance: 0.8 },

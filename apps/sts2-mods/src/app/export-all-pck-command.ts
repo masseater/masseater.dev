@@ -14,14 +14,19 @@ import {
 } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
 
+/** @hime5 sts2-mods.export-all-pck-command.megadot-version */
 const MEGADOT_VERSION = "4.5.1-m.14";
 
+/** @hime5 sts2-mods.export-all-pck-command.megadot-sha256 */
 const MEGADOT_SHA256 = "d245de0cd79ebffa83c87ae505e944fefd6beafd1496e9ce413f3a6c272dec3c";
 
+/** @hime5 sts2-mods.export-all-pck-command.megadot-url */
 const MEGADOT_URL = `https://megadot.megacrit.com/${MEGADOT_VERSION}/megadot-${MEGADOT_VERSION}-linux-x86_64-editor-csharp.zip`;
 
+/** @hime5 sts2-mods.export-all-pck-command.megadot-binary */
 const MEGADOT_BINARY = /^MegaDot_.*_mono_linux\.x86_64$/u;
 
+/** @hime5 sts2-mods.export-all-pck-command.sdk-line */
 const SDK_LINE = /\[(?<sdk>[^\]]+)\]$/u;
 
 const taggedError = Schema.TaggedError;
@@ -31,6 +36,7 @@ class MegaDotUnavailable extends taggedError<
   { readonly brand: unique symbol }
 >()("MegaDotUnavailable", { message: Schema.String }) {}
 
+/** @hime5 sts2-mods.export-all-pck-command.verified-archive */
 const verifiedArchive = Effect.gen(function* verifiedArchive() {
   const client = yield* HttpClient.HttpClient;
   const response = yield* client.get(MEGADOT_URL);
@@ -72,6 +78,7 @@ const binaryIn = Effect.fn("binaryIn")(function* binaryIn(directory: string) {
   });
 });
 
+/** @hime5 sts2-mods.export-all-pck-command.downloaded-mega-dot */
 const downloadedMegaDot = Effect.gen(function* downloadedMegaDot() {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -87,6 +94,7 @@ const downloadedMegaDot = Effect.gen(function* downloadedMegaDot() {
   return yield* binaryIn(directory);
 });
 
+/** @hime5 sts2-mods.export-all-pck-command.mega-dot */
 const megaDot = Config.String("GODOT_PATH").pipe(
   Config.option,
   Effect.flatMap(
@@ -100,6 +108,7 @@ const megaDot = Config.String("GODOT_PATH").pipe(
 const sdkOf = (line: string): Option.Option<string> =>
   groupOf("sdk")(SDK_LINE.exec(Str.trim(line)));
 
+/** @hime5 sts2-mods.export-all-pck-command.dotnet-root */
 const dotnetRoot = Effect.gen(function* dotnetRoot() {
   const path = yield* Path.Path;
   const sdks = yield* outputOf({ command: "dotnet", args: ["--list-sdks"] });
@@ -125,6 +134,7 @@ const modsWithAssets = Effect.fn("modsWithAssets")(function* modsWithAssets(root
   );
 });
 
+/** @hime5 sts2-mods.export-all-pck-command.export-all-pck */
 const exportAllPck = Effect.gen(function* exportAllPck() {
   const path = yield* Path.Path;
   const root = path.resolve(import.meta.dirname, "..", "..");

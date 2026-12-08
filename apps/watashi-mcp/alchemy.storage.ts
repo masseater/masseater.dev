@@ -6,6 +6,7 @@ import { Effect, Option } from "effect";
 import { PREFIX } from "./src/shared/config/app-name.ts";
 import { CONVERSATION_UPLOAD_DATASET, TOOL_CALL_DATASET } from "./src/shared/config/index.ts";
 
+/** @hime5 watashi-mcp.alchemy.storage.storage */
 export const storage = Effect.gen(function* storage() {
   const DB = yield* japanDatabase("DB", {
     name: Option.some(`${PREFIX}db`),

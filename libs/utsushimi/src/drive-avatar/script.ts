@@ -43,6 +43,7 @@ export interface TimedCue {
   readonly line: Option.Option<Line>;
 }
 
+/** @hime5 utsushimi.script.cues */
 const CUES: readonly Cue[] = SCRIPT;
 
 interface Clock {
@@ -77,8 +78,10 @@ const timeline = (): readonly TimedCue[] => {
   return timed;
 };
 
+/** @hime5 utsushimi.script.timeline */
 export const TIMELINE = timeline();
 
+/** @hime5 utsushimi.script.script-length */
 export const SCRIPT_LENGTH = pipe(
   Arr.last(TIMELINE),
   Option.match({ onNone: () => ZERO, onSome: (last) => last.time }),

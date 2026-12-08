@@ -20,13 +20,28 @@ import { POINTER, VIEWPORT, sentInputsOf } from "#/features/measure-zoom/model/s
 import type { Scale, Sequence, Step } from "#/features/measure-zoom/model/sequences.ts";
 import { widthOf } from "#/features/measure-zoom/model/zoom.ts";
 
+/** @hime5 holons.browser.quiet-ms */
 const QUIET_MS = 500;
+
+/** @hime5 holons.browser.poll-ms */
 const POLL_MS = 50;
+
+/** @hime5 holons.browser.settle-timeout-seconds */
 const SETTLE_TIMEOUT_SECONDS = 20;
+
+/** @hime5 holons.browser.never */
 const NEVER = 0;
+
+/** @hime5 holons.browser.first */
 const FIRST = 0;
+
+/** @hime5 holons.browser.last-offset */
 const LAST_OFFSET = 1;
+
+/** @hime5 holons.browser.double */
 const DOUBLE = 2;
+
+/** @hime5 holons.browser.real-scale */
 const REAL_SCALE = 0;
 
 const taggedError = Schema.TaggedError;
@@ -36,13 +51,16 @@ export class BrowserError extends taggedError<BrowserError, { readonly brand: un
   { cause: Schema.Unknown },
 ) {}
 
+/** @hime5 holons.browser.poll */
 const POLL = Schedule.spaced(Duration.millis(POLL_MS));
 
+/** @hime5 holons.browser.not-settled */
 const NOT_SETTLED = BrowserError.make({ cause: "The page did not commit a viewBox." });
 
 const attempt = <Value>(evaluate: () => Promise<Value>): Effect.Effect<Value, BrowserError> =>
   Effect.tryPromise({ try: evaluate, catch: (cause) => BrowserError.make({ cause }) });
 
+/** @hime5 holons.browser.executable */
 const executable = Effect.gen(function* executable() {
   const installation = yield* Effect.try({
     try: () => Launcher.getFirstInstallation(),
@@ -157,6 +175,7 @@ const perform = ({
     }),
   );
 
+/** @hime5 holons.browser.probes */
 const PROBES = [startRecording, recordInputs, recordFrames, recordEntries, recordCommits];
 
 const loadPage = Effect.fn("holons.zoom.load")(function* loadPage({

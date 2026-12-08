@@ -2,16 +2,25 @@ import { Array as Arr, Boolean as Bool, Option, pipe } from "effect";
 
 import { STEPS_PER_BAR, STEPS_PER_BEAT } from "#/song/index.ts";
 
-import { byStart } from "./score.ts";
+import { byStart, TRACK } from "./score.ts";
 import type { Span, Voiced } from "./score.ts";
 import { songOf, sourceNotes } from "./sections.ts";
 import type { Section, Songs } from "./sections.ts";
 import { HALF, NONE, ONE } from "./units.ts";
 
+/** @hime5 nembrook.lead.downbeat-velocity */
 const DOWNBEAT_VELOCITY = 118;
+
+/** @hime5 nembrook.lead.offbeat-velocity */
 const OFFBEAT_VELOCITY = 108;
+
+/** @hime5 nembrook.lead.long-note */
 const LONG_NOTE = 3;
+
+/** @hime5 nembrook.lead.long-gate */
 const LONG_GATE = 0.35;
+
+/** @hime5 nembrook.lead.short-gate */
 const SHORT_GATE = 0.2;
 
 export interface Placed extends Span {
@@ -73,7 +82,7 @@ export const leadOf = (melody: readonly Placed[]): readonly Voiced[] =>
   pipe(
     melody,
     Arr.map((note): Voiced => ({
-      track: "Lead",
+      track: TRACK.lead,
       pitch: note.pitch,
       start: note.start,
       len: gateOf(note.len),

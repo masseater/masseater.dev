@@ -2,16 +2,22 @@ import { Array as Arr, DateTime, Option, String as Str, pipe } from "effect";
 
 export type Period = Readonly<{ from: string; to: string }>;
 
+/** @hime5 watashi-mcp.life-calendar.monday */
 const MONDAY = 1;
 
+/** @hime5 watashi-mcp.life-calendar.one-day */
 const ONE_DAY = 1;
 
+/** @hime5 watashi-mcp.life-calendar.month-length */
 const MONTH_LENGTH = 7;
 
+/** @hime5 watashi-mcp.life-calendar.midnight */
 const MIDNIGHT = "T00:00:00Z";
 
+/** @hime5 watashi-mcp.life-calendar.max-days */
 const MAX_DAYS = 3660;
 
+/** @hime5 watashi-mcp.life-calendar.first-offset */
 const FIRST_OFFSET = 0;
 
 const dayTime = (day: string): Option.Option<DateTime.Utc> => DateTime.make(`${day}${MIDNIGHT}`);

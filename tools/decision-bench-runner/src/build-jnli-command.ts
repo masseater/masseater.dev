@@ -16,20 +16,28 @@ import { askThrice, splitOf, tally, writeLabeled } from "#/label-items/index.ts"
 import { benchLayer } from "#/runtime.ts";
 import { readJsonl, sha256 } from "#/store.ts";
 
+/** @hime5 decision-bench-runner.build-jnli-command.task */
 const TASK: TaskId = "jnli";
 
+/** @hime5 decision-bench-runner.build-jnli-command.opus-sample */
 const OPUS_SAMPLE = 200;
 
+/** @hime5 decision-bench-runner.build-jnli-command.label-concurrency */
 const LABEL_CONCURRENCY = 4;
 
+/** @hime5 decision-bench-runner.build-jnli-command.first */
 const FIRST = 0;
 
+/** @hime5 decision-bench-runner.build-jnli-command.jglue-commit */
 const JGLUE_COMMIT = "6f071c09316baae89c3d083a90985b4b1cb9968c";
 
+/** @hime5 decision-bench-runner.build-jnli-command.source */
 const SOURCE = `JGLUE JNLI v1.3 valid (yahoojapan/JGLUE@${JGLUE_COMMIT})`;
 
+/** @hime5 decision-bench-runner.build-jnli-command.license */
 const LICENSE = "CC BY-SA 4.0";
 
+/** @hime5 decision-bench-runner.build-jnli-command.options */
 const OPTIONS = {
   entailment: "文1が正しいなら、文2も必ず正しい（含意）",
   contradiction: "文1が正しいなら、文2は正しくない（矛盾）",

@@ -15,13 +15,20 @@ export type TargetPool = Readonly<{
   dispose: () => void;
 }>;
 
+/** @hime5 tactics-base.targets.supersample */
 const SUPERSAMPLE = { fine: 2, plain: 1, budget: 2_000_000 } as const;
+
+/** @hime5 tactics-base.targets.pool-limit */
 const POOL_LIMIT = 24;
+
+/** @hime5 tactics-base.targets.crisp */
 const CRISP = {
   minFilter: NearestFilter,
   magFilter: NearestFilter,
   generateMipmaps: false,
 } as const;
+
+/** @hime5 tactics-base.targets.smooth */
 const SMOOTH = {
   minFilter: LinearFilter,
   magFilter: LinearFilter,

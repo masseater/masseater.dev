@@ -20,10 +20,13 @@ interface Span {
   readonly end: number;
 }
 
+/** @hime5 injection-bisect-demo.overlay.first */
 const FIRST = 0;
 
+/** @hime5 injection-bisect-demo.overlay.next */
 const NEXT = 1;
 
+/** @hime5 injection-bisect-demo.overlay.last */
 const LAST = -1;
 
 const byDepth = Order.mapInput(Order.Number, (row: Row) => row.depth);
@@ -84,6 +87,7 @@ const toneAt = (trace: Trace, focus: Option.Option<number>, at: number): Tone =>
   return rowTone(visibleRows(trace, focus), at);
 };
 
+/** @hime5 injection-bisect-demo.overlay.not-run */
 const NOT_RUN = traceOf([]);
 
 export const piecesOf = ({

@@ -9,13 +9,17 @@ import { brokerFailed, runTool } from "#/shared/api/index.ts";
 
 import { AccessTokenInput } from "./access-token-input.ts";
 
+/** @hime5 sundries.access-token-tools.one-token */
 const ONE_TOKEN = 1;
 
+/** @hime5 sundries.access-token-tools.description */
 const DESCRIPTION =
   "Return an OAuth access token for one of the owner's sites behind Cloudflare Access.";
 
+/** @hime5 sundries.access-token-tools.input-schema */
 const INPUT_SCHEMA = toolSchemaOf(AccessTokenInput);
 
+/** @hime5 sundries.access-token-tools.output-schema */
 const OUTPUT_SCHEMA = toolSchemaOf(
   Schema.Struct({
     status: Schema.Literals(["ok", "login"]).annotate({

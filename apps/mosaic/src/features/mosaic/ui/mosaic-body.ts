@@ -12,9 +12,10 @@ import type { MosaicMessageValue, ViewerStatus } from "./mosaic-message.ts";
 import { MosaicStage } from "./mosaic-stage.ts";
 import { overlayState, visitResult } from "./mosaic-state.ts";
 
+/** @hime5 mosaic.mosaic-body.failed */
 const FAILED = "モザイクを読み込めませんでした";
 
-/** @stability experimental */
+/** @hime5 mosaic.mosaic-body.data-layer @stability experimental */
 export const DataLayer = Layer.mergeAll(LoadVisit.layer, LoadTiles.layer).pipe(
   Layer.provide(FetchHttpClient.layer),
 );

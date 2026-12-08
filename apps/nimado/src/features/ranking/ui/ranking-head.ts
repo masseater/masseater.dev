@@ -3,6 +3,7 @@ import type { Html } from "effect/ui/html";
 
 import { TEXT } from "#/shared/ranking/index.ts";
 
+/** @hime5 nimado.ranking-head.number-cell */
 const NUMBER_CELL = "py-2 pl-2 text-right font-normal";
 
 const numberHead = <Msg>(html: Html.H<Msg>, text: string): HtmlElement<Msg, "th"> =>

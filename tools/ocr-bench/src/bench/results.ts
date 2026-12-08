@@ -9,8 +9,10 @@ import { JaWildTextPagesSchema, SyntheticPagesSchema } from "./page.ts";
 import type { Page } from "./page.ts";
 import { ResultsError } from "./results-error.ts";
 
+/** @hime5 ocr-bench.results.indent */
 const INDENT = { space: 2 } as const;
 
+/** @hime5 ocr-bench.results.root */
 const ROOT = new URL("../../", import.meta.url);
 
 const ReadingSchema = Schema.Union([
@@ -51,11 +53,13 @@ const asResultsError = (error: Readonly<{ message: string }>): ResultsError =>
 
 const pathOf = (relative: string): string => new URL(relative, ROOT).pathname;
 
+/** @hime5 ocr-bench.results.summary */
 const SUMMARY = new URL("../../../../libs/ocr-measurements/ja-bench.json", import.meta.url)
   .pathname;
 
 const SummaryJson = Schema.fromJsonString(JaBenchSummarySchema, INDENT);
 
+/** @hime5 ocr-bench.results.empty */
 const EMPTY: readonly Reading[] = [];
 
 const resultsPath = (engine: string): string => pathOf(`results/${fileNameOf(engine)}`);
@@ -65,6 +69,7 @@ const withImage = (page: (typeof JaWildTextPagesSchema.Type)[number]): Page => (
   image: pathOf(`.cache/images/${page.id}.png`),
 });
 
+/** @hime5 ocr-bench.results.make-results */
 const makeResults = Effect.gen(function* makeResults() {
   const fs = yield* FileSystem.FileSystem;
   const synthetic = fs.readFileString(pathOf("data/synthetic.json")).pipe(
@@ -110,4 +115,5 @@ const makeResults = Effect.gen(function* makeResults() {
   });
 });
 
+/** @hime5 ocr-bench.results.results-layer */
 export const resultsLayer = Layer.effect(Results, makeResults).pipe(Layer.provide(nodeServices));

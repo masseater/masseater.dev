@@ -2,12 +2,14 @@ import { query } from "@anthropic-ai/claude-agent-sdk";
 import type { Options, SDKMessage, SDKResultMessage } from "@anthropic-ai/claude-agent-sdk";
 import { Effect, Result, Stream } from "effect";
 
+/** @hime5 kikite.agent-text-stream.quiet-options */
 export const QUIET_OPTIONS = {
   settingSources: [],
   persistSession: false,
   thinking: { type: "disabled" },
 } satisfies Options;
 
+/** @hime5 kikite.agent-text-stream.text-options */
 const TEXT_OPTIONS = {
   ...QUIET_OPTIONS,
   includePartialMessages: true,

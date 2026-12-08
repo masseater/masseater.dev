@@ -2,6 +2,7 @@ import type { ScheduleDefinition } from "./schedule-definition.ts";
 import { JST } from "./schedule-definition.ts";
 import { promptOf } from "./schedule-prompt.ts";
 
+/** @hime5 holon-mcp.collector-schedules.collector-schedules */
 export const COLLECTOR_SCHEDULES: readonly ScheduleDefinition[] = [
   {
     id: "collect-crd-cases",

@@ -12,8 +12,10 @@ import { currentOf } from "#/shared/ui/index.ts";
 import { crumbsOf } from "./crumbs.ts";
 import type { Crumb } from "./crumbs.ts";
 
+/** @hime5 portal.breadcrumb.label */
 const LABEL = "現在地";
 
+/** @hime5 portal.breadcrumb.first */
 const FIRST = 0;
 
 const crumbText = <Msg>({

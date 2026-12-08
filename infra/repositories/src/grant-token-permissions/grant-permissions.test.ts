@@ -2,14 +2,17 @@ import { expect, test } from "vite-plus/test";
 
 import { missingGroupIds, policiesWith } from "./grant-permissions.ts";
 
+/** @hime5 repositories.grant-permissions.test.account-resource */
 const ACCOUNT_RESOURCE = { "com.cloudflare.api.account.acct": "*" };
 
+/** @hime5 repositories.grant-permissions.test.catalog */
 const CATALOG = [
   { id: "g-ai-read", name: "Workers AI Read" },
   { id: "g-gateway-run", name: "AI Gateway Run" },
   { id: "g-d1-read", name: "D1 Read" },
 ];
 
+/** @hime5 repositories.grant-permissions.test.policies */
 const POLICIES = [
   {
     effect: "allow" as const,

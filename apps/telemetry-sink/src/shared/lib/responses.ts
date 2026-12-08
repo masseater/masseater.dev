@@ -1,3 +1,4 @@
+/** @hime5 telemetry-sink.responses.status */
 export const STATUS = {
   ok: 200,
   created: 201,

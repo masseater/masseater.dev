@@ -15,16 +15,22 @@ import type { PlatformError } from "effect/PlatformError";
 
 import { movedDocumentPath } from "#/app/vite/standard-site-paths.ts";
 
+/** @hime5 portfolio.standard-site-paths-command.service */
 const SERVICE = "https://bsky.social";
 
+/** @hime5 portfolio.standard-site-paths-command.document */
 const DOCUMENT = "site.standard.document";
 
+/** @hime5 portfolio.standard-site-paths-command.source-dir */
 const SOURCE_DIR = "content/slogs";
 
+/** @hime5 portfolio.standard-site-paths-command.config-file */
 const CONFIG_FILE = "sequoia.json";
 
+/** @hime5 portfolio.standard-site-paths-command.page-size */
 const PAGE_SIZE = 100;
 
+/** @hime5 portfolio.standard-site-paths-command.markdown */
 const MARKDOWN = /\.md$/u;
 
 const SequoiaConfig = Schema.fromJsonString(Schema.Struct({ publicationUri: Schema.String }));
@@ -158,6 +164,7 @@ const slugsIn = (
     ),
   );
 
+/** @hime5 portfolio.standard-site-paths-command.program */
 const program = Effect.gen(function* moveDocuments() {
   const fileSystem = yield* FileSystem.FileSystem;
   const identifier = yield* Config.String("ATP_IDENTIFIER");

@@ -6,7 +6,10 @@ import { eventsBetween } from "#/song/index.ts";
 import { centerOf, glideAt, isKeyed, rowIndex } from "./roll-layout.ts";
 import type { Keys, RollLayout } from "./roll-layout.ts";
 
+/** @hime5 daw-view.roll-pick.reach */
 const REACH = 3;
+
+/** @hime5 daw-view.roll-pick.half */
 const HALF = 2;
 
 export interface Sounding {

@@ -28,20 +28,28 @@ export const CascadeStateSchema = Schema.Union([
 
 export type CascadeState = typeof CascadeStateSchema.Type;
 
+/** @hime5 portfolio.cascade.running */
 export const RUNNING: CascadeState = { status: "running" };
 
+/** @hime5 portfolio.cascade.first-round */
 const FIRST_ROUND = 1;
 
+/** @hime5 portfolio.cascade.next */
 const NEXT = 1;
 
+/** @hime5 portfolio.cascade.origin-depth */
 const ORIGIN_DEPTH = 0;
 
+/** @hime5 portfolio.cascade.first-stage */
 const FIRST_STAGE = 0;
 
+/** @hime5 portfolio.cascade.stage-gap */
 const STAGE_GAP = 1400;
 
+/** @hime5 portfolio.cascade.hop-gap */
 const HOP_GAP = 600;
 
+/** @hime5 portfolio.cascade.stages */
 export const stages: readonly Stage[] = [
   { id: "own", label: "当事者の店", rows: 2 },
   { id: "partner", label: "取引先", rows: 2 },
@@ -49,6 +57,7 @@ export const stages: readonly Stage[] = [
   { id: "world", label: "世界中", rows: 3 },
 ];
 
+/** @hime5 portfolio.cascade.cascade-nodes */
 export const cascadeNodes: readonly CascadeNode[] = [
   { id: "allnet", label: "ALL.Net", detail: "2026年11月", stage: "own", column: "left", row: 0 },
   {
@@ -136,6 +145,7 @@ export const cascadeNodes: readonly CascadeNode[] = [
   },
 ];
 
+/** @hime5 portfolio.cascade.cascade-links */
 export const cascadeLinks: readonly CascadeLink[] = [
   { source: "allnet", target: "arcade", label: "オンライン" },
   { source: "nichirei", target: "kfc", label: "食品物流" },

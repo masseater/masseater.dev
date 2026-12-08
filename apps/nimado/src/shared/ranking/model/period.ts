@@ -11,10 +11,19 @@ export interface Window {
 
 export type Input = Readonly<{ search: RankingSearch; dates: readonly string[] }>;
 
+/** @hime5 nimado.period.date-start */
 const DATE_START = 0;
+
+/** @hime5 nimado.period.date-length */
 const DATE_LENGTH = 10;
+
+/** @hime5 nimado.period.one */
 const ONE = 1;
+
+/** @hime5 nimado.period.seven */
 const SEVEN = 7;
+
+/** @hime5 nimado.period.thirty */
 const THIRTY = 30;
 
 const isoDate = (time: DateTime.Utc): string =>
@@ -54,6 +63,7 @@ const earliest = (dates: readonly string[]): Option.Option<string> =>
     onNonEmpty: (all) => Option.some(Arr.min(all, Order.String)),
   });
 
+/** @hime5 nimado.period.no-date */
 const NO_DATE = "";
 
 const orElse = (chosen: string | undefined, fallback: Option.Option<string>): string =>
@@ -73,6 +83,7 @@ const custom = (input: Input): Option.Option<Window> =>
     Order.isLessThan(Order.String)(start, end),
   );
 
+/** @hime5 nimado.period.periods */
 const PERIODS: Readonly<Record<PeriodValue, (input: Input) => Option.Option<Window>>> = {
   all: () => Option.none(),
   "1": preset(ONE),

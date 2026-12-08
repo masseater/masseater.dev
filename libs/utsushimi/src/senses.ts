@@ -8,8 +8,13 @@ import { openMicrophone } from "#/sync-lips/index.ts";
 import type { LipControls, Microphone } from "#/sync-lips/index.ts";
 import type { Vowel } from "#/vowels.ts";
 
+/** @hime5 utsushimi.senses.frame-rate */
 const FRAME_RATE = 60;
+
+/** @hime5 utsushimi.senses.frame */
 const FRAME = ONE / FRAME_RATE;
+
+/** @hime5 utsushimi.senses.tracker */
 const TRACKER = { wasm: "mediapipe-wasm", model: "face_landmarker.task" };
 
 type CameraState = "off" | "starting" | "ready";

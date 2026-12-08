@@ -1,6 +1,7 @@
 import { Clock, Effect, FileSystem, Option, Path, String as Str } from "effect";
 import type { PlatformError, Scope } from "effect";
 
+/** @hime5 watashi.lock.stale-lock-millis */
 const STALE_LOCK_MILLIS = 600_000;
 
 const safe = Str.replaceAll(/[^\w.-]/gu, "_");

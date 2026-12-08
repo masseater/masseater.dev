@@ -39,5 +39,5 @@ const runClaude = Effect.fn("command.claude")(function* runClaude(
   });
 });
 
-/** @internal */
+/** @hime5 work-metrics.claude-command.claude-command @internal */
 export const claudeCommand = Command.make("claude", { dir: dirFlag, out: outFlag }, runClaude);

@@ -11,8 +11,10 @@ const entry = (
   tags,
 });
 
+/** @hime5 portfolio.tag-filter.test.both */
 const both = entry("a", ["OSS", "CI"]);
 
+/** @hime5 portfolio.tag-filter.test.entries */
 const entries = [both, entry("b", ["OSS"]), entry("c", [])];
 
 describe("tagCounts", () => {

@@ -10,6 +10,7 @@ import { ReadMemos, ReadRecords, ReadSessions } from "#/shared/watashi/index.ts"
 
 import { ActivityCard } from "./activity-card.ts";
 
+/** @hime5 portal.activity-panel.no-filter */
 const NO_FILTER = {} as const;
 
 /** @stability experimental */

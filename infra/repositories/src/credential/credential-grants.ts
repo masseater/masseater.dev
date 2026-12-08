@@ -7,6 +7,7 @@ type Grant = Readonly<{
   zone: readonly PermissionGroupName[];
 }>;
 
+/** @hime5 repositories.credential-grants.deploy */
 const DEPLOY: Grant = {
   account: [
     "Account Settings Read",
@@ -30,6 +31,7 @@ const extend = (extra: Partial<Grant>): Grant => ({
   zone: [...DEPLOY.zone, ...(extra.zone ?? [])],
 });
 
+/** @hime5 repositories.credential-grants.exposure */
 const EXPOSURE: Grant = {
   account: [
     "Access: Apps and Policies Read",
@@ -41,6 +43,7 @@ const EXPOSURE: Grant = {
   zone: ["Zone Read", "DNS Read", "Workers Routes Read"],
 };
 
+/** @hime5 repositories.credential-grants.profiles */
 const PROFILES = {
   deploy: DEPLOY,
   transforms: extend({
@@ -63,6 +66,7 @@ const PROFILES = {
   exposure: EXPOSURE,
 } as const satisfies Readonly<Record<string, Grant>>;
 
+/** @hime5 repositories.credential-grants.repository-ids */
 const REPOSITORY_IDS = {
   "ai-produced": "1403877758",
   aredoko: "1432805145",
@@ -92,8 +96,10 @@ const grantKeyOf = (repository: GrantedRepository, environment?: string): string
     }),
   );
 
+/** @hime5 repositories.credential-grants.exposure-grant-key */
 export const EXPOSURE_GRANT_KEY = grantKeyOf("masseater.dev", "exposure");
 
+/** @hime5 repositories.credential-grants.credential-grants */
 const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   "1403864815": "access",
   [grantKeyOf("ai-produced")]: "deploy",
@@ -112,11 +118,12 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [grantKeyOf("yohaku", "production")]: "access",
 };
 
-/** @msch github-permission-level */
+/** @hime5 github-permission-level */
 export const PERMISSION_LEVELS = ["read", "write"] as const;
 
 export type PermissionLevel = (typeof PERMISSION_LEVELS)[number];
 
+/** @hime5 repositories.credential-grants.github-app-permissions */
 export const GITHUB_APP_PERMISSIONS = {
   actions: "read",
   administration: "write",
@@ -134,6 +141,7 @@ export type GitHubGrant = Readonly<{
   repositories?: readonly string[];
 }>;
 
+/** @hime5 repositories.credential-grants.release-repositories */
 const RELEASE_REPOSITORIES: readonly GrantedRepository[] = [
   "aredoko",
   "lint-kit",
@@ -154,6 +162,7 @@ const releaseGrant = (repository: GrantedRepository): readonly [string, GitHubGr
 
 export const [, MASSEATER_DEV_GITHUB_GRANT] = releaseGrant("masseater.dev");
 
+/** @hime5 repositories.credential-grants.github-grants */
 const GITHUB_GRANTS: Readonly<Record<string, GitHubGrant>> = {
   [EXPOSURE_GRANT_KEY]: { permissions: { metadata: "read" } },
   [grantKeyOf("masseater.dev", "github")]: {
@@ -173,23 +182,27 @@ const GITHUB_GRANTS: Readonly<Record<string, GitHubGrant>> = {
   ...Rec.fromEntries(pipe(RELEASE_REPOSITORIES, Arr.map(releaseGrant))),
 };
 
+/** @hime5 repositories.credential-grants.bot-permissions */
 const BOT_PERMISSIONS = {
   contents: "write",
   pull_requests: "write",
   metadata: "read",
 } as const satisfies Readonly<Record<string, PermissionLevel>>;
 
+/** @hime5 repositories.credential-grants.merge-queue-permissions */
 const MERGE_QUEUE_PERMISSIONS = {
   ...BOT_PERMISSIONS,
   workflows: "write",
 } as const satisfies Readonly<Record<string, PermissionLevel>>;
 
+/** @hime5 repositories.credential-grants.release-tag-permissions */
 const RELEASE_TAG_PERMISSIONS = {
   contents: "write",
   workflows: "write",
   metadata: "read",
 } as const satisfies Readonly<Record<string, PermissionLevel>>;
 
+/** @hime5 repositories.credential-grants.workflow-github-grants */
 export const WORKFLOW_GITHUB_GRANTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   "autofix.yml": BOT_PERMISSIONS,
   "publish.yml": RELEASE_TAG_PERMISSIONS,
@@ -197,10 +210,13 @@ export const WORKFLOW_GITHUB_GRANTS: Readonly<Record<string, Readonly<Record<str
   "update-branches.yml": MERGE_QUEUE_PERMISSIONS,
 };
 
+/** @hime5 repositories.credential-grants.npm-grants */
 const NPM_GRANTS: readonly string[] = [grantKeyOf("masseater.dev", "npm")];
 
+/** @hime5 repositories.credential-grants.atproto-grants */
 const ATPROTO_GRANTS: readonly string[] = [grantKeyOf("masseater.dev", "bootstrap")];
 
+/** @hime5 repositories.credential-grants.hub-secret-grants */
 const HUB_SECRET_GRANTS = {
   DISCORD_BOT_TOKEN: [grantKeyOf("mirucord")],
   DISCORD_CLIENT_SECRET: [grantKeyOf("mirucord")],
@@ -210,14 +226,19 @@ const HUB_SECRET_GRANTS = {
 
 export type HubSecretName = keyof typeof HUB_SECRET_GRANTS;
 
+/** @hime5 repositories.credential-grants.hub-secret-names */
 export const HUB_SECRET_NAMES = Rec.keys(HUB_SECRET_GRANTS);
 
+/** @hime5 repositories.credential-grants.hub-secrets */
 export const HUB_SECRETS: Readonly<Record<HubSecretName, HubSecretName>> = pipe(
   HUB_SECRET_GRANTS,
   Rec.map((_keys, name) => name),
 );
 
+/** @hime5 repositories.credential-grants.account-scope */
 const ACCOUNT_SCOPE = "com.cloudflare.api.account";
+
+/** @hime5 repositories.credential-grants.zone-scope */
 const ZONE_SCOPE = "com.cloudflare.api.account.zone";
 
 export type Policy = Readonly<{

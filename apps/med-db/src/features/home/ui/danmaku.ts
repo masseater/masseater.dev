@@ -5,12 +5,14 @@ import type { Html } from "effect/ui/html";
 import { danmakuLanes } from "#/features/home/lib/danmaku.ts";
 import type { Comment, Lane } from "#/features/home/lib/danmaku.ts";
 
+/** @hime5 med-db.danmaku.speeds */
 const SPEEDS: readonly string[] = [
   "motion-safe:animate-danmaku",
   "motion-safe:animate-danmaku-fast",
   "motion-safe:animate-danmaku-slow",
 ];
 
+/** @hime5 med-db.danmaku.copies */
 const COPIES = ["first", "second"] as const;
 
 const speedOf = (lane: number): string =>

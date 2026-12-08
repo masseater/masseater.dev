@@ -16,6 +16,7 @@ import {
 } from "./atoms.ts";
 import type { Asking, Entry, Input } from "./atoms.ts";
 
+/** @hime5 kikite.heard.one */
 const ONE = 1;
 
 /** @internal */

@@ -9,6 +9,7 @@ export type Crumb = Readonly<{ label: string; to: Option.Option<AppRouteValue> }
 
 const here = (label: string): Crumb => ({ label, to: Option.none() });
 
+/** @hime5 portal.crumbs.search */
 const SEARCH = "検索";
 
 /** @stability experimental */

@@ -4,23 +4,55 @@ import type { Item, Outcome } from "#/item/index.ts";
 
 import { metric, usage } from "./score.ts";
 
+/** @hime5 decision-bench-runner.score.test.none */
 const NONE = 0;
+
+/** @hime5 decision-bench-runner.score.test.one */
 const ONE = 1;
+
+/** @hime5 decision-bench-runner.score.test.option-count */
 const OPTION_COUNT = 3;
+
+/** @hime5 decision-bench-runner.score.test.third */
 const THIRD = ONE / OPTION_COUNT;
+
+/** @hime5 decision-bench-runner.score.test.two */
 const TWO = 2;
+
+/** @hime5 decision-bench-runner.score.test.two-thirds */
 const TWO_THIRDS = TWO / OPTION_COUNT;
+
+/** @hime5 decision-bench-runner.score.test.macro-f1 */
 const MACRO_F1 = TWO_THIRDS / OPTION_COUNT;
+
+/** @hime5 decision-bench-runner.score.test.brier */
 const BRIER = 0.02;
+
+/** @hime5 decision-bench-runner.score.test.half */
 const HALF = 0.5;
+
+/** @hime5 decision-bench-runner.score.test.high */
 const HIGH = 0.9;
+
+/** @hime5 decision-bench-runner.score.test.higher */
 const HIGHER = 0.8;
+
+/** @hime5 decision-bench-runner.score.test.mid-high */
 const MID_HIGH = 0.7;
+
+/** @hime5 decision-bench-runner.score.test.mid */
 const MID = 0.6;
+
+/** @hime5 decision-bench-runner.score.test.low */
 const LOW = 0.1;
+
+/** @hime5 decision-bench-runner.score.test.fast-ms */
 const FAST_MS = 100;
+
+/** @hime5 decision-bench-runner.score.test.answered-cost */
 const ANSWERED_COST = 0.001;
 
+/** @hime5 decision-bench-runner.score.test.base */
 const base = {
   text: "state",
   criteria: "question",
@@ -61,6 +93,7 @@ const probability = (value: number): Outcome => ({
   costUsd: 0,
 });
 
+/** @hime5 decision-bench-runner.score.test.failure */
 const failure: Outcome = { status: "failed", reason: "unsupported", latencyMs: FAST_MS };
 
 describe("metric", () => {

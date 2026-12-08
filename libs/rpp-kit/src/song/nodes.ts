@@ -6,8 +6,10 @@ export type Query = Readonly<{ chunk: Chunk; token: string }>;
 
 export type ParamQuery = Readonly<{ chunk: Chunk; token: string; index: number }>;
 
+/** @hime5 rpp-kit.nodes.param-index */
 export const PARAM_INDEX = { first: 0, second: 1, third: 2, fourth: 3 } as const;
 
+/** @hime5 rpp-kit.nodes.zero */
 export const ZERO = 0;
 
 export const linesOf = ({ chunk, token }: Query): readonly Line[] =>

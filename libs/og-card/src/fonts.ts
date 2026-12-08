@@ -1,12 +1,22 @@
 import { Effect } from "effect";
 import type { Font } from "satori";
 
+/** @hime5 og-card.fonts.bold */
 export const BOLD = 700;
+
+/** @hime5 og-card.fonts.regular */
 export const REGULAR = 400;
 
+/** @hime5 og-card.fonts.latin */
 export const LATIN = "Noto Sans JP Latin";
+
+/** @hime5 og-card.fonts.japanese */
 export const JAPANESE = "Noto Sans JP";
+
+/** @hime5 og-card.fonts.serif-latin */
 export const SERIF_LATIN = "Noto Serif JP Latin";
+
+/** @hime5 og-card.fonts.serif-japanese */
 export const SERIF_JAPANESE = "Noto Serif JP";
 
 export type FontFile = Readonly<{
@@ -15,6 +25,7 @@ export type FontFile = Readonly<{
   url: string;
 }>;
 
+/** @hime5 og-card.fonts.sans-font-files */
 export const sansFontFiles: readonly FontFile[] = [
   {
     name: LATIN,
@@ -40,6 +51,7 @@ export const sansFontFiles: readonly FontFile[] = [
   },
 ];
 
+/** @hime5 og-card.fonts.serif-font-files */
 export const serifFontFiles: readonly FontFile[] = [
   {
     name: SERIF_LATIN,

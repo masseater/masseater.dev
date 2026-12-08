@@ -7,14 +7,31 @@ import { admit } from "#/attempt-window.ts";
 import type { RouteInput } from "#/credential/index.ts";
 import type { SealFailed } from "#/sealed-value.ts";
 
+/** @hime5 repositories.atproto.atproto-did */
 const ATPROTO_DID = "did:plc:sz2kxumpsjbch3kgnsjjed5z";
+
+/** @hime5 repositories.atproto.atproto-service */
 const ATPROTO_SERVICE = "https://bsky.social";
+
+/** @hime5 repositories.atproto.app-password-key */
 export const APP_PASSWORD_KEY = "atp_app_password";
+
+/** @hime5 repositories.atproto.attempts-key */
 const ATTEMPTS_KEY = "atp_attempts";
+
+/** @hime5 repositories.atproto.app-password-path */
 const APP_PASSWORD_PATH = "/atproto/app-password";
+
+/** @hime5 repositories.atproto.no-content */
 const NO_CONTENT = 204;
+
+/** @hime5 repositories.atproto.no-body */
 const NO_BODY = Option.getOrNull(Option.none());
+
+/** @hime5 repositories.atproto.unauthorized */
 const UNAUTHORIZED = 401;
+
+/** @hime5 repositories.atproto.too-many-requests */
 const TOO_MANY_REQUESTS = 429;
 
 const Submission = Schema.fromJsonString(Schema.Struct({ password: Schema.NonEmptyString }));
@@ -65,6 +82,7 @@ const admitAttempt = (env: AppStoreEnv): Effect.Effect<boolean> =>
     return yield* swapRow({ ...attempts, expected: stored, value: admission.stored });
   });
 
+/** @hime5 repositories.atproto.limited */
 const limited: Effect.Effect<Response> = Effect.logWarning("atproto.app_password_limited").pipe(
   Effect.map(() => new Response("", { status: TOO_MANY_REQUESTS })),
 );

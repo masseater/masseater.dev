@@ -1,5 +1,6 @@
 import type { Work } from "#/shared/song/model/song.ts";
 
+/** @hime5 ai-produced.kuraku-narikake.work.work */
 export const work: Work = {
   title: "暗くなりかけ",
   style: "liquid funk",

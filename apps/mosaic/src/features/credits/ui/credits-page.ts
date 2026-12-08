@@ -12,8 +12,13 @@ import { AppRoute, CreditsRoute } from "#/shared/config/index.ts";
 
 import { CreditsList } from "./credits-list.ts";
 
+/** @hime5 mosaic.credits-page.heading */
 const HEADING = "クレジット";
+
+/** @hime5 mosaic.credits-page.back */
 const BACK = "モザイクに戻る";
+
+/** @hime5 mosaic.credits-page.sources */
 const SOURCES = [
   "VocaDB API",
   "YouTube API",
@@ -38,6 +43,7 @@ const sourceItems = <Msg>({
     Array.map((line) => html.li.key(line).children(line)),
   );
 
+/** @hime5 mosaic.credits-page.data-layer */
 const DataLayer = LoadCredits.layer.pipe(Layer.provide(FetchHttpClient.layer));
 
 const CreditsPageNoDeps = Html.component({

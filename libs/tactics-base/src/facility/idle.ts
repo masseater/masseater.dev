@@ -11,11 +11,14 @@ export type Beat = Readonly<{ time: number; tick: number; alert: Alert }>;
 
 export type Idle = (beat: Beat) => void;
 
+/** @hime5 tactics-base.idle.door */
 const DOOR = {
   travel: 1.42,
   open: { idle: 0.55, watched: 0.8, busy: 1 },
   pace: 0.09,
 } as const;
+
+/** @hime5 tactics-base.idle.walk */
 const WALK = {
   rate: 8,
   loop: 40,
@@ -33,18 +36,26 @@ const WALK = {
     { at: 40, x: 2.475, depth: 1.205 },
   ],
 } as const;
+
+/** @hime5 tactics-base.idle.beacon */
 const BEACON = {
   idle: { period: 16, lit: 5 },
   watched: { period: 4, lit: 2 },
   busy: { period: 4, lit: 2 },
 } as const;
+
+/** @hime5 tactics-base.idle.spin */
 const SPIN = { idle: 0.07, watched: 0.2, busy: 0.35, turn: 6.2832 } as const;
+
+/** @hime5 tactics-base.idle.spray */
 const SPRAY = {
   rate: { idle: 1.2, watched: 2.4, busy: 2.4 },
   beats: 2,
   out: 0.35,
   back: -0.1,
 } as const;
+
+/** @hime5 tactics-base.idle.bars */
 const BARS = {
   hold: { idle: 2, watched: 1, busy: 1 },
   levels: { idle: 4, watched: 5, busy: 5 },
@@ -56,6 +67,8 @@ const BARS = {
   base: 1,
   pair: 2,
 } as const;
+
+/** @hime5 tactics-base.idle.jib */
 const JIB = {
   rate: 0.22,
   phase: 1,
@@ -64,7 +77,11 @@ const JIB = {
   lean: { idle: 0, watched: 0, busy: 0.25 },
   amber: { period: 10, lit: 5 },
 } as const;
+
+/** @hime5 tactics-base.idle.even */
 const EVEN = 0;
+
+/** @hime5 tactics-base.idle.once */
 const ONCE = 1;
 
 const strides = (pace: number): ((tick: number) => number) => {
@@ -175,6 +192,7 @@ const site = (plant: Plant): Idle => {
   };
 };
 
+/** @hime5 tactics-base.idle.idles */
 const IDLES: Readonly<Record<FacilityKind, (plant: Plant, pace: number) => Idle>> = {
   hangar,
   comms,

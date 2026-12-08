@@ -19,8 +19,10 @@ export type Finding = Readonly<{
 /** @internal */
 export type Detector = (text: string) => Effect.Effect<readonly Finding[], WatashiFailed>;
 
+/** @hime5 watashi.detector.scanned-path */
 const SCANNED_PATH = "conversation.jsonl";
 
+/** @hime5 watashi.detector.ranks */
 const RANKS: Readonly<Record<Found["confidence"], number>> = { low: 0, medium: 1, high: 2 };
 
 const mostSpecificFirst = Order.flip(
@@ -30,7 +32,7 @@ const mostSpecificFirst = Order.flip(
 const unavailable = (failure: { readonly message: string }): WatashiFailed =>
   WatashiFailed.make({ reason: "Secrets", message: failure.message });
 
-/** @internal */
+/** @hime5 watashi.detector.secret-detector @internal */
 export const secretDetector: Effect.Effect<Detector, WatashiFailed> = makeDetector(
   SECRET_RULES,
 ).pipe(

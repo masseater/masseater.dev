@@ -34,24 +34,44 @@ type AuthState = Readonly<{
   refreshes: number;
 }>;
 
+/** @hime5 watashi.oauth.test.base */
 const BASE = "https://watashi.test";
+
+/** @hime5 watashi.oauth.test.owner-only */
 const OWNER_ONLY = 0o600;
+
+/** @hime5 watashi.oauth.test.permission-range */
 const PERMISSION_RANGE = 0o1000;
+
+/** @hime5 watashi.oauth.test.near-expiry */
 const NEAR_EXPIRY = 10_000;
+
+/** @hime5 watashi.oauth.test.bad-request */
 const BAD_REQUEST = 400;
+
+/** @hime5 watashi.oauth.test.created */
 const CREATED = 201;
+
+/** @hime5 watashi.oauth.test.not-found */
 const NOT_FOUND = 404;
+
+/** @hime5 watashi.oauth.test.expires-in */
 const EXPIRES_IN = 3600;
+
+/** @hime5 watashi.oauth.test.one */
 const ONE = 1;
 
+/** @hime5 watashi.oauth.test.metadata */
 const METADATA = {
   authorization_endpoint: `${BASE}/api/auth/oauth2/authorize`,
   token_endpoint: `${BASE}/api/auth/oauth2/token`,
   registration_endpoint: `${BASE}/api/auth/oauth2/register`,
 };
 
+/** @hime5 watashi.oauth.test.protected-resource */
 const PROTECTED_RESOURCE = { resource: `${BASE}/mcp`, authorization_servers: [`${BASE}/api/auth`] };
 
+/** @hime5 watashi.oauth.test.encoder */
 const encoder = new TextEncoder();
 
 const challengeOf = (verifier: string): Effect.Effect<string> =>
@@ -171,6 +191,7 @@ const fakeAuth = (): FakeAuth => {
   };
 };
 
+/** @hime5 watashi.oauth.test.temp-home */
 const tempHome = Effect.gen(function* makeHome() {
   const fs = yield* FileSystem.FileSystem;
   return yield* fs.makeTempDirectoryScoped({ prefix: "watashi-oauth-" });
@@ -196,6 +217,7 @@ const expectSaved = Effect.fnUntraced(function* savedOnlyForOwner(
   expect(info.mode % PERMISSION_RANGE).toBe(OWNER_ONLY);
 });
 
+/** @hime5 watashi.oauth.test.signs-in */
 const signsIn = Effect.gen(function* signIn() {
   const real = yield* HttpClient.HttpClient;
   const home = yield* tempHome;
@@ -217,6 +239,7 @@ const signsIn = Effect.gen(function* signIn() {
   ]);
 }).pipe(Effect.scoped);
 
+/** @hime5 watashi.oauth.test.refreshes-near-expiry */
 const refreshesNearExpiry = Effect.gen(function* refreshes() {
   const home = yield* tempHome;
   const auth = fakeAuth();
@@ -245,6 +268,7 @@ const refreshesNearExpiry = Effect.gen(function* refreshes() {
   expect(accessOf(second)).toStrictEqual(Option.some("access-r1"));
 }).pipe(Effect.scoped);
 
+/** @hime5 watashi.oauth.test.anonymous */
 const anonymous = Effect.gen(function* withoutLogin() {
   const home = yield* tempHome;
   const token = yield* freshAccessToken(home).pipe(

@@ -11,6 +11,7 @@ import type { Scored } from "./rank.ts";
 import { vectorStore } from "./vector-store.ts";
 import type { Located } from "./vector-store.ts";
 
+/** @hime5 kogane.workspace-index.root-concurrency */
 const ROOT_CONCURRENCY = 4;
 
 export class WorkspaceIndex extends Context.Service<
@@ -45,7 +46,7 @@ const suggestionOf = ({ item: { root, workspace }, score }: Scored<Located>): Su
   score,
 });
 
-/** @internal */
+/** @hime5 kogane.workspace-index.workspace-index-layer @internal */
 export const workspaceIndexLayer: Layer.Layer<
   WorkspaceIndex,
   never,

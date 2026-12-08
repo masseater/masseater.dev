@@ -18,6 +18,7 @@ export type PushRequest = Readonly<{
   cwd: string;
 }>;
 
+/** @hime5 watashi.session.none */
 const NONE = 0;
 
 /** @internal */

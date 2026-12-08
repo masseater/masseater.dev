@@ -5,10 +5,16 @@ import { AppRoute } from "#/shared/routes/index.ts";
 
 import { PageTitle } from "./page-title.ts";
 
+/** @hime5 med-db.missing.title */
 const TITLE = "見つかりません";
+
+/** @hime5 med-db.missing.description */
 const DESCRIPTION = "このページは登録されていないか、削除されました。";
+
+/** @hime5 med-db.missing.back */
 const BACK = "トップへ戻る";
 
+/** @hime5 med-db.missing.home */
 const HOME = AppRoute.print(AppRoute.Home());
 
 /** @stability experimental */

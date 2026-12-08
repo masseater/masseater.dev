@@ -24,7 +24,10 @@ import type { Look, Post, PostUniforms } from "./post.ts";
 import { createTargetPool } from "./targets.ts";
 import type { TargetPool, Targets } from "./targets.ts";
 
+/** @hime5 tactics-base.screen.backdrop */
 const BACKDROP = { color: 0x12_13_19, opaque: 1, clear: 0 } as const;
+
+/** @hime5 tactics-base.screen.unit-ratio */
 const UNIT_RATIO = 1;
 
 export type Shot = Readonly<{

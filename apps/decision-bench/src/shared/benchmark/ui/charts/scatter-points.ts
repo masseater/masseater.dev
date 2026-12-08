@@ -12,23 +12,41 @@ import type { LabelSpot } from "./label-placement.ts";
 import { taskDetail } from "./model-detail.ts";
 import type { Axis, ScatterPoint } from "./score-scatter-model.ts";
 
+/** @hime5 decision-bench.scatter-points.headroom */
 const HEADROOM = 1.3;
+
+/** @hime5 decision-bench.scatter-points.latency-step */
 const LATENCY_STEP = 100;
+
+/** @hime5 decision-bench.scatter-points.min-cost-usd */
 const MIN_COST_USD = 0.1;
+
+/** @hime5 decision-bench.scatter-points.cost-digits */
 const COST_DIGITS = 3;
+
+/** @hime5 decision-bench.scatter-points.cost-step */
 const COST_STEP = 10;
 
+/** @hime5 decision-bench.scatter-points.unit */
 const UNIT = 1;
+
+/** @hime5 decision-bench.scatter-points.plot-width */
 const PLOT_WIDTH = 330;
+
+/** @hime5 decision-bench.scatter-points.plot-height */
 const PLOT_HEIGHT = 170;
+
+/** @hime5 decision-bench.scatter-points.no-spot */
 const NO_SPOT: LabelSpot = { dx: ORIGIN, dy: ORIGIN, ring: "near" };
 
+/** @hime5 decision-bench.scatter-points.latency-axis */
 export const LATENCY_AXIS: Axis = {
   name: "p50 ms",
   upper: (max) => Math.ceil((max * HEADROOM) / LATENCY_STEP) * LATENCY_STEP,
   format: String,
 };
 
+/** @hime5 decision-bench.scatter-points.cost-axis */
 export const COST_AXIS: Axis = {
   name: "USD",
   upper: (max) => Math.max(Math.ceil(max * HEADROOM * COST_STEP) / COST_STEP, MIN_COST_USD),

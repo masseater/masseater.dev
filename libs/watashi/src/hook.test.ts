@@ -28,15 +28,31 @@ type Env = Readonly<Record<string, string>>;
 
 type Setup = Readonly<{ root: string; transcript: string; base: Env; server: FakeWatashi }>;
 
+/** @hime5 watashi.hook.test.session */
 const SESSION = "d2ecb348-3cde-4a66-93b9-6229842073a9";
+
+/** @hime5 watashi.hook.test.client-id */
 const CLIENT_ID = "client.access";
+
+/** @hime5 watashi.hook.test.client-secret */
 const CLIENT_SECRET = "client-secret";
+
+/** @hime5 watashi.hook.test.subagent */
 const SUBAGENT = "agent-abc";
+
+/** @hime5 watashi.hook.test.put-count */
 const PUT_COUNT = 2;
+
+/** @hime5 watashi.hook.test.get-count */
 const GET_COUNT = 2;
+
+/** @hime5 watashi.hook.test.none */
 const NONE = 0;
+
+/** @hime5 watashi.hook.test.without-service */
 const WITHOUT_SERVICE: Env = { MCP_ACCESS_CLIENT_ID: "", MCP_ACCESS_CLIENT_SECRET: "" };
 
+/** @hime5 watashi.hook.test.encoder */
 const encoder = new TextEncoder();
 
 const lineOf = (id: string, extra = ""): string =>
@@ -44,6 +60,7 @@ const lineOf = (id: string, extra = ""): string =>
 
 const keyOf = (file = SESSION): string => `claude-code/${SESSION}/${file}`;
 
+/** @hime5 watashi.hook.test.setup */
 const setup = Effect.gen(function* prepare() {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -80,6 +97,7 @@ const stop = Effect.fnUntraced(function* runStop(test: Setup, env: Env) {
   );
 });
 
+/** @hime5 watashi.hook.test.sends-complete-lines */
 const sendsCompleteLines = Effect.gen(function* partial() {
   const test = yield* setup;
   yield* append(test, `${lineOf("1")}${lineOf("2")}{"type":"user","uuid":"u3"`);
@@ -101,6 +119,7 @@ const sendsCompleteLines = Effect.gen(function* partial() {
   expect(authorized).toBe(true);
 }).pipe(Effect.scoped);
 
+/** @hime5 watashi.hook.test.masks-secrets */
 const masksSecrets = Effect.gen(function* masks() {
   const test = yield* setup;
   const secret = githubToken();
@@ -121,6 +140,7 @@ const masksSecrets = Effect.gen(function* masks() {
   ]);
 }).pipe(Effect.scoped);
 
+/** @hime5 watashi.hook.test.resumes-from-server */
 const resumesFromServer = Effect.gen(function* resumes() {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -135,6 +155,7 @@ const resumesFromServer = Effect.gen(function* resumes() {
   expect(test.server.count("GET")).toBe(GET_COUNT);
 }).pipe(Effect.scoped);
 
+/** @hime5 watashi.hook.test.realigns */
 const realigns = Effect.gen(function* realign() {
   const test = yield* setup;
   yield* append(test, lineOf("1"));
@@ -144,6 +165,7 @@ const realigns = Effect.gen(function* realign() {
   expect(test.server.text(keyOf())).toBe(lineOf("1"));
 }).pipe(Effect.scoped);
 
+/** @hime5 watashi.hook.test.sends-subagents */
 const sendsSubagents = Effect.gen(function* subagents() {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -157,6 +179,7 @@ const sendsSubagents = Effect.gen(function* subagents() {
   expect(test.server.text(keyOf(`subagents/${SUBAGENT}`))).toBe(lineOf("9"));
 }).pipe(Effect.scoped);
 
+/** @hime5 watashi.hook.test.adds-metadata */
 const addsMetadata = Effect.gen(function* metadata() {
   const test = yield* setup;
   yield* append(test, lineOf("1"));
@@ -170,6 +193,7 @@ const addsMetadata = Effect.gen(function* metadata() {
   ]);
 }).pipe(Effect.scoped);
 
+/** @hime5 watashi.hook.test.respects-opt-out */
 const respectsOptOut = Effect.gen(function* disabled() {
   const test = yield* setup;
   yield* append(test, lineOf("1"));
@@ -178,6 +202,7 @@ const respectsOptOut = Effect.gen(function* disabled() {
   expect(test.server.requests()).toHaveLength(NONE);
 }).pipe(Effect.scoped);
 
+/** @hime5 watashi.hook.test.needs-login */
 const needsLogin = Effect.gen(function* anonymous() {
   const test = yield* setup;
   yield* append(test, lineOf("1"));
@@ -186,6 +211,7 @@ const needsLogin = Effect.gen(function* anonymous() {
   expect(test.server.requests()).toHaveLength(NONE);
 }).pipe(Effect.scoped);
 
+/** @hime5 watashi.hook.test.hour */
 const HOUR = 3_600_000;
 
 const loggedIn = Effect.fnUntraced(function* writeLogin(test: Setup) {
@@ -206,6 +232,7 @@ const pushesOf = (server: FakeWatashi): readonly string[] =>
     Arr.map((request) => request.authorization),
   );
 
+/** @hime5 watashi.hook.test.uses-login */
 const usesLogin = Effect.gen(function* login() {
   const test = yield* setup;
   yield* loggedIn(test);

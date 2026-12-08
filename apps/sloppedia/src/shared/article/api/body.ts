@@ -3,6 +3,7 @@ import type { MarkdownModule } from "@masseater.dev/entry-markdown/effect-ui";
 import { Effect, Option, Schema } from "effect";
 import { Query } from "effect/ui";
 
+/** @hime5 sloppedia.body.store */
 const store = bodyStore(() => import.meta.glob<MarkdownModule>("/content/*.md"));
 
 const pathOf = (slug: string): string => `/content/${slug}.md`;

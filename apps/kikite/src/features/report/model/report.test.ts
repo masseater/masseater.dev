@@ -10,16 +10,34 @@ type Step =
   | Readonly<{ at: number; strategy: StrategyId; rating: Rating }>
   | Readonly<{ at: number }>;
 
+/** @hime5 kikite.report.test.median-ms */
 const MEDIAN_MS = 2000;
+
+/** @hime5 kikite.report.test.max-ms */
 const MAX_MS = 5000;
+
+/** @hime5 kikite.report.test.withdrawn */
 const WITHDRAWN = 3;
+
+/** @hime5 kikite.report.test.asked-concrete */
 const ASKED_CONCRETE = 3;
+
+/** @hime5 kikite.report.test.open-first */
 const OPEN_FIRST = 4;
+
+/** @hime5 kikite.report.test.open-last */
 const OPEN_LAST = 1;
+
+/** @hime5 kikite.report.test.next-first */
 const NEXT_FIRST = 5;
+
+/** @hime5 kikite.report.test.next-last */
 const NEXT_LAST = 2;
+
+/** @hime5 kikite.report.test.later */
 const LATER = 60_000;
 
+/** @hime5 kikite.report.test.steps */
 const STEPS: readonly Step[] = [
   { at: 1000, strategy: "concrete", rating: "good" },
   { at: 5000 },
@@ -45,6 +63,7 @@ const entryOf = (step: Step, id: number): Entry => {
   return { kind: "speech", id, text: "", by: "voice", ...step };
 };
 
+/** @hime5 kikite.report.test.report */
 const REPORT = reportOf({
   entries: pipe(STEPS, Arr.map(entryOf)),
   progress: [

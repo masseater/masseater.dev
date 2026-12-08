@@ -4,6 +4,7 @@ import { createGpuRenderer } from "./gpu-renderer.ts";
 import { drawScene, isFading } from "./render.ts";
 import type { Renderer, Target } from "./renderer-contract.ts";
 
+/** @hime5 mosaic.renderer.accent-property */
 const ACCENT_PROPERTY = "--primary";
 
 const canvasRenderer = (canvas: HTMLCanvasElement, accent: string): Option.Option<Renderer> =>

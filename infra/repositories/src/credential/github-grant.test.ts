@@ -5,8 +5,10 @@ import { WORKFLOW_GITHUB_GRANTS } from "./credential-grants.ts";
 import { githubGrantOf } from "./github-oidc.ts";
 import type { Claims } from "./github-oidc.ts";
 
+/** @hime5 repositories.github-grant.test.ecosystems-id */
 const ECOSYSTEMS_ID = "1473813525";
 
+/** @hime5 repositories.github-grant.test.table */
 const TABLE = {
   github: {
     [ECOSYSTEMS_ID]: { permissions: { contents: "write" }, repositories: ["ecosystems"] },
@@ -15,6 +17,7 @@ const TABLE = {
   workflows: WORKFLOW_GITHUB_GRANTS,
 };
 
+/** @hime5 repositories.github-grant.test.publish */
 const PUBLISH: typeof Claims.Type = {
   repository_owner: "masseater",
   repository_owner_id: "62135405",
@@ -27,6 +30,7 @@ const PUBLISH: typeof Claims.Type = {
   workflow_ref: "masseater/ecosystems/.github/workflows/publish.yml@refs/heads/main",
 };
 
+/** @hime5 repositories.github-grant.test.tag-grant */
 const TAG_GRANT = {
   permissions: { contents: "write", workflows: "write", metadata: "read" },
   repositories: ["ecosystems"],

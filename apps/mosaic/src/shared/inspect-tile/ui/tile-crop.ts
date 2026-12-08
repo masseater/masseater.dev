@@ -6,6 +6,7 @@ import type { Html } from "effect/ui/html";
 
 import type { TileCrop as Crop } from "#/shared/mosaic/index.ts";
 
+/** @hime5 mosaic.tile-crop.origin */
 const ORIGIN = 0;
 
 const DrawCrop = Mount.make(

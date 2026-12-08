@@ -17,22 +17,36 @@ type Query = Readonly<{ path: Option.Option<string>; days: number }>;
 
 type GroupQuery = Readonly<{ alias: string; order: string; filter: string; label: string }>;
 
+/** @hime5 sundries.analytics-tools.graphql-url */
 const GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql";
+
+/** @hime5 sundries.analytics-tools.token-url */
 const TOKEN_URL = "https://web-analytics-token/";
+
+/** @hime5 sundries.analytics-tools.host */
 const HOST = "masseater.dev";
+
+/** @hime5 sundries.analytics-tools.row-limit */
 const ROW_LIMIT = 100;
+
+/** @hime5 sundries.analytics-tools.direct */
 const DIRECT = "(direct)";
+
+/** @hime5 sundries.analytics-tools.filter-type */
 const FILTER_TYPE = "[RumPageloadEventsAdaptiveGroupsFilter_InputObject!]!";
 
+/** @hime5 sundries.analytics-tools.description */
 const DESCRIPTION =
   "Read masseater.dev page views and visits per path; the numbers are private, so never copy them anywhere public.";
 
+/** @hime5 sundries.analytics-tools.input-schema */
 const INPUT_SCHEMA = toolSchemaOf(AnalyticsInput);
 
 const Rows = Schema.Array(
   Schema.Struct({ label: Schema.String, pageViews: Schema.Finite, visits: Schema.Finite }),
 );
 
+/** @hime5 sundries.analytics-tools.output-schema */
 const OUTPUT_SCHEMA = toolSchemaOf(
   Schema.Struct({
     window: Schema.Struct({ datetime_geq: Schema.String, datetime_leq: Schema.String }),
@@ -47,6 +61,7 @@ const OUTPUT_SCHEMA = toolSchemaOf(
 const groups = ({ alias, order, filter, label }: GroupQuery): string =>
   `${alias}: rumPageloadEventsAdaptiveGroups(limit: ${String(ROW_LIMIT)}, orderBy: [${order}], filter: { AND: ${filter} }) { count sum { visits } dimensions { label: ${label} } }`;
 
+/** @hime5 sundries.analytics-tools.report */
 const REPORT = `query ($account: string!, $site: ${FILTER_TYPE}, $page: ${FILTER_TYPE}) {
   viewer { accounts(filter: { accountTag: $account }) {
     ${groups({ alias: "path", order: "count_DESC", filter: "$site", label: "requestPath" })}

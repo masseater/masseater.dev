@@ -7,16 +7,20 @@ import { filterPeople, filterSongs, filterVideos } from "./filter.ts";
 
 const decodeVideo = Schema.decodeEffect(Schema.fromJsonString(VideoSummaryJson));
 
+/** @hime5 med-db.filter.test.video-fixture */
 const videoFixture = decodeVideo(
   '{"id":1,"title":"ニコニコメドレー","kind":"medley","videoId":"sm123","uploader":"投稿者","publishedAt":null,"thumbnailUrl":null,"partCount":3}',
 ).pipe(Effect.orDie);
 
+/** @hime5 med-db.filter.test.collab-fixture */
 const collabFixture = decodeVideo(
   '{"id":2,"title":"合作","kind":"collab","videoId":"sm456","uploader":"投稿者","publishedAt":null,"thumbnailUrl":null,"partCount":3}',
 ).pipe(Effect.orDie);
 
+/** @hime5 med-db.filter.test.song */
 const SONG = { id: 1, title: "曲", artist: "作者", useCount: 1, aliases: ["Alias"] };
 
+/** @hime5 med-db.filter.test.person */
 const PERSON = { id: 1, name: "担当者", creditCount: 1, aliases: [] };
 
 describe("filterVideos", () => {

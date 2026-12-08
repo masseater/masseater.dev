@@ -42,10 +42,13 @@ const queuedOf = (id: string): Effect.Effect<readonly (typeof Queued.Type)[]> =>
     Effect.orDie,
   );
 
+/** @hime5 holon-mcp.mcp.tools.schedules.test.minute */
 const MINUTE = 60_000;
 
+/** @hime5 holon-mcp.mcp.tools.schedules.test.daily-check */
 const DAILY_CHECK = "daily-check";
 
+/** @hime5 holon-mcp.mcp.tools.schedules.test.tokyo-hour-of-daily-check */
 const TOKYO_HOUR_OF_DAILY_CHECK = 14;
 
 const definition = (id: string): (typeof SCHEDULES)[number] =>
@@ -63,6 +66,7 @@ const View = Schema.Struct({
 
 const decodeViews = Schema.decodeUnknownEffect(Schema.Struct({ schedules: Schema.Array(View) }));
 
+/** @hime5 holon-mcp.mcp.tools.schedules.test.views */
 const views = toolValue("list_schedules").pipe(
   Effect.flatMap(decodeViews),
   Effect.map(({ schedules }) => schedules),
@@ -72,8 +76,10 @@ const views = toolValue("list_schedules").pipe(
 const tokyoHourOf = (at: number): number =>
   DateTime.makeUnsafe(at).pipe(DateTime.setZoneNamedUnsafe("Asia/Tokyo"), DateTime.getPart("hour"));
 
+/** @hime5 holon-mcp.mcp.tools.schedules.test.daily-check-definition */
 const dailyCheck = definition(DAILY_CHECK);
 
+/** @hime5 holon-mcp.mcp.tools.schedules.test.next-slot */
 const nextSlot = Cron.next(Cron.parseUnsafe(dailyCheck.cron, dailyCheck.timezone)).getTime();
 
 it.effect("一覧は定義をそのまま返し、すべての定義が次の実行時刻を持つ", () =>
@@ -127,8 +133,10 @@ it.effect("毎分の配りは、直近 10 分に時刻の来た枠を定義の�
 const detailOf = (id: string): Effect.Effect<Option.Option<ScheduleDetail>> =>
   provided(scheduleDetail(id));
 
+/** @hime5 holon-mcp.mcp.tools.schedules.test.daily-check-times */
 const DAILY_CHECK_TIMES = ["14:10"];
 
+/** @hime5 holon-mcp.mcp.tools.schedules.test.upcoming */
 const UPCOMING = 3;
 
 it.effect("詳細は、1 日の実行時刻と次の 3 回と、これまでの実行の記録を返す", () =>

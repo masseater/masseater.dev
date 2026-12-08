@@ -14,6 +14,7 @@ type HiddenInput<Msg> = Html.VoidElement<
   "input"
 >;
 
+/** @hime5 portal.search-field.nothing-kept */
 const NOTHING_KEPT: Kept = {};
 
 const hiddenOf = <Msg>({

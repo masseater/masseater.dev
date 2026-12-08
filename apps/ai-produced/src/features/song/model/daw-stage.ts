@@ -6,6 +6,7 @@ import { recordingOf } from "#/shared/song/index.ts";
 
 import dawCss from "@masseater.dev/daw-view/styles.css?url";
 
+/** @hime5 ai-produced.daw-stage.daw-styles */
 const dawStyles = Effect.acquireRelease(
   Effect.sync(() => {
     const link = document.createElement("link");

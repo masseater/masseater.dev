@@ -14,6 +14,7 @@ export const partOf =
       Unplayable.make({ part: "part" }),
     )(request);
 
+/** @hime5 fumx-studio.parts.nothing-logged */
 const NOTHING_LOGGED: readonly Logged[] = [];
 
 const partsHere =

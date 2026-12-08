@@ -1,5 +1,6 @@
 import type { Work } from "#/shared/song/model/song.ts";
 
+/** @hime5 ai-produced.madoromi.work.work */
 export const work: Work = {
   title: "まどろみの窓",
   style: "pop",

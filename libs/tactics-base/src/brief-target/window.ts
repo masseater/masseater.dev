@@ -26,14 +26,31 @@ export type Opening = Readonly<{
 
 type Plan = Readonly<{ showing: Showing; sighting: Sighting; pane: Box; right: boolean }>;
 
+/** @hime5 tactics-base.window.bracket */
 const BRACKET = { gap: 14, close: 0.18, wide: 14, tall: 9, from: 0.12, sweep: 0.5 } as const;
+
+/** @hime5 tactics-base.window.leader */
 const LEADER = { from: 0.1, grow: 0.12, least: 0.01, inset: 12 } as const;
+
+/** @hime5 tactics-base.window.pane */
 const PANE = { from: 0.22, across: 0.1, least: 0.1, rise: 0.3, up: 0.12, floor: 4 } as const;
+
+/** @hime5 tactics-base.window.monitor */
 const MONITOR = { share: 0.4, side: 6, top: 8, full: 0.48, half: 0.54 } as const;
+
+/** @hime5 tactics-base.window.acts-from */
 const ACTS_FROM = 0.55;
+
+/** @hime5 tactics-base.window.upper */
 const UPPER = 0.4;
+
+/** @hime5 tactics-base.window.half */
 const HALF = 2;
+
+/** @hime5 tactics-base.window.on */
 const ON = 1;
+
+/** @hime5 tactics-base.window.hidden */
 const HIDDEN = -1;
 
 const tickOf = ({ wide }: Board): number => {

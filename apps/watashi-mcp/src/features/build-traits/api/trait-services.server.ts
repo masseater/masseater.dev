@@ -12,6 +12,7 @@ export type TraitBindings = Readonly<{ DB: D1Database; AI: Ai; CONVERSATIONS: Ob
 
 export type TraitServices = Database | Embedder | ConversationObjects;
 
+/** @hime5 watashi-mcp.trait-services.server.logger */
 const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
 
 const traitServices = (bindings: TraitBindings): Layer.Layer<TraitServices> => {

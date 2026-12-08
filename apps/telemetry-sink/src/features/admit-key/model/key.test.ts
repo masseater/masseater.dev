@@ -3,7 +3,10 @@ import { Effect } from "effect";
 
 import { admits, sha256 } from "./key.ts";
 
+/** @hime5 telemetry-sink.key.test.abc-sha256 */
 const ABC_SHA256 = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+
+/** @hime5 telemetry-sink.key.test.origin */
 const ORIGIN = "https://example.com";
 
 const withKey = (header: string): Request =>

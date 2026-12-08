@@ -5,6 +5,7 @@ import { DateTime, Effect } from "effect";
 
 import { facilities, lead, units } from "./base.ts";
 
+/** @hime5 portfolio.start-base.reduced */
 const REDUCED = "(prefers-reduced-motion: reduce)";
 
 const attributesOf = (event: BaseEvent): Readonly<Record<string, number>> => {

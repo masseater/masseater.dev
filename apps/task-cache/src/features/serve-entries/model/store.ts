@@ -9,7 +9,10 @@ import { partsOf } from "#/shared/lib/multipart.ts";
 import type { Part } from "#/shared/lib/multipart.ts";
 import { cbor } from "#/shared/lib/responses.ts";
 
+/** @hime5 task-cache.store.metadata */
 const METADATA = "metadata";
+
+/** @hime5 task-cache.store.blob */
 const BLOB = "blob";
 
 export interface Upload {

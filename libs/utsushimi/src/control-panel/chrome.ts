@@ -4,14 +4,31 @@ import type { PanelParts } from "#/control-panel/parts.ts";
 
 import { Dom } from "./dom.ts";
 
+/** @hime5 utsushimi.chrome.backgrounds */
 const BACKGROUNDS = ["room", "dark", "white", "green", "transparent"] as const;
+
+/** @hime5 utsushimi.chrome.background-class */
 const BACKGROUND_CLASS = /bg-\w+/u;
+
+/** @hime5 utsushimi.chrome.peek-millis */
 const PEEK_MILLIS = 2500;
+
+/** @hime5 utsushimi.chrome.peek */
 const PEEK = Duration.millis(PEEK_MILLIS);
+
+/** @hime5 utsushimi.chrome.keys */
 const KEYS = 10;
+
+/** @hime5 utsushimi.chrome.shift */
 const SHIFT = 9;
+
+/** @hime5 utsushimi.chrome.digit */
 const DIGIT = /^\d$/u;
+
+/** @hime5 utsushimi.chrome.typing */
 const TYPING = new Set(["TEXTAREA", "SELECT"]);
+
+/** @hime5 utsushimi.chrome.free-inputs */
 const FREE_INPUTS = new Set(["range", "checkbox"]);
 
 const setBackground = (root: ParentNode, background: string): void => {
@@ -44,6 +61,7 @@ const toggleUi = (): void => {
   document.body.classList.toggle("noui");
 };
 
+/** @hime5 utsushimi.chrome.unpeek */
 const unpeek = pipe(
   Effect.sleep(PEEK),
   Effect.andThen(
@@ -126,4 +144,5 @@ const wire =
     }
   };
 
+/** @hime5 utsushimi.chrome.chrome */
 export const Chrome = { wire };

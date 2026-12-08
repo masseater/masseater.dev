@@ -5,12 +5,12 @@ import { attempt, served } from "#/shared/api/index.server.ts";
 import { ReadAgentToken } from "./read-agent-token.ts";
 import { ReadCredentials } from "./read-credentials.ts";
 
-/** @stability experimental */
+/** @hime5 portal.credentials.server.read-credentials-live @stability experimental */
 export const ReadCredentialsLive = ReadCredentials.toLayer(
   served(() => attempt(({ CREDENTIALS }) => CREDENTIALS.list())),
 );
 
-/** @stability experimental */
+/** @hime5 portal.credentials.server.read-agent-token-live @stability experimental */
 export const ReadAgentTokenLive = ReadAgentToken.toLayer(
   served(() =>
     Effect.all(

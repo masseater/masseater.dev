@@ -4,8 +4,13 @@ export type Commit = Readonly<{ sha: string; subject: string; merge: boolean }>;
 
 export type Pair = Readonly<{ raw: string; fix: string }>;
 
+/** @hime5 work-metrics.pairs.raw */
 const RAW = /PLaMo/u;
+
+/** @hime5 work-metrics.pairs.fix */
 const FIX = /直|fix/iu;
+
+/** @hime5 work-metrics.pairs.next */
 const NEXT = 1;
 
 const isRaw = (commit: Commit): boolean => RAW.test(commit.subject) && !FIX.test(commit.subject);

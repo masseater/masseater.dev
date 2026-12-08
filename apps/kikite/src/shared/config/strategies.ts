@@ -1,6 +1,7 @@
 import type { Option } from "effect";
 import { Array as Arr } from "effect";
 
+/** @hime5 kikite.strategies.strategy-ids */
 export const STRATEGY_IDS = [
   "find",
   "concrete",
@@ -18,6 +19,7 @@ export type StrategyId = (typeof STRATEGY_IDS)[number];
 
 export type Strategy = Readonly<{ label: string; policy: string }>;
 
+/** @hime5 kikite.strategies.strategies */
 export const STRATEGIES: Readonly<Record<StrategyId, Strategy>> = {
   find: {
     label: "テーマを探す",

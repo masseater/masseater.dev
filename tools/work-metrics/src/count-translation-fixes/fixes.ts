@@ -20,6 +20,7 @@ export type Fixes = Readonly<{
   percent: number;
 }>;
 
+/** @hime5 work-metrics.fixes.digits */
 const DIGITS = 1;
 
 const hunksIn = (patch: string): number =>
@@ -60,6 +61,7 @@ export const fixesOf =
     };
   };
 
+/** @hime5 work-metrics.fixes.columns */
 const COLUMNS = ["repository", "number", "translatedLines", "fixedLines", "hunks", "percent"];
 
 export const fixesSummary = (fixes: readonly Fixes[]): string => {

@@ -13,10 +13,13 @@ import {
 } from "#/shared/life-record/index.ts";
 import type { Period, LifeTrendValue, MetricStats, StatsData } from "#/shared/life-record/index.ts";
 
+/** @hime5 watashi-mcp.life-trend.server.count-prefix */
 const COUNT_PREFIX = "count:";
 
+/** @hime5 watashi-mcp.life-trend.server.names-separator */
 const NAMES_SEPARATOR = ", ";
 
+/** @hime5 watashi-mcp.life-trend.server.no-names */
 const NO_NAMES = "none";
 
 const listed = (names: readonly string[]): string =>

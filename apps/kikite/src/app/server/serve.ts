@@ -6,6 +6,7 @@ import { agentGenerator } from "#/features/generate-interview/index.ts";
 
 import { routes } from "./routes.ts";
 
+/** @hime5 kikite.serve.any-host */
 const ANY_HOST = "0.0.0.0";
 
 /** @internal */

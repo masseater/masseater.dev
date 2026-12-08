@@ -9,19 +9,43 @@ export type SongSource = Readonly<{
   facts: readonly Fact[];
 }>;
 
+/** @hime5 med-db.song-facts.origin-prefix */
 const ORIGIN_PREFIX = "出典: ";
+
+/** @hime5 med-db.song-facts.start */
 const START = 0;
+
+/** @hime5 med-db.song-facts.slash */
 const SLASH = " / ";
+
+/** @hime5 med-db.song-facts.open */
 const OPEN = "『";
+
+/** @hime5 med-db.song-facts.close */
 const CLOSE = "』";
 
+/** @hime5 med-db.song-facts.name-origin */
 const NAME_ORIGIN = "出典";
+
+/** @hime5 med-db.song-facts.name-kind */
 const NAME_KIND = "出典の種類";
+
+/** @hime5 med-db.song-facts.name-work */
 const NAME_WORK = "作品";
+
+/** @hime5 med-db.song-facts.name-section */
 const NAME_SECTION = "区分";
+
+/** @hime5 med-db.song-facts.name-creator */
 const NAME_CREATOR = "作者";
+
+/** @hime5 med-db.song-facts.name-remark */
 const NAME_REMARK = "備考";
+
+/** @hime5 med-db.song-facts.name-artist */
 const NAME_ARTIST = "アーティスト";
+
+/** @hime5 med-db.song-facts.name-genre */
 const NAME_GENRE = "ジャンル";
 
 const fact = (name: string, value: string): readonly Fact[] =>

@@ -7,6 +7,7 @@ import type { Away, Moment } from "./focus.ts";
 
 export type Slate = Readonly<{ board: Board; moment: Moment }>;
 
+/** @hime5 tactics-base.reel.ticks */
 const TICKS = 10;
 
 export const reelOf = (

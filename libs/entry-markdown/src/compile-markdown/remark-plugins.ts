@@ -4,6 +4,7 @@ import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 
 import { remarkGitDate } from "./remark-git-date.ts";
 
+/** @hime5 entry-markdown.remark-plugins.common-remark-plugins */
 export const commonRemarkPlugins = [
   remarkFrontmatter,
   remarkGitDate,

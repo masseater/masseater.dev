@@ -5,12 +5,16 @@ import type { Column } from "#/shared/ui/value-table.ts";
 
 import { COPY } from "./copy.ts";
 
+/** @hime5 ocr-decide.ocr-engines.tables.percent */
 const PERCENT = 100;
 
+/** @hime5 ocr-decide.ocr-engines.tables.cost-digits */
 const COST_DIGITS = 5;
 
+/** @hime5 ocr-decide.ocr-engines.tables.second-digits */
 const SECOND_DIGITS = 2;
 
+/** @hime5 ocr-decide.ocr-engines.tables.none */
 const NONE = 0;
 
 /** @stability experimental */
@@ -25,6 +29,7 @@ export interface Table {
 
 const percent = (rate: number): string => `${Math.round(rate * PERCENT)}%`;
 
+/** @hime5 ocr-decide.ocr-engines.tables.overall */
 const OVERALL: Table = {
   id: "overall",
   title: COPY.overall,

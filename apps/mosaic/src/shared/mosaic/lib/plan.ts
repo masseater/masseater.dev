@@ -5,11 +5,22 @@ import type { Level } from "./compose.ts";
 import type { Scene } from "./scene.ts";
 import type { Sprites } from "./sprites.ts";
 
+/** @hime5 mosaic.plan.one */
 const ONE = 1;
+
+/** @hime5 mosaic.plan.origin */
 const ORIGIN = 0;
+
+/** @hime5 mosaic.plan.overview */
 const OVERVIEW = 0;
+
+/** @hime5 mosaic.plan.hover-min-tile-pixels */
 const HOVER_MIN_TILE_PIXELS = 10;
+
+/** @hime5 mosaic.plan.hover-width */
 const HOVER_WIDTH = 2;
+
+/** @hime5 mosaic.plan.selection-width */
 const SELECTION_WIDTH = 3;
 
 export interface Span {

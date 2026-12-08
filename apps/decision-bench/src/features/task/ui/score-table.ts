@@ -6,10 +6,16 @@ import type { TableColumn } from "#/shared/sort-table/index.ts";
 
 import type { TaskTable } from "./task-entry.ts";
 
+/** @hime5 decision-bench.score-table.caption */
 const CAPTION = "成績（test）";
 
+/** @hime5 decision-bench.score-table.unsupported */
 const UNSUPPORTED = "未対応";
+
+/** @hime5 decision-bench.score-table.missing */
 const MISSING = "-";
+
+/** @hime5 decision-bench.score-table.bottom */
 const BOTTOM = -1;
 
 const scored =
@@ -70,6 +76,7 @@ const columnsOf = (task: Readonly<TaskInfo>): readonly TableColumn<TaskEntry>[] 
   },
 ];
 
+/** @hime5 decision-bench.score-table.score-table */
 export const SCORE_TABLE: TaskTable = {
   name: "score",
   caption: CAPTION,

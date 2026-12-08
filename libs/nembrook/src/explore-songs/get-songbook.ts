@@ -5,6 +5,7 @@ import { Query } from "effect/ui";
 import { SongbookSchema } from "#/explore-songs/songbook.ts";
 import type { Songbook } from "#/explore-songs/songbook.ts";
 
+/** @hime5 nembrook.get-songbook.file */
 const FILE = "data.json";
 
 /** @stability experimental */

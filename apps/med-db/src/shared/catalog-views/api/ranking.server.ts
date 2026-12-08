@@ -6,6 +6,7 @@ import { fromCatalog } from "#/shared/catalog/index.server.ts";
 import type { CatalogData } from "#/shared/catalog/index.server.ts";
 import type { Catalog } from "#/shared/catalog/index.ts";
 
+/** @hime5 med-db.ranking.server.none */
 const NONE = 0;
 
 export type RankedSong = Readonly<{ id: number; title: string; useCount: number }>;

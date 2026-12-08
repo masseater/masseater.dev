@@ -6,6 +6,7 @@ import { usePanel, useSetPanel } from "#/shared/interview/index.ts";
 
 import type { PanelLabel } from "./panels.ts";
 
+/** @hime5 kikite.panel-tab.none */
 const NONE = 0;
 
 export const PanelTab = ({

@@ -17,12 +17,25 @@ export type Attempt = Readonly<{ label: string; arguments: Readonly<Record<strin
 type Trap = Readonly<{ name: string; value: unknown }>;
 type Fields = Readonly<Record<string, unknown>>;
 
+/** @hime5 monkey-test.arguments.random-attempts */
 const RANDOM_ATTEMPTS = 23;
+
+/** @hime5 monkey-test.arguments.unknown-value */
 const UNKNOWN_VALUE = 1;
+
+/** @hime5 monkey-test.arguments.long-text */
 const LONG_TEXT = 10_000;
+
+/** @hime5 monkey-test.arguments.traps */
 const TRAPS: Readonly<Record<string, readonly Trap[]>> = fixtures.traps;
+
+/** @hime5 monkey-test.arguments.valid */
 const VALID: Fields = fixtures.valid;
+
+/** @hime5 monkey-test.arguments.wrong */
 const WRONG: readonly Trap[] = fixtures.wrong;
+
+/** @hime5 monkey-test.arguments.long */
 const LONG: Trap = { name: "long", value: Str.repeat(LONG_TEXT)("a") };
 
 const isList = (value: unknown): value is readonly unknown[] => Arr.isArray(value);
@@ -101,6 +114,7 @@ const requiredArguments = (schema: unknown): Fields => {
 
 const isText = (schema: unknown): boolean => Option.contains(typeOf(schema), "string");
 
+/** @hime5 monkey-test.arguments.not-a-member */
 const notAMember: Trap = { name: "not-a-member", value: "monkey-x" };
 
 const trapsFor = (schema: unknown): readonly Trap[] =>

@@ -17,6 +17,7 @@ export interface Clock {
   readonly idle: boolean;
 }
 
+/** @hime5 utsushimi.hair.hang */
 const HANG = {
   hairFrom: 1050,
   hairTo: 1600,
@@ -26,6 +27,7 @@ const HANG = {
   clumpWeight: 0.7,
 };
 
+/** @hime5 utsushimi.hair.clump */
 const CLUMP = {
   rows: 24,
   minLength: 40,
@@ -58,10 +60,13 @@ const CLUMP = {
   stride: 3,
 };
 
+/** @hime5 utsushimi.hair.shadow */
 const SHADOW = { phi: 0.7, phiPower: 1.6, tip: 0.5 };
 
+/** @hime5 utsushimi.hair.side-bangs */
 const SIDE_BANGS = /前髪[67]|エアインテーク/u;
 
+/** @hime5 utsushimi.hair.body-point */
 const BODY_POINT = new Vec();
 
 const hung = (
@@ -230,6 +235,8 @@ const fillTable = (
   }
 };
 
+/** @hime5 utsushimi.hair.hair-pose */
 export const HairPose = { hairPose, clumpPose, rigidHair, bangsShadow };
 
+/** @hime5 utsushimi.hair.clump-shape */
 export const ClumpShape = { axisOf, maxAngleOf, inwardOf, fillTable, CLUMP };

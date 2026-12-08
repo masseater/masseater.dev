@@ -5,10 +5,13 @@ import type { Answer, Row } from "#/shared/inspection/index.ts";
 
 import { BAR_CLASS } from "./tone.ts";
 
+/** @hime5 injection-bisect-demo.probe-bar.scale */
 const SCALE = 1000;
 
+/** @hime5 injection-bisect-demo.probe-bar.bar-height */
 const BAR_HEIGHT = 10;
 
+/** @hime5 injection-bisect-demo.probe-bar.min-width */
 const MIN_WIDTH = 4;
 
 const endOf = (answer: Answer, total: number): number => {

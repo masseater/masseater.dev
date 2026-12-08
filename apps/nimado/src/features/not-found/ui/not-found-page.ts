@@ -5,6 +5,7 @@ import type { Html } from "effect/ui/html";
 import { AppRoute } from "#/shared/config/index.ts";
 import { TEXT } from "#/shared/ranking/index.ts";
 
+/** @hime5 nimado.not-found-page.ranking-route */
 const RANKING_ROUTE = AppRoute.Ranking({ search: {} });
 
 /** @stability experimental */

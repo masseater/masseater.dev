@@ -3,15 +3,34 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { rank } from "./rank.ts";
 
+/** @hime5 kogane.rank.test.unit */
 const UNIT = 1;
+
+/** @hime5 kogane.rank.test.square */
 const SQUARE = 2;
+
+/** @hime5 kogane.rank.test.query */
 const QUERY = [UNIT, UNIT - UNIT];
+
+/** @hime5 kogane.rank.test.strong */
 const STRONG = 0.85;
+
+/** @hime5 kogane.rank.test.close */
 const CLOSE = 0.8;
+
+/** @hime5 kogane.rank.test.weaker */
 const WEAKER = 0.7;
+
+/** @hime5 kogane.rank.test.below */
 const BELOW = 0.68;
+
+/** @hime5 kogane.rank.test.unrelated */
 const UNRELATED = 0.3;
+
+/** @hime5 kogane.rank.test.same */
 const SAME = 0.9;
+
+/** @hime5 kogane.rank.test.limit */
 const LIMIT = 3;
 
 const at = (score: number): readonly number[] => [score, Math.sqrt(UNIT - score ** SQUARE)];

@@ -26,6 +26,7 @@ export const storageKey =
   (id: string): string =>
     `${type}:${id}`;
 
+/** @hime5 exposure-check.inventory.r2-binding */
 export const R2_BINDING = "r2_bucket";
 
 export type CustomDomain = Readonly<{ hostname: string; service: string }>;

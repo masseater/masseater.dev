@@ -11,12 +11,16 @@ import { onlyInBrowser } from "#/shared/star-songs/api/star-http.ts";
 import { StarsSchema, toggleStar } from "#/shared/star-songs/model/star-state.ts";
 import type { StarState } from "#/shared/star-songs/model/star-state.ts";
 
+/** @hime5 portfolio.star-button.star-label */
 const STAR_LABEL = "スター";
 
+/** @hime5 portfolio.star-button.starred */
 const STARRED = "★";
 
+/** @hime5 portfolio.star-button.unstarred */
 const UNSTARRED = "☆";
 
+/** @hime5 portfolio.star-button.pending-count */
 const PENDING_COUNT = 0;
 
 const StarMessage = UiSchema.TaggedEnum({
@@ -36,6 +40,7 @@ const glyphOf = (starred: boolean): string =>
     onSome: () => STARRED,
   });
 
+/** @hime5 portfolio.star-button.button-class */
 const BUTTON_CLASS =
   "glass-surface hover:bg-background/60 hover:text-foreground focus-visible:text-foreground aria-pressed:text-foreground flex aspect-square size-14 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-full leading-none transition-colors disabled:cursor-default";
 

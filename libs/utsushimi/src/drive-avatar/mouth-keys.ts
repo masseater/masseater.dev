@@ -21,6 +21,7 @@ export interface MouthInput {
   readonly open: number;
 }
 
+/** @hime5 utsushimi.mouth-keys.keys */
 const KEYS = {
   closed: "closed",
   frown: "he",
@@ -39,6 +40,7 @@ const KEYS = {
   laughSpan: 0.25,
 };
 
+/** @hime5 utsushimi.mouth-keys.no-mouth */
 const NO_MOUTH: Mouth = { [KEYS.closed]: ONE };
 
 interface OpenWeights {

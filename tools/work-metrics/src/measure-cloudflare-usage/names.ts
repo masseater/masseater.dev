@@ -2,7 +2,10 @@ import { Array as Arr, Effect, Record, Schema, pipe } from "effect";
 import type { Redacted } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
+/** @hime5 work-metrics.names.api */
 const API = "https://api.cloudflare.com/client/v4/accounts";
+
+/** @hime5 work-metrics.names.page-size */
 const PAGE_SIZE = 100;
 
 type Named = readonly [string, string];

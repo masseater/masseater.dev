@@ -38,6 +38,7 @@ type FileTotals = Readonly<{
   redactions: string | null;
 }>;
 
+/** @hime5 watashi-mcp.conversation-store.server.nothing */
 const NOTHING = 0;
 
 const sameFile = ({ kind, sessionId, file }: FileKey): ReturnType<typeof and> =>
@@ -151,6 +152,7 @@ const recentFiles = ({
   );
 };
 
+/** @hime5 watashi-mcp.conversation-store.server.no-files */
 const NO_FILES: readonly FileSummary[] = [];
 
 const summaryWith =

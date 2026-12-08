@@ -3,11 +3,22 @@ import { Array as Arr, Option, Schema, pipe } from "effect";
 import { HEARD, registerMix } from "#/live/index.ts";
 import type { Mixer, MixPlayer, PlayerSetup } from "#/live/index.ts";
 
+/** @hime5 daw-view.fixture-worklet.test.support.stopped */
 const STOPPED = -1;
+
+/** @hime5 daw-view.fixture-worklet.test.support.first */
 const FIRST = 0;
+
+/** @hime5 daw-view.fixture-worklet.test.support.step */
 const STEP = 1;
+
+/** @hime5 daw-view.fixture-worklet.test.support.silent */
 const SILENT = 0;
+
+/** @hime5 daw-view.fixture-worklet.test.support.decibels-per-bel */
 const DECIBELS_PER_BEL = 20;
+
+/** @hime5 daw-view.fixture-worklet.test.support.ten */
 const TEN = 10;
 
 const InitSchema = Schema.Struct({ stems: Schema.Array(Schema.instanceOf(Float32Array)) });

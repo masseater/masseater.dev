@@ -12,6 +12,7 @@ import { defineConfig } from "vite-plus";
 
 import { portfolioPlugins } from "./src/app/vite/plugins.ts";
 
+/** @hime5 portfolio.vite.config.og-title */
 const OG_TITLE = 'property="og:title"';
 
 export default defineConfig({

@@ -12,6 +12,7 @@ import { Filters } from "./filters.ts";
 import { IdeaForm, IdeaNotes } from "./ideas.ts";
 import { JoinTable, StackTable } from "./tables.ts";
 
+/** @hime5 nembrook.screen.more */
 const MORE = `次の ${PAGE} 件を表示`;
 
 /** @stability experimental */

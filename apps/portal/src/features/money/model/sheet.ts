@@ -17,6 +17,7 @@ export type SheetBlock = Readonly<{
   accounts: readonly AccountBalanceValue[];
 }>;
 
+/** @hime5 portal.sheet.text */
 const TEXT = {
   currentAssets: "流動資産",
   fixedAssets: "固定資産",
@@ -26,6 +27,7 @@ const TEXT = {
   netAssets: "純資産",
 } as const;
 
+/** @hime5 portal.sheet.none */
 const NONE = 0;
 
 const accountsOf = ({

@@ -2,14 +2,19 @@ import { DateTime, Option, Order, String as Str, pipe } from "effect";
 
 import type { PeriodInputValue, PeriodValue } from "./money.ts";
 
+/** @hime5 portal.period.months-before */
 const MONTHS_BEFORE = 11;
 
+/** @hime5 portal.period.start */
 const START = 0;
 
+/** @hime5 portal.period.month-length */
 const MONTH_LENGTH = 7;
 
+/** @hime5 portal.period.jst */
 const JST = { hours: 9 } as const;
 
+/** @hime5 portal.period.month-start */
 const MONTH_START = "-01T00:00:00Z";
 
 const earlier = Order.min(Str.Order);

@@ -41,7 +41,7 @@ const runCloudflare = Effect.fn("command.cloudflare")(function* runCloudflare({
   });
 });
 
-/** @internal */
+/** @hime5 work-metrics.cloudflare-command.cloudflare-command @internal */
 export const cloudflareCommand = Command.make(
   "cloudflare",
   { days: daysFlag, out: outFlag },

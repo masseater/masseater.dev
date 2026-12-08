@@ -1,6 +1,9 @@
 import { Array as Arr, Effect, String as Str, pipe } from "effect";
 
+/** @hime5 telemetry-sink.digest.hex */
 const HEX = 16;
+
+/** @hime5 telemetry-sink.digest.hex-width */
 const HEX_WIDTH = 2;
 
 const hexOf = (buffer: ArrayBuffer): string =>

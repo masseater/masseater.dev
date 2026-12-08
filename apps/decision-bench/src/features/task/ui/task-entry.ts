@@ -8,6 +8,7 @@ import type { PageControls } from "#/shared/page-shell/index.ts";
 import { SortableTable } from "#/shared/sort-table/index.ts";
 import type { TableColumn } from "#/shared/sort-table/index.ts";
 
+/** @hime5 decision-bench.task-entry.label */
 const LABEL = "モデル";
 
 export type TaskTable = Readonly<{

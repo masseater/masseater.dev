@@ -2,6 +2,7 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { viewTransitionTags } from "./view-transitions.ts";
 
+/** @hime5 labs.view-transitions.test.stylesheet */
 const STYLESHEET = "@r_masseater/react-ui/view-transition.css";
 
 describe("view transitions on lab pages", () => {

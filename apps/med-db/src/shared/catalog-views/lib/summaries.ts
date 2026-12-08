@@ -8,6 +8,7 @@ import type {
 import { listedIn } from "#/shared/catalog/index.ts";
 import type { Catalog, PartRow, PersonRow, SongRow, VideoRow } from "#/shared/catalog/index.ts";
 
+/** @hime5 med-db.summaries.none */
 const NONE = 0;
 
 const countOf = <Row>(rows: ReadonlyMap<number, readonly Row[]>, id: number): number =>

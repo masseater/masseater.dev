@@ -3,15 +3,31 @@ import { MathUtils, Vector3 } from "three";
 
 export type Cell = Readonly<{ column: number; row: number }>;
 
+/** @hime5 tactics-base.hex.root */
 const ROOT = 3;
+
+/** @hime5 tactics-base.hex.step */
 const STEP = { column: 1.5, row: Math.sqrt(ROOT) } as const;
+
+/** @hime5 tactics-base.hex.ground */
 const GROUND = 0;
+
+/** @hime5 tactics-base.hex.half */
 const HALF = 0.5;
+
+/** @hime5 tactics-base.hex.pair */
 const PAIR = 2;
+
+/** @hime5 tactics-base.hex.one */
 const ONE = 1;
+
+/** @hime5 tactics-base.hex.nudge */
 const NUDGE = { column: 1e-6, row: 2e-6 } as const;
+
+/** @hime5 tactics-base.hex.sides */
 const SIDES = [-ONE, ONE] as const;
 
+/** @hime5 tactics-base.hex.origin */
 export const ORIGIN: Cell = { column: 0, row: 0 };
 
 export const cellKey = ({ column, row }: Cell): string => `${column},${row}`;

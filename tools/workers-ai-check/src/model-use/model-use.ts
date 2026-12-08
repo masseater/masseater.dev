@@ -1,5 +1,6 @@
 import { Array as Arr, Function as Fn, Option, Order, String as Str, pipe } from "effect";
 
+/** @hime5 workers-ai-check.model-use.model-pattern */
 const MODEL_PATTERN = /@cf\/[\w.-]+\/[\w.-]+/gu;
 
 export type CatalogEntry = Readonly<{ name: string; retiresOn: Option.Option<string> }>;

@@ -6,13 +6,18 @@ import { LEVEL } from "./levels.ts";
 import { shaped } from "./shaping.ts";
 import { kept } from "./tone.ts";
 
+/** @hime5 ai-produced.drum-bus.duck */
 const DUCK = { hold: 0.028, release: 0.15 };
+
+/** @hime5 ai-produced.drum-bus.kick */
 const KICK = {
   low: { kind: "low", hertz: 75, gain: 2.5, resonance: 0.8 },
   box: { kind: "peak", hertz: 320, gain: -3, resonance: 1.2 },
   click: { kind: "peak", hertz: 3500, gain: 2, resonance: 0.9 },
   drive: { pre: 1.25, post: 0.86 },
 } as const;
+
+/** @hime5 ai-produced.drum-bus.drums */
 const DRUMS = {
   rumble: { kind: SVF.high, cutoff: 110, resonance: 0.7 },
   air: { kind: "high", hertz: 8500, gain: 1.5, resonance: 0.7 },

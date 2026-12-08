@@ -2,6 +2,7 @@ import { ONE } from "#/consts.ts";
 import { EYE_SIDES, stepsOf } from "#/rig/index.ts";
 import type { Eye, EyeSide, Hair, Head, Motion, Physics, Tune, UserTaste } from "#/rig/index.ts";
 
+/** @hime5 utsushimi.stir.stir */
 const STIR = { swayNorm: 1.5, follow: 38, millis: 1000 };
 
 export interface StirParts {

@@ -1,7 +1,9 @@
 import { Array as Arr, Option, Schema, pipe } from "effect";
 
+/** @hime5 watashi-mcp.analyst-nudge.record-tool */
 export const RECORD_TOOL = "record_observations";
 
+/** @hime5 watashi-mcp.analyst-nudge.nudge */
 export const NUDGE = `You have not called \`${RECORD_TOOL}\` yet. Call it now with every observation, or with an empty \`observations\` list when the sources show none.`;
 
 const Said = Schema.Struct({

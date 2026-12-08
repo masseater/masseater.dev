@@ -6,9 +6,13 @@ import type { Life } from "./context.ts";
 import { cutUp } from "./cuts.ts";
 import { walled } from "./wall.ts";
 
+/** @hime5 ai-produced.tone.none */
 const NONE = 0;
+
+/** @hime5 ai-produced.tone.one */
 const ONE = 1;
 
+/** @hime5 ai-produced.tone.tone */
 const TONE = {
   rumble: { kind: SVF.high, cutoff: 27, resonance: 0.7 },
   low: { kind: "low", hertz: 90, gain: 1, resonance: 0.7 },

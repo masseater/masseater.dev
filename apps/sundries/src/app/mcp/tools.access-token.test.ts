@@ -6,16 +6,19 @@ import type { BrokerBindings } from "#/features/broker-credentials/index.ts";
 
 import { callTool } from "./tools.test.support.ts";
 
+/** @hime5 sundries.tools.access-token.test.unused-tailnet */
 const unusedTailnet: BrokerBindings["TAILNET"] = {
   join: () => Promise.reject(new Error("unused")),
 };
 
+/** @hime5 sundries.tools.access-token.test.unused-git-hub */
 const unusedGitHub: BrokerBindings["AGENT_GITHUB"] = {
   token: () => Promise.reject(new Error("unused")),
 };
 
 type AccessTokens = BrokerBindings["ACCESS_OAUTH"];
 
+/** @hime5 sundries.tools.access-token.test.site */
 const SITE = "personal.masseater.dev";
 
 const tokensAnswering = (answer: Awaited<ReturnType<AccessTokens["token"]>>): AccessTokens => ({

@@ -26,12 +26,25 @@ import type { ScatterPlot } from "./scatter-points.ts";
 import { describe } from "./score-scatter-model.ts";
 import type { Axis, ScatterPoint } from "./score-scatter-model.ts";
 
+/** @hime5 decision-bench.score-scatter.radius */
 const RADIUS = "5";
+
+/** @hime5 decision-bench.score-scatter.hit-radius */
 const HIT_RADIUS = "12";
+
+/** @hime5 decision-bench.score-scatter.cap */
 const CAP = 3;
+
+/** @hime5 decision-bench.score-scatter.leader-ratio */
 const LEADER_RATIO = 0.6;
+
+/** @hime5 decision-bench.score-scatter.mark-font */
 const MARK_FONT = "11";
+
+/** @hime5 decision-bench.score-scatter.y-label */
 const Y_LABEL = "skill";
+
+/** @hime5 decision-bench.score-scatter.center */
 const CENTER = "0";
 
 const skillY = down(PERCENT_SCALE);

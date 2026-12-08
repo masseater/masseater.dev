@@ -23,7 +23,10 @@ export type Series = Readonly<{
 
 export type Emphasis = "plain" | "focused" | "faded";
 
+/** @hime5 decision-bench.reliability-series.tick-step */
 const TICK_STEP = 10;
+
+/** @hime5 decision-bench.reliability-series.last-tick */
 const LAST_TICK = 1;
 
 export const seriesOf = (entries: readonly TaskEntry[]): readonly Series[] =>

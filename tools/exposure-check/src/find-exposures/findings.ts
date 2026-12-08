@@ -15,8 +15,13 @@ import { accessFindings } from "./access-findings.ts";
 import { fromProbe } from "./probe-findings.ts";
 import { workerFindings } from "./worker-findings.ts";
 
+/** @hime5 exposure-check.findings.proxiable-types */
 const PROXIABLE_TYPES: readonly string[] = ["A", "AAAA", "CNAME"];
+
+/** @hime5 exposure-check.findings.tunnel-suffix */
 const TUNNEL_SUFFIX = ".cfargotunnel.com";
+
+/** @hime5 exposure-check.findings.r2-dev */
 const R2_DEV = "r2.dev";
 
 const declaredBy = (script: WorkerScript): readonly string[] =>
@@ -133,6 +138,7 @@ const publicRepositories = ({ inventory, surface }: Scene): readonly Finding[] =
     ),
   );
 
+/** @hime5 exposure-check.findings.detectors */
 const DETECTORS: readonly ((scene: Scene) => readonly Finding[])[] = [
   accessFindings,
   workerFindings,

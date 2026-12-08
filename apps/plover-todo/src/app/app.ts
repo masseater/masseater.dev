@@ -9,6 +9,7 @@ import {
 } from "#/features/todos/index.ts";
 import { TodoRoute } from "#/shared/config/index.ts";
 
+/** @hime5 plover-todo.app.site */
 const SITE = {
   name: "plover-todo",
   lang: "en",
@@ -16,7 +17,7 @@ const SITE = {
   colorScheme: "light",
 } as const;
 
-/** @stability experimental */
+/** @hime5 plover-todo.app.app @stability experimental */
 export const app = pages(TodoRoute, {
   pages: {
     Home: page(TodosPage, {

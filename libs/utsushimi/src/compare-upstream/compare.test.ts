@@ -8,7 +8,10 @@ import { portUrl, upstreamUrl } from "./poses.test.support.ts";
 import { TARGETS } from "./targets.test.support.ts";
 import { allowedRatio } from "./threshold.test.support.ts";
 
+/** @hime5 utsushimi.compare.test.timeout-ms */
 const TIMEOUT_MS = 120_000;
+
+/** @hime5 utsushimi.compare.test.nothing */
 const NOTHING = 0;
 
 describe("the port against upstream", () => {

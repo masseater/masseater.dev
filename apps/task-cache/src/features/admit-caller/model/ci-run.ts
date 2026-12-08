@@ -4,9 +4,16 @@ import { Effect, Option, Schema, String as Str, pipe } from "effect";
 import { TokenVerifier } from "#/features/admit-caller/api/token.ts";
 import { malformed } from "#/shared/lib/malformed.ts";
 
+/** @hime5 task-cache.ci-run.default-branch */
 const DEFAULT_BRANCH = "refs/heads/main";
+
+/** @hime5 task-cache.ci-run.public */
 const PUBLIC = "public";
+
+/** @hime5 task-cache.ci-run.no-token */
 const NO_TOKEN = "";
+
+/** @hime5 task-cache.ci-run.storing-events */
 const STORING_EVENTS: ReadonlySet<string> = new Set([
   "push",
   "schedule",

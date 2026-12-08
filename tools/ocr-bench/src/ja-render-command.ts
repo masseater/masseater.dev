@@ -4,14 +4,19 @@ import { Effect, FileSystem, Schema } from "effect";
 import { htmlOf, SyntheticPagesSchema } from "#/bench/index.ts";
 import { launchBrowser } from "#/ocr-tooling.ts";
 
+/** @hime5 ocr-bench.ja-render-command.data */
 const DATA = new URL("../data/", import.meta.url);
 
+/** @hime5 ocr-bench.ja-render-command.drafts */
 const DRAFTS = new URL("../.cache/html/", import.meta.url);
 
+/** @hime5 ocr-bench.ja-render-command.one-at-a-time */
 const ONE_AT_A_TIME = { concurrency: 1 } as const;
 
+/** @hime5 ocr-bench.ja-render-command.scale */
 const SCALE = { clean: 2, small: 1, degraded: 1 } as const;
 
+/** @hime5 ocr-bench.ja-render-command.render */
 const render = Effect.gen(function* render() {
   const fs = yield* FileSystem.FileSystem;
   const pages = yield* fs

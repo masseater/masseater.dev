@@ -12,6 +12,7 @@ import { eachChannel, scaled } from "./rack.ts";
 import type { Rack } from "./rack.ts";
 import { EVERY, compCurve, limitCurveOf } from "./stages.ts";
 
+/** @hime5 fumx-studio.tone.one */
 const ONE = 1;
 
 export interface CutoffEffect {

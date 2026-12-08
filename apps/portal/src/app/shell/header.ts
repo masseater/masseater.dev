@@ -11,8 +11,13 @@ import { Breadcrumb } from "./breadcrumb.ts";
 import { ShellMessage } from "./shell-message.ts";
 import type { ShellMessageValue } from "./shell-message.ts";
 
+/** @hime5 portal.header.trigger */
 const TRIGGER = "サイドバーを開閉";
+
+/** @hime5 portal.header.search */
 const SEARCH = "記録・メモ・スライドを検索";
+
+/** @hime5 portal.header.search-action */
 const SEARCH_ACTION = AppRoute.print(AppRoute.Search({ search: {} }));
 
 const keywordOf = (route: AppRouteValue): string => {

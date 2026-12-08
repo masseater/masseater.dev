@@ -6,8 +6,10 @@ import { clientNetwork } from "#/shared/star-songs/model/client-network.ts";
 
 import { StarSite } from "./star-site.server.ts";
 
+/** @hime5 portfolio.visitor.server.client-ip */
 const CLIENT_IP = "cf-connecting-ip";
 
+/** @hime5 portfolio.visitor.server.network */
 const network = HttpServerRequest.HttpServerRequest.pipe(
   Effect.map(({ headers }) => clientNetwork(headers[CLIENT_IP] ?? "")),
 );

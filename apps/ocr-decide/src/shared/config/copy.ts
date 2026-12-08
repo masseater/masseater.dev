@@ -1,3 +1,4 @@
+/** @hime5 ocr-decide.config.copy.copy */
 export const COPY = {
   title: "ocr-decide",
   description: "請求書を OCR で読んだ断片を、decision モデルでどの項目かに割り当てる",

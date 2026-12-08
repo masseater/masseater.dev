@@ -7,8 +7,10 @@ import { renderPng } from "#/png.ts";
 import { siteCardElement } from "#/render-site-card/card.ts";
 import type { SiteCard } from "#/render-site-card/card.ts";
 
+/** @hime5 og-card.site-og-image.client-environment */
 const CLIENT_ENVIRONMENT = "client";
 
+/** @hime5 og-card.site-og-image.font-files */
 const fontFiles = { sans: sansFontFiles, serif: serifFontFiles } as const;
 
 export type CardJob = Readonly<{

@@ -6,6 +6,7 @@ import type { Catalog, PartRow } from "#/shared/catalog/index.ts";
 import { neighborsOf } from "#/shared/song/lib/neighbors.ts";
 import type { Neighbors, SiblingPart } from "#/shared/song/lib/neighbors.ts";
 
+/** @hime5 med-db.neighbors.server.none */
 const NONE: readonly PartRow[] = [];
 
 const timed = (part: PartRow): boolean => part.startSec !== null && part.endSec !== null;

@@ -8,11 +8,19 @@ import { CREDENTIAL_BROKER_AUDIENCE } from "#/config/index.ts";
 
 import { verify } from "./github-oidc.ts";
 
+/** @hime5 repositories.github-oidc-verify.test.issuer */
 const ISSUER = "https://token.actions.githubusercontent.com";
+
+/** @hime5 repositories.github-oidc-verify.test.broker-url */
 const BROKER_URL = "https://credentials.masseater.dev/";
+
+/** @hime5 repositories.github-oidc-verify.test.pinned */
 const PINNED = "RS256";
+
+/** @hime5 repositories.github-oidc-verify.test.unpinned */
 const UNPINNED = "PS256";
 
+/** @hime5 repositories.github-oidc-verify.test.claims */
 const CLAIMS = {
   repository_owner: "masseater",
   repository_owner_id: "62135405",
@@ -49,10 +57,12 @@ const signerOf = (algorithm: string): Effect.Effect<Signer> =>
     ),
   );
 
+/** @hime5 repositories.github-oidc-verify.test.signers */
 const signers = Effect.runPromise(
   Effect.all({ pinned: signerOf(PINNED), unpinned: signerOf(UNPINNED) }, { concurrency: 1 }),
 );
 
+/** @hime5 repositories.github-oidc-verify.test.network */
 const network = setupServer(
   http.get(`${ISSUER}/.well-known/jwks`, () =>
     Effect.runPromise(
@@ -85,8 +95,10 @@ const acceptsEvent = (event: string): Effect.Effect<boolean> =>
     Effect.flatMap(accepts),
   );
 
+/** @hime5 repositories.github-oidc-verify.test.trusted */
 const TRUSTED = ["push", "schedule", "workflow_dispatch", "repository_dispatch"];
 
+/** @hime5 repositories.github-oidc-verify.test.untrusted */
 const UNTRUSTED = [
   "pull_request_target",
   "workflow_run",

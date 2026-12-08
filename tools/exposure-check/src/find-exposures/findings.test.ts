@@ -15,17 +15,37 @@ import { findExposures } from "./findings.ts";
 
 type Answers = Readonly<Partial<Record<Probe["purpose"], ProbeOutcome>>>;
 
+/** @hime5 exposure-check.findings.test.nonce */
 const NONCE = "nonce";
+
+/** @hime5 exposure-check.findings.test.nothing */
 const NOTHING: Surface = { hosts: [], workers: [], repositories: [] };
+
+/** @hime5 exposure-check.findings.test.owner */
 const OWNER = { name: "owner", decision: "allow", include: ["email"] };
+
+/** @hime5 exposure-check.findings.test.login */
 const LOGIN = "https://team.cloudflareaccess.com/cdn-cgi/access/login";
+
+/** @hime5 exposure-check.findings.test.refused */
 const REFUSED: ProbeOutcome = { _tag: "Answered", status: 302, location: LOGIN };
+
+/** @hime5 exposure-check.findings.test.open */
 const OPEN: ProbeOutcome = { _tag: "Answered", status: 200, location: "" };
+
+/** @hime5 exposure-check.findings.test.unauthorized */
 const UNAUTHORIZED: ProbeOutcome = { _tag: "Answered", status: 401, location: "" };
+
+/** @hime5 exposure-check.findings.test.gone */
 const GONE: ProbeOutcome = { _tag: "Gone" };
+
+/** @hime5 exposure-check.findings.test.down */
 const DOWN: ProbeOutcome = { _tag: "Unreachable", reason: "timeout" };
+
+/** @hime5 exposure-check.findings.test.guarded */
 const GUARDED: Answers = { access: REFUSED, mcp: REFUSED, "oauth-discovery": OPEN };
 
+/** @hime5 exposure-check.findings.test.base */
 const base: Inventory = {
   zones: ["masseater.dev"],
   workersSubdomain: "owner",
@@ -66,8 +86,10 @@ const base: Inventory = {
   ],
 };
 
+/** @hime5 exposure-check.findings.test.seen */
 const seen = privateSurface({ inventory: base, remembered: NOTHING });
 
+/** @hime5 exposure-check.findings.test.without-kikite-app */
 const withoutKikiteApp: Inventory = {
   ...base,
   apps: pipe(

@@ -15,6 +15,7 @@ import {
 import { blobResponse, candidatesOf, found, lookup, store } from "./routes.test.support.ts";
 import type { Found } from "./routes.test.support.ts";
 
+/** @hime5 task-cache.caps.test.small-limits */
 const SMALL_LIMITS = {
   requestBytes: 4096,
   inlineValueBytes: 16,
@@ -32,18 +33,37 @@ const withSmallLimits = <Success, Failure, Requirements>(
 ): Effect.Effect<Success, Failure, Requirements> =>
   Effect.provideService(effect, Limits, SMALL_LIMITS);
 
+/** @hime5 task-cache.caps.test.ok */
 const OK = 200;
+
+/** @hime5 task-cache.caps.test.not-found */
 const NOT_FOUND = 404;
+
+/** @hime5 task-cache.caps.test.too-large */
 const TOO_LARGE = 413;
+
+/** @hime5 task-cache.caps.test.too-many */
 const TOO_MANY = 429;
+
+/** @hime5 task-cache.caps.test.value-bytes */
 const VALUE_BYTES = 100;
+
+/** @hime5 task-cache.caps.test.uploads-allowed */
 const UPLOADS_ALLOWED = 6;
+
+/** @hime5 task-cache.caps.test.object-reads-allowed */
 const OBJECT_READS_ALLOWED = 4;
+
+/** @hime5 task-cache.caps.test.oversized */
 const OVERSIZED = 5000;
+
+/** @hime5 task-cache.caps.test.first-version */
 const FIRST_VERSION = 1;
 
+/** @hime5 task-cache.caps.test.key-hex-length */
 const KEY_HEX_LENGTH = 64;
 
+/** @hime5 task-cache.caps.test.no-blob */
 const NO_BLOB = "";
 
 const blobIdOf = (hit: Found): string =>
@@ -52,9 +72,17 @@ const blobIdOf = (hit: Found): string =>
     Option.flatMapNullishOr((entry) => entry.blob_id),
     Option.getOrElse(() => NO_BLOB),
   );
+
+/** @hime5 task-cache.caps.test.stored */
 const STORED = 3;
+
+/** @hime5 task-cache.caps.test.kept-objects */
 const KEPT_OBJECTS = 2;
+
+/** @hime5 task-cache.caps.test.no-objects */
 const NO_OBJECTS = 0;
+
+/** @hime5 task-cache.caps.test.past-retention */
 const PAST_RETENTION = "8 days";
 
 const keyOf = (version: number): Uint8Array => new Uint8Array([version]);
@@ -69,6 +97,7 @@ const storeVersions = (count: number): Effect.Effect<readonly Response[]> =>
 
 const statusOf = (response: Response): number => response.status;
 
+/** @hime5 task-cache.caps.test.drops-the-oldest-past-the-stored-bytes */
 const dropsTheOldestPastTheStoredBytes = Effect.gen(function* dropsTheOldestPastTheStoredBytes() {
   yield* storeVersions(STORED);
   yield* withStore(sweep);
@@ -89,6 +118,7 @@ const dropsTheOldestPastTheStoredBytes = Effect.gen(function* dropsTheOldestPast
   expect(objectsLeft).toBe(KEPT_OBJECTS);
 });
 
+/** @hime5 task-cache.caps.test.drops-entries-past-retention */
 const dropsEntriesPastRetention = Effect.gen(function* dropsEntriesPastRetention() {
   yield* storeVersions(FIRST_VERSION);
   yield* TestClock.adjust(PAST_RETENTION);
@@ -102,6 +132,7 @@ const dropsEntriesPastRetention = Effect.gen(function* dropsEntriesPastRetention
   expect(objectsLeft).toBe(NO_OBJECTS);
 });
 
+/** @hime5 task-cache.caps.test.refuses-uploads-past-the-daily-cap */
 const refusesUploadsPastTheDailyCap = Effect.gen(function* refusesUploadsPastTheDailyCap() {
   const responses = yield* storeVersions(UPLOADS_ALLOWED + FIRST_VERSION);
 
@@ -116,6 +147,7 @@ const refusesUploadsPastTheDailyCap = Effect.gen(function* refusesUploadsPastThe
   expect(nextDay.status).toBe(OK);
 });
 
+/** @hime5 task-cache.caps.test.stops-reading-objects-past-the-daily-cap */
 const stopsReadingObjectsPastTheDailyCap = Effect.gen(
   function* stopsReadingObjectsPastTheDailyCap() {
     yield* store({
@@ -141,16 +173,20 @@ const stopsReadingObjectsPastTheDailyCap = Effect.gen(
   },
 );
 
+/** @hime5 task-cache.caps.test.missing-blob */
 const MISSING_BLOB = `999-${pipe("0", Str.repeat(KEY_HEX_LENGTH))}`;
 
+/** @hime5 task-cache.caps.test.inline */
 const INLINE = new Uint8Array([FIRST_VERSION]);
 
+/** @hime5 task-cache.caps.test.stored-blob-id */
 const storedBlobId = Effect.gen(function* storedBlobId() {
   yield* store({ key: keyOf(FIRST_VERSION), value: INLINE, blob: Option.some(INLINE) });
   const hit = yield* found(keyOf(FIRST_VERSION));
   return blobIdOf(hit);
 });
 
+/** @hime5 task-cache.caps.test.charges-nothing-for-a-missing-blob */
 const chargesNothingForAMissingBlob = Effect.gen(function* chargesNothingForAMissingBlob() {
   const id = yield* storedBlobId;
   const missing = yield* Effect.forEach(
@@ -170,6 +206,7 @@ const chargesNothingForAMissingBlob = Effect.gen(function* chargesNothingForAMis
   expect(blob.status).toBe(OK);
 });
 
+/** @hime5 task-cache.caps.test.stops-recording-reads-past-the-daily-cap */
 const stopsRecordingReadsPastTheDailyCap = Effect.gen(
   function* stopsRecordingReadsPastTheDailyCap() {
     const id = yield* storedBlobId;
@@ -190,6 +227,7 @@ const stopsRecordingReadsPastTheDailyCap = Effect.gen(
   },
 );
 
+/** @hime5 task-cache.caps.test.refuses-an-oversized-body */
 const refusesAnOversizedBody = Effect.gen(function* refusesAnOversizedBody() {
   const refused = yield* store({
     key: keyOf(FIRST_VERSION),

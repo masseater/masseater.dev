@@ -13,6 +13,7 @@ import { distance } from "fastest-levenshtein";
 import { InvalidRecord } from "#/shared/api/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import type { LifeRecordName, StorageFailed } from "#/shared/db/index.ts";
+import { LIFE_RECORD, RECORD_SOURCE } from "#/shared/db/life-record.table.ts";
 
 import { lower, refOf, stringAt } from "./life-record.ts";
 import type { Body } from "./life-record.ts";
@@ -23,7 +24,10 @@ import type { Writer } from "./life-writer.server.ts";
 
 export type Notice = Readonly<{ type: string; ref: string } & Record<string, unknown>>;
 
-type Definition = "event_kind" | "metric_definition";
+/** @hime5 watashi-mcp.life-vocabulary.server.definitions */
+const DEFINITIONS = [LIFE_RECORD.eventKind, LIFE_RECORD.metricDefinition] as const;
+
+type Definition = (typeof DEFINITIONS)[number];
 
 export type ValuesCheck = (
   checked: Readonly<{ record: LifeRecordName; body: Body }>,
@@ -31,15 +35,19 @@ export type ValuesCheck = (
 
 type Similar = Readonly<{ name: string; description: string }>;
 
+/** @hime5 watashi-mcp.life-vocabulary.server.max-distance */
 const MAX_DISTANCE = 2;
 
+/** @hime5 watashi-mcp.life-vocabulary.server.max-similar */
 const MAX_SIMILAR = 3;
 
+/** @hime5 watashi-mcp.life-vocabulary.server.name-fields */
 const NAME_FIELDS: Readonly<Record<Definition, string>> = {
   event_kind: "kind",
   metric_definition: "metric",
 };
 
+/** @hime5 watashi-mcp.life-vocabulary.server.hints */
 const HINTS: Readonly<Record<Definition, string>> = {
   event_kind:
     "If it means the same as a similar kind, rewrite the record with that kind (life_write with ref and kind). Otherwise write an event_kind with description and valuesSchema.",
@@ -47,6 +55,7 @@ const HINTS: Readonly<Record<Definition, string>> = {
     "If it means the same as a similar metric, rewrite the values with that metric (life_write with ref and values). Otherwise write a metric_definition with unit and aggregate.",
 };
 
+/** @hime5 watashi-mcp.life-vocabulary.server.notice-types */
 const NOTICE_TYPES: Readonly<Record<Definition, string>> = {
   event_kind: "new_kind",
   metric_definition: "new_metric",
@@ -85,7 +94,7 @@ const registered =
       const existing = yield* scanAll([definition]);
       const id = yield* insertRecord(writer)({
         record: definition,
-        source: "definition",
+        source: RECORD_SOURCE.definition,
         body: Rec.singleton(NAME_FIELDS[definition], name),
       });
       return {
@@ -164,7 +173,7 @@ const validateKind =
 const checkKindValues =
   (body: Body) =>
   (kind: string): Effect.Effect<void, InvalidRecord | StorageFailed, Database> =>
-    findNewest({ record: "event_kind", label: kind }).pipe(
+    findNewest({ record: LIFE_RECORD.eventKind, label: kind }).pipe(
       Effect.flatMap(validateKind(kind, body)),
     );
 
@@ -182,7 +191,7 @@ const kindNotices =
   (writer: Writer, body: Body) =>
   (kind: string): Effect.Effect<readonly Notice[], InvalidRecord | StorageFailed, Database> =>
     checkKindValues(body)(kind).pipe(
-      Effect.andThen(ensureDefined(writer, "event_kind")(kind)),
+      Effect.andThen(ensureDefined(writer, LIFE_RECORD.eventKind)(kind)),
       Effect.map(Option.toArray),
     );
 
@@ -199,7 +208,7 @@ export const vocabularyNotices =
       );
       const metrics = yield* Effect.forEach(
         metricKeysOf(body),
-        ensureDefined(writer, "metric_definition"),
+        ensureDefined(writer, LIFE_RECORD.metricDefinition),
         { concurrency: 1 },
       );
       return [...kinds, ...Arr.getSomes(metrics)];

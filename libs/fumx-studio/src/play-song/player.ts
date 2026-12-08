@@ -5,7 +5,10 @@ import { playerFor } from "#/live/index.ts";
 import type { Mastering } from "#/live/index.ts";
 import { clipped, curveAt } from "#/studio/index.ts";
 
+/** @hime5 fumx-studio.player.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.player.one */
 const ONE = 1;
 
 const StageSchema = Schema.Union([
@@ -29,6 +32,7 @@ export type LiveInit = typeof LiveInitSchema.Type;
 
 const initOf = Schema.decodeUnknownOption(LiveInitSchema);
 
+/** @hime5 fumx-studio.player.empty */
 const EMPTY: LiveInit = { frames: SILENT, tracks: SILENT, stages: [] };
 
 type Step = (value: number, at: number) => number;

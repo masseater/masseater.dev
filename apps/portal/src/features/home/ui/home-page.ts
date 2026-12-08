@@ -7,6 +7,7 @@ import { ActivityPanel } from "./activity-panel.ts";
 import { HomeStats } from "./home-stats.ts";
 import { SideCards } from "./side-cards.ts";
 
+/** @hime5 portal.home-page.no-props */
 const NO_PROPS = {} as const;
 
 /** @stability experimental */

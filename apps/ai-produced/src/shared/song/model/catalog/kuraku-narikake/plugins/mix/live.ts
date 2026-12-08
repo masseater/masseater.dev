@@ -8,6 +8,7 @@ import type { MasterOut } from "./master.ts";
 import type { LiveInit } from "./player.ts";
 import { MIX } from "./score.ts";
 
+/** @hime5 ai-produced.live.worklet */
 const worklet = workletIn(
   import.meta.glob<string>("./worklet.ts", {
     query: "?worker&url",

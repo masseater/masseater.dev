@@ -1,17 +1,42 @@
 import { Array as Arr, pipe, Number as Num } from "effect";
 
+/** @hime5 fumx-studio.true-peak.taps */
 const TAPS = 12;
+
+/** @hime5 fumx-studio.true-peak.quarter */
 const QUARTER = 0.25;
+
+/** @hime5 fumx-studio.true-peak.half */
 const HALF = 0.5;
+
+/** @hime5 fumx-studio.true-peak.three-quarters */
 const THREE_QUARTERS = 0.75;
+
+/** @hime5 fumx-studio.true-peak.phases */
 const PHASES = [QUARTER, HALF, THREE_QUARTERS] as const;
+
+/** @hime5 fumx-studio.true-peak.window */
 const WINDOW = { base: 0.42, first: 0.5, second: 0.08 } as const;
+
+/** @hime5 fumx-studio.true-peak.tiny */
 const TINY = 1e-9;
+
+/** @hime5 fumx-studio.true-peak.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.true-peak.two */
 const TWO = 2;
+
+/** @hime5 fumx-studio.true-peak.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.true-peak.first */
 const FIRST = 0;
+
+/** @hime5 fumx-studio.true-peak.margin */
 const MARGIN = 1.01;
+
+/** @hime5 fumx-studio.true-peak.after */
 const AFTER = 2;
 
 const sinc = (distance: number): number => {
@@ -34,6 +59,7 @@ const kernelOf = (fraction: number): Float32Array => {
   return kernel;
 };
 
+/** @hime5 fumx-studio.true-peak.kernels */
 const KERNELS = pipe(
   PHASES,
   Arr.map((phase) => kernelOf(phase)),

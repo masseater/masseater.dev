@@ -4,12 +4,15 @@ import { Route } from "effect/ui";
 import { VIDEO_KINDS } from "#/shared/catalog/index.ts";
 import { Keyword } from "#/shared/lib/text-search.ts";
 
+/** @hime5 med-db.routes.id */
 const Id = { id: Schema.Int };
 
+/** @hime5 med-db.routes.keyword-search */
 const KeywordSearch = { keyword: Schema.optional(Keyword) };
 
 const VideoKind = Schema.Literals(VIDEO_KINDS);
 
+/** @hime5 med-db.routes.video-search */
 const VideoSearch = { ...KeywordSearch, kind: Schema.optional(VideoKind) };
 
 /** @stability experimental */

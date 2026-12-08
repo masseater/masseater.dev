@@ -9,14 +9,31 @@ type Observation = Readonly<{ state: GameStateType; print: string; stable: numbe
 
 export type Act = Readonly<{ instance: number; action: ActionType }>;
 
+/** @hime5 sts2-mcp.bridge.localhost */
 const LOCALHOST = "http://127.0.0.1";
+
+/** @hime5 sts2-mcp.bridge.poll */
 const POLL = "300 millis";
+
+/** @hime5 sts2-mcp.bridge.retry */
 const RETRY = "2 seconds";
+
+/** @hime5 sts2-mcp.bridge.settle-timeout */
 const SETTLE_TIMEOUT = "15 seconds";
+
+/** @hime5 sts2-mcp.bridge.ready-timeout */
 const READY_TIMEOUT = "3 minutes";
+
+/** @hime5 sts2-mcp.bridge.stable-polls */
 const STABLE_POLLS = 2;
+
+/** @hime5 sts2-mcp.bridge.unstable */
 const UNSTABLE = 0;
+
+/** @hime5 sts2-mcp.bridge.one-more */
 const ONE_MORE = 1;
+
+/** @hime5 sts2-mcp.bridge.frozen-frame */
 const FROZEN_FRAME = 0;
 
 const urlOf = (instance: number, path: string): string =>

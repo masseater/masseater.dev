@@ -1,7 +1,9 @@
 import tesseract from "tesseract.js/package.json" with { type: "json" };
 
+/** @hime5 ocr-decide.browser-sources.npm-cdn */
 const NPM_CDN = "https://cdn.jsdelivr.net/npm/";
 
+/** @hime5 ocr-decide.browser-sources.browser-sources */
 export const BROWSER_SOURCES = {
   script: [
     "'wasm-unsafe-eval'",

@@ -6,6 +6,7 @@ import type { Source } from "#/shared/extraction/model/picture.ts";
 import { asPng, failure } from "./as-png.ts";
 import type { Loaded, PictureError } from "./as-png.ts";
 
+/** @hime5 ocr-decide.picture-bytes.no-type */
 const NO_TYPE = "";
 
 const typeOf = (headers: Readonly<Record<string, string | undefined>>): string =>

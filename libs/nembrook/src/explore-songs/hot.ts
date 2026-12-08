@@ -6,12 +6,25 @@ import { reach, sum } from "#/tally.ts";
 import { ratioDigits } from "./cores.ts";
 import type { Subject } from "./subject.ts";
 
+/** @hime5 nembrook.hot.none */
 const NONE = 0;
+
+/** @hime5 nembrook.hot.one */
 const ONE = 1;
+
+/** @hime5 nembrook.hot.hot-rank */
 const HOT_RANK = 0.65;
+
+/** @hime5 nembrook.hot.shortest */
 const SHORTEST = 2;
+
+/** @hime5 nembrook.hot.sung */
 const SUNG = 0.3;
+
+/** @hime5 nembrook.hot.kept */
 const KEPT = 4;
+
+/** @hime5 nembrook.hot.snap-bars */
 const SNAP_BARS = 2;
 
 const hotAt = (song: Song, bar: number): boolean => (song.rank[bar] ?? NONE) >= HOT_RANK;

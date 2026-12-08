@@ -34,6 +34,7 @@ const CutSchema = Schema.Union([
 type Cut = typeof CutSchema.Type;
 type Placed = typeof Place.Type;
 
+/** @hime5 ai-produced.cuts.cuts */
 const CUTS = scoreOf(Schema.Array(CutSchema))("edits", automation.edits);
 
 export interface Cutting {

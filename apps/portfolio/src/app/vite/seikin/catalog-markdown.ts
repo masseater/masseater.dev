@@ -18,12 +18,25 @@ import type { CatalogExample, CatalogItem, ImageCredit } from "#/shared/techniqu
 
 import { parsedMarkdown } from "./parse-markdown.ts";
 
+/** @hime5 portfolio.catalog-markdown.next */
 const NEXT = 1;
+
+/** @hime5 portfolio.catalog-markdown.single */
 const SINGLE = 1;
+
+/** @hime5 portfolio.catalog-markdown.header-rows */
 const HEADER_ROWS = 1;
+
+/** @hime5 portfolio.catalog-markdown.group-depth */
 const GROUP_DEPTH = 2;
+
+/** @hime5 portfolio.catalog-markdown.item-depth */
 const ITEM_DEPTH = 3;
+
+/** @hime5 portfolio.catalog-markdown.credit-prefix */
 const CREDIT_PREFIX = "画像: ";
+
+/** @hime5 portfolio.catalog-markdown.youtube */
 const YOUTUBE = "youtube";
 
 type Nodes = readonly RootContent[];

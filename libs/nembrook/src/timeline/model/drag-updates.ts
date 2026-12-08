@@ -12,7 +12,10 @@ import type { Picked } from "./definition.ts";
 import { dropped, hasMoved, stepsOf } from "./grid.ts";
 import { Drag, blockSelected } from "./messages.ts";
 
+/** @hime5 nembrook.drag-updates.primary */
 const PRIMARY = 0;
+
+/** @hime5 nembrook.drag-updates.still */
 const STILL = 0;
 const isHeld = Drag.is("Held");
 
@@ -60,7 +63,7 @@ const releasedPointer = TimelinePageDef.update("ReleasedPointer", (step) => {
   return released.run(WriteDocs.make({ writes: [write] }).pipe(Command.asNoop));
 });
 
-/** @stability experimental */
+/** @hime5 nembrook.drag-updates.drag-updates @stability experimental */
 export const dragUpdates = {
   PressedBlock: pressedBlock,
   MovedPointer: movedPointer,

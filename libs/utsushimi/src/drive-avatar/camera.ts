@@ -27,6 +27,7 @@ export interface CameraTargets {
   readonly mouthWidth: number;
 }
 
+/** @hime5 utsushimi.drive-avatar.camera.camera */
 const CAMERA = {
   yaw: 30,
   pitch: 25,
@@ -51,6 +52,7 @@ const CAMERA = {
   widthMax: 1.3,
 };
 
+/** @hime5 utsushimi.drive-avatar.camera.cell */
 const CELL = { yawSin: 8, yawCos: 10, pitch: 9, rollSin: 1, rollCos: 5 };
 
 const shapeOf =
@@ -173,4 +175,5 @@ const targetsOf = (
   };
 };
 
+/** @hime5 utsushimi.drive-avatar.camera.camera-functions */
 export const Camera = { targetsOf };

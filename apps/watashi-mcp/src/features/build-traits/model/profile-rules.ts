@@ -2,8 +2,10 @@ import { Array as Arr, Number as Num, Option, Record as Rec, String as Str, pipe
 
 import type { MergedValue, Rule, TraitInput } from "./profile-outline.ts";
 
+/** @hime5 watashi-mcp.profile-rules.first-id */
 const FIRST_ID = 1;
 
+/** @hime5 watashi-mcp.profile-rules.none */
 const NONE = 0;
 
 type MergedRule = MergedValue["rules"][number];
@@ -58,6 +60,7 @@ const weightsOf = (traits: readonly TraitInput[]): Weights =>
     ),
   );
 
+/** @hime5 watashi-mcp.profile-rules.unseen */
 const UNSEEN: Seen = [];
 
 export const rulesOf = ({

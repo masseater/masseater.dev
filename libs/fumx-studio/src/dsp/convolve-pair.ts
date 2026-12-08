@@ -3,11 +3,22 @@ import { Option, pipe } from "effect";
 import { fft } from "./fft.ts";
 import type { Spectrum } from "./fft.ts";
 
+/** @hime5 fumx-studio.convolve-pair.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.convolve-pair.two */
 const TWO = 2;
+
+/** @hime5 fumx-studio.convolve-pair.first */
 const FIRST = 0;
+
+/** @hime5 fumx-studio.convolve-pair.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.convolve-pair.long-factor */
 const LONG_FACTOR = 8;
+
+/** @hime5 fumx-studio.convolve-pair.largest */
 const LARGEST = 1_048_576;
 
 const forward = fft(false);
@@ -30,6 +41,7 @@ const sizeOf = (length: number): number => {
   return size;
 };
 
+/** @hime5 fumx-studio.convolve-pair.responses */
 const responses = new WeakMap<Float32Array, Spectrum>();
 
 const computed = ({ left, right }: Impulse, size: number): Spectrum => {

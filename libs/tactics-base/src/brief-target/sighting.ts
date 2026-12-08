@@ -12,13 +12,28 @@ export type Sighting = Readonly<{ box: Box; seen: boolean }>;
 
 export type Fixture = Readonly<{ kind: FacilityKind; accent: string; root: Object3D }>;
 
+/** @hime5 tactics-base.sighting.pad */
 const PAD = { side: 4, under: 3, edge: 3, least: 12 } as const;
+
+/** @hime5 tactics-base.sighting.wide */
 const WIDE = { width: 0.36, height: 0.72, edge: 8, gap: 0.05, drop: 0.55 } as const;
+
+/** @hime5 tactics-base.sighting.tall */
 const TALL = { margin: 8, height: 0.5, edge: 4 } as const;
+
+/** @hime5 tactics-base.sighting.half */
 const HALF = 2;
+
+/** @hime5 tactics-base.sighting.unit */
 const UNIT = 1;
+
+/** @hime5 tactics-base.sighting.sides */
 const SIDES = [-UNIT, UNIT] as const;
+
+/** @hime5 tactics-base.sighting.levels */
 const LEVELS = [UNIT - UNIT, UNIT] as const;
+
+/** @hime5 tactics-base.sighting.none */
 const NONE = 0;
 
 const cornersOf = (kind: FacilityKind): readonly Vector3[] => {

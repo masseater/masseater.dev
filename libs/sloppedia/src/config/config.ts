@@ -49,6 +49,7 @@ export type SloppediaConfig = Readonly<{
   historyOf: Option.Option<(slug: string) => string>;
 }>;
 
+/** @hime5 sloppedia.config.default-labels */
 export const defaultLabels: Labels = {
   nav: (name) => `${name} の案内`,
   mainPage: "メインページ",
@@ -65,8 +66,10 @@ export const defaultLabels: Labels = {
   count: (count) => `${String(count)} 本`,
 };
 
+/** @hime5 sloppedia.config.default-locale */
 const DEFAULT_LOCALE = "ja-JP";
 
+/** @hime5 sloppedia.config.logo-letters */
 const LOGO_LETTERS = 1;
 
 export const defineSloppedia = (options: SloppediaOptions): SloppediaConfig => ({
@@ -81,6 +84,7 @@ export const defineSloppedia = (options: SloppediaOptions): SloppediaConfig => (
   historyOf: Option.fromUndefinedOr(options.historyOf),
 });
 
+/** @hime5 sloppedia.config.targets */
 export const targets = {
   main: { page: "main" },
   categories: { page: "categories" },

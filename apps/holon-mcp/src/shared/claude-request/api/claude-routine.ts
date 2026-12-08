@@ -10,10 +10,13 @@ export type Routine = Readonly<{ triggerId: string; token: string; project?: str
 
 export type Woken = Awaited<ReturnType<ClaudeRoutine["fire"]>> | "waiting";
 
+/** @hime5 holon-mcp.claude-routine.rewake-minutes */
 const REWAKE_MINUTES = 60;
 
+/** @hime5 holon-mcp.claude-routine.rewake */
 const REWAKE = Duration.toMillis(Duration.minutes(REWAKE_MINUTES));
 
+/** @hime5 holon-mcp.claude-routine.rewake-before */
 const rewakeBefore: Effect.Effect<number> = Clock.currentTimeMillis.pipe(
   Effect.map((now) => now - REWAKE),
 );
@@ -63,6 +66,7 @@ export const wakeIfDue = (
     ),
   );
 
+/** @hime5 holon-mcp.claude-routine.projects-due */
 export const projectsDue: Effect.Effect<
   readonly Option.Option<string>[],
   UpstreamFailed,

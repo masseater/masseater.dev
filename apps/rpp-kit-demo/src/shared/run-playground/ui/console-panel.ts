@@ -8,6 +8,7 @@ import type { Entry, OutputValue } from "#/shared/run-playground/model/output.ts
 
 import { Panel, PanelBody, PanelLabel } from "./panel.ts";
 
+/** @hime5 rpp-kit-demo.console-panel.kind-class */
 const KIND_CLASS = {
   log: "text-foreground",
   warn: "text-warning",

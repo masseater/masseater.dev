@@ -23,7 +23,10 @@ interface Period {
   readonly platforms: readonly PlatformName[];
 }
 
+/** @hime5 nimado.entries.platforms */
 const PLATFORMS: readonly PlatformName[] = ["nico", "youtube"];
+
+/** @hime5 nimado.entries.pair */
 const PAIR = 2;
 
 export const datesOf = (meta: MetaValue): readonly string[] =>

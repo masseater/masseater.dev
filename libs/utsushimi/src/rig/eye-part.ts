@@ -13,9 +13,13 @@ import { PART_DEFAULTS } from "./part.ts";
 import type { Part, Scene } from "./part.ts";
 import type { Layer } from "./spec.ts";
 
+/** @hime5 utsushimi.eye-part.iris */
 const IRIS = /瞳ベース|瞳孔|^ハイライト|ハート|しいたけ|ぐるぐる|闇/u;
+
+/** @hime5 utsushimi.eye-part.pupil-hiders */
 const PUPIL_HIDERS: Arr.NonEmptyReadonlyArray<string> = ["ハート", "しいたけ", "ぐるぐる"];
 
+/** @hime5 utsushimi.eye-part.lens */
 const LENS = {
   power: 2.2,
   sizeX: 0.32,
@@ -30,9 +34,16 @@ const LENS = {
   highlightJig: 1.4,
 };
 
+/** @hime5 utsushimi.eye-part.white */
 const WHITE = { from: 0.05, to: 0.16 };
+
+/** @hime5 utsushimi.eye-part.brow */
 const BROW = { turn: 0.3, bend: 11, defaultAmp: 16 };
+
+/** @hime5 utsushimi.eye-part.follow */
 const FOLLOW = { cell: 20, blend: 50 };
+
+/** @hime5 utsushimi.eye-part.cell */
 const CELL = { iris: 8, lid: 12, brow: 14 };
 
 const selectorOf = (side: EyeSide): Selector => Branch.pick(side === "R", EYE_R, EYE_L);
@@ -173,4 +184,5 @@ const eyeFollowPart = (scene: Scene, first: Selector): Part => {
   };
 };
 
+/** @hime5 utsushimi.eye-part.eye-parts */
 export const EyeParts = { eyePart, browPart, eyeFollowPart };

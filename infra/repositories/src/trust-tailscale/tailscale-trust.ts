@@ -31,14 +31,24 @@ import { AGENT_SUBJECT, AGENT_TAG, SSH_PORT, TAILNET_ISSUER } from "#/config/ind
 import { ensureEntries, grantFor, removeEntries, replaceEntries } from "./tailnet-policy.ts";
 import type { Access, PolicyEntries } from "./tailnet-policy.ts";
 
+/** @hime5 repositories.tailscale-trust.tailnet */
 const TAILNET = "-";
+
+/** @hime5 repositories.tailscale-trust.api-root */
 const API_ROOT = "https://api.tailscale.com/api/v2";
+
+/** @hime5 repositories.tailscale-trust.token-exchange */
 const TOKEN_EXCHANGE = `${API_ROOT}/oauth/token-exchange`;
+
+/** @hime5 repositories.tailscale-trust.ci-client-id */
 const CI_CLIENT_ID = "TMwqo2dMr211CNTRL-k9SS94yMES11CNTRL";
+
+/** @hime5 repositories.tailscale-trust.ci-audience */
 const CI_AUDIENCE = `api.tailscale.com/${CI_CLIENT_ID}`;
 
 type AgentPolicy = Readonly<{ tagOwners: PolicyEntries["tagOwners"]; access: Access }>;
 
+/** @hime5 repositories.tailscale-trust.agent-policy */
 const AGENT_POLICY: AgentPolicy = {
   tagOwners: { [AGENT_TAG]: ["autogroup:admin"] },
   access: { src: [AGENT_TAG], ip: [`tcp:${String(SSH_PORT)}`] },
@@ -82,6 +92,7 @@ const identityOf = (key: unknown): Effect.Effect<Identity> =>
     Effect.orDie,
   );
 
+/** @hime5 repositories.tailscale-trust.federated-identity-provider */
 const federatedIdentityProvider = succeed(FederatedIdentity, {
   reconcile: ({ news, output }) => {
     const request = {
@@ -143,6 +154,7 @@ const entriesIn = (
     }),
   );
 
+/** @hime5 repositories.tailscale-trust.policy-entries-provider */
 const policyEntriesProvider = succeed(TailnetPolicyEntries, {
   reconcile: ({ news, output }) =>
     Effect.gen(function* reconcile() {
@@ -169,6 +181,7 @@ const ExchangedToken = Schema.Struct({ access_token: Schema.String });
 const exchangeFailed = (cause: unknown): TokenRequestFailed =>
   new TokenRequestFailed({ message: `Tailscale token exchange failed: ${String(cause)}` });
 
+/** @hime5 repositories.tailscale-trust.github-id-token */
 const githubIdToken = Effect.gen(function* githubIdToken() {
   const url = yield* Config.String("ACTIONS_ID_TOKEN_REQUEST_URL");
   const token = yield* Config.Redacted("ACTIONS_ID_TOKEN_REQUEST_TOKEN");
@@ -178,6 +191,7 @@ const githubIdToken = Effect.gen(function* githubIdToken() {
   return (yield* HttpClientResponse.schemaBodyJson(GitHubIdToken)(response)).value;
 });
 
+/** @hime5 repositories.tailscale-trust.exchanged */
 const exchanged = Effect.gen(function* exchange() {
   const jwt = yield* githubIdToken;
   const body = HttpBody.urlParams([
@@ -192,6 +206,7 @@ const exchanged = Effect.gen(function* exchange() {
   return { token: Redacted.make(access_token), apiBaseUrl: API_ROOT };
 });
 
+/** @hime5 repositories.tailscale-trust.tailscale-credentials */
 const tailscaleCredentials = Layer.effect(
   Credentials,
   Effect.gen(function* cached() {
@@ -205,12 +220,13 @@ const tailscaleCredentials = Layer.effect(
   }),
 );
 
-/** @internal */
+/** @hime5 repositories.tailscale-trust.tailscale-providers @internal */
 export const tailscaleProviders = Layer.mergeAll(
   federatedIdentityProvider,
   policyEntriesProvider,
 ).pipe(Layer.provideMerge(tailscaleCredentials), Layer.provideMerge(FetchHttpClient.layer));
 
+/** @hime5 repositories.tailscale-trust.agent-trust */
 export const agentTrust = Effect.gen(function* trust() {
   const policy = yield* TailnetPolicyEntries("TailnetAgentPolicy", AGENT_POLICY);
   return yield* FederatedIdentity("TailnetAgentIdentity", {

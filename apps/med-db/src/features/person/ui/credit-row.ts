@@ -8,7 +8,10 @@ import { Badge, Cell, Row } from "#/shared/ui/index.ts";
 import type { HtmlRow } from "#/shared/ui/index.ts";
 import { VideoLink } from "#/shared/video/index.ts";
 
+/** @hime5 med-db.credit-row.role-label */
 const ROLE_LABEL = { audio: "音声", video: "映像", other: "その他" } as const;
+
+/** @hime5 med-db.credit-row.role-variant */
 const ROLE_VARIANT = { audio: "cyan", video: "pink", other: "secondary" } as const;
 
 /** @stability experimental */

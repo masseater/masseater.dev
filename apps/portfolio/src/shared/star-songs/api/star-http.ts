@@ -10,7 +10,7 @@ import { StarsUnavailable } from "./stars-unavailable.ts";
 /** @stability experimental */
 export type StarTarget = Readonly<{ category: Category; slug: string }>;
 
-/** @stability experimental */
+/** @hime5 portfolio.star-http.star-target-fields @stability experimental */
 export const StarTargetFields = { category: CategorySchema, slug: Schema.String };
 
 const urlOf = (path: string): string => `${globalThis.location.origin}${site.starsApiPath}/${path}`;

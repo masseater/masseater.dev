@@ -1,11 +1,15 @@
 import { Schema } from "effect";
 
+/** @hime5 watashi-protocol.conversation.conversations-path */
 export const CONVERSATIONS_PATH = "/api/conversations";
 
+/** @hime5 watashi-protocol.conversation.conversation-kinds */
 export const CONVERSATION_KINDS = ["claude-code"] as const;
 
+/** @hime5 watashi-protocol.conversation.conversation-sources */
 export const CONVERSATION_SOURCES = ["claude-code-local", "claude-code-cloud"] as const;
 
+/** @hime5 watashi-protocol.conversation.no-offset */
 const NO_OFFSET = 0;
 
 const Offset = Schema.FiniteFromString.check(

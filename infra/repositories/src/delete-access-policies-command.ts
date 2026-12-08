@@ -5,6 +5,7 @@ import { Array as Arr, Config, Console, Effect, Stream, pipe } from "effect";
 import { cloudflare } from "#/cloudflare-layer.ts";
 import { requestedNames } from "#/manage-repositories/index.ts";
 
+/** @hime5 repositories.delete-access-policies-command.no-apps */
 const NO_APPS = 0;
 
 type Policy = Readonly<{
@@ -23,6 +24,7 @@ const deleteOne = Effect.fn("deleteOne")(function* deleteOne(accountId: string, 
   return yield* Console.log(`deleted ${String(policy.name)}`);
 });
 
+/** @hime5 repositories.delete-access-policies-command.delete-access-policies */
 const deleteAccessPolicies = Effect.gen(function* deleteAccessPolicies() {
   const accountId = yield* Config.String("CLOUDFLARE_ACCOUNT_ID");
   const names = yield* requestedNames("POLICIES");

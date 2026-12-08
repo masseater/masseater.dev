@@ -6,6 +6,7 @@ import type { Head } from "./head.ts";
 import { Spring } from "./spring.ts";
 import type { Drive, SpringKind, Tuning } from "./spring.ts";
 
+/** @hime5 utsushimi.sway.sway-kinds */
 export const SWAY_KINDS = {
   bangs: { stiffness: 210, damping: 15, gain: 0.55, grav: 0.1, depth: 1, turn: 0.8, drag: 0.3 },
   side: { stiffness: 95, damping: 9, gain: 0.9, grav: 0.3, depth: 0.75, turn: 1.6, drag: 1 },
@@ -17,6 +18,7 @@ export const SWAY_KINDS = {
 
 export type SwayKind = keyof typeof SWAY_KINDS;
 
+/** @hime5 utsushimi.sway.clump-kinds */
 const CLUMP_KINDS = {
   bangs: {
     stiffness: 260,
@@ -52,6 +54,7 @@ const CLUMP_KINDS = {
 
 type ClumpKind = SpringKind & { readonly seed: number };
 
+/** @hime5 utsushimi.sway.clump-table */
 const CLUMP_TABLE: Readonly<Record<string, ClumpKind>> = CLUMP_KINDS;
 
 const clumpKind = (kind: SwayKind, clump: boolean): Option.Option<ClumpKind> =>
@@ -60,6 +63,7 @@ const clumpKind = (kind: SwayKind, clump: boolean): Option.Option<ClumpKind> =>
     Option.filter(() => clump),
   );
 
+/** @hime5 utsushimi.sway.variation */
 const VARIATION = {
   stiffnessRate: 2.4,
   stiffnessPhase: 0.5,
@@ -73,9 +77,13 @@ const VARIATION = {
   gain: 0.14,
 };
 
+/** @hime5 utsushimi.sway.seed-range */
 const SEED_RANGE = 10;
+
+/** @hime5 utsushimi.sway.step-seconds */
 const STEP_SECONDS = 0.008;
 
+/** @hime5 utsushimi.sway.motion */
 const MOTION = { yawReach: 150, rollReach: 420, pitchReach: 260, rollLift: 60 };
 
 interface Instance {

@@ -3,6 +3,7 @@ import { Array as Arr, Effect, Option, Predicate, Record as Rec, Schema } from "
 import type { StoreFailure } from "#/shared/api/index.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import { findRevision, nowIso } from "#/shared/db/index.server.ts";
+import { REVISION_OP } from "#/shared/db/revision.table.ts";
 import {
   findRecord,
   vocabularyNotices,
@@ -46,6 +47,7 @@ type Steps<Result> = Readonly<{
   update: () => Result;
 }>;
 
+/** @hime5 watashi-mcp.life-change.server.control-keys */
 const CONTROL_KEYS = ["ref", "retract", "reason", "restoreTo"] as const;
 
 const decodeSnapshot = Schema.decodeUnknownEffect(Schema.fromJsonString(Snapshot));
@@ -107,7 +109,7 @@ const updateEntry =
       const { record, body, assumed } = yield* mergedOf(entry, change);
       const vocabulary = yield* vocabularyFor(writer, record)(body);
       const snapshot = { ...snapshotOf(entry), body };
-      yield* replaceRecord(writer)({ entry, snapshot, op: "update" });
+      yield* replaceRecord(writer)({ entry, snapshot, op: REVISION_OP.update });
       const ref = refOf(entry.row);
       return { ref, notices: [...vocabulary, ...assumedNotices(ref)(assumed)] };
     });
@@ -119,7 +121,7 @@ const retractEntry =
       const retractReason = yield* reasonOf(reason);
       const retractedAt = yield* nowIso;
       const snapshot = { ...snapshotOf(entry), retractedAt, retractReason };
-      yield* replaceRecord(writer)({ entry, snapshot, op: "retract" });
+      yield* replaceRecord(writer)({ entry, snapshot, op: REVISION_OP.retract });
       return { ref: refOf(entry.row), notices: [] };
     });
 
@@ -128,7 +130,7 @@ const restoreEntry =
   (entry) =>
     Effect.gen(function* restoreLifeRecord() {
       const snapshot = yield* restoredOf(entry, rev);
-      yield* replaceRecord(writer)({ entry, snapshot, op: "restore" });
+      yield* replaceRecord(writer)({ entry, snapshot, op: REVISION_OP.restore });
       return { ref: refOf(entry.row), notices: [] };
     });
 

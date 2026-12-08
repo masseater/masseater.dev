@@ -3,13 +3,16 @@ import { Command } from "effect/ui";
 
 import { ProfileMessage } from "./profile-message.ts";
 
+/** @hime5 portal.copy-profile.text */
 const TEXT = { copied: "コピーした", failed: "コピーできなかった" } as const;
 
+/** @hime5 portal.copy-profile.shown-seconds */
 const SHOWN_SECONDS = 2;
 
+/** @hime5 portal.copy-profile.shown */
 const SHOWN = Duration.seconds(SHOWN_SECONDS);
 
-/** @stability experimental */
+/** @hime5 portal.copy-profile.copy-profile @stability experimental */
 export const CopyProfile = Command.make(
   "CopyProfile",
   { args: { markdown: Schema.String } },
@@ -25,7 +28,7 @@ export const CopyProfile = Command.make(
     ),
 );
 
-/** @stability experimental */
+/** @hime5 portal.copy-profile.wait-before-clear @stability experimental */
 export const WaitBeforeClear = Command.make(
   "WaitBeforeClear",
   { args: { turn: Schema.Int } },

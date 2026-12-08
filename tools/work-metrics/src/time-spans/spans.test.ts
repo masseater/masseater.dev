@@ -3,12 +3,25 @@ import { expect, test } from "vite-plus/test";
 import { spanCosts } from "./spans.ts";
 import type { TimedSpan } from "./spans.ts";
 
+/** @hime5 work-metrics.spans.test.nanos-per-second */
 const NANOS_PER_SECOND = 1_000_000_000;
+
+/** @hime5 work-metrics.spans.test.start */
 const START = 1_000_000_000_000;
+
+/** @hime5 work-metrics.spans.test.quick */
 const QUICK = 2;
+
+/** @hime5 work-metrics.spans.test.slow */
 const SLOW = 4;
+
+/** @hime5 work-metrics.spans.test.queue-wait */
 const QUEUE_WAIT = 237;
+
+/** @hime5 work-metrics.spans.test.task-time */
 const TASK_TIME = 95;
+
+/** @hime5 work-metrics.spans.test.both */
 const BOTH = QUICK + SLOW;
 
 const span = (

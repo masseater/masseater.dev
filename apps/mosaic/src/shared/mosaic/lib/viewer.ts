@@ -13,15 +13,34 @@ import { createScene, flyHome, resize, select, settle, zoomAt, zoomInAt } from "
 import type { Sprites } from "./sprites.ts";
 import { createSprites } from "./sprites.ts";
 
+/** @hime5 mosaic.viewer.high-density */
 const HIGH_DENSITY = "(min-resolution: 2dppx)";
+
+/** @hime5 mosaic.viewer.high-ratio */
 const HIGH_RATIO = 2;
+
+/** @hime5 mosaic.viewer.standard-ratio */
 const STANDARD_RATIO = 1;
+
+/** @hime5 mosaic.viewer.wheel-speed */
 const WHEEL_SPEED = -0.0018;
+
+/** @hime5 mosaic.viewer.key-zoom */
 const KEY_ZOOM = 1.4;
+
+/** @hime5 mosaic.viewer.unit */
 const UNIT = 1;
+
+/** @hime5 mosaic.viewer.key-zoom-out */
 const KEY_ZOOM_OUT = UNIT / KEY_ZOOM;
+
+/** @hime5 mosaic.viewer.key-pan */
 const KEY_PAN = 80;
+
+/** @hime5 mosaic.viewer.no-pan */
 const NO_PAN = 0;
+
+/** @hime5 mosaic.viewer.half */
 const HALF = 0.5;
 
 export interface Mount {
@@ -118,6 +137,7 @@ const center = (scene: Scene): Point => ({
   top: scene.viewport.height * HALF,
 });
 
+/** @hime5 mosaic.viewer.key-steps */
 const keySteps: Readonly<Record<string, (now: number) => (scene: Scene) => Scene>> = {
   "+": () => (scene) => zoomAt({ point: center(scene), factor: KEY_ZOOM })(scene),
   "=": () => (scene) => zoomAt({ point: center(scene), factor: KEY_ZOOM })(scene),

@@ -4,16 +4,31 @@ import { clamp } from "#/math.ts";
 
 import type { Size } from "./pen.ts";
 
+/** @hime5 daw-view.metrics.arrange */
 const ARRANGE = { narrowest: 12, steps: 5, margin: 1.15, preferred: 12, least: 1 } as const;
+
+/** @hime5 daw-view.metrics.roll */
 const ROLL = { widest: 16, steps: 5 } as const;
+
+/** @hime5 daw-view.metrics.double */
 const DOUBLE = 2;
+
+/** @hime5 daw-view.metrics.none */
 const NONE = 0;
+
+/** @hime5 daw-view.metrics.one */
 const ONE = 1;
+
+/** @hime5 daw-view.metrics.whole */
 const WHOLE = 1e-6;
+
+/** @hime5 daw-view.metrics.all */
 const ALL = 0.01;
 
+/** @hime5 daw-view.metrics.arrange-steps */
 const ARRANGE_STEPS = Arr.makeBy(ARRANGE.steps, (index) => ARRANGE.narrowest * DOUBLE ** index);
 
+/** @hime5 daw-view.metrics.roll-bars */
 export const ROLL_BARS = Arr.makeBy(ROLL.steps, (index) => ROLL.widest / DOUBLE ** index);
 
 export interface Raster extends Size {

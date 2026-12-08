@@ -1,6 +1,7 @@
 import type { CredentialState } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Option, pipe } from "effect";
 
+import { ACTIVITY_KIND } from "#/shared/config/kinds.ts";
 import { jstMinute } from "#/shared/model/index.ts";
 import type { OverviewValue } from "#/shared/money/index.ts";
 import { RECENT_SESSION_LIMIT } from "#/shared/watashi/index.ts";
@@ -26,8 +27,10 @@ export type HomeStatsValue = Readonly<{
   missing: number;
 }>;
 
+/** @hime5 portal.home-stats.no-rows */
 const NO_ROWS = [] as const;
 
+/** @hime5 portal.home-stats.empty */
 const EMPTY = {
   records: NO_ROWS,
   memos: NO_ROWS,
@@ -37,6 +40,7 @@ const EMPTY = {
   categories: NO_ROWS,
 } as const;
 
+/** @hime5 portal.home-stats.zero */
 const ZERO = { income: 0, expense: 0 } as const;
 
 const monthOf = (overview: OverviewValue): Readonly<{ income: number; expense: number }> =>
@@ -48,14 +52,14 @@ const monthOf = (overview: OverviewValue): Readonly<{ income: number; expense: n
 
 const recordWeeks = (data: StatsData): HomeStatsValue["records"] => {
   const activities = activitiesOf({ ...EMPTY, records: data.records });
-  const count = weekCount({ activities, kind: "record", today: data.overview.asOf });
+  const count = weekCount({ activities, kind: ACTIVITY_KIND.record, today: data.overview.asOf });
   return { now: String(count.now), before: String(count.before) };
 };
 
 const sessionWeeks = (data: StatsData): HomeStatsValue["sessions"] => {
   const today = data.overview.asOf;
   const activities = activitiesOf({ ...EMPTY, sessions: data.sessions });
-  const count = weekCount({ activities, kind: "conversation", today });
+  const count = weekCount({ activities, kind: ACTIVITY_KIND.conversation, today });
   const stamps = pipe(
     data.sessions,
     Arr.map((session) => jstMinute(session.lastAt)),

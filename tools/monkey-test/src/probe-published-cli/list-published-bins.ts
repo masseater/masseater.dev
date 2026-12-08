@@ -4,9 +4,16 @@ import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 import { ManifestSchema, publishedBinOf } from "#/published-package/index.ts";
 import type { PublishedBin } from "#/published-package/index.ts";
 
+/** @hime5 monkey-test.list-published-bins.registry */
 const REGISTRY = "https://registry.npmjs.org";
+
+/** @hime5 monkey-test.list-published-bins.maintainer */
 const MAINTAINER = "r_masseater";
+
+/** @hime5 monkey-test.list-published-bins.search-size */
 const SEARCH_SIZE = "250";
+
+/** @hime5 monkey-test.list-published-bins.concurrency */
 const CONCURRENCY = 8;
 
 const PackageSchema = Schema.Struct({ name: Schema.String });

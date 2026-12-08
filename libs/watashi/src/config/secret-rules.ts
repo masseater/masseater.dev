@@ -2,6 +2,7 @@ import type { H56mConfig } from "@r_masseater/h56m";
 import { betterleaks } from "@r_masseater/h56m/presets";
 import { Array as Arr, pipe } from "effect";
 
+/** @hime5 watashi.secret-rules.id-prefixes */
 const ID_PREFIXES = pipe(
   [
     "session",
@@ -22,7 +23,7 @@ const ID_PREFIXES = pipe(
   Arr.join("|"),
 );
 
-/** @internal */
+/** @hime5 watashi.secret-rules.secret-rules @internal */
 export const SECRET_RULES: H56mConfig = {
   extend: { path: betterleaks },
   rules: [

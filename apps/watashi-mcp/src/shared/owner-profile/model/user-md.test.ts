@@ -3,8 +3,10 @@ import { Array as Arr, Option, String as Str, pipe } from "effect";
 
 import { inScope, isUserMd, parseUserMd, renderUserMd } from "./user-md.ts";
 
+/** @hime5 watashi-mcp.user-md.test.refs */
 const REFS = "57 86, 9";
 
+/** @hime5 watashi-mcp.user-md.test.document */
 const DOCUMENT = Arr.join(
   [
     "# USER.md",
@@ -28,10 +30,13 @@ const DOCUMENT = Arr.join(
   "\n",
 );
 
+/** @hime5 watashi-mcp.user-md.test.root-cause */
 const ROOT_CAUSE = 64;
 
+/** @hime5 watashi-mcp.user-md.test.no-comments */
 const NO_COMMENTS = 12;
 
+/** @hime5 watashi-mcp.user-md.test.python */
 const PYTHON = {
   text: "Never use Python.",
   refs: pipe(REFS, Str.split(/[ ,]+/u), Arr.map(Number)),

@@ -4,5 +4,5 @@ import { served } from "#/shared/read-catalog/lib/served.server.ts";
 
 import { ReadSongs } from "./read-songs.ts";
 
-/** @stability experimental */
+/** @hime5 med-db.read-songs.server.read-songs-live @stability experimental */
 export const ReadSongsLive = ReadSongs.toLayer(served(() => fromCatalog(songSummaries)));

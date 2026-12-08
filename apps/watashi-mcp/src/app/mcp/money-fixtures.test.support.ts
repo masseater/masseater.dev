@@ -25,6 +25,7 @@ const ImportedSchema = Schema.Struct({
   duplicates: Schema.Int,
 });
 
+/** @hime5 watashi-mcp.money-fixtures.test.support.bank-csv */
 const BANK_CSV = `"普通預金 入出金明細"
 "口座番号","1234567"
 年月日,お引出し,お預入れ,お取り扱い内容,メモ
@@ -35,8 +36,10 @@ const BANK_CSV = `"普通預金 入出金明細"
 ,,,"合計",
 `;
 
+/** @hime5 watashi-mcp.money-fixtures.test.support.byte-order-mark */
 const BYTE_ORDER_MARK = "\u{FEFF}";
 
+/** @hime5 watashi-mcp.money-fixtures.test.support.card-csv */
 export const CARD_CSV = `${BYTE_ORDER_MARK}利用日,利用店名・商品名,利用金額
 2026/10/03,CLOUDFLARE,"1,520"
 2026/10/05,ＡＮＴＨＲＯＰＩＣ,"30,000"
@@ -46,6 +49,7 @@ export const CARD_CSV = `${BYTE_ORDER_MARK}利用日,利用店名・商品名,�
 2026/11/02,CLOUDFLARE,"1,600"
 `;
 
+/** @hime5 watashi-mcp.money-fixtures.test.support.bank-columns */
 const BANK_COLUMNS = {
   date: "年月日",
   description: ["お取り扱い内容"],
@@ -53,25 +57,30 @@ const BANK_COLUMNS = {
   amount: { kind: "split", outflow: "お引出し", inflow: "お預入れ" },
 };
 
+/** @hime5 watashi-mcp.money-fixtures.test.support.card-columns */
 export const CARD_COLUMNS = {
   date: "利用日",
   description: ["利用店名・商品名"],
   amount: { kind: "signed", column: "利用金額", outflowPositive: true },
 };
 
+/** @hime5 watashi-mcp.money-fixtures.test.support.october-to-november */
 export const OCTOBER_TO_NOVEMBER = { from: "2026-10", to: "2026-11" };
 
+/** @hime5 watashi-mcp.money-fixtures.test.support.bank-header-row */
 const BANK_HEADER_ROW = 3;
 
 const imported = decoded(ImportedSchema);
 
 export const page = decoded(PageSchema);
 
+/** @hime5 watashi-mcp.money-fixtures.test.support.set-up-accounts */
 export const setUpAccounts = Effect.gen(function* setUpAccounts() {
   yield* settings("account")({ id: "bank", name: "銀行", class: "current-asset" });
   yield* settings("account")({ id: "card", name: "カード", class: "current-liability" });
 });
 
+/** @hime5 watashi-mcp.money-fixtures.test.support.import-bank */
 export const importBank = imported(importCsv)({
   account: "bank",
   source: "bank.csv",
@@ -80,6 +89,7 @@ export const importBank = imported(importCsv)({
   columns: BANK_COLUMNS,
 });
 
+/** @hime5 watashi-mcp.money-fixtures.test.support.import-card */
 export const importCard = imported(importCsv)({
   account: "card",
   source: "card.csv",
@@ -87,6 +97,7 @@ export const importCard = imported(importCsv)({
   columns: CARD_COLUMNS,
 });
 
+/** @hime5 watashi-mcp.money-fixtures.test.support.all-rows */
 export const allRows = page(read("transactions"))(OCTOBER_TO_NOVEMBER).pipe(
   Effect.map(({ transactions }) => transactions),
 );

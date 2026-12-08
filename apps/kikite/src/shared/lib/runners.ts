@@ -4,7 +4,7 @@ import type { AtomRegistry } from "effect/reactivity";
 
 type Services = AtomRegistry.AtomRegistry | HttpClient.HttpClient;
 
-/** @internal */
+/** @hime5 kikite.runners.runners @internal */
 export const runners = Effect.gen(function* runners() {
   return {
     asking: yield* FiberHandle.makeRuntime<Services>(),

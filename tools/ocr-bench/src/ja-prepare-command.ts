@@ -4,34 +4,49 @@ import { HttpClient, HttpClientResponse } from "effect/http";
 import { parquetReadObjects } from "hyparquet";
 import sharp from "sharp";
 
+/** @hime5 ocr-bench.ja-prepare-command.repository */
 const REPOSITORY = "llm-jp/jawildtext";
 
+/** @hime5 ocr-bench.ja-prepare-command.revision */
 const REVISION = "627ca7ea7c224ffe1accff8737991fc2240784fa";
 
+/** @hime5 ocr-bench.ja-prepare-command.long-edge */
 const LONG_EDGE = 2048;
 
+/** @hime5 ocr-bench.ja-prepare-command.per-subset */
 const PER_SUBSET = 20;
 
+/** @hime5 ocr-bench.ja-prepare-command.one-row */
 const ONE_ROW = 1;
 
+/** @hime5 ocr-bench.ja-prepare-command.indent */
 const INDENT = { space: 2 } as const;
 
+/** @hime5 ocr-bench.ja-prepare-command.one-direction */
 const ONE_DIRECTION = 1;
 
+/** @hime5 ocr-bench.ja-prepare-command.one-at-a-time */
 const ONE_AT_A_TIME = { concurrency: 1 } as const;
 
+/** @hime5 ocr-bench.ja-prepare-command.root */
 const ROOT = new URL("../", import.meta.url);
 
+/** @hime5 ocr-bench.ja-prepare-command.images */
 const IMAGES = new URL(".cache/images/", ROOT).pathname;
 
+/** @hime5 ocr-bench.ja-prepare-command.downloads */
 const DOWNLOADS = new URL(".cache/jawildtext/", ROOT).pathname;
 
+/** @hime5 ocr-bench.ja-prepare-command.manifest */
 const MANIFEST = new URL("./data/jawildtext.json", ROOT).pathname;
 
+/** @hime5 ocr-bench.ja-prepare-command.handwriting */
 const HANDWRITING = "handwriting_ocr/train-00000-of-00006.parquet";
 
+/** @hime5 ocr-bench.ja-prepare-command.receipt */
 const RECEIPT = "receipt_kie/train-00000-of-00008.parquet";
 
+/** @hime5 ocr-bench.ja-prepare-command.subsets */
 const SUBSETS = [
   { file: HANDWRITING, category: "handwriting-horizontal", direction: Option.some("horizontal") },
   { file: HANDWRITING, category: "handwriting-vertical", direction: Option.some("vertical") },
@@ -168,6 +183,7 @@ const prepareSubset = Effect.fn("ocr-ja-bench.subset")(function* prepareSubset(s
   );
 });
 
+/** @hime5 ocr-bench.ja-prepare-command.prepare */
 const prepare = Effect.gen(function* prepare() {
   const fs = yield* FileSystem.FileSystem;
   yield* fs.makeDirectory(IMAGES, { recursive: true });

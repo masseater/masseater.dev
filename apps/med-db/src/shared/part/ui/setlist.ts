@@ -2,12 +2,14 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+import { STAFF_ROLE } from "#/shared/catalog/model/files.ts";
 import type { PartRow, StaffRole } from "#/shared/part/lib/part.ts";
 import { partStart } from "#/shared/video/index.ts";
 import type { Watchable } from "#/shared/video/index.ts";
 
 import { PartFacts, PartQuote, PartStaff, PartStart, PartTitle } from "./part-bits.ts";
 
+/** @hime5 med-db.setlist.mark-colors */
 const MARK_COLORS: readonly string[] = [
   "bg-comment-pink",
   "bg-comment-yellow",
@@ -46,7 +48,12 @@ const facts = <Msg>(html: Html.H<Msg>, part: PartRow): HtmlElement<Msg, "span"> 
     PartStaff(html, { part, role });
   return html.span
     .class("flex flex-wrap items-center gap-2")
-    .children(PartFacts(html, part), staff("audio"), staff("video"), staff("other"));
+    .children(
+      PartFacts(html, part),
+      staff(STAFF_ROLE.audio),
+      staff(STAFF_ROLE.video),
+      staff(STAFF_ROLE.other),
+    );
 };
 
 const body = <Msg>(

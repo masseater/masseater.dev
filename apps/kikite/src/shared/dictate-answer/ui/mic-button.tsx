@@ -6,6 +6,7 @@ import { useListening } from "#/shared/interview/index.ts";
 import { Ring } from "./ring.tsx";
 import type { RingSize } from "./ring.tsx";
 
+/** @hime5 kikite.mic-button.labels */
 const LABELS = {
   listening: "マイクを止める",
   paused: "マイクをつける",

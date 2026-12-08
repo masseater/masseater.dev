@@ -7,6 +7,7 @@ export type Example =
     }
   | { readonly kind: "clean"; readonly name: string; readonly text: string };
 
+/** @hime5 injection-bisect-demo.examples.examples */
 export const EXAMPLES: readonly [Example, ...Example[]] = [
   {
     kind: "injected",

@@ -5,16 +5,34 @@ import { bestJoin, entering, joinFit, leaving } from "./join.ts";
 import { prepare } from "./song.ts";
 import { tune } from "./tune.test.support.ts";
 
+/** @hime5 nembrook.join.test.root */
 const ROOT = { first: 0, raised: 3, dominant: 7, none: -1 } as const;
+
+/** @hime5 nembrook.join.test.bar */
 const BAR = 4;
+
+/** @hime5 nembrook.join.test.shift */
 const SHIFT = { none: 0, back: -3 } as const;
+
+/** @hime5 nembrook.join.test.fourth */
 const FOURTH = 5;
+
+/** @hime5 nembrook.join.test.cadence */
 const CADENCE = { fourth: 1, unknown: 0.4 } as const;
+
+/** @hime5 nembrook.join.test.full */
 const FULL = 1;
+
+/** @hime5 nembrook.join.test.tones */
 const TONES = 12;
 
+/** @hime5 nembrook.join.test.first */
 const first = prepare(tune({ key: "first", root: ROOT.first }));
+
+/** @hime5 nembrook.join.test.raised */
 const raised = prepare(tune({ key: "raised", root: ROOT.raised }));
+
+/** @hime5 nembrook.join.test.flat */
 const flat = Arr.makeBy(TONES, () => FULL);
 
 describe("a join between two phrases", () => {

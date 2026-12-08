@@ -1,4 +1,11 @@
-export { BUILT_IN_RULES, CATEGORIES, CATEGORY_LABELS, flowOf, decide } from "./model/categories.ts";
+export {
+  BUILT_IN_RULES,
+  CATEGORIES,
+  CATEGORY,
+  CATEGORY_LABELS,
+  flowOf,
+  decide,
+} from "./model/categories.ts";
 export type { Rule, Category } from "./model/categories.ts";
 export {
   MoneyImportInput,

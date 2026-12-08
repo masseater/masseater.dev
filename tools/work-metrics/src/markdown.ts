@@ -2,6 +2,7 @@ import { Array as Arr, pipe } from "effect";
 
 export type Row = Readonly<Record<string, string | number>>;
 
+/** @hime5 work-metrics.markdown.separator */
 const SEPARATOR = "---";
 
 const line = (cells: readonly string[]): string => `| ${Arr.join(cells, " | ")} |`;

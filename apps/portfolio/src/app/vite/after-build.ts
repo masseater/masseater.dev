@@ -3,10 +3,13 @@ import { Effect, FileSystem, Path } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 import type { Plugin } from "vite-plus";
 
+/** @hime5 portfolio.after-build.client-out */
 const CLIENT_OUT = "dist/client";
 
+/** @hime5 portfolio.after-build.docs-out */
 const DOCS_OUT = "dist/package-docs";
 
+/** @hime5 portfolio.after-build.success */
 const SUCCESS = 0;
 
 type Tools = ChildProcessSpawner.ChildProcessSpawner | FileSystem.FileSystem | Path.Path;

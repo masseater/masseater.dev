@@ -8,12 +8,25 @@ import type { Curves } from "./curves.ts";
 import { hallOf, plateOf } from "./impulses.ts";
 import { CUES, MIX, SECTIONS } from "./score.ts";
 
+/** @hime5 ai-produced.shared.spill */
 const SPILL = 512;
+
+/** @hime5 ai-produced.shared.edge */
 const EDGE = 3e-3;
+
+/** @hime5 ai-produced.shared.open */
 const OPEN = 1;
+
+/** @hime5 ai-produced.shared.first */
 const FIRST = 0;
+
+/** @hime5 ai-produced.shared.one */
 const ONE = 1;
+
+/** @hime5 ai-produced.shared.silent */
 const SILENT = 0;
+
+/** @hime5 ai-produced.shared.duck */
 const DUCK = { kicks: { hold: 0.03, release: 0.12 }, hits: { hold: 0.02, release: 0.14 } } as const;
 
 export interface Shape {

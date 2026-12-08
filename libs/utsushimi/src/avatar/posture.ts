@@ -5,6 +5,7 @@ import { Geometry, HEAD, restBody, restPose } from "#/rig/index.ts";
 import type { BodyState, Final, Head, Pose, Tune, UserTaste } from "#/rig/index.ts";
 import { Vec } from "#/vec.ts";
 
+/** @hime5 utsushimi.posture.posture */
 const POSTURE = {
   breathRate: 0.0018,
   breathLean: 0.45,

@@ -9,15 +9,19 @@ import { Loaded, LoadedList, Row, RowList, Section } from "#/shared/ui/index.ts"
 
 type Kind = CredentialState["kind"];
 
+/** @hime5 portal.credentials-page.kinds */
 const KINDS: readonly Kind[] = ["key", "login"];
 
+/** @hime5 portal.credentials-page.titles */
 const TITLES: Readonly<Record<Kind, string>> = { key: "鍵", login: "ログイン" };
 
+/** @hime5 portal.credentials-page.status */
 const STATUS: Readonly<Record<CredentialState["status"], string>> = {
   stored: "あり",
   missing: "なし",
 };
 
+/** @hime5 portal.credentials-page.actions */
 const ACTIONS: Readonly<Record<Kind, Readonly<Record<CredentialState["status"], string>>>> = {
   key: { stored: "登録し直す", missing: "登録する" },
   login: { stored: "ログインし直す", missing: "ログインする" },
@@ -82,8 +86,10 @@ const sections = <Msg>(
     ),
   );
 
+/** @hime5 portal.credentials-page.agent-host */
 const AGENT_HOST = "mcp.masseater.dev";
 
+/** @hime5 portal.credentials-page.agent-title */
 const AGENT_TITLE = "エージェント用 Service Token";
 
 type AgentToken = Readonly<{ clientId: string; clientSecret: string }>;

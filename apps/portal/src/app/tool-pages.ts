@@ -12,7 +12,7 @@ import { AppRoute } from "#/shared/routes/index.ts";
 
 import { described } from "./page-head.ts";
 
-/** @stability experimental */
+/** @hime5 portal.tool-pages.tool-pages @stability experimental */
 export const toolPages: Pick<
   PageMap<typeof AppRoute>,
   "Home" | "Money" | "Slides" | "Credentials" | "Schedules" | "Schedule" | "Search"

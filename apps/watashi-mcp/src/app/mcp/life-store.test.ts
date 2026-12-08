@@ -5,20 +5,28 @@ import { routeLifeRead, lifeTrend, writeLife } from "#/features/record-life/inde
 
 import { resetDatabase, provided } from "./d1.test.support.ts";
 
+/** @hime5 watashi-mcp.life-store.test.writer */
 const writer = { actor: "test" };
 
+/** @hime5 watashi-mcp.life-store.test.night */
 const NIGHT = "2026-11-08";
 
+/** @hime5 watashi-mcp.life-store.test.all-drinks */
 const ALL_DRINKS = 5;
 
+/** @hime5 watashi-mcp.life-store.test.fixed-drinks */
 const FIXED_DRINKS = 3;
 
+/** @hime5 watashi-mcp.life-store.test.yen */
 const YEN = 6000;
 
+/** @hime5 watashi-mcp.life-store.test.revisions-after-retract */
 const REVISIONS_AFTER_RETRACT = 4;
 
+/** @hime5 watashi-mcp.life-store.test.first-revision */
 const FIRST_REVISION = 1;
 
+/** @hime5 watashi-mcp.life-store.test.drinking-night */
 const drinkingNight = {
   record: "life_event",
   source: "said",
@@ -37,8 +45,10 @@ const typesOf = (notices: readonly Readonly<{ type: string }>[]): readonly strin
     Arr.map((notice) => notice.type),
   );
 
+/** @hime5 watashi-mcp.life-store.test.drinks-on-night */
 const drinksOnNight = lifeTrend({ metric: "drinks", from: NIGHT, to: NIGHT });
 
+/** @hime5 watashi-mcp.life-store.test.write-night */
 const writeNight = resetDatabase.pipe(
   Effect.andThen(writeLife(writer)([drinkingNight])),
   Effect.map((result) => result.written),
@@ -106,6 +116,7 @@ it.effect("取り消した記録は一覧から消え、リビジョンには残
   ),
 );
 
+/** @hime5 watashi-mcp.life-store.test.sleep-kind */
 const sleepKind = {
   record: "event_kind",
   kind: "sleep",
@@ -162,6 +173,7 @@ it.effect("新しい事実は同じ topic の今の事実を終わらせる", ()
   ),
 );
 
+/** @hime5 watashi-mcp.life-store.test.book */
 const book = { record: "media_item", source: "said", mediaType: "book", title: "三体" } as const;
 
 it.effect("同じ作品は更新として扱う", () =>

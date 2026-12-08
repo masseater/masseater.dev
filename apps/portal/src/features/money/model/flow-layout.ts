@@ -6,18 +6,25 @@ import type { FlowNodeValue, MoneyFlowValue } from "#/shared/money/index.ts";
 
 import { flowHeight } from "./flow.ts";
 
+/** @hime5 portal.flow-layout.flow-width */
 export const FLOW_WIDTH = 960;
 
+/** @hime5 portal.flow-layout.node-width */
 const NODE_WIDTH = 16;
 
+/** @hime5 portal.flow-layout.node-padding */
 const NODE_PADDING = 28;
 
+/** @hime5 portal.flow-layout.margin */
 const MARGIN = { top: 24, right: 8, bottom: 8, left: 8 } as const;
 
+/** @hime5 portal.flow-layout.half */
 const HALF = 2;
 
+/** @hime5 portal.flow-layout.none */
 const NONE = 0;
 
+/** @hime5 portal.flow-layout.same */
 const SAME = 0;
 
 type NodeExtra = Readonly<{ id: string }>;

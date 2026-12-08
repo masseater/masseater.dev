@@ -6,8 +6,13 @@ import { ChildProcess, ChildProcessSpawner } from "effect/process";
 import { passedEnv } from "#/process-env.ts";
 import type { DesktopApp } from "#/unleash-gremlins/tauri-config.ts";
 
+/** @hime5 monkey-test.serve-dev-server.start-timeout-seconds */
 const START_TIMEOUT_SECONDS = 180;
+
+/** @hime5 monkey-test.serve-dev-server.poll-seconds */
 const POLL_SECONDS = 1;
+
+/** @hime5 monkey-test.serve-dev-server.kill-after-seconds */
 const KILL_AFTER_SECONDS = 2;
 
 const answers = Effect.fn("monkey.desktop.answers")(function* answers(url: string) {

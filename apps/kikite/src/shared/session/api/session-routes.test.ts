@@ -8,15 +8,34 @@ import type { RecordedSession } from "#/shared/api/index.ts";
 import { sessionRoutes } from "./session-routes.ts";
 import { resetDatabase, withSessions } from "./sessions.test.support.ts";
 
+/** @hime5 kikite.session-routes.test.origin */
 const ORIGIN = "https://kikite.test";
+
+/** @hime5 kikite.session-routes.test.id */
 const ID = "0b6f7c1e-2f3a-4d5b-8c9d-0e1f2a3b4c5d";
+
+/** @hime5 kikite.session-routes.test.ok */
 const OK = 200;
+
+/** @hime5 kikite.session-routes.test.bad-request */
 const BAD_REQUEST = 400;
+
+/** @hime5 kikite.session-routes.test.not-found */
 const NOT_FOUND = 404;
+
+/** @hime5 kikite.session-routes.test.started */
 const STARTED = 1000;
+
+/** @hime5 kikite.session-routes.test.spoken */
 const SPOKEN = 2000;
+
+/** @hime5 kikite.session-routes.test.first */
 const FIRST = 0;
+
+/** @hime5 kikite.session-routes.test.second */
 const SECOND = 1;
+
+/** @hime5 kikite.session-routes.test.two-entries */
 const TWO_ENTRIES = 2;
 
 const encodeRecord = Schema.encodeEffect(Schema.fromJsonString(SessionRecord));

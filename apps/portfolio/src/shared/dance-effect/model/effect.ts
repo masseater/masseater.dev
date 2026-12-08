@@ -14,6 +14,7 @@ export type GpuCompute = Readonly<{ code: string; workgroups: number }>;
 
 export type GpuEffect = Readonly<{ passes: readonly GpuPass[]; computes: readonly GpuCompute[] }>;
 
+/** @hime5 portfolio.effect.screen */
 export const SCREEN = { width: 1920, height: 1080 } as const;
 
 export type DanceEffect = Readonly<{
@@ -22,10 +23,19 @@ export type DanceEffect = Readonly<{
   passes: readonly Pass[];
 }>;
 
+/** @hime5 portfolio.effect.note */
 const NOTE = "// note:";
+
+/** @hime5 portfolio.effect.pass */
 const PASS = "// pass:";
+
+/** @hime5 portfolio.effect.text */
 const TEXT = "// text:";
+
+/** @hime5 portfolio.effect.glyphs */
 const GLYPHS = "// glyphs:";
+
+/** @hime5 portfolio.effect.persistent */
 const PERSISTENT = "persistent";
 
 type Draft = Readonly<{ header: string; lines: readonly string[] }>;
@@ -42,7 +52,10 @@ const passOf = ({ header, lines }: Draft): Pass => {
   };
 };
 
+/** @hime5 portfolio.effect.next */
 const NEXT = 1;
+
+/** @hime5 portfolio.effect.first */
 const FIRST = 0;
 
 const isPass = Str.startsWith(PASS);

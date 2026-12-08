@@ -8,15 +8,23 @@ import { KeyDigest } from "#/shared/config/index.ts";
 import { BatchStore } from "#/shared/lib/batch-store.ts";
 import { STATUS, status } from "#/shared/lib/responses.ts";
 
+/** @hime5 telemetry-sink.routes.put-route */
 const PUT_ROUTE = /^\/v1\/batches\/(?<session>[A-Za-z0-9_-]{1,100})\/(?<sequence>[0-9]{1,15})$/u;
+
+/** @hime5 telemetry-sink.routes.otlp-route */
 const OTLP_ROUTE = /^\/v1\/(?<signal>traces|logs|metrics)$/u;
+
+/** @hime5 telemetry-sink.routes.unknown-caller */
 const UNKNOWN_CALLER = "unknown";
+
+/** @hime5 telemetry-sink.routes.no-prefix */
 const NO_PREFIX = "";
 
 export type Handled = Effect.Effect<Response, never, BatchStore>;
 
 const answer = (code: number): Handled => Effect.succeed(status(code));
 
+/** @hime5 telemetry-sink.routes.otlp-caller */
 const OTLP_CALLER = "otlp";
 
 const exported = Effect.fn("routes.exported")(function* exported(request: Request, signal: string) {

@@ -1,6 +1,7 @@
 import type { CallToolResult } from "@modelcontextprotocol/server";
 import { Effect, Schema } from "effect";
 
+/** @hime5 sts2-mcp.tool-result.png */
 const PNG = "image/png";
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));

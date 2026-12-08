@@ -8,6 +8,7 @@ import { AppRoute, HOME } from "#/shared/routes/index.ts";
 
 import type { ShellMessageValue } from "./shell-message.ts";
 
+/** @hime5 portal.brand.owner */
 const OWNER = "masseater";
 
 const BrandMark = (html: Html.H<ShellMessageValue>): HtmlElement<ShellMessageValue, "span"> =>

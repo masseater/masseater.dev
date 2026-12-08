@@ -7,6 +7,7 @@ import { useCallback } from "react";
 import type { Rating } from "#/shared/interview/index.ts";
 import { useRate } from "#/shared/rate-question/model/rate.ts";
 
+/** @hime5 kikite.rating-button.looks */
 const LOOKS = {
   good: { Icon: ThumbsUp, label: "聞いてほしかった" },
   off: { Icon: ThumbsDown, label: "ずれている" },

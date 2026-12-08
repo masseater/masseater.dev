@@ -8,18 +8,43 @@ import type { GpuCompute, GpuEffect, GpuPass } from "#/shared/dance-effect/index
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
+/** @hime5 portfolio.dance-shaders.query */
 const QUERY = "?webgpu";
+
+/** @hime5 portfolio.dance-shaders.fragment */
 const FRAGMENT = ".frag";
+
+/** @hime5 portfolio.dance-shaders.separator */
 const SEPARATOR = "/";
+
+/** @hime5 portfolio.dance-shaders.input */
 const INPUT = /^uniform sampler2D (?<name>\w+);$/u;
+
+/** @hime5 portfolio.dance-shaders.sample */
 const SAMPLE = "textureSample(";
+
+/** @hime5 portfolio.dance-shaders.level */
 const LEVEL = ", 0.0)";
+
+/** @hime5 portfolio.dance-shaders.output */
 const OUTPUT = /return FragmentOutput\((?<color>\w+)\);/gu;
+
+/** @hime5 portfolio.dance-shaders.clamped */
 const CLAMPED = "return FragmentOutput(clamp($<color>, vec4<f32>(0.0), vec4<f32>(1.0)));";
+
+/** @hime5 portfolio.dance-shaders.open */
 const OPEN = "(";
+
+/** @hime5 portfolio.dance-shaders.close */
 const CLOSE = ")";
+
+/** @hime5 portfolio.dance-shaders.next */
 const NEXT = 1;
+
+/** @hime5 portfolio.dance-shaders.start */
 const START = 0;
+
+/** @hime5 portfolio.dance-shaders.outside */
 const OUTSIDE = 0;
 
 type Prelude = Readonly<{ header: string; body: string }>;
@@ -113,7 +138,10 @@ const siblingOf = (path: string, name: string): string =>
     Option.getOrElse(() => name),
   );
 
+/** @hime5 portfolio.dance-shaders.dispatch */
 const DISPATCH = /^\/\/ dispatch: (?<count>\d+)$/mu;
+
+/** @hime5 portfolio.dance-shaders.compute */
 const COMPUTE = ".wgsl";
 
 const workgroupsOf = (body: string): number =>

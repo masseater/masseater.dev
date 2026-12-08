@@ -15,13 +15,28 @@ interface State {
   readonly failed: Option.Option<string>;
 }
 
+/** @hime5 utsushimi.capture.test.support.settle-frames */
 const SETTLE_FRAMES = 2;
+
+/** @hime5 utsushimi.capture.test.support.poll-ms */
 const POLL_MS = 25;
+
+/** @hime5 utsushimi.capture.test.support.timeout-seconds */
 const TIMEOUT_SECONDS = 60;
+
+/** @hime5 utsushimi.capture.test.support.poll */
 const POLL = Duration.millis(POLL_MS);
+
+/** @hime5 utsushimi.capture.test.support.timeout */
 const TIMEOUT = Duration.seconds(TIMEOUT_SECONDS);
+
+/** @hime5 utsushimi.capture.test.support.origin */
 const ORIGIN = 0;
+
+/** @hime5 utsushimi.capture.test.support.canvas */
 const CANVAS = "#view";
+
+/** @hime5 utsushimi.capture.test.support.not-ready */
 const NOT_READY: State = { ready: false, failed: Option.none() };
 
 const stateOf = (view: Window): State =>

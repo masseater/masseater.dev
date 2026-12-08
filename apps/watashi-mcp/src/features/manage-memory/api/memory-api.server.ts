@@ -10,6 +10,7 @@ import type { MemoryWriteValue } from "#/shared/memory/index.ts";
 
 import { writeMemory } from "./memory-write.server.ts";
 
+/** @hime5 watashi-mcp.memory-api.server.unprocessable */
 const UNPROCESSABLE = 422;
 
 const MemoryImport = Schema.fromJsonString(

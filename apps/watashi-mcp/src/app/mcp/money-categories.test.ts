@@ -8,6 +8,7 @@ import { allRows, importBank, rowOf, setUpAccounts } from "./money-fixtures.test
 
 beforeEach(() => Effect.runPromise(resetDatabase));
 
+/** @hime5 watashi-mcp.money-categories.test.rent-row */
 const rentRow = allRows.pipe(Effect.map((rows) => rowOf("ヤチン")(rows)));
 
 it.effect("規則を足すと、手で決めた取引を除いて既存の取引に当て直す", () =>

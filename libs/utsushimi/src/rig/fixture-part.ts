@@ -7,6 +7,7 @@ import type { Part } from "./part.ts";
 import type { Phys } from "./phys.ts";
 import type { Pins } from "./pins.ts";
 
+/** @hime5 utsushimi.fixture-part.pin-cell */
 const PIN_CELL = 40;
 
 const framePart = (frame: Frame): Part => ({
@@ -23,4 +24,5 @@ const physPart = (accessories: Accessories, phys: Phys): Part => ({
   ...accessories.piece(phys),
 });
 
+/** @hime5 utsushimi.fixture-part.fixture-parts */
 export const FixtureParts = { pinPart, physPart };

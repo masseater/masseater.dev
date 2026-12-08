@@ -6,8 +6,13 @@ import type { MemoryStore } from "#/api/index.test.support.ts";
 
 import { tailnetRoute } from "./tailnet.ts";
 
+/** @hime5 repositories.tailnet.test.broker */
 const BROKER = "https://credentials.masseater.dev";
+
+/** @hime5 repositories.tailnet.test.not-found */
 const NOT_FOUND = 404;
+
+/** @hime5 repositories.tailnet.test.ok */
 const OK = 200;
 
 const requestOf = (path: string, method = "GET"): Request =>

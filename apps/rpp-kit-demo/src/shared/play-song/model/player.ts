@@ -8,16 +8,21 @@ import type { Engine } from "./engine.ts";
 
 type Scheduled = Readonly<{ track: string; note: Note }>;
 
+/** @hime5 rpp-kit-demo.player.lead-in */
 const LEAD_IN = 0.05;
 
+/** @hime5 rpp-kit-demo.player.lookahead */
 const LOOKAHEAD = 0.25;
 
+/** @hime5 rpp-kit-demo.player.tick-millis */
 const TICK_MILLIS = 40;
 
+/** @hime5 rpp-kit-demo.player.tick */
 const TICK = Duration.millis(TICK_MILLIS);
 
 const byStart = Order.mapInput(Order.Number, ({ note }: Scheduled) => note.start);
 
+/** @hime5 rpp-kit-demo.player.unsorted */
 const unsorted: readonly Scheduled[] = pipe(
   song.tracks,
   Arr.flatMap(({ name: track, items }) =>
@@ -34,6 +39,7 @@ const unsorted: readonly Scheduled[] = pipe(
   ),
 );
 
+/** @hime5 rpp-kit-demo.player.scheduled */
 const scheduled = Arr.sortWith(unsorted, (entry) => entry, byStart);
 
 const firstFrom = (from: number): number =>
@@ -42,6 +48,7 @@ const firstFrom = (from: number): number =>
     () => scheduled.length,
   );
 
+/** @hime5 rpp-kit-demo.player.scoped-engine */
 const scopedEngine = Effect.acquireRelease(
   Effect.sync(() => createEngine()),
   (engine) => Effect.promise(() => engine.close()),

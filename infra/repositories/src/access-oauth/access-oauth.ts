@@ -18,6 +18,7 @@ import { AccessOAuthFailed, failed, failedWith } from "./access-oauth-failed.ts"
 import { grantFrom, readGrant, saveGrant } from "./access-oauth-grant.ts";
 import type { AccessGrant } from "./access-oauth-grant.ts";
 
+/** @hime5 repositories.access-oauth.refresh-margin-ms */
 const REFRESH_MARGIN_MS = 60_000;
 
 export type SiteToken =
@@ -29,6 +30,7 @@ export interface AccessOAuthRpc extends Rpc.WorkerEntrypointBranded {
   token: (site: OAuthTargetId) => Promise<SiteToken>;
 }
 
+/** @hime5 repositories.access-oauth.logger */
 const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
 
 const loginNeeded = (site: OAuthTargetId): SiteToken => ({

@@ -1,19 +1,27 @@
 import { Array as Arr, Number as Num, Option, String as Str, pipe } from "effect";
 
+/** @hime5 portal.months.span */
 const SPAN = 60;
 
+/** @hime5 portal.months.year-end */
 const YEAR_END = 4;
 
+/** @hime5 portal.months.month-start */
 const MONTH_START = 5;
 
+/** @hime5 portal.months.month-end */
 const MONTH_END = 7;
 
+/** @hime5 portal.months.months-per-year */
 const MONTHS_PER_YEAR = 12;
 
+/** @hime5 portal.months.pad */
 const PAD = 2;
 
+/** @hime5 portal.months.first */
 const FIRST = 1;
 
+/** @hime5 portal.months.year-start */
 const YEAR_START = 0;
 
 const numberAt = ({

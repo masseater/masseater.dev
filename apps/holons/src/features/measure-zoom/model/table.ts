@@ -8,12 +8,18 @@ export type SummaryRow = Readonly<{
   median: Summary;
 }>;
 
+/** @hime5 holons.table.tenths */
 const TENTHS = 1;
+
+/** @hime5 holons.table.whole */
 const WHOLE = 0;
+
+/** @hime5 holons.table.thousandths */
 const THOUSANDTHS = 3;
 
 type Column = readonly [string, (summary: Summary) => string];
 
+/** @hime5 holons.table.columns */
 const COLUMNS: readonly Column[] = [
   [
     "frame ms (med/p90/max)",

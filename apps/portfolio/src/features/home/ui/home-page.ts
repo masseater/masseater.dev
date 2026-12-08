@@ -9,6 +9,7 @@ import { startBase } from "#/features/home/model/start-base.ts";
 
 type Destination = Readonly<{ name: string; description: string; href: string }>;
 
+/** @hime5 portfolio.home-page.labels */
 const LABELS = {
   nav: "サイトの行き先",
   sections: "セクション",
@@ -16,9 +17,11 @@ const LABELS = {
   loading: "読み込み中",
 } as const;
 
+/** @hime5 portfolio.home-page.shown-without-scene */
 const SHOWN_WITHOUT_SCENE =
   "sr-only peer-data-[scene=unsupported]:not-sr-only peer-data-[scene=unsupported]:absolute noscript:not-sr-only noscript:absolute focus-within:not-sr-only focus-within:absolute focus-within:z-30";
 
+/** @hime5 portfolio.home-page.hidden-once-settled */
 const HIDDEN_ONCE_SETTLED =
   "peer-data-[scene=drawn]:hidden peer-data-[scene=unsupported]:hidden noscript:hidden";
 

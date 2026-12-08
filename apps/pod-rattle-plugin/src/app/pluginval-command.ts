@@ -6,22 +6,29 @@ import { FetchHttpClient, HttpClient, HttpClientResponse } from "effect/http";
 
 import { VST3, bundlesWith } from "#/shared/lib/bundled.ts";
 
+/** @hime5 pod-rattle-plugin.pluginval-command.version */
 const VERSION = "v1.0.4";
 
+/** @hime5 pod-rattle-plugin.pluginval-command.archive */
 const ARCHIVE = "pluginval.zip";
 
+/** @hime5 pod-rattle-plugin.pluginval-command.timeout-ms */
 const TIMEOUT_MS = "300000";
 
+/** @hime5 pod-rattle-plugin.pluginval-command.strictness */
 const STRICTNESS = "10";
 
+/** @hime5 pod-rattle-plugin.pluginval-command.report */
 const REPORT = "release-reports/pluginval";
 
 type Command = readonly [string, ...string[]];
 
 type Release = Readonly<{ asset: string; sha256: string; extract: Command; command: Command }>;
 
+/** @hime5 pod-rattle-plugin.pluginval-command.unzip */
 const UNZIP: Command = ["unzip", "-q", ARCHIVE];
 
+/** @hime5 pod-rattle-plugin.pluginval-command.linux */
 const LINUX: Release = {
   asset: "pluginval_Linux.zip",
   sha256: "c01c49d8063965c4c2dea8324468336768f5c9139e0b1caebde14c2400b55352",
@@ -29,6 +36,7 @@ const LINUX: Release = {
   command: ["xvfb-run", "-a", "./pluginval"],
 };
 
+/** @hime5 pod-rattle-plugin.pluginval-command.windows */
 const WINDOWS: Release = {
   asset: "pluginval_Windows.zip",
   sha256: "c08e61ce3b96db41636f8ec7e76f4c7e2c13ebdac7fa1b5a1f52b4f32ec715ab",
@@ -36,6 +44,7 @@ const WINDOWS: Release = {
   command: ["./pluginval.exe"],
 };
 
+/** @hime5 pod-rattle-plugin.pluginval-command.macos */
 const MACOS: Release = {
   asset: "pluginval_macOS.zip",
   sha256: "3c4c533bda0c5059eea3ddaea752d757ee2025041f0f47e6bcb0e87f6082b29f",
@@ -43,6 +52,7 @@ const MACOS: Release = {
   command: ["./pluginval.app/Contents/MacOS/pluginval"],
 };
 
+/** @hime5 pod-rattle-plugin.pluginval-command.release */
 const release: Release = pipe(
   Match.value(process.platform),
   Match.when("win32", () => WINDOWS),
@@ -50,6 +60,7 @@ const release: Release = pipe(
   Match.orElse(() => LINUX),
 );
 
+/** @hime5 pod-rattle-plugin.pluginval-command.verified */
 const verified = Effect.gen(function* verified() {
   const client = yield* HttpClient.HttpClient;
   const digest = yield* Digest.Digest;
@@ -64,6 +75,7 @@ const verified = Effect.gen(function* verified() {
   return bytes;
 });
 
+/** @hime5 pod-rattle-plugin.pluginval-command.download */
 const download = Effect.gen(function* download() {
   const fileSystem = yield* FileSystem.FileSystem;
   const bytes = yield* verified;

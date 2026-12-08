@@ -4,13 +4,28 @@ import type { PerformanceRecord, Recording } from "./recording.ts";
 import { expectedZoom, zoomInputsOf, zoomOf } from "./zoom.ts";
 import type { ZoomInput } from "./zoom.ts";
 
+/** @hime5 holons.metrics.median */
 const MEDIAN = 0.5;
+
+/** @hime5 holons.metrics.p90 */
 const P90 = 0.9;
+
+/** @hime5 holons.metrics.digits */
 const DIGITS = 3;
+
+/** @hime5 holons.metrics.nothing */
 const NOTHING = 0;
+
+/** @hime5 holons.metrics.next */
 const NEXT = 1;
+
+/** @hime5 holons.metrics.long-animation-frame */
 const LONG_ANIMATION_FRAME = "long-animation-frame";
+
+/** @hime5 holons.metrics.long-task */
 const LONG_TASK = "longtask";
+
+/** @hime5 holons.metrics.event */
 const EVENT = "event";
 
 export type Frames = Readonly<{

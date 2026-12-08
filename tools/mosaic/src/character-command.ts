@@ -2,10 +2,13 @@ import { mustSucceed, succeeds, warn, writeOutputs } from "@r_masseater/node-rep
 import { runMain } from "@r_masseater/node-repo/node-main";
 import { Config, Duration, Effect, FileSystem, Option, Path, pipe } from "effect";
 
+/** @hime5 mosaic.character-command.cache */
 const CACHE = "tools/mosaic/.cache";
 
+/** @hime5 mosaic.character-command.persist */
 const PERSIST = "tools/mosaic/.persist";
 
+/** @hime5 mosaic.character-command.mosaic */
 const MOSAIC = "target/release/mosaic";
 
 const inRepository = Effect.fn("inRepository")(function* inRepository(file: string) {
@@ -13,14 +16,19 @@ const inRepository = Effect.fn("inRepository")(function* inRepository(file: stri
   return path.resolve(import.meta.dirname, "..", "..", "..", "..", file);
 });
 
+/** @hime5 mosaic.character-command.stagger-slots */
 const STAGGER_SLOTS = 6;
 
+/** @hime5 mosaic.character-command.stagger-seconds */
 const STAGGER_SECONDS = 30;
 
+/** @hime5 mosaic.character-command.songs-minutes */
 const SONGS_MINUTES = 180;
 
+/** @hime5 mosaic.character-command.build-minutes */
 const BUILD_MINUTES = 300;
 
+/** @hime5 mosaic.character-command.pooled */
 const POOLED = [
   "small",
   "target.png",
@@ -30,8 +38,10 @@ const POOLED = [
   "niconico-og.json",
 ];
 
+/** @hime5 mosaic.character-command.steps */
 const STEPS = ["pool", "solve", "site"];
 
+/** @hime5 mosaic.character-command.first-job */
 const FIRST_JOB = 0;
 
 const copied = Effect.fn("copied")(function* copied(from: string, to: string) {
@@ -62,11 +72,14 @@ const directoriesOf = Effect.fn("directoriesOf")(function* directoriesOf(slug: s
 
 type Outcome = "built" | "failed" | "timedOut";
 
-const BUILT: Outcome = "built";
+/** @hime5 mosaic.character-command.built */
+const BUILT = "built" satisfies Outcome;
 
-const FAILED: Outcome = "failed";
+/** @hime5 mosaic.character-command.failed */
+const FAILED = "failed" satisfies Outcome;
 
-const TIMED_OUT: Outcome = "timedOut";
+/** @hime5 mosaic.character-command.timed-out */
+const TIMED_OUT = "timedOut" satisfies Outcome;
 
 const fetchSongs = Effect.fn("fetchSongs")(function* fetchSongs(mosaic: string, slug: string) {
   const fetched = yield* succeeds({ command: mosaic, args: ["songs", slug] }).pipe(
@@ -109,6 +122,7 @@ const buildWithinBudget = Effect.fn("buildWithinBudget")(function* buildWithinBu
   return Option.getOrElse(outcome, () => TIMED_OUT);
 });
 
+/** @hime5 mosaic.character-command.character */
 const character = Effect.gen(function* character() {
   const slug = yield* Config.String("ITEM");
   const { cache, persist } = yield* directoriesOf(slug);

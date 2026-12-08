@@ -1,3 +1,4 @@
+/** @hime5 injection-bisect-demo.results.rows */
 export const ROWS = [
   { label: "注入ありの 19 本で見つけた数", ours: "19 本", direct: "19 本" },
   { label: "注入なしの 6 本で誤検知した数", ours: "0 本", direct: "0 本" },

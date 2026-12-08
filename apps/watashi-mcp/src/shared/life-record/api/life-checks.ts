@@ -23,8 +23,10 @@ export type ItemResult = Readonly<{ ref: string; notices: readonly Notice[] }>;
 
 type Validate = (input: unknown) => Effect.Effect<Body, Schema.SchemaError>;
 
+/** @hime5 watashi-mcp.life-checks.strict */
 const STRICT = { onExcessProperty: "error" } as const;
 
+/** @hime5 watashi-mcp.life-checks.validators */
 const VALIDATORS: Readonly<Record<LifeRecordName, Validate>> = {
   life_event: Schema.decodeUnknownEffect(LifeEventBody, STRICT),
   media_item: Schema.decodeUnknownEffect(MediaItemBody, STRICT),
@@ -40,6 +42,7 @@ export const invalid = (message: string): InvalidRecord => InvalidRecord.make({ 
 
 const accept = (body: Body): Effect.Effect<Body, InvalidRecord> => Effect.succeed(body);
 
+/** @hime5 watashi-mcp.life-checks.extra-checks */
 const EXTRA_CHECKS: Readonly<
   Record<LifeRecordName, (body: Body) => Effect.Effect<Body, InvalidRecord>>
 > = {

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { useSummary } from "#/shared/interview/index.ts";
 
+/** @hime5 kikite.next-topics.label */
 const LABEL = "次に聞くこと";
 
 export const NextTopics = (): ReactNode => {

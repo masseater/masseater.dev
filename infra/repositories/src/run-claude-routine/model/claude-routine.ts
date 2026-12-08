@@ -4,9 +4,16 @@ import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 import { readSealed, writeSealed } from "#/api/index.ts";
 import type { AppStoreEnv } from "#/api/index.ts";
 
+/** @hime5 repositories.claude-routine.routine-key */
 const ROUTINE_KEY = "claude_routine";
+
+/** @hime5 repositories.claude-routine.fire-base */
 const FIRE_BASE = "https://api.anthropic.com/v1/claude_code/routines/";
+
+/** @hime5 repositories.claude-routine.anthropic-version */
 const ANTHROPIC_VERSION = "2023-06-01";
+
+/** @hime5 repositories.claude-routine.routine-beta */
 const ROUTINE_BETA = "experimental-cc-routine-2026-04-01";
 
 const Project = Schema.String.check(Schema.isPattern(/^[a-z0-9][a-z0-9-]{0,39}$/u));

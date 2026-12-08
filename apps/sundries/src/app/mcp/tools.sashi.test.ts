@@ -29,12 +29,16 @@ afterAll(() => {
 
 const register = registerSashiTools({ SLOPPEDIA_GITHUB: broker });
 
+/** @hime5 sundries.tools.sashi.test.path */
 const PATH = "apps/sashi/content/quiet-site.json";
 
+/** @hime5 sundries.tools.sashi.test.ok */
 const OK = 200;
 
+/** @hime5 sundries.tools.sashi.test.not-found */
 const NOT_FOUND = 404;
 
+/** @hime5 sundries.tools.sashi.test.once */
 const ONCE = 1;
 
 const reference = (
@@ -53,6 +57,7 @@ const PutBody = Schema.Struct({ content: Schema.String, branch: Schema.String })
 
 const decodePutBody = Schema.decodeUnknownEffect(PutBody);
 
+/** @hime5 sundries.tools.sashi.test.written */
 const written = Effect.gen(function* writtenFile() {
   const put = pipe(
     sentRequests(),

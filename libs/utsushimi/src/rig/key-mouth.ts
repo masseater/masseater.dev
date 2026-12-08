@@ -12,6 +12,7 @@ import { MouthMods, MouthShape } from "./mouth-shape.ts";
 import type { ShapeMod, Sums } from "./mouth-shape.ts";
 import type { AvatarSpec, Layer, VowelShape } from "./spec.ts";
 
+/** @hime5 utsushimi.key-mouth.mouth */
 const MOUTH = { tiny: 1e-4, openFrom: 0.03, openTo: 0.2, visible: 0.004 };
 
 export const shapeModOf = (shape: VowelShape): ShapeMod => ({
@@ -20,6 +21,7 @@ export const shapeModOf = (shape: VowelShape): ShapeMod => ({
   offset: shape.offset ?? ZERO,
 });
 
+/** @hime5 utsushimi.key-mouth.point */
 const point = new Vec();
 
 interface Fade {
@@ -207,4 +209,5 @@ const quadsOf = (spec: AvatarSpec, byName: ReadonlyMap<string, Layer>): readonly
   return quads;
 };
 
+/** @hime5 utsushimi.key-mouth.key-mouths */
 export const KeyMouths = { quadsOf };

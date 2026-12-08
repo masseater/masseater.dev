@@ -9,22 +9,27 @@ import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
 import { factsOf } from "./song.ts";
 import type { Work } from "./song.ts";
 
+/** @hime5 ai-produced.fumx.worklets */
 const worklets = import.meta.glob<string>("./fumx-worklet.ts", {
   query: "?worker&url",
   import: "default",
   eager: true,
 });
 
+/** @hime5 ai-produced.fumx.worklet */
 const worklet = pipe(Rec.values(worklets), Arr.join(""));
 
+/** @hime5 ai-produced.fumx.parts-workers */
 const partsWorkers = import.meta.glob<string>("./fumx-parts-worker.ts", {
   query: "?worker&url",
   import: "default",
   eager: true,
 });
 
+/** @hime5 ai-produced.fumx.parts-worker */
 const partsWorker = pipe(Rec.values(partsWorkers), Arr.join(""));
 
+/** @hime5 ai-produced.fumx.sample-urls */
 const sampleUrls = import.meta.glob<string>("./catalog/*/samples/*.flac", {
   query: "?url",
   import: "default",

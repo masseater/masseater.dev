@@ -16,6 +16,7 @@ import type { Database } from "#/shared/db/index.server.ts";
 
 export type Run = ToolRun<Database | ConversationObjects>;
 
+/** @hime5 watashi-mcp.conversation-tools.server.default-kind */
 const DEFAULT_KIND = "claude-code";
 
 const registerSearch = (runTool: Run): ((server: McpServer) => McpServer) =>

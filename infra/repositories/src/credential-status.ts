@@ -18,6 +18,7 @@ type Check = Readonly<{
   actionUrl: string;
 }>;
 
+/** @hime5 repositories.credential-status.keys */
 const KEYS: readonly Check[] = [
   { id: "github-app", kind: "key", name: APP_KEY, actionUrl: `${BROKER_ORIGIN}${SETUP_PATH}` },
   { id: "atproto", kind: "key", name: APP_PASSWORD_KEY, actionUrl: BROKER_ORIGIN },

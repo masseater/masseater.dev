@@ -1,5 +1,7 @@
 import { Array as Arr, Option, Predicate, Record as Rec, pipe } from "effect";
 
+import { LIFE_BUCKET } from "#/shared/life-record/api/life-groups.ts";
+
 import { monthOf, shiftDays, weekStartOf } from "./life-calendar.ts";
 import type { Period } from "./life-calendar.ts";
 import { NONE, textAt } from "./life-record.ts";
@@ -17,14 +19,19 @@ export type Goal = Readonly<{ body: Body; dayStart: string; dayEnd: string }>;
 
 type GoalTarget = Readonly<{ target: number; comparison: string; today: string }>;
 
+/** @hime5 watashi-mcp.life-goals.one */
 const ONE = 1;
 
+/** @hime5 watashi-mcp.life-goals.none-left */
 const NONE_LEFT = 0;
 
+/** @hime5 watashi-mcp.life-goals.week-length */
 const WEEK_LENGTH = 7;
 
+/** @hime5 watashi-mcp.life-goals.last-of-week */
 const LAST_OF_WEEK = 6;
 
+/** @hime5 watashi-mcp.life-goals.first-of-month */
 const FIRST_OF_MONTH = "-01";
 
 const dayPeriod = (day: string): Period => ({ from: day, to: day });
@@ -118,7 +125,7 @@ const progressOf =
       computeStats({
         metrics: [metric],
         period,
-        bucket: "none",
+        bucket: LIFE_BUCKET.none,
         compare: Option.none(),
       })(data),
       Arr.head,

@@ -3,19 +3,47 @@ import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 import { retractableColumns } from "./retractable.ts";
 
+/** @hime5 watashi-mcp.life-record.table.life-records-by-name */
+export const LIFE_RECORD = {
+  lifeEvent: "life_event",
+  mediaItem: "media_item",
+  profileFact: "profile_fact",
+  metricGoal: "metric_goal",
+  ownerReflection: "owner_reflection",
+  todo: "todo",
+  eventKind: "event_kind",
+  metricDefinition: "metric_definition",
+} as const;
+
+/** @hime5 watashi-mcp.life-record.table.life-records */
 export const LIFE_RECORDS = [
-  "life_event",
-  "media_item",
-  "profile_fact",
-  "metric_goal",
-  "owner_reflection",
-  "todo",
-  "event_kind",
-  "metric_definition",
+  LIFE_RECORD.lifeEvent,
+  LIFE_RECORD.mediaItem,
+  LIFE_RECORD.profileFact,
+  LIFE_RECORD.metricGoal,
+  LIFE_RECORD.ownerReflection,
+  LIFE_RECORD.todo,
+  LIFE_RECORD.eventKind,
+  LIFE_RECORD.metricDefinition,
 ] as const;
 
-export const SOURCES = ["said", "provided", "imported", "definition"] as const;
+/** @hime5 watashi-mcp.life-record.table.sources-by-name */
+export const RECORD_SOURCE = {
+  said: "said",
+  provided: "provided",
+  imported: "imported",
+  definition: "definition",
+} as const;
 
+/** @hime5 watashi-mcp.life-record.table.sources */
+export const SOURCES = [
+  RECORD_SOURCE.said,
+  RECORD_SOURCE.provided,
+  RECORD_SOURCE.imported,
+  RECORD_SOURCE.definition,
+] as const;
+
+/** @hime5 watashi-mcp.life-record.table.life-record */
 export const lifeRecord = sqliteTable(
   "life_record",
   {

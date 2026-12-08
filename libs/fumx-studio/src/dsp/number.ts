@@ -1,11 +1,21 @@
 import { Predicate } from "effect";
 
+/** @hime5 fumx-studio.number.sample-rate */
 export const SAMPLE_RATE = 44_100;
 
+/** @hime5 fumx-studio.number.zero */
 const ZERO = 0;
+
+/** @hime5 fumx-studio.number.octave */
 const OCTAVE = 12;
+
+/** @hime5 fumx-studio.number.two */
 const TWO = 2;
+
+/** @hime5 fumx-studio.number.decibel-step */
 const DECIBEL_STEP = 20;
+
+/** @hime5 fumx-studio.number.ten */
 const TEN = 10;
 
 export const orDefault =

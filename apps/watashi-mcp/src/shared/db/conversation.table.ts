@@ -1,6 +1,7 @@
 import { CONVERSATION_KINDS } from "@masseater.dev/watashi-protocol";
 import { index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
+/** @hime5 watashi-mcp.conversation.table.conversation-session */
 export const conversationSession = sqliteTable(
   "conversation_session",
   {
@@ -18,6 +19,7 @@ export const conversationSession = sqliteTable(
   ],
 );
 
+/** @hime5 watashi-mcp.conversation.table.conversation-chunk */
 export const conversationChunk = sqliteTable(
   "conversation_chunk",
   {

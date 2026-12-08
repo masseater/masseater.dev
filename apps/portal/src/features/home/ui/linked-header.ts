@@ -7,6 +7,7 @@ import { AppRoute } from "#/shared/routes/index.ts";
 import type { AppRouteValue } from "#/shared/routes/index.ts";
 import { CardHeader } from "#/shared/ui/index.ts";
 
+/** @hime5 portal.linked-header.header-link */
 const HEADER_LINK = "text-link text-sm underline underline-offset-3";
 
 /** @stability experimental */

@@ -7,6 +7,7 @@ import type { BatchSource, Candidates, Checked, Step, TraitState } from "./trait
 
 export type Checking = Step & Readonly<{ candidates: Candidates }>;
 
+/** @hime5 watashi-mcp.trait-check.min-quote-length */
 const MIN_QUOTE_LENGTH = 4;
 
 const normalized = (text: string): string => pipe(text, Str.replaceAll(/\s+/gu, " "), Str.trim);

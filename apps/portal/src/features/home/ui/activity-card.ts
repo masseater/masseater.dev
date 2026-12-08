@@ -18,6 +18,7 @@ import type { DeckValue } from "#/shared/slide/index.ts";
 import { CHIP, ChipLinks, Section, currentOf } from "#/shared/ui/index.ts";
 import type { LifeItemValue, MemoValue, SessionValue } from "#/shared/watashi/index.ts";
 
+/** @hime5 portal.activity-card.text */
 const TEXT = {
   title: "最近の動き",
   empty: "この種類の動きはまだありません",
@@ -26,6 +27,7 @@ const TEXT = {
   noTime: "—",
 } as const;
 
+/** @hime5 portal.activity-card.shown */
 const SHOWN = 40;
 
 export type ActivityData = Readonly<{

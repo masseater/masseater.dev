@@ -9,6 +9,7 @@ import { Loaded, Row, RowList, Section } from "#/shared/ui/index.ts";
 import { ReadConversation } from "#/shared/watashi/index.ts";
 import type { ConversationValue, UtteranceValue } from "#/shared/watashi/index.ts";
 
+/** @hime5 portal.conversation-page.text */
 const TEXT = { title: "会話", label: "持ち主の発言", empty: "発言はない", more: "続き" } as const;
 
 const UtteranceRow = <Msg>({

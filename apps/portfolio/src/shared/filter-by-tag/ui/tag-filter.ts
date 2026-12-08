@@ -4,10 +4,13 @@ import type { Html } from "effect/ui/html";
 
 import type { TagCount } from "#/shared/filter-by-tag/model/tag-filter.ts";
 
+/** @hime5 portfolio.tag-filter.label */
 const LABEL = "タグで絞り込む";
 
+/** @hime5 portfolio.tag-filter.all-label */
 const ALL_LABEL = "すべて";
 
+/** @hime5 portfolio.tag-filter.all-key */
 const ALL_KEY = "";
 
 const TagLink = <Msg>({

@@ -5,6 +5,7 @@ import type { ModelResult, TaskResult } from "./summary.ts";
 
 export type TaskEntry = Readonly<{ model: ModelResult; result: TaskResult; mark: number }>;
 
+/** @hime5 decision-bench.ranking.first-mark */
 const FIRST_MARK = 1;
 
 const byIndexDescending = Order.mapInput(
@@ -20,6 +21,7 @@ const bySkillDescending = Order.mapInput(
   ({ result }: Readonly<{ result: TaskResult }>) => result.test.skill,
 );
 
+/** @hime5 decision-bench.ranking.ranked-models */
 export const rankedModels: readonly ModelResult[] = pipe(
   summary.models,
   Arr.sortBy(byIndexDescending, byLabel),
@@ -29,6 +31,7 @@ export type TaskInfo = Readonly<
   Pick<TaskResult, "task" | "label" | "format" | "metric"> & { test: number; hard: number }
 >;
 
+/** @hime5 decision-bench.ranking.tasks */
 export const tasks: readonly TaskInfo[] = [
   ...new Map(
     pipe(

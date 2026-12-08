@@ -39,12 +39,16 @@ export type Terrain = Readonly<{
   groves: readonly Cell[];
 }>;
 
+/** @hime5 tactics-base.tile.level */
 const LEVEL = { base: 0.45, step: 0.34 } as const;
 
+/** @hime5 tactics-base.tile.hex-height */
 export const HEX_HEIGHT = 3;
 
+/** @hime5 tactics-base.tile.ground */
 export const GROUND = 1;
 
+/** @hime5 tactics-base.tile.sea */
 export const SEA = 0;
 
 export const heightOf = (level: number): number => LEVEL.base + level * LEVEL.step;

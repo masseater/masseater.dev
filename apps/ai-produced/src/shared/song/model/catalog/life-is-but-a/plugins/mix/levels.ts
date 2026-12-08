@@ -1,3 +1,4 @@
+/** @hime5 ai-produced.levels.level */
 export const LEVEL = {
   kick: 0.96,
   drums: 0.8,

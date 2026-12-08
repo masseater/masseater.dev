@@ -6,10 +6,13 @@ import { Ref } from "#/shared/life-record/index.ts";
 
 import { MemorySource } from "./memory-source.ts";
 
+/** @hime5 watashi-mcp.memory-input.min-one */
 const MIN_ONE = 1;
 
+/** @hime5 watashi-mcp.memory-input.default-memory-limit */
 export const DEFAULT_MEMORY_LIMIT = 20;
 
+/** @hime5 watashi-mcp.memory-input.max-memory-limit */
 const MAX_MEMORY_LIMIT = 100;
 
 const Project = Schema.NonEmptyString.annotate({
@@ -52,6 +55,7 @@ const Detail = Schema.Literals(["index", "full"]).annotate({
   description: "index omits content, for browsing. Default full",
 });
 
+/** @hime5 watashi-mcp.memory-input.memory-fields */
 const MemoryFields = {
   kind: Schema.optionalKey(Kind),
   tags: Schema.optionalKey(Tags),
@@ -60,6 +64,7 @@ const MemoryFields = {
   group: Schema.optionalKey(Group),
 };
 
+/** @hime5 watashi-mcp.memory-input.read-filters */
 const ReadFilters = {
   kind: Schema.optionalKey(Kind),
   tag: Schema.optionalKey(Schema.NonEmptyString),
@@ -130,6 +135,7 @@ export const MemoryReadToolInput = Schema.Struct({
   ...ReadFilters,
 });
 
+/** @hime5 watashi-mcp.memory-input.revise-target */
 const ReviseTarget = { project: Project, name: Name, group: Schema.optionalKey(Group) };
 
 export const MemoryReviseInput = Schema.Union([

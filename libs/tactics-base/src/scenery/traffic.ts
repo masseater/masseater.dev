@@ -20,12 +20,25 @@ type Lane = Readonly<{
 
 type Car = Readonly<{ lane: Lane; start: number; speed: number }>;
 
+/** @hime5 tactics-base.traffic.root */
 const ROOT = 3;
+
+/** @hime5 tactics-base.traffic.pair */
 const PAIR = 2;
+
+/** @hime5 tactics-base.traffic.slant */
 const SLANT = { x: Math.sqrt(ROOT) / PAIR, depth: 0.5 } as const;
+
+/** @hime5 tactics-base.traffic.straight */
 const STRAIGHT = { x: 0, depth: 1 } as const;
+
+/** @hime5 tactics-base.traffic.avenue */
 const AVENUE = { offset: 18, from: -22, to: 60 } as const;
+
+/** @hime5 tactics-base.traffic.highway */
 const HIGHWAY = { rise: 10, from: -60, to: 60 } as const;
+
+/** @hime5 tactics-base.traffic.lanes */
 const LANES: readonly Lane[] = [
   { east: -AVENUE.offset, south: 0, along: STRAIGHT, from: AVENUE.from, to: AVENUE.to },
   { east: AVENUE.offset, south: 0, along: STRAIGHT, from: AVENUE.from, to: AVENUE.to },
@@ -44,6 +57,8 @@ const LANES: readonly Lane[] = [
     to: HIGHWAY.to,
   },
 ];
+
+/** @hime5 tactics-base.traffic.fleet */
 const FLEET = {
   perLane: 6,
   spread: 120,
@@ -54,6 +69,8 @@ const FLEET = {
   keep: 0.24,
   shades: ["#d8d4c6", "#4f7fd6", "#cf5545", "#e6b93a", "#5a5d68", "#3aa79e"],
 } as const;
+
+/** @hime5 tactics-base.traffic.train */
 const TRAIN = {
   height: 1.45,
   pace: 7,
@@ -61,8 +78,14 @@ const TRAIN = {
   half: 95,
   seen: 76,
 } as const;
+
+/** @hime5 tactics-base.traffic.first */
 const FIRST = 0;
+
+/** @hime5 tactics-base.traffic.last */
 const LAST = 1;
+
+/** @hime5 tactics-base.traffic.forward */
 const FORWARD = 1;
 
 const wayOf = (lane: number, index: number): number => {
@@ -85,6 +108,7 @@ const fleetOf = (lane: Lane, laneIndex: number): readonly Car[] =>
     })),
   );
 
+/** @hime5 tactics-base.traffic.cars */
 const CARS = pipe(LANES, Arr.flatMap(fleetOf));
 
 const placeOf = ({ lane, start, speed }: Car, time: number): Matrix4 => {

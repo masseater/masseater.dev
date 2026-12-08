@@ -1,7 +1,13 @@
+/** @hime5 task-cache.responses.cbor */
 const CBOR = "application/cbor";
+
+/** @hime5 task-cache.responses.octet-stream */
 const OCTET_STREAM = "application/octet-stream";
+
+/** @hime5 task-cache.responses.no-store */
 const NO_STORE = "no-store";
 
+/** @hime5 task-cache.responses.status */
 export const STATUS = {
   ok: 200,
   badRequest: 400,

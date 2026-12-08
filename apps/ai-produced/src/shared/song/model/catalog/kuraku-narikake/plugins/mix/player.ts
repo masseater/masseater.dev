@@ -5,6 +5,7 @@ import { Option, Schema, pipe } from "effect";
 import { CurvesSchema, coreOf, curvesFor, positionOf, seek } from "./core-state.ts";
 import { processed } from "./core.ts";
 
+/** @hime5 ai-produced.player.silent */
 const SILENT = 0;
 
 export const LiveInitSchema = Schema.Struct({
@@ -17,6 +18,7 @@ export type LiveInit = typeof LiveInitSchema.Type;
 
 const initOf = Schema.decodeUnknownOption(LiveInitSchema);
 
+/** @hime5 ai-produced.player.empty */
 const EMPTY: LiveInit = { frames: SILENT, drums: [], curves: curvesFor(SILENT) };
 
 export const playerOf = ({ init, tape, sampleRate }: PlayerSetup): MixPlayer => {

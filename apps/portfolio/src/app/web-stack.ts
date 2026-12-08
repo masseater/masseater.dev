@@ -9,19 +9,22 @@ import { site } from "#/shared/config/index.ts";
 
 import { APP_NAME } from "./app-name.ts";
 
+/** @hime5 portfolio.web-stack.domain */
 const DOMAIN = new URL(site.url).hostname;
 
-/** @internal */
+/** @hime5 portfolio.web-stack.production-stage @internal */
 export const PRODUCTION_STAGE = "prod";
 
+/** @hime5 portfolio.web-stack.star-writes-per-minute */
 const STAR_WRITES_PER_MINUTE = 20;
 
+/** @hime5 portfolio.web-stack.stars-limiter */
 const STARS_LIMITER = Workers.RateLimit("STARS_LIMITER", {
   namespaceId: Math.abs(Hash.string(`${APP_NAME}-stars`)),
   simple: { limit: STAR_WRITES_PER_MINUTE, period: 60 },
 });
 
-/** @internal */
+/** @hime5 portfolio.web-stack.web @internal */
 export const web = Effect.gen(function* web() {
   const production = (yield* Stage) === PRODUCTION_STAGE;
   const STARS = yield* japanDatabase("Stars", { migrations: "./drizzle", name: Option.none() });

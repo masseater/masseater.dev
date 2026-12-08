@@ -16,6 +16,7 @@ import { ASSETS_DIR, PAGES, ZONE } from "./src/shared/config/index.ts";
 
 const [FIRST_PAGE] = PAGES;
 
+/** @hime5 labs.vite.config.first-page-title */
 const FIRST_PAGE_TITLE = "夕景カット撮影ラボ";
 
 const pagePath = (page: string): string =>

@@ -26,9 +26,16 @@ export type Plant = Readonly<{
   width: number;
 }>;
 
+/** @hime5 tactics-base.plant.half */
 const HALF = 2;
+
+/** @hime5 tactics-base.plant.whole */
 const WHOLE = 1;
+
+/** @hime5 tactics-base.plant.spare */
 const SPARE = { x: 0.45, y: 0.08, depth: -0.35, turn: -0.3 } as const;
+
+/** @hime5 tactics-base.plant.hit-paint */
 const hitPaint = new MeshBasicMaterial();
 
 const skins = (part: Part, paints: Paints): readonly Object3D[] => {

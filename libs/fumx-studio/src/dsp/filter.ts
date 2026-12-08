@@ -2,17 +2,33 @@ import { SAMPLE_RATE, boundsOf, orDefault } from "./number.ts";
 import type { Span } from "./number.ts";
 import constants from "./tuning.json";
 
+/** @hime5 fumx-studio.filter.control-rate */
 const CONTROL_RATE = 16;
+
+/** @hime5 fumx-studio.filter.lowest-hz */
 const LOWEST_HZ = 10;
+
+/** @hime5 fumx-studio.filter.highest-share */
 const HIGHEST_SHARE = 0.45;
+
+/** @hime5 fumx-studio.filter.one */
 const ONE = 1;
+
+/** @hime5 fumx-studio.filter.two */
 const TWO = 2;
+
+/** @hime5 fumx-studio.filter.step */
 const STEP = 1;
+
+/** @hime5 fumx-studio.filter.silent */
 const SILENT = 0;
+
+/** @hime5 fumx-studio.filter.at */
 const AT = { ic1: 0, ic2: 1, a1: 2, a2: 3, a3: 4, band: 5, low: 6, size: 7 } as const;
 
 export type Cutoff = number | ((index: number) => number);
 
+/** @hime5 fumx-studio.filter.svf */
 export const SVF = { low: 0, high: 1, band: 2 } as const;
 
 export type SvfKind = (typeof SVF)[keyof typeof SVF];
@@ -102,6 +118,7 @@ const highPass = (x: Float32Array, run: SvfRun): void => {
 
 const bandPass = tapped(AT.band);
 
+/** @hime5 fumx-studio.filter.passes */
 const PASSES: Readonly<Record<SvfKind, (x: Float32Array, run: SvfRun) => void>> = {
   [SVF.low]: lowPass,
   [SVF.high]: highPass,

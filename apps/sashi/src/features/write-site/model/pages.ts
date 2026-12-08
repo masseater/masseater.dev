@@ -7,8 +7,10 @@ import type { Section } from "./render.ts";
 
 export type Page = Readonly<{ path: string; html: string }>;
 
+/** @hime5 sashi.pages.all */
 const ALL: Section = { path: "/", label: "すべて", kind: Option.none() };
 
+/** @hime5 sashi.pages.sections */
 const SECTIONS: readonly Section[] = [
   ALL,
   ...pipe(

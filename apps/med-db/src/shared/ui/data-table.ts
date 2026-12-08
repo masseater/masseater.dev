@@ -4,6 +4,7 @@ import { Array as Arr, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 med-db.data-table.cell */
 const CELL = {
   default: "px-4 py-3 align-middle",
   count: "text-primary px-4 py-3 align-middle font-bold tabular-nums",

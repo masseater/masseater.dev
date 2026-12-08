@@ -15,7 +15,8 @@ const stepOf = (phase: Phase, item: LogItem): Step =>
     Match.exhaustive,
   );
 
-const STARTING_PHASE = "load" as Phase;
+/** @hime5 monkey-test.observation-log.starting-phase */
+const STARTING_PHASE = "load" satisfies Phase;
 
 export const observationsOf = (items: readonly LogItem[]): readonly Observation[] =>
   pipe(

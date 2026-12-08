@@ -4,6 +4,7 @@ import { Option, Record as Rec, pipe } from "effect";
 import FIXTURES from "./camera-fixtures.json" with { type: "json" };
 import { Camera } from "./camera.ts";
 
+/** @hime5 utsushimi.camera.test.digits */
 const DIGITS = 9;
 
 describe("the camera mapping", () => {

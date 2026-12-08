@@ -21,22 +21,55 @@ import {
 } from "./renderer.ts";
 import type { Frame, Renderer } from "./renderer.ts";
 
+/** @hime5 portfolio.stage.dance-src */
 const DANCE_SRC = "/seikin-techniques/dance.mp4";
+
+/** @hime5 portfolio.stage.history-src */
 const HISTORY_SRC = "/seikin-techniques/history.jpg";
+
+/** @hime5 portfolio.stage.history-uses */
 const HISTORY_USES = /\b(?:history|historyTile|pastRgb|pastMatte)\b/u;
+
+/** @hime5 portfolio.stage.horizontal */
 const HORIZONTAL = 0;
+
+/** @hime5 portfolio.stage.vertical */
 const VERTICAL = 1;
+
+/** @hime5 portfolio.stage.depth */
 const DEPTH = 2;
+
+/** @hime5 portfolio.stage.visibility */
 const VISIBILITY = 3;
+
+/** @hime5 portfolio.stage.fields */
 const FIELDS = [HORIZONTAL, VERTICAL, DEPTH, VISIBILITY];
+
+/** @hime5 portfolio.stage.missing */
 const MISSING = 0;
+
+/** @hime5 portfolio.stage.first-frame */
 const FIRST_FRAME = 0;
+
+/** @hime5 portfolio.stage.last-offset */
 const LAST_OFFSET = 1;
+
+/** @hime5 portfolio.stage.level */
 const LEVEL = 0;
+
+/** @hime5 portfolio.stage.first-band */
 const FIRST_BAND = 1;
+
+/** @hime5 portfolio.stage.no-beat */
 const NO_BEAT = 1000;
+
+/** @hime5 portfolio.stage.offscreen-scale */
 const OFFSCREEN_SCALE = 2;
+
+/** @hime5 portfolio.stage.offscreen */
 const OFFSCREEN: Size = [SCREEN.width / OFFSCREEN_SCALE, SCREEN.height / OFFSCREEN_SCALE];
+
+/** @hime5 portfolio.stage.screen-size */
 const SCREEN_SIZE: Size = [SCREEN.width, SCREEN.height];
 
 type Point = DanceTrack["frames"][number][number];

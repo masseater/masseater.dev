@@ -13,7 +13,10 @@ export type Observation = Readonly<{
   text: string;
 }>;
 
+/** @hime5 monkey-test.observation.resource-failure */
 const RESOURCE_FAILURE = "Failed to load resource";
+
+/** @hime5 monkey-test.observation.shape-length */
 const SHAPE_LENGTH = 160;
 
 export const isReportable = (observation: Observation): boolean =>

@@ -8,6 +8,7 @@ import type { IdKey } from "#/shared/life-record/index.server.ts";
 import { lifeKeyOf, timesOut, timeOut } from "#/shared/life-record/index.ts";
 import type { Body } from "#/shared/life-record/index.ts";
 
+/** @hime5 watashi-mcp.life-revisions.server.history-limit */
 const HISTORY_LIMIT = 100;
 
 const decodeSnapshot = Schema.decodeUnknownEffect(Snapshot);

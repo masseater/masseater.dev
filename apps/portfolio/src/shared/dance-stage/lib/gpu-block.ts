@@ -5,11 +5,19 @@ import type { Size } from "./gl.ts";
 import type { Frame } from "./renderer.ts";
 import { BANDS, POSE_FIELDS, POSE_POINTS, TEXT_ROWS } from "./renderer.ts";
 
+/** @hime5 portfolio.gpu-block.scalar */
 const SCALAR = 1;
+
+/** @hime5 portfolio.gpu-block.pair */
 const PAIR = 2;
+
+/** @hime5 portfolio.gpu-block.vector */
 const VECTOR = 4;
+
+/** @hime5 portfolio.gpu-block.pose-size */
 export const POSE_SIZE = POSE_POINTS * POSE_FIELDS;
 
+/** @hime5 portfolio.gpu-block.layout */
 const LAYOUT = {
   pose: POSE_SIZE,
   lastPose: POSE_SIZE,
@@ -33,15 +41,19 @@ const offsetOf = (field: Field): number =>
     Num.sumAll,
   );
 
+/** @hime5 portfolio.gpu-block.offsets */
 const OFFSETS = pipe(
   LAYOUT,
   Rec.map((_length, field) => offsetOf(field)),
 );
 
+/** @hime5 portfolio.gpu-block.used */
 const USED = Num.sumAll(Rec.values(LAYOUT));
 
+/** @hime5 portfolio.gpu-block.block-floats */
 const BLOCK_FLOATS = Math.ceil(USED / VECTOR) * VECTOR;
 
+/** @hime5 portfolio.gpu-block.block-bytes */
 export const BLOCK_BYTES = BLOCK_FLOATS * Float32Array.BYTES_PER_ELEMENT;
 
 export const emptyBlock = (): Float32Array => new Float32Array(BLOCK_FLOATS);

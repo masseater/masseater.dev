@@ -8,6 +8,7 @@ import { Group, GROUP_DEFAULTS } from "./group.ts";
 import type { Head } from "./head.ts";
 import type { AvatarSpec } from "./spec.ts";
 
+/** @hime5 utsushimi.face-groups.depth */
 const DEPTH = {
   fit: 0.75,
   brow: 0.94,
@@ -18,7 +19,10 @@ const DEPTH = {
   mouthRound: 0.75,
 };
 
+/** @hime5 utsushimi.face-groups.nose */
 const NOSE = { x: 1500, y: 940, lead: 0.1, asym: 1.85, asymWidth: 8 };
+
+/** @hime5 utsushimi.face-groups.mouth */
 const MOUTH = { lead: 0.2, leadFit: 0.077, asym: 1 };
 
 const fitOf = (head: Head): Option.Option<readonly [number, number]> => {
@@ -87,4 +91,5 @@ const mouthGroup = (head: Head, spec: AvatarSpec): Group => {
   });
 };
 
+/** @hime5 utsushimi.face-groups.face-groups */
 export const FaceGroups = { browGroup, noseGroup, mouthGroup };

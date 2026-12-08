@@ -6,8 +6,13 @@ import type { BinaryOutcome, Sample } from "forecast-calibration-kit";
 import { NOUL_THRESHOLD } from "#/item/index.ts";
 import type { ChoiceItem, Decision, NoulItem, Scored } from "#/item/index.ts";
 
+/** @hime5 decision-bench-runner.calibration.none */
 const NONE = 0;
+
+/** @hime5 decision-bench-runner.calibration.full */
 const FULL = 1;
+
+/** @hime5 decision-bench-runner.calibration.calibration-bins */
 const CALIBRATION_BINS = 10;
 
 interface Forecast {
@@ -15,8 +20,13 @@ interface Forecast {
   readonly brier: number;
 }
 
+/** @hime5 decision-bench-runner.calibration.probability */
 const PROBABILITY = "p";
+
+/** @hime5 decision-bench-runner.calibration.hit */
 const HIT: BinaryOutcome = 1;
+
+/** @hime5 decision-bench-runner.calibration.miss */
 const MISS: BinaryOutcome = 0;
 
 const outcomeOf = (truth: boolean): BinaryOutcome => {

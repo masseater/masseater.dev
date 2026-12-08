@@ -2,12 +2,16 @@ import { finished } from "@r_masseater/node-repo/github-workflow";
 import { Config, Console, Duration, Effect, FileSystem, Path } from "effect";
 import type { ChildProcessSpawner } from "effect/process";
 
+/** @hime5 repository-ci.snapshot.processes */
 const PROCESSES = {
   command: "ps",
   args: ["-eo", "pid,ppid,etimes,stat,pcpu,wchan:32,args", "--forest", "--width", "300"],
 };
+
+/** @hime5 repository-ci.snapshot.sockets */
 const SOCKETS = { command: "ss", args: ["-tnp"] };
 
+/** @hime5 repository-ci.snapshot.unavailable */
 const unavailable = { output: "unavailable", code: 1 } as const;
 
 type Finished = Readonly<{ output: string; code: number }>;

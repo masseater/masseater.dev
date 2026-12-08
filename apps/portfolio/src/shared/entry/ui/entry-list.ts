@@ -15,6 +15,7 @@ import { entryTitleTransition } from "./entry-transition.ts";
 /** @stability experimental */
 export type StarCounts = Option.Option<Rec.ReadonlyRecord<string, number>>;
 
+/** @hime5 portfolio.entry-list.no-stars */
 const NO_STARS = 0;
 
 const starsOf =

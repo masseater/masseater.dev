@@ -1,6 +1,16 @@
 import { Array as Arr, Record as Rec, pipe } from "effect";
 
-export const VOWELS = ["a", "i", "u", "e", "o"] as const;
+/** @hime5 utsushimi.vowels.vowels-by-name */
+export const VOWEL = {
+  a: "a",
+  i: "i",
+  u: "u",
+  e: "e",
+  o: "o",
+} as const;
+
+/** @hime5 utsushimi.vowels.vowels */
+export const VOWELS = [VOWEL.a, VOWEL.i, VOWEL.u, VOWEL.e, VOWEL.o] as const;
 
 export type Vowel = (typeof VOWELS)[number];
 

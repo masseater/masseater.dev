@@ -1,6 +1,7 @@
 import { skillCatalog, withSkills } from "@masseater.dev/mcp-tool-call";
 import type { McpServer, McpServerFactory } from "@modelcontextprotocol/server";
 
+/** @hime5 holon-mcp.skills.holon-body */
 const HOLON_BODY = `# Using the holon tools
 
 ## Claude requests
@@ -16,6 +17,7 @@ const HOLON_BODY = `# Using the holon tools
 - When a schedule is due, holon queues one request for it, and the project's intake takes it like any other request.
 `;
 
+/** @hime5 holon-mcp.skills.holon-skills */
 const holonSkills = skillCatalog([
   {
     name: "using-holon",

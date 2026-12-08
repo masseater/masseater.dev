@@ -2,8 +2,13 @@ import { Effect, Option } from "effect";
 
 import type { Mixdown } from "./mix.ts";
 
+/** @hime5 daw-view.deck.analyser */
 const ANALYSER = { fftSize: 4096, smoothing: 0.72 } as const;
+
+/** @hime5 daw-view.deck.no-latency */
 const NO_LATENCY = 0;
+
+/** @hime5 daw-view.deck.channels */
 const CHANNELS = { count: 2, left: 0, right: 1 } as const;
 
 export interface Deck {

@@ -8,6 +8,7 @@ import { Database, databaseOf } from "#/shared/db/index.server.ts";
 import { Embedder } from "#/shared/trait/index.server.ts";
 import type { Embed } from "#/shared/trait/index.test.support.ts";
 
+/** @hime5 watashi-mcp.trait.test.support.test-d1 */
 const testD1 = makeD1({
   migrations: new URL("../../../drizzle/", import.meta.url).href,
   tables: [
@@ -27,15 +28,19 @@ const testD1 = makeD1({
 
 export const { resetDatabase } = testD1;
 
+/** @hime5 watashi-mcp.trait.test.support.dimensions */
 const DIMENSIONS = 64;
 
+/** @hime5 watashi-mcp.trait.test.support.transcripts */
 export const transcripts = new Map<string, string>();
 
+/** @hime5 watashi-mcp.trait.test.support.embedded-texts */
 export const embeddedTexts: string[] = [];
 
 const gzipped = (text: string): StoredObject["body"] =>
   new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"));
 
+/** @hime5 watashi-mcp.trait.test.support.first */
 const FIRST = 0;
 
 const slotsOf = (text: string): readonly number[] =>
@@ -64,6 +69,7 @@ const storedAt = (key: string): StoredObject | null =>
     Option.getOrNull,
   );
 
+/** @hime5 watashi-mcp.trait.test.support.objects */
 const objects: ObjectStore = {
   get: (key) => Promise.resolve(storedAt(key)),
   put: () => Promise.reject(new Error("the trait builder does not write objects")),
@@ -75,6 +81,7 @@ const embed: Embed = (text) => {
   return Promise.resolve({ data: pipe(text, Arr.map(vectorOf)) });
 };
 
+/** @hime5 watashi-mcp.trait.test.support.drizzled */
 const drizzled = testD1.database.pipe(Effect.map(databaseOf));
 
 export const provided = <Success, Failure, Services>(

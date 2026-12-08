@@ -7,13 +7,28 @@ import type { Scope } from "effect";
 import type { BlockSource } from "./master.ts";
 import { MIX } from "./score.ts";
 
+/** @hime5 ai-produced.deck.summed-frames */
 const SUMMED_FRAMES = 32_768;
+
+/** @hime5 ai-produced.deck.stereo */
 const STEREO = 2;
+
+/** @hime5 ai-produced.deck.first */
 const FIRST = 0;
+
+/** @hime5 ai-produced.deck.next */
 const NEXT = 1;
+
+/** @hime5 ai-produced.deck.silence */
 const SILENCE = 0;
+
+/** @hime5 ai-produced.deck.unscaled */
 const UNSCALED = 1;
+
+/** @hime5 ai-produced.deck.slot */
 const SLOT = { drums: 0, music: 1 } as const;
+
+/** @hime5 ai-produced.deck.summed */
 const SUMMED = [true, false] as const;
 
 export type Deck = BlockSource &

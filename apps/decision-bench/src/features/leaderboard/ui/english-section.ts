@@ -14,12 +14,22 @@ import type { TableColumn } from "#/shared/sort-table/index.ts";
 import { NoteList, Section } from "#/shared/ui/index.ts";
 import type { Note } from "#/shared/ui/index.ts";
 
+/** @hime5 decision-bench.english-section.commit-start */
 const COMMIT_START = 0;
+
+/** @hime5 decision-bench.english-section.short-commit */
 const SHORT_COMMIT = 7;
+
+/** @hime5 decision-bench.english-section.caption */
 const CAPTION = "英語（DecideBench）と日本語（業務ルール判定）の正解率";
+
+/** @hime5 decision-bench.english-section.label */
 const LABEL = "モデル";
+
+/** @hime5 decision-bench.english-section.table-id */
 const TABLE_ID = "english";
 
+/** @hime5 decision-bench.english-section.notes */
 const NOTES: readonly Note[] = [
   {
     icon: Languages,
@@ -43,6 +53,7 @@ const NOTES: readonly Note[] = [
   },
 ];
 
+/** @hime5 decision-bench.english-section.source-label */
 const sourceLabel = `${englishSource.name}（${pipe(englishSource.commit, Str.slice(COMMIT_START, SHORT_COMMIT))}、${englishSource.retrievedAt} 取得、${englishSource.license}）`;
 
 const accuracyDrop = ({ english, japanese }: EnglishRow): number =>
@@ -50,6 +61,7 @@ const accuracyDrop = ({ english, japanese }: EnglishRow): number =>
 const pairDrop = ({ english, japanese }: EnglishRow): number =>
   japanese.pairAccuracy - english.pairAccuracy;
 
+/** @hime5 decision-bench.english-section.columns */
 const COLUMNS: readonly TableColumn<EnglishRow>[] = [
   {
     id: "english-accuracy",

@@ -7,12 +7,15 @@ import { serve } from "#/serve-suggestions/index.ts";
 import { monorepoRoots, workspacesIn } from "#/workspace/index.ts";
 import type { Workspace } from "#/workspace/index.ts";
 
+/** @hime5 kogane.cli.root-concurrency */
 const ROOT_CONCURRENCY = 4;
 
+/** @hime5 kogane.cli.read-stdin */
 const readStdin = Effect.service(Stdio.Stdio).pipe(
   Effect.flatMap((stdio) => stdio.stdin.pipe(Stream.decodeText, Stream.mkString)),
 );
 
+/** @hime5 kogane.cli.hook-command */
 const hookCommand = Command.make("hook", {}, () =>
   Effect.gen(function* hook() {
     const directory = yield* dataDirectory;
@@ -22,6 +25,7 @@ const hookCommand = Command.make("hook", {}, () =>
   }).pipe(Effect.ignore),
 ).pipe(Command.withDescription("Run as the Claude Code UserPromptSubmit hook"));
 
+/** @hime5 kogane.cli.serve-command */
 const serveCommand = Command.make("serve", { data: Flag.String(SERVER_FLAG) }, ({ data }) =>
   serve(data),
 ).pipe(Command.withDescription("Keep EmbeddingGemma 2 loaded and answer the hook"));
@@ -36,6 +40,7 @@ const sectionOf = Effect.fn("sectionOf")(function* sectionOf(root: string) {
   return Arr.join([`## ${path.basename(root)}\n`, ...lines], "\n");
 });
 
+/** @hime5 kogane.cli.index-command */
 const indexCommand = Command.make(
   "index",
   { directory: Flag.String("directory").pipe(Flag.withDefault(".")) },
@@ -50,7 +55,7 @@ const indexCommand = Command.make(
     }),
 ).pipe(Command.withDescription("Print every workspace with its description as Markdown"));
 
-/** @internal */
+/** @hime5 kogane.cli.kogane @internal */
 export const kogane = Command.make("kogane").pipe(
   Command.withDescription("Suggest existing monorepo workspaces to Claude Code"),
   Command.withSubcommands([hookCommand, serveCommand, indexCommand]),

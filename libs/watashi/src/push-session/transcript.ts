@@ -15,14 +15,25 @@ type Reader = (
   size: number,
 ) => Effect.Effect<Uint8Array, PlatformError.PlatformError>;
 
-/** @internal */
+/** @hime5 watashi.transcript.max-chunk-bytes @internal */
 export const MAX_CHUNK_BYTES = 2_097_152;
+
+/** @hime5 watashi.transcript.newline */
 const NEWLINE = 10;
+
+/** @hime5 watashi.transcript.not-found */
 const NOT_FOUND = -1;
+
+/** @hime5 watashi.transcript.one */
 const ONE = 1;
+
+/** @hime5 watashi.transcript.start */
 const START = 0;
+
+/** @hime5 watashi.transcript.subagent-suffix */
 const SUBAGENT_SUFFIX = ".jsonl";
 
+/** @hime5 watashi.transcript.decoder */
 const decoder = new TextDecoder();
 
 const readerOf = (

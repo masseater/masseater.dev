@@ -6,6 +6,7 @@ import type { HubSecretName } from "./credential-grants.ts";
 import type { Claims } from "./github-oidc.ts";
 import { issueHubSecrets } from "./hub-secrets.ts";
 
+/** @hime5 repositories.hub-secrets.test.mirucord */
 const MIRUCORD: typeof Claims.Type = {
   repository_owner: "masseater",
   repository_owner_id: "62135405",
@@ -22,8 +23,10 @@ const fakeStore = (name: HubSecretName): SecretsStoreSecret => ({
   get: () => Promise.resolve(`fake-${name}`),
 });
 
+/** @hime5 repositories.hub-secrets.test.secrets */
 const secrets = pipe(HUB_SECRETS, Rec.map(fakeStore));
 
+/** @hime5 repositories.hub-secrets.test.grants */
 const grants = grantPolicies({ accountId: "account", zoneId: "zone" }).secrets;
 
 test("a repository reads only the hub secrets granted to it", () =>

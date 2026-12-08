@@ -6,6 +6,7 @@ import { catalogOf } from "#/shared/catalog/index.ts";
 
 import { personSummaries, songSummaries, videoSummaries } from "./summaries.ts";
 
+/** @hime5 med-db.summaries.test.catalog */
 const catalog = catalogOf(seedFiles);
 
 describe("一覧の集計", () => {

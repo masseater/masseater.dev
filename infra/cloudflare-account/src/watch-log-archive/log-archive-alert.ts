@@ -2,8 +2,10 @@ import { Alerting, CloudflareEnvironment } from "@alchemy.run/cloudflare";
 import { listPolicies } from "@distilled.cloud/cloudflare/alerting";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
 
+/** @hime5 cloudflare-account.log-archive-alert.budget-alert */
 const BUDGET_ALERT = "billing_budget_alert";
 
+/** @hime5 cloudflare-account.log-archive-alert.logpush-disabled */
 const LOGPUSH_DISABLED = "failing_logpush_job_disabled_alert";
 
 const EmailDestination = Schema.Struct({ id: Schema.String });

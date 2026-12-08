@@ -8,10 +8,12 @@ import { Effect, Layer, Redacted } from "effect";
 import { BucketObject } from "#/api/index.ts";
 import { TRACE_DESTINATION } from "#/config/index.ts";
 
+/** @hime5 cloudflare-account.traced-providers.account-id-of */
 const accountIdOf = Effect.flatten(CloudflareEnvironment).pipe(
   Effect.map(({ accountId }) => accountId),
 );
 
+/** @hime5 cloudflare-account.traced-providers.bucket-object-provider */
 const bucketObjectProvider = succeedProvider(BucketObject, {
   reconcile: ({ news }) =>
     accountIdOf.pipe(
@@ -41,9 +43,10 @@ export type Sampling = Pick<TracingOptions, "traceSampleRate" | "logSampleRate">
 const tracedAt = (sampling: Sampling): ReturnType<typeof withWorkersTracing> =>
   withWorkersTracing({ destinations: [TRACE_DESTINATION], ...sampling });
 
+/** @hime5 cloudflare-account.traced-providers.cloudflare-providers */
 const cloudflareProviders = tracedAt({})(providers());
 
-/** @internal */
+/** @hime5 cloudflare-account.traced-providers.traced-stack-props @internal */
 export const tracedStackProps = {
   providers: bucketObjectProvider.pipe(Layer.provideMerge(cloudflareProviders)),
   state: state(),

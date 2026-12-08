@@ -5,7 +5,10 @@ import type { Html } from "effect/ui/html";
 
 import { SongVideos } from "./song-videos.ts";
 
+/** @hime5 nimado.video-row.nico-columns */
 const NICO_COLUMNS = 2;
+
+/** @hime5 nimado.video-row.youtube-columns */
 const YOUTUBE_COLUMNS = 2;
 
 const spanOf = (youtube: boolean): number => {

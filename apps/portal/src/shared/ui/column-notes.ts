@@ -4,6 +4,7 @@ import type { Html } from "effect/ui/html";
 
 export type ColumnNote = Readonly<{ key: string; lines: readonly string[] }>;
 
+/** @hime5 portal.column-notes.focusable */
 const FOCUSABLE = "0";
 
 const linesOf = <Msg>({

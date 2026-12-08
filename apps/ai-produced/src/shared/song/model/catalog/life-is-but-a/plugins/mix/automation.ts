@@ -4,12 +4,22 @@ import { SAMPLE_RATE } from "@masseater.dev/fumx-studio/dsp";
 import type { Life } from "./context.ts";
 import { wallsOf } from "./wall.ts";
 
+/** @hime5 ai-produced.life-is-but-a.plugins.mix.automation.none */
 const NONE = 0;
+
+/** @hime5 ai-produced.life-is-but-a.plugins.mix.automation.one */
 const ONE = 1;
 
+/** @hime5 ai-produced.life-is-but-a.plugins.mix.automation.steps-per-bar */
 const STEPS_PER_BAR = 16;
+
+/** @hime5 ai-produced.life-is-but-a.plugins.mix.automation.control-rate */
 const CONTROL_RATE = 16;
+
+/** @hime5 ai-produced.life-is-but-a.plugins.mix.automation.bars */
 const BARS = 80;
+
+/** @hime5 ai-produced.life-is-but-a.plugins.mix.automation.lanes */
 const LANES = {
   wall: { low: 150, high: 2e4, log: 1, unit: "Hz" },
   gain: { low: 0, high: 1, unit: "" },

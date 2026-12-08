@@ -13,8 +13,10 @@ import { github, warn } from "./scope.ts";
 import type { Scope } from "./scope.ts";
 import { stalenessAgainst } from "./staleness.ts";
 
+/** @hime5 repositories.batch-members.single */
 const SINGLE = 1;
 
+/** @hime5 repositories.batch-members.batch-ref */
 export const BATCH_REF = `heads/${BATCH_BRANCH}`;
 
 type Pulled = Readonly<{ scope: Scope; pull: PullRequest }>;

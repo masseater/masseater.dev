@@ -9,10 +9,13 @@ import { SongLink } from "#/shared/song/index.ts";
 import { VideoLink } from "#/shared/video/index.ts";
 import type { PartStartLink } from "#/shared/video/index.ts";
 
+/** @hime5 med-db.part-bits.quoted */
 const QUOTED = "引用";
 
+/** @hime5 med-db.part-bits.chip */
 const CHIP = "bg-screen text-comment-cyan rounded-full px-2 py-0.5 text-xs font-bold tabular-nums";
 
+/** @hime5 med-db.part-bits.facts */
 const FACTS = [
   { key: "bpm", label: "BPM" },
   { key: "bars", label: "小節" },

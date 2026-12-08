@@ -18,9 +18,16 @@ import { KeyValueStore, PersistedCache, Persistable, Persistence } from "effect/
 import { BenchStore, makeCache, toJson } from "./store.ts";
 import type { Cached } from "./store.ts";
 
+/** @hime5 decision-bench-runner.runtime.opus-model */
 const OPUS_MODEL = "claude-opus-5-5";
+
+/** @hime5 decision-bench-runner.runtime.opus-effort */
 const OPUS_EFFORT = "high";
+
+/** @hime5 decision-bench-runner.runtime.reason-start */
 const REASON_START = 0;
+
+/** @hime5 decision-bench-runner.runtime.reason-length */
 const REASON_LENGTH = 500;
 
 const OpusRowSchema = Schema.Struct({ output: Schema.Unknown, costUsd: Schema.Finite });
@@ -67,6 +74,7 @@ const sha256Hex = (text: string): Effect.Effect<string> =>
     Effect.map((digest) => Hex.encode(new Uint8Array(digest))),
   );
 
+/** @hime5 decision-bench-runner.runtime.make-store */
 const makeStore = Effect.gen(function* makeStore() {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
@@ -158,6 +166,7 @@ const structuredOutput = (result: ClaudeResult): Effect.Effect<OpusRow> => {
 
 const keepAll = (): boolean => true;
 
+/** @hime5 decision-bench-runner.runtime.make-opus */
 const makeOpus = Effect.gen(function* makeOpus() {
   const services = yield* Effect.context<OpusServices>();
   const cached = yield* makeCache("opus", OpusRowSchema, keepAll);
@@ -190,7 +199,7 @@ const makeOpus = Effect.gen(function* makeOpus() {
   });
 });
 
-/** @internal */
+/** @hime5 decision-bench-runner.runtime.bench-layer @internal */
 export const benchLayer = Layer.effect(Opus, makeOpus).pipe(
   Layer.provideMerge(Layer.effect(BenchStore, makeStore)),
 );

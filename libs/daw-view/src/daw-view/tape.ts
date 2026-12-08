@@ -2,10 +2,16 @@ import { Array as Arr, Effect, Option, Predicate, Schema, pipe } from "effect";
 
 import type { TrackBlock } from "#/live/index.ts";
 
+/** @hime5 daw-view.tape.block-frames */
 export const BLOCK_FRAMES = 32_768;
+
+/** @hime5 daw-view.tape.low-memory */
 const LOW_MEMORY = 4;
+
+/** @hime5 daw-view.tape.phone */
 const PHONE = /iPhone|iPad|iPod|Android/u;
 
+/** @hime5 daw-view.tape.worker */
 const WORKER = `const BLOCK = ${BLOCK_FRAMES};
 const HOME = "daw-view-tape";
 let tracks = 0;

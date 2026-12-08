@@ -15,9 +15,16 @@ type Pole = Readonly<{ column: number; row: number; shiftX: number; shiftZ: numb
 
 type Stack = Readonly<{ column: number; row: number; mesh: MeshData }>;
 
+/** @hime5 tactics-base.yard.fence */
 const FENCE = { radius: 10, every: 3 } as const;
+
+/** @hime5 tactics-base.yard.first */
 const FIRST = 0;
+
+/** @hime5 tactics-base.yard.last */
 const LAST = 1;
+
+/** @hime5 tactics-base.yard.sides */
 const SIDES: readonly Axial[] = [
   { slant: 1, rise: 0 },
   { slant: 1, rise: -1 },

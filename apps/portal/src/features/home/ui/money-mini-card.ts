@@ -11,6 +11,7 @@ import type { LegendItem } from "#/shared/ui/index.ts";
 
 import { LinkedHeader } from "./linked-header.ts";
 
+/** @hime5 portal.money-mini-card.text */
 const TEXT = {
   money: "お金",
   recent: "直近 6 か月",
@@ -20,17 +21,31 @@ const TEXT = {
   expense: "支出",
 } as const;
 
+/** @hime5 portal.money-mini-card.legend */
 const LEGEND: readonly LegendItem[] = [
   { label: TEXT.income, swatch: "bg-income size-3 rounded-xs" },
   { label: TEXT.expense, swatch: "bg-expense size-3 rounded-xs" },
 ];
 
+/** @hime5 portal.money-mini-card.chart */
 const CHART = { width: 320, height: 160, axis: 20, bar: 24 } as const;
+
+/** @hime5 portal.money-mini-card.label-base */
 const LABEL_BASE = 4;
+
+/** @hime5 portal.money-mini-card.label */
 const LABEL = { y: CHART.height - LABEL_BASE, size: "text-[11px]" } as const;
+
+/** @hime5 portal.money-mini-card.notes-inset */
 const NOTES_INSET = "inset-x-0 top-0 bottom-[12.5%]";
+
+/** @hime5 portal.money-mini-card.half */
 const HALF = 2;
+
+/** @hime5 portal.money-mini-card.none */
 const NONE = 0;
+
+/** @hime5 portal.money-mini-card.min-columns */
 const MIN_COLUMNS = 1;
 
 const peakOf = (

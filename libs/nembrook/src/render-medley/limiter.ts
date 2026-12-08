@@ -2,7 +2,10 @@ export type Channel = Float32Array<ArrayBuffer>;
 
 export type Stereo = readonly [Channel, Channel];
 
+/** @hime5 nembrook.limiter.none */
 const NONE = 0;
+
+/** @hime5 nembrook.limiter.one */
 const ONE = 1;
 
 export interface LimiterSettings {
@@ -11,6 +14,7 @@ export interface LimiterSettings {
   readonly lookahead: number;
 }
 
+/** @hime5 nembrook.limiter.master-limiter */
 export const MASTER_LIMITER: LimiterSettings = { gain: 1.8, ceiling: 0.85, lookahead: 441 };
 
 const reductionNeeded = (left: Channel, right: Channel, settings: LimiterSettings): Channel => {

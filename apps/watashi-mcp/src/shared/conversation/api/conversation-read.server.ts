@@ -25,7 +25,10 @@ type ConversationText = Readonly<{
 
 type Taken = Readonly<{ chunks: readonly ConversationChunk[]; bytes: number }>;
 
+/** @hime5 watashi-mcp.conversation-read.server.chunk-page */
 const CHUNK_PAGE = 64;
+
+/** @hime5 watashi-mcp.conversation-read.server.read-concurrency */
 const READ_CONCURRENCY = 4;
 
 const fail = failedAt("r2");
@@ -52,7 +55,10 @@ export const chunkText = (
     ),
   );
 
+/** @hime5 watashi-mcp.conversation-read.server.first-index */
 const FIRST_INDEX = 0;
+
+/** @hime5 watashi-mcp.conversation-read.server.previous */
 const PREVIOUS = 1;
 
 const continues =

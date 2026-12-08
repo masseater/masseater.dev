@@ -14,6 +14,7 @@ export class StarsDb extends Context.Service<StarsDb, DrizzleD1Database>()(
   "portfolio/shared/star-songs/api/stars-store.server/StarsDb",
 ) {}
 
+/** @hime5 portfolio.stars-store.server.none */
 const NONE = 0;
 
 export const starsDbOf = (binding: D1Database): DrizzleD1Database => drizzle(binding);

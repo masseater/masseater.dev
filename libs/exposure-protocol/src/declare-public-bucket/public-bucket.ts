@@ -1,5 +1,6 @@
 import { Option, String as Str, pipe } from "effect";
 
+/** @hime5 exposure-protocol.public-bucket.public-bucket */
 const PUBLIC_BUCKET = "public-r2:";
 
 export const publicBucketTag = (bucketName: string): string => `${PUBLIC_BUCKET}${bucketName}`;

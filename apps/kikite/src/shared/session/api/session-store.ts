@@ -23,6 +23,7 @@ const queried = Effect.fn("kikite.sessionsQuery")(function* queried<Found>(
   return yield* Effect.tryPromise({ try: () => query(db), catch: failed });
 });
 
+/** @hime5 kikite.session-store.list-sessions */
 export const listSessions = queried((db) =>
   db
     .select({
@@ -36,8 +37,10 @@ export const listSessions = queried((db) =>
     .orderBy(desc(sessions.startedAt)),
 );
 
+/** @hime5 kikite.session-store.memory-sessions */
 const MEMORY_SESSIONS = 20;
 
+/** @hime5 kikite.session-store.all-records */
 export const allRecords = queried((db) =>
   db
     .select({ id: sessions.id, record: sessions.record })
@@ -45,6 +48,7 @@ export const allRecords = queried((db) =>
     .orderBy(desc(sessions.startedAt)),
 );
 
+/** @hime5 kikite.session-store.recent-records */
 export const recentRecords = queried((db) =>
   db
     .select({ record: sessions.record })

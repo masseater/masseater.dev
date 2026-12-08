@@ -5,10 +5,19 @@ import type { Bus } from "@masseater.dev/fumx-studio/studio";
 import type { Kuraku } from "./kuraku.ts";
 import type { CueEdit } from "./score-schema.ts";
 
+/** @hime5 ai-produced.loop.loop-fade */
 const LOOP_FADE = 64;
+
+/** @hime5 ai-produced.loop.loop-fade-divisor */
 const LOOP_FADE_DIVISOR = 8;
+
+/** @hime5 ai-produced.loop.one */
 const ONE = 1;
+
+/** @hime5 ai-produced.loop.first */
 const FIRST = 0;
+
+/** @hime5 ai-produced.loop.silent */
 const SILENT = 0;
 
 export type Loop = Extract<CueEdit, Readonly<{ kind: "loop" }>>;

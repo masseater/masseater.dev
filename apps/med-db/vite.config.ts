@@ -13,6 +13,7 @@ import type { UserConfig } from "vite-plus";
 import { catalogData } from "./src/app/vite/catalog-data.ts";
 import { SITE_ORIGIN } from "./src/shared/config/index.ts";
 
+/** @hime5 med-db.vite.config.app-config */
 const appConfig: UserConfig = {
   msch: {
     fallow: {

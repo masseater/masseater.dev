@@ -16,6 +16,7 @@ const memo = (project: string, name: string, description = "x"): MemoValue => ({
   updatedAt: { utc: "2026-11-24T01:00:00Z", jst: "2026-11-24 10:00" },
 });
 
+/** @hime5 portal.weeks.test.memos */
 const memos = [
   memo("個人PJ", "weekly-2026-11-16", "監査をまとめた週"),
   memo("other-project", "weekly-2026-11-23", "レビュー対応"),

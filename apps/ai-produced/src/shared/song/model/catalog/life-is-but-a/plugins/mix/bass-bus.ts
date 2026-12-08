@@ -6,25 +6,39 @@ import type { Life } from "./context.ts";
 import { LEVEL } from "./levels.ts";
 import { stemmed } from "./tone.ts";
 
+/** @hime5 ai-produced.bass-bus.none */
 const NONE = 0;
+
+/** @hime5 ai-produced.bass-bus.one */
 const ONE = 1;
 
+/** @hime5 ai-produced.bass-bus.control-rate */
 const CONTROL_RATE = 16;
+
+/** @hime5 ai-produced.bass-bus.mid */
 const MID = {
   sweep: { kind: SVF.low, resonance: 2.6 },
   drive: { pre: 2.8, post: 0.42, bias: 0.12 },
   rumble: { kind: SVF.high, cutoff: 95, resonance: 0.7 },
   fizz: { kind: SVF.low, cutoff: 5200, resonance: 0.7 },
 } as const;
+
+/** @hime5 ai-produced.bass-bus.sub */
 const SUB = {
   low: { kind: SVF.low, cutoff: 125, resonance: 0.8 },
   drive: { pre: 1.6, post: 0.62 },
 } as const;
+
+/** @hime5 ai-produced.bass-bus.duck */
 const DUCK = { floor: 0.1, depth: 0.9 };
+
+/** @hime5 ai-produced.bass-bus.stems */
 const STEMS = [
   { name: "BASS SUB", level: 1 },
   { name: "BASS MID", level: 0.9 },
 ] as const;
+
+/** @hime5 ai-produced.bass-bus.mid-level */
 const MID_LEVEL = 0.9;
 
 const shaped = (life: Life): void => {

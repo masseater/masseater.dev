@@ -1,6 +1,7 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 portfolio.entry-empty.empty-message */
 const EMPTY_MESSAGE = "まだ何もない。";
 
 /** @stability experimental */
