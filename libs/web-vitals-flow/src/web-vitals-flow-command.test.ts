@@ -77,7 +77,7 @@ const measure = (
       ChildProcess.make(
         process.execPath,
         [
-          path.join(import.meta.dirname, "..", "..", "bin", "web-vitals-flow.ts"),
+          path.join(import.meta.dirname, "..", "bin", "web-vitals-flow.ts"),
           "--runs",
           runs,
           "--report-dir",

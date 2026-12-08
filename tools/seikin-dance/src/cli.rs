@@ -9,7 +9,7 @@ use crate::config::{FPS, HEIGHT, WIDTH};
 use crate::{analyze_audio, draw_history, paint_plate, track_poses};
 
 const PUBLIC: &str = "apps/portfolio/public/seikin-techniques";
-const TRACK: &str = "apps/portfolio/src/features/dance-stage/model/generated/track.json";
+const TRACK: &str = "apps/portfolio/src/shared/dance-stage/model/generated/track.json";
 
 fn source(cache: &Path) -> Result<PathBuf> {
     let path = std::env::args()
