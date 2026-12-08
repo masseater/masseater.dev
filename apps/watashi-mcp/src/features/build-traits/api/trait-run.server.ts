@@ -1,15 +1,15 @@
 import { Clock, Duration, Effect, Option } from "effect";
 
-import { ProfileAuthor } from "#/entities/owner-profile/index.ts";
+import { encodeJson } from "#/shared/db/index.server.ts";
+import { ProfileAuthor } from "#/shared/owner-profile/index.ts";
 import {
   AnalystFailed,
   analystFailed,
   TraitAnalyst,
   TraitTranslator,
   translatorOf,
-} from "#/entities/trait/index.ts";
-import type { AnalysisRequestValue, AnalysisResultValue } from "#/entities/trait/index.ts";
-import { encodeJson } from "#/shared/db/index.server.ts";
+} from "#/shared/trait/index.ts";
+import type { AnalysisRequestValue, AnalysisResultValue } from "#/shared/trait/index.ts";
 
 import { profileAuthorOf } from "./profile-ai.server.ts";
 import type { ProfileModel } from "./profile-ai.server.ts";

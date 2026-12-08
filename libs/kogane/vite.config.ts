@@ -5,7 +5,7 @@ import { defineConfig } from "vite-plus";
 export default defineConfig({
   plugins: [lapse()],
   pack: {
-    entry: { main: "src/app/main.ts" },
+    entry: { main: "src/main.ts" },
     platform: "node",
     publint: { strict: true },
   },

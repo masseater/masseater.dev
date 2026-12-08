@@ -1,8 +1,9 @@
 use std::process::ExitCode;
 
-mod app;
-mod features;
+mod cli;
+mod compare_renders;
+mod drive_editor;
 
 fn main() -> ExitCode {
-    app::run_all()
+    cli::run_all()
 }

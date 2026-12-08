@@ -1,6 +1,10 @@
 import { Array as Arr, Effect, Option, Order, String as Str, pipe } from "effect";
 
-import { SCAN_LIMIT, findRecord, scanCapped } from "#/entities/life-record/index.server.ts";
+import type { StoreFailure } from "#/shared/api/index.ts";
+import type { Database } from "#/shared/db/index.server.ts";
+import { termsOf } from "#/shared/db/index.server.ts";
+import { LIFE_RECORDS } from "#/shared/db/index.ts";
+import { SCAN_LIMIT, findRecord, scanCapped } from "#/shared/life-record/index.server.ts";
 import {
   dayBound,
   factFilter,
@@ -9,12 +13,8 @@ import {
   refOf,
   scoreText,
   todayJst,
-} from "#/entities/life-record/index.ts";
-import type { Body, Entry, LifeRecallValue } from "#/entities/life-record/index.ts";
-import type { StoreFailure } from "#/shared/api/index.ts";
-import type { Database } from "#/shared/db/index.server.ts";
-import { termsOf } from "#/shared/db/index.server.ts";
-import { LIFE_RECORDS } from "#/shared/db/index.ts";
+} from "#/shared/life-record/index.ts";
+import type { Body, Entry, LifeRecallValue } from "#/shared/life-record/index.ts";
 
 import { lifeRevisionList } from "./life-revisions.server.ts";
 

@@ -1,17 +1,17 @@
-import type { ReadHomeLive as server0 } from "#/features/read-catalog/api/read-home.server.ts";
-import type { ReadHome as service0 } from "#/features/read-catalog/api/read-home.ts";
-import type { ReadPeopleLive as server1 } from "#/features/read-catalog/api/read-people.server.ts";
-import type { ReadPeople as service1 } from "#/features/read-catalog/api/read-people.ts";
-import type { ReadPersonLive as server2 } from "#/features/read-catalog/api/read-person.server.ts";
-import type { ReadPerson as service2 } from "#/features/read-catalog/api/read-person.ts";
-import type { ReadSongLive as server3 } from "#/features/read-catalog/api/read-song.server.ts";
-import type { ReadSong as service3 } from "#/features/read-catalog/api/read-song.ts";
-import type { ReadSongsLive as server4 } from "#/features/read-catalog/api/read-songs.server.ts";
-import type { ReadSongs as service4 } from "#/features/read-catalog/api/read-songs.ts";
-import type { ReadVideoLive as server5 } from "#/features/read-catalog/api/read-video.server.ts";
-import type { ReadVideo as service5 } from "#/features/read-catalog/api/read-video.ts";
-import type { ReadVideosLive as server6 } from "#/features/read-catalog/api/read-videos.server.ts";
-import type { ReadVideos as service6 } from "#/features/read-catalog/api/read-videos.ts";
+import type { ReadHomeLive as server0 } from "#/shared/read-catalog/api/read-home.server.ts";
+import type { ReadHome as service0 } from "#/shared/read-catalog/api/read-home.ts";
+import type { ReadPeopleLive as server1 } from "#/shared/read-catalog/api/read-people.server.ts";
+import type { ReadPeople as service1 } from "#/shared/read-catalog/api/read-people.ts";
+import type { ReadPersonLive as server2 } from "#/shared/read-catalog/api/read-person.server.ts";
+import type { ReadPerson as service2 } from "#/shared/read-catalog/api/read-person.ts";
+import type { ReadSongLive as server3 } from "#/shared/read-catalog/api/read-song.server.ts";
+import type { ReadSong as service3 } from "#/shared/read-catalog/api/read-song.ts";
+import type { ReadSongsLive as server4 } from "#/shared/read-catalog/api/read-songs.server.ts";
+import type { ReadSongs as service4 } from "#/shared/read-catalog/api/read-songs.ts";
+import type { ReadVideoLive as server5 } from "#/shared/read-catalog/api/read-video.server.ts";
+import type { ReadVideo as service5 } from "#/shared/read-catalog/api/read-video.ts";
+import type { ReadVideosLive as server6 } from "#/shared/read-catalog/api/read-videos.server.ts";
+import type { ReadVideos as service6 } from "#/shared/read-catalog/api/read-videos.ts";
 
 import type { app } from "#/app/app.ts";
 

@@ -1,3 +1,3 @@
-import { runJaMeasure } from "#/app/ja-measure-command.ts";
+import { runJaMeasure } from "#/ja-measure-command.ts";
 
 runJaMeasure();

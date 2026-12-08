@@ -1,6 +1,6 @@
 import { Effect, Option } from "effect";
 
-import { setPublic } from "#/entities/entry/index.ts";
+import { setPublic } from "#/shared/entry/index.ts";
 
 import { ciRunOf } from "./ci-run.ts";
 import type { Target } from "./ci-run.ts";

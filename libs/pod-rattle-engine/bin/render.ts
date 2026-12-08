@@ -1,3 +1,3 @@
-import { runRender } from "#/app/render-command.ts";
+import { runRender } from "#/index.ts";
 
 runRender();

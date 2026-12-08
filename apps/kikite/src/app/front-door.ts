@@ -7,15 +7,15 @@ import { browserSpans } from "@r_masseater/masseater-utils/workers-tracing/brows
 import { runner } from "@r_masseater/masseater-utils/workers-tracing/effect";
 import { Effect, Logger, Option } from "effect";
 
+import { CORRECTION_PATH, QUESTION_PATH, RESEARCH_PATH, SUMMARY_PATH } from "#/shared/api/index.ts";
+import { TELEMETRY_SERVICE, TRACES_PATH } from "#/shared/config/index.ts";
 import {
   SessionsDb,
   researched,
   isSessionsPath,
   sessionRoutes,
   sessionsDbOf,
-} from "#/entities/session/index.ts";
-import { CORRECTION_PATH, QUESTION_PATH, RESEARCH_PATH, SUMMARY_PATH } from "#/shared/api/index.ts";
-import { TELEMETRY_SERVICE, TRACES_PATH } from "#/shared/config/index.ts";
+} from "#/shared/session/index.ts";
 
 export type Interviewer = Readonly<{ fetch: (request: Request) => Promise<Response> }>;
 

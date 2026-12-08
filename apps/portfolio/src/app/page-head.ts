@@ -1,11 +1,11 @@
 import { Match } from "effect";
 
-import { collectionHead } from "#/pages/collection/index.ts";
-import { entryHead } from "#/pages/entry/index.ts";
-import { homeHead } from "#/pages/home/index.ts";
-import { projectsHead } from "#/pages/projects/index.ts";
-import { seikinIndexHead } from "#/pages/seikin-index/index.ts";
-import { techniqueHead } from "#/pages/seikin-technique/index.ts";
+import { collectionHead } from "#/features/collection/index.ts";
+import { entryHead } from "#/features/entry/index.ts";
+import { homeHead } from "#/features/home/index.ts";
+import { projectsHead } from "#/features/projects/index.ts";
+import { seikinIndexHead } from "#/features/seikin-index/index.ts";
+import { techniqueHead } from "#/features/seikin-technique/index.ts";
 import { notFoundHead } from "#/shared/lib/index.ts";
 import type { PageHead } from "#/shared/lib/index.ts";
 

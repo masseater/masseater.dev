@@ -3,8 +3,8 @@ import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effec
 import { parseGlsl, parseWgsl, validate, writeWgsl } from "naga-wasm";
 import type { Plugin } from "vite-plus";
 
-import { parseEffect, SCREEN } from "#/entities/dance-effect/index.ts";
-import type { GpuCompute, GpuEffect, GpuPass } from "#/entities/dance-effect/index.ts";
+import { parseEffect, SCREEN } from "#/shared/dance-effect/index.ts";
+import type { GpuCompute, GpuEffect, GpuPass } from "#/shared/dance-effect/index.ts";
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 

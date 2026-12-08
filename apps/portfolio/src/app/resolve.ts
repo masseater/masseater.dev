@@ -1,11 +1,11 @@
 import { Match, Option } from "effect";
 
-import { categoryOf, entryOf } from "#/entities/entry/index.ts";
-import type { Category, Entry } from "#/entities/entry/index.ts";
-import { techniqueOf } from "#/entities/technique/index.ts";
-import type { Technique } from "#/entities/technique/index.ts";
 import { AppRoute } from "#/shared/config/index.ts";
 import type { AppRouteValue, Section } from "#/shared/config/index.ts";
+import { categoryOf, entryOf } from "#/shared/entry/index.ts";
+import type { Category, Entry } from "#/shared/entry/index.ts";
+import { techniqueOf } from "#/shared/technique/index.ts";
+import type { Technique } from "#/shared/technique/index.ts";
 
 /** @stability experimental */
 export type Resolved =

@@ -1,3 +1,3 @@
-import { runRetireWorker } from "#/app/retire-worker-command.ts";
+import { runRetireWorker } from "#/retire-worker-command.ts";
 
 runRetireWorker();

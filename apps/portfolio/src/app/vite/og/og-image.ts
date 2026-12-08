@@ -6,8 +6,8 @@ import type { ReactNode } from "react";
 import type { Plugin } from "vite-plus";
 import { parse } from "yaml";
 
-import { categories, categoryDirectory, entryOgImagePath } from "#/entities/entry/index.server.ts";
 import { site } from "#/shared/config/index.ts";
+import { categories, categoryDirectory, entryOgImagePath } from "#/shared/entry/index.server.ts";
 
 import { cardBackdropElement, cardElement, siteElement } from "./og-card.ts";
 import type { Card, CardArt } from "./og-card.ts";

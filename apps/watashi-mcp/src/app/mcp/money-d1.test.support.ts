@@ -1,9 +1,9 @@
 import { makeD1 } from "@masseater.dev/d1-test";
 import { Effect, Layer } from "effect";
 
-import type { Services } from "#/entities/ledger/index.server.ts";
 import { services } from "#/shared/api/index.server.ts";
 import { Database, databaseOf } from "#/shared/db/index.server.ts";
+import type { Services } from "#/shared/ledger/index.server.ts";
 
 const d1 = makeD1({
   migrations: new URL("../../../drizzle/", import.meta.url).href,

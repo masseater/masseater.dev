@@ -1,17 +1,17 @@
 import { desc, eq } from "drizzle-orm";
 import { Array as Arr, Effect, Option, Order, String as Str, pipe } from "effect";
 
-import { scanAll } from "#/entities/life-record/index.server.ts";
-import { SELF, factStateOf, itemOf, todayJst } from "#/entities/life-record/index.ts";
-import type { Body, Entry } from "#/entities/life-record/index.ts";
-import { loadTraits } from "#/entities/trait/index.server.ts";
-import { GLOBAL, idOf, isActive, supportsOf } from "#/entities/trait/index.ts";
-import type { TraitState } from "#/entities/trait/index.ts";
 import type { TraitInput } from "#/features/build-traits/model/profile-outline.ts";
 import type { Database } from "#/shared/db/index.server.ts";
 import { query } from "#/shared/db/index.server.ts";
 import { memory, NOT_RETRACTED } from "#/shared/db/index.ts";
 import type { StorageFailed } from "#/shared/db/index.ts";
+import { scanAll } from "#/shared/life-record/index.server.ts";
+import { SELF, factStateOf, itemOf, todayJst } from "#/shared/life-record/index.ts";
+import type { Body, Entry } from "#/shared/life-record/index.ts";
+import { loadTraits } from "#/shared/trait/index.server.ts";
+import { GLOBAL, idOf, isActive, supportsOf } from "#/shared/trait/index.ts";
+import type { TraitState } from "#/shared/trait/index.ts";
 
 const RECENT_MEMOS = 40;
 

@@ -1,7 +1,12 @@
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
-import type { Body } from "#/entities/life-record/index.ts";
-import { timeOut } from "#/entities/life-record/index.ts";
+import { InvalidRecord, MemoryNotFound, MemoryRestricted } from "#/shared/api/index.ts";
+import type { StoreFailure } from "#/shared/api/index.ts";
+import type { Database, HistoryEntry } from "#/shared/db/index.server.ts";
+import { listHistory } from "#/shared/db/index.server.ts";
+import type { Memory } from "#/shared/db/index.ts";
+import type { Body } from "#/shared/life-record/index.ts";
+import { timeOut } from "#/shared/life-record/index.ts";
 import {
   findMemory,
   indexItem,
@@ -10,15 +15,10 @@ import {
   reachOf,
   reaches,
   searchMemories,
-} from "#/entities/memory/index.server.ts";
-import type { Reach } from "#/entities/memory/index.server.ts";
-import { DEFAULT_MEMORY_LIMIT } from "#/entities/memory/index.ts";
-import type { MemoryReadValue } from "#/entities/memory/index.ts";
-import { InvalidRecord, MemoryNotFound, MemoryRestricted } from "#/shared/api/index.ts";
-import type { StoreFailure } from "#/shared/api/index.ts";
-import type { Database, HistoryEntry } from "#/shared/db/index.server.ts";
-import { listHistory } from "#/shared/db/index.server.ts";
-import type { Memory } from "#/shared/db/index.ts";
+} from "#/shared/memory/index.server.ts";
+import type { Reach } from "#/shared/memory/index.server.ts";
+import { DEFAULT_MEMORY_LIMIT } from "#/shared/memory/index.ts";
+import type { MemoryReadValue } from "#/shared/memory/index.ts";
 
 type Named = Readonly<{ project: string; name: string }>;
 

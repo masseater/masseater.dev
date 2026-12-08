@@ -8,8 +8,8 @@
     "#/*": "./src/*"
   },
   "exports": {
-    ".": "./src/app/index.ts",
-    "./vite": "./src/app/vite.ts",
+    ".": "./src/index.ts",
+    "./vite": "./src/vite.ts",
     "./panel.css": "./src/panel.css"
   },
   "dependencies": {

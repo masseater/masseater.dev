@@ -7,7 +7,7 @@ export default defineConfig({
     publish: { installSize: "120 MB" },
   },
   pack: {
-    entry: { main: "src/app/main.ts" },
+    entry: { main: "src/main.ts" },
     platform: "node",
     deps: { alwaysBundle: [/./u], onlyBundle: false },
     publint: { strict: true },

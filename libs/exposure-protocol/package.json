@@ -8,11 +8,11 @@
     "#/*": "./src/*"
   },
   "exports": {
-    ".": "./src/entities/exposure-ledger/index.ts",
-    "./claude-requests": "./src/features/request-claude/index.ts",
-    "./public-bucket": "./src/features/declare-public-bucket/index.ts",
-    "./public-repository": "./src/features/declare-public-repository/index.ts",
-    "./service-token": "./src/features/declare-service-token/index.ts"
+    ".": "./src/exposure-ledger/index.ts",
+    "./claude-requests": "./src/request-claude/index.ts",
+    "./public-bucket": "./src/declare-public-bucket/index.ts",
+    "./public-repository": "./src/declare-public-repository/index.ts",
+    "./service-token": "./src/declare-service-token/index.ts"
   },
   "dependencies": {
     "effect": "catalog:stack"

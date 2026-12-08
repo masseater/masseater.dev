@@ -2,10 +2,10 @@ import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages
 import { page, pages } from "@masseater.dev/plover";
 import { Option } from "effect";
 
-import { CreditsPage } from "#/pages/credits/index.ts";
-import { GALLERY_TITLE, GalleryPage } from "#/pages/gallery/index.ts";
-import { MosaicPage } from "#/pages/mosaic/index.ts";
-import { NotFoundPage } from "#/pages/not-found/index.ts";
+import { CreditsPage } from "#/features/credits/index.ts";
+import { GALLERY_TITLE, GalleryPage } from "#/features/gallery/index.ts";
+import { MosaicPage } from "#/features/mosaic/index.ts";
+import { NotFoundPage } from "#/features/not-found/index.ts";
 import { AppRoute, BASE_PATH, PRERENDERED } from "#/shared/config/index.ts";
 
 import { NOT_FOUND_HEAD, creditsHead, galleryHead, mosaicPageHead } from "./head.ts";

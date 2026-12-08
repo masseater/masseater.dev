@@ -1,7 +1,7 @@
 import { Option, Schema } from "effect";
 import { Route } from "effect/ui";
 
-import { songOf } from "#/entities/song/index.ts";
+import { songOf } from "#/shared/song/index.ts";
 
 const SongSlug = Schema.String.check(
   Schema.makeFilter((slug: string) => Option.isSome(songOf(slug)) || `"${slug}" is not a song`),

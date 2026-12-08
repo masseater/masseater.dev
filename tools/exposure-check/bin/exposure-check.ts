@@ -1,3 +1,3 @@
-import { runExposureCheck } from "#/app/exposure-check-command.ts";
+import { runExposureCheck } from "#/exposure-check-command.ts";
 
 runExposureCheck();

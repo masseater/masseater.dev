@@ -28,7 +28,7 @@ const PlayerImage = Containers.Container(
         include: [
           "src/app/player/**",
           "src/features/play-voice/**",
-          "src/entities/outcome/**",
+          "src/shared/outcome/**",
           "src/shared/config/**",
           "*.ts",
           "package.json",

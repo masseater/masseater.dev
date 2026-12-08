@@ -1,10 +1,10 @@
 import { Effect, Match } from "effect";
 
-import { asOwner, asOwnerOrTokenHolder } from "#/entities/api-token/index.server.ts";
-import type { Gate, Principal, Serve } from "#/entities/api-token/index.server.ts";
 import { issueToken, listTokens, revokeToken } from "#/features/issue-tokens/index.server.ts";
 import { importMemos } from "#/features/manage-memory/index.server.ts";
 import { offset, upload } from "#/features/store-conversations/index.server.ts";
+import { asOwner, asOwnerOrTokenHolder } from "#/shared/api-token/index.server.ts";
+import type { Gate, Principal, Serve } from "#/shared/api-token/index.server.ts";
 import { methodNotAllowed, storageFailed } from "#/shared/api/index.ts";
 
 import type { WatashiServices } from "./layer.server.ts";

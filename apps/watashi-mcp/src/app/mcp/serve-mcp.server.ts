@@ -3,8 +3,8 @@ import { meteredMcpHandler, readOnlyTools } from "@masseater.dev/mcp-tool-call";
 import { MCP_READ_SCOPE } from "@masseater.dev/watashi-protocol";
 import { Effect, Option } from "effect";
 
-import { apiTokenOf, asTokenHolder } from "#/entities/api-token/index.server.ts";
-import type { Gate } from "#/entities/api-token/index.server.ts";
+import { apiTokenOf, asTokenHolder } from "#/shared/api-token/index.server.ts";
+import type { Gate } from "#/shared/api-token/index.server.ts";
 import { createAuth } from "#/shared/auth/index.server.ts";
 import { MCP_URL } from "#/shared/config/index.ts";
 

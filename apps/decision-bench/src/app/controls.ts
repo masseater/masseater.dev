@@ -1,8 +1,8 @@
 import { Option, pipe } from "effect";
 
-import type { Hover, SeriesControls } from "#/entities/benchmark/index.ts";
+import type { Hover, SeriesControls } from "#/shared/benchmark/index.ts";
 import type { AppRouteType } from "#/shared/config/index.ts";
-import type { PageControls } from "#/widgets/page-shell/index.ts";
+import type { PageControls } from "#/shared/page-shell/index.ts";
 
 import { AppMessage, hiddenOf, sortOf } from "./model.ts";
 import type { AppMsg, AppState } from "./model.ts";

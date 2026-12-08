@@ -1,6 +1,6 @@
 import { expect, test } from "vite-plus/test";
 
-import { Sort } from "#/features/sort-table/index.ts";
+import { Sort } from "#/shared/sort-table/index.ts";
 
 import { hiddenOf, sortOf, sortedBy, toggledSeries } from "./model.ts";
 
