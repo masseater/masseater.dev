@@ -206,6 +206,32 @@ const pushesOf = (server: FakeWatashi): readonly string[] =>
     Arr.map((request) => request.authorization),
   );
 
+const STORED = { "mcp-access-client-id": "stored.access", "mcp-access-client-secret": "stored" };
+
+const CLOUDFLARE: Env = { CLOUDFLARE_ACCOUNT_ID: "account", CLOUDFLARE_API_TOKEN: "cloudflare" };
+
+const servicePushesOf = (server: FakeWatashi): readonly string[] =>
+  pipe(
+    server.requests(),
+    Arr.filter((request) => request.method === "PUT"),
+    Arr.map((request) => request.client),
+  );
+
+const usesStoredToken = Effect.gen(function* stored() {
+  const test = { ...(yield* setup), server: fakeWatashi(STORED) };
+  yield* append(test, lineOf("1"));
+  yield* stop(test, { ...WITHOUT_SERVICE, ...CLOUDFLARE });
+
+  expect(servicePushesOf(test.server)).toStrictEqual(["stored.access:stored"]);
+  expect(
+    pipe(
+      test.server.requests(),
+      Arr.filter((request) => Str.includes("/r2/buckets/")(request.path)),
+      Arr.map((request) => request.authorization),
+    ),
+  ).toStrictEqual(["Bearer cloudflare", "Bearer cloudflare"]);
+}).pipe(Effect.scoped);
+
 const usesLogin = Effect.gen(function* login() {
   const test = yield* setup;
   yield* loggedIn(test);
@@ -239,4 +265,9 @@ layer(nodeServices)("hook stop sends what grew", (it) => {
   it.effect("does nothing without a login", () => needsLogin);
 
   it.effect("sends with the login's access token without a service token", () => usesLogin);
+
+  it.effect(
+    "reads the service token from the agent bucket when only Cloudflare is configured",
+    () => usesStoredToken,
+  );
 });
