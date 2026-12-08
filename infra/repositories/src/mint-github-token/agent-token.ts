@@ -1,8 +1,9 @@
 import { Option, Schema } from "effect";
 
-const AGENT_MODES = ["read", "write"] as const;
+import { PERMISSION_LEVELS } from "#/credential/index.ts";
+import type { PermissionLevel } from "#/credential/index.ts";
 
-export type AgentMode = (typeof AGENT_MODES)[number];
+export type AgentMode = PermissionLevel;
 
 export const AGENT_PERMISSIONS = {
   read: { contents: "read", pull_requests: "read", metadata: "read" },
@@ -15,7 +16,7 @@ const RepositoryPattern = Schema.isPattern(REPOSITORY_NAME);
 
 export const AgentRequest = Schema.Struct({
   repository: Schema.NonEmptyString.check(RepositoryPattern),
-  mode: Schema.Literals(AGENT_MODES),
+  mode: Schema.Literals(PERMISSION_LEVELS),
 });
 
 export type AgentTokenRequest = typeof AgentRequest.Type;

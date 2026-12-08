@@ -16,7 +16,12 @@ import {
   readApp,
   OWNER,
 } from "#/credential/index.ts";
-import type { GitHubGrant, GitHubAppEnv, GitHubAppFailed } from "#/credential/index.ts";
+import type {
+  AppStoreEnv,
+  GitHubGrant,
+  GitHubAppEnv,
+  GitHubAppFailed,
+} from "#/credential/index.ts";
 import { plainSecret } from "#/plain-secret.ts";
 
 import {
@@ -30,8 +35,6 @@ import type { AgentToken, AgentTokenRequest } from "./agent-token.ts";
 import { installationCredentials, isSourceRepository } from "./installation-repository.ts";
 
 export type MintInput = Readonly<{ env: GitHubAppEnv; grant: GitHubGrant }>;
-
-type AppStoreEnv = Parameters<typeof readApp>[number];
 
 const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
 
