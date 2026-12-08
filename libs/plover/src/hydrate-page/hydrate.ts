@@ -21,7 +21,7 @@ export const hydrate = <Shown extends Readonly<{ _tag: string }>>(
 ): Effect.Effect<never, StartFailure> => {
   const { routes, published = false } = definition;
   return pipe(
-    Layer.merge(hydrated(definition), prefetchHits),
+    Layer.mergeAll(hydrated(definition), prefetchHits),
     Layer.provide(registryLayer),
     Layer.provide(remoteLayer),
     Layer.provide(routerOf(routes, base, published)),

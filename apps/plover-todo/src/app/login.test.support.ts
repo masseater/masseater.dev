@@ -35,9 +35,11 @@ const TEXT_FILE = /Text: (?<file>\S+)/u;
 
 const LINK = /https?:\/\/\S+\/_auth\/magic-link\/verify\S+/u;
 
-type Chunk = Readonly<{ toString: () => string }>;
+/** @internal */
+export type Chunk = Readonly<{ toString: () => string }>;
 
-interface Stdout {
+/** @internal */
+export interface Stdout {
   readonly on: (event: "data", listener: (chunk: Chunk) => void) => unknown;
 }
 
@@ -232,8 +234,8 @@ export const signedOutWithPasskey = (page: Page, url: URL): Effect.Effect<string
   });
 
 /** @internal */
-export const signedInByPasskey = (page: Page, url: URL): Effect.Effect<number> =>
+export const signedInByPasskey = (page: Page, url: URL): Effect.Effect<string> =>
   pressed(page, "passkey").pipe(
-    Effect.andThen(Effect.promise(() => page.waitForURL(url.href))),
-    Effect.andThen(todosShown(page)),
+    Effect.andThen(Effect.promise(() => page.waitForURL(new URL("/account", url).href))),
+    Effect.andThen(Effect.sync(() => page.url())),
   );

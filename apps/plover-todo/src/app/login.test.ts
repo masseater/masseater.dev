@@ -24,7 +24,7 @@ test("a private app sends people to its sign-in page and signs them in by email 
 
     expect({ byLink, signedOut, byPasskey }).toStrictEqual({
       byLink: { redirected: new URL("/sign-in?next=%2F", signed.url).href, todos: 1 },
-      signedOut: new URL("/sign-in?next=%2F", signed.url).href,
-      byPasskey: 1,
+      signedOut: new URL("/sign-in?next=%2Faccount", signed.url).href,
+      byPasskey: new URL("/account", signed.url).href,
     });
   }).pipe(Effect.scoped, Effect.provide(nodeServices), Effect.runPromise));

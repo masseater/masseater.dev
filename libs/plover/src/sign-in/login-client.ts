@@ -1,12 +1,11 @@
 import { passkeyClient } from "@better-auth/passkey/client";
 import { createAuthClient } from "better-auth/client";
 import { magicLinkClient } from "better-auth/client/plugins";
-import { Effect, Option, String as Str, pipe } from "effect";
+import { Effect, Option } from "effect";
 
 import { authPath } from "#/config/index.ts";
+import { nextPath } from "#/next-path.ts";
 import { base } from "#/remotes/index.ts";
-
-const NEXT = "next";
 
 type Failure = Readonly<{ status: number }> | null;
 
@@ -25,17 +24,6 @@ const clientOf = (): LoginClient =>
     plugins: plugins(),
   });
 
-const isLocalPath = (path: string): boolean =>
-  Str.startsWith("/")(path) && !Str.startsWith("//")(path) && !Str.startsWith("/\\")(path);
-
-/** @internal */
-export const nextPath = (search: string): string =>
-  pipe(
-    Option.fromNullishOr(new URLSearchParams(search).get(NEXT)),
-    Option.filter(isLocalPath),
-    Option.getOrElse(() => base),
-  );
-
 const succeeded = ({ error }: Readonly<{ error: Failure }>): Effect.Effect<void, "failed"> =>
   Option.match(Option.fromNullishOr(error), {
     onNone: () => Effect.void,
@@ -51,8 +39,8 @@ const called = (
     Effect.withSpan(name),
   );
 
-const goNext = Effect.sync(() => {
-  globalThis.location.assign(nextPath(globalThis.location.search));
+const reloaded = Effect.sync(() => {
+  globalThis.location.reload();
 });
 
 /** @internal */
@@ -70,7 +58,7 @@ export const sendLink = (email: string): Effect.Effect<void, "failed"> =>
 export const signInWithPasskey: Effect.Effect<void, "failed"> = called(
   () => clientOf().signIn.passkey(),
   "plover.login.passkey",
-).pipe(Effect.andThen(goNext));
+).pipe(Effect.andThen(reloaded));
 
 /** @internal */
 export const addPasskey: Effect.Effect<void, "failed"> = called(
@@ -82,10 +70,4 @@ export const addPasskey: Effect.Effect<void, "failed"> = called(
 export const signOut: Effect.Effect<void, "failed"> = called(
   () => clientOf().signOut(),
   "plover.login.sign-out",
-).pipe(
-  Effect.andThen(
-    Effect.sync(() => {
-      globalThis.location.assign(base);
-    }),
-  ),
-);
+).pipe(Effect.andThen(reloaded));

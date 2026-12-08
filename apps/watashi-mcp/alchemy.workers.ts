@@ -7,7 +7,7 @@ import { Effect } from "effect";
 import { PREFIX } from "./src/shared/config/app-name.ts";
 import { SITE_HOST, TRAIT_CRON } from "./src/shared/config/index.ts";
 
-type Storage = Readonly<{ DB: D1.Database; CONVERSATIONS: R2.Bucket }>;
+export type Storage = Readonly<{ DB: D1.Database; CONVERSATIONS: R2.Bucket }>;
 
 export const backgroundWorkers = Effect.fn("backgroundWorkers")(function* backgroundWorkers({
   DB,

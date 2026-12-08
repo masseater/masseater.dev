@@ -20,7 +20,8 @@ const REJECTED = 422;
 const SUCCESS = 200;
 const REDIRECTION = 300;
 
-type Service<Self, Failure> = RemoteService<Self, unknown, Failure>;
+/** @internal */
+export type Service<Self, Failure> = RemoteService<Self, unknown, Failure>;
 
 type Answer = HttpClientResponse.HttpClientResponse;
 

@@ -3,7 +3,7 @@ import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
 
 import { RunLogin } from "./login-commands.ts";
-import { LoginLanguage, LinkMessage, LoginModel } from "./login-message.ts";
+import { LoginLanguage, LinkMessage, LoginModel, settled } from "./login-message.ts";
 import { textOf } from "./login-text.ts";
 
 const MagicLinkLoginNoDeps = Html.component({
@@ -16,8 +16,8 @@ const MagicLinkLoginNoDeps = Html.component({
   update: {
     SubmittedEmail: (step, { email }) =>
       step.evolve({ status: "pending" }).run(RunLogin.make({ action: "link", email })),
-    Succeeded: (step) => step.evolve({ status: "done" }),
-    Failed: (step) => step.evolve({ status: "failed" }),
+    Succeeded: settled("done"),
+    Failed: settled("failed"),
   },
   view: (html, model) => {
     const text = textOf(html.props.lang);

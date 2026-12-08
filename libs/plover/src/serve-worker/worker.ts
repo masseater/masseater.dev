@@ -10,8 +10,7 @@ import type { PloverWorker } from "./declaration.ts";
 import { frameworkLayer } from "./framework-layer.ts";
 import { loginRoutes } from "./login-routes.ts";
 import { pagesLayer } from "./pages.ts";
-import { privateGuarded } from "./private-guard.ts";
-import type { Fetch } from "./private-guard.ts";
+import { loginGuarded } from "./private-guard.ts";
 
 /** @stability experimental */
 export type ServerProvides<LayerError> = Layer.Layer<Needs, LayerError>;
@@ -53,12 +52,7 @@ const isPrivate = pipe(
   Arr.some((app) => app.visibility === "private"),
 );
 
-const guarded = (fetch: Fetch): Fetch => {
-  if (isPrivate) {
-    return privateGuarded(loginPage)(fetch);
-  }
-  return fetch;
-};
+const guarded = loginGuarded(loginPage, isPrivate);
 
 const workerFrom = <LayerError, HttpError>({
   layer,

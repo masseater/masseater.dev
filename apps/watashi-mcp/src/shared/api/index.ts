@@ -1,13 +1,11 @@
 export {
   BAD_REQUEST,
-  NOT_FOUND,
   json,
   withStatus,
   methodNotAllowed,
   storageFailed,
   CONFLICT,
   TOO_LARGE,
-  FORBIDDEN,
   UNAUTHORIZED,
 } from "./http-json.ts";
 export type { StoreFailure, ToolFailure } from "./tool-failure.ts";

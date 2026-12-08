@@ -34,3 +34,12 @@ export const ButtonAction = Schema.Literals(["passkey", "add-passkey", "sign-out
 
 /** @internal */
 export const Action = Schema.Literals(["link", ...ButtonAction.literals]);
+
+/** @internal */
+export type Settled = Readonly<{ status: "done" | "failed" }>;
+
+/** @internal */
+export const settled =
+  (status: Settled["status"]) =>
+  <Next>(step: Readonly<{ evolve: (patch: Settled) => Next }>): Next =>
+    step.evolve({ status });

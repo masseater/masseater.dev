@@ -3,7 +3,13 @@ import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
 
 import { RunLogin } from "./login-commands.ts";
-import { ButtonAction, LoginLanguage, ButtonMessage, LoginModel } from "./login-message.ts";
+import {
+  ButtonAction,
+  LoginLanguage,
+  ButtonMessage,
+  LoginModel,
+  settled,
+} from "./login-message.ts";
 import { textOf } from "./login-text.ts";
 
 const LoginButtonNoDeps = Html.component({
@@ -18,8 +24,8 @@ const LoginButtonNoDeps = Html.component({
       step
         .evolve({ status: "pending" })
         .run(RunLogin.make({ action: step.props.action, email: "" })),
-    Succeeded: (step) => step.evolve({ status: "done" }),
-    Failed: (step) => step.evolve({ status: "failed" }),
+    Succeeded: settled("done"),
+    Failed: settled("failed"),
   },
   view: (html, model) => {
     const text = textOf(html.props.lang);

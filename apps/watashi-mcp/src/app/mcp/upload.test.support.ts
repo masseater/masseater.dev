@@ -62,7 +62,6 @@ const testLayer: Layer.Layer<WatashiServices> = Layer.mergeAll(
 
 const SERVICE: Principal = { via: "service" };
 
-/** Access の検証の代わりに、このヘッダーがあれば Service Token で通ったものとして扱う。 */
 export const SIGNED_IN = "x-test-principal";
 
 const signedIn = (request: Request): Option.Option<Principal> =>

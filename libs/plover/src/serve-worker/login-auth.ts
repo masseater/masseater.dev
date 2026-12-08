@@ -93,7 +93,8 @@ const sendLink =
       Effect.runPromise,
     );
 
-interface LoginOptions {
+/** @internal */
+export interface LoginOptions {
   [option: string]: unknown;
   baseURL: string;
   basePath: string;
