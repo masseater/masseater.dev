@@ -54,10 +54,8 @@ export const agentCredentials = Effect.fn("agentCredentials")(function* agentCre
       },
       {
         effect: "allow",
-        permissionGroups: ["Workers R2 Storage Bucket Item Read"],
-        resources: {
-          [`com.cloudflare.edge.r2.bucket.${accountId}_default_${AGENT_CREDENTIALS_BUCKET}`]: "*",
-        },
+        permissionGroups: ["Workers R2 Storage Read"],
+        resources: { [`com.cloudflare.api.account.${accountId}`]: "*" },
       },
     ],
   });
