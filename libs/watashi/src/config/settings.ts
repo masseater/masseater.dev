@@ -7,10 +7,14 @@ import type { Option, Redacted } from "effect";
 export type ServiceToken = Readonly<{ id: string; secret: Redacted.Redacted }>;
 
 /** @internal */
+export type AgentStore = Readonly<{ accountId: string; apiToken: Redacted.Redacted }>;
+
+/** @internal */
 export type Settings = Readonly<{
   url: string;
   home: string;
   service: Option.Option<ServiceToken>;
+  agentStore: Option.Option<AgentStore>;
   send: boolean;
   source: ConversationSource;
   remoteSession: string;
@@ -45,11 +49,17 @@ const service = Config.all({
   secret: Config.Redacted("MCP_ACCESS_CLIENT_SECRET"),
 }).pipe(Config.option);
 
+const agentStore = Config.all({
+  accountId: Config.String("CLOUDFLARE_ACCOUNT_ID"),
+  apiToken: Config.Redacted("CLOUDFLARE_API_TOKEN"),
+}).pipe(Config.option);
+
 /** @internal */
 export const settings: Config.Config<Settings> = Config.all({
   url,
   home,
   service,
+  agentStore,
   send: Config.Boolean("WATASHI_SEND_CONVERSATIONS").pipe(Config.withDefault(false)),
   source: Config.String("CLAUDE_CODE_REMOTE").pipe(Config.withDefault(""), Config.map(sourceOf)),
   remoteSession: Config.String("CLAUDE_CODE_REMOTE_SESSION_ID").pipe(Config.withDefault("")),

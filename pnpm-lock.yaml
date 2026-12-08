@@ -2429,6 +2429,9 @@ importers:
       '@masseater.dev/effect-ui':
         specifier: workspace:*
         version: link:../../libs/effect-ui
+      '@masseater.dev/exposure-protocol':
+        specifier: workspace:*
+        version: link:../../libs/exposure-protocol
       '@masseater.dev/og-card':
         specifier: workspace:*
         version: link:../../libs/og-card
@@ -3347,6 +3350,9 @@ importers:
       '@effect/vitest':
         specifier: 'catalog:'
         version: 4.2.1(effect@4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940))(vitest@5.1.2)
+      '@masseater.dev/exposure-protocol':
+        specifier: workspace:*
+        version: link:../exposure-protocol
       '@masseater.dev/watashi-protocol':
         specifier: workspace:*
         version: link:../watashi-protocol

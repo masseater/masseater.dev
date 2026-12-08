@@ -1,0 +1,68 @@
+import { Access, ApiToken, CloudflareEnvironment, R2 } from "@alchemy.run/cloudflare";
+import {
+  AGENT_CREDENTIALS_BUCKET,
+  MCP_ACCESS_CLIENT_ID_KEY,
+  MCP_ACCESS_CLIENT_SECRET_KEY,
+} from "@masseater.dev/exposure-protocol/service-token";
+import { RemovalPolicy } from "alchemy";
+import { map, mapEffect } from "alchemy/Output";
+import type { Output } from "alchemy/Output";
+import { Effect, Option, Redacted } from "effect";
+
+import { BucketObject } from "./bucket-object.ts";
+
+const WORKERS_AI_TOKEN_KEY = "workers-ai-token";
+
+const MCP_PORTAL_STACK = { stack: "mcp-portal", stage: "prod" } as const;
+
+const issued = (secret: Redacted.Redacted | undefined): Effect.Effect<Redacted.Redacted> =>
+  Effect.fromOption(Option.fromNullishOr(secret)).pipe(Effect.orDie);
+
+const mcpServiceToken = Effect.fn("mcpServiceToken")(function* mcpServiceToken(
+  bucketName: Output<string>,
+) {
+  const token = yield* Access.ServiceToken.ref("McpServiceToken", MCP_PORTAL_STACK);
+  yield* BucketObject("McpAccessClientId", {
+    bucketName,
+    key: MCP_ACCESS_CLIENT_ID_KEY,
+    value: token.clientId.pipe(map((clientId) => Redacted.make(clientId))),
+  });
+  yield* BucketObject("McpAccessClientSecret", {
+    bucketName,
+    key: MCP_ACCESS_CLIENT_SECRET_KEY,
+    value: token.clientSecret.pipe(mapEffect(issued)),
+  });
+});
+
+export const agentCredentials = Effect.fn("agentCredentials")(function* agentCredentials(
+  appName: string,
+) {
+  const { accountId } = yield* yield* CloudflareEnvironment;
+  const credentials = yield* R2.Bucket("AgentCredentials", {
+    name: AGENT_CREDENTIALS_BUCKET,
+  }).pipe(RemovalPolicy.protect());
+  const token = yield* ApiToken.AccountApiToken("WorkersAiCaller", {
+    name: `${appName}-workers-ai-caller`,
+    accountId,
+    policies: [
+      {
+        effect: "allow",
+        permissionGroups: ["Workers AI Read", "Workers AI Write", "AI Gateway Run"],
+        resources: { [`com.cloudflare.api.account.${accountId}`]: "*" },
+      },
+      {
+        effect: "allow",
+        permissionGroups: ["Workers R2 Storage Bucket Item Read"],
+        resources: {
+          [`com.cloudflare.edge.r2.bucket.${accountId}_default_${AGENT_CREDENTIALS_BUCKET}`]: "*",
+        },
+      },
+    ],
+  });
+  yield* BucketObject("WorkersAiToken", {
+    bucketName: credentials.bucketName,
+    key: WORKERS_AI_TOKEN_KEY,
+    value: token.value,
+  });
+  yield* mcpServiceToken(credentials.bucketName);
+});
