@@ -109,6 +109,7 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [grantKeyOf("ecosystems")]: "deploy",
   [grantKeyOf("mirucord")]: "deploy",
   [grantKeyOf("msa")]: "deploy",
+  [grantKeyOf("yohaku", "production")]: "access",
 };
 
 /** @msch github-permission-level */
