@@ -1,6 +1,6 @@
 @import "@masseater.dev/effect-ui/site.css";
 
-@source "../";
+@source "./";
 
 :root {
   --series-1: #2a78d6;

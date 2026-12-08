@@ -54,7 +54,7 @@ const CM9_TIME = 16;
 const PROBE_PATH = "/probe.ts";
 
 /** @hime5 rpp-kit-demo.song-types.test.model-directory */
-const MODEL_DIRECTORY = "/src/song/model/";
+const MODEL_DIRECTORY = "/src/song/";
 
 /** @hime5 rpp-kit-demo.song-types.test.probe */
 const PROBE = pipe(

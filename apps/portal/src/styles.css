@@ -6,7 +6,7 @@
 @import "@r_masseater/react-ui/theme.css";
 @import "@masseater.dev/effect-ui/sources.css";
 
-@source "../";
+@source "./";
 
 @theme {
   --spacing-sidebar: 16rem;

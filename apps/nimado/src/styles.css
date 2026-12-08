@@ -1,5 +1,5 @@
 @import "@masseater.dev/effect-ui/site.css";
-@source "../";
+@source "./";
 
 :root {
   --youtube-lead: oklch(0.577 0.245 27.325);

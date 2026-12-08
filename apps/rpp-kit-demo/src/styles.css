@@ -1,5 +1,5 @@
 @import "@masseater.dev/effect-ui/site.css";
-@source "../";
+@source "./";
 
 :root {
   --background: oklch(0.985 0.002 247.839);
