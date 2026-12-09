@@ -1,7 +1,7 @@
 import { Array as Arr, Option, Record as Rec, String as Str, pipe } from "effect";
 
 import { GOAL_PERIOD } from "#/life-record/life-body.ts";
-import type { Aggregate } from "#/life-record/life-body.ts";
+import type { Aggregate, Bucket } from "#/life-record/life-body.ts";
 
 import { monthOf, weekStartOf } from "./life-calendar.ts";
 import { aggregateFor, dailyOf, summarize } from "./life-daily.ts";
