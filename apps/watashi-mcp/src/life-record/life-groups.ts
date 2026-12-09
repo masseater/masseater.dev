@@ -7,7 +7,7 @@ import { monthOf, weekStartOf } from "./life-calendar.ts";
 import { aggregateFor, dailyOf, summarize } from "./life-daily.ts";
 import type { Daily, MetricSpec, StatEvent, Summary } from "./life-daily.ts";
 
-export { BUCKETS, LIFE_BUCKET } from "#/life-record/life-body.ts";
+export { LIFE_BUCKET } from "#/life-record/life-body.ts";
 export type { Bucket } from "#/life-record/life-body.ts";
 
 /** @hime5 watashi-mcp.life-record.life-groups.stats-data */

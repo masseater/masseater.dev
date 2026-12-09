@@ -6,7 +6,7 @@ import type { BodyState } from "./head.ts";
 import { Phys, PhysKinds } from "./phys.ts";
 import type { PhysDrive } from "./phys.ts";
 import type { Layer, PhysicsSpec } from "./spec.ts";
-import { stepsOf } from "./sway.ts";
+import { speedOf, stepsOf } from "./sway.ts";
 import type { Motion } from "./sway.ts";
 
 /** @hime5 utsushimi.physics.pulse-rate */
@@ -17,9 +17,6 @@ const BREATH_LIFT = 7;
 
 /** @hime5 utsushimi.physics.chain-max */
 const CHAIN_MAX = 4;
-
-const speedOf = (previous: Option.Option<number>, now: number, dt: number): number =>
-  Option.match(previous, { onNone: () => ZERO, onSome: (last) => (now - last) / dt });
 
 /** @hime5 utsushimi.physics.phys-input */
 export interface PhysInput {

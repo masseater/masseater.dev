@@ -128,7 +128,7 @@ const instanceTuning = (instance: Instance, strand: number): Tuning => {
   };
 };
 
-const speedOf = (previous: Option.Option<number>, now: number, dt: number): number =>
+export const speedOf = (previous: Option.Option<number>, now: number, dt: number): number =>
   Option.match(previous, { onNone: () => ZERO, onSome: (last) => (now - last) / dt });
 
 export class Hair {
