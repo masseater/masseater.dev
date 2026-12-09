@@ -67,6 +67,8 @@ export const BUCKETS = [
   LIFE_BUCKET.none,
 ] as const;
 
+export type Bucket = (typeof BUCKETS)[number];
+
 /** @hime5 watashi-mcp.life-body.todo-statuses */
 export const TODO_STATUSES = ["open", "done", "canceled"] as const;
 

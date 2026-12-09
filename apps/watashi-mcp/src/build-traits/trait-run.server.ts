@@ -14,7 +14,7 @@ import type { AnalysisRequestValue, AnalysisResultValue } from "#/trait/index.ts
 import { profileAuthorOf } from "./profile-ai.server.ts";
 import type { ProfileModel } from "./profile-ai.server.ts";
 import { buildProfile } from "./profile-build.server.ts";
-import type { ProfileOutcome, ProfileRunOutcome } from "./profile-save.server.ts";
+import type { ProfileRunOutcome } from "./profile-save.server.ts";
 import { buildStep } from "./trait-build.server.ts";
 import type { StepFailure, StepOutcome, StepServices } from "./trait-build.server.ts";
 import { TRAIT_MODEL, missingCallText, readTranscript } from "./trait-pi.ts";

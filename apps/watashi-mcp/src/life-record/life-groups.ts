@@ -1,15 +1,14 @@
 import { Array as Arr, Option, Record as Rec, String as Str, pipe } from "effect";
 
-import { BUCKETS, GOAL_PERIOD, LIFE_BUCKET } from "#/life-record/life-body.ts";
+import { GOAL_PERIOD } from "#/life-record/life-body.ts";
 import type { Aggregate } from "#/life-record/life-body.ts";
 
 import { monthOf, weekStartOf } from "./life-calendar.ts";
 import { aggregateFor, dailyOf, summarize } from "./life-daily.ts";
 import type { Daily, MetricSpec, StatEvent, Summary } from "./life-daily.ts";
 
-export { BUCKETS, LIFE_BUCKET };
-
-export type Bucket = (typeof BUCKETS)[number];
+export { BUCKETS, LIFE_BUCKET } from "#/life-record/life-body.ts";
+export type { Bucket } from "#/life-record/life-body.ts";
 
 /** @hime5 watashi-mcp.life-record.life-groups.stats-data */
 export type StatsData = Readonly<{

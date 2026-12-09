@@ -1,6 +1,6 @@
 import { Option, Result, Schema, pipe } from "effect";
 
-import { LIFE_RECORDS, READ_RECORD, READ_RECORDS, RECORD_SOURCE } from "#/db/index.ts";
+import { READ_RECORDS, RECORD_SOURCE } from "#/db/index.ts";
 import {
   EventKindBody,
   LifeEventBody,
@@ -181,7 +181,7 @@ const ReadLimit = Schema.Int.check(
 /** @hime5 watashi-mcp.life-record.life-input.periods */
 const Periods = Schema.Int.check(Schema.isBetween({ minimum: MIN_ONE, maximum: MAX_PERIODS }));
 
-export { READ_RECORD };
+export { READ_RECORD } from "#/db/index.ts";
 
 /** @hime5 watashi-mcp.life-record.life-input.life-read-input */
 export const LifeReadInput = Schema.Struct({
