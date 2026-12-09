@@ -1,9 +1,12 @@
 import type { Vector3 } from "three";
 
+/** @hime5 tactics-base.spec.kind */
 export type Kind = "billow" | "plume" | "puff";
 
+/** @hime5 tactics-base.spec.shape */
 export type Shape = "ring" | "scatter";
 
+/** @hime5 tactics-base.spec.spec */
 export type Spec = Readonly<{
   shape: Shape;
   count: number;
@@ -13,8 +16,10 @@ export type Spec = Readonly<{
   colour: string;
 }>;
 
+/** @hime5 tactics-base.spec.source */
 export type Source = Readonly<{ kind: Kind; spot: Vector3 }>;
 
+/** @hime5 tactics-base.spec.burst */
 export type Burst = Source & Readonly<{ age: number; salt: number }>;
 
 /** @hime5 tactics-base.spec.tick */

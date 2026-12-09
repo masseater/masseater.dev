@@ -52,6 +52,7 @@ const CLUMP_KINDS = {
   },
 } as const satisfies Readonly<Record<string, SpringKind & { readonly seed: number }>>;
 
+/** @hime5 utsushimi.sway.clump-kind */
 type ClumpKind = SpringKind & { readonly seed: number };
 
 /** @hime5 utsushimi.sway.clump-table */
@@ -86,6 +87,7 @@ const STEP_SECONDS = 0.008;
 /** @hime5 utsushimi.sway.motion */
 const MOTION = { yawReach: 150, rollReach: 420, pitchReach: 260, rollLift: 60 };
 
+/** @hime5 utsushimi.sway.instance */
 interface Instance {
   readonly spring: Spring;
   readonly seed: number;
@@ -95,11 +97,13 @@ interface Instance {
   readonly gain: number;
 }
 
+/** @hime5 utsushimi.sway.global */
 export interface Global {
   readonly spring: Spring;
   readonly seed: number;
 }
 
+/** @hime5 utsushimi.rig.sway.motion */
 export interface Motion {
   readonly headKick: number;
   readonly headLift: number;

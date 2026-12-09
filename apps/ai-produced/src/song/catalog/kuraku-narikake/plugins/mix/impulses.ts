@@ -16,6 +16,7 @@ const PLATE = { low: 300, high: 8500, resonance: 0.7 } as const;
 /** @hime5 ai-produced.impulses.hall-low */
 const HALL_LOW = 220;
 
+/** @hime5 ai-produced.kuraku-narikake.impulses.impulse-samples */
 export type ImpulseSamples = Readonly<Record<string, Float32Array>>;
 
 const tailed = (impulse: Float32Array, frames: number): Float32Array => {

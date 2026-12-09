@@ -4,12 +4,14 @@ import type { Effect } from "effect";
 import { LoggedSchema } from "#/studio/index.ts";
 import type { Logged, Stem } from "#/studio/index.ts";
 
+/** @hime5 fumx-studio.plugin.parts.part-done */
 export interface PartDone {
   readonly key: string;
   readonly stem: Stem;
   readonly logged: readonly Logged[];
 }
 
+/** @hime5 fumx-studio.plugin.parts.part-runner */
 export type PartRunner = (
   keys: readonly string[],
 ) => (done: (part: PartDone) => void) => Effect.Effect<readonly string[]>;
@@ -22,6 +24,7 @@ const owning = <View extends ArrayBufferView>(
       input instanceof view && input.buffer instanceof ArrayBuffer,
   );
 
+/** @hime5 fumx-studio.plugin.parts.stem-schema */
 const StemSchema = Schema.Struct({
   frames: Schema.Finite,
   scale: Schema.Finite,
@@ -29,18 +32,22 @@ const StemSchema = Schema.Struct({
   data: owning(Int16Array),
 });
 
+/** @hime5 fumx-studio.plugin.parts.ready */
 const Ready = Schema.Struct({ ready: Schema.Literal(true) });
 
+/** @hime5 fumx-studio.plugin.parts.rendered */
 const Rendered = Schema.Struct({
   key: Schema.String,
   stem: StemSchema,
   logged: Schema.Array(LoggedSchema),
 });
 
+/** @hime5 fumx-studio.plugin.parts.part-reply-schema */
 export const PartReplySchema = Schema.Union([Ready, Rendered]);
 
 export type PartReply = typeof PartReplySchema.Type;
 
+/** @hime5 fumx-studio.plugin.parts.loaded */
 const Loaded = Schema.Struct({
   song: Schema.String,
   samples: Schema.Record(
@@ -49,6 +56,7 @@ const Loaded = Schema.Struct({
   ),
 });
 
+/** @hime5 fumx-studio.plugin.parts.part-ask-schema */
 export const PartAskSchema = Schema.Union([Loaded, Schema.Struct({ key: Schema.String })]);
 
 export type PartAsk = typeof PartAskSchema.Type;

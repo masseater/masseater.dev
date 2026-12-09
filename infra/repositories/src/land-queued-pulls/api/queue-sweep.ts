@@ -18,8 +18,10 @@ const SINGLE = 1;
 /** @hime5 repositories.queue-sweep.busy-at-once */
 const BUSY_AT_ONCE = 4;
 
+/** @hime5 repositories.queue-sweep.swept */
 export type Swept = Readonly<{ repositoryId: string; outcome: Outcome }>;
 
+/** @hime5 repositories.queue-sweep.sweeping */
 export type Sweeping = Readonly<{ token: string; env: AppStoreEnv }>;
 
 /** @hime5 repositories.queue-sweep.queue-grant */
@@ -47,6 +49,7 @@ const hasQueue = (client: Octokit, repo: string): Effect.Effect<boolean> =>
     Effect.orElseSucceed(() => false),
   );
 
+/** @hime5 repositories.queue-sweep.listed */
 type Listed = Target & Readonly<{ private: boolean }>;
 
 const opted = (client: Octokit, target: Listed): Effect.Effect<boolean> => {

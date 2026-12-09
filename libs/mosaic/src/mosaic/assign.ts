@@ -2,13 +2,16 @@ import { Array, Effect, Function, Option, Order, Random, pipe } from "effect";
 
 import type { Candidates as CandidatesSchema } from "./mosaic.ts";
 
+/** @hime5 mosaic.assign.edge */
 interface Edge {
   readonly cell: number;
   readonly thumbnail: number;
   readonly score: number;
 }
 
+/** @hime5 mosaic.assign.options */
 type Options = readonly (readonly Edge[])[];
+/** @hime5 mosaic.assign.owner */
 type Owner = (cell: number) => Option.Option<number>;
 
 /** @hime5 mosaic.assign.temperature */

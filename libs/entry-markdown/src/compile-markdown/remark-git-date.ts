@@ -10,6 +10,7 @@ const DATE_LINES = /^(?:date|updated):.*\n?/gmu;
 /** @hime5 entry-markdown.remark-git-date.git */
 const git = simpleGit();
 
+/** @hime5 entry-markdown.compile-markdown.remark-git-date.dates */
 export type Dates = Readonly<{ date: string; updated: string }>;
 
 const taggedError = Schema.TaggedError;

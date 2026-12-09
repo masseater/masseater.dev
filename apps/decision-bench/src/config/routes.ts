@@ -1,7 +1,10 @@
 import { Schema } from "effect";
 import { Route } from "effect/ui";
 
-/** @stability experimental */
+/**
+ * @hime5 decision-bench.routes.app-route
+ * @stability experimental
+ */
 export const AppRoute = Route.union({
   Leaderboard: Route.make("/"),
   Task: Route.make("/tasks/:task", { params: { task: Schema.String } }),

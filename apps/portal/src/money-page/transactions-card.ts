@@ -53,6 +53,7 @@ const CURSOR = ["cursor"] as const;
 /** @hime5 portal.transactions-card.income */
 const INCOME = 0;
 
+/** @hime5 portal.money-page.transactions-card.labels */
 type Labels = Readonly<{
   category: (id: string) => string;
   account: (id: string) => string;

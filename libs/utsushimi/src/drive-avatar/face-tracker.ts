@@ -7,10 +7,12 @@ import { CameraError } from "#/drive-avatar/camera-error.ts";
 import type { FaceReading } from "#/drive-avatar/camera.ts";
 import { messageOf } from "#/message.ts";
 
+/** @hime5 utsushimi.face-tracker.face-tracker */
 export interface FaceTracker {
   readonly read: (time: number) => Option.Option<FaceReading>;
 }
 
+/** @hime5 utsushimi.face-tracker.tracker-files */
 export interface TrackerFiles {
   readonly wasm: string;
   readonly model: string;

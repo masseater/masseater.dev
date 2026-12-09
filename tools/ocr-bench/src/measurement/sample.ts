@@ -6,6 +6,7 @@ export const KINDS = ["receipt", "invoice"] as const;
 /** @hime5 ocr-bench.sample.conditions */
 export const CONDITIONS = ["clean", "degraded"] as const;
 
+/** @hime5 ocr-bench.sample.document-schema */
 const DocumentSchema = Schema.Struct({
   id: Schema.String,
   kind: Schema.Literals(KINDS),
@@ -25,6 +26,7 @@ const DocumentSchema = Schema.Struct({
   tilt: Schema.Finite,
 });
 
+/** @hime5 ocr-bench.sample.documents-schema */
 export const DocumentsSchema = DocumentSchema.pipe(Schema.Array, Schema.fromJsonString);
 
 export type Document = typeof DocumentSchema.Type;

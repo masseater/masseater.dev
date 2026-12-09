@@ -10,6 +10,7 @@ import type { ObservationValue } from "#/trait/index.test.support.ts";
 import type { AnalysisRequestValue } from "#/trait/index.ts";
 import { TraitAnalyst } from "#/trait/index.ts";
 
+/** @hime5 watashi-mcp.mcp.trait-build.test.support.respond */
 export type Respond = (request: AnalysisRequestValue) => readonly ObservationValue[];
 
 /** @hime5 watashi-mcp.mcp.trait-build.test.support.settled */

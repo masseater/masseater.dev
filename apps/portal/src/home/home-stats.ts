@@ -12,6 +12,7 @@ import { boundedText, exactWeeks } from "./bounded-count.ts";
 import { missingOf } from "./missing.ts";
 import { weekCount } from "./week-count.ts";
 
+/** @hime5 portal.home.home-stats.stats-data */
 export type StatsData = Readonly<{
   overview: OverviewValue;
   records: readonly LifeItemValue[];
@@ -19,6 +20,7 @@ export type StatsData = Readonly<{
   credentials: readonly CredentialState[];
 }>;
 
+/** @hime5 portal.home.home-stats.home-stats-value */
 export type HomeStatsValue = Readonly<{
   income: number;
   expense: number;

@@ -5,7 +5,10 @@ import { Array as Arr, Effect, Order, pipe } from "effect";
 import { SECRET_RULES } from "#/config/index.ts";
 import { WatashiFailed } from "#/errors.ts";
 
-/** @internal */
+/**
+ * @hime5 watashi.detector.finding
+ * @internal
+ */
 export type Finding = Readonly<{
   ruleId: string;
   secret: string;
@@ -16,7 +19,10 @@ export type Finding = Readonly<{
   endColumn: number;
 }>;
 
-/** @internal */
+/**
+ * @hime5 watashi.detector.detector
+ * @internal
+ */
 export type Detector = (text: string) => Effect.Effect<readonly Finding[], WatashiFailed>;
 
 /** @hime5 watashi.detector.scanned-path */
@@ -32,7 +38,10 @@ const mostSpecificFirst = Order.flip(
 const unavailable = (failure: { readonly message: string }): WatashiFailed =>
   WatashiFailed.make({ reason: "Secrets", message: failure.message });
 
-/** @hime5 watashi.detector.secret-detector @internal */
+/**
+ * @hime5 watashi.detector.secret-detector
+ * @internal
+ */
 export const secretDetector: Effect.Effect<Detector, WatashiFailed> = makeDetector(
   SECRET_RULES,
 ).pipe(

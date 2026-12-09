@@ -4,8 +4,10 @@ import { ONE, ZERO } from "#/consts.ts";
 import { Num } from "#/num.ts";
 import type { Weights } from "#/weights.ts";
 
+/** @hime5 utsushimi.key-weights.base */
 export type Base = readonly (readonly [string, number])[];
 
+/** @hime5 utsushimi.key-weights.axes */
 export interface Axes {
   readonly open: number;
   readonly raw: number;
@@ -24,6 +26,7 @@ const OPEN_PICTURES = new Set(["o20", "o50", "o70", "wide"]);
 
 export const swap = (ratio: number): number => Num.sstep(SWAP.from, SWAP.to, ratio);
 
+/** @hime5 utsushimi.key-weights.span */
 interface Span {
   readonly low: readonly [string, number];
   readonly high: readonly [string, number];

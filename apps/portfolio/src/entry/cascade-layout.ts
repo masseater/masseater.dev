@@ -18,16 +18,22 @@ import {
   stageTops,
 } from "./cascade-frame.ts";
 
+/** @hime5 portfolio.entry.cascade-layout.status */
 export type Status = "running" | "stopped";
 
+/** @hime5 portfolio.entry.cascade-layout.box */
 export type Box = Readonly<{ x: number; y: number; width: number; height: number }>;
 
+/** @hime5 portfolio.entry.cascade-layout.stage-box */
 export type StageBox = Readonly<{ id: string; label: string; box: Box }>;
 
+/** @hime5 portfolio.entry.cascade-layout.service-box */
 export type ServiceBox = Readonly<{ node: CascadeNode; box: Box; status: Status; delay: number }>;
 
+/** @hime5 portfolio.entry.cascade-layout.point */
 export type Point = Readonly<{ x: number; y: number }>;
 
+/** @hime5 portfolio.entry.cascade-layout.edge-shape */
 export type EdgeShape = Readonly<{
   link: CascadeLink;
   path: string;
@@ -90,7 +96,10 @@ export const placement = ({ x, y, width, height }: Box): Readonly<Record<string,
   height: percent(height, FLOW_HEIGHT),
 });
 
-/** @hime5 portfolio.cascade-layout.stage-boxes @stability experimental */
+/**
+ * @hime5 portfolio.cascade-layout.stage-boxes
+ * @stability experimental
+ */
 export const stageBoxes: readonly StageBox[] = pipe(
   stages,
   Arr.zip(stageTops),
@@ -138,6 +147,7 @@ const middle = (from: Point, to: Point): Point => ({
   y: (from.y + to.y) / HALF,
 });
 
+/** @hime5 portfolio.entry.cascade-layout.route */
 type Route = Readonly<{ path: string; label: Point }>;
 
 const straight = (from: Point, to: Point): Route => ({

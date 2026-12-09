@@ -16,6 +16,7 @@ import { Database } from "./client.server.ts";
 import type { Build } from "./client.server.ts";
 import { StorageFailed } from "./storage-failed.ts";
 
+/** @hime5 watashi-mcp.db.storage.write-failure */
 export type WriteFailure = Readonly<{ duplicate: boolean; message: string }>;
 
 /** @hime5 watashi-mcp.storage.server.unique-violation */

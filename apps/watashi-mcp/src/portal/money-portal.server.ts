@@ -6,6 +6,7 @@ import { Effect, Layer, Logger, Match } from "effect";
 import type { Failure, Services } from "#/ledger/index.server.ts";
 import { watashiLayer, MONEY_READ } from "#/mcp/index.server.ts";
 
+/** @hime5 watashi-mcp.portal.money-portal.described */
 type Described = Readonly<{ errorTag: string; text: string }>;
 
 /** @hime5 watashi-mcp.money-portal.server.logger */

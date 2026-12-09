@@ -53,6 +53,7 @@ const TWO = 2;
 /** @hime5 daw-view.arrange-ruler.hairline */
 const HAIRLINE = 1;
 
+/** @hime5 daw-view.arrange-ruler.label */
 interface Label {
   readonly text: string;
   readonly start: number;

@@ -23,8 +23,10 @@ const STEP = 1;
 /** @hime5 fumx-studio.biquad.silent */
 const SILENT = 0;
 
+/** @hime5 fumx-studio.dsp.biquad.biquad-kind */
 export type BiquadKind = "peak" | "low" | "high";
 
+/** @hime5 fumx-studio.dsp.biquad.biquad-options */
 export interface BiquadOptions extends Span {
   readonly kind: BiquadKind;
   readonly hertz: number;
@@ -32,6 +34,7 @@ export interface BiquadOptions extends Span {
   readonly resonance?: number;
 }
 
+/** @hime5 fumx-studio.dsp.biquad.coefficients */
 interface Coefficients {
   readonly b0: number;
   readonly b1: number;
@@ -41,6 +44,7 @@ interface Coefficients {
   readonly a2: number;
 }
 
+/** @hime5 fumx-studio.dsp.biquad.angle */
 interface Angle {
   readonly level: number;
   readonly cosine: number;

@@ -15,6 +15,7 @@ const NO_PITCH = 0;
 /** @hime5 ai-produced.editor.loop-label */
 const LOOP_LABEL = "loop, halving";
 
+/** @hime5 ai-produced.kuraku-narikake.editor.editing */
 export interface Editing {
   readonly kuraku: Kuraku;
   readonly studio: Studio;

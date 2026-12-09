@@ -1,11 +1,14 @@
 import { Option, Predicate, Schema, pipe } from "effect";
 
+/** @hime5 daw-view.live.scope.processor-base */
 export interface ProcessorBase {
   readonly port: MessagePort;
 }
 
+/** @hime5 daw-view.live.scope.processor-class */
 export type ProcessorClass = new () => ProcessorBase;
 
+/** @hime5 daw-view.live.scope.registrar */
 export type Registrar = (name: string, processor: ProcessorClass) => void;
 
 const taggedError = Schema.TaggedError;

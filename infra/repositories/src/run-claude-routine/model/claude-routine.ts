@@ -16,13 +16,16 @@ const ANTHROPIC_VERSION = "2023-06-01";
 /** @hime5 repositories.claude-routine.routine-beta */
 const ROUTINE_BETA = "experimental-cc-routine-2026-04-01";
 
+/** @hime5 repositories.claude-routine.project */
 const Project = Schema.String.check(Schema.isPattern(/^[a-z0-9][a-z0-9-]{0,39}$/u));
 
+/** @hime5 repositories.claude-routine.routine-schema */
 const RoutineSchema = Schema.Struct({
   triggerId: Schema.String.check(Schema.isPattern(/^trig_[0-9A-Za-z]+$/u)),
   token: Schema.String.check(Schema.isPattern(/^sk-ant-oat01-[0-9A-Za-z_-]+$/u)),
 });
 
+/** @hime5 repositories.claude-routine.registration */
 const Registration = Schema.Struct({
   ...RoutineSchema.fields,
   project: Schema.optionalKey(Project),
@@ -30,12 +33,16 @@ const Registration = Schema.Struct({
 
 type Routine = typeof RoutineSchema.Type;
 
+/** @hime5 repositories.claude-routine.routine-json */
 const RoutineJson = Schema.fromJsonString(RoutineSchema);
 
+/** @hime5 repositories.claude-routine.wake-body */
 const WakeBody = Schema.Struct({});
 
+/** @hime5 repositories.claude-routine.fire-outcome */
 export type FireOutcome = "fired" | "missing" | "rejected";
 
+/** @hime5 repositories.claude-routine.claude-routine-rpc */
 export interface ClaudeRoutineRpc extends Rpc.WorkerEntrypointBranded {
   register: (routine: unknown) => Promise<boolean>;
   fire: (project?: string) => Promise<FireOutcome>;

@@ -15,7 +15,10 @@ import type { AppMsg, AppState } from "./model.ts";
 /** @hime5 decision-bench.page.description */
 const DESCRIPTION = "decision model が日本語のタスクをどれだけ正しく判定できるかのリーダーボード";
 
-/** @hime5 decision-bench.page.not-found-head @stability experimental */
+/**
+ * @hime5 decision-bench.page.not-found-head
+ * @stability experimental
+ */
 export const NOT_FOUND_HEAD: PageHead = { title: NOT_FOUND_TITLE, description: DESCRIPTION };
 
 /** @stability experimental */

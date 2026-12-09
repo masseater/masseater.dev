@@ -3,6 +3,7 @@ import { Array as Arr, Match, String as Str, pipe } from "effect";
 /** @hime5 monkey-test.request-rules.read-only-methods */
 const READ_ONLY_METHODS = ["GET", "HEAD", "OPTIONS"] as const;
 
+/** @hime5 monkey-test.request-rules.request-facts */
 export type RequestFacts = Readonly<{
   method: string;
   url: string;
@@ -18,6 +19,7 @@ export const isReadOnly = (method: string): boolean =>
     Arr.some((allowed) => allowed === Str.toUpperCase(method)),
   );
 
+/** @hime5 monkey-test.request-rules.answer */
 export type Answer = "abort" | "fulfill" | "continue";
 
 const leavesOrigin = (request: RequestFacts): boolean =>

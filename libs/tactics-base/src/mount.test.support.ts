@@ -6,8 +6,10 @@ import { mountBase } from "./index.ts";
 
 import styles from "#/styles.css?inline";
 
+/** @hime5 tactics-base.mount.test.support.mounted */
 export type Mounted = Readonly<{ style: HTMLStyleElement; host: HTMLElement; dispose: () => void }>;
 
+/** @hime5 tactics-base.mount.test.support.stand */
 export type Stand = Readonly<{ width: number; height: number; brief: Brief }>;
 
 const attach = ({ width, height, brief }: Stand): Effect.Effect<Mounted> =>
@@ -32,6 +34,7 @@ export const mount = (stand: Stand): Effect.Effect<Mounted, never, Scope.Scope> 
     }),
   );
 
+/** @hime5 tactics-base.mount.test.support.visits */
 export type Visits = Readonly<{ count: () => number }>;
 
 /** @hime5 tactics-base.mount.test.support.link */

@@ -13,7 +13,10 @@ import { MosaicSwitcher } from "#/switch-mosaic/index.ts";
 import { MosaicMessage } from "./mosaic-message.ts";
 import type { MosaicMessageValue } from "./mosaic-message.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 mosaic.mosaic-overlay.overlay-state
+ * @stability experimental
+ */
 export type OverlayState = Readonly<{
   visit: Visit;
   arrived: boolean;

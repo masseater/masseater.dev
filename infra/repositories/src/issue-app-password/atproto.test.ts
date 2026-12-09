@@ -79,6 +79,7 @@ const FAKE_JWT = "eyJhbGciOiJub25lIn0.e30.";
 /** @hime5 repositories.atproto.test.no-content */
 const NO_CONTENT = 204;
 
+/** @hime5 repositories.atproto.test.credentials */
 const Credentials = Schema.Struct({ password: Schema.String });
 
 const session = (submitted: unknown): Response => {

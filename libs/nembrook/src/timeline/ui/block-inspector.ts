@@ -24,6 +24,7 @@ const BACK = -1;
 /** @hime5 nembrook.block-inspector.copy */
 const COPY = { play: "このブロックを聴く", remove: "ブロックを削除" } as const;
 
+/** @hime5 nembrook.timeline.ui.block-inspector.stepper */
 interface Stepper {
   readonly field: Field;
   readonly label: string;
@@ -32,8 +33,10 @@ interface Stepper {
   readonly up: readonly [string, IconNode];
 }
 
+/** @hime5 nembrook.timeline.ui.block-inspector.part */
 type Part = HtmlElement<TimelineMessage, "div">;
 
+/** @hime5 nembrook.timeline.ui.block-inspector.press */
 interface Press {
   readonly id: string;
   readonly field: Field;

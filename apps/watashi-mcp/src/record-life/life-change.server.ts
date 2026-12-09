@@ -3,7 +3,7 @@ import { Array as Arr, Effect, Option, Predicate, Record as Rec, Schema } from "
 import type { StoreFailure } from "#/api/index.ts";
 import type { Database } from "#/db/index.server.ts";
 import { findRevision, nowIso } from "#/db/index.server.ts";
-import { REVISION_OP } from "#/db/index.ts";
+import { LIFE_RECORD, REVISION_OP } from "#/db/index.ts";
 import {
   findRecord,
   vocabularyNotices,
@@ -35,10 +35,13 @@ export type ChangeFailure = Exclude<
 
 type LifeRecordName = LifeEntry["row"]["record"];
 
+/** @hime5 watashi-mcp.record-life.life-change.action */
 type Action = (entry: LifeEntry) => Effect.Effect<ItemResult, ChangeFailure, Database>;
 
+/** @hime5 watashi-mcp.record-life.life-change.check */
 type Check = (entry: LifeEntry) => Effect.Effect<void, ChangeFailure, Database>;
 
+/** @hime5 watashi-mcp.record-life.life-change.merged */
 type Merged = Readonly<{ record: LifeRecordName; body: Body; assumed: readonly string[] }>;
 
 type Steps<Result> = Readonly<{
@@ -70,7 +73,7 @@ const mergedBody = (body: Body, change: ChangeValue): Body =>
 const vocabularyFor =
   (writer: Writer, record: LifeRecordName) =>
   (body: Body): Effect.Effect<readonly Notice[], ChangeFailure, Database> => {
-    if (record === "life_event") {
+    if (record === LIFE_RECORD.lifeEvent) {
       return vocabularyNotices(writer)(body);
     }
     return Effect.succeed<readonly Notice[]>([]);

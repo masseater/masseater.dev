@@ -29,12 +29,14 @@ const HOVER_COLOR = "rgba(255, 255, 255, 0.95)";
 /** @hime5 mosaic.render.draw */
 const DRAW = "source-over";
 
+/** @hime5 mosaic.render.frame */
 export interface Frame extends Source {
   readonly context: CanvasRenderingContext2D;
   readonly now: number;
   readonly accent: string;
 }
 
+/** @hime5 mosaic.render.rect */
 interface Rect {
   readonly left: number;
   readonly top: number;

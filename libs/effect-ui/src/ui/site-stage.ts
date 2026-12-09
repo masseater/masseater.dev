@@ -12,7 +12,10 @@ import { PortfolioHeader } from "./portfolio-header.ts";
 /** @hime5 effect-ui.site-stage.pointer-follower */
 const POINTER_FOLLOWER = FollowViewportPointer();
 
-/** @hime5 effect-ui.site-stage.stage-sources @stability experimental */
+/**
+ * @hime5 effect-ui.site-stage.stage-sources
+ * @stability experimental
+ */
 export const STAGE_SOURCES = { style: [BACKDROP_STYLE_HASH] } as const satisfies PageSources;
 
 const stageOf = <Msg>(

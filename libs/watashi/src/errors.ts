@@ -13,7 +13,10 @@ export class WatashiFailed extends taggedError<WatashiFailed, { readonly brand: 
   { identifier: "WatashiFailed" },
 ) {}
 
-/** @internal */
+/**
+ * @hime5 watashi.errors.json-error
+ * @internal
+ */
 export type JsonError =
   | WatashiFailed
   | HttpClientError.HttpClientError

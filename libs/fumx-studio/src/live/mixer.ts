@@ -24,8 +24,10 @@ const ONE = 1;
 /** @hime5 fumx-studio.mixer.step */
 const STEP = ONE / (SLEW_SECONDS * SAMPLE_RATE);
 
+/** @hime5 fumx-studio.live.mixer.mastering */
 export type Mastering = (channel: Float32Array, at: readonly [number, number]) => void;
 
+/** @hime5 fumx-studio.live.mixer.mixing */
 export interface Mixing {
   readonly tape: TapeSource;
   readonly sampleRate: number;
@@ -34,6 +36,7 @@ export interface Mixing {
   readonly master: Mastering;
 }
 
+/** @hime5 fumx-studio.live.mixer.channels */
 interface Channels {
   readonly tape: TapeSource;
   readonly targets: Targets;
@@ -104,6 +107,7 @@ const mixPlayerOf = ({ tape, sampleRate, frames, tracks, master }: Mixing): MixP
   });
 };
 
+/** @hime5 fumx-studio.live.mixer.shape */
 export interface Shape {
   readonly frames: number;
   readonly tracks: number;

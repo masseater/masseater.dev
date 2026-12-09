@@ -12,6 +12,7 @@ import type { Toggle } from "#/toggle.ts";
 import { Canvas } from "./canvas.ts";
 import { Painter } from "./painter.ts";
 
+/** @hime5 utsushimi.puppet.puppet-setup */
 export interface PuppetSetup {
   readonly avatar: Avatar;
   readonly renderer: Readonly<Renderer>;

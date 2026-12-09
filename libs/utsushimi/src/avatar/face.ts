@@ -22,6 +22,7 @@ const FACE = {
   micOpen: 0.3,
 };
 
+/** @hime5 utsushimi.face.face-input */
 export interface FaceInput {
   readonly ex: Readonly<ExValues>;
   readonly tune: Tune;

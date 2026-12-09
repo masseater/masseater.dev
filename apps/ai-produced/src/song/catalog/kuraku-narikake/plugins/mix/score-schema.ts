@@ -1,14 +1,18 @@
 import { AtSchema } from "@masseater.dev/fumx-studio/studio";
 import { Schema } from "effect";
 
+/** @hime5 ai-produced.kuraku-narikake.score-schema.text */
 const Text = Schema.String;
 const maybe = Schema.optionalKey;
+/** @hime5 ai-produced.kuraku-narikake.score-schema.times */
 const Times = Schema.Array(Schema.Finite);
+/** @hime5 ai-produced.kuraku-narikake.score-schema.loop-part */
 const LoopPart = Schema.Struct({ steps: Schema.Finite, count: Schema.Finite });
 
 /** @hime5 ai-produced.score-schema.timed */
 const Timed = { at: AtSchema, seconds: Schema.Finite };
 
+/** @hime5 ai-produced.kuraku-narikake.score-schema.edit-schema */
 const EditSchema = Schema.Union([
   Schema.Struct({ kind: Schema.Literal("mute"), ...Timed }),
   Schema.Struct({ kind: Schema.Literal("reverse"), ...Timed }),
@@ -29,6 +33,7 @@ const EditSchema = Schema.Union([
 
 export type CueEdit = typeof EditSchema.Type;
 
+/** @hime5 ai-produced.kuraku-narikake.score-schema.cues-schema */
 export const CuesSchema = Schema.Struct({
   kicks: Times,
   snares: Times,
@@ -38,12 +43,14 @@ export const CuesSchema = Schema.Struct({
   roots: Times,
 });
 
+/** @hime5 ai-produced.kuraku-narikake.score-schema.point-schema */
 const PointSchema = Schema.Struct({
   at: AtSchema,
   shift: maybe(Schema.Finite),
   value: Schema.Finite,
 });
 
+/** @hime5 ai-produced.kuraku-narikake.score-schema.automation-schema */
 export const AutomationSchema = Schema.Struct({
   drumLowPass: Schema.Array(PointSchema),
   drumHighPass: Schema.Array(PointSchema),
@@ -57,10 +64,19 @@ export type Automation = typeof AutomationSchema.Type;
 
 export type CurveName = keyof Automation;
 
-const RoleSchema = Schema.Literals(["main", "plate", "delay", "museum", "direct", "top"]);
+/** @hime5 ai-produced.kuraku-narikake.score-schema.role-schema */
+export const RoleSchema = Schema.Enum({
+  main: "main",
+  plate: "plate",
+  delay: "delay",
+  museum: "museum",
+  direct: "direct",
+  top: "top",
+} as const);
 
 export type Role = typeof RoleSchema.Type;
 
+/** @hime5 ai-produced.kuraku-narikake.score-schema.filter-schema */
 const FilterSchema = Schema.Union([
   Schema.Struct({
     svf: Schema.Literals(["low", "high"]),
@@ -85,8 +101,10 @@ export type Filter = typeof FilterSchema.Type;
 
 /** @hime5 ai-produced.score-schema.window */
 const Window = { from: AtSchema, to: AtSchema };
+/** @hime5 ai-produced.kuraku-narikake.score-schema.boost */
 const Boost = Schema.Struct({ ...Window, gain: Schema.Finite });
 
+/** @hime5 ai-produced.kuraku-narikake.score-schema.step-schema */
 const StepSchema = Schema.Union([
   Schema.Struct({
     op: Schema.Literal("flush"),
@@ -171,12 +189,14 @@ const StepSchema = Schema.Union([
 
 export type Step = typeof StepSchema.Type;
 
+/** @hime5 ai-produced.kuraku-narikake.score-schema.track-schema */
 const TrackSchema = Schema.Struct({
   name: Text,
   drum: maybe(Schema.Boolean),
   steps: Schema.Array(StepSchema),
 });
 
+/** @hime5 ai-produced.kuraku-narikake.score-schema.mix-schema */
 export const MixSchema = Schema.Struct({
   order: Schema.Array(Text),
   returns: Schema.Struct({ delay: Schema.Finite, reverb: Schema.Finite, museum: Schema.Finite }),
@@ -187,16 +207,19 @@ export type Mix = typeof MixSchema.Type;
 
 export type Track = Mix["tracks"][number];
 
+/** @hime5 ai-produced.kuraku-narikake.score-schema.span-schema */
 const SpanSchema = Schema.Struct({
   from: AtSchema,
   to: maybe(AtSchema),
   after: maybe(Schema.Finite),
 });
 
+/** @hime5 ai-produced.kuraku-narikake.score-schema.closed-schema */
 const ClosedSchema = Schema.Struct({ from: AtSchema, to: AtSchema });
 
 export type TimeSpan = typeof SpanSchema.Type;
 
+/** @hime5 ai-produced.kuraku-narikake.score-schema.sections-schema */
 export const SectionsSchema = Schema.Struct({
   museum: ClosedSchema,
   hallRise: ClosedSchema,

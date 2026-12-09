@@ -13,6 +13,7 @@ const MISS_GRACE_DAYS = 3;
 /** @hime5 nimado-collect.refresh.today */
 const TODAY = 0;
 
+/** @hime5 nimado-collect.refresh.batch */
 type Batch = Readonly<{ ids: readonly string[]; views: Readonly<Record<string, number>> }>;
 
 export const videosOf = ({

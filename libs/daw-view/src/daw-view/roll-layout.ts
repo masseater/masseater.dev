@@ -40,12 +40,14 @@ const LEAST_SCALE = 8;
 /** @hime5 daw-view.roll-layout.flat */
 const FLAT = 1e-9;
 
+/** @hime5 daw-view.roll-layout.keys */
 export interface Keys extends Span {
   readonly top: number;
   readonly row: number;
   readonly height: number;
 }
 
+/** @hime5 daw-view.roll-layout */
 export interface RollLayout {
   readonly tracks: readonly Track[];
   readonly single: boolean;
@@ -56,6 +58,7 @@ export interface RollLayout {
   readonly rowHeight: number;
 }
 
+/** @hime5 daw-view.roll-layout.roll-input */
 export interface RollInput {
   readonly session: Session;
   readonly selected: Option.Option<string>;

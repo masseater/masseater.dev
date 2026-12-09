@@ -6,6 +6,7 @@ const SLACK = 1.5;
 /** @hime5 daw-view.scroller.near */
 const NEAR = 3;
 
+/** @hime5 daw-view.scroller */
 export interface Scroller {
   readonly node: HTMLElement;
   readonly moveTo: (left: number) => void;

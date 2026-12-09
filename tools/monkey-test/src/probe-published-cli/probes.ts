@@ -1,13 +1,16 @@
 import { Array as Arr, Boolean as Bool, Option, pipe } from "effect";
 
-import { findingOf } from "#/finding/index.ts";
+import { FindingKind, findingOf } from "#/finding/index.ts";
 import type { Finding } from "#/finding/index.ts";
 import type { ProcessResult } from "#/run-process.ts";
 
+/** @hime5 monkey-test.probes.probe-name */
 export type ProbeName = "help" | "version" | "unknown-flag" | "garbage" | "bad-bytes";
 
+/** @hime5 monkey-test.probes.probe */
 export type Probe = Readonly<{ name: ProbeName; args: readonly string[] }>;
 
+/** @hime5 monkey-test.probes.bin-run */
 export type BinRun = Readonly<{ target: string; probe: Probe; result: ProcessResult }>;
 
 type Kind = Finding["kind"];
@@ -59,9 +62,9 @@ export const probesOf = (workdir: string): readonly Probe[] => [
 
 const judged = (result: ProcessResult): Option.Option<Kind> =>
   pipe(
-    Option.liftPredicate("cli-startup" as const, () => hasStartupSign(result.output)),
+    Option.liftPredicate(FindingKind.enums.cliStartup, () => hasStartupSign(result.output)),
     Option.orElse(() =>
-      Option.liftPredicate("cli-crash" as const, () => hasCrashSign(result.output)),
+      Option.liftPredicate(FindingKind.enums.cliCrash, () => hasCrashSign(result.output)),
     ),
   );
 
@@ -74,7 +77,7 @@ const detailOf = (run: BinRun): string =>
 
 export const findingOfRun = (run: BinRun): Option.Option<Finding> =>
   pipe(
-    Option.liftPredicate("cli-hang" as const, () => Option.isNone(run.result.exit)),
+    Option.liftPredicate(FindingKind.enums.cliHang, () => Option.isNone(run.result.exit)),
     Option.orElse(() => judged(run.result)),
     Option.map((kind) => findingOf({ kind, target: run.target, detail: detailOf(run) })),
   );

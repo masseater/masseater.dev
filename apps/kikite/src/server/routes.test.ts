@@ -22,8 +22,11 @@ import { routes } from "./routes.ts";
 type Generation = (typeof Generator.Service)["stream"] extends (generation: infer Input) => unknown
   ? Input
   : never;
+/** @hime5 kikite.routes.test.reply */
 type Reply = (generation: Generation) => Stream.Stream<string, GenerationFailed>;
+/** @hime5 kikite.routes.test.scripted */
 type Scripted = Readonly<{ generations: Generation[]; layer: Layer.Layer<Generator> }>;
+/** @hime5 kikite.routes.test.answer */
 type Answer = Readonly<{ status: number; text: string }>;
 
 /** @hime5 kikite.routes.test.ok */

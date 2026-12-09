@@ -5,7 +5,14 @@ export type {
   ConversationChunk,
   ConversationSession,
 } from "./conversation.table.ts";
-export { LIFE_RECORDS, lifeRecord, SOURCES } from "./life-record.table.ts";
+export {
+  LIFE_RECORDS,
+  lifeRecord,
+  READ_RECORD,
+  READ_RECORDS,
+  RECORD_SOURCE,
+  SOURCES,
+} from "./life-record.table.ts";
 export { NOT_RETRACTED } from "./retractable.ts";
 export type { LifeRecordName, Source, LifeRow } from "./life-record.table.ts";
 export type { RevisionOp } from "./revision.table.ts";

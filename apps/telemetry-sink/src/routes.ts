@@ -20,6 +20,7 @@ const UNKNOWN_CALLER = "unknown";
 /** @hime5 telemetry-sink.routes.no-prefix */
 const NO_PREFIX = "";
 
+/** @hime5 telemetry-sink.routes.handled */
 export type Handled = Effect.Effect<Response, never, BatchStore>;
 
 const answer = (code: number): Handled => Effect.succeed(status(code));

@@ -35,7 +35,10 @@ const FILES = {
   [SCRIPT]: `import { writeFileSync } from "node:fs";\nwriteFileSync("${OUTPUT}", String(process.hrtime.bigint()));\n`,
 } as const;
 
-/** @internal */
+/**
+ * @hime5 task-cache.client.test.support.task-run
+ * @internal
+ */
 export interface TaskRun {
   readonly status: number;
   readonly output: string;
@@ -61,13 +64,19 @@ const routes = HttpRouter.serve(
   { disableLogger: true, disableListenLog: true },
 );
 
-/** @hime5 task-cache.client.test.support.client-layer @internal */
+/**
+ * @hime5 task-cache.client.test.support.client-layer
+ * @internal
+ */
 export const ClientLayer = routes.pipe(
   Layer.provideMerge(layerTest),
   Layer.provideMerge(nodeServices),
 );
 
-/** @hime5 task-cache.client.test.support.fixture-project @internal */
+/**
+ * @hime5 task-cache.client.test.support.fixture-project
+ * @internal
+ */
 export const fixtureProject = Effect.gen(function* fixtureProject() {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;

@@ -15,8 +15,10 @@ import type { LifeRecordName } from "#/db/index.ts";
 import { dayRangeOf, parseTime, storedOf, timeOut } from "./life-time.ts";
 import type { DayRange, TimeValue } from "./life-time.ts";
 
+/** @hime5 watashi-mcp.life-record.life-record.body */
 export type Body = Readonly<Record<string, unknown>>;
 
+/** @hime5 watashi-mcp.life-record.life-record.columns */
 export type Columns = Readonly<{
   label: string;
   about: string;
@@ -25,15 +27,21 @@ export type Columns = Readonly<{
   searchText: string;
 }>;
 
+/** @hime5 watashi-mcp.life-record.life-record.normalized */
 export type Normalized = Readonly<{ body: Body; assumed: readonly string[] }>;
 
+/** @hime5 watashi-mcp.life-record.life-record.span */
 type Span = Readonly<{ start: string; end: string; open: boolean; untilStart: boolean }>;
 
+/** @hime5 watashi-mcp.life-record.referable-memory */
+const REFERABLE_MEMORY = "memory";
+
 /** @hime5 watashi-mcp.life-record.referable */
-const REFERABLE = [...LIFE_RECORDS, "memory"] as const;
+const REFERABLE = Arr.append(LIFE_RECORDS, REFERABLE_MEMORY);
 
 export type Referable = (typeof REFERABLE)[number];
 
+/** @hime5 watashi-mcp.life-record.life-record.ref */
 export type Ref = Readonly<{ record: Referable; id: number }>;
 
 /** @hime5 watashi-mcp.life-record.none */
@@ -250,6 +258,7 @@ export const parseRef = (ref: string): Option.Option<Ref> =>
     ),
   );
 
-export const isLifeRecord = (record: Referable): record is LifeRecordName => record !== "memory";
+export const isLifeRecord = (record: Referable): record is LifeRecordName =>
+  record !== REFERABLE_MEMORY;
 
 export const lower = Str.toLowerCase;

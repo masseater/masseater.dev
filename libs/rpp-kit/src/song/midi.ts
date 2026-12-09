@@ -12,16 +12,22 @@ import {
 import { PARAM_INDEX, ZERO, numberOr, paramOf } from "./nodes.ts";
 import type { Chunk, Line, Node, Param } from "./parse.ts";
 
+/** @hime5 rpp-kit.midi.source-note */
 export type SourceNote = Readonly<{ pitch: number; velocity: number; start: number; end: number }>;
 
+/** @hime5 rpp-kit.midi.midi-clip */
 export type MidiClip = Readonly<{ notes: readonly SourceNote[]; length: number }>;
 
+/** @hime5 rpp-kit.midi.pending */
 type Pending = Readonly<{ start: number; velocity: number }>;
 
+/** @hime5 rpp-kit.midi.event */
 type Event = Readonly<{ ticks: number; kind: number; pitch: number; velocity: number }>;
 
+/** @hime5 rpp-kit.midi.timed */
 type Timed = Readonly<{ event: Event; beat: number }>;
 
+/** @hime5 rpp-kit.midi.midi-state */
 type MidiState = Readonly<{
   open: Readonly<Record<string, Pending>>;
   notes: Seq.Chunk<SourceNote>;

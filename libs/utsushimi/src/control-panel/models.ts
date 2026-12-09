@@ -12,10 +12,12 @@ const MODEL_NAME = /^[\w-]+$/u;
 /** @hime5 utsushimi.models.enough */
 const ENOUGH = 2;
 
+/** @hime5 utsushimi.models.entry */
 const Entry = Schema.Struct({ name: Schema.String, label: Schema.optional(Schema.String) });
 
 type ModelEntry = typeof Entry.Type;
 
+/** @hime5 utsushimi.models.index-schema */
 const IndexSchema = Schema.Struct({ models: Schema.Array(Schema.Unknown) });
 
 const entriesOf = (models: readonly unknown[]): readonly ModelEntry[] =>
@@ -90,5 +92,8 @@ const load =
       Effect.asVoid,
     );
 
-/** @hime5 utsushimi.models.models @internal */
+/**
+ * @hime5 utsushimi.models.models
+ * @internal
+ */
 export const Models = { load };

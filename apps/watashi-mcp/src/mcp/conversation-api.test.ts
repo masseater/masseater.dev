@@ -56,6 +56,7 @@ const ONE_OBJECT = 1;
 const REFUSE_CHUNKS = `CREATE TRIGGER refuse_chunks BEFORE INSERT ON conversation_chunk
 BEGIN SELECT RAISE(ABORT, 'refused by the test'); END`;
 
+/** @hime5 watashi-mcp.mcp.conversation-api.test.reply */
 type Reply = Readonly<{ status: number; body: unknown }>;
 
 const replyOf = (response: Response): Effect.Effect<Reply> =>

@@ -5,6 +5,7 @@ import { EdgeSchema, PlacedSchema } from "#/candidate/index.ts";
 /** @hime5 nembrook.docs.join-kinds */
 export const JOIN_KINDS = ["cut", "stack", "borrow", "modulate"] as const;
 
+/** @hime5 nembrook.project.docs.project-schema */
 export const ProjectSchema = Schema.Struct({
   id: Schema.String,
   name: Schema.String,
@@ -13,6 +14,7 @@ export const ProjectSchema = Schema.Struct({
   songs: Schema.String.pipe(Schema.Array, Schema.optionalKey),
 });
 
+/** @hime5 nembrook.project.docs.block-schema */
 export const BlockSchema = Schema.Struct({
   id: Schema.String,
   layer: Schema.Int,
@@ -24,6 +26,7 @@ export const BlockSchema = Schema.Struct({
   from: Schema.String.pipe(Schema.optionalKey),
 });
 
+/** @hime5 nembrook.project.docs.join-note-schema */
 export const JoinNoteSchema = Schema.Struct({
   id: Schema.String,
   kind: Schema.Literals(JOIN_KINDS),
@@ -37,8 +40,10 @@ const IDEA = {
   created: Schema.String.pipe(Schema.optionalKey),
 } as const;
 
+/** @hime5 nembrook.project.docs.text-idea-schema */
 export const TextIdeaSchema = Schema.Struct({ ...IDEA, kind: Schema.Literal("text") });
 
+/** @hime5 nembrook.project.docs.stack-idea-schema */
 export const StackIdeaSchema = Schema.Struct({
   ...IDEA,
   kind: Schema.Literal("stack"),
@@ -49,6 +54,7 @@ export const StackIdeaSchema = Schema.Struct({
   chords: Schema.String,
 });
 
+/** @hime5 nembrook.project.docs.join-idea-schema */
 export const JoinIdeaSchema = Schema.Struct({
   ...IDEA,
   kind: Schema.Literal("join"),
@@ -59,8 +65,10 @@ export const JoinIdeaSchema = Schema.Struct({
   keyFit: Schema.Finite,
 });
 
+/** @hime5 nembrook.project.docs.idea-schema */
 export const IdeaSchema = Schema.Union([TextIdeaSchema, StackIdeaSchema, JoinIdeaSchema]);
 
+/** @hime5 nembrook.project.docs.release-schema */
 export const ReleaseSchema = Schema.Struct({
   id: Schema.String,
   version: Schema.String,
@@ -75,6 +83,7 @@ export const ReleaseSchema = Schema.Struct({
   ),
 });
 
+/** @hime5 nembrook.project.docs.request-schema */
 export const RequestSchema = Schema.Struct({
   id: Schema.String,
   kind: Schema.String,
@@ -86,6 +95,7 @@ export const RequestSchema = Schema.Struct({
   url: Schema.String.pipe(Schema.optionalKey),
 });
 
+/** @hime5 nembrook.project.docs.work-schema */
 export const WorkSchema = Schema.Struct({
   blocks: Schema.Array(BlockSchema),
   joins: Schema.Array(JoinNoteSchema),
@@ -106,6 +116,7 @@ export type Idea = typeof IdeaSchema.Type;
 
 export type Drafted<One> = One extends unknown ? Omit<One, "created" | "id"> : never;
 
+/** @hime5 nembrook.project.docs.idea-draft */
 export type IdeaDraft = Drafted<Idea>;
 
 export type StackIdea = typeof StackIdeaSchema.Type;

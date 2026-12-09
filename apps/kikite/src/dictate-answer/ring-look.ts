@@ -3,10 +3,13 @@ import type { LucideIcon } from "lucide-react";
 
 import type { Asking, Listening } from "#/interview/index.ts";
 
+/** @hime5 kikite.ring-look.ring-state */
 export type RingState = "listening" | "hearing" | "thinking" | "typing" | "paused" | "deaf";
 
+/** @hime5 kikite.ring-look.look */
 export type Look = Readonly<{ Icon: LucideIcon; label: string }>;
 
+/** @hime5 kikite.ring-look.signals */
 export type Signals = Readonly<{ listening: Listening; asking: Asking; hearing: boolean }>;
 
 /** @hime5 kikite.ring-look.looks */

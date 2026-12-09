@@ -55,7 +55,7 @@ const MosaicPageNoDeps = Html.component({
 }).make({
   init: (step) => {
     const started = step.set({
-      status: "empty",
+      status: ViewerStatus.enums.empty,
       selection: Option.none(),
       arrived: false,
       search: "",

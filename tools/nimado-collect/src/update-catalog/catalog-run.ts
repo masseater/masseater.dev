@@ -9,11 +9,13 @@ import type { ActivityValue } from "#/update-catalog/vocadb.ts";
 /** @hime5 nimado-collect.catalog-run.deleted */
 const DELETED = "Deleted";
 
+/** @hime5 nimado-collect.catalog-run.page */
 interface Page {
   readonly cursor: number;
   readonly items: readonly CatalogSongValue[];
 }
 
+/** @hime5 nimado-collect.catalog-run.activity-query */
 type ActivityQuery = Readonly<{ since: string; before: Option.Option<string> }>;
 
 const isFull = (items: readonly unknown[]): boolean => items.length >= PAGE_SIZE;

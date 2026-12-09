@@ -10,20 +10,27 @@ import {
 import type { CompletionEntry, Diagnostic, Program } from "typescript-wasm/sync";
 import { WasmTransport, instantiateWasm } from "typescript-wasm/wasm";
 
+/** @hime5 rpp-kit-demo.checker.source */
 export type Source = Readonly<{ path: string; code: string }>;
 
+/** @hime5 rpp-kit-demo.checker.at */
 export type At = Source & Readonly<{ position: number }>;
 
 export type Severity = EditorDiagnostic["severity"];
 
+/** @hime5 rpp-kit-demo.checker.lint */
 export type Lint = Readonly<{ from: number; to: number; severity: Severity; message: string }>;
 
+/** @hime5 rpp-kit-demo.checker.completion-option */
 export type CompletionOption = Readonly<{ label: string; type: string; detail?: string }>;
 
+/** @hime5 rpp-kit-demo.checker.completion */
 export type Completion = Readonly<{ from: number; options: readonly CompletionOption[] }>;
 
+/** @hime5 rpp-kit-demo.checker.hover */
 export type Hover = Readonly<{ text: string; documentation: string }>;
 
+/** @hime5 rpp-kit-demo.checker.checker */
 export type Checker = Readonly<{
   updateFile: (source: Source) => void;
   lint: (source: Source) => readonly Lint[];
@@ -32,8 +39,10 @@ export type Checker = Readonly<{
   transpile: (code: string) => string;
 }>;
 
+/** @hime5 rpp-kit-demo.checker.setup */
 export type Setup = Readonly<{ wasm: ArrayBuffer; files: readonly (readonly [string, string])[] }>;
 
+/** @hime5 rpp-kit-demo.checker.session */
 type Session = Readonly<{ transport: WasmTransport; api: API }>;
 
 /** @hime5 rpp-kit-demo.checker.options */
@@ -146,6 +155,7 @@ const replacedFrom = (at: At): number => {
   );
 };
 
+/** @hime5 rpp-kit-demo.checker.files */
 type Files = Readonly<{
   write: (source: Source) => void;
   program: (source: Source) => Program;

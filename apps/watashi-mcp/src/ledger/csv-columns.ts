@@ -1,5 +1,6 @@
 import { Array as Arr, Match, Option, Result, Schema, pipe } from "effect";
 
+/** @hime5 watashi-mcp.ledger.csv-columns.signed-amount */
 const SignedAmount = Schema.Struct({
   kind: Schema.Literal("signed"),
   column: Schema.NonEmptyString,
@@ -8,16 +9,19 @@ const SignedAmount = Schema.Struct({
   }),
 });
 
+/** @hime5 watashi-mcp.ledger.csv-columns.split-amount */
 const SplitAmount = Schema.Struct({
   kind: Schema.Literal("split"),
   outflow: Schema.NonEmptyString,
   inflow: Schema.NonEmptyString,
 });
 
+/** @hime5 watashi-mcp.ledger.csv-columns.description-columns */
 const DescriptionColumns = Schema.NonEmptyArray(Schema.NonEmptyString).annotate({
   description: "Columns joined with spaces into the description",
 });
 
+/** @hime5 watashi-mcp.ledger.csv-columns.columns-schema */
 export const ColumnsSchema = Schema.Struct({
   date: Schema.NonEmptyString,
   description: DescriptionColumns,
@@ -27,10 +31,12 @@ export const ColumnsSchema = Schema.Struct({
 
 export type Columns = typeof ColumnsSchema.Type;
 
+/** @hime5 watashi-mcp.ledger.csv-columns.amount-indexes */
 export type AmountIndexes =
   | Readonly<{ kind: "signed"; index: number; outflowPositive: boolean }>
   | Readonly<{ kind: "split"; outflow: number; inflow: number }>;
 
+/** @hime5 watashi-mcp.ledger.csv-columns.indexes */
 export type Indexes = Readonly<{
   date: number;
   description: readonly number[];
@@ -38,6 +44,7 @@ export type Indexes = Readonly<{
   amount: AmountIndexes;
 }>;
 
+/** @hime5 watashi-mcp.ledger.csv-columns.lookup */
 export type Lookup = (name: string) => Result.Result<number, string>;
 
 const amountIndexes = (

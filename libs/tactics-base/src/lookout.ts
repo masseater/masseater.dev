@@ -1,11 +1,13 @@
 import { bounded, presetFor } from "#/view/index.ts";
 import type { Framing } from "#/view/index.ts";
 
+/** @hime5 tactics-base.lookout.lookout */
 export type Lookout = Readonly<{
   frame: (aspect: number) => Framing;
   move: (change: (framing: Framing) => Framing) => void;
 }>;
 
+/** @hime5 tactics-base.lookout.shape */
 type Shape = "tall" | "unset" | "wide";
 
 /** @hime5 tactics-base.lookout.square */

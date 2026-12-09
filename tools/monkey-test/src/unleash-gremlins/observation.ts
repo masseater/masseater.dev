@@ -3,16 +3,17 @@ import { Array as Arr, String as Str, pipe } from "effect";
 import { findingOf } from "#/finding/index.ts";
 import type { Finding } from "#/finding/index.ts";
 
+/** @hime5 monkey-test.observation.surface */
 export type Surface = "page" | "desktop";
 
 /** @hime5 monkey-test.observation.phase-by-name */
 export const PHASE = { load: "load", monkey: "monkey" } as const;
 
-/** @hime5 monkey-test.observation.phases */
 const PHASES = [PHASE.load, PHASE.monkey] as const;
 
 export type Phase = (typeof PHASES)[number];
 
+/** @hime5 monkey-test.observation.observation */
 export type Observation = Readonly<{
   phase: Phase;
   source: "error" | "server-error";

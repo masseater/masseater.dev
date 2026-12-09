@@ -70,24 +70,20 @@ const directoriesOf = Effect.fn("directoriesOf")(function* directoriesOf(slug: s
   return { cache: path.join(cache, slug), persist: path.join(persist, slug) };
 });
 
-type Outcome = "built" | "failed" | "timedOut";
-
-/** @hime5 mosaic.character-command.built */
-const BUILT = "built" satisfies Outcome;
-
-/** @hime5 mosaic.character-command.failed */
-const FAILED = "failed" satisfies Outcome;
-
-/** @hime5 mosaic.character-command.timed-out */
-const TIMED_OUT = "timedOut" satisfies Outcome;
+/** @hime5 mosaic.character-command.outcome */
+const OUTCOME = {
+  built: "built",
+  failed: "failed",
+  timedOut: "timedOut",
+} as const;
 
 const fetchSongs = Effect.fn("fetchSongs")(function* fetchSongs(mosaic: string, slug: string) {
   const fetched = yield* succeeds({ command: mosaic, args: ["songs", slug] }).pipe(
     Effect.timeoutOption(Duration.minutes(SONGS_MINUTES)),
   );
   const outcome = Option.match(fetched, {
-    onNone: () => Option.some(TIMED_OUT),
-    onSome: (done) => Option.liftPredicate(FAILED, () => !done),
+    onNone: () => Option.some(OUTCOME.timedOut),
+    onSome: (done) => Option.liftPredicate(OUTCOME.failed, () => !done),
   });
   if (Option.isSome(outcome)) {
     yield* warn(
@@ -109,7 +105,7 @@ const build = Effect.fn("build")(function* build(slug: string) {
     concurrency: 1,
     discard: true,
   });
-  return BUILT;
+  return OUTCOME.built;
 });
 
 const buildWithinBudget = Effect.fn("buildWithinBudget")(function* buildWithinBudget(slug: string) {
@@ -119,7 +115,7 @@ const buildWithinBudget = Effect.fn("buildWithinBudget")(function* buildWithinBu
       `The build of ${slug} did not finish in ${String(BUILD_MINUTES)} minutes, so what was built is kept for the next run, which resumes from it`,
     );
   }
-  return Option.getOrElse(outcome, () => TIMED_OUT);
+  return Option.getOrElse(outcome, () => OUTCOME.timedOut);
 });
 
 /** @hime5 mosaic.character-command.character */
@@ -132,8 +128,8 @@ const character = Effect.gen(function* character() {
     Effect.ensuring(copied(cache, persist).pipe(Effect.orDie)),
   );
   yield* writeOutputs({
-    deploy: String(outcome === BUILT),
-    resume: String(outcome === TIMED_OUT),
+    deploy: String(outcome === OUTCOME.built),
+    resume: String(outcome === OUTCOME.timedOut),
   });
 });
 

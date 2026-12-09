@@ -3,6 +3,7 @@ import { Effect, Option, Stream, String as Str, pipe } from "effect";
 
 import { millis } from "#/time.ts";
 
+/** @hime5 work-metrics.pulls.repository */
 export type Repository = Readonly<{ owner: string; repo: string }>;
 
 /** @hime5 work-metrics.pulls.page-size */

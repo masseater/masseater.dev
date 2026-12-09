@@ -9,10 +9,12 @@ const TARGET = { target: "draft-2020-12" } as const;
 /** @hime5 mcp-tool-call.compact-schema.test.min-count */
 const MIN_COUNT = 1;
 
+/** @hime5 mcp-tool-call.tool-call.compact-schema.change */
 const Change = Schema.StructWithRest(Schema.Struct({ ref: Schema.String }), [
   Schema.Record(Schema.String, Schema.Unknown),
 ]);
 
+/** @hime5 mcp-tool-call.tool-call.compact-schema.input */
 const Input = Schema.Struct({
   count: Schema.Int.check(Schema.isGreaterThanOrEqualTo(MIN_COUNT)),
   change: Change,
@@ -59,6 +61,7 @@ it("validates with the original schema", () => {
   expect(compactInput(schema)["~standard"].validate).toBe(schema["~standard"].validate);
 });
 
+/** @hime5 mcp-tool-call.tool-call.compact-schema.node */
 type Node = Readonly<Record<string, unknown>>;
 
 const compacted = (node: Node): unknown => {

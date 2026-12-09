@@ -3,6 +3,7 @@ import { Effect, Schema } from "effect";
 
 import type { AppStoreEnv } from "./app-store.ts";
 
+/** @hime5 repositories.claude-requests.queued-env */
 export type QueuedEnv = AppStoreEnv &
   Readonly<{
     CLAUDE_REQUESTS: Readonly<{ send: (request: ClaudeRequest) => Promise<unknown> }>;

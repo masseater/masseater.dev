@@ -12,6 +12,7 @@ const NONE = 0;
 /** @hime5 fumx-studio.limiter.milli */
 const MILLI = 1e-3;
 
+/** @hime5 fumx-studio.studio.limiter.limiting */
 export interface Limiting {
   readonly ceiling: number;
   readonly lookahead: number;
@@ -20,6 +21,7 @@ export interface Limiting {
   readonly truePeak?: boolean;
 }
 
+/** @hime5 fumx-studio.studio.limiter.limited */
 export interface Limited {
   readonly curve: Float32Array<ArrayBuffer>;
   readonly least: number;
@@ -32,6 +34,7 @@ const wantedOf = (peak: number, ceiling: number): number => {
   return ONE;
 };
 
+/** @hime5 fumx-studio.studio.limiter.peak */
 type Peak = (bus: Bus, index: number) => number;
 
 const samplePeak: Peak = (bus, index) =>
@@ -55,6 +58,7 @@ const requests = (bus: Bus, ceiling: number, peakAt: Peak): Float32Array => {
   return wanted;
 };
 
+/** @hime5 fumx-studio.studio.limiter.deque */
 interface Deque {
   readonly push: (at: number) => void;
   readonly front: (index: number) => number;

@@ -1,5 +1,6 @@
 import { Config, Effect, Option, Redacted, Schema, pipe } from "effect";
 
+/** @hime5 monkey-test.read-access-tokens.tokens */
 const Tokens = Schema.fromJsonString(Schema.Record(Schema.String, Schema.String));
 
 const decodeTokens = Schema.decodeEffect(Tokens);

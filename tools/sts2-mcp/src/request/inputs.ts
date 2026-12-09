@@ -28,11 +28,13 @@ export const DEFAULT_REF = "main";
 /** @hime5 sts2-mcp.inputs.instance-range */
 const InstanceRange = Schema.isBetween({ minimum: HOST_INSTANCE, maximum: LAST_INSTANCE });
 
+/** @hime5 sts2-mcp.inputs.instance */
 const Instance = Schema.Int.check(InstanceRange).annotate({
   description:
     "0 is the host, or the only game when one is running. 1 and above join the host in co-op.",
 });
 
+/** @hime5 sts2-mcp.inputs.instance-count */
 const InstanceCount = Schema.Int.check(
   Schema.isBetween({ minimum: MIN_INSTANCES, maximum: MAX_INSTANCES }),
 ).annotate({
@@ -40,30 +42,37 @@ const InstanceCount = Schema.Int.check(
     "How many games to run. With 2 or more, they join the same co-op run on this VM. Defaults to 1.",
 });
 
+/** @hime5 sts2-mcp.inputs.log-lines */
 const LogLines = Schema.Int.check(
   Schema.isBetween({ minimum: MIN_LOG_LINES, maximum: MAX_LOG_LINES }),
 ).annotate({ description: "How many lines to return from the end. Defaults to 200." });
 
+/** @hime5 sts2-mcp.inputs.mod-name */
 const ModName = Schema.String.check(Schema.isPattern(/^[A-Za-z][A-Za-z0-9]*$/u));
 
+/** @hime5 sts2-mcp.inputs.mods */
 const Mods = Schema.Array(ModName).annotate({
   description:
     "Names of the mods under apps/sts2-mods/mods to install besides AgentBridge. Defaults to the ones already installed.",
 });
 
+/** @hime5 sts2-mcp.inputs.git-ref */
 const GitRef = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9._/-]+$/u)).annotate({
   description:
     "The branch or commit to build, pushed to origin first. Defaults to the one already installed, or main on a fresh VM.",
 });
 
+/** @hime5 sts2-mcp.inputs.start-input */
 const StartInput = Schema.Struct({
   ref: Schema.optionalKey(GitRef),
   mods: Schema.optionalKey(Mods),
   instances: Schema.optionalKey(InstanceCount),
 });
 
+/** @hime5 sts2-mcp.inputs.instance-input */
 const InstanceInput = Schema.Struct({ instance: Schema.optionalKey(Instance) });
 
+/** @hime5 sts2-mcp.inputs.shot-input */
 const ShotInput = Schema.Struct({
   instance: Schema.optionalKey(
     Instance.annotate({
@@ -73,31 +82,40 @@ const ShotInput = Schema.Struct({
   ),
 });
 
+/** @hime5 sts2-mcp.inputs.act-input */
 const ActInput = Schema.Struct({ instance: Schema.optionalKey(Instance), action: Action });
 
+/** @hime5 sts2-mcp.inputs.logs-input */
 const LogsInput = Schema.Struct({
   instance: Schema.optionalKey(Instance),
   lines: Schema.optionalKey(LogLines),
 });
 
+/** @hime5 sts2-mcp.inputs.empty-input */
 const EmptyInput = Schema.Struct({});
 
+/** @hime5 sts2-mcp.inputs.start-schema */
 export const START_SCHEMA = StartInput.pipe(
   Schema.toStandardSchemaV1,
   Schema.toStandardJSONSchemaV1,
 );
 
+/** @hime5 sts2-mcp.inputs.instance-schema */
 export const INSTANCE_SCHEMA = InstanceInput.pipe(
   Schema.toStandardSchemaV1,
   Schema.toStandardJSONSchemaV1,
 );
 
+/** @hime5 sts2-mcp.inputs.shot-schema */
 export const SHOT_SCHEMA = ShotInput.pipe(Schema.toStandardSchemaV1, Schema.toStandardJSONSchemaV1);
 
+/** @hime5 sts2-mcp.inputs.act-schema */
 export const ACT_SCHEMA = ActInput.pipe(Schema.toStandardSchemaV1, Schema.toStandardJSONSchemaV1);
 
+/** @hime5 sts2-mcp.inputs.logs-schema */
 export const LOGS_SCHEMA = LogsInput.pipe(Schema.toStandardSchemaV1, Schema.toStandardJSONSchemaV1);
 
+/** @hime5 sts2-mcp.inputs.empty-schema */
 export const EMPTY_SCHEMA = EmptyInput.pipe(
   Schema.toStandardSchemaV1,
   Schema.toStandardJSONSchemaV1,

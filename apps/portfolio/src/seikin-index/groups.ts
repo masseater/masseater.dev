@@ -3,7 +3,10 @@ import { Array as Arr, Record as Rec, pipe } from "effect";
 import { techniqueList } from "#/technique/index.ts";
 import type { Article, Technique } from "#/technique/index.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 portfolio.seikin-index.groups.group
+ * @stability experimental
+ */
 export type Group = Readonly<{ name: string; techniques: readonly Technique[] }>;
 
 /** @stability experimental */

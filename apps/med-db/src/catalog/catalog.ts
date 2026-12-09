@@ -7,6 +7,7 @@ type VideoInput = CatalogFiles["videos"][number];
 
 type PartInput = NonNullable<VideoInput["parts"]>[number];
 
+/** @hime5 med-db.catalog.video-row */
 export type VideoRow = Readonly<{
   id: number;
   title: string;
@@ -20,8 +21,10 @@ export type VideoRow = Readonly<{
   partsOrdered: boolean;
 }>;
 
+/** @hime5 med-db.catalog.staff-row */
 export type StaffRow = Readonly<{ personId: number; role: StaffRole }>;
 
+/** @hime5 med-db.catalog.part-row */
 export type PartRow = Readonly<{
   id: number;
   videoId: number;
@@ -38,6 +41,7 @@ export type PartRow = Readonly<{
   staff: readonly StaffRow[];
 }>;
 
+/** @hime5 med-db.catalog.song-row */
 export type SongRow = Readonly<{
   id: number;
   title: string;
@@ -49,10 +53,13 @@ export type SongRow = Readonly<{
   facts: readonly Readonly<{ name: string; value: string }>[];
 }>;
 
+/** @hime5 med-db.catalog.person-row */
 export type PersonRow = Readonly<{ id: number; name: string; aliases: readonly string[] }>;
 
+/** @hime5 med-db.catalog.credit-row */
 export type CreditRow = Readonly<{ part: PartRow; role: StaffRole }>;
 
+/** @hime5 med-db.catalog.catalog */
 export interface Catalog {
   readonly videos: readonly VideoRow[];
   readonly songs: readonly SongRow[];
@@ -68,6 +75,7 @@ export interface Catalog {
   readonly pageTitle: PageTitles;
 }
 
+/** @hime5 med-db.catalog.page-titles */
 export interface PageTitles {
   readonly video: ReadonlyMap<number, string>;
   readonly song: ReadonlyMap<number, string>;
@@ -153,6 +161,7 @@ const grouped = <Row>(
 
 const keyOf = (key: number | null): readonly number[] => Option.toArray(Option.fromNullOr(key));
 
+/** @hime5 med-db.catalog.credited */
 type Credited = CreditRow & Readonly<{ personId: number }>;
 
 const creditedOf = (part: PartRow): readonly Credited[] =>
@@ -164,6 +173,7 @@ const creditedOf = (part: PartRow): readonly Credited[] =>
 const creditsOf = (parts: readonly PartRow[]): ReadonlyMap<number, readonly CreditRow[]> =>
   grouped(pipe(parts, Arr.flatMap(creditedOf)), ({ personId }) => [personId]);
 
+/** @hime5 med-db.catalog.named */
 type Named = Readonly<{ kind: keyof PageTitles; id: number; name: string; detail: string }>;
 
 /** @hime5 med-db.catalog.single */

@@ -29,7 +29,10 @@ export const currentProject = ({
   );
 };
 
-/** @hime5 nembrook.definition.nembrook-def @stability experimental */
+/**
+ * @hime5 nembrook.definition.nembrook-def
+ * @stability experimental
+ */
 export const NembrookDef = Html.component({
   name: "Nembrook",
   model: NembrookModel,
@@ -52,7 +55,10 @@ export const NembrookDef = Html.component({
   },
 });
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.model.definition.nembrook-queries
+ */
 export interface NembrookQueries {
   readonly projects: AsyncResult.AsyncResult<readonly Project[]>;
   readonly work: AsyncResult.AsyncResult<Work>;

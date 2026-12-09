@@ -1,7 +1,9 @@
 import { Array as Arr, String as Str, pipe } from "effect";
 
+/** @hime5 niconico-comments.tracklist.nico-comment */
 export type NicoComment = Readonly<{ no: number; vposMs: number; body: string }>;
 
+/** @hime5 niconico-comments.tracklist.candidate */
 export type Candidate = Readonly<{ no: number; vposMs: number; stamps: number; body: string }>;
 
 /** @hime5 niconico-comments.tracklist.timestamp */

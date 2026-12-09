@@ -16,6 +16,7 @@ import type { ContentBroker, PublishVerb } from "#/api/index.ts";
 
 import { ListInput } from "./sashi-input.ts";
 
+/** @hime5 sundries.sashi-tools.bindings */
 export type SashiBindings = Readonly<{ SLOPPEDIA_GITHUB: ContentBroker }>;
 
 /** @hime5 sundries.sashi-tools.site */
@@ -30,6 +31,7 @@ const LIST_INPUT = toolSchemaOf(ListInput);
 /** @hime5 sundries.sashi-tools.list-output */
 const LIST_OUTPUT = toolSchemaOf(Schema.Struct({ references: Schema.Array(ReferenceSchema) }));
 
+/** @hime5 sundries.sashi-tools.references-body */
 const ReferencesBody = Schema.Struct({ references: Schema.Array(ReferenceSchema) });
 
 const fail = failedAt("masseater.dev");

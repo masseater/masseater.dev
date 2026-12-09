@@ -1,5 +1,6 @@
 import { Array as Arr, DateTime, Option, String as Str, pipe } from "effect";
 
+/** @hime5 watashi-mcp.life-record.life-calendar.period */
 export type Period = Readonly<{ from: string; to: string }>;
 
 /** @hime5 watashi-mcp.life-calendar.monday */

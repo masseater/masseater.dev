@@ -18,23 +18,31 @@ const HTTPS = /^https:\/\//u;
 /** @hime5 holon-mcp.claude-request-input.slug */
 const SLUG = /^[a-z0-9][a-z0-9-]{0,39}$/u;
 
+/** @hime5 holon-mcp.claude-request-input.slug-schema */
 const Slug = Schema.String.check(Schema.isPattern(SLUG));
 
+/** @hime5 holon-mcp.claude-request-input.long-text */
 const LongText = Schema.NonEmptyString.check(Schema.isMaxLength(MAX_TEXT));
 
+/** @hime5 holon-mcp.claude-request-input.request-text */
 const RequestText = Schema.NonEmptyString.check(Schema.isMaxLength(MAX_REQUEST));
 
+/** @hime5 holon-mcp.claude-request-input.request-id */
 const RequestId = Schema.Int.check(Schema.isGreaterThanOrEqualTo(FIRST_ID));
 
+/** @hime5 holon-mcp.claude-request-input.thread-url */
 const ThreadUrl = Schema.String.check(Schema.isPattern(HTTPS));
 
+/** @hime5 holon-mcp.claude-request-input.after */
 const After = Schema.Int.check(Schema.isGreaterThanOrEqualTo(BEFORE_FIRST));
 
+/** @hime5 holon-mcp.claude-request-input.project */
 const Project = Slug.annotate({
   description:
     "The claude.ai project whose receiver routine was registered under this name. Omit for the project registered without a name",
 });
 
+/** @hime5 holon-mcp.claude-request-input.send-input */
 export const SendInput = Schema.Struct({
   text: RequestText.annotate({
     description: "Read as the request as is. Read the reply with list_claude_replies",
@@ -42,14 +50,17 @@ export const SendInput = Schema.Struct({
   project: Schema.optionalKey(Project),
 });
 
+/** @hime5 holon-mcp.claude-request-input.take-input */
 export const TakeInput = Schema.Struct({ project: Schema.optionalKey(Project) });
 
+/** @hime5 holon-mcp.claude-request-input.reply-input */
 export const ReplyInput = Schema.Struct({
   id: RequestId,
   reply: LongText.annotate({ description: "The result, URLs of what you made, or questions" }),
   threadUrl: Schema.optionalKey(ThreadUrl.annotate({ description: "The URL of your thread" })),
 });
 
+/** @hime5 holon-mcp.claude-request-input.list-input */
 export const ListInput = Schema.Struct({
   after: Schema.optionalKey(
     After.annotate({
@@ -59,6 +70,7 @@ export const ListInput = Schema.Struct({
   schedule: Schema.optionalKey(Slug.annotate({ description: "Only this schedule's runs" })),
 });
 
+/** @hime5 holon-mcp.claude-request-input.routine-input */
 export const RoutineInput = Schema.Struct({
   triggerId: Schema.NonEmptyString.annotate({
     description:

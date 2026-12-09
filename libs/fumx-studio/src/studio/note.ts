@@ -10,11 +10,13 @@ import type { Placement, SampleInfo } from "./placement.ts";
 /** @hime5 fumx-studio.note.silent */
 const SILENT = 0;
 
+/** @hime5 fumx-studio.studio.note.pitched */
 export interface Pitched {
   readonly name: string;
   readonly key: number;
 }
 
+/** @hime5 fumx-studio.studio.note.groups */
 export type Groups = Readonly<Record<string, readonly Pitched[]>>;
 
 export const groupsOf = (table: Readonly<Record<string, SampleInfo>>): Groups => {
@@ -30,6 +32,7 @@ export const groupsOf = (table: Readonly<Record<string, SampleInfo>>): Groups =>
   return groups;
 };
 
+/** @hime5 fumx-studio.studio.note */
 export interface Note {
   readonly bus: Bus;
   readonly group: string;

@@ -15,7 +15,7 @@ import { BucketObject } from "./bucket-object.ts";
 const WORKERS_AI_TOKEN_KEY = "workers-ai-token";
 
 /** @hime5 cloudflare-account.agent-credentials.mcp-portal-stack */
-const MCP_PORTAL_STACK = { stack: "mcp-portal", stage: "prod" } as const;
+export const MCP_PORTAL_STACK = { stack: "mcp-portal", stage: "prod" } as const;
 
 const issued = (secret: Redacted.Redacted | undefined): Effect.Effect<Redacted.Redacted> =>
   Effect.fromOption(Option.fromNullishOr(secret)).pipe(Effect.orDie);

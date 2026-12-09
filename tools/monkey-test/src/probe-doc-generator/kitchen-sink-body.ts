@@ -115,6 +115,7 @@ const nested = (depth: number, item: (level: number) => string): string =>
 const quoted = (depth: number): string =>
   linesOf(depth, (level) => `> ${repeated("> ", level)}quote ${String(level)}`);
 
+/** @hime5 monkey-test.kitchen-sink-body.traps */
 type Traps = Readonly<{ long: string; url: string; japanese: string }>;
 
 const trapsOf = (seed: number): Traps => ({

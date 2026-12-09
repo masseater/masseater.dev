@@ -15,6 +15,7 @@ const MISSING = "-";
 /** @hime5 decision-bench.profile-table.bottom */
 const BOTTOM = -1;
 
+/** @hime5 decision-bench.profile-table.calibration */
 type Calibration = "ece" | "brier";
 
 const calibrationValue =

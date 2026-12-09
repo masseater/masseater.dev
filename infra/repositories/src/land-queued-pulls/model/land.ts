@@ -10,6 +10,7 @@ import type { PullRequest } from "#/land-queued-pulls/model/pull-request.ts";
 import { hasUnwantedAutoMerge, problemOf } from "#/land-queued-pulls/model/pull-rules.ts";
 import { resolveBatch } from "#/land-queued-pulls/model/resolve-batch.ts";
 
+/** @hime5 repositories.land.round */
 type Round = Readonly<{ progress: Progress; open: readonly PullRequest[] }>;
 
 /** @hime5 repositories.land.max-rounds */

@@ -15,7 +15,10 @@ const VideoKind = Schema.Literals(VIDEO_KINDS);
 /** @hime5 med-db.routes.video-search */
 const VideoSearch = { ...KeywordSearch, kind: Schema.optional(VideoKind) };
 
-/** @stability experimental */
+/**
+ * @hime5 med-db.routes.app-route
+ * @stability experimental
+ */
 export const AppRoute = Route.union({
   Home: Route.make("/"),
   Search: Route.make("/search", { search: KeywordSearch }),

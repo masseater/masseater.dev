@@ -9,6 +9,7 @@ import type { CredentialBrokerEnv } from "./credential-broker-env.ts";
 import { hourlyJobs } from "./hourly-jobs.ts";
 import { queueMinter } from "./queue-minter.ts";
 
+/** @hime5 repositories.scheduled-jobs.scheduled */
 export type Scheduled = Readonly<{ cron: string; env: CredentialBrokerEnv }>;
 
 /** @internal */

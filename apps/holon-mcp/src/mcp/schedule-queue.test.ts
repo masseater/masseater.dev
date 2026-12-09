@@ -47,6 +47,7 @@ const slot: QueuedSlot = {
   slot: SLOT,
 };
 
+/** @hime5 holon-mcp.schedule-queue.test.row */
 const Row = Schema.Struct({
   scheduleId: Schema.NullOr(Schema.String),
   slot: Schema.NullOr(Schema.Int),

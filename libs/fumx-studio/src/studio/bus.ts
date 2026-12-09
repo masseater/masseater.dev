@@ -1,5 +1,6 @@
 import { fieldOf } from "./field.ts";
 
+/** @hime5 fumx-studio.studio.bus */
 export interface Bus {
   readonly left: Float32Array<ArrayBuffer>;
   readonly right: Float32Array<ArrayBuffer>;
@@ -7,6 +8,7 @@ export interface Bus {
   readonly name?: string;
 }
 
+/** @hime5 fumx-studio.studio.bus.bus-shape */
 export interface BusShape {
   readonly mono?: boolean;
   readonly name?: string;

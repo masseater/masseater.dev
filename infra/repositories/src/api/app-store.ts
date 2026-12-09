@@ -21,11 +21,13 @@ const DELETE_RANGE = "DELETE FROM github_app WHERE key >= ? AND key < ?";
 /** @hime5 repositories.app-store.absent */
 const ABSENT = "";
 
+/** @hime5 repositories.app-store.bound-statement */
 export type BoundStatement = Readonly<{
   first: (column: string) => Promise<unknown>;
   run: () => Promise<unknown>;
 }>;
 
+/** @hime5 repositories.app-store.app-store-env */
 export type AppStoreEnv = Readonly<{
   GITHUB_APP: Readonly<{
     prepare: (
@@ -35,16 +37,22 @@ export type AppStoreEnv = Readonly<{
   SEAL_KEY: string;
 }>;
 
+/** @hime5 repositories.app-store.store-row */
 export type StoreRow = Readonly<{ env: AppStoreEnv; name: string }>;
 
+/** @hime5 repositories.app-store.sealed-entry */
 export type SealedEntry = StoreRow & Readonly<{ plaintext: string }>;
 
+/** @hime5 repositories.app-store.row-swap */
 export type RowSwap = StoreRow & Readonly<{ expected: Option.Option<string>; value: string }>;
 
+/** @hime5 repositories.app-store.row-take */
 export type RowTake = StoreRow & Readonly<{ expected: string }>;
 
+/** @hime5 repositories.app-store.row-range */
 export type RowRange = Readonly<{ env: AppStoreEnv; from: string; to: string }>;
 
+/** @hime5 repositories.app-store.sealed-swap */
 export type SealedSwap = SealedEntry & Readonly<{ expected: Option.Option<string> }>;
 
 const decodeCell = Schema.decodeUnknownEffect(Schema.NullOr(Schema.String));

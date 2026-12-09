@@ -6,12 +6,14 @@ import SCRIPT from "./demo-script.json" with { type: "json" };
 import { Talk } from "./talk.ts";
 import type { Line } from "./talk.ts";
 
+/** @hime5 utsushimi.script.swing */
 export interface Swing {
   readonly count: number;
   readonly amp: number;
   readonly period: number;
 }
 
+/** @hime5 utsushimi.script.cue */
 export interface Cue {
   readonly wait?: number;
   readonly afterSpeech?: number;
@@ -37,6 +39,7 @@ export interface Cue {
   readonly spin?: number;
 }
 
+/** @hime5 utsushimi.script.timed-cue */
 export interface TimedCue {
   readonly cue: Cue;
   readonly time: number;
@@ -46,6 +49,7 @@ export interface TimedCue {
 /** @hime5 utsushimi.script.cues */
 const CUES: readonly Cue[] = SCRIPT;
 
+/** @hime5 utsushimi.script.clock */
 interface Clock {
   readonly time: number;
   readonly speechEnd: number;

@@ -34,6 +34,7 @@ const WIDTH_INDEX = 2;
 /** @hime5 holons.zoom.no-width */
 const NO_WIDTH = 0;
 
+/** @hime5 holons.zoom.zoom-input */
 export type ZoomInput =
   | Readonly<{ kind: "wheel"; deltaY: number; ctrlKey: boolean }>
   | Readonly<{ kind: "dblclick" }>

@@ -3,6 +3,7 @@ import { Schema } from "effect";
 
 import { TimeOut } from "#/model/index.ts";
 
+/** @hime5 portal.watashi.memo.memo */
 export const Memo = Schema.Struct({
   ref: Schema.String,
   project: Schema.String,
@@ -15,10 +16,13 @@ export const Memo = Schema.Struct({
   retracted: Schema.optionalKey(Schema.Struct({ at: Schema.String, reason: Schema.String })),
 });
 
+/** @hime5 portal.watashi.memo.memo-list */
 export const MemoList = Schema.Struct({ total: Schema.Int, items: Schema.Array(Memo) });
 
+/** @hime5 portal.watashi.memo.memo-views */
 export const MemoViews = Schema.Struct({ items: Schema.Array(Memo) });
 
+/** @hime5 portal.watashi.memo.memo-projects */
 export const MemoProjects = Schema.Struct({
   projects: Schema.Array(
     Schema.Struct({ project: Schema.String, memos: Schema.Int, updatedAt: TimeOut }),

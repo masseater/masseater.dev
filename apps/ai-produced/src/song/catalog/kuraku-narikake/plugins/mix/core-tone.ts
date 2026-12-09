@@ -83,6 +83,7 @@ const AT = {
   topAgain: 16,
 } as const;
 
+/** @hime5 ai-produced.kuraku-narikake.core-tone.triple */
 type Triple = readonly [Float32Array, Float32Array, Float32Array];
 
 const channelSplit = (

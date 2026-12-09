@@ -23,13 +23,13 @@ const GENERATED_FORMAT = new Intl.DateTimeFormat("ja-JP", {
   timeStyle: "short",
 });
 
-type Style = "full" | "compact";
-
 /** @hime5 nimado.format.formats */
-const FORMATS: Readonly<Record<Style, (count: number) => string>> = {
-  full: (count) => NUMBER_FORMAT.format(count),
-  compact: (count) => COMPACT_FORMAT.format(count),
-};
+const FORMATS = {
+  full: (count: number): string => NUMBER_FORMAT.format(count),
+  compact: (count: number): string => COMPACT_FORMAT.format(count),
+} as const;
+
+type Style = keyof typeof FORMATS;
 
 const formatWith =
   (style: Style) =>

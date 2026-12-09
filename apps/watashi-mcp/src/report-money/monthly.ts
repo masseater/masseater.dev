@@ -3,10 +3,13 @@ import { Array as Arr, String as Str, pipe } from "effect";
 import type { Category } from "#/ledger/index.ts";
 import { totalOn } from "#/ledger/index.ts";
 
+/** @hime5 watashi-mcp.report-money.monthly.day-total */
 export type DayTotal = Readonly<{ date: string; category: Category; amount: number }>;
 
+/** @hime5 watashi-mcp.report-money.monthly.month */
 export type Month = Readonly<{ month: string; income: number; expense: number; balance: number }>;
 
+/** @hime5 watashi-mcp.report-money.monthly.month-range */
 export type MonthRange = Readonly<{ from: string; to: string; totals: readonly DayTotal[] }>;
 
 /** @hime5 watashi-mcp.monthly.months-per-year */

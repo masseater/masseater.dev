@@ -24,6 +24,7 @@ import { secretDetector } from "./detector.ts";
 import type { Detector } from "./detector.ts";
 import { maskWith } from "./mask.ts";
 
+/** @hime5 watashi.mask.test.finding */
 type Finding = Effect.Success<ReturnType<Detector>>[number];
 
 /** @hime5 watashi.mask.test.image-length */
@@ -90,6 +91,7 @@ const detectWord =
       ),
     );
 
+/** @hime5 watashi.mask.test.recorder */
 type Recorder = Readonly<{ seen: () => string; detect: Detector }>;
 
 const recorder = (): Recorder => {

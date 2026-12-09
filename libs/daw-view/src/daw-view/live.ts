@@ -26,11 +26,13 @@ const unavailable = (cause: unknown): LiveUnavailable =>
 
 const heardOf = Schema.decodeUnknownOption(HeardSchema);
 
+/** @hime5 daw-view.live.live-node */
 export interface LiveNode {
   readonly send: (message: MixMessage) => void;
   readonly connect: (to: AnalyserNode) => void;
 }
 
+/** @hime5 daw-view.live.live-opening */
 export interface LiveOpening {
   readonly context: AudioContext;
   readonly live: LiveMix;

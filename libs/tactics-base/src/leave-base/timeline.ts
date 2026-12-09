@@ -1,5 +1,6 @@
 import type { Form } from "#/form.ts";
 
+/** @hime5 tactics-base.timeline.phase */
 export type Phase = "ground" | "ink" | "splash" | "wipeout";
 
 /** @hime5 tactics-base.timeline.times */

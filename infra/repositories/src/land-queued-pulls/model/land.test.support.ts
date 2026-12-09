@@ -22,8 +22,10 @@ const CONTEXT = { defaultBranch: MAIN, redMain: false, required: REQUIRED };
 
 export const ready = (number: number): PullRequest => ({ ...pull(number), checks: PASSED });
 
+/** @hime5 repositories.land.test.support.numbers */
 export type Numbers = Ref.Ref<readonly number[]>;
 
+/** @hime5 repositories.land.test.support.calls */
 export type Calls = Readonly<{
   abandoned: Ref.Ref<readonly string[]>;
   disabled: Numbers;
@@ -35,6 +37,7 @@ export type Calls = Readonly<{
   updated: Numbers;
 }>;
 
+/** @hime5 repositories.land.test.support.reasons */
 export type Reasons = ReadonlyMap<number, string>;
 
 const remember = (calls: Numbers, number: number): Effect.Effect<void> =>
@@ -75,6 +78,7 @@ const hasBranch = ({
     Arr.some((number) => branchOf(number) === branch),
   );
 
+/** @hime5 repositories.land.test.support.open */
 type Open = Ref.Ref<readonly PullRequest[]>;
 
 const drop = (open: Open, number: number): Effect.Effect<void> =>
@@ -96,6 +100,7 @@ const retargetOpen = (open: Open, number: number): Effect.Effect<void> =>
 const landedSha = (number: number): Effect.Effect<Option.Option<string>> =>
   Effect.succeedSome(shaOf(number));
 
+/** @hime5 repositories.land.test.support.options */
 export type Options = Readonly<{
   stale: Reasons;
   staleOnceMerged: Reasons;
@@ -119,6 +124,7 @@ const DEFAULTS: Options = {
 /** @hime5 repositories.land.test.support.batch-number */
 export const BATCH_NUMBER = 99;
 
+/** @hime5 repositories.land.test.support.built */
 export type Built = Readonly<{ members: readonly PullRequest[]; checks: Batch["checks"] }>;
 
 export const batchOf = ({ members, checks }: Built): Batch => ({
@@ -206,11 +212,13 @@ const fake = (
     return { gateway, calls };
   });
 
+/** @hime5 repositories.land.test.support.run */
 export type Run = Readonly<{ outcome: Outcome; calls: Calls }>;
 
 /** @hime5 repositories.land.test.support.clock */
 const clock = TestClock.layer();
 
+/** @hime5 repositories.land.test.support.setup */
 export type Setup = Partial<Options> & Readonly<{ pulls: readonly PullRequest[] }>;
 
 export const scenario = ({ pulls, ...options }: Setup): Effect.Effect<Run, GitHubRequestFailed> =>

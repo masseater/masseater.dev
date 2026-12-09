@@ -20,6 +20,7 @@ const SECONDS_PER_MINUTE = 60;
 /** @hime5 nembrook.timeline.open */
 const OPEN = "open";
 
+/** @hime5 nembrook.project.timeline.seam */
 export interface Seam {
   readonly id: string;
   readonly before: Block;

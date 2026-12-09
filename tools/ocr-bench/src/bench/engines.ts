@@ -1,5 +1,6 @@
 import { String as Str } from "effect";
 
+/** @hime5 ocr-bench.engines.engine */
 export type Engine =
   | Readonly<{ kind: "recorded"; id: string; label: string }>
   | Readonly<{ kind: "tesseract"; id: string; label: string }>

@@ -12,6 +12,7 @@ const STEP = 1;
 /** @hime5 fumx-studio.curves.next */
 const NEXT = 1;
 
+/** @hime5 fumx-studio.studio.curves.curve */
 export interface Curve {
   readonly curve: Float32Array;
   readonly every: number;
@@ -37,6 +38,7 @@ export const curveApplied =
     }
   };
 
+/** @hime5 fumx-studio.studio.curves.knee */
 export interface Knee {
   readonly threshold: number;
   readonly knee: number;

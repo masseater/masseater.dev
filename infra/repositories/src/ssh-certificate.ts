@@ -52,6 +52,7 @@ const failedWith = (message: string) => (): SshCertificateFailed =>
 
 export type SigningPair = Readonly<CryptoKeyPair>;
 
+/** @hime5 repositories.ssh-certificate.certificate-request */
 export type CertificateRequest = Readonly<{
   ca: SigningPair;
   publicKey: string;

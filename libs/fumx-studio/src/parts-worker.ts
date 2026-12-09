@@ -10,18 +10,22 @@ import type { Ledger, Logged } from "#/studio/index.ts";
 /** @hime5 fumx-studio.parts-worker.first */
 const FIRST = 0;
 
+/** @hime5 fumx-studio.parts-worker.part-source */
 export interface PartSource {
   readonly song: Song;
   readonly plugins: Plugins;
 }
 
+/** @hime5 fumx-studio.parts-worker.part-sources */
 export type PartSources = (song: string) => Promise<PartSource>;
 
+/** @hime5 fumx-studio.parts-worker.collected */
 interface Collected {
   readonly ledger: Ledger;
   readonly taken: () => readonly Logged[];
 }
 
+/** @hime5 fumx-studio.parts-worker.held */
 interface Held {
   readonly get: () => Option.Option<readonly [Song, Session]>;
   readonly set: (song: Song, session: Session) => void;

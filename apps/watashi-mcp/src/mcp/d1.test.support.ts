@@ -36,3 +36,11 @@ export const sql = (statement: string): Effect.Effect<unknown> =>
   testD1.database.pipe(
     Effect.flatMap((database) => Effect.promise(() => database.prepare(statement).run())),
   );
+
+/** @hime5 watashi-mcp.d1.test.support.sample-book */
+export const SAMPLE_BOOK = {
+  record: "media_item",
+  source: "said",
+  mediaType: "book",
+  title: "三体",
+} as const;

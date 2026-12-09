@@ -1,5 +1,6 @@
 import type { FacilityKind } from "#/facility/index.ts";
 
+/** @hime5 tactics-base.brief.unit-brief */
 export type UnitBrief = Readonly<{
   name: string;
   kind: string;
@@ -7,6 +8,7 @@ export type UnitBrief = Readonly<{
   href: string;
 }>;
 
+/** @hime5 tactics-base.brief.facility-brief */
 export type FacilityBrief = Readonly<{
   kind: FacilityKind;
   name: string;
@@ -14,11 +16,13 @@ export type FacilityBrief = Readonly<{
   href: string;
 }>;
 
+/** @hime5 tactics-base.brief.base-event */
 export type BaseEvent =
   | Readonly<{ event: "unsupported" }>
   | Readonly<{ event: "ready"; setupMillis: number }>
   | Readonly<{ event: "frames"; count: number; meanMillis: number; worstMillis: number }>;
 
+/** @hime5 tactics-base.brief.brief */
 export type Brief = Readonly<{
   lead: Readonly<{ name: string; description: string }>;
   units: readonly UnitBrief[];

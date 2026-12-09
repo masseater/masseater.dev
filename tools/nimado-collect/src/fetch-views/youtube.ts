@@ -15,13 +15,17 @@ const BACKOFF_SECONDS = 5;
 /** @hime5 nimado-collect.youtube.backoff */
 const BACKOFF = Duration.seconds(BACKOFF_SECONDS);
 
+/** @hime5 nimado-collect.youtube.statistics */
 const Statistics = Schema.Struct({ viewCount: Schema.optionalKey(Schema.FiniteFromString) });
 
+/** @hime5 nimado-collect.youtube.item */
 const Item = Schema.Struct({ id: Schema.String, statistics: Schema.optionalKey(Statistics) });
 
+/** @hime5 nimado-collect.youtube.videos-response */
 const VideosResponse = Schema.Struct({ items: Item.pipe(Schema.Array, Schema.optionalKey) });
 
 type ItemValue = typeof Item.Type;
+/** @hime5 nimado-collect.youtube.failure */
 type Failure = HttpClientError.HttpClientError | Schema.SchemaError;
 
 const countOf = ({ id, statistics }: ItemValue): readonly (readonly [string, number])[] =>

@@ -1,7 +1,9 @@
 import { Array as Arr, Option, pipe } from "effect";
 
+/** @hime5 work-metrics.pairs.commit */
 export type Commit = Readonly<{ sha: string; subject: string; merge: boolean }>;
 
+/** @hime5 work-metrics.pairs.pair */
 export type Pair = Readonly<{ raw: string; fix: string }>;
 
 /** @hime5 work-metrics.pairs.raw */

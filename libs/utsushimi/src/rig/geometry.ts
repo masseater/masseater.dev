@@ -46,6 +46,7 @@ const BODY = {
   shoulder: 0.5,
 };
 
+/** @hime5 utsushimi.geometry.row */
 interface Row {
   readonly y: number;
   readonly radius: number;
@@ -74,6 +75,7 @@ const rowOf = (head: Head, surface: Surface, at: Vec): Row => {
   };
 };
 
+/** @hime5 utsushimi.geometry.yaw-depth */
 interface YawDepth {
   readonly near: number;
   readonly amount: number;

@@ -3,11 +3,13 @@ import { Array as Arr, DateTime, Option, Order, Record as Rec, String as Str, pi
 
 import type { MemoValue } from "#/watashi/index.ts";
 
+/** @hime5 portal.weeks.weeks.weeks-search-value */
 export type WeeksSearchValue = Readonly<{
   project?: string | undefined;
   keyword?: string | undefined;
 }>;
 
+/** @hime5 portal.weeks.weeks.week-value */
 export type WeekValue = Readonly<{
   start: string;
   label: string;
@@ -15,8 +17,10 @@ export type WeekValue = Readonly<{
   memos: readonly MemoValue[];
 }>;
 
+/** @hime5 portal.weeks.weeks.month-value */
 export type MonthValue = Readonly<{ key: string; label: string; weeks: readonly WeekValue[] }>;
 
+/** @hime5 portal.weeks.weeks.dated */
 type Dated = Readonly<{ start: string; memo: MemoValue }>;
 
 /** @hime5 portal.weeks.week-name */

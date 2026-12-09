@@ -26,6 +26,7 @@ const SILENT = 0;
 /** @hime5 fumx-studio.filter.at */
 const AT = { ic1: 0, ic2: 1, a1: 2, a2: 3, a3: 4, band: 5, low: 6, size: 7 } as const;
 
+/** @hime5 fumx-studio.dsp.filter.cutoff */
 export type Cutoff = number | ((index: number) => number);
 
 /** @hime5 fumx-studio.filter.svf */
@@ -33,12 +34,14 @@ export const SVF = { low: 0, high: 1, band: 2 } as const;
 
 export type SvfKind = (typeof SVF)[keyof typeof SVF];
 
+/** @hime5 fumx-studio.dsp.filter.svf-options */
 export interface SvfOptions extends Span {
   readonly kind: SvfKind;
   readonly cutoff: Cutoff;
   readonly resonance?: number;
 }
 
+/** @hime5 fumx-studio.dsp.filter.svf-run */
 interface SvfRun {
   readonly state: Float64Array;
   readonly damping: number;
@@ -48,6 +51,7 @@ interface SvfRun {
   readonly end: number;
 }
 
+/** @hime5 fumx-studio.dsp.filter.range */
 export interface Range {
   readonly low: number;
   readonly high: number;

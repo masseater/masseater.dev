@@ -51,6 +51,7 @@ const CORE = {
 /** @hime5 tactics-base.survey.unit */
 const UNIT = { low: 0, high: 1 } as const;
 
+/** @hime5 tactics-base.survey.survey */
 export type Survey = Readonly<{
   cell: Cell;
   spot: Vector3;

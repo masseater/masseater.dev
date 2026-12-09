@@ -10,6 +10,7 @@ import type { Life } from "./context.ts";
 import { MASTER } from "./mastering.ts";
 import { toned } from "./tone.ts";
 
+/** @hime5 ai-produced.life-is-but-a.master.mastered */
 export interface Mastered {
   readonly left: Float32Array<ArrayBuffer>;
   readonly right: Float32Array<ArrayBuffer>;

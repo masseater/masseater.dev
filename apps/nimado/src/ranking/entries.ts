@@ -12,12 +12,15 @@ export type MetaValue = typeof Meta.Type;
 export type TableValue = typeof Table.Type;
 export type DayValue = typeof DayViews.Type;
 
+/** @hime5 nimado.entries.entries */
 export type Entries =
   | Readonly<{ status: "short" }>
   | Readonly<{ status: "success"; entries: readonly Ranked[] }>;
 
+/** @hime5 nimado.entries.day-request */
 export type DayRequest = Readonly<{ platform: PlatformName; date: string }>;
 
+/** @hime5 nimado.entries.period */
 interface Period {
   readonly window: Option.Option<Window>;
   readonly platforms: readonly PlatformName[];

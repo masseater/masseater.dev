@@ -17,6 +17,7 @@ const ROOT = [
   "max-sm:pb-12",
 ] as const;
 
+/** @hime5 daw-view.parts */
 export interface Parts {
   readonly root: HTMLElement;
   readonly header: Header;
@@ -25,6 +26,7 @@ export interface Parts {
   readonly roll: RollPanel;
 }
 
+/** @hime5 daw-view.parts.surfaces */
 export interface Surfaces {
   readonly wave: CanvasRenderingContext2D;
   readonly spectrum: CanvasRenderingContext2D;
@@ -32,6 +34,7 @@ export interface Surfaces {
   readonly roll: CanvasRenderingContext2D;
 }
 
+/** @hime5 daw-view.parts.content */
 export interface Content extends Heading {
   readonly credits: readonly Credit[];
 }

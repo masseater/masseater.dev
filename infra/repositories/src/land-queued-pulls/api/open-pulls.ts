@@ -20,6 +20,7 @@ const PACE = Duration.fromInputUnsafe("3 seconds");
 /** @hime5 repositories.open-pulls.all-at-once */
 const ALL_AT_ONCE = 4;
 
+/** @hime5 repositories.open-pulls.numbered */
 type Numbered = Readonly<{ client: Octokit; repo: string; number: number }>;
 
 const read = ({ client, repo, number }: Numbered): Effect.Effect<string, GitHubRequestFailed> =>
@@ -52,6 +53,7 @@ const commitsOf = ({
     }),
   ).pipe(Effect.map(Arr.map(({ sha }) => sha)));
 
+/** @hime5 repositories.open-pulls.head */
 export type Head = Readonly<{ scope: Scope; head: string; required: ReadonlySet<string> }>;
 
 const jobsOf = (
@@ -88,6 +90,7 @@ export const checksOf = ({
 
 type Listed = Awaited<ReturnType<Octokit["rest"]["pulls"]["list"]>>["data"][number];
 
+/** @hime5 repositories.open-pulls.details */
 type Details = Readonly<{
   state: string;
   commits: readonly string[];
@@ -131,6 +134,7 @@ const toPull = (pull: Listed, details: Details): PullRequest => ({
   checks: details.checks,
 });
 
+/** @hime5 repositories.open-pulls.open */
 export type Open = Readonly<{ scope: Scope; required: ReadonlySet<string> }>;
 
 export const listOpenPulls = ({

@@ -20,6 +20,7 @@ import { ONE } from "./units.ts";
 /** @hime5 nembrook.clashes.bass-min-len */
 const BASS_MIN_LEN = 2.5;
 
+/** @hime5 nembrook.render-medley.clashes.clash */
 export interface Clash {
   readonly first: Track;
   readonly second: Track;

@@ -25,6 +25,7 @@ const PRINCIPAL = "u1";
 const generateKey = (): ReturnType<ReturnType<typeof signingKey>> =>
   signingKey(SSH_CA)(memoryStore().env);
 
+/** @hime5 repositories.ssh-certificate.test.extension-names */
 const ExtensionNames = Schema.Array(Schema.Struct({ name: Schema.String }));
 
 const extensionNames = Schema.decodeUnknownEffect(ExtensionNames);

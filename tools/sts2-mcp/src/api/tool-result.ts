@@ -7,10 +7,16 @@ import { failure, text } from "#/tool-result.ts";
 import { Vm } from "./vm.ts";
 import type { Output } from "./vm.ts";
 
-/** @internal */
+/**
+ * @hime5 sts2-mcp.tool-result.services
+ * @internal
+ */
 export type Services = Vm | HttpClient.HttpClient;
 
-/** @internal */
+/**
+ * @hime5 sts2-mcp.tool-result.runner
+ * @internal
+ */
 export type Runner = (
   effect: Effect.Effect<CallToolResult, never, Services>,
 ) => Promise<CallToolResult>;

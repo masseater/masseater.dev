@@ -9,7 +9,10 @@ import { WeeksPage } from "#/weeks/index.ts";
 
 import { described } from "./page-head.ts";
 
-/** @hime5 portal.memo-pages.memo-pages @stability experimental */
+/**
+ * @hime5 portal.memo-pages.memo-pages
+ * @stability experimental
+ */
 export const memoPages: Pick<PageMap<typeof AppRoute>, "Records" | "Memos" | "Memo" | "Weeks"> = {
   Records: page(RecordsPage, {
     props: (route) => ({ route }),

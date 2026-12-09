@@ -3,10 +3,13 @@ import { LEAVE_AFTER } from "#/leave-base/index.ts";
 import type { Focus } from "./focus.ts";
 import { OPEN_FOR } from "./opening.ts";
 
+/** @hime5 tactics-base.transition.ticket */
 export type Ticket = Readonly<{ next: Focus; passes: boolean }>;
 
+/** @hime5 tactics-base.transition.hour */
 export type Hour = Readonly<{ now: number; still: boolean }>;
 
+/** @hime5 tactics-base.transition.due */
 export type Due = "follow" | "open" | "return" | "wait";
 
 /** @hime5 tactics-base.transition.hold */

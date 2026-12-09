@@ -26,6 +26,7 @@ export const EX_KEYS = [
 
 export type ExKey = (typeof EX_KEYS)[number];
 
+/** @hime5 utsushimi.expressions.expression-table */
 export type ExpressionTable = Readonly<Record<string, ExpressionSpec>>;
 
 /** @hime5 utsushimi.expressions.built-in */

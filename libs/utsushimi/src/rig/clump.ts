@@ -11,6 +11,7 @@ import type { SpringShape } from "./spring.ts";
 import type { Surface, Surfaces } from "./surfaces.ts";
 import type { Hair, SwayKind } from "./sway.ts";
 
+/** @hime5 utsushimi.clump.rig */
 export interface Rig {
   readonly head: Head;
   readonly surfaces: Surfaces;
@@ -118,6 +119,7 @@ const placeOf = (axis: Axis, at: Vec): { readonly along: number; readonly across
   };
 };
 
+/** @hime5 utsushimi.clump.wrap */
 interface Wrap {
   readonly weight: number;
   readonly center: number;

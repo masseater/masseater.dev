@@ -32,6 +32,7 @@ const CLASS = {
   text: "text-ink",
 } as const;
 
+/** @hime5 daw-view.readout.readout-input */
 export interface ReadoutInput {
   readonly tracks: readonly Track[];
   readonly hover: Option.Option<NoteEvent>;
@@ -40,11 +41,13 @@ export interface ReadoutInput {
   readonly tint: Tint;
 }
 
+/** @hime5 daw-view.readout.entry */
 interface Entry {
   readonly track: Track;
   readonly text: string;
 }
 
+/** @hime5 daw-view.readout */
 interface Readout {
   readonly entries: readonly Entry[];
   readonly tail: string;

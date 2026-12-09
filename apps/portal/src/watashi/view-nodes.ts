@@ -81,6 +81,7 @@ const ListView = <Msg>({
       ),
     );
 
+/** @hime5 portal.watashi.view-nodes.link-item */
 type LinkItem = Readonly<{ href: string; label: string }>;
 
 const LinkLine = <Msg>({

@@ -4,6 +4,7 @@ import { expect, test } from "vite-plus/test";
 import { LABEL_ID, Sort, directionOf, nextSort, sortRows } from "./sorting.ts";
 import type { SortState, TableColumn } from "./sorting.ts";
 
+/** @hime5 decision-bench.sorting.test.row */
 type Row = Readonly<{ name: string; score: number }>;
 
 /** @hime5 decision-bench.sorting.test.score */

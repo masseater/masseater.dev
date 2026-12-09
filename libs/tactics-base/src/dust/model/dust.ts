@@ -6,8 +6,10 @@ import { hash } from "#/hash.ts";
 import { SPECS } from "./spec.ts";
 import type { Burst, Shape } from "./spec.ts";
 
+/** @hime5 tactics-base.dust.spark */
 export type Spark = Readonly<{ at: Vector3; size: number; colour: string }>;
 
+/** @hime5 tactics-base.dust.place */
 type Place = (burst: Burst, index: number) => Vector3;
 
 /** @hime5 tactics-base.dust.ring */

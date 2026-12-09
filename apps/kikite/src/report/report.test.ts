@@ -6,6 +6,7 @@ import type { Entry, Rating } from "#/interview/index.ts";
 
 import { reportOf } from "./report.ts";
 
+/** @hime5 kikite.report.test.step */
 type Step =
   | Readonly<{ at: number; strategy: StrategyId; rating: Rating }>
   | Readonly<{ at: number }>;

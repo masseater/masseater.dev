@@ -1,5 +1,7 @@
+/** @hime5 nembrook.render-medley.limiter.channel */
 export type Channel = Float32Array<ArrayBuffer>;
 
+/** @hime5 nembrook.render-medley.limiter.stereo */
 export type Stereo = readonly [Channel, Channel];
 
 /** @hime5 nembrook.limiter.none */
@@ -8,6 +10,7 @@ const NONE = 0;
 /** @hime5 nembrook.limiter.one */
 const ONE = 1;
 
+/** @hime5 nembrook.render-medley.limiter.limiter-settings */
 export interface LimiterSettings {
   readonly gain: number;
   readonly ceiling: number;
@@ -55,6 +58,7 @@ const suffixMinima = (need: Channel, width: number): Channel => {
   return minima;
 };
 
+/** @hime5 nembrook.render-medley.limiter.minima */
 interface Minima {
   readonly need: Channel;
   readonly prefix: Channel;

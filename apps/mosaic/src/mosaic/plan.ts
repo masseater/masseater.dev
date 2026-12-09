@@ -23,6 +23,7 @@ const HOVER_WIDTH = 2;
 /** @hime5 mosaic.plan.selection-width */
 const SELECTION_WIDTH = 3;
 
+/** @hime5 mosaic.plan.span */
 export interface Span {
   readonly col: number;
   readonly row: number;
@@ -30,22 +31,26 @@ export interface Span {
   readonly rows: number;
 }
 
+/** @hime5 mosaic.plan.item */
 export interface Item {
   readonly image: HTMLImageElement;
   readonly span: Span;
 }
 
+/** @hime5 mosaic.plan.outline */
 export interface Outline {
   readonly span: Span;
   readonly width: number;
   readonly kind: "hover" | "selection";
 }
 
+/** @hime5 mosaic.plan.source */
 export interface Source {
   readonly scene: Scene;
   readonly sprites: Sprites;
 }
 
+/** @hime5 mosaic.plan.range */
 interface Range {
   readonly firstCol: number;
   readonly lastCol: number;
@@ -53,6 +58,7 @@ interface Range {
   readonly lastRow: number;
 }
 
+/** @hime5 mosaic.plan.block-at */
 interface BlockAt {
   readonly sheet: number;
   readonly level: Level;

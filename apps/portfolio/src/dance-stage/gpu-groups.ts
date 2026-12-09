@@ -11,8 +11,10 @@ import type { Asset } from "./renderer.ts";
 /** @hime5 portfolio.gpu-groups.next */
 const NEXT = 1;
 
-export type Images = Record<"dance" | Asset, GPUTexture>;
+/** @hime5 portfolio.dance-stage.gpu-groups.images */
+export type Images = Record<Asset, GPUTexture> & { dance: GPUTexture };
 
+/** @hime5 portfolio.dance-stage.gpu-groups.stage */
 export type Stage = Readonly<{
   pass: Pass;
   gpu: GpuPass;
@@ -22,6 +24,7 @@ export type Stage = Readonly<{
   targets: readonly GPUTexture[];
 }>;
 
+/** @hime5 portfolio.dance-stage.gpu-groups.context */
 export type Context = Readonly<{
   device: GPUDevice;
   setup: Setup;
@@ -38,6 +41,7 @@ export type Context = Readonly<{
   clock: { tick: number };
 }>;
 
+/** @hime5 portfolio.dance-stage.gpu-groups.sizes */
 export type Sizes = Readonly<{ offscreen: Size; screen: Size }>;
 
 export const writeTarget: Fn<

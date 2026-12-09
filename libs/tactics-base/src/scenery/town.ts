@@ -13,12 +13,16 @@ import type { District, Site } from "#/terrain/index.ts";
 
 type BuildingKind = keyof typeof buildings;
 
+/** @hime5 tactics-base.town.curve */
 type Curve = Readonly<{ base: number; gain: number; power: number }>;
 
+/** @hime5 tactics-base.town.shape */
 type Shape = Readonly<{ near: Curve; far: Curve; low: boolean; widen: number; turned: boolean }>;
 
+/** @hime5 tactics-base.town.raised */
 type Raised = Readonly<{ site: Site; kind: BuildingKind; far: boolean }>;
 
+/** @hime5 tactics-base.town.town */
 export type Town = Readonly<{ group: Group; beacons: readonly Object3D[] }>;
 
 /** @hime5 tactics-base.town.districts */
@@ -210,6 +214,7 @@ const beaconOf = (raised: Raised): MeshBox => {
   };
 };
 
+/** @hime5 tactics-base.town.mesh-box */
 type MeshBox = Readonly<{ min: readonly number[]; max: readonly number[]; color: string }>;
 
 const beaconsOf = (lots: readonly Raised[], paints: Paints): readonly Object3D[] => {

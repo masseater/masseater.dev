@@ -11,6 +11,7 @@ const SILENT = 0;
 /** @hime5 fumx-studio.player.one */
 const ONE = 1;
 
+/** @hime5 fumx-studio.play-song.player.stage-schema */
 const StageSchema = Schema.Union([
   Schema.Struct({
     kind: Schema.Literal("gain"),
@@ -22,6 +23,7 @@ const StageSchema = Schema.Union([
 
 type Stage = typeof StageSchema.Type;
 
+/** @hime5 fumx-studio.play-song.player.live-init-schema */
 export const LiveInitSchema = Schema.Struct({
   frames: Schema.Finite,
   tracks: Schema.Finite,
@@ -35,6 +37,7 @@ const initOf = Schema.decodeUnknownOption(LiveInitSchema);
 /** @hime5 fumx-studio.player.empty */
 const EMPTY: LiveInit = { frames: SILENT, tracks: SILENT, stages: [] };
 
+/** @hime5 fumx-studio.play-song.player.step */
 type Step = (value: number, at: number) => number;
 
 const stepOf = (stage: Stage): Step =>

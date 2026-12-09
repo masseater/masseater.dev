@@ -2,6 +2,7 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 portal.ui.chart-legend.legend-item */
 export type LegendItem = Readonly<{ label: string; swatch: string }>;
 
 /** @hime5 portal.chart-legend.label */

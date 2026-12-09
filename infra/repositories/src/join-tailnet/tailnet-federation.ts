@@ -10,6 +10,7 @@ export const TAILNET_STACK = `${PREFIX}tailnet`;
 /** @hime5 repositories.tailnet-federation.stage */
 const STAGE = "prod";
 
+/** @hime5 repositories.tailnet-federation.federation-schema */
 const FederationSchema = Schema.Struct({
   TAILNET_CLIENT_ID: Schema.String,
   TAILNET_AUDIENCE: Schema.String,

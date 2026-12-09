@@ -1,6 +1,7 @@
 /** @hime5 mosaic.storage.files-dir */
 export const FILES_DIR = "files";
 
+/** @hime5 mosaic.storage.variant-ref */
 export interface VariantRef {
   readonly slug: string;
   readonly variant: number;

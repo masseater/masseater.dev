@@ -9,8 +9,10 @@ import type { EyeSpan, LidShape } from "./key-quad.ts";
 import type { Base } from "./key-weights.ts";
 import type { AvatarSpec, Layer } from "./spec.ts";
 
-/** @hime5 utsushimi.rig.key-eye-build.eye-sides */
-export const EYE_SIDES = ["R", "L"] as const;
+/** @hime5 utsushimi.rig.key-eye-build.eye-side */
+export const EYE_SIDE = { right: "R", left: "L" } as const;
+
+export const EYE_SIDES = [EYE_SIDE.right, EYE_SIDE.left] as const;
 
 export type EyeSide = (typeof EYE_SIDES)[number];
 
@@ -39,6 +41,7 @@ const REST = { min: 0.6, max: 1 };
 /** @hime5 utsushimi.rig.key-eye-build.follow */
 const FOLLOW = { lash: 1, line: 0.4 };
 
+/** @hime5 utsushimi.key-eye-build.key-eye-parts */
 export interface KeyEyeParts {
   readonly quads: ReadonlyMap<string, KeyQuad>;
   readonly open: KeyQuad;
@@ -49,6 +52,7 @@ export interface KeyEyeParts {
   readonly rest: number;
 }
 
+/** @hime5 utsushimi.key-eye-build.source */
 export interface Source {
   readonly spec: AvatarSpec;
   readonly byName: ReadonlyMap<string, Layer>;
@@ -63,7 +67,7 @@ const shapesOf = (source: Source): readonly (readonly [string, LidShape])[] =>
   pipe(
     Option.fromNullishOr(source.spec.keyEye),
     Option.map((keyEye) => {
-      if (source.side === "R") {
+      if (source.side === EYE_SIDE.right) {
         return keyEye.right;
       }
       return keyEye.left;

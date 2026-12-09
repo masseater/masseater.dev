@@ -1,3 +1,4 @@
+/** @hime5 daw-view.loop */
 export interface Loop {
   readonly kick: () => void;
   readonly paint: () => void;

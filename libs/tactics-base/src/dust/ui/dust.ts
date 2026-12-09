@@ -4,6 +4,7 @@ import { BoxGeometry, Group, Mesh, MeshBasicMaterial } from "three";
 import type { Spark } from "#/dust/model/index.ts";
 import { DETAIL_LAYER } from "#/layers.ts";
 
+/** @hime5 tactics-base.dust.dust */
 export type Dust = Readonly<{ group: Group; show: (sparks: readonly Spark[]) => void }>;
 
 /** @hime5 tactics-base.dust.limit */

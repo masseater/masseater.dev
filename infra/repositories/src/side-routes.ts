@@ -11,6 +11,7 @@ import { exposureRoute } from "#/report-exposure/index.ts";
 
 import { queueMinter } from "./queue-minter.ts";
 
+/** @hime5 repositories.side-routes.side-route-input */
 export type SideRouteInput = Readonly<{ request: Request; env: QueuedEnv & GitHubAppEnv }>;
 
 export const sideRoute = (input: SideRouteInput): Option.Option<Effect.Effect<Response>> =>

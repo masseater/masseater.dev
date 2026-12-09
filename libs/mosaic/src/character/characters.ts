@@ -1,5 +1,6 @@
 import characters from "./characters.json" with { type: "json" };
 
+/** @hime5 mosaic.character.characters.character */
 export interface Character {
   readonly slug: string;
   readonly name: string;

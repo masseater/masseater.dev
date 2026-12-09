@@ -20,4 +20,4 @@ export { hasMovement } from "./movement.ts";
 /** @stability experimental */
 export { MoneyLink } from "./money-link.ts";
 /** @stability experimental */
-export { MonthBars, monthLines } from "./month-bars.ts";
+export { MONEY_LABELS, MonthBars, monthLines } from "./month-bars.ts";

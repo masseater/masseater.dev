@@ -15,6 +15,7 @@ const EMBED_BATCH = 32;
 
 const fail = failedAt("workers ai");
 
+/** @hime5 watashi-mcp.trait.trait-embed.embed */
 export type Embed = (
   text: readonly string[],
   options: GatewayOptions,

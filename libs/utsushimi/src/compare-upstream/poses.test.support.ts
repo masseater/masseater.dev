@@ -1,10 +1,12 @@
 import { Array as Arr, pipe } from "effect";
 
 import type { MODEL_NAMES } from "#/config/index.ts";
+import { EXPRESSION } from "#/control-panel/index.ts";
 import { VOWELS } from "#/vowels.ts";
 
 export type ModelName = (typeof MODEL_NAMES)[number];
 
+/** @hime5 utsushimi.poses.test.support.pose */
 export interface Pose {
   readonly id: string;
   readonly query: string;
@@ -19,30 +21,29 @@ const STATIC_SECONDS = 2;
 /** @hime5 utsushimi.poses.test.support.first-index */
 const FIRST_INDEX = 0;
 
-/** @hime5 utsushimi.poses.test.support.expressions */
 export const EXPRESSIONS = [
-  "通常",
-  "にこ",
-  "笑顔",
-  "わーい",
-  "にしし",
-  "にやり",
-  "ウインク",
-  "閉じ目",
-  "びっくり",
-  "ぽかん",
-  "ジト目",
-  "怒り",
-  "困り",
-  "ω",
-  "照れ",
-  "蔑む",
-  "青ざめ",
-  "ハート",
-  "キラキラ",
-  "ぐるぐる",
-  "闇",
-  "てへ",
+  EXPRESSION.normal,
+  EXPRESSION.smile,
+  EXPRESSION.laugh,
+  EXPRESSION.yay,
+  EXPRESSION.grin,
+  EXPRESSION.smirk,
+  EXPRESSION.wink,
+  EXPRESSION.closedEyes,
+  EXPRESSION.surprised,
+  EXPRESSION.blank,
+  EXPRESSION.stare,
+  EXPRESSION.angry,
+  EXPRESSION.troubled,
+  EXPRESSION.catMouth,
+  EXPRESSION.shy,
+  EXPRESSION.scorn,
+  EXPRESSION.pale,
+  EXPRESSION.heart,
+  EXPRESSION.sparkle,
+  EXPRESSION.dizzy,
+  EXPRESSION.dark,
+  EXPRESSION.tehe,
 ] as const;
 
 /** @hime5 utsushimi.poses.test.support.demo-middle */
@@ -83,6 +84,7 @@ export const POSES: readonly Pose[] = [
 /** @hime5 utsushimi.poses.test.support.common */
 const COMMON = "ui=0&bg=transparent";
 
+/** @hime5 utsushimi.poses.test.support.target */
 export interface Target {
   readonly model: ModelName;
   readonly pose: Pose;

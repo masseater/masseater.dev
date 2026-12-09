@@ -4,6 +4,7 @@ import { Effect, Option } from "effect";
 
 import { JAPAN_DATABASE_HINT } from "#/config/index.ts";
 
+/** @hime5 cloudflare-account.japan-database.props */
 export interface JapanDatabaseProps {
   readonly migrations: string;
   readonly name: Option.Option<string>;

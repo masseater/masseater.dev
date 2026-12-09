@@ -1,5 +1,6 @@
 import { Schema } from "effect";
 
+/** @hime5 mosaic.mosaic.level */
 const Level = Schema.Struct({
   tw: Schema.Int,
   th: Schema.Int,
@@ -7,6 +8,7 @@ const Level = Schema.Struct({
   blocks: Schema.Array(Schema.Tuple([Schema.Int, Schema.Int, Schema.String])),
 });
 
+/** @hime5 mosaic.mosaic.tile */
 export const Tile = Schema.Tuple([
   Schema.Int,
   Schema.String,
@@ -15,8 +17,10 @@ export const Tile = Schema.Tuple([
   Schema.String,
 ]);
 
+/** @hime5 mosaic.mosaic.tiles */
 export const Tiles = Schema.Array(Tile);
 
+/** @hime5 mosaic.mosaic.published-mosaic */
 export const PublishedMosaic = Schema.Struct({
   character: Schema.String,
   credit: Schema.String,
@@ -32,4 +36,5 @@ export const PublishedMosaic = Schema.Struct({
   chunk: Schema.Struct({ size: Schema.Int, dir: Schema.String }),
 });
 
+/** @hime5 mosaic.mosaic.candidates */
 export const Candidates = Schema.Tuple([Schema.Int, Schema.Int]).pipe(Schema.Array, Schema.Array);

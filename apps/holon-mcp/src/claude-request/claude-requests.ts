@@ -25,6 +25,7 @@ import { claudeRequests } from "./claude-requests.table.ts";
 
 export type ClaudeRequest = typeof claudeRequests.$inferSelect;
 
+/** @hime5 holon-mcp.claude-requests.new-request */
 export type NewRequest = Readonly<{
   text: string;
   sender: string;
@@ -33,6 +34,7 @@ export type NewRequest = Readonly<{
   slot: Option.Option<number>;
 }>;
 
+/** @hime5 holon-mcp.claude-requests.reply */
 export type Reply = Readonly<{ id: number; reply: string; threadUrl?: string }>;
 
 export class RequestsDb extends Context.Service<RequestsDb, DrizzleD1Database>()(
@@ -211,6 +213,7 @@ export const markWoken = Effect.fn("markWoken")(function* markWoken(
   );
 });
 
+/** @hime5 holon-mcp.claude-requests.requests */
 export type Requests = Effect.Effect<readonly ClaudeRequest[], UpstreamFailed, RequestsDb>;
 
 const scheduleIs = (schedule: Option.Option<string>): SQL | undefined =>

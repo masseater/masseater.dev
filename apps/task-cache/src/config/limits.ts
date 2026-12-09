@@ -24,6 +24,7 @@ const STORED_GIB = 3;
 /** @hime5 task-cache.limits.seconds-per-day */
 export const SECONDS_PER_DAY = 86_400;
 
+/** @hime5 task-cache.limits.limit-values */
 export interface LimitValues {
   readonly requestBytes: number;
   readonly inlineValueBytes: number;
@@ -49,6 +50,7 @@ export const LIMITS: LimitValues = {
   requestsPerMinute: 1200,
 };
 
+/** @hime5 task-cache.config.limits.limits */
 export const Limits = Context.Reference<LimitValues>("task-cache/Limits", {
   defaultValue: () => LIMITS,
 });

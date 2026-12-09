@@ -16,6 +16,7 @@ export const WINDOW_BARS = 4;
 /** @hime5 nembrook.explore-songs.windows.window-beats */
 export const WINDOW_BEATS = WINDOW_BARS * BEATS_PER_BAR;
 
+/** @hime5 nembrook.explore-songs.windows.window */
 export interface Window {
   readonly bar: number;
   readonly beat: number;
@@ -24,6 +25,7 @@ export interface Window {
   readonly sung: number;
 }
 
+/** @hime5 nembrook.explore-songs.windows.bar-range */
 export interface BarRange {
   readonly song: Song;
   readonly from: number;

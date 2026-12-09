@@ -5,11 +5,16 @@ import { Scope } from "#/filter-models/index.ts";
 import { Sort, SortTables, nextSort } from "#/sort-table/index.ts";
 import type { SortState } from "#/sort-table/index.ts";
 
+/** @hime5 decision-bench.model.hovered */
 const Hovered = Schema.Struct({ chart: Schema.String, key: Schema.String });
 
+/** @hime5 decision-bench.model.hidden-series */
 const HiddenSeries = Schema.Record(Schema.String, Schema.Array(Schema.String));
 
-/** @stability experimental */
+/**
+ * @hime5 decision-bench.model.app-model
+ * @stability experimental
+ */
 export const AppModel = Schema.Struct({
   query: Schema.String,
   scope: Scope,
@@ -23,6 +28,19 @@ export const AppModel = Schema.Struct({
 export type AppState = typeof AppModel.Type;
 
 /** @stability experimental */
+export const initialState = (): AppState => ({
+  query: "",
+  scope: Scope.enums.top,
+  sorts: {},
+  hidden: {},
+  focus: Option.none(),
+  hovered: Option.none(),
+});
+
+/**
+ * @hime5 decision-bench.model.app-message
+ * @stability experimental
+ */
 export const AppMessage = UiSchema.TaggedEnum({
   ChangedQuery: { query: Schema.String },
   ChangedScope: { scope: Scope },

@@ -11,6 +11,7 @@ import type { QuotePair, VideoSummary } from "./quote-reach.server.ts";
 
 const byPosition = Order.mapInput(Order.Number, ({ position }: PartRow) => position);
 
+/** @hime5 med-db.song.server.used-part */
 type UsedPart = Readonly<{
   id: number;
   position: number;
@@ -18,6 +19,7 @@ type UsedPart = Readonly<{
   video: VideoSummary;
 }>;
 
+/** @hime5 med-db.song.server.found-song */
 type FoundSong = SongRow & Readonly<{ pageTitle: string; parts: readonly UsedPart[] }>;
 
 const usedPart =
@@ -54,8 +56,10 @@ const findSong = (catalog: Catalog, id: number): Option.Option<FoundSong> =>
     })),
   );
 
+/** @hime5 med-db.song.server.direct-use */
 type DirectUse = VideoSummary & Readonly<{ parts: readonly UsedPart[] }>;
 
+/** @hime5 med-db.song.server.indirect-use */
 type IndirectUse = VideoSummary & Readonly<{ via: readonly VideoSummary[] }>;
 
 const byTitle = Order.make<VideoSummary>((left, right) =>
@@ -100,6 +104,7 @@ const indirectUsage = (catalog: Catalog, reach: readonly QuotePair[]): readonly 
   );
 };
 
+/** @hime5 med-db.song.server.song-uses */
 type SongUses = Readonly<{
   song: FoundSong;
   direct: readonly DirectUse[];

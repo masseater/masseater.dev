@@ -1,22 +1,28 @@
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 
+/** @hime5 portfolio.dance-effect.effect.pass */
 export type Pass = Readonly<{
   frag: string;
   target: Option.Option<string>;
   persistent: boolean;
 }>;
 
+/** @hime5 portfolio.dance-effect.effect.text-row */
 export type TextRow = Readonly<{ text: string; cells: boolean }>;
 
+/** @hime5 portfolio.dance-effect.effect.gpu-pass */
 export type GpuPass = Readonly<{ code: string; inputs: readonly string[] }>;
 
+/** @hime5 portfolio.dance-effect.effect.gpu-compute */
 export type GpuCompute = Readonly<{ code: string; workgroups: number }>;
 
+/** @hime5 portfolio.dance-effect.effect.gpu-effect */
 export type GpuEffect = Readonly<{ passes: readonly GpuPass[]; computes: readonly GpuCompute[] }>;
 
 /** @hime5 portfolio.effect.screen */
 export const SCREEN = { width: 1920, height: 1080 } as const;
 
+/** @hime5 portfolio.dance-effect.effect.dance-effect */
 export type DanceEffect = Readonly<{
   note: string;
   texts: readonly TextRow[];
@@ -38,6 +44,7 @@ const GLYPHS = "// glyphs:";
 /** @hime5 portfolio.effect.persistent */
 const PERSISTENT = "persistent";
 
+/** @hime5 portfolio.dance-effect.effect.draft */
 type Draft = Readonly<{ header: string; lines: readonly string[] }>;
 
 const passOf = ({ header, lines }: Draft): Pass => {
@@ -60,6 +67,7 @@ const FIRST = 0;
 
 const isPass = Str.startsWith(PASS);
 
+/** @hime5 portfolio.dance-effect.effect.header */
 type Header = Readonly<{ header: string; start: number }>;
 
 const draftsOf = (lines: readonly string[]): readonly Draft[] => {

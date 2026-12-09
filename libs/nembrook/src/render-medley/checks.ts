@@ -10,6 +10,7 @@ import { chordAt } from "./segments.ts";
 import type { Harmony } from "./segments.ts";
 import { NONE, ONE, STEP_EPSILON, TWO } from "./units.ts";
 
+/** @hime5 nembrook.render-medley.checks.checked */
 export interface Checked {
   readonly score: Score;
   readonly hits: readonly DrumHit[];
@@ -21,6 +22,7 @@ export interface Checked {
 const unless = (holds: boolean, message: string): readonly string[] =>
   Bool.match(holds, { onFalse: () => [message], onTrue: () => [] });
 
+/** @hime5 nembrook.render-medley.checks.place */
 interface Place {
   readonly bar: number;
   readonly step: number;

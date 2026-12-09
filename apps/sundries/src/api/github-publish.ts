@@ -17,10 +17,13 @@ import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } fr
 import { brokerFailed, brokerResponse } from "./broker-response.ts";
 import { runToolIn } from "./tool-call.ts";
 
+/** @hime5 sundries.github-publish.content-broker */
 export type ContentBroker = Readonly<{ fetch: (url: string) => Promise<Response> }>;
 
+/** @hime5 sundries.github-publish.publish-verb */
 export type PublishVerb = "add" | "update";
 
+/** @hime5 sundries.github-publish.publication */
 export type Publication = Readonly<{
   path: string;
   branch: string;
@@ -37,6 +40,7 @@ export type PublishTool<Encoded, Decoded> = Readonly<{
   url: (input: Decoded) => string;
 }>;
 
+/** @hime5 sundries.github-publish.pull */
 type Pull = Readonly<{ node_id: string; number: number; html_url: string }>;
 
 /** @hime5 sundries.github-publish.owner */
@@ -72,8 +76,10 @@ const PublishedOutput = toolSchemaOf(
   }),
 );
 
+/** @hime5 sundries.github-publish.graphql-errors */
 const GraphqlErrors = Schema.Array(Schema.Struct({ message: Schema.String }));
 
+/** @hime5 sundries.github-publish.graphql-result */
 const GraphqlResult = Schema.Struct({ errors: Schema.optionalKey(GraphqlErrors) });
 
 /** @hime5 sundries.github-publish.github-layer */

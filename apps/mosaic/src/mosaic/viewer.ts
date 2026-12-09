@@ -43,12 +43,14 @@ const NO_PAN = 0;
 /** @hime5 mosaic.viewer.half */
 const HALF = 0.5;
 
+/** @hime5 mosaic.viewer.mount */
 export interface Mount {
   readonly canvas: HTMLCanvasElement;
   readonly visit: Visit;
   readonly store: ViewerStore;
 }
 
+/** @hime5 mosaic.viewer.measure */
 interface Measure {
   readonly viewport: Size;
   readonly ratio: number;

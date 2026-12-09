@@ -4,6 +4,7 @@ import { expect, it } from "vite-plus/test";
 
 import { readJson, writeJson } from "./files.ts";
 
+/** @hime5 nimado-collect.files.test.names */
 const Names = Schema.Struct({ names: Schema.Array(Schema.String) });
 
 /** @hime5 nimado-collect.files.test.before */

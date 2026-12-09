@@ -1,9 +1,13 @@
 import { Schema } from "effect";
 import { Route } from "effect/ui";
 
+/** @hime5 portfolio.config.routes.tag */
 const Tag = Schema.optional(Schema.String);
 
-/** @stability experimental */
+/**
+ * @hime5 portfolio.config.routes.app-route
+ * @stability experimental
+ */
 export const AppRoute = Route.union({
   Home: Route.make("/"),
   Projects: Route.make("/projects", { search: { tag: Tag } }),

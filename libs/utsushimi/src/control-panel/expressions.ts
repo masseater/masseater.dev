@@ -7,8 +7,42 @@ import type { ExpressionSpec } from "#/rig/index.ts";
 
 import { Dom } from "./dom.ts";
 
-/** @hime5 utsushimi.expressions.wanted */
-const WANTED = ["通常", "にこ", "笑顔", "照れ", "怒り", "びっくり", "困り", "ウインク"] as const;
+/** @hime5 utsushimi.expressions.expression */
+export const EXPRESSION = {
+  normal: "通常",
+  smile: "にこ",
+  laugh: "笑顔",
+  yay: "わーい",
+  grin: "にしし",
+  smirk: "にやり",
+  wink: "ウインク",
+  closedEyes: "閉じ目",
+  surprised: "びっくり",
+  blank: "ぽかん",
+  stare: "ジト目",
+  angry: "怒り",
+  troubled: "困り",
+  catMouth: "ω",
+  shy: "照れ",
+  scorn: "蔑む",
+  pale: "青ざめ",
+  heart: "ハート",
+  sparkle: "キラキラ",
+  dizzy: "ぐるぐる",
+  dark: "闇",
+  tehe: "てへ",
+} as const;
+
+const WANTED = [
+  EXPRESSION.normal,
+  EXPRESSION.smile,
+  EXPRESSION.laugh,
+  EXPRESSION.shy,
+  EXPRESSION.angry,
+  EXPRESSION.surprised,
+  EXPRESSION.troubled,
+  EXPRESSION.wink,
+] as const;
 
 /** @hime5 utsushimi.expressions.enough */
 const ENOUGH = 5;

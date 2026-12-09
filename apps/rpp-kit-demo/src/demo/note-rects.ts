@@ -8,7 +8,10 @@ const MIN_WIDTH = 0.05;
 /** @hime5 rpp-kit-demo.note-rects.row */
 const ROW = 1;
 
-/** @stability experimental */
+/**
+ * @hime5 rpp-kit-demo.note-rects.lane-notes
+ * @stability experimental
+ */
 export type LaneNotes = Readonly<{
   notes: readonly Note[];
   low: number;

@@ -15,6 +15,7 @@ const PROD = "prod";
 /** @hime5 kikite.alchemy.run.broker */
 const broker = { stack: "masseater-dev-credential-broker", stage: PROD };
 
+/** @hime5 kikite.alchemy.run.sdk-package */
 const SdkPackage = Schema.fromJsonString(Schema.Struct({ version: Schema.String }));
 
 /** @hime5 kikite.alchemy.run.agent-sdk-version */

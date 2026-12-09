@@ -4,7 +4,10 @@ import { repositoryOf } from "#/api/index.ts";
 import type { Repository } from "#/api/index.ts";
 import { sinceDays } from "#/output.ts";
 
-/** @internal */
+/**
+ * @hime5 work-metrics.repositories.window
+ * @internal
+ */
 export type Window = Readonly<{ repo: readonly string[]; days: number }>;
 
 /** @internal */

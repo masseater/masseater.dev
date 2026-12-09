@@ -14,6 +14,7 @@ import { HEX, hexOf } from "./hex.ts";
 import { skinOf, waterShade } from "./skin.ts";
 import type { Skin } from "./skin.ts";
 
+/** @hime5 tactics-base.ground.ground */
 export type Ground = Readonly<{ group: Group; flatten: (flat: boolean) => void }>;
 
 /** @hime5 tactics-base.ground.turn */
@@ -64,6 +65,7 @@ const memberOf = (tile: Tile): Member => {
   return { matrix, tint: new Color().setScalar(tintOf(tile)) };
 };
 
+/** @hime5 tactics-base.ground.patch */
 type Patch = Readonly<{ mesh: InstancedMesh; skin: Skin }>;
 
 const patchOf =
@@ -82,6 +84,7 @@ const patchOf =
     return { mesh, skin };
   };
 
+/** @hime5 tactics-base.terrain.ground.rim */
 type Rim = Readonly<{ from: number; sweep: number; shade: string; height: number; parts: number }>;
 
 const rimOf =

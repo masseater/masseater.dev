@@ -7,6 +7,7 @@ import type { Paints } from "#/paints.ts";
 
 import type { Studio } from "./studio.ts";
 
+/** @hime5 tactics-base.closeup.viewing */
 export type Viewing = Readonly<{
   kind: FacilityKind;
   accent: string;
@@ -14,6 +15,7 @@ export type Viewing = Readonly<{
   time: number;
 }>;
 
+/** @hime5 tactics-base.closeup.model */
 type Model = Readonly<{ plant: Plant; idle: Idle }>;
 
 /** @hime5 tactics-base.closeup.view */

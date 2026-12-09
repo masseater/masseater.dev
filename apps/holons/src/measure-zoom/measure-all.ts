@@ -11,8 +11,10 @@ import type { SummaryRow } from "#/measure-zoom/table.ts";
 /** @hime5 holons.measure-all.first-run */
 const FIRST_RUN = 1;
 
+/** @hime5 holons.measure-all.target */
 type Target = Readonly<{ url: string; chromeFlags: readonly string[] }>;
 
+/** @hime5 holons.measure-all.run-result */
 export type RunResult = Readonly<{
   run: number;
   sequence: string;

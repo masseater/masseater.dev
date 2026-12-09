@@ -12,7 +12,10 @@ import type { MetaValue, RankingSearch } from "#/ranking/index.ts";
 import { RankingList } from "./ranking-list.ts";
 import type { SongRowsOf } from "./ranking-list.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 nimado.ranking-results.ranking-data
+ * @stability experimental
+ */
 export type RankingData = AsyncResult.AsyncResult<
   Readonly<{ table: typeof Table.Type; days: readonly (typeof DayViews.Type)[] }>,
   DataUnavailable

@@ -15,6 +15,7 @@ export const CATEGORIES = [
   { id: "receipt-photo", label: "レシートの写真", source: "jawildtext" },
 ] as const;
 
+/** @hime5 ocr-measurements.ja-bench.category-id-schema */
 export const CategoryIdSchema = Schema.Literals(
   pipe(
     CATEGORIES,
@@ -22,8 +23,10 @@ export const CategoryIdSchema = Schema.Literals(
   ),
 );
 
+/** @hime5 ocr-measurements.ja-bench.rate-map-schema */
 const RateMapSchema = Schema.Record(Schema.String, Schema.Finite);
 
+/** @hime5 ocr-measurements.ja-bench.engine-run-schema */
 const EngineRunSchema = Schema.Struct({
   engine: Schema.String,
   label: Schema.String,
@@ -38,6 +41,7 @@ const EngineRunSchema = Schema.Struct({
   failed: Schema.Finite,
 });
 
+/** @hime5 ocr-measurements.ja-bench.summary-schema */
 export const JaBenchSummarySchema = Schema.Struct({
   generatedAt: Schema.String,
   pages: Schema.Finite,

@@ -8,6 +8,7 @@ import type { Vec } from "#/vec.ts";
 import { Group, GROUP_DEFAULTS } from "./group.ts";
 import type { Head } from "./head.ts";
 import { Jig } from "./jig.ts";
+import { EYE_SIDE } from "./key-eye-build.ts";
 import type { EyeSide } from "./key-eye-build.ts";
 import type { EyeInput, EyeMap, KeyEye } from "./key-eye.ts";
 import type { EyeCurve, Layer } from "./spec.ts";
@@ -29,6 +30,7 @@ const EYE = {
 
 const { read } = Values;
 
+/** @hime5 utsushimi.eye.eye-state */
 export interface EyeState {
   readonly open: number;
   readonly smile: number;
@@ -36,6 +38,7 @@ export interface EyeState {
   readonly gazeY: number;
 }
 
+/** @hime5 utsushimi.eye.eye-parts */
 export interface EyeParts {
   readonly side: EyeSide;
   readonly curve: EyeCurve;
@@ -43,6 +46,7 @@ export interface EyeParts {
   readonly lensLayer: Option.Option<Layer>;
 }
 
+/** @hime5 utsushimi.eye.lines */
 interface Lines {
   readonly left: number;
   readonly count: number;
@@ -102,7 +106,7 @@ export class Eye {
     this.side = parts.side;
     this.lens = lensOf(parts.lensLayer);
     this.group = groupOf(head, parts.curve);
-    this.jig = new Jig(parts.side === "L");
+    this.jig = new Jig(parts.side === EYE_SIDE.left);
     this.keyEye = parts.keyEye;
     this.#iris = parts.curve.iris;
     this.#head = head;

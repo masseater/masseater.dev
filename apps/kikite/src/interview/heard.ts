@@ -1,5 +1,6 @@
 import { Array as Arr, Clock, Effect, Option } from "effect";
 
+import { QuestionRating } from "#/api/index.ts";
 import { parseDraft } from "#/interview/draft.ts";
 import { isFiller } from "#/interview/filler.ts";
 import { modify, read, write } from "#/registry.ts";
@@ -38,7 +39,7 @@ const nudgeAnswered = Effect.fn("kikite.nudgeAnswered")(function* nudgeAnswered(
         strategy: Option.none(),
         reason: "",
         question: nudge.value.text,
-        rating: "unrated",
+        rating: QuestionRating.enums.unrated,
       };
       return Arr.append(entries, entry);
     });

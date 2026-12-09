@@ -6,10 +6,13 @@ import { specOf } from "#/facility/index.ts";
 import type { FacilityKind } from "#/facility/index.ts";
 import type { Board } from "#/screen/index.ts";
 
+/** @hime5 tactics-base.sighting.box */
 export type Box = Readonly<{ left: number; bottom: number; right: number; top: number }>;
 
+/** @hime5 tactics-base.sighting.sighting */
 export type Sighting = Readonly<{ box: Box; seen: boolean }>;
 
+/** @hime5 tactics-base.sighting.fixture */
 export type Fixture = Readonly<{ kind: FacilityKind; accent: string; root: Object3D }>;
 
 /** @hime5 tactics-base.sighting.pad */

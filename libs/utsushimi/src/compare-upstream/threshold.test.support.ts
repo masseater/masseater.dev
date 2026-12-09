@@ -3,12 +3,15 @@ import { Option, Record as Rec, Schema, pipe } from "effect";
 import noise from "./noise.json" with { type: "json" };
 import type { Target } from "./poses.test.support.ts";
 
+/** @hime5 utsushimi.threshold.test.support.noise-record */
 export const NoiseRecord = Schema.Struct({ ratio: Schema.Finite, maxDelta: Schema.Finite });
 
 export type Noise = typeof NoiseRecord.Type;
 
+/** @hime5 utsushimi.threshold.test.support.noise-file */
 export const NoiseFile = Schema.Record(Schema.String, NoiseRecord);
 
+/** @hime5 utsushimi.threshold.test.support.noise-text */
 export const NoiseText = Schema.fromJsonString(NoiseFile);
 
 /** @hime5 utsushimi.threshold.test.support.recorded */

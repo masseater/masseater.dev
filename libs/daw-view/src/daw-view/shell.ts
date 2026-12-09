@@ -18,11 +18,13 @@ import type { Store } from "#/store.ts";
 import { partsOf, surfacesOf } from "./parts.ts";
 import type { Parts, Surfaces } from "./parts.ts";
 
+/** @hime5 daw-view.shell.scrollers */
 export interface Scrollers {
   readonly arrange: Scroller;
   readonly roll: Scroller;
 }
 
+/** @hime5 daw-view.shell */
 export interface Shell {
   readonly parts: Parts;
   readonly surfaces: Option.Option<Surfaces>;
@@ -34,6 +36,7 @@ export interface Shell {
   readonly signal: AbortSignal;
 }
 
+/** @hime5 daw-view.shell.mounting */
 export interface Mounting {
   readonly song: Song;
   readonly onLost: () => void;

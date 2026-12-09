@@ -75,6 +75,7 @@ const MODELS = [
   { provider: "openrouter", id: "jaredpalmer/kev-4b", label: "Kev 4B", choiceVia: "choice" },
 ] as const;
 
+/** @hime5 decision-bench-runner.run-command.task */
 type Task = (typeof TASKS)[number] & Readonly<{ items: readonly Item[] }>;
 
 const supportOf = (test: Readonly<{ failed: number; total: number }>): Support => {

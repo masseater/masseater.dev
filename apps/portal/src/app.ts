@@ -17,7 +17,10 @@ const SITE = {
   colorScheme: "light dark",
 } as const;
 
-/** @hime5 portal.app.app @stability experimental */
+/**
+ * @hime5 portal.app.app
+ * @stability experimental
+ */
 export const app = pages(AppRoute, {
   shell: PortalShell,
   pages: { ...toolPages, ...memoPages, ...lifePages },

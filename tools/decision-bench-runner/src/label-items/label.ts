@@ -42,6 +42,7 @@ export const toRequest = (
   question: { type: question.type, instructions: question.criteria, criteria: question.options },
 });
 
+/** @hime5 decision-bench-runner.label.answer-schema */
 const AnswerSchema = Schema.Struct({ answer: Schema.String });
 
 export const askThrice = Effect.fn("askThrice")(function* askThrice(question: Readonly<Question>) {

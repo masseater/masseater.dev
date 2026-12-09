@@ -39,6 +39,7 @@ const poleOrNone = (hertz: number | undefined): number => {
   return onePole(hertz);
 };
 
+/** @hime5 fumx-studio.studio.dynamics.widening */
 export interface Widening {
   readonly width: number;
   readonly monoBelow?: number;
@@ -72,6 +73,7 @@ export const widen =
     }
   };
 
+/** @hime5 fumx-studio.studio.dynamics.compression */
 export interface Compression {
   readonly threshold: number;
   readonly ratio: number;
@@ -81,6 +83,7 @@ export interface Compression {
   readonly sidechainHighPass?: number;
 }
 
+/** @hime5 fumx-studio.studio.dynamics.compressor */
 interface Compressor {
   readonly threshold: number;
   readonly slope: number;
@@ -155,11 +158,13 @@ export const compress =
     return compressor.state[AT.most] ?? SILENT;
   };
 
+/** @hime5 fumx-studio.studio.dynamics.gain-curve */
 export interface GainCurve {
   readonly curve: Float32Array<ArrayBuffer>;
   readonly most: number;
 }
 
+/** @hime5 fumx-studio.studio.dynamics.curve-compression */
 export interface CurveCompression extends Compression {
   readonly every: number;
 }

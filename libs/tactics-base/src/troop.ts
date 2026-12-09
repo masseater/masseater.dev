@@ -14,6 +14,7 @@ import { raise } from "./puffs.ts";
 import type { Troop } from "./puffs.ts";
 import { roam } from "./roam.ts";
 
+/** @hime5 tactics-base.troop.parade */
 export type Parade = Readonly<{
   focus: Focus;
   moment: Moment;

@@ -5,11 +5,13 @@ import { CaptureError } from "#/compare-upstream/capture-error.test.support.ts";
 import type { Frame } from "#/compare-upstream/diff.test.support.ts";
 import { VIEW_SIZE } from "#/compare-upstream/view-size.ts";
 
+/** @hime5 utsushimi.capture.test.support.harness */
 const Harness = Schema.Struct({
   __ready: Schema.optional(Schema.Boolean),
   __failed: Schema.optional(Schema.String),
 });
 
+/** @hime5 utsushimi.capture.test.support.state */
 interface State {
   readonly ready: boolean;
   readonly failed: Option.Option<string>;

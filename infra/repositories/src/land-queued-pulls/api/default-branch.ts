@@ -30,8 +30,10 @@ const PLAN_REQUIRED = 403;
 /** @hime5 repositories.default-branch.red */
 const RED: ReadonlySet<string> = new Set(["failure", "startup_failure", "timed_out"]);
 
+/** @hime5 repositories.default-branch.check-context */
 const CheckContext = Schema.Struct({ context: Schema.String });
 
+/** @hime5 repositories.default-branch.required-checks */
 const RequiredChecks = Schema.Struct({
   type: Schema.Literal("required_status_checks"),
   parameters: Schema.Struct({ required_status_checks: Schema.Array(CheckContext) }),
@@ -67,6 +69,7 @@ export const requiredChecks = ({
     ),
   );
 
+/** @hime5 repositories.default-branch.verdict */
 type Verdict = Readonly<{ conclusion: string; url: string }>;
 
 const settledVerify = (

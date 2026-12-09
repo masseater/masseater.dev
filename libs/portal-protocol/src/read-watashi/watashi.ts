@@ -1,5 +1,6 @@
 import type { PortalResult } from "#/result.ts";
 
+/** @hime5 portal-protocol.watashi.portal-rpc */
 export interface WatashiPortalRpc extends Rpc.WorkerEntrypointBranded {
   lifeRead: (input: unknown) => Promise<PortalResult>;
   memoryRead: (input: unknown) => Promise<PortalResult>;

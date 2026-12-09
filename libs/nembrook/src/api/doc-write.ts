@@ -3,12 +3,16 @@ import { UiSchema } from "effect/ui";
 
 import type { StoreShape } from "./doc.ts";
 
+/** @hime5 nembrook.api.doc-write.fields-schema */
 const FieldsSchema = Schema.Record(Schema.String, Schema.Unknown);
 
 /** @hime5 nembrook.doc-write.place */
 const PLACE = { path: Schema.String, id: Schema.String } as const;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.api.doc-write.write
+ */
 export const Write = UiSchema.TaggedEnum({
   Add: { path: Schema.String, prefix: Schema.String, data: FieldsSchema },
   Set: { ...PLACE, data: FieldsSchema },
@@ -18,6 +22,7 @@ export const Write = UiSchema.TaggedEnum({
 
 export type DocWrite = typeof Write.Type;
 
+/** @hime5 nembrook.api.doc-write.written-schema */
 export const WrittenSchema = Schema.Struct({ ids: Schema.Array(Schema.String) });
 
 export type Written = typeof WrittenSchema.Type;

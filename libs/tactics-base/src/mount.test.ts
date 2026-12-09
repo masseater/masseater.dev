@@ -71,8 +71,10 @@ const TALL = { width: 390, height: 700 } as const;
 /** @hime5 tactics-base.mount.test.site */
 const SITE = "https://base.test";
 
+/** @hime5 tactics-base.mount.test.card */
 type Card = Readonly<{ name: string; action: RegExp; to: string; href: string }>;
 
+/** @hime5 tactics-base.mount.test.stage */
 type Stage = Readonly<{ size: Readonly<{ width: number; height: number }>; hour: number }>;
 
 /** @hime5 tactics-base.mount.test.main */

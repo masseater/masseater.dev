@@ -11,6 +11,7 @@ import type { Roll } from "#/render-medley/roll.ts";
 import type { Songs } from "#/render-medley/sections.ts";
 import { SAMPLE_RATE } from "#/render-medley/units.ts";
 
+/** @hime5 nembrook.render-medley.render-into-store.store-job */
 export interface StoreJob {
   readonly key: string;
   readonly design: Design;
@@ -18,11 +19,13 @@ export interface StoreJob {
   readonly bank: Effect.Effect<BasicSoundBank, string>;
 }
 
+/** @hime5 nembrook.render-medley.render-into-store.stores */
 export interface Stores {
   readonly audio: RenderedAudioShape;
   readonly chunks: ChunkCacheShape;
 }
 
+/** @hime5 nembrook.render-medley.render-into-store.rendered */
 export interface Rendered {
   readonly key: string;
   readonly problems: readonly string[];

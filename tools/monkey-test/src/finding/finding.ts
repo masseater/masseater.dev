@@ -3,25 +3,27 @@ import { Array as Arr, Order, Schema, String as Str, pipe } from "effect";
 /** @hime5 monkey-test.finding.max-detail */
 const MAX_DETAIL = 240;
 
-const FindingKind = Schema.Literals([
-  "cli-startup",
-  "doc-build",
-  "doc-layout",
-  "page-layout",
-  "cli-crash",
-  "cli-hang",
-  "page-load",
-  "page-error",
-  "page-server-error",
-  "desktop-load",
-  "desktop-error",
-  "desktop-server-error",
-  "mcp-contract",
-  "mcp-server-error",
-  "mcp-crash",
-  "mcp-hang",
-]);
+/** @hime5 monkey-test.finding.finding-kind */
+export const FindingKind = Schema.Enum({
+  cliStartup: "cli-startup",
+  docBuild: "doc-build",
+  docLayout: "doc-layout",
+  pageLayout: "page-layout",
+  cliCrash: "cli-crash",
+  cliHang: "cli-hang",
+  pageLoad: "page-load",
+  pageError: "page-error",
+  pageServerError: "page-server-error",
+  desktopLoad: "desktop-load",
+  desktopError: "desktop-error",
+  desktopServerError: "desktop-server-error",
+  mcpContract: "mcp-contract",
+  mcpServerError: "mcp-server-error",
+  mcpCrash: "mcp-crash",
+  mcpHang: "mcp-hang",
+} as const);
 
+/** @hime5 monkey-test.finding.finding-schema */
 export const FindingSchema = Schema.Struct({
   kind: FindingKind,
   target: Schema.String,
@@ -41,7 +43,7 @@ export const findingOf = (found: Finding): Finding => ({
 
 export const installFailureOf = (input: Readonly<{ target: string; output: string }>): Finding =>
   findingOf({
-    kind: "cli-startup",
+    kind: FindingKind.enums.cliStartup,
     target: input.target,
     detail: `npm install failed ${input.output}`,
   });

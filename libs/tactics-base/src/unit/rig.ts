@@ -8,6 +8,7 @@ import robots from "#/unit/robots.json";
 
 export type UnitKind = keyof typeof robots;
 
+/** @hime5 tactics-base.rig.rig */
 export type Rig = Readonly<{
   kind: UnitKind;
   root: Group;

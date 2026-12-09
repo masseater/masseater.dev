@@ -12,9 +12,13 @@ const BROKER = "https://credentials.masseater.dev";
 /** @hime5 exposure-check.broker.audience */
 const AUDIENCE = "masseater-dev-credential-broker";
 
+/** @hime5 exposure-check.broker.id-token-schema */
 const IdToken = Schema.Struct({ value: Schema.String });
 
-/** @internal */
+/**
+ * @hime5 exposure-check.broker.broker-error
+ * @internal
+ */
 export type BrokerError =
   | Config.ConfigError
   | HttpBody.HttpBodyError

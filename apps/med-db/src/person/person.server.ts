@@ -4,6 +4,7 @@ import { fromCatalog } from "#/catalog/index.server.ts";
 import { listedIn, lookup, pageTitleOf } from "#/catalog/index.ts";
 import type { Catalog, CreditRow, PersonRow, StaffRole, VideoRow } from "#/catalog/index.ts";
 
+/** @hime5 med-db.person.server.credit */
 type Credit = Readonly<{
   role: StaffRole;
   part: Readonly<{
@@ -15,6 +16,7 @@ type Credit = Readonly<{
   }>;
 }>;
 
+/** @hime5 med-db.person.server.shown-person */
 type ShownPerson = PersonRow & Readonly<{ pageTitle: string; credits: readonly Credit[] }>;
 
 const byLocale = Order.make<string>((self, that) =>

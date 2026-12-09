@@ -4,6 +4,7 @@ import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import type { IconNode } from "lucide";
 
+/** @hime5 decision-bench.note-list.note */
 export type Note = Readonly<{ icon: IconNode; text: string }>;
 
 /** @stability experimental */

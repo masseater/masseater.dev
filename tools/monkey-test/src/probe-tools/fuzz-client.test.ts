@@ -21,6 +21,7 @@ const LATE = Duration.millis(LATE_MILLISECONDS);
 /** @hime5 monkey-test.probe-tools.fuzz-client.test.no-calls */
 const NO_CALLS = 0;
 
+/** @hime5 monkey-test.fuzz-client.test.query */
 const Query = pipe(
   Schema.Struct({ query: Schema.String }),
   Schema.toStandardSchemaV1,

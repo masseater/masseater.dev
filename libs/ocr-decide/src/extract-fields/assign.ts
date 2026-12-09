@@ -5,8 +5,10 @@ import { MISSING, stateOf } from "#/fragment/index.ts";
 import type { Extraction, Field, FieldValue, Fragment } from "#/fragment/index.ts";
 import type { ModelError } from "#/model-error.ts";
 
+/** @hime5 ocr-decide.assign.via */
 export type Via = "choice" | "noul";
 
+/** @hime5 ocr-decide.assign.decision-model */
 export interface DecisionModel {
   readonly id: string;
   readonly label: string;
@@ -26,11 +28,13 @@ export const [DEFAULT_DECISION_MODEL] = DECISION_MODELS;
 /** @hime5 ocr-decide.assign.cutoff */
 export const CUTOFF = 0.8;
 
+/** @hime5 ocr-decide.assign.candidate */
 interface Candidate {
   readonly index: number;
   readonly probability: number;
 }
 
+/** @hime5 ocr-decide.assign.scored */
 interface Scored {
   readonly value: FieldValue;
   readonly costUsd: number;

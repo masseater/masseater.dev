@@ -23,6 +23,7 @@ import type { ChoiceItem, Decision, Item, Outcome } from "#/item/index.ts";
 import { toRequest } from "#/label-items/label.ts";
 import { makeCache, modelSlug } from "#/store.ts";
 
+/** @hime5 decision-bench-runner.openrouter.decision-adapter */
 export interface DecisionAdapter {
   readonly model: string;
   readonly decide: (item: Readonly<Item>) => Effect.Effect<Outcome>;
@@ -50,6 +51,7 @@ const ATTRIBUTION = {
 type Frozen<Value> = Value extends object
   ? { readonly [Key in keyof Value]: Frozen<Value[Key]> }
   : Value;
+/** @hime5 decision-bench-runner.openrouter.answers */
 type Answers = Frozen<DecisionsResponse["answers"]>;
 type Answer = Answers[string];
 
@@ -148,6 +150,7 @@ const decodeDecision = (
   );
 };
 
+/** @hime5 decision-bench-runner.openrouter.reply */
 interface Reply {
   readonly answers: Answers;
   readonly costUsd: number;

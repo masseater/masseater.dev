@@ -19,6 +19,7 @@ import type { Creators } from "./life-create.server.ts";
 import { createFact } from "./life-fact.server.ts";
 import { locating } from "./life-write-failure.ts";
 
+/** @hime5 watashi-mcp.record-life.life-write.write-result */
 export type WriteResult = Readonly<{ written: readonly string[]; notices: readonly Notice[] }>;
 
 /** @hime5 watashi-mcp.life-write.server.creators */

@@ -16,8 +16,10 @@ const SEARCH_SIZE = "250";
 /** @hime5 monkey-test.list-published-bins.concurrency */
 const CONCURRENCY = 8;
 
+/** @hime5 monkey-test.list-published-bins.package-schema */
 const PackageSchema = Schema.Struct({ name: Schema.String });
 
+/** @hime5 monkey-test.list-published-bins.search-schema */
 const SearchSchema = Schema.Struct({
   objects: Schema.Array(Schema.Struct({ package: PackageSchema })),
 });

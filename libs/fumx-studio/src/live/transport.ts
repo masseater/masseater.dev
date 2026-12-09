@@ -30,8 +30,10 @@ const STOP = -1;
 /** @hime5 fumx-studio.transport.heard */
 const HEARD = { silent: 0, started: 1, ended: 2 } as const;
 
+/** @hime5 fumx-studio.live.transport.fill */
 export type Fill = (left: Float32Array, right: Float32Array, frames: number) => void;
 
+/** @hime5 fumx-studio.live.transport.source */
 export interface Source {
   readonly frames: number;
   readonly position: () => number;
@@ -39,6 +41,7 @@ export interface Source {
   readonly fill: Fill;
 }
 
+/** @hime5 fumx-studio.live.transport.resampler */
 interface Resampler {
   readonly reset: () => void;
   readonly pull: Fill;
@@ -103,12 +106,14 @@ const fadedIn = (left: Float32Array, right: Float32Array, frames: number): void 
   }
 };
 
+/** @hime5 fumx-studio.live.transport */
 export interface Transport {
   readonly source: Source;
   readonly targets: Targets;
   readonly sampleRate: number;
 }
 
+/** @hime5 fumx-studio.live.transport.cue-state */
 interface CueState {
   readonly queued: boolean;
   readonly next: number;
@@ -116,6 +121,7 @@ interface CueState {
   readonly fresh: boolean;
 }
 
+/** @hime5 fumx-studio.live.transport.cue */
 interface Cue {
   readonly read: () => CueState;
   readonly write: (change: Readonly<Partial<CueState>>) => void;
@@ -131,6 +137,7 @@ const cueOf = (): Cue => {
   };
 };
 
+/** @hime5 fumx-studio.live.transport.deck */
 interface Deck {
   readonly source: Source;
   readonly resampler: Resampler;

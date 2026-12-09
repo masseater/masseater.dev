@@ -65,6 +65,7 @@ const trackMixed = (
   })(left, right, [position, Math.min(frames, core.frames - position)]);
 };
 
+/** @hime5 ai-produced.kuraku-narikake.core-stems.mixing */
 export interface Mixing {
   readonly frames: number;
   readonly targets: Targets;

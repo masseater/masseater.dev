@@ -13,6 +13,7 @@ export const alchemyTasks = {
   destroy: { command: `${PODMAN} alchemy destroy`, cache: false },
 } satisfies Tasks;
 
+/** @hime5 cloudflare-account.run-tasks.stage */
 export type Stage = "prod" | "production";
 
 const configFlag = (config: Option.Option<string>): string =>

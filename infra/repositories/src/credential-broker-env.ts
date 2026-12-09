@@ -2,6 +2,7 @@ import type { GitHubAppEnv, HubSecretName } from "#/credential/index.ts";
 
 import type { SideRouteInput } from "./side-routes.ts";
 
+/** @hime5 repositories.credential-broker-env.credential-broker-env */
 export type CredentialBrokerEnv = GitHubAppEnv &
   SideRouteInput["env"] &
   Readonly<Record<HubSecretName, SecretsStoreSecret>> &

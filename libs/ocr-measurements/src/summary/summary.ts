@@ -3,8 +3,10 @@ import { Schema } from "effect";
 
 const MethodSchema = Schema.Literals(METHODS);
 
+/** @hime5 ocr-measurements.summary.rate-map-schema */
 const RateMapSchema = Schema.Record(Schema.String, Schema.Finite);
 
+/** @hime5 ocr-measurements.summary.run-schema */
 const RunSchema = Schema.Struct({
   method: MethodSchema,
   model: Schema.String,
@@ -17,6 +19,7 @@ const RunSchema = Schema.Struct({
   failed: Schema.Finite,
 });
 
+/** @hime5 ocr-measurements.summary.summary-schema */
 export const SummarySchema = Schema.Struct({
   generatedAt: Schema.String,
   documents: Schema.Finite,

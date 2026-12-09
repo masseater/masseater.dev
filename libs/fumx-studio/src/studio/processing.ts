@@ -7,6 +7,7 @@ import { crossfadeEdge } from "./edits.ts";
 import { fieldOf } from "./field.ts";
 import { duckEnvelope, envelopeOver, gainOver, mixInto } from "./mixing.ts";
 
+/** @hime5 fumx-studio.studio.processing */
 export interface Processing {
   readonly bus: ReturnType<typeof busOf>;
   readonly mix: ReturnType<typeof mixInto>;

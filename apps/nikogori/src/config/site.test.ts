@@ -27,6 +27,7 @@ const TIMEOUT_MS = 20_000;
 /** @hime5 nikogori.site.test.settle-ms */
 const SETTLE_MS = 300;
 
+/** @hime5 nikogori.site.test.loaded */
 type Loaded = Readonly<{ frame: HTMLIFrameElement; view: Window; errors: readonly string[] }>;
 
 const watched = (frame: HTMLIFrameElement): Loaded => {

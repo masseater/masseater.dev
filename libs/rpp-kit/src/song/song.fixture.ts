@@ -13,19 +13,23 @@ import {
 import { readSong } from "./read.ts";
 import type { Song } from "./types.ts";
 
+/** @hime5 rpp-kit.song.fixture.comparison */
 export type Comparison = Readonly<{ rpp: string; truth: string }>;
 
 /** @hime5 rpp-kit.song.fixture.tolerance */
 const TOLERANCE = 0.001;
 
+/** @hime5 rpp-kit.song.fixture.truth-note */
 const TruthNote = Schema.Struct({ pitch: Schema.Finite, start: Schema.Finite, end: Schema.Finite });
 
+/** @hime5 rpp-kit.song.fixture.truth-track */
 const TruthTrack = Schema.Struct({
   track: Schema.Int,
   name: Schema.String,
   notes: Schema.Array(TruthNote),
 });
 
+/** @hime5 rpp-kit.song.fixture.truth */
 const Truth = TruthTrack.pipe(Schema.Array, Schema.fromJsonString);
 
 type Played = typeof TruthNote.Type;

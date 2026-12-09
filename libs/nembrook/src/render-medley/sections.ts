@@ -19,20 +19,24 @@ const MIN_WEIGHT = 1e-9;
 /** @hime5 nembrook.sections.mean-fallback */
 const MEAN_FALLBACK = 80;
 
+/** @hime5 nembrook.render-medley.sections.weighted */
 export interface Weighted {
   readonly pitch: number;
   readonly len: number;
 }
 
+/** @hime5 nembrook.render-medley.sections.source-note */
 export interface SourceNote extends Weighted {
   readonly start: number;
 }
 
+/** @hime5 nembrook.render-medley.sections.section */
 export interface Section extends DesignBlock {
   readonly id: number;
   readonly oct: number;
 }
 
+/** @hime5 nembrook.render-medley.sections.songs */
 export type Songs = ReadonlyMap<string, SongData>;
 
 export const songOf = (songs: Songs, key: string): SongData =>
@@ -94,6 +98,7 @@ const contiguous = (song: SongData, block: DesignBlock): boolean => {
   );
 };
 
+/** @hime5 nembrook.render-medley.sections.slot */
 interface Slot {
   readonly block: DesignBlock;
   readonly next: number;

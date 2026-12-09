@@ -3,8 +3,10 @@ import { parseJsonlLines } from "claude-code-jsonl-parser";
 import type { ParsedLine, UserContentBlock } from "claude-code-jsonl-parser";
 import { Array as Arr, Match, Option, String as Str, pipe } from "effect";
 
+/** @hime5 watashi-mcp.conversation.owner-utterance.utterance */
 export type Utterance = Readonly<{ uuid: string; timestamp: string; text: string }>;
 
+/** @hime5 watashi-mcp.conversation.owner-utterance.candidate */
 type Candidate = Readonly<{ uuid: string; timestamp: string; owner: boolean; text: string }>;
 
 /** @hime5 watashi-mcp.owner-utterance.wake */

@@ -7,8 +7,10 @@ import { layer as fetchHttpClient } from "effect/http/FetchHttpClient";
 
 import { OWNER } from "#/credential/index.ts";
 
+/** @hime5 repositories.installation-repository.installation-token */
 export type InstallationToken = Readonly<{ token: string; issuedAt: number }>;
 
+/** @hime5 repositories.installation-repository.installation-repository */
 export type InstallationRepository = Readonly<{ token: string; repository: string }>;
 
 /** @hime5 repositories.installation-repository.logger */

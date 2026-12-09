@@ -3,6 +3,7 @@ import { Array as Arr, Number as Num, String as Str, pipe } from "effect";
 import { table } from "#/markdown.ts";
 import { shareOf } from "#/stats.ts";
 
+/** @hime5 work-metrics.fixes.file-change */
 export type FileChange = Readonly<{
   filename: string;
   additions: number;
@@ -10,6 +11,7 @@ export type FileChange = Readonly<{
   patch: string;
 }>;
 
+/** @hime5 work-metrics.fixes.fixes */
 export type Fixes = Readonly<{
   repository: string;
   number: number;

@@ -36,6 +36,7 @@ import type {
 export type QuestionEntry = Extract<Entry, { kind: "question" }>;
 export type SpeechEntry = Extract<Entry, { kind: "speech" }>;
 
+/** @hime5 kikite.hooks.stage */
 export type Stage = Readonly<{
   history: readonly Entry[];
   question: Option.Option<QuestionEntry>;

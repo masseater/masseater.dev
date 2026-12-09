@@ -17,14 +17,17 @@ export const PUBLIC_POLICY = {
   allowAutoMerge: true,
 } as const satisfies Partial<RepositoryProps>;
 
+/** @hime5 repositories.repository-plan.profiles */
 export type Profiles = Readonly<Record<string, Pick<RepositoryProps, "description" | "homepage">>>;
 
+/** @hime5 repositories.repository-plan.plan */
 export type Plan = Readonly<{
   publishes: ReadonlySet<number>;
   archives: ReadonlySet<number>;
   profiles: Profiles;
 }>;
 
+/** @hime5 repositories.repository-plan.target */
 export type Target = Readonly<{ id: string; name: string; props: Partial<RepositoryProps> }>;
 
 const isArchiving = (plan: Plan, repository: ManagedRepository): boolean =>

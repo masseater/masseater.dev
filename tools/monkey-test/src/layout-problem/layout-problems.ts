@@ -9,6 +9,7 @@ import {
   pipe,
 } from "effect";
 
+/** @hime5 monkey-test.layout-problems.layout-problem */
 export type LayoutProblem = Readonly<{
   width: number;
   scheme: string;
@@ -17,6 +18,7 @@ export type LayoutProblem = Readonly<{
   text: string;
 }>;
 
+/** @hime5 monkey-test.layout-problems.layout-group */
 export type LayoutGroup = Readonly<{
   widths: readonly number[];
   schemes: readonly string[];

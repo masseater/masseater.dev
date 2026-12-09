@@ -9,8 +9,10 @@ import {
   YOUTUBE_TERMS_URL,
 } from "#/config/index.ts";
 
+/** @hime5 nimado.content.segment */
 export type Segment = Readonly<{ text: string; href?: string }>;
 
+/** @hime5 nimado.content.about-section */
 export interface AboutSection {
   readonly title: string;
   readonly paragraphs: readonly (readonly Segment[])[];

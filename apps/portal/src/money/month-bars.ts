@@ -4,8 +4,8 @@ import type { MonthTotalValue } from "#/money/money.ts";
 import { monthLabel } from "#/money/month-label.ts";
 import { YEN } from "#/money/yen.ts";
 
-/** @hime5 portal.month-bars.text */
-const TEXT = { income: "収入", expense: "支出" } as const;
+/** @hime5 portal.month-bars.money-labels */
+export const MONEY_LABELS = { income: "収入", expense: "支出", balance: "収支" } as const;
 
 /** @hime5 portal.month-bars.half */
 const HALF = 2;
@@ -15,8 +15,8 @@ const ZERO = 0;
 
 export const monthLines = (month: MonthTotalValue): readonly string[] => [
   monthLabel(month.month),
-  `${TEXT.income} ${YEN.format(month.income)}`,
-  `${TEXT.expense} ${YEN.format(month.expense)}`,
+  `${MONEY_LABELS.income} ${YEN.format(month.income)}`,
+  `${MONEY_LABELS.expense} ${YEN.format(month.expense)}`,
 ];
 
 /** @stability experimental */

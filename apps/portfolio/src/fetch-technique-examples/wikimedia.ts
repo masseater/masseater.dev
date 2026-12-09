@@ -53,19 +53,27 @@ const FILE_PREFIX = "File:";
 /** @hime5 portfolio.wikimedia.indent */
 const INDENT = { space: 2 } as const;
 
+/** @hime5 portfolio.fetch-technique-examples.wikimedia.step */
 const Step = Schema.Struct({ from: Schema.String, to: Schema.String });
+/** @hime5 portfolio.fetch-technique-examples.wikimedia.steps */
 const Steps = Step.pipe(Schema.Array, Schema.optionalKey);
 
+/** @hime5 portfolio.fetch-technique-examples.wikimedia.page */
 const Page = Schema.Struct({ title: Schema.String, pageimage: Schema.optionalKey(Schema.String) });
+/** @hime5 portfolio.fetch-technique-examples.wikimedia.page-query */
 const PageQuery = Schema.Struct({
   normalized: Steps,
   redirects: Steps,
   pages: Page.pipe(Schema.Array, Schema.optionalKey),
 });
+/** @hime5 portfolio.fetch-technique-examples.wikimedia.page-images */
 const PageImages = Schema.Struct({ query: Schema.optionalKey(PageQuery) });
 
+/** @hime5 portfolio.fetch-technique-examples.wikimedia.meta */
 const Meta = Schema.optionalKey(Schema.Struct({ value: Schema.Unknown }));
+/** @hime5 portfolio.fetch-technique-examples.wikimedia.ext-metadata */
 const ExtMetadata = Schema.Struct({ LicenseShortName: Meta, Artist: Meta });
+/** @hime5 portfolio.fetch-technique-examples.wikimedia.image-info */
 const ImageInfo = Schema.Struct({
   url: Schema.String,
   descriptionurl: Schema.String,
@@ -76,16 +84,20 @@ const ImageInfo = Schema.Struct({
   thumbheight: Schema.optionalKey(Schema.Finite),
   extmetadata: Schema.optionalKey(ExtMetadata),
 });
+/** @hime5 portfolio.fetch-technique-examples.wikimedia.file-page */
 const FilePage = Schema.Struct({
   title: Schema.String,
   imageinfo: ImageInfo.pipe(Schema.Array, Schema.optionalKey),
 });
+/** @hime5 portfolio.fetch-technique-examples.wikimedia.file-query */
 const FileQuery = Schema.Struct({
   normalized: Steps,
   pages: FilePage.pipe(Schema.Array, Schema.optionalKey),
 });
+/** @hime5 portfolio.fetch-technique-examples.wikimedia.commons */
 const Commons = Schema.Struct({ query: Schema.optionalKey(FileQuery) });
 
+/** @hime5 portfolio.fetch-technique-examples.wikimedia.example */
 const Example = Schema.Struct({
   artist: Schema.String,
   file: Schema.String,
@@ -95,7 +107,9 @@ const Example = Schema.Struct({
   title: Schema.String,
   width: Schema.optionalKey(Schema.Finite),
 });
+/** @hime5 portfolio.fetch-technique-examples.wikimedia.examples */
 export const Examples = Schema.Record(Schema.String, Example);
+/** @hime5 portfolio.fetch-technique-examples.wikimedia.examples-file */
 export const ExamplesFile = Schema.fromJsonString(Examples, INDENT);
 
 type StepValue = typeof Step.Type;

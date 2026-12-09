@@ -26,6 +26,7 @@ const AT = {
   size: 6,
 } as const;
 
+/** @hime5 fumx-studio.studio.delay.echo */
 export interface Echo {
   readonly seconds: number;
   readonly feedback: number;
@@ -36,6 +37,7 @@ export interface Echo {
 
 const smoothing = (hertz: number): number => ONE - Math.exp((-TWO * Math.PI * hertz) / SAMPLE_RATE);
 
+/** @hime5 fumx-studio.studio.delay.line */
 interface Line {
   readonly from: Bus;
   readonly out: Bus;

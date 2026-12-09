@@ -3,6 +3,7 @@ import { Effect, Option } from "effect";
 import { SONG } from "./fixture.test.support.ts";
 import type { RenderSession, Rendered, Song } from "./index.ts";
 
+/** @hime5 daw-view.pending.pending-fixture */
 export interface PendingFixture {
   readonly song: Song;
   readonly rendering: () => boolean;

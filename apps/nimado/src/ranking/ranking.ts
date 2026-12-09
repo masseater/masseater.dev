@@ -1,12 +1,16 @@
 import type { DayViews, TableRow } from "@masseater.dev/nimado";
 import { Array as Arr, Option, Order, Record, String as Str, pipe } from "effect";
 
+import { KindSchema } from "#/config/index.ts";
+
 import type { KindValue, SortValue } from "./search.ts";
 
 export type Row = typeof TableRow.Type;
 export type Day = typeof DayViews.Type;
+/** @hime5 nimado.ranking.counts */
 export type Counts = Readonly<Record<string, number>>;
 
+/** @hime5 nimado.ranking.ranked */
 export type Ranked = Readonly<{
   id: number;
   name: string;
@@ -96,7 +100,7 @@ const matches = (query: string): ((entry: Ranked) => boolean) => {
 const ofKind =
   (kind: KindValue) =>
   (entry: Ranked): boolean =>
-    kind === "all" || entry.type === ORIGINAL;
+    kind === KindSchema.enums.all || entry.type === ORIGINAL;
 
 const keyed =
   (sort: SortValue) =>

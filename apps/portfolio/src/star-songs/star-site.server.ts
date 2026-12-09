@@ -1,5 +1,6 @@
 import { Context } from "effect";
 
+/** @hime5 portfolio.star-songs.star-site.star-bindings */
 export type StarBindings = Readonly<{
   STARS: D1Database;
   STARS_LIMITER: Pick<RateLimit, "limit">;

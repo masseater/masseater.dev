@@ -6,14 +6,17 @@ import type { Cell } from "#/hex.ts";
 import { GROUND } from "./tile.ts";
 import type { TileKind } from "./tile.ts";
 
+/** @hime5 tactics-base.plan.claim */
 export type Claim = Readonly<{ cell: Cell; raised: boolean; apron: boolean }>;
 
+/** @hime5 tactics-base.plan.layout */
 export type Layout = Readonly<{
   pads: readonly Cell[];
   spares: readonly Cell[];
   claims: readonly Claim[];
 }>;
 
+/** @hime5 tactics-base.plan.plan */
 export type Plan = Readonly<{
   kinds: ReadonlyMap<string, TileKind>;
   levels: ReadonlyMap<string, number>;
@@ -22,7 +25,9 @@ export type Plan = Readonly<{
 /** @hime5 tactics-base.plan.mound */
 const MOUND = { top: 3, slope: 2 } as const;
 
+/** @hime5 tactics-base.plan.paved */
 type Paved = readonly [string, TileKind];
+/** @hime5 tactics-base.plan.graded */
 type Graded = readonly [string, number];
 
 const paved =

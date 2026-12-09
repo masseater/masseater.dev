@@ -9,19 +9,26 @@ import type {
 } from "#/land-queued-pulls/model/gateway.ts";
 import type { PullRequest } from "#/land-queued-pulls/model/pull-request.ts";
 
+/** @hime5 repositories.progress.outcome */
 export type Outcome = Readonly<{ landed: readonly Landed[]; waitUntil: Option.Option<number> }>;
 
+/** @hime5 repositories.progress.land */
 export type Land = Readonly<{ gateway: Gateway; context: Context }>;
 
+/** @hime5 repositories.progress.progress */
 export type Progress = Land &
   Readonly<{ round: number; landed: readonly Landed[]; held: ReadonlySet<number> }>;
 
+/** @hime5 repositories.progress.landed-attempt */
 export type LandedAttempt = Readonly<{ status: "landed"; landed: Landed }>;
 
+/** @hime5 repositories.progress.held-attempt */
 export type HeldAttempt = Readonly<{ status: "held"; number: number }>;
 
+/** @hime5 repositories.progress.attempt */
 export type Attempt = LandedAttempt | HeldAttempt;
 
+/** @hime5 repositories.progress.again */
 export type Again = (progress: Progress) => Effect.Effect<Outcome, GitHubRequestFailed>;
 
 /** @hime5 repositories.progress.first-round */
@@ -50,6 +57,7 @@ const heldOf = (attempts: readonly Attempt[]): readonly number[] =>
     Arr.map(({ number }) => number),
   );
 
+/** @hime5 repositories.progress.advancing */
 export type Advancing = Readonly<{ progress: Progress; attempts: readonly Attempt[] }>;
 
 export const advance = ({ progress, attempts }: Advancing): Progress => ({
@@ -61,6 +69,7 @@ export const advance = ({ progress, attempts }: Advancing): Progress => ({
 
 const blocked = (pull: PullRequest): PullRequest => ({ ...pull, state: "BLOCKED", checks: [] });
 
+/** @hime5 repositories.progress.holding */
 export type Holding = Readonly<{ open: readonly PullRequest[]; held: ReadonlySet<number> }>;
 
 export const withHeld = ({ open, held }: Holding): readonly PullRequest[] =>

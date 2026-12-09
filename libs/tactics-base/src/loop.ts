@@ -1,8 +1,10 @@
 import type { BaseEvent } from "./brief.ts";
 import type { Flag } from "./flag.ts";
 
+/** @hime5 tactics-base.loop.loop */
 export type Loop = Readonly<{ stop: () => void }>;
 
+/** @hime5 tactics-base.loop.pace */
 export type Pace = Readonly<{
   now: () => number;
   lively: () => boolean;
@@ -12,8 +14,10 @@ export type Pace = Readonly<{
   report: (event: BaseEvent) => void;
 }>;
 
+/** @hime5 tactics-base.loop.tally */
 type Tally = Readonly<{ count: number; total: number; worst: number }>;
 
+/** @hime5 tactics-base.loop.due */
 type Due = Readonly<{ time: number; due: boolean }>;
 
 /** @hime5 tactics-base.loop.ticks */
@@ -52,6 +56,7 @@ const ticker = (pace: Pace): (() => Due) => {
   };
 };
 
+/** @hime5 tactics-base.loop.meter */
 type Meter = Readonly<{ time: (work: () => void) => void; flush: () => void }>;
 
 const meter = (report: Pace["report"]): Meter => {

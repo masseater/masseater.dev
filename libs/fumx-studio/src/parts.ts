@@ -22,6 +22,7 @@ const RESERVED = 1;
 /** @hime5 fumx-studio.parts.alone */
 const ALONE = 1;
 
+/** @hime5 fumx-studio.parts.parts-worker */
 export interface PartsWorker {
   readonly url: string;
   readonly song: string;
@@ -94,6 +95,7 @@ const spawned = (url: string): Effect.Effect<Worker, WorkerLost, Scope.Scope> =>
       }),
   );
 
+/** @hime5 fumx-studio.parts.queue */
 interface Queue {
   readonly next: () => Option.Option<string>;
   readonly start: (key: string) => void;

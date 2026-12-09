@@ -3,6 +3,7 @@ import { Option } from "effect";
 import { parseDraft, useAsking, useStage, useStale } from "#/interview/index.ts";
 import type { Asking } from "#/interview/index.ts";
 
+/** @hime5 kikite.shown-question.shown */
 export type Shown = Readonly<{ question: string; faded: boolean }>;
 
 const shownQuestion = (current: string, drafted: string): string => {

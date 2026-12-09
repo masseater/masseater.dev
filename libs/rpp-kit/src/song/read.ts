@@ -4,6 +4,7 @@ import { parseRpp } from "./parse.ts";
 import { outlineSong } from "./song.ts";
 import type { Marker, Song, Track } from "./types.ts";
 
+/** @hime5 rpp-kit.read.named */
 export type Named = Readonly<{ name: string }>;
 
 export type Tracked<Tracks extends readonly Track[]> = Readonly<{ tracks: Tracks }>;

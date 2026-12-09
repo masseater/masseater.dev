@@ -6,7 +6,10 @@ const FREE_PLAN_SECONDS = 10;
 /** @hime5 cloudflare-account.rate-limit.requests-per-period */
 const REQUESTS_PER_PERIOD = 1200;
 
-/** @hime5 cloudflare-account.rate-limit.rate-limit-rules @internal */
+/**
+ * @hime5 cloudflare-account.rate-limit.rate-limit-rules
+ * @internal
+ */
 export const rateLimitRules: Ruleset.Rule[] = [
   {
     description: "Block an address that floods the zone",

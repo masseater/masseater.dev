@@ -4,17 +4,26 @@ import { Base64, Base64Url } from "effect/encoding";
 import { encodeJson } from "./json-lines.ts";
 import type { Json } from "./json-lines.ts";
 
-/** @internal */
+/**
+ * @hime5 watashi.fake-secrets.test.support.fake-secret
+ * @internal
+ */
 export type FakeSecret = Readonly<{ name: string; value: string; context: string }>;
 
-/** @internal */
+/**
+ * @hime5 watashi.fake-secrets.test.support.placement
+ * @internal
+ */
 export type Placement = Readonly<{
   name: string;
   line: (secret: FakeSecret) => Effect.Effect<string>;
   needle: (secret: FakeSecret) => Effect.Effect<string>;
 }>;
 
-/** @hime5 watashi.fake-secrets.test.support.alnum @internal */
+/**
+ * @hime5 watashi.fake-secrets.test.support.alnum
+ * @internal
+ */
 export const ALNUM = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
 /** @hime5 watashi.fake-secrets.test.support.lower-alnum */
@@ -211,7 +220,10 @@ const bareSecrets = (): readonly FakeSecret[] => [
   { name: "bare-pasted-token", value: mixed(ALNUM)(PASTED_TOKEN), context: "これ使って" },
 ];
 
-/** @hime5 watashi.fake-secrets.test.support.fake-secrets @internal */
+/**
+ * @hime5 watashi.fake-secrets.test.support.fake-secrets
+ * @internal
+ */
 export const fakeSecrets: Effect.Effect<readonly FakeSecret[]> = Effect.all([jwt, privateKey], {
   concurrency: 1,
 }).pipe(
@@ -226,7 +238,10 @@ export const fakeSecrets: Effect.Effect<readonly FakeSecret[]> = Effect.all([jwt
 /** @internal */
 export const githubToken = (): string => `ghp_${mixed(ALNUM)(GITHUB_PAT)}`;
 
-/** @hime5 watashi.fake-secrets.test.support.non-secrets @internal */
+/**
+ * @hime5 watashi.fake-secrets.test.support.non-secrets
+ * @internal
+ */
 export const NON_SECRETS: readonly string[] = [
   "session_01vHd0ME4KuyZzvP1w9o0XmG",
   TOOL_USE_ID,
@@ -253,7 +268,10 @@ const toolResult = (content: string): Json => ({
   content: [{ type: "tool_result", tool_use_id: TOOL_USE_ID, content }],
 });
 
-/** @hime5 watashi.fake-secrets.test.support.user-message @internal */
+/**
+ * @hime5 watashi.fake-secrets.test.support.user-message
+ * @internal
+ */
 export const userMessage: Placement = {
   name: "user message",
   line: ({ value, context }) =>
@@ -265,7 +283,10 @@ export const userMessage: Placement = {
   needle: plain,
 };
 
-/** @hime5 watashi.fake-secrets.test.support.placements @internal */
+/**
+ * @hime5 watashi.fake-secrets.test.support.placements
+ * @internal
+ */
 export const PLACEMENTS: readonly Placement[] = [
   userMessage,
   {
@@ -312,7 +333,10 @@ export const PLACEMENTS: readonly Placement[] = [
   },
 ];
 
-/** @hime5 watashi.fake-secrets.test.support.non-secret-line @internal */
+/**
+ * @hime5 watashi.fake-secrets.test.support.non-secret-line
+ * @internal
+ */
 export const nonSecretLine: Effect.Effect<string> = encodeJson({
   type: "assistant",
   ...IDS,

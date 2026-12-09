@@ -4,6 +4,7 @@ import type { Page } from "playwright";
 import { inBrowser } from "#/browser.ts";
 import { layoutScript } from "#/layout-problem/layout-script.ts";
 
+/** @hime5 monkey-test.layout-problems-of.problems */
 const Problems = Schema.Array(Schema.String);
 
 const problemsOf = (page: Page): Effect.Effect<readonly string[]> =>

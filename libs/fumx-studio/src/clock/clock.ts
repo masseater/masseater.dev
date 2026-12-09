@@ -23,6 +23,7 @@ const ONE = 1;
 /** @hime5 fumx-studio.clock.steady */
 const STEADY = 1e-9;
 
+/** @hime5 fumx-studio.clock.clock.span */
 interface Span {
   readonly start: number;
   readonly length: number;
@@ -30,6 +31,7 @@ interface Span {
   readonly to: number;
 }
 
+/** @hime5 fumx-studio.clock.clock.timed */
 interface Timed extends Span {
   readonly seconds: number;
 }
@@ -101,6 +103,7 @@ const swungOf =
       Option.getOrElse(() => ticks),
     );
 
+/** @hime5 fumx-studio.clock.clock */
 export interface Clock {
   readonly secondsAt: (ticks: number) => number;
   readonly end: number;

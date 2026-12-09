@@ -29,7 +29,10 @@ const LEAD_EVERY = 4;
 const JOINS = "つなぎ";
 const isPlaying = Playback.is("Playing");
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.timeline.ui.grid.part
+ */
 export type Part = HtmlElement<TimelineMessage, "div">;
 
 const Tick = ({ html, model }: Board, bar: number): HtmlElement<TimelineMessage, "button"> => {

@@ -81,6 +81,7 @@ export const valueNoise = (x: number, y: number): number => {
   return MathUtils.lerp(upper, lower, smooth(y));
 };
 
+/** @hime5 tactics-base.hash.salt */
 export type Salt = Readonly<{ columns: number; shift: number; rows: number; lift: number }>;
 
 export const roll = (

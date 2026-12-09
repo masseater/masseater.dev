@@ -21,11 +21,13 @@ const NEXT = 1;
 /** @hime5 fumx-studio.timing.silent */
 const SILENT = 0;
 
+/** @hime5 fumx-studio.studio.timing.feel */
 export interface Feel {
   readonly tempo: number;
   readonly swing: number;
 }
 
+/** @hime5 fumx-studio.studio.timing.grid */
 export interface Grid {
   readonly sixteenth: number;
   readonly bar: number;

@@ -5,11 +5,13 @@ import type { Selector, Tint } from "#/gl/index.ts";
 import { Classify, DiffParts, EYE_SIDES, sideOfName } from "#/rig/index.ts";
 import type { Builder, EyeSide, Layer, Part } from "#/rig/index.ts";
 
+/** @hime5 utsushimi.layout.placed */
 export interface Placed {
   readonly layer: Layer;
   readonly part: Part;
 }
 
+/** @hime5 utsushimi.layout.part-paint */
 export interface PartPaint {
   readonly kind: "part";
   readonly placed: Placed;
@@ -17,24 +19,29 @@ export interface PartPaint {
   readonly tint: Option.Option<Tint>;
 }
 
+/** @hime5 utsushimi.layout.mouth-paint */
 export interface MouthPaint {
   readonly kind: "mouth";
 }
 
+/** @hime5 utsushimi.layout.eye-paint */
 export interface EyePaint {
   readonly kind: "eye";
   readonly side: EyeSide;
   readonly over: Option.Option<number>;
 }
 
+/** @hime5 utsushimi.layout.paint */
 export type Paint = PartPaint | MouthPaint | EyePaint;
 
+/** @hime5 utsushimi.layout.masks */
 export interface Masks {
   readonly face: Placed;
   readonly right: Placed;
   readonly left: Placed;
 }
 
+/** @hime5 utsushimi.avatar.layout.layout */
 export interface Layout {
   readonly parts: readonly Placed[];
   readonly paints: readonly Paint[];

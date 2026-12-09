@@ -1,11 +1,14 @@
 import type { StaffRole } from "#/catalog/index.ts";
 
+/** @hime5 med-db.part.named */
 export type Named = Readonly<{ id: number; title: string }>;
 
 export type { StaffRole } from "#/catalog/index.ts";
 
+/** @hime5 med-db.part.credit */
 export type Credit = Readonly<{ role: StaffRole; person: Readonly<{ id: number; name: string }> }>;
 
+/** @hime5 med-db.part.part-row */
 export type PartRow = Readonly<{
   id: number;
   position: number;

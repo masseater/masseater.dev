@@ -69,7 +69,10 @@ const clickedAskSeam = TimelinePageDef.update("ClickedAskSeam", (step, { id }) =
   return step.run(request);
 });
 
-/** @hime5 nembrook.seam-updates.seam-updates @stability experimental */
+/**
+ * @hime5 nembrook.seam-updates.seam-updates
+ * @stability experimental
+ */
 export const seamUpdates = {
   ClickedJoin: clickedJoin,
   ClickedJoinKind: clickedJoinKind,

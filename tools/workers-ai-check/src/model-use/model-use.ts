@@ -3,8 +3,10 @@ import { Array as Arr, Function as Fn, Option, Order, String as Str, pipe } from
 /** @hime5 workers-ai-check.model-use.model-pattern */
 const MODEL_PATTERN = /@cf\/[\w.-]+\/[\w.-]+/gu;
 
+/** @hime5 workers-ai-check.model-use.catalog-entry */
 export type CatalogEntry = Readonly<{ name: string; retiresOn: Option.Option<string> }>;
 
+/** @hime5 workers-ai-check.model-use.finding */
 export type Finding = Readonly<{ model: string; problem: "retiring" | "missing"; on: string }>;
 
 export const modelsIn = (text: string): readonly string[] =>

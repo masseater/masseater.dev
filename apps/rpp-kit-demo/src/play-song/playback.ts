@@ -9,13 +9,19 @@ const START = 0;
 /** @hime5 rpp-kit-demo.playback.next */
 const NEXT = 1;
 
-/** @stability experimental */
+/**
+ * @hime5 rpp-kit-demo.playback.run
+ * @stability experimental
+ */
 export const Run = Schema.Struct({ id: Schema.Int, from: Schema.Finite });
 
 /** @stability experimental */
 export type RunValue = typeof Run.Type;
 
-/** @stability experimental */
+/**
+ * @hime5 rpp-kit-demo.playback.playback
+ * @stability experimental
+ */
 export const Playback = Schema.Struct({
   run: Schema.Option(Run),
   position: Schema.Finite,
@@ -25,7 +31,10 @@ export const Playback = Schema.Struct({
 /** @stability experimental */
 export type PlaybackValue = typeof Playback.Type;
 
-/** @stability experimental */
+/**
+ * @hime5 rpp-kit-demo.playback.player-event
+ * @stability experimental
+ */
 export const PlayerEvent = UiSchema.TaggedEnum({
   Ticked: { id: Schema.Int, position: Schema.Finite },
   Ended: { id: Schema.Int },
@@ -34,7 +43,10 @@ export const PlayerEvent = UiSchema.TaggedEnum({
 /** @stability experimental */
 export type PlayerEventValue = typeof PlayerEvent.Type;
 
-/** @hime5 rpp-kit-demo.playback.stopped @stability experimental */
+/**
+ * @hime5 rpp-kit-demo.playback.stopped
+ * @stability experimental
+ */
 export const STOPPED: PlaybackValue = { run: Option.none(), position: START, runs: START };
 
 const begin = (playback: PlaybackValue, from: number): PlaybackValue => ({

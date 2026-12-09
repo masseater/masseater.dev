@@ -13,6 +13,7 @@ const MERGE_SUBJECT = /^Merge (?:branch|remote-tracking branch|pull request) /u;
 /** @hime5 work-metrics.history.queued */
 const QUEUED = new Set(["auto_merge_enabled", "auto_squash_enabled", "auto_rebase_enabled"]);
 
+/** @hime5 work-metrics.history.committed */
 const Committed = Schema.Struct({
   event: Schema.Literal("committed"),
   sha: Schema.String,
@@ -20,6 +21,7 @@ const Committed = Schema.Struct({
   committer: Schema.Struct({ date: Schema.String }),
 });
 
+/** @hime5 work-metrics.history.dated */
 const Dated = Schema.Struct({ event: Schema.String, created_at: Schema.String });
 
 const committedOf = (item: unknown): Option.Option<FlowEvent> =>

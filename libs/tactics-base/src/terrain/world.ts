@@ -51,12 +51,14 @@ const SALT = {
   spin: { columns: 11, shift: 4, rows: 3, lift: 8 },
 } as const;
 
+/** @hime5 tactics-base.world.plot */
 type Plot = Readonly<{
   tile: Option.Option<Tile>;
   site: Option.Option<Site>;
   grove: Option.Option<Cell>;
 }>;
 
+/** @hime5 tactics-base.world.grid */
 type Grid = Readonly<{ columns: number; rows: number }>;
 
 const onGrid = ({ column, row }: Cell, grid: Grid): boolean =>

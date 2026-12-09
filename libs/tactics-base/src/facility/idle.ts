@@ -5,10 +5,13 @@ import { hash } from "#/hash.ts";
 
 import type { FacilityKind, Plant } from "./plant.ts";
 
+/** @hime5 tactics-base.idle.alert */
 export type Alert = "idle" | "watched" | "busy";
 
+/** @hime5 tactics-base.idle.beat */
 export type Beat = Readonly<{ time: number; tick: number; alert: Alert }>;
 
+/** @hime5 tactics-base.idle.idle */
 export type Idle = (beat: Beat) => void;
 
 /** @hime5 tactics-base.idle.door */

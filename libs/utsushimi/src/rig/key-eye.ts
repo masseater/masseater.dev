@@ -27,6 +27,7 @@ const EYE = {
 
 const { read } = Values;
 
+/** @hime5 utsushimi.key-eye.eye-input */
 export interface EyeInput {
   readonly open: number;
   readonly smile: number;
@@ -35,16 +36,19 @@ export interface EyeInput {
   readonly shut: number;
 }
 
+/** @hime5 utsushimi.key-eye.eye-map */
 export interface EyeMap {
   readonly lashX: (x: number) => number;
   readonly apply: (at: Vec) => void;
 }
 
+/** @hime5 utsushimi.key-eye.lids */
 export interface Lids {
   readonly upper: Float32Array;
   readonly lower: Float32Array;
 }
 
+/** @hime5 utsushimi.key-eye.column */
 interface Column {
   readonly top: number;
   readonly bottom: number;

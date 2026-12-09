@@ -5,16 +5,19 @@ import { Schema } from "effect";
 import { labelOf } from "./outcome.ts";
 import type { Outcome } from "./outcome.ts";
 
+/** @hime5 ocr-bench.details.field-value-schema */
 const FieldValueSchema = Schema.Union([
   Schema.Struct({ status: Schema.Literal("found"), text: Schema.String }),
   Schema.Struct({ status: Schema.Literal("missing") }),
 ]);
 
+/** @hime5 ocr-bench.details.values-schema */
 const ValuesSchema = Schema.Union([
   Schema.Record(Schema.String, FieldValueSchema),
   Schema.Struct({ failed: Schema.String }),
 ]);
 
+/** @hime5 ocr-bench.details.detail-schema */
 const DetailSchema = Schema.Struct({
   id: Schema.String,
   method: Schema.Literals(METHODS),
@@ -24,6 +27,7 @@ const DetailSchema = Schema.Struct({
   values: ValuesSchema,
 });
 
+/** @hime5 ocr-bench.details.details-schema */
 export const DetailsSchema = Schema.fromJsonString(Schema.Array(DetailSchema), { space: 2 });
 
 export type Detail = typeof DetailSchema.Type;

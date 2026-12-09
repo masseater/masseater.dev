@@ -3,7 +3,7 @@ import type { Blocks } from "@masseater.dev/fumx-studio/live";
 import { onePole, smoothingOf } from "@masseater.dev/fumx-studio/studio";
 import { Array as Arr, Schema, pipe, Number as Num } from "effect";
 
-import { designed } from "./coefficients.ts";
+import { KIND, designed } from "./coefficients.ts";
 import type { Coefficients } from "./coefficients.ts";
 import { MASTERING } from "./mastering.ts";
 
@@ -28,6 +28,7 @@ const SILENT = 0;
 /** @hime5 ai-produced.core-state.cursor */
 const CURSOR = { position: 0, sideLow: 1, size: 2 } as const;
 
+/** @hime5 ai-produced.kuraku-narikake.core-state.curves-schema */
 export const CurvesSchema = Schema.Struct({
   drum: Schema.instanceOf(Float32Array),
   low: Schema.instanceOf(Float32Array),
@@ -38,11 +39,13 @@ export const CurvesSchema = Schema.Struct({
 
 export type MasterCurves = typeof CurvesSchema.Type;
 
+/** @hime5 ai-produced.kuraku-narikake.core-state.gains */
 export interface Gains {
   readonly left: Float32Array;
   readonly right: Float32Array;
 }
 
+/** @hime5 ai-produced.kuraku-narikake.core-state.buffers */
 export interface Buffers {
   readonly drumLeft: Float32Array;
   readonly drumRight: Float32Array;
@@ -59,6 +62,7 @@ export interface Buffers {
   readonly scratch: Float32Array;
 }
 
+/** @hime5 ai-produced.kuraku-narikake.core-state.filters */
 export interface Filters {
   readonly highPass: Coefficients;
   readonly eq: readonly Coefficients[];
@@ -69,11 +73,13 @@ export interface Filters {
   readonly allPass: Coefficients;
 }
 
+/** @hime5 ai-produced.kuraku-narikake.core-state.smoothing */
 export interface Smoothing {
   readonly attack: number;
   readonly release: number;
 }
 
+/** @hime5 ai-produced.kuraku-narikake.core-state.core */
 export interface Core {
   readonly frames: number;
   readonly drums: readonly boolean[];
@@ -116,19 +122,20 @@ const filtersOf = (): Filters => {
   const { low, high } = MASTERING.crossover;
   const resonance = MASTERING.butterworth;
   return {
-    highPass: designed({ kind: "hp", hertz: MASTERING.highPass, resonance }),
+    highPass: designed({ kind: KIND.hp, hertz: MASTERING.highPass, resonance }),
     eq: pipe(
       MASTERING.eq,
       Arr.map((band) => designed(band)),
     ),
-    lowFirst: designed({ kind: "lp", hertz: low, resonance }),
-    highFirst: designed({ kind: "hp", hertz: low, resonance }),
-    lowSecond: designed({ kind: "lp", hertz: high, resonance }),
-    highSecond: designed({ kind: "hp", hertz: high, resonance }),
-    allPass: designed({ kind: "ap", hertz: high, resonance }),
+    lowFirst: designed({ kind: KIND.lp, hertz: low, resonance }),
+    highFirst: designed({ kind: KIND.hp, hertz: low, resonance }),
+    lowSecond: designed({ kind: KIND.lp, hertz: high, resonance }),
+    highSecond: designed({ kind: KIND.hp, hertz: high, resonance }),
+    allPass: designed({ kind: KIND.ap, hertz: high, resonance }),
   };
 };
 
+/** @hime5 ai-produced.kuraku-narikake.core-state.core-setup */
 export interface CoreSetup {
   readonly frames: number;
   readonly drums: readonly boolean[];

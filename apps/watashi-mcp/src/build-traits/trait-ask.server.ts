@@ -14,8 +14,10 @@ import {
   unionOf,
 } from "#/trait/index.ts";
 
+/** @hime5 watashi-mcp.build-traits.trait-ask.asked */
 export type Asked = Readonly<{ traits: readonly TraitState[]; checked: Checked }>;
 
+/** @hime5 watashi-mcp.build-traits.trait-ask.present */
 type Present = Arr.NonEmptyReadonlyArray<BatchSource>;
 
 /** @hime5 watashi-mcp.trait-ask.server.nothing-checked */

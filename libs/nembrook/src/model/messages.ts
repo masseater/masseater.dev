@@ -9,7 +9,10 @@ export const TABS = ["songs", "explore", "timeline", "release"] as const;
 
 export type Tab = (typeof TABS)[number];
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.model.messages.nembrook-model
+ */
 export const NembrookModel = Schema.Struct({
   tab: Schema.Literals(TABS),
   project: Schema.String,
@@ -26,7 +29,10 @@ export type AnyNembrookModel = typeof NembrookModel.Type;
 /** @hime5 nembrook.messages.value */
 const VALUE = { value: Schema.String } as const;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.model.messages.nembrook-message
+ */
 export const NembrookMessage = UiSchema.TaggedEnum({
   ClickedTab: { tab: Schema.Literals(TABS) },
   ChangedProjects: {},
@@ -44,5 +50,8 @@ export const NembrookMessage = UiSchema.TaggedEnum({
 /** @stability experimental */
 export type AnyNembrookMessage = typeof NembrookMessage.Type;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.model.messages.markup
+ */
 export type Markup = Html.H<AnyNembrookMessage>;

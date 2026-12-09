@@ -12,24 +12,28 @@ import { Targets } from "./targets.ts";
 import type { Target } from "./targets.ts";
 import { UNBOUND_TARGET, UNBOUND_TEXTURE } from "./unbound.ts";
 
+/** @hime5 utsushimi.renderer.view */
 export interface View {
   readonly cx: number;
   readonly cy: number;
   readonly half: number;
 }
 
+/** @hime5 utsushimi.renderer.grid-mesh */
 export interface GridMesh {
   readonly mesh: Mesh;
   readonly rest: Float32Array;
   readonly vertices: number;
 }
 
+/** @hime5 utsushimi.renderer.selection */
 export interface Selection {
   readonly first: Selector;
   readonly second: Selector;
   readonly alpha: number;
 }
 
+/** @hime5 utsushimi.renderer.tint */
 export type Tint = readonly [number, number, number];
 
 /** @hime5 utsushimi.renderer.mode */

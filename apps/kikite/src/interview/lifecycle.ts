@@ -25,6 +25,7 @@ import {
 } from "./atoms.ts";
 import type { Listening } from "./atoms.ts";
 
+/** @hime5 kikite.lifecycle.listeners */
 export type Listeners = Readonly<{
   answer: (text: string) => void;
   interim: (text: string) => void;
@@ -41,7 +42,10 @@ const LISTENING: Listening = { status: "listening" };
 /** @hime5 kikite.lifecycle.idle */
 const IDLE = { status: "idle" } as const;
 
-/** @hime5 kikite.lifecycle.reset @internal */
+/**
+ * @hime5 kikite.lifecycle.reset
+ * @internal
+ */
 export const reset = Effect.gen(function* reset() {
   const now = yield* Clock.currentTimeMillis;
   const random = yield* SecureRandom.SecureRandom;
@@ -66,7 +70,10 @@ export const reset = Effect.gen(function* reset() {
   );
 });
 
-/** @hime5 kikite.lifecycle.release @internal */
+/**
+ * @hime5 kikite.lifecycle.release
+ * @internal
+ */
 export const release = Effect.all(
   [
     write(listeningAtom, { status: "off" }),

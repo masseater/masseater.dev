@@ -9,6 +9,7 @@ import { consonantScore } from "./repair.ts";
 import type { Songs } from "./sections.ts";
 import { ONE } from "./units.ts";
 
+/** @hime5 nembrook.render-medley.arrange-run.arranged */
 export interface Arranged {
   readonly plan: Plan;
   readonly problems: readonly string[];

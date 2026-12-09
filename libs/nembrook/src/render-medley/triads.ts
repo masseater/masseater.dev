@@ -24,12 +24,14 @@ const PREFERRED_BONUS = 0.4;
 /** @hime5 nembrook.triads.clash-penalty */
 const CLASH_PENALTY = -0.9;
 
+/** @hime5 nembrook.render-medley.triads.triad */
 interface Triad {
   readonly root: number;
   readonly minor: boolean;
   readonly pcs: readonly number[];
 }
 
+/** @hime5 nembrook.render-medley.triads.scored */
 interface Scored {
   readonly triad: Triad;
   readonly score: number;

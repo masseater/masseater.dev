@@ -22,12 +22,16 @@ const KEY_BYTES = 32;
 /** @hime5 repositories.sealed-value.iv-bytes */
 const IV_BYTES = 12;
 
+/** @hime5 repositories.sealed-value.sealable */
 export type Sealable = Readonly<{ key: string; name: string; plaintext: string }>;
 
+/** @hime5 repositories.sealed-value.stored */
 export type Stored = Readonly<{ key: string; name: string; stored: string }>;
 
+/** @hime5 repositories.sealed-value.unsealed */
 export type Unsealed = Readonly<{ status: "legacy" | "sealed"; plaintext: string }>;
 
+/** @hime5 repositories.sealed-value.envelope */
 type Envelope = Readonly<{ iv: Uint8Array; ciphertext: Uint8Array }>;
 
 const taggedError = Schema.TaggedError;

@@ -11,11 +11,13 @@ const NO_LATENCY = 0;
 /** @hime5 daw-view.deck.channels */
 const CHANNELS = { count: 2, left: 0, right: 1 } as const;
 
+/** @hime5 daw-view.deck */
 export interface Deck {
   readonly context: AudioContext;
   readonly analyser: AnalyserNode;
 }
 
+/** @hime5 daw-view.deck.levels */
 export interface Levels {
   readonly levels: Uint8Array;
   readonly sampleRate: number;

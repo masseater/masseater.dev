@@ -2,6 +2,7 @@ import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 
 import { PERSONAL_ORIGIN } from "#/config/index.ts";
 
+/** @hime5 portal.slide.slides.deck */
 const Deck = Schema.Struct({
   file: Schema.String,
   title: Schema.String,
@@ -10,8 +11,10 @@ const Deck = Schema.Struct({
   updatedAt: Schema.String,
 });
 
+/** @hime5 portal.slide.slides.decks */
 export const Decks = Schema.Array(Deck);
 
+/** @hime5 portal.slide.slides.hit */
 const Hit = Schema.Struct({
   deck: Schema.String,
   title: Schema.String,
@@ -22,6 +25,7 @@ const Hit = Schema.Struct({
   score: Schema.Finite,
 });
 
+/** @hime5 portal.slide.slides.hits */
 export const Hits = Schema.Array(Hit);
 
 export type DeckValue = typeof Deck.Type;

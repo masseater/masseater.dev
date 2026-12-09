@@ -2,8 +2,10 @@ import { Array as Arr, Clock, Context, Effect, Layer, Option, Order, pipe } from
 import { createStore, delMany, entries, get, set } from "idb-keyval";
 import type { UseStore } from "idb-keyval";
 
+/** @hime5 nembrook.api.chunk-cache.samples */
 export type Samples = readonly [Float32Array<ArrayBuffer>, Float32Array<ArrayBuffer>];
 
+/** @hime5 nembrook.api.chunk-cache.chunk-cache-shape */
 export interface ChunkCacheShape {
   readonly get: (key: string) => Effect.Effect<Option.Option<Samples>>;
   readonly put: (key: string, samples: Samples) => Effect.Effect<void>;

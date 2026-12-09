@@ -1,28 +1,29 @@
+import { KindSchema, PeriodSchema, SortSchema } from "#/config/index.ts";
 import type { Choices } from "#/ui/index.ts";
 
 import type { KindValue, PeriodValue, SortValue } from "./search.ts";
 
 /** @hime5 nimado.labels.sort-labels */
 export const SORT_LABELS: Choices<SortValue> = [
-  ["youtube", "YouTube"],
-  ["nico", "ニコニコ"],
-  ["youtube-lead", "YouTube が多い"],
-  ["nico-lead", "ニコニコが多い"],
+  [SortSchema.enums.youtube, "YouTube"],
+  [SortSchema.enums.nico, "ニコニコ"],
+  [SortSchema.enums.youtubeLead, "YouTube が多い"],
+  [SortSchema.enums.nicoLead, "ニコニコが多い"],
 ];
 
 /** @hime5 nimado.labels.period-labels */
 export const PERIOD_LABELS: Choices<PeriodValue> = [
-  ["all", "累計"],
-  ["1", "1 日"],
-  ["7", "7 日"],
-  ["30", "30 日"],
-  ["custom", "期間指定"],
+  [PeriodSchema.enums.all, "累計"],
+  [PeriodSchema.enums.one, "1 日"],
+  [PeriodSchema.enums.seven, "7 日"],
+  [PeriodSchema.enums.thirty, "30 日"],
+  [PeriodSchema.enums.custom, "期間指定"],
 ];
 
 /** @hime5 nimado.labels.kind-labels */
 export const KIND_LABELS: Choices<KindValue> = [
-  ["original", "オリジナル"],
-  ["all", "カバーも含む"],
+  [KindSchema.enums.original, "オリジナル"],
+  [KindSchema.enums.all, "カバーも含む"],
 ];
 
 /** @hime5 nimado.labels.text */

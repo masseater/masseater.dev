@@ -61,7 +61,10 @@ const interviewing = (phase: Phase): Effect.Effect<void> => {
   return Effect.interrupt;
 };
 
-/** @hime5 kikite.session.session-atom @internal */
+/**
+ * @hime5 kikite.session.session-atom
+ * @internal
+ */
 export const sessionAtom = runtime.atom(
   Effect.fnUntraced(function* session(get) {
     yield* interviewing(get(phaseAtom));

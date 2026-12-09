@@ -21,8 +21,10 @@ const STRICTNESS = "10";
 /** @hime5 pod-rattle-plugin.pluginval-command.report */
 const REPORT = "release-reports/pluginval";
 
+/** @hime5 pod-rattle-plugin.pluginval-command.command */
 type Command = readonly [string, ...string[]];
 
+/** @hime5 pod-rattle-plugin.pluginval-command.release-spec */
 type Release = Readonly<{ asset: string; sha256: string; extract: Command; command: Command }>;
 
 /** @hime5 pod-rattle-plugin.pluginval-command.unzip */

@@ -5,6 +5,7 @@ import { Logger } from "effect";
 import { joinTailnet } from "#/join-tailnet/index.ts";
 import type { JoinedTailnet, TailnetEnv } from "#/join-tailnet/index.ts";
 
+/** @hime5 repositories.tailnet.tailnet-rpc */
 export interface TailnetRpc extends Rpc.WorkerEntrypointBranded {
   join: (publicKey: unknown) => Promise<JoinedTailnet>;
 }

@@ -9,8 +9,10 @@ import {
   pipe,
 } from "effect";
 
+/** @hime5 monkey-test.bins.bin-field */
 const BinField = Schema.Union([Schema.String, Schema.Record(Schema.String, Schema.String)]);
 
+/** @hime5 monkey-test.bins.manifest-schema */
 export const ManifestSchema = Schema.Struct({
   name: Schema.String,
   version: Schema.String,
@@ -20,6 +22,7 @@ export const ManifestSchema = Schema.Struct({
 
 export type Manifest = typeof ManifestSchema.Type;
 
+/** @hime5 monkey-test.bins.published-bin */
 export type PublishedBin = Readonly<{ name: string; version: string; bins: readonly string[] }>;
 
 const unscoped = (name: string): string =>

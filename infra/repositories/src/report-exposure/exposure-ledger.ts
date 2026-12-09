@@ -38,17 +38,20 @@ const MAX_TEXT_LENGTH = 500;
 /** @hime5 repositories.exposure-ledger.printable-line */
 const PRINTABLE_LINE = /^[\p{L}\p{M}\p{N}\p{P}\p{S} ]+$/u;
 
+/** @hime5 repositories.exposure-ledger.instruction-text */
 const InstructionText = Schema.String.check(
   Schema.isMaxLength(MAX_TEXT_LENGTH),
   Schema.isPattern(PRINTABLE_LINE),
 );
 
+/** @hime5 repositories.exposure-ledger.bounded-report */
 const BoundedReport = Schema.Struct({
   findings: Schema.Array(
     Schema.Struct({ fingerprint: InstructionText, line: InstructionText }),
   ).check(Schema.isMaxLength(MAX_FINDINGS)),
 });
 
+/** @hime5 repositories.exposure-ledger.reported */
 const Reported = Schema.Record(Schema.String, Schema.Finite);
 
 type Row<Codec extends Schema.Codec<unknown, string>> = Readonly<{
@@ -58,14 +61,18 @@ type Row<Codec extends Schema.Codec<unknown, string>> = Readonly<{
   empty: Codec["Type"];
 }>;
 
+/** @hime5 repositories.exposure-ledger.notice */
 export type Notice = Readonly<{
   env: QueuedEnv;
   claims: typeof Claims.Type;
   report: typeof Report.Type;
 }>;
 
+/** @hime5 repositories.exposure-ledger.ledger-json */
 export const LedgerJson = Schema.fromJsonString(Ledger);
+/** @hime5 repositories.exposure-ledger.report-json */
 export const ReportJson = Schema.fromJsonString(BoundedReport);
+/** @hime5 repositories.exposure-ledger.reported-json */
 const ReportedJson = Schema.fromJsonString(Reported);
 
 const stored = <Codec extends Schema.Codec<unknown, string>>({

@@ -17,8 +17,10 @@ import {
 import type { BufferGeometry, Material } from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
+/** @hime5 tactics-base.mesh.triple */
 export type Triple = readonly number[];
 
+/** @hime5 tactics-base.mesh.mesh-data */
 export type MeshData = Readonly<{
   boxes: readonly Readonly<{ min: Triple; max: Triple; color: string }>[];
   beams: readonly Readonly<{ from: Triple; to: Triple; width: number; color: string }>[];

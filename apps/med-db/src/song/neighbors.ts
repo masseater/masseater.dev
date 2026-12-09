@@ -9,8 +9,10 @@ import {
   pipe,
 } from "effect";
 
+/** @hime5 med-db.neighbors.neighbor */
 export type Neighbor = Readonly<{ id: number; title: string; count: number }>;
 
+/** @hime5 med-db.neighbors.neighbors */
 export type Neighbors = Readonly<{
   orderedVideos: number;
   before: readonly Neighbor[];
@@ -18,6 +20,7 @@ export type Neighbors = Readonly<{
   layered: readonly Neighbor[];
 }>;
 
+/** @hime5 med-db.neighbors.sibling-part */
 export type SiblingPart = Readonly<{
   videoId: number;
   position: number;
@@ -60,6 +63,7 @@ const counted = (neighbors: readonly SiblingPart[]): readonly Neighbor[] =>
     Arr.take(NEIGHBOR_LIMIT),
   );
 
+/** @hime5 med-db.neighbors.around */
 type Around = Readonly<{
   before: readonly SiblingPart[];
   after: readonly SiblingPart[];

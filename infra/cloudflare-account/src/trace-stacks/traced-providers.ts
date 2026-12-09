@@ -46,7 +46,10 @@ const tracedAt = (sampling: Sampling): ReturnType<typeof withWorkersTracing> =>
 /** @hime5 cloudflare-account.traced-providers.cloudflare-providers */
 const cloudflareProviders = tracedAt({})(providers());
 
-/** @hime5 cloudflare-account.traced-providers.traced-stack-props @internal */
+/**
+ * @hime5 cloudflare-account.traced-providers.traced-stack-props
+ * @internal
+ */
 export const tracedStackProps = {
   providers: bucketObjectProvider.pipe(Layer.provideMerge(cloudflareProviders)),
   state: state(),

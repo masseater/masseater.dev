@@ -22,7 +22,10 @@ const security = HttpRouter.add(
   securityTxt.pipe(Effect.map(HttpServerResponse.fromWeb)),
 );
 
-/** @hime5 portfolio.entry.server.worker @stability experimental */
+/**
+ * @hime5 portfolio.entry.server.worker
+ * @stability experimental
+ */
 export const worker = server({
   http: Layer.mergeAll(
     feed,

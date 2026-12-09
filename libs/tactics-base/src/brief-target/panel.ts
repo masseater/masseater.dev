@@ -2,6 +2,7 @@ import { Array as Arr, Number as Num, Option, pipe, Record, String as Str } from
 
 import type { Form } from "#/form.ts";
 
+/** @hime5 tactics-base.panel.card */
 export type Card = Readonly<{
   form: Form;
   label: string;
@@ -11,8 +12,10 @@ export type Card = Readonly<{
   go: Option.Option<string>;
 }>;
 
+/** @hime5 tactics-base.panel.frame */
 export type Frame = Readonly<{ left: number; top: number; width: number; height: number }>;
 
+/** @hime5 tactics-base.panel.placement */
 export type Placement =
   | Readonly<{ status: "band"; slide: number; acts: boolean }>
   | Readonly<{ status: "hidden" }>
@@ -24,8 +27,10 @@ export type Placement =
       corner: Readonly<{ right: number; bottom: number }>;
     }>;
 
+/** @hime5 tactics-base.panel.handlers */
 export type Handlers = Readonly<{ back: () => void; go: (event: MouseEvent) => void }>;
 
+/** @hime5 tactics-base.panel.panel */
 export type Panel = Readonly<{
   show: (card: Option.Option<Card>) => void;
   place: (placement: Placement) => void;
@@ -34,6 +39,7 @@ export type Panel = Readonly<{
   dispose: () => void;
 }>;
 
+/** @hime5 tactics-base.panel.info */
 type Info = Readonly<{
   root: HTMLElement;
   label: HTMLElement;
@@ -44,6 +50,7 @@ type Info = Readonly<{
   toValue: HTMLElement;
 }>;
 
+/** @hime5 tactics-base.panel.acts */
 type Acts = Readonly<{
   root: HTMLElement;
   back: HTMLButtonElement;

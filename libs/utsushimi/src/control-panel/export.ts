@@ -2,6 +2,7 @@ import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 
 import { Branch } from "#/branch.ts";
 import type { PanelParts } from "#/control-panel/parts.ts";
+import { CAMERA_PARAM } from "#/drive-avatar/index.ts";
 import { Tunings, Values } from "#/keep-settings/index.ts";
 import type { Table } from "#/keep-settings/index.ts";
 import { Num } from "#/num.ts";
@@ -10,8 +11,7 @@ import { Clipboard } from "./clipboard.ts";
 import { Dom } from "./dom.ts";
 import type { SectionState } from "./sections.ts";
 
-/** @hime5 utsushimi.export.face-keys */
-const FACE_KEYS = ["mouthForm", "mouthWidth"] as const;
+const FACE_KEYS = [CAMERA_PARAM.mouthForm, CAMERA_PARAM.mouthWidth] as const;
 
 /** @hime5 utsushimi.export.note */
 const NOTE =

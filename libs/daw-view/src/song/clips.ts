@@ -14,23 +14,27 @@ const ONE = 1;
 /** @hime5 daw-view.clips.edge */
 const EDGE = 0.004;
 
+/** @hime5 daw-view.song.clips.sample-count */
 export interface SampleCount {
   readonly name: string;
   readonly count: number;
 }
 
+/** @hime5 daw-view.song.clips.clip */
 export interface Clip {
   readonly from: number;
   readonly to: number;
   readonly name: string;
 }
 
+/** @hime5 daw-view.song.clips.bars */
 export interface Bars {
   readonly seconds: number;
   readonly count: number;
   readonly bounds: readonly number[];
 }
 
+/** @hime5 daw-view.song.clips.run */
 interface Run {
   readonly from: number;
   readonly to: number;

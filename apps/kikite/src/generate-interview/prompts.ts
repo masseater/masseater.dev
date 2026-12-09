@@ -12,6 +12,7 @@ import type {
 } from "#/api/index.ts";
 import { STRATEGIES, STRATEGY_IDS } from "#/config/index.ts";
 
+/** @hime5 kikite.prompts.prompt */
 export type Prompt = Readonly<{ system: string; user: string }>;
 
 /** @hime5 kikite.prompts.none */

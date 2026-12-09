@@ -11,6 +11,7 @@ import { VideoList } from "#/video/index.ts";
 import { Hero } from "./hero.ts";
 import { RandomPickup } from "./random-pickup.ts";
 
+/** @hime5 med-db.home-page.home-message */
 const HomeMessage = UiSchema.TaggedEnum({ ToggledDanmaku: {}, ReachedPickup: {}, Redrew: {} });
 
 /** @hime5 med-db.home-page.undrawn */

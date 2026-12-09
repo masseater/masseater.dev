@@ -20,6 +20,7 @@ const SERVER_INFO = { name: SERVER_NAME, version: "0.0.0" };
 
 export const serverOf = (): McpServer => new McpServer(SERVER_INFO);
 
+/** @hime5 sundries.tools.bindings */
 export type ToolBindings = AnalyticsBindings &
   BrokerBindings &
   DecideBindings &

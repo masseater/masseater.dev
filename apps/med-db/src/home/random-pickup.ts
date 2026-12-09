@@ -15,6 +15,7 @@ const TITLE = "ランダムピックアップ";
 /** @hime5 med-db.random-pickup.redraw */
 const REDRAW = "もう一度引く";
 
+/** @hime5 med-db.random-pickup.posted */
 type Posted = Readonly<{ uploader: string | null; publishedAt: string | null }>;
 
 const posted = ({ uploader, publishedAt }: Posted): string =>

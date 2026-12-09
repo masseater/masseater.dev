@@ -1,8 +1,10 @@
 import { VOXEL } from "./rig.ts";
 import type { Rig, UnitKind } from "./rig.ts";
 
+/** @hime5 tactics-base.pose.limb */
 export type Limb = Readonly<{ swing: number; spread: number }>;
 
+/** @hime5 tactics-base.pose.pose */
 export type Pose = Readonly<{
   armLeft: Limb;
   armRight: Limb;

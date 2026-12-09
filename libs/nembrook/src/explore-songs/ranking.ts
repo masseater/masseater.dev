@@ -9,6 +9,7 @@ import { WINDOW_BARS } from "./windows.ts";
 /** @hime5 nembrook.ranking.triples */
 const TRIPLES = 120;
 
+/** @hime5 nembrook.explore-songs.ranking.stacks */
 export interface Stacks {
   readonly triples: readonly Stack[];
   readonly pairs: readonly Stack[];

@@ -4,6 +4,7 @@ import { Effect, Option } from "effect";
 
 import { JAPAN_BUCKET_HINT } from "#/config/index.ts";
 
+/** @hime5 cloudflare-account.japan-bucket.props */
 export interface JapanBucketProps {
   readonly name: string;
   readonly lifecycleRules: Option.Option<readonly R2.BucketLifecycleRule[]>;

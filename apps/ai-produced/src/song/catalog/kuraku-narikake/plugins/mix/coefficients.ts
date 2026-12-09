@@ -21,10 +21,21 @@ const SILENT = 0;
 /** @hime5 ai-produced.coefficients.first */
 const FIRST = 0;
 
+/** @hime5 ai-produced.kuraku-narikake.coefficients.coefficients */
 export type Coefficients = readonly [b0: number, b1: number, b2: number, a1: number, a2: number];
 
-export type Kind = "lp" | "hp" | "ap" | "peak" | "high";
+/** @hime5 ai-produced.kuraku-narikake.coefficients.kind */
+export const KIND = {
+  lp: "lp",
+  hp: "hp",
+  ap: "ap",
+  peak: "peak",
+  high: "high",
+} as const;
 
+export type Kind = (typeof KIND)[keyof typeof KIND];
+
+/** @hime5 ai-produced.kuraku-narikake.coefficients.angle */
 interface Angle {
   readonly cosine: number;
   readonly sine: number;
@@ -33,6 +44,7 @@ interface Angle {
   readonly resonance: number;
 }
 
+/** @hime5 ai-produced.kuraku-narikake.coefficients.raw */
 type Raw = readonly [number, number, number, number, number, number];
 
 const highShelf = ({ cosine, sine, amplitude, resonance }: Angle): Raw => {
@@ -89,6 +101,7 @@ const DESIGNS: Readonly<Record<Kind, (angle: Angle) => Raw>> = {
   high: highShelf,
 };
 
+/** @hime5 ai-produced.kuraku-narikake.coefficients.design */
 export interface Design {
   readonly kind: Kind;
   readonly hertz: number;
@@ -117,6 +130,7 @@ export const flushed = (value: number): number => {
   return value;
 };
 
+/** @hime5 ai-produced.kuraku-narikake.coefficients.filtering */
 export interface Filtering {
   readonly coefficients: Coefficients;
   readonly state: Float64Array;

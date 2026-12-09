@@ -2,6 +2,7 @@ import { String as Str, pipe } from "effect";
 
 import type { Tint } from "#/song/index.ts";
 
+/** @hime5 daw-view.theme */
 export interface Theme {
   readonly ink: string;
   readonly dim: string;

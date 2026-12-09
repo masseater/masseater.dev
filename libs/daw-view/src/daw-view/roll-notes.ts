@@ -49,23 +49,27 @@ const TWO = 2;
 /** @hime5 daw-view.roll-notes.opaque */
 const OPAQUE = 1;
 
+/** @hime5 daw-view.roll-notes.notes */
 export interface Notes extends Roll {
   readonly time: number;
   readonly hover: Option.Option<NoteEvent>;
 }
 
+/** @hime5 daw-view.roll-notes.brush */
 interface Brush extends Notes {
   readonly track: Track;
   readonly colorOf: (event: NoteEvent) => string;
   readonly level: number;
 }
 
+/** @hime5 daw-view.roll-notes.box */
 interface Box {
   readonly left: number;
   readonly width: number;
   readonly on: boolean;
 }
 
+/** @hime5 daw-view.roll-notes.slot */
 interface Slot extends Box {
   readonly top: number;
   readonly height: number;
@@ -232,6 +236,7 @@ const rowText = (brush: Brush, event: NoteEvent): string => {
   return pipe(arrow(event, ""), Str.trim);
 };
 
+/** @hime5 daw-view.roll-notes.spacer */
 interface Spacer {
   readonly free: (index: number, left: number) => boolean;
   readonly take: (index: number, right: number) => void;

@@ -31,6 +31,7 @@ const DETAILS = new URL("../../results/details.json", import.meta.url).pathname;
 /** @hime5 ocr-bench.report.summary */
 const SUMMARY = new URL("../../../../libs/ocr-measurements/summary.json", import.meta.url).pathname;
 
+/** @hime5 ocr-bench.report.report */
 interface Report {
   readonly outcomes: readonly Outcome[];
   readonly documents: readonly Document[];

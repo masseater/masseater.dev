@@ -11,6 +11,7 @@ import type { PushError } from "#/push-session/index.ts";
 import { pushSession } from "#/push-session/index.ts";
 import type { Services } from "#/services.ts";
 
+/** @hime5 watashi.hook-command.stop */
 type Stop = Readonly<{ session_id: string; transcript_path: string; cwd: string }>;
 
 const logHookError = (
@@ -44,7 +45,10 @@ const send = (current: Settings, input: Stop): Effect.Effect<void, PushError, Se
     yield* asWatashi({ url: current.url, credential: found.value })(pushSession(current)(request));
   }).pipe(Effect.scoped);
 
-/** @hime5 watashi.hook-command.stop-hook @internal */
+/**
+ * @hime5 watashi.hook-command.stop-hook
+ * @internal
+ */
 export const stopHook = defineHook({
   entry: import.meta.url,
   on: { Stop: {} },
@@ -75,7 +79,10 @@ const stopCommand = Command.make("stop", {}, () =>
   ),
 );
 
-/** @hime5 watashi.hook-command.hook-command @internal */
+/**
+ * @hime5 watashi.hook-command.hook-command
+ * @internal
+ */
 export const hookCommand = Command.make("hook").pipe(
   Command.withDescription("Claude Code のフックとして動く"),
   Command.withSubcommands([stopCommand]),

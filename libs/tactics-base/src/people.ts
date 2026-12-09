@@ -11,6 +11,7 @@ import { garrison, layoutOf, muster } from "./cast.ts";
 import type { Member, Post, Stage } from "./cast.ts";
 import { lampsOf } from "./lamps.ts";
 
+/** @hime5 tactics-base.people.cast */
 export type Cast = Readonly<{
   dust: Dust;
   lights: Lights;

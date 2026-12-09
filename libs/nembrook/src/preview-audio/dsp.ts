@@ -24,6 +24,7 @@ const CHUNK = 4096;
 /** @hime5 nembrook.dsp.seconds */
 const SECONDS = { pad: 0.3, fade: 0.012 } as const;
 
+/** @hime5 nembrook.preview-audio.dsp.cut */
 export interface Cut {
   readonly sec: number;
   readonly seconds: number;
@@ -31,11 +32,13 @@ export interface Cut {
   readonly shift: number;
 }
 
+/** @hime5 nembrook.preview-audio.dsp.sample-source */
 export interface SampleSource {
   readonly data: Float32Array;
   readonly sampleRate: number;
 }
 
+/** @hime5 nembrook.preview-audio.dsp.cut-request */
 export interface CutRequest extends SampleSource {
   readonly cut: Cut;
 }

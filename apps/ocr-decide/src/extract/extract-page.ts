@@ -9,6 +9,7 @@ import { PicturePicker, PicturePreview } from "#/pick-picture/index.ts";
 import { RunPanel } from "#/run-extract/index.ts";
 import { PageLink } from "#/ui/index.ts";
 
+/** @hime5 ocr-decide.extract-page.message */
 const ExtractPageMessage = UiSchema.TaggedEnum({
   ChangedPicture: { picture: Schema.Option(PictureSchema) },
   ChangedWay: { way: Schema.String },

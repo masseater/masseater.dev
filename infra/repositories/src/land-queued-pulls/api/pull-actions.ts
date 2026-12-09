@@ -16,10 +16,13 @@ const MERGE_RETRIES = 3;
 /** @hime5 repositories.pull-actions.pace */
 const PACE = Duration.fromInputUnsafe("3 seconds");
 
+/** @hime5 repositories.pull-actions.branch */
 export type Branch = Readonly<{ scope: Scope; branch: string }>;
 
+/** @hime5 repositories.pull-actions.moved */
 export type Moved = Readonly<{ scope: Scope; pull: PullRequest }>;
 
+/** @hime5 repositories.pull-actions.reported */
 export type Reported = Readonly<{ scope: Scope; found: Found }>;
 
 const marker = (pull: PullRequest, kind: string): string =>

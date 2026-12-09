@@ -14,10 +14,12 @@ const NONE = 0;
 /** @hime5 fumx-studio.mixdown.one */
 const ONE = 1;
 
+/** @hime5 fumx-studio.render-song.mixdown.stem */
 export interface Stem extends PlayedTrack {
   readonly mixer: Mixer;
 }
 
+/** @hime5 fumx-studio.render-song.mixdown.routed */
 export interface Routed {
   readonly sends: readonly Send[];
   readonly mixer: Mixer;

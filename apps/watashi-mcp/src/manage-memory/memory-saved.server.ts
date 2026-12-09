@@ -9,6 +9,7 @@ import type { MemoryReviseValue, MemoryWriteToolValue } from "#/memory/index.ts"
 import { readMemory } from "./memory-read.server.ts";
 import { unrestrictMemory, writeMemory } from "./memory-write.server.ts";
 
+/** @hime5 watashi-mcp.manage-memory.memory-saved.target */
 type Target = Readonly<{ project: string; name: string; group?: string | undefined }>;
 
 const groupOf = ({ group }: Target): Readonly<{ group?: string }> =>

@@ -2,6 +2,7 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 portal.ui.stat.tone */
 export type Tone = "income" | "expense" | "plain";
 
 /** @stability experimental */

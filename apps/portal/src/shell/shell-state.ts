@@ -2,7 +2,10 @@ import { Option, Schema } from "effect";
 
 import type { AppRouteValue } from "#/routes/index.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 portal.shell.shell-state.sidebar-schema
+ * @stability experimental
+ */
 export const SidebarSchema = Schema.Union([
   Schema.Struct({ status: Schema.Literal("expanded") }),
   Schema.Struct({ status: Schema.Literal("collapsed"), tip: Schema.Option(Schema.String) }),
@@ -22,7 +25,10 @@ export const sidebarOf = (open: boolean): Sidebar => {
 /** @stability experimental */
 export const isOpen = (sidebar: Sidebar): boolean => sidebar.status === "expanded";
 
-/** @stability experimental */
+/**
+ * @hime5 portal.shell.shell-state.shell-state
+ * @stability experimental
+ */
 export type ShellState = Readonly<{
   route: AppRouteValue;
   sidebar: Sidebar;

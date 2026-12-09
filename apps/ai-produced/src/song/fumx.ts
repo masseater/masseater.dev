@@ -51,6 +51,7 @@ const samplesOf =
       Rec.fromEntries,
     );
 
+/** @hime5 ai-produced.fumx.listing */
 export interface Listing {
   readonly slug: string;
   readonly work: Work;

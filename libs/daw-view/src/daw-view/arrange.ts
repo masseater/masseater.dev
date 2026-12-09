@@ -10,6 +10,7 @@ import { lanes, tracks } from "./arrange-tracks.ts";
 /** @hime5 daw-view.arrange.left */
 const LEFT = 0;
 
+/** @hime5 daw-view.arrange.arrange-frame */
 export interface ArrangeFrame {
   readonly canvas: Canvas;
   readonly viewport: Viewport;

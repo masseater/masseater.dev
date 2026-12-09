@@ -12,6 +12,7 @@ import { trackOf } from "./track.ts";
 /** @hime5 ai-produced.tracks.track-share */
 const TRACK_SHARE = 0.84;
 
+/** @hime5 ai-produced.kuraku-narikake.tracks.tracking */
 export interface Tracking {
   readonly request: MixRequest;
   readonly held: Held;

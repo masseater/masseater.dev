@@ -40,6 +40,7 @@ const BANDS = [LOW, MID, HIGH] as const;
 
 type Band = (typeof MASTERING.bands)[number];
 
+/** @hime5 ai-produced.kuraku-narikake.core-bands.triple */
 type Triple = readonly [Float32Array, Float32Array, Float32Array];
 
 const gainOf = (envelope: number, band: Band): number => {
@@ -126,6 +127,7 @@ const frameBanded = (core: Core, index: number, detect: boolean): void => {
   core.buffers.right[index] = summed(right, index, gains);
 };
 
+/** @hime5 ai-produced.kuraku-narikake.core-bands.banding */
 export interface Banding {
   readonly frames: number;
   readonly detect: boolean;

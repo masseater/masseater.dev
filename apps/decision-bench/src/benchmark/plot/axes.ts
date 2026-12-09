@@ -5,6 +5,7 @@ import type { Html } from "effect/ui/html";
 import { AXIS_FONT, GRID_COLOR } from "./chart-style.ts";
 import { percentOf } from "./scale.ts";
 
+/** @hime5 decision-bench.axes.tick */
 export type Tick = Readonly<{ position: number; text: string }>;
 
 /** @hime5 decision-bench.axes.full */
@@ -60,6 +61,7 @@ export const horizontalGrid = <Msg>({
 const tickText = <Msg>(html: Html.H<Msg>): Html.SvgElement<Msg, never, SVGTextElement, "text"> =>
   html.svgText.class("fill-muted-foreground").attrs({ "font-size": AXIS_FONT });
 
+/** @hime5 decision-bench.axes.tick-side */
 export type TickSide = "bottom" | "left";
 
 /** @hime5 decision-bench.axes.tick-placement */

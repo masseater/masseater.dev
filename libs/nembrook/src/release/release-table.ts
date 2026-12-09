@@ -21,7 +21,10 @@ const COMPARE = "原曲と見比べる";
 /** @hime5 nembrook.release-table.secure */
 const SECURE = "https://";
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.release.release-table.listing
+ */
 export interface Listing {
   readonly html: Markup;
   readonly playback: AnyPlayback;

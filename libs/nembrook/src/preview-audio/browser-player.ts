@@ -47,16 +47,19 @@ const LIMITER = {
   gain: 0.8,
 } as const;
 
+/** @hime5 nembrook.preview-audio.browser-player.output */
 interface Output {
   readonly context: AudioContext;
   readonly bus: GainNode;
 }
 
+/** @hime5 nembrook.preview-audio.browser-player.piece */
 interface Piece {
   readonly url: string;
   readonly cut: Cut;
 }
 
+/** @hime5 nembrook.preview-audio.browser-player.sound */
 interface Sound {
   readonly buffer: AudioBuffer;
   readonly rate: number;
@@ -65,6 +68,7 @@ interface Sound {
   readonly offset: number;
 }
 
+/** @hime5 nembrook.preview-audio.browser-player.deck */
 interface Deck {
   readonly state: SubscriptionRef.SubscriptionRef<AnyPlayback>;
   readonly output: Effect.Effect<Output>;
@@ -136,6 +140,7 @@ const stopped = (sources: readonly AudioBufferSourceNode[]): void => {
 const lengthOf = (sounds: readonly Sound[]): number =>
   pipe(sounds, Arr.map(endOf), Arr.append(NONE), Arr.max(Order.Number));
 
+/** @hime5 nembrook.preview-audio.browser-player.client */
 type Client = HttpClient.HttpClient;
 
 const decodedFrom = (
@@ -241,6 +246,7 @@ const played = (deck: Deck, request: PlayRequest): Effect.Effect<void, string, S
     yield* Effect.sleep(Duration.seconds(seconds + SECONDS.lead + SECONDS.tail));
   });
 
+/** @hime5 nembrook.preview-audio.browser-player.transport */
 interface Transport {
   readonly deck: Deck;
   readonly stop: Effect.Effect<void>;
@@ -258,7 +264,10 @@ const toggled = ({ deck, stop, start }: Transport): PlayerShape["toggle"] =>
     }
   });
 
-/** @hime5 nembrook.browser-player.browser-player @stability experimental */
+/**
+ * @hime5 nembrook.browser-player.browser-player
+ * @stability experimental
+ */
 export const browserPlayer: Effect.Effect<
   PlayerShape,
   never,

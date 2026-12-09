@@ -13,6 +13,7 @@ const ALL = "すべて";
 /** @hime5 med-db.kind-filter.label */
 const LABEL = "種類";
 
+/** @hime5 med-db.kind-filter.chip */
 type Chip = Readonly<{ kind: Option.Option<VideoKind>; label: string; selected: boolean }>;
 
 const chipClass = (selected: boolean): string =>

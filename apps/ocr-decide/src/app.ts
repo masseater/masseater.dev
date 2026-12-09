@@ -16,7 +16,10 @@ const headOf = (title: string) => (): PageHead => ({ title, description: COPY.de
 const NotFound = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
   html.main.class("p-8").children(NotFoundHeading(html));
 
-/** @hime5 ocr-decide.app.app @stability experimental */
+/**
+ * @hime5 ocr-decide.app.app
+ * @stability experimental
+ */
 export const app = pages(AppRoute, {
   shell: layout(AppRoute, {
     name: "SiteStage",

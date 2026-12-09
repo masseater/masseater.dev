@@ -9,6 +9,7 @@ import { commonRemarkPlugins } from "./remark-plugins.ts";
 /** @hime5 entry-markdown.markdown-plugin.effect-ui-runtime */
 const EFFECT_UI_RUNTIME = "@masseater.dev/entry-markdown/effect-ui";
 
+/** @hime5 entry-markdown.markdown-plugin.markdown-plugin */
 export type MarkdownPlugin = ReturnType<typeof mdx> & Readonly<{ enforce: "pre" }>;
 
 const optionsOf = (siteRemarkPlugins: PluggableList, runtime: Options): Options => ({

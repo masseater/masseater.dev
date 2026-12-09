@@ -1,7 +1,14 @@
 import { Array as Arr, Order, Schema, pipe } from "effect";
 import { UiSchema } from "effect/ui";
 
-export type SortDirection = "asc" | "desc" | "none";
+/** @hime5 decision-bench.sorting.direction */
+export const SORT_DIRECTION = {
+  asc: "asc",
+  desc: "desc",
+  none: "none",
+} as const;
+
+export type SortDirection = (typeof SORT_DIRECTION)[keyof typeof SORT_DIRECTION];
 
 export type TableColumn<Row> = Readonly<{
   id: string;
@@ -13,15 +20,24 @@ export type TableColumn<Row> = Readonly<{
 /** @hime5 decision-bench.sorting.label-id */
 export const LABEL_ID = "label";
 
-/** @stability experimental */
+/**
+ * @hime5 decision-bench.sorting.sort
+ * @stability experimental
+ */
 export const Sort = UiSchema.TaggedEnum({
   Unsorted: {},
-  Sorted: { column: Schema.String, direction: Schema.Literals(["asc", "desc"]) },
+  Sorted: {
+    column: Schema.String,
+    direction: Schema.Literals([SORT_DIRECTION.asc, SORT_DIRECTION.desc]),
+  },
 });
 
 export type SortState = typeof Sort.Type;
 
-/** @stability experimental */
+/**
+ * @hime5 decision-bench.sorting.sort-tables
+ * @stability experimental
+ */
 export const SortTables = Schema.Record(Schema.String, Sort);
 
 export const nextSort = ({
@@ -29,13 +45,13 @@ export const nextSort = ({
   column,
 }: Readonly<{ current: SortState; column: string }>): SortState =>
   Sort.match(current, {
-    Unsorted: () => Sort.Sorted({ column, direction: "desc" }),
+    Unsorted: () => Sort.Sorted({ column, direction: SORT_DIRECTION.desc }),
     Sorted: (sorted) => {
       if (sorted.column !== column) {
-        return Sort.Sorted({ column, direction: "desc" });
+        return Sort.Sorted({ column, direction: SORT_DIRECTION.desc });
       }
-      if (sorted.direction === "desc") {
-        return Sort.Sorted({ column, direction: "asc" });
+      if (sorted.direction === SORT_DIRECTION.desc) {
+        return Sort.Sorted({ column, direction: SORT_DIRECTION.asc });
       }
       return Sort.Unsorted();
     },
@@ -46,10 +62,10 @@ export const directionOf = ({
   column,
 }: Readonly<{ sort: SortState; column: string }>): SortDirection =>
   Sort.match(sort, {
-    Unsorted: (): SortDirection => "none",
+    Unsorted: (): SortDirection => SORT_DIRECTION.none,
     Sorted: (sorted): SortDirection => {
       if (sorted.column !== column) {
-        return "none";
+        return SORT_DIRECTION.none;
       }
       return sorted.direction;
     },
@@ -91,7 +107,7 @@ export const sortRows = <Row>({
     Unsorted: () => rows,
     Sorted: ({ column, direction }) => {
       const order = orderOf({ column, columns, labelOf });
-      if (direction === "asc") {
+      if (direction === SORT_DIRECTION.asc) {
         return Arr.sort(rows, order);
       }
       return Arr.sort(rows, Order.flip(order));

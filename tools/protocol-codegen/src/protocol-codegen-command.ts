@@ -14,6 +14,7 @@ class StaleProtocol extends taggedError<StaleProtocol, { readonly brand: unique 
   { path: Schema.String },
 ) {}
 
+/** @hime5 protocol-codegen.protocol-codegen-command.output */
 type Output = Readonly<{ path: string; source: string }>;
 
 const write = Effect.fn("write")(function* write({ path: output, source }: Output) {

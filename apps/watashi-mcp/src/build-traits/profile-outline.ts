@@ -1,14 +1,27 @@
 import { Array as Arr, Schema, pipe } from "effect";
 
-/** @hime5 watashi-mcp.profile-outline.rule-sections */
-export const RULE_SECTIONS = ["limits", "work", "communication", "who", "repo"] as const;
+/** @hime5 watashi-mcp.profile-outline.rule-sections-by-name */
+export const RULE_SECTION = {
+  limits: "limits",
+  work: "work",
+  communication: "communication",
+  who: "who",
+  repo: "repo",
+} as const;
+
+export const RULE_SECTIONS = [
+  RULE_SECTION.limits,
+  RULE_SECTION.work,
+  RULE_SECTION.communication,
+  RULE_SECTION.who,
+  RULE_SECTION.repo,
+] as const;
 
 export type RuleSection = (typeof RULE_SECTIONS)[number];
 
 /** @hime5 watashi-mcp.profile-outline.unedited-section */
 const UNEDITED_SECTION = "who";
 
-/** @hime5 watashi-mcp.profile-outline.edited-sections */
 const EDITED_SECTIONS = pipe(
   RULE_SECTIONS,
   Arr.filter(
@@ -17,15 +30,18 @@ const EDITED_SECTIONS = pipe(
   ),
 );
 
+/** @hime5 watashi-mcp.build-traits.profile-outline.repo */
 const Repo = Schema.String.annotate({
   description:
     "The repository or app name the rule applies to, such as masseater.dev, when section is repo. An empty string otherwise",
 });
 
+/** @hime5 watashi-mcp.build-traits.profile-outline.ids */
 const Ids = Schema.Array(Schema.String).annotate({
   description: "The ids of every rule this line comes from, such as R12",
 });
 
+/** @hime5 watashi-mcp.build-traits.profile-outline.merged-rule */
 const MergedRule = Schema.Struct({
   section: Schema.Literals(RULE_SECTIONS),
   repo: Repo,
@@ -35,19 +51,23 @@ const MergedRule = Schema.Struct({
   }),
 });
 
+/** @hime5 watashi-mcp.build-traits.profile-outline.merged */
 export const Merged = Schema.Struct({ rules: Schema.Array(MergedRule) });
 
 export type MergedValue = typeof Merged.Type;
 
+/** @hime5 watashi-mcp.build-traits.profile-outline.item */
 const Item = Schema.Struct({ text: Schema.NonEmptyString, ids: Ids });
 
 export type ItemValue = typeof Item.Type;
 
+/** @hime5 watashi-mcp.build-traits.profile-outline.topic */
 const Topic = Schema.Struct({
   title: Schema.NonEmptyString.annotate({ description: "One to three words" }),
   items: Schema.Array(Item),
 });
 
+/** @hime5 watashi-mcp.build-traits.profile-outline.edited-section */
 const EditedSection = Schema.Struct({
   section: Schema.Literals(EDITED_SECTIONS),
   repo: Repo,
@@ -56,6 +76,7 @@ const EditedSection = Schema.Struct({
 
 export type EditedSectionValue = typeof EditedSection.Type;
 
+/** @hime5 watashi-mcp.build-traits.profile-outline.edited */
 export const Edited = Schema.Struct({
   summary: Schema.Array(Schema.NonEmptyString),
   who: Schema.Array(Item),
@@ -65,6 +86,7 @@ export const Edited = Schema.Struct({
 
 export type EditedValue = typeof Edited.Type;
 
+/** @hime5 watashi-mcp.build-traits.profile-outline.trait-input */
 export type TraitInput = Readonly<{
   ref: number;
   kind: string;
@@ -75,6 +97,7 @@ export type TraitInput = Readonly<{
   lastSeen: string;
 }>;
 
+/** @hime5 watashi-mcp.build-traits.profile-outline.rule */
 export type Rule = Readonly<{
   id: number;
   section: RuleSection;

@@ -87,6 +87,7 @@ const puruXY = (dt: number, out: Vec): Vec => {
   return settled(dt, out);
 };
 
+/** @hime5 utsushimi.jig.jig-input */
 export interface JigInput {
   readonly steps: number;
   readonly step: number;
@@ -99,6 +100,7 @@ export interface JigInput {
   readonly rest: number;
 }
 
+/** @hime5 utsushimi.jig.gaze */
 export interface Gaze {
   readonly open: number;
   readonly gazeX: number;

@@ -8,6 +8,7 @@ import { Num } from "#/num.ts";
 import type { PhysShape } from "./shift.ts";
 import type { FrameSpec, Layer, PhysicsSpec } from "./spec.ts";
 
+/** @hime5 utsushimi.phys.phys-kind */
 export interface PhysKind {
   readonly stiffness: number;
   readonly damping: number;
@@ -82,6 +83,7 @@ const CELL = { swing: 14, cloth: 24, other: 40 };
 /** @hime5 utsushimi.rig.phys.default-pivot */
 const DEFAULT_PIVOT: readonly [number, number] = [HALF, ZERO];
 
+/** @hime5 utsushimi.phys.phys-drive */
 export interface PhysDrive {
   readonly dt: number;
   readonly steps: number;
@@ -98,6 +100,7 @@ export interface PhysDrive {
   readonly sway: number;
 }
 
+/** @hime5 utsushimi.phys.phys-knob */
 export type PhysKnob = "gain" | "stiffness" | "damping" | "taste";
 
 const kindOf = (spec: PhysicsSpec): Option.Option<PhysKind> =>
@@ -138,6 +141,7 @@ const rollSign = (type: string): number => {
   return ONE;
 };
 
+/** @hime5 utsushimi.phys.place */
 interface Place {
   readonly px: number;
   readonly py: number;

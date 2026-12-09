@@ -11,7 +11,10 @@ import { VideosPage } from "#/videos/index.ts";
 
 import { titled } from "./page-head.ts";
 
-/** @hime5 med-db.catalog-pages.catalog-pages @stability experimental */
+/**
+ * @hime5 med-db.catalog-pages.catalog-pages
+ * @stability experimental
+ */
 export const catalogPages: Pick<
   PageMap<typeof AppRoute>,
   "Home" | "Search" | "Videos" | "Songs" | "People"

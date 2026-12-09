@@ -67,6 +67,7 @@ const INDEXED_PNG = encode({
 /** @hime5 ocr-decide.generate.test.no-cost */
 const NO_COST = 0;
 
+/** @hime5 ocr-decide.generate.test.lines-json */
 const LinesJson = Schema.fromJsonString(Schema.Struct({ lines: Schema.Array(Schema.String) }));
 
 const samplesOf = (samples: readonly number[]): string =>

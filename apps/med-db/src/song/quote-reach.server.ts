@@ -3,8 +3,10 @@ import { Array as Arr, Option, pipe } from "effect";
 import { listedIn, lookup } from "#/catalog/index.ts";
 import type { Catalog, PartRow, VideoRow } from "#/catalog/index.ts";
 
+/** @hime5 med-db.quote-reach.server.quote-pair */
 export type QuotePair = readonly [videoId: number, source: number];
 
+/** @hime5 med-db.quote-reach.server.expansion */
 type Expansion = Readonly<{
   sources: readonly number[];
   frontier: readonly QuotePair[];

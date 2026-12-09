@@ -21,6 +21,7 @@ const LIMITER: Limiter = {
   limit: () => Promise.resolve({ success: !MutableRef.get(flooded) }),
 };
 
+/** @hime5 task-cache.cloudflare.test.support.readable */
 type Readable = Readonly<{ arrayBuffer: () => Promise<ArrayBuffer> }>;
 
 const storedOf = (object: Readable): Effect.Effect<StoredObject> =>

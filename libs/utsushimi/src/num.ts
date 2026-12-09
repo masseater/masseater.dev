@@ -8,6 +8,7 @@ const SMOOTHER = { six: 6, fifteen: 15, ten: 10 };
 /** @hime5 utsushimi.num.round */
 const ROUND = { hundredths: 100, thousandths: 1000 };
 
+/** @hime5 utsushimi.num.knot */
 export type Knot = readonly [number, number];
 
 /** @hime5 utsushimi.num.no-knot */

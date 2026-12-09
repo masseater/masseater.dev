@@ -1,5 +1,6 @@
 import { Schema } from "effect";
 
+/** @hime5 twilog-mcp.twilog-posts.post */
 const Post = Schema.Struct({
   authorId: Schema.String,
   authorName: Schema.String,
@@ -11,11 +12,13 @@ const Post = Schema.Struct({
   isSelf: Schema.Boolean,
 });
 
+/** @hime5 twilog-mcp.twilog-posts.posts */
 const Posts = Schema.Struct({
   logs: Schema.Array(Post),
   meta: Schema.Struct({ page: Schema.Finite, maxPage: Schema.Finite }),
 });
 
+/** @hime5 twilog-mcp.twilog-posts.posts-json */
 export const PostsJson = Schema.fromJsonString(Posts);
 
 export type TwilogPosts = typeof Posts.Type;

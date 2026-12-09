@@ -65,8 +65,10 @@ class ClaimFailed extends taggedError<ClaimFailed, { readonly brand: unique symb
   { message: Schema.String },
 ) {}
 
+/** @hime5 npm-publish.claim-names-command.issue */
 const Issue = Schema.Struct({ number: Schema.Int });
 
+/** @hime5 npm-publish.claim-names-command.session */
 interface Session {
   readonly directory: string;
   readonly issue: number;

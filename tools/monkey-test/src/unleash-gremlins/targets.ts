@@ -4,6 +4,7 @@ import type { Surface } from "./observation.ts";
 import type { DesktopApp } from "./tauri-config.ts";
 import { tauriMockScript } from "./tauri-mock.ts";
 
+/** @hime5 monkey-test.targets.target */
 export type Target = Readonly<{
   surface: Surface;
   origin: string;
@@ -14,6 +15,7 @@ export type Target = Readonly<{
   seed: number;
 }>;
 
+/** @hime5 monkey-test.targets.site-input */
 export type SiteInput = Readonly<{
   publicHosts: readonly string[];
   tokens: Readonly<Record<string, string>>;

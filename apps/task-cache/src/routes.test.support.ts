@@ -20,11 +20,13 @@ const ENDPOINT = `https://task-cache.masseater.dev/projects/${NAMESPACE}`;
 /** @hime5 task-cache.routes.test.support.encoder */
 const encoder = new TextEncoder();
 
+/** @hime5 task-cache.routes.test.support.candidate */
 const Candidate = Schema.Struct({
   value: Schema.Uint8Array,
   blob_id: Schema.NullOr(Schema.String),
 });
 
+/** @hime5 task-cache.routes.test.support.candidates */
 const Candidates = Schema.Struct({ kind: Schema.String, entries: Schema.Array(Candidate) });
 
 export type Found = typeof Candidates.Type;
@@ -51,6 +53,7 @@ const partHead = (name: string, type: string): Uint8Array =>
 /** @hime5 task-cache.routes.test.support.crlf */
 const CRLF = encoder.encode("\r\n");
 
+/** @hime5 task-cache.routes.test.support.stored */
 export interface Stored {
   readonly key: Uint8Array;
   readonly value: Uint8Array;

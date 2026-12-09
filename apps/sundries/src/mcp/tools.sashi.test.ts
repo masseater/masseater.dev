@@ -53,6 +53,7 @@ const reference = (
   ...fields,
 });
 
+/** @hime5 sundries.mcp.tools.sashi.test.put-body */
 const PutBody = Schema.Struct({ content: Schema.String, branch: Schema.String });
 
 const decodePutBody = Schema.decodeUnknownEffect(PutBody);

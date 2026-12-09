@@ -3,7 +3,10 @@ import { UiSchema } from "effect/ui";
 
 import { PictureSchema } from "#/extraction/index.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 ocr-decide.pick-picture.message
+ * @stability experimental
+ */
 export const PicturePickerMessage = UiSchema.TaggedEnum({
   ChoseFiles: { files: Schema.Array(Schema.instanceOf(File)) },
   ClickedSample: { name: Schema.String },
@@ -11,12 +14,18 @@ export const PicturePickerMessage = UiSchema.TaggedEnum({
   FailedLoadPicture: { name: Schema.String },
 });
 
-/** @stability experimental */
+/**
+ * @hime5 ocr-decide.pick-picture.events
+ * @stability experimental
+ */
 export const PicturePickerEvents = UiSchema.TaggedEnum({
   ChangedPicture: { picture: Schema.Option(PictureSchema) },
 });
 
-/** @stability experimental */
+/**
+ * @hime5 ocr-decide.pick-picture.status
+ * @stability experimental
+ */
 export const PicturePickerStatus = UiSchema.TaggedEnum({
   None: {},
   Loading: { name: Schema.String },

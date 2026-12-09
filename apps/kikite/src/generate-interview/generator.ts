@@ -8,6 +8,7 @@ import { failed } from "./generation-failed.ts";
 import type { GenerationFailed } from "./generation-failed.ts";
 import type { Prompt } from "./prompts.ts";
 
+/** @hime5 kikite.generator.generation */
 type Generation = Readonly<{ prompt: Prompt; model: string }>;
 
 export class Generator extends Context.Service<
@@ -19,7 +20,7 @@ export class Generator extends Context.Service<
       tooling: Tooling,
     ) => Effect.Effect<string, GenerationFailed>;
   }
->()("kikite/generate-interview/generator/generator") {}
+>()("kikite/generate-interview/generator") {}
 
 const agentStream = ({ prompt, model }: Generation): Stream.Stream<string, GenerationFailed> =>
   textStream({

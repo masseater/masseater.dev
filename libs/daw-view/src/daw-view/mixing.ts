@@ -6,18 +6,22 @@ import type { Session, Track } from "#/song/index.ts";
 /** @hime5 daw-view.mixing.none */
 const NONE = 0;
 
+/** @hime5 daw-view.mixing.switch */
 export type Switch = "mute" | "solo";
 
+/** @hime5 daw-view.mixing.change */
 export interface Change {
   readonly name: string;
   readonly flip: Switch;
 }
 
+/** @hime5 daw-view.mixing.channel */
 export interface Channel {
   readonly name: string;
   readonly mixer: Mixer;
 }
 
+/** @hime5 daw-view.mixing */
 export interface Mixing {
   readonly channels: readonly Channel[];
   readonly soloed: readonly string[];

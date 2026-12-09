@@ -20,17 +20,20 @@ const AGREEING = 0.5;
 /** @hime5 nembrook.grow.sung */
 const SUNG = 0.3;
 
+/** @hime5 nembrook.explore-songs.grow.grown */
 export interface Grown {
   readonly hostBar: number;
   readonly guestBar: number;
   readonly bars: number;
 }
 
+/** @hime5 nembrook.explore-songs.grow.seed */
 export interface Seed {
   readonly pairing: Pairing;
   readonly core: Core;
 }
 
+/** @hime5 nembrook.explore-songs.grow.step */
 interface Step extends Seed {
   readonly offset: number;
 }

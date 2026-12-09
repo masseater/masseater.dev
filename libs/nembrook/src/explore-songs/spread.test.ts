@@ -4,6 +4,7 @@ import { describe, expect, it } from "vite-plus/test";
 import { apart } from "./apart.ts";
 import { spread } from "./spread.ts";
 
+/** @hime5 nembrook.explore-songs.spread.pick */
 interface Pick {
   readonly name: string;
   readonly place: string;

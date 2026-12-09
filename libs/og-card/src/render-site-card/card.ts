@@ -5,10 +5,13 @@ import type { ReactNode } from "react";
 import { OG_IMAGE } from "#/config/index.ts";
 import { BOLD, JAPANESE, LATIN, REGULAR, SERIF_JAPANESE, SERIF_LATIN } from "#/fonts.ts";
 
+/** @hime5 og-card.card.face */
 export type Face = "sans" | "serif";
 
+/** @hime5 og-card.card.ornament */
 export type Ornament = "rule" | "frame" | "bars";
 
+/** @hime5 og-card.card.site-card */
 export type SiteCard = Readonly<{
   name: string;
   description: string;

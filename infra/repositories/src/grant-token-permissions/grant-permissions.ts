@@ -12,6 +12,7 @@ import { TokenNotGrantable } from "./token-not-grantable.ts";
 const ACCOUNT_SCOPE = "com.cloudflare.api.account";
 
 export type NextPolicies = UpdateTokenRequest["policies"];
+/** @hime5 repositories.grant-permissions.held-policy */
 export type HeldPolicy = Readonly<{
   effect: string;
   permissionGroups: readonly Readonly<{ id: string; name?: string | null | undefined }>[];
@@ -19,12 +20,15 @@ export type HeldPolicy = Readonly<{
     Record<string, string | Readonly<Record<string, string | undefined>> | undefined>
   >;
 }>;
+/** @hime5 repositories.grant-permissions.candidate */
 type Candidate = Readonly<{
   status?: string | null | undefined;
   expiresOn?: string | null | undefined;
   condition?: Readonly<{ requestIp?: unknown }> | null | undefined;
 }>;
+/** @hime5 repositories.grant-permissions.held-policies */
 export type HeldPolicies = readonly HeldPolicy[];
+/** @hime5 repositories.grant-permissions.group-catalog */
 export type GroupCatalog = readonly Readonly<{
   id?: string | null | undefined;
   name?: string | null | undefined;

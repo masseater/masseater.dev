@@ -27,6 +27,7 @@ const PHASER_PAD = 0.1;
 /** @hime5 fumx-studio.modulation.right-phase */
 const RIGHT_PHASE = 1.3;
 
+/** @hime5 fumx-studio.studio.modulation.tremolo */
 export interface Tremolo {
   readonly rate: number;
   readonly depth: number;
@@ -59,6 +60,7 @@ export const tremolo =
     }
   };
 
+/** @hime5 fumx-studio.studio.modulation.phaser */
 export interface Phaser {
   readonly rate: number;
   readonly low: number;
@@ -69,6 +71,7 @@ export interface Phaser {
   readonly to: number;
 }
 
+/** @hime5 fumx-studio.studio.modulation.sweep */
 interface Sweep {
   readonly shape: Phaser;
   readonly phase: number;

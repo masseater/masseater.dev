@@ -3,6 +3,7 @@ import { Effect, Schema } from "effect";
 import { writeReport } from "#/output.ts";
 import { spanCosts, spanSummary, spansInDirectories } from "#/time-spans/index.ts";
 
+/** @hime5 work-metrics.span-report.span-row */
 const SpanRow = Schema.Struct({
   kind: Schema.String,
   name: Schema.String,

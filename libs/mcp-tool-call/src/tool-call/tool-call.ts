@@ -8,10 +8,12 @@ export const ERROR_TAG_META = "dev.masseater/error-tag";
 /** @hime5 mcp-tool-call.tool-call.result-count-meta */
 export const RESULT_COUNT_META = "dev.masseater/result-count";
 
+/** @hime5 mcp-tool-call.tool-call.failure-text */
 export type FailureText = Readonly<{ errorTag: string; text: string }>;
 
 export type Counted<Value> = Readonly<{ count: (value: Value) => number }>;
 
+/** @hime5 mcp-tool-call.tool-call.tool-outcome */
 type ToolOutcome =
   | Readonly<{
       status: "ok";
@@ -58,6 +60,7 @@ const textOf = (value: unknown): Effect.Effect<string> =>
     onSome: Effect.succeed,
   });
 
+/** @hime5 mcp-tool-call.tool-call.json-record */
 const JsonRecord = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
 
 const structuredOf = (value: unknown, text: string): Option.Option<Record<string, unknown>> =>

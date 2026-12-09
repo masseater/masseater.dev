@@ -21,27 +21,32 @@ const HALF = 0.5;
 /** @hime5 mosaic.camera.first */
 const FIRST = 0;
 
+/** @hime5 mosaic.camera.size */
 export interface Size {
   readonly width: number;
   readonly height: number;
 }
 
+/** @hime5 mosaic.camera.point */
 export interface Point {
   readonly left: number;
   readonly top: number;
 }
 
+/** @hime5 mosaic.camera.camera */
 export interface Camera {
   readonly scale: number;
   readonly left: number;
   readonly top: number;
 }
 
+/** @hime5 mosaic.camera.grid */
 export interface Grid {
   readonly cols: number;
   readonly rows: number;
 }
 
+/** @hime5 mosaic.camera.view */
 export interface View {
   readonly viewport: Size;
   readonly grid: Grid;

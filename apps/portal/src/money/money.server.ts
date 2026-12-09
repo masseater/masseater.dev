@@ -9,6 +9,7 @@ import { asOfOf, periodOf, todayJst } from "#/money/period.ts";
 import { ReadMoney } from "./read-money.ts";
 import { ReadTransactions } from "./read-transactions.ts";
 
+/** @hime5 portal.money.money.month-totals */
 const MonthTotals = Schema.Array(MonthTotal);
 
 const overview = (input: PeriodInputValue): Effect.Effect<OverviewValue, PortalFailed, Upstreams> =>
@@ -41,10 +42,16 @@ const overview = (input: PeriodInputValue): Effect.Effect<OverviewValue, PortalF
     return { period, asOf, ...reports };
   });
 
-/** @hime5 portal.money.server.read-money-live @stability experimental */
+/**
+ * @hime5 portal.money.server.read-money-live
+ * @stability experimental
+ */
 export const ReadMoneyLive = ReadMoney.toLayer(served(overview));
 
-/** @hime5 portal.money.server.read-transactions-live @stability experimental */
+/**
+ * @hime5 portal.money.server.read-transactions-live
+ * @stability experimental
+ */
 export const ReadTransactionsLive = ReadTransactions.toLayer(
   served((input: TransactionsInputValue) =>
     rpcBody({

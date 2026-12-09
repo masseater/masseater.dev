@@ -24,8 +24,10 @@ import type { FakeWatashi } from "#/fake-watashi.test.support.ts";
 
 import { watashi } from "./cli.ts";
 
+/** @hime5 watashi.hook.test.env */
 type Env = Readonly<Record<string, string>>;
 
+/** @hime5 watashi.hook.test.setup-type */
 type Setup = Readonly<{ root: string; transcript: string; base: Env; server: FakeWatashi }>;
 
 /** @hime5 watashi.hook.test.session */

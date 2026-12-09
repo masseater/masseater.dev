@@ -7,6 +7,7 @@ import { IMAGE_SEPARATOR, imageCredit } from "#/technique/credit.ts";
 import type { Example, WikiImage } from "#/technique/technique.ts";
 import { YouTubeLink } from "#/ui/index.ts";
 
+/** @hime5 portfolio.technique.technique-examples.image */
 type Image = Readonly<{ src: string; alt: string; width: number; height: number }>;
 
 type ExampleOf<Kind extends Example["kind"]> = Extract<Example, Readonly<{ kind: Kind }>>;

@@ -33,16 +33,19 @@ const SMOOTH = { step: 1, skip: 0.7, leap: 0.4 } as const;
 /** @hime5 nembrook.joins.weight */
 const WEIGHT = { melody: 0.6, hot: 0.8 } as const;
 
+/** @hime5 nembrook.explore-songs.joins.exit */
 interface Exit {
   readonly bound: Bound;
   readonly last: number;
 }
 
+/** @hime5 nembrook.explore-songs.joins.entrance */
 interface Entrance {
   readonly bound: Bound;
   readonly first: Entry;
 }
 
+/** @hime5 nembrook.explore-songs.joins.passage */
 interface Passage {
   readonly pairing: Pairing;
   readonly exit: Exit;

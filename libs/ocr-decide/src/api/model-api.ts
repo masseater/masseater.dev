@@ -3,21 +3,25 @@ import type { Effect } from "effect";
 
 import type { ModelError } from "#/model-error.ts";
 
+/** @hime5 ocr-decide.model-api.part */
 export type Part =
   | Readonly<{ type: "text"; text: string }>
   | Readonly<{ type: "png"; png: Uint8Array }>;
 
+/** @hime5 ocr-decide.model-api.choice */
 interface Choice {
   readonly choice: string;
   readonly probability: number;
   readonly costUsd: number;
 }
 
+/** @hime5 ocr-decide.model-api.probability */
 interface Probability {
   readonly probability: number;
   readonly costUsd: number;
 }
 
+/** @hime5 ocr-decide.model-api.generated */
 interface Generated {
   readonly content: string;
   readonly costUsd: number;

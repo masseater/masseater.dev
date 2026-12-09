@@ -29,8 +29,10 @@ const BAD_STATUS = 400;
 /** @hime5 monkey-test.unleash-page.horde-timeout-seconds */
 const HORDE_TIMEOUT_SECONDS = 120;
 
+/** @hime5 monkey-test.unleash-page.links */
 const Links = Schema.Array(Schema.String);
 
+/** @hime5 monkey-test.unleash-page.page-run */
 export type PageRun = Readonly<{
   surface: Surface;
   page: Page;

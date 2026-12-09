@@ -3,6 +3,7 @@ import { DateTime, Option, pipe } from "effect";
 
 import { jstMinute } from "#/model/index.ts";
 
+/** @hime5 portal.schedule.runs.run-state */
 export type RunState = "replied" | "taken" | "waiting";
 
 /** @hime5 portal.runs.run-labels */

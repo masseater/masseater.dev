@@ -12,6 +12,7 @@ import { KnobBoard } from "./knob-board.ts";
 import { Sliders } from "./sliders.ts";
 import { Tastes } from "./tastes.ts";
 
+/** @hime5 utsushimi.feel.taste */
 type Taste = Readonly<Record<UserKey, number>>;
 
 /** @hime5 utsushimi.feel.presets */

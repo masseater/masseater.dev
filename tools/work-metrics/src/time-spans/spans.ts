@@ -11,6 +11,7 @@ import {
 import { table } from "#/markdown.ts";
 import { MAXIMUM, MEDIAN, TAIL, percentile } from "#/stats.ts";
 
+/** @hime5 work-metrics.spans.timed-span */
 export type TimedSpan = Readonly<{
   name: string;
   startTimeUnixNano: string;
@@ -18,6 +19,7 @@ export type TimedSpan = Readonly<{
   attributes: Readonly<Record<string, unknown>>;
 }>;
 
+/** @hime5 work-metrics.spans.span-cost */
 export type SpanCost = Readonly<{
   kind: string;
   name: string;

@@ -11,7 +11,10 @@ import { detailPages } from "./detail-pages.ts";
 import { SiteShell } from "./shell/index.ts";
 import { MISSING, SITE, VISIBILITY } from "./site.ts";
 
-/** @hime5 med-db.app.app @stability experimental */
+/**
+ * @hime5 med-db.app.app
+ * @stability experimental
+ */
 export const app = pages(AppRoute, {
   shell: SiteShell,
   pages: { ...catalogPages, ...detailPages },

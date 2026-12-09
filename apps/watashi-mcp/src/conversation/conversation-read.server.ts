@@ -11,6 +11,7 @@ import type { FileSummary } from "./conversation-store.server.ts";
 import { ownerUtterances } from "./owner-utterance.ts";
 import type { Utterance } from "./owner-utterance.ts";
 
+/** @hime5 watashi-mcp.conversation.conversation-read.conversation-text */
 type ConversationText = Readonly<{
   sessionId: string;
   file: string;
@@ -23,6 +24,7 @@ type ConversationText = Readonly<{
   nextCursor?: number;
 }>;
 
+/** @hime5 watashi-mcp.conversation.conversation-read.taken */
 type Taken = Readonly<{ chunks: readonly ConversationChunk[]; bytes: number }>;
 
 /** @hime5 watashi-mcp.conversation-read.server.chunk-page */
@@ -97,6 +99,7 @@ const nextCursorOf = (
     Option.match({ onNone: () => ({}), onSome: (last) => ({ nextCursor: last.end }) }),
   );
 
+/** @hime5 watashi-mcp.conversation.conversation-read.body */
 type Body = Readonly<{ text?: string; utterances?: readonly Utterance[] }>;
 
 const bodyOf =

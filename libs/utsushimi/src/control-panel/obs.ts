@@ -24,6 +24,7 @@ const TAIL =
 const BOX_STYLE =
   "width:100%;box-sizing:border-box;margin-top:6px;font:11px/1.4 Consolas,monospace;background:#1b1c22;color:#e8e8ea;border:1px solid #474a58;border-radius:6px;padding:4px 6px";
 
+/** @hime5 utsushimi.obs.numbers */
 type Numbers = Readonly<Record<string, number>>;
 
 const changed = <Key extends string, Named extends Key>(

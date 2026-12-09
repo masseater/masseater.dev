@@ -11,13 +11,16 @@ import { transactions } from "#/ledger/index.ts";
 import type { CategoryTotal } from "#/report-money/money-flow.ts";
 import type { DayTotal } from "#/report-money/monthly.ts";
 
+/** @hime5 watashi-mcp.report-money.report-store.period */
 export type Period = Readonly<{ from: string; to: string }>;
 
+/** @hime5 watashi-mcp.report-money.report-store.transaction-filter */
 export type TransactionFilter = Period &
   Readonly<{ account?: string; category?: Category; cursor?: string }>;
 
 export type Transaction = Omit<typeof transactions.$inferSelect, "normalized" | "hash">;
 
+/** @hime5 watashi-mcp.report-money.report-store.transaction-page */
 export type TransactionPage = Readonly<{
   transactions: readonly Transaction[];
   next: string | null;

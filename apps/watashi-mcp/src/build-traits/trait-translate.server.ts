@@ -8,8 +8,10 @@ import { saveTraitJa, loadTraitJa, loadTraits } from "#/trait/index.server.ts";
 import { idOf, isActive, japaneseOf, TraitTranslator } from "#/trait/index.ts";
 import type { JaRows, TraitState } from "#/trait/index.ts";
 
+/** @hime5 watashi-mcp.build-traits.trait-translate.pending */
 type Pending = Readonly<{ id: number; trait: TraitState }>;
 
+/** @hime5 watashi-mcp.build-traits.trait-translate.translate-failure */
 export type TranslateFailure = StorageFailed | UpstreamFailed;
 
 /** @hime5 watashi-mcp.trait-translate.server.none-yet */

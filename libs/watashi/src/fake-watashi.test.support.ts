@@ -2,13 +2,22 @@ import { CONVERSATIONS_PATH } from "@masseater.dev/watashi-protocol";
 import { Array as Arr, Effect, Option, Record as Rec, Ref, String as Str, pipe } from "effect";
 import { Headers, HttpClient, HttpClientRequest, HttpClientResponse, UrlParams } from "effect/http";
 
-/** @internal */
+/**
+ * @hime5 watashi.fake-watashi.test.support.query
+ * @internal
+ */
 export type Query = Readonly<Record<string, string>>;
 
-/** @internal */
+/**
+ * @hime5 watashi.fake-watashi.test.support.stored
+ * @internal
+ */
 export type Stored = Readonly<{ start: number; end: number; body: string; query: Query }>;
 
-/** @internal */
+/**
+ * @hime5 watashi.fake-watashi.test.support.recorded
+ * @internal
+ */
 export type Recorded = Readonly<{
   method: string;
   path: string;
@@ -16,13 +25,17 @@ export type Recorded = Readonly<{
   client: string;
 }>;
 
+/** @hime5 watashi.fake-watashi.test.support.state */
 type State = Readonly<{
   requests: readonly Recorded[];
   chunks: Readonly<Record<string, readonly Stored[]>>;
   conflictNext: boolean;
 }>;
 
-/** @internal */
+/**
+ * @hime5 watashi.fake-watashi.test.support.fake-watashi
+ * @internal
+ */
 export type FakeWatashi = Readonly<{
   client: HttpClient.HttpClient;
   count: (method: string) => number;
@@ -151,7 +164,10 @@ const clientOf = (ref: Ref.Ref<State>, objects: Objects): HttpClient.HttpClient 
     ),
   );
 
-/** @internal */
+/**
+ * @hime5 watashi.fake-watashi.test.support.objects-type
+ * @internal
+ */
 export type Objects = Readonly<Record<string, string>>;
 
 /** @internal */

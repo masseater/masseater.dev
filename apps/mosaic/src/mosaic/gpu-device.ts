@@ -3,6 +3,7 @@ import { Effect, Option, Schema, flow } from "effect";
 import { releaseOnUnmount, whileMounted } from "./gpu-lifetime.ts";
 import { destroyDevice, trackDevice } from "./gpu-telemetry.ts";
 
+/** @hime5 mosaic.gpu-device.gpu */
 export interface Gpu {
   readonly device: GPUDevice;
   readonly context: GPUCanvasContext;

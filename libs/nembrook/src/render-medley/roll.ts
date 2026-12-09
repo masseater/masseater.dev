@@ -7,6 +7,7 @@ import { DRUM_PARTS, TRACKS } from "./score.ts";
 import type { DrumPart, PlannedNote } from "./score.ts";
 import { NONE, ONE } from "./units.ts";
 
+/** @hime5 nembrook.render-medley.roll.roll-schema */
 export const RollSchema = Schema.Struct({
   name: Schema.String,
   rows: Schema.Int,

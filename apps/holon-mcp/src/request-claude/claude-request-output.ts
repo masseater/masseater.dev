@@ -1,9 +1,12 @@
 import { Schema } from "effect";
 
+/** @hime5 holon-mcp.claude-request-output.nullable */
 const Nullable = Schema.NullOr(Schema.Int);
 
+/** @hime5 holon-mcp.claude-request-output.nullable-text */
 const NullableText = Schema.NullOr(Schema.String);
 
+/** @hime5 holon-mcp.claude-request-output.request-output */
 const RequestOutput = Schema.Struct({
   id: Schema.Int,
   text: Schema.String,
@@ -18,8 +21,10 @@ const RequestOutput = Schema.Struct({
   slot: Nullable,
 });
 
+/** @hime5 holon-mcp.claude-request-output.requests */
 const Requests = Schema.Array(RequestOutput);
 
+/** @hime5 holon-mcp.claude-request-output.send-output */
 export const SendOutput = Schema.Struct({
   id: Schema.Int.annotate({ description: "Find the reply with list_claude_replies" }),
   woke: Schema.String.annotate({
@@ -28,10 +33,14 @@ export const SendOutput = Schema.Struct({
   }),
 });
 
+/** @hime5 holon-mcp.claude-request-output.replies-output */
 export const RepliesOutput = Schema.Struct({ requests: Requests });
 
+/** @hime5 holon-mcp.claude-request-output.taken-output */
 export const TakenOutput = Schema.Struct({ requests: Requests });
 
+/** @hime5 holon-mcp.claude-request-output.reply-output */
 export const ReplyOutput = Schema.Struct({ id: Schema.Int, replied: Schema.Boolean });
 
+/** @hime5 holon-mcp.claude-request-output.routine-output */
 export const RoutineOutput = Schema.Struct({ registered: Schema.Boolean });

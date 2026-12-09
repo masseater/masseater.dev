@@ -2,6 +2,7 @@ import { DECISION_MODELS, DEFAULT_GENERATOR_MODEL, METHOD } from "@r_masseater/o
 import type { DecisionModel, Method } from "@r_masseater/ocr-decide";
 import { Array as Arr, pipe } from "effect";
 
+/** @hime5 ocr-decide.ways.way */
 export interface Way {
   readonly key: string;
   readonly method: Method;

@@ -37,6 +37,7 @@ export class RenderFailed extends taggedError<RenderFailed, { readonly brand: un
   { identifier: "RenderFailed" },
 ) {}
 
+/** @hime5 nembrook.render-medley.synthesize.rendered */
 export interface Rendered {
   readonly name: string;
   readonly midi: Uint8Array;
@@ -65,6 +66,7 @@ const startSequencer = (synth: SpessaSynthProcessor, midi: BasicMIDI): SpessaSyn
   return sequencer;
 };
 
+/** @hime5 nembrook.render-medley.synthesize.target */
 interface Target {
   readonly synth: SpessaSynthProcessor;
   readonly sequencer: SpessaSynthSequencer;
@@ -137,6 +139,7 @@ export const loadBank = (soundFont: Uint8Array): Effect.Effect<BasicSoundBank, R
     catch: failure,
   });
 
+/** @hime5 nembrook.render-medley.synthesize.mixed */
 export interface Mixed {
   readonly name: string;
   readonly midi: Uint8Array;

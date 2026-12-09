@@ -5,8 +5,10 @@ import { Num } from "#/num.ts";
 
 import STROKES from "./blink-strokes.json" with { type: "json" };
 
+/** @hime5 utsushimi.blink.draw */
 export type Draw = () => number;
 
+/** @hime5 utsushimi.blink.stroke */
 interface Stroke {
   readonly close: number;
   readonly hold: number;
@@ -28,11 +30,13 @@ const BLINK = {
   soon: 0.2,
 };
 
+/** @hime5 utsushimi.blink.range */
 interface Range {
   readonly low: number;
   readonly high: number;
 }
 
+/** @hime5 utsushimi.blink.stroke-ranges */
 interface StrokeRanges {
   readonly close: Range;
   readonly hold: Range;

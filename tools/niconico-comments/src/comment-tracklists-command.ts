@@ -18,6 +18,7 @@ const DEFAULT_DELAY_MS = 1500;
 /** @hime5 niconico-comments.comment-tracklists-command.failures-shown */
 const FAILURES_SHOWN = 5;
 
+/** @hime5 niconico-comments.comment-tracklists-command.outcome */
 type Outcome = Readonly<{
   id: number;
   videoId: string;

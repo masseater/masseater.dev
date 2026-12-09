@@ -5,6 +5,7 @@ import { Branch } from "#/branch.ts";
 import { ONE, ZERO } from "#/consts.ts";
 import { EYE_L, EYE_R, FACE, NONE } from "#/gl/index.ts";
 import type { Selector, View } from "#/gl/index.ts";
+import { EYE_SIDE } from "#/rig/index.ts";
 import type { AvatarSpec, Eye, EyeSide, KeyMouth, Tune } from "#/rig/index.ts";
 
 import type { Canvas } from "./canvas.ts";
@@ -21,6 +22,7 @@ const MULTIPLY = "multiply";
 /** @hime5 utsushimi.painter.flat */
 const FLAT = 0;
 
+/** @hime5 utsushimi.painter.paint-scene */
 export interface PaintScene {
   readonly layout: Layout;
   readonly masks: Masks;
@@ -31,7 +33,7 @@ export interface PaintScene {
 }
 
 const eyeSelector = (side: EyeSide): Selector => {
-  if (side === "R") {
+  if (side === EYE_SIDE.right) {
     return EYE_R;
   }
   return EYE_L;

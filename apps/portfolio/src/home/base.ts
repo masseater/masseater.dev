@@ -18,10 +18,16 @@ const FACILITIES = {
 const hrefOf = (section: Section): string =>
   Option.getOrElse(externalSectionUrl(section), () => sectionPath(section));
 
-/** @hime5 portfolio.home.base.lead @stability experimental */
+/**
+ * @hime5 portfolio.home.base.lead
+ * @stability experimental
+ */
 export const lead = { name: site.name, description: site.description } as const;
 
-/** @hime5 portfolio.home.base.facility-briefs @stability experimental */
+/**
+ * @hime5 portfolio.home.base.facility-briefs
+ * @stability experimental
+ */
 export const facilities: readonly FacilityBrief[] = pipe(
   sections,
   Arr.map((section) => ({
@@ -32,7 +38,10 @@ export const facilities: readonly FacilityBrief[] = pipe(
   })),
 );
 
-/** @hime5 portfolio.home.base.units @stability experimental */
+/**
+ * @hime5 portfolio.home.base.units
+ * @stability experimental
+ */
 export const units: readonly UnitBrief[] = pipe(
   projects,
   Arr.map(({ name, tags, description, href }) => ({

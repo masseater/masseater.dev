@@ -14,6 +14,7 @@ import {
 } from "#/conversation/index.ts";
 import type { Database } from "#/db/index.server.ts";
 
+/** @hime5 watashi-mcp.store-conversations.conversation-tools.run */
 export type Run = ToolRun<Database | ConversationObjects>;
 
 /** @hime5 watashi-mcp.conversation-tools.server.default-kind */

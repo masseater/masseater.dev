@@ -17,6 +17,7 @@ const DIRECT = "この曲が使われたメドレー";
 /** @hime5 med-db.song-page.indirect */
 const INDIRECT = "引用を経由して使ったメドレー";
 
+/** @hime5 med-db.song-page.used-at */
 type UsedAt = Readonly<{ position: number; startSec: number | null }>;
 
 const usedAt = (part: UsedAt): string =>

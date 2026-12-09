@@ -9,6 +9,7 @@ import { sameResolution } from "#/lockfile/model/index.ts";
 import { lockfileIn } from "./lockfile.ts";
 import type { LockfileError } from "./lockfile.ts";
 
+/** @hime5 repository-ci.lockfile-test.parts */
 type Parts = Readonly<{ deep?: string; leaf?: string; overrides?: string }>;
 
 const lockText = ({

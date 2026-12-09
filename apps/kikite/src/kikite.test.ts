@@ -5,6 +5,7 @@ import { beforeEach } from "vite-plus/test";
 import { frontDoor } from "./front-door.ts";
 import { bindings, reached, resetDatabase } from "./interviewer.test.support.ts";
 
+/** @hime5 kikite.kikite.test.sent */
 type Sent = Readonly<{
   path: string;
   method: string;

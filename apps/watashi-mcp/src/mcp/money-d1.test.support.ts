@@ -22,7 +22,10 @@ export const { resetDatabase } = d1;
 /** @hime5 watashi-mcp.money-d1.test.support.drizzled */
 const drizzled = d1.database.pipe(Effect.map(databaseOf));
 
-/** @hime5 watashi-mcp.money-d1.test.support.money-layer @internal */
+/**
+ * @hime5 watashi-mcp.money-d1.test.support.money-layer
+ * @internal
+ */
 export const moneyLayer: Layer.Layer<Services> = Layer.mergeAll(
   services,
   Layer.effect(Database, drizzled),

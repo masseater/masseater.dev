@@ -1,6 +1,6 @@
 import { Option, Result, Schema, pipe } from "effect";
 
-import { LIFE_RECORDS, SOURCES } from "#/db/index.ts";
+import { LIFE_RECORDS, READ_RECORD, READ_RECORDS, RECORD_SOURCE } from "#/db/index.ts";
 import {
   EventKindBody,
   LifeEventBody,
@@ -37,18 +37,26 @@ const MAX_PERIODS = 24;
 /** @hime5 watashi-mcp.life-input.read-orders */
 const READ_ORDERS = ["time", "recent", "relevance"] as const;
 
+/** @hime5 watashi-mcp.life-record.life-input.text */
 const Text = Schema.NonEmptyString;
 
+/** @hime5 watashi-mcp.life-record.life-input.names */
 const Names = Schema.Array(Text);
 
-const Source = Schema.Literals(SOURCES).pick(["said", "provided", "imported"]);
+const Source = Schema.Literals([
+  RECORD_SOURCE.said,
+  RECORD_SOURCE.provided,
+  RECORD_SOURCE.imported,
+]);
 
+/** @hime5 watashi-mcp.life-record.life-input.moment */
 const Moment = Time.check(
   Schema.makeFilter((text: string) =>
     Result.match(parseTime(text), { onFailure: (message) => message, onSuccess: () => true }),
   ),
 );
 
+/** @hime5 watashi-mcp.life-record.life-input.span */
 type Span = Readonly<{ from?: string; to?: string }>;
 
 const inOrder = ({ from, to }: Span): boolean =>
@@ -62,16 +70,20 @@ const ordered = Schema.makeFilter(
   (span: Span) => inOrder(span) || "to must be the same day as from or later",
 );
 
+/** @hime5 watashi-mcp.life-record.life-input.revision-number */
 const RevisionNumber = Schema.Int.check(Schema.isGreaterThanOrEqualTo(MIN_ONE));
 
+/** @hime5 watashi-mcp.life-record.life-input.retract */
 const Retract = Schema.Literal(true).annotate({
   description: "Pass reason too",
 });
 
+/** @hime5 watashi-mcp.life-record.life-input.restore-to */
 const RestoreTo = RevisionNumber.annotate({
   description: "Revision number from life_recall, which lists revisions when you pass a ref",
 });
 
+/** @hime5 watashi-mcp.life-record.life-input.change-fields */
 const ChangeFields = Schema.Struct({
   ref: Ref,
   retract: Schema.optionalKey(Retract),
@@ -79,58 +91,68 @@ const ChangeFields = Schema.Struct({
   restoreTo: Schema.optionalKey(RestoreTo),
 });
 
+/** @hime5 watashi-mcp.life-record.life-input.change */
 const Change = Schema.StructWithRest(ChangeFields, [
   Schema.Record(Schema.String, Schema.Unknown),
 ]).annotate({
   description: "Change a record. Other keys replace its fields; null removes one",
 });
 
+/** @hime5 watashi-mcp.life-record.life-input.life-event-create */
 const LifeEventCreate = Schema.Struct({
   record: Schema.Literal("life_event"),
   source: Source,
   ...LifeEventBody.fields,
 });
 
+/** @hime5 watashi-mcp.life-record.life-input.media-item-create */
 const MediaItemCreate = Schema.Struct({
   record: Schema.Literal("media_item"),
   source: Source,
   ...MediaItemBody.fields,
 });
 
+/** @hime5 watashi-mcp.life-record.life-input.profile-fact-create */
 const ProfileFactCreate = Schema.Struct({
   record: Schema.Literal("profile_fact"),
   source: Source,
   ...ProfileFactBody.fields,
 });
 
+/** @hime5 watashi-mcp.life-record.life-input.metric-goal-create */
 const MetricGoalCreate = Schema.Struct({
   record: Schema.Literal("metric_goal"),
   source: Source,
   ...MetricGoalBody.fields,
 });
 
+/** @hime5 watashi-mcp.life-record.life-input.owner-reflection-create */
 const OwnerReflectionCreate = Schema.Struct({
   record: Schema.Literal("owner_reflection"),
   source: Source,
   ...OwnerReflectionBody.fields,
 });
 
+/** @hime5 watashi-mcp.life-record.life-input.todo-create */
 const TodoCreate = Schema.Struct({
   record: Schema.Literal("todo"),
   source: Source,
   ...TodoBody.fields,
 });
 
+/** @hime5 watashi-mcp.life-record.life-input.event-kind-create */
 const EventKindCreate = Schema.Struct({
   record: Schema.Literal("event_kind"),
   ...EventKindBody.fields,
 });
 
+/** @hime5 watashi-mcp.life-record.life-input.metric-definition-create */
 const MetricDefinitionCreate = Schema.Struct({
   record: Schema.Literal("metric_definition"),
   ...MetricDefinitionBody.fields,
 });
 
+/** @hime5 watashi-mcp.life-record.life-input.write-item */
 const WriteItem = Schema.Union([
   Change,
   LifeEventCreate,
@@ -143,6 +165,7 @@ const WriteItem = Schema.Union([
   MetricDefinitionCreate,
 ]);
 
+/** @hime5 watashi-mcp.life-record.life-input.life-write-input */
 export const LifeWriteInput = Schema.Struct({
   records: Schema.Array(WriteItem).check(Schema.isMinLength(MIN_ONE)).annotate({
     description:
@@ -150,18 +173,17 @@ export const LifeWriteInput = Schema.Struct({
   }),
 });
 
+/** @hime5 watashi-mcp.life-record.life-input.read-limit */
 const ReadLimit = Schema.Int.check(
   Schema.isBetween({ minimum: MIN_ONE, maximum: MAX_READ_LIMIT }),
 ).annotate({ description: `Default ${DEFAULT_READ_LIMIT}` });
 
+/** @hime5 watashi-mcp.life-record.life-input.periods */
 const Periods = Schema.Int.check(Schema.isBetween({ minimum: MIN_ONE, maximum: MAX_PERIODS }));
 
-/** @hime5 watashi-mcp.life-input.read-record-by-name */
-export const READ_RECORD = { digest: "digest" } as const;
+export { READ_RECORD };
 
-/** @hime5 watashi-mcp.life-input.read-records */
-const READ_RECORDS = [...LIFE_RECORDS, READ_RECORD.digest] as const;
-
+/** @hime5 watashi-mcp.life-record.life-input.life-read-input */
 export const LifeReadInput = Schema.Struct({
   ref: Schema.optionalKey(Ref),
   revisions: Schema.optionalKey(Schema.Boolean),

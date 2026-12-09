@@ -5,14 +5,23 @@ import { sectionPath } from "#/config/index.ts";
 
 import type { Category } from "./category.ts";
 
-const Stage = Schema.Literals(["article", "idea"]).pipe(
-  Schema.withDecodingDefaultKey(Effect.succeed("article" as const)),
+/** @hime5 portfolio.entry.entry.stage-schema */
+export const StageSchema = Schema.Enum({ article: "article", idea: "idea" } as const);
+
+const Stage = StageSchema.pipe(
+  Schema.withDecodingDefaultKey(Effect.succeed(StageSchema.enums.article)),
 );
 
-/** @stability experimental */
+/**
+ * @hime5 portfolio.entry.entry.frontmatter
+ * @stability experimental
+ */
 export const Frontmatter = Schema.Struct({ ...ArticleFrontmatter.fields, stage: Stage });
 
-/** @stability experimental */
+/**
+ * @hime5 portfolio.entry.entry
+ * @stability experimental
+ */
 export type Entry = Readonly<
   Omit<typeof Frontmatter.Type, "published" | "stage"> & {
     category: Category;

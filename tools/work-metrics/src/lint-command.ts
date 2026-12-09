@@ -6,6 +6,7 @@ import { lintRuleCosts, ruleSummary } from "#/time-lint-rules/index.ts";
 
 import { dirsFlag, outFlag } from "./flags.ts";
 
+/** @hime5 work-metrics.lint-command.rule-row */
 const RuleRow = Schema.Struct({
   linter: Schema.String,
   rule: Schema.String,
@@ -30,5 +31,8 @@ const runLint = Effect.fn("command.lint")(function* runLint(
   });
 });
 
-/** @hime5 work-metrics.lint-command.lint-command @internal */
+/**
+ * @hime5 work-metrics.lint-command.lint-command
+ * @internal
+ */
 export const lintCommand = Command.make("lint", { dir: dirsFlag, out: outFlag }, runLint);

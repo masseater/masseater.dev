@@ -1,5 +1,6 @@
 import { Array as Arr, Option, Predicate, Record as Rec, pipe } from "effect";
 
+import { AGGREGATE } from "#/life-record/life-body.ts";
 import { LIFE_BUCKET } from "#/life-record/life-groups.ts";
 
 import { monthOf, shiftDays, weekStartOf } from "./life-calendar.ts";
@@ -10,13 +11,17 @@ import { computeStats } from "./life-stats.ts";
 import type { MetricStats, StatsData } from "./life-stats.ts";
 import { dayRangeOf } from "./life-time.ts";
 
+/** @hime5 watashi-mcp.life-record.life-goals.goal-period */
 export type GoalPeriod = Period &
   Readonly<{ value?: number; achieved?: boolean; inProgress?: boolean }>;
 
+/** @hime5 watashi-mcp.life-record.life-goals.goal-scope */
 type GoalScope = Readonly<{ today: string; count: number; start: string; end: string }>;
 
+/** @hime5 watashi-mcp.life-record.life-goals.goal */
 export type Goal = Readonly<{ body: Body; dayStart: string; dayEnd: string }>;
 
+/** @hime5 watashi-mcp.life-record.life-goals.goal-target */
 type GoalTarget = Readonly<{ target: number; comparison: string; today: string }>;
 
 /** @hime5 watashi-mcp.life-goals.one */
@@ -103,7 +108,7 @@ const numberAt =
 
 const valueOf = (stats: MetricStats): Option.Option<number> => {
   const value = Option.fromUndefinedOr(stats.value);
-  if (stats.aggregate === "sum") {
+  if (stats.aggregate === AGGREGATE.sum) {
     return Option.orElseSome(value, () => NONE_LEFT);
   }
   return value;
@@ -147,6 +152,7 @@ const progressOf =
     };
   };
 
+/** @hime5 watashi-mcp.life-record.life-goals.goal-context */
 export type GoalContext = Readonly<{ data: StatsData; today: string; count: number }>;
 
 export const goalPeriods =

@@ -1,14 +1,18 @@
 import { Schema } from "effect";
 
+/** @hime5 portal.money.money.month */
 const Month = Schema.String.check(Schema.isPattern(/^\d{4}-(?:0[1-9]|1[0-2])$/u));
 
+/** @hime5 portal.money.money.period-input */
 export const PeriodInput = Schema.Struct({
   from: Schema.optional(Month),
   to: Schema.optional(Month),
 });
 
+/** @hime5 portal.money.money.period */
 const Period = Schema.Struct({ from: Month, to: Month });
 
+/** @hime5 portal.money.money.transactions-input */
 export const TransactionsInput = Schema.Struct({
   from: Month,
   to: Month,
@@ -20,18 +24,21 @@ export const TransactionsInput = Schema.Struct({
 /** @hime5 portal.money.node-types */
 const NODE_TYPES = ["income", "income-sub", "total", "expense", "expense-sub"] as const;
 
+/** @hime5 portal.money.money.flow-node */
 const FlowNode = Schema.Struct({
   id: Schema.String,
   label: Schema.String,
   nodeType: Schema.Literals(NODE_TYPES),
 });
 
+/** @hime5 portal.money.money.flow-link */
 const FlowLink = Schema.Struct({
   source: Schema.String,
   target: Schema.String,
   value: Schema.Finite,
 });
 
+/** @hime5 portal.money.money.money-flow */
 export const MoneyFlow = Schema.Struct({
   nodes: Schema.Array(FlowNode),
   links: Schema.Array(FlowLink),
@@ -39,6 +46,7 @@ export const MoneyFlow = Schema.Struct({
   expense: Schema.Finite,
 });
 
+/** @hime5 portal.money.money.month-total */
 export const MonthTotal = Schema.Struct({
   month: Schema.String,
   income: Schema.Finite,
@@ -46,6 +54,7 @@ export const MonthTotal = Schema.Struct({
   balance: Schema.Finite,
 });
 
+/** @hime5 portal.money.money.account-balance */
 const AccountBalance = Schema.Struct({
   id: Schema.String,
   name: Schema.String,
@@ -54,6 +63,7 @@ const AccountBalance = Schema.Struct({
   basis: Schema.String,
 });
 
+/** @hime5 portal.money.money.balance-sheet */
 export const BalanceSheet = Schema.Struct({
   left: Schema.Struct({
     currentAssets: Schema.Finite,
@@ -68,11 +78,13 @@ export const BalanceSheet = Schema.Struct({
   accounts: Schema.Array(AccountBalance),
 });
 
+/** @hime5 portal.money.money.settings */
 export const Settings = Schema.Struct({
   accounts: Schema.Array(Schema.Struct({ id: Schema.String, name: Schema.String })),
   categories: Schema.Array(Schema.Struct({ id: Schema.String, label: Schema.String })),
 });
 
+/** @hime5 portal.money.money.transaction */
 const Transaction = Schema.Struct({
   id: Schema.Int,
   accountId: Schema.String,
@@ -84,11 +96,13 @@ const Transaction = Schema.Struct({
   label: Schema.NullOr(Schema.String),
 });
 
+/** @hime5 portal.money.money.transaction-page */
 export const TransactionPage = Schema.Struct({
   transactions: Schema.Array(Transaction),
   next: Schema.NullOr(Schema.String),
 });
 
+/** @hime5 portal.money.money.overview */
 export const Overview = Schema.Struct({
   period: Period,
   asOf: Schema.String,

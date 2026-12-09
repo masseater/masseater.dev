@@ -2,8 +2,10 @@ import { Array as Arr, Order, Record as Rec, pipe } from "effect";
 
 import type { Entry } from "./life-filter.ts";
 
+/** @hime5 watashi-mcp.life-record.life-usage.usage */
 export type Usage = Readonly<{ count: number; first: string; last: string }>;
 
+/** @hime5 watashi-mcp.life-record.life-usage.keys-of */
 export type KeysOf = (entry: Entry) => readonly string[];
 
 const usageOfDays = (days: Arr.NonEmptyReadonlyArray<string>): Usage => ({

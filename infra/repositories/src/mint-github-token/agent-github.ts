@@ -5,6 +5,7 @@ import type { GitHubAppEnv } from "#/credential/index.ts";
 import type { AgentToken, AgentTokenRequest } from "./agent-token.ts";
 import { mintAgentToken } from "./github-token.ts";
 
+/** @hime5 repositories.agent-github.agent-git-hub-rpc */
 export interface AgentGitHubRpc extends Rpc.WorkerEntrypointBranded {
   token: (request: AgentTokenRequest) => Promise<AgentToken>;
 }

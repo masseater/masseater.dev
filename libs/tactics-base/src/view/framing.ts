@@ -4,6 +4,7 @@ import type { PerspectiveCamera } from "three";
 import type { Fog } from "#/screen/index.ts";
 import { sightOf } from "#/sight.ts";
 
+/** @hime5 tactics-base.framing.framing */
 export type Framing = Readonly<{
   yaw: number;
   pitch: number;

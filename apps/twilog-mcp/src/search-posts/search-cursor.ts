@@ -15,12 +15,14 @@ const FIRST_PAGE_CHECK = Schema.isGreaterThanOrEqualTo(FIRST_PAGE);
 /** @hime5 twilog-mcp.search-cursor.skip-check */
 const SKIP_CHECK = Schema.isGreaterThanOrEqualTo(NONE_SKIPPED);
 
+/** @hime5 twilog-mcp.search-cursor.cursor-position */
 const CursorPosition = Schema.Struct({
   account: Schema.Literals(TWILOG_ACCOUNTS),
   page: Schema.Int.check(FIRST_PAGE_CHECK),
   skip: Schema.Int.check(SKIP_CHECK),
 });
 
+/** @hime5 twilog-mcp.search-cursor.positions */
 const Positions = CursorPosition.pipe(Schema.Array, Schema.fromJsonString);
 
 export type Position = typeof CursorPosition.Type;

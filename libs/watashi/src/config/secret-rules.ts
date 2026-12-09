@@ -23,7 +23,10 @@ const ID_PREFIXES = pipe(
   Arr.join("|"),
 );
 
-/** @hime5 watashi.secret-rules.secret-rules @internal */
+/**
+ * @hime5 watashi.secret-rules.secret-rules
+ * @internal
+ */
 export const SECRET_RULES: H56mConfig = {
   extend: { path: betterleaks },
   rules: [

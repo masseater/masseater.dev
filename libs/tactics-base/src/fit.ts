@@ -1,6 +1,7 @@
 import { Array as Arr, Option, pipe } from "effect";
 import { MathUtils } from "three";
 
+/** @hime5 tactics-base.fit.fit */
 export type Fit = Readonly<{
   width: number;
   height: number;

@@ -1,3 +1,4 @@
+/** @hime5 tactics-base.flag.flag */
 export type Flag = Readonly<{ raise: () => void; take: () => boolean }>;
 
 export const createFlag = (): Flag => {

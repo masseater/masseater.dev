@@ -19,6 +19,7 @@ import { CREDENTIAL_BROKER_AUDIENCE } from "#/config/index.ts";
 /** @hime5 repositories.cloudflare-root.issued-token-prefix */
 export const ISSUED_TOKEN_PREFIX = `${CREDENTIAL_BROKER_AUDIENCE}:`;
 
+/** @hime5 repositories.cloudflare-root.root-env */
 export type RootEnv = Readonly<{ ROOT_TOKEN: SecretsStoreSecret }>;
 
 const rootToken = (env: RootEnv): Effect.Effect<string> =>

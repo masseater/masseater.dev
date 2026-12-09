@@ -14,17 +14,26 @@ import type { JsonError } from "#/errors.ts";
 
 import { okBody } from "./http-json.ts";
 
-/** @internal */
+/**
+ * @hime5 watashi.api.upload
+ * @internal
+ */
 export type Upload =
   | Readonly<{ status: "ok"; committed: number }>
   | Readonly<{ status: "conflict"; expected: number }>;
 
-/** @internal */
+/**
+ * @hime5 watashi.api.credential
+ * @internal
+ */
 export type Credential =
   | Readonly<{ kind: "bearer"; token: Redacted.Redacted }>
   | Readonly<{ kind: "service"; id: string; secret: Redacted.Redacted }>;
 
-/** @internal */
+/**
+ * @hime5 watashi.api.target
+ * @internal
+ */
 export type Target = Readonly<{ url: string; credential: Credential }>;
 
 /** @hime5 watashi.api.retries */
@@ -33,7 +42,10 @@ const RETRIES = 3;
 /** @hime5 watashi.api.conflict */
 const CONFLICT = 409;
 
-/** @internal */
+/**
+ * @hime5 watashi.api.retry-delay
+ * @internal
+ */
 export const RetryDelay = Context.Reference<Duration.Input>("watashi/RetryDelay", {
   defaultValue: () => "1 second",
 });

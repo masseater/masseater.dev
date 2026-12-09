@@ -8,7 +8,7 @@ import { tasks } from "#/benchmark/index.ts";
 import { AppRoute, BASE_PATH, SITE_TITLE } from "#/config/index.ts";
 import { NotFoundPage } from "#/not-found/index.ts";
 
-import { AppMessage, AppModel, sortedBy, toggledSeries } from "./model.ts";
+import { AppMessage, AppModel, initialState, sortedBy, toggledSeries } from "./model.ts";
 import { NOT_FOUND_HEAD, pageHeadOf, pageOf } from "./page.ts";
 
 /** @hime5 decision-bench.app.unhovered */
@@ -20,14 +20,7 @@ const BenchPage = Html.component({
   model: AppModel,
   message: AppMessage,
 }).make({
-  init: () => ({
-    query: "",
-    scope: "top",
-    sorts: {},
-    hidden: {},
-    focus: Option.none(),
-    hovered: Option.none(),
-  }),
+  init: initialState,
   update: {
     ChangedQuery: (step, { query }) => step.evolve({ query: () => query }),
     ChangedScope: (step, { scope }) => step.evolve({ scope: () => scope }),
@@ -45,7 +38,10 @@ const BenchPage = Html.component({
   view: (html, model) => pageOf(html, model, html.props.route),
 });
 
-/** @hime5 decision-bench.app.app @stability experimental */
+/**
+ * @hime5 decision-bench.app.app
+ * @stability experimental
+ */
 export const app = pages(AppRoute, {
   shell: layout(AppRoute, {
     name: "SiteStage",

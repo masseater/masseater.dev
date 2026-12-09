@@ -12,18 +12,22 @@ const WINDOW_MILLIS = Duration.toMillis(Duration.minutes(WINDOW_MINUTES));
 /** @hime5 repositories.attempt-window.one-attempt */
 const ONE_ATTEMPT = 1;
 
+/** @hime5 repositories.attempt-window.window */
 const Window = Schema.Struct({ start: Schema.Finite, count: Schema.Finite });
 
+/** @hime5 repositories.attempt-window.window-json */
 const WindowJson = Schema.fromJsonString(Window);
 
 const decodeWindow = Schema.decodeOption(WindowJson);
 
 const encodeWindow = Schema.encodeOption(WindowJson);
 
+/** @hime5 repositories.attempt-window.admission */
 export type Admission =
   | Readonly<{ status: "admitted"; stored: string }>
   | Readonly<{ status: "limited" }>;
 
+/** @hime5 repositories.attempt-window.attempt */
 export type Attempt = Readonly<{ now: number; stored: Option.Option<string> }>;
 
 /** @hime5 repositories.attempt-window.limited */

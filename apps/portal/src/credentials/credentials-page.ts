@@ -92,6 +92,7 @@ const AGENT_HOST = "mcp.masseater.dev";
 /** @hime5 portal.credentials-page.agent-title */
 const AGENT_TITLE = "エージェント用 Service Token";
 
+/** @hime5 portal.credentials.credentials-page.agent-token */
 type AgentToken = Readonly<{ clientId: string; clientSecret: string }>;
 
 const AgentRow = <Msg>({

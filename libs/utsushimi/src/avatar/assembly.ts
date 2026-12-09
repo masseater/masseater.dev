@@ -25,6 +25,7 @@ import { Rigging } from "./rig.ts";
 import type { BuiltRig } from "./rig.ts";
 import { Stir } from "./stir.ts";
 
+/** @hime5 utsushimi.assembly.assembly-setup */
 export interface AssemblySetup {
   readonly spec: AvatarSpec;
   readonly tune: Tune;
@@ -36,6 +37,7 @@ export interface AssemblySetup {
   readonly mouthShapes: ReadonlyMap<string, ShapeMod>;
 }
 
+/** @hime5 utsushimi.assembly.assembly */
 export interface Assembly {
   readonly built: BuiltRig;
   readonly physics: Physics;

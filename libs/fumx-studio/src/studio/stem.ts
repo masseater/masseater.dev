@@ -35,6 +35,7 @@ const FIRST = 0;
 /** @hime5 fumx-studio.stem.silent */
 const SILENT = 0;
 
+/** @hime5 fumx-studio.studio.stem */
 export interface Stem {
   readonly frames: number;
   readonly scale: number;
@@ -42,6 +43,7 @@ export interface Stem {
   readonly data: Int16Array<ArrayBuffer>;
 }
 
+/** @hime5 fumx-studio.studio.stem.segment */
 interface Segment {
   readonly start: number;
   readonly end: number;
@@ -184,11 +186,13 @@ export const packed = (bus: Bus): Stem => {
   return filled(bus, segmentsOf(bus, HALF / quantum), quantum);
 };
 
+/** @hime5 fumx-studio.studio.stem.unpacked */
 export interface Unpacked {
   readonly left: Float32Array<ArrayBuffer>;
   readonly right: Float32Array<ArrayBuffer>;
 }
 
+/** @hime5 fumx-studio.studio.stem.reading */
 interface Reading {
   readonly start: number;
   readonly length: number;

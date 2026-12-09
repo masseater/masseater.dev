@@ -79,6 +79,7 @@ const EMPTY_ARGUMENT = /""\)/gu;
 /** @hime5 rpp-kit-demo.song-types.test.closing-quote */
 const CLOSING_QUOTE = '")'.length - '"'.length;
 
+/** @hime5 rpp-kit-demo.song-types.test.probed */
 type Probed = Readonly<{ errors: readonly string[]; completions: readonly (readonly string[])[] }>;
 
 /** @hime5 rpp-kit-demo.song-types.test.cache */

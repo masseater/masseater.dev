@@ -4,10 +4,13 @@ import { Array as Arr, HashSet, Number as Num, Option, Order, Record as Rec, pip
 import { isActive, keyText } from "./trait-state.ts";
 import type { Candidates, TraitState } from "./trait-state.ts";
 
+/** @hime5 watashi-mcp.trait.trait-vector.vector */
 export type Vector = readonly number[];
 
+/** @hime5 watashi-mcp.trait.trait-vector.located */
 export type Located = Readonly<{ ref: string; vector: Vector }>;
 
+/** @hime5 watashi-mcp.trait.trait-vector.neighbourhood */
 export type Neighbourhood = Readonly<{
   traits: readonly TraitState[];
   vectors: Readonly<Record<string, Vector>>;
@@ -81,6 +84,7 @@ const sessionGroupOf = (ref: string): string =>
     Option.getOrElse(() => ref),
   );
 
+/** @hime5 watashi-mcp.trait.trait-vector.unit */
 type Unit = readonly [ref: string, vector: Vector];
 
 const unitsOf = (

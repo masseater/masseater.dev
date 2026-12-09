@@ -7,6 +7,7 @@ import type { Cell } from "#/hex.ts";
 import type { Assignment } from "#/roam-base/index.ts";
 import type { Layout } from "#/terrain/index.ts";
 
+/** @hime5 tactics-base.roster.posting */
 export type Posting = Readonly<{
   index: number;
   errand: Assignment;

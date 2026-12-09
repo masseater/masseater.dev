@@ -1,5 +1,6 @@
 import { ONE, ZERO } from "#/consts.ts";
 
+/** @hime5 utsushimi.selectors.selector */
 export type Selector = readonly [number, number, number, number];
 
 /** @hime5 utsushimi.selectors.face */

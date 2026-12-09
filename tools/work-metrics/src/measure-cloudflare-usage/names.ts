@@ -8,12 +8,15 @@ const API = "https://api.cloudflare.com/client/v4/accounts";
 /** @hime5 work-metrics.names.page-size */
 const PAGE_SIZE = 100;
 
+/** @hime5 work-metrics.names.named */
 type Named = readonly [string, string];
 
+/** @hime5 work-metrics.names.databases */
 const Databases = Schema.Struct({
   result: Schema.Array(Schema.Struct({ uuid: Schema.String, name: Schema.String })),
 });
 
+/** @hime5 work-metrics.names.queues */
 const Queues = Schema.Struct({
   result: Schema.Array(Schema.Struct({ queue_id: Schema.String, queue_name: Schema.String })),
 });

@@ -10,12 +10,16 @@ import { createOverlay } from "./overlay.ts";
 import type { Set } from "./set.ts";
 import { poseTroop } from "./troop.ts";
 
+/** @hime5 tactics-base.direct.cue */
 export type Cue = Readonly<{ look: Look; overlaid: boolean }>;
 
+/** @hime5 tactics-base.direct.take */
 export type Take = Readonly<{ fit: Fit; framing: Framing; time: number }>;
 
+/** @hime5 tactics-base.direct.director */
 export type Director = (take: Take) => Cue;
 
+/** @hime5 tactics-base.direct.company */
 export type Company = Pick<Controls, "place" | "watch"> &
   Readonly<{ screen: Screen; set: Set; still: boolean }>;
 

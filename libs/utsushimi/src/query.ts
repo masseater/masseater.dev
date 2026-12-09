@@ -8,6 +8,7 @@ import { EYE_TUNE_TABLE, PARAM_TABLE, TUNE_TABLE } from "#/rig/index.ts";
 import { VOWELS } from "#/vowels.ts";
 import type { Vowel } from "#/vowels.ts";
 
+/** @hime5 utsushimi.query.viewer-query */
 export interface ViewerQuery {
   readonly model: string;
   readonly assets: string;
@@ -39,6 +40,7 @@ export interface ViewerQuery {
 
 /** @hime5 utsushimi.query.default */
 const DEFAULT = { model: "kurage02", assets: "/", mode: "mouse" } as const;
+/** @hime5 utsushimi.query.set-schema */
 const SetSchema = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
 
 /** @hime5 utsushimi.query.unsafe-name */

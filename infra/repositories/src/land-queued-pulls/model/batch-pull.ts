@@ -12,6 +12,7 @@ export const BATCH_TIMEOUT = Duration.toMillis(Duration.fromInputUnsafe("10 minu
 /** @hime5 repositories.batch-pull.min-batch */
 export const MIN_BATCH = 2;
 
+/** @hime5 repositories.model.batch-pull.member-shape */
 const MemberShape = Schema.Struct({
   number: Schema.Finite,
   head: Schema.String,
@@ -21,6 +22,7 @@ const MemberShape = Schema.Struct({
 
 export type Member = typeof MemberShape.Type;
 
+/** @hime5 repositories.model.batch-pull.batch */
 export type Batch = Readonly<{
   number: number;
   tip: string;
@@ -29,8 +31,10 @@ export type Batch = Readonly<{
   checks: readonly Check[];
 }>;
 
+/** @hime5 repositories.model.batch-pull.verdict */
 export type Verdict = Readonly<{ status: "pending" | "passed" | "failed"; reason: string }>;
 
+/** @hime5 repositories.model.batch-pull.evidence */
 export type Evidence = Readonly<{
   checks: readonly Check[];
   required: ReadonlySet<string>;
@@ -43,6 +47,7 @@ const OPENING = "<!-- update-branches:batch:";
 /** @hime5 repositories.batch-pull.closing */
 const CLOSING = " -->";
 
+/** @hime5 repositories.model.batch-pull.member-list */
 const MemberList = MemberShape.pipe(Schema.Array, Schema.fromJsonString);
 
 const encodeMembers = Schema.encodeEffect(MemberList);

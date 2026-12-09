@@ -33,6 +33,7 @@ const DEFAULT_ATTACK = 8e-4;
 /** @hime5 fumx-studio.paste.default-release */
 const DEFAULT_RELEASE = 4e-3;
 
+/** @hime5 fumx-studio.studio.paste.desk */
 export interface Desk {
   readonly frames: number;
   readonly samples: Readonly<Record<string, Float32Array>>;
@@ -42,8 +43,10 @@ export interface Desk {
   readonly quiet: () => boolean;
 }
 
+/** @hime5 fumx-studio.studio.paste.source */
 export type Source = string | Float32Array;
 
+/** @hime5 fumx-studio.studio.paste */
 export interface Paste {
   readonly bus: Bus;
   readonly source: Source;
@@ -51,6 +54,7 @@ export interface Paste {
   readonly placement?: Placement;
 }
 
+/** @hime5 fumx-studio.studio.paste.plan */
 export interface Plan {
   readonly x: Float32Array;
   readonly placement: Placement;
@@ -206,8 +210,10 @@ const voiceOf = (plan: Plan): ((frame: number) => number) => {
   };
 };
 
+/** @hime5 fumx-studio.studio.paste.writer */
 export type Writer = (frame: number, value: number) => void;
 
+/** @hime5 fumx-studio.studio.paste.target */
 export interface Target {
   readonly bus: Bus;
   readonly plan: Plan;

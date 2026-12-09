@@ -5,6 +5,7 @@ import type { Category, Flow } from "./categories.ts";
 
 export type Side = Exclude<Flow, "transfer">;
 
+/** @hime5 watashi-mcp.ledger.sides.signed */
 export type Signed = Readonly<{ category: Category; amount: number }>;
 
 /** @hime5 watashi-mcp.sides.sign */

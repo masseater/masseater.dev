@@ -24,6 +24,7 @@ const ONE = 1;
 /** @hime5 nembrook.render-chunks.sides */
 const SIDES = [NONE, ONE] as const;
 
+/** @hime5 nembrook.render-medley.render-chunks.chunked */
 export interface Chunked {
   readonly stereo: Stereo;
   readonly built: number;
@@ -49,12 +50,14 @@ const piece = ([left, right]: Stereo, skip: number, length: number): Stereo => [
   right.slice(skip, skip + length),
 ];
 
+/** @hime5 nembrook.render-medley.render-chunks.job */
 export interface Job {
   readonly plan: Plan;
   readonly bank: Effect.Effect<BasicSoundBank, string>;
   readonly cache: ChunkCacheShape;
 }
 
+/** @hime5 nembrook.render-medley.render-chunks.made */
 interface Made {
   readonly stereo: Stereo;
   readonly fresh: boolean;
@@ -88,6 +91,7 @@ const chunkOf = Effect.fn("medley.chunk")(function* chunkOf(job: Job, window: Wi
 const weight = (index: number): number =>
   HALF * (ONE - Math.cos((Math.PI * (index + HALF)) / FADE));
 
+/** @hime5 nembrook.render-medley.render-chunks.seam */
 interface Seam {
   readonly out: Channel;
   readonly later: Channel;
@@ -108,6 +112,7 @@ const endOf = (made: readonly Made[]): number =>
     Option.match({ onNone: () => NONE, onSome: (last) => last.at + last.stereo[NONE].length }),
   );
 
+/** @hime5 nembrook.render-medley.render-chunks.slot */
 interface Slot {
   readonly chunk: Made;
   readonly before: Option.Option<Made>;

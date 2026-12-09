@@ -29,8 +29,10 @@ const OUTPUT = "src/technique/generated/examples.json";
 /** @hime5 portfolio.technique-examples-command.wiki */
 const WIKI = /\]\((?<url>https:\/\/(?<lang>en|ja)\.wikipedia\.org\/wiki\/[^)\s]+)\)/gu;
 
+/** @hime5 portfolio.technique-examples-command.link */
 type Link = Readonly<{ url: string; lang: string; title: string }>;
 
+/** @hime5 portfolio.technique-examples-command.image */
 type Image = Readonly<{ url: string; title: string; file: string }>;
 
 const titleOf = (url: string): string => {

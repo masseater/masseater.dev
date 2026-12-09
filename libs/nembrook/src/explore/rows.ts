@@ -16,19 +16,23 @@ const ALL = "";
 
 export type StackLike = Pick<Stack, "bars" | "chordAgree" | "chords" | "clash" | "songs">;
 
+/** @hime5 nembrook.explore.rows.join-like */
 export type JoinLike = Pick<Join, "from" | "keyFit" | "shift" | "to"> &
   Readonly<{ chordMove: number | null }>;
 
+/** @hime5 nembrook.explore.rows.row */
 export interface Row {
   readonly pick: AnyPick;
   readonly source: string;
   readonly mine: Option.Option<string>;
 }
 
+/** @hime5 nembrook.explore.rows.stack-row */
 export interface StackRow extends Row {
   readonly stack: StackLike;
 }
 
+/** @hime5 nembrook.explore.rows.join-row */
 export interface JoinRow extends Row {
   readonly join: JoinLike;
 }

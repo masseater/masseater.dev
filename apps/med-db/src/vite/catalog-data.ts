@@ -50,8 +50,10 @@ const LIST_PAGES = ["/videos", "/songs", "/people", "/search"];
 
 type Decode<Row> = (text: string) => Effect.Effect<Row, Schema.SchemaError>;
 
+/** @hime5 med-db.catalog-data.files */
 type Files = FileSystem.FileSystem | Path.Path;
 
+/** @hime5 med-db.catalog-data.listed */
 type Listed = Readonly<{ name: string; id: number }>;
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));

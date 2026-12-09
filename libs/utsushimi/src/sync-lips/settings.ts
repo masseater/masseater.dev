@@ -8,10 +8,13 @@ import type { Centers, Formants } from "./vowels.ts";
 /** @hime5 utsushimi.settings.slot */
 const SLOT = "keshin2d.lipsync.v1";
 
+/** @hime5 utsushimi.settings.pair */
 const Pair = Schema.Tuple([Schema.Finite, Schema.Finite]);
 
+/** @hime5 utsushimi.settings.centers-schema */
 const CentersSchema = Schema.Record(Schema.String, Pair).pipe(Schema.OptionFromNullOr);
 
+/** @hime5 utsushimi.settings.saved */
 const Saved = Schema.Struct({
   gate: Schema.optional(Schema.Finite),
   gain: Schema.optional(Schema.Finite),

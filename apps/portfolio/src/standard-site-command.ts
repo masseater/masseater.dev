@@ -27,6 +27,7 @@ const OUTPUT_DIR = "node_modules/.cache/standard-site/slogs";
 /** @hime5 portfolio.standard-site-command.frontmatter */
 const FRONTMATTER = /^---\n(?<yaml>[\s\S]*?)\n---\n(?<body>[\s\S]*)$/u;
 
+/** @hime5 portfolio.standard-site-command.blog-frontmatter */
 const BlogFrontmatter = Schema.Struct(Struct.omit(Frontmatter.fields, ["date", "updated"]));
 
 const decodeFrontmatter = Schema.decodeUnknownEffect(BlogFrontmatter);
@@ -38,6 +39,7 @@ class MissingFrontmatter extends taggedError<
   { readonly brand: unique symbol }
 >()("MissingFrontmatter", { file: Schema.String }) {}
 
+/** @hime5 portfolio.standard-site-command.parts */
 type Parts = Readonly<{ yaml: string; body: string }>;
 
 const split = (file: string, text: string): Effect.Effect<Parts, MissingFrontmatter> =>

@@ -2,6 +2,9 @@ import { Access, CloudflareEnvironment } from "@alchemy.run/cloudflare";
 import { OWNER_POLICY_STACK, ownerStack } from "@masseater.dev/owner-stack";
 import { Effect, Option } from "effect";
 
+import { MCP_PORTAL_STACK } from "#/api/index.ts";
+
+/** @hime5 cloudflare-account.owner-access.props */
 export type OwnerAccessProps = Readonly<{
   id: string;
   name: string;
@@ -9,6 +12,7 @@ export type OwnerAccessProps = Readonly<{
   loopbackClients: boolean;
 }>;
 
+/** @hime5 cloudflare-account.owner-access.mcp-props */
 export type OwnerMcpAccessProps = Readonly<{
   id: string;
   name: string;
@@ -17,6 +21,7 @@ export type OwnerMcpAccessProps = Readonly<{
   serviceToken?: boolean;
 }>;
 
+/** @hime5 cloudflare-account.owner-access.application */
 type OwnerApplication = Readonly<{
   id: string;
   name: string;
@@ -32,9 +37,6 @@ type OwnerApplication = Readonly<{
 
 /** @hime5 cloudflare-account.owner-access.session-duration */
 const SESSION_DURATION = "720h";
-
-/** @hime5 cloudflare-account.owner-access.mcp-portal-stack */
-const MCP_PORTAL_STACK = { stack: "mcp-portal", stage: "prod" } as const;
 
 /** @hime5 cloudflare-account.owner-access.site-token-lifetime */
 const SITE_TOKEN_LIFETIME = "15m";

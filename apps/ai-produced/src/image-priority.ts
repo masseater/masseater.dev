@@ -1,4 +1,7 @@
-/** @stability experimental */
+/**
+ * @hime5 ai-produced.image-priority.image-priority
+ * @stability experimental
+ */
 export type ImagePriority = Readonly<Record<string, string>>;
 
 /** @hime5 ai-produced.image-priority.lead-index */

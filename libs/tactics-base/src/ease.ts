@@ -1,5 +1,6 @@
 import { MathUtils } from "three";
 
+/** @hime5 tactics-base.ease.fade */
 export type Fade = Readonly<{ full: number; half: number }>;
 
 /** @hime5 tactics-base.ease.quarters */

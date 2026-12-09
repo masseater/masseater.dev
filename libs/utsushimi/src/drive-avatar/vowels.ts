@@ -22,8 +22,10 @@ export const SHAPE_TARGETS = {
 
 export type ShapeKey = keyof typeof SHAPE_TARGETS;
 
+/** @hime5 utsushimi.vowels.mouth-targets */
 export type MouthTargets = Readonly<Record<ShapeKey, number>>;
 
+/** @hime5 utsushimi.vowels.shape */
 type Shape = Readonly<Record<ShapeKey, number>>;
 
 /** @hime5 utsushimi.vowels.voice */
@@ -37,11 +39,13 @@ const VOICE = {
   openGain: 1.15,
 };
 
+/** @hime5 utsushimi.drive-avatar.vowels.voice */
 export interface Voice {
   readonly weights: VowelWeights;
   readonly volume: number;
 }
 
+/** @hime5 utsushimi.vowels.vowel-input */
 export interface VowelInput {
   readonly weights: VowelWeights;
   readonly volume: number;

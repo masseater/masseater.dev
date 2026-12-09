@@ -7,10 +7,13 @@ import type { Paints } from "#/paints.ts";
 import props from "#/scenery/props.json";
 import { heightOf, SEA } from "#/terrain/index.ts";
 
+/** @hime5 tactics-base.harbour.harbour */
 export type Harbour = Readonly<{ group: Group; sail: (time: number) => void }>;
 
+/** @hime5 tactics-base.harbour.pose */
 type Pose = Readonly<{ at: Vector3; heading: number }>;
 
+/** @hime5 tactics-base.harbour.course */
 type Course =
   | Readonly<{
       course: "orbit";
@@ -22,6 +25,7 @@ type Course =
   | Readonly<{ course: "cruise"; depth: number; speed: number; offset: number }>
   | Readonly<{ course: "moored"; x: number; depth: number; heading: number }>;
 
+/** @hime5 tactics-base.harbour.ship */
 type Ship = Readonly<{ hull: "boat" | "cargo"; scale: number; course: Course }>;
 
 /** @hime5 tactics-base.harbour.draft */
@@ -124,6 +128,7 @@ const poseOf = (course: Course, time: number): Pose => {
   return { at: new Vector3(course.x, level, course.depth), heading: course.heading };
 };
 
+/** @hime5 tactics-base.harbour.afloat */
 type Afloat = Readonly<{ ship: Ship; hull: Object3D }>;
 
 const launch =

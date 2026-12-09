@@ -34,6 +34,7 @@ import {
 import type { AgentToken, AgentTokenRequest } from "./agent-token.ts";
 import { installationCredentials, isSourceRepository } from "./installation-repository.ts";
 
+/** @hime5 repositories.github-token.mint-input */
 export type MintInput = Readonly<{ env: GitHubAppEnv; grant: GitHubGrant }>;
 
 /** @hime5 repositories.github-token.logger */
@@ -133,6 +134,7 @@ export const dispatchExposure = (env: GitHubAppEnv): Promise<void> => runMint(en
 export const mintGitHubToken = (input: MintInput): Promise<Option.Option<string>> =>
   runMint(input.env, mint(input).pipe(Effect.orDie));
 
+/** @hime5 repositories.github-token.source-input */
 export type SourceInput = Readonly<{ env: GitHubAppEnv; repository: string }>;
 
 const isSource = ({

@@ -5,7 +5,10 @@ import { Atom } from "effect/reactivity";
 
 import { telemetry } from "./telemetry.ts";
 
-/** @hime5 kikite.runtime.runtime @internal */
+/**
+ * @hime5 kikite.runtime.runtime
+ * @internal
+ */
 export const runtime = Atom.runtime(
   Layer.mergeAll(FetchHttpClient.layer, SecureRandom.layerWebCrypto, telemetry),
 );

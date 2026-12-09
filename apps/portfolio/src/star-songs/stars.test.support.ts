@@ -143,6 +143,7 @@ export const forgetReturnedRows = Effect.sync(() => {
 /** @hime5 portfolio.stars.test.support.returned-rows */
 export const returnedRows = Effect.sync(() => MutableRef.get(returned));
 
+/** @hime5 portfolio.star-songs.stars.test.support.stored-stars */
 const StoredStars = Schema.Array(Schema.Struct({ visitor: Schema.String }));
 
 const decodeStoredStars = Schema.decodeUnknownEffect(StoredStars);

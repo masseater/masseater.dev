@@ -1,6 +1,7 @@
 import type { StandardSchemaWithJSON } from "@modelcontextprotocol/server";
 import { Array as Arr, Equal, Predicate, Record as Rec, pipe } from "effect";
 
+/** @hime5 mcp-tool-call.compact-schema.json-object */
 type JsonObject = Readonly<Record<string, unknown>>;
 
 type Converter = StandardSchemaWithJSON["~standard"]["jsonSchema"];
@@ -58,6 +59,7 @@ const withoutRepeatedPrefix = (node: JsonObject): JsonObject => {
   return Rec.remove(node, "prefixItems");
 };
 
+/** @hime5 mcp-tool-call.compact-schema.recurse */
 type Recurse = (value: unknown) => unknown;
 
 const compactEntry =

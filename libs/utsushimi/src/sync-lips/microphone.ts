@@ -15,11 +15,13 @@ const FFT_SIZE = 2048;
 /** @hime5 utsushimi.microphone.no-smoothing */
 const NO_SMOOTHING = 0;
 
+/** @hime5 utsushimi.microphone.microphone */
 export interface Microphone {
   readonly read: (dt: number) => LipState;
   readonly calibrate: (vowel: Vowel, millis: number) => Effect.Effect<Option.Option<Formants>>;
 }
 
+/** @hime5 utsushimi.microphone.opened */
 interface Opened {
   readonly stream: MediaStream;
   readonly context: AudioContext;

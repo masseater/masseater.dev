@@ -16,9 +16,13 @@ const Slug = { slug: Schema.Literals(SLUGS) };
 
 /** @hime5 mosaic.routes.zero-seed */
 const zeroSeed = Effect.succeed(DEFAULT_SEED);
+/** @hime5 mosaic.routes.seed-or-zero */
 const SeedOrZero = Schema.Int.pipe(Schema.withDecodingDefaultKey(zeroSeed));
 
-/** @stability experimental */
+/**
+ * @hime5 mosaic.routes.app-route
+ * @stability experimental
+ */
 export const AppRoute = Route.union({
   Gallery: Route.make("/"),
   Credits: Route.make("/:slug/credits", {
@@ -34,13 +38,22 @@ export const AppRoute = Route.union({
 /** @stability experimental */
 export type AppRouteType = typeof AppRoute.Type;
 
-/** @stability experimental */
+/**
+ * @hime5 mosaic.routes.mosaic-route
+ * @stability experimental
+ */
 export const MosaicRoute = AppRoute.subset(["Mosaic"]);
 
-/** @stability experimental */
+/**
+ * @hime5 mosaic.routes.credits-route
+ * @stability experimental
+ */
 export const CreditsRoute = AppRoute.subset(["Credits"]);
 
-/** @hime5 mosaic.routes.prerendered @stability experimental */
+/**
+ * @hime5 mosaic.routes.prerendered
+ * @stability experimental
+ */
 export const PRERENDERED: readonly string[] = [
   AppRoute.print(AppRoute.Gallery()),
   ...pipe(

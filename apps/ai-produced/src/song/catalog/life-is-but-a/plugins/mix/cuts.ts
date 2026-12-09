@@ -4,8 +4,10 @@ import { Match, Schema } from "effect";
 
 import automation from "./automation.json";
 
+/** @hime5 ai-produced.life-is-but-a.cuts.place */
 const Place = Schema.Struct({ bar: Schema.Finite, step: Schema.Finite });
 
+/** @hime5 ai-produced.life-is-but-a.cuts.cut-schema */
 const CutSchema = Schema.Union([
   Schema.Struct({ edit: Schema.Literal("mute"), from: Place, to: Place, fade: Schema.Finite }),
   Schema.Struct({
@@ -37,6 +39,7 @@ type Placed = typeof Place.Type;
 /** @hime5 ai-produced.cuts.cuts */
 const CUTS = scoreOf(Schema.Array(CutSchema))("edits", automation.edits);
 
+/** @hime5 ai-produced.life-is-but-a.cuts.cutting */
 export interface Cutting {
   readonly grid: Grid;
   readonly studio: Studio;

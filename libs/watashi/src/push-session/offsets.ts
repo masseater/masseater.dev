@@ -2,9 +2,13 @@ import type { FileParams } from "@masseater.dev/watashi-protocol";
 import { Effect, FileSystem, Option, Path, Schema, String as Str } from "effect";
 import type { PlatformError } from "effect";
 
-/** @internal */
+/**
+ * @hime5 watashi.offsets.saved
+ * @internal
+ */
 export type Saved = Readonly<{ home: string; key: FileParams }>;
 
+/** @hime5 watashi.offsets.offsets */
 const Offsets = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Int));
 
 const decodeOffsets = Schema.decodeUnknownOption(Offsets);

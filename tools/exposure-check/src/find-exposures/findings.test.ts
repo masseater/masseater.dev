@@ -13,6 +13,7 @@ import type { Inventory, Probe, ProbeOutcome, Surface } from "#/exposure/index.t
 
 import { findExposures } from "./findings.ts";
 
+/** @hime5 exposure-check.findings.test.answers */
 type Answers = Readonly<Partial<Record<Probe["purpose"], ProbeOutcome>>>;
 
 /** @hime5 exposure-check.findings.test.nonce */
@@ -98,6 +99,7 @@ const withoutKikiteApp: Inventory = {
   ),
 };
 
+/** @hime5 exposure-check.findings.test.case */
 type Case = Readonly<{
   inventory: Inventory;
   answers?: Answers;

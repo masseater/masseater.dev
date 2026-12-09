@@ -7,7 +7,10 @@ const WORKFLOW = "daily.yml";
 /** @hime5 repository-ci.continue-daily.ref */
 const REF = "main";
 
-/** @hime5 repository-ci.continue-daily.continue-daily @internal */
+/**
+ * @hime5 repository-ci.continue-daily.continue-daily
+ * @internal
+ */
 export const continueDaily = Effect.gen(function* continueDaily() {
   const only = yield* Config.String("KEY");
   yield* post({

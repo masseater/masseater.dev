@@ -19,10 +19,13 @@ const SINGLE = 1;
 /** @hime5 repositories.batch-members.batch-ref */
 export const BATCH_REF = `heads/${BATCH_BRANCH}`;
 
+/** @hime5 repositories.batch-members.pulled */
 type Pulled = Readonly<{ scope: Scope; pull: PullRequest }>;
 
+/** @hime5 repositories.batch-members.opening */
 export type Opening = Readonly<{ scope: Scope; pulls: readonly PullRequest[] }>;
 
+/** @hime5 repositories.batch-members.landing */
 export type Landing = Readonly<{ scope: Scope; batch: Batch }>;
 
 const squashed = ({ scope, pull }: Pulled): Effect.Effect<Member, GitHubRequestFailed> =>

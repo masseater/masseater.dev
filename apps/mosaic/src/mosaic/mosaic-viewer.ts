@@ -10,11 +10,15 @@ import { createViewerStore } from "#/mosaic/viewer-store.ts";
 import type { ViewerSnapshot, ViewerStore } from "#/mosaic/viewer-store.ts";
 import { mountViewer } from "#/mosaic/viewer.ts";
 
+/** @hime5 mosaic.mosaic-viewer.snapshot-arg */
 const SnapshotArg = Schema.declare((input: unknown): input is ViewerSnapshot =>
   Predicate.isObject(input),
 );
 
-/** @stability experimental */
+/**
+ * @hime5 mosaic.mosaic-viewer.viewer-event
+ * @stability experimental
+ */
 export const ViewerEvent = UiSchema.TaggedEnum({
   Changed: { snapshot: SnapshotArg },
   Restored: {},
@@ -23,6 +27,7 @@ export const ViewerEvent = UiSchema.TaggedEnum({
 /** @stability experimental */
 export type ViewerEventValue = typeof ViewerEvent.Type;
 
+/** @hime5 mosaic.mosaic-viewer.visit-arg */
 const VisitArg = Schema.declare((input: unknown): input is Visit => Predicate.isObject(input));
 
 const applied =

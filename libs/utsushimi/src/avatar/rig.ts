@@ -25,12 +25,14 @@ export class Ticker {
   };
 }
 
+/** @hime5 utsushimi.rig.rig-setup */
 export interface RigSetup {
   readonly spec: AvatarSpec;
   readonly tune: Tune;
   readonly hair: Hair;
 }
 
+/** @hime5 utsushimi.rig.built-rig */
 export interface BuiltRig {
   readonly posture: Posture;
   readonly head: Head;

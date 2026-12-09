@@ -44,10 +44,12 @@ const TWO = 2;
 /** @hime5 daw-view.roll-keys.hairline */
 const HAIRLINE = 1;
 
+/** @hime5 daw-view.roll-keys.board */
 interface Board extends Roll {
   readonly sounding: Sounding;
 }
 
+/** @hime5 daw-view.roll-keys.key */
 interface Key {
   readonly pitch: number;
   readonly top: number;

@@ -40,6 +40,7 @@ const DELAY = Math.round(PRE_DELAY * SAMPLE_RATE);
 /** @hime5 ai-produced.museum.heard */
 const HEARD = 1;
 
+/** @hime5 ai-produced.kuraku-narikake.museum.hall */
 interface Hall {
   readonly send: Float32Array;
   readonly heard: Uint8Array;
@@ -123,6 +124,7 @@ const hallAdded = (main: Bus, hall: Hall, shared: Shared): void => {
   }
 };
 
+/** @hime5 ai-produced.kuraku-narikake.museum.museum */
 export interface Museum {
   readonly main: Bus;
   readonly museum: Option.Option<Bus>;

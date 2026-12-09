@@ -33,6 +33,7 @@ const TAIL_BARS = 8;
 /** @hime5 nembrook.grid.least-bars */
 const LEAST_BARS = 40;
 
+/** @hime5 nembrook.timeline.model.grid.edit */
 export interface Edit {
   readonly block: Block;
   readonly song: Song;

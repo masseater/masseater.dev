@@ -12,7 +12,10 @@ import { APP_NAME } from "./app-name.ts";
 /** @hime5 portfolio.web-stack.domain */
 const DOMAIN = new URL(site.url).hostname;
 
-/** @hime5 portfolio.web-stack.production-stage @internal */
+/**
+ * @hime5 portfolio.web-stack.production-stage
+ * @internal
+ */
 export const PRODUCTION_STAGE = "prod";
 
 /** @hime5 portfolio.web-stack.star-writes-per-minute */
@@ -24,7 +27,10 @@ const STARS_LIMITER = Workers.RateLimit("STARS_LIMITER", {
   simple: { limit: STAR_WRITES_PER_MINUTE, period: 60 },
 });
 
-/** @hime5 portfolio.web-stack.web @internal */
+/**
+ * @hime5 portfolio.web-stack.web
+ * @internal
+ */
 export const web = Effect.gen(function* web() {
   const production = (yield* Stage) === PRODUCTION_STAGE;
   const STARS = yield* japanDatabase("Stars", { migrations: "./drizzle", name: Option.none() });

@@ -15,6 +15,7 @@ const routesUnder = (basePath: string): { pattern: string; zoneName: string }[] 
   { pattern: `${ZONE}${basePath}*`, zoneName: ZONE },
 ];
 
+/** @hime5 cloudflare-account.path-site.path-site */
 export type PathSite = Readonly<{
   basePath: string;
   command: string;

@@ -10,6 +10,7 @@ import { Array as Arr, Boolean as Bool, Effect, pipe } from "effect";
 import type { CheckerWorker } from "./checker-runner.ts";
 import type { Completion, Hover, Lint } from "./checker.ts";
 
+/** @hime5 rpp-kit-demo.language.pane */
 export type Pane = Readonly<{ worker: Remote<CheckerWorker>; path: string }>;
 
 /** @hime5 rpp-kit-demo.language.completion-trigger */

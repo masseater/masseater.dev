@@ -1,3 +1,4 @@
+/** @hime5 monkey-test.horde-script.horde */
 export type Horde = Readonly<{ seed: number; actions: number }>;
 
 /** @hime5 monkey-test.horde-script.delay-milliseconds */

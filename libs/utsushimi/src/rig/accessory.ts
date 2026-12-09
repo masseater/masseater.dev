@@ -13,6 +13,7 @@ import type { Physics } from "./physics.ts";
 import type { Pins } from "./pins.ts";
 import { PhysShift } from "./shift.ts";
 
+/** @hime5 utsushimi.accessory.piece */
 export interface Piece {
   readonly cell: number;
   readonly deform: Deform;

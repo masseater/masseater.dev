@@ -1,8 +1,10 @@
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 
+import { STANCE, TRAIT_STATUS } from "#/db/index.ts";
 import type { OwnerTraitJa, Stance, TraitKind, TraitStatus } from "#/db/index.ts";
 import type { ObservationValue, TraitSourceValue } from "#/trait/trait-analysis.ts";
 
+/** @hime5 watashi-mcp.trait.trait-state.evidence */
 export type Evidence = Readonly<{
   source: string;
   quote: string;
@@ -11,8 +13,10 @@ export type Evidence = Readonly<{
   observedAt: string;
 }>;
 
+/** @hime5 watashi-mcp.trait.trait-state.trait-key */
 export type TraitKey = Readonly<{ existing: number }> | Readonly<{ created: number }>;
 
+/** @hime5 watashi-mcp.trait.trait-state.trait-state */
 export type TraitState = Readonly<{
   key: TraitKey;
   kind: TraitKind;
@@ -24,22 +28,29 @@ export type TraitState = Readonly<{
   evidence: readonly Evidence[];
 }>;
 
+/** @hime5 watashi-mcp.trait.trait-state.batch-source */
 export type BatchSource = Readonly<{ source: TraitSourceValue; present: boolean }>;
 
+/** @hime5 watashi-mcp.trait.trait-state.checked */
 export type Checked = Readonly<{ accepted: readonly ObservationValue[]; rejected: number }>;
 
+/** @hime5 watashi-mcp.trait.trait-state.plan */
 export type Plan = Readonly<{ touched: readonly TraitState[]; created: number; retracted: number }>;
 
+/** @hime5 watashi-mcp.trait.trait-state.candidates */
 export type Candidates = Readonly<Record<string, readonly string[]>>;
 
+/** @hime5 watashi-mcp.trait.trait-state.step */
 export type Step = Readonly<{
   traits: readonly TraitState[];
   batch: readonly BatchSource[];
   observations: readonly ObservationValue[];
 }>;
 
+/** @hime5 watashi-mcp.trait.trait-state.japanese */
 export type Japanese = Readonly<{ statement: string; why: string }>;
 
+/** @hime5 watashi-mcp.trait.trait-state.ja-rows */
 export type JaRows = Readonly<Record<string, OwnerTraitJa>>;
 
 /** @hime5 watashi-mcp.trait-state.trait-prefix */
@@ -57,7 +68,7 @@ export const keyText = (key: TraitKey): string => {
   return `new:${key.created}`;
 };
 
-export const isActive = (trait: TraitState): boolean => trait.status === "active";
+export const isActive = (trait: TraitState): boolean => trait.status === TRAIT_STATUS.active;
 
 export const idOf = (trait: TraitState): Option.Option<number> => {
   if ("existing" in trait.key) {
@@ -83,7 +94,7 @@ export const isCreated = (trait: TraitState): boolean => "created" in trait.key;
 export const supportsOf = (trait: TraitState): readonly Evidence[] =>
   pipe(
     trait.evidence,
-    Arr.filter((item) => item.stance === "supports"),
+    Arr.filter((item) => item.stance === STANCE.supports),
   );
 
 export const sameKey =

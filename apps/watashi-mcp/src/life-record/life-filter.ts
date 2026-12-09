@@ -5,10 +5,13 @@ import type { LifeRow } from "#/db/index.ts";
 import { NONE, lower, stringAt, textAt } from "./life-record.ts";
 import type { Body } from "./life-record.ts";
 
+/** @hime5 watashi-mcp.life-record.life-filter.entry */
 export type Entry = Readonly<{ row: LifeRow; body: Body }>;
 
+/** @hime5 watashi-mcp.life-record.life-filter.filter */
 export type Filter = (entry: Entry) => boolean;
 
+/** @hime5 watashi-mcp.life-record.life-filter.filter-input */
 export type FilterInput = Readonly<{
   kinds?: readonly string[];
   people?: readonly string[];
@@ -21,12 +24,14 @@ export type FilterInput = Readonly<{
   creator?: string;
 }>;
 
+/** @hime5 watashi-mcp.life-record.life-filter.fact-view */
 export type FactView = Readonly<{
   asOf: Option.Option<string>;
   withHistory: boolean;
   today: string;
 }>;
 
+/** @hime5 watashi-mcp.life-record.life-filter.fact-state */
 export type FactState = "current" | "upcoming" | "ended";
 
 const pass: Filter = () => true;

@@ -38,6 +38,7 @@ const MEDIA_TYPES: Readonly<Record<string, string>> = {
   ".txt": "text/plain; charset=utf-8",
 };
 
+/** @hime5 utsushimi.vite-plugin.reply */
 interface Reply {
   readonly status: number;
   readonly type: string;

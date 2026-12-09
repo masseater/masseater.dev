@@ -4,6 +4,7 @@ import { Array, String, pipe } from "effect";
 /** @hime5 mosaic.search.max-results */
 const MAX_RESULTS = 8;
 
+/** @hime5 mosaic.search.hit */
 export interface Hit {
   readonly tile: number;
   readonly name: string;

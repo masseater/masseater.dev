@@ -41,21 +41,37 @@ const MOUSE = {
 
 const { wob } = Wobble;
 
-/** @hime5 utsushimi.performer.camera-params */
+/** @hime5 utsushimi.performer.camera-param */
+export const CAMERA_PARAM = {
+  yaw: "yaw",
+  pitch: "pitch",
+  roll: "roll",
+  bodyX: "bodyX",
+  eyeR: "eyeR",
+  eyeL: "eyeL",
+  eyeSmile: "eyeSmile",
+  gazeX: "gazeX",
+  gazeY: "gazeY",
+  browY: "browY",
+  browAngle: "browAngle",
+  mouthForm: "mouthForm",
+  mouthWidth: "mouthWidth",
+} as const;
+
 const CAMERA_PARAMS = [
-  "yaw",
-  "pitch",
-  "roll",
-  "bodyX",
-  "eyeR",
-  "eyeL",
-  "eyeSmile",
-  "gazeX",
-  "gazeY",
-  "browY",
-  "browAngle",
-  "mouthForm",
-  "mouthWidth",
+  CAMERA_PARAM.yaw,
+  CAMERA_PARAM.pitch,
+  CAMERA_PARAM.roll,
+  CAMERA_PARAM.bodyX,
+  CAMERA_PARAM.eyeR,
+  CAMERA_PARAM.eyeL,
+  CAMERA_PARAM.eyeSmile,
+  CAMERA_PARAM.gazeX,
+  CAMERA_PARAM.gazeY,
+  CAMERA_PARAM.browY,
+  CAMERA_PARAM.browAngle,
+  CAMERA_PARAM.mouthForm,
+  CAMERA_PARAM.mouthWidth,
 ] as const;
 
 /** @hime5 utsushimi.performer.open-eyes */

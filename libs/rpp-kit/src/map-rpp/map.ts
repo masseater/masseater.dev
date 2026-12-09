@@ -3,6 +3,7 @@ import { renderSegments } from "@r_masseater/node-repo/mapped-import";
 import { parseRpp, outlineSong, segmentsOf } from "#/song/index.ts";
 import type { ParseError } from "#/song/index.ts";
 
+/** @hime5 rpp-kit.map.mapped */
 export type Mapped =
   | Readonly<{ status: "ok"; code: string }>
   | Readonly<{ status: "error"; error: ParseError }>;

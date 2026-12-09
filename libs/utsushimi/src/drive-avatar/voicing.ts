@@ -9,12 +9,14 @@ import { Rehearse, oneHot } from "./rehearse.ts";
 import { SHAPE_TARGETS, SILENT, VowelMouth, voiceOf } from "./vowels.ts";
 import type { Voice, VowelInput } from "./vowels.ts";
 
+/** @hime5 utsushimi.voicing.lip-reading */
 export interface LipReading {
   readonly weights: VowelWeights;
   readonly volume: number;
   readonly voiced: number;
 }
 
+/** @hime5 utsushimi.voicing.voicing-parts */
 export interface VoicingParts {
   readonly spec: AvatarSpec;
   readonly params: ParamState;

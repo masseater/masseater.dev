@@ -12,5 +12,8 @@ const ENDPOINTS = [
   { methods: ["*"], path: MEMORIES_PATH, serve: handleMemories },
 ] as const;
 
-/** @hime5 watashi-mcp.http.server.watashi-http @stability experimental */
+/**
+ * @hime5 watashi-mcp.http.server.watashi-http
+ * @stability experimental
+ */
 export const watashiHttp = webRoutes(ENDPOINTS);

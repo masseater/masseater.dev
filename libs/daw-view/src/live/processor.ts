@@ -22,8 +22,10 @@ const FIRST_OUTPUT = 0;
 /** @hime5 daw-view.processor.start */
 const START = 0;
 
+/** @hime5 daw-view.live.processor.outputs */
 type Outputs = readonly (readonly Float32Array[])[];
 
+/** @hime5 daw-view.live.processor.deck */
 interface Deck {
   readonly player: Option.Option<MixPlayer>;
   readonly tape: Option.Option<TapeReader>;
@@ -51,6 +53,7 @@ const portLinkOf = (port: Readonly<MessagePort>): Link => ({
   },
 });
 
+/** @hime5 daw-view.live.processor.wiring */
 interface Wiring {
   readonly init: unknown;
   readonly link: Option.Option<Link>;

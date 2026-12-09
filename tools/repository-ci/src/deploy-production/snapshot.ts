@@ -14,6 +14,7 @@ const SOCKETS = { command: "ss", args: ["-tnp"] };
 /** @hime5 repository-ci.snapshot.unavailable */
 const unavailable = { output: "unavailable", code: 1 } as const;
 
+/** @hime5 repository-ci.snapshot.finished */
 type Finished = Readonly<{ output: string; code: number }>;
 
 const collect = (

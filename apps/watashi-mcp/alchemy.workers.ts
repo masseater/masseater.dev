@@ -6,6 +6,7 @@ import { Effect } from "effect";
 
 import { PREFIX, SITE_HOST, TRAIT_CRON } from "./src/config/index.ts";
 
+/** @hime5 watashi-mcp.alchemy.workers.storage */
 export type Storage = Readonly<{ DB: D1.Database; CONVERSATIONS: R2.Bucket }>;
 
 export const backgroundWorkers = Effect.fn("backgroundWorkers")(function* backgroundWorkers({

@@ -2,12 +2,14 @@ import { Array as Arr, Match, Record as Rec, pipe } from "effect";
 
 import type { ZoomInput } from "./zoom.ts";
 
+/** @hime5 holons.sequences.step */
 export type Step =
   | Readonly<{ kind: "wheel"; deltaY: number; count: number; gapMs: number }>
   | Readonly<{ kind: "dblclick" }>
   | Readonly<{ kind: "click"; selector: string }>
   | Readonly<{ kind: "settle" }>;
 
+/** @hime5 holons.sequences.sequence */
 export type Sequence = Readonly<{ name: string; steps: readonly Step[] }>;
 
 /** @hime5 holons.sequences.pointer */
@@ -16,6 +18,7 @@ export const POINTER = { x: 900, y: 450 } as const;
 /** @hime5 holons.sequences.viewport */
 export const VIEWPORT = { width: 1400, height: 860 } as const;
 
+/** @hime5 holons.sequences.scale */
 export type Scale =
   | Readonly<{ kind: "device"; factor: number }>
   | Readonly<{ kind: "emulated"; factor: number }>;

@@ -24,7 +24,10 @@ const NO_DELAY = 0;
 const LINK_CLASS =
   "ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground flex h-9 w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-hidden transition-all group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 aria-[current=page]:font-bold";
 
-/** @stability experimental */
+/**
+ * @hime5 portal.shell.sidebar-nav.nav-state
+ * @stability experimental
+ */
 export type NavState = Readonly<{
   route: AppRouteValue;
   sidebar: Sidebar;

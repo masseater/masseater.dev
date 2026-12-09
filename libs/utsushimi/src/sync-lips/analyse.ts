@@ -5,6 +5,7 @@ import { ONE, TAU, TWO, ZERO } from "#/consts.ts";
 import { formantPeaks, secondFormant } from "./formants.ts";
 import { linearPrediction } from "./lpc.ts";
 
+/** @hime5 utsushimi.analyse.analysis */
 export interface Analysis {
   readonly rms: number;
   readonly crossings: number;
@@ -24,6 +25,7 @@ const FIRST = { low: 220, high: 1200, gateShare: 0.6 };
 /** @hime5 utsushimi.analyse.arity */
 const ARITY = 2;
 
+/** @hime5 utsushimi.analyse.decimation */
 export interface Decimation {
   readonly factor: number;
   readonly rate: number;
@@ -104,6 +106,7 @@ const formantPair = (signal: Float64Array, decimation: Decimation): readonly [nu
     Option.getOrElse((): readonly [number, number] => [ZERO, ZERO]),
   );
 
+/** @hime5 utsushimi.analyse.frame */
 export interface Frame {
   readonly samples: Float32Array;
   readonly sampleRate: number;

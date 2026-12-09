@@ -3,12 +3,14 @@ import { Array as Arr, Order, String as Str, pipe } from "effect";
 
 import type { AccessApp, Inventory } from "./inventory.ts";
 
+/** @hime5 exposure-check.surface.surface */
 export type Surface = Readonly<{
   hosts: readonly string[];
   workers: readonly string[];
   repositories: readonly string[];
 }>;
 
+/** @hime5 exposure-check.surface.observed */
 export type Observed = Readonly<{ inventory: Inventory; remembered: Surface }>;
 
 /** @hime5 exposure-check.surface.access-types */

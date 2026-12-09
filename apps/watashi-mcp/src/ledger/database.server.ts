@@ -10,10 +10,16 @@ import type { StorageFailed } from "#/db/index.ts";
 
 import { transactions } from "./ledger.table.ts";
 
-/** @internal */
+/**
+ * @hime5 watashi-mcp.ledger.database.failure
+ * @internal
+ */
 export type Failure = StorageFailed | InvalidRecord;
 
-/** @internal */
+/**
+ * @hime5 watashi-mcp.ledger.database.services
+ * @internal
+ */
 export type Services = Database | Digest.Digest | SecureRandom.SecureRandom;
 
 /** @hime5 watashi-mcp.database.server.no-yen */

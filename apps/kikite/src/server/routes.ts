@@ -30,7 +30,9 @@ import {
   summaryPrompt,
 } from "#/generate-interview/index.ts";
 
+/** @hime5 kikite.routes.failure */
 type Failure = Readonly<{ _tag: string; message: string }>;
+/** @hime5 kikite.routes.response */
 type Response = HttpServerResponse.HttpServerResponse;
 
 /** @hime5 kikite.routes.bad-request */
@@ -145,7 +147,10 @@ const answerQuestion = ask.pipe(
   Effect.catchTags({ SchemaError: badRequest, HttpServerError: badRequest }),
 );
 
-/** @hime5 kikite.routes.routes @internal */
+/**
+ * @hime5 kikite.routes.routes
+ * @internal
+ */
 export const routes = HttpRouter.addAll([
   HttpRouter.route("POST", SUMMARY_PATH, answerSummary),
   HttpRouter.route("POST", QUESTION_PATH, answerQuestion),

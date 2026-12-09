@@ -6,6 +6,7 @@ import type { StoreFailed } from "#/session/store-failed.ts";
 import { allRecords, listSessions, readSession, storeSession } from "./session-store.ts";
 import type { SessionsDb } from "./session-store.ts";
 
+/** @hime5 kikite.session-routes.handler */
 type Handler = (
   request: Request,
   id: string,
@@ -26,6 +27,7 @@ const ONE = `${SESSIONS_PATH}/`;
 /** @hime5 kikite.session-routes.all */
 const ALL = `${SESSIONS_PATH}/all`;
 
+/** @hime5 kikite.session-routes.exported-session */
 const ExportedSession = Schema.Struct({ id: Schema.String, record: SessionRecord });
 
 const decodeId = Schema.decodeUnknownEffect(SessionId);

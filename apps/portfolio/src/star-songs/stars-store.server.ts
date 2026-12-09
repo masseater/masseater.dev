@@ -19,6 +19,7 @@ const NONE = 0;
 
 export const starsDbOf = (binding: D1Database): DrizzleD1Database => drizzle(binding);
 
+/** @hime5 portfolio.star-songs.stars-store.change */
 export type Change = (target: Target, visitor: string) => Effect.Effect<void, never, StarsDb>;
 
 const queried = Effect.fn("stars.query")(function* queried<Found>(

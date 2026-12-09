@@ -5,10 +5,13 @@ import { newId } from "#/new-id.ts";
 import type { Fields } from "./claude.ts";
 import type { Doc, StoreShape } from "./doc.ts";
 
+/** @hime5 nembrook.api.memory-store.folder */
 type Folder = Readonly<Record<string, Fields>>;
 
+/** @hime5 nembrook.api.memory-store.state */
 type State = Readonly<Record<string, Folder>>;
 
+/** @hime5 nembrook.api.memory-store.seed */
 export interface Seed {
   readonly path: string;
   readonly id: string;

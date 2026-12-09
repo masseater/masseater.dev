@@ -1,5 +1,6 @@
 import { Number as Num } from "effect";
 
+/** @hime5 daw-view.math.span */
 export interface Span {
   readonly low: number;
   readonly high: number;

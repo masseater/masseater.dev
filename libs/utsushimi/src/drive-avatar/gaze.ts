@@ -3,6 +3,7 @@ import { Option } from "effect";
 import { ONE, TAU, TWO, ZERO } from "#/consts.ts";
 import { Num } from "#/num.ts";
 
+/** @hime5 utsushimi.gaze.spring-shape */
 export interface SpringShape {
   readonly rate: number;
   readonly damping: number;
@@ -24,6 +25,7 @@ const SUBSTEP = ONE / STEPS_PER_SECOND;
 /** @hime5 utsushimi.gaze.gaze */
 const GAZE = { limit: 1.2, softest: 0.5 };
 
+/** @hime5 utsushimi.gaze.gaze-step */
 export interface GazeStep {
   readonly target: number;
   readonly current: number;
@@ -31,6 +33,7 @@ export interface GazeStep {
   readonly bounce: number;
 }
 
+/** @hime5 utsushimi.gaze.pull */
 interface Pull {
   readonly target: number;
   readonly omega: number;

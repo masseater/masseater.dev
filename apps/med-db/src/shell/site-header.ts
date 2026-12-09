@@ -13,6 +13,7 @@ const PLAY_MARK = "▶";
 /** @hime5 med-db.site-header.label-search */
 const LABEL_SEARCH = "曲・メドレー・担当者";
 
+/** @hime5 med-db.site-header.nav-item */
 type NavItem = Readonly<{ tags: readonly AppRouteType["_tag"][]; label: string; href: string }>;
 
 /** @hime5 med-db.site-header.nav */

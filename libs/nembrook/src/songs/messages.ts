@@ -7,16 +7,25 @@ import { ProjectSchema } from "#/project/index.ts";
 export const SONG_LINK =
   /^https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be|nicovideo\.jp|nico\.ms)\//u;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.songs.messages.songs-page-props
+ */
 export const SongsPageProps = Schema.Struct({ project: ProjectSchema });
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.songs.messages.songs-page-model
+ */
 export const SongsPageModel = Schema.Struct({ link: Schema.String, invalid: Schema.Boolean });
 
 /** @hime5 nembrook.messages.parts */
 export const PARTS = ["hot", "heat"] as const;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.songs.messages.songs-page-message
+ */
 export const SongsPageMessage = UiSchema.TaggedEnum({
   UpdatedLink: { value: Schema.String },
   SubmittedLink: {},

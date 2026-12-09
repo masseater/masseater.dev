@@ -17,6 +17,7 @@ const LOOKBACK = Duration.toMillis(Duration.minutes(LOOKBACK_MINUTES));
 /** @hime5 holon-mcp.dispatch.sender */
 const SENDER = "schedule";
 
+/** @hime5 holon-mcp.dispatch.window */
 type Window = Readonly<{ from: number; until: number }>;
 
 const slotsIn =

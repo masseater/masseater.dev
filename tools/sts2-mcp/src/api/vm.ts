@@ -18,14 +18,17 @@ import { ChildProcess, ChildProcessSpawner } from "effect/process";
 import { Sts2Failed } from "#/errors.ts";
 import { encodePowerShell, quote, withTextOutput } from "#/powershell.ts";
 
+/** @hime5 sts2-mcp.vm.output */
 export type Output = Readonly<{ exitCode: number; output: string }>;
 
+/** @hime5 sts2-mcp.vm.tunnel */
 type Tunnel = Readonly<{
   instances: number;
   scope: Scope.Closeable;
   running: Effect.Effect<boolean>;
 }>;
 
+/** @hime5 sts2-mcp.vm.vm-shape */
 type VmShape = Readonly<{
   guest: (script: string) => Effect.Effect<Output, Sts2Failed>;
   desktopScreenshot: Effect.Effect<Uint8Array, Sts2Failed>;
@@ -176,5 +179,8 @@ const make = Effect.gen(function* makeVm() {
   });
 });
 
-/** @hime5 sts2-mcp.vm.vm-layer @internal */
+/**
+ * @hime5 sts2-mcp.vm.vm-layer
+ * @internal
+ */
 export const vmLayer = Layer.effect(Vm, make);

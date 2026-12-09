@@ -92,6 +92,7 @@ export const personSummaries = (catalog: Catalog): readonly PersonSummary[] => {
   return Arr.sort(rows, personOrder);
 };
 
+/** @hime5 med-db.summaries.summaries */
 export interface Summaries {
   readonly videos: readonly VideoSummary[];
   readonly songs: readonly SongSummary[];

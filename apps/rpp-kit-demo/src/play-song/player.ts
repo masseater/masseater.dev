@@ -6,6 +6,7 @@ import { song } from "#/song/index.ts";
 import { createEngine, play } from "./engine.ts";
 import type { Engine } from "./engine.ts";
 
+/** @hime5 rpp-kit-demo.player.scheduled-note */
 type Scheduled = Readonly<{ track: string; note: Note }>;
 
 /** @hime5 rpp-kit-demo.player.lead-in */

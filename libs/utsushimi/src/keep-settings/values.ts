@@ -1,10 +1,13 @@
 import { Option, Predicate, Record as Rec, Schema, pipe } from "effect";
 
+/** @hime5 utsushimi.values.table-schema */
 export const TableSchema = Schema.Record(Schema.String, Schema.Unknown);
 
 export type Table = typeof TableSchema.Type;
 
+/** @hime5 utsushimi.values.json-text */
 const JSON_TEXT = Schema.fromJsonString(Schema.Unknown);
+/** @hime5 utsushimi.values.pretty-text */
 const PRETTY_TEXT = Schema.fromJsonString(Schema.Unknown, { space: 1 });
 
 const tableOf = (value: unknown): Table =>

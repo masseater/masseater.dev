@@ -7,7 +7,10 @@ import { project, work } from "#/project/index.test.support.ts";
 
 import { ExplorePage } from "./explore-page.ts";
 
-/** @hime5 nembrook.explore.opened.test.support.opened @stability experimental */
+/**
+ * @hime5 nembrook.explore.opened.test.support.opened
+ * @stability experimental
+ */
 export const opened = Effect.gen(function* open() {
   const story = yield* Story.make(ExplorePage, { project });
   return story.loaded("songbook", book).loaded("work", work).loaded("playback", Playback.Idle());

@@ -56,6 +56,7 @@ const REST_MARK = ".";
 export const ratioDigits = rounded(PAIR);
 export const scoreDigits = rounded(NEAR_BARS);
 
+/** @hime5 nembrook.explore-songs.cores.core */
 export interface Core {
   readonly hostBar: number;
   readonly guestBar: number;
@@ -68,12 +69,14 @@ export interface Core {
   readonly score: number;
 }
 
+/** @hime5 nembrook.explore-songs.cores.encounter */
 interface Encounter {
   readonly pairing: Pairing;
   readonly hostWindow: Window;
   readonly guestWindow: Window;
 }
 
+/** @hime5 nembrook.explore-songs.cores.meeting */
 interface Meeting extends Encounter {
   readonly shift: number;
 }

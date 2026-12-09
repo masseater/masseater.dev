@@ -5,6 +5,7 @@ import { attempt } from "#/db/index.server.ts";
 import { conversationChunk, conversationSession } from "#/db/index.ts";
 import type { ConversationChunk, ConversationSession } from "#/db/index.ts";
 
+/** @hime5 watashi-mcp.conversation.conversation-writer.chunk-record */
 export type ChunkRecord = ConversationChunk &
   Pick<ConversationSession, "cwd" | "source" | "remoteSession">;
 

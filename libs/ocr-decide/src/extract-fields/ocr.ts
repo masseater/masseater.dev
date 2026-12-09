@@ -4,10 +4,12 @@ import type { WorkerOptions } from "tesseract.js";
 import type { Fragment } from "#/fragment/index.ts";
 import { OcrError } from "#/ocr-error.ts";
 
+/** @hime5 ocr-decide.ocr.request */
 export interface OcrRequest {
   readonly image: Uint8Array;
 }
 
+/** @hime5 ocr-decide.ocr.options */
 export interface OcrOptions {
   readonly languages?: readonly string[];
   readonly worker?: Partial<WorkerOptions>;

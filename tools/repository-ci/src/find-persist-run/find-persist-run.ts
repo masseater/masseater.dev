@@ -7,12 +7,14 @@ const PER_PAGE = 100;
 /** @hime5 repository-ci.find-persist-run.no-run */
 const NO_RUN = "";
 
+/** @hime5 repository-ci.find-persist-run.artifact */
 const Artifact = Schema.Struct({
   expired: Schema.Boolean,
   created_at: Schema.String,
   workflow_run: Schema.NullOr(Schema.Struct({ id: Schema.Int })),
 });
 
+/** @hime5 repository-ci.find-persist-run.artifacts */
 const Artifacts = Schema.Struct({ artifacts: Schema.Array(Artifact) });
 
 const byCreation = Order.mapInput(
@@ -20,7 +22,10 @@ const byCreation = Order.mapInput(
   ({ created_at }: typeof Artifact.Type) => created_at,
 );
 
-/** @hime5 repository-ci.find-persist-run.find-persist-run @internal */
+/**
+ * @hime5 repository-ci.find-persist-run.find-persist-run
+ * @internal
+ */
 export const findPersistRun = Effect.gen(function* findPersistRun() {
   const name = yield* Config.String("NAME");
   const { artifacts } = yield* getJson(Artifacts)(

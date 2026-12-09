@@ -12,6 +12,7 @@ import type { Focus } from "./focus.ts";
 import type { Lookout } from "./lookout.ts";
 import { dueOf, ticketFor } from "./transition.ts";
 
+/** @hime5 tactics-base.controls.controls */
 export type Controls = Readonly<{
   focus: () => Focus;
   watch: (time: number) => Focus;
@@ -19,6 +20,7 @@ export type Controls = Readonly<{
   dispose: () => void;
 }>;
 
+/** @hime5 tactics-base.controls.desk */
 export type Desk = Readonly<{
   host: HTMLElement;
   camera: Camera;
@@ -82,6 +84,7 @@ const cursorOf = (focus: Focus): string => {
   return "";
 };
 
+/** @hime5 tactics-base.controls.mind */
 type Mind = Readonly<{
   focus: () => Focus;
   watch: (time: number) => Focus;

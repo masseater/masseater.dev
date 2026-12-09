@@ -1,7 +1,9 @@
 import { Array, Option, Order, Record, pipe } from "effect";
 
+/** @hime5 portfolio.filter-by-tag.tag-filter.tagged */
 export type Tagged = Readonly<{ tags: readonly string[] }>;
 
+/** @hime5 portfolio.filter-by-tag.tag-filter.tag-count */
 export type TagCount = Readonly<{ tag: string; count: number }>;
 
 const byCount = Order.mapInput(Order.flip(Order.Number), ({ count }: TagCount) => count);

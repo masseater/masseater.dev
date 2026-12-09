@@ -25,8 +25,10 @@ const FIRST = 0;
 /** @hime5 fumx-studio.activity.end */
 const END = 1;
 
+/** @hime5 fumx-studio.studio.activity.region */
 export type Region = readonly [start: number, end: number];
 
+/** @hime5 fumx-studio.studio.activity */
 export interface Activity {
   readonly frames: number;
   readonly pad?: number;
@@ -41,6 +43,7 @@ const heard = (bus: Bus, from: number, to: number): boolean => {
   return false;
 };
 
+/** @hime5 fumx-studio.studio.activity.collector */
 interface Collector {
   readonly add: (from: number, to: number) => void;
   readonly regions: (frames: number) => readonly Region[];
@@ -80,8 +83,10 @@ export const activeIn =
     return found.regions(frames);
   };
 
+/** @hime5 fumx-studio.studio.activity.channel-edit */
 export type ChannelEdit = (channel: Float32Array, from: number, to: number) => void;
 
+/** @hime5 fumx-studio.studio.activity.each */
 export interface Each extends Activity {
   readonly edit: ChannelEdit;
 }

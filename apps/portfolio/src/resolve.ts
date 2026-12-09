@@ -7,7 +7,10 @@ import type { Category, Entry } from "#/entry/index.ts";
 import { techniqueOf } from "#/technique/index.ts";
 import type { Technique } from "#/technique/index.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 portfolio.resolve.resolved
+ * @stability experimental
+ */
 export type Resolved =
   | Readonly<{ kind: "home" }>
   | Readonly<{ kind: "projects"; tag: Option.Option<string> }>

@@ -9,6 +9,7 @@ import { embedTexts, profileTraits } from "#/trait/index.server.ts";
 
 import { userMd } from "./profile-document.server.ts";
 
+/** @hime5 watashi-mcp.manage-memory.profile-read.profile-services */
 export type ProfileServices = Database | Embedder;
 
 const nearTopic = (

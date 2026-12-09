@@ -21,6 +21,7 @@ const STORING_EVENTS: ReadonlySet<string> = new Set([
   "repository_dispatch",
 ]);
 
+/** @hime5 task-cache.admit-caller.ci-run.claims */
 const Claims = Schema.Struct({
   repository: Schema.String,
   repository_owner_id: Schema.String,
@@ -31,11 +32,13 @@ const Claims = Schema.Struct({
 
 type Claimed = typeof Claims.Type;
 
+/** @hime5 task-cache.ci-run.ci-run */
 export interface CiRun {
   readonly publicRepository: boolean;
   readonly defaultBranch: boolean;
 }
 
+/** @hime5 task-cache.ci-run.target */
 export interface Target {
   readonly audience: string;
   readonly namespace: string;

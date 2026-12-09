@@ -2,6 +2,7 @@ import { Option, Predicate } from "effect";
 
 import { destroyDevice } from "./gpu-telemetry.ts";
 
+/** @hime5 mosaic.gpu-lifetime.held */
 export interface Held {
   readonly device: Pick<GPUDevice, "destroy">;
   readonly context: Pick<GPUCanvasContext, "unconfigure">;

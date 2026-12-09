@@ -11,8 +11,10 @@ import { NONE, SELF, columnsOf, refOf, stringAt, textAt, todayJst } from "#/life
 import { plainInsert } from "./life-create.server.ts";
 import type { Creator } from "./life-create.server.ts";
 
+/** @hime5 watashi-mcp.record-life.life-fact.fact-key */
 type FactKey = Readonly<{ about: string; topic: string; start: string }>;
 
+/** @hime5 watashi-mcp.record-life.life-fact.successor */
 type Successor = Readonly<{ writer: Writer; input: NewRecord; until: string }>;
 
 const isOpen = (body: Body): boolean => columnsOf(LIFE_RECORD.profileFact)(body).dayEnd === NONE;

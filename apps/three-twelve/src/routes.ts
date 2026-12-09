@@ -4,6 +4,7 @@ import { inviteUrl, ownedApplication, Rejected } from "#/api/index.ts";
 import { ARM_LEAD, AUDIO_KEY, BASE_PATH } from "#/config/index.ts";
 import { nextPlayAt } from "#/perform-alarm/index.ts";
 
+/** @hime5 three-twelve.routes.player-rpc */
 export type PlayerRpc = Readonly<{
   setToken: (token: string) => Promise<void>;
   isToken: (token: string) => Promise<boolean>;
@@ -11,6 +12,7 @@ export type PlayerRpc = Readonly<{
   lastRun: () => Promise<unknown>;
 }>;
 
+/** @hime5 three-twelve.routes.audio-store */
 export type AudioStore = Readonly<{
   put: (
     key: string,
@@ -19,14 +21,17 @@ export type AudioStore = Readonly<{
   ) => Promise<unknown>;
 }>;
 
+/** @hime5 three-twelve.routes.limiter */
 export type Limiter = Readonly<{
   limit: (options: Readonly<{ key: string }>) => Promise<Readonly<{ success: boolean }>>;
 }>;
 
+/** @hime5 three-twelve.routes.stage-bindings */
 type StageBindings = Readonly<{ player: PlayerRpc; audio: AudioStore; limiter: Limiter }>;
 
 export class Stage extends Context.Service<Stage, StageBindings>()("three-twelve/routes/Stage") {}
 
+/** @hime5 three-twelve.routes.handler */
 type Handler = (request: Request) => Effect.Effect<Response, Rejected, Stage>;
 
 const onPlayer = Effect.fn("three-twelve.onPlayer")(function* onPlayer<Found>(

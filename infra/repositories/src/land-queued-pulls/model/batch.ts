@@ -3,11 +3,13 @@ import { Array as Arr, DateTime, Duration, Match, Option, Order, pipe } from "ef
 import { awaitsChecks, isPending, readyToMerge } from "#/land-queued-pulls/model/pull-request.ts";
 import type { Ordering, PullRequest } from "#/land-queued-pulls/model/pull-request.ts";
 
+/** @hime5 repositories.batch.plan */
 export type Plan =
   | Readonly<{ status: "idle" }>
   | Readonly<{ status: "wait"; until: number }>
   | Readonly<{ status: "land"; pulls: readonly PullRequest[] }>;
 
+/** @hime5 repositories.batch.timing */
 export type Timing = Readonly<{
   open: readonly PullRequest[];
   ordering: Ordering;
@@ -64,6 +66,7 @@ const decide = (ready: Arr.NonEmptyReadonlyArray<PullRequest>, timing: Timing): 
   );
 };
 
+/** @hime5 repositories.batch.unchecked */
 export type Unchecked = Readonly<{ pull: PullRequest; defaultBranch: string; now: number }>;
 
 export const lacksRequiredChecks = ({ pull, defaultBranch, now }: Unchecked): boolean =>

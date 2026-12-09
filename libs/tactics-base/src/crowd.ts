@@ -1,8 +1,10 @@
 import { InstancedMesh } from "three";
 import type { BufferGeometry, Color, Material, Matrix4 } from "three";
 
+/** @hime5 tactics-base.crowd.member */
 export type Member = Readonly<{ matrix: Matrix4; tint: Color }>;
 
+/** @hime5 tactics-base.crowd.crowd */
 export type Crowd = Readonly<{
   geometry: BufferGeometry;
   material: Material;

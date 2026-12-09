@@ -11,7 +11,7 @@ import {
 
 import type { StoreFailure } from "#/api/index.ts";
 import type { Database } from "#/db/index.server.ts";
-import { TRAIT_KINDS, STANCE } from "#/db/index.ts";
+import { STANCE, TRAIT_KINDS, TRAIT_STORE } from "#/db/index.ts";
 import type { Store } from "#/db/index.ts";
 import type { Body } from "#/life-record/index.ts";
 import { timeOut } from "#/life-record/index.ts";
@@ -23,7 +23,7 @@ import { relatedTo } from "./trait-vector.ts";
 import type { Vector } from "./trait-vector.ts";
 
 /** @hime5 watashi-mcp.trait-read.server.store */
-const STORE: Store = "memory";
+const STORE: Store = TRAIT_STORE.memory;
 
 /** @hime5 watashi-mcp.trait-read.server.none */
 const NONE = 0;
@@ -92,6 +92,7 @@ const ofKind =
     ),
   ];
 
+/** @hime5 watashi-mcp.trait.trait-read.wanted */
 export type Wanted = Readonly<{ scope: Option.Option<string>; topic: Option.Option<Vector> }>;
 
 const inTopic =
@@ -102,6 +103,7 @@ const inTopic =
       onSome: (refs) => HashSet.has(refs, keyText(trait.key)),
     });
 
+/** @hime5 watashi-mcp.trait.trait-read.loaded */
 type Loaded = Readonly<{
   traits: readonly TraitState[];
   rows: JaRows;

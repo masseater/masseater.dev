@@ -6,6 +6,7 @@ import { AccountClassSchema } from "#/ledger/accounts.ts";
 import { CategoryChoiceSchema, CategorySchema } from "#/ledger/categories.ts";
 import { ColumnsSchema } from "#/ledger/csv-columns.ts";
 
+/** @hime5 watashi-mcp.ledger.input.input-schema */
 type InputSchema = Schema.ConstraintDecoder<unknown> & Schema.Constraint;
 
 /** @hime5 watashi-mcp.input.cursor */
@@ -23,14 +24,17 @@ const FIRST_LINE = 1;
 /** @hime5 watashi-mcp.input.first-id */
 const FIRST_ID = 1;
 
+/** @hime5 watashi-mcp.ledger.input.account-id */
 const AccountId = Schema.String.check(Schema.isPattern(ACCOUNT_ID)).annotate({
   description: "Such as smbc or rakuten-card",
 });
 
+/** @hime5 watashi-mcp.ledger.input.month */
 const Month = Schema.String.check(Schema.isPattern(MONTH)).annotate({
   description: "YYYY-MM",
 });
 
+/** @hime5 watashi-mcp.ledger.input.day */
 const Day = Schema.String.check(
   Schema.makeFilter(
     (text: string) => isCalendarDay(text) || `"${text}" is not a day in YYYY-MM-DD`,
@@ -40,20 +44,25 @@ const Day = Schema.String.check(
 const isCursor = (text: string): boolean =>
   CURSOR.test(text) && isCalendarDay(pipe(text, Str.takeLeft(DAY_LENGTH)));
 
+/** @hime5 watashi-mcp.ledger.input.cursor */
 const Cursor = Schema.String.check(
   Schema.makeFilter(
     (text: string) => isCursor(text) || "cursor must be next from the previous page",
   ),
 ).annotate({ description: "next from the previous page" });
 
+/** @hime5 watashi-mcp.ledger.input.yen */
 const Yen = Schema.Int;
 
+/** @hime5 watashi-mcp.ledger.input.label */
 const Label = Schema.NonEmptyString.annotate({
   description: "Breakdown under the category, such as Cloudflare",
 });
 
+/** @hime5 watashi-mcp.ledger.input.line-number */
 const LineNumber = Schema.Int.check(Schema.isGreaterThanOrEqualTo(FIRST_LINE));
 
+/** @hime5 watashi-mcp.ledger.input.transaction-id */
 const TransactionId = Schema.Int.check(Schema.isGreaterThanOrEqualTo(FIRST_ID));
 
 /** @hime5 watashi-mcp.input.ordered */
@@ -68,6 +77,7 @@ const PERIOD_FIELDS = {
   to: Month,
 };
 
+/** @hime5 watashi-mcp.ledger.input.upsert-account-input-schema */
 const UpsertAccountInputSchema = Schema.Struct({
   id: AccountId,
   name: Schema.NonEmptyString,
@@ -77,6 +87,7 @@ const UpsertAccountInputSchema = Schema.Struct({
   }),
 });
 
+/** @hime5 watashi-mcp.ledger.input.import-csv-input-schema */
 const ImportCsvInputSchema = Schema.Struct({
   account: AccountId,
   csv: Schema.NonEmptyString,
@@ -86,12 +97,14 @@ const ImportCsvInputSchema = Schema.Struct({
   columns: ColumnsSchema,
 });
 
+/** @hime5 watashi-mcp.ledger.input.record-balance-input-schema */
 const RecordBalanceInputSchema = Schema.Struct({
   account: AccountId,
   date: Day.annotate({ description: "The balance is as of the end of this day" }),
   balance: Yen.annotate({ description: "Liability accounts: the amount owed, positive" }),
 });
 
+/** @hime5 watashi-mcp.ledger.input.set-category-input-schema */
 const SetCategoryInputSchema = Schema.Struct({
   transactionId: TransactionId,
   category: CategoryChoiceSchema.annotate({
@@ -100,6 +113,7 @@ const SetCategoryInputSchema = Schema.Struct({
   label: Schema.optionalKey(Label),
 });
 
+/** @hime5 watashi-mcp.ledger.input.set-rule-input-schema */
 const SetRuleInputSchema = Schema.Struct({
   pattern: Schema.NonEmptyString.annotate({
     description: "Text in the description to match, ignoring width and case",
@@ -108,6 +122,7 @@ const SetRuleInputSchema = Schema.Struct({
   label: Schema.optionalKey(Label),
 });
 
+/** @hime5 watashi-mcp.ledger.input.delete-rule-input-schema */
 const DeleteRuleInputSchema = Schema.Struct({ pattern: Schema.NonEmptyString });
 
 /** @hime5 watashi-mcp.input.list-transactions-fields */
@@ -118,6 +133,7 @@ const ListTransactionsFields = {
   cursor: Schema.optionalKey(Cursor),
 };
 
+/** @hime5 watashi-mcp.ledger.input.balance-sheet-input-schema */
 const BalanceSheetInputSchema = Schema.Struct({
   asOf: Day,
 });
@@ -125,6 +141,7 @@ const BalanceSheetInputSchema = Schema.Struct({
 const literal = <Name extends string>(name: Name, description: string): Schema.Literal<Name> =>
   Schema.Literal(name).annotate({ description });
 
+/** @hime5 watashi-mcp.ledger.input.money-settings-input-schema */
 const MoneySettingsInputSchema = Schema.Union([
   Schema.Struct({
     op: literal("account", "Create or edit an account. Do this before recording to it"),
@@ -148,6 +165,7 @@ const MoneySettingsInputSchema = Schema.Union([
   }),
 ]);
 
+/** @hime5 watashi-mcp.ledger.input.money-report-input-schema */
 const MoneyReportInputSchema = Schema.Struct({
   view: Schema.Literals(["monthly", "flow", "balance_sheet"]).annotate({
     description:
@@ -157,6 +175,7 @@ const MoneyReportInputSchema = Schema.Struct({
   to: Schema.optionalKey(Month.annotate({ description: "Last month, YYYY-MM. Default: from" })),
 }).check(ordered);
 
+/** @hime5 watashi-mcp.ledger.input.money-import-input-schema */
 const MoneyImportInputSchema = Schema.Struct({
   ...ImportCsvInputSchema.fields,
   source: Schema.optionalKey(
@@ -164,6 +183,7 @@ const MoneyImportInputSchema = Schema.Struct({
   ),
 });
 
+/** @hime5 watashi-mcp.ledger.input.money-read-input-schema */
 const MoneyReadInputSchema = Schema.Union([
   Schema.Struct({ view: literal("settings", "Accounts, categories and category rules") }),
   Schema.Struct({
@@ -189,12 +209,16 @@ const standard = <Target extends InputSchema>(
 ): StandardSchemaWithJSON<Target["Encoded"], Target["Type"]> & Target =>
   pipe(schema, Schema.toStandardSchemaV1, Schema.toStandardJSONSchemaV1);
 
+/** @hime5 watashi-mcp.ledger.input.money-settings-input */
 export const MoneySettingsInput = standard(MoneySettingsInputSchema);
 
+/** @hime5 watashi-mcp.ledger.input.money-report-input */
 export const MoneyReportInput = standard(MoneyReportInputSchema);
 
+/** @hime5 watashi-mcp.ledger.input.money-import-input */
 export const MoneyImportInput = standard(MoneyImportInputSchema);
 
+/** @hime5 watashi-mcp.ledger.input.money-read-input */
 export const MoneyReadInput = standard(MoneyReadInputSchema);
 
 export type MoneySettings = typeof MoneySettingsInputSchema.Type;

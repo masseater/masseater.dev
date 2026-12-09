@@ -12,8 +12,10 @@ import type { Target } from "./cast.ts";
 import type { Focus } from "./focus.ts";
 import type { Set } from "./set.ts";
 
+/** @hime5 tactics-base.cutaway.angle */
 export type Angle = Readonly<{ focus: Focus; age: number; aspect: number; framing: Framing }>;
 
+/** @hime5 tactics-base.cutaway.plan */
 type Plan = Shot & Readonly<{ focus: Focus }>;
 
 /** @hime5 tactics-base.cutaway.key */

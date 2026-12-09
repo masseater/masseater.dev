@@ -15,6 +15,7 @@ const METADATA = "metadata";
 /** @hime5 task-cache.store.blob */
 const BLOB = "blob";
 
+/** @hime5 task-cache.store.upload */
 export interface Upload {
   readonly namespace: string;
   readonly contentType: string;

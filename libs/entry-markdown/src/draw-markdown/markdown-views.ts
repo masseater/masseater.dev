@@ -6,16 +6,28 @@ import { PreviewCard } from "effect/ui/kit";
 import { drawChildren } from "./jsx-runtime.ts";
 import type { Child, Component } from "./jsx-runtime.ts";
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 entry-markdown.draw-markdown.markdown-views.children
+ */
 export type Children = Readonly<{ children?: Child }>;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 entry-markdown.draw-markdown.markdown-views.footnote-props
+ */
 export type FootnoteProps = Children & Readonly<{ href: string; id: string; label: string }>;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 entry-markdown.draw-markdown.markdown-views.image-props
+ */
 export type ImageProps = Readonly<{ src: string; alt: string; width?: number; height?: number }>;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 entry-markdown.draw-markdown.markdown-views.table-props
+ */
 export type TableProps = Children & Readonly<{ "aria-labelledby"?: string }>;
 
 /** @hime5 entry-markdown.markdown-views.open-delay */
@@ -31,6 +43,7 @@ const SIDE_OFFSET = 6;
 const POPUP_CLASS =
   "bg-popover text-popover-foreground z-50 w-72 rounded-xl border px-3 py-2 text-sm leading-relaxed shadow-md outline-hidden [&_a]:underline [&_a]:underline-offset-4 [&_p]:my-0";
 
+/** @hime5 entry-markdown.draw-markdown.markdown-views.footnote-message */
 const FootnoteMessage = UiSchema.TaggedEnum({
   RequestedOpen: {},
   RequestedClose: {},
@@ -129,5 +142,8 @@ const ScrollTable: Component<TableProps> =
       .children(html.table.class("my-0").children(...drawChildren(html)(children))),
   ];
 
-/** @hime5 entry-markdown.markdown-views.markdown-views @stability experimental */
+/**
+ * @hime5 entry-markdown.markdown-views.markdown-views
+ * @stability experimental
+ */
 export const markdownViews = { FootnoteRef, img: LazyImage, table: ScrollTable } as const;

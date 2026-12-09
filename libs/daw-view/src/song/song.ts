@@ -21,30 +21,36 @@ export const STEPS_PER_BAR = 16;
 /** @hime5 daw-view.song.steps-per-beat */
 export const STEPS_PER_BEAT = 4;
 
+/** @hime5 daw-view.song.song.section */
 export interface Section {
   readonly name: string;
   readonly from: number;
   readonly to: number;
 }
 
+/** @hime5 daw-view.song.song.mark */
 export interface Mark {
   readonly bar: number;
   readonly label: string;
 }
 
+/** @hime5 daw-view.song.song.tone */
 export type Tone = "full" | "faint" | "ink";
 
+/** @hime5 daw-view.song.song.track-style */
 export interface TrackStyle {
   readonly name: string;
   readonly hue: number;
   readonly tone: Tone;
 }
 
+/** @hime5 daw-view.song.song.glide-point */
 export interface GlidePoint {
   readonly at: number;
   readonly semitones: number;
 }
 
+/** @hime5 daw-view.song.song.placement */
 export interface Placement {
   readonly track: string;
   readonly sample: string;
@@ -55,20 +61,25 @@ export interface Placement {
   readonly reversed: boolean;
 }
 
+/** @hime5 daw-view.song.song.hit */
 export interface Hit extends Placement {
   readonly kind: "hit";
 }
 
+/** @hime5 daw-view.song.song.note */
 export interface Note extends Placement {
   readonly kind: "note";
   readonly pitch: number;
   readonly glide: readonly GlidePoint[];
 }
 
+/** @hime5 daw-view.song.song.note-event */
 export type NoteEvent = Hit | Note;
 
+/** @hime5 daw-view.song.song.scale */
 export type Scale = "linear" | "log";
 
+/** @hime5 daw-view.song.song.automation */
 export interface Automation {
   readonly name: string;
   readonly values: readonly number[];
@@ -79,12 +90,14 @@ export interface Automation {
   readonly shade: boolean;
 }
 
+/** @hime5 daw-view.song.song.take */
 export interface Take {
   readonly events: readonly NoteEvent[];
   readonly automation: readonly Automation[];
   readonly roots: readonly number[];
 }
 
+/** @hime5 daw-view.song.song.timing */
 export interface Timing {
   readonly tempo: number;
   readonly swing: number;
@@ -92,12 +105,14 @@ export interface Timing {
   readonly tail: number;
 }
 
+/** @hime5 daw-view.song.song.structure */
 export interface Structure extends Timing {
   readonly sections: readonly Section[];
   readonly marks: readonly Mark[];
   readonly tracks: readonly TrackStyle[];
 }
 
+/** @hime5 daw-view.song.song.step */
 export interface Step {
   readonly bar: number;
   readonly step: number;

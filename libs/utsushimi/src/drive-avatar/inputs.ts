@@ -5,19 +5,23 @@ import type { FaceReading } from "./camera.ts";
 import type { ParamState } from "./params.ts";
 import { Performer } from "./performer.ts";
 import { oneHot, quietInput } from "./rehearse.ts";
+import { MODE } from "./setup.ts";
 import type { Mode } from "./setup.ts";
 import { Voicing } from "./voicing.ts";
 import type { LipReading, VoicingParts } from "./voicing.ts";
 
+/** @hime5 utsushimi.inputs.sources */
 export interface Sources {
   readonly lip: Option.Option<() => LipReading>;
   readonly face: Option.Option<(time: number) => Option.Option<FaceReading>>;
 }
 
+/** @hime5 utsushimi.inputs.stage-hooks */
 export interface StageHooks {
   readonly express: (name: string) => void;
 }
 
+/** @hime5 utsushimi.inputs.input-parts */
 export interface InputParts extends VoicingParts {
   readonly draw: () => number;
   readonly params: ParamState;
@@ -78,10 +82,10 @@ export class Inputs {
   };
 
   public readonly enter = (mode: Mode): void => {
-    if (mode !== "demo" && this.#performer.performing) {
+    if (mode !== MODE.demo && this.#performer.performing) {
       this.#leaveDemo();
     }
-    if (mode === "demo") {
+    if (mode === MODE.demo) {
       this.#performer.restart();
     }
   };
@@ -98,19 +102,19 @@ export class Inputs {
     at: { readonly mode: Mode; readonly now: number },
   ): void => {
     this.#voicing.speak(time, this.#sources.lip);
-    if (at.mode === "manual") {
+    if (at.mode === MODE.manual) {
       return;
     }
-    if (at.mode === "camera") {
+    if (at.mode === MODE.camera) {
       this.#track(time);
       return;
     }
     this.#live(time, at);
-    this.#blinkEyes(time, at.mode === "demo");
+    this.#blinkEyes(time, at.mode === MODE.demo);
   };
 
   readonly #live = (time: number, at: { readonly mode: Mode; readonly now: number }): void => {
-    if (at.mode === "demo") {
+    if (at.mode === MODE.demo) {
       this.#perform(time, at.now);
       return;
     }

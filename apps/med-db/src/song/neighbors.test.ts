@@ -30,6 +30,7 @@ const TWICE = 2;
 /** @hime5 med-db.neighbors.test.once */
 const ONCE = 1;
 
+/** @hime5 med-db.song.neighbors.test.span */
 type Span = Readonly<{ start: number; end: number }>;
 
 const part = (videoId: number, position: number, songId: number): SiblingPart => ({

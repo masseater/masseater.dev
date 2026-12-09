@@ -37,6 +37,7 @@ const badCursor = failedAt("search");
 
 const brokerFailed = failedAt("credential broker");
 
+/** @hime5 twilog-mcp.search-posts.search-tools.token-broker */
 export type TokenBroker = Readonly<{ token: (site: OAuthTargetId) => Promise<SiteToken> }>;
 
 class Broker extends Context.Service<Broker, TokenBroker>()(

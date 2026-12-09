@@ -5,6 +5,7 @@ import type { Detail } from "#/benchmark/plot/index.ts";
 
 import type { LabelSpot } from "./label-placement.ts";
 
+/** @hime5 decision-bench.score-scatter-model.scatter-point */
 export type ScatterPoint = Readonly<{
   key: string;
   label: string;
@@ -18,6 +19,7 @@ export type ScatterPoint = Readonly<{
   detail: Detail;
 }>;
 
+/** @hime5 decision-bench.score-scatter-model.axis */
 export type Axis = Readonly<{
   name: string;
   upper: (dataMax: number) => number;

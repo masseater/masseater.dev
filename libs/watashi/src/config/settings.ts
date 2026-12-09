@@ -3,13 +3,22 @@ import type { ConversationSource } from "@masseater.dev/watashi-protocol";
 import { Config, String as Str } from "effect";
 import type { Option, Redacted } from "effect";
 
-/** @internal */
+/**
+ * @hime5 watashi.settings.service-token
+ * @internal
+ */
 export type ServiceToken = Readonly<{ id: string; secret: Redacted.Redacted }>;
 
-/** @internal */
+/**
+ * @hime5 watashi.settings.agent-store-type
+ * @internal
+ */
 export type AgentStore = Readonly<{ accountId: string; apiToken: Redacted.Redacted }>;
 
-/** @internal */
+/**
+ * @hime5 watashi.settings.settings-type
+ * @internal
+ */
 export type Settings = Readonly<{
   url: string;
   home: string;
@@ -60,7 +69,10 @@ const agentStore = Config.all({
   apiToken: Config.Redacted("CLOUDFLARE_API_TOKEN"),
 }).pipe(Config.option);
 
-/** @hime5 watashi.settings.settings @internal */
+/**
+ * @hime5 watashi.settings.settings
+ * @internal
+ */
 export const settings: Config.Config<Settings> = Config.all({
   url,
   home,

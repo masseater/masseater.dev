@@ -1,9 +1,12 @@
 import { Schema } from "effect";
 
-export const Platform = Schema.Literals(["nico", "youtube"]);
+/** @hime5 nimado.published.platform */
+export const Platform = Schema.Enum({ nico: "nico", youtube: "youtube" } as const);
 
+/** @hime5 nimado.published.views */
 export const Views = Schema.OptionFromNullOr(Schema.Int);
 
+/** @hime5 nimado.published.table-row */
 export const TableRow = Schema.Tuple([
   Schema.Int,
   Schema.String,
@@ -14,10 +17,13 @@ export const TableRow = Schema.Tuple([
   Views,
 ]);
 
+/** @hime5 nimado.published.table */
 export const Table = Schema.Array(TableRow);
 
+/** @hime5 nimado.published.video */
 export const Video = Schema.Struct({ id: Schema.String, views: Views });
 
+/** @hime5 nimado.published.song-detail */
 export const SongDetail = Schema.Struct({
   id: Schema.Int,
   name: Schema.String,
@@ -28,15 +34,19 @@ export const SongDetail = Schema.Struct({
   youtube: Schema.Array(Video),
 });
 
+/** @hime5 nimado.published.shard */
 export const Shard = Schema.Array(SongDetail);
 
+/** @hime5 nimado.published.day-views */
 export const DayViews = Schema.Array(Schema.Tuple([Schema.Int, Schema.Int]));
 
+/** @hime5 nimado.published.days */
 const Days = Schema.Struct({
   nico: Schema.Array(Schema.String),
   youtube: Schema.Array(Schema.String),
 });
 
+/** @hime5 nimado.published.meta */
 export const Meta = Schema.Struct({
   generatedAt: Schema.String,
   songs: Schema.Int,

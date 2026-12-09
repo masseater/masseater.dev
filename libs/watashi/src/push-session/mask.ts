@@ -8,9 +8,13 @@ import type { Detector, Finding } from "./detector.ts";
 import { applyTargets } from "./replace.ts";
 import type { Target, Targets } from "./replace.ts";
 
-/** @internal */
+/**
+ * @hime5 watashi.mask.masked
+ * @internal
+ */
 export type Masked = Readonly<{ text: string; redactions: number }>;
 
+/** @hime5 watashi.mask.pass */
 type Pass = Readonly<{ lines: readonly Line[]; redactions: number; done: boolean }>;
 
 /** @hime5 watashi.mask.max-passes */

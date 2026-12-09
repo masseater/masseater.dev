@@ -4,13 +4,10 @@ import { Array as Arr, Effect, pipe } from "effect";
 import { SCAN_LIMIT } from "#/life-record/index.server.ts";
 import { lifeRecall, routeLifeRead, writeLife } from "#/record-life/index.test.support.ts";
 
-import { resetDatabase, provided, sql } from "./d1.test.support.ts";
+import { SAMPLE_BOOK as book, resetDatabase, provided, sql } from "./d1.test.support.ts";
 
 /** @hime5 watashi-mcp.life-scan.test.writer */
 const writer = { actor: "test" };
-
-/** @hime5 watashi-mcp.life-scan.test.book */
-const book = { record: "media_item", source: "said", mediaType: "book", title: "三体" } as const;
 
 const fillers = (record: string, count: number): string => `WITH RECURSIVE numbers(n) AS (
   SELECT 1 UNION ALL SELECT n + 1 FROM numbers WHERE n < ${count}

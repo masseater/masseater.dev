@@ -29,6 +29,7 @@ const THUMB = /\/thumb\/\w\/\w\w\/(?<file>[^/]+)\/(?<width>\d+)px-[^/]+$/u;
 /** @hime5 portfolio.image-sizes-command.original */
 const ORIGINAL = /\/commons\/\w\/\w\w\/(?<file>[^/]+)$/u;
 
+/** @hime5 portfolio.image-sizes-command.wanted */
 type Wanted = Readonly<{ url: string; file: string; width: Option.Option<number> }>;
 
 const fileOf = (encoded: string): string => underscored(decodeURIComponent(encoded));

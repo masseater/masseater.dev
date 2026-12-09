@@ -2,7 +2,10 @@ import type { Component } from "@masseater.dev/entry-markdown/effect-ui";
 
 import { YouTubeLink } from "#/ui/index.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 portfolio.entry.you-tube.you-tube-props
+ * @stability experimental
+ */
 export type YouTubeProps = Readonly<{ id: string; title: string }>;
 
 /** @stability experimental */

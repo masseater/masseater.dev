@@ -8,6 +8,7 @@ import type { Viewing } from "./closeup.ts";
 import { sight, windowFor } from "./sighting.ts";
 import type { Box, Fixture, Sighting } from "./sighting.ts";
 
+/** @hime5 tactics-base.window.showing */
 export type Showing = Readonly<{
   fixture: Fixture;
   board: Board;
@@ -15,8 +16,10 @@ export type Showing = Readonly<{
   camera: Camera;
 }>;
 
+/** @hime5 tactics-base.window.frame */
 export type Frame = Readonly<{ left: number; top: number; width: number; height: number }>;
 
+/** @hime5 tactics-base.window.opening */
 export type Opening = Readonly<{
   shown: boolean;
   acts: boolean;
@@ -24,6 +27,7 @@ export type Opening = Readonly<{
   corner: Readonly<{ right: number; bottom: number }>;
 }>;
 
+/** @hime5 tactics-base.window.plan */
 type Plan = Readonly<{ showing: Showing; sighting: Sighting; pane: Box; right: boolean }>;
 
 /** @hime5 tactics-base.window.bracket */

@@ -4,6 +4,7 @@ import { Effect } from "effect";
 import { describeFailure } from "#/api/index.server.ts";
 import type { ToolFailure } from "#/api/index.ts";
 
+/** @hime5 watashi-mcp.portal.portal-settled.described */
 type Described = Readonly<{ errorTag: string; text: string }>;
 
 const failedWith =

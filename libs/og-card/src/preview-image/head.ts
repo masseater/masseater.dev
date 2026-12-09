@@ -2,8 +2,10 @@ import { Array as Arr, pipe } from "effect";
 
 import { OG_IMAGE } from "#/config/index.ts";
 
+/** @hime5 og-card.head.meta */
 export type Meta = Readonly<Record<string, string>>;
 
+/** @hime5 og-card.head.preview-image */
 export type PreviewImage = Readonly<{ siteUrl: string; alt: string }>;
 
 export const ogImageMeta = ({ siteUrl, alt }: PreviewImage): Meta[] => [
@@ -16,6 +18,7 @@ export const ogImageMeta = ({ siteUrl, alt }: PreviewImage): Meta[] => [
   { name: "twitter:image:alt", content: alt },
 ];
 
+/** @hime5 og-card.head.meta-tag */
 export type MetaTag = Readonly<{ tag: "meta"; attrs: Meta; injectTo: "head" }>;
 
 export const ogImageTags = (image: PreviewImage): MetaTag[] =>

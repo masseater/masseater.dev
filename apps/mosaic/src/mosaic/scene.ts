@@ -24,16 +24,19 @@ const DOUBLE_TAP_ZOOM = 3;
 /** @hime5 mosaic.scene.empty */
 const EMPTY = -1;
 
+/** @hime5 mosaic.scene.motion */
 export type Motion =
   | Readonly<{ status: "still" }>
   | Readonly<{ status: "flying"; start: number; from: Camera; to: Camera }>;
 
+/** @hime5 mosaic.scene.gesture */
 export type Gesture =
   | Readonly<{ status: "none" }>
   | Readonly<{ status: "press"; origin: Point; camera: Camera; at: number }>
   | Readonly<{ status: "drag"; origin: Point; camera: Camera }>
   | Readonly<{ status: "pinch"; distance: number; scale: number }>;
 
+/** @hime5 mosaic.scene.scene */
 export interface Scene {
   readonly grid: Grid;
   readonly cells: readonly number[];
@@ -49,6 +52,7 @@ export interface Scene {
   readonly reveal: number;
 }
 
+/** @hime5 mosaic.scene.step */
 export type Step = (scene: Scene) => Scene;
 
 /** @hime5 mosaic.scene.still */

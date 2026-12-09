@@ -54,6 +54,7 @@ const NONE = 0;
 /** @hime5 portal.sheet-card.column */
 const COLUMN = (WIDTH - GAP) / HALF;
 
+/** @hime5 portal.money-page.sheet-card.placed-block */
 type PlacedBlock = Readonly<{ block: SheetBlock; series: SheetSeries; y: number; height: number }>;
 
 const seriesOf = (block: SheetBlock): SheetSeries =>

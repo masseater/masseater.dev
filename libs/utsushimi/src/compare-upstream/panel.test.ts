@@ -36,6 +36,7 @@ const TASTE = 1.5;
 /** @hime5 utsushimi.panel.test.tune */
 const TUNE = 0.9;
 
+/** @hime5 utsushimi.panel.test.scenario */
 interface Scenario {
   readonly id: string;
   readonly query: string;

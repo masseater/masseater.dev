@@ -1,5 +1,6 @@
 import { Array as Arr, Option, Order, pipe } from "effect";
 
+/** @hime5 three-twelve.voice-room.voice-room */
 export type VoiceRoom = Readonly<{
   id: string;
   name: string;

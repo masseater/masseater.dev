@@ -55,6 +55,7 @@ export const readAt =
     return cubic(x, index, fraction);
   };
 
+/** @hime5 fumx-studio.dsp.sampling.resampling */
 export interface Resampling {
   readonly rate: number;
   readonly offset?: number;
@@ -74,6 +75,7 @@ export const resample =
     return y;
   };
 
+/** @hime5 fumx-studio.dsp.sampling.fades */
 export interface Fades {
   readonly fadeIn: number;
   readonly fadeOut: number;

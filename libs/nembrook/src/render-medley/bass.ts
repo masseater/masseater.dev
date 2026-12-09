@@ -39,6 +39,7 @@ const TAIL_LEN = 6;
 /** @hime5 nembrook.bass.tail-velocity */
 const TAIL_VELOCITY = 100;
 
+/** @hime5 nembrook.render-medley.bass.pulse */
 interface Pulse {
   readonly at: number;
   readonly up: number;
@@ -46,6 +47,7 @@ interface Pulse {
   readonly vel: number;
 }
 
+/** @hime5 nembrook.render-medley.bass.hit */
 interface Hit {
   readonly pitch: number;
   readonly start: number;

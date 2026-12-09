@@ -28,7 +28,10 @@ const download = (json: string, name: string): Effect.Effect<void> =>
     URL.revokeObjectURL(link.href);
   });
 
-/** @hime5 kikite.record.record-of @internal */
+/**
+ * @hime5 kikite.record.record-of
+ * @internal
+ */
 export const recordOf = Effect.gen(function* recordOf() {
   const state = yield* read(summaryAtom);
   const record: RecordedSession = {
@@ -49,5 +52,8 @@ const saveRecord = Effect.gen(function* saveRecord() {
   yield* download(json, `kikite-${DateTime.formatIso(now)}.json`);
 });
 
-/** @hime5 kikite.record.save-atom @internal */
+/**
+ * @hime5 kikite.record.save-atom
+ * @internal
+ */
 export const saveAtom = Atom.fn(() => saveRecord);

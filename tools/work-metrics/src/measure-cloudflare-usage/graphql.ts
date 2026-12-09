@@ -25,15 +25,19 @@ const QUERY = `query ($account: string!, $since: Date!, $until: Date!) {
   } }
 }`;
 
+/** @hime5 work-metrics.graphql.row */
 const Row = Schema.Struct({
   sum: Schema.Struct({ value: Schema.Finite }),
   dimensions: Schema.Struct({ key: Schema.NullOr(Schema.String) }),
 });
 
+/** @hime5 work-metrics.graphql.account-schema */
 const Account = Schema.Record(Schema.String, Schema.Array(Row));
 
+/** @hime5 work-metrics.graphql.viewer */
 const Viewer = Schema.Struct({ accounts: Schema.Array(Account) });
 
+/** @hime5 work-metrics.graphql.result */
 const Result = Schema.Struct({ data: Schema.NullOr(Schema.Struct({ viewer: Viewer })) });
 
 /** @hime5 work-metrics.graphql.account */

@@ -4,6 +4,7 @@ import { ONE, ZERO } from "#/consts.ts";
 import { Num } from "#/num.ts";
 import { Vec } from "#/vec.ts";
 
+/** @hime5 utsushimi.shift.phys-shape */
 export interface PhysShape {
   readonly type: string;
   readonly px: number;
@@ -108,6 +109,7 @@ const cloth = (shape: PhysShape, at: Vec): void => {
   );
 };
 
+/** @hime5 utsushimi.shift.jelly */
 interface Jelly {
   readonly squash: number;
   readonly scale: number;

@@ -40,6 +40,7 @@ const TWO_ENTRIES = 2;
 
 const encodeRecord = Schema.encodeEffect(Schema.fromJsonString(SessionRecord));
 const decodeRecord = Schema.decodeUnknownEffect(Schema.fromJsonString(SessionRecord));
+/** @hime5 kikite.session-routes.test.exported */
 const Exported = Schema.Array(Schema.Struct({ id: Schema.String, record: SessionRecord }));
 const decodeExport = Schema.decodeUnknownEffect(Schema.fromJsonString(Exported));
 const decodeListing = Schema.decodeUnknownEffect(

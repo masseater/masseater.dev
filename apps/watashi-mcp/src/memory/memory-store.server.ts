@@ -22,6 +22,7 @@ import { timeOut } from "#/life-record/index.ts";
 import { MemorySource } from "./memory-source.ts";
 import type { MemorySourceValue } from "./memory-source.ts";
 
+/** @hime5 watashi-mcp.memory.memory-store.reach */
 export type Reach = Readonly<{ owner: boolean; group: Option.Option<string> }>;
 
 /** @hime5 watashi-mcp.memory-store.server.owner-reach */
@@ -39,6 +40,7 @@ export const reaches =
     row.groupName === NO_GROUP ||
     Option.exists(reach.group, (group) => group === row.groupName);
 
+/** @hime5 watashi-mcp.memory.memory-store.memory-query */
 export type MemoryQuery = Readonly<{
   query: string;
   project: Option.Option<string>;
@@ -48,8 +50,10 @@ export type MemoryQuery = Readonly<{
   limit: number;
 }>;
 
+/** @hime5 watashi-mcp.memory.memory-store.found */
 export type Found = Readonly<{ total: number; rows: readonly Memory[] }>;
 
+/** @hime5 watashi-mcp.memory.memory-store.memory-key */
 export type MemoryKey = Readonly<{ project: string; name: string }>;
 
 /** @hime5 watashi-mcp.memory-store.server.candidate-limit */

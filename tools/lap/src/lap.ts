@@ -59,5 +59,8 @@ const command = Command.make(
     }).pipe(Effect.flatMap(setExitCode)),
 );
 
-/** @hime5 lap.lap.lap @internal */
+/**
+ * @hime5 lap.lap.lap
+ * @internal
+ */
 export const lap = Command.run(command, { version: "0.0.0" });

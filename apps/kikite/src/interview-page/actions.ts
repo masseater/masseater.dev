@@ -1,5 +1,6 @@
 import { Effect } from "effect";
 
+import { SpeechInput } from "#/api/index.ts";
 import { ask, nudge, summarize, wrapUp, wrapUpIfAsked } from "#/ask-question/index.ts";
 import { typing } from "#/dictate-answer/index.ts";
 import { heardFailure, heardInterim, heardSound, heardSpeech } from "#/interview/index.ts";
@@ -7,6 +8,7 @@ import { runners } from "#/runners.ts";
 
 import { assistWith } from "./assist.ts";
 
+/** @hime5 kikite.actions.actions */
 export type Actions = Readonly<{
   wrapUp: () => void;
   answer: (text: string) => void;
@@ -21,11 +23,14 @@ export type Actions = Readonly<{
 }>;
 
 const typedAnswer = Effect.fn("kikite.typedAnswer")(function* typedAnswer(text: string) {
-  yield* heardSpeech(text, "typed");
+  yield* heardSpeech(text, SpeechInput.enums.typed);
   yield* typing("");
 });
 
-/** @hime5 kikite.actions.actions-for @internal */
+/**
+ * @hime5 kikite.actions.actions-for
+ * @internal
+ */
 export const actionsFor = Effect.gen(function* actionsFor() {
   const run = yield* runners;
   const asked = Effect.andThen(ask(), wrapUpIfAsked());
@@ -48,7 +53,7 @@ export const actionsFor = Effect.gen(function* actionsFor() {
       run.events(nudge(level));
     },
     answer: (text) => {
-      run.events(heardSpeech(text, "voice"));
+      run.events(heardSpeech(text, SpeechInput.enums.voice));
     },
     typed: (text) => {
       run.events(Effect.tap(typedAnswer(text), Effect.sync(askNow)));

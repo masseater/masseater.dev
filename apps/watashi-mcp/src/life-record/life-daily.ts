@@ -11,19 +11,23 @@ import {
 import type { Aggregate } from "#/life-record/life-body.ts";
 import { AGGREGATE } from "#/life-record/life-body.ts";
 
+/** @hime5 watashi-mcp.life-record.life-daily.stat-event */
 export type StatEvent = Readonly<{
   kind: string;
   day: string;
   values: Readonly<Record<string, unknown>>;
 }>;
 
+/** @hime5 watashi-mcp.life-record.life-daily.metric-spec */
 export type MetricSpec =
   | Readonly<{ type: "metric"; metric: string }>
   | Readonly<{ type: "count"; kind: string }>
   | Readonly<{ type: "days"; target: string }>;
 
+/** @hime5 watashi-mcp.life-record.life-daily.daily */
 export type Daily = Readonly<Record<string, number>>;
 
+/** @hime5 watashi-mcp.life-record.life-daily.summary */
 export type Summary = Readonly<{
   value?: number;
   total: number;
@@ -34,6 +38,7 @@ export type Summary = Readonly<{
   daysLogged: number;
 }>;
 
+/** @hime5 watashi-mcp.life-record.life-daily.daily-input */
 export type DailyInput = Readonly<{
   spec: MetricSpec;
   aggregate: Aggregate;
@@ -53,7 +58,7 @@ const ZERO = 0;
 const PRESENT = 1;
 
 /** @hime5 watashi-mcp.life-daily.default-aggregate */
-export const DEFAULT_AGGREGATE: Aggregate = "sum";
+export const DEFAULT_AGGREGATE: Aggregate = AGGREGATE.sum;
 
 export const parseSpec = (spec: string): MetricSpec => {
   if (pipe(spec, Str.startsWith(COUNT_PREFIX))) {
@@ -90,16 +95,16 @@ const combineNonEmpty = (
   aggregate: Aggregate,
   values: Arr.NonEmptyReadonlyArray<number>,
 ): number => {
-  if (aggregate === "avg") {
+  if (aggregate === AGGREGATE.avg) {
     return Num.sumAll(values) / Arr.length(values);
   }
-  if (aggregate === "last") {
+  if (aggregate === AGGREGATE.last) {
     return Arr.lastNonEmpty(values);
   }
-  if (aggregate === "max") {
+  if (aggregate === AGGREGATE.max) {
     return Arr.max(values, Num.Order);
   }
-  if (aggregate === "min") {
+  if (aggregate === AGGREGATE.min) {
     return Arr.min(values, Num.Order);
   }
   return Num.sumAll(values);

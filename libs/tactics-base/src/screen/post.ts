@@ -9,6 +9,7 @@ import VERTEX from "#/screen/shaders/quad.vert?raw";
 import type { Lens } from "./lens.ts";
 import type { Targets } from "./targets.ts";
 
+/** @hime5 tactics-base.post.fog */
 export type Fog = Readonly<{
   near: number;
   far: number;
@@ -18,6 +19,7 @@ export type Fog = Readonly<{
   heading: Vector2;
 }>;
 
+/** @hime5 tactics-base.post.glow */
 export type Glow = Readonly<{
   dim: number;
   center: Vector3;
@@ -28,6 +30,7 @@ export type Glow = Readonly<{
   hover: Option.Option<Readonly<{ center: Vector3; reach: number }>>;
 }>;
 
+/** @hime5 tactics-base.post.outdoors */
 export type Outdoors = Readonly<{
   fog: Fog;
   clouds: boolean;
@@ -35,6 +38,7 @@ export type Outdoors = Readonly<{
   glow: Glow;
 }>;
 
+/** @hime5 tactics-base.post.look */
 export type Look = Readonly<{
   threshold: number;
   highlight: number;
@@ -103,8 +107,10 @@ export class PostValues {
   public readonly hovN = new Uniform(ON);
 }
 
+/** @hime5 tactics-base.post.post-uniforms */
 export type PostUniforms = PostValues;
 
+/** @hime5 tactics-base.post.post */
 export type Post = Readonly<{ material: ShaderMaterial; uniforms: PostUniforms }>;
 
 export const createPost = (): Post => {

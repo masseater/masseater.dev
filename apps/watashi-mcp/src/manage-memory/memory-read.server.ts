@@ -21,6 +21,7 @@ import type { Reach } from "#/memory/index.server.ts";
 import { DEFAULT_MEMORY_LIMIT } from "#/memory/index.ts";
 import type { MemoryReadValue } from "#/memory/index.ts";
 
+/** @hime5 watashi-mcp.manage-memory.memory-read.named */
 type Named = Readonly<{ project: string; name: string }>;
 
 /** @hime5 watashi-mcp.memory-read.server.history-limit */

@@ -10,8 +10,10 @@ import type { SpringShape } from "./spring.ts";
 import type { Surface, Surfaces } from "./surfaces.ts";
 import type { Hair, SwayKind } from "./sway.ts";
 
+/** @hime5 utsushimi.hair.deform */
 export type Deform = (at: Vec) => void;
 
+/** @hime5 utsushimi.hair.clock */
 export interface Clock {
   readonly frame: number;
   readonly idle: boolean;
@@ -137,6 +139,7 @@ const bangsShadow = (
   };
 };
 
+/** @hime5 utsushimi.hair.axis */
 export interface Axis {
   readonly rootX: number;
   readonly rootY: number;
@@ -181,6 +184,7 @@ const inwardOf = (group: string, reach: number): number => {
   return Num.signOf(reach);
 };
 
+/** @hime5 utsushimi.hair.bend */
 export interface Bend {
   readonly start: number;
   readonly maxAngle: number;

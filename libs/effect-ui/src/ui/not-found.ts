@@ -2,7 +2,10 @@ import type { Html } from "effect/ui/html";
 
 import type { HtmlElement } from "#/element-types.ts";
 
-/** @hime5 effect-ui.not-found.not-found @stability experimental */
+/**
+ * @hime5 effect-ui.not-found.not-found
+ * @stability experimental
+ */
 export const NOT_FOUND = "ページが見つかりません";
 
 /** @stability experimental */

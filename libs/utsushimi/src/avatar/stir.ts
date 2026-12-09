@@ -5,6 +5,7 @@ import type { Eye, EyeSide, Hair, Head, Motion, Physics, Tune, UserTaste } from 
 /** @hime5 utsushimi.stir.stir */
 const STIR = { swayNorm: 1.5, follow: 38, millis: 1000 };
 
+/** @hime5 utsushimi.stir.stir-parts */
 export interface StirParts {
   readonly head: Head;
   readonly hair: Hair;
@@ -12,6 +13,7 @@ export interface StirParts {
   readonly eyes: Readonly<Record<EyeSide, Eye>>;
 }
 
+/** @hime5 utsushimi.stir.stir-input */
 export interface StirInput {
   readonly dt: number;
   readonly time: number;

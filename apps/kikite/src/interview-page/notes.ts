@@ -1,5 +1,6 @@
 import type { Panel } from "#/interview/index.ts";
 
+/** @hime5 kikite.notes.note */
 export type Note = Readonly<{
   key: Extract<Panel, "points" | "open">;
   label: string;

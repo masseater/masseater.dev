@@ -7,8 +7,10 @@ import { fitTo } from "./fit.ts";
 import type { Fit } from "./fit.ts";
 import type { Set } from "./set.ts";
 
+/** @hime5 tactics-base.painter.crew */
 export type Crew = Readonly<{ screen: Screen; set: Set; direct: Director }>;
 
+/** @hime5 tactics-base.painter.frame */
 type Frame = Readonly<{ fit: Fit; cue: Cue }>;
 
 const expose = ({ screen, set }: Crew, { fit, cue }: Frame): void => {

@@ -19,11 +19,15 @@ const published: readonly string[] = pipe(
   Arr.flatMap((file) => Option.toArray(slugOfFile(file))),
 );
 
+/** @hime5 sloppedia.routes.article-slug */
 const ArticleSlug = Schema.String.check(
   Schema.makeFilter((slug: string) => Arr.contains(published, slug)),
 );
 
-/** @stability experimental */
+/**
+ * @hime5 sloppedia.routes.app-route
+ * @stability experimental
+ */
 export const AppRoute = Route.union({
   Main: Route.make("/"),
   Categories: Route.make("/categories"),

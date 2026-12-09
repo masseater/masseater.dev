@@ -2,8 +2,10 @@ import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 
 import { TimeOut, shownTime } from "#/model/index.ts";
 
+/** @hime5 portal.watashi.life-item.names */
 const Names = Schema.Array(Schema.String);
 
+/** @hime5 portal.watashi.life-item.life-item */
 const LifeItem = Schema.Struct({
   ref: Schema.String,
   source: Schema.String,
@@ -24,6 +26,7 @@ const LifeItem = Schema.Struct({
   tags: Schema.optionalKey(Names),
 });
 
+/** @hime5 portal.watashi.life-item.life-page */
 export const LifePage = Schema.Struct({ total: Schema.Int, items: Schema.Array(LifeItem) });
 
 export type LifeItemValue = typeof LifeItem.Type;
@@ -52,6 +55,7 @@ export const headline = (item: LifeItemValue): string =>
     Option.getOrElse(() => item.ref),
   );
 
+/** @hime5 portal.watashi.life-item.dated-item */
 export type DatedItem = Readonly<{
   key: string;
   at: NonNullable<LifeItemValue["at"]>;

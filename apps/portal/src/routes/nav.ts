@@ -17,19 +17,34 @@ import {
 import { AppRoute } from "./routes.ts";
 import type { AppRouteValue } from "./routes.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 portal.routes.nav.nav-item
+ * @stability experimental
+ */
 export type NavItem = Readonly<{ label: string; route: AppRouteValue; icon: IconNode }>;
 
-/** @stability experimental */
+/**
+ * @hime5 portal.routes.nav.nav-group
+ * @stability experimental
+ */
 export type NavGroup = Readonly<{ label: string; items: readonly NavItem[] }>;
 
-/** @hime5 portal.nav.home @stability experimental */
+/**
+ * @hime5 portal.nav.home
+ * @stability experimental
+ */
 export const HOME: NavItem = { label: "ホーム", route: AppRoute.Home({ search: {} }), icon: House };
 
-/** @hime5 portal.nav.top-group @stability experimental */
+/**
+ * @hime5 portal.nav.top-group
+ * @stability experimental
+ */
 export const TOP_GROUP: NavGroup = { label: "トップ", items: [HOME] };
 
-/** @hime5 portal.nav.nav-groups @stability experimental */
+/**
+ * @hime5 portal.nav.nav-groups
+ * @stability experimental
+ */
 export const NAV_GROUPS: readonly NavGroup[] = [
   {
     label: "watashi",
@@ -55,6 +70,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
 
 type Tag = AppRouteValue["_tag"];
 
+/** @hime5 portal.routes.nav.place */
 type Place = Readonly<{ section: Tag; detail: Option.Option<string> }>;
 
 const own = (section: Tag): Place => ({ section, detail: Option.none() });

@@ -55,6 +55,7 @@ const paintArrange = (shell: Shell, context: CanvasRenderingContext2D): void => 
   });
 };
 
+/** @hime5 daw-view.stage-canvas.roll-paint */
 interface RollPaint {
   readonly shell: Shell;
   readonly context: CanvasRenderingContext2D;
@@ -80,6 +81,7 @@ const paintRoll = ({ shell, context, time }: RollPaint): void => {
   });
 };
 
+/** @hime5 daw-view.stage-canvas.drawn */
 interface Drawn {
   readonly model: Model;
   readonly scroll: number;

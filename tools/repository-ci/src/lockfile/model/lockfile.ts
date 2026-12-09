@@ -2,6 +2,7 @@ import { refToRelative } from "@pnpm/deps.path";
 import type { LockfileObject, ProjectSnapshot, ResolvedDependencies } from "@pnpm/lockfile.types";
 import { Array as Arr, Equal, HashSet, Option, Record as Rec, pipe } from "effect";
 
+/** @hime5 repository-ci.lockfile.pinned */
 type Pinned = ResolvedDependencies | undefined;
 
 const referencesOf = (references: Pinned): readonly (readonly [string, string])[] =>

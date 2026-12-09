@@ -20,5 +20,8 @@ const begin =
       }
     });
 
-/** @hime5 utsushimi.starts.starts @internal */
+/**
+ * @hime5 utsushimi.starts.starts
+ * @internal
+ */
 export const Starts = { begin };

@@ -8,7 +8,10 @@ import { BlockInspector } from "./block-inspector.ts";
 import type { Board } from "./board.ts";
 import { JoinInspector } from "./join-inspector.ts";
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.timeline.ui.panel.shown
+ */
 export type Shown = Option.Option<HtmlElement<TimelineMessage, "section">>;
 
 const blockPanel = (board: Board, id: string): Shown =>

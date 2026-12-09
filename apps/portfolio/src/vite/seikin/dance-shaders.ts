@@ -47,8 +47,10 @@ const START = 0;
 /** @hime5 portfolio.dance-shaders.outside */
 const OUTSIDE = 0;
 
+/** @hime5 portfolio.seikin.dance-shaders.prelude */
 type Prelude = Readonly<{ header: string; body: string }>;
 
+/** @hime5 portfolio.seikin.dance-shaders.read */
 type Read = (path: string) => Promise<Uint8Array>;
 
 const inputOf = (line: string): Option.Option<string> => groupOf("name")(INPUT.exec(line));

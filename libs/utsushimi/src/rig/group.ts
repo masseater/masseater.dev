@@ -8,6 +8,7 @@ import { Geometry } from "./geometry.ts";
 import type { Head } from "./head.ts";
 import type { Surface } from "./surfaces.ts";
 
+/** @hime5 utsushimi.group.group-options */
 export interface GroupOptions {
   readonly anchorX: number;
   readonly anchorY: number;

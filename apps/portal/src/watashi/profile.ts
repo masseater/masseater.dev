@@ -1,21 +1,26 @@
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 
+/** @hime5 portal.watashi.profile.profile-line */
 const ProfileLine = Schema.Struct({ text: Schema.String, refs: Schema.Array(Schema.Int) });
 
+/** @hime5 portal.watashi.profile.profile-topic */
 const ProfileTopic = Schema.Struct({ title: Schema.String, lines: Schema.Array(ProfileLine) });
 
+/** @hime5 portal.watashi.profile.profile-section */
 const ProfileSection = Schema.Struct({
   title: Schema.String,
   lines: Schema.Array(ProfileLine),
   topics: ProfileTopic.pipe(Schema.Array, Schema.optionalKey),
 });
 
+/** @hime5 portal.watashi.profile.profile */
 export const Profile = Schema.Struct({
   builtAt: Schema.String,
   sections: Schema.Array(ProfileSection),
   sectionsJa: Schema.Array(ProfileSection),
 });
 
+/** @hime5 portal.watashi.profile.profile-search */
 export const ProfileSearch = Schema.Struct({
   lang: Schema.optional(Schema.Literal("ja")),
   scope: Schema.optional(Schema.String),

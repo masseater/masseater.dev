@@ -85,6 +85,7 @@ const GAPS = Schema.isBetween({ minimum: MIN_GAP, maximum: MAX_GAP });
 /** @hime5 rpp-kit.tempo.test.bpms */
 const BPMS = Schema.isBetween({ minimum: MIN_BPM, maximum: MAX_BPM });
 
+/** @hime5 rpp-kit.tempo.test.tempo-points */
 const TempoPoints = Schema.NonEmptyArray(
   Schema.Struct({
     gap: Schema.Int.check(GAPS),

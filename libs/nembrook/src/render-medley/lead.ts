@@ -23,6 +23,7 @@ const LONG_GATE = 0.35;
 /** @hime5 nembrook.lead.short-gate */
 const SHORT_GATE = 0.2;
 
+/** @hime5 nembrook.render-medley.lead.placed */
 export interface Placed extends Span {
   readonly section: number;
 }

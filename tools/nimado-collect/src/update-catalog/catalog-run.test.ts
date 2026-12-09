@@ -70,6 +70,7 @@ const ADDED_ID = 9;
 
 type Pages<Item> = Readonly<Record<string, readonly Item[]>>;
 
+/** @hime5 nimado-collect.catalog-run.test.saved */
 type Saved = Readonly<{ songs: number; next: Option.Option<number>; since: string }>;
 
 const songOf = (id: number): CatalogSongValue => ({

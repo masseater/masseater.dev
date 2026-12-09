@@ -36,7 +36,10 @@ export type TabHandlers<Msg> = Readonly<{
 /** @stability experimental */
 export type TabInput<Msg> = Readonly<{ html: Html.H<Msg>; tab: SourceTabValue }> & TabHandlers<Msg>;
 
-/** @stability experimental */
+/**
+ * @hime5 rpp-kit-demo.source-panel.focus-tab
+ * @stability experimental
+ */
 export type FocusTab = Command.Mapped<
   Command.Issued<HtmlCommand.Found, never, HtmlCommand.Found, "Effect">,
   Component.Noop

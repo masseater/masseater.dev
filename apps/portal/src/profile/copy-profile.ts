@@ -12,7 +12,10 @@ const SHOWN_SECONDS = 2;
 /** @hime5 portal.copy-profile.shown */
 const SHOWN = Duration.seconds(SHOWN_SECONDS);
 
-/** @hime5 portal.copy-profile.copy-profile @stability experimental */
+/**
+ * @hime5 portal.copy-profile.copy-profile
+ * @stability experimental
+ */
 export const CopyProfile = Command.make(
   "CopyProfile",
   { args: { markdown: Schema.String } },
@@ -28,7 +31,10 @@ export const CopyProfile = Command.make(
     ),
 );
 
-/** @hime5 portal.copy-profile.wait-before-clear @stability experimental */
+/**
+ * @hime5 portal.copy-profile.wait-before-clear
+ * @stability experimental
+ */
 export const WaitBeforeClear = Command.make(
   "WaitBeforeClear",
   { args: { turn: Schema.Int } },

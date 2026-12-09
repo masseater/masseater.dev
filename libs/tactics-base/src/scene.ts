@@ -20,8 +20,10 @@ import { layoutOf } from "./cast.ts";
 import type { Member, Post, Stage } from "./cast.ts";
 import { people } from "./people.ts";
 
+/** @hime5 tactics-base.scene.pulse */
 export type Pulse = Readonly<{ time: number; tick: number }>;
 
+/** @hime5 tactics-base.scene.world */
 export type World = Readonly<{
   scene: Scene;
   terrain: Terrain;
@@ -48,6 +50,7 @@ const waveFlag = (members: readonly Member[], time: number, still: boolean): voi
   }
 };
 
+/** @hime5 tactics-base.scene.dressing */
 type Dressing = Pick<World, "ground" | "props"> & Readonly<{ step: (pulse: Pulse) => void }>;
 
 const dress = (scene: Scene, stage: Stage): Dressing => {

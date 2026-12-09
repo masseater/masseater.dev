@@ -22,7 +22,10 @@ const titled = (title: string) => (): Readonly<{ title: string; description: str
   description: OWNER,
 });
 
-/** @hime5 watashi-mcp.app.app @stability experimental */
+/**
+ * @hime5 watashi-mcp.app.app
+ * @stability experimental
+ */
 export const app = pages(AppRoute, {
   pages: {
     Home: page(HomePage, { head: titled(SITE_NAME) }),

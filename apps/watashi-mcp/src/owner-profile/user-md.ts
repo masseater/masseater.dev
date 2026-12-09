@@ -1,10 +1,13 @@
 import { groupOf } from "@r_masseater/node-repo/text";
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 
+/** @hime5 watashi-mcp.owner-profile.user-md.profile-line */
 export type ProfileLine = Readonly<{ text: string; refs: readonly number[] }>;
 
+/** @hime5 watashi-mcp.owner-profile.user-md.profile-topic */
 export type ProfileTopic = Readonly<{ title: string; lines: readonly ProfileLine[] }>;
 
+/** @hime5 watashi-mcp.owner-profile.user-md.profile-section */
 export type ProfileSection = Readonly<{
   title: string;
   lines: readonly ProfileLine[];

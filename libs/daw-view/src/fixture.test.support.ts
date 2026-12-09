@@ -232,6 +232,7 @@ const mixed =
     return mix;
   };
 
+/** @hime5 daw-view.fixture */
 export interface Fixture {
   readonly song: Song;
   readonly heard: () => Samples;

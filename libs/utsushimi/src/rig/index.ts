@@ -6,7 +6,7 @@ export { FaceGroups } from "./face-groups.ts";
 export { Geometry } from "./geometry.ts";
 export { HEAD, makeHead, restBody, restPose } from "./head.ts";
 export { KeyEye } from "./key-eye.ts";
-export { EYE_SIDES, EyeSides, KeyEyeBuild } from "./key-eye-build.ts";
+export { EYE_SIDE, EYE_SIDES, EyeSides, KeyEyeBuild } from "./key-eye-build.ts";
 export { KeyMouth, KeyMouths, shapeModOf } from "./key-mouth.ts";
 export type { ShapeMod } from "./mouth-shape.ts";
 export { Physics } from "./physics.ts";

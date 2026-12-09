@@ -24,6 +24,7 @@ export const KIND_NAMES = {
   modulate: "転調する",
 } as const;
 
+/** @hime5 nembrook.timeline.model.seams.crossing */
 export interface Crossing {
   readonly seam: Seam;
   readonly out: Song;
@@ -52,7 +53,10 @@ export const memoOf = ({
   return note.memo;
 };
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.timeline.model.seams.note-step
+ */
 export interface NoteStep {
   readonly queries: { readonly work: AsyncResult.AsyncResult<Work> };
   readonly model: Pick<TimelineModel, "memo" | "memoFor">;

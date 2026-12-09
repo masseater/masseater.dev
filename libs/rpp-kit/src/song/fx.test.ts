@@ -14,6 +14,7 @@ const SECOND = 1;
 /** @hime5 rpp-kit.fx.test.third */
 const THIRD = 2;
 
+/** @hime5 rpp-kit.fx.test.picked */
 type Picked = readonly FxParam[];
 
 /** @hime5 rpp-kit.fx.test.perf */

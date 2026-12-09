@@ -6,6 +6,7 @@ import type { Bus, Ledger } from "#/studio/index.ts";
 import type { Timing } from "./placements.ts";
 import type { Rack } from "./rack.ts";
 
+/** @hime5 fumx-studio.render-song.context.session */
 export interface Session {
   readonly samples: Samples;
   readonly plugins: Plugins;
@@ -14,6 +15,7 @@ export interface Session {
   readonly parts: Option.Option<PartRunner>;
 }
 
+/** @hime5 fumx-studio.render-song.context */
 export interface Context extends Rack, Timing {
   readonly session: Session;
   readonly buses: ReadonlyMap<string, Bus>;

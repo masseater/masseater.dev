@@ -61,6 +61,7 @@ const FILL_STEPS = 32;
 /** @hime5 nembrook.runs.fill-top */
 const FILL_TOP = 7;
 
+/** @hime5 nembrook.render-medley.runs.run-context */
 export interface RunContext {
   readonly harmony: Harmony;
   readonly sections: readonly Section[];

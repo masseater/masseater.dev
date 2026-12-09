@@ -11,6 +11,7 @@ import type { Senses } from "./senses.ts";
 /** @hime5 utsushimi.loop.loop */
 const LOOP = { rate: 60, millis: 1000, hold: 1e-6, minDt: 0.001, maxDt: 0.1, first: 1, span: 2 };
 
+/** @hime5 utsushimi.loop.loop-parts */
 export interface LoopParts {
   readonly director: Director;
   readonly puppet: Puppet;

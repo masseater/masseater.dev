@@ -2,19 +2,31 @@ import { Array as Arr, Function as Fn, Option, Predicate, Record as Rec, pipe } 
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 entry-markdown.draw-markdown.jsx-runtime.drawn
+ */
 export type Drawn = <Msg>(html: Html.H<Msg>) => View.Children<Msg, never>;
 
 /** @stability experimental */
 export type Component<Input> = (props: Input) => Drawn;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 entry-markdown.draw-markdown.jsx-runtime.child
+ */
 export type Child = Drawn | string | number | boolean | null | undefined | readonly Child[];
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 entry-markdown.draw-markdown.jsx-runtime.element-props
+ */
 export type ElementProps = Readonly<Record<string, unknown>> & Readonly<{ children?: Child }>;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 entry-markdown.draw-markdown.jsx-runtime.type
+ */
 export type Type = string | typeof Fragment | Component<ElementProps>;
 
 /** @hime5 entry-markdown.jsx-runtime.data-first-arity */
@@ -71,7 +83,10 @@ export const drawChildren =
     return Option.toArray(textOf(child));
   };
 
-/** @hime5 entry-markdown.jsx-runtime.fragment @stability experimental */
+/**
+ * @hime5 entry-markdown.jsx-runtime.fragment
+ * @stability experimental
+ */
 export const Fragment: unique symbol = Symbol.for("@masseater.dev/entry-markdown/Fragment");
 
 const element =
@@ -100,7 +115,10 @@ export const jsx: {
 /** @stability experimental */
 export const jsxs = jsx;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 entry-markdown.draw-markdown.jsx-runtime.markdown-module
+ */
 export type MarkdownModule = Readonly<{
   default: (props: Readonly<{ components: Readonly<Record<string, Component<never>>> }>) => Drawn;
   tableOfContents?: unknown;

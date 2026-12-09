@@ -4,7 +4,10 @@ import { Schema } from "effect";
 import { PortalFailed } from "#/api/index.ts";
 import { FRESH } from "#/config/index.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 portal.credential.read-agent-token.agent-token
+ * @stability experimental
+ */
 export const AgentToken = Schema.Struct({ clientId: Schema.String, clientSecret: Schema.String });
 
 /** @stability experimental */

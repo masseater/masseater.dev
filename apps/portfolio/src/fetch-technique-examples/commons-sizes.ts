@@ -3,7 +3,10 @@ import { Option, pipe } from "effect";
 import { commonsInfos } from "./wikimedia.ts";
 import type { ImageInfoValue } from "./wikimedia.ts";
 
-/** @internal */
+/**
+ * @hime5 portfolio.fetch-technique-examples.commons-sizes.size
+ * @internal
+ */
 export type Size = Readonly<{ width: number; height: number }>;
 
 const sizeOfInfo = (info: ImageInfoValue): Option.Option<Size> =>

@@ -3,6 +3,7 @@ import { Num } from "#/num.ts";
 
 import type { Swing } from "./script.ts";
 
+/** @hime5 utsushimi.gestures.motion */
 export interface Motion {
   readonly yaw: number;
   readonly pitch: number;

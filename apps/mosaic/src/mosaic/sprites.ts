@@ -19,6 +19,7 @@ const OVERVIEW = 0;
 /** @hime5 mosaic.sprites.best-variant */
 const BEST_VARIANT = 0;
 
+/** @hime5 mosaic.sprites.block-at */
 export interface BlockAt {
   readonly sheet: number;
   readonly column: number;
@@ -26,21 +27,25 @@ export interface BlockAt {
   readonly request: boolean;
 }
 
+/** @hime5 mosaic.sprites.sheets */
 export interface Sheets {
   readonly levels: readonly Level[];
   readonly block: (at: BlockAt) => Option.Option<HTMLImageElement>;
 }
 
+/** @hime5 mosaic.sprites.sprites */
 export interface Sprites extends Sheets {
   readonly ready: Effect.Effect<void>;
   readonly levelFor: (devicePixels: number) => number;
 }
 
+/** @hime5 mosaic.sprites.sprite-source */
 export interface SpriteSource {
   readonly visit: Visit;
   readonly onLoad: () => void;
 }
 
+/** @hime5 mosaic.sprites.block */
 interface Block {
   readonly image: HTMLImageElement;
   readonly start: () => void;

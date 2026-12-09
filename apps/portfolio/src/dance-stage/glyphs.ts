@@ -23,8 +23,10 @@ const LEFT = 0;
 /** @hime5 portfolio.glyphs.cell */
 const CELL = ROW_HEIGHT;
 
+/** @hime5 portfolio.dance-stage.glyphs.glyphs */
 export type Glyphs = Readonly<{ canvas: HTMLCanvasElement; widths: readonly number[] }>;
 
+/** @hime5 portfolio.dance-stage.glyphs.row-input */
 type RowInput = Readonly<{ context: CanvasRenderingContext2D; row: TextRow; middle: number }>;
 
 const drawRow: Fn<RowInput, number> = ({ context, row, middle }) => {

@@ -40,29 +40,38 @@ import { sideRoute } from "./side-routes.ts";
 /** @hime5 repositories.credential-broker.token-lifetime */
 const TOKEN_LIFETIME = { hours: 1 } as const;
 
+/** @hime5 repositories.credential-broker.permission-groups */
 const PermissionGroups = Schema.Struct({ id: Schema.String }).pipe(Schema.Array, Schema.mutable);
 
+/** @hime5 repositories.credential-broker.policy */
 const Policy = Schema.Struct({
   effect: Schema.Literal("allow"),
   permissionGroups: PermissionGroups,
   resources: Schema.Record(Schema.String, Schema.String),
 });
 
+/** @hime5 repositories.credential-broker.policies */
 const Policies = Policy.pipe(Schema.Array, Schema.mutable);
 
+/** @hime5 repositories.credential-broker.permissions */
 const Permissions = Schema.Record(Schema.String, Schema.String);
 
+/** @hime5 repositories.credential-broker.repository-names */
 const RepositoryNames = Schema.String.pipe(Schema.Array, Schema.mutable);
 
+/** @hime5 repositories.credential-broker.git-hub-grant */
 const GitHubGrant = Schema.Struct({
   permissions: Permissions,
   repositories: Schema.optionalKey(RepositoryNames),
 });
 
+/** @hime5 repositories.credential-broker.profiles */
 const Profiles = Schema.fromJsonString(Schema.Record(Schema.String, Policies));
 
+/** @hime5 repositories.credential-broker.string-list */
 const StringList = Schema.Array(Schema.String);
 
+/** @hime5 repositories.credential-broker.grants */
 const Grants = Schema.fromJsonString(
   Schema.Struct({
     repositories: Schema.Record(Schema.String, Schema.String),
@@ -85,13 +94,16 @@ const toTokenTime = flow(
 /** @hime5 repositories.credential-broker.expiry */
 const expiry: Effect.Effect<string> = DateTime.now.pipe(Effect.map(toTokenTime));
 
+/** @hime5 repositories.credential-broker.broker-context */
 type BrokerContext = CloudflareOpContext;
 
+/** @hime5 repositories.credential-broker.issue-error */
 type IssueError = CreateTokenError | GitHubAppFailed | Schema.SchemaError | TokenValueMissing;
 
 const isListed = (claims: typeof Claims.Type, listed: readonly string[]): boolean =>
   Arr.some(grantKeys(claims), (key) => Arr.contains(listed, key));
 
+/** @hime5 repositories.credential-broker.workflow-grants */
 const WorkflowGrants = Schema.fromJsonString(Schema.Record(Schema.String, Permissions));
 
 const decodeGrants = (

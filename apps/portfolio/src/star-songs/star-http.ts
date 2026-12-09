@@ -7,10 +7,16 @@ import type { Category } from "#/entry/index.ts";
 
 import { StarsUnavailable } from "./stars-unavailable.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 portfolio.star-songs.star-http.star-target
+ * @stability experimental
+ */
 export type StarTarget = Readonly<{ category: Category; slug: string }>;
 
-/** @hime5 portfolio.star-http.star-target-fields @stability experimental */
+/**
+ * @hime5 portfolio.star-http.star-target-fields
+ * @stability experimental
+ */
 export const StarTargetFields = { category: CategorySchema, slug: Schema.String };
 
 const urlOf = (path: string): string => `${globalThis.location.origin}${site.starsApiPath}/${path}`;

@@ -2,12 +2,14 @@ import { Array as Arr, HashSet, Option, Record as Rec, pipe } from "effect";
 
 import type { CatalogFiles } from "./files.ts";
 
+/** @hime5 med-db.problems.ids */
 type Ids = HashSet.HashSet<number>;
 
 type Video = CatalogFiles["videos"][number];
 
 type Part = NonNullable<Video["parts"]>[number];
 
+/** @hime5 med-db.problems.known */
 interface Known {
   readonly videos: Ids;
   readonly songs: Ids;

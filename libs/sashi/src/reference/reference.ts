@@ -35,32 +35,39 @@ export const kindLabels = {
   concept: "概念・用語",
 } as const satisfies Readonly<Record<Kind, string>>;
 
+/** @hime5 sashi.reference.slug-schema */
 const Slug = Schema.String.check(Schema.isPattern(SLUG)).annotate({
   description:
     "The reference's English name in kebab-case. An existing slug is rewritten, so reuse it to edit",
 });
 
+/** @hime5 sashi.reference.title-schema */
 const Title = Schema.NonEmptyString.check(Schema.isMaxLength(MAX_TITLE)).annotate({
   description: "The work, page or term as it is called",
 });
 
+/** @hime5 sashi.reference.url-schema */
 const Url = Schema.String.check(Schema.isPattern(WEB_URL)).annotate({
   description: "Link to the work. Leave out for a concept",
 });
 
+/** @hime5 sashi.reference.image-schema */
 const Image = Schema.String.check(Schema.isPattern(IMAGE_URL)).annotate({
   description:
     "Address of the work's preview image, such as its og:image. Shown as the thumbnail by linking to the original, never copied",
 });
 
+/** @hime5 sashi.reference.at-schema */
 const At = Schema.NonEmptyString.annotate({
   description: "The part that matters in a video or song, such as 1:02-1:14",
 });
 
+/** @hime5 sashi.reference.note-schema */
 const Note = Schema.NonEmptyString.check(Schema.isMaxLength(MAX_NOTE)).annotate({
   description: "Why the owner points at it, in the owner's own words",
 });
 
+/** @hime5 sashi.reference.fields-schema */
 export const ReferenceFields = Schema.Struct({
   title: Title,
   kind: KindSchema,
@@ -70,8 +77,10 @@ export const ReferenceFields = Schema.Struct({
   note: Note,
 });
 
+/** @hime5 sashi.reference.input-schema */
 export const ReferenceInput = Schema.Struct({ slug: Slug, ...ReferenceFields.fields });
 
+/** @hime5 sashi.reference.schema */
 export const ReferenceSchema = Schema.Struct({
   ...ReferenceInput.fields,
   date: Schema.String.check(Schema.isPattern(DATE)),

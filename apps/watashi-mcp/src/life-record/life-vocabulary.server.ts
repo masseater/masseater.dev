@@ -22,17 +22,19 @@ import type { LifeEntry } from "./life-store.server.ts";
 import { insertRecord } from "./life-writer.server.ts";
 import type { Writer } from "./life-writer.server.ts";
 
+/** @hime5 watashi-mcp.life-record.life-vocabulary.notice */
 export type Notice = Readonly<{ type: string; ref: string } & Record<string, unknown>>;
 
-/** @hime5 watashi-mcp.life-vocabulary.server.definitions */
 const DEFINITIONS = [LIFE_RECORD.eventKind, LIFE_RECORD.metricDefinition] as const;
 
 type Definition = (typeof DEFINITIONS)[number];
 
+/** @hime5 watashi-mcp.life-record.life-vocabulary.values-check */
 export type ValuesCheck = (
   checked: Readonly<{ record: LifeRecordName; body: Body }>,
 ) => Effect.Effect<void, InvalidRecord | StorageFailed, Database>;
 
+/** @hime5 watashi-mcp.life-record.life-vocabulary.similar */
 type Similar = Readonly<{ name: string; description: string }>;
 
 /** @hime5 watashi-mcp.life-vocabulary.server.max-distance */

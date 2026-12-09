@@ -1,31 +1,29 @@
 import { Array as Arr, Option, Record as Rec, String as Str, pipe } from "effect";
 
-import { GOAL_PERIODS } from "#/life-record/life-body.ts";
+import { BUCKETS, GOAL_PERIOD, LIFE_BUCKET } from "#/life-record/life-body.ts";
 import type { Aggregate } from "#/life-record/life-body.ts";
 
 import { monthOf, weekStartOf } from "./life-calendar.ts";
 import { aggregateFor, dailyOf, summarize } from "./life-daily.ts";
 import type { Daily, MetricSpec, StatEvent, Summary } from "./life-daily.ts";
 
-/** @hime5 watashi-mcp.life-groups.buckets-by-name */
-export const LIFE_BUCKET = {
-  none: "none",
-} as const;
-
-/** @hime5 watashi-mcp.life-groups.buckets */
-export const BUCKETS = [...GOAL_PERIODS, LIFE_BUCKET.none] as const;
+export { BUCKETS, LIFE_BUCKET };
 
 export type Bucket = (typeof BUCKETS)[number];
 
+/** @hime5 watashi-mcp.life-record.life-groups.stats-data */
 export type StatsData = Readonly<{
   events: readonly StatEvent[];
   aggregates: Readonly<Record<string, Aggregate>>;
 }>;
 
+/** @hime5 watashi-mcp.life-record.life-groups.bucket-value */
 export type BucketValue = Readonly<{ bucket: string; value?: number; daysLogged: number }>;
 
+/** @hime5 watashi-mcp.life-record.life-groups.group-value */
 type GroupValue = Readonly<{ group: string }> & Summary;
 
+/** @hime5 watashi-mcp.life-record.life-groups.measured */
 export type Measured = Readonly<{
   spec: MetricSpec;
   aggregate: Aggregate;
@@ -33,6 +31,7 @@ export type Measured = Readonly<{
   daily: Daily;
 }>;
 
+/** @hime5 watashi-mcp.life-record.life-groups.day-group */
 type DayGroup = readonly [string, readonly string[]];
 
 export const dailyFor =
@@ -48,10 +47,10 @@ export const optional =
 const bucketKey =
   (bucket: Bucket) =>
   (day: string): string => {
-    if (bucket === "week") {
+    if (bucket === GOAL_PERIOD.week) {
       return weekStartOf(day);
     }
-    if (bucket === "month") {
+    if (bucket === GOAL_PERIOD.month) {
       return monthOf(day);
     }
     return day;
@@ -70,6 +69,7 @@ const compactBucket = (group: GroupValue): BucketValue => ({
   daysLogged: group.daysLogged,
 });
 
+/** @hime5 watashi-mcp.life-record.life-groups.scope */
 export type Scope = Readonly<{ measured: Measured; days: readonly string[] }>;
 
 export const bucketsOf =

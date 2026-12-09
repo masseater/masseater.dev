@@ -8,6 +8,7 @@ import type { Survey } from "./survey.ts";
 import { GROUND, SEA } from "./tile.ts";
 import type { District, TileKind } from "./tile.ts";
 
+/** @hime5 tactics-base.lot.lot */
 export type Lot = Readonly<{
   kind: TileKind;
   level: number;
@@ -17,6 +18,7 @@ export type Lot = Readonly<{
   jitter: number;
 }>;
 
+/** @hime5 tactics-base.lot.rule */
 export type Rule = (survey: Survey) => Option.Option<Lot>;
 
 /** @hime5 tactics-base.lot.plain */

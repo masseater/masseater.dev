@@ -30,6 +30,7 @@ const DEFAULT_BRANCH = "refs/heads/main";
 
 const jwks = createRemoteJWKSet(new URL(`${ISSUER}/.well-known/jwks`));
 
+/** @hime5 repositories.github-oidc.claims */
 export const Claims = Schema.Struct({
   repository_owner: Schema.String,
   repository_owner_id: Schema.String,
@@ -126,6 +127,7 @@ export const workflowGrant =
       Option.map((permissions) => ({ permissions, repositories: [repositoryName(claims)] })),
     );
 
+/** @hime5 repositories.github-oidc.git-hub-grant-table */
 export interface GitHubGrantTable {
   readonly github: Readonly<Record<string, GitHubGrant>>;
   readonly workflows: Readonly<Record<string, Readonly<Record<string, string>>>>;

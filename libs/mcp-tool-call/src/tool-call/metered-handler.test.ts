@@ -35,6 +35,7 @@ const measured = (resultCount: number): readonly unknown[] => [
   resultCount,
 ];
 
+/** @hime5 mcp-tool-call.tool-call.metered-handler.input */
 const Input = Schema.Struct({
   key: Schema.NonEmptyString,
   project: Schema.optional(Schema.String),
@@ -70,6 +71,7 @@ const mcpRequest = (body: string): Request =>
     body,
   });
 
+/** @hime5 mcp-tool-call.tool-call.metered-handler.called */
 type Called = Readonly<{ text: string; points: readonly AnalyticsEngineDataPoint[] }>;
 
 const pointsOf = (args: Readonly<Record<string, unknown>>): Effect.Effect<Called> =>

@@ -9,22 +9,26 @@ const ONE = 1;
 /** @hime5 fumx-studio.tape.stereo */
 const STEREO = 2;
 
+/** @hime5 fumx-studio.live.tape.block */
 export interface Block {
   readonly channels: number;
   readonly scale: number;
   readonly data: ArrayLike<number>;
 }
 
+/** @hime5 fumx-studio.live.tape.blocks */
 export interface Blocks {
   readonly frames: number;
   readonly block: (index: number) => readonly Block[];
 }
 
+/** @hime5 fumx-studio.live.tape.ramps */
 export interface Ramps {
   readonly left: Float32Array;
   readonly right: Float32Array;
 }
 
+/** @hime5 fumx-studio.live.tape.span */
 interface Span {
   readonly from: number;
   readonly to: number;
@@ -53,6 +57,7 @@ const spanAdded =
     }
   };
 
+/** @hime5 fumx-studio.live.tape.reading */
 export interface Reading {
   readonly tape: Blocks;
   readonly track: number;

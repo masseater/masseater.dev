@@ -14,6 +14,7 @@ import type { TraitOrigin } from "#/db/index.ts";
 
 import type { BatchSource } from "./trait-state.ts";
 
+/** @hime5 watashi-mcp.trait.trait-batch.collected */
 export type Collected = Readonly<{
   origin: TraitOrigin;
   batch: readonly BatchSource[];
@@ -38,8 +39,10 @@ export const settledBefore: Effect.Effect<string> = DateTime.now.pipe(
   Effect.map(DateTime.formatIso),
 );
 
+/** @hime5 watashi-mcp.trait.trait-batch.row-position */
 const RowPosition = Schema.Struct({ at: Schema.String, id: Schema.Int });
 
+/** @hime5 watashi-mcp.trait.trait-batch.chunk-position */
 const ChunkPosition = Schema.Struct({
   at: Schema.String,
   sessionId: Schema.String,
@@ -57,8 +60,10 @@ const ROW_START: RowPositionValue = { at: "", id: 0 };
 /** @hime5 watashi-mcp.trait-batch.chunk-start */
 const CHUNK_START: ChunkPositionValue = { at: "", sessionId: "", file: "", start: -1 };
 
+/** @hime5 watashi-mcp.trait.trait-batch.row-json */
 const RowJson = Schema.fromJsonString(RowPosition);
 
+/** @hime5 watashi-mcp.trait.trait-batch.chunk-json */
 const ChunkJson = Schema.fromJsonString(ChunkPosition);
 
 export const rowPositionFrom = (stored: Option.Option<string>): RowPositionValue =>

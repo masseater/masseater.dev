@@ -18,11 +18,13 @@ const UNSHADED = "";
 
 export type RecordingSession = Omit<RenderSession, "signal">;
 
+/** @hime5 fumx-studio.recording */
 export interface Recording {
   readonly structure: Structure;
   readonly render: (session: RecordingSession) => Effect.Effect<Rendered, Unplayable, Scope.Scope>;
 }
 
+/** @hime5 fumx-studio.recording.studio */
 export interface Studio {
   readonly song: Song;
   readonly worklet: string;

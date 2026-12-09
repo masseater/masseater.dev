@@ -10,6 +10,7 @@ import { requestedNames } from "#/manage-repositories/index.ts";
 /** @hime5 repositories.put-secret-command.invalid */
 const INVALID = "SEALED holds an entry that is not repo:key_id:base64 from the secret-keys task";
 
+/** @hime5 repositories.put-secret-command.sealed */
 const Sealed = Schema.Tuple([
   Schema.String.check(Schema.isPattern(/^[A-Za-z0-9._-]+$/u)),
   Schema.String.check(Schema.isPattern(/^[0-9]+$/u)),

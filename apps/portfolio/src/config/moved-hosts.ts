@@ -8,6 +8,7 @@ const MOVED_STATUS = 301;
 /** @hime5 portfolio.moved-hosts.trailing-slash */
 const TRAILING_SLASH = /\/$/u;
 
+/** @hime5 portfolio.config.moved-hosts.moved-host */
 export type MovedHost = Readonly<{ id: string; host: string; target: string }>;
 
 /** @hime5 portfolio.moved-hosts.path-only-targets */

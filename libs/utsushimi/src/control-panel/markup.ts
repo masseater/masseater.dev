@@ -161,6 +161,7 @@ const foot = (): readonly HTMLElement[] => [
   el("div", { id: "obsmsg", className: "hint" }),
 ];
 
+/** @hime5 utsushimi.markup.markup */
 export interface Markup {
   readonly camera: HTMLVideoElement;
   readonly panel: HTMLElement;

@@ -5,6 +5,7 @@ import { postForm } from "#/api/index.ts";
 import type { JsonError } from "#/errors.ts";
 import type { HttpServices as Services } from "#/services.ts";
 
+/** @hime5 watashi.credentials.credentials-shape */
 const CredentialsShape = Schema.Struct({
   tokenEndpoint: Schema.String,
   clientId: Schema.String,
@@ -17,13 +18,17 @@ const CredentialsShape = Schema.Struct({
 /** @internal */
 export type OAuthCredentials = typeof CredentialsShape.Type;
 
+/** @hime5 watashi.credentials.credentials-file */
 const CredentialsFile = Schema.fromJsonString(CredentialsShape);
 
 const decodeCredentials = Schema.decodeUnknownOption(CredentialsFile);
 
 const encodeCredentials = Schema.encodeEffect(CredentialsFile);
 
-/** @internal */
+/**
+ * @hime5 watashi.credentials.token-shape
+ * @internal
+ */
 export const TokenShape = Schema.Struct({
   access_token: Schema.String,
   refresh_token: Schema.optionalKey(Schema.String),
@@ -33,7 +38,10 @@ export const TokenShape = Schema.Struct({
 /** @internal */
 export type TokenResponse = typeof TokenShape.Type;
 
-/** @internal */
+/**
+ * @hime5 watashi.credentials.credentials-error
+ * @internal
+ */
 export type CredentialsError = JsonError | PlatformError.PlatformError;
 
 /** @hime5 watashi.credentials.refresh-margin-millis */
@@ -119,6 +127,7 @@ const isFresh =
 const accessOf = (credentials: OAuthCredentials): Redacted.Redacted =>
   Redacted.make(credentials.accessToken);
 
+/** @hime5 watashi.credentials.refresh */
 type Refresh = Readonly<{
   home: string;
   credentials: OAuthCredentials;

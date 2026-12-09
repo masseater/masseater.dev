@@ -4,19 +4,31 @@ import { HtmlHead } from "effect/ui/html";
 
 import { site } from "#/config/index.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 portfolio.seo.json-ld
+ * @stability experimental
+ */
 export type JsonLd = Readonly<Record<string, unknown>>;
 
-/** @stability experimental */
+/**
+ * @hime5 portfolio.seo.page-head
+ * @stability experimental
+ */
 export type PageHead = readonly HtmlHead.Entry[];
 
-/** @stability experimental */
+/**
+ * @hime5 portfolio.seo.image
+ * @stability experimental
+ */
 export type Image = Readonly<{ path: string; alt: string }>;
 
 /** @stability experimental */
 export const absoluteUrl = (path: string): string => new URL(path, site.url).href;
 
-/** @hime5 portfolio.seo.default-image @stability experimental */
+/**
+ * @hime5 portfolio.seo.default-image
+ * @stability experimental
+ */
 export const defaultImage: Image = { path: site.ogImage.path, alt: site.name };
 
 /** @stability experimental */
@@ -74,8 +86,14 @@ export const seo = ({
 /** @stability experimental */
 export const pageTitle = (title: string): string => `${title} | ${site.name}`;
 
-/** @hime5 portfolio.seo.not-found-head @stability experimental */
+/**
+ * @hime5 portfolio.seo.not-found-head
+ * @stability experimental
+ */
 export const notFoundHead: PageHead = [Head.title(pageTitle("Not Found"))];
 
-/** @hime5 portfolio.seo.author @stability experimental */
+/**
+ * @hime5 portfolio.seo.author
+ * @stability experimental
+ */
 export const author: JsonLd = { "@type": "Person", name: site.name, url: site.url };

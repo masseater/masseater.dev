@@ -23,7 +23,7 @@ export type {
   RecordedEntry,
   RecordedProgress,
 } from "./protocol.ts";
-export { SessionRecord } from "./protocol.ts";
+export { QuestionRating, SessionRecord, SpeechInput } from "./protocol.ts";
 export type { RecordedSession } from "./protocol.ts";
 export { ResearchAsk } from "./protocol.ts";
 export { SessionListing } from "./protocol.ts";

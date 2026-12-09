@@ -6,6 +6,7 @@ import { fails, randomKey } from "#/api/index.test.support.ts";
 import { issueKinds, selectKinds } from "./credential-kinds.ts";
 import type { Issued } from "./credential-kinds.ts";
 
+/** @hime5 repositories.credential-kinds.test.issuer */
 type Issuer = Effect.Effect<Option.Option<Issued>>;
 
 /** @hime5 repositories.credential-kinds.test.all */

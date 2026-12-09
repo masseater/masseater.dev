@@ -12,8 +12,10 @@ import type { Texture } from "three";
 import textures from "#/terrain/tile-textures.json";
 import type { TileKind } from "#/terrain/tile.ts";
 
+/** @hime5 tactics-base.skin.sheet */
 type Sheet = Readonly<{ flat: string; palette: readonly string[]; rows: readonly string[] }>;
 
+/** @hime5 tactics-base.skin.skin */
 export type Skin = Readonly<{
   textured: readonly MeshToonMaterial[];
   flat: readonly MeshToonMaterial[];

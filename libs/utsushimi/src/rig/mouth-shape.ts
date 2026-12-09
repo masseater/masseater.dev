@@ -11,12 +11,14 @@ const OFFSET_RATE = 0.12;
 
 const { read } = Values;
 
+/** @hime5 utsushimi.mouth-shape.shape-mod */
 export interface ShapeMod {
   readonly open: number;
   readonly width: number;
   readonly offset: number;
 }
 
+/** @hime5 utsushimi.mouth-shape.sums */
 export interface Sums {
   readonly open: number;
   readonly line: number;
@@ -106,6 +108,7 @@ export class MouthShape implements Outline {
   };
 }
 
+/** @hime5 utsushimi.mouth-shape.weighing */
 export interface Weighing {
   readonly weightOf: (name: string) => number;
   readonly mods: ReadonlyMap<string, ShapeMod>;

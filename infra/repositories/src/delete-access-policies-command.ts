@@ -8,6 +8,7 @@ import { requestedNames } from "#/manage-repositories/index.ts";
 /** @hime5 repositories.delete-access-policies-command.no-apps */
 const NO_APPS = 0;
 
+/** @hime5 repositories.delete-access-policies-command.policy */
 type Policy = Readonly<{
   id?: string | null | undefined;
   name?: string | null | undefined;

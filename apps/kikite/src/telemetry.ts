@@ -13,7 +13,10 @@ const MAX_BATCH = 64;
 /** @hime5 kikite.telemetry.keep-alive */
 const keepAlive = Layer.succeed(FetchHttpClient.RequestInit, { keepalive: true });
 
-/** @hime5 kikite.telemetry.telemetry @internal */
+/**
+ * @hime5 kikite.telemetry.telemetry
+ * @internal
+ */
 export const telemetry = OtlpTracer.layer({
   url: TRACES_PATH,
   resource: { serviceName: TELEMETRY_SERVICE },

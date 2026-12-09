@@ -32,19 +32,25 @@ const JOB_LINE = /^- `(?<job>[^`]+)`$/u;
 /** @hime5 repository-ci.report-deploy-failure.reporter */
 const REPORTER = "github-actions[bot]";
 
+/** @hime5 repository-ci.report-deploy-failure.result */
 const Result = Schema.Struct({ result: Schema.String });
 
+/** @hime5 repository-ci.report-deploy-failure.needs */
 const Needs = Schema.fromJsonString(Schema.Record(Schema.String, Result));
 
+/** @hime5 repository-ci.report-deploy-failure.numbered */
 const Numbered = Schema.Struct({ number: Schema.Int });
 
+/** @hime5 repository-ci.report-deploy-failure.issue */
 const Issue = Schema.Struct({ body: Schema.NullOr(Schema.String) });
 
+/** @hime5 repository-ci.report-deploy-failure.comment */
 const Comment = Schema.Struct({
   body: Schema.String,
   user: Schema.NullOr(Schema.Struct({ login: Schema.String })),
 });
 
+/** @hime5 repository-ci.report-deploy-failure.named */
 const Named = Schema.Struct({ name: Schema.String });
 
 type Results = typeof Needs.Type;
@@ -142,7 +148,10 @@ const closeIfPassed = Effect.fn("closeIfPassed")(function* closeIfPassed(
   });
 });
 
-/** @hime5 repository-ci.report-deploy-failure.report-deploy-failure @internal */
+/**
+ * @hime5 repository-ci.report-deploy-failure.report-deploy-failure
+ * @internal
+ */
 export const reportDeployFailure = Effect.gen(function* reportDeployFailure() {
   const needs = yield* Config.String("NEEDS");
   const results = yield* Schema.decodeEffect(Needs)(needs);

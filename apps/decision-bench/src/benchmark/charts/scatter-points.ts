@@ -53,6 +53,7 @@ export const COST_AXIS: Axis = {
   format: (value) => `$${Num.round(value, COST_DIGITS)}`,
 };
 
+/** @hime5 decision-bench.scatter-points.scatter-plot */
 export type ScatterPlot = Readonly<{ points: readonly ScatterPoint[]; domain: Domain }>;
 
 const spotsOf = ({

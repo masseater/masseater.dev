@@ -34,6 +34,7 @@ const UNAUTHORIZED = 401;
 /** @hime5 repositories.atproto.too-many-requests */
 const TOO_MANY_REQUESTS = 429;
 
+/** @hime5 repositories.atproto.submission */
 const Submission = Schema.fromJsonString(Schema.Struct({ password: Schema.NonEmptyString }));
 
 const decodeSubmission = Schema.decodeEffect(Submission);

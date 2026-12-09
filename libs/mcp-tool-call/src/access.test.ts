@@ -5,8 +5,10 @@ import type { JWTVerifyGetKey } from "jose";
 
 import { verifyAccess } from "./access.ts";
 
+/** @hime5 mcp-tool-call.access.claims */
 type Claims = Readonly<{ issuer: string; audience: string; expiresIn: string }>;
 
+/** @hime5 mcp-tool-call.access.signer */
 type Signer = Readonly<{ sign: (claims: Claims) => Promise<string>; keys: JWTVerifyGetKey }>;
 
 /** @hime5 mcp-tool-call.access.test.access-header */

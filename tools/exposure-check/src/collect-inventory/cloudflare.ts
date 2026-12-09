@@ -36,6 +36,7 @@ const collect = <Item, Failure, Context>(
 ): Effect.Effect<readonly Item[], Failure, Context> =>
   Stream.runCollect(stream).pipe(Effect.map((items) => Arr.fromIterable(items)));
 
+/** @hime5 exposure-check.cloudflare.raw-binding */
 type RawBinding = Readonly<{
   type: string;
   databaseId?: string | null | undefined;
@@ -123,6 +124,7 @@ const bucketsOf = Effect.fn("exposure.buckets")(function* bucketsOf(accountId: s
   });
 });
 
+/** @hime5 exposure-check.cloudflare.raw-record */
 type RawRecord = Readonly<{
   name?: string | null | undefined;
   type?: string | null | undefined;
@@ -137,6 +139,7 @@ const recordOf = (record: RawRecord): DnsRecord => ({
   proxied: record.proxied === true,
 });
 
+/** @hime5 exposure-check.cloudflare.raw-route */
 type RawRoute = Readonly<{ pattern: string; script?: string | null | undefined }>;
 
 const routeOf = (route: RawRoute): readonly WorkerRoute[] =>

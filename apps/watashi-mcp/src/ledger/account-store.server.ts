@@ -18,6 +18,7 @@ export type Balance = typeof balances.$inferSelect;
 /** @hime5 watashi-mcp.account-store.server.one-row */
 const ONE_ROW = 1;
 
+/** @hime5 watashi-mcp.ledger.account-store.daily-movement */
 type DailyMovement = Readonly<{ accountId: string; date: string; amount: number | null }>;
 
 export const accountNamed = (id: string): Effect.Effect<Account, Failure, Database> =>

@@ -46,6 +46,7 @@ const CI_CLIENT_ID = "TMwqo2dMr211CNTRL-k9SS94yMES11CNTRL";
 /** @hime5 repositories.tailscale-trust.ci-audience */
 const CI_AUDIENCE = `api.tailscale.com/${CI_CLIENT_ID}`;
 
+/** @hime5 repositories.trust-tailscale.tailscale-trust.agent-policy */
 type AgentPolicy = Readonly<{ tagOwners: PolicyEntries["tagOwners"]; access: Access }>;
 
 /** @hime5 repositories.tailscale-trust.agent-policy */
@@ -54,6 +55,7 @@ const AGENT_POLICY: AgentPolicy = {
   access: { src: [AGENT_TAG], ip: [`tcp:${String(SSH_PORT)}`] },
 };
 
+/** @hime5 repositories.tailscale-trust.federated-identity-props */
 type FederatedIdentityProps = Readonly<{
   description: string;
   issuer: string;
@@ -62,12 +64,14 @@ type FederatedIdentityProps = Readonly<{
   tags: readonly string[];
 }>;
 
+/** @hime5 repositories.tailscale-trust.federated-identity-resource */
 type FederatedIdentityResource = Resource<
   "MasseaterDev.Tailscale.FederatedIdentity",
   FederatedIdentityProps,
   Readonly<{ keyId: string; audience: string }>
 >;
 
+/** @hime5 repositories.tailscale-trust.policy-entries-resource */
 type PolicyEntriesResource = Resource<
   "MasseaterDev.Tailscale.PolicyEntries",
   AgentPolicy,
@@ -82,8 +86,10 @@ const TailnetPolicyEntries = Resource<PolicyEntriesResource>(
   "MasseaterDev.Tailscale.PolicyEntries",
 );
 
+/** @hime5 repositories.tailscale-trust.identity-key */
 const IdentityKey = Schema.Struct({ id: Schema.NonEmptyString, audience: Schema.NonEmptyString });
 
+/** @hime5 repositories.tailscale-trust.identity */
 type Identity = Readonly<{ keyId: string; audience: string }>;
 
 const identityOf = (key: unknown): Effect.Effect<Identity> =>
@@ -123,6 +129,7 @@ const ifMatch = (eTag: string | undefined): Readonly<{ ifMatch?: string }> =>
     onSome: (value) => ({ ifMatch: value }),
   });
 
+/** @hime5 repositories.tailscale-trust.policy-file */
 type PolicyFile = Readonly<{ body: string; eTag?: string | undefined }>;
 
 const savePolicy = (
@@ -174,8 +181,10 @@ const policyEntriesProvider = succeed(TailnetPolicyEntries, {
     }),
 });
 
+/** @hime5 repositories.tailscale-trust.git-hub-id-token */
 const GitHubIdToken = Schema.Struct({ value: Schema.String });
 
+/** @hime5 repositories.tailscale-trust.exchanged-token */
 const ExchangedToken = Schema.Struct({ access_token: Schema.String });
 
 const exchangeFailed = (cause: unknown): TokenRequestFailed =>
@@ -220,7 +229,10 @@ const tailscaleCredentials = Layer.effect(
   }),
 );
 
-/** @hime5 repositories.tailscale-trust.tailscale-providers @internal */
+/**
+ * @hime5 repositories.tailscale-trust.tailscale-providers
+ * @internal
+ */
 export const tailscaleProviders = Layer.mergeAll(
   federatedIdentityProvider,
   policyEntriesProvider,

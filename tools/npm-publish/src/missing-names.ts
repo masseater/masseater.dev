@@ -22,16 +22,20 @@ const SUCCESS = 0;
 /** @hime5 npm-publish.missing-names.kept-fields */
 const KEPT_FIELDS: readonly string[] = ["license", "repository", "homepage", "bugs"];
 
+/** @hime5 npm-publish.missing-names.native */
 const Native = Schema.Struct({ targets: Schema.Array(Schema.String) });
 
+/** @hime5 npm-publish.missing-names.manifest */
 const Manifest = Schema.Struct({
   name: Schema.String,
   private: Schema.optional(Schema.Boolean),
   native: Schema.optional(Native),
 });
 
+/** @hime5 npm-publish.missing-names.raw-manifest */
 export const RawManifest = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Unknown));
 
+/** @hime5 npm-publish.missing-names.candidate */
 export interface Candidate {
   readonly name: string;
   readonly fields: Readonly<Record<string, unknown>>;

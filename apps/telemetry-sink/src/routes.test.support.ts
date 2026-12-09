@@ -23,6 +23,7 @@ const OPEN: Limiter = { limit: () => Promise.resolve({ success: true }) };
 /** @hime5 telemetry-sink.routes.test.support.flooded */
 export const FLOODED: Limiter = { limit: () => Promise.resolve({ success: false }) };
 
+/** @hime5 telemetry-sink.routes.test.support.memory-bucket */
 export interface MemoryBucket extends Bucket {
   readonly keys: () => readonly string[];
 }

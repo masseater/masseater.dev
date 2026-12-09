@@ -6,6 +6,7 @@ import type { ProfileRequest } from "#/owner-profile/index.ts";
 /** @hime5 watashi-mcp.profile-ai.server.profile-model */
 export const PROFILE_MODEL = "@cf/thinkingmachines/inkling-2-small";
 
+/** @hime5 watashi-mcp.build-traits.profile-ai.profile-model */
 export type ProfileModel = ChatModel;
 
 /** @hime5 watashi-mcp.profile-ai.server.max-tokens */

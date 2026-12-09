@@ -21,6 +21,7 @@ const CHAIN_MAX = 4;
 const speedOf = (previous: Option.Option<number>, now: number, dt: number): number =>
   Option.match(previous, { onNone: () => ZERO, onSome: (last) => (now - last) / dt });
 
+/** @hime5 utsushimi.physics.phys-input */
 export interface PhysInput {
   readonly dt: number;
   readonly motion: Motion;

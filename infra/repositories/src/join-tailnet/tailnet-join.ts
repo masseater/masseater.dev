@@ -24,6 +24,7 @@ const MS_PER_SECOND = 1000;
 /** @hime5 repositories.tailnet-join.node-options */
 const NODE_OPTIONS = "ephemeral=true&preauthorized=true";
 
+/** @hime5 repositories.tailnet-join.tailnet-env */
 export type TailnetEnv = AppStoreEnv & Readonly<Partial<Federation>>;
 
 const federation = (env: TailnetEnv): Effect.Effect<Federation, Cause.NoSuchElementError> =>
@@ -35,6 +36,7 @@ const federation = (env: TailnetEnv): Effect.Effect<Federation, Cause.NoSuchElem
     { concurrency: 1 },
   ).pipe(Effect.tapError(() => Effect.logError("tailnet.not_configured")));
 
+/** @hime5 repositories.tailnet-join.joined */
 const Joined = Schema.Struct({
   clientId: Schema.String,
   idToken: Schema.String,

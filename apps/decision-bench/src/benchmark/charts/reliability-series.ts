@@ -7,6 +7,7 @@ import { FULL_PERCENT } from "#/benchmark/plot/index.ts";
 import type { Detail, Domain } from "#/benchmark/plot/index.ts";
 import type { TaskEntry } from "#/benchmark/ranking.ts";
 
+/** @hime5 decision-bench.reliability-series.point */
 export type ReliabilityPoint = Readonly<{
   key: string;
   confidence: number;
@@ -14,6 +15,7 @@ export type ReliabilityPoint = Readonly<{
   count: number;
 }>;
 
+/** @hime5 decision-bench.reliability-series.series */
 export type Series = Readonly<{
   model: string;
   name: string;
@@ -21,6 +23,7 @@ export type Series = Readonly<{
   points: readonly ReliabilityPoint[];
 }>;
 
+/** @hime5 decision-bench.reliability-series.emphasis */
 export type Emphasis = "plain" | "focused" | "faded";
 
 /** @hime5 decision-bench.reliability-series.tick-step */

@@ -1,11 +1,13 @@
 import { Context, Effect, Layer, Option } from "effect";
 
+/** @hime5 nembrook.api.rendered-audio.pcm */
 export interface Pcm {
   readonly sampleRate: number;
   readonly left: Float32Array<ArrayBuffer>;
   readonly right: Float32Array<ArrayBuffer>;
 }
 
+/** @hime5 nembrook.api.rendered-audio.rendered-audio-shape */
 export interface RenderedAudioShape {
   readonly put: (entry: Readonly<{ key: string; audio: Pcm }>) => Effect.Effect<void>;
   readonly get: (key: string) => Effect.Effect<Option.Option<Pcm>>;

@@ -7,6 +7,7 @@ import type { AppStoreEnv } from "./index.ts";
 /** @hime5 repositories.app-store.test.support.key-bytes */
 const KEY_BYTES = 32;
 
+/** @hime5 repositories.app-store.test.support.memory-store */
 export type MemoryStore = Readonly<{
   env: AppStoreEnv;
   rows: Readonly<{

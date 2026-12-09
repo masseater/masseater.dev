@@ -30,6 +30,7 @@ const BACKDROP = { color: 0x12_13_19, opaque: 1, clear: 0 } as const;
 /** @hime5 tactics-base.screen.unit-ratio */
 const UNIT_RATIO = 1;
 
+/** @hime5 tactics-base.screen.shot */
 export type Shot = Readonly<{
   scene: Scene;
   camera: SceneCamera;
@@ -38,8 +39,10 @@ export type Shot = Readonly<{
   tag: string;
 }>;
 
+/** @hime5 tactics-base.screen.exposure */
 export type Exposure = Readonly<{ targets: Targets; lens: Lens }>;
 
+/** @hime5 tactics-base.screen.screen */
 export type Screen = Readonly<{
   renderer: WebGLRenderer;
   post: PostUniforms;
@@ -66,6 +69,7 @@ const rendererFor = (canvas: HTMLCanvasElement): WebGLRenderer => {
   return renderer;
 };
 
+/** @hime5 tactics-base.screen.kit */
 type Kit = Readonly<{
   renderer: WebGLRenderer;
   pool: TargetPool;

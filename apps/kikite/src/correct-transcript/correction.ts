@@ -1,13 +1,13 @@
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
-import { requestCorrection } from "#/api/index.ts";
+import { SpeechInput, requestCorrection } from "#/api/index.ts";
 import type { HeardText, InterviewSummary } from "#/api/index.ts";
 import { entriesAtom, heardAtom, leadsAtom, summaryAtom, summaryOf } from "#/interview/index.ts";
 import type { Entry, Lead } from "#/interview/index.ts";
 import { modify, read } from "#/registry.ts";
 
 const heardLine = (entry: Entry): readonly HeardText[] => {
-  if (entry.kind === "speech" && entry.by === "voice") {
+  if (entry.kind === "speech" && entry.by === SpeechInput.enums.voice) {
     return [{ id: entry.id, text: entry.text }];
   }
   return [];

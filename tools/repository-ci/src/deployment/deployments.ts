@@ -4,8 +4,10 @@ import { Array as Arr, Config, Effect, Option, Schema, pipe } from "effect";
 import { isProduction } from "#/deployment/deployment.ts";
 import type { DeploymentRecord } from "#/deployment/deployment.ts";
 
+/** @hime5 repository-ci.deployments.deployments */
 const Deployments = Schema.Array(Schema.Struct({ sha: Schema.String }));
 
+/** @hime5 repository-ci.deployments.created */
 const Created = Schema.Struct({ id: Schema.Int });
 
 /** @internal */

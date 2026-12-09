@@ -1,9 +1,12 @@
 import { Schema, String as Str, pipe } from "effect";
 
+/** @hime5 portal.model.time-out.instant */
 const Instant = Schema.Struct({ utc: Schema.String, jst: Schema.String });
 
+/** @hime5 portal.model.time-out.date-only */
 const DateOnly = Schema.Struct({ date: Schema.String, precision: Schema.String });
 
+/** @hime5 portal.model.time-out.time-out */
 export const TimeOut = Schema.Union([Instant, DateOnly]);
 
 export type TimeOutValue = typeof TimeOut.Type;

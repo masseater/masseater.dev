@@ -8,6 +8,7 @@ import { Num } from "#/num.ts";
 import { Vec } from "#/vec.ts";
 
 import type { Eye } from "./eye.ts";
+import { EYE_SIDE } from "./key-eye-build.ts";
 import type { EyeSide } from "./key-eye-build.ts";
 import { PART_DEFAULTS } from "./part.ts";
 import type { Part, Scene } from "./part.ts";
@@ -46,7 +47,7 @@ const FOLLOW = { cell: 20, blend: 50 };
 /** @hime5 utsushimi.eye-part.cell */
 const CELL = { iris: 8, lid: 12, brow: 14 };
 
-const selectorOf = (side: EyeSide): Selector => Branch.pick(side === "R", EYE_R, EYE_L);
+const selectorOf = (side: EyeSide): Selector => Branch.pick(side === EYE_SIDE.right, EYE_R, EYE_L);
 
 const lensWeight = (eye: Eye, at: Vec): number => {
   const [lensX, lensY] = eye.lens;
@@ -143,7 +144,7 @@ const eyePart = (scene: Scene, layer: Layer, side: EyeSide): Part => {
 
 const browPart = (scene: Scene, layer: Layer, side: EyeSide): Part => {
   const group = scene.brows[side];
-  const turn = Branch.pick(side === "R", ONE, -ONE);
+  const turn = Branch.pick(side === EYE_SIDE.right, ONE, -ONE);
   const amp = scene.spec.browAmp ?? BROW.defaultAmp;
   return {
     ...PART_DEFAULTS,

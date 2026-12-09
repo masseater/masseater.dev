@@ -15,18 +15,22 @@ const MILLISECONDS = 1000;
 /** @hime5 repositories.access-oauth-grant.no-lifetime */
 const NO_LIFETIME = 0;
 
+/** @hime5 repositories.access-oauth-grant.grant */
 const Grant = Schema.Struct({
   accessToken: Schema.String,
   refreshToken: Schema.String,
   expiresAt: Schema.Finite,
 });
 
+/** @hime5 repositories.access-oauth-grant.grant-json */
 const GrantJson = Schema.fromJsonString(Grant);
 
 export type AccessGrant = typeof Grant.Type;
 
+/** @hime5 repositories.access-oauth-grant.stored-grant */
 export type StoredGrant = Readonly<{ stored: string; grant: AccessGrant }>;
 
+/** @hime5 repositories.access-oauth-grant.grant-swap */
 export type GrantSwap = Readonly<{
   env: AppStoreEnv;
   site: OAuthTargetId;
@@ -36,6 +40,7 @@ export type GrantSwap = Readonly<{
 
 export const grantKey = (site: OAuthTargetId): string => `access_oauth_grant:${site}`;
 
+/** @hime5 repositories.access-oauth-grant.issued-tokens */
 export type IssuedTokens = Readonly<{
   tokens: Readonly<Pick<TokenEndpointResponse, "access_token" | "refresh_token" | "expires_in">>;
   previous: Option.Option<string>;

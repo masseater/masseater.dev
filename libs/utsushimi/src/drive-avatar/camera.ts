@@ -5,11 +5,13 @@ import { DEGREE, ONE, TWO, ZERO } from "#/consts.ts";
 import { Num } from "#/num.ts";
 import { Values } from "#/vec.ts";
 
+/** @hime5 utsushimi.camera.face-reading */
 export interface FaceReading {
   readonly shapes: Readonly<Record<string, number>>;
   readonly matrix: readonly number[];
 }
 
+/** @hime5 utsushimi.camera.camera-targets */
 export interface CameraTargets {
   readonly yaw: number;
   readonly pitch: number;

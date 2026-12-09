@@ -46,15 +46,18 @@ const requires = (matches: (text: string) => boolean, message: string): SchemaAS
 const rejects = (matches: (text: string) => boolean, message: string): SchemaAST.Filter<string> =>
   Schema.makeFilter<string>((text) => !matches(text) || message);
 
+/** @hime5 sundries.edit-sloppedia.sloppedia-input.slug */
 const Slug = Schema.String.check(Schema.isPattern(SLUG)).annotate({
   description:
     "The subject's English name in kebab-case, such as web-dev. Reuse the slug existing articles link to; an existing slug is rewritten",
 });
 
+/** @hime5 sundries.edit-sloppedia.sloppedia-input.title */
 const Title = Schema.NonEmptyString.check(Schema.isMaxLength(MAX_TITLE)).annotate({
   description: "The subject's official name",
 });
 
+/** @hime5 sundries.edit-sloppedia.sloppedia-input.description */
 const Description = Schema.NonEmptyString.check(
   Schema.isMaxLength(MAX_DESCRIPTION),
   requires((text) => SENTENCE_END.test(text), "文末は「。」で終える"),
@@ -63,6 +66,7 @@ const Description = Schema.NonEmptyString.check(
   rejects((text) => MARKDOWN_LINK.test(text), "リンクや記号を入れない"),
 ).annotate({ description: "One plain sentence for the index and OGP" });
 
+/** @hime5 sundries.edit-sloppedia.sloppedia-input.body */
 const Body = Schema.NonEmptyString.check(
   rejects((text) => TOP_HEADING.test(text), "見出しは##から使う。#は記事名が使う"),
   rejects((text) => BOLD_LEAD.test(text), "冒頭の題名を太字にしない"),
@@ -74,20 +78,25 @@ const Body = Schema.NonEmptyString.check(
     "Japanese Markdown in encyclopedic である style, without frontmatter or the title heading. Open by defining the subject with the title as subject. Cite facts with named footnotes like [^webdev], defined at the end with the author, linked title and outlet. Attribute the owner's opinions (Sloppediaの持ち主のmasseaterは〜と考えている) and never give your own. Use ## and ### sections and tables for comparisons. Link other articles as [語](/<slug>), even unwritten ones",
 });
 
+/** @hime5 sundries.edit-sloppedia.sloppedia-input.href */
 const Href = Schema.String.check(Schema.isPattern(WEB_URL));
 
+/** @hime5 sundries.edit-sloppedia.sloppedia-input.infobox-row */
 const InfoboxRow = Schema.Struct({
   label: Schema.NonEmptyString.annotate({ description: "Such as 開発元" }),
   value: Schema.NonEmptyString,
   href: Schema.optionalKey(Href),
 });
 
+/** @hime5 sundries.edit-sloppedia.sloppedia-input.tags */
 const Tags = Schema.Array(Schema.NonEmptyString).check(Schema.isMaxLength(MAX_TAGS));
 
+/** @hime5 sundries.edit-sloppedia.sloppedia-input.infobox */
 const Infobox = Schema.Array(InfoboxRow)
   .check(Schema.isMaxLength(MAX_INFOBOX))
   .annotate({ description: "Side facts box, for software, organizations and the like" });
 
+/** @hime5 sundries.edit-sloppedia.sloppedia-input.article-input */
 export const ArticleInput = Schema.Struct({
   slug: Slug,
   title: Title,

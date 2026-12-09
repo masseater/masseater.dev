@@ -36,6 +36,7 @@ const STEP = 1;
 /** @hime5 fumx-studio.chorus.at */
 const AT = { first: 0, second: 1, firstSlope: 2, secondSlope: 3, size: 4 } as const;
 
+/** @hime5 fumx-studio.studio.chorus.chorusing */
 export interface Chorusing {
   readonly depth: number;
   readonly rate: number;
@@ -43,6 +44,7 @@ export interface Chorusing {
   readonly base?: number;
 }
 
+/** @hime5 fumx-studio.studio.chorus.voice */
 interface Voice {
   readonly state: Float64Array;
   readonly base: number;
@@ -76,6 +78,7 @@ const tapped = (copy: Float32Array, position: number): number => {
   return here + ((copy[whole + ONE] ?? SILENT) - here) * (position - whole);
 };
 
+/** @hime5 fumx-studio.studio.chorus.region */
 interface Region {
   readonly bus: Bus;
   readonly copies: readonly [Float32Array, Float32Array];

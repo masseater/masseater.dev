@@ -10,7 +10,10 @@ const PLAY = "再生";
 /** @hime5 med-db.video-player.autoplay */
 const AUTOPLAY = "autoplay=1";
 
-/** @stability experimental */
+/**
+ * @hime5 med-db.video-player.playable
+ * @stability experimental
+ */
 export type Playable = Readonly<{
   title: string;
   videoId: string | null;

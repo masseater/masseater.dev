@@ -1,5 +1,6 @@
 import { Array as Arr, pipe } from "effect";
 
+/** @hime5 nembrook.story.pending-command */
 export interface PendingCommand {
   readonly command: { readonly args: unknown };
 }

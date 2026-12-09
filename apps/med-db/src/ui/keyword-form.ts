@@ -12,7 +12,10 @@ const NAME = "keyword";
 const INPUT =
   "border-input bg-muted selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground dark:bg-input/30 focus-visible:border-ring focus-visible:ring-ring/50 h-10 w-full min-w-0 rounded-full border px-4 py-1 text-base shadow-xs outline-hidden transition-colors focus-visible:ring-3 md:text-sm";
 
-/** @stability experimental */
+/**
+ * @hime5 med-db.keyword-form.field
+ * @stability experimental
+ */
 export type Field = Readonly<{ label: string; keyword: string | undefined }>;
 
 const input = <Msg>(html: Html.H<Msg>, { label, keyword }: Field): VoidHtmlElement<Msg, "input"> =>

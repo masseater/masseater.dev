@@ -6,12 +6,14 @@ import { writeReport } from "#/output.ts";
 
 import { daysFlag, outFlag } from "./flags.ts";
 
+/** @hime5 work-metrics.cloudflare-command.share */
 const Share = Schema.Struct({
   resource: Schema.String,
   amount: Schema.Finite,
   percent: Schema.Finite,
 });
 
+/** @hime5 work-metrics.cloudflare-command.usage */
 const Usage = Schema.Struct({
   meter: Schema.String,
   total: Schema.Finite,
@@ -41,7 +43,10 @@ const runCloudflare = Effect.fn("command.cloudflare")(function* runCloudflare({
   });
 });
 
-/** @hime5 work-metrics.cloudflare-command.cloudflare-command @internal */
+/**
+ * @hime5 work-metrics.cloudflare-command.cloudflare-command
+ * @internal
+ */
 export const cloudflareCommand = Command.make(
   "cloudflare",
   { days: daysFlag, out: outFlag },

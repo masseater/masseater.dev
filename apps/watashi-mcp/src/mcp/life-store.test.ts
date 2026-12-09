@@ -3,7 +3,7 @@ import { Array as Arr, Effect, pipe } from "effect";
 
 import { routeLifeRead, lifeTrend, writeLife } from "#/record-life/index.test.support.ts";
 
-import { resetDatabase, provided } from "./d1.test.support.ts";
+import { SAMPLE_BOOK as book, resetDatabase, provided } from "./d1.test.support.ts";
 
 /** @hime5 watashi-mcp.life-store.test.writer */
 const writer = { actor: "test" };
@@ -172,9 +172,6 @@ it.effect("新しい事実は同じ topic の今の事実を終わらせる", ()
     }),
   ),
 );
-
-/** @hime5 watashi-mcp.life-store.test.book */
-const book = { record: "media_item", source: "said", mediaType: "book", title: "三体" } as const;
 
 it.effect("同じ作品は更新として扱う", () =>
   provided(

@@ -2,6 +2,7 @@ import {
   DATA_DIR,
   DayViews,
   Meta,
+  Platform,
   Shard,
   Table,
   YOUTUBE_RETENTION_DAYS,
@@ -42,9 +43,9 @@ const DATE_START = 0;
 /** @hime5 nimado-collect.publish-command.date-length */
 const DATE_LENGTH = 10;
 
-/** @hime5 nimado-collect.publish-command.platforms */
-const PLATFORMS: readonly PlatformName[] = ["nico", "youtube"];
+const PLATFORMS: readonly PlatformName[] = Platform.literals;
 
+/** @hime5 nimado-collect.publish-command.output */
 export interface Output {
   readonly state: string;
   readonly out: string;
@@ -93,14 +94,15 @@ const expireYoutube = Effect.fn("publish.days.expire")(function* expireOldYoutub
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const oldest = yield* jstDate(-YOUTUBE_RETENTION_DAYS);
-  const days = yield* listDays(path.join(state, daysDir("youtube")));
+  const days = yield* listDays(path.join(state, daysDir(Platform.enums.youtube)));
   yield* pipe(
     days,
     Arr.filter((day) => day < oldest),
     (items) =>
       Effect.forEach(
         items,
-        (date) => fileSystem.remove(path.join(state, dayPath({ platform: "youtube", date }))),
+        (date) =>
+          fileSystem.remove(path.join(state, dayPath({ platform: Platform.enums.youtube, date }))),
         { concurrency: 1 },
       ),
   );
@@ -152,8 +154,8 @@ const writeMeta = Effect.fn("publish.meta")(function* writeMetaTo({
 }: Output & Readonly<{ songs: number; catalogComplete: boolean }>) {
   const path = yield* Path.Path;
   const now = yield* DateTime.now;
-  const nico = yield* listDays(path.join(state, daysDir("nico")));
-  const youtube = yield* listDays(path.join(state, daysDir("youtube")));
+  const nico = yield* listDays(path.join(state, daysDir(Platform.enums.nico)));
+  const youtube = yield* listDays(path.join(state, daysDir(Platform.enums.youtube)));
   yield* writeJson({
     codec: Meta,
     file: path.join(out, metaPath),

@@ -38,6 +38,7 @@ export class GateFailed extends taggedError<GateFailed, { readonly brand: unique
   { identifier: "GateFailed" },
 ) {}
 
+/** @hime5 nembrook.render-medley.render-files.render-job */
 export interface RenderJob {
   readonly design: string;
   readonly songs: string;

@@ -8,8 +8,10 @@ import type { Head } from "./head.ts";
 import type { AvatarSpec } from "./spec.ts";
 import knotTable from "./surfaces.json" with { type: "json" };
 
+/** @hime5 utsushimi.surfaces.curve */
 export type Curve = (y: number) => number;
 
+/** @hime5 utsushimi.surfaces.surface */
 export interface Surface {
   readonly radius: Curve;
   readonly center: Curve;
@@ -24,6 +26,7 @@ export interface Surface {
   readonly bulge: Curve;
 }
 
+/** @hime5 utsushimi.rig.surfaces.shells */
 export interface Shells {
   readonly bangs: Surface;
   readonly side: Surface;
@@ -36,6 +39,7 @@ export interface Shells {
   readonly hat: Surface;
 }
 
+/** @hime5 utsushimi.surfaces.surfaces */
 export interface Surfaces {
   readonly skin: Surface;
   readonly shade: Surface;
@@ -165,6 +169,7 @@ const clump = (
   bulge: constant(CLUMP.bulge),
 });
 
+/** @hime5 utsushimi.surfaces.hat-box */
 export interface HatBox {
   readonly top: number;
   readonly height: number;

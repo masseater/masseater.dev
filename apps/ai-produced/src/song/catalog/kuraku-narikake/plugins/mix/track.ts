@@ -7,6 +7,7 @@ import { cutsApplied } from "./cut-ups.ts";
 import type { Kuraku } from "./kuraku.ts";
 import { museumAdded } from "./museum.ts";
 import { echoed, plated } from "./returns.ts";
+import { RoleSchema } from "./score-schema.ts";
 import type { Track } from "./score-schema.ts";
 import { MIX } from "./score.ts";
 
@@ -17,6 +18,7 @@ class UnknownTrack extends taggedError<UnknownTrack, { readonly brand: unique sy
   { track: Schema.String },
 ) {}
 
+/** @hime5 ai-produced.kuraku-narikake.track.track-stem */
 export interface TrackStem extends Stem {
   readonly name: string;
   readonly drum: boolean;
@@ -37,11 +39,19 @@ export const trackOf =
     const track = trackNamed(name);
     kuraku.shared();
     const { find, at } = chained(kuraku)(track);
-    const main = at("main");
+    const main = at(RoleSchema.enums.main);
     const drum = track.drum === true;
-    const plate = echoed({ main, delay: find("delay"), plate: find("plate") })(kuraku);
+    const plate = echoed({
+      main,
+      delay: find(RoleSchema.enums.delay),
+      plate: find(RoleSchema.enums.plate),
+    })(kuraku);
     plated({ main, plate })(kuraku);
     cutsApplied({ bus: main, drum })(kuraku);
-    museumAdded({ main, museum: find("museum"), direct: find("direct") })(kuraku);
+    museumAdded({
+      main,
+      museum: find(RoleSchema.enums.museum),
+      direct: find(RoleSchema.enums.direct),
+    })(kuraku);
     return { ...packed(main), name, drum };
   };

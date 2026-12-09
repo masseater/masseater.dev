@@ -15,6 +15,7 @@ import type { Lookout } from "./lookout.ts";
 import { createWorld } from "./scene.ts";
 import type { World } from "./scene.ts";
 
+/** @hime5 tactics-base.set.set */
 export type Set = Readonly<{
   host: HTMLElement;
   world: World;

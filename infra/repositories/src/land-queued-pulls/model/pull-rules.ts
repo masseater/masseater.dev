@@ -15,6 +15,7 @@ const NEWEST = 1;
 /** @hime5 repositories.pull-rules.completed */
 const COMPLETED = "completed";
 
+/** @hime5 repositories.pull-rules.job */
 export type Job = Readonly<{
   name: string;
   status: string;
@@ -34,6 +35,7 @@ export const checkOf = (job: Job): Check => {
   };
 };
 
+/** @hime5 repositories.pull-rules.latest */
 export type Latest = Readonly<{ entries: readonly Check[]; required: ReadonlySet<string> }>;
 
 export const latestChecks = ({ entries, required }: Latest): readonly Check[] =>
@@ -52,6 +54,7 @@ export const latestChecks = ({ entries, required }: Latest): readonly Check[] =>
     ),
   );
 
+/** @hime5 repositories.pull-rules.judged */
 export type Judged = Readonly<{ pull: PullRequest; defaultBranch: string }>;
 
 const conflict = (pull: PullRequest): string =>
@@ -83,8 +86,10 @@ export const problemOf = ({ pull, defaultBranch }: Judged): Option.Option<string
 
 export const hasUnwantedAutoMerge = (pull: PullRequest): boolean => pull.autoMerge && !pull.bot;
 
+/** @hime5 repositories.pull-rules.changed-file */
 export type ChangedFile = Readonly<{ filename: string; patch: string }>;
 
+/** @hime5 repositories.pull-rules.shared */
 export type Shared = Readonly<{
   defaultChanges: readonly ChangedFile[];
   pullFiles: readonly string[];

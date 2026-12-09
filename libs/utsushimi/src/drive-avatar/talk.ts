@@ -36,6 +36,7 @@ const PHRASE_BREAKS = new Set(KANA.breaks);
 /** @hime5 utsushimi.talk.longs */
 const LONGS = new Set(KANA.longs);
 
+/** @hime5 utsushimi.drive-avatar.talk.beat */
 export interface Beat {
   readonly start: number;
   readonly end: number;
@@ -45,6 +46,7 @@ export interface Beat {
   readonly long: boolean;
 }
 
+/** @hime5 utsushimi.talk.line */
 export interface Line {
   readonly beats: readonly Beat[];
   readonly length: number;
@@ -64,6 +66,7 @@ const vowelOf = (char: string): Option.Option<Vowel> =>
     Option.map(([vowel]) => vowel),
   );
 
+/** @hime5 utsushimi.talk.cursor */
 interface Cursor {
   time: number;
   previous: Vowel;

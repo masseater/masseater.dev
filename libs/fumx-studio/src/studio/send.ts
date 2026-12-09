@@ -23,6 +23,7 @@ const FIRST = 0;
 /** @hime5 fumx-studio.send.default-edge */
 const DEFAULT_EDGE = 3e-3;
 
+/** @hime5 fumx-studio.studio.send */
 export interface Send {
   readonly into: Bus;
   readonly gain: number;
@@ -54,16 +55,20 @@ export const sent =
     }
   };
 
+/** @hime5 fumx-studio.studio.send.window */
 export type Window = readonly [from: number, to: number];
 
+/** @hime5 fumx-studio.studio.send.gate-mode */
 export type GateMode = "keep" | "cut";
 
+/** @hime5 fumx-studio.studio.send.windowing */
 export interface Windowing {
   readonly windows: readonly Window[];
   readonly mode: GateMode;
   readonly edge?: number;
 }
 
+/** @hime5 fumx-studio.studio.send.gate */
 interface Gate {
   readonly closed: number;
   readonly valueOf: (weight: number) => number;

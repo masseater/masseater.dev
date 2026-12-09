@@ -2,6 +2,7 @@ import { Duration, Effect, Function as Fn, Option, Stream, pipe } from "effect";
 import type { PlatformError, Scope } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
+/** @hime5 monkey-test.run-process.process-input */
 export type ProcessInput = Readonly<{
   command: string;
   args: readonly string[];
@@ -10,6 +11,7 @@ export type ProcessInput = Readonly<{
   timeout: Duration.Input;
 }>;
 
+/** @hime5 monkey-test.run-process.process-result */
 export type ProcessResult = Readonly<{ exit: Option.Option<number>; output: string }>;
 
 /** @hime5 monkey-test.run-process.not-started */

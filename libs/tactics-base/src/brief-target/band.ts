@@ -4,14 +4,19 @@ import type { UnitKind } from "#/unit/index.ts";
 
 import type { Portraits } from "./portrait.ts";
 
+/** @hime5 tactics-base.band.moment */
 export type Moment = Readonly<{ age: number; time: number; still: boolean }>;
 
+/** @hime5 tactics-base.band.sitter */
 export type Sitter = Readonly<{ kind: UnitKind; accent: string }>;
 
+/** @hime5 tactics-base.band.briefing */
 export type Briefing = Readonly<{ slide: number; acts: boolean }>;
 
+/** @hime5 tactics-base.band.rect */
 type Rect = Readonly<{ x: number; y: number; width: number; height: number }>;
 
+/** @hime5 tactics-base.band.draft */
 export type Draft = Readonly<{ sitter: Sitter; board: Board; moment: Moment }>;
 
 /** @hime5 tactics-base.band.wide */

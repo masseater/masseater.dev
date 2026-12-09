@@ -8,7 +8,6 @@ export const ACCOUNT_CLASS = {
   fixedLiability: "fixed-liability",
 } as const;
 
-/** @hime5 watashi-mcp.accounts.account-classes */
 export const ACCOUNT_CLASSES = [
   ACCOUNT_CLASS.currentAsset,
   ACCOUNT_CLASS.fixedAsset,

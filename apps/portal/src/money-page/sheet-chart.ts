@@ -1,5 +1,6 @@
 import type { BlockTone } from "./sheet.ts";
 
+/** @hime5 portal.money-page.sheet-chart.sheet-series */
 export type SheetSeries = Readonly<{
   tone: BlockTone;
   label: string;

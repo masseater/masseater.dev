@@ -9,10 +9,13 @@ import { Weights } from "#/weights.ts";
 
 import type { Voice } from "./vowels.ts";
 
+/** @hime5 utsushimi.mouth-keys.mouth-view */
 export type MouthView = KeyMouth;
 
+/** @hime5 utsushimi.mouth-keys.mouth */
 export type Mouth = Readonly<Record<string, number>>;
 
+/** @hime5 utsushimi.mouth-keys.mouth-input */
 export interface MouthInput {
   readonly dt: number;
   readonly mouth: Option.Option<Mouth>;
@@ -43,6 +46,7 @@ const KEYS = {
 /** @hime5 utsushimi.mouth-keys.no-mouth */
 const NO_MOUTH: Mouth = { [KEYS.closed]: ONE };
 
+/** @hime5 utsushimi.mouth-keys.open-weights */
 interface OpenWeights {
   readonly small: number;
   readonly wide: number;

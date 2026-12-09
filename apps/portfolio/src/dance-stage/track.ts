@@ -1,5 +1,6 @@
 import { Effect } from "effect";
 
+/** @hime5 portfolio.dance-stage.track.dance-track */
 export type DanceTrack = Readonly<{
   fps: number;
   width: number;

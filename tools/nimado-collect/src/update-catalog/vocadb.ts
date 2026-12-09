@@ -36,6 +36,7 @@ const DATE_START = 0;
 /** @hime5 nimado-collect.vocadb.date-length */
 const DATE_LENGTH = 10;
 
+/** @hime5 nimado-collect.vocadb.pv */
 const Pv = Schema.Struct({
   pvId: Schema.String,
   service: Schema.String,
@@ -44,6 +45,7 @@ const Pv = Schema.Struct({
   publishDate: Schema.String.pipe(Schema.NullOr, Schema.optionalKey),
 });
 
+/** @hime5 nimado-collect.vocadb.song */
 const Song = Schema.Struct({
   id: Schema.Int,
   defaultName: Schema.String,
@@ -52,14 +54,17 @@ const Song = Schema.Struct({
   pvs: Pv.pipe(Schema.Array, Schema.optionalKey),
 });
 
+/** @hime5 nimado-collect.vocadb.song-page */
 const SongPage = Schema.Struct({ items: Schema.Array(Song) });
 
+/** @hime5 nimado-collect.vocadb.activity */
 const Activity = Schema.Struct({
   createDate: Schema.String,
   editEvent: Schema.String,
   entry: Song,
 });
 
+/** @hime5 nimado-collect.vocadb.activity-page */
 const ActivityPage = Schema.Struct({ items: Schema.Array(Activity) });
 
 type PvValue = typeof Pv.Type;

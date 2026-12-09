@@ -24,6 +24,7 @@ const PLAIN = ".jsonl";
 /** @hime5 telemetry-sink.otlp.gzipped */
 const GZIPPED = ".jsonl.gz";
 
+/** @hime5 telemetry-sink.otlp.object */
 export interface OtlpObject {
   readonly signal: string;
   readonly now: DateTime.Utc;

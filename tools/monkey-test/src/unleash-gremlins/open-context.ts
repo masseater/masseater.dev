@@ -10,6 +10,7 @@ import { guardScript } from "#/unleash-gremlins/guard-script.ts";
 import { answerOf, carriesBearer } from "#/unleash-gremlins/request-rules.ts";
 import type { RequestFacts } from "#/unleash-gremlins/request-rules.ts";
 
+/** @hime5 monkey-test.open-context.setup */
 export type Setup = Readonly<{
   origin: string;
   bearer: Option.Option<string>;

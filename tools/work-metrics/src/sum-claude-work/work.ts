@@ -2,10 +2,13 @@ import { Array as Arr, Number as Num, Option, Order, Record as Rec, pipe } from 
 
 import { table } from "#/markdown.ts";
 
+/** @hime5 work-metrics.work.event */
 export type Event = Readonly<{ body?: unknown; attributes: Readonly<Record<string, unknown>> }>;
 
+/** @hime5 work-metrics.work.tool-work */
 export type ToolWork = Readonly<{ tool: string; calls: number; failures: number; seconds: number }>;
 
+/** @hime5 work-metrics.work.work */
 export type Work = Readonly<{
   session: string;
   requests: number;

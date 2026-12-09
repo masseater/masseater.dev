@@ -7,10 +7,13 @@ import type { Chunk, Line, Node, Param } from "./parse.ts";
 import type { TempoMap } from "./tempo.ts";
 import type { Item, Note, Source } from "./types.ts";
 
+/** @hime5 rpp-kit.item.mark */
 type Mark = Readonly<{ line: Line; index: number }>;
 
+/** @hime5 rpp-kit.item.window */
 type Window = Readonly<{ base: number; length: number; offset: number; rate: number }>;
 
+/** @hime5 rpp-kit.item.placement */
 type Placement = Readonly<{ window: Window; loop: boolean; tempo: TempoMap }>;
 
 /** @hime5 rpp-kit.item.no-source */
@@ -148,6 +151,7 @@ const sourceOf = (outer: Chunk, placement: Placement): Source => {
   );
 };
 
+/** @hime5 rpp-kit.item.offset-base */
 type OffsetBase = Readonly<{ position: number; tempo: TempoMap }>;
 
 const offsetOf = (take: Chunk, { position, tempo }: OffsetBase): number =>
@@ -156,6 +160,7 @@ const offsetOf = (take: Chunk, { position, tempo }: OffsetBase): number =>
     onNone: () => numberOr(ZERO)(firstParam(take, "SOFFS")) * tempo.quartersPerSecondAt(position),
   });
 
+/** @hime5 rpp-kit.item.item-input */
 export type ItemInput = Readonly<{ item: Chunk; tempo: TempoMap }>;
 
 export const readItem = ({ item, tempo }: ItemInput): Item => {

@@ -14,6 +14,7 @@ import type { VowelGroup } from "./vowel-group.ts";
 /** @hime5 utsushimi.control-panel.vowels.vector-style */
 const VECTOR_STYLE = 2;
 
+/** @hime5 utsushimi.vowels.place */
 interface Place {
   readonly row: HTMLElement;
   readonly box: HTMLElement;

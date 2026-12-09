@@ -9,6 +9,7 @@ import { tilesFile } from "#/mosaic/load-tiles.ts";
 import { tileChunkPath, tilesPath } from "#/mosaic/paths.ts";
 import type { TileList } from "#/mosaic/paths.ts";
 
+/** @hime5 mosaic.tiles.tile-path */
 export type TilePath = Readonly<{ path: string }>;
 
 /** @hime5 mosaic.tiles.first */

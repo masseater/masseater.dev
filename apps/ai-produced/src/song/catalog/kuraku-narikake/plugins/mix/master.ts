@@ -31,11 +31,13 @@ const STAGES = {
   done: { share: 1, label: "done" },
 } as const;
 
+/** @hime5 ai-produced.kuraku-narikake.master.block-source */
 export interface BlockSource {
   readonly frames: number;
   readonly block: (index: number) => Promise<readonly Block[]>;
 }
 
+/** @hime5 ai-produced.kuraku-narikake.master.mastering */
 export interface Mastering {
   readonly frames: number;
   readonly drums: readonly boolean[];
@@ -43,12 +45,14 @@ export interface Mastering {
   readonly progress: Progressing;
 }
 
+/** @hime5 ai-produced.kuraku-narikake.master.master-out */
 export interface MasterOut {
   readonly left: Float32Array<ArrayBuffer>;
   readonly right: Float32Array<ArrayBuffer>;
   readonly curves: MasterCurves;
 }
 
+/** @hime5 ai-produced.kuraku-narikake.master.cache */
 interface Cache {
   readonly block: (index: number) => readonly Block[];
   readonly fetch: (from: number, to: number) => Effect.Effect<void>;
@@ -85,6 +89,7 @@ const cacheOf = (deck: BlockSource): Cache => {
   };
 };
 
+/** @hime5 ai-produced.kuraku-narikake.master.pass */
 interface Pass {
   readonly frames: number;
   readonly cache: Cache;

@@ -1,6 +1,7 @@
 import { MathUtils, OrthographicCamera, Vector3 } from "three";
 import type { Camera, PerspectiveCamera } from "three";
 
+/** @hime5 tactics-base.lens.lens */
 export type Lens = Readonly<{
   position: Vector3;
   right: Vector3;
@@ -13,6 +14,7 @@ export type Lens = Readonly<{
   halfHeight: number;
 }>;
 
+/** @hime5 tactics-base.lens.scene-camera */
 export type SceneCamera = OrthographicCamera | PerspectiveCamera;
 
 /** @hime5 tactics-base.lens.column */

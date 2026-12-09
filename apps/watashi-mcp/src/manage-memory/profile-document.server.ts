@@ -9,6 +9,7 @@ import type { ProfileSection } from "#/owner-profile/index.ts";
 /** @hime5 watashi-mcp.profile-document.server.not-built */
 const NOT_BUILT = `${DOCUMENT_TITLE}\n\nThe profile has not been built yet.\n`;
 
+/** @hime5 watashi-mcp.manage-memory.profile-document.profile-document */
 export type ProfileDocument = Readonly<{
   builtAt: string;
   sections: readonly ProfileSection[];

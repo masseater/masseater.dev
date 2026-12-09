@@ -8,11 +8,13 @@ import type { LipControls } from "#/sync-lips/index.ts";
 import type { Toggle } from "#/toggle.ts";
 import type { Vowel } from "#/vowels.ts";
 
+/** @hime5 utsushimi.parts.camera-start */
 export type CameraStart =
   | { readonly state: "ready" }
   | { readonly state: "busy" }
   | { readonly state: "failed"; readonly reason: string };
 
+/** @hime5 utsushimi.parts.sense-controls */
 export interface SenseControls {
   readonly micOn: boolean;
   readonly cameraReady: boolean;
@@ -23,6 +25,7 @@ export interface SenseControls {
   readonly startCamera: (video: HTMLVideoElement) => Effect.Effect<CameraStart>;
 }
 
+/** @hime5 utsushimi.parts.panel-query */
 export interface PanelQuery {
   readonly assets: string;
   readonly open: readonly string[];
@@ -35,6 +38,7 @@ export interface PanelQuery {
   readonly mic: boolean;
 }
 
+/** @hime5 utsushimi.parts.panel-parts */
 export interface PanelParts {
   readonly model: string;
   readonly spec: AvatarSpec;
@@ -51,6 +55,7 @@ export interface PanelParts {
   readonly canvas: HTMLCanvasElement;
 }
 
+/** @hime5 utsushimi.parts.panel-view */
 export interface PanelView {
   readonly root: HTMLElement;
   readonly camera: HTMLVideoElement;

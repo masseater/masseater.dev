@@ -14,12 +14,14 @@ const TAIL = 0.05;
 /** @hime5 daw-view.playback.start */
 const START = 0;
 
+/** @hime5 daw-view.playback.output */
 export type Output =
   | { readonly kind: "buffer" }
   | { readonly kind: "pending"; readonly live: LiveMix }
   | { readonly kind: "opening" }
   | { readonly kind: "live"; readonly live: LiveNode };
 
+/** @hime5 daw-view.playback */
 export type Playback =
   | { readonly status: "paused"; readonly offset: number }
   | {
@@ -30,6 +32,7 @@ export type Playback =
       readonly source: Option.Option<AudioBufferSourceNode>;
     };
 
+/** @hime5 daw-view.playback.player */
 export interface Player {
   readonly sampleRate: number;
   readonly deck: Option.Option<Deck>;

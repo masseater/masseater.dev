@@ -8,6 +8,7 @@ import type { GitHubTokens } from "./github-token-tools.ts";
 import { registerTailnetTools } from "./tailnet-tools.ts";
 import type { Tailnet } from "./tailnet-tools.ts";
 
+/** @hime5 sundries.broker-credentials.broker-tools.broker-bindings */
 export type BrokerBindings = Readonly<{
   ACCESS_OAUTH: AccessTokens;
   AGENT_GITHUB: GitHubTokens;

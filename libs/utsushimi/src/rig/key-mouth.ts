@@ -24,6 +24,7 @@ export const shapeModOf = (shape: VowelShape): ShapeMod => ({
 /** @hime5 utsushimi.key-mouth.point */
 const point = new Vec();
 
+/** @hime5 utsushimi.key-mouth.fade */
 interface Fade {
   readonly open: number;
   readonly line: number;
@@ -60,10 +61,12 @@ const powersOf = (
   return { sum, powered };
 };
 
+/** @hime5 utsushimi.key-mouth.key-targets */
 export interface KeyTargets {
   readonly get: (name: string) => number;
 }
 
+/** @hime5 utsushimi.key-mouth.key-mouth-parts */
 export interface KeyMouthParts {
   readonly quads: readonly MouthQuad[];
   readonly closed: MouthQuad;

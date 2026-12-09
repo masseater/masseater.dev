@@ -17,8 +17,10 @@ const FRAME = ONE / FRAME_RATE;
 /** @hime5 utsushimi.senses.tracker */
 const TRACKER = { wasm: "mediapipe-wasm", model: "face_landmarker.task" };
 
+/** @hime5 utsushimi.senses.camera-state */
 type CameraState = "off" | "starting" | "ready";
 
+/** @hime5 utsushimi.senses.hearing */
 interface Hearing {
   readonly microphone: Microphone;
   readonly scope: Scope.Closeable;

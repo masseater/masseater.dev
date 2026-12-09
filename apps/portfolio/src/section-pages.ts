@@ -12,7 +12,10 @@ import { techniqueOf } from "#/technique/index.ts";
 
 import { NOT_FOUND_HEAD } from "./site-options.ts";
 
-/** @hime5 portfolio.section-pages.section-pages @stability experimental */
+/**
+ * @hime5 portfolio.section-pages.section-pages
+ * @stability experimental
+ */
 export const sectionPages: Pick<
   PageMap<typeof AppRoute>,
   "Home" | "Projects" | "SeikinIndex" | "SeikinTechnique"
