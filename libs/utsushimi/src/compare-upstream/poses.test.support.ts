@@ -1,7 +1,7 @@
 import { Array as Arr, pipe } from "effect";
 
 import type { MODEL_NAMES } from "#/config/index.ts";
-import { EXPRESSION } from "#/control-panel/index.ts";
+import { EXPRESSION } from "#/expressions.ts";
 import { VOWELS } from "#/vowels.ts";
 
 export type ModelName = (typeof MODEL_NAMES)[number];
