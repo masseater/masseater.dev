@@ -43,7 +43,7 @@ const DATE_START = 0;
 /** @hime5 nimado-collect.publish-command.date-length */
 const DATE_LENGTH = 10;
 
-const PLATFORMS: readonly PlatformName[] = Platform.literals;
+const PLATFORMS: readonly PlatformName[] = [Platform.enums.nico, Platform.enums.youtube];
 
 /** @hime5 nimado-collect.publish-command.output */
 export interface Output {
