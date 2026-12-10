@@ -114,15 +114,14 @@ const repository = await repositoryConfig({
   },
   comments: {
     allow: [
-      {
-        files: ["**/*.{frag,glsl,wgsl}"],
-        after: "",
-        text: "// (?:note|pass|text|glyphs|dispatch):.*",
-      },
+      { files: ["**/*.{frag,glsl,wgsl}"], field: "note" },
+      { files: ["**/*.{frag,glsl,wgsl}"], field: "pass" },
+      { files: ["**/*.{frag,glsl,wgsl}"], field: "text" },
+      { files: ["**/*.{frag,glsl,wgsl}"], field: "glyphs" },
+      { files: ["**/*.{frag,glsl,wgsl}"], field: "dispatch" },
       {
         files: ["apps/*/drizzle/**/*.sql", "apps/*/migrations/**/*.sql"],
-        after: ".*",
-        text: "--> statement-breakpoint",
+        text: "> statement-breakpoint",
       },
     ],
   },
