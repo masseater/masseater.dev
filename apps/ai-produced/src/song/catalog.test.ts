@@ -33,9 +33,10 @@ const baseName = (path: string): string => {
     Arr.last,
     Option.getOrElse(() => path),
   );
-  return Str.endsWith(FLAC_EXTENSION)(file)
-    ? Str.slice(START, file.length - FLAC_EXTENSION.length)(file)
-    : file;
+  if (Str.endsWith(FLAC_EXTENSION)(file)) {
+    return Str.slice(START, file.length - FLAC_EXTENSION.length)(file);
+  }
+  return file;
 };
 
 const filesOf = (slug: string): readonly string[] =>

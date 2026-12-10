@@ -130,15 +130,23 @@ const sizeOf = (name: string): string => {
   return "large";
 };
 
+const withoutWebPrefix = (host: string): string => {
+  if (Str.startsWith(WEB_PREFIX)(host)) {
+    return Str.slice(WEB_PREFIX.length)(host);
+  }
+  return host;
+};
+
+const withoutTrailingSlash = (pathname: string): string => {
+  if (Str.endsWith(TRAILING_SLASH)(pathname)) {
+    return Str.slice(NONE, -TRAILING_SLASH.length)(pathname);
+  }
+  return pathname;
+};
+
 const destinationOf = (href: string): string => {
   const url = new URL(href, document.baseURI);
-  const host = Str.startsWith(WEB_PREFIX)(url.host)
-    ? Str.slice(WEB_PREFIX.length)(url.host)
-    : url.host;
-  const pathname = Str.endsWith(TRAILING_SLASH)(url.pathname)
-    ? Str.slice(NONE, -TRAILING_SLASH.length)(url.pathname)
-    : url.pathname;
-  return `${host}${pathname}${url.hash}`;
+  return `${withoutWebPrefix(url.host)}${withoutTrailingSlash(url.pathname)}${url.hash}`;
 };
 
 const fillInfo = (info: Info, card: Card): void => {

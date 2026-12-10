@@ -33,8 +33,12 @@ const decodeShell = Schema.decodeUnknownOption(Schema.fromJsonString(Shell));
 
 const routeOf = (html: string): Option.Option<string> => {
   const document = new window.DOMParser().parseFromString(html, "text/html");
+  const stateElement = document.querySelector(STATE_SELECTOR);
+  if (stateElement === null) {
+    return Option.none();
+  }
   return pipe(
-    Option.fromNullishOr(document.querySelector(STATE_SELECTOR)?.textContent),
+    Option.fromNullishOr(stateElement.textContent),
     Option.flatMap(decodeShell),
     Option.map((shell) => Struct.get(shell["/Plover"].route, "_tag")),
   );

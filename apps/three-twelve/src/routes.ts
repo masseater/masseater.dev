@@ -46,7 +46,10 @@ const BOT_PREFIX = "Bot ";
 
 const botToken = (request: Request): string => {
   const header = request.headers.get("authorization") ?? "";
-  return Str.startsWith(BOT_PREFIX)(header) ? Str.slice(BOT_PREFIX.length)(header) : header;
+  if (Str.startsWith(BOT_PREFIX)(header)) {
+    return Str.slice(BOT_PREFIX.length)(header);
+  }
+  return header;
 };
 
 const authorize = (request: Request): Effect.Effect<void, Rejected, Stage> =>

@@ -23,13 +23,25 @@ const nonEmpty = (value: string | null | undefined): Option.Option<string> =>
 const problemWhen = (problem: boolean, message: string): readonly string[] =>
   Arr.filter([message], () => problem);
 
+const elementText = (element: Element | null): string | null => {
+  if (element === null) {
+    return null;
+  }
+  return element.textContent;
+};
+
+const metaContent = (element: Element | null): string | null => {
+  if (element === null) {
+    return null;
+  }
+  return element.getAttribute("content");
+};
+
 /** @internal */
 export const checkedPage = (page: string, html: string): Checked => {
   const document = new window.DOMParser().parseFromString(html, "text/html");
-  const title = nonEmpty(document.querySelector("title")?.textContent);
-  const description = nonEmpty(
-    document.querySelector('meta[name="description"]')?.getAttribute("content"),
-  );
+  const title = nonEmpty(elementText(document.querySelector("title")));
+  const description = nonEmpty(metaContent(document.querySelector('meta[name="description"]')));
   const headings = document.querySelectorAll("h1").length;
   const unsized = pipe(
     Arr.fromIterable(document.querySelectorAll("img")),

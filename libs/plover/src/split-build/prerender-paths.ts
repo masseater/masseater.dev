@@ -23,8 +23,12 @@ export const PRERENDER_HEADER = "x-plover-prerender";
 export const PRERENDER_LIST = "_prerender";
 
 /** @internal */
-export const withoutTrailingSlash = (base: string): string =>
-  Str.endsWith("/")(base) ? Str.slice(0, -1)(base) : base;
+export const withoutTrailingSlash = (base: string): string => {
+  if (Str.endsWith("/")(base)) {
+    return Str.slice(0, -1)(base);
+  }
+  return base;
+};
 
 /** @internal */
 export const pagePath =
@@ -46,7 +50,10 @@ const pathnameOf = (rawHref: string): Option.Option<string> => {
     return Option.none();
   }
   const url = new URL(rawHref, ORIGIN);
-  return url.origin === ORIGIN ? Option.some(url.pathname) : Option.none();
+  if (url.origin === ORIGIN) {
+    return Option.some(url.pathname);
+  }
+  return Option.none();
 };
 
 /** @internal */

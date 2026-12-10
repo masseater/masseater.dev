@@ -102,8 +102,12 @@ const avatarOf = (source: Source): Effect.Effect<string> =>
 /** @hime5 portfolio.og.og-image.png */
 type Png = Readonly<{ fileName: string; png: Uint8Array }>;
 
-const toFileName = (path: string): string =>
-  Str.startsWith(LEADING_SLASH)(path) ? Str.slice(LEADING_SLASH.length)(path) : path;
+const toFileName = (path: string): string => {
+  if (Str.startsWith(LEADING_SLASH)(path)) {
+    return Str.slice(LEADING_SLASH.length)(path);
+  }
+  return path;
+};
 
 const itemsOf =
   (cards: readonly Card[]) =>

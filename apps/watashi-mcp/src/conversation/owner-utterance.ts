@@ -148,7 +148,10 @@ const typedIn = (fragment: DefaultTreeAdapterTypes.DocumentFragment): readonly s
 
 const textsOf = (text: string): readonly string[] => {
   const fragment = parseFragment(text);
-  return hasTag(fragment, WAKE_TAGS) ? collectSpoken(fragment) : typedIn(fragment);
+  if (hasTag(fragment, WAKE_TAGS)) {
+    return collectSpoken(fragment);
+  }
+  return typedIn(fragment);
 };
 
 const utterancesOf = (candidate: Candidate): readonly Utterance[] =>

@@ -43,8 +43,10 @@ const withoutScripts = (html: string): string => {
   for (const script of document.querySelectorAll("script")) {
     script.remove();
   }
-  const doctype = document.doctype === null ? "" : `<!DOCTYPE ${document.doctype.name}>`;
-  return `${doctype}${document.documentElement.outerHTML}`;
+  if (document.doctype === null) {
+    return document.documentElement.outerHTML;
+  }
+  return `<!DOCTYPE ${document.doctype.name}>${document.documentElement.outerHTML}`;
 };
 
 const shown = (page: string, html: string): Effect.Effect<void> =>

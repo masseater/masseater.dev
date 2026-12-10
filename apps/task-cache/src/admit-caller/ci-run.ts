@@ -49,7 +49,10 @@ const BEARER_PREFIX = "Bearer ";
 
 const bearer = (request: Request): string => {
   const header = request.headers.get("authorization") ?? NO_TOKEN;
-  return Str.startsWith(BEARER_PREFIX)(header) ? Str.slice(BEARER_PREFIX.length)(header) : header;
+  if (Str.startsWith(BEARER_PREFIX)(header)) {
+    return Str.slice(BEARER_PREFIX.length)(header);
+  }
+  return header;
 };
 
 const ownsNamespace = (claims: Claimed, namespace: string): boolean =>

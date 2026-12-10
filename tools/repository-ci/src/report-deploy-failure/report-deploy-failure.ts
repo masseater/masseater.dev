@@ -106,7 +106,10 @@ const jobOf = (line: string): Option.Option<string> => {
     return Option.none();
   }
   const job = Str.slice(JOB_PREFIX.length, -JOB_SUFFIX.length)(line);
-  return Str.isNonEmpty(job) && !Str.includes(JOB_SUFFIX)(job) ? Option.some(job) : Option.none();
+  if (Str.isNonEmpty(job) && !Str.includes(JOB_SUFFIX)(job)) {
+    return Option.some(job);
+  }
+  return Option.none();
 };
 
 const reportedJobs = Effect.fn("reportedJobs")(function* reportedJobs(number: number) {

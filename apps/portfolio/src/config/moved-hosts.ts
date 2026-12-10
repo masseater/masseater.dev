@@ -11,10 +11,12 @@ const TRAILING_SLASH = "/";
 /** @hime5 portfolio.moved-hosts.start */
 const START = 0;
 
-const withoutTrailingSlash = (url: string): string =>
-  Str.endsWith(TRAILING_SLASH)(url)
-    ? Str.slice(START, url.length - TRAILING_SLASH.length)(url)
-    : url;
+const withoutTrailingSlash = (url: string): string => {
+  if (Str.endsWith(TRAILING_SLASH)(url)) {
+    return Str.slice(START, url.length - TRAILING_SLASH.length)(url);
+  }
+  return url;
+};
 
 /** @hime5 portfolio.config.moved-hosts.moved-host */
 export type MovedHost = Readonly<{ id: string; host: string; target: string }>;

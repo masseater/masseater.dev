@@ -53,8 +53,12 @@ const withBreak =
     return segment;
   };
 
-const stripLeadingBreak = (value: string): string =>
-  Str.startsWith(BREAK_OPPORTUNITY)(value) ? Str.slice(BREAK_OPPORTUNITY.length)(value) : value;
+const stripLeadingBreak = (value: string): string => {
+  if (Str.startsWith(BREAK_OPPORTUNITY)(value)) {
+    return Str.slice(BREAK_OPPORTUNITY.length)(value);
+  }
+  return value;
+};
 
 export const phrased = (text: string): string => {
   const segments = pipe(

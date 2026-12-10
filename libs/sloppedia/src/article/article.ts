@@ -65,7 +65,10 @@ const withoutMarkdownExtension = (name: string): string => {
   if (Str.endsWith(".mdx")(name)) {
     return Str.slice(0, -".mdx".length)(name);
   }
-  return Str.endsWith(".md")(name) ? Str.slice(0, -".md".length)(name) : name;
+  if (Str.endsWith(".md")(name)) {
+    return Str.slice(0, -".md".length)(name);
+  }
+  return name;
 };
 
 const slugOf = (path: string): string =>

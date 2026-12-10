@@ -30,11 +30,12 @@ export const stackProblems = (source: string): readonly string[] => {
       }
     },
   }).visit(parsed.program);
-  return found
-    ? [
-        `${STACK} deploys the app without plover's settings: its compatibility date and flags, notFoundHandling: "404-page" and Workers Traces. Deploy it with website from @masseater.dev/plover/stack.`,
-      ]
-    : [];
+  if (found) {
+    return [
+      `${STACK} deploys the app without plover's settings: its compatibility date and flags, notFoundHandling: "404-page" and Workers Traces. Deploy it with website from @masseater.dev/plover/stack.`,
+    ];
+  }
+  return [];
 };
 
 /** @internal */

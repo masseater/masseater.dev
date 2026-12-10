@@ -98,8 +98,12 @@ const refNameOf = (body: unknown): string =>
     Schema.decodeUnknownOption(RefBody)(body),
     Option.match({
       onNone: () => "",
-      onSome: ({ ref }) =>
-        Str.startsWith(HEADS_PREFIX)(ref) ? Str.slice(HEADS_PREFIX.length)(ref) : ref,
+      onSome: ({ ref }) => {
+        if (Str.startsWith(HEADS_PREFIX)(ref)) {
+          return Str.slice(HEADS_PREFIX.length)(ref);
+        }
+        return ref;
+      },
     }),
   );
 

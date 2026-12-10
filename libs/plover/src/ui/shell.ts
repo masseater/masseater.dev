@@ -50,8 +50,12 @@ export const titleOf = (site: Site, page: PageHead): string => {
 
 const fileIn =
   (base: string) =>
-  (file: string): string =>
-    `${Str.endsWith("/")(base) ? Str.slice(0, -1)(base) : base}/${file}`;
+  (file: string): string => {
+    if (Str.endsWith("/")(base)) {
+      return `${Str.slice(0, -1)(base)}/${file}`;
+    }
+    return `${base}/${file}`;
+  };
 
 const iconEntries = (base: string): readonly HtmlHead.Entry[] => {
   const file = fileIn(base);

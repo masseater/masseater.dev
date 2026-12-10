@@ -65,12 +65,15 @@ const split = (file: string, text: string): Effect.Effect<Parts, MissingFrontmat
   pipe(
     Arr.head(markdownParser.parse(text).children),
     Option.filter((node): node is Yaml => node.type === "yaml"),
-    Option.flatMap((node) =>
-      Option.map(Option.fromUndefinedOr(node.position?.end.offset), (endOffset) => ({
+    Option.flatMap((node) => {
+      if (node.position === undefined || node.position.end.offset === undefined) {
+        return Option.none();
+      }
+      return Option.some({
         yaml: node.value,
-        body: stripLeadingNewline(Str.slice(endOffset)(text)),
-      })),
-    ),
+        body: stripLeadingNewline(Str.slice(node.position.end.offset)(text)),
+      });
+    }),
     Effect.fromOption,
     Effect.mapError(() => MissingFrontmatter.make({ file })),
   );

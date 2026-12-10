@@ -15,7 +15,10 @@ const withoutScheme = (href: string): string => {
     return href;
   }
   const { protocol } = new URL(href);
-  return WEB_SCHEMES.has(protocol) ? Str.slice(`${protocol}//`.length)(href) : href;
+  if (WEB_SCHEMES.has(protocol)) {
+    return Str.slice(`${protocol}//`.length)(href);
+  }
+  return href;
 };
 
 /** @hime5 daw-view.panels.class */
