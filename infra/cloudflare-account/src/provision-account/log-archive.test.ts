@@ -19,12 +19,14 @@ const BUCKET_NAME = `${APP_NAME}-worker-logs`;
 /** @hime5 cloudflare-account.log-archive.test.japan-bucket-name */
 const JAPAN_BUCKET_NAME = `${BUCKET_NAME}-japan`;
 
+/** @hime5 cloudflare-account.log-archive.test.declared */
 const Declared = Schema.Struct({
   name: Schema.String,
   jurisdiction: Schema.optional(Schema.String),
   policies: Schema.optional(Schema.Unknown),
 });
 
+/** @hime5 cloudflare-account.log-archive.test.lifecycle */
 const Lifecycle = Schema.Struct({
   lifecycleRules: Schema.Array(Schema.Struct({ id: Schema.String })),
 });

@@ -12,9 +12,13 @@ import {
 
 import fixtures from "./traps.json" with { type: "json" };
 
+/** @hime5 monkey-test.arguments.attempt */
 export type Attempt = Readonly<{ label: string; arguments: Readonly<Record<string, unknown>> }>;
 
+/** @hime5 monkey-test.arguments.trap */
 type Trap = Readonly<{ name: string; value: unknown }>;
+
+/** @hime5 monkey-test.arguments.fields */
 type Fields = Readonly<Record<string, unknown>>;
 
 /** @hime5 monkey-test.arguments.random-attempts */

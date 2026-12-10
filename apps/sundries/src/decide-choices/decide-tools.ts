@@ -29,18 +29,21 @@ const fail = failedAt("decision model");
 
 const decode = Schema.decodeUnknownEffect(Decided);
 
+/** @hime5 sundries.decide-choices.decide-tools.decision-request */
 export type DecisionRequest = Readonly<{
   model: string;
   state: Readonly<{ snippets: (typeof DecideInput.Type)["snippets"] }>;
   questions: (typeof DecideInput.Type)["questions"];
 }>;
 
+/** @hime5 sundries.decide-choices.decide-tools.decide-bindings */
 export type DecideBindings = Readonly<{
   AI: Readonly<{
     run: (model: string, request: DecisionRequest, options: GatewayOptions) => Promise<unknown>;
   }>;
 }>;
 
+/** @hime5 sundries.decide-choices.decide-tools.decide */
 export type Decide = (
   input: typeof DecideInput.Type,
 ) => Effect.Effect<typeof Decided.Type, UpstreamFailed>;

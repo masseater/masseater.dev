@@ -15,15 +15,19 @@ import { playground } from "#/config/index.ts";
 import type { CheckerWorker } from "./checker-runner.ts";
 import { lintsOf, typeCompletion, typeHover } from "./language.ts";
 
+/** @hime5 rpp-kit-demo.editors.editor */
 export type Editor = Readonly<{ host: HTMLElement; doc: string; extensions: readonly Extension[] }>;
 
+/** @hime5 rpp-kit-demo.editors.checked */
 export type Checked = Readonly<{ doc: Text; lints: readonly Diagnostic[] }>;
 
+/** @hime5 rpp-kit-demo.editors.main-pane */
 export type MainPane = Readonly<{
   worker: Remote<CheckerWorker>;
   onChecked: (checked: Checked) => void;
 }>;
 
+/** @hime5 rpp-kit-demo.editors.replacement */
 export type Replacement = Readonly<{ view: EditorView; code: string }>;
 
 /** @hime5 rpp-kit-demo.editors.generated-path */

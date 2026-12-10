@@ -1,5 +1,6 @@
 import { Schema } from "effect";
 
+/** @hime5 watashi-protocol.view.view-node */
 export type ViewNode =
   | Readonly<{ type: "Headline"; text: string }>
   | Readonly<{
@@ -15,8 +16,10 @@ export type ViewNode =
   | Readonly<{ type: "List"; items: readonly string[] }>
   | Readonly<{ type: "Links"; items: readonly Readonly<{ label: string; href: string }>[] }>;
 
+/** @hime5 watashi-protocol.view.line-schema */
 const Line = Schema.NonEmptyString;
 
+/** @hime5 watashi-protocol.view.headline-schema */
 const Headline = Schema.Struct({
   type: Schema.Literal("Headline"),
   text: Line.annotate({
@@ -25,18 +28,22 @@ const Headline = Schema.Struct({
   }),
 }).annotate({ description: "The line a reader scans first. One per view, at the top" });
 
+/** @hime5 watashi-protocol.view.text-schema */
 const Text = Schema.Struct({ type: Schema.Literal("Text"), text: Line });
 
+/** @hime5 watashi-protocol.view.list-schema */
 const List = Schema.Struct({
   type: Schema.Literal("List"),
   items: Schema.NonEmptyArray(Line),
 });
 
+/** @hime5 watashi-protocol.view.link-item-schema */
 const LinkItem = Schema.Struct({
   label: Line,
   href: Schema.String.check(Schema.isPattern(/^https:\/\//u)),
 });
 
+/** @hime5 watashi-protocol.view.links-schema */
 const Links = Schema.Struct({
   type: Schema.Literal("Links"),
   items: Schema.NonEmptyArray(LinkItem),
@@ -67,8 +74,10 @@ const unionOf = (child: () => Schema.Codec<ViewNode>): Schema.Codec<ViewNode> =>
   return Schema.Union([Headline, point, fold, section, Text, List, Links]);
 };
 
+/** @hime5 watashi-protocol.view.view-node-schema */
 const ViewNodeSchema: Schema.Codec<ViewNode> = unionOf(() => ViewNodeSchema);
 
+/** @hime5 watashi-protocol.view.memo-view-schema */
 export const MemoView = Schema.Array(ViewNodeSchema).annotate({
   description:
     "UI for the memo as a tree of components. The portal renders it instead of reading the Markdown",

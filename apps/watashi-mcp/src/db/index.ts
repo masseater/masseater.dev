@@ -5,7 +5,14 @@ export type {
   ConversationChunk,
   ConversationSession,
 } from "./conversation.table.ts";
-export { LIFE_RECORDS, lifeRecord, SOURCES } from "./life-record.table.ts";
+export {
+  LIFE_RECORDS,
+  lifeRecord,
+  READ_RECORD,
+  READ_RECORDS,
+  RECORD_SOURCE,
+  SOURCES,
+} from "./life-record.table.ts";
 export { NOT_RETRACTED } from "./retractable.ts";
 export type { LifeRecordName, Source, LifeRow } from "./life-record.table.ts";
 export type { RevisionOp } from "./revision.table.ts";
@@ -36,4 +43,4 @@ export { ownerProfile } from "./owner-profile.table.ts";
 export type { OwnerProfile } from "./owner-profile.table.ts";
 export { STANCE, TRAIT_ORIGIN, TRAIT_STATUS, TRAIT_STORE } from "./owner-trait.table.ts";
 export { REVISION_ENTITY, REVISION_OP } from "./revision.table.ts";
-export { LIFE_RECORD, RECORD_SOURCE } from "./life-record.table.ts";
+export { LIFE_RECORD } from "./life-record.table.ts";

@@ -17,10 +17,13 @@ import type { Memory, RevisionOp, StorageFailed } from "#/db/index.ts";
 import { MemorySource } from "./memory-source.ts";
 import { evidenceOf, sourcesOf, tagsOf } from "./memory-store.server.ts";
 
+/** @hime5 watashi-mcp.memory.memory-writer.string-list */
 const StringList = Schema.Array(Schema.String);
 
+/** @hime5 watashi-mcp.memory.memory-writer.source-list */
 const SourceList = Schema.Array(MemorySource);
 
+/** @hime5 watashi-mcp.memory.memory-writer.memory-snapshot */
 export const MemorySnapshot = Schema.Struct({
   project: Schema.String,
   name: Schema.String,
@@ -41,12 +44,16 @@ export type MemorySnapshotValue = typeof MemorySnapshot.Type;
 
 export type MemorySnapshotFull = Required<MemorySnapshotValue>;
 
+/** @hime5 watashi-mcp.memory.memory-writer.writer */
 export type Writer = Readonly<{ actor: string; owner?: true }>;
 
+/** @hime5 watashi-mcp.memory.memory-writer.target */
 export type Target = Readonly<{ writer: Writer; op: RevisionOp }>;
 
+/** @hime5 watashi-mcp.memory.memory-writer.saved */
 export type Saved = Readonly<{ id: number; snapshot: MemorySnapshotValue }>;
 
+/** @hime5 watashi-mcp.memory.memory-writer.memory-result */
 export type MemoryResult = Readonly<{ written: readonly string[]; notices: readonly never[] }>;
 
 /** @hime5 watashi-mcp.memory-writer.server.next-id */

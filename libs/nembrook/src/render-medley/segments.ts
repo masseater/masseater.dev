@@ -4,12 +4,14 @@ import { SILENT, isSilent } from "./chords.ts";
 import type { PlanChord } from "./chords.ts";
 import { NONE } from "./units.ts";
 
+/** @hime5 nembrook.render-medley.segments.segment */
 export interface Segment {
   readonly at: number;
   readonly len: number;
   readonly chord: PlanChord;
 }
 
+/** @hime5 nembrook.render-medley.segments.harmony */
 export interface Harmony {
   readonly segments: readonly Segment[];
   readonly end: number;

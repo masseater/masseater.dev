@@ -11,6 +11,7 @@ import type { MemoValue, RevisionValue } from "#/watashi/index.ts";
 import { MemoMessage } from "./memo-message.ts";
 import type { MemoMessageValue } from "./memo-message.ts";
 
+/** @hime5 portal.memo.memo-article.entries */
 type Entries = readonly (readonly [string, string])[];
 
 /** @hime5 portal.memo-article.text */

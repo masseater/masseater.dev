@@ -3,7 +3,10 @@ import { UiSchema } from "effect/ui";
 
 import { AppRoute } from "#/routes/index.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 portal.shell.shell-message.shell-message
+ * @stability experimental
+ */
 export const ShellMessage = UiSchema.TaggedEnum({
   ChangedRoute: { route: AppRoute },
   ChangedDesktop: { desktop: Schema.Boolean },

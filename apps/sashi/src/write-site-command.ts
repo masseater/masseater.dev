@@ -30,6 +30,7 @@ const HEADERS_FILE = "_headers";
 /** @hime5 sashi.write-site-command.index */
 const INDEX = "index.html";
 
+/** @hime5 sashi.write-site-command.shelf */
 const Shelf = Schema.Struct({ references: Schema.Array(ReferenceSchema) });
 
 const encodeShelf = Schema.encodeEffect(Schema.fromJsonString(Shelf));

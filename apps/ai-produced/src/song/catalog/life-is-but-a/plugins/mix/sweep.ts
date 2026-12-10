@@ -32,6 +32,7 @@ const RISE = { floor: 240, depth: 2600 };
 /** @hime5 ai-produced.sweep.fall */
 const FALL = { floor: 150, depth: 1900 };
 
+/** @hime5 ai-produced.life-is-but-a.sweep.shape */
 interface Shape {
   readonly amount: number;
   readonly elapsed: number;
@@ -59,6 +60,7 @@ const fall = ({ amount, elapsed, duration }: Shape): number =>
 /** @hime5 ai-produced.sweep.shapes */
 const SHAPES: readonly ((shape: Shape) => number)[] = [pluck, swell, wobble, rise];
 
+/** @hime5 ai-produced.life-is-but-a.sweep.sweep */
 export interface Sweep {
   readonly shape: number;
   readonly amount: number;

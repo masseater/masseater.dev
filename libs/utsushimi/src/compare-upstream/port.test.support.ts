@@ -5,6 +5,7 @@ import { HARNESS_SEED, seededDraw } from "#/seeded.test.support.ts";
 /** @hime5 utsushimi.port.test.support.started */
 const STARTED = "started";
 
+/** @hime5 utsushimi.port.test.support.viewer */
 interface Viewer {
   readonly startViewer: (start: {
     readonly search: string;

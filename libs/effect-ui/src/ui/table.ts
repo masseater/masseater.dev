@@ -18,7 +18,10 @@ import type { HtmlElement } from "#/element-types.ts";
 /** @hime5 effect-ui.table.focusable */
 const FOCUSABLE = "0";
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 effect-ui.ui.table.table-label
+ */
 export type TableLabel =
   | Readonly<{ label: string; labelledBy?: never }>
   | Readonly<{ labelledBy: string; label?: never }>;
@@ -85,7 +88,10 @@ export const TableCell = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "td"> =>
 export const TableCaption = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "caption"> =>
   html.caption.class(TABLE_CAPTION_CLASS).attr("data-slot", "table-caption");
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 effect-ui.ui.table.column-heading
+ */
 export type ColumnHeading = Readonly<{ key?: string; label: string; className?: string }>;
 
 /** @stability experimental */

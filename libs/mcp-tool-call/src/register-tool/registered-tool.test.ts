@@ -6,6 +6,7 @@ import { expect } from "vite-plus/test";
 
 import { registeredTool } from "./registered-tool.ts";
 
+/** @hime5 mcp-tool-call.register-tool.registered-tool.empty */
 const Empty = pipe(Schema.Struct({}), Schema.toStandardSchemaV1, Schema.toStandardJSONSchemaV1);
 
 const answered = (): { content: { type: "text"; text: string }[] } => ({

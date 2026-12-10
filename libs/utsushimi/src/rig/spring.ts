@@ -1,6 +1,7 @@
 import { ONE, ZERO } from "#/consts.ts";
 import { Num } from "#/num.ts";
 
+/** @hime5 utsushimi.spring.spring-kind */
 export interface SpringKind {
   readonly stiffness: number;
   readonly damping: number;
@@ -11,6 +12,7 @@ export interface SpringKind {
   readonly drag: number;
 }
 
+/** @hime5 utsushimi.spring.drive */
 export interface Drive {
   readonly dt: number;
   readonly steps: number;
@@ -26,6 +28,7 @@ export interface Drive {
   readonly faceRadius: number;
 }
 
+/** @hime5 utsushimi.spring.tuning */
 export interface Tuning {
   readonly stiffness: number;
   readonly damping: number;
@@ -57,6 +60,7 @@ const SPRING = {
   bounceMax: 0.09,
 };
 
+/** @hime5 utsushimi.spring.spring-shape */
 export interface SpringShape {
   readonly phi: number;
   readonly speed: number;

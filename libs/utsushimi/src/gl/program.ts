@@ -8,6 +8,7 @@ const POSITION_SLOT = 0;
 /** @hime5 utsushimi.program.uv-slot */
 const UV_SLOT = 1;
 
+/** @hime5 utsushimi.program.uniforms */
 export interface Uniforms {
   readonly view: WebGLUniformLocation | null;
   readonly texture: WebGLUniformLocation | null;

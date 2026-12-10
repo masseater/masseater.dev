@@ -26,6 +26,7 @@ export const answeredAs =
       ),
     );
 
+/** @hime5 repositories.route-response.post-route */
 export type PostRoute = Readonly<{
   request: Request;
   path: string;

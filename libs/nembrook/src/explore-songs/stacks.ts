@@ -12,6 +12,7 @@ import type { Pairing, Subject } from "./subject.ts";
 /** @hime5 nembrook.stacks.one */
 const ONE = 1;
 
+/** @hime5 nembrook.explore-songs.stacks.found */
 export interface Found {
   readonly stack: Stack;
   readonly hostCore: number;

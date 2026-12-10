@@ -11,12 +11,15 @@ import { StarsDb, addStar, read, readCounts, removeStar, starsDbOf } from "./sta
 import type { Change, Target } from "./stars-store.server.ts";
 import { flooded, visitorOf } from "./visitor.server.ts";
 
+/** @hime5 portfolio.star-songs.stars-routes.slug */
 const Slug = Schema.String.check(Schema.isPattern(/^[\w-]+$/u));
 
 const Category = Schema.Literals(categories);
 
+/** @hime5 portfolio.star-songs.stars-routes.target-schema */
 const TargetSchema = Schema.Struct({ category: Category, slug: Slug });
 
+/** @hime5 portfolio.star-songs.stars-routes.category-params */
 const CategoryParams = Schema.Struct({ category: Category });
 
 /** @hime5 portfolio.stars-routes.server.counts-path */
@@ -34,6 +37,7 @@ const missingCounts: CountsState = { status: "missing" };
 /** @hime5 portfolio.stars-routes.server.too-many */
 const TOO_MANY = 429;
 
+/** @hime5 portfolio.star-songs.stars-routes.needs */
 type Needs = StarSite | StarsDb | HttpServerRequest.HttpServerRequest;
 
 const exists = Effect.fn("stars.exists")(function* exists(target: Target) {
@@ -100,7 +104,10 @@ const counts = HttpRouter.schemaPathParams(CategoryParams).pipe(
   ),
 );
 
-/** @hime5 portfolio.stars-routes.server.stars-routes @stability experimental */
+/**
+ * @hime5 portfolio.stars-routes.server.stars-routes
+ * @stability experimental
+ */
 export const starsRoutes = Layer.mergeAll(
   HttpRouter.add("GET", COUNTS_PATH, answered(counts)),
   HttpRouter.add("GET", TARGET_PATH, answered(readStars)),

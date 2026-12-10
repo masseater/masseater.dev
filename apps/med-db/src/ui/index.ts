@@ -1,4 +1,4 @@
-export { Badge } from "./badge.ts";
+export { BADGE_VARIANT, Badge } from "./badge.ts";
 export { Cell, DataTable, Row } from "./data-table.ts";
 export type { HtmlRow } from "./data-table.ts";
 export { Facts } from "./facts.ts";

@@ -32,6 +32,7 @@ export const bySlug = <Value>(found: Readonly<Record<string, Value>>): ReadonlyM
 /** @hime5 ai-produced.fumx-sources.fumx-by-slug */
 export const fumxBySlug = bySlug(fumxSongs);
 
+/** @hime5 ai-produced.fumx-sources.loaded */
 type Loaded = readonly [string, FumxPlugin];
 
 const loadedIn =
@@ -59,6 +60,7 @@ const songLoaded = (slug: string): Effect.Effect<FumxSong> =>
     onSome: (load) => Effect.promise(load),
   });
 
+/** @hime5 ai-produced.fumx-sources.fumx-source */
 export interface FumxSource {
   readonly song: FumxSong;
   readonly plugins: Plugins;

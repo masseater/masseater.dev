@@ -5,6 +5,7 @@ import type { HubSecretName } from "./credential-grants.ts";
 import { grantKeys } from "./github-oidc.ts";
 import type { Claims } from "./github-oidc.ts";
 
+/** @hime5 repositories.hub-secrets.hub-secrets-input */
 export type HubSecretsInput = Readonly<{
   secrets: Readonly<Record<HubSecretName, SecretsStoreSecret>>;
   grants: Readonly<Record<string, readonly string[]>>;

@@ -2,6 +2,7 @@ import { Array as Arr, Equal, Option, Record, Schema, pipe } from "effect";
 import { applyEdits, modify, parse } from "jsonc-parser";
 import type { FormattingOptions } from "jsonc-parser";
 
+/** @hime5 repositories.tailnet-policy.grant */
 export type Grant = Readonly<{
   src: readonly string[];
   dst: readonly string[];
@@ -10,22 +11,26 @@ export type Grant = Readonly<{
 
 export type Access = Pick<Grant, "src" | "ip">;
 
+/** @hime5 repositories.tailnet-policy.policy-entries */
 export type PolicyEntries = Readonly<{
   tagOwners: Readonly<Record<string, readonly string[]>>;
   grants: readonly Grant[];
 }>;
 
+/** @hime5 repositories.tailnet-policy.parsed-policy */
 const ParsedPolicy = Schema.Struct({
   tagOwners: Schema.optional(Schema.Record(Schema.String, Schema.Unknown)),
   grants: Schema.Unknown.pipe(Schema.Array, Schema.optional),
 });
 
+/** @hime5 repositories.tailnet-policy.parsed-grant */
 const ParsedGrant = Schema.Struct({
   src: Schema.Array(Schema.String),
   dst: Schema.Array(Schema.String),
   ip: Schema.Array(Schema.String),
 });
 
+/** @hime5 repositories.tailnet-policy.edit */
 type Edit = Readonly<{ path: readonly (string | number)[]; value?: unknown; insert?: boolean }>;
 
 /** @hime5 repositories.tailnet-policy.formatting */

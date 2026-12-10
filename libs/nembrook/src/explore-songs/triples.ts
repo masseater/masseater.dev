@@ -23,6 +23,7 @@ const TRIPLE = 3;
 /** @hime5 nembrook.triples.guest-chords */
 const GUEST_CHORDS = 0.5;
 
+/** @hime5 nembrook.explore-songs.triples.role */
 interface Role {
   readonly found: Found;
   readonly host: Placed;
@@ -31,6 +32,7 @@ interface Role {
   readonly guestCore: number;
 }
 
+/** @hime5 nembrook.explore-songs.triples.trio */
 interface Trio {
   readonly songs: ReadonlyMap<string, Song>;
   readonly first: Role;
@@ -127,6 +129,7 @@ const triosOf = (songs: ReadonlyMap<string, Song>, roles: readonly Role[]): read
     ),
   );
 
+/** @hime5 nembrook.explore-songs.triples.searched */
 export interface Searched {
   readonly songs: readonly Song[];
   readonly found: readonly Found[];

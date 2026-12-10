@@ -13,7 +13,7 @@ import {
 import type { ChildProcessSpawner } from "effect/process";
 
 import { launchBrowser } from "#/browser.ts";
-import { findingOf, installFailureOf } from "#/finding/index.ts";
+import { FindingKind, findingOf, installFailureOf } from "#/finding/index.ts";
 import type { Finding } from "#/finding/index.ts";
 import { detailOf, groupProblems } from "#/layout-problem/index.ts";
 import { chooseDocPages, pagesOfSite } from "#/probe-doc-generator/doc-pages.ts";
@@ -35,10 +35,11 @@ const BUILD_MINUTES = 5;
 /** @hime5 monkey-test.probe-doc-generator.success */
 const SUCCESS = 0;
 
+/** @hime5 monkey-test.probe-doc-generator.generator-input */
 type Generator = Readonly<{ published: PublishedBin; target: string; seed: number }>;
 
 const buildFailure = (target: string, detail: string): Finding =>
-  findingOf({ kind: "doc-build", target, detail });
+  findingOf({ kind: FindingKind.enums.docBuild, target, detail });
 
 const writePackages = Effect.fn("monkey.doc.write")(function* writePackages(
   input: Readonly<{ root: string; seed: number }>,
@@ -108,7 +109,11 @@ const probeSite = Effect.fn("monkey.doc.site")(function* probeSite(
   return pipe(
     groupProblems(problems),
     Arr.map((group) =>
-      findingOf({ kind: "doc-layout", target: input.target, detail: detailOf(group) }),
+      findingOf({
+        kind: FindingKind.enums.docLayout,
+        target: input.target,
+        detail: detailOf(group),
+      }),
     ),
   );
 });

@@ -7,6 +7,7 @@ import { writeReport } from "#/output.ts";
 import { daysFlag, outFlag, repoFlag } from "./flags.ts";
 import { acrossRepositories } from "./repositories.ts";
 
+/** @hime5 work-metrics.translations-command.fixes-row */
 const FixesRow = Schema.Struct({
   repository: Schema.String,
   number: Schema.Finite,
@@ -32,7 +33,10 @@ const runTranslations = Effect.fn("command.translations")(function* runTranslati
   });
 });
 
-/** @hime5 work-metrics.translations-command.translations-command @internal */
+/**
+ * @hime5 work-metrics.translations-command.translations-command
+ * @internal
+ */
 export const translationsCommand = Command.make(
   "translations",
   { repo: repoFlag, days: daysFlag, out: outFlag },

@@ -68,6 +68,7 @@ export const earDeform =
     Geometry.headPose(head, at);
   };
 
+/** @hime5 utsushimi.frame.frames */
 export interface Frames {
   readonly clumps: ReadonlyMap<string, Deform>;
   readonly hasClumps: boolean;

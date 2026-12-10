@@ -13,12 +13,14 @@ import { saveTranslated } from "./profile-save.server.ts";
 import type { ProfileFailure, ProfileOutcome } from "./profile-save.server.ts";
 import type { ProfileSource } from "./profile-source.server.ts";
 
+/** @hime5 watashi-mcp.build-traits.profile-write.writing */
 export type Writing = Effect.Effect<
   ProfileOutcome,
   ProfileFailure,
   ProfileAuthor | TraitTranslator | Database
 >;
 
+/** @hime5 watashi-mcp.build-traits.profile-write.draft */
 type Draft = Readonly<{
   source: ProfileSource;
   sourceHash: string;

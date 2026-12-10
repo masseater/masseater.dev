@@ -9,21 +9,45 @@ import { accessOAuthRoute } from "./access-oauth-login.ts";
 
 /** @hime5 repositories.access-oauth-login.test.support.team */
 const TEAM = "https://masseater.cloudflareaccess.com";
-/** @hime5 repositories.access-oauth-login.test.support.site @internal */
+/**
+ * @hime5 repositories.access-oauth-login.test.support.site
+ * @internal
+ */
 export const SITE = "personal.masseater.dev";
-/** @hime5 repositories.access-oauth-login.test.support.broker @internal */
+/**
+ * @hime5 repositories.access-oauth-login.test.support.broker
+ * @internal
+ */
 export const BROKER = "https://credentials.masseater.dev";
-/** @hime5 repositories.access-oauth-login.test.support.code @internal */
+/**
+ * @hime5 repositories.access-oauth-login.test.support.code
+ * @internal
+ */
 export const CODE = "issued-code";
-/** @hime5 repositories.access-oauth-login.test.support.created @internal */
+/**
+ * @hime5 repositories.access-oauth-login.test.support.created
+ * @internal
+ */
 export const CREATED = 201;
-/** @hime5 repositories.access-oauth-login.test.support.not-found @internal */
+/**
+ * @hime5 repositories.access-oauth-login.test.support.not-found
+ * @internal
+ */
 export const NOT_FOUND = 404;
-/** @hime5 repositories.access-oauth-login.test.support.ok @internal */
+/**
+ * @hime5 repositories.access-oauth-login.test.support.ok
+ * @internal
+ */
 export const OK = 200;
-/** @hime5 repositories.access-oauth-login.test.support.found @internal */
+/**
+ * @hime5 repositories.access-oauth-login.test.support.found
+ * @internal
+ */
 export const FOUND = 302;
-/** @hime5 repositories.access-oauth-login.test.support.bad-request @internal */
+/**
+ * @hime5 repositories.access-oauth-login.test.support.bad-request
+ * @internal
+ */
 export const BAD_REQUEST = 400;
 
 /** @internal */
@@ -87,7 +111,10 @@ const answering =
       ),
     );
 
-/** @hime5 repositories.access-oauth-login.test.support.network @internal */
+/**
+ * @hime5 repositories.access-oauth-login.test.support.network
+ * @internal
+ */
 export const network = setupServer();
 
 /** @internal */

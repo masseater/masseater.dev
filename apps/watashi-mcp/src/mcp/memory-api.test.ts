@@ -28,6 +28,7 @@ const ONE_REVISION = 1;
 /** @hime5 watashi-mcp.memory-api.test.two-revisions */
 const TWO_REVISIONS = 2;
 
+/** @hime5 watashi-mcp.mcp.memory-api.test.reply */
 type Reply = Readonly<{ status: number; body: unknown }>;
 
 /** @hime5 watashi-mcp.memory-api.test.bicycle */

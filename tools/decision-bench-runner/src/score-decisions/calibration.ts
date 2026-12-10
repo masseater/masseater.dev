@@ -15,6 +15,7 @@ const FULL = 1;
 /** @hime5 decision-bench-runner.calibration.calibration-bins */
 const CALIBRATION_BINS = 10;
 
+/** @hime5 decision-bench-runner.calibration.forecast */
 interface Forecast {
   readonly sample: Sample;
   readonly brier: number;

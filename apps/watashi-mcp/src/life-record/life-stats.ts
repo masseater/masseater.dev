@@ -9,6 +9,7 @@ import type { Daily, StatEvent, Summary } from "./life-daily.ts";
 import { bucketsOf, dailyFor, optional } from "./life-groups.ts";
 import type { Bucket, BucketValue, Measured, StatsData } from "./life-groups.ts";
 
+/** @hime5 watashi-mcp.life-record.life-stats.stats-request */
 export type StatsRequest = Readonly<{
   metrics: readonly string[];
   period: Period;
@@ -16,6 +17,7 @@ export type StatsRequest = Readonly<{
   compare: Option.Option<Period>;
 }>;
 
+/** @hime5 watashi-mcp.life-record.life-stats.metric-stats */
 export type MetricStats = Summary &
   Readonly<{
     metric: string;

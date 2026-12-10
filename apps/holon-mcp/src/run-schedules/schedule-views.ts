@@ -106,6 +106,7 @@ const upcoming = ({
     Option.getOrElse(Arr.empty),
   );
 
+/** @hime5 holon-mcp.schedule-views.detail-parts */
 type DetailParts = Readonly<{
   schedule: Schedule;
   view: ScheduleView;

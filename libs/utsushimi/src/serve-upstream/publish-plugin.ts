@@ -28,17 +28,20 @@ const WASM_FILES = [WASM_LOADER, "vision_wasm_internal.wasm"] as const;
 /** @hime5 utsushimi.publish-plugin.sequential */
 const SEQUENTIAL = { concurrency: 1 } as const;
 
+/** @hime5 utsushimi.publish-plugin.root */
 interface Root {
   readonly directory: string;
   readonly entry: string;
   readonly prefix: string;
 }
 
+/** @hime5 utsushimi.serve-upstream.publish-plugin.published */
 interface Published {
   readonly fileName: string;
   readonly source: Uint8Array;
 }
 
+/** @hime5 utsushimi.publish-plugin.publish-options */
 interface PublishOptions {
   readonly cache: string;
   readonly base: string;

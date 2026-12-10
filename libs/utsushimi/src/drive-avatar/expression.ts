@@ -8,6 +8,7 @@ import type { ExpressionSpec } from "#/rig/index.ts";
 import { EX_KEYS, NEUTRAL } from "./expressions.ts";
 import type { ExKey, ExpressionTable } from "./expressions.ts";
 
+/** @hime5 utsushimi.drive-avatar.expression.dynamics */
 interface Dynamics {
   readonly delay: number;
   readonly rate: number;
@@ -42,6 +43,7 @@ const EXPRESSION = {
 /** @hime5 utsushimi.expression.iris-diff */
 const IRIS_DIFF = /ハート|しいたけ|ぐるぐる|闇|黒/u;
 
+/** @hime5 utsushimi.expression.ex-values */
 export type ExValues = Record<ExKey, number> & {
   eyeMul: number;
   mouthWidth: number;
@@ -82,12 +84,14 @@ const dampingOf = (dynamics: Dynamics, live: number): number => {
 
 const followOf = (dt: number, rate: number): number => ONE - Math.exp(-dt * rate);
 
+/** @hime5 utsushimi.expression.diff-weighing */
 export interface DiffWeighing {
   readonly dt: number;
   readonly hide: boolean;
   readonly elapsed: number;
 }
 
+/** @hime5 utsushimi.expression.scale */
 type Scale = "eyeMul" | "eyeMulR" | "eyeMulL" | "mouthWidth";
 
 const scaleOf = (spec: ExpressionSpec, key: Scale): number => spec[key] ?? ONE;

@@ -1,5 +1,6 @@
 import { Array as Arr, pipe } from "effect";
 
+/** @hime5 work-metrics.markdown.row */
 export type Row = Readonly<Record<string, string | number>>;
 
 /** @hime5 work-metrics.markdown.separator */

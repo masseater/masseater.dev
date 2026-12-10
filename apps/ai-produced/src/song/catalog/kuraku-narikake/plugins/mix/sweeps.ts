@@ -13,6 +13,7 @@ const PAD = 0.25;
 /** @hime5 ai-produced.sweeps.silent */
 const SILENT = 0;
 
+/** @hime5 ai-produced.kuraku-narikake.sweeps.sweep-shape */
 export interface SweepShape {
   readonly kind: SvfKind;
   readonly resonance: number;

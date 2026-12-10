@@ -3,6 +3,7 @@ import { MathUtils, Vector2, Vector3 } from "three";
 
 import type { Framing } from "#/view/index.ts";
 
+/** @hime5 tactics-base.steer.steering */
 export type Steering = Readonly<{
   host: HTMLElement;
   move: (change: (framing: Framing) => Framing) => void;

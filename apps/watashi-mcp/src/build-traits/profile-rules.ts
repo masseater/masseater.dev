@@ -10,8 +10,10 @@ const NONE = 0;
 
 type MergedRule = MergedValue["rules"][number];
 
+/** @hime5 watashi-mcp.build-traits.profile-rules.weights */
 type Weights = Readonly<Record<string, number>>;
 
+/** @hime5 watashi-mcp.build-traits.profile-rules.seen */
 type Seen = readonly number[];
 
 type Claimed = Readonly<Omit<Rule, "id">>;
@@ -78,6 +80,7 @@ export const rulesOf = ({
 
 export const ruleKey = (id: number): string => `R${String(id)}`;
 
+/** @hime5 watashi-mcp.build-traits.profile-rules.edit-rule */
 export type EditRule = Readonly<Omit<Rule, "refs" | "id"> & { id: string }>;
 
 export const editInputOf = (rules: readonly Rule[]): readonly EditRule[] =>

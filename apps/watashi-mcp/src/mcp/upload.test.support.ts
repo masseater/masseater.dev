@@ -82,7 +82,10 @@ const verify = (request: Request): Effect.Effect<Option.Option<Principal>> =>
 
 const run = runner(testLayer);
 
-/** @hime5 watashi-mcp.upload.test.support.gate @internal */
+/**
+ * @hime5 watashi-mcp.upload.test.support.gate
+ * @internal
+ */
 export const gate: Gate<WatashiServices> = { verify, run };
 
 /** @internal */

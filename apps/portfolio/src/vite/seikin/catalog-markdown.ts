@@ -39,6 +39,7 @@ const CREDIT_PREFIX = "画像: ";
 /** @hime5 portfolio.catalog-markdown.youtube */
 const YOUTUBE = "youtube";
 
+/** @hime5 portfolio.seikin.catalog-markdown.nodes */
 type Nodes = readonly RootContent[];
 
 type Fn<Input, Output> = (input: Input) => Output;

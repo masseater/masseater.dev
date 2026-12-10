@@ -1,4 +1,5 @@
 import { runMainWith } from "@r_masseater/node-repo/node-main";
+import { TaskIdSchema } from "bench-summary/schema";
 import type { TaskId } from "bench-summary/schema";
 import { Effect, Number as Num, Schema, Array as Arr, pipe } from "effect";
 
@@ -7,8 +8,7 @@ import type { Item, NoulItem } from "#/item/index.ts";
 import { askThrice, splitOf, tally, writeLabeled } from "#/label-items/index.ts";
 import { Opus, benchLayer } from "#/runtime.ts";
 
-/** @hime5 decision-bench-runner.build-rules-command.task */
-const TASK: TaskId = "rules";
+const TASK: TaskId = TaskIdSchema.enums.rules;
 
 /** @hime5 decision-bench-runner.build-rules-command.pairs-per-round */
 const PAIRS_PER_ROUND = 5;
@@ -47,10 +47,12 @@ const LICENSE = "CC BY-SA 4.0";
 const GENERATOR_SYSTEM =
   "あなたは日本企業の社内規程と、その運用で起きる判断事例を作る作成者です。指定の形式で返してください。";
 
+/** @hime5 decision-bench-runner.build-rules-command.regulation-schema-codec */
 const RegulationSchema = Schema.Struct({
   articles: Schema.Array(Schema.Struct({ title: Schema.String, body: Schema.String })),
 });
 
+/** @hime5 decision-bench-runner.build-rules-command.cases-schema-codec */
 const CasesSchema = Schema.Struct({
   pairs: Schema.Array(
     Schema.Struct({

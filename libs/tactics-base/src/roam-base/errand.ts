@@ -4,10 +4,13 @@ import { MathUtils } from "three";
 import { TICK } from "#/dust/index.ts";
 import { hash } from "#/hash.ts";
 
+/** @hime5 tactics-base.errand.duty */
 export type Duty = "hop" | "sortie" | "stay";
 
+/** @hime5 tactics-base.errand.assignment */
 export type Assignment = Readonly<{ duty: Duty; salt: number }>;
 
+/** @hime5 tactics-base.errand.errand */
 export type Errand =
   | Readonly<{ kind: "gone" }>
   | Readonly<{ kind: "home" }>
@@ -15,16 +18,22 @@ export type Errand =
   | Readonly<{ kind: "sortie"; age: number; returning: boolean; heading: number }>
   | Readonly<{ kind: "spare" }>;
 
+/** @hime5 tactics-base.errand.site */
 export type Site = "pad" | "spare";
 
+/** @hime5 tactics-base.errand.wisp */
 export type Wisp = Readonly<{ kind: "plume" | "puff"; at: Site }>;
 
+/** @hime5 tactics-base.errand.beat */
 export type Beat = Readonly<{ errand: Errand; wisps: readonly Wisp[] }>;
 
+/** @hime5 tactics-base.errand.range */
 type Range = Readonly<{ base: number; spread: number }>;
 
+/** @hime5 tactics-base.errand.hop-plan */
 type HopPlan = Readonly<{ start: number; away: number; back: number }>;
 
+/** @hime5 tactics-base.errand.sortie-plan */
 type SortiePlan = Readonly<{ start: number; away: number; period: number }>;
 
 /** @hime5 tactics-base.errand.hop */

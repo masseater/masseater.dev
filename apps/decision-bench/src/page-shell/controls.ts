@@ -3,6 +3,7 @@ import type { AppRouteType } from "#/config/index.ts";
 import type { FilterControls } from "#/filter-models/index.ts";
 import type { SortState } from "#/sort-table/index.ts";
 
+/** @hime5 decision-bench.controls.sort-request */
 export type SortRequest = Readonly<{ table: string; column: string }>;
 
 /** @stability experimental */

@@ -30,6 +30,7 @@ import { cloudflare } from "#/cloudflare-layer.ts";
 import { grantPermissions } from "#/grant-token-permissions/index.ts";
 import { ISSUED_TOKEN_PREFIX } from "#/issue-cloudflare-token/index.ts";
 
+/** @hime5 repositories.cloudflare-tokens-command.token */
 type Token = Readonly<{
   id?: string | null | undefined;
   name?: string | null | undefined;
@@ -70,6 +71,7 @@ const inventory = <Failure>(
     Effect.catchCause((cause) => Console.log(`${scope}\tunavailable\t${Cause.pretty(cause)}`)),
   );
 
+/** @hime5 repositories.cloudflare-tokens-command.policy */
 type Policy = Readonly<{
   effect: string;
   permissionGroups: readonly Readonly<{ id: string; name?: string | null | undefined }>[];

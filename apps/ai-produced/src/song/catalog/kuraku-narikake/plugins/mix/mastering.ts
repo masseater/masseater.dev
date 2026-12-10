@@ -3,8 +3,12 @@ import { Schema } from "effect";
 
 import mastering from "#/song/catalog/kuraku-narikake/plugins/mix/score/mastering.json";
 
+import { KIND } from "./coefficients.ts";
+
+/** @hime5 ai-produced.kuraku-narikake.mastering.knee-schema */
 const KneeSchema = Schema.Struct({ threshold: Schema.Finite, knee: Schema.Finite });
 
+/** @hime5 ai-produced.kuraku-narikake.mastering.band-schema */
 const BandSchema = Schema.Struct({
   threshold: Schema.Finite,
   ratio: Schema.Finite,
@@ -15,6 +19,7 @@ const BandSchema = Schema.Struct({
   clip: KneeSchema,
 });
 
+/** @hime5 ai-produced.kuraku-narikake.mastering.drum-schema */
 const DrumSchema = Schema.Struct({
   threshold: Schema.Finite,
   ratio: Schema.Finite,
@@ -28,13 +33,15 @@ const DrumSchema = Schema.Struct({
   out: Schema.Finite,
 });
 
+/** @hime5 ai-produced.kuraku-narikake.mastering.eq-schema */
 const EqSchema = Schema.Struct({
-  kind: Schema.Literals(["peak", "high"]),
+  kind: Schema.Literals([KIND.peak, KIND.high]),
   hertz: Schema.Finite,
   resonance: Schema.Finite,
   gain: Schema.Finite,
 });
 
+/** @hime5 ai-produced.kuraku-narikake.mastering.limit-schema */
 const LimitSchema = Schema.Struct({
   ceiling: Schema.Finite,
   lookahead: Schema.Finite,
@@ -43,6 +50,7 @@ const LimitSchema = Schema.Struct({
   truePeak: Schema.Boolean,
 });
 
+/** @hime5 ai-produced.kuraku-narikake.mastering.mastering-schema */
 const MasteringSchema = Schema.Struct({
   drum: DrumSchema,
   butterworth: Schema.Finite,

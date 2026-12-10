@@ -5,6 +5,7 @@ import type { KnownTraitValue, ObservationValue } from "#/trait/trait-analysis.t
 import { isActive, keyText } from "./trait-state.ts";
 import type { BatchSource, Candidates, Checked, Step, TraitState } from "./trait-state.ts";
 
+/** @hime5 watashi-mcp.trait.trait-check.checking */
 export type Checking = Step & Readonly<{ candidates: Candidates }>;
 
 /** @hime5 watashi-mcp.trait-check.min-quote-length */

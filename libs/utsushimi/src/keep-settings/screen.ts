@@ -7,10 +7,13 @@ import { Storage } from "#/storage.ts";
 import type { ModelKeys } from "./keys.ts";
 import { SHARED_KEYS } from "./keys.ts";
 
+/** @hime5 utsushimi.screen.view-knob */
 export type ViewKnob = "cx" | "cy" | "half";
 
+/** @hime5 utsushimi.screen.saved-view */
 const SavedView = Schema.Struct({ cx: Schema.Finite, cy: Schema.Finite, half: Schema.Finite });
 
+/** @hime5 utsushimi.screen.sections-schema */
 const SectionsSchema = Schema.Record(Schema.String, Schema.Boolean);
 
 export type Sections = typeof SectionsSchema.Type;

@@ -5,12 +5,16 @@ import type { Spanned, TempoOutline } from "./outline.ts";
 import type { Chunk, Line } from "./parse.ts";
 import type { TempoPoint } from "./types.ts";
 
+/** @hime5 rpp-kit.tempo.meter */
 type Meter = Readonly<{ numerator: number; denominator: number }>;
 
+/** @hime5 rpp-kit.tempo.ramp */
 type Ramp = Readonly<{ time: number; bpm: number; slope: number; duration: number }>;
 
+/** @hime5 rpp-kit.tempo.segment */
 type Segment = Ramp & Readonly<{ beat: number }>;
 
+/** @hime5 rpp-kit.tempo.tempo-map */
 export type TempoMap = Readonly<{
   outline: TempoOutline;
   points: readonly TempoPoint[];
@@ -72,6 +76,7 @@ const shapeOf = (line: Line): TempoPoint["shape"] =>
     Match.orElse(() => "square" as const),
   );
 
+/** @hime5 rpp-kit.tempo.envelope */
 type Envelope = Readonly<{ points: readonly TempoPoint[]; first: Option.Option<Spanned> }>;
 
 const envelopeOf = (root: Chunk, project: TempoOutline): Envelope => {

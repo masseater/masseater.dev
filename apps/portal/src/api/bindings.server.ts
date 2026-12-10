@@ -12,6 +12,7 @@ import { PERSONAL_ORIGIN } from "#/config/index.ts";
 
 export type Methods<Entrypoint> = Readonly<Omit<Entrypoint, keyof Rpc.WorkerEntrypointBranded>>;
 
+/** @hime5 portal.api.bindings.upstream-bindings */
 export type UpstreamBindings = Readonly<{
   PERSONAL: Readonly<{ fetch: (input: string) => Promise<Response> }>;
   WATASHI: Methods<WatashiPortalRpc>;

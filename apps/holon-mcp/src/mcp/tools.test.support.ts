@@ -45,13 +45,16 @@ export const bindings: Effect.Effect<RequestBindings> = d1.database.pipe(
   Effect.map((database) => ({ CLAUDE_REQUESTS: database, CLAUDE_ROUTINE: routine })),
 );
 
+/** @hime5 holon-mcp.tools.test.support.args */
 export type Args = Readonly<Record<string, unknown>>;
 
+/** @hime5 holon-mcp.tools.test.support.called */
 export type Called = Readonly<{ isError: boolean; text: string }>;
 
 /** @hime5 holon-mcp.tools.test.support.data-line */
 const DATA_LINE = /^data: (?<json>.+)$/mu;
 
+/** @hime5 holon-mcp.tools.test.support.call-result */
 const CallResult = Schema.Struct({
   content: Schema.Array(Schema.Struct({ type: Schema.String, text: Schema.String })),
   isError: Schema.optionalKey(Schema.Boolean),

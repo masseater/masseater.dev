@@ -31,10 +31,12 @@ const ARRANGE_STEPS = Arr.makeBy(ARRANGE.steps, (index) => ARRANGE.narrowest * D
 /** @hime5 daw-view.metrics.roll-bars */
 export const ROLL_BARS = Arr.makeBy(ROLL.steps, (index) => ROLL.widest / DOUBLE ** index);
 
+/** @hime5 daw-view.metrics.raster */
 export interface Raster extends Size {
   readonly ratio: number;
 }
 
+/** @hime5 daw-view.metrics.page */
 export interface Page {
   readonly scale: number;
   readonly width: number;

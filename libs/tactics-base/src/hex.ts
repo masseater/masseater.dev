@@ -1,6 +1,7 @@
 import { Array as Arr, pipe } from "effect";
 import { MathUtils, Vector3 } from "three";
 
+/** @hime5 tactics-base.hex.cell */
 export type Cell = Readonly<{ column: number; row: number }>;
 
 /** @hime5 tactics-base.hex.root */
@@ -49,6 +50,7 @@ export const ringOf = ({ column, row }: Cell): readonly Cell[] => [
   ),
 ];
 
+/** @hime5 tactics-base.hex.axial */
 export type Axial = Readonly<{ slant: number; rise: number }>;
 
 export const axialOf = ({ column, row }: Cell): Axial => ({

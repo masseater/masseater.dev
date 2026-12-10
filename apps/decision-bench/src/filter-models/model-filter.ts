@@ -21,8 +21,8 @@ const ScopeToggle = makeToggleGroup({ value: Scope });
 
 /** @hime5 decision-bench.model-filter.scopes */
 const SCOPES = [
-  { value: "top", text: `上位 ${TOP_COUNT}` },
-  { value: "all", text: `すべて（${TOTAL}）` },
+  { value: Scope.enums.top, text: `上位 ${TOP_COUNT}` },
+  { value: Scope.enums.all, text: `すべて（${TOTAL}）` },
 ] as const;
 
 /** @hime5 decision-bench.model-filter.items */

@@ -17,6 +17,7 @@ import type { NicoComment } from "#/tracklist/index.ts";
 
 import { NicoError } from "./nico-error.ts";
 
+/** @hime5 niconico-comments.nico.video */
 export type Video = Readonly<{ id: number; videoId: string }>;
 
 export class Niconico extends Context.Service<
@@ -63,6 +64,7 @@ const FIRST_FAILING_STATUS = 400;
 /** @hime5 niconico-comments.nico.easy */
 const EASY = "easy";
 
+/** @hime5 niconico-comments.nico.listing */
 const Listing = Schema.Array(
   Schema.Struct({
     id: Schema.Int,
@@ -71,24 +73,31 @@ const Listing = Schema.Array(
   }),
 );
 
+/** @hime5 niconico-comments.nico.target */
 const Target = Schema.Struct({ id: Schema.String, fork: Schema.String });
 
+/** @hime5 niconico-comments.nico.thread-params */
 const ThreadParams = Schema.Struct({ targets: Schema.Array(Target), language: Schema.String });
 
+/** @hime5 niconico-comments.nico.nv-comment */
 const NvComment = Schema.Struct({
   server: Schema.String,
   threadKey: Schema.String,
   params: ThreadParams,
 });
 
+/** @hime5 niconico-comments.nico.watch */
 const Watch = Schema.Struct({
   data: Schema.Struct({ comment: Schema.Struct({ nvComment: NvComment }) }),
 });
 
+/** @hime5 niconico-comments.nico.entry */
 const Entry = Schema.Struct({ no: Schema.Finite, vposMs: Schema.Finite, body: Schema.String });
 
+/** @hime5 niconico-comments.nico.thread */
 const Thread = Schema.Struct({ fork: Schema.String, comments: Schema.Array(Entry) });
 
+/** @hime5 niconico-comments.nico.threads */
 const Threads = Schema.Struct({ data: Schema.Struct({ threads: Schema.Array(Thread) }) });
 
 const decodeListing = Schema.decodeUnknownEffect(Listing);

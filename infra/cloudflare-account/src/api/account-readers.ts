@@ -2,6 +2,7 @@ import { ApiToken, CloudflareEnvironment, Workers } from "@alchemy.run/cloudflar
 import { listTokensPermissionGroups } from "@distilled.cloud/cloudflare/accounts";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 
+/** @hime5 cloudflare-account.account-readers.web-analytics-token-env */
 export type WebAnalyticsTokenEnv = Readonly<{ WEB_ANALYTICS_TOKEN: string }>;
 
 export const webAnalyticsReader = Effect.fn("webAnalyticsReader")(function* webAnalyticsReader(

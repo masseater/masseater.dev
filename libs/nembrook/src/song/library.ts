@@ -3,6 +3,7 @@ import { Array as Arr, Option, Schema, pipe } from "effect";
 import { preparedOf } from "./describe.ts";
 import type { Song, SongData } from "./song.ts";
 
+/** @hime5 nembrook.song.library.hot-part-schema */
 export const HotPartSchema = Schema.Struct({
   bar: Schema.Int,
   bars: Schema.Int,
@@ -11,11 +12,13 @@ export const HotPartSchema = Schema.Struct({
 
 export type HotPart = typeof HotPartSchema.Type;
 
+/** @hime5 nembrook.song.library.library-source */
 export interface LibrarySource {
   readonly songs: readonly SongData[];
   readonly hot: Readonly<Record<string, readonly HotPart[]>>;
 }
 
+/** @hime5 nembrook.song.library */
 export interface Library {
   readonly songs: readonly Song[];
   readonly lookup: (key: string) => Option.Option<Song>;

@@ -54,20 +54,24 @@ const CADENCE: Readonly<Record<number, number>> = {
   11: 0.15,
 };
 
+/** @hime5 nembrook.song.join.side */
 export interface Side {
   readonly root: number;
   readonly profile: readonly number[];
 }
 
+/** @hime5 nembrook.song.join.crossing */
 export interface Crossing {
   readonly out: Side;
   readonly into: Side;
 }
 
+/** @hime5 nembrook.song.join.shifted-crossing */
 export interface ShiftedCrossing extends Crossing {
   readonly shift: number;
 }
 
+/** @hime5 nembrook.song.join.join-fit */
 export interface JoinFit {
   readonly shift: number;
   readonly chordMove: Option.Option<number>;

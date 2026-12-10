@@ -4,11 +4,13 @@ import type { RankingSearch } from "#/config/index.ts";
 
 import type { PeriodValue } from "./search.ts";
 
+/** @hime5 nimado.period.window */
 export interface Window {
   readonly start: string;
   readonly end: string;
 }
 
+/** @hime5 nimado.period.input */
 export type Input = Readonly<{ search: RankingSearch; dates: readonly string[] }>;
 
 /** @hime5 nimado.period.date-start */

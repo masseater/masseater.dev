@@ -14,12 +14,14 @@ export const FIELD = {
   layer: "layer",
 } as const;
 
-/** @hime5 nembrook.timeline.messages.fields */
 export const FIELDS = [FIELD.src, FIELD.len, FIELD.shift, FIELD.at, FIELD.layer] as const;
 
 export type Field = (typeof FIELDS)[number];
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.timeline.model.messages.selection
+ */
 export const Selection = UiSchema.TaggedEnum({
   Nothing: {},
   Block: { id: Schema.String },
@@ -29,7 +31,10 @@ export const Selection = UiSchema.TaggedEnum({
 /** @stability experimental */
 export type AnySelection = typeof Selection.Type;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.timeline.model.messages.drag
+ */
 export const Drag = UiSchema.TaggedEnum({
   Idle: {},
   Held: {
@@ -42,10 +47,16 @@ export const Drag = UiSchema.TaggedEnum({
   },
 });
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.timeline.model.messages.timeline-page-props
+ */
 export const TimelinePageProps = Schema.Struct({ project: ProjectSchema, selection: Selection });
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.timeline.model.messages.timeline-page-model
+ */
 export const TimelinePageModel = Schema.Struct({
   from: Schema.Int,
   drag: Drag,
@@ -66,7 +77,10 @@ const ID = { id: Schema.String } as const;
 /** @hime5 nembrook.timeline.messages.point */
 const POINT = { x: Schema.Finite, y: Schema.Finite } as const;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.timeline.model.messages.timeline-page-message
+ */
 export const TimelinePageMessage = UiSchema.TaggedEnum({
   SubmittedAddBlock: { song: Schema.String },
   CompletedAddBlock: { ids: Schema.Array(Schema.String) },
@@ -108,10 +122,16 @@ export const TimelinePageMessage = UiSchema.TaggedEnum({
 /** @stability experimental */
 export type TimelineMessage = typeof TimelinePageMessage.Type;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.timeline.model.messages.timeline-page-events
+ */
 export const TimelinePageEvents = UiSchema.TaggedEnum({ Selected: { selection: Selection } });
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.timeline.model.messages.markup
+ */
 export type Markup = Html.H<TimelineMessage>;
 
 /** @hime5 nembrook.timeline.messages.timeline */

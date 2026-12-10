@@ -15,31 +15,39 @@ import {
 import { attemptsOf } from "#/probe-tools/arguments.ts";
 import type { Outcome } from "#/probe-tools/outcome.ts";
 
+/** @hime5 monkey-test.portal-calls.hint */
 const Hint = Schema.optional(Schema.Boolean);
 
+/** @hime5 monkey-test.portal-calls.read-only */
 const ReadOnly = Schema.Struct({ readOnlyHint: Hint });
 
+/** @hime5 monkey-test.portal-calls.tool-shape */
 const ToolShape = Schema.Struct({
   name: Schema.String,
   inputSchema: Schema.Unknown,
   annotations: Schema.optional(ReadOnly),
 });
 
+/** @hime5 monkey-test.portal-calls.reported-call */
 const ReportedCall = Schema.Struct({
   kind: Schema.Literals(["answered", "error", "timeout"]),
   message: Schema.optional(Schema.String),
 });
 
+/** @hime5 monkey-test.portal-calls.portal-tools-json */
 export const PortalToolsJson = ToolShape.pipe(Schema.Array, Schema.fromJsonString);
 
+/** @hime5 monkey-test.portal-calls.reported-json */
 export const ReportedJson = ReportedCall.pipe(Schema.Array, Schema.fromJsonString);
 
+/** @hime5 monkey-test.portal-calls.calls-json */
 export const CallsJson = Schema.Unknown.pipe(Schema.Array, Schema.fromJsonString);
 
 export type PortalTool = typeof ToolShape.Type;
 
 export type Reported = typeof ReportedCall.Type;
 
+/** @hime5 monkey-test.portal-calls.portal-call */
 export type PortalCall = Readonly<{ tool: string; label: string; arguments: unknown }>;
 
 /** @hime5 monkey-test.portal-calls.shortest-repeated */
@@ -54,6 +62,7 @@ const SERVER_ERROR = /HTTP 5\d\d|internal error|-32603|[A-Z]+_ERROR \(code = \d+
 /** @hime5 monkey-test.portal-calls.output-violation */
 const OUTPUT_VIOLATION = /^Output validation error|^Tool ".+" not found/u;
 
+/** @hime5 monkey-test.portal-calls.fields */
 type Fields = Readonly<Record<string, unknown>>;
 
 const withoutFirstCharacter = (text: string): string =>

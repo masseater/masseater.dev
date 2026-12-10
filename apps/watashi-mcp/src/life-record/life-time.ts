@@ -2,19 +2,28 @@ import { DateTime, Effect, Option, Result, String as Str, pipe } from "effect";
 
 import { MONTH, isCalendarDay } from "#/calendar.ts";
 
-/** @hime5 watashi-mcp.life-time.precisions */
-const PRECISIONS = ["day", "month", "year"] as const;
+/** @hime5 watashi-mcp.life-time.precisions-by-name */
+const PRECISION = {
+  day: "day",
+  month: "month",
+  year: "year",
+} as const;
+
+const PRECISIONS = [PRECISION.day, PRECISION.month, PRECISION.year] as const;
 
 export type Precision = (typeof PRECISIONS)[number];
 
+/** @hime5 watashi-mcp.life-record.life-time.time-value */
 export type TimeValue =
   | Readonly<{ kind: "instant"; utc: string; assumedZone: boolean }>
   | Readonly<{ kind: "date"; date: string; precision: Precision }>;
 
+/** @hime5 watashi-mcp.life-record.life-time.time-out */
 export type TimeOut =
   | Readonly<{ utc: string; jst: string }>
   | Readonly<{ date: string; precision: Precision }>;
 
+/** @hime5 watashi-mcp.life-record.life-time.day-range */
 export type DayRange = Readonly<{ start: string; end: string }>;
 
 /** @hime5 watashi-mcp.life-time.millis-per-hour */
@@ -69,12 +78,12 @@ const ZONE = /(?:Z|[+-]\d{2}:?\d{2})$/u;
 
 const precisionOf = (date: string): Precision => {
   if (YEAR.test(date)) {
-    return "year";
+    return PRECISION.year;
   }
   if (MONTH.test(date)) {
-    return "month";
+    return PRECISION.month;
   }
-  return "day";
+  return PRECISION.day;
 };
 
 const isDate = (input: string): boolean =>
@@ -178,4 +187,4 @@ export const dayBound =
     );
 
 export const isDayPrecise = (stored: string): boolean =>
-  isInstant(stored) || precisionOf(stored) === "day";
+  isInstant(stored) || precisionOf(stored) === PRECISION.day;

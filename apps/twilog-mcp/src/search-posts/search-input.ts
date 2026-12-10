@@ -15,6 +15,7 @@ export const DEFAULT_LIMIT = 20;
 
 const Account = Schema.Literals(TWILOG_ACCOUNTS);
 
+/** @hime5 twilog-mcp.search-input.timeline */
 const Timeline = Schema.Literals(["tweets", "likes", "bookmarks"]);
 
 const isoOf = (text: string): string => pipe(text, Str.replace(DATE, "$<year>-$<month>-$<day>"));
@@ -26,6 +27,7 @@ const isCalendarDay = (text: string): boolean =>
     Option.exists((time) => DateTime.formatIsoDateUtc(time) === isoOf(text)),
   );
 
+/** @hime5 twilog-mcp.search-input.day */
 const Day = Schema.String.check(
   Schema.makeFilter((text: string) => isCalendarDay(text) || `"${text}" is not a day in YYYYMMDD`),
 );
@@ -39,12 +41,14 @@ const ordered = Schema.makeFilter(
     ) || "endDate must be the same day as startDate or later",
 );
 
+/** @hime5 twilog-mcp.search-input.limit */
 const Limit = Schema.Int.check(
   Schema.isBetween({ minimum: MIN_LIMIT, maximum: MAX_LIMIT }),
 ).annotate({
   description: `Posts returned per account per call. Defaults to ${DEFAULT_LIMIT}.`,
 });
 
+/** @hime5 twilog-mcp.search-input.search-input */
 export const SearchInput = Schema.Struct({
   accounts: Schema.optionalKey(
     Schema.Array(Account).annotate({
@@ -85,6 +89,7 @@ export const SearchInput = Schema.Struct({
 
 export type SearchRequest = typeof SearchInput.Type;
 
+/** @hime5 twilog-mcp.search-posts.search-input.upstream-request */
 export type UpstreamRequest = Readonly<
   Pick<SearchRequest, "keyword" | "timeline" | "startDate" | "endDate" | "includeRetweets"> & {
     page: number;

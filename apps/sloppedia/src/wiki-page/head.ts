@@ -7,16 +7,25 @@ import { articleNamed } from "#/article/index.ts";
 import { site } from "#/config/index.ts";
 import { wiki } from "#/wiki/index.ts";
 
-/** @hime5 sloppedia.head.main-head @stability experimental */
+/**
+ * @hime5 sloppedia.head.main-head
+ * @stability experimental
+ */
 export const mainHead: PageHead = { title: wiki.labels.mainPage, description: wiki.tagline };
 
-/** @hime5 sloppedia.head.categories-head @stability experimental */
+/**
+ * @hime5 sloppedia.head.categories-head
+ * @stability experimental
+ */
 export const categoriesHead: PageHead = {
   title: wiki.labels.categories,
   description: "Sloppedia の記事をカテゴリごとに並べた一覧",
 };
 
-/** @hime5 sloppedia.head.not-found-head @stability experimental */
+/**
+ * @hime5 sloppedia.head.not-found-head
+ * @stability experimental
+ */
 export const notFoundHead: PageHead = {
   title: "ページが見つからない",
   description: site.description,

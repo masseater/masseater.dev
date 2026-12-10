@@ -39,24 +39,28 @@ const recordTool = defineTool({
   execute: () => Promise.resolve({ output: [{ type: "text", text: "recorded" }] }),
 });
 
+/** @hime5 watashi-mcp.build-traits.trait-pi.turn */
 const Turn = Schema.Struct({
   role: Schema.Literal("assistant"),
   content: Schema.Array(Schema.Unknown),
   usage: Schema.Struct({ input: Schema.Finite, output: Schema.Finite }),
 });
 
+/** @hime5 watashi-mcp.build-traits.trait-pi.record-call */
 const RecordCall = Schema.Struct({
   type: Schema.Literal("toolCall"),
   name: Schema.Literal(RECORD_TOOL),
   arguments: AnalysisResult,
 });
 
+/** @hime5 watashi-mcp.build-traits.trait-pi.transcript */
 export type Transcript = Readonly<{
   result: Option.Option<AnalysisResultValue>;
   inputTokens: number;
   outputTokens: number;
 }>;
 
+/** @hime5 watashi-mcp.build-traits.trait-pi.entry */
 const Entry = Schema.Struct({ model: Schema.Unknown.pipe(Schema.Array, Schema.optional) });
 
 const decodeEntry = Schema.decodeUnknownOption(Entry);
@@ -106,8 +110,10 @@ export const readTranscript = (entries: readonly unknown[]): Transcript => {
   };
 };
 
+/** @hime5 watashi-mcp.build-traits.trait-pi.part */
 const Part = Schema.Struct({ type: Schema.String, name: Schema.optional(Schema.String) });
 
+/** @hime5 watashi-mcp.build-traits.trait-pi.said */
 const Said = Schema.Struct({
   role: Schema.Literal("assistant"),
   stopReason: Schema.optional(Schema.String),

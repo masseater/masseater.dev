@@ -2,6 +2,7 @@ import { Array as Arr, Number as Num, pipe } from "effect";
 
 import type { AccountBalanceValue, BalanceSheetValue } from "#/money/index.ts";
 
+/** @hime5 portal.money-page.sheet.block-tone */
 export type BlockTone =
   | "current-asset"
   | "fixed-asset"
@@ -10,6 +11,7 @@ export type BlockTone =
   | "fixed-liability"
   | "net-assets";
 
+/** @hime5 portal.money-page.sheet.sheet-block */
 export type SheetBlock = Readonly<{
   label: string;
   amount: number;

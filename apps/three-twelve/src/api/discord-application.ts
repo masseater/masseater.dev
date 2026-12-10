@@ -7,6 +7,7 @@ import { INVITE_PERMISSIONS, OWNER_DISCORD_ID } from "#/config/index.ts";
 
 import { Rejected } from "./rejected.ts";
 
+/** @hime5 three-twelve.discord-application.application */
 const Application = Schema.Struct({
   id: Schema.String,
   owner: Schema.Struct({ id: Schema.String }),
@@ -16,6 +17,7 @@ const Application = Schema.Struct({
 /** @hime5 three-twelve.discord-application.ok */
 const OK = 200;
 
+/** @hime5 three-twelve.discord-application.bot-token */
 const BotToken = Schema.String.check(Schema.isPattern(/^[\w.-]+$/u));
 
 const upstream = (cause: unknown): Rejected =>

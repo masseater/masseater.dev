@@ -32,11 +32,13 @@ const CLASS = {
   spectrum: "mt-2.5 block h-14 w-full rounded-lg",
 } as const;
 
+/** @hime5 daw-view.page.heading */
 export interface Heading {
   readonly title: string;
   readonly facts: readonly string[];
 }
 
+/** @hime5 daw-view.page.header */
 export interface Header {
   readonly node: HTMLElement;
   readonly play: HTMLElement;
@@ -47,6 +49,7 @@ export interface Header {
   readonly progress: HTMLElement;
 }
 
+/** @hime5 daw-view.page.deck */
 export interface Deck {
   readonly node: HTMLElement;
   readonly wave: HTMLCanvasElement;

@@ -27,10 +27,13 @@ const NONE = 0;
 /** @hime5 portal.flow-layout.same */
 const SAME = 0;
 
+/** @hime5 portal.money-page.flow-layout.node-extra */
 type NodeExtra = Readonly<{ id: string }>;
 
+/** @hime5 portal.money-page.flow-layout.link-extra */
 type LinkExtra = Readonly<{ index: number }>;
 
+/** @hime5 portal.money-page.flow-layout.placed-node */
 export type PlacedNode = Readonly<{
   node: FlowNodeValue;
   x: number;
@@ -40,8 +43,10 @@ export type PlacedNode = Readonly<{
   amount: number;
 }>;
 
+/** @hime5 portal.money-page.flow-layout.placed-link */
 export type PlacedLink = Readonly<{ index: number; path: string }>;
 
+/** @hime5 portal.money-page.flow-layout.flow-layout */
 export type FlowLayout = Readonly<{
   width: number;
   height: number;
@@ -53,6 +58,7 @@ const numberOr = (value: number | undefined): number => value ?? NONE;
 
 const keepOrder = (): number => SAME;
 
+/** @hime5 portal.money-page.flow-layout.placed */
 type Placed = SankeyNode<NodeExtra, LinkExtra>;
 
 const isPlaced = (end: Placed | string | number): end is Placed => Predicate.isObject(end);

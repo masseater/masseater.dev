@@ -13,11 +13,13 @@ const HARMONIC = 2;
 /** @hime5 ocr-bench.score.bmp-private-use */
 const BMP_PRIVATE_USE = 57_344;
 
+/** @hime5 ocr-bench.bench-score.pair */
 export interface Pair {
   readonly answer: string;
   readonly truth: string;
 }
 
+/** @hime5 ocr-bench.bench-score.counts */
 type Counts = Readonly<Record<string, number>>;
 
 const charactersOf = (text: string): readonly string[] =>

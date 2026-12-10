@@ -33,6 +33,7 @@ const CLAIMS = {
   workflow_ref: "masseater/masseater.dev/.github/workflows/verify.yml@refs/heads/main",
 };
 
+/** @hime5 repositories.github-oidc-verify.test.signer */
 type Signer = Readonly<{
   jwk: Readonly<Record<string, unknown>>;
   sign: (claims: Readonly<Record<string, string>>) => Promise<string>;

@@ -14,7 +14,10 @@ import { AppRoute } from "./routes.ts";
 /** @hime5 ai-produced.app.not-found-head */
 const NOT_FOUND_HEAD: PageHead = { title: NOT_FOUND_TITLE, description: site.description };
 
-/** @hime5 ai-produced.app.app @stability experimental */
+/**
+ * @hime5 ai-produced.app.app
+ * @stability experimental
+ */
 export const app = pages(AppRoute, {
   pages: {
     List: page(SongListPage, {

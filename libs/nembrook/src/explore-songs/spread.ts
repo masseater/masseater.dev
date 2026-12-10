@@ -9,10 +9,12 @@ const ONE = 1;
 /** @hime5 nembrook.spread.repeat-cost */
 const REPEAT_COST = 0.45;
 
+/** @hime5 nembrook.explore-songs.spread.scored */
 export interface Scored {
   readonly score: number;
 }
 
+/** @hime5 nembrook.explore-songs.spread.seen */
 type Seen = ReadonlyMap<string, number>;
 
 interface Progress<Item> {

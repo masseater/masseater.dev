@@ -28,11 +28,13 @@ export const orDefault =
     return given;
   };
 
+/** @hime5 fumx-studio.dsp.number.span */
 export interface Span {
   readonly from?: number;
   readonly to?: number;
 }
 
+/** @hime5 fumx-studio.dsp.number.bounds */
 export interface Bounds {
   readonly start: number;
   readonly end: number;

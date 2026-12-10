@@ -5,7 +5,10 @@ import { HttpEffect, HttpServerRequest, HttpServerResponse } from "effect/http";
 
 import { WatashiFailed } from "#/errors.ts";
 
-/** @internal */
+/**
+ * @hime5 watashi.callback-server.callback
+ * @internal
+ */
 export type Callback = Readonly<{
   redirectUri: string;
   code: Effect.Effect<string, WatashiFailed>;

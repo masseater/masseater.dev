@@ -2,15 +2,18 @@ import { Option, Record as Rec, pipe } from "effect";
 
 import { Num } from "#/num.ts";
 
+/** @hime5 utsushimi.tables.bounds */
 export interface Bounds {
   readonly min: number;
   readonly max: number;
 }
 
+/** @hime5 utsushimi.tables.range */
 export interface Range extends Bounds {
   readonly def: number;
 }
 
+/** @hime5 utsushimi.tables.param-range */
 export interface ParamRange extends Range {
   readonly rate: number;
 }
@@ -51,6 +54,7 @@ export const PARAM_TABLE = {
 
 export type ParamKey = keyof typeof PARAM_TABLE;
 
+/** @hime5 utsushimi.tables.params */
 export type Params = Record<ParamKey, number>;
 
 /** @hime5 utsushimi.tables.tune-table */
@@ -117,6 +121,7 @@ export const SHAPE_TABLE = {
 
 export type ShapeKnob = keyof typeof SHAPE_TABLE;
 
+/** @hime5 utsushimi.tables.overrides */
 export type Overrides = Readonly<Record<string, number>>;
 
 const valueOf =

@@ -14,6 +14,7 @@ const BEST_VARIANT = 0;
 /** @hime5 mosaic.preview.block-file */
 const BLOCK_FILE = 2;
 
+/** @hime5 mosaic.preview.found */
 type Found = Readonly<{ slug: string; mosaic: Mosaic }>;
 
 const overviewImages = (found: Found): readonly string[] =>

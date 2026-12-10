@@ -13,8 +13,10 @@ import { runToolIn } from "#/api/index.ts";
 
 import { AnalyticsInput, DEFAULT_DAYS } from "./analytics-input.ts";
 
+/** @hime5 sundries.analytics-tools.query */
 type Query = Readonly<{ path: Option.Option<string>; days: number }>;
 
+/** @hime5 sundries.analytics-tools.group-query */
 type GroupQuery = Readonly<{ alias: string; order: string; filter: string; label: string }>;
 
 /** @hime5 sundries.analytics-tools.graphql-url */
@@ -42,6 +44,7 @@ const DESCRIPTION =
 /** @hime5 sundries.analytics-tools.input-schema */
 const INPUT_SCHEMA = toolSchemaOf(AnalyticsInput);
 
+/** @hime5 sundries.query-analytics.analytics-tools.rows */
 const Rows = Schema.Array(
   Schema.Struct({ label: Schema.String, pageViews: Schema.Finite, visits: Schema.Finite }),
 );
@@ -71,22 +74,29 @@ const REPORT = `query ($account: string!, $site: ${FILTER_TYPE}, $page: ${FILTER
   } }
 }`;
 
+/** @hime5 sundries.analytics-tools.group */
 const Group = Schema.Struct({
   count: Schema.Finite,
   sum: Schema.Struct({ visits: Schema.Finite }),
   dimensions: Schema.Struct({ label: Schema.String }),
 });
 
+/** @hime5 sundries.analytics-tools.groups */
 const Groups = Schema.Array(Group);
 
+/** @hime5 sundries.analytics-tools.account */
 const Account = Schema.Struct({ path: Groups, day: Groups, referer: Groups, country: Groups });
 
+/** @hime5 sundries.analytics-tools.viewer */
 const Viewer = Schema.Struct({ accounts: Schema.Array(Account) });
 
+/** @hime5 sundries.analytics-tools.data */
 const Data = Schema.Struct({ viewer: Viewer });
 
+/** @hime5 sundries.analytics-tools.graphql-errors */
 const GraphqlErrors = Schema.Struct({ message: Schema.String }).pipe(Schema.Array, Schema.NullOr);
 
+/** @hime5 sundries.analytics-tools.graphql-result */
 const GraphqlResult = Schema.Struct({
   data: Schema.NullOr(Data),
   errors: Schema.optionalKey(GraphqlErrors),
@@ -117,6 +127,7 @@ const windowOf = Effect.fn("windowOf")(function* windowOf(days: number) {
   };
 });
 
+/** @hime5 sundries.analytics-tools.bindings */
 export type AnalyticsBindings = Readonly<{
   WEB_ANALYTICS_TOKEN: Readonly<{ fetch: (url: string) => Promise<Response> }>;
   CLOUDFLARE_ACCOUNT_ID: string;

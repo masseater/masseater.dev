@@ -1,5 +1,6 @@
 import { Array as Arr, Schema, pipe } from "effect";
 
+/** @hime5 holons.recording.received-input-schema */
 export const ReceivedInputSchema = Schema.Struct({
   type: Schema.String,
   target: Schema.String,
@@ -11,6 +12,7 @@ export const ReceivedInputSchema = Schema.Struct({
 
 export type ReceivedInput = typeof ReceivedInputSchema.Type;
 
+/** @hime5 holons.recording.performance-record-schema */
 export const PerformanceRecordSchema = Schema.Struct({
   entryType: Schema.String,
   name: Schema.String,
@@ -22,8 +24,10 @@ export const PerformanceRecordSchema = Schema.Struct({
 
 export type PerformanceRecord = typeof PerformanceRecordSchema.Type;
 
+/** @hime5 holons.recording.commit-schema */
 export const CommitSchema = Schema.Struct({ at: Schema.Finite, viewBox: Schema.String });
 
+/** @hime5 holons.recording.recording-schema */
 export const RecordingSchema = Schema.Struct({
   inputs: Schema.Array(ReceivedInputSchema),
   frames: Schema.Array(Schema.Finite),
@@ -33,6 +37,7 @@ export const RecordingSchema = Schema.Struct({
 
 export type Recording = typeof RecordingSchema.Type;
 
+/** @hime5 holons.recording.page-snapshot-schema */
 export const PageSnapshotSchema = Schema.Struct({
   recording: RecordingSchema,
   now: Schema.Finite,

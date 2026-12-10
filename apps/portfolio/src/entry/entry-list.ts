@@ -12,7 +12,10 @@ import { EntryMeta } from "./entry-meta.ts";
 import { EntryStars } from "./entry-stars.ts";
 import { entryTitleTransition } from "./entry-transition.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 portfolio.entry.entry-list.star-counts
+ * @stability experimental
+ */
 export type StarCounts = Option.Option<Rec.ReadonlyRecord<string, number>>;
 
 /** @hime5 portfolio.entry-list.no-stars */

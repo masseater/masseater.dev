@@ -1,6 +1,7 @@
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 import { CanvasTexture, NearestFilter } from "three";
 
+/** @hime5 tactics-base.caption.caption */
 export type Caption = Readonly<{
   lines: number;
   width: number;
@@ -10,6 +11,7 @@ export type Caption = Readonly<{
   boxHeight: number;
 }>;
 
+/** @hime5 tactics-base.caption.caption-request */
 export type CaptionRequest = Readonly<{
   label: string;
   name: string;
@@ -17,6 +19,7 @@ export type CaptionRequest = Readonly<{
   scale: number;
 }>;
 
+/** @hime5 tactics-base.caption.caption-writer */
 export type CaptionWriter = Readonly<{
   texture: CanvasTexture;
   size: Readonly<{ width: number; height: number }>;
@@ -48,8 +51,10 @@ const STEP = 1;
 /** @hime5 tactics-base.caption.empty */
 const EMPTY = "";
 
+/** @hime5 tactics-base.caption.measure */
 type Measure = (text: string) => number;
 
+/** @hime5 tactics-base.caption.wrapped */
 type Wrapped = Readonly<{ done: readonly string[]; line: string }>;
 
 const isBlank = (text: string): boolean => Str.isEmpty(Str.trim(text));

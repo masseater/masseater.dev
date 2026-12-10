@@ -1,3 +1,4 @@
+/** @hime5 work-metrics.meters.meter */
 export type Meter = Readonly<{
   name: string;
   dataset: string;

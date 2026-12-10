@@ -9,10 +9,8 @@ const FIT = { long: 4, short: 119 } as const;
 /** @hime5 daw-view.metrics.test.steps */
 const STEPS = { first: 12, second: 24, third: 48, fourth: 96, widest: 192 } as const;
 
-/** @hime5 daw-view.metrics.test.long */
 const LONG = [FIT.long, STEPS.first, STEPS.second, STEPS.third, STEPS.fourth, STEPS.widest];
 
-/** @hime5 daw-view.metrics.test.short */
 const SHORT = [FIT.short, STEPS.widest];
 
 /** @hime5 daw-view.metrics.test.step */

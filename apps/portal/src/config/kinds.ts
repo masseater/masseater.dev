@@ -9,7 +9,6 @@ export const ACTIVITY_KIND = {
   slide: "slide",
 } as const;
 
-/** @hime5 portal.kinds.activity-kinds */
 export const ACTIVITY_KINDS = [
   ACTIVITY_KIND.record,
   ACTIVITY_KIND.memo,
@@ -21,4 +20,5 @@ export const ACTIVITY_KINDS = [
 /** @hime5 portal.kinds.flow-views */
 export const FLOW_VIEWS = ["detail", "summary"] as const;
 
+/** @hime5 portal.config.kinds.month-schema */
 export const MonthSchema = Schema.String.check(Schema.isPattern(/^\d{4}-(?:0[1-9]|1[0-2])$/u));

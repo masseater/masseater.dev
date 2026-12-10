@@ -18,7 +18,10 @@ import { DropIdea } from "./ideas.ts";
 /** @hime5 nembrook.cells.place */
 const PLACE = "タイムラインに置く";
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.explore.cells.listing
+ */
 export interface Listing {
   readonly html: Markup;
   readonly library: Library;
@@ -26,7 +29,10 @@ export interface Listing {
   readonly playback: AnyPlayback;
 }
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.explore.cells.spot
+ */
 export interface Spot {
   readonly key: string;
   readonly bar: number;

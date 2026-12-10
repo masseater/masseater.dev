@@ -1,7 +1,9 @@
 import { Array as Arr, Option, Order, Record, Schema, pipe } from "effect";
 
+/** @hime5 nimado-collect.view-state.observation */
 const Observation = Schema.Tuple([Schema.OptionFromNullOr(Schema.Int), Schema.String]);
 
+/** @hime5 nimado-collect.view-state.view-state */
 export const ViewState = Schema.Record(Schema.String, Observation);
 
 type ObservationValue = typeof Observation.Type;

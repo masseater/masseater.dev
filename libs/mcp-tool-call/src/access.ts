@@ -2,6 +2,7 @@ import { Effect, Option, Schema } from "effect";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import type { JWTVerifyGetKey } from "jose";
 
+/** @hime5 mcp-tool-call.access.access-verifier */
 export type AccessVerifier = Readonly<{
   keys: JWTVerifyGetKey;
   teamDomain: string;

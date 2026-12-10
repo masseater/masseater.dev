@@ -53,6 +53,7 @@ const SETTLE_MILLISECONDS = 300;
 /** @hime5 monkey-test.probe-site.load-seconds */
 const LOAD_SECONDS = 30;
 
+/** @hime5 monkey-test.probe-site.visit */
 type Visit = Readonly<{ page: Page; width: number; scheme: string; path: string }>;
 
 const problemsIn = (

@@ -17,6 +17,7 @@ export const DRUMS = "Drums";
 /** @hime5 nembrook.midi.ticks-per-step */
 const TICKS_PER_STEP = TICKS_PER_QUARTER / STEPS_PER_BEAT;
 
+/** @hime5 nembrook.render-medley.midi.timing */
 export interface Timing {
   readonly scale: number;
   readonly lead: number;
@@ -40,6 +41,7 @@ const CENTS = 100;
 /** @hime5 nembrook.midi.seven-bits */
 const SEVEN_BITS = 128;
 
+/** @hime5 nembrook.render-medley.midi.tick-event */
 export interface TickEvent {
   readonly tick: number;
   readonly on: boolean;
@@ -47,6 +49,7 @@ export interface TickEvent {
   readonly velocity: number;
 }
 
+/** @hime5 nembrook.render-medley.midi.midi-track */
 export interface MidiTrack {
   readonly name: string;
   readonly channel: number;

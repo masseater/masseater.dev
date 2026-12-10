@@ -43,6 +43,7 @@ const LAMP = {
 /** @hime5 tactics-base.greenery.white */
 const WHITE = "#ffffff";
 
+/** @hime5 tactics-base.greenery.growth */
 type Growth = Readonly<{ base: number; spread: number }>;
 
 const memberAt = (at: Vector3, size: number): Member => ({

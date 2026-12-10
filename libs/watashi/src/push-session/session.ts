@@ -10,7 +10,10 @@ import { pushFile } from "./push.ts";
 import type { PushError, PushResult } from "./push.ts";
 import { transcriptFiles } from "./transcript.ts";
 
-/** @internal */
+/**
+ * @hime5 watashi.session.push-request
+ * @internal
+ */
 export type PushRequest = Readonly<{
   kind: ConversationKind;
   session: string;

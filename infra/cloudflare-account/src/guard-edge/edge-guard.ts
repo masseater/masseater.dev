@@ -54,6 +54,7 @@ const scannerRules = (domain: string): Ruleset.Rule[] => {
   }));
 };
 
+/** @hime5 cloudflare-account.edge-guard.props */
 export type EdgeGuardProps = Readonly<{ appName: string; domain: string }>;
 
 const honeypot = Effect.fn("honeypot")(function* honeypot({ appName, domain }: EdgeGuardProps) {

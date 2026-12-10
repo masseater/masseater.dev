@@ -1,5 +1,6 @@
 import type { Credit } from "@masseater.dev/daw-view";
 
+/** @hime5 ai-produced.song.work */
 export type Work = Readonly<{
   title: string;
   style: string;
@@ -11,6 +12,7 @@ export type Work = Readonly<{
   credits: readonly Credit[];
 }>;
 
+/** @hime5 ai-produced.song.song */
 export type Song = Work &
   Readonly<{
     slug: string;

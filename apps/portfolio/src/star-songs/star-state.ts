@@ -1,6 +1,9 @@
 import { Schema } from "effect";
 
-/** @stability experimental */
+/**
+ * @hime5 portfolio.star-songs.star-state.stars-schema
+ * @stability experimental
+ */
 export const StarsSchema = Schema.Union([
   Schema.Struct({ status: Schema.Literal("found"), count: Schema.Int, starred: Schema.Boolean }),
   Schema.Struct({ status: Schema.Literal("missing") }),
@@ -9,7 +12,10 @@ export const StarsSchema = Schema.Union([
 /** @stability experimental */
 export type StarState = typeof StarsSchema.Type;
 
-/** @stability experimental */
+/**
+ * @hime5 portfolio.star-songs.star-state.counts-schema
+ * @stability experimental
+ */
 export const CountsSchema = Schema.Union([
   Schema.Struct({
     status: Schema.Literal("found"),

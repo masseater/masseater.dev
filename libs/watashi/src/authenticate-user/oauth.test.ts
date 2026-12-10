@@ -18,8 +18,10 @@ import { expect } from "vite-plus/test";
 import { freshAccessToken, loadCredentials, saveCredentials } from "./credentials.ts";
 import { login } from "./oauth.ts";
 
+/** @hime5 watashi.oauth.test.form */
 type Form = Readonly<Record<string, string>>;
 
+/** @hime5 watashi.oauth.test.fake-auth */
 type FakeAuth = Readonly<{
   client: HttpClient.HttpClient;
   forms: () => readonly Form[];
@@ -27,6 +29,7 @@ type FakeAuth = Readonly<{
   approve: (real: HttpClient.HttpClient) => (authorizeUrl: string) => Effect.Effect<void>;
 }>;
 
+/** @hime5 watashi.oauth.test.auth-state */
 type AuthState = Readonly<{
   forms: readonly Form[];
   registrations: readonly string[];

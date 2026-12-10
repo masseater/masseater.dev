@@ -27,7 +27,10 @@ const CHECKPOINT_REQUESTS = 100;
 /** @hime5 nimado-collect.commands.epoch */
 const EPOCH = "0000-00-00";
 
-/** @hime5 nimado-collect.commands.state-flag @internal */
+/**
+ * @hime5 nimado-collect.commands.state-flag
+ * @internal
+ */
 export const stateFlag = Flag.String("state").pipe(Flag.withDefault(".state"));
 
 const collectCatalog = Effect.fn("collect.catalog")(function* collectCatalog(state: string) {

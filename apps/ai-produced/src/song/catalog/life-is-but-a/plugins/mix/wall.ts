@@ -12,6 +12,7 @@ const NONE = 0;
 /** @hime5 ai-produced.wall.wall */
 const WALL = { first: 0.75, second: 0.6, rise: 0.8 };
 
+/** @hime5 ai-produced.life-is-but-a.wall.anchor */
 interface Anchor {
   readonly bar: number;
   readonly step: number;
@@ -33,6 +34,7 @@ const pointsOf =
       }),
     );
 
+/** @hime5 ai-produced.life-is-but-a.wall.walls */
 export interface Walls {
   readonly cutoff: (seconds: number) => number;
   readonly gain: (seconds: number) => number;

@@ -29,6 +29,7 @@ const OPAQUE = 1;
 /** @hime5 mosaic.gpu-renderer.fallback */
 const FALLBACK: Color = [ORIGIN, ORIGIN, ORIGIN, OPAQUE];
 
+/** @hime5 mosaic.gpu-renderer.parts */
 interface Parts {
   readonly gpu: Gpu;
   readonly pipelines: Pipelines;

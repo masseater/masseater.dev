@@ -28,6 +28,7 @@ const NONE = 0;
 /** @hime5 work-metrics.commits.parallel */
 const PARALLEL = 4;
 
+/** @hime5 work-metrics.commits.changed */
 type Changed = Readonly<{
   filename: string;
   additions?: number | undefined;
@@ -38,6 +39,7 @@ type Changed = Readonly<{
 /** @hime5 work-metrics.commits.whitespace */
 const WHITESPACE = /\s/gu;
 
+/** @hime5 work-metrics.commits.content */
 const Content = Schema.Struct({ content: Schema.String });
 
 const linesAt = Effect.fn("translationFixes.lines")(function* linesAt(

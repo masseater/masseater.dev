@@ -7,6 +7,7 @@ export type Post = TwilogPosts["logs"][number];
 
 const Account = Schema.Literals(TWILOG_ACCOUNTS);
 
+/** @hime5 twilog-mcp.search-output.post-output */
 const PostOutput = Schema.Struct({
   text: Schema.String,
   date: Schema.String.annotate({ description: "When the post was made, as an ISO 8601 time." }),
@@ -19,12 +20,14 @@ const PostOutput = Schema.Struct({
   ),
 });
 
+/** @hime5 twilog-mcp.search-output.ok-result */
 const OkResult = Schema.Struct({
   account: Account,
   status: Schema.Literal("ok"),
   posts: Schema.Array(PostOutput),
 });
 
+/** @hime5 twilog-mcp.search-output.login-result */
 const LoginResult = Schema.Struct({
   account: Account,
   status: Schema.Literal("login"),
@@ -33,6 +36,7 @@ const LoginResult = Schema.Struct({
   }),
 });
 
+/** @hime5 twilog-mcp.search-output.wrong-account-result */
 const WrongAccountResult = Schema.Struct({
   account: Account,
   status: Schema.Literal("wrong_account"),
@@ -41,14 +45,17 @@ const WrongAccountResult = Schema.Struct({
   }),
 });
 
+/** @hime5 twilog-mcp.search-output.failed-result */
 const FailedResult = Schema.Struct({
   account: Account,
   status: Schema.Literal("failed"),
   message: Schema.String,
 });
 
+/** @hime5 twilog-mcp.search-output.account-result */
 const AccountResult = Schema.Union([OkResult, LoginResult, WrongAccountResult, FailedResult]);
 
+/** @hime5 twilog-mcp.search-output.search-output */
 export const SearchOutput = Schema.Struct({
   results: Schema.Array(AccountResult),
   nextCursor: Schema.optionalKey(

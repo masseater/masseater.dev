@@ -2,6 +2,7 @@ import { Schema } from "effect";
 
 import { STRATEGY_IDS } from "#/config/index.ts";
 
+/** @hime5 kikite.protocol.summary */
 export const Summary = Schema.Struct({
   theme: Schema.String,
   points: Schema.Array(Schema.String),
@@ -9,17 +10,20 @@ export const Summary = Schema.Struct({
   next: Schema.Array(Schema.String),
 });
 
+/** @hime5 kikite.protocol.summary-request */
 export const SummaryRequest = Schema.Struct({
   previous: Schema.OptionFromNullOr(Summary),
   transcript: Schema.String,
 });
 
+/** @hime5 kikite.protocol.lead */
 const Lead = Schema.Struct({
   topic: Schema.String,
   detail: Schema.String,
   source: Schema.String,
 });
 
+/** @hime5 kikite.protocol.question-request */
 export const QuestionRequest = Schema.Struct({
   summary: Schema.OptionFromNullOr(Summary),
   recent: Schema.String,
@@ -27,32 +31,46 @@ export const QuestionRequest = Schema.Struct({
   leads: Schema.Array(Lead),
 });
 
+/** @hime5 kikite.protocol.research-ask */
 export const ResearchAsk = Schema.Struct({
   summary: Summary,
   recent: Schema.String,
   known: Schema.Array(Lead),
 });
 
+/** @hime5 kikite.protocol.research-request */
 export const ResearchRequest = Schema.Struct({
   ...ResearchAsk.fields,
   memory: Schema.Array(Schema.String),
 });
 
+/** @hime5 kikite.protocol.research */
 export const Research = Schema.Struct({ leads: Schema.Array(Lead) });
 
+/** @hime5 kikite.protocol.heard-line */
 const HeardLine = Schema.Struct({ id: Schema.Finite, text: Schema.String });
 
+/** @hime5 kikite.protocol.correction-request */
 export const CorrectionRequest = Schema.Struct({
   context: Schema.String,
   lines: Schema.Array(HeardLine),
 });
 
+/** @hime5 kikite.protocol.correction */
 export const Correction = Schema.Struct({ lines: Schema.Array(HeardLine) });
 
-const SpeechInput = Schema.Literals(["voice", "typed"]);
+/** @hime5 kikite.protocol.speech-input */
+export const SpeechInput = Schema.Enum({ voice: "voice", typed: "typed" } as const);
+/** @hime5 kikite.protocol.asked-strategy */
 const AskedStrategy = Schema.OptionFromNullOr(Schema.Literals(STRATEGY_IDS));
-const QuestionRating = Schema.Literals(["unrated", "good", "off"]);
+/** @hime5 kikite.protocol.question-rating */
+export const QuestionRating = Schema.Enum({
+  unrated: "unrated",
+  good: "good",
+  off: "off",
+} as const);
 
+/** @hime5 kikite.protocol.spoken-entry */
 const SpokenEntry = Schema.Struct({
   kind: Schema.Literal("speech"),
   id: Schema.Finite,
@@ -62,6 +80,7 @@ const SpokenEntry = Schema.Struct({
   raw: Schema.optionalKey(Schema.String),
 });
 
+/** @hime5 kikite.protocol.asked-entry */
 const AskedEntry = Schema.Struct({
   kind: Schema.Literal("question"),
   id: Schema.Finite,
@@ -72,14 +91,17 @@ const AskedEntry = Schema.Struct({
   rating: QuestionRating,
 });
 
+/** @hime5 kikite.protocol.session-entry */
 const SessionEntry = Schema.Union([SpokenEntry, AskedEntry]);
 
+/** @hime5 kikite.protocol.session-progress */
 const SessionProgress = Schema.Struct({
   at: Schema.Finite,
   open: Schema.Finite,
   next: Schema.Finite,
 });
 
+/** @hime5 kikite.protocol.session-record */
 export const SessionRecord = Schema.Struct({
   startedAt: Schema.Finite,
   entries: Schema.Array(SessionEntry),
@@ -89,6 +111,7 @@ export const SessionRecord = Schema.Struct({
   leads: Lead.pipe(Schema.Array, Schema.optionalKey),
 });
 
+/** @hime5 kikite.protocol.session-listing */
 export const SessionListing = Schema.Struct({
   id: Schema.String,
   startedAt: Schema.Finite,
@@ -97,6 +120,7 @@ export const SessionListing = Schema.Struct({
   entries: Schema.Finite,
 });
 
+/** @hime5 kikite.protocol.session-id */
 export const SessionId = Schema.String.check(Schema.isPattern(/^[\da-f-]{36}$/u));
 
 export type InterviewSummary = typeof Summary.Type;

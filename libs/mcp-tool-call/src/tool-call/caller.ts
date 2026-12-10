@@ -1,8 +1,10 @@
 import type { AuthInfo } from "@modelcontextprotocol/server";
 import { Option, pipe } from "effect";
 
+/** @hime5 mcp-tool-call.caller.caller-claims */
 export type CallerClaims = Readonly<Record<string, unknown>>;
 
+/** @hime5 mcp-tool-call.caller.call-context */
 export type CallContext = Readonly<{
   http?: Readonly<{ authInfo?: Readonly<{ clientId: string }> | undefined }> | undefined;
 }>;

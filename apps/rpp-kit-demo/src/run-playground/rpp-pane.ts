@@ -9,6 +9,7 @@ import { mapRpp, readSong } from "rpp-kit";
 import type { CheckerWorker } from "./checker-runner.ts";
 import { GENERATED_PATH, notifySongChanged, replaceDocument } from "./editors.ts";
 
+/** @hime5 rpp-kit-demo.rpp-pane.views */
 export type Views = Readonly<{
   worker: Remote<CheckerWorker>;
   generated: EditorView;
@@ -16,8 +17,10 @@ export type Views = Readonly<{
   song: Ref.Ref<string>;
 }>;
 
+/** @hime5 rpp-kit-demo.rpp-pane.rendered */
 type Rendered = Readonly<{ content: string; code: string }>;
 
+/** @hime5 rpp-kit-demo.rpp-pane.problem */
 type Problem = Readonly<{ start: number; end: number; message: string }>;
 
 /** @hime5 rpp-kit-demo.rpp-pane.min-error-length */

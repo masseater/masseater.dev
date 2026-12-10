@@ -3,10 +3,12 @@ import { Array as Arr, Schema, String as Str, pipe } from "effect";
 import { entriesOf, rankedModels } from "#/benchmark/index.ts";
 import type { ModelResult, TaskEntry } from "#/benchmark/index.ts";
 
-export const Scope = Schema.Literals(["top", "all"]);
+/** @hime5 decision-bench.view.scope */
+export const Scope = Schema.Enum({ top: "top", all: "all" } as const);
 
 export type ScopeValue = typeof Scope.Type;
 
+/** @hime5 decision-bench.view.model-view */
 export type ModelView = Readonly<{ scope: ScopeValue; query: string }>;
 
 /** @hime5 decision-bench.view.top-count */
@@ -29,7 +31,7 @@ const narrow = <Item>({
     items,
     Arr.filter((item) => pipe(Str.toLowerCase(labelOf(item)), Str.includes(needle))),
   );
-  if (view.scope === "all") {
+  if (view.scope === Scope.enums.all) {
     return matches;
   }
   return matches.slice(FIRST, TOP_COUNT);

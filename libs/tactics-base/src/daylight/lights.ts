@@ -4,10 +4,13 @@ import { AmbientLight, DirectionalLight, Group, PointLight, Vector3 } from "thre
 import { sunwardAt } from "#/daylight/moods.ts";
 import type { Mood } from "#/daylight/moods.ts";
 
+/** @hime5 tactics-base.lights.lamp-spec */
 export type LampSpec = Readonly<{ at: Vector3; shade: string; full: number }>;
 
+/** @hime5 tactics-base.daylight.lights.lamp */
 export type Lamp = Readonly<{ light: PointLight; full: number }>;
 
+/** @hime5 tactics-base.lights.lights */
 export type Lights = Readonly<{
   group: Group;
   ambient: AmbientLight;

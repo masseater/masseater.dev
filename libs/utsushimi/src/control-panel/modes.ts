@@ -57,15 +57,15 @@ const mark = (root: ParentNode, mode: Mode): void => {
   for (const button of Dom.all(root, "#modes button", HTMLElement)) {
     button.classList.toggle("on", button.dataset["mode"] === mode);
   }
-  document.body.classList.toggle("mode-camera", mode === "camera");
-  document.body.classList.toggle("mode-manual", mode === "manual");
+  document.body.classList.toggle("mode-camera", mode === MODE.camera);
+  document.body.classList.toggle("mode-manual", mode === MODE.manual);
 };
 
 const show =
   (parts: PanelParts, view: PanelView) =>
   (mode: Mode): void => {
     mark(view.root, mode);
-    if (mode === "camera") {
+    if (mode === MODE.camera) {
       startCamera(parts, view);
       return;
     }

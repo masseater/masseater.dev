@@ -17,7 +17,10 @@ const COPY = {
   drop: "この案を消す",
 } as const;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.explore.ideas.notes
+ */
 export interface Notes {
   readonly html: Markup;
   readonly ideas: readonly Idea[];

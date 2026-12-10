@@ -1,3 +1,4 @@
+/** @hime5 holons.probe.page-recording */
 export type PageRecording = Readonly<{
   inputs: unknown[];
   frames: number[];

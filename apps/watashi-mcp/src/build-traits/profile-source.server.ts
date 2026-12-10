@@ -71,6 +71,7 @@ const recentMemos: Effect.Effect<readonly Body[], StorageFailed, Database> = que
     .limit(RECENT_MEMOS),
 ).pipe(Effect.map(Arr.map((row) => ({ ...row, updatedAt: dayOf(row.updatedAt) }))));
 
+/** @hime5 watashi-mcp.build-traits.profile-source.profile-source */
 export type ProfileSource = Readonly<{
   ownerFacts: readonly Body[];
   recentMemos: readonly Body[];

@@ -36,6 +36,7 @@ const STOP_CURVE = 6;
 /** @hime5 fumx-studio.edits.edit */
 const EDIT = "EDIT";
 
+/** @hime5 fumx-studio.studio.edits.edit */
 export interface Edit {
   readonly label: string;
   readonly time: number;
@@ -83,6 +84,7 @@ export const crossfadeEdge =
     }
   };
 
+/** @hime5 fumx-studio.studio.edits.bus-span */
 export interface BusSpan {
   readonly bus: Bus;
   readonly time: number;
@@ -109,6 +111,7 @@ export const reverseSlice =
     crossfadeEdge(desk.frames)({ bus: span.bus, at: start + length });
   };
 
+/** @hime5 fumx-studio.studio.edits.tape-stop */
 export interface TapeStop extends BusSpan {
   readonly endRate: number;
 }
@@ -141,6 +144,7 @@ export const tapeStop =
     }
   };
 
+/** @hime5 fumx-studio.studio.edits.repeat */
 export interface Repeat extends BusSpan {
   readonly count: number;
   readonly decay?: number;

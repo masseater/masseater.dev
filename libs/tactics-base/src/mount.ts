@@ -20,6 +20,7 @@ const SECOND = 1000;
 /** @hime5 tactics-base.mount.frozen */
 const FROZEN = 0;
 
+/** @hime5 tactics-base.mount.rehearsal */
 type Rehearsal = Readonly<{ brief: Brief; screen: Screen; set: Set; stale: Flag }>;
 
 const timeOf = ({ clock, motion }: Brief): (() => number) => {

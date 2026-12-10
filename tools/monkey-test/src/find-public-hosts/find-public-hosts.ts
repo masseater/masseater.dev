@@ -7,6 +7,7 @@ import { keepAnsweringHosts } from "#/keep-answering-hosts.ts";
 /** @hime5 monkey-test.find-public-hosts.api */
 const API = "https://api.cloudflare.com/client/v4/accounts";
 
+/** @hime5 monkey-test.find-public-hosts.domains */
 const Domains = Schema.Struct({
   result: Schema.Array(Schema.Struct({ hostname: Schema.String })),
 });

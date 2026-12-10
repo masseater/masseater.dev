@@ -25,6 +25,7 @@ const OK = 200;
 /** @hime5 repositories.claude-routine.test.forbidden */
 const FORBIDDEN = 403;
 
+/** @hime5 repositories.claude-routine.test.sent */
 type Sent = Readonly<{
   url: string;
   authorization: string;

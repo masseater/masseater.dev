@@ -10,13 +10,22 @@ import type { StorageFailed } from "#/db/index.ts";
 import { InvalidRecord } from "./invalid-record.ts";
 import type { ToolRun } from "./tool-call.server.ts";
 
-/** @internal */
+/**
+ * @hime5 watashi-mcp.api.defined-tool.failure
+ * @internal
+ */
 export type Failure = StorageFailed | InvalidRecord;
 
-/** @internal */
+/**
+ * @hime5 watashi-mcp.api.defined-tool.services
+ * @internal
+ */
 export type Services = Database | Digest.Digest | SecureRandom.SecureRandom;
 
-/** @internal */
+/**
+ * @hime5 watashi-mcp.api.defined-tool.annotations
+ * @internal
+ */
 export type Annotations =
   | Readonly<typeof READ_ONLY>
   | Readonly<typeof WRITE>
@@ -32,13 +41,22 @@ export type Tool<Input, Output, Value> = Readonly<{
   count: (value: Value) => number;
 }>;
 
-/** @internal */
+/**
+ * @hime5 watashi-mcp.api.defined-tool.register
+ * @internal
+ */
 export type Register = (server: McpServer) => McpServer;
 
-/** @internal */
+/**
+ * @hime5 watashi-mcp.api.defined-tool.registers
+ * @internal
+ */
 export type Registers = (runTool: ToolRun<Services>) => Register;
 
-/** @internal */
+/**
+ * @hime5 watashi-mcp.api.defined-tool.defined-tool
+ * @internal
+ */
 export type DefinedTool = Readonly<{
   name: string;
   annotations: Annotations;
@@ -46,7 +64,10 @@ export type DefinedTool = Readonly<{
   call: (input: unknown) => Effect.Effect<unknown, Failure, Services>;
 }>;
 
-/** @hime5 watashi-mcp.defined-tool.server.services @internal */
+/**
+ * @hime5 watashi-mcp.defined-tool.server.services
+ * @internal
+ */
 export const services = Layer.mergeAll(Digest.layerWebCrypto, SecureRandom.layerWebCrypto);
 
 const issuesOf = (issues: readonly Readonly<{ message: string }>[]): string =>

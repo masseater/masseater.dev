@@ -13,6 +13,7 @@ import {
 import type { Scope } from "./scope.ts";
 import { staleness } from "./staleness.ts";
 
+/** @hime5 repositories.api.gateway.wiring */
 export type Wiring = Readonly<{ scope: Scope; required: ReadonlySet<string> }>;
 
 export const gatewayFor = ({ scope, required }: Wiring): Gateway => ({

@@ -1,12 +1,15 @@
 import { Array as Arr, Option, pipe } from "effect";
 
+import { QuestionRating } from "#/api/index.ts";
+
 import type { Entry, Rating } from "./atoms.ts";
 
+/** @hime5 kikite.rate.rate */
 export type Rate = Readonly<{ id: number; rating: Rating }>;
 
 const toggled = (current: Rating, chosen: Rating): Rating => {
   if (current === chosen) {
-    return "unrated";
+    return QuestionRating.enums.unrated;
   }
   return chosen;
 };

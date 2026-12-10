@@ -19,6 +19,7 @@ const FINE = 2;
 /** @hime5 utsushimi.sliders.percent */
 const PERCENT = 100;
 
+/** @hime5 utsushimi.sliders.slider-spec */
 export interface SliderSpec {
   readonly label: string;
   readonly min: number;
@@ -27,12 +28,14 @@ export interface SliderSpec {
   readonly format?: (value: number) => string;
 }
 
+/** @hime5 utsushimi.sliders.slider */
 export interface Slider {
   readonly input: HTMLInputElement;
   readonly show: () => void;
   readonly put: (value: number) => void;
 }
 
+/** @hime5 utsushimi.sliders.slider-bind */
 export interface SliderBind {
   readonly value: number;
   readonly change: (value: number) => void;

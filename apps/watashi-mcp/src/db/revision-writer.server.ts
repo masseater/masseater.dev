@@ -9,6 +9,7 @@ import type { StorageFailed } from "./storage-failed.ts";
 import { attempt, encodeJson, nextAfterMax, toStorageFailed } from "./storage.server.ts";
 import type { WriteFailure } from "./storage.server.ts";
 
+/** @hime5 watashi-mcp.db.revision-writer.revision-record */
 export type RevisionRecord = Readonly<{
   entity: RevisionEntity;
   entityId: string;
@@ -20,8 +21,10 @@ export type RevisionRecord = Readonly<{
 
 type RecordKey = Pick<RevisionRecord, "entity" | "entityId">;
 
+/** @hime5 watashi-mcp.db.revision-writer.statement */
 export type Statement = BatchItem<"sqlite">;
 
+/** @hime5 watashi-mcp.db.revision-writer.revised-write */
 export type RevisedWrite = Readonly<{ record: RevisionRecord; write: Statement }>;
 
 /** @hime5 watashi-mcp.revision-writer.server.collision-retries */
@@ -46,6 +49,7 @@ const statementsOf = ({
     return [write, db.insert(revision).values({ ...record, rev, body })];
   });
 
+/** @hime5 watashi-mcp.db.revision-writer.commit */
 export type Commit = Readonly<{
   writes: Arr.NonEmptyReadonlyArray<RevisedWrite>;
   extra: readonly Statement[];

@@ -7,9 +7,10 @@ import {
 import type { CallToolResult } from "@modelcontextprotocol/client";
 import { Array as Arr, Match, Option, Predicate, Record as Rec, String as Str, pipe } from "effect";
 
-import { findingOf } from "#/finding/index.ts";
+import { FindingKind, findingOf } from "#/finding/index.ts";
 import type { Finding } from "#/finding/index.ts";
 
+/** @hime5 monkey-test.outcome.outcome */
 export type Outcome =
   | Readonly<{ _tag: "Answered"; isError: boolean; text: string }>
   | Readonly<{ _tag: "Refused"; code: number; message: string }>
@@ -18,8 +19,10 @@ export type Outcome =
   | Readonly<{ _tag: "Contradicted"; message: string }>
   | Readonly<{ _tag: "Failed"; message: string }>;
 
+/** @hime5 monkey-test.outcome.call */
 export type Call = Readonly<{ host: string; tool: string; label: string; outcome: Outcome }>;
 
+/** @hime5 monkey-test.outcome.verdict */
 type Verdict = Readonly<{ kind: Finding["kind"]; detail: string }>;
 
 /** @hime5 monkey-test.outcome.by-sdk-code */
@@ -75,27 +78,27 @@ const verdictOf = (outcome: Outcome): Option.Option<Verdict> =>
   Match.value(outcome).pipe(
     Match.tag("Answered", ({ isError, text }) =>
       Option.liftPredicate(
-        { kind: "mcp-contract" as const, detail: "an error result carries no message" },
+        { kind: FindingKind.enums.mcpContract, detail: "an error result carries no message" },
         () => isError && Str.isEmpty(Str.trim(text)),
       ),
     ),
     Match.tag("Refused", ({ code, message }) =>
       Option.liftPredicate(
-        { kind: "mcp-server-error" as const, detail: `internal error ${message}` },
+        { kind: FindingKind.enums.mcpServerError, detail: `internal error ${message}` },
         () => code === INTERNAL_ERROR,
       ),
     ),
     Match.tag("TimedOut", () =>
-      Option.some({ kind: "mcp-hang" as const, detail: "no answer in time" }),
+      Option.some({ kind: FindingKind.enums.mcpHang, detail: "no answer in time" }),
     ),
     Match.tag("Dropped", ({ message }) =>
-      Option.some({ kind: "mcp-crash" as const, detail: message }),
+      Option.some({ kind: FindingKind.enums.mcpCrash, detail: message }),
     ),
     Match.tag("Contradicted", ({ message }) =>
-      Option.some({ kind: "mcp-contract" as const, detail: message }),
+      Option.some({ kind: FindingKind.enums.mcpContract, detail: message }),
     ),
     Match.tag("Failed", ({ message }) =>
-      Option.some({ kind: "mcp-server-error" as const, detail: message }),
+      Option.some({ kind: FindingKind.enums.mcpServerError, detail: message }),
     ),
     Match.exhaustive,
   );

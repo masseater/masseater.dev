@@ -31,10 +31,13 @@ const LEVELS = 1;
 /** @hime5 portfolio.gl.transparent */
 const TRANSPARENT = 0;
 
+/** @hime5 portfolio.dance-stage.gl.gl */
 export type Gl = WebGL2RenderingContext;
 
+/** @hime5 portfolio.dance-stage.gl.size */
 export type Size = readonly [number, number];
 
+/** @hime5 portfolio.dance-stage.gl.buffer */
 export type Buffer = Readonly<{ texture: WebGLTexture; framebuffer: WebGLFramebuffer }>;
 
 const fail = (message: string): never => {

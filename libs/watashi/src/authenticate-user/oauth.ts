@@ -11,22 +11,29 @@ import type { HttpServices as Services } from "#/services.ts";
 import { TokenShape, credentialsOf, saveCredentials } from "./credentials.ts";
 import type { CredentialsError, OAuthCredentials } from "./credentials.ts";
 
+/** @hime5 watashi.oauth.protected-resource */
 const ProtectedResource = Schema.Struct({
   resource: Schema.String,
   authorization_servers: Schema.Array(Schema.String),
 });
 
+/** @hime5 watashi.oauth.server-metadata */
 const ServerMetadata = Schema.Struct({
   authorization_endpoint: Schema.String,
   token_endpoint: Schema.String,
   registration_endpoint: Schema.String,
 });
 
+/** @hime5 watashi.oauth.registered */
 const Registered = Schema.Struct({ client_id: Schema.String });
 
+/** @hime5 watashi.oauth.discovered */
 type Discovered = typeof ServerMetadata.Type & Readonly<{ resource: string }>;
 
-/** @internal */
+/**
+ * @hime5 watashi.oauth.login
+ * @internal
+ */
 export type Login = Readonly<{
   home: string;
   baseUrl: string;
@@ -81,6 +88,7 @@ const register = (
     },
   }).pipe(Effect.map(({ client_id: clientId }) => clientId));
 
+/** @hime5 watashi.oauth.authorize */
 type Authorize = Readonly<{
   metadata: Discovered;
   clientId: string;
@@ -105,6 +113,7 @@ const authorizeUrl = (request: Authorize): string => {
   return url.toString();
 };
 
+/** @hime5 watashi.oauth.exchange */
 type Exchange = Readonly<{
   metadata: Discovered;
   clientId: string;

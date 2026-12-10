@@ -22,6 +22,7 @@ const STRAIGHT = 0.5;
 /** @hime5 ai-produced.kuraku.impulses */
 const IMPULSES = { irL: "plate-left", irR: "plate-right" } as const;
 
+/** @hime5 ai-produced.kuraku-narikake.kuraku.kuraku */
 export interface Kuraku {
   readonly studio: Studio;
   readonly editor: Studio;

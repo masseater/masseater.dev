@@ -2,7 +2,10 @@ import type { Html } from "effect/ui/html";
 
 import type { HtmlElement } from "#/element-types.ts";
 
-/** @hime5 effect-ui.failed-page.failed @stability experimental */
+/**
+ * @hime5 effect-ui.failed-page.failed
+ * @stability experimental
+ */
 export const FAILED = "ページを表示できませんでした";
 
 /** @hime5 effect-ui.failed-page.retry */

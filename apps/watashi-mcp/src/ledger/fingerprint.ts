@@ -3,10 +3,13 @@ import { Digest } from "effect/crypto";
 
 import { normalized } from "./categories.ts";
 
+/** @hime5 watashi-mcp.ledger.fingerprint.entry */
 export type Entry = Readonly<{ date: string; amount: number; description: string }>;
 
+/** @hime5 watashi-mcp.ledger.fingerprint.fingerprint */
 export type Fingerprint = Readonly<{ normalized: string; hash: string }>;
 
+/** @hime5 watashi-mcp.ledger.fingerprint.source */
 export type Source = Readonly<{ accountId: string; entries: readonly Entry[] }>;
 
 /** @hime5 watashi-mcp.fingerprint.separator */

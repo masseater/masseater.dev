@@ -37,12 +37,14 @@ const AKAI_SHORTEST = 8;
 /** @hime5 fumx-studio.stretch.tolerance */
 const TOLERANCE = Math.round(SEARCH_SECONDS * SAMPLE_RATE);
 
+/** @hime5 fumx-studio.dsp.stretch.stretching */
 export interface Stretching {
   readonly ratio: number;
   readonly grain?: number;
   readonly mode?: "akai" | "smooth";
 }
 
+/** @hime5 fumx-studio.dsp.stretch.layout */
 interface Layout {
   readonly x: Float32Array;
   readonly y: Float32Array;

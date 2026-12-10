@@ -19,9 +19,13 @@ const HEADS = ["曲", "原曲 BPM", "キー", "長さ", "再生が集まる所",
 /** @hime5 nembrook.song-table.rest */
 const REST = "5";
 
+/** @hime5 nembrook.songs.song-table.row */
 type Row = HtmlElement<SongsMessage, "tr">;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.songs.song-table.table
+ */
 export interface Table extends Listing {
   readonly songs: readonly Song[];
   readonly waiting: readonly Request[];

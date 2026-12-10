@@ -32,11 +32,13 @@ const LAST_STEP = STEPS_PER_BAR - ONE;
 /** @hime5 daw-view.pen.last-beat */
 const LAST_BEAT = STEPS_PER_BEAT - ONE;
 
+/** @hime5 daw-view.pen.size */
 export interface Size {
   readonly width: number;
   readonly height: number;
 }
 
+/** @hime5 daw-view.pen.viewport */
 export interface Viewport extends Size {
   readonly ratio: number;
   readonly scale: number;
@@ -44,6 +46,7 @@ export interface Viewport extends Size {
   readonly origin: number;
 }
 
+/** @hime5 daw-view.pen */
 export interface Pen extends Viewport {
   readonly context: CanvasRenderingContext2D;
   readonly theme: Theme;
@@ -52,6 +55,7 @@ export interface Pen extends Viewport {
   readonly to: number;
 }
 
+/** @hime5 daw-view.pen.canvas */
 export interface Canvas {
   readonly context: CanvasRenderingContext2D;
   readonly theme: Theme;

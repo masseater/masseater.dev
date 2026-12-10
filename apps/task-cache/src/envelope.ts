@@ -4,8 +4,10 @@ import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 import { malformed } from "./malformed.ts";
 import type { Malformed } from "./malformed.ts";
 
+/** @hime5 task-cache.envelope.lookup */
 const Lookup = Schema.Struct({ key: Schema.Uint8Array, secondary_key: Schema.Uint8Array });
 
+/** @hime5 task-cache.envelope.stored */
 const Stored = Schema.Struct({ ...Lookup.fields, value: Schema.Uint8Array });
 
 const decodeCbor = (bytes: Uint8Array): Effect.Effect<unknown, Malformed> =>
@@ -23,6 +25,7 @@ export const decodeStored = (bytes: Uint8Array): Effect.Effect<typeof Stored.Typ
     Effect.mapError(malformed),
   );
 
+/** @hime5 task-cache.envelope.candidate */
 export interface Candidate {
   readonly value: Uint8Array;
   readonly blobId: Option.Option<string>;

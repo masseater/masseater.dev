@@ -1,18 +1,23 @@
 import { outputOf } from "@r_masseater/node-repo/github-workflow";
 import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
 
+/** @hime5 repository-ci.workspace.package */
 const Package = Schema.Struct({
   dependencies: Schema.String.pipe(Schema.Array, Schema.optionalKey),
   devDependencies: Schema.String.pipe(Schema.Array, Schema.optionalKey),
 });
 
+/** @hime5 repository-ci.workspace.task */
 const Task = Schema.Struct({
   package: Schema.String,
   name: Schema.String,
   dependsOn: Schema.String.pipe(Schema.Array, Schema.optionalKey),
 });
 
-/** @internal */
+/**
+ * @hime5 repository-ci.workspace.workspace-schema
+ * @internal
+ */
 export const Workspace = Schema.fromJsonString(
   Schema.Struct({
     workspaceRoot: Schema.String,
@@ -27,7 +32,10 @@ export type Packages = (typeof Workspace.Type)["packages"];
 /** @internal */
 export type Tasks = (typeof Workspace.Type)["tasks"];
 
-/** @hime5 repository-ci.workspace.workspace @internal */
+/**
+ * @hime5 repository-ci.workspace.workspace
+ * @internal
+ */
 export const workspace = outputOf({ command: "vp", args: ["run", "--json"] }).pipe(
   Effect.flatMap(Schema.decodeEffect(Workspace)),
 );

@@ -12,6 +12,7 @@ const DOCS_OUT = "dist/package-docs";
 /** @hime5 portfolio.after-build.success */
 const SUCCESS = 0;
 
+/** @hime5 portfolio.vite.after-build.tools */
 type Tools = ChildProcessSpawner.ChildProcessSpawner | FileSystem.FileSystem | Path.Path;
 
 const ran = Effect.fn("portfolio.afterBuild.run")(function* ran(

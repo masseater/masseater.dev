@@ -6,6 +6,7 @@ import { loadStatsData, scanAll, readVocabulary } from "#/life-record/index.serv
 import { peopleFilter, goalPeriods, itemOf, SELF, refOf, textAt } from "#/life-record/index.ts";
 import type { Entry, Body } from "#/life-record/index.ts";
 
+/** @hime5 watashi-mcp.record-life.life-read-extras.extras-input */
 export type ExtrasInput = Readonly<{
   record: Option.Option<LifeRecordName>;
   about: Option.Option<string>;
@@ -15,8 +16,10 @@ export type ExtrasInput = Readonly<{
   today: string;
 }>;
 
+/** @hime5 watashi-mcp.record-life.life-read-extras.extras */
 export type Extras = Readonly<{ items: readonly Body[]; summary: Body }>;
 
+/** @hime5 watashi-mcp.record-life.life-read-extras.extra */
 type Extra = (input: ExtrasInput) => Effect.Effect<Extras, StorageFailed, Database>;
 
 /** @hime5 watashi-mcp.life-read-extras.server.recent-events */

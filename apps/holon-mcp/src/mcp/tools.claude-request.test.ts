@@ -27,6 +27,7 @@ const MISSING_ID = 99;
 /** @hime5 holon-mcp.tools.claude-request.test.sent-once */
 const SENT_ONCE = 1;
 
+/** @hime5 holon-mcp.tools.claude-request.test.request-row */
 const RequestRow = Schema.Struct({
   id: Schema.Int,
   text: Schema.String,

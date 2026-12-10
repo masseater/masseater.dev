@@ -58,6 +58,7 @@ class GpuUnavailable extends taggedError<GpuUnavailable, { readonly brand: uniqu
 
 export const unavailable = (step: string) => (): GpuUnavailable => GpuUnavailable.make({ step });
 
+/** @hime5 portfolio.dance-stage.gpu-setup.setup */
 export type Setup = Readonly<{
   device: GPUDevice;
   format: GPUTextureFormat;
@@ -67,6 +68,7 @@ export type Setup = Readonly<{
   computes: readonly ComputeStage[];
 }>;
 
+/** @hime5 portfolio.dance-stage.gpu-setup.pipeline-input */
 type PipelineInput = Readonly<{
   device: GPUDevice;
   sharedLayout: GPUBindGroupLayout;

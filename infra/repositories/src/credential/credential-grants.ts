@@ -2,6 +2,7 @@ import { PERMISSION_GROUPS } from "@alchemy.run/cloudflare/ApiToken";
 import type { PermissionGroupName } from "@alchemy.run/cloudflare/ApiToken";
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 
+/** @hime5 repositories.credential-grants.grant */
 type Grant = Readonly<{
   account: readonly PermissionGroupName[];
   zone: readonly PermissionGroupName[];
@@ -136,6 +137,7 @@ export const GITHUB_APP_PERMISSIONS = {
   metadata: "read",
 } as const satisfies Readonly<Record<string, PermissionLevel>>;
 
+/** @hime5 repositories.credential-grants.git-hub-grant */
 export type GitHubGrant = Readonly<{
   permissions: Readonly<Record<string, string>>;
   repositories?: readonly string[];
@@ -241,6 +243,7 @@ const ACCOUNT_SCOPE = "com.cloudflare.api.account";
 /** @hime5 repositories.credential-grants.zone-scope */
 const ZONE_SCOPE = "com.cloudflare.api.account.zone";
 
+/** @hime5 repositories.credential-grants.policy */
 export type Policy = Readonly<{
   effect: "allow";
   permissionGroups: readonly Readonly<{ id: string }>[];
@@ -269,6 +272,7 @@ const policy = (
   resources: { [resource]: "*" },
 });
 
+/** @hime5 repositories.credential-grants.grants */
 export type Grants = Readonly<{
   profiles: Readonly<Record<string, readonly Policy[]>>;
   repositories: Readonly<Record<string, string>>;
@@ -301,6 +305,7 @@ export const grantPolicies = ({
   secrets: HUB_SECRET_GRANTS,
 });
 
+/** @hime5 repositories.credential-grants.grant-bindings */
 export type GrantBindings = Readonly<{
   GRANT_PROFILES: Grants["profiles"];
   GRANTS: Omit<Grants, "profiles">;

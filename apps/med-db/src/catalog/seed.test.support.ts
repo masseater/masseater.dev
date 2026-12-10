@@ -5,14 +5,29 @@ import type { CatalogFiles } from "#/catalog/files.ts";
 
 import { CatalogData } from "./catalog.server.ts";
 
-/** @hime5 med-db.seed.test.support.songs */
-const songs = { unused: 1, once: 2, twiceLater: 3, twiceEarlier: 4 } as const;
+/** @hime5 med-db.seed.test.support.seed-id */
+const SEED_ID = { first: 1, second: 2, third: 3, fourth: 4 } as const;
 
-/** @hime5 med-db.seed.test.support.videos */
-const videos = { empty: 1, short: 2, longLater: 3, longEarlier: 4 } as const;
+const songs = {
+  unused: SEED_ID.first,
+  once: SEED_ID.second,
+  twiceLater: SEED_ID.third,
+  twiceEarlier: SEED_ID.fourth,
+} as const;
 
-/** @hime5 med-db.seed.test.support.people */
-const people = { idle: 1, single: 2, doubleLater: 3, doubleEarlier: 4 } as const;
+const videos = {
+  empty: SEED_ID.first,
+  short: SEED_ID.second,
+  longLater: SEED_ID.third,
+  longEarlier: SEED_ID.fourth,
+} as const;
+
+const people = {
+  idle: SEED_ID.first,
+  single: SEED_ID.second,
+  doubleLater: SEED_ID.third,
+  doubleEarlier: SEED_ID.fourth,
+} as const;
 
 export const thumbnailOf = (title: string): string => `https://example.com/thumbnail/${title}.jpg`;
 

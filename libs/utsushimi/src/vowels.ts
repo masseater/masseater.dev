@@ -9,11 +9,11 @@ export const VOWEL = {
   oh: "o",
 } as const;
 
-/** @hime5 utsushimi.vowels.vowels */
 export const VOWELS = [VOWEL.ah, VOWEL.ee, VOWEL.oo, VOWEL.eh, VOWEL.oh] as const;
 
 export type Vowel = (typeof VOWELS)[number];
 
+/** @hime5 utsushimi.vowels.vowel-weights */
 export type VowelWeights = Readonly<Record<Vowel, number>>;
 
 export const vowelRecord = <Value>(

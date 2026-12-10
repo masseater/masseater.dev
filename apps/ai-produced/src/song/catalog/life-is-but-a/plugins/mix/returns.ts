@@ -27,6 +27,7 @@ const PLATE = {
   duck: 0.45,
 } as const;
 
+/** @hime5 ai-produced.life-is-but-a.returns.returning */
 export interface Returning {
   readonly main: Bus;
   readonly duck: Float32Array;
@@ -55,6 +56,7 @@ const shifted = (life: Life, channel: Float32Array): Float32Array => {
   return moved;
 };
 
+/** @hime5 ai-produced.life-is-but-a.returns.plate */
 export interface Plate {
   readonly send: Bus;
   readonly plate: Bus;

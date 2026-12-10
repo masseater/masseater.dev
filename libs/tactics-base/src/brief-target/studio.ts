@@ -5,8 +5,10 @@ import type { Mesh, Object3D, Texture } from "three";
 import type { Screen } from "#/screen/index.ts";
 import { sightOf } from "#/sight.ts";
 
+/** @hime5 tactics-base.studio.angle */
 export type Angle = Readonly<{ yaw: number; pitch: number; at: Vector3; half: number }>;
 
+/** @hime5 tactics-base.studio.take */
 export type Take = Readonly<{
   sitter: Object3D;
   padded: boolean;
@@ -16,8 +18,10 @@ export type Take = Readonly<{
   threshold: number;
 }>;
 
+/** @hime5 tactics-base.studio.studio */
 export type Studio = Readonly<{ shoot: (take: Take) => Texture }>;
 
+/** @hime5 tactics-base.studio.lamp */
 type Lamp = Readonly<{ back: number; side: number; lift: number }>;
 
 /** @hime5 tactics-base.studio.light */

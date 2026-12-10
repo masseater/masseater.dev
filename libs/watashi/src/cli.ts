@@ -34,7 +34,10 @@ const logoutCommand = Command.make("logout", {}, () =>
   ),
 ).pipe(Command.withDescription("保存したログインを消す"));
 
-/** @hime5 watashi.cli.watashi @internal */
+/**
+ * @hime5 watashi.cli.watashi
+ * @internal
+ */
 export const watashi = Command.make("watashi").pipe(
   Command.withDescription(
     "watashi（watashi.masseater.dev）の CLI。環境変数は WATASHI_SEND_CONVERSATIONS・WATASHI_URL・WATASHI_HOME・MCP_ACCESS_CLIENT_ID・MCP_ACCESS_CLIENT_SECRET",

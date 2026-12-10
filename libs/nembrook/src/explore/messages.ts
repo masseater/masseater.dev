@@ -9,7 +9,10 @@ import { ProjectSchema } from "#/project/index.ts";
 /** @hime5 nembrook.messages.kinds */
 export const KINDS = ["stack", "join"] as const;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.explore.messages.pick
+ */
 export const Pick = UiSchema.TaggedEnum({
   Stack: {
     play: Schema.String,
@@ -22,10 +25,16 @@ export const Pick = UiSchema.TaggedEnum({
 
 export type AnyPick = typeof Pick.Type;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.explore.messages.explore-page-props
+ */
 export const ExplorePageProps = Schema.Struct({ project: ProjectSchema });
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.explore.messages.explore-page-model
+ */
 export const ExplorePageModel = Schema.Struct({
   kind: Schema.Literals(KINDS),
   hotOnly: Schema.Boolean,
@@ -37,7 +46,10 @@ export const ExplorePageModel = Schema.Struct({
 
 export type ExploreModel = typeof ExplorePageModel.Type;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.explore.messages.explore-page-message
+ */
 export const ExplorePageMessage = UiSchema.TaggedEnum({
   ClickedKind: { kind: Schema.Literals(KINDS) },
   ToggledHotOnly: { checked: Schema.Boolean },
@@ -56,10 +68,16 @@ export const ExplorePageMessage = UiSchema.TaggedEnum({
 /** @stability experimental */
 export type ExploreMessage = typeof ExplorePageMessage.Type;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.explore.messages.explore-page-events
+ */
 export const ExplorePageEvents = UiSchema.TaggedEnum({ Placed: { block: Schema.String } });
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.explore.messages.markup
+ */
 export type Markup = Html.H<ExploreMessage>;
 
 /** @hime5 nembrook.messages.page */

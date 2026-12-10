@@ -15,6 +15,7 @@ import { EVERY, compCurve, limitCurveOf } from "./stages.ts";
 /** @hime5 fumx-studio.tone.one */
 const ONE = 1;
 
+/** @hime5 fumx-studio.render-song.tone.cutoff-effect */
 export interface CutoffEffect {
   readonly hertz: number;
   readonly resonance: Option.Option<number>;

@@ -17,6 +17,7 @@ export const STRATEGY_IDS = [
 
 export type StrategyId = (typeof STRATEGY_IDS)[number];
 
+/** @hime5 kikite.strategies.strategy */
 export type Strategy = Readonly<{ label: string; policy: string }>;
 
 /** @hime5 kikite.strategies.strategies */

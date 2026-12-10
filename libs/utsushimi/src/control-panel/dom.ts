@@ -1,5 +1,6 @@
 import { Array as Arr, Option, pipe } from "effect";
 
+/** @hime5 utsushimi.dom.props */
 export interface Props {
   readonly id?: string;
   readonly className?: string;
@@ -9,6 +10,7 @@ export interface Props {
   readonly data?: Readonly<Record<string, string>>;
 }
 
+/** @hime5 utsushimi.dom.child */
 export type Child = Node | string;
 
 export type Kind<Found extends Element> = abstract new () => Found;

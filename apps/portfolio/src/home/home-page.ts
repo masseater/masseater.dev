@@ -7,6 +7,7 @@ import { Html } from "effect/ui/html";
 import { facilities, lead, units } from "#/home/base.ts";
 import { startBase } from "#/home/start-base.ts";
 
+/** @hime5 portfolio.home.home-page.destination */
 type Destination = Readonly<{ name: string; description: string; href: string }>;
 
 /** @hime5 portfolio.home-page.labels */

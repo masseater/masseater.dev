@@ -31,6 +31,7 @@ const SLOT = { drums: 0, music: 1 } as const;
 /** @hime5 ai-produced.deck.summed */
 const SUMMED = [true, false] as const;
 
+/** @hime5 ai-produced.kuraku-narikake.deck.deck */
 export type Deck = BlockSource &
   Readonly<{
     write: (
@@ -40,6 +41,7 @@ export type Deck = BlockSource &
     ) => void;
   }>;
 
+/** @hime5 ai-produced.kuraku-narikake.deck.held */
 export type Held = Readonly<{
   deck: Deck;
   tape: Option.Option<Tape>;
@@ -47,6 +49,7 @@ export type Held = Readonly<{
   drums: readonly boolean[];
 }>;
 
+/** @hime5 ai-produced.kuraku-narikake.deck.sum */
 type Sum = Readonly<{ left: Float32Array<ArrayBuffer>; right: Float32Array<ArrayBuffer> }>;
 
 const added = (

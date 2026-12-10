@@ -19,6 +19,7 @@ const PAGE_SIZE = 100;
 /** @hime5 repositories.github-repositories.first-page */
 const FIRST_PAGE = 1;
 
+/** @hime5 repositories.github-repositories.managed-repository */
 export type ManagedRepository = Readonly<{
   id: number;
   name: string;
@@ -95,6 +96,7 @@ export const workflowFilesOf = (
     ),
   );
 
+/** @hime5 repositories.github-repositories.repository-settings-props */
 export type RepositorySettingsProps = Readonly<{
   owner: string;
   name: string;

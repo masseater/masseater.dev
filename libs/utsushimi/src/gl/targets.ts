@@ -13,11 +13,13 @@ const MAX_PIXEL_RATIO = 2;
 /** @hime5 utsushimi.targets.smallest */
 const SMALLEST = 2;
 
+/** @hime5 utsushimi.targets.target */
 export interface Target {
   readonly texture: WebGLTexture;
   readonly framebuffer: WebGLFramebuffer;
 }
 
+/** @hime5 utsushimi.targets.size */
 export interface Size {
   readonly width: number;
   readonly height: number;

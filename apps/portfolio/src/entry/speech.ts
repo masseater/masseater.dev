@@ -4,7 +4,10 @@ import type { Child, Component } from "@masseater.dev/entry-markdown/effect-ui";
 import { speakers } from "#/entry/speaker.ts";
 import type { Side, Speaker } from "#/entry/speaker.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 portfolio.entry.speech.speech-props
+ * @stability experimental
+ */
 export type SpeechProps = Readonly<{ speaker: Speaker; children?: Child }>;
 
 /** @hime5 portfolio.speech.avatar-size */

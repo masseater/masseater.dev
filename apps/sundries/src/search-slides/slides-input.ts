@@ -28,6 +28,7 @@ const FitsInVectorId = Schema.makeFilter(
     `must be at most ${String(MAX_DECK_BYTES)} bytes, the room a slide id leaves for the deck name`,
 );
 
+/** @hime5 sundries.search-slides.slides-input.deck */
 const Deck = Schema.NonEmptyString.check(FitsInVectorId).annotate({
   description: "Such as gisou-ukeoi, from search_slides",
 });
@@ -35,16 +36,20 @@ const Deck = Schema.NonEmptyString.check(FitsInVectorId).annotate({
 /** @hime5 sundries.slides-input.limit-range */
 const LimitRange = Schema.isBetween({ minimum: MIN_SLIDE_LIMIT, maximum: MAX_SLIDE_LIMIT });
 
+/** @hime5 sundries.search-slides.slides-input.limit */
 const Limit = Schema.Int.check(LimitRange).annotate({
   description: `Default ${DEFAULT_SLIDE_LIMIT}`,
 });
 
+/** @hime5 sundries.search-slides.slides-input.deck-filter */
 const DeckFilter = Deck.annotate({ description: "Search only this deck" });
 
+/** @hime5 sundries.search-slides.slides-input.slide-search-input */
 export const SlideSearchInput = Schema.Struct({
   query: Schema.NonEmptyString,
   limit: Schema.optionalKey(Limit),
   deck: Schema.optionalKey(DeckFilter),
 });
 
+/** @hime5 sundries.search-slides.slides-input.deck-input */
 export const DeckInput = Schema.Struct({ deck: Deck });

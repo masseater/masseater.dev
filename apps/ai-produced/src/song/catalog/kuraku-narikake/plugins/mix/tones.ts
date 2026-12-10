@@ -4,6 +4,7 @@ import type { Handlers, Rig } from "./buses.ts";
 import { chainOf } from "./filters.ts";
 import { spread } from "./widen.ts";
 
+/** @hime5 ai-produced.kuraku-narikake.tones.tone-op */
 export type ToneOp = "filter" | "compress" | "tremolo" | "chorus" | "phaser" | "width" | "widen";
 
 export const tones = ({ kuraku, buses }: Rig): Pick<Handlers, ToneOp> => {

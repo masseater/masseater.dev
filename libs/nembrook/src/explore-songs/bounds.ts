@@ -18,16 +18,19 @@ const SCAN = { before: 8, after: 3, shortest: 3 } as const;
 /** @hime5 nembrook.bounds.look */
 const LOOK = { back: 32, ahead: 15 } as const;
 
+/** @hime5 nembrook.explore-songs.bounds.edge */
 export interface Edge extends Side {
   readonly vocal: number;
   readonly hot: number;
 }
 
+/** @hime5 nembrook.explore-songs.bounds.entry */
 export interface Entry {
   readonly pitch: number;
   readonly pickup: number;
 }
 
+/** @hime5 nembrook.explore-songs.bounds.bound */
 export interface Bound {
   readonly bar: number;
   readonly last: Option.Option<number>;
@@ -36,6 +39,7 @@ export interface Bound {
   readonly into: Edge;
 }
 
+/** @hime5 nembrook.explore-songs.bounds.gap */
 interface Gap {
   readonly end: number;
   readonly steps: number;

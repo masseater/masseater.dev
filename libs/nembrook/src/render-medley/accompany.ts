@@ -6,6 +6,7 @@ import type { Voiced } from "./score.ts";
 import type { Section } from "./sections.ts";
 import type { Harmony } from "./segments.ts";
 
+/** @hime5 nembrook.render-medley.accompany.backing */
 export interface Backing {
   readonly harmony: Harmony;
   readonly sections: readonly Section[];

@@ -49,7 +49,10 @@ const changedSince = (
     Effect.option,
   );
 
-/** @internal */
+/**
+ * @hime5 repository-ci.changes.changes
+ * @internal
+ */
 export type Changes = Readonly<{
   packages: Packages;
   record: (name: string) => DeploymentRecord;

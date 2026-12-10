@@ -24,6 +24,7 @@ import type { Brief, FacilityBrief } from "./brief.ts";
 import { LEAD, rosterOf } from "./roster.ts";
 import type { Posting } from "./roster.ts";
 
+/** @hime5 tactics-base.cast.mark */
 export type Mark = Readonly<{
   id: string;
   label: string;
@@ -38,10 +39,12 @@ export type Mark = Readonly<{
   body: Readonly<{ height: number; width: number }>;
 }>;
 
+/** @hime5 tactics-base.cast.target */
 export type Target =
   | (Mark & Readonly<{ form: "facility"; kind: FacilityKind }>)
   | (Mark & Readonly<{ form: "unit"; kind: UnitKind }>);
 
+/** @hime5 tactics-base.cast.member */
 export type Member = Posting &
   Readonly<{
     target: Target;
@@ -50,8 +53,10 @@ export type Member = Posting &
     phase: number;
   }>;
 
+/** @hime5 tactics-base.cast.post */
 export type Post = Readonly<{ target: Target; plant: Plant; idle: (beat: Beat) => void }>;
 
+/** @hime5 tactics-base.cast.stage */
 export type Stage = Readonly<{ terrain: Terrain; paints: Paints }>;
 
 /** @hime5 tactics-base.cast.face */
@@ -84,6 +89,7 @@ const topAt = (terrain: Terrain, cell: Cell): Option.Option<Vector3> => {
   return Option.map(Option.fromNullishOr(tile), ({ top }) => top);
 };
 
+/** @hime5 tactics-base.cast.recruit */
 type Recruit = Readonly<{
   kind: UnitKind;
   name: string;

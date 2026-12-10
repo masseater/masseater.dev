@@ -43,6 +43,7 @@ const CLASS = {
   link: "underline",
 } as const;
 
+/** @hime5 daw-view.panels.credit */
 export interface Credit {
   readonly what: string;
   readonly source: string;
@@ -50,6 +51,7 @@ export interface Credit {
   readonly href: string;
 }
 
+/** @hime5 daw-view.panels.tracks-panel */
 export interface TracksPanel {
   readonly node: HTMLElement;
   readonly follow: HTMLElement;
@@ -62,6 +64,7 @@ export interface TracksPanel {
   readonly playhead: HTMLElement;
 }
 
+/** @hime5 daw-view.panels.roll-panel */
 export interface RollPanel {
   readonly node: HTMLElement;
   readonly zoomOut: HTMLElement;

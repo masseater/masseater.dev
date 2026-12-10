@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { TOC_ITEM_CLASS } from "@masseater.dev/sloppedia";
 import type { Heading } from "@masseater.dev/sloppedia";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
@@ -6,19 +7,13 @@ import type { Html } from "effect/ui/html";
 /** @hime5 portfolio.entry-toc.label */
 const LABEL = "目次";
 
-/** @hime5 portfolio.entry-toc.item-class */
-const ITEM_CLASS = {
-  section: "",
-  subsection: "ps-4",
-} as const;
-
 const TocItem = <Msg>({
   html,
   heading,
 }: Readonly<{ html: Html.H<Msg>; heading: Heading }>): HtmlElement<Msg, "li"> =>
   html.li
     .key(heading.id)
-    .class(ITEM_CLASS[heading.level])
+    .class(TOC_ITEM_CLASS[heading.level])
     .children(
       html.a
         .class(

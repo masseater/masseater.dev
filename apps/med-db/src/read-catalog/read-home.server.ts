@@ -16,5 +16,8 @@ const homeData = Effect.all(
   { concurrency: "unbounded" },
 );
 
-/** @hime5 med-db.read-home.server.read-home-live @stability experimental */
+/**
+ * @hime5 med-db.read-home.server.read-home-live
+ * @stability experimental
+ */
 export const ReadHomeLive = ReadHome.toLayer(served(() => homeData));

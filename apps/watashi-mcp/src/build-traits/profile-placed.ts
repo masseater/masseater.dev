@@ -13,8 +13,10 @@ import type { ProfileLine } from "#/owner-profile/index.ts";
 import type { ItemValue, Rule } from "./profile-outline.ts";
 import { ruleKey } from "./profile-rules.ts";
 
+/** @hime5 watashi-mcp.build-traits.profile-placed.placed */
 export type Placed = Readonly<{ line: ProfileLine; weight: number; ids: readonly number[] }>;
 
+/** @hime5 watashi-mcp.build-traits.profile-placed.lookup */
 export type Lookup = Readonly<Record<string, Rule>>;
 
 export const heaviestFirst =

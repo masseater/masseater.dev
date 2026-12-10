@@ -10,6 +10,7 @@ const INSTALL_MINUTES = 10;
 /** @hime5 monkey-test.install-published.success */
 const SUCCESS = 0;
 
+/** @hime5 monkey-test.install-published.installed */
 export type Installed = Readonly<{
   directory: string;
   env: Readonly<Record<string, string>>;

@@ -76,24 +76,28 @@ const CHANNELS = {
   blue: { long: -0.0041960863, medium: -0.7034186147, short: 1.707614701 },
 } as const;
 
+/** @hime5 daw-view.song.color.oklch */
 interface Oklch {
   readonly lightness: number;
   readonly chroma: number;
   readonly hue: number;
 }
 
+/** @hime5 daw-view.song.color.tint */
 export interface Tint {
   readonly lightness: number;
   readonly chroma: number;
   readonly ink: string;
 }
 
+/** @hime5 daw-view.song.color.lab */
 interface Lab {
   readonly lightness: number;
   readonly green: number;
   readonly blue: number;
 }
 
+/** @hime5 daw-view.song.color.cones */
 interface Cones {
   readonly long: number;
   readonly medium: number;

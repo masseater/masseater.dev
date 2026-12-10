@@ -1,5 +1,6 @@
 import { HALF, ZERO } from "#/consts.ts";
 
+/** @hime5 utsushimi.saccade.draw */
 export type Draw = () => number;
 
 /** @hime5 utsushimi.saccade.saccade */

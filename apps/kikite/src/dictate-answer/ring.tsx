@@ -6,6 +6,7 @@ import { useAsking, useHearing, useListening } from "#/interview/index.ts";
 import { LOOKS, ringStateOf } from "./ring-look.ts";
 import type { RingState } from "./ring-look.ts";
 
+/** @hime5 kikite.ring.ring-size */
 export type RingSize = "sm" | "lg";
 
 /** @hime5 kikite.ring.sizes */

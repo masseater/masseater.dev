@@ -1,29 +1,51 @@
+import { Platform } from "@masseater.dev/nimado";
 import { Effect, Schema } from "effect";
 import { Route } from "effect/ui";
 
 /** @hime5 nimado.routes.first-page */
 const FIRST_PAGE = 1;
 
+/** @hime5 nimado.routes.date-text */
 const DateText = Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/u));
 
-export const SortSchema = Schema.Literals(["youtube", "nico", "youtube-lead", "nico-lead"]);
-export const PeriodSchema = Schema.Literals(["all", "1", "7", "30", "custom"]);
-export const KindSchema = Schema.Literals(["original", "all"]);
+/** @hime5 nimado.routes.sort-schema */
+export const SortSchema = Schema.Enum({
+  ...Platform.enums,
+  youtubeLead: "youtube-lead",
+  nicoLead: "nico-lead",
+} as const);
+
+/** @hime5 nimado.routes.period-schema */
+export const PeriodSchema = Schema.Enum({
+  all: "all",
+  one: "1",
+  seven: "7",
+  thirty: "30",
+  custom: "custom",
+} as const);
+
+/** @hime5 nimado.routes.kind-schema */
+export const KindSchema = Schema.Enum({
+  original: "original",
+  all: "all",
+} as const);
 
 /** @hime5 nimado.routes.sort-default */
-const SORT_DEFAULT = Effect.succeed("youtube" as const);
+const SORT_DEFAULT = Effect.succeed(SortSchema.enums.youtube);
 
 /** @hime5 nimado.routes.period-default */
-const PERIOD_DEFAULT = Effect.succeed("all" as const);
+const PERIOD_DEFAULT = Effect.succeed(PeriodSchema.enums.all);
 
 /** @hime5 nimado.routes.kind-default */
-const KIND_DEFAULT = Effect.succeed("original" as const);
+const KIND_DEFAULT = Effect.succeed(KindSchema.enums.original);
 
 /** @hime5 nimado.routes.query-default */
 const QUERY_DEFAULT = Effect.succeed("");
 
 /** @hime5 nimado.routes.page-default */
 const PAGE_DEFAULT = Effect.succeed(FIRST_PAGE);
+
+/** @hime5 nimado.routes.page-number */
 const PageNumber = Schema.Int.check(Schema.isGreaterThanOrEqualTo(FIRST_PAGE));
 
 /** @hime5 nimado.routes.search-fields */
@@ -37,16 +59,23 @@ const SEARCH_FIELDS = {
   page: PageNumber.pipe(Schema.withDecodingDefaultKey(PAGE_DEFAULT)),
 };
 
+/** @hime5 nimado.routes.ranking-search-schema */
 const RankingSearchSchema = Schema.Struct(SEARCH_FIELDS);
 
 export type RankingSearch = typeof RankingSearchSchema.Type;
 
-/** @stability experimental */
+/**
+ * @hime5 nimado.routes.app-route
+ * @stability experimental
+ */
 export const AppRoute = Route.union({
   Ranking: Route.make("/", { search: SEARCH_FIELDS }),
   About: Route.make("/about"),
   Unknown: Route.make("/*"),
 });
 
-/** @stability experimental */
+/**
+ * @hime5 nimado.routes.ranking-route
+ * @stability experimental
+ */
 export const RankingRoute = AppRoute.subset(["Ranking"]);

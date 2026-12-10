@@ -5,7 +5,10 @@ import { Option, pipe } from "effect";
 import { hasArticle } from "#/article/articles.ts";
 import { BASE_PATH } from "#/config/index.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 sloppedia.wiki-link.props
+ * @stability experimental
+ */
 export type WikiLinkProps = Readonly<{ slug: string; hash?: string; children?: Child }>;
 
 /** @hime5 sloppedia.wiki-link.missing */

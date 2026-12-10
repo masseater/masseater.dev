@@ -14,6 +14,7 @@ const WORKFLOWS = [".github/workflows/deploy.yml"];
 /** @hime5 repository-ci.plan-deploys.concurrency */
 const CONCURRENCY = 8;
 
+/** @hime5 repository-ci.plan-deploys.stage */
 type Stage = Readonly<{
   task: string;
   output: string;
@@ -29,8 +30,10 @@ const STAGES: readonly Stage[] = [
   { task: "deploy:production", output: "stacks", record: deployed },
 ];
 
+/** @hime5 repository-ci.plan-deploys.labels */
 type Labels = Readonly<Record<string, string>>;
 
+/** @hime5 repository-ci.plan-deploys.stack */
 type Stack = Readonly<{ name: string; filter: string; directories: readonly string[] }>;
 
 const dependenciesOf = (task: Tasks[string]): readonly string[] => task.dependsOn ?? [];
@@ -130,7 +133,10 @@ const changedStacks = Effect.fn("changedStacks")(function* changedStacks(
   );
 });
 
-/** @hime5 repository-ci.plan-deploys.plan-deploys @internal */
+/**
+ * @hime5 repository-ci.plan-deploys.plan-deploys
+ * @internal
+ */
 export const planDeploys = Effect.gen(function* planDeploys() {
   const { tasks, packages } = yield* workspace;
   const planned = yield* Effect.forEach(

@@ -5,6 +5,7 @@ import { previousWeekStart, weekStart } from "./week.ts";
 /** @hime5 portal.bounded-count.none */
 const NONE = 0;
 
+/** @hime5 portal.home.bounded-count.bounded-count */
 export type BoundedCount = Readonly<{ count: number; exact: boolean }>;
 
 export const boundedText = ({ count, exact }: BoundedCount): string => {

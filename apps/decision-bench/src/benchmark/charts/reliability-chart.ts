@@ -67,6 +67,7 @@ const EMPHASIS = {
 
 const accuracyY = down(PERCENT_SCALE);
 
+/** @hime5 decision-bench.reliability-chart.place */
 type Place = Readonly<{ x: number; y: number }>;
 
 const placeOf =

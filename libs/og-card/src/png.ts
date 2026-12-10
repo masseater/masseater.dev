@@ -6,6 +6,7 @@ import type { Font } from "satori";
 
 import { OG_IMAGE } from "#/config/index.ts";
 
+/** @hime5 og-card.png.drawing */
 export type Drawing = Readonly<{ fonts: readonly Font[]; element: ReactNode }>;
 
 export const renderPng = ({ fonts, element }: Drawing): Effect.Effect<Uint8Array> =>

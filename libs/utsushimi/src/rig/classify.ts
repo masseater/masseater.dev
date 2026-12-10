@@ -11,6 +11,7 @@ import { PART_DEFAULTS, sideOfName } from "./part.ts";
 import type { Part } from "./part.ts";
 import type { Layer } from "./spec.ts";
 
+/** @hime5 utsushimi.classify.rule */
 type Rule = (builder: Builder, layer: Layer) => Option.Option<Part>;
 
 /** @hime5 utsushimi.classify.nose-cell */

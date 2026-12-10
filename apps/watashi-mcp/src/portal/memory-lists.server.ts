@@ -26,6 +26,7 @@ const VIEW_LIMIT = 500;
 /** @hime5 watashi-mcp.memory-lists.server.last-updated */
 const lastUpdated = max(memory.updatedAt);
 
+/** @hime5 watashi-mcp.portal.memory-lists.memory-views-input */
 const MemoryViewsInput = Schema.Struct({
   prefix: Schema.String.check(Schema.isPattern(/^[a-z0-9-]+$/u)),
 });

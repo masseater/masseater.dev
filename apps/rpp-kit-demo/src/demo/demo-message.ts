@@ -4,7 +4,10 @@ import { UiSchema } from "effect/ui";
 import { PlayerEvent } from "#/play-song/index.ts";
 import { Output, SourceTab } from "#/run-playground/index.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 rpp-kit-demo.demo-message.demo-message
+ * @stability experimental
+ */
 export const DemoMessage = UiSchema.TaggedEnum({
   Toggled: {},
   Sought: { time: Schema.Finite },

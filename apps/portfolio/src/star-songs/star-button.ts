@@ -23,6 +23,7 @@ const UNSTARRED = "☆";
 /** @hime5 portfolio.star-button.pending-count */
 const PENDING_COUNT = 0;
 
+/** @hime5 portfolio.star-songs.star-button.star-message */
 const StarMessage = UiSchema.TaggedEnum({
   Clicked: { current: StarsSchema },
   Settled: { stars: StarsSchema },
@@ -44,6 +45,7 @@ const glyphOf = (starred: boolean): string =>
 const BUTTON_CLASS =
   "glass-surface hover:bg-background/60 hover:text-foreground focus-visible:text-foreground aria-pressed:text-foreground flex aspect-square size-14 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-full leading-none transition-colors disabled:cursor-default";
 
+/** @hime5 portfolio.star-songs.star-button.face */
 type Face = Readonly<{
   found: Option.Option<Found>;
   pending: boolean;

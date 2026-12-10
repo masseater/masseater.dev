@@ -19,8 +19,10 @@ import type { ContentBroker } from "#/api/index.ts";
 
 import { serverOf } from "./tools.ts";
 
+/** @hime5 sundries.mcp.tools.test.support.answer */
 export type Answer = Readonly<{ status: number; body: unknown }>;
 
+/** @hime5 sundries.mcp.tools.test.support.scene */
 export type Scene = Readonly<{
   branches: readonly string[];
   files: Readonly<Record<string, string>>;
@@ -30,8 +32,10 @@ export type Scene = Readonly<{
   sashi: Answer;
 }>;
 
+/** @hime5 sundries.tools.test.support.sent-request */
 export type Sent = Readonly<{ method: string; path: string; body: unknown }>;
 
+/** @hime5 sundries.tools.test.support.route */
 type Route = Readonly<{
   method: string;
   path: RegExp;
@@ -79,6 +83,7 @@ const pullNumbered = (number: number): unknown => ({
   html_url: `https://github.com/masseater/masseater.dev/pull/${String(number)}`,
 });
 
+/** @hime5 sundries.tools.test.support.ref-body */
 const RefBody = Schema.Struct({ ref: Schema.String });
 
 const refNameOf = (body: unknown): string =>
@@ -175,6 +180,7 @@ const routes: readonly Route[] = [
   { method: "GET", path: /^\/sashi\/references\.json$/u, answer: ({ sashi }) => sashi },
 ];
 
+/** @hime5 sundries.tools.test.support.json-body */
 const JsonBody = Schema.fromJsonString(Schema.Unknown);
 
 const bodyOf = (request: Request): Effect.Effect<unknown> =>
@@ -247,13 +253,16 @@ export const broker: ContentBroker = {
   fetch: (): Promise<Response> => Promise.resolve(new Response("token")),
 };
 
+/** @hime5 sundries.tools.test.support.text-content */
 const TextContent = Schema.Struct({ type: Schema.String, text: Schema.String });
 
+/** @hime5 sundries.tools.test.support.call-result */
 const CallResult = Schema.Struct({
   content: Schema.Array(TextContent),
   isError: Schema.optionalKey(Schema.Boolean),
 });
 
+/** @hime5 sundries.tools.test.support.tool-result */
 const ToolResult = Schema.fromJsonString(Schema.Struct({ result: CallResult }));
 
 const decodeToolResult = Schema.decodeEffect(ToolResult);

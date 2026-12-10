@@ -29,10 +29,13 @@ const PRODUCTS = ["workers", "durable_objects"] as const;
 
 type Product = (typeof PRODUCTS)[number];
 
+/** @hime5 cloudflare-account.spend-limits.props */
 type SpendLimitProps = Readonly<{ product: Product; thresholdCents: number }>;
 
+/** @hime5 cloudflare-account.spend-limits.output */
 type SpendLimitOutput = Readonly<{ accountId: string; policyId: string }>;
 
+/** @hime5 cloudflare-account.spend-limits.policy-key */
 type PolicyKey = Readonly<{ id: string; productId: string; action: string }>;
 
 type SpendLimitResource = Resource<typeof SPEND_LIMIT, SpendLimitProps, SpendLimitOutput>;
@@ -69,7 +72,10 @@ const existingPolicy = (
 const isTracked = (output: SpendLimitOutput | undefined, policy: PolicyKey): boolean =>
   Option.exists(Option.fromNullishOr(output), ({ policyId }) => policyId === policy.id);
 
-/** @hime5 cloudflare-account.spend-limits.spend-limit-provider @internal */
+/**
+ * @hime5 cloudflare-account.spend-limits.spend-limit-provider
+ * @internal
+ */
 export const spendLimitProvider = succeed(SpendLimit, {
   reconcile: ({ news, output }) =>
     Effect.gen(function* reconcileSpendLimit() {

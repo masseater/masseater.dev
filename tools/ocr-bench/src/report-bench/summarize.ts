@@ -19,6 +19,7 @@ const mean = (values: readonly number[]): number => {
   return sum / values.length;
 };
 
+/** @hime5 ocr-bench.report-bench.scored */
 interface Scored {
   readonly category: CategoryId;
   readonly accuracy: number;

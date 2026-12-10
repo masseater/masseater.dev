@@ -11,8 +11,10 @@ import type { LifeRecordName, LifeRow, StorageFailed } from "#/db/index.ts";
 import { NONE, refOf } from "./life-record.ts";
 import type { Body } from "./life-record.ts";
 
+/** @hime5 watashi-mcp.life-record.life-store.life-entry */
 export type LifeEntry = Readonly<{ row: LifeRow; body: Body }>;
 
+/** @hime5 watashi-mcp.life-record.life-store.record-scan */
 export type RecordScan = Readonly<{
   records: readonly LifeRecordName[];
   from: Option.Option<string>;
@@ -21,18 +23,25 @@ export type RecordScan = Readonly<{
   limit: number;
 }>;
 
+/** @hime5 watashi-mcp.life-record.life-store.label-key */
 export type LabelKey = Readonly<{ record: LifeRecordName; label: string }>;
 
+/** @hime5 watashi-mcp.life-record.life-store.open-span */
 export type OpenSpan = Readonly<{ about: string; startedBy: string }>;
 
+/** @hime5 watashi-mcp.life-record.life-store.newest */
 export type Newest = LabelKey & Readonly<{ open?: OpenSpan }>;
 
+/** @hime5 watashi-mcp.life-record.life-store.wanted */
 type Wanted = Omit<RecordScan, "limit"> & Readonly<{ label: Option.Option<string> }>;
 
+/** @hime5 watashi-mcp.life-record.life-store.page */
 type Page = Readonly<{ wanted: Wanted; limit: number; offset: number }>;
 
+/** @hime5 watashi-mcp.life-record.life-store.capped-scan */
 export type CappedScan = Readonly<{ entries: readonly LifeEntry[]; limited: Body }>;
 
+/** @hime5 watashi-mcp.life-record.life-store.id-key */
 export type IdKey = Readonly<{ record: LifeRecordName; id: number }>;
 
 /** @hime5 watashi-mcp.life-store.server.scan-limit */

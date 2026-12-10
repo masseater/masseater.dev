@@ -7,10 +7,13 @@ import type { Meter } from "./meters.ts";
 
 export type { Meter } from "./meters.ts";
 
+/** @hime5 work-metrics.usage.group */
 export type Group = Readonly<{ key: string; value: number }>;
 
+/** @hime5 work-metrics.usage.share */
 export type Share = Readonly<{ resource: string; amount: number; percent: number }>;
 
+/** @hime5 work-metrics.usage.meter-usage */
 export type MeterUsage = Readonly<{ meter: string; total: number; resources: readonly Share[] }>;
 
 /** @hime5 work-metrics.usage.top */

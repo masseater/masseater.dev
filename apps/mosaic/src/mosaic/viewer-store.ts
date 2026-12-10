@@ -2,11 +2,13 @@ import { Equal, Option } from "effect";
 
 import type { Scene, Step } from "#/mosaic/scene.ts";
 
+/** @hime5 mosaic.viewer-store.viewer */
 export type Viewer =
   | Readonly<{ status: "empty" }>
   | Readonly<{ status: "loading" }>
   | Readonly<{ status: "ready"; scene: Scene }>;
 
+/** @hime5 mosaic.viewer-store.viewer-store */
 export interface ViewerStore {
   readonly read: () => Viewer;
   readonly write: (viewer: Viewer) => void;
@@ -14,6 +16,7 @@ export interface ViewerStore {
   readonly arrive: () => void;
 }
 
+/** @hime5 mosaic.viewer-store.viewer-snapshot */
 export interface ViewerSnapshot {
   readonly status: Viewer["status"];
   readonly selection: Option.Option<number>;

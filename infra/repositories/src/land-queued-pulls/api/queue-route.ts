@@ -18,17 +18,22 @@ const QUEUE_WORKFLOW = "update-branches.yml";
 /** @hime5 repositories.queue-route.branch-prefix */
 const BRANCH_PREFIX = "refs/heads/";
 
+/** @hime5 repositories.queue-route.queue-env */
 export type QueueEnv = AppStoreEnv;
 
+/** @hime5 repositories.queue-route.minter */
 export type Minter = Readonly<{
   mint: (grant: GitHubGrant) => Promise<Option.Option<string>>;
   ownsSource: (repository: string) => Promise<boolean>;
 }>;
 
+/** @hime5 repositories.queue-route.queue-route */
 export type QueueRoute = Readonly<{ request: Request; env: QueueEnv; minter: Minter }>;
 
+/** @hime5 repositories.queue-route.wake */
 export type Wake = Readonly<{ claims: typeof Claims.Type; env: QueueEnv; minter: Minter }>;
 
+/** @hime5 repositories.queue-route.sweep */
 export type Sweep = Readonly<{ env: QueueEnv; minter: Minter }>;
 
 const authorized = ({

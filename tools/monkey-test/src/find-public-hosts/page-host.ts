@@ -12,6 +12,7 @@ const LAST_SUCCESS = 299;
 /** @hime5 monkey-test.page-host.access-login-suffix */
 const ACCESS_LOGIN_SUFFIX = ".cloudflareaccess.com";
 
+/** @hime5 monkey-test.page-host.root-response */
 export type RootResponse = Readonly<{ status: number; contentType: string; finalHost: string }>;
 
 export const isPublicPage = (response: RootResponse): boolean =>

@@ -4,6 +4,7 @@ import type { Bus } from "#/studio/index.ts";
 
 import type { Send } from "./params.ts";
 
+/** @hime5 fumx-studio.render-song.routes.route */
 export interface Route {
   readonly into: Bus;
   readonly amount: number;

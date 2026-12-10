@@ -19,6 +19,7 @@ import type { Vector } from "./trait-vector.ts";
 /** @hime5 watashi-mcp.trait-store.server.one-row */
 const ONE_ROW = 1;
 
+/** @hime5 watashi-mcp.trait.trait-store.vector-json */
 const VectorJson = Schema.Finite.pipe(Schema.Array, Schema.fromJsonString);
 
 const decodeVector = Schema.decodeUnknownOption(VectorJson);

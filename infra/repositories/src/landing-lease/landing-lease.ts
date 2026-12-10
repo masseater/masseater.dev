@@ -6,6 +6,7 @@ import type { AppStoreEnv } from "#/api/index.ts";
 /** @hime5 repositories.landing-lease.lease */
 export const LEASE = Duration.toMillis(Duration.fromInputUnsafe("5 minutes"));
 
+/** @hime5 repositories.landing-lease.landing-lease.lease */
 const Lease = Schema.Struct({ until: Schema.Finite, holder: Schema.Finite }).pipe(
   Schema.fromJsonString,
 );
@@ -16,6 +17,7 @@ const encodeLease = Schema.encodeEffect(Lease);
 
 const rowOf = (repositoryId: string): string => `queue_lease:${repositoryId}`;
 
+/** @hime5 repositories.landing-lease.leasing */
 type Leasing = Readonly<{ env: AppStoreEnv; repositoryId: string }>;
 
 const isLive = (stored: string, now: number): boolean =>

@@ -7,6 +7,7 @@ import { embedTexts } from "#/trait/index.server.ts";
 import { planTraits, isActive, keyText, supportsOf } from "#/trait/index.ts";
 import type { Plan, Step } from "#/trait/index.ts";
 
+/** @hime5 watashi-mcp.build-traits.trait-settle.settled */
 export type Settled = Readonly<{ plan: Plan; vectors: VectorTexts }>;
 
 const quotesOf = (trait: Plan["touched"][number]): string =>

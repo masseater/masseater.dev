@@ -119,7 +119,10 @@ const clickedBlock = TimelinePageDef.update("ClickedBlock", (step, { id, pointer
   return step.emit(blockSelected(id));
 });
 
-/** @hime5 nembrook.block-updates.block-updates @stability experimental */
+/**
+ * @hime5 nembrook.block-updates.block-updates
+ * @stability experimental
+ */
 export const blockUpdates = {
   SubmittedAddBlock: submittedAddBlock,
   CompletedAddBlock: completedAddBlock,

@@ -54,6 +54,7 @@ const delayStyle = (delay: number): Readonly<Record<`--${string}`, string>> => (
   "--cascade-delay": `${delay}ms`,
 });
 
+/** @hime5 portfolio.entry.cascade-figure.cascade-message */
 const CascadeMessage = UiSchema.TaggedEnum({
   Clicked: { id: Schema.String },
   Replayed: {},

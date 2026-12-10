@@ -2,13 +2,22 @@ import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 
 import { Branch } from "#/branch.ts";
 import type { PanelParts } from "#/control-panel/parts.ts";
+import { EXPRESSION } from "#/expressions.ts";
 import { Screen } from "#/keep-settings/index.ts";
 import type { ExpressionSpec } from "#/rig/index.ts";
 
 import { Dom } from "./dom.ts";
 
-/** @hime5 utsushimi.expressions.wanted */
-const WANTED = ["通常", "にこ", "笑顔", "照れ", "怒り", "びっくり", "困り", "ウインク"] as const;
+const WANTED = [
+  EXPRESSION.normal,
+  EXPRESSION.smile,
+  EXPRESSION.laugh,
+  EXPRESSION.shy,
+  EXPRESSION.angry,
+  EXPRESSION.surprised,
+  EXPRESSION.troubled,
+  EXPRESSION.wink,
+] as const;
 
 /** @hime5 utsushimi.expressions.enough */
 const ENOUGH = 5;

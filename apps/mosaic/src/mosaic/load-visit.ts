@@ -7,6 +7,7 @@ import { loadVisit } from "#/mosaic/visit.ts";
 
 import { FileUnavailable } from "./file-unavailable.ts";
 
+/** @hime5 mosaic.load-visit.visit-schema */
 const VisitSchema = Schema.Struct({
   slug: Schema.String,
   seed: Schema.Int,

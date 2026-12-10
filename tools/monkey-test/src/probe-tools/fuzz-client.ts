@@ -1,13 +1,14 @@
 import type { Client, Tool } from "@modelcontextprotocol/client";
 import { Array as Arr, Duration, Effect, Equivalence, Option, pipe } from "effect";
 
-import { findingOf } from "#/finding/index.ts";
+import { FindingKind, findingOf } from "#/finding/index.ts";
 import type { Finding } from "#/finding/index.ts";
 import { attemptsOf } from "#/probe-tools/arguments.ts";
 import type { Attempt } from "#/probe-tools/arguments.ts";
 import { findingOfCall, outcomeOfError, outcomeOfResult } from "#/probe-tools/outcome.ts";
 import type { Outcome } from "#/probe-tools/outcome.ts";
 
+/** @hime5 monkey-test.fuzz-client.fuzz */
 export type Fuzz = Readonly<{
   client: Client;
   host: string;
@@ -79,7 +80,7 @@ const unstableOrder = Effect.fn("monkey.mcp.order")(function* unstableOrder(fuzz
   const first = yield* toolsOf(fuzz.client);
   const second = yield* toolsOf(fuzz.client);
   const finding = findingOf({
-    kind: "mcp-contract",
+    kind: FindingKind.enums.mcpContract,
     target: fuzz.host,
     detail: "tools/list returned the tools in a different order on a second call",
   });

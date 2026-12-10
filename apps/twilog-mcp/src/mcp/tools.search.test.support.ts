@@ -22,13 +22,17 @@ const SELF_OF: Readonly<Record<string, string>> = {
   "Bearer token-wrong": "r_masseater",
 };
 
+/** @hime5 twilog-mcp.mcp.tools.search.test.support.upstream-input */
 const UpstreamInput = Schema.Struct({
   keyword: Schema.optionalKey(Schema.String),
   timeline_filter: Schema.optionalKey(Schema.String),
   page: Schema.optionalKey(Schema.Finite),
 });
 
-/** @hime5 twilog-mcp.tools.search.test.support.received @internal */
+/**
+ * @hime5 twilog-mcp.tools.search.test.support.received
+ * @internal
+ */
 export const received: { current: readonly unknown[] } = { current: [] };
 
 const postsBy = (self: string, keyword: string): Effect.Effect<string> =>
@@ -85,11 +89,16 @@ const upstream = (request: Request): Promise<Response> => {
   return Promise.resolve(createMcpHandler(() => fakeTwilog(self.value)).fetch(request));
 };
 
-/** @hime5 twilog-mcp.tools.search.test.support.twilog @internal */
+/**
+ * @hime5 twilog-mcp.tools.search.test.support.twilog
+ * @internal
+ */
 export const twilog = networkAnswering(upstream);
 
+/** @hime5 twilog-mcp.tools.search.test.support.optional-string */
 const OptionalString = Schema.optionalKey(Schema.String);
 
+/** @hime5 twilog-mcp.tools.search.test.support.posted */
 const Posted = Schema.Struct({
   text: Schema.String,
   author: Schema.String,
@@ -97,6 +106,7 @@ const Posted = Schema.Struct({
   isSelf: Schema.optionalKey(Schema.Boolean),
 });
 
+/** @hime5 twilog-mcp.tools.search.test.support.account-result */
 const AccountResult = Schema.Struct({
   account: Schema.String,
   status: Schema.String,
@@ -105,6 +115,7 @@ const AccountResult = Schema.Struct({
   posts: Posted.pipe(Schema.Array, Schema.optionalKey),
 });
 
+/** @hime5 twilog-mcp.tools.search.test.support.result */
 const Result = Schema.Struct({
   results: Schema.Array(AccountResult),
   nextCursor: OptionalString,

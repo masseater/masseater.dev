@@ -4,6 +4,7 @@ import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import { Search } from "lucide";
 
+/** @hime5 portal.ui.search-field.kept */
 type Kept = Readonly<Record<string, string | undefined>>;
 
 type HiddenInput<Msg> = Html.VoidElement<

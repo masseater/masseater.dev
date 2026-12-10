@@ -1,4 +1,5 @@
 import { runMainWith } from "@r_masseater/node-repo/node-main";
+import { TaskIdSchema } from "bench-summary/schema";
 import type { TaskId } from "bench-summary/schema";
 import {
   Config,
@@ -16,8 +17,7 @@ import { askThrice, splitOf, tally, writeLabeled } from "#/label-items/index.ts"
 import { benchLayer } from "#/runtime.ts";
 import { readJsonl, sha256 } from "#/store.ts";
 
-/** @hime5 decision-bench-runner.build-jnli-command.task */
-const TASK: TaskId = "jnli";
+const TASK: TaskId = TaskIdSchema.enums.jnli;
 
 /** @hime5 decision-bench-runner.build-jnli-command.opus-sample */
 const OPUS_SAMPLE = 200;
@@ -44,6 +44,7 @@ const OPTIONS = {
   neutral: "文1だけでは、文2が正しいかどうか決まらない（中立）",
 };
 
+/** @hime5 decision-bench-runner.build-jnli-command.jnli-row-schema */
 const JnliRowSchema = Schema.Struct({
   sentence_pair_id: Schema.String,
   sentence1: Schema.String,

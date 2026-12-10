@@ -23,6 +23,7 @@ const REPOSITORY_NAME = /^[\w.-]+$/u;
 const DESCRIPTION =
   "Return a GitHub token that lasts one hour and reaches only one of the owner's repositories, to clone, push a branch and open a pull request.";
 
+/** @hime5 sundries.broker-credentials.github-token-tools.git-hub-token-input */
 const GitHubTokenInput = Schema.Struct({
   repository: Schema.NonEmptyString.check(Schema.isPattern(REPOSITORY_NAME)).annotate({
     description:
@@ -57,6 +58,7 @@ const issued = (token: AgentToken): Effect.Effect<IssuedToken, UpstreamFailed> =
     }),
   );
 
+/** @hime5 sundries.broker-credentials.github-token-tools.git-hub-tokens */
 export type GitHubTokens = Readonly<{
   token: (request: AgentTokenRequest) => Promise<AgentToken>;
 }>;

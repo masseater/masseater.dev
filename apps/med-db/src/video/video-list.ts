@@ -8,7 +8,10 @@ import { KindBadge } from "./kind-badge.ts";
 import { videoHref } from "./video-link.ts";
 import { VideoThumbnail } from "./video-thumbnail.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 med-db.video-list.video-card
+ * @stability experimental
+ */
 export type VideoCard = Readonly<{
   id: number;
   title: string;

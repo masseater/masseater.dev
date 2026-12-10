@@ -41,8 +41,10 @@ const notFound = (input: MemoryWriteValue): MemoryNotFound =>
 const restricted = (input: Named): MemoryRestricted =>
   MemoryRestricted.make({ project: input.project, memoryName: input.name });
 
+/** @hime5 watashi-mcp.manage-memory.memory-write.named */
 type Named = Readonly<{ project: string; name: string }>;
 
+/** @hime5 watashi-mcp.manage-memory.memory-write.release-target */
 export type ReleaseTarget = Readonly<{ project: string; name: string; group: string }>;
 
 const orKeep = <Value>(value: Value | undefined, current: Value): Value => value ?? current;
@@ -97,6 +99,7 @@ const checked = (
   return Effect.succeed(snapshot);
 };
 
+/** @hime5 watashi-mcp.manage-memory.memory-write.edit */
 type Edit = (
   writer: Writer,
   row: Memory,

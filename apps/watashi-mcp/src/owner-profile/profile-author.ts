@@ -2,6 +2,7 @@ import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { Context } from "effect";
 import type { Effect } from "effect";
 
+/** @hime5 watashi-mcp.owner-profile.profile-author.profile-request */
 export type ProfileRequest = Readonly<{
   step: string;
   instructions: string;

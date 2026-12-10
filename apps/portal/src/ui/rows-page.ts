@@ -9,9 +9,13 @@ import { Loaded } from "./loaded.ts";
 import { RowList } from "./row-list.ts";
 import { Section } from "./section.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 portal.ui.rows-page.no-args
+ * @stability experimental
+ */
 export type NoArgs = Readonly<Record<string, never>>;
 
+/** @hime5 portal.ui.rows-page.no-model */
 const NoModel = Schema.Struct({});
 
 /** @stability experimental */

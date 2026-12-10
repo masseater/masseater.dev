@@ -7,6 +7,7 @@ import { GROUND, heightOf } from "#/terrain/index.ts";
 
 import type { Post } from "./cast.ts";
 
+/** @hime5 tactics-base.lamps.fixture */
 type Fixture = Readonly<{ x: number; y: number; depth: number; shade: string; full: number }>;
 
 /** @hime5 tactics-base.lamps.plaza-lamp */

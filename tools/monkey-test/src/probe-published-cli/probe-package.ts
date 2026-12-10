@@ -10,6 +10,7 @@ import { runProcess } from "#/run-process.ts";
 /** @hime5 monkey-test.probe-package.probe-minutes */
 const PROBE_MINUTES = 2;
 
+/** @hime5 monkey-test.probe-package.workplace */
 type Workplace = Readonly<{
   published: PublishedBin;
   directory: string;

@@ -8,8 +8,10 @@ import type { Paints } from "#/paints.ts";
 import props from "#/scenery/props.json";
 import { CITY, GROUND, heightOf } from "#/terrain/index.ts";
 
+/** @hime5 tactics-base.traffic.traffic */
 export type Traffic = Readonly<{ group: Group; drive: (time: number) => void }>;
 
+/** @hime5 tactics-base.traffic.lane */
 type Lane = Readonly<{
   east: number;
   south: number;
@@ -18,6 +20,7 @@ type Lane = Readonly<{
   to: number;
 }>;
 
+/** @hime5 tactics-base.traffic.car */
 type Car = Readonly<{ lane: Lane; start: number; speed: number }>;
 
 /** @hime5 tactics-base.traffic.root */

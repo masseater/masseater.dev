@@ -8,17 +8,22 @@ import { runToolIn } from "#/api/index.server.ts";
 import { moneyLayer } from "./money-d1.test.support.ts";
 import { MONEY_READ, registerMoneyTools } from "./money-tools.server.ts";
 
+/** @hime5 watashi-mcp.mcp.money-client.test.support.args */
 export type Args = Readonly<Record<string, unknown>>;
 
+/** @hime5 watashi-mcp.mcp.money-client.test.support.called */
 export type Called = Readonly<{ isError: boolean; text: string }>;
 
+/** @hime5 watashi-mcp.mcp.money-client.test.support.tool */
 export type Tool = Readonly<{ name: string; fixed: Args }>;
 
+/** @hime5 watashi-mcp.mcp.money-client.test.support.decodable */
 export type Decodable = Schema.ConstraintDecoder<unknown> & Schema.Constraint;
 
 /** @hime5 watashi-mcp.money-client.test.support.data-line */
 const DATA_LINE = /^data: (?<json>.+)$/mu;
 
+/** @hime5 watashi-mcp.mcp.money-client.test.support.call-result */
 const CallResult = Schema.Struct({
   content: Schema.Array(Schema.Struct({ type: Schema.String, text: Schema.String })),
   isError: Schema.optionalKey(Schema.Boolean),
@@ -107,6 +112,7 @@ const valueOf =
       ),
     );
 
+/** @hime5 watashi-mcp.mcp.money-client.test.support.source */
 export type Source = (args: Args) => Effect.Effect<unknown>;
 
 export const settings = (op: string): Source => valueOf({ name: SETTINGS, fixed: { op } });
@@ -115,6 +121,7 @@ export const importCsv: Source = valueOf(IMPORT);
 
 export const importCsvCall = call(IMPORT);
 
+/** @hime5 watashi-mcp.mcp.money-client.test.support.reported */
 const Reported = Schema.Record(Schema.String, Schema.Unknown);
 
 export const report =

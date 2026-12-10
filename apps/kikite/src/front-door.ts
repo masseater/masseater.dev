@@ -17,8 +17,10 @@ import {
   sessionsDbOf,
 } from "#/session/index.ts";
 
+/** @hime5 kikite.front-door.interviewer */
 export type Interviewer = Readonly<{ fetch: (request: Request) => Promise<Response> }>;
 
+/** @hime5 kikite.front-door.front-door-bindings */
 export type FrontDoorBindings = Readonly<{
   SESSIONS: D1Database;
   INTERVIEWER: Readonly<{

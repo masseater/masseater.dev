@@ -96,6 +96,7 @@ const needsRewrite = (notes: readonly Placed[], chords: readonly PlanChord[]): b
   );
 };
 
+/** @hime5 nembrook.render-medley.harmony.bar-context */
 interface BarContext {
   readonly section: Section;
   readonly barStart: number;
@@ -139,11 +140,13 @@ const rewritten = (context: BarContext, chords: readonly PlanChord[]): readonly 
   return out;
 };
 
+/** @hime5 nembrook.render-medley.harmony.beat */
 interface Beat {
   readonly at: number;
   readonly chord: PlanChord;
 }
 
+/** @hime5 nembrook.render-medley.harmony.bar-plan */
 interface BarPlan {
   readonly beats: readonly Beat[];
   readonly rewrote: boolean;
@@ -201,6 +204,7 @@ const merged = (beats: readonly Beat[]): readonly Segment[] => {
   return out;
 };
 
+/** @hime5 nembrook.render-medley.harmony.harmony-input */
 export interface HarmonyInput {
   readonly sections: readonly Section[];
   readonly songs: Songs;

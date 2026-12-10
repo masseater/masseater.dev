@@ -7,6 +7,7 @@ import { flowOf, histories, summaryOf } from "#/pull-request-flow/index.ts";
 import { daysFlag, outFlag, repoFlag } from "./flags.ts";
 import { acrossRepositories } from "./repositories.ts";
 
+/** @hime5 work-metrics.pull-requests-command.flow-row */
 const FlowRow = Schema.Struct({
   repository: Schema.String,
   number: Schema.Finite,
@@ -37,7 +38,10 @@ const runPullRequests = Effect.fn("command.pullRequests")(function* runPullReque
   });
 });
 
-/** @hime5 work-metrics.pull-requests-command.pull-requests-command @internal */
+/**
+ * @hime5 work-metrics.pull-requests-command.pull-requests-command
+ * @internal
+ */
 export const pullRequestsCommand = Command.make(
   "pull-requests",
   { repo: repoFlag, days: daysFlag, out: outFlag },

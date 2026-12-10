@@ -6,6 +6,7 @@ import { mountSong } from "./index.ts";
 
 import styles from "#/styles.css?inline";
 
+/** @hime5 daw-view.mount.mounted */
 export interface Mounted {
   readonly style: HTMLStyleElement;
   readonly root: HTMLElement;

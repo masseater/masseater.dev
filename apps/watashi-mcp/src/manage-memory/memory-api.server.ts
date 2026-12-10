@@ -13,10 +13,12 @@ import { writeMemory } from "./memory-write.server.ts";
 /** @hime5 watashi-mcp.memory-api.server.unprocessable */
 const UNPROCESSABLE = 422;
 
+/** @hime5 watashi-mcp.manage-memory.memory-api.memory-import */
 const MemoryImport = Schema.fromJsonString(
   Schema.Struct({ memos: Schema.NonEmptyArray(MemoryWriteInput) }),
 );
 
+/** @hime5 watashi-mcp.manage-memory.memory-api.imported */
 type Imported = Readonly<{ written: readonly string[]; failure: Option.Option<StoreFailure> }>;
 
 const writeEach =

@@ -10,6 +10,7 @@ import { gatewayFor } from "./gateway.ts";
 import { clientOf } from "./scope.ts";
 import type { Scope, Target } from "./scope.ts";
 
+/** @hime5 repositories.land-repository.landing */
 export type Landing = Readonly<{ token: string; target: Target; env: AppStoreEnv }>;
 
 /** @hime5 repositories.land-repository.nothing */

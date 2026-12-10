@@ -4,12 +4,16 @@ import { Effect, Option, Schema, pipe } from "effect";
 import { GITHUB_APP_NAME } from "#/config/index.ts";
 import { GitHubRequestFailed } from "#/land-queued-pulls/model/index.ts";
 
+/** @hime5 repositories.scope.scope */
 export type Scope = Readonly<{ client: Octokit; repo: string; defaultBranch: string }>;
 
+/** @hime5 repositories.scope.target */
 export type Target = Readonly<{ id: string; repo: string; defaultBranch: string }>;
 
+/** @hime5 repositories.scope.fields */
 export type Fields = Readonly<Record<string, string | number>>;
 
+/** @hime5 repositories.scope.note */
 export type Note = Readonly<{ event: string; fields: Fields }>;
 
 /** @hime5 repositories.scope.page-size */

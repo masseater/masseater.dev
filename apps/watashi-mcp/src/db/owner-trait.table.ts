@@ -1,4 +1,5 @@
 import { index, integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { Array as Arr } from "effect";
 
 /** @hime5 watashi-mcp.owner-trait.table.trait-kinds */
 export const TRAIT_KINDS = [
@@ -18,7 +19,6 @@ export const TRAIT_STATUS = {
   retracted: "retracted",
 } as const;
 
-/** @hime5 watashi-mcp.owner-trait.table.trait-statuses */
 export const TRAIT_STATUSES = [
   TRAIT_STATUS.active,
   TRAIT_STATUS.superseded,
@@ -31,7 +31,6 @@ export const STANCE = {
   contradicts: "contradicts",
 } as const;
 
-/** @hime5 watashi-mcp.owner-trait.table.stances */
 export const STANCES = [STANCE.supports, STANCE.contradicts] as const;
 
 /** @hime5 watashi-mcp.owner-trait.table.stores-by-name */
@@ -40,7 +39,6 @@ export const TRAIT_STORE = {
   life: "life",
 } as const;
 
-/** @hime5 watashi-mcp.owner-trait.table.stores */
 const STORES = [TRAIT_STORE.memory, TRAIT_STORE.life] as const;
 
 export type Store = (typeof STORES)[number];
@@ -51,7 +49,7 @@ export const TRAIT_ORIGIN = {
 } as const;
 
 /** @hime5 watashi-mcp.owner-trait.table.trait-origins */
-export const TRAIT_ORIGINS = [...STORES, TRAIT_ORIGIN.conversation] as const;
+export const TRAIT_ORIGINS = Arr.append(STORES, TRAIT_ORIGIN.conversation);
 
 /** @hime5 watashi-mcp.owner-trait.table.owner-trait */
 export const ownerTrait = sqliteTable(

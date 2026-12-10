@@ -34,7 +34,10 @@ const deploy = Effect.fn("deploy")(function* deploy(root: string, { name, filter
   yield* record(deployment);
 });
 
-/** @hime5 repository-ci.deploy-production.deploy-production @internal */
+/**
+ * @hime5 repository-ci.deploy-production.deploy-production
+ * @internal
+ */
 export const deployProduction = Effect.gen(function* deployProduction() {
   const stacks = yield* Config.String("STACKS").pipe(Effect.flatMap(Schema.decodeEffect(Stacks)));
   const { workspaceRoot } = yield* workspace;

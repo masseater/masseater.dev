@@ -1,5 +1,6 @@
 import { Array as Arr, Order, Schema, pipe } from "effect";
 
+/** @hime5 nembrook.render-medley.design.design-block-schema */
 export const DesignBlockSchema = Schema.Struct({
   layer: Schema.Int,
   song: Schema.String,
@@ -9,6 +10,7 @@ export const DesignBlockSchema = Schema.Struct({
   shift: Schema.Int,
 });
 
+/** @hime5 nembrook.render-medley.design.design-schema */
 export const DesignSchema = Schema.Struct({
   bpm: Schema.Finite,
   bars: Schema.Int,

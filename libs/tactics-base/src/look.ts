@@ -9,6 +9,7 @@ import type { Glow, Look, Screen } from "#/screen/index.ts";
 import { distanceOf, fogOf } from "#/view/index.ts";
 import type { Framing } from "#/view/index.ts";
 
+/** @hime5 tactics-base.look.weather */
 export type Weather = Readonly<{ framing: Framing; mood: Mood; glow: Glow }>;
 
 /** @hime5 tactics-base.look.look */

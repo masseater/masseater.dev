@@ -36,7 +36,10 @@ const runCi = Effect.fn("command.ci")(function* runCi(
   });
 });
 
-/** @hime5 work-metrics.ci-command.ci-command @internal */
+/**
+ * @hime5 work-metrics.ci-command.ci-command
+ * @internal
+ */
 export const ciCommand = Command.make(
   "ci",
   { repo: repositoryFlag, workflow: workflowFlag, days: daysFlag, out: outFlag, top: topFlag },

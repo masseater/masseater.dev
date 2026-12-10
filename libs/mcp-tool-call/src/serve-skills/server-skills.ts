@@ -4,6 +4,7 @@ import type { SkillCatalog } from "@modelcontextprotocol/server/ext/skills";
 import { run } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { Array as Arr, Effect, Record as Rec, Schema, pipe } from "effect";
 
+/** @hime5 mcp-tool-call.server-skills.server-skill */
 export type ServerSkill = Readonly<{ name: string; description: string; body: string }>;
 
 /** @hime5 mcp-tool-call.server-skills.skill-file */

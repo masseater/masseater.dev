@@ -18,7 +18,6 @@ import type { Body, Entry, LifeRecallValue } from "#/life-record/index.ts";
 
 import { lifeRevisionList } from "./life-revisions.server.ts";
 
-/** @hime5 watashi-mcp.life-recall.server.recalled */
 const RECALLED = pipe(
   LIFE_RECORDS,
   Arr.filter((record) => record !== "event_kind" && record !== "metric_definition"),

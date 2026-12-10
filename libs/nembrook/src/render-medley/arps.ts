@@ -58,11 +58,13 @@ const SKIP_ORDER = [NONE, TWO, ONE, THREE] as const;
 /** @hime5 nembrook.arps.skip-cycle */
 const SKIP_CYCLE = 4;
 
+/** @hime5 nembrook.render-medley.arps.colour */
 interface Colour {
   readonly accent: number;
   readonly soft: number;
 }
 
+/** @hime5 nembrook.render-medley.arps.hit */
 interface Hit {
   readonly pitch: number;
   readonly start: number;
@@ -109,6 +111,7 @@ const arpNote = (chord: PlanChord, step: number, since: number): readonly Voiced
   );
 };
 
+/** @hime5 nembrook.render-medley.arps.arp-context */
 export interface ArpContext {
   readonly harmony: Harmony;
   readonly hot: ReadonlySet<number>;

@@ -62,6 +62,7 @@ const backdrop = pipe(
 /** @hime5 portfolio.og-card.phrases */
 const phrases = loadDefaultJapaneseParser();
 
+/** @hime5 portfolio.og.og-card.card */
 export type Card = Readonly<{ category: Category; slug: string; title: string }>;
 
 const stage = (backgroundImage: string, child: ReactNode): ReactNode =>
@@ -187,6 +188,7 @@ export const cardBackdropElement: ReactNode = stage(
   createElement("div", { style: { ...panelBox, boxShadow: `0 24px 64px ${colors.shadow}` } }),
 );
 
+/** @hime5 portfolio.og.og-card.card-art */
 export type CardArt = Readonly<{ avatar: string; backdrop: string }>;
 
 export const cardElement =

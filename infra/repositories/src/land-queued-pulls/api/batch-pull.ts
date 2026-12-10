@@ -24,10 +24,13 @@ import type { Scope } from "./scope.ts";
 /** @hime5 repositories.batch-pull.single */
 const SINGLE = 1;
 
+/** @hime5 repositories.api.batch-pull.in-flight */
 export type InFlight = Readonly<{ scope: Scope; required: ReadonlySet<string> }>;
 
+/** @hime5 repositories.api.batch-pull.publishing */
 type Publishing = Opening & Readonly<{ members: readonly Member[] }>;
 
+/** @hime5 repositories.api.batch-pull.dropping */
 export type Dropping = Landing & Readonly<{ reason: string }>;
 
 const dropBranch = ({ client, repo }: Scope): Effect.Effect<void> =>

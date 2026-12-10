@@ -6,6 +6,7 @@ import type { HtmlElement } from "#/element-types.ts";
 
 import { WavyName } from "./wavy-name.ts";
 
+/** @hime5 effect-ui.ui.portfolio-header.link */
 type Link = Readonly<{ label: string; href: string }>;
 
 const Logo = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "a"> =>

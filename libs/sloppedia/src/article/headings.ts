@@ -1,16 +1,21 @@
 import { Array as Arr, Option, Schema, pipe } from "effect";
 
+/** @hime5 sloppedia.headings.level */
 export type Level = "section" | "subsection";
 
+/** @hime5 sloppedia.headings.heading */
 export type Heading = Readonly<{ id: string; value: string; level: Level }>;
 
+/** @hime5 sloppedia.headings.numbered-heading */
 export type NumberedHeading = Heading & Readonly<{ number: string }>;
 
 /** @hime5 sloppedia.headings.footnote-label-id */
 const FOOTNOTE_LABEL_ID = "footnote-label";
 
+/** @hime5 sloppedia.headings.subsection-schema */
 const SubsectionSchema = Schema.Struct({ id: Schema.String, value: Schema.String });
 
+/** @hime5 sloppedia.headings.section-schema */
 const SectionSchema = Schema.Struct({
   id: Schema.String,
   value: Schema.String,
@@ -35,6 +40,7 @@ export const headingsOf = (tableOfContents: unknown): readonly Heading[] =>
     Arr.flatMap(flatten),
   );
 
+/** @hime5 sloppedia.headings.counter */
 type Counter = Readonly<{ section: number; subsection: number }>;
 
 /** @hime5 sloppedia.headings.step */

@@ -9,12 +9,16 @@ import type { Revision, RevisionEntity } from "./revision.table.ts";
 import type { StorageFailed } from "./storage-failed.ts";
 import { firstRow, query } from "./storage.server.ts";
 
+/** @hime5 watashi-mcp.db.history-store.record-ref */
 export type RecordRef = Readonly<{ entity: RevisionEntity; id: number }>;
 
+/** @hime5 watashi-mcp.db.history-store.history-query */
 export type HistoryQuery = RecordRef & Readonly<{ limit: number }>;
 
+/** @hime5 watashi-mcp.db.history-store.revision-ref */
 export type RevisionRef = RecordRef & Readonly<{ rev: number }>;
 
+/** @hime5 watashi-mcp.db.history-store.history-entry */
 export type HistoryEntry = Omit<Revision, "body"> & Readonly<{ body: unknown }>;
 
 const decodeJson = Schema.decodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));

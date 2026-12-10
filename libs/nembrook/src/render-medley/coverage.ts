@@ -14,6 +14,7 @@ const LOUDEST = 127;
 /** @hime5 nembrook.coverage.softest */
 const SOFTEST = 1;
 
+/** @hime5 nembrook.render-medley.coverage */
 export interface Coverage {
   readonly channel: number;
   readonly program: number;

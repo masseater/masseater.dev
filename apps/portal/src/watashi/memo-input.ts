@@ -1,7 +1,9 @@
 import { Schema } from "effect";
 
+/** @hime5 portal.watashi.memo-input.memo-key */
 export const MemoKey = Schema.Struct({ project: Schema.String, name: Schema.String });
 
+/** @hime5 portal.watashi.memo-input.memo-edit */
 const MemoEdit = Schema.Struct({
   project: Schema.String,
   name: Schema.String,
@@ -9,6 +11,7 @@ const MemoEdit = Schema.Struct({
   content: Schema.NonEmptyString,
 });
 
+/** @hime5 portal.watashi.memo-input.memo-retract */
 const MemoRetract = Schema.Struct({
   project: Schema.String,
   name: Schema.String,
@@ -16,14 +19,17 @@ const MemoRetract = Schema.Struct({
   reason: Schema.NonEmptyString,
 });
 
+/** @hime5 portal.watashi.memo-input.memo-restore */
 const MemoRestore = Schema.Struct({
   project: Schema.String,
   name: Schema.String,
   restoreTo: Schema.Int,
 });
 
+/** @hime5 portal.watashi.memo-input.memo-change */
 export const MemoChange = Schema.Union([MemoEdit, MemoRetract, MemoRestore]);
 
+/** @hime5 portal.watashi.memo-input.revision */
 const Revision = Schema.Struct({
   rev: Schema.Int,
   op: Schema.String,
@@ -35,8 +41,10 @@ const Revision = Schema.Struct({
   }),
 });
 
+/** @hime5 portal.watashi.memo-input.revisions */
 export const Revisions = Schema.Struct({ ref: Schema.String, revisions: Schema.Array(Revision) });
 
+/** @hime5 portal.watashi.memo-input.written */
 export const Written = Schema.Struct({ written: Schema.Array(Schema.String) });
 
 export type MemoKeyValue = typeof MemoKey.Type;

@@ -1,7 +1,9 @@
 import { Array as Arr, Chunk as Seq, Match, Option, String as Str, pipe } from "effect";
 
+/** @hime5 rpp-kit.parse.param */
 export type Param = Readonly<{ text: string; start: number; end: number }>;
 
+/** @hime5 rpp-kit.parse.line */
 export type Line = Readonly<{
   kind: "line";
   token: string;
@@ -10,6 +12,7 @@ export type Line = Readonly<{
   end: number;
 }>;
 
+/** @hime5 rpp-kit.parse.chunk */
 export type Chunk = Readonly<{
   kind: "chunk";
   token: string;
@@ -19,14 +22,18 @@ export type Chunk = Readonly<{
   end: number;
 }>;
 
+/** @hime5 rpp-kit.parse.node */
 export type Node = Chunk | Line;
 
+/** @hime5 rpp-kit.parse.parse-error */
 export type ParseError = Readonly<{ message: string; start: number; end: number }>;
 
+/** @hime5 rpp-kit.parse.parse-result */
 export type ParseResult =
   | Readonly<{ status: "ok"; root: Chunk }>
   | Readonly<{ status: "error"; error: ParseError }>;
 
+/** @hime5 rpp-kit.parse.frame */
 type Frame = Readonly<{
   token: string;
   params: readonly Param[];
@@ -34,12 +41,14 @@ type Frame = Readonly<{
   start: number;
 }>;
 
+/** @hime5 rpp-kit.parse.state */
 type State = Readonly<{
   stack: readonly Frame[];
   root: Option.Option<Chunk>;
   error: Option.Option<ParseError>;
 }>;
 
+/** @hime5 rpp-kit.parse.span */
 type Span = Readonly<{ text: string; start: number; end: number }>;
 
 /** @hime5 rpp-kit.parse.patterns */

@@ -58,8 +58,10 @@ const FOUND = 302;
 
 export const Site = Schema.Literals(OAUTH_TARGET_IDS);
 
+/** @hime5 repositories.access-oauth-login.pending */
 const Pending = Schema.Struct({ site: Site, verifier: Schema.String, createdAt: Schema.Finite });
 
+/** @hime5 repositories.access-oauth-login.pending-json */
 const PendingJson = Schema.fromJsonString(Pending);
 
 type PendingLogin = typeof Pending.Type;
@@ -75,6 +77,7 @@ const siteOf = (request: Request): Effect.Effect<PendingLogin["site"], AccessOAu
     Effect.mapError(() => failedWith("site is not one of the OAuth targets")),
   );
 
+/** @hime5 repositories.access-oauth-login.authorization-request */
 type AuthorizationRequest = Readonly<{
   site: OAuthTargetId;
   authorizationEndpoint: string | undefined;
@@ -171,6 +174,7 @@ const takePending = (
     return pending;
   });
 
+/** @hime5 repositories.access-oauth-login.taken-login */
 type TakenLogin = Readonly<{
   env: AppStoreEnv;
   callbackUrl: string;

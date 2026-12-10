@@ -59,7 +59,10 @@ const changedProjects = NembrookDef.update("ChangedProjects", (step) =>
   ),
 );
 
-/** @hime5 nembrook.updates.nembrook-updates @stability experimental */
+/**
+ * @hime5 nembrook.updates.nembrook-updates
+ * @stability experimental
+ */
 export const nembrookUpdates = {
   ChangedProjects: changedProjects,
   ClickedTab: NembrookDef.update("ClickedTab", (step, { tab }) =>

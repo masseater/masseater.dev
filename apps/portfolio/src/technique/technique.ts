@@ -9,6 +9,7 @@ import slugTable from "./slugs.json";
 /** @hime5 portfolio.technique.root */
 export const ROOT = "/seikin-techniques";
 
+/** @hime5 portfolio.technique.technique.wiki-image */
 export type WikiImage = Readonly<{
   title: string;
   src: string;
@@ -19,10 +20,12 @@ export type WikiImage = Readonly<{
   license: string;
 }>;
 
+/** @hime5 portfolio.technique.technique.example */
 export type Example =
   | Exclude<CatalogExample, Readonly<{ kind: "link" }>>
   | Readonly<{ kind: "link"; href: string; label: string; image: Option.Option<WikiImage> }>;
 
+/** @hime5 portfolio.technique.technique.origin */
 export type Origin = Readonly<{
   article: Article;
   group: string;
@@ -30,6 +33,7 @@ export type Origin = Readonly<{
   summary: readonly string[];
 }>;
 
+/** @hime5 portfolio.technique.technique.technique */
 export type Technique = Readonly<{
   slug: string;
   name: string;
@@ -55,6 +59,7 @@ const itemsOf = (article: Article): readonly CatalogItem[] =>
     Option.getOrElse(() => []),
   );
 
+/** @hime5 portfolio.technique.technique.entry */
 type Entry = Readonly<{ article: Article; item: CatalogItem; slug: string }>;
 
 const enrich = (example: CatalogExample): Example => {

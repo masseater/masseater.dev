@@ -11,8 +11,11 @@ import { flameOf } from "./flame.ts";
 
 type Hop = Extract<Errand, { kind: "hop" }>;
 type Sortie = Extract<Errand, { kind: "sortie" }>;
+/** @hime5 tactics-base.roam.leg */
 type Leg = Readonly<{ from: Vector3; to: Vector3; progress: number }>;
+/** @hime5 tactics-base.roam.flight */
 type Flight = Readonly<{ surge: number; burning: boolean }>;
+/** @hime5 tactics-base.roam.arms */
 type Arms = Readonly<{ swing: number; spread: number }>;
 
 /** @hime5 tactics-base.roam.hop */

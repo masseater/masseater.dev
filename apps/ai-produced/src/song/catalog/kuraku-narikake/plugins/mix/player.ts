@@ -8,6 +8,7 @@ import { processed } from "./core.ts";
 /** @hime5 ai-produced.player.silent */
 const SILENT = 0;
 
+/** @hime5 ai-produced.kuraku-narikake.player.live-init-schema */
 export const LiveInitSchema = Schema.Struct({
   frames: Schema.Finite,
   drums: Schema.Array(Schema.Boolean),

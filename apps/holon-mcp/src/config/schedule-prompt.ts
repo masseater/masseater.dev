@@ -1,5 +1,6 @@
 import { Array as Arr } from "effect";
 
+/** @hime5 holon-mcp.schedule-prompt.prompt-parts */
 export type PromptParts = Readonly<{
   purpose: string;
   sources: string;

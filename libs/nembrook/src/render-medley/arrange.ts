@@ -13,6 +13,7 @@ import { NONE, ONE } from "./units.ts";
 
 export type { Arranged } from "./arrange-run.ts";
 
+/** @hime5 nembrook.render-medley.arrange.part */
 interface Part {
   readonly start: number;
   readonly end: number;

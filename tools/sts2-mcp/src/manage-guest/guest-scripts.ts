@@ -3,6 +3,7 @@ import { Array as Arr, Option, pipe } from "effect";
 
 import { list, quote } from "#/powershell.ts";
 
+/** @hime5 sts2-mcp.guest-scripts.dev-loop-options */
 type DevLoop = Readonly<{
   mods: readonly string[];
   instances: number;
@@ -10,10 +11,13 @@ type DevLoop = Readonly<{
   build: boolean;
 }>;
 
+/** @hime5 sts2-mcp.guest-scripts.deploy */
 export type Deploy = Readonly<{ ref: string; mods: readonly string[] }>;
 
+/** @hime5 sts2-mcp.guest-scripts.launch */
 export type Launch = Readonly<{ instances: number; mods: readonly string[] }>;
 
+/** @hime5 sts2-mcp.guest-scripts.logs */
 export type Logs = Readonly<{ instance: number; lines: number }>;
 
 /** @hime5 sts2-mcp.guest-scripts.repository */

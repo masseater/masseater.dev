@@ -11,8 +11,10 @@ import props from "#/scenery/props.json";
 import yard from "#/scenery/yard.json";
 import type { Terrain, Tile } from "#/terrain/index.ts";
 
+/** @hime5 tactics-base.yard.pole */
 type Pole = Readonly<{ column: number; row: number; shiftX: number; shiftZ: number }>;
 
+/** @hime5 tactics-base.yard.stack */
 type Stack = Readonly<{ column: number; row: number; mesh: MeshData }>;
 
 /** @hime5 tactics-base.yard.fence */
@@ -101,6 +103,7 @@ const fenceOf = (terrain: Terrain, paints: Paints): readonly Group[] =>
     Arr.map(pylonOf(paints)),
   );
 
+/** @hime5 tactics-base.yard.yard */
 export type Yard = Readonly<{ group: Group; props: readonly Object3D[] }>;
 
 export const createYard = (terrain: Terrain, paints: Paints): Yard => {

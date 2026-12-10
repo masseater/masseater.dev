@@ -37,11 +37,13 @@ const PROGRESSION = [
   { degree: 5, third: 4, suffix: "" },
 ] as const;
 
+/** @hime5 nembrook.song.tune */
 export interface Tune {
   readonly key: string;
   readonly root: number;
 }
 
+/** @hime5 nembrook.song.tune.harmony */
 interface Harmony {
   readonly chord: Chord;
   readonly arpeggio: readonly number[];

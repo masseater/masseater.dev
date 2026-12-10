@@ -2,6 +2,7 @@ import { Array as Arr, Function as Fn, Option, pipe, Number as Numeric } from "e
 
 import { ONE, TAU, ZERO } from "#/consts.ts";
 
+/** @hime5 utsushimi.formants.peak */
 export type Peak = readonly [frequency: number, power: number];
 
 /** @hime5 utsushimi.formants.scan */

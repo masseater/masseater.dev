@@ -1,7 +1,9 @@
 import { Array as Arr, Order, pipe } from "effect";
 
+/** @hime5 repositories.pull-request.check */
 export type Check = Readonly<{ name: string; result: string; at: string }>;
 
+/** @hime5 repositories.pull-request.pull-request */
 export type PullRequest = Readonly<{
   number: number;
   title: string;
@@ -18,8 +20,10 @@ export type PullRequest = Readonly<{
   checks: readonly Check[];
 }>;
 
+/** @hime5 repositories.pull-request.ordering */
 export type Ordering = Readonly<{ defaultBranch: string; redMain: boolean }>;
 
+/** @hime5 repositories.pull-request.stacked */
 export type Stacked = Readonly<{ pull: PullRequest; open: readonly PullRequest[] }>;
 
 /** @hime5 repositories.pull-request.pending */
@@ -72,6 +76,7 @@ const isReady = (stacked: Stacked, { defaultBranch, redMain }: Ordering): boolea
   Arr.isReadonlyArrayEmpty(parentsOf(stacked)) &&
   !(redMain && stacked.pull.bot);
 
+/** @hime5 repositories.pull-request.readiness */
 export type Readiness = Readonly<{ open: readonly PullRequest[]; ordering: Ordering }>;
 
 export const readyToMerge = ({ open, ordering }: Readiness): readonly PullRequest[] =>
@@ -81,6 +86,7 @@ export const readyToMerge = ({ open, ordering }: Readiness): readonly PullReques
     Arr.sortBy(...queueOrder),
   );
 
+/** @hime5 repositories.pull-request.orphans */
 export type Orphans = Readonly<{ open: readonly PullRequest[]; defaultBranch: string }>;
 
 export const orphaned = ({ open, defaultBranch }: Orphans): readonly PullRequest[] =>

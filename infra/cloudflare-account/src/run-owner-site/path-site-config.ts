@@ -17,6 +17,7 @@ const PAPER_CARD = {
   ornament: "rule",
 } as const;
 
+/** @hime5 cloudflare-account.path-site-config.config */
 export type PathSiteConfig = Readonly<{
   basePath: string;
   card: Pick<SiteOgImage, "name" | "description" | "face"> &

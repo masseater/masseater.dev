@@ -6,6 +6,7 @@ import type { LastRunValue } from "./last-run.ts";
 import { playerFailed } from "./player-failed.ts";
 import type { PlayerFailed } from "./player-failed.ts";
 
+/** @hime5 three-twelve.player-state.player-storage */
 export type PlayerStorage = Readonly<{
   get: (key: string) => Promise<unknown>;
   put: (key: string, value: unknown) => Promise<void>;

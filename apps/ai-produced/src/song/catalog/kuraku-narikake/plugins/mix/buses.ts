@@ -11,6 +11,7 @@ class MissingBus extends taggedError<MissingBus, { readonly brand: unique symbol
   { role: Schema.String },
 ) {}
 
+/** @hime5 ai-produced.kuraku-narikake.buses.buses */
 export interface Buses {
   readonly find: (role: Role) => Option.Option<Bus>;
   readonly at: (role: Role) => Bus;
@@ -29,12 +30,14 @@ export const busesOf = (): Buses => {
   };
 };
 
+/** @hime5 ai-produced.kuraku-narikake.buses.rig */
 export interface Rig {
   readonly kuraku: Kuraku;
   readonly track: string;
   readonly buses: Buses;
 }
 
+/** @hime5 ai-produced.kuraku-narikake.buses.handlers */
 export type Handlers = {
   readonly [Op in Step["op"]]: (step: Extract<Step, Readonly<{ op: Op }>>) => void;
 };

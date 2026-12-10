@@ -6,8 +6,10 @@ import type { AmountIndexes, Columns, Indexes, Lookup } from "#/ledger/index.ts"
 
 import { amountOf, clean, dateOf, optionalAmountOf } from "./csv-cells.ts";
 
+/** @hime5 watashi-mcp.import-statements.csv.csv-layout */
 export type CsvLayout = Readonly<{ csv: string; headerRow: number; columns: Columns }>;
 
+/** @hime5 watashi-mcp.import-statements.csv.parsed-row */
 export type ParsedRow = Readonly<{
   line: number;
   date: string;
@@ -16,10 +18,13 @@ export type ParsedRow = Readonly<{
   memo: Option.Option<string>;
 }>;
 
+/** @hime5 watashi-mcp.import-statements.csv.parsed */
 export type Parsed = Readonly<{ rows: readonly ParsedRow[]; skipped: readonly number[] }>;
 
+/** @hime5 watashi-mcp.import-statements.csv.cells */
 type Cells = readonly string[];
 
+/** @hime5 watashi-mcp.import-statements.csv.line */
 type Line = Readonly<{ cells: Cells; line: number }>;
 
 /** @hime5 watashi-mcp.csv.first-line */

@@ -18,7 +18,6 @@ export const METHOD = {
   imageGeneration: "image-generation",
 } as const;
 
-/** @hime5 ocr-decide.extract.methods */
 export const METHODS = [
   METHOD.ocrDecision,
   METHOD.ocrRereadDecision,
@@ -27,6 +26,7 @@ export const METHODS = [
 
 export type Method = (typeof METHODS)[number];
 
+/** @hime5 ocr-decide.extract.request */
 export interface ExtractRequest {
   readonly image: Uint8Array;
   readonly fields: readonly Field[];
@@ -70,8 +70,8 @@ const decide = Effect.fn("ocr-decide.extract.decide")(function* decide(
 export const extract = (
   request: ExtractRequest,
 ): Effect.Effect<Extraction, ImageError | ModelError | OcrError, ModelApi> => {
-  if (request.method === "image-generation") {
+  if (request.method === METHOD.imageGeneration) {
     return extractFromImage({ image: request.image, fields: request.fields });
   }
-  return decide(request, request.method === "ocr-reread-decision");
+  return decide(request, request.method === METHOD.ocrRereadDecision);
 };

@@ -14,6 +14,7 @@ import { sectionsFor } from "./sections.ts";
 import type { Section, Songs } from "./sections.ts";
 import type { Harmony } from "./segments.ts";
 
+/** @hime5 nembrook.render-medley.notes.written */
 export interface Written {
   readonly sections: readonly Section[];
   readonly guests: readonly DesignBlock[];

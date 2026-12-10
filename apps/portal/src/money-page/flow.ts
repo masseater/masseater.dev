@@ -2,8 +2,10 @@ import { Array as Arr, Option, String as Str, pipe } from "effect";
 
 import type { FlowNodeValue, MoneyFlowValue } from "#/money/index.ts";
 
+/** @hime5 portal.money-page.flow.placement */
 export type Placement = Readonly<{ anchor: "start" | "end"; side: "left" | "right" }>;
 
+/** @hime5 portal.money-page.flow.tone */
 export type Tone = "income" | "expense" | "total" | "savings";
 
 /** @hime5 portal.flow.row-height */

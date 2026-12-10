@@ -11,7 +11,10 @@ import { sectionPages } from "./section-pages.ts";
 import { CSP, NOT_FOUND_HEAD, PRERENDER, SITE, VISIBILITY } from "./site-options.ts";
 import { transitionTypes } from "./transition-types.ts";
 
-/** @hime5 portfolio.app.app @stability experimental */
+/**
+ * @hime5 portfolio.app.app
+ * @stability experimental
+ */
 export const app = pages(AppRoute, {
   shell: PortfolioShell,
   pages: { ...sectionPages, ...entryPages },

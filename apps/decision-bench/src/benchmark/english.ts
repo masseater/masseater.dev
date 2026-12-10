@@ -1,3 +1,4 @@
+import { TaskIdSchema } from "bench-summary/schema";
 import type { TaskId } from "bench-summary/schema";
 import { Option, Schema, Array as Arr, pipe } from "effect";
 
@@ -5,6 +6,7 @@ import referenceJson from "./english-reference.json";
 import { rankedModels } from "./ranking.ts";
 import type { ModelResult, TaskResult } from "./summary.ts";
 
+/** @hime5 decision-bench.english.reference-schema */
 const ReferenceSchema = Schema.Struct({
   source: Schema.Struct({
     name: Schema.String,
@@ -26,8 +28,10 @@ const ReferenceSchema = Schema.Struct({
 type Reference = typeof ReferenceSchema.Type;
 type EnglishScore = Reference["models"][number];
 
+/** @hime5 decision-bench.english.scores */
 export type Scores = Readonly<{ accuracy: number; pairAccuracy: number }>;
 
+/** @hime5 decision-bench.english.english-row */
 export type EnglishRow = Readonly<{
   model: ModelResult;
   entry: string;
@@ -35,8 +39,7 @@ export type EnglishRow = Readonly<{
   japanese: Scores;
 }>;
 
-/** @hime5 decision-bench.english.japanese-task */
-const JAPANESE_TASK: TaskId = "rules";
+const JAPANESE_TASK: TaskId = TaskIdSchema.enums.rules;
 
 /** @hime5 decision-bench.english.empty */
 const EMPTY: Reference = {

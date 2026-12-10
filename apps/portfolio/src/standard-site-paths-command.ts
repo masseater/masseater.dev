@@ -33,8 +33,10 @@ const PAGE_SIZE = 100;
 /** @hime5 portfolio.standard-site-paths-command.markdown */
 const MARKDOWN = /\.md$/u;
 
+/** @hime5 portfolio.standard-site-paths-command.sequoia-config */
 const SequoiaConfig = Schema.fromJsonString(Schema.Struct({ publicationUri: Schema.String }));
 
+/** @hime5 portfolio.standard-site-paths-command.document-2 */
 const Document = Schema.Struct({ site: Schema.String, path: Schema.String });
 
 const decodeConfig = Schema.decodeUnknownEffect(SequoiaConfig);
@@ -48,12 +50,16 @@ class AtprotoFailed extends taggedError<AtprotoFailed, { readonly brand: unique 
   { step: Schema.String, message: Schema.String },
 ) {}
 
+/** @hime5 portfolio.standard-site-paths-command.entry */
 type Entry = Readonly<{ uri: string; cid: string; value: Readonly<Record<string, unknown>> }>;
 
+/** @hime5 portfolio.standard-site-paths-command.page */
 type Page = Readonly<{ entries: readonly Entry[]; cursor: Option.Option<string> }>;
 
+/** @hime5 portfolio.standard-site-paths-command.change */
 type Change = Readonly<{ entry: Entry; path: string }>;
 
+/** @hime5 portfolio.standard-site-paths-command.repository */
 type Repository = Readonly<{
   list: (cursor: Option.Option<string>) => Effect.Effect<Page, AtprotoFailed>;
   put: (change: Change) => Effect.Effect<void, AtprotoFailed>;

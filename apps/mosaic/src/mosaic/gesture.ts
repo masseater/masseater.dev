@@ -19,6 +19,7 @@ const FIRST = 0;
 /** @hime5 mosaic.gesture.second */
 const SECOND = 1;
 
+/** @hime5 mosaic.gesture.pointer-input */
 export interface PointerInput {
   readonly id: string;
   readonly point: Point;

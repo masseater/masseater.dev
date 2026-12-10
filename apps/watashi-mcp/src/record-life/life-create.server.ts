@@ -3,7 +3,7 @@ import { Array as Arr, Effect, Option, Predicate, Record as Rec, pipe } from "ef
 import type { InvalidRecord } from "#/api/index.ts";
 import type { Database } from "#/db/index.server.ts";
 import type { LifeRecordName, Source, StorageFailed } from "#/db/index.ts";
-import { REVISION_OP, LIFE_RECORD } from "#/db/index.ts";
+import { LIFE_RECORD, RECORD_SOURCE, REVISION_OP } from "#/db/index.ts";
 import {
   findNewest,
   scanAll,
@@ -35,10 +35,13 @@ import type { ItemResult, ChangeValue, WriteItemValue, Body } from "#/life-recor
 
 export type CreateItem = Exclude<WriteItemValue, ChangeValue>;
 
+/** @hime5 watashi-mcp.record-life.life-create.create-failure */
 export type CreateFailure = InvalidRecord | StorageFailed;
 
+/** @hime5 watashi-mcp.record-life.life-create.prepared */
 type Prepared = Readonly<{ input: NewRecord; assumed: readonly string[] }>;
 
+/** @hime5 watashi-mcp.record-life.life-create.creator */
 export type Creator = (
   writer: Writer,
 ) => (input: NewRecord) => Effect.Effect<ItemResult, CreateFailure, Database>;
@@ -50,7 +53,7 @@ const sourceOf = (item: CreateItem): Source => {
   if ("source" in item) {
     return item.source;
   }
-  return "definition";
+  return RECORD_SOURCE.definition;
 };
 
 const bodyOf = (item: CreateItem): Body => {
@@ -178,6 +181,7 @@ export const upsertDefinition: Creator = (writer) => (input) =>
     ),
   );
 
+/** @hime5 watashi-mcp.record-life.life-create.creators */
 export type Creators = Readonly<Record<LifeRecordName, Creator>>;
 
 const preparedOf = (item: CreateItem): Effect.Effect<Prepared, InvalidRecord> =>

@@ -5,6 +5,7 @@ import { TestClock } from "effect/testing";
 import { SpeechRecognizer, listen } from "./recognition.ts";
 import type { RecognizerClass } from "./recognition.ts";
 
+/** @hime5 kikite.recognition.test.behavior */
 type Behavior = "starts" | "throws" | "silent";
 
 /** @hime5 kikite.recognition.test.after-start */

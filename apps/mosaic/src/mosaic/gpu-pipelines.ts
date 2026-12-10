@@ -36,6 +36,7 @@ const BLEND: GPUBlendState = {
   alpha: { srcFactor: "one", dstFactor: "one-minus-src-alpha" },
 };
 
+/** @hime5 mosaic.gpu-pipelines.pipelines */
 export interface Pipelines {
   readonly quad: GPURenderPipeline;
   readonly intro: GPURenderPipeline;

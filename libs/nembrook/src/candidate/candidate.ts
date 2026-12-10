@@ -1,11 +1,13 @@
 import { Array as Arr, Schema, pipe } from "effect";
 
+/** @hime5 nembrook.candidate.candidate.placed-schema */
 export const PlacedSchema = Schema.Struct({
   key: Schema.String,
   bar: Schema.Int,
   shift: Schema.Int,
 });
 
+/** @hime5 nembrook.candidate.candidate.stack-schema */
 export const StackSchema = Schema.Struct({
   songs: Schema.Array(PlacedSchema),
   bars: Schema.Int,
@@ -17,11 +19,13 @@ export const StackSchema = Schema.Struct({
   score: Schema.Finite,
 });
 
+/** @hime5 nembrook.candidate.candidate.edge-schema */
 export const EdgeSchema = Schema.Struct({
   key: Schema.String,
   bar: Schema.Int,
 });
 
+/** @hime5 nembrook.candidate.candidate.join-schema */
 export const JoinSchema = Schema.Struct({
   from: EdgeSchema,
   to: EdgeSchema,

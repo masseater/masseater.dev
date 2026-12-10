@@ -2,7 +2,7 @@ import { Array as Arr, Clock, Effect, Option, Stream, pipe } from "effect";
 import type { HttpClient } from "effect/http";
 import type { AtomRegistry } from "effect/reactivity";
 
-import { questionText } from "#/api/index.ts";
+import { QuestionRating, questionText } from "#/api/index.ts";
 import type { QuestionBody } from "#/api/index.ts";
 import {
   parseDraft,
@@ -18,6 +18,7 @@ import {
 import type { ParsedDraft, Entry } from "#/interview/index.ts";
 import { modify, read, write } from "#/registry.ts";
 
+/** @hime5 kikite.ask.registered */
 type Registered = Effect.Effect<void, never, AtomRegistry.AtomRegistry>;
 
 /** @hime5 kikite.ask.idle */
@@ -48,7 +49,7 @@ const pushQuestion = (draft: ParsedDraft): Registered =>
           strategy: draft.strategy,
           reason: draft.reason,
           question: draft.question,
-          rating: "unrated",
+          rating: QuestionRating.enums.unrated,
         };
         return Arr.append(entries, entry);
       }),

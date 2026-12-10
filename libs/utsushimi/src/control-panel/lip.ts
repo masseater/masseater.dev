@@ -3,7 +3,7 @@ import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 import { LIP_ITEMS, VOWEL_KANA } from "#/control-panel/labels.ts";
 import type { PanelParts, PanelView } from "#/control-panel/parts.ts";
 import type { Resets } from "#/control-panel/resets.ts";
-import { LipSaved } from "#/sync-lips/index.ts";
+import { LIP_KNOB, LipSaved } from "#/sync-lips/index.ts";
 import { VOWELS } from "#/vowels.ts";
 
 import { Dom } from "./dom.ts";
@@ -27,10 +27,10 @@ const SECONDS = 1000;
 const nowSeconds = (): number => performance.now() / SECONDS;
 
 const lipSpec = (item: (typeof LIP_ITEMS)[number]): SliderSpec => {
-  if (item.key === "gain") {
+  if (item.key === LIP_KNOB.gain) {
     return { ...item, format: Sliders.percent };
   }
-  if (item.key === "gate") {
+  if (item.key === LIP_KNOB.gate) {
     return { ...item, format: (value) => value.toFixed(GATE_PLACES) };
   }
   return item;

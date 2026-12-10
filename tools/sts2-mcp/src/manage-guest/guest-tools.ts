@@ -98,7 +98,10 @@ const logs = Effect.fn("tools.logs")(
   Effect.catchTag("Sts2Failed", recovered),
 );
 
-/** @hime5 sts2-mcp.guest-tools.guest-tools @internal */
+/**
+ * @hime5 sts2-mcp.guest-tools.guest-tools
+ * @internal
+ */
 export const guestTools = [
   defineTool({
     name: "sts2_start",

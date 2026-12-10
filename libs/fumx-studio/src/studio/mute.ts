@@ -19,6 +19,7 @@ const STEP = 1;
 /** @hime5 fumx-studio.mute.default-fade */
 const DEFAULT_FADE = 3e-3;
 
+/** @hime5 fumx-studio.studio.mute */
 export interface Mute extends BusSpan {
   readonly fade?: number;
 }

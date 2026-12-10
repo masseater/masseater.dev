@@ -8,7 +8,10 @@ import type { PersonDetail, SongDetail, VideoDetail } from "#/catalog-views/publ
 import { SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN } from "#/config/index.ts";
 import { VIDEO_KIND_LABEL } from "#/video/index.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 med-db.page-meta.page-meta
+ * @stability experimental
+ */
 export type PageMeta = Readonly<{
   path: string;
   title: string;
@@ -34,7 +37,10 @@ const listMeta = (path: string, name: string, description: string): PageMeta => 
   image: Option.none(),
 });
 
-/** @hime5 med-db.page-meta.list-metas @stability experimental */
+/**
+ * @hime5 med-db.page-meta.list-metas
+ * @stability experimental
+ */
 export const listMetas = {
   videos: listMeta("/videos", "メドレー", "登録されているメドレー・合作の一覧です。"),
   songs: listMeta(

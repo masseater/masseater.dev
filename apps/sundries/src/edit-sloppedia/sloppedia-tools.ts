@@ -8,6 +8,7 @@ import type { ContentBroker } from "#/api/index.ts";
 import { ArticleInput } from "./sloppedia-input.ts";
 import { articleContent } from "./sloppedia-markdown.ts";
 
+/** @hime5 sundries.edit-sloppedia.sloppedia-tools.sloppedia-bindings */
 export type SloppediaBindings = Readonly<{ SLOPPEDIA_GITHUB: ContentBroker }>;
 
 /** @hime5 sundries.sloppedia-tools.site */

@@ -32,10 +32,12 @@ const SEMITONE = 1;
 /** @hime5 nembrook.sounding.octave-shifts */
 const OCTAVE_SHIFTS = [-OCTAVE, NONE, OCTAVE] as const;
 
+/** @hime5 nembrook.render-medley.sounding */
 export interface Sounding extends PlannedNote {
   readonly part: Track;
 }
 
+/** @hime5 nembrook.render-medley.sounding.index */
 export type Index = ReadonlyMap<number, readonly Sounding[]>;
 
 export const clashPair = (accompaniment: number, melody: number): boolean =>

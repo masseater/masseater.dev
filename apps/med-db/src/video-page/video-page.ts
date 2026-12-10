@@ -10,6 +10,7 @@ import { LoadedFound, PageSections } from "#/ui/index.ts";
 import { VideoHeader } from "./video-header.ts";
 import { QuotedBySection, SetlistSection } from "./video-sections.ts";
 
+/** @hime5 med-db.video-page.video-message */
 const VideoMessage = UiSchema.TaggedEnum({ ClickedPlay: {} });
 
 /** @stability experimental */

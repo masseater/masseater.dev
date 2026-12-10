@@ -8,19 +8,26 @@ import { LoadTiles, LoadVisit } from "#/mosaic/index.ts";
 import type { ViewerRequestValue } from "#/mosaic/index.ts";
 
 import { MosaicLoading, MosaicStatus } from "./mosaic-loading.ts";
-import type { MosaicMessageValue, ViewerStatus } from "./mosaic-message.ts";
+import { ViewerStatus } from "./mosaic-message.ts";
+import type { MosaicMessageValue } from "./mosaic-message.ts";
 import { MosaicStage } from "./mosaic-stage.ts";
 import { overlayState, visitResult } from "./mosaic-state.ts";
 
 /** @hime5 mosaic.mosaic-body.failed */
 const FAILED = "モザイクを読み込めませんでした";
 
-/** @hime5 mosaic.mosaic-body.data-layer @stability experimental */
+/**
+ * @hime5 mosaic.mosaic-body.data-layer
+ * @stability experimental
+ */
 export const DataLayer = Layer.mergeAll(LoadVisit.layer, LoadTiles.layer).pipe(
   Layer.provide(FetchHttpClient.layer),
 );
 
-/** @stability experimental */
+/**
+ * @hime5 mosaic.mosaic-body.body-model
+ * @stability experimental
+ */
 export type BodyModel = Readonly<{
   status: typeof ViewerStatus.Type;
   selection: Option.Option<number>;
@@ -30,7 +37,10 @@ export type BodyModel = Readonly<{
   restored: number;
 }>;
 
-/** @stability experimental */
+/**
+ * @hime5 mosaic.mosaic-body.body-queries
+ * @stability experimental
+ */
 export type BodyQueries = Readonly<{
   visit: Component.KeyedResults<typeof LoadVisit>;
   tiles: Component.KeyedResults<typeof LoadTiles>;
@@ -66,7 +76,7 @@ export const mosaicBody = ({
               chunk: queries.chunk,
               selection: model.selection,
             }),
-            ready: model.status === "ready",
+            ready: model.status === ViewerStatus.enums.ready,
             request: model.request,
             restored: model.restored,
           }),

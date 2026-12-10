@@ -12,19 +12,23 @@ export const CONVERSATION_SOURCES = ["claude-code-local", "claude-code-cloud"] a
 /** @hime5 watashi-protocol.conversation.no-offset */
 const NO_OFFSET = 0;
 
+/** @hime5 watashi-protocol.conversation.offset-schema */
 const Offset = Schema.FiniteFromString.check(
   Schema.isInt(),
   Schema.isGreaterThanOrEqualTo(NO_OFFSET),
 );
 
+/** @hime5 watashi-protocol.conversation.kind-schema */
 const Kind = Schema.Literals(CONVERSATION_KINDS);
 
+/** @hime5 watashi-protocol.conversation.file-query-schema */
 export const FileQuery = Schema.Struct({
   kind: Kind,
   session: Schema.String.check(Schema.isPattern(/^[\w-]{1,128}$/u)),
   file: Schema.String.check(Schema.isPattern(/^(?:[\w-]{1,128}|subagents\/[\w.-]{1,160})$/u)),
 });
 
+/** @hime5 watashi-protocol.conversation.chunk-query-schema */
 export const ChunkQuery = Schema.Struct({
   ...FileQuery.fields,
   start: Offset,
@@ -35,8 +39,10 @@ export const ChunkQuery = Schema.Struct({
   remoteSession: Schema.String,
 });
 
+/** @hime5 watashi-protocol.conversation.committed-schema */
 export const Committed = Schema.Struct({ committed: Schema.Int });
 
+/** @hime5 watashi-protocol.conversation.conflict-schema */
 export const Conflict = Schema.Struct({ expected: Schema.Int });
 
 export type ConversationKind = typeof Kind.Type;

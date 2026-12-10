@@ -20,7 +20,10 @@ import { saveOffset, savedOffset } from "./offsets.ts";
 import { MAX_CHUNK_BYTES, readChunk } from "./transcript.ts";
 import type { Chunk } from "./transcript.ts";
 
-/** @internal */
+/**
+ * @hime5 watashi.push.push-target
+ * @internal
+ */
 export type PushTarget = Readonly<{
   kind: ConversationKind;
   session: string;
@@ -31,9 +34,13 @@ export type PushTarget = Readonly<{
   remoteSession: string;
 }>;
 
+/** @hime5 watashi.push.push */
 type Push = Readonly<{ target: PushTarget; detect: Detector; home: string; maxChunkBytes: number }>;
 
-/** @internal */
+/**
+ * @hime5 watashi.push.push-result
+ * @internal
+ */
 export type PushResult = Readonly<{
   chunks: number;
   bytes: number;
@@ -41,16 +48,23 @@ export type PushResult = Readonly<{
   committed: number;
 }>;
 
-/** @internal */
+/**
+ * @hime5 watashi.push.push-error
+ * @internal
+ */
 export type PushError =
   | JsonError
   | WatashiFailed
   | PlatformError.PlatformError
   | Schema.SchemaError;
 
-/** @internal */
+/**
+ * @hime5 watashi.push.push-services
+ * @internal
+ */
 export type PushServices = FileSystem.FileSystem | Path.Path | HttpClient.HttpClient;
 
+/** @hime5 watashi.push.progress */
 type Progress = PushResult & Readonly<{ conflicts: number }>;
 
 /** @hime5 watashi.push.max-conflicts */

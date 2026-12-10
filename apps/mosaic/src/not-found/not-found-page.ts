@@ -4,7 +4,10 @@ import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/config/index.ts";
 
-/** @hime5 mosaic.not-found-page.not-found @stability experimental */
+/**
+ * @hime5 mosaic.not-found-page.not-found
+ * @stability experimental
+ */
 export const NOT_FOUND = "ページが見つかりません";
 
 /** @hime5 mosaic.not-found-page.back */

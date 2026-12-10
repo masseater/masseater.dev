@@ -4,6 +4,7 @@ import { decoded, importCsv, read, settings } from "./money-client.test.support.
 
 export type Row = typeof RowSchema.Type;
 
+/** @hime5 watashi-mcp.mcp.money-fixtures.test.support.row-schema */
 const RowSchema = Schema.Struct({
   id: Schema.Int,
   date: Schema.String,
@@ -14,11 +15,13 @@ const RowSchema = Schema.Struct({
   manual: Schema.Boolean,
 });
 
+/** @hime5 watashi-mcp.mcp.money-fixtures.test.support.page-schema */
 const PageSchema = Schema.Struct({
   transactions: Schema.Array(RowSchema),
   next: Schema.OptionFromNullOr(Schema.String),
 });
 
+/** @hime5 watashi-mcp.mcp.money-fixtures.test.support.imported-schema */
 const ImportedSchema = Schema.Struct({
   importId: Schema.OptionFromNullOr(Schema.String),
   added: Schema.Int,

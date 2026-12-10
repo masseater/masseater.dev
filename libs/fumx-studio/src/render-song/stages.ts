@@ -26,6 +26,7 @@ const DEFAULT_LOOKAHEAD_MS = 5;
 /** @hime5 fumx-studio.stages.default-limit-release-ms */
 const DEFAULT_LIMIT_RELEASE_MS = 80;
 
+/** @hime5 fumx-studio.render-song.stages.curve */
 export type Curve = Float32Array<ArrayBuffer>;
 
 export const compCurve =

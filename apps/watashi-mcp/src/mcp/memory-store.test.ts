@@ -4,7 +4,7 @@ import { Effect } from "effect";
 import { readMemory, writeMemory, watashiProfile } from "#/manage-memory/index.test.support.ts";
 import { lifeRecall, routeLifeRead, writeLife } from "#/record-life/index.test.support.ts";
 
-import { resetDatabase, provided } from "./d1.test.support.ts";
+import { SAMPLE_BOOK as book, resetDatabase, provided } from "./d1.test.support.ts";
 
 /** @hime5 watashi-mcp.mcp.memory-store.test.writer */
 const writer = { actor: "test" };
@@ -26,9 +26,6 @@ const night = {
 
 /** @hime5 watashi-mcp.mcp.memory-store.test.write-night */
 const writeNight = resetDatabase.pipe(Effect.andThen(writeLife(writer)([night])));
-
-/** @hime5 watashi-mcp.mcp.memory-store.test.book */
-const book = { record: "media_item", source: "said", mediaType: "book", title: "三体" } as const;
 
 it.effect("語彙・振り返りの材料・概要を返す", () =>
   provided(

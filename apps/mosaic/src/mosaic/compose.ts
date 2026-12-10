@@ -6,8 +6,10 @@ import { variantFile, variantOf } from "./files.ts";
 import type { Visit } from "./files.ts";
 
 export type Level = Mosaic["levels"][number];
+/** @hime5 mosaic.compose.sources */
 type Sources = readonly (readonly [number, ImageBitmap])[];
 
+/** @hime5 mosaic.compose.block-spec */
 export interface BlockSpec {
   readonly visit: Visit;
   readonly level: Level;
@@ -16,6 +18,7 @@ export interface BlockSpec {
   readonly file: string;
 }
 
+/** @hime5 mosaic.compose.member */
 interface Member {
   readonly left: number;
   readonly top: number;

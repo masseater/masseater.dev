@@ -11,6 +11,7 @@ import { chunksFrom, sessionsIn } from "./conversation-store.server.ts";
 import { ownerUtterances } from "./owner-utterance.ts";
 import type { Utterance } from "./owner-utterance.ts";
 
+/** @hime5 watashi-mcp.conversation.conversation-search.search-request */
 export type SearchRequest = Readonly<{
   kind: ConversationKind;
   question: string;
@@ -18,6 +19,7 @@ export type SearchRequest = Readonly<{
   to: Option.Option<string>;
 }>;
 
+/** @hime5 watashi-mcp.conversation.conversation-search.conversation-hit */
 export type ConversationHit = Readonly<{
   sessionId: string;
   cursor: number;
@@ -26,6 +28,7 @@ export type ConversationHit = Readonly<{
   score: number;
 }>;
 
+/** @hime5 watashi-mcp.conversation.conversation-search.search-result */
 export type SearchResult = Readonly<{
   total: number;
   hits: readonly ConversationHit[];

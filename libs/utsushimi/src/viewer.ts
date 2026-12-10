@@ -15,6 +15,7 @@ import { ViewerError } from "./viewer-error.ts";
 /** @hime5 utsushimi.viewer.canvas */
 const CANVAS = "#view";
 
+/** @hime5 utsushimi.viewer.surface */
 interface Surface {
   readonly canvas: HTMLCanvasElement;
   readonly renderer: Renderer;
@@ -56,6 +57,7 @@ const launch = (
 ): Promise<void> =>
   Effect.runPromise(pipe(program, Effect.asVoid, Effect.provide(FetchHttpClient.layer)));
 
+/** @hime5 utsushimi.viewer.viewer-start */
 export interface ViewerStart {
   readonly search: string;
   readonly draw?: () => number;

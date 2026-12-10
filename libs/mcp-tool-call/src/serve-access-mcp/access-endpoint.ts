@@ -5,6 +5,7 @@ import { Effect, Logger } from "effect";
 import { accessVerifierOf, verifyAccess } from "#/access.ts";
 import { meteredMcpHandler } from "#/tool-call/index.ts";
 
+/** @hime5 mcp-tool-call.access-endpoint.access-mcp */
 export type AccessMcp = Readonly<{
   teamDomain: string;
   audience: string;

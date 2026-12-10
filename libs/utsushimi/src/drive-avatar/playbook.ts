@@ -6,26 +6,34 @@ import { Gestures, Motions, STILL } from "./gestures.ts";
 import type { Motion } from "./gestures.ts";
 import type { Cue, Swing } from "./script.ts";
 
-/** @hime5 utsushimi.playbook.swings */
-const SWINGS = ["nod", "shake"] as const;
+/** @hime5 utsushimi.playbook.gesture */
+const GESTURE = {
+  nod: "nod",
+  shake: "shake",
+  hop: "hop",
+  laugh: "laugh",
+  spin: "spin",
+} as const;
 
-/** @hime5 utsushimi.playbook.bursts */
-const BURSTS = ["hop", "laugh", "spin"] as const;
+const SWINGS = [GESTURE.nod, GESTURE.shake] as const;
 
-/** @hime5 utsushimi.playbook.order */
+const BURSTS = [GESTURE.hop, GESTURE.laugh, GESTURE.spin] as const;
+
 const ORDER = [...SWINGS, ...BURSTS] as const;
 
 type Swinging = (typeof SWINGS)[number];
 type Bursting = (typeof BURSTS)[number];
 type GestureName = (typeof ORDER)[number];
 
+/** @hime5 utsushimi.playbook.playing */
 interface Playing {
   readonly start: number;
   readonly swing: Option.Option<Swing>;
   readonly size: number;
 }
 
-const isSwing = (name: GestureName): name is Swinging => name === "nod" || name === "shake";
+const isSwing = (name: GestureName): name is Swinging =>
+  name === GESTURE.nod || name === GESTURE.shake;
 
 const playOf = (name: GestureName, play: Playing, elapsed: number): Motion => {
   if (isSwing(name)) {

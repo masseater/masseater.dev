@@ -53,6 +53,7 @@ const BENDS = [-NEAR_BEND, NEAR_BEND, -FAR_BEND, FAR_BEND] as const;
 /** @hime5 nembrook.counter.octaves */
 const OCTAVES = [-OCTAVE, NONE, OCTAVE] as const;
 
+/** @hime5 nembrook.render-medley.counter.counter-input */
 export interface CounterInput {
   readonly guests: readonly DesignBlock[];
   readonly songs: Songs;
@@ -107,6 +108,7 @@ const guestNotes = (guest: DesignBlock, songs: Songs): readonly Span[] => {
   );
 };
 
+/** @hime5 nembrook.render-medley.counter.choice */
 interface Choice {
   readonly offset: number;
   readonly low: number;

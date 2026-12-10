@@ -1,6 +1,7 @@
 import { Effect } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
+/** @hime5 watashi.browser.launch */
 type Launch = readonly [string, readonly string[]];
 
 const launchOf = (url: string): Launch => {

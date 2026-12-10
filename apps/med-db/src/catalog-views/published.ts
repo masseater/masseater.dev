@@ -2,16 +2,20 @@ import { Schema } from "effect";
 
 import { STAFF_ROLES, VIDEO_KINDS } from "#/catalog/index.ts";
 
+/** @hime5 med-db.published.id */
 const Id = Schema.Finite;
 
+/** @hime5 med-db.published.text */
 const Text = Schema.NullOr(Schema.String);
 
 const Kind = Schema.Literals(VIDEO_KINDS);
 
 const Role = Schema.Literals(STAFF_ROLES);
 
+/** @hime5 med-db.published.titled */
 const Titled = Schema.Struct({ id: Id, title: Schema.String });
 
+/** @hime5 med-db.published.video-card */
 const VideoCard = Schema.Struct({
   id: Id,
   title: Schema.String,
@@ -19,13 +23,16 @@ const VideoCard = Schema.Struct({
   thumbnailUrl: Text,
 });
 
+/** @hime5 med-db.published.staff */
 const Staff = Schema.Struct({
   role: Role,
   person: Schema.Struct({ id: Id, name: Schema.String }),
 });
 
+/** @hime5 med-db.published.seconds */
 const Seconds = Schema.NullOr(Schema.Finite);
 
+/** @hime5 med-db.published.video-part */
 const VideoPart = Schema.Struct({
   id: Id,
   position: Schema.Finite,
@@ -40,6 +47,7 @@ const VideoPart = Schema.Struct({
   staff: Schema.Array(Staff),
 });
 
+/** @hime5 med-db.published.video-detail-json */
 export const VideoDetailJson = Schema.Struct({
   id: Id,
   title: Schema.String,
@@ -55,6 +63,7 @@ export const VideoDetailJson = Schema.Struct({
   quotedBy: Schema.Array(VideoCard),
 });
 
+/** @hime5 med-db.published.song-use */
 const SongUse = Schema.Struct({
   ...VideoCard.fields,
   parts: Schema.Array(
@@ -62,12 +71,16 @@ const SongUse = Schema.Struct({
   ),
 });
 
+/** @hime5 med-db.published.quoted-use */
 const QuotedUse = Schema.Struct({ ...VideoCard.fields, via: Schema.Array(VideoCard) });
 
+/** @hime5 med-db.published.fact */
 const Fact = Schema.Struct({ name: Schema.String, value: Schema.String });
 
+/** @hime5 med-db.published.neighbor */
 const Neighbor = Schema.Struct({ id: Id, title: Schema.String, count: Schema.Finite });
 
+/** @hime5 med-db.published.neighbors */
 const Neighbors = Schema.Struct({
   orderedVideos: Schema.Finite,
   before: Schema.Array(Neighbor),
@@ -75,6 +88,7 @@ const Neighbors = Schema.Struct({
   layered: Schema.Array(Neighbor),
 });
 
+/** @hime5 med-db.published.song-detail-json */
 export const SongDetailJson = Schema.Struct({
   id: Id,
   title: Schema.String,
@@ -90,6 +104,7 @@ export const SongDetailJson = Schema.Struct({
   indirect: Schema.Array(QuotedUse),
 });
 
+/** @hime5 med-db.published.credit */
 const Credit = Schema.Struct({
   role: Role,
   part: Schema.Struct({
@@ -101,6 +116,7 @@ const Credit = Schema.Struct({
   }),
 });
 
+/** @hime5 med-db.published.person-detail-json */
 export const PersonDetailJson = Schema.Struct({
   id: Id,
   name: Schema.String,
@@ -109,6 +125,7 @@ export const PersonDetailJson = Schema.Struct({
   credits: Schema.Array(Credit),
 });
 
+/** @hime5 med-db.published.video-summary-json */
 export const VideoSummaryJson = Schema.Struct({
   id: Id,
   title: Schema.String,
@@ -120,6 +137,7 @@ export const VideoSummaryJson = Schema.Struct({
   partCount: Schema.Finite,
 });
 
+/** @hime5 med-db.published.song-summary-json */
 export const SongSummaryJson = Schema.Struct({
   id: Id,
   title: Schema.String,
@@ -128,6 +146,7 @@ export const SongSummaryJson = Schema.Struct({
   aliases: Schema.Array(Schema.String),
 });
 
+/** @hime5 med-db.published.person-summary-json */
 export const PersonSummaryJson = Schema.Struct({
   id: Id,
   name: Schema.String,
@@ -135,6 +154,7 @@ export const PersonSummaryJson = Schema.Struct({
   aliases: Schema.Array(Schema.String),
 });
 
+/** @hime5 med-db.published.stats */
 const Stats = Schema.Struct({
   songs: Schema.Finite,
   videos: Schema.Finite,
@@ -142,20 +162,26 @@ const Stats = Schema.Struct({
   people: Schema.Finite,
 });
 
+/** @hime5 med-db.published.ranked-video */
 const RankedVideo = Schema.Struct({ ...VideoCard.fields, partCount: Schema.Finite });
 
+/** @hime5 med-db.published.ranked-song */
 const RankedSong = Schema.Struct({ id: Id, title: Schema.String, useCount: Schema.Finite });
 
+/** @hime5 med-db.published.home-data-json */
 export const HomeDataJson = Schema.Struct({
   stats: Stats,
   videos: Schema.Array(RankedVideo),
   songs: Schema.Array(RankedSong),
 });
 
+/** @hime5 med-db.published.video-summaries-json */
 export const VideoSummariesJson = Schema.Array(VideoSummaryJson);
 
+/** @hime5 med-db.published.song-summaries-json */
 export const SongSummariesJson = Schema.Array(SongSummaryJson);
 
+/** @hime5 med-db.published.person-summaries-json */
 export const PersonSummariesJson = Schema.Array(PersonSummaryJson);
 
 export type VideoDetail = typeof VideoDetailJson.Type;
@@ -168,10 +194,13 @@ export type PersonSummary = typeof PersonSummaryJson.Type;
 /** @hime5 med-db.published.home-limits */
 export const HOME_LIMITS = { videos: 8, songs: 32 } as const;
 
+/** @hime5 med-db.published.found-song */
 const FoundSong = Schema.Struct({ id: Id, title: Schema.String });
 
+/** @hime5 med-db.published.found-person */
 const FoundPerson = Schema.Struct({ id: Id, name: Schema.String });
 
+/** @hime5 med-db.published.search-results-json */
 export const SearchResultsJson = Schema.Struct({
   songs: Schema.Array(FoundSong),
   videos: VideoSummariesJson,
@@ -180,12 +209,14 @@ export const SearchResultsJson = Schema.Struct({
 
 export type SearchResults = typeof SearchResultsJson.Type;
 
+/** @hime5 med-db.published.picked-video */
 const PickedVideo = Schema.Struct({
   ...VideoCard.fields,
   uploader: Text,
   publishedAt: Text,
 });
 
+/** @hime5 med-db.published.pickup-json */
 export const PickupJson = Schema.Struct({
   videos: Schema.Array(PickedVideo),
 });

@@ -49,6 +49,7 @@ const talkAt = (line: Line, at: { readonly time: number; readonly start: number 
   );
 };
 
+/** @hime5 utsushimi.rehearse.lip-round */
 export interface LipRound {
   readonly input: VowelInput;
   readonly over: boolean;

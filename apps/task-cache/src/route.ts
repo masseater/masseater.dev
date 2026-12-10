@@ -15,7 +15,10 @@ const BLOB_OPERATION = "blob";
 /** @hime5 task-cache.route.no-length */
 const NO_LENGTH = "0";
 
-/** @internal */
+/**
+ * @hime5 task-cache.route.routed
+ * @internal
+ */
 export interface Routed extends Target {
   readonly action: string;
   readonly blob: Option.Option<BlobRef>;

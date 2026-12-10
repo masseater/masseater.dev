@@ -45,6 +45,7 @@ export type Generation<Failure> = Readonly<{
   failure: (cause: unknown) => Failure;
 }>;
 
+/** @hime5 kikite.agent-text-stream.tooling */
 export type Tooling = Readonly<{ tools: readonly string[]; maxTurns: number }>;
 
 export const textStream = <Failure>({

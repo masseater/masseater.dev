@@ -27,6 +27,7 @@ const ONE = 1;
 /** @hime5 fumx-studio.structure.default-bpm */
 const DEFAULT_BPM = 120;
 
+/** @hime5 fumx-studio.show-song.structure.start */
 interface Start {
   readonly name: string;
   readonly from: number;

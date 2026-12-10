@@ -22,6 +22,7 @@ const FIRST = 0;
 /** @hime5 ai-produced.core-drums.at */
 const AT = { envelope: 0, highPass: 1 } as const;
 
+/** @hime5 ai-produced.kuraku-narikake.core-drums.knee */
 export interface Knee {
   readonly threshold: number;
   readonly knee: number;
@@ -107,6 +108,7 @@ const frameBussed = (core: Core, index: number, detect: boolean): void => {
   buffers.right[index] = (buffers.right[index] ?? SILENT) + shaped(right, gain);
 };
 
+/** @hime5 ai-produced.kuraku-narikake.core-drums.bussing */
 export interface Bussing {
   readonly frames: number;
   readonly detect: boolean;

@@ -29,12 +29,14 @@ const NONE = 0;
 /** @hime5 monkey-test.monkey-test.any-count */
 const ANY_COUNT = 0;
 
+/** @hime5 monkey-test.monkey-test.portal */
 type Portal = Readonly<{
   tools: Option.Option<string>;
   servers: readonly string[];
   outcomes: Option.Option<string>;
 }>;
 
+/** @hime5 monkey-test.monkey-test.options */
 type Options = Readonly<{
   hosts: readonly string[];
   seed: Option.Option<number>;
@@ -129,5 +131,8 @@ const command = Command.make(
   monkey,
 );
 
-/** @hime5 monkey-test.monkey-test.monkey-test @internal */
+/**
+ * @hime5 monkey-test.monkey-test.monkey-test
+ * @internal
+ */
 export const monkeyTest = Command.run(command, { version: "0.0.0" });

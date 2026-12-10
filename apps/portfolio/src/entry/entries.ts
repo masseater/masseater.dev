@@ -4,7 +4,7 @@ import type { Cause, Option } from "effect";
 import { CategorySchema, categoryOfDirectory } from "#/entry/category.ts";
 import type { Category } from "#/entry/category.ts";
 import { contentLocation } from "#/entry/content.ts";
-import { Frontmatter } from "#/entry/entry.ts";
+import { Frontmatter, StageSchema } from "#/entry/entry.ts";
 import type { Entry } from "#/entry/entry.ts";
 
 const decodeFrontmatter = Schema.decodeUnknownEffect(Frontmatter);
@@ -20,8 +20,8 @@ const toStatus = ({
   if (!published) {
     return "draft";
   }
-  if (stage === "idea") {
-    return "idea";
+  if (stage === StageSchema.enums.idea) {
+    return StageSchema.enums.idea;
   }
   return "published";
 };
@@ -72,7 +72,10 @@ const frontmatters = (): Record<string, unknown> =>
 const isVisible = ({ status }: Readonly<Pick<Entry, "status">>): boolean =>
   import.meta.env.DEV || status !== "draft";
 
-/** @hime5 portfolio.entries.all-entries @stability experimental */
+/**
+ * @hime5 portfolio.entries.all-entries
+ * @stability experimental
+ */
 export const allEntries: Effect.Effect<
   readonly Entry[],
   Schema.SchemaError | Cause.NoSuchElementError
@@ -88,7 +91,10 @@ export const allEntries: Effect.Effect<
   ),
 );
 
-/** @hime5 portfolio.entries.entries @stability experimental */
+/**
+ * @hime5 portfolio.entries.entries
+ * @stability experimental
+ */
 export const entries: readonly Entry[] = pipe(allEntries, Effect.orDie, Effect.runSync);
 
 /** @stability experimental */

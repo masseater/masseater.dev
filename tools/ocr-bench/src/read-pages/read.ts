@@ -35,8 +35,10 @@ const VLM_CONCURRENCY = { concurrency: 4 } as const;
 /** @hime5 ocr-bench.read.no-cost */
 const NO_COST = 0;
 
+/** @hime5 ocr-bench.read.text-part-schema */
 const TextPartSchema = Schema.Struct({ text: Schema.String });
 
+/** @hime5 ocr-bench.read.text-answer-schema */
 const TextAnswerSchema = Schema.fromJsonString(
   Schema.Union([TextPartSchema, Schema.Array(TextPartSchema)]),
 );
@@ -52,8 +54,10 @@ const textOf = (answer: typeof TextAnswerSchema.Type): string => {
   );
 };
 
+/** @hime5 ocr-bench.read.record */
 type Record = (reading: Reading) => Effect.Effect<void>;
 
+/** @hime5 ocr-bench.read.read-request */
 interface ReadRequest {
   readonly engine: Engine;
   readonly pages: readonly Page[];

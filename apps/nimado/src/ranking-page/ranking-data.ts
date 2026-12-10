@@ -12,7 +12,10 @@ import type { MetaValue, RankingSearch } from "#/ranking/index.ts";
 
 import type { RankingData } from "./ranking-results.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 nimado.ranking-data.ranking-queries
+ * @stability experimental
+ */
 export type RankingQueries = Readonly<{
   meta: AsyncResult.AsyncResult<MetaValue, DataUnavailable>;
   table: AsyncResult.AsyncResult<typeof Table.Type, DataUnavailable>;
@@ -20,7 +23,10 @@ export type RankingQueries = Readonly<{
   shards: Component.KeyedResults<typeof LoadShard>;
 }>;
 
-/** @hime5 nimado.ranking-data.data-layer @stability experimental */
+/**
+ * @hime5 nimado.ranking-data.data-layer
+ * @stability experimental
+ */
 export const DataLayer = Layer.mergeAll(
   LoadMeta.layer,
   LoadTable.layer,

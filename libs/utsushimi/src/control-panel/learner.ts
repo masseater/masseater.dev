@@ -14,6 +14,7 @@ import { Mic } from "./mic.ts";
 /** @hime5 utsushimi.learner.learn */
 const LEARN = { lead: 700, listen: 1300, tries: 2 };
 
+/** @hime5 utsushimi.learner.learn-view */
 export interface LearnView {
   readonly panel: PanelView;
   readonly info: HTMLElement;

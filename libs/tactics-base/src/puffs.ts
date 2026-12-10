@@ -51,6 +51,7 @@ export const sourcesOf =
     ...departingAt(focus)(moment),
   ];
 
+/** @hime5 tactics-base.puffs.troop */
 export type Troop = Readonly<{ members: readonly Member[]; dust: Dust }>;
 
 export const raise = ({ members, dust }: Troop, focus: Focus, time: number): void => {

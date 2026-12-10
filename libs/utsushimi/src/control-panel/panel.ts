@@ -11,6 +11,7 @@ import { Manual } from "./manual.ts";
 import { Shell } from "./shell.ts";
 import { Starts } from "./starts.ts";
 
+/** @hime5 utsushimi.panel.panel-handle */
 export interface PanelHandle {
   readonly tick: () => void;
 }

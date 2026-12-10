@@ -1,17 +1,30 @@
 import { Array as Arr, Effect, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
 
-/** @internal */
+/**
+ * @hime5 watashi.json-lines.json
+ * @internal
+ */
 export type Json = Schema.Json;
 
-/** @internal */
+/**
+ * @hime5 watashi.json-lines.json-object
+ * @internal
+ */
 export type JsonObject = Readonly<Record<string, Json>>;
 
-/** @internal */
+/**
+ * @hime5 watashi.json-lines.line
+ * @internal
+ */
 export type Line = Readonly<{ raw: string; json: Option.Option<Json> }>;
 
-/** @internal */
+/**
+ * @hime5 watashi.json-lines.view
+ * @internal
+ */
 export type View = Readonly<{ text: string; owners: readonly number[] }>;
 
+/** @hime5 watashi.json-lines.json-text */
 const JsonText = Schema.fromJsonString(Schema.Json);
 
 const decodeJson = Schema.decodeUnknownOption(JsonText);

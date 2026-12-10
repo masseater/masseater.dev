@@ -17,17 +17,20 @@ const REACH = 7;
 /** @hime5 nembrook.repair.key-span */
 const KEY_SPAN = 128;
 
+/** @hime5 nembrook.render-medley.repair.repaired */
 export interface Repaired {
   readonly moved: number;
   readonly dropped: number;
   readonly total: number;
 }
 
+/** @hime5 nembrook.render-medley.repair.consonant */
 export interface Consonant {
   readonly score: Score;
   readonly repaired: Readonly<Record<string, Repaired>>;
 }
 
+/** @hime5 nembrook.render-medley.repair.pass */
 interface Pass {
   readonly kept: readonly PlannedNote[];
   readonly taken: ReadonlySet<number>;
@@ -35,11 +38,13 @@ interface Pass {
   readonly dropped: number;
 }
 
+/** @hime5 nembrook.render-medley.repair.setting */
 interface Setting {
   readonly index: Index;
   readonly harmony: Harmony;
 }
 
+/** @hime5 nembrook.render-medley.repair.need */
 interface Need {
   readonly note: PlannedNote;
   readonly chord: PlanChord;

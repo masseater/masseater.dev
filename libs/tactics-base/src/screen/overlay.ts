@@ -68,10 +68,13 @@ export class OverlayValues {
   public readonly wMax = new Uniform(FAR);
 }
 
+/** @hime5 tactics-base.overlay.overlay-uniforms */
 export type OverlayUniforms = OverlayValues;
 
+/** @hime5 tactics-base.overlay.overlay */
 export type Overlay = Readonly<{ material: ShaderMaterial; uniforms: OverlayUniforms }>;
 
+/** @hime5 tactics-base.overlay.board */
 export type Board = Readonly<{ width: number; height: number; wide: boolean; dot: number }>;
 
 /** @hime5 tactics-base.screen.overlay.wipe-cell */
@@ -99,6 +102,7 @@ export const clearOverlay = (values: OverlayUniforms, board: Board, time: number
   }
 };
 
+/** @hime5 tactics-base.overlay.wipe */
 export type Wipe = Readonly<{
   progress: number;
   inverted: boolean;

@@ -1,7 +1,9 @@
 import { Array as Arr, pipe, Number as Num, Order } from "effect";
 
+/** @hime5 decision-bench.label-placement.box */
 type Box = Readonly<{ left: number; right: number; top: number; bottom: number }>;
 
+/** @hime5 decision-bench.label-placement.anchor */
 export type Anchor = Readonly<{
   across: number;
   down: number;
@@ -9,6 +11,7 @@ export type Anchor = Readonly<{
   whiskerBottom: number;
 }>;
 
+/** @hime5 decision-bench.label-placement.label-spot */
 export type LabelSpot = Readonly<{ dx: number; dy: number; ring: "near" | "far" }>;
 
 /** @hime5 decision-bench.label-placement.near-radius */

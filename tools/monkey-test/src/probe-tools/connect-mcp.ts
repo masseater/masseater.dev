@@ -8,6 +8,7 @@ import type { Outcome } from "#/probe-tools/outcome.ts";
 /** @hime5 monkey-test.connect-mcp.mcp-path */
 const MCP_PATH = "/mcp";
 
+/** @hime5 monkey-test.connect-mcp.endpoint */
 export type Endpoint = Readonly<{ host: string; token: string }>;
 
 const connecting = (endpoint: Endpoint): Promise<Client> => {

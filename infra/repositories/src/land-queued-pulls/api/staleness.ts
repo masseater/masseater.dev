@@ -17,8 +17,10 @@ const COMPARE_FILE_LIMIT = 300;
 /** @hime5 repositories.staleness.single */
 const SINGLE = 1;
 
+/** @hime5 repositories.staleness.stale */
 export type Stale = Readonly<{ scope: Scope; pull: PullRequest }>;
 
+/** @hime5 repositories.staleness.against */
 export type Against = Stale & Readonly<{ against: string }>;
 
 const defaultChangesOf = ({

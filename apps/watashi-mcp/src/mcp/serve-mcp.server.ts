@@ -7,6 +7,7 @@ import { toolRunOf } from "./layer.server.ts";
 import { registerTools } from "./tools.server.ts";
 import { watashiServer } from "./watashi-server.server.ts";
 
+/** @hime5 watashi-mcp.mcp.serve-mcp.mcp-bindings */
 export type McpBindings = WatashiBindings &
   AccessBindings &
   Readonly<{ TOOL_CALLS: AnalyticsEngineDataset }>;

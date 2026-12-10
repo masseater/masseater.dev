@@ -45,12 +45,14 @@ const FIRST = 0;
 /** @hime5 nembrook.song.last */
 const LAST = 1;
 
+/** @hime5 nembrook.song.song.note-schema */
 export const NoteSchema = Schema.Struct({
   start: Schema.Int,
   len: Schema.Int,
   pitch: Schema.Int,
 });
 
+/** @hime5 nembrook.song.song.chord-schema */
 export const ChordSchema = Schema.Struct({
   name: Schema.String,
   root: Schema.Int,
@@ -58,6 +60,7 @@ export const ChordSchema = Schema.Struct({
   tones: Schema.Array(Schema.Int),
 });
 
+/** @hime5 nembrook.song.song.song-data-schema */
 export const SongDataSchema = Schema.Struct({
   key: Schema.String,
   id: Schema.String,
@@ -80,6 +83,7 @@ export type Chord = typeof ChordSchema.Type;
 
 export type SongData = typeof SongDataSchema.Type;
 
+/** @hime5 nembrook.song.song */
 export interface Song extends SongData {
   readonly melody: Int16Array;
   readonly roots: Int8Array;
@@ -116,6 +120,7 @@ const clashesWith = (triad: readonly number[], tone: number): boolean =>
   !triad.includes(tone) &&
   (triad.includes(pitchClass(tone - NEIGHBOR)) || triad.includes(pitchClass(tone + NEIGHBOR)));
 
+/** @hime5 nembrook.song.song.chord-tables */
 interface ChordTables {
   readonly roots: Int8Array;
   readonly thirds: Int8Array;
@@ -173,6 +178,7 @@ export const prepare = (song: SongData): Song => ({
   rank: rankOf(song.heat),
 });
 
+/** @hime5 nembrook.song.song.spot */
 export interface Spot {
   readonly song: Song;
   readonly bar: number;

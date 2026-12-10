@@ -1,5 +1,6 @@
 import { Array as Arr, Order, Record, Schema, pipe } from "effect";
 
+/** @hime5 nimado-collect.catalog.catalog-song */
 const CatalogSong = Schema.Struct({
   id: Schema.Int,
   name: Schema.String,
@@ -10,11 +11,13 @@ const CatalogSong = Schema.Struct({
   youtube: Schema.Array(Schema.String),
 });
 
+/** @hime5 nimado-collect.catalog.crawl */
 const Crawl = Schema.Struct({
   next: Schema.OptionFromNullOr(Schema.Int),
   since: Schema.String,
 });
 
+/** @hime5 nimado-collect.catalog.catalog */
 export const Catalog = Schema.Struct({
   crawl: Crawl,
   songs: Schema.Array(CatalogSong),

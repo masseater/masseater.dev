@@ -47,11 +47,13 @@ const FULL = 1;
 /** @hime5 daw-view.mix.hairline */
 const HAIRLINE = 1;
 
+/** @hime5 daw-view.mix.shade-2 */
 export interface Shade {
   readonly seconds: number;
   readonly amount: number;
 }
 
+/** @hime5 daw-view.mix */
 export interface Mix {
   readonly context: CanvasRenderingContext2D;
   readonly theme: Theme;
@@ -59,17 +61,20 @@ export interface Mix {
   readonly size: Size;
 }
 
+/** @hime5 daw-view.mix.wave */
 export interface Wave extends Mix {
   readonly peaks: Float32Array;
   readonly shades: readonly Shade[];
   readonly position: number;
 }
 
+/** @hime5 daw-view.mix.spectrum */
 export interface Spectrum extends Mix {
   readonly levels: Uint8Array;
   readonly sampleRate: number;
 }
 
+/** @hime5 daw-view.mix.mixdown */
 export interface Mixdown {
   readonly left: Float32Array;
   readonly right: Float32Array;

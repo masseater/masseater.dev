@@ -2,6 +2,7 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 portal.ui.select-field.choice */
 export type Choice = Readonly<{ value: string; label: string }>;
 
 /** @hime5 portal.select-field.select */

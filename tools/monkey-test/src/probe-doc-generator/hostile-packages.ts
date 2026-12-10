@@ -2,11 +2,13 @@ import { Array as Arr, Boolean as Bool, Record as Rec, String as Str, pipe } fro
 
 import { kitchenSinkBody, nameLengthOf } from "./kitchen-sink-body.ts";
 
+/** @hime5 monkey-test.hostile-packages.hostile-package */
 export type HostilePackage = Readonly<{
   directory: string;
   files: Readonly<Record<string, string>>;
 }>;
 
+/** @hime5 monkey-test.hostile-packages.skill */
 type Skill = Readonly<{
   fields: Readonly<Record<string, string | readonly string[]>>;
   body: string;

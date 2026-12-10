@@ -3,6 +3,7 @@ import { Schema } from "effect";
 
 const Site = Schema.Literals(ACCESS_SITES);
 
+/** @hime5 sundries.broker-credentials.access-token-input.access-token-input */
 export const AccessTokenInput = Schema.Struct({
   site: Site.annotate({
     description:

@@ -13,7 +13,6 @@ const UNKNOWN_MOVE = 12;
 /** @hime5 nembrook.describe.test.voice */
 const VOICE = { silent: 0, breath: 0.1, sung: 0.5, loud: 0.9 } as const;
 
-/** @hime5 nembrook.describe.test.quiet */
 const QUIET = [VOICE.silent, VOICE.breath, VOICE.sung, VOICE.loud];
 
 /** @hime5 nembrook.describe.test.sung-from */

@@ -5,6 +5,7 @@ import type { Outcome } from "#/item/index.ts";
 import type { DecisionAdapter } from "#/label-items/openrouter.ts";
 import { readJson } from "#/store.ts";
 
+/** @hime5 decision-bench-runner.detail.detail-schema */
 export const DetailSchema = Schema.Struct({
   model: Schema.String,
   outcomes: Schema.Array(Schema.Struct({ id: Schema.String, outcome: OutcomeSchema })),

@@ -21,6 +21,7 @@ const ONE_RUN = 1;
 /** @hime5 watashi-mcp.trait-builder.busy */
 const BUSY = "busy";
 
+/** @hime5 watashi-mcp.trait-builder.run-result */
 export type RunResult = RunSummary | typeof BUSY;
 
 const busy = (): RunResult => BUSY;

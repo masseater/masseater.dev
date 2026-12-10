@@ -3,6 +3,7 @@ import type { Scope } from "effect";
 
 import { transcriptsOf } from "./transcripts.ts";
 
+/** @hime5 kikite.recognition.recognition-handlers */
 export type RecognitionHandlers = Readonly<{
   onFinal: (text: string) => void;
   onInterim: (text: string) => void;
@@ -10,6 +11,7 @@ export type RecognitionHandlers = Readonly<{
   onSound: (hearing: boolean) => void;
 }>;
 
+/** @hime5 kikite.recognition.recognition */
 export interface Recognition {
   readonly mute: () => void;
   readonly unmute: () => void;
@@ -26,8 +28,10 @@ export type Recognizer = Pick<
   | "removeEventListener"
 >;
 
+/** @hime5 kikite.recognition.recognizer-class */
 export type RecognizerClass = new () => Recognizer;
 
+/** @hime5 kikite.recognition.later */
 type Later = (effect: Effect.Effect<void>) => unknown;
 
 /** @hime5 kikite.recognition.language */
@@ -49,6 +53,7 @@ const FATAL_ERRORS: ReadonlySet<string> = new Set([
   "audio-capture",
 ]);
 
+/** @hime5 kikite.recognition.speech-recognizer */
 export const SpeechRecognizer = Context.Reference<Option.Option<RecognizerClass>>(
   "kikite/recognition/SpeechRecognizer",
   {

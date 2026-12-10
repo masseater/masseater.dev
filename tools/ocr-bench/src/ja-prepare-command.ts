@@ -53,19 +53,24 @@ const SUBSETS = [
   { file: RECEIPT, category: "receipt-photo", direction: Option.none<string>() },
 ] as const;
 
+/** @hime5 ocr-bench.ja-prepare-command.direction */
 const Direction = Schema.String.pipe(Schema.NullOr, Schema.optional);
 
+/** @hime5 ocr-bench.ja-prepare-command.polygon */
 const Polygon = Schema.Struct({ direction: Direction, text: Schema.String });
 
+/** @hime5 ocr-bench.ja-prepare-command.labels */
 const Labels = Schema.Array(
   Schema.Struct({ image_id: Schema.String, polygons: Schema.Array(Polygon) }),
 );
 
+/** @hime5 ocr-bench.ja-prepare-command.manifest-schema */
 const Manifest = Schema.fromJsonString(
   Schema.Array(Schema.Struct({ id: Schema.String, category: Schema.String, truth: Schema.String })),
   INDENT,
 );
 
+/** @hime5 ocr-bench.ja-prepare-command.image-rows */
 const ImageRows = Schema.NonEmptyArray(
   Schema.Struct({ image: Schema.Struct({ bytes: Schema.Uint8Array }) }),
 );
@@ -74,6 +79,7 @@ type Label = (typeof Labels.Type)[number];
 
 type Subset = (typeof SUBSETS)[number];
 
+/** @hime5 ocr-bench.ja-prepare-command.located */
 type Located = Readonly<{ row: number; label: Label }>;
 
 const directionOf = ({ polygons }: Label): Option.Option<Option.Option<string>> => {

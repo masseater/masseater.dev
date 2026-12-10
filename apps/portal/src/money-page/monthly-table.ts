@@ -10,24 +10,21 @@ import type { ColumnHeading, HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { SIGNED_YEN, YEN } from "#/money/index.ts";
+import { MONEY_LABELS, SIGNED_YEN, YEN } from "#/money/index.ts";
 import type { MonthTotalValue } from "#/money/index.ts";
 
 /** @hime5 portal.monthly-table.text */
 const TEXT = {
   open: "表で見る",
   table: "月ごとの収支",
-  income: "収入",
-  expense: "支出",
-  balance: "収支",
 } as const;
 
 /** @hime5 portal.monthly-table.columns */
 const COLUMNS: readonly ColumnHeading[] = [
   { label: "月" },
-  { label: TEXT.income, className: "text-right" },
-  { label: TEXT.expense, className: "text-right" },
-  { label: TEXT.balance, className: "text-right" },
+  { label: MONEY_LABELS.income, className: "text-right" },
+  { label: MONEY_LABELS.expense, className: "text-right" },
+  { label: MONEY_LABELS.balance, className: "text-right" },
 ];
 
 const MonthRow = <Msg>({

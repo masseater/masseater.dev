@@ -13,6 +13,7 @@ const WHEEL = 0.0012;
 /** @hime5 utsushimi.placement.left */
 const LEFT = 0;
 
+/** @hime5 utsushimi.placement.point */
 interface Point {
   readonly x: number;
   readonly y: number;

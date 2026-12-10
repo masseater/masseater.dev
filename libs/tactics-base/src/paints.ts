@@ -1,5 +1,6 @@
 import { DataTexture, MeshBasicMaterial, MeshToonMaterial, NearestFilter, RedFormat } from "three";
 
+/** @hime5 tactics-base.paints.paints */
 export type Paints = Readonly<{
   gradient: DataTexture;
   toon: MeshToonMaterial;

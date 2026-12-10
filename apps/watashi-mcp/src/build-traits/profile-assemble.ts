@@ -2,6 +2,7 @@ import { Array as Arr, HashSet, Option, Record as Rec, String as Str, pipe } fro
 
 import type { ProfileSection, ProfileTopic } from "#/owner-profile/index.ts";
 
+import { RULE_SECTION } from "./profile-outline.ts";
 import type {
   EditedSectionValue,
   EditedValue,
@@ -46,10 +47,13 @@ const SHARED_ORDER: readonly string[] = [
   SHARED_TITLES.communication,
 ];
 
+/** @hime5 watashi-mcp.build-traits.profile-assemble.group */
 type Group = Readonly<{ title: string; placed: readonly Placed[] }>;
 
+/** @hime5 watashi-mcp.build-traits.profile-assemble.titled */
 type Titled = readonly (readonly [string, Group])[];
 
+/** @hime5 watashi-mcp.build-traits.profile-assemble.built */
 type Built = Readonly<{ section: ProfileSection; weight: number }>;
 
 const placedWeight = sumOf((placed: Placed) => placed.weight);
@@ -59,10 +63,10 @@ const groupWeight = (group: Group): number => placedWeight(group.placed);
 const scopeTitle = (repo: string): string => `${SCOPE_MARK}${Str.trim(repo)}`;
 
 const titleOfRule = (section: RuleSection, repo: string): Option.Option<string> => {
-  if (section === "repo") {
+  if (section === RULE_SECTION.repo) {
     return pipe(Option.liftPredicate(repo, Str.isNonEmpty), Option.map(scopeTitle));
   }
-  if (section === "who") {
+  if (section === RULE_SECTION.who) {
     return Option.none();
   }
   return Option.some(SHARED_TITLES[section]);
@@ -193,12 +197,14 @@ const plain = (title: string, texts: readonly string[]): ProfileSection => ({
 const hasContent = (section: ProfileSection): boolean =>
   Arr.isReadonlyArrayNonEmpty(section.lines) || Arr.isReadonlyArrayNonEmpty(section.topics);
 
+/** @hime5 watashi-mcp.build-traits.profile-assemble.assembled */
 export type Assembled = Readonly<{
   sections: readonly ProfileSection[];
   used: number;
   rescued: number;
 }>;
 
+/** @hime5 watashi-mcp.build-traits.profile-assemble.assemble-input */
 export type AssembleInput = Readonly<{
   rules: readonly Rule[];
   edited: EditedValue;

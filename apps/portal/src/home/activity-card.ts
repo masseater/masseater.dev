@@ -24,6 +24,7 @@ const TEXT = {
 /** @hime5 portal.activity-card.shown */
 const SHOWN = 40;
 
+/** @hime5 portal.home.activity-card.activity-data */
 export type ActivityData = Readonly<{
   overview: OverviewValue;
   transactions: readonly TransactionValue[];

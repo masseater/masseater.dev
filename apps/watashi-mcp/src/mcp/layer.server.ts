@@ -10,6 +10,7 @@ import { UploadMetrics } from "#/store-conversations/index.server.ts";
 import type { MetricsSink } from "#/store-conversations/index.server.ts";
 import { Embedder, workersEmbedder } from "#/trait/index.server.ts";
 
+/** @hime5 watashi-mcp.mcp.layer.watashi-bindings */
 export type WatashiBindings = Readonly<{
   DB: D1Database;
   AI: Ai;
@@ -17,7 +18,10 @@ export type WatashiBindings = Readonly<{
   CONVERSATION_UPLOADS: MetricsSink;
 }>;
 
-/** @internal */
+/**
+ * @hime5 watashi-mcp.mcp.layer.watashi-services
+ * @internal
+ */
 export type WatashiServices =
   | Database
   | Embedder

@@ -130,7 +130,10 @@ const clickedBar = TimelinePageDef.update("ClickedBar", (step, { bar }) => {
   return step.evolve({ from });
 });
 
-/** @hime5 nembrook.transport-updates.transport-updates @stability experimental */
+/**
+ * @hime5 nembrook.transport-updates.transport-updates
+ * @stability experimental
+ */
 export const transportUpdates = {
   ClickedPlayAll: clickedPlayAll,
   ClickedPlayMidi: clickedPlayMidi,

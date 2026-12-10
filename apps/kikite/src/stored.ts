@@ -10,6 +10,7 @@ class StorageBlocked extends taggedError<StorageBlocked, { readonly brand: uniqu
   { message: Schema.String },
 ) {}
 
+/** @hime5 kikite.stored.stored */
 export type Stored = Readonly<{ key: string; value: string }>;
 
 const blocked = (cause: unknown): StorageBlocked => StorageBlocked.make({ message: String(cause) });

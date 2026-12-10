@@ -5,6 +5,7 @@ import type { Board } from "#/screen/index.ts";
 
 import type { Away, Moment } from "./focus.ts";
 
+/** @hime5 tactics-base.reel.slate */
 export type Slate = Readonly<{ board: Board; moment: Moment }>;
 
 /** @hime5 tactics-base.reel.ticks */

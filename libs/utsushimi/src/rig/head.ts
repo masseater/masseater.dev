@@ -5,6 +5,7 @@ import { ONE, ZERO } from "#/consts.ts";
 import type { AvatarSpec } from "./spec.ts";
 import type { Tune } from "./tables.ts";
 
+/** @hime5 utsushimi.head.pose */
 export interface Pose {
   sinY: number;
   cosY: number;
@@ -18,6 +19,7 @@ export interface Pose {
   tilt: number;
 }
 
+/** @hime5 utsushimi.head.body-state */
 export interface BodyState {
   breath: number;
   sway: number;
@@ -26,6 +28,7 @@ export interface BodyState {
   shoulder: number;
 }
 
+/** @hime5 utsushimi.rig.head.head */
 export interface Head {
   readonly centerX: number;
   readonly pivotY: number;

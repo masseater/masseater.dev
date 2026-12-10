@@ -3,6 +3,7 @@ import { Boolean as Bool } from "effect";
 import type { Inventory } from "./inventory.ts";
 import type { Surface } from "./surface.ts";
 
+/** @hime5 exposure-check.fingerprint.finding-kind */
 export type FindingKind =
   | "open-host"
   | "open-mcp"
@@ -21,8 +22,10 @@ export type FindingKind =
   | "pages"
   | "repository-public";
 
+/** @hime5 exposure-check.fingerprint.finding */
 export type Finding = Readonly<{ kind: FindingKind; subject: string; detail: string }>;
 
+/** @hime5 exposure-check.fingerprint.scene */
 export type Scene = Readonly<{ inventory: Inventory; surface: Surface }>;
 
 export const finding = (found: Finding): Finding => found;

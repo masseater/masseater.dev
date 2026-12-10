@@ -7,6 +7,7 @@ import type { MemoryNotFound } from "./memory-not-found.ts";
 import type { MemoryRestricted } from "./memory-restricted.ts";
 import type { RecordNotFound } from "./record-not-found.ts";
 
+/** @hime5 watashi-mcp.api.tool-failure.tool-failure */
 export type ToolFailure =
   | InvalidRecord
   | MemoryNotFound

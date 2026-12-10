@@ -17,10 +17,16 @@ const SECOND_DIGITS = 2;
 /** @hime5 ocr-decide.ocr-engines.tables.none */
 const NONE = 0;
 
-/** @stability experimental */
+/**
+ * @hime5 ocr-decide.ocr-engines.tables.engine-column
+ * @stability experimental
+ */
 export type EngineColumn = Column<EngineRun>;
 
-/** @stability experimental */
+/**
+ * @hime5 ocr-decide.ocr-engines.tables.table
+ * @stability experimental
+ */
 export interface Table {
   readonly id: string;
   readonly title: string;

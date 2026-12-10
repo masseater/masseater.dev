@@ -12,16 +12,22 @@ import type {
   StorageFailed,
 } from "#/db/index.ts";
 
+/** @hime5 watashi-mcp.conversation.conversation-store.session-key */
 export type SessionKey = Readonly<{ kind: ConversationKind; sessionId: string }>;
 
+/** @hime5 watashi-mcp.conversation.conversation-store.file-key */
 export type FileKey = SessionKey & Readonly<{ file: string }>;
 
+/** @hime5 watashi-mcp.conversation.conversation-store.chunk-key */
 export type ChunkKey = FileKey & Readonly<{ start: number }>;
 
+/** @hime5 watashi-mcp.conversation.conversation-store.chunk-page */
 export type ChunkPage = FileKey & Readonly<{ cursor: number; limit: number }>;
 
+/** @hime5 watashi-mcp.conversation.conversation-store.session-page */
 export type SessionPage = Readonly<{ kind: ConversationKind; limit: number }>;
 
+/** @hime5 watashi-mcp.conversation.conversation-store.file-summary */
 export type FileSummary = Readonly<{
   file: string;
   bytes: number;
@@ -29,8 +35,10 @@ export type FileSummary = Readonly<{
   redactions: number;
 }>;
 
+/** @hime5 watashi-mcp.conversation.conversation-store.session-summary */
 export type SessionSummary = ConversationSession & Readonly<{ files: readonly FileSummary[] }>;
 
+/** @hime5 watashi-mcp.conversation.conversation-store.file-totals */
 type FileTotals = Readonly<{
   file: string;
   bytes: number | null;
@@ -108,6 +116,7 @@ export const filesOf = ({
       .orderBy(asc(conversationChunk.file)),
   ).pipe(Effect.map(Arr.map(toFileSummary)));
 
+/** @hime5 watashi-mcp.conversation.conversation-store.session-file-totals */
 type SessionFileTotals = FileTotals & Readonly<{ sessionId: string }>;
 
 const recentSessions = ({
@@ -183,6 +192,7 @@ export const listSessions = (
     Effect.map(attachFiles),
   );
 
+/** @hime5 watashi-mcp.conversation.conversation-store.session-range */
 export type SessionRange = SessionPage &
   Readonly<{ from: Option.Option<string>; to: Option.Option<string> }>;
 

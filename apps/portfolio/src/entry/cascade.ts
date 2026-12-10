@@ -1,9 +1,12 @@
 import { Array as Arr, Option, Record as Rec, Schema, pipe } from "effect";
 
+/** @hime5 portfolio.entry.cascade.column */
 export type Column = "left" | "right";
 
+/** @hime5 portfolio.entry.cascade.stage */
 export type Stage = Readonly<{ id: string; label: string; rows: number }>;
 
+/** @hime5 portfolio.entry.cascade.cascade-node */
 export type CascadeNode = Readonly<{
   id: string;
   label: string;
@@ -13,13 +16,19 @@ export type CascadeNode = Readonly<{
   row: number;
 }>;
 
+/** @hime5 portfolio.entry.cascade.cascade-link */
 export type CascadeLink = Readonly<{ source: string; target: string; label: string }>;
 
+/** @hime5 portfolio.entry.cascade.link-direction */
 export type LinkDirection = "down" | "across" | "down-across";
 
+/** @hime5 portfolio.entry.cascade.stop-delays */
 export type StopDelays = Readonly<Record<string, number>>;
 
-/** @stability experimental */
+/**
+ * @hime5 portfolio.entry.cascade.cascade-state-schema
+ * @stability experimental
+ */
 export const CascadeStateSchema = Schema.Union([
   Schema.Struct({ status: Schema.Literal("running") }),
   Schema.Struct({ status: Schema.Literal("playing"), round: Schema.Int }),
@@ -193,6 +202,7 @@ const isRoot = (id: string): boolean =>
     Arr.every(({ target }) => target !== id),
   );
 
+/** @hime5 portfolio.entry.cascade.depth */
 type Depth = readonly [string, number];
 
 const walk = (id: string, depth: number): readonly Depth[] => {

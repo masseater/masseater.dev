@@ -24,16 +24,19 @@ const MARKDOWN = /\.md$/u;
 /** @hime5 portfolio.og-image.leading-slash */
 const LEADING_SLASH = /^\//u;
 
+/** @hime5 portfolio.og.og-image.og-frontmatter */
 const OgFrontmatter = Schema.Struct({ title: Schema.String, published: Schema.Boolean });
 
 const decodeFrontmatter = Schema.decodeUnknownOption(OgFrontmatter);
 
+/** @hime5 portfolio.og.og-image.source */
 type Source = Readonly<{
   root: string;
   readdir: (path: string) => Promise<string[]>;
   readFile: (path: string) => Promise<Uint8Array>;
 }>;
 
+/** @hime5 portfolio.vite.og.og-image.file */
 type File = Readonly<{ category: Card["category"]; name: string }>;
 
 const readBytes = (source: Source, path: string): Effect.Effect<Uint8Array> =>
@@ -89,6 +92,7 @@ const dataUrlOf = (png: Uint8Array): string => `data:image/png;base64,${Base64.e
 const avatarOf = (source: Source): Effect.Effect<string> =>
   readBytes(source, "public/avatars/masseater.png").pipe(Effect.map(dataUrlOf));
 
+/** @hime5 portfolio.og.og-image.png */
 type Png = Readonly<{ fileName: string; png: Uint8Array }>;
 
 const toFileName = Str.replace(LEADING_SLASH, "");

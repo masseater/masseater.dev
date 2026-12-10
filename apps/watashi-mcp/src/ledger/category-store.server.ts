@@ -13,12 +13,14 @@ import type { Category, CategoryChoiceValue, Decision, Rule } from "#/ledger/cat
 import { runAll } from "./database.server.ts";
 import { categoryRules, transactions } from "./ledger.table.ts";
 
+/** @hime5 watashi-mcp.ledger.category-store.category-choice */
 export type CategoryChoice = Readonly<{
   transactionId: number;
   category: CategoryChoiceValue;
   label: Option.Option<string>;
 }>;
 
+/** @hime5 watashi-mcp.ledger.category-store.candidate */
 type Candidate = Readonly<{
   id: number;
   amount: number;
@@ -29,6 +31,7 @@ type Candidate = Readonly<{
 
 type Choice = Partial<typeof transactions.$inferInsert>;
 
+/** @hime5 watashi-mcp.ledger.category-store.change */
 type Change = Readonly<{ id: number; decision: Decision }>;
 
 /** @hime5 watashi-mcp.category-store.server.ids-per-update */

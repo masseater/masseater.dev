@@ -2,8 +2,10 @@ import { Array as Arr, Number as Num, Option, pipe } from "effect";
 
 import type { Chunk, Line, Node, Param } from "./parse.ts";
 
+/** @hime5 rpp-kit.nodes.query */
 export type Query = Readonly<{ chunk: Chunk; token: string }>;
 
+/** @hime5 rpp-kit.nodes.param-query */
 export type ParamQuery = Readonly<{ chunk: Chunk; token: string; index: number }>;
 
 /** @hime5 rpp-kit.nodes.param-index */

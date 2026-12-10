@@ -8,7 +8,10 @@ import { VideoPage } from "#/video-page/index.ts";
 
 import { numbered } from "./page-head.ts";
 
-/** @hime5 med-db.detail-pages.detail-pages @stability experimental */
+/**
+ * @hime5 med-db.detail-pages.detail-pages
+ * @stability experimental
+ */
 export const detailPages: Pick<PageMap<typeof AppRoute>, "Video" | "Song" | "Person"> = {
   Video: page(VideoPage, {
     props: (route) => ({ route }),

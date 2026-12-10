@@ -12,7 +12,6 @@ import type { Html } from "effect/ui/html";
 
 import type { HtmlElement } from "#/element-types.ts";
 
-/** @hime5 effect-ui.backdrop.colors */
 const COLORS = Rec.values(backdropPalette);
 
 /** @hime5 effect-ui.backdrop.max-pixel-count */
@@ -49,7 +48,6 @@ const UNIFORMS = {
   u_worldHeight: defaultObjectSizing.worldHeight,
 } as const;
 
-/** @hime5 effect-ui.backdrop.still-colors */
 const STILL_COLORS = {
   "--still-base": backdropPalette.base,
   "--still-sky": backdropPalette.sky,

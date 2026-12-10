@@ -1,9 +1,11 @@
+/** @hime5 utsushimi.diff.test.support.frame */
 export interface Frame {
   readonly width: number;
   readonly height: number;
   readonly data: Uint8ClampedArray;
 }
 
+/** @hime5 utsushimi.diff.test.support.difference */
 export interface Difference {
   readonly covered: number;
   readonly mismatched: number;
@@ -11,6 +13,7 @@ export interface Difference {
   readonly maxDelta: number;
 }
 
+/** @hime5 utsushimi.diff.test.support.frame-pair */
 export interface FramePair {
   readonly left: Frame;
   readonly right: Frame;
@@ -52,6 +55,7 @@ const ratioOf = (mismatched: number, covered: number): number => {
   return mismatched / covered;
 };
 
+/** @hime5 utsushimi.diff.test.support.tally */
 interface Tally {
   readonly covered: number;
   readonly mismatched: number;

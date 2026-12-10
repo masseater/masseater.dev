@@ -18,12 +18,16 @@ import { nowIso, query } from "#/db/index.server.ts";
 import { UploadMetrics } from "./upload-metrics.server.ts";
 import type { MetricsSink } from "./upload-metrics.server.ts";
 
+/** @hime5 watashi-mcp.store-conversations.conversation-upload.upload-status */
 type UploadStatus = "ok" | "conflict" | "error";
 
+/** @hime5 watashi-mcp.store-conversations.conversation-upload.stored */
 type Stored = Readonly<{ response: Response; status: UploadStatus }>;
 
+/** @hime5 watashi-mcp.store-conversations.conversation-upload.upload */
 type Upload = Readonly<{ params: ChunkParams; body: Uint8Array }>;
 
+/** @hime5 watashi-mcp.store-conversations.conversation-upload.placed */
 type Placed = Upload & Readonly<{ key: FileKey; objectKey: string }>;
 
 /** @hime5 watashi-mcp.conversation-upload.server.max-body-bytes */

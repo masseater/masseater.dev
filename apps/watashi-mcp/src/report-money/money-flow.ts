@@ -3,18 +3,23 @@ import { Array as Arr, Match, Number as Num, Option, Order, Record as Rec, pipe 
 import { CATEGORY_LABELS, isOn, valueOn } from "#/ledger/index.ts";
 import type { Category, Side } from "#/ledger/index.ts";
 
+/** @hime5 watashi-mcp.report-money.money-flow.category-total */
 export type CategoryTotal = Readonly<{
   category: Category;
   label: Option.Option<string>;
   amount: number;
 }>;
 
+/** @hime5 watashi-mcp.report-money.money-flow.node-type */
 export type NodeType = "income" | "income-sub" | "total" | "expense" | "expense-sub";
 
+/** @hime5 watashi-mcp.report-money.money-flow.flow-node */
 export type FlowNode = Readonly<{ id: string; label: string; nodeType: NodeType }>;
 
+/** @hime5 watashi-mcp.report-money.money-flow.flow-link */
 export type FlowLink = Readonly<{ source: string; target: string; value: number }>;
 
+/** @hime5 watashi-mcp.report-money.money-flow.money-flow */
 export type MoneyFlow = Readonly<{
   nodes: readonly FlowNode[];
   links: readonly FlowLink[];
@@ -22,12 +27,14 @@ export type MoneyFlow = Readonly<{
   expense: number;
 }>;
 
+/** @hime5 watashi-mcp.report-money.money-flow.bucket */
 type Bucket = Readonly<{
   category: Category;
   total: number;
   labels: Readonly<Record<string, number>>;
 }>;
 
+/** @hime5 watashi-mcp.report-money.money-flow.edge */
 type Edge = Readonly<{ side: Side; outer: string; inner: string; value: number }>;
 
 /** @hime5 watashi-mcp.money-flow.total-id */

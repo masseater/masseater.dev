@@ -15,6 +15,7 @@ import type { Processing } from "./processing.ts";
 import { gridOf } from "./timing.ts";
 import type { Grid } from "./timing.ts";
 
+/** @hime5 fumx-studio.studio.studio.session */
 export interface Session {
   readonly samples: Readonly<Record<string, Float32Array>>;
   readonly table: Readonly<Record<string, SampleInfo>>;
@@ -52,6 +53,7 @@ const deskOf = (session: Session): Desk => {
   };
 };
 
+/** @hime5 fumx-studio.studio.studio */
 export interface Studio extends Processing {
   readonly frames: number;
   readonly grid: Grid;

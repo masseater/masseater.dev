@@ -8,6 +8,7 @@ import { FIRST_ROUND, advance, finished } from "#/land-queued-pulls/model/progre
 import type { Again, Outcome, Progress } from "#/land-queued-pulls/model/progress.ts";
 import type { PullRequest } from "#/land-queued-pulls/model/pull-request.ts";
 
+/** @hime5 repositories.resolve-batch.resolving */
 export type Resolving = Readonly<{
   progress: Progress;
   open: readonly PullRequest[];

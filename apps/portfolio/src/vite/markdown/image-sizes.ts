@@ -5,15 +5,25 @@ import sizes from "./generated/image-sizes.json" with { type: "json" };
 /** @hime5 portfolio.image-sizes.indent */
 const INDENT = { space: 2 } as const;
 
+/** @hime5 portfolio.markdown.image-sizes.size */
 const Size = Schema.Struct({ width: Schema.Finite, height: Schema.Finite });
 
-/** @internal */
+/**
+ * @hime5 portfolio.markdown.image-sizes.image-sizes
+ * @internal
+ */
 export const ImageSizes = Schema.Record(Schema.String, Size);
 
-/** @internal */
+/**
+ * @hime5 portfolio.markdown.image-sizes.image-sizes-file
+ * @internal
+ */
 export const ImageSizesFile = Schema.fromJsonString(ImageSizes, INDENT);
 
-/** @hime5 portfolio.image-sizes.image-sizes-file @internal */
+/**
+ * @hime5 portfolio.image-sizes.image-sizes-file
+ * @internal
+ */
 export const IMAGE_SIZES_FILE = "src/vite/markdown/generated/image-sizes.json";
 
 /** @internal */

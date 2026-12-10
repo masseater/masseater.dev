@@ -7,6 +7,7 @@ import type { Board, Caption, Screen } from "#/screen/index.ts";
 
 import { phaseAt, TIMES } from "./timeline.ts";
 
+/** @hime5 tactics-base.titles.reel */
 export type Reel = Readonly<{
   label: string;
   name: string;
@@ -27,8 +28,10 @@ type Visit = Extract<Reel, Readonly<{ form: "facility" }>>;
 
 type Sortie = Extract<Reel, Readonly<{ form: "unit" }>>;
 
+/** @hime5 tactics-base.titles.lettering */
 type Lettering = Readonly<{ caption: Caption; x: number; y: number }>;
 
+/** @hime5 tactics-base.titles.spot */
 type Spot = "caption" | "centre" | "corner";
 
 /** @hime5 tactics-base.titles.type */

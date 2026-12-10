@@ -3,8 +3,10 @@ import { Array as Arr, Number as Num, Option, pipe } from "effect";
 import { directionOf, ACCOUNT_CLASS } from "./accounts.ts";
 import type { AccountClass } from "./accounts.ts";
 
+/** @hime5 watashi-mcp.ledger.balance-sheet.snapshot */
 export type Snapshot = Readonly<{ date: string; balance: number }>;
 
+/** @hime5 watashi-mcp.ledger.balance-sheet.account-position */
 export type AccountPosition = Readonly<{
   id: string;
   name: string;
@@ -13,8 +15,10 @@ export type AccountPosition = Readonly<{
   movement: number;
 }>;
 
+/** @hime5 watashi-mcp.ledger.balance-sheet.basis */
 export type Basis = "snapshot" | "transactions";
 
+/** @hime5 watashi-mcp.ledger.balance-sheet.account-balance */
 export type AccountBalance = Readonly<{
   id: string;
   name: string;
@@ -23,6 +27,7 @@ export type AccountBalance = Readonly<{
   basis: Basis;
 }>;
 
+/** @hime5 watashi-mcp.ledger.balance-sheet.balance-sheet */
 export type BalanceSheet = Readonly<{
   left: Readonly<{ currentAssets: number; fixedAssets: number; debtExcess: number }>;
   right: Readonly<{ currentLiabilities: number; fixedLiabilities: number; netAssets: number }>;

@@ -31,8 +31,10 @@ const QUAD_VERTICES = 6;
 /** @hime5 mosaic.gpu-frame.hover-light */
 const HOVER_LIGHT = 0.95;
 
+/** @hime5 mosaic.gpu-frame.color */
 export type Color = readonly [number, number, number, number];
 
+/** @hime5 mosaic.gpu-frame.draw */
 interface Draw {
   readonly pipeline: GPURenderPipeline;
   readonly group: GPUBindGroup;
@@ -42,11 +44,13 @@ interface Draw {
   readonly instances: number;
 }
 
+/** @hime5 mosaic.gpu-frame.gpu-frame */
 export interface GpuFrame extends Source {
   readonly now: number;
   readonly number: number;
 }
 
+/** @hime5 mosaic.gpu-frame.bound */
 export interface Bound {
   readonly gpu: Gpu;
   readonly pipelines: Pipelines;

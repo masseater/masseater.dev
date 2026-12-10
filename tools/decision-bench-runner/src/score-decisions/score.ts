@@ -135,7 +135,10 @@ const LOWER = 0.025;
 /** @hime5 decision-bench-runner.score.upper */
 const UPPER = 0.975;
 
+/** @hime5 decision-bench-runner.score.cluster */
 type Cluster = readonly Scored[];
+
+/** @hime5 decision-bench-runner.score.interval */
 type Interval = Readonly<{ lower: number; upper: number }>;
 
 const clusterKey = (row: Readonly<Scored>): string => {

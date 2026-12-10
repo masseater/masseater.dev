@@ -20,6 +20,7 @@ export const categoryDirectory = { blogs: "blogs", slog: "slogs" } as const sati
 export const categoryOfDirectory = (directory: string): Option.Option<Category> =>
   Arr.findFirst(categories, (category) => categoryDirectory[category] === directory);
 
+/** @hime5 portfolio.entry.category.layout */
 export type Layout = "cards" | "feed";
 
 /** @hime5 portfolio.category.category-meta */

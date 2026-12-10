@@ -9,20 +9,25 @@ import {
   pipe,
 } from "effect";
 
+/** @hime5 sloppedia.article.date-string-schema */
 const DateString = Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/u));
 
+/** @hime5 sloppedia.article.infobox-row-schema */
 export const InfoboxRowSchema = Schema.Struct({
   label: Schema.String,
   value: Schema.String,
   href: Schema.optionalKey(Schema.String),
 });
 
+/** @hime5 sloppedia.article.tags-schema */
 const Tags = Schema.Array(Schema.String).pipe(Schema.withDecodingDefaultKey(Effect.succeed([])));
 
+/** @hime5 sloppedia.article.infobox-schema */
 const Infobox = Schema.Array(InfoboxRowSchema).pipe(
   Schema.withDecodingDefaultKey(Effect.succeed([])),
 );
 
+/** @hime5 sloppedia.article.frontmatter-schema */
 export const Frontmatter = Schema.Struct({
   title: Schema.String,
   description: Schema.String,
@@ -35,6 +40,7 @@ export const Frontmatter = Schema.Struct({
 
 export type InfoboxRow = typeof InfoboxRowSchema.Type;
 
+/** @hime5 sloppedia.article.article-schema */
 export const ArticleSchema = Schema.Struct({
   slug: Schema.String,
   title: Schema.String,

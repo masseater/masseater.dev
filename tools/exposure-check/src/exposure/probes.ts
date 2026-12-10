@@ -4,8 +4,10 @@ import type { Scene } from "./fingerprint.ts";
 import type { Inventory } from "./inventory.ts";
 import { WILDCARD, coveringApp, hostOf } from "./surface.ts";
 
+/** @hime5 exposure-check.probes.probe-purpose */
 export type ProbePurpose = "access" | "mcp" | "oauth-discovery";
 
+/** @hime5 exposure-check.probes.probe */
 export type Probe = Readonly<{
   purpose: ProbePurpose;
   subject: string;
@@ -13,11 +15,13 @@ export type Probe = Readonly<{
   url: string;
 }>;
 
+/** @hime5 exposure-check.probes.probe-outcome */
 export type ProbeOutcome =
   | Readonly<{ _tag: "Answered"; status: number; location: string }>
   | Readonly<{ _tag: "Gone" }>
   | Readonly<{ _tag: "Unreachable"; reason: string }>;
 
+/** @hime5 exposure-check.probes.probe-result */
 export type ProbeResult = Readonly<{ probe: Probe; outcome: ProbeOutcome }>;
 
 /** @hime5 exposure-check.probes.mcp-path */

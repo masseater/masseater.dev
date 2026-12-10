@@ -11,6 +11,7 @@ import { APP_PASSWORD_KEY } from "#/issue-app-password/index.ts";
 import { OAUTH_TARGET_IDS } from "#/oauth-target/index.ts";
 import type { OAuthTargetId } from "#/oauth-target/index.ts";
 
+/** @hime5 repositories.credential-status.check */
 type Check = Readonly<{
   id: string;
   kind: CredentialState["kind"];

@@ -21,7 +21,6 @@ const FIRST = 1;
 /** @hime5 twilog-mcp.search-cursor.test.none */
 const NONE = 0;
 
-/** @hime5 twilog-mcp.search-cursor.test.account */
 const ACCOUNT = pipe(TWILOG_ACCOUNTS, Arr.headNonEmpty);
 
 const positionText = (account: string, page: string, skip: string): string =>

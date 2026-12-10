@@ -1,21 +1,34 @@
 import { Array as Arr, Effect, FileSystem, Option, Path, String as Str, pipe } from "effect";
 import type { PlatformError, Scope } from "effect";
 
-/** @internal */
+/**
+ * @hime5 watashi.transcript.chunk
+ * @internal
+ */
 export type Chunk = Readonly<{ start: number; end: number; text: string }>;
 
-/** @internal */
+/**
+ * @hime5 watashi.transcript.transcript-file
+ * @internal
+ */
 export type TranscriptFile = Readonly<{ file: string; path: string }>;
 
-/** @internal */
+/**
+ * @hime5 watashi.transcript.read
+ * @internal
+ */
 export type Read = Readonly<{ path: string; start: number; maxBytes: number }>;
 
+/** @hime5 watashi.transcript.reader */
 type Reader = (
   position: number,
   size: number,
 ) => Effect.Effect<Uint8Array, PlatformError.PlatformError>;
 
-/** @hime5 watashi.transcript.max-chunk-bytes @internal */
+/**
+ * @hime5 watashi.transcript.max-chunk-bytes
+ * @internal
+ */
 export const MAX_CHUNK_BYTES = 2_097_152;
 
 /** @hime5 watashi.transcript.newline */
@@ -65,6 +78,7 @@ const concat = (parts: readonly Uint8Array[]): Uint8Array =>
     ),
   );
 
+/** @hime5 watashi.transcript.long-line */
 type LongLine = Readonly<{
   read: Reader;
   start: number;

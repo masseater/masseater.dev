@@ -49,6 +49,7 @@ const OPAQUE = 1;
 /** @hime5 daw-view.arrange-tracks.hairline */
 const HAIRLINE = 1;
 
+/** @hime5 daw-view.arrange-tracks.row */
 interface Row {
   readonly pen: Pen;
   readonly track: Track;
@@ -59,6 +60,7 @@ interface Row {
   readonly level: number;
 }
 
+/** @hime5 daw-view.arrange-tracks.band */
 interface Band {
   readonly top: number;
   readonly height: number;

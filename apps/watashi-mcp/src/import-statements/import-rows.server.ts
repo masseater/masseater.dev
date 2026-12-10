@@ -5,8 +5,10 @@ import type { Build } from "#/db/index.server.ts";
 import { decide, transactions } from "#/ledger/index.ts";
 import type { Rule, Entry, Fingerprint } from "#/ledger/index.ts";
 
+/** @hime5 watashi-mcp.import-statements.import-rows.ledger-entry */
 export type LedgerEntry = Entry & Readonly<{ memo: Option.Option<string> }>;
 
+/** @hime5 watashi-mcp.import-statements.import-rows.import-request */
 export type ImportRequest = Readonly<{
   accountId: string;
   source: string;
@@ -15,6 +17,7 @@ export type ImportRequest = Readonly<{
 
 export type NewRow = typeof transactions.$inferInsert;
 
+/** @hime5 watashi-mcp.import-statements.import-rows.prepared */
 export type Prepared = Readonly<{
   importId: string;
   rules: readonly Rule[];

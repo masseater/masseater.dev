@@ -4,11 +4,13 @@ import type { MIDIController } from "spessasynth_core";
 import type { DrumPart, Track } from "./score.ts";
 import { TRACK } from "./score.ts";
 
+/** @hime5 nembrook.render-medley.voices.control */
 export interface Control {
   readonly controller: MIDIController;
   readonly value: number;
 }
 
+/** @hime5 nembrook.render-medley.voices.voice */
 export interface Voice {
   readonly track: Track;
   readonly channel: number;

@@ -1,10 +1,16 @@
 import { FailedPage } from "@masseater.dev/effect-ui";
 import { portfolio } from "@r_masseater/react-ui/portfolio";
 
-/** @stability experimental */
+/**
+ * @hime5 cloudflare-account.path-site-pages.path-site
+ * @stability experimental
+ */
 export type PathSite = Readonly<{ basePath: `/${string}`; name: string; indexed: boolean }>;
 
-/** @stability experimental */
+/**
+ * @hime5 cloudflare-account.path-site-pages.path-site-pages
+ * @stability experimental
+ */
 export type PathSitePages = Readonly<{
   site: Readonly<{ name: string; lang: "ja"; themeColor: "#ffffff"; colorScheme: "light" }>;
   error: typeof FailedPage;

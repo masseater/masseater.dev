@@ -3,10 +3,13 @@ import { Schema } from "effect";
 /** @hime5 med-db.files.none */
 const NONE = 0;
 
+/** @hime5 med-db.files.id */
 const Id = Schema.Int.check(Schema.isGreaterThan(NONE));
 
+/** @hime5 med-db.files.text */
 const Text = Schema.optionalKey(Schema.NonEmptyString);
 
+/** @hime5 med-db.files.seconds */
 const Seconds = Schema.optionalKey(Schema.Finite.check(Schema.isGreaterThanOrEqualTo(NONE)));
 
 /** @hime5 med-db.files.video-kinds */
@@ -27,11 +30,12 @@ export const STAFF_ROLE = {
   other: "other",
 } as const;
 
-/** @hime5 med-db.files.staff-roles */
 export const STAFF_ROLES = [STAFF_ROLE.audio, STAFF_ROLE.video, STAFF_ROLE.other] as const;
 
+/** @hime5 med-db.files.staff-file */
 const StaffFile = Schema.Struct({ person: Id, role: Schema.Literals(STAFF_ROLES) });
 
+/** @hime5 med-db.files.part-file */
 const PartFile = Schema.Struct({
   song: Schema.optionalKey(Id),
   refVideo: Schema.optionalKey(Id),
@@ -45,6 +49,7 @@ const PartFile = Schema.Struct({
   staff: StaffFile.pipe(Schema.Array, Schema.optionalKey),
 });
 
+/** @hime5 med-db.files.video-file */
 export const VideoFile = Schema.Struct({
   title: Schema.NonEmptyString,
   kind: Schema.Literals(VIDEO_KINDS),
@@ -58,10 +63,13 @@ export const VideoFile = Schema.Struct({
   parts: PartFile.pipe(Schema.Array, Schema.optionalKey),
 });
 
+/** @hime5 med-db.files.fact */
 const Fact = Schema.Struct({ name: Schema.NonEmptyString, value: Schema.NonEmptyString });
 
+/** @hime5 med-db.files.aliases */
 const Aliases = Schema.NonEmptyString.pipe(Schema.Array, Schema.optionalKey);
 
+/** @hime5 med-db.files.song-file */
 export const SongFile = Schema.Struct({
   title: Schema.NonEmptyString,
   artist: Text,
@@ -72,10 +80,12 @@ export const SongFile = Schema.Struct({
   facts: Fact.pipe(Schema.Array, Schema.optionalKey),
 });
 
+/** @hime5 med-db.files.person-file */
 export const PersonFile = Schema.Struct({ name: Schema.NonEmptyString, aliases: Aliases });
 
 export type WithId<File> = File & Readonly<{ id: number }>;
 
+/** @hime5 med-db.files.catalog-files */
 export interface CatalogFiles {
   readonly videos: readonly WithId<typeof VideoFile.Type>[];
   readonly songs: readonly WithId<typeof SongFile.Type>[];

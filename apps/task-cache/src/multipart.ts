@@ -4,11 +4,13 @@ import { MultipartParser } from "effect/http";
 
 import { Malformed } from "./malformed.ts";
 
+/** @hime5 task-cache.multipart.part */
 export interface Part {
   readonly name: string;
   readonly chunks: readonly Uint8Array[];
 }
 
+/** @hime5 task-cache.multipart.collected */
 interface Collected {
   readonly parts: Part[];
   failed: boolean;

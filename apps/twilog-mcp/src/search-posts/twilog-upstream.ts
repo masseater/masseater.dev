@@ -12,6 +12,7 @@ import type { UpstreamRequest } from "./search-input.ts";
 import { PostsJson } from "./twilog-posts.ts";
 import type { TwilogPosts } from "./twilog-posts.ts";
 
+/** @hime5 twilog-mcp.twilog-upstream.posts-request */
 export type PostsRequest = Readonly<{
   account: TwilogAccount;
   accessToken: string;
@@ -20,8 +21,10 @@ export type PostsRequest = Readonly<{
 
 type Field = keyof UpstreamRequest;
 
+/** @hime5 twilog-mcp.twilog-upstream.argument-value */
 type ArgumentValue = string | number | boolean;
 
+/** @hime5 twilog-mcp.twilog-upstream.argument-entry */
 type ArgumentEntry = readonly [string, ArgumentValue];
 
 /** @hime5 twilog-mcp.twilog-upstream.tool */
@@ -53,6 +56,7 @@ const argumentOf =
 const upstreamArguments = (request: UpstreamRequest): Readonly<Record<string, ArgumentValue>> =>
   pipe(Rec.toEntries(ARGUMENT_NAMES), Arr.flatMap(argumentOf(request)), Rec.fromEntries);
 
+/** @hime5 twilog-mcp.twilog-upstream.tool-result */
 type ToolResult = Readonly<{ content: readonly ContentBlock[]; isError?: boolean | undefined }>;
 
 const isText = (block: ContentBlock): block is TextContent => block.type === "text";

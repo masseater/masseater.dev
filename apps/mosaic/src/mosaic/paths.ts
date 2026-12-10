@@ -6,6 +6,7 @@ export type Mosaic = typeof PublishedMosaic.Type;
 export type TileList = typeof Tiles.Type;
 export type CandidateList = typeof Candidates.Type;
 
+/** @hime5 mosaic.paths.variant-file */
 export interface VariantFile {
   readonly slug: string;
   readonly mosaic: Mosaic;

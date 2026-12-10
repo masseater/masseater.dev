@@ -15,6 +15,7 @@ const ONE = 1;
 /** @hime5 daw-view.samples.concurrency */
 const CONCURRENCY = 8;
 
+/** @hime5 daw-view.samples */
 export type Samples = Readonly<Record<string, Float32Array>>;
 
 export interface SampleRequest<Failure, Requirements> {

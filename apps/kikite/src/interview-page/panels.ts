@@ -1,5 +1,6 @@
 import type { Panel } from "#/interview/index.ts";
 
+/** @hime5 kikite.panels.panel-label */
 export type PanelLabel = Readonly<{ id: Panel; label: string }>;
 
 /** @hime5 kikite.panels.panels */

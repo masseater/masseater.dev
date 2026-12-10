@@ -18,7 +18,10 @@ import {
 
 import { WikiShell } from "./shell.ts";
 
-/** @hime5 sloppedia.app.app @stability experimental */
+/**
+ * @hime5 sloppedia.app.app
+ * @stability experimental
+ */
 export const app = pages(AppRoute, {
   shell: WikiShell,
   pages: {

@@ -1,6 +1,7 @@
 import type { Effect as SongEffect, Song } from "@r_masseater/fumx";
 import { Array as Arr, Option, pipe } from "effect";
 
+/** @hime5 fumx-studio.render-song.sources.chain */
 interface Chain {
   readonly fx: readonly SongEffect[];
 }

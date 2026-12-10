@@ -39,7 +39,10 @@ const HEX = 16;
 /** @hime5 lap.span.command-separator */
 const COMMAND_SEPARATOR = " ";
 
-/** @internal */
+/**
+ * @hime5 lap.span.lap
+ * @internal
+ */
 export type Lap = Readonly<{
   name: string;
   command: readonly string[];

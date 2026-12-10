@@ -6,13 +6,19 @@ const PRODUCTION = "production";
 /** @hime5 repository-ci.deployment.stages */
 const STAGES = "stages";
 
-/** @internal */
+/**
+ * @hime5 repository-ci.deployment.stacks
+ * @internal
+ */
 export const Stacks = Schema.Struct({ name: Schema.String, filter: Schema.String }).pipe(
   Schema.Array,
   Schema.fromJsonString,
 );
 
-/** @internal */
+/**
+ * @hime5 repository-ci.deployment.deployment-record
+ * @internal
+ */
 export type DeploymentRecord = Readonly<{ environment: string; task: string }>;
 
 /** @internal */

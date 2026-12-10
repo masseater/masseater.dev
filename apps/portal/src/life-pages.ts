@@ -9,7 +9,10 @@ import { TimelinePage } from "#/timeline/index.ts";
 
 import { described } from "./page-head.ts";
 
-/** @hime5 portal.life-pages.life-pages @stability experimental */
+/**
+ * @hime5 portal.life-pages.life-pages
+ * @stability experimental
+ */
 export const lifePages: Pick<
   PageMap<typeof AppRoute>,
   "Timeline" | "Profile" | "Conversations" | "Conversation"

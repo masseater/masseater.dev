@@ -23,6 +23,7 @@ const TRACK = {
   minSamples: 8,
 };
 
+/** @hime5 utsushimi.tracker.gathering */
 interface Gathering {
   count: number;
   first: number;
@@ -37,6 +38,7 @@ const sum = (values: readonly number[]): number => {
   return total;
 };
 
+/** @hime5 utsushimi.tracker.lip-state */
 export interface LipState {
   readonly volume: number;
   readonly voiced: number;

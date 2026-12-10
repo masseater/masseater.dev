@@ -5,7 +5,10 @@ import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 import { WatashiFailed } from "#/errors.ts";
 import type { JsonError } from "#/errors.ts";
 
-/** @internal */
+/**
+ * @hime5 watashi.http-json.decodable
+ * @internal
+ */
 export type Decodable = Schema.Constraint & { readonly DecodingServices: never };
 
 /** @internal */

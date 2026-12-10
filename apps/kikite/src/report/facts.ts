@@ -2,8 +2,10 @@ import { Array as Arr, Option, pipe } from "effect";
 
 import type { Change, Report, Wait } from "#/report/review-hooks.ts";
 
+/** @hime5 kikite.facts.fact-key */
 export type FactKey = "wait" | "withdrawn" | "open" | "next";
 
+/** @hime5 kikite.facts.fact */
 export type Fact = Readonly<{ key: FactKey; label: string; value: string }>;
 
 /** @hime5 kikite.facts.ms-per-second */

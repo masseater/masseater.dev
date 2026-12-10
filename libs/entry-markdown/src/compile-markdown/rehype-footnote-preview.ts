@@ -8,6 +8,7 @@ import type {
 
 export type Transform<Input, Output> = (input: Input) => Output;
 
+/** @hime5 entry-markdown.compile-markdown.rehype-footnote-preview.definitions */
 type Definitions = ReadonlyMap<string, readonly ElementContent[]>;
 
 /** @hime5 entry-markdown.rehype-footnote-preview.clobber-prefix */

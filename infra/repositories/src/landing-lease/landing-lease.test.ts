@@ -21,6 +21,7 @@ const PAST_LEASE = Duration.millis(LEASE + LEASE);
 const check = (effect: Effect.Effect<void>): Promise<void> =>
   effect.pipe(Effect.provide(TestClock.layer()), Effect.runPromise);
 
+/** @hime5 repositories.landing-lease.test.gate */
 type Gate = Readonly<{ started: Deferred.Deferred<boolean>; finish: Deferred.Deferred<boolean> }>;
 
 const heldUntilOpened = ({ started, finish }: Gate): Effect.Effect<string> =>

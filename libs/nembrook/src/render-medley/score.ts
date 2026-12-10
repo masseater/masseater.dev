@@ -17,7 +17,6 @@ export const TRACK = {
   run: "Run",
 } as const;
 
-/** @hime5 nembrook.score.tracks */
 export const TRACKS = [
   TRACK.lead,
   TRACK.counter,
@@ -31,20 +30,24 @@ export const TRACKS = [
 
 export type Track = (typeof TRACKS)[number];
 
+/** @hime5 nembrook.render-medley.score.span */
 export interface Span {
   readonly pitch: number;
   readonly start: number;
   readonly len: number;
 }
 
+/** @hime5 nembrook.render-medley.score.planned-note */
 export interface PlannedNote extends Span {
   readonly vel: number;
 }
 
+/** @hime5 nembrook.render-medley.score.voiced */
 export interface Voiced extends PlannedNote {
   readonly track: Track;
 }
 
+/** @hime5 nembrook.render-medley.score */
 export type Score = Readonly<Record<Track, readonly PlannedNote[]>>;
 
 /** @hime5 nembrook.score.drum-parts-by-name */
@@ -58,7 +61,6 @@ export const DRUM_PART = {
   cymbal: "Cymbal",
 } as const;
 
-/** @hime5 nembrook.score.drum-parts */
 export const DRUM_PARTS = [
   DRUM_PART.kick,
   DRUM_PART.snare,
@@ -71,6 +73,7 @@ export const DRUM_PARTS = [
 
 export type DrumPart = (typeof DRUM_PARTS)[number];
 
+/** @hime5 nembrook.render-medley.score.drum-hit */
 export interface DrumHit {
   readonly track: DrumPart;
   readonly bar: number;

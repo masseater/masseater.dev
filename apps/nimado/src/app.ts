@@ -7,7 +7,10 @@ import { NotFoundPage } from "#/not-found/index.ts";
 import { RankingPage } from "#/ranking-page/index.ts";
 import { TEXT } from "#/ranking/index.ts";
 
-/** @hime5 nimado.app.app @stability experimental */
+/**
+ * @hime5 nimado.app.app
+ * @stability experimental
+ */
 export const app = pages(AppRoute, {
   pages: {
     Ranking: page(RankingPage, {

@@ -18,8 +18,10 @@ import type { PlayRequest, PlayerContainer } from "./run-player.ts";
 /** @hime5 three-twelve.perform.on-time */
 const ON_TIME = 0;
 
+/** @hime5 three-twelve.perform.stage */
 export type Stage = Readonly<{ storage: PlayerStorage; container?: PlayerContainer }>;
 
+/** @hime5 three-twelve.perform.audio-bucket */
 export type AudioBucket = Readonly<{
   get: (key: string) => Promise<Readonly<{ body: ReadableStream }> | null>;
 }>;

@@ -5,6 +5,7 @@ import { Array as Arr, Option, pipe } from "effect";
 import type { SongOutline, Spanned } from "./outline.ts";
 import type { Param } from "./parse.ts";
 
+/** @hime5 rpp-kit.virtual.virtual-input */
 export type VirtualInput = Readonly<{ outline: SongOutline; missing: readonly Param[] }>;
 
 /** @hime5 rpp-kit.virtual.numeric */
@@ -27,6 +28,7 @@ const literalOf = ({ value, param }: Spanned): Segment =>
     }),
   );
 
+/** @hime5 rpp-kit.virtual.field */
 type Field = readonly [name: string, value: readonly Segment[]];
 
 const objectOf = (fields: readonly Field[]): readonly Segment[] => [

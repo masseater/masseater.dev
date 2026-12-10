@@ -12,6 +12,7 @@ import {
 import { table } from "#/markdown.ts";
 import { MAXIMUM, MEDIAN, TAIL, percentile } from "#/stats.ts";
 
+/** @hime5 work-metrics.rules.rule-span */
 export type RuleSpan = Readonly<{
   name: string;
   startTimeUnixNano: string;
@@ -19,8 +20,10 @@ export type RuleSpan = Readonly<{
   attributes: Readonly<Record<string, unknown>>;
 }>;
 
+/** @hime5 work-metrics.rules.metric-series */
 export type MetricSeries = Readonly<{ name: string; dataPoints: readonly unknown[] }>;
 
+/** @hime5 work-metrics.rules.rule-cost */
 export type RuleCost = Readonly<{
   linter: string;
   rule: string;
@@ -32,6 +35,7 @@ export type RuleCost = Readonly<{
   diagnostics: number;
 }>;
 
+/** @hime5 work-metrics.rules.run */
 type Run = Readonly<{ linter: string; rule: string; millis: number }>;
 
 /** @hime5 work-metrics.rules.rule-suffix */
@@ -52,6 +56,7 @@ const NOTHING = 0;
 /** @hime5 work-metrics.rules.separator */
 const SEPARATOR = "\u0000";
 
+/** @hime5 work-metrics.rules.data-point */
 const DataPoint = Schema.Struct({
   attributes: Schema.Record(Schema.String, Schema.Unknown),
   startTimeUnixNano: Schema.optionalKey(Schema.String),

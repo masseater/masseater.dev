@@ -29,6 +29,7 @@ type Decisions = OpenRouterClient["Service"]["createDecisions"];
 
 type Completion = OpenRouterClient["Service"]["createChatCompletion"];
 
+/** @hime5 ocr-decide.openrouter.question */
 type Question =
   | Readonly<{ type: "choice"; instructions: string; criteria: Readonly<Record<string, string>> }>
   | Readonly<{ type: "noul"; instructions: string }>;

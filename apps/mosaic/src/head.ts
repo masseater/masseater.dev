@@ -17,7 +17,10 @@ const characterName = (slug: string): string =>
     Option.match({ onNone: () => slug, onSome: ({ name }) => name }),
   );
 
-/** @hime5 mosaic.head.not-found-head @stability experimental */
+/**
+ * @hime5 mosaic.head.not-found-head
+ * @stability experimental
+ */
 export const NOT_FOUND_HEAD: PageHead = { title: NOT_FOUND, description: GALLERY_DESCRIPTION };
 
 /** @stability experimental */

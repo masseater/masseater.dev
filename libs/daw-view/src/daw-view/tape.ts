@@ -144,11 +144,13 @@ onmessage = ({ data }) => {
 };
 `;
 
+/** @hime5 daw-view.tape.tape-shape */
 export interface TapeShape {
   readonly tracks: number;
   readonly frames: number;
 }
 
+/** @hime5 daw-view.tape */
 export interface Tape {
   readonly frames: number;
   readonly blocks: number;
@@ -169,7 +171,9 @@ class TapeUnavailable extends taggedError<TapeUnavailable, { readonly brand: uni
   { reason: Schema.String },
 ) {}
 
+/** @hime5 daw-view.tape.opened-schema */
 const OpenedSchema = Schema.Struct({ opened: Schema.Literals(["disk", "memory"]) });
+/** @hime5 daw-view.tape.read-schema */
 const ReadSchema = Schema.Struct({ id: Schema.Finite, tracks: Schema.Array(Schema.Unknown) });
 
 const openedOf = Schema.decodeUnknownOption(OpenedSchema);

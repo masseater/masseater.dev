@@ -30,10 +30,12 @@ const REASON_START = 0;
 /** @hime5 decision-bench-runner.runtime.reason-length */
 const REASON_LENGTH = 500;
 
+/** @hime5 decision-bench-runner.runtime.opus-row-schema */
 const OpusRowSchema = Schema.Struct({ output: Schema.Unknown, costUsd: Schema.Finite });
 
 type OpusRow = typeof OpusRowSchema.Type;
 
+/** @hime5 decision-bench-runner.runtime.prompt */
 interface Prompt {
   readonly system: string;
   readonly prompt: string;
@@ -60,6 +62,7 @@ export class Opus extends Context.Service<
   }
 >()("decision-bench-runner/runtime/Opus") {}
 
+/** @hime5 decision-bench-runner.runtime.opus-services */
 type OpusServices = FileSystem.FileSystem;
 
 const keepWhen = (keep: boolean): Duration.Duration => {
@@ -118,6 +121,7 @@ const makeStore = Effect.gen(function* makeStore() {
   });
 });
 
+/** @hime5 decision-bench-runner.runtime.result-message-schema */
 const ResultMessageSchema = Schema.Struct({
   type: Schema.Literal("result"),
   subtype: Schema.String,
@@ -199,7 +203,10 @@ const makeOpus = Effect.gen(function* makeOpus() {
   });
 });
 
-/** @hime5 decision-bench-runner.runtime.bench-layer @internal */
+/**
+ * @hime5 decision-bench-runner.runtime.bench-layer
+ * @internal
+ */
 export const benchLayer = Layer.effect(Opus, makeOpus).pipe(
   Layer.provideMerge(Layer.effect(BenchStore, makeStore)),
 );

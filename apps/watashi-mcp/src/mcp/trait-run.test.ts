@@ -97,6 +97,7 @@ const EDITED = {
   ],
 };
 
+/** @hime5 watashi-mcp.mcp.trait-run.test.step */
 const STEP = Schema.Struct({
   response_format: Schema.Struct({ json_schema: Schema.Struct({ name: Schema.String }) }),
 });
@@ -130,6 +131,7 @@ const ai = {
 /** @hime5 watashi-mcp.trait-run.test.recorded */
 const recorded = assistant([{ type: "text", text: "retrying" }, call(created(SOURCE))]);
 
+/** @hime5 watashi-mcp.mcp.trait-run.test.fake */
 type Fake = Readonly<{ conversation: Conversation; resets: () => number }>;
 
 const fake = (answer: (input: string) => readonly unknown[]): Fake => {

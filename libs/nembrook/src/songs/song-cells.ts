@@ -13,17 +13,26 @@ import type { SongsMessage } from "#/songs/messages.ts";
 /** @hime5 nembrook.song-cells.percent */
 const PERCENT = 100;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.songs.song-cells.markup
+ */
 export type Markup = Html.H<SongsMessage>;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.songs.song-cells.listing
+ */
 export interface Listing {
   readonly html: Markup;
   readonly library: Library;
   readonly playback: AnyPlayback;
 }
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.songs.song-cells.chips
+ */
 export interface Chips {
   readonly html: Markup;
   readonly song: Song;

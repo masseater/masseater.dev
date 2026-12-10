@@ -21,6 +21,7 @@ import type { Collected, BatchSource } from "#/trait/index.ts";
 
 import { chunksAfter } from "./trait-source-store.server.ts";
 
+/** @hime5 watashi-mcp.build-traits.trait-conversations.read-chunk */
 type ReadChunk = Readonly<{ chunk: ConversationChunk; batch: readonly BatchSource[] }>;
 
 const sameTurn = (left: Utterance, right: Utterance): boolean => left.uuid === right.uuid;

@@ -26,5 +26,8 @@ const pruneVersions = Effect.fn("data.prune")(function* pruneOld() {
   );
 });
 
-/** @hime5 nimado-collect.prune.prune-command @internal */
+/**
+ * @hime5 nimado-collect.prune.prune-command
+ * @internal
+ */
 export const pruneCommand = Command.make("prune", {}, () => pruneVersions());

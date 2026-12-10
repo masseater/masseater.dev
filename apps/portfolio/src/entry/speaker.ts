@@ -6,6 +6,7 @@ export const speakers = {
   claude: { name: "Claude", avatar: "/avatars/claude.svg", side: "start" },
 } as const;
 
+/** @hime5 portfolio.speaker.speaker-schema */
 export const SpeakerSchema = Schema.Literals(["masseater", "claude"]);
 
 export type Speaker = typeof SpeakerSchema.Type;

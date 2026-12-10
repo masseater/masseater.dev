@@ -10,6 +10,7 @@ const NONE = 0;
 /** @hime5 fumx-studio.params.one */
 const ONE = 1;
 
+/** @hime5 fumx-studio.render-song.params.send */
 export interface Send {
   readonly bus: string;
   readonly amount: number;

@@ -6,6 +6,7 @@ import { Effect } from "effect";
 import { OWNER, updateRepository } from "./github-repositories.ts";
 import type { ManagedRepository, RepositorySettingsProps } from "./github-repositories.ts";
 
+/** @hime5 repositories.github-repository-settings.repository-settings-resource */
 export type RepositorySettingsResource = Resource<
   "MasseaterDev.GitHub.RepositorySettings",
   RepositorySettingsProps,

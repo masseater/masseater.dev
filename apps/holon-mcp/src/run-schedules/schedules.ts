@@ -3,6 +3,7 @@ import { Array as Arr, Cron, DateTime, Option, Result, pipe } from "effect";
 import type { QueuedSlot } from "#/claude-request/index.ts";
 import type { ScheduleDefinition } from "#/config/index.ts";
 
+/** @hime5 holon-mcp.schedules.schedule */
 export type Schedule = ScheduleDefinition;
 
 export const cronOf = (schedule: Schedule): Option.Option<Cron.Cron> =>

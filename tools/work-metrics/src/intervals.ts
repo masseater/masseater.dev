@@ -1,5 +1,6 @@
 import { Array as Arr, Number as Num, Order, pipe } from "effect";
 
+/** @hime5 work-metrics.intervals.interval */
 export type Interval = Readonly<{ start: number; end: number }>;
 
 const byStart = Order.mapInput(Num.Order, (interval: Interval) => interval.start);

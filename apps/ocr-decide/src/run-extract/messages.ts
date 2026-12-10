@@ -7,7 +7,10 @@ import type { Source } from "#/extraction/index.ts";
 /** @hime5 ocr-decide.messages.no-key */
 const NO_KEY = "";
 
-/** @stability experimental */
+/**
+ * @hime5 ocr-decide.run-extract.message
+ * @stability experimental
+ */
 export const RunPanelMessage = UiSchema.TaggedEnum({
   ChangedApiKey: { apiKey: Schema.Redacted(Schema.String) },
   ClickedRun: {},
@@ -15,7 +18,10 @@ export const RunPanelMessage = UiSchema.TaggedEnum({
   FailedExtract: { reason: Schema.String },
 });
 
-/** @stability experimental */
+/**
+ * @hime5 ocr-decide.run-extract.state
+ * @stability experimental
+ */
 export const RunState = UiSchema.TaggedEnum({
   Idle: {},
   Running: {},
@@ -23,13 +29,19 @@ export const RunState = UiSchema.TaggedEnum({
   Done: { lines: Schema.Array(LineSchema) },
 });
 
-/** @stability experimental */
+/**
+ * @hime5 ocr-decide.run-extract.props
+ * @stability experimental
+ */
 export const RunPanelProps = Schema.Struct({
   picture: Schema.Option(PictureSchema),
   way: Schema.String,
 });
 
-/** @stability experimental */
+/**
+ * @hime5 ocr-decide.run-extract.model
+ * @stability experimental
+ */
 export const RunPanelModel = Schema.Struct({
   apiKey: Schema.Redacted(Schema.String),
   run: RunState,
@@ -38,6 +50,7 @@ export const RunPanelModel = Schema.Struct({
 /** @hime5 ocr-decide.messages.empty-key */
 export const EMPTY_KEY = Redacted.make(NO_KEY);
 
+/** @hime5 ocr-decide.run-extract.request */
 export interface Request {
   readonly source: Source;
   readonly apiKey: Redacted.Redacted;

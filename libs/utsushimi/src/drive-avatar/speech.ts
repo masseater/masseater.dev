@@ -18,11 +18,13 @@ const SPEECH = {
   closeTo: 0.5,
 };
 
+/** @hime5 utsushimi.speech.spoken */
 export interface Spoken {
   readonly vowel: Vowel;
   readonly volume: number;
 }
 
+/** @hime5 utsushimi.drive-avatar.speech.speech */
 export interface Speech {
   readonly accents: readonly number[];
   readonly envelope: number;
@@ -57,6 +59,7 @@ const accentsOf = (line: Line, elapsed: number): readonly number[] =>
     Arr.map((ratio) => Math.sin(Math.PI * ratio) ** TWO),
   );
 
+/** @hime5 utsushimi.speech.heard */
 export interface Heard {
   readonly speech: Speech;
   readonly done: boolean;

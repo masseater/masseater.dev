@@ -9,6 +9,7 @@ import type { Catalog } from "#/catalog/index.ts";
 /** @hime5 med-db.ranking.server.none */
 const NONE = 0;
 
+/** @hime5 med-db.ranking.server.ranked-song */
 export type RankedSong = Readonly<{ id: number; title: string; useCount: number }>;
 
 export type RankedVideo = Pick<

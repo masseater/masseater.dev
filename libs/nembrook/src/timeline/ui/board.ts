@@ -4,7 +4,10 @@ import type { Project, Seam, Work } from "#/project/index.ts";
 import type { Library } from "#/song/index.ts";
 import type { AnySelection, Markup, TimelineModel } from "#/timeline/model/index.ts";
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.timeline.ui.board.sheet
+ */
 export interface Sheet {
   readonly html: Markup;
   readonly library: Library;
@@ -15,7 +18,10 @@ export interface Sheet {
   readonly playback: AnyPlayback;
 }
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.timeline.ui.board
+ */
 export interface Board extends Sheet {
   readonly bpm: number;
   readonly seams: readonly Seam[];

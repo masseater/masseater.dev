@@ -12,6 +12,7 @@ const QUAD = { cellWidth: 9, minColumns: 6 };
 
 const { read } = Values;
 
+/** @hime5 utsushimi.key-quad.lid-shape */
 export interface LidShape {
   readonly top: Float32Array;
   readonly bottom: Float32Array;
@@ -26,12 +27,14 @@ export const lidShapeOf = (shape: KeyEyeShape): LidShape => ({
   closed: shape.closed === true,
 });
 
+/** @hime5 utsushimi.key-quad.drawn */
 export interface Drawn {
   readonly layer: Layer;
   readonly strip: Strip;
   readonly alpha: number;
 }
 
+/** @hime5 utsushimi.key-quad.strip */
 export interface Strip {
   readonly positions: Float32Array;
   readonly uvs: Float32Array;
@@ -72,11 +75,13 @@ const indicesOf = (columns: number): Uint16Array => {
   return Uint16Array.from(indices);
 };
 
+/** @hime5 utsushimi.key-quad.eye-span */
 export interface EyeSpan {
   readonly left: number;
   readonly count: number;
 }
 
+/** @hime5 utsushimi.key-quad.built */
 interface Built {
   readonly columns: number;
   readonly column: Int16Array;

@@ -2,6 +2,7 @@ import type { Activity, ActivityKind } from "./activity.ts";
 import { countSince } from "./activity.ts";
 import { previousWeekStart, weekStart } from "./week.ts";
 
+/** @hime5 portal.home.week-count.week-count */
 export type WeekCount = Readonly<{ now: number; before: number }>;
 
 /** @stability experimental */

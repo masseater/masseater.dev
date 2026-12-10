@@ -28,6 +28,7 @@ export const NOUL_CRITERIA = { true: "はい", false: "いいえ" };
 /** @hime5 decision-bench-runner.item.noul-threshold */
 export const NOUL_THRESHOLD = 0.5;
 
+/** @hime5 decision-bench-runner.item.choice-item-schema */
 const ChoiceItemSchema = Schema.Struct({
   ...common,
   type: Schema.Literal("choice"),
@@ -35,6 +36,7 @@ const ChoiceItemSchema = Schema.Struct({
   gold: Schema.String,
 });
 
+/** @hime5 decision-bench-runner.item.noul-item-schema */
 const NoulItemSchema = Schema.Struct({
   ...common,
   type: Schema.Literal("noul"),
@@ -42,6 +44,7 @@ const NoulItemSchema = Schema.Struct({
   gold: Schema.Boolean,
 });
 
+/** @hime5 decision-bench-runner.item.score-item-schema */
 const ScoreItemSchema = Schema.Struct({
   ...common,
   type: Schema.Literal("score"),
@@ -49,9 +52,11 @@ const ScoreItemSchema = Schema.Struct({
   gold: Schema.Finite,
 });
 
+/** @hime5 decision-bench-runner.item.item-schema */
 export const ItemSchema = Schema.Union([ChoiceItemSchema, NoulItemSchema, ScoreItemSchema]);
 
 export type Item = typeof ItemSchema.Type;
+/** @hime5 decision-bench-runner.item.question */
 export type Question = Item extends infer Each
   ? Each extends Item
     ? Pick<Each, "type" | "text" | "criteria" | "options">
@@ -61,6 +66,7 @@ export type ChoiceItem = typeof ChoiceItemSchema.Type;
 export type NoulItem = typeof NoulItemSchema.Type;
 export type ScoreItem = typeof ScoreItemSchema.Type;
 
+/** @hime5 decision-bench-runner.item.decision */
 export type Decision = DecisionsChoiceAnswer | DecisionsNoulAnswer | DecisionsScoreAnswer;
 
 /** @hime5 decision-bench-runner.item.answer-schemas */
@@ -76,8 +82,10 @@ const isDecision = (input: unknown): input is Decision =>
     Arr.some((schema) => schema.safeParse(input).success),
   );
 
+/** @hime5 decision-bench-runner.item.decision-schema */
 export const DecisionSchema = Schema.declare(isDecision);
 
+/** @hime5 decision-bench-runner.item.outcome-schema */
 export const OutcomeSchema = Schema.Union([
   Schema.Struct({
     status: Schema.Literal("answered"),
@@ -94,6 +102,7 @@ export const OutcomeSchema = Schema.Union([
 
 export type Outcome = typeof OutcomeSchema.Type;
 
+/** @hime5 decision-bench-runner.item.scored */
 export interface Scored {
   readonly item: Item;
   readonly outcome: Outcome;

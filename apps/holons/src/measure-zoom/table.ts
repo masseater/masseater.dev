@@ -2,6 +2,7 @@ import { Array as Arr, pipe } from "effect";
 
 import type { Summary } from "./metrics.ts";
 
+/** @hime5 holons.table.summary-row */
 export type SummaryRow = Readonly<{
   sequence: string;
   scale: string;
@@ -17,6 +18,7 @@ const WHOLE = 0;
 /** @hime5 holons.table.thousandths */
 const THOUSANDTHS = 3;
 
+/** @hime5 holons.table.column */
 type Column = readonly [string, (summary: Summary) => string];
 
 /** @hime5 holons.table.columns */

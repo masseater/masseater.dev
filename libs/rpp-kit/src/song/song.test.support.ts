@@ -6,7 +6,10 @@ import type { SongOutline } from "./outline.ts";
 import { parseRpp } from "./parse.ts";
 import { outlineSong } from "./song.ts";
 
-/** @hime5 rpp-kit.song.test.support.small-rpp @internal */
+/**
+ * @hime5 rpp-kit.song.test.support.small-rpp
+ * @internal
+ */
 export const SMALL_RPP = `
 <REAPER_PROJECT 0.1 7.0 0
   TEMPO 120 3 4

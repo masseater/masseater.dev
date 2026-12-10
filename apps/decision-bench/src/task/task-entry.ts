@@ -11,6 +11,7 @@ import type { TableColumn } from "#/sort-table/index.ts";
 /** @hime5 decision-bench.task-entry.label */
 const LABEL = "モデル";
 
+/** @hime5 decision-bench.task-entry.task-table */
 export type TaskTable = Readonly<{
   name: string;
   caption: string;

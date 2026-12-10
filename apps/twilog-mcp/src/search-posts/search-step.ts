@@ -10,8 +10,10 @@ import type { AccountOutput } from "./search-output.ts";
 import type { TwilogPosts } from "./twilog-posts.ts";
 import { twilogPosts } from "./twilog-upstream.ts";
 
+/** @hime5 twilog-mcp.search-step.step */
 export type Step = Readonly<{ result: AccountOutput; next: Option.Option<Position> }>;
 
+/** @hime5 twilog-mcp.search-step.account-search */
 export type AccountSearch = Readonly<{ position: Position; request: SearchRequest }>;
 
 /** @hime5 twilog-mcp.search-step.upstream-fields */

@@ -44,6 +44,7 @@ const arriveAfterIntro = ({
   }
 };
 
+/** @hime5 mosaic.loop.loop */
 export interface Loop {
   readonly store: ViewerStore;
   readonly renderer: Renderer;
@@ -77,6 +78,7 @@ export const startLoop = ({ store, renderer, sprites, dirty, signal }: Loop): vo
   requestAnimationFrame(frame);
 };
 
+/** @hime5 mosaic.loop.invalidation */
 export interface Invalidation {
   readonly mark: () => void;
   readonly take: () => boolean;

@@ -21,6 +21,7 @@ class PictureError extends taggedError<PictureError, { readonly brand: unique sy
   },
 ) {}
 
+/** @hime5 ocr-decide.as-png.loaded */
 export interface Loaded {
   readonly bytes: Uint8Array<ArrayBuffer>;
   readonly type: string;

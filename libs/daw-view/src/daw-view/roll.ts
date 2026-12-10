@@ -17,6 +17,7 @@ const TOP = 0;
 /** @hime5 daw-view.roll.head */
 const HEAD = { width: 2, half: 1 } as const;
 
+/** @hime5 daw-view.roll.roll-frame */
 export interface RollFrame {
   readonly canvas: Canvas;
   readonly viewport: Viewport;

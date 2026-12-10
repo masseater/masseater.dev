@@ -1,5 +1,6 @@
 import { DepthTexture, LinearFilter, NearestFilter, WebGLRenderTarget } from "three";
 
+/** @hime5 tactics-base.targets.targets */
 export type Targets = Readonly<{
   color: WebGLRenderTarget;
   normal: WebGLRenderTarget;
@@ -10,6 +11,7 @@ export type Targets = Readonly<{
   scale: number;
 }>;
 
+/** @hime5 tactics-base.targets.target-pool */
 export type TargetPool = Readonly<{
   take: (request: Readonly<{ tag: string; width: number; height: number }>) => Targets;
   dispose: () => void;

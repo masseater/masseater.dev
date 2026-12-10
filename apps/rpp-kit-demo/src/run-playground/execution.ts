@@ -9,9 +9,13 @@ import { Output } from "./output.ts";
 import type { Entry, Line, Report } from "./output.ts";
 import { runScript } from "./runner.ts";
 
+/** @hime5 rpp-kit-demo.execution.fork */
 export type Fork = (effect: Effect.Effect<void>) => unknown;
 
-/** @stability experimental */
+/**
+ * @hime5 rpp-kit-demo.execution.execution
+ * @stability experimental
+ */
 export type Execution = Readonly<{
   worker: Remote<CheckerWorker>;
   song: Ref.Ref<string>;

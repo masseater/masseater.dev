@@ -31,10 +31,13 @@ export const CALLBACK_URL = `${BROKER_ORIGIN}${CALLBACK_PATH}`;
 /** @hime5 repositories.access-oauth-server.client-name */
 const CLIENT_NAME = "masseater.dev credential broker";
 
+/** @hime5 repositories.access-oauth-server.connection */
 export type Connection = Readonly<{ server: AuthorizationServer; client: Client }>;
 
+/** @hime5 repositories.access-oauth-server.site-context */
 export type SiteContext = Readonly<{ env: AppStoreEnv; site: OAuthTargetId }>;
 
+/** @hime5 repositories.access-oauth-server.registered-client */
 const RegisteredClient = Schema.fromJsonString(Schema.Struct({ clientId: Schema.String }));
 
 export const resourceOf = (site: OAuthTargetId): string => targetOf(site).resource;

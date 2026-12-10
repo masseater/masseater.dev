@@ -17,6 +17,7 @@ import type { CallerClaims } from "./caller.ts";
 import { authInfoOf } from "./caller.ts";
 import { ERROR_TAG_META, RESULT_COUNT_META, encodeJson } from "./tool-call.ts";
 
+/** @hime5 mcp-tool-call.metered-handler.metered-fetch */
 export type MeteredFetch = (request: Request, claims: CallerClaims) => Promise<Response>;
 
 /** @hime5 mcp-tool-call.metered-handler.tools-call */
@@ -46,8 +47,10 @@ const PROTOCOL_ERROR = "ProtocolError";
 /** @hime5 mcp-tool-call.metered-handler.no-response */
 const NO_RESPONSE = "NoResponse";
 
+/** @hime5 mcp-tool-call.metered-handler.request-id */
 const RequestId = Schema.Union([Schema.String, Schema.Finite]);
 
+/** @hime5 mcp-tool-call.metered-handler.tool-call-message */
 const ToolCallMessage = Schema.Struct({
   id: RequestId,
   method: Schema.Literal(TOOLS_CALL),
@@ -57,24 +60,31 @@ const ToolCallMessage = Schema.Struct({
   }),
 });
 
+/** @hime5 mcp-tool-call.metered-handler.project-argument */
 const ProjectArgument = Schema.Struct({ project: Schema.String });
 
+/** @hime5 mcp-tool-call.metered-handler.result-meta */
 const ResultMeta = Schema.Struct({
   [ERROR_TAG_META]: Schema.optional(Schema.String),
   [RESULT_COUNT_META]: Schema.optional(Schema.Finite),
 });
 
+/** @hime5 mcp-tool-call.metered-handler.tool-result */
 const ToolResult = Schema.Struct({
   isError: Schema.optional(Schema.Boolean),
   meta: Schema.optional(ResultMeta),
 }).pipe(Schema.encodeKeys({ meta: "_meta" }));
 
+/** @hime5 mcp-tool-call.metered-handler.result-message */
 const ResultMessage = Schema.Struct({ id: RequestId, result: ToolResult });
 
+/** @hime5 mcp-tool-call.metered-handler.error-message */
 const ErrorMessage = Schema.Struct({ id: RequestId, error: Schema.Unknown });
 
+/** @hime5 mcp-tool-call.metered-handler.response-message */
 const ResponseMessage = Schema.Union([ResultMessage, ErrorMessage]);
 
+/** @hime5 mcp-tool-call.metered-handler.json */
 const Json = Schema.fromJsonString(Schema.Unknown);
 
 const decodeToolCall = Schema.decodeUnknownOption(ToolCallMessage);
@@ -85,8 +95,10 @@ type ToolCall = typeof ToolCallMessage.Type;
 
 type Reply = typeof ResponseMessage.Type;
 
+/** @hime5 mcp-tool-call.metered-handler.caller */
 type Caller = Readonly<{ client: string; userAgent: string }>;
 
+/** @hime5 mcp-tool-call.metered-handler.outcome */
 type Outcome = Readonly<{
   status: "ok" | "error";
   errorTag: string;
@@ -221,6 +233,7 @@ const record =
     );
   };
 
+/** @hime5 mcp-tool-call.metered-handler.exchange */
 type Exchange = Readonly<{
   forward: () => Promise<Response>;
   dataset: AnalyticsEngineDataset;

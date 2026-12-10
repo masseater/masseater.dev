@@ -2,6 +2,7 @@ import { Effect, Function as Fn } from "effect";
 
 import type { Brief } from "./brief.ts";
 
+/** @hime5 tactics-base.brief.test.support.watch */
 export type Watch = Readonly<{ now: () => number; wind: (millis: number) => Effect.Effect<void> }>;
 
 /** @hime5 tactics-base.brief.test.support.units */

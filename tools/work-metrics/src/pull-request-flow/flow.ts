@@ -2,12 +2,15 @@ import { Array as Arr, Option, pipe, Number as Num } from "effect";
 
 import { coveredMillis } from "#/intervals.ts";
 
+/** @hime5 work-metrics.flow.flow-event */
 export type FlowEvent =
   | Readonly<{ kind: "committed"; at: number; sha: string; merge: boolean }>
   | Readonly<{ kind: "queued" | "dequeued" | "merged"; at: number }>;
 
+/** @hime5 work-metrics.flow.check-run */
 export type CheckRun = Readonly<{ sha: string; name: string; start: number; end: number }>;
 
+/** @hime5 work-metrics.flow.pull-request-history */
 export type PullRequestHistory = Readonly<{
   repository: string;
   number: number;
@@ -16,6 +19,7 @@ export type PullRequestHistory = Readonly<{
   checks: readonly CheckRun[];
 }>;
 
+/** @hime5 work-metrics.flow.flow */
 export type Flow = Readonly<{
   repository: string;
   number: number;

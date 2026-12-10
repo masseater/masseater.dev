@@ -7,6 +7,7 @@ const NONE = 0;
 /** @hime5 fumx-studio.rack.one */
 const ONE = 1;
 
+/** @hime5 fumx-studio.render-song.rack */
 export interface Rack {
   readonly frames: number;
   readonly clock: Clock;
@@ -37,6 +38,7 @@ export const scaled =
     return channel;
   };
 
+/** @hime5 fumx-studio.render-song.rack.blend */
 export interface Blend {
   readonly wet: Bus;
   readonly mix: number;

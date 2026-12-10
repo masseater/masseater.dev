@@ -11,12 +11,14 @@ import type { Stem } from "./mixdown.ts";
 import { EVERY, stageOf } from "./stages.ts";
 import type { Unplayable } from "./unplayable.ts";
 
+/** @hime5 fumx-studio.render-song.master.mixing */
 export interface Mixing {
   readonly song: Song;
   readonly frames: number;
   readonly stems: readonly Stem[];
 }
 
+/** @hime5 fumx-studio.render-song.master.mastered */
 export interface Mastered {
   readonly frames: number;
   readonly stems: readonly Stem[];

@@ -63,7 +63,10 @@ const releasedPointer = TimelinePageDef.update("ReleasedPointer", (step) => {
   return released.run(WriteDocs.make({ writes: [write] }).pipe(Command.asNoop));
 });
 
-/** @hime5 nembrook.drag-updates.drag-updates @stability experimental */
+/**
+ * @hime5 nembrook.drag-updates.drag-updates
+ * @stability experimental
+ */
 export const dragUpdates = {
   PressedBlock: pressedBlock,
   MovedPointer: movedPointer,

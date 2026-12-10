@@ -15,6 +15,7 @@ const INDENT = { space: 2 } as const;
 /** @hime5 ocr-bench.results.root */
 const ROOT = new URL("../../", import.meta.url);
 
+/** @hime5 ocr-bench.results.reading-schema */
 const ReadingSchema = Schema.Union([
   Schema.Struct({
     id: Schema.String,
@@ -26,12 +27,14 @@ const ReadingSchema = Schema.Union([
   Schema.Struct({ id: Schema.String, status: Schema.Literal("failed"), reason: Schema.String }),
 ]);
 
+/** @hime5 ocr-bench.results.engine-results-schema */
 const EngineResultsSchema = Schema.Struct({
   engine: Schema.String,
   machine: Schema.String,
   readings: Schema.Array(ReadingSchema),
 });
 
+/** @hime5 ocr-bench.results.engine-results-json */
 const EngineResultsJson = Schema.fromJsonString(EngineResultsSchema, INDENT);
 
 export type Reading = typeof ReadingSchema.Type;
@@ -57,6 +60,7 @@ const pathOf = (relative: string): string => new URL(relative, ROOT).pathname;
 const SUMMARY = new URL("../../../../libs/ocr-measurements/ja-bench.json", import.meta.url)
   .pathname;
 
+/** @hime5 ocr-bench.results.summary-json */
 const SummaryJson = Schema.fromJsonString(JaBenchSummarySchema, INDENT);
 
 /** @hime5 ocr-bench.results.empty */

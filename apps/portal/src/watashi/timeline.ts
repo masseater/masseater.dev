@@ -5,6 +5,7 @@ import { sortKey } from "#/model/index.ts";
 import { datedOf, labelsOf } from "./life-item.ts";
 import type { LifeItemValue } from "./life-item.ts";
 
+/** @hime5 portal.watashi.timeline.personal-event */
 const PersonalEvent = Schema.Struct({
   occurredOn: Schema.String,
   title: Schema.String,
@@ -12,10 +13,12 @@ const PersonalEvent = Schema.Struct({
   topics: Schema.Array(Schema.String),
 });
 
+/** @hime5 portal.watashi.timeline.personal-timeline */
 export const PersonalTimeline = Schema.Array(PersonalEvent);
 
 type PersonalEventValue = typeof PersonalEvent.Type;
 
+/** @hime5 portal.watashi.timeline.timeline-entry-schema */
 export const TimelineEntrySchema = Schema.Struct({
   key: Schema.String,
   when: Schema.String,

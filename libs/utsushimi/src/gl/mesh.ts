@@ -13,6 +13,7 @@ const NO_STRIDE = 0;
 /** @hime5 utsushimi.mesh.no-offset */
 const NO_OFFSET = 0;
 
+/** @hime5 utsushimi.mesh.mesh-data */
 export interface MeshData {
   readonly positions: Float32Array;
   readonly uvs: Float32Array;

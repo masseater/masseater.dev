@@ -47,6 +47,7 @@ const gainAt = (core: Core, at: number): number => {
   return gain;
 };
 
+/** @hime5 ai-produced.kuraku-narikake.core.output */
 export interface Output {
   readonly left: Float32Array;
   readonly right: Float32Array;
@@ -83,6 +84,7 @@ const chunked = (
   }
 };
 
+/** @hime5 ai-produced.kuraku-narikake.core.processing */
 export interface Processing {
   readonly targets?: Targets;
   readonly detect: boolean;

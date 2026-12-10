@@ -3,14 +3,23 @@ import { Route } from "effect/ui";
 
 import { ACTIVITY_KINDS, FLOW_VIEWS, MonthSchema } from "#/config/index.ts";
 
+/** @hime5 portal.routes.routes.kind */
 const Kind = Schema.optional(Schema.Literals(ACTIVITY_KINDS));
+/** @hime5 portal.routes.routes.lang */
 const Lang = Schema.optional(Schema.Literal("ja"));
+/** @hime5 portal.routes.routes.flow */
 const Flow = Schema.optional(Schema.Literals(FLOW_VIEWS));
+/** @hime5 portal.routes.routes.month */
 const Month = Schema.optional(MonthSchema);
+/** @hime5 portal.routes.routes.text */
 const Text = Schema.optional(Schema.String);
+/** @hime5 portal.routes.routes.page */
 const Page = Schema.optional(Schema.Int);
 
-/** @stability experimental */
+/**
+ * @hime5 portal.routes.routes.app-route
+ * @stability experimental
+ */
 export const AppRoute = Route.union({
   Home: Route.make("/", { search: { kind: Kind } }),
   Timeline: Route.make("/timeline"),

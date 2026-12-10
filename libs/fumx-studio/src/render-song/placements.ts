@@ -16,6 +16,7 @@ export type SongTrack = Song["tracks"][number];
 
 type Voice = Song["kits"][number]["voices"][number];
 
+/** @hime5 fumx-studio.render-song.placements.placed */
 export interface Placed {
   readonly source: Source;
   readonly label: string;
@@ -25,16 +26,19 @@ export interface Placed {
   readonly args: readonly PluginArgument[];
 }
 
+/** @hime5 fumx-studio.render-song.placements.zone */
 interface Zone {
   readonly path: string;
   readonly root: number;
 }
 
+/** @hime5 fumx-studio.render-song.placements.timing */
 export interface Timing {
   readonly clock: Clock;
   readonly song: Song;
 }
 
+/** @hime5 fumx-studio.render-song.placements.voicing */
 export interface Voicing extends Timing {
   readonly plugins: Plugins;
   readonly samples: Samples;

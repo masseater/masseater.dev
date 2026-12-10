@@ -10,6 +10,7 @@ const COST_DIGITS = 5;
 /** @hime5 ocr-decide.result.second-digits */
 const SECOND_DIGITS = 1;
 
+/** @hime5 ocr-decide.result.line-schema */
 export const LineSchema = Schema.Struct({ label: Schema.String, value: Schema.String });
 
 export type Line = typeof LineSchema.Type;

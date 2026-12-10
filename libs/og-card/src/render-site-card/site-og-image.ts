@@ -13,6 +13,7 @@ const CLIENT_ENVIRONMENT = "client";
 /** @hime5 og-card.site-og-image.font-files */
 const fontFiles = { sans: sansFontFiles, serif: serifFontFiles } as const;
 
+/** @hime5 og-card.site-og-image.card-job */
 export type CardJob = Readonly<{
   card: SiteCard;
   readFile: (path: string) => Promise<Uint8Array>;
@@ -23,6 +24,7 @@ export const renderSiteCard = ({ card, readFile }: CardJob): Effect.Effect<Uint8
     Effect.flatMap((fonts) => renderPng({ fonts, element: siteCardElement(card) })),
   );
 
+/** @hime5 og-card.site-og-image.site-og-image */
 export type SiteOgImage = SiteCard & Readonly<{ directory?: string }>;
 
 export const siteOgImage = ({ directory = "", ...card }: SiteOgImage): Plugin => ({

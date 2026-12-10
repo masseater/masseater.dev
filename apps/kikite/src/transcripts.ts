@@ -1,5 +1,6 @@
 import { Array as Arr, Option, pipe, String as Str } from "effect";
 
+/** @hime5 kikite.transcripts.transcripts */
 export type Transcripts = Readonly<{ finals: readonly string[]; interim: string }>;
 
 /** @hime5 kikite.transcripts.first-alternative */

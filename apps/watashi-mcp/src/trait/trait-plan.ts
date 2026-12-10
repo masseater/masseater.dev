@@ -1,7 +1,7 @@
 import { Array as Arr, HashSet, Match, Option, Record as Rec, pipe } from "effect";
 
 import type { Stance } from "#/db/index.ts";
-import { TRAIT_STATUS } from "#/db/index.ts";
+import { STANCE, TRAIT_STATUS } from "#/db/index.ts";
 import type { ObservationValue, TraitSourceValue } from "#/trait/trait-analysis.ts";
 
 import {
@@ -20,8 +20,10 @@ type Drafted = Extract<ObservationValue, Readonly<{ action: "new" | "replace" }>
 
 type Linked = Extract<ObservationValue, Readonly<{ action: Stance }>>;
 
+/** @hime5 watashi-mcp.trait.trait-plan.placed */
 type Placed = Readonly<{ traits: readonly TraitState[]; key: TraitKey }>;
 
+/** @hime5 watashi-mcp.trait.trait-plan.source-of */
 type SourceOf = (ref: string) => Option.Option<TraitSourceValue>;
 
 /** @hime5 watashi-mcp.trait-plan.no-evidence */
@@ -106,8 +108,8 @@ const evidenceOf =
       source: observation.source,
       quote: observation.quote,
       stance: Match.value(observation.action).pipe(
-        Match.when("contradicts", (): Stance => "contradicts"),
-        Match.orElse((): Stance => "supports"),
+        Match.when("contradicts", (): Stance => STANCE.contradicts),
+        Match.orElse((): Stance => STANCE.supports),
       ),
       scope: Option.match(found, { onNone: () => GLOBAL, onSome: (item) => item.scope }),
       observedAt: Option.match(found, { onNone: () => "", onSome: (item) => item.at }),
@@ -223,7 +225,8 @@ export const planTraits = ({ traits, batch, observations }: Step): Plan => {
     retracted: pipe(
       touched,
       Arr.filter(
-        (trait) => trait.status === "retracted" && HashSet.has(wasActive, keyText(trait.key)),
+        (trait) =>
+          trait.status === TRAIT_STATUS.retracted && HashSet.has(wasActive, keyText(trait.key)),
       ),
     ).length,
   };

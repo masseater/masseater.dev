@@ -12,6 +12,7 @@ import { wiki } from "#/wiki/index.ts";
 
 import { NotFoundView } from "./not-found-view.ts";
 
+/** @hime5 sloppedia.wiki-page.articles-result */
 type Articles = AsyncResult.AsyncResult<readonly Article[]>;
 
 const none = (): readonly Article[] => [];
@@ -38,6 +39,7 @@ const articleView = <Msg>(html: Html.H<Msg>, article: Article): View.Content<Msg
       }),
   });
 
+/** @hime5 sloppedia.wiki-page.no-model */
 const NoModel = Schema.Struct({});
 
 /** @hime5 sloppedia.wiki-page.articles */

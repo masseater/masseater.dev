@@ -19,6 +19,7 @@ const BEFORE = -ONE;
 /** @hime5 utsushimi.mouth-quad.after */
 const AFTER = TWO;
 
+/** @hime5 utsushimi.mouth-quad.outline */
 export interface Outline {
   readonly left: number;
   readonly right: number;

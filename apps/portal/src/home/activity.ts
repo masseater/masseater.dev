@@ -21,7 +21,10 @@ export const KIND_LABELS: Readonly<Record<ActivityKind, string>> = {
   slide: "スライド",
 };
 
-/** @stability experimental */
+/**
+ * @hime5 portal.home.activity.activity
+ * @stability experimental
+ */
 export type Activity = Readonly<{
   key: string;
   kind: ActivityKind;
@@ -103,6 +106,7 @@ const categoryIn =
       Option.match({ onNone: () => id, onSome: (category) => category.label }),
     );
 
+/** @hime5 portal.home.activity.activity-sources */
 export type ActivitySources = Readonly<{
   records: readonly LifeItemValue[];
   memos: readonly MemoValue[];
@@ -131,7 +135,10 @@ export const activitiesOf = (sources: ActivitySources): readonly Activity[] => {
   );
 };
 
-/** @stability experimental */
+/**
+ * @hime5 portal.home.activity.activity-day
+ * @stability experimental
+ */
 export type ActivityDay = Readonly<{ day: string; activities: readonly Activity[] }>;
 
 /** @stability experimental */
@@ -162,7 +169,8 @@ const PLACES_SHOWN = 3;
 /** @hime5 portal.activity.single */
 const SINGLE = 1;
 
-const isConversation = (activity: Activity): boolean => activity.kind === "conversation";
+const isConversation = (activity: Activity): boolean =>
+  activity.kind === ACTIVITY_KIND.conversation;
 
 const summaryOf = ([day, group]: readonly [
   string,

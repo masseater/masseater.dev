@@ -14,12 +14,12 @@ export type TocOptions<Msg> = Readonly<{
 }>;
 
 /** @hime5 sloppedia.toc.item-class */
-const ITEM_CLASS = { section: "", subsection: "ps-4" } as const;
+export const TOC_ITEM_CLASS = { section: "", subsection: "ps-4" } as const;
 
 const tocItem = <Msg>(html: Html.H<Msg>, heading: NumberedHeading): HtmlElement<Msg, "li"> =>
   html.li
     .key(heading.id)
-    .class(ITEM_CLASS[heading.level])
+    .class(TOC_ITEM_CLASS[heading.level])
     .children(
       html.a
         .class("text-wiki-link flex gap-2 hover:underline")

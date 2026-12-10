@@ -68,6 +68,7 @@ export const takeOf =
     roots: view.roots ?? [],
   });
 
+/** @hime5 fumx-studio.daw.take.sheet */
 export interface Sheet {
   readonly log: Ledger;
   readonly show: (view: View) => void;

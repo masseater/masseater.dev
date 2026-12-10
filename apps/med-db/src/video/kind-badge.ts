@@ -1,16 +1,15 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Html } from "effect/ui/html";
 
-import { Badge } from "#/ui/index.ts";
+import { BADGE_VARIANT, Badge } from "#/ui/index.ts";
 import { VIDEO_KIND_LABEL } from "#/video/video-kind.ts";
 import type { VideoKind } from "#/video/video-kind.ts";
 
-/** @hime5 med-db.kind-badge.kind-variant */
 const KIND_VARIANT = {
-  medley: "pink",
-  collab: "cyan",
-  single: "green",
-  other: "secondary",
+  medley: BADGE_VARIANT.pink,
+  collab: BADGE_VARIANT.cyan,
+  single: BADGE_VARIANT.green,
+  other: BADGE_VARIANT.secondary,
 } as const satisfies Readonly<Record<VideoKind, string>>;
 
 /** @stability experimental */

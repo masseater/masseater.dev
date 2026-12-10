@@ -21,7 +21,10 @@ const CHIP =
 /** @hime5 med-db.hero.search-label */
 const SEARCH_LABEL = "曲・メドレー・担当者";
 
-/** @stability experimental */
+/**
+ * @hime5 med-db.hero.stats
+ * @stability experimental
+ */
 export type Stats = Readonly<{ videos: number; songs: number; parts: number; people: number }>;
 
 /** @stability experimental */

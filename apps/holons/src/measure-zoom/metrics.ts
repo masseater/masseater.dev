@@ -28,6 +28,7 @@ const LONG_TASK = "longtask";
 /** @hime5 holons.metrics.event */
 const EVENT = "event";
 
+/** @hime5 holons.metrics.frames */
 export type Frames = Readonly<{
   frameIntervalsMs: readonly number[];
   frameMedianMs: number;
@@ -38,6 +39,7 @@ export type Frames = Readonly<{
   commits: number;
 }>;
 
+/** @hime5 holons.metrics.main-thread */
 export type MainThread = Readonly<{
   longTasks: number;
   longTaskMs: number;
@@ -48,6 +50,7 @@ export type MainThread = Readonly<{
   inputDelayMaxMs: number;
 }>;
 
+/** @hime5 holons.metrics.wheels */
 export type Wheels = Readonly<{
   wheelsSent: number;
   wheelsReceived: number;
@@ -55,6 +58,7 @@ export type Wheels = Readonly<{
   deltaYReceived: number;
 }>;
 
+/** @hime5 holons.metrics.zoom */
 export type Zoom = Readonly<{
   zoom: number;
   zoomExpected: number;
@@ -62,6 +66,7 @@ export type Zoom = Readonly<{
   zoomRatio: number;
 }>;
 
+/** @hime5 holons.metrics.measurement */
 export type Measurement = Frames &
   MainThread &
   Wheels &
@@ -220,6 +225,7 @@ const deltasOf = (inputs: readonly ZoomInput[]): readonly number[] =>
     }),
   );
 
+/** @hime5 holons.metrics.measured */
 export type Measured = Readonly<{
   devicePixelRatio: number;
   recording: Recording;
@@ -261,6 +267,7 @@ export const measurementOf = (measured: Measured): Measurement => ({
   devicePixelRatio: measured.devicePixelRatio,
 });
 
+/** @hime5 holons.metrics.summary */
 export type Summary = Readonly<{
   frameMedianMs: number;
   frameP90Ms: number;

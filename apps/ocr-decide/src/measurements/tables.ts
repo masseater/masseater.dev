@@ -6,10 +6,16 @@ import type { Column } from "#/ui/index.ts";
 import { COPY } from "./copy.ts";
 import { dollars, percent, rateIn, seconds } from "./summary.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 ocr-decide.measurements.tables.run-column
+ * @stability experimental
+ */
 export type RunColumn = Column<Run>;
 
-/** @stability experimental */
+/**
+ * @hime5 ocr-decide.measurements.tables.table
+ * @stability experimental
+ */
 export interface Table {
   readonly id: string;
   readonly title: string;

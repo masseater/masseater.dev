@@ -12,6 +12,7 @@ import {
 import type { Asking, Entry, Heard, Listening } from "#/interview/index.ts";
 import { read } from "#/registry.ts";
 
+/** @hime5 kikite.due.snapshot */
 export type Snapshot = Readonly<{
   now: number;
   heard: Heard;
@@ -23,6 +24,7 @@ export type Snapshot = Readonly<{
   asking: Asking;
 }>;
 
+/** @hime5 kikite.due.due-state */
 export type Due = Readonly<{ ask: boolean; summarize: boolean; nudge: number; stale: boolean }>;
 
 /** @hime5 kikite.due.silence-seconds */
@@ -98,7 +100,10 @@ export const dueAt = (snapshot: Snapshot): Due => ({
   stale: staleAt(snapshot),
 });
 
-/** @hime5 kikite.due.due @internal */
+/**
+ * @hime5 kikite.due.due
+ * @internal
+ */
 export const due = Effect.gen(function* due() {
   const snapshot: Snapshot = {
     now: yield* Clock.currentTimeMillis,

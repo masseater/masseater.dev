@@ -20,6 +20,7 @@ class OutcomesDoNotMatch extends taggedError<
 /** @hime5 monkey-test.relay-portal.portal */
 const PORTAL = "portal";
 
+/** @hime5 monkey-test.relay-portal.relay */
 export type Relay = Readonly<{
   toolsFile: string;
   servers: readonly string[];

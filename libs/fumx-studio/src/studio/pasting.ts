@@ -43,6 +43,7 @@ const pitchOf = (key: number | undefined, base: number): Readonly<{ pitch?: numb
   return { pitch: key + OCTAVE * Math.log2(base) };
 };
 
+/** @hime5 fumx-studio.studio.pasting.played */
 interface Played {
   readonly track: string;
   readonly plan: Plan;

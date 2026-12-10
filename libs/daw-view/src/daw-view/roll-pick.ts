@@ -12,16 +12,19 @@ const REACH = 3;
 /** @hime5 daw-view.roll-pick.half */
 const HALF = 2;
 
+/** @hime5 daw-view.roll-pick.sounding */
 export interface Sounding {
   readonly keys: readonly number[];
   readonly rows: readonly number[];
 }
 
+/** @hime5 daw-view.roll-pick.point */
 export interface Point {
   readonly left: number;
   readonly top: number;
 }
 
+/** @hime5 daw-view.roll-pick.aim */
 export interface Aim extends Point {
   readonly seconds: number;
 }

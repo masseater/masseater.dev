@@ -30,8 +30,10 @@ const STEM = { mix: "", vocals: "-v" } as const;
 
 type Stem = keyof typeof STEM;
 
+/** @hime5 nembrook.preview-audio.clips.find-song */
 export type FindSong = (key: string) => Option.Option<Song>;
 
+/** @hime5 nembrook.preview-audio.clips.piece */
 interface Piece {
   readonly song: Song;
   readonly stem: Stem;
@@ -43,6 +45,7 @@ interface Piece {
   readonly bpm: number;
 }
 
+/** @hime5 nembrook.preview-audio.clips.clip-span */
 export interface ClipSpan {
   readonly layer: number;
   readonly song: string;

@@ -6,8 +6,10 @@ import { Boolean as Bool, Clock, Context, Duration, Effect, Option } from "effec
 import { dueProjects, isDue, markWoken } from "./claude-requests.ts";
 import type { RequestsDb } from "./claude-requests.ts";
 
+/** @hime5 holon-mcp.claude-routine.routine */
 export type Routine = Readonly<{ triggerId: string; token: string; project?: string }>;
 
+/** @hime5 holon-mcp.claude-routine.woken */
 export type Woken = Awaited<ReturnType<ClaudeRoutine["fire"]>> | "waiting";
 
 /** @hime5 holon-mcp.claude-routine.rewake-minutes */
@@ -21,6 +23,7 @@ const rewakeBefore: Effect.Effect<number> = Clock.currentTimeMillis.pipe(
   Effect.map((now) => now - REWAKE),
 );
 
+/** @hime5 holon-mcp.claude-routine.routine-broker */
 export type RoutineBroker = Readonly<{
   fire: (project?: string) => Promise<Woken>;
   register: (routine: Routine) => Promise<boolean>;

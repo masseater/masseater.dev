@@ -30,6 +30,7 @@ const POSTURE = {
   headBob: 1.5,
 };
 
+/** @hime5 utsushimi.posture.posture-input */
 export interface PostureInput {
   readonly face: Readonly<Final>;
   readonly tune: Tune;
@@ -40,6 +41,7 @@ export interface PostureInput {
   readonly act: number;
 }
 
+/** @hime5 utsushimi.posture.goals */
 interface Goals {
   readonly sway: number;
   readonly roll: number;

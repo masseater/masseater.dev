@@ -77,6 +77,7 @@ const multiplied = (block: Spectrum, impulse: Spectrum): void => {
   }
 };
 
+/** @hime5 fumx-studio.dsp.convolve.convolution */
 export interface Convolution {
   readonly impulse: Float32Array;
   readonly out: Float32Array;

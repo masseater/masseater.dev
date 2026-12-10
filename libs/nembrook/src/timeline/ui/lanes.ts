@@ -31,6 +31,7 @@ const isHeld = Drag.is("Held");
 const isBlock = Selection.is("Block");
 const isJoin = Selection.is("Join");
 
+/** @hime5 nembrook.timeline.ui.lanes.block-button */
 type BlockButton = HtmlElement<TimelineMessage, "button">;
 
 const lit = ({ selection, seams }: Board, id: string): boolean =>

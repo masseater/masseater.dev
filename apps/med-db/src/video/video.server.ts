@@ -4,10 +4,12 @@ import { fromCatalog } from "#/catalog/index.server.ts";
 import { listedIn, lookup, pageTitleOf } from "#/catalog/index.ts";
 import type { Catalog, PartRow, StaffRole, VideoRow } from "#/catalog/index.ts";
 
+/** @hime5 med-db.video.server.titled */
 type Titled = Readonly<{ id: number; title: string }>;
 
 type Card = Pick<VideoRow, "id" | "title" | "kind" | "thumbnailUrl">;
 
+/** @hime5 med-db.video.server.shown-part */
 type ShownPart = Readonly<{
   id: number;
   position: number;
@@ -22,6 +24,7 @@ type ShownPart = Readonly<{
   staff: readonly Readonly<{ role: StaffRole; person: Readonly<{ id: number; name: string }> }>[];
 }>;
 
+/** @hime5 med-db.video.server.shown-video */
 type ShownVideo = Omit<VideoRow, "partsOrdered"> &
   Readonly<{ pageTitle: string; parts: readonly ShownPart[]; quotedBy: readonly Card[] }>;
 

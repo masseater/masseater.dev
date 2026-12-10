@@ -76,6 +76,7 @@ const tuningOf = (spec: AvatarSpec, keys: ModelKeys, query: ViewerQuery): Tuning
   return tuning;
 };
 
+/** @hime5 utsushimi.setup.staged */
 export interface Staged {
   readonly director: Director;
   readonly puppet: Option.Option<Puppet>;
@@ -107,6 +108,7 @@ const directorOf = (
   });
 };
 
+/** @hime5 utsushimi.setup.puppet-parts */
 interface PuppetParts {
   readonly renderer: Readonly<Renderer>;
   readonly director: Director;

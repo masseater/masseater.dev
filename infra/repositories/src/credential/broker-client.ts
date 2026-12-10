@@ -9,6 +9,7 @@ const BROKER = "https://credentials.masseater.dev/";
 /** @hime5 repositories.broker-client.retries */
 const RETRIES = 3;
 
+/** @hime5 repositories.credential.broker-client.id-token */
 const IdToken = Schema.Struct({ value: Schema.String });
 
 const send = Effect.fn("send")(function* send(request: HttpClientRequest.HttpClientRequest) {
@@ -45,7 +46,10 @@ const issuedBy = Effect.fn("issuedBy")(function* issuedBy(
   );
 });
 
-/** @hime5 repositories.broker-client.broker-id-token @internal */
+/**
+ * @hime5 repositories.broker-client.broker-id-token
+ * @internal
+ */
 export const brokerIdToken = idToken;
 
 /** @internal */

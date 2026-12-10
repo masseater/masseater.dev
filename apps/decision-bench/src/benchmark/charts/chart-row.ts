@@ -1,5 +1,6 @@
 import type { Detail } from "#/benchmark/plot/index.ts";
 
+/** @hime5 decision-bench.chart-row.chart-row */
 export type ChartRow =
   | Readonly<{
       status: "interval";

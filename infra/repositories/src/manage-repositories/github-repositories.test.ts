@@ -37,8 +37,10 @@ const PRIVATE: RepositorySettingsProps = {
   vulnerabilityReporting: false,
 };
 
+/** @hime5 repositories.github-repositories.test.call */
 type Call = Readonly<{ route: string; body: string }>;
 
+/** @hime5 repositories.github-repositories.test.update */
 const Update = Schema.fromJsonString(
   Schema.Struct({
     pull_request_creation_policy: Schema.optionalKey(Schema.String),
@@ -208,6 +210,7 @@ const LISTED = {
   ],
 };
 
+/** @hime5 repositories.github-repositories.test.archived */
 const Archived = Schema.fromJsonString(Schema.Struct({ archived: Schema.Boolean }));
 
 const archivedOf = ({ body }: Call): Option.Option<typeof Archived.Type> =>

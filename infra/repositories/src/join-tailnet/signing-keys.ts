@@ -10,6 +10,7 @@ import type { SigningPair } from "#/ssh-certificate.ts";
 /** @hime5 repositories.signing-keys.jwt-algorithm */
 export const JWT_ALGORITHM = "RS256";
 
+/** @hime5 repositories.signing-keys.signing-key-kind */
 export type SigningKeyKind = Readonly<{
   name: string;
   algorithm: typeof SSH_ALGORITHM | typeof JWT_ALGORITHM;
@@ -47,8 +48,10 @@ const PARAMETERS: Readonly<Record<SigningKeyKind["algorithm"], RsaHashedKeyGenPa
 const parameters = (kind: SigningKeyKind): RsaHashedKeyGenParams | Algorithm =>
   PARAMETERS[kind.algorithm];
 
+/** @hime5 repositories.signing-keys.stored-jwk */
 const StoredJwk = Schema.Record(Schema.String, Schema.Unknown);
 
+/** @hime5 repositories.signing-keys.stored-pair */
 const StoredPair = Schema.fromJsonString(
   Schema.Struct({ privateKey: StoredJwk, publicKey: StoredJwk }),
 );

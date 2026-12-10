@@ -21,11 +21,13 @@ import type { AccessGrant } from "./access-oauth-grant.ts";
 /** @hime5 repositories.access-oauth.refresh-margin-ms */
 const REFRESH_MARGIN_MS = 60_000;
 
+/** @hime5 repositories.access-oauth.site-token */
 export type SiteToken =
   | Readonly<{ status: "ok"; site: OAuthTargetId; accessToken: string; expiresAt: string }>
   | Readonly<{ status: "login"; site: OAuthTargetId; loginUrl: string }>
   | Readonly<{ status: "failed"; site: OAuthTargetId; message: string }>;
 
+/** @hime5 repositories.access-oauth.access-o-auth-rpc */
 export interface AccessOAuthRpc extends Rpc.WorkerEntrypointBranded {
   token: (site: OAuthTargetId) => Promise<SiteToken>;
 }

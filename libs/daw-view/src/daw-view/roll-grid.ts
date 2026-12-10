@@ -39,6 +39,7 @@ const OPAQUE = 1;
 /** @hime5 daw-view.roll-grid.hairline */
 const HAIRLINE = 1;
 
+/** @hime5 daw-view.roll-grid.roll */
 export interface Roll {
   readonly pen: Pen;
   readonly layout: RollLayout;

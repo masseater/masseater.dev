@@ -16,18 +16,24 @@ import {
   ownerTraitVector,
   traitCursor,
   REVISION_ENTITY,
+  REVISION_OP,
+  TRAIT_STATUS,
 } from "#/db/index.ts";
 import type { TraitOrigin, RevisionOp, StorageFailed } from "#/db/index.ts";
 
 import { keyText } from "./trait-state.ts";
 import type { Plan, TraitKey, TraitState } from "./trait-state.ts";
 
+/** @hime5 watashi-mcp.trait.trait-writer.cursor */
 export type Cursor = Readonly<{ origin: TraitOrigin; position: string }>;
 
+/** @hime5 watashi-mcp.trait.trait-writer.vector-texts */
 export type VectorTexts = Readonly<Record<string, string>>;
 
+/** @hime5 watashi-mcp.trait.trait-writer.saving */
 export type Saving = Readonly<{ plan: Plan; vectors: VectorTexts; cursor: Cursor; actor: string }>;
 
+/** @hime5 watashi-mcp.trait.trait-writer.stamp */
 type Stamp = Readonly<{
   idOf: (key: TraitKey) => number;
   vectors: VectorTexts;
@@ -35,6 +41,7 @@ type Stamp = Readonly<{
   at: string;
 }>;
 
+/** @hime5 watashi-mcp.trait.trait-writer.trait-write */
 type TraitWrite = Readonly<{ revised: RevisedWrite; extra: readonly Statement[] }>;
 
 /** @hime5 watashi-mcp.trait-writer.server.next-id */
@@ -69,12 +76,12 @@ const idsOf = (plan: Plan, first: number): ((key: TraitKey) => number) => {
 
 const opOf = (trait: TraitState): RevisionOp => {
   if ("created" in trait.key) {
-    return "create";
+    return REVISION_OP.create;
   }
-  if (trait.status === "retracted") {
-    return "retract";
+  if (trait.status === TRAIT_STATUS.retracted) {
+    return REVISION_OP.retract;
   }
-  return "update";
+  return REVISION_OP.update;
 };
 
 const traitStatement =

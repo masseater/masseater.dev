@@ -12,16 +12,22 @@ import type {
 } from "#/land-queued-pulls/model/progress.ts";
 import type { PullRequest } from "#/land-queued-pulls/model/pull-request.ts";
 
+/** @hime5 repositories.land-pulls.fresh */
 type Fresh = Readonly<{ status: "fresh"; pull: PullRequest }>;
 
+/** @hime5 repositories.land-pulls.screened */
 type Screened = Fresh | HeldAttempt;
 
+/** @hime5 repositories.land-pulls.split */
 export type Split = Readonly<{ fresh: readonly PullRequest[]; held: readonly HeldAttempt[] }>;
 
+/** @hime5 repositories.land-pulls.screening */
 export type Screening = Readonly<{ gateway: Gateway; pulls: readonly PullRequest[] }>;
 
+/** @hime5 repositories.land-pulls.landing */
 export type Landing = Readonly<{ progress: Progress; split: Split; again: Again }>;
 
+/** @hime5 repositories.land-pulls.batching */
 export type Batching = Readonly<{
   progress: Progress;
   pulls: readonly PullRequest[];

@@ -17,6 +17,7 @@ const ONE = 1;
 /** @hime5 ai-produced.widen.silent */
 const SILENT = 0;
 
+/** @hime5 ai-produced.kuraku-narikake.widen.spread */
 export interface Spread {
   readonly milliseconds: number;
   readonly amount: number;

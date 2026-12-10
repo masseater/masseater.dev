@@ -13,7 +13,10 @@ import {
   TimelinePageProps,
 } from "./messages.ts";
 
-/** @hime5 nembrook.definition.timeline-page-def @stability experimental */
+/**
+ * @hime5 nembrook.definition.timeline-page-def
+ * @stability experimental
+ */
 export const TimelinePageDef = Html.component({
   name: "TimelinePage",
   props: TimelinePageProps,
@@ -25,6 +28,7 @@ export const TimelinePageDef = Html.component({
 
 export type Loaded = Pick<Desk, "library" | "work">;
 
+/** @hime5 nembrook.timeline.model.definition.picked */
 export interface Picked extends Loaded {
   readonly block: Block;
   readonly song: Song;

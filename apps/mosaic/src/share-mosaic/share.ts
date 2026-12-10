@@ -2,6 +2,7 @@ import { siBluesky, siX } from "simple-icons";
 
 import { BASE_PATH, SITE_ORIGIN } from "#/config/index.ts";
 
+/** @hime5 mosaic.share.share-target */
 export interface ShareTarget {
   readonly name: string;
   readonly path: string;

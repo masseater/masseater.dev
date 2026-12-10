@@ -47,6 +47,7 @@ const WHOLE = barSeconds(SLOW, FAST);
 /** @hime5 fumx-studio.clock.test.both */
 const BOTH = FIRST + SECOND;
 
+/** @hime5 fumx-studio.clock.clock.case */
 interface Case {
   readonly name: string;
   readonly bars: readonly string[];

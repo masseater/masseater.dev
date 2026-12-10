@@ -14,24 +14,28 @@ import type { AnalysisRequestValue, AnalysisResultValue } from "#/trait/index.ts
 import { profileAuthorOf } from "./profile-ai.server.ts";
 import type { ProfileModel } from "./profile-ai.server.ts";
 import { buildProfile } from "./profile-build.server.ts";
-import type { ProfileOutcome } from "./profile-save.server.ts";
+import type { ProfileRunOutcome } from "./profile-save.server.ts";
 import { buildStep } from "./trait-build.server.ts";
 import type { StepFailure, StepOutcome, StepServices } from "./trait-build.server.ts";
 import { TRAIT_MODEL, missingCallText, readTranscript } from "./trait-pi.ts";
 import { translateTraits } from "./trait-translate.server.ts";
 
+/** @hime5 watashi-mcp.build-traits.trait-run.answer */
 export type Answer = Readonly<{ status: string; reason?: string; messages: readonly unknown[] }>;
 
+/** @hime5 watashi-mcp.build-traits.trait-run.conversation */
 export type Conversation = Readonly<{
   pickModel: () => Promise<void>;
   reset: () => Promise<void>;
   prompt: (input: string) => Promise<Answer>;
 }>;
 
+/** @hime5 watashi-mcp.build-traits.trait-run.build-summary */
 export type BuildSummary = Readonly<{ steps: number; idle: boolean }>;
 
+/** @hime5 watashi-mcp.build-traits.trait-run.run-summary */
 export type RunSummary = BuildSummary &
-  Readonly<{ translated: number; profile: ProfileOutcome | "failed" }>;
+  Readonly<{ translated: number; profile: ProfileRunOutcome }>;
 
 /** @hime5 watashi-mcp.trait-run.server.agent */
 const AGENT = "trait-builder";

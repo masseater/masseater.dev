@@ -26,6 +26,7 @@ const NO_PAGES = 0;
 /** @hime5 sundries.slides-tools.get-by-ids-limit */
 const GET_BY_IDS_LIMIT = 20;
 
+/** @hime5 sundries.search-slides.slides-tools.slide-metadata */
 const SlideMetadata = Schema.Struct({
   deck: Schema.String,
   title: Schema.String,
@@ -36,6 +37,7 @@ const SlideMetadata = Schema.Struct({
 
 type Slide = typeof SlideMetadata.Type;
 
+/** @hime5 sundries.search-slides.slides-tools.slide-output */
 const SlideOutput = Schema.Struct({
   ...SlideMetadata.fields,
   url: Schema.String,
@@ -63,6 +65,7 @@ const withUrl = (slide: Slide): Slide & Readonly<{ url: string }> => ({
 const slideOf = (stored: Readonly<{ metadata?: unknown }>): Option.Option<Slide> =>
   Schema.decodeUnknownOption(SlideMetadata)(stored.metadata);
 
+/** @hime5 sundries.search-slides.slides-tools.slide-bindings */
 export type SlideBindings = Readonly<{ AI: Ai; SLIDE_INDEX: VectorizeIndex }>;
 
 const embed = (

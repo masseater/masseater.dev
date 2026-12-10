@@ -14,7 +14,10 @@ const platform = Layer.mergeAll(Layer.provideMerge(Store.live, Claude.layer), Pl
   Layer.provideMerge(ChunkCache.browser),
 );
 
-/** @hime5 nembrook.services.services @stability experimental */
+/**
+ * @hime5 nembrook.services.services
+ * @stability experimental
+ */
 export const services = Layer.mergeAll(
   WatchProjects.layer,
   WatchWork.layer,

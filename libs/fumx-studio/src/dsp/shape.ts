@@ -39,6 +39,7 @@ export const softTanh = (value: number): number => {
   return (value * (PADE + squared)) / (PADE + PADE_SQUARED * squared);
 };
 
+/** @hime5 fumx-studio.dsp.shape.drive-options */
 export interface DriveOptions extends Span {
   readonly pre: number;
   readonly post: number;
@@ -57,6 +58,7 @@ export const drive =
     return x;
   };
 
+/** @hime5 fumx-studio.dsp.shape.point */
 export type Point = readonly [time: number, value: number];
 
 const pointAt = (points: readonly Point[], index: number): Point =>

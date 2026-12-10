@@ -1,5 +1,6 @@
 import { Array as Arr, Number as Num, Schema, String as Str, pipe } from "effect";
 
+/** @hime5 portal.watashi.session.file-summary */
 const FileSummary = Schema.Struct({
   file: Schema.String,
   bytes: Schema.Finite,
@@ -7,6 +8,7 @@ const FileSummary = Schema.Struct({
   redactions: Schema.Finite,
 });
 
+/** @hime5 portal.watashi.session.session */
 const Session = Schema.Struct({
   kind: Schema.String,
   sessionId: Schema.String,
@@ -18,6 +20,7 @@ const Session = Schema.Struct({
   files: Schema.Array(FileSummary),
 });
 
+/** @hime5 portal.watashi.session.sessions */
 export const Sessions = Schema.Struct({ sessions: Schema.Array(Session) });
 
 export type SessionValue = typeof Session.Type;

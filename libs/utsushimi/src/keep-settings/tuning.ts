@@ -17,8 +17,10 @@ export type TuneKey = keyof typeof TUNE_TABLE;
 export type EyeKey = keyof typeof EYE_TUNE_TABLE;
 export type UserKey = keyof typeof USER_TABLE;
 
+/** @hime5 utsushimi.tuning.shapes */
 export type Shapes = Readonly<Record<Vowel, Knobs<ShapeKnob>>>;
 
+/** @hime5 utsushimi.tuning.tuning */
 export interface Tuning {
   readonly tune: Knobs<TuneKey>;
   readonly eyeTune: Knobs<EyeKey>;
@@ -26,7 +28,9 @@ export interface Tuning {
   readonly shapes: Shapes;
 }
 
+/** @hime5 utsushimi.tuning.names */
 export type Names = Readonly<Record<string, string>>;
+/** @hime5 utsushimi.tuning.numbers */
 export type Numbers = Readonly<Record<string, number>>;
 
 /** @hime5 utsushimi.tuning.phys-names */

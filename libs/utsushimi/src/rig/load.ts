@@ -5,8 +5,10 @@ import { AvatarLoadError } from "#/rig/load-error.ts";
 import { AvatarSpecSchema } from "#/rig/spec.ts";
 import type { AvatarSpec, Layer } from "#/rig/spec.ts";
 
+/** @hime5 utsushimi.load.picture */
 export type Picture = HTMLImageElement | HTMLCanvasElement;
 
+/** @hime5 utsushimi.load.avatar */
 export interface Avatar {
   readonly name: string;
   readonly spec: AvatarSpec;

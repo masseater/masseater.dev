@@ -21,6 +21,7 @@ const DECIBELS_PER_BEL = 20;
 /** @hime5 daw-view.fixture-worklet.test.support.ten */
 const TEN = 10;
 
+/** @hime5 daw-view.fixture-worklet.init-schema */
 const InitSchema = Schema.Struct({ stems: Schema.Array(Schema.instanceOf(Float32Array)) });
 
 const initOf = Schema.decodeUnknownOption(InitSchema);

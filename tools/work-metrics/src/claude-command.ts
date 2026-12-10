@@ -6,6 +6,7 @@ import { sessionWork, workSummary } from "#/sum-claude-work/index.ts";
 
 import { dirFlag, outFlag } from "./flags.ts";
 
+/** @hime5 work-metrics.claude-command.tool-row */
 const ToolRow = Schema.Struct({
   tool: Schema.String,
   calls: Schema.Finite,
@@ -13,6 +14,7 @@ const ToolRow = Schema.Struct({
   seconds: Schema.Finite,
 });
 
+/** @hime5 work-metrics.claude-command.work-row */
 const WorkRow = Schema.Struct({
   session: Schema.String,
   requests: Schema.Finite,
@@ -39,5 +41,8 @@ const runClaude = Effect.fn("command.claude")(function* runClaude(
   });
 });
 
-/** @hime5 work-metrics.claude-command.claude-command @internal */
+/**
+ * @hime5 work-metrics.claude-command.claude-command
+ * @internal
+ */
 export const claudeCommand = Command.make("claude", { dir: dirFlag, out: outFlag }, runClaude);

@@ -26,10 +26,12 @@ const SCENARIOS = "scenarios.json";
 /** @hime5 pod-rattle-engine.render-command.output-dir */
 const OUTPUT_DIR = "reference";
 
+/** @hime5 pod-rattle-engine.render-command.event-schema */
 const Event = Schema.StructWithRest(Schema.Struct({ at: Schema.Finite, type: Schema.String }), [
   Schema.Record(Schema.String, Schema.Unknown),
 ]);
 
+/** @hime5 pod-rattle-engine.render-command.scenario-schema */
 const ScenarioSchema = Schema.Struct({
   name: Schema.String,
   sampleRate: Schema.Finite,
@@ -45,8 +47,10 @@ const decodeScenarios = Schema.decodeUnknownEffect(
   Schema.fromJsonString(Schema.Array(ScenarioSchema)),
 );
 
+/** @hime5 pod-rattle-engine.render-command.scheduled */
 type Scheduled = Readonly<{ event: Scenario["events"][number]; sample: number }>;
 
+/** @hime5 pod-rattle-engine.render-command.audio-block */
 type Block = Readonly<{
   out: Float64Array;
   left: Float64Array;

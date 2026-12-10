@@ -30,7 +30,10 @@ const NAMES = {
   release: "リリース",
 } as const;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.ui.header.top
+ */
 export interface Top {
   readonly html: Markup;
   readonly model: AnyNembrookModel;
@@ -124,6 +127,7 @@ export const Header = (top: Top): HtmlElement<AnyNembrookMessage, "header"> => {
   return html.header.class("top").children(picker, stats);
 };
 
+/** @hime5 nembrook.ui.header.slot */
 interface Slot {
   readonly current: Tab;
   readonly tab: Tab;

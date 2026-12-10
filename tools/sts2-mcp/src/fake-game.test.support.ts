@@ -7,10 +7,16 @@ import type { Output } from "#/api/index.ts";
 
 import MAIN_MENU from "./main-menu.json" with { type: "json" };
 
-/** @internal */
+/**
+ * @hime5 sts2-mcp.fake-game.sent
+ * @internal
+ */
 export type Sent = Readonly<{ method: string; url: string; body: string }>;
 
-/** @internal */
+/**
+ * @hime5 sts2-mcp.fake-game.fake
+ * @internal
+ */
 export type Fake = Readonly<{
   states: readonly GameStateType[];
   served: number;
@@ -19,14 +25,20 @@ export type Fake = Readonly<{
   tunnels: readonly number[];
 }>;
 
-/** @internal */
+/**
+ * @hime5 sts2-mcp.fake-game.scene
+ * @internal
+ */
 export type Scene = Readonly<{
   states: readonly GameStateType[];
   guest: Output | ((script: string) => Output);
   failState: boolean;
 }>;
 
-/** @internal */
+/**
+ * @hime5 sts2-mcp.fake-game.fake-game
+ * @internal
+ */
 export type FakeGame = Readonly<{
   context: Context.Context<Vm | HttpClient.HttpClient>;
   now: () => Fake;

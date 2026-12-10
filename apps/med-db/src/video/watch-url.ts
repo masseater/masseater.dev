@@ -15,12 +15,16 @@ const SECONDS_PER_MINUTE = 60;
 /** @hime5 med-db.watch-url.time-digits */
 const TIME_DIGITS = 2;
 
+/** @hime5 med-db.watch-url.watchable */
 export type Watchable = Readonly<{ videoId: string | null; url: string }>;
 
+/** @hime5 med-db.watch-url.watch-target */
 export type WatchTarget = Readonly<{ target: Watchable; start: Option.Option<number> }>;
 
+/** @hime5 med-db.watch-url.part-start-link */
 export type PartStartLink = Readonly<{ label: string; href: Option.Option<string> }>;
 
+/** @hime5 med-db.watch-url.video-source */
 type VideoSource = Readonly<{ site: "niconico" | "youtube"; id: string }>;
 
 const startSuffix = (separator: string, start: Option.Option<number>): string =>

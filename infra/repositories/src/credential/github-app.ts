@@ -35,11 +35,13 @@ const CONFLICT = 409;
 /** @hime5 repositories.github-app.forbidden */
 const FORBIDDEN = 403;
 
+/** @hime5 repositories.github-app.git-hub-app-env */
 export type GitHubAppEnv = Readonly<{
   GITHUB_APP: Readonly<Pick<D1Database, "prepare">>;
   SEAL_KEY: string;
 }>;
 
+/** @hime5 repositories.github-app.route-input */
 export type RouteInput = Readonly<{ request: Request; env: AppStoreEnv }>;
 
 const taggedError = Schema.TaggedError;
@@ -49,12 +51,16 @@ export class GitHubAppFailed extends taggedError<
   { readonly brand: unique symbol }
 >()("GitHubAppFailed", { message: Schema.String }) {}
 
+/** @hime5 repositories.github-app.stored-app */
 const StoredApp = Schema.Struct({ id: Schema.Finite, slug: Schema.String, pem: Schema.String });
 
+/** @hime5 repositories.github-app.stored-app-json */
 const StoredAppJson = Schema.fromJsonString(StoredApp);
 
+/** @hime5 repositories.github-app.unknown-json */
 const UnknownJson = Schema.fromJsonString(Schema.Unknown);
 
+/** @hime5 repositories.github-app.conversion */
 const Conversion = Schema.Struct({
   id: Schema.Finite,
   slug: Schema.String,
@@ -62,8 +68,10 @@ const Conversion = Schema.Struct({
   owner: Schema.Struct({ id: Schema.Finite }),
 });
 
+/** @hime5 repositories.github-app.import-body */
 const ImportBody = Schema.Struct({ id: Schema.Finite, pem: Schema.String });
 
+/** @hime5 repositories.github-app.authenticated-app */
 const AuthenticatedApp = Schema.Struct({
   slug: Schema.String,
   owner: Schema.Struct({ id: Schema.Finite }),

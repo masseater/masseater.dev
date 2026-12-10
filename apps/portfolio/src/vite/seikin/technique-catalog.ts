@@ -11,8 +11,10 @@ const QUERY = "?technique-catalog";
 /** @hime5 portfolio.technique-catalog.prefix */
 const PREFIX = "\0technique-catalog:";
 
+/** @hime5 portfolio.seikin.technique-catalog.resolve */
 type Resolve = (source: string) => Promise<Readonly<{ id: string }> | null>;
 
+/** @hime5 portfolio.seikin.technique-catalog.read */
 type Read = (path: string) => Promise<Uint8Array>;
 
 const resolveCatalog = (resolve: Resolve, source: string): Promise<string | undefined> =>

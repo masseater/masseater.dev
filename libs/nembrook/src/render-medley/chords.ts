@@ -7,6 +7,7 @@ import { NO_ROOT } from "./units.ts";
 /** @hime5 nembrook.chords.low-bass */
 const LOW_BASS = 28;
 
+/** @hime5 nembrook.render-medley.chords.plan-chord */
 export interface PlanChord {
   readonly name: string;
   readonly root: number;

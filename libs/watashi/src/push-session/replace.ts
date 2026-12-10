@@ -6,12 +6,19 @@ import type { Json, Line } from "#/json-lines.ts";
 /** @internal */
 export type Replaced<Value> = Readonly<{ value: Value; count: number }>;
 
+/** @hime5 watashi.replace.replacer */
 type Replacer = (text: string) => Replaced<string>;
 
-/** @internal */
+/**
+ * @hime5 watashi.replace.target
+ * @internal
+ */
 export type Target = readonly [secret: string, ruleId: string];
 
-/** @internal */
+/**
+ * @hime5 watashi.replace.targets
+ * @internal
+ */
 export type Targets = readonly Target[];
 
 /** @hime5 watashi.replace.none */

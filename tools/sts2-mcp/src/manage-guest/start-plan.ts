@@ -6,8 +6,10 @@ import type { StartRequest } from "#/request/index.ts";
 import { INSTALLED_PREFIX, WANTED_PREFIX } from "./guest-scripts.ts";
 import type { Deploy } from "./guest-scripts.ts";
 
+/** @hime5 sts2-mcp.start-plan.installed */
 const Installed = Schema.Struct({ sha: Schema.String, mods: Schema.Array(Schema.String) });
 
+/** @hime5 sts2-mcp.start-plan.inspection */
 export type Inspection = Readonly<{
   wanted: Option.Option<string>;
   installed: Option.Option<typeof Installed.Type>;
@@ -41,6 +43,7 @@ const sameMods = (left: readonly string[], right: readonly string[]): boolean =>
     Arr.every((name) => Arr.contains(right, name)),
   );
 
+/** @hime5 sts2-mcp.start-plan.starting */
 export type Starting = Readonly<{ request: StartRequest; inspection: Inspection }>;
 
 const refDiffers = ({ request, inspection }: Starting): boolean =>

@@ -69,7 +69,7 @@ export class Director {
   public readonly setMode = (mode: Mode): void => {
     this.#leave(mode);
     this.#mode = mode;
-    this.#idle = !(mode === "manual" && this.#fixed);
+    this.#idle = !(mode === MODE.manual && this.#fixed);
     for (const listener of this.#listeners) {
       listener(mode);
     }
@@ -77,10 +77,10 @@ export class Director {
   };
 
   readonly #leave = (mode: Mode): void => {
-    if (this.#mode === "demo" && mode !== "demo") {
+    if (this.#mode === MODE.demo && mode !== MODE.demo) {
       this.express(NEUTRAL);
     }
-    if (mode !== "manual") {
+    if (mode !== MODE.manual) {
       this.#lastLive = mode;
     }
   };
@@ -91,16 +91,16 @@ export class Director {
   };
 
   public readonly preview = (): void => {
-    if (this.#mode === "manual") {
+    if (this.#mode === MODE.manual) {
       this.setMode(this.#lastLive);
     }
-    if (this.#mode === "mouse") {
+    if (this.#mode === MODE.mouse) {
       this.#inputs.preview(this.#now / DIRECTOR.millis);
     }
   };
 
   public readonly blinkNow = (): void => {
-    if (this.#mode === "manual" || this.#mode === "camera") {
+    if (this.#mode === MODE.manual || this.#mode === MODE.camera) {
       this.setMode(MODE.mouse);
     }
     if (!this.#blink.running) {
@@ -124,7 +124,7 @@ export class Director {
   };
 
   readonly #blinkFree = (): boolean =>
-    this.#tune.exprLive > ZERO && this.#mode !== "manual" && !this.#blink.running;
+    this.#tune.exprLive > ZERO && this.#mode !== MODE.manual && !this.#blink.running;
 
   public readonly step = (
     time: number,
@@ -137,7 +137,7 @@ export class Director {
     this.expression.step(at.dt, { time, live: this.#tune.exprLive });
     const hide =
       this.#tune.exprLive > ZERO &&
-      this.#mode !== "manual" &&
+      this.#mode !== MODE.manual &&
       elapsed < DIRECTOR.hideFor &&
       this.#blink.running;
     this.expression.weigh(at.diffs, { dt: at.dt, hide, elapsed });
@@ -177,7 +177,7 @@ export class Director {
 
   readonly #startMode = (): Mode => {
     if (this.#fixed) {
-      return "manual";
+      return MODE.manual;
     }
     return this.#mode;
   };

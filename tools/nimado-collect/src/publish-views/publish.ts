@@ -4,8 +4,10 @@ import { Array as Arr, Option, Order, Record, pipe } from "effect";
 
 import type { CatalogSongValue, ViewStateValue } from "#/catalog/index.ts";
 
+/** @hime5 nimado-collect.publish.states */
 export type States = Readonly<Record<PlatformName, ViewStateValue>>;
 
+/** @hime5 nimado-collect.publish.measured */
 export interface Measured {
   readonly song: CatalogSongValue;
   readonly nico: Option.Option<number>;

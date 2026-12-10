@@ -12,6 +12,7 @@ import { subjectOf } from "./subject.ts";
 import type { Subject } from "./subject.ts";
 import { triplesOf } from "./triples.ts";
 
+/** @hime5 nembrook.explore-songs.songbook.songbook-schema */
 export const SongbookSchema = Schema.Struct({
   songs: Schema.Array(SongDataSchema),
   hot: Schema.Record(Schema.String, Schema.Array(HotPartSchema)),

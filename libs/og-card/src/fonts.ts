@@ -19,6 +19,7 @@ export const SERIF_LATIN = "Noto Serif JP Latin";
 /** @hime5 og-card.fonts.serif-japanese */
 export const SERIF_JAPANESE = "Noto Serif JP";
 
+/** @hime5 og-card.fonts.font-file */
 export type FontFile = Readonly<{
   name: string;
   weight: typeof BOLD | typeof REGULAR;
@@ -77,6 +78,7 @@ export const serifFontFiles: readonly FontFile[] = [
   },
 ];
 
+/** @hime5 og-card.fonts.font-source */
 export type FontSource = Readonly<{
   files: readonly FontFile[];
   readFile: (path: string) => Promise<Uint8Array>;

@@ -8,7 +8,6 @@ export const REVISION_ENTITY = {
   ownerTrait: "owner_trait",
 } as const;
 
-/** @hime5 watashi-mcp.revision.table.revision-entities */
 export const REVISION_ENTITIES = [
   ...LIFE_RECORDS,
   REVISION_ENTITY.memory,
@@ -23,7 +22,6 @@ export const REVISION_OP = {
   retract: "retract",
 } as const;
 
-/** @hime5 watashi-mcp.revision.table.revision-ops */
 export const REVISION_OPS = [
   REVISION_OP.create,
   REVISION_OP.update,

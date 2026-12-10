@@ -27,6 +27,7 @@ const LEAD_SECONDS = 4e-3;
 /** @hime5 fumx-studio.mixing.smooth */
 const SMOOTH = { three: 3, two: 2 } as const;
 
+/** @hime5 fumx-studio.studio.mixing.sending */
 export interface Sending {
   readonly into: Bus;
   readonly gain?: number;
@@ -59,6 +60,7 @@ export const gainOver =
     }
   };
 
+/** @hime5 fumx-studio.studio.mixing.envelope */
 export interface Envelope {
   readonly envelope: Float32Array;
   readonly depth: number;
@@ -79,12 +81,14 @@ export const envelopeOver =
     }
   };
 
+/** @hime5 fumx-studio.studio.mixing.ducking */
 export interface Ducking {
   readonly times: readonly number[];
   readonly hold: number;
   readonly release: number;
 }
 
+/** @hime5 fumx-studio.studio.mixing.duck-shape */
 interface DuckShape {
   readonly lead: number;
   readonly hold: number;

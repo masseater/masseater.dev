@@ -2,7 +2,10 @@ import { Schema } from "effect";
 
 import { KindSchema, PeriodSchema, SortSchema } from "#/config/index.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 nimado.search-change.search-change
+ * @stability experimental
+ */
 export const SearchChange = Schema.Struct({
   sort: Schema.optionalKey(SortSchema),
   period: Schema.optionalKey(PeriodSchema),

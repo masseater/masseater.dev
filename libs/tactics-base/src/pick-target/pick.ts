@@ -2,6 +2,7 @@ import { Array as Arr, Option, pipe } from "effect";
 import { Raycaster } from "three";
 import type { Camera, Object3D, Vector2 } from "three";
 
+/** @hime5 tactics-base.pick.picking */
 export type Picking = Readonly<{ camera: Camera; marks: readonly Object3D[] }>;
 
 /** @hime5 tactics-base.pick.ray */

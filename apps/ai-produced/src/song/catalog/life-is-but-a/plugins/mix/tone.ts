@@ -36,6 +36,7 @@ export const toned =
     }
   };
 
+/** @hime5 ai-produced.life-is-but-a.tone.stem */
 export interface Stem {
   readonly name: string;
   readonly walled: boolean;
@@ -56,6 +57,7 @@ export const stemmed =
     life.tape.value.write(name, bus.left, bus.right);
   };
 
+/** @hime5 ai-produced.life-is-but-a.tone.kept */
 export interface Kept extends Stem {
   readonly level: number;
 }

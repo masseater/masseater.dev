@@ -9,13 +9,25 @@ import { renderUserMd } from "#/owner-profile/index.ts";
 import type { ProfileLine, ProfileSection, ProfileTopic } from "#/owner-profile/index.ts";
 import { TraitTranslator } from "#/trait/index.ts";
 
-export type ProfileOutcome = "unchanged" | "written" | "rejected";
+/** @hime5 watashi-mcp.build-traits.profile-save.profile-run-outcome */
+export const PROFILE_RUN_OUTCOME = {
+  unchanged: "unchanged",
+  written: "written",
+  rejected: "rejected",
+  failed: "failed",
+} as const;
 
+export type ProfileRunOutcome = (typeof PROFILE_RUN_OUTCOME)[keyof typeof PROFILE_RUN_OUTCOME];
+
+export type ProfileOutcome = Exclude<ProfileRunOutcome, typeof PROFILE_RUN_OUTCOME.failed>;
+
+/** @hime5 watashi-mcp.build-traits.profile-save.profile-failure */
 export type ProfileFailure = StorageFailed | UpstreamFailed;
 
 /** @hime5 watashi-mcp.profile-save.server.bullet */
 const BULLET = "- ";
 
+/** @hime5 watashi-mcp.build-traits.profile-save.block */
 type Block = Readonly<{ title: Option.Option<string>; lines: readonly ProfileLine[] }>;
 
 const textsOf = (block: Block): readonly string[] => [

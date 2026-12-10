@@ -15,6 +15,7 @@ const LONG_BEFORE = "2026-01-01T00:00:00.000Z";
 /** @hime5 nimado-collect.versions.test.after */
 const AFTER = "2026-02-02T00:00:00.000Z";
 
+/** @hime5 nimado-collect.versions.test.version */
 type Version = Readonly<{ id: string; createdOn: string }>;
 
 const version = (id: string, createdOn: string): Version => ({

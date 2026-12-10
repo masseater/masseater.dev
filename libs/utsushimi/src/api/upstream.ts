@@ -21,6 +21,7 @@ import {
   SCRIPT_FILES,
 } from "#/config/index.ts";
 
+/** @hime5 utsushimi.upstream.model-layers */
 const ModelLayers = Schema.Struct({ layers: Schema.Array(Schema.Struct({ src: Schema.String })) });
 
 /** @hime5 utsushimi.upstream.model-concurrency */

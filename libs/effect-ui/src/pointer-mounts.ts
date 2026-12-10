@@ -8,7 +8,9 @@ import type { PointerSource, PointerStage } from "@r_masseater/react-ui/pointer"
 import { Effect, Stream } from "effect";
 import { Mount } from "effect/ui";
 
+/** @hime5 effect-ui.pointer-mounts.follow */
 type Follow = (event: PointerSource) => void;
+/** @hime5 effect-ui.pointer-mounts.release */
 type Release = (event: PointerStage) => void;
 
 const listening = (node: HTMLElement, follow: Follow, release: Release): Stream.Stream<never> =>

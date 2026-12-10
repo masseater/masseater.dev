@@ -15,8 +15,10 @@ import {
 } from "#/life-record/index.ts";
 import type { Period, Body, Entry, MetricStats, StatsData } from "#/life-record/index.ts";
 
+/** @hime5 watashi-mcp.record-life.life-digest.digest-input */
 export type DigestInput = Readonly<{ from?: string; to?: string }>;
 
+/** @hime5 watashi-mcp.record-life.life-digest.digest-context */
 type DigestContext = Readonly<{ period: Period; today: string; entries: readonly Entry[] }>;
 
 /** @hime5 watashi-mcp.life-digest.server.default-days */

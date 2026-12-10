@@ -20,6 +20,7 @@ const hashOf = (text: string): string => {
   return hash.toString(HASH.radix);
 };
 
+/** @hime5 utsushimi.keys.model-keys */
 export interface ModelKeys {
   readonly view: string;
   readonly tune: string;

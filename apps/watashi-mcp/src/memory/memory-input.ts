@@ -15,15 +15,18 @@ export const DEFAULT_MEMORY_LIMIT = 20;
 /** @hime5 watashi-mcp.memory-input.max-memory-limit */
 const MAX_MEMORY_LIMIT = 100;
 
+/** @hime5 watashi-mcp.memory.memory-input.project */
 const Project = Schema.NonEmptyString.annotate({
   description: "A repository, a claude.ai project, or assistant",
 });
 
+/** @hime5 watashi-mcp.memory.memory-input.name */
 const Name = Schema.NonEmptyString.annotate({
   description:
     "Short kebab-case, unique in the project. An existing name replaces only the fields you pass",
 });
 
+/** @hime5 watashi-mcp.memory.memory-input.limit */
 const Limit = Schema.Int.check(
   Schema.isBetween({ minimum: MIN_ONE, maximum: MAX_MEMORY_LIMIT }),
 ).annotate({ description: `Default ${DEFAULT_MEMORY_LIMIT}` });
@@ -33,24 +36,29 @@ const Kind = Schema.Literals(MEMORY_KINDS).annotate({
     "finding: a conclusion verified from sources. decision: something settled. context: the Project overview, named project-overview. Default note",
 });
 
+/** @hime5 watashi-mcp.memory.memory-input.tags */
 const Tags = Schema.Array(Schema.NonEmptyString).annotate({
   description: "Two to five lowercase words another Project would search for. Replaces the list",
 });
 
+/** @hime5 watashi-mcp.memory.memory-input.sources */
 const Sources = Schema.Array(MemorySource).annotate({
   description: "Pages you opened. A finding needs at least one",
 });
 
+/** @hime5 watashi-mcp.memory.memory-input.as-of */
 const AsOf = Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/u)).annotate({
   description:
     "YYYY-MM-DD the conclusion was verified or decided. A finding and a decision need it",
 });
 
+/** @hime5 watashi-mcp.memory.memory-input.group */
 const Group = Schema.NonEmptyString.annotate({
   description:
     "Codename of an NDA engagement. Restricts the memo to calls that pass the same group; omit for unrestricted memos",
 });
 
+/** @hime5 watashi-mcp.memory.memory-input.detail */
 const Detail = Schema.Literals(["index", "full"]).annotate({
   description: "index omits content, for browsing. Default full",
 });
@@ -72,10 +80,12 @@ const ReadFilters = {
   detail: Schema.optionalKey(Detail),
 };
 
+/** @hime5 watashi-mcp.memory.memory-input.restore-to */
 const RestoreTo = Schema.Int.check(Schema.isGreaterThanOrEqualTo(MIN_ONE)).annotate({
   description: "Revision number from memory_read",
 });
 
+/** @hime5 watashi-mcp.memory.memory-input.memory-write-input */
 export const MemoryWriteInput = Schema.Struct({
   project: Project,
   name: Name,
@@ -97,6 +107,7 @@ export const MemoryWriteInput = Schema.Struct({
   restoreTo: Schema.optionalKey(RestoreTo),
 });
 
+/** @hime5 watashi-mcp.memory.memory-input.memory-read-input */
 export const MemoryReadInput = Schema.Struct({
   query: Schema.optionalKey(
     Schema.String.annotate({
@@ -111,6 +122,7 @@ export const MemoryReadInput = Schema.Struct({
   limit: Schema.optionalKey(Limit),
 });
 
+/** @hime5 watashi-mcp.memory.memory-input.memory-write-tool-input */
 export const MemoryWriteToolInput = Schema.Struct({
   project: Project,
   name: Name,
@@ -123,6 +135,7 @@ export const MemoryWriteToolInput = Schema.Struct({
   ...MemoryFields,
 });
 
+/** @hime5 watashi-mcp.memory.memory-input.memory-read-tool-input */
 export const MemoryReadToolInput = Schema.Struct({
   query: Schema.optionalKey(
     Schema.String.annotate({
@@ -138,6 +151,7 @@ export const MemoryReadToolInput = Schema.Struct({
 /** @hime5 watashi-mcp.memory-input.revise-target */
 const ReviseTarget = { project: Project, name: Name, group: Schema.optionalKey(Group) };
 
+/** @hime5 watashi-mcp.memory.memory-input.memory-revise-input */
 export const MemoryReviseInput = Schema.Union([
   Schema.Struct({
     ...ReviseTarget,
@@ -158,6 +172,7 @@ export const MemoryReviseInput = Schema.Union([
   }),
 ]);
 
+/** @hime5 watashi-mcp.memory.memory-input.profile-input */
 export const ProfileInput = Schema.Struct({
   scope: Schema.optionalKey(
     Schema.NonEmptyString.annotate({

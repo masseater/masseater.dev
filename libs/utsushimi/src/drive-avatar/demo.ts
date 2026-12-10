@@ -61,6 +61,7 @@ const swayOf = (sway: Sway, seconds: number): number =>
   sway.big * wob(seconds * sway.bigRate, sway.bigSeed) +
   sway.small * wob(seconds * sway.smallRate, sway.smallSeed);
 
+/** @hime5 utsushimi.demo.demo-pose */
 export interface DemoPose {
   readonly yaw: number;
   readonly pitch: number;
@@ -76,11 +77,13 @@ export interface DemoPose {
   readonly voice: Option.Option<Option.Option<Spoken>>;
 }
 
+/** @hime5 utsushimi.demo.demo-stage */
 export interface DemoStage extends Stage {
   readonly saccade: Saccade;
   readonly speaking: boolean;
 }
 
+/** @hime5 utsushimi.demo.accented */
 interface Accented {
   readonly motion: Motion;
   readonly brow: number;

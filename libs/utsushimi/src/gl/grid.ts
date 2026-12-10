@@ -2,6 +2,7 @@ import { ONE, TWO, ZERO } from "#/consts.ts";
 
 import type { MeshData } from "./mesh.ts";
 
+/** @hime5 utsushimi.grid.rect */
 export interface Rect {
   readonly left: number;
   readonly top: number;
@@ -9,10 +10,12 @@ export interface Rect {
   readonly height: number;
 }
 
+/** @hime5 utsushimi.grid.grid-data */
 export interface GridData extends MeshData {
   readonly rest: Float32Array;
 }
 
+/** @hime5 utsushimi.grid.shape */
 interface Shape {
   readonly columns: number;
   readonly rows: number;

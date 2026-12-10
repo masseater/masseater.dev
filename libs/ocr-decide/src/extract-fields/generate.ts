@@ -48,6 +48,7 @@ const askJson = <Codec extends Schema.Codec<unknown, string>>({
     return { output, costUsd };
   });
 
+/** @hime5 ocr-decide.generate.lines-schema */
 const LinesSchema = Schema.fromJsonString(Schema.Struct({ lines: Schema.Array(Schema.String) }));
 
 /** @hime5 ocr-decide.generate.lines-json-schema */
@@ -62,6 +63,7 @@ const LINES_JSON_SCHEMA = {
 const REREAD_PROMPT =
   "帳票の画像から切り出した行を順に渡す。それぞれの行に書かれている文字を、画像のとおりに書き起こして lines に同じ順で入れる。";
 
+/** @hime5 ocr-decide.generate.reread */
 export interface Reread {
   readonly fragments: readonly Fragment[];
   readonly costUsd: number;
@@ -92,6 +94,7 @@ const withRereadLines = (
   );
 };
 
+/** @hime5 ocr-decide.generate.target */
 interface Target {
   readonly fragment: Fragment;
   readonly index: number;
@@ -172,6 +175,7 @@ const extractJsonSchema = (fields: readonly Field[]): object => ({
   additionalProperties: false,
 });
 
+/** @hime5 ocr-decide.generate.extracted-schema */
 const ExtractedSchema = Schema.fromJsonString(
   Schema.Record(Schema.String, Schema.NullOr(Schema.String)),
 );

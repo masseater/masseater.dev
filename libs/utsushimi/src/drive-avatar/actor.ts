@@ -12,6 +12,7 @@ import { Hearing } from "./speech.ts";
 import type { Speech } from "./speech.ts";
 import type { Line } from "./talk.ts";
 
+/** @hime5 utsushimi.actor.stage */
 export interface Stage {
   readonly now: number;
   readonly blinking: boolean;
@@ -56,11 +57,11 @@ const GOAL = {
   sink: "sink",
 } as const;
 
-/** @hime5 utsushimi.actor.goals */
 const GOALS = [GOAL.tilt, GOAL.lean, GOAL.smile, GOAL.eye, GOAL.wink, GOAL.sink] as const;
 
 type Goal = (typeof GOALS)[number];
 
+/** @hime5 utsushimi.drive-avatar.actor.goals */
 type Goals = Record<Goal, number>;
 
 /** @hime5 utsushimi.actor.rest-goals */
@@ -76,6 +77,7 @@ const aims = (cue: Cue): boolean =>
   Predicate.isNotNullish(cue.head) ||
   Predicate.isNotNullish(cue.follow);
 
+/** @hime5 utsushimi.actor.head */
 export interface Head {
   readonly at: readonly [number, number];
   readonly motion: Motion;

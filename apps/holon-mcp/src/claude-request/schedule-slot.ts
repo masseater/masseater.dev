@@ -1,3 +1,4 @@
+/** @hime5 holon-mcp.schedule-slot.queued-slot */
 export type QueuedSlot = Readonly<{
   text: string;
   sender: string;
@@ -6,6 +7,7 @@ export type QueuedSlot = Readonly<{
   slot: number | null;
 }>;
 
+/** @hime5 holon-mcp.schedule-slot.queued-run */
 export type QueuedRun = Readonly<{
   id: number;
   scheduleId: string;
@@ -17,4 +19,5 @@ export type QueuedRun = Readonly<{
   reply: string | null;
 }>;
 
+/** @hime5 holon-mcp.schedule-slot.dispatched */
 export type Dispatched = Readonly<{ queued: number; woken: readonly string[] }>;

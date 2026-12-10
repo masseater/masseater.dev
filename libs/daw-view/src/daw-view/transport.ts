@@ -26,6 +26,7 @@ const TAIL = 0.05;
 /** @hime5 daw-view.transport.start */
 const START = 0;
 
+/** @hime5 daw-view.transport.transport-options */
 export interface TransportOptions {
   readonly sampleRate: number;
   readonly duration: number;
@@ -33,6 +34,7 @@ export interface TransportOptions {
   readonly onLost: () => void;
 }
 
+/** @hime5 daw-view.transport */
 export interface Transport {
   readonly press: () => void;
   readonly seek: (seconds: number) => void;
@@ -45,16 +47,19 @@ export interface Transport {
   readonly close: () => void;
 }
 
+/** @hime5 daw-view.transport.cue */
 interface Cue {
   readonly deck: Deck;
   readonly seconds: number;
 }
 
+/** @hime5 daw-view.transport.bench */
 interface Bench {
   readonly player: Store<Player>;
   readonly onLost: () => void;
 }
 
+/** @hime5 daw-view.transport.started */
 interface Started {
   readonly offset: number;
   readonly startedAt: number;

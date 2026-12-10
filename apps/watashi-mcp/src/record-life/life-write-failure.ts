@@ -5,6 +5,7 @@ import type { StoreFailure } from "#/api/index.ts";
 import type { Database } from "#/db/index.server.ts";
 import { StorageFailed } from "#/db/index.ts";
 
+/** @hime5 watashi-mcp.record-life.life-write-failure.place */
 export type Place = Readonly<{ index: number; written: readonly string[] }>;
 
 const writtenNote = (written: readonly string[]): string =>

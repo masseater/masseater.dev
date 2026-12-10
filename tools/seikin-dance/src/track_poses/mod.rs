@@ -262,7 +262,7 @@ mod tests {
 
     const SAMPLED: usize = 30;
     const DANCE: &str = "../../apps/portfolio/public/seikin-techniques/dance.mp4";
-    const TRACK: &str = "../../apps/portfolio/src/shared/dance-stage/model/generated/track.json";
+    const TRACK: &str = "../../apps/portfolio/src/dance-stage/generated/track.json";
 
     fn pane(left: usize, format: &str) -> Vec<u8> {
         let crop = format!("crop={WIDTH}:{HEIGHT}:{left}:0");

@@ -13,6 +13,7 @@ const ONE_JOIN = 1;
 const DESCRIPTION =
   "Return short-lived credentials to SSH into the owner's Windows PC over the tailnet.";
 
+/** @hime5 sundries.broker-credentials.tailnet-tools.tailnet-input */
 const TailnetInput = Schema.Struct({
   publicKey: Schema.String.annotate({
     description:
@@ -35,6 +36,7 @@ const OUTPUT_SCHEMA = toolSchemaOf(
   }),
 );
 
+/** @hime5 sundries.broker-credentials.tailnet-tools.tailnet */
 export type Tailnet = Readonly<{ join: (publicKey: string) => Promise<JoinedTailnet> }>;
 
 const join =

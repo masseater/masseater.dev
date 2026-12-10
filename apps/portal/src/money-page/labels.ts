@@ -2,6 +2,7 @@ import { Array as Arr, Option, pipe } from "effect";
 
 import type { SettingsValue } from "#/money/index.ts";
 
+/** @hime5 portal.money-page.labels.labeled */
 type Labeled = Readonly<{ id: string; label: string }>;
 
 const labelIn =

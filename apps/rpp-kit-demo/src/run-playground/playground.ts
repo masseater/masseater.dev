@@ -11,9 +11,13 @@ import { executor } from "./execution.ts";
 import type { Report } from "./output.ts";
 import { rppPane, songOf } from "./rpp-pane.ts";
 
+/** @hime5 rpp-kit-demo.playground.panes */
 export type Panes = Readonly<{ rpp: HTMLElement; generated: HTMLElement; main: HTMLElement }>;
 
-/** @stability experimental */
+/**
+ * @hime5 rpp-kit-demo.playground.session
+ * @stability experimental
+ */
 export type Session = Readonly<{ panes: Panes; report: Report }>;
 
 const codeOf = (mapped: Mapped): string =>

@@ -12,6 +12,7 @@ const SEPARATOR = ",";
 
 export type Kind = (typeof KINDS)[number];
 
+/** @hime5 repositories.credential-kinds.issued */
 export type Issued = Readonly<Record<string, string | Readonly<Record<string, string>>>>;
 
 export type Issuance<Failure, Context> = Readonly<{

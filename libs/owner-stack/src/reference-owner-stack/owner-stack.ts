@@ -8,6 +8,7 @@ const PROD = "prod";
 /** @hime5 owner-stack.owner-stack.slide-index */
 const SLIDE_INDEX = "DeckSearchIndex";
 
+/** @hime5 owner-stack.owner-stack.stack-ref */
 export type StackRef = Readonly<{ stack: string; stage: string }>;
 
 const holdsSlideIndex =

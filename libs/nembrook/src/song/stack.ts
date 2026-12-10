@@ -29,6 +29,7 @@ const WEIGHT = { clash: -1.5, chords: 3, shift: 0.03 } as const;
 /** @hime5 nembrook.stack.shifts */
 export const SHIFTS: Arr.NonEmptyReadonlyArray<number> = Arr.range(SHIFT.lowest, SHIFT.highest);
 
+/** @hime5 nembrook.song.stack.stack-span */
 export interface StackSpan {
   readonly host: Song;
   readonly hostBeat: number;
@@ -38,6 +39,7 @@ export interface StackSpan {
   readonly beats: number;
 }
 
+/** @hime5 nembrook.song.stack.melody-fit */
 export interface MelodyFit {
   readonly overlap: number;
   readonly consonant: number;
@@ -46,6 +48,7 @@ export interface MelodyFit {
   readonly guestClash: number;
 }
 
+/** @hime5 nembrook.song.stack.chord-fit */
 export interface ChordFit {
   readonly chordBeats: number;
   readonly sameChords: number;
@@ -170,6 +173,7 @@ export const sameChordShare = (fit: ChordFit): number =>
 export const consonance = (fit: MelodyFit): number =>
   ratio({ part: fit.consonant, whole: fit.overlap });
 
+/** @hime5 nembrook.song.stack.shifted-fit */
 export interface ShiftedFit {
   readonly shift: number;
   readonly fit: StackFit;

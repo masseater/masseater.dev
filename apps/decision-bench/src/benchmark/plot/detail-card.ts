@@ -2,10 +2,13 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 decision-bench.detail-card.detail-row */
 export type DetailRow = Readonly<{ name: string; value: string }>;
 
+/** @hime5 decision-bench.detail-card.detail */
 export type Detail = Readonly<{ title: string; rows: readonly DetailRow[] }>;
 
+/** @hime5 decision-bench.detail-card.card-side */
 export type CardSide = Readonly<{ horizontal: "left" | "right"; vertical: "top" | "bottom" }>;
 
 /** @hime5 decision-bench.detail-card.half */

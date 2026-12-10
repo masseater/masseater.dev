@@ -54,7 +54,10 @@ const midiCaption = (from: number): string =>
     onTrue: () => `小節 ${from + NEXT} から MIDI で聴く`,
   });
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.timeline.ui.toolbar.tools
+ */
 export type Tools = Pick<Board, "html" | "model" | "playback"> &
   Readonly<{ songs: readonly Song[] }>;
 

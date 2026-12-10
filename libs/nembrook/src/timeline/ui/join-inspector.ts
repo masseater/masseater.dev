@@ -36,8 +36,10 @@ const COPY = {
   ask: "Claude に試作を頼む",
 } as const;
 
+/** @hime5 nembrook.timeline.ui.join-inspector.part */
 type Part = HtmlElement<TimelineMessage, "div">;
 
+/** @hime5 nembrook.timeline.ui.join-inspector.side */
 interface Side {
   readonly label: string;
   readonly song: Song;

@@ -15,7 +15,10 @@ import { JoinTable, StackTable } from "./tables.ts";
 /** @hime5 nembrook.screen.more */
 const MORE = `次の ${PAGE} 件を表示`;
 
-/** @stability experimental */
+/**
+ * @stability experimental
+ * @hime5 nembrook.explore.screen
+ */
 export interface Screen {
   readonly listing: Listing;
   readonly model: ExploreModel;
@@ -24,6 +27,7 @@ export interface Screen {
   readonly songs: readonly Song[];
 }
 
+/** @hime5 nembrook.explore.screen.found */
 interface Found {
   readonly table: HtmlElement<ExploreMessage, "div">;
   readonly more: boolean;

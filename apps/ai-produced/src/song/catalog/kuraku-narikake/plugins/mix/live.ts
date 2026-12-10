@@ -17,6 +17,7 @@ const worklet = workletIn(
   }),
 );
 
+/** @hime5 ai-produced.kuraku-narikake.live.finish */
 export interface Finish {
   readonly out: MasterOut;
   readonly drums: readonly boolean[];

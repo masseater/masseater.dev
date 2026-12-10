@@ -35,6 +35,7 @@ const HIT_TRACK = { base: 12, perRow: 2.6, least: 24, most: 68 } as const;
 /** @hime5 daw-view.tracks.ruler-height */
 export const RULER_HEIGHT = 46;
 
+/** @hime5 daw-view.song.tracks.track */
 export interface Track extends TrackStyle {
   readonly events: readonly NoteEvent[];
   readonly longest: number;
@@ -50,12 +51,14 @@ export interface Track extends TrackStyle {
   readonly audible: boolean;
 }
 
+/** @hime5 daw-view.song.tracks.lane */
 export interface Lane {
   readonly automation: Automation;
   readonly top: number;
   readonly height: number;
 }
 
+/** @hime5 daw-view.song.tracks.session */
 export interface Session {
   readonly tracks: readonly Track[];
   readonly lanes: readonly Lane[];
@@ -232,6 +235,7 @@ export const firstFrom =
     return low;
   };
 
+/** @hime5 daw-view.song.tracks.window */
 export interface Window {
   readonly from: number;
   readonly to: number;

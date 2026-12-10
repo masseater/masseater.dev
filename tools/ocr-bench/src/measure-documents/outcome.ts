@@ -26,6 +26,7 @@ export const labelOf = (model: string): string =>
     Option.match({ onNone: () => GENERATOR_LABEL, onSome: ({ label }) => label }),
   );
 
+/** @hime5 ocr-bench.outcome.outcome */
 export interface Outcome {
   readonly id: string;
   readonly method: Method;
@@ -36,8 +37,10 @@ export interface Outcome {
   readonly extraction: Attempt<Extraction>;
 }
 
+/** @hime5 ocr-bench.outcome.reread */
 type Reread = Readonly<{ fragments: readonly Fragment[]; costUsd: number }>;
 
+/** @hime5 ocr-bench.outcome.prepared */
 interface Prepared {
   readonly id: string;
   readonly ocr: Timed<readonly Fragment[]>;

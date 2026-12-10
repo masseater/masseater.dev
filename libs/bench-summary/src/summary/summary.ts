@@ -1,12 +1,24 @@
 import { Schema } from "effect";
 
 /** @hime5 bench-summary.summary.task-ids */
-export const TASK_IDS = ["jnli", "rules"] as const;
+export const TaskIdSchema = Schema.Enum({
+  jnli: "jnli",
+  rules: "rules",
+} as const);
 
-const TaskIdSchema = Schema.Literals(TASK_IDS);
+/** @hime5 bench-summary.summary.task-format-schema */
+const TaskFormatSchema = Schema.Enum({
+  choice: "choice",
+  noul: "noul",
+  score: "score",
+} as const);
 
-const ChoiceViaSchema = Schema.Literals(["choice", "noul"]);
+const ChoiceViaSchema = Schema.Literals([
+  TaskFormatSchema.enums.choice,
+  TaskFormatSchema.enums.noul,
+]);
 
+/** @hime5 bench-summary.summary.label-stats-schema */
 export const LabelStatsSchema = Schema.Struct({
   task: TaskIdSchema,
   items: Schema.Finite,
@@ -16,12 +28,14 @@ export const LabelStatsSchema = Schema.Struct({
   opusSampled: Schema.optionalKey(Schema.Finite),
 });
 
+/** @hime5 bench-summary.summary.calibration-bin-schema */
 const CalibrationBinSchema = Schema.Struct({
   meanPredicted: Schema.Finite,
   observedFrequency: Schema.Finite,
   count: Schema.Finite,
 });
 
+/** @hime5 bench-summary.summary.calibration-schema */
 const CalibrationSchema = Schema.Union([
   Schema.Struct({
     status: Schema.Literal("measured"),
@@ -33,8 +47,10 @@ const CalibrationSchema = Schema.Union([
   Schema.Struct({ status: Schema.Literal("unavailable") }),
 ]);
 
+/** @hime5 bench-summary.summary.interval-schema */
 const IntervalSchema = Schema.Struct({ lower: Schema.Finite, upper: Schema.Finite });
 
+/** @hime5 bench-summary.summary.pairs-schema */
 const PairsSchema = Schema.Union([
   Schema.Struct({
     status: Schema.Literal("measured"),
@@ -45,6 +61,7 @@ const PairsSchema = Schema.Union([
   Schema.Struct({ status: Schema.Literal("unavailable") }),
 ]);
 
+/** @hime5 bench-summary.summary.metric-schema */
 const MetricSchema = Schema.Struct({
   total: Schema.Finite,
   failed: Schema.Finite,
@@ -58,11 +75,12 @@ const MetricSchema = Schema.Struct({
   pairs: PairsSchema,
 });
 
+/** @hime5 bench-summary.summary.task-result-schema */
 const TaskResultSchema = Schema.Struct({
   task: TaskIdSchema,
   label: Schema.String,
   metric: Schema.Literals(["macro-f1", "balanced-accuracy", "normalized-mae"]),
-  format: Schema.Literals(["choice", "noul", "score"]),
+  format: TaskFormatSchema,
   support: Schema.Literals(["supported", "unsupported"]),
   test: MetricSchema,
   hard: MetricSchema,
@@ -71,6 +89,7 @@ const TaskResultSchema = Schema.Struct({
   costUsd: Schema.Finite,
 });
 
+/** @hime5 bench-summary.summary.model-result-schema */
 const ModelResultSchema = Schema.Struct({
   provider: Schema.Literals(["openrouter"]),
   model: Schema.String,
@@ -81,6 +100,7 @@ const ModelResultSchema = Schema.Struct({
   tasks: Schema.Array(TaskResultSchema),
 });
 
+/** @hime5 bench-summary.summary.summary-schema */
 export const SummarySchema = Schema.Struct({
   generatedAt: Schema.String,
   models: Schema.Array(ModelResultSchema),
@@ -98,4 +118,4 @@ export const isSplitChoice = ({
   format,
   choiceVia,
 }: Readonly<{ format: TaskResult["format"]; choiceVia: ChoiceVia }>): boolean =>
-  format === "choice" && choiceVia === "noul";
+  format === TaskFormatSchema.enums.choice && choiceVia === TaskFormatSchema.enums.noul;

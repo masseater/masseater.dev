@@ -1,10 +1,20 @@
 import { Schema } from "effect";
 import { UiSchema } from "effect/ui";
 
-/** @stability experimental */
-export const ViewerStatus = Schema.Literals(["empty", "loading", "ready"]);
+/**
+ * @hime5 mosaic.mosaic-message.viewer-status
+ * @stability experimental
+ */
+export const ViewerStatus = Schema.Enum({
+  empty: "empty",
+  loading: "loading",
+  ready: "ready",
+} as const);
 
-/** @stability experimental */
+/**
+ * @hime5 mosaic.mosaic-message.mosaic-message
+ * @stability experimental
+ */
 export const MosaicMessage = UiSchema.TaggedEnum({
   GotSeed: { seed: Schema.Int },
   Viewed: {

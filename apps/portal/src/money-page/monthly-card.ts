@@ -3,7 +3,7 @@ import { nice, ticks } from "d3-array";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { MonthBars, SIGNED_YEN, hasMovement, monthLines } from "#/money/index.ts";
+import { MONEY_LABELS, MonthBars, SIGNED_YEN, hasMovement, monthLines } from "#/money/index.ts";
 import type { MonthTotalValue } from "#/money/index.ts";
 import { ChartLegend, ColumnNotes, Section } from "#/ui/index.ts";
 import type { ColumnNote, LegendItem } from "#/ui/index.ts";
@@ -14,16 +14,13 @@ import { MonthlyTable } from "./monthly-table.ts";
 const TEXT = {
   title: "毎月の収支推移",
   empty: "この期間の取引はありません",
-  income: "収入",
-  expense: "支出",
-  balance: "収支",
 } as const;
 
 /** @hime5 portal.monthly-card.legend */
 const LEGEND: readonly LegendItem[] = [
-  { label: TEXT.income, swatch: "bg-income size-3 rounded-xs" },
-  { label: TEXT.expense, swatch: "bg-expense size-3 rounded-xs" },
-  { label: TEXT.balance, swatch: "bg-balance-line h-0.5 w-4" },
+  { label: MONEY_LABELS.income, swatch: "bg-income size-3 rounded-xs" },
+  { label: MONEY_LABELS.expense, swatch: "bg-expense size-3 rounded-xs" },
+  { label: MONEY_LABELS.balance, swatch: "bg-balance-line h-0.5 w-4" },
 ];
 
 /** @hime5 portal.monthly-card.width */
@@ -65,6 +62,7 @@ const MIN_COLUMNS = 1;
 /** @hime5 portal.monthly-card.man */
 const MAN = 10_000;
 
+/** @hime5 portal.money-page.monthly-card.scale */
 type Scale = (value: number) => number;
 
 const shortYen = (amount: number): string => {
@@ -95,7 +93,7 @@ const domainOf = (rows: readonly MonthTotalValue[]): readonly [number, number] =
 
 const noteOf = (row: MonthTotalValue): readonly string[] => [
   ...monthLines(row),
-  `${TEXT.balance} ${SIGNED_YEN.format(row.balance)}`,
+  `${MONEY_LABELS.balance} ${SIGNED_YEN.format(row.balance)}`,
 ];
 
 const gridStroke = (tick: number): string => {
@@ -105,6 +103,7 @@ const gridStroke = (tick: number): string => {
   return "var(--border)";
 };
 
+/** @hime5 portal.money-page.monthly-card.frame */
 type Frame = Readonly<{
   domain: readonly [number, number];
   y: Scale;

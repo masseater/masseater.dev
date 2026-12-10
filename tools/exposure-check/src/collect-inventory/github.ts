@@ -3,7 +3,10 @@ import { Array as Arr, Effect, Stream, pipe } from "effect";
 
 import type { Repository } from "#/exposure/index.ts";
 
-/** @hime5 exposure-check.github.repositories @internal */
+/**
+ * @hime5 exposure-check.github.repositories
+ * @internal
+ */
 export const repositories = Stream.runCollect(listReposAccessibleToInstallation.items({})).pipe(
   Effect.map((items) =>
     pipe(

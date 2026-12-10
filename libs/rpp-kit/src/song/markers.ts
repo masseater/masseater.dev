@@ -5,6 +5,7 @@ import type { MarkerOutline } from "./outline.ts";
 import type { Chunk, Line } from "./parse.ts";
 import type { Marker, Region, Section } from "./types.ts";
 
+/** @hime5 rpp-kit.markers.timeline */
 export type Timeline = Readonly<{ markers: readonly MarkerOutline[]; regions: readonly Region[] }>;
 
 /** @hime5 rpp-kit.markers.region-flag */
@@ -63,6 +64,7 @@ export const timelineOf = (root: Chunk): Timeline => {
 
 export const named = ({ marker }: MarkerOutline): boolean => Str.isNonEmpty(marker.name);
 
+/** @hime5 rpp-kit.markers.sectioning */
 export type Sectioning = Readonly<{ timeline: Timeline; length: number }>;
 
 const markerSections = (markers: readonly MarkerOutline[], length: number): readonly Section[] => {

@@ -6,8 +6,10 @@ import { playground } from "#/config/index.ts";
 import { LineSchema } from "./output.ts";
 import type { Line } from "./output.ts";
 
+/** @hime5 rpp-kit-demo.runner.script */
 export type Script = Readonly<{ code: string; song: string }>;
 
+/** @hime5 rpp-kit-demo.runner.lines */
 const Lines = Schema.Array(LineSchema);
 
 /** @hime5 rpp-kit-demo.runner.timeout */

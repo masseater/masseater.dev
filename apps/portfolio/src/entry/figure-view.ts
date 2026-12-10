@@ -5,7 +5,10 @@ import type { FigureName } from "#/entry/figure.ts";
 
 import { CascadeFailure } from "./cascade-figure.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 portfolio.entry.figure-view.figure-props
+ * @stability experimental
+ */
 export type FigureProps = Readonly<{ name: FigureName; caption: string }>;
 
 /** @stability experimental */

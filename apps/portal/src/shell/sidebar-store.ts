@@ -24,8 +24,10 @@ const CLICK_SLOP = 3;
 /** @hime5 portal.sidebar-store.primary */
 const PRIMARY = 0;
 
+/** @hime5 portal.shell.sidebar-store.sidebar-layout */
 export type SidebarLayout = Readonly<{ open: boolean; width: number }>;
 
+/** @hime5 portal.shell.sidebar-store.rail-release */
 export type RailRelease = Readonly<{ moved: boolean; width: number }>;
 
 const taggedError = Schema.TaggedError;
@@ -72,7 +74,10 @@ export const ApplySidebarWidth = Mount.make(
     ).pipe(Effect.as(Component.noop)),
 );
 
-/** @hime5 portal.sidebar-store.save-sidebar @stability experimental */
+/**
+ * @hime5 portal.sidebar-store.save-sidebar
+ * @stability experimental
+ */
 export const SaveSidebar = Command.make(
   "SaveSidebar",
   { args: { open: Schema.Boolean, width: Schema.Finite } },
@@ -95,6 +100,7 @@ const sidebarWidthNow = (rail: HTMLElement): number =>
 
 const expanded = (rail: HTMLElement): boolean => rail.closest('[data-state="expanded"]') !== null;
 
+/** @hime5 portal.shell.sidebar-store.handlers */
 type Handlers = Readonly<{
   move: (event: PointerEvent) => void;
   release: (event: PointerEvent) => void;

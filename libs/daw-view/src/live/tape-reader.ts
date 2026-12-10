@@ -23,10 +23,12 @@ const STEP = 1;
 /** @hime5 daw-view.tape-reader.nothing */
 const NOTHING: readonly TrackBlock[] = [];
 
+/** @hime5 daw-view.live.tape-reader */
 export interface TapeReader extends TapeSource {
   readonly ready: (frame: number) => boolean;
 }
 
+/** @hime5 daw-view.live.tape-reader.tape-layout */
 export interface TapeLayout {
   readonly link: Link;
   readonly frames: number;
@@ -40,11 +42,13 @@ const near =
   (index: number): boolean =>
     Num.between(index, { minimum: center - BEHIND, maximum: center + AHEAD });
 
+/** @hime5 daw-view.live.tape-reader.marks */
 interface Marks {
   readonly at: number;
   readonly pin: number;
 }
 
+/** @hime5 daw-view.live.tape-reader.holding */
 interface Holding {
   readonly keep: (marks: Marks, center: number) => void;
   readonly heldAt: (index: number) => Option.Option<readonly TrackBlock[]>;

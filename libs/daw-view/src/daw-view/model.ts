@@ -23,11 +23,13 @@ const DEFAULT_SCALE = 12;
 /** @hime5 daw-view.model.default-bars */
 const DEFAULT_BARS = 4;
 
+/** @hime5 daw-view.model.phase */
 export type Phase =
   | { readonly status: "loading"; readonly label: string; readonly share: number }
   | { readonly status: "ready"; readonly seconds: number }
   | { readonly status: "failed"; readonly message: string };
 
+/** @hime5 daw-view.model.metrics */
 export interface Metrics {
   readonly ratio: number;
   readonly heads: number;
@@ -35,6 +37,7 @@ export interface Metrics {
   readonly roll: Size;
 }
 
+/** @hime5 daw-view.model */
 export interface Model {
   readonly session: Session;
   readonly mixing: Mixing;

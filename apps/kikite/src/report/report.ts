@@ -1,11 +1,13 @@
 import { Array as Arr, Number as Num, Option, Order, pipe } from "effect";
 
+import { QuestionRating } from "#/api/index.ts";
 import { STRATEGY_IDS } from "#/config/index.ts";
 import type { StrategyId } from "#/config/index.ts";
 import type { Entry, Progress } from "#/interview/index.ts";
 
 type QuestionEntry = Extract<Entry, { kind: "question" }>;
 
+/** @hime5 kikite.report.strategy-row */
 export type StrategyRow = Readonly<{
   strategy: StrategyId;
   asked: number;
@@ -13,10 +15,13 @@ export type StrategyRow = Readonly<{
   off: number;
 }>;
 
+/** @hime5 kikite.report.wait */
 export type Wait = Readonly<{ medianMs: number; maxMs: number }>;
 
+/** @hime5 kikite.report.change */
 export type Change = Readonly<{ open: readonly [number, number]; next: readonly [number, number] }>;
 
+/** @hime5 kikite.report.report */
 export type Report = Readonly<{
   rows: readonly StrategyRow[];
   wait: Option.Option<Wait>;
@@ -24,7 +29,10 @@ export type Report = Readonly<{
   change: Option.Option<Change>;
 }>;
 
-/** @internal */
+/**
+ * @hime5 kikite.report.sources
+ * @internal
+ */
 export type Sources = Readonly<{
   entries: readonly Entry[];
   progress: readonly Progress[];
@@ -57,8 +65,10 @@ const rowOf =
     return {
       strategy,
       asked: mine.length,
-      good: countOf((question: QuestionEntry) => question.rating === "good")(mine),
-      off: countOf((question: QuestionEntry) => question.rating === "off")(mine),
+      good: countOf((question: QuestionEntry) => question.rating === QuestionRating.enums.good)(
+        mine,
+      ),
+      off: countOf((question: QuestionEntry) => question.rating === QuestionRating.enums.off)(mine),
     };
   };
 

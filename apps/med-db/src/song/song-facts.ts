@@ -1,7 +1,9 @@
 import { Array as Arr, Option, Record as Rec, String as Str, pipe } from "effect";
 
+/** @hime5 med-db.song-facts.fact */
 export type Fact = Readonly<{ name: string; value: string }>;
 
+/** @hime5 med-db.song-facts.song-source */
 export type SongSource = Readonly<{
   note: Option.Option<string>;
   artist: Option.Option<string>;

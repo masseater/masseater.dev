@@ -11,6 +11,7 @@ const LEDGER_PATH = "/exposure/ledger";
 /** @hime5 repositories.exposure.report-path */
 const REPORT_PATH = "/exposure/report";
 
+/** @hime5 repositories.exposure.exposure-route */
 export type ExposureRoute = Readonly<{ request: Request; env: QueuedEnv }>;
 
 const authorized = (

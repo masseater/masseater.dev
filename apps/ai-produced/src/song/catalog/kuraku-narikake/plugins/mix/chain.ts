@@ -49,6 +49,7 @@ const boostOf =
       };
     });
 
+/** @hime5 ai-produced.kuraku-narikake.chain.source-op */
 type SourceOp = "flush" | "gather" | "empty" | "stereo";
 
 const sources = ({ kuraku, track, buses }: Rig): Pick<Handlers, SourceOp> => ({

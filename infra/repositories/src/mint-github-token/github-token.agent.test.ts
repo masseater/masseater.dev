@@ -109,6 +109,7 @@ const installation = {
   app_slug: "masseater-manager",
 };
 
+/** @hime5 repositories.github-token.agent.test.token-request-body */
 const TokenRequestBody = Schema.Struct({
   permissions: Schema.Record(Schema.String, Schema.String),
   repositories: Schema.String.pipe(Schema.Array, Schema.optionalKey),

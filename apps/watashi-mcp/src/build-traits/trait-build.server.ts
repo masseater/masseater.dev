@@ -12,6 +12,7 @@ import { askAbout } from "./trait-ask.server.ts";
 import { settle } from "./trait-settle.server.ts";
 import { collectSources } from "./trait-sources.server.ts";
 
+/** @hime5 watashi-mcp.build-traits.trait-build.step-outcome */
 export type StepOutcome =
   | Readonly<{ status: "idle" }>
   | Readonly<{
@@ -25,8 +26,10 @@ export type StepOutcome =
       retracted: number;
     }>;
 
+/** @hime5 watashi-mcp.build-traits.trait-build.step-failure */
 export type StepFailure = StorageFailed | UpstreamFailed | AnalystFailed;
 
+/** @hime5 watashi-mcp.build-traits.trait-build.step-services */
 export type StepServices = Database | Embedder | ConversationObjects;
 
 /** @hime5 watashi-mcp.trait-build.server.actor */

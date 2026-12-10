@@ -13,6 +13,7 @@ const BLOCK_FILE = 2;
 /** @hime5 mosaic.files.missing */
 const MISSING = "";
 
+/** @hime5 mosaic.files.visit */
 export interface Visit {
   readonly slug: string;
   readonly mosaic: Mosaic;
@@ -41,6 +42,7 @@ export const variantFile =
   (variant: number, file: string): string =>
     `${variantBase({ ...visit, variant })}/${file}`;
 
+/** @hime5 mosaic.files.tile-crop */
 export interface TileCrop {
   readonly url: string;
   readonly left: number;

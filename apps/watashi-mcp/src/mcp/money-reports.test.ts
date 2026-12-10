@@ -15,12 +15,14 @@ beforeEach(() => Effect.runPromise(resetDatabase));
 
 type Link = typeof LinkSchema.Type;
 
+/** @hime5 watashi-mcp.mcp.money-reports.test.link-schema */
 const LinkSchema = Schema.Struct({
   source: Schema.String,
   target: Schema.String,
   value: Schema.Finite,
 });
 
+/** @hime5 watashi-mcp.mcp.money-reports.test.flow-schema */
 const FlowSchema = Schema.Struct({
   nodes: Schema.Array(Schema.Struct({ id: Schema.String, label: Schema.String })),
   links: Schema.Array(LinkSchema),
@@ -28,6 +30,7 @@ const FlowSchema = Schema.Struct({
   expense: Schema.Finite,
 });
 
+/** @hime5 watashi-mcp.mcp.money-reports.test.months-schema */
 const MonthsSchema = Schema.Array(
   Schema.Struct({
     month: Schema.String,
@@ -37,6 +40,7 @@ const MonthsSchema = Schema.Array(
   }),
 );
 
+/** @hime5 watashi-mcp.mcp.money-reports.test.sheet-schema */
 const SheetSchema = Schema.Struct({
   left: Schema.Struct({
     currentAssets: Schema.Finite,

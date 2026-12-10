@@ -3,7 +3,7 @@ import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { RECENT_MONTHS } from "#/home/recent-months.ts";
-import { MonthBars, hasMovement, monthLines } from "#/money/index.ts";
+import { MONEY_LABELS, MonthBars, hasMovement, monthLines } from "#/money/index.ts";
 import type { MonthTotalValue } from "#/money/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import { Card, ChartLegend, ColumnNotes } from "#/ui/index.ts";
@@ -17,14 +17,12 @@ const TEXT = {
   recent: "直近 6 か月",
   openMoney: "お金を開く",
   noMoney: "直近 6 か月の取引はありません",
-  income: "収入",
-  expense: "支出",
 } as const;
 
 /** @hime5 portal.money-mini-card.legend */
 const LEGEND: readonly LegendItem[] = [
-  { label: TEXT.income, swatch: "bg-income size-3 rounded-xs" },
-  { label: TEXT.expense, swatch: "bg-expense size-3 rounded-xs" },
+  { label: MONEY_LABELS.income, swatch: "bg-income size-3 rounded-xs" },
+  { label: MONEY_LABELS.expense, swatch: "bg-expense size-3 rounded-xs" },
 ];
 
 /** @hime5 portal.money-mini-card.chart */

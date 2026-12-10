@@ -38,6 +38,7 @@ const CLASS = {
   entry: "inline-flex items-center gap-[5px]",
 } as const;
 
+/** @hime5 daw-view.heads.chrome */
 export interface Chrome {
   readonly session: Session;
   readonly mixing: Mixing;

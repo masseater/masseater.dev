@@ -11,6 +11,7 @@ import { StoreFailed, storeFailed } from "#/store-failed.ts";
 
 export type Entry = typeof entries.$inferSelect;
 
+/** @hime5 task-cache.entries.incoming */
 export interface Incoming {
   readonly namespace: string;
   readonly key: string;
@@ -19,6 +20,7 @@ export interface Incoming {
   readonly createdAt: number;
 }
 
+/** @hime5 task-cache.entries.blob */
 export interface Blob {
   readonly body: ReadableStream;
   readonly length: number;
@@ -73,6 +75,7 @@ export const newest = Effect.fn("entries.newest")(function* newest(namespace: st
   );
 });
 
+/** @hime5 task-cache.entries.blob-ref */
 export type BlobRef = Readonly<{ id: number; key: string }>;
 
 export const entryOf = Effect.fn("entries.entryOf")(function* entryOf(

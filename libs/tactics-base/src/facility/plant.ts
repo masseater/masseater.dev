@@ -10,6 +10,7 @@ import { createRig } from "#/unit/index.ts";
 
 export type FacilityKind = keyof typeof facilities;
 
+/** @hime5 tactics-base.plant.part */
 type Part = Readonly<{
   name: string;
   at: readonly number[];
@@ -18,6 +19,7 @@ type Part = Readonly<{
   parts: readonly Part[];
 }>;
 
+/** @hime5 tactics-base.plant.plant */
 export type Plant = Readonly<{
   kind: FacilityKind;
   group: Group;

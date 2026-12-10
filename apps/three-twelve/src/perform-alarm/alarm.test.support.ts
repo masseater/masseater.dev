@@ -10,6 +10,7 @@ import type { PlayerContainer } from "./run-player.ts";
 
 type PlayerProcess = Awaited<ReturnType<PlayerContainer["exec"]>>;
 
+/** @hime5 three-twelve.alarm.test.support.scene */
 export type Scene = Readonly<{
   stage: Readonly<{ storage: PlayerStorage; container: PlayerContainer }>;
   plays: () => number;

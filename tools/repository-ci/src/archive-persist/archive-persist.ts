@@ -18,7 +18,10 @@ const locations = Effect.gen(function* locations() {
   return { persist: path.join(base, PERSIST), archive: path.join(base, ARCHIVE) };
 });
 
-/** @hime5 repository-ci.archive-persist.pack-persist @internal */
+/**
+ * @hime5 repository-ci.archive-persist.pack-persist
+ * @internal
+ */
 export const packPersist = Effect.gen(function* packPersist() {
   const fileSystem = yield* FileSystem.FileSystem;
   const { persist, archive } = yield* locations;
@@ -27,7 +30,10 @@ export const packPersist = Effect.gen(function* packPersist() {
   }
 });
 
-/** @hime5 repository-ci.archive-persist.unpack-persist @internal */
+/**
+ * @hime5 repository-ci.archive-persist.unpack-persist
+ * @internal
+ */
 export const unpackPersist = Effect.gen(function* unpackPersist() {
   const fileSystem = yield* FileSystem.FileSystem;
   const { persist, archive } = yield* locations;

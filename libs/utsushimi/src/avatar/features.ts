@@ -1,6 +1,7 @@
 import { Array as Arr, Option, pipe } from "effect";
 
 import {
+  EYE_SIDE,
   Eye,
   EyeSides,
   FaceGroups,
@@ -11,6 +12,7 @@ import {
 } from "#/rig/index.ts";
 import type { AvatarSpec, EyeSide, Group, Head, Layer, ShapeMod } from "#/rig/index.ts";
 
+/** @hime5 utsushimi.features.face-features */
 export interface FaceFeatures {
   readonly eyes: Readonly<Record<EyeSide, Eye>>;
   readonly brows: Readonly<Record<EyeSide, Group>>;
@@ -19,6 +21,7 @@ export interface FaceFeatures {
   readonly keyMouth: KeyMouth;
 }
 
+/** @hime5 utsushimi.features.feature-source */
 export interface FeatureSource {
   readonly head: Head;
   readonly spec: AvatarSpec;
@@ -30,14 +33,14 @@ export interface FeatureSource {
 const NO_SHARP = 0;
 
 const curveOf = (spec: AvatarSpec, side: EyeSide): AvatarSpec["curves"]["eyeR"] => {
-  if (side === "R") {
+  if (side === EYE_SIDE.right) {
     return spec.curves.eyeR;
   }
   return spec.curves.eyeL;
 };
 
 const browOf = (spec: AvatarSpec, side: EyeSide): AvatarSpec["curves"]["browR"] => {
-  if (side === "R") {
+  if (side === EYE_SIDE.right) {
     return spec.curves.browR;
   }
   return spec.curves.browL;

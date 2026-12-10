@@ -1,5 +1,7 @@
+/** @hime5 portfolio.project.projects.project-link */
 export type ProjectLink = Readonly<{ label: string; href: string }>;
 
+/** @hime5 portfolio.project.projects.blog-ref */
 export type BlogRef = Readonly<{ category: "slog"; slug: string }>;
 
 /** @hime5 portfolio.projects.project-tags */
@@ -7,6 +9,7 @@ const projectTags = ["site", "package", "plugin", "app", "mcp", "skill"] as cons
 
 export type ProjectTag = (typeof projectTags)[number];
 
+/** @hime5 portfolio.project.projects.project */
 export type Project = Readonly<{
   name: string;
   tags: readonly ProjectTag[];

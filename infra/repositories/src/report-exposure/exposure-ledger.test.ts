@@ -41,6 +41,7 @@ const ONCE = 1;
 /** @hime5 repositories.exposure-ledger.test.twice */
 const TWICE = 2;
 
+/** @hime5 repositories.exposure-ledger.test.queue */
 type Queue = Readonly<{ env: QueuedEnv; sent: Ref.Ref<readonly ClaudeRequest[]> }>;
 
 /** @hime5 repositories.exposure-ledger.test.with-queue */

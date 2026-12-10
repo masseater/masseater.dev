@@ -29,6 +29,7 @@ const SILENT = 0;
 /** @hime5 ai-produced.shared.duck */
 const DUCK = { kicks: { hold: 0.03, release: 0.12 }, hits: { hold: 0.02, release: 0.14 } } as const;
 
+/** @hime5 ai-produced.kuraku-narikake.shared.shape */
 export interface Shape {
   readonly studio: Studio;
   readonly grid: Grid;
@@ -37,6 +38,7 @@ export interface Shape {
   readonly samples: Readonly<Record<string, Float32Array>>;
 }
 
+/** @hime5 ai-produced.kuraku-narikake.shared.shared */
 export interface Shared {
   readonly plate: Impulse;
   readonly hall: Impulse;
@@ -56,6 +58,7 @@ export const windowsOf =
       Arr.map(({ from, to }) => [timeOf(grid)(from), timeOf(grid)(to)] as const),
     );
 
+/** @hime5 ai-produced.kuraku-narikake.shared.envelope */
 interface Envelope {
   readonly windows: readonly Window[];
   readonly mode: GateMode;

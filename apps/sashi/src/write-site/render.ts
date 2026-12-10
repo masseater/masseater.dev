@@ -5,6 +5,7 @@ import escapeHtml from "escape-html";
 
 import { BASE_PATH, REFERENCES_FILE, SITE_DESCRIPTION, SITE_NAME } from "#/config/index.ts";
 
+/** @hime5 sashi.render.section */
 export type Section = Readonly<{
   path: string;
   label: string;

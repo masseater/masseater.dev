@@ -10,6 +10,7 @@ import { tempoMapOf } from "./tempo.ts";
 import type { TempoMap } from "./tempo.ts";
 import type { Fx, FxParam, FxState } from "./types.ts";
 
+/** @hime5 rpp-kit.song.placed */
 type Placed = Readonly<{ chunk: Chunk; tempo: TempoMap }>;
 
 /** @hime5 rpp-kit.song.default-sample-rate */

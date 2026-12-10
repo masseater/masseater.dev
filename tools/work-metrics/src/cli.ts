@@ -8,7 +8,10 @@ import { pullRequestsCommand } from "./pull-requests-command.ts";
 import { spansCommand } from "./spans-command.ts";
 import { translationsCommand } from "./translations-command.ts";
 
-/** @hime5 work-metrics.cli.cli @internal */
+/**
+ * @hime5 work-metrics.cli.cli
+ * @internal
+ */
 export const cli = Command.make("work-metrics").pipe(
   Command.withSubcommands([
     pullRequestsCommand,

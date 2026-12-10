@@ -16,6 +16,7 @@ import { alarmed } from "./perform.ts";
 import type { AudioBucket } from "./perform.ts";
 import { arm, lastRun } from "./player-state.ts";
 
+/** @hime5 three-twelve.alarm.test.seen */
 type Seen = Readonly<{ plays: number; lastRun: unknown }>;
 
 /** @hime5 three-twelve.alarm.test.not-yet */

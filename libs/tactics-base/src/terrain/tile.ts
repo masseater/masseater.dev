@@ -6,6 +6,7 @@ import type textures from "./tile-textures.json";
 
 export type TileKind = keyof typeof textures;
 
+/** @hime5 tactics-base.tile.district */
 export type District =
   | "open"
   | "lowrise"
@@ -16,6 +17,7 @@ export type District =
   | "gantry"
   | "outskirts";
 
+/** @hime5 tactics-base.tile.tile */
 export type Tile = Readonly<{
   cell: Cell;
   kind: TileKind;
@@ -25,6 +27,7 @@ export type Tile = Readonly<{
   reach: number;
 }>;
 
+/** @hime5 tactics-base.tile.site */
 export type Site = Readonly<{
   at: Vector3;
   district: Exclude<District, "open">;
@@ -33,6 +36,7 @@ export type Site = Readonly<{
   spin: number;
 }>;
 
+/** @hime5 tactics-base.tile.terrain */
 export type Terrain = Readonly<{
   tiles: ReadonlyMap<string, Tile>;
   sites: readonly Site[];

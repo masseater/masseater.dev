@@ -8,8 +8,10 @@ const BUDGET_ALERT = "billing_budget_alert";
 /** @hime5 cloudflare-account.log-archive-alert.logpush-disabled */
 const LOGPUSH_DISABLED = "failing_logpush_job_disabled_alert";
 
+/** @hime5 cloudflare-account.log-archive-alert.email-destination */
 const EmailDestination = Schema.Struct({ id: Schema.String });
 
+/** @hime5 cloudflare-account.log-archive-alert.budget-policy */
 const BudgetPolicy = Schema.Struct({
   alertType: Schema.Literal(BUDGET_ALERT),
   mechanisms: Schema.Struct({ email: Schema.Array(EmailDestination) }),

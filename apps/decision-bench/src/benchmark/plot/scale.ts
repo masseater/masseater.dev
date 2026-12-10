@@ -2,6 +2,7 @@ import { ticks } from "d3-array";
 
 import { FULL_PERCENT } from "./chart-style.ts";
 
+/** @hime5 decision-bench.scale.domain */
 export type Domain = readonly [number, number];
 
 /** @hime5 decision-bench.scale.tick-count */

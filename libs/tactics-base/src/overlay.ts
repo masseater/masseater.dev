@@ -17,8 +17,10 @@ import { reelOf } from "./reel.ts";
 import type { Slate } from "./reel.ts";
 import type { Set } from "./set.ts";
 
+/** @hime5 tactics-base.overlay.sheet */
 export type Sheet = Slate & Readonly<{ focus: Focus }>;
 
+/** @hime5 tactics-base.overlay.stagehands */
 export type Stagehands = Readonly<{
   screen: Screen;
   set: Set;

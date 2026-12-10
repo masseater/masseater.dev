@@ -42,6 +42,7 @@ const issued = (token: SiteToken): Effect.Effect<IssuedToken, UpstreamFailed> =>
     Match.orElse((rest) => Effect.succeed(rest)),
   );
 
+/** @hime5 sundries.broker-credentials.access-token-tools.access-tokens */
 export type AccessTokens = Readonly<{ token: (site: AccessSite) => Promise<SiteToken> }>;
 
 const siteToken =

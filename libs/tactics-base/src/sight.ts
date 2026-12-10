@@ -1,5 +1,6 @@
 import { MathUtils, Vector3 } from "three";
 
+/** @hime5 tactics-base.sight.bearing */
 export type Bearing = Readonly<{ yaw: number; pitch: number }>;
 
 export const sightOf = ({ yaw, pitch }: Bearing): Vector3 => {

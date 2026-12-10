@@ -8,7 +8,10 @@ import { authorized } from "#/authenticate-user/index.ts";
 import { settings } from "#/config/index.ts";
 import { maskWith, pushSession, secretDetector, summaryOf } from "#/push-session/index.ts";
 
-/** @hime5 watashi.conversation-commands.read-stdin @internal */
+/**
+ * @hime5 watashi.conversation-commands.read-stdin
+ * @internal
+ */
 export const readStdin: Effect.Effect<string, PlatformError.PlatformError, Stdio.Stdio> =
   Effect.service(Stdio.Stdio).pipe(
     Effect.flatMap((stdio) => stdio.stdin.pipe(Stream.decodeText, Stream.mkString)),
@@ -41,13 +44,19 @@ const pushCommand = Command.make(
     }),
 ).pipe(Command.withDescription("会話履歴の増えた行を、秘密を伏せてから送る"));
 
-/** @hime5 watashi.conversation-commands.conversation-command @internal */
+/**
+ * @hime5 watashi.conversation-commands.conversation-command
+ * @internal
+ */
 export const conversationCommand = Command.make("conversation").pipe(
   Command.withDescription("会話履歴を扱う"),
   Command.withSubcommands([pushCommand]),
 );
 
-/** @hime5 watashi.conversation-commands.mask-command @internal */
+/**
+ * @hime5 watashi.conversation-commands.mask-command
+ * @internal
+ */
 export const maskCommand = Command.make("mask", {}, () =>
   Effect.gen(function* mask() {
     const detect = yield* secretDetector;

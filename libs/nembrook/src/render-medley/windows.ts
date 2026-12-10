@@ -29,6 +29,7 @@ const ONE = 1;
 /** @hime5 nembrook.render-medley.windows.seconds-per-minute */
 const SECONDS_PER_MINUTE = 60;
 
+/** @hime5 nembrook.render-medley.windows.window */
 export interface Window {
   readonly low: number;
   readonly from: number;
@@ -101,6 +102,7 @@ export const windowPlan = (plan: Plan, window: Window): Plan => {
   };
 };
 
+/** @hime5 nembrook.render-medley.windows.cut */
 export interface Cut {
   readonly count: number;
   readonly skip: number;

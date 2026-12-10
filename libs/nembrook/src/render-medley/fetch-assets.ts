@@ -14,6 +14,7 @@ const SONGBOOK = "data.json";
 /** @hime5 nembrook.fetch-assets.sound-font */
 const SOUND_FONT = "audio/medley-gm.sf2.txt";
 
+/** @hime5 nembrook.render-medley.fetch-assets.songs-schema */
 const SongsSchema = Schema.Struct({ songs: Schema.Array(SongDataSchema) });
 
 const keyed = ({ songs }: typeof SongsSchema.Type): Songs =>

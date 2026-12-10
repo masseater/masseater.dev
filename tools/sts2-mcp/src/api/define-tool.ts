@@ -8,7 +8,10 @@ import type { Effect } from "effect";
 
 import type { Runner, Services } from "./tool-result.ts";
 
-/** @internal */
+/**
+ * @hime5 sts2-mcp.define-tool.tool
+ * @internal
+ */
 export type Tool = (run: Runner) => (server: McpServer) => void;
 
 /** @internal */

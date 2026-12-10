@@ -4,12 +4,16 @@ import { Effect, Option, Predicate } from "effect";
 
 import { UNAUTHORIZED, withStatus } from "#/api/index.ts";
 
+/** @hime5 watashi-mcp.auth.access.access-bindings */
 export type AccessBindings = Readonly<{ ACCESS_TEAM_DOMAIN: string; ACCESS_AUDIENCE: string }>;
 
+/** @hime5 watashi-mcp.auth.access.principal */
 export type Principal = Readonly<{ via: "owner" | "service" }>;
 
+/** @hime5 watashi-mcp.auth.access.serve */
 export type Serve = (request: Request) => Promise<Response>;
 
+/** @hime5 watashi-mcp.auth.access.verify */
 export type Verify = (request: Request) => Effect.Effect<Option.Option<Principal>>;
 
 export type Gate<Services> = Readonly<{ verify: Verify; run: Run<Services> }>;

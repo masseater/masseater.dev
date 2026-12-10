@@ -19,8 +19,10 @@ import type { Body, Normalized } from "./life-record.ts";
 import type { IdKey } from "./life-store.server.ts";
 import type { Notice } from "./life-vocabulary.server.ts";
 
+/** @hime5 watashi-mcp.life-record.life-checks.item-result */
 export type ItemResult = Readonly<{ ref: string; notices: readonly Notice[] }>;
 
+/** @hime5 watashi-mcp.life-record.life-checks.validate */
 type Validate = (input: unknown) => Effect.Effect<Body, Schema.SchemaError>;
 
 /** @hime5 watashi-mcp.life-checks.strict */

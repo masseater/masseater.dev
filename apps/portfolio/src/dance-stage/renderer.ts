@@ -44,6 +44,7 @@ const FIRST_INPUT_UNIT = 3;
 
 export const emptyPose = (): Float32Array => new Float32Array(POSE_POINTS * POSE_FIELDS);
 
+/** @hime5 portfolio.dance-stage.renderer.frame */
 export type Frame = Readonly<{
   time: number;
   frame: number;
@@ -54,12 +55,16 @@ export type Frame = Readonly<{
   beatCount: number;
 }>;
 
+/** @hime5 portfolio.dance-stage.renderer.asset */
 export type Asset = "history" | "glyphs";
 
+/** @hime5 portfolio.dance-stage.renderer.source */
 export type Source = HTMLImageElement | HTMLCanvasElement;
 
+/** @hime5 portfolio.dance-stage.renderer.stage */
 type Stage = Readonly<{ pass: Pass; program: WebGLProgram; buffers: readonly Buffer[] }>;
 
+/** @hime5 portfolio.dance-stage.renderer.context */
 type Context = Readonly<{
   gl: Gl;
   size: Size;
@@ -71,6 +76,7 @@ type Context = Readonly<{
   clock: { tick: number };
 }>;
 
+/** @hime5 portfolio.dance-stage.renderer.renderer */
 export type Renderer = Readonly<{
   draw: Fn<Readonly<{ video: HTMLVideoElement; frame: Frame }>, void>;
   upload: Fn<Readonly<{ asset: Asset; source: Source }>, void>;
@@ -78,8 +84,10 @@ export type Renderer = Readonly<{
   dispose: () => void;
 }>;
 
+/** @hime5 portfolio.dance-stage.renderer.uniform-input */
 type UniformInput = Readonly<{ location: WebGLUniformLocation; texture: WebGLTexture }>;
 
+/** @hime5 portfolio.dance-stage.renderer.stage-input */
 type StageInput = Readonly<{ context: Context; stage: Stage; index: number; frame: Frame }>;
 
 const buffersOf: Fn<Readonly<{ gl: Gl; pass: Pass; size: Size }>, readonly Buffer[]> = ({

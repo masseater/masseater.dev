@@ -82,6 +82,7 @@ const FILL_OFFSET = 3;
 /** @hime5 nembrook.drums.shape-count */
 const SHAPE_COUNT = 3;
 
+/** @hime5 nembrook.render-medley.drums.jitter */
 export type Jitter = (spread: number) => number;
 
 export const drumJitter = (): Jitter => {
@@ -102,6 +103,7 @@ const SHAPES: readonly (readonly number[])[] = [
   [LAST_STEP - SEVEN, ...stepsFrom(LAST_STEP - FIVE)],
 ];
 
+/** @hime5 nembrook.render-medley.drums.place */
 interface Place {
   readonly bar: number;
   readonly step: number;

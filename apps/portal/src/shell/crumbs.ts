@@ -4,7 +4,10 @@ import { Option } from "effect";
 import { AppRoute, HOME, detailOf, sectionOf } from "#/routes/index.ts";
 import type { AppRouteValue } from "#/routes/index.ts";
 
-/** @stability experimental */
+/**
+ * @hime5 portal.shell.crumbs.crumb
+ * @stability experimental
+ */
 export type Crumb = Readonly<{ label: string; to: Option.Option<AppRouteValue> }>;
 
 const here = (label: string): Crumb => ({ label, to: Option.none() });

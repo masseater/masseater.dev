@@ -53,7 +53,10 @@ const clickedAskIdea = ExplorePageDef.update("ClickedAskIdea", (step, { id, text
   return step.run(request);
 });
 
-/** @hime5 nembrook.idea-updates.idea-updates @stability experimental */
+/**
+ * @hime5 nembrook.idea-updates.idea-updates
+ * @stability experimental
+ */
 export const ideaUpdates = {
   SubmittedIdea: submittedIdea,
   CompletedInterpretIdea: completedInterpretIdea,

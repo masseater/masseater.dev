@@ -8,10 +8,12 @@ import type { Rig } from "./clump.ts";
 import type { Eye } from "./eye.ts";
 import type { Group } from "./group.ts";
 import type { Deform } from "./hair.ts";
+import { EYE_SIDE } from "./key-eye-build.ts";
 import type { EyeSide } from "./key-eye-build.ts";
 import type { AvatarSpec, Layer } from "./spec.ts";
 import type { EyeTune, Params, UserTaste } from "./tables.ts";
 
+/** @hime5 utsushimi.part.part */
 export interface Part {
   readonly cell: number;
   readonly deform: Deform;
@@ -33,8 +35,10 @@ export const PART_DEFAULTS = {
   diff: Option.none<string>(),
 };
 
+/** @hime5 utsushimi.part.final */
 export type Final = Params & { mouthFormBase: number };
 
+/** @hime5 utsushimi.part.scene */
 export interface Scene {
   readonly rig: Rig;
   readonly spec: AvatarSpec;
@@ -49,8 +53,8 @@ export interface Scene {
 }
 
 export const sideOfName = (name: string): EyeSide => {
-  if (Str.endsWith("R")(name)) {
-    return "R";
+  if (Str.endsWith(EYE_SIDE.right)(name)) {
+    return EYE_SIDE.right;
   }
-  return "L";
+  return EYE_SIDE.left;
 };

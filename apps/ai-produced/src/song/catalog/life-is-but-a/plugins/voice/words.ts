@@ -35,6 +35,7 @@ const SPOKEN = {
   fade: { fadeIn: 0.01, fadeOut: 0.05 },
 };
 
+/** @hime5 ai-produced.life-is-but-a.words.word */
 interface Word {
   readonly from: number;
   readonly to: number;

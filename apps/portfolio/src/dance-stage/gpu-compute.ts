@@ -20,6 +20,7 @@ const START = 0;
 /** @hime5 portfolio.gpu-compute.bindings */
 const BINDINGS = { block: 0, density: 1, sampler: 2, dance: 3 } as const;
 
+/** @hime5 portfolio.dance-stage.gpu-compute.compute-stage */
 export type ComputeStage = Readonly<{ pipeline: GPUComputePipeline; workgroups: number }>;
 
 export const computeLayoutOf: Fn<GPUDevice, GPUBindGroupLayout> = (device) =>

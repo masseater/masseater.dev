@@ -14,6 +14,7 @@ import { SaveSidebar } from "./sidebar-store.ts";
 /** @hime5 portal.portal-shell.desktop */
 const DESKTOP = "(min-width: 48rem)";
 
+/** @hime5 portal.shell.portal-shell.shell-model */
 const ShellModel = Schema.Struct({
   route: AppRoute,
   sidebar: SidebarSchema,

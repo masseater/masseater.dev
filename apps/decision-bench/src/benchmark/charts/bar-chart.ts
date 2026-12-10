@@ -61,8 +61,10 @@ const NEXT_ROW = 1;
 /** @hime5 decision-bench.bar-chart.inset */
 const INSET = { top: ORIGIN, right: VALUE_WIDTH, bottom: AXIS_HEIGHT, left: LABEL_WIDTH } as const;
 
+/** @hime5 decision-bench.bar-chart.interval */
 type Interval = Readonly<{ lower: number; upper: number }>;
 
+/** @hime5 decision-bench.bar-chart.bar-point */
 type BarPoint = Readonly<{
   key: string;
   label: string;

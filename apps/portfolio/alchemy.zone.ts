@@ -21,6 +21,7 @@ const CLOUDFLARE_RESPONSE_HEADERS = {
     "default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
 } as const;
 
+/** @hime5 portfolio.alchemy-zone.header-edit */
 type HeaderEdit = Readonly<{ operation: "set"; value: string }>;
 
 const headerEdits = (

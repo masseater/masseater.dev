@@ -2,7 +2,7 @@ import { Array as Arr, Effect, Option, Record as Rec, Schema, pipe } from "effec
 
 import type { Database } from "#/db/index.server.ts";
 import type { StorageFailed } from "#/db/index.ts";
-import { AGGREGATES } from "#/life-record/life-body.ts";
+import { AGGREGATE, AGGREGATES } from "#/life-record/life-body.ts";
 import type { Aggregate } from "#/life-record/life-body.ts";
 
 import type { StatEvent } from "./life-daily.ts";
@@ -33,7 +33,7 @@ const aggregateOf = (entry: LifeEntry): Aggregate =>
   pipe(
     Rec.get(entry.body, "aggregate"),
     Option.filter(isAggregate),
-    Option.getOrElse((): Aggregate => "sum"),
+    Option.getOrElse((): Aggregate => AGGREGATE.sum),
   );
 
 /** @hime5 watashi-mcp.life-stats-data.server.load-stats-data */

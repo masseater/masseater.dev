@@ -10,10 +10,13 @@ const API = "https://api.cloudflare.com/client/v4/accounts";
 /** @hime5 workers-ai-check.catalog.retires */
 const RETIRES = "planned_deprecation_date";
 
+/** @hime5 workers-ai-check.catalog.property */
 const Property = Schema.Struct({ property_id: Schema.String, value: Schema.Unknown });
 
+/** @hime5 workers-ai-check.catalog.model */
 const Model = Schema.Struct({ name: Schema.String, properties: Schema.Array(Property) });
 
+/** @hime5 workers-ai-check.catalog.search */
 const Search = Schema.Struct({ result: Schema.Array(Model) });
 
 type ModelValue = typeof Model.Type;

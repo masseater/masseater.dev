@@ -21,6 +21,7 @@ const NEXT_WINDOW = START + WINDOW_MILLIS;
 /** @hime5 repositories.attempt-window.test.last-milli */
 const LAST_MILLI = NEXT_WINDOW - ONE_MILLI;
 
+/** @hime5 repositories.attempt-window.test.trial */
 type Trial = Readonly<{ stored: Option.Option<string>; statuses: readonly string[] }>;
 
 /** @hime5 repositories.attempt-window.test.fresh */

@@ -12,6 +12,7 @@ const TEN = 10;
 /** @hime5 fumx-studio.targets.decibels-per-bel */
 const DECIBELS_PER_BEL = 20;
 
+/** @hime5 fumx-studio.live.targets */
 export interface Targets {
   readonly left: Float32Array;
   readonly right: Float32Array;
@@ -39,6 +40,7 @@ export const aimed =
     }
   };
 
+/** @hime5 fumx-studio.live.targets.slide */
 export interface Slide {
   readonly ramp: Float32Array;
   readonly frames: number;

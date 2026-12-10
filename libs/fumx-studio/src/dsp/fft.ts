@@ -56,6 +56,7 @@ const twiddlesOf = (size: number, sign: number): Float64Array => {
   return table;
 };
 
+/** @hime5 fumx-studio.dsp.fft.plan */
 interface Plan {
   readonly swaps: Int32Array;
   readonly forward: Float64Array;
@@ -78,6 +79,7 @@ const swapped = (values: Float64Array, left: number, right: number): void => {
   values[right] = held;
 };
 
+/** @hime5 fumx-studio.dsp.fft.spectrum */
 export interface Spectrum {
   readonly real: Float64Array;
   readonly imaginary: Float64Array;
@@ -92,6 +94,7 @@ const reordered = ({ real, imaginary }: Spectrum, swaps: Int32Array): void => {
   }
 };
 
+/** @hime5 fumx-studio.dsp.fft.stage */
 interface Stage extends Spectrum {
   readonly twiddles: Float64Array;
   readonly product: Float64Array;

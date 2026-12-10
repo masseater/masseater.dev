@@ -4,15 +4,18 @@ import type { Html } from "effect/ui/html";
 
 import type { PersonDetail } from "#/catalog-views/index.ts";
 import { SongLink } from "#/song/index.ts";
-import { Badge, Cell, Row } from "#/ui/index.ts";
+import { BADGE_VARIANT, Badge, Cell, Row } from "#/ui/index.ts";
 import type { HtmlRow } from "#/ui/index.ts";
 import { VideoLink } from "#/video/index.ts";
 
 /** @hime5 med-db.credit-row.role-label */
 const ROLE_LABEL = { audio: "音声", video: "映像", other: "その他" } as const;
 
-/** @hime5 med-db.credit-row.role-variant */
-const ROLE_VARIANT = { audio: "cyan", video: "pink", other: "secondary" } as const;
+const ROLE_VARIANT = {
+  audio: BADGE_VARIANT.cyan,
+  video: BADGE_VARIANT.pink,
+  other: BADGE_VARIANT.secondary,
+} as const;
 
 /** @stability experimental */
 export type Credit = PersonDetail["credits"][number];

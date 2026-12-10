@@ -35,7 +35,10 @@ const capture = ({ instance }: ShotRequest): Effect.Effect<CallToolResult, never
     onSome: ofInstance,
   }).pipe(Effect.catchTag("Sts2Failed", recovered));
 
-/** @hime5 sts2-mcp.observe-tools.observe-tools @internal */
+/**
+ * @hime5 sts2-mcp.observe-tools.observe-tools
+ * @internal
+ */
 export const observeTools = [
   defineTool({
     name: "sts2_state",

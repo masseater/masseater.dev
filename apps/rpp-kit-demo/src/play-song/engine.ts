@@ -1,6 +1,7 @@
 import { Array as Arr, Match, Record as Rec, String as Str, pipe } from "effect";
 import type { Note } from "rpp-kit";
 
+/** @hime5 rpp-kit-demo.engine.voice */
 export type Voice = Readonly<{
   wave: OscillatorType;
   gain: number;
@@ -8,8 +9,10 @@ export type Voice = Readonly<{
   release: number;
 }>;
 
+/** @hime5 rpp-kit-demo.engine.hit */
 export type Hit = Readonly<{ track: string; note: Note; at: number }>;
 
+/** @hime5 rpp-kit-demo.engine.noise-shape-type */
 export type NoiseShape = Readonly<{
   filter: BiquadFilterType;
   frequency: number;
@@ -17,6 +20,7 @@ export type NoiseShape = Readonly<{
   gain: number;
 }>;
 
+/** @hime5 rpp-kit-demo.engine.engine */
 export type Engine = Readonly<{
   tone: (hit: Hit, voice: Voice) => void;
   kick: (hit: Hit) => void;

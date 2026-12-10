@@ -21,6 +21,7 @@ const provided = <Value, Failure>(
     Effect.orDie,
   );
 
+/** @hime5 holon-mcp.tools.schedules.test.queued */
 const Queued = Schema.Struct({
   scheduleId: Schema.NullOr(Schema.String),
   slot: Schema.NullOr(Schema.Int),
@@ -58,6 +59,7 @@ const definition = (id: string): (typeof SCHEDULES)[number] =>
     Option.getOrThrow,
   );
 
+/** @hime5 holon-mcp.tools.schedules.test.view */
 const View = Schema.Struct({
   id: Schema.String,
   timezone: Schema.String,

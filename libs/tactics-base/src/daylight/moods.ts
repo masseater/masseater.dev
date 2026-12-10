@@ -1,8 +1,10 @@
 import { Option } from "effect";
 import { MathUtils, Vector3 } from "three";
 
+/** @hime5 tactics-base.moods.mood-name */
 export type MoodName = "day" | "dusk" | "night";
 
+/** @hime5 tactics-base.moods.mood */
 export type Mood = Readonly<{
   ambient: Readonly<{ shade: string; level: number }>;
   sun: Readonly<{ shade: string; level: number; height: number }>;

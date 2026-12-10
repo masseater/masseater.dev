@@ -21,6 +21,7 @@ export class InterviewerFailed extends taggedError<
 const failed = (cause: unknown): InterviewerFailed =>
   InterviewerFailed.make({ message: String(cause) });
 
+/** @hime5 kikite.interviewer.api-origin */
 export const ApiOrigin = Context.Reference<string>("kikite/api/interviewer/ApiOrigin", {
   defaultValue: () => globalThis.location.origin,
 });

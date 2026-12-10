@@ -30,10 +30,13 @@ const QUERY_PARAM = "q";
 /** @hime5 nimado-collect.niconico.everything */
 const EVERYTHING = "";
 
+/** @hime5 nimado-collect.niconico.hit */
 const Hit = Schema.Struct({ contentId: Schema.String, viewCounter: Schema.Int });
 
+/** @hime5 nimado-collect.niconico.search-response */
 const SearchResponse = Schema.Struct({ data: Schema.Array(Hit) });
 
+/** @hime5 nimado-collect.niconico.failure */
 type Failure = HttpClientError.HttpClientError | Schema.SchemaError;
 
 const idParams = (ids: readonly string[]): Readonly<Record<string, string>> =>

@@ -1,5 +1,6 @@
 import { Option, String as Str, pipe } from "effect";
 
+/** @hime5 sloppedia.config.target */
 export type Target =
   | Readonly<{ page: "main" }>
   | Readonly<{ page: "categories" }>
@@ -7,6 +8,7 @@ export type Target =
   | Readonly<{ page: "article"; slug: string }>
   | Readonly<{ page: "home" }>;
 
+/** @hime5 sloppedia.config.labels */
 export type Labels = Readonly<{
   nav: (name: string) => string;
   mainPage: string;
@@ -23,8 +25,10 @@ export type Labels = Readonly<{
   count: (count: number) => string;
 }>;
 
+/** @hime5 sloppedia.config.home-link */
 export type HomeLink = Readonly<{ label: string; href: string }>;
 
+/** @hime5 sloppedia.config.options */
 export type SloppediaOptions = Readonly<{
   name: string;
   tagline: string;
@@ -37,6 +41,7 @@ export type SloppediaOptions = Readonly<{
   historyOf?: (slug: string) => string;
 }>;
 
+/** @hime5 sloppedia.config.config */
 export type SloppediaConfig = Readonly<{
   name: string;
   tagline: string;
@@ -93,6 +98,7 @@ export const targets = {
   article: (slug: string): Target => ({ page: "article", slug }),
 } as const satisfies Readonly<Record<string, Target | ((key: string) => Target)>>;
 
+/** @hime5 sloppedia.config.github-source */
 export type GitHubSource = Readonly<{
   repository: string;
   directory: string;

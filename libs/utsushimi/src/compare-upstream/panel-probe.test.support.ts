@@ -28,8 +28,10 @@ const NODES = "#ui, #ui *, #showui, #cam";
 /** @hime5 utsushimi.panel-probe.test.support.message */
 const MESSAGE = "obsmsg";
 
+/** @hime5 utsushimi.panel-probe.test.support.pair */
 export type Pair = readonly [string, string];
 
+/** @hime5 utsushimi.panel-probe.test.support.panel-shot */
 export interface PanelShot {
   readonly nodes: readonly string[];
   readonly message: string;
@@ -38,6 +40,7 @@ export interface PanelShot {
   readonly obs: readonly Pair[];
 }
 
+/** @hime5 utsushimi.panel-probe.test.support.step */
 export type Step = (doc: Document) => void;
 
 const round = (value: number): number => Math.round(value * HALF_PIXEL) / HALF_PIXEL;

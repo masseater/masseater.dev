@@ -8,8 +8,10 @@ import type { ObjectStore } from "#/conversation/index.server.ts";
 import { Database, databaseOf } from "#/db/index.server.ts";
 import { Embedder, workersEmbedder } from "#/trait/index.server.ts";
 
+/** @hime5 watashi-mcp.build-traits.trait-services.trait-bindings */
 export type TraitBindings = Readonly<{ DB: D1Database; AI: Ai; CONVERSATIONS: ObjectStore }>;
 
+/** @hime5 watashi-mcp.build-traits.trait-services.trait-services */
 export type TraitServices = Database | Embedder | ConversationObjects;
 
 /** @hime5 watashi-mcp.trait-services.server.logger */

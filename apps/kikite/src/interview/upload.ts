@@ -38,11 +38,17 @@ const saveIfChanged = Effect.fn("kikite.saveIfChanged")(function* saveIfChanged(
   }
 });
 
-/** @hime5 kikite.upload.autosaving @internal */
+/**
+ * @hime5 kikite.upload.autosaving
+ * @internal
+ */
 export const autosaving = Effect.gen(function* autosaving() {
   const last = yield* Ref.make("");
   yield* last.pipe(saveIfChanged, Effect.repeat(Schedule.spaced(SAVE_EVERY)));
 });
 
-/** @hime5 kikite.upload.upload-atom @internal */
+/**
+ * @hime5 kikite.upload.upload-atom
+ * @internal
+ */
 export const uploadAtom = runtime.fn(() => upload());

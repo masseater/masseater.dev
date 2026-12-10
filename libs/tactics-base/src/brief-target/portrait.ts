@@ -7,6 +7,7 @@ import type { Pose, Rig, UnitKind } from "#/unit/index.ts";
 
 import type { Angle, Studio } from "./studio.ts";
 
+/** @hime5 tactics-base.portrait.sitting */
 export type Sitting = Readonly<{
   kind: UnitKind;
   accent: string;
@@ -93,6 +94,7 @@ const angleOf = ({ kind, size }: Sitting): Angle => {
   };
 };
 
+/** @hime5 tactics-base.portrait.flight */
 export type Flight = Readonly<{
   kind: UnitKind;
   accent: string;
@@ -100,6 +102,7 @@ export type Flight = Readonly<{
   tick: number;
 }>;
 
+/** @hime5 tactics-base.portrait.portraits */
 export type Portraits = Readonly<{
   standing: (sitting: Sitting) => Texture;
   flying: (flight: Flight) => Texture;

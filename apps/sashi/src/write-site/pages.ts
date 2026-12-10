@@ -5,6 +5,7 @@ import { Array as Arr, Option, pipe } from "effect";
 import { pageHtml } from "./render.ts";
 import type { Section } from "./render.ts";
 
+/** @hime5 sashi.pages.page */
 export type Page = Readonly<{ path: string; html: string }>;
 
 /** @hime5 sashi.pages.all */

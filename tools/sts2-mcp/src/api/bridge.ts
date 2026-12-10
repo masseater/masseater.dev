@@ -5,8 +5,10 @@ import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
 import { Sts2Failed } from "#/errors.ts";
 
+/** @hime5 sts2-mcp.bridge.observation */
 type Observation = Readonly<{ state: GameStateType; print: string; stable: number }>;
 
+/** @hime5 sts2-mcp.bridge.act */
 export type Act = Readonly<{ instance: number; action: ActionType }>;
 
 /** @hime5 sts2-mcp.bridge.localhost */

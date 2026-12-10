@@ -5,6 +5,7 @@ import type { Object3D, PerspectiveCamera } from "three";
 import type { Form } from "#/form.ts";
 import type { Fog } from "#/screen/index.ts";
 
+/** @hime5 tactics-base.cut.subject */
 export type Subject = Readonly<{
   form: Form;
   at: Vector3;
@@ -14,12 +15,14 @@ export type Subject = Readonly<{
   yaw: number;
 }>;
 
+/** @hime5 tactics-base.cut.location */
 export type Location = Readonly<{
   aspect: number;
   heightAt: (x: number, depth: number) => number;
   obstacles: readonly Object3D[];
 }>;
 
+/** @hime5 tactics-base.cut.cut */
 export type Cut = Readonly<{
   position: Vector3;
   target: Vector3;
@@ -29,8 +32,10 @@ export type Cut = Readonly<{
   score: number;
 }>;
 
+/** @hime5 tactics-base.cut.shot */
 export type Shot = Readonly<{ subject: Subject; cut: Cut }>;
 
+/** @hime5 tactics-base.cut.rig */
 type Rig = Readonly<{ target: Vector3; distance: number; side: number; floor: number }>;
 
 /** @hime5 tactics-base.cut.offsets */

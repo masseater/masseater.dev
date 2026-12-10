@@ -94,6 +94,7 @@ const echoesOf = (kuraku: Kuraku, input: Float32Array): Bus => {
   return out;
 };
 
+/** @hime5 ai-produced.kuraku-narikake.returns.echo */
 export interface Echo {
   readonly main: Bus;
   readonly delay: Option.Option<Bus>;
@@ -153,6 +154,7 @@ const wetAdded = (
   }
 };
 
+/** @hime5 ai-produced.kuraku-narikake.returns.plating */
 export interface Plating {
   readonly main: Bus;
   readonly plate: Option.Option<Bus>;

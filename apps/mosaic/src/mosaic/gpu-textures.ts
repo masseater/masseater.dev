@@ -22,15 +22,18 @@ const FIRST = 0;
 /** @hime5 mosaic.gpu-textures.unused */
 const UNUSED = -1;
 
+/** @hime5 mosaic.gpu-textures.uploaded */
 export interface Uploaded {
   readonly texture: GPUTexture;
   readonly group: GPUBindGroup;
 }
 
+/** @hime5 mosaic.gpu-textures.slot */
 type Slot =
   | Readonly<{ status: "pending" }>
   | Readonly<{ status: "ready"; uploaded: Uploaded; used: number }>;
 
+/** @hime5 mosaic.gpu-textures.slots */
 interface Slots {
   readonly get: (image: HTMLImageElement) => Option.Option<Slot>;
   readonly set: (image: HTMLImageElement, slot: Slot) => void;
@@ -39,20 +42,24 @@ interface Slots {
   readonly size: () => number;
 }
 
+/** @hime5 mosaic.gpu-textures.usage */
 type Usage = readonly [HTMLImageElement, number];
 
+/** @hime5 mosaic.gpu-textures.textures */
 export interface Textures {
   readonly get: (image: HTMLImageElement, frame: number) => Option.Option<Uploaded>;
   readonly ensure: (image: HTMLImageElement) => Effect.Effect<void>;
   readonly sweep: (frame: number) => void;
 }
 
+/** @hime5 mosaic.gpu-textures.context */
 export interface Context {
   readonly device: GPUDevice;
   readonly pipelines: Pipelines;
   readonly onReady: () => void;
 }
 
+/** @hime5 mosaic.gpu-textures.level */
 interface Level {
   readonly image: HTMLImageElement;
   readonly texture: GPUTexture;

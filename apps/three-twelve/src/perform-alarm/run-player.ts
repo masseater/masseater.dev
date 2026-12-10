@@ -23,8 +23,10 @@ const EXIT_OK = 0;
 /** @hime5 three-twelve.run-player.decoder */
 const decoder = new TextDecoder();
 
+/** @hime5 three-twelve.run-player.play-request */
 export type PlayRequest = Readonly<{ token: string; startAt: number; audio: ReadableStream }>;
 
+/** @hime5 three-twelve.perform-alarm.run-player.player-container */
 export type PlayerContainer = Readonly<{
   running: Container["running"];
   images: Readonly<Container["images"]>;

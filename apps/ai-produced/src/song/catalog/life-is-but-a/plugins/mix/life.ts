@@ -31,6 +31,7 @@ const WORDS = " ";
 
 const trackOf = (name: string): string => pipe(name, Str.toLowerCase, Str.replaceAll(" ", "-"));
 
+/** @hime5 ai-produced.life-is-but-a.life.session */
 export interface Session {
   readonly life: Life;
   readonly stems: readonly MixedStem[];
@@ -102,6 +103,7 @@ const stageOf =
       Option.getOrElse((): readonly string[] => []),
     );
 
+/** @hime5 ai-produced.life-is-but-a.life.outputs */
 interface Outputs {
   readonly kicks: Times;
   readonly tape: Sink;

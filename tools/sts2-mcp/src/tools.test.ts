@@ -9,16 +9,20 @@ import { fakeGame, gameState } from "./fake-game.test.support.ts";
 import type { FakeGame } from "./fake-game.test.support.ts";
 import { registerTools } from "./tools.ts";
 
+/** @hime5 sts2-mcp.tools.test.call */
 type Call = Readonly<{ name: string; arguments: Readonly<Record<string, unknown>> }>;
 
+/** @hime5 sts2-mcp.tools.test.outcome */
 type Outcome = Readonly<{ isError: boolean; text: string; kinds: readonly string[] }>;
 
+/** @hime5 sts2-mcp.tools.test.content */
 const Content = Schema.Struct({
   type: Schema.String,
   text: Schema.optionalKey(Schema.String),
   data: Schema.optionalKey(Schema.String),
 });
 
+/** @hime5 sts2-mcp.tools.test.call-result */
 const CallResult = Schema.Struct({
   content: Schema.Array(Content),
   isError: Schema.optionalKey(Schema.Boolean),

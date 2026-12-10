@@ -2,10 +2,12 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
+/** @hime5 decision-bench.plot-frame.inset */
 export type Inset = Readonly<{ top: number; right: number; bottom: number; left: number }>;
 
 const px = (value: number): string => `${value}px`;
 
+/** @hime5 decision-bench.plot-frame.plot-size */
 export type PlotSize = Readonly<{ kind: "video" } | { kind: "rows"; height: number }>;
 
 const sizedFrame = <Msg>({

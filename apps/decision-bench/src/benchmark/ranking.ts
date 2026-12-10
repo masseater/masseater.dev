@@ -3,6 +3,7 @@ import { Array as Arr, pipe, String as Str, Number as Num, Order } from "effect"
 import { summary } from "./summary.ts";
 import type { ModelResult, TaskResult } from "./summary.ts";
 
+/** @hime5 decision-bench.ranking.task-entry */
 export type TaskEntry = Readonly<{ model: ModelResult; result: TaskResult; mark: number }>;
 
 /** @hime5 decision-bench.ranking.first-mark */
@@ -27,6 +28,7 @@ export const rankedModels: readonly ModelResult[] = pipe(
   Arr.sortBy(byIndexDescending, byLabel),
 );
 
+/** @hime5 decision-bench.ranking.task-info */
 export type TaskInfo = Readonly<
   Pick<TaskResult, "task" | "label" | "format" | "metric"> & { test: number; hard: number }
 >;

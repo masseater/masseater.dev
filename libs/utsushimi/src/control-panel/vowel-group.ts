@@ -15,6 +15,7 @@ import type { SliderSpec } from "./sliders.ts";
 /** @hime5 utsushimi.vowel-group.shape-keys */
 const SHAPE_KEYS: readonly ShapeKnob[] = ["open", "width", "offset"];
 
+/** @hime5 utsushimi.vowel-group.vowel-group */
 export interface VowelGroup {
   readonly element: HTMLElement;
   readonly reset: () => void;

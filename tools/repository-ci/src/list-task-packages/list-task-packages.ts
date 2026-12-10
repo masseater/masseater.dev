@@ -35,6 +35,7 @@ const ITEMS_OUTPUT = "items=";
 /** @hime5 repository-ci.list-task-packages.no-item */
 const NO_ITEM = "";
 
+/** @hime5 repository-ci.list-task-packages.entry */
 const Entry = Schema.Struct({
   name: Schema.String,
   key: Schema.String,
@@ -45,8 +46,10 @@ const Entry = Schema.Struct({
   persist: Schema.Boolean,
 });
 
+/** @hime5 repository-ci.list-task-packages.entries */
 const Entries = Entry.pipe(Schema.Array, Schema.fromJsonString);
 
+/** @hime5 repository-ci.list-task-packages.items-schema */
 const Items = Schema.String.pipe(Schema.Array, Schema.fromJsonString);
 
 const definesIn =
@@ -144,5 +147,8 @@ const command = Command.make(
     }),
 );
 
-/** @hime5 repository-ci.list-task-packages.list-task-packages @internal */
+/**
+ * @hime5 repository-ci.list-task-packages.list-task-packages
+ * @internal
+ */
 export const listTaskPackages = Command.run(command, { version: "0.0.0" });

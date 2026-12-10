@@ -24,6 +24,7 @@ const LARGEST = 1_048_576;
 const forward = fft(false);
 const backward = fft(true);
 
+/** @hime5 fumx-studio.dsp.convolve-pair.impulse */
 export interface Impulse {
   readonly left: Float32Array;
   readonly right: Float32Array;
@@ -94,6 +95,7 @@ const convolved = (block: Spectrum, response: Spectrum): void => {
   backward(block);
 };
 
+/** @hime5 fumx-studio.dsp.convolve-pair.pair */
 export interface Pair {
   readonly left: Float32Array<ArrayBuffer>;
   readonly right: Float32Array<ArrayBuffer>;
@@ -112,6 +114,7 @@ const added = (out: Pair, block: Spectrum, [from, gain]: readonly [number, numbe
   }
 };
 
+/** @hime5 fumx-studio.dsp.convolve-pair.pair-convolution */
 export interface PairConvolution {
   readonly impulse: Impulse;
   readonly gain: number;

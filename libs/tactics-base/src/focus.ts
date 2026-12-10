@@ -8,6 +8,7 @@ import type { Glow } from "#/screen/index.ts";
 
 import type { Target } from "./cast.ts";
 
+/** @hime5 tactics-base.focus.focus */
 export type Focus =
   | Readonly<{ status: "hovering"; target: Target }>
   | Readonly<{ status: "idle" }>
@@ -19,6 +20,7 @@ export type Focus =
 
 export type Away = Extract<Focus, Readonly<{ status: "leaving" | "left" }>>;
 
+/** @hime5 tactics-base.focus.moment */
 export type Moment = Readonly<{ age: number; time: number; still: boolean }>;
 
 /** @hime5 tactics-base.focus.shade */

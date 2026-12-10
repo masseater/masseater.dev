@@ -18,6 +18,7 @@ import { columnsOf } from "./life-record.ts";
 import type { Body } from "./life-record.ts";
 import type { LifeEntry } from "./life-store.server.ts";
 
+/** @hime5 watashi-mcp.life-record.life-writer.snapshot */
 export const Snapshot = Schema.Struct({
   source: Schema.Literals(SOURCES),
   body: Schema.Record(Schema.String, Schema.Unknown),
@@ -27,16 +28,22 @@ export const Snapshot = Schema.Struct({
 
 export type SnapshotValue = typeof Snapshot.Type;
 
+/** @hime5 watashi-mcp.life-record.life-writer.new-record */
 export type NewRecord = Readonly<{ record: LifeRecordName; source: Source; body: Body }>;
 
+/** @hime5 watashi-mcp.life-record.life-writer.writer */
 export type Writer = Readonly<{ actor: string }>;
 
+/** @hime5 watashi-mcp.life-record.life-writer.replacement */
 export type Replacement = Readonly<{ entry: LifeEntry; snapshot: SnapshotValue; op: RevisionOp }>;
 
+/** @hime5 watashi-mcp.life-record.life-writer.succession */
 export type Succession = Readonly<{ ended: Replacement; created: NewRecord }>;
 
+/** @hime5 watashi-mcp.life-record.life-writer.stamp */
 type Stamp = Readonly<{ actor: string; now: string }>;
 
+/** @hime5 watashi-mcp.life-record.life-writer.numbered */
 type Numbered = NewRecord & Readonly<{ id: number }>;
 
 /** @hime5 watashi-mcp.life-writer.server.no-reason */

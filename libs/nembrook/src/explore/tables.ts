@@ -24,6 +24,7 @@ const HEADS = {
 /** @hime5 nembrook.tables.listen */
 const LISTEN = { stack: "重ねを聴く", join: "つなぎを聴く" } as const;
 
+/** @hime5 nembrook.explore.tables.row */
 type Row = HtmlElement<ExploreMessage, "tr">;
 
 const StackLine = (listing: Listing, { stack, source, mine, pick }: StackRow): Row => {

@@ -4,6 +4,7 @@ import { ERROR_LABEL, QUESTION_LABEL, REASON_LABEL, STRATEGY_LABEL } from "#/api
 import { strategyOf } from "#/config/index.ts";
 import type { StrategyId } from "#/config/index.ts";
 
+/** @hime5 kikite.draft.parsed-draft */
 export type ParsedDraft = Readonly<{
   strategy: Option.Option<StrategyId>;
   reason: string;
