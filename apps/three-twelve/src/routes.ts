@@ -41,8 +41,13 @@ const onPlayer = Effect.fn("three-twelve.onPlayer")(function* onPlayer<Found>(
   return yield* Effect.promise(() => call(player));
 });
 
-const botToken = (request: Request): string =>
-  Str.replace(/^Bot /u, "")(request.headers.get("authorization") ?? "");
+/** @hime5 three-twelve.routes.bot-prefix */
+const BOT_PREFIX = "Bot ";
+
+const botToken = (request: Request): string => {
+  const header = request.headers.get("authorization") ?? "";
+  return Str.startsWith(BOT_PREFIX)(header) ? Str.slice(BOT_PREFIX.length)(header) : header;
+};
 
 const authorize = (request: Request): Effect.Effect<void, Rejected, Stage> =>
   onPlayer((player) => player.isToken(botToken(request))).pipe(

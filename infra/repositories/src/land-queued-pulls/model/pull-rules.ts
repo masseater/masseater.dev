@@ -96,19 +96,36 @@ export type Shared = Readonly<{
 }>;
 
 /** @hime5 repositories.pull-rules.manifest */
-const MANIFEST = /(?:^|\/)package\.json$/u;
+const MANIFEST = "package.json";
 
-/** @hime5 repositories.pull-rules.version-change */
-const VERSION_CHANGE = /^[+-]\s*"version"\s*:/mu;
+/** @hime5 repositories.pull-rules.version-key */
+const VERSION_KEY = '"version"';
 
-/** @hime5 repositories.pull-rules.last-segment */
-const LAST_SEGMENT = /[^/]*$/u;
+const isManifest = (filename: string): boolean =>
+  filename === MANIFEST || Str.endsWith(`/${MANIFEST}`)(filename);
+
+const directoryOf = (filename: string): string =>
+  Str.slice(0, filename.length - MANIFEST.length)(filename);
+
+const isVersionChangeLine = (line: string): boolean => {
+  if (!Str.startsWith("+")(line) && !Str.startsWith("-")(line)) {
+    return false;
+  }
+  const rest = Str.trimStart(Str.slice(1)(line));
+  return (
+    Str.startsWith(VERSION_KEY)(rest) &&
+    Str.startsWith(":")(Str.trimStart(Str.slice(VERSION_KEY.length)(rest)))
+  );
+};
+
+const hasVersionChange = (patch: string): boolean =>
+  pipe(patch, Str.split("\n"), Arr.some(isVersionChangeLine));
 
 export const sharedVersions = ({ defaultChanges, pullFiles }: Shared): readonly string[] =>
   pipe(
     defaultChanges,
-    Arr.filter((file) => MANIFEST.test(file.filename) && VERSION_CHANGE.test(file.patch)),
-    Arr.map((file) => Str.replace(LAST_SEGMENT, "")(file.filename)),
+    Arr.filter((file) => isManifest(file.filename) && hasVersionChange(file.patch)),
+    Arr.map((file) => directoryOf(file.filename)),
     Arr.filter((directory) =>
       pipe(
         pullFiles,

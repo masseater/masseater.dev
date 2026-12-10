@@ -1,5 +1,4 @@
 import { getJson, patch, post } from "@r_masseater/node-repo/github-workflow";
-import { groupOf } from "@r_masseater/node-repo/text";
 import {
   Array as Arr,
   Config,
@@ -26,8 +25,11 @@ const FAILURE = "failure";
 /** @hime5 repository-ci.report-deploy-failure.success */
 const SUCCESS = "success";
 
-/** @hime5 repository-ci.report-deploy-failure.job-line */
-const JOB_LINE = /^- `(?<job>[^`]+)`$/u;
+/** @hime5 repository-ci.report-deploy-failure.job-prefix */
+const JOB_PREFIX = "- `";
+
+/** @hime5 repository-ci.report-deploy-failure.job-suffix */
+const JOB_SUFFIX = "`";
 
 /** @hime5 repository-ci.report-deploy-failure.reporter */
 const REPORTER = "github-actions[bot]";
@@ -99,7 +101,13 @@ const report = Effect.fn("report")(function* report(
   });
 });
 
-const jobOf = (line: string): Option.Option<string> => groupOf("job")(JOB_LINE.exec(line));
+const jobOf = (line: string): Option.Option<string> => {
+  if (!Str.startsWith(JOB_PREFIX)(line) || !Str.endsWith(JOB_SUFFIX)(line)) {
+    return Option.none();
+  }
+  const job = Str.slice(JOB_PREFIX.length, -JOB_SUFFIX.length)(line);
+  return Str.isNonEmpty(job) && !Str.includes(JOB_SUFFIX)(job) ? Option.some(job) : Option.none();
+};
 
 const reportedJobs = Effect.fn("reportedJobs")(function* reportedJobs(number: number) {
   const issue = yield* getJson(Issue)(`issues/${String(number)}`);

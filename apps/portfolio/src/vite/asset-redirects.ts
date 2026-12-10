@@ -7,8 +7,11 @@ import { categoryDirectory } from "#/entry/index.server.ts";
 /** @hime5 portfolio.asset-redirects.client-environment */
 const CLIENT_ENVIRONMENT = "client";
 
-/** @hime5 portfolio.asset-redirects.markdown */
-const MARKDOWN = /\.md$/u;
+/** @hime5 portfolio.asset-redirects.markdown-extension */
+const MARKDOWN_EXTENSION = ".md";
+
+/** @hime5 portfolio.asset-redirects.start */
+const START = 0;
 
 /** @hime5 portfolio.asset-redirects.moved-status */
 const MOVED_STATUS = 301;
@@ -16,8 +19,8 @@ const MOVED_STATUS = 301;
 const slugsOf = (names: readonly string[]): readonly string[] =>
   pipe(
     names,
-    Arr.filter(Str.endsWith(".md")),
-    Arr.map((name) => Str.replace(MARKDOWN, "")(name)),
+    Arr.filter(Str.endsWith(MARKDOWN_EXTENSION)),
+    Arr.map((name) => Str.slice(START, name.length - MARKDOWN_EXTENSION.length)(name)),
   );
 
 export const movedSlugs = ({

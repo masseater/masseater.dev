@@ -1,5 +1,5 @@
 import { expect, layer } from "@effect/vitest";
-import { Effect, Option, Stream } from "effect";
+import { Effect, Option, Stream, String as Str } from "effect";
 
 import { Write, applyWrites } from "./doc-write.ts";
 import type { Doc } from "./doc.ts";
@@ -32,7 +32,9 @@ layer(Store.memory(SEEDS))("writes to the documents of a folder", (it) => {
       const { ids } = yield* applyWrites({ store, writes });
       const docs = yield* stored;
 
-      expect(ids).toStrictEqual(["a", expect.stringMatching(/^b/u)]);
+      expect(ids).toHaveLength(2);
+      expect(ids[0]).toBe("a");
+      expect(Str.startsWith("b")(ids[1] ?? "")).toBe(true);
       expect(docs).toMatchObject([
         { id: "a", data: { at: 0, bars: 8 } },
         { data: { at: 4, created: "1970-01-01T00:00:00.000Z" } },

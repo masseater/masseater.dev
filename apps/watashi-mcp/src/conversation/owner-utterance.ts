@@ -1,7 +1,8 @@
-import { groupOf } from "@r_masseater/node-repo/text";
 import { parseJsonlLines } from "claude-code-jsonl-parser";
 import type { ParsedLine, UserContentBlock } from "claude-code-jsonl-parser";
 import { Array as Arr, Match, Option, String as Str, pipe } from "effect";
+import { parseFragment } from "parse5";
+import type { DefaultTreeAdapterTypes } from "parse5";
 
 /** @hime5 watashi-mcp.conversation.owner-utterance.utterance */
 export type Utterance = Readonly<{ uuid: string; timestamp: string; text: string }>;
@@ -9,37 +10,93 @@ export type Utterance = Readonly<{ uuid: string; timestamp: string; text: string
 /** @hime5 watashi-mcp.conversation.owner-utterance.candidate */
 type Candidate = Readonly<{ uuid: string; timestamp: string; owner: boolean; text: string }>;
 
-/** @hime5 watashi-mcp.owner-utterance.wake */
-const WAKE = /<wake[\s>]/u;
-
-/** @hime5 watashi-mcp.owner-utterance.relay */
-const RELAY = /<relay[\s>]/u;
-
-/** @hime5 watashi-mcp.owner-utterance.spoken */
-const SPOKEN =
-  /<message\b[^>]*\bfrom="human"[^>]*>(?<message>[\s\S]*?)<\/message>|<cited\b[^>]*\bauthor="user"[^>]*>(?<cited>[\s\S]*?)<\/cited>/gu;
-
-/** @hime5 watashi-mcp.owner-utterance.reminder */
-const REMINDER = /<system-reminder>[\s\S]*?<\/system-reminder>/gu;
-
-/** @hime5 watashi-mcp.owner-utterance.machine */
-const MACHINE = /^<(?:local-command-|bash-stdout|bash-stderr|task-notification)/u;
-
 /** @hime5 watashi-mcp.owner-utterance.human */
 const HUMAN = "human";
 
-/** @hime5 watashi-mcp.owner-utterance.entities */
-const ENTITIES: readonly (readonly [RegExp, string])[] = [
-  [/&lt;/gu, "<"],
-  [/&gt;/gu, ">"],
-  [/&quot;/gu, '"'],
-  [/&#39;/gu, "'"],
-  [/&amp;/gu, "&"],
-];
+/** @hime5 watashi-mcp.owner-utterance.machine-prefix */
+const MACHINE_PREFIX = "local-command-";
 
-const unescape = (text: string): string =>
-  Arr.reduce(ENTITIES, text, (current, [pattern, value]) =>
-    Str.replaceAll(pattern, value)(current),
+/** @hime5 watashi-mcp.owner-utterance.machine-tags */
+const MACHINE_TAGS = new Set(["bash-stdout", "bash-stderr", "task-notification"]);
+
+/** @hime5 watashi-mcp.owner-utterance.wake-tags */
+const WAKE_TAGS = new Set(["wake", "relay"]);
+
+const isElement = (node: DefaultTreeAdapterTypes.Node): node is DefaultTreeAdapterTypes.Element =>
+  "tagName" in node;
+
+const attrOf = (element: DefaultTreeAdapterTypes.Element, name: string): Option.Option<string> =>
+  pipe(
+    element.attrs,
+    Arr.findFirst((attr) => attr.name === name),
+    Option.map((attr) => attr.value),
+  );
+
+const textContentOf = (node: DefaultTreeAdapterTypes.Node): string => {
+  if ("value" in node) {
+    return node.value;
+  }
+  if ("childNodes" in node) {
+    return pipe(node.childNodes, Arr.map(textContentOf), Arr.join(""));
+  }
+  return "";
+};
+
+const textWithoutReminders = (node: DefaultTreeAdapterTypes.Node): string => {
+  if (isElement(node) && node.tagName === "system-reminder") {
+    return "";
+  }
+  if ("value" in node) {
+    return node.value;
+  }
+  if ("childNodes" in node) {
+    return pipe(node.childNodes, Arr.map(textWithoutReminders), Arr.join(""));
+  }
+  return "";
+};
+
+const hasTag = (node: DefaultTreeAdapterTypes.Node, tags: ReadonlySet<string>): boolean => {
+  if (isElement(node) && tags.has(node.tagName)) {
+    return true;
+  }
+  if ("childNodes" in node) {
+    return Arr.some(node.childNodes, (child) => hasTag(child, tags));
+  }
+  return false;
+};
+
+/** @hime5 watashi-mcp.owner-utterance.relay-tags */
+const RELAY_TAGS = new Set(["relay"]);
+
+const isSpokenElement = (element: DefaultTreeAdapterTypes.Element): boolean =>
+  (element.tagName === "message" && Option.contains(attrOf(element, "from"), HUMAN)) ||
+  (element.tagName === "cited" && Option.contains(attrOf(element, "author"), "user"));
+
+const collectSpoken = (node: DefaultTreeAdapterTypes.Node): readonly string[] => {
+  if (isElement(node) && isSpokenElement(node)) {
+    return [Str.trim(textContentOf(node))];
+  }
+  if ("childNodes" in node) {
+    return Arr.flatMap(node.childNodes, collectSpoken);
+  }
+  return [];
+};
+
+const isMachineTag = (tagName: string): boolean =>
+  Str.startsWith(MACHINE_PREFIX)(tagName) || MACHINE_TAGS.has(tagName);
+
+const startsWithMachineElement = (fragment: DefaultTreeAdapterTypes.DocumentFragment): boolean =>
+  Option.exists(
+    Arr.findFirst(fragment.childNodes, (node) => {
+      if (isElement(node) && node.tagName === "system-reminder") {
+        return false;
+      }
+      if ("value" in node) {
+        return Str.isNonEmpty(Str.trim(node.value));
+      }
+      return isElement(node);
+    }),
+    (first) => isElement(first) && isMachineTag(first.tagName),
   );
 
 const blockText = Match.type<UserContentBlock>().pipe(
@@ -64,42 +121,35 @@ const typedByOwner = (
 const candidateOf = Match.type<ParsedLine>().pipe(
   Match.when({ _kind: "known", type: "user" }, (entry) => {
     const text = contentText(entry.message.content);
+    const fragment = parseFragment(text);
     return Option.some<Candidate>({
       uuid: entry.uuid,
       timestamp: entry.timestamp,
       owner:
         !entry.isSidechain &&
         entry.isCompactSummary !== true &&
-        (typedByOwner(entry) || RELAY.test(text)),
+        (typedByOwner(entry) || hasTag(fragment, RELAY_TAGS)),
       text,
     });
   }),
   Match.orElse(() => Option.none<Candidate>()),
 );
 
-const spokenOf = (match: RegExpMatchArray): Option.Option<string> =>
-  Option.orElse(groupOf("message")(match), () => groupOf("cited")(match));
-
-const spokenIn = (text: string): readonly string[] =>
-  pipe(
-    Arr.fromIterable(Str.matchAll(SPOKEN)(text)),
-    Arr.map(spokenOf),
-    Arr.getSomes,
-    Arr.map((spoken) => unescape(Str.trim(spoken))),
-  );
-
-const typedIn = (text: string): readonly string[] =>
-  pipe(
-    Str.trim(Str.replaceAll(REMINDER, "")(text)),
-    Option.liftPredicate((typed) => Str.isNonEmpty(typed) && !MACHINE.test(typed)),
+const typedIn = (fragment: DefaultTreeAdapterTypes.DocumentFragment): readonly string[] => {
+  if (startsWithMachineElement(fragment)) {
+    return [];
+  }
+  return pipe(
+    Str.trim(textWithoutReminders(fragment)),
+    Option.liftPredicate(Str.isNonEmpty),
     Option.toArray,
   );
+};
 
-const textsOf = (text: string): readonly string[] =>
-  Match.value(text).pipe(
-    Match.when((value) => WAKE.test(value) || RELAY.test(value), spokenIn),
-    Match.orElse(typedIn),
-  );
+const textsOf = (text: string): readonly string[] => {
+  const fragment = parseFragment(text);
+  return hasTag(fragment, WAKE_TAGS) ? collectSpoken(fragment) : typedIn(fragment);
+};
 
 const utterancesOf = (candidate: Candidate): readonly Utterance[] =>
   pipe(

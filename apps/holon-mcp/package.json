@@ -12,7 +12,6 @@
     "@masseater.dev/mcp-tool-call": "workspace:*",
     "@masseater.dev/portal-protocol": "workspace:*",
     "@modelcontextprotocol/server": "catalog:",
-    "@r_masseater/node-repo": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "drizzle-orm": "catalog:stack",
     "effect": "catalog:stack"

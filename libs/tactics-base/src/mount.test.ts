@@ -72,7 +72,7 @@ const TALL = { width: 390, height: 700 } as const;
 const SITE = "https://base.test";
 
 /** @hime5 tactics-base.mount.test.card */
-type Card = Readonly<{ name: string; action: RegExp; to: string; href: string }>;
+type Card = Readonly<{ name: string; action: string; to: string; href: string }>;
 
 /** @hime5 tactics-base.mount.test.stage */
 type Stage = Readonly<{ size: Readonly<{ width: number; height: number }>; hour: number }>;
@@ -104,7 +104,7 @@ const briefed = ({ name, action, to, href }: Card): Effect.Effect<void> =>
     yield* Effect.promise(() => expect.element(heading).toBeVisible());
     yield* Effect.promise(() => expect.element(go).toHaveAttribute("href", `${SITE}${href}`));
     yield* Effect.promise(() => expect.element(page.getByText(to)).toBeVisible());
-    yield* Effect.promise(() => userEvent.click(page.getByRole("button", { name: /戻る/u })));
+    yield* Effect.promise(() => userEvent.click(page.getByRole("button", { name: "戻る" })));
     yield* Effect.promise(() => expect.element(heading).not.toBeInTheDocument());
   });
 
@@ -209,7 +209,7 @@ describe("a chosen unit", () => {
         yield* matches("wide-unit-sliding");
         yield* watch.wind(SETTLED_MS);
         yield* matches("wide-unit-selected");
-        yield* briefed({ name: "unit 0", action: /出撃/u, to: "出撃先", href: "/projects#0" });
+        yield* briefed({ name: "unit 0", action: "出撃", to: "出撃先", href: "/projects#0" });
       }),
     TIMEOUT_MS,
   );
@@ -238,7 +238,7 @@ describe("a chosen facility", () => {
         yield* matches("wide-facility-bracketing");
         yield* watch.wind(SETTLED_MS);
         yield* matches("wide-facility-selected");
-        yield* briefed({ name: "Projects", action: /入る/u, to: "行き先", href: "/projects" });
+        yield* briefed({ name: "Projects", action: "入る", to: "行き先", href: "/projects" });
       }),
     TIMEOUT_MS,
   );

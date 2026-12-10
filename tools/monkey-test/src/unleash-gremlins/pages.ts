@@ -1,10 +1,15 @@
-import { Array as Arr, Option, Order, pipe } from "effect";
+import { extname } from "node:path/posix";
+
+import { Array as Arr, Option, Order, String as Str, pipe } from "effect";
 
 /** @hime5 monkey-test.pages.page-limit */
 const PAGE_LIMIT = 12;
 
-/** @hime5 monkey-test.pages.document-path */
-const DOCUMENT_PATH = /^(?:[^.]*|.*\.html?)$/u;
+/** @hime5 monkey-test.pages.document-extensions */
+const DOCUMENT_EXTENSIONS: ReadonlySet<string> = new Set(["", ".html", ".htm"]);
+
+const isDocumentPath = (pathname: string): boolean =>
+  DOCUMENT_EXTENSIONS.has(Str.toLowerCase(extname(pathname)));
 
 const parsed = (href: string, base: string): Option.Option<URL> =>
   Option.liftThrowable((text: string) => new URL(text, base))(href);
@@ -18,7 +23,7 @@ export const pagesOf = (
   const linked = pipe(
     input.hrefs,
     Arr.flatMap((href) => Option.toArray(parsed(href, root))),
-    Arr.filter((url) => url.origin === input.origin && DOCUMENT_PATH.test(url.pathname)),
+    Arr.filter((url) => url.origin === input.origin && isDocumentPath(url.pathname)),
     Arr.map(withoutFragment),
     Arr.filter((url) => url !== root),
     Arr.dedupe,

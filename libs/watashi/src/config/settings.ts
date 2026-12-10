@@ -51,10 +51,18 @@ const home = Config.String("WATASHI_HOME").pipe(
   Config.orElse(() => configDirectory.pipe(Config.map((directory) => `${directory}/watashi`))),
 );
 
+const withoutTrailingSlashes = (value: string): string => {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") {
+    end -= 1;
+  }
+  return Str.slice(0, end)(value);
+};
+
 /** @hime5 watashi.settings.url */
 const url = Config.String("WATASHI_URL").pipe(
   Config.withDefault(SITE_ORIGIN),
-  Config.map(Str.replace(/\/+$/u, "")),
+  Config.map(withoutTrailingSlashes),
 );
 
 /** @hime5 watashi.settings.service */

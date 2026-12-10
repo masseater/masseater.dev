@@ -20,8 +20,23 @@ const fumxSongs = import.meta.glob<FumxSong>("./catalog/*/song.fumx", {
 const fumxOf = (slug: string): Option.Option<FumxSong> =>
   Rec.get(fumxSongs, `./catalog/${slug}/song.fumx`);
 
-const baseName = (path: string): string =>
-  Str.replace(/^(?:.*\/)?(?<name>[^/]+)\.flac$/u, "$<name>")(path);
+/** @hime5 ai-produced.catalog.test.start */
+const START = 0;
+
+/** @hime5 ai-produced.catalog.test.flac-extension */
+const FLAC_EXTENSION = ".flac";
+
+const baseName = (path: string): string => {
+  const file = pipe(
+    path,
+    Str.split("/"),
+    Arr.last,
+    Option.getOrElse(() => path),
+  );
+  return Str.endsWith(FLAC_EXTENSION)(file)
+    ? Str.slice(START, file.length - FLAC_EXTENSION.length)(file)
+    : file;
+};
 
 const filesOf = (slug: string): readonly string[] =>
   pipe(

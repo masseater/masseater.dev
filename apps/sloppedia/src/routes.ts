@@ -1,11 +1,24 @@
-import { groupOf } from "@r_masseater/node-repo/text";
-import { Array as Arr, Option, Record as Rec, Schema, pipe } from "effect";
+import { Array as Arr, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
 import { Route } from "effect/ui";
 
-/** @hime5 sloppedia.routes.file */
-const FILE = /^\/content\/(?<slug>.+)\.md$/u;
+/** @hime5 sloppedia.routes.content-prefix */
+const CONTENT_PREFIX = "/content/";
 
-const slugOfFile = (file: string): Option.Option<string> => groupOf("slug")(FILE.exec(file));
+/** @hime5 sloppedia.routes.markdown-extension */
+const MARKDOWN_EXTENSION = ".md";
+
+const slugOfFile = (file: string): Option.Option<string> =>
+  pipe(
+    Option.liftPredicate(
+      file,
+      (candidate) =>
+        Str.startsWith(CONTENT_PREFIX)(candidate) && Str.endsWith(MARKDOWN_EXTENSION)(candidate),
+    ),
+    Option.map((candidate) =>
+      Str.slice(CONTENT_PREFIX.length, candidate.length - MARKDOWN_EXTENSION.length)(candidate),
+    ),
+    Option.filter(Str.isNonEmpty),
+  );
 
 /** @hime5 sloppedia.routes.published */
 const published: readonly string[] = pipe(

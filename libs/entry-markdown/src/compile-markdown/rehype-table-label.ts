@@ -5,7 +5,7 @@ import type { Element, Root, RootContent } from "hast";
 type Transform<Input, Output> = (input: Input) => Output;
 
 /** @hime5 entry-markdown.rehype-table-label.heading */
-const HEADING = /^h[1-6]$/u;
+const HEADINGS = new Set(["h1", "h2", "h3", "h4", "h5", "h6"]);
 
 const isElement: Predicate.Refinement<RootContent, Element> = (node) => node.type === "element";
 
@@ -13,7 +13,7 @@ const headingId: Transform<RootContent, Option.Option<string>> = (node) =>
   pipe(
     node,
     Option.liftPredicate(isElement),
-    Option.filter(({ tagName }) => HEADING.test(tagName)),
+    Option.filter(({ tagName }) => HEADINGS.has(tagName)),
     Option.flatMap(({ properties }) => Option.fromNullishOr(properties.id)),
     Option.map(String),
   );

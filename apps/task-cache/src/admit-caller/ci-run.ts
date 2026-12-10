@@ -44,8 +44,13 @@ export interface Target {
   readonly namespace: string;
 }
 
-const bearer = (request: Request): string =>
-  Str.replace(/^Bearer /u, NO_TOKEN)(request.headers.get("authorization") ?? NO_TOKEN);
+/** @hime5 task-cache.ci-run.bearer-prefix */
+const BEARER_PREFIX = "Bearer ";
+
+const bearer = (request: Request): string => {
+  const header = request.headers.get("authorization") ?? NO_TOKEN;
+  return Str.startsWith(BEARER_PREFIX)(header) ? Str.slice(BEARER_PREFIX.length)(header) : header;
+};
 
 const ownsNamespace = (claims: Claimed, namespace: string): boolean =>
   claims.repository_owner_id === OWNER_ID && Str.endsWith(`/${namespace}`)(claims.repository);

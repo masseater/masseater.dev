@@ -1,4 +1,3 @@
-import { groupsOf } from "@r_masseater/node-repo/text";
 import { Effect, Option, pipe } from "effect";
 
 import { admits } from "#/admit-key/index.ts";
@@ -9,16 +8,22 @@ import { putOtlp } from "#/keep-otlp/index.ts";
 import { STATUS, status } from "#/responses.ts";
 
 /** @hime5 telemetry-sink.routes.put-route */
-const PUT_ROUTE = /^\/v1\/batches\/(?<session>[A-Za-z0-9_-]{1,100})\/(?<sequence>[0-9]{1,15})$/u;
+const PUT_ROUTE = new URLPattern({ pathname: "/v1/batches/:session/:sequence" });
 
 /** @hime5 telemetry-sink.routes.otlp-route */
-const OTLP_ROUTE = /^\/v1\/(?<signal>traces|logs|metrics)$/u;
+const OTLP_ROUTE = new URLPattern({ pathname: "/v1/:signal" });
+
+/** @hime5 telemetry-sink.routes.session-pattern */
+const SESSION_PATTERN = /^[A-Za-z0-9_-]{1,100}$/u;
+
+/** @hime5 telemetry-sink.routes.sequence-pattern */
+const SEQUENCE_PATTERN = /^[0-9]{1,15}$/u;
+
+/** @hime5 telemetry-sink.routes.otlp-signals */
+const OTLP_SIGNALS = new Set(["traces", "logs", "metrics"]);
 
 /** @hime5 telemetry-sink.routes.unknown-caller */
 const UNKNOWN_CALLER = "unknown";
-
-/** @hime5 telemetry-sink.routes.no-prefix */
-const NO_PREFIX = "";
 
 /** @hime5 telemetry-sink.routes.handled */
 export type Handled = Effect.Effect<Response, never, BatchStore>;
@@ -39,19 +44,33 @@ const exported = Effect.fn("routes.exported")(function* exported(request: Reques
 
 const otlp = (request: Request): Option.Option<Handled> =>
   pipe(
-    groupsOf(OTLP_ROUTE)(new URL(request.url).pathname),
+    Option.fromNullishOr(OTLP_ROUTE.exec({ pathname: new URL(request.url).pathname })),
     Option.filter(() => request.method === "POST"),
-    Option.map((groups) => exported(request, groups["signal"] ?? NO_PREFIX)),
+    Option.flatMap(({ pathname: { groups } }) => Option.fromNullishOr(groups["signal"])),
+    Option.filter((signal) => OTLP_SIGNALS.has(signal)),
+    Option.map((signal) => exported(request, signal)),
   );
 
 const handled = (request: Request): Handled => {
   const url = new URL(request.url);
-  return groupsOf(PUT_ROUTE)(url.pathname).pipe(
+  return pipe(
+    Option.fromNullishOr(PUT_ROUTE.exec({ pathname: url.pathname })),
     Option.filter(() => request.method === "PUT"),
+    Option.flatMap(({ pathname: { groups } }) =>
+      Option.all({
+        session: pipe(
+          Option.fromNullishOr(groups["session"]),
+          Option.filter((value) => SESSION_PATTERN.test(value)),
+        ),
+        sequence: pipe(
+          Option.fromNullishOr(groups["sequence"]),
+          Option.filter((value) => SEQUENCE_PATTERN.test(value)),
+        ),
+      }),
+    ),
     Option.match({
       onNone: () => answer(STATUS.notFound),
-      onSome: (groups) =>
-        putBatch(request, groups["session"] ?? NO_PREFIX, groups["sequence"] ?? NO_PREFIX),
+      onSome: ({ session, sequence }) => putBatch(request, session, sequence),
     }),
   );
 };

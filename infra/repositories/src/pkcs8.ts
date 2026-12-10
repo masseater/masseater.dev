@@ -1,12 +1,12 @@
 import { PrivateKey, PrivateKeyInfo } from "@peculiar/asn1-pkcs8";
 import { rsaEncryption } from "@peculiar/asn1-rsa";
 import { AsnConvert } from "@peculiar/asn1-schema";
-import { Effect, Option, String as Str, pipe } from "effect";
+import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 import { Base64 } from "effect/encoding";
 import type { EncodingError } from "effect/encoding/EncodingError";
 
 /** @hime5 repositories.pkcs8.pem-armor */
-const PEM_ARMOR = /-----[A-Z ]+-----|\s/gu;
+const PEM_ARMOR = "-----";
 
 /** @hime5 repositories.pkcs8.pkcs8-label */
 const PKCS8_LABEL = "PRIVATE KEY";
@@ -14,10 +14,19 @@ const PKCS8_LABEL = "PRIVATE KEY";
 /** @hime5 repositories.pkcs8.pkcs8-header */
 const PKCS8_HEADER = `-----BEGIN ${PKCS8_LABEL}-----`;
 
+const stripPemArmor = (pem: string): string =>
+  pipe(
+    pem,
+    Str.split("\n"),
+    Arr.map(Str.trim),
+    Arr.filter((line) => Str.isNonEmpty(line) && !Str.startsWith(PEM_ARMOR)(line)),
+    Arr.join(""),
+  );
+
 const wrapPkcs1 = (pkcs1: string): Effect.Effect<string, EncodingError> =>
   pipe(
     pkcs1,
-    Str.replaceAll(PEM_ARMOR, ""),
+    stripPemArmor,
     Base64.decode,
     Effect.fromResult,
     Effect.map(

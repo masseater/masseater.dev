@@ -85,11 +85,15 @@ const Grants = Schema.fromJsonString(
 /** @hime5 repositories.credential-broker.logger */
 const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
 
-const toTokenTime = flow(
-  DateTime.add(TOKEN_LIFETIME),
-  DateTime.formatIso,
-  Str.replace(/\.\d{3}Z$/u, "Z"),
-);
+const padTwo = (value: number): string => Str.padStart(2, "0")(String(value));
+
+const formatUtcSeconds = (dateTime: DateTime.DateTime): string => {
+  const parts = DateTime.toPartsUtc(dateTime);
+  const year = Str.padStart(4, "0")(String(parts.year));
+  return `${year}-${padTwo(parts.month)}-${padTwo(parts.day)}T${padTwo(parts.hour)}:${padTwo(parts.minute)}:${padTwo(parts.second)}Z`;
+};
+
+const toTokenTime = flow(DateTime.add(TOKEN_LIFETIME), formatUtcSeconds);
 
 /** @hime5 repositories.credential-broker.expiry */
 const expiry: Effect.Effect<string> = DateTime.now.pipe(Effect.map(toTokenTime));

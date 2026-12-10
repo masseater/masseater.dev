@@ -48,13 +48,10 @@ export const titleOf = (site: Site, page: PageHead): string => {
   return `${page.title} | ${site.name}`;
 };
 
-/** @hime5 plover.shell.trailing-slash */
-const TRAILING_SLASH = /\/$/u;
-
 const fileIn =
   (base: string) =>
   (file: string): string =>
-    `${pipe(base, Str.replace(TRAILING_SLASH, ""))}/${file}`;
+    `${Str.endsWith("/")(base) ? Str.slice(0, -1)(base) : base}/${file}`;
 
 const iconEntries = (base: string): readonly HtmlHead.Entry[] => {
   const file = fileIn(base);

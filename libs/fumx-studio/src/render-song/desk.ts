@@ -8,8 +8,8 @@ import type { Send } from "./params.ts";
 import type { Placed } from "./placements.ts";
 import { routesOf } from "./routes.ts";
 
-/** @hime5 fumx-studio.desk.extension */
-const EXTENSION = /\.[a-z0-9]+$/u;
+/** @hime5 fumx-studio.desk.zero */
+const ZERO = 0;
 
 /** @hime5 fumx-studio.desk.one */
 const ONE = 1;
@@ -17,12 +17,17 @@ const ONE = 1;
 /** @hime5 fumx-studio.desk.unnamed */
 const UNNAMED = "";
 
-const sampleName = (path: string): string =>
-  pipe(
+const sampleName = (path: string): string => {
+  const base = pipe(
     Str.lastIndexOf("/")(path),
     Option.match({ onNone: () => path, onSome: (slash) => Str.slice(slash + ONE)(path) }),
-    Str.replace(EXTENSION, ""),
   );
+  return pipe(
+    Str.lastIndexOf(".")(base),
+    Option.filter((dot) => dot > ZERO),
+    Option.match({ onNone: () => base, onSome: (dot) => Str.slice(ZERO, dot)(base) }),
+  );
+};
 
 export const deskOf =
   (frames: number) =>

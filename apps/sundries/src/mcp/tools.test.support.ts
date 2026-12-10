@@ -38,8 +38,12 @@ export type Sent = Readonly<{ method: string; path: string; body: unknown }>;
 /** @hime5 sundries.tools.test.support.route */
 type Route = Readonly<{
   method: string;
-  path: RegExp;
-  answer: (scene: Scene, match: readonly string[], body: unknown) => Answer;
+  path: URLPattern;
+  answer: (
+    scene: Scene,
+    groups: Readonly<Record<string, string | undefined>>,
+    body: unknown,
+  ) => Answer;
 }>;
 
 /** @hime5 sundries.tools.test.support.repo */
@@ -86,12 +90,16 @@ const pullNumbered = (number: number): unknown => ({
 /** @hime5 sundries.tools.test.support.ref-body */
 const RefBody = Schema.Struct({ ref: Schema.String });
 
+/** @hime5 sundries.tools.test.support.heads-prefix */
+const HEADS_PREFIX = "refs/heads/";
+
 const refNameOf = (body: unknown): string =>
   pipe(
     Schema.decodeUnknownOption(RefBody)(body),
     Option.match({
       onNone: () => "",
-      onSome: ({ ref }) => Str.replace(/^refs\/heads\//u, "")(ref),
+      onSome: ({ ref }) =>
+        Str.startsWith(HEADS_PREFIX)(ref) ? Str.slice(HEADS_PREFIX.length)(ref) : ref,
     }),
   );
 
@@ -115,13 +123,13 @@ const sent = MutableRef.make<readonly Sent[]>([]);
 const routes: readonly Route[] = [
   {
     method: "GET",
-    path: new RegExp(`^${REPO}/git/ref/heads/main$`, "u"),
+    path: new URLPattern({ pathname: `${REPO}/git/ref/heads/main` }),
     answer: () => ok(refAt("main", MAIN_SHA)),
   },
   {
     method: "GET",
-    path: new RegExp(`^${REPO}/git/ref/heads/(?<branch>.+)$`, "u"),
-    answer: ({ branches }, [, branch = ""]) =>
+    path: new URLPattern({ pathname: `${REPO}/git/ref/heads/:branch(.+)` }),
+    answer: ({ branches }, { branch = "" }) =>
       Option.match(
         Option.liftPredicate(branch, (name) => Arr.contains(branches, name)),
         {
@@ -132,8 +140,8 @@ const routes: readonly Route[] = [
   },
   {
     method: "POST",
-    path: new RegExp(`^${REPO}/git/refs$`, "u"),
-    answer: ({ branches }, _match, body) =>
+    path: new URLPattern({ pathname: `${REPO}/git/refs` }),
+    answer: ({ branches }, _groups, body) =>
       Option.match(
         Option.liftPredicate(refNameOf(body), (name) => !Arr.contains(branches, name)),
         {
@@ -144,13 +152,13 @@ const routes: readonly Route[] = [
   },
   {
     method: "PATCH",
-    path: new RegExp(`^${REPO}/git/refs/heads/(?<branch>.+)$`, "u"),
-    answer: (_scene, [, branch = ""]) => ok(refAt(branch, MAIN_SHA)),
+    path: new URLPattern({ pathname: `${REPO}/git/refs/heads/:branch(.+)` }),
+    answer: (_scene, { branch = "" }) => ok(refAt(branch, MAIN_SHA)),
   },
   {
     method: "GET",
-    path: new RegExp(`^${REPO}/contents/(?<path>.+)$`, "u"),
-    answer: ({ files }, [, path = ""]) =>
+    path: new URLPattern({ pathname: `${REPO}/contents/:path(.+)` }),
+    answer: ({ files }, { path = "" }) =>
       Option.match(Rec.get(files, path), {
         onNone: () => missing,
         onSome: (sha) => ok({ type: "file", sha, path, name: path }),
@@ -158,26 +166,34 @@ const routes: readonly Route[] = [
   },
   {
     method: "PUT",
-    path: new RegExp(`^${REPO}/contents/(?<path>.+)$`, "u"),
+    path: new URLPattern({ pathname: `${REPO}/contents/:path(.+)` }),
     answer: ({ commit }) => commit,
   },
   {
     method: "GET",
-    path: new RegExp(`^${REPO}/pulls$`, "u"),
+    path: new URLPattern({ pathname: `${REPO}/pulls` }),
     answer: ({ openPulls }) => ok(pipe(Rec.values(openPulls), Arr.map(pullNumbered))),
   },
   {
     method: "POST",
-    path: new RegExp(`^${REPO}/pulls$`, "u"),
+    path: new URLPattern({ pathname: `${REPO}/pulls` }),
     answer: () => created(pullNumbered(NEW_PULL)),
   },
   {
     method: "PUT",
-    path: new RegExp(`^${REPO}/pulls/(?<number>\\d+)/merge$`, "u"),
+    path: new URLPattern({ pathname: `${REPO}/pulls/:number(\\d+)/merge` }),
     answer: () => ok({ merged: true, sha: "merge-sha", message: "merged" }),
   },
-  { method: "POST", path: /^\/graphql$/u, answer: ({ graphql }) => graphql },
-  { method: "GET", path: /^\/sashi\/references\.json$/u, answer: ({ sashi }) => sashi },
+  {
+    method: "POST",
+    path: new URLPattern({ pathname: "/graphql" }),
+    answer: ({ graphql }) => graphql,
+  },
+  {
+    method: "GET",
+    path: new URLPattern({ pathname: "/sashi/references.json" }),
+    answer: ({ sashi }) => sashi,
+  },
 ];
 
 /** @hime5 sundries.tools.test.support.json-body */
@@ -200,8 +216,10 @@ const answerFor = (method: string, path: string, body: unknown): Answer =>
     Arr.findFirst((route) =>
       pipe(
         Option.liftPredicate(route, () => route.method === method),
-        Option.flatMap(({ path: pattern }) => Option.fromNullishOr(pattern.exec(path))),
-        Option.map((match) => route.answer(MutableRef.get(scene), match, body)),
+        Option.flatMap(({ path: pattern }) =>
+          Option.fromNullishOr(pattern.exec({ pathname: path })),
+        ),
+        Option.map((match) => route.answer(MutableRef.get(scene), match.pathname.groups, body)),
       ),
     ),
     Option.getOrElse(() => missing),

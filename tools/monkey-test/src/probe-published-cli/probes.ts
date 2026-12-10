@@ -1,4 +1,4 @@
-import { Array as Arr, Boolean as Bool, Option, pipe } from "effect";
+import { Array as Arr, Boolean as Bool, Option, String as Str, pipe } from "effect";
 
 import { FindingKind, findingOf } from "#/finding/index.ts";
 import type { Finding } from "#/finding/index.ts";
@@ -18,37 +18,50 @@ type Kind = Finding["kind"];
 /** @hime5 monkey-test.probes.not-exited */
 const NOT_EXITED = -1;
 
-/** @hime5 monkey-test.probes.crash-signs */
-const CRASH_SIGNS: readonly RegExp[] = [
+/** @hime5 monkey-test.probes.crash-strings */
+const CRASH_STRINGS: readonly string[] = [
+  "ERR_MODULE_NOT_FOUND",
+  "ERR_UNSUPPORTED_DIR_IMPORT",
+  "Cannot find module ",
+  "Cannot find package ",
+  "node:internal/",
+  "panicked at ",
+  "Segmentation fault",
+];
+
+/** @hime5 monkey-test.probes.crash-patterns */
+const CRASH_PATTERNS: readonly RegExp[] = [
   /\n\s+at\s.+:\d+:\d+/u,
-  /ERR_MODULE_NOT_FOUND/u,
-  /ERR_UNSUPPORTED_DIR_IMPORT/u,
-  /Cannot find (?:module|package) /u,
-  /node:internal\//u,
   /\b(?:TypeError|ReferenceError|RangeError|SyntaxError): /u,
-  /panicked at /u,
-  /Segmentation fault/u,
 ];
 
-/** @hime5 monkey-test.probes.startup-signs */
-const STARTUP_SIGNS: readonly RegExp[] = [
-  /ERR_MODULE_NOT_FOUND/u,
-  /ERR_PACKAGE_PATH_NOT_EXPORTED/u,
-  /ERR_UNSUPPORTED_DIR_IMPORT/u,
-  /ERR_REQUIRE_ESM/u,
-  /Cannot find (?:module|package) /u,
-  /^SyntaxError: /mu,
+/** @hime5 monkey-test.probes.startup-strings */
+const STARTUP_STRINGS: readonly string[] = [
+  "ERR_MODULE_NOT_FOUND",
+  "ERR_PACKAGE_PATH_NOT_EXPORTED",
+  "ERR_UNSUPPORTED_DIR_IMPORT",
+  "ERR_REQUIRE_ESM",
+  "Cannot find module ",
+  "Cannot find package ",
 ];
 
-export const hasStartupSign = (output: string): boolean =>
+/** @hime5 monkey-test.probes.syntax-error-prefix */
+const SYNTAX_ERROR_PREFIX = "SyntaxError: ";
+
+const hasAnySubstring = (needles: readonly string[], output: string): boolean =>
   pipe(
-    STARTUP_SIGNS,
-    Arr.some((sign) => sign.test(output)),
+    needles,
+    Arr.some((needle) => Str.includes(needle)(output)),
   );
 
+export const hasStartupSign = (output: string): boolean =>
+  hasAnySubstring(STARTUP_STRINGS, output) ||
+  pipe(Arr.fromIterable(Str.linesIterator(output)), Arr.some(Str.startsWith(SYNTAX_ERROR_PREFIX)));
+
 export const hasCrashSign = (output: string): boolean =>
+  hasAnySubstring(CRASH_STRINGS, output) ||
   pipe(
-    CRASH_SIGNS,
+    CRASH_PATTERNS,
     Arr.some((sign) => sign.test(output)),
   );
 

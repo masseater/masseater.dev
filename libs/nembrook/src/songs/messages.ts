@@ -3,9 +3,25 @@ import { UiSchema } from "effect/ui";
 
 import { ProjectSchema } from "#/project/index.ts";
 
-/** @hime5 nembrook.messages.song-link */
-export const SONG_LINK =
-  /^https:\/\/(?:www\.)?(?:youtube\.com|youtu\.be|nicovideo\.jp|nico\.ms)\//u;
+/** @hime5 nembrook.messages.song-hosts */
+const SONG_HOSTS = new Set([
+  "youtube.com",
+  "www.youtube.com",
+  "youtu.be",
+  "www.youtu.be",
+  "nicovideo.jp",
+  "www.nicovideo.jp",
+  "nico.ms",
+  "www.nico.ms",
+]);
+
+export const isSongLink = (value: string): boolean => {
+  if (!URL.canParse(value)) {
+    return false;
+  }
+  const url = new URL(value);
+  return url.protocol === "https:" && SONG_HOSTS.has(url.hostname);
+};
 
 /**
  * @stability experimental

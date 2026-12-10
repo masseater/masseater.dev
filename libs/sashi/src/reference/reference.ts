@@ -1,4 +1,4 @@
-import { Array as Arr, Effect, Option, Order, Record as Rec, Schema, pipe } from "effect";
+import { Array as Arr, DateTime, Effect, Option, Order, Record as Rec, Schema, pipe } from "effect";
 
 /** @hime5 sashi.reference.max-title */
 const MAX_TITLE = 80;
@@ -9,14 +9,17 @@ const MAX_NOTE = 200;
 /** @hime5 sashi.reference.slug */
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 
-/** @hime5 sashi.reference.web-url */
-const WEB_URL = /^https?:\/\//u;
+/** @hime5 sashi.reference.web-schemes */
+const WEB_SCHEMES = new Set(["http:", "https:"]);
 
-/** @hime5 sashi.reference.image-url */
-const IMAGE_URL = /^https:\/\//u;
+const isWebUrl = (value: string): boolean =>
+  URL.canParse(value) && WEB_SCHEMES.has(new URL(value).protocol);
 
-/** @hime5 sashi.reference.date */
-const DATE = /^\d{4}-\d{2}-\d{2}$/u;
+const isHttpsUrl = (value: string): boolean =>
+  URL.canParse(value) && new URL(value).protocol === "https:";
+
+const isIsoDate = (value: string): boolean =>
+  Option.exists(DateTime.make(value), (dateTime) => DateTime.formatIsoDateUtc(dateTime) === value);
 
 /** @hime5 sashi.reference.kinds */
 export const KINDS = ["site", "ui", "video", "music", "image", "concept"] as const;
@@ -47,12 +50,16 @@ const Title = Schema.NonEmptyString.check(Schema.isMaxLength(MAX_TITLE)).annotat
 });
 
 /** @hime5 sashi.reference.url-schema */
-const Url = Schema.String.check(Schema.isPattern(WEB_URL)).annotate({
+const Url = Schema.String.check(
+  Schema.makeFilter(isWebUrl, { identifier: "WebUrl", description: "an http:// or https:// URL" }),
+).annotate({
   description: "Link to the work. Leave out for a concept",
 });
 
 /** @hime5 sashi.reference.image-schema */
-const Image = Schema.String.check(Schema.isPattern(IMAGE_URL)).annotate({
+const Image = Schema.String.check(
+  Schema.makeFilter(isHttpsUrl, { identifier: "HttpsUrl", description: "an https:// URL" }),
+).annotate({
   description:
     "Address of the work's preview image, such as its og:image. Shown as the thumbnail by linking to the original, never copied",
 });
@@ -83,7 +90,9 @@ export const ReferenceInput = Schema.Struct({ slug: Slug, ...ReferenceFields.fie
 /** @hime5 sashi.reference.schema */
 export const ReferenceSchema = Schema.Struct({
   ...ReferenceInput.fields,
-  date: Schema.String.check(Schema.isPattern(DATE)),
+  date: Schema.String.check(
+    Schema.makeFilter(isIsoDate, { identifier: "IsoDate", description: "a YYYY-MM-DD date" }),
+  ),
 });
 
 export type Reference = typeof ReferenceSchema.Type;

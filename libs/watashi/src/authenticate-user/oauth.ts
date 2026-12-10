@@ -58,7 +58,9 @@ const discover = (
     const resource = yield* getJson({ schema: ProtectedResource, url: resourceUrl });
     const [first = baseUrl] = resource.authorization_servers;
     const issuer = new URL(first);
-    const issuerPath = Str.replace(/\/$/u, "")(issuer.pathname);
+    const issuerPath = Str.endsWith("/")(issuer.pathname)
+      ? Str.slice(0, -1)(issuer.pathname)
+      : issuer.pathname;
     const metadataUrl = `${issuer.origin}/.well-known/oauth-authorization-server${issuerPath}`;
     const metadata = yield* getJson({ schema: ServerMetadata, url: metadataUrl });
     return { ...metadata, resource: resource.resource };

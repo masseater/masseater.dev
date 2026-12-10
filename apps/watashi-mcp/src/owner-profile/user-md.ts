@@ -1,5 +1,7 @@
-import { groupOf } from "@r_masseater/node-repo/text";
 import { Array as Arr, Option, String as Str, pipe } from "effect";
+import type { Nodes, RootContent } from "mdast";
+import remarkParse from "remark-parse";
+import { unified } from "unified";
 
 /** @hime5 watashi-mcp.owner-profile.user-md.profile-line */
 export type ProfileLine = Readonly<{ text: string; refs: readonly number[] }>;
@@ -20,11 +22,11 @@ export const DOCUMENT_TITLE = "# USER.md";
 /** @hime5 watashi-mcp.user-md.required-sections */
 const REQUIRED_SECTIONS = ["Hard limits", "How to work with me", "Communication"];
 
-/** @hime5 watashi-mcp.user-md.section-start */
-const SECTION_START = /^## /mu;
+/** @hime5 watashi-mcp.user-md.section-depth */
+const SECTION_DEPTH = 2;
 
-/** @hime5 watashi-mcp.user-md.topic-start */
-const TOPIC_START = /^### /mu;
+/** @hime5 watashi-mcp.user-md.topic-depth */
+const TOPIC_DEPTH = 3;
 
 /** @hime5 watashi-mcp.user-md.section-mark */
 const SECTION_MARK = "## ";
@@ -38,59 +40,115 @@ const BULLET = "- ";
 /** @hime5 watashi-mcp.user-md.scope-mark */
 const SCOPE_MARK = "In ";
 
-/** @hime5 watashi-mcp.user-md.preamble */
-const PREAMBLE = 1;
+/** @hime5 watashi-mcp.user-md.ref-open */
+const REF_OPEN = "[";
 
-/** @hime5 watashi-mcp.user-md.refs */
-const REFS = /\s*\[(?<refs>\d+(?:[\s,]+\d+)*)\]\s*$/u;
+/** @hime5 watashi-mcp.user-md.ref-close */
+const REF_CLOSE = "]";
+
+/** @hime5 watashi-mcp.user-md.start */
+const START = 0;
+
+/** @hime5 watashi-mcp.user-md.digits */
+const DIGITS = /^\d+$/u;
 
 /** @hime5 watashi-mcp.user-md.ref-separator */
 const REF_SEPARATOR = /[\s,]+/u;
 
-const refNumbers = (refs: string): readonly number[] =>
-  pipe(Str.split(refs, REF_SEPARATOR), Arr.map(Number));
+/** @hime5 watashi-mcp.user-md.markdown-parser */
+const markdownParser = unified().use(remarkParse);
 
-const refsOf = (raw: string): ProfileLine =>
-  pipe(
-    groupOf("refs")(REFS.exec(raw)),
-    Option.match({
-      onNone: () => ({ text: raw, refs: [] }),
-      onSome: (refs) => ({ text: Str.replace(REFS, "")(raw), refs: refNumbers(refs) }),
+const nodeText = (node: Nodes): string => {
+  if ("value" in node) {
+    return node.value;
+  }
+  if ("children" in node) {
+    return pipe(node.children, Arr.map(nodeText), Arr.join(""));
+  }
+  return "";
+};
+
+const refNumbers = (inside: string): Option.Option<readonly number[]> => {
+  const parts = pipe(Str.trim(inside), Str.split(REF_SEPARATOR), Arr.filter(Str.isNonEmpty));
+  if (Arr.isEmptyReadonlyArray(parts) || !Arr.every(parts, (part) => DIGITS.test(part))) {
+    return Option.none();
+  }
+  return Option.some(Arr.map(parts, Number));
+};
+
+const refsOf = (raw: string): ProfileLine => {
+  const trimmed = Str.trim(raw);
+  if (!Str.endsWith(REF_CLOSE)(trimmed)) {
+    return { text: trimmed, refs: [] };
+  }
+  return pipe(
+    Str.lastIndexOf(REF_OPEN)(trimmed),
+    Option.flatMap((open) => {
+      const inside = Str.slice(open + REF_OPEN.length, trimmed.length - REF_CLOSE.length)(trimmed);
+      return Option.map(refNumbers(inside), (refs) => ({
+        text: Str.trim(Str.slice(START, open)(trimmed)),
+        refs,
+      }));
     }),
+    Option.getOrElse(() => ({ text: trimmed, refs: [] })),
   );
+};
 
-const withoutBullet = (raw: string): string =>
-  pipe(
-    Option.liftPredicate(raw, Str.startsWith(BULLET)),
-    Option.map(Str.slice(BULLET.length)),
-    Option.getOrElse(() => raw),
-  );
-
-const isBody = (raw: string): boolean => Str.isNonEmpty(raw) && !Str.startsWith("#")(raw);
-
-const blockOf = (chunk: string): ProfileTopic => {
-  const rows = pipe(Str.split(chunk, "\n"), Arr.map(Str.trim));
-  return {
-    title: Arr.headNonEmpty(rows),
-    lines: pipe(
-      Arr.tailNonEmpty(rows),
-      Arr.filter(isBody),
-      Arr.map(withoutBullet),
+const linesOfNode = (node: RootContent): readonly ProfileLine[] => {
+  if (node.type === "list") {
+    return pipe(
+      node.children,
+      Arr.map((item) => Str.trim(nodeText(item))),
+      Arr.filter(Str.isNonEmpty),
       Arr.map(refsOf),
-    ),
-  };
+    );
+  }
+  if (node.type === "paragraph") {
+    return pipe(
+      Str.split(nodeText(node), "\n"),
+      Arr.map(Str.trim),
+      Arr.filter(Str.isNonEmpty),
+      Arr.map(refsOf),
+    );
+  }
+  return [];
 };
 
-const sectionOf = (chunk: string): ProfileSection => {
-  const blocks = Str.split(chunk, TOPIC_START);
-  return {
-    ...blockOf(Arr.headNonEmpty(blocks)),
-    topics: pipe(Arr.tailNonEmpty(blocks), Arr.map(blockOf)),
-  };
+/** @hime5 watashi-mcp.user-md.mutable-topic */
+type MutableTopic = { readonly title: string; readonly lines: ProfileLine[] };
+
+/** @hime5 watashi-mcp.user-md.mutable-section */
+type MutableSection = {
+  readonly title: string;
+  readonly lines: ProfileLine[];
+  readonly topics: MutableTopic[];
 };
 
-export const parseUserMd = (markdown: string): readonly ProfileSection[] =>
-  pipe(Str.split(markdown, SECTION_START), Arr.drop(PREAMBLE), Arr.map(sectionOf));
+export const parseUserMd = (markdown: string): readonly ProfileSection[] => {
+  const sections: MutableSection[] = [];
+  for (const node of markdownParser.parse(markdown).children) {
+    if (node.type === "heading" && node.depth === SECTION_DEPTH) {
+      sections.push({ title: Str.trim(nodeText(node)), lines: [], topics: [] });
+    } else if (node.type === "heading" && node.depth === TOPIC_DEPTH) {
+      const current = Arr.last(sections);
+      if (Option.isSome(current)) {
+        current.value.topics.push({ title: Str.trim(nodeText(node)), lines: [] });
+      }
+    } else {
+      const current = Arr.last(sections);
+      if (Option.isSome(current)) {
+        const items = linesOfNode(node);
+        const topic = Arr.last(current.value.topics);
+        if (Option.isSome(topic)) {
+          topic.value.lines.push(...items);
+        } else {
+          current.value.lines.push(...items);
+        }
+      }
+    }
+  }
+  return sections;
+};
 
 const refsText = (refs: readonly number[]): string => pipe(refs, Arr.map(String), Arr.join(" "));
 

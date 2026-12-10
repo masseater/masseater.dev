@@ -2,7 +2,7 @@ import { Array as Arr, Boolean as Bool, Option, String as Str, pipe } from "effe
 
 import type { Scene } from "./fingerprint.ts";
 import type { Inventory } from "./inventory.ts";
-import { WILDCARD, coveringApp, hostOf } from "./surface.ts";
+import { WILDCARD, coveringApp } from "./surface.ts";
 
 /** @hime5 exposure-check.probes.probe-purpose */
 export type ProbePurpose = "access" | "mcp" | "oauth-discovery";
@@ -122,11 +122,14 @@ const hostProbes =
     ];
   };
 
+const hostnameOf = (url: string): Option.Option<string> =>
+  Option.liftThrowable((text: string) => Str.toLowerCase(new URL(text).hostname))(url);
+
 const mcpServerProbes = (inventory: Inventory): readonly Probe[] =>
   pipe(
     inventory.mcpServers,
     Arr.map((server) => server.url),
-    Arr.filter((url) => inZones(inventory.zones)(hostOf(Str.replace(/^https?:\/\//u, "")(url)))),
+    Arr.filter((url) => Option.exists(hostnameOf(url), inZones(inventory.zones))),
     Arr.dedupe,
     Arr.map(mcpProbe),
   );

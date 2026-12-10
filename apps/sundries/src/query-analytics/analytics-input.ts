@@ -1,4 +1,4 @@
-import { Schema } from "effect";
+import { Schema, String as Str } from "effect";
 
 /** @hime5 sundries.analytics-input.default-days */
 export const DEFAULT_DAYS = 7;
@@ -10,7 +10,7 @@ const MIN_DAYS = 1;
 const MAX_DAYS = 30;
 
 /** @hime5 sundries.analytics-input.path */
-const Path = Schema.String.check(Schema.isPattern(/^\//u)).annotate({
+const Path = Schema.String.check(Schema.makeFilter(Str.startsWith("/"))).annotate({
   description:
     "Such as /satsuei-lab/. Adds daily, referrer and country breakdowns. Omit for per-path totals, which are sampled",
 });

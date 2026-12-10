@@ -1,5 +1,6 @@
 import {
   Array as Arr,
+  DateTime,
   Effect,
   Option,
   Order,
@@ -9,8 +10,13 @@ import {
   pipe,
 } from "effect";
 
+const isIsoDate = (value: string): boolean =>
+  Option.exists(DateTime.make(value), (dateTime) => DateTime.formatIsoDateUtc(dateTime) === value);
+
 /** @hime5 sloppedia.article.date-string-schema */
-const DateString = Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/u));
+const DateString = Schema.String.check(
+  Schema.makeFilter(isIsoDate, { identifier: "IsoDate", description: "a YYYY-MM-DD date" }),
+);
 
 /** @hime5 sloppedia.article.infobox-row-schema */
 export const InfoboxRowSchema = Schema.Struct({
@@ -55,15 +61,19 @@ export type Article = typeof ArticleSchema.Type;
 
 const decodeFrontmatter = Schema.decodeUnknownEffect(Frontmatter);
 
-/** @hime5 sloppedia.article.extension */
-const EXTENSION = /\.mdx?$/u;
+const withoutMarkdownExtension = (name: string): string => {
+  if (Str.endsWith(".mdx")(name)) {
+    return Str.slice(0, -".mdx".length)(name);
+  }
+  return Str.endsWith(".md")(name) ? Str.slice(0, -".md".length)(name) : name;
+};
 
 const slugOf = (path: string): string =>
   pipe(
     Str.split(path, "/"),
     Arr.last,
     Option.getOrElse(() => path),
-    Str.replace(EXTENSION, ""),
+    withoutMarkdownExtension,
   );
 
 const articleOf = ([path, frontmatter]: readonly [string, unknown]): Effect.Effect<

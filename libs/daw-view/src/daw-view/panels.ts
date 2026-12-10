@@ -7,8 +7,16 @@ const span = make("span");
 const canvas = make("canvas");
 const section = make("section");
 
-/** @hime5 daw-view.panels.scheme */
-const SCHEME = /^https?:\/\//u;
+/** @hime5 daw-view.panels.web-schemes */
+const WEB_SCHEMES = new Set(["http:", "https:"]);
+
+const withoutScheme = (href: string): string => {
+  if (!URL.canParse(href)) {
+    return href;
+  }
+  const { protocol } = new URL(href);
+  return WEB_SCHEMES.has(protocol) ? Str.slice(`${protocol}//`.length)(href) : href;
+};
 
 /** @hime5 daw-view.panels.class */
 const CLASS = {
@@ -137,7 +145,7 @@ export const rollPanel = (): RollPanel => {
 };
 
 const linkOf = (href: string): HTMLElement => {
-  const link = make("a")(CLASS.link, [pipe(href, Str.replace(SCHEME, ""))]);
+  const link = make("a")(CLASS.link, [withoutScheme(href)]);
   return withAttributes({ href, target: "_blank", rel: "noopener" })(link);
 };
 

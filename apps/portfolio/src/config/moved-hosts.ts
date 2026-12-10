@@ -6,7 +6,15 @@ import { Array as Arr, Record as Rec, String as Str, pipe } from "effect";
 const MOVED_STATUS = 301;
 
 /** @hime5 portfolio.moved-hosts.trailing-slash */
-const TRAILING_SLASH = /\/$/u;
+const TRAILING_SLASH = "/";
+
+/** @hime5 portfolio.moved-hosts.start */
+const START = 0;
+
+const withoutTrailingSlash = (url: string): string =>
+  Str.endsWith(TRAILING_SLASH)(url)
+    ? Str.slice(START, url.length - TRAILING_SLASH.length)(url)
+    : url;
 
 /** @hime5 portfolio.config.moved-hosts.moved-host */
 export type MovedHost = Readonly<{ id: string; host: string; target: string }>;
@@ -19,10 +27,7 @@ const pathOnlyTargets: Readonly<Record<string, string>> = {
 
 /** @hime5 portfolio.moved-hosts.targets */
 const targets: Readonly<Record<string, string>> = {
-  ...pipe(
-    portfolio.externalSections,
-    Rec.map((url) => Str.replace(TRAILING_SLASH, "")(url)),
-  ),
+  ...pipe(portfolio.externalSections, Rec.map(withoutTrailingSlash)),
   ...pathOnlyTargets,
 };
 

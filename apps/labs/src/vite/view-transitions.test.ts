@@ -1,3 +1,4 @@
+import { String as Str } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 
 import { viewTransitionTags } from "./view-transitions.ts";
@@ -15,6 +16,6 @@ describe("view transitions on lab pages", () => {
         injectTo: "head",
       },
     ]);
-    expect(import.meta.resolve(STYLESHEET)).toMatch(/view-transition\.css$/u);
+    expect(Str.endsWith("view-transition.css")(import.meta.resolve(STYLESHEET))).toBe(true);
   });
 });

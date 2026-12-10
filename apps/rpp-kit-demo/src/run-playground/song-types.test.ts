@@ -74,10 +74,13 @@ const PROBE = pipe(
 );
 
 /** @hime5 rpp-kit-demo.song-types.test.empty-argument */
-const EMPTY_ARGUMENT = /""\)/gu;
+const EMPTY_ARGUMENT = '"")';
 
 /** @hime5 rpp-kit-demo.song-types.test.closing-quote */
 const CLOSING_QUOTE = '")'.length - '"'.length;
+
+/** @hime5 rpp-kit-demo.song-types.test.start */
+const START = 0;
 
 /** @hime5 rpp-kit-demo.song-types.test.probed */
 type Probed = Readonly<{ errors: readonly string[]; completions: readonly (readonly string[])[] }>;
@@ -101,16 +104,14 @@ const checkerOf: Effect.Effect<Checker, never, FileSystem.FileSystem> = FileSyst
 );
 
 const emptyArguments = (): readonly number[] =>
-  pipe(
-    PROBE,
-    Str.matchAll(EMPTY_ARGUMENT),
-    Arr.fromIterable,
-    Arr.flatMap(({ index }) =>
-      pipe(
-        Option.fromNullishOr(index),
-        Option.map((start) => start + CLOSING_QUOTE),
-        Option.toArray,
-      ),
+  Arr.unfold(START, (cursor) =>
+    pipe(
+      Str.slice(cursor)(PROBE),
+      Str.indexOf(EMPTY_ARGUMENT),
+      Option.map((offset) => {
+        const start = cursor + offset;
+        return [start + CLOSING_QUOTE, start + EMPTY_ARGUMENT.length] as const;
+      }),
     ),
   );
 

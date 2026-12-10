@@ -23,10 +23,7 @@ export interface Pair {
 type Counts = Readonly<Record<string, number>>;
 
 const charactersOf = (text: string): readonly string[] =>
-  Array.from(
-    pipe(text, Str.normalize("NFKC"), Str.replaceAll(/\s/gu, ""), Str.matchAll(/./gsu)),
-    ([character]) => character,
-  );
+  Array.from(pipe(text, Str.normalize("NFKC"), Str.replaceAll(/\s/gu, "")));
 
 const codesFor = (characters: readonly string[]): Readonly<Record<string, string>> =>
   Rec.fromEntries(

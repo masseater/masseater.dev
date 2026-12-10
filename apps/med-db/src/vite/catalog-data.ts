@@ -1,5 +1,4 @@
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
-import { groupOf } from "@r_masseater/node-repo/text";
 import {
   Array as Arr,
   Effect,
@@ -33,8 +32,14 @@ const PREFIX = "virtual:med-db/";
 /** @hime5 med-db.catalog-data.resolved */
 const RESOLVED = "\0virtual:med-db/";
 
-/** @hime5 med-db.catalog-data.file */
-const FILE = /^(?<id>[1-9]\d*)\.json$/u;
+/** @hime5 med-db.catalog-data.json-extension */
+const JSON_EXTENSION = ".json";
+
+/** @hime5 med-db.catalog-data.start */
+const START = 0;
+
+/** @hime5 med-db.catalog-data.min-id */
+const MIN_ID = 1;
 
 /** @hime5 med-db.catalog-data.read-at-once */
 const READ_AT_ONCE = 64;
@@ -58,12 +63,17 @@ type Listed = Readonly<{ name: string; id: number }>;
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
-const listedOf = (name: string): readonly Listed[] =>
-  pipe(
-    groupOf("id")(FILE.exec(name)),
-    Option.map((id) => ({ name, id: Number(id) })),
-    Option.toArray,
-  );
+const listedOf = (name: string): readonly Listed[] => {
+  if (!Str.endsWith(JSON_EXTENSION)(name)) {
+    return [];
+  }
+  const stem = Str.slice(START, name.length - JSON_EXTENSION.length)(name);
+  const id = Number(stem);
+  if (!Number.isSafeInteger(id) || id < MIN_ID || id.toString() !== stem) {
+    return [];
+  }
+  return [{ name, id }];
+};
 
 const byId = Order.mapInput(Order.Number, ({ id }: Readonly<{ id: number }>) => id);
 

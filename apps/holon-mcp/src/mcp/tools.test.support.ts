@@ -1,8 +1,7 @@
 import { makeD1 } from "@masseater.dev/d1-test";
 import { authInfoOf } from "@masseater.dev/mcp-tool-call";
 import { createMcpHandler } from "@modelcontextprotocol/server";
-import { groupOf } from "@r_masseater/node-repo/text";
-import { Array as Arr, Boolean as Bool, Effect, Option, Schema, pipe } from "effect";
+import { Array as Arr, Boolean as Bool, Effect, Option, Schema, String as Str, pipe } from "effect";
 
 import type { RequestBindings } from "#/claude-request/index.ts";
 
@@ -51,8 +50,8 @@ export type Args = Readonly<Record<string, unknown>>;
 /** @hime5 holon-mcp.tools.test.support.called */
 export type Called = Readonly<{ isError: boolean; text: string }>;
 
-/** @hime5 holon-mcp.tools.test.support.data-line */
-const DATA_LINE = /^data: (?<json>.+)$/mu;
+/** @hime5 holon-mcp.tools.test.support.data-prefix */
+const DATA_PREFIX = "data: ";
 
 /** @hime5 holon-mcp.tools.test.support.call-result */
 const CallResult = Schema.Struct({
@@ -75,9 +74,18 @@ const mcpRequest = (body: string): Request =>
     body,
   });
 
+const dataLineOf = (line: string): Option.Option<string> => {
+  if (!Str.startsWith(DATA_PREFIX)(line) || line.length === DATA_PREFIX.length) {
+    return Option.none();
+  }
+  return Option.some(Str.slice(DATA_PREFIX.length)(line));
+};
+
 const payloadOf = (text: string): string =>
   pipe(
-    groupOf("json")(DATA_LINE.exec(text)),
+    text,
+    Str.split("\n"),
+    Arr.findFirstMap(dataLineOf),
     Option.getOrElse(() => text),
   );
 

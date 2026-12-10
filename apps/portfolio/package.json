@@ -48,6 +48,7 @@
     "mdast-util-mdx-jsx": "catalog:",
     "mdast-util-to-string": "catalog:",
     "naga-wasm": "catalog:",
+    "parse5": "catalog:",
     "react": "catalog:",
     "remark-directive": "catalog:",
     "remark-frontmatter": "catalog:",

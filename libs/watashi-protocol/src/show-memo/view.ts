@@ -37,10 +37,15 @@ const List = Schema.Struct({
   items: Schema.NonEmptyArray(Line),
 });
 
+const isHttpsUrl = (value: string): boolean =>
+  URL.canParse(value) && new URL(value).protocol === "https:";
+
 /** @hime5 watashi-protocol.view.link-item-schema */
 const LinkItem = Schema.Struct({
   label: Line,
-  href: Schema.String.check(Schema.isPattern(/^https:\/\//u)),
+  href: Schema.String.check(
+    Schema.makeFilter(isHttpsUrl, { identifier: "HttpsUrl", description: "an https:// URL" }),
+  ),
 });
 
 /** @hime5 watashi-protocol.view.links-schema */

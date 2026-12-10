@@ -30,8 +30,11 @@ const CONFIG_FILE = "sequoia.json";
 /** @hime5 portfolio.standard-site-paths-command.page-size */
 const PAGE_SIZE = 100;
 
-/** @hime5 portfolio.standard-site-paths-command.markdown */
-const MARKDOWN = /\.md$/u;
+/** @hime5 portfolio.standard-site-paths-command.markdown-extension */
+const MARKDOWN_EXTENSION = ".md";
+
+/** @hime5 portfolio.standard-site-paths-command.start */
+const START = 0;
 
 /** @hime5 portfolio.standard-site-paths-command.sequoia-config */
 const SequoiaConfig = Schema.fromJsonString(Schema.Struct({ publicationUri: Schema.String }));
@@ -164,8 +167,8 @@ const slugsIn = (
     Effect.map((names) =>
       pipe(
         names,
-        Arr.filter(Str.endsWith(".md")),
-        Arr.map((name) => Str.replace(MARKDOWN, "")(name)),
+        Arr.filter(Str.endsWith(MARKDOWN_EXTENSION)),
+        Arr.map((name) => Str.slice(START, name.length - MARKDOWN_EXTENSION.length)(name)),
       ),
     ),
   );

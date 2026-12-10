@@ -1,15 +1,14 @@
-import { groupOf } from "@r_masseater/node-repo/text";
+import { extname } from "node:path";
+
 import { Array as Arr, Effect, FileSystem, Option, Path, String as Str, pipe } from "effect";
 import type { PlatformError } from "effect";
+import { Window } from "happy-dom";
 
-/** @hime5 plover.prerender-paths.link */
-const LINK = /href="(?<href>[^"#?]*)/gu;
+/** @hime5 plover.prerender-paths.origin */
+const ORIGIN = "http://plover.invalid";
 
-/** @hime5 plover.prerender-paths.extension */
-const EXTENSION = /\.[a-z0-9]+$/iu;
-
-/** @hime5 plover.prerender-paths.trailing-slash */
-const TRAILING_SLASH = /\/$/u;
+/** @hime5 plover.prerender-paths.window */
+const window = new Window({ url: ORIGIN });
 
 /**
  * @hime5 plover.prerender-paths.prerender-header
@@ -25,7 +24,7 @@ export const PRERENDER_LIST = "_prerender";
 
 /** @internal */
 export const withoutTrailingSlash = (base: string): string =>
-  pipe(base, Str.replace(TRAILING_SLASH, ""));
+  Str.endsWith("/")(base) ? Str.slice(0, -1)(base) : base;
 
 /** @internal */
 export const pagePath =
@@ -40,21 +39,29 @@ export const pagePath =
 const isPageLink =
   (base: string) =>
   (href: string): boolean =>
-    Str.startsWith(base)(href) && !EXTENSION.test(href) && !Str.startsWith(`${base}_`)(href);
+    Str.startsWith(base)(href) && extname(href) === "" && !Str.startsWith(`${base}_`)(href);
 
-const hrefOf = (match: RegExpMatchArray): readonly string[] =>
-  Option.toArray(groupOf("href")(match));
+const pathnameOf = (rawHref: string): Option.Option<string> => {
+  if (!Str.startsWith("/")(rawHref) || !URL.canParse(rawHref, ORIGIN)) {
+    return Option.none();
+  }
+  const url = new URL(rawHref, ORIGIN);
+  return url.origin === ORIGIN ? Option.some(url.pathname) : Option.none();
+};
 
 /** @internal */
 export const linksOf =
   (base: string) =>
-  (html: string): readonly string[] =>
-    pipe(
-      Arr.fromIterable(Str.matchAll(LINK)(html)),
-      Arr.flatMap(hrefOf),
+  (html: string): readonly string[] => {
+    const document = new window.DOMParser().parseFromString(html, "text/html");
+    return pipe(
+      Arr.fromIterable(document.querySelectorAll("[href]")),
+      Arr.filterMap((element) => Option.fromNullishOr(element.getAttribute("href"))),
+      Arr.filterMap(pathnameOf),
       Arr.filter(isPageLink(base)),
       Arr.dedupe,
     );
+  };
 
 /** @internal */
 export const fileOf = (base: string, page: string): string => {

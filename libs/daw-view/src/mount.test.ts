@@ -84,7 +84,7 @@ describe("the transport of a mounted song", () => {
   it.live("says why a song could not be rendered", () =>
     Effect.gen(function* test() {
       yield* mount(fixtureOf({ click: `${CLICK}.missing` }).song);
-      yield* Effect.promise(() => expect.element(page.getByText(/^error: /u)).toBeVisible());
+      yield* Effect.promise(() => expect.element(page.getByText("error: ")).toBeVisible());
     }),
   );
 });

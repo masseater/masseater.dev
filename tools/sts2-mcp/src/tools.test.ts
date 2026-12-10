@@ -1,6 +1,5 @@
 import { expect, it } from "@effect/vitest";
 import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
-import { groupOf } from "@r_masseater/node-repo/text";
 import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
 
 import type { Output } from "#/api/index.ts";
@@ -34,8 +33,8 @@ const decodeResult = Schema.decodeEffect(
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
-/** @hime5 sts2-mcp.tools.test.data-line */
-const DATA_LINE = /^data: (?<json>.+)$/mu;
+/** @hime5 sts2-mcp.tools.test.data-prefix */
+const DATA_PREFIX = "data: ";
 
 /** @hime5 sts2-mcp.tools.test.host-port */
 const HOST_PORT = 47_100;
@@ -83,7 +82,10 @@ const callTool = (game: FakeGame, call: Call): Effect.Effect<Outcome> =>
     );
     const text = yield* Effect.promise(() => response.text());
     const json = pipe(
-      groupOf("json")(DATA_LINE.exec(text)),
+      Arr.fromIterable(Str.linesIterator(text)),
+      Arr.findFirst(Str.startsWith(DATA_PREFIX)),
+      Option.map((line) => Str.slice(DATA_PREFIX.length)(line)),
+      Option.filter(Str.isNonEmpty),
       Option.getOrElse(() => text),
     );
     const { result } = yield* decodeResult(json);

@@ -49,7 +49,9 @@ it.effect("runs the extraction with the typed key and shows the lines", () =>
         RunPanelMessage.SucceededExtract({ lines: [{ label: "合計", value: "1,000" }] }),
       )
       .expect(HtmlLocator.role("table"))
-      .toHaveText(/1,000/u);
+      .toExist()
+      .expect(HtmlLocator.role("cell"))
+      .toHaveText("1,000");
   }),
 );
 

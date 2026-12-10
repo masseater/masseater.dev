@@ -18,7 +18,8 @@ const SEE_OTHER = 303;
 export const NO_STORE = { "cache-control": "no-store" } as const;
 
 /** @internal */
-export const pathOf = (route: string): string => `${base}${pipe(route, Str.replace(/^\//u, ""))}`;
+export const pathOf = (route: string): string =>
+  `${base}${Str.startsWith("/")(route) ? Str.slice(1)(route) : route}`;
 
 /** @internal */
 export const wantsPage = (request: HttpServerRequest.HttpServerRequest): boolean =>
