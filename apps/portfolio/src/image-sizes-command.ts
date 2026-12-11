@@ -69,17 +69,28 @@ const hasCommonsHash = (h1: string | undefined, h2: string | undefined): boolean
   Str.isString(h2) &&
   h2.length === HASH_TWO_LENGTH;
 
+const isThumbTail = (
+  kind: string | undefined,
+  h1: string | undefined,
+  h2: string | undefined,
+): boolean => kind === "thumb" && hasCommonsHash(h1, h2);
+
+const thumbEntry = (url: string, fileName: string, thumb: string): Option.Option<Wanted> =>
+  pipe(
+    parseWidth(thumb),
+    Option.map((width) => ({ url, file: fileOf(fileName), width: Option.some(width) })),
+  );
+
 const thumbWantedOf = (url: string, segments: readonly string[]): Option.Option<Wanted> => {
   const [kind, h1, h2, file, thumbName] = Arr.takeRight(segments, THUMB_TAIL_LENGTH);
-  const valid =
-    kind === "thumb" && hasCommonsHash(h1, h2) && Str.isString(file) && Str.isString(thumbName);
-  if (!valid) {
+  if (!isThumbTail(kind, h1, h2)) {
     return Option.none();
   }
-  return pipe(
-    parseWidth(thumbName),
-    Option.map((width) => ({ url, file: fileOf(file), width: Option.some(width) })),
-  );
+  const names = Option.all({
+    fileName: Option.fromUndefinedOr(file),
+    thumb: Option.fromUndefinedOr(thumbName),
+  });
+  return Option.flatMap(names, ({ fileName, thumb }) => thumbEntry(url, fileName, thumb));
 };
 
 const originalWantedOf = (url: string, segments: readonly string[]): Option.Option<Wanted> => {
