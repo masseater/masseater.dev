@@ -2,8 +2,8 @@ import { Array as Arr, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
 import type { ManagedRepository } from "./github-repositories.ts";
-import { MERGE_POLICY, activeOf, protectedOf, targetsOf } from "./repository-plan.ts";
-import type { Plan } from "./repository-plan.ts";
+import { MERGE_POLICY, isProtected, targetsOf } from "./repository-plan.ts";
+import type { Plan, Target } from "./repository-plan.ts";
 
 const repository = (
   id: number,
@@ -52,10 +52,11 @@ const propsOf = (name: string): unknown =>
     Arr.findFirst((target) => target.name === name),
   );
 
-const namesOf = (items: readonly ManagedRepository[]): readonly string[] =>
+const namesOf = (keep: (target: Target) => boolean): readonly string[] =>
   pipe(
-    items,
-    Arr.map((item) => item.name),
+    targetsOf(plan, managed),
+    Arr.filter(keep),
+    Arr.map((target) => target.name),
   );
 
 test("PUBLISHES に入れた private のリポジトリは public にして説明を付ける", () => {
@@ -73,10 +74,10 @@ test("アーカイブするリポジトリは archived だけを変える", () =
   expect(propsOf("old")).toMatchObject({ _tag: "Some", value: { props: { archived: true } } });
 });
 
-test("ルールセットは今 public のリポジトリにだけ当て、公開待ちの private には当てない", () => {
-  expect(namesOf(protectedOf(plan, managed))).toStrictEqual(["site"]);
+test("PUBLISHES に入れた private のリポジトリは、公開する回から public として設定とルールセットを当てる", () => {
+  expect(namesOf(isProtected)).toStrictEqual(["app", "site"]);
 });
 
 test("設定はアーカイブしないリポジトリにだけ当てる", () => {
-  expect(namesOf(activeOf(plan, managed))).toStrictEqual(["app", "notes", "site"]);
+  expect(namesOf((target) => !target.archiving)).toStrictEqual(["app", "notes", "site"]);
 });
