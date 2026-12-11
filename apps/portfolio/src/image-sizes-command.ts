@@ -90,7 +90,10 @@ const thumbWantedOf = (url: string, segments: readonly string[]): Option.Option<
     fileName: Option.fromUndefinedOr(file),
     thumb: Option.fromUndefinedOr(thumbName),
   });
-  return Option.flatMap(names, ({ fileName, thumb }) => thumbEntry(url, fileName, thumb));
+  return pipe(
+    names,
+    Option.flatMap(({ fileName, thumb }) => thumbEntry(url, fileName, thumb)),
+  );
 };
 
 const originalWantedOf = (url: string, segments: readonly string[]): Option.Option<Wanted> => {
