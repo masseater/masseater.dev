@@ -4,14 +4,8 @@ import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-provi
 import { RemovalPolicy, Stack } from "alchemy";
 import { Effect, Hash } from "effect";
 
-import {
-  APP_NAME,
-  LIMITS,
-  PREFIX,
-  SECONDS_PER_DAY,
-  TELEMETRY_HOST,
-  requireAppPrefix,
-} from "./src/config/index.ts";
+import { APP_NAME, PREFIX, TELEMETRY_HOST, requireAppPrefix } from "./src/app-name.ts";
+import { LIMITS, SECONDS_PER_DAY } from "./src/config/index.ts";
 
 /** @hime5 telemetry-sink.alchemy.run.limiter */
 const LIMITER = Workers.RateLimit("LIMITER", {

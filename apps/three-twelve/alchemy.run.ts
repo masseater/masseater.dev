@@ -6,15 +6,8 @@ import { Stack } from "alchemy";
 import { Build } from "alchemy/Command";
 import { Effect, Hash, Option } from "effect";
 
-import {
-  APP_NAME,
-  PREFIX,
-  requireAppPrefix,
-  BASE_PATH,
-  CRON,
-  PLAYER_IMAGE,
-  ZONE,
-} from "./src/config/index.ts";
+import { APP_NAME, PREFIX, requireAppPrefix } from "./src/app-name.ts";
+import { BASE_PATH, CRON, PLAYER_IMAGE, ZONE } from "./src/config/index.ts";
 
 /** @hime5 three-twelve.alchemy.run.bundle-dir */
 const BUNDLE_DIR = "dist/player";

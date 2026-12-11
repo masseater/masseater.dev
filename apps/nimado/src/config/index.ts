@@ -14,5 +14,4 @@ export {
   YOUTUBE_TERMS_URL,
   YOUTUBE_WATCH_URL,
 } from "./site.ts";
-export { APP_NAME, requireAppPrefix } from "./app-name.ts";
 export { ZONE } from "./cloudflare.ts";

@@ -4,14 +4,8 @@ import { sampledStackProps } from "@masseater.dev/cloudflare-account/traced-prov
 import { RemovalPolicy, Stack } from "alchemy";
 import { Effect, Hash } from "effect";
 
-import {
-  APP_NAME,
-  CACHE_HOST,
-  LIMITS,
-  PREFIX,
-  SECONDS_PER_DAY,
-  requireAppPrefix,
-} from "./src/config/index.ts";
+import { APP_NAME, CACHE_HOST, PREFIX, requireAppPrefix } from "./src/app-name.ts";
+import { LIMITS, SECONDS_PER_DAY } from "./src/config/index.ts";
 
 /** @hime5 task-cache.alchemy.run.orphan-grace-days */
 const ORPHAN_GRACE_DAYS = 1;

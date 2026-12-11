@@ -5,5 +5,4 @@ export { THUMBNAIL_RIGHTS } from "./credit.ts";
 export { AppRoute, CreditsRoute, MosaicRoute, PRERENDERED } from "./routes.ts";
 /** @stability experimental */
 export type { AppRouteType } from "./routes.ts";
-export { APP_NAME, requireAppPrefix } from "./app-name.ts";
 export { ZONE } from "./cloudflare.ts";

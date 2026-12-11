@@ -1,4 +1,3 @@
-export { APP_NAME, requireAppPrefix } from "./app-name.ts";
 export {
   BASE_PATH,
   CONTENT_DIR,

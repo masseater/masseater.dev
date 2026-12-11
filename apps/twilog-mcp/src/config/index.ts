@@ -13,4 +13,3 @@ export const SERVER_NAME = "twilog";
 /** @hime5 twilog-mcp.config.tool-call-dataset */
 export const TOOL_CALL_DATASET = "masseater_dev_twilog_tool_calls";
 export type { AppEnv } from "./app-env.ts";
-export { APP_NAME, PREFIX, requireAppPrefix } from "./app-name.ts";

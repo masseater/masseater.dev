@@ -8,14 +8,8 @@ import { Effect } from "effect";
 
 import { storage } from "./alchemy.storage.ts";
 import { backgroundWorkers, mcpAccess } from "./alchemy.workers.ts";
-import {
-  APP_NAME,
-  PREFIX,
-  requireAppPrefix,
-  MCP_URL,
-  SITE_HOST,
-  TOOL_CALL_DATASET,
-} from "./src/config/index.ts";
+import { APP_NAME, PREFIX, requireAppPrefix } from "./src/app-name.ts";
+import { MCP_URL, SITE_HOST, TOOL_CALL_DATASET } from "./src/config/index.ts";
 
 /** @hime5 watashi-mcp.alchemy.run.web */
 const web = Effect.gen(function* web() {
