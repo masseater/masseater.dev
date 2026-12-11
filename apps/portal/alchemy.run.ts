@@ -14,7 +14,8 @@ import type {
 import { Stack } from "alchemy";
 import { Effect } from "effect";
 
-import { APP_NAME, PREFIX, requireAppPrefix, SITE_HOST } from "./src/config/index.ts";
+import { APP_NAME, PREFIX, requireAppPrefix } from "./src/app-name.ts";
+import { SITE_HOST } from "./src/config/index.ts";
 
 /** @hime5 portal.alchemy.run.prod */
 const PROD = "prod";

@@ -150,7 +150,10 @@ const repository = await repositoryConfig({
   },
   run: {
     remoteCache: "https://task-cache.masseater.dev/projects",
-    tasks: { "db-check-all": "vp run -r db:check" },
+    tasks: {
+      "db-check-all": "vp run -r db:check",
+      "browser-imports": "node libs/plover/bin/check-browser-imports.ts",
+    },
   },
   tools: {
     dotnet: {
