@@ -206,8 +206,8 @@ catalogs:
     drizzle-kit: 1.0.0-rc.5-ab785fc
     drizzle-orm: 1.0.0-rc.5-ab785fc
     effect: 4.2.1
-    fallow: 3.54.0
-    fallow-type-aware: 3.54.0
+    fallow: 3.55.0
+    fallow-type-aware: 3.55.0
     tailwindcss: 4.3.5
     tsrs: 7.1.0-rc.2
     typescript: 7.1.0-beta
