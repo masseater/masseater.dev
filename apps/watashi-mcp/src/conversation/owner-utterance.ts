@@ -60,7 +60,10 @@ const hasTag = (node: DefaultTreeAdapterTypes.Node, tags: ReadonlySet<string>): 
     return true;
   }
   if ("childNodes" in node) {
-    return Arr.some(node.childNodes, (child) => hasTag(child, tags));
+    return pipe(
+      node.childNodes,
+      Arr.some((child) => hasTag(child, tags)),
+    );
   }
   return false;
 };
@@ -77,7 +80,7 @@ const collectSpoken = (node: DefaultTreeAdapterTypes.Node): readonly string[] =>
     return [Str.trim(textContentOf(node))];
   }
   if ("childNodes" in node) {
-    return Arr.flatMap(node.childNodes, collectSpoken);
+    return pipe(node.childNodes, Arr.flatMap(collectSpoken));
   }
   return [];
 };

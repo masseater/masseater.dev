@@ -1,14 +1,8 @@
-import { Effect, Option, String as Str, pipe } from "effect";
+import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 
 import type { Target } from "#/admit-caller/index.ts";
 import { Limits } from "#/config/index.ts";
 import type { BlobRef } from "#/entry/index.ts";
-
-/** @hime5 task-cache.route.plain-pattern */
-const PLAIN_PATTERN = new URLPattern({ pathname: "/projects/:namespace/:plain" });
-
-/** @hime5 task-cache.route.blob-pattern */
-const BLOB_PATTERN = new URLPattern({ pathname: "/projects/:namespace/blob/:blobKey" });
 
 /** @hime5 task-cache.route.namespace-pattern */
 const NAMESPACE_PATTERN = /^[a-z0-9][a-z0-9._-]{0,62}$/u;
@@ -56,48 +50,58 @@ const parseBlobRef = (blobKey: string): Option.Option<BlobRef> =>
     }),
   );
 
-const plainRouteOf = (request: Request, url: URL): Option.Option<Routed> =>
+const namespaceOf = (raw: string | undefined): Option.Option<string> =>
   pipe(
-    Option.fromNullishOr(PLAIN_PATTERN.exec({ pathname: url.pathname })),
-    Option.flatMap(({ pathname: { groups } }) =>
-      Option.all({
-        namespace: pipe(
-          Option.fromNullishOr(groups["namespace"]),
-          Option.filter((value) => NAMESPACE_PATTERN.test(value)),
-        ),
-        plain: pipe(
-          Option.fromNullishOr(groups["plain"]),
-          Option.filter((value) => PLAIN_ACTIONS.has(value)),
-        ),
-      }),
-    ),
-    Option.map(({ namespace, plain }): Routed => ({
-      namespace,
-      audience: `${url.origin}/projects/${namespace}`,
-      action: `${request.method} ${plain}`,
+    Option.fromUndefinedOr(raw),
+    Option.filter((value) => NAMESPACE_PATTERN.test(value)),
+  );
+
+const plainRouteOf = (request: Request, url: URL): Option.Option<Routed> => {
+  const [leading, projects, rawNamespace, rawPlain, ...extra] = Str.split(url.pathname, "/");
+  if (leading !== "" || projects !== "projects" || !Arr.isReadonlyArrayEmpty(extra)) {
+    return Option.none();
+  }
+  const namespace = namespaceOf(rawNamespace);
+  const plain = pipe(
+    Option.fromUndefinedOr(rawPlain),
+    Option.filter((value) => PLAIN_ACTIONS.has(value)),
+  );
+  return pipe(
+    Option.all({ namespace, plain }),
+    Option.map((matched): Routed => ({
+      namespace: matched.namespace,
+      audience: `${url.origin}/projects/${matched.namespace}`,
+      action: `${request.method} ${matched.plain}`,
       blob: Option.none(),
     })),
   );
+};
 
-const blobRouteOf = (request: Request, url: URL): Option.Option<Routed> =>
-  pipe(
-    Option.fromNullishOr(BLOB_PATTERN.exec({ pathname: url.pathname })),
-    Option.flatMap(({ pathname: { groups } }) =>
-      Option.all({
-        namespace: pipe(
-          Option.fromNullishOr(groups["namespace"]),
-          Option.filter((value) => NAMESPACE_PATTERN.test(value)),
-        ),
-        blob: pipe(Option.fromNullishOr(groups["blobKey"]), Option.flatMap(parseBlobRef)),
-      }),
-    ),
-    Option.map(({ namespace, blob }): Routed => ({
-      namespace,
-      audience: `${url.origin}/projects/${namespace}`,
+const blobRouteOf = (request: Request, url: URL): Option.Option<Routed> => {
+  const [leading, projects, rawNamespace, operation, rawBlobKey, ...extra] = Str.split(
+    url.pathname,
+    "/",
+  );
+  if (
+    leading !== "" ||
+    projects !== "projects" ||
+    operation !== BLOB_OPERATION ||
+    !Arr.isReadonlyArrayEmpty(extra)
+  ) {
+    return Option.none();
+  }
+  const namespace = namespaceOf(rawNamespace);
+  const blob = pipe(Option.fromUndefinedOr(rawBlobKey), Option.flatMap(parseBlobRef));
+  return pipe(
+    Option.all({ namespace, blob }),
+    Option.map((matched): Routed => ({
+      namespace: matched.namespace,
+      audience: `${url.origin}/projects/${matched.namespace}`,
       action: `${request.method} ${BLOB_OPERATION}`,
-      blob: Option.some(blob),
+      blob: Option.some(matched.blob),
     })),
   );
+};
 
 /** @internal */
 export const routeOf = (request: Request): Option.Option<Routed> => {

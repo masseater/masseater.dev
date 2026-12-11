@@ -1,6 +1,5 @@
 import { createMcpHandler } from "@modelcontextprotocol/server";
 import type { McpServer } from "@modelcontextprotocol/server";
-import { groupOf } from "@r_masseater/node-repo/text";
 import {
   Array as Arr,
   Effect,
@@ -35,10 +34,13 @@ export type Scene = Readonly<{
 /** @hime5 sundries.tools.test.support.sent-request */
 export type Sent = Readonly<{ method: string; path: string; body: unknown }>;
 
+/** @hime5 sundries.tools.test.support.path-matcher */
+type PathMatcher = (path: string) => Option.Option<Readonly<Record<string, string>>>;
+
 /** @hime5 sundries.tools.test.support.route */
 type Route = Readonly<{
   method: string;
-  path: URLPattern;
+  match: PathMatcher;
   answer: (
     scene: Scene,
     groups: Readonly<Record<string, string | undefined>>,
@@ -123,16 +125,47 @@ const scene = MutableRef.make(DEFAULT_SCENE);
 /** @hime5 sundries.tools.test.support.sent */
 const sent = MutableRef.make<readonly Sent[]>([]);
 
+/** @hime5 sundries.tools.test.support.digits */
+const DIGITS = /^[0-9]+$/u;
+
+/** @hime5 sundries.tools.test.support.pull-merge-prefix */
+const PULL_MERGE_PREFIX = `${REPO}/pulls/`;
+
+/** @hime5 sundries.tools.test.support.pull-merge-suffix */
+const PULL_MERGE_SUFFIX = "/merge";
+
+const exactPath =
+  (expected: string): PathMatcher =>
+  (path) =>
+    Option.liftPredicate({}, () => path === expected);
+
+const prefixPath =
+  (prefix: string, key: string): PathMatcher =>
+  (path) => {
+    if (!Str.startsWith(prefix)(path) || path.length === prefix.length) {
+      return Option.none();
+    }
+    return Option.some({ [key]: Str.slice(prefix.length)(path) });
+  };
+
+const mergePullPath: PathMatcher = (path) => {
+  if (!Str.startsWith(PULL_MERGE_PREFIX)(path) || !Str.endsWith(PULL_MERGE_SUFFIX)(path)) {
+    return Option.none();
+  }
+  const number = Str.slice(PULL_MERGE_PREFIX.length, path.length - PULL_MERGE_SUFFIX.length)(path);
+  return Option.liftPredicate({ number }, () => DIGITS.test(number));
+};
+
 /** @hime5 sundries.tools.test.support.routes */
 const routes: readonly Route[] = [
   {
     method: "GET",
-    path: new URLPattern({ pathname: `${REPO}/git/ref/heads/main` }),
+    match: exactPath(`${REPO}/git/ref/heads/main`),
     answer: () => ok(refAt("main", MAIN_SHA)),
   },
   {
     method: "GET",
-    path: new URLPattern({ pathname: `${REPO}/git/ref/heads/:branch(.+)` }),
+    match: prefixPath(`${REPO}/git/ref/heads/`, "branch"),
     answer: ({ branches }, { branch = "" }) =>
       Option.match(
         Option.liftPredicate(branch, (name) => Arr.contains(branches, name)),
@@ -144,7 +177,7 @@ const routes: readonly Route[] = [
   },
   {
     method: "POST",
-    path: new URLPattern({ pathname: `${REPO}/git/refs` }),
+    match: exactPath(`${REPO}/git/refs`),
     answer: ({ branches }, _groups, body) =>
       Option.match(
         Option.liftPredicate(refNameOf(body), (name) => !Arr.contains(branches, name)),
@@ -156,12 +189,12 @@ const routes: readonly Route[] = [
   },
   {
     method: "PATCH",
-    path: new URLPattern({ pathname: `${REPO}/git/refs/heads/:branch(.+)` }),
+    match: prefixPath(`${REPO}/git/refs/heads/`, "branch"),
     answer: (_scene, { branch = "" }) => ok(refAt(branch, MAIN_SHA)),
   },
   {
     method: "GET",
-    path: new URLPattern({ pathname: `${REPO}/contents/:path(.+)` }),
+    match: prefixPath(`${REPO}/contents/`, "path"),
     answer: ({ files }, { path = "" }) =>
       Option.match(Rec.get(files, path), {
         onNone: () => missing,
@@ -170,32 +203,32 @@ const routes: readonly Route[] = [
   },
   {
     method: "PUT",
-    path: new URLPattern({ pathname: `${REPO}/contents/:path(.+)` }),
+    match: prefixPath(`${REPO}/contents/`, "path"),
     answer: ({ commit }) => commit,
   },
   {
     method: "GET",
-    path: new URLPattern({ pathname: `${REPO}/pulls` }),
+    match: exactPath(`${REPO}/pulls`),
     answer: ({ openPulls }) => ok(pipe(Rec.values(openPulls), Arr.map(pullNumbered))),
   },
   {
     method: "POST",
-    path: new URLPattern({ pathname: `${REPO}/pulls` }),
+    match: exactPath(`${REPO}/pulls`),
     answer: () => created(pullNumbered(NEW_PULL)),
   },
   {
     method: "PUT",
-    path: new URLPattern({ pathname: `${REPO}/pulls/:number(\\d+)/merge` }),
+    match: mergePullPath,
     answer: () => ok({ merged: true, sha: "merge-sha", message: "merged" }),
   },
   {
     method: "POST",
-    path: new URLPattern({ pathname: "/graphql" }),
+    match: exactPath("/graphql"),
     answer: ({ graphql }) => graphql,
   },
   {
     method: "GET",
-    path: new URLPattern({ pathname: "/sashi/references.json" }),
+    match: exactPath("/sashi/references.json"),
     answer: ({ sashi }) => sashi,
   },
 ];
@@ -220,10 +253,8 @@ const answerFor = (method: string, path: string, body: unknown): Answer =>
     Arr.findFirst((route) =>
       pipe(
         Option.liftPredicate(route, () => route.method === method),
-        Option.flatMap(({ path: pattern }) =>
-          Option.fromNullishOr(pattern.exec({ pathname: path })),
-        ),
-        Option.map((match) => route.answer(MutableRef.get(scene), match.pathname.groups, body)),
+        Option.flatMap(({ match }) => match(path)),
+        Option.map((groups) => route.answer(MutableRef.get(scene), groups, body)),
       ),
     ),
     Option.getOrElse(() => missing),
@@ -289,8 +320,15 @@ const ToolResult = Schema.fromJsonString(Schema.Struct({ result: CallResult }));
 
 const decodeToolResult = Schema.decodeEffect(ToolResult);
 
-/** @hime5 sundries.tools.test.support.data-line */
-const DATA_LINE = /^data: (?<json>.+)$/mu;
+/** @hime5 sundries.tools.test.support.data-prefix */
+const DATA_PREFIX = "data: ";
+
+const dataLineOf = (line: string): Option.Option<string> => {
+  if (!Str.startsWith(DATA_PREFIX)(line) || line.length === DATA_PREFIX.length) {
+    return Option.none();
+  }
+  return Option.some(Str.slice(DATA_PREFIX.length)(line));
+};
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
@@ -324,7 +362,9 @@ export const callTool = ({
     );
     const text = yield* Effect.promise(() => response.text());
     const json = pipe(
-      groupOf("json")(DATA_LINE.exec(text)),
+      text,
+      Str.split("\n"),
+      Arr.findFirst(dataLineOf),
       Option.getOrElse(() => text),
     );
     const { result } = yield* decodeToolResult(json);

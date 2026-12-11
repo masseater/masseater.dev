@@ -3,7 +3,7 @@ import type { Root, RootContent, Yaml } from "mdast";
 import { simpleGit } from "simple-git";
 import type { Plugin } from "unified";
 import type { VFile } from "vfile";
-import { isMap, parseDocument } from "yaml";
+import { isMap, parseDocument, stringify } from "yaml";
 
 /** @hime5 entry-markdown.remark-git-date.git */
 const git = simpleGit();
@@ -53,10 +53,9 @@ const withDates = (yaml: Yaml, { date, updated }: Dates): Yaml => {
   if (isMap(document.contents)) {
     document.set("date", date);
     document.set("updated", updated);
-  } else {
-    document.contents = document.createNode({ date, updated });
+    return { ...yaml, value: Str.trim(document.toString()) };
   }
-  return { ...yaml, value: Str.trim(document.toString()) };
+  return { ...yaml, value: Str.trim(stringify({ date, updated })) };
 };
 
 const dated = (tree: Root, dates: Dates): Root => ({

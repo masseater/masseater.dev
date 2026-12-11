@@ -58,12 +58,7 @@ const redactValue = (value: unknown): unknown => {
     return pipe(value, Arr.map(redactValue));
   }
   if (Predicate.isObject(value)) {
-    return Rec.fromEntries(
-      pipe(
-        Object.entries(value),
-        Arr.map(([key, entry]): readonly [string, unknown] => [key, redactValue(entry)]),
-      ),
-    );
+    return pipe(value, Rec.map(redactValue));
   }
   return value;
 };

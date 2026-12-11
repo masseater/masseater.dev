@@ -70,10 +70,16 @@ const nodeText = (node: Nodes): string => {
 
 const refNumbers = (inside: string): Option.Option<readonly number[]> => {
   const parts = pipe(Str.trim(inside), Str.split(REF_SEPARATOR), Arr.filter(Str.isNonEmpty));
-  if (Arr.isEmptyReadonlyArray(parts) || !Arr.every(parts, (part) => DIGITS.test(part))) {
+  if (
+    Arr.isReadonlyArrayEmpty(parts) ||
+    !pipe(
+      parts,
+      Arr.every((part) => DIGITS.test(part)),
+    )
+  ) {
     return Option.none();
   }
-  return Option.some(Arr.map(parts, Number));
+  return Option.some(pipe(parts, Arr.map(Number)));
 };
 
 const refsOf = (raw: string): ProfileLine => {
@@ -85,10 +91,13 @@ const refsOf = (raw: string): ProfileLine => {
     Str.lastIndexOf(REF_OPEN)(trimmed),
     Option.flatMap((open) => {
       const inside = Str.slice(open + REF_OPEN.length, trimmed.length - REF_CLOSE.length)(trimmed);
-      return Option.map(refNumbers(inside), (refs) => ({
-        text: Str.trim(Str.slice(START, open)(trimmed)),
-        refs,
-      }));
+      return pipe(
+        refNumbers(inside),
+        Option.map((refs) => ({
+          text: Str.trim(Str.slice(START, open)(trimmed)),
+          refs,
+        })),
+      );
     }),
     Option.getOrElse(() => ({ text: trimmed, refs: [] })),
   );
@@ -114,38 +123,39 @@ const linesOfNode = (node: RootContent): readonly ProfileLine[] => {
   return [];
 };
 
-/** @hime5 watashi-mcp.user-md.mutable-topic */
-type MutableTopic = { readonly title: string; readonly lines: ProfileLine[] };
+const appendToSection = (section: ProfileSection, node: RootContent): ProfileSection => {
+  if (node.type === "heading" && node.depth === TOPIC_DEPTH) {
+    return {
+      ...section,
+      topics: [...section.topics, { title: Str.trim(nodeText(node)), lines: [] }],
+    };
+  }
+  const items = linesOfNode(node);
+  if (Arr.isReadonlyArrayNonEmpty(section.topics)) {
+    const last = Arr.lastNonEmpty(section.topics);
+    const updated: ProfileTopic = { ...last, lines: [...last.lines, ...items] };
+    return { ...section, topics: [...Arr.initNonEmpty(section.topics), updated] };
+  }
+  return { ...section, lines: [...section.lines, ...items] };
+};
 
-/** @hime5 watashi-mcp.user-md.mutable-section */
-type MutableSection = {
-  readonly title: string;
-  readonly lines: ProfileLine[];
-  readonly topics: MutableTopic[];
+const stepSection = (
+  sections: readonly ProfileSection[],
+  node: RootContent,
+): readonly ProfileSection[] => {
+  if (node.type === "heading" && node.depth === SECTION_DEPTH) {
+    return [...sections, { title: Str.trim(nodeText(node)), lines: [], topics: [] }];
+  }
+  if (!Arr.isReadonlyArrayNonEmpty(sections)) {
+    return sections;
+  }
+  return [...Arr.initNonEmpty(sections), appendToSection(Arr.lastNonEmpty(sections), node)];
 };
 
 export const parseUserMd = (markdown: string): readonly ProfileSection[] => {
-  const sections: MutableSection[] = [];
+  let sections: readonly ProfileSection[] = [];
   for (const node of markdownParser.parse(markdown).children) {
-    if (node.type === "heading" && node.depth === SECTION_DEPTH) {
-      sections.push({ title: Str.trim(nodeText(node)), lines: [], topics: [] });
-    } else if (node.type === "heading" && node.depth === TOPIC_DEPTH) {
-      const current = Arr.last(sections);
-      if (Option.isSome(current)) {
-        current.value.topics.push({ title: Str.trim(nodeText(node)), lines: [] });
-      }
-    } else {
-      const current = Arr.last(sections);
-      if (Option.isSome(current)) {
-        const items = linesOfNode(node);
-        const topic = Arr.last(current.value.topics);
-        if (Option.isSome(topic)) {
-          topic.value.lines.push(...items);
-        } else {
-          current.value.lines.push(...items);
-        }
-      }
-    }
+    sections = stepSection(sections, node);
   }
   return sections;
 };

@@ -34,7 +34,7 @@ const parseWikiTarget = (
   }
   return pipe(
     Result.try(() => new URL(rawUrl, BASE_URL)),
-    Option.getRight,
+    Result.getSuccess,
     Option.filter((parsed) => parsed.search === ""),
     Option.flatMap((parsed) => {
       const slug = Str.slice(LEADING_SLASH.length)(parsed.pathname);
@@ -59,7 +59,10 @@ const wikiLinkOf: Transform<Link, Option.Option<MdxJsxTextElement>> = (link) =>
       name: "WikiLink",
       attributes: Arr.getSomes([
         Option.some(attribute("slug", slug)),
-        Option.map(hash, (value) => attribute("hash", value)),
+        pipe(
+          hash,
+          Option.map((value) => attribute("hash", value)),
+        ),
       ]),
       children: link.children,
     })),

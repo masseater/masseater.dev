@@ -1,6 +1,6 @@
 import { Array as Arr, Effect, FileSystem, Path } from "effect";
 import type { PlatformError } from "effect";
-import { Visitor, parseSync } from "vite/rolldown/utils";
+import { Visitor, parseSync as parseModule } from "vite/rolldown/utils";
 import type { ESTree } from "vite/rolldown/utils";
 
 import { BuildError } from "./build-error.ts";
@@ -21,16 +21,16 @@ const isDirectWebsiteCall = (node: ESTree.CallExpression): boolean =>
 
 /** @internal */
 export const stackProblems = (source: string): readonly string[] => {
-  let found = false;
-  const parsed = parseSync(STACK, source, { lang: "ts", sourceType: "module" });
+  const matches: boolean[] = [];
+  const parsed = parseModule(STACK, source, { lang: "ts", sourceType: "module" });
   new Visitor({
-    CallExpression: (node) => {
+    CallExpression: (node): void => {
       if (isDirectWebsiteCall(node)) {
-        found = true;
+        matches.push(true);
       }
     },
   }).visit(parsed.program);
-  if (found) {
+  if (Arr.isReadonlyArrayNonEmpty(matches)) {
     return [
       `${STACK} deploys the app without plover's settings: its compatibility date and flags, notFoundHandling: "404-page" and Workers Traces. Deploy it with website from @masseater.dev/plover/stack.`,
     ];

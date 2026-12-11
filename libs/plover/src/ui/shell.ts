@@ -52,7 +52,7 @@ const fileIn =
   (base: string) =>
   (file: string): string => {
     if (Str.endsWith("/")(base)) {
-      return `${Str.slice(0, -1)(base)}/${file}`;
+      return `${Str.takeLeft(base.length - "/".length)(base)}/${file}`;
     }
     return `${base}/${file}`;
   };

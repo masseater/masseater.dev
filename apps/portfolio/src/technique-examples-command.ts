@@ -55,16 +55,19 @@ const titleOf = (pathname: string): string =>
 const linkOf = (rawUrl: string): Option.Option<Link> =>
   pipe(
     Result.try(() => new URL(rawUrl)),
-    Option.getRight,
+    Result.getSuccess,
     Option.filter(
       (parsed) => parsed.protocol === "https:" && Str.startsWith(WIKI_PREFIX)(parsed.pathname),
     ),
     Option.flatMap((parsed) =>
-      Option.map(Rec.get(WIKI_HOSTS, parsed.hostname), (lang) => ({
-        url: rawUrl,
-        lang,
-        title: titleOf(parsed.pathname),
-      })),
+      pipe(
+        Rec.get(WIKI_HOSTS, parsed.hostname),
+        Option.map((lang) => ({
+          url: rawUrl,
+          lang,
+          title: titleOf(parsed.pathname),
+        })),
+      ),
     ),
   );
 
@@ -73,7 +76,7 @@ const linkUrlsOfNode = (node: Nodes): readonly string[] => {
     return [node.url];
   }
   if ("children" in node) {
-    return Arr.flatMap(node.children, linkUrlsOfNode);
+    return pipe(node.children, Arr.flatMap(linkUrlsOfNode));
   }
   return [];
 };

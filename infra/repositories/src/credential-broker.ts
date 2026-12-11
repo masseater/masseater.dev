@@ -85,11 +85,17 @@ const Grants = Schema.fromJsonString(
 /** @hime5 repositories.credential-broker.logger */
 const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
 
-const padTwo = (value: number): string => Str.padStart(2, "0")(String(value));
+/** @hime5 repositories.credential-broker.two-digits */
+const TWO_DIGITS = 2;
+
+/** @hime5 repositories.credential-broker.four-digits */
+const FOUR_DIGITS = 4;
+
+const padTwo = (value: number): string => Str.padStart(TWO_DIGITS, "0")(String(value));
 
 const formatUtcSeconds = (dateTime: DateTime.DateTime): string => {
   const parts = DateTime.toPartsUtc(dateTime);
-  const year = Str.padStart(4, "0")(String(parts.year));
+  const year = Str.padStart(FOUR_DIGITS, "0")(String(parts.year));
   return `${year}-${padTwo(parts.month)}-${padTwo(parts.day)}T${padTwo(parts.hour)}:${padTwo(parts.minute)}:${padTwo(parts.second)}Z`;
 };
 

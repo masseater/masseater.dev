@@ -1,4 +1,4 @@
-import { Effect, Option, pipe } from "effect";
+import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 
 import { admits } from "#/admit-key/index.ts";
 import { BatchStore } from "#/batch-store.ts";
@@ -6,12 +6,6 @@ import { KeyDigest } from "#/config/index.ts";
 import { putBatch } from "#/keep-batches/index.ts";
 import { putOtlp } from "#/keep-otlp/index.ts";
 import { STATUS, status } from "#/responses.ts";
-
-/** @hime5 telemetry-sink.routes.put-route */
-const PUT_ROUTE = new URLPattern({ pathname: "/v1/batches/:session/:sequence" });
-
-/** @hime5 telemetry-sink.routes.otlp-route */
-const OTLP_ROUTE = new URLPattern({ pathname: "/v1/:signal" });
 
 /** @hime5 telemetry-sink.routes.session-pattern */
 const SESSION_PATTERN = /^[A-Za-z0-9_-]{1,100}$/u;
@@ -42,32 +36,52 @@ const exported = Effect.fn("routes.exported")(function* exported(request: Reques
   return yield* putOtlp(request, signal);
 });
 
-const otlp = (request: Request): Option.Option<Handled> =>
-  pipe(
-    Option.fromNullishOr(OTLP_ROUTE.exec({ pathname: new URL(request.url).pathname })),
-    Option.filter(() => request.method === "POST"),
-    Option.flatMap(({ pathname: { groups } }) => Option.fromNullishOr(groups["signal"])),
-    Option.filter((signal) => OTLP_SIGNALS.has(signal)),
-    Option.map((signal) => exported(request, signal)),
+const otlp = (request: Request): Option.Option<Handled> => {
+  if (request.method !== "POST") {
+    return Option.none();
+  }
+  const { pathname } = new URL(request.url);
+  const [leading, version, signal, ...extra] = Str.split(pathname, "/");
+  if (leading !== "" || version !== "v1" || !Arr.isReadonlyArrayEmpty(extra)) {
+    return Option.none();
+  }
+  return pipe(
+    Option.fromUndefinedOr(signal),
+    Option.filter((value) => OTLP_SIGNALS.has(value)),
+    Option.map((value) => exported(request, value)),
   );
+};
+
+const batchTargetOf = (
+  pathname: string,
+): Option.Option<Readonly<{ session: string; sequence: string }>> => {
+  const [leading, version, resource, session, sequence, ...extra] = Str.split(pathname, "/");
+  if (
+    leading !== "" ||
+    version !== "v1" ||
+    resource !== "batches" ||
+    !Arr.isReadonlyArrayEmpty(extra)
+  ) {
+    return Option.none();
+  }
+  return Option.all({
+    session: pipe(
+      Option.fromUndefinedOr(session),
+      Option.filter((value) => SESSION_PATTERN.test(value)),
+    ),
+    sequence: pipe(
+      Option.fromUndefinedOr(sequence),
+      Option.filter((value) => SEQUENCE_PATTERN.test(value)),
+    ),
+  });
+};
 
 const handled = (request: Request): Handled => {
-  const url = new URL(request.url);
+  if (request.method !== "PUT") {
+    return answer(STATUS.notFound);
+  }
   return pipe(
-    Option.fromNullishOr(PUT_ROUTE.exec({ pathname: url.pathname })),
-    Option.filter(() => request.method === "PUT"),
-    Option.flatMap(({ pathname: { groups } }) =>
-      Option.all({
-        session: pipe(
-          Option.fromNullishOr(groups["session"]),
-          Option.filter((value) => SESSION_PATTERN.test(value)),
-        ),
-        sequence: pipe(
-          Option.fromNullishOr(groups["sequence"]),
-          Option.filter((value) => SEQUENCE_PATTERN.test(value)),
-        ),
-      }),
-    ),
+    batchTargetOf(new URL(request.url).pathname),
     Option.match({
       onNone: () => answer(STATUS.notFound),
       onSome: ({ session, sequence }) => putBatch(request, session, sequence),

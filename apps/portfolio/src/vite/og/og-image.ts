@@ -1,11 +1,7 @@
 import { loadFonts, renderPng, sansFontFiles } from "@masseater.dev/og-card/render";
 import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
 import { Base64 } from "effect/encoding";
-import type { Yaml } from "mdast";
 import type { ReactNode } from "react";
-import remarkFrontmatter from "remark-frontmatter";
-import remarkParse from "remark-parse";
-import { unified } from "unified";
 import type { Plugin } from "vite-plus";
 import { parse } from "yaml";
 
@@ -18,8 +14,8 @@ import type { Card, CardArt } from "./og-card.ts";
 /** @hime5 portfolio.og-image.client-environment */
 const CLIENT_ENVIRONMENT = "client";
 
-/** @hime5 portfolio.og-image.markdown-parser */
-const markdownParser = unified().use(remarkParse).use(remarkFrontmatter, ["yaml"]);
+/** @hime5 portfolio.og-image.frontmatter-delimiter */
+const FRONTMATTER_DELIMITER = "---";
 
 /** @hime5 portfolio.og-image.markdown-extension */
 const MARKDOWN_EXTENSION = ".md";
@@ -50,9 +46,17 @@ const readBytes = (source: Source, path: string): Effect.Effect<Uint8Array> =>
 
 const frontmatterOf = (markdown: string): Option.Option<typeof OgFrontmatter.Type> =>
   pipe(
-    Arr.head(markdownParser.parse(markdown).children),
-    Option.filter((node): node is Yaml => node.type === "yaml"),
-    Option.flatMap(({ value }) => decodeFrontmatter(parse(value))),
+    Str.replaceAll("\r\n", "\n")(markdown),
+    Str.split("\n"),
+    Option.liftPredicate((lines) => Option.contains(Arr.head(lines), FRONTMATTER_DELIMITER)),
+    Option.flatMap(Arr.tail),
+    Option.flatMap((rest) =>
+      pipe(
+        Arr.findFirstIndex(rest, (line) => line === FRONTMATTER_DELIMITER),
+        Option.map((end) => pipe(Arr.take(rest, end), Arr.join("\n"))),
+      ),
+    ),
+    Option.flatMap((yaml) => decodeFrontmatter(parse(yaml))),
   );
 
 const cardOf = (source: Source, { category, name }: File): Effect.Effect<Option.Option<Card>> =>

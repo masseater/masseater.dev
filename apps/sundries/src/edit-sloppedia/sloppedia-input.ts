@@ -1,4 +1,4 @@
-import { Array as Arr, Option, Schema, String as Str } from "effect";
+import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 import type { SchemaAST } from "effect";
 import type { Nodes, Root } from "mdast";
 import remarkGfm from "remark-gfm";
@@ -49,7 +49,11 @@ const someNode = (node: Nodes, predicate: (candidate: Nodes) => boolean): boolea
     return true;
   }
   if ("children" in node) {
-    return Arr.some(node.children, (child) => someNode(child, predicate));
+    const children: readonly Nodes[] = node.children;
+    return pipe(
+      children,
+      Arr.some((child) => someNode(child, predicate)),
+    );
   }
   return false;
 };
@@ -57,13 +61,22 @@ const someNode = (node: Nodes, predicate: (candidate: Nodes) => boolean): boolea
 const parseMarkdown = (text: string): Root => markdownParser.parse(text);
 
 const hasSentenceEnd = (text: string): boolean =>
-  Arr.some(SENTENCE_ENDS, (end) => Str.endsWith(end)(text));
+  pipe(
+    SENTENCE_ENDS,
+    Arr.some((end) => Str.endsWith(end)(text)),
+  );
 
 const hasMdxSyntax = (text: string): boolean =>
-  Arr.some(MDX_CHARS, (character) => Str.includes(character)(text));
+  pipe(
+    MDX_CHARS,
+    Arr.some((character) => Str.includes(character)(text)),
+  );
 
 const containsUrlPrefix = (text: string): boolean =>
-  Arr.some(URL_PREFIXES, (prefix) => Str.includes(prefix)(text));
+  pipe(
+    URL_PREFIXES,
+    Arr.some((prefix) => Str.includes(prefix)(text)),
+  );
 
 const hasMarkdownLink = (text: string): boolean =>
   someNode(parseMarkdown(text), (node) => node.type === "link");

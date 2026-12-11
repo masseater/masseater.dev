@@ -63,10 +63,10 @@ const decodeFrontmatter = Schema.decodeUnknownEffect(Frontmatter);
 
 const withoutMarkdownExtension = (name: string): string => {
   if (Str.endsWith(".mdx")(name)) {
-    return Str.slice(0, -".mdx".length)(name);
+    return Str.takeLeft(name.length - ".mdx".length)(name);
   }
   if (Str.endsWith(".md")(name)) {
-    return Str.slice(0, -".md".length)(name);
+    return Str.takeLeft(name.length - ".md".length)(name);
   }
   return name;
 };

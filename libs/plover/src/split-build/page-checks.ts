@@ -23,27 +23,27 @@ const nonEmpty = (value: string | null | undefined): Option.Option<string> =>
 const problemWhen = (problem: boolean, message: string): readonly string[] =>
   Arr.filter([message], () => problem);
 
-const elementText = (element: Readonly<{ textContent: string | null }> | null): string | null => {
-  if (element === null) {
-    return null;
-  }
-  return element.textContent;
-};
+const elementText = (
+  element: Readonly<{ textContent: string | null }> | null,
+): Option.Option<string> =>
+  pipe(
+    Option.fromNullishOr(element),
+    Option.flatMap((found) => nonEmpty(found.textContent)),
+  );
 
 const metaContent = (
   element: Readonly<{ getAttribute: (name: string) => string | null }> | null,
-): string | null => {
-  if (element === null) {
-    return null;
-  }
-  return element.getAttribute("content");
-};
+): Option.Option<string> =>
+  pipe(
+    Option.fromNullishOr(element),
+    Option.flatMap((found) => nonEmpty(found.getAttribute("content"))),
+  );
 
 /** @internal */
 export const checkedPage = (page: string, html: string): Checked => {
   const document = new window.DOMParser().parseFromString(html, "text/html");
-  const title = nonEmpty(elementText(document.querySelector("title")));
-  const description = nonEmpty(metaContent(document.querySelector('meta[name="description"]')));
+  const title = elementText(document.querySelector("title"));
+  const description = metaContent(document.querySelector('meta[name="description"]'));
   const headings = document.querySelectorAll("h1").length;
   const unsized = pipe(
     Arr.fromIterable(document.querySelectorAll("img")),

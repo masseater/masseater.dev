@@ -1,5 +1,5 @@
 import type { AxeResults, Result } from "axe-core";
-import { Array as Arr, Effect, pipe } from "effect";
+import { Array as Arr, Effect, Option, pipe } from "effect";
 import { Window } from "happy-dom";
 
 /** @hime5 plover.accessibility.origin */
@@ -43,10 +43,13 @@ const withoutScripts = (html: string): string => {
   for (const script of document.querySelectorAll("script")) {
     script.remove();
   }
-  if (document.doctype === null) {
-    return document.documentElement.outerHTML;
-  }
-  return `<!DOCTYPE ${document.doctype.name}>${document.documentElement.outerHTML}`;
+  return pipe(
+    Option.fromNullishOr(document.doctype),
+    Option.match({
+      onNone: () => document.documentElement.outerHTML,
+      onSome: (doctype) => `<!DOCTYPE ${doctype.name}>${document.documentElement.outerHTML}`,
+    }),
+  );
 };
 
 const shown = (page: string, html: string): Effect.Effect<void> =>

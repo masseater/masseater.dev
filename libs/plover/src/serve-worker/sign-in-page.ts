@@ -20,7 +20,7 @@ export const NO_STORE = { "cache-control": "no-store" } as const;
 /** @internal */
 export const pathOf = (route: string): string => {
   if (Str.startsWith("/")(route)) {
-    return `${base}${Str.slice(1)(route)}`;
+    return `${base}${Str.slice("/".length)(route)}`;
   }
   return `${base}${route}`;
 };

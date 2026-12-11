@@ -1,5 +1,3 @@
-import { extname } from "node:path/posix";
-
 import { Array as Arr, Option, Order, String as Str, pipe } from "effect";
 
 /** @hime5 monkey-test.pages.page-limit */
@@ -8,8 +6,24 @@ const PAGE_LIMIT = 12;
 /** @hime5 monkey-test.pages.document-extensions */
 const DOCUMENT_EXTENSIONS: ReadonlySet<string> = new Set(["", ".html", ".htm"]);
 
+const extensionOf = (pathname: string): string => {
+  const segment = pipe(
+    Str.split(pathname, "/"),
+    Arr.last,
+    Option.getOrElse(() => ""),
+  );
+  if (segment === "" || segment === "..") {
+    return "";
+  }
+  return pipe(
+    Str.lastIndexOf(".")(segment),
+    Option.filter((index) => Str.isNonEmpty(Str.takeLeft(index)(segment))),
+    Option.match({ onNone: () => "", onSome: (index) => Str.slice(index)(segment) }),
+  );
+};
+
 const isDocumentPath = (pathname: string): boolean =>
-  DOCUMENT_EXTENSIONS.has(Str.toLowerCase(extname(pathname)));
+  DOCUMENT_EXTENSIONS.has(Str.toLowerCase(extensionOf(pathname)));
 
 const parsed = (href: string, base: string): Option.Option<URL> =>
   Option.liftThrowable((text: string) => new URL(text, base))(href);

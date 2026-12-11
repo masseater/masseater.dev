@@ -18,7 +18,7 @@ const withoutKey = (path: string): string => {
   }
   return pipe(
     Str.lastIndexOf("[")(path),
-    Option.match({ onNone: () => path, onSome: (open) => Str.slice(0, open)(path) }),
+    Option.match({ onNone: () => path, onSome: (open) => Str.takeLeft(open)(path) }),
   );
 };
 

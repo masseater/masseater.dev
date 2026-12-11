@@ -32,9 +32,11 @@ layer(Store.memory(SEEDS))("writes to the documents of a folder", (it) => {
       const { ids } = yield* applyWrites({ store, writes });
       const docs = yield* stored;
 
-      expect(ids).toHaveLength(2);
-      expect(ids[0]).toBe("a");
-      expect(Str.startsWith("b")(ids[1] ?? "")).toBe(true);
+      const [firstId, secondId] = ids;
+
+      expect(ids).toHaveLength(writes.length);
+      expect(firstId).toBe("a");
+      expect(Str.startsWith("b")(secondId ?? "")).toBe(true);
       expect(docs).toMatchObject([
         { id: "a", data: { at: 0, bars: 8 } },
         { data: { at: 4, created: "1970-01-01T00:00:00.000Z" } },

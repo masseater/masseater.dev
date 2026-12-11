@@ -52,11 +52,11 @@ const home = Config.String("WATASHI_HOME").pipe(
 );
 
 const withoutTrailingSlashes = (value: string): string => {
-  let end = value.length;
-  while (end > 0 && value[end - 1] === "/") {
-    end -= 1;
+  let result = value;
+  while (Str.endsWith("/")(result)) {
+    result = Str.takeLeft(result.length - "/".length)(result);
   }
-  return Str.slice(0, end)(value);
+  return result;
 };
 
 /** @hime5 watashi.settings.url */

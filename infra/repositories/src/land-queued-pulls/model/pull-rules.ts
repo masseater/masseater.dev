@@ -105,13 +105,13 @@ const isManifest = (filename: string): boolean =>
   filename === MANIFEST || Str.endsWith(`/${MANIFEST}`)(filename);
 
 const directoryOf = (filename: string): string =>
-  Str.slice(0, filename.length - MANIFEST.length)(filename);
+  Str.takeLeft(filename.length - MANIFEST.length)(filename);
 
 const isVersionChangeLine = (line: string): boolean => {
   if (!Str.startsWith("+")(line) && !Str.startsWith("-")(line)) {
     return false;
   }
-  const rest = Str.trimStart(Str.slice(1)(line));
+  const rest = Str.trimStart(Str.slice("+".length)(line));
   return (
     Str.startsWith(VERSION_KEY)(rest) &&
     Str.startsWith(":")(Str.trimStart(Str.slice(VERSION_KEY.length)(rest)))

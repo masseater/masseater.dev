@@ -163,7 +163,10 @@ const stripHtml = (html: string): string => textContentOf(parseFragment(html));
 
 const isFreeLicense = (license: string): boolean => {
   const lower = Str.toLowerCase(license);
-  return Arr.some(FREE_PREFIXES, (prefix) => Str.startsWith(prefix)(lower));
+  return pipe(
+    FREE_PREFIXES,
+    Arr.some((prefix) => Str.startsWith(prefix)(lower)),
+  );
 };
 
 const textOf = (meta: { readonly value: unknown } | undefined): string =>

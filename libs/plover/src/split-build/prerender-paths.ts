@@ -1,5 +1,3 @@
-import { extname } from "node:path";
-
 import { Array as Arr, Effect, FileSystem, Option, Path, String as Str, pipe } from "effect";
 import type { PlatformError } from "effect";
 import { Window } from "happy-dom";
@@ -25,7 +23,7 @@ export const PRERENDER_LIST = "_prerender";
 /** @internal */
 export const withoutTrailingSlash = (base: string): string => {
   if (Str.endsWith("/")(base)) {
-    return Str.slice(0, -1)(base);
+    return Str.takeLeft(base.length - "/".length)(base);
   }
   return base;
 };
@@ -40,10 +38,26 @@ export const pagePath =
     return `${withoutTrailingSlash(base)}${path}`;
   };
 
+const extensionOf = (pathname: string): string => {
+  const segment = pipe(
+    Str.split(pathname, "/"),
+    Arr.last,
+    Option.getOrElse(() => ""),
+  );
+  if (segment === "" || segment === "..") {
+    return "";
+  }
+  return pipe(
+    Str.lastIndexOf(".")(segment),
+    Option.filter((index) => Str.isNonEmpty(Str.takeLeft(index)(segment))),
+    Option.match({ onNone: () => "", onSome: (index) => Str.slice(index)(segment) }),
+  );
+};
+
 const isPageLink =
   (base: string) =>
   (href: string): boolean =>
-    Str.startsWith(base)(href) && extname(href) === "" && !Str.startsWith(`${base}_`)(href);
+    Str.startsWith(base)(href) && extensionOf(href) === "" && !Str.startsWith(`${base}_`)(href);
 
 const pathnameOf = (rawHref: string): Option.Option<string> => {
   if (!Str.startsWith("/")(rawHref) || !URL.canParse(rawHref, ORIGIN)) {

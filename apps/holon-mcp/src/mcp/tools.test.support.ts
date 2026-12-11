@@ -85,7 +85,7 @@ const payloadOf = (text: string): string =>
   pipe(
     text,
     Str.split("\n"),
-    Arr.findFirstMap(dataLineOf),
+    Arr.findFirst(dataLineOf),
     Option.getOrElse(() => text),
   );
 

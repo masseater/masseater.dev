@@ -52,7 +52,7 @@ const VERIFIER_BYTES = 32;
 
 const withoutTrailingSlash = (pathname: string): string => {
   if (Str.endsWith("/")(pathname)) {
-    return Str.slice(0, -1)(pathname);
+    return Str.takeLeft(pathname.length - "/".length)(pathname);
   }
   return pathname;
 };

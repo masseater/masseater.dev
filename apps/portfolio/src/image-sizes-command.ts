@@ -63,45 +63,55 @@ const parseWidth = (filename: string): Option.Option<number> =>
     Option.filter((value) => Number.isInteger(value) && value > START),
   );
 
+const thumbWantedOf = (url: string, segments: readonly string[]): Option.Option<Wanted> => {
+  const tail = Arr.takeRight(segments, THUMB_TAIL_LENGTH);
+  if (tail.length !== THUMB_TAIL_LENGTH) {
+    return Option.none();
+  }
+  const [kind, h1, h2, file, thumbName] = tail;
+  if (
+    kind !== "thumb" ||
+    !Str.isString(h1) ||
+    h1.length !== HASH_ONE_LENGTH ||
+    !Str.isString(h2) ||
+    h2.length !== HASH_TWO_LENGTH ||
+    !Str.isString(file) ||
+    !Str.isString(thumbName)
+  ) {
+    return Option.none();
+  }
+  return pipe(
+    parseWidth(thumbName),
+    Option.map((width) => ({ url, file: fileOf(file), width: Option.some(width) })),
+  );
+};
+
+const originalWantedOf = (url: string, segments: readonly string[]): Option.Option<Wanted> => {
+  const tail = Arr.takeRight(segments, ORIGINAL_TAIL_LENGTH);
+  if (tail.length !== ORIGINAL_TAIL_LENGTH) {
+    return Option.none();
+  }
+  const [kind, h1, h2, file] = tail;
+  if (
+    kind !== "commons" ||
+    !Str.isString(h1) ||
+    h1.length !== HASH_ONE_LENGTH ||
+    !Str.isString(h2) ||
+    h2.length !== HASH_TWO_LENGTH ||
+    !Str.isString(file)
+  ) {
+    return Option.none();
+  }
+  return Option.some({ url, file: fileOf(file), width: Option.none() });
+};
+
 const wantedOf = (url: string): Option.Option<Wanted> =>
   pipe(
     Result.try(() => new URL(url)),
-    Option.getRight,
+    Result.getSuccess,
     Option.flatMap((parsed) => {
       const segments = pipe(Str.split(parsed.pathname, "/"), Arr.filter(Str.isNonEmpty));
-      const thumbTail = Arr.takeRight(segments, THUMB_TAIL_LENGTH);
-      if (thumbTail.length === THUMB_TAIL_LENGTH) {
-        const [kind, h1, h2, file, thumbName] = thumbTail;
-        if (
-          kind === "thumb" &&
-          h1 !== undefined &&
-          h1.length === HASH_ONE_LENGTH &&
-          h2 !== undefined &&
-          h2.length === HASH_TWO_LENGTH &&
-          file !== undefined &&
-          thumbName !== undefined
-        ) {
-          const width = parseWidth(thumbName);
-          if (Option.isSome(width)) {
-            return Option.some({ url, file: fileOf(file), width });
-          }
-        }
-      }
-      const originalTail = Arr.takeRight(segments, ORIGINAL_TAIL_LENGTH);
-      if (originalTail.length === ORIGINAL_TAIL_LENGTH) {
-        const [kind, h1, h2, file] = originalTail;
-        if (
-          kind === "commons" &&
-          h1 !== undefined &&
-          h1.length === HASH_ONE_LENGTH &&
-          h2 !== undefined &&
-          h2.length === HASH_TWO_LENGTH &&
-          file !== undefined
-        ) {
-          return Option.some({ url, file: fileOf(file), width: Option.none() });
-        }
-      }
-      return Option.none();
+      return Option.orElse(thumbWantedOf(url, segments), () => originalWantedOf(url, segments));
     }),
   );
 
@@ -109,14 +119,14 @@ const imageUrlsOfNode = (node: Nodes): readonly string[] => {
   if (node.type === "image") {
     return pipe(
       Result.try(() => new URL(node.url)),
-      Option.getRight,
+      Result.getSuccess,
       Option.filter((parsed) => parsed.origin === WIKIMEDIA_ORIGIN),
       Option.map(() => node.url),
       Option.toArray,
     );
   }
   if ("children" in node) {
-    return Arr.flatMap(node.children, imageUrlsOfNode);
+    return pipe(node.children, Arr.flatMap(imageUrlsOfNode));
   }
   return [];
 };
