@@ -63,8 +63,10 @@ export const linksOf =
     const document = new window.DOMParser().parseFromString(html, "text/html");
     return pipe(
       Arr.fromIterable(document.querySelectorAll("[href]")),
-      Arr.filterMap((element) => Option.fromNullishOr(element.getAttribute("href"))),
-      Arr.filterMap(pathnameOf),
+      Arr.map((element) => Option.fromNullishOr(element.getAttribute("href"))),
+      Arr.getSomes,
+      Arr.map(pathnameOf),
+      Arr.getSomes,
       Arr.filter(isPageLink(base)),
       Arr.dedupe,
     );

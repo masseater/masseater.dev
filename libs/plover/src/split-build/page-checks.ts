@@ -23,14 +23,16 @@ const nonEmpty = (value: string | null | undefined): Option.Option<string> =>
 const problemWhen = (problem: boolean, message: string): readonly string[] =>
   Arr.filter([message], () => problem);
 
-const elementText = (element: Element | null): string | null => {
+const elementText = (element: Readonly<{ textContent: string | null }> | null): string | null => {
   if (element === null) {
     return null;
   }
   return element.textContent;
 };
 
-const metaContent = (element: Element | null): string | null => {
+const metaContent = (
+  element: Readonly<{ getAttribute: (name: string) => string | null }> | null,
+): string | null => {
   if (element === null) {
     return null;
   }

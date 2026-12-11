@@ -1,4 +1,4 @@
-import { Array as Arr, Schema, String as Str, pipe } from "effect";
+import { Array as Arr, Schema, String as Str } from "effect";
 import { Head, Router, UiSchema } from "effect/ui";
 import type { Component, View } from "effect/ui";
 import { Html, HtmlHead } from "effect/ui/html";
