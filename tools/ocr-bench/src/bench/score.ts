@@ -22,8 +22,9 @@ export interface Pair {
 /** @hime5 ocr-bench.bench-score.counts */
 type Counts = Readonly<Record<string, number>>;
 
-const charactersOf = (text: string): readonly string[] =>
-  Array.from(pipe(text, Str.normalize("NFKC"), Str.replaceAll(/\s/gu, "")));
+const charactersOf = (text: string): readonly string[] => [
+  ...pipe(text, Str.normalize("NFKC"), Str.replaceAll(/\s/gu, "")),
+];
 
 const codesFor = (characters: readonly string[]): Readonly<Record<string, string>> =>
   Rec.fromEntries(
