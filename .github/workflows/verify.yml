@@ -89,6 +89,7 @@ jobs:
           result: ${{ needs.shard.result }}
 
   deploy:
+    needs: verify
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy))
     permissions:
       contents: read
@@ -107,6 +108,18 @@ jobs:
       FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
       TAKUMI_GUARD_TOKEN: ${{ secrets.TAKUMI_GUARD_TOKEN }}
       OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run release.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
 
   private-names:
     needs: deploy
@@ -151,7 +164,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
 
   finished:
-    needs: [shard, verify, deploy, private-names]
+    needs: [shard, verify, deploy, release, private-names]
     if: always()
     permissions:
       actions: read
