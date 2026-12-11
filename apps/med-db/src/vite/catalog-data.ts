@@ -63,17 +63,18 @@ type Listed = Readonly<{ name: string; id: number }>;
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
-const listedOf = (name: string): readonly Listed[] => {
-  if (!Str.endsWith(JSON_EXTENSION)(name)) {
-    return [];
-  }
-  const stem = Str.slice(START, name.length - JSON_EXTENSION.length)(name);
-  const id = Number(stem);
-  if (!Number.isSafeInteger(id) || id < MIN_ID || id.toString() !== stem) {
-    return [];
-  }
-  return [{ name, id }];
-};
+const isCanonicalId = (stem: string, id: number): boolean =>
+  Number.isSafeInteger(id) && id >= MIN_ID && String(id) === stem;
+
+const listedOf = (name: string): readonly Listed[] =>
+  pipe(
+    Option.liftPredicate(name, Str.endsWith(JSON_EXTENSION)),
+    Option.map((file) => Str.slice(START, file.length - JSON_EXTENSION.length)(file)),
+    Option.map((stem) => ({ stem, id: Number(stem) })),
+    Option.filter(({ stem, id }) => isCanonicalId(stem, id)),
+    Option.map(({ id }): Listed => ({ name, id })),
+    Option.toArray,
+  );
 
 const byId = Order.mapInput(Order.Number, ({ id }: Readonly<{ id: number }>) => id);
 

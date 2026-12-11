@@ -7,18 +7,13 @@ const CONTENT_PREFIX = "/content/";
 /** @hime5 sloppedia.routes.markdown-extension */
 const MARKDOWN_EXTENSION = ".md";
 
-const slugOfFile = (file: string): Option.Option<string> =>
-  pipe(
-    Option.liftPredicate(
-      file,
-      (candidate) =>
-        Str.startsWith(CONTENT_PREFIX)(candidate) && Str.endsWith(MARKDOWN_EXTENSION)(candidate),
-    ),
-    Option.map((candidate) =>
-      Str.slice(CONTENT_PREFIX.length, candidate.length - MARKDOWN_EXTENSION.length)(candidate),
-    ),
-    Option.filter(Str.isNonEmpty),
-  );
+const slugOfFile = (file: string): Option.Option<string> => {
+  if (!Str.startsWith(CONTENT_PREFIX)(file) || !Str.endsWith(MARKDOWN_EXTENSION)(file)) {
+    return Option.none();
+  }
+  const stem = Str.takeLeft(file.length - MARKDOWN_EXTENSION.length)(file);
+  return Option.liftPredicate(Str.slice(CONTENT_PREFIX.length)(stem), Str.isNonEmpty);
+};
 
 /** @hime5 sloppedia.routes.published */
 const published: readonly string[] = pipe(

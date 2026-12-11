@@ -101,16 +101,17 @@ const report = Effect.fn("report")(function* report(
   });
 });
 
-const jobOf = (line: string): Option.Option<string> => {
-  if (!Str.startsWith(JOB_PREFIX)(line) || !Str.endsWith(JOB_SUFFIX)(line)) {
-    return Option.none();
-  }
-  const job = Str.slice(JOB_PREFIX.length, -JOB_SUFFIX.length)(line);
-  if (Str.isNonEmpty(job) && !Str.includes(JOB_SUFFIX)(job)) {
-    return Option.some(job);
-  }
-  return Option.none();
-};
+const isJobLine = (line: string): boolean =>
+  Str.startsWith(JOB_PREFIX)(line) && Str.endsWith(JOB_SUFFIX)(line);
+
+const isValidJob = (job: string): boolean => Str.isNonEmpty(job) && !Str.includes(JOB_SUFFIX)(job);
+
+const jobOf = (line: string): Option.Option<string> =>
+  pipe(
+    Option.liftPredicate(line, isJobLine),
+    Option.map(Str.slice(JOB_PREFIX.length, -JOB_SUFFIX.length)),
+    Option.filter(isValidJob),
+  );
 
 const reportedJobs = Effect.fn("reportedJobs")(function* reportedJobs(number: number) {
   const issue = yield* getJson(Issue)(`issues/${String(number)}`);

@@ -63,21 +63,17 @@ const parseWidth = (filename: string): Option.Option<number> =>
     Option.filter((value) => Number.isInteger(value) && value > START),
   );
 
+const hasCommonsHash = (h1: string | undefined, h2: string | undefined): boolean =>
+  Str.isString(h1) &&
+  h1.length === HASH_ONE_LENGTH &&
+  Str.isString(h2) &&
+  h2.length === HASH_TWO_LENGTH;
+
 const thumbWantedOf = (url: string, segments: readonly string[]): Option.Option<Wanted> => {
-  const tail = Arr.takeRight(segments, THUMB_TAIL_LENGTH);
-  if (tail.length !== THUMB_TAIL_LENGTH) {
-    return Option.none();
-  }
-  const [kind, h1, h2, file, thumbName] = tail;
-  if (
-    kind !== "thumb" ||
-    !Str.isString(h1) ||
-    h1.length !== HASH_ONE_LENGTH ||
-    !Str.isString(h2) ||
-    h2.length !== HASH_TWO_LENGTH ||
-    !Str.isString(file) ||
-    !Str.isString(thumbName)
-  ) {
+  const [kind, h1, h2, file, thumbName] = Arr.takeRight(segments, THUMB_TAIL_LENGTH);
+  const valid =
+    kind === "thumb" && hasCommonsHash(h1, h2) && Str.isString(file) && Str.isString(thumbName);
+  if (!valid) {
     return Option.none();
   }
   return pipe(
@@ -87,19 +83,9 @@ const thumbWantedOf = (url: string, segments: readonly string[]): Option.Option<
 };
 
 const originalWantedOf = (url: string, segments: readonly string[]): Option.Option<Wanted> => {
-  const tail = Arr.takeRight(segments, ORIGINAL_TAIL_LENGTH);
-  if (tail.length !== ORIGINAL_TAIL_LENGTH) {
-    return Option.none();
-  }
-  const [kind, h1, h2, file] = tail;
-  if (
-    kind !== "commons" ||
-    !Str.isString(h1) ||
-    h1.length !== HASH_ONE_LENGTH ||
-    !Str.isString(h2) ||
-    h2.length !== HASH_TWO_LENGTH ||
-    !Str.isString(file)
-  ) {
+  const [kind, h1, h2, file] = Arr.takeRight(segments, ORIGINAL_TAIL_LENGTH);
+  const valid = kind === "commons" && hasCommonsHash(h1, h2) && Str.isString(file);
+  if (!valid) {
     return Option.none();
   }
   return Option.some({ url, file: fileOf(file), width: Option.none() });

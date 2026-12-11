@@ -38,26 +38,24 @@ export const pagePath =
     return `${withoutTrailingSlash(base)}${path}`;
   };
 
-const extensionOf = (pathname: string): string => {
-  const segment = pipe(
+const hasNoExtension = (pathname: string): boolean =>
+  pipe(
     Str.split(pathname, "/"),
     Arr.last,
-    Option.getOrElse(() => ""),
+    Option.filter((segment) => segment !== "" && segment !== ".."),
+    Option.flatMap((segment) =>
+      pipe(
+        Str.lastIndexOf(".")(segment),
+        Option.filter((index) => Str.isNonEmpty(Str.takeLeft(index)(segment))),
+      ),
+    ),
+    Option.isNone,
   );
-  if (segment === "" || segment === "..") {
-    return "";
-  }
-  return pipe(
-    Str.lastIndexOf(".")(segment),
-    Option.filter((index) => Str.isNonEmpty(Str.takeLeft(index)(segment))),
-    Option.match({ onNone: () => "", onSome: (index) => Str.slice(index)(segment) }),
-  );
-};
 
 const isPageLink =
   (base: string) =>
   (href: string): boolean =>
-    Str.startsWith(base)(href) && extensionOf(href) === "" && !Str.startsWith(`${base}_`)(href);
+    Str.startsWith(base)(href) && hasNoExtension(href) && !Str.startsWith(`${base}_`)(href);
 
 const pathnameOf = (rawHref: string): Option.Option<string> => {
   if (!Str.startsWith("/")(rawHref) || !URL.canParse(rawHref, ORIGIN)) {

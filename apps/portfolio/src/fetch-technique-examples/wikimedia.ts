@@ -149,17 +149,17 @@ const query = Effect.fn("wikimedia.query")(function* query<Codec extends Schema.
   return yield* HttpClientResponse.schemaBodyJson(codec)(response);
 });
 
-const textContentOf = (node: DefaultTreeAdapterTypes.Node): string => {
-  if ("value" in node) {
+const collectFragmentText = (node: DefaultTreeAdapterTypes.Node): string => {
+  if (node.nodeName === "#text" && "value" in node) {
     return node.value;
   }
-  if ("childNodes" in node) {
-    return pipe(node.childNodes, Arr.map(textContentOf), Arr.join(""));
+  if (!("childNodes" in node)) {
+    return "";
   }
-  return "";
+  return Arr.reduce(node.childNodes, "", (acc, child) => `${acc}${collectFragmentText(child)}`);
 };
 
-const stripHtml = (html: string): string => textContentOf(parseFragment(html));
+const stripHtml = (html: string): string => collectFragmentText(parseFragment(html));
 
 const isFreeLicense = (license: string): boolean => {
   const lower = Str.toLowerCase(license);
