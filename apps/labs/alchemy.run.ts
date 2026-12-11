@@ -4,7 +4,8 @@ import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-provi
 import { Stack } from "alchemy";
 import { Array as Arr, Effect, pipe } from "effect";
 
-import { APP_NAME, requireAppPrefix, ZONE, ASSETS_DIR, PAGES } from "./src/config/index.ts";
+import { APP_NAME, requireAppPrefix } from "./src/app-name.ts";
+import { ZONE, ASSETS_DIR, PAGES } from "./src/config/index.ts";
 
 const route = (path: string): Readonly<{ pattern: string; zoneName: string }> => ({
   pattern: `${ZONE}/${path}*`,

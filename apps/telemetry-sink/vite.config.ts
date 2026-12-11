@@ -6,7 +6,7 @@ import {
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
-import { TELEMETRY_HOST } from "./src/config/index.ts";
+import { TELEMETRY_HOST } from "./src/app-name.ts";
 
 export default defineConfig({
   run: {
