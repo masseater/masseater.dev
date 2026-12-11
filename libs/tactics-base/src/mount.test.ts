@@ -100,11 +100,13 @@ const opened = (stand: Stage): Effect.Effect<Watch, never, Scope.Scope> =>
 const briefed = ({ name, action, to, href }: Card): Effect.Effect<void> =>
   Effect.gen(function* brief() {
     const heading = page.getByRole("heading", { name });
-    const go = page.getByRole("link", { name: action });
+    const go = page.getByRole("link", { name: action, exact: false });
     yield* Effect.promise(() => expect.element(heading).toBeVisible());
     yield* Effect.promise(() => expect.element(go).toHaveAttribute("href", `${SITE}${href}`));
     yield* Effect.promise(() => expect.element(page.getByText(to)).toBeVisible());
-    yield* Effect.promise(() => userEvent.click(page.getByRole("button", { name: "戻る" })));
+    yield* Effect.promise(() =>
+      userEvent.click(page.getByRole("button", { name: "戻る", exact: false })),
+    );
     yield* Effect.promise(() => expect.element(heading).not.toBeInTheDocument());
   });
 
