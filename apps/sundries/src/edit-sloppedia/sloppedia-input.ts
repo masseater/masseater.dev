@@ -1,6 +1,6 @@
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 import type { SchemaAST } from "effect";
-import type { Nodes, Root } from "mdast";
+import type { Nodes } from "mdast";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import { unified } from "unified";
@@ -58,8 +58,6 @@ const someNode = (node: Nodes, predicate: (candidate: Nodes) => boolean): boolea
   return false;
 };
 
-const parseMarkdown = (text: string): Root => markdownParser.parse(text);
-
 const hasSentenceEnd = (text: string): boolean =>
   pipe(
     SENTENCE_ENDS,
@@ -79,17 +77,17 @@ const containsUrlPrefix = (text: string): boolean =>
   );
 
 const hasMarkdownLink = (text: string): boolean =>
-  someNode(parseMarkdown(text), (node) => node.type === "link");
+  someNode(markdownParser.parse(text), (node) => node.type === "link");
 
 const hasTopHeading = (text: string): boolean =>
   someNode(
-    parseMarkdown(text),
+    markdownParser.parse(text),
     (node) => node.type === "heading" && node.depth === TOP_HEADING_DEPTH,
   );
 
 const hasBoldLead = (text: string): boolean =>
   Option.exists(
-    Arr.head(parseMarkdown(text).children),
+    Arr.head(markdownParser.parse(text).children),
     (first) =>
       first.type === "paragraph" &&
       Option.exists(Arr.head(first.children), (inline) => inline.type === "strong"),
@@ -105,13 +103,13 @@ const isAutolink = (node: Nodes): boolean =>
 
 const hasBareUrl = (text: string): boolean =>
   someNode(
-    parseMarkdown(text),
+    markdownParser.parse(text),
     (node) => isAutolink(node) || (node.type === "text" && containsUrlPrefix(node.value)),
   );
 
 const hasNumericFootnote = (text: string): boolean =>
   someNode(
-    parseMarkdown(text),
+    markdownParser.parse(text),
     (node) =>
       (node.type === "footnoteReference" || node.type === "footnoteDefinition") &&
       DIGITS.test(node.identifier),
