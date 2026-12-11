@@ -1,17 +1,21 @@
 import { providers as cloudflareProviders, state } from "@alchemy.run/cloudflare";
 import { Repository, Ruleset, providers as gitHubProviders } from "@alchemy.run/github";
-import type { RulesetProps } from "@alchemy.run/github";
+import type {
+  Providers as GitHubProviders,
+  Repository as RepositoryResource,
+  RulesetProps,
+} from "@alchemy.run/github";
 import { PUBLISHES } from "@masseater.dev/exposure-protocol/public-repository";
 import { Stack } from "alchemy";
-import type { CompiledStack } from "alchemy";
+import type { CompiledStack, Input, Provider } from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";
+import { map as mapOutput } from "alchemy/Output";
 import { Array as Arr, Effect, Layer, pipe } from "effect";
 import type { ConfigError } from "effect/Config";
 
 import {
   OWNER,
-  activeOf,
-  protectedOf,
+  isProtected,
   repositories,
   settingsOf,
   settingsProvider,
@@ -19,7 +23,12 @@ import {
   unarchive,
   workflowFilesOf,
 } from "./src/manage-repositories/index.ts";
-import type { Plan, Profiles } from "./src/manage-repositories/index.ts";
+import type {
+  Plan,
+  Profiles,
+  RepositorySettingsResource,
+  Target,
+} from "./src/manage-repositories/index.ts";
 
 /** @hime5 repositories.alchemy.github.github-actions-app-id */
 const GITHUB_ACTIONS_APP_ID = 15_368;
@@ -116,6 +125,37 @@ const rulesOf = (
   };
 };
 
+const protect = (
+  target: Target,
+  name: Input<string>,
+): Effect.Effect<unknown, never, GitHubProviders> =>
+  workflowFilesOf(target.repository).pipe(
+    Effect.flatMap((workflows) =>
+      Ruleset(`Ruleset${target.repository.id}`, {
+        owner: OWNER,
+        repository: name,
+        name: "protect default branch",
+        conditions: { include: ["~DEFAULT_BRANCH"] },
+        ...rulesOf(target.name, workflows),
+      }).pipe(adopt(true)),
+    ),
+  );
+
+const configure = (
+  target: Target,
+  declared: RepositoryResource,
+): Effect.Effect<unknown, never, GitHubProviders | Provider<RepositorySettingsResource>> => {
+  if (target.archiving) {
+    return Effect.void;
+  }
+  const name = mapOutput(declared.fullName, () => target.name);
+  const settings = settingsOf(target.repository, name);
+  if (!isProtected(target)) {
+    return settings;
+  }
+  return Effect.andThen(settings, protect(target, name));
+};
+
 /** @hime5 repositories.alchemy.github.plan */
 const PLAN: Plan = {
   publishes: PUBLISHES,
@@ -135,27 +175,11 @@ const github: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
     const managed = yield* repositories;
     yield* Effect.forEach(
       targetsOf(PLAN, managed),
-      (target) => Repository(target.id, { owner: OWNER, name: target.name, ...target.props }),
-      { concurrency: 1 },
-    );
-    yield* Effect.forEach(activeOf(PLAN, managed), settingsOf, { concurrency: 1 });
-    yield* pipe(protectedOf(PLAN, managed), (items) =>
-      Effect.forEach(
-        items,
-        (repository) =>
-          workflowFilesOf(repository).pipe(
-            Effect.flatMap((workflows) =>
-              Ruleset(`Ruleset${repository.id}`, {
-                owner: OWNER,
-                repository: repository.name,
-                name: "protect default branch",
-                conditions: { include: ["~DEFAULT_BRANCH"] },
-                ...rulesOf(repository.name, workflows),
-              }).pipe(adopt(true)),
-            ),
-          ),
-        { concurrency: 1 },
-      ),
+      (target) =>
+        Repository(target.id, { owner: OWNER, name: target.name, ...target.props }).pipe(
+          Effect.flatMap((declared) => configure(target, declared)),
+        ),
+      { concurrency: 1, discard: true },
     );
     return { repositories: managed.length };
   }),
