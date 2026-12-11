@@ -71,6 +71,7 @@ const PROFILES = {
 const REPOSITORY_IDS = {
   "ai-produced": "1403877758",
   aredoko: "1432805145",
+  "awesome-effect-ts-libraries": "1492112809",
   ecosystems: "1473813525",
   fushi: "1481570975",
   "geigeki-kaiiki": "1443911830",
@@ -146,6 +147,7 @@ export type GitHubGrant = Readonly<{
 /** @hime5 repositories.credential-grants.release-repositories */
 const RELEASE_REPOSITORIES: readonly GrantedRepository[] = [
   "aredoko",
+  "awesome-effect-ts-libraries",
   "lint-kit",
   "fushi",
   "shirushi",
