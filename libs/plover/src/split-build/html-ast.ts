@@ -1,54 +1,57 @@
-import { Array as Arr, Option, pipe } from "effect";
-import { parse, serializeOuter } from "parse5";
+import { Array as Arr, Option } from "effect";
+import { defaultTreeAdapter, parse, serializeOuter } from "parse5";
 import type { DefaultTreeAdapterTypes } from "parse5";
 
-const isElement = (node: DefaultTreeAdapterTypes.Node): node is DefaultTreeAdapterTypes.Element =>
-  "tagName" in node;
-
-const collectElements = (
-  node: DefaultTreeAdapterTypes.Node,
-): readonly DefaultTreeAdapterTypes.Element[] => {
-  if ("childNodes" in node) {
-    const children = pipe(node.childNodes, Arr.flatMap(collectElements));
-    if (isElement(node)) {
-      return [node, ...children];
-    }
-    return children;
-  }
-  if (isElement(node)) {
-    return [node];
-  }
-  return [];
-};
-
 /** @internal */
-export const elementsOf = (html: string): readonly DefaultTreeAdapterTypes.Element[] =>
-  collectElements(parse(html));
+export const elementsOf = (html: string): readonly DefaultTreeAdapterTypes.Element[] => {
+  const elements: DefaultTreeAdapterTypes.Element[] = [];
+  const visit = (node: DefaultTreeAdapterTypes.Node): void => {
+    if (defaultTreeAdapter.isElementNode(node)) {
+      elements.push(node);
+    }
+    if ("childNodes" in node) {
+      for (const child of node.childNodes) {
+        visit(child);
+      }
+    }
+  };
+  visit(parse(html));
+  return elements;
+};
 
 /** @internal */
 export const attributeOf = (
   element: DefaultTreeAdapterTypes.Element,
   name: string,
-): Option.Option<string> =>
-  pipe(
-    element.attrs,
-    Arr.findFirst((attr) => attr.name === name),
-    Option.map((attr) => attr.value),
-  );
+): Option.Option<string> => {
+  for (const attr of element.attrs) {
+    if (attr.name === name) {
+      return Option.some(attr.value);
+    }
+  }
+  return Option.none();
+};
 
 /** @internal */
 export const hasAttribute = (element: DefaultTreeAdapterTypes.Element, name: string): boolean =>
   Option.isSome(attributeOf(element, name));
 
 /** @internal */
-export const textContentOf = (node: DefaultTreeAdapterTypes.Node): string => {
-  if ("value" in node) {
-    return node.value;
-  }
-  if ("childNodes" in node) {
-    return pipe(node.childNodes, Arr.map(textContentOf), Arr.join(""));
-  }
-  return "";
+export const textContentOf = (element: DefaultTreeAdapterTypes.Element): string => {
+  const chunks: string[] = [];
+  const collect = (node: DefaultTreeAdapterTypes.Node): void => {
+    if (defaultTreeAdapter.isTextNode(node)) {
+      chunks.push(defaultTreeAdapter.getTextNodeContent(node));
+      return;
+    }
+    if ("childNodes" in node) {
+      for (const child of node.childNodes) {
+        collect(child);
+      }
+    }
+  };
+  collect(element);
+  return Arr.join(chunks, "");
 };
 
 /** @internal */
