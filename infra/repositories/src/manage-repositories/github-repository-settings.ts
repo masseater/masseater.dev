@@ -1,3 +1,4 @@
+import type { Input } from "alchemy/Input";
 import { succeed } from "alchemy/Provider";
 import type { Provider } from "alchemy/Provider";
 import { Resource } from "alchemy/Resource";
@@ -41,10 +42,11 @@ const ISSUE_REPOSITORIES: ReadonlySet<number> = new Set([MASSEATER_DEV]);
 
 export const settingsOf = (
   repository: ManagedRepository,
+  name: Input<string>,
 ): Effect.Effect<unknown, never, Provider<RepositorySettingsResource>> =>
   RepositorySettings(`RepositorySettings${repository.id}`, {
     owner: OWNER,
-    name: repository.name,
+    name,
     allowUpdateBranch: true,
     squashMergeCommitTitle: "PR_TITLE",
     secretScanning: !repository.private,

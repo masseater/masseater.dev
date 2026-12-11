@@ -28,7 +28,13 @@ export type Plan = Readonly<{
 }>;
 
 /** @hime5 repositories.repository-plan.target */
-export type Target = Readonly<{ id: string; name: string; props: Partial<RepositoryProps> }>;
+export type Target = Readonly<{
+  id: string;
+  name: string;
+  props: Partial<RepositoryProps>;
+  archiving: boolean;
+  repository: ManagedRepository;
+}>;
 
 const isArchiving = (plan: Plan, repository: ManagedRepository): boolean =>
   plan.archives.has(repository.id);
@@ -46,30 +52,18 @@ const policyOf = (plan: Plan, repository: ManagedRepository): Partial<Repository
   return { ...PUBLIC_POLICY, visibility: "public", ...plan.profiles[repository.name] };
 };
 
+const targetOf =
+  (plan: Plan) =>
+  (repository: ManagedRepository): Target => ({
+    id: `Repository${String(repository.id)}`,
+    name: repository.name,
+    props: policyOf(plan, repository),
+    archiving: isArchiving(plan, repository),
+    repository: { ...repository, private: !isPublic(plan, repository) },
+  });
+
 export const targetsOf = (plan: Plan, managed: readonly ManagedRepository[]): readonly Target[] =>
-  pipe(
-    managed,
-    Arr.map((repository) => ({
-      id: `Repository${String(repository.id)}`,
-      name: repository.name,
-      props: policyOf(plan, repository),
-    })),
-  );
+  pipe(managed, Arr.map(targetOf(plan)));
 
-export const activeOf = (
-  plan: Plan,
-  managed: readonly ManagedRepository[],
-): readonly ManagedRepository[] =>
-  pipe(
-    managed,
-    Arr.filter((repository) => !isArchiving(plan, repository)),
-  );
-
-export const protectedOf = (
-  plan: Plan,
-  managed: readonly ManagedRepository[],
-): readonly ManagedRepository[] =>
-  pipe(
-    activeOf(plan, managed),
-    Arr.filter((repository) => !repository.private),
-  );
+export const isProtected = (target: Target): boolean =>
+  !target.archiving && !target.repository.private;
