@@ -50,6 +50,13 @@ const STATE_BYTES = 16;
 /** @hime5 watashi.oauth.verifier-bytes */
 const VERIFIER_BYTES = 32;
 
+const withoutTrailingSlash = (pathname: string): string => {
+  if (Str.endsWith("/")(pathname)) {
+    return Str.takeLeft(pathname.length - "/".length)(pathname);
+  }
+  return pathname;
+};
+
 const discover = (
   baseUrl: string,
 ): Effect.Effect<Discovered, CredentialsError, HttpClient.HttpClient> =>
@@ -58,7 +65,7 @@ const discover = (
     const resource = yield* getJson({ schema: ProtectedResource, url: resourceUrl });
     const [first = baseUrl] = resource.authorization_servers;
     const issuer = new URL(first);
-    const issuerPath = Str.replace(/\/$/u, "")(issuer.pathname);
+    const issuerPath = withoutTrailingSlash(issuer.pathname);
     const metadataUrl = `${issuer.origin}/.well-known/oauth-authorization-server${issuerPath}`;
     const metadata = yield* getJson({ schema: ServerMetadata, url: metadataUrl });
     return { ...metadata, resource: resource.resource };

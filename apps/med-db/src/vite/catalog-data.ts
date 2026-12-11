@@ -1,5 +1,4 @@
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
-import { groupOf } from "@r_masseater/node-repo/text";
 import {
   Array as Arr,
   Effect,
@@ -33,8 +32,14 @@ const PREFIX = "virtual:med-db/";
 /** @hime5 med-db.catalog-data.resolved */
 const RESOLVED = "\0virtual:med-db/";
 
-/** @hime5 med-db.catalog-data.file */
-const FILE = /^(?<id>[1-9]\d*)\.json$/u;
+/** @hime5 med-db.catalog-data.json-extension */
+const JSON_EXTENSION = ".json";
+
+/** @hime5 med-db.catalog-data.start */
+const START = 0;
+
+/** @hime5 med-db.catalog-data.min-id */
+const MIN_ID = 1;
 
 /** @hime5 med-db.catalog-data.read-at-once */
 const READ_AT_ONCE = 64;
@@ -58,10 +63,16 @@ type Listed = Readonly<{ name: string; id: number }>;
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
+const isCanonicalId = (stem: string, id: number): boolean =>
+  Number.isSafeInteger(id) && id >= MIN_ID && String(id) === stem;
+
 const listedOf = (name: string): readonly Listed[] =>
   pipe(
-    groupOf("id")(FILE.exec(name)),
-    Option.map((id) => ({ name, id: Number(id) })),
+    Option.liftPredicate(name, Str.endsWith(JSON_EXTENSION)),
+    Option.map((file) => Str.slice(START, file.length - JSON_EXTENSION.length)(file)),
+    Option.map((stem) => ({ stem, id: Number(stem) })),
+    Option.filter(({ stem, id }) => isCanonicalId(stem, id)),
+    Option.map(({ id }): Listed => ({ name, id })),
     Option.toArray,
   );
 

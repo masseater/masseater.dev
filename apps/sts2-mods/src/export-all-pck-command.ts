@@ -1,6 +1,5 @@
 import { mustSucceed, outputOf, sha256Of } from "@r_masseater/node-repo/github-workflow";
 import { runMain } from "@r_masseater/node-repo/node-main";
-import { groupOf } from "@r_masseater/node-repo/text";
 import {
   Array as Arr,
   Config,
@@ -23,11 +22,17 @@ const MEGADOT_SHA256 = "d245de0cd79ebffa83c87ae505e944fefd6beafd1496e9ce413f3a6c
 /** @hime5 sts2-mods.export-all-pck-command.megadot-url */
 const MEGADOT_URL = `https://megadot.megacrit.com/${MEGADOT_VERSION}/megadot-${MEGADOT_VERSION}-linux-x86_64-editor-csharp.zip`;
 
-/** @hime5 sts2-mods.export-all-pck-command.megadot-binary */
-const MEGADOT_BINARY = /^MegaDot_.*_mono_linux\.x86_64$/u;
+/** @hime5 sts2-mods.export-all-pck-command.megadot-prefix */
+const MEGADOT_PREFIX = "MegaDot_";
 
-/** @hime5 sts2-mods.export-all-pck-command.sdk-line */
-const SDK_LINE = /\[(?<sdk>[^\]]+)\]$/u;
+/** @hime5 sts2-mods.export-all-pck-command.megadot-suffix */
+const MEGADOT_SUFFIX = "_mono_linux.x86_64";
+
+/** @hime5 sts2-mods.export-all-pck-command.sdk-open */
+const SDK_OPEN = "[";
+
+/** @hime5 sts2-mods.export-all-pck-command.sdk-close */
+const SDK_CLOSE = "]";
 
 const taggedError = Schema.TaggedError;
 
@@ -70,7 +75,9 @@ const binaryIn = Effect.fn("binaryIn")(function* binaryIn(directory: string) {
   const names = yield* fs.readDirectory(directory);
   const binary = pipe(
     names,
-    Arr.findFirst((name) => MEGADOT_BINARY.test(name)),
+    Arr.findFirst(
+      (name) => Str.startsWith(MEGADOT_PREFIX)(name) && Str.endsWith(MEGADOT_SUFFIX)(name),
+    ),
   );
   return yield* Option.match(binary, {
     onNone: () => MegaDotUnavailable.make({ message: `${directory} has no MegaDot binary` }),
@@ -105,8 +112,19 @@ const megaDot = Config.String("GODOT_PATH").pipe(
   ),
 );
 
-const sdkOf = (line: string): Option.Option<string> =>
-  groupOf("sdk")(SDK_LINE.exec(Str.trim(line)));
+const sdkOf = (line: string): Option.Option<string> => {
+  const trimmed = Str.trim(line);
+  if (!Str.endsWith(SDK_CLOSE)(trimmed)) {
+    return Option.none();
+  }
+  return pipe(
+    Str.lastIndexOf(SDK_OPEN)(trimmed),
+    Option.map((open) =>
+      Str.slice(open + SDK_OPEN.length, trimmed.length - SDK_CLOSE.length)(trimmed),
+    ),
+    Option.filter(Str.isNonEmpty),
+  );
+};
 
 /** @hime5 sts2-mods.export-all-pck-command.dotnet-root */
 const dotnetRoot = Effect.gen(function* dotnetRoot() {

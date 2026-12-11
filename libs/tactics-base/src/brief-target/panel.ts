@@ -72,10 +72,10 @@ const KEYS = { back: "Esc", go: "Enter" } as const;
 const GLYPH = { narrowest: 255, wide: 1, narrow: 0.5, long: 8.5 } as const;
 
 /** @hime5 tactics-base.panel.web-prefix */
-const WEB_PREFIX = /^www\./u;
+const WEB_PREFIX = "www.";
 
 /** @hime5 tactics-base.panel.trailing-slash */
-const TRAILING_SLASH = /\/$/u;
+const TRAILING_SLASH = "/";
 
 /** @hime5 tactics-base.panel.none */
 const NONE = 0;
@@ -130,10 +130,23 @@ const sizeOf = (name: string): string => {
   return "large";
 };
 
+const withoutWebPrefix = (host: string): string => {
+  if (Str.startsWith(WEB_PREFIX)(host)) {
+    return Str.slice(WEB_PREFIX.length)(host);
+  }
+  return host;
+};
+
+const withoutTrailingSlash = (pathname: string): string => {
+  if (Str.endsWith(TRAILING_SLASH)(pathname)) {
+    return Str.slice(NONE, -TRAILING_SLASH.length)(pathname);
+  }
+  return pathname;
+};
+
 const destinationOf = (href: string): string => {
   const url = new URL(href, document.baseURI);
-  const host = Str.replace(WEB_PREFIX, EMPTY)(url.host);
-  return `${host}${Str.replace(TRAILING_SLASH, EMPTY)(url.pathname)}${url.hash}`;
+  return `${withoutWebPrefix(url.host)}${withoutTrailingSlash(url.pathname)}${url.hash}`;
 };
 
 const fillInfo = (info: Info, card: Card): void => {

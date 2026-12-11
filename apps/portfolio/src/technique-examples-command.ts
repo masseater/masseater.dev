@@ -1,5 +1,4 @@
 import { runMain } from "@r_masseater/node-repo/node-main";
-import { groupOf } from "@r_masseater/node-repo/text";
 import {
   Array as Arr,
   Effect,
@@ -7,10 +6,16 @@ import {
   Option,
   Order,
   Record as Rec,
+  Result,
   Schema,
   String as Str,
   pipe,
 } from "effect";
+import type { Nodes } from "mdast";
+import remarkFrontmatter from "remark-frontmatter";
+import remarkGfm from "remark-gfm";
+import remarkParse from "remark-parse";
+import { unified } from "unified";
 
 import {
   ExamplesFile,
@@ -26,8 +31,17 @@ const ARTICLE = "content/slogs/video-vj-techniques.md";
 /** @hime5 portfolio.technique-examples-command.output */
 const OUTPUT = "src/technique/generated/examples.json";
 
-/** @hime5 portfolio.technique-examples-command.wiki */
-const WIKI = /\]\((?<url>https:\/\/(?<lang>en|ja)\.wikipedia\.org\/wiki\/[^)\s]+)\)/gu;
+/** @hime5 portfolio.technique-examples-command.markdown-parser */
+const markdownParser = unified().use(remarkParse).use(remarkFrontmatter, ["yaml"]).use(remarkGfm);
+
+/** @hime5 portfolio.technique-examples-command.wiki-hosts */
+const WIKI_HOSTS: Readonly<Record<string, string>> = {
+  "en.wikipedia.org": "en",
+  "ja.wikipedia.org": "ja",
+};
+
+/** @hime5 portfolio.technique-examples-command.wiki-prefix */
+const WIKI_PREFIX = "/wiki/";
 
 /** @hime5 portfolio.technique-examples-command.link */
 type Link = Readonly<{ url: string; lang: string; title: string }>;
@@ -35,27 +49,42 @@ type Link = Readonly<{ url: string; lang: string; title: string }>;
 /** @hime5 portfolio.technique-examples-command.image */
 type Image = Readonly<{ url: string; title: string; file: string }>;
 
-const titleOf = (url: string): string => {
-  const path = pipe(
-    Arr.last(Str.split(url, "/wiki/")),
-    Option.flatMap((wiki) => Arr.head(Str.split(wiki, "#"))),
-    Option.getOrElse(() => ""),
-  );
-  return Str.replaceAll("_", " ")(decodeURIComponent(path));
-};
+const titleOf = (pathname: string): string =>
+  Str.replaceAll("_", " ")(decodeURIComponent(Str.slice(WIKI_PREFIX.length)(pathname)));
 
-const linkOf = (match: RegExpMatchArray): Option.Option<Link> => {
-  const named = (name: string): Option.Option<string> => groupOf(name)(match);
-  return pipe(
-    Option.all({ url: named("url"), lang: named("lang") }),
-    Option.map(({ url, lang }) => ({ url, lang, title: titleOf(url) })),
+const linkOf = (rawUrl: string): Option.Option<Link> =>
+  pipe(
+    Result.try(() => new URL(rawUrl)),
+    Result.getSuccess,
+    Option.filter(
+      (parsed) => parsed.protocol === "https:" && Str.startsWith(WIKI_PREFIX)(parsed.pathname),
+    ),
+    Option.flatMap((parsed) =>
+      pipe(
+        Rec.get(WIKI_HOSTS, parsed.hostname),
+        Option.map((lang) => ({
+          url: rawUrl,
+          lang,
+          title: titleOf(parsed.pathname),
+        })),
+      ),
+    ),
   );
+
+const linkUrlsOfNode = (node: Nodes): readonly string[] => {
+  if (node.type === "link") {
+    return [node.url];
+  }
+  if ("children" in node) {
+    return pipe(node.children, Arr.flatMap(linkUrlsOfNode));
+  }
+  return [];
 };
 
 const linksIn = (article: string): readonly Link[] =>
   pipe(
-    Arr.fromIterable(Str.matchAll(WIKI)(article)),
-    Arr.flatMap((match) => Option.toArray(linkOf(match))),
+    linkUrlsOfNode(markdownParser.parse(article)),
+    Arr.flatMap((url) => Option.toArray(linkOf(url))),
     Arr.dedupeWith((left, right) => left.url === right.url),
   );
 

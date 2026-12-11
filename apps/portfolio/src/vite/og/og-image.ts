@@ -1,5 +1,4 @@
 import { loadFonts, renderPng, sansFontFiles } from "@masseater.dev/og-card/render";
-import { groupOf } from "@r_masseater/node-repo/text";
 import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
 import { Base64 } from "effect/encoding";
 import type { ReactNode } from "react";
@@ -15,14 +14,17 @@ import type { Card, CardArt } from "./og-card.ts";
 /** @hime5 portfolio.og-image.client-environment */
 const CLIENT_ENVIRONMENT = "client";
 
-/** @hime5 portfolio.og-image.frontmatter */
-const FRONTMATTER = /^---\n(?<yaml>[\s\S]*?)\n---/u;
+/** @hime5 portfolio.og-image.frontmatter-delimiter */
+const FRONTMATTER_DELIMITER = "---";
 
-/** @hime5 portfolio.og-image.markdown */
-const MARKDOWN = /\.md$/u;
+/** @hime5 portfolio.og-image.markdown-extension */
+const MARKDOWN_EXTENSION = ".md";
 
 /** @hime5 portfolio.og-image.leading-slash */
-const LEADING_SLASH = /^\//u;
+const LEADING_SLASH = "/";
+
+/** @hime5 portfolio.og-image.start */
+const START = 0;
 
 /** @hime5 portfolio.og.og-image.og-frontmatter */
 const OgFrontmatter = Schema.Struct({ title: Schema.String, published: Schema.Boolean });
@@ -44,7 +46,16 @@ const readBytes = (source: Source, path: string): Effect.Effect<Uint8Array> =>
 
 const frontmatterOf = (markdown: string): Option.Option<typeof OgFrontmatter.Type> =>
   pipe(
-    groupOf("yaml")(FRONTMATTER.exec(markdown)),
+    Str.replaceAll("\r\n", "\n")(markdown),
+    Str.split("\n"),
+    Option.liftPredicate((lines) => Option.contains(Arr.head(lines), FRONTMATTER_DELIMITER)),
+    Option.flatMap(Arr.tail),
+    Option.flatMap((rest) =>
+      pipe(
+        Arr.findFirstIndex(rest, (line) => line === FRONTMATTER_DELIMITER),
+        Option.map((end) => pipe(Arr.take(rest, end), Arr.join("\n"))),
+      ),
+    ),
     Option.flatMap((yaml) => decodeFrontmatter(parse(yaml))),
   );
 
@@ -56,7 +67,7 @@ const cardOf = (source: Source, { category, name }: File): Effect.Effect<Option.
         Option.filter(({ published }) => published),
         Option.map(({ title }) => ({
           category,
-          slug: pipe(name, Str.replace(MARKDOWN, "")),
+          slug: Str.slice(START, name.length - MARKDOWN_EXTENSION.length)(name),
           title,
         })),
       ),
@@ -70,7 +81,7 @@ const filesOf = (source: Source, category: Card["category"]): Effect.Effect<read
     Effect.map((names) =>
       pipe(
         names,
-        Arr.filter(Str.endsWith(".md")),
+        Arr.filter(Str.endsWith(MARKDOWN_EXTENSION)),
         Arr.map((name) => ({ category, name })),
       ),
     ),
@@ -95,7 +106,12 @@ const avatarOf = (source: Source): Effect.Effect<string> =>
 /** @hime5 portfolio.og.og-image.png */
 type Png = Readonly<{ fileName: string; png: Uint8Array }>;
 
-const toFileName = Str.replace(LEADING_SLASH, "");
+const toFileName = (path: string): string => {
+  if (Str.startsWith(LEADING_SLASH)(path)) {
+    return Str.slice(LEADING_SLASH.length)(path);
+  }
+  return path;
+};
 
 const itemsOf =
   (cards: readonly Card[]) =>

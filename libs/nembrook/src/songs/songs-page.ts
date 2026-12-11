@@ -10,7 +10,7 @@ import {
   SongsPageMessage,
   SongsPageModel,
   SongsPageProps,
-  SONG_LINK,
+  isSongLink,
   spotId,
 } from "#/songs/messages.ts";
 
@@ -34,7 +34,7 @@ const SongsPageDef = Html.component({
 
 const submittedLink = SongsPageDef.update("SubmittedLink", (step) => {
   const url = Str.trim(step.model.link);
-  if (!SONG_LINK.test(url)) {
+  if (!isSongLink(url)) {
     return step.evolve({ invalid: true });
   }
   const text = `曲を追加して、丸ごと MIDI にしてほしい。${url}`;

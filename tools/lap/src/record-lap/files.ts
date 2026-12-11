@@ -7,16 +7,13 @@ const TASK_CACHE = "node_modules/.vite/task-cache";
 /** @hime5 lap.files.summary */
 const SUMMARY = "last-summary.json";
 
-/** @hime5 lap.files.colon */
-const COLON = /:/gu;
-
 /** @internal */
 export const lapDirectory = Effect.fn("lap.directory")(function* lapDirectory(name: string) {
   const path = yield* Path.Path;
   const fileSystem = yield* FileSystem.FileSystem;
   const root = yield* cacheRootEffect(["lap"]);
   const now = yield* Clock.currentTimeMillis;
-  const stamp = pipe(DateTime.makeUnsafe(now), DateTime.formatIso, Str.replaceAll(COLON, "-"));
+  const stamp = pipe(DateTime.makeUnsafe(now), DateTime.formatIso, Str.replaceAll(":", "-"));
   const directory = path.join(root, `${stamp}-${name}`);
   yield* fileSystem.makeDirectory(directory, { recursive: true });
   return directory;

@@ -3,9 +3,7 @@ import type { Root, RootContent, Yaml } from "mdast";
 import { simpleGit } from "simple-git";
 import type { Plugin } from "unified";
 import type { VFile } from "vfile";
-
-/** @hime5 entry-markdown.remark-git-date.date-lines */
-const DATE_LINES = /^(?:date|updated):.*\n?/gmu;
+import { isMap, parseDocument, stringify } from "yaml";
 
 /** @hime5 entry-markdown.remark-git-date.git */
 const git = simpleGit();
@@ -50,16 +48,15 @@ const isYaml = (node: RootContent): node is Yaml => node.type === "yaml";
 
 const emptyYaml = (): Yaml => ({ type: "yaml", value: "" });
 
-const withDates = (yaml: Yaml, { date, updated }: Dates): Yaml => ({
-  ...yaml,
-  value: pipe(
-    yaml.value,
-    Str.replaceAll(DATE_LINES, ""),
-    Str.trimEnd,
-    (rest) => `${rest}\ndate: ${date}\nupdated: ${updated}`,
-    Str.trim,
-  ),
-});
+const withDates = (yaml: Yaml, { date, updated }: Dates): Yaml => {
+  const document = parseDocument(yaml.value);
+  if (isMap(document.contents)) {
+    document.set("date", date);
+    document.set("updated", updated);
+    return { ...yaml, value: Str.trim(document.toString()) };
+  }
+  return { ...yaml, value: Str.trim(stringify({ date, updated })) };
+};
 
 const dated = (tree: Root, dates: Dates): Root => ({
   ...tree,

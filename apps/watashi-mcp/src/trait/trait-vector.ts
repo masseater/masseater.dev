@@ -1,5 +1,13 @@
-import { groupOf } from "@r_masseater/node-repo/text";
-import { Array as Arr, HashSet, Number as Num, Option, Order, Record as Rec, pipe } from "effect";
+import {
+  Array as Arr,
+  HashSet,
+  Number as Num,
+  Option,
+  Order,
+  Record as Rec,
+  String as Str,
+  pipe,
+} from "effect";
 
 import { isActive, keyText } from "./trait-state.ts";
 import type { Candidates, TraitState } from "./trait-state.ts";
@@ -23,8 +31,11 @@ const NEAREST = 8;
 /** @hime5 watashi-mcp.trait-vector.embed-characters */
 const EMBED_CHARACTERS = 2000;
 
-/** @hime5 watashi-mcp.trait-vector.session */
-const SESSION = /^(?<group>conversation:[^/]+)\//u;
+/** @hime5 watashi-mcp.trait-vector.conversation-prefix */
+const CONVERSATION_PREFIX = "conversation:";
+
+/** @hime5 watashi-mcp.trait-vector.slash */
+const SLASH = "/";
 
 /** @hime5 watashi-mcp.trait-vector.nothing */
 const NOTHING = 0;
@@ -78,11 +89,17 @@ export const piecesOf = (text: string): Arr.NonEmptyReadonlyArray<string> =>
     onNonEmpty: Arr.map((chunk: readonly string[]) => Arr.join(chunk, "")),
   });
 
-const sessionGroupOf = (ref: string): string =>
-  pipe(
-    groupOf("group")(SESSION.exec(ref)),
+const sessionGroupOf = (ref: string): string => {
+  if (!Str.startsWith(CONVERSATION_PREFIX)(ref)) {
+    return ref;
+  }
+  return pipe(
+    Str.indexOf(SLASH)(ref),
+    Option.filter((slash) => slash > CONVERSATION_PREFIX.length),
+    Option.map((slash) => Str.slice(NOTHING, slash)(ref)),
     Option.getOrElse(() => ref),
   );
+};
 
 /** @hime5 watashi-mcp.trait.trait-vector.unit */
 type Unit = readonly [ref: string, vector: Vector];

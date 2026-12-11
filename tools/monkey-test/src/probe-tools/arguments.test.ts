@@ -1,5 +1,5 @@
 import { it } from "@effect/vitest";
-import { Array as Arr, Effect, pipe } from "effect";
+import { Array as Arr, Effect, String as Str, pipe } from "effect";
 import { expect } from "vite-plus/test";
 
 import { attemptsOf } from "./arguments.ts";
@@ -58,7 +58,12 @@ it.effect("breaks one thing at a time", () =>
     expect(
       pipe(
         wrong,
-        Arr.every((label) => /[=]|without|unknown/u.test(label)),
+        Arr.every(
+          (label) =>
+            Str.includes("=")(label) ||
+            Str.includes("without")(label) ||
+            Str.includes("unknown")(label),
+        ),
       ),
     ).toBe(true);
   }),

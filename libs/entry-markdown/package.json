@@ -29,7 +29,8 @@
     "remark-gfm": "catalog:",
     "remark-mdx-frontmatter": "catalog:",
     "simple-git": "catalog:",
-    "tw-animate-css": "catalog:"
+    "tw-animate-css": "catalog:",
+    "yaml": "catalog:"
   },
   "devDependencies": {
     "@mdx-js/mdx": "catalog:",

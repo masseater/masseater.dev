@@ -1,14 +1,24 @@
 import { listForRef } from "@distilled.cloud/github/checks";
 import { listEventsForTimeline } from "@distilled.cloud/github/issues";
-import { Array as Arr, Effect, Option, Schema, Stream, pipe } from "effect";
+import { Array as Arr, Effect, Option, Schema, Stream, String as Str, pipe } from "effect";
 
 import { PAGE_SIZE, mergedPulls } from "#/api/index.ts";
 import type { Repository } from "#/api/index.ts";
 import type { CheckRun, FlowEvent, PullRequestHistory } from "#/pull-request-flow/flow.ts";
 import { millis } from "#/time.ts";
 
-/** @hime5 work-metrics.history.merge-subject */
-const MERGE_SUBJECT = /^Merge (?:branch|remote-tracking branch|pull request) /u;
+/** @hime5 work-metrics.history.merge-prefixes */
+const MERGE_PREFIXES: readonly string[] = [
+  "Merge branch ",
+  "Merge remote-tracking branch ",
+  "Merge pull request ",
+];
+
+const isMergeSubject = (message: string): boolean =>
+  pipe(
+    MERGE_PREFIXES,
+    Arr.some((prefix) => Str.startsWith(prefix)(message)),
+  );
 
 /** @hime5 work-metrics.history.queued */
 const QUEUED = new Set(["auto_merge_enabled", "auto_squash_enabled", "auto_rebase_enabled"]);
@@ -31,7 +41,7 @@ const committedOf = (item: unknown): Option.Option<FlowEvent> =>
       kind: "committed" as const,
       at: millis(event.committer.date),
       sha: event.sha,
-      merge: MERGE_SUBJECT.test(event.message),
+      merge: isMergeSubject(event.message),
     })),
   );
 

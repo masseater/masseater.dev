@@ -1,12 +1,17 @@
 import { Platform } from "@masseater.dev/nimado";
-import { Effect, Schema } from "effect";
+import { DateTime, Effect, Option, Schema } from "effect";
 import { Route } from "effect/ui";
 
 /** @hime5 nimado.routes.first-page */
 const FIRST_PAGE = 1;
 
+const isIsoDate = (value: string): boolean =>
+  Option.exists(DateTime.make(value), (time) => DateTime.formatIsoDateUtc(time) === value);
+
 /** @hime5 nimado.routes.date-text */
-const DateText = Schema.String.check(Schema.isPattern(/^\d{4}-\d{2}-\d{2}$/u));
+const DateText = Schema.String.check(
+  Schema.makeFilter<string>((value) => isIsoDate(value) || "not a YYYY-MM-DD date"),
+);
 
 /** @hime5 nimado.routes.sort-schema */
 export const SortSchema = Schema.Enum({

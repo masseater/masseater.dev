@@ -1,6 +1,6 @@
 import { Icon } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { String as Str, pipe } from "effect";
+import { DateTime, Option, String as Str, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 import { Clock } from "lucide";
@@ -9,11 +9,23 @@ import { summary, TaskNav } from "#/benchmark/index.ts";
 import { ModelFilter } from "#/filter-models/index.ts";
 import type { PageControls } from "#/page-shell/controls.ts";
 
+/** @hime5 decision-bench.page-shell.time-digits */
+const TIME_DIGITS = 2;
+
+const padTime = (value: number): string => pipe(value.toString(), Str.padStart(TIME_DIGITS, "0"));
+
+const formatUpdatedAt = (iso: string): string =>
+  pipe(
+    DateTime.make(iso),
+    Option.map((time) => {
+      const { hour, minute } = DateTime.toPartsUtc(time);
+      return `${DateTime.formatIsoDateUtc(time)} ${padTime(hour)}:${padTime(minute)} UTC`;
+    }),
+    Option.getOrElse(() => iso),
+  );
+
 /** @hime5 decision-bench.page-shell.updated-at */
-const updatedAt = pipe(
-  summary.generatedAt,
-  Str.replace(/T(?<time>\d{2}:\d{2}).*$/u, " $<time> UTC"),
-);
+const updatedAt = formatUpdatedAt(summary.generatedAt);
 
 /** @stability experimental */
 export const PageShell = <Msg>({

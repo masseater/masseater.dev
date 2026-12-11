@@ -1,5 +1,4 @@
-import { groupsOf } from "@r_masseater/node-repo/text";
-import { Effect, Option, pipe } from "effect";
+import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 
 import { admits } from "#/admit-key/index.ts";
 import { BatchStore } from "#/batch-store.ts";
@@ -8,17 +7,17 @@ import { putBatch } from "#/keep-batches/index.ts";
 import { putOtlp } from "#/keep-otlp/index.ts";
 import { STATUS, status } from "#/responses.ts";
 
-/** @hime5 telemetry-sink.routes.put-route */
-const PUT_ROUTE = /^\/v1\/batches\/(?<session>[A-Za-z0-9_-]{1,100})\/(?<sequence>[0-9]{1,15})$/u;
+/** @hime5 telemetry-sink.routes.session-pattern */
+const SESSION_PATTERN = /^[A-Za-z0-9_-]{1,100}$/u;
 
-/** @hime5 telemetry-sink.routes.otlp-route */
-const OTLP_ROUTE = /^\/v1\/(?<signal>traces|logs|metrics)$/u;
+/** @hime5 telemetry-sink.routes.sequence-pattern */
+const SEQUENCE_PATTERN = /^[0-9]{1,15}$/u;
+
+/** @hime5 telemetry-sink.routes.otlp-signals */
+const OTLP_SIGNALS = new Set(["traces", "logs", "metrics"]);
 
 /** @hime5 telemetry-sink.routes.unknown-caller */
 const UNKNOWN_CALLER = "unknown";
-
-/** @hime5 telemetry-sink.routes.no-prefix */
-const NO_PREFIX = "";
 
 /** @hime5 telemetry-sink.routes.handled */
 export type Handled = Effect.Effect<Response, never, BatchStore>;
@@ -37,21 +36,55 @@ const exported = Effect.fn("routes.exported")(function* exported(request: Reques
   return yield* putOtlp(request, signal);
 });
 
-const otlp = (request: Request): Option.Option<Handled> =>
-  pipe(
-    groupsOf(OTLP_ROUTE)(new URL(request.url).pathname),
-    Option.filter(() => request.method === "POST"),
-    Option.map((groups) => exported(request, groups["signal"] ?? NO_PREFIX)),
+const otlp = (request: Request): Option.Option<Handled> => {
+  if (request.method !== "POST") {
+    return Option.none();
+  }
+  const { pathname } = new URL(request.url);
+  const [leading, version, signal, ...extra] = Str.split(pathname, "/");
+  if (leading !== "" || version !== "v1" || !Arr.isReadonlyArrayEmpty(extra)) {
+    return Option.none();
+  }
+  return pipe(
+    Option.fromUndefinedOr(signal),
+    Option.filter((value) => OTLP_SIGNALS.has(value)),
+    Option.map((value) => exported(request, value)),
   );
+};
+
+const batchTargetOf = (
+  pathname: string,
+): Option.Option<Readonly<{ session: string; sequence: string }>> => {
+  const [leading, version, resource, session, sequence, ...extra] = Str.split(pathname, "/");
+  if (
+    leading !== "" ||
+    version !== "v1" ||
+    resource !== "batches" ||
+    !Arr.isReadonlyArrayEmpty(extra)
+  ) {
+    return Option.none();
+  }
+  return Option.all({
+    session: pipe(
+      Option.fromUndefinedOr(session),
+      Option.filter((value) => SESSION_PATTERN.test(value)),
+    ),
+    sequence: pipe(
+      Option.fromUndefinedOr(sequence),
+      Option.filter((value) => SEQUENCE_PATTERN.test(value)),
+    ),
+  });
+};
 
 const handled = (request: Request): Handled => {
-  const url = new URL(request.url);
-  return groupsOf(PUT_ROUTE)(url.pathname).pipe(
-    Option.filter(() => request.method === "PUT"),
+  if (request.method !== "PUT") {
+    return answer(STATUS.notFound);
+  }
+  return pipe(
+    batchTargetOf(new URL(request.url).pathname),
     Option.match({
       onNone: () => answer(STATUS.notFound),
-      onSome: (groups) =>
-        putBatch(request, groups["session"] ?? NO_PREFIX, groups["sequence"] ?? NO_PREFIX),
+      onSome: ({ session, sequence }) => putBatch(request, session, sequence),
     }),
   );
 };

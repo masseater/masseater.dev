@@ -55,8 +55,8 @@ const VISIBLE_SECONDS = 15;
 /** @hime5 npm-publish.claim-names-command.visible-interval */
 const VISIBLE_INTERVAL = Duration.seconds(VISIBLE_SECONDS);
 
-/** @hime5 npm-publish.claim-names-command.auth-url */
-const AUTH_URL = /https:\/\/www\.npmjs\.com\/\S+/u;
+/** @hime5 npm-publish.claim-names-command.auth-host */
+const AUTH_HOST = "www.npmjs.com";
 
 const taggedError = Schema.TaggedError;
 
@@ -99,13 +99,27 @@ const note = Effect.fn("note")(function* note(session: Session, text: string) {
   );
 });
 
+const authUrlOf = (line: string): Option.Option<string> =>
+  pipe(
+    line,
+    Str.replaceAll("\t", " "),
+    Str.split(" "),
+    Arr.findFirst((token) =>
+      pipe(
+        Option.liftThrowable((raw: string) => new URL(raw))(token),
+        Option.filter((parsed) => parsed.protocol === "https:" && parsed.hostname === AUTH_HOST),
+        Option.map((parsed) => parsed.href),
+      ),
+    ),
+  );
+
 const announce = Effect.fn("announce")(function* announce(
   session: Session,
   label: string,
   line: string,
 ) {
   yield* Console.log(line);
-  const url = pipe(Option.fromNullishOr(AUTH_URL.exec(line)), Option.flatMap(Arr.head));
+  const url = authUrlOf(line);
   if (Option.isSome(url)) {
     yield* note(session, `${label}: ${url.value}`);
   }

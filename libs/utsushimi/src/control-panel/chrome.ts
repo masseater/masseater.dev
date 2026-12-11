@@ -7,9 +7,6 @@ import { Dom } from "./dom.ts";
 /** @hime5 utsushimi.chrome.backgrounds */
 const BACKGROUNDS = ["room", "dark", "white", "green", "transparent"] as const;
 
-/** @hime5 utsushimi.chrome.background-class */
-const BACKGROUND_CLASS = /bg-\w+/u;
-
 /** @hime5 utsushimi.chrome.peek-millis */
 const PEEK_MILLIS = 2500;
 
@@ -39,10 +36,10 @@ const setBackground = (root: ParentNode, background: string): void => {
   if (!known) {
     return;
   }
-  document.body.className = pipe(
-    document.body.className,
-    Str.replace(BACKGROUND_CLASS, `bg-${background}`),
-  );
+  for (const name of BACKGROUNDS) {
+    document.body.classList.remove(`bg-${name}`);
+  }
+  document.body.classList.add(`bg-${background}`);
   for (const button of Dom.all(root, "#bgs button", HTMLElement)) {
     button.classList.toggle("on", button.dataset["bg"] === background);
   }

@@ -1,8 +1,7 @@
 import { ArticleSchema, articlesOf } from "@masseater.dev/sloppedia";
 import type { Article } from "@masseater.dev/sloppedia";
 import { Frontmatter } from "@masseater.dev/sloppedia/schema";
-import { groupOf } from "@r_masseater/node-repo/text";
-import { Array as Arr, Effect, Option, Record as Rec, Schema, pipe } from "effect";
+import { Array as Arr, Effect, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
 import { Query } from "effect/ui";
 
 const frontmatters = (): Record<string, unknown> =>
@@ -25,13 +24,27 @@ export class ListArticles extends Query.Service<ListArticles>()("sloppedia/ListA
   );
 }
 
-/** @hime5 sloppedia.articles.slug */
-const SLUG = /^\/content\/(?<slug>.+)\.md$/u;
+/** @hime5 sloppedia.articles.content-prefix */
+const CONTENT_PREFIX = "/content/";
+
+/** @hime5 sloppedia.articles.markdown-extension */
+const MARKDOWN_EXTENSION = ".md";
+
+const slugOf = (path: string): Option.Option<string> =>
+  pipe(
+    Option.liftPredicate(
+      path,
+      (candidate) =>
+        Str.startsWith(CONTENT_PREFIX)(candidate) && Str.endsWith(MARKDOWN_EXTENSION)(candidate),
+    ),
+    Option.map((candidate) =>
+      Str.slice(CONTENT_PREFIX.length, candidate.length - MARKDOWN_EXTENSION.length)(candidate),
+    ),
+    Option.filter(Str.isNonEmpty),
+  );
 
 export const articleSlugs = (): readonly string[] =>
-  Arr.flatMap(Rec.keys(frontmatters()), (path) =>
-    pipe(groupOf("slug")(SLUG.exec(path)), Option.toArray),
-  );
+  Arr.flatMap(Rec.keys(frontmatters()), (path) => Option.toArray(slugOf(path)));
 
 const decodeFrontmatter = Schema.decodeUnknownOption(Frontmatter);
 

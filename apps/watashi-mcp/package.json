@@ -28,7 +28,10 @@
     "drizzle-orm": "catalog:stack",
     "effect": "catalog:stack",
     "fastest-levenshtein": "catalog:",
-    "tailwindcss": "catalog:stack"
+    "parse5": "catalog:",
+    "remark-parse": "catalog:",
+    "tailwindcss": "catalog:stack",
+    "unified": "catalog:"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:",
@@ -37,6 +40,7 @@
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/d1-test": "workspace:*",
     "@modelcontextprotocol/client": "catalog:",
+    "@types/mdast": "catalog:",
     "alchemy": "catalog:stack",
     "drizzle-kit": "catalog:stack",
     "typescript": "catalog:stack",

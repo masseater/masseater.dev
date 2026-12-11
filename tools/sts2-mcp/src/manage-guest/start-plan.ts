@@ -22,7 +22,7 @@ const valueOf =
   (prefix: string) =>
   (output: string): Option.Option<string> =>
     pipe(
-      Str.split(output, /\r?\n/u),
+      Arr.fromIterable(Str.linesIterator(output)),
       Arr.findFirst(Str.startsWith(prefix)),
       Option.map((line) => Str.trim(Str.slice(prefix.length)(line))),
       Option.filter(Str.isNonEmpty),

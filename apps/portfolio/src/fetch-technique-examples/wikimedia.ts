@@ -10,12 +10,21 @@ import {
   pipe,
 } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
+import { parseFragment } from "parse5";
+import type { DefaultTreeAdapterTypes } from "parse5";
 
-/** @hime5 portfolio.wikimedia.tags */
-const TAGS = /<[^>]+>/gu;
-
-/** @hime5 portfolio.wikimedia.free */
-const FREE = /^(?:CC0|CC BY|CC-BY|Public domain|PD|GFDL|Attribution|No restrictions|FAL)/iu;
+/** @hime5 portfolio.wikimedia.free-prefixes */
+const FREE_PREFIXES: readonly string[] = [
+  "cc0",
+  "cc by",
+  "cc-by",
+  "public domain",
+  "pd",
+  "gfdl",
+  "attribution",
+  "no restrictions",
+  "fal",
+];
 
 /** @hime5 portfolio.wikimedia.user-agent */
 const USER_AGENT = "masseater.dev seikin-techniques (https://masseater.dev)";
@@ -140,12 +149,32 @@ const query = Effect.fn("wikimedia.query")(function* query<Codec extends Schema.
   return yield* HttpClientResponse.schemaBodyJson(codec)(response);
 });
 
+const collectFragmentText = (node: DefaultTreeAdapterTypes.Node): string => {
+  if (node.nodeName === "#text" && "value" in node) {
+    return node.value;
+  }
+  if (!("childNodes" in node)) {
+    return "";
+  }
+  return Arr.reduce(node.childNodes, "", (acc, child) => `${acc}${collectFragmentText(child)}`);
+};
+
+const stripHtml = (html: string): string => collectFragmentText(parseFragment(html));
+
+const isFreeLicense = (license: string): boolean => {
+  const lower = Str.toLowerCase(license);
+  return pipe(
+    FREE_PREFIXES,
+    Arr.some((prefix) => Str.startsWith(prefix)(lower)),
+  );
+};
+
 const textOf = (meta: { readonly value: unknown } | undefined): string =>
   pipe(
     Option.fromUndefinedOr(meta),
     Option.map(({ value }) => value),
     Option.filter(Str.isString),
-    Option.map(Str.replaceAll(TAGS, "")),
+    Option.map(stripHtml),
     Option.map(Str.trim),
     Option.getOrElse(() => ""),
   );
@@ -244,7 +273,7 @@ const licensedOf = (info: ImageInfoValue): Option.Option<Licensed> => {
       artist: Str.slice(START, ARTIST_LIMIT)(artist),
       license,
     },
-    () => FREE.test(license),
+    () => isFreeLicense(license),
   );
 };
 

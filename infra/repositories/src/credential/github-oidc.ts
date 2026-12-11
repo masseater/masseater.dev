@@ -53,8 +53,13 @@ export class Rejected extends taggedError<Rejected, { readonly brand: unique sym
   },
 ) {}
 
-const bearer = (request: Request): string =>
-  Str.replace(/^Bearer /u, "")(request.headers.get("authorization") ?? "");
+const bearer = (request: Request): string => {
+  const header = request.headers.get("authorization") ?? "";
+  if (Str.startsWith("Bearer ")(header)) {
+    return Str.slice("Bearer ".length)(header);
+  }
+  return header;
+};
 
 /** @hime5 repositories.github-oidc.trusted-claims */
 const TRUSTED_CLAIMS = {

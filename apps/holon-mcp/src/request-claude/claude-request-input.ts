@@ -12,9 +12,6 @@ const FIRST_ID = 1;
 /** @hime5 holon-mcp.claude-request-input.before-first */
 const BEFORE_FIRST = 0;
 
-/** @hime5 holon-mcp.claude-request-input.https */
-const HTTPS = /^https:\/\//u;
-
 /** @hime5 holon-mcp.claude-request-input.slug */
 const SLUG = /^[a-z0-9][a-z0-9-]{0,39}$/u;
 
@@ -30,8 +27,13 @@ const RequestText = Schema.NonEmptyString.check(Schema.isMaxLength(MAX_REQUEST))
 /** @hime5 holon-mcp.claude-request-input.request-id */
 const RequestId = Schema.Int.check(Schema.isGreaterThanOrEqualTo(FIRST_ID));
 
+const isHttpsUrl = (value: string): boolean =>
+  URL.canParse(value) && new URL(value).protocol === "https:";
+
 /** @hime5 holon-mcp.claude-request-input.thread-url */
-const ThreadUrl = Schema.String.check(Schema.isPattern(HTTPS));
+const ThreadUrl = Schema.String.check(
+  Schema.makeFilter<string>((value) => isHttpsUrl(value) || "not an https URL"),
+);
 
 /** @hime5 holon-mcp.claude-request-input.after */
 const After = Schema.Int.check(Schema.isGreaterThanOrEqualTo(BEFORE_FIRST));

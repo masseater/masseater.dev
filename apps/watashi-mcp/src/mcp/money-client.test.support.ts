@@ -1,7 +1,6 @@
 import { authInfoOf } from "@masseater.dev/mcp-tool-call";
 import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
-import { groupOf } from "@r_masseater/node-repo/text";
-import { Array as Arr, Boolean as Bool, Effect, Option, Schema, pipe } from "effect";
+import { Array as Arr, Boolean as Bool, Effect, Option, Schema, String as Str, pipe } from "effect";
 
 import { runToolIn } from "#/api/index.server.ts";
 
@@ -20,8 +19,8 @@ export type Tool = Readonly<{ name: string; fixed: Args }>;
 /** @hime5 watashi-mcp.mcp.money-client.test.support.decodable */
 export type Decodable = Schema.ConstraintDecoder<unknown> & Schema.Constraint;
 
-/** @hime5 watashi-mcp.money-client.test.support.data-line */
-const DATA_LINE = /^data: (?<json>.+)$/mu;
+/** @hime5 watashi-mcp.money-client.test.support.data-prefix */
+const DATA_PREFIX = "data: ";
 
 /** @hime5 watashi-mcp.mcp.money-client.test.support.call-result */
 const CallResult = Schema.Struct({
@@ -46,7 +45,9 @@ const mcpRequest = (body: string): Request =>
 
 const payloadOf = (text: string): string =>
   pipe(
-    groupOf("json")(DATA_LINE.exec(text)),
+    Str.split("\n")(text),
+    Arr.findFirst((line) => Str.startsWith(DATA_PREFIX)(line) && line.length > DATA_PREFIX.length),
+    Option.map(Str.slice(DATA_PREFIX.length)),
     Option.getOrElse(() => text),
   );
 

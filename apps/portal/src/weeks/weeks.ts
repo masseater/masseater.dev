@@ -1,4 +1,3 @@
-import { groupOf } from "@r_masseater/node-repo/text";
 import { Array as Arr, DateTime, Option, Order, Record as Rec, String as Str, pipe } from "effect";
 
 import type { MemoValue } from "#/watashi/index.ts";
@@ -23,8 +22,11 @@ export type MonthValue = Readonly<{ key: string; label: string; weeks: readonly 
 /** @hime5 portal.weeks.weeks.dated */
 type Dated = Readonly<{ start: string; memo: MemoValue }>;
 
-/** @hime5 portal.weeks.week-name */
-const WEEK_NAME = /^weekly-(?<start>\d{4}-\d{2}-\d{2})$/u;
+/** @hime5 portal.weeks.week-prefix */
+const WEEK_PREFIX = "weekly-";
+
+/** @hime5 portal.weeks.iso-date-length */
+const ISO_DATE_LENGTH = "YYYY-MM-DD".length;
 
 /** @hime5 portal.weeks.last-day */
 const LAST_DAY = { days: 6 } as const;
@@ -38,9 +40,15 @@ const RECENT_WEEKS = 2;
 /** @hime5 portal.weeks.any */
 const ANY = "";
 
+const isIsoDate = (text: string): boolean =>
+  text.length === ISO_DATE_LENGTH &&
+  pipe(DateTime.make(text), Option.map(DateTime.formatIsoDateUtc), Option.contains(text));
+
 const startOf = (memo: MemoValue): Option.Option<Dated> =>
   pipe(
-    groupOf("start")(WEEK_NAME.exec(memo.name)),
+    Option.liftPredicate(memo.name, Str.startsWith(WEEK_PREFIX)),
+    Option.map(Str.slice(WEEK_PREFIX.length)),
+    Option.filter(isIsoDate),
     Option.map((start) => ({ start, memo })),
   );
 

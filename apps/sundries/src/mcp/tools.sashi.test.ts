@@ -1,5 +1,5 @@
 import { expect, it } from "@effect/vitest";
-import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
+import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 import { Base64 } from "effect/encoding";
 import { afterAll, beforeAll, beforeEach } from "vite-plus/test";
 
@@ -83,7 +83,7 @@ it.effect("参照を JSON のファイルにして PR を出し、auto-merge を
     const { branch, text: file } = yield* written;
 
     expect(branch).toBe("sashi/quiet-site");
-    expect(Option.getOrThrow(Str.match(/"note": "余白が広い"/u)(file))).toBeDefined();
+    expect(file).toContain('"note": "余白が広い"');
     expect(
       pipe(
         sentRequests(),

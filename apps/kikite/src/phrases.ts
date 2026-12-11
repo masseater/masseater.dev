@@ -53,15 +53,17 @@ const withBreak =
     return segment;
   };
 
+const stripLeadingBreak = (value: string): string => {
+  if (Str.startsWith(BREAK_OPPORTUNITY)(value)) {
+    return Str.slice(BREAK_OPPORTUNITY.length)(value);
+  }
+  return value;
+};
+
 export const phrased = (text: string): string => {
   const segments = pipe(
     Arr.fromIterable(segmenter.segment(text)),
     Arr.map((part) => part.segment),
   );
-  return pipe(
-    segments,
-    Arr.map(withBreak(segments)),
-    Arr.join(""),
-    Str.replace(new RegExp(`^${BREAK_OPPORTUNITY}`, "u"), ""),
-  );
+  return pipe(segments, Arr.map(withBreak(segments)), Arr.join(""), stripLeadingBreak);
 };

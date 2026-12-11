@@ -1,10 +1,12 @@
-import { groupOf } from "@r_masseater/node-repo/text";
-import { Effect, Option } from "effect";
+import { Effect, Option, String as Str, pipe } from "effect";
 
 import { sha256Hex } from "#/digest.ts";
 
-/** @hime5 telemetry-sink.key.bearer */
-const BEARER = /^Bearer (?<key>\S+)$/u;
+/** @hime5 telemetry-sink.key.bearer-prefix */
+const BEARER_PREFIX = "Bearer ";
+
+/** @hime5 telemetry-sink.key.whitespace */
+const WHITESPACE = /\s/u;
 
 /** @hime5 telemetry-sink.key.no-header */
 const NO_HEADER = "";
@@ -14,7 +16,11 @@ export const sha256 = (text: string): Effect.Effect<string> =>
 
 export const presentedKey = (request: Request): Option.Option<string> => {
   const header = request.headers.get("authorization") ?? NO_HEADER;
-  return groupOf("key")(BEARER.exec(header));
+  return pipe(
+    Option.liftPredicate(header, Str.startsWith(BEARER_PREFIX)),
+    Option.map(Str.slice(BEARER_PREFIX.length)),
+    Option.filter((key) => Str.isNonEmpty(key) && !WHITESPACE.test(key)),
+  );
 };
 
 export const admits = Effect.fn("admitKey.admits")(function* admits(

@@ -12,8 +12,11 @@ const OTHER_SEED = 2;
 /** @hime5 monkey-test.hostile-packages.test.none */
 const NONE = 0;
 
+/** @hime5 monkey-test.hostile-packages.test.long-run-length */
+const LONG_RUN_LENGTH = 150;
+
 /** @hime5 monkey-test.hostile-packages.test.long-run */
-const LONG_RUN = /a{150}/u;
+const LONG_RUN = Str.repeat(LONG_RUN_LENGTH)("a");
 
 /** @hime5 monkey-test.hostile-packages.test.script-scheme */
 const SCRIPT_SCHEME = Arr.join(["java", "script:"], "");
@@ -36,7 +39,7 @@ describe("hostilePackagesOf", () => {
       expect(skills.length).toBeGreaterThan(NONE);
 
       for (const file of skills) {
-        expect(files[file]).toMatch(/^---\ndescription: /u);
+        expect(Str.startsWith("---\ndescription: ")(files[file] ?? "")).toBe(true);
       }
     }
   });
@@ -51,6 +54,6 @@ describe("hostilePackagesOf", () => {
     expect(text).toContain("| col0-");
     expect(text).toContain(SCRIPT_SCHEME);
     expect(text).toContain("###### h6");
-    expect(text).toMatch(LONG_RUN);
+    expect(text).toContain(LONG_RUN);
   });
 });

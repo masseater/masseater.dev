@@ -1,5 +1,4 @@
 import { runMain } from "@r_masseater/node-repo/node-main";
-import { groupOf } from "@r_masseater/node-repo/text";
 import {
   Array as Arr,
   Effect,
@@ -8,10 +7,16 @@ import {
   Order,
   Path,
   Record as Rec,
+  Result,
   Schema,
   String as Str,
   pipe,
 } from "effect";
+import type { Nodes } from "mdast";
+import remarkFrontmatter from "remark-frontmatter";
+import remarkGfm from "remark-gfm";
+import remarkParse from "remark-parse";
+import { unified } from "unified";
 
 import { commonsSizes, underscored } from "#/fetch-technique-examples/index.ts";
 import { IMAGE_SIZES_FILE, ImageSizesFile } from "#/vite/index.ts";
@@ -20,43 +25,113 @@ import type { ImageSize } from "#/vite/index.ts";
 /** @hime5 portfolio.image-sizes-command.content */
 const CONTENT = "content";
 
-/** @hime5 portfolio.image-sizes-command.image */
-const IMAGE = /!\[[^\]]*\]\((?<url>https:\/\/upload\.wikimedia\.org\/[^)\s]+)\)/gu;
+/** @hime5 portfolio.image-sizes-command.wikimedia-origin */
+const WIKIMEDIA_ORIGIN = "https://upload.wikimedia.org";
 
-/** @hime5 portfolio.image-sizes-command.thumb */
-const THUMB = /\/thumb\/\w\/\w\w\/(?<file>[^/]+)\/(?<width>\d+)px-[^/]+$/u;
+/** @hime5 portfolio.image-sizes-command.markdown-parser */
+const markdownParser = unified().use(remarkParse).use(remarkFrontmatter, ["yaml"]).use(remarkGfm);
 
-/** @hime5 portfolio.image-sizes-command.original */
-const ORIGINAL = /\/commons\/\w\/\w\w\/(?<file>[^/]+)$/u;
+/** @hime5 portfolio.image-sizes-command.thumb-tail-length */
+const THUMB_TAIL_LENGTH = 5;
+
+/** @hime5 portfolio.image-sizes-command.original-tail-length */
+const ORIGINAL_TAIL_LENGTH = 4;
+
+/** @hime5 portfolio.image-sizes-command.hash-one-length */
+const HASH_ONE_LENGTH = 1;
+
+/** @hime5 portfolio.image-sizes-command.hash-two-length */
+const HASH_TWO_LENGTH = 2;
+
+/** @hime5 portfolio.image-sizes-command.px-marker */
+const PX_MARKER = "px-";
+
+/** @hime5 portfolio.image-sizes-command.start */
+const START = 0;
 
 /** @hime5 portfolio.image-sizes-command.wanted */
 type Wanted = Readonly<{ url: string; file: string; width: Option.Option<number> }>;
 
 const fileOf = (encoded: string): string => underscored(decodeURIComponent(encoded));
 
-const wantedOf = (url: string): Option.Option<Wanted> => {
-  const thumb = pipe(
-    Option.fromNullishOr(THUMB.exec(url)),
-    Option.flatMap((match) =>
-      Option.all({ file: groupOf("file")(match), width: groupOf("width")(match) }),
-    ),
-    Option.map(({ file, width }) => ({
-      url,
-      file: fileOf(file),
-      width: Option.some(Number(width)),
-    })),
+const parseWidth = (filename: string): Option.Option<number> =>
+  pipe(
+    Str.indexOf(PX_MARKER)(filename),
+    Option.map((index) => Str.slice(START, index)(filename)),
+    Option.filter(Str.isNonEmpty),
+    Option.map(Number),
+    Option.filter((value) => Number.isInteger(value) && value > START),
   );
-  return Option.orElse(thumb, () =>
-    pipe(
-      Option.fromNullishOr(ORIGINAL.exec(url)),
-      Option.flatMap(groupOf("file")),
-      Option.map((file) => ({ url, file: fileOf(file), width: Option.none() })),
-    ),
+
+const hasCommonsHash = (h1: string | undefined, h2: string | undefined): boolean =>
+  Str.isString(h1) &&
+  h1.length === HASH_ONE_LENGTH &&
+  Str.isString(h2) &&
+  h2.length === HASH_TWO_LENGTH;
+
+const isThumbTail = (
+  kind: string | undefined,
+  h1: string | undefined,
+  h2: string | undefined,
+): boolean => kind === "thumb" && hasCommonsHash(h1, h2);
+
+const thumbEntry = (url: string, fileName: string, thumb: string): Option.Option<Wanted> =>
+  pipe(
+    parseWidth(thumb),
+    Option.map((width) => ({ url, file: fileOf(fileName), width: Option.some(width) })),
+  );
+
+const thumbWantedOf = (url: string, segments: readonly string[]): Option.Option<Wanted> => {
+  const [kind, h1, h2, file, thumbName] = Arr.takeRight(segments, THUMB_TAIL_LENGTH);
+  if (!isThumbTail(kind, h1, h2)) {
+    return Option.none();
+  }
+  const names = Option.all({
+    fileName: Option.fromUndefinedOr(file),
+    thumb: Option.fromUndefinedOr(thumbName),
+  });
+  return pipe(
+    names,
+    Option.flatMap(({ fileName, thumb }) => thumbEntry(url, fileName, thumb)),
   );
 };
 
-const urlsIn = (text: string): readonly string[] =>
-  pipe(Arr.fromIterable(Str.matchAll(IMAGE)(text)), Arr.map(groupOf("url")), Arr.getSomes);
+const originalWantedOf = (url: string, segments: readonly string[]): Option.Option<Wanted> => {
+  const [kind, h1, h2, file] = Arr.takeRight(segments, ORIGINAL_TAIL_LENGTH);
+  const valid = kind === "commons" && hasCommonsHash(h1, h2) && Str.isString(file);
+  if (!valid) {
+    return Option.none();
+  }
+  return Option.some({ url, file: fileOf(file), width: Option.none() });
+};
+
+const wantedOf = (url: string): Option.Option<Wanted> =>
+  pipe(
+    Result.try(() => new URL(url)),
+    Result.getSuccess,
+    Option.flatMap((parsed) => {
+      const segments = pipe(Str.split(parsed.pathname, "/"), Arr.filter(Str.isNonEmpty));
+      return Option.orElse(thumbWantedOf(url, segments), () => originalWantedOf(url, segments));
+    }),
+  );
+
+const imageUrlsOfNode = (node: Nodes): readonly string[] => {
+  if (node.type === "image") {
+    return pipe(
+      Result.try(() => new URL(node.url)),
+      Result.getSuccess,
+      Option.filter((parsed) => parsed.origin === WIKIMEDIA_ORIGIN),
+      Option.map(() => node.url),
+      Option.toArray,
+    );
+  }
+  if ("children" in node) {
+    return pipe(node.children, Arr.flatMap(imageUrlsOfNode));
+  }
+  return [];
+};
+
+const urlsIn = (text: string): readonly string[] => imageUrlsOfNode(markdownParser.parse(text));
 
 /** @hime5 portfolio.image-sizes-command.markdown-urls */
 const markdownUrls = Effect.gen(function* markdownUrls() {
