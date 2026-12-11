@@ -44,6 +44,12 @@ const parseWikiTarget = (
       const hash = pipe(
         Option.liftPredicate(parsed.hash, Str.startsWith(HASH_PREFIX)),
         Option.map(Str.slice(HASH_PREFIX.length)),
+        Option.flatMap((encoded) =>
+          pipe(
+            Result.try(() => decodeURIComponent(encoded)),
+            Result.getSuccess,
+          ),
+        ),
         Option.filter(Str.isNonEmpty),
       );
       return Option.some({ slug, hash });

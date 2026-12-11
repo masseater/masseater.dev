@@ -7,7 +7,8 @@ import { Stack } from "alchemy";
 import { Build } from "alchemy/Command";
 import { Effect, FileSystem, Option, Schema } from "effect";
 
-import { APP_NAME, PREFIX, requireAppPrefix, HOST, INTERVIEWER_IMAGE } from "./src/config/index.ts";
+import { APP_NAME, PREFIX, requireAppPrefix } from "./src/app-name.ts";
+import { HOST, INTERVIEWER_IMAGE } from "./src/config/index.ts";
 
 /** @hime5 kikite.alchemy.run.prod */
 const PROD = "prod";

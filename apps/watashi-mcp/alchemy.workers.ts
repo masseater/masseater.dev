@@ -4,7 +4,8 @@ import { JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
 import { ownerMcpAccess } from "@masseater.dev/cloudflare-account/owner-access";
 import { Effect } from "effect";
 
-import { PREFIX, SITE_HOST, TRAIT_CRON } from "./src/config/index.ts";
+import { PREFIX } from "./src/app-name.ts";
+import { SITE_HOST, TRAIT_CRON } from "./src/config/index.ts";
 
 /** @hime5 watashi-mcp.alchemy.workers.storage */
 export type Storage = Readonly<{ DB: D1.Database; CONVERSATIONS: R2.Bucket }>;

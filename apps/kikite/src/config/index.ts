@@ -18,4 +18,3 @@ export {
 export { strategyOf } from "./strategies.ts";
 export type { StrategyId } from "./strategies.ts";
 export { STRATEGIES, STRATEGY_IDS } from "./strategies.ts";
-export { APP_NAME, PREFIX, requireAppPrefix } from "./app-name.ts";

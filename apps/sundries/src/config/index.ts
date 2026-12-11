@@ -13,4 +13,3 @@ export const SERVER_NAME = "sundries";
 /** @hime5 sundries.config.tool-call-dataset */
 export const TOOL_CALL_DATASET = "masseater_dev_sundries_tool_calls";
 export type { AppEnv } from "./app-env.ts";
-export { APP_NAME, PREFIX, requireAppPrefix } from "./app-name.ts";

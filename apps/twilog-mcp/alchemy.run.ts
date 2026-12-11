@@ -6,15 +6,8 @@ import type { AccessOAuth } from "@masseater.dev/repositories/credential-broker"
 import { Stack } from "alchemy";
 import { Effect } from "effect";
 
-import {
-  APP_NAME,
-  PREFIX,
-  requireAppPrefix,
-  MCP_URL,
-  SERVER_NAME,
-  SITE_HOST,
-  TOOL_CALL_DATASET,
-} from "./src/config/index.ts";
+import { APP_NAME, PREFIX, requireAppPrefix } from "./src/app-name.ts";
+import { MCP_URL, SERVER_NAME, SITE_HOST, TOOL_CALL_DATASET } from "./src/config/index.ts";
 
 /** @hime5 twilog-mcp.alchemy.run.worker */
 const worker = Effect.gen(function* worker() {
