@@ -16,6 +16,9 @@ const FUSHI_ID = 1_481_570_975;
 /** @hime5 exposure-protocol.public-repositories.zenn-id */
 const ZENN_ID = 1_486_260_922;
 
+/** @hime5 exposure-protocol.public-repositories.awesome-effect-ts-libraries-id */
+const AWESOME_EFFECT_TS_LIBRARIES_ID = 1_492_112_809;
+
 /** @hime5 exposure-protocol.public-repositories.publishes */
 export const PUBLISHES: ReadonlySet<number> = new Set([
   YOGOTO_ID,
@@ -24,4 +27,5 @@ export const PUBLISHES: ReadonlySet<number> = new Set([
   YAKUSU_ID,
   FUSHI_ID,
   ZENN_ID,
+  AWESOME_EFFECT_TS_LIBRARIES_ID,
 ]);
