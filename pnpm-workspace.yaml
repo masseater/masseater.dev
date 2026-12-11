@@ -197,7 +197,7 @@ catalogs:
   stack:
     "@distilled.cloud/cloudflare": 1.0.0-rc.23
     "@effect/atom-react": 4.2.1
-    "@effect/tsgo": 0.76.0
+    "@effect/tsgo": 0.76.2
     better-auth: 1.7.29
     "@alchemy.run/cloudflare": 2.0.0-beta.88
     "@alchemy.run/cloudflare-runtime": 2.0.0-beta.88
@@ -209,7 +209,7 @@ catalogs:
     fallow: 3.54.0
     fallow-type-aware: 3.54.0
     tailwindcss: 4.3.5
-    tsrs: 7.1.0-beta.tsrs9
+    tsrs: 7.1.0-rc.2
     typescript: 7.1.0-beta
     vite-plus: 1.9.0
 overrides:
