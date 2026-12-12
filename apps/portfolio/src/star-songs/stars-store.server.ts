@@ -1,7 +1,7 @@
+import type { D1Drizzle } from "@masseater.dev/plover/d1";
 import { and, count, eq } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/d1";
-import type { DrizzleD1Database } from "drizzle-orm/d1";
+import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
 import { Array as Arr, Context, Effect, Number as Num, Record, pipe } from "effect";
 
 import type { Entry } from "#/entry/index.ts";
@@ -10,23 +10,21 @@ import { star } from "#/star-songs/star.table.ts";
 
 export type Target = Readonly<Pick<Entry, "category" | "slug">>;
 
-export class StarsDb extends Context.Service<StarsDb, DrizzleD1Database>()(
+export class StarsDb extends Context.Service<StarsDb, D1Drizzle>()(
   "portfolio/star-songs/stars-store.server/StarsDb",
 ) {}
 
 /** @hime5 portfolio.stars-store.server.none */
 const NONE = 0;
 
-export const starsDbOf = (binding: D1Database): DrizzleD1Database => drizzle(binding);
-
 /** @hime5 portfolio.star-songs.stars-store.change */
 export type Change = (target: Target, visitor: string) => Effect.Effect<void, never, StarsDb>;
 
 const queried = Effect.fn("stars.query")(function* queried<Found>(
-  query: (db: DrizzleD1Database) => Promise<Found>,
+  query: (db: D1Drizzle["db"]) => Effect.Effect<Found, EffectDrizzleQueryError>,
 ) {
-  const db = yield* StarsDb;
-  return yield* Effect.promise(() => query(db));
+  const { db } = yield* StarsDb;
+  return yield* query(db).pipe(Effect.orDie);
 });
 
 const ofTarget = (target: Target): SQL | undefined =>

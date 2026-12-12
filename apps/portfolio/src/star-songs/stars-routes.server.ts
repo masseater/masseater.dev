@@ -1,4 +1,6 @@
-import { Context, Effect, Layer, Option, Schema, pipe } from "effect";
+import { drizzleD1Layer } from "@masseater.dev/plover/d1";
+import { Effect, Layer, Option, Schema, pipe } from "effect";
+import type { Context, Scope } from "effect";
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
 
 import { site } from "#/config/index.ts";
@@ -7,7 +9,7 @@ import type { CountsState, StarState } from "#/star-songs/star-state.ts";
 
 import { StarSite } from "./star-site.server.ts";
 import type { StarBindings } from "./star-site.server.ts";
-import { StarsDb, addStar, read, readCounts, removeStar, starsDbOf } from "./stars-store.server.ts";
+import { StarsDb, addStar, read, readCounts, removeStar } from "./stars-store.server.ts";
 import type { Change, Target } from "./stars-store.server.ts";
 import { flooded, visitorOf } from "./visitor.server.ts";
 
@@ -115,12 +117,17 @@ export const starsRoutes = Layer.mergeAll(
   HttpRouter.add("DELETE", TARGET_PATH, written(removeStar)),
 );
 
+const starsLayerOf = (bindings: StarBindings): Layer.Layer<StarSite | StarsDb> =>
+  Layer.mergeAll(Layer.succeed(StarSite, bindings), drizzleD1Layer(StarsDb, bindings.STARS, {}));
+
 /** @stability experimental */
-export const starsContext = (bindings: StarBindings): Context.Context<StarSite | StarsDb> =>
-  Context.make(StarSite, bindings).pipe(Context.add(StarsDb, starsDbOf(bindings.STARS)));
+export const starsContext = (
+  bindings: StarBindings,
+): Effect.Effect<Context.Context<StarSite | StarsDb>, never, Scope.Scope> =>
+  Layer.build(starsLayerOf(bindings));
 
 const starsLayer = (bindings: () => StarBindings): Layer.Layer<StarSite | StarsDb> =>
-  Layer.effectContext(Effect.sync(() => starsContext(bindings())));
+  Layer.unwrap(Effect.sync(() => starsLayerOf(bindings())));
 
 /** @stability experimental */
 export const servedStars = (

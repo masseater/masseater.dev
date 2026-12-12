@@ -1,6 +1,8 @@
 import { containingPattern } from "@masseater.dev/like-pattern";
+import type { Batched } from "@masseater.dev/plover/d1";
 import { or } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
+import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
 import {
   Array as Arr,
   DateTime,
@@ -39,17 +41,29 @@ const writeFailure = (cause: unknown): WriteFailure => {
 };
 
 export const attempt = Effect.fn("watashi.attempt")(function* attempt<Row>(
-  run: Build<Promise<Row>>,
+  run: Build<Effect.Effect<Row, EffectDrizzleQueryError>>,
 ) {
-  const db = yield* Database;
-  return yield* Effect.tryPromise({ try: () => run(db), catch: writeFailure });
+  const { db } = yield* Database;
+  return yield* run(db).pipe(Effect.mapError(writeFailure));
+});
+
+export const atomic = Effect.fn("watashi.atomic")(function* atomic(
+  writes: Arr.NonEmptyReadonlyArray<Batched>,
+) {
+  const { atomically } = yield* Database;
+  return yield* atomically(writes).pipe(Effect.mapError(writeFailure));
 });
 
 export const toStorageFailed = ({ message }: WriteFailure): StorageFailed =>
   StorageFailed.make({ message });
 
-export const query = <Row>(run: Build<Promise<Row>>): Effect.Effect<Row, StorageFailed, Database> =>
+export const query = <Row>(
+  run: Build<Effect.Effect<Row, EffectDrizzleQueryError>>,
+): Effect.Effect<Row, StorageFailed, Database> =>
   attempt(run).pipe(Effect.mapError(toStorageFailed));
+
+export const stored = <Done>(run: () => PromiseLike<Done>): Effect.Effect<Done, StorageFailed> =>
+  Effect.tryPromise({ try: run, catch: writeFailure }).pipe(Effect.mapError(toStorageFailed));
 
 export const firstRow =
   <Failure>(onEmpty: () => Failure) =>

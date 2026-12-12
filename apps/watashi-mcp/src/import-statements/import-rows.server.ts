@@ -1,7 +1,6 @@
-import type { BatchItem } from "drizzle-orm/batch";
 import { Array as Arr, Option, pipe } from "effect";
 
-import type { Build } from "#/db/index.server.ts";
+import type { Build, Statement } from "#/db/index.server.ts";
 import { decide, transactions } from "#/ledger/index.ts";
 import type { Rule, Entry, Fingerprint } from "#/ledger/index.ts";
 
@@ -57,12 +56,12 @@ export const rowOf = ({ importId, rules, request }: Prepared) => {
 };
 
 export const insertsOf =
-  (rows: readonly NewRow[]): Build<readonly BatchItem<"sqlite">[]> =>
+  (rows: readonly NewRow[]): Build<readonly Statement[]> =>
   (db) =>
     pipe(
       rows,
       Arr.chunksOf(ROWS_PER_INSERT),
-      Arr.map((chunk): BatchItem<"sqlite"> =>
+      Arr.map((chunk): Statement =>
         db
           .insert(transactions)
           .values([...chunk])

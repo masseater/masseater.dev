@@ -58,6 +58,7 @@
           "@effect/opentelemetry",
           "@effect/platform-node",
           "@effect/platform-node-shared",
+          "@effect/sql-d1/D1Client",
           "effect/ui",
           "@effect/ui-devtools",
           "ai-produced",

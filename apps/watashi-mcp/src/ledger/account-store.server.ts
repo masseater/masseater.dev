@@ -86,20 +86,23 @@ const movementOf = (
   );
 
 export const positions = Effect.fn("positions")(function* positions(asOf: string) {
-  const [accountRows, balanceRows, dailyRows] = yield* query((db) =>
-    db.batch([
-      db.select().from(accounts).orderBy(asc(accounts.id)),
-      db.select().from(balances).where(lte(balances.date, asOf)),
-      db
-        .select({
-          accountId: transactions.accountId,
-          date: transactions.date,
-          amount: summedAmount,
-        })
-        .from(transactions)
-        .where(lte(transactions.date, asOf))
-        .groupBy(transactions.accountId, transactions.date),
-    ]),
+  const [accountRows, balanceRows, dailyRows] = yield* Effect.all(
+    [
+      query((db) => db.select().from(accounts).orderBy(asc(accounts.id))),
+      query((db) => db.select().from(balances).where(lte(balances.date, asOf))),
+      query((db) =>
+        db
+          .select({
+            accountId: transactions.accountId,
+            date: transactions.date,
+            amount: summedAmount,
+          })
+          .from(transactions)
+          .where(lte(transactions.date, asOf))
+          .groupBy(transactions.accountId, transactions.date),
+      ),
+    ],
+    { concurrency: "unbounded" },
   );
   return pipe(
     accountRows,

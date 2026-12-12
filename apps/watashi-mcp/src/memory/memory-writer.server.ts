@@ -83,7 +83,7 @@ const write =
   ({ writer, op }: Target) =>
   ({ id, snapshot }: Saved): Effect.Effect<MemoryResult, WriteFailure, Database> =>
     Effect.gen(function* writeMemoryRow() {
-      const db = yield* Database;
+      const { db } = yield* Database;
       const now = yield* nowIso;
       const evidence = yield* encodeJson(snapshot.evidence);
       const tags = yield* encodeJson(snapshot.tags ?? []);

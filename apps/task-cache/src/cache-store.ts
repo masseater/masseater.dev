@@ -1,7 +1,10 @@
-import { drizzle } from "drizzle-orm/d1";
-import type { DrizzleD1Database } from "drizzle-orm/d1";
-import { Context, Effect } from "effect";
+import type { D1Database } from "@cloudflare/workers-types";
+import { drizzleD1Layer } from "@masseater.dev/plover/d1";
+import type { D1Drizzle } from "@masseater.dev/plover/d1";
+import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
+import { Context, Effect, Layer } from "effect";
 
+import { CacheDb } from "./cache-db.ts";
 import { storeFailed } from "./store-failed.ts";
 
 /** @hime5 task-cache.cache-store.limiter */
@@ -29,23 +32,37 @@ export type ObjectStore = Readonly<{
 export type CacheBindings = Readonly<{ DB: D1Database; BUCKET: ObjectStore; LIMITER: Limiter }>;
 
 /** @hime5 task-cache.cache-store.store */
-export type Store = Readonly<{ db: DrizzleD1Database; bucket: ObjectStore; limiter: Limiter }>;
+export type Store = Readonly<{ db: D1Drizzle["db"]; bucket: ObjectStore; limiter: Limiter }>;
 
 export class CacheStore extends Context.Service<CacheStore, Store>()(
   "task-cache/cache-store/CacheStore",
 ) {}
 
-export const cacheStoreOf = (bindings: CacheBindings): Store => ({
-  db: drizzle(bindings.DB),
-  bucket: bindings.BUCKET,
-  limiter: bindings.LIMITER,
-});
+const cacheStoreOf = (bindings: CacheBindings): Layer.Layer<CacheStore> =>
+  Layer.effect(
+    CacheStore,
+    Effect.gen(function* store() {
+      const { db } = yield* CacheDb;
+      return { db, bucket: bindings.BUCKET, limiter: bindings.LIMITER };
+    }),
+  ).pipe(Layer.provide(drizzleD1Layer(CacheDb, bindings.DB, {})));
+
+export const withCacheStore =
+  (bindings: CacheBindings) =>
+  <Success, Failure, Requirements>(
+    effect: Effect.Effect<Success, Failure, Requirements>,
+  ): Effect.Effect<Success, Failure, Exclude<Requirements, CacheStore>> =>
+    cacheStoreOf(bindings).pipe(
+      Layer.build,
+      Effect.flatMap((context) => Effect.provideContext(effect, context)),
+      Effect.scoped,
+    );
 
 export const queried = Effect.fn("cacheStore.queried")(function* queried<Found>(
-  query: (db: DrizzleD1Database) => Promise<Found>,
+  query: (db: Store["db"]) => Effect.Effect<Found, EffectDrizzleQueryError>,
 ) {
   const { db } = yield* CacheStore;
-  return yield* Effect.tryPromise({ try: () => query(db), catch: storeFailed });
+  return yield* query(db).pipe(Effect.mapError(storeFailed));
 });
 
 export const inBucket = Effect.fn("cacheStore.inBucket")(function* inBucket<Found>(

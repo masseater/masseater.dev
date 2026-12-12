@@ -1,5 +1,6 @@
 import { failedAt } from "@masseater.dev/mcp-tool-call";
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
+import type { D1Drizzle } from "@masseater.dev/plover/d1";
 import {
   and,
   asc,
@@ -17,8 +18,7 @@ import {
   or,
 } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/d1";
-import type { DrizzleD1Database } from "drizzle-orm/d1";
+import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
 import { Array as Arr, Clock, Context, Effect, Option, Order, pipe } from "effect";
 
 import { claudeRequests } from "./claude-requests.table.ts";
@@ -37,11 +37,9 @@ export type NewRequest = Readonly<{
 /** @hime5 holon-mcp.claude-requests.reply */
 export type Reply = Readonly<{ id: number; reply: string; threadUrl?: string }>;
 
-export class RequestsDb extends Context.Service<RequestsDb, DrizzleD1Database>()(
+export class RequestsDb extends Context.Service<RequestsDb, D1Drizzle>()(
   "holon-mcp/claude-request/claude-requests/RequestsDb",
 ) {}
-
-export const requestsDbOf = (binding: D1Database): DrizzleD1Database => drizzle(binding);
 
 /** @hime5 holon-mcp.claude-requests.page-size */
 const PAGE_SIZE = 50;
@@ -51,11 +49,13 @@ const NONE_QUEUED = 0;
 
 const failed = failedAt("claude-requests");
 
+const queryFailed = ({ message }: EffectDrizzleQueryError): UpstreamFailed => failed(message);
+
 export const query = Effect.fn("query")(function* query<Row>(
-  run: (db: DrizzleD1Database) => Promise<Row>,
+  run: (db: D1Drizzle["db"]) => Effect.Effect<Row, EffectDrizzleQueryError>,
 ) {
-  const db = yield* RequestsDb;
-  return yield* Effect.tryPromise({ try: () => run(db), catch: failed });
+  const { db } = yield* RequestsDb;
+  return yield* run(db).pipe(Effect.mapError(queryFailed));
 });
 
 const projectIs = (project: Option.Option<string>): SQL =>
@@ -92,7 +92,7 @@ const SUPERSEDED = "後の回にまとめた";
 /** @hime5 holon-mcp.claude-requests.untaken-slot */
 const untakenSlot = and(isNull(claudeRequests.takenAt), isNotNull(claudeRequests.scheduleId));
 
-const staleSlots = (db: DrizzleD1Database): SQL | undefined => {
+const staleSlots = (db: D1Drizzle["db"]): SQL | undefined => {
   const newest = db
     .select({ id: max(claudeRequests.id) })
     .from(claudeRequests)
@@ -106,8 +106,9 @@ const insertSlots =
   (
     rows: Arr.NonEmptyReadonlyArray<typeof claudeRequests.$inferInsert>,
   ): Effect.Effect<number, UpstreamFailed, RequestsDb> =>
-    query((db) =>
-      db.batch([
+    Effect.gen(function* slotsInserted() {
+      const { db, atomically } = yield* RequestsDb;
+      const results = yield* atomically([
         db.insert(claudeRequests).values(Arr.copy(rows)).onConflictDoNothing().returning({
           id: claudeRequests.id,
         }),
@@ -115,8 +116,9 @@ const insertSlots =
           .update(claudeRequests)
           .set({ takenAt: closedAt, repliedAt: closedAt, reply: SUPERSEDED })
           .where(staleSlots(db)),
-      ]),
-    ).pipe(Effect.map(([inserted]) => inserted.length));
+      ]).pipe(Effect.mapError(queryFailed));
+      return Arr.headNonEmpty(results).length;
+    });
 
 export const enqueueSlots = Effect.fn("enqueueSlots")(function* enqueueSlots(
   requests: readonly NewRequest[],

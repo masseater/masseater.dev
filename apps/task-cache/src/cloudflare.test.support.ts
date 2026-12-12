@@ -1,8 +1,8 @@
 import { makeD1, makeR2 } from "@masseater.dev/d1-test";
 import { Effect, MutableRef, Option, pipe } from "effect";
 
-import { CacheStore, cacheStoreOf } from "./cache-store.ts";
-import type { Limiter, ObjectStore, StoredObject } from "./cache-store.ts";
+import { withCacheStore } from "./cache-store.ts";
+import type { CacheStore, Limiter, ObjectStore, StoredObject } from "./cache-store.ts";
 
 /** @hime5 task-cache.cloudflare.test.support.database */
 const database = makeD1({
@@ -52,15 +52,16 @@ const bucket = objects.bucket.pipe(
   })),
 );
 
-/** @hime5 task-cache.cloudflare.test.support.store */
-const store = Effect.all(
+/** @hime5 task-cache.cloudflare.test.support.bindings */
+const bindings = Effect.all(
   { DB: database.database, BUCKET: bucket },
   { concurrency: "unbounded" },
-).pipe(Effect.map((bindings) => cacheStoreOf({ ...bindings, LIMITER })));
+);
 
 export const withStore = <Success, Failure>(
   effect: Effect.Effect<Success, Failure, CacheStore>,
-): Effect.Effect<Success, Failure> => effect.pipe(Effect.provideServiceEffect(CacheStore, store));
+): Effect.Effect<Success, Failure> =>
+  bindings.pipe(Effect.flatMap((found) => effect.pipe(withCacheStore({ ...found, LIMITER }))));
 
 export const { objectCount } = objects;
 

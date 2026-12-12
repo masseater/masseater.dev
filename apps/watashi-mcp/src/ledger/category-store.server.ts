@@ -1,12 +1,11 @@
 import { containingPattern, searchKeyOf } from "@masseater.dev/like-pattern";
 import { and, asc, eq, inArray, like } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import type { BatchItem } from "drizzle-orm/batch";
 import { Array as Arr, Boolean as Bool, Effect, Match, Option, pipe } from "effect";
 
 import { InvalidRecord } from "#/api/index.ts";
 import { query } from "#/db/index.server.ts";
-import type { Build } from "#/db/index.server.ts";
+import type { Build, Statement } from "#/db/index.server.ts";
 import { CATEGORY_CHOICE, decide, normalized } from "#/ledger/categories.ts";
 import type { Category, CategoryChoiceValue, Decision, Rule } from "#/ledger/categories.ts";
 
@@ -74,7 +73,7 @@ const changesOf = (rules: readonly Rule[], rows: readonly Candidate[]): readonly
 };
 
 const updatesOf =
-  (changes: readonly Change[]): Build<readonly BatchItem<"sqlite">[]> =>
+  (changes: readonly Change[]): Build<readonly Statement[]> =>
   (db) =>
     pipe(
       changes,

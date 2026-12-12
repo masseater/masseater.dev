@@ -1,6 +1,6 @@
+import type { D1Drizzle } from "@masseater.dev/plover/d1";
 import { desc, eq } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/d1";
-import type { DrizzleD1Database } from "drizzle-orm/d1";
+import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
 import { Array as Arr, Context, Effect, Option } from "effect";
 
 import { sessions } from "#/session/sessions.table.ts";
@@ -8,19 +8,17 @@ import { StoreFailed } from "#/session/store-failed.ts";
 
 export type StoredSession = typeof sessions.$inferInsert;
 
-export class SessionsDb extends Context.Service<SessionsDb, DrizzleD1Database>()(
+export class SessionsDb extends Context.Service<SessionsDb, D1Drizzle>()(
   "kikite/session/session-store/SessionsDb",
 ) {}
 
-export const sessionsDbOf = (binding: D1Database): DrizzleD1Database => drizzle(binding);
-
-const failed = (cause: unknown): StoreFailed => StoreFailed.make({ message: String(cause) });
+const failed = ({ message }: EffectDrizzleQueryError): StoreFailed => StoreFailed.make({ message });
 
 const queried = Effect.fn("kikite.sessionsQuery")(function* queried<Found>(
-  query: (db: DrizzleD1Database) => Promise<Found>,
+  query: (db: D1Drizzle["db"]) => Effect.Effect<Found, EffectDrizzleQueryError>,
 ) {
-  const db = yield* SessionsDb;
-  return yield* Effect.tryPromise({ try: () => query(db), catch: failed });
+  const { db } = yield* SessionsDb;
+  return yield* query(db).pipe(Effect.mapError(failed));
 });
 
 /** @hime5 kikite.session-store.list-sessions */

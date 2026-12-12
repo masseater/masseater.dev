@@ -1,3 +1,4 @@
+import type { D1Database } from "@cloudflare/workers-types";
 import { makeD1 } from "@masseater.dev/d1-test";
 import { Array as Arr, Effect, MutableRef, Option, Record as Rec, Schema } from "effect";
 import { HttpRouter } from "effect/http";
@@ -173,14 +174,16 @@ export const ORIGIN = "https://masseater.dev";
 
 export const fromIp = (path: string, method: string, ip: string): Effect.Effect<Response> =>
   bindings.pipe(
-    Effect.flatMap((found) =>
+    Effect.flatMap(starsContext),
+    Effect.flatMap((context) =>
       Effect.promise(() =>
         handler(
           new Request(`${ORIGIN}${path}`, { method, headers: { "cf-connecting-ip": ip } }),
-          starsContext(found),
+          context,
         ),
       ),
     ),
+    Effect.scoped,
   );
 
 export const jsonOf = (response: Response): Effect.Effect<unknown> =>

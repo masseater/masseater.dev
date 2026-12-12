@@ -1,12 +1,12 @@
+import type { Batched } from "@masseater.dev/plover/d1";
 import { and, eq, max } from "drizzle-orm";
-import type { BatchItem } from "drizzle-orm/batch";
 import { Array as Arr, Effect, pipe } from "effect";
 
 import { Database } from "./client.server.ts";
 import { revision } from "./revision.table.ts";
 import type { RevisionEntity, RevisionOp } from "./revision.table.ts";
 import type { StorageFailed } from "./storage-failed.ts";
-import { attempt, encodeJson, nextAfterMax, toStorageFailed } from "./storage.server.ts";
+import { atomic, attempt, encodeJson, nextAfterMax, toStorageFailed } from "./storage.server.ts";
 import type { WriteFailure } from "./storage.server.ts";
 
 /** @hime5 watashi-mcp.db.revision-writer.revision-record */
@@ -22,7 +22,7 @@ export type RevisionRecord = Readonly<{
 type RecordKey = Pick<RevisionRecord, "entity" | "entityId">;
 
 /** @hime5 watashi-mcp.db.revision-writer.statement */
-export type Statement = BatchItem<"sqlite">;
+export type Statement = Batched;
 
 /** @hime5 watashi-mcp.db.revision-writer.revised-write */
 export type RevisedWrite = Readonly<{ record: RevisionRecord; write: Statement }>;
@@ -43,7 +43,7 @@ const statementsOf = ({
   write,
 }: RevisedWrite): Effect.Effect<Arr.NonEmptyReadonlyArray<Statement>, WriteFailure, Database> =>
   Effect.gen(function* withRevision() {
-    const db = yield* Database;
+    const { db } = yield* Database;
     const rev = yield* nextRev(record);
     const body = yield* encodeJson(record.body);
     return [write, db.insert(revision).values({ ...record, rev, body })];
@@ -62,9 +62,7 @@ export const commitWith = ({
   pipe(
     writes,
     (items) => Effect.forEach(items, statementsOf, { concurrency: 1 }),
-    Effect.flatMap((statements) =>
-      attempt((db) => db.batch(Arr.appendAll(Arr.flatten(statements), extra))),
-    ),
+    Effect.flatMap((statements) => atomic(Arr.appendAll(Arr.flatten(statements), extra))),
     Effect.asVoid,
   );
 

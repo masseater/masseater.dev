@@ -1,21 +1,18 @@
+import type { D1Database } from "@cloudflare/workers-types";
 import { JAPAN_GENERATION, JAPAN_OBJECT } from "@masseater.dev/cloudflare-account/japan";
+import { withDrizzleD1 } from "@masseater.dev/plover/d1";
 import {
   writesFromAnotherSite,
   writesWithoutJson,
 } from "@r_masseater/workers-otel/security-headers/request";
 import { browserSpans } from "@r_masseater/workers-otel/workers-tracing/browser-spans";
 import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
-import { Effect, Logger, Option } from "effect";
+import { Logger, Option } from "effect";
+import type { Effect } from "effect";
 
 import { CORRECTION_PATH, QUESTION_PATH, RESEARCH_PATH, SUMMARY_PATH } from "#/api/index.ts";
 import { TELEMETRY_SERVICE, TRACES_PATH } from "#/config/index.ts";
-import {
-  SessionsDb,
-  researched,
-  isSessionsPath,
-  sessionRoutes,
-  sessionsDbOf,
-} from "#/session/index.ts";
+import { SessionsDb, researched, isSessionsPath, sessionRoutes } from "#/session/index.ts";
 
 /** @hime5 kikite.front-door.interviewer */
 export type Interviewer = Readonly<{ fetch: (request: Request) => Promise<Response> }>;
@@ -75,10 +72,8 @@ const refusal = (request: Request, pathname: string): Option.Option<number> => {
 
 const withSessions =
   (sessions: D1Database) =>
-  (effect: Effect.Effect<Response, never, SessionsDb>): Promise<Response> => {
-    const db = sessionsDbOf(sessions);
-    return runLogged(effect.pipe(Effect.provideService(SessionsDb, db)));
-  };
+  (effect: Effect.Effect<Response, never, SessionsDb>): Promise<Response> =>
+    runLogged(effect.pipe(withDrizzleD1(SessionsDb, sessions, {})));
 
 const admitted = (
   request: Request,

@@ -1,3 +1,4 @@
+import type { D1Database } from "@cloudflare/workers-types";
 import { JAPAN_GENERATION, JAPAN_OBJECT } from "@masseater.dev/cloudflare-account/japan";
 import { run, runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import type { Run } from "@r_masseater/workers-otel/workers-tracing/effect";
@@ -5,7 +6,8 @@ import { Effect, Layer, Logger } from "effect";
 
 import { ConversationObjects } from "#/conversation/index.server.ts";
 import type { ObjectStore } from "#/conversation/index.server.ts";
-import { Database, databaseOf } from "#/db/index.server.ts";
+import { databaseOf } from "#/db/index.server.ts";
+import type { Database } from "#/db/index.server.ts";
 import { Embedder, workersEmbedder } from "#/trait/index.server.ts";
 
 /** @hime5 watashi-mcp.build-traits.trait-services.trait-bindings */
@@ -18,10 +20,9 @@ export type TraitServices = Database | Embedder | ConversationObjects;
 const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
 
 const traitServices = (bindings: TraitBindings): Layer.Layer<TraitServices> => {
-  const database = databaseOf(bindings.DB);
   const embed = workersEmbedder(bindings.AI);
   return Layer.mergeAll(
-    Layer.succeed(Database, database),
+    databaseOf(bindings.DB),
     Layer.succeed(Embedder, embed),
     Layer.succeed(ConversationObjects, bindings.CONVERSATIONS),
   );

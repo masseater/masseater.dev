@@ -6,7 +6,7 @@ import { services } from "#/api/index.server.ts";
 import type { Gate, Principal } from "#/auth/index.server.ts";
 import { ConversationObjects } from "#/conversation/index.server.ts";
 import type { ObjectStore } from "#/conversation/index.server.ts";
-import { Database, databaseOf } from "#/db/index.server.ts";
+import { databaseOf } from "#/db/index.server.ts";
 import { UploadMetrics } from "#/store-conversations/index.server.ts";
 import type { MetricsSink } from "#/store-conversations/index.server.ts";
 import { Embedder } from "#/trait/index.server.ts";
@@ -57,12 +57,12 @@ const unusedEmbedder = (): Promise<never> =>
   Promise.reject(new Error("the upload API does not embed"));
 
 /** @hime5 watashi-mcp.upload.test.support.drizzled */
-const drizzled = testD1.database.pipe(Effect.map(databaseOf));
+const drizzled = Layer.unwrap(testD1.database.pipe(Effect.map(databaseOf)));
 
 /** @hime5 watashi-mcp.upload.test.support.test-layer */
 const testLayer: Layer.Layer<WatashiServices> = Layer.mergeAll(
   services,
-  Layer.effect(Database, drizzled),
+  drizzled,
   Layer.succeed(ConversationObjects, store),
   Layer.succeed(UploadMetrics, metrics),
   Layer.succeed(Embedder, unusedEmbedder),
