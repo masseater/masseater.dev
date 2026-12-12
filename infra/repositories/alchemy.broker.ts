@@ -15,13 +15,7 @@ import { Config, Effect } from "effect";
 import type { ConfigError } from "effect/Config";
 
 import { ciKeys, encodedGrants, githubAppStore } from "./src/broker-env.ts";
-import {
-  CREDENTIAL_BROKER_AUDIENCE,
-  HOURLY_CRON,
-  PREFIX,
-  QUEUE_CRON,
-  TRACE_DESTINATION,
-} from "./src/config/index.ts";
+import { CREDENTIAL_BROKER_AUDIENCE, HOURLY_CRON, PREFIX, QUEUE_CRON } from "./src/config/index.ts";
 import { tailnetFederation } from "./src/join-tailnet/index.ts";
 
 /** @hime5 repositories.alchemy.broker.domain */
@@ -35,7 +29,6 @@ const HOLON = { stack: "masseater-dev-holon", stage: "prod" } as const;
 
 /** @hime5 repositories.alchemy.broker.traced-providers */
 const tracedProviders = withWorkersTracing({
-  destinations: [TRACE_DESTINATION],
   traceSampleRate: 0.1,
   logSampleRate: 0.1,
 })(providers());

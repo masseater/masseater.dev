@@ -57,7 +57,33 @@ it.effect("sends the snippets and questions to Clef Flash through the gateway", 
       [
         "@cf/cloudflare/clef-flash",
         { model: "clef-flash", state: { snippets: INPUT.snippets }, questions: INPUT.questions },
-        { gateway: { id: "default", metadata: { caller: "sundries.decide" } } },
+        { gateway: { id: "default", metadata: { caller: "sundries.decide" }, collectLog: false } },
+      ],
+    ]);
+  }),
+);
+
+it.effect("enables AI Gateway payload log collection when AI_GATEWAY_COLLECT_LOG is true", () =>
+  Effect.gen(function* enablesCollectLog() {
+    const loggedCalls: unknown[][] = [];
+    const decideLogged = decide({
+      AI: {
+        run: (...call) => {
+          loggedCalls.push(call);
+          return Promise.resolve(ANSWER);
+        },
+      },
+      AI_GATEWAY_COLLECT_LOG: "true",
+    });
+
+    const decided = yield* decideLogged(INPUT);
+
+    expect(decided).toStrictEqual(ANSWER);
+    expect(loggedCalls).toMatchObject([
+      [
+        "@cf/cloudflare/clef-flash",
+        { model: "clef-flash", state: { snippets: INPUT.snippets }, questions: INPUT.questions },
+        { gateway: { id: "default", metadata: { caller: "sundries.decide" }, collectLog: true } },
       ],
     ]);
   }),

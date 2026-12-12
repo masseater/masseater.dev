@@ -1,6 +1,7 @@
 import type { D1Database } from "@cloudflare/workers-types";
 import { drizzleD1Layer } from "@masseater.dev/plover/d1";
 import type { D1Drizzle } from "@masseater.dev/plover/d1";
+import type { AnalyticsEngineDatasetLike } from "@r_masseater/workers-otel/analytics-engine";
 import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
 import { Context, Effect, Layer } from "effect";
 
@@ -29,7 +30,12 @@ export type ObjectStore = Readonly<{
 }>;
 
 /** @hime5 task-cache.cache-store.bindings */
-export type CacheBindings = Readonly<{ DB: D1Database; BUCKET: ObjectStore; LIMITER: Limiter }>;
+export type CacheBindings = Readonly<{
+  DB: D1Database;
+  BUCKET: ObjectStore;
+  LIMITER: Limiter;
+  REQUEST_METRICS?: AnalyticsEngineDatasetLike;
+}>;
 
 /** @hime5 task-cache.cache-store.store */
 export type Store = Readonly<{ db: D1Drizzle["db"]; bucket: ObjectStore; limiter: Limiter }>;

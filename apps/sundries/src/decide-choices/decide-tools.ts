@@ -41,6 +41,7 @@ export type DecideBindings = Readonly<{
   AI: Readonly<{
     run: (model: string, request: DecisionRequest, options: GatewayOptions) => Promise<unknown>;
   }>;
+  AI_GATEWAY_COLLECT_LOG?: string;
 }>;
 
 /** @hime5 sundries.decide-choices.decide-tools.decide */
@@ -48,12 +49,13 @@ export type Decide = (
   input: typeof DecideInput.Type,
 ) => Effect.Effect<typeof Decided.Type, UpstreamFailed>;
 
-export const decide = ({ AI }: DecideBindings): Decide =>
+export const decide = ({ AI, AI_GATEWAY_COLLECT_LOG }: DecideBindings): Decide =>
   Effect.fn("decide")(function* decideWith(input: typeof DecideInput.Type) {
     const output = yield* runWorkersAi({
       operation: "decision",
       model: MODEL,
       caller: "sundries.decide",
+      collectLog: AI_GATEWAY_COLLECT_LOG === "true",
       call: (options) =>
         AI.run(
           MODEL,

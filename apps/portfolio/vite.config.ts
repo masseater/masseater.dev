@@ -7,7 +7,6 @@ import {
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
 import { portfolio } from "@r_masseater/react-ui/portfolio";
 import { lapse } from "@r_masseater/workers-otel/lapse";
-import { Option } from "effect";
 import { defineConfig } from "vite-plus";
 
 import { portfolioPlugins } from "./src/vite/index.ts";
@@ -30,10 +29,9 @@ export default defineConfig({
       },
       "deploy:production": deployCheckedBy({
         stage: "prod",
-        config: Option.some("alchemy.traces.ts"),
         checks: [
           servesPage({ url: `${portfolio.url}/`, marker: OG_TITLE }),
-          "WORKERS_TRACES_SINK=masseater-dev-trace-sink workers-traces --request https://masseater.dev/_speculation-rules --expect GET --wait 300",
+          'workers-traces --request https://masseater.dev/_speculation-rules --expect "GET /_speculation-rules" --wait 300',
         ],
       }),
       "deploy:zone": {

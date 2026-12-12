@@ -4,6 +4,8 @@
   "private": true,
   "description": "Reads how work flows from the records that GitHub, Cloudflare and git already keep: PR time to merge, Cloudflare usage per resource and hand fixes after PLaMo.",
   "bin": {
+    "check-worker-sampling": "./bin/check-worker-sampling.ts",
+    "cloudflare-governor": "./bin/cloudflare-governor.ts",
     "work-metrics": "./bin/work-metrics.ts"
   },
   "type": "module",
@@ -19,7 +21,9 @@
     "fflate": "catalog:"
   },
   "devDependencies": {
+    "@tanstack/oracles": "catalog:",
     "@types/node": "catalog:",
+    "fast-check": "catalog:",
     "vite-plus": "catalog:stack"
   }
 }
