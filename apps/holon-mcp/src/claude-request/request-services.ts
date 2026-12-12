@@ -1,7 +1,9 @@
+import type { D1Database } from "@cloudflare/workers-types";
+import { withDrizzleD1 } from "@masseater.dev/plover/d1";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { Effect } from "effect";
 
-import { RequestsDb, requestsDbOf } from "./claude-requests.ts";
+import { RequestsDb } from "./claude-requests.ts";
 import { RoutineService } from "./claude-routine.ts";
 import type { RoutineBroker } from "./claude-routine.ts";
 
@@ -32,6 +34,6 @@ export const provideRequests =
     effect: Effect.Effect<Value, Failure, Services>,
   ): Effect.Effect<Value, Failure> =>
     effect.pipe(
-      Effect.provideService(RequestsDb, requestsDbOf(bindings.CLAUDE_REQUESTS)),
       Effect.provideService(RoutineService, bindings.CLAUDE_ROUTINE),
+      withDrizzleD1(RequestsDb, bindings.CLAUDE_REQUESTS, {}),
     );

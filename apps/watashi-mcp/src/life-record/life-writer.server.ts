@@ -82,7 +82,7 @@ const insertion =
           actor,
           at: now,
         },
-        write: (yield* Database)
+        write: (yield* Database).db
           .insert(lifeRecord)
           .values({ ...row, createdAt: now, updatedAt: now }),
       };
@@ -97,7 +97,7 @@ const replacement =
       const columns = { ...columnsOf(record)(snapshot.body), body: encoded };
       return {
         record: { entity: record, entityId: String(id), op, body: snapshot, actor, at: now },
-        write: (yield* Database)
+        write: (yield* Database).db
           .update(lifeRecord)
           .set({ ...snapshot, ...columns, updatedAt: now })
           .where(eq(lifeRecord.id, id)),

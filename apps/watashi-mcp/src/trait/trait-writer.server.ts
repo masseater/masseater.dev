@@ -3,6 +3,7 @@ import { Array as Arr, Effect, Option, Order, Record as Rec, pipe } from "effect
 
 import {
   commitWith,
+  atomic,
   attempt,
   nextAfterMax,
   nowIso,
@@ -202,7 +203,7 @@ export const saveTraits = ({
   actor,
 }: Saving): Effect.Effect<void, StorageFailed, Database> =>
   Effect.gen(function* saveTraitPlan() {
-    const db = yield* Database;
+    const { db } = yield* Database;
     const at = yield* nowIso;
     const first = yield* nextId;
     const stamp = { idOf: idsOf(plan, first), vectors, actor, at };
@@ -212,7 +213,7 @@ export const saveTraits = ({
     );
     const advance = cursorWrite(cursor, at)(db);
     yield* Arr.match(writes, {
-      onEmpty: () => attempt(() => db.batch([advance])).pipe(Effect.asVoid),
+      onEmpty: () => atomic([advance]).pipe(Effect.asVoid),
       onNonEmpty: (nonEmpty) => commitTraits(nonEmpty, advance),
     });
   }).pipe(Effect.mapError(toStorageFailed));

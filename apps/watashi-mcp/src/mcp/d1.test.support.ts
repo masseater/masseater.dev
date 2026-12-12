@@ -1,7 +1,8 @@
 import { makeD1 } from "@masseater.dev/d1-test";
 import { Effect } from "effect";
 
-import { Database, databaseOf } from "#/db/index.server.ts";
+import { withDatabase } from "#/db/index.server.ts";
+import type { Database } from "#/db/index.server.ts";
 import { Embedder } from "#/trait/index.server.ts";
 
 /** @hime5 watashi-mcp.d1.test.support.test-d1 */
@@ -19,17 +20,15 @@ const testD1 = makeD1({
 
 export const { resetDatabase } = testD1;
 
-/** @hime5 watashi-mcp.d1.test.support.drizzled */
-const drizzled = testD1.database.pipe(Effect.map(databaseOf));
-
 const unusedEmbedder = (): Promise<never> => Promise.reject(new Error("these tests do not embed"));
 
 export const provided = <Success, Failure, Services>(
   effect: Effect.Effect<Success, Failure, Services>,
 ): Effect.Effect<Success, Failure, Exclude<Exclude<Services, Database>, Embedder>> =>
-  effect.pipe(
-    Effect.provideServiceEffect(Database, drizzled),
-    Effect.provideService(Embedder, unusedEmbedder),
+  testD1.database.pipe(
+    Effect.flatMap((database) =>
+      effect.pipe(withDatabase(database), Effect.provideService(Embedder, unusedEmbedder)),
+    ),
   );
 
 export const sql = (statement: string): Effect.Effect<unknown> =>

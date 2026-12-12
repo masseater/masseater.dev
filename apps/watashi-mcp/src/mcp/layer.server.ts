@@ -5,14 +5,15 @@ import { runToolIn, services } from "#/api/index.server.ts";
 import type { ToolRun } from "#/api/index.server.ts";
 import { ConversationObjects } from "#/conversation/index.server.ts";
 import type { ObjectStore } from "#/conversation/index.server.ts";
-import { Database, databaseOf } from "#/db/index.server.ts";
+import { databaseOf } from "#/db/index.server.ts";
+import type { Database, DatabaseBinding } from "#/db/index.server.ts";
 import { UploadMetrics } from "#/store-conversations/index.server.ts";
 import type { MetricsSink } from "#/store-conversations/index.server.ts";
 import { Embedder, workersEmbedder } from "#/trait/index.server.ts";
 
 /** @hime5 watashi-mcp.mcp.layer.watashi-bindings */
 export type WatashiBindings = Readonly<{
-  DB: D1Database;
+  DB: DatabaseBinding;
   AI: Ai;
   CONVERSATIONS: ObjectStore;
   CONVERSATION_UPLOADS: MetricsSink;
@@ -34,7 +35,7 @@ export type WatashiServices =
 export const watashiLayer = (bindings: WatashiBindings): Layer.Layer<WatashiServices> =>
   Layer.mergeAll(
     services,
-    Layer.succeed(Database, databaseOf(bindings.DB)),
+    databaseOf(bindings.DB),
     Layer.succeed(Embedder, workersEmbedder(bindings.AI)),
     Layer.succeed(ConversationObjects, bindings.CONVERSATIONS),
     Layer.succeed(UploadMetrics, bindings.CONVERSATION_UPLOADS),

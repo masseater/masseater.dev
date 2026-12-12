@@ -1,7 +1,7 @@
 import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
-import { Effect, Logger } from "effect";
+import { Logger } from "effect";
 
-import { CacheStore, cacheStoreOf } from "#/cache-store.ts";
+import { withCacheStore } from "#/cache-store.ts";
 import type { CacheBindings } from "#/cache-store.ts";
 import { sweep } from "#/sweep-entries/index.ts";
 
@@ -11,14 +11,8 @@ const runLogged = runner(Logger.layer([Logger.withLeveledConsole(Logger.formatSt
 
 /** @hime5 task-cache.cache.worker */
 const worker: ExportedHandler<CacheBindings> = {
-  fetch: (request, env) => {
-    const store = cacheStoreOf(env);
-    return runLogged(routed(request).pipe(Effect.provideService(CacheStore, store)));
-  },
-  scheduled: (_controller, env) => {
-    const store = cacheStoreOf(env);
-    return runLogged(sweep.pipe(Effect.provideService(CacheStore, store)));
-  },
+  fetch: (request, env) => runLogged(routed(request).pipe(withCacheStore(env))),
+  scheduled: (_controller, env) => runLogged(sweep.pipe(withCacheStore(env))),
 };
 
 export default worker;

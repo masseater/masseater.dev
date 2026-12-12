@@ -13,7 +13,7 @@ import {
 import type { FileKey } from "#/conversation/index.server.ts";
 import { fileKeyOf, paramsOf } from "#/conversation/index.ts";
 import type { Database, WriteFailure } from "#/db/index.server.ts";
-import { nowIso, query } from "#/db/index.server.ts";
+import { nowIso, stored } from "#/db/index.server.ts";
 
 import { UploadMetrics } from "./upload-metrics.server.ts";
 import type { MetricsSink } from "./upload-metrics.server.ts";
@@ -131,7 +131,7 @@ const place = Effect.fn("conversation.place")(function* place(upload: Upload) {
   }
   const objectKey = objectKeyOf({ key, params: upload.params });
   const objects = yield* ConversationObjects;
-  yield* query(() =>
+  yield* stored(() =>
     objects.put(objectKey, upload.body, { httpMetadata: { contentType: "application/gzip" } }),
   );
   return yield* commit({ ...upload, key, objectKey });
@@ -174,13 +174,13 @@ const accept = Effect.fn("conversation.accept")(function* accept(
   principal: Principal,
 ) {
   const startedAt = yield* Clock.currentTimeMillis;
-  const stored: Stored = yield* place(upload).pipe(
+  const placement: Stored = yield* place(upload).pipe(
     Effect.tapError((failure) => Effect.logError("conversation.store_failed", failure)),
     Effect.orElseSucceed(() => ({ response: storageFailed(), status: "error" as const })),
   );
   const finishedAt = yield* Clock.currentTimeMillis;
-  yield* record(upload, principal)({ status: stored.status, latencyMs: finishedAt - startedAt });
-  return stored.response;
+  yield* record(upload, principal)({ status: placement.status, latencyMs: finishedAt - startedAt });
+  return placement.response;
 });
 
 const rejectBody = (body: Uint8Array): Option.Option<Response> =>

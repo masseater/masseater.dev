@@ -1,7 +1,7 @@
 import { Effect } from "effect";
 
-import type { Database, WriteFailure } from "#/db/index.server.ts";
-import { attempt } from "#/db/index.server.ts";
+import { Database, atomic } from "#/db/index.server.ts";
+import type { WriteFailure } from "#/db/index.server.ts";
 import { conversationChunk, conversationSession } from "#/db/index.ts";
 import type { ConversationChunk, ConversationSession } from "#/db/index.ts";
 
@@ -15,8 +15,9 @@ export const appendChunk = ({
   remoteSession,
   ...chunk
 }: ChunkRecord): Effect.Effect<void, WriteFailure, Database> =>
-  attempt((db) =>
-    db.batch([
+  Effect.gen(function* chunkAppended() {
+    const { db } = yield* Database;
+    return yield* atomic([
       db
         .insert(conversationSession)
         .values({
@@ -33,5 +34,5 @@ export const appendChunk = ({
           set: { cwd, source, remoteSession, lastAt: chunk.at },
         }),
       db.insert(conversationChunk).values(chunk),
-    ]),
-  ).pipe(Effect.asVoid);
+    ]);
+  }).pipe(Effect.asVoid);

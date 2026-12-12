@@ -4,7 +4,8 @@ import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 import { ConversationObjects } from "#/conversation/index.server.ts";
 import type { ObjectStore } from "#/conversation/index.server.ts";
 import type { StoredObject } from "#/conversation/index.test.support.ts";
-import { Database, databaseOf } from "#/db/index.server.ts";
+import { withDatabase } from "#/db/index.server.ts";
+import type { Database } from "#/db/index.server.ts";
 import { Embedder } from "#/trait/index.server.ts";
 import type { Embed } from "#/trait/index.test.support.ts";
 
@@ -81,9 +82,6 @@ const embed: Embed = (text) => {
   return Promise.resolve({ data: pipe(text, Arr.map(vectorOf)) });
 };
 
-/** @hime5 watashi-mcp.trait.test.support.drizzled */
-const drizzled = testD1.database.pipe(Effect.map(databaseOf));
-
 export const provided = <Success, Failure, Services>(
   effect: Effect.Effect<Success, Failure, Services>,
 ): Effect.Effect<
@@ -91,10 +89,14 @@ export const provided = <Success, Failure, Services>(
   Failure,
   Exclude<Exclude<Exclude<Services, Database>, Embedder>, ConversationObjects>
 > =>
-  effect.pipe(
-    Effect.provideServiceEffect(Database, drizzled),
-    Effect.provideService(Embedder, embed),
-    Effect.provideService(ConversationObjects, objects),
+  testD1.database.pipe(
+    Effect.flatMap((database) =>
+      effect.pipe(
+        withDatabase(database),
+        Effect.provideService(Embedder, embed),
+        Effect.provideService(ConversationObjects, objects),
+      ),
+    ),
   );
 
 export const sql = (statement: string): Effect.Effect<unknown> =>

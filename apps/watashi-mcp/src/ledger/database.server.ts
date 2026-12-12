@@ -1,11 +1,10 @@
 import { sum } from "drizzle-orm";
-import type { BatchItem } from "drizzle-orm/batch";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 import type { Digest, SecureRandom } from "effect/crypto";
 
 import type { InvalidRecord } from "#/api/index.ts";
-import { Database, query } from "#/db/index.server.ts";
-import type { Build } from "#/db/index.server.ts";
+import { Database, atomic, toStorageFailed } from "#/db/index.server.ts";
+import type { Build, Statement } from "#/db/index.server.ts";
 import type { StorageFailed } from "#/db/index.ts";
 
 import { transactions } from "./ledger.table.ts";
@@ -36,17 +35,15 @@ export const yenOf = (value: number | null): number =>
   );
 
 export const runAll = Effect.fn("ledger.runAll")(function* runAll(
-  build: Build<readonly BatchItem<"sqlite">[]>,
+  build: Build<readonly Statement[]>,
 ) {
-  const db = yield* Database;
+  const { db } = yield* Database;
   return yield* pipe(
     build(db),
     Arr.match({
       onEmpty: () => Effect.void,
       onNonEmpty: (nonEmpty) =>
-        query(() => db.batch([Arr.headNonEmpty(nonEmpty), ...Arr.tailNonEmpty(nonEmpty)])).pipe(
-          Effect.asVoid,
-        ),
+        atomic(nonEmpty).pipe(Effect.mapError(toStorageFailed), Effect.asVoid),
     }),
   );
 });
