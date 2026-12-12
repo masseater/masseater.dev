@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+      - uses: masseater/ecosystems/.github/shared-actions/setup@7b436d11fe4bce1858393bb1a2a4048d82683948
         with:
           cache: "true"
           save: "false"
@@ -56,7 +56,7 @@ jobs:
           rust-cache: "false"
           sccache: "true"
           telemetry: "true"
-      - uses: masseater/ecosystems/.github/shared-actions/verify@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+      - uses: masseater/ecosystems/.github/shared-actions/verify@7b436d11fe4bce1858393bb1a2a4048d82683948
         timeout-minutes: 30
         with:
           full-history: "true"
@@ -66,7 +66,7 @@ jobs:
           share: ${{ strategy.job-index == 0 }}
           task: ci
       - if: always()
-        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@7b436d11fe4bce1858393bb1a2a4048d82683948
         with:
           suffix: -${{ matrix.shard }}
       - if: failure()
@@ -84,7 +84,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     steps:
-      - uses: masseater/ecosystems/.github/shared-actions/verify-shards@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+      - uses: masseater/ecosystems/.github/shared-actions/verify-shards@7b436d11fe4bce1858393bb1a2a4048d82683948
         with:
           result: ${{ needs.shard.result }}
 
@@ -142,7 +142,7 @@ jobs:
           persist-credentials: false
           repository: masseater/skills
           path: .skills-checkout
-      - uses: masseater/ecosystems/.github/shared-actions/setup@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+      - uses: masseater/ecosystems/.github/shared-actions/setup@7b436d11fe4bce1858393bb1a2a4048d82683948
         with:
           cache: "true"
           save: "false"
@@ -169,4 +169,4 @@ jobs:
     permissions:
       actions: read
       contents: read
-    uses: masseater/ecosystems/.github/workflows/finished.yml@9bfc082c4d5eaf6aa39f2c0e4db0c3ec43aec690
+    uses: masseater/ecosystems/.github/workflows/finished.yml@7b436d11fe4bce1858393bb1a2a4048d82683948

@@ -154,7 +154,7 @@ const repository = await repositoryConfig({
   },
   tools: {
     dotnet: {
-      version: "11.0.100",
+      version: "11.0.101",
       base: "https://builds.dotnet.microsoft.com/dotnet/Sdk/{version}",
       bin: ["dotnet"],
       assets: {
@@ -193,7 +193,7 @@ export default defineConfig({
       ],
     },
     "cloudflare/skills": {
-      commit: "47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      commit: "a1a43d22585ad23bc4e51dc45dd70be030315939",
       root: "skills",
       skills: ["cloudflare", "workers-best-practices"],
     },
@@ -212,12 +212,12 @@ export default defineConfig({
       skills: ["typescript-discriminated-unions", "typescript-variables"],
     },
     "obra/superpowers": {
-      commit: "22f0b463e7a5e579904dd6211a520321035526f7",
+      commit: "522986dabe61efd8bee711a6ffe30df679cf6195",
       root: "skills",
       skills: ["systematic-debugging", "verification-before-completion"],
     },
     "philtzjp/skills": {
-      commit: "996c255918e69d657641e17bfc08a1262e66ba88",
+      commit: "424718e05b97880ba2b20d0318bd1174ae1a0144",
       root: ".agents/skills",
       skills: ["analytics", "db", "errorpage", "japanese"],
     },
