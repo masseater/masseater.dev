@@ -41,9 +41,6 @@ export class RequestsDb extends Context.Service<RequestsDb, D1Drizzle>()(
   "holon-mcp/claude-request/claude-requests/RequestsDb",
 ) {}
 
-/** @hime5 holon-mcp.claude-requests.database */
-type Database = D1Drizzle["db"];
-
 /** @hime5 holon-mcp.claude-requests.page-size */
 const PAGE_SIZE = 50;
 
@@ -55,7 +52,7 @@ const failed = failedAt("claude-requests");
 const queryFailed = ({ message }: EffectDrizzleQueryError): UpstreamFailed => failed(message);
 
 export const query = Effect.fn("query")(function* query<Row>(
-  run: (db: Database) => Effect.Effect<Row, EffectDrizzleQueryError>,
+  run: (db: D1Drizzle["db"]) => Effect.Effect<Row, EffectDrizzleQueryError>,
 ) {
   const { db } = yield* RequestsDb;
   return yield* run(db).pipe(Effect.mapError(queryFailed));
@@ -95,7 +92,7 @@ const SUPERSEDED = "後の回にまとめた";
 /** @hime5 holon-mcp.claude-requests.untaken-slot */
 const untakenSlot = and(isNull(claudeRequests.takenAt), isNotNull(claudeRequests.scheduleId));
 
-const staleSlots = (db: Database): SQL | undefined => {
+const staleSlots = (db: D1Drizzle["db"]): SQL | undefined => {
   const newest = db
     .select({ id: max(claudeRequests.id) })
     .from(claudeRequests)

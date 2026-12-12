@@ -20,7 +20,6 @@ export type Atomically = (
   writes: Arr.NonEmptyReadonlyArray<Batched>,
 ) => Effect.Effect<AtomicRows, EffectDrizzleQueryError>;
 
-/** @hime5 plover.drizzle-d1.d1-drizzle */
 export type D1Drizzle<Relations extends AnyRelations = EmptyRelations> = Readonly<{
   db: EffectSQLiteD1Database<Relations>;
   atomically: Atomically;
@@ -74,7 +73,8 @@ export const drizzleD1Layer = <Identifier, Relations extends AnyRelations = Empt
 ): Layer.Layer<Identifier> => {
   const client = D1Client.layer({ db: binding }).pipe(Layer.orDie);
   return Layer.effect(service, drizzleOf(config)).pipe(
-    Layer.provide(Layer.merge(client, DefaultServices)),
+    Layer.provide(client),
+    Layer.provide(DefaultServices),
   );
 };
 

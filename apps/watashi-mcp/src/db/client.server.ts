@@ -8,13 +8,11 @@ export class Database extends Context.Service<Database, D1Drizzle>()(
   "watashi-mcp/db/client.server/Database",
 ) {}
 
-export type DatabaseBinding = D1Database;
-
-export const databaseOf = (binding: DatabaseBinding): Layer.Layer<Database> =>
+export const databaseOf = (binding: D1Database): Layer.Layer<Database> =>
   drizzleD1Layer(Database, binding, {});
 
 export const withDatabase =
-  (binding: DatabaseBinding) =>
+  (binding: D1Database) =>
   <Success, Failure, Requirements>(
     effect: Effect.Effect<Success, Failure, Requirements>,
   ): Effect.Effect<Success, Failure, Exclude<Requirements, Database>> =>

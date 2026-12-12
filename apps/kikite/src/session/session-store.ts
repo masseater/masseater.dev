@@ -13,8 +13,6 @@ export class SessionsDb extends Context.Service<SessionsDb, D1Drizzle>()(
   "kikite/session/session-store/SessionsDb",
 ) {}
 
-export type SessionsBinding = D1Database;
-
 const failed = ({ message }: EffectDrizzleQueryError): StoreFailed => StoreFailed.make({ message });
 
 const queried = Effect.fn("kikite.sessionsQuery")(function* queried<Found>(

@@ -118,7 +118,7 @@ export const starsRoutes = Layer.mergeAll(
 );
 
 const starsLayerOf = (bindings: StarBindings): Layer.Layer<StarSite | StarsDb> =>
-  Layer.merge(Layer.succeed(StarSite, bindings), drizzleD1Layer(StarsDb, bindings.STARS, {}));
+  Layer.mergeAll(Layer.succeed(StarSite, bindings), drizzleD1Layer(StarsDb, bindings.STARS, {}));
 
 /** @stability experimental */
 export const starsContext = (

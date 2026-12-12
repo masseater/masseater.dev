@@ -1,3 +1,4 @@
+import type { D1Database } from "@cloudflare/workers-types";
 import { JAPAN_GENERATION, JAPAN_OBJECT } from "@masseater.dev/cloudflare-account/japan";
 import { withDrizzleD1 } from "@masseater.dev/plover/d1";
 import {
@@ -12,14 +13,13 @@ import type { Effect } from "effect";
 import { CORRECTION_PATH, QUESTION_PATH, RESEARCH_PATH, SUMMARY_PATH } from "#/api/index.ts";
 import { TELEMETRY_SERVICE, TRACES_PATH } from "#/config/index.ts";
 import { SessionsDb, researched, isSessionsPath, sessionRoutes } from "#/session/index.ts";
-import type { SessionsBinding } from "#/session/index.ts";
 
 /** @hime5 kikite.front-door.interviewer */
 export type Interviewer = Readonly<{ fetch: (request: Request) => Promise<Response> }>;
 
 /** @hime5 kikite.front-door.front-door-bindings */
 export type FrontDoorBindings = Readonly<{
-  SESSIONS: SessionsBinding;
+  SESSIONS: D1Database;
   INTERVIEWER: Readonly<{
     getByName: (name: string, options: typeof JAPAN_OBJECT) => Interviewer;
   }>;
@@ -71,7 +71,7 @@ const refusal = (request: Request, pathname: string): Option.Option<number> => {
 };
 
 const withSessions =
-  (sessions: SessionsBinding) =>
+  (sessions: D1Database) =>
   (effect: Effect.Effect<Response, never, SessionsDb>): Promise<Response> =>
     runLogged(effect.pipe(withDrizzleD1(SessionsDb, sessions, {})));
 

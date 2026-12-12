@@ -19,17 +19,15 @@ import { heldByWorker, reopenable } from "#/miniflare.ts";
 /** @hime5 d1-test.d1.source */
 export type Source = Readonly<{ migrations: string; tables: readonly string[] }>;
 
-export type Database = D1Database;
-
 /** @hime5 d1-test.d1.d1-binding */
 const D1Binding = Schema.declare(
-  (input: unknown): input is Database =>
+  (input: unknown): input is D1Database =>
     typeof input === "object" && input !== null && "prepare" in input && "batch" in input,
 );
 
 /** @hime5 d1-test.d1.handle */
 export type D1 = Readonly<{
-  database: Effect.Effect<Database>;
+  database: Effect.Effect<D1Database>;
   resetDatabase: Effect.Effect<void>;
   closeDatabase: Effect.Effect<void>;
 }>;
@@ -66,7 +64,7 @@ const migrationStatements = Effect.fn("d1Test.migrations")(function* migrationSt
   return pipe(files, Arr.flatMap(statementsIn));
 });
 
-const runAll = (database: Database, statements: readonly string[]): Effect.Effect<void> =>
+const runAll = (database: D1Database, statements: readonly string[]): Effect.Effect<void> =>
   Effect.forEach(statements, (sql) => Effect.promise(() => database.prepare(sql).run()), {
     concurrency: 1,
     discard: true,
