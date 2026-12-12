@@ -1,6 +1,6 @@
 import { Containers, Workers } from "@alchemy.run/cloudflare";
 import { japanBucket } from "@masseater.dev/cloudflare-account/japan-bucket";
-import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
+import { sampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import davey from "@snazzah/davey/package.json" with { type: "json" };
 import { Stack } from "alchemy";
 import { Build } from "alchemy/Command";
@@ -48,9 +48,12 @@ const PlayerImage = Containers.Container(
   }),
 );
 
+/** @hime5 three-twelve.alchemy.run.sampling */
+const SAMPLING = { traceSampleRate: 0.05, logSampleRate: 0.1 };
+
 export default Stack(
   APP_NAME,
-  tracedStackProps,
+  sampledStackProps(SAMPLING),
   Effect.gen(function* stack() {
     const AUDIO = yield* japanBucket("Audio", {
       name: `${PREFIX}audio`,

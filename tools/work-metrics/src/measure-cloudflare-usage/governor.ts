@@ -1,0 +1,293 @@
+import { Array as Arr, Option, String as Str, pipe } from "effect";
+
+import { BYTES_PER_GB, byBytesThenName } from "./observability-usage.ts";
+import type { ObservabilityBucket, ObservabilityUsageReport } from "./observability-usage.ts";
+import type { WorkerInventoryItem, WorkerObservabilityRaw } from "./worker-inventory.ts";
+
+/** @hime5 work-metrics.governor.default-daily-limit-gb */
+export const DEFAULT_DAILY_LIMIT_GB = 1.2;
+
+/** @hime5 work-metrics.governor.default-demoted-sample-rate */
+export const DEFAULT_DEMOTED_SAMPLE_RATE = 0.01;
+
+/** @hime5 work-metrics.governor.full-sample-rate */
+const FULL_SAMPLE_RATE = 1;
+
+/** @hime5 work-metrics.governor.zero */
+const ZERO = 0;
+
+/** @hime5 work-metrics.governor.gb-digits */
+const GB_DIGITS = 3;
+
+/** @hime5 work-metrics.governor.none-label */
+const NONE_LABEL = "off";
+
+/** @hime5 work-metrics.governor.planned-demotion */
+export type PlannedDemotion = Readonly<{
+  scriptName: string;
+  bytes24h: number;
+  ingestedGb24h: number;
+  beforeLogsRate: Option.Option<number>;
+  beforeTracesRate: Option.Option<number>;
+  afterRate: number;
+}>;
+
+/** @hime5 work-metrics.governor.plan-input */
+export type PlanDemotionsInput = Readonly<{
+  usage24h: ObservabilityUsageReport;
+  workers: readonly WorkerInventoryItem[];
+  dailyLimitGb?: number;
+  targetSampleRate?: number;
+}>;
+
+/** @hime5 work-metrics.governor.plan-result */
+export type DemotionPlan = Readonly<{
+  exceeded: boolean;
+  totalBytes24h: number;
+  totalGb24h: number;
+  dailyLimitGb: number;
+  projectedBytes24h: number;
+  projectedGb24h: number;
+  demotions: readonly PlannedDemotion[];
+}>;
+
+/** @hime5 work-metrics.governor.settings-patch */
+export type WorkerSettingsPatch = Readonly<{
+  observability: Readonly<
+    WorkerObservabilityRaw & {
+      logs: Readonly<
+        NonNullable<WorkerObservabilityRaw["logs"]> & {
+          head_sampling_rate: number;
+        }
+      >;
+      traces: Readonly<
+        NonNullable<WorkerObservabilityRaw["traces"]> & {
+          head_sampling_rate: number;
+        }
+      >;
+    }
+  >;
+}>;
+
+/** @hime5 work-metrics.governor.dedup-input */
+export type DeduplicateNotificationsInput = Readonly<{
+  planned: readonly PlannedDemotion[];
+  sentKeys: ReadonlySet<string> | readonly string[];
+  dayUtc: string;
+}>;
+
+/** @hime5 work-metrics.governor.dedup-result */
+export type DeduplicateNotificationsResult = Readonly<{
+  toNotify: readonly PlannedDemotion[];
+  nextSentKeys: readonly string[];
+}>;
+
+const effectiveRate = (enabled: boolean, rate: Option.Option<number>): Option.Option<number> => {
+  if (!enabled) {
+    return Option.none();
+  }
+  return rate.pipe(Option.orElse(() => Option.some(FULL_SAMPLE_RATE)));
+};
+
+const rateExceedsTarget = (rate: Option.Option<number>, target: number): boolean =>
+  Option.match(rate, {
+    onNone: () => false,
+    onSome: (value) => value > target,
+  });
+
+const computeSavedBytes = (
+  serviceBytes: number,
+  maxCurrentRate: number,
+  targetSampleRate: number,
+): number => {
+  if (maxCurrentRate <= ZERO) {
+    return ZERO;
+  }
+  const projectedServiceBytes = serviceBytes * (targetSampleRate / maxCurrentRate);
+  return Math.max(ZERO, serviceBytes - projectedServiceBytes);
+};
+
+/** @hime5 work-metrics.governor.plan-step */
+type PlanStepState = Readonly<{
+  projectedBytes: number;
+  demotions: readonly PlannedDemotion[];
+}>;
+
+const applyWorkerDemotion = ({
+  state,
+  service,
+  worker,
+  targetSampleRate,
+}: Readonly<{
+  state: PlanStepState;
+  service: ObservabilityBucket;
+  worker: WorkerInventoryItem;
+  targetSampleRate: number;
+}>): PlanStepState => {
+  const beforeLogsRate = effectiveRate(worker.logsEnabled, worker.logsSampleRate);
+  const beforeTracesRate = effectiveRate(worker.tracesEnabled, worker.tracesSampleRate);
+  const eligible =
+    rateExceedsTarget(beforeLogsRate, targetSampleRate) ||
+    rateExceedsTarget(beforeTracesRate, targetSampleRate);
+  if (!eligible) {
+    return state;
+  }
+  const maxRate = Math.max(
+    Option.getOrElse(beforeLogsRate, () => ZERO),
+    Option.getOrElse(beforeTracesRate, () => ZERO),
+  );
+  const savedBytes = computeSavedBytes(service.bytes, maxRate, targetSampleRate);
+  const demotion: PlannedDemotion = {
+    scriptName: worker.scriptName,
+    bytes24h: service.bytes,
+    ingestedGb24h: service.ingestedGb,
+    beforeLogsRate,
+    beforeTracesRate,
+    afterRate: targetSampleRate,
+  };
+  return {
+    projectedBytes: Math.max(ZERO, state.projectedBytes - savedBytes),
+    demotions: [...state.demotions, demotion],
+  };
+};
+
+const buildWorkerMap = (
+  workers: readonly WorkerInventoryItem[],
+): ReadonlyMap<string, WorkerInventoryItem> =>
+  new Map(
+    pipe(
+      workers,
+      Arr.map((worker): readonly [string, WorkerInventoryItem] => [worker.scriptName, worker]),
+    ),
+  );
+
+const selectDemotions = ({
+  usage24h,
+  workers,
+  limitBytes,
+  targetSampleRate,
+}: Readonly<{
+  usage24h: ObservabilityUsageReport;
+  workers: readonly WorkerInventoryItem[];
+  limitBytes: number;
+  targetSampleRate: number;
+}>): PlanStepState => {
+  const workerMap = buildWorkerMap(workers);
+  let state: PlanStepState = { projectedBytes: usage24h.totalBytes, demotions: [] };
+  for (const service of Arr.sort(usage24h.byService, byBytesThenName)) {
+    if (state.projectedBytes <= limitBytes) {
+      break;
+    }
+    const found = Option.fromNullishOr(workerMap.get(service.name));
+    if (Option.isSome(found)) {
+      state = applyWorkerDemotion({ state, service, worker: found.value, targetSampleRate });
+    }
+  }
+  return state;
+};
+
+export const planDemotions = ({
+  usage24h,
+  workers,
+  dailyLimitGb = DEFAULT_DAILY_LIMIT_GB,
+  targetSampleRate = DEFAULT_DEMOTED_SAMPLE_RATE,
+}: PlanDemotionsInput): DemotionPlan => {
+  const limitBytes = dailyLimitGb * BYTES_PER_GB;
+  const totalBytes24h = usage24h.totalBytes;
+  const totalGb24h = totalBytes24h / BYTES_PER_GB;
+  if (totalBytes24h <= limitBytes) {
+    return {
+      exceeded: false,
+      totalBytes24h,
+      totalGb24h,
+      dailyLimitGb,
+      projectedBytes24h: totalBytes24h,
+      projectedGb24h: totalGb24h,
+      demotions: [],
+    };
+  }
+  const finalState = selectDemotions({ usage24h, workers, limitBytes, targetSampleRate });
+  return {
+    exceeded: true,
+    totalBytes24h,
+    totalGb24h,
+    dailyLimitGb,
+    projectedBytes24h: finalState.projectedBytes,
+    projectedGb24h: finalState.projectedBytes / BYTES_PER_GB,
+    demotions: finalState.demotions,
+  };
+};
+
+export const buildSettingsPatch = (
+  currentObservability: Option.Option<WorkerObservabilityRaw>,
+  targetSampleRate: number,
+): WorkerSettingsPatch => {
+  const base = Option.getOrElse(currentObservability, (): WorkerObservabilityRaw => ({}));
+  const baseLogs = Option.getOrElse(Option.fromNullishOr(base.logs), () => ({}));
+  const baseTraces = Option.getOrElse(Option.fromNullishOr(base.traces), () => ({}));
+  return {
+    observability: {
+      ...base,
+      logs: {
+        ...baseLogs,
+        head_sampling_rate: targetSampleRate,
+      },
+      traces: {
+        ...baseTraces,
+        head_sampling_rate: targetSampleRate,
+      },
+    },
+  };
+};
+
+const rateKey = (rate: Option.Option<number>): string =>
+  Option.match(rate, {
+    onNone: () => NONE_LABEL,
+    onSome: String,
+  });
+
+export const demotionNotificationKey = (dayUtc: string, demotion: PlannedDemotion): string =>
+  Arr.join(
+    [
+      dayUtc,
+      demotion.scriptName,
+      rateKey(demotion.beforeLogsRate),
+      rateKey(demotion.beforeTracesRate),
+      String(demotion.afterRate),
+    ],
+    "|",
+  );
+
+export const deduplicateDemotionNotifications = ({
+  planned,
+  sentKeys,
+  dayUtc,
+}: DeduplicateNotificationsInput): DeduplicateNotificationsResult => {
+  const seen = new Set<string>(sentKeys);
+  const toNotify: PlannedDemotion[] = [];
+  for (const item of planned) {
+    const key = demotionNotificationKey(dayUtc, item);
+    if (!seen.has(key)) {
+      seen.add(key);
+      toNotify.push(item);
+    }
+  }
+  return {
+    toNotify,
+    nextSentKeys: Arr.sort([...seen], Str.Order),
+  };
+};
+
+export const formatDemotionNotification = (demotions: readonly PlannedDemotion[]): string => {
+  if (demotions.length === ZERO) {
+    return "";
+  }
+  const lines = pipe(
+    demotions,
+    Arr.map(
+      (item) =>
+        `- ${item.scriptName}: ${item.ingestedGb24h.toFixed(GB_DIGITS)} GB (${String(item.bytes24h)} bytes) in 24h | logs ${rateKey(item.beforeLogsRate)} -> ${String(item.afterRate)}, traces ${rateKey(item.beforeTracesRate)} -> ${String(item.afterRate)}`,
+    ),
+  );
+  return Arr.join(["Cloudflare Observability auto-demotion applied:", ...lines], "\n");
+};

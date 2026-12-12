@@ -3,6 +3,7 @@ import { Command } from "effect/cli";
 import { ciCommand } from "./ci-command.ts";
 import { claudeCommand } from "./claude-command.ts";
 import { cloudflareCommand } from "./cloudflare-command.ts";
+import { cloudflareGovernorCommand } from "./cloudflare-governor-command.ts";
 import { lintCommand } from "./lint-command.ts";
 import { pullRequestsCommand } from "./pull-requests-command.ts";
 import { spansCommand } from "./spans-command.ts";
@@ -16,6 +17,7 @@ export const cli = Command.make("work-metrics").pipe(
   Command.withSubcommands([
     pullRequestsCommand,
     cloudflareCommand,
+    cloudflareGovernorCommand,
     translationsCommand,
     lintCommand,
     claudeCommand,

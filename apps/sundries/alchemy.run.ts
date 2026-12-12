@@ -2,7 +2,7 @@ import { AnalyticsEngine, CloudflareEnvironment, Workers } from "@alchemy.run/cl
 import type { InferEnv } from "@alchemy.run/cloudflare";
 import { JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
 import { ownerMcpAccess } from "@masseater.dev/cloudflare-account/owner-access";
-import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
+import { sampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { Stack } from "alchemy";
 import { Effect } from "effect";
 
@@ -45,9 +45,12 @@ const worker = Effect.gen(function* worker() {
 
 export type WorkerEnv = InferEnv<typeof worker>;
 
+/** @hime5 sundries.alchemy.run.sampling */
+const SAMPLING = { traceSampleRate: 0.1, logSampleRate: 0.1 };
+
 export default Stack(
   APP_NAME,
-  tracedStackProps,
+  sampledStackProps(SAMPLING),
   Effect.gen(function* stack() {
     yield* worker;
     yield* requireAppPrefix;

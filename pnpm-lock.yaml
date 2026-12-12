@@ -3389,6 +3389,9 @@ importers:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=6856d59e904d488125f8d1d6b0c9bf5db8996b68d7756ed9f9994128ac0b1940)
     devDependencies:
+      '@r_masseater/workers-otel':
+        specifier: 'catalog:'
+        version: 0.8.0(24ee0d1fb3850c5607a0c0d6288c4710)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11

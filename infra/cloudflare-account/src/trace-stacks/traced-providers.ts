@@ -46,13 +46,19 @@ const tracedAt = (sampling: Sampling): ReturnType<typeof withWorkersTracing> =>
 /** @hime5 cloudflare-account.traced-providers.cloudflare-providers */
 const cloudflareProviders = tracedAt({})(providers());
 
+/** @hime5 cloudflare-account.traced-providers.state-observability */
+const STATE_OBSERVABILITY = {
+  enabled: true,
+  logs: { enabled: true, invocationLogs: false },
+};
+
 /**
  * @hime5 cloudflare-account.traced-providers.traced-stack-props
  * @internal
  */
 export const tracedStackProps = {
   providers: bucketObjectProvider.pipe(Layer.provideMerge(cloudflareProviders)),
-  state: state(),
+  state: state({ observability: STATE_OBSERVABILITY }),
 };
 
 /** @internal */
@@ -60,6 +66,6 @@ export const sampledStackProps = (sampling: Sampling): typeof tracedStackProps =
   const sampled = tracedAt(sampling)(providers());
   return {
     providers: bucketObjectProvider.pipe(Layer.provideMerge(sampled)),
-    state: state(),
+    state: state({ observability: STATE_OBSERVABILITY }),
   };
 };

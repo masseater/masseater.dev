@@ -37,14 +37,21 @@ const HOLON = { stack: "masseater-dev-holon", stage: "prod" } as const;
 const tracedProviders = withWorkersTracing({
   destinations: [TRACE_DESTINATION],
   traceSampleRate: 0.1,
+  logSampleRate: 0.1,
 })(providers());
+
+/** @hime5 repositories.alchemy.broker.state-observability */
+const STATE_OBSERVABILITY = {
+  enabled: true,
+  logs: { enabled: true, invocationLogs: false },
+};
 
 /** @hime5 repositories.alchemy.broker.broker */
 const broker: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
   CREDENTIAL_BROKER_AUDIENCE,
   {
     providers: tracedProviders,
-    state: state(),
+    state: state({ observability: STATE_OBSERVABILITY }),
   },
   Effect.gen(function* stack() {
     const { accountId } = yield* yield* CloudflareEnvironment;
