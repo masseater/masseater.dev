@@ -1,117 +1,214 @@
-import { Array as Arr, pipe } from "effect";
-import { expect, test } from "vite-plus/test";
+import { differs, oracleProperty, pass } from "@tanstack/oracles";
+import type { Observation, Verdict } from "@tanstack/oracles";
+import { Array as Arr, Number as Num, Order, String as Str, pipe } from "effect";
+import { array, constantFrom, integer, record } from "fast-check";
 
 import { aiGatewayMarkdown, summarizeAiGateway } from "./ai-gateway.ts";
+import type { AiGatewayRow } from "./ai-gateway.ts";
 
-/** @hime5 work-metrics.ai-gateway.test.req-a */
-const REQ_A = 80;
+/** @hime5 work-metrics.ai-gateway.test.runs */
+const RUNS = 100;
 
-/** @hime5 work-metrics.ai-gateway.test.cached-a */
-const CACHED_A = 20;
+/** @hime5 work-metrics.ai-gateway.test.zero */
+const ZERO = 0;
 
-/** @hime5 work-metrics.ai-gateway.test.cost-a */
-const COST_A = 1.5;
+/** @hime5 work-metrics.ai-gateway.test.one */
+const ONE = 1;
 
-/** @hime5 work-metrics.ai-gateway.test.req-b */
-const REQ_B = 20;
+/** @hime5 work-metrics.ai-gateway.test.cost-scale */
+const COST_SCALE = 100;
 
-/** @hime5 work-metrics.ai-gateway.test.cached-b */
-const CACHED_B = 10;
+/** @hime5 work-metrics.ai-gateway.test.percent-scale */
+const PERCENT_SCALE = 100;
 
-/** @hime5 work-metrics.ai-gateway.test.cost-b */
-const COST_B = 0.25;
+/** @hime5 work-metrics.ai-gateway.test.percent-digits */
+const PERCENT_DIGITS = 1;
 
-/** @hime5 work-metrics.ai-gateway.test.req-c */
-const REQ_C = 100;
+/** @hime5 work-metrics.ai-gateway.test.cost-digits */
+const COST_DIGITS = 4;
 
-/** @hime5 work-metrics.ai-gateway.test.cached-c */
-const CACHED_C = 50;
+/** @hime5 work-metrics.ai-gateway.test.max-rows */
+const MAX_ROWS = 10;
 
-/** @hime5 work-metrics.ai-gateway.test.cost-c */
-const COST_C = 2;
+/** @hime5 work-metrics.ai-gateway.test.max-requests */
+const MAX_REQUESTS = 500;
 
-/** @hime5 work-metrics.ai-gateway.test.expected-total-requests */
-const EXPECTED_TOTAL_REQUESTS = 200;
+/** @hime5 work-metrics.ai-gateway.test.max-cents */
+const MAX_CENTS = 500;
 
-/** @hime5 work-metrics.ai-gateway.test.expected-total-cached */
-const EXPECTED_TOTAL_CACHED = 80;
+/** @hime5 work-metrics.ai-gateway.test.fixed-seeds */
+const FIXED_SEEDS: readonly number[] = [ONE];
 
-/** @hime5 work-metrics.ai-gateway.test.expected-hit-rate */
-const EXPECTED_HIT_RATE = 40;
+/** @hime5 work-metrics.ai-gateway.test.authority */
+const AUTHORITY = "tools/work-metrics/AGENTS.md and repository#2281";
 
-/** @hime5 work-metrics.ai-gateway.test.expected-total-cost */
-const EXPECTED_TOTAL_COST = 3.75;
+/** @hime5 work-metrics.ai-gateway.test.row-spec */
+type RowSpec = Readonly<{
+  gateway: string;
+  model: string;
+  requests: number;
+  cachedRaw: number;
+  costCents: number;
+}>;
 
-/** @hime5 work-metrics.ai-gateway.test.precision */
-const PRECISION = 6;
+/** @hime5 work-metrics.ai-gateway.test.agg-entry */
+type AggEntry = Readonly<{ key: string; requests: number; costCents: number }>;
 
-test("aggregates AI Gateway requests, cache hit rate, and estimated cost per gateway and model", () => {
-  const report = summarizeAiGateway([
-    {
-      gateway: "gw-main",
-      model: "claude-sonnet",
-      requests: REQ_A,
-      cachedRequests: CACHED_A,
-      estimatedCostUsd: COST_A,
-    },
-    {
-      gateway: "gw-main",
-      model: "gemini-flash",
-      requests: REQ_B,
-      cachedRequests: CACHED_B,
-      estimatedCostUsd: COST_B,
-    },
-    {
-      gateway: "gw-batch",
-      model: "claude-sonnet",
-      requests: REQ_C,
-      cachedRequests: CACHED_C,
-      estimatedCostUsd: COST_C,
-    },
-  ]);
-  const gateways = pipe(
-    report.byGateway,
-    Arr.map((bucket) => bucket.key),
-  );
-  const models = pipe(
-    report.byModel,
-    Arr.map((bucket) => bucket.key),
-  );
+/** @hime5 work-metrics.ai-gateway.test.expected */
+type ExpectedAiGateway = Readonly<{
+  totalRequests: number;
+  totalCachedRequests: number;
+  hitRateFixed: string;
+  costFixed: string;
+  gateways: readonly string[];
+  models: readonly string[];
+  markdownHasRequestsLine: boolean;
+  markdownHasCostLine: boolean;
+}>;
 
-  expect(report.totalRequests).toBe(EXPECTED_TOTAL_REQUESTS);
-  expect(report.totalCachedRequests).toBe(EXPECTED_TOTAL_CACHED);
-  expect(report.cacheHitRatePercent).toBeCloseTo(EXPECTED_HIT_RATE, PRECISION);
-  expect(report.totalEstimatedCostUsd).toBeCloseTo(EXPECTED_TOTAL_COST, PRECISION);
-  expect(gateways).toStrictEqual(["gw-batch", "gw-main"]);
-  expect(models).toStrictEqual(["claude-sonnet", "gemini-flash"]);
+const toRow = (spec: RowSpec): AiGatewayRow => ({
+  gateway: spec.gateway,
+  model: spec.model,
+  requests: spec.requests,
+  cachedRequests: Math.min(spec.cachedRaw, spec.requests),
+  estimatedCostUsd: spec.costCents / COST_SCALE,
 });
 
-test("formats AI Gateway markdown summary with fixed decimal precision", () => {
-  const report = summarizeAiGateway([
-    {
-      gateway: "gw-main",
-      model: "claude-sonnet",
-      requests: REQ_A,
-      cachedRequests: CACHED_A,
-      estimatedCostUsd: COST_A,
-    },
-    {
-      gateway: "gw-main",
-      model: "gemini-flash",
-      requests: REQ_B,
-      cachedRequests: CACHED_B,
-      estimatedCostUsd: COST_B,
-    },
-    {
-      gateway: "gw-batch",
-      model: "claude-sonnet",
-      requests: REQ_C,
-      cachedRequests: CACHED_C,
-      estimatedCostUsd: COST_C,
-    },
-  ]);
-  const markdown = aiGatewayMarkdown(report);
+const labelOf = (raw: string): string => {
+  if (raw === "") {
+    return "(none)";
+  }
+  return raw;
+};
 
-  expect(markdown).toContain("Requests: 200 (cached: 80, hit rate: 40.0%)");
-  expect(markdown).toContain("Estimated cost: $3.7500");
+const byCostDesc = Order.flip(Order.mapInput(Num.Order, (entry: AggEntry) => entry.costCents));
+const byReqDesc = Order.flip(Order.mapInput(Num.Order, (entry: AggEntry) => entry.requests));
+const byKeyAsc = Order.mapInput(Str.Order, (entry: AggEntry) => entry.key);
+const byAggOrder: Order.Order<AggEntry> = Order.combine(
+  byCostDesc,
+  Order.combine(byReqDesc, byKeyAsc),
+);
+
+const rankKeys = (
+  specs: readonly RowSpec[],
+  pick: (spec: RowSpec) => string,
+): readonly string[] => {
+  const sums = new Map<string, { requests: number; costCents: number }>();
+  for (const spec of specs) {
+    const key = labelOf(pick(spec));
+    const entry = sums.getOrInsertComputed(key, () => ({ requests: ZERO, costCents: ZERO }));
+    entry.requests += spec.requests;
+    entry.costCents += spec.costCents;
+  }
+  const entries = Arr.map([...sums.entries()], ([key, value]): AggEntry => ({
+    key,
+    requests: value.requests,
+    costCents: value.costCents,
+  }));
+  return pipe(
+    Arr.sort(entries, byAggOrder),
+    Arr.map((entry) => entry.key),
+  );
+};
+
+const computeHitRate = (requests: number, cached: number): number => {
+  if (requests > ZERO) {
+    return (cached / requests) * PERCENT_SCALE;
+  }
+  return ZERO;
+};
+
+const modelAiGateway = (specs: readonly RowSpec[]): ExpectedAiGateway => {
+  let totalRequests = ZERO;
+  let totalCachedRequests = ZERO;
+  let totalCostCents = ZERO;
+  for (const spec of specs) {
+    totalRequests += spec.requests;
+    totalCachedRequests += Math.min(spec.cachedRaw, spec.requests);
+    totalCostCents += spec.costCents;
+  }
+  const hitRate = computeHitRate(totalRequests, totalCachedRequests);
+  const totalCostUsd = totalCostCents / COST_SCALE;
+  return {
+    totalRequests,
+    totalCachedRequests,
+    hitRateFixed: hitRate.toFixed(PERCENT_DIGITS),
+    costFixed: totalCostUsd.toFixed(COST_DIGITS),
+    gateways: rankKeys(specs, (spec) => spec.gateway),
+    models: rankKeys(specs, (spec) => spec.model),
+    markdownHasRequestsLine: true,
+    markdownHasCostLine: true,
+  };
+};
+
+const observedAt = (observations: readonly Observation[], checkpoint: string): unknown => {
+  for (const entry of observations) {
+    if (entry.checkpoint === checkpoint) {
+      return entry.value;
+    }
+  }
+  return { missingCheckpoint: checkpoint };
+};
+
+const checkResult = (
+  observations: readonly Observation[],
+  law: string,
+  expected: unknown,
+): Verdict => differs("result", law, observedAt(observations, "result"), expected) ?? pass;
+
+/** @hime5 work-metrics.ai-gateway.test.row-spec-arb */
+const rowSpecArb = record({
+  gateway: constantFrom("gw-main", "gw-batch", ""),
+  model: constantFrom("claude-sonnet", "gemini-flash", ""),
+  requests: integer({ min: ZERO, max: MAX_REQUESTS }),
+  cachedRaw: integer({ min: ZERO, max: MAX_REQUESTS }),
+  costCents: integer({ min: ZERO, max: MAX_CENTS }),
+});
+
+oracleProperty({
+  id: "work-metrics.ai-gateway.aggregation-ordering-and-markdown",
+  owns: [
+    "src/measure-cloudflare-usage/ai-gateway.ts#summarizeAiGateway",
+    "src/measure-cloudflare-usage/ai-gateway.ts#aiGatewayMarkdown",
+  ],
+  law: {
+    statement:
+      "summarizeAiGateway sums requests, cached requests, and estimated cost, computes cache hit rate (0 when requests = 0), ranks gateway and model buckets by descending cost then descending requests then ascending key with empty labels normalized to (none), and aiGatewayMarkdown formats fixed-precision summary lines.",
+    authority: AUTHORITY,
+    limits:
+      "Evaluated over generated AI Gateway rows with integer request counts and cent-exact estimated costs.",
+  },
+  histories: {
+    arbitrary: array(rowSpecArb, { minLength: ZERO, maxLength: MAX_ROWS }),
+    runs: RUNS,
+    fixedSeeds: FIXED_SEEDS,
+  },
+  model: (specs) => modelAiGateway(specs),
+  driver: (specs, observe) => {
+    const rows = pipe(specs, Arr.map(toRow));
+    const report = summarizeAiGateway(rows);
+    const markdown = aiGatewayMarkdown(report);
+    const hitRateFixed = report.cacheHitRatePercent.toFixed(PERCENT_DIGITS);
+    const costFixed = report.totalEstimatedCostUsd.toFixed(COST_DIGITS);
+    const reqLine = `Requests: ${String(report.totalRequests)} (cached: ${String(report.totalCachedRequests)}, hit rate: ${hitRateFixed}%)`;
+    const costLine = `Estimated cost: $${costFixed}`;
+    observe("result", {
+      totalRequests: report.totalRequests,
+      totalCachedRequests: report.totalCachedRequests,
+      hitRateFixed,
+      costFixed,
+      gateways: pipe(
+        report.byGateway,
+        Arr.map((bucket) => bucket.key),
+      ),
+      models: pipe(
+        report.byModel,
+        Arr.map((bucket) => bucket.key),
+      ),
+      markdownHasRequestsLine: pipe(markdown, Str.includes(reqLine)),
+      markdownHasCostLine: pipe(markdown, Str.includes(costLine)),
+    });
+  },
+  check: (_specs, observations, expected) =>
+    checkResult(observations, "AI Gateway totals, ranking, and markdown formatting", expected),
 });

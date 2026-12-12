@@ -1,4 +1,4 @@
-import { D1, R2, Workers } from "@alchemy.run/cloudflare";
+import { AnalyticsEngine, D1, R2, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
 import { sampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { RemovalPolicy, Stack } from "alchemy";
@@ -12,6 +12,9 @@ const ORPHAN_GRACE_DAYS = 1;
 
 /** @hime5 task-cache.alchemy.run.sweep-cron */
 const SWEEP_CRON = "*/30 * * * *";
+
+/** @hime5 task-cache.alchemy.run.request-metrics-dataset */
+const REQUEST_METRICS_DATASET = "masseater_dev_task_cache_request_metrics";
 
 /** @hime5 task-cache.alchemy.run.limiter */
 const LIMITER = Workers.RateLimit("LIMITER", {
@@ -36,6 +39,9 @@ const worker = Effect.gen(function* worker() {
       },
     ],
   }).pipe(RemovalPolicy.protect());
+  const REQUEST_METRICS = yield* AnalyticsEngine.Dataset("RequestMetrics", {
+    dataset: REQUEST_METRICS_DATASET,
+  });
   return yield* Workers.Worker("Cache", {
     limits: { cpuMs: 1000 },
     name: `${PREFIX}worker`,
@@ -44,7 +50,7 @@ const worker = Effect.gen(function* worker() {
     domain: CACHE_HOST,
     workersDev: false,
     crons: [SWEEP_CRON],
-    env: { DB, BUCKET, LIMITER },
+    env: { DB, BUCKET, LIMITER, REQUEST_METRICS },
   });
 });
 

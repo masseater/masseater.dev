@@ -1,35 +1,128 @@
-import { expect, it } from "vite-plus/test";
+import { differs, oracleProperty, pass } from "@tanstack/oracles";
+import type { Observation, Verdict } from "@tanstack/oracles";
+import { Array as Arr, Option, pipe } from "effect";
+import { array, constantFrom, integer, record } from "fast-check";
 
 import { pairsOf } from "./pairs.ts";
+import type { Commit, Pair } from "./pairs.ts";
 
-it("PLaMo の生の訳と、その次の手直しのコミットを組にする", () => {
-  expect(
-    pairsOf([
-      { sha: "en", subject: "docs(blog): 英語の原文を書く", merge: false },
-      { sha: "raw", subject: "docs(blog): PLaMo で訳した日本語に置き換える", merge: false },
-      { sha: "main", subject: "Merge branch 'main' into x", merge: true },
-      { sha: "fix", subject: "docs(blog): PLaMo の訳の誤訳を直す", merge: false },
-    ]),
-  ).toStrictEqual([{ raw: "raw", fix: "fix" }]);
+/** @hime5 work-metrics.pairs.test.runs */
+const RUNS = 100;
+
+/** @hime5 work-metrics.pairs.test.one */
+const ONE = 1;
+
+/** @hime5 work-metrics.pairs.test.zero */
+const ZERO = 0;
+
+/** @hime5 work-metrics.pairs.test.max-commits */
+const MAX_COMMITS = 12;
+
+/** @hime5 work-metrics.pairs.test.fixed-seeds */
+const FIXED_SEEDS: readonly number[] = [ONE];
+
+/** @hime5 work-metrics.pairs.test.authority */
+const AUTHORITY = "tools/work-metrics/AGENTS.md and repository#2281";
+
+/** @hime5 work-metrics.pairs.test.commit-kind */
+type CommitKind = "raw" | "fix-ja" | "fix-en" | "merge" | "other";
+
+/** @hime5 work-metrics.pairs.test.commit-spec */
+type CommitSpec = Readonly<{ kind: CommitKind; id: number }>;
+
+/** @hime5 work-metrics.pairs.test.indexed-spec */
+type IndexedSpec = Readonly<{ index: number; spec: CommitSpec }>;
+
+/** @hime5 work-metrics.pairs.test.subjects */
+const SUBJECTS: Readonly<Record<CommitKind, string>> = {
+  raw: "docs(blog): PLaMo で訳した日本語に置き換える",
+  "fix-ja": "docs(blog): PLaMo の訳の誤訳を直す",
+  "fix-en": "docs(blog): Fix awkward PLaMo wording",
+  merge: "Merge branch 'main' into feature",
+  other: "docs(blog): 記事一覧を更新する",
+};
+
+const shaFor = (index: number, id: number): string => `sha_${String(index)}_${String(id)}`;
+
+const toCommit = (spec: CommitSpec, index: number): Commit => ({
+  sha: shaFor(index, spec.id),
+  subject: SUBJECTS[spec.kind],
+  merge: spec.kind === "merge",
 });
 
-it("手直しのコミットが無い訳は数えない", () => {
-  expect(
-    pairsOf([
-      {
-        sha: "raw",
-        subject: "docs: 2 本の記事を PLaMo で訳した出力をそのまま入れる",
-        merge: false,
-      },
-    ]),
-  ).toStrictEqual([]);
+const isFixKind = (kind: CommitKind): boolean => kind === "fix-ja" || kind === "fix-en";
+
+const pairFromAdjacent = (current: IndexedSpec, next: IndexedSpec): Option.Option<Pair> => {
+  if (current.spec.kind === "raw" && isFixKind(next.spec.kind)) {
+    return Option.some({
+      raw: shaFor(current.index, current.spec.id),
+      fix: shaFor(next.index, next.spec.id),
+    });
+  }
+  return Option.none();
+};
+
+const modelPairs = (specs: readonly CommitSpec[]): readonly Pair[] => {
+  const nonMerges = pipe(
+    specs,
+    Arr.map((spec, index): IndexedSpec => ({ index, spec })),
+    Arr.filter((entry) => entry.spec.kind !== "merge"),
+  );
+  const pairs: Pair[] = [];
+  for (let pos = ZERO; pos + ONE < nonMerges.length; pos += ONE) {
+    const current = Arr.get(nonMerges, pos);
+    const next = Arr.get(nonMerges, pos + ONE);
+    if (Option.isSome(current) && Option.isSome(next)) {
+      const matched = pairFromAdjacent(current.value, next.value);
+      if (Option.isSome(matched)) {
+        pairs.push(matched.value);
+      }
+    }
+  }
+  return pairs;
+};
+
+const observedAt = (observations: readonly Observation[], checkpoint: string): unknown => {
+  for (const entry of observations) {
+    if (entry.checkpoint === checkpoint) {
+      return entry.value;
+    }
+  }
+  return { missingCheckpoint: checkpoint };
+};
+
+const checkResult = (
+  observations: readonly Observation[],
+  law: string,
+  expected: unknown,
+): Verdict => differs("result", law, observedAt(observations, "result"), expected) ?? pass;
+
+/** @hime5 work-metrics.pairs.test.commit-spec-arb */
+const commitSpecArb = record({
+  kind: constantFrom<CommitKind>("raw", "fix-ja", "fix-en", "merge", "other"),
+  id: integer({ min: ZERO, max: MAX_COMMITS }),
 });
 
-it("訳の次のコミットが手直しでなければ数えない", () => {
-  expect(
-    pairsOf([
-      { sha: "raw", subject: "docs: PLaMo で訳した日本語に置き換える", merge: false },
-      { sha: "grow", subject: "docs: 記事を約 230 件の一覧に広げる", merge: false },
-    ]),
-  ).toStrictEqual([]);
+oracleProperty({
+  id: "work-metrics.pairs.raw-and-next-fix",
+  owns: ["src/count-translation-fixes/pairs.ts#pairsOf"],
+  law: {
+    statement:
+      "pairsOf pairs each non-fix PLaMo translation commit with the immediately following non-merge commit whenever that follower is a Japanese or English fix commit, skipping merge commits and ignoring unpaired or non-fix followers.",
+    authority: AUTHORITY,
+    limits:
+      "Evaluated over generated commit histories containing raw PLaMo commits, Japanese/English fix commits, merge commits, and unrelated commits.",
+  },
+  histories: {
+    arbitrary: array(commitSpecArb, { minLength: ZERO, maxLength: MAX_COMMITS }),
+    runs: RUNS,
+    fixedSeeds: FIXED_SEEDS,
+  },
+  model: (specs) => modelPairs(specs),
+  driver: (specs, observe) => {
+    const commits = pipe(specs, Arr.map(toCommit));
+    observe("result", pairsOf(commits));
+  },
+  check: (_specs, observations, expected) =>
+    checkResult(observations, "raw PLaMo to next non-merge fix pairing", expected),
 });

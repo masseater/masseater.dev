@@ -1,4 +1,3 @@
-export { TRACE_DESTINATION } from "./trace-destination.ts";
 export {
   JAPAN_BUCKET_HINT,
   JAPAN_DATABASE_HINT,

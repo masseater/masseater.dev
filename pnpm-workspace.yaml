@@ -61,11 +61,11 @@ catalog:
   "@r_masseater/intent-book": 0.10.0
   "@r_masseater/node-repo": 0.8.0
   "@r_masseater/react-ui": 0.4.1
-  "@r_masseater/workers-otel": 0.8.0
+  "@r_masseater/workers-otel": 0.9.0
   "@r_masseater/injection-bisect": 0.8.0
   "@r_masseater/web-vitals-flow": 0.6.0
-  "@r_masseater/workers-tracing": 0.13.0
-  "@r_masseater/msch": 0.168.0
+  "@r_masseater/workers-tracing": 0.14.0
+  "@r_masseater/msch": 0.170.2
   "@r_masseater/fumx": 0.8.0
   srvx: 1.0.8
   publint: 0.3.25
@@ -193,6 +193,8 @@ catalog:
   "@soundtouchjs/core": 2.1.1
   spessasynth_core: 4.4.15
   idb-keyval: 6.3.0
+  "@tanstack/oracles": 0.0.6
+  fast-check: 4.11.0
 catalogs:
   stack:
     "@distilled.cloud/cloudflare": 1.0.0-rc.23
@@ -227,6 +229,8 @@ overrides:
   ws@<8.22.1: ^8.22.1 # exit: unused
 permissions:
   "@masseater.dev/plover":
+    skills: true
+  "@tanstack/oracles":
     skills: true
   "@r_masseater/agent-effect-plugins":
     skills: true
@@ -327,6 +331,7 @@ minimumReleaseAgeExclude:
   - "@fallow-cli/win32-x64-msvc@3.54.0"
   - fallow-type-aware@3.54.0
   - fallow@3.54.0
+  - "@tanstack/oracles@0.0.6"
 
 cargo:
   enabled: true
