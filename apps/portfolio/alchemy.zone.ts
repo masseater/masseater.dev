@@ -55,10 +55,19 @@ const NO_MAIL_TEXTS = {
 /** @hime5 portfolio.alchemy.zone.null-mx */
 const NULL_MX = { name: "@", type: "MX", content: ".", priority: 0 } as const;
 
+/** @hime5 portfolio.alchemy.zone.state-observability */
+const STATE_OBSERVABILITY = {
+  enabled: true,
+  logs: { enabled: true, invocationLogs: false },
+};
+
 /** @hime5 portfolio.alchemy.zone.stack */
 const stack: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
   `${PREFIX}zone`,
-  { providers: Layer.provideMerge(spendLimitProvider, providers()), state: state() },
+  {
+    providers: Layer.provideMerge(spendLimitProvider, providers()),
+    state: state({ observability: STATE_OBSERVABILITY }),
+  },
   Effect.gen(function* zone() {
     yield* zoneResources(APP_NAME);
     const owned = yield* Zone.Zone("Zone", { name: DOMAIN }).pipe(adopt(true));

@@ -247,10 +247,16 @@ const mcpPortal = gen(function* mcpPortal() {
 /** @hime5 mcp-portal.alchemy.portal.stack-providers */
 const stackProviders = mcpPortalProviders.pipe(provideMerge(providers()));
 
+/** @hime5 mcp-portal.alchemy.portal.state-observability */
+const STATE_OBSERVABILITY = {
+  enabled: true,
+  logs: { enabled: true, invocationLogs: false },
+};
+
 /** @hime5 mcp-portal.alchemy.portal.stack */
 const stack: Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = defineStack(
   "mcp-portal",
-  { providers: stackProviders, state: state() },
+  { providers: stackProviders, state: state({ observability: STATE_OBSERVABILITY }) },
   mcpPortal,
 );
 

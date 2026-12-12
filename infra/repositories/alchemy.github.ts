@@ -163,12 +163,18 @@ const PLAN: Plan = {
   profiles: PUBLIC_PROFILES,
 };
 
+/** @hime5 repositories.alchemy.github.state-observability */
+const STATE_OBSERVABILITY = {
+  enabled: true,
+  logs: { enabled: true, invocationLogs: false },
+};
+
 /** @hime5 repositories.alchemy.github.github */
 const github: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
   "masseater-dev-github",
   {
     providers: Layer.mergeAll(cloudflareProviders(), gitHubProviders(), settingsProvider),
-    state: state(),
+    state: state({ observability: STATE_OBSERVABILITY }),
   },
   Effect.gen(function* stack() {
     yield* unarchive(UNARCHIVES);

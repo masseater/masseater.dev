@@ -1,7 +1,7 @@
 import { Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
 import { JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
-import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
+import { sampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { website } from "@masseater.dev/plover/stack";
 import { Stack } from "alchemy";
 import { Effect } from "effect";
@@ -36,9 +36,12 @@ const web = Effect.gen(function* web() {
 
 export type WebEnv = InferEnv<typeof web>;
 
+/** @hime5 watashi-mcp.alchemy.run.sampling */
+const SAMPLING = { traceSampleRate: 0.05, logSampleRate: 0.1 };
+
 export default Stack(
   APP_NAME,
-  tracedStackProps,
+  sampledStackProps(SAMPLING),
   Effect.gen(function* stack() {
     const site = yield* web;
     yield* requireAppPrefix;

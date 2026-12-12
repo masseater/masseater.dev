@@ -11,12 +11,18 @@ import { agentTrust, tailscaleProviders } from "./src/trust-tailscale/index.ts";
 /** @hime5 repositories.alchemy.tailnet.tailnet-providers */
 const tailnetProviders = Layer.provideMerge(tailscaleProviders, providers());
 
+/** @hime5 repositories.alchemy.tailnet.state-observability */
+const STATE_OBSERVABILITY = {
+  enabled: true,
+  logs: { enabled: true, invocationLogs: false },
+};
+
 /** @hime5 repositories.alchemy.tailnet.tailnet */
 const tailnet: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
   TAILNET_STACK,
   {
     providers: tailnetProviders,
-    state: state(),
+    state: state({ observability: STATE_OBSERVABILITY }),
   },
   agentTrust.pipe(
     Effect.map(

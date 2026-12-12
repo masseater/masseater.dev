@@ -39,6 +39,12 @@ const worker = Effect.gen(function* worker() {
     logpush: true,
     domain: TELEMETRY_HOST,
     workersDev: false,
+    observability: {
+      enabled: true,
+      logs: { enabled: true, invocationLogs: false, persist: true },
+      traces: { enabled: false },
+      issues: { enabled: true },
+    },
     env: { BUCKET, LIMITER, OTLP_LIMITER },
   });
 });
