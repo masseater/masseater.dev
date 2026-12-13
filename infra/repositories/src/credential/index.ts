@@ -1,9 +1,11 @@
 export {
+  AGENT_PERMISSIONS,
   MASSEATER_DEV_GITHUB_GRANT,
   WORKFLOW_GITHUB_GRANTS,
   grantBindings,
   EXPOSURE_GRANT_KEY,
   HUB_SECRETS,
+  GITHUB_APP_PERMISSIONS,
   PERMISSION_LEVELS,
 } from "./credential-grants.ts";
 export type { GitHubGrant, HubSecretName, PermissionLevel } from "./credential-grants.ts";

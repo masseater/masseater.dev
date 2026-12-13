@@ -127,16 +127,42 @@ export type PermissionLevel = (typeof PERMISSION_LEVELS)[number];
 
 /** @hime5 repositories.credential-grants.github-app-permissions */
 export const GITHUB_APP_PERMISSIONS = {
-  actions: "read",
-  administration: "write",
-  secrets: "write",
+  actions: "write",
   actions_variables: "write",
-  environments: "write",
+  administration: "write",
+  checks: "write",
   contents: "write",
-  pull_requests: "write",
-  workflows: "write",
+  deployments: "write",
+  discussions: "write",
+  environments: "write",
+  issues: "write",
   metadata: "read",
+  pages: "write",
+  pull_requests: "write",
+  secrets: "write",
+  statuses: "write",
+  workflows: "write",
 } as const satisfies Readonly<Record<string, PermissionLevel>>;
+
+/** @hime5 repositories.credential-grants.agent-permissions */
+export const AGENT_PERMISSIONS = {
+  read: {
+    actions: "read",
+    actions_variables: "read",
+    administration: "read",
+    checks: "read",
+    contents: "read",
+    deployments: "read",
+    discussions: "read",
+    environments: "read",
+    issues: "read",
+    metadata: "read",
+    pages: "read",
+    pull_requests: "read",
+    statuses: "read",
+  },
+  write: GITHUB_APP_PERMISSIONS,
+} as const satisfies Readonly<Record<PermissionLevel, Readonly<Record<string, PermissionLevel>>>>;
 
 /** @hime5 repositories.credential-grants.git-hub-grant */
 export type GitHubGrant = Readonly<{

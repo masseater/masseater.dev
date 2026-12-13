@@ -1,16 +1,11 @@
-import { Option, Schema } from "effect";
+import type { AppPermissions } from "@distilled.cloud/github/apps";
+import { Array as Arr, Option, Record as Rec, Schema, pipe } from "effect";
 
 import { PERMISSION_LEVELS } from "#/credential/index.ts";
 import type { PermissionLevel } from "#/credential/index.ts";
 
 /** @hime5 repositories.agent-token.agent-mode */
 export type AgentMode = PermissionLevel;
-
-/** @hime5 repositories.agent-token.agent-permissions */
-export const AGENT_PERMISSIONS = {
-  read: { contents: "read", pull_requests: "read", metadata: "read" },
-  write: { contents: "write", pull_requests: "write", metadata: "read" },
-} as const satisfies Readonly<Record<AgentMode, Readonly<Record<string, AgentMode>>>>;
 
 /** @hime5 repositories.agent-token.repository-name */
 const REPOSITORY_NAME = /^[\w.-]+$/u;
@@ -51,3 +46,36 @@ export const failureMessage = (failure: unknown): string =>
     onNone: () => String(failure),
     onSome: ({ message }) => message,
   });
+
+/** @hime5 repositories.agent-token.ungranted */
+const UNGRANTED =
+  "the GitHub App installation does not grant these permissions yet; the owner adds them in the App settings and accepts them on the installation";
+
+/** @hime5 repositories.agent-token.granted-permissions */
+const GrantedPermissions = Schema.Record(Schema.String, Schema.String);
+
+const covers = (
+  granted: Readonly<Record<string, string>>,
+  [name, level]: readonly [string, string],
+): boolean =>
+  pipe(
+    Rec.get(granted, name),
+    Option.exists((allowed) => allowed === "write" || allowed === level),
+  );
+
+export const ungrantedToken = (
+  requested: Readonly<Record<string, string>>,
+  permissions: AppPermissions,
+): Option.Option<AgentToken> => {
+  const granted = Option.getOrElse(
+    Schema.decodeUnknownOption(GrantedPermissions)(permissions),
+    () => ({}),
+  );
+  return pipe(
+    Rec.toEntries(requested),
+    Arr.filter((entry) => !covers(granted, entry)),
+    Arr.map(([name, level]) => `${name}:${level}`),
+    Option.liftPredicate(Arr.isReadonlyArrayNonEmpty),
+    Option.map((missing) => failedToken(`${UNGRANTED}: ${Arr.join(missing, ", ")}`)),
+  );
+};

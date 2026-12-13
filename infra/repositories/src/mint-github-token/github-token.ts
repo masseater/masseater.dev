@@ -11,6 +11,7 @@ import { DateTime, Effect, Layer, Logger, Option, Schema, pipe } from "effect";
 import { layer as fetchHttpClient } from "effect/http/FetchHttpClient";
 
 import {
+  AGENT_PERMISSIONS,
   MASSEATER_DEV_GITHUB_GRANT,
   gitHubAppCredentials,
   readApp,
@@ -25,11 +26,11 @@ import type {
 import { plainSecret } from "#/plain-secret.ts";
 
 import {
-  AGENT_PERMISSIONS,
   AgentRequest,
   INVALID_REQUEST,
   failedToken,
   failureMessage,
+  ungrantedToken,
 } from "./agent-token.ts";
 import type { AgentToken, AgentTokenRequest } from "./agent-token.ts";
 import { installationCredentials, isSourceRepository } from "./installation-repository.ts";
@@ -189,6 +190,10 @@ const agentToken = (
     const installation = yield* installationOf(env);
     if (Option.isNone(installation)) {
       return failedToken(NOT_INSTALLED);
+    }
+    const ungranted = ungrantedToken(AGENT_PERMISSIONS[mode], installation.value.permissions);
+    if (Option.isSome(ungranted)) {
+      return ungranted.value;
     }
     const minted = yield* createInstallationAccessToken({
       installation_id: installation.value.id,
