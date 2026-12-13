@@ -3,6 +3,7 @@ import { Array as Arr, Option, Record as Rec, Schema, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
 import {
+  AGENT_PERMISSIONS,
   GITHUB_APP_PERMISSIONS,
   WORKFLOW_GITHUB_GRANTS,
   grantBindings,
@@ -112,6 +113,10 @@ test("every GitHub grant stays within the permissions the GitHub App asks for", 
       ...Rec.values(github),
       ...pipe(
         Rec.values(workflows),
+        Arr.map((permissions) => ({ permissions })),
+      ),
+      ...pipe(
+        Rec.values(AGENT_PERMISSIONS),
         Arr.map((permissions) => ({ permissions })),
       ),
     ],

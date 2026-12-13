@@ -1,4 +1,4 @@
-import { Array as Arr, Effect, MutableRef, Record as Rec, Schema, pipe } from "effect";
+import { Array as Arr, Effect, MutableRef, Option, Record as Rec, Schema, pipe } from "effect";
 import { Base64, Hex } from "effect/encoding";
 import { http } from "msw/http";
 import { setupServer } from "msw/node";
@@ -6,6 +6,7 @@ import { afterAll, afterEach, beforeAll, expect, test } from "vite-plus/test";
 
 import { memoryStore } from "#/api/index.test.support.ts";
 import { writeSealed } from "#/api/index.ts";
+import { AGENT_PERMISSIONS, GITHUB_APP_PERMISSIONS } from "#/credential/index.ts";
 
 import type { AgentToken } from "./agent-token.ts";
 import { mintAgentToken } from "./github-token.ts";
@@ -37,8 +38,11 @@ const KEY_BITS = 2048;
 /** @hime5 repositories.mint-github-token.github-token.agent.test.both-modes */
 const BOTH_MODES = 2;
 
-/** @hime5 repositories.mint-github-token.github-token.agent.test.allowed-permissions */
-const ALLOWED_PERMISSIONS = ["contents", "pull_requests", "metadata"];
+/** @hime5 repositories.mint-github-token.github-token.agent.test.app-permissions */
+const APP_PERMISSIONS: Readonly<Record<string, string>> = GITHUB_APP_PERMISSIONS;
+
+/** @hime5 repositories.mint-github-token.github-token.agent.test.write-only-permissions */
+const WRITE_ONLY_PERMISSIONS = ["workflows"];
 
 /** @hime5 repositories.mint-github-token.github-token.agent.test.network */
 const network = setupServer();
@@ -144,7 +148,7 @@ const mint = (request: unknown): Effect.Effect<AgentToken> =>
     Effect.flatMap((env) => Effect.promise(() => mintAgentToken({ env, request }))),
   );
 
-test("write はその 1 リポジトリだけに contents と pull_requests の書き込みを付けたトークンを返す", () =>
+test("write はその 1 リポジトリだけに GitHub App の全権限を付けたトークンを返す", () =>
   Effect.runPromise(
     Effect.gen(function* write() {
       const seen = answering(issuedToken);
@@ -158,15 +162,12 @@ test("write はその 1 リポジトリだけに contents と pull_requests の�
         expiresAt: EXPIRES_AT,
       });
       expect(MutableRef.get(seen)).toStrictEqual([
-        {
-          permissions: { contents: "write", pull_requests: "write", metadata: "read" },
-          repositories: ["masseater.dev"],
-        },
+        { permissions: APP_PERMISSIONS, repositories: ["masseater.dev"] },
       ]);
     }),
   ));
 
-test("read は 3 つの権限をすべて読み取りにする", () =>
+test("read は読み取りのある権限をすべて読み取りで求め、書き込み専用の権限は求めない", () =>
   Effect.runPromise(
     Effect.gen(function* read() {
       const seen = answering(issuedToken);
@@ -174,24 +175,36 @@ test("read は 3 つの権限をすべて読み取りにする", () =>
 
       expect(token.status).toBe("ok");
       expect(MutableRef.get(seen)).toStrictEqual([
-        {
-          permissions: { contents: "read", pull_requests: "read", metadata: "read" },
-          repositories: ["masseater.dev"],
-        },
+        { permissions: AGENT_PERMISSIONS.read, repositories: ["masseater.dev"] },
       ]);
+      expect(
+        pipe(
+          MutableRef.get(seen),
+          Arr.flatMap(({ permissions }) => Rec.toEntries(permissions)),
+          Arr.filter(
+            ([name, level]) => level !== "read" || Arr.contains(WRITE_ONLY_PERMISSIONS, name),
+          ),
+        ),
+      ).toStrictEqual([]);
     }),
   ));
 
-test("どちらのモードでも contents、pull_requests、metadata 以外の権限を求めない", () =>
+test("どちらのモードでも GitHub App が持つ権限より広くは求めない", () =>
   Effect.runPromise(
-    Effect.gen(function* onlyThree() {
+    Effect.gen(function* withinApp() {
       const seen = answering(issuedToken);
       yield* mint({ repository: "masseater.dev", mode: "read" });
       yield* mint({ repository: "masseater.dev", mode: "write" });
       const extra = pipe(
         MutableRef.get(seen),
-        Arr.flatMap(({ permissions }) => Rec.keys(permissions)),
-        Arr.filter((name) => !Arr.contains(ALLOWED_PERMISSIONS, name)),
+        Arr.flatMap(({ permissions }) => Rec.toEntries(permissions)),
+        Arr.filter(
+          ([name, level]) =>
+            !pipe(
+              Rec.get(APP_PERMISSIONS, name),
+              Option.exists((allowed) => allowed === "write" || allowed === level),
+            ),
+        ),
       );
 
       expect(MutableRef.get(seen)).toHaveLength(BOTH_MODES);

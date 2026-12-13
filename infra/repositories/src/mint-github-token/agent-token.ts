@@ -6,12 +6,6 @@ import type { PermissionLevel } from "#/credential/index.ts";
 /** @hime5 repositories.agent-token.agent-mode */
 export type AgentMode = PermissionLevel;
 
-/** @hime5 repositories.agent-token.agent-permissions */
-export const AGENT_PERMISSIONS = {
-  read: { contents: "read", pull_requests: "read", metadata: "read" },
-  write: { contents: "write", pull_requests: "write", metadata: "read" },
-} as const satisfies Readonly<Record<AgentMode, Readonly<Record<string, AgentMode>>>>;
-
 /** @hime5 repositories.agent-token.repository-name */
 const REPOSITORY_NAME = /^[\w.-]+$/u;
 

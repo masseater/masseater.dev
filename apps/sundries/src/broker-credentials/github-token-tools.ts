@@ -21,7 +21,7 @@ const REPOSITORY_NAME = /^[\w.-]+$/u;
 
 /** @hime5 sundries.github-token-tools.description */
 const DESCRIPTION =
-  "Return a GitHub token that lasts one hour and reaches only one of the owner's repositories, to clone, push a branch and open a pull request.";
+  "Return a GitHub token that lasts one hour and reaches only one of the owner's repositories, with the owner's own access to it: code, pull requests, issues, discussions, Actions and their secrets and variables, checks, statuses, deployments, environments, Pages and the repository settings.";
 
 /** @hime5 sundries.broker-credentials.github-token-tools.git-hub-token-input */
 const GitHubTokenInput = Schema.Struct({
@@ -30,7 +30,8 @@ const GitHubTokenInput = Schema.Struct({
       'Repository name without the owner, such as "masseater.dev". Clone with https://x-access-token:<token>@github.com/masseater/<repository>.git and call again after expiresAt',
   }),
   mode: Schema.optionalKey(Schema.Literals(MODES)).annotate({
-    description: "read: clone and read pull requests. write (default): also push and open them",
+    description:
+      "read: read everything above except secrets. write (default): also change all of it, including workflow files and secrets",
   }),
 });
 

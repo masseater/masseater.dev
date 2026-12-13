@@ -11,6 +11,7 @@ import { DateTime, Effect, Layer, Logger, Option, Schema, pipe } from "effect";
 import { layer as fetchHttpClient } from "effect/http/FetchHttpClient";
 
 import {
+  AGENT_PERMISSIONS,
   MASSEATER_DEV_GITHUB_GRANT,
   gitHubAppCredentials,
   readApp,
@@ -24,13 +25,7 @@ import type {
 } from "#/credential/index.ts";
 import { plainSecret } from "#/plain-secret.ts";
 
-import {
-  AGENT_PERMISSIONS,
-  AgentRequest,
-  INVALID_REQUEST,
-  failedToken,
-  failureMessage,
-} from "./agent-token.ts";
+import { AgentRequest, INVALID_REQUEST, failedToken, failureMessage } from "./agent-token.ts";
 import type { AgentToken, AgentTokenRequest } from "./agent-token.ts";
 import { installationCredentials, isSourceRepository } from "./installation-repository.ts";
 
