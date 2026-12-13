@@ -93,12 +93,12 @@ Node.js 26 は、JavaScript ランタイムの Node.jsのリリースライン�
 
 - Node.jsには、`process`、`Buffer`、`setImmediate`、`console`といった独自のグローバルがある。
 - `process` は、引数、環境変数、`.env` ファイル用の `loadEnvFile()`、プロセスを置き換える `execve()`、終了時のクリーンアップ用の `finalization`、CPU・メモリ・リソース使用量、`getBuiltinModule()`、警告、権限状態、および診断レポートを提供する。
-- ブラウザ互換のグローバル変数には、`fetch`、`WebSocket`、`EventSource`、`AbortController`、`URLPattern`、Web Streams、`CompressionStream`、`structuredClone()`、`performance`、`navigator`、`localStorage`、`sessionStorage`、Web Workers、`WebAssembly`、`ShadowRealm`がある。
+- ブラウザ互換のグローバル変数には、`fetch`、`WebSocket`、`EventSource`、`AbortController`、`URLPattern`、Web Streams、`CompressionStream` がある。ほかに `structuredClone()`、`performance`、`navigator`、`localStorage`、`sessionStorage`、Web Workers、`WebAssembly`、`ShadowRealm` もある。
 - Web Cryptoは、AES、ChaCha20-Poly1305、Ed25519、Ed448、ML-DSA、ML-KEM、X25519、Argon2、SHA-3、`getPublicKey()`、および`SubtleCrypto.supports()`をサポートしている。
 
 ## モジュールシステム
 
-- ESモジュールは、`import.meta.dirname`、`import.meta.filename`、`import.meta.main`、`import.meta.resolve()`、インポート属性、JSONモジュール、テキストモジュール、ソースフェーズのインポートを伴うWebAssemblyモジュール、およびネイティブアドオンをサポートしている。
+- ESモジュールは、`import.meta.dirname`、`import.meta.filename`、`import.meta.main`、`import.meta.resolve()` を持つ。インポート属性、JSONモジュール、テキストモジュール、ソースフェーズのインポートを伴うWebAssemblyモジュール、およびネイティブアドオンもサポートしている。
 - CommonJS は `require(esm)` で同期的な ES モジュールグラフを読み込むことができ、拡張子や `type` によって形式が定まっていないファイルも構文から検出される。
 - `package.json` において、Node.js は `name`、`main`、`type`、`exports`、`imports`、`private`、`scripts`、および `module-sync` などの条件付きエクスポートを読み込む。
 - パッケージマップでは、`node_modules` レイアウトではなく、JSON ファイルからパッケージが解決される場所を指定する。
@@ -134,7 +134,7 @@ Node.js 26 は、JavaScript ランタイムの Node.jsのリリースライン�
 
 ## 権限モデル
 
-- 権限モデルでは、`--allow-*` フラグまたは `node.config.json` で許可されていない限り、ファイルシステム、子プロセス、ワーカー、ネットワーク、ネイティブアドオン、FFI、WASI、インスペクター、および仮想ファイルシステムへのアクセスが拒否される。
+- 権限モデルは、ファイルシステム、子プロセス、ワーカー、ネットワーク、ネイティブアドオン、FFI、WASI、インスペクター、および仮想ファイルシステムへのアクセスを拒否する。`--allow-*` フラグまたは `node.config.json` で許可したものだけが使える。
 - `process.permission.has()` は権限を照会し、`process.permission.drop()` は以後のプロセスでその権限を手放す。
 
 ## 診断
