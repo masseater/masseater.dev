@@ -5,7 +5,6 @@ export {
   grantBindings,
   EXPOSURE_GRANT_KEY,
   HUB_SECRETS,
-  GITHUB_APP_PERMISSIONS,
   PERMISSION_LEVELS,
 } from "./credential-grants.ts";
 export type { GitHubGrant, HubSecretName, PermissionLevel } from "./credential-grants.ts";
