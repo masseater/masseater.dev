@@ -10,6 +10,7 @@ import {
 } from "effect";
 import type { PlatformError, Scope } from "effect";
 import { Miniflare } from "miniflare";
+import type { StructuredLogsHandler } from "miniflare";
 import { chromium } from "playwright-core";
 import type { Browser, Page } from "playwright-core";
 
@@ -44,9 +45,6 @@ const TEXT_FILE = /Text: (?<file>\S+)/u;
 /** @hime5 plover-todo.login.test.support.link */
 const LINK = /https?:\/\/\S+\/_auth\/magic-link\/verify\S+/u;
 
-/** @hime5 plover-todo.login.test.support.runtime-log */
-type RuntimeLog = Readonly<{ message: string }>;
-
 /** @hime5 plover-todo.login.test.support.database */
 interface Database {
   readonly prepare: (statement: string) => Readonly<{ run: () => Promise<unknown> }>;
@@ -58,7 +56,7 @@ interface Database {
  */
 export interface Mailbox {
   readonly files: () => readonly string[];
-  readonly hear: (log: RuntimeLog) => void;
+  readonly hear: StructuredLogsHandler;
 }
 
 const fileIn = (chunk: string): Option.Option<string> =>

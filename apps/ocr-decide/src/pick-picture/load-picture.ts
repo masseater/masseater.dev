@@ -17,22 +17,30 @@ export class LoadPicture extends Command.Service<LoadPicture>()("pick-picture/Lo
   args: { name: Schema.String, source: SourceSchema },
   success: PicturePickerMessage,
   mode: "switch",
-}) {
-  public static readonly layer = this.toLayer(
-    Effect.gen(function* build() {
-      const client = yield* HttpClient.HttpClient;
-      return ({ name, source }): Effect.Effect<typeof PicturePickerMessage.Type> => {
-        const url = urlOf(source);
-        return pictureBytes(source).pipe(
-          Effect.provideService(HttpClient.HttpClient, client),
-          Effect.match({
-            onSuccess: () => PicturePickerMessage.LoadedPicture({ picture: { name, url, source } }),
-            onFailure: () => PicturePickerMessage.FailedLoadPicture({ name }),
-          }),
-        );
-      };
-    }),
-  );
+}) {}
 
-  public static readonly live = this.layer.pipe(Layer.provide(FetchHttpClient.layer));
-}
+/**
+ * @hime5 ocr-decide.load-picture.load-picture-layer
+ * @stability experimental
+ */
+export const loadPictureLayer = LoadPicture.toLayer(
+  Effect.gen(function* build() {
+    const client = yield* HttpClient.HttpClient;
+    return ({ name, source }): Effect.Effect<typeof PicturePickerMessage.Type> => {
+      const url = urlOf(source);
+      return pictureBytes(source).pipe(
+        Effect.provideService(HttpClient.HttpClient, client),
+        Effect.match({
+          onSuccess: () => PicturePickerMessage.LoadedPicture({ picture: { name, url, source } }),
+          onFailure: () => PicturePickerMessage.FailedLoadPicture({ name }),
+        }),
+      );
+    };
+  }),
+);
+
+/**
+ * @hime5 ocr-decide.load-picture.load-picture-live
+ * @stability experimental
+ */
+export const loadPictureLive = loadPictureLayer.pipe(Layer.provide(FetchHttpClient.layer));

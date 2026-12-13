@@ -2,10 +2,10 @@ import { expect, layer } from "@effect/vitest";
 import { Effect, Layer, Option, Stream, Struct } from "effect";
 import { Query } from "effect/ui";
 
-import { Store } from "#/api/index.ts";
+import { storeMemory } from "#/api/index.test.support.ts";
 import { FIRST, work } from "#/project/sample.test.support.ts";
 
-import { WatchWork } from "./watch-work.ts";
+import { WatchWork, watchWorkLayer } from "./watch-work.ts";
 
 /** @hime5 nembrook.watch-work.test.seeds */
 const SEEDS = [
@@ -15,7 +15,7 @@ const SEEDS = [
 ];
 
 /** @hime5 nembrook.watch-work.test.watched */
-const watched = WatchWork.layer.pipe(Layer.provide(Store.memory(SEEDS)));
+const watched = watchWorkLayer.pipe(Layer.provide(storeMemory(SEEDS)));
 
 /** @hime5 nembrook.watch-work.test.stored */
 const stored = Layer.mergeAll(watched, Query.layer());

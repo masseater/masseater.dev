@@ -12,10 +12,14 @@ export class LoadDay extends Query.Service<LoadDay>()("nimado/LoadDay", {
   success: DayViews,
   error: DataUnavailable,
   staleTime: STALE_TIME,
-}) {
-  public static readonly layer = this.toLayer(
-    withHttpClient((day: Readonly<{ platform: typeof Platform.Type; date: string }>) =>
-      loadJson(DayViews)(dayPath(day)),
-    ),
-  );
-}
+}) {}
+
+/**
+ * @hime5 nimado.load-day.load-day-layer
+ * @stability experimental
+ */
+export const loadDayLayer = LoadDay.toLayer(
+  withHttpClient((day: Readonly<{ platform: typeof Platform.Type; date: string }>) =>
+    loadJson(DayViews)(dayPath(day)),
+  ),
+);

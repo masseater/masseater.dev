@@ -9,11 +9,15 @@ import { Player } from "./player.ts";
 export class TogglePlayback extends Command.Service<TogglePlayback>()(
   "preview-audio/TogglePlayback",
   { args: { id: Schema.String, clips: Schema.Array(Clip) } },
-) {
-  public static readonly layer = this.toLayer(
-    Effect.gen(function* build() {
-      const player = yield* Player;
-      return (request): Effect.Effect<void> => player.toggle(request);
-    }),
-  );
-}
+) {}
+
+/**
+ * @hime5 nembrook.toggle-playback.toggle-playback-layer
+ * @stability experimental
+ */
+export const togglePlaybackLayer = TogglePlayback.toLayer(
+  Effect.gen(function* build() {
+    const player = yield* Player;
+    return (request): Effect.Effect<void> => player.toggle(request);
+  }),
+);

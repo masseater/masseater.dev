@@ -4,8 +4,8 @@ import { FetchHttpClient } from "effect/http";
 import type { Component, View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
-import { LoadTiles, LoadVisit } from "#/mosaic/index.ts";
-import type { ViewerRequestValue } from "#/mosaic/index.ts";
+import { loadTilesLayer, loadVisitLayer } from "#/mosaic/index.ts";
+import type { ViewerRequestValue, LoadTiles, LoadVisit } from "#/mosaic/index.ts";
 
 import { MosaicLoading, MosaicStatus } from "./mosaic-loading.ts";
 import { ViewerStatus } from "./mosaic-message.ts";
@@ -20,7 +20,7 @@ const FAILED = "モザイクを読み込めませんでした";
  * @hime5 mosaic.mosaic-body.data-layer
  * @stability experimental
  */
-export const DataLayer = Layer.mergeAll(LoadVisit.layer, LoadTiles.layer).pipe(
+export const DataLayer = Layer.mergeAll(loadVisitLayer, loadTilesLayer).pipe(
   Layer.provide(FetchHttpClient.layer),
 );
 

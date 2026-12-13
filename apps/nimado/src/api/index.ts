@@ -1,10 +1,10 @@
 /** @stability experimental */
-export { LoadDay } from "./load-day.ts";
+export { LoadDay, loadDayLayer } from "./load-day.ts";
 /** @stability experimental */
-export { LoadMeta } from "./load-meta.ts";
+export { LoadMeta, loadMetaLayer } from "./load-meta.ts";
 /** @stability experimental */
-export { LoadShard } from "./load-shard.ts";
+export { LoadShard, loadShardLayer } from "./load-shard.ts";
 /** @stability experimental */
-export { LoadTable } from "./load-table.ts";
+export { LoadTable, loadTableLayer } from "./load-table.ts";
 /** @stability experimental */
 export type { DataUnavailable } from "./data-unavailable.ts";

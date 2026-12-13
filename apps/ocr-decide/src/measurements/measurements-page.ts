@@ -6,7 +6,7 @@ import { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/config/index.ts";
 import { COPY } from "#/measurements/copy.ts";
-import { GetSummary } from "#/measurements/get-summary.ts";
+import { GetSummary, getSummaryLayer } from "#/measurements/get-summary.ts";
 import { SummaryTables } from "#/measurements/summary-tables.ts";
 import { PageLink } from "#/ui/index.ts";
 
@@ -36,4 +36,4 @@ export const MeasurementsPageNoDeps = Html.component({
 });
 
 /** @stability experimental */
-export const MeasurementsPage = MeasurementsPageNoDeps.pipe(Component.provide(GetSummary.layer));
+export const MeasurementsPage = MeasurementsPageNoDeps.pipe(Component.provide(getSummaryLayer));

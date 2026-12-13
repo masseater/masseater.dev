@@ -10,9 +10,19 @@ import {
 } from "@alchemy.run/cloudflare/Workers/Sources/Rolldown";
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { tailRuntimeEnv } from "@r_masseater/workers-otel/vitest-otlp/workers";
-import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
+import {
+  Array as Arr,
+  Effect,
+  Option,
+  Predicate,
+  Record as Rec,
+  Schema,
+  String as Str,
+  pipe,
+} from "effect";
 import type { Scope } from "effect";
 import { Miniflare } from "miniflare";
+import type { MiniflareOptions } from "miniflare";
 
 const taggedError = Schema.TaggedError;
 
@@ -50,11 +60,34 @@ const MANIFEST_TYPES = {
 type WorkerModule = Readonly<{
   type: (typeof MANIFEST_TYPES)[typeof ModuleType.Type];
   path: string;
-  contents: string | Uint8Array;
+  contents: string | Uint8Array<ArrayBuffer>;
 }>;
 
 /** @hime5 plover.bundled-worker.compatibility */
 type Compatibility = Readonly<{ date: string; flags: readonly string[] }>;
+
+type Manifest = NonNullable<NonNullable<MiniflareOptions["workers"]>[number]["config"]["manifest"]>;
+
+const ownedContents = (content: string | Uint8Array): string | Uint8Array<ArrayBuffer> => {
+  if (Predicate.isString(content)) {
+    return content;
+  }
+  return Uint8Array.from(content);
+};
+
+const manifestOf = (modules: readonly WorkerModule[]): Manifest => ({
+  mainModule: pipe(
+    Arr.head(modules),
+    Option.map(({ path }) => path),
+    Option.getOrElse(() => ""),
+  ),
+  modules: Rec.fromEntries(
+    pipe(
+      modules,
+      Arr.map(({ path, type, contents }) => [path, { type, contents }] as const),
+    ),
+  ),
+});
 
 const moduleOf = (file: BundleFile): WorkerModule => ({
   type: pipe(
@@ -67,7 +100,7 @@ const moduleOf = (file: BundleFile): WorkerModule => ({
     (type) => MANIFEST_TYPES[type],
   ),
   path: file.path,
-  contents: file.content,
+  contents: ownedContents(file.content),
 });
 
 const failed = (main: URL, cause: unknown): WorkerStartFailed =>
@@ -105,19 +138,7 @@ const started = (
                 name: STARTUP_ID,
                 compatibilityDate: compatibility.date,
                 compatibilityFlags: [...compatibility.flags],
-                manifest: {
-                  mainModule: pipe(
-                    Arr.head(modules),
-                    Option.map(({ path }) => path),
-                    Option.getOrElse(() => ""),
-                  ),
-                  modules: Object.fromEntries(
-                    pipe(
-                      modules,
-                      Arr.map(({ path, type, contents }) => [path, { type, contents }] as const),
-                    ),
-                  ),
-                },
+                manifest: manifestOf(modules),
               },
             },
           ],

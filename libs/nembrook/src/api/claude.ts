@@ -88,12 +88,11 @@ const present = (runtime: Runtime): ClaudeShape => ({
 
 export class Claude extends Context.Service<Claude, ClaudeShape>()(
   "@masseater.dev/nembrook/api/claude",
-) {
-  public static readonly layer = Layer.sync(Claude, () =>
-    Option.fromNullishOr(globalThis.window.claude).pipe(
-      Option.match({ onNone: () => absent, onSome: present }),
-    ),
-  );
+) {}
 
-  public static readonly absent = Layer.succeed(Claude, absent);
-}
+/** @hime5 nembrook.api.claude.claude-layer */
+export const claudeLayer = Layer.sync(Claude, () =>
+  Option.fromNullishOr(globalThis.window.claude).pipe(
+    Option.match({ onNone: () => absent, onSome: present }),
+  ),
+);

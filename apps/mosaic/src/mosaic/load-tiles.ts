@@ -15,8 +15,12 @@ export class LoadTiles extends Query.Service<LoadTiles>()("mosaic/LoadTiles", {
   success: Tiles,
   error: FileUnavailable,
   staleTime: "Infinity",
-}) {
-  public static readonly layer = this.toLayer(
-    withHttpClient(({ path }: Readonly<{ path: string }>) => tilesFile(path)),
-  );
-}
+}) {}
+
+/**
+ * @hime5 mosaic.load-tiles.load-tiles-layer
+ * @stability experimental
+ */
+export const loadTilesLayer = LoadTiles.toLayer(
+  withHttpClient(({ path }: Readonly<{ path: string }>) => tilesFile(path)),
+);

@@ -8,7 +8,7 @@ import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
 
 import { AppRoute, CreditsRoute } from "#/config/index.ts";
-import { LoadCredits } from "#/credits/load-credits.ts";
+import { LoadCredits, loadCreditsLayer } from "#/credits/load-credits.ts";
 
 import { CreditsList } from "./credits-list.ts";
 
@@ -44,7 +44,7 @@ const sourceItems = <Msg>({
   );
 
 /** @hime5 mosaic.credits-page.data-layer */
-const DataLayer = LoadCredits.layer.pipe(Layer.provide(FetchHttpClient.layer));
+const DataLayer = loadCreditsLayer.pipe(Layer.provide(FetchHttpClient.layer));
 
 const CreditsPageNoDeps = Html.component({
   name: "CreditsPage",

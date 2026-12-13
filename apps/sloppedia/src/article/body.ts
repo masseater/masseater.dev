@@ -19,10 +19,14 @@ export class LoadBody extends Query.Service<LoadBody>()("sloppedia/LoadBody", {
   args: { slug: Schema.String },
   success: Schema.Boolean,
   staleTime: "Infinity",
-}) {
-  public static readonly layer = this.toLayer(
-    Effect.succeed(({ slug }: Readonly<{ slug: string }>) =>
-      preloadBody(slug).pipe(Effect.map(() => Option.isSome(findLoadedBody(slug)))),
-    ),
-  );
-}
+}) {}
+
+/**
+ * @hime5 sloppedia.body.load-body-layer
+ * @stability experimental
+ */
+export const loadBodyLayer = LoadBody.toLayer(
+  Effect.succeed(({ slug }: Readonly<{ slug: string }>) =>
+    preloadBody(slug).pipe(Effect.map(() => Option.isSome(findLoadedBody(slug)))),
+  ),
+);

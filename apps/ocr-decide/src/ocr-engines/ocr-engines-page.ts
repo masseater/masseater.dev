@@ -6,7 +6,7 @@ import { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/config/index.ts";
 import { COPY } from "#/ocr-engines/copy.ts";
-import { GetJaBench } from "#/ocr-engines/get-ja-bench.ts";
+import { GetJaBench, getJaBenchLayer } from "#/ocr-engines/get-ja-bench.ts";
 import { tablesOf } from "#/ocr-engines/tables.ts";
 import { PageLink, ValueTable } from "#/ui/index.ts";
 
@@ -52,4 +52,4 @@ export const OcrEnginesPageNoDeps = Html.component({
 });
 
 /** @stability experimental */
-export const OcrEnginesPage = OcrEnginesPageNoDeps.pipe(Component.provide(GetJaBench.layer));
+export const OcrEnginesPage = OcrEnginesPageNoDeps.pipe(Component.provide(getJaBenchLayer));

@@ -15,7 +15,7 @@ import {
   requestOf,
 } from "#/run-extract/messages.ts";
 import { ResultTable } from "#/run-extract/result-table.ts";
-import { RunExtract } from "#/run-extract/run-extract.ts";
+import { RunExtract, runExtractLive } from "#/run-extract/run-extract.ts";
 
 const labelOf = RunState.match({
   Idle: () => COPY.run,
@@ -73,4 +73,4 @@ export const RunPanelNoDeps = Html.component({
 });
 
 /** @stability experimental */
-export const RunPanel = RunPanelNoDeps.pipe(Component.provide(RunExtract.live));
+export const RunPanel = RunPanelNoDeps.pipe(Component.provide(runExtractLive));

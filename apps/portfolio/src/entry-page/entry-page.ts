@@ -2,7 +2,7 @@ import { Option, Schema } from "effect";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
 
-import { CategorySchema, LoadBody, categoryMeta, entryOf } from "#/entry/index.ts";
+import { CategorySchema, LoadBody, loadBodyLayer, categoryMeta, entryOf } from "#/entry/index.ts";
 import { StarButton } from "#/star-songs/index.ts";
 
 import { ArticlePage } from "./article-page.ts";
@@ -36,4 +36,4 @@ const EntryPageNoDeps = Html.component({
 });
 
 /** @stability experimental */
-export const EntryPage = EntryPageNoDeps.pipe(Component.provide(LoadBody.layer));
+export const EntryPage = EntryPageNoDeps.pipe(Component.provide(loadBodyLayer));

@@ -20,19 +20,27 @@ export class RenderMidi extends Command.Service<RenderMidi>()("render-medley/Ren
   }),
   error: Schema.String,
   mode: "switch",
-}) {
-  public static readonly layer = this.toLayer(
-    Effect.gen(function* build() {
-      const http = yield* HttpClient.HttpClient;
-      const client = HttpClient.filterStatusOk(http);
-      const audio = yield* RenderedAudio;
-      const chunks = yield* ChunkCache;
-      const songs = yield* fetchedSongs(client).pipe(Effect.cached);
-      const bank = yield* fetchedBank(client).pipe(Effect.cached);
-      const render = renderInto({ audio, chunks });
-      return ({ key, design }): ReturnType<typeof render> => render({ key, design, songs, bank });
-    }),
-  );
+}) {}
 
-  public static readonly live = this.layer.pipe(Layer.provide(FetchHttpClient.layer));
-}
+/**
+ * @hime5 nembrook.render-midi.render-midi-layer
+ * @stability experimental
+ */
+export const renderMidiLayer = RenderMidi.toLayer(
+  Effect.gen(function* build() {
+    const http = yield* HttpClient.HttpClient;
+    const client = HttpClient.filterStatusOk(http);
+    const audio = yield* RenderedAudio;
+    const chunks = yield* ChunkCache;
+    const songs = yield* fetchedSongs(client).pipe(Effect.cached);
+    const bank = yield* fetchedBank(client).pipe(Effect.cached);
+    const render = renderInto({ audio, chunks });
+    return ({ key, design }): ReturnType<typeof render> => render({ key, design, songs, bank });
+  }),
+);
+
+/**
+ * @hime5 nembrook.render-midi.render-midi-live
+ * @stability experimental
+ */
+export const renderMidiLive = renderMidiLayer.pipe(Layer.provide(FetchHttpClient.layer));

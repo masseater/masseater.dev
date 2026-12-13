@@ -3,6 +3,7 @@ import { Effect, Option, Stream, String as Str } from "effect";
 
 import { Write, applyWrites } from "./doc-write.ts";
 import type { Doc } from "./doc.ts";
+import { storeMemory } from "./memory-layers.test.support.ts";
 import { Store } from "./store.ts";
 
 /** @hime5 nembrook.doc-write.test.path */
@@ -21,7 +22,7 @@ const stored = Effect.gen(function* read() {
   return Option.getOrElse(head, (): readonly Doc[] => []);
 });
 
-layer(Store.memory(SEEDS))("writes to the documents of a folder", (it) => {
+layer(storeMemory(SEEDS))("writes to the documents of a folder", (it) => {
   it.effect("merges an update into the stored document and stamps what it adds", () =>
     Effect.gen(function* body() {
       const store = yield* Store;
@@ -45,7 +46,7 @@ layer(Store.memory(SEEDS))("writes to the documents of a folder", (it) => {
   );
 });
 
-layer(Store.memory(SEEDS))("a document that is set or removed", (it) => {
+layer(storeMemory(SEEDS))("a document that is set or removed", (it) => {
   it.effect("is replaced whole, then gone", () =>
     Effect.gen(function* body() {
       const store = yield* Store;

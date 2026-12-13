@@ -11,11 +11,15 @@ import { Player } from "./player.ts";
 export class WatchPlayback extends Query.StreamService<WatchPlayback>()(
   "preview-audio/WatchPlayback",
   { success: Playback },
-) {
-  public static readonly layer = this.toLayer(
-    Effect.gen(function* build() {
-      const player = yield* Player;
-      return (): Stream.Stream<AnyPlayback> => player.changes;
-    }),
-  );
-}
+) {}
+
+/**
+ * @hime5 nembrook.watch-playback.watch-playback-layer
+ * @stability experimental
+ */
+export const watchPlaybackLayer = WatchPlayback.toLayer(
+  Effect.gen(function* build() {
+    const player = yield* Player;
+    return (): Stream.Stream<AnyPlayback> => player.changes;
+  }),
+);

@@ -28,6 +28,10 @@ export class ReadCounts extends Query.Service<ReadCounts>()("portfolio/ReadCount
   success: CountsSchema,
   error: StarsUnavailable,
   staleTime: 0,
-}) {
-  public static readonly layer = this.toLayer(withHttpClient(readCounts));
-}
+}) {}
+
+/**
+ * @hime5 portfolio.read-counts.read-counts-layer
+ * @stability experimental
+ */
+export const readCountsLayer = ReadCounts.toLayer(withHttpClient(readCounts));

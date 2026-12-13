@@ -1,7 +1,8 @@
 import { expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Layer, Option, pipe } from "effect";
 
-import { ChunkCache, RenderedAudio } from "#/api/index.ts";
+import { chunkCacheMemory } from "#/api/index.test.support.ts";
+import { ChunkCache, RenderedAudio, renderedAudioLayer } from "#/api/index.ts";
 import { design, songs } from "#/render-medley/arrange.test.support.ts";
 
 import { renderInto } from "./render-into-store.ts";
@@ -39,7 +40,7 @@ const job = (named: string): StoreJob => ({
   bank: BANK,
 });
 
-it.layer(Layer.mergeAll(RenderedAudio.layer, ChunkCache.memory))(
+it.layer(Layer.mergeAll(renderedAudioLayer, chunkCacheMemory))(
   "rendering a design into the store",
   (layered) => {
     layered.effect("tells which song has no data, before it needs a SoundFont", () =>

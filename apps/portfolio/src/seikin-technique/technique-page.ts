@@ -3,7 +3,7 @@ import { Option, Schema } from "effect";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
 
-import { LoadSource } from "#/seikin-technique/load-source.ts";
+import { LoadSource, loadSourceLayer } from "#/seikin-technique/load-source.ts";
 import { techniqueOf } from "#/technique/index.ts";
 
 import {
@@ -48,4 +48,4 @@ const TechniquePageNoDeps = Html.component({
 });
 
 /** @stability experimental */
-export const TechniquePage = TechniquePageNoDeps.pipe(Component.provide(LoadSource.layer));
+export const TechniquePage = TechniquePageNoDeps.pipe(Component.provide(loadSourceLayer));

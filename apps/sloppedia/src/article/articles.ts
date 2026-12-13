@@ -18,11 +18,15 @@ export const hasArticle = (slug: string): boolean =>
 export class ListArticles extends Query.Service<ListArticles>()("sloppedia/ListArticles", {
   success: Schema.Array(ArticleSchema),
   staleTime: "Infinity",
-}) {
-  public static readonly layer = this.toLayer(
-    Effect.succeed(() => Effect.suspend(() => articlesOf(frontmatters())).pipe(Effect.orDie)),
-  );
-}
+}) {}
+
+/**
+ * @hime5 sloppedia.articles.list-articles-layer
+ * @stability experimental
+ */
+export const listArticlesLayer = ListArticles.toLayer(
+  Effect.succeed(() => Effect.suspend(() => articlesOf(frontmatters())).pipe(Effect.orDie)),
+);
 
 /** @hime5 sloppedia.articles.content-prefix */
 const CONTENT_PREFIX = "/content/";

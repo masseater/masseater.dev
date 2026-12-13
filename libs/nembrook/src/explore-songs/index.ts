@@ -1,4 +1,4 @@
-export { GetSongbook } from "./get-songbook.ts";
+export { GetSongbook, getSongbookLive } from "./get-songbook.ts";
 /** @stability experimental */
 export { loadedLibrary } from "./library.ts";
 export { SongbookSchema, explore } from "./songbook.ts";

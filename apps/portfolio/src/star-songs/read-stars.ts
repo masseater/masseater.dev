@@ -23,6 +23,10 @@ export class ReadStars extends Query.Service<ReadStars>()("portfolio/ReadStars",
   success: StarsSchema,
   error: StarsUnavailable,
   staleTime: 0,
-}) {
-  public static readonly layer = this.toLayer(withHttpClient(readStars));
-}
+}) {}
+
+/**
+ * @hime5 portfolio.read-stars.read-stars-layer
+ * @stability experimental
+ */
+export const readStarsLayer = ReadStars.toLayer(withHttpClient(readStars));

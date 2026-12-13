@@ -14,9 +14,6 @@ export interface ChunkCacheShape {
 /** @hime5 nembrook.chunk-cache.keep */
 const KEEP = 160;
 
-/** @hime5 nembrook.chunk-cache.memory-keep */
-const MEMORY_KEEP = 48;
-
 /** @hime5 nembrook.chunk-cache.none */
 const NONE = 0;
 
@@ -66,28 +63,9 @@ const inDatabase = (): ChunkCacheShape => {
   };
 };
 
-const inMemory = (): ChunkCacheShape => {
-  const kept = new Map<string, Samples>();
-  return {
-    get: (key) => Effect.sync(() => Option.fromNullishOr(kept.get(key))),
-    put: (key, samples) =>
-      Effect.sync(() => {
-        kept.delete(key);
-        kept.set(key, samples);
-        for (const old of pipe(
-          [...kept.keys()],
-          Arr.take(Math.max(NONE, kept.size - MEMORY_KEEP)),
-        )) {
-          kept.delete(old);
-        }
-      }),
-  };
-};
-
 export class ChunkCache extends Context.Service<ChunkCache, ChunkCacheShape>()(
   "@masseater.dev/nembrook/api/chunk-cache/ChunkCache",
-) {
-  public static readonly memory = Layer.sync(ChunkCache, inMemory);
+) {}
 
-  public static readonly browser = Layer.sync(ChunkCache, inDatabase);
-}
+/** @hime5 nembrook.api.chunk-cache.chunk-cache-browser */
+export const chunkCacheBrowser = Layer.sync(ChunkCache, inDatabase);

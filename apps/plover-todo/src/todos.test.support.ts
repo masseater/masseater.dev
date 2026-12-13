@@ -1,9 +1,10 @@
 import { fileURLToPath } from "node:url";
 
 import { tailRuntimeEnv, tailWorker } from "@r_masseater/workers-otel/vitest-otlp/workers";
-import { Array as Arr, Effect, FileSystem, Path, String as Str, pipe } from "effect";
+import { Array as Arr, Effect, FileSystem, Path, Record as Rec, String as Str, pipe } from "effect";
 import type { PlatformError, Scope } from "effect";
 import { Miniflare } from "miniflare";
+import type { MiniflareOptions } from "miniflare";
 import { chromium } from "playwright-core";
 import type { Browser, Page } from "playwright-core";
 import { createBuilder } from "vite-plus";
@@ -100,20 +101,8 @@ const ssrModules = Effect.gen(function* modules() {
   return yield* Effect.forEach(scripts, read, { concurrency: 1 });
 });
 
-/**
- * @hime5 plover-todo.todos.test.support.app-worker
- * @internal
- */
-export type AppWorker = Readonly<{ config: AppConfig }>;
-
-/** @hime5 plover-todo.todos.test.support.app-config */
-type AppConfig = Readonly<{
-  name: string;
-  compatibilityDate: string;
-  compatibilityFlags: string[];
-  manifest: Readonly<{ mainModule: string; modules: Record<string, SsrModule> }>;
-  assets: Readonly<{ directory: string; hasUserWorker: boolean }>;
-}>;
+/** @internal */
+export type AppWorker = NonNullable<MiniflareOptions["workers"]>[number];
 
 /**
  * @hime5 plover-todo.todos.test.support.app-options
@@ -129,7 +118,7 @@ export const appOptions: Effect.Effect<
       name: "app",
       compatibilityDate: COMPATIBILITY_DATE,
       compatibilityFlags: ["nodejs_compat"],
-      manifest: { mainModule: ENTRY, modules: Object.fromEntries(modules) },
+      manifest: { mainModule: ENTRY, modules: Rec.fromEntries(modules) },
       assets: { directory: `${ROOT}/dist/client`, hasUserWorker: true },
     },
   })),

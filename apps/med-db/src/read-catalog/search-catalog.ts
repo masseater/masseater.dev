@@ -45,9 +45,13 @@ export class SearchCatalog extends Query.Service<SearchCatalog>()("med-db/Search
   args: { keyword: Schema.String },
   success: SearchResultsJson,
   staleTime: SEARCHED,
-}) {
-  public static readonly layer = this.toLayer(Effect.succeed(searched));
-}
+}) {}
+
+/**
+ * @hime5 med-db.search-catalog.search-catalog-layer
+ * @stability experimental
+ */
+export const searchCatalogLayer = SearchCatalog.toLayer(Effect.succeed(searched));
 
 /** @stability experimental */
-export const withSearch = Component.provide(SearchCatalog.layer);
+export const withSearch = Component.provide(searchCatalogLayer);

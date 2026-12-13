@@ -7,8 +7,12 @@ import { Query } from "effect/ui";
 export class GetSummary extends Query.Service<GetSummary>()("measurements/GetSummary", {
   success: SummarySchema,
   staleTime: "Infinity",
-}) {
-  public static readonly layer = this.toLayer(
-    Effect.succeed(() => Schema.decodeUnknownEffect(SummarySchema)(summaryJson).pipe(Effect.orDie)),
-  );
-}
+}) {}
+
+/**
+ * @hime5 ocr-decide.get-summary.get-summary-layer
+ * @stability experimental
+ */
+export const getSummaryLayer = GetSummary.toLayer(
+  Effect.succeed(() => Schema.decodeUnknownEffect(SummarySchema)(summaryJson).pipe(Effect.orDie)),
+);

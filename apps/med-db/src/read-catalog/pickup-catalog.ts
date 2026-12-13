@@ -37,9 +37,13 @@ export class PickupCatalog extends Query.Service<PickupCatalog>()("med-db/Pickup
   args: { round: Schema.Int },
   success: PickupJson,
   staleTime: PUBLISHED,
-}) {
-  public static readonly layer = this.toLayer(Effect.succeed(() => drawn));
-}
+}) {}
+
+/**
+ * @hime5 med-db.pickup-catalog.pickup-catalog-layer
+ * @stability experimental
+ */
+export const pickupCatalogLayer = PickupCatalog.toLayer(Effect.succeed(() => drawn));
 
 /** @stability experimental */
-export const withPickup = Component.provide(PickupCatalog.layer);
+export const withPickup = Component.provide(pickupCatalogLayer);
