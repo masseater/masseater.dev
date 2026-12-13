@@ -137,6 +137,10 @@ test("every GitHub grant stays within the permissions the GitHub App asks for", 
   expect(Arr.isReadonlyArrayNonEmpty(granted)).toBe(true);
 });
 
+test("エージェントの write は GitHub App が求める権限をすべて求める", () => {
+  expect(AGENT_PERMISSIONS.write).toStrictEqual(GITHUB_APP_PERMISSIONS);
+});
+
 test("every hub secret is granted only to repositories that also hold a credential grant", () => {
   const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
 

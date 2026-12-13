@@ -6,7 +6,7 @@ import { afterAll, afterEach, beforeAll, expect, test } from "vite-plus/test";
 
 import { memoryStore } from "#/api/index.test.support.ts";
 import { writeSealed } from "#/api/index.ts";
-import { AGENT_PERMISSIONS, GITHUB_APP_PERMISSIONS } from "#/credential/index.ts";
+import { AGENT_PERMISSIONS } from "#/credential/index.ts";
 
 import type { AgentToken } from "./agent-token.ts";
 import { mintAgentToken } from "./github-token.ts";
@@ -39,7 +39,7 @@ const KEY_BITS = 2048;
 const BOTH_MODES = 2;
 
 /** @hime5 repositories.mint-github-token.github-token.agent.test.app-permissions */
-const APP_PERMISSIONS: Readonly<Record<string, string>> = GITHUB_APP_PERMISSIONS;
+const APP_PERMISSIONS: Readonly<Record<string, string>> = AGENT_PERMISSIONS.write;
 
 /** @hime5 repositories.mint-github-token.github-token.agent.test.write-only-permissions */
 const WRITE_ONLY_PERMISSIONS = ["workflows"];
