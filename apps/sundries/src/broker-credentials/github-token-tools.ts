@@ -21,7 +21,7 @@ const REPOSITORY_NAME = /^[\w.-]+$/u;
 
 /** @hime5 sundries.github-token-tools.description */
 const DESCRIPTION =
-  "Return a GitHub token that lasts one hour and reaches only one of the owner's repositories, with the owner's own access to it: code, pull requests, issues, discussions, Actions and their secrets and variables, checks, statuses, deployments, environments, Pages and the repository settings.";
+  "Return a GitHub token that lasts one hour and reaches only one of the owner's repositories, with the owner's own access to it: code, pull requests, issues, Actions and their secrets and variables, checks, statuses, deployments, environments, Pages and the repository settings.";
 
 /** @hime5 sundries.broker-credentials.github-token-tools.git-hub-token-input */
 const GitHubTokenInput = Schema.Struct({
