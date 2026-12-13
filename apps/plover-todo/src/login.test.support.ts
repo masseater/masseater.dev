@@ -4,13 +4,14 @@ import {
   FileSystem,
   Option,
   Path,
+  Queue,
   Record as Rec,
   String as Str,
   pipe,
 } from "effect";
 import type { PlatformError, Scope } from "effect";
-import { Miniflare } from "miniflare";
-import type { StructuredLogsHandler } from "miniflare";
+import { Log, Miniflare } from "miniflare";
+import type { LogLevel } from "miniflare";
 import { chromium } from "playwright-core";
 import type { Browser, Page } from "playwright-core";
 
@@ -50,15 +51,6 @@ interface Database {
   readonly prepare: (statement: string) => Readonly<{ run: () => Promise<unknown> }>;
 }
 
-/**
- * @hime5 plover-todo.login.test.support.mailbox
- * @internal
- */
-export interface Mailbox {
-  readonly files: () => readonly string[];
-  readonly hear: StructuredLogsHandler;
-}
-
 const fileIn = (chunk: string): Option.Option<string> =>
   pipe(
     Option.fromNullishOr(TEXT_FILE.exec(chunk)),
@@ -66,15 +58,35 @@ const fileIn = (chunk: string): Option.Option<string> =>
     Option.flatMap(Rec.get("file")),
   );
 
-const mailbox = (): Mailbox => {
-  const files: string[] = [];
-  return {
-    files: () => [...files],
-    hear: ({ message }): void => {
-      files.push(...Option.toArray(fileIn(message)));
-    },
-  };
-};
+class MailLog extends Log {
+  readonly #heard: (message: string) => void;
+
+  public constructor(heard: (message: string) => void) {
+    super();
+    this.#heard = heard;
+  }
+
+  public override logWithLevel(_level: LogLevel, message: string): void {
+    this.#heard(message);
+  }
+}
+
+/**
+ * @hime5 plover-todo.login.test.support.mailbox
+ * @internal
+ */
+export interface Mailbox {
+  readonly sent: Effect.Effect<string>;
+  readonly log: Log;
+}
+
+/** @hime5 plover-todo.login.test.support.opened-mailbox */
+const openedMailbox: Effect.Effect<Mailbox> = Effect.map(Queue.unbounded<string>(), (files) => ({
+  sent: Queue.take(files),
+  log: new MailLog((message) => {
+    Option.map(fileIn(message), (file) => Queue.offerUnsafe(files, file));
+  }),
+}));
 
 const statementsOf = (sql: string): readonly string[] =>
   pipe(sql, Str.split(";"), Arr.map(Str.trim), Arr.filter(Str.isNonEmpty));
@@ -122,7 +134,7 @@ const started =
           },
         },
       ],
-      handleStructuredLogs: mail.hear,
+      log: mail.log,
     });
 
 /**
@@ -134,7 +146,7 @@ export const withLogin: Effect.Effect<
   PlatformError.PlatformError,
   Scope.Scope | FileSystem.FileSystem | Path.Path
 > = Effect.gen(function* login() {
-  const mail = mailbox();
+  const mail = yield* openedMailbox;
   const start = started(mail);
   const miniflare = yield* Effect.acquireRelease(appOptions.pipe(Effect.map(start)), (made) =>
     Effect.promise(() => made.dispose()),
@@ -151,16 +163,12 @@ const linkIn = (text: string): Option.Option<string> =>
   );
 
 /** @internal */
-export const latestLink = (
+export const sentLink = (
   mail: Mailbox,
 ): Effect.Effect<string, PlatformError.PlatformError | "no link", FileSystem.FileSystem> =>
   Effect.gen(function* latest() {
     const fs = yield* FileSystem.FileSystem;
-    const file = yield* pipe(
-      Arr.last(mail.files()),
-      Effect.fromOption,
-      Effect.mapError(() => "no link" as const),
-    );
+    const file = yield* mail.sent;
     const text = yield* fs.readFileString(file);
     return yield* pipe(
       linkIn(text),
@@ -234,7 +242,7 @@ export const signedInByLink = (
     yield* Effect.promise(() => page.fill('input[name="email"]', PERSON));
     yield* pressed(page, "link");
     yield* said(page, "Check your inbox");
-    const link = yield* latestLink(mail);
+    const link = yield* sentLink(mail);
     yield* visited(page, link);
     return { redirected, todos: yield* todosShown(page) };
   });
