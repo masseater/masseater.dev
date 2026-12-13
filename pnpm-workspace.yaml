@@ -200,7 +200,7 @@ catalogs:
     "@distilled.cloud/cloudflare": 1.0.0-rc.23
     "@effect/atom-react": 4.2.1
     "@effect/sql-d1": 4.2.1
-    "@effect/tsgo": 0.76.2
+    "@effect/tsgo": 0.77.1
     better-auth: 1.7.30
     "@alchemy.run/cloudflare": 2.0.0-beta.88
     "@alchemy.run/cloudflare-runtime": 2.0.0-beta.88
@@ -209,12 +209,12 @@ catalogs:
     drizzle-kit: 1.0.0-rc.5-ab785fc
     drizzle-orm: 1.0.0-rc.5-ab785fc
     effect: 4.2.1
-    fallow: 3.54.0
-    fallow-type-aware: 3.54.0
+    fallow: 3.56.0
+    fallow-type-aware: 3.56.0
     tailwindcss: 4.3.5
-    tsrs: 7.1.0-rc.2
+    tsrs: 7.1.0-rc.3
     typescript: 7.1.0-beta
-    vite-plus: 1.9.0
+    vite-plus: 1.10.0
 overrides:
   workerd: 1.20261208.1 # exit: npm:miniflare requires workerd@>=1.20261115.1
   vite@*: "catalog:" # exit: unused
@@ -301,36 +301,16 @@ audit:
 patchedDependencies:
   "@tanstack/intent@0.5.7": patches/@tanstack__intent@0.5.7.patch # exit: npm:@tanstack/intent@>0.5.7
   "alchemy@2.0.0-beta.88": patches/alchemy@2.0.0-beta.88.patch # exit: npm:alchemy@>2.0.0-beta.88
-  "fallow-type-aware@3.54.0": patches/fallow-type-aware@3.54.0.patch # exit: npm:fallow-type-aware@>3.54.0
+  fallow-type-aware@^3.56.0: patches/fallow-type-aware.patch # exit: npm:fallow-type-aware@>3.57.0
   "@alchemy.run/cloudflare@2.0.0-beta.88": patches/@alchemy.run__cloudflare@2.0.0-beta.88.patch # exit: npm:@alchemy.run/cloudflare@>2.0.0-beta.88
   "effect@4.2.1": patches/effect@4.2.1.patch # exit: npm:effect@>4.2.1
 minimumReleaseAgeExclude:
-  - "@voidzero-dev/vite-plus-core@8.4.0"
-  - "@voidzero-dev/vite-plus-darwin-arm64@1.9.0"
-  - "@voidzero-dev/vite-plus-darwin-x64@1.9.0"
-  - "@voidzero-dev/vite-plus-linux-arm64-gnu@1.9.0"
-  - "@voidzero-dev/vite-plus-linux-arm64-musl@1.9.0"
-  - "@voidzero-dev/vite-plus-linux-x64-gnu@1.9.0"
-  - "@voidzero-dev/vite-plus-linux-x64-musl@1.9.0"
-  - "@voidzero-dev/vite-plus-win32-arm64-msvc@1.9.0"
-  - "@voidzero-dev/vite-plus-win32-x64-msvc@1.9.0"
-  - vite-plus@1.9.0
   - "@r_masseater/*"
   - effect
   - "@effect/*"
   - alchemy
   - "@alchemy.run/*"
   - "@distilled.cloud/*"
-  - "@fallow-cli/darwin-arm64@3.54.0"
-  - "@fallow-cli/darwin-x64@3.54.0"
-  - "@fallow-cli/linux-arm64-gnu@3.54.0"
-  - "@fallow-cli/linux-arm64-musl@3.54.0"
-  - "@fallow-cli/linux-x64-gnu@3.54.0"
-  - "@fallow-cli/linux-x64-musl@3.54.0"
-  - "@fallow-cli/win32-arm64-msvc@3.54.0"
-  - "@fallow-cli/win32-x64-msvc@3.54.0"
-  - fallow-type-aware@3.54.0
-  - fallow@3.54.0
   - "@tanstack/oracles@0.0.6"
 
 cargo:

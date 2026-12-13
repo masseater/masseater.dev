@@ -37,9 +37,18 @@ const WASM = ".wasm";
 /** @hime5 plover.bundled-worker.bundle-file */
 type BundleFile = Readonly<{ path: string; content: string | Uint8Array; type?: string }>;
 
+/** @hime5 plover.bundled-worker.manifest-type */
+const MANIFEST_TYPES = {
+  ESModule: "esm",
+  CommonJS: "cjs",
+  Text: "text",
+  Data: "data",
+  CompiledWasm: "wasm",
+} as const;
+
 /** @hime5 plover.bundled-worker.worker-module */
 type WorkerModule = Readonly<{
-  type: typeof ModuleType.Type;
+  type: (typeof MANIFEST_TYPES)[typeof ModuleType.Type];
   path: string;
   contents: string | Uint8Array;
 }>;
@@ -55,6 +64,7 @@ const moduleOf = (file: BundleFile): WorkerModule => ({
       Option.liftPredicate("CompiledWasm" as const, () => pipe(file.path, Str.endsWith(WASM))),
     ),
     Option.getOrElse(() => "ESModule" as const),
+    (type) => MANIFEST_TYPES[type],
   ),
   path: file.path,
   contents: file.content,
@@ -89,9 +99,28 @@ const started = (
     Effect.sync(
       () =>
         new Miniflare({
-          modules: Arr.copy(modules),
-          compatibilityDate: compatibility.date,
-          compatibilityFlags: [...compatibility.flags],
+          workers: [
+            {
+              config: {
+                name: STARTUP_ID,
+                compatibilityDate: compatibility.date,
+                compatibilityFlags: [...compatibility.flags],
+                manifest: {
+                  mainModule: pipe(
+                    Arr.head(modules),
+                    Option.map(({ path }) => path),
+                    Option.getOrElse(() => ""),
+                  ),
+                  modules: Object.fromEntries(
+                    pipe(
+                      modules,
+                      Arr.map(({ path, type, contents }) => [path, { type, contents }] as const),
+                    ),
+                  ),
+                },
+              },
+            },
+          ],
           unsafeRuntimeEnv: tailRuntimeEnv,
         }),
     ),
