@@ -8,13 +8,17 @@ export class LoadSource extends Query.Service<LoadSource>()("portfolio/LoadSourc
   args: { slug: Schema.String },
   success: Schema.Option(Schema.String),
   staleTime: "Infinity",
-}) {
-  public static readonly layer = this.toLayer(
-    Effect.succeed(({ slug }: Readonly<{ slug: string }>) =>
-      Option.match(effectLoader(slug), {
-        onNone: () => Effect.succeedNone,
-        onSome: Effect.map(Option.some),
-      }),
-    ),
-  );
-}
+}) {}
+
+/**
+ * @hime5 portfolio.load-source.load-source-layer
+ * @stability experimental
+ */
+export const loadSourceLayer = LoadSource.toLayer(
+  Effect.succeed(({ slug }: Readonly<{ slug: string }>) =>
+    Option.match(effectLoader(slug), {
+      onNone: () => Effect.succeedNone,
+      onSome: Effect.map(Option.some),
+    }),
+  ),
+);

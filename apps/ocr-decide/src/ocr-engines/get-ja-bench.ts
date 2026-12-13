@@ -7,10 +7,14 @@ import { Query } from "effect/ui";
 export class GetJaBench extends Query.Service<GetJaBench>()("measurements/GetJaBench", {
   success: JaBenchSummarySchema,
   staleTime: "Infinity",
-}) {
-  public static readonly layer = this.toLayer(
-    Effect.succeed(() =>
-      Schema.decodeUnknownEffect(JaBenchSummarySchema)(jaBenchJson).pipe(Effect.orDie),
-    ),
-  );
-}
+}) {}
+
+/**
+ * @hime5 ocr-decide.get-ja-bench.get-ja-bench-layer
+ * @stability experimental
+ */
+export const getJaBenchLayer = GetJaBench.toLayer(
+  Effect.succeed(() =>
+    Schema.decodeUnknownEffect(JaBenchSummarySchema)(jaBenchJson).pipe(Effect.orDie),
+  ),
+);

@@ -5,7 +5,7 @@ import { Html } from "effect/ui/html";
 
 import { COPY } from "#/config/index.ts";
 import { SAMPLES } from "#/extraction/index.ts";
-import { LoadPicture } from "#/pick-picture/load-picture.ts";
+import { LoadPicture, loadPictureLive } from "#/pick-picture/load-picture.ts";
 import {
   PicturePickerEvents,
   PicturePickerMessage,
@@ -76,4 +76,4 @@ export const PicturePickerNoDeps = Html.component({
 });
 
 /** @stability experimental */
-export const PicturePicker = PicturePickerNoDeps.pipe(Component.provide(LoadPicture.live));
+export const PicturePicker = PicturePickerNoDeps.pipe(Component.provide(loadPictureLive));

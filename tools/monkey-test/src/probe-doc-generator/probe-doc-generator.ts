@@ -87,7 +87,7 @@ const builtSite = Effect.fn("monkey.doc.build")(function* builtSite(input: Gener
         env: ready.env,
         timeout: Duration.minutes(BUILD_MINUTES),
       });
-      return Bool.match(Option.contains(built.exit, SUCCESS), {
+      return Bool.match(built.exit.pipe(Option.contains(SUCCESS)), {
         onTrue: () => Result.succeed(out),
         onFalse: () =>
           Result.fail(

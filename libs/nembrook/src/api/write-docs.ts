@@ -10,11 +10,15 @@ export class WriteDocs extends Command.Service<WriteDocs>()("store/WriteDocs", {
   args: { writes: Schema.Array(Write) },
   success: WrittenSchema,
   mode: "queue",
-}) {
-  public static readonly layer = this.toLayer(
-    Effect.gen(function* build() {
-      const store = yield* Store;
-      return ({ writes }): Effect.Effect<Written> => applyWrites({ store, writes });
-    }),
-  );
-}
+}) {}
+
+/**
+ * @hime5 nembrook.write-docs.write-docs-layer
+ * @stability experimental
+ */
+export const writeDocsLayer = WriteDocs.toLayer(
+  Effect.gen(function* build() {
+    const store = yield* Store;
+    return ({ writes }): Effect.Effect<Written> => applyWrites({ store, writes });
+  }),
+);

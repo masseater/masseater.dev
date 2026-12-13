@@ -15,16 +15,17 @@ export interface RenderedAudioShape {
 
 export class RenderedAudio extends Context.Service<RenderedAudio, RenderedAudioShape>()(
   "@masseater.dev/nembrook/api/rendered-audio/RenderedAudio",
-) {
-  public static readonly layer = Layer.sync(RenderedAudio, (): RenderedAudioShape => {
-    const latest = new Map<string, Pcm>();
-    return {
-      put: ({ key, audio }) =>
-        Effect.sync(() => {
-          latest.clear();
-          latest.set(key, audio);
-        }),
-      get: (key) => Effect.sync(() => Option.fromNullishOr(latest.get(key))),
-    };
-  });
-}
+) {}
+
+/** @hime5 nembrook.api.rendered-audio.rendered-audio-layer */
+export const renderedAudioLayer = Layer.sync(RenderedAudio, (): RenderedAudioShape => {
+  const latest = new Map<string, Pcm>();
+  return {
+    put: ({ key, audio }) =>
+      Effect.sync(() => {
+        latest.clear();
+        latest.set(key, audio);
+      }),
+    get: (key) => Effect.sync(() => Option.fromNullishOr(latest.get(key))),
+  };
+});

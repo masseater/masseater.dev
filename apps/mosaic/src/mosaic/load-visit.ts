@@ -21,6 +21,10 @@ export class LoadVisit extends Query.Service<LoadVisit>()("mosaic/LoadVisit", {
   success: VisitSchema,
   error: FileUnavailable,
   staleTime: "Infinity",
-}) {
-  public static readonly layer = this.toLayer(withHttpClient(loadVisit));
-}
+}) {}
+
+/**
+ * @hime5 mosaic.load-visit.load-visit-layer
+ * @stability experimental
+ */
+export const loadVisitLayer = LoadVisit.toLayer(withHttpClient(loadVisit));

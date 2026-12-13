@@ -3,9 +3,9 @@ export type { Visit, TileCrop } from "./files.ts";
 export type { Mosaic, TileList } from "./paths.ts";
 export { bundledMosaic } from "./bundled.ts";
 /** @stability experimental */
-export { LoadTiles } from "./load-tiles.ts";
+export { LoadTiles, loadTilesLayer } from "./load-tiles.ts";
 /** @stability experimental */
-export { LoadVisit } from "./load-visit.ts";
+export { LoadVisit, loadVisitLayer } from "./load-visit.ts";
 /** @stability experimental */
 export { FileUnavailable } from "./file-unavailable.ts";
 /** @stability experimental */

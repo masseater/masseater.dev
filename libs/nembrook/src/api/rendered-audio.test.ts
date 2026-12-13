@@ -1,7 +1,7 @@
 import { expect, it } from "@effect/vitest";
 import { Effect, Option } from "effect";
 
-import { RenderedAudio } from "./rendered-audio.ts";
+import { RenderedAudio, renderedAudioLayer } from "./rendered-audio.ts";
 import type { Pcm } from "./rendered-audio.ts";
 
 /** @hime5 nembrook.rendered-audio.test.sample-rate */
@@ -19,7 +19,7 @@ const pcm = (level: number): Pcm => ({
   right: new Float32Array(LENGTH).fill(level),
 });
 
-it.layer(RenderedAudio.layer)("the store of rendered audio", (layered) => {
+it.layer(renderedAudioLayer)("the store of rendered audio", (layered) => {
   layered.effect("keeps only the audio that was rendered last", () =>
     Effect.gen(function* body() {
       const audio = yield* RenderedAudio;

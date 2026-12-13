@@ -10,10 +10,14 @@ export class LoadBody extends Query.Service<LoadBody>()("portfolio/LoadBody", {
   args: { category: CategorySchema, slug: Schema.String },
   success: Schema.Boolean,
   staleTime: "Infinity",
-}) {
-  public static readonly layer = this.toLayer(
-    Effect.succeed((location: Location) =>
-      preloadBody(location).pipe(Effect.map(() => Option.isSome(findLoadedBody(location)))),
-    ),
-  );
-}
+}) {}
+
+/**
+ * @hime5 portfolio.load-body.load-body-layer
+ * @stability experimental
+ */
+export const loadBodyLayer = LoadBody.toLayer(
+  Effect.succeed((location: Location) =>
+    preloadBody(location).pipe(Effect.map(() => Option.isSome(findLoadedBody(location)))),
+  ),
+);

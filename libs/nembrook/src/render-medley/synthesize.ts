@@ -1,10 +1,10 @@
 import { Array as Arr, Duration, Effect, Option, Schema } from "effect";
 import {
+  AudioFiles,
   BasicMIDI,
   SoundBankLoader,
   SpessaSynthProcessor,
   SpessaSynthSequencer,
-  audioToWav,
 } from "spessasynth_core";
 import type { BasicSoundBank } from "spessasynth_core";
 
@@ -171,6 +171,6 @@ export const renderMedley = (
     Effect.map(({ name, midi, stereo }) => ({
       name,
       midi,
-      wav: new Uint8Array(audioToWav([...stereo], SAMPLE_RATE, { normalizeAudio: false })),
+      wav: new Uint8Array(AudioFiles.writeWAV([...stereo], SAMPLE_RATE, { normalizeAudio: false })),
     })),
   );

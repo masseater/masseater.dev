@@ -7,7 +7,14 @@ import type { View } from "effect/ui";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
 
-import { ListArticles, LoadBody, articleBody, findLoadedBody } from "#/article/index.ts";
+import {
+  ListArticles,
+  listArticlesLayer,
+  LoadBody,
+  loadBodyLayer,
+  articleBody,
+  findLoadedBody,
+} from "#/article/index.ts";
 import { wiki } from "#/wiki/index.ts";
 
 import { NotFoundView } from "./not-found-view.ts";
@@ -57,7 +64,7 @@ const MainPageNoDeps = Html.component({
 });
 
 /** @stability experimental */
-export const MainPage = MainPageNoDeps.pipe(Component.provide(ListArticles.layer));
+export const MainPage = MainPageNoDeps.pipe(Component.provide(listArticlesLayer));
 
 const CategoriesPageNoDeps = Html.component({
   name: "CategoriesPage",
@@ -72,7 +79,7 @@ const CategoriesPageNoDeps = Html.component({
 });
 
 /** @stability experimental */
-export const CategoriesPage = CategoriesPageNoDeps.pipe(Component.provide(ListArticles.layer));
+export const CategoriesPage = CategoriesPageNoDeps.pipe(Component.provide(listArticlesLayer));
 
 const ArticlePageNoDeps = Html.component({
   name: "ArticlePage",
@@ -105,5 +112,5 @@ const ArticlePageNoDeps = Html.component({
 
 /** @stability experimental */
 export const ArticlePage = ArticlePageNoDeps.pipe(
-  Component.provide(Layer.mergeAll(ListArticles.layer, LoadBody.layer)),
+  Component.provide(Layer.mergeAll(listArticlesLayer, loadBodyLayer)),
 );

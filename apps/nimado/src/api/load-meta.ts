@@ -10,6 +10,10 @@ export class LoadMeta extends Query.Service<LoadMeta>()("nimado/LoadMeta", {
   success: Meta,
   error: DataUnavailable,
   staleTime: STALE_TIME,
-}) {
-  public static readonly layer = this.toLayer(withHttpClient(() => loadJson(Meta)(metaPath)));
-}
+}) {}
+
+/**
+ * @hime5 nimado.load-meta.load-meta-layer
+ * @stability experimental
+ */
+export const loadMetaLayer = LoadMeta.toLayer(withHttpClient(() => loadJson(Meta)(metaPath)));

@@ -1,5 +1,5 @@
-export { WatchProjects } from "./watch-projects.ts";
-export { WatchWork } from "./watch-work.ts";
+export { WatchProjects, watchProjectsLayer } from "./watch-projects.ts";
+export { WatchWork, watchWorkLayer } from "./watch-work.ts";
 export { JOIN_KINDS, ProjectSchema } from "./docs.ts";
 export type {
   Block,

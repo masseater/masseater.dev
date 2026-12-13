@@ -5,8 +5,8 @@ import { FetchHttpClient } from "effect/http";
 import type { AsyncResult } from "effect/reactivity";
 import type { Component } from "effect/ui";
 
-import { LoadDay, LoadMeta, LoadShard, LoadTable } from "#/api/index.ts";
-import type { DataUnavailable } from "#/api/index.ts";
+import { loadDayLayer, loadMetaLayer, loadShardLayer, loadTableLayer } from "#/api/index.ts";
+import type { DataUnavailable, LoadDay, LoadShard } from "#/api/index.ts";
 import { dayRequests, hasYoutube, usableSearch } from "#/ranking/index.ts";
 import type { MetaValue, RankingSearch } from "#/ranking/index.ts";
 
@@ -28,10 +28,10 @@ export type RankingQueries = Readonly<{
  * @stability experimental
  */
 export const DataLayer = Layer.mergeAll(
-  LoadMeta.layer,
-  LoadTable.layer,
-  LoadDay.layer,
-  LoadShard.layer,
+  loadMetaLayer,
+  loadTableLayer,
+  loadDayLayer,
+  loadShardLayer,
 ).pipe(Layer.provide(FetchHttpClient.layer));
 
 /** @stability experimental */

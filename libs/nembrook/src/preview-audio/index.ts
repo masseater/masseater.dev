@@ -1,7 +1,7 @@
-export { Player } from "./player.ts";
-export { StopPlayback } from "./stop-playback.ts";
-export { TogglePlayback } from "./toggle-playback.ts";
-export { WatchPlayback } from "./watch-playback.ts";
+export { playerLive } from "./player.ts";
+export { StopPlayback, stopPlaybackLayer } from "./stop-playback.ts";
+export { TogglePlayback, togglePlaybackLayer } from "./toggle-playback.ts";
+export { WatchPlayback, watchPlaybackLayer } from "./watch-playback.ts";
 export {
   auditionClips,
   fileClips,

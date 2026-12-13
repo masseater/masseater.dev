@@ -31,7 +31,7 @@ export const installPublished = Effect.fn("monkey.cli.install")(function* instal
     env,
     timeout: Duration.minutes(INSTALL_MINUTES),
   });
-  return Bool.match(Option.contains(result.exit, SUCCESS), {
+  return Bool.match(result.exit.pipe(Option.contains(SUCCESS)), {
     onTrue: () => Result.succeed<Installed>({ directory, env }),
     onFalse: () => Result.fail(result.output),
   });

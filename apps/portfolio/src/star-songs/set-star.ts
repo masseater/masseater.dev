@@ -28,6 +28,10 @@ export class SetStar extends Command.Service<SetStar>()("portfolio/SetStar", {
   success: StarsSchema,
   error: StarsUnavailable,
   mode: "switch",
-}) {
-  public static readonly layer = this.toLayer(withHttpClient(setStar));
-}
+}) {}
+
+/**
+ * @hime5 portfolio.set-star.set-star-layer
+ * @stability experimental
+ */
+export const setStarLayer = SetStar.toLayer(withHttpClient(setStar));

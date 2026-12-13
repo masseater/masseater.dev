@@ -10,6 +10,10 @@ export class LoadTable extends Query.Service<LoadTable>()("nimado/LoadTable", {
   success: Table,
   error: DataUnavailable,
   staleTime: STALE_TIME,
-}) {
-  public static readonly layer = this.toLayer(withHttpClient(() => loadJson(Table)(tablePath)));
-}
+}) {}
+
+/**
+ * @hime5 nimado.load-table.load-table-layer
+ * @stability experimental
+ */
+export const loadTableLayer = LoadTable.toLayer(withHttpClient(() => loadJson(Table)(tablePath)));

@@ -7,8 +7,12 @@ import type { PlayerShape } from "./playback.ts";
 /** @stability experimental */
 export class Player extends Context.Service<Player, PlayerShape>()(
   "@masseater.dev/nembrook/preview-audio/player",
-) {
-  public static readonly live = Layer.effect(Player, browserPlayer).pipe(
-    Layer.provide(FetchHttpClient.layer),
-  );
-}
+) {}
+
+/**
+ * @hime5 nembrook.player.player-live
+ * @stability experimental
+ */
+export const playerLive = Layer.effect(Player, browserPlayer).pipe(
+  Layer.provide(FetchHttpClient.layer),
+);

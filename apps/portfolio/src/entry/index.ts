@@ -1,6 +1,6 @@
 export { categoryOf, collectionOf, entries, entryOf } from "./entries.ts";
 export { feedXml } from "./feed.ts";
-export { LoadBody } from "./load-body.ts";
+export { LoadBody, loadBodyLayer } from "./load-body.ts";
 export { findLoadedBody, preloadBody } from "./body.ts";
 export { CategorySchema, categories, categoryMeta } from "./category.ts";
 export type { Category } from "./category.ts";

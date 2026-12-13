@@ -36,24 +36,28 @@ const commented = (comments: Comments, { kind, text }: Asked): Effect.Effect<boo
 export class SendRequest extends Command.Service<SendRequest>()("ask-claude/SendRequest", {
   args: ARGS,
   mode: "queue",
-}) {
-  public static readonly layer = this.toLayer(
-    Effect.gen(function* build() {
-      const store = yield* Store;
-      const claude = yield* Claude;
-      return Effect.fnUntraced(function* send(asked: Asked) {
-        const { project, ...request } = asked;
-        const path = `projects/${project}/requests`;
-        const now = yield* DateTime.now;
-        const data = { ...request, state: OPEN, created: DateTime.formatIso(now) };
-        const id = yield* store.add({ path, prefix: PREFIX, data });
-        const comments = yield* claude.use("comments");
-        const sent = yield* Option.match(comments, {
-          onNone: () => Effect.succeed(false),
-          onSome: (found) => commented(found, asked),
-        });
-        yield* Effect.when(store.update({ path, id, data: { sent } }), Effect.succeed(sent));
+}) {}
+
+/**
+ * @hime5 nembrook.send-request.send-request-layer
+ * @stability experimental
+ */
+export const sendRequestLayer = SendRequest.toLayer(
+  Effect.gen(function* build() {
+    const store = yield* Store;
+    const claude = yield* Claude;
+    return Effect.fnUntraced(function* send(asked: Asked) {
+      const { project, ...request } = asked;
+      const path = `projects/${project}/requests`;
+      const now = yield* DateTime.now;
+      const data = { ...request, state: OPEN, created: DateTime.formatIso(now) };
+      const id = yield* store.add({ path, prefix: PREFIX, data });
+      const comments = yield* claude.use("comments");
+      const sent = yield* Option.match(comments, {
+        onNone: () => Effect.succeed(false),
+        onSome: (found) => commented(found, asked),
       });
-    }),
-  );
-}
+      yield* Effect.when(store.update({ path, id, data: { sent } }), Effect.succeed(sent));
+    });
+  }),
+);
