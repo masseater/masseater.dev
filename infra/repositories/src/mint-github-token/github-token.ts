@@ -25,7 +25,13 @@ import type {
 } from "#/credential/index.ts";
 import { plainSecret } from "#/plain-secret.ts";
 
-import { AgentRequest, INVALID_REQUEST, failedToken, failureMessage } from "./agent-token.ts";
+import {
+  AgentRequest,
+  INVALID_REQUEST,
+  failedToken,
+  failureMessage,
+  ungrantedToken,
+} from "./agent-token.ts";
 import type { AgentToken, AgentTokenRequest } from "./agent-token.ts";
 import { installationCredentials, isSourceRepository } from "./installation-repository.ts";
 
@@ -184,6 +190,10 @@ const agentToken = (
     const installation = yield* installationOf(env);
     if (Option.isNone(installation)) {
       return failedToken(NOT_INSTALLED);
+    }
+    const ungranted = ungrantedToken(AGENT_PERMISSIONS[mode], installation.value.permissions);
+    if (Option.isSome(ungranted)) {
+      return ungranted.value;
     }
     const minted = yield* createInstallationAccessToken({
       installation_id: installation.value.id,

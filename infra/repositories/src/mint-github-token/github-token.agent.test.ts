@@ -123,10 +123,13 @@ type TokenBody = typeof TokenRequestBody.Type;
 
 const decodeBody = Schema.decodeUnknownEffect(TokenRequestBody);
 
-const answering = (answer: (body: TokenBody) => Response): MutableRef.MutableRef<TokenBody[]> => {
+const answering = (
+  answer: (body: TokenBody) => Response,
+  granted: Readonly<Record<string, string>> = APP_PERMISSIONS,
+): MutableRef.MutableRef<TokenBody[]> => {
   const seen = MutableRef.make<TokenBody[]>([]);
   network.use(
-    http.get(INSTALLATION, () => Response.json(installation)),
+    http.get(INSTALLATION, () => Response.json({ ...installation, permissions: granted })),
     http.post(ACCESS_TOKENS, ({ request }) =>
       Effect.runPromise(
         Effect.promise(() => request.json()).pipe(
@@ -209,6 +212,21 @@ test("どちらのモードでも GitHub App が持つ権限より広くは求�
 
       expect(MutableRef.get(seen)).toHaveLength(BOTH_MODES);
       expect(extra).toStrictEqual([]);
+    }),
+  ));
+
+test("インストールがまだ認めていない権限があれば、その権限を挙げた failed を返し GitHub にトークンを求めない", () =>
+  Effect.runPromise(
+    Effect.gen(function* ungranted() {
+      const seen = answering(issuedToken, {
+        ...Rec.remove(APP_PERMISSIONS, "issues"),
+        actions: "read",
+      });
+      const token = yield* mint({ repository: "masseater.dev", mode: "write" });
+
+      expect(token.status).toBe("failed");
+      expect(token.status === "failed" && token.message).toContain("actions:write, issues:write");
+      expect(MutableRef.get(seen)).toStrictEqual([]);
     }),
   ));
 
