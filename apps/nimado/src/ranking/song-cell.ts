@@ -17,7 +17,7 @@ export const SongCell = <Msg>({
 }>): HtmlElement<Msg, "button"> =>
   html.button
     .attrs({ type: "button", "aria-expanded": `${open}` })
-    .class("text-left")
+    .class("text-start")
     .on("click", onToggle)
     .children(
       html.span.class("font-medium").children(entry.name),

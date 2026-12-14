@@ -1,9 +1,10 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
-import { targets } from "#/config/index.ts";
+import { messages, targets } from "#/config/index.ts";
 import type { Target } from "#/config/index.ts";
 
 import { WikiLink } from "./wiki-link.ts";
@@ -37,15 +38,17 @@ const WikiLogo = <Msg>({
       html.svgText
         .class("fill-wiki-text font-serif")
         .attrs({ "font-size": "30", "text-anchor": "middle", x: "32", y: "40" })
-        .children(config.logoLetter),
+        .children(verbatim(config.logoLetter)),
     );
 
 const WikiWordmark = <Msg>({ html, config }: WikiView<Msg>): HtmlElement<Msg, "span"> =>
   html.span
     .class("flex flex-col")
     .children(
-      html.span.class("text-wiki-text font-serif text-2xl leading-tight").children(config.name),
-      html.span.class("text-wiki-subtle text-xs").children(config.tagline),
+      html.span
+        .class("text-wiki-text font-serif text-2xl leading-tight")
+        .children(verbatim(config.name)),
+      html.span.class("text-wiki-subtle text-xs").children(config.tagline()),
     );
 
 const navItem = <Msg>(
@@ -59,18 +62,20 @@ const WikiNav = <Msg>(options: WikiView<Msg>): HtmlElement<Msg, "nav"> => {
   const { html, config } = options;
   const home = pipe(
     config.home,
-    Option.map(({ label }) => navItem(options, targets.home, label)),
+    Option.map(({ label }) => navItem(options, targets.home, verbatim(label))),
     Option.toArray,
   );
+  const main = messages.text("mainPage");
+  const categories = messages.text("categories");
   return html.nav
     .class("ms-auto text-sm")
-    .attrs({ "aria-label": config.labels.nav(config.name) })
+    .attrs({ "aria-label": messages.text("nav", { name: config.name }) })
     .children(
       html.ul
         .class("flex flex-wrap gap-x-4 gap-y-1")
         .children(
-          navItem(options, targets.main, config.labels.mainPage),
-          navItem(options, targets.categories, config.labels.categories),
+          navItem(options, targets.main, main),
+          navItem(options, targets.categories, categories),
           ...home,
         ),
     );

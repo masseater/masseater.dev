@@ -17,7 +17,7 @@ export type WeekValue = Readonly<{
 }>;
 
 /** @hime5 portal.weeks.weeks.month-value */
-export type MonthValue = Readonly<{ key: string; label: string; weeks: readonly WeekValue[] }>;
+export type MonthValue = Readonly<{ key: string; weeks: readonly WeekValue[] }>;
 
 /** @hime5 portal.weeks.weeks.dated */
 type Dated = Readonly<{ start: string; memo: MemoValue }>;
@@ -69,14 +69,6 @@ const dayLabel = (start: string): string =>
     Option.getOrElse(() => start),
   );
 
-const monthLabel = (start: string): string =>
-  pipe(
-    DateTime.make(start),
-    Option.map((first) => DateTime.toPartsUtc(first)),
-    Option.map(({ year, month }) => `${String(year)}年${String(month)}月`),
-    Option.getOrElse(() => monthKeyOf(start)),
-  );
-
 const includesWord =
   (keyword: string) =>
   (memo: MemoValue): boolean =>
@@ -125,7 +117,6 @@ const weekOf = ([start, group]: Grouped<Dated>, index: number): WeekValue => ({
 
 const monthOf = ([key, weeks]: Grouped<WeekValue>): MonthValue => ({
   key,
-  label: monthLabel(Arr.headNonEmpty(weeks).start),
   weeks,
 });
 

@@ -7,11 +7,8 @@ import { PersonLink } from "#/person/index.ts";
 import { SearchCatalog, withSearch } from "#/read-catalog/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import { SongLink } from "#/song/index.ts";
-import { KeywordForm, Loaded, PageSections, PillItem, Titled } from "#/ui/index.ts";
-import { VideoList } from "#/video/index.ts";
-
-/** @hime5 med-db.search-page.label */
-const LABEL = "曲・メドレー・担当者";
+import { messages, KeywordForm, Loaded, PageSections, PillItem, Titled } from "#/ui/index.ts";
+import { VideoList, uploaderOf } from "#/video/index.ts";
 
 const pills = <Msg>(
   html: Html.H<Msg>,
@@ -23,8 +20,6 @@ const pills = <Msg>(
   );
   return html.ul.class("flex flex-wrap gap-2").attr("role", "list").children(listed);
 };
-
-const uploaderOf = ({ uploader }: Readonly<{ uploader: string | null }>): string => uploader ?? "";
 
 const keywordArgs = (keyword: string | undefined): Readonly<{ keyword: string }> | undefined =>
   pipe(
@@ -50,26 +45,34 @@ const results = <Msg>(
   return html.div
     .class("contents")
     .children(
-      Titled(html, { title: "曲", count: songs.length }, pills(html, songLinks)),
       Titled(
         html,
-        { title: "メドレー", count: videos.length },
+        { title: messages.text("songsTitle"), count: songs.length },
+        pills(html, songLinks),
+      ),
+      Titled(
+        html,
+        { title: messages.text("videosTitle"), count: videos.length },
         VideoList(html, { videos, describe: uploaderOf }),
       ),
-      Titled(html, { title: "担当者", count: people.length }, pills(html, personLinks)),
+      Titled(
+        html,
+        { title: messages.text("peopleTitle"), count: people.length },
+        pills(html, personLinks),
+      ),
     );
 };
 
 const searchBox = <Msg>(html: Html.H<Msg>, keyword: string): HtmlElement<Msg, "div"> => {
   const form = KeywordForm(html, {
     action: AppRoute.print(AppRoute.Search({ search: {} })),
-    label: LABEL,
+    label: messages.text("searchLabel"),
     keyword,
   });
   return html.div
     .class("flex flex-col gap-3")
     .children(
-      html.h1.class("font-display text-3xl").children(`「${keyword}」の検索結果`),
+      html.h1.class("font-display text-3xl").children(messages.text("searchResults", { keyword })),
       html.div.class("max-w-xl").children(form),
     );
 };

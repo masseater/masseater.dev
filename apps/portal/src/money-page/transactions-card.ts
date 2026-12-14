@@ -7,13 +7,14 @@ import {
   TableRow,
 } from "@masseater.dev/effect-ui";
 import type { ColumnHeading, HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { buttonVariants } from "@r_masseater/react-ui/button-variants";
 import { Array as Arr, Option, Struct, pipe } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import type { Html } from "effect/ui/html";
 
 import { accountLabel, categoryLabel } from "#/money-page/labels.ts";
-import { MoneyLink, SIGNED_YEN } from "#/money/index.ts";
+import { MoneyLink, signedYen } from "#/money/index.ts";
 import type {
   PeriodValue,
   SettingsValue,
@@ -22,29 +23,15 @@ import type {
 } from "#/money/index.ts";
 import type { MoneySearchValue } from "#/routes/index.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { Loaded, Section, SelectField } from "#/ui/index.ts";
+import { Loaded, Section, SelectField, messages } from "#/ui/index.ts";
 import type { Choice } from "#/ui/index.ts";
 
-/** @hime5 portal.transactions-card.text */
-const TEXT = {
-  title: "すべての出入金",
-  empty: "条件に合う取引はありません",
-  table: "出入金",
-  category: "カテゴリー",
-  account: "口座",
-  all: "すべて",
-  apply: "絞り込む",
-  first: "最初のページ",
-  next: "次の 100 件",
-} as const;
-
-/** @hime5 portal.transactions-card.columns */
-const COLUMNS: readonly ColumnHeading[] = [
-  { label: "日付", className: "w-28" },
-  { label: "摘要" },
-  { label: TEXT.category, className: "w-40" },
-  { label: TEXT.account, className: "w-36" },
-  { label: "金額", className: "w-32 text-right" },
+const columns = (): readonly ColumnHeading[] => [
+  { key: "date", label: messages.text("columnDate"), className: "w-28" },
+  { key: "summary", label: messages.text("columnSummary") },
+  { key: "category", label: messages.text("transactionsCardCategory"), className: "w-40" },
+  { key: "account", label: messages.text("transactionsCardAccount"), className: "w-36" },
+  { key: "amount", label: messages.text("columnAmount"), className: "w-32 text-end" },
 ];
 
 /** @hime5 portal.transactions-card.cursor */
@@ -84,13 +71,13 @@ const CategoryCell = <Msg>({
 const categoryChoices = (settings: SettingsValue): readonly Choice[] =>
   pipe(
     settings.categories,
-    Arr.map((category) => ({ value: category.id, label: category.label })),
+    Arr.map((category) => ({ value: category.id, label: verbatim(category.label) })),
   );
 
 const accountChoices = (settings: SettingsValue): readonly Choice[] =>
   pipe(
     settings.accounts,
-    Arr.map((account) => ({ value: account.id, label: account.name })),
+    Arr.map((account) => ({ value: account.id, label: verbatim(account.name) })),
   );
 
 /** @hime5 portal.transactions-card.filter-action */
@@ -104,24 +91,26 @@ const TransactionRow = <Msg>({
   html: Html.H<Msg>;
   labels: Labels;
   transaction: TransactionValue;
-}>): HtmlElement<Msg, "tr"> =>
-  TableRow(html)
+}>): HtmlElement<Msg, "tr"> => {
+  const description = verbatim(transaction.description);
+  return TableRow(html)
     .key(String(transaction.id))
     .children(
-      TableCell(html).class("align-top tabular-nums").children(transaction.date),
+      TableCell(html).class("align-top tabular-nums").children(verbatim(transaction.date)),
       TableCell(html)
         .class("align-top whitespace-normal")
         .children(
-          html.p.class("break-words").children(transaction.description),
+          html.p.class("break-words").children(description),
           Subline(html, transaction.memo),
         ),
       CategoryCell({ html, labels, transaction }),
       TableCell(html).class("align-top").children(labels.account(transaction.accountId)),
       TableCell(html)
-        .class("data-[in=true]:text-income-strong text-right align-top font-bold tabular-nums")
+        .class("data-[in=true]:text-income-strong text-end align-top font-bold tabular-nums")
         .attr("data-in", String(transaction.amount > INCOME))
-        .children(SIGNED_YEN.format(transaction.amount)),
+        .children(signedYen(transaction.amount)),
     );
+};
 
 const Filters = <Msg>({
   html,
@@ -142,21 +131,23 @@ const Filters = <Msg>({
       html.input.attrs({ name: "to", type: "hidden", value: period.to }),
       SelectField({
         html,
-        all: TEXT.all,
+        all: messages.text("transactionsCardAll"),
         choices: categoryChoices(settings),
-        label: TEXT.category,
+        label: messages.text("transactionsCardCategory"),
         name: "category",
         value: search.category ?? "",
       }),
       SelectField({
         html,
-        all: TEXT.all,
+        all: messages.text("transactionsCardAll"),
         choices: accountChoices(settings),
-        label: TEXT.account,
+        label: messages.text("transactionsCardAccount"),
         name: "account",
         value: search.account ?? "",
       }),
-      Button({ html, variant: "outline" }).attr("type", "submit").children(TEXT.apply),
+      Button({ html, variant: "outline" })
+        .attr("type", "submit")
+        .children(messages.text("transactionsCardApply")),
     );
 
 const PagerLink = <Msg>({
@@ -184,12 +175,24 @@ const Pager = <Msg>({
   html.nav.class("flex justify-end gap-2").children(
     pipe(
       Option.fromUndefinedOr(search.cursor),
-      Option.map(() => PagerLink({ html, label: TEXT.first, search: Struct.omit(search, CURSOR) })),
+      Option.map(() =>
+        PagerLink({
+          html,
+          label: messages.text("transactionsCardFirst"),
+          search: Struct.omit(search, CURSOR),
+        }),
+      ),
       Option.getOrNull,
     ),
     pipe(
       Option.fromNullOr(next),
-      Option.map((cursor) => PagerLink({ html, label: TEXT.next, search: { ...search, cursor } })),
+      Option.map((cursor) =>
+        PagerLink({
+          html,
+          label: messages.text("transactionsCardNext"),
+          search: { ...search, cursor },
+        }),
+      ),
       Option.getOrNull,
     ),
   );
@@ -221,13 +224,16 @@ const TransactionList = <Msg>({
 }>): HtmlElement<Msg, "div"> =>
   html.div.class("flex flex-col gap-4").children(
     Arr.match(page.transactions, {
-      onEmpty: () => html.p.class("text-muted-foreground text-sm").children(TEXT.empty),
+      onEmpty: () =>
+        html.p
+          .class("text-muted-foreground text-sm")
+          .children(messages.text("transactionsCardEmpty")),
       onNonEmpty: (transactions) =>
         Table({
           html,
-          label: TEXT.table,
+          label: messages.text("transactionsCardTable"),
           children: [
-            ColumnHeadings({ html, columns: COLUMNS }),
+            ColumnHeadings({ html, columns: columns() }),
             TableBody(html).children(rowsOf({ html, labels, transactions })),
           ],
         }),
@@ -252,7 +258,7 @@ export const TransactionsCard = <Msg, Failure>({
   const labels = { category: categoryLabel(settings), account: accountLabel(settings) };
   return Section({
     html,
-    title: TEXT.title,
+    title: messages.text("transactionsCardTitle"),
     children: [
       Filters({ html, period, search, settings }),
       Loaded({

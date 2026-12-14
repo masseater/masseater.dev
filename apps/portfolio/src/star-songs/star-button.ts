@@ -8,11 +8,8 @@ import { ReadStars } from "#/star-songs/read-stars.ts";
 import { SetStar } from "#/star-songs/set-star.ts";
 import { starsLayer } from "#/star-songs/star-client.ts";
 import { onlyInBrowser } from "#/star-songs/star-http.ts";
-import { StarsSchema, toggleStar } from "#/star-songs/star-state.ts";
+import { StarsSchema, starLabel, toggleStar } from "#/star-songs/star-state.ts";
 import type { StarState } from "#/star-songs/star-state.ts";
-
-/** @hime5 portfolio.star-button.star-label */
-const STAR_LABEL = "スター";
 
 /** @hime5 portfolio.star-button.starred */
 const STARRED = "★";
@@ -116,7 +113,7 @@ const StarButtonNoDeps = Html.component({
     const button = html.button
       .attrs({
         type: "button",
-        "aria-label": STAR_LABEL,
+        "aria-label": starLabel(),
         "aria-pressed": `${face.starred}`,
         "aria-busy": `${face.pending}`,
       })

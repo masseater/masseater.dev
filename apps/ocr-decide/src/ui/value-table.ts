@@ -8,26 +8,27 @@ import {
   TableRowHead,
 } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 /** @stability experimental */
 export interface Column<Row> {
   readonly id: string;
-  readonly label: string;
-  readonly cell: (row: Row) => string;
+  readonly label: LocalizedText;
+  readonly cell: (row: Row) => LocalizedText;
 }
 
 /** @stability experimental */
 export interface ValueTableOptions<Msg, Row> {
   readonly html: Html.H<Msg>;
   readonly id: string;
-  readonly title: string;
-  readonly corner: string;
+  readonly title: LocalizedText;
+  readonly corner: LocalizedText;
   readonly rows: readonly Row[];
   readonly columns: readonly Column<Row>[];
   readonly rowKey: (row: Row) => string;
-  readonly rowLabel: (row: Row) => string;
+  readonly rowLabel: (row: Row) => LocalizedText;
 }
 
 const HeadingRow = <Msg, Row>({

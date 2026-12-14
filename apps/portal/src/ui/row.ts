@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -9,7 +10,7 @@ export const Row = <Msg>({
   children,
 }: Readonly<{
   html: Html.H<Msg>;
-  lead: string;
+  lead: LocalizedText;
   children: View.Children<Msg, never>;
 }>): HtmlElement<Msg, "li"> =>
   html.li

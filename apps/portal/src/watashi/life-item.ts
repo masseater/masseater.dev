@@ -1,5 +1,8 @@
+import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 
+import { messages } from "#/config/index.ts";
 import { TimeOut, shownTime } from "#/model/index.ts";
 
 /** @hime5 portal.watashi.life-item.names */
@@ -32,20 +35,25 @@ export const LifePage = Schema.Struct({ total: Schema.Int, items: Schema.Array(L
 export type LifeItemValue = typeof LifeItem.Type;
 
 /** @hime5 portal.life-item.record-labels */
-const RECORD_LABELS: Readonly<Record<string, string>> = {
-  life_event: "出来事",
-  media_item: "作品",
-  profile_fact: "事実",
-  metric_goal: "目標",
-  owner_reflection: "振り返り",
-  todo: "ToDo",
-  event_kind: "種類",
-  metric_definition: "指標",
+const RECORD_LABELS: Readonly<Record<string, () => LocalizedText>> = {
+  life_event: () => messages.text("recordLifeEvent"),
+  media_item: () => messages.text("recordMediaItem"),
+  profile_fact: () => messages.text("recordProfileFact"),
+  metric_goal: () => messages.text("recordMetricGoal"),
+  owner_reflection: () => messages.text("recordReflection"),
+  todo: () => messages.text("recordTodo"),
+  event_kind: () => messages.text("recordEventKind"),
+  metric_definition: () => messages.text("recordMetricDefinition"),
 };
 
 const recordOf = (ref: string): string => pipe(ref, Str.split(":"), Arr.headNonEmpty);
 
-export const recordLabel = (ref: string): string => RECORD_LABELS[recordOf(ref)] ?? recordOf(ref);
+/** @stability experimental */
+export const recordLabel = (ref: string): LocalizedText =>
+  Option.match(Option.fromUndefinedOr(RECORD_LABELS[recordOf(ref)]), {
+    onNone: () => verbatim(recordOf(ref)),
+    onSome: (label) => label(),
+  });
 
 export const headline = (item: LifeItemValue): string =>
   pipe(

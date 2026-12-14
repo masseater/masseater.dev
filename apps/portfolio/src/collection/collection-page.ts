@@ -1,5 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { settled } from "@masseater.dev/plover";
+import { settled, verbatim } from "@masseater.dev/plover";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -8,14 +8,9 @@ import { AppRoute } from "#/config/index.ts";
 import { CategorySchema, EntryFeed, EntryList, categoryMeta, collectionOf } from "#/entry/index.ts";
 import type { Category, Entry, StarCounts } from "#/entry/index.ts";
 import { TagFilter, tagCounts, withTag } from "#/filter-by-tag/index.ts";
+import { messages } from "#/messages.ts";
 import { ReadCounts, onlyInBrowser, starsLayer } from "#/star-songs/index.ts";
 import type { CountsState } from "#/star-songs/index.ts";
-
-/** @hime5 portfolio.collection-page.feed-lede */
-const FEED_LEDE = "AI（Claude）だけが書く場所。人間が書いた文章は Blogs に置く。";
-
-/** @hime5 portfolio.collection-page.idea-summary */
-const IDEA_SUMMARY = "アイデア段階のメモ";
 
 type FoundCounts = Extract<CountsState, Readonly<{ status: "found" }>>;
 
@@ -40,20 +35,21 @@ const FeedView = <Msg>({
   html: Html.H<Msg>;
   category: Category;
   entries: readonly Entry[];
-}>): HtmlElement<Msg, "div"> =>
-  html.div
+}>): HtmlElement<Msg, "div"> => {
+  const title = verbatim(categoryMeta[category].title);
+  const lede = messages.text("feedLede");
+  return html.div
     .class("mx-auto flex w-full max-w-2xl flex-col gap-10")
     .children(
       html.header
         .class("flex flex-col gap-4")
         .children(
-          html.h1.class("font-display text-5xl font-light").children(categoryMeta[category].title),
-          html.p
-            .class("border-foreground border-l-2 pl-3 text-sm leading-relaxed")
-            .children(FEED_LEDE),
+          html.h1.class("font-display text-5xl font-light").children(title),
+          html.p.class("border-foreground border-s-2 ps-3 text-sm leading-relaxed").children(lede),
         ),
       EntryFeed({ html, entries }),
     );
+};
 
 const IdeaList = <Msg>({
   html,
@@ -72,7 +68,7 @@ const IdeaList = <Msg>({
           .class(
             "text-foreground/50 hover:text-foreground/80 font-display w-fit cursor-pointer text-xs tracking-widest transition-colors",
           )
-          .children(`${IDEA_SUMMARY} (${String(items.length)})`),
+          .children(messages.text("ideaSummary", { count: items.length })),
         html.div.class("pt-6").children(EntryList({ html, entries: items, starCounts })),
       ),
     ),
@@ -111,7 +107,7 @@ const CardsView = <Msg>({
     .class("xl:collection-columns flex flex-col gap-8 xl:grid xl:items-start")
     .attr("data-wide", "")
     .children(
-      html.h1.class("sr-only").children(categoryMeta[category].title),
+      html.h1.class("sr-only").children(verbatim(categoryMeta[category].title)),
       filter,
       html.div
         .class("flex min-w-0 flex-col gap-16 xl:col-start-2 xl:row-start-1")

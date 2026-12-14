@@ -1,4 +1,4 @@
-export { articles, articleTitles, blogPath, COLLECTION_TITLE } from "./articles.ts";
+export { articles, articleTitles, blogPath } from "./articles.ts";
 export type { Article } from "./articles.ts";
 export { ROOT, techniqueList, techniqueOf, techniquePath } from "./technique.ts";
 export type { Origin, Technique } from "./technique.ts";

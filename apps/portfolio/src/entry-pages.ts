@@ -1,4 +1,4 @@
-import { page } from "@masseater.dev/plover";
+import { page, verbatim } from "@masseater.dev/plover";
 import type { PageMap } from "@masseater.dev/plover";
 import { Option } from "effect";
 
@@ -7,7 +7,7 @@ import type { AppRoute } from "#/config/index.ts";
 import { EntryPage } from "#/entry-page/index.ts";
 import { categoryMeta, categoryOf, entryOf } from "#/entry/index.ts";
 
-import { NOT_FOUND_HEAD } from "./site-options.ts";
+import { notFoundHead } from "./site-options.ts";
 
 /**
  * @hime5 portfolio.entry-pages.entry-pages
@@ -23,8 +23,11 @@ export const entryPages: Pick<PageMap<typeof AppRoute>, "Collection" | "Entry"> 
     found: ({ params }) => Option.isSome(categoryOf(params.category)),
     head: ({ params }) =>
       Option.match(categoryOf(params.category), {
-        onNone: () => NOT_FOUND_HEAD,
-        onSome: (category) => categoryMeta[category],
+        onNone: notFoundHead,
+        onSome: (category) => ({
+          title: verbatim(categoryMeta[category].title),
+          description: verbatim(categoryMeta[category].description),
+        }),
       }),
     prefetch: false,
   }),
@@ -37,8 +40,11 @@ export const entryPages: Pick<PageMap<typeof AppRoute>, "Collection" | "Entry"> 
     found: ({ params }) => Option.isSome(entryOf(params)),
     head: ({ params }) =>
       Option.match(entryOf(params), {
-        onNone: () => NOT_FOUND_HEAD,
-        onSome: ({ title, description }) => ({ title, description }),
+        onNone: notFoundHead,
+        onSome: ({ title, description }) => ({
+          title: verbatim(title),
+          description: verbatim(description),
+        }),
       }),
     prefetch: false,
   }),

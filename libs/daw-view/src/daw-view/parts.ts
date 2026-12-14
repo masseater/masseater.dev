@@ -10,9 +10,9 @@ const ROOT = [
   "mx-auto",
   "max-w-[1180px]",
   "pt-10",
-  "pr-[max(16px,env(safe-area-inset-right,0px))]",
+  "pe-[max(16px,env(safe-area-inset-right,0px))]",
   "pb-14",
-  "pl-[max(16px,env(safe-area-inset-left,0px))]",
+  "ps-[max(16px,env(safe-area-inset-left,0px))]",
   "max-sm:pt-7",
   "max-sm:pb-12",
 ] as const;

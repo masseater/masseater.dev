@@ -1,25 +1,19 @@
 import { Button } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
+import { formatDateTime, verbatim } from "@masseater.dev/plover";
 import type { ViewNode } from "@masseater.dev/watashi-protocol";
-import { Array as Arr, Option, Schema, pipe } from "effect";
+import { Array as Arr, DateTime, Option, Schema, pipe } from "effect";
 import type { View } from "effect/ui";
 import { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/routes/index.ts";
-import { Loaded, SearchField, SelectField } from "#/ui/index.ts";
+import { Loaded, SearchField, SelectField, messages } from "#/ui/index.ts";
 import type { Choice } from "#/ui/index.ts";
 import { ReadWeeks, ViewNodes } from "#/watashi/index.ts";
 import type { MemoValue } from "#/watashi/index.ts";
 import { monthsOf, projectsOf } from "#/weeks/weeks.ts";
 import type { MonthValue, WeekValue, WeeksSearchValue } from "#/weeks/weeks.ts";
-
-/** @hime5 portal.weeks-page.text */
-const TEXT = {
-  search: "振り返りを探す",
-  project: "プロジェクト",
-  all: "すべてのプロジェクト",
-  apply: "絞り込む",
-} as const;
 
 /** @hime5 portal.weeks-page.action */
 const ACTION = AppRoute.print(AppRoute.Weeks({ search: {} }));
@@ -91,9 +85,18 @@ const WeekArticle = <Msg>({
     .children(
       html.p
         .class("text-muted-foreground w-24 shrink-0 pt-0.5 font-bold tabular-nums")
-        .children(week.label),
+        .children(verbatim(week.label)),
       WeekContent({ html, week }),
     );
+
+const monthHeading = (key: string): LocalizedText =>
+  pipe(
+    DateTime.make(`${key}-01T00:00:00Z`),
+    Option.match({
+      onNone: () => verbatim(key),
+      onSome: (first) => formatDateTime(first, { timeZone: "UTC", year: "numeric", month: "long" }),
+    }),
+  );
 
 const MonthGroup = <Msg>({
   html,
@@ -102,9 +105,11 @@ const MonthGroup = <Msg>({
   html.section
     .key(month.key)
     .class("flex flex-col gap-6")
-    .attr("aria-label", month.label)
+    .attr("aria-label", monthHeading(month.key))
     .children(
-      html.h2.class("text-muted-foreground border-b pb-1 text-sm font-bold").children(month.label),
+      html.h2
+        .class("text-muted-foreground border-b pb-1 text-sm font-bold")
+        .children(monthHeading(month.key)),
       ...pipe(
         month.weeks,
         Arr.map((week) => WeekArticle({ html, week })),
@@ -114,7 +119,7 @@ const MonthGroup = <Msg>({
 const choicesOf = (projects: readonly string[]): readonly Choice[] =>
   pipe(
     projects,
-    Arr.map((project) => ({ value: project, label: project })),
+    Arr.map((project) => ({ value: project, label: verbatim(project) })),
   );
 
 const Toolbar = <Msg>({
@@ -128,18 +133,21 @@ const Toolbar = <Msg>({
 }>): HtmlElement<Msg, "div"> => {
   const select = SelectField({
     html,
-    all: TEXT.all,
+    all: messages.text("weeksPageAll"),
     choices: choicesOf(projects),
-    label: TEXT.project,
+    label: messages.text("weeksPageProject"),
     name: "project",
     value: search.project ?? "",
   });
+  const apply = Button({ html, variant: "outline" })
+    .attr("type", "submit")
+    .children(messages.text("weeksPageApply"));
   return html.div.class("flex flex-wrap items-end gap-3").children(
     SearchField({
       html,
       action: ACTION,
       kept: { project: search.project },
-      label: TEXT.search,
+      label: messages.text("weeksPageSearch"),
       value: search.keyword,
     }),
     html.form
@@ -148,7 +156,7 @@ const Toolbar = <Msg>({
       .children(
         html.input.attrs({ name: "keyword", type: "hidden", value: search.keyword ?? "" }),
         select,
-        Button({ html, variant: "outline" }).attr("type", "submit").children(TEXT.apply),
+        apply,
       ),
   );
 };

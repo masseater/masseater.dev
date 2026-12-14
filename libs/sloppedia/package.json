@@ -21,7 +21,8 @@
     "./styles.css": "./src/styles.css"
   },
   "dependencies": {
-    "@masseater.dev/effect-ui": "workspace:*"
+    "@masseater.dev/effect-ui": "workspace:*",
+    "@masseater.dev/plover": "workspace:*"
   },
   "devDependencies": {
     "@r_masseater/workers-otel": "catalog:",

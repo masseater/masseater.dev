@@ -5,11 +5,11 @@ import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
 import { tasks } from "#/benchmark/index.ts";
-import { AppRoute, BASE_PATH, SITE_TITLE } from "#/config/index.ts";
+import { AppRoute, BASE_PATH, SITE_TITLE, messages } from "#/config/index.ts";
 import { NotFoundPage } from "#/not-found/index.ts";
 
 import { AppMessage, AppModel, initialState, sortedBy, toggledSeries } from "./model.ts";
-import { NOT_FOUND_HEAD, pageHeadOf, pageOf } from "./page.ts";
+import { notFoundHead, pageHeadOf, pageOf } from "./page.ts";
 
 /** @hime5 decision-bench.app.unhovered */
 const UNHOVERED = { focus: Option.none, hovered: Option.none } as const;
@@ -51,9 +51,10 @@ export const app = pages(AppRoute, {
     Leaderboard: page(BenchPage, { props: (route) => ({ route }), head: pageHeadOf }),
     Task: page(BenchPage, { props: (route) => ({ route }), head: pageHeadOf }),
   },
-  notFound: { head: NOT_FOUND_HEAD, view: NotFoundPage },
+  notFound: { head: notFoundHead, view: NotFoundPage },
   ...pathSitePages({ basePath: BASE_PATH, name: SITE_TITLE, indexed: true }),
   csp: STAGE_SOURCES,
+  i18n: messages,
   prerender: [
     AppRoute.print(AppRoute.Leaderboard()),
     ...pipe(

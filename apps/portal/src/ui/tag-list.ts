@@ -1,9 +1,9 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-/** @hime5 portal.tag-list.label */
-const LABEL = "タグ";
+import { messages } from "#/config/index.ts";
 
 const Tag = <Msg>({
   html,
@@ -15,7 +15,8 @@ const Tag = <Msg>({
       "bg-muted text-secondary-foreground max-w-full truncate rounded-full border px-2 text-xs leading-6",
     )
     .attr("title", tag)
-    .children(tag);
+    .attr("translate", "no")
+    .children(verbatim(tag));
 
 const tagsOf = <Msg>({
   html,
@@ -36,7 +37,7 @@ export const TagList = <Msg>({
     Option.map((some) =>
       html.ul
         .class("flex max-w-full min-w-0 flex-wrap gap-1")
-        .attrs({ "aria-label": LABEL, role: "list" })
+        .attrs({ "aria-label": messages.text("tags"), role: "list" })
         .children(tagsOf({ html, tags: some })),
     ),
     Option.getOrNull,

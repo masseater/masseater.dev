@@ -1,5 +1,8 @@
+import { verbatim } from "@masseater.dev/plover";
+import type { PageHead as PloverHead } from "@masseater.dev/plover";
 import { Array as Arr, Option, pipe } from "effect";
 
+import { messages } from "#/messages.ts";
 import { defaultImage, pageTitle, seo } from "#/seo.ts";
 import type { PageHead } from "#/seo.ts";
 import { techniquePath } from "#/technique/index.ts";
@@ -13,12 +16,10 @@ const descriptionOf = (technique: Technique): string =>
   );
 
 /** @stability experimental */
-export const techniqueSummary = (
-  technique: Technique,
-): Readonly<{
-  title: string;
-  description: string;
-}> => ({ title: `${technique.name}をセイキンダンスで`, description: descriptionOf(technique) });
+export const techniqueSummary = (technique: Technique): PloverHead => ({
+  title: messages.text("techniqueTitle", { name: technique.name }),
+  description: verbatim(descriptionOf(technique)),
+});
 
 /** @stability experimental */
 export const techniqueHead = (technique: Technique): PageHead =>

@@ -1,9 +1,12 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, Hash, Match, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
-import { IMAGE_SEPARATOR, imageCredit } from "#/technique/credit.ts";
+import { messages } from "#/messages.ts";
+import { creditOf } from "#/technique/credit.ts";
 import type { Example, WikiImage } from "#/technique/technique.ts";
 import { YouTubeLink } from "#/ui/index.ts";
 
@@ -16,7 +19,7 @@ const ExternalLink = <Msg>({
   html,
   href,
   label,
-}: Readonly<{ html: Html.H<Msg>; href: string; label: string }>): HtmlElement<Msg, "a"> =>
+}: Readonly<{ html: Html.H<Msg>; href: string; label: LocalizedText }>): HtmlElement<Msg, "a"> =>
   html.a
     .class("decoration-foreground/30 hover:decoration-foreground underline underline-offset-4")
     .attrs({ href, rel: "noreferrer", target: "_blank" })
@@ -52,21 +55,34 @@ const WikiFigure = <Msg>({
   href: string;
   label: string;
   image: WikiImage;
-}>): HtmlElement<Msg, "figure"> =>
-  ExampleFigure({
+}>): HtmlElement<Msg, "figure"> => {
+  const artist = creditOf(image);
+  const parts = messages.rich("imageCaption", { label, artist, license: image.license });
+  const fileOf = (name: string): string => {
+    if (name === "credit") {
+      return image.file;
+    }
+    return href;
+  };
+  return ExampleFigure({
     html,
     image: { alt: label, src: image.src, width: image.width, height: image.height },
-    caption: [
-      ExternalLink({ html, href, label }),
-      IMAGE_SEPARATOR,
-      ExternalLink({ html, href: image.file, label: imageCredit(image) }),
-    ],
+    caption: pipe(
+      parts,
+      Arr.map(({ text, tag }) =>
+        Option.match(tag, {
+          onNone: () => text,
+          onSome: (name) => ExternalLink({ html, href: fileOf(name), label: text }),
+        }),
+      ),
+    ),
   });
+};
 
 const LinkExample = <Msg>(html: Html.H<Msg>, example: ExampleOf<"link">): View.Content<Msg> =>
   Option.match(example.image, {
     onNone: (): View.Content<Msg> =>
-      ExternalLink({ html, href: example.href, label: example.label }),
+      ExternalLink({ html, href: example.href, label: verbatim(example.label) }),
     onSome: (image) => WikiFigure({ html, href: example.href, label: example.label, image }),
   });
 
@@ -76,7 +92,7 @@ const ImageExample = <Msg>(html: Html.H<Msg>, image: ExampleOf<"image">): View.C
     image,
     caption: pipe(
       Option.fromUndefinedOr(image.credit),
-      Option.map(({ href, text }) => ExternalLink({ html, href, label: text })),
+      Option.map(({ href, text }) => ExternalLink({ html, href, label: verbatim(text) })),
       Option.toArray,
     ),
   });

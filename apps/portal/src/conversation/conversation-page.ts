@@ -1,16 +1,15 @@
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { jstMinute } from "#/model/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import { Loaded, Row, RowList, Section } from "#/ui/index.ts";
 import { ReadConversation } from "#/watashi/index.ts";
 import type { ConversationValue, UtteranceValue } from "#/watashi/index.ts";
-
-/** @hime5 portal.conversation-page.text */
-const TEXT = { title: "会話", label: "持ち主の発言", empty: "発言はない", more: "続き" } as const;
 
 const UtteranceRow = <Msg>({
   html,
@@ -18,11 +17,11 @@ const UtteranceRow = <Msg>({
 }: Readonly<{ html: Html.H<Msg>; utterance: UtteranceValue }>): HtmlElement<Msg, "li"> =>
   Row({
     html,
-    lead: jstMinute(utterance.timestamp),
+    lead: verbatim(jstMinute(utterance.timestamp)),
     children: [
       html.p
         .class("text-foreground text-sm leading-relaxed break-words whitespace-pre-wrap")
-        .children(utterance.text),
+        .children(verbatim(utterance.text)),
     ],
   }).key(utterance.uuid);
 
@@ -33,9 +32,12 @@ const Utterances = <Msg>({
   | HtmlElement<Msg, "p">
   | HtmlElement<Msg, "ul"> =>
   Arr.match(utterances, {
-    onEmpty: () => html.p.class("text-muted-foreground text-sm").children(TEXT.empty),
+    onEmpty: () =>
+      html.p
+        .class("text-muted-foreground text-sm")
+        .children(messages.text("conversationPageEmpty")),
     onNonEmpty: (spoken) =>
-      RowList({ html, label: TEXT.label }).children(
+      RowList({ html, label: messages.text("conversationPageLabel") }).children(
         pipe(
           spoken,
           Arr.map((utterance) => UtteranceRow({ html, utterance })),
@@ -62,7 +64,7 @@ const MoreLink = <Msg>({
         }),
       })
         .class("text-link self-end underline underline-offset-3")
-        .children(TEXT.more),
+        .children(messages.text("conversationPageMore")),
     ),
     Option.getOrNull,
   );
@@ -92,8 +94,8 @@ export const ConversationPage = Html.component({
       onSuccess: (conversation) =>
         Section({
           html,
-          title: TEXT.title,
-          meta: Option.some(conversation.sessionId),
+          title: messages.text("conversationPageTitle"),
+          meta: verbatim(conversation.sessionId),
           children: [
             Utterances({ html, utterances: conversation.utterances }),
             MoreLink({ html, conversation }),

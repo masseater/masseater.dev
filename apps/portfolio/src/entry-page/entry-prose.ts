@@ -14,9 +14,12 @@ export const EntryProse = <Msg>({
   html,
   entry,
 }: Readonly<{ html: Html.H<Msg>; entry: Entry }>): HtmlElement<Msg, "div"> =>
-  html.div.class(PROSE_CLASS).children(
-    Option.match(findLoadedBody(entry), {
-      onNone: () => [],
-      onSome: (body) => entryBody({ html, body }),
-    }),
-  );
+  html.div
+    .class(PROSE_CLASS)
+    .attr("translate", "no")
+    .children(
+      Option.match(findLoadedBody(entry), {
+        onNone: () => [],
+        onSome: (body) => entryBody({ html, body }),
+      }),
+    );

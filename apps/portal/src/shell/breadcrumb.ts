@@ -5,15 +5,13 @@ import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 import { ChevronRight } from "lucide";
 
+import { messages } from "#/config/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import type { AppRouteValue } from "#/routes/index.ts";
 import { currentOf } from "#/ui/index.ts";
 
 import { crumbsOf } from "./crumbs.ts";
 import type { Crumb } from "./crumbs.ts";
-
-/** @hime5 portal.breadcrumb.label */
-const LABEL = "現在地";
 
 /** @hime5 portal.breadcrumb.first */
 const FIRST = 0;
@@ -51,7 +49,7 @@ const CrumbItem = <Msg>({
   last: boolean;
 }>): HtmlElement<Msg, "li"> =>
   html.li
-    .key(crumb.label)
+    .key(crumb.key)
     .class("flex min-w-0 items-center gap-1.5")
     .children(
       !first && Icon({ html, node: ChevronRight }).class("text-muted-foreground size-3.5 shrink-0"),
@@ -82,6 +80,6 @@ export const Breadcrumb = <Msg>({
   const items = itemsOf({ html, crumbs: crumbsOf(route) });
   return html.nav
     .class("min-w-0")
-    .attr("aria-label", LABEL)
+    .attr("aria-label", messages.text("breadcrumb"))
     .children(html.ol.class("flex min-w-0 items-center gap-1.5 text-sm").children(items));
 };

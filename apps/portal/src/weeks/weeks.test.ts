@@ -29,7 +29,7 @@ const outline = (months: readonly MonthValue[]): unknown =>
   pipe(
     months,
     Arr.map((month) => ({
-      month: month.label,
+      month: month.key,
       weeks: pipe(
         month.weeks,
         Arr.map((week) => ({
@@ -48,14 +48,14 @@ describe("週次振り返りの並べ方", () => {
   it("新しい週から月ごとにまとめ、直近 2 週だけを開き、同じ週のプロジェクトを 1 つにする", () => {
     expect(outline(monthsOf({})(memos))).toStrictEqual([
       {
-        month: "2026年11月",
+        month: "2026-11",
         weeks: [
           { label: "11/23–29", recent: true, projects: ["other-project", "個人PJ"] },
           { label: "11/16–22", recent: true, projects: ["個人PJ"] },
         ],
       },
       {
-        month: "2026年10月",
+        month: "2026-10",
         weeks: [{ label: "10/26–11/1", recent: false, projects: ["個人PJ"] }],
       },
     ]);
@@ -64,7 +64,7 @@ describe("週次振り返りの並べ方", () => {
   it("プロジェクトと言葉で絞る", () => {
     expect(outline(monthsOf({ project: "個人PJ", keyword: "監査" })(memos))).toStrictEqual([
       {
-        month: "2026年11月",
+        month: "2026-11",
         weeks: [{ label: "11/16–22", recent: true, projects: ["個人PJ"] }],
       },
     ]);

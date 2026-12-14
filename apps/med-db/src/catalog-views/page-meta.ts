@@ -5,8 +5,8 @@ import { Head } from "effect/ui";
 import { HtmlHead } from "effect/ui/html";
 
 import type { PersonDetail, SongDetail, VideoDetail } from "#/catalog-views/published.ts";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_ORIGIN } from "#/config/index.ts";
-import { VIDEO_KIND_LABEL } from "#/video/index.ts";
+import { VIDEO_KIND_LABEL } from "#/catalog/index.ts";
+import { SITE_NAME, SITE_ORIGIN } from "#/config/index.ts";
 
 /**
  * @hime5 med-db.page-meta.page-meta
@@ -29,28 +29,6 @@ const joined = (parts: readonly Option.Option<string>[]): string =>
 
 const when = (condition: boolean, text: () => string): Option.Option<string> =>
   Bool.match(condition, { onTrue: () => Option.some(text()), onFalse: () => Option.none() });
-
-const listMeta = (path: string, name: string, description: string): PageMeta => ({
-  path,
-  title: titled(name),
-  description,
-  image: Option.none(),
-});
-
-/**
- * @hime5 med-db.page-meta.list-metas
- * @stability experimental
- */
-export const listMetas = {
-  videos: listMeta("/videos", "メドレー", "登録されているメドレー・合作の一覧です。"),
-  songs: listMeta(
-    "/songs",
-    "曲",
-    "素材として使われた曲の一覧です。使われた本数の多い順に並びます。",
-  ),
-  people: listMeta("/people", "担当者", "パートを担当した人の一覧です。"),
-  search: listMeta("/search", "検索", SITE_DESCRIPTION),
-} as const;
 
 /** @stability experimental */
 export const videoMeta = (video: VideoDetail): PageMeta => {

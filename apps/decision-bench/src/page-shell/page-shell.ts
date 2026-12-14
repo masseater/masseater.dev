@@ -1,6 +1,8 @@
 import { Icon } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { DateTime, Option, String as Str, pipe } from "effect";
+import { formatDateTime, verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
+import { DateTime, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 import { Clock } from "lucide";
@@ -9,23 +11,14 @@ import { summary, TaskNav } from "#/benchmark/index.ts";
 import { ModelFilter } from "#/filter-models/index.ts";
 import type { PageControls } from "#/page-shell/controls.ts";
 
-/** @hime5 decision-bench.page-shell.time-digits */
-const TIME_DIGITS = 2;
-
-const padTime = (value: number): string => pipe(value.toString(), Str.padStart(TIME_DIGITS, "0"));
-
-const formatUpdatedAt = (iso: string): string =>
+const updatedAt = (iso: string): LocalizedText =>
   pipe(
     DateTime.make(iso),
-    Option.map((time) => {
-      const { hour, minute } = DateTime.toPartsUtc(time);
-      return `${DateTime.formatIsoDateUtc(time)} ${padTime(hour)}:${padTime(minute)} UTC`;
-    }),
-    Option.getOrElse(() => iso),
+    Option.map((time) =>
+      formatDateTime(time, { timeZone: "UTC", dateStyle: "medium", timeStyle: "short" }),
+    ),
+    Option.getOrElse(() => verbatim(iso)),
   );
-
-/** @hime5 decision-bench.page-shell.updated-at */
-const updatedAt = formatUpdatedAt(summary.generatedAt);
 
 /** @stability experimental */
 export const PageShell = <Msg>({
@@ -38,8 +31,9 @@ export const PageShell = <Msg>({
   controls: PageControls<Msg>;
   header: View.Children<Msg, never>;
   children: View.Children<Msg, never>;
-}>): HtmlElement<Msg, "main"> =>
-  html.main
+}>): HtmlElement<Msg, "main"> => {
+  const updated = updatedAt(summary.generatedAt);
+  return html.main
     .class("mx-auto flex w-full max-w-4xl flex-col gap-12 px-4 py-8 sm:px-8")
     .children(
       html.header
@@ -51,6 +45,7 @@ export const PageShell = <Msg>({
         .class("text-muted-foreground flex items-center gap-2 text-xs [&>svg]:size-3")
         .children(
           Icon({ html, node: Clock }),
-          html.time.attr("datetime", summary.generatedAt).children(updatedAt),
+          html.time.attr("datetime", summary.generatedAt).children(updated),
         ),
     );
+};

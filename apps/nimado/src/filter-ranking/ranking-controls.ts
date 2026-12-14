@@ -2,7 +2,8 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Html } from "effect/ui/html";
 
 import type { SearchChangeValue } from "#/filter-ranking/search-change.ts";
-import { PERIOD_LABELS, SORT_LABELS, TEXT } from "#/ranking/index.ts";
+import { messages } from "#/messages.ts";
+import { periodLabels, sortLabels } from "#/ranking/index.ts";
 import type { RankingSearch } from "#/ranking/index.ts";
 import { ChoiceGroup } from "#/ui/index.ts";
 
@@ -27,15 +28,15 @@ export const RankingControls = <Msg>({
     youtube &&
       ChoiceGroup({
         html,
-        label: TEXT.sort,
-        labels: SORT_LABELS,
+        label: messages.text("sort"),
+        labels: sortLabels(),
         value: search.sort,
         onChoose: (sort) => onPick({ sort }),
       }),
     ChoiceGroup({
       html,
-      label: TEXT.period,
-      labels: PERIOD_LABELS,
+      label: messages.text("period"),
+      labels: periodLabels(),
       value: search.period,
       onChoose: (period) => onPick({ period }),
     }),

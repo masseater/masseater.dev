@@ -1,20 +1,13 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr } from "effect";
 import type { Html } from "effect/ui/html";
 
 import type { VideoDetail } from "#/catalog-views/index.ts";
+import { messages } from "#/messages.ts";
 import { Setlist } from "#/part/index.ts";
 import { Titled, TitledWhenAny } from "#/ui/index.ts";
 import { VideoList } from "#/video/index.ts";
-
-/** @hime5 med-db.video-sections.empty */
-const EMPTY = "このメドレーのセトリはまだ登録されていません。";
-
-/** @hime5 med-db.video-sections.setlist */
-const SETLIST = "セトリ";
-
-/** @hime5 med-db.video-sections.quoted-by */
-const QUOTED_BY = "このメドレーを引用しているメドレー";
 
 /** @stability experimental */
 export const SetlistSection = <Msg>(
@@ -25,10 +18,10 @@ export const SetlistSection = <Msg>(
     onEmpty: () =>
       html.p
         .class("text-muted-foreground rounded-lg border border-dashed p-6 text-center")
-        .children(EMPTY),
+        .children(messages.text("setlistEmpty")),
     onNonEmpty: (parts) => Setlist(html, { source: video, parts }),
   });
-  return Titled(html, { title: SETLIST, count: video.parts.length }, content);
+  return Titled(html, { title: messages.text("setlist"), count: video.parts.length }, content);
 };
 
 /** @stability experimental */
@@ -37,7 +30,7 @@ export const QuotedBySection = <Msg>(
   video: VideoDetail,
 ): readonly HtmlElement<Msg, "section">[] =>
   TitledWhenAny(html, {
-    title: QUOTED_BY,
+    title: messages.text("quotedBy"),
     items: video.quotedBy,
-    content: (videos) => VideoList(html, { videos, describe: () => "" }),
+    content: (videos) => VideoList(html, { videos, describe: () => verbatim("") }),
   });

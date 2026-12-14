@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Schema } from "effect";
 import type { Component, Query } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -40,7 +41,7 @@ export const rowsPage = <Route extends AppRouteValue, Value, Failure>({
 }: Readonly<{
   name: string;
   route: Schema.Codec<Route>;
-  title: string;
+  title: () => LocalizedText;
   query: Query.Query<NoArgs, Value, Failure>;
   rows: (html: Html.H<never>, value: Value) => readonly HtmlElement<never, "li">[];
 }>): RowsPage<Route, Value, Failure> =>
@@ -56,12 +57,12 @@ export const rowsPage = <Route extends AppRouteValue, Value, Failure>({
     view: (html) =>
       Section({
         html,
-        title,
+        title: title(),
         children: [
           Loaded({
             html,
             result: html.queries.rows,
-            onSuccess: (value) => RowList({ html, label: title }).children(rows(html, value)),
+            onSuccess: (value) => RowList({ html, label: title() }).children(rows(html, value)),
           }),
         ],
       }),

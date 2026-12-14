@@ -1,9 +1,10 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, pipe, Schema } from "effect";
 import { Html } from "effect/ui/html";
 
 import { DanceCredit } from "#/dance-stage/index.ts";
-import { TITLE } from "#/seikin-index/copy.ts";
+import { messages } from "#/messages.ts";
 import { groupsOf } from "#/seikin-index/groups.ts";
 import type { Group } from "#/seikin-index/groups.ts";
 import { articleTitles, articles, blogPath, techniquePath } from "#/technique/index.ts";
@@ -13,7 +14,10 @@ const ArticleLink = <Msg>({
   html,
   article,
 }: Readonly<{ html: Html.H<Msg>; article: Article }>): HtmlElement<Msg, "a"> =>
-  html.a.class("hover:underline").attr("href", blogPath(article)).children(articleTitles[article]);
+  html.a
+    .class("hover:underline")
+    .attr("href", blogPath(article))
+    .children(verbatim(articleTitles[article]));
 
 const TechniqueItem = <Msg>({
   html,
@@ -22,7 +26,7 @@ const TechniqueItem = <Msg>({
   const link = html.a
     .class("hover:underline")
     .attr("href", techniquePath(technique.slug))
-    .children(technique.name);
+    .children(verbatim(technique.name));
   return html.li.key(technique.slug).children(link);
 };
 
@@ -38,7 +42,7 @@ const TechniqueGroup = <Msg>({
     .key(group.name)
     .class("flex flex-col gap-2")
     .children(
-      html.h3.class("text-muted-foreground text-sm").children(group.name),
+      html.h3.class("text-muted-foreground text-sm").children(verbatim(group.name)),
       html.ul.attr("role", "list").class("flex flex-wrap gap-x-4 gap-y-1").children(items),
     );
 };
@@ -58,14 +62,15 @@ const ArticleSection = <Msg>({
       ),
     );
 
-const seikinIndexView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
-  html.div.class("flex w-full max-w-5xl flex-col gap-12").children(
+const seikinIndexView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> => {
+  const title = messages.text("collectionTitle");
+  return html.div.class("flex w-full max-w-5xl flex-col gap-12").children(
     html.header
       .class("flex flex-col gap-4")
       .children(
         html.h1
           .class("font-display text-4xl leading-tight font-light text-balance sm:text-6xl")
-          .children(TITLE),
+          .children(title),
         DanceCredit(html),
       ),
     ...pipe(
@@ -73,6 +78,7 @@ const seikinIndexView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
       Arr.map((article) => ArticleSection({ html, article })),
     ),
   );
+};
 
 /** @stability experimental */
 export const SeikinIndexPage = Html.component({

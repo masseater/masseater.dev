@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -11,8 +12,10 @@ import { EntryEmpty } from "./entry-empty.ts";
 const EntryFeedRow = <Msg>({
   html,
   entry,
-}: Readonly<{ html: Html.H<Msg>; entry: Entry }>): HtmlElement<Msg, "li"> =>
-  html.li
+}: Readonly<{ html: Html.H<Msg>; entry: Entry }>): HtmlElement<Msg, "li"> => {
+  const title = verbatim(entry.title);
+  const description = verbatim(entry.description);
+  return html.li
     .key(entry.slug)
     .class("border-foreground/10 flex gap-5 border-t py-4")
     .children(
@@ -24,10 +27,11 @@ const EntryFeedRow = <Msg>({
         .class("flex min-w-0 flex-col gap-1")
         .attr("href", entryPath(entry))
         .children(
-          html.span.class("font-display text-lg leading-snug font-light").children(entry.title),
-          html.span.class("text-foreground/60 line-clamp-1 text-sm").children(entry.description),
+          html.span.class("font-display text-lg leading-snug font-light").children(title),
+          html.span.class("text-foreground/60 line-clamp-1 text-sm").children(description),
         ),
     );
+};
 
 /** @stability experimental */
 export const EntryFeed = <Msg>({

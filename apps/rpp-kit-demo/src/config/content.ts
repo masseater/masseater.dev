@@ -1,13 +1,8 @@
 /** @hime5 rpp-kit-demo.content.site-name */
 export const siteName = "rpp-kit";
 
-/** @hime5 rpp-kit-demo.content.not-found */
-export const notFound = { title: "ページが見つかりません", back: "デモに戻る" };
-
 /** @hime5 rpp-kit-demo.content.hero */
 export const hero = {
-  title: "REAPER のプロジェクトを、そのまま import する",
-  source: "GitHub で見る",
   href: "https://github.com/masseater/masseater.dev/tree/main/libs/rpp-kit",
 };
 
@@ -20,25 +15,12 @@ export const credit = {
   license: "GPLv3",
 };
 
-/** @hime5 rpp-kit-demo.content.transport */
-export const transport = { play: "再生", stop: "停止", bpm: "BPM" };
-
-/** @hime5 rpp-kit-demo.content.lane */
-export const lane = { notes: "ノート" };
-
 /** @hime5 rpp-kit-demo.content.playground */
 export const playground = {
   panes: {
     rpp: "intro.rpp",
     main: "main.ts",
     generated: "intro.d.rpp.ts",
-    console: "コンソール",
-  },
-  generatedNote: "自動生成",
-  output: {
-    pending: "実行中",
-    timeout: "3 秒で打ち切りました",
-    broken: "実行結果を読めませんでした",
   },
   usage: `import { song } from "./intro.rpp";
 

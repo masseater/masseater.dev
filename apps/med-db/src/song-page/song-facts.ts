@@ -1,13 +1,12 @@
 import { Table, TableBody } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import type { SongDetail } from "#/catalog-views/index.ts";
+import { messages } from "#/messages.ts";
 import { Cell, Row } from "#/ui/index.ts";
-
-/** @hime5 med-db.song-facts.label */
-const LABEL = "原曲情報";
 
 /** @stability experimental */
 export const SongFacts = <Msg>(
@@ -22,12 +21,15 @@ export const SongFacts = <Msg>(
         Arr.map(({ name, value }) =>
           Row(html)
             .key(name)
-            .children(Cell(html, "muted").children(name), Cell(html, "default").children(value)),
+            .children(
+              Cell(html, "muted").children(verbatim(name)),
+              Cell(html, "default").children(verbatim(value)),
+            ),
         ),
       );
       return Table({
         html,
-        label: LABEL,
+        label: messages.text("songFacts"),
         containerClass: "bg-card rounded-xl border",
         children: [TableBody(html).children(rows)],
       });

@@ -1,4 +1,5 @@
-import { Effect, Schema } from "effect";
+import { CurrentLocale, verbatim } from "@masseater.dev/plover";
+import { Effect, Option, Schema } from "effect";
 import type { View } from "effect/ui";
 import { Html, HtmlServer } from "effect/ui/html";
 import { describe, expect, test } from "vite-plus/test";
@@ -9,7 +10,7 @@ import type { Article, Heading } from "./index.ts";
 /** @hime5 sloppedia.views.test.config */
 const config = defineSloppedia({
   name: "Testpedia",
-  tagline: "試しの百科事典",
+  tagline: () => verbatim("試しの百科事典"),
   basePath: "/wiki",
   home: { label: "トップ", href: "/" },
   ...githubSource({ repository: "https://github.com/example/site", directory: "content" }),
@@ -48,7 +49,10 @@ const rendered = (
     update: {},
     view: (html) => html.div.children(...view(html)),
   });
-  return HtmlServer.renderToHtml(Page, {}).pipe(Effect.map(({ html }) => html));
+  return HtmlServer.renderToHtml(Page, {}).pipe(
+    Effect.map(({ html }) => html),
+    Effect.provideService(CurrentLocale, Option.some("ja")),
+  );
 };
 
 describe("views", () => {

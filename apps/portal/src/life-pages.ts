@@ -20,21 +20,21 @@ export const lifePages: Pick<
   Timeline: page(TimelinePage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: described("出来事を時系列で並べた年表です。"),
+    head: described((catalog) => catalog.text("descTimeline")),
   }),
   Profile: page(ProfilePage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: described("記録から組み立てた人物像です。"),
+    head: described((catalog) => catalog.text("descProfile")),
   }),
   Conversations: page(ConversationsPage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: described("AI との会話履歴の一覧です。"),
+    head: described((catalog) => catalog.text("descConversations")),
   }),
   Conversation: page(ConversationPage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: described("AI との会話を 1 件ずつ読みます。"),
+    head: described((catalog) => catalog.text("descConversation")),
   }),
 };

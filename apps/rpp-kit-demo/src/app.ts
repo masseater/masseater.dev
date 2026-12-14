@@ -1,8 +1,9 @@
 import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
-import { page, pages } from "@masseater.dev/plover";
+import { page, pages, verbatim } from "@masseater.dev/plover";
 
-import { AppRoute, BASE_PATH, hero, notFound, siteName } from "#/config/index.ts";
+import { AppRoute, BASE_PATH, siteName } from "#/config/index.ts";
 import { DemoPage } from "#/demo/index.ts";
+import { messages } from "#/messages.ts";
 import { NotFoundPage } from "#/not-found/index.ts";
 
 /**
@@ -11,9 +12,15 @@ import { NotFoundPage } from "#/not-found/index.ts";
  */
 export const app = pages(AppRoute, {
   pages: {
-    Demo: page(DemoPage, { head: () => ({ title: siteName, description: hero.title }) }),
+    Demo: page(DemoPage, {
+      head: () => ({ title: verbatim(siteName), description: messages.text("heroTitle") }),
+    }),
   },
-  notFound: { head: { title: notFound.title, description: hero.title }, view: NotFoundPage },
+  notFound: {
+    head: () => ({ title: messages.text("notFound"), description: messages.text("heroTitle") }),
+    view: NotFoundPage,
+  },
+  i18n: messages,
   ...pathSitePages({ basePath: BASE_PATH, name: siteName, indexed: false }),
   csp: { script: ["'wasm-unsafe-eval'"], worker: ["blob:"] },
   prerender: [AppRoute.print(AppRoute.Demo())],

@@ -7,33 +7,18 @@ import type { Html } from "effect/ui/html";
 import { makeToggleGroup } from "effect/ui/kit";
 import { Search } from "lucide";
 
-import { summary } from "#/benchmark/index.ts";
-import { Scope, TOP_COUNT } from "#/filter-models/view.ts";
+import { messages } from "#/config/index.ts";
+import { Scope, scopes } from "#/filter-models/view.ts";
 import type { ModelView, ScopeValue } from "#/filter-models/view.ts";
-
-/** @hime5 decision-bench.model-filter.total */
-const TOTAL = summary.models.length;
-
-/** @hime5 decision-bench.model-filter.placeholder */
-const PLACEHOLDER = "モデル名で絞り込む";
 
 const ScopeToggle = makeToggleGroup({ value: Scope });
 
-/** @hime5 decision-bench.model-filter.scopes */
-const SCOPES = [
-  { value: Scope.enums.top, text: `上位 ${TOP_COUNT}` },
-  { value: Scope.enums.all, text: `すべて（${TOTAL}）` },
-] as const;
-
 /** @hime5 decision-bench.model-filter.items */
-const ITEMS = pipe(
-  SCOPES,
-  Arr.map(({ value }) => ({ value })),
-);
+const ITEMS = [{ value: Scope.enums.top }, { value: Scope.enums.all }] as const;
 
 /** @hime5 decision-bench.model-filter.item-class */
 const ITEM_CLASS =
-  "rounded-none border-l-0 shadow-none first:rounded-l-md first:border-l last:rounded-r-md focus-visible:z-10 aria-pressed:bg-accent aria-pressed:text-accent-foreground";
+  "rounded-none border-s-0 shadow-none first:rounded-s-md first:border-s last:rounded-e-md focus-visible:z-10 aria-pressed:bg-accent aria-pressed:text-accent-foreground";
 
 export type FilterControls<Msg> = ModelView &
   Readonly<{ onQuery: (query: string) => Msg; onScope: (scope: ScopeValue) => Msg }>;
@@ -51,11 +36,11 @@ const scopeToggle = <Msg>({
         .root(
           html.div
             .class("flex w-fit items-center rounded-md shadow-xs")
-            .attr("aria-label", "表示するモデル"),
+            .attr("aria-label", messages.text("shownModels")),
         )
         .children(
           pipe(
-            SCOPES,
+            scopes(),
             Arr.map(({ value, text }) => {
               const element = html.button
                 .key(value)
@@ -70,10 +55,11 @@ const scopeToggle = <Msg>({
 export const ModelFilter = <Msg>({
   html,
   controls,
-}: Readonly<{ html: Html.H<Msg>; controls: FilterControls<Msg> }>): HtmlElement<Msg, "search"> =>
-  html.search
+}: Readonly<{ html: Html.H<Msg>; controls: FilterControls<Msg> }>): HtmlElement<Msg, "search"> => {
+  const placeholder = messages.text("filterPlaceholder");
+  return html.search
     .class("bg-background sticky top-0 z-10 flex flex-wrap items-center gap-3 py-2")
-    .attr("aria-label", "モデルの絞り込み")
+    .attr("aria-label", messages.text("modelFilter"))
     .children(
       html.div.class("text-muted-foreground flex w-56 items-center gap-2").children(
         Icon({ html, node: Search }),
@@ -81,7 +67,8 @@ export const ModelFilter = <Msg>({
           html,
           props: { value: controls.query },
           onUpdate: ({ value }) => controls.onQuery(value),
-        }).attrs({ type: "search", "aria-label": PLACEHOLDER, placeholder: PLACEHOLDER }),
+        }).attrs({ type: "search", "aria-label": placeholder, placeholder }),
       ),
       scopeToggle({ html, controls }),
     );
+};

@@ -1,44 +1,15 @@
-import { Array as Arr, Option, Schema, pipe } from "effect";
+import { Schema } from "effect";
 import { Html } from "effect/ui/html";
 
 import { foundHead, songMeta } from "#/catalog-views/index.ts";
 import { ReadSong } from "#/read-catalog/index.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { LoadedFound, PageSections, Titled, TitledWhenAny } from "#/ui/index.ts";
-import { VideoList, formatTime } from "#/video/index.ts";
+import { messages, LoadedFound, PageSections, Titled, TitledWhenAny } from "#/ui/index.ts";
+import { VideoList, usedParts, usedVia } from "#/video/index.ts";
 
 import { SongFacts } from "./song-facts.ts";
 import { SongHeader } from "./song-header.ts";
 import { AdjacentSongs, LayeredSongs } from "./song-neighbors.ts";
-
-/** @hime5 med-db.song-page.direct */
-const DIRECT = "この曲が使われたメドレー";
-
-/** @hime5 med-db.song-page.indirect */
-const INDIRECT = "引用を経由して使ったメドレー";
-
-/** @hime5 med-db.song-page.used-at */
-type UsedAt = Readonly<{ position: number; startSec: number | null }>;
-
-const usedAt = (part: UsedAt): string =>
-  Option.match(Option.fromNullOr(part.startSec), {
-    onNone: () => `No.${part.position.toString()}`,
-    onSome: formatTime,
-  });
-
-const describeDirect = ({ parts }: Readonly<{ parts: readonly UsedAt[] }>): string =>
-  pipe(parts, Arr.map(usedAt), Arr.join("、"));
-
-const describeIndirect = ({
-  via,
-}: Readonly<{ via: readonly Readonly<{ title: string }>[] }>): string => {
-  const titles = pipe(
-    via,
-    Arr.map(({ title }) => title),
-    Arr.join("、"),
-  );
-  return `${titles} 経由`;
-};
 
 /** @stability experimental */
 export const SongPage = Html.component({
@@ -55,18 +26,18 @@ export const SongPage = Html.component({
     LoadedFound(html, {
       result: html.queries.song,
       shown: (song) => {
-        const direct = VideoList(html, { videos: song.direct, describe: describeDirect });
+        const direct = VideoList(html, { videos: song.direct, describe: usedParts });
         const indirect = TitledWhenAny(html, {
-          title: INDIRECT,
+          title: messages.text("songIndirect"),
           items: song.indirect,
-          content: (videos) => VideoList(html, { videos, describe: describeIndirect }),
+          content: (videos) => VideoList(html, { videos, describe: usedVia }),
         });
         return PageSections(html).children(
           SongHeader(html, song),
           SongFacts(html, song.facts),
           AdjacentSongs(html, song.neighbors),
           LayeredSongs(html, song.neighbors),
-          Titled(html, { title: DIRECT, count: song.direct.length }, direct),
+          Titled(html, { title: messages.text("songDirect"), count: song.direct.length }, direct),
           indirect,
         );
       },

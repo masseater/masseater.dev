@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import type { Html } from "effect/ui/html";
 
 import { BASE_PATH } from "#/config/index.ts";
@@ -27,7 +28,7 @@ export const SongItem = <Msg>({
     width: String(THUMBNAIL.width),
     src: song.thumbnail,
   });
-  const title = html.span.class(TITLE_CLASS).children(song.title);
+  const title = html.span.class(TITLE_CLASS).children(verbatim(song.title));
   const summary = html.span.class("text-foreground/70 text-sm").children(summaryOf(song));
   const link = html.a
     .class("group flex flex-wrap items-baseline gap-x-4 gap-y-3")

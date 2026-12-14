@@ -1,3 +1,4 @@
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, Order, Schema, pipe } from "effect";
 import { UiSchema } from "effect/ui";
 
@@ -10,11 +11,12 @@ export const SORT_DIRECTION = {
 
 export type SortDirection = (typeof SORT_DIRECTION)[keyof typeof SORT_DIRECTION];
 
+/** @stability experimental */
 export type TableColumn<Row> = Readonly<{
   id: string;
-  header: string;
+  header: LocalizedText;
   sortValue: (row: Row) => number;
-  display: (row: Row) => string;
+  display: (row: Row) => LocalizedText;
 }>;
 
 /** @hime5 decision-bench.sorting.label-id */
@@ -92,6 +94,7 @@ const orderOf = <Row>({
   );
 };
 
+/** @stability experimental */
 export const sortRows = <Row>({
   rows,
   sort,

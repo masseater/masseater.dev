@@ -1,20 +1,18 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { plain } from "@masseater.dev/plover";
+import { plain, verbatim } from "@masseater.dev/plover";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute, sectionMeta } from "#/config/index.ts";
 import { entryPath } from "#/entry/index.ts";
 import { TagFilter, tagCounts, withTag } from "#/filter-by-tag/index.ts";
+import { messages } from "#/messages.ts";
 import { listedProjects } from "#/projects/listed-projects.ts";
 import type { ListedProject } from "#/projects/listed-projects.ts";
 import { TagList } from "#/ui/index.ts";
 
 /** @hime5 portfolio.projects-page.link-class */
 const LINK_CLASS = "hover:text-foreground transition-colors";
-
-/** @hime5 portfolio.projects-page.blog-label */
-const BLOG_LABEL = "Blog";
 
 const hrefOf = (tag: Option.Option<string>): string =>
   AppRoute.print(AppRoute.Projects({ search: { tag: Option.getOrUndefined(tag) } }));
@@ -26,13 +24,21 @@ const ProjectMeta = <Msg>({
   const blogs = pipe(
     project.blogs,
     Arr.map((blog) =>
-      html.a.key(blog.slug).class(LINK_CLASS).attr("href", entryPath(blog)).children(BLOG_LABEL),
+      html.a
+        .key(blog.slug)
+        .class(LINK_CLASS)
+        .attr("href", entryPath(blog))
+        .children(messages.text("blogLink")),
     ),
   );
   const links = pipe(
     project.links,
     Arr.map((link) =>
-      html.a.key(link.href).class(LINK_CLASS).attr("href", link.href).children(link.label),
+      html.a
+        .key(link.href)
+        .class(LINK_CLASS)
+        .attr("href", link.href)
+        .children(verbatim(link.label)),
     ),
   );
   return html.div
@@ -51,11 +57,11 @@ const ProjectItem = <Msg>({
       "font-display hover:text-foreground/70 shrink-0 self-start text-xl font-light transition-colors sm:w-64",
     )
     .attr("href", project.href)
-    .children(project.name);
+    .children(verbatim(project.name));
   const body = html.div
     .class("flex min-w-0 flex-col gap-2")
     .children(
-      html.p.class("text-foreground/70 text-sm").children(project.description),
+      html.p.class("text-foreground/70 text-sm").children(verbatim(project.description)),
       ProjectMeta({ html, project }),
     );
   return html.li
@@ -78,7 +84,7 @@ const projectsView = <Msg>({
     .class("xl:collection-columns flex flex-col gap-8 xl:grid xl:items-start")
     .attr("data-wide", "")
     .children(
-      html.h1.class("sr-only").children(sectionMeta.projects.title),
+      html.h1.class("sr-only").children(verbatim(sectionMeta.projects.title)),
       TagFilter({ html, activeTag: tag, counts: tagCounts(listedProjects), hrefOf }),
       html.ul
         .attr("role", "list")

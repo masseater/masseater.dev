@@ -1,3 +1,5 @@
+import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Frontmatter as ArticleFrontmatter } from "@masseater.dev/sloppedia/schema";
 import { Effect, Schema } from "effect";
 
@@ -29,6 +31,14 @@ export type Entry = Readonly<
     status: "published" | "idea" | "draft";
   }
 >;
+
+/** @stability experimental */
+export const shownTitle = (entry: Readonly<Pick<Entry, "title">>): LocalizedText =>
+  verbatim(entry.title);
+
+/** @stability experimental */
+export const shownDescription = (entry: Readonly<Pick<Entry, "description">>): LocalizedText =>
+  verbatim(entry.description);
 
 /** @stability experimental */
 export const entryPath = ({ category, slug }: Readonly<Pick<Entry, "category" | "slug">>): string =>

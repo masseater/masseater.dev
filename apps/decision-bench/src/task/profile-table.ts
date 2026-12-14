@@ -1,16 +1,15 @@
+import type { LocalizedText } from "@masseater.dev/plover";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 
 import { decimal, usd } from "#/benchmark/index.ts";
 import type { TaskEntry } from "#/benchmark/index.ts";
+import { messages } from "#/config/index.ts";
 import type { TableColumn } from "#/sort-table/index.ts";
 
 import type { TaskTable } from "./task-entry.ts";
 
-/** @hime5 decision-bench.profile-table.caption */
-const CAPTION = "確信度・速度・費用";
-
-/** @hime5 decision-bench.profile-table.missing */
-const MISSING = "-";
+const missing = (): LocalizedText => verbatim("-");
 
 /** @hime5 decision-bench.profile-table.bottom */
 const BOTTOM = -1;
@@ -29,9 +28,9 @@ const calibrationValue =
 
 const calibrationText =
   (key: Calibration) =>
-  ({ result }: TaskEntry): string => {
+  ({ result }: TaskEntry): LocalizedText => {
     if (result.test.calibration.status === "unavailable") {
-      return MISSING;
+      return missing();
     }
     return decimal(result.test.calibration[key]);
   };
@@ -42,33 +41,40 @@ const supportedOf = (entries: readonly TaskEntry[]): readonly TaskEntry[] =>
     Arr.filter(({ result }) => result.support === "supported"),
   );
 
-/** @hime5 decision-bench.profile-table.columns */
-const COLUMNS: readonly TableColumn<TaskEntry>[] = [
-  { id: "ece", header: "ECE", sortValue: calibrationValue("ece"), display: calibrationText("ece") },
+const columns = (): readonly TableColumn<TaskEntry>[] => [
+  {
+    id: "ece",
+    header: verbatim("ECE"),
+    sortValue: calibrationValue("ece"),
+    display: calibrationText("ece"),
+  },
   {
     id: "brier",
-    header: "Brier",
+    header: verbatim("Brier"),
     sortValue: calibrationValue("brier"),
     display: calibrationText("brier"),
   },
   {
     id: "latency",
-    header: "p50 / p95 ms",
+    header: verbatim("p50 / p95 ms"),
     sortValue: ({ result }) => result.p50Ms,
-    display: ({ result }) => `${result.p50Ms} / ${result.p95Ms}`,
+    display: ({ result }) => messages.text("latencies", { p50: result.p50Ms, p95: result.p95Ms }),
   },
   {
     id: "cost",
-    header: "タスク全体の費用",
+    header: messages.text("taskCost"),
     sortValue: ({ result }) => result.costUsd,
     display: ({ result }) => usd(result.costUsd),
   },
 ];
 
-/** @hime5 decision-bench.profile-table.profile-table */
+/**
+ * @hime5 decision-bench.profile-table.profile-table
+ * @stability experimental
+ */
 export const PROFILE_TABLE: TaskTable = {
   name: "profile",
-  caption: CAPTION,
+  caption: () => messages.text("profileCaption"),
   rows: supportedOf,
-  columns: () => COLUMNS,
+  columns: () => columns(),
 };

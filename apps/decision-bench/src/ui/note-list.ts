@@ -1,11 +1,15 @@
 import { Icon } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import type { IconNode } from "lucide";
 
-/** @hime5 decision-bench.note-list.note */
-export type Note = Readonly<{ icon: IconNode; text: string }>;
+/**
+ * @hime5 decision-bench.note-list.note
+ * @stability experimental
+ */
+export type Note = Readonly<{ icon: IconNode; text: LocalizedText }>;
 
 /** @stability experimental */
 export const NoteList = <Msg>({

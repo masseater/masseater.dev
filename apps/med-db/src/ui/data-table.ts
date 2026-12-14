@@ -1,5 +1,6 @@
 import { ColumnHeadings, Table, TableBody, TableCell, TableRow } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -33,8 +34,8 @@ export const DataTable = <Msg>(
     headings,
     rows,
   }: Readonly<{
-    label: string;
-    headings: readonly string[];
+    label: LocalizedText;
+    headings: readonly LocalizedText[];
     rows: readonly HtmlElement<Msg, "tr">[];
   }>,
 ): HtmlElement<Msg, "section"> => {

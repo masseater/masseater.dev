@@ -1,12 +1,12 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { Option } from "effect";
+import { formatNumber } from "@masseater.dev/plover";
+import { Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
+
+import { messages } from "#/messages.ts";
 
 /** @hime5 portfolio.entry-stars.star */
 const STAR = "☆";
-
-/** @hime5 portfolio.entry-stars.star-label */
-const STAR_LABEL = "スター";
 
 /** @hime5 portfolio.entry-stars.pending-count */
 const PENDING_COUNT = 0;
@@ -23,6 +23,10 @@ export const EntryStars = <Msg>({
     .attr("aria-hidden", `${Option.isNone(count)}`)
     .children(
       html.span.attr("aria-hidden", "true").children(STAR),
-      html.span.class("sr-only").children(STAR_LABEL),
-      String(Option.getOrElse(count, () => PENDING_COUNT)),
+      html.span.class("sr-only").children(messages.text("star")),
+      pipe(
+        count,
+        Option.getOrElse(() => PENDING_COUNT),
+        formatNumber,
+      ),
     );

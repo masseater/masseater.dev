@@ -1,11 +1,14 @@
+import { formatList, formatNumber, verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, Option, pipe } from "effect";
 
 import { displayLabel } from "#/benchmark/display-label.ts";
-import { pointsOf, toPercentPoints } from "#/benchmark/format.ts";
+import { pointsOf, pointsPercent, toPercentPoints } from "#/benchmark/format.ts";
 import { colorOf } from "#/benchmark/model-color.ts";
 import { FULL_PERCENT } from "#/benchmark/plot/index.ts";
 import type { Detail, Domain } from "#/benchmark/plot/index.ts";
 import type { TaskEntry } from "#/benchmark/ranking.ts";
+import { messages } from "#/config/index.ts";
 
 /** @hime5 decision-bench.reliability-series.point */
 export type ReliabilityPoint = Readonly<{
@@ -96,31 +99,38 @@ export const emphasisOf = ({
     },
   });
 
+/** @stability experimental */
 export const pointDetail = ({
   series,
   point,
 }: Readonly<{ series: Series; point: ReliabilityPoint }>): Detail => ({
-  title: series.name,
+  title: verbatim(series.name),
   rows: [
-    { name: "確信度", value: `${pointsOf(point.confidence)}%` },
-    { name: "実際の正解率", value: `${pointsOf(point.accuracy)}%` },
-    { name: "件数", value: String(point.count) },
+    { name: messages.text("confidence"), value: pointsPercent(point.confidence) },
+    { name: messages.text("actualAccuracy"), value: pointsPercent(point.accuracy) },
+    { name: messages.text("count"), value: formatNumber(point.count) },
   ],
 });
 
-export const describe = (series: readonly Series[]): string =>
+const pointsText = (points: Series["points"]): LocalizedText =>
+  pipe(
+    points,
+    Arr.map(({ confidence, accuracy, count }) =>
+      messages.text("reliabilityPoint", {
+        confidence: pointsOf(confidence),
+        accuracy: pointsOf(accuracy),
+        count,
+      }),
+    ),
+    (shown) => formatList(shown, { type: "unit", style: "narrow" }),
+  );
+
+/** @stability experimental */
+export const describe = (series: readonly Series[]): LocalizedText =>
   pipe(
     series,
-    Arr.map(
-      ({ name, points }) =>
-        `${name}: ${pipe(
-          points,
-          Arr.map(
-            ({ confidence, accuracy, count }) =>
-              `確信度 ${pointsOf(confidence)}% で正解率 ${pointsOf(accuracy)}%（${count} 件）`,
-          ),
-          Arr.join("、"),
-        )}`,
+    Arr.map(({ name, points }) =>
+      messages.text("seriesPoints", { name, points: pointsText(points) }),
     ),
-    Arr.join("。"),
+    (sentences) => formatList(sentences, { type: "unit", style: "narrow" }),
   );

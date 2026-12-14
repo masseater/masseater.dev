@@ -3,13 +3,14 @@ import { lapse } from "@r_masseater/workers-otel/lapse";
 import { rpp } from "rpp-kit/vite";
 import { defineConfig, mergeConfig } from "vite-plus";
 
-import { BASE_PATH, hero, siteName } from "./src/config/index.ts";
+import { BASE_PATH, siteName } from "./src/config/index.ts";
+import { messages } from "./src/messages.ts";
 import { gzipTscWasm } from "./src/vite/index.ts";
 
 export default mergeConfig(
   pathSiteConfig({
     basePath: BASE_PATH,
-    card: { name: siteName, description: hero.title, face: "sans" },
+    card: { name: siteName, description: messages.text("heroTitle"), face: "sans" },
     plugins: [rpp(), gzipTscWasm()],
   }),
   defineConfig({

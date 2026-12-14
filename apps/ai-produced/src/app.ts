@@ -1,18 +1,21 @@
 import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
-import { page, pages } from "@masseater.dev/plover";
+import { page, pages, verbatim } from "@masseater.dev/plover";
 import type { PageHead } from "@masseater.dev/plover";
 import { Array as Arr, Option, pipe } from "effect";
 
 import { BASE_PATH, site } from "#/config/index.ts";
-import { NOT_FOUND_TITLE, NotFoundView } from "#/not-found/index.ts";
+import { messages } from "#/messages.ts";
+import { NotFoundView } from "#/not-found/index.ts";
 import { SongListPage } from "#/song-list/index.ts";
 import { SongPage } from "#/song-page/index.ts";
 import { songOf, songs } from "#/song/index.ts";
 
 import { AppRoute } from "./routes.ts";
 
-/** @hime5 ai-produced.app.not-found-head */
-const NOT_FOUND_HEAD: PageHead = { title: NOT_FOUND_TITLE, description: site.description };
+const notFoundHead = (): PageHead => ({
+  title: messages.text("notFound"),
+  description: messages.text("description"),
+});
 
 /**
  * @hime5 ai-produced.app.app
@@ -21,19 +24,23 @@ const NOT_FOUND_HEAD: PageHead = { title: NOT_FOUND_TITLE, description: site.des
 export const app = pages(AppRoute, {
   pages: {
     List: page(SongListPage, {
-      head: () => ({ title: site.name, description: site.description }),
+      head: () => ({ title: verbatim(site.name), description: messages.text("description") }),
     }),
     Song: page(SongPage, {
       props: ({ params }) => ({ slug: params.slug }),
       found: ({ params }) => Option.isSome(songOf(params.slug)),
       head: ({ params }) =>
         Option.match(songOf(params.slug), {
-          onNone: () => NOT_FOUND_HEAD,
-          onSome: ({ title, description }) => ({ title, description }),
+          onNone: notFoundHead,
+          onSome: ({ title, description }) => ({
+            title: verbatim(title),
+            description: verbatim(description),
+          }),
         }),
     }),
   },
-  notFound: { head: NOT_FOUND_HEAD, view: NotFoundView },
+  notFound: { head: notFoundHead, view: NotFoundView },
+  i18n: messages,
   ...pathSitePages({ basePath: BASE_PATH, name: site.name, indexed: false }),
   csp: { worker: ["blob:"] },
   prerender: [

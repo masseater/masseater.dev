@@ -1,3 +1,5 @@
+import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 
 import { displayLabel } from "#/benchmark/display-label.ts";
@@ -7,6 +9,7 @@ import type { TaskEntry } from "#/benchmark/ranking.ts";
 import type { ChartRow } from "./chart-row.ts";
 import { taskDetail } from "./model-detail.ts";
 
+/** @stability experimental */
 export const skillRows = (entries: readonly TaskEntry[]): readonly ChartRow[] =>
   pipe(
     entries,
@@ -26,3 +29,6 @@ export const skillRows = (entries: readonly TaskEntry[]): readonly ChartRow[] =>
       };
     }),
   );
+
+/** @stability experimental */
+export const skillTitle = (): LocalizedText => verbatim("skill");

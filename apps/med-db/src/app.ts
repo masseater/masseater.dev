@@ -4,12 +4,12 @@ import { EMBEDDED_VIDEO_SOURCES } from "@r_masseater/workers-otel/security-heade
 import { data as prerendered } from "virtual:med-db/pages";
 
 import { AppRoute } from "#/routes/index.ts";
-import { Missing } from "#/ui/index.ts";
+import { messages, Missing } from "#/ui/index.ts";
 
 import { catalogPages } from "./catalog-pages.ts";
 import { detailPages } from "./detail-pages.ts";
 import { SiteShell } from "./shell/index.ts";
-import { MISSING, SITE, VISIBILITY } from "./site.ts";
+import { missingHead, SITE, VISIBILITY } from "./site.ts";
 
 /**
  * @hime5 med-db.app.app
@@ -18,7 +18,8 @@ import { MISSING, SITE, VISIBILITY } from "./site.ts";
 export const app = pages(AppRoute, {
   shell: SiteShell,
   pages: { ...catalogPages, ...detailPages },
-  notFound: { head: MISSING, view: Missing },
+  notFound: { head: missingHead, view: Missing },
+  i18n: messages,
   site: SITE,
   error: FailedPage,
   visibility: VISIBILITY,

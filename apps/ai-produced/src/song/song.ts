@@ -1,4 +1,7 @@
 import type { Credit } from "@masseater.dev/daw-view";
+import type { LocalizedText } from "@masseater.dev/plover";
+
+import { messages } from "#/messages.ts";
 
 /** @hime5 ai-produced.song.work */
 export type Work = Readonly<{
@@ -29,5 +32,6 @@ export const factsOf = ({ style, tempo, length, key }: Work): readonly string[] 
   key,
 ];
 
-export const summaryOf = ({ style, tempo, length }: Work): string =>
-  `${style} · ${tempo} BPM · ${length}`;
+/** @stability experimental */
+export const summaryOf = ({ style, tempo, length }: Work): LocalizedText =>
+  messages.text("summary", { style, tempo, length });

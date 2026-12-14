@@ -1,8 +1,10 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Video } from "@masseater.dev/nimado";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+import { messages } from "#/messages.ts";
 import { views } from "#/ranking/index.ts";
 import { ExternalLink } from "#/ui/index.ts";
 
@@ -13,7 +15,7 @@ const videoItem = <Msg>({
   video,
 }: Readonly<{
   html: Html.H<Msg>;
-  label: string;
+  label: LocalizedText;
   base: string;
   video: typeof Video.Type;
 }>): HtmlElement<Msg, "li"> =>
@@ -21,7 +23,11 @@ const videoItem = <Msg>({
     .key(video.id)
     .class("flex gap-2")
     .children(
-      ExternalLink({ html, href: `${base}${video.id}`, text: `${label} ${video.id}` }),
+      ExternalLink({
+        html,
+        href: `${base}${video.id}`,
+        text: messages.text("videoLink", { site: label, id: video.id }),
+      }),
       html.span.class("text-muted-foreground tabular-nums").children(views(video.views)),
     );
 
@@ -33,7 +39,7 @@ export const VideoLinks = <Msg>({
   videos,
 }: Readonly<{
   html: Html.H<Msg>;
-  label: string;
+  label: LocalizedText;
   base: string;
   videos: readonly (typeof Video.Type)[];
 }>): HtmlElement<Msg, "ul"> =>

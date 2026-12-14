@@ -1,11 +1,20 @@
+import type { LocalizedText } from "@masseater.dev/plover";
 import type { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import type { MonthTotalValue } from "#/money/money.ts";
 import { monthLabel } from "#/money/month-label.ts";
-import { YEN } from "#/money/yen.ts";
+import { yen } from "#/money/yen.ts";
 
-/** @hime5 portal.month-bars.money-labels */
-export const MONEY_LABELS = { income: "収入", expense: "支出", balance: "収支" } as const;
+/**
+ * @hime5 portal.month-bars.money-labels
+ * @stability experimental
+ */
+export const MONEY_LABELS = {
+  income: () => messages.text("income"),
+  expense: () => messages.text("expense"),
+  balance: () => messages.text("balance"),
+} as const;
 
 /** @hime5 portal.month-bars.half */
 const HALF = 2;
@@ -13,10 +22,15 @@ const HALF = 2;
 /** @hime5 portal.month-bars.zero */
 const ZERO = 0;
 
-export const monthLines = (month: MonthTotalValue): readonly string[] => [
+/** @stability experimental */
+export const moneyLine = (label: LocalizedText, amount: LocalizedText): LocalizedText =>
+  messages.text("moneyLine", { label, amount });
+
+/** @stability experimental */
+export const monthLines = (month: MonthTotalValue): readonly LocalizedText[] => [
   monthLabel(month.month),
-  `${MONEY_LABELS.income} ${YEN.format(month.income)}`,
-  `${MONEY_LABELS.expense} ${YEN.format(month.expense)}`,
+  moneyLine(MONEY_LABELS.income(), yen(month.income)),
+  moneyLine(MONEY_LABELS.expense(), yen(month.expense)),
 ];
 
 /** @stability experimental */

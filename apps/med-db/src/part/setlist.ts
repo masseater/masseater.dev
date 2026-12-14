@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { formatNumber, verbatim } from "@masseater.dev/plover";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -28,7 +29,7 @@ const textOf = <Msg>(
 ): readonly HtmlElement<Msg, "span">[] =>
   pipe(
     Option.fromNullOr(text),
-    Option.map((shown) => html.span.class(style).children(shown)),
+    Option.map((shown) => html.span.class(style).attr("translate", "no").children(verbatim(shown))),
     Option.toArray,
   );
 
@@ -75,7 +76,7 @@ const mark = <Msg>(html: Html.H<Msg>, position: number): HtmlElement<Msg, "span"
       "font-display text-primary-foreground flex size-8 shrink-0 items-center justify-center rounded-full text-sm",
       markColor(position),
     )
-    .children(position.toString());
+    .children(formatNumber(position));
 
 const SetlistItem = <Msg>(
   html: Html.H<Msg>,

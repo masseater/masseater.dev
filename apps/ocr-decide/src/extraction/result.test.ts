@@ -1,7 +1,7 @@
 import { assert, it } from "@effect/vitest";
 import { Array as Arr, Record as Rec, pipe } from "effect";
 
-import { COPY } from "#/config/index.ts";
+import { messages } from "#/messages.ts";
 
 import { linesOf } from "./result.ts";
 
@@ -22,11 +22,11 @@ it("lists every invoice field, then the time and the cost", () => {
       lines,
       Arr.map(({ label }) => label),
     ),
-    [...FIELD_LABELS, COPY.seconds, COPY.cost],
+    [...FIELD_LABELS, messages.text("seconds"), messages.text("cost")],
   );
   const values = valuesOf(lines);
-  assert.strictEqual(values[COPY.seconds], "4.3 秒");
-  assert.strictEqual(values[COPY.cost], "$0.01235");
+  assert.strictEqual(values[messages.text("seconds")], "4.3 秒");
+  assert.strictEqual(values[messages.text("cost")], "$0.01235");
 });
 
 it("shows the text of a found field and a placeholder for the others", () => {
@@ -38,5 +38,5 @@ it("shows the text of a found field and a placeholder for the others", () => {
     }),
   );
   assert.strictEqual(values["合計金額"], "11,000");
-  assert.strictEqual(values["発行者"], COPY.missing);
+  assert.strictEqual(values["発行者"], messages.text("missing"));
 });

@@ -1,12 +1,10 @@
-import { Option, Schema } from "effect";
+import { Schema } from "effect";
 import { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import { Card, CardHeader, Loaded, SearchField } from "#/ui/index.ts";
 import { LifeList, ReadRecords } from "#/watashi/index.ts";
-
-/** @hime5 portal.records-page.text */
-const TEXT = { search: "記録を探す", list: "ライフ記録" } as const;
 
 /** @hime5 portal.records-page.action */
 const ACTION = AppRoute.print(AppRoute.Records({ search: {} }));
@@ -26,20 +24,21 @@ export const RecordsPage = Html.component({
 }).make({
   init: () => ({}),
   update: (step) => step.model,
-  view: (html) =>
-    Card(html).children(
-      CardHeader({ html, title: TEXT.list, meta: Option.none() }).children(
-        SearchField({
-          html,
-          action: ACTION,
-          label: TEXT.search,
-          value: html.props.route.search.keyword,
-        }),
-      ),
+  view: (html) => {
+    const search = SearchField({
+      html,
+      action: ACTION,
+      label: messages.text("recordsPageSearch"),
+      value: html.props.route.search.keyword,
+    });
+    return Card(html).children(
+      CardHeader({ html, title: messages.text("recordsPageList") }).children(search),
       Loaded({
         html,
         result: html.queries.records,
-        onSuccess: ({ items }) => LifeList({ html, items, label: TEXT.list }),
+        onSuccess: ({ items }) =>
+          LifeList({ html, items, label: messages.text("recordsPageList") }),
       }),
-    ),
+    );
+  },
 });

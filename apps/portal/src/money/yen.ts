@@ -1,9 +1,10 @@
-/** @hime5 portal.yen.yen */
-export const YEN = new Intl.NumberFormat("ja-JP", { style: "currency", currency: "JPY" });
+import { formatMoney, formatNumber } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 
-/** @hime5 portal.yen.signed-yen */
-export const SIGNED_YEN = new Intl.NumberFormat("ja-JP", {
-  style: "currency",
-  currency: "JPY",
-  signDisplay: "exceptZero",
-});
+/** @stability experimental */
+export const yen = (amount: number): LocalizedText =>
+  formatMoney({ amountMinor: amount, currency: "JPY" });
+
+/** @stability experimental */
+export const signedYen = (amount: number): LocalizedText =>
+  formatNumber(amount, { style: "currency", currency: "JPY", signDisplay: "exceptZero" });

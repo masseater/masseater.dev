@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -18,10 +19,13 @@ export const SongListView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =
     songs,
     Arr.map((song, index) => SongItem({ html, priority: imagePriority(index), song })),
   );
-  const home = html.a.class(HOME_CLASS).attrs({ href: site.homeUrl }).children(site.homeLabel);
+  const home = html.a
+    .class(HOME_CLASS)
+    .attrs({ href: site.homeUrl })
+    .children(verbatim(site.homeLabel));
   const header = html.header
     .class("flex items-baseline justify-between gap-4")
-    .children(html.h1.class("font-display text-3xl").children(site.name), home);
+    .children(html.h1.class("font-display text-3xl").children(verbatim(site.name)), home);
   const list = html.ul
     .class("flex flex-col gap-12")
     .attrs({ role: "list" })

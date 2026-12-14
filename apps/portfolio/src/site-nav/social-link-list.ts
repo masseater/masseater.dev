@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -23,7 +24,8 @@ export const SocialLinkList = <Msg>({
               .class("stage-link vt-named px-2 py-3")
               .attr("href", href)
               .style({ "--vt": transition })
-              .children(label),
+              .attr("translate", "no")
+              .children(verbatim(label)),
           ),
       ),
     ),

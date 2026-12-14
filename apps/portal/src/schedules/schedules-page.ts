@@ -7,11 +7,13 @@ import {
   TableRow,
 } from "@masseater.dev/effect-ui";
 import type { ColumnHeading, HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import type { ScheduleRun, ScheduleView } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import type { View } from "effect/ui";
 import { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import {
   ReadSchedules,
@@ -24,22 +26,13 @@ import {
 } from "#/schedule/index.ts";
 import { LoadedList, Section } from "#/ui/index.ts";
 
-/** @hime5 portal.schedules-page.text */
-const TEXT = {
-  title: "定期タスク",
-  empty: "定期タスクはまだありません",
-  never: "まだ無い",
-  stopped: "—",
-} as const;
-
-/** @hime5 portal.schedules-page.columns */
-const COLUMNS: readonly ColumnHeading[] = [
-  { label: "名前" },
-  { label: "何をするか" },
-  { label: "いつ", className: "w-52" },
-  { label: "次回", className: "w-36" },
-  { label: "前回", className: "w-56" },
-  { label: "モデル", className: "w-36" },
+const columns = (): readonly ColumnHeading[] => [
+  { key: "name", label: messages.text("columnName") },
+  { key: "what", label: messages.text("columnWhat") },
+  { key: "when", label: messages.text("columnWhen"), className: "w-52" },
+  { key: "next", label: messages.text("columnNext"), className: "w-36" },
+  { key: "last", label: messages.text("columnLast"), className: "w-56" },
+  { key: "model", label: messages.text("columnModel"), className: "w-36" },
 ];
 
 const Subline = <Msg>(html: Html.H<Msg>, text: string): HtmlElement<Msg, "p"> =>
@@ -66,7 +59,8 @@ const LastRun = <Msg>({
   pipe(
     Option.fromNullOr(run),
     Option.match({
-      onNone: () => html.span.class("text-muted-foreground").children(TEXT.never),
+      onNone: () =>
+        html.span.class("text-muted-foreground").children(messages.text("schedulesPageNever")),
       onSome: (found) => RunSummary({ html, run: found }),
     }),
   );
@@ -84,7 +78,7 @@ const NameCell = <Msg>({
   return TableCell(html).children(
     RouteLink({ html, routes: AppRoute, route })
       .class("font-bold underline-offset-3 hover:underline")
-      .children(schedule.name),
+      .children(verbatim(schedule.name)),
     project,
   );
 };
@@ -93,7 +87,7 @@ const nextOf = (schedule: ScheduleView): string =>
   pipe(
     Option.fromNullOr(schedule.nextRun),
     Option.map(minuteOf),
-    Option.getOrElse(() => TEXT.stopped),
+    Option.getOrElse(() => messages.text("schedulesPageStopped")),
   );
 
 const ScheduleRow = <Msg>({
@@ -108,7 +102,7 @@ const ScheduleRow = <Msg>({
     .key(schedule.id)
     .children(
       NameCell({ html, schedule }),
-      TableCell(html).class("whitespace-normal").children(schedule.description),
+      TableCell(html).class("whitespace-normal").children(verbatim(schedule.description)),
       TableCell(html).children(...when),
       TableCell(html).class("tabular-nums").children(nextOf(schedule)),
       TableCell(html).children(LastRun({ html, run: schedule.lastRun })),
@@ -138,13 +132,14 @@ const ScheduleTable = <Msg>({
   schedules: readonly ScheduleView[];
 }>): View.Content<Msg> =>
   Arr.match(schedules, {
-    onEmpty: () => html.p.class("text-muted-foreground text-sm").children(TEXT.empty),
+    onEmpty: () =>
+      html.p.class("text-muted-foreground text-sm").children(messages.text("schedulesPageEmpty")),
     onNonEmpty: (some) =>
       Table({
         html,
-        label: TEXT.title,
+        label: messages.text("schedulesPageTitle"),
         children: [
-          ColumnHeadings({ html, columns: COLUMNS }),
+          ColumnHeadings({ html, columns: columns() }),
           ScheduleRows({ html, schedules: some }),
         ],
       }),
@@ -156,8 +151,8 @@ const scheduleSection = <Msg>(
 ): View.Content<Msg> =>
   Section({
     html,
-    title: TEXT.title,
-    meta: Option.some(`${String(schedules.length)} 件`),
+    title: messages.text("schedulesPageTitle"),
+    meta: messages.text("itemCount", { count: schedules.length }),
     children: [ScheduleTable({ html, schedules })],
   });
 

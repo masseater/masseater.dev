@@ -3,8 +3,8 @@ import { Array as Arr, Option, pipe } from "effect";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
 
-import { COPY } from "#/config/index.ts";
 import { SAMPLES } from "#/extraction/index.ts";
+import { messages } from "#/messages.ts";
 import { LoadPicture, loadPictureLive } from "#/pick-picture/load-picture.ts";
 import {
   PicturePickerEvents,
@@ -15,7 +15,7 @@ import {
 const statusText = PicturePickerStatus.match({
   None: () => "",
   Loading: ({ name }) => name,
-  Failed: () => COPY.unreadable,
+  Failed: () => messages.text("unreadable"),
   Ready: ({ name }) => name,
 });
 
@@ -55,7 +55,7 @@ export const PicturePickerNoDeps = Html.component({
     html.div.class("flex flex-wrap items-center gap-2").children(
       FileButton({
         html,
-        label: COPY.image,
+        label: messages.text("image"),
         accept: Option.some("image/*"),
         onChoose: (files) => PicturePickerMessage.ChoseFiles({ files }),
       }),
@@ -68,7 +68,7 @@ export const PicturePickerNoDeps = Html.component({
             onPress: PicturePickerMessage.ClickedSample({ name }),
           })
             .key(name)
-            .children(label),
+            .children(label()),
         ),
       ),
       html.output.class("text-muted-foreground text-xs").children(statusText(model)),

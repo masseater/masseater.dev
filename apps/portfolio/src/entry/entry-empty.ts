@@ -1,8 +1,7 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Html } from "effect/ui/html";
 
-/** @hime5 portfolio.entry-empty.empty-message */
-const EMPTY_MESSAGE = "まだ何もない。";
+import { messages } from "#/messages.ts";
 
 /** @stability experimental */
 export const EntryEmpty = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "p"> =>
@@ -10,4 +9,4 @@ export const EntryEmpty = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "p"> =>
     .class(
       "glass-surface text-foreground/70 font-display px-6 py-16 text-center text-sm tracking-widest",
     )
-    .children(EMPTY_MESSAGE);
+    .children(messages.text("empty"));

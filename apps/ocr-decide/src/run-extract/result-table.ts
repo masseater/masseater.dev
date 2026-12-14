@@ -3,8 +3,8 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { COPY } from "#/config/index.ts";
 import type { Line } from "#/extraction/index.ts";
+import { messages } from "#/messages.ts";
 
 const ResultRow = <Msg>(html: Html.H<Msg>, { label, value }: Line): HtmlElement<Msg, "tr"> =>
   TableRow(html)
@@ -25,7 +25,7 @@ export const ResultTable = <Msg>({
   );
   return Table({
     html,
-    label: COPY.result,
+    label: messages.text("result"),
     containerClass: "rounded-lg border",
     children: [TableBody(html).children(rows)],
   });

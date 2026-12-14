@@ -23,4 +23,4 @@ export type {
   VideoSummary,
   VideoDetail,
 } from "./published.ts";
-export { foundHead, listMetas, personMeta, songMeta, videoMeta } from "./page-meta.ts";
+export { foundHead, personMeta, songMeta, videoMeta } from "./page-meta.ts";

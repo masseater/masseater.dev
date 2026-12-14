@@ -7,24 +7,19 @@ import {
   TableRowHead,
 } from "@masseater.dev/effect-ui";
 import type { ColumnHeading, HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { MONEY_LABELS, SIGNED_YEN, YEN } from "#/money/index.ts";
+import { messages } from "#/config/index.ts";
+import { MONEY_LABELS, signedYen, yen } from "#/money/index.ts";
 import type { MonthTotalValue } from "#/money/index.ts";
 
-/** @hime5 portal.monthly-table.text */
-const TEXT = {
-  open: "表で見る",
-  table: "月ごとの収支",
-} as const;
-
-/** @hime5 portal.monthly-table.columns */
-const COLUMNS: readonly ColumnHeading[] = [
-  { label: "月" },
-  { label: MONEY_LABELS.income, className: "text-right" },
-  { label: MONEY_LABELS.expense, className: "text-right" },
-  { label: MONEY_LABELS.balance, className: "text-right" },
+const columns = (): readonly ColumnHeading[] => [
+  { key: "month", label: messages.text("columnMonth") },
+  { key: "income", label: MONEY_LABELS.income(), className: "text-end" },
+  { key: "expense", label: MONEY_LABELS.expense(), className: "text-end" },
+  { key: "balance", label: MONEY_LABELS.balance(), className: "text-end" },
 ];
 
 const MonthRow = <Msg>({
@@ -34,10 +29,10 @@ const MonthRow = <Msg>({
   TableRow(html)
     .key(month.month)
     .children(
-      TableRowHead(html).class("tabular-nums").children(month.month),
-      TableCell(html).class("text-right tabular-nums").children(YEN.format(month.income)),
-      TableCell(html).class("text-right tabular-nums").children(YEN.format(month.expense)),
-      TableCell(html).class("text-right tabular-nums").children(SIGNED_YEN.format(month.balance)),
+      TableRowHead(html).class("tabular-nums").children(verbatim(month.month)),
+      TableCell(html).class("text-end tabular-nums").children(yen(month.income)),
+      TableCell(html).class("text-end tabular-nums").children(yen(month.expense)),
+      TableCell(html).class("text-end tabular-nums").children(signedYen(month.balance)),
     );
 
 const monthRows = <Msg>({
@@ -61,14 +56,15 @@ export const MonthlyTable = <Msg>({
   months: readonly MonthTotalValue[];
 }>): HtmlElement<Msg, "details"> => {
   const body = TableBody(html).children(monthRows({ html, months }));
+  const headings = ColumnHeadings({ html, columns: columns() });
   return html.details.class("group").children(
     html.summary
       .class("text-link cursor-pointer text-sm underline underline-offset-3 group-open:mb-3")
-      .children(TEXT.open),
+      .children(messages.text("monthlyTableOpen")),
     Table({
       html,
-      label: TEXT.table,
-      children: [ColumnHeadings({ html, columns: COLUMNS }), body],
+      label: messages.text("monthlyTableTable"),
+      children: [headings, body],
     }),
   );
 };

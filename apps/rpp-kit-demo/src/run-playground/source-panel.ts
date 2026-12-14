@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, Function, Option, pipe } from "effect";
 import { Command } from "effect/ui";
 import type { Component } from "effect/ui";
@@ -74,7 +75,7 @@ const TabButton = <Msg>({
         tabAfterKey({ key, current: tab }).pipe(Option.map(onMove), Option.getOrUndefined),
       { preventDefault: true },
     )
-    .children(playground.panes[name]);
+    .children(verbatim(playground.panes[name]));
 
 const TabPane = <Msg>({
   html,

@@ -1,5 +1,6 @@
 import { Icon } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import type { ViewNode } from "@masseater.dev/watashi-protocol";
 import { Array as Arr, Match, Option, pipe } from "effect";
 import type { View } from "effect/ui";
@@ -11,7 +12,7 @@ type PointNode = Extract<ViewNode, Readonly<{ type: "Point" }>>;
 type Draw<Msg> = (node: ViewNode, key: string) => View.Content<Msg>;
 
 const OpenBody = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
-  html.div.class("bg-muted mt-2 flex flex-col gap-2 rounded-md border-l-4 px-4 py-3 text-sm");
+  html.div.class("bg-muted mt-2 flex flex-col gap-2 rounded-md border-s-4 px-4 py-3 text-sm");
 
 const PointLine = <Msg>({
   html,
@@ -20,9 +21,9 @@ const PointLine = <Msg>({
   html.span
     .class("flex flex-1 items-baseline gap-3")
     .children(
-      html.b.class("w-24 shrink-0 text-sm").children(node.theme),
-      html.span.class("flex-1").children(node.text),
-      html.span.class("text-muted-foreground text-xs").children(node.days ?? ""),
+      html.b.class("w-24 shrink-0 text-sm").children(verbatim(node.theme)),
+      html.span.class("flex-1").children(verbatim(node.text)),
+      html.span.class("text-muted-foreground text-xs").children(verbatim(node.days ?? "")),
     );
 
 const PointView = <Msg>({
@@ -73,7 +74,7 @@ const ListView = <Msg>({
 > =>
   html.ul
     .key(key)
-    .class("flex list-disc flex-col gap-0.5 pl-5")
+    .class("flex list-disc flex-col gap-0.5 ps-5")
     .children(
       pipe(
         items,
@@ -94,7 +95,7 @@ const LinkLine = <Msg>({
       html.a
         .class("text-link underline underline-offset-3")
         .attr("href", item.href)
-        .children(item.label),
+        .children(verbatim(item.label)),
     );
 
 const LinksView = <Msg>({

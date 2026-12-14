@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
 import { Mount, UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -12,13 +13,11 @@ import {
   roundOf,
   started,
 } from "#/entry/cascade.ts";
+import { messages } from "#/messages.ts";
 
 import { FLOW_HEIGHT, STAGE_WIDTH } from "./cascade-frame.ts";
 import { edgeShapes, placement, serviceBoxes, stageBoxes } from "./cascade-layout.ts";
 import type { EdgeShape, ServiceBox, StageBox, Status } from "./cascade-layout.ts";
-
-/** @hime5 portfolio.cascade-figure.replay-label */
-const REPLAY_LABEL = "連鎖を再生";
 
 /** @hime5 portfolio.cascade-figure.arrow */
 const ARROW = "cascade-arrow";
@@ -86,10 +85,12 @@ const StageView = <Msg>({
 }: Readonly<{ html: Html.H<Msg>; stage: StageBox }>): HtmlElement<Msg, "div"> =>
   html.div
     .key(stage.id)
-    .class("border-border bg-card/70 absolute rounded-xl border px-[3.5cqw] pt-[2.6cqw] text-right")
+    .class("border-border bg-card/70 absolute rounded-xl border px-[3.5cqw] pt-[2.6cqw] text-end")
     .style(placement(stage.box))
     .children(
-      html.span.class("text-muted-foreground text-[2.65cqw] font-semibold").children(stage.label),
+      html.span
+        .class("text-muted-foreground text-[2.65cqw] font-semibold")
+        .children(verbatim(stage.label)),
     );
 
 const ServiceView = <Msg>({
@@ -105,10 +106,10 @@ const ServiceView = <Msg>({
 }>): HtmlElement<Msg, "button"> => {
   const label = html.span
     .class("truncate text-[3.1cqw] font-semibold")
-    .children(service.node.label);
+    .children(verbatim(service.node.label));
   const detail = html.span
     .class("text-muted-foreground truncate text-[2.65cqw] empty:hidden")
-    .children(service.node.detail);
+    .children(verbatim(service.node.detail));
   return html.button
     .key(`${service.node.id}-${round}`)
     .attrs({ type: "button", "aria-label": service.node.label })
@@ -144,7 +145,7 @@ const EdgeView = <Msg>({
           "dominant-baseline": "middle",
         })
         .class("cascade-edge-label")
-        .children(edge.link.label),
+        .children(verbatim(edge.link.label)),
     );
 
 const ArrowMarker = <Msg>(html: Html.H<Msg>): Html.SvgElement<Msg, never, SVGDefsElement, "defs"> =>
@@ -193,7 +194,7 @@ export const CascadeFailure = Html.component({
         "text-muted-foreground hover:text-foreground hover:bg-muted rounded-md px-2.5 py-1 text-xs",
       )
       .on("click", CascadeMessage.Replayed())
-      .children(REPLAY_LABEL);
+      .children(messages.text("replayCascade"));
     const stagesView = pipe(
       stageBoxes,
       Arr.map((stage) => StageView({ html, stage })),

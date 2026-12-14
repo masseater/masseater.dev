@@ -2,8 +2,7 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-/** @hime5 mosaic.mosaic-loading.label */
-const LABEL = "読み込み中";
+import { messages } from "#/messages.ts";
 
 /** @hime5 mosaic.mosaic-loading.side */
 const SIDE = 3;
@@ -83,7 +82,7 @@ export const MosaicLoading = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =
   return html.div
     .class("absolute inset-0 grid place-items-center")
     .children(
-      html.progress.class("sr-only").attr("aria-label", LABEL),
+      html.progress.class("sr-only").attr("aria-label", messages.text("loading")),
       html.svg
         .class("text-primary w-20")
         .attrs({ viewBox: VIEW_BOX, "aria-hidden": "true" })
@@ -92,13 +91,10 @@ export const MosaicLoading = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =
 };
 
 /** @stability experimental */
-export const MosaicStatus = <Msg>({
-  html,
-  message,
-}: Readonly<{ html: Html.H<Msg>; message: string }>): HtmlElement<Msg, "p"> =>
+export const MosaicFailed = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "p"> =>
   html.p
     .attr("role", "alert")
     .class(
       "text-muted-foreground absolute inset-0 grid place-items-center text-sm motion-safe:animate-pulse",
     )
-    .children(message);
+    .children(messages.text("failed"));

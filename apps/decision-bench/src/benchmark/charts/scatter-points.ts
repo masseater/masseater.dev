@@ -6,6 +6,7 @@ import { colorOf } from "#/benchmark/model-color.ts";
 import { ORIGIN } from "#/benchmark/plot/index.ts";
 import type { Domain } from "#/benchmark/plot/index.ts";
 import type { TaskEntry } from "#/benchmark/ranking.ts";
+import { messages } from "#/config/index.ts";
 
 import { placeLabels } from "./label-placement.ts";
 import type { LabelSpot } from "./label-placement.ts";
@@ -39,21 +40,32 @@ const PLOT_HEIGHT = 170;
 /** @hime5 decision-bench.scatter-points.no-spot */
 const NO_SPOT: LabelSpot = { dx: ORIGIN, dy: ORIGIN, ring: "near" };
 
-/** @hime5 decision-bench.scatter-points.latency-axis */
+/**
+ * @hime5 decision-bench.scatter-points.latency-axis
+ * @stability experimental
+ */
 export const LATENCY_AXIS: Axis = {
   name: "p50 ms",
+  title: () => messages.text("skillByLatency"),
   upper: (max) => Math.ceil((max * HEADROOM) / LATENCY_STEP) * LATENCY_STEP,
   format: String,
 };
 
-/** @hime5 decision-bench.scatter-points.cost-axis */
+/**
+ * @hime5 decision-bench.scatter-points.cost-axis
+ * @stability experimental
+ */
 export const COST_AXIS: Axis = {
   name: "USD",
+  title: () => messages.text("skillByCost"),
   upper: (max) => Math.max(Math.ceil(max * HEADROOM * COST_STEP) / COST_STEP, MIN_COST_USD),
   format: (value) => `$${Num.round(value, COST_DIGITS)}`,
 };
 
-/** @hime5 decision-bench.scatter-points.scatter-plot */
+/**
+ * @hime5 decision-bench.scatter-points.scatter-plot
+ * @stability experimental
+ */
 export type ScatterPlot = Readonly<{ points: readonly ScatterPoint[]; domain: Domain }>;
 
 const spotsOf = ({
@@ -80,6 +92,7 @@ const spotsOf = ({
     ),
   );
 
+/** @stability experimental */
 export const scatterPlot = ({
   entries: all,
   axis,

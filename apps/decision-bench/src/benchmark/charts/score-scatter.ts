@@ -23,7 +23,7 @@ import { Figure } from "#/ui/index.ts";
 
 import { scatterPlot } from "./scatter-points.ts";
 import type { ScatterPlot } from "./scatter-points.ts";
-import { describe } from "./score-scatter-model.ts";
+import { axisLabels, describe } from "./score-scatter-model.ts";
 import type { Axis, ScatterPoint } from "./score-scatter-model.ts";
 
 /** @hime5 decision-bench.score-scatter.radius */
@@ -40,9 +40,6 @@ const LEADER_RATIO = 0.6;
 
 /** @hime5 decision-bench.score-scatter.mark-font */
 const MARK_FONT = "11";
-
-/** @hime5 decision-bench.score-scatter.y-label */
-const Y_LABEL = "skill";
 
 /** @hime5 decision-bench.score-scatter.center */
 const CENTER = "0";
@@ -174,16 +171,15 @@ export const ScoreScatter = <Msg>({
   entries,
   measureOf,
   axis,
-  title,
   hover,
 }: Readonly<{
   html: Html.H<Msg>;
   entries: readonly TaskEntry[];
   measureOf: (entry: TaskEntry) => number;
   axis: Axis;
-  title: string;
   hover: Hover<Msg>;
 }>): HtmlElement<Msg, "figure"> => {
+  const title = axis.title();
   const plot = scatterPlot({ entries, axis, measureOf });
   const xTicks = ticksAlong({
     values: ticksOf(plot.domain),
@@ -199,8 +195,8 @@ export const ScoreScatter = <Msg>({
     html,
     inset: CARTESIAN_INSET,
     size: { kind: "video" },
-    label: `${title}: ${describe({ points: plot.points, axis })}`,
-    marks: [...cartesianAxes({ html, xTicks, yTicks, bottom: axis.name, left: Y_LABEL }), ...marks],
+    label: describe({ title, points: plot.points, axis }),
+    marks: [...cartesianAxes({ html, xTicks, yTicks, ...axisLabels(axis) }), ...marks],
     overlay: cardOf({ html, plot, hover }),
   });
   return Figure({ html, title, children: [frame] });

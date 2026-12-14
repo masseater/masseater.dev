@@ -1,10 +1,10 @@
 import { Icon } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import type { Html } from "effect/ui/html";
 import { Play } from "lucide";
 
-/** @hime5 portfolio.youtube-link.new-tab-hint */
-const NEW_TAB_HINT = "（新しいタブで開く）";
+import { messages } from "#/messages.ts";
 
 const watchUrl = (id: string): string =>
   `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
@@ -20,8 +20,9 @@ export const YouTubeLink = <Msg>({
   html,
   id,
   title,
-}: Readonly<{ html: Html.H<Msg>; id: string; title: string }>): HtmlElement<Msg, "a"> =>
-  html.a
+}: Readonly<{ html: Html.H<Msg>; id: string; title: string }>): HtmlElement<Msg, "a"> => {
+  const hint = messages.text("newTabHint");
+  return html.a
     .class("group relative block aspect-video overflow-hidden rounded-lg bg-black")
     .attrs({ href: watchUrl(id), rel: "noopener noreferrer", target: "_blank" })
     .children(
@@ -36,10 +37,11 @@ export const YouTubeLink = <Msg>({
         .class(
           "absolute inset-x-0 top-0 bg-linear-to-b from-black/70 to-transparent p-3 text-sm text-white",
         )
-        .children(title, html.span.class("sr-only").children(NEW_TAB_HINT)),
+        .children(verbatim(title), html.span.class("sr-only").children(hint)),
       html.span
         .class(
-          "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white drop-shadow *:size-14 *:fill-white",
+          "absolute top-1/2 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 text-white drop-shadow *:size-14 *:fill-white",
         )
         .children(Icon({ html, node: Play })),
     );
+};

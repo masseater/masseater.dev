@@ -1,78 +1,73 @@
+import { formatDateTime, formatNumber, verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { DateTime, Option, pipe } from "effect";
 
-/** @hime5 nimado.format.number-format */
-const NUMBER_FORMAT = new Intl.NumberFormat("ja-JP", { signDisplay: "never" });
-
-/** @hime5 nimado.format.compact-format */
-const COMPACT_FORMAT = new Intl.NumberFormat("ja-JP", {
-  notation: "compact",
-  maximumFractionDigits: 1,
-  signDisplay: "never",
-});
+import { messages } from "#/messages.ts";
 
 /** @hime5 nimado.format.none */
 const NONE = "–";
 
-/** @hime5 nimado.format.zero */
-const ZERO = 0;
-
-/** @hime5 nimado.format.generated-format */
-const GENERATED_FORMAT = new Intl.DateTimeFormat("ja-JP", {
-  timeZone: "Asia/Tokyo",
-  dateStyle: "medium",
-  timeStyle: "short",
-});
+/** @hime5 nimado.format.time-zone */
+const TIME_ZONE = "Asia/Tokyo";
 
 /** @hime5 nimado.format.formats */
 const FORMATS = {
-  full: (count: number): string => NUMBER_FORMAT.format(count),
-  compact: (count: number): string => COMPACT_FORMAT.format(count),
-} as const;
+  full: { signDisplay: "never" },
+  compact: { notation: "compact", maximumFractionDigits: 1, signDisplay: "never" },
+} as const satisfies Readonly<Record<string, Intl.NumberFormatOptions>>;
+
+/** @hime5 nimado.format.signed */
+const SIGNED = {
+  full: { signDisplay: "exceptZero" },
+  compact: { notation: "compact", maximumFractionDigits: 1, signDisplay: "exceptZero" },
+} as const satisfies Readonly<Record<string, Intl.NumberFormatOptions>>;
 
 type Style = keyof typeof FORMATS;
 
 const formatWith =
-  (style: Style) =>
-  (value: Option.Option<number>): string =>
+  (options: Intl.NumberFormatOptions) =>
+  (value: Option.Option<number>): LocalizedText =>
     pipe(
       value,
-      Option.map(FORMATS[style]),
-      Option.getOrElse(() => NONE),
+      Option.map((count) => formatNumber(count, options)),
+      Option.getOrElse(() => verbatim(NONE)),
     );
 
-export const views = formatWith("full");
+const unsigned = (style: Style): ((value: Option.Option<number>) => LocalizedText) =>
+  formatWith(FORMATS[style]);
 
-export const compactViews = formatWith("compact");
+const signed = (style: Style): ((value: Option.Option<number>) => LocalizedText) =>
+  formatWith(SIGNED[style]);
 
-const signOf = (count: number): string => {
-  if (count > ZERO) {
-    return "+";
-  }
-  if (count < ZERO) {
-    return "−";
-  }
-  return "";
-};
+/** @stability experimental */
+export const views = unsigned("full");
 
-const signedWith =
-  (style: Style) =>
-  (value: Option.Option<number>): string =>
-    pipe(
-      value,
-      Option.map((count) => `${signOf(count)}${FORMATS[style](count)}`),
-      Option.getOrElse(() => NONE),
-    );
+/** @stability experimental */
+export const compactViews = unsigned("compact");
 
-export const gap = signedWith("full");
+/** @stability experimental */
+export const gap = signed("full");
 
-export const compactGap = signedWith("compact");
+/** @stability experimental */
+export const compactGap = signed("compact");
 
-export const pageLabel = ({ page, pages }: Readonly<{ page: number; pages: number }>): string =>
-  `${page.toString()} / ${pages.toString()}`;
+/** @stability experimental */
+export const pageLabel = ({
+  page,
+  pages,
+}: Readonly<{ page: number; pages: number }>): LocalizedText =>
+  messages.text("pageOf", { page: formatNumber(page), pages: formatNumber(pages) });
 
-export const generatedAt = (iso: string): string =>
+/** @stability experimental */
+export const generatedAt = (iso: string): LocalizedText =>
   pipe(
     DateTime.make(iso),
-    Option.map((time) => DateTime.formatIntl(time, GENERATED_FORMAT)),
-    Option.getOrElse(() => iso),
+    Option.map((time) =>
+      formatDateTime(DateTime.toUtc(time), {
+        timeZone: TIME_ZONE,
+        dateStyle: "medium",
+        timeStyle: "short",
+      }),
+    ),
+    Option.getOrElse(() => verbatim(iso)),
   );

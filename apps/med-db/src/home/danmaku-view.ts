@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, Boolean as Bool, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -25,14 +26,15 @@ const comment = <Msg>(html: Html.H<Msg>, { key, text, color }: Comment): HtmlEle
   html.span
     .key(key)
     .class("text-shadow-comment text-lg font-bold whitespace-nowrap sm:text-2xl", color)
-    .children(text);
+    .attr("translate", "no")
+    .children(verbatim(text));
 
 const comments = <Msg>(html: Html.H<Msg>, lane: readonly Comment[]): HtmlElement<Msg, "span"> => {
   const shown = pipe(
     lane,
     Arr.map((found) => comment(html, found)),
   );
-  return html.span.class("flex gap-16 pr-16").children(shown);
+  return html.span.class("flex gap-16 pe-16").children(shown);
 };
 
 const laneOf = <Msg>(

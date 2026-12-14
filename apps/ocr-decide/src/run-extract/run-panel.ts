@@ -5,7 +5,7 @@ import type { View } from "effect/ui";
 import { Html } from "effect/ui/html";
 import { CircleX } from "lucide";
 
-import { COPY } from "#/config/index.ts";
+import { messages } from "#/messages.ts";
 import {
   EMPTY_KEY,
   RunPanelMessage,
@@ -18,10 +18,10 @@ import { ResultTable } from "#/run-extract/result-table.ts";
 import { RunExtract, runExtractLive } from "#/run-extract/run-extract.ts";
 
 const labelOf = RunState.match({
-  Idle: () => COPY.run,
-  Running: () => COPY.running,
-  Failed: () => COPY.run,
-  Done: () => COPY.run,
+  Idle: () => messages.text("run"),
+  Running: () => messages.text("running"),
+  Failed: () => messages.text("run"),
+  Done: () => messages.text("run"),
 });
 
 /** @stability experimental */
@@ -58,7 +58,7 @@ export const RunPanelNoDeps = Html.component({
     return html.div.class("flex flex-col items-start gap-4").children(
       ApiKeyInput({
         html,
-        label: COPY.apiKey,
+        label: messages.text("apiKey"),
         apiKey: model.apiKey,
         onChange: (apiKey) => RunPanelMessage.ChangedApiKey({ apiKey }),
       }),

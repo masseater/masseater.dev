@@ -3,9 +3,9 @@ import type { Summary } from "@ocr-decide/measurements/schema";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { COPY } from "#/measurements/copy.ts";
 import { keyOf, wayOf } from "#/measurements/summary.ts";
 import { tablesOf } from "#/measurements/tables.ts";
+import { messages } from "#/messages.ts";
 import { ValueTable } from "#/ui/index.ts";
 
 /** @stability experimental */
@@ -20,7 +20,7 @@ export const SummaryTables = <Msg>({
         html,
         id,
         title,
-        corner: COPY.way,
+        corner: messages.text("measurementsWay"),
         rows: summary.runs,
         columns,
         rowKey: keyOf,

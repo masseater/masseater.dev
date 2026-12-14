@@ -1,7 +1,12 @@
-import { COPY } from "#/config/index.ts";
+import type { LocalizedText } from "@masseater.dev/plover";
 
-/** @hime5 ocr-decide.samples.samples */
+import { messages } from "#/messages.ts";
+
+/**
+ * @hime5 ocr-decide.samples.samples
+ * @stability experimental
+ */
 export const SAMPLES = [
-  { name: "receipt.png", label: COPY.receipt },
-  { name: "invoice.png", label: COPY.invoice },
+  { name: "receipt.png", label: (): LocalizedText => messages.text("receipt") },
+  { name: "invoice.png", label: (): LocalizedText => messages.text("invoice") },
 ] as const;

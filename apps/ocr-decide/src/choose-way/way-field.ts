@@ -3,8 +3,8 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { COPY } from "#/config/index.ts";
 import { WAYS } from "#/extraction/index.ts";
+import { messages } from "#/messages.ts";
 
 /** @stability experimental */
 export const WayField = <Msg>({
@@ -17,12 +17,12 @@ export const WayField = <Msg>({
   onChange: (way: string) => Msg;
 }>): HtmlElement<Msg, "select"> =>
   NativeSelect(html)
-    .attr("aria-label", COPY.way)
+    .attr("aria-label", messages.text("way"))
     .value(way)
     .on("change", ({ value }) => onChange(value))
     .children(
       pipe(
         WAYS,
-        Arr.map(({ key, label }) => html.option.key(key).attr("value", key).children(label)),
+        Arr.map(({ key, label }) => html.option.key(key).attr("value", key).children(label())),
       ),
     );

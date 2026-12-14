@@ -1,9 +1,11 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import type { ScheduleDetail, ScheduleRun } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import type { View } from "effect/ui";
 import { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import {
   DEFINITION_PATH,
@@ -18,28 +20,6 @@ import {
 } from "#/schedule/index.ts";
 import { Card, CardHeader, Loaded, Row, RowList } from "#/ui/index.ts";
 
-/** @hime5 portal.schedule-page.text */
-const TEXT = {
-  missing: "見つからない",
-  prompt: "実行される指示",
-  promptNote: "モデルに渡る文そのまま",
-  runs: "実行の記録",
-  none: "まだ実行されていない",
-  newest: "新しい順",
-  manual: "手動",
-  taken: "取り出し",
-  replied: "返信",
-  reply: "返信の本文",
-  when: "いつ・何で",
-  whenFact: "いつ",
-  next: "次の 3 回",
-  cron: "cron",
-  model: "モデル",
-  project: "対象",
-  definition: "定義",
-  dash: "—",
-} as const;
-
 const stampOf = (label: string, at: number | null): Option.Option<string> =>
   pipe(
     Option.fromNullOr(at),
@@ -48,7 +28,10 @@ const stampOf = (label: string, at: number | null): Option.Option<string> =>
 
 const timesOf = ({ takenAt, repliedAt }: ScheduleRun): string =>
   pipe(
-    [stampOf(TEXT.taken, takenAt), stampOf(TEXT.replied, repliedAt)],
+    [
+      stampOf(messages.text("schedulePageTaken"), takenAt),
+      stampOf(messages.text("schedulePageReplied"), repliedAt),
+    ],
     Arr.getSomes,
     Arr.join(" / "),
   );
@@ -65,7 +48,11 @@ const ManualNote = <Msg>({
 }: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): HtmlElement<Msg, "span"> | null =>
   pipe(
     Option.liftPredicate(html, () => run.slot === null),
-    Option.map((found) => found.span.class("text-muted-foreground text-xs").children(TEXT.manual)),
+    Option.map((found) =>
+      found.span
+        .class("text-muted-foreground text-xs")
+        .children(messages.text("schedulePageManual")),
+    ),
     Option.getOrNull,
   );
 
@@ -77,7 +64,9 @@ const ReplyDetails = <Msg>({
     Option.fromNullOr(run.reply),
     Option.map((reply) =>
       html.details.children(
-        html.summary.class("text-muted-foreground cursor-pointer text-sm").children(TEXT.reply),
+        html.summary
+          .class("text-muted-foreground cursor-pointer text-sm")
+          .children(messages.text("schedulePageReply")),
         html.p.class("mt-2 text-sm break-words whitespace-pre-wrap").children(reply),
       ),
     ),
@@ -96,9 +85,10 @@ const RunRow = <Msg>({
       html.span.class("text-muted-foreground text-xs tabular-nums").children(timesOf(run)),
       ThreadLink({ html, run }),
     );
+  const slot = minuteOf(slotOf(run));
   return Row({
     html,
-    lead: minuteOf(slotOf(run)),
+    lead: verbatim(slot),
     children: [summary, ReplyDetails({ html, run })],
   }).key(String(run.id));
 };
@@ -122,7 +112,7 @@ const Fact = <Msg>({
 
 const nextRunsOf = (schedule: ScheduleDetail): string =>
   Arr.match(schedule.nextRuns, {
-    onEmpty: () => TEXT.dash,
+    onEmpty: () => messages.text("schedulePageDash"),
     onNonEmpty: (found) => pipe(found, Arr.map(minuteOf), Arr.join(" / ")),
   });
 
@@ -132,7 +122,9 @@ const ProjectFact = <Msg>({
 }: Readonly<{ html: Html.H<Msg>; schedule: ScheduleDetail }>): HtmlElement<Msg, "div"> | null =>
   pipe(
     Option.fromNullOr(schedule.project),
-    Option.map((project) => Fact({ html, label: TEXT.project, children: [project] })),
+    Option.map((project) =>
+      Fact({ html, label: messages.text("schedulePageProject"), children: [project] }),
+    ),
     Option.getOrNull,
   );
 
@@ -146,19 +138,27 @@ const WhenCard = <Msg>({
   html,
   schedule,
 }: Readonly<{ html: Html.H<Msg>; schedule: ScheduleDetail }>): HtmlElement<Msg, "section"> => {
-  const when = `${dayLabelOf(schedule)} ${timesLabelOf(schedule)}`;
-  const cron = `${schedule.cron}（${schedule.timezone}）`;
-  const facts = html.dl
-    .class("flex flex-col gap-2 text-sm")
-    .children(
-      Fact({ html, label: TEXT.whenFact, children: [when] }),
-      Fact({ html, label: TEXT.next, children: [nextRunsOf(schedule)] }),
-      Fact({ html, label: TEXT.cron, children: [cron] }),
-      Fact({ html, label: TEXT.model, children: [modelLabelOf(schedule)] }),
-      ProjectFact({ html, schedule }),
-      Fact({ html, label: TEXT.definition, children: [DefinitionLink(html)] }),
-    );
-  return Card(html).children(CardHeader({ html, title: TEXT.when, meta: Option.none() }), facts);
+  const when = messages.text("whenLine", {
+    days: dayLabelOf(schedule),
+    times: timesLabelOf(schedule),
+  });
+  const cron = messages.text("cronLine", {
+    cron: verbatim(schedule.cron),
+    zone: verbatim(schedule.timezone),
+  });
+  const facts = html.dl.class("flex flex-col gap-2 text-sm").children(
+    Fact({ html, label: messages.text("schedulePageWhenFact"), children: [when] }),
+    Fact({ html, label: messages.text("schedulePageNext"), children: [nextRunsOf(schedule)] }),
+    Fact({ html, label: messages.text("schedulePageCron"), children: [cron] }),
+    Fact({ html, label: messages.text("schedulePageModel"), children: [modelLabelOf(schedule)] }),
+    ProjectFact({ html, schedule }),
+    Fact({
+      html,
+      label: messages.text("schedulePageDefinition"),
+      children: [DefinitionLink(html)],
+    }),
+  );
+  return Card(html).children(CardHeader({ html, title: messages.text("schedulePageWhen") }), facts);
 };
 
 const runRows = <Msg>({
@@ -178,11 +178,18 @@ const RunsCard = <Msg>({
   runs,
 }: Readonly<{ html: Html.H<Msg>; runs: readonly ScheduleRun[] }>): HtmlElement<Msg, "section"> =>
   Card(html).children(
-    CardHeader({ html, title: TEXT.runs, meta: Option.some(TEXT.newest) }),
+    CardHeader({
+      html,
+      title: messages.text("schedulePageRuns"),
+      meta: messages.text("schedulePageNewest"),
+    }),
     Arr.match(runs, {
-      onEmpty: () => html.p.class("text-muted-foreground text-sm").children(TEXT.none),
+      onEmpty: () =>
+        html.p.class("text-muted-foreground text-sm").children(messages.text("schedulePageNone")),
       onNonEmpty: (some) =>
-        RowList({ html, label: TEXT.runs }).children(runRows({ html, runs: some })),
+        RowList({ html, label: messages.text("schedulePageRuns") }).children(
+          runRows({ html, runs: some }),
+        ),
     }),
   );
 
@@ -193,13 +200,19 @@ const ScheduleBody = <Msg>({
   const header = html.header
     .class("flex flex-col gap-2")
     .children(
-      html.p.class("text-muted-foreground font-mono text-xs").children(schedule.id),
-      html.h1.class("text-std-24B-150 break-words").children(schedule.name),
-      html.p.class("text-muted-foreground text-sm").children(schedule.description),
+      html.p.class("text-muted-foreground font-mono text-xs").children(verbatim(schedule.id)),
+      html.h1.class("text-std-24B-150 break-words").children(verbatim(schedule.name)),
+      html.p.class("text-muted-foreground text-sm").children(verbatim(schedule.description)),
     );
   const prompt = Card(html).children(
-    CardHeader({ html, title: TEXT.prompt, meta: Option.some(TEXT.promptNote) }),
-    html.pre.class("font-mono text-sm break-words whitespace-pre-wrap").children(schedule.prompt),
+    CardHeader({
+      html,
+      title: messages.text("schedulePagePrompt"),
+      meta: messages.text("schedulePagePromptNote"),
+    }),
+    html.pre
+      .class("font-mono text-sm break-words whitespace-pre-wrap")
+      .children(verbatim(schedule.prompt)),
   );
   const side = html.div.class("flex flex-col gap-5").children(prompt, WhenCard({ html, schedule }));
   return html.div
@@ -232,7 +245,8 @@ export const SchedulePage = Html.component({
         pipe(
           Option.fromNullOr(found),
           Option.match({
-            onNone: () => html.p.class("text-muted-foreground").children(TEXT.missing),
+            onNone: () =>
+              html.p.class("text-muted-foreground").children(messages.text("schedulePageMissing")),
             onSome: (schedule) => ScheduleBody({ html, schedule }),
           }),
         ),

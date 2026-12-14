@@ -1,4 +1,6 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -20,6 +22,7 @@ import {
 } from "#/benchmark/plot/index.ts";
 import type { Domain, Hover } from "#/benchmark/plot/index.ts";
 import type { TaskEntry } from "#/benchmark/ranking.ts";
+import { messages } from "#/config/index.ts";
 
 import {
   confidenceDomain,
@@ -39,12 +42,6 @@ export type SeriesControls<Msg> = Readonly<{
   onFocus: (model: string) => Msg;
   onPoint: (point: Readonly<{ model: string; key: string }>) => Msg;
 }>;
-
-/** @hime5 decision-bench.reliability-chart.x-label */
-const X_LABEL = "確信度";
-
-/** @hime5 decision-bench.reliability-chart.y-label */
-const Y_LABEL = "実際の正解率";
 
 /** @hime5 decision-bench.reliability-chart.dash */
 const DASH = "4 4";
@@ -210,6 +207,7 @@ const legendOf = <Msg>({
         all,
         Arr.map((series) => {
           const shown = !Arr.contains(controls.hidden, series.model);
+          const label = verbatim(series.name);
           return html.li.key(series.model).children(
             html.button
               .class("text-foreground cursor-pointer aria-[pressed=false]:opacity-40")
@@ -217,7 +215,7 @@ const legendOf = <Msg>({
               .on("click", controls.onToggle(series.model))
               .on("pointerenter", controls.onFocus(series.model))
               .on("pointerleave", controls.hover.onLeave)
-              .children(ModelName({ html, color: series.color, label: series.name })),
+              .children(ModelName({ html, color: series.color, label })),
           );
         }),
       ),
@@ -232,7 +230,7 @@ export const ReliabilityChart = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   entries: readonly TaskEntry[];
-  title: string;
+  title: LocalizedText;
   controls: SeriesControls<Msg>;
 }>): HtmlElement<Msg, "div"> => {
   const all = seriesOf(entries);
@@ -251,14 +249,17 @@ export const ReliabilityChart = <Msg>({
     visible,
     Arr.map((series) => seriesMarks({ html, series, domain, controls })),
   );
+  const label = messages.text("chartLabel", { title, body: describe(all) });
+  const bottom = messages.text("confidence");
+  const left = messages.text("actualAccuracy");
   return html.div.class("flex flex-col gap-4").children(
     PlotFrame({
       html,
       inset: CARTESIAN_INSET,
       size: { kind: "video" },
-      label: `${title}: ${describe(all)}`,
+      label,
       marks: [
-        ...cartesianAxes({ html, xTicks, yTicks, bottom: X_LABEL, left: Y_LABEL }),
+        ...cartesianAxes({ html, xTicks, yTicks, bottom, left }),
         diagonal({ html, domain }),
         ...marks,
       ],

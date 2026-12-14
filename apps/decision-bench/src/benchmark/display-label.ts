@@ -1,3 +1,5 @@
+import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { isSplitChoice } from "bench-summary/schema";
 
 import type { ModelResult, TaskResult } from "./summary.ts";
@@ -14,3 +16,8 @@ export const displayLabel = ({
   }
   return model.label;
 };
+
+/** @stability experimental */
+export const displayText = (
+  entry: Readonly<{ model: ModelResult; result: TaskResult }>,
+): LocalizedText => verbatim(displayLabel(entry));

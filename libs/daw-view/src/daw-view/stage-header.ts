@@ -3,6 +3,7 @@ import { Array as Arr, Option, pipe } from "effect";
 import { barSeconds, barBeat, clock } from "#/song/index.ts";
 import type { Structure } from "#/song/index.ts";
 
+import { messages } from "./messages.ts";
 import type { Shell } from "./shell.ts";
 import { mark, say } from "./stage-text.ts";
 
@@ -22,16 +23,16 @@ const labelOf = ({ structure, model }: Shell, time: number): string => {
     return phase.label;
   }
   if (phase.status === "failed") {
-    return `error: ${phase.message}`;
+    return messages.text("failed", { reason: phase.message });
   }
   return sectionAt(structure, time);
 };
 
 const stateOf = (active: boolean): Readonly<{ state: string; label: string }> => {
   if (active) {
-    return { state: "playing", label: "一時停止" };
+    return { state: "playing", label: messages.text("pause") };
   }
-  return { state: "paused", label: "再生" };
+  return { state: "paused", label: messages.text("play") };
 };
 
 const paintPlay = ({ parts, transport, model }: Shell): void => {

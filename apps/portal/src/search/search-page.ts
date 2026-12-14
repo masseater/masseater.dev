@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import type { View } from "effect/ui";
@@ -6,17 +7,10 @@ import { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/routes/index.ts";
 import { HitRow, SearchSlides } from "#/slide/index.ts";
-import { Loaded, RowList, SearchField, Section } from "#/ui/index.ts";
+import type { HitValue } from "#/slide/index.ts";
+import { Loaded, RowList, SearchField, Section, messages } from "#/ui/index.ts";
 import { LifeList, MemoRow, ReadMemos, ReadRecords } from "#/watashi/index.ts";
-
-/** @hime5 portal.search-page.text */
-const TEXT = {
-  label: "記録・メモ・スライドを検索",
-  ask: "探す言葉を入れてください",
-  records: "ライフ記録",
-  memos: "作業メモ",
-  slides: "スライド",
-} as const;
+import type { MemoValue } from "#/watashi/index.ts";
 
 /** @hime5 portal.search-page.action */
 const ACTION = AppRoute.print(AppRoute.Search({ search: {} }));
@@ -30,7 +24,7 @@ const argsOf = (keyword: string | undefined): { keyword: string } | undefined =>
     Option.getOrUndefined,
   );
 
-const countMeta = (count: number): Option.Option<string> => Option.some(`${String(count)} 件`);
+const countMeta = (count: number): LocalizedText => messages.text("itemCount", { count });
 
 const Found = <Msg, Value, Failure>({
   html,
@@ -40,7 +34,7 @@ const Found = <Msg, Value, Failure>({
   list,
 }: Readonly<{
   html: Html.H<Msg>;
-  title: string;
+  title: LocalizedText;
   result: AsyncResult.AsyncResult<Value, Failure>;
   count: (value: Value) => number;
   list: (value: Value) => View.Content<Msg>;
@@ -56,6 +50,22 @@ const Found = <Msg, Value, Failure>({
         children: [list(value)],
       }).key(title),
   });
+
+const MemoList = <Msg>(html: Html.H<Msg>, memos: readonly MemoValue[]): HtmlElement<Msg, "ul"> =>
+  RowList({ html, label: messages.text("searchPageMemos") }).children(
+    pipe(
+      memos,
+      Arr.map((memo) => MemoRow({ html, memo })),
+    ),
+  );
+
+const HitList = <Msg>(html: Html.H<Msg>, hits: readonly HitValue[]): HtmlElement<Msg, "ul"> =>
+  RowList({ html, label: messages.text("searchPageSlides") }).children(
+    pipe(
+      hits,
+      Arr.map((hit) => HitRow({ html, hit })),
+    ),
+  );
 
 const Results = <Msg>({
   html,
@@ -83,45 +93,40 @@ export const SearchPage = Html.component({
   view: (html) => {
     const { keyword } = html.props.route.search;
     return html.div.class("flex flex-col gap-5").children(
-      SearchField({ html, action: ACTION, label: TEXT.label, value: keyword }),
+      SearchField({
+        html,
+        action: ACTION,
+        label: messages.text("searchPageLabel"),
+        value: keyword,
+      }),
       Option.match(keywordOf(keyword), {
-        onNone: () => html.p.class("text-muted-foreground text-sm").children(TEXT.ask),
+        onNone: () =>
+          html.p.class("text-muted-foreground text-sm").children(messages.text("searchPageAsk")),
         onSome: () =>
           Results({
             html,
             children: [
               Found({
                 html,
-                title: TEXT.records,
+                title: messages.text("searchPageRecords"),
                 result: html.queries.records,
                 count: ({ items }) => Arr.length(items),
-                list: ({ items }) => LifeList({ html, items, label: TEXT.records }),
+                list: ({ items }) =>
+                  LifeList({ html, items, label: messages.text("searchPageRecords") }),
               }),
               Found({
                 html,
-                title: TEXT.memos,
+                title: messages.text("searchPageMemos"),
                 result: html.queries.memos,
                 count: ({ items }) => Arr.length(items),
-                list: ({ items }) =>
-                  RowList({ html, label: TEXT.memos }).children(
-                    pipe(
-                      items,
-                      Arr.map((memo) => MemoRow({ html, memo })),
-                    ),
-                  ),
+                list: ({ items }) => MemoList(html, items),
               }),
               Found({
                 html,
-                title: TEXT.slides,
+                title: messages.text("searchPageSlides"),
                 result: html.queries.slides,
                 count: Arr.length,
-                list: (hits) =>
-                  RowList({ html, label: TEXT.slides }).children(
-                    pipe(
-                      hits,
-                      Arr.map((hit) => HitRow({ html, hit })),
-                    ),
-                  ),
+                list: (hits) => HitList(html, hits),
               }),
             ],
           }),

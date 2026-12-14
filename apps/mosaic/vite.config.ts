@@ -3,12 +3,16 @@ import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig, mergeConfig } from "vite-plus";
 
 import { BASE_PATH } from "./src/config/index.ts";
-import { GALLERY_DESCRIPTION, GALLERY_TITLE } from "./src/gallery/index.ts";
+import { messages } from "./src/messages.ts";
 
 export default mergeConfig(
   pathSiteConfig({
     basePath: BASE_PATH,
-    card: { name: GALLERY_TITLE, description: GALLERY_DESCRIPTION, face: "sans" },
+    card: {
+      name: messages.text("galleryTitle"),
+      description: messages.text("galleryDescription"),
+      face: "sans",
+    },
   }),
   defineConfig({
     run: {

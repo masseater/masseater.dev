@@ -1,9 +1,13 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-/** @hime5 portal.ui.select-field.choice */
-export type Choice = Readonly<{ value: string; label: string }>;
+/**
+ * @hime5 portal.ui.select-field.choice
+ * @stability experimental
+ */
+export type Choice = Readonly<{ value: string; label: LocalizedText }>;
 
 /** @hime5 portal.select-field.select */
 const SELECT =
@@ -47,9 +51,9 @@ export const SelectField = <Msg>({
   value,
 }: Readonly<{
   html: Html.H<Msg>;
-  all: string;
+  all: LocalizedText;
   choices: readonly Choice[];
-  label: string;
+  label: LocalizedText;
   name: string;
   value: string;
 }>): HtmlElement<Msg, "label"> =>

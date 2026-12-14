@@ -1,20 +1,14 @@
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { formatNumber } from "@masseater.dev/plover";
 import { Array as Arr, Option, Predicate, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import { Card, CardHeader, Loaded, RowList, SearchField, currentOf } from "#/ui/index.ts";
 import { MemoRow, ReadMemoProjects, ReadMemos } from "#/watashi/index.ts";
 import type { MemoValue, ProjectValue } from "#/watashi/index.ts";
-
-/** @hime5 portal.memos-page.text */
-const TEXT = {
-  search: "作業メモを探す",
-  list: "作業メモ",
-  projects: "プロジェクト",
-  all: "すべて",
-} as const;
 
 /** @hime5 portal.memos-page.action */
 const ACTION = AppRoute.print(AppRoute.Memos({ search: {} }));
@@ -33,7 +27,7 @@ const CountBadge = <Msg>(
   pipe(
     count,
     Option.map((memos) =>
-      html.span.class("text-muted-foreground text-xs tabular-nums").children(String(memos)),
+      html.span.class("text-muted-foreground text-xs tabular-nums").children(formatNumber(memos)),
     ),
     Option.getOrNull,
   );
@@ -95,7 +89,7 @@ const ProjectList = <Msg>({
 }>): HtmlElement<Msg, "nav"> => {
   const all = ProjectItem({
     html,
-    label: TEXT.all,
+    label: messages.text("memosPageAll"),
     search: NO_PROJECT,
     count: Option.none(),
     current: Predicate.isUndefined(active),
@@ -105,9 +99,11 @@ const ProjectList = <Msg>({
     .children(all, ...projectItems({ html, projects, active }));
   return html.nav
     .class("bg-card flex flex-col gap-2 rounded-xl border p-3 lg:sticky lg:top-20")
-    .attr("aria-label", TEXT.projects)
+    .attr("aria-label", messages.text("memosPageProjects"))
     .children(
-      html.p.class("text-muted-foreground px-3 pt-1 text-xs font-bold").children(TEXT.projects),
+      html.p
+        .class("text-muted-foreground px-3 pt-1 text-xs font-bold")
+        .children(messages.text("memosPageProjects")),
       items,
     );
 };
@@ -116,7 +112,7 @@ const MemoList = <Msg>({
   html,
   items,
 }: Readonly<{ html: Html.H<Msg>; items: readonly MemoValue[] }>): HtmlElement<Msg, "ul"> =>
-  RowList({ html, label: TEXT.list }).children(
+  RowList({ html, label: messages.text("memosPageList") }).children(
     pipe(
       items,
       Arr.map((memo) => MemoRow({ html, memo })),
@@ -148,10 +144,13 @@ export const MemosPage = Html.component({
       html,
       action: ACTION,
       kept: { project },
-      label: TEXT.search,
+      label: messages.text("memosPageSearch"),
       value: keyword,
     });
-    const header = CardHeader({ html, title: TEXT.list, meta: Option.none() }).children(search);
+    const header = CardHeader({
+      html,
+      title: messages.text("memosPageList"),
+    }).children(search);
     return html.div.class("lg:grid-cols-memos grid items-start gap-5").children(
       Loaded({
         html,

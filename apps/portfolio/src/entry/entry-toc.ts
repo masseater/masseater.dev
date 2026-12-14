@@ -1,11 +1,11 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { TOC_ITEM_CLASS } from "@masseater.dev/sloppedia";
 import type { Heading } from "@masseater.dev/sloppedia";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-/** @hime5 portfolio.entry-toc.label */
-const LABEL = "目次";
+import { messages } from "#/messages.ts";
 
 const TocItem = <Msg>({
   html,
@@ -20,7 +20,7 @@ const TocItem = <Msg>({
           "text-foreground/60 hover:text-foreground focus-visible:text-foreground transition-colors",
         )
         .attr("href", `#${heading.id}`)
-        .children(heading.value),
+        .children(verbatim(heading.value)),
     );
 
 const tocItems = <Msg>(
@@ -44,9 +44,11 @@ export const EntryToc = <Msg>({
     Option.map((items) =>
       html.nav
         .class("glass-surface flex flex-col gap-4 p-6 text-sm leading-relaxed")
-        .attr("aria-label", LABEL)
+        .attr("aria-label", messages.text("toc"))
         .children(
-          html.p.class("font-display text-foreground text-xs tracking-widest").children(LABEL),
+          html.p
+            .class("font-display text-foreground text-xs tracking-widest")
+            .children(messages.text("toc")),
           html.ol.class("flex flex-col gap-2").children(tocItems(html, items)),
         ),
     ),

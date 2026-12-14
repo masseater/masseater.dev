@@ -1,3 +1,4 @@
+import type { LocalizedText } from "@masseater.dev/plover";
 import {
   HEADING_MARK_CLASS,
   headingCountVariants,
@@ -14,7 +15,7 @@ import type { HtmlElement } from "#/element-types.ts";
 export type HeadingOptions<Msg> = Readonly<{
   html: Html.H<Msg>;
   variant: HeadingVariant;
-  count?: string;
+  count?: LocalizedText;
   children: View.Children<Msg, never>;
 }>;
 

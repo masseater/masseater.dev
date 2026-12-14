@@ -1,15 +1,14 @@
 import { page } from "@masseater.dev/plover";
 import type { PageMap } from "@masseater.dev/plover";
 
-import { listMetas } from "#/catalog-views/index.ts";
-import { SITE_DESCRIPTION, SITE_NAME } from "#/config/index.ts";
 import { HomePage } from "#/home/index.ts";
+import { messages } from "#/messages.ts";
 import { AppRoute } from "#/routes/index.ts";
 import { SearchPage } from "#/search/index.ts";
 import { TablesPage } from "#/tables/index.ts";
 import { VideosPage } from "#/videos/index.ts";
 
-import { titled } from "./page-head.ts";
+import { siteDescription, siteName, titled } from "./page-head.ts";
 
 /**
  * @hime5 med-db.catalog-pages.catalog-pages
@@ -22,28 +21,37 @@ export const catalogPages: Pick<
   Home: page(HomePage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: titled(SITE_NAME, SITE_DESCRIPTION),
+    head: titled(siteName, siteDescription),
     prefetch: false,
   }),
   Search: page(SearchPage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: titled("検索", listMetas.search.description),
+    head: titled(() => messages.text("search"), siteDescription),
     prefetch: false,
   }),
   Videos: page(VideosPage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: titled("メドレー", listMetas.videos.description),
+    head: titled(
+      () => messages.text("videosTitle"),
+      () => messages.text("videosDescription"),
+    ),
   }),
   Songs: page(TablesPage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: titled("曲", listMetas.songs.description),
+    head: titled(
+      () => messages.text("songsTitle"),
+      () => messages.text("songsDescription"),
+    ),
   }),
   People: page(TablesPage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: titled("担当者", listMetas.people.description),
+    head: titled(
+      () => messages.text("peopleTitle"),
+      () => messages.text("peopleDescription"),
+    ),
   }),
 };

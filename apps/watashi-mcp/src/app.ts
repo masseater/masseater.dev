@@ -1,7 +1,9 @@
-import { FailedPage, NOT_FOUND, NotFoundHeading } from "@masseater.dev/effect-ui";
-import { page, pages } from "@masseater.dev/plover";
+import { FailedPage, NotFoundHeading } from "@masseater.dev/effect-ui";
+import { page, pages, verbatim } from "@masseater.dev/plover";
+import type { PageHead } from "@masseater.dev/plover";
 
 import { SITE_NAME } from "#/config/index.ts";
+import { messages } from "#/messages.ts";
 import { AppRoute } from "#/routes/index.ts";
 
 import { HomePage } from "./home-page.ts";
@@ -9,17 +11,13 @@ import { HomePage } from "./home-page.ts";
 /** @hime5 watashi-mcp.app.site */
 const SITE = {
   name: SITE_NAME,
-  lang: "ja",
   themeColor: "#18181b",
   colorScheme: "light dark",
 } as const;
 
-/** @hime5 watashi-mcp.app.owner */
-const OWNER = "watashi-mcp の持ち主だけが使う画面です。";
-
-const titled = (title: string) => (): Readonly<{ title: string; description: string }> => ({
-  title,
-  description: OWNER,
+const home = (): PageHead => ({
+  title: verbatim(SITE_NAME),
+  description: messages.text("owner"),
 });
 
 /**
@@ -28,13 +26,14 @@ const titled = (title: string) => (): Readonly<{ title: string; description: str
  */
 export const app = pages(AppRoute, {
   pages: {
-    Home: page(HomePage, { head: titled(SITE_NAME) }),
+    Home: page(HomePage, { head: home }),
   },
   notFound: {
-    head: { title: NOT_FOUND, description: OWNER },
+    head: () => ({ title: messages.text("notFound"), description: messages.text("owner") }),
     view: (html) => html.main.class("mx-auto max-w-sm p-6").children(NotFoundHeading(html)),
   },
   site: SITE,
+  i18n: messages,
   error: FailedPage,
   visibility: "private",
 });

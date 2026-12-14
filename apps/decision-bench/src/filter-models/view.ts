@@ -1,7 +1,9 @@
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, Schema, String as Str, pipe } from "effect";
 
-import { entriesOf, rankedModels } from "#/benchmark/index.ts";
+import { entriesOf, rankedModels, summary } from "#/benchmark/index.ts";
 import type { ModelResult, TaskEntry } from "#/benchmark/index.ts";
+import { messages } from "#/config/index.ts";
 
 /** @hime5 decision-bench.view.scope */
 export const Scope = Schema.Enum({ top: "top", all: "all" } as const);
@@ -13,6 +15,12 @@ export type ModelView = Readonly<{ scope: ScopeValue; query: string }>;
 
 /** @hime5 decision-bench.view.top-count */
 export const TOP_COUNT = 10;
+
+/** @stability experimental */
+export const scopes = (): readonly Readonly<{ value: ScopeValue; text: LocalizedText }>[] => [
+  { value: Scope.enums.top, text: messages.text("topModels", { count: TOP_COUNT }) },
+  { value: Scope.enums.all, text: messages.text("allModels", { count: summary.models.length }) },
+];
 
 /** @hime5 decision-bench.view.first */
 const FIRST = 0;

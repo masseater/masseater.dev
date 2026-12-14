@@ -2,8 +2,8 @@ import type { HtmlElement, VoidHtmlElement } from "@masseater.dev/effect-ui";
 import { buttonVariants } from "@r_masseater/react-ui/button-variants";
 import type { Html } from "effect/ui/html";
 
-/** @hime5 med-db.keyword-form.submit */
-const SUBMIT = "検索";
+import { messages } from "#/messages.ts";
+import { AppRoute } from "#/routes/index.ts";
 
 /** @hime5 med-db.keyword-form.name */
 const NAME = "keyword";
@@ -35,7 +35,7 @@ const submit = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "button"> =>
   html.button
     .class(buttonVariants({ size: "lg" }), "rounded-full font-bold")
     .attr("type", "submit")
-    .children(SUBMIT);
+    .children(messages.text("search"));
 
 /** @stability experimental */
 export const KeywordForm = <Msg>(
@@ -67,3 +67,11 @@ export const KeywordFilter = <Msg>(
         submit(html),
       ),
   );
+
+/** @stability experimental */
+export const SiteSearch = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "search"> =>
+  KeywordForm(html, {
+    action: AppRoute.print(AppRoute.Search({ search: {} })),
+    label: messages.text("searchLabel"),
+    keyword: "",
+  });

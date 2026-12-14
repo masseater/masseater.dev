@@ -17,21 +17,21 @@ export const memoPages: Pick<PageMap<typeof AppRoute>, "Records" | "Memos" | "Me
   Records: page(RecordsPage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: described("日々のライフ記録を検索して読みます。"),
+    head: described((catalog) => catalog.text("descRecords")),
   }),
   Memos: page(MemosPage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: described("プロジェクトごとの作業メモの一覧です。"),
+    head: described((catalog) => catalog.text("descMemos")),
   }),
   Memo: page(MemoPage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: described("作業メモを読み、書き換えます。"),
+    head: described((catalog) => catalog.text("descMemo")),
   }),
   Weeks: page(WeeksPage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: described("週ごとの振り返りの一覧です。"),
+    head: described((catalog) => catalog.text("descWeeks")),
   }),
 };

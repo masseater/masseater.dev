@@ -1,9 +1,11 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, Number as Num, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import type { Note, Track } from "rpp-kit";
 
-import { lane } from "#/config/index.ts";
+import { messages } from "#/messages.ts";
 import { TimeCursor } from "#/play-song/index.ts";
 import { fillOf, song } from "#/song/index.ts";
 
@@ -51,11 +53,11 @@ const LaneLabel = <Msg>({
   html,
   name,
   detail,
-}: Readonly<{ html: Html.H<Msg>; name: string; detail: string }>): HtmlElement<Msg, "div"> =>
+}: Readonly<{ html: Html.H<Msg>; name: string; detail: LocalizedText }>): HtmlElement<Msg, "div"> =>
   html.div
-    .class("w-20 shrink-0 py-2 pr-2 text-xs font-medium sm:w-28")
+    .class("w-20 shrink-0 py-2 pe-2 text-xs font-medium sm:w-28")
     .children(
-      html.div.children(name),
+      html.div.children(verbatim(name)),
       html.div.class("text-muted-foreground font-normal").children(detail),
     );
 
@@ -93,12 +95,12 @@ const Lane = <Msg>({
     .class("border-border flex items-stretch border-t")
     .children(
       Option.match(notes, {
-        onNone: () => [LaneLabel({ html, name: track.name, detail: "" })],
+        onNone: () => [LaneLabel({ html, name: track.name, detail: verbatim("") })],
         onSome: (laneNotes) => [
           LaneLabel({
             html,
             name: track.name,
-            detail: `${String(laneNotes.notes.length)} ${lane.notes}`,
+            detail: messages.text("notes", { count: laneNotes.notes.length }),
           }),
           NoteLane({ html, notes: laneNotes, position }),
         ],

@@ -21,8 +21,8 @@ const rowClass = {
 
 /** @hime5 portfolio.speech.bubble-class */
 const bubbleClass = {
-  start: "bg-card ring-foreground/10 rounded-tl-sm ring-1",
-  end: "bg-muted rounded-tr-sm",
+  start: "bg-card ring-foreground/10 rounded-ss-sm ring-1",
+  end: "bg-muted rounded-se-sm",
 } as const satisfies Record<Side, string>;
 
 /** @stability experimental */

@@ -3,10 +3,8 @@ import type { ScheduleRun } from "@masseater.dev/portal-protocol";
 import { Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { RUN_LABELS, stateOf } from "#/schedule/runs.ts";
-
-/** @hime5 portal.run-parts.thread */
-const THREAD = "スレッド";
 
 /** @stability experimental */
 export const RunState = <Msg>({
@@ -16,7 +14,7 @@ export const RunState = <Msg>({
   html.span
     .class("data-[state=waiting]:text-destructive font-bold")
     .attr("data-state", stateOf(run))
-    .children(RUN_LABELS[stateOf(run)]);
+    .children(RUN_LABELS[stateOf(run)]());
 
 /** @stability experimental */
 export const ThreadLink = <Msg>({
@@ -26,7 +24,10 @@ export const ThreadLink = <Msg>({
   pipe(
     Option.fromNullOr(run.threadUrl),
     Option.map((url) =>
-      html.a.class("text-link underline underline-offset-3").attr("href", url).children(THREAD),
+      html.a
+        .class("text-link underline underline-offset-3")
+        .attr("href", url)
+        .children(messages.text("thread")),
     ),
     Option.getOrNull,
   );

@@ -1,10 +1,10 @@
+import { formatDateTime } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { DateTime, Option } from "effect";
 
-export const formatDate = (value: string | null): Option.Option<string> =>
+/** @stability experimental */
+export const formatDate = (value: string | null): Option.Option<LocalizedText> =>
   Option.fromNullOr(value).pipe(
     Option.flatMap((input) => DateTime.make(input)),
-    Option.map(DateTime.toPartsUtc),
-    Option.map(
-      (parts) => `${parts.year.toString()}年${parts.month.toString()}月${parts.day.toString()}日`,
-    ),
+    Option.map((utc) => formatDateTime(utc, { timeZone: "UTC", dateStyle: "long" })),
   );

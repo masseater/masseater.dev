@@ -1,7 +1,9 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import { Row, TagList, rowsPage } from "#/ui/index.ts";
 import { ReadTimeline } from "#/watashi/index.ts";
@@ -23,9 +25,9 @@ const EntryRow = <Msg>({
 }: Readonly<{ html: Html.H<Msg>; entry: TimelineEntry }>): HtmlElement<Msg, "li"> =>
   Row({
     html,
-    lead: entry.when,
+    lead: verbatim(entry.when),
     children: [
-      html.p.class("text-std-17B-170 break-words").children(entry.title),
+      html.p.class("text-std-17B-170 break-words").children(verbatim(entry.title)),
       Note({ html, note: entry.note }),
       TagList({ html, tags: entry.labels }),
     ],
@@ -47,7 +49,7 @@ const rowsOf = <Msg>({
 export const TimelinePage = rowsPage({
   name: "TimelinePage",
   route: AppRoute.subset(["Timeline"]),
-  title: "年表",
+  title: () => messages.text("navTimeline"),
   query: ReadTimeline,
   rows: (html, entries) => rowsOf({ html, entries }),
 });

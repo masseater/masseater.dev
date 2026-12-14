@@ -2,7 +2,7 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { playground } from "#/config/index.ts";
+import { messages } from "#/messages.ts";
 import { Output } from "#/run-playground/output.ts";
 import type { Entry, OutputValue } from "#/run-playground/output.ts";
 
@@ -48,10 +48,10 @@ const ConsoleView = <Msg>({
     .class("h-full overflow-auto font-mono text-xs")
     .attr("role", "log")
     .children(
-      html.ol.attr("role", "list").children(consoleLines({ html, output })),
+      html.ol.attr("role", "list").attr("translate", "no").children(consoleLines({ html, output })),
       html.p
         .class("text-muted-foreground px-4 py-2", Output.is("Ran")(output) && "hidden")
-        .children(playground.output.pending),
+        .children(messages.text("pending")),
     );
 
 /** @stability experimental */
@@ -63,7 +63,7 @@ export const ConsolePanel = <Msg>({
     html,
     className: "max-h-96",
     children: [
-      PanelLabel({ html, label: playground.panes.console, note: Option.none() }),
+      PanelLabel({ html, label: messages.text("console"), note: Option.none() }),
       PanelBody({ html, children: [ConsoleView({ html, output })] }),
     ],
   });

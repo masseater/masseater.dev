@@ -1,8 +1,9 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-export type Choices<Value extends string> = readonly (readonly [Value, string])[];
+export type Choices<Value extends string> = readonly (readonly [Value, LocalizedText])[];
 
 /** @hime5 nimado.choice-group.active */
 const ACTIVE = "bg-foreground text-background border-foreground";
@@ -41,7 +42,7 @@ export const ChoiceGroup = <Msg, Value extends string>({
   onChoose,
 }: Readonly<{
   html: Html.H<Msg>;
-  label: string;
+  label: LocalizedText;
   labels: Choices<Value>;
   value: Value;
   onChoose: (next: Value) => Msg;

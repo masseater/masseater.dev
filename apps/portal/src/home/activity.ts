@@ -1,7 +1,9 @@
+import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, Option, Order, Predicate, Record as Rec, String as Str, pipe } from "effect";
 
 import type { ACTIVITY_KINDS } from "#/config/index.ts";
-import { ACTIVITY_KIND } from "#/config/index.ts";
+import { ACTIVITY_KIND, messages } from "#/config/index.ts";
 import { dayOf, jstMinute, shownTime } from "#/model/index.ts";
 import type { SettingsValue, TransactionValue } from "#/money/index.ts";
 import { AppRoute } from "#/routes/index.ts";
@@ -12,13 +14,16 @@ import { datedOf, placeOf } from "#/watashi/index.ts";
 
 export type ActivityKind = (typeof ACTIVITY_KINDS)[number];
 
-/** @hime5 portal.activity.kind-labels */
-export const KIND_LABELS: Readonly<Record<ActivityKind, string>> = {
-  record: "記録",
-  memo: "作業メモ",
-  conversation: "会話",
-  transaction: "取引",
-  slide: "スライド",
+/**
+ * @hime5 portal.activity.kind-labels
+ * @stability experimental
+ */
+export const KIND_LABELS: Readonly<Record<ActivityKind, () => LocalizedText>> = {
+  record: () => messages.text("activityRecord"),
+  memo: () => messages.text("navMemos"),
+  conversation: () => messages.text("activityConversation"),
+  transaction: () => messages.text("activityTransaction"),
+  slide: () => messages.text("navSlides"),
 };
 
 /**
@@ -29,8 +34,8 @@ export type Activity = Readonly<{
   key: string;
   kind: ActivityKind;
   stamp: string;
-  title: string;
-  context: string;
+  title: LocalizedText;
+  context: LocalizedText;
   link: AppRouteValue;
 }>;
 
@@ -43,8 +48,14 @@ const TIME_END = 16;
 const activityDay = (activity: Activity): string => dayOf(activity.stamp);
 
 /** @stability experimental */
-export const timeOf = (activity: Activity): string =>
-  Str.slice(TIME_START, TIME_END)(activity.stamp);
+export const timeOf = (activity: Activity): LocalizedText =>
+  Option.match(
+    Option.liftPredicate(Str.slice(TIME_START, TIME_END)(activity.stamp), Str.isNonEmpty),
+    {
+      onNone: () => messages.text("activityCardNoTime"),
+      onSome: (time) => verbatim(time),
+    },
+  );
 
 const fromRecord = (item: LifeItemValue): Option.Option<Activity> =>
   pipe(
@@ -53,8 +64,8 @@ const fromRecord = (item: LifeItemValue): Option.Option<Activity> =>
       key,
       kind: "record",
       stamp: shown,
-      title,
-      context: item.place ?? item.kind ?? "",
+      title: verbatim(title),
+      context: verbatim(item.place ?? item.kind ?? ""),
       link: AppRoute.Records({ search: {} }),
     })),
   );
@@ -63,8 +74,8 @@ const fromMemo = (memo: MemoValue): Activity => ({
   key: memo.ref,
   kind: ACTIVITY_KIND.memo,
   stamp: shownTime(memo.updatedAt),
-  title: memo.name,
-  context: memo.project,
+  title: verbatim(memo.name),
+  context: verbatim(memo.project),
   link: AppRoute.Memo({ params: { project: memo.project, name: memo.name } }),
 });
 
@@ -72,8 +83,8 @@ const fromSession = (session: SessionValue): Activity => ({
   key: session.sessionId,
   kind: ACTIVITY_KIND.conversation,
   stamp: jstMinute(session.lastAt),
-  title: placeOf(session),
-  context: session.source,
+  title: verbatim(placeOf(session)),
+  context: verbatim(session.source),
   link: AppRoute.Conversation({ params: { session: session.sessionId }, search: {} }),
 });
 
@@ -83,8 +94,8 @@ const fromTransaction =
     key: `transaction:${String(transaction.id)}`,
     kind: ACTIVITY_KIND.transaction,
     stamp: transaction.date,
-    title: transaction.description,
-    context: transaction.label ?? categoryOf(transaction.category),
+    title: verbatim(transaction.description),
+    context: verbatim(transaction.label ?? categoryOf(transaction.category)),
     link: AppRoute.Money({ search: {} }),
   });
 
@@ -92,8 +103,8 @@ const fromDeck = (deck: DeckValue): Activity => ({
   key: deck.file,
   kind: ACTIVITY_KIND.slide,
   stamp: dayOf(deck.updatedAt),
-  title: deck.title,
-  context: pipe(deck.tags, Arr.join("・")),
+  title: verbatim(deck.title),
+  context: verbatim(pipe(deck.tags, Arr.join("・"))),
   link: AppRoute.Slides({ search: {} }),
 });
 
@@ -139,7 +150,11 @@ export const activitiesOf = (sources: ActivitySources): readonly Activity[] => {
  * @hime5 portal.home.activity.activity-day
  * @stability experimental
  */
-export type ActivityDay = Readonly<{ day: string; activities: readonly Activity[] }>;
+export type ActivityDay = Readonly<{
+  day: string;
+  label: LocalizedText;
+  activities: readonly Activity[];
+}>;
 
 /** @stability experimental */
 export const byDay = (activities: readonly Activity[]): readonly ActivityDay[] =>
@@ -147,7 +162,7 @@ export const byDay = (activities: readonly Activity[]): readonly ActivityDay[] =
     activities,
     Arr.groupBy(activityDay),
     Rec.toEntries,
-    Arr.map(([day, group]) => ({ day, activities: group })),
+    Arr.map(([day, group]) => ({ day, label: verbatim(day), activities: group })),
     Arr.sortWith((group) => group.day, Order.flip(Str.Order)),
   );
 
@@ -179,13 +194,14 @@ const summaryOf = ([day, group]: readonly [
   key: `conversations:${day}`,
   kind: ACTIVITY_KIND.conversation,
   stamp: Arr.headNonEmpty(group).stamp,
-  title: `${String(Arr.length(group))} 件の会話`,
+  title: messages.text("conversationCount", { count: Arr.length(group) }),
   context: pipe(
     group,
     Arr.map((activity) => activity.title),
     Arr.dedupe,
     Arr.take(PLACES_SHOWN),
     Arr.join("・"),
+    verbatim,
   ),
   link: AppRoute.Conversations(),
 });

@@ -1,32 +1,39 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, Boolean as Bool, Predicate, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { SITE_NAME } from "#/config/index.ts";
+import { messages } from "#/messages.ts";
 import { AppRoute } from "#/routes/index.ts";
 import type { AppRouteType } from "#/routes/index.ts";
-import { KeywordForm } from "#/ui/index.ts";
+import { SiteSearch } from "#/ui/index.ts";
 
 /** @hime5 med-db.site-header.play-mark */
 const PLAY_MARK = "▶";
 
-/** @hime5 med-db.site-header.label-search */
-const LABEL_SEARCH = "曲・メドレー・担当者";
-
 /** @hime5 med-db.site-header.nav-item */
-type NavItem = Readonly<{ tags: readonly AppRouteType["_tag"][]; label: string; href: string }>;
+type NavItem = Readonly<{
+  tags: readonly AppRouteType["_tag"][];
+  label: LocalizedText;
+  href: string;
+}>;
 
-/** @hime5 med-db.site-header.nav */
-const NAV: readonly NavItem[] = [
+const navItems = (): readonly NavItem[] => [
   {
     tags: ["Videos", "Video"],
-    label: "メドレー",
+    label: messages.text("videosTitle"),
     href: AppRoute.print(AppRoute.Videos({ search: {} })),
   },
-  { tags: ["Songs", "Song"], label: "曲", href: AppRoute.print(AppRoute.Songs({ search: {} })) },
+  {
+    tags: ["Songs", "Song"],
+    label: messages.text("songsTitle"),
+    href: AppRoute.print(AppRoute.Songs({ search: {} })),
+  },
   {
     tags: ["People", "Person"],
-    label: "担当者",
+    label: messages.text("peopleTitle"),
     href: AppRoute.print(AppRoute.People({ search: {} })),
   },
 ];
@@ -44,9 +51,9 @@ const MARK =
 
 const logo = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "a"> => {
   const mark = html.span.class(MARK).attr("aria-hidden", "true").children(PLAY_MARK);
-  const name = html.span.class("font-display text-xl tracking-wide").children(SITE_NAME);
+  const name = html.span.class("font-display text-xl tracking-wide").children(verbatim(SITE_NAME));
   return html.a
-    .attrs({ href: AppRoute.print(AppRoute.Home()), "aria-label": "トップへ" })
+    .attrs({ href: AppRoute.print(AppRoute.Home()), "aria-label": messages.text("toTop") })
     .children(html.span.class("flex items-center gap-2").children(mark, name));
 };
 
@@ -74,24 +81,20 @@ const navLink = <Msg>(
 
 const nav = <Msg>(html: Html.H<Msg>, route: AppRouteType): HtmlElement<Msg, "nav"> => {
   const links = pipe(
-    NAV,
+    navItems(),
     Arr.map((item) => navLink(html, { item, active: isActive(item, route) })),
   );
-  return html.nav.class("flex gap-1").attr("aria-label", "一覧").children(links);
+  return html.nav.class("flex gap-1").attr("aria-label", messages.text("lists")).children(links);
 };
 
 const searchPlace = (route: AppRouteType): string =>
   Bool.match(Predicate.isTagged(route, "Home"), {
-    onTrue: () => "hidden sm:ml-auto sm:block sm:w-72",
-    onFalse: () => "w-full sm:ml-auto sm:w-72",
+    onTrue: () => "hidden sm:ms-auto sm:block sm:w-72",
+    onFalse: () => "w-full sm:ms-auto sm:w-72",
   });
 
 const search = <Msg>(html: Html.H<Msg>, route: AppRouteType): HtmlElement<Msg, "div"> => {
-  const form = KeywordForm(html, {
-    action: AppRoute.print(AppRoute.Search({ search: {} })),
-    label: LABEL_SEARCH,
-    keyword: "",
-  });
+  const form = SiteSearch(html);
   return html.div.class(searchPlace(route)).children(form);
 };
 
@@ -114,6 +117,6 @@ export const SiteHeader = <Msg>(
 export const SiteFooter = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "footer"> => {
   const inner = html.div
     .class("text-muted-foreground mx-auto max-w-6xl px-4 py-8 text-sm")
-    .children(SITE_NAME);
+    .children(verbatim(SITE_NAME));
   return html.footer.class("mt-16 border-t").attr("data-slot", "page-footer").children(inner);
 };

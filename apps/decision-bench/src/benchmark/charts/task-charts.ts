@@ -9,10 +9,7 @@ import { BarChart } from "./bar-chart.ts";
 import { ModelKey } from "./model-key.ts";
 import { COST_AXIS, LATENCY_AXIS } from "./scatter-points.ts";
 import { ScoreScatter } from "./score-scatter.ts";
-import { skillRows } from "./skill-rows.ts";
-
-/** @hime5 decision-bench.task-charts.skill-title */
-const SKILL_TITLE = "skill";
+import { skillRows, skillTitle } from "./skill-rows.ts";
 
 /** @stability experimental */
 export type ChartHovers<Msg> = Readonly<{
@@ -31,18 +28,18 @@ export const TaskCharts = <Msg>({
   entries: readonly TaskEntry[];
   hovers: ChartHovers<Msg>;
 }>): HtmlElement<Msg, "div"> => {
+  const title = skillTitle();
   const skill = BarChart({
     html,
-    title: SKILL_TITLE,
+    title,
     rows: skillRows(entries),
     hover: hovers.skill,
   });
   return html.div.class("flex flex-col gap-10").children(
-    Figure({ html, title: SKILL_TITLE, children: [skill] }),
+    Figure({ html, title, children: [skill] }),
     ScoreScatter({
       html,
       entries,
-      title: "skill × p50 レイテンシ",
       axis: LATENCY_AXIS,
       measureOf: ({ result }) => result.p50Ms,
       hover: hovers.latency,
@@ -50,7 +47,6 @@ export const TaskCharts = <Msg>({
     ScoreScatter({
       html,
       entries,
-      title: "skill × タスク全体の費用",
       axis: COST_AXIS,
       measureOf: ({ result }) => result.costUsd,
       hover: hovers.cost,

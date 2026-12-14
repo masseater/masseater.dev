@@ -1,5 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { shown, shownList } from "@masseater.dev/plover";
+import { shown, shownList, verbatim } from "@masseater.dev/plover";
 import type { NotList } from "@masseater.dev/plover";
 import { Cause, Option, pipe } from "effect";
 import type { Array as Arr } from "effect";
@@ -7,13 +7,8 @@ import type { AsyncResult } from "effect/reactivity";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { messageOf } from "#/model/index.ts";
-
-/** @hime5 portal.loaded.loading */
-const LOADING = "読み込み中…";
-
-/** @hime5 portal.loaded.failed */
-const FAILED = "読み込めませんでした";
 
 const reasonOf = <Failure>(cause: Cause.Cause<Failure>): string =>
   pipe(
@@ -29,8 +24,8 @@ const FailedCard = <Msg>({
     .class("bg-card rounded-xl border p-5 text-sm")
     .attr("role", "alert")
     .children(
-      html.p.class("font-bold").children(FAILED),
-      html.p.class("text-muted-foreground break-words").children(reason),
+      html.p.class("font-bold").children(messages.text("loadFailed")),
+      html.p.class("text-muted-foreground break-words").children(verbatim(reason)),
     );
 
 const waiting = <Msg>(
@@ -40,7 +35,10 @@ const waiting = <Msg>(
   failed: <Failure>(cause: Cause.Cause<Failure>) => View.Content<Msg>;
 }> => ({
   loading: () =>
-    html.p.class("text-muted-foreground text-sm").attr("role", "status").children(LOADING),
+    html.p
+      .class("text-muted-foreground text-sm")
+      .attr("role", "status")
+      .children(messages.text("loading")),
   failed: (cause) => FailedCard({ html, reason: reasonOf(cause) }),
 });
 

@@ -1,5 +1,7 @@
 import { Heading } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { formatNumber } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -7,7 +9,7 @@ import type { Html } from "effect/ui/html";
 /** @stability experimental */
 export const SectionHeading = <Msg>(
   html: Html.H<Msg>,
-  { title, count }: Readonly<{ title: string; count?: number }>,
+  { title, count }: Readonly<{ title: LocalizedText; count?: number }>,
 ): HtmlElement<Msg, "h2"> =>
   Heading({
     html,
@@ -15,7 +17,7 @@ export const SectionHeading = <Msg>(
     children: [title],
     ...pipe(
       Option.fromUndefinedOr(count),
-      Option.map((shown) => ({ count: shown.toString() })),
+      Option.map((shown) => ({ count: formatNumber(shown) })),
       Option.getOrElse(() => ({})),
     ),
   });
@@ -28,7 +30,7 @@ export const TitledSection = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "section
  * @hime5 med-db.section-heading.titled-heading
  * @stability experimental
  */
-export type TitledHeading = Readonly<{ title: string; count?: number }>;
+export type TitledHeading = Readonly<{ title: LocalizedText; count?: number }>;
 
 /** @stability experimental */
 export const Titled = <Msg>(
@@ -46,7 +48,7 @@ export const TitledWhenAny = <Msg, Item>(
     items,
     content,
   }: Readonly<{
-    title: string;
+    title: LocalizedText;
     items: readonly Item[];
     content: (items: Arr.NonEmptyReadonlyArray<Item>) => View.Input<Msg>;
   }>,

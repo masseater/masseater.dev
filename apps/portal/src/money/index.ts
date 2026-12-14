@@ -15,9 +15,9 @@ export type {
   TransactionValue,
   TransactionsInputValue,
 } from "./money.ts";
-export { SIGNED_YEN, YEN } from "./yen.ts";
+export { signedYen, yen } from "./yen.ts";
 export { hasMovement } from "./movement.ts";
 /** @stability experimental */
 export { MoneyLink } from "./money-link.ts";
 /** @stability experimental */
-export { MONEY_LABELS, MonthBars, monthLines } from "./month-bars.ts";
+export { MONEY_LABELS, MonthBars, moneyLine, monthLines } from "./month-bars.ts";

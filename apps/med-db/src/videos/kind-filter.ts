@@ -3,15 +3,10 @@ import { buttonVariants } from "@r_masseater/react-ui/button-variants";
 import { Array as Arr, Boolean as Bool, Option, Predicate, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+import { messages } from "#/messages.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { VIDEO_KINDS, VIDEO_KIND_LABEL } from "#/video/index.ts";
+import { VIDEO_KINDS, kindLabel } from "#/video/index.ts";
 import type { VideoKind } from "#/video/index.ts";
-
-/** @hime5 med-db.kind-filter.all */
-const ALL = "すべて";
-
-/** @hime5 med-db.kind-filter.label */
-const LABEL = "種類";
 
 /** @hime5 med-db.kind-filter.chip */
 type Chip = Readonly<{ kind: Option.Option<VideoKind>; label: string; selected: boolean }>;
@@ -40,12 +35,16 @@ const chip = <Msg>(html: Html.H<Msg>, { kind, label, selected }: Chip): HtmlElem
 };
 
 const chipsOf = (current: VideoKind | undefined): readonly Chip[] => [
-  { kind: Option.none(), label: ALL, selected: Predicate.isUndefined(current) },
+  {
+    kind: Option.none(),
+    label: messages.text("allKinds"),
+    selected: Predicate.isUndefined(current),
+  },
   ...pipe(
     VIDEO_KINDS,
     Arr.map((kind) => ({
       kind: Option.some(kind),
-      label: VIDEO_KIND_LABEL[kind],
+      label: kindLabel(kind),
       selected: kind === current,
     })),
   ),
@@ -61,7 +60,7 @@ export const KindFilter = <Msg>(
     Arr.map((shown) => chip(html, shown)),
   );
   return html.nav
-    .attr("aria-label", LABEL)
+    .attr("aria-label", messages.text("kind"))
     .children(
       html.ul
         .class("-mx-4 flex gap-2 overflow-x-auto px-4 pb-1")

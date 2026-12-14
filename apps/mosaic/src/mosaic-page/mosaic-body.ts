@@ -1,20 +1,17 @@
-import { shown } from "@masseater.dev/plover";
+import { shown, verbatim } from "@masseater.dev/plover";
 import { Layer, Option } from "effect";
 import { FetchHttpClient } from "effect/http";
 import type { Component, View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
-import { loadTilesLayer, loadVisitLayer } from "#/mosaic/index.ts";
+import { loadTilesLayer, loadVisitLayer, mosaicTitle } from "#/mosaic/index.ts";
 import type { ViewerRequestValue, LoadTiles, LoadVisit } from "#/mosaic/index.ts";
 
-import { MosaicLoading, MosaicStatus } from "./mosaic-loading.ts";
+import { MosaicFailed, MosaicLoading } from "./mosaic-loading.ts";
 import { ViewerStatus } from "./mosaic-message.ts";
 import type { MosaicMessageValue } from "./mosaic-message.ts";
 import { MosaicStage } from "./mosaic-stage.ts";
 import { overlayState, visitResult } from "./mosaic-state.ts";
-
-/** @hime5 mosaic.mosaic-body.failed */
-const FAILED = "モザイクを読み込めませんでした";
 
 /**
  * @hime5 mosaic.mosaic-body.data-layer
@@ -62,9 +59,7 @@ export const mosaicBody = ({
     onSome: (result) =>
       shown(result, {
         loading: (): View.Children<MosaicMessageValue, never> => [MosaicLoading(html)],
-        failed: (): View.Children<MosaicMessageValue, never> => [
-          MosaicStatus({ html, message: FAILED }),
-        ],
+        failed: (): View.Children<MosaicMessageValue, never> => [MosaicFailed(html)],
         ready: (visit) =>
           MosaicStage({
             html,
@@ -82,3 +77,7 @@ export const mosaicBody = ({
           }),
       }),
   });
+
+/** @stability experimental */
+export const MosaicHeading = <Msg>(html: Html.H<Msg>, slug: string): View.Content<Msg> =>
+  html.h1.class("sr-only").children(verbatim(mosaicTitle(slug)));

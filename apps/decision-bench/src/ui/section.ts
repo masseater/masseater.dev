@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -11,7 +12,7 @@ export const Section = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   id: string;
-  title: string;
+  title: LocalizedText;
   children: View.Children<Msg, never>;
 }>): HtmlElement<Msg, "section"> =>
   html.section
@@ -25,7 +26,7 @@ export const Figure = <Msg>({
   children,
 }: Readonly<{
   html: Html.H<Msg>;
-  title: string;
+  title: LocalizedText;
   children: View.Children<Msg, never>;
 }>): HtmlElement<Msg, "figure"> =>
   html.figure

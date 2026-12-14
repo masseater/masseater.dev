@@ -4,14 +4,12 @@ import type { Html } from "effect/ui/html";
 
 import { externalSectionUrl, sectionPath, sections } from "#/config/index.ts";
 import type { Section } from "#/config/index.ts";
+import { messages } from "#/messages.ts";
 import type { Direction } from "#/site-nav/direction.ts";
 
 import { LINK_CLASS } from "./link-class.ts";
 import { LinkList } from "./link-list.ts";
 import { NavLabel } from "./nav-label.ts";
-
-/** @hime5 portfolio.section-link-list.label */
-const LABEL = "セクション";
 
 /** @hime5 portfolio.section-link-list.nav-class */
 const NAV_CLASS = { row: "", header: "max-sm:basis-full" } as const;
@@ -54,6 +52,6 @@ export const SectionLinkList = <Msg>({
   );
   return html.nav
     .class(NAV_CLASS[direction])
-    .attr("aria-label", LABEL)
+    .attr("aria-label", messages.text("sections"))
     .children(LinkList({ html, direction }).children(links));
 };

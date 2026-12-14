@@ -3,6 +3,7 @@ import { Mount } from "effect/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
+import { messages } from "#/messages.ts";
 import { MosaicViewer, ViewerEvent } from "#/mosaic/index.ts";
 import type { ViewerEventValue, ViewerRequestValue } from "#/mosaic/index.ts";
 
@@ -11,10 +12,6 @@ import { MosaicMessage } from "./mosaic-message.ts";
 import type { MosaicMessageValue } from "./mosaic-message.ts";
 import { MosaicOverlay } from "./mosaic-overlay.ts";
 import type { OverlayState } from "./mosaic-overlay.ts";
-
-/** @hime5 mosaic.mosaic-stage.label */
-const LABEL =
-  "モザイクアート。ドラッグで移動、ホイールかピンチで拡大、サムネイルを押すと動画の情報が出ます";
 
 const messageOf = (event: ViewerEventValue): MosaicMessageValue =>
   ViewerEvent.match(event, {
@@ -53,7 +50,7 @@ export const MosaicStage = ({
 }>): View.Children<MosaicMessageValue, never> => [
   html.canvas
     .key(`viewer-${restored}`)
-    .attr("aria-label", LABEL)
+    .attr("aria-label", messages.text("stage"))
     .class("absolute inset-0 size-full cursor-grab touch-none active:cursor-grabbing")
     .onMount(
       MosaicViewer({ visit: state.visit, request }).pipe(Mount.map((event) => messageOf(event))),

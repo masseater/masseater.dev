@@ -49,7 +49,7 @@ export const SummaryRow = <Msg>({
 }>): HtmlElement<Msg, "tr"> =>
   html.tr.class("hover:bg-muted/50 border-b").children(
     html.td
-      .class("text-muted-foreground py-2 pr-2 text-right align-top tabular-nums")
+      .class("text-muted-foreground py-2 pe-2 text-end align-top tabular-nums")
       .children(rank.toString()),
     html.td.class("py-2 align-top").children(SongCell({ html, entry, open, onToggle })),
     NumberCell({ html, full: views(entry.nico), compact: compactViews(entry.nico), tone: NO_TONE }),

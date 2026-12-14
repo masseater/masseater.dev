@@ -1,3 +1,4 @@
+import type { LocalizedText } from "@masseater.dev/plover";
 import {
   TABLE_BODY_CLASS,
   TABLE_CAPTION_CLASS,
@@ -23,7 +24,7 @@ const FOCUSABLE = "0";
  * @hime5 effect-ui.ui.table.table-label
  */
 export type TableLabel =
-  | Readonly<{ label: string; labelledBy?: never }>
+  | Readonly<{ label: LocalizedText; labelledBy?: never }>
   | Readonly<{ labelledBy: string; label?: never }>;
 
 /** @stability experimental */
@@ -77,7 +78,7 @@ export const TableHead = <Msg>({
 /** @stability experimental */
 export const TableRowHead = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "th"> =>
   html.th
-    .class(TABLE_CELL_CLASS, "text-left font-normal")
+    .class(TABLE_CELL_CLASS, "text-start font-normal")
     .attrs({ "data-slot": "table-row-head", scope: "row" });
 
 /** @stability experimental */
@@ -92,7 +93,7 @@ export const TableCaption = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "caption"
  * @stability experimental
  * @hime5 effect-ui.ui.table.column-heading
  */
-export type ColumnHeading = Readonly<{ key?: string; label: string; className?: string }>;
+export type ColumnHeading = Readonly<{ key?: string; label: LocalizedText; className?: string }>;
 
 /** @stability experimental */
 export const ColumnHeadings = <Msg>({

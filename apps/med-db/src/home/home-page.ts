@@ -1,3 +1,4 @@
+import type { LocalizedText } from "@masseater.dev/plover";
 import { settled } from "@masseater.dev/plover";
 import { Array as Arr, Number as Num, Option, Schema, pipe } from "effect";
 import { UiSchema } from "effect/ui";
@@ -5,7 +6,7 @@ import { Html } from "effect/ui/html";
 
 import { PickupCatalog, ReadHome, withPickup } from "#/read-catalog/index.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { Titled } from "#/ui/index.ts";
+import { messages, Titled } from "#/ui/index.ts";
 import { VideoList } from "#/video/index.ts";
 
 import { Hero } from "./hero.ts";
@@ -20,11 +21,8 @@ const UNDRAWN = 0;
 /** @hime5 med-db.home-page.next */
 const NEXT = 1;
 
-/** @hime5 med-db.home-page.featured */
-const FEATURED = "セトリが見られるメドレー";
-
-const partCount = ({ partCount: count }: Readonly<{ partCount: number }>): string =>
-  `${count.toString()} パート`;
+const partCount = ({ partCount: count }: Readonly<{ partCount: number }>): LocalizedText =>
+  messages.text("partCount", { count });
 
 const titleOf = ({ title }: Readonly<{ title: string }>): string => title;
 
@@ -81,7 +79,7 @@ const HomePageNoDeps = Html.component({
         reached: HomeMessage.ReachedPickup(),
         redraw: HomeMessage.Redrew(),
       }),
-      Titled(html, { title: FEATURED }, featured),
+      Titled(html, { title: messages.text("featured") }, featured),
     );
   },
 });
