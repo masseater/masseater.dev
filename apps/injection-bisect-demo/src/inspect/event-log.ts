@@ -1,5 +1,5 @@
-import { Icon } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Cluster, Heading, Icon, Scroller, Stack, Surface, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import { ArrowDownLeft, ArrowUpRight, CircleCheck, CircleX } from "lucide";
@@ -9,14 +9,6 @@ import { messages } from "#/config/index.ts";
 import { logOf } from "#/inspection/index.ts";
 import type { InspectEvent, LogLine } from "#/inspection/index.ts";
 
-/** @hime5 injection-bisect-demo.event-log.line-class */
-const LINE_CLASS: Readonly<Record<LogLine["tone"], string>> = {
-  asked: "text-muted-foreground",
-  answered: "",
-  done: "font-semibold",
-  failed: "text-destructive",
-};
-
 /** @hime5 injection-bisect-demo.event-log.line-icon */
 const LINE_ICON: Readonly<Record<LogLine["tone"], IconNode>> = {
   asked: ArrowUpRight,
@@ -25,11 +17,24 @@ const LINE_ICON: Readonly<Record<LogLine["tone"], IconNode>> = {
   failed: CircleX,
 };
 
+const toneOf = (tone: LogLine["tone"]): "destructive" | undefined => {
+  if (tone === "failed") {
+    return "destructive";
+  }
+  return undefined;
+};
+
 const lineOf = <Msg>(html: Html.H<Msg>, line: LogLine): HtmlElement<Msg, "li"> =>
-  html.li
+  Text(Cluster(html.li, { gap: "xs", nowrap: true }), {
+    quiet: line.tone === "asked",
+    bold: line.tone === "done",
+    tone: toneOf(line.tone),
+  })
     .key(line.key)
-    .class("flex items-center gap-2", LINE_CLASS[line.tone])
-    .children(Icon({ html, node: LINE_ICON[line.tone] }), line.text);
+    .children(
+      Icon(html, { node: LINE_ICON[line.tone], size: "sm" }),
+      html.span.children(line.text),
+    );
 
 /** @stability experimental */
 export const EventLog = <Msg>({
@@ -40,15 +45,12 @@ export const EventLog = <Msg>({
     logOf(events),
     Arr.map((line) => lineOf(html, line)),
   );
-  return html.div
-    .class("flex flex-col gap-2")
-    .children(
-      html.h2.class("text-lg font-semibold").children(messages.text("log")),
-      html.ol
-        .class(
-          "bg-muted/40 max-h-96 overflow-auto rounded-md border p-3 font-mono text-xs leading-relaxed whitespace-pre [&_svg]:size-3 [&_svg]:shrink-0",
-        )
+  return Stack(html.div, { gap: "sm" }).children(
+    Heading(html, { level: 2 }).children(messages.text("log")),
+    Scroller(Surface(html.div, { tone: "muted", padding: "sm" }), { maxHeight: "lg" }).children(
+      Text(Stack(html.ol, { gap: "none" }), { size: "xs", mono: true, preserve: true })
         .attr("role", "list")
         .children(lines),
-    );
+    ),
+  );
 };

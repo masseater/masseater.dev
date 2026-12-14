@@ -1051,9 +1051,6 @@ importers:
 
   apps/injection-bisect-demo:
     dependencies:
-      '@masseater.dev/effect-ui':
-        specifier: workspace:*
-        version: link:../../libs/effect-ui
       '@masseater.dev/plover':
         specifier: workspace:*
         version: link:../../libs/plover
@@ -1069,9 +1066,6 @@ importers:
       lucide:
         specifier: 'catalog:'
         version: 1.89.0
-      tailwindcss:
-        specifier: catalog:stack
-        version: 4.3.5
     devDependencies:
       '@alchemy.run/cloudflare':
         specifier: catalog:stack

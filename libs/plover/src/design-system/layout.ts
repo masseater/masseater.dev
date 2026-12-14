@@ -122,6 +122,7 @@ export const Text = <Out>(
     align?: "start" | "center" | "end" | undefined;
     truncate?: boolean | undefined;
     preserve?: boolean | undefined;
+    struck?: boolean | undefined;
   }> = {},
 ): Out =>
   element.attrs({
@@ -135,6 +136,7 @@ export const Text = <Out>(
     "data-text-align": options.align,
     "data-text-truncate": flagged(options.truncate),
     "data-text-preserve": flagged(options.preserve),
+    "data-text-struck": flagged(options.struck),
   });
 
 /** @stability experimental */
