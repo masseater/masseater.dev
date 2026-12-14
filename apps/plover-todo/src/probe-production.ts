@@ -50,9 +50,12 @@ const isLogs = Str.endsWith(LOGS_SENT);
 const taggedError = Schema.TaggedError;
 
 /** The URL answered a page that is not plover's probe, as when the secret is wrong. */
-class NotProbe extends taggedError<NotProbe, { readonly brand: unique symbol }>()("NotProbe", {
-  url: Schema.String,
-}) {}
+export class NotProbe extends taggedError<NotProbe, { readonly brand: unique symbol }>()(
+  "NotProbe",
+  {
+    url: Schema.String,
+  },
+) {}
 
 const probeMeta = `meta[name="${PROBE_META}"]`;
 

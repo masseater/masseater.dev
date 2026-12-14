@@ -1,4 +1,3 @@
-import { getScriptScriptAndVersionSetting } from "@distilled.cloud/cloudflare/workers";
 import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
 
 import type { TimeRange } from "#/window/index.ts";
@@ -8,6 +7,7 @@ import { BRANCHES, KEYS } from "./keys.ts";
 import { scriptOf } from "./occurrences.ts";
 import type { ReadEvent } from "./occurrences.ts";
 import type { ReadAll } from "./read-all.ts";
+import { scriptSettings } from "./script-settings.ts";
 
 /** @hime5 cloudflare-logs.issues.denominator.concurrency */
 const CONCURRENCY = 4;
@@ -63,9 +63,7 @@ const rateOf = Effect.fn("cloudflare-logs.issues.head-sampling-rate")(function* 
   accountId: string,
   scriptName: string,
 ) {
-  const settings = yield* getScriptScriptAndVersionSetting({ accountId, scriptName }).pipe(
-    Effect.option,
-  );
+  const settings = yield* scriptSettings(accountId, scriptName);
   return pipe(
     settings,
     Option.flatMap((found) => Option.fromNullishOr(found.observability)),

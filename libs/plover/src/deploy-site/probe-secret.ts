@@ -12,6 +12,4 @@ import type { Effect } from "effect";
 export class PloverProbeSecret extends Context.Service<
   PloverProbeSecret,
   Effect.Effect<SecretsStore.Secret>
->()("@masseater.dev/plover/deploy-site/probe-secret/PloverProbeSecret") {
-  public readonly kind = "Environment" as const;
-}
+>()("@masseater.dev/plover/deploy-site/probe-secret/PloverProbeSecret") {}

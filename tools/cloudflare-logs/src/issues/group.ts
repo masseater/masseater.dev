@@ -1,5 +1,5 @@
 import { contextOf, firstLine } from "@masseater.dev/plover/sourcemaps";
-import type { Context, Frame, traceMapOf } from "@masseater.dev/plover/sourcemaps";
+import type { Context, Frame } from "@masseater.dev/plover/sourcemaps";
 import {
   Array as Arr,
   Hash,
@@ -12,7 +12,7 @@ import {
   pipe,
 } from "effect";
 
-import type { Analysed } from "./analyse.ts";
+import type { Analysed, TraceMap } from "./analyse.ts";
 import type { Suppressed } from "./occurrences.ts";
 import type { Traced } from "./trace.ts";
 
@@ -30,9 +30,6 @@ const NODE_MODULES = "node_modules";
 
 /** @hime5 cloudflare-logs.issues.group.separator */
 const SEPARATOR = "\n";
-
-/** @hime5 cloudflare-logs.issues.group.trace-map */
-type TraceMap = ReturnType<typeof traceMapOf>;
 
 /** @hime5 cloudflare-logs.issues.group.message-count */
 export interface MessageCount {

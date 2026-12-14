@@ -33,7 +33,8 @@ const OUTSIDE_APP: readonly string[] = ["libs/plover/", "libs/effect-ui/", "node
 const SEPARATOR = "\n";
 
 /** @hime5 cloudflare-logs.issues.analyse.trace-map */
-type TraceMap = ReturnType<typeof traceMapOf>;
+/** @hime5 cloudflare-logs.issues.trace-map */
+export type TraceMap = ReturnType<typeof traceMapOf>;
 
 /** @hime5 cloudflare-logs.issues.analyse.app-frame */
 interface AppFrame {
@@ -100,7 +101,8 @@ const programId = (app: AppFrame): string => `${app.mapId}${SEPARATOR}${app.fram
 const PARSE_CONCURRENCY = 4;
 
 /** @hime5 cloudflare-logs.issues.analyse.programs */
-type Programs = Readonly<Record<string, readonly [AstNode, string]>>;
+/** @hime5 cloudflare-logs.issues.programs */
+export type Programs = Readonly<Record<string, readonly [AstNode, string]>>;
 
 const parsedOf =
   (maps: Readonly<Record<string, TraceMap>>) =>

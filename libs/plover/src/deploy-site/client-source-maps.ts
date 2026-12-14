@@ -20,6 +20,9 @@ export interface WebsiteWorker {
 }
 
 /** @internal */
+/** @hime5 plover.client-source-maps.props */
+export type ClientSourceMapsProps = ClientSourceMapsResource["Props"];
+
 export type ClientSourceMapsResource = defineResource<
   typeof CLIENT_SOURCE_MAPS,
   Readonly<{

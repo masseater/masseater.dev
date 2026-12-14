@@ -10,7 +10,7 @@ import type { IssuesReport } from "./report.ts";
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 /** @hime5 cloudflare-logs.issues.output.json */
-type Json = Readonly<Record<string, unknown>>;
+export type Json = Readonly<Record<string, unknown>>;
 
 const present = <Value>(key: string, value: Option.Option<Value>): Json =>
   Option.match(value, { onNone: () => ({}), onSome: (found) => ({ [key]: found }) });

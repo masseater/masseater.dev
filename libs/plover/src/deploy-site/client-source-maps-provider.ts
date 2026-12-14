@@ -7,7 +7,11 @@ import type { Stack } from "alchemy/Stack";
 import { Clock, Effect, FileSystem, Option, Record as Rec } from "effect";
 import type { PlatformError } from "effect";
 
-import type { ClientSourceMapsResource, SourceMapsFailure } from "./client-source-maps.ts";
+import type {
+  ClientSourceMapsProps,
+  ClientSourceMapsResource,
+  SourceMapsFailure,
+} from "./client-source-maps.ts";
 import { ClientSourceMaps } from "./client-source-maps.ts";
 import type { Files, Found } from "./found-maps.ts";
 import { foundIn, rebuiltFound } from "./found-maps.ts";
@@ -24,7 +28,6 @@ const CONTENT_TYPE = "application/json";
 type Attributes = ClientSourceMapsResource["Attributes"];
 
 /** @hime5 plover.client-source-maps-provider.input */
-type Input = ClientSourceMapsResource["Props"];
 
 /** @hime5 plover.client-source-maps-provider.upload-services */
 type UploadServices = CloudflareEnvironment | CloudflareOpContext;
@@ -73,7 +76,7 @@ const removed =
       objectName: key,
     }).pipe(Effect.asVoid, Effect.orDie);
 
-const entriesOf = (input: Input, previous: Option.Option<Attributes>): Entries =>
+const entriesOf = (input: ClientSourceMapsProps, previous: Option.Option<Attributes>): Entries =>
   previous.pipe(
     Option.filter(({ bucketName }) => bucketName === input.bucketName),
     Option.map(({ entries }) => entries),
@@ -81,7 +84,7 @@ const entriesOf = (input: Input, previous: Option.Option<Attributes>): Entries =
   );
 
 const uploaded = (
-  input: Input,
+  input: ClientSourceMapsProps,
   previous: Option.Option<Attributes>,
   found: Found,
 ): Effect.Effect<
@@ -105,7 +108,7 @@ const uploaded = (
   });
 
 const reconciled = (
-  input: Input,
+  input: ClientSourceMapsProps,
   fqn: string,
   previous: Option.Option<Attributes>,
 ): Effect.Effect<

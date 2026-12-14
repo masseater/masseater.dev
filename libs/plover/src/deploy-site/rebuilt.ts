@@ -6,7 +6,7 @@ import { dotAlchemyDirectory } from "alchemy/AlchemyContext";
 import { Stack } from "alchemy/Stack";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 
-import type { ClientSourceMapsResource } from "./client-source-maps.ts";
+import type { ClientSourceMapsProps } from "./client-source-maps.ts";
 import { SourceMapsFailure } from "./client-source-maps.ts";
 
 /** @hime5 plover.rebuilt.fqn-separator */
@@ -16,7 +16,6 @@ const FQN_SEPARATOR = "/";
 const NONE = "none";
 
 /** @hime5 plover.rebuilt.input */
-type Input = ClientSourceMapsResource["Props"];
 
 /** @hime5 plover.rebuilt.own-id */
 const OWN_ID = 1;
@@ -35,7 +34,10 @@ const selfUrlOf = (url: string | undefined): Readonly<{ selfUrl?: string }> =>
     onSome: (selfUrl) => ({ selfUrl }),
   });
 
-const contextOf = (input: Input, fqn: string): Effect.Effect<SourceContext, never, Stack> =>
+const contextOf = (
+  input: ClientSourceMapsProps,
+  fqn: string,
+): Effect.Effect<SourceContext, never, Stack> =>
   Effect.gen(function* context() {
     const stack = yield* Stack;
     const dotAlchemy = yield* dotAlchemyDirectory;
@@ -57,7 +59,7 @@ const named = (value: string | undefined): string =>
   Option.getOrElse(Option.fromUndefinedOr(value), () => NONE);
 
 const sameAssets = (
-  input: Input,
+  input: ClientSourceMapsProps,
   built: string | undefined,
 ): Effect.Effect<void, SourceMapsFailure> => {
   if (built === input.worker.assets) {
@@ -71,7 +73,7 @@ const sameAssets = (
 };
 
 const builtAssets = (
-  input: Input,
+  input: ClientSourceMapsProps,
   fqn: string,
 ): Effect.Effect<string | undefined, SourceMapsFailure, SourceServices | Stack> =>
   Effect.gen(function* build() {
@@ -97,7 +99,7 @@ const builtAssets = (
  * @internal
  */
 export const rebuilt = (
-  input: Input,
+  input: ClientSourceMapsProps,
   fqn: string,
 ): Effect.Effect<void, SourceMapsFailure, SourceServices | Stack> =>
   builtAssets(input, fqn).pipe(Effect.flatMap((built) => sameAssets(input, built)));

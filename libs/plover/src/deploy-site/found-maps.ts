@@ -15,7 +15,7 @@ import { Digest } from "effect/crypto";
 import { clientMapKey } from "#/source-maps/index.ts";
 import { CLIENT_SOURCEMAPS } from "#/split-build/index.ts";
 
-import type { ClientSourceMapsResource } from "./client-source-maps.ts";
+import type { ClientSourceMapsProps } from "./client-source-maps.ts";
 import { SourceMapsFailure } from "./client-source-maps.ts";
 import { rebuilt } from "./rebuilt.ts";
 
@@ -32,7 +32,6 @@ const CURRENT_DIRECTORY = ".";
 const CONCURRENCY = 8;
 
 /** @hime5 plover.found-maps.input */
-type Input = ClientSourceMapsResource["Props"];
 
 /**
  * @hime5 plover.found-maps.files
@@ -56,7 +55,7 @@ export interface Found {
   readonly files: Readonly<Record<string, string>>;
 }
 
-const rootOf = (input: Input): string =>
+const rootOf = (input: ClientSourceMapsProps): string =>
   Option.fromUndefinedOr(input.props.vite).pipe(
     Option.flatMap(({ rootDir }) => Option.fromUndefinedOr(rootDir)),
     Option.getOrElse(() => CURRENT_DIRECTORY),
@@ -101,7 +100,9 @@ const listedIn = (
  *
  * @internal
  */
-export const foundIn = (input: Input): Effect.Effect<Found, PlatformError.PlatformError, Files> =>
+export const foundIn = (
+  input: ClientSourceMapsProps,
+): Effect.Effect<Found, PlatformError.PlatformError, Files> =>
   Effect.gen(function* found() {
     const path = yield* Path.Path;
     const directory = path.resolve(rootOf(input), DIST, ...CLIENT_SOURCEMAPS);
@@ -122,7 +123,7 @@ export const foundIn = (input: Input): Effect.Effect<Found, PlatformError.Platfo
  * @internal
  */
 export const rebuiltFound = (
-  input: Input,
+  input: ClientSourceMapsProps,
   fqn: string,
 ): Effect.Effect<
   Found,

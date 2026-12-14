@@ -16,7 +16,6 @@
   "dependencies": {
     "@distilled.cloud/cloudflare": "catalog:stack",
     "@jridgewell/trace-mapping": "catalog:",
-    "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/plover": "workspace:*",
     "@r_masseater/node-repo": "catalog:",
     "effect": "catalog:stack",

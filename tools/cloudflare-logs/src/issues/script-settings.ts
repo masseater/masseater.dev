@@ -1,0 +1,9 @@
+import { getScriptScriptAndVersionSetting } from "@distilled.cloud/cloudflare/workers";
+import { Effect } from "effect";
+
+/** The settings of a Worker's script, or none when Cloudflare does not answer them. */
+export const scriptSettings = Effect.fn("cloudflare-logs.issues.script-settings")(
+  function* scriptSettings(accountId: string, scriptName: string) {
+    return yield* getScriptScriptAndVersionSetting({ accountId, scriptName }).pipe(Effect.option);
+  },
+);

@@ -1,5 +1,4 @@
 import { Credentials, formatHeaders } from "@distilled.cloud/cloudflare/Credentials";
-import { getScriptScriptAndVersionSetting } from "@distilled.cloud/cloudflare/workers";
 import {
   Array as Arr,
   Effect,
@@ -14,6 +13,8 @@ import {
 } from "effect";
 import { Base64 } from "effect/encoding";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
+
+import { scriptSettings } from "./script-settings.ts";
 
 /** @hime5 cloudflare-logs.issues.versions.map-extension */
 const MAP_EXTENSION = ".map";
@@ -112,9 +113,7 @@ const deployedClient = Effect.fn("cloudflare-logs.issues.deployed-client")(funct
   accountId: string,
   scriptName: string,
 ) {
-  const settings = yield* getScriptScriptAndVersionSetting({ accountId, scriptName }).pipe(
-    Effect.option,
-  );
+  const settings = yield* scriptSettings(accountId, scriptName);
   return pipe(
     settings,
     Option.flatMap((found) => Option.fromNullishOr(found.bindings)),

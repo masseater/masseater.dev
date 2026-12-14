@@ -35,8 +35,11 @@ const moved = (move: Move): Effect.Effect<void, PlatformError.PlatformError, Fil
     yield* fs.rename(move.from, move.to);
   });
 
-/** @hime5 plover.hidden-maps.files */
-type Files = FileSystem.FileSystem | Path.Path;
+/**
+ * @hime5 plover.hidden-maps.files
+ * @internal
+ */
+export type Files = FileSystem.FileSystem | Path.Path;
 
 const noMapsLeft = (
   client: string,

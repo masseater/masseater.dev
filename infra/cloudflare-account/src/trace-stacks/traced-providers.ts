@@ -1,5 +1,6 @@
 import { CloudflareEnvironment, SecretsStore, providers, state } from "@alchemy.run/cloudflare";
 import { deleteBucketObject, uploadBucketObject } from "@distilled.cloud/cloudflare/r2";
+import { demotedRateOf } from "@masseater.dev/governor-demotions";
 import { PloverProbeSecret, clientSourceMapsProvider } from "@masseater.dev/plover/stack";
 import { withWorkersTracing } from "@r_masseater/workers-otel/workers-tracing/alchemy";
 import type { TracingOptions } from "@r_masseater/workers-otel/workers-tracing/alchemy";
@@ -7,7 +8,6 @@ import { succeed as succeedProvider } from "alchemy/Provider";
 import { Effect, Layer, Redacted } from "effect";
 
 import { BucketObject } from "#/api/index.ts";
-import { demotedRateOf } from "#/keep-demotions/index.ts";
 
 /** @hime5 cloudflare-account.traced-providers.account-id-of */
 const accountIdOf = Effect.flatten(CloudflareEnvironment).pipe(

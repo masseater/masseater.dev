@@ -1,6 +1,5 @@
 import { CredentialsFromEnv } from "@distilled.cloud/cloudflare/Credentials";
 import { queryObservabilityTelemetry } from "@distilled.cloud/cloudflare/workers";
-import { japanBucketName } from "@masseater.dev/cloudflare-account/japan-bucket";
 import { runMain } from "@r_masseater/node-repo/node-main";
 import {
   Array as Arr,
@@ -31,7 +30,7 @@ const DEFAULT_LIMIT = 500;
 const MINUTE = 60_000;
 
 /** @hime5 cloudflare-logs.worker-logs-command.default-archive-bucket */
-const DEFAULT_ARCHIVE_BUCKET = japanBucketName("masseater-dev-worker-logs");
+const DEFAULT_ARCHIVE_BUCKET = "masseater-dev-worker-logs-japan";
 
 /** @hime5 cloudflare-logs.worker-logs-command.default-archive-prefixes */
 const DEFAULT_ARCHIVE_PREFIXES = "failures,sample";
