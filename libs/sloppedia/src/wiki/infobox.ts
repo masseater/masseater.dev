@@ -24,7 +24,7 @@ const valueOf = <Msg>(html: Html.H<Msg>, row: InfoboxRow): View.Children<Msg, ne
     ],
   });
 
-const line = <Msg>(html: Html.H<Msg>, row: InfoboxRow): View.Content<Msg, never> =>
+const line = <Msg>(html: Html.H<Msg>, row: InfoboxRow): View.Content<Msg> =>
   TableRow(html)
     .key(row.label)
     .children(
@@ -44,20 +44,16 @@ export const Infobox = <Msg>({
   pipe(
     Arr.of(rows),
     Arr.filter(Arr.isReadonlyArrayNonEmpty),
-    Arr.map((found) =>
-      Float(html.div).children(
-        Table(html, {
-          label: verbatim(title),
-          children: [
-            TableCaption(html).children(verbatim(title)),
-            TableBody(html).children(
-              pipe(
-                found,
-                Arr.map((row) => line(html, row)),
-              ),
-            ),
-          ],
-        }),
-      ),
-    ),
+    Arr.map((found) => {
+      const lines = pipe(
+        found,
+        Arr.map((row) => line(html, row)),
+      );
+      const caption = TableCaption(html).children(verbatim(title));
+      const table = Table(html, {
+        label: verbatim(title),
+        children: [caption, TableBody(html).children(lines)],
+      });
+      return Float(html.div).children(table);
+    }),
   );

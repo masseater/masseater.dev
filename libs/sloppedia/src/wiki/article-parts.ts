@@ -31,19 +31,25 @@ const tabLink = <Msg>(
 export const ArticleTabs = <Msg>(
   { html, config }: WikiView<Msg>,
   slug: string,
-): HtmlElement<Msg, "div"> =>
-  Text(Cluster(html.div, { justify: "between", align: "baseline" }), { size: "sm" }).children(
+): HtmlElement<Msg, "div"> => {
+  const tabs = [
+    ...tabLink(html, slug, [config.sourceOf, messages.text("source")]),
+    ...tabLink(html, slug, [config.historyOf, messages.text("history")]),
+  ];
+  const row = Cluster(html.div, { justify: "between", align: "baseline" });
+  return Text(row, { size: "sm" }).children(
     Text(html.span, { bold: true }).children(messages.text("article")),
-    List(html.ul, { inline: true }).children(
-      ...tabLink(html, slug, [config.sourceOf, messages.text("source")]),
-      ...tabLink(html, slug, [config.historyOf, messages.text("history")]),
-    ),
+    List(html.ul, { inline: true }).children(...tabs),
   );
+};
 
-const categoryItem = <Msg>({ html, config }: WikiView<Msg>, tag: string): HtmlElement<Msg, "li"> =>
-  html.li
-    .key(tag)
-    .children(WikiLink({ html, config, target: targets.category(tag), children: [verbatim(tag)] }));
+const categoryItem = <Msg>(
+  { html, config }: WikiView<Msg>,
+  tag: string,
+): HtmlElement<Msg, "li"> => {
+  const link = WikiLink({ html, config, target: targets.category(tag), children: [verbatim(tag)] });
+  return html.li.key(tag).children(link);
+};
 
 /** @internal */
 export const CategoryBox = <Msg>(
@@ -54,25 +60,26 @@ export const CategoryBox = <Msg>(
   return pipe(
     Arr.of(tags),
     Arr.filter(Arr.isReadonlyArrayNonEmpty),
-    Arr.map((found) =>
-      Text(Surface(html.nav, { tone: Tone.muted, padding: "sm" }), { size: "sm" })
+    Arr.map((found) => {
+      const items = pipe(
+        found,
+        Arr.map((tag) => categoryItem(options, tag)),
+      );
+      const heading = WikiLink({
+        html,
+        config,
+        target: targets.categories,
+        children: [messages.text("category")],
+      });
+      const box = Surface(html.nav, { tone: Tone.muted, padding: "sm" });
+      return Text(box, { size: "sm" })
         .attrs({ "aria-label": messages.text("category") })
         .children(
           Cluster(html.div).children(
-            WikiLink({
-              html,
-              config,
-              target: targets.categories,
-              children: [messages.text("category")],
-            }),
-            List(html.ul, { inline: true, divided: true }).children(
-              pipe(
-                found,
-                Arr.map((tag) => categoryItem(options, tag)),
-              ),
-            ),
+            heading,
+            List(html.ul, { inline: true, divided: true }).children(items),
           ),
-        ),
-    ),
+        );
+    }),
   );
 };

@@ -73,29 +73,27 @@ const WikiNav = <Msg>(options: WikiView<Msg>): HtmlElement<Msg, "nav"> => {
     Option.map(({ label }) => navItem(options, targets.home, verbatim(label))),
     Option.toArray,
   );
+  const items = [
+    navItem(options, targets.main, messages.text("mainPage")),
+    navItem(options, targets.categories, messages.text("categories")),
+    ...home,
+  ];
+  const list = Text(List(html.ul, { inline: true }), { size: "sm" }).children(...items);
   return html.nav
     .attrs({ "aria-label": messages.text("nav", { name: config.name }) })
-    .children(
-      Text(List(html.ul, { inline: true }), { size: "sm" }).children(
-        navItem(options, targets.main, messages.text("mainPage")),
-        navItem(options, targets.categories, messages.text("categories")),
-        ...home,
-      ),
-    );
+    .children(list);
 };
 
 const WikiHeader = <Msg>(options: WikiView<Msg>): HtmlElement<Msg, "header"> => {
   const { html, config } = options;
+  const logo = Text(html.span, { quiet: true }).children(WikiLogo(options));
   const brand = WikiLink({
     html,
     config,
     target: targets.main,
     accent: false,
     children: [
-      Cluster(html.span, { gap: "sm", nowrap: true }).children(
-        Text(html.span, { quiet: true }).children(WikiLogo(options)),
-        WikiWordmark(options),
-      ),
+      Cluster(html.span, { gap: "sm", nowrap: true }).children(logo, WikiWordmark(options)),
     ],
   });
   return Page(html.header, { width: "xl", gap: "none", padding: "md" }).children(

@@ -21,10 +21,12 @@ export const ArticleView = <Msg>({
   article: Article;
   headings: readonly Heading[];
   body: View.Children<Msg, never>;
-}>): HtmlElement<Msg, "main"> =>
-  Page(html.main, { width: "xl", padding: "md" }).children(
+}>): HtmlElement<Msg, "main"> => {
+  const toc = SideToc({ html, label: messages.text("toc"), headings });
+  return Page(html.main, { width: "xl", padding: "md" }).children(
     Split(html.div, { side: "start", width: "sm" }).children(
-      SideToc({ html, label: messages.text("toc"), headings }),
+      toc,
       ArticleMain({ html, config, article, body }),
     ),
   );
+};

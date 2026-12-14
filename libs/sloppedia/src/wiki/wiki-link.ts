@@ -1,4 +1,4 @@
-import { Link } from "@masseater.dev/plover/ui";
+import { Link, Tone } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Match, Option, pipe } from "effect";
 import type { View } from "effect/ui";
@@ -37,5 +37,5 @@ export const WikiLink = <Msg>({
   Link(html, {
     href: hrefOf(config, target),
     quiet,
-    tone: accent ? "primary" : undefined,
+    ...(accent && { tone: Tone.primary }),
   }).children(...children);

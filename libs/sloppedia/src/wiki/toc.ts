@@ -35,21 +35,23 @@ const grouped = (headings: readonly NumberedHeading[]): readonly Group[] =>
     }
     return Option.match(Arr.last(groups), {
       onNone: () => Arr.append(groups, { section: heading, subsections: [] }),
-      onSome: (last) =>
-        Arr.append(Arr.dropRight(groups, 1), {
+      onSome: (last) => {
+        const earlier = Option.getOrElse(Arr.init(groups), () => Arr.empty<Group>());
+        return Arr.append(earlier, {
           section: last.section,
           subsections: Arr.append(last.subsections, heading),
-        }),
+        });
+      },
     });
   });
 
-const tocLink = <Msg>(html: Html.H<Msg>, heading: NumberedHeading): HtmlElement<Msg, "a"> =>
-  Link(html, { href: `#${heading.id}`, quiet: true, tone: Tone.primary }).children(
-    Cluster(html.span, { gap: "xs", nowrap: true }).children(
-      Text(html.span, { quiet: true, numeric: true }).children(verbatim(heading.number)),
-      html.span.children(verbatim(heading.value)),
-    ),
+const tocLink = <Msg>(html: Html.H<Msg>, heading: NumberedHeading): HtmlElement<Msg, "a"> => {
+  const number = Text(html.span, { quiet: true, numeric: true }).children(verbatim(heading.number));
+  const title = html.span.children(verbatim(heading.value));
+  return Link(html, { href: `#${heading.id}`, quiet: true, tone: Tone.primary }).children(
+    Cluster(html.span, { gap: "xs", nowrap: true }).children(number, title),
   );
+};
 
 const subsectionList = <Msg>(
   html: Html.H<Msg>,
@@ -68,18 +70,19 @@ const subsectionList = <Msg>(
     ),
   );
 
-const TocList = <Msg>(html: Html.H<Msg>, headings: readonly Heading[]): HtmlElement<Msg, "ol"> =>
-  Text(List(html.ol, { gap: "xs" }), { size: "sm" }).children(
-    pipe(
-      grouped(numbered(headings)),
-      Arr.map(({ section, subsections }) =>
-        Stack(html.li.key(section.id)).children(
-          tocLink(html, section),
-          ...subsectionList(html, subsections),
-        ),
+const TocList = <Msg>(html: Html.H<Msg>, headings: readonly Heading[]): HtmlElement<Msg, "ol"> => {
+  const groups = grouped(numbered(headings));
+  const items = pipe(
+    groups,
+    Arr.map(({ section, subsections }) =>
+      Stack(html.li.key(section.id)).children(
+        tocLink(html, section),
+        ...subsectionList(html, subsections),
       ),
     ),
   );
+  return Text(List(html.ol, { gap: "xs" }), { size: "sm" }).children(items);
+};
 
 const TocBox = <Msg>(
   html: Html.H<Msg>,

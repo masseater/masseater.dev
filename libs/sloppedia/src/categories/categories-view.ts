@@ -12,13 +12,13 @@ export const CategoriesView = <Msg>({
   html,
   config,
   articles,
-}: Listed<Msg>): HtmlElement<Msg, "main"> =>
-  Page(html.main, { width: "xl", padding: "md" }).children(
-    Heading(html, { level: 1 }).children(messages.text("categories")),
-    Grid(html.div, { min: "md", gap: "lg" }).children(
-      pipe(
-        categoriesOf(articles),
-        Arr.map((category) => CategorySection({ html, config, category })),
-      ),
-    ),
+}: Listed<Msg>): HtmlElement<Msg, "main"> => {
+  const sections = pipe(
+    categoriesOf(articles),
+    Arr.map((category) => CategorySection({ html, config, category })),
   );
+  return Page(html.main, { width: "xl", padding: "md" }).children(
+    Heading(html, { level: 1 }).children(messages.text("categories")),
+    Grid(html.div, { min: "md", gap: "lg" }).children(sections),
+  );
+};

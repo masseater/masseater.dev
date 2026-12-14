@@ -69,13 +69,13 @@ export const CategorySection = <Msg>({
   html,
   config,
   category,
-}: WikiView<Msg> & Readonly<{ category: WikiCategory<Article> }>): HtmlElement<Msg, "section"> =>
-  Section(html.section.key(category.name), { gap: "sm" })
+}: WikiView<Msg> & Readonly<{ category: WikiCategory<Article> }>): HtmlElement<Msg, "section"> => {
+  const count = messages.text("count", { count: category.articles.length });
+  const title = Heading(html, { level: 2, size: "sm" }).children(verbatim(category.name));
+  return Section(html.section.key(category.name), { gap: "sm" })
     .attrs({ id: category.name })
     .children(
-      Cluster(html.div, { align: "baseline" }).children(
-        Heading(html, { level: 2, size: "sm" }).children(verbatim(category.name)),
-        Badge(html.span).children(messages.text("count", { count: category.articles.length })),
-      ),
+      Cluster(html.div, { align: "baseline" }).children(title, Badge(html.span).children(count)),
       articleList({ html, config }, category.articles),
     );
+};
