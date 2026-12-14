@@ -1,9 +1,15 @@
 import type { Context, Layer } from "effect";
 
-/** @hime5 plover.register.registration */
+import type { Theme } from "#/theme/index.ts";
+
+/**
+ * @hime5 plover.register.registration
+ * @stability experimental
+ */
 export interface Registration {
   readonly remote: Context.Key<unknown, unknown>;
   readonly server: Layer.Any;
+  readonly theme: Theme;
 }
 
 /** @stability experimental */
@@ -42,3 +48,34 @@ export type ServerIn = Layer.Services<ServerLayer>;
  * @stability experimental
  */
 export type Needs = Exclude<ServerIn | Remote, Exclude<ServerOut, ServerIn>>;
+
+/**
+ * @hime5 plover.register.built-in-tone
+ * @stability experimental
+ */
+export type BuiltInTone =
+  | "card"
+  | "primary"
+  | "secondary"
+  | "muted"
+  | "accent"
+  | "destructive"
+  | "warning"
+  | "success";
+
+/**
+ * @hime5 plover.register.registered-tone
+ * @stability experimental
+ */
+export type RegisteredTone =
+  Registered<"theme"> extends Theme<infer Tones> ? BuiltInTone | Tones : BuiltInTone;
+
+/**
+ * @hime5 plover.register.registered-series
+ * @stability experimental
+ */
+export type RegisteredSeries =
+  Registered<"theme"> extends Theme<string, infer Series> ? Series : never;
+
+/** @stability experimental */
+export type AppTheme = [Registered<"theme">] extends [never] ? Theme : Registered<"theme">;

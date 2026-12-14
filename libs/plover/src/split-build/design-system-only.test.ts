@@ -1,0 +1,74 @@
+import { layer as nodeServices } from "@effect/platform-node/NodeServices";
+import { Array as Arr, Effect, FileSystem, Path } from "effect";
+import { expect, test } from "vite-plus/test";
+
+import { designGate, handWrittenSheets } from "./design-system-only.ts";
+import { findingsIn } from "./source-gate.ts";
+
+/** @hime5 plover.design-system-only.test.counts */
+const COUNT = { imports: 4, elements: 7, looks: 4 } as const;
+
+const invariantsOf = (code: string): Promise<readonly string[]> =>
+  findingsIn(designGate, "/app/src/page.ts", code).pipe(
+    Effect.map(Arr.map(({ invariantId }) => invariantId)),
+    Effect.runPromise,
+  );
+
+test("importing the kit, the old UI packages or a class helper directly fails the build", () =>
+  expect(
+    invariantsOf(`
+      import { Dialog } from "effect/ui/kit";
+      import { Button } from "@masseater.dev/effect-ui";
+      import { buttonVariants } from "@r_masseater/react-ui/button-variants";
+      import { cva } from "class-variance-authority";
+    `),
+  ).resolves.toStrictEqual(Arr.replicate("plover/design-system-only/import", COUNT.imports)));
+
+test("bare controls, headings, tables and links fail the build", () =>
+  expect(
+    invariantsOf(`
+      html.main.children(
+        html.button.children(label),
+        html.input.attr("type", "search"),
+        html.h1.children(title),
+        html.table.children(html.tr.children(html.td.children(cell))),
+        html.a.attr("href", "/"),
+      );
+    `),
+  ).resolves.toStrictEqual(Arr.replicate("plover/design-system-only/raw-element", COUNT.elements)));
+
+test("a class, a style or a class attribute written by the app fails the build", () =>
+  expect(
+    invariantsOf(`
+      html.div.class("flex gap-2");
+      html.div.style({ color: "red" });
+      html.div.attr("class", "card");
+      html.div.attrs({ style: "color: red" });
+    `),
+  ).resolves.toStrictEqual(Arr.replicate("plover/design-system-only/look", COUNT.looks)));
+
+test("parts of the design system, layout elements and elements handed to a kit part pass", () =>
+  expect(
+    invariantsOf(`
+      import { Button, Dialog, Heading, Stack } from "@masseater.dev/plover/ui";
+      Stack(html.main, { gap: "md" }).children(
+        Heading(html, { level: 1 }).children(title),
+        Button(html, { onPress: Clicked() }).children(label),
+        html.p.attr("id", "count").children(count),
+        Dialog(html, { view: (dialog) => dialog.trigger(html.button).children(open) }),
+      );
+    `),
+  ).resolves.toStrictEqual([]));
+
+test("a hand-written style sheet under src is found", () =>
+  Effect.gen(function* written() {
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const root = yield* fs.makeTempDirectoryScoped();
+    yield* fs.makeDirectory(path.join(root, "src", "ui"), { recursive: true });
+    yield* fs.writeFileString(path.join(root, "src", "ui", "card.css"), ".card {}");
+    yield* fs.writeFileString(path.join(root, "src", "app.ts"), "");
+    return yield* handWrittenSheets(root);
+  }).pipe(Effect.scoped, Effect.provide(nodeServices), Effect.runPromise, (found) =>
+    expect(found).resolves.toStrictEqual(["src/ui/card.css"]),
+  ));

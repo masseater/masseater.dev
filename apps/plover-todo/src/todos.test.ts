@@ -28,7 +28,10 @@ const { appRoot, built, appWorker, running, withMiniflare, withBrowser } = plove
 /** @hime5 plover-todo.todos.test.command */
 const COMMAND = {
   scope: "effect",
-  attributes: { path: "/Plover/TodosPage[page]", message: "ClickedAdd" },
+  attributes: {
+    path: "/Plover/DirectionProvider[]/ToastProvider[]/TodosPage[page]",
+    message: "ClickedAdd",
+  },
 };
 
 /** @hime5 plover-todo.todos.test.vitals */
@@ -323,7 +326,7 @@ const workerAnswers = (
       },
       rendered: pipe(page, Str.includes(RENDERED)),
       missing: missing.status,
-      missingPage: pipe(missingPage, Str.includes('<h1 id="missing">Not found</h1>')),
+      missingPage: pipe(missingPage, Str.includes('id="missing">Not found</h1>')),
       api,
       policy: answer.headers.get("content-security-policy"),
     };

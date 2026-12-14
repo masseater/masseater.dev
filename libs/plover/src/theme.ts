@@ -1,0 +1,24 @@
+/** @stability experimental */
+export {
+  defaultTheme,
+  defineTheme,
+  oklch,
+  palettesFromSeed,
+  themeFromSeed,
+} from "#/theme/index.ts";
+/** @stability experimental */
+export type {
+  ColorScheme,
+  Density,
+  FontName,
+  Fonts,
+  Mode,
+  Modes,
+  OklchColor,
+  Radius,
+  Seed,
+  SemanticPalette,
+  Theme,
+  ThemeSpec,
+  TonePair,
+} from "#/theme/index.ts";
