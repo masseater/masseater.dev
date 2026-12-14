@@ -22,16 +22,16 @@ export const Demotion = Schema.Struct({
   tracesRate: Schema.Finite.pipe(Schema.UndefinedOr, Schema.optional),
 });
 
-export type Demotion = typeof Demotion.Type;
-
 /** @hime5 cloudflare-account.demotions.demotion-json */
 const DemotionJson = Schema.fromJsonString(Demotion);
 
+const taggedError = Schema.TaggedError;
+
 /** @hime5 cloudflare-account.demotions.namespace-not-found */
-export class DemotionsNamespaceNotFound extends Schema.TaggedError<DemotionsNamespaceNotFound>()(
-  "DemotionsNamespaceNotFound",
-  { title: Schema.String },
-) {}
+export class DemotionsNamespaceNotFound extends taggedError<
+  DemotionsNamespaceNotFound,
+  { readonly brand: unique symbol }
+>()("DemotionsNamespaceNotFound", { title: Schema.String }) {}
 
 export const demotionsNamespace = Effect.fn("demotionsNamespace")(function* demotionsNamespace() {
   return yield* KV.Namespace("GovernorDemotions", { title: DEMOTIONS_TITLE }).pipe(
@@ -60,6 +60,7 @@ const valueOf = Effect.fn("demotions.value")(function* valueOf(
   return yield* Schema.decodeEffect(DemotionJson)(text);
 });
 
+/** @internal */
 export const readDemotions = Effect.fn("demotions.read")(function* readDemotions(
   accountId: string,
 ) {
@@ -75,12 +76,15 @@ export const readDemotions = Effect.fn("demotions.read")(function* readDemotions
   );
 });
 
+/** @internal */
 export const demotedRateOf = Effect.fn("demotions.rateOf")(function* demotedRateOf(
   accountId: string,
   scriptName: string,
 ) {
   const demotions = yield* readDemotions(accountId).pipe(
-    Effect.catchTag("DemotionsNamespaceNotFound", () => Effect.succeed([])),
+    Effect.catchTag("DemotionsNamespaceNotFound", () =>
+      Effect.succeed(Arr.empty<readonly [string, typeof Demotion.Type]>()),
+    ),
   );
   return pipe(
     demotions,
@@ -89,16 +93,18 @@ export const demotedRateOf = Effect.fn("demotions.rateOf")(function* demotedRate
   );
 });
 
+/** @internal */
 export const writeDemotion = Effect.fn("demotions.write")(function* writeDemotion(
   accountId: string,
   scriptName: string,
-  demotion: Demotion,
+  demotion: typeof Demotion.Type,
 ) {
   const namespaceId = yield* namespaceIdOf(accountId);
   const value = yield* Schema.encodeEffect(DemotionJson)(demotion);
   yield* putNamespaceValue({ accountId, namespaceId, keyName: scriptName, value });
 });
 
+/** @internal */
 export const deleteDemotion = Effect.fn("demotions.delete")(function* deleteDemotion(
   accountId: string,
   scriptName: string,
