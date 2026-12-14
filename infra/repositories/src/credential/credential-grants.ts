@@ -250,6 +250,7 @@ const HUB_SECRET_GRANTS = {
   DISCORD_CLIENT_SECRET: [grantKeyOf("mirucord")],
   FLY_API_TOKEN: [grantKeyOf("mirucord")],
   OWNER_EMAIL: [grantKeyOf("masseater.dev", "zone")],
+  PLOVER_PROBE_SECRET: [grantKeyOf("masseater.dev")],
 } as const satisfies Readonly<Record<string, readonly string[]>>;
 
 export type HubSecretName = keyof typeof HUB_SECRET_GRANTS;

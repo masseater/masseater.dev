@@ -43,5 +43,5 @@ export default defineConfig(() => ({
     server: { deps: { external: ["miniflare", "workerd"] } },
     testTimeout: 30_000,
   },
-  plugins: [lapse(), plover()],
+  plugins: [lapse(), plover({ browserSampleRate: 0.1 })],
 }));

@@ -71,6 +71,19 @@ export const countWindowDays = (since: string, until: string): number => {
   return Math.max(MIN_WINDOW_DAYS, Math.round((end - start) / MS_PER_DAY));
 };
 
+const epochMillisOf = (value: string): number =>
+  Option.match(DateTime.make(toIsoDate(value)), {
+    onNone: () => ZERO,
+    onSome: DateTime.toEpochMillis,
+  });
+
+export const usageRangeOf = (
+  window: Readonly<{ since: string; until: string }>,
+): Readonly<{ fromMs: number; toMs: number }> => ({
+  fromMs: epochMillisOf(window.since),
+  toMs: epochMillisOf(window.until),
+});
+
 const resolveCustomWindow = ({
   today,
   days,

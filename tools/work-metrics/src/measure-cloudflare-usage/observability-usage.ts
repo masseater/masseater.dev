@@ -83,41 +83,21 @@ export type ObservabilityUsageReport = Readonly<{
   byService: readonly ObservabilityBucket[];
 }>;
 
-/** @hime5 work-metrics.observability-usage.opt-string */
-const OptionalNullableString = Schema.String.pipe(Schema.NullOr, Schema.optional);
-
-/** @hime5 work-metrics.observability-usage.opt-finite */
-const OptionalNullableFinite = Schema.Finite.pipe(Schema.NullOr, Schema.optional);
-
-/** @hime5 work-metrics.observability-usage.raw-item */
-const RawUsageItem = Schema.Struct({
-  dataset: OptionalNullableString,
-  service: OptionalNullableString,
-  script_name: OptionalNullableString,
-  bytes: OptionalNullableFinite,
-  ingested_bytes: OptionalNullableFinite,
-  uncompressed_bytes: OptionalNullableFinite,
-  events: OptionalNullableFinite,
-  count: OptionalNullableFinite,
+/** @hime5 work-metrics.observability-usage.breakdown-row */
+const BreakdownRow = Schema.Struct({
+  dataset: Schema.String,
+  service: Schema.String.pipe(Schema.NullOr, Schema.optional),
+  count: Schema.Finite,
+  eventSize: Schema.Finite,
 });
 
-/** @hime5 work-metrics.observability-usage.raw-item-array */
-const RawUsageItemList = Schema.Array(RawUsageItem);
-
-/** @hime5 work-metrics.observability-usage.raw-item-list */
-const OptionalRawItemList = RawUsageItemList.pipe(Schema.optional);
-
-/** @hime5 work-metrics.observability-usage.raw-response */
-const RawUsageResponse = Schema.Struct({
-  result: Schema.Union([
-    RawUsageItemList,
-    Schema.Struct({
-      usage: OptionalRawItemList,
-      items: OptionalRawItemList,
-      datasets: OptionalRawItemList,
-    }),
-  ]),
+/** @hime5 work-metrics.observability-usage.usage-response */
+const UsageResponse = Schema.Struct({
+  result: Schema.Struct({ breakdown: Schema.Array(BreakdownRow) }),
 });
+
+/** @hime5 work-metrics.observability-usage.usage-range */
+export type UsageRange = Readonly<{ fromMs: number; toMs: number }>;
 
 export const toIngestedGb = (bytes: number): number => bytes / BYTES_PER_GB;
 
@@ -258,44 +238,28 @@ export const observabilityUsageMarkdown = (report: ObservabilityUsageReport): st
   return Arr.join(summaryLines, "\n");
 };
 
-const toEntry = (item: typeof RawUsageItem.Type): ObservabilityUsageEntry => ({
-  dataset: item.dataset ?? UNNAMED,
-  service: item.service ?? item.script_name ?? UNNAMED,
-  bytes: item.uncompressed_bytes ?? item.ingested_bytes ?? item.bytes ?? ZERO,
-  events: item.events ?? item.count ?? ZERO,
+const toEntry = (row: typeof BreakdownRow.Type): ObservabilityUsageEntry => ({
+  dataset: row.dataset,
+  service: row.service ?? UNNAMED,
+  bytes: row.eventSize,
+  events: row.count,
 });
 
-const isRawUsageItemList = Schema.is(RawUsageItemList);
-
-const extractItems = (
-  result: (typeof RawUsageResponse.Type)["result"],
-): readonly (typeof RawUsageItem.Type)[] => {
-  if (isRawUsageItemList(result)) {
-    return result;
-  }
-  return result.usage ?? result.items ?? result.datasets ?? [];
-};
-
-const fetchObservabilityUsage = Effect.fn("cloudflareUsage.observabilityUsage")(
-  function* fetchObservabilityUsage({
+/** @internal */
+export const readObservabilityUsage = Effect.fn("cloudflareUsage.observabilityUsage")(
+  function* readObservabilityUsage({
     account,
     bearer,
-    since,
-    until,
-  }: CloudflareCredentials & Readonly<{ since: string; until: string }>) {
+    fromMs,
+    toMs,
+  }: CloudflareCredentials & UsageRange) {
     const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
     const request = HttpClientRequest.get(`${API}/${account}/workers/observability/usage`).pipe(
-      HttpClientRequest.setUrlParams({ since, until }),
+      HttpClientRequest.setUrlParams({ from: String(fromMs), to: String(toMs) }),
       HttpClientRequest.bearerToken(bearer),
     );
     const response = yield* client.execute(request);
-    const decoded = yield* HttpClientResponse.schemaBodyJson(RawUsageResponse)(response);
-    return pipe(extractItems(decoded.result), Arr.map(toEntry));
+    const decoded = yield* HttpClientResponse.schemaBodyJson(UsageResponse)(response);
+    return pipe(decoded.result.breakdown, Arr.map(toEntry));
   },
 );
-
-/** @internal */
-export const readObservabilityUsage = (
-  scope: CloudflareCredentials & Readonly<{ since: string; until: string }>,
-): Effect.Effect<readonly ObservabilityUsageEntry[], never, HttpClient.HttpClient> =>
-  fetchObservabilityUsage(scope).pipe(Effect.orElseSucceed(() => []));

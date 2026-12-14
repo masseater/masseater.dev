@@ -54,7 +54,11 @@ export const agentCredentials = Effect.fn("agentCredentials")(function* agentCre
       },
       {
         effect: "allow",
-        permissionGroups: ["Workers R2 Storage Read", "Workers Observability Read"],
+        permissionGroups: [
+          "Workers R2 Storage Read",
+          "Workers Observability Read",
+          "Workers Scripts Read",
+        ],
         resources: { [`com.cloudflare.api.account.${accountId}`]: "*" },
       },
     ],

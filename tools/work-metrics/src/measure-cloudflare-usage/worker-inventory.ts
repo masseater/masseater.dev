@@ -62,12 +62,14 @@ export type WorkerObservabilityRaw = typeof ObservabilitySchema.Type;
 /** @hime5 work-metrics.worker-inventory.settings-record */
 export type WorkerSettingsRecord = Readonly<{
   scriptName: string;
+  tags: readonly string[];
   observability: Option.Option<WorkerObservabilityRaw>;
 }>;
 
 /** @hime5 work-metrics.worker-inventory.item */
 export type WorkerInventoryItem = Readonly<{
   scriptName: string;
+  tags: readonly string[];
   logsEnabled: boolean;
   invocationLogs: boolean;
   logsSampleRate: Option.Option<number>;
@@ -82,10 +84,14 @@ export type WorkerInventoryReport = Readonly<{
   unsampledWorkers: readonly WorkerInventoryItem[];
 }>;
 
-/** @hime5 work-metrics.worker-inventory.scripts-response */
-const ScriptsResponse = Schema.Struct({
-  result: Schema.Array(Schema.Struct({ id: Schema.String })),
-});
+/** @hime5 work-metrics.worker-inventory.optional-tags */
+const OptionalTags = Schema.Array(Schema.String).pipe(Schema.NullOr, Schema.optional);
+
+/** @hime5 work-metrics.worker-inventory.script-item */
+const ScriptItem = Schema.Struct({ id: Schema.String, tags: OptionalTags });
+
+/** @hime5 work-metrics.worker-inventory.scripts-response-schema */
+const ScriptsResponse = Schema.Struct({ result: Schema.Array(ScriptItem) });
 
 /** @hime5 work-metrics.worker-inventory.settings-response */
 const SettingsResponse = Schema.Struct({
@@ -145,6 +151,7 @@ const extractTracesSettings = (
 
 const toInventoryItem = ({
   scriptName,
+  tags,
   observability,
 }: WorkerSettingsRecord): WorkerInventoryItem => {
   const rootEnabled = Option.match(observability, {
@@ -174,6 +181,7 @@ const toInventoryItem = ({
   );
   return {
     scriptName,
+    tags,
     ...extractLogsSettings(logs, rootEnabled, rootRate),
     ...extractTracesSettings(traces, rootRate),
     issuesEnabled,
@@ -245,7 +253,8 @@ const fetchWorkerSettings = Effect.fn("cloudflareUsage.workerSettings")(
     account,
     bearer,
     scriptName,
-  }: CloudflareCredentials & Readonly<{ scriptName: string }>) {
+    tags,
+  }: CloudflareCredentials & Readonly<{ scriptName: string; tags: readonly string[] }>) {
     const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
     const request = HttpClientRequest.get(
       `${API}/${account}/workers/scripts/${encodeURIComponent(scriptName)}/settings`,
@@ -254,13 +263,15 @@ const fetchWorkerSettings = Effect.fn("cloudflareUsage.workerSettings")(
     const decoded = yield* HttpClientResponse.schemaBodyJson(SettingsResponse)(response);
     return {
       scriptName,
+      tags,
       observability: Option.fromNullishOr(decoded.result.observability),
     } satisfies WorkerSettingsRecord;
   },
 );
 
-const fetchAllWorkerSettings = Effect.fn("cloudflareUsage.workerInventory")(
-  function* fetchAllWorkerSettings(credentials: CloudflareCredentials) {
+/** @internal */
+export const readWorkerInventory = Effect.fn("cloudflareUsage.workerInventory")(
+  function* readWorkerInventory(credentials: CloudflareCredentials) {
     const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
     const listRequest = HttpClientRequest.get(`${API}/${credentials.account}/workers/scripts`).pipe(
       HttpClientRequest.bearerToken(credentials.bearer),
@@ -269,20 +280,8 @@ const fetchAllWorkerSettings = Effect.fn("cloudflareUsage.workerInventory")(
     const listed = yield* HttpClientResponse.schemaBodyJson(ScriptsResponse)(listResponse);
     return yield* Effect.forEach(
       listed.result,
-      ({ id }) =>
-        fetchWorkerSettings({ ...credentials, scriptName: id }).pipe(
-          Effect.orElseSucceed((): WorkerSettingsRecord => ({
-            scriptName: id,
-            observability: Option.none(),
-          })),
-        ),
+      ({ id, tags }) => fetchWorkerSettings({ ...credentials, scriptName: id, tags: tags ?? [] }),
       { concurrency: CONCURRENCY },
     );
   },
 );
-
-/** @internal */
-export const readWorkerInventory = (
-  credentials: CloudflareCredentials,
-): Effect.Effect<readonly WorkerSettingsRecord[], never, HttpClient.HttpClient> =>
-  fetchAllWorkerSettings(credentials).pipe(Effect.orElseSucceed(() => []));

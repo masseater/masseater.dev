@@ -149,6 +149,7 @@ const usageEntryOf = (service: string, tenths: number): ObservabilityUsageEntry 
 
 const workerSpecOf = (scriptName: string, tier: RateTier): WorkerSettingsRecord => ({
   scriptName,
+  tags: [],
   observability: Option.some({
     enabled: true,
     logs: { enabled: true, head_sampling_rate: TIER_RATE[tier] },
