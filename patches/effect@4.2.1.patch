@@ -1,3 +1,21 @@
+diff --git a/dist/internal/effect.js b/dist/internal/effect.js
+index 9c18b4da29c7770122a304c10b40848544c9ac42..002fc50f4b0c5f233b253171f453b94fadea73c6 100644
+--- a/dist/internal/effect.js
++++ b/dist/internal/effect.js
+@@ -248,9 +248,11 @@ const causePrettyMessage = u => {
+ const locationRegExp = /\((.*)\)/g;
+ const cleanErrorStack = (stack, error, annotations) => {
+   const message = `${error.name}: ${error.message}`;
+-  const lines = (stack.startsWith(message) ? stack.slice(message.length) : stack).split("\n");
++  const headed = stack.startsWith(message);
++  const lines = (headed ? stack.slice(message.length) : stack).split("\n");
+   const out = [message];
+-  for (let i = 1; i < lines.length; i++) {
++  const first = headed || !/^\s+at\s|@/.test(lines[0]) ? 1 : 0;
++  for (let i = first; i < lines.length; i++) {
+     if (/Generator\.next|~effect\/(?:Effect|Utils)/.test(lines[i])) {
+       break;
+     }
 diff --git a/dist/ui/html/BrowserRouter.js b/dist/ui/html/BrowserRouter.js
 index b28ba9a4f07735f8be28eb48d4c91daa02ef41c2..831fbee4b4fd864e3e84b933373862e4143732b4 100644
 --- a/dist/ui/html/BrowserRouter.js
@@ -11,6 +29,24 @@ index b28ba9a4f07735f8be28eb48d4c91daa02ef41c2..831fbee4b4fd864e3e84b933373862e4
      document.body.appendChild(live);
      region = live;
      yield* Effect.addFinalizer(() => Effect.sync(() => live.remove()));
+diff --git a/src/internal/effect.ts b/src/internal/effect.ts
+index d70efde38bfd8353630c0da531bfe0e3878d661c..b2aa63fa038cfa7292f447a36156e61d80350125 100644
+--- a/src/internal/effect.ts
++++ b/src/internal/effect.ts
+@@ -429,9 +429,11 @@ const cleanErrorStack = (
+   annotations: ReadonlyMap<string, unknown> | undefined
+ ): string => {
+   const message = `${error.name}: ${error.message}`
+-  const lines = (stack.startsWith(message) ? stack.slice(message.length) : stack).split("\n")
++  const headed = stack.startsWith(message)
++  const lines = (headed ? stack.slice(message.length) : stack).split("\n")
+   const out: Array<string> = [message]
+-  for (let i = 1; i < lines.length; i++) {
++  const first = headed || !/^\s+at\s|@/.test(lines[0]) ? 1 : 0
++  for (let i = first; i < lines.length; i++) {
+     if (/Generator\.next|~effect\/(?:Effect|Utils)/.test(lines[i])) {
+       break
+     }
 diff --git a/src/ui/html/BrowserRouter.ts b/src/ui/html/BrowserRouter.ts
 index 38a95e3c1654c785f49f26a0425258eb38fb2da3..0e37421f6c37ad711c5c2b5891199ce2df950663 100644
 --- a/src/ui/html/BrowserRouter.ts

@@ -12,6 +12,9 @@ export default defineConfig({
       "ハイドレーションと RPC を実ブラウザで確かめる": {
         dependencies: ["playwright-core"],
       },
+      "デプロイのビルドと、ソースマップのためのビルドし直しが同じ assets を出すと確かめる": {
+        dependencies: ["@alchemy.run/cloudflare", "alchemy"],
+      },
     },
   },
   plugins: [plover(), otlp(), lapse()],

@@ -12,6 +12,7 @@ import {
   readObservabilityUsage,
   readWorkerInventory,
   resolveBillingWindow,
+  usageRangeOf,
   summarizeAiGateway,
   summarizeObservabilityUsage,
   usageOf,
@@ -161,7 +162,10 @@ const collectCloudflareReport = Effect.fn("command.cloudflare.collect")(
       meters,
       Arr.map(({ meter, groups }) => usageOf(meter)(groups)),
     );
-    const observabilityEntries = yield* readObservabilityUsage({ ...credentials, ...range });
+    const observabilityEntries = yield* readObservabilityUsage({
+      ...credentials,
+      ...usageRangeOf(window),
+    });
     const observability = summarizeObservabilityUsage({
       entries: observabilityEntries,
       windowDays: window.windowDays,

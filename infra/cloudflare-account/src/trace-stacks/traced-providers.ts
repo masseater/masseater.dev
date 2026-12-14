@@ -1,11 +1,13 @@
-import { CloudflareEnvironment, providers, state } from "@alchemy.run/cloudflare";
+import { CloudflareEnvironment, SecretsStore, providers, state } from "@alchemy.run/cloudflare";
 import { deleteBucketObject, uploadBucketObject } from "@distilled.cloud/cloudflare/r2";
+import { PloverProbeSecret, clientSourceMapsProvider } from "@masseater.dev/plover/stack";
 import { withWorkersTracing } from "@r_masseater/workers-otel/workers-tracing/alchemy";
 import type { TracingOptions } from "@r_masseater/workers-otel/workers-tracing/alchemy";
 import { succeed as succeedProvider } from "alchemy/Provider";
 import { Effect, Layer, Redacted } from "effect";
 
 import { BucketObject } from "#/api/index.ts";
+import { demotedRateOf } from "#/keep-demotions/index.ts";
 
 /** @hime5 cloudflare-account.traced-providers.account-id-of */
 const accountIdOf = Effect.flatten(CloudflareEnvironment).pipe(
@@ -37,10 +39,34 @@ const bucketObjectProvider = succeedProvider(BucketObject, {
     ),
 });
 
+/** @hime5 cloudflare-account.traced-providers.probe-secret */
+const probeSecret = Layer.succeed(
+  PloverProbeSecret,
+  SecretsStore.Secret.ref("HubPLOVER_PROBE_SECRET", {
+    stack: "masseater-dev-credential-broker",
+    stage: "prod",
+  }),
+);
+
+/** @hime5 cloudflare-account.traced-providers.plover-providers */
+const ploverProviders = Layer.mergeAll(bucketObjectProvider, clientSourceMapsProvider, probeSecret);
+
 export type Sampling = Pick<TracingOptions, "traceSampleRate" | "logSampleRate">;
 
+/** @hime5 cloudflare-account.traced-providers.demoted-rate */
+/** @hime5 cloudflare-account.traced-providers.read-rate */
+type ReadRate = ReturnType<typeof demotedRateOf>;
+
+const demotedRate = (
+  scriptName: string,
+): Effect.Effect<
+  Effect.Success<ReadRate>,
+  Effect.Error<ReadRate>,
+  Effect.Services<ReadRate> | CloudflareEnvironment
+> => accountIdOf.pipe(Effect.flatMap((accountId) => demotedRateOf(accountId, scriptName)));
+
 /** @hime5 cloudflare-account.traced-providers.cloudflare-providers */
-const cloudflareProviders = withWorkersTracing({})(providers());
+const cloudflareProviders = withWorkersTracing({ demotedRate })(providers());
 
 /** @hime5 cloudflare-account.traced-providers.state-observability */
 const STATE_OBSERVABILITY = {
@@ -53,15 +79,15 @@ const STATE_OBSERVABILITY = {
  * @internal
  */
 export const tracedStackProps = {
-  providers: bucketObjectProvider.pipe(Layer.provideMerge(cloudflareProviders)),
+  providers: ploverProviders.pipe(Layer.provideMerge(cloudflareProviders)),
   state: state({ observability: STATE_OBSERVABILITY }),
 };
 
 /** @internal */
 export const sampledStackProps = (sampling: Sampling): typeof tracedStackProps => {
-  const sampled = withWorkersTracing(sampling)(providers());
+  const sampled = withWorkersTracing({ ...sampling, demotedRate })(providers());
   return {
-    providers: bucketObjectProvider.pipe(Layer.provideMerge(sampled)),
+    providers: ploverProviders.pipe(Layer.provideMerge(sampled)),
     state: state({ observability: STATE_OBSERVABILITY }),
   };
 };

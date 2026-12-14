@@ -42,6 +42,7 @@ export const ploverPathSite = Effect.fn("ploverPathSite")(function* ploverPathSi
   worker: string = PLOVER_WORKER,
 ) {
   return yield* website(worker, {
+    base: `${basePath}/`,
     limits: { cpuMs: PLOVER_CPU_MS },
     routes: routesUnder(basePath),
     workersDev: false,

@@ -12,14 +12,17 @@
   },
   "dependencies": {
     "@distilled.cloud/cloudflare": "catalog:stack",
+    "@jridgewell/trace-mapping": "catalog:",
+    "@masseater.dev/cloudflare-account": "workspace:*",
+    "@masseater.dev/plover": "workspace:*",
     "@r_masseater/node-repo": "catalog:",
-    "effect": "catalog:stack"
+    "effect": "catalog:stack",
+    "vite-plus": "catalog:stack"
   },
   "devDependencies": {
     "@r_masseater/workers-otel": "catalog:",
     "@tanstack/oracles": "catalog:",
     "@types/node": "catalog:",
-    "fast-check": "catalog:",
-    "vite-plus": "catalog:stack"
+    "fast-check": "catalog:"
   }
 }

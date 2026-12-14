@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@0e823de602f6ec3915a7264ad0cb7e3a7855c6c4
+      - uses: masseater/ecosystems/.github/shared-actions/setup@389b3e7664ccc3c6054ac74297efb111ac0b10d0
         with:
           cache: "true"
           save: "false"
@@ -56,7 +56,7 @@ jobs:
           rust-cache: "false"
           sccache: "true"
           telemetry: "true"
-      - uses: masseater/ecosystems/.github/shared-actions/verify@0e823de602f6ec3915a7264ad0cb7e3a7855c6c4
+      - uses: masseater/ecosystems/.github/shared-actions/verify@389b3e7664ccc3c6054ac74297efb111ac0b10d0
         timeout-minutes: 30
         with:
           full-history: "true"
@@ -66,7 +66,7 @@ jobs:
           share: ${{ strategy.job-index == 0 }}
           task: ci
       - if: always()
-        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@0e823de602f6ec3915a7264ad0cb7e3a7855c6c4
+        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@389b3e7664ccc3c6054ac74297efb111ac0b10d0
         with:
           suffix: -${{ matrix.shard }}
       - if: failure()
@@ -84,7 +84,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     steps:
-      - uses: masseater/ecosystems/.github/shared-actions/verify-shards@0e823de602f6ec3915a7264ad0cb7e3a7855c6c4
+      - uses: masseater/ecosystems/.github/shared-actions/verify-shards@389b3e7664ccc3c6054ac74297efb111ac0b10d0
         with:
           result: ${{ needs.shard.result }}
 
@@ -108,6 +108,7 @@ jobs:
       FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
       TAKUMI_GUARD_TOKEN: ${{ secrets.TAKUMI_GUARD_TOKEN }}
       OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+      PLOVER_PROBE_SECRET: ${{ secrets.PLOVER_PROBE_SECRET }}
 
   release:
     needs: verify
@@ -142,7 +143,7 @@ jobs:
           persist-credentials: false
           repository: masseater/skills
           path: .skills-checkout
-      - uses: masseater/ecosystems/.github/shared-actions/setup@0e823de602f6ec3915a7264ad0cb7e3a7855c6c4
+      - uses: masseater/ecosystems/.github/shared-actions/setup@389b3e7664ccc3c6054ac74297efb111ac0b10d0
         with:
           cache: "true"
           save: "false"
@@ -169,4 +170,4 @@ jobs:
     permissions:
       actions: read
       contents: read
-    uses: masseater/ecosystems/.github/workflows/finished.yml@0e823de602f6ec3915a7264ad0cb7e3a7855c6c4
+    uses: masseater/ecosystems/.github/workflows/finished.yml@389b3e7664ccc3c6054ac74297efb111ac0b10d0

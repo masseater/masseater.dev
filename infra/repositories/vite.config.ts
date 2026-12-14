@@ -24,10 +24,6 @@ export default defineConfig({
       "delete-workers": { command: "node bin/delete-workers.ts", cache: false },
       "delete-access-policies": { command: "node bin/delete-access-policies.ts", cache: false },
       "verify-gateway-cap": { command: "node bin/verify-gateway-cap.ts", cache: false },
-      "verify-issues-detection": {
-        command: "node bin/verify-issues-detection.ts",
-        cache: false,
-      },
       "delete-secrets": { command: "node bin/delete-secrets.ts", cache: false },
       "secret-keys": { command: "node bin/secret-keys.ts", cache: false },
       "put-secret": { command: "node bin/put-secret.ts", cache: false },

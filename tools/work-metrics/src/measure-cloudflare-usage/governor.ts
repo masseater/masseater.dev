@@ -1,4 +1,4 @@
-import { Array as Arr, Option, String as Str, pipe } from "effect";
+import { Array as Arr, Number as Num, Option, Predicate, String as Str, pipe } from "effect";
 
 import { BYTES_PER_GB, byBytesThenName } from "./observability-usage.ts";
 import type { ObservabilityBucket, ObservabilityUsageReport } from "./observability-usage.ts";
@@ -6,6 +6,15 @@ import type { WorkerInventoryItem, WorkerObservabilityRaw } from "./worker-inven
 
 /** @hime5 work-metrics.governor.default-daily-limit-gb */
 export const DEFAULT_DAILY_LIMIT_GB = 1.2;
+
+/** @hime5 work-metrics.governor.default-website-daily-limit-gb */
+export const DEFAULT_WEBSITE_DAILY_LIMIT_GB = 0.41;
+
+/** @hime5 work-metrics.governor.website-tag */
+export const WEBSITE_TAG = "plover-website";
+
+/** @hime5 work-metrics.governor.half */
+const HALF = 2;
 
 /** @hime5 work-metrics.governor.default-demoted-sample-rate */
 export const DEFAULT_DEMOTED_SAMPLE_RATE = 0.01;
@@ -32,10 +41,18 @@ export type PlannedDemotion = Readonly<{
   afterRate: number;
 }>;
 
+/** @hime5 work-metrics.governor.demotion-record */
+export type DemotionRecord = Readonly<{
+  rate: number;
+  logsRate?: number | undefined;
+  tracesRate?: number | undefined;
+}>;
+
 /** @hime5 work-metrics.governor.plan-input */
 export type PlanDemotionsInput = Readonly<{
   usage24h: ObservabilityUsageReport;
   workers: readonly WorkerInventoryItem[];
+  records?: ReadonlyMap<string, DemotionRecord>;
   dailyLimitGb?: number;
   targetSampleRate?: number;
 }>;
@@ -49,6 +66,7 @@ export type DemotionPlan = Readonly<{
   projectedBytes24h: number;
   projectedGb24h: number;
   demotions: readonly PlannedDemotion[];
+  cleared: readonly string[];
 }>;
 
 /** @hime5 work-metrics.governor.settings-patch */
@@ -95,16 +113,52 @@ const rateExceedsTarget = (rate: Option.Option<number>, target: number): boolean
     onSome: (value) => value > target,
   });
 
+export const projectBytes = (bytes: number, fromRate: number, toRate: number): number => {
+  if (fromRate <= ZERO) {
+    return ZERO;
+  }
+  return bytes * (toRate / fromRate);
+};
+
 const computeSavedBytes = (
   serviceBytes: number,
   maxCurrentRate: number,
   targetSampleRate: number,
-): number => {
-  if (maxCurrentRate <= ZERO) {
-    return ZERO;
+): number =>
+  Math.max(ZERO, serviceBytes - projectBytes(serviceBytes, maxCurrentRate, targetSampleRate));
+
+export const configuredRateOf = (record: DemotionRecord): number =>
+  pipe(
+    [record.logsRate, record.tracesRate],
+    Arr.filter(Predicate.isNumber),
+    Arr.match({ onEmpty: () => FULL_SAMPLE_RATE, onNonEmpty: Arr.max(Num.Order) }),
+  );
+
+const restoredBytes =
+  (records: ReadonlyMap<string, DemotionRecord>) =>
+  (service: ObservabilityBucket): number =>
+    pipe(
+      Option.fromNullishOr(records.get(service.name)),
+      Option.match({
+        onNone: () => service.bytes,
+        onSome: (record) => projectBytes(service.bytes, record.rate, configuredRateOf(record)),
+      }),
+    );
+
+const clearedRecords = ({
+  usage24h,
+  records,
+  limitBytes,
+}: Readonly<{
+  usage24h: ObservabilityUsageReport;
+  records: ReadonlyMap<string, DemotionRecord>;
+  limitBytes: number;
+}>): readonly string[] => {
+  const restored = pipe(usage24h.byService, Arr.map(restoredBytes(records)), Num.sumAll);
+  if (restored < limitBytes / HALF) {
+    return Arr.sort([...records.keys()], Str.Order);
   }
-  const projectedServiceBytes = serviceBytes * (targetSampleRate / maxCurrentRate);
-  return Math.max(ZERO, serviceBytes - projectedServiceBytes);
+  return [];
 };
 
 /** @hime5 work-metrics.governor.plan-step */
@@ -186,9 +240,13 @@ const selectDemotions = ({
   return state;
 };
 
+/** @hime5 work-metrics.governor.no-records */
+const NO_RECORDS: ReadonlyMap<string, DemotionRecord> = new Map();
+
 export const planDemotions = ({
   usage24h,
   workers,
+  records = NO_RECORDS,
   dailyLimitGb = DEFAULT_DAILY_LIMIT_GB,
   targetSampleRate = DEFAULT_DEMOTED_SAMPLE_RATE,
 }: PlanDemotionsInput): DemotionPlan => {
@@ -204,6 +262,7 @@ export const planDemotions = ({
       projectedBytes24h: totalBytes24h,
       projectedGb24h: totalGb24h,
       demotions: [],
+      cleared: clearedRecords({ usage24h, records, limitBytes }),
     };
   }
   const finalState = selectDemotions({ usage24h, workers, limitBytes, targetSampleRate });
@@ -215,8 +274,18 @@ export const planDemotions = ({
     projectedBytes24h: finalState.projectedBytes,
     projectedGb24h: finalState.projectedBytes / BYTES_PER_GB,
     demotions: finalState.demotions,
+    cleared: [],
   };
 };
+
+export const isWebsite = (worker: Readonly<{ tags: readonly string[] }>): boolean =>
+  Arr.contains(worker.tags, WEBSITE_TAG);
+
+export const recordOf = (demotion: PlannedDemotion): DemotionRecord => ({
+  rate: demotion.afterRate,
+  logsRate: Option.getOrUndefined(demotion.beforeLogsRate),
+  tracesRate: Option.getOrUndefined(demotion.beforeTracesRate),
+});
 
 export const buildSettingsPatch = (
   currentObservability: Option.Option<WorkerObservabilityRaw>,

@@ -15,7 +15,16 @@ import { serviceNameOf } from "./sources.ts";
 /** @hime5 plover.vite-plugins.plover-options */
 export interface PloverOptions {
   readonly cloudflare?: CloudflareVitePluginOptions;
+  /**
+   * The share, from 0 to 1, of the browser logs below Warn and of the spans
+   * without an error that each page sends. Warn and above are always sent.
+   * Defaults to 1.
+   */
+  readonly browserSampleRate?: number;
 }
+
+/** @hime5 plover.vite-plugins.all-sampled */
+const ALL_SAMPLED = 1;
 
 /** @hime5 plover.vite-plugins.alchemy-injected */
 const ALCHEMY_INJECTED = "ALCHEMY_CLOUDFLARE_VITE_INJECTED";
@@ -94,7 +103,7 @@ export const plugin = (options: PloverOptions = {}): Promise<Plugin[]> =>
       const styles = yield* exists(root, STYLES);
       const found = yield* flattened([
         ...styled(styles),
-        plover(),
+        plover(options.browserSampleRate ?? ALL_SAMPLED),
         clientGuard(),
         shownOnly(),
         ...workerPlugins(options, alchemy, name),

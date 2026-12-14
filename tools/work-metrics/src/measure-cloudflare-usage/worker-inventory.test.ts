@@ -91,10 +91,11 @@ const rateOrUndefined = (choice: RateChoice): number | undefined =>
 
 const toRecord = (spec: WorkerSpec): WorkerSettingsRecord => {
   if (!spec.hasObservability) {
-    return { scriptName: spec.scriptName, observability: Option.none() };
+    return { scriptName: spec.scriptName, tags: [], observability: Option.none() };
   }
   return {
     scriptName: spec.scriptName,
+    tags: [],
     observability: Option.some({
       enabled: boolOrUndefined(spec.rootEnabled),
       head_sampling_rate: rateOrUndefined(spec.rootRate),

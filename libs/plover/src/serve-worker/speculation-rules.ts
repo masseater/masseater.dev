@@ -4,7 +4,7 @@ import { HttpRouter, HttpServerResponse } from "effect/http";
 import { speculationRulesPath } from "#/config/index.ts";
 import { base } from "#/remotes/index.ts";
 
-import { anyPublished } from "./page-security.ts";
+import { anyPublished, pageSecurityFor } from "./page-security.ts";
 import type { Declared } from "./page-security.ts";
 
 /** @hime5 plover.speculation-rules.rules */
@@ -26,3 +26,14 @@ export const speculationRulesFor = (
       ),
     onFalse: () => Layer.empty,
   });
+
+/**
+ * The security headers of the pages and, when any page is published, its
+ * speculation rules.
+ *
+ * @internal
+ */
+export const pageRulesFor = (
+  apps: readonly Declared[],
+): Layer.Layer<never, never, HttpRouter.HttpRouter> =>
+  Layer.mergeAll(pageSecurityFor(apps), speculationRulesFor(apps));

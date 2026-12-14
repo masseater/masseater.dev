@@ -34,7 +34,11 @@ const appConfig: UserConfig = {
     },
   },
   test: { isolate: false, include: ["src/**/*.test.{ts,tsx}"] },
-  plugins: [lapse(), catalogData(fileURLToPath(new URL("./data", import.meta.url))), plover()],
+  plugins: [
+    lapse(),
+    catalogData(fileURLToPath(new URL("./data", import.meta.url))),
+    plover({ browserSampleRate: 0.1 }),
+  ],
 };
 
 export default defineConfig(appConfig);
