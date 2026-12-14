@@ -1,3 +1,4 @@
+import { Fullscreen } from "@masseater.dev/plover/ui";
 import { Option, Predicate, Schema } from "effect";
 import { Command, Component, Router } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -89,7 +90,7 @@ const MosaicPageNoDeps = Html.component({
   },
   view: (html, model) => {
     const heading = MosaicHeading(html, html.props.route.params.slug);
-    return html.main.class("bg-background fixed inset-0 overflow-hidden").children(
+    return Fullscreen(html.main).children(
       heading,
       mosaicBody({ html, model, queries: html.queries }),
       MosaicCredit({

@@ -32,7 +32,11 @@ const attributesOf = (
 /** @stability experimental */
 export const Icon = <Msg>(
   html: Html.H<Msg>,
-  options: Readonly<{ node: IconNode; size?: "sm" | "md" | "lg"; directional?: boolean }>,
+  options: Readonly<{
+    node: IconNode;
+    size?: "sm" | "md" | "lg" | undefined;
+    directional?: boolean | undefined;
+  }>,
 ): SvgIconElement<Msg> => {
   const { node } = options;
   return html.svg

@@ -110,7 +110,9 @@ export { Float, List, Prose, Scroller, Sticky, Visible } from "./content.ts";
 export type { Breakpoint, ListMarker } from "./content.ts";
 export { Mark, Plot, PlotArea, PlotNote } from "./plot.ts";
 export { Highlight, Indent, Pulse, Rows, TextOverlay } from "./marks.ts";
-export type { IndentLevel, RowTrack } from "./marks.ts";
+export type { IndentLevel, PulseStep, RowTrack } from "./marks.ts";
+export { Frame, Fullscreen, Overlay, Pannable } from "./overlay.ts";
+export type { FrameRatio, OverlayPlace } from "./overlay.ts";
 export type { PlotCorner, PlotInset } from "./plot.ts";
 /** @stability experimental */
 export { Morph, Stage, WavyLink } from "./stage.ts";

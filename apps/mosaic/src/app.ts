@@ -7,6 +7,7 @@ import { CreditsPage } from "#/credits/index.ts";
 import { GalleryPage } from "#/gallery/index.ts";
 import { MosaicPage } from "#/mosaic-page/index.ts";
 import { NotFoundPage } from "#/not-found/index.ts";
+import { theme } from "#/theme.ts";
 
 import { creditsHead, galleryHead, mosaicPageHead, notFoundHead } from "./head.ts";
 import { MosaicShell } from "./shell.ts";
@@ -37,6 +38,7 @@ export const app = pages(AppRoute, {
   },
   notFound: { head: notFoundHead, view: NotFoundPage },
   i18n: messages,
+  theme,
   ...pathSitePages({ basePath: BASE_PATH, name: messages.text("galleryTitle"), indexed: false }),
   prerender: PRERENDERED,
 });

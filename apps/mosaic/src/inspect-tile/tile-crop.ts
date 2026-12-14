@@ -1,5 +1,6 @@
-import { untilUnmount } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { untilUnmount } from "@masseater.dev/plover";
+import { Frame } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Effect, Option, Schema } from "effect";
 import { Mount } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -43,8 +44,7 @@ export const TileCrop = <Msg>({
   html,
   crop,
 }: Readonly<{ html: Html.H<Msg>; crop: Crop }>): HtmlElement<Msg, "canvas"> =>
-  html.canvas
+  Frame(html.canvas)
     .key(crop.url)
     .attrs({ width: String(crop.width), height: String(crop.height) })
-    .class("bg-muted aspect-video w-full rounded-md")
     .onMount(DrawCrop(crop));

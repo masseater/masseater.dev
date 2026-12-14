@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Overlay, Pulse, Text, VisuallyHidden } from "@masseater.dev/plover/ui";
+import type { HtmlElement, PulseStep } from "@masseater.dev/plover/ui";
 import { Array, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -25,17 +26,14 @@ const DIM = "0.15";
 /** @hime5 mosaic.mosaic-loading.view-box */
 const VIEW_BOX = `0 0 ${SIDE * (WIDTH + GAP) - GAP} ${SIDE * (HEIGHT + GAP) - GAP}`;
 
-/** @hime5 mosaic.mosaic-loading.still */
-const STILL = "";
-
 /** @hime5 mosaic.mosaic-loading.pulses */
-const PULSES = [
-  "animate-cell-pulse-0 motion-reduce:animate-cell-pulse-slow-0",
-  "animate-cell-pulse-1 motion-reduce:animate-cell-pulse-slow-1",
-  "animate-cell-pulse-2 motion-reduce:animate-cell-pulse-slow-2",
-  "animate-cell-pulse-3 motion-reduce:animate-cell-pulse-slow-3",
-  "animate-cell-pulse-4 motion-reduce:animate-cell-pulse-slow-4",
-] as const;
+const PULSES: readonly PulseStep[] = [0, 1, 2, 3, 4];
+
+/** @hime5 mosaic.mosaic-loading.last */
+const LAST: PulseStep = 4;
+
+/** @hime5 mosaic.mosaic-loading.size */
+const SIZE = "80";
 
 /** @hime5 mosaic.mosaic-loading.cells */
 const cells = Array.makeBy(SIDE * SIDE, (index) => ({
@@ -45,10 +43,10 @@ const cells = Array.makeBy(SIDE * SIDE, (index) => ({
   step: (index % SIDE) + Math.floor(index / SIDE),
 }));
 
-const pulseOf = (step: number): string =>
+const pulseOf = (step: number): PulseStep =>
   pipe(
     Array.get(PULSES, step),
-    Option.getOrElse(() => STILL),
+    Option.getOrElse(() => LAST),
   );
 
 const LoadingCell = <Msg>({
@@ -60,9 +58,8 @@ const LoadingCell = <Msg>({
   SVGRectElement,
   "rect"
 > =>
-  html.rect
+  Pulse(html.rect, { step: pulseOf(cell.step) })
     .key(String(cell.index))
-    .class(pulseOf(cell.step))
     .attrs({
       x: String(cell.left),
       y: String(cell.top),
@@ -79,22 +76,16 @@ export const MosaicLoading = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =
     cells,
     Array.map((cell) => LoadingCell({ html, cell })),
   );
-  return html.div
-    .class("absolute inset-0 grid place-items-center")
-    .children(
-      html.progress.class("sr-only").attr("aria-label", messages.text("loading")),
-      html.svg
-        .class("text-primary w-20")
-        .attrs({ viewBox: VIEW_BOX, "aria-hidden": "true" })
-        .children(rects),
-    );
+  return Overlay(html.div, { at: "fill" }).children(
+    Text(html.div, { tone: "primary" }).children(
+      VisuallyHidden(html.p).attr("role", "status").children(messages.text("loading")),
+      html.svg.attrs({ viewBox: VIEW_BOX, width: SIZE, "aria-hidden": "true" }).children(rects),
+    ),
+  );
 };
 
 /** @stability experimental */
 export const MosaicFailed = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "p"> =>
-  html.p
+  Pulse(Text(Overlay(html.p, { at: "fill" }), { size: "sm", quiet: true }))
     .attr("role", "alert")
-    .class(
-      "text-muted-foreground absolute inset-0 grid place-items-center text-sm motion-safe:animate-pulse",
-    )
     .children(messages.text("failed"));

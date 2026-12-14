@@ -1,6 +1,6 @@
-import { RouteLink } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { shownList, verbatim } from "@masseater.dev/plover";
+import { Heading, Link, List, Page, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { CHARACTERS } from "@thumb-mosaic/mosaic";
 import { Array, Layer, Option, Schema, pipe } from "effect";
 import { FetchHttpClient } from "effect/http";
@@ -62,17 +62,14 @@ const CreditsPageNoDeps = Html.component({
       empty: () => [],
       ready: (tiles) => [CreditsList({ html, tiles })],
     });
-    return html.main.class("mx-auto flex max-w-3xl flex-col gap-4 p-6 text-sm sm:p-8").children(
-      RouteLink({
-        html,
-        routes: AppRoute,
-        route: AppRoute.Mosaic({ params, search: { seed: search.seed } }),
-      })
-        .class("self-start underline underline-offset-2")
-        .children(messages.text("backToMosaic")),
-      html.h1.class("text-2xl font-bold").children(messages.text("credits")),
-      html.ul
-        .class("text-muted-foreground flex flex-col gap-1")
+    return Text(Page(html.main, { width: "md", gap: "md", padding: "lg" }), {
+      size: "sm",
+    }).children(
+      Link(html, {
+        href: AppRoute.print(AppRoute.Mosaic({ params, search: { seed: search.seed } })),
+      }).children(messages.text("backToMosaic")),
+      Heading(html, { level: 1 }).children(messages.text("credits")),
+      Text(List(html.ul, { gap: "xs" }), { quiet: true })
         .attrs({ role: "list" })
         .children(sourceItems({ html, slug: params.slug })),
       list,

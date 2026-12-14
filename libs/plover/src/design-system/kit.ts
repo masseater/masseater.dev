@@ -62,6 +62,7 @@ import type {
 
 import type { RegisteredTone } from "#/model/index.ts";
 
+import { flagged } from "./attributed.ts";
 import { kitComponent, kitElement } from "./slots.ts";
 import type { ButtonSize, ButtonVariant } from "./text.ts";
 
@@ -86,6 +87,7 @@ export const Button = <Msg>(
     variant?: ButtonVariant | undefined;
     size?: ButtonSize | undefined;
     tone?: RegisteredTone | undefined;
+    wide?: boolean | undefined;
   }> = {},
 ): KitButtonElement<Msg> =>
   KitButton(html, { props: options.props, onPress: options.onPress }).attrs({
@@ -93,6 +95,7 @@ export const Button = <Msg>(
     "data-variant": options.variant,
     "data-size": options.size,
     "data-tone": options.tone,
+    "data-wide": flagged(options.wide),
   });
 
 /** @stability experimental */

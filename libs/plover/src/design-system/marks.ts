@@ -39,8 +39,17 @@ export const Highlight = <Out>(
     "data-highlight-dashed": flagged(options.dashed),
   });
 
+/**
+ * @hime5 plover.design-system.pulse-step
+ * @stability experimental
+ */
+export type PulseStep = 0 | 1 | 2 | 3 | 4;
+
 /** @stability experimental */
-export const Pulse = <Out>(element: Attributed<Out>): Out => element.attrs({ "data-pulse": "" });
+export const Pulse = <Out>(
+  element: Attributed<Out>,
+  options: Readonly<{ step?: PulseStep | undefined }> = {},
+): Out => element.attrs({ "data-pulse": String(options.step ?? 0) });
 
 /** @stability experimental */
 export const Indent = <Out>(element: Attributed<Out>, level: IndentLevel): Out =>

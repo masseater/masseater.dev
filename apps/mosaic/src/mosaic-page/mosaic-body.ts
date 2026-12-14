@@ -1,4 +1,5 @@
 import { shown, verbatim } from "@masseater.dev/plover";
+import { Heading } from "@masseater.dev/plover/ui";
 import { Layer, Option } from "effect";
 import { FetchHttpClient } from "effect/http";
 import type { Component, View } from "effect/ui";
@@ -80,4 +81,4 @@ export const mosaicBody = ({
 
 /** @stability experimental */
 export const MosaicHeading = <Msg>(html: Html.H<Msg>, slug: string): View.Content<Msg> =>
-  html.h1.class("sr-only").children(verbatim(mosaicTitle(slug)));
+  Heading(html, { level: 1, hidden: true }).children(verbatim(mosaicTitle(slug)));

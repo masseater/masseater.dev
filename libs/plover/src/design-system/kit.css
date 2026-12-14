@@ -1601,7 +1601,22 @@ text[data-text] {
 }
 @media (prefers-reduced-motion: no-preference) {
   [data-pulse] {
-    animation: plover-pulse 2s ease-in-out infinite;
+    animation: plover-pulse 1.2s ease-in-out infinite;
+  }
+  [data-pulse="1"] {
+    animation-delay: 0.12s;
+  }
+  [data-pulse="2"] {
+    animation-delay: 0.24s;
+  }
+  [data-pulse="3"] {
+    animation-delay: 0.36s;
+  }
+  [data-pulse="4"] {
+    animation-delay: 0.48s;
+  }
+  [data-overlay-at] {
+    animation: plover-reveal 0.7s ease-out both;
   }
 }
 @keyframes plover-pulse {
@@ -1691,4 +1706,87 @@ pre[data-slot="code"] {
 [data-slot="cluster"] > [data-text-truncate] {
   flex: 1 1 0;
   min-inline-size: 0;
+}
+
+[data-slot="button"][data-wide] {
+  inline-size: 100%;
+  justify-content: flex-start;
+  text-align: start;
+}
+
+[data-slot="fullscreen"] {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ds-bg);
+}
+[data-overlay-at] {
+  position: absolute;
+  z-index: 1;
+  max-inline-size: calc(100% - 2 * var(--ds-space-md));
+}
+[data-overlay-at="fill"] {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  max-inline-size: none;
+}
+[data-overlay-at^="top"] {
+  inset-block-start: var(--ds-space-md);
+}
+[data-overlay-at^="bottom"] {
+  inset-block-end: var(--ds-space-md);
+}
+[data-overlay-at$="-start"] {
+  inset-inline-start: var(--ds-space-md);
+}
+[data-overlay-at$="-end"] {
+  inset-inline-end: var(--ds-space-md);
+}
+[data-overlay-at="top"],
+[data-overlay-at="bottom"] {
+  inset-inline: var(--ds-space-md);
+  max-inline-size: none;
+}
+[data-overlay-width="xs"] {
+  inline-size: 12rem;
+}
+[data-overlay-width="sm"] {
+  inline-size: 18rem;
+}
+[data-overlay-width="md"] {
+  inline-size: 24rem;
+}
+[data-overlay-width="lg"] {
+  inline-size: 30rem;
+}
+[data-overlay-width="xl"] {
+  inline-size: 40rem;
+}
+[data-slot="pannable"] {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+[data-slot="pannable"]:active {
+  cursor: grabbing;
+}
+[data-slot="frame"] {
+  display: block;
+  inline-size: 100%;
+  border-radius: var(--ds-radius);
+  background: var(--ds-muted);
+  object-fit: cover;
+}
+[data-slot="frame"][data-ratio="video"] {
+  aspect-ratio: 16 / 9;
+}
+[data-slot="frame"][data-ratio="square"] {
+  aspect-ratio: 1;
+}
+[data-slot="frame"][data-ratio="wide"] {
+  aspect-ratio: 21 / 9;
 }

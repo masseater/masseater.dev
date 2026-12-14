@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { List } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Tile } from "@thumb-mosaic/mosaic";
 import { Array, Order, pipe } from "effect";
 import type { Html } from "effect/ui/html";
@@ -34,8 +35,7 @@ export const CreditsList = <Msg>({
   html,
   tiles,
 }: Readonly<{ html: Html.H<Msg>; tiles: readonly Entry[] }>): HtmlElement<Msg, "ol"> =>
-  html.ol
-    .class("flex flex-col divide-y")
+  List(html.ol, { divided: true, gap: "sm" })
     .attrs({ role: "list" })
     .children(
       pipe(

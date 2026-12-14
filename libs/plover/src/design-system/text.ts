@@ -98,12 +98,18 @@ export type ButtonSize = "sm" | "md" | "lg" | "icon";
 /** @stability experimental */
 export const ButtonLink = <Msg>(
   html: Html.H<Msg>,
-  options: Readonly<{ href: string; variant?: ButtonVariant; size?: ButtonSize }>,
+  options: Readonly<{
+    href: string;
+    variant?: ButtonVariant;
+    size?: ButtonSize;
+    wide?: boolean | undefined;
+  }>,
 ): HtmlElement<Msg, "a"> =>
   styled(html.a, "button", {
     href: options.href,
     "data-variant": options.variant,
     "data-size": options.size,
+    "data-wide": flagged(options.wide),
   });
 
 const loadingOf = (priority: "high" | "lazy" | undefined): "eager" | "lazy" => {

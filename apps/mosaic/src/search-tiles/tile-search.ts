@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Button, Input, List, Scroller, Stack, Surface, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -28,14 +29,12 @@ const HitItem = <Msg>({
   return html.li
     .key(String(hit.tile))
     .children(
-      html.button
-        .attr("type", "button")
-        .class("hover:bg-accent flex w-full flex-col px-3 py-2 text-start")
-        .on("click", onChoose(hit.tile))
-        .children(
+      Button(html, { variant: "ghost", wide: true, onPress: onChoose(hit.tile) }).children(
+        Stack(html.span, { gap: "none" }).children(
           html.span.children(name),
-          html.span.class("text-muted-foreground text-xs").children(artist),
+          Text(html.span, { size: "xs", quiet: true }).children(artist),
         ),
+      ),
     );
 };
 
@@ -47,7 +46,7 @@ const hitItems = <Msg>({
 }: ResultsInput<Msg>): readonly HtmlElement<Msg, "li">[] => {
   const hits = searchTiles({ tiles, query });
   if (Array.isReadonlyArrayEmpty(hits)) {
-    return [html.li.class("text-muted-foreground px-3 py-2").children(messages.text("nothing"))];
+    return [Text(html.li, { quiet: true }).children(messages.text("nothing"))];
   }
   return pipe(
     hits,
@@ -55,17 +54,14 @@ const hitItems = <Msg>({
   );
 };
 
-const resultsOf = <Msg>(input: ResultsInput<Msg>): readonly HtmlElement<Msg, "ul">[] => {
+const resultsOf = <Msg>(input: ResultsInput<Msg>): readonly HtmlElement<Msg, "div">[] => {
   if (!hasQuery(input.query)) {
     return [];
   }
   return [
-    input.html.ul
-      .class(
-        "bg-background/95 absolute inset-x-0 top-10 flex flex-col rounded-md border py-1 text-sm shadow-lg backdrop-blur",
-      )
-      .attr("role", "list")
-      .children(hitItems(input)),
+    Text(Scroller(Surface(input.html.div, { padding: "xs" }), { maxHeight: "md" }), {
+      size: "sm",
+    }).children(List(input.html.ul, { gap: "none" }).children(hitItems(input))),
   ];
 };
 
@@ -83,15 +79,11 @@ export const TileSearch = <Msg>({
   onSearch: (query: string) => Msg;
   onChoose: (tile: number) => Msg;
 }>): HtmlElement<Msg, "div"> =>
-  html.div.class("relative min-w-0 flex-1 sm:w-72 sm:flex-none").children(
-    html.input
-      .attrs({
-        type: "search",
-        placeholder: messages.text("searchPlaceholder"),
-        "aria-label": messages.text("searchPlaceholder"),
-      })
-      .class("bg-background/90 h-9 w-full rounded-md border px-3 text-sm backdrop-blur")
-      .value(query)
-      .on("input", ({ value }) => onSearch(value)),
+  Stack(html.div, { gap: "xs" }).children(
+    Input(html, { props: { value: query }, onUpdate: ({ value }) => onSearch(value) }).attrs({
+      type: "search",
+      placeholder: messages.text("searchPlaceholder"),
+      "aria-label": messages.text("searchPlaceholder"),
+    }),
     resultsOf({ html, tiles, query, onChoose }),
   );
