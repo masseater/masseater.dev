@@ -20,6 +20,9 @@ const FUNCTIONS: readonly string[] = [
 /** @hime5 cloudflare-logs.issues.statement.statement-suffixes */
 const STATEMENT_SUFFIXES: readonly string[] = ["Statement", "Declaration"];
 
+/** @hime5 cloudflare-logs.issues.statement.block */
+const BLOCK = "BlockStatement";
+
 /** @hime5 cloudflare-logs.issues.statement.first */
 const FIRST = 1;
 
@@ -78,6 +81,7 @@ const pathTo = (node: AstNode, offset: number): readonly AstNode[] => [
 const isFunction = (node: AstNode): boolean => Arr.contains(FUNCTIONS, node.type);
 
 const isStatement = (node: AstNode): boolean =>
+  node.type !== BLOCK &&
   pipe(
     STATEMENT_SUFFIXES,
     Arr.some((suffix: string) => Str.endsWith(suffix)(node.type)),
@@ -133,7 +137,7 @@ const startIn = (path: readonly AstNode[]): Option.Option<number> => {
       const inside = Arr.drop(path, index + FIRST);
       return pipe(
         inside,
-        Arr.findLast(isStatement),
+        Arr.findFirst(isStatement),
         Option.map((node) => node.start),
         Option.orElse(() => Option.flatMap(Arr.get(path, index), bodyStart)),
         Option.orElse(() => Option.map(Arr.get(path, index), (node) => node.start)),
@@ -143,11 +147,12 @@ const startIn = (path: readonly AstNode[]): Option.Option<number> => {
 };
 
 /**
- * The first line of the innermost statement around a place of a source
+ * The first line of the outermost statement around a place of a source
  * file, inside the innermost function around it: the start of the body of
  * an arrow function whose body is an expression, or the statement of the
  * module outside any function. Two engines that point at different columns
- * of one statement give the same line.
+ * of one statement give the same line, also when a minifier folded an `if`
+ * into a conditional expression and one engine points at its condition.
  *
  * @internal
  */
