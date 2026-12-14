@@ -1,8 +1,9 @@
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { Effect, Exit, FileSystem, Path, Schema, String as Str } from "effect";
+import type { PlatformError } from "effect";
 import { expect, it } from "vite-plus/test";
 
-import { readJson, writeJson } from "./files.ts";
+import { writeJson } from "./files.ts";
 
 /** @hime5 nimado-collect.files.test.names */
 const Names = Schema.Struct({ names: Schema.Array(Schema.String) });
@@ -21,6 +22,20 @@ const HALF = 2;
 
 /** @hime5 nimado-collect.files.test.file */
 const FILE = "names.json";
+
+const decodeNames = Schema.decodeEffect(Schema.fromJsonString(Names));
+
+const readNames = (
+  file: string,
+): Effect.Effect<
+  typeof Names.Type,
+  PlatformError.PlatformError | Schema.SchemaError,
+  FileSystem.FileSystem
+> =>
+  FileSystem.FileSystem.pipe(
+    Effect.flatMap((fileSystem) => fileSystem.readFileString(file)),
+    Effect.flatMap(decodeNames),
+  );
 
 const firstHalf = (text: string): string => {
   const end = Math.floor(text.length / HALF);
@@ -59,11 +74,11 @@ it("書き込みが途中で止まっても、前のファイルを壊さない"
           Effect.provideService(FileSystem.FileSystem, stoppingHalfway(fileSystem)),
           Effect.exit,
         );
-        const stored = yield* readJson({ codec: Names, file });
+        const stored = yield* readNames(file);
         return { failed: Exit.isFailure(exit), stored };
       }),
     ),
-  ).resolves.toMatchObject({ failed: true, stored: { value: BEFORE } }));
+  ).resolves.toMatchObject({ failed: true, stored: BEFORE }));
 
 it("無いフォルダを作って書き、前の値を置き換え、ほかのファイルを残さない", () =>
   expect(
@@ -75,9 +90,9 @@ it("無いフォルダを作って書き、前の値を置き換え、ほかの�
         const file = path.join(folder, FILE);
         yield* writeJson({ codec: Names, file, value: BEFORE });
         yield* writeJson({ codec: Names, file, value: AFTER });
-        const stored = yield* readJson({ codec: Names, file });
+        const stored = yield* readNames(file);
         const files = yield* fileSystem.readDirectory(folder);
         return { files, stored };
       }),
     ),
-  ).resolves.toMatchObject({ files: [FILE], stored: { value: AFTER } }));
+  ).resolves.toMatchObject({ files: [FILE], stored: AFTER }));

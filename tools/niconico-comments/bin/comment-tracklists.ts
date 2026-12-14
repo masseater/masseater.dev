@@ -1,3 +1,7 @@
-import { runCommentTracklists } from "#/comment-tracklists-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runCommentTracklists } = await import("#/comment-tracklists-command.ts");
 
 runCommentTracklists();

@@ -1,4 +1,8 @@
 #!/usr/bin/env node
-import { runMeasureZoom } from "#/measure-zoom-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runMeasureZoom } = await import("#/measure-zoom-command.ts");
 
 runMeasureZoom();

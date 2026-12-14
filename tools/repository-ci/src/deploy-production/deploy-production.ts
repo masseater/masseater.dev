@@ -6,7 +6,7 @@ import { Array as Arr, Config, Duration, Effect, Result, Schema, pipe } from "ef
 import { Stacks, deployed, record } from "#/deployment/index.ts";
 import { workspace } from "#/workspace/index.ts";
 
-import { snapshotAfter } from "./snapshot.ts";
+import { STACK_VARIABLE, hangDirectory, reportOptions, snapshotAfter } from "./snapshot.ts";
 
 type Stack = (typeof Stacks.Type)[number];
 
@@ -25,10 +25,13 @@ const SNAPSHOT_AFTER = Duration.minutes(SNAPSHOT_AFTER_MINUTES);
 const deploy = Effect.fn("deploy")(function* deploy(root: string, { name, filter }: Stack) {
   yield* Effect.annotateCurrentSpan({ stack: name });
   yield* Effect.forkScoped(snapshotAfter(name, SNAPSHOT_AFTER).pipe(Effect.ignore));
+  const inherited = yield* Config.String("NODE_OPTIONS").pipe(Config.withDefault(""));
+  const reports = yield* hangDirectory;
   yield* mustSucceed({
     command: "vp",
     args: ["run", "--log", "labeled", "--filter", filter, "deploy:production"],
     cwd: root,
+    env: { NODE_OPTIONS: reportOptions(inherited, reports), [STACK_VARIABLE]: name },
   });
   const deployment = deployed(name);
   yield* record(deployment);

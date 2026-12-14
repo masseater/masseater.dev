@@ -1,4 +1,8 @@
 #!/usr/bin/env node
-import { runDeleteWorkers } from "#/delete-workers-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runDeleteWorkers } = await import("#/delete-workers-command.ts");
 
 runDeleteWorkers();

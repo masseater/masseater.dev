@@ -22,9 +22,14 @@ const SdkPackage = Schema.fromJsonString(Schema.Struct({ version: Schema.String 
 /** @hime5 kikite.alchemy.run.agent-sdk-version */
 const agentSdkVersion = Effect.gen(function* agentSdkVersion() {
   const fs = yield* FileSystem.FileSystem;
-  const json = yield* fs.readFileString(
-    new URL("./package.json", import.meta.resolve("@anthropic-ai/claude-agent-sdk")).pathname,
+  const manifest = yield* Effect.fromOption(
+    Option.fromUndefinedOr(
+      process
+        .getBuiltinModule("node:module")
+        .findPackageJSON("@anthropic-ai/claude-agent-sdk", import.meta.url),
+    ),
   );
+  const json = yield* fs.readFileString(manifest);
   const { version } = yield* Schema.decodeEffect(SdkPackage)(json);
   return version;
 }).pipe(Effect.orDie);

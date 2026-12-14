@@ -1,6 +1,9 @@
 #!/usr/bin/env node
-import { runMain } from "@r_masseater/node-repo/node-main";
+import { enableCompileCache } from "node:module";
 
-import { findPersistRun } from "#/find-persist-run/index.ts";
+enableCompileCache();
+
+const { runMain } = await import("@r_masseater/node-repo/node-main");
+const { findPersistRun } = await import("#/find-persist-run/index.ts");
 
 runMain("find-persist-run")(findPersistRun);

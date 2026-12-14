@@ -1,3 +1,7 @@
-import { runCloudflareTokens } from "#/cloudflare-tokens-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runCloudflareTokens } = await import("#/cloudflare-tokens-command.ts");
 
 runCloudflareTokens();

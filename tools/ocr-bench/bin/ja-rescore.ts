@@ -1,6 +1,9 @@
-import { runMainWith } from "@r_masseater/node-repo/node-main";
+import { enableCompileCache } from "node:module";
 
-import { resultsLayer } from "#/bench/index.ts";
-import { writeReport } from "#/report-bench/index.ts";
+enableCompileCache();
+
+const { runMainWith } = await import("@r_masseater/node-repo/node-main");
+const { resultsLayer } = await import("#/bench/index.ts");
+const { writeReport } = await import("#/report-bench/index.ts");
 
 runMainWith({ serviceName: "ocr-bench-ja-rescore", services: resultsLayer })(writeReport);

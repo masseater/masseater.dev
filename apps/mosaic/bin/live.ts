@@ -1,4 +1,8 @@
 #!/usr/bin/env node
-import { runLive } from "#/live-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runLive } = await import("#/live-command.ts");
 
 runLive();

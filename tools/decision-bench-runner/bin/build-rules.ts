@@ -1,3 +1,7 @@
-import { runBuildRules } from "#/build-rules-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runBuildRules } = await import("#/build-rules-command.ts");
 
 runBuildRules();

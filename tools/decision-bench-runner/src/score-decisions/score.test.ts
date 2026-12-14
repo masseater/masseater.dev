@@ -160,6 +160,7 @@ describe("usage", () => {
 
     expect(result.p50Ms).toBe(FAST_MS);
     expect(result.p95Ms).toBe(FAST_MS);
+    expect(result.p95IntervalMs).toStrictEqual({ lower: FAST_MS, upper: FAST_MS });
     expect(result.costUsd).toBeCloseTo(ANSWERED_COST + ANSWERED_COST);
   });
 });

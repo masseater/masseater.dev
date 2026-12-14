@@ -32,6 +32,15 @@ const GZIP_SECOND = 139;
 /** @hime5 watashi-mcp.conversation-api.test.gzip */
 const GZIP = new Uint8Array([GZIP_FIRST, GZIP_SECOND]);
 
+/** @hime5 watashi-mcp.conversation-api.test.zstd-magic */
+const ZSTD_MAGIC = 4_247_762_216;
+
+/** @hime5 watashi-mcp.conversation-api.test.zstd */
+const ZSTD = new Uint8Array(new Uint32Array([ZSTD_MAGIC]).buffer);
+
+/** @hime5 watashi-mcp.conversation-api.test.first-zstd-object */
+const FIRST_ZSTD_OBJECT = "claude-code/session-1/main/000000000000-10.jsonl.zst";
+
 /** @hime5 watashi-mcp.conversation-api.test.ok */
 const OK = 200;
 
@@ -74,10 +83,10 @@ const offsetWith = (headers: HeadersInit): Effect.Effect<Reply> =>
 /** @hime5 watashi-mcp.conversation-api.test.offset */
 const offset = offsetWith(SIGNED);
 
-const chunk = (range: Readonly<{ start: number; end: number }>): Request =>
+const chunk = (range: Readonly<{ start: number; end: number }>, body = GZIP): Request =>
   new Request(
     `${ENDPOINT}?${FILE}&start=${range.start}&end=${range.end}&redactions=0&cwd=%2Fhome&source=claude-code-local&remoteSession=`,
-    { method: "PUT", headers: SIGNED, body: GZIP },
+    { method: "PUT", headers: SIGNED, body },
   );
 
 /** @hime5 watashi-mcp.conversation-api.test.first */
@@ -113,6 +122,18 @@ it.effect("Access を通った要求は受け、保存済みの末尾を返す",
 
       expect(stored).toStrictEqual({ status: OK, body: { committed: FIRST.end } });
       expect([...objects.keys()]).toStrictEqual([FIRST_OBJECT]);
+    }),
+  ),
+);
+
+it.effect("zstd の本文は .jsonl.zst として置く", () =>
+  provided(
+    Effect.gen(function* storesZstd() {
+      yield* reset;
+      const stored = yield* send(chunk(FIRST, ZSTD));
+
+      expect(stored).toStrictEqual({ status: OK, body: { committed: FIRST.end } });
+      expect([...objects.keys()]).toStrictEqual([FIRST_ZSTD_OBJECT]);
     }),
   ),
 );

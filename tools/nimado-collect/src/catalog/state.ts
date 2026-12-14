@@ -1,6 +1,7 @@
+import { inSqliteStore } from "@r_masseater/node-repo/sqlite-store";
+import type { StoreUse } from "@r_masseater/node-repo/sqlite-store";
 import { DateTime, Effect, Option, Path, String as Str, pipe } from "effect";
-
-import { readJson, writeJson } from "#/files.ts";
+import { KeyValueStore } from "effect/persistence";
 
 import { Catalog } from "./catalog.ts";
 import type { CatalogValue } from "./catalog.ts";
@@ -23,13 +24,16 @@ const FIRST_PAGE = 0;
 export const TODAY = 0;
 
 /** @hime5 nimado-collect.state.catalog-file */
-export const CATALOG_FILE = "catalog.json";
+export const CATALOG_FILE = "catalog.db";
 
 /** @hime5 nimado-collect.state.nico-file */
-export const NICO_FILE = "nico.json";
+export const NICO_FILE = "nico.db";
 
 /** @hime5 nimado-collect.state.youtube-file */
-export const YOUTUBE_FILE = "youtube.json";
+export const YOUTUBE_FILE = "youtube.db";
+
+/** @hime5 nimado-collect.state.key */
+const KEY = "state";
 
 export const jstDate = (offsetDays: number): Effect.Effect<string> =>
   DateTime.now.pipe(
@@ -43,6 +47,14 @@ export const jstDate = (offsetDays: number): Effect.Effect<string> =>
     ),
   );
 
+const inStore = Effect.fn("state.store")(function* inStoreOf<Value, Failure>(
+  { state, file }: Readonly<{ state: string; file: string }>,
+  use: StoreUse<Value, Failure>,
+) {
+  const path = yield* Path.Path;
+  return yield* inSqliteStore({ file: path.join(state, file) }, use);
+});
+
 const emptyCatalog = (since: string): CatalogValue => ({
   crawl: { next: Option.some(FIRST_PAGE), since },
   songs: [],
@@ -52,9 +64,10 @@ const emptyCatalog = (since: string): CatalogValue => ({
 export const loadCatalog = Effect.fn("state.catalog.load")(function* loadCatalogFrom(
   state: string,
 ) {
-  const path = yield* Path.Path;
   const now = yield* DateTime.now;
-  const stored = yield* readJson({ codec: Catalog, file: path.join(state, CATALOG_FILE) });
+  const stored = yield* inStore({ state, file: CATALOG_FILE }, (store) =>
+    KeyValueStore.toSchemaStore(store, Catalog).get(KEY),
+  );
   return Option.getOrElse(stored, () => now.pipe(DateTime.formatIso, emptyCatalog));
 });
 
@@ -63,8 +76,9 @@ export const saveCatalog = Effect.fn("state.catalog.save")(function* saveCatalog
   state,
   catalog,
 }: Readonly<{ state: string; catalog: CatalogValue }>) {
-  const path = yield* Path.Path;
-  yield* writeJson({ codec: Catalog, file: path.join(state, CATALOG_FILE), value: catalog });
+  yield* inStore({ state, file: CATALOG_FILE }, (store) =>
+    KeyValueStore.toSchemaStore(store, Catalog).set(KEY, catalog),
+  );
 });
 
 /** @internal */
@@ -72,8 +86,9 @@ export const loadViews = Effect.fn("state.views.load")(function* loadViewsFrom({
   state,
   file,
 }: Readonly<{ state: string; file: string }>) {
-  const path = yield* Path.Path;
-  const stored = yield* readJson({ codec: ViewState, file: path.join(state, file) });
+  const stored = yield* inStore({ state, file }, (store) =>
+    KeyValueStore.toSchemaStore(store, ViewState).get(KEY),
+  );
   return Option.getOrElse(stored, (): ViewStateValue => ({}));
 });
 
@@ -83,6 +98,7 @@ export const saveViews = Effect.fn("state.views.save")(function* saveViewsTo({
   file,
   value,
 }: Readonly<{ state: string; file: string; value: ViewStateValue }>) {
-  const path = yield* Path.Path;
-  yield* writeJson({ codec: ViewState, file: path.join(state, file), value });
+  yield* inStore({ state, file }, (store) =>
+    KeyValueStore.toSchemaStore(store, ViewState).set(KEY, value),
+  );
 });

@@ -1,4 +1,8 @@
 #!/usr/bin/env node
-import { runWriteSongbook } from "#/write-songbook-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runWriteSongbook } = await import("#/write-songbook-command.ts");
 
 runWriteSongbook();

@@ -1,4 +1,8 @@
 #!/usr/bin/env node
-import { runSecretKeys } from "#/secret-keys-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runSecretKeys } = await import("#/secret-keys-command.ts");
 
 runSecretKeys();

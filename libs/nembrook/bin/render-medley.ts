@@ -1,4 +1,8 @@
 #!/usr/bin/env node
-import { runRenderMedley } from "#/render-medley-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runRenderMedley } = await import("#/render-medley-command.ts");
 
 runRenderMedley();

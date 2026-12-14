@@ -1,4 +1,8 @@
 #!/usr/bin/env node
-import { runExportAllPck } from "#/export-all-pck-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runExportAllPck } = await import("#/export-all-pck-command.ts");
 
 runExportAllPck();

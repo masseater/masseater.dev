@@ -1,6 +1,9 @@
 #!/usr/bin/env node
-import { runMain } from "@r_masseater/node-repo/node-main";
+import { enableCompileCache } from "node:module";
 
-import { unpackPersist } from "#/archive-persist/index.ts";
+enableCompileCache();
+
+const { runMain } = await import("@r_masseater/node-repo/node-main");
+const { unpackPersist } = await import("#/archive-persist/index.ts");
 
 runMain("unpack-persist")(unpackPersist);

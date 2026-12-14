@@ -21,8 +21,11 @@ const anonymous = (path: string): Request => new Request(`${ORIGIN}${path}`);
 /** @hime5 telemetry-sink.routes.test.key */
 const KEY = "test-key";
 
-const keyed = (path: string, init: RequestInit = {}, key = KEY): Request =>
-  new Request(`${ORIGIN}${path}`, { ...init, headers: { authorization: `Bearer ${key}` } });
+const keyed = (path: string, init: RequestInit = {}, key = KEY): Request => {
+  const headers = new Headers(init.headers);
+  headers.set("authorization", `Bearer ${key}`);
+  return new Request(`${ORIGIN}${path}`, { ...init, headers });
+};
 
 /** @hime5 telemetry-sink.routes.test.memory-bucket */
 interface MemoryBucket extends Bucket {
@@ -135,10 +138,23 @@ describe("routed keeps", () => {
       expect(bucket.keys()).toStrictEqual([STORED]);
     }),
   );
+
+  it.effect("a zstd batch under the suffix of its encoding", () =>
+    Effect.gen(function* keepsZstdBatch() {
+      const bucket = memoryBucket();
+      const headers = { "content-encoding": "zstd" };
+      yield* served(
+        keyed("/v1/batches/session_1/3", { method: "PUT", body: BODY, headers }),
+        bucket,
+      );
+
+      expect(bucket.keys()).toStrictEqual(["batches/2026-12-02/session_1/3.json.zst"]);
+    }),
+  );
 });
 
-const unkeyed = (path: string, body: string): Request =>
-  new Request(`https://telemetry.masseater.dev${path}`, { method: "POST", body });
+const unkeyed = (path: string, body: string, headers: HeadersInit = {}): Request =>
+  new Request(`https://telemetry.masseater.dev${path}`, { method: "POST", body, headers });
 
 describe("routed keeps OTLP", () => {
   it.effect("refuses a flood of exports", () =>
@@ -167,6 +183,19 @@ describe("routed keeps OTLP", () => {
         "otlp/traces/2026-12-02/ID.jsonl",
         "otlp/logs/2026-12-02/ID.jsonl",
         "otlp/metrics/2026-12-02/ID.jsonl",
+      ]);
+    }),
+  );
+
+  it.effect("keeps a compressed export under the suffix of its encoding", () =>
+    Effect.gen(function* keepsCompressedOtlp() {
+      const bucket = memoryBucket();
+      yield* served(unkeyed("/v1/traces", SPANS, { "content-encoding": "zstd" }), bucket);
+      yield* served(unkeyed("/v1/logs", LOGS, { "content-encoding": "gzip" }), bucket);
+
+      expect(Arr.map(bucket.keys(), withoutId)).toStrictEqual([
+        "otlp/traces/2026-12-02/ID.jsonl.zst",
+        "otlp/logs/2026-12-02/ID.jsonl.gz",
       ]);
     }),
   );

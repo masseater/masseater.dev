@@ -4,6 +4,9 @@
   "private": true,
   "description": "Makes the video and pose data for the Seikin Dance page from the source video.",
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "devDependencies": {
     "@mediapipe/tasks-vision": "catalog:",
     "@r_masseater/msch": "catalog:",

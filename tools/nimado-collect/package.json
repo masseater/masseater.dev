@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@distilled.cloud/cloudflare": "catalog:stack",
+    "@effect/sql-sqlite-node": "catalog:",
     "@masseater.dev/nimado": "workspace:*",
     "@r_masseater/node-repo": "catalog:",
     "effect": "catalog:stack"

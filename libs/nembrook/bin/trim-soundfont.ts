@@ -1,4 +1,8 @@
 #!/usr/bin/env node
-import { runTrimSoundfont } from "#/trim-soundfont-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runTrimSoundfont } = await import("#/trim-soundfont-command.ts");
 
 runTrimSoundfont();

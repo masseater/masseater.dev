@@ -1,4 +1,8 @@
 #!/usr/bin/env node
-import { runDeleteSecrets } from "#/delete-secrets-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runDeleteSecrets } = await import("#/delete-secrets-command.ts");
 
 runDeleteSecrets();

@@ -1,3 +1,7 @@
-import { runArchive } from "#/archive-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runArchive } = await import("#/archive-command.ts");
 
 runArchive();

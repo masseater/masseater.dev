@@ -1,4 +1,8 @@
 #!/usr/bin/env node
-import { runCharacter } from "#/index.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runCharacter } = await import("#/index.ts");
 
 runCharacter();

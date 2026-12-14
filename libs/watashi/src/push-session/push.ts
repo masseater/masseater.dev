@@ -5,18 +5,19 @@ import type {
   FileParams,
 } from "@masseater.dev/watashi-protocol";
 import { Effect, Option } from "effect";
-import type { FileSystem, Path, PlatformError, Schema } from "effect";
+import type { FileSystem, Path, PlatformError } from "effect";
 import type { HttpClient } from "effect/http";
 
 import { committedOffset, uploadChunk } from "#/api/index.ts";
 import type { Upload } from "#/api/index.ts";
 import { WatashiFailed } from "#/errors.ts";
 import type { JsonError } from "#/errors.ts";
-import { gzip } from "#/gzip.ts";
+import { zstd } from "#/zstd.ts";
 
 import type { Detector } from "./detector.ts";
 import { maskWith } from "./mask.ts";
 import { saveOffset, savedOffset } from "./offsets.ts";
+import type { OffsetError } from "./offsets.ts";
 import { MAX_CHUNK_BYTES, readChunk } from "./transcript.ts";
 import type { Chunk } from "./transcript.ts";
 
@@ -52,11 +53,7 @@ export type PushResult = Readonly<{
  * @hime5 watashi.push.push-error
  * @internal
  */
-export type PushError =
-  | JsonError
-  | WatashiFailed
-  | PlatformError.PlatformError
-  | Schema.SchemaError;
+export type PushError = JsonError | WatashiFailed | PlatformError.PlatformError | OffsetError;
 
 /**
  * @hime5 watashi.push.push-services
@@ -120,7 +117,7 @@ const sendChunk = (
 ): Effect.Effect<Readonly<{ upload: Upload; redactions: number }>, PushError, PushServices> =>
   Effect.gen(function* send() {
     const masked = yield* maskWith(push.detect)(chunk.text);
-    const body = yield* gzip(masked.text);
+    const body = yield* zstd(masked.text);
     const range = { start: chunk.start, end: chunk.end, redactions: masked.redactions };
     const upload = yield* uploadChunk({ params: paramsOf(push.target, range), body });
     return { upload, redactions: masked.redactions };

@@ -1,6 +1,9 @@
 #!/usr/bin/env node
-import { runMain } from "@r_masseater/node-repo/node-main";
+import { enableCompileCache } from "node:module";
 
-import { deployProduction } from "#/deploy-production/index.ts";
+enableCompileCache();
+
+const { runMain } = await import("@r_masseater/node-repo/node-main");
+const { deployProduction } = await import("#/deploy-production/index.ts");
 
 runMain("deploy-production")(deployProduction);
