@@ -69,6 +69,13 @@ const ONE_CURL = `curl --silent --show-error --fail --connect-timeout ${CONNECT_
 export const servesPage = ({ url, marker }: Readonly<{ url: string; marker: string }>): string =>
   `for attempt in $(seq ${PAGE_ATTEMPTS}); do ${ONE_CURL} ${url} | grep --count --fixed-strings '${marker}' > /dev/null && break; sleep ${RETRY_DELAY_SECONDS}; false; done`;
 
+export const checkedBy = (
+  checks: readonly [string, ...string[]],
+): {
+  command: string;
+  cache: false;
+} => ({ command: Arr.join(checks, " && "), cache: false });
+
 export const deployCheckedBy = ({
   stage,
   config = Option.none(),
@@ -81,6 +88,6 @@ export const deployCheckedBy = ({
   command: string;
   cache: false;
 } => ({
-  command: `${deployTo(stage, config).command}; deployed=$?; ${Arr.join(checks, " && ")} && exit $deployed`,
+  command: `${deployTo(stage, config).command}; deployed=$?; ${checkedBy(checks).command} && exit $deployed`,
   cache: false,
 });
