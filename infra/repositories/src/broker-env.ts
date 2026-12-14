@@ -59,6 +59,11 @@ export const encodedGrants = Effect.fn("encodedGrants")(function* encodedGrants(
   ).pipe(Effect.orDie);
 });
 
+/** @hime5 repositories.broker-env.generated-hub-secrets */
+const GENERATED_HUB_SECRETS: ReadonlySet<HubSecretName> = new Set([
+  HUB_SECRETS.PLOVER_PROBE_SECRET,
+]);
+
 const hubSecretName = (name: HubSecretName): string =>
   `${PREFIX}hub-${pipe(name, Str.toLowerCase, Str.replaceAll("_", "-"))}`;
 
@@ -67,11 +72,13 @@ const hubKeys = Effect.fn("hubKeys")(function* hubKeys(store: SecretsStore.Store
     HUB_SECRETS,
     Rec.map((name) =>
       Effect.gen(function* hubKey() {
-        return yield* SecretsStore.Secret(`Hub${name}`, {
-          store,
-          name: hubSecretName(name),
-          value: yield* Config.Redacted(name),
-        });
+        const props = { store, name: hubSecretName(name) };
+        if (GENERATED_HUB_SECRETS.has(name)) {
+          const generated = yield* makeRandom(`Hub${name}Value`);
+          return yield* SecretsStore.Secret(`Hub${name}`, { ...props, value: generated });
+        }
+        const supplied = yield* Config.Redacted(name);
+        return yield* SecretsStore.Secret(`Hub${name}`, { ...props, value: supplied });
       }),
     ),
   );
