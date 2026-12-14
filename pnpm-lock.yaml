@@ -1575,6 +1575,9 @@ importers:
       '@effect/platform-node':
         specifier: 'catalog:'
         version: 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(redis@6.2.1(@opentelemetry/api@1.10.0))
+      '@r_masseater/node-repo':
+        specifier: 'catalog:'
+        version: 0.8.0(c7cc6588a5f6afa84961443a098d6355)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.11.0(3c1ca024194ecb6d5c4690e8353a1d27)
