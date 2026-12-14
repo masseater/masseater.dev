@@ -1,10 +1,9 @@
-import { DateTime, Effect, Option, Record, Result, String as Str } from "effect";
+import { DateTime, Effect, Option, Record, String as Str } from "effect";
 
-import { acceptedBody } from "#/accepted-body.ts";
-import { BatchStore } from "#/batch-store.ts";
+import type { BatchStore } from "#/batch-store.ts";
 import { sha256Hex } from "#/digest.ts";
-import { STATUS, status } from "#/responses.ts";
-import { storeFailed } from "#/store-failed.ts";
+import { keepObject } from "#/keep-object.ts";
+import { STATUS } from "#/responses.ts";
 
 /** @hime5 telemetry-sink.otlp.date-start */
 const DATE_START = 0;
@@ -29,11 +28,6 @@ export interface OtlpObject {
   readonly encoding: string | null;
 }
 
-const failed = (cause: unknown): Effect.Effect<Response> =>
-  Effect.logWarning("telemetry.otlp_store_failed", cause).pipe(
-    Effect.as(status(STATUS.serverError)),
-  );
-
 const suffixOf = (encoding: string | null): string =>
   Option.fromNullishOr(encoding).pipe(
     Option.flatMap((name) => Record.get(COMPRESSED, name)),
@@ -45,20 +39,13 @@ export const otlpKey = ({ signal, now, id, encoding }: OtlpObject): string => {
   return `${ROOT}${signal}/${day}/${id}${suffixOf(encoding)}`;
 };
 
-export const putOtlp = Effect.fn("keepOtlp.putOtlp")(function* putOtlp(
+export const putOtlp = (
   request: Request,
   signal: string,
-) {
-  const accepted = yield* acceptedBody(request);
-  if (Result.isFailure(accepted)) {
-    return accepted.failure;
-  }
-  const now = yield* DateTime.now;
-  const id = yield* sha256Hex(accepted.success);
-  const key = otlpKey({ signal, now, id, encoding: request.headers.get("content-encoding") });
-  const { BUCKET } = yield* BatchStore;
-  return yield* Effect.tryPromise({
-    try: () => BUCKET.put(key, accepted.success),
-    catch: storeFailed,
-  }).pipe(Effect.as(status(STATUS.ok)), Effect.catch(failed));
-});
+): Effect.Effect<Response, never, BatchStore> =>
+  keepObject(request, {
+    keyOf: ({ body, now, encoding }) =>
+      sha256Hex(body).pipe(Effect.map((id) => otlpKey({ signal, now, id, encoding }))),
+    stored: STATUS.ok,
+    warning: "telemetry.otlp_store_failed",
+  });

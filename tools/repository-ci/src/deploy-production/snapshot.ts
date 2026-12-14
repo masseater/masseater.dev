@@ -59,7 +59,10 @@ const collect = (
 const section = (title: string, { output }: Readonly<{ output: string }>): string =>
   `== ${title}\n${output}`;
 
-/** @internal */
+/**
+ * @hime5 repository-ci.snapshot.hang-directory
+ * @internal
+ */
 export const hangDirectory = Effect.gen(function* hangDirectory() {
   const path = yield* Path.Path;
   const temporary = yield* Config.String("RUNNER_TEMP");

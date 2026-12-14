@@ -1,9 +1,8 @@
-import { DateTime, Effect, Option, Record, Result, String as Str } from "effect";
+import { DateTime, Effect, Option, Record, String as Str } from "effect";
 
-import { acceptedBody } from "#/accepted-body.ts";
-import { BatchStore } from "#/batch-store.ts";
-import { STATUS, status } from "#/responses.ts";
-import { storeFailed } from "#/store-failed.ts";
+import type { BatchStore } from "#/batch-store.ts";
+import { keepObject } from "#/keep-object.ts";
+import { STATUS } from "#/responses.ts";
 
 /** @hime5 telemetry-sink.batches.date-start */
 const DATE_START = 0;
@@ -26,9 +25,6 @@ const suffixOf = (encoding: string | null): string =>
     Option.getOrElse(() => GZIPPED),
   );
 
-const failed = (cause: unknown): Effect.Effect<Response> =>
-  Effect.logWarning("telemetry.store_failed", cause).pipe(Effect.as(status(STATUS.serverError)));
-
 /** @hime5 telemetry-sink.batches.batch */
 export interface BatchObject {
   readonly session: string;
@@ -42,21 +38,13 @@ export const batchKey = ({ session, sequence, now, encoding }: BatchObject): str
   return `${ROOT}${day}/${session}/${sequence}${suffixOf(encoding)}`;
 };
 
-export const putBatch = Effect.fn("keepBatches.putBatch")(function* putBatch(
+export const putBatch = (
   request: Request,
   session: string,
   sequence: string,
-) {
-  const accepted = yield* acceptedBody(request);
-  if (Result.isFailure(accepted)) {
-    return accepted.failure;
-  }
-  const now = yield* DateTime.now;
-  const encoding = request.headers.get("content-encoding");
-  const key = batchKey({ session, sequence, now, encoding });
-  const { BUCKET } = yield* BatchStore;
-  return yield* Effect.tryPromise({
-    try: () => BUCKET.put(key, accepted.success),
-    catch: storeFailed,
-  }).pipe(Effect.as(status(STATUS.created)), Effect.catch(failed));
-});
+): Effect.Effect<Response, never, BatchStore> =>
+  keepObject(request, {
+    keyOf: ({ now, encoding }) => Effect.succeed(batchKey({ session, sequence, now, encoding })),
+    stored: STATUS.created,
+    warning: "telemetry.store_failed",
+  });
