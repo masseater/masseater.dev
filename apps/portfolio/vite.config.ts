@@ -1,7 +1,7 @@
 import {
   alchemyTasks,
+  checkedBy,
   d1Tasks,
-  deployCheckedBy,
   servesPage,
 } from "@masseater.dev/cloudflare-account/run-tasks";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
@@ -27,13 +27,10 @@ export default defineConfig({
         cache: false,
         dependsOn: ["labs#deploy:bootstrap"],
       },
-      "deploy:production": deployCheckedBy({
-        stage: "prod",
-        checks: [
-          servesPage({ url: `${portfolio.url}/`, marker: OG_TITLE }),
-          'workers-traces --request https://masseater.dev/_speculation-rules --expect "GET /_speculation-rules" --wait 300',
-        ],
-      }),
+      "deploy:production": checkedBy([
+        servesPage({ url: `${portfolio.url}/`, marker: OG_TITLE }),
+        'workers-traces --request https://masseater.dev/_speculation-rules --expect "GET /_speculation-rules" --wait 300',
+      ]),
       "deploy:zone": {
         command: "alchemy deploy --config alchemy.zone.ts --stage prod --yes",
         cache: false,
