@@ -13,7 +13,7 @@ import type { Plugin } from "vite-plus";
 import { Visitor } from "vite/rolldown/utils";
 import type { ESTree } from "vite/rolldown/utils";
 
-import { REPLACED_TAGS } from "#/design-system/dom.ts";
+import { REPLACED_TAGS } from "#/raw-elements.ts";
 
 import { SOURCE } from "./app-files.ts";
 import { BuildError } from "./build-error.ts";

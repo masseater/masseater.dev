@@ -6,12 +6,11 @@ import { Array as Arr, Effect, FileSystem, Option, Path, Predicate, pipe } from 
 import type { Plugin } from "vite-plus";
 import { runnerImport } from "vite-plus";
 
-import { contrastProblems } from "#/theme/index.ts";
+import { contrastProblems, fontPackages, themeVariables } from "#/theme/index.ts";
 import type { Theme } from "#/theme/index.ts";
 
 import { THEME, THEME_SHEET } from "./app-files.ts";
 import { BuildError } from "./build-error.ts";
-import { fontPackages, themeVariables } from "./theme-css.ts";
 
 /** @hime5 plover.theme-sheet.resolved */
 const RESOLVED = `\0${THEME_SHEET}`;

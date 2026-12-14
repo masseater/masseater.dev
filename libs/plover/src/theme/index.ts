@@ -32,3 +32,5 @@ export { contrastProblems } from "./contrast.ts";
 export { PAIRED_TOKENS } from "./define-theme.ts";
 /** @internal */
 export { backgroundOf } from "./define-theme.ts";
+/** @stability experimental */
+export { fontPackages, themeVariables } from "./theme-css.ts";

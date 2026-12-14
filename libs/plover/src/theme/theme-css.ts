@@ -1,18 +1,20 @@
 import { Array as Arr, Number as Num, Option, Predicate, Record as Rec, pipe } from "effect";
 
 import type { Size } from "#/design-system/index.ts";
-import { PAIRED_TOKENS, cssOf, hexOf } from "#/theme/index.ts";
+
+import { cssOf, hexOf } from "./color.ts";
+import type { OklchColor } from "./color.ts";
+import { PAIRED_TOKENS } from "./define-theme.ts";
 import type {
   Density,
   FontName,
   HeadingWeight,
   Mode,
-  OklchColor,
   Radius,
   SemanticPalette,
   Theme,
   TonePair,
-} from "#/theme/index.ts";
+} from "./define-theme.ts";
 
 /** @hime5 plover.theme-css.radius */
 const RADIUS: Readonly<Record<Radius, string>> = {

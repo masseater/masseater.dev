@@ -1,46 +1,11 @@
 import { Array as Arr, Option, Predicate, Record as Rec, pipe } from "effect";
 import type { IconNode } from "lucide";
 
+import type { REPLACED_TAGS } from "#/raw-elements.ts";
+
 import { flagged, styled, trait } from "./attributed.ts";
 import type { Attributed, Size } from "./attributed.ts";
 import type { ButtonSize, ButtonVariant, HeadingLevel } from "./text.ts";
-
-/**
- * @hime5 plover.design-system.dom.replaced-tags
- * @internal
- */
-export const REPLACED_TAGS = [
-  ["a", "Link or ButtonLink"],
-  ["button", "Button"],
-  ["input", "Input or NumberField"],
-  ["select", "NativeSelect or Select"],
-  ["option", "SelectOption"],
-  ["textarea", "TextArea"],
-  ["form", "Form"],
-  ["label", "Label or Field"],
-  ["fieldset", "Fieldset"],
-  ["legend", "Fieldset"],
-  ["dialog", "Dialog or AlertDialog"],
-  ["details", "Disclosure, Collapsible or Accordion"],
-  ["summary", "DisclosureSummary, Collapsible or Accordion"],
-  ["table", "Table"],
-  ["thead", "TableHeader"],
-  ["tbody", "TableBody"],
-  ["tfoot", "TableBody"],
-  ["tr", "TableRow"],
-  ["th", "TableHead or TableRowHead"],
-  ["td", "TableCell"],
-  ["caption", "TableCaption"],
-  ["progress", "Progress"],
-  ["meter", "Meter"],
-  ["img", "Image"],
-  ["h1", "Heading"],
-  ["h2", "Heading"],
-  ["h3", "Heading"],
-  ["h4", "Heading"],
-  ["h5", "Heading"],
-  ["h6", "Heading"],
-] as const;
 
 /** @stability experimental */
 type TagOf<Entry> = Entry extends readonly [infer Tag, string] ? Tag : never;
