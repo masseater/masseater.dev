@@ -8,6 +8,7 @@ import {
   FileSystem,
   Option,
   Path,
+  Schema,
   Stream,
   String as Str,
   pipe,
@@ -67,11 +68,19 @@ const zipOf = Effect.fn("timeSpans.zip")(function* zipOf(repository: Repository,
   return new Uint8Array(buffer);
 });
 
-const entryOf = (bytes: Uint8Array, name: string): Effect.Effect<Uint8Array, Error> =>
+const taggedError = Schema.TaggedError;
+
+class ArtifactUnreadable extends taggedError<
+  ArtifactUnreadable,
+  { readonly brand: unique symbol }
+>()("ArtifactUnreadable", { message: Schema.String }) {}
+
+const entryOf = (bytes: Uint8Array, name: string): Effect.Effect<Uint8Array, ArtifactUnreadable> =>
   Effect.try({
     try: () =>
       Arr.findFirst(Arr.fromIterable(ZipEntry.read(bytes)), (entry) => entry.name === name),
-    catch: (cause) => new Error("the artifact is not a ZIP archive", { cause }),
+    catch: (cause) =>
+      ArtifactUnreadable.make({ message: `the artifact is not a ZIP archive: ${String(cause)}` }),
   }).pipe(
     Effect.flatMap(
       Option.match({
@@ -79,7 +88,10 @@ const entryOf = (bytes: Uint8Array, name: string): Effect.Effect<Uint8Array, Err
         onSome: (entry) =>
           Effect.tryPromise({
             try: () => entry.content(),
-            catch: (cause) => new Error(`${name} could not be read from the artifact`, { cause }),
+            catch: (cause) =>
+              ArtifactUnreadable.make({
+                message: `${name} could not be read from the artifact: ${String(cause)}`,
+              }),
           }),
       }),
     ),
