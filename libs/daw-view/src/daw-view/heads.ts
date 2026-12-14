@@ -1,14 +1,25 @@
+import {
+  Cluster,
+  DomButton,
+  DomToggle,
+  Indicator,
+  Swatch,
+  Text,
+  TimelineHead,
+  Visible,
+  dom,
+  paintSeries,
+  place,
+  pressToggle,
+} from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 
 import { changeOf, namesOf, pressedIn } from "#/daw-view/mixing.ts";
 import type { Change, Mixing, Switch } from "#/daw-view/mixing.ts";
-import { make, withAttributes } from "#/dom.ts";
 import { sampleColor, trackColor } from "#/song/index.ts";
 import type { Tint, Lane, Session, Track } from "#/song/index.ts";
 
 import { messages } from "./messages.ts";
-
-const span = make("span");
 
 /** @hime5 daw-view.heads.legend-limit */
 const LEGEND_LIMIT = 14;
@@ -16,29 +27,11 @@ const LEGEND_LIMIT = 14;
 /** @hime5 daw-view.heads.none */
 const NONE = 0;
 
-/** @hime5 daw-view.heads.swatch */
-const SWATCH = "--daw-swatch";
-
 /** @hime5 daw-view.heads.signature */
 const SIGNATURE = "signature";
 
-/** @hime5 daw-view.heads.class */
-const CLASS = {
-  head: "daw-head group/head gap-1 px-0 has-[[data-track][aria-pressed=true]]:bg-lane",
-  mixed: "pe-1.5",
-  select:
-    "group flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 self-stretch px-2 text-start focus-visible:-outline-offset-2 max-sm:gap-[5px] max-sm:px-1.5",
-  led: "size-2 flex-none rounded-sm bg-(--daw-swatch) opacity-50 group-data-[lit=true]:opacity-100 group-data-[lit=true]:shadow-[0_0_7px_var(--daw-swatch)] group-data-[off=true]/head:opacity-20 group-data-[off=true]/head:shadow-none",
-  name: "min-w-0 flex-1 truncate group-data-[off=true]/head:opacity-40",
-  count:
-    "flex-none text-[10px] text-dim tabular-nums group-data-[off=true]/head:opacity-40 max-sm:hidden",
-  switch: "daw-switch focus-visible:-outline-offset-2",
-  lane: "daw-head text-dim max-sm:gap-[3px] max-sm:px-1 max-sm:text-[9px]",
-  value: "flex-none text-[10px] text-dim tabular-nums max-sm:text-[9px]",
-  chip: "daw-tool",
-  swatch: "inline-block size-2 flex-none rounded-sm bg-(--daw-swatch)",
-  entry: "inline-flex items-center gap-[5px]",
-} as const;
+/** @hime5 daw-view.heads.switch-tone */
+const SWITCH_TONE: Readonly<Partial<Record<Switch, string>>> = { solo: "primary" };
 
 /** @hime5 daw-view.heads.chrome */
 export interface Chrome {
@@ -54,13 +47,15 @@ const switchesFor = (
   { flip: "solo", label: messages.text("solo"), says: messages.text("soloTrack", { track }) },
 ];
 
-const swatched = <Element extends HTMLElement>(node: Element, color: string): Element => {
-  node.style.setProperty(SWATCH, color);
+const swatchOf = (color: string): HTMLElement => {
+  const { node } = Swatch(dom("i"));
+  paintSeries(node, color);
   return node;
 };
 
-const sized = <Element extends HTMLElement>(node: Element, height: number): Element => {
-  node.style.height = `${height}px`;
+const indicatorOf = (color: string): HTMLElement => {
+  const { node } = Indicator(dom("i"));
+  paintSeries(node, color);
   return node;
 };
 
@@ -71,13 +66,9 @@ const switchesOf = (track: Track, mixing: Mixing): readonly HTMLElement[] => {
   return pipe(
     switchesFor(track.name),
     Arr.map(({ flip, label, says }) =>
-      withAttributes({
-        type: "button",
-        "data-mix": flip,
-        "data-of": track.name,
-        "aria-label": says,
-        "aria-pressed": "false",
-      })(make("button")(CLASS.switch, [label])),
+      DomToggle({ label: says, size: "xs", tone: SWITCH_TONE[flip] })
+        .attrs({ "data-mix": flip, "data-of": track.name })
+        .children(label),
     ),
   );
 };
@@ -86,26 +77,30 @@ const headOf =
   ({ tint, mixing }: Chrome) =>
   (track: Track): HTMLElement => {
     const count = String(track.events.length);
-    const select = make("button")(CLASS.select, [
-      make("i")(CLASS.led),
-      span(CLASS.name, [track.name]),
-      span(CLASS.count, [count]),
-    ]);
-    const title = `${track.name} — ${count}`;
-    withAttributes({ type: "button", "data-track": track.name, title })(select);
-    const switches = switchesOf(track, mixing);
-    const node = make("div")(CLASS.head, [select, ...switches]);
-    node.classList.toggle(CLASS.mixed, switches.length > NONE);
-    withAttributes({ "data-head": track.name })(node);
-    return sized(swatched(node, trackColor(tint)(track)), track.height);
+    const counted = Text(dom("span"), { quiet: true, numeric: true });
+    const select = DomButton()
+      .attrs({ "data-track": track.name, title: `${track.name} — ${count}` })
+      .children(
+        indicatorOf(trackColor(tint)(track)),
+        Text(dom("span"), { truncate: true }).children(track.name),
+        Visible(counted, { from: "sm" }).children(count),
+      );
+    const node = TimelineHead(dom("div"))
+      .attrs({ "data-head": track.name })
+      .children(select, ...switchesOf(track, mixing));
+    place(node, { blockSize: track.height });
+    return node;
   };
 
 const laneOf = (lane: Lane): HTMLElement => {
-  const node = make("div")(CLASS.lane, [
-    span(CLASS.name, [lane.automation.name]),
-    span(CLASS.value),
-  ]);
-  return sized(withAttributes({ "data-automation": lane.automation.name })(node), lane.height);
+  const node = Text(TimelineHead(dom("div")), { quiet: true })
+    .attrs({ "data-automation": lane.automation.name })
+    .children(
+      Text(dom("span"), { truncate: true }).children(lane.automation.name),
+      Text(dom("span"), { numeric: true }).node,
+    );
+  place(node, { blockSize: lane.height });
+  return node;
 };
 
 const signatureOf = ({ session, mixing, tint }: Chrome): string => {
@@ -137,21 +132,20 @@ export const buildHeads =
     if (stale(heads, signatureOf(chrome))) {
       const corner = Option.toArray(Option.fromNullishOr(heads.firstElementChild));
       const tracks = pipe(chrome.session.tracks, Arr.map(headOf(chrome)));
-      heads.dataset["mixing"] = String(chrome.mixing.channels.length > NONE);
+      heads.toggleAttribute("data-wide", chrome.mixing.channels.length > NONE);
       heads.replaceChildren(...corner, ...tracks, ...pipe(chrome.session.lanes, Arr.map(laneOf)));
     }
   };
 
 const chipOf =
   (tint: Tint) =>
-  (track: Track): HTMLElement => {
-    const node = make("button")(CLASS.chip, [make("i")(CLASS.swatch), track.name]);
-    withAttributes({ type: "button", "data-track": track.name })(node);
-    return swatched(node, trackColor(tint)(track));
-  };
+  (track: Track): HTMLElement =>
+    DomToggle({ size: "sm" })
+      .attrs({ "data-track": track.name })
+      .children(swatchOf(trackColor(tint)(track)), track.name);
 
 const allChip = (): HTMLElement =>
-  withAttributes({ type: "button", "data-track": "" })(make("button")(CLASS.chip, ["ALL"]));
+  DomToggle({ size: "sm" }).attrs({ "data-track": "" }).children("ALL");
 
 export const buildChips =
   (chips: HTMLElement) =>
@@ -164,7 +158,7 @@ export const buildChips =
 
 const pressed = (node: HTMLElement, selected: Option.Option<string>): boolean => {
   const name = node.dataset["track"] ?? "";
-  if (node.classList.contains(CLASS.chip)) {
+  if (node.dataset["slot"] === "toggle") {
     return name === Option.getOrElse(selected, () => "");
   }
   return Option.contains(selected, name);
@@ -174,7 +168,12 @@ export const syncSelection =
   (root: HTMLElement) =>
   (selected: Option.Option<string>): void => {
     for (const node of root.querySelectorAll<HTMLElement>("button[data-track]")) {
-      node.setAttribute("aria-pressed", String(pressed(node, selected)));
+      const down = pressed(node, selected);
+      pressToggle(node, down);
+      const head = Option.fromNullishOr(node.parentElement);
+      if (Option.isSome(head)) {
+        head.value.toggleAttribute("data-selected", down && node.dataset["slot"] !== "toggle");
+      }
     }
   };
 
@@ -193,26 +192,27 @@ export const syncMixing =
         changeOf(node),
         Option.exists((change) => pressedIn(change.flip)(mixing).includes(change.name)),
       );
-      node.setAttribute("aria-pressed", String(down));
+      pressToggle(node, down);
     }
     for (const track of session.tracks) {
       const head = heads.querySelector<HTMLElement>(`[data-head="${CSS.escape(track.name)}"]`);
       if (head !== null) {
-        head.dataset["off"] = String(!track.audible);
+        head.toggleAttribute("data-muted", !track.audible);
       }
     }
   };
 
 const entryOf =
   (track: Track, tint: Tint) =>
-  (sample: Readonly<{ name: string; count: number }>, index: number): HTMLElement => {
-    const swatch = swatched(make("i")(CLASS.swatch), sampleColor(tint)({ hue: track.hue, index }));
-    return span(CLASS.entry, [swatch, `${sample.name} ×${sample.count}`]);
-  };
+  (sample: Readonly<{ name: string; count: number }>, index: number): HTMLElement =>
+    Cluster(dom("span"), { gap: "xs", align: "center", nowrap: true }).children(
+      swatchOf(sampleColor(tint)({ hue: track.hue, index })),
+      `${sample.name} ×${sample.count}`,
+    );
 
 const overflow = (track: Track): readonly HTMLElement[] => {
   if (track.samples.length > LEGEND_LIMIT) {
-    return [span("", [`+${track.samples.length - LEGEND_LIMIT}`])];
+    return [dom("span").children(`+${track.samples.length - LEGEND_LIMIT}`)];
   }
   return [];
 };

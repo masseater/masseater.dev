@@ -34,7 +34,8 @@
     "./d1": "./src/d1.ts",
     "./sourcemaps": "./src/sourcemaps.ts",
     "./ui": "./src/ui.ts",
-    "./theme": "./src/theme.ts"
+    "./theme": "./src/theme.ts",
+    "./kit.css": "./src/design-system/kit.css"
   },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",

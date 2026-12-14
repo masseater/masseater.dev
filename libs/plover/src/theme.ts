@@ -23,3 +23,5 @@ export type {
   ThemeSpec,
   TonePair,
 } from "#/theme/index.ts";
+/** @stability experimental */
+export { themeVariables } from "#/split-build/theme-css.ts";

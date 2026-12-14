@@ -8,7 +8,7 @@ Newest first. Each entry names what changed, the old form, the new form and how 
 
 ## Screens are drawn only with the design system of plover
 
-An app with pages passes `theme`, made by `defineTheme` from `@masseater.dev/plover/theme` in `src/theme.ts`, to `pages()`, and draws every screen with the parts of `@masseater.dev/plover/ui`. `@masseater.dev/effect-ui` is gone, plover no longer adds Tailwind, and `site` holds only `name`. The build fails on an import of `effect/ui/kit` or `@r_masseater/react-ui`, a bare control, heading, table or link element, `.class()`, `.style()`, a style sheet the app imports and any style sheet under `src/`, and on a theme color below the WCAG 2.2 AA contrast.
+An app with pages passes `theme`, made by `defineTheme` from `@masseater.dev/plover/theme` in `src/theme.ts`, to `pages()`, and draws every screen with the parts of `@masseater.dev/plover/ui`. `@masseater.dev/effect-ui` is gone, plover no longer adds Tailwind, and `site` holds only `name`. The build fails on an import of `effect/ui/kit` or `@r_masseater/react-ui`, a bare control, heading, table or link element, `.class()`, `.style()`, `className`, `classList` and inline `style` on a DOM node, a style sheet the app imports and any style sheet under `src/`, and on a theme color below the WCAG 2.2 AA contrast.
 
 Old form: `import { Button, Table } from "@masseater.dev/effect-ui"`, `html.div.class("flex gap-4")`, `src/styles.css` with `@import "tailwindcss"`, `site: { name, themeColor, colorScheme }`.
 
@@ -18,9 +18,10 @@ New form: `Button(html, { variant, props })`, `Cluster(html.div, { gap: "md" })`
 2. Replace every `.class()` with the part that has that look, and every bare element the build reports with its part, such as `Link` for `html.a` and `Heading` for `html.h2`.
 3. Delete `src/styles.css`, `tailwindcss`, `@tailwindcss/vite`, `@masseater.dev/effect-ui`, `@r_masseater/react-ui` and `tailwind-merge` from the app.
 4. Write a color of plover's palette as `Tone.<name>` from `@masseater.dev/plover/ui`, such as `Link(html, { href, tone: Tone.primary })`, and a color of the app's theme by its name.
-5. A workspace that paints its own widget keeps its sheet, declares `"plover": { "widget": true }` in its `package.json` and exports a scoped effect that links the sheet.
+5. Rebuild DOM that code builds by hand with `dom()`, the `Dom` parts and the layout parts, replace each `style` write with `place()`, `paintSeries()` or `sizeSidebar()`, and read canvas colors with `themeColors()` instead of a CSS variable of the old sheet. The build fails on `className`, `classList`, an inline `style`, `setAttribute("class")`, `setAttribute("style")` and `createElement` of a control, heading, table or link.
+6. Only a workspace whose screen deliberately does not follow the theme, such as a pixel-art game scene, keeps its sheet, declares `"plover": { "widget": true }` in its `package.json` and exports a scoped effect that links the sheet.
 
-Find the old form with `grep -rn '\.class(\|effect-ui\|styles.css' src`.
+Find the old form with `grep -rn '\.class(\|effect-ui\|styles.css\|className\|classList\|\.style\.' src`.
 
 ## Screen text, numbers and dates go through a typed catalog
 

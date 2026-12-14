@@ -205,7 +205,7 @@ const schemeClasses = (scheme: Theme["colorScheme"]): readonly string[] => {
   return [];
 };
 
-/** @internal */
+/** @stability experimental */
 export const themeVariables = (theme: Theme): string => {
   const modes = modesOf(theme);
   const pick: Pick = (of) =>

@@ -1,3 +1,4 @@
+import { place } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe, Number as Num } from "effect";
 
 import { rollScaleOf } from "#/daw-view/layout.ts";
@@ -8,16 +9,13 @@ import { STEPS_PER_BAR, barSeconds, totalBars, hertz, level, firstFrom } from "#
 import type { Automation, Track } from "#/song/index.ts";
 
 import type { Shell } from "./shell.ts";
-import { mark, say } from "./stage-text.ts";
+import { say } from "./stage-text.ts";
 
 /** @hime5 daw-view.stage-heads.none */
 const NONE = 0;
 
 /** @hime5 daw-view.stage-heads.one */
 const ONE = 1;
-
-/** @hime5 daw-view.stage-heads.shift-decimals */
-const SHIFT_DECIMALS = 2;
 
 /** @hime5 daw-view.stage-heads.just-after */
 const JUST_AFTER = 1e-4;
@@ -82,12 +80,12 @@ export const paintHeads =
     const { session, scale } = model.read();
     const { heads, playhead } = parts.tracks;
     const bars = time / barSeconds(structure);
-    playhead.style.transform = `translateX(${(bars * scale).toFixed(SHIFT_DECIMALS)}px)`;
-    const buttons = [...heads.querySelectorAll<HTMLElement>("button[data-track]")];
-    for (const [track, button] of Arr.zip(session.tracks, buttons)) {
-      mark(button)(
+    place(playhead, { shiftInline: bars * scale });
+    const lights = [...heads.querySelectorAll<HTMLElement>("button[data-track] > i")];
+    for (const [track, light] of Arr.zip(session.tracks, lights)) {
+      light.toggleAttribute(
         "data-lit",
-        String(transport.playing() && track.audible && flashes(track, time)),
+        transport.playing() && track.audible && flashes(track, time),
       );
     }
     const values = [...heads.querySelectorAll<HTMLElement>("[data-automation] > span:last-child")];

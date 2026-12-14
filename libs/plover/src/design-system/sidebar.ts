@@ -37,3 +37,11 @@ export const SidebarLabel = <Out>(element: Attributed<Out>): Out =>
 /** @stability experimental */
 export const SidebarInset = <Out>(element: Attributed<Out>): Out =>
   styled(element, "sidebar-inset");
+
+/** @hime5 plover.design-system.sidebar.width-variable */
+const WIDTH_VARIABLE = "--ds-sidebar-width";
+
+/** @stability experimental */
+export const sizeSidebar = (node: HTMLElement, width: number): void => {
+  node.ownerDocument.documentElement.style.setProperty(WIDTH_VARIABLE, `${String(width)}px`);
+};

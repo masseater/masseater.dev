@@ -1,4 +1,4 @@
-import { dawStyles, mountSong } from "@masseater.dev/daw-view";
+import { mountSong } from "@masseater.dev/daw-view";
 import { Effect, Option, Schema, Stream, pipe } from "effect";
 import { Mount } from "effect/ui";
 
@@ -10,7 +10,6 @@ const staged = (node: HTMLElement, slug: string): Stream.Stream<never> =>
     onSome: (load) =>
       Stream.unwrap(
         Effect.gen(function* stage() {
-          yield* dawStyles;
           const song = yield* Effect.promise(load);
           yield* Effect.acquireRelease(
             Effect.sync(() => mountSong(node)(song)),

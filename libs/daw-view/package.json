@@ -13,7 +13,8 @@
   },
   "dependencies": {
     "@masseater.dev/plover": "workspace:*",
-    "effect": "catalog:stack"
+    "effect": "catalog:stack",
+    "lucide": "catalog:"
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",
@@ -24,8 +25,5 @@
     "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"
-  },
-  "plover": {
-    "widget": true
   }
 }

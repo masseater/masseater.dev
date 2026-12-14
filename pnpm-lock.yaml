@@ -2523,6 +2523,9 @@ importers:
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
+      lucide:
+        specifier: 'catalog:'
+        version: 1.89.0
     devDependencies:
       '@effect/vitest':
         specifier: 'catalog:'

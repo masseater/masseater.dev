@@ -1,3 +1,4 @@
+import { place } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 
 import { clamp } from "#/math.ts";
@@ -118,6 +119,5 @@ export const sizeCanvas =
       canvas.width = raster.width;
       canvas.height = raster.height;
     }
-    canvas.style.width = `${width}px`;
-    canvas.style.height = `${height}px`;
+    place(canvas, { inlineSize: width, blockSize: height });
   };

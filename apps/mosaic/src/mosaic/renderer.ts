@@ -1,11 +1,9 @@
+import { themeColors } from "@masseater.dev/plover/ui";
 import { Effect, Option } from "effect";
 
 import { createGpuRenderer } from "./gpu-renderer.ts";
 import { drawScene, isFading } from "./render.ts";
 import type { Renderer, Target } from "./renderer-contract.ts";
-
-/** @hime5 mosaic.renderer.accent-property */
-const ACCENT_PROPERTY = "--primary";
 
 const canvasRenderer = (canvas: HTMLCanvasElement, accent: string): Option.Option<Renderer> =>
   Option.map(Option.fromNullishOr(canvas.getContext("2d")), (context) => ({
@@ -24,7 +22,7 @@ const fallback = ({ canvas, signal }: Target, accent: string): Option.Option<Ren
 };
 
 export const createRenderer = (target: Target): Effect.Effect<Option.Option<Renderer>> => {
-  const accent = getComputedStyle(target.canvas).getPropertyValue(ACCENT_PROPERTY);
+  const accent = themeColors(target.canvas).colors.primary;
   return Effect.map(createGpuRenderer({ ...target, accent }), (gpu) =>
     Option.orElse(gpu, () => fallback(target, accent)),
   );

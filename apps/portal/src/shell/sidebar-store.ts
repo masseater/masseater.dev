@@ -1,3 +1,4 @@
+import { sizeSidebar } from "@masseater.dev/plover/ui";
 import { Effect, Option, Queue, Schema, Stream, pipe } from "effect";
 import { Command, Component, Mount } from "effect/ui";
 
@@ -11,9 +12,6 @@ const WIDTH_KEY = "portal.sidebar.width";
 
 /** @hime5 portal.sidebar-store.closed */
 const CLOSED = "false";
-
-/** @hime5 portal.sidebar-store.width-variable */
-const WIDTH_VARIABLE = "--ds-sidebar-width";
 
 /** @hime5 portal.sidebar-store.resizing */
 const RESIZING = "data-sidebar-resizing";
@@ -60,8 +58,6 @@ export const ReadSidebar = Mount.make("ReadSidebar", {}, (_root: HTMLElement) =>
   Effect.sync(layoutOf),
 );
 
-const widthText = (width: number): string => `${String(width)}px`;
-
 /** @stability experimental */
 export const ApplySidebarWidth = Mount.make(
   "ApplySidebarWidth",
@@ -69,7 +65,7 @@ export const ApplySidebarWidth = Mount.make(
   (node: HTMLElement, _args, changes) =>
     Stream.runForEach(changes, ({ width }) =>
       Effect.sync(() => {
-        node.ownerDocument.documentElement.style.setProperty(WIDTH_VARIABLE, widthText(width));
+        sizeSidebar(node, width);
       }),
     ).pipe(Effect.as(Component.noop)),
 );
@@ -133,7 +129,7 @@ const drag = (
     moved ||= Math.abs(delta) > CLICK_SLOP;
     if (open && moved) {
       width = sidebarWidthOf(start + delta);
-      root.style.setProperty(WIDTH_VARIABLE, widthText(width));
+      sizeSidebar(rail, width);
     }
   };
   const release = (event: PointerEvent): void => {

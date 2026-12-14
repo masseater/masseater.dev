@@ -173,6 +173,7 @@ export {
   SidebarLabel,
   SidebarPanel,
   SidebarRail,
+  sizeSidebar,
 } from "./sidebar.ts";
 /** @stability experimental */
 export {
@@ -200,3 +201,36 @@ export {
 export type { DiagramBox, DiagramState } from "./diagram.ts";
 /** @stability experimental */
 export { FailedPage, NotFoundHeading } from "./fallback.ts";
+/** @stability experimental */
+export {
+  DomButton,
+  DomDisclosure,
+  DomDisclosureSummary,
+  DomHeading,
+  DomIcon,
+  DomLink,
+  DomProgress,
+  DomToggle,
+  dom,
+  paintSeries,
+  place,
+  pressToggle,
+} from "./dom.ts";
+/** @stability experimental */
+export type { Box, DomElement, DomProgressBar, PlainTag, ToggleSize } from "./dom.ts";
+/** @stability experimental */
+export {
+  Indicator,
+  Playhead,
+  SeriesText,
+  Swatch,
+  Timeline,
+  TimelineBody,
+  TimelineHead,
+  TimelineHeads,
+  TimelineLanes,
+} from "./timeline.ts";
+/** @stability experimental */
+export { themeColors } from "./theme-colors.ts";
+/** @stability experimental */
+export type { ResolvedScheme, ThemeColorName, ThemeColors } from "./theme-colors.ts";

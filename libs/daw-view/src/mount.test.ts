@@ -1,4 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
+import { defaultTheme, themeVariables } from "@masseater.dev/plover/theme";
 import { Effect, pipe, Array as Arr, Record as Rec, Option } from "effect";
 import type { Scope } from "effect";
 import { page } from "vite-plus/test/browser";
@@ -15,7 +16,7 @@ import type {
 } from "./index.ts";
 import { mountSong } from "./index.ts";
 
-import styles from "#/styles.css?inline";
+import kit from "@masseater.dev/plover/kit.css?inline";
 
 /** @hime5 daw-view.mount.test.timing */
 const TIMING = { tempo: 120, swing: 0.5, bars: 8, tail: 0.5 } as const;
@@ -326,10 +327,9 @@ interface Mounted {
 const attach = (song: Song): Effect.Effect<Mounted> =>
   Effect.sync(() => {
     const style = document.createElement("style");
-    style.textContent = styles;
+    style.textContent = `${themeVariables(defaultTheme)}\n${kit}`;
     document.head.append(style);
     const root = document.createElement("main");
-    document.body.classList.add("daw-song");
     document.body.append(root);
     const dispose = mountSong(root)(song);
     return { style, root, dispose };
@@ -463,7 +463,9 @@ const widenedTimeline = Effect.gen(function* widenedTimeline() {
   yield* Effect.promise(() => page.viewport(NARROW.width, NARROW.height));
   yield* mount(fixtureOf({}).song);
   yield* ready;
-  yield* Effect.promise(() => page.getByRole("button", { name: "トラックを横に広げる" }).click());
+  const widen = page.getByRole("button", { name: "トラックを横に広げる" });
+  yield* Effect.promise(() => widen.click());
+  yield* Effect.promise(() => widen.click());
   return page.getByRole("group", { name: "トラックのタイムライン" }).element();
 });
 

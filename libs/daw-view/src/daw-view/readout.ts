@@ -1,7 +1,7 @@
+import { SeriesText, Text, dom, paintSeries } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 
 import { glideAt, glides } from "#/daw-view/roll-layout.ts";
-import { make } from "#/dom.ts";
 import { trackColor, barBeat, noteName, eventsBetween } from "#/song/index.ts";
 import type { Tint, NoteEvent, Timing, Track } from "#/song/index.ts";
 
@@ -17,20 +17,11 @@ const MILLISECONDS = 1000;
 /** @hime5 daw-view.readout.gain-decimals */
 const GAIN_DECIMALS = 2;
 
-/** @hime5 daw-view.readout.swatch */
-const SWATCH = "--daw-swatch";
-
 /** @hime5 daw-view.readout.key */
 const KEY = "readout";
 
 /** @hime5 daw-view.readout.separator */
 const SEPARATOR = " · ";
-
-/** @hime5 daw-view.readout.class */
-const CLASS = {
-  track: "font-semibold text-(--daw-swatch)",
-  text: "text-ink",
-} as const;
 
 /** @hime5 daw-view.readout.readout-input */
 export interface ReadoutInput {
@@ -164,9 +155,9 @@ const keyOf = ({ entries, tail }: Readout, tint: Tint): string =>
 const nodesOf =
   (tint: Tint) =>
   ({ track, text }: Entry, index: number): readonly (HTMLElement | string)[] => {
-    const name = make("b")(CLASS.track, [track.name]);
-    name.style.setProperty(SWATCH, trackColor(tint)(track));
-    const nodes = [name, make("span")(CLASS.text, [` ${text}`])];
+    const name = SeriesText(Text(dom("b"), { bold: true })).children(track.name);
+    paintSeries(name, trackColor(tint)(track));
+    const nodes = [name, ` ${text}`];
     if (index > NONE) {
       return [SEPARATOR, ...nodes];
     }
@@ -181,6 +172,6 @@ export const paintReadout =
     if (node.dataset[KEY] !== key) {
       const nodes = pipe(readout.entries, Arr.flatMap(nodesOf(input.tint)));
       node.dataset[KEY] = key;
-      node.replaceChildren(...nodes, readout.tail);
+      node.replaceChildren(...nodes, Text(dom("span"), { quiet: true }).children(readout.tail));
     }
   };

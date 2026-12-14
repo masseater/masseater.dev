@@ -1,9 +1,11 @@
+import { pressToggle } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 
 import { barSeconds, barBeat, clock } from "#/song/index.ts";
 import type { Structure } from "#/song/index.ts";
 
 import { messages } from "./messages.ts";
+import { showPlaying } from "./page.ts";
 import type { Shell } from "./shell.ts";
 import { mark, say } from "./stage-text.ts";
 
@@ -28,29 +30,30 @@ const labelOf = ({ structure, model }: Shell, time: number): string => {
   return sectionAt(structure, time);
 };
 
-const stateOf = (active: boolean): Readonly<{ state: string; label: string }> => {
+const playLabel = (active: boolean): string => {
   if (active) {
-    return { state: "playing", label: messages.text("pause") };
+    return messages.text("pause");
   }
-  return { state: "paused", label: messages.text("play") };
+  return messages.text("play");
 };
 
 const paintPlay = ({ parts, transport, model }: Shell): void => {
   const { play } = parts.header;
   const waiting = transport.waiting() && model.read().phase.status === "loading";
-  const { state, label } = stateOf(transport.playing() || waiting);
-  mark(play)("data-state", state);
-  mark(play)("aria-label", label);
-  mark(play)("data-waiting", String(waiting));
-  mark(parts.tracks.follow)("aria-pressed", String(model.read().follow));
+  const active = transport.playing() || waiting;
+  showPlaying(play, active);
+  mark(play)("aria-label", playLabel(active));
+  play.toggleAttribute("data-pulse", waiting);
+  pressToggle(parts.tracks.follow, model.read().follow);
 };
 
 const paintProgress = ({ parts, model }: Shell): void => {
   const { phase } = model.read();
   const { header } = parts;
-  mark(header.progress)("data-done", String(phase.status === "ready"));
   if (phase.status === "loading") {
-    mark(header.progress)("value", String(phase.share));
+    header.progress.show(Option.some(phase.share));
+  } else {
+    header.progress.show(Option.none());
   }
   if (phase.status === "ready") {
     say(header.total)(clock(phase.seconds));

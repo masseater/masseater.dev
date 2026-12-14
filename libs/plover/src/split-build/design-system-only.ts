@@ -13,6 +13,8 @@ import type { Plugin } from "vite-plus";
 import { Visitor } from "vite/rolldown/utils";
 import type { ESTree } from "vite/rolldown/utils";
 
+import { REPLACED_TAGS } from "#/design-system/dom.ts";
+
 import { SOURCE } from "./app-files.ts";
 import { BuildError } from "./build-error.ts";
 import { run } from "./load-sources.ts";
@@ -27,44 +29,19 @@ const BLOCKED_MODULES = [
 ] as const;
 
 /** @hime5 plover.design-system-only.replacements */
-const REPLACEMENTS: ReadonlyMap<string, string> = new Map([
-  ["a", "Link or ButtonLink"],
-  ["button", "Button"],
-  ["input", "Input or NumberField"],
-  ["select", "NativeSelect or Select"],
-  ["option", "SelectOption"],
-  ["textarea", "TextArea"],
-  ["form", "Form"],
-  ["label", "Label or Field"],
-  ["fieldset", "Fieldset"],
-  ["legend", "Fieldset"],
-  ["dialog", "Dialog or AlertDialog"],
-  ["details", "Disclosure, Collapsible or Accordion"],
-  ["summary", "DisclosureSummary, Collapsible or Accordion"],
-  ["table", "Table"],
-  ["thead", "TableHeader"],
-  ["tbody", "TableBody"],
-  ["tfoot", "TableBody"],
-  ["tr", "TableRow"],
-  ["th", "TableHead or TableRowHead"],
-  ["td", "TableCell"],
-  ["caption", "TableCaption"],
-  ["progress", "Progress"],
-  ["meter", "Meter"],
-  ["img", "Image"],
-  ["h1", "Heading"],
-  ["h2", "Heading"],
-  ["h3", "Heading"],
-  ["h4", "Heading"],
-  ["h5", "Heading"],
-  ["h6", "Heading"],
-]);
+const REPLACEMENTS: ReadonlyMap<string, string> = new Map(REPLACED_TAGS);
 
 /** @hime5 plover.design-system-only.look-methods */
 const LOOK_METHODS: ReadonlySet<string> = new Set(["class", "style"]);
 
 /** @hime5 plover.design-system-only.look-attributes */
 const LOOK_ATTRIBUTES: ReadonlySet<string> = new Set(["class", "className", "style"]);
+
+/** @hime5 plover.design-system-only.dom-look-members */
+const DOM_LOOK_MEMBERS: ReadonlySet<string> = new Set(["className", "classList"]);
+
+/** @hime5 plover.design-system-only.dom-look-invariant */
+const DOM_LOOK = "plover/design-system-only/dom-look";
 
 /** @hime5 plover.design-system-only.builder */
 const BUILDER = "html";
@@ -123,6 +100,13 @@ const lookFinding = (at: number, what: string): Finding => ({
   fix: `Lay it out with Stack, Cluster, Grid, Split, Surface, Text or another part of ${ENTRY}.`,
 });
 
+const domLookFinding = (at: number, what: string): Finding => ({
+  invariantId: DOM_LOOK,
+  at,
+  problem: `${what} sets the look of an element by hand.`,
+  fix: `Build the element with dom() and the parts of ${ENTRY}, and size it with place().`,
+});
+
 const tagFinding = (at: number, tag: string): Finding => ({
   invariantId: "plover/design-system-only/raw-element",
   at,
@@ -177,6 +161,41 @@ const attrsFindings = (
     Arr.map((name) => lookFinding(at, `.attrs({ ${name} })`)),
   );
 
+const literalOf = (node: ESTree.Node): Option.Option<string> => {
+  if (node.type === "Literal" && Predicate.isString(node.value)) {
+    return Option.some(node.value);
+  }
+  return Option.none();
+};
+
+const setAttributeFindings = (
+  at: number,
+  method: Option.Option<string>,
+  first: Option.Option<ESTree.Node>,
+): readonly Finding[] =>
+  pipe(
+    first,
+    Option.filter(() => Option.contains(method, "setAttribute")),
+    Option.flatMap(literalOf),
+    Option.filter((name) => LOOK_ATTRIBUTES.has(name)),
+    Option.map((name) => domLookFinding(at, `setAttribute("${name}")`)),
+    Option.toArray,
+  );
+
+const createdFindings = (
+  at: number,
+  method: Option.Option<string>,
+  first: Option.Option<ESTree.Node>,
+): readonly Finding[] =>
+  pipe(
+    first,
+    Option.filter(() => Option.contains(method, "createElement")),
+    Option.flatMap(literalOf),
+    Option.filter((tag) => REPLACEMENTS.has(tag)),
+    Option.map((tag) => tagFinding(at, tag)),
+    Option.toArray,
+  );
+
 const callFindings = (call: ESTree.CallExpression): readonly Finding[] => {
   if (call.callee.type !== "MemberExpression" || call.callee.computed) {
     return [];
@@ -187,7 +206,27 @@ const callFindings = (call: ESTree.CallExpression): readonly Finding[] => {
     ...methodFindings(call.start, method),
     ...attrFindings(call.start, method, first),
     ...attrsFindings(call.start, method, first),
+    ...setAttributeFindings(call.start, method, first),
+    ...createdFindings(call.start, method, first),
   ];
+};
+
+const domMemberFindings = (node: ESTree.MemberExpression): readonly Finding[] => {
+  if (node.computed) {
+    return [];
+  }
+  const own = pipe(
+    keyName(node.property),
+    Option.filter((name) => DOM_LOOK_MEMBERS.has(name)),
+    Option.map((name) => domLookFinding(node.start, `.${name}`)),
+    Option.toArray,
+  );
+  const { object } = node;
+  const styled =
+    object.type === "MemberExpression" &&
+    !object.computed &&
+    Option.contains(keyName(object.property), "style");
+  return [...own, ...Arr.filter([domLookFinding(object.start, ".style")], () => styled)];
 };
 
 const memberFinding = (
@@ -346,7 +385,7 @@ export const designFindings = (program: ESTree.Program): readonly Finding[] => {
       found.push(...callFindings(node));
     },
     MemberExpression: (node): void => {
-      found.push(...memberFinding(node, handed));
+      found.push(...memberFinding(node, handed), ...domMemberFindings(node));
     },
   }).visit(program);
   return found;
@@ -416,7 +455,9 @@ export const designGate: Gate = {
   findings: designFindings,
   allowed: (file) =>
     paintsItself(file).pipe(
-      Effect.map((widget): ReadonlySet<string> => new Set(Arr.filter([STYLE_SHEET], () => widget))),
+      Effect.map(
+        (widget): ReadonlySet<string> => new Set(Arr.filter([STYLE_SHEET, DOM_LOOK], () => widget)),
+      ),
     ),
 };
 

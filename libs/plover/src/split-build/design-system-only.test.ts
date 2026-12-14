@@ -7,7 +7,7 @@ import { designGate, handWrittenSheets, paintsItself } from "./design-system-onl
 import { findingsIn } from "./source-gate.ts";
 
 /** @hime5 plover.design-system-only.test.counts */
-const COUNT = { imports: 3, elements: 7, looks: 4, sheets: 2 } as const;
+const COUNT = { imports: 3, elements: 7, looks: 4, sheets: 2, domLooks: 5, created: 2 } as const;
 
 const invariantsOf = (code: string): Promise<readonly string[]> =>
   findingsIn(designGate, "/app/src/page.ts", code).pipe(
@@ -46,6 +46,27 @@ test("a class, a style or a class attribute written by the app fails the build",
       html.div.attrs({ style: "color: red" });
     `),
   ).resolves.toStrictEqual(Arr.replicate("plover/design-system-only/look", COUNT.looks)));
+
+test("a class, a class list, an inline style or a class attribute set on a DOM node fails the build", () =>
+  expect(
+    invariantsOf(`
+      node.className = "card";
+      node.classList.add("card");
+      node.style.height = "4px";
+      node.style.setProperty("--x", "1");
+      node.setAttribute("style", "color: red");
+    `),
+  ).resolves.toStrictEqual(Arr.replicate("plover/design-system-only/dom-look", COUNT.domLooks)));
+
+test("a control or heading created with createElement fails the build", () =>
+  expect(
+    invariantsOf(`
+      document.createElement("button");
+      document.createElement("h2");
+      document.createElement("canvas");
+      document.createElement(tag);
+    `),
+  ).resolves.toStrictEqual(Arr.replicate("plover/design-system-only/raw-element", COUNT.created)));
 
 test("parts of the design system, layout elements and elements handed to a kit part pass", () =>
   expect(

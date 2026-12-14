@@ -1,3 +1,4 @@
+import { DomLink } from "@masseater.dev/plover/ui";
 import { DateTime, Effect, Schema } from "effect";
 import { Atom } from "effect/reactivity";
 
@@ -21,11 +22,9 @@ export const encodeRecord = (record: RecordedSession): Effect.Effect<string> =>
 
 const download = (json: string, name: string): Effect.Effect<void> =>
   Effect.sync(() => {
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([json], { type: "application/json" }));
-    link.download = name;
-    link.click();
-    URL.revokeObjectURL(link.href);
+    const href = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    DomLink({ href }).attrs({ download: name }).node.click();
+    URL.revokeObjectURL(href);
   });
 
 /**

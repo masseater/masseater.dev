@@ -1,5 +1,5 @@
 import { verbatim } from "@masseater.dev/plover";
-import { Heading, Stack } from "@masseater.dev/plover/ui";
+import { Heading, Page } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
@@ -11,7 +11,7 @@ export const SongView = <Msg>({
   slug,
   title,
 }: Readonly<{ html: Html.H<Msg>; slug: string; title: string }>): HtmlElement<Msg, "main"> =>
-  Stack(html.main, { gap: "none" }).children(
+  Page(html.main, { width: "xl", gap: "none" }).children(
     Heading(html, { level: 1, hidden: true }).children(verbatim(title)),
     html.div.onMount(DawStage({ slug })),
   );

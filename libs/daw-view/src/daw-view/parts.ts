@@ -1,21 +1,10 @@
+import { Stack, dom } from "@masseater.dev/plover/ui";
 import { Option } from "effect";
 
 import { deckOf, headerOf } from "./page.ts";
 import type { Deck, Header, Heading } from "./page.ts";
 import { creditsOf, rollPanel, tracksPanel } from "./panels.ts";
 import type { Credit, RollPanel, TracksPanel } from "./panels.ts";
-
-/** @hime5 daw-view.parts.root */
-const ROOT = [
-  "mx-auto",
-  "max-w-[1180px]",
-  "pt-10",
-  "pe-[max(16px,env(safe-area-inset-right,0px))]",
-  "pb-14",
-  "ps-[max(16px,env(safe-area-inset-left,0px))]",
-  "max-sm:pt-7",
-  "max-sm:pb-12",
-] as const;
 
 /** @hime5 daw-view.parts */
 export interface Parts {
@@ -49,14 +38,15 @@ export const partsOf =
       tracks: tracksPanel(),
       roll: rollPanel(),
     };
-    root.classList.add(...ROOT);
     root.replaceChildren(
       ...root.childNodes,
-      parts.header.node,
-      parts.deck.node,
-      parts.tracks.node,
-      parts.roll.node,
-      creditsOf(content.credits),
+      Stack(dom("div"), { gap: "md" }).children(
+        parts.header.node,
+        parts.deck.node,
+        parts.tracks.node,
+        parts.roll.node,
+        creditsOf(content.credits),
+      ),
     );
     return parts;
   };
