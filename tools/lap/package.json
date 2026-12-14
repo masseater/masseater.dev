@@ -11,6 +11,7 @@
     "#/*": "./src/*"
   },
   "dependencies": {
+    "@effect/sql-sqlite-node": "catalog:",
     "@r_masseater/node-repo": "catalog:",
     "effect": "catalog:stack"
   },

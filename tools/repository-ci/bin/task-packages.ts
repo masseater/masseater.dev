@@ -1,6 +1,9 @@
 #!/usr/bin/env node
-import { runMain } from "@r_masseater/node-repo/node-main";
+import { enableCompileCache } from "node:module";
 
-import { listTaskPackages } from "#/list-task-packages/index.ts";
+enableCompileCache();
+
+const { runMain } = await import("@r_masseater/node-repo/node-main");
+const { listTaskPackages } = await import("#/list-task-packages/index.ts");
 
 runMain("task-packages")(listTaskPackages);

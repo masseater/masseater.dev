@@ -1,4 +1,8 @@
 #!/usr/bin/env node
-import { runPrivateNames } from "#/private-names-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runPrivateNames } = await import("#/private-names-command.ts");
 
 runPrivateNames();

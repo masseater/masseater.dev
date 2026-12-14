@@ -1,6 +1,9 @@
 #!/usr/bin/env node
-import { runMain } from "@r_masseater/node-repo/node-main";
+import { enableCompileCache } from "node:module";
 
-import { reportDeployFailure } from "#/report-deploy-failure/index.ts";
+enableCompileCache();
+
+const { runMain } = await import("@r_masseater/node-repo/node-main");
+const { reportDeployFailure } = await import("#/report-deploy-failure/index.ts");
 
 runMain("deploy-failure")(reportDeployFailure);

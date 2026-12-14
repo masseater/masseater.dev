@@ -1,4 +1,8 @@
 #!/usr/bin/env node
-import { runWriteSite } from "#/write-site-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runWriteSite } = await import("#/write-site-command.ts");
 
 runWriteSite();

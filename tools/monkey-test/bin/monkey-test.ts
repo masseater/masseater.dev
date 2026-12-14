@@ -1,5 +1,8 @@
-import { runMain } from "@r_masseater/node-repo/node-main";
+import { enableCompileCache } from "node:module";
 
-import { monkeyTest } from "#/monkey-test.ts";
+enableCompileCache();
+
+const { runMain } = await import("@r_masseater/node-repo/node-main");
+const { monkeyTest } = await import("#/monkey-test.ts");
 
 runMain("monkey-test")(monkeyTest);

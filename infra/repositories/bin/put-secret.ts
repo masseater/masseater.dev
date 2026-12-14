@@ -1,4 +1,8 @@
 #!/usr/bin/env node
-import { runPutSecret } from "#/put-secret-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runPutSecret } = await import("#/put-secret-command.ts");
 
 runPutSecret();

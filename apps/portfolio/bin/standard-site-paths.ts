@@ -1,3 +1,7 @@
-import { runStandardSitePaths } from "#/standard-site-paths-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runStandardSitePaths } = await import("#/standard-site-paths-command.ts");
 
 runStandardSitePaths();

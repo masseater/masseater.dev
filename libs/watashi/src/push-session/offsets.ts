@@ -1,6 +1,8 @@
 import type { FileParams } from "@masseater.dev/watashi-protocol";
-import { Effect, FileSystem, Option, Path, Schema, String as Str } from "effect";
-import type { PlatformError } from "effect";
+import { inSqliteStore } from "@r_masseater/node-repo/sqlite-store";
+import { Effect, Option, Path, Schema } from "effect";
+import { KeyValueStore } from "effect/persistence";
+import type { SqlError } from "effect/sql";
 
 /**
  * @hime5 watashi.offsets.saved
@@ -8,58 +10,40 @@ import type { PlatformError } from "effect";
  */
 export type Saved = Readonly<{ home: string; key: FileParams }>;
 
-/** @hime5 watashi.offsets.offsets */
-const Offsets = Schema.fromJsonString(Schema.Record(Schema.String, Schema.Int));
+/**
+ * @hime5 watashi.offsets.offset-error
+ * @internal
+ */
+export type OffsetError = KeyValueStore.KeyValueStoreError | Schema.SchemaError | SqlError.SqlError;
 
-const decodeOffsets = Schema.decodeUnknownOption(Offsets);
+/** @hime5 watashi.offsets.file */
+const OFFSETS_FILE = "offsets.db";
 
-const encodeOffsets = Schema.encodeEffect(Offsets);
+/** @hime5 watashi.offsets.offset */
+const Offset = Schema.Int;
 
-const safe = Str.replaceAll(/[^\w.-]/gu, "_");
+const keyOf = ({ kind, session, file }: FileParams): string => `${kind}\0${session}\0${file}`;
 
-const offsetsFile = ({ home, key }: Saved): Effect.Effect<string, never, Path.Path> =>
+const inOffsets = <Value, Failure>(
+  home: string,
+  use: (store: KeyValueStore.SchemaStore<typeof Offset>) => Effect.Effect<Value, Failure>,
+): Effect.Effect<Value, Failure | SqlError.SqlError, Path.Path> =>
   Effect.service(Path.Path).pipe(
-    Effect.map((path) => path.join(home, "offsets", safe(key.kind), `${safe(key.session)}.json`)),
+    Effect.flatMap((path) =>
+      inSqliteStore({ file: path.join(home, OFFSETS_FILE) }, (store) =>
+        use(KeyValueStore.toSchemaStore(store, Offset)),
+      ),
+    ),
   );
 
-const readOffsets = (
-  file: string,
-): Effect.Effect<Readonly<Record<string, number>>, never, FileSystem.FileSystem> =>
-  Effect.gen(function* read() {
-    const fs = yield* FileSystem.FileSystem;
-    const text = yield* Effect.option(fs.readFileString(file));
-    return text.pipe(
-      Option.flatMap(decodeOffsets),
-      Option.getOrElse(() => ({})),
-    );
-  });
-
 /** @internal */
-export const savedOffset = (
-  saved: Saved,
-): Effect.Effect<Option.Option<number>, never, FileSystem.FileSystem | Path.Path> =>
-  offsetsFile(saved).pipe(
-    Effect.flatMap(readOffsets),
-    Effect.map((offsets) => Option.fromNullishOr(offsets[saved.key.file])),
+export const savedOffset = (saved: Saved): Effect.Effect<Option.Option<number>, never, Path.Path> =>
+  inOffsets(saved.home, (store) => store.get(keyOf(saved.key))).pipe(
+    Effect.orElseSucceed(() => Option.none()),
   );
 
 /** @internal */
 export const saveOffset = (
   saved: Saved & Readonly<{ offset: number }>,
-): Effect.Effect<
-  void,
-  PlatformError.PlatformError | Schema.SchemaError,
-  FileSystem.FileSystem | Path.Path
-> =>
-  Effect.gen(function* save() {
-    const fs = yield* FileSystem.FileSystem;
-    const path = yield* Path.Path;
-    const target = yield* offsetsFile(saved);
-    const directory = path.dirname(target);
-    yield* fs.makeDirectory(directory, { recursive: true });
-    const current = yield* readOffsets(target);
-    const next = yield* encodeOffsets({ ...current, [saved.key.file]: saved.offset });
-    const temp = yield* fs.makeTempFile({ directory, prefix: ".offsets-" });
-    yield* fs.writeFileString(temp, next);
-    yield* fs.rename(temp, target);
-  });
+): Effect.Effect<void, OffsetError, Path.Path> =>
+  inOffsets(saved.home, (store) => store.set(keyOf(saved.key), saved.offset));

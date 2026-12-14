@@ -1,4 +1,8 @@
 #!/usr/bin/env node
-import { runItems } from "#/index.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runItems } = await import("#/index.ts");
 
 runItems();

@@ -120,7 +120,7 @@ export const uploadChunk = (
   Schema.encodeEffect(ChunkQuery)(upload.params).pipe(
     Effect.map((urlParams) =>
       HttpClientRequest.put(CONVERSATIONS_PATH, { urlParams }).pipe(
-        HttpClientRequest.bodyUint8Array(upload.body, "application/gzip"),
+        HttpClientRequest.bodyUint8Array(upload.body, "application/zstd"),
       ),
     ),
     Effect.flatMap(HttpClient.execute),

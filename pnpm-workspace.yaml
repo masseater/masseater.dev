@@ -58,17 +58,17 @@ catalog:
   "@better-auth/passkey": 1.7.30
   "@modelcontextprotocol/client": 2.5.0
   "@modelcontextprotocol/server": 2.5.0
-  "@r_masseater/agent-effect-plugins": 0.11.0
+  "@r_masseater/agent-effect-plugins": 0.13.0
   "@r_masseater/h56m": 0.10.1
-  "@r_masseater/intent-book": 0.10.0
-  "@r_masseater/node-repo": 0.8.0
+  "@r_masseater/intent-book": 0.11.0
+  "@r_masseater/node-repo": 0.10.0
   "@r_masseater/react-ui": 0.4.2
   "@r_masseater/workers-otel": 0.11.0
-  "@r_masseater/injection-bisect": 0.8.0
-  "@r_masseater/web-vitals-flow": 0.6.0
-  "@r_masseater/workers-tracing": 0.14.3
+  "@r_masseater/injection-bisect": 0.9.0
+  "@r_masseater/web-vitals-flow": 0.7.0
+  "@r_masseater/workers-tracing": 0.15.0
   "@r_masseater/msch": 0.175.0
-  "@r_masseater/fumx": 0.8.0
+  "@r_masseater/fumx": 0.10.0
   srvx: 1.0.9
   publint: 0.3.25
   "@discordjs/voice": 0.19.2
@@ -148,9 +148,9 @@ catalog:
   sequoia-cli: 0.5.8
   "@atproto/api": 0.33.3
   "@effect/ai-openrouter": 4.2.1
+  "@effect/sql-sqlite-node": 4.2.1
   jsonc-parser: 3.3.1
   entities: 9.0.0
-  fflate: 0.8.4
   fast-png: 8.0.0
   tesseract.js: 7.0.0
   playwright-core: 1.65.2

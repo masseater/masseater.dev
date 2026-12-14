@@ -1,3 +1,5 @@
+import { stripVTControlCharacters } from "node:util";
+
 import { bridgePort } from "@masseater.dev/sts2-protocol";
 import {
   Array as Arr,
@@ -85,7 +87,10 @@ const runHost = Effect.fn("vm.runHost")(
       ChildProcess.make("ssh", [...SSH_OPTIONS, SSH_HOST, hostCommand(script, parameters)]),
     );
     const [output, exitCode] = yield* Effect.all(
-      [handle.all.pipe(Stream.decodeText, Stream.mkString), handle.exitCode],
+      [
+        handle.all.pipe(Stream.decodeText, Stream.mkString, Effect.map(stripVTControlCharacters)),
+        handle.exitCode,
+      ],
       { concurrency: "unbounded" },
     );
     const result: Output = { exitCode, output };

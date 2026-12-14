@@ -1,3 +1,7 @@
-import { runClaimNames } from "#/claim-names-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runClaimNames } = await import("#/claim-names-command.ts");
 
 runClaimNames();

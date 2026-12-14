@@ -1,3 +1,7 @@
-import { runInvoiceRescore } from "#/invoice-rescore-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runInvoiceRescore } = await import("#/invoice-rescore-command.ts");
 
 runInvoiceRescore();

@@ -4,6 +4,7 @@ import { Array as Arr, Effect, Match, Number as Num, Option, pipe } from "effect
 
 import type { ConversationChunk } from "#/db/index.ts";
 
+import { decodedText } from "./chunk-encoding.server.ts";
 import type { ReadRequest, View } from "./conversation-input.ts";
 import { ConversationObjects } from "./conversation-objects.server.ts";
 import { chunksFrom, filesOf } from "./conversation-store.server.ts";
@@ -48,14 +49,7 @@ const objectOf = Effect.fn("conversation.object")(function* objectOf(chunk: Conv
 export const chunkText = (
   chunk: ConversationChunk,
 ): Effect.Effect<string, UpstreamFailed, ConversationObjects> =>
-  objectOf(chunk).pipe(
-    Effect.flatMap((object) =>
-      Effect.tryPromise({
-        try: () => new Response(object.body.pipeThrough(new DecompressionStream("gzip"))).text(),
-        catch: fail,
-      }),
-    ),
-  );
+  objectOf(chunk).pipe(Effect.flatMap((object) => decodedText(chunk.objectKey, object.body, fail)));
 
 /** @hime5 watashi-mcp.conversation-read.server.first-index */
 const FIRST_INDEX = 0;

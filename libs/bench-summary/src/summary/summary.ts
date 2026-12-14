@@ -86,6 +86,8 @@ const TaskResultSchema = Schema.Struct({
   hard: MetricSchema,
   p50Ms: Schema.Finite,
   p95Ms: Schema.Finite,
+  p50IntervalMs: Schema.optionalKey(IntervalSchema),
+  p95IntervalMs: Schema.optionalKey(IntervalSchema),
   costUsd: Schema.Finite,
 });
 

@@ -1,6 +1,6 @@
 import { ChunkQuery, FileQuery } from "@masseater.dev/watashi-protocol";
 import type { ChunkParams } from "@masseater.dev/watashi-protocol";
-import { Clock, Effect, Option, Schema, String as Str, pipe } from "effect";
+import { Clock, Effect, Option, Result, Schema, String as Str, pipe } from "effect";
 
 import { BAD_REQUEST, CONFLICT, TOO_LARGE, json, storageFailed, withStatus } from "#/api/index.ts";
 import type { Principal } from "#/auth/index.server.ts";
@@ -9,8 +9,11 @@ import {
   appendChunk,
   chunkAt,
   committedEnd,
+  contentTypeOf,
+  encodingOf,
+  suffixOf,
 } from "#/conversation/index.server.ts";
-import type { FileKey } from "#/conversation/index.server.ts";
+import type { ChunkEncoding, FileKey } from "#/conversation/index.server.ts";
 import { fileKeyOf, paramsOf } from "#/conversation/index.ts";
 import type { Database, WriteFailure } from "#/db/index.server.ts";
 import { nowIso, stored } from "#/db/index.server.ts";
@@ -25,7 +28,7 @@ type UploadStatus = "ok" | "conflict" | "error";
 type Stored = Readonly<{ response: Response; status: UploadStatus }>;
 
 /** @hime5 watashi-mcp.store-conversations.conversation-upload.upload */
-type Upload = Readonly<{ params: ChunkParams; body: Uint8Array }>;
+type Upload = Readonly<{ params: ChunkParams; body: Uint8Array; encoding: ChunkEncoding }>;
 
 /** @hime5 watashi-mcp.store-conversations.conversation-upload.placed */
 type Placed = Upload & Readonly<{ key: FileKey; objectKey: string }>;
@@ -36,23 +39,11 @@ const MAX_BODY_BYTES = 16_777_216;
 /** @hime5 watashi-mcp.conversation-upload.server.offset-width */
 const OFFSET_WIDTH = 12;
 
-/** @hime5 watashi-mcp.conversation-upload.server.first-byte */
-const FIRST_BYTE = 0;
-
-/** @hime5 watashi-mcp.conversation-upload.server.second-byte */
-const SECOND_BYTE = 1;
-
-/** @hime5 watashi-mcp.conversation-upload.server.gzip-first */
-const GZIP_FIRST = 31;
-
-/** @hime5 watashi-mcp.conversation-upload.server.gzip-second */
-const GZIP_SECOND = 139;
-
-const isGzip = (body: Uint8Array): boolean =>
-  body[FIRST_BYTE] === GZIP_FIRST && body[SECOND_BYTE] === GZIP_SECOND;
-
-const objectKeyOf = ({ key, params }: Pick<Placed, "key" | "params">): string =>
-  `${key.kind}/${key.sessionId}/${key.file}/${pipe(String(params.start), Str.padStart(OFFSET_WIDTH, "0"))}-${String(params.end)}.jsonl.gz`;
+const objectKeyOf = (
+  { key, params }: Pick<Placed, "key" | "params">,
+  encoding: ChunkEncoding,
+): string =>
+  `${key.kind}/${key.sessionId}/${key.file}/${pipe(String(params.start), Str.padStart(OFFSET_WIDTH, "0"))}-${String(params.end)}${suffixOf(encoding)}`;
 
 const conflictAt = (key: FileKey): Effect.Effect<Stored, never, Database> =>
   committedEnd(key).pipe(
@@ -129,10 +120,12 @@ const place = Effect.fn("conversation.place")(function* place(upload: Upload) {
   if (upload.params.start !== committed) {
     return { response: withStatus(CONFLICT)({ expected: committed }), status: "conflict" as const };
   }
-  const objectKey = objectKeyOf({ key, params: upload.params });
+  const objectKey = objectKeyOf({ key, params: upload.params }, upload.encoding);
   const objects = yield* ConversationObjects;
   yield* stored(() =>
-    objects.put(objectKey, upload.body, { httpMetadata: { contentType: "application/gzip" } }),
+    objects.put(objectKey, upload.body, {
+      httpMetadata: { contentType: contentTypeOf(upload.encoding) },
+    }),
   );
   return yield* commit({ ...upload, key, objectKey });
 });
@@ -183,18 +176,15 @@ const accept = Effect.fn("conversation.accept")(function* accept(
   return placement.response;
 });
 
-const rejectBody = (body: Uint8Array): Option.Option<Response> =>
-  Option.orElse(
-    Option.liftPredicate(
-      withStatus(TOO_LARGE)({ error: "body too large" }),
-      () => body.byteLength > MAX_BODY_BYTES,
-    ),
-    () =>
-      Option.liftPredicate(
-        withStatus(BAD_REQUEST)({ error: "body must be gzip" }),
-        () => !isGzip(body),
-      ),
-  );
+const checkedBody = (body: Uint8Array): Result.Result<ChunkEncoding, Response> => {
+  if (body.byteLength > MAX_BODY_BYTES) {
+    return Result.fail(withStatus(TOO_LARGE)({ error: "body too large" }));
+  }
+  return Option.match(encodingOf(body), {
+    onNone: () => Result.fail(withStatus(BAD_REQUEST)({ error: "body must be gzip or zstd" })),
+    onSome: Result.succeed,
+  });
+};
 
 const decodeChunkQuery = (request: Request): Option.Option<ChunkParams> =>
   pipe(
@@ -214,9 +204,9 @@ export const upload = Effect.fn("conversation.upload")(function* upload(
   }
   const buffer = yield* Effect.promise(() => request.arrayBuffer());
   const body = new Uint8Array(buffer);
-  return yield* Option.match(rejectBody(body), {
-    onSome: Effect.succeed,
-    onNone: () => accept({ params: params.value, body }, principal),
+  return yield* Result.match(checkedBody(body), {
+    onFailure: Effect.succeed,
+    onSuccess: (encoding) => accept({ params: params.value, body, encoding }, principal),
   });
 });
 

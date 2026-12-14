@@ -39,6 +39,7 @@
     "provenance": true
   },
   "dependencies": {
+    "@effect/sql-sqlite-node": "catalog:",
     "@r_masseater/h56m": "catalog:"
   },
   "devDependencies": {

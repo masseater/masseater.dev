@@ -1,4 +1,5 @@
 import { query } from "@anthropic-ai/claude-agent-sdk";
+import { sqliteStore } from "@r_masseater/node-repo/sqlite-store";
 import {
   Context,
   Duration,
@@ -13,7 +14,7 @@ import {
   pipe,
 } from "effect";
 import { Hex } from "effect/encoding";
-import { KeyValueStore, PersistedCache, Persistable, Persistence } from "effect/persistence";
+import { PersistedCache, Persistable, Persistence } from "effect/persistence";
 
 import { BenchStore, makeCache, toJson } from "./store.ts";
 import type { Cached } from "./store.ts";
@@ -87,7 +88,7 @@ const makeStore = Effect.gen(function* makeStore() {
   const makePersistedCache = Effect.fn("makePersistedCache")(function* makePersistedCache<
     Codec extends Schema.Codec<unknown, unknown>,
   >(storeId: string, success: Codec, keep: (value: Codec["Type"]) => boolean) {
-    const store = KeyValueStore.layerFileSystem(benchPath("cache"));
+    const store = sqliteStore({ file: benchPath("cache", "bench.db") });
     const persistence = yield* Layer.build(Persistence.layerKvs.pipe(Layer.provide(store)));
     const Call = Persistable.Class<{
       payload: { key: string; compute: Effect.Effect<Codec["Type"]> };

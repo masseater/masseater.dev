@@ -1,3 +1,7 @@
-import { runExtract } from "#/extract/index.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runExtract } = await import("#/extract/index.ts");
 
 runExtract();

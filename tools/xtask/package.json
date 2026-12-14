@@ -4,6 +4,9 @@
   "private": true,
   "description": "Bundles the Rust audio plugin for release.",
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "devDependencies": {
     "@r_masseater/msch": "catalog:",
     "vite-plus": "catalog:stack"

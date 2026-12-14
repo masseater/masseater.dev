@@ -1,16 +1,18 @@
+import { ZipEntry } from "node:zlib";
+
 import { listWorkflowRunArtifacts, listWorkflowRuns } from "@distilled.cloud/github/actions";
 import {
   Array as Arr,
   DateTime,
   Effect,
   FileSystem,
+  Option,
   Path,
   Stream,
   String as Str,
   pipe,
 } from "effect";
 import { HttpClient, HttpClientRequest } from "effect/http";
-import { unzip } from "fflate";
 
 import { PAGE_SIZE, githubToken } from "#/api/index.ts";
 import type { Repository } from "#/api/index.ts";
@@ -65,16 +67,23 @@ const zipOf = Effect.fn("timeSpans.zip")(function* zipOf(repository: Repository,
   return new Uint8Array(buffer);
 });
 
-const unzipped = (bytes: Uint8Array): Effect.Effect<Readonly<Record<string, Uint8Array>>, Error> =>
-  Effect.callback<Readonly<Record<string, Uint8Array>>, Error>((resume) => {
-    unzip(bytes, (failure, files) => {
-      if (failure === null) {
-        resume(Effect.succeed(files));
-      } else {
-        resume(Effect.fail(failure));
-      }
-    });
-  });
+const entryOf = (bytes: Uint8Array, name: string): Effect.Effect<Uint8Array, Error> =>
+  Effect.try({
+    try: () =>
+      Arr.findFirst(Arr.fromIterable(ZipEntry.read(bytes)), (entry) => entry.name === name),
+    catch: (cause) => new Error("the artifact is not a ZIP archive", { cause }),
+  }).pipe(
+    Effect.flatMap(
+      Option.match({
+        onNone: () => Effect.succeed(new Uint8Array()),
+        onSome: (entry) =>
+          Effect.tryPromise({
+            try: () => entry.content(),
+            catch: (cause) => new Error(`${name} could not be read from the artifact`, { cause }),
+          }),
+      }),
+    ),
+  );
 
 const saveArtifact = Effect.fn("timeSpans.save")(function* saveArtifact(
   input: Readonly<{ repository: Repository; into: string; runId: number; artifactId: number }>,
@@ -82,13 +91,10 @@ const saveArtifact = Effect.fn("timeSpans.save")(function* saveArtifact(
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const bytes = yield* zipOf(input.repository, input.artifactId);
-  const files = yield* unzipped(bytes);
+  const content = yield* entryOf(bytes, FILE_NAME);
   const directory = path.join(input.into, `${String(input.runId)}-${String(input.artifactId)}`);
   yield* fileSystem.makeDirectory(directory, { recursive: true });
-  yield* fileSystem.writeFile(
-    path.join(directory, FILE_NAME),
-    files[FILE_NAME] ?? new Uint8Array(),
-  );
+  yield* fileSystem.writeFile(path.join(directory, FILE_NAME), content);
   return directory;
 });
 

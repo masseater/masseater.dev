@@ -12,14 +12,14 @@ const NOTES = "nimado の曲の対応表とニコニコの再生数。YouTube �
 /** @hime5 nimado-collect.release-state.title */
 const TITLE = "nimado data";
 
-/** @hime5 nimado-collect.release-state.gzip */
-const GZIP = ".gz";
+/** @hime5 nimado-collect.release-state.zstd */
+const ZSTD = ".zst";
 
 /** @hime5 nimado-collect.release-state.nico-days */
 const NICO_DAYS = "data/days/nico";
 
 /** @hime5 nimado-collect.release-state.nico-days-archive */
-const NICO_DAYS_ARCHIVE = "nico-days.tar.gz";
+const NICO_DAYS_ARCHIVE = "nico-days.tar.zst";
 
 /** @hime5 nimado-collect.release-state.no-assets */
 const NO_ASSETS = 0;
@@ -70,20 +70,20 @@ const decompress = Effect.fn("state.decompress")(function* decompress(state: str
   const path = yield* Path.Path;
   const zipped = pipe(
     COMPRESSED,
-    Arr.map((name) => path.join(state, `${name}${GZIP}`)),
+    Arr.map((name) => path.join(state, `${name}${ZSTD}`)),
   );
   const present = yield* pipe(
     zipped,
     Effect.filter((file) => fileSystem.exists(file)),
   );
-  yield* Effect.forEach(present, (file) => run("gzip", ["-d", "-f", file]), {
+  yield* Effect.forEach(present, (file) => run("zstd", ["-d", "-f", "--rm", file]), {
     concurrency: 1,
     discard: true,
   });
   const archive = path.join(state, NICO_DAYS_ARCHIVE);
   const archived = yield* fileSystem.exists(archive);
   if (archived) {
-    yield* run("tar", ["-xzf", archive, "-C", state]);
+    yield* run("tar", ["--zstd", "-xf", archive, "-C", state]);
     yield* fileSystem.remove(archive);
   }
 });
@@ -113,7 +113,7 @@ export const restoreState = Effect.fn("state.restore")(function* restoreStateInt
   yield* download(state, repo);
 });
 
-const gzipped = Effect.fn("state.gzip")(function* gzipped(state: string) {
+const compressed = Effect.fn("state.compress")(function* compressed(state: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const present = yield* pipe(
@@ -121,13 +121,13 @@ const gzipped = Effect.fn("state.gzip")(function* gzipped(state: string) {
     Arr.map((name) => path.join(state, name)),
     Effect.filter((file) => fileSystem.exists(file)),
   );
-  yield* Effect.forEach(present, (file) => run("gzip", ["-k", "-f", file]), {
+  yield* Effect.forEach(present, (file) => run("zstd", ["-k", "-f", file]), {
     concurrency: 1,
     discard: true,
   });
   return pipe(
     present,
-    Arr.map((file) => `${file}${GZIP}`),
+    Arr.map((file) => `${file}${ZSTD}`),
   );
 });
 
@@ -142,7 +142,7 @@ const archiveNicoDays = Effect.fn("state.archive")(function* archiveNicoDays(
     return [];
   }
   const archive = path.join(upload, NICO_DAYS_ARCHIVE);
-  yield* run("tar", ["-czf", archive, "-C", state, NICO_DAYS]);
+  yield* run("tar", ["--zstd", "-cf", archive, "-C", state, NICO_DAYS]);
   return [archive];
 });
 
@@ -150,7 +150,7 @@ const uploadState = Effect.fn("state.upload")(function* uploadStateFrom(state: s
   const fileSystem = yield* FileSystem.FileSystem;
   const repo = yield* repository;
   const upload = yield* fileSystem.makeTempDirectoryScoped();
-  const zipped = yield* gzipped(state);
+  const zipped = yield* compressed(state);
   const archived = yield* archiveNicoDays(state, upload);
   const files = [...zipped, ...archived];
   if (!Arr.isReadonlyArrayNonEmpty(files)) {

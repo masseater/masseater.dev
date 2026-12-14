@@ -1,7 +1,10 @@
 #!/usr/bin/env node
-import { runMain } from "@r_masseater/node-repo/node-main";
-import { Effect } from "effect";
+import { enableCompileCache } from "node:module";
 
-import { lap } from "#/lap.ts";
+enableCompileCache();
+
+const { runMain } = await import("@r_masseater/node-repo/node-main");
+const { Effect } = await import("effect");
+const { lap } = await import("#/lap.ts");
 
 lap.pipe(Effect.scoped, runMain("lap"));

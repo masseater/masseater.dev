@@ -1,5 +1,8 @@
+import { createHistogram } from "node:perf_hooks";
+import type { RecordableHistogram } from "node:perf_hooks";
+
 import type { TaskResult } from "bench-summary/schema";
-import { Array as Arr, Number as Num, Option, pipe, Record as Rec, String as Str } from "effect";
+import { Array as Arr, Number as Num, pipe, Record as Rec, String as Str } from "effect";
 import seedrandom from "seedrandom";
 import { quantile, sampleWithReplacement } from "simple-statistics";
 
@@ -21,10 +24,13 @@ import { FULL, NONE, balancedAccuracy, macroF1, macroF1Chance, mean } from "./cl
 const NOUL_OPTIONS = 2;
 
 /** @hime5 decision-bench-runner.score.p50 */
-const P50 = 0.5;
+const P50 = 50;
 
 /** @hime5 decision-bench-runner.score.p95 */
-const P95 = 0.95;
+const P95 = 95;
+
+/** @hime5 decision-bench-runner.score.shortest-latency */
+const SHORTEST_LATENCY = 1;
 
 /** @hime5 decision-bench-runner.score.last-offset */
 const LAST_OFFSET = 1;
@@ -250,21 +256,33 @@ const costOf = (outcome: Readonly<Outcome>): number => {
   return NONE;
 };
 
-const percentile = (values: readonly number[], rank: number): number => {
-  const position = Math.max(NONE, Math.ceil(rank * values.length) - LAST_OFFSET);
-  return pipe(
-    values,
-    Arr.sortBy(Num.Order),
-    Arr.get(position),
-    Option.getOrElse(() => NONE),
-  );
+declare module "node:perf_hooks" {
+  interface Histogram {
+    readonly percentileCI: (
+      percentile: number,
+    ) => Readonly<{ value: number; lower: number; upper: number }>;
+  }
+}
+
+const latencyHistogram = (latencies: readonly number[]): RecordableHistogram => {
+  const histogram = createHistogram();
+  for (const latency of latencies) {
+    histogram.record(Math.max(SHORTEST_LATENCY, Math.round(latency)));
+  }
+  return histogram;
 };
 
-export const usage = (rows: readonly Scored[]): Pick<TaskResult, "p50Ms" | "p95Ms" | "costUsd"> => {
-  const latencies = pipe(
-    rows,
-    Arr.map(({ outcome }) => outcome.latencyMs),
+export const usage = (
+  rows: readonly Scored[],
+): Pick<TaskResult, "p50Ms" | "p95Ms" | "p50IntervalMs" | "p95IntervalMs" | "costUsd"> => {
+  const histogram = latencyHistogram(
+    pipe(
+      rows,
+      Arr.map(({ outcome }) => outcome.latencyMs),
+    ),
   );
+  const p50 = histogram.percentileCI(P50);
+  const p95 = histogram.percentileCI(P95);
   const costUsd = Num.sumAll(
     pipe(
       rows,
@@ -272,8 +290,10 @@ export const usage = (rows: readonly Scored[]): Pick<TaskResult, "p50Ms" | "p95M
     ),
   );
   return {
-    p50Ms: percentile(latencies, P50),
-    p95Ms: percentile(latencies, P95),
+    p50Ms: p50.value,
+    p95Ms: p95.value,
+    p50IntervalMs: { lower: p50.lower, upper: p50.upper },
+    p95IntervalMs: { lower: p95.lower, upper: p95.upper },
     costUsd,
   };
 };

@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "catalog:",
+    "@effect/sql-sqlite-node": "catalog:",
     "@openrouter/sdk": "catalog:",
     "@r_masseater/node-repo": "catalog:",
     "bench-summary": "workspace:*",

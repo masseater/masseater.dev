@@ -1,5 +1,8 @@
-import { runMain } from "@r_masseater/node-repo/node-main";
+import { enableCompileCache } from "node:module";
 
-import { check } from "#/check.ts";
+enableCompileCache();
+
+const { runMain } = await import("@r_masseater/node-repo/node-main");
+const { check } = await import("#/check.ts");
 
 runMain("workers-ai-check")(check());

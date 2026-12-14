@@ -1,3 +1,7 @@
-import { runBundle } from "#/bundle-command.ts";
+import { enableCompileCache } from "node:module";
+
+enableCompileCache();
+
+const { runBundle } = await import("#/bundle-command.ts");
 
 runBundle();

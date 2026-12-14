@@ -49,6 +49,7 @@
           "portfolio",
           "rpp-kit-demo",
           "sloppedia",
+          "@r_masseater/node-repo/sqlite-store",
           "@r_masseater/workers-otel/security-headers",
           "watashi-mcp"
         ],

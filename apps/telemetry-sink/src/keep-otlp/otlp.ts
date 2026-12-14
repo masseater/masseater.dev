@@ -1,4 +1,4 @@
-import { DateTime, Effect, Result, String as Str } from "effect";
+import { DateTime, Effect, Option, Record, Result, String as Str } from "effect";
 
 import { acceptedBody } from "#/accepted-body.ts";
 import { BatchStore } from "#/batch-store.ts";
@@ -12,17 +12,14 @@ const DATE_START = 0;
 /** @hime5 telemetry-sink.otlp.date-width */
 const DATE_WIDTH = 10;
 
-/** @hime5 telemetry-sink.otlp.gzip */
-const GZIP = "gzip";
-
 /** @hime5 telemetry-sink.otlp.root */
 const ROOT = "otlp/";
 
 /** @hime5 telemetry-sink.otlp.plain */
 const PLAIN = ".jsonl";
 
-/** @hime5 telemetry-sink.otlp.gzipped */
-const GZIPPED = ".jsonl.gz";
+/** @hime5 telemetry-sink.otlp.compressed */
+const COMPRESSED: Readonly<Record<string, string>> = { gzip: ".jsonl.gz", zstd: ".jsonl.zst" };
 
 /** @hime5 telemetry-sink.otlp.object */
 export interface OtlpObject {
@@ -37,12 +34,11 @@ const failed = (cause: unknown): Effect.Effect<Response> =>
     Effect.as(status(STATUS.serverError)),
   );
 
-const suffixOf = (encoding: string | null): string => {
-  if (encoding === GZIP) {
-    return GZIPPED;
-  }
-  return PLAIN;
-};
+const suffixOf = (encoding: string | null): string =>
+  Option.fromNullishOr(encoding).pipe(
+    Option.flatMap((name) => Record.get(COMPRESSED, name)),
+    Option.getOrElse(() => PLAIN),
+  );
 
 export const otlpKey = ({ signal, now, id, encoding }: OtlpObject): string => {
   const day = now.pipe(DateTime.formatIso, Str.slice(DATE_START, DATE_WIDTH));

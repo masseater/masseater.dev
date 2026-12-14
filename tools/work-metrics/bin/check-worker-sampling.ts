@@ -1,8 +1,11 @@
-import { runMainWith } from "@r_masseater/node-repo/node-main";
-import { Layer } from "effect";
+import { enableCompileCache } from "node:module";
 
-import { runCheckWorkerSampling } from "#/check-worker-sampling/index.ts";
-import pkg from "#package.json" with { type: "json" };
+enableCompileCache();
+
+const { runMainWith } = await import("@r_masseater/node-repo/node-main");
+const { Layer } = await import("effect");
+const { runCheckWorkerSampling } = await import("#/check-worker-sampling/index.ts");
+const { default: pkg } = await import("#package.json", { with: { type: "json" } });
 
 runCheckWorkerSampling(import.meta.dirname).pipe(
   runMainWith({ serviceName: pkg.name, services: Layer.empty }),

@@ -1,3 +1,6 @@
+import { promisify } from "node:util";
+import { zstdDecompress } from "node:zlib";
+
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { layer } from "@effect/vitest";
 import { CONVERSATIONS_PATH } from "@masseater.dev/watashi-protocol";
@@ -119,16 +122,17 @@ const field = (query: Query, name: string): string =>
 const keyOf = (query: Query): string =>
   `${field(query, "kind")}/${field(query, "session")}/${field(query, "file")}`;
 
-const gunzip = (bytes: Uint8Array): Effect.Effect<string> =>
-  Effect.promise(() => {
-    const blob = new Blob([new Uint8Array(bytes)]);
-    return new Response(blob.stream().pipeThrough(new DecompressionStream("gzip"))).text();
-  });
+const decompressed = promisify(zstdDecompress);
+
+const unzstd = (bytes: Uint8Array): Effect.Effect<string> =>
+  Effect.promise(() => decompressed(bytes)).pipe(
+    Effect.map((plain) => new TextDecoder().decode(plain)),
+  );
 
 const bodyOf = (request: HttpClientRequest.HttpClientRequest): Effect.Effect<string> =>
   HttpClientRequest.toWeb(request).pipe(
     Effect.flatMap((web) => Effect.promise(() => web.bytes())),
-    Effect.flatMap(gunzip),
+    Effect.flatMap(unzstd),
     Effect.orDie,
   );
 
