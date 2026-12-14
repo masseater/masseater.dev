@@ -219,6 +219,51 @@ export const readSources = Effect.fn("cloudflare-logs.issues.read-sources")(func
 });
 
 /**
+ * A Worker built on this machine, with its maps read from the build: the
+ * modules it runs with, the map of each module by the name of the map, and
+ * the client maps by their key under the base.
+ *
+ * @hime5 cloudflare-logs.issues.trace.local-worker
+ */
+export interface LocalWorker {
+  readonly scriptName: string;
+  readonly versionId: string;
+  readonly modules: readonly string[];
+  readonly maps: Readonly<Record<string, string>>;
+  readonly client: Readonly<{
+    bucketName: string;
+    base: string;
+    maps: Readonly<Record<string, string>>;
+  }>;
+}
+
+/**
+ * The sources of a Worker built on this machine, in the shape that a run
+ * reads from the Versions API and R2.
+ *
+ * @internal
+ */
+export const localSources = (worker: LocalWorker): Sources => {
+  const versions = {
+    [versionIdOf(worker)]: {
+      status: "found" as const,
+      modules: worker.modules,
+      maps: worker.maps,
+      client: Option.some({ bucketName: worker.client.bucketName, base: worker.client.base }),
+    },
+  };
+  const clientMaps = pipe(
+    Rec.toEntries(worker.client.maps),
+    Arr.map(([key, text]: readonly [string, string]): readonly [string, string] => [
+      clientRefOf(worker.client.bucketName, key).id,
+      text,
+    ]),
+    Rec.fromEntries,
+  );
+  return { versions, maps: { ...workerMaps(versions), ...clientMaps } };
+};
+
+/**
  * Traces every frame of an occurrence back to its source through the maps
  * the run read. A frame that matches no map, as one Cloudflare already
  * traced, stays as it is.

@@ -14,7 +14,7 @@ import { occurrencesOf, suppressedOf } from "./occurrences.ts";
 import type { Occurrence } from "./occurrences.ts";
 import { readAll } from "./read-all.ts";
 import { readSources, traceMapsOf, traceOccurrence } from "./trace.ts";
-import type { Traced } from "./trace.ts";
+import type { Sources, Traced } from "./trace.ts";
 
 /** @hime5 cloudflare-logs.issues.report.probe-issue */
 const PROBE_ISSUE = "probe";
@@ -73,7 +73,8 @@ const eventFailureOf = (analysed: Analysed): readonly [string, EventFailure] => 
   },
 ];
 
-const byEventOf = (analysed: readonly Analysed[]): IssuesReport["byEvent"] =>
+/** @internal */
+export const byEventOf = (analysed: readonly Analysed[]): IssuesReport["byEvent"] =>
   pipe(
     analysed,
     Arr.map(eventFailureOf),
@@ -86,24 +87,23 @@ const byEventOf = (analysed: readonly Analysed[]): IssuesReport["byEvent"] =>
     ),
   );
 
-const analysedAll = Effect.fn("cloudflare-logs.issues.analyse-all")(function* analysedAll(
-  accountId: string,
-  occurrences: readonly Occurrence[],
-) {
-  const sources = yield* readSources(accountId, occurrences);
-  const maps = traceMapsOf(sources);
-  const traced = pipe(
-    occurrences,
-    Arr.map((occurrence: Occurrence) => traceOccurrence(sources, maps, occurrence)),
-  );
-  const programs = yield* readPrograms(maps, traced);
-  return {
-    maps,
-    analysed: Arr.zipWith(occurrences, traced, (occurrence, frames) =>
-      analyse(programs, occurrence, frames),
-    ),
-  };
-});
+/** @internal */
+export const analysedWith = Effect.fn("cloudflare-logs.issues.analysed-with")(
+  function* analysedWith(sources: Sources, occurrences: readonly Occurrence[]) {
+    const maps = traceMapsOf(sources);
+    const traced = pipe(
+      occurrences,
+      Arr.map((occurrence: Occurrence) => traceOccurrence(sources, maps, occurrence)),
+    );
+    const programs = yield* readPrograms(maps, traced);
+    return {
+      maps,
+      analysed: Arr.zipWith(occurrences, traced, (occurrence, frames) =>
+        analyse(programs, occurrence, frames),
+      ),
+    };
+  },
+);
 
 /**
  * Reads every failure of the range and groups it into issues.
@@ -130,7 +130,8 @@ export const readIssues = Effect.fn("cloudflare-logs.issues.read-issues")(functi
   });
   const occurrences = pipe(failures.events, Arr.flatMap(occurrencesOf));
   const suppressed = pipe(failures.events, Arr.map(suppressedOf), Arr.getSomes);
-  const { maps, analysed } = yield* analysedAll(options.accountId, occurrences);
+  const sources = yield* readSources(options.accountId, occurrences);
+  const { maps, analysed } = yield* analysedWith(sources, occurrences);
   const grouped = groupAll(maps, analysed, suppressed);
   const denominator = yield* denominatorOf({
     accountId: options.accountId,

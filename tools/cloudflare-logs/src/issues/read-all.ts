@@ -40,14 +40,20 @@ const prefixed = (prefix: string, value: unknown): Readonly<Record<string, unkno
   Rec.mapKeys(flatten(value), (key) => `${prefix}.${key}`);
 
 /** @hime5 cloudflare-logs.issues.read-all.raw-event */
-interface RawEvent {
+export interface RawEvent {
   readonly timestamp: number;
   readonly metadata: { readonly id: string };
   readonly workers?: unknown;
   readonly source: unknown;
 }
 
-const readEventOf = (event: RawEvent): ReadEvent => ({
+/**
+ * An event of the telemetry query with its keys flattened as the filters
+ * name them.
+ *
+ * @internal
+ */
+export const readEventOf = (event: RawEvent): ReadEvent => ({
   id: event.metadata.id,
   time: event.timestamp,
   source: event.source,

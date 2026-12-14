@@ -16,4 +16,4 @@ export type {
   WebsiteProps,
 } from "#/deploy-site/index.ts";
 /** @internal */
-export { rebuilt } from "#/deploy-site/rebuilt.ts";
+export { rebuilt } from "#/deploy-site/index.ts";

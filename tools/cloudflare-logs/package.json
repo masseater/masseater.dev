@@ -10,6 +10,9 @@
   "imports": {
     "#/*": "./src/*"
   },
+  "exports": {
+    "./issues": "./src/issues/index.ts"
+  },
   "dependencies": {
     "@distilled.cloud/cloudflare": "catalog:stack",
     "@jridgewell/trace-mapping": "catalog:",

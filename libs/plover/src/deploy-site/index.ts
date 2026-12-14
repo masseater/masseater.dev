@@ -10,3 +10,5 @@ export { loginBindings, loginMigrations } from "./login-bindings.ts";
 export type { LoginBindingsProps } from "./login-bindings.ts";
 /** @stability experimental */
 export { PloverProbeSecret } from "./probe-secret.ts";
+/** @internal */
+export { rebuilt } from "./rebuilt.ts";
