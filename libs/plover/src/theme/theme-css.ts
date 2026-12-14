@@ -1,7 +1,5 @@
 import { Array as Arr, Number as Num, Option, Predicate, Record as Rec, pipe } from "effect";
 
-import type { Size } from "#/design-system/index.ts";
-
 import { cssOf, hexOf } from "./color.ts";
 import type { OklchColor } from "./color.ts";
 import { PAIRED_TOKENS } from "./define-theme.ts";
@@ -12,6 +10,7 @@ import type {
   Mode,
   Radius,
   SemanticPalette,
+  Size,
   Theme,
   TonePair,
 } from "./define-theme.ts";

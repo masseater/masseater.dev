@@ -199,3 +199,12 @@ export const backgroundOf = (theme: Theme): string =>
     Option.orElse(() => Option.fromUndefinedOr(theme.dark)),
     Option.match({ onNone: () => "Canvas", onSome: (palette) => cssOf(palette.background) }),
   );
+
+/**
+ * @hime5 plover.design-system.space
+ * @stability experimental
+ */
+export type Space = "none" | "xs" | "sm" | "md" | "lg" | "xl";
+
+/** @stability experimental */
+export type Size = Exclude<Space, "none">;

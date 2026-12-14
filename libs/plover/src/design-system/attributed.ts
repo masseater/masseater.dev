@@ -5,14 +5,8 @@ export interface Attributed<Out> {
   readonly attrs: (attributes: Readonly<Record<string, string | undefined>>) => Out;
 }
 
-/**
- * @hime5 plover.design-system.space
- * @stability experimental
- */
-export type Space = "none" | "xs" | "sm" | "md" | "lg" | "xl";
-
 /** @stability experimental */
-export type Size = Exclude<Space, "none">;
+export type { Size, Space } from "#/theme/index.ts";
 
 /**
  * @hime5 plover.design-system.placement

@@ -16,6 +16,8 @@ export type {
   PairedToken,
   Radius,
   SemanticPalette,
+  Size,
+  Space,
   Theme,
   ThemeSpec,
   TonePair,
