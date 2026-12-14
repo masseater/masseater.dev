@@ -2,7 +2,7 @@ import type { Layer } from "effect";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 import { HttpRouter, HttpServerResponse } from "effect/http";
 
-import { isMultilingual } from "#/i18n/catalog.ts";
+import { isMultilingual } from "#/i18n/index.ts";
 import { apps, version } from "#/implementations/index.ts";
 import type { AnyApp, Public } from "#/model/index.ts";
 import { base } from "#/remotes/index.ts";

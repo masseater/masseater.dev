@@ -1,7 +1,8 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { Array as Arr, Option, pipe } from "effect";
+import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { RECENT_MONTHS } from "#/home/recent-months.ts";
 import { MONEY_LABELS, MonthBars, hasMovement, monthLines } from "#/money/index.ts";
 import type { MonthTotalValue } from "#/money/index.ts";
@@ -11,18 +12,9 @@ import type { LegendItem } from "#/ui/index.ts";
 
 import { LinkedHeader } from "./linked-header.ts";
 
-/** @hime5 portal.money-mini-card.text */
-const TEXT = {
-  money: "お金",
-  recent: "直近 6 か月",
-  openMoney: "お金を開く",
-  noMoney: "直近 6 か月の取引はありません",
-} as const;
-
-/** @hime5 portal.money-mini-card.legend */
-const LEGEND: readonly LegendItem[] = [
-  { label: MONEY_LABELS.income, swatch: "bg-income size-3 rounded-xs" },
-  { label: MONEY_LABELS.expense, swatch: "bg-expense size-3 rounded-xs" },
+const legend = (): readonly LegendItem[] => [
+  { key: "income", label: MONEY_LABELS.income(), swatch: "bg-income size-3 rounded-xs" },
+  { key: "expense", label: MONEY_LABELS.expense(), swatch: "bg-expense size-3 rounded-xs" },
 ];
 
 /** @hime5 portal.money-mini-card.chart */
@@ -121,20 +113,20 @@ export const MoneyMiniCard = <Msg>({
   const recent = pipe(months, Arr.takeRight(RECENT_MONTHS));
   const header = LinkedHeader({
     html,
-    title: TEXT.money,
-    meta: Option.some(TEXT.recent),
-    label: TEXT.openMoney,
+    title: messages.text("moneyMiniCardMoney"),
+    meta: messages.text("moneyMiniCardRecent"),
+    label: messages.text("moneyMiniCardOpenMoney"),
     route: AppRoute.Money({ search: {} }),
   });
   if (!hasMovement(recent)) {
     return Card(html).children(
       header,
-      html.p.class("text-muted-foreground text-sm").children(TEXT.noMoney),
+      html.p.class("text-muted-foreground text-sm").children(messages.text("moneyMiniCardNoMoney")),
     );
   }
   return Card(html).children(
     header,
-    ChartLegend({ html, items: LEGEND }),
+    ChartLegend({ html, items: legend() }),
     MoneyMiniChart({ html, months: recent }),
   );
 };

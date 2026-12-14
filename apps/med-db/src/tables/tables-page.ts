@@ -2,6 +2,7 @@ import { Match, Option, Predicate, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
 import { filterPeople, filterSongs } from "#/catalog-views/index.ts";
+import { messages } from "#/messages.ts";
 import { ListMessage, ListModel, listInit, listUpdate } from "#/model/index.ts";
 import { ReadPeople, ReadSongs } from "#/read-catalog/index.ts";
 import { AppRoute } from "#/routes/index.ts";
@@ -9,15 +10,19 @@ import { FilteredList, PageTitle } from "#/ui/index.ts";
 
 import { PeopleTable, SongsTable } from "./catalog-tables.ts";
 
-/** @hime5 med-db.tables-page.tables */
-const TABLES = {
-  Songs: {
-    title: "曲",
-    description: "素材として使われた曲の一覧です。使われた本数の多い順に並びます。",
-    label: "曲名・アーティスト・別表記",
-  },
-  People: { title: "担当者", description: "パートを担当した人の一覧です。", label: "名前・別名義" },
-} as const;
+const tables = () =>
+  ({
+    Songs: {
+      title: messages.text("songsTitle"),
+      description: messages.text("songsDescription"),
+      label: messages.text("songsFilter"),
+    },
+    People: {
+      title: messages.text("peopleTitle"),
+      description: messages.text("peopleDescription"),
+      label: messages.text("peopleFilter"),
+    },
+  }) as const;
 
 /** @stability experimental */
 export const TablesPage = Html.component({
@@ -50,6 +55,7 @@ export const TablesPage = Html.component({
   update: listUpdate,
   view: (html, { shown }) => {
     const { route } = html.props;
+    const TABLES = tables();
     const table = Match.valueTags(route, {
       Songs: () => TABLES.Songs,
       People: () => TABLES.People,

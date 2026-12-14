@@ -1,4 +1,4 @@
-import { Array as Arr, Order, Record as Rec, pipe } from "effect";
+import { Array as Arr, Option, Order, Record as Rec, String as Str, pipe } from "effect";
 import { expect, expectTypeOf, test } from "vite-plus/test";
 
 import { defineMessages } from "./catalog.ts";
@@ -7,6 +7,7 @@ import { PSEUDO_LOCALE, setBrowserLocale } from "./locale.ts";
 import type { Bcp47Locale, OrdinalCategories, PluralCategories, ShownLocale } from "./locale.ts";
 import { msg } from "./message.ts";
 import type { Arg } from "./message.ts";
+import { PSEUDO_OPEN } from "./pseudo.ts";
 
 /** @hime5 plover.catalog.test.messages */
 const messages = defineMessages({
@@ -41,6 +42,11 @@ const messages = defineMessages({
       ja: msg.select("kind", { person: "その人", other: "それ" }),
       ar: msg.select("kind", { person: "هم", other: "هو" }),
     },
+    terms: {
+      en: "By reading on you accept the {#terms}terms of {$site}{/terms}.",
+      ja: "読み進めると{#terms}{$site} の規約{/terms}に同意したことになる。",
+      ar: "{#terms}شروط {$site}{/terms}",
+    },
   },
 });
 
@@ -50,6 +56,8 @@ const inLocale =
     setBrowserLocale(locale);
     return shown();
   };
+
+type Pair = Extract<Bcp47Locale, "en" | "ja">;
 
 /** @hime5 plover.catalog.test.three */
 const THREE = 3;
@@ -136,12 +144,12 @@ test("the plural categories in the types are the ones Intl uses", () => {
 });
 
 test("a catalog that leaves out a locale, a placeholder or a plural category does not type-check", () => {
-  type Missing = Checked<"en" | "ja", "en", { readonly title: { readonly en: "Title" } }>;
+  type Missing = Checked<Pair, "en", { readonly title: { readonly en: "Title" } }>;
 
   expectTypeOf<Missing["title"]>().toHaveProperty("ja");
 
   type Placeholder = Checked<
-    "en" | "ja",
+    Pair,
     "en",
     { readonly hello: { readonly en: "Hi {$name}"; readonly ja: "やあ" } }
   >;
@@ -159,6 +167,23 @@ test("a catalog that leaves out a locale, a placeholder or a plural category doe
   >;
 
   expectTypeOf<Plural["count"]["en"]>().toEqualTypeOf<
-    Readonly<{ "plover: give this plural exactly these categories": "one" | "other" }>
+    Readonly<{ "plover: give this plural exactly these categories": PluralCategories["en"] }>
   >();
+});
+
+test("markup splits a message into parts that keep their tag, and x-pseudo marks each part", () => {
+  const english = inLocale("en");
+  const pseudo = inLocale(PSEUDO_LOCALE);
+
+  expect(english(() => messages.rich("terms", { site: "Ann" }))).toStrictEqual([
+    { text: "By reading on you accept the ", tag: Option.none() },
+    { text: "terms of Ann", tag: Option.some("terms") },
+    { text: ".", tag: Option.none() },
+  ]);
+  expect(
+    pipe(
+      pseudo(() => messages.rich("terms", { site: "Ann" })),
+      Arr.map(({ text }) => Str.startsWith(PSEUDO_OPEN)(text)),
+    ),
+  ).toStrictEqual([true, true, true]);
 });

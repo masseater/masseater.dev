@@ -5,11 +5,9 @@ import { Array, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/config/index.ts";
+import { messages } from "#/messages.ts";
 import { SHARE_TARGETS, shareText } from "#/share-mosaic/share.ts";
 import { BrandIcon } from "#/ui/index.ts";
-
-/** @hime5 mosaic.mosaic-actions.regenerate */
-const REGENERATE = "再構成";
 
 /** @stability experimental */
 export const MosaicActions = <Msg>({
@@ -24,12 +22,16 @@ export const MosaicActions = <Msg>({
       Array.map((target) =>
         ButtonLink({ html, href: target.href(text), variant: "outline", size: "icon" })
           .key(target.name)
-          .attrs({ target: "_blank", rel: "noreferrer", "aria-label": `${target.name}で共有` })
+          .attrs({
+            target: "_blank",
+            rel: "noreferrer",
+            "aria-label": messages.text("shareOn", { service: target.name }),
+          })
           .children(BrandIcon({ html, path: target.path, fill: "currentColor", size: "small" })),
       ),
     ),
     RouteLink({ html, routes: AppRoute, route: AppRoute.Mosaic({ params: { slug }, search: {} }) })
       .class(buttonVariants({ variant: "outline" }))
-      .children(REGENERATE),
+      .children(messages.text("regenerate")),
   );
 };

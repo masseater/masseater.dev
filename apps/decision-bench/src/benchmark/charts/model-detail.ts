@@ -1,15 +1,16 @@
-import { percent } from "bench-summary/schema";
+import { verbatim } from "@masseater.dev/plover";
 
 import { displayLabel } from "#/benchmark/display-label.ts";
-import { decimal, usd, withInterval } from "#/benchmark/format.ts";
+import { decimal, percent, percentSign, usd, withInterval } from "#/benchmark/format.ts";
 import { METRIC_NAMES } from "#/benchmark/metric-names.ts";
 import type { Detail, DetailRow } from "#/benchmark/plot/index.ts";
 import type { TaskEntry } from "#/benchmark/ranking.ts";
 import type { ModelResult } from "#/benchmark/summary.ts";
+import { messages } from "#/config/index.ts";
 
 const identityRows = (model: Readonly<ModelResult>): readonly DetailRow[] => [
-  { name: "provider", value: model.provider },
-  { name: "id", value: model.model },
+  { name: verbatim("provider"), value: verbatim(model.provider) },
+  { name: verbatim("id"), value: verbatim(model.model) },
 ];
 
 const calibrationRows = ({ result }: TaskEntry): readonly DetailRow[] => {
@@ -17,8 +18,8 @@ const calibrationRows = ({ result }: TaskEntry): readonly DetailRow[] => {
     return [];
   }
   return [
-    { name: "ECE", value: decimal(result.test.calibration.ece) },
-    { name: "Brier", value: decimal(result.test.calibration.brier) },
+    { name: verbatim("ECE"), value: decimal(result.test.calibration.ece) },
+    { name: verbatim("Brier"), value: decimal(result.test.calibration.brier) },
   ];
 };
 
@@ -28,7 +29,7 @@ const pairRows = ({ result }: TaskEntry): readonly DetailRow[] => {
   }
   return [
     {
-      name: "対の正解率",
+      name: messages.text("pairAccuracy"),
       value: withInterval({
         value: result.test.pairs.accuracy,
         interval: result.test.pairs.interval,
@@ -40,33 +41,38 @@ const pairRows = ({ result }: TaskEntry): readonly DetailRow[] => {
 const scoreRows = (entry: TaskEntry): readonly DetailRow[] => {
   const { test } = entry.result;
   if (entry.result.support === "unsupported") {
-    return [{ name: "skill", value: "未対応" }];
+    return [{ name: verbatim("skill"), value: messages.text("unsupported") }];
   }
   return [
     {
-      name: "skill（95% 区間）",
+      name: messages.text("skillInterval"),
       value: withInterval({ value: test.skill, interval: test.skillInterval }),
     },
-    { name: METRIC_NAMES[entry.result.metric], value: percent(test.raw) },
-    { name: "正解率", value: percent(test.accuracy) },
+    { name: verbatim(METRIC_NAMES[entry.result.metric]), value: percent(test.raw) },
+    { name: messages.text("accuracy"), value: percent(test.accuracy) },
     ...pairRows(entry),
-    { name: "coverage", value: `${percent(test.coverage)}%` },
+    { name: verbatim("coverage"), value: percentSign(test.coverage) },
     ...calibrationRows(entry),
-    { name: "p50 / p95 ms", value: `${entry.result.p50Ms} / ${entry.result.p95Ms}` },
-    { name: "タスク全体の費用", value: usd(entry.result.costUsd) },
+    {
+      name: verbatim("p50 / p95 ms"),
+      value: messages.text("latencies", { p50: entry.result.p50Ms, p95: entry.result.p95Ms }),
+    },
+    { name: messages.text("taskCost"), value: usd(entry.result.costUsd) },
   ];
 };
 
+/** @stability experimental */
 export const taskDetail = (entry: TaskEntry): Detail => ({
-  title: `${entry.mark} ${displayLabel(entry)}`,
+  title: verbatim(`${entry.mark} ${displayLabel(entry)}`),
   rows: [...identityRows(entry.model), ...scoreRows(entry)],
 });
 
+/** @stability experimental */
 export const indexDetail = (model: Readonly<ModelResult>): Detail => ({
-  title: model.label,
+  title: verbatim(model.label),
   rows: [
     ...identityRows(model),
-    { name: "指数", value: percent(model.index) },
-    { name: "全タスクの費用", value: usd(model.costUsd) },
+    { name: messages.text("index"), value: percent(model.index) },
+    { name: messages.text("totalCost"), value: usd(model.costUsd) },
   ],
 });

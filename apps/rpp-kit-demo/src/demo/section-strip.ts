@@ -1,3 +1,4 @@
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import type { Section } from "rpp-kit";
@@ -29,7 +30,7 @@ const SectionLabel = <Msg>({
         .attr("dominant-baseline", "middle")
         .attr("x", LABEL_OFFSET)
         .attr("y", "50%")
-        .children(section.name),
+        .children(verbatim(section.name)),
     );
 
 /** @stability experimental */

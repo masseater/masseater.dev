@@ -3,7 +3,8 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/config/index.ts";
-import { TEXT, pageLabel } from "#/ranking/index.ts";
+import { messages } from "#/messages.ts";
+import { pageLabel } from "#/ranking/index.ts";
 import type { RankingSearch } from "#/ranking/index.ts";
 
 /** @hime5 nimado.pager.step */
@@ -50,8 +51,14 @@ export const Pager = <Msg>({
       search,
       page: page - STEP,
       enabled: page > FIRST_PAGE,
-      text: TEXT.previous,
+      text: messages.text("previous"),
     }),
     html.span.children(pageLabel({ page, pages })),
-    pagerLink({ html, search, page: page + STEP, enabled: page < pages, text: TEXT.next }),
+    pagerLink({
+      html,
+      search,
+      page: page + STEP,
+      enabled: page < pages,
+      text: messages.text("next"),
+    }),
   );

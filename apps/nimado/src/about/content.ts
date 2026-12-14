@@ -1,4 +1,5 @@
-import { Array as Arr, pipe } from "effect";
+import type { LocalizedText, RichPart } from "@masseater.dev/plover";
+import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 
 import {
   CC_BY_URL,
@@ -8,81 +9,70 @@ import {
   VOCADB_URL,
   YOUTUBE_TERMS_URL,
 } from "#/config/index.ts";
+import { messages } from "#/messages.ts";
 
-/** @hime5 nimado.content.segment */
-export type Segment = Readonly<{ text: string; href?: string }>;
+/**
+ * @hime5 nimado.content.segment
+ * @stability experimental
+ */
+export type Segment = Readonly<{ text: LocalizedText; href: Option.Option<string> }>;
 
-/** @hime5 nimado.content.about-section */
+/**
+ * @hime5 nimado.content.about-section
+ * @stability experimental
+ */
 export interface AboutSection {
-  readonly title: string;
+  readonly key: string;
+  readonly title: LocalizedText;
   readonly paragraphs: readonly (readonly Segment[])[];
 }
 
-/** @hime5 nimado.content.text */
-export const TEXT = {
-  title: "nimado について",
-  back: "ランキング",
-} as const;
+/** @hime5 nimado.content.links */
+const LINKS: Readonly<Record<string, string>> = {
+  vocadb: VOCADB_URL,
+  ccBy: CC_BY_URL,
+  nicoApi: NICO_SNAPSHOT_URL,
+  youtubeTerms: YOUTUBE_TERMS_URL,
+  googlePrivacy: GOOGLE_PRIVACY_URL,
+  github: SOURCE_URL,
+};
 
-/** @hime5 nimado.content.sections */
-export const SECTIONS: readonly AboutSection[] = [
+const linked = (parts: readonly RichPart<LocalizedText>[]): readonly Segment[] =>
+  pipe(
+    parts,
+    Arr.map(({ text, tag }) => ({
+      text,
+      href: pipe(
+        tag,
+        Option.flatMap((name) => Rec.get(LINKS, name)),
+      ),
+    })),
+  );
+
+/** @stability experimental */
+export const sectionsOf = (): readonly AboutSection[] => [
   {
-    title: "データ",
+    key: "data",
+    title: messages.text("aboutDataTitle"),
     paragraphs: [
-      [
-        { text: "曲と動画の対応は " },
-        { text: "VocaDB", href: VOCADB_URL },
-        { text: " のデータ（" },
-        { text: "CC BY 4.0", href: CC_BY_URL },
-        { text: "）を使っている。" },
-      ],
-      [
-        { text: "ニコニコ動画の再生数は " },
-        { text: "ニコニコ動画 スナップショット検索 API", href: NICO_SNAPSHOT_URL },
-        {
-          text: " から、YouTube の再生数は YouTube API Services（YouTube Data API）から毎朝取得している。ニコニコ動画の再生数は YouTube から得た値ではない。",
-        },
-      ],
-      [
-        {
-          text: "曲ごとの値は、その曲の動画のうち再生数がいちばん多いものである。YouTube の値は 30 日を超えて保存しない。",
-        },
-      ],
+      linked(messages.rich("aboutData")),
+      linked(messages.rich("aboutCounts")),
+      linked(messages.rich("aboutBest")),
     ],
   },
   {
-    title: "YouTube API Services",
-    paragraphs: [
-      [
-        {
-          text: "このサイトは YouTube API Services を使っている。YouTube のデータを含むページを見ることで、",
-        },
-        { text: "YouTube 利用規約", href: YOUTUBE_TERMS_URL },
-        { text: "に同意したものとみなされる。" },
-      ],
-    ],
+    key: "youtube",
+    title: messages.text("aboutYoutubeTitle"),
+    paragraphs: [linked(messages.rich("aboutYoutube"))],
   },
   {
-    title: "プライバシー",
-    paragraphs: [
-      [
-        {
-          text: "このサイトは Cookie を使わず、見た人の情報を YouTube にも Google にも送らない。アクセス数は Cookie を使わない Cloudflare Web Analytics で数えている。YouTube API Services が扱うデータについては ",
-        },
-        { text: "Google プライバシー ポリシー", href: GOOGLE_PRIVACY_URL },
-        { text: " を参照のこと。" },
-      ],
-    ],
+    key: "privacy",
+    title: messages.text("aboutPrivacyTitle"),
+    paragraphs: [linked(messages.rich("aboutPrivacy"))],
   },
   {
-    title: "ソースコード",
-    paragraphs: [[{ text: "GitHub", href: SOURCE_URL }]],
+    key: "source",
+    title: messages.text("aboutSourceTitle"),
+    paragraphs: [linked(messages.rich("aboutSource"))],
   },
 ];
-
-export const paragraphKey = (segments: readonly Segment[]): string =>
-  pipe(
-    segments,
-    Arr.map(({ text }) => text),
-    Arr.join(""),
-  );

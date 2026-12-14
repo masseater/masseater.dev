@@ -6,7 +6,8 @@ import type { AsyncResult } from "effect/reactivity";
 import type { Html } from "effect/ui/html";
 
 import type { DataUnavailable } from "#/api/index.ts";
-import { Note, TEXT, entriesOf } from "#/ranking/index.ts";
+import { messages } from "#/messages.ts";
+import { Note, entriesOf } from "#/ranking/index.ts";
 import type { MetaValue, RankingSearch } from "#/ranking/index.ts";
 
 import { RankingList } from "./ranking-list.ts";
@@ -38,15 +39,15 @@ export const RankingResults = <Msg>({
   rows: SongRowsOf<Msg>;
 }>): readonly (HtmlElement<Msg, "p"> | HtmlElement<Msg, "table"> | HtmlElement<Msg, "nav">)[] =>
   shown(data, {
-    loading: () => [Note({ html, text: TEXT.loading })],
-    failed: () => [Note({ html, text: TEXT.failed })],
+    loading: () => [Note({ html, text: messages.text("loading") })],
+    failed: () => [Note({ html, text: messages.text("failed") })],
     ready: (value) => {
       const result = entriesOf({ meta, search, table: value.table, days: value.days });
       if (result.status === "short") {
-        return [Note({ html, text: TEXT.short })];
+        return [Note({ html, text: messages.text("short") })];
       }
       if (Arr.isReadonlyArrayEmpty(result.entries)) {
-        return [Note({ html, text: TEXT.empty })];
+        return [Note({ html, text: messages.text("empty") })];
       }
       return RankingList({ html, search, entries: result.entries, youtube, rows });
     },

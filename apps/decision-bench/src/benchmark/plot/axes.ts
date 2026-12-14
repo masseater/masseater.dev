@@ -1,3 +1,4 @@
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -104,7 +105,10 @@ export const axisLabels = <Msg>({
   html,
   bottom,
   left,
-}: Readonly<{ html: Html.H<Msg>; bottom: string; left: string }>): View.Children<Msg, never> => [
+}: Readonly<{ html: Html.H<Msg>; bottom: LocalizedText; left: LocalizedText }>): View.Children<
+  Msg,
+  never
+> => [
   tickText(html)
     .key("bottom-label")
     .attrs({ x: "50%", y: FULL, dy: LABEL_GAP, "text-anchor": "middle" })
@@ -151,8 +155,8 @@ export const cartesianAxes = <Msg>({
   html: Html.H<Msg>;
   xTicks: readonly Tick[];
   yTicks: readonly Tick[];
-  bottom: string;
-  left: string;
+  bottom: LocalizedText;
+  left: LocalizedText;
 }>): View.Children<Msg, never> => [
   ...verticalGrid({ html, positions: positionsOf(xTicks) }),
   ...horizontalGrid({ html, positions: positionsOf(yTicks) }),

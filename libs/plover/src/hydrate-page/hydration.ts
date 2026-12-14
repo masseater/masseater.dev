@@ -4,7 +4,7 @@ import { Router } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
 import type { Localization } from "#/i18n/index.ts";
-import { setPageLocale } from "#/i18n/locale.ts";
+import { setPageLocale } from "#/i18n/index.ts";
 import type { App, AppServices } from "#/model/index.ts";
 
 import { hydrationOf, renderedPage } from "./rendered-page.ts";

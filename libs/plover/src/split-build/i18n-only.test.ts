@@ -27,6 +27,7 @@ test("catalog text, punctuation and attributes that are not shown pass", () =>
     invariantsOf(`
       html.main.children(html.h1.children(messages.text("title")), " · ", html.p.children(formatNumber(1)));
       html.input.attr("type", "search").attr("aria-label", messages.text("search"));
+      html.div.attr("aria-labelledby", html.id("tab", name)).children(html.el("my-widget"));
     `),
   ).resolves.toStrictEqual([]));
 

@@ -1,6 +1,6 @@
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { Option } from "effect";
+import type { LocalizedText } from "@masseater.dev/plover";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/routes/index.ts";
@@ -14,14 +14,14 @@ const HEADER_LINK = "text-link text-sm underline underline-offset-3";
 export const LinkedHeader = <Msg>({
   html,
   title,
-  meta = Option.none(),
+  meta,
   label,
   route,
 }: Readonly<{
   html: Html.H<Msg>;
-  title: string;
-  meta?: Option.Option<string>;
-  label: string;
+  title: LocalizedText;
+  meta?: LocalizedText | undefined;
+  label: LocalizedText;
   route: AppRouteValue;
 }>): HtmlElement<Msg, "header"> =>
   CardHeader({ html, title, meta }).children(

@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -40,7 +41,7 @@ export const PlotFrame = <Msg>({
   html: Html.H<Msg>;
   inset: Inset;
   size: PlotSize;
-  label: string;
+  label: LocalizedText;
   marks: View.Children<Msg, never>;
   overlay: View.Children<Msg, never>;
 }>): HtmlElement<Msg, "div"> =>

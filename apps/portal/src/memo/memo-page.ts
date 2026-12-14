@@ -2,6 +2,7 @@ import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 import { Command, Router } from "effect/ui";
 import { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import { Loaded } from "#/ui/index.ts";
 import { ChangeMemo, ReadMemo } from "#/watashi/index.ts";
@@ -9,9 +10,6 @@ import type { MemoChangeValue } from "#/watashi/index.ts";
 
 import { MemoArticle } from "./memo-article.ts";
 import { MemoMessage } from "./memo-message.ts";
-
-/** @hime5 portal.memo-page.text */
-const TEXT = { missing: "見つからない", empty: "説明と本文と理由は空にできない" } as const;
 
 type MemoCommand = Command.Issued<
   typeof MemoMessage.Type,
@@ -58,7 +56,7 @@ export const MemoPage = Html.component({
     SubmittedMemoForm: (step, { description, content }) => {
       const { project, name } = step.props.route.params;
       if (Str.isEmpty(description) || Str.isEmpty(content)) {
-        return step.evolve({ failure: Option.some(TEXT.empty) });
+        return step.evolve({ failure: Option.some(messages.text("memoPageEmpty")) });
       }
       return step
         .evolve({ failure: Option.none() })
@@ -67,7 +65,7 @@ export const MemoPage = Html.component({
     SubmittedRetractForm: (step, { reason }) => {
       const { project, name } = step.props.route.params;
       if (Str.isEmpty(reason)) {
-        return step.evolve({ failure: Option.some(TEXT.empty) });
+        return step.evolve({ failure: Option.some(messages.text("memoPageEmpty")) });
       }
       return step
         .evolve({ failure: Option.none() })
@@ -90,7 +88,8 @@ export const MemoPage = Html.component({
         pipe(
           Arr.head(memo),
           Option.match({
-            onNone: () => html.p.class("text-muted-foreground").children(TEXT.missing),
+            onNone: () =>
+              html.p.class("text-muted-foreground").children(messages.text("memoPageMissing")),
             onSome: (found) =>
               MemoArticle({ html, memo: found, revisions, failure: model.failure }),
           }),

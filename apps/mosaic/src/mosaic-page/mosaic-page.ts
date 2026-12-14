@@ -3,9 +3,9 @@ import { Command, Component, Router } from "effect/ui";
 import { Html } from "effect/ui/html";
 
 import { AppRoute, MosaicRoute } from "#/config/index.ts";
-import { LoadTiles, LoadVisit, ViewerRequest, mosaicTitle } from "#/mosaic/index.ts";
+import { LoadTiles, LoadVisit, ViewerRequest } from "#/mosaic/index.ts";
 
-import { DataLayer, mosaicBody } from "./mosaic-body.ts";
+import { DataLayer, MosaicHeading, mosaicBody } from "./mosaic-body.ts";
 import { MosaicCredit } from "./mosaic-credit.ts";
 import { MosaicMessage, ViewerStatus } from "./mosaic-message.ts";
 import { chunkPaths, tileListPaths } from "./mosaic-state.ts";
@@ -87,16 +87,18 @@ const MosaicPageNoDeps = Html.component({
         request: () => Option.some(ViewerRequest.Deselect({ id: step.model.requests + NEXT })),
       }),
   },
-  view: (html, model) =>
-    html.main.class("bg-background fixed inset-0 overflow-hidden").children(
-      html.h1.class("sr-only").children(mosaicTitle(html.props.route.params.slug)),
+  view: (html, model) => {
+    const heading = MosaicHeading(html, html.props.route.params.slug);
+    return html.main.class("bg-background fixed inset-0 overflow-hidden").children(
+      heading,
       mosaicBody({ html, model, queries: html.queries }),
       MosaicCredit({
         html,
         slug: html.props.route.params.slug,
         seed: Option.fromUndefinedOr(html.props.route.search.seed),
       }),
-    ),
+    );
+  },
 });
 
 /** @stability experimental */

@@ -5,6 +5,7 @@ import { Array as Arr, pipe } from "effect";
 
 import { AppRoute, site } from "#/config/index.ts";
 import { categories, entries } from "#/entry/index.ts";
+import { messages } from "#/messages.ts";
 import { techniqueList } from "#/technique/index.ts";
 
 /**
@@ -13,7 +14,6 @@ import { techniqueList } from "#/technique/index.ts";
  */
 export const SITE: Site = {
   name: site.name,
-  lang: "ja",
   themeColor: "#ffffff",
   colorScheme: "light",
 };
@@ -24,14 +24,11 @@ export const SITE: Site = {
  */
 export const VISIBILITY: Visibility = { origin: site.url, image: site.ogImage.path, indexed: true };
 
-/**
- * @hime5 portfolio.site-options.not-found-head
- * @stability experimental
- */
-export const NOT_FOUND_HEAD: PageHead = {
-  title: "Not Found",
-  description: "このアドレスにはページがない。",
-};
+/** @stability experimental */
+export const notFoundHead = (): PageHead => ({
+  title: messages.text("notFoundTitle"),
+  description: messages.text("notFoundDescription"),
+});
 
 /**
  * @hime5 portfolio.site-options.csp

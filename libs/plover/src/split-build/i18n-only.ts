@@ -47,6 +47,9 @@ const CATALOG_METHODS: ReadonlySet<string> = new Set(["text", "pseudo"]);
 /** @hime5 plover.i18n-only.builder */
 const BUILDER = "html";
 
+/** @hime5 plover.i18n-only.builder-tools */
+const BUILDER_TOOLS: ReadonlySet<string> = new Set(["id", "el", "isRunning", "lazy"]);
+
 /** @hime5 plover.i18n-only.letter */
 const LETTER = /\p{L}/u;
 
@@ -71,8 +74,6 @@ const receiverOf = (call: ESTree.CallExpression): Option.Option<string> => {
   return Option.none();
 };
 
-const hasLetter = (text: string): boolean => LETTER.test(text);
-
 const branchesOf = (node: ESTree.Node): readonly (ESTree.Node | null)[] => {
   if (node.type === "LogicalExpression") {
     return [node.right];
@@ -88,7 +89,7 @@ const branchesOf = (node: ESTree.Node): readonly (ESTree.Node | null)[] => {
 
 const leafTexts = (node: ESTree.Node): readonly ESTree.Node[] => {
   if (node.type === "Literal") {
-    return Arr.filter([node], () => Predicate.isString(node.value) && hasLetter(node.value));
+    return Arr.filter([node], () => Predicate.isString(node.value) && LETTER.test(node.value));
   }
   if (node.type === "TemplateLiteral") {
     return [node];
@@ -179,7 +180,8 @@ const formatFindings = (call: ESTree.CallExpression, method: string): readonly F
 };
 
 const methodFindings = (call: ESTree.CallExpression, method: string): readonly Finding[] => {
-  if (method === "children" || Option.contains(receiverOf(call), BUILDER)) {
+  const shorthand = Option.contains(receiverOf(call), BUILDER) && !BUILDER_TOOLS.has(method);
+  if (method === "children" || shorthand) {
     return childTexts(call);
   }
   if (method === "attr") {

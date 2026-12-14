@@ -1,4 +1,6 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -21,12 +23,14 @@ export type VideoCard = Readonly<{
 
 const caption = <Msg>(
   html: Html.H<Msg>,
-  { video, detail }: Readonly<{ video: VideoCard; detail: string }>,
+  { video, detail }: Readonly<{ video: VideoCard; detail: LocalizedText }>,
 ): HtmlElement<Msg, "span"> =>
   html.span
     .class("flex flex-col gap-1")
     .children(
-      html.span.class("group-hover:text-primary line-clamp-2 font-bold").children(video.title),
+      html.span
+        .class("group-hover:text-primary line-clamp-2 font-bold")
+        .children(verbatim(video.title)),
       html.span
         .class("text-muted-foreground flex flex-wrap items-center gap-2 text-xs")
         .children(KindBadge(html, video.kind), detail),
@@ -34,7 +38,7 @@ const caption = <Msg>(
 
 const VideoItem = <Msg>(
   html: Html.H<Msg>,
-  { video, detail }: Readonly<{ video: VideoCard; detail: string }>,
+  { video, detail }: Readonly<{ video: VideoCard; detail: LocalizedText }>,
 ): HtmlElement<Msg, "li"> => {
   const thumbnail = VideoThumbnail(html, { src: video.thumbnailUrl, priority: "lazy" });
   const link = html.a
@@ -47,7 +51,7 @@ const VideoItem = <Msg>(
 /** @stability experimental */
 export type ListOptions<Item> = Readonly<{
   videos: readonly Item[];
-  describe: (item: Item) => string;
+  describe: (item: Item) => LocalizedText;
 }>;
 
 const itemsOf = <Msg, Item extends VideoCard>(

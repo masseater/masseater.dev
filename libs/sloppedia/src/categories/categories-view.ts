@@ -4,6 +4,7 @@ import type { Html } from "effect/ui/html";
 
 import { categoriesOf } from "#/article/index.ts";
 import type { Article } from "#/article/index.ts";
+import { messages } from "#/config/index.ts";
 import type { SloppediaConfig } from "#/config/index.ts";
 import { CategorySection } from "#/wiki/index.ts";
 
@@ -26,7 +27,7 @@ export const CategoriesView = <Msg>({
     .children(
       html.h1
         .class("border-wiki-border border-b pb-1 font-serif text-3xl")
-        .children(config.labels.categories),
+        .children(messages.text("categories")),
       html.div.class("grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3").children(sections),
     );
 };

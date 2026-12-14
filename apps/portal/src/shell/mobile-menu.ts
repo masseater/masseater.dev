@@ -3,14 +3,13 @@ import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 import { Dialog } from "effect/ui/kit";
 
+import { messages } from "#/config/index.ts";
+
 import { Brand } from "./brand.ts";
 import { ShellMessage } from "./shell-message.ts";
 import type { ShellMessageValue } from "./shell-message.ts";
 import type { ShellState } from "./shell-state.ts";
 import { SheetNav } from "./sidebar-nav.ts";
-
-/** @hime5 portal.mobile-menu.menu */
-const MENU = "メニュー";
 
 /** @stability experimental */
 export const MobileMenu = ({
@@ -32,11 +31,11 @@ export const MobileMenu = ({
       const popup = dialog
         .popup(
           html.div.class(
-            "bg-sidebar text-sidebar-foreground w-sidebar-mobile fixed inset-y-0 left-0 flex h-full flex-col shadow-lg",
+            "bg-sidebar text-sidebar-foreground w-sidebar-mobile fixed inset-y-0 start-0 flex h-full flex-col shadow-lg",
           ),
         )
         .children(
-          dialog.title(html.h2.class("sr-only")).children(MENU),
+          dialog.title(html.h2.class("sr-only")).children(messages.text("menu")),
           Brand(html),
           SheetNav({ html, route: state.route }),
         );

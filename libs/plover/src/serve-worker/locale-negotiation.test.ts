@@ -4,7 +4,7 @@ import { expect, test } from "vite-plus/test";
 import { negotiated } from "./locale-negotiation.ts";
 
 /** @hime5 plover.locale-negotiation.test.i18n */
-const i18n = { locales: ["ja", "en"], defaultLocale: "ja" } as const;
+const i18n = { locales: ["ja", "en", "ko"], defaultLocale: "ja" } as const;
 
 /** @hime5 plover.locale-negotiation.test.nothing */
 const nothing = { query: Option.none(), cookie: Option.none(), acceptLanguage: Option.none() };

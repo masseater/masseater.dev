@@ -55,7 +55,7 @@ test("the listing of a private app keeps its prerendered pages out of the static
 });
 
 test("a public app in several locales renders each page per request instead of as a static asset", () => {
-  const i18n = { locales: ["en", "ja"], defaultLocale: "en" } as const;
+  const i18n = { locales: ["en", "fr"], defaultLocale: "en" } as const;
 
   expect(listingOf([{ i18n, visibility: PUBLIC, prerender: ["/"] }]).guarded).toBe(true);
   expect(listingOf([{ i18n: ONE_LOCALE, visibility: PUBLIC, prerender: ["/"] }]).guarded).toBe(

@@ -16,7 +16,7 @@ const SocialLink = <Msg>(html: Html.H<Msg>, { label, href }: Link): HtmlElement<
   html.li.key(href).children(
     html.a
       .class("stage-link px-2 py-3")
-      .attrs({ href })
+      .attrs({ href, translate: "no" })
       .style({ viewTransitionName: `social-${Str.toLowerCase(label)}` })
       .children(label),
   );
@@ -28,7 +28,7 @@ const SectionLink = <Msg>(
   html.li.key(category).children(
     html.a
       .class("stage-link px-2 py-3")
-      .attrs({ href: sectionUrl(category) })
+      .attrs({ href: sectionUrl(category), translate: "no" })
       .children(html.span.style({ viewTransitionName: `category-${category}` }).children(title)),
   );
 

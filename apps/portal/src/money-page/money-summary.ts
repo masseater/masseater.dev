@@ -1,20 +1,13 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Html } from "effect/ui/html";
 
-import { SIGNED_YEN, YEN } from "#/money/index.ts";
+import { messages } from "#/config/index.ts";
+import { moneyLine, signedYen, yen } from "#/money/index.ts";
 import type { OverviewValue } from "#/money/index.ts";
 import { Stat } from "#/ui/index.ts";
 
 import { MonthlyCard } from "./monthly-card.ts";
 import { SheetCard } from "./sheet-card.ts";
-
-/** @hime5 portal.money-summary.text */
-const TEXT = {
-  income: "収入総額",
-  expense: "支出総額",
-  balance: "収支",
-  cash: "流動資産",
-} as const;
 
 /** @stability experimental */
 export const MoneyStats = <Msg>({
@@ -22,14 +15,25 @@ export const MoneyStats = <Msg>({
   overview,
 }: Readonly<{ html: Html.H<Msg>; overview: OverviewValue }>): HtmlElement<Msg, "div"> => {
   const { flow, sheet } = overview;
+  const cash = moneyLine(messages.text("moneySummaryCash"), yen(sheet.left.currentAssets));
   return html.div.class("grid min-w-0 gap-5 md:grid-cols-3").children(
-    Stat({ html, label: TEXT.income, tone: "income", value: YEN.format(flow.income) }),
-    Stat({ html, label: TEXT.expense, tone: "expense", value: YEN.format(flow.expense) }),
     Stat({
       html,
-      label: TEXT.balance,
-      note: [`${TEXT.cash} ${YEN.format(sheet.left.currentAssets)}`],
-      value: SIGNED_YEN.format(flow.income - flow.expense),
+      label: messages.text("moneySummaryIncome"),
+      tone: "income",
+      value: yen(flow.income),
+    }),
+    Stat({
+      html,
+      label: messages.text("moneySummaryExpense"),
+      tone: "expense",
+      value: yen(flow.expense),
+    }),
+    Stat({
+      html,
+      label: messages.text("moneySummaryBalance"),
+      note: [cash],
+      value: signedYen(flow.income - flow.expense),
     }),
   );
 };

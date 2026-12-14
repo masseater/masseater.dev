@@ -1,11 +1,11 @@
-import { shown } from "@masseater.dev/plover";
+import { shown, verbatim } from "@masseater.dev/plover";
 import { Array as Arr, Schema, pipe } from "effect";
 import type { View } from "effect/ui";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/config/index.ts";
-import { COPY } from "#/ocr-engines/copy.ts";
+import { messages } from "#/messages.ts";
 import { GetJaBench, getJaBenchLayer } from "#/ocr-engines/get-ja-bench.ts";
 import { tablesOf } from "#/ocr-engines/tables.ts";
 import { PageLink, ValueTable } from "#/ui/index.ts";
@@ -22,7 +22,7 @@ export const OcrEnginesPageNoDeps = Html.component({
   view: (html) => {
     const sections = shown(html.queries.jaBench, {
       loading: () => [],
-      failed: (): View.Children<never, never> => [html.p.children(COPY.failed)],
+      failed: (): View.Children<never, never> => [html.p.children(messages.text("enginesFailed"))],
       ready: (summary) =>
         pipe(
           tablesOf(summary),
@@ -31,11 +31,11 @@ export const OcrEnginesPageNoDeps = Html.component({
               html,
               id,
               title,
-              corner: COPY.engine,
+              corner: messages.text("enginesEngine"),
               rows: summary.runs,
               columns,
               rowKey: ({ engine }) => engine,
-              rowLabel: ({ label }) => label,
+              rowLabel: ({ label }) => verbatim(label),
             }),
           ),
         ),
@@ -43,10 +43,10 @@ export const OcrEnginesPageNoDeps = Html.component({
     return html.main
       .class("vt-match mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 py-12 md:px-8")
       .children(
-        html.h1.class("text-2xl font-bold").children(COPY.title),
-        html.p.class("text-sm leading-relaxed").children(COPY.lead),
+        html.h1.class("text-2xl font-bold").children(messages.text("enginesTitle")),
+        html.p.class("text-sm leading-relaxed").children(messages.text("enginesLead")),
         sections,
-        PageLink({ html, route: AppRoute.Extract() }).children(COPY.back),
+        PageLink({ html, route: AppRoute.Extract() }).children(messages.text("enginesBack")),
       );
   },
 });

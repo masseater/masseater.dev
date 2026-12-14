@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import type { Section } from "rpp-kit";
@@ -21,7 +22,7 @@ const SectionButton = <Msg>({
     .attr("type", "button")
     .class("bg-card border-border rounded border px-2 py-1 text-xs")
     .on("click", onSeek(section.start))
-    .children(section.name);
+    .children(verbatim(section.name));
 
 /** @stability experimental */
 export const SectionButtons = <Msg>({

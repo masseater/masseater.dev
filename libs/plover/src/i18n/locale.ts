@@ -2,24 +2,51 @@ import { Array as Arr, Context, Fiber, Option, pipe } from "effect";
 import type { Scheduler } from "effect";
 
 /**
+ * @hime5 plover.locale.plural-category
+ * @stability experimental
+ */
+export type PluralCategory = "zero" | "one" | "two" | "few" | "many" | "other";
+
+/** @stability experimental */
+export type Other = Extract<PluralCategory, "other">;
+
+/** @stability experimental */
+export type OneOther = Extract<PluralCategory, "one" | "other">;
+
+/** @stability experimental */
+export type OneManyOther = Extract<PluralCategory, "one" | "many" | "other">;
+
+/** @stability experimental */
+export type NoZeroTwo = Exclude<PluralCategory, "zero" | "two">;
+
+/** @stability experimental */
+export type NoZeroFewMany = Exclude<PluralCategory, "zero" | "few" | "many">;
+
+/** @stability experimental */
+export type NoZeroMany = Exclude<PluralCategory, "zero" | "many">;
+
+/** @stability experimental */
+export type ManyOther = Extract<PluralCategory, "many" | "other">;
+
+/**
  * @hime5 plover.locale.plural-categories
  * @stability experimental
  */
 export interface PluralCategories {
-  readonly ja: "other";
-  readonly en: "one" | "other";
-  readonly zh: "other";
-  readonly ko: "other";
-  readonly fr: "one" | "many" | "other";
-  readonly de: "one" | "other";
-  readonly es: "one" | "many" | "other";
-  readonly pt: "one" | "many" | "other";
-  readonly it: "one" | "many" | "other";
-  readonly ru: "one" | "few" | "many" | "other";
-  readonly ar: "zero" | "one" | "two" | "few" | "many" | "other";
-  readonly he: "one" | "two" | "other";
-  readonly fa: "one" | "other";
-  readonly ur: "one" | "other";
+  readonly ja: Other;
+  readonly en: OneOther;
+  readonly zh: Other;
+  readonly ko: Other;
+  readonly fr: OneManyOther;
+  readonly de: OneOther;
+  readonly es: OneManyOther;
+  readonly pt: OneManyOther;
+  readonly it: OneManyOther;
+  readonly ru: NoZeroTwo;
+  readonly ar: PluralCategory;
+  readonly he: NoZeroFewMany;
+  readonly fa: OneOther;
+  readonly ur: OneOther;
 }
 
 /**
@@ -27,20 +54,20 @@ export interface PluralCategories {
  * @stability experimental
  */
 export interface OrdinalCategories {
-  readonly ja: "other";
-  readonly en: "one" | "two" | "few" | "other";
-  readonly zh: "other";
-  readonly ko: "other";
-  readonly fr: "one" | "other";
-  readonly de: "other";
-  readonly es: "other";
-  readonly pt: "other";
-  readonly it: "many" | "other";
-  readonly ru: "other";
-  readonly ar: "other";
-  readonly he: "other";
-  readonly fa: "other";
-  readonly ur: "other";
+  readonly ja: Other;
+  readonly en: NoZeroMany;
+  readonly zh: Other;
+  readonly ko: Other;
+  readonly fr: OneOther;
+  readonly de: Other;
+  readonly es: Other;
+  readonly pt: Other;
+  readonly it: ManyOther;
+  readonly ru: Other;
+  readonly ar: Other;
+  readonly he: Other;
+  readonly fa: Other;
+  readonly ur: Other;
 }
 
 /** @stability experimental */
@@ -52,7 +79,10 @@ export type Bcp47Locale = keyof PluralCategories;
  */
 export const PSEUDO_LOCALE = "x-pseudo";
 
-/** @stability experimental */
+/**
+ * @hime5 plover.locale.shown-locale
+ * @stability experimental
+ */
 export type ShownLocale = Bcp47Locale | typeof PSEUDO_LOCALE;
 
 /**
@@ -74,7 +104,7 @@ export const directionOf = (locale: ShownLocale): Direction => {
 
 /**
  * @hime5 plover.locale.current-locale
- * @internal
+ * @stability experimental
  */
 export const CurrentLocale = Context.Reference<Option.Option<ShownLocale>>("plover/CurrentLocale", {
   defaultValue: Option.none,

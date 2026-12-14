@@ -2,7 +2,8 @@ import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
 import { RankingControls } from "#/filter-ranking/index.ts";
-import { TEXT, datesOf, generatedAt, hasYoutube, usableSearch } from "#/ranking/index.ts";
+import { messages } from "#/messages.ts";
+import { datesOf, generatedAt, hasYoutube, usableSearch } from "#/ranking/index.ts";
 import type { MetaValue, RankingSearch } from "#/ranking/index.ts";
 
 import { rankingData } from "./ranking-data.ts";
@@ -44,7 +45,7 @@ export const RankingBody = ({
       rows: rankingRows({ expanded, shards: queries.shards }),
     }),
     html.p
-      .class("text-muted-foreground text-right text-xs")
-      .children(`${generatedAt(meta.generatedAt)} ${TEXT.asOf}`),
+      .class("text-muted-foreground text-end text-xs")
+      .children(messages.text("asOf", { time: generatedAt(meta.generatedAt) })),
   ];
 };

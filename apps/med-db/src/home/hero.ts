@@ -1,25 +1,25 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { formatNumber, verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Boolean as Bool, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { SITE_NAME } from "#/config/index.ts";
+import { messages } from "#/messages.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { KeywordForm } from "#/ui/index.ts";
+import { SiteSearch } from "#/ui/index.ts";
 
 import { Danmaku } from "./danmaku-view.ts";
 
 /** @hime5 med-db.hero.control */
 const CONTROL = {
-  playing: { mark: "❚❚", label: "弾幕を止める" },
-  paused: { mark: "▶", label: "弾幕を流す" },
+  playing: { mark: "❚❚", label: () => messages.text("stopDanmaku") },
+  paused: { mark: "▶", label: () => messages.text("playDanmaku") },
 } as const;
 
 /** @hime5 med-db.hero.chip */
 const CHIP =
   "bg-background/70 hover:border-primary rounded-full border px-4 py-1.5 text-sm font-bold backdrop-blur transition-colors";
-
-/** @hime5 med-db.hero.search-label */
-const SEARCH_LABEL = "曲・メドレー・担当者";
 
 /**
  * @hime5 med-db.hero.stats
@@ -37,7 +37,7 @@ export type HeroOptions<Msg> = Readonly<{
 
 const statLink = <Msg>(
   html: Html.H<Msg>,
-  { href, text }: Readonly<{ href: string; text: string }>,
+  { href, text }: Readonly<{ href: string; text: LocalizedText }>,
 ): HtmlElement<Msg, "a"> => html.a.class(CHIP).attr("href", href).children(text);
 
 /** @hime5 med-db.hero.links */
@@ -51,29 +51,36 @@ const statChips = <Msg>(
   html: Html.H<Msg>,
   stats: Option.Option<Stats>,
 ): HtmlElement<Msg, "div"> => {
-  const count = (pick: (found: Stats) => number): string =>
+  const count = (pick: (found: Stats) => number): LocalizedText =>
     pipe(
       stats,
-      Option.map((found) => pick(found).toString()),
-      Option.getOrElse(() => "-"),
+      Option.map((found) => formatNumber(pick(found))),
+      Option.getOrElse(() => verbatim("-")),
     );
-  const parts = html.span.class(CHIP).children(`パート ${count((found) => found.parts)}`);
-  return html.div
-    .class("flex flex-wrap justify-center gap-2")
-    .children(
-      statLink(html, { href: LINKS.videos, text: `メドレー ${count((found) => found.videos)}` }),
-      statLink(html, { href: LINKS.songs, text: `曲 ${count((found) => found.songs)}` }),
-      parts,
-      statLink(html, { href: LINKS.people, text: `担当者 ${count((found) => found.people)}` }),
-    );
+  const partsCount = count((found) => found.parts);
+  const videosCount = count((found) => found.videos);
+  const songsCount = count((found) => found.songs);
+  const peopleCount = count((found) => found.people);
+  const parts = html.span.class(CHIP).children(messages.text("statParts", { count: partsCount }));
+  return html.div.class("flex flex-wrap justify-center gap-2").children(
+    statLink(html, {
+      href: LINKS.videos,
+      text: messages.text("statVideos", { count: videosCount }),
+    }),
+    statLink(html, {
+      href: LINKS.songs,
+      text: messages.text("statSongs", { count: songsCount }),
+    }),
+    parts,
+    statLink(html, {
+      href: LINKS.people,
+      text: messages.text("statPeople", { count: peopleCount }),
+    }),
+  );
 };
 
 const panel = <Msg>(html: Html.H<Msg>, stats: Option.Option<Stats>): HtmlElement<Msg, "div"> => {
-  const form = KeywordForm(html, {
-    action: AppRoute.print(AppRoute.Search({ search: {} })),
-    label: SEARCH_LABEL,
-    keyword: "",
-  });
+  const form = SiteSearch(html);
   return html.div
     .class(
       "bg-screen/90 sm:bg-screen/60 flex w-full max-w-3xl flex-col items-center gap-5 px-4 py-8 text-center backdrop-blur-sm sm:rounded-xl sm:px-8",
@@ -81,7 +88,7 @@ const panel = <Msg>(html: Html.H<Msg>, stats: Option.Option<Stats>): HtmlElement
     .children(
       html.h1
         .class("font-display text-shadow-comment text-4xl leading-tight sm:text-6xl")
-        .children(SITE_NAME),
+        .children(verbatim(SITE_NAME)),
       html.div.class("w-full max-w-xl").children(form),
       statChips(html, stats),
     );
@@ -106,7 +113,7 @@ const seekBar = <Msg>(
         .class(
           "hover:text-foreground -m-1.5 flex size-6 items-center justify-center rounded-full transition-colors",
         )
-        .attrs({ type: "button", "aria-label": control.label })
+        .attrs({ type: "button", "aria-label": control.label() })
         .on("click", toggled)
         .children(mark),
       html.span

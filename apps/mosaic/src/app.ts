@@ -2,13 +2,13 @@ import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages
 import { page, pages } from "@masseater.dev/plover";
 import { Option } from "effect";
 
-import { AppRoute, BASE_PATH, PRERENDERED } from "#/config/index.ts";
+import { AppRoute, BASE_PATH, PRERENDERED, messages } from "#/config/index.ts";
 import { CreditsPage } from "#/credits/index.ts";
-import { GALLERY_TITLE, GalleryPage } from "#/gallery/index.ts";
+import { GalleryPage } from "#/gallery/index.ts";
 import { MosaicPage } from "#/mosaic-page/index.ts";
 import { NotFoundPage } from "#/not-found/index.ts";
 
-import { NOT_FOUND_HEAD, creditsHead, galleryHead, mosaicPageHead } from "./head.ts";
+import { creditsHead, galleryHead, mosaicPageHead, notFoundHead } from "./head.ts";
 import { MosaicShell } from "./shell.ts";
 
 const seedKey = (seed: number | undefined): string =>
@@ -35,7 +35,8 @@ export const app = pages(AppRoute, {
       prefetch: false,
     }),
   },
-  notFound: { head: NOT_FOUND_HEAD, view: NotFoundPage },
-  ...pathSitePages({ basePath: BASE_PATH, name: GALLERY_TITLE, indexed: false }),
+  notFound: { head: notFoundHead, view: NotFoundPage },
+  i18n: messages,
+  ...pathSitePages({ basePath: BASE_PATH, name: messages.text("galleryTitle"), indexed: false }),
   prerender: PRERENDERED,
 });

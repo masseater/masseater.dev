@@ -5,14 +5,7 @@ import type { AsyncResult } from "effect/reactivity";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
-/** @hime5 med-db.loaded.loading */
-const LOADING = "読み込み中…";
-
-/** @hime5 med-db.loaded.failed */
-const FAILED = "読み込めませんでした。時間をおいて開き直してください。";
-
-/** @hime5 med-db.loaded.none */
-const NONE = "まだ登録されていません。";
+import { messages } from "#/messages.ts";
 
 const waiting = <Msg, Services>(
   html: Html.H<Msg>,
@@ -20,8 +13,13 @@ const waiting = <Msg, Services>(
   loading: () => View.Content<Msg, Services>;
   failed: () => View.Content<Msg, Services>;
 }> => ({
-  loading: () => html.p.class("text-muted-foreground").attr("role", "status").children(LOADING),
-  failed: () => html.p.class("text-muted-foreground").attr("role", "alert").children(FAILED),
+  loading: () =>
+    html.p.class("text-muted-foreground").attr("role", "status").children(messages.text("loading")),
+  failed: () =>
+    html.p
+      .class("text-muted-foreground")
+      .attr("role", "alert")
+      .children(messages.text("loadFailed")),
 });
 
 /** @stability experimental */
@@ -49,6 +47,6 @@ export const LoadedList = <Msg, Services, Item, Failure>(
 ): View.Content<Msg, Services> =>
   shownList(result, {
     ...waiting(html),
-    empty: () => html.p.class("text-muted-foreground").children(NONE),
+    empty: () => html.p.class("text-muted-foreground").children(messages.text("none")),
     ready: shown,
   });

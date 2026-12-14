@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -16,19 +17,19 @@ export type TocOptions<Msg> = Readonly<{
 /** @hime5 sloppedia.toc.item-class */
 export const TOC_ITEM_CLASS = { section: "", subsection: "ps-4" } as const;
 
-const tocItem = <Msg>(html: Html.H<Msg>, heading: NumberedHeading): HtmlElement<Msg, "li"> =>
-  html.li
+const tocItem = <Msg>(html: Html.H<Msg>, heading: NumberedHeading): HtmlElement<Msg, "li"> => {
+  const number = verbatim(heading.number);
+  const value = verbatim(heading.value);
+  return html.li
     .key(heading.id)
     .class(TOC_ITEM_CLASS[heading.level])
     .children(
       html.a
         .class("text-wiki-link flex gap-2 hover:underline")
         .attrs({ href: `#${heading.id}` })
-        .children(
-          html.span.class("text-wiki-subtle").children(heading.number),
-          html.span.children(heading.value),
-        ),
+        .children(html.span.class("text-wiki-subtle").children(number), html.span.children(value)),
     );
+};
 
 const TocList = <Msg>(html: Html.H<Msg>, headings: readonly Heading[]): HtmlElement<Msg, "ol"> =>
   html.ol.class("flex flex-col gap-1 text-sm").children(

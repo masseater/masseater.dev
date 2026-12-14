@@ -1,33 +1,24 @@
-import { Array as Arr, Schema, String as Str, pipe } from "effect";
+import type { LocalizedText } from "@masseater.dev/plover";
+import { Option, Schema } from "effect";
 import { Html } from "effect/ui/html";
 
 import { filterVideos } from "#/catalog-views/index.ts";
 import { ListMessage, ListModel, listInit, listUpdate } from "#/model/index.ts";
 import { ReadVideos } from "#/read-catalog/index.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { ListResults, ListSearch, PageTitle } from "#/ui/index.ts";
+import { messages, ListResults, ListSearch, PageTitle } from "#/ui/index.ts";
 import { VideoList } from "#/video/index.ts";
 
 import { KindFilter } from "./kind-filter.ts";
 
-/** @hime5 med-db.videos-page.title */
-const TITLE = "メドレー";
-
-/** @hime5 med-db.videos-page.description */
-const DESCRIPTION = "登録されているメドレー・合作の一覧です。";
-
-/** @hime5 med-db.videos-page.filter-label */
-const FILTER_LABEL = "タイトル・動画ID・投稿者";
-
 const describe = ({
   uploader,
   partCount,
-}: Readonly<{ uploader: string | null; partCount: number }>): string =>
-  pipe(
-    [uploader ?? "", `${partCount.toString()} パート`],
-    Arr.filter(Str.isNonEmpty),
-    Arr.join("・"),
-  );
+}: Readonly<{ uploader: string | null; partCount: number }>): LocalizedText =>
+  Option.match(Option.fromNullOr(uploader), {
+    onNone: () => messages.text("partCount", { count: partCount }),
+    onSome: (name) => messages.text("uploaderParts", { uploader: name, count: partCount }),
+  });
 
 /** @stability experimental */
 export const VideosPage = Html.component({
@@ -47,13 +38,14 @@ export const VideosPage = Html.component({
       shown: model.shown,
       render: (videos) => VideoList(html, { videos, describe }),
     });
-    return html.div
-      .class("flex flex-col gap-6")
-      .children(
-        PageTitle(html, { title: TITLE, description: DESCRIPTION }),
-        ListSearch(html, { label: FILTER_LABEL, keyword: search.keyword }),
-        KindFilter(html, search.kind),
-        results,
-      );
+    return html.div.class("flex flex-col gap-6").children(
+      PageTitle(html, {
+        title: messages.text("videosTitle"),
+        description: messages.text("videosDescription"),
+      }),
+      ListSearch(html, { label: messages.text("videosFilter"), keyword: search.keyword }),
+      KindFilter(html, search.kind),
+      results,
+    );
   },
 });

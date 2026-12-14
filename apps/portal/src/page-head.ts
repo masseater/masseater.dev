@@ -1,15 +1,16 @@
-import type { PageHead } from "@masseater.dev/plover";
+import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText, PageHead } from "@masseater.dev/plover";
 import { Option } from "effect";
 
-import { SITE_NAME } from "#/config/index.ts";
+import { SITE_NAME, messages } from "#/config/index.ts";
 import type { AppRouteValue } from "#/routes/index.ts";
 
 import { titleOf } from "./shell/index.ts";
 
 /** @stability experimental */
 export const described =
-  (description: string) =>
+  (description: (catalog: typeof messages) => LocalizedText) =>
   (route: AppRouteValue): PageHead => ({
-    title: Option.getOrElse(titleOf(route), () => SITE_NAME),
-    description,
+    title: Option.getOrElse(titleOf(route), () => verbatim(SITE_NAME)),
+    description: description(messages),
   });

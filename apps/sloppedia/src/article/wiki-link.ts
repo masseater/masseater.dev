@@ -4,15 +4,13 @@ import { Option, pipe } from "effect";
 
 import { hasArticle } from "#/article/articles.ts";
 import { BASE_PATH } from "#/config/index.ts";
+import { messages } from "#/messages.ts";
 
 /**
  * @hime5 sloppedia.wiki-link.props
  * @stability experimental
  */
 export type WikiLinkProps = Readonly<{ slug: string; hash?: string; children?: Child }>;
-
-/** @hime5 sloppedia.wiki-link.missing */
-const MISSING = "未作成の記事";
 
 /** @stability experimental */
 export const WikiLink: Component<WikiLinkProps> =
@@ -23,7 +21,7 @@ export const WikiLink: Component<WikiLinkProps> =
       return [
         html.span
           .class("text-wiki-link-new")
-          .attrs({ title: MISSING })
+          .attrs({ title: messages.text("missing") })
           .children(...content),
       ];
     }

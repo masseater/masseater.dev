@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -10,14 +11,14 @@ export const Stat = <Msg>({
   html,
   label,
   value,
-  unit = "",
+  unit,
   tone = "plain",
   note = [],
 }: Readonly<{
   html: Html.H<Msg>;
-  label: string;
-  value: string;
-  unit?: string;
+  label: LocalizedText;
+  value: LocalizedText;
+  unit?: LocalizedText;
   tone?: Tone;
   note?: View.Children<Msg, never>;
 }>): HtmlElement<Msg, "section"> =>
@@ -32,7 +33,7 @@ export const Stat = <Msg>({
         .class("flex items-baseline gap-1")
         .children(
           html.span.class("text-std-32B-150 tabular-nums").children(value),
-          html.span.class("text-muted-foreground text-sm").children(unit),
+          unit && html.span.class("text-muted-foreground text-sm").children(unit),
         ),
       html.div.class("text-muted-foreground min-h-5 text-sm").children(...note),
     );

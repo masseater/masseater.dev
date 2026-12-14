@@ -1,25 +1,15 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { together } from "@masseater.dev/plover";
+import { formatNumber, together, verbatim } from "@masseater.dev/plover";
 import { Schema } from "effect";
 import { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { ReadCredentials } from "#/credential/index.ts";
 import { homeStatsOf } from "#/home/home-stats.ts";
 import type { StatsData } from "#/home/home-stats.ts";
-import { ReadMoney, SIGNED_YEN, YEN } from "#/money/index.ts";
+import { ReadMoney, signedYen, yen } from "#/money/index.ts";
 import { Loaded, Stat } from "#/ui/index.ts";
 import { ReadRecords, ReadSessions } from "#/watashi/index.ts";
-
-/** @hime5 portal.home-stats.text */
-const TEXT = {
-  balance: "今月の収支",
-  records: "今週のライフ記録",
-  sessions: "今週の会話",
-  attention: "要対応の認証情報",
-  previous: "前週",
-  missing: "未登録・未ログイン",
-  unit: "件",
-} as const;
 
 /** @hime5 portal.home-stats.no-filter */
 const NO_FILTER = {} as const;
@@ -29,34 +19,37 @@ const StatGrid = <Msg>({
   data,
 }: Readonly<{ html: Html.H<Msg>; data: StatsData }>): HtmlElement<Msg, "div"> => {
   const stats = homeStatsOf(data);
-  const flow = `収入 ${YEN.format(stats.income)} ・ 支出 ${YEN.format(stats.expense)}`;
+  const flow = messages.text("flowLine", {
+    income: yen(stats.income),
+    expense: yen(stats.expense),
+  });
   return html.div.class("grid min-w-0 gap-5 sm:grid-cols-2 xl:grid-cols-4").children(
     Stat({
       html,
-      label: TEXT.balance,
+      label: messages.text("homeStatsViewBalance"),
       note: [flow],
-      value: SIGNED_YEN.format(stats.income - stats.expense),
+      value: signedYen(stats.income - stats.expense),
     }),
     Stat({
       html,
-      label: TEXT.records,
-      note: [`${TEXT.previous} ${stats.records.before}`],
-      unit: TEXT.unit,
-      value: stats.records.now,
+      label: messages.text("homeStatsViewRecords"),
+      note: [messages.text("previousCount", { count: stats.records.before })],
+      unit: messages.text("homeStatsViewUnit"),
+      value: verbatim(stats.records.now),
     }),
     Stat({
       html,
-      label: TEXT.sessions,
-      note: [`${TEXT.previous} ${stats.sessions.before}`],
-      unit: TEXT.unit,
-      value: stats.sessions.now,
+      label: messages.text("homeStatsViewSessions"),
+      note: [messages.text("previousCount", { count: stats.sessions.before })],
+      unit: messages.text("homeStatsViewUnit"),
+      value: verbatim(stats.sessions.now),
     }),
     Stat({
       html,
-      label: TEXT.attention,
-      note: [TEXT.missing],
-      unit: TEXT.unit,
-      value: String(stats.missing),
+      label: messages.text("homeStatsViewAttention"),
+      note: [messages.text("homeStatsViewMissing")],
+      unit: messages.text("homeStatsViewUnit"),
+      value: formatNumber(stats.missing),
     }),
   );
 };

@@ -1,32 +1,55 @@
-import { PERCENT, PERCENT_DIGITS, percent, percentRange, usdAmount } from "bench-summary/schema";
+import { formatNumber } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
+import { PERCENT, PERCENT_DIGITS } from "bench-summary/schema";
 import type { Interval } from "bench-summary/schema";
+
+import { messages } from "#/config/index.ts";
 
 /** @hime5 decision-bench.format.score-digits */
 const SCORE_DIGITS = 3;
 
-/** @hime5 decision-bench.format.no-change */
-const NO_CHANGE = 0;
+/** @hime5 decision-bench.format.cost-digits */
+const COST_DIGITS = 4;
 
-export const gap = (value: number): string => {
-  const text = percent(value);
-  if (value > NO_CHANGE) {
-    return `+${text}`;
-  }
-  return text;
-};
+const fixed = (digits: number): Intl.NumberFormatOptions => ({
+  minimumFractionDigits: digits,
+  maximumFractionDigits: digits,
+});
 
-const points = (value: number): string => value.toFixed(PERCENT_DIGITS);
+/** @stability experimental */
+export const pointsOf = (value: unknown): LocalizedText =>
+  formatNumber(Number(value), fixed(PERCENT_DIGITS));
 
-export const pointsOf = (value: unknown): string => points(Number(value));
+/** @stability experimental */
+export const percent = (ratio: number): LocalizedText => pointsOf(ratio * PERCENT);
+
+/** @stability experimental */
+export const percentSign = (ratio: number): LocalizedText =>
+  formatNumber(ratio, { style: "percent", ...fixed(PERCENT_DIGITS) });
+
+/** @stability experimental */
+export const pointsPercent = (points: number): LocalizedText => percentSign(points / PERCENT);
+
+/** @stability experimental */
+export const gap = (ratio: number): LocalizedText =>
+  formatNumber(ratio * PERCENT, { signDisplay: "exceptZero", ...fixed(PERCENT_DIGITS) });
 
 export const toPercentPoints = (ratio: number): number => ratio * PERCENT;
 
-export const usd = (value: number): string => `$${usdAmount(value)}`;
+/** @stability experimental */
+export const usd = (value: number): LocalizedText =>
+  formatNumber(value, { style: "currency", currency: "USD", ...fixed(COST_DIGITS) });
 
+/** @stability experimental */
 export const withInterval = ({
   value,
   interval,
-}: Readonly<{ value: number; interval: Readonly<Interval> }>): string =>
-  `${percent(value)}（${percentRange(interval)}）`;
+}: Readonly<{ value: number; interval: Readonly<Interval> }>): LocalizedText =>
+  messages.text("withInterval", {
+    value: percent(value),
+    lower: percent(interval.lower),
+    upper: percent(interval.upper),
+  });
 
-export const decimal = (value: number): string => value.toFixed(SCORE_DIGITS);
+/** @stability experimental */
+export const decimal = (value: number): LocalizedText => formatNumber(value, fixed(SCORE_DIGITS));

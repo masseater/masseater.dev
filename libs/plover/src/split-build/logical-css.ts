@@ -1,4 +1,4 @@
-import { Array as Arr, Effect, Option, Predicate, Record as Rec, pipe } from "effect";
+import { Array as Arr, Option, Predicate, Record as Rec, String as Str, pipe } from "effect";
 import { transform } from "lightningcss";
 import type { Declaration } from "lightningcss";
 import type { Plugin } from "vite-plus";
@@ -35,8 +35,8 @@ const SIDED: ReadonlySet<string> = new Set(["text-align", "float", "clear"]);
 /** @hime5 plover.logical-css.sides */
 const SIDES: Readonly<Record<string, string>> = { left: "start", right: "end" };
 
-/** @hime5 plover.logical-css.css */
-const CSS = ["**/*.css"];
+/** @hime5 plover.logical-css.css-extension */
+const CSS_EXTENSION = ".css";
 
 /**
  * @hime5 plover.logical-css.physical
@@ -100,9 +100,8 @@ export const physicalIn = (file: string, code: string): readonly Physical[] => {
     code: new TextEncoder().encode(code),
     errorRecovery: true,
     visitor: {
-      Declaration: (declaration): Declaration => {
+      Declaration: (declaration): void => {
         found.push(...Option.toArray(physicalOf(declaration)));
-        return declaration;
       },
     },
   });
@@ -116,17 +115,42 @@ const message = (file: string, found: readonly Physical[]): string =>
     Arr.join(", "),
   )}. Tailwind classes have logical names too: ms-/me- for ml-/mr-, ps-/pe- for pl-/pr-, start-/end- for left-/right-, border-s/border-e, rounded-s/rounded-e and text-start/text-end.`;
 
+/**
+ * @hime5 plover.logical-css.output
+ * @internal
+ */
+export type Output = Readonly<{ type: string; fileName: string; source?: unknown }>;
+
+const cssOf = (output: Output): Option.Option<string> => {
+  if (output.type === "asset" && Str.endsWith(CSS_EXTENSION)(output.fileName)) {
+    return Option.some(String(output.source));
+  }
+  return Option.none();
+};
+
+/** @internal */
+export const reportsOf = (bundle: Readonly<Record<string, Output>>): readonly string[] =>
+  pipe(
+    Rec.values(bundle),
+    Arr.flatMap((output) =>
+      pipe(
+        cssOf(output),
+        Option.map((code) => physicalIn(output.fileName, code)),
+        Option.filter(Arr.isReadonlyArrayNonEmpty),
+        Option.map((found) => message(output.fileName, found)),
+        Option.toArray,
+      ),
+    ),
+  );
+
 /** @internal */
 export const logicalCss = (): Plugin => ({
   name: "plover:logical-css",
   enforce: "post",
-  transform: {
-    filter: { id: { include: CSS } },
-    handler(code, id): Promise<void> {
-      const found = physicalIn(id, code);
-      const report = (): never => this.error(message(id, found));
-      const physical = Effect.succeed(Arr.isReadonlyArrayNonEmpty(found));
-      return Effect.sync(report).pipe(Effect.when(physical), Effect.asVoid, Effect.runPromise);
-    },
+  generateBundle(_options, bundle): void {
+    const reports = reportsOf(bundle);
+    if (Arr.isReadonlyArrayNonEmpty(reports)) {
+      this.error(Arr.join(reports, "\n"));
+    }
   },
 });

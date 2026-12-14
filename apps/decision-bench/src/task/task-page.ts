@@ -4,8 +4,9 @@ import { Array as Arr } from "effect";
 import type { Html } from "effect/ui/html";
 import { MousePointerClick, TrendingDown } from "lucide";
 
-import { ReliabilityChart, TaskCharts, notesOf, tasks } from "#/benchmark/index.ts";
+import { ReliabilityChart, TaskCharts, notesOf, taskTitle, tasks } from "#/benchmark/index.ts";
 import type { TaskInfo } from "#/benchmark/index.ts";
+import { messages } from "#/config/index.ts";
 import { visibleEntries } from "#/filter-models/index.ts";
 import { PageShell } from "#/page-shell/index.ts";
 import type { PageControls } from "#/page-shell/index.ts";
@@ -14,13 +15,9 @@ import type { Note } from "#/ui/index.ts";
 
 import { TaskTables } from "./task-tables.ts";
 
-/** @hime5 decision-bench.task-page.reliability-title */
-const RELIABILITY_TITLE = "確信度と実際の正解率";
-
-/** @hime5 decision-bench.task-page.reliability-notes */
-const RELIABILITY_NOTES: readonly Note[] = [
-  { icon: TrendingDown, text: "対角線より下は過信" },
-  { icon: MousePointerClick, text: "凡例をクリックで表示を切り替え、ホバーでそのモデルを強調" },
+const reliabilityNotes = (): readonly Note[] => [
+  { icon: TrendingDown, text: messages.text("belowDiagonal") },
+  { icon: MousePointerClick, text: messages.text("legendHint") },
 ];
 
 export const taskOf = (task: string): Option.Option<TaskInfo> =>
@@ -45,13 +42,14 @@ export const TaskPage = <Msg>({
   const reliability = ReliabilityChart({
     html,
     entries,
-    title: RELIABILITY_TITLE,
+    title: messages.text("reliabilityTitle"),
     controls: controls.seriesOf(info.task),
   });
+  const notesFor = reliabilityNotes();
   return PageShell({
     html,
     controls,
-    header: [html.h1.class("text-2xl font-bold").children(info.label), MethodLink(html)],
+    header: [html.h1.class("text-2xl font-bold").children(taskTitle(info)), MethodLink(html)],
     children: [
       NoteList({ html, notes: notesOf(info) }),
       ...TaskTables({ html, task: info, entries, controls }),
@@ -59,8 +57,8 @@ export const TaskPage = <Msg>({
       Section({
         html,
         id: "calibration",
-        title: RELIABILITY_TITLE,
-        children: [NoteList({ html, notes: RELIABILITY_NOTES }), reliability],
+        title: messages.text("reliabilityTitle"),
+        children: [NoteList({ html, notes: notesFor }), reliability],
       }),
     ],
   });

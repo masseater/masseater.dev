@@ -7,14 +7,24 @@ import type { LocalizedText } from "./localized-text.ts";
 import { filled, templateOf } from "./message.ts";
 import type { CategoriesOf, Counted, Message, MessageArgs } from "./message.ts";
 import { pseudoOf } from "./pseudo.ts";
+import { partsOf } from "./rich.ts";
+import type { RichPart } from "./rich.ts";
 
-type Flat<Shape> = { readonly [Key in keyof Shape]: Shape[Key] };
+/** @stability experimental */
+export type Flat<Shape> = { readonly [Key in keyof Shape]: Shape[Key] };
 
-type Same<Left, Right> = [Left] extends [Right] ? ([Right] extends [Left] ? true : false) : false;
+/** @stability experimental */
+export type Same<Left, Right> = [Left] extends [Right]
+  ? [Right] extends [Left]
+    ? true
+    : false
+  : false;
 
-type ArgsIn<Shown> = Flat<MessageArgs<Shown>>;
+/** @stability experimental */
+export type ArgsIn<Shown> = Flat<MessageArgs<Shown>>;
 
-type CheckedCount<Locale extends Bcp47Locale, Shown> =
+/** @stability experimental */
+export type CheckedCount<Locale extends Bcp47Locale, Shown> =
   Shown extends Counted<string, infer Variants>
     ? Same<keyof Variants, CategoriesOf<Locale, Shown>> extends true
       ? Shown
@@ -23,12 +33,14 @@ type CheckedCount<Locale extends Bcp47Locale, Shown> =
         }>
     : Shown;
 
-type CheckedMessage<Locale extends Bcp47Locale, Shown, Expected> =
+/** @stability experimental */
+export type CheckedMessage<Locale extends Bcp47Locale, Shown, Expected> =
   Same<ArgsIn<Shown>, Expected> extends true
     ? CheckedCount<Locale, Shown>
     : Readonly<{ "plover: give this message the placeholders of the default locale": Expected }>;
 
-type DefaultOf<Translations, Default extends string> =
+/** @stability experimental */
+export type DefaultOf<Translations, Default extends string> =
   Translations extends Readonly<Record<Default, infer Shown>> ? Shown : never;
 
 /** @stability experimental */
@@ -54,10 +66,26 @@ export type TranslationArgs<
   : readonly [args: ArgsIn<DefaultOf<Defined[Key], Default>>];
 
 /** @stability experimental */
-export type Translator<Defined, Default extends string> = <Key extends keyof Defined & string>(
+export type Translating<Defined, Default extends string, Shown> = <
+  Key extends keyof Defined & string,
+>(
   key: Key,
   ...args: TranslationArgs<Defined, Default, Key>
-) => LocalizedText;
+) => Shown;
+
+/** @stability experimental */
+export type Translator<Defined, Default extends string> = Translating<
+  Defined,
+  Default,
+  LocalizedText
+>;
+
+/** @stability experimental */
+export type RichTranslator<Defined, Default extends string> = Translating<
+  Defined,
+  Default,
+  readonly RichPart<LocalizedText>[]
+>;
 
 /**
  * @hime5 plover.catalog.entries
@@ -80,10 +108,7 @@ export interface Localization {
   readonly defaultLocale: Bcp47Locale;
 }
 
-/**
- * @hime5 plover.catalog.i18n-catalog
- * @stability experimental
- */
+/** @stability experimental */
 export interface I18nCatalog<
   Known extends Locales = Locales,
   Default extends Known[number] = Known[number],
@@ -92,11 +117,12 @@ export interface I18nCatalog<
   readonly locales: Known;
   readonly defaultLocale: Default;
   readonly text: Translator<Defined, Default>;
+  readonly rich: RichTranslator<Defined, Default>;
   readonly pseudo: Translator<Defined, Default>;
 }
 
-/** @hime5 plover.catalog.messages-spec */
-interface MessagesSpec<Known extends Locales, Default extends Known[number], Defined> {
+/** @stability experimental */
+export interface MessagesSpec<Known extends Locales, Default extends Known[number], Defined> {
   readonly locales: Known;
   readonly defaultLocale: Default;
   readonly messages: Defined;
@@ -112,10 +138,16 @@ interface Wanted {
 /** @hime5 plover.catalog.no-args */
 const NO_ARGS: Readonly<Record<string, unknown>> = {};
 
+/** @hime5 plover.catalog.raw */
+interface Raw {
+  readonly text: string;
+  readonly pseudo: boolean;
+}
+
 const translated = (
   { translations, locale, fallback }: Wanted,
   args: Readonly<Record<string, unknown>>,
-): LocalizedText => {
+): Raw => {
   const shown = pipe(
     Option.liftPredicate(locale, (found): found is Bcp47Locale => found !== PSEUDO_LOCALE),
     Option.getOrElse(() => fallback),
@@ -126,23 +158,32 @@ const translated = (
     Option.getOrElse((): Message => ""),
   );
   const filling = { locale: shown, args };
-  const text = filled(templateOf(message, filling), filling);
-  if (locale === PSEUDO_LOCALE) {
+  return { text: filled(templateOf(message, filling), filling), pseudo: locale === PSEUDO_LOCALE };
+};
+
+const shownOf = ({ text, pseudo }: Raw): LocalizedText => {
+  if (pseudo) {
     return localizedText(pseudoOf(text));
   }
   return localizedText(text);
 };
 
+const richOf = (raw: Raw): readonly RichPart<LocalizedText>[] =>
+  pipe(
+    partsOf(raw.text),
+    Arr.map(({ text, tag }) => ({ text: shownOf({ text, pseudo: raw.pseudo }), tag })),
+  );
+
 const translatorOf =
-  <Defined extends Entries, Default extends Bcp47Locale>(
+  <Defined extends Entries, Default extends Bcp47Locale, Shown>(
     messages: Defined,
     fallback: Default,
-    localeOf: () => ShownLocale,
-  ): Translator<Defined, Default> =>
+    shape: Readonly<{ localeOf: () => ShownLocale; shownOf: (raw: Raw) => Shown }>,
+  ): Translating<Defined, Default, Shown> =>
   <Key extends keyof Defined & string>(
     key: Key,
     ...given: TranslationArgs<Defined, Default, Key>
-  ): LocalizedText => {
+  ): Shown => {
     const [found] = given;
     const args = pipe(
       Option.fromUndefinedOr(found),
@@ -152,7 +193,7 @@ const translatorOf =
       Rec.get(messages, key),
       Option.getOrElse(() => ({})),
     );
-    return translated({ translations, locale: localeOf(), fallback }, args);
+    return shape.shownOf(translated({ translations, locale: shape.localeOf(), fallback }, args));
   };
 
 /** @stability experimental */
@@ -164,13 +205,14 @@ export const defineMessages = <
   spec: MessagesSpec<Known, Default, Defined & Checked<Known[number], Default, Defined>>,
 ): I18nCatalog<Known, Default, Defined> => {
   const { locales, defaultLocale, messages } = spec;
+  const localeOf = (): ShownLocale =>
+    Option.getOrElse(currentLocale(), (): ShownLocale => defaultLocale);
   return {
     locales,
     defaultLocale,
-    text: translatorOf(messages, defaultLocale, () =>
-      Option.getOrElse(currentLocale(), (): ShownLocale => defaultLocale),
-    ),
-    pseudo: translatorOf(messages, defaultLocale, () => PSEUDO_LOCALE),
+    text: translatorOf(messages, defaultLocale, { localeOf, shownOf }),
+    rich: translatorOf(messages, defaultLocale, { localeOf, shownOf: richOf }),
+    pseudo: translatorOf(messages, defaultLocale, { localeOf: () => PSEUDO_LOCALE, shownOf }),
   };
 };
 

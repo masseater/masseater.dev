@@ -14,7 +14,7 @@ export const NumberCell = <Msg>({
   tone: string;
 }>): HtmlElement<Msg, "td"> =>
   html.td
-    .class("py-2 pl-2 text-right align-top whitespace-nowrap tabular-nums")
+    .class("py-2 ps-2 text-end align-top whitespace-nowrap tabular-nums")
     .class(tone)
     .children(
       html.span.class("sm:hidden").children(compact),

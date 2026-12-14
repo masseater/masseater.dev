@@ -1,9 +1,10 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { percent } from "bench-summary/schema";
+import { verbatim } from "@masseater.dev/plover";
 import type { Html } from "effect/ui/html";
 
-import { BarChart, colorOf, usd } from "#/benchmark/index.ts";
+import { BarChart, colorOf, percent, usd } from "#/benchmark/index.ts";
 import type { ModelResult } from "#/benchmark/index.ts";
+import { messages } from "#/config/index.ts";
 import { visibleModels } from "#/filter-models/index.ts";
 import { sortingOf } from "#/page-shell/index.ts";
 import type { PageControls } from "#/page-shell/index.ts";
@@ -13,32 +14,22 @@ import { Figure, Section } from "#/ui/index.ts";
 
 import { rowsOf } from "./index-rows.ts";
 
-/** @hime5 decision-bench.index-section.chart-title */
-const CHART_TITLE = "指数";
-
-/** @hime5 decision-bench.index-section.caption */
-const CAPTION = "指数と費用";
-
-/** @hime5 decision-bench.index-section.label */
-const LABEL = "モデル";
-
 /** @hime5 decision-bench.index-section.table-id */
 const TABLE_ID = "index";
 
 /** @hime5 decision-bench.index-section.chart-id */
 const CHART_ID = "index-chart";
 
-/** @hime5 decision-bench.index-section.columns */
-const COLUMNS: readonly TableColumn<ModelResult>[] = [
+const columns = (): readonly TableColumn<ModelResult>[] => [
   {
     id: "index",
-    header: "指数",
+    header: messages.text("index"),
     sortValue: ({ index }) => index,
     display: ({ index }) => percent(index),
   },
   {
     id: "cost",
-    header: "全タスクの費用",
+    header: messages.text("totalCost"),
     sortValue: ({ costUsd }) => costUsd,
     display: ({ costUsd }) => usd(costUsd),
   },
@@ -52,26 +43,26 @@ export const IndexSection = <Msg>({
   const models = visibleModels(controls.filter);
   const chart = BarChart({
     html,
-    title: CHART_TITLE,
+    title: messages.text("index"),
     rows: rowsOf(models),
     hover: controls.hoverOf(CHART_ID),
   });
   return Section({
     html,
     id: "index",
-    title: "総合指数（参考）",
+    title: messages.text("indexTitle"),
     children: [
-      Figure({ html, title: CHART_TITLE, children: [chart] }),
+      Figure({ html, title: messages.text("index"), children: [chart] }),
       SortableTable({
         html,
         ...sortingOf({ controls, id: TABLE_ID }),
-        caption: CAPTION,
-        label: LABEL,
+        caption: messages.text("indexCaption"),
+        label: messages.text("model"),
         rows: models,
         keyOf: ({ model }) => model,
-        labelOf: ({ label }) => label,
+        labelOf: ({ label }) => verbatim(label),
         colorOf: ({ model }) => colorOf(model),
-        columns: COLUMNS,
+        columns: columns(),
       }),
     ],
   });

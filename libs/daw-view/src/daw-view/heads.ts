@@ -6,6 +6,8 @@ import { make, withAttributes } from "#/dom.ts";
 import { sampleColor, trackColor } from "#/song/index.ts";
 import type { Tint, Lane, Session, Track } from "#/song/index.ts";
 
+import { messages } from "./messages.ts";
+
 const span = make("span");
 
 /** @hime5 daw-view.heads.legend-limit */
@@ -23,9 +25,9 @@ const SIGNATURE = "signature";
 /** @hime5 daw-view.heads.class */
 const CLASS = {
   head: "daw-head group/head gap-1 px-0 has-[[data-track][aria-pressed=true]]:bg-lane",
-  mixed: "pr-1.5",
+  mixed: "pe-1.5",
   select:
-    "group flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 self-stretch px-2 text-left focus-visible:-outline-offset-2 max-sm:gap-[5px] max-sm:px-1.5",
+    "group flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 self-stretch px-2 text-start focus-visible:-outline-offset-2 max-sm:gap-[5px] max-sm:px-1.5",
   led: "size-2 flex-none rounded-sm bg-(--daw-swatch) opacity-50 group-data-[lit=true]:opacity-100 group-data-[lit=true]:shadow-[0_0_7px_var(--daw-swatch)] group-data-[off=true]/head:opacity-20 group-data-[off=true]/head:shadow-none",
   name: "min-w-0 flex-1 truncate group-data-[off=true]/head:opacity-40",
   count:
@@ -45,10 +47,11 @@ export interface Chrome {
   readonly tint: Tint;
 }
 
-/** @hime5 daw-view.heads.switches */
-const SWITCHES: readonly Readonly<{ flip: Switch; label: string; says: string }>[] = [
-  { flip: "mute", label: "M", says: "をミュート" },
-  { flip: "solo", label: "S", says: "をソロ" },
+const switchesFor = (
+  track: string,
+): readonly Readonly<{ flip: Switch; label: string; says: string }>[] => [
+  { flip: "mute", label: messages.text("mute"), says: messages.text("muteTrack", { track }) },
+  { flip: "solo", label: messages.text("solo"), says: messages.text("soloTrack", { track }) },
 ];
 
 const swatched = <Element extends HTMLElement>(node: Element, color: string): Element => {
@@ -66,13 +69,13 @@ const switchesOf = (track: Track, mixing: Mixing): readonly HTMLElement[] => {
     return [];
   }
   return pipe(
-    SWITCHES,
+    switchesFor(track.name),
     Arr.map(({ flip, label, says }) =>
       withAttributes({
         type: "button",
         "data-mix": flip,
         "data-of": track.name,
-        "aria-label": `${track.name} ${says}`,
+        "aria-label": says,
         "aria-pressed": "false",
       })(make("button")(CLASS.switch, [label])),
     ),

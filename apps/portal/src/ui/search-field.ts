@@ -1,5 +1,6 @@
 import { Icon } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import { Search } from "lucide";
@@ -40,7 +41,7 @@ export const SearchField = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   action: string;
-  label: string;
+  label: LocalizedText;
   value: string | undefined;
   kept?: Readonly<Record<string, string | undefined>>;
 }>): HtmlElement<Msg, "search"> =>
@@ -51,11 +52,11 @@ export const SearchField = <Msg>({
       .children(
         ...hiddenOf({ html, kept }),
         Icon({ html, node: Search }).class(
-          "text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2",
+          "text-muted-foreground pointer-events-none absolute top-1/2 start-3 size-4 -translate-y-1/2",
         ),
         html.input
           .class(
-            "border-input focus-visible:ring-ring h-10 w-full rounded-md border bg-white pr-3 pl-9 text-base outline-hidden focus-visible:ring-2",
+            "border-input focus-visible:ring-ring h-10 w-full rounded-md border bg-white pe-3 ps-9 text-base outline-hidden focus-visible:ring-2",
           )
           .attrs({
             "aria-label": label,

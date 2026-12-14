@@ -1,21 +1,15 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, Predicate, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { jstMinute } from "#/model/index.ts";
 import { sectionId } from "#/watashi/index.ts";
 import type { ProfileSearchValue, ProfileSectionValue } from "#/watashi/index.ts";
 
 import { ProfileLink } from "./profile-link.ts";
 import type { ProfileMessageValue } from "./profile-message.ts";
-
-/** @hime5 portal.profile-aside.text */
-const TEXT = {
-  scope: "範囲",
-  all: "すべて",
-  toc: "目次",
-  built: "最終ビルド",
-} as const;
 
 /** @hime5 portal.profile-aside.scope-pill */
 const SCOPE_PILL =
@@ -71,7 +65,7 @@ const ScopeNav = ({
 }>): HtmlElement<ProfileMessageValue, "nav"> => {
   const all = ScopeItem({
     html,
-    label: TEXT.all,
+    label: messages.text("profileAsideAll"),
     search: { lang: search.lang },
     current: Predicate.isUndefined(search.scope),
   });
@@ -80,8 +74,8 @@ const ScopeNav = ({
     .children(all, ...scopeItems({ html, scopes, search }));
   return html.nav
     .class("flex flex-col gap-1")
-    .attr("aria-label", TEXT.scope)
-    .children(html.p.class(NAV_TITLE).children(TEXT.scope), items);
+    .attr("aria-label", messages.text("profileAsideScope"))
+    .children(html.p.class(NAV_TITLE).children(messages.text("profileAsideScope")), items);
 };
 
 const TocNav = ({
@@ -98,13 +92,13 @@ const TocNav = ({
         .key(section.title)
         .class("hover:bg-accent rounded-md px-3 py-1 text-sm")
         .attr("href", `#${sectionId(section.title)}`)
-        .children(section.title),
+        .children(verbatim(section.title)),
     ),
   );
   return html.nav
     .class("flex flex-col gap-1")
-    .attr("aria-label", TEXT.toc)
-    .children(html.p.class(NAV_TITLE).children(TEXT.toc), ...links);
+    .attr("aria-label", messages.text("profileAsideToc"))
+    .children(html.p.class(NAV_TITLE).children(messages.text("profileAsideToc")), ...links);
 };
 
 /** @stability experimental */
@@ -120,13 +114,13 @@ export const ProfileAside = ({
   scopes: readonly string[];
   sections: readonly ProfileSectionValue[];
   search: ProfileSearchValue;
-}>): HtmlElement<ProfileMessageValue, "aside"> =>
-  html.aside
+}>): HtmlElement<ProfileMessageValue, "aside"> => {
+  const built = messages.text("builtAt", { time: verbatim(jstMinute(builtAt)) });
+  return html.aside
     .class("bg-card flex flex-col gap-5 rounded-xl border p-4 lg:sticky lg:top-20")
     .children(
       ScopeNav({ html, scopes, search }),
       TocNav({ html, sections }),
-      html.p
-        .class("text-muted-foreground text-xs tabular-nums")
-        .children(`${TEXT.built} ${jstMinute(builtAt)}`),
+      html.p.class("text-muted-foreground text-xs tabular-nums").children(built),
     );
+};

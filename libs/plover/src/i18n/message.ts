@@ -1,6 +1,6 @@
 import { Array as Arr, Option, Predicate, Record as Rec, String as Str, pipe } from "effect";
 
-import type { Bcp47Locale, OrdinalCategories, PluralCategories } from "./locale.ts";
+import type { Bcp47Locale, OrdinalCategories, PluralCategories, PluralCategory } from "./locale.ts";
 
 /**
  * @hime5 plover.message.arg
@@ -16,21 +16,12 @@ export type Placeholders<Template extends string> =
 export type ArgsOf<Template extends string> = Readonly<Record<Placeholders<Template>, Arg>>;
 
 /**
- * @hime5 plover.message.plural-category
- * @stability experimental
- */
-export type PluralCategory = "zero" | "one" | "two" | "few" | "many" | "other";
-
-/**
  * @hime5 plover.message.count-kind
  * @stability experimental
  */
 export type CountKind = "cardinal" | "ordinal";
 
-/**
- * @hime5 plover.message.counted
- * @stability experimental
- */
+/** @stability experimental */
 export interface Counted<
   On extends string = string,
   Variants extends Readonly<Partial<Record<PluralCategory, string>>> = Readonly<
@@ -44,10 +35,7 @@ export interface Counted<
   readonly variants: Variants;
 }
 
-/**
- * @hime5 plover.message.chosen
- * @stability experimental
- */
+/** @stability experimental */
 export interface Chosen<
   On extends string = string,
   Variants extends Readonly<Record<string, string>> = Readonly<Record<string, string>>,
@@ -63,11 +51,13 @@ export interface Chosen<
  */
 export type Message = string | Counted | Chosen;
 
-type VariantArgs<Variants> = {
+/** @stability experimental */
+export type VariantArgs<Variants> = {
   readonly [Key in keyof Variants]: Variants[Key] extends string ? ArgsOf<Variants[Key]> : never;
 }[keyof Variants];
 
-type Merged<Union> = (Union extends unknown ? (on: Union) => void : never) extends (
+/** @stability experimental */
+export type Merged<Union> = (Union extends unknown ? (on: Union) => void : never) extends (
   on: infer Both,
 ) => void
   ? Both

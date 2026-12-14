@@ -1,7 +1,9 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, Option, Struct, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { flowLayout } from "#/money-page/flow-layout.ts";
 import type { PlacedNode } from "#/money-page/flow-layout.ts";
 import {
@@ -15,19 +17,10 @@ import {
   summarized,
   toneOf,
 } from "#/money-page/flow.ts";
-import { MoneyLink, YEN } from "#/money/index.ts";
+import { MoneyLink, yen } from "#/money/index.ts";
 import type { MoneyFlowValue } from "#/money/index.ts";
 import type { MoneySearchValue } from "#/routes/index.ts";
-import { Section } from "#/ui/index.ts";
-
-/** @hime5 portal.flow-card.text */
-const TEXT = {
-  title: "収支の流れ",
-  empty: "この期間の取引はありません",
-  detail: "内訳まで",
-  summary: "カテゴリーだけ",
-  tabs: "区分の切り替え",
-} as const;
+import { Section, asOfNote } from "#/ui/index.ts";
 
 /** @hime5 portal.flow-card.tab */
 const TAB =
@@ -76,11 +69,11 @@ const nameLines = <Msg>({
     html.tspan
       .class("fill-foreground text-xs font-bold")
       .attrs({ x: left, dy: String(-AMOUNT_LINE / HALF) })
-      .children(placed.node.label),
+      .children(verbatim(placed.node.label)),
     html.tspan
       .class("fill-muted-foreground text-xs tabular-nums")
       .attrs({ x: left, dy: String(AMOUNT_LINE) })
-      .children(YEN.format(placed.amount)),
+      .children(yen(placed.amount)),
   ];
 };
 
@@ -158,7 +151,7 @@ const FlowChart = <Msg>({
     .attrs({
       viewBox: `0 0 ${String(layout.width)} ${String(layout.height)}`,
       role: "img",
-      "aria-label": TEXT.title,
+      "aria-label": messages.text("flowCardTitle"),
     })
     .children(html.g.children(bands), html.g.children(marks));
 };
@@ -174,14 +167,14 @@ const FlowTabs = <Msg>({
 }>): HtmlElement<Msg, "nav"> =>
   html.nav
     .class("flex gap-6 border-b")
-    .attr("aria-label", TEXT.tabs)
+    .attr("aria-label", messages.text("flowCardTabs"))
     .children(
       MoneyLink({ html, search: Struct.omit(search, FLOW), current: !summary })
         .class(TAB)
-        .children(TEXT.detail),
+        .children(messages.text("flowCardDetail")),
       MoneyLink({ html, search: { ...search, flow: "summary" }, current: summary })
         .class(TAB)
-        .children(TEXT.summary),
+        .children(messages.text("flowCardSummary")),
     );
 
 const shownFlow = (flow: MoneyFlowValue, summary: boolean): MoneyFlowValue => {
@@ -206,8 +199,8 @@ export const FlowCard = <Msg>({
   const summary = search.flow === "summary";
   return Section({
     html,
-    title: TEXT.title,
-    meta: Option.some(`${asOf} 時点`),
+    title: messages.text("flowCardTitle"),
+    meta: asOfNote(asOf),
     children: [
       pipe(
         Option.liftPredicate(flow, hasDetail),
@@ -215,11 +208,12 @@ export const FlowCard = <Msg>({
         Option.getOrNull,
       ),
       Arr.match(flow.links, {
-        onEmpty: () => html.p.class("text-muted-foreground text-sm").children(TEXT.empty),
+        onEmpty: () =>
+          html.p.class("text-muted-foreground text-sm").children(messages.text("flowCardEmpty")),
         onNonEmpty: () =>
           html.section
             .class("-mx-2 overflow-x-auto px-2")
-            .attrs({ "aria-label": TEXT.title, tabindex: FOCUSABLE })
+            .attrs({ "aria-label": messages.text("flowCardTitle"), tabindex: FOCUSABLE })
             .children(FlowChart({ html, flow: shownFlow(flow, summary) })),
       }),
     ],

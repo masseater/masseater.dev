@@ -3,7 +3,7 @@ import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
-import { entryPath } from "#/entry/entry.ts";
+import { entryPath, shownDescription, shownTitle } from "#/entry/entry.ts";
 import type { Entry } from "#/entry/entry.ts";
 import { Arrow } from "#/ui/index.ts";
 
@@ -41,10 +41,10 @@ const EntryListItem = <Msg>({
   const title = html.span
     .class("vt-entry font-display self-start text-xl leading-snug font-light text-balance")
     .style({ viewTransitionName: entryTitleTransition(entry) })
-    .children(entry.title);
+    .children(shownTitle(entry));
   const description = html.span
     .class("text-foreground/70 line-clamp-4 flex-1 text-sm leading-relaxed")
-    .children(entry.description);
+    .children(shownDescription(entry));
   const marks = html.span
     .class("flex shrink-0 items-center gap-4")
     .children(EntryStars({ html, count: stars }), Arrow({ html, variant: "tile" }));

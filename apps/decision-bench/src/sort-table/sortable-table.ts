@@ -11,6 +11,7 @@ import {
   TableRowHead,
 } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide";
@@ -29,11 +30,11 @@ const ICONS = { asc: ArrowUp, desc: ArrowDown, none: ArrowUpDown } as const;
 export type SortableTableOptions<Msg, Row> = Readonly<{
   html: Html.H<Msg>;
   id: string;
-  caption: string;
-  label: string;
+  caption: LocalizedText;
+  label: LocalizedText;
   rows: readonly Row[];
   keyOf: (row: Row) => string;
-  labelOf: (row: Row) => string;
+  labelOf: (row: Row) => LocalizedText;
   colorOf: (row: Row) => string;
   columns: readonly TableColumn<Row>[];
   sort: SortState;
@@ -47,7 +48,7 @@ const sortButton = <Msg>({
   onPress,
 }: Readonly<{
   html: Html.H<Msg>;
-  text: string;
+  text: LocalizedText;
   direction: SortDirection;
   onPress: Msg;
 }>): HtmlElement<Msg, "button"> =>
@@ -68,7 +69,7 @@ const columnHead = <Msg, Row>({
   const button = sortButton({ html, text: column.header, direction, onPress: onSort(column.id) });
   return TableHead({ html })
     .key(column.id)
-    .class("text-right")
+    .class("text-end")
     .attr("aria-sort", ARIA_SORT[direction])
     .children(button);
 };
@@ -90,7 +91,7 @@ const cellOf = <Msg, Row>({
   column,
   row,
 }: Readonly<{ html: Html.H<Msg>; column: TableColumn<Row>; row: Row }>): HtmlElement<Msg, "td"> =>
-  TableCell(html).key(column.id).class("text-right tabular-nums").children(column.display(row));
+  TableCell(html).key(column.id).class("text-end tabular-nums").children(column.display(row));
 
 const bodyRow = <Msg, Row>({
   options,
@@ -121,7 +122,7 @@ export const SortableTable = <Msg, Row>(
     html,
     labelledBy: captionId,
     children: [
-      TableCaption(html).class("mt-0 mb-2 caption-top text-left").id(captionId).children(caption),
+      TableCaption(html).class("mt-0 mb-2 caption-top text-start").id(captionId).children(caption),
       TableHeader(html).children(headerRow(options)),
       TableBody(html).children(bodyRows),
     ],

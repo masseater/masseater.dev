@@ -1,7 +1,7 @@
 import { Effect, Schema } from "effect";
 import type { Scope } from "effect";
 
-import { playground } from "#/config/index.ts";
+import { messages } from "#/messages.ts";
 
 import { LineSchema } from "./output.ts";
 import type { Line } from "./output.ts";
@@ -86,7 +86,7 @@ const outcome = (thread: Worker): Effect.Effect<readonly Line[]> =>
     });
   }).pipe(
     Effect.flatMap(Schema.decodeUnknownEffect(Lines)),
-    Effect.orElseSucceed(() => errorLine(playground.output.broken)),
+    Effect.orElseSucceed(() => errorLine(messages.text("broken"))),
   );
 
 export const runScript = (script: Script): Effect.Effect<readonly Line[]> =>
@@ -95,7 +95,7 @@ export const runScript = (script: Script): Effect.Effect<readonly Line[]> =>
       Effect.flatMap(outcome),
       Effect.timeoutOrElse({
         duration: TIMEOUT,
-        orElse: () => Effect.succeed(errorLine(playground.output.timeout)),
+        orElse: () => Effect.succeed(errorLine(messages.text("timeout"))),
       }),
     ),
   );

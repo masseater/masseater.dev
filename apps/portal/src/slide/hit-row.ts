@@ -1,6 +1,8 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import type { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { excerpt, pageUrl } from "#/slide/slides.ts";
 import type { HitValue } from "#/slide/slides.ts";
 import { Row } from "#/ui/index.ts";
@@ -12,12 +14,12 @@ export const HitRow = <Msg>({
 }: Readonly<{ html: Html.H<Msg>; hit: HitValue }>): HtmlElement<Msg, "li"> =>
   Row({
     html,
-    lead: `${String(hit.page)} / ${String(hit.pages)}`,
+    lead: messages.text("pageOf", { page: hit.page, pages: hit.pages }),
     children: [
       html.a
         .class("text-link font-bold underline underline-offset-3")
         .attr("href", pageUrl(hit))
-        .children(hit.title),
+        .children(verbatim(hit.title)),
       html.p.class("text-muted-foreground text-sm leading-relaxed").children(excerpt(hit.text)),
     ],
   }).key(`${hit.deck}#${String(hit.page)}`);

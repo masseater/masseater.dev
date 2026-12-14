@@ -1,5 +1,6 @@
 import { untilUnmount } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Effect, Option, Schema } from "effect";
 import { constVoid } from "effect/Function";
 import { Mount } from "effect/ui";
@@ -38,10 +39,12 @@ export const DanceStage = <Msg>({
   slug,
   source,
   label,
-}: Readonly<{ html: Html.H<Msg>; slug: string; source: string; label: string }>): HtmlElement<
-  Msg,
-  "div"
-> =>
+}: Readonly<{
+  html: Html.H<Msg>;
+  slug: string;
+  source: string;
+  label: LocalizedText;
+}>): HtmlElement<Msg, "div"> =>
   html.div
     .key(slug)
     .class("skip-offscreen-stage")

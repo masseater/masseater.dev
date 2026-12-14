@@ -3,10 +3,8 @@ import { Head, Router, UiSchema } from "effect/ui";
 import type { Component, View } from "effect/ui";
 import { Html, HtmlHead } from "effect/ui/html";
 
-import { isMultilingual } from "#/i18n/catalog.ts";
-import type { Localization } from "#/i18n/index.ts";
-import { currentLocale, directionOf } from "#/i18n/locale.ts";
-import type { ShownLocale } from "#/i18n/locale.ts";
+import { isMultilingual, currentLocale, directionOf } from "#/i18n/index.ts";
+import type { Localization, ShownLocale } from "#/i18n/index.ts";
 import type {
   AppServices,
   Held,

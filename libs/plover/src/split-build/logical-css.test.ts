@@ -1,7 +1,7 @@
 import { Array as Arr, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
-import { physicalIn } from "./logical-css.ts";
+import { physicalIn, reportsOf } from "./logical-css.ts";
 
 test("physical directions are found with their logical replacement", () => {
   const found = physicalIn(
@@ -31,4 +31,14 @@ test("logical properties and centered text pass", () => {
       ".a{margin-inline-start:1px;inset-inline-end:0;text-align:center;margin:0 auto}",
     ),
   ).toStrictEqual([]);
+});
+
+test("a bundled stylesheet with a physical direction is reported by file", () => {
+  expect(
+    reportsOf({
+      "app.css": { type: "asset", fileName: "app.css", source: ".a{margin-left:1px}" },
+      "ok.css": { type: "asset", fileName: "ok.css", source: ".a{margin-inline-start:1px}" },
+      "app.js": { type: "chunk", fileName: "app.js" },
+    }),
+  ).toStrictEqual([expect.stringContaining("margin-left (use margin-inline-start)")]);
 });

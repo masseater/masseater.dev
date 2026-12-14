@@ -149,7 +149,7 @@ export type PageTable = Readonly<Record<string, Page<never>>>;
  * @stability experimental
  */
 export interface NotFound {
-  readonly head: PageHead;
+  readonly head: () => PageHead;
   readonly view: ErrorView;
 }
 

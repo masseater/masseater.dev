@@ -1,4 +1,6 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
+import { formatList, verbatim } from "@masseater.dev/plover";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -22,6 +24,7 @@ import {
   verticalGrid,
 } from "#/benchmark/plot/index.ts";
 import type { Detail, Hover } from "#/benchmark/plot/index.ts";
+import { messages } from "#/config/index.ts";
 
 import type { ChartRow } from "./chart-row.ts";
 
@@ -108,12 +111,15 @@ const toPoints = (rows: readonly ChartRow[]): readonly BarPoint[] =>
 const describe = ({
   points,
   title,
-}: Readonly<{ points: readonly BarPoint[]; title: string }>): string =>
-  `${title}: ${pipe(
-    points,
-    Arr.map(({ label, value }) => `${label} ${pointsOf(value)}`),
-    Arr.join("、"),
-  )}`;
+}: Readonly<{ points: readonly BarPoint[]; title: LocalizedText }>): LocalizedText =>
+  messages.text("chartPoints", {
+    title,
+    points: pipe(
+      points,
+      Arr.map(({ label, value }) => messages.text("barPoint", { label, value: pointsOf(value) })),
+      (shown) => formatList(shown, { type: "unit", style: "narrow" }),
+    ),
+  });
 
 const position = across(PERCENT_SCALE);
 
@@ -192,7 +198,9 @@ const row = <Msg>({
         onNone: () => [],
         onSome: (interval) => whisker({ html, center, interval }),
       }),
-      text.attrs({ x: String(ORIGIN), dx: LABEL_GAP, "text-anchor": "end" }).children(point.label),
+      text
+        .attrs({ x: String(ORIGIN), dx: LABEL_GAP, "text-anchor": "end" })
+        .children(verbatim(point.label)),
       text.attrs({ x: "100%", dx: VALUE_GAP }).children(pointsOf(point.value)),
     );
 };
@@ -230,7 +238,7 @@ export const BarChart = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   rows: readonly ChartRow[];
-  title: string;
+  title: LocalizedText;
   hover: Hover<Msg>;
 }>): HtmlElement<Msg, "div"> => {
   const points = toPoints(rows);

@@ -1,6 +1,6 @@
 import { Array as Arr, pipe } from "effect";
 
-import { isMultilingual } from "#/i18n/catalog.ts";
+import { isMultilingual } from "#/i18n/index.ts";
 import type { AnyApp, Listing } from "#/model/index.ts";
 
 import { anyPublished, pageHeadersOf } from "./page-security.ts";

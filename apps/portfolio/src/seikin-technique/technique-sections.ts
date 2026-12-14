@@ -1,18 +1,13 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { parseEffect } from "#/dance-effect/index.ts";
 import { DanceCredit, DanceStage } from "#/dance-stage/index.ts";
+import { messages } from "#/messages.ts";
 import {
-  EXAMPLES_HEADING,
-  NEXT_LABEL,
-  PAGER_LABEL,
-  PREVIOUS_LABEL,
-  REPRODUCTION_HEADING,
-} from "#/seikin-technique/copy.ts";
-import {
-  COLLECTION_TITLE,
   ROOT,
   TechniqueExamples,
   articleTitles,
@@ -44,11 +39,13 @@ export const TechniqueHeader = <Msg>({
           "text-muted-foreground decoration-foreground/30 hover:decoration-foreground text-sm underline underline-offset-4",
         )
         .attr("href", ROOT)
-        .children(COLLECTION_TITLE),
+        .children(messages.text("collectionTitle")),
       html.h1
         .class("font-display text-4xl leading-tight font-light text-balance sm:text-6xl")
-        .children(name),
+        .children(verbatim(name)),
     );
+
+const noteOf = (source: string): LocalizedText => verbatim(parseEffect(source).note);
 
 const Reproduction = <Msg>({
   html,
@@ -63,9 +60,9 @@ const Reproduction = <Msg>({
       html,
       slug: technique.slug,
       source,
-      label: `${technique.name}で加工したセイキンダンス`,
+      label: messages.text("danceStageLabel", { name: technique.name }),
     }),
-    html.p.class("text-sm leading-relaxed").children(parseEffect(source).note),
+    html.p.class("text-sm leading-relaxed").children(noteOf(source)),
   );
 
 /** @stability experimental */
@@ -86,7 +83,7 @@ export const ReproductionSection = <Msg>({
   return html.section
     .class("flex flex-col gap-4")
     .children(
-      html.h2.class(HEADING_CLASS).children(REPRODUCTION_HEADING),
+      html.h2.class(HEADING_CLASS).children(messages.text("reproductionHeading")),
       stage,
       DanceCredit(html),
     );
@@ -100,7 +97,7 @@ export const ExamplesSection = <Msg>({
   html.section
     .class("flex flex-col gap-4")
     .children(
-      html.h2.class(HEADING_CLASS).children(EXAMPLES_HEADING),
+      html.h2.class(HEADING_CLASS).children(messages.text("examplesHeading")),
       TechniqueExamples({ html, examples: technique.examples }),
     );
 
@@ -108,21 +105,31 @@ const OriginView = <Msg>({
   html,
   origin,
 }: Readonly<{ html: Html.H<Msg>; origin: Origin }>): HtmlElement<Msg, "section"> => {
-  const link = html.a
-    .class("decoration-foreground/30 hover:decoration-foreground underline underline-offset-4")
-    .attr("href", blogPath(origin.article))
-    .children(articleTitles[origin.article]);
+  const heading = pipe(
+    messages.rich("originFrom", { article: articleTitles[origin.article], group: origin.group }),
+    Arr.map(({ text, tag }) =>
+      Option.match(tag, {
+        onNone: () => text,
+        onSome: () =>
+          html.a
+            .class(
+              "decoration-foreground/30 hover:decoration-foreground underline underline-offset-4",
+            )
+            .attr("href", blogPath(origin.article))
+            .children(text),
+      }),
+    ),
+  );
   const paragraphs = pipe(
     origin.summary,
-    Arr.map((paragraph) => html.p.key(paragraph).class("leading-loose").children(paragraph)),
+    Arr.map((paragraph) =>
+      html.p.key(paragraph).class("leading-loose").children(verbatim(paragraph)),
+    ),
   );
   return html.section
     .key(`${origin.article}-${origin.name}`)
     .class("flex flex-col gap-3")
-    .children(
-      html.h2.class("text-muted-foreground text-sm").children(link, ` の「${origin.group}」より`),
-      ...paragraphs,
-    );
+    .children(html.h2.class("text-muted-foreground text-sm").children(...heading), ...paragraphs);
 };
 
 /** @stability experimental */
@@ -151,7 +158,7 @@ const PagerLink = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   technique: Option.Option<Technique>;
-  label: string;
+  label: LocalizedText;
 }>): HtmlElement<Msg, "div"> => {
   const link = pipe(
     technique,
@@ -161,7 +168,7 @@ const PagerLink = <Msg>({
         .attr("href", techniquePath(slug))
         .children(
           html.span.class("text-muted-foreground text-xs").children(label),
-          html.span.children(name),
+          html.span.children(verbatim(name)),
         ),
     ),
     Option.getOrNull,
@@ -175,9 +182,13 @@ export const TechniquePager = <Msg>({
   slug,
 }: Readonly<{ html: Html.H<Msg>; slug: string }>): HtmlElement<Msg, "nav"> =>
   html.nav
-    .attr("aria-label", PAGER_LABEL)
+    .attr("aria-label", messages.text("pagerLabel"))
     .class("flex justify-between gap-4 border-t pt-6")
     .children(
-      PagerLink({ html, label: PREVIOUS_LABEL, technique: neighbor(slug, PREVIOUS) }),
-      PagerLink({ html, label: NEXT_LABEL, technique: neighbor(slug, NEXT) }),
+      PagerLink({
+        html,
+        label: messages.text("previousLabel"),
+        technique: neighbor(slug, PREVIOUS),
+      }),
+      PagerLink({ html, label: messages.text("nextLabel"), technique: neighbor(slug, NEXT) }),
     );

@@ -20,7 +20,7 @@ const BrandMark = (html: Html.H<ShellMessageValue>): HtmlElement<ShellMessageVal
 
 const BrandName = (html: Html.H<ShellMessageValue>): HtmlElement<ShellMessageValue, "span"> =>
   html.span
-    .class("grid flex-1 text-left leading-tight")
+    .class("grid flex-1 text-start leading-tight")
     .children(
       html.span.class("truncate font-bold").children(OWNER),
       html.span.class("text-muted-foreground truncate text-xs").children(SITE_NAME),
@@ -33,7 +33,7 @@ export const Brand = (html: Html.H<ShellMessageValue>): HtmlElement<ShellMessage
     .children(
       RouteLink({ html, routes: AppRoute, route: HOME.route })
         .class(
-          "ring-sidebar-ring hover:bg-sidebar-accent flex h-12 w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm outline-hidden transition-all group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-0! focus-visible:ring-2",
+          "ring-sidebar-ring hover:bg-sidebar-accent flex h-12 w-full items-center gap-2 overflow-hidden rounded-md p-2 text-start text-sm outline-hidden transition-all group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-0! focus-visible:ring-2",
         )
         .children(BrandMark(html), BrandName(html)),
     );

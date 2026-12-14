@@ -12,7 +12,7 @@ export type PathSite = Readonly<{ basePath: `/${string}`; name: string; indexed:
  * @stability experimental
  */
 export type PathSitePages = Readonly<{
-  site: Readonly<{ name: string; lang: "ja"; themeColor: "#ffffff"; colorScheme: "light" }>;
+  site: Readonly<{ name: string; themeColor: "#ffffff"; colorScheme: "light" }>;
   error: typeof FailedPage;
   visibility: Readonly<{ origin: `https://${string}`; image: `/${string}`; indexed: boolean }>;
   published: true;
@@ -20,7 +20,7 @@ export type PathSitePages = Readonly<{
 
 /** @stability experimental */
 export const pathSitePages = ({ basePath, name, indexed }: PathSite): PathSitePages => ({
-  site: { name, lang: "ja", themeColor: "#ffffff", colorScheme: "light" },
+  site: { name, themeColor: "#ffffff", colorScheme: "light" },
   error: FailedPage,
   visibility: { origin: portfolio.url, image: `${basePath}/og.png`, indexed },
   published: true,

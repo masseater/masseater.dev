@@ -42,15 +42,13 @@ const formattingLocale = (): string =>
     Option.getOrElse((): string => FALLBACK),
   );
 
-const shown = (text: string): LocalizedText => {
+/** @stability experimental */
+export const verbatim = (text: string): LocalizedText => {
   if (Option.contains(currentLocale(), PSEUDO_LOCALE)) {
     return localizedText(markedOf(text));
   }
   return localizedText(text);
 };
-
-/** @stability experimental */
-export const verbatim = (text: string): LocalizedText => shown(text);
 
 /** @stability experimental */
 export const formatMoney = (money: typeof Money.Type): LocalizedText => {
@@ -59,7 +57,7 @@ export const formatMoney = (money: typeof Money.Type): LocalizedText => {
     currency: money.currency,
   });
   const digits = format.resolvedOptions().maximumFractionDigits ?? NO_DIGITS;
-  return shown(format.format(money.amountMinor / DECIMAL ** digits));
+  return verbatim(format.format(money.amountMinor / DECIMAL ** digits));
 };
 
 /**
@@ -70,29 +68,37 @@ export interface DateTimeOptions {
   readonly timeZone: string;
   readonly dateStyle?: Intl.DateTimeFormatOptions["dateStyle"];
   readonly timeStyle?: Intl.DateTimeFormatOptions["timeStyle"];
+  readonly year?: Intl.DateTimeFormatOptions["year"];
+  readonly month?: Intl.DateTimeFormatOptions["month"];
+  readonly day?: Intl.DateTimeFormatOptions["day"];
+  readonly weekday?: Intl.DateTimeFormatOptions["weekday"];
+  readonly hour?: Intl.DateTimeFormatOptions["hour"];
+  readonly minute?: Intl.DateTimeFormatOptions["minute"];
 }
 
 /** @stability experimental */
 export const formatDateTime = (utc: DateTime.Utc, options: DateTimeOptions): LocalizedText =>
-  shown(new Intl.DateTimeFormat(formattingLocale(), options).format(DateTime.toEpochMillis(utc)));
+  verbatim(
+    new Intl.DateTimeFormat(formattingLocale(), options).format(DateTime.toEpochMillis(utc)),
+  );
 
 /** @stability experimental */
 export const formatNumber = (
   value: number,
   options: Intl.NumberFormatOptions = {},
-): LocalizedText => shown(new Intl.NumberFormat(formattingLocale(), options).format(value));
+): LocalizedText => verbatim(new Intl.NumberFormat(formattingLocale(), options).format(value));
 
 /** @stability experimental */
 export const formatRelative = (delta: number, unit: Intl.RelativeTimeFormatUnit): LocalizedText => {
   const format = new Intl.RelativeTimeFormat(formattingLocale(), { numeric: "auto" });
-  return shown(format.format(delta, unit));
+  return verbatim(format.format(delta, unit));
 };
 
 /** @stability experimental */
 export const formatList = (
   items: readonly LocalizedText[],
-  type: Intl.ListFormatType = "conjunction",
-): LocalizedText => shown(new Intl.ListFormat(formattingLocale(), { type }).format(items));
+  options: Intl.ListFormatOptions = {},
+): LocalizedText => verbatim(new Intl.ListFormat(formattingLocale(), options).format(items));
 
 /** @hime5 plover.format.ellipsis */
 const ELLIPSIS = "…";

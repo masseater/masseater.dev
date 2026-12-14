@@ -1,9 +1,13 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-/** @hime5 portal.ui.column-notes.column-note */
-export type ColumnNote = Readonly<{ key: string; lines: readonly string[] }>;
+/**
+ * @hime5 portal.ui.column-notes.column-note
+ * @stability experimental
+ */
+export type ColumnNote = Readonly<{ key: string; lines: readonly LocalizedText[] }>;
 
 /** @hime5 portal.column-notes.focusable */
 const FOCUSABLE = "0";
@@ -11,7 +15,10 @@ const FOCUSABLE = "0";
 const linesOf = <Msg>({
   html,
   lines,
-}: Readonly<{ html: Html.H<Msg>; lines: readonly string[] }>): readonly HtmlElement<Msg, "p">[] =>
+}: Readonly<{ html: Html.H<Msg>; lines: readonly LocalizedText[] }>): readonly HtmlElement<
+  Msg,
+  "p"
+>[] =>
   pipe(
     lines,
     Arr.map((line, index) => html.p.key(String(index)).class("first:font-bold").children(line)),
@@ -30,7 +37,7 @@ const Note = <Msg>({
     .children(
       html.div
         .class(
-          "bg-popover text-popover-foreground pointer-events-none invisible absolute top-1 left-1/2 z-10 -translate-x-1/2 rounded-md border px-2 py-1 text-xs whitespace-nowrap tabular-nums shadow-sm group-hover:visible group-focus-visible:visible",
+          "bg-popover text-popover-foreground pointer-events-none invisible absolute top-1 start-1/2 z-10 -translate-x-1/2 rtl:translate-x-1/2 rounded-md border px-2 py-1 text-xs whitespace-nowrap tabular-nums shadow-sm group-hover:visible group-focus-visible:visible",
         )
         .attr("aria-hidden", "true")
         .children(linesOf({ html, lines: note.lines })),

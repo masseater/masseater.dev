@@ -1,7 +1,6 @@
 import { Array as Arr, Option, Record as Rec, String as Str, pipe } from "effect";
 
-import { PSEUDO_LOCALE } from "#/i18n/locale.ts";
-import { PSEUDO_CLOSE, PSEUDO_OPEN } from "#/i18n/pseudo.ts";
+import { PSEUDO_LOCALE, PSEUDO_CLOSE, PSEUDO_OPEN } from "#/i18n/index.ts";
 
 import {
   attributeOf,
@@ -125,17 +124,23 @@ export const PSEUDO_QUERY = `?lang=${PSEUDO_LOCALE}`;
 /** @hime5 plover.page-checks.letter */
 const LETTER = /\p{L}/u;
 
-const outsideMarks = (text: string): string => {
-  const [head, ...marked] = Str.split(PSEUDO_OPEN)(text);
-  const tails = pipe(
-    marked,
-    Arr.map((part) => {
-      const [, ...after] = Str.split(PSEUDO_CLOSE)(part);
-      return Arr.join(after, PSEUDO_CLOSE);
-    }),
+const innermostOf = (text: string): Option.Option<readonly [number, number]> =>
+  pipe(
+    Str.indexOf(PSEUDO_CLOSE)(text),
+    Option.flatMap((close) =>
+      pipe(
+        Str.takeLeft(close)(text),
+        Str.lastIndexOf(PSEUDO_OPEN),
+        Option.map((open) => [open, close + PSEUDO_CLOSE.length] as const),
+      ),
+    ),
   );
-  return Arr.join([head, ...tails], "");
-};
+
+const outsideMarks = (text: string): string =>
+  Option.match(innermostOf(text), {
+    onNone: () => text,
+    onSome: ([open, end]) => outsideMarks(`${Str.takeLeft(open)(text)}${Str.slice(end)(text)}`),
+  });
 
 /** @internal */
 export const untranslatedIn = (page: string, html: string): readonly string[] =>

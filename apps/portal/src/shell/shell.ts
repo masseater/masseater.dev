@@ -2,6 +2,8 @@ import { Mount } from "effect/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
+
 import { DesktopSidebar } from "./desktop-sidebar.ts";
 import { Header } from "./header.ts";
 import { MobileMenu } from "./mobile-menu.ts";
@@ -9,9 +11,6 @@ import { ShellMessage } from "./shell-message.ts";
 import type { ShellMessageValue } from "./shell-message.ts";
 import type { ShellState } from "./shell-state.ts";
 import { ReadSidebar } from "./sidebar-store.ts";
-
-/** @hime5 portal.shell.skip */
-const SKIP = "本文へ移動";
 
 /** @hime5 portal.shell.restored */
 const restored = ReadSidebar().pipe(
@@ -38,10 +37,10 @@ export const Shell = ({
     .children(
       html.a
         .class(
-          "bg-background focus:ring-ring sr-only z-50 rounded-md px-3 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:ring-2",
+          "bg-background focus:ring-ring sr-only z-50 rounded-md px-3 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:ring-2",
         )
         .attr("href", "#content")
-        .children(SKIP),
+        .children(messages.text("skipToContent")),
       DesktopSidebar({ html, state }),
       MobileMenu({ html, state }),
       html.div

@@ -40,7 +40,7 @@ export const WavyName = <Msg>({
     .class(
       `stage vt-site-name font-display inline-block shrink-0 whitespace-nowrap select-none ${className}`,
     )
-    .attrs({ "aria-label": name, href })
+    .attrs({ "aria-label": name, href, translate: "no" })
     .style({ "--n": String(name.length) })
     .onMount(POINTER_FOLLOWER)
     .children(letters);

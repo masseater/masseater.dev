@@ -1,8 +1,11 @@
 import { Button } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { shownTime } from "#/model/index.ts";
 import { Row, RowList, Section, TagList } from "#/ui/index.ts";
 import { ChangeMemo, RetractedNote } from "#/watashi/index.ts";
@@ -13,18 +16,6 @@ import type { MemoMessageValue } from "./memo-message.ts";
 
 /** @hime5 portal.memo.memo-article.entries */
 type Entries = readonly (readonly [string, string])[];
-
-/** @hime5 portal.memo-article.text */
-const TEXT = {
-  description: "説明",
-  content: "本文",
-  save: "保存",
-  reason: "取り消す理由",
-  retract: "取り消す",
-  restore: "この版に戻す",
-  history: "履歴",
-  shown: "本文",
-} as const;
 
 /** @hime5 portal.memo-article.field */
 const FIELD =
@@ -70,18 +61,22 @@ const Editor = ({
     .children(
       html.input
         .class(FIELD, "text-sm")
-        .attrs({ "aria-label": TEXT.description, name: "description", required: "" })
+        .attrs({
+          "aria-label": messages.text("memoArticleDescription"),
+          name: "description",
+          required: "",
+        })
         .value(memo.description),
       html.textarea
         .class(FIELD, "field-sizing-content min-h-60 font-mono text-sm leading-relaxed")
-        .attrs({ "aria-label": TEXT.content, name: "content", required: "" })
+        .attrs({ "aria-label": messages.text("memoArticleContent"), name: "content", required: "" })
         .value(memo.content),
       FailedNote(html, failure),
       Button({ html })
         .class("self-end")
         .attr("type", "submit")
         .disabled(html.isRunning(ChangeMemo))
-        .children(TEXT.save),
+        .children(messages.text("memoArticleSave")),
     );
 
 const RetractForm = (html: Html.H<MemoMessageValue>): HtmlElement<MemoMessageValue, "form"> =>
@@ -96,15 +91,15 @@ const RetractForm = (html: Html.H<MemoMessageValue>): HtmlElement<MemoMessageVal
           "border-input focus-visible:ring-ring h-10 min-w-0 flex-1 rounded-md border bg-white px-3 text-sm outline-hidden focus-visible:ring-2",
         )
         .attrs({
-          "aria-label": TEXT.reason,
+          "aria-label": messages.text("memoArticleReason"),
           name: "reason",
-          placeholder: TEXT.reason,
+          placeholder: messages.text("memoArticleReason"),
           required: "",
         }),
       Button({ html, variant: "destructive" })
         .attr("type", "submit")
         .disabled(html.isRunning(ChangeMemo))
-        .children(TEXT.retract),
+        .children(messages.text("memoArticleRetract")),
     );
 
 const Retract = ({
@@ -120,8 +115,13 @@ const Retract = ({
     Option.getOrNull,
   );
 
-const leadOf = (revision: RevisionValue): string =>
-  `${shownTime(revision.at)} r${String(revision.rev)} ${revision.op} ${revision.actor}`;
+const leadOf = (revision: RevisionValue): LocalizedText =>
+  messages.text("revisionLead", {
+    time: verbatim(shownTime(revision.at)),
+    rev: revision.rev,
+    op: verbatim(revision.op),
+    actor: verbatim(revision.actor),
+  });
 
 const RevisionRow = ({
   html,
@@ -129,18 +129,21 @@ const RevisionRow = ({
 }: Readonly<{ html: Html.H<MemoMessageValue>; revision: RevisionValue }>): HtmlElement<
   MemoMessageValue,
   "li"
-> =>
-  Row({
+> => {
+  const summary = html.summary
+    .class("text-muted-foreground cursor-pointer text-xs")
+    .children(messages.text("memoArticleShown"));
+  const content = html.pre
+    .class("text-foreground mt-2 text-xs leading-relaxed break-words whitespace-pre-wrap")
+    .children(verbatim(revision.body.content ?? ""));
+  return Row({
     html,
     lead: leadOf(revision),
     children: [
-      html.p.class("text-muted-foreground text-sm").children(revision.body.description ?? ""),
-      html.details.children(
-        html.summary.class("text-muted-foreground cursor-pointer text-xs").children(TEXT.shown),
-        html.pre
-          .class("text-foreground mt-2 text-xs leading-relaxed break-words whitespace-pre-wrap")
-          .children(revision.body.content ?? ""),
-      ),
+      html.p
+        .class("text-muted-foreground text-sm")
+        .children(verbatim(revision.body.description ?? "")),
+      html.details.children(summary, content),
       Button({
         html,
         variant: "outline",
@@ -150,9 +153,10 @@ const RevisionRow = ({
         .class("self-start")
         .attr("type", "button")
         .disabled(html.isRunning(ChangeMemo))
-        .children(TEXT.restore),
+        .children(messages.text("memoArticleRestore")),
     ],
   }).key(String(revision.rev));
+};
 
 const MemoHeader = ({
   html,
@@ -161,8 +165,14 @@ const MemoHeader = ({
   MemoMessageValue,
   "header"
 > => {
-  const project = html.p.class("text-muted-foreground text-xs").children(memo.project);
-  const title = html.h1.class("text-std-24B-150 break-words").children(memo.name);
+  const project = html.p
+    .class("text-muted-foreground text-xs")
+    .attr("translate", "no")
+    .children(verbatim(memo.project));
+  const title = html.h1
+    .class("text-std-24B-150 break-words")
+    .attr("translate", "no")
+    .children(verbatim(memo.name));
   return html.header
     .class("flex flex-col gap-2")
     .children(
@@ -197,7 +207,7 @@ export const MemoArticle = ({
   revisions: readonly RevisionValue[];
   failure: Option.Option<string>;
 }>): HtmlElement<MemoMessageValue, "div"> => {
-  const history = RowList({ html, label: TEXT.history }).children(
+  const history = RowList({ html, label: messages.text("memoArticleHistory") }).children(
     revisionRows({ html, revisions }),
   );
   return html.div.class("grid items-start gap-5 xl:grid-cols-3").children(
@@ -210,7 +220,7 @@ export const MemoArticle = ({
       ),
     Section({
       html,
-      title: TEXT.history,
+      title: messages.text("memoArticleHistory"),
       children: [history],
     }),
   );

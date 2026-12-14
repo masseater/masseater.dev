@@ -4,13 +4,14 @@ import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig, mergeConfig } from "vite-plus";
 
 import { BASE_PATH, site } from "./src/config/index.ts";
+import { messages } from "./src/messages.ts";
 
 export default mergeConfig(
   pathSiteConfig({
     basePath: BASE_PATH,
     card: {
       name: site.name,
-      description: site.description,
+      description: messages.text("description"),
       face: "sans",
       paper: "#18181b",
       ink: "#fafafa",

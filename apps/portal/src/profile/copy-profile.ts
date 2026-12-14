@@ -1,10 +1,9 @@
 import { Duration, Effect, Schema } from "effect";
 import { Command } from "effect/ui";
 
-import { ProfileMessage } from "./profile-message.ts";
+import { messages } from "#/config/index.ts";
 
-/** @hime5 portal.copy-profile.text */
-const TEXT = { copied: "コピーした", failed: "コピーできなかった" } as const;
+import { ProfileMessage } from "./profile-message.ts";
 
 /** @hime5 portal.copy-profile.shown-seconds */
 const SHOWN_SECONDS = 2;
@@ -22,10 +21,11 @@ export const CopyProfile = Command.make(
   ({ markdown }) =>
     Effect.tryPromise({
       try: () => navigator.clipboard.writeText(markdown),
-      catch: () => TEXT.failed,
+      catch: () => messages.text("copyProfileFailed"),
     }).pipe(
       Effect.match({
-        onSuccess: () => ProfileMessage.CompletedCopyProfile({ text: TEXT.copied }),
+        onSuccess: () =>
+          ProfileMessage.CompletedCopyProfile({ text: messages.text("copyProfileCopied") }),
         onFailure: (text) => ProfileMessage.CompletedCopyProfile({ text }),
       }),
     ),

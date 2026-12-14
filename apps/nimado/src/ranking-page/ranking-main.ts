@@ -3,7 +3,8 @@ import { shown } from "@masseater.dev/plover";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
-import { Note, TEXT } from "#/ranking/index.ts";
+import { messages } from "#/messages.ts";
+import { Note } from "#/ranking/index.ts";
 import type { RankingSearch } from "#/ranking/index.ts";
 
 import { PageHeader } from "./page-header.ts";
@@ -27,9 +28,9 @@ export const RankingMain = ({
     PageHeader(html),
     shown(queries.meta, {
       loading: (): View.Children<typeof RankingMessage.Type, never> => [
-        Note({ html, text: TEXT.loading }),
+        Note({ html, text: messages.text("loading") }),
       ],
-      failed: () => [Note({ html, text: TEXT.failed })],
+      failed: () => [Note({ html, text: messages.text("failed") })],
       ready: (meta) => RankingBody({ html, meta, queries, search, expanded }),
     }),
   );

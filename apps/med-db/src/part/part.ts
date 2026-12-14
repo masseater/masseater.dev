@@ -1,4 +1,8 @@
+import type { LocalizedText } from "@masseater.dev/plover";
+
+import { STAFF_ROLE } from "#/catalog/index.ts";
 import type { StaffRole } from "#/catalog/index.ts";
+import { messages } from "#/messages.ts";
 
 /** @hime5 med-db.part.named */
 export type Named = Readonly<{ id: number; title: string }>;
@@ -23,9 +27,13 @@ export type PartRow = Readonly<{
   staff: readonly Credit[];
 }>;
 
-/** @hime5 med-db.part.staff-role-label */
-export const STAFF_ROLE_LABEL: Readonly<Record<StaffRole, string>> = {
-  audio: "音",
-  video: "映",
-  other: "他",
+/** @stability experimental */
+export const staffRoleLabel = (role: StaffRole): LocalizedText => {
+  if (role === STAFF_ROLE.audio) {
+    return messages.text("roleAudio");
+  }
+  if (role === STAFF_ROLE.video) {
+    return messages.text("roleVideo");
+  }
+  return messages.text("roleOther");
 };

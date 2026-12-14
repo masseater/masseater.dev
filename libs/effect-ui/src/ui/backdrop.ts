@@ -94,5 +94,5 @@ export const Backdrop = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
         .class("stage-backdrop stage-backdrop-still absolute")
         .style(STILL_COLORS)
         .children(html.div.class("size-full").onMount(MESH_GRADIENT)),
-      html.div.class("stage-spotlight absolute top-0 left-0 rounded-full"),
+      html.div.class("stage-spotlight absolute top-0 start-0 rounded-full"),
     );

@@ -50,7 +50,7 @@ export const app = pages(TodoRoute, {
     }),
   },
   notFound: {
-    head: { title: text("notFound"), description: text("notFoundDescription") },
+    head: () => ({ title: text("notFound"), description: text("notFoundDescription") }),
     view: (html) => html.main.children(html.h1.attr("id", "missing").children(text("notFound"))),
   },
   error: (html) => html.main.children(html.h1.attr("id", "failed").children(text("failed"))),

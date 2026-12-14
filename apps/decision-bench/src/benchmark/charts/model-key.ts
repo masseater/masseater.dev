@@ -1,8 +1,9 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { formatNumber } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { displayLabel } from "#/benchmark/display-label.ts";
+import { displayText } from "#/benchmark/display-label.ts";
 import { colorOf } from "#/benchmark/model-color.ts";
 import { ModelName } from "#/benchmark/model-name.ts";
 import type { TaskEntry } from "#/benchmark/ranking.ts";
@@ -26,9 +27,13 @@ export const ModelKey = <Msg>({
             .class("flex items-center gap-1.5")
             .children(
               html.span
-                .class("text-foreground w-5 text-right tabular-nums")
-                .children(String(entry.mark)),
-              ModelName({ html, color: colorOf(entry.model.model), label: displayLabel(entry) }),
+                .class("text-foreground w-5 text-end tabular-nums")
+                .children(formatNumber(entry.mark)),
+              ModelName({
+                html,
+                color: colorOf(entry.model.model),
+                label: displayText(entry),
+              }),
             ),
         ),
       ),

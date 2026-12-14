@@ -2,6 +2,8 @@ import { Array as Arr, pipe } from "effect";
 
 import { make, withAttributes } from "#/dom.ts";
 
+import { messages } from "./messages.ts";
+
 const div = make("div");
 const span = make("span");
 const canvas = make("canvas");
@@ -16,7 +18,7 @@ const SPECTRUM_SIZE = { width: "1600", height: "112" } as const;
 const CLASS = {
   title:
     "m-0 font-display text-[clamp(2.625rem,1rem_+_9vw,6.5rem)] leading-[0.92] font-extrabold tracking-[-0.045em]",
-  cursor: "ml-[0.12em] inline-block h-[0.09em] w-[0.62em] bg-hot align-[0.05em]",
+  cursor: "ms-[0.12em] inline-block h-[0.09em] w-[0.62em] bg-hot align-[0.05em]",
   facts: "my-3.5 flex flex-wrap gap-x-[18px] gap-y-1.5 text-[13px] text-dim",
   transport: "sticky top-0 z-20 bg-paper pt-2.5",
   row: "flex min-w-0 items-center gap-3.5 max-sm:gap-2.5",
@@ -25,7 +27,7 @@ const CLASS = {
   time: "flex-none text-[22px] leading-[1.1] tracking-[-0.02em] tabular-nums max-sm:text-[19px]",
   total: "text-[13px] text-dim",
   position: "min-w-[4.6em] flex-none text-[13px] text-dim tabular-nums",
-  section: "ml-auto min-w-0 truncate text-right text-[13px] text-dim",
+  section: "ms-auto min-w-0 truncate text-end text-[13px] text-dim",
   progress: "daw-progress mt-2.5",
   deck: "mt-4 overflow-hidden rounded-[14px] border border-line bg-card p-3",
   wave: "block h-[120px] w-full cursor-pointer touch-manipulation rounded-lg",
@@ -72,7 +74,7 @@ const titleOf = ({ title, facts }: Heading): readonly HTMLElement[] => [
 const playButton = (): HTMLElement =>
   pipe(
     make("button")(CLASS.play, [span(CLASS.icon)]),
-    withAttributes({ type: "button", "aria-label": "再生", "data-state": "paused" }),
+    withAttributes({ type: "button", "aria-label": messages.text("play"), "data-state": "paused" }),
   );
 
 const timeOf = (clock: HTMLElement, total: HTMLElement): HTMLElement =>
@@ -82,9 +84,11 @@ export const headerOf = (heading: Heading): Header => {
   const play = playButton();
   const clock = span("", ["0:00"]);
   const total = span("", ["0:00"]);
-  const position = withAttributes({ title: "小節.拍.16分" })(div(CLASS.position, ["1.1.1"]));
+  const position = withAttributes({ title: messages.text("position") })(
+    div(CLASS.position, ["1.1.1"]),
+  );
   const section = div(CLASS.section);
-  const progress = withAttributes({ max: "1", value: "0", "aria-label": "読み込み" })(
+  const progress = withAttributes({ max: "1", value: "0", "aria-label": messages.text("loading") })(
     make("progress")(CLASS.progress),
   );
   const row = div(CLASS.row, [play, timeOf(clock, total), position, section]);
@@ -93,7 +97,7 @@ export const headerOf = (heading: Heading): Header => {
 };
 
 export const deckOf = (): Deck => {
-  const wave = withAttributes({ ...WAVE_SIZE, role: "img", "aria-label": "波形" })(
+  const wave = withAttributes({ ...WAVE_SIZE, role: "img", "aria-label": messages.text("wave") })(
     canvas(CLASS.wave),
   );
   const spectrum = withAttributes({ ...SPECTRUM_SIZE, "aria-hidden": "true" })(

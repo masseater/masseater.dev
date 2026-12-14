@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -10,7 +11,7 @@ export const CHIP =
 export const ChipLinks = <Msg>({
   html,
   label,
-}: Readonly<{ html: Html.H<Msg>; label: string }>): HtmlElement<Msg, "ul"> =>
+}: Readonly<{ html: Html.H<Msg>; label: LocalizedText }>): HtmlElement<Msg, "ul"> =>
   html.ul.class("flex flex-wrap gap-2").attrs({ "aria-label": label, role: "list" });
 
 export const currentOf = (current: boolean): "page" | undefined =>

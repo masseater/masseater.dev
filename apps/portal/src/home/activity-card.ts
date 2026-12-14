@@ -3,23 +3,14 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { ACTIVITY_KINDS } from "#/config/index.ts";
+import { ACTIVITY_KINDS, messages } from "#/config/index.ts";
 import { KIND_LABELS, activitiesOf, byDay, foldConversations, timeOf } from "#/home/activity.ts";
 import type { Activity, ActivityDay, ActivityKind } from "#/home/activity.ts";
 import type { OverviewValue, TransactionValue } from "#/money/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import type { DeckValue } from "#/slide/index.ts";
-import { CHIP, ChipLinks, Section, currentOf } from "#/ui/index.ts";
+import { CHIP, ChipLinks, Section, asOfNote, currentOf } from "#/ui/index.ts";
 import type { LifeItemValue, MemoValue, SessionValue } from "#/watashi/index.ts";
-
-/** @hime5 portal.activity-card.text */
-const TEXT = {
-  title: "最近の動き",
-  empty: "この種類の動きはまだありません",
-  all: "すべて",
-  filter: "種類で絞り込む",
-  noTime: "—",
-} as const;
 
 /** @hime5 portal.activity-card.shown */
 const SHOWN = 40;
@@ -79,7 +70,7 @@ const kindChips = <Msg>({
         html,
         current: Option.contains(current, kind),
         search: { kind },
-        label: KIND_LABELS[kind],
+        label: KIND_LABELS[kind](),
       }),
     ),
   );
@@ -91,8 +82,13 @@ const KindFilter = <Msg>({
   html: Html.H<Msg>;
   current: Option.Option<ActivityKind>;
 }>): HtmlElement<Msg, "ul"> =>
-  ChipLinks({ html, label: TEXT.filter }).children(
-    KindChip({ html, current: Option.isNone(current), search: {}, label: TEXT.all }),
+  ChipLinks({ html, label: messages.text("activityCardFilter") }).children(
+    KindChip({
+      html,
+      current: Option.isNone(current),
+      search: {},
+      label: messages.text("activityCardAll"),
+    }),
     ...kindChips({ html, current }),
   );
 
@@ -106,10 +102,10 @@ const ActivityRow = <Msg>({
     .children(
       html.span
         .class("text-muted-foreground w-12 shrink-0 tabular-nums")
-        .children(timeOf(activity) || TEXT.noTime),
+        .children(timeOf(activity)),
       html.span
         .class("text-muted-foreground w-20 shrink-0 text-xs font-bold")
-        .children(KIND_LABELS[activity.kind]),
+        .children(KIND_LABELS[activity.kind]()),
       html.span
         .class("min-w-0 flex-1 truncate")
         .children(
@@ -118,7 +114,7 @@ const ActivityRow = <Msg>({
             .children(activity.title),
         ),
       html.span
-        .class("text-muted-foreground w-full truncate pl-35 text-xs sm:w-auto sm:max-w-48 sm:pl-0")
+        .class("text-muted-foreground w-full truncate ps-35 text-xs sm:w-auto sm:max-w-48 sm:ps-0")
         .children(activity.context),
     );
 
@@ -144,7 +140,7 @@ const DayGroup = <Msg>({
     .children(
       html.h3
         .class("text-muted-foreground border-b pb-1 text-xs font-bold tabular-nums")
-        .children(group.day),
+        .children(group.label),
       html.ul
         .class("divide-border divide-y")
         .attrs({ "aria-label": group.day, role: "list" })
@@ -176,12 +172,15 @@ export const ActivityCard = <Msg>({
   );
   return Section({
     html,
-    title: TEXT.title,
-    meta: Option.some(`${data.overview.asOf} 時点`),
+    title: messages.text("activityCardTitle"),
+    meta: asOfNote(data.overview.asOf),
     children: [
       KindFilter({ html, current: kind }),
       Arr.match(days, {
-        onEmpty: () => html.p.class("text-muted-foreground text-sm").children(TEXT.empty),
+        onEmpty: () =>
+          html.p
+            .class("text-muted-foreground text-sm")
+            .children(messages.text("activityCardEmpty")),
         onNonEmpty: (found) =>
           html.div.class("flex flex-col gap-4").children(
             pipe(

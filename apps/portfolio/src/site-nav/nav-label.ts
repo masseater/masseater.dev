@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -26,5 +27,5 @@ export const NavLabel = <Msg>({
   );
   return html.span
     .class(`${sectionMeta[section].titleTransition} relative`)
-    .children(sectionMeta[section].title, indicator);
+    .children(verbatim(sectionMeta[section].title), indicator);
 };

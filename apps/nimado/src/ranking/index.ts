@@ -1,7 +1,9 @@
 export { usableSearch } from "./search.ts";
 export type { RankingSearch } from "#/config/index.ts";
-export { TEXT, KIND_LABELS, PERIOD_LABELS, SORT_LABELS } from "./labels.ts";
+/** @stability experimental */
+export { TEXT, kindLabels, periodLabels, sortLabels } from "./labels.ts";
 export { customRange } from "./period.ts";
+/** @stability experimental */
 export { pageLabel, generatedAt, compactGap, compactViews, gap, views } from "./format.ts";
 export type { Ranked } from "./ranking.ts";
 export { datesOf, dayRequests, entriesOf, hasYoutube } from "./entries.ts";

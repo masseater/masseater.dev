@@ -53,5 +53,10 @@ test("lists join in the locale's words, and the pseudo locale marks data", () =>
   const items = [verbatim("a"), verbatim("b")];
 
   expect(inLocale("en")(() => formatList(items))).toBe("a and b");
+  expect(
+    inLocale("ja")(() =>
+      formatList([verbatim("一。"), verbatim("二。")], { type: "unit", style: "narrow" }),
+    ),
+  ).toBe("一。二。");
   expect(inLocale(PSEUDO_LOCALE)(() => verbatim("Ann"))).toBe("[!! Ann !!]");
 });

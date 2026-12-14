@@ -1,8 +1,10 @@
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { dayOf } from "#/model/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import {
@@ -27,19 +29,6 @@ import {
   TagList,
   currentOf,
 } from "#/ui/index.ts";
-
-/** @hime5 portal.slides-page.text */
-const TEXT = {
-  title: "スライド",
-  search: "スライドを探す",
-  decks: "デッキ",
-  hits: "見つかったスライド",
-  noDecks: "スライドはまだありません",
-  noHits: "一致するスライドはありません",
-  tags: "タグで絞る",
-  all: "すべて",
-  pdf: "PDF",
-} as const;
 
 /** @hime5 portal.slides-page.action */
 const ACTION = AppRoute.print(AppRoute.Slides({ search: {} }));
@@ -103,11 +92,11 @@ const DeckLinks = <Msg>({
   const title = html.a
     .class("hover:text-muted-foreground text-std-17B-170 min-w-0")
     .attr("href", deckUrl(deck.file))
-    .children(deck.title);
+    .children(verbatim(deck.title));
   const pdf = html.a
     .class("text-link shrink-0 text-xs underline underline-offset-3")
     .attr("href", pdfUrl(deck.file))
-    .children(TEXT.pdf);
+    .children(messages.text("slidesPagePdf"));
   return html.div.class("flex items-baseline justify-between gap-4").children(title, pdf);
 };
 
@@ -117,7 +106,7 @@ const DeckRow = <Msg>({
 }: Readonly<{ html: Html.H<Msg>; deck: DeckValue }>): HtmlElement<Msg, "li"> =>
   Row({
     html,
-    lead: dayOf(deck.updatedAt),
+    lead: verbatim(dayOf(deck.updatedAt)),
     children: [DeckLinks({ html, deck }), TagList({ html, tags: deck.tags })],
   }).key(deck.file);
 
@@ -130,7 +119,12 @@ const DeckList = <Msg>({
   decks: readonly DeckValue[];
   tag: Option.Option<string>;
 }>): HtmlElement<Msg, "div"> => {
-  const all = TagChip({ html, label: TEXT.all, search: NO_ARGS, current: Option.isNone(tag) });
+  const all = TagChip({
+    html,
+    label: messages.text("slidesPageAll"),
+    search: NO_ARGS,
+    current: Option.isNone(tag),
+  });
   const rows = pipe(
     decks,
     withTag(tag),
@@ -139,8 +133,11 @@ const DeckList = <Msg>({
   return html.div
     .class("flex flex-col gap-6")
     .children(
-      ChipLinks({ html, label: TEXT.tags }).children(all, ...tagChips({ html, decks, tag })),
-      RowList({ html, label: TEXT.decks }).children(rows),
+      ChipLinks({ html, label: messages.text("slidesPageTags") }).children(
+        all,
+        ...tagChips({ html, decks, tag }),
+      ),
+      RowList({ html, label: messages.text("slidesPageDecks") }).children(rows),
     );
 };
 
@@ -148,7 +145,7 @@ const HitList = <Msg>({
   html,
   hits,
 }: Readonly<{ html: Html.H<Msg>; hits: readonly HitValue[] }>): HtmlElement<Msg, "ul"> =>
-  RowList({ html, label: TEXT.hits }).children(
+  RowList({ html, label: messages.text("slidesPageHits") }).children(
     pipe(
       hits,
       Arr.map((hit) => HitRow({ html, hit })),
@@ -176,16 +173,23 @@ export const SlidesPage = Html.component({
   update: (step) => step.model,
   view: (html) => {
     const { search } = html.props.route;
+    const field = SearchField({
+      html,
+      action: ACTION,
+      label: messages.text("slidesPageSearch"),
+      value: search.keyword,
+    });
     return Card(html).children(
-      CardHeader({ html, title: TEXT.title, meta: Option.none() }).children(
-        SearchField({ html, action: ACTION, label: TEXT.search, value: search.keyword }),
-      ),
+      CardHeader({ html, title: messages.text("slidesPageTitle") }).children(field),
       Option.match(keywordOf(search.keyword), {
         onNone: () =>
           LoadedList({
             html,
             result: html.queries.decks,
-            onEmpty: () => html.p.class("text-muted-foreground text-sm").children(TEXT.noDecks),
+            onEmpty: () =>
+              html.p
+                .class("text-muted-foreground text-sm")
+                .children(messages.text("slidesPageNoDecks")),
             onSuccess: (decks) =>
               DeckList({ html, decks, tag: Option.fromUndefinedOr(search.tag) }),
           }),
@@ -193,7 +197,10 @@ export const SlidesPage = Html.component({
           LoadedList({
             html,
             result: html.queries.hits,
-            onEmpty: () => html.p.class("text-muted-foreground text-sm").children(TEXT.noHits),
+            onEmpty: () =>
+              html.p
+                .class("text-muted-foreground text-sm")
+                .children(messages.text("slidesPageNoHits")),
             onSuccess: (hits) => HitList({ html, hits }),
           }),
       }),

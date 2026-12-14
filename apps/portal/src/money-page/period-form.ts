@@ -1,20 +1,13 @@
 import { Button, NativeSelect } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { recentMonths } from "#/money-page/months.ts";
 import type { PeriodValue } from "#/money/index.ts";
 import { AppRoute } from "#/routes/index.ts";
-
-/** @hime5 portal.period-form.text */
-const TEXT = {
-  from: "最初の月",
-  to: "最後の月",
-  show: "表示",
-  between: "〜",
-  asOf: "時点",
-} as const;
 
 /** @hime5 portal.period-form.action */
 const ACTION = AppRoute.printPath(AppRoute.Money({ search: {} }));
@@ -72,17 +65,30 @@ export const PeriodForm = <Msg>({
   "form"
 > => {
   const months = recentMonths(asOf);
+  const shownAsOf = messages.text("asOf", { time: verbatim(asOf) });
   return html.form
     .key(`${period.from}${period.to}`)
     .class("flex flex-wrap items-center gap-2")
     .attrs({ action: ACTION, method: "get" })
     .children(
-      MonthSelect({ html, label: TEXT.from, months, name: "from", value: period.from }),
-      html.span.class("text-muted-foreground text-sm").children(TEXT.between),
-      MonthSelect({ html, label: TEXT.to, months, name: "to", value: period.to }),
-      Button({ html, variant: "outline" }).attr("type", "submit").children(TEXT.show),
-      html.p
-        .class("text-muted-foreground ml-auto text-sm tabular-nums")
-        .children(`${asOf} ${TEXT.asOf}`),
+      MonthSelect({
+        html,
+        label: messages.text("periodFormFrom"),
+        months,
+        name: "from",
+        value: period.from,
+      }),
+      html.span.class("text-muted-foreground text-sm").children(messages.text("periodFormBetween")),
+      MonthSelect({
+        html,
+        label: messages.text("periodFormTo"),
+        months,
+        name: "to",
+        value: period.to,
+      }),
+      Button({ html, variant: "outline" })
+        .attr("type", "submit")
+        .children(messages.text("periodFormShow")),
+      html.p.class("text-muted-foreground ms-auto text-sm tabular-nums").children(shownAsOf),
     );
 };

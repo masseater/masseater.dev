@@ -1,22 +1,12 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import type { SongDetail } from "#/catalog-views/index.ts";
+import { messages } from "#/messages.ts";
 import { SongLink } from "#/song/index.ts";
 import { PillItem, Titled, TitledWhenAny } from "#/ui/index.ts";
-
-/** @hime5 med-db.song-neighbors.adjacent */
-const ADJACENT = "この曲の前後で使われている曲";
-
-/** @hime5 med-db.song-neighbors.layered */
-const LAYERED = "重ねて使われている曲";
-
-/** @hime5 med-db.song-neighbors.layered-label */
-const LAYERED_LABEL = "同じ時間に流れている曲";
-
-/** @hime5 med-db.song-neighbors.empty */
-const EMPTY = "まだありません";
 
 /** @stability experimental */
 export type Neighbors = SongDetail["neighbors"];
@@ -29,13 +19,13 @@ const chip = <Msg>(html: Html.H<Msg>, { id, title, count }: Counted): HtmlElemen
     .children(
       SongLink(html, { id, title }),
       html.span
-        .class("text-muted-foreground ml-2 text-sm tabular-nums")
-        .children(`×${count.toString()}`),
+        .class("text-muted-foreground ms-2 text-sm tabular-nums")
+        .children(messages.text("times", { count })),
     );
 
 const chips = <Msg>(
   html: Html.H<Msg>,
-  { label, neighbors }: Readonly<{ label: string; neighbors: readonly Counted[] }>,
+  { label, neighbors }: Readonly<{ label: LocalizedText; neighbors: readonly Counted[] }>,
 ): HtmlElement<Msg, "div"> => {
   const items = pipe(
     neighbors,
@@ -43,7 +33,9 @@ const chips = <Msg>(
   );
   const empty = pipe(
     Option.liftPredicate(neighbors, Arr.isReadonlyArrayEmpty),
-    Option.map(() => html.p.class("text-muted-foreground text-sm").children(EMPTY)),
+    Option.map(() =>
+      html.p.class("text-muted-foreground text-sm").children(messages.text("neighborsEmpty")),
+    ),
     Option.toArray,
   );
   return html.div
@@ -60,16 +52,16 @@ export const AdjacentSongs = <Msg>(
   html: Html.H<Msg>,
   neighbors: Neighbors,
 ): HtmlElement<Msg, "section"> => {
-  const counted = `曲順が分かるメドレー ${neighbors.orderedVideos.toString()} 本から数えています。`;
+  const counted = messages.text("countedFrom", { count: neighbors.orderedVideos });
   const sides = html.div
     .class("grid gap-6 sm:grid-cols-2")
     .children(
-      chips(html, { label: "直前", neighbors: neighbors.before }),
-      chips(html, { label: "直後", neighbors: neighbors.after }),
+      chips(html, { label: messages.text("before"), neighbors: neighbors.before }),
+      chips(html, { label: messages.text("after"), neighbors: neighbors.after }),
     );
   return Titled(
     html,
-    { title: ADJACENT },
+    { title: messages.text("songAdjacent") },
     html.div
       .class("flex flex-col gap-4")
       .children(html.p.class("text-muted-foreground text-sm").children(counted), sides),
@@ -82,7 +74,8 @@ export const LayeredSongs = <Msg>(
   neighbors: Neighbors,
 ): readonly HtmlElement<Msg, "section">[] =>
   TitledWhenAny(html, {
-    title: LAYERED,
+    title: messages.text("songLayered"),
     items: neighbors.layered,
-    content: (layered) => chips(html, { label: LAYERED_LABEL, neighbors: layered }),
+    content: (layered) =>
+      chips(html, { label: messages.text("songLayeredLabel"), neighbors: layered }),
   });

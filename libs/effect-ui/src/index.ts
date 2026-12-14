@@ -15,9 +15,9 @@ export { Input } from "#/ui/index.ts";
 /** @stability experimental */
 export { NativeSelect } from "#/ui/index.ts";
 /** @stability experimental */
-export { NOT_FOUND, NotFoundHeading } from "#/ui/index.ts";
+export { NotFoundHeading } from "#/ui/index.ts";
 /** @stability experimental */
-export { FAILED, FailedPage } from "#/ui/index.ts";
+export { FailedPage } from "#/ui/index.ts";
 /** @stability experimental */
 export { PageHeader } from "#/ui/index.ts";
 /** @stability experimental */

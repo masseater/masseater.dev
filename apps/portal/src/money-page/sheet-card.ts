@@ -2,21 +2,14 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Array as Arr, Option, Order, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
 import { SHEET_SERIES } from "#/money-page/sheet-chart.ts";
 import type { SheetSeries } from "#/money-page/sheet-chart.ts";
 import { leftBlocks, rightBlocks, sideTotal } from "#/money-page/sheet.ts";
 import type { SheetBlock } from "#/money-page/sheet.ts";
-import { YEN } from "#/money/index.ts";
+import { yen } from "#/money/index.ts";
 import type { BalanceSheetValue } from "#/money/index.ts";
-import { Section } from "#/ui/index.ts";
-
-/** @hime5 portal.sheet-card.text */
-const TEXT = {
-  title: "貸借対照表",
-  empty: "残高の記録がありません",
-  assets: "資産",
-  liabilities: "負債・純資産",
-} as const;
+import { Section, asOfNote } from "#/ui/index.ts";
 
 /** @hime5 portal.sheet-card.width */
 const WIDTH = 480;
@@ -63,7 +56,7 @@ const seriesOf = (block: SheetBlock): SheetSeries =>
     Arr.findFirst((series) => series.tone === block.tone),
     Option.getOrElse(() => ({
       tone: block.tone,
-      label: block.label,
+      label: () => block.label,
       fill: "none",
       stroke: "none",
     })),
@@ -120,7 +113,7 @@ const BlockLabel = <Msg>({
     html.tspan
       .class("tabular-nums")
       .attrs({ x: String(center.x), dy: String(LINE * HALF) })
-      .children(YEN.format(placed.block.amount)),
+      .children(yen(placed.block.amount)),
   );
 };
 
@@ -194,11 +187,17 @@ const SheetChart = <Msg>({
     .attrs({
       viewBox: `0 0 ${String(WIDTH)} ${String(HEIGHT)}`,
       role: "img",
-      "aria-label": TEXT.title,
+      "aria-label": messages.text("sheetCardTitle"),
     })
     .children(
-      SideColumn({ html, blocks: left, title: TEXT.assets, whole, x: NONE }),
-      SideColumn({ html, blocks: right, title: TEXT.liabilities, whole, x: COLUMN + GAP }),
+      SideColumn({ html, blocks: left, title: messages.text("sheetCardAssets"), whole, x: NONE }),
+      SideColumn({
+        html,
+        blocks: right,
+        title: messages.text("sheetCardLiabilities"),
+        whole,
+        x: COLUMN + GAP,
+      }),
     );
 
 /** @stability experimental */
@@ -217,15 +216,17 @@ export const SheetCard = <Msg>({
   if (whole <= NONE) {
     return Section({
       html,
-      title: TEXT.title,
-      meta: Option.some(`${asOf} 時点`),
-      children: [html.p.class("text-muted-foreground text-sm").children(TEXT.empty)],
+      title: messages.text("sheetCardTitle"),
+      meta: asOfNote(asOf),
+      children: [
+        html.p.class("text-muted-foreground text-sm").children(messages.text("sheetCardEmpty")),
+      ],
     });
   }
   return Section({
     html,
-    title: TEXT.title,
-    meta: Option.some(`${asOf} 時点`),
+    title: messages.text("sheetCardTitle"),
+    meta: asOfNote(asOf),
     children: [SheetChart({ html, left, right, whole })],
   });
 };

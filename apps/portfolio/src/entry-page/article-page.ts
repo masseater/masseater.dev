@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -17,7 +18,9 @@ const TitleBar = <Msg>({
     .class(
       "entry-title-bar below-site-header bg-background/90 fixed inset-x-0 z-10 items-center border-b backdrop-blur-xl",
     )
-    .children(html.p.class("font-display w-full truncate px-6 text-sm").children(entry.title));
+    .children(
+      html.p.class("font-display w-full truncate px-6 text-sm").children(verbatim(entry.title)),
+    );
 
 const Side = <Msg>({
   html,
@@ -47,7 +50,7 @@ const Header = <Msg>({
         "vt-entry entry-title-timeline font-display self-start text-4xl leading-tight font-light text-balance sm:text-6xl",
       )
       .style({ viewTransitionName: entryTitleTransition(entry) })
-      .children(entry.title),
+      .children(verbatim(entry.title)),
     EntryMeta({ html, entry }),
   );
 

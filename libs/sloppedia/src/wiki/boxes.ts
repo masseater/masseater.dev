@@ -1,12 +1,13 @@
 import { Heading } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
 import { randomOf, recentOf } from "#/article/index.ts";
 import type { Article, WikiCategory } from "#/article/index.ts";
-import { targets } from "#/config/index.ts";
+import { messages, targets } from "#/config/index.ts";
 
 import { WikiLink } from "./wiki-link.ts";
 import type { WikiView } from "./wiki-view.ts";
@@ -26,7 +27,9 @@ const articleItems = <Msg>(
     Arr.map(({ slug, title }) =>
       html.li
         .key(slug)
-        .children(WikiLink({ html, config, target: targets.article(slug), children: [title] })),
+        .children(
+          WikiLink({ html, config, target: targets.article(slug), children: [verbatim(title)] }),
+        ),
     ),
   );
 
@@ -59,7 +62,7 @@ export const RecentBox = <Msg>({
   config,
   articles,
 }: Listed<Msg>): HtmlElement<Msg, "section"> =>
-  listBox({ html, config }, config.labels.recent, recentOf(articles));
+  listBox({ html, config }, messages.text("recent"), recentOf(articles));
 
 /** @stability experimental */
 export const RandomBox = <Msg>({
@@ -67,7 +70,7 @@ export const RandomBox = <Msg>({
   config,
   articles,
 }: Listed<Msg>): HtmlElement<Msg, "section"> =>
-  listBox({ html, config }, config.labels.random, randomOf(articles));
+  listBox({ html, config }, messages.text("random"), randomOf(articles));
 
 /** @stability experimental */
 export const CategorySection = <Msg>({
@@ -83,8 +86,8 @@ export const CategorySection = <Msg>({
       Heading({
         html,
         variant: "ruled",
-        count: config.labels.count(category.articles.length),
-        children: [category.name],
+        count: messages.text("count", { count: category.articles.length }),
+        children: [verbatim(category.name)],
       }),
       html.ul
         .class("mt-2 flex list-disc flex-col gap-1 ps-5 text-sm")

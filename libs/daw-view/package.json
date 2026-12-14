@@ -13,6 +13,7 @@
     "./styles.css": "./src/styles.css"
   },
   "dependencies": {
+    "@masseater.dev/plover": "workspace:*",
     "effect": "catalog:stack"
   },
   "devDependencies": {

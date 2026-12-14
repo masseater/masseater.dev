@@ -1,36 +1,40 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import type { PageHead } from "@masseater.dev/plover";
 import { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { AppRoute, SITE_TITLE } from "#/config/index.ts";
+import { AppRoute, messages } from "#/config/index.ts";
 import type { AppRouteType } from "#/config/index.ts";
 import { LeaderboardPage } from "#/leaderboard/index.ts";
-import { NOT_FOUND_TITLE, NotFoundPage } from "#/not-found/index.ts";
+import { NotFoundPage } from "#/not-found/index.ts";
 import { TaskPage, taskOf } from "#/task/index.ts";
 
 import { controlsOf } from "./controls.ts";
 import type { AppMsg, AppState } from "./model.ts";
 
-/** @hime5 decision-bench.page.description */
-const DESCRIPTION = "decision model が日本語のタスクをどれだけ正しく判定できるかのリーダーボード";
-
-/**
- * @hime5 decision-bench.page.not-found-head
- * @stability experimental
- */
-export const NOT_FOUND_HEAD: PageHead = { title: NOT_FOUND_TITLE, description: DESCRIPTION };
+/** @stability experimental */
+export const notFoundHead = (): PageHead => ({
+  title: messages.text("notFound"),
+  description: messages.text("description"),
+});
 
 /** @stability experimental */
 export const pageHeadOf = (route: AppRouteType): PageHead =>
   AppRoute.match(route, {
-    Leaderboard: () => ({ title: SITE_TITLE, description: DESCRIPTION }),
+    Leaderboard: () => ({
+      title: messages.text("siteTitle"),
+      description: messages.text("description"),
+    }),
     Task: ({ params }) =>
       Option.match(taskOf(params.task), {
-        onNone: () => NOT_FOUND_HEAD,
-        onSome: ({ label }) => ({ title: label, description: DESCRIPTION }),
+        onNone: notFoundHead,
+        onSome: ({ label }) => ({
+          title: verbatim(label),
+          description: messages.text("description"),
+        }),
       }),
-    Unknown: () => NOT_FOUND_HEAD,
+    Unknown: notFoundHead,
   });
 
 /** @stability experimental */

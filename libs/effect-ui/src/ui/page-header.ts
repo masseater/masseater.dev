@@ -1,3 +1,4 @@
+import type { LocalizedText } from "@masseater.dev/plover";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -6,7 +7,7 @@ import type { HtmlElement } from "#/element-types.ts";
 /** @stability experimental */
 export type PageHeaderOptions<Msg> = Readonly<{
   html: Html.H<Msg>;
-  title: string;
+  title: LocalizedText;
   children: View.Children<Msg, never>;
 }>;
 

@@ -1,4 +1,5 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/routes/index.ts";
@@ -11,4 +12,5 @@ export const SongLink = <Msg>(
   html.a
     .class("hover:underline")
     .attr("href", AppRoute.print(AppRoute.Song({ params: { id } })))
-    .children(title);
+    .attr("translate", "no")
+    .children(verbatim(title));

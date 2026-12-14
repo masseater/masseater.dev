@@ -11,9 +11,8 @@ import {
 import type { Layer } from "effect";
 import { Headers, HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
 
-import type { Localization } from "#/i18n/index.ts";
-import { CurrentLocale, PSEUDO_LOCALE, UiExecutor, localizedExecutor } from "#/i18n/locale.ts";
-import type { ShownLocale } from "#/i18n/locale.ts";
+import type { Localization, ShownLocale } from "#/i18n/index.ts";
+import { CurrentLocale, PSEUDO_LOCALE, UiExecutor, localizedExecutor } from "#/i18n/index.ts";
 import { apps } from "#/implementations/index.ts";
 
 /**

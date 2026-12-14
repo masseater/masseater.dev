@@ -13,9 +13,8 @@
 
 .tactics-base canvas {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  margin: auto;
   image-rendering: pixelated;
 }
 
@@ -25,7 +24,7 @@
 
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   box-sizing: border-box;
   width: 41%;
   height: 100%;
@@ -152,9 +151,9 @@
 
 .tactics-base .tactics-base-info[data-form="facility"] {
   top: var(--frame-top);
-  right: auto;
+  inset-inline-end: auto;
   bottom: auto;
-  left: var(--frame-left);
+  inset-inline-start: var(--frame-left);
   width: var(--frame-width);
   height: var(--frame-height);
   padding: calc(16 * var(--u)) calc(28 * var(--u)) 0;
@@ -177,7 +176,7 @@
   --u: calc(1px * var(--k, 1));
 
   position: absolute;
-  right: calc(48 * var(--u));
+  inset-inline-end: calc(48 * var(--u));
   bottom: calc(44 * var(--u));
   display: flex;
   gap: calc(15 * var(--u));
@@ -188,19 +187,19 @@
 }
 
 .tactics-base[data-shape="tall"] .tactics-base-acts {
-  right: calc(14 * var(--u));
+  inset-inline-end: calc(14 * var(--u));
   bottom: calc(16 * var(--u));
   height: calc(42 * var(--u));
   font-size: calc(15 * var(--u));
 }
 
 .tactics-base .tactics-base-acts[data-form="facility"] {
-  right: calc(var(--corner-right) + 24 * var(--u));
+  inset-inline-end: calc(var(--corner-right) + 24 * var(--u));
   bottom: calc(var(--corner-bottom) + 20 * var(--u));
 }
 
 .tactics-base[data-shape="tall"] .tactics-base-acts[data-form="facility"] {
-  right: calc(var(--corner-right) + 12 * var(--u));
+  inset-inline-end: calc(var(--corner-right) + 12 * var(--u));
   bottom: calc(var(--corner-bottom) + 12 * var(--u));
 }
 

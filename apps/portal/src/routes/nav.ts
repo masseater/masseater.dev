@@ -1,3 +1,5 @@
+import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, Option, pipe } from "effect";
 import type { IconNode } from "lucide";
 import {
@@ -14,6 +16,8 @@ import {
   Wallet,
 } from "lucide";
 
+import { messages } from "#/config/index.ts";
+
 import { AppRoute } from "./routes.ts";
 import type { AppRouteValue } from "./routes.ts";
 
@@ -21,25 +25,43 @@ import type { AppRouteValue } from "./routes.ts";
  * @hime5 portal.routes.nav.nav-item
  * @stability experimental
  */
-export type NavItem = Readonly<{ label: string; route: AppRouteValue; icon: IconNode }>;
+export type NavItem = Readonly<{
+  key: string;
+  label: () => LocalizedText;
+  route: AppRouteValue;
+  icon: IconNode;
+}>;
 
 /**
  * @hime5 portal.routes.nav.nav-group
  * @stability experimental
  */
-export type NavGroup = Readonly<{ label: string; items: readonly NavItem[] }>;
+export type NavGroup = Readonly<{
+  key: string;
+  label: () => LocalizedText;
+  items: readonly NavItem[];
+}>;
 
 /**
  * @hime5 portal.nav.home
  * @stability experimental
  */
-export const HOME: NavItem = { label: "ホーム", route: AppRoute.Home({ search: {} }), icon: House };
+export const HOME: NavItem = {
+  key: "Home",
+  label: () => messages.text("navHome"),
+  route: AppRoute.Home({ search: {} }),
+  icon: House,
+};
 
 /**
  * @hime5 portal.nav.top-group
  * @stability experimental
  */
-export const TOP_GROUP: NavGroup = { label: "トップ", items: [HOME] };
+export const TOP_GROUP: NavGroup = {
+  key: "top",
+  label: () => messages.text("navTop"),
+  items: [HOME],
+};
 
 /**
  * @hime5 portal.nav.nav-groups
@@ -47,23 +69,75 @@ export const TOP_GROUP: NavGroup = { label: "トップ", items: [HOME] };
  */
 export const NAV_GROUPS: readonly NavGroup[] = [
   {
-    label: "watashi",
+    key: "watashi",
+    label: () => verbatim("watashi"),
     items: [
-      { label: "年表", route: AppRoute.Timeline(), icon: History },
-      { label: "ライフ記録", route: AppRoute.Records({ search: {} }), icon: NotebookPen },
-      { label: "作業メモ", route: AppRoute.Memos({ search: {} }), icon: FileText },
-      { label: "週次振り返り", route: AppRoute.Weeks({ search: {} }), icon: CalendarRange },
-      { label: "人物像", route: AppRoute.Profile({ search: {} }), icon: UserRound },
-      { label: "会話履歴", route: AppRoute.Conversations(), icon: MessagesSquare },
+      {
+        key: "Timeline",
+        label: () => messages.text("navTimeline"),
+        route: AppRoute.Timeline(),
+        icon: History,
+      },
+      {
+        key: "Records",
+        label: () => messages.text("navRecords"),
+        route: AppRoute.Records({ search: {} }),
+        icon: NotebookPen,
+      },
+      {
+        key: "Memos",
+        label: () => messages.text("navMemos"),
+        route: AppRoute.Memos({ search: {} }),
+        icon: FileText,
+      },
+      {
+        key: "Weeks",
+        label: () => messages.text("navWeeks"),
+        route: AppRoute.Weeks({ search: {} }),
+        icon: CalendarRange,
+      },
+      {
+        key: "Profile",
+        label: () => messages.text("navProfile"),
+        route: AppRoute.Profile({ search: {} }),
+        icon: UserRound,
+      },
+      {
+        key: "Conversations",
+        label: () => messages.text("navConversations"),
+        route: AppRoute.Conversations(),
+        icon: MessagesSquare,
+      },
     ],
   },
   {
-    label: "管理",
+    key: "manage",
+    label: () => messages.text("navManage"),
     items: [
-      { label: "お金", route: AppRoute.Money({ search: {} }), icon: Wallet },
-      { label: "スライド", route: AppRoute.Slides({ search: {} }), icon: Presentation },
-      { label: "認証情報", route: AppRoute.Credentials(), icon: KeyRound },
-      { label: "定期タスク", route: AppRoute.Schedules(), icon: Timer },
+      {
+        key: "Money",
+        label: () => messages.text("navMoney"),
+        route: AppRoute.Money({ search: {} }),
+        icon: Wallet,
+      },
+      {
+        key: "Slides",
+        label: () => messages.text("navSlides"),
+        route: AppRoute.Slides({ search: {} }),
+        icon: Presentation,
+      },
+      {
+        key: "Credentials",
+        label: () => messages.text("navCredentials"),
+        route: AppRoute.Credentials(),
+        icon: KeyRound,
+      },
+      {
+        key: "Schedules",
+        label: () => messages.text("navSchedules"),
+        route: AppRoute.Schedules(),
+        icon: Timer,
+      },
     ],
   },
 ];
@@ -71,11 +145,14 @@ export const NAV_GROUPS: readonly NavGroup[] = [
 type Tag = AppRouteValue["_tag"];
 
 /** @hime5 portal.routes.nav.place */
-type Place = Readonly<{ section: Tag; detail: Option.Option<string> }>;
+type Place = Readonly<{ section: Tag; detail: Option.Option<LocalizedText> }>;
 
 const own = (section: Tag): Place => ({ section, detail: Option.none() });
 
-const child = (section: Tag, detail: string): Place => ({ section, detail: Option.some(detail) });
+const child = (section: Tag, detail: string): Place => ({
+  section,
+  detail: Option.some(verbatim(detail)),
+});
 
 const placeOf = (route: AppRouteValue): Place =>
   AppRoute.match(route, {
@@ -121,4 +198,5 @@ export const sectionOf = (route: AppRouteValue): Option.Option<readonly [NavGrou
   );
 
 /** @stability experimental */
-export const detailOf = (route: AppRouteValue): Option.Option<string> => placeOf(route).detail;
+export const detailOf = (route: AppRouteValue): Option.Option<LocalizedText> =>
+  placeOf(route).detail;

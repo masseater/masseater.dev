@@ -1,3 +1,4 @@
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Option } from "effect";
 import type { Html } from "effect/ui/html";
 import { FileUp } from "lucide";
@@ -13,7 +14,7 @@ const FILE_BUTTON_CLASS =
 /** @stability experimental */
 export type FileButtonOptions<Msg> = Readonly<{
   html: Html.H<Msg>;
-  label: string;
+  label: LocalizedText;
   accept: Option.Option<string>;
   onChoose: (files: readonly File[]) => Msg;
 }>;

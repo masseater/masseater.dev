@@ -1,10 +1,13 @@
+import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import type { Run, Summary } from "@ocr-decide/measurements/schema";
 import { Array as Arr, pipe } from "effect";
 
+import { messages } from "#/messages.ts";
+import { dollars, percent } from "#/ui/index.ts";
 import type { Column } from "#/ui/index.ts";
 
-import { COPY } from "./copy.ts";
-import { dollars, percent, rateIn, seconds } from "./summary.ts";
+import { rateIn, secondsOf } from "./summary.ts";
 
 /**
  * @hime5 ocr-decide.measurements.tables.run-column
@@ -18,44 +21,55 @@ export type RunColumn = Column<Run>;
  */
 export interface Table {
   readonly id: string;
-  readonly title: string;
+  readonly title: LocalizedText;
   readonly columns: readonly RunColumn[];
 }
 
-/** @hime5 ocr-decide.measurements.tables.overall */
-const OVERALL: Table = {
+const overall = (): Table => ({
   id: "overall",
-  title: COPY.overall,
+  title: messages.text("measurementsOverall"),
   columns: [
-    { id: "accuracy", label: COPY.accuracy, cell: (run) => percent(run.accuracy) },
-    { id: "seconds", label: COPY.seconds, cell: (run) => seconds(run.secondsPerDocument) },
-    { id: "cost", label: COPY.cost, cell: (run) => dollars(run.usdPerDocument) },
+    {
+      id: "accuracy",
+      label: messages.text("measurementsAccuracy"),
+      cell: (run) => percent(run.accuracy),
+    },
+    {
+      id: "seconds",
+      label: messages.text("measurementsSeconds"),
+      cell: (run) => secondsOf(run.secondsPerDocument),
+    },
+    {
+      id: "cost",
+      label: messages.text("measurementsCost"),
+      cell: (run) => dollars(run.usdPerDocument),
+    },
   ],
-};
+});
 
 /** @stability experimental */
 export const tablesOf = (summary: Summary): readonly Table[] => [
-  OVERALL,
+  overall(),
   {
     id: "group",
-    title: COPY.byGroup,
+    title: messages.text("measurementsByGroup"),
     columns: pipe(
       summary.groups,
       Arr.map(({ id, label }) => ({
         id,
-        label,
+        label: verbatim(label),
         cell: (run: Run) => rateIn({ rates: run.byGroup, id }),
       })),
     ),
   },
   {
     id: "field",
-    title: COPY.byField,
+    title: messages.text("measurementsByField"),
     columns: pipe(
       summary.fields,
       Arr.map(({ id, label }) => ({
         id,
-        label,
+        label: verbatim(label),
         cell: (run: Run) => rateIn({ rates: run.byField, id }),
       })),
     ),

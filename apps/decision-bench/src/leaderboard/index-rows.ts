@@ -3,6 +3,7 @@ import { Array as Arr, pipe } from "effect";
 import { colorOf, indexDetail } from "#/benchmark/index.ts";
 import type { ModelResult, ChartRow } from "#/benchmark/index.ts";
 
+/** @stability experimental */
 export const rowsOf = (models: readonly ModelResult[]): readonly ChartRow[] =>
   pipe(
     models,

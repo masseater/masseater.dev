@@ -1,26 +1,29 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { formatNumber } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { nice, ticks } from "d3-array";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { MONEY_LABELS, MonthBars, SIGNED_YEN, hasMovement, monthLines } from "#/money/index.ts";
+import { messages } from "#/config/index.ts";
+import {
+  MONEY_LABELS,
+  MonthBars,
+  moneyLine,
+  signedYen,
+  hasMovement,
+  monthLines,
+} from "#/money/index.ts";
 import type { MonthTotalValue } from "#/money/index.ts";
 import { ChartLegend, ColumnNotes, Section } from "#/ui/index.ts";
 import type { ColumnNote, LegendItem } from "#/ui/index.ts";
 
 import { MonthlyTable } from "./monthly-table.ts";
 
-/** @hime5 portal.monthly-card.text */
-const TEXT = {
-  title: "毎月の収支推移",
-  empty: "この期間の取引はありません",
-} as const;
-
-/** @hime5 portal.monthly-card.legend */
-const LEGEND: readonly LegendItem[] = [
-  { label: MONEY_LABELS.income, swatch: "bg-income size-3 rounded-xs" },
-  { label: MONEY_LABELS.expense, swatch: "bg-expense size-3 rounded-xs" },
-  { label: MONEY_LABELS.balance, swatch: "bg-balance-line h-0.5 w-4" },
+const legend = (): readonly LegendItem[] => [
+  { key: "income", label: MONEY_LABELS.income(), swatch: "bg-income size-3 rounded-xs" },
+  { key: "expense", label: MONEY_LABELS.expense(), swatch: "bg-expense size-3 rounded-xs" },
+  { key: "balance", label: MONEY_LABELS.balance(), swatch: "bg-balance-line h-0.5 w-4" },
 ];
 
 /** @hime5 portal.monthly-card.width */
@@ -59,18 +62,11 @@ const LABEL = { y: HEIGHT - LABEL_GAP, size: "text-xs" } as const;
 /** @hime5 portal.monthly-card.min-columns */
 const MIN_COLUMNS = 1;
 
-/** @hime5 portal.monthly-card.man */
-const MAN = 10_000;
-
 /** @hime5 portal.money-page.monthly-card.scale */
 type Scale = (value: number) => number;
 
-const shortYen = (amount: number): string => {
-  if (amount === ZERO) {
-    return String(ZERO);
-  }
-  return `${String(Math.round(amount / MAN))}万`;
-};
+const shortYen = (amount: number): LocalizedText =>
+  formatNumber(amount, { notation: "compact", maximumFractionDigits: 0 });
 
 const linear = ({
   domain,
@@ -91,9 +87,9 @@ const domainOf = (rows: readonly MonthTotalValue[]): readonly [number, number] =
   return [low, high];
 };
 
-const noteOf = (row: MonthTotalValue): readonly string[] => [
+const noteOf = (row: MonthTotalValue): readonly LocalizedText[] => [
   ...monthLines(row),
-  `${MONEY_LABELS.balance} ${SIGNED_YEN.format(row.balance)}`,
+  moneyLine(MONEY_LABELS.balance(), signedYen(row.balance)),
 ];
 
 const gridStroke = (tick: number): string => {
@@ -238,7 +234,7 @@ const MonthlySvg = <Msg>({
 };
 
 /** @hime5 portal.monthly-card.notes-inset */
-const NOTES_INSET = "top-[3.75%] right-[1.1111%] bottom-[8.75%] left-[7.7778%]";
+const NOTES_INSET = "top-[3.75%] end-[1.1111%] bottom-[8.75%] start-[7.7778%]";
 
 const notesOf = (rows: readonly MonthTotalValue[]): readonly ColumnNote[] =>
   pipe(
@@ -268,16 +264,18 @@ export const MonthlyCard = <Msg>({
   if (!hasMovement(months)) {
     return Section({
       html,
-      title: TEXT.title,
-      children: [html.p.class("text-muted-foreground text-sm").children(TEXT.empty)],
+      title: messages.text("monthlyCardTitle"),
+      children: [
+        html.p.class("text-muted-foreground text-sm").children(messages.text("monthlyCardEmpty")),
+      ],
     });
   }
   const chart = MonthlyChart({ html, rows: months });
   return Section({
     html,
-    title: TEXT.title,
+    title: messages.text("monthlyCardTitle"),
     children: [
-      ChartLegend({ html, items: LEGEND }),
+      ChartLegend({ html, items: legend() }),
       html.div.class("-mx-2 overflow-x-auto px-2 pt-1").children(chart),
       MonthlyTable({ html, months }),
     ],

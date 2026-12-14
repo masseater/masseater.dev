@@ -2,6 +2,7 @@ import type { PageHead, Site, Visibility } from "@masseater.dev/plover";
 import { Option } from "effect";
 
 import { SEARCH_INDEX_ORIGIN, SITE_NAME, SITE_ORIGIN } from "#/config/index.ts";
+import { messages } from "#/messages.ts";
 
 /**
  * @hime5 med-db.site.site
@@ -9,19 +10,15 @@ import { SEARCH_INDEX_ORIGIN, SITE_NAME, SITE_ORIGIN } from "#/config/index.ts";
  */
 export const SITE: Site = {
   name: SITE_NAME,
-  lang: "ja",
   themeColor: "#121524",
   colorScheme: "dark",
 };
 
-/**
- * @hime5 med-db.site.missing
- * @stability experimental
- */
-export const MISSING: PageHead = {
-  title: "見つかりません",
-  description: "このページは登録されていないか、削除されました。",
-};
+/** @stability experimental */
+export const missingHead = (): PageHead => ({
+  title: messages.text("missingTitle"),
+  description: messages.text("missingDescription"),
+});
 
 /**
  * @hime5 med-db.site.visibility

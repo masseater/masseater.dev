@@ -2,6 +2,8 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { Mount } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
+import { messages } from "#/config/index.ts";
+
 import { Brand } from "./brand.ts";
 import { ShellMessage } from "./shell-message.ts";
 import type { ShellMessageValue } from "./shell-message.ts";
@@ -10,9 +12,6 @@ import type { ShellState } from "./shell-state.ts";
 import { SidebarNav } from "./sidebar-nav.ts";
 import { ApplySidebarWidth, TrackRail } from "./sidebar-store.ts";
 import type { RailRelease } from "./sidebar-store.ts";
-
-/** @hime5 portal.desktop-sidebar.rail */
-const RAIL = "ドラッグで幅を変える・クリックで開閉";
 
 /** @hime5 portal.desktop-sidebar.skip-tab */
 const SKIP_TAB = "-1";
@@ -41,9 +40,14 @@ const railMessage = ({ moved, width }: RailRelease): ShellMessageValue => {
 const Rail = (html: Html.H<ShellMessageValue>): HtmlElement<ShellMessageValue, "button"> =>
   html.button
     .class(
-      "hover:after:bg-sidebar-border absolute inset-y-0 -right-4 z-20 hidden w-4 -translate-x-1/2 cursor-col-resize touch-pan-y transition-all ease-linear group-data-[state=collapsed]:cursor-e-resize after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 sm:flex",
+      "hover:after:bg-sidebar-border absolute inset-y-0 -end-4 z-20 hidden w-4 -translate-x-1/2 cursor-col-resize touch-pan-y transition-all ease-linear group-data-[state=collapsed]:cursor-e-resize after:absolute after:inset-y-0 after:start-1/2 after:w-0.5 sm:flex",
     )
-    .attrs({ type: "button", "aria-label": RAIL, title: RAIL, tabindex: SKIP_TAB })
+    .attrs({
+      type: "button",
+      "aria-label": messages.text("sidebarRail"),
+      title: messages.text("sidebarRail"),
+      tabindex: SKIP_TAB,
+    })
     .onMount(TrackRail().pipe(Mount.map((release) => railMessage(release))));
 
 const Panel = ({
@@ -58,7 +62,7 @@ const Panel = ({
     .children(Brand(html), SidebarNav({ html, state }));
   return html.div
     .class(
-      "w-sidebar group-data-[collapsible=icon]:w-sidebar-icon border-sidebar-border fixed inset-y-0 left-0 z-10 hidden h-svh border-r motion-safe:transition-all motion-safe:duration-200 motion-safe:ease-linear md:flex",
+      "w-sidebar group-data-[collapsible=icon]:w-sidebar-icon border-sidebar-border fixed inset-y-0 start-0 z-10 hidden h-svh border-e motion-safe:transition-all motion-safe:duration-200 motion-safe:ease-linear md:flex",
     )
     .onMount(ApplySidebarWidth({ width: state.width }))
     .children(body, Rail(html));

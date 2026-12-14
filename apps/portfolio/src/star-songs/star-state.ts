@@ -1,4 +1,7 @@
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Schema } from "effect";
+
+import { messages } from "#/messages.ts";
 
 /**
  * @hime5 portfolio.star-songs.star-state.stars-schema
@@ -40,3 +43,6 @@ export const toggleStar =
       count: current.count - Number(current.starred) + Number(starred),
     };
   };
+
+/** @stability experimental */
+export const starLabel = (): LocalizedText => messages.text("star");

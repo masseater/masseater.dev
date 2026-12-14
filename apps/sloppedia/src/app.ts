@@ -4,6 +4,7 @@ import { Array as Arr, Effect } from "effect";
 
 import { articleSlugs, preloadBody } from "#/article/index.ts";
 import { BASE_PATH, site } from "#/config/index.ts";
+import { messages } from "#/messages.ts";
 import { AppRoute } from "#/routes.ts";
 import {
   ArticlePage,
@@ -25,8 +26,8 @@ import { WikiShell } from "./shell.ts";
 export const app = pages(AppRoute, {
   shell: WikiShell,
   pages: {
-    Main: page(MainPage, { head: () => mainHead, prefetch: false }),
-    Categories: page(CategoriesPage, { head: () => categoriesHead, prefetch: false }),
+    Main: page(MainPage, { head: mainHead, prefetch: false }),
+    Categories: page(CategoriesPage, { head: categoriesHead, prefetch: false }),
     Article: page(ArticlePage, {
       props: ({ params }) => ({ slug: params.slug }),
       head: ({ params }) => articlePageHead(params.slug),
@@ -34,6 +35,7 @@ export const app = pages(AppRoute, {
     }),
   },
   notFound: { head: notFoundHead, view: (html) => NotFoundView({ html }) },
+  i18n: messages,
   ...pathSitePages({ basePath: BASE_PATH, name: site.name, indexed: false }),
   preload: (route) =>
     AppRoute.match(route, {

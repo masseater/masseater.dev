@@ -1,6 +1,7 @@
 import { defineMessages } from "#/i18n/index.ts";
 import type { LocalizedText } from "#/i18n/index.ts";
 
+import { Action } from "./login-message.ts";
 import type { ButtonAction } from "./login-message.ts";
 
 /**
@@ -42,10 +43,10 @@ export interface ButtonText {
 /** @internal */
 export const buttonTextOf = (action: typeof ButtonAction.Type): ButtonText => {
   const { text } = loginMessages;
-  if (action === "passkey") {
+  if (action === Action.enums.passkey) {
     return { label: text("passkey"), done: text("passkeyDone") };
   }
-  if (action === "add-passkey") {
+  if (action === Action.enums.addPasskey) {
     return { label: text("addPasskey"), done: text("addPasskeyDone") };
   }
   return { label: text("signOut"), done: text("signOutDone") };

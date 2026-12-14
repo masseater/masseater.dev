@@ -2,7 +2,7 @@ import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Html } from "effect/ui/html";
 
 import { BADGE_VARIANT, Badge } from "#/ui/index.ts";
-import { VIDEO_KIND_LABEL } from "#/video/video-kind.ts";
+import { kindLabel } from "#/video/video-kind.ts";
 import type { VideoKind } from "#/video/video-kind.ts";
 
 const KIND_VARIANT = {
@@ -14,4 +14,4 @@ const KIND_VARIANT = {
 
 /** @stability experimental */
 export const KindBadge = <Msg>(html: Html.H<Msg>, kind: VideoKind): HtmlElement<Msg, "span"> =>
-  Badge(html, KIND_VARIANT[kind]).children(VIDEO_KIND_LABEL[kind]);
+  Badge(html, KIND_VARIANT[kind]).children(kindLabel(kind));

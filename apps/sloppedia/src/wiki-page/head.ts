@@ -1,40 +1,35 @@
+import { verbatim } from "@masseater.dev/plover";
 import type { PageHead } from "@masseater.dev/plover";
+import { messages as wikiMessages } from "@masseater.dev/sloppedia";
 import type { Article } from "@masseater.dev/sloppedia";
 import { Option } from "effect";
 import { HtmlHead } from "effect/ui/html";
 
 import { articleNamed } from "#/article/index.ts";
-import { site } from "#/config/index.ts";
-import { wiki } from "#/wiki/index.ts";
+import { messages } from "#/messages.ts";
 
-/**
- * @hime5 sloppedia.head.main-head
- * @stability experimental
- */
-export const mainHead: PageHead = { title: wiki.labels.mainPage, description: wiki.tagline };
+/** @stability experimental */
+export const mainHead = (): PageHead => ({
+  title: wikiMessages.text("mainPage"),
+  description: messages.text("tagline"),
+});
 
-/**
- * @hime5 sloppedia.head.categories-head
- * @stability experimental
- */
-export const categoriesHead: PageHead = {
-  title: wiki.labels.categories,
-  description: "Sloppedia の記事をカテゴリごとに並べた一覧",
-};
+/** @stability experimental */
+export const categoriesHead = (): PageHead => ({
+  title: wikiMessages.text("categories"),
+  description: messages.text("categoriesDescription"),
+});
 
-/**
- * @hime5 sloppedia.head.not-found-head
- * @stability experimental
- */
-export const notFoundHead: PageHead = {
-  title: "ページが見つからない",
-  description: site.description,
-};
+/** @stability experimental */
+export const notFoundHead = (): PageHead => ({
+  title: messages.text("notFound"),
+  description: messages.text("description"),
+});
 
 /** @stability experimental */
 export const articleHead = (article: Article): PageHead => ({
-  title: article.title,
-  description: article.description,
+  title: verbatim(article.title),
+  description: verbatim(article.description),
 });
 
 /** @stability experimental */
@@ -52,4 +47,4 @@ export const articleTimes = (slug: string): readonly HtmlHead.Entry[] =>
 
 /** @stability experimental */
 export const articlePageHead = (slug: string): PageHead =>
-  Option.match(articleNamed(slug), { onNone: () => notFoundHead, onSome: articleHead });
+  Option.match(articleNamed(slug), { onNone: notFoundHead, onSome: articleHead });

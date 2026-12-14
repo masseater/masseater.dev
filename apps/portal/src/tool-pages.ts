@@ -23,36 +23,36 @@ export const toolPages: Pick<
   Home: page(HomePage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: described("持ち主の記録と管理画面の入口です。"),
+    head: described((catalog) => catalog.text("descHome")),
   }),
   Money: page(MoneyPage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: described("口座と取引から見たお金の流れです。"),
+    head: described((catalog) => catalog.text("descMoney")),
   }),
   Slides: page(SlidesPage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: described("作ったスライドの一覧です。"),
+    head: described((catalog) => catalog.text("descSlides")),
   }),
   Credentials: page(CredentialsPage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: described("登録している認証情報の一覧です。"),
+    head: described((catalog) => catalog.text("descCredentials")),
   }),
   Schedules: page(SchedulesPage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: described("定期タスクの一覧です。"),
+    head: described((catalog) => catalog.text("descSchedules")),
   }),
   Schedule: page(SchedulePage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: described("定期タスクの設定と実行の記録です。"),
+    head: described((catalog) => catalog.text("descSchedule")),
   }),
   Search: page(SearchPage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,
-    head: described("記録とメモをまとめて検索します。"),
+    head: described((catalog) => catalog.text("descSearch")),
   }),
 };

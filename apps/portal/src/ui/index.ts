@@ -4,6 +4,7 @@ export { Card } from "./card.ts";
 export { CardHeader } from "./card-header.ts";
 /** @stability experimental */
 export { ChartLegend } from "./chart-legend.ts";
+/** @stability experimental */
 export type { LegendItem } from "./chart-legend.ts";
 /** @stability experimental */
 export { Row } from "./row.ts";
@@ -15,6 +16,7 @@ export { SearchField } from "./search-field.ts";
 export { Section } from "./section.ts";
 /** @stability experimental */
 export { SelectField } from "./select-field.ts";
+/** @stability experimental */
 export type { Choice } from "./select-field.ts";
 /** @stability experimental */
 export { Stat } from "./stat.ts";
@@ -28,4 +30,7 @@ export { rowsPage } from "./rows-page.ts";
 export { CHIP, ChipLinks, currentOf } from "./chip-links.ts";
 /** @stability experimental */
 export { ColumnNotes } from "./column-notes.ts";
+/** @stability experimental */
 export type { ColumnNote } from "./column-notes.ts";
+export { messages } from "#/config/index.ts";
+export { asOfNote } from "./as-of.ts";

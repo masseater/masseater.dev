@@ -1,22 +1,16 @@
 import { RouteLink } from "@masseater.dev/effect-ui";
 import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { shownList } from "@masseater.dev/plover";
+import { shownList, verbatim } from "@masseater.dev/plover";
 import { CHARACTERS } from "@thumb-mosaic/mosaic";
 import { Array, Layer, Option, Schema, pipe } from "effect";
 import { FetchHttpClient } from "effect/http";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
 
-import { AppRoute, CreditsRoute } from "#/config/index.ts";
+import { AppRoute, CreditsRoute, messages } from "#/config/index.ts";
 import { LoadCredits, loadCreditsLayer } from "#/credits/load-credits.ts";
 
 import { CreditsList } from "./credits-list.ts";
-
-/** @hime5 mosaic.credits-page.heading */
-const HEADING = "クレジット";
-
-/** @hime5 mosaic.credits-page.back */
-const BACK = "モザイクに戻る";
 
 /** @hime5 mosaic.credits-page.sources */
 const SOURCES = [
@@ -40,7 +34,7 @@ const sourceItems = <Msg>({
 }: Readonly<{ html: Html.H<Msg>; slug: string }>): readonly HtmlElement<Msg, "li">[] =>
   pipe(
     [...creditOf(slug), ...SOURCES],
-    Array.map((line) => html.li.key(line).children(line)),
+    Array.map((line) => html.li.key(line).children(verbatim(line))),
   );
 
 /** @hime5 mosaic.credits-page.data-layer */
@@ -75,8 +69,8 @@ const CreditsPageNoDeps = Html.component({
         route: AppRoute.Mosaic({ params, search: { seed: search.seed } }),
       })
         .class("self-start underline underline-offset-2")
-        .children(BACK),
-      html.h1.class("text-2xl font-bold").children(HEADING),
+        .children(messages.text("backToMosaic")),
+      html.h1.class("text-2xl font-bold").children(messages.text("credits")),
       html.ul
         .class("text-muted-foreground flex flex-col gap-1")
         .attrs({ role: "list" })

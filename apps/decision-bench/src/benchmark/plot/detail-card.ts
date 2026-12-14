@@ -1,12 +1,19 @@
 import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-/** @hime5 decision-bench.detail-card.detail-row */
-export type DetailRow = Readonly<{ name: string; value: string }>;
+/**
+ * @hime5 decision-bench.detail-card.detail-row
+ * @stability experimental
+ */
+export type DetailRow = Readonly<{ name: LocalizedText; value: LocalizedText }>;
 
-/** @hime5 decision-bench.detail-card.detail */
-export type Detail = Readonly<{ title: string; rows: readonly DetailRow[] }>;
+/**
+ * @hime5 decision-bench.detail-card.detail
+ * @stability experimental
+ */
+export type Detail = Readonly<{ title: LocalizedText; rows: readonly DetailRow[] }>;
 
 /** @hime5 decision-bench.detail-card.card-side */
 export type CardSide = Readonly<{ horizontal: "left" | "right"; vertical: "top" | "bottom" }>;
@@ -15,7 +22,7 @@ export type CardSide = Readonly<{ horizontal: "left" | "right"; vertical: "top" 
 const HALF = 50;
 
 /** @hime5 decision-bench.detail-card.side-class */
-const SIDE_CLASS = { left: "left-0", right: "right-0", top: "top-0", bottom: "bottom-0" } as const;
+const SIDE_CLASS = { left: "start-0", right: "end-0", top: "top-0", bottom: "bottom-0" } as const;
 
 const horizontalAway = (across: number): CardSide["horizontal"] => {
   if (across > HALF) {

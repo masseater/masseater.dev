@@ -1,3 +1,4 @@
+import { verbatim } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
@@ -19,7 +20,12 @@ const ROWS: readonly Row[] = [
 
 /** @hime5 decision-bench.sorting.test.columns */
 const COLUMNS: readonly TableColumn<Row>[] = [
-  { id: SCORE, header: SCORE, sortValue: ({ score }) => score, display: String },
+  {
+    id: SCORE,
+    header: verbatim(SCORE),
+    sortValue: ({ score }) => score,
+    display: ({ score }) => verbatim(String(score)),
+  },
 ];
 
 const labelOf = ({ name }: Row): string => name;

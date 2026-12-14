@@ -2,8 +2,8 @@ import { it } from "@effect/vitest";
 import { Effect, Option } from "effect";
 import { HtmlLocator, HtmlScene } from "effect/ui/html/testing";
 
-import { COPY } from "#/config/index.ts";
 import { DIRECT } from "#/extraction/index.ts";
+import { messages } from "#/messages.ts";
 import { RunPanelMessage } from "#/run-extract/messages.ts";
 import { RunExtract } from "#/run-extract/run-extract.ts";
 
@@ -20,10 +20,10 @@ const PROPS = {
 };
 
 /** @hime5 ocr-decide.run-panel.test.run */
-const RUN = HtmlLocator.role("button", { name: COPY.run });
+const RUN = HtmlLocator.role("button", { name: messages.text("run") });
 
 /** @hime5 ocr-decide.run-panel.test.key */
-const KEY = HtmlLocator.placeholder(COPY.apiKey);
+const KEY = HtmlLocator.placeholder(messages.text("apiKey"));
 
 /** @hime5 ocr-decide.run-panel.test.with-key */
 const withKey = Effect.gen(function* withKey() {
