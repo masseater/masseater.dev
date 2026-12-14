@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Stack } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import type { SearchChangeValue } from "#/filter-ranking/search-change.ts";
@@ -24,7 +25,7 @@ export const RankingControls = <Msg>({
   youtube: boolean;
   onPick: (change: SearchChangeValue) => Msg;
 }>): HtmlElement<Msg, "div"> =>
-  html.div.class("flex flex-col gap-3").children(
+  Stack(html.div, { gap: "md" }).children(
     youtube &&
       ChoiceGroup({
         html,

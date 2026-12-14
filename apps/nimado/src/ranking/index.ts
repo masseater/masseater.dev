@@ -12,5 +12,6 @@ export type { MetaValue } from "./entries.ts";
 export { Note } from "./note.ts";
 /** @stability experimental */
 export { NumberCell } from "./number-cell.ts";
+export type { GapTone } from "./number-cell.ts";
 /** @stability experimental */
 export { SongCell } from "./song-cell.ts";

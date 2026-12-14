@@ -1,6 +1,7 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { DayViews, Table } from "@masseater.dev/nimado";
 import { shown } from "@masseater.dev/plover";
+import { FailedState } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import type { Html } from "effect/ui/html";
@@ -37,10 +38,10 @@ export const RankingResults = <Msg>({
   youtube: boolean;
   data: RankingData;
   rows: SongRowsOf<Msg>;
-}>): readonly (HtmlElement<Msg, "p"> | HtmlElement<Msg, "table"> | HtmlElement<Msg, "nav">)[] =>
+}>): readonly (HtmlElement<Msg, "div"> | HtmlElement<Msg, "nav">)[] =>
   shown(data, {
     loading: () => [Note({ html, text: messages.text("loading") })],
-    failed: () => [Note({ html, text: messages.text("failed") })],
+    failed: () => [FailedState(html, { title: messages.text("failed") })],
     ready: (value) => {
       const result = entriesOf({ meta, search, table: value.table, days: value.days });
       if (result.status === "short") {

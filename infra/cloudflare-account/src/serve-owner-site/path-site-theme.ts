@@ -1,5 +1,5 @@
 import { defineTheme, oklch, palettesFromSeed } from "@masseater.dev/plover/theme";
-import type { OklchColor, Theme } from "@masseater.dev/plover/theme";
+import type { OklchColor, Theme, TonePair } from "@masseater.dev/plover/theme";
 
 /** @hime5 cloudflare-account.path-site-theme.hue */
 const HUE = 286;
@@ -33,6 +33,12 @@ const SPEC = {
 export const pathSiteTheme = defineTheme(SPEC);
 
 /** @stability experimental */
-export const pathSiteThemeWith = <const Series extends string>(
-  series: Readonly<Record<Series, Readonly<{ light: OklchColor }>>>,
-): Theme<never, Series> => defineTheme({ ...SPEC, series });
+export const pathSiteThemeWith = <
+  const Tones extends string = never,
+  const Series extends string = never,
+>(
+  extra: Readonly<{
+    tones?: Readonly<Record<Tones, Readonly<{ light: TonePair }>>>;
+    series?: Readonly<Record<Series, Readonly<{ light: OklchColor }>>>;
+  }>,
+): Theme<Tones, Series> => defineTheme({ ...SPEC, ...extra });

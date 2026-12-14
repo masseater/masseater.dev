@@ -574,6 +574,8 @@ text[data-text] {
 [data-slot="table-cell"][data-numeric] {
   font-variant-numeric: tabular-nums;
   text-align: end;
+  white-space: nowrap;
+  inline-size: 1%;
 }
 [data-slot="table-row"]:hover {
   background: var(--ds-muted);
@@ -1711,6 +1713,8 @@ pre[data-slot="code"] {
 [data-slot="button"][data-wide] {
   inline-size: 100%;
   justify-content: flex-start;
+  padding-block: var(--ds-space-xs);
+  white-space: normal;
   text-align: start;
 }
 

@@ -1,6 +1,7 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { Video } from "@masseater.dev/nimado";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Cluster, List, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -19,16 +20,15 @@ const videoItem = <Msg>({
   base: string;
   video: typeof Video.Type;
 }>): HtmlElement<Msg, "li"> =>
-  html.li
+  Cluster(html.li, { gap: "sm" })
     .key(video.id)
-    .class("flex gap-2")
     .children(
       ExternalLink({
         html,
         href: `${base}${video.id}`,
         text: messages.text("videoLink", { site: label, id: video.id }),
       }),
-      html.span.class("text-muted-foreground tabular-nums").children(views(video.views)),
+      Text(html.span, { quiet: true, numeric: true }).children(views(video.views)),
     );
 
 /** @stability experimental */
@@ -43,12 +43,9 @@ export const VideoLinks = <Msg>({
   base: string;
   videos: readonly (typeof Video.Type)[];
 }>): HtmlElement<Msg, "ul"> =>
-  html.ul
-    .class("flex flex-col gap-1")
-    .attr("role", "list")
-    .children(
-      pipe(
-        videos,
-        Arr.map((video) => videoItem({ html, label, base, video })),
-      ),
-    );
+  List(html.ul, { gap: "xs" }).children(
+    pipe(
+      videos,
+      Arr.map((video) => videoItem({ html, label, base, video })),
+    ),
+  );

@@ -27,6 +27,7 @@ export const messages = defineMessages({
     from: { ja: "から" },
     to: { ja: "まで" },
     song: { ja: "曲" },
+    ranking: { ja: "再生数ランキング" },
     nico: { ja: "ニコニコ" },
     gap: { ja: "差" },
     previous: { ja: "前へ" },

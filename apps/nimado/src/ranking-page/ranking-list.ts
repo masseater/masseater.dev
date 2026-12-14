@@ -1,10 +1,12 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { SongDetail } from "@masseater.dev/nimado";
+import { Table, TableBody } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { SongRows } from "#/expand-song/index.ts";
+import { messages } from "#/messages.ts";
 import type { Ranked, RankingSearch } from "#/ranking/index.ts";
 
 import { Pager } from "./pager.ts";
@@ -39,7 +41,7 @@ export const RankingList = <Msg>({
   entries: readonly Ranked[];
   youtube: boolean;
   rows: SongRowsOf<Msg>;
-}>): readonly (HtmlElement<Msg, "table"> | HtmlElement<Msg, "nav">)[] => {
+}>): readonly (HtmlElement<Msg, "div"> | HtmlElement<Msg, "nav">)[] => {
   const pages = Math.max(FIRST_PAGE, Math.ceil(entries.length / PAGE_SIZE));
   const page = Math.min(search.page, pages);
   const offset = (page - FIRST_PAGE) * PAGE_SIZE;
@@ -60,9 +62,10 @@ export const RankingList = <Msg>({
     ),
   );
   return [
-    html.table
-      .class("w-full border-collapse text-sm")
-      .children(RankingHead({ html, youtube }), html.tbody.children(body)),
+    Table(html, {
+      label: messages.text("ranking"),
+      children: [RankingHead({ html, youtube }), TableBody(html).children(body)],
+    }),
     Pager({ html, search, page, pages }),
   ];
 };

@@ -1,5 +1,5 @@
-import { withHttpClient } from "@masseater.dev/effect-ui";
 import { Meta, metaPath } from "@masseater.dev/nimado";
+import { withHttpClient } from "@masseater.dev/plover";
 import { Query } from "effect/ui";
 
 import { DataUnavailable } from "./data-unavailable.ts";

@@ -1,5 +1,5 @@
-import { withHttpClient } from "@masseater.dev/effect-ui";
 import { Shard, shardPath } from "@masseater.dev/nimado";
+import { withHttpClient } from "@masseater.dev/plover";
 import { Schema } from "effect";
 import { Query } from "effect/ui";
 

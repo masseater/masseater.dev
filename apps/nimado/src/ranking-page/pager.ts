@@ -1,5 +1,5 @@
-import { RouteLink } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Cluster, Link, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/config/index.ts";
@@ -27,10 +27,10 @@ const pagerLink = <Msg>({
   text: string;
 }>): HtmlElement<Msg, "a"> | HtmlElement<Msg, "span"> => {
   if (!enabled) {
-    return html.span.class("text-muted-foreground").children(text);
+    return Text(html.span, { quiet: true }).children(text);
   }
   const route = AppRoute.Ranking({ search: { ...search, page } });
-  return RouteLink({ html, routes: AppRoute, route }).class("underline").children(text);
+  return Link(html, { href: AppRoute.print(route) }).children(text);
 };
 
 /** @stability experimental */
@@ -45,7 +45,7 @@ export const Pager = <Msg>({
   page: number;
   pages: number;
 }>): HtmlElement<Msg, "nav"> =>
-  html.nav.class("flex items-center justify-center gap-4 text-sm tabular-nums").children(
+  Text(Cluster(html.nav, { gap: "lg", justify: "center" }), { size: "sm", numeric: true }).children(
     pagerLink({
       html,
       search,
@@ -53,7 +53,7 @@ export const Pager = <Msg>({
       enabled: page > FIRST_PAGE,
       text: messages.text("previous"),
     }),
-    html.span.children(pageLabel({ page, pages })),
+    Text(html.span).children(pageLabel({ page, pages })),
     pagerLink({
       html,
       search,

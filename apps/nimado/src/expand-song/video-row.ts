@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { SongDetail } from "@masseater.dev/nimado";
+import { TableCell, TableRow } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -30,12 +31,9 @@ export const VideoRow = <Msg>({
   youtube: boolean;
   song: Option.Option<typeof SongDetail.Type>;
 }>): HtmlElement<Msg, "tr"> =>
-  html.tr
-    .class("border-b")
-    .children(
-      html.td.attr("aria-hidden", "true"),
-      html.td
-        .attr("colspan", spanOf(youtube).toString())
-        .class("pb-3")
-        .children(SongVideos({ html, id, song })),
-    );
+  TableRow(html).children(
+    TableCell(html).attr("aria-hidden", "true"),
+    TableCell(html)
+      .attr("colspan", spanOf(youtube).toString())
+      .children(SongVideos({ html, id, song })),
+  );

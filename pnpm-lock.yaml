@@ -1422,9 +1422,6 @@ importers:
       '@masseater.dev/cloudflare-account':
         specifier: workspace:*
         version: link:../../infra/cloudflare-account
-      '@masseater.dev/effect-ui':
-        specifier: workspace:*
-        version: link:../../libs/effect-ui
       '@masseater.dev/nimado':
         specifier: workspace:*
         version: link:../../libs/nimado
@@ -1437,9 +1434,6 @@ importers:
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
-      tailwindcss:
-        specifier: catalog:stack
-        version: 4.3.5
     devDependencies:
       '@alchemy.run/cloudflare':
         specifier: catalog:stack
