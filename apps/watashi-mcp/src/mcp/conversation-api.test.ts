@@ -33,7 +33,7 @@ const GZIP_SECOND = 139;
 const GZIP = new Uint8Array([GZIP_FIRST, GZIP_SECOND]);
 
 /** @hime5 watashi-mcp.conversation-api.test.zstd-magic */
-const ZSTD_MAGIC = 0xfd_2f_b5_28;
+const ZSTD_MAGIC = 4_247_762_216;
 
 /** @hime5 watashi-mcp.conversation-api.test.zstd */
 const ZSTD = new Uint8Array(new Uint32Array([ZSTD_MAGIC]).buffer);

@@ -7,10 +7,10 @@ import { Effect, Option, String as Str, pipe } from "effect";
 export type ChunkEncoding = "gzip" | "zstd";
 
 /** @hime5 watashi-mcp.conversation.chunk-encoding.gzip-magic */
-const GZIP_MAGIC = 0x8b_1f;
+const GZIP_MAGIC = 35_615;
 
 /** @hime5 watashi-mcp.conversation.chunk-encoding.zstd-magic */
-const ZSTD_MAGIC = 0xfd_2f_b5_28;
+const ZSTD_MAGIC = 4_247_762_216;
 
 /** @hime5 watashi-mcp.conversation.chunk-encoding.zstd-magic-bytes */
 const ZSTD_MAGIC_BYTES = 4;
