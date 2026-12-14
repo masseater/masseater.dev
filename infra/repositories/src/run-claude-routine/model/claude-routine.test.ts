@@ -1,11 +1,16 @@
 import { Array as Arr, Effect, Option, Predicate, Ref, String as Str, pipe } from "effect";
+import { Hex } from "effect/encoding";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import type { HttpClientRequest } from "effect/http";
 import { expect, test } from "vite-plus/test";
-
-import { memoryStore, randomKey } from "#/api/index.test.support.ts";
+import type { TestContext } from "vite-plus/test";
 
 import { fireRoutine, registerRoutine } from "./claude-routine.ts";
+
+/** @hime5 repositories.claude-routine.test.key-bytes */
+const KEY_BYTES = 32;
+
+const randomKey = (): string => Hex.encode(crypto.getRandomValues(new Uint8Array(KEY_BYTES)));
 
 /** @hime5 repositories.claude-routine.test.row */
 const ROW = "claude_routine";
@@ -71,10 +76,12 @@ const recording = (
     Effect.map((sent) => ({ sent, client: HttpClient.make(responding(sent, status)) })),
   );
 
-test("登録したルーティンを封をして置き、押すと API に Bearer で本文なしの起動を送る", () =>
+test("登録したルーティンを封をして置き、押すと API に Bearer で本文なしの起動を送る", ({
+  appStore,
+}) =>
   Effect.runPromise(
     Effect.gen(function* registerAndFire() {
-      const { env, rows } = memoryStore();
+      const { env, rows } = appStore();
       const registered = yield* registerRoutine({
         env,
         routine: { triggerId: TRIGGER, token: TOKEN },
@@ -101,10 +108,10 @@ test("登録したルーティンを封をして置き、押すと API に Beare
     }),
   ));
 
-test("形の違うトークンは登録しない", () =>
+test("形の違うトークンは登録しない", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* rejectMalformed() {
-      const { env, rows } = memoryStore();
+      const { env, rows } = appStore();
       const registered = yield* registerRoutine({
         env,
         routine: { triggerId: TRIGGER, token: "not-a-token" },
@@ -115,10 +122,10 @@ test("形の違うトークンは登録しない", () =>
     }),
   ));
 
-test("未登録なら送らずに missing を返す", () =>
+test("未登録なら送らずに missing を返す", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* missing() {
-      const { env } = memoryStore();
+      const { env } = appStore();
       const { client, sent } = yield* recording(OK);
       const outcome = yield* fireRoutine(env, Option.none()).pipe(
         Effect.provideService(HttpClient.HttpClient, client),
@@ -130,10 +137,10 @@ test("未登録なら送らずに missing を返す", () =>
     }),
   ));
 
-test("API が拒んだら rejected を返す", () =>
+test("API が拒んだら rejected を返す", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* rejected() {
-      const { env } = memoryStore();
+      const { env } = appStore();
       yield* registerRoutine({ env, routine: { triggerId: TRIGGER, token: TOKEN } });
       const { client } = yield* recording(FORBIDDEN);
       const outcome = yield* fireRoutine(env, Option.none()).pipe(
@@ -150,7 +157,7 @@ const OTHER_TRIGGER = "trig_01OtherProject";
 /** @hime5 repositories.claude-routine.test.project */
 const PROJECT = "aredoko";
 
-const registerBoth = (env: ReturnType<typeof memoryStore>["env"]): Effect.Effect<void> =>
+const registerBoth = (env: ReturnType<TestContext["appStore"]>["env"]): Effect.Effect<void> =>
   Effect.andThen(
     registerRoutine({ env, routine: { triggerId: TRIGGER, token: TOKEN } }),
     registerRoutine({ env, routine: { triggerId: OTHER_TRIGGER, token: TOKEN, project: PROJECT } }),
@@ -162,10 +169,10 @@ const urls = (requests: readonly Sent[]): readonly string[] =>
     Arr.map(({ url }) => url),
   );
 
-test("プロジェクト名を付けた登録は別に置き、その名前で押したときだけ使う", () =>
+test("プロジェクト名を付けた登録は別に置き、その名前で押したときだけ使う", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* perProject() {
-      const { env, rows } = memoryStore();
+      const { env, rows } = appStore();
       yield* registerBoth(env);
       const { client, sent } = yield* recording(OK);
       const outcomes = yield* Effect.forEach(

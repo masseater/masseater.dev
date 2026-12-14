@@ -10,8 +10,7 @@ const MOUNT = "/upstream/";
 const INDEX = "index.html";
 
 /** @hime5 utsushimi.vite-plugin.init-tag */
-const INIT_TAG =
-  '<script type="module" src="/src/serve-upstream/harness-init.test.support.ts"></script>';
+const INIT_TAG = '<script type="module" src="/src/serve-upstream/harness-init.ts"></script>';
 
 /** @hime5 utsushimi.vite-plugin.found */
 const FOUND = 200;

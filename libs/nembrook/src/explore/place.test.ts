@@ -1,9 +1,43 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { project, work } from "#/project/index.test.support.ts";
+import type { Project, Work, Block } from "#/project/index.ts";
 
 import { Pick } from "./messages.ts";
 import { placedWrites } from "./place.ts";
+
+/** @hime5 nembrook.place.test.project */
+const project: Project = { id: "p", name: "medley", bpm: 120, layers: 2 };
+
+/** @hime5 nembrook.place.test.first */
+const FIRST: Block = {
+  id: "a",
+  layer: 0,
+  song: "first",
+  srcBar: 8,
+  bars: 4,
+  at: 0,
+  shift: 0,
+};
+
+/** @hime5 nembrook.place.test.second */
+const SECOND: Block = {
+  id: "b",
+  layer: 0,
+  song: "raised",
+  srcBar: 8,
+  bars: 4,
+  at: 4,
+  shift: -3,
+};
+
+/** @hime5 nembrook.place.test.work */
+const work: Work = {
+  blocks: [FIRST, SECOND],
+  joins: [],
+  ideas: [],
+  releases: [],
+  requests: [],
+};
 
 const { blocks } = work;
 

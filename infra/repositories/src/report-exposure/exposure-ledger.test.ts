@@ -1,9 +1,9 @@
 import type { ClaudeRequest } from "@masseater.dev/exposure-protocol/claude-requests";
 import { Array as Arr, Duration, Effect, Option, Ref, Schema, String as Str, pipe } from "effect";
 import { TestClock } from "effect/testing";
+import type { TestContext } from "vite-plus/test";
 import { expect, test } from "vite-plus/test";
 
-import { memoryStore } from "#/api/index.test.support.ts";
 import type { QueuedEnv } from "#/api/index.ts";
 import type { Claims } from "#/credential/index.ts";
 
@@ -44,18 +44,18 @@ const TWICE = 2;
 /** @hime5 repositories.exposure-ledger.test.queue */
 type Queue = Readonly<{ env: QueuedEnv; sent: Ref.Ref<readonly ClaudeRequest[]> }>;
 
-/** @hime5 repositories.exposure-ledger.test.with-queue */
-const withQueue: Effect.Effect<Queue> = Effect.gen(function* withQueue() {
-  const sent = yield* Ref.make<readonly ClaudeRequest[]>([]);
-  const context = yield* Effect.context();
-  const { env: store } = memoryStore();
-  const record = (request: ClaudeRequest): Effect.Effect<void> =>
-    Ref.update(sent, Arr.append(request));
-  const send = (request: ClaudeRequest): Promise<void> =>
-    Effect.runPromiseWith(context)(record(request));
-  const env: QueuedEnv = { ...store, CLAUDE_REQUESTS: { send } };
-  return { env, sent };
-});
+const withQueue = (appStore: TestContext["appStore"]): Effect.Effect<Queue> =>
+  Effect.gen(function* queued() {
+    const sent = yield* Ref.make<readonly ClaudeRequest[]>([]);
+    const context = yield* Effect.context();
+    const { env: store } = appStore();
+    const record = (request: ClaudeRequest): Effect.Effect<void> =>
+      Ref.update(sent, Arr.append(request));
+    const send = (request: ClaudeRequest): Promise<void> =>
+      Effect.runPromiseWith(context)(record(request));
+    const env: QueuedEnv = { ...store, CLAUDE_REQUESTS: { send } };
+    return { env, sent };
+  });
 
 /** @hime5 repositories.exposure-ledger.test.clock */
 const clock = TestClock.layer();
@@ -71,10 +71,10 @@ const report = (
 const fromThisRun = (request: ClaudeRequest): boolean =>
   request.sender === "exposure-check" && Str.includes("/actions/runs/7")(request.text);
 
-test("見たことのある守りは、今回見えなくても台帳に残す", () =>
+test("見たことのある守りは、今回見えなくても台帳に残す", ({ appStore }) =>
   run(
     Effect.gen(function* ratchet() {
-      const { env } = yield* withQueue;
+      const { env } = yield* withQueue(appStore);
       yield* remember({ env, observed: [{ kind: "host", key: "kikite.masseater.dev" }] });
       const response = yield* remember({ env, observed: [{ kind: "repository", key: "42" }] });
       const ledger: unknown = yield* Effect.promise(() => response.json());
@@ -88,10 +88,10 @@ test("見たことのある守りは、今回見えなくても台帳に残す",
     }),
   ));
 
-test("同じ見つけたものは 24 時間に 1 回だけ Claude に知らせる", () =>
+test("同じ見つけたものは 24 時間に 1 回だけ Claude に知らせる", ({ appStore }) =>
   run(
     Effect.gen(function* dedupe() {
-      const { env, sent } = yield* withQueue;
+      const { env, sent } = yield* withQueue(appStore);
       yield* report(env, [FOUND]);
       yield* TestClock.adjust(ALMOST_A_DAY);
       yield* report(env, [FOUND]);
@@ -105,10 +105,10 @@ test("同じ見つけたものは 24 時間に 1 回だけ Claude に知らせ�
     }),
   ));
 
-test("一度直って再び見つかったものは、24 時間を待たずに知らせる", () =>
+test("一度直って再び見つかったものは、24 時間を待たずに知らせる", ({ appStore }) =>
   run(
     Effect.gen(function* reappear() {
-      const { env, sent } = yield* withQueue;
+      const { env, sent } = yield* withQueue(appStore);
       yield* report(env, [FOUND]);
       yield* report(env, []);
       yield* report(env, [FOUND]);
@@ -118,10 +118,10 @@ test("一度直って再び見つかったものは、24 時間を待たずに�
     }),
   ));
 
-test("何も見つからなければ知らせない", () =>
+test("何も見つからなければ知らせない", ({ appStore }) =>
   run(
     Effect.gen(function* quiet() {
-      const { env, sent } = yield* withQueue;
+      const { env, sent } = yield* withQueue(appStore);
       yield* report(env, []);
       const requests = yield* Ref.get(sent);
 

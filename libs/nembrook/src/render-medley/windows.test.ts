@@ -4,9 +4,11 @@ import { Array as Arr, Boolean as Bool, Number as Num, Option, pipe } from "effe
 import { describe, expect, it } from "vite-plus/test";
 
 import { STEPS_PER_BAR } from "#/song/index.ts";
+import type { SongData } from "#/song/index.ts";
 
-import { design, songs } from "./arrange.test.support.ts";
 import { arrange } from "./arrange.ts";
+import type { Design } from "./design.ts";
+import { BARS, ROOTS, SONG_KEYS } from "./medley.test.fixture.ts";
 import type { Plan } from "./plan.ts";
 import { cutOf, sampleAt, windowPlan, windowsOf } from "./windows.ts";
 
@@ -15,6 +17,24 @@ const NONE = 0;
 
 /** @hime5 nembrook.windows.test.one */
 const ONE = 1;
+
+const design = (): Design => ({
+  bpm: 170,
+  bars: BARS,
+  blocks: [
+    { layer: 0, song: "first", srcBar: 0, bars: 4, at: 0, shift: 0 },
+    { layer: 0, song: "second", srcBar: 8, bars: 4, at: 4, shift: -2 },
+    { layer: 1, song: "third", srcBar: 16, bars: 4, at: 2, shift: 3 },
+  ],
+});
+
+const songs = (): ReadonlyMap<string, SongData> =>
+  new Map(
+    pipe(
+      SONG_KEYS,
+      Arr.map((key) => [key, tune({ key, root: ROOTS[key] })] as const),
+    ),
+  );
 
 /** @hime5 nembrook.windows.test.two */
 const TWO = 2;

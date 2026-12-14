@@ -1,9 +1,13 @@
 import { describe, expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Option, Record as Rec, Schema, pipe } from "effect";
 
-import { tune } from "#/song/index.test.support.ts";
-
 import { SongbookSchema, explore } from "./songbook.ts";
+
+/** @hime5 nembrook.songbook.test.none */
+const NONE = 0;
+
+/** @hime5 nembrook.songbook.test.tones */
+const TONES = 12;
 
 /** @hime5 nembrook.songbook.test.root */
 const ROOT = { first: 0, raised: 3, fifth: 7 } as const;
@@ -16,12 +20,6 @@ const HOT = { bar: 8, bars: 8, heat: 0.9 } as const;
 
 /** @hime5 nembrook.songbook.test.full */
 const FULL = 1;
-
-/** @hime5 nembrook.songbook.test.none */
-const NONE = 0;
-
-/** @hime5 nembrook.songbook.test.tones */
-const TONES = 12;
 
 /** @hime5 nembrook.songbook.test.book */
 const book = explore([

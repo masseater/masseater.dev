@@ -2,16 +2,17 @@ import { expect, it } from "@effect/vitest";
 import { Effect } from "effect";
 
 import { serveConversations } from "./conversation-api.server.ts";
-import {
-  objects,
-  points,
-  refusedPuts,
+
+const {
   resetDatabase,
-  provided,
-  sql,
+  served: provided,
   gate,
-  SIGNED_IN,
-} from "./upload.test.support.ts";
+  SIGNED,
+  uploads: objects,
+  refusedPuts,
+  points,
+  sql,
+} = watashi;
 
 /** @hime5 watashi-mcp.conversation-api.test.endpoint */
 const ENDPOINT = "https://watashi.masseater.dev/api/conversations";
@@ -66,9 +67,6 @@ const replyOf = (response: Response): Effect.Effect<Reply> =>
 
 const send = (request: Request): Effect.Effect<Reply> =>
   Effect.promise(() => serveConversations(gate)(request)).pipe(Effect.flatMap(replyOf));
-
-/** @hime5 watashi-mcp.conversation-api.test.signed */
-const SIGNED: HeadersInit = { [SIGNED_IN]: "yes" };
 
 const offsetWith = (headers: HeadersInit): Effect.Effect<Reply> =>
   send(new Request(`${ENDPOINT}?${FILE}`, { headers }));

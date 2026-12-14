@@ -1,15 +1,69 @@
 import { expect, it } from "@effect/vitest";
-import { Effect } from "effect";
+import { Effect, pipe, Array as Arr } from "effect";
 import { Component } from "effect/ui";
 import { HtmlLocator, HtmlScene } from "effect/ui/html/testing";
 
 import { SendRequest } from "#/ask-claude/index.ts";
-import { book } from "#/explore-songs/index.test.support.ts";
+import { explore } from "#/explore-songs/index.ts";
 import { Playback, TogglePlayback } from "#/preview-audio/index.ts";
-import { project, work } from "#/project/index.test.support.ts";
-import { requested } from "#/story.test.support.ts";
+import type { Project, Work, Block } from "#/project/index.ts";
 
 import { ReleasePage } from "./release-page.ts";
+
+/** @hime5 nembrook.release-page.test.tunes */
+const tunes = [tune({ key: "first", root: 0 }), tune({ key: "raised", root: 3 })];
+
+/** @hime5 nembrook.release-page.test.book */
+const book = explore(tunes);
+
+/** @hime5 nembrook.release-page.test.project */
+const project: Project = { id: "p", name: "medley", bpm: 120, layers: 2 };
+
+/** @hime5 nembrook.release-page.test.first */
+const FIRST: Block = {
+  id: "a",
+  layer: 0,
+  song: "first",
+  srcBar: 8,
+  bars: 4,
+  at: 0,
+  shift: 0,
+};
+
+/** @hime5 nembrook.release-page.test.second */
+const SECOND: Block = {
+  id: "b",
+  layer: 0,
+  song: "raised",
+  srcBar: 8,
+  bars: 4,
+  at: 4,
+  shift: -3,
+};
+
+/** @hime5 nembrook.release-page.test.work */
+const work: Work = {
+  blocks: [FIRST, SECOND],
+  joins: [],
+  ideas: [],
+  releases: [],
+  requests: [],
+};
+
+/** @hime5 nembrook.release-page.test.pending-command */
+interface PendingCommand {
+  readonly command: { readonly args: unknown };
+}
+
+const requested = ({
+  pending,
+}: {
+  readonly pending: readonly PendingCommand[];
+}): readonly unknown[] =>
+  pipe(
+    pending,
+    Arr.map(({ command }) => command.args),
+  );
 
 /** @hime5 nembrook.release-page.test.release */
 const RELEASE = { id: "v6", version: "v6", exported: "2026-11-28", audio: "releases/v6.mp3" };

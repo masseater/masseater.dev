@@ -29,5 +29,6 @@ export default defineConfig({
       "put-secret": { command: "node bin/put-secret.ts", cache: false },
     },
   },
+  test: { setupFiles: ["./src/vitest.setup.ts"] },
   plugins: [lapse()],
 });

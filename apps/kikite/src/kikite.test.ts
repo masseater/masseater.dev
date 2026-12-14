@@ -1,9 +1,37 @@
 import { expect, it } from "@effect/vitest";
-import { Effect, MutableRef } from "effect";
+import { makeD1 } from "@masseater.dev/d1-test";
+import { Effect, MutableRef, Array as Arr } from "effect";
 import { beforeEach } from "vite-plus/test";
 
 import { frontDoor } from "./front-door.ts";
-import { bindings, reached, resetDatabase } from "./interviewer.test.support.ts";
+import type { FrontDoorBindings } from "./front-door.ts";
+
+/** @hime5 kikite.kikite.test.test-d1 */
+const testD1 = makeD1({
+  migrations: new URL("../migrations/", import.meta.url).href,
+  tables: ["sessions"],
+});
+
+/** @hime5 kikite.kikite.test.reached */
+const reached = MutableRef.make<readonly string[]>([]);
+
+/** @hime5 kikite.kikite.test.interviewer */
+const interviewer = {
+  fetch: (request: Request): Promise<Response> => {
+    MutableRef.update(reached, Arr.append(new URL(request.url).pathname));
+    return Promise.resolve(Response.json({ leads: [] }));
+  },
+};
+
+/** @hime5 kikite.kikite.test.bindings */
+const bindings: Effect.Effect<FrontDoorBindings> = testD1.database.pipe(
+  Effect.map((sessions) => ({
+    SESSIONS: sessions,
+    INTERVIEWER: { getByName: (): typeof interviewer => interviewer },
+  })),
+);
+
+const { resetDatabase } = testD1;
 
 /** @hime5 kikite.kikite.test.sent */
 type Sent = Readonly<{

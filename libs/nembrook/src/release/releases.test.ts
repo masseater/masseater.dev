@@ -1,11 +1,50 @@
 import { Option } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 
-import { project, work } from "#/project/index.test.support.ts";
-import type { Release } from "#/project/index.ts";
-import { library } from "#/song/index.test.support.ts";
+import type { Release, Project, Work, Block } from "#/project/index.ts";
+import { libraryOf } from "#/song/index.ts";
 
 import { inspected, newestFirst, requestText } from "./releases.ts";
+
+/** @hime5 nembrook.releases.test.project */
+const project: Project = { id: "p", name: "medley", bpm: 120, layers: 2 };
+
+/** @hime5 nembrook.releases.test.first */
+const FIRST: Block = {
+  id: "a",
+  layer: 0,
+  song: "first",
+  srcBar: 8,
+  bars: 4,
+  at: 0,
+  shift: 0,
+};
+
+/** @hime5 nembrook.releases.test.second */
+const SECOND: Block = {
+  id: "b",
+  layer: 0,
+  song: "raised",
+  srcBar: 8,
+  bars: 4,
+  at: 4,
+  shift: -3,
+};
+
+/** @hime5 nembrook.releases.test.work */
+const work: Work = {
+  blocks: [FIRST, SECOND],
+  joins: [],
+  ideas: [],
+  releases: [],
+  requests: [],
+};
+
+/** @hime5 nembrook.releases.test.tunes */
+const tunes = [tune({ key: "first", root: 0 }), tune({ key: "raised", root: 3 })];
+
+/** @hime5 nembrook.releases.test.library */
+const library = libraryOf({ songs: tunes, hot: {} });
 
 /** @hime5 nembrook.releases.test.old */
 const OLD: Release = { id: "v1", version: "v1", exported: "2026-11-01", audio: "releases/v1.mp3" };

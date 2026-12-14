@@ -2,7 +2,9 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { prepare } from "./song.ts";
 import { bestStack, chordAgreement, clashOf, consonance, splitShift, stackFit } from "./stack.ts";
-import { tune } from "./tune.test.support.ts";
+
+/** @hime5 nembrook.stack.test.none */
+const NONE = 0;
 
 /** @hime5 nembrook.stack.test.root */
 const ROOT = { first: 0, raised: 3, sharp: 1 } as const;
@@ -15,9 +17,6 @@ const SPAN = { beat: 0, beats: 16 } as const;
 
 /** @hime5 nembrook.stack.test.full */
 const FULL = 1;
-
-/** @hime5 nembrook.stack.test.none */
-const NONE = 0;
 
 /** @hime5 nembrook.stack.test.split */
 const SPLIT = { back: { host: 2, guest: -1 }, up: { host: -2, guest: 2 } } as const;

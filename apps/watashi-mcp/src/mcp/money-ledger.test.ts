@@ -1,19 +1,258 @@
 import { expect, it } from "@effect/vitest";
-import { Array as Arr, Effect, Option, pipe } from "effect";
+import { makeD1 } from "@masseater.dev/d1-test";
+import { authInfoOf } from "@masseater.dev/mcp-tool-call";
+import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
+import {
+  Array as Arr,
+  Effect,
+  Option,
+  pipe,
+  Schema,
+  String as Str,
+  Boolean as Bool,
+  Layer,
+} from "effect";
 import { beforeEach } from "vite-plus/test";
 
-import { importCsv, importCsvCall, read } from "./money-client.test.support.ts";
-import { resetDatabase } from "./money-d1.test.support.ts";
-import {
-  CARD_COLUMNS,
-  CARD_CSV,
-  OCTOBER_TO_NOVEMBER,
-  allRows,
-  importBank,
-  importCard,
-  page,
-  setUpAccounts,
-} from "./money-fixtures.test.support.ts";
+import { runToolIn, services } from "#/api/index.server.ts";
+import { databaseOf } from "#/db/index.server.ts";
+import type { Services } from "#/ledger/index.server.ts";
+
+import { registerMoneyTools, MONEY_READ } from "./money-tools.server.ts";
+
+/** @hime5 watashi-mcp.money-ledger.test.d1 */
+const d1 = makeD1({
+  migrations: new URL("../../drizzle/", import.meta.url).href,
+  tables: [
+    "ledger_transaction",
+    "ledger_import",
+    "ledger_balance",
+    "ledger_category_rule",
+    "ledger_account",
+  ],
+});
+
+/** @hime5 watashi-mcp.money-ledger.test.drizzled */
+const drizzled = Layer.unwrap(d1.database.pipe(Effect.map(databaseOf)));
+
+/** @hime5 watashi-mcp.money-ledger.test.money-layer */
+const moneyLayer: Layer.Layer<Services> = Layer.mergeAll(services, drizzled);
+
+/** @hime5 watashi-mcp.money-ledger.test.decodable */
+type Decodable = Schema.ConstraintDecoder<unknown> & Schema.Constraint;
+
+/** @hime5 watashi-mcp.money-ledger.test.args */
+type Args = Readonly<Record<string, unknown>>;
+
+/** @hime5 watashi-mcp.money-ledger.test.source */
+type Source = (args: Args) => Effect.Effect<unknown>;
+
+const decoded =
+  <Target extends Decodable>(schema: Target) =>
+  (source: Source) =>
+  (args: Args): Effect.Effect<Target["Type"]> =>
+    source(args).pipe(Effect.flatMap(Schema.decodeUnknownEffect(schema)), Effect.orDie);
+
+/** @hime5 watashi-mcp.money-ledger.test.tool */
+type Tool = Readonly<{ name: string; fixed: Args }>;
+
+/** @hime5 watashi-mcp.money-ledger.test.called */
+type Called = Readonly<{ isError: boolean; text: string }>;
+
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
+
+const runTool = runToolIn(moneyLayer);
+
+const mcpRequest = (body: string): Request =>
+  new Request("https://watashi.masseater.dev/mcp", {
+    method: "POST",
+    headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+    body,
+  });
+
+const respond = (body: string): Promise<Response> =>
+  createMcpHandler(() =>
+    pipe(
+      new McpServer({ name: "watashi", version: "0.0.0" }),
+      registerMoneyTools(runTool),
+      MONEY_READ.register(runTool),
+    ),
+  ).fetch(mcpRequest(body), {
+    authInfo: authInfoOf({ azp: "claude-code" }),
+  });
+
+/** @hime5 watashi-mcp.money-ledger.test.call-result */
+const CallResult = Schema.Struct({
+  content: Schema.Array(Schema.Struct({ type: Schema.String, text: Schema.String })),
+  isError: Schema.optionalKey(Schema.Boolean),
+});
+
+const decodeResult = Schema.decodeEffect(
+  Schema.fromJsonString(Schema.Struct({ result: CallResult })),
+);
+
+/** @hime5 watashi-mcp.money-ledger.test.data-prefix */
+const DATA_PREFIX = "data: ";
+
+const payloadOf = (text: string): string =>
+  pipe(
+    Str.split("\n")(text),
+    Arr.findFirst((line) => Str.startsWith(DATA_PREFIX)(line) && line.length > DATA_PREFIX.length),
+    Option.map(Str.slice(DATA_PREFIX.length)),
+    Option.getOrElse(() => text),
+  );
+
+const call =
+  ({ name, fixed }: Tool) =>
+  (args: Args): Effect.Effect<Called> =>
+    Effect.gen(function* called() {
+      const body = yield* encodeJson({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "tools/call",
+        params: { name, arguments: { ...fixed, ...args } },
+      });
+      const response = yield* Effect.promise(() => respond(body));
+      const text = yield* Effect.promise(() => response.text());
+      const { result } = yield* decodeResult(payloadOf(text));
+      const joined = pipe(
+        result.content,
+        Arr.map((item) => item.text),
+        Arr.join("\n"),
+      );
+      return { isError: result.isError ?? false, text: joined };
+    }).pipe(Effect.orDie);
+
+const decodeJson = Schema.decodeEffect(Schema.fromJsonString(Schema.Unknown));
+
+const valueOf =
+  (tool: Tool) =>
+  (args: Args): Effect.Effect<unknown> =>
+    call(tool)(args).pipe(
+      Effect.flatMap(({ isError, text }) =>
+        Bool.match(isError, {
+          onTrue: () => Effect.die(text),
+          onFalse: () => decodeJson(text).pipe(Effect.orDie),
+        }),
+      ),
+    );
+
+const read = (view: string): Source => valueOf({ name: "money_read", fixed: { view } });
+
+/** @hime5 watashi-mcp.money-ledger.test.import */
+const IMPORT: Tool = { name: "money_import", fixed: {} };
+
+const importCsv: Source = valueOf(IMPORT);
+
+/** @hime5 watashi-mcp.money-ledger.test.settings */
+const SETTINGS = "money_settings";
+
+const settings = (op: string): Source => valueOf({ name: SETTINGS, fixed: { op } });
+
+const importCsvCall = call(IMPORT);
+
+const { resetDatabase } = d1;
+
+/** @hime5 watashi-mcp.money-ledger.test.card-columns */
+const CARD_COLUMNS = {
+  date: "利用日",
+  description: ["利用店名・商品名"],
+  amount: { kind: "signed", column: "利用金額", outflowPositive: true },
+};
+
+/** @hime5 watashi-mcp.money-ledger.test.byte-order-mark */
+const BYTE_ORDER_MARK = "\u{FEFF}";
+
+/** @hime5 watashi-mcp.money-ledger.test.card-csv */
+const CARD_CSV = `${BYTE_ORDER_MARK}利用日,利用店名・商品名,利用金額
+2026/10/03,CLOUDFLARE,"1,520"
+2026/10/05,ＡＮＴＨＲＯＰＩＣ,"30,000"
+2026/10/09,OPENROUTER INC,"1,500"
+2026/10/12,fal.ai,"2,000"
+2026/10/20,スーパーマーケット,"4,200"
+2026/11/02,CLOUDFLARE,"1,600"
+`;
+
+/** @hime5 watashi-mcp.money-ledger.test.october-to-november */
+const OCTOBER_TO_NOVEMBER = { from: "2026-10", to: "2026-11" };
+
+/** @hime5 watashi-mcp.money-ledger.test.row-schema */
+const RowSchema = Schema.Struct({
+  id: Schema.Int,
+  date: Schema.String,
+  amount: Schema.Int,
+  description: Schema.String,
+  category: Schema.String,
+  label: Schema.OptionFromNullOr(Schema.String),
+  manual: Schema.Boolean,
+});
+
+/** @hime5 watashi-mcp.money-ledger.test.page-schema */
+const PageSchema = Schema.Struct({
+  transactions: Schema.Array(RowSchema),
+  next: Schema.OptionFromNullOr(Schema.String),
+});
+
+const page = decoded(PageSchema);
+
+/** @hime5 watashi-mcp.money-ledger.test.all-rows */
+const allRows = page(read("transactions"))(OCTOBER_TO_NOVEMBER).pipe(
+  Effect.map(({ transactions }) => transactions),
+);
+
+/** @hime5 watashi-mcp.money-ledger.test.imported-schema */
+const ImportedSchema = Schema.Struct({
+  importId: Schema.OptionFromNullOr(Schema.String),
+  added: Schema.Int,
+  duplicates: Schema.Int,
+});
+
+const imported = decoded(ImportedSchema);
+
+/** @hime5 watashi-mcp.money-ledger.test.bank-csv */
+const BANK_CSV = `"普通預金 入出金明細"
+"口座番号","1234567"
+年月日,お引出し,お預入れ,お取り扱い内容,メモ
+2026/10/25,,"300,000",ｷﾕｳﾖ ｶﾌﾞｼｷｶﾞｲｼﾔｴｲ,
+2026/10/27,"85,000",,ﾔﾁﾝ,10月分
+2026/10/27,"85,000",,ﾔﾁﾝ,10月分
+2026/11/10,"62,000",,ﾗｸﾃﾝｶ-ﾄﾞｻ-ﾋﾞｽ,
+,,,"合計",
+`;
+
+/** @hime5 watashi-mcp.money-ledger.test.bank-header-row */
+const BANK_HEADER_ROW = 3;
+
+/** @hime5 watashi-mcp.money-ledger.test.bank-columns */
+const BANK_COLUMNS = {
+  date: "年月日",
+  description: ["お取り扱い内容"],
+  memo: "メモ",
+  amount: { kind: "split", outflow: "お引出し", inflow: "お預入れ" },
+};
+
+/** @hime5 watashi-mcp.money-ledger.test.import-bank */
+const importBank = imported(importCsv)({
+  account: "bank",
+  source: "bank.csv",
+  csv: BANK_CSV,
+  headerRow: BANK_HEADER_ROW,
+  columns: BANK_COLUMNS,
+});
+
+/** @hime5 watashi-mcp.money-ledger.test.import-card */
+const importCard = imported(importCsv)({
+  account: "card",
+  source: "card.csv",
+  csv: CARD_CSV,
+  columns: CARD_COLUMNS,
+});
+
+/** @hime5 watashi-mcp.money-ledger.test.set-up-accounts */
+const setUpAccounts = Effect.gen(function* setUpAccounts() {
+  yield* settings("account")({ id: "bank", name: "銀行", class: "current-asset" });
+  yield* settings("account")({ id: "card", name: "カード", class: "current-liability" });
+});
 
 beforeEach(() => Effect.runPromise(resetDatabase));
 

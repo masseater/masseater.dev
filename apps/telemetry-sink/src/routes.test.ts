@@ -1,9 +1,64 @@
 import { describe, expect, it } from "@effect/vitest";
-import { Array as Arr, Effect, String as Str } from "effect";
+import { Array as Arr, Effect, String as Str, MutableHashMap } from "effect";
+import { TestClock } from "effect/testing";
 
 import { STATUS } from "#/responses.ts";
 
-import { FLOODED, anonymous, keyed, memoryBucket, served } from "./routes.test.support.ts";
+import type { Limiter, Bucket } from "./batch-store.ts";
+import { BatchStore } from "./batch-store.ts";
+import { KeyDigest } from "./config/index.ts";
+import { sha256Hex } from "./digest.ts";
+import { routed } from "./routes.ts";
+
+/** @hime5 telemetry-sink.routes.test.flooded */
+const FLOODED: Limiter = { limit: () => Promise.resolve({ success: false }) };
+
+/** @hime5 telemetry-sink.routes.test.origin */
+const ORIGIN = "https://telemetry.masseater.dev";
+
+const anonymous = (path: string): Request => new Request(`${ORIGIN}${path}`);
+
+/** @hime5 telemetry-sink.routes.test.key */
+const KEY = "test-key";
+
+const keyed = (path: string, init: RequestInit = {}, key = KEY): Request =>
+  new Request(`${ORIGIN}${path}`, { ...init, headers: { authorization: `Bearer ${key}` } });
+
+/** @hime5 telemetry-sink.routes.test.memory-bucket */
+interface MemoryBucket extends Bucket {
+  readonly keys: () => readonly string[];
+}
+
+const memoryBucket = (): MemoryBucket => {
+  const kept = MutableHashMap.empty<string, ArrayBuffer>();
+  return {
+    keys: () => kept.pipe(MutableHashMap.keys, Arr.fromIterable),
+    put: (key, value) => Promise.resolve(MutableHashMap.set(kept, key, value)),
+  };
+};
+
+/** @hime5 telemetry-sink.routes.test.open */
+const OPEN: Limiter = { limit: () => Promise.resolve({ success: true }) };
+
+/** @hime5 telemetry-sink.routes.test.now */
+const NOW = Date.parse("2026-12-02T05:00:00Z");
+
+const served = Effect.fn("test.served")(function* served(
+  request: Request,
+  bucket: Bucket,
+  limiter: Limiter = OPEN,
+) {
+  const digest = yield* sha256Hex(new TextEncoder().encode(KEY));
+  yield* TestClock.setTime(NOW);
+  return yield* routed(request).pipe(
+    Effect.provideService(BatchStore, {
+      BUCKET: bucket,
+      LIMITER: limiter,
+      OTLP_LIMITER: limiter,
+    }),
+    Effect.provideService(KeyDigest, digest),
+  );
+});
 
 /** @hime5 telemetry-sink.routes.test.stored */
 const STORED = "batches/2026-12-02/session_1/3.json.gz";

@@ -1,11 +1,27 @@
 import { Effect, Option, Schema, String as Str } from "effect";
+import { Hex } from "effect/encoding";
 import { expect, test } from "vite-plus/test";
 
-import { memoryStore, randomKey } from "#/api/index.test.support.ts";
-import type { MemoryStore } from "#/api/index.test.support.ts";
 import { writeSealed } from "#/api/index.ts";
+import type { AppStoreEnv } from "#/api/index.ts";
 
 import { readApp } from "./github-app.ts";
+
+/** @hime5 repositories.github-app.test.memory-store */
+type MemoryStore = Readonly<{
+  env: AppStoreEnv;
+  rows: Readonly<{
+    get: (name: string) => Option.Option<string>;
+    set: (name: string, value: string) => void;
+    remove: (name: string) => void;
+    names: () => readonly string[];
+  }>;
+}>;
+
+/** @hime5 repositories.github-app.test.key-bytes */
+const KEY_BYTES = 32;
+
+const randomKey = (): string => Hex.encode(crypto.getRandomValues(new Uint8Array(KEY_BYTES)));
 
 /** @hime5 repositories.github-app.test.app-row */
 const APP_ROW = "app";
@@ -37,20 +53,20 @@ const failureOf = (env: Env): Effect.Effect<string> =>
     Effect.match({ onFailure: ({ message }) => message, onSuccess: () => "read without failing" }),
   );
 
-test("App がまだ無ければ何も返さない", () =>
+test("App がまだ無ければ何も返さない", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* absent() {
-      const { env } = memoryStore();
+      const { env } = appStore();
       const app = yield* readApp(env);
 
       expect(app).toStrictEqual(Option.none());
     }),
   ));
 
-test("変更前に平文で置かれた App はそのまま読め、読んだときに封筒へ書き換わる", () =>
+test("変更前に平文で置かれた App はそのまま読め、読んだときに封筒へ書き換わる", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* legacy() {
-      const { env, rows } = memoryStore({ [APP_ROW]: APP_JSON });
+      const { env, rows } = appStore({ [APP_ROW]: APP_JSON });
       const first = yield* readApp(env);
       const migrated = rows.get(APP_ROW);
       const second = yield* readApp(env);
@@ -61,10 +77,10 @@ test("変更前に平文で置かれた App はそのまま読め、読んだと
     }),
   ));
 
-test("封筒で置かれた App は復号して読める", () =>
+test("封筒で置かれた App は復号して読める", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* sealed() {
-      const { env } = memoryStore();
+      const { env } = appStore();
       yield* writeSealed({ env, name: APP_ROW, plaintext: APP_JSON });
       const app = yield* readApp(env);
 
@@ -72,10 +88,10 @@ test("封筒で置かれた App は復号して読める", () =>
     }),
   ));
 
-test("復号できない封筒は GitHubAppFailed になり、暗号文を App として扱わない", () =>
+test("復号できない封筒は GitHubAppFailed になり、暗号文を App として扱わない", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* undecryptable() {
-      const { env } = memoryStore();
+      const { env } = appStore();
       yield* writeSealed({ env, name: APP_ROW, plaintext: APP_JSON });
       const failure = yield* failureOf({ ...env, SEAL_KEY: randomKey() });
 
@@ -83,10 +99,10 @@ test("復号できない封筒は GitHubAppFailed になり、暗号文を App �
     }),
   ));
 
-test("中身が App の形でないときの失敗は、保管していた値を含まない", () =>
+test("中身が App の形でないときの失敗は、保管していた値を含まない", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* malformed() {
-      const { env } = memoryStore({ [APP_ROW]: `${FAKE_PEM}-that-is-not-json` });
+      const { env } = appStore({ [APP_ROW]: `${FAKE_PEM}-that-is-not-json` });
       const failure = yield* failureOf(env);
 
       expect(failure).toBe("the stored GitHub App is malformed");

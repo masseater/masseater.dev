@@ -2,14 +2,53 @@ import { it } from "@effect/vitest";
 import { Effect } from "effect";
 import { HtmlLocator, HtmlScene } from "effect/ui/html/testing";
 
-import { book } from "#/explore-songs/index.test.support.ts";
+import { explore } from "#/explore-songs/index.ts";
 import { Playback } from "#/preview-audio/index.ts";
-import { project, work } from "#/project/index.test.support.ts";
-import { TimelinePageEvents } from "#/timeline/model/index.test.support.ts";
+import type { Project, Work, Block } from "#/project/index.ts";
 import { Selection, midiDesign, midiKey } from "#/timeline/model/index.ts";
 
 import { SettledTable } from "./prepare-mount.ts";
 import { TimelinePage } from "./timeline-page.ts";
+
+/** @hime5 nembrook.screen.test.tunes */
+const tunes = [tune({ key: "first", root: 0 }), tune({ key: "raised", root: 3 })];
+
+/** @hime5 nembrook.screen.test.book */
+const book = explore(tunes);
+
+/** @hime5 nembrook.screen.test.project */
+const project: Project = { id: "p", name: "medley", bpm: 120, layers: 2 };
+
+/** @hime5 nembrook.screen.test.first */
+const FIRST: Block = {
+  id: "a",
+  layer: 0,
+  song: "first",
+  srcBar: 8,
+  bars: 4,
+  at: 0,
+  shift: 0,
+};
+
+/** @hime5 nembrook.screen.test.second */
+const SECOND: Block = {
+  id: "b",
+  layer: 0,
+  song: "raised",
+  srcBar: 8,
+  bars: 4,
+  at: 4,
+  shift: -3,
+};
+
+/** @hime5 nembrook.screen.test.work */
+const work: Work = {
+  blocks: [FIRST, SECOND],
+  joins: [],
+  ideas: [],
+  releases: [],
+  requests: [],
+};
 
 /** @hime5 nembrook.screen.test.block */
 const BLOCK = HtmlLocator.role("button", { name: "raised 小節 5 から 4 小節" });
@@ -38,7 +77,7 @@ it.effect("shows the blocks of the project and starts listening from a clicked b
       .loaded("playback", Playback.Idle())
       .expectMount(PREPARING)
       .click(BLOCK)
-      .emitted(TimelinePageEvents.Selected({ selection: chosen }))
+      .emitted({ _tag: "Selected", selection: chosen })
       .click(FIFTH_BAR)
       .expect(LISTEN)
       .toHaveText("小節 5 から聴く");

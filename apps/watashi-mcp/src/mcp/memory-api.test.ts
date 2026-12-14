@@ -2,10 +2,11 @@ import { expect, it } from "@effect/vitest";
 import { Effect } from "effect";
 
 import type { Database } from "#/db/index.server.ts";
-import { readMemory } from "#/manage-memory/index.test.support.ts";
+import { readMemoryAsOwner as readMemory } from "#/manage-memory/index.server.ts";
 
 import { serveMemories } from "./conversation-api.server.ts";
-import { resetDatabase, provided, gate, SIGNED_IN } from "./upload.test.support.ts";
+
+const { resetDatabase, served: provided, gate, SIGNED } = watashi;
 
 /** @hime5 watashi-mcp.memory-api.test.endpoint */
 const ENDPOINT = "https://watashi.masseater.dev/api/memories";
@@ -46,9 +47,6 @@ const replyOf = (response: Response): Effect.Effect<Reply> =>
   Effect.promise(() => response.json()).pipe(
     Effect.map((parsed) => ({ status: response.status, body: parsed })),
   );
-
-/** @hime5 watashi-mcp.memory-api.test.signed */
-const SIGNED: HeadersInit = { [SIGNED_IN]: "yes" };
 
 const put = (body: unknown): Effect.Effect<Reply> =>
   Effect.promise(() => Response.json(body).text()).pipe(

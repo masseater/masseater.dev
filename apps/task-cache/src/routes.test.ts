@@ -1,26 +1,135 @@
 import { describe, expect, it } from "@effect/vitest";
-import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
+import { encode, decode } from "cborg";
+import { Array as Arr, Effect, Option, String as Str, pipe, Schema } from "effect";
 import { beforeEach } from "vite-plus/test";
 
-import { flood, objectCount, resetStores } from "#/cloudflare.test.support.ts";
-import {
+import { TokenVerifier } from "./admit-caller/index.ts";
+import { joined } from "./bytes.ts";
+import { routed as served } from "./routes.ts";
+
+const {
   BRANCH_CI_TOKEN,
+  CI_TOKEN,
   COMMENT_CI_TOKEN,
+  NAMESPACE,
   PRIVATE_CI_TOKEN,
   STORING_EVENTS,
   eventToken,
-} from "#/token.test.support.ts";
+  flood,
+  objectCount,
+  resetStores,
+  verifyToken,
+  withStore,
+} = taskCache;
 
-import {
-  anonymous,
-  blob,
-  blobResponse,
-  found,
-  lookup,
-  store,
-  storeAs,
-} from "./routes.test.support.ts";
-import type { Found } from "./routes.test.support.ts";
+/** @hime5 task-cache.routes.test.anonymous */
+const anonymous: Option.Option<string> = Option.none();
+
+const routed = (request: Request): Effect.Effect<Response> =>
+  withStore(served(request).pipe(Effect.provideService(TokenVerifier, verifyToken)));
+
+/** @hime5 task-cache.routes.test.endpoint */
+const ENDPOINT = `https://task-cache.masseater.dev/projects/${NAMESPACE}`;
+
+const blobResponse = (id: string): Effect.Effect<Response> =>
+  routed(new Request(`${ENDPOINT}/blob/${id}`));
+
+const blobOf = (id: string): Effect.Effect<Uint8Array> =>
+  blobResponse(id).pipe(
+    Effect.flatMap((response) => Effect.promise(() => response.arrayBuffer())),
+    Effect.map((buffer) => new Uint8Array(buffer)),
+  );
+
+/** @hime5 task-cache.routes.test.candidate */
+const Candidate = Schema.Struct({
+  value: Schema.Uint8Array,
+  blob_id: Schema.NullOr(Schema.String),
+});
+
+/** @hime5 task-cache.routes.test.candidates */
+const Candidates = Schema.Struct({ kind: Schema.String, entries: Schema.Array(Candidate) });
+
+type Found = typeof Candidates.Type;
+
+const headersOf = (caller: Option.Option<string>, contentType: string): Record<string, string> => ({
+  "content-type": contentType,
+  ...Option.match(caller, {
+    onNone: () => ({}),
+    onSome: (token) => ({ authorization: `Bearer ${token}` }),
+  }),
+});
+
+/** @hime5 task-cache.routes.test.encoder */
+const encoder = new TextEncoder();
+
+/** @hime5 task-cache.routes.test.task */
+const TASK = encoder.encode("task");
+
+const lookup = (key: Uint8Array): Effect.Effect<Response> =>
+  routed(
+    new Request(`${ENDPOINT}/fetch`, {
+      method: "POST",
+      headers: headersOf(anonymous, "application/cbor"),
+      body: encode({ key, secondary_key: TASK }),
+    }),
+  );
+
+const decoded = (buffer: ArrayBuffer): unknown => decode(new Uint8Array(buffer));
+
+const candidatesOf = (response: Response): Effect.Effect<Found, Schema.SchemaError> =>
+  Effect.promise(() => response.arrayBuffer()).pipe(
+    Effect.map(decoded),
+    Effect.flatMap(Schema.decodeUnknownEffect(Candidates)),
+  );
+
+const found = (key: Uint8Array): Effect.Effect<Found, Schema.SchemaError> =>
+  lookup(key).pipe(Effect.flatMap(candidatesOf));
+
+/** @hime5 task-cache.routes.test.stored */
+interface Stored {
+  readonly key: Uint8Array;
+  readonly value: Uint8Array;
+  readonly blob: Option.Option<Uint8Array>;
+}
+
+/** @hime5 task-cache.routes.test.boundary */
+const BOUNDARY = "vp-boundary";
+
+const partHead = (name: string, type: string): Uint8Array =>
+  encoder.encode(
+    `--${BOUNDARY}\r\nContent-Disposition: form-data; name="${name}"\r\nContent-Type: ${type}\r\n\r\n`,
+  );
+
+/** @hime5 task-cache.routes.test.crlf */
+const CRLF = encoder.encode("\r\n");
+
+const multipartOf = ({ key, value, blob }: Stored): Uint8Array<ArrayBuffer> =>
+  joined([
+    partHead("metadata", "application/cbor"),
+    encode({ key, secondary_key: TASK, value }),
+    CRLF,
+    ...Option.match(blob, {
+      onNone: () => [],
+      onSome: (bytes) => [partHead("blob", "application/octet-stream"), bytes, CRLF],
+    }),
+    encoder.encode(`--${BOUNDARY}--\r\n`),
+  ]);
+
+const storeAs =
+  (caller: Option.Option<string>) =>
+  (stored: Stored): Effect.Effect<Response> =>
+    routed(
+      new Request(`${ENDPOINT}/store`, {
+        method: "POST",
+        headers: headersOf(caller, `multipart/form-data; boundary=${BOUNDARY}`),
+        body: multipartOf(stored),
+      }),
+    );
+
+/** @hime5 task-cache.routes.test.ci */
+const ci: Option.Option<string> = Option.some(CI_TOKEN);
+
+const store = storeAs(ci);
 
 /** @hime5 task-cache.routes.test.ok */
 const OK = 200;
@@ -57,9 +166,6 @@ const FIRST_VERSION = 1;
 
 /** @hime5 task-cache.routes.test.no-blob */
 const NO_BLOB = "";
-
-/** @hime5 task-cache.routes.test.encoder */
-const encoder = new TextEncoder();
 
 /** @hime5 task-cache.routes.test.key */
 const KEY = encoder.encode("key");
@@ -120,7 +226,7 @@ const missesAnUnknownKey = Effect.gen(function* missesAnUnknownKey() {
 const handsBackABlob = Effect.gen(function* handsBackABlob() {
   yield* store({ key: KEY, value: SMALL, blob: Option.some(BINARY) });
   const hit = yield* found(KEY);
-  const bytes = yield* blob(blobIdOf(hit.entries));
+  const bytes = yield* blobOf(blobIdOf(hit.entries));
 
   expect(bytes).toStrictEqual(BINARY);
 });
@@ -159,7 +265,7 @@ const keepsALargeValueAndItsBlobApart = Effect.gen(function* keepsALargeValueAnd
 
   expect(valuesOf(hit)).toStrictEqual([value]);
 
-  const bytes = yield* blob(blobIdOf(hit.entries));
+  const bytes = yield* blobOf(blobIdOf(hit.entries));
 
   expect(bytes).toStrictEqual(BINARY);
 

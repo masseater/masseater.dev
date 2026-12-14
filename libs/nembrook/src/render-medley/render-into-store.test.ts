@@ -1,12 +1,62 @@
 import { expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Layer, Option, pipe } from "effect";
 
-import { chunkCacheMemory } from "#/api/index.test.support.ts";
 import { ChunkCache, RenderedAudio, renderedAudioLayer } from "#/api/index.ts";
-import { design, songs } from "#/render-medley/arrange.test.support.ts";
+import type { ChunkCacheShape } from "#/api/index.ts";
+import type { SongData } from "#/song/index.ts";
 
+import type { Design } from "./design.ts";
+import { BARS, ROOTS, SONG_KEYS } from "./medley.test.fixture.ts";
 import { renderInto } from "./render-into-store.ts";
 import type { StoreJob } from "./render-into-store.ts";
+
+/** @hime5 nembrook.render-into-store.test.samples */
+type Samples = Option.Option.Value<Effect.Success<ReturnType<ChunkCacheShape["get"]>>>;
+
+/** @hime5 nembrook.render-into-store.test.none */
+const NONE = 0;
+
+/** @hime5 nembrook.render-into-store.test.memory-keep */
+const MEMORY_KEEP = 48;
+
+const inMemory = (): ChunkCacheShape => {
+  const kept = new Map<string, Samples>();
+  return {
+    get: (key) => Effect.sync(() => Option.fromNullishOr(kept.get(key))),
+    put: (key, samples) =>
+      Effect.sync(() => {
+        kept.delete(key);
+        kept.set(key, samples);
+        for (const old of pipe(
+          [...kept.keys()],
+          Arr.take(Math.max(NONE, kept.size - MEMORY_KEEP)),
+        )) {
+          kept.delete(old);
+        }
+      }),
+  };
+};
+
+/** @hime5 nembrook.render-into-store.test.chunk-cache-memory */
+const chunkCacheMemory = Layer.sync(ChunkCache, inMemory);
+
+const design = (): Design => ({
+  bpm: 170,
+  bars: BARS,
+  blocks: [
+    { layer: 0, song: "first", srcBar: 0, bars: 4, at: 0, shift: 0 },
+    { layer: 0, song: "second", srcBar: 8, bars: 4, at: 4, shift: -2 },
+    { layer: 1, song: "third", srcBar: 16, bars: 4, at: 2, shift: 3 },
+  ],
+});
+
+const songs = (): ReadonlyMap<string, SongData> =>
+  new Map(
+    pipe(
+      SONG_KEYS,
+      Arr.map((key) => [key, tune({ key, root: ROOTS[key] })] as const),
+    ),
+  );
 
 /** @hime5 nembrook.render-into-store.test.key */
 const KEY = "design";

@@ -29,6 +29,7 @@ import {
   researchPrompt,
   summaryPrompt,
 } from "#/generate-interview/index.ts";
+import type { GenerationFailed } from "#/generate-interview/index.ts";
 
 /** @hime5 kikite.routes.failure */
 type Failure = Readonly<{ _tag: string; message: string }>;
@@ -91,7 +92,7 @@ const correct = Effect.gen(function* correct() {
   return HttpServerResponse.jsonUnsafe(corrected);
 });
 
-const errorLine = (failure: Readonly<{ message: string }>): Stream.Stream<string> =>
+const errorLine = (failure: Readonly<GenerationFailed>): Stream.Stream<string> =>
   Stream.make(`\n${ERROR_LABEL}: ${failure.message}`);
 
 /** @hime5 kikite.routes.ask */

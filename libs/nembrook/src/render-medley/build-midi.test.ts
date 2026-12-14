@@ -2,14 +2,34 @@ import { Array as Arr, Option, pipe } from "effect";
 import { BasicMIDI, MIDIMessageTypes } from "spessasynth_core";
 import { describe, expect, it } from "vite-plus/test";
 
-import { design, songs } from "#/render-medley/arrange.test.support.ts";
 import { arrange } from "#/render-medley/arrange.ts";
 import { SYNC, VOICES } from "#/render-medley/voices.ts";
+import type { SongData } from "#/song/index.ts";
 
 import { buildMidi, midiBytes } from "./build-midi.ts";
+import type { Design } from "./design.ts";
+import { BARS, ROOTS, SONG_KEYS } from "./medley.test.fixture.ts";
 
 /** @hime5 nembrook.build-midi.test.none */
 const NONE = 0;
+
+const design = (): Design => ({
+  bpm: 170,
+  bars: BARS,
+  blocks: [
+    { layer: 0, song: "first", srcBar: 0, bars: 4, at: 0, shift: 0 },
+    { layer: 0, song: "second", srcBar: 8, bars: 4, at: 4, shift: -2 },
+    { layer: 1, song: "third", srcBar: 16, bars: 4, at: 2, shift: 3 },
+  ],
+});
+
+const songs = (): ReadonlyMap<string, SongData> =>
+  new Map(
+    pipe(
+      SONG_KEYS,
+      Arr.map((key) => [key, tune({ key, root: ROOTS[key] })] as const),
+    ),
+  );
 
 /** @hime5 nembrook.build-midi.test.ticks-per-step */
 const TICKS_PER_STEP = 120;

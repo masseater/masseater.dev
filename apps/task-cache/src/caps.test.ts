@@ -1,14 +1,121 @@
 import { describe, expect, it } from "@effect/vitest";
-import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
+import { decode, encode } from "cborg";
+import { Array as Arr, Effect, Option, String as Str, pipe, Schema } from "effect";
 import { TestClock } from "effect/testing";
 import { beforeEach } from "vite-plus/test";
 
-import { objectCount, objectReadRows, resetStores, withStore } from "#/cloudflare.test.support.ts";
 import { Limits } from "#/config/index.ts";
 import { sweep } from "#/sweep-entries/index.ts";
 
-import { blobResponse, candidatesOf, found, lookup, store } from "./routes.test.support.ts";
-import type { Found } from "./routes.test.support.ts";
+import { TokenVerifier } from "./admit-caller/index.ts";
+import { joined } from "./bytes.ts";
+import { routed as served } from "./routes.ts";
+
+const { CI_TOKEN, NAMESPACE, objectCount, objectReadRows, resetStores, verifyToken, withStore } =
+  taskCache;
+
+const routed = (request: Request): Effect.Effect<Response> =>
+  withStore(served(request).pipe(Effect.provideService(TokenVerifier, verifyToken)));
+
+/** @hime5 task-cache.caps.test.endpoint */
+const ENDPOINT = `https://task-cache.masseater.dev/projects/${NAMESPACE}`;
+
+const blobResponse = (id: string): Effect.Effect<Response> =>
+  routed(new Request(`${ENDPOINT}/blob/${id}`));
+
+/** @hime5 task-cache.caps.test.candidate */
+const Candidate = Schema.Struct({
+  value: Schema.Uint8Array,
+  blob_id: Schema.NullOr(Schema.String),
+});
+
+/** @hime5 task-cache.caps.test.candidates */
+const Candidates = Schema.Struct({ kind: Schema.String, entries: Schema.Array(Candidate) });
+
+type Found = typeof Candidates.Type;
+
+const decoded = (buffer: ArrayBuffer): unknown => decode(new Uint8Array(buffer));
+
+const candidatesOf = (response: Response): Effect.Effect<Found, Schema.SchemaError> =>
+  Effect.promise(() => response.arrayBuffer()).pipe(
+    Effect.map(decoded),
+    Effect.flatMap(Schema.decodeUnknownEffect(Candidates)),
+  );
+
+const headersOf = (caller: Option.Option<string>, contentType: string): Record<string, string> => ({
+  "content-type": contentType,
+  ...Option.match(caller, {
+    onNone: () => ({}),
+    onSome: (token) => ({ authorization: `Bearer ${token}` }),
+  }),
+});
+
+/** @hime5 task-cache.caps.test.anonymous */
+const anonymous: Option.Option<string> = Option.none();
+
+/** @hime5 task-cache.caps.test.encoder */
+const encoder = new TextEncoder();
+
+/** @hime5 task-cache.caps.test.task */
+const TASK = encoder.encode("task");
+
+const lookup = (key: Uint8Array): Effect.Effect<Response> =>
+  routed(
+    new Request(`${ENDPOINT}/fetch`, {
+      method: "POST",
+      headers: headersOf(anonymous, "application/cbor"),
+      body: encode({ key, secondary_key: TASK }),
+    }),
+  );
+
+const found = (key: Uint8Array): Effect.Effect<Found, Schema.SchemaError> =>
+  lookup(key).pipe(Effect.flatMap(candidatesOf));
+
+/** @hime5 task-cache.caps.test.stored */
+interface Stored {
+  readonly key: Uint8Array;
+  readonly value: Uint8Array;
+  readonly blob: Option.Option<Uint8Array>;
+}
+
+/** @hime5 task-cache.caps.test.boundary */
+const BOUNDARY = "vp-boundary";
+
+const partHead = (name: string, type: string): Uint8Array =>
+  encoder.encode(
+    `--${BOUNDARY}\r\nContent-Disposition: form-data; name="${name}"\r\nContent-Type: ${type}\r\n\r\n`,
+  );
+
+/** @hime5 task-cache.caps.test.crlf */
+const CRLF = encoder.encode("\r\n");
+
+const multipartOf = ({ key, value, blob }: Stored): Uint8Array<ArrayBuffer> =>
+  joined([
+    partHead("metadata", "application/cbor"),
+    encode({ key, secondary_key: TASK, value }),
+    CRLF,
+    ...Option.match(blob, {
+      onNone: () => [],
+      onSome: (bytes) => [partHead("blob", "application/octet-stream"), bytes, CRLF],
+    }),
+    encoder.encode(`--${BOUNDARY}--\r\n`),
+  ]);
+
+const storeAs =
+  (caller: Option.Option<string>) =>
+  (stored: Stored): Effect.Effect<Response> =>
+    routed(
+      new Request(`${ENDPOINT}/store`, {
+        method: "POST",
+        headers: headersOf(caller, `multipart/form-data; boundary=${BOUNDARY}`),
+        body: multipartOf(stored),
+      }),
+    );
+
+/** @hime5 task-cache.caps.test.ci */
+const ci: Option.Option<string> = Option.some(CI_TOKEN);
+
+const store = storeAs(ci);
 
 /** @hime5 task-cache.caps.test.small-limits */
 const SMALL_LIMITS = {
@@ -68,7 +175,7 @@ const blobIdOf = (hit: Found): string =>
     Option.getOrElse(() => NO_BLOB),
   );
 
-/** @hime5 task-cache.caps.test.stored */
+/** @hime5 task-cache.caps.test.stored-count */
 const STORED = 3;
 
 /** @hime5 task-cache.caps.test.kept-objects */

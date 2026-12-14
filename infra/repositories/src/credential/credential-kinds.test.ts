@@ -1,10 +1,17 @@
-import { Array as Arr, Effect, Exit, Option, Schema, pipe } from "effect";
+import { Array as Arr, Effect, Exit, Option, Schema, pipe, Result } from "effect";
+import { Hex } from "effect/encoding";
 import { expect, test } from "vite-plus/test";
-
-import { fails, randomKey } from "#/api/index.test.support.ts";
 
 import { issueKinds, selectKinds } from "./credential-kinds.ts";
 import type { Issued } from "./credential-kinds.ts";
+
+const fails = <Value, Failure>(effect: Effect.Effect<Value, Failure>): Effect.Effect<boolean> =>
+  effect.pipe(Effect.result, Effect.map(Result.isFailure));
+
+/** @hime5 repositories.credential-kinds.test.key-bytes */
+const KEY_BYTES = 32;
+
+const randomKey = (): string => Hex.encode(crypto.getRandomValues(new Uint8Array(KEY_BYTES)));
 
 /** @hime5 repositories.credential-kinds.test.issuer */
 type Issuer = Effect.Effect<Option.Option<Issued>>;
