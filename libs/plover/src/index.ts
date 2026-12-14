@@ -33,3 +33,28 @@ export { NearEnd } from "#/ui/index.ts";
 export { settled, shown, shownList, together } from "#/ui/index.ts";
 /** @stability experimental */
 export type { NotList } from "#/ui/index.ts";
+/** @stability experimental */
+export {
+  CurrencyCode,
+  Money,
+  PSEUDO_LOCALE,
+  defineMessages,
+  directionOf,
+  formatDateTime,
+  formatList,
+  formatMoney,
+  formatNumber,
+  formatRelative,
+  msg,
+  truncateGraphemes,
+  verbatim,
+} from "#/i18n/index.ts";
+/** @stability experimental */
+export type {
+  Bcp47Locale,
+  DateTimeOptions,
+  I18nCatalog,
+  LocalizedText,
+  Localization,
+  ShownLocale,
+} from "#/i18n/index.ts";
