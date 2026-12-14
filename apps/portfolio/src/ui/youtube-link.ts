@@ -20,12 +20,15 @@ export const YouTubeLink = <Msg>({
   html,
   id,
   title,
-}: Readonly<{ html: Html.H<Msg>; id: string; title: string }>): HtmlElement<Msg, "a"> =>
-  Frame(Link(html, { href: watchUrl(id), external: true }), { ratio: "video" }).children(
-    Image(html, { src: thumbnailUrl(id), alt: verbatim(""), ...THUMBNAIL }),
-    Text(Overlay(html.span, { at: "top", scrim: true }), { size: "sm" }).children(
-      verbatim(title),
-      VisuallyHidden(html.span).children(messages.text("newTabHint")),
-    ),
-    Overlay(html.span, { at: "fill" }).children(Icon(html, { node: Play })),
+}: Readonly<{ html: Html.H<Msg>; id: string; title: string }>): HtmlElement<Msg, "a"> => {
+  const caption = Text(Overlay(html.span, { at: "top", scrim: true }), { size: "sm" }).children(
+    verbatim(title),
+    VisuallyHidden(html.span).children(messages.text("newTabHint")),
   );
+  const play = Overlay(html.span, { at: "fill" }).children(Icon(html, { node: Play }));
+  return Frame(Link(html, { href: watchUrl(id), external: true }), { ratio: "video" }).children(
+    Image(html, { src: thumbnailUrl(id), alt: verbatim(""), ...THUMBNAIL }),
+    caption,
+    play,
+  );
+};

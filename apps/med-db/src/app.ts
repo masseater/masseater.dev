@@ -9,8 +9,7 @@ import { messages, Missing } from "#/ui/index.ts";
 import { catalogPages } from "./catalog-pages.ts";
 import { detailPages } from "./detail-pages.ts";
 import { SiteShell } from "./shell/index.ts";
-import { missingHead, SITE, VISIBILITY } from "./site.ts";
-import { theme } from "./theme.ts";
+import { missingHead, SITE, theme, VISIBILITY } from "./site.ts";
 
 /**
  * @hime5 med-db.app.app

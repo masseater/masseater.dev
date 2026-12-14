@@ -26,18 +26,11 @@ const LINE_ICON: Readonly<Record<LogLine["tone"], IconNode>> = {
   failed: CircleX,
 };
 
-const toneOf = (tone: LogLine["tone"]): "destructive" | undefined => {
-  if (tone === "failed") {
-    return "destructive";
-  }
-  return undefined;
-};
-
 const lineOf = <Msg>(html: Html.H<Msg>, line: LogLine): HtmlElement<Msg, "li"> =>
   Text(Cluster(html.li, { gap: "xs", nowrap: true }), {
     quiet: line.tone === "asked",
     bold: line.tone === "done",
-    tone: toneOf(line.tone),
+    ...(line.tone === "failed" && { tone: Tone.destructive }),
   })
     .key(line.key)
     .children(
@@ -54,12 +47,12 @@ export const EventLog = <Msg>({
     logOf(events),
     Arr.map((line) => lineOf(html, line)),
   );
+  const list = Text(Stack(html.ol, { gap: "none" }), { size: "xs", mono: true, preserve: true })
+    .attr("role", "list")
+    .children(lines);
+  const frame = Surface(html.div, { tone: Tone.muted, padding: "sm" });
   return Stack(html.div, { gap: "sm" }).children(
     Heading(html, { level: 2 }).children(messages.text("log")),
-    Scroller(Surface(html.div, { tone: Tone.muted, padding: "sm" }), { maxHeight: "lg" }).children(
-      Text(Stack(html.ol, { gap: "none" }), { size: "xs", mono: true, preserve: true })
-        .attr("role", "list")
-        .children(lines),
-    ),
+    Scroller(frame, { maxHeight: "lg" }).children(list),
   );
 };

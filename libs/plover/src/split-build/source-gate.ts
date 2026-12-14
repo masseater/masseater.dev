@@ -1,9 +1,11 @@
 import { fileURLToPath } from "node:url";
 
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
+import type { FileSystem, Path } from "effect";
 import type { Plugin } from "vite-plus";
 import type { ESTree } from "vite/rolldown/utils";
 
+import { run } from "./load-sources.ts";
 import { parseSource } from "./parse-source.ts";
 
 /**
@@ -25,8 +27,16 @@ export interface Gate {
   readonly name: string;
   readonly reach: "app" | "workspace";
   readonly findings: (program: ESTree.Program, code: string) => readonly Finding[];
-  readonly allowed?: (file: string) => Effect.Effect<ReadonlySet<string>>;
+  readonly allowed?: (
+    file: string,
+  ) => Effect.Effect<ReadonlySet<string>, never, FileSystem.FileSystem | Path.Path>;
 }
+
+const kept = (findings: readonly Finding[], exempt: ReadonlySet<string>): readonly Finding[] =>
+  pipe(
+    findings,
+    Arr.filter(({ invariantId }) => !exempt.has(invariantId)),
+  );
 
 /** @hime5 plover.source-gate.typescript */
 const TYPESCRIPT = ["**/*.ts", "**/*.tsx"];
@@ -95,12 +105,11 @@ export const sourceGate = (gate: Gate): Plugin => ({
         onNone: () => Effect.succeed<ReadonlySet<string>>(new Set()),
         onSome: (of) => of(id),
       });
-      return Effect.all([findingsIn(gate, id, code), allowed]).pipe(
-        Effect.map(([findings, exempt]) =>
-          Arr.filter(findings, ({ invariantId }) => !exempt.has(invariantId)),
+      return run(
+        Effect.all([findingsIn(gate, id, code), allowed], { concurrency: 1 }).pipe(
+          Effect.map(([findings, exempt]) => kept(findings, exempt)),
+          Effect.flatMap(fail),
         ),
-        Effect.flatMap(fail),
-        Effect.runPromise,
       );
     },
   },

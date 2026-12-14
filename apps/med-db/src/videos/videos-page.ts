@@ -1,5 +1,4 @@
 import type { LocalizedText } from "@masseater.dev/plover";
-import { Stack } from "@masseater.dev/plover/ui";
 import { Option, Schema } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -7,7 +6,7 @@ import { filterVideos } from "#/catalog-views/index.ts";
 import { ListMessage, ListModel, listInit, listUpdate } from "#/model/index.ts";
 import { ReadVideos } from "#/read-catalog/index.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { messages, ListResults, ListSearch, PageTitle } from "#/ui/index.ts";
+import { messages, ListResults, ListSearch, PageRows, PageTitle } from "#/ui/index.ts";
 import { VideoList } from "#/video/index.ts";
 
 import { KindFilter } from "./kind-filter.ts";
@@ -39,7 +38,7 @@ export const VideosPage = Html.component({
       shown: model.shown,
       render: (videos) => VideoList(html, { videos, describe }),
     });
-    return Stack(html.div, { gap: "lg" }).children(
+    return PageRows(html).children(
       PageTitle(html, {
         title: messages.text("videosTitle"),
         description: messages.text("videosDescription"),

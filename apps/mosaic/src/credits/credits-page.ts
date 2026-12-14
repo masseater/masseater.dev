@@ -62,12 +62,13 @@ const CreditsPageNoDeps = Html.component({
       empty: () => [],
       ready: (tiles) => [CreditsList({ html, tiles })],
     });
+    const back = Link(html, {
+      href: AppRoute.print(AppRoute.Mosaic({ params, search: { seed: search.seed } })),
+    });
     return Text(Page(html.main, { width: "md", gap: "md", padding: "lg" }), {
       size: "sm",
     }).children(
-      Link(html, {
-        href: AppRoute.print(AppRoute.Mosaic({ params, search: { seed: search.seed } })),
-      }).children(messages.text("backToMosaic")),
+      back.children(messages.text("backToMosaic")),
       Heading(html, { level: 1 }).children(messages.text("credits")),
       Text(List(html.ul, { gap: "xs" }), { quiet: true })
         .attrs({ role: "list" })

@@ -1,9 +1,7 @@
-import { createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { dirname, join } from "node:path";
 
-import { Effect, Layer } from "effect";
+import { layer as nodeServices } from "@effect/platform-node/NodeServices";
+import { Effect, FileSystem, Layer, Option, Path, pipe } from "effect";
 import { HttpRouter, HttpServerResponse } from "effect/http";
 import { expect, test } from "vite-plus/test";
 
@@ -20,6 +18,9 @@ const REPORTS = "/_reports";
 
 /** @hime5 plover.page-security.test.rules */
 const RULES = "/_speculation-rules";
+
+/** @hime5 plover.page-security.test.default-style */
+const DEFAULT_STYLE = /const defaultStyle = `(?<sheet>[\s\S]*?)`;/u;
 
 /** @hime5 plover.page-security.test.page */
 const page = HttpRouter.add("GET", "/*", HttpServerResponse.html("<p>page</p>"));
@@ -149,18 +150,20 @@ test("the headers for a published app's pages sent outside plover point at its s
 
 test("every page allows the style sheet that the backdrop shader of Stage adds", () =>
   Effect.gen(function* shader() {
-    const source = yield* Effect.promise(() =>
-      readFile(
-        join(
-          dirname(createRequire(import.meta.url).resolve("@paper-design/shaders")),
-          "shader-mount.js",
-        ),
-        "utf8",
-      ),
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const entry = createRequire(import.meta.url).resolve("@paper-design/shaders");
+    const source = yield* fs.readFileString(path.join(path.dirname(entry), "shader-mount.js"));
+    const sheet = pipe(
+      Option.fromNullishOr(DEFAULT_STYLE.exec(source)),
+      Option.flatMapNullishOr((found) => found.groups),
+      Option.flatMapNullishOr((groups) => groups["sheet"]),
+      Option.getOrElse(() => ""),
     );
-    const sheet =
-      /const defaultStyle = `(?<sheet>[\s\S]*?)`;/u.exec(source)?.groups?.["sheet"] ?? "";
-    const hash = createHash("sha256").update(sheet).digest("base64");
+    const digest = yield* Effect.promise(() =>
+      crypto.subtle.digest("SHA-256", new TextEncoder().encode(sheet)),
+    );
+    const encoded = btoa(String.fromCodePoint(...new Uint8Array(digest)));
 
-    expect(STAGE_STYLE).toBe(`'sha256-${hash}'`);
-  }).pipe(Effect.runPromise));
+    expect(STAGE_STYLE).toBe(`'sha256-${encoded}'`);
+  }).pipe(Effect.provide(nodeServices), Effect.runPromise));

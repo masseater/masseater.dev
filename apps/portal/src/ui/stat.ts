@@ -7,13 +7,6 @@ import type { Html } from "effect/ui/html";
 /** @hime5 portal.ui.stat.tone */
 export type Tone = "income" | "expense" | "plain";
 
-const toneOf = (tone: Tone): "income" | "expense" | undefined => {
-  if (tone === "plain") {
-    return undefined;
-  }
-  return tone;
-};
-
 /** @stability experimental */
 export const Stat = <Msg>({
   html,
@@ -29,16 +22,20 @@ export const Stat = <Msg>({
   unit?: LocalizedText;
   tone?: Tone;
   note?: View.Children<Msg, never>;
-}>): HtmlElement<Msg, "section"> =>
-  Stack(Surface(html.section, { padding: "lg" }), { gap: "sm" }).children(
-    Text<HeadingElement<Msg>>(Heading(html, { level: 2, size: "sm" }), { quiet: true }).children(
-      label,
-    ),
+}>): HtmlElement<Msg, "section"> => {
+  const heading = Heading(html, { level: 2, size: "sm" });
+  const amount = Text(html.span, {
+    size: "xl",
+    bold: true,
+    numeric: true,
+    ...(tone !== "plain" && { tone }),
+  }).children(value);
+  return Stack(Surface(html.section, { padding: "lg" }), { gap: "sm" }).children(
+    Text<HeadingElement<Msg>>(heading, { quiet: true }).children(label),
     Cluster(html.p, { gap: "xs", align: "baseline" }).children(
-      Text(html.span, { size: "xl", bold: true, numeric: true, tone: toneOf(tone) }).children(
-        value,
-      ),
+      amount,
       unit && Text(html.span, { size: "sm", quiet: true }).children(unit),
     ),
     Text(html.div, { size: "sm", quiet: true }).children(...note),
   );
+};

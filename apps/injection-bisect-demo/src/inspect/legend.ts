@@ -17,15 +17,19 @@ const items = (): readonly (readonly [Tone, LocalizedText])[] => [
 ];
 
 /** @stability experimental */
-export const Legend = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "ul"> =>
-  Text(List(html.ul, { inline: true, gap: "md" }), { size: "xs" }).children(
-    pipe(
-      items(),
-      Arr.map(([tone, label]) =>
-        html.li.key(tone).children(highlighted(html.span, { tone, answer: false }).children(label)),
-      ),
-    ),
-    html.li.children(
-      highlighted(html.span, { tone: "none", answer: true }).children(messages.text("answer")),
-    ),
+export const Legend = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "ul"> => {
+  const entries = pipe(
+    items(),
+    Arr.map(([tone, label]) => {
+      const mark = highlighted(html.span, { tone, answer: false }).children(label);
+      return html.li.key(tone).children(mark);
+    }),
   );
+  const answer = highlighted(html.span, { tone: "none", answer: true }).children(
+    messages.text("answer"),
+  );
+  return Text(List(html.ul, { inline: true, gap: "md" }), { size: "xs" }).children(
+    entries,
+    html.li.children(answer),
+  );
+};

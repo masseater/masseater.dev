@@ -40,6 +40,8 @@ export {
   Icon,
   Image,
   Indent,
+  indentOf,
+  pulseStepOf,
   Input,
   Label,
   Layers,
@@ -150,7 +152,7 @@ export {
   DiagramEdges,
   DiagramGroup,
   DiagramNode,
-  DiagramState,
+  DiagramStates,
   SidebarFrame,
   SkipLink,
   SidebarGroup,
@@ -195,6 +197,7 @@ export type {
   TableLabel,
   VoidHtmlElement,
   DiagramBox,
+  DiagramState,
   MorphKind,
 } from "#/design-system/index.ts";
 /** @stability experimental */

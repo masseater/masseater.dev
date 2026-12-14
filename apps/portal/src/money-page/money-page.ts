@@ -9,10 +9,7 @@ import { AppRoute } from "#/routes/index.ts";
 import type { MoneySearchValue } from "#/routes/index.ts";
 import { Loaded } from "#/ui/index.ts";
 
-import { FlowCard } from "./flow-card.ts";
-import { MoneyCharts, MoneyStats } from "./money-summary.ts";
-import { PeriodForm } from "./period-form.ts";
-import { TransactionsCard } from "./transactions-card.ts";
+import { MoneyOverview } from "./money-overview.ts";
 
 const transactionArgs = ({
   overview,
@@ -61,19 +58,7 @@ export const MoneyPage = Html.component({
         html,
         result: html.queries.money,
         onSuccess: (overview) =>
-          Stack(html.div, { gap: "lg" }).children(
-            PeriodForm({ html, asOf: overview.asOf, period: overview.period }),
-            MoneyStats({ html, overview }),
-            FlowCard({ html, asOf: overview.asOf, flow: overview.flow, search }),
-            MoneyCharts({ html, overview }),
-            TransactionsCard({
-              html,
-              page: html.queries.transactions,
-              period: overview.period,
-              search,
-              settings: overview.settings,
-            }),
-          ),
+          MoneyOverview({ html, overview, page: html.queries.transactions, search }),
       }),
     );
   },

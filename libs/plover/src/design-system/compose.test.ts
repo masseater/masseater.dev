@@ -16,7 +16,9 @@ const recorded = (attributes: Readonly<Record<string, string | undefined>> = {})
 });
 
 test("a part laid over another keeps the attributes the inner part set", () => {
-  expect(Text(Badge(recorded(), { tone: "primary" }), { bold: true }).attributes).toStrictEqual({
+  const badge = Badge(recorded(), { tone: "primary" });
+
+  expect(Text(badge, { bold: true }).attributes).toStrictEqual({
     "data-slot": "badge",
     "data-tone": "primary",
     "data-text": "",
@@ -25,7 +27,9 @@ test("a part laid over another keeps the attributes the inner part set", () => {
 });
 
 test("a surface keeps its look under a layout part", () => {
-  expect(Stack(Surface(recorded(), { padding: "lg" }), { gap: "md" }).attributes).toStrictEqual({
+  const surface = Surface(recorded(), { padding: "lg" });
+
+  expect(Stack(surface, { gap: "md" }).attributes).toStrictEqual({
     "data-surface": "",
     "data-tone": "card",
     "data-padding": "lg",
@@ -35,7 +39,9 @@ test("a surface keeps its look under a layout part", () => {
 });
 
 test("a series mark keeps its series under text", () => {
-  expect(Text(Series(recorded(), { series: "income" }), { size: "xs" }).attributes).toStrictEqual({
+  const series = Series(recorded(), { series: "income" });
+
+  expect(Text(series, { size: "xs" }).attributes).toStrictEqual({
     "data-slot": "series",
     "data-series": "income",
     "data-shape": "fill",
@@ -46,6 +52,7 @@ test("a series mark keeps its series under text", () => {
 
 test("a sidebar item keeps its look when a tooltip names the link its trigger", () => {
   const item = SidebarItem(recorded()).attrs({ "data-slot": "tooltip-trigger" });
+
   expect(item.attributes).toStrictEqual({
     "data-sidebar-item": "",
     "data-slot": "tooltip-trigger",

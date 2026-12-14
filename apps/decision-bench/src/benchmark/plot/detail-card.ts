@@ -16,7 +16,10 @@ export type DetailRow = Readonly<{ name: LocalizedText; value: LocalizedText }>;
  */
 export type Detail = Readonly<{ title: LocalizedText; rows: readonly DetailRow[] }>;
 
-/** @hime5 decision-bench.detail-card.card-side */
+/**
+ * @hime5 decision-bench.detail-card.card-side
+ * @stability experimental
+ */
 export type CardSide = PlotCorner;
 
 /** @hime5 decision-bench.detail-card.half */
@@ -36,6 +39,7 @@ const verticalAway = (down: number): CardSide["y"] => {
   return "bottom";
 };
 
+/** @stability experimental */
 export const sideAwayFrom = ({ x, y }: Readonly<{ x: number; y: number }>): CardSide => ({
   x: horizontalAway(x),
   y: verticalAway(y),

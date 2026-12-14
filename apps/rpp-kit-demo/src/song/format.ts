@@ -1,4 +1,4 @@
-import { String as Str } from "effect";
+import { Array as Arr, String as Str } from "effect";
 
 import { song } from "./song.ts";
 
@@ -34,7 +34,7 @@ const TRACKS = [
   "track-8",
 ] as const;
 
-/** @stability experimental */
 export type TrackSeries = (typeof TRACKS)[number];
 
-export const seriesOf = (index: number): TrackSeries => TRACKS[index % TRACKS.length] ?? TRACKS[0];
+export const seriesOf = (index: number): TrackSeries =>
+  TRACKS[index % TRACKS.length] ?? Arr.headNonEmpty(TRACKS);

@@ -52,12 +52,11 @@ const RANKING_ROUTE = AppRoute.Ranking({ search: {} });
 
 const aboutView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> => {
   const title = messages.text("aboutTitle");
-  const back = messages.text("aboutBack");
+  const back = Link(html, { href: AppRoute.print(RANKING_ROUTE), quiet: true }).children(
+    messages.text("aboutBack"),
+  );
   return Text(Page(html.main, { width: "md", gap: "xl", padding: "lg" }), { size: "sm" }).children(
-    PageHeader(html, {
-      title: [title],
-      children: [Link(html, { href: AppRoute.print(RANKING_ROUTE), quiet: true }).children(back)],
-    }),
+    PageHeader(html, { title: [title], children: [back] }),
     pipe(
       sectionsOf(),
       Arr.map((entry) => section(html, entry)),

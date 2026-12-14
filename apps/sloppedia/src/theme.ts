@@ -1,18 +1,18 @@
-import { defineTheme, oklch } from "@masseater.dev/plover/theme";
+import { defineTheme } from "@masseater.dev/plover/theme";
 
 /** @hime5 sloppedia.theme.wiki */
 const WIKI = {
-  paper: oklch(1, 0, 0),
-  text: oklch(0.233, 0.003, 247.9),
-  subtle: oklch(0.446, 0.009, 248.3),
-  link: oklch(0.533, 0.152, 262.2),
-  linkNew: oklch(0.579, 0.201, 26.2),
-  border: oklch(0.62, 0.013, 250.6),
-  divider: oklch(0.836, 0.008, 252.3),
-  surface: oklch(0.982, 0.002, 247.8),
-  chrome: oklch(0.944, 0.006, 255.5),
-  warning: oklch(0.85, 0.13, 85),
-  success: oklch(0.45, 0.13, 150),
+  paper: { lightness: 1, chroma: 0, hue: 0 },
+  text: { lightness: 0.233, chroma: 0.003, hue: 247.9 },
+  subtle: { lightness: 0.446, chroma: 0.009, hue: 248.3 },
+  link: { lightness: 0.533, chroma: 0.152, hue: 262.2 },
+  linkNew: { lightness: 0.579, chroma: 0.201, hue: 26.2 },
+  border: { lightness: 0.62, chroma: 0.013, hue: 250.6 },
+  divider: { lightness: 0.836, chroma: 0.008, hue: 252.3 },
+  surface: { lightness: 0.982, chroma: 0.002, hue: 247.8 },
+  chrome: { lightness: 0.944, chroma: 0.006, hue: 255.5 },
+  warning: { lightness: 0.85, chroma: 0.13, hue: 85 },
+  success: { lightness: 0.45, chroma: 0.13, hue: 150 },
 } as const;
 
 /**

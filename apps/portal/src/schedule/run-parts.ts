@@ -6,21 +6,18 @@ import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
 import { RUN_LABELS, stateOf } from "#/schedule/runs.ts";
-import type { RunState as RunStateValue } from "#/schedule/runs.ts";
-
-const toneOf = (state: RunStateValue): "destructive" | undefined => {
-  if (state === "waiting") {
-    return "destructive";
-  }
-  return undefined;
-};
 
 /** @stability experimental */
 export const RunState = <Msg>({
   html,
   run,
-}: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): HtmlElement<Msg, "span"> =>
-  Text(html.span, { bold: true, tone: toneOf(stateOf(run)) }).children(RUN_LABELS[stateOf(run)]());
+}: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): HtmlElement<Msg, "span"> => {
+  const state = stateOf(run);
+  return Text(html.span, {
+    bold: true,
+    ...(state === "waiting" && { tone: Tone.destructive }),
+  }).children(RUN_LABELS[state]());
+};
 
 /** @stability experimental */
 export const ThreadLink = <Msg>({

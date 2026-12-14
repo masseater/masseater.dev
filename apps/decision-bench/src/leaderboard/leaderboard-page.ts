@@ -26,17 +26,15 @@ const taskLinks = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "section"> =>
     title: messages.text("tasks"),
     children: pipe(
       tasks,
-      Arr.map((info) =>
-        Stack(html.article, { gap: "sm" })
+      Arr.map((info) => {
+        const href = AppRoute.print(AppRoute.Task({ params: { task: info.task } }));
+        return Stack(html.article, { gap: "sm" })
           .key(info.task)
           .children(
-            Link(html, {
-              href: AppRoute.print(AppRoute.Task({ params: { task: info.task } })),
-              tone: Tone.primary,
-            }).children(taskTitle(info)),
+            Link(html, { href, tone: Tone.primary }).children(taskTitle(info)),
             NoteList({ html, notes: notesOf(info) }),
-          ),
-      ),
+          );
+      }),
     ),
   });
 

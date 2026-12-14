@@ -4,6 +4,9 @@ import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
+export const currentOf = (current: boolean): "page" | undefined =>
+  Option.getOrUndefined(Option.liftPredicate("page" as const, () => current));
+
 /** @stability experimental */
 export const Chip = <Msg>({
   html,
@@ -21,6 +24,3 @@ export const ChipLinks = <Msg>({
   label,
 }: Readonly<{ html: Html.H<Msg>; label: LocalizedText }>): HtmlElement<Msg, "ul"> =>
   Cluster(html.ul, { gap: "xs" }).attrs({ "aria-label": label, role: "list" });
-
-export const currentOf = (current: boolean): "page" | undefined =>
-  Option.getOrUndefined(Option.liftPredicate("page" as const, () => current));

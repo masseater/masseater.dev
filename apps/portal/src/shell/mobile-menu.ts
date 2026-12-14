@@ -36,9 +36,10 @@ export const MobileMenu = ({
           SheetNav({ html, route: state.route }),
         );
       const viewport = drawer.viewport(html.div).children(popup);
+      const portal = drawer.portal(html.div);
       return html.div.children(
         pipe(
-          Option.fromNullishOr(drawer.portal(html.div)),
+          Option.fromNullishOr(portal),
           Option.map((root) => root.children(drawer.backdrop(html.div), viewport)),
           Option.toArray,
         ),

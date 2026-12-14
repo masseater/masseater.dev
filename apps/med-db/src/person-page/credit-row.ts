@@ -9,8 +9,7 @@ import type { PersonDetail } from "#/catalog-views/index.ts";
 import { RevealMessage } from "#/model/index.ts";
 import { revealed } from "#/revealed.ts";
 import { SongLink } from "#/song/index.ts";
-import { Accent } from "#/theme.ts";
-import { Cell, DataTable, MoreRows, Row, Titled, messages } from "#/ui/index.ts";
+import { Accent, Cell, DataTable, MoreRows, Row, Titled, messages } from "#/ui/index.ts";
 import type { HtmlRow } from "#/ui/index.ts";
 import { VideoLink } from "#/video/index.ts";
 

@@ -7,6 +7,9 @@ import { categories, entries } from "#/entry/index.ts";
 import { messages } from "#/messages.ts";
 import { techniqueList } from "#/technique/index.ts";
 
+/** @stability experimental */
+export { theme } from "./theme.ts";
+
 /**
  * @hime5 portfolio.site-options.site
  * @stability experimental

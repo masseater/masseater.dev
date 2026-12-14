@@ -8,11 +8,11 @@ import {
   DiagramEdges,
   DiagramGroup,
   DiagramNode,
-  DiagramState,
+  DiagramStates,
   Stack,
   Text,
 } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import type { DiagramState, HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
 import { Mount, UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -48,8 +48,8 @@ const ARROW_TIP = "4";
 const GRID_CELL = 24;
 
 const DIAGRAM_STATE = {
-  running: DiagramState.ok,
-  stopped: DiagramState.failed,
+  running: DiagramStates.ok,
+  stopped: DiagramStates.failed,
 } as const satisfies Record<Status, DiagramState>;
 
 /** @hime5 portfolio.cascade-figure.marker-end */
@@ -100,8 +100,12 @@ const ServiceView = <Msg>({
   service: ServiceBox;
   round: number;
   onClick: (id: string) => Msg;
-}>): HtmlElement<Msg, "button"> =>
-  DiagramNode(html, {
+}>): HtmlElement<Msg, "button"> => {
+  const label = html.span.children(
+    html.span.children(verbatim(service.node.label)),
+    Text(html.span, { quiet: true }).children(verbatim(service.node.detail)),
+  );
+  return DiagramNode(html, {
     at: service.box,
     state: DIAGRAM_STATE[service.status],
     delay: service.delay,
@@ -109,12 +113,8 @@ const ServiceView = <Msg>({
   })
     .key(`${service.node.id}-${round}`)
     .on("click", onClick(service.node.id))
-    .children(
-      html.span.children(
-        html.span.children(verbatim(service.node.label)),
-        Text(html.span, { quiet: true }).children(verbatim(service.node.detail)),
-      ),
-    );
+    .children(label);
+};
 
 const EdgeView = <Msg>({
   html,
@@ -125,24 +125,27 @@ const EdgeView = <Msg>({
   never,
   SVGGElement,
   "g"
-> =>
-  html.g.key(`${edge.link.source}-${edge.link.target}-${round}`).children(
-    DiagramEdge(html.path.attrs({ d: edge.path, "marker-end": MARKER_END }), {
-      state: DIAGRAM_STATE[edge.status],
-      delay: edge.delay,
-    }),
-    DiagramEdgeLabel(
-      html.svgText.attrs({
-        x: String(edge.label.x),
-        y: String(edge.label.y),
-        "text-anchor": "middle",
-        "dominant-baseline": "middle",
-      }),
-    ).children(verbatim(edge.link.label)),
-  );
+> => {
+  const path = html.path.attr("d", edge.path).attr("marker-end", MARKER_END);
+  const text = html.svgText.attrs({
+    x: String(edge.label.x),
+    y: String(edge.label.y),
+    "text-anchor": "middle",
+    "dominant-baseline": "middle",
+  });
+  return html.g
+    .key(`${edge.link.source}-${edge.link.target}-${round}`)
+    .children(
+      DiagramEdge(path, { state: DIAGRAM_STATE[edge.status], delay: edge.delay }),
+      DiagramEdgeLabel(text).children(verbatim(edge.link.label)),
+    );
+};
 
-const ArrowMarker = <Msg>(html: Html.H<Msg>): Html.SvgElement<Msg, never, SVGDefsElement, "defs"> =>
-  html.defs.children(
+const ArrowMarker = <Msg>(
+  html: Html.H<Msg>,
+): Html.SvgElement<Msg, never, SVGDefsElement, "defs"> => {
+  const arrow = DiagramArrow(html.path.attr("d", ARROW_PATH));
+  return html.defs.children(
     html.marker
       .attrs({
         id: ARROW,
@@ -153,8 +156,9 @@ const ArrowMarker = <Msg>(html: Html.H<Msg>): Html.SvgElement<Msg, never, SVGDef
         markerHeight: ARROW_SIZE,
         orient: "auto-start-reverse",
       })
-      .children(DiagramArrow(html.path.attr("d", ARROW_PATH))),
+      .children(arrow),
   );
+};
 
 const toEdges = edgeShapes(cascadeLinks);
 

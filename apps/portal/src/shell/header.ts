@@ -29,29 +29,29 @@ export const Header = ({
 }: Readonly<{ html: Html.H<ShellMessageValue>; route: AppRouteValue }>): HtmlElement<
   ShellMessageValue,
   "header"
-> =>
-  Sticky(Surface(html.header, { glass: true, padding: "sm" }), { offset: "none" }).children(
-    Cluster(html.div, { gap: "sm", nowrap: true, justify: "between" }).children(
-      Cluster(html.div, { gap: "sm", nowrap: true }).children(
-        Button(html, {
-          variant: "ghost",
-          size: "icon",
-          onPress: ShellMessage.RequestedToggleSidebar(),
-        })
-          .attrs({
-            "aria-label": messages.text("sidebarToggle"),
-            title: messages.text("sidebarToggle"),
-          })
-          .children(Icon(html, { node: PanelLeft })),
-        Breadcrumb({ html, route }),
-      ),
-      Visible(html.div, { from: "sm" }).children(
-        SearchField({
-          html,
-          action: SEARCH_ACTION,
-          label: messages.text("searchAll"),
-          value: keywordOf(route),
-        }),
-      ),
-    ),
+> => {
+  const toggleLabel = messages.text("sidebarToggle");
+  const toggle = Button(html, {
+    variant: "ghost",
+    size: "icon",
+    onPress: ShellMessage.RequestedToggleSidebar(),
+  })
+    .attrs({ "aria-label": toggleLabel, title: toggleLabel })
+    .children(Icon(html, { node: PanelLeft }));
+  const search = SearchField({
+    html,
+    action: SEARCH_ACTION,
+    label: messages.text("searchAll"),
+    value: keywordOf(route),
+  });
+  const leading = Cluster(html.div, { gap: "sm", nowrap: true }).children(
+    toggle,
+    Breadcrumb({ html, route }),
   );
+  const bar = Cluster(html.div, { gap: "sm", nowrap: true, justify: "between" }).children(
+    leading,
+    Visible(html.div, { from: "sm" }).children(search),
+  );
+  const surface = Surface(html.header, { glass: true, padding: "sm" });
+  return Sticky(surface, { offset: "none" }).children(bar);
+};

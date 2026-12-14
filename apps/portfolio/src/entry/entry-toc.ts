@@ -27,17 +27,17 @@ export const EntryToc = <Msg>({
 > =>
   pipe(
     Option.liftPredicate(headings, Arr.isReadonlyArrayNonEmpty),
-    Option.map((items) =>
-      Text(Surface(html.nav, { glass: true, padding: "lg", gap: "md" }), { size: "sm" })
+    Option.map((items) => {
+      const entries = pipe(
+        items,
+        Arr.map((heading) => TocItem({ html, heading })),
+      );
+      const frame = Surface(html.nav, { glass: true, padding: "lg", gap: "md" });
+      return Text(frame, { size: "sm" })
         .attr("aria-label", messages.text("toc"))
         .children(
           Text(html.p, { size: "xs", caps: true }).children(messages.text("toc")),
-          List(html.ol, { gap: "sm" }).children(
-            pipe(
-              items,
-              Arr.map((heading) => TocItem({ html, heading })),
-            ),
-          ),
-        ),
-    ),
+          List(html.ol, { gap: "sm" }).children(entries),
+        );
+    }),
   );

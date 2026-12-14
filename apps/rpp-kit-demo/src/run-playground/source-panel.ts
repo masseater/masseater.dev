@@ -29,13 +29,6 @@ const variantOf = (active: boolean): "solid" | "ghost" => {
   return "ghost";
 };
 
-const hiddenOf = (hidden: boolean): string | undefined => {
-  if (hidden) {
-    return "";
-  }
-  return undefined;
-};
-
 const tabIndexOf = (active: boolean): string => {
   if (active) {
     return FOCUSABLE;
@@ -71,7 +64,7 @@ const TabButton = <Msg>({
   name,
   onChoose,
   onMove,
-}: TabInput<Msg> & Readonly<{ name: SourceTabValue }>) =>
+}: TabInput<Msg> & Readonly<{ name: SourceTabValue }>): HtmlElement<Msg, "button"> =>
   Text(Button(html, { onPress: onChoose(name), variant: variantOf(tab === name), size: "sm" }), {
     mono: true,
   })
@@ -101,11 +94,11 @@ const TabPane = <Msg>({
     .attrs({
       role: "tabpanel",
       "aria-labelledby": html.id("source-tab", name),
-      hidden: hiddenOf(tab !== name),
+      ...(tab !== name && { hidden: "" }),
     })
     .children(Pane({ html, name }));
 
-const tabButtons = <Msg>(input: TabInput<Msg>) =>
+const tabButtons = <Msg>(input: TabInput<Msg>): readonly HtmlElement<Msg, "button">[] =>
   pipe(
     SOURCE_TABS,
     Arr.map((name) => TabButton({ ...input, name })),

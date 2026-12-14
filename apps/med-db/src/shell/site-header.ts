@@ -50,15 +50,15 @@ const navItems = (): readonly NavItem[] => [
   },
 ];
 
-const logo = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "a"> =>
-  Link(html, { href: AppRoute.print(AppRoute.Home()), quiet: true })
+const logo = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "a"> => {
+  const mark = Badge(html.span, { tone: Tone.primary })
+    .attr("aria-hidden", "true")
+    .children(PLAY_MARK);
+  const name = Text(html.span, { display: true, size: "lg" }).children(verbatim(SITE_NAME));
+  return Link(html, { href: AppRoute.print(AppRoute.Home()), quiet: true })
     .attr("aria-label", messages.text("toTop"))
-    .children(
-      Cluster(html.span, { gap: "sm", nowrap: true }).children(
-        Badge(html.span, { tone: Tone.primary }).attr("aria-hidden", "true").children(PLAY_MARK),
-        Text(html.span, { display: true, size: "lg" }).children(verbatim(SITE_NAME)),
-      ),
-    );
+    .children(Cluster(html.span, { gap: "sm", nowrap: true }).children(mark, name));
+};
 
 const isActive = ({ tags }: NavItem, route: AppRouteType): boolean =>
   pipe(
@@ -68,29 +68,20 @@ const isActive = ({ tags }: NavItem, route: AppRouteType): boolean =>
 
 const nav = <Msg>(html: Html.H<Msg>, route: AppRouteType): View.Child<Msg> =>
   NavigationLinks(html, {
-    view: (links) =>
-      Text(links.root(html.nav), { size: "sm", bold: true })
+    view: (links) => {
+      const items = pipe(
+        navItems(),
+        Arr.map((item) => {
+          const link = links
+            .link({ element: html.a.attr("href", item.href), active: isActive(item, route) })
+            .children(item.label);
+          return links.item(html.li).key(item.href).children(link);
+        }),
+      );
+      return Text(links.root(html.nav), { size: "sm", bold: true })
         .attr("aria-label", messages.text("lists"))
-        .children(
-          links.list(html.ul).children(
-            pipe(
-              navItems(),
-              Arr.map((item) =>
-                links
-                  .item(html.li)
-                  .key(item.href)
-                  .children(
-                    links
-                      .link({
-                        element: html.a.attr("href", item.href),
-                        active: isActive(item, route),
-                      })
-                      .children(item.label),
-                  ),
-              ),
-            ),
-          ),
-        ),
+        .children(links.list(html.ul).children(items));
+    },
   });
 
 const search = <Msg>(html: Html.H<Msg>, route: AppRouteType): HtmlElement<Msg, "search"> => {

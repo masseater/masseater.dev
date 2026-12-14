@@ -141,7 +141,9 @@ const markOf = <Msg>({
       .children(
         ...leaderOf({ html, point }),
         html.circle.attr("r", HIT_RADIUS).attrs({ cx: CENTER, cy: CENTER, fill: "transparent" }),
-        Series(html.circle, { series: point.tint }).attrs({ r: RADIUS, cx: CENTER, cy: CENTER }),
+        Series(html.circle, { series: point.tint })
+          .attr("r", RADIUS)
+          .attrs({ cx: CENTER, cy: CENTER }),
         markLabel({ html, point }),
       ),
   );

@@ -29,22 +29,17 @@ export const RetractedNote = <Msg>({
 export const MemoRow = <Msg>({
   html,
   memo,
-}: Readonly<{ html: Html.H<Msg>; memo: MemoValue }>): HtmlElement<Msg, "li"> =>
-  Row({
+}: Readonly<{ html: Html.H<Msg>; memo: MemoValue }>): HtmlElement<Msg, "li"> => {
+  const route = AppRoute.Memo({ params: { project: memo.project, name: memo.name } });
+  const link = Link(html, { href: AppRoute.print(route), tone: Tone.primary });
+  return Row({
     html,
     lead: verbatim(shownTime(memo.updatedAt)),
     children: [
-      Text(
-        Link(html, {
-          href: AppRoute.print(
-            AppRoute.Memo({ params: { project: memo.project, name: memo.name } }),
-          ),
-          tone: Tone.primary,
-        }),
-        { bold: true },
-      ).children(verbatim(memo.name)),
+      Text(link, { bold: true }).children(verbatim(memo.name)),
       Text(html.p, { size: "sm", quiet: true }).children(verbatim(memo.description)),
       Text(html.p, { size: "xs", quiet: true }).children(verbatim(memo.project)),
       RetractedNote({ html, memo }),
     ],
   }).key(`${memo.project}/${memo.name}`);
+};

@@ -3,10 +3,7 @@ import type { Scope } from "effect";
 
 import sheet from "./styles.css?url";
 
-/**
- * @hime5 daw-view.style-link.daw-styles
- * @stability experimental
- */
+/** @hime5 daw-view.style-link.daw-styles */
 export const dawStyles: Effect.Effect<HTMLLinkElement, never, Scope.Scope> = Effect.acquireRelease(
   Effect.sync(() => {
     const link = document.createElement("link");

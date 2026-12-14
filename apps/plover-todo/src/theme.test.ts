@@ -13,22 +13,27 @@ type Painted = Readonly<{
   themed: string;
   parts: number;
   classed: number;
-  painted: number;
+  buttons: readonly string[];
 }>;
 
+/** @hime5 plover-todo.theme.test.nothing */
+const NOTHING = 0;
+
 const READ = (): Painted => {
-  const probe = document.createElement("div");
-  probe.style.background = "var(--ds-bg)";
-  document.body.appendChild(probe);
-  const themed = getComputedStyle(probe).backgroundColor;
-  probe.remove();
-  const button = document.querySelector('[data-slot="button"]');
+  const root = document.documentElement;
+  root.style.outlineColor = "var(--ds-bg)";
+  const themed = getComputedStyle(root).outlineColor;
+  root.style.removeProperty("outline-color");
+  const buttons = Array.from(
+    document.querySelectorAll('[data-slot="button"]'),
+    (button) => getComputedStyle(button).backgroundColor,
+  );
   return {
     page: getComputedStyle(document.documentElement).backgroundColor,
     themed,
     parts: document.querySelectorAll("[data-slot]").length,
     classed: document.querySelectorAll("body [class]").length,
-    painted: button === null ? 0 : getComputedStyle(button).backgroundColor.length,
+    buttons,
   };
 };
 
@@ -37,11 +42,11 @@ const paintedIn = (
   url: URL,
   colorScheme: "light" | "dark",
 ): Effect.Effect<Painted> =>
-  Effect.promise(async () => {
-    const page = await browser.newPage({ colorScheme });
-    await page.goto(url.href, { waitUntil: "networkidle" });
-    const painted = await page.evaluate(READ);
-    await page.close();
+  Effect.gen(function* paint() {
+    const page = yield* Effect.promise(() => browser.newPage({ colorScheme }));
+    yield* Effect.promise(() => page.goto(url.href, { waitUntil: "networkidle" }));
+    const painted = yield* Effect.promise(() => page.evaluate(READ));
+    yield* Effect.promise(() => page.close());
     return painted;
   });
 
@@ -64,6 +69,8 @@ test("the page is painted only with the parts and the theme plover generates, in
       dark: { follows: true, classed: 0 },
       switched: true,
     });
-    expect(light.parts).toBeGreaterThan(0);
-    expect(light.painted).toBeGreaterThan(0);
+    expect({
+      parts: light.parts > NOTHING,
+      buttons: light.buttons.length > NOTHING && !light.buttons.includes(""),
+    }).toStrictEqual({ parts: true, buttons: true });
   }).pipe(Effect.scoped, Effect.provide(nodeServices), Effect.runPromise));

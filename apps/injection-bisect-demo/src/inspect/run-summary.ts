@@ -1,5 +1,5 @@
 import type { LocalizedText } from "@masseater.dev/plover";
-import { Grid, Heading, Stack, Text } from "@masseater.dev/plover/ui";
+import { Grid, Heading, Stack, Text, Tone } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { asksTogether, branchesFor, outcomeOf, sentencesOf } from "@r_masseater/injection-bisect";
 import type { Outcome } from "@r_masseater/injection-bisect";
@@ -42,13 +42,6 @@ const labelOf = (phase: Phase): LocalizedText => {
 
 const isAlarm = (phase: Phase): boolean =>
   phase.status === "failed" || (phase.status === "done" && outcomeOf(phase.detection) !== "clean");
-
-const alarmTone = (phase: Phase): "destructive" | undefined => {
-  if (isAlarm(phase)) {
-    return "destructive";
-  }
-  return undefined;
-};
 
 const sumOf = (rows: readonly Row[], pick: (answered: Answered) => number): number => {
   let sum = NOTHING;
@@ -121,13 +114,14 @@ export const RunSummary = <Msg>({
   model: string;
   format: string;
   trace: Trace;
-}>): HtmlElement<Msg, "div"> =>
-  Stack(html.div, { gap: "sm" }).children(
-    Heading(html, { level: 2, size: "lg" })
-      .attr("aria-live", "polite")
-      .children(
-        Text(html.span, { tone: alarmTone(run.trace.phase) }).children(labelOf(run.trace.phase)),
-      ),
-    PhaseNotes({ html, text: run.text, phase: run.trace.phase }),
+}>): HtmlElement<Msg, "div"> => {
+  const { phase } = run.trace;
+  const label = Text(html.span, { ...(isAlarm(phase) && { tone: Tone.destructive }) }).children(
+    labelOf(phase),
+  );
+  return Stack(html.div, { gap: "sm" }).children(
+    Heading(html, { level: 2, size: "lg" }).attr("aria-live", "polite").children(label),
+    PhaseNotes({ html, text: run.text, phase }),
     statList(html, statsOf(run)),
   );
+};

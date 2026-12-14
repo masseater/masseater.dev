@@ -148,7 +148,7 @@ export {
   PlotRule,
   PlotTip,
 } from "./plot.ts";
-export { Highlight, Indent, Pulse, Rows, TextOverlay } from "./marks.ts";
+export { Highlight, Indent, Pulse, Rows, TextOverlay, indentOf, pulseStepOf } from "./marks.ts";
 export type { IndentLevel, PulseStep, RowTrack } from "./marks.ts";
 export { Band, Layers, Marquee, Rail } from "./flow.ts";
 export type { MarqueeSpeed } from "./flow.ts";
@@ -194,9 +194,9 @@ export {
   DiagramEdges,
   DiagramGroup,
   DiagramNode,
-  DiagramState,
+  DiagramStates,
 } from "./diagram.ts";
 /** @stability experimental */
-export type { DiagramBox } from "./diagram.ts";
+export type { DiagramBox, DiagramState } from "./diagram.ts";
 /** @stability experimental */
 export { FailedPage, NotFoundHeading } from "./fallback.ts";

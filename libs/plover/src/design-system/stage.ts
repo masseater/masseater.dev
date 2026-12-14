@@ -22,8 +22,8 @@ const POINTER_ATTRIBUTE = "data-pointer";
 /** @hime5 plover.design-system.stage.layer */
 const LAYER = "[data-stage-layer]";
 
-/** @hime5 plover.design-system.stage.backdrop-limit */
-const BACKDROP_LIMIT = 8;
+/** @hime5 plover.design-system.stage.backdrop-range */
+const BACKDROP_RANGE = { first: 1, last: 8 } as const;
 
 /** @hime5 plover.design-system.stage.shader */
 const SHADER = {
@@ -66,11 +66,11 @@ const place = (
   targets: readonly HTMLElement[],
   at: Readonly<{ active: boolean; x: string; y: string }>,
 ): void => {
-  Arr.forEach(targets, (target) => {
+  for (const target of targets) {
     target.toggleAttribute(POINTER_ATTRIBUTE, at.active);
     target.style.setProperty("--mx", at.x);
     target.style.setProperty("--my", at.y);
-  });
+  }
 };
 
 const listening = (node: HTMLElement, follower: Follower): Stream.Stream<never> =>
@@ -123,7 +123,7 @@ const FollowViewport = Mount.makeStream("FollowViewport", {}, (node: HTMLElement
 const backdropColors = (node: HTMLElement): readonly string[] => {
   const style = globalThis.getComputedStyle(node);
   return pipe(
-    Arr.range(1, BACKDROP_LIMIT),
+    Arr.range(BACKDROP_RANGE.first, BACKDROP_RANGE.last),
     Arr.map((index) => Str.trim(style.getPropertyValue(`--ds-backdrop-${String(index)}`))),
     Arr.takeWhile(Str.isNonEmpty),
   );
@@ -163,9 +163,9 @@ const MeshGradient = Mount.makeStream("MeshGradient", {}, (node: HTMLElement) =>
       ),
       (shaders) =>
         Effect.sync(() => {
-          Arr.forEach(shaders, (shader) => {
+          for (const shader of shaders) {
             shader.dispose();
-          });
+          }
         }),
     ).pipe(Effect.as(Stream.never)),
   ),

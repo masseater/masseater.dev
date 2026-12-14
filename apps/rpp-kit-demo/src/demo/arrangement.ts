@@ -19,16 +19,15 @@ export type ArrangementHandlers<Msg> = Readonly<{
 const Board = <Msg>({
   html,
   position,
-}: Readonly<{ html: Html.H<Msg>; position: number }>): HtmlElement<Msg, "div"> =>
-  Surface(html.div, { padding: "none" }).children(
-    List(html.ul, { divided: true, gap: "none" }).children(
-      Split(html.li, { width: "xs", gap: "none" }).children(
-        Visible(html.div, { from: "md" }),
-        SectionStrip({ html, position }),
-      ),
-      ...Lanes({ html, position }),
-    ),
+}: Readonly<{ html: Html.H<Msg>; position: number }>): HtmlElement<Msg, "div"> => {
+  const strip = Split(html.li, { width: "xs", gap: "none" }).children(
+    Visible(html.div, { from: "md" }),
+    SectionStrip({ html, position }),
   );
+  return Surface(html.div, { padding: "none" }).children(
+    List(html.ul, { divided: true, gap: "none" }).children(strip, ...Lanes({ html, position })),
+  );
+};
 
 /** @stability experimental */
 export const Arrangement = <Msg>({

@@ -46,21 +46,24 @@ export const anyPublished = (apps: readonly Declared[]): boolean =>
 const speculating = (apps: readonly Declared[]): Option.Option<string> =>
   Option.liftPredicate(speculationRulesPath(base), () => anyPublished(apps));
 
+const declaredStyles = (
+  all: (pick: Choose) => Option.Option<readonly string[]>,
+): readonly string[] =>
+  Option.getOrElse(
+    all((sources) => sources.style),
+    (): readonly string[] => [],
+  );
+
 /** @internal */
 export const pageSourcesOf = (apps: readonly Declared[]): PageSources => {
   const all = joined(apps);
+  const style = Arr.append(declaredStyles(all), STAGE_STYLE);
   return {
     ...Rec.getSomes({
       image: all((sources) => sources.image),
       frame: all((sources) => sources.frame),
       script: all((sources) => sources.script),
-      style: Option.some([
-        ...Option.getOrElse(
-          all((sources) => sources.style),
-          (): readonly string[] => [],
-        ),
-        STAGE_STYLE,
-      ]),
+      style: Option.some(style),
       worker: all((sources) => sources.worker),
       font: all((sources) => sources.font),
       connect: all((sources) => sources.connect),

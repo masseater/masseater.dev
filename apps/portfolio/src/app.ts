@@ -8,8 +8,7 @@ import { entryPages } from "./entry-pages.ts";
 import { PortfolioShell } from "./portfolio-shell.ts";
 import { preload } from "./preload.ts";
 import { sectionPages } from "./section-pages.ts";
-import { CSP, notFoundHead, PRERENDER, SITE, VISIBILITY } from "./site-options.ts";
-import { theme } from "./theme.ts";
+import { CSP, notFoundHead, PRERENDER, SITE, theme, VISIBILITY } from "./site-options.ts";
 import { transitionTypes } from "./transition-types.ts";
 
 /**

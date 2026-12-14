@@ -48,12 +48,10 @@ const KindChip = <Msg>({
   current: boolean;
   search: Readonly<{ kind?: ActivityKind }>;
   label: string;
-}>): HtmlElement<Msg, "li"> =>
-  html.li
-    .key(label)
-    .children(
-      Chip({ html, href: AppRoute.print(AppRoute.Home({ search })), current }).children(label),
-    );
+}>): HtmlElement<Msg, "li"> => {
+  const href = AppRoute.print(AppRoute.Home({ search }));
+  return html.li.key(label).children(Chip({ html, href, current }).children(label));
+};
 
 const kindChips = <Msg>({
   html,
@@ -94,15 +92,15 @@ const KindFilter = <Msg>({
 const ActivityRow = <Msg>({
   html,
   activity,
-}: Readonly<{ html: Html.H<Msg>; activity: Activity }>): HtmlElement<Msg, "li"> =>
-  Text(html.li.key(activity.key), { size: "sm" }).children(
+}: Readonly<{ html: Html.H<Msg>; activity: Activity }>): HtmlElement<Msg, "li"> => {
+  const link = Link(html, { href: AppRoute.print(activity.link), tone: Tone.primary });
+  return Text(html.li.key(activity.key), { size: "sm" }).children(
     Text(html.span, { quiet: true, numeric: true }).children(timeOf(activity)),
     Text(html.span, { size: "xs", quiet: true, bold: true }).children(KIND_LABELS[activity.kind]()),
-    Text(Link(html, { href: AppRoute.print(activity.link), tone: Tone.primary }), {
-      truncate: true,
-    }).children(activity.title),
+    Text(link, { truncate: true }).children(activity.title),
     Text(html.span, { size: "xs", quiet: true, truncate: true }).children(activity.context),
   );
+};
 
 const rowsOf = <Msg>({
   html,

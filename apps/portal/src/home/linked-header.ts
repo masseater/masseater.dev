@@ -20,9 +20,7 @@ export const LinkedHeader = <Msg>({
   meta?: LocalizedText | undefined;
   label: LocalizedText;
   route: AppRouteValue;
-}>): HtmlElement<Msg, "header"> =>
-  CardHeader({ html, title, meta }).children(
-    Text(Link(html, { href: AppRoute.print(route), tone: Tone.primary }), { size: "sm" }).children(
-      label,
-    ),
-  );
+}>): HtmlElement<Msg, "header"> => {
+  const link = Link(html, { href: AppRoute.print(route), tone: Tone.primary });
+  return CardHeader({ html, title, meta }).children(Text(link, { size: "sm" }).children(label));
+};

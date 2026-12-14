@@ -28,15 +28,14 @@ const SectionLink = <Msg>({
     Option.map(CurrentMark),
     Option.toArray,
   );
+  const label = Morph(html.span, `category-${section}`).children(
+    verbatim(sectionMeta[section].title),
+    ...mark,
+  );
   return html.li.key(section).children(
     Link(html, { href, quiet: true })
       .attrs({ "aria-current": currentOf(active), translate: "no" })
-      .children(
-        Morph(html.span, `category-${section}`).children(
-          verbatim(sectionMeta[section].title),
-          ...mark,
-        ),
-      ),
+      .children(label),
   );
 };
 
@@ -44,15 +43,13 @@ const SectionLink = <Msg>({
 export const SectionLinkList = <Msg>({
   html,
   current,
-}: Readonly<{ html: Html.H<Msg>; current: Option.Option<Section> }>): HtmlElement<Msg, "nav"> =>
-  html.nav.attr("aria-label", messages.text("sections")).children(
-    Text(Cluster(html.ul, { justify: "center", gap: "lg", nowrap: true }), {
-      size: "sm",
-      caps: true,
-    }).children(
-      pipe(
-        sections,
-        Arr.map((section) => SectionLink({ html, section, current })),
-      ),
-    ),
+}: Readonly<{ html: Html.H<Msg>; current: Option.Option<Section> }>): HtmlElement<Msg, "nav"> => {
+  const links = pipe(
+    sections,
+    Arr.map((section) => SectionLink({ html, section, current })),
   );
+  const list = Cluster(html.ul, { justify: "center", gap: "lg", nowrap: true });
+  return html.nav
+    .attr("aria-label", messages.text("sections"))
+    .children(Text(list, { size: "sm", caps: true }).children(links));
+};

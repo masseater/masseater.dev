@@ -90,16 +90,13 @@ const statChips = <Msg>(
   );
 };
 
-const panel = <Msg>(html: Html.H<Msg>, stats: Option.Option<Stats>): HtmlElement<Msg, "div"> =>
-  Page(html.div, { width: "md", padding: "xl" }).children(
-    Text(Surface(html.div, { tone: "screen", padding: "lg", gap: "lg" }), {
-      align: "center",
-    }).children(
-      Heading(html, { level: 1, size: "xl" }).children(verbatim(SITE_NAME)),
-      SiteSearch(html),
-      statChips(html, stats),
-    ),
+const panel = <Msg>(html: Html.H<Msg>, stats: Option.Option<Stats>): HtmlElement<Msg, "div"> => {
+  const screen = Surface(html.div, { tone: "screen", padding: "lg", gap: "lg" });
+  const title = Heading(html, { level: 1, size: "xl" }).children(verbatim(SITE_NAME));
+  return Page(html.div, { width: "md", padding: "xl" }).children(
+    Text(screen, { align: "center" }).children(title, SiteSearch(html), statChips(html, stats)),
   );
+};
 
 const seekBar = <Msg>(
   html: Html.H<Msg>,

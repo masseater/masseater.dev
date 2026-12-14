@@ -1,4 +1,4 @@
-import { defineTheme, oklch, palettesFromSeed } from "@masseater.dev/plover/theme";
+import { defineTheme, palettesFromSeed } from "@masseater.dev/plover/theme";
 import type { HeadingWeight, OklchColor, Theme, TonePair } from "@masseater.dev/plover/theme";
 
 /** @hime5 cloudflare-account.path-site-theme.hue */
@@ -6,12 +6,12 @@ const HUE = 286;
 
 /** @hime5 cloudflare-account.path-site-theme.backdrop */
 const BACKDROP = {
-  base: oklch(1, 0, 0),
-  sky: oklch(0.932, 0.032, 255.6),
-  pink: oklch(0.899, 0.061, 343.2),
-  amber: oklch(0.962, 0.059, 95.6),
-  indigo: oklch(0.87, 0.065, 274),
-  mint: oklch(0.95, 0.052, 163.1),
+  base: { lightness: 1, chroma: 0, hue: 0 },
+  sky: { lightness: 0.932, chroma: 0.032, hue: 255.6 },
+  pink: { lightness: 0.899, chroma: 0.061, hue: 343.2 },
+  amber: { lightness: 0.962, chroma: 0.059, hue: 95.6 },
+  indigo: { lightness: 0.87, chroma: 0.065, hue: 274 },
+  mint: { lightness: 0.95, chroma: 0.052, hue: 163.1 },
 } as const;
 
 /** @hime5 cloudflare-account.path-site-theme.spec */

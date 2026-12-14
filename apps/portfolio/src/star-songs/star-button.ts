@@ -4,11 +4,10 @@ import { Option, Schema, pipe } from "effect";
 import { Command, Component, UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
 
-import { CategorySchema } from "#/entry/index.ts";
 import { ReadStars } from "#/star-songs/read-stars.ts";
 import { SetStar } from "#/star-songs/set-star.ts";
 import { starsLayer } from "#/star-songs/star-client.ts";
-import { onlyInBrowser } from "#/star-songs/star-http.ts";
+import { StarTargetFields, onlyInBrowser } from "#/star-songs/star-http.ts";
 import { StarsSchema, starLabel, toggleStar } from "#/star-songs/star-state.ts";
 import type { StarState } from "#/star-songs/star-state.ts";
 
@@ -72,7 +71,7 @@ const faceOf = (current: Option.Option<StarState>): Face => {
 
 const StarButtonNoDeps = Html.component({
   name: "StarButton",
-  props: Schema.Struct({ category: CategorySchema, slug: Schema.String }),
+  props: Schema.Struct(StarTargetFields),
   model: Schema.Struct({ override: Schema.Option(StarsSchema) }),
   message: StarMessage,
   queries: {
@@ -107,9 +106,11 @@ const StarButtonNoDeps = Html.component({
     if (face.missing) {
       return html.span;
     }
-    const onPress = Option.getOrUndefined(
-      Option.map(face.found, (stars) => StarMessage.Clicked({ current: stars })),
+    const onPress = face.found.pipe(
+      Option.map((stars) => StarMessage.Clicked({ current: stars })),
+      Option.getOrUndefined,
     );
+    const glyph = html.span.attr("aria-hidden", "true").children(glyphOf(face.starred));
     return Button(html, {
       variant: "outline",
       size: "icon",
@@ -123,7 +124,7 @@ const StarButtonNoDeps = Html.component({
       })
       .children(
         Stack(html.span, { gap: "none", align: "center" }).children(
-          html.span.attr("aria-hidden", "true").children(glyphOf(face.starred)),
+          glyph,
           Text(html.span, { size: "xs", numeric: true }).children(face.count),
         ),
       );

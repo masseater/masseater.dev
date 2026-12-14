@@ -1,8 +1,8 @@
-import { Predicate } from "effect";
+import { Option, Predicate, pipe } from "effect";
 
 import type { RegisteredSeries, RegisteredTone } from "#/model/index.ts";
 
-import { flagged, numberText, shownWhen, styled, trait } from "./attributed.ts";
+import { flagged, shownWhen, styled, trait } from "./attributed.ts";
 import type { Align, Attributed, Edge, Justify, Size, Space } from "./attributed.ts";
 
 /**
@@ -54,17 +54,31 @@ export const Cluster = <Out>(
     "data-nowrap": flagged(options.nowrap),
   });
 
-/**
- * @hime5 plover.design-system.grid-columns
- * @stability experimental
- */
-export type GridColumns = 2 | 3 | 4 | 6;
+/** @hime5 plover.design-system.grid-columns */
+const COLUMNS = { 2: "2", 3: "3", 4: "4", 6: "6" } as const;
 
-/**
- * @hime5 plover.design-system.skeleton-lines
- * @stability experimental
- */
-export type SkeletonLines = 1 | 2 | 3;
+/** @stability experimental */
+export type GridColumns = keyof typeof COLUMNS;
+
+/** @hime5 plover.design-system.skeleton-lines */
+const LINES = { 1: "1", 2: "2", 3: "3" } as const;
+
+/** @stability experimental */
+export type SkeletonLines = keyof typeof LINES;
+
+const columnsText = (columns: GridColumns | undefined): string | undefined =>
+  pipe(
+    Option.fromUndefinedOr(columns),
+    Option.map((count) => COLUMNS[count]),
+    Option.getOrUndefined,
+  );
+
+const linesText = (lines: SkeletonLines | undefined): string | undefined =>
+  pipe(
+    Option.fromUndefinedOr(lines),
+    Option.map((count) => LINES[count]),
+    Option.getOrUndefined,
+  );
 
 /** @stability experimental */
 export const Grid = <Out>(
@@ -75,7 +89,7 @@ export const Grid = <Out>(
     "data-gap": options.gap,
     "data-ruled": flagged(options.ruled),
     "data-min": shownWhen(Predicate.isUndefined(options.columns), options.min ?? "md"),
-    "data-columns": numberText(options.columns),
+    "data-columns": columnsText(options.columns),
   });
 
 /** @stability experimental */
@@ -141,7 +155,7 @@ export const Text = <Out>(
     "data-text-struck": flagged(options.struck),
     "data-text-display": flagged(options.display),
     "data-text-caps": flagged(options.caps),
-    "data-text-lines": numberText(options.lines),
+    "data-text-lines": linesText(options.lines),
   });
 
 /** @stability experimental */
@@ -173,7 +187,7 @@ export const Skeleton = <Out>(
   options: Readonly<{ lines?: SkeletonLines }> = {},
 ): Out =>
   styled(element, "skeleton", {
-    "data-lines": numberText(options.lines),
+    "data-lines": linesText(options.lines),
     "aria-busy": "true",
   });
 

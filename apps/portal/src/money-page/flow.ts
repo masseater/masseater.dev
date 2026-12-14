@@ -3,7 +3,10 @@ import { Array as Arr, Option, String as Str, pipe } from "effect";
 
 import type { FlowNodeValue, MoneyFlowValue } from "#/money/index.ts";
 
-/** @hime5 portal.money-page.flow.placement */
+/**
+ * @hime5 portal.money-page.flow.placement
+ * @stability experimental
+ */
 export type Placement = Readonly<{ anchor: Edge; side: "left" | "right" }>;
 
 /** @hime5 portal.money-page.flow.tone */
@@ -37,6 +40,7 @@ export const toneOf = (node: FlowNodeValue): Tone => {
   return TONES[node.nodeType];
 };
 
+/** @stability experimental */
 export const fillOf = (tone: Tone): RegisteredSeries => tone;
 
 /** @hime5 portal.flow.link-fills */
@@ -61,7 +65,10 @@ const LEFT: Placement = { anchor: "start", side: "left" };
 /** @hime5 portal.flow.right */
 const RIGHT: Placement = { anchor: "end", side: "right" };
 
-/** @hime5 portal.flow.placements */
+/**
+ * @hime5 portal.flow.placements
+ * @stability experimental
+ */
 export const PLACEMENTS: Readonly<Record<FlowNodeValue["nodeType"], Placement>> = {
   income: LEFT,
   "income-sub": LEFT,

@@ -4,12 +4,12 @@ import { UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
 
 import { WayField } from "#/choose-way/index.ts";
-import { AppRoute, COPY } from "#/config/index.ts";
+import { COPY } from "#/config/index.ts";
 import { DIRECT, PictureSchema } from "#/extraction/index.ts";
-import { messages } from "#/messages.ts";
 import { PicturePicker, PicturePreview } from "#/pick-picture/index.ts";
 import { RunPanel } from "#/run-extract/index.ts";
-import { PageLink } from "#/ui/index.ts";
+
+import { ExtractLinks } from "./extract-links.ts";
 
 /** @hime5 ocr-decide.extract-page.message */
 const ExtractPageMessage = UiSchema.TaggedEnum({
@@ -50,7 +50,6 @@ export const ExtractPage = Html.component({
         onChange: (way) => ExtractPageMessage.ChangedWay({ way }),
       }),
       RunPanel(html, { key: "run", props: model }),
-      PageLink({ html, route: AppRoute.Measurements() }).children(messages.text("measurements")),
-      PageLink({ html, route: AppRoute.OcrEngines() }).children(messages.text("ocrEngines")),
+      ...ExtractLinks(html),
     ),
 });

@@ -69,8 +69,11 @@ const Editor = ({
         description: entryOf(entries, "description"),
         content: entryOf(entries, "content"),
       }),
-    view: (form) =>
-      Stack(form.root(html.form), { gap: "md" }).children(
+    view: (form) => {
+      const save = Button(html, {
+        props: { type: "submit", disabled: html.isRunning(ChangeMemo) },
+      }).children(messages.text("memoArticleSave"));
+      return Stack(form.root(html.form), { gap: "md" }).children(
         Input(html, { props: { value: memo.description } }).attrs({
           "aria-label": messages.text("memoArticleDescription"),
           name: "description",
@@ -84,12 +87,9 @@ const Editor = ({
           })
           .value(memo.content),
         FailedNote(html, failure),
-        Cluster(html.div, { justify: "end" }).children(
-          Button(html, {
-            props: { type: "submit", disabled: html.isRunning(ChangeMemo) },
-          }).children(messages.text("memoArticleSave")),
-        ),
-      ),
+        Cluster(html.div, { justify: "end" }).children(save),
+      );
+    },
   });
 
 const RetractForm = (html: Html.H<MemoMessageValue>): View.Content<MemoMessageValue> =>
@@ -143,18 +143,17 @@ const RevisionRow = ({
   const content = Text(html.pre, { size: "xs", preserve: true }).children(
     verbatim(revision.body.content ?? ""),
   );
+  const restore = Button(html, {
+    variant: "outline",
+    size: "sm",
+    onPress: MemoMessage.ClickedRestore({ rev: revision.rev }),
+    props: { disabled: html.isRunning(ChangeMemo) },
+  }).children(messages.text("memoArticleRestore"));
   return Stack(html.li.key(String(revision.rev)), { gap: "xs" }).children(
     Text(html.p, { size: "xs", quiet: true, numeric: true }).children(leadOf(revision)),
     Text(html.p, { size: "sm" }).children(verbatim(revision.body.description ?? "")),
     Disclosure(html).children(summary, content),
-    Cluster(html.div).children(
-      Button(html, {
-        variant: "outline",
-        size: "sm",
-        onPress: MemoMessage.ClickedRestore({ rev: revision.rev }),
-        props: { disabled: html.isRunning(ChangeMemo) },
-      }).children(messages.text("memoArticleRestore")),
-    ),
+    Cluster(html.div).children(restore),
   );
 };
 

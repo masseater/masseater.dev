@@ -25,19 +25,23 @@ test("ある記事へはリンクする", () =>
   Effect.gen(function* linked() {
     const html = yield* rendered({ slug: "piper" });
 
-    expect(html).toContain('<a href="/sloppedia/piper">文言</a>');
+    expect(html).toContain('<a data-link href="/sloppedia/piper" data-tone="primary">文言</a>');
   }).pipe(Effect.runPromise));
 
 test("見出しを渡すと、その見出しへリンクする", () =>
   Effect.gen(function* anchored() {
     const html = yield* rendered({ slug: "piper", hash: "概要" });
 
-    expect(html).toContain('<a href="/sloppedia/piper#概要">文言</a>');
+    expect(html).toContain(
+      '<a data-link href="/sloppedia/piper#概要" data-tone="primary">文言</a>',
+    );
   }).pipe(Effect.runPromise));
 
 test("まだ無い記事はリンクにせず赤字で示す", () =>
   Effect.gen(function* missing() {
     const html = yield* rendered({ slug: "not-written-yet" });
 
-    expect(html).toContain('<span class="text-wiki-link-new" title="未作成の記事">文言</span>');
+    expect(html).toContain(
+      '<span data-text data-tone="destructive" title="未作成の記事">文言</span>',
+    );
   }).pipe(Effect.runPromise));

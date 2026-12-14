@@ -13,15 +13,15 @@ export type ColumnNote = Readonly<{ key: string; lines: readonly LocalizedText[]
 const Note = <Msg>({
   html,
   note,
-}: Readonly<{ html: Html.H<Msg>; note: ColumnNote }>): HtmlElement<Msg, "div"> =>
-  PlotColumn(html.div.key(note.key), Arr.join(note.lines, " ")).children(
-    Text(PlotTip(html.div), { size: "xs" }).children(
-      pipe(
-        note.lines,
-        Arr.map((line, index) => html.p.key(String(index)).children(line)),
-      ),
-    ),
+}: Readonly<{ html: Html.H<Msg>; note: ColumnNote }>): HtmlElement<Msg, "div"> => {
+  const lines = pipe(
+    note.lines,
+    Arr.map((line, index) => html.p.key(String(index)).children(line)),
   );
+  return PlotColumn(html.div.key(note.key), Arr.join(note.lines, " ")).children(
+    Text(PlotTip(html.div), { size: "xs" }).children(lines),
+  );
+};
 
 /** @stability experimental */
 export const ColumnNotes = <Msg>({

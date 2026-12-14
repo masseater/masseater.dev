@@ -16,7 +16,7 @@ export const NumberCell = <Msg>({
   html: Html.H<Msg>;
   full: string;
   compact: string;
-  tone: GapTone | undefined;
+  tone?: GapTone | undefined;
 }>): HtmlElement<Msg, "td"> =>
   Text(TableCell(html, { numeric: true }), { tone }).children(
     Visible(html.span, { until: "sm" }).children(compact),

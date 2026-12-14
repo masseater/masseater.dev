@@ -1,6 +1,6 @@
-import { Overlay, Pulse, Text, Tone, VisuallyHidden } from "@masseater.dev/plover/ui";
-import type { HtmlElement, PulseStep } from "@masseater.dev/plover/ui";
-import { Array, Option, pipe } from "effect";
+import { Overlay, Pulse, Text, Tone, VisuallyHidden, pulseStepOf } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { Array, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/messages.ts";
@@ -26,12 +26,6 @@ const DIM = "0.15";
 /** @hime5 mosaic.mosaic-loading.view-box */
 const VIEW_BOX = `0 0 ${SIDE * (WIDTH + GAP) - GAP} ${SIDE * (HEIGHT + GAP) - GAP}`;
 
-/** @hime5 mosaic.mosaic-loading.pulses */
-const PULSES: readonly PulseStep[] = [0, 1, 2, 3, 4];
-
-/** @hime5 mosaic.mosaic-loading.last */
-const LAST: PulseStep = 4;
-
 /** @hime5 mosaic.mosaic-loading.size */
 const SIZE = "80";
 
@@ -43,12 +37,6 @@ const cells = Array.makeBy(SIDE * SIDE, (index) => ({
   step: (index % SIDE) + Math.floor(index / SIDE),
 }));
 
-const pulseOf = (step: number): PulseStep =>
-  pipe(
-    Array.get(PULSES, step),
-    Option.getOrElse(() => LAST),
-  );
-
 const LoadingCell = <Msg>({
   html,
   cell,
@@ -58,7 +46,7 @@ const LoadingCell = <Msg>({
   SVGRectElement,
   "rect"
 > =>
-  Pulse(html.rect, { step: pulseOf(cell.step) })
+  Pulse(html.rect, { step: pulseStepOf(cell.step) })
     .key(String(cell.index))
     .attrs({
       x: String(cell.left),
@@ -76,11 +64,12 @@ export const MosaicLoading = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =
     cells,
     Array.map((cell) => LoadingCell({ html, cell })),
   );
+  const status = VisuallyHidden(html.p).attr("role", "status").children(messages.text("loading"));
+  const grid = html.svg
+    .attrs({ viewBox: VIEW_BOX, width: SIZE, "aria-hidden": "true" })
+    .children(rects);
   return Overlay(html.div, { at: "fill" }).children(
-    Text(html.div, { tone: Tone.primary }).children(
-      VisuallyHidden(html.p).attr("role", "status").children(messages.text("loading")),
-      html.svg.attrs({ viewBox: VIEW_BOX, width: SIZE, "aria-hidden": "true" }).children(rects),
-    ),
+    Text(html.div, { tone: Tone.primary }).children(status, grid),
   );
 };
 

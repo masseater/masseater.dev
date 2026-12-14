@@ -24,24 +24,19 @@ const SocialLinks = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "ul"> =>
     ),
   );
 
-const SectionLinks = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "nav"> =>
-  html.nav.attr("aria-label", verbatim(portfolio.name)).children(
-    List(html.ul, { inline: true }).children(
-      pipe(
-        Rec.toEntries(portfolio.sections),
-        Arr.map(([category, title]) =>
-          html.li
-            .key(category)
-            .children(
-              Morph(
-                Link(html, { href: sectionUrl(category), quiet: true }).attr("translate", "no"),
-                `category-${category}`,
-              ).children(verbatim(title)),
-            ),
-        ),
-      ),
-    ),
+const SectionLinks = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "nav"> => {
+  const items = pipe(
+    Rec.toEntries(portfolio.sections),
+    Arr.map(([category, title]) => {
+      const link = Link(html, { href: sectionUrl(category), quiet: true }).attr("translate", "no");
+      const label = Morph(link, `category-${category}`).children(verbatim(title));
+      return html.li.key(category).children(label);
+    }),
   );
+  return html.nav
+    .attr("aria-label", verbatim(portfolio.name))
+    .children(List(html.ul, { inline: true }).children(items));
+};
 
 const PortfolioHeader = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "header"> =>
   Page(html.header, { width: "xl", gap: "md" }).children(

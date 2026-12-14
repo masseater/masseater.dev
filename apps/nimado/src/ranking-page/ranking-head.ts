@@ -12,13 +12,17 @@ const numberHead = <Msg>(html: Html.H<Msg>, text: string): HtmlElement<Msg, "th"
 export const RankingHead = <Msg>({
   html,
   youtube,
-}: Readonly<{ html: Html.H<Msg>; youtube: boolean }>): HtmlElement<Msg, "thead"> =>
-  TableHeader(html).children(
+}: Readonly<{ html: Html.H<Msg>; youtube: boolean }>): HtmlElement<Msg, "thead"> => {
+  const song = TableHead(html).children(messages.text("song"));
+  const nico = numberHead(html, messages.text("nico"));
+  const gap = youtube && numberHead(html, messages.text("gap"));
+  return TableHeader(html).children(
     TableRow(html).children(
       numberHead(html, TEXT.rank),
-      TableHead(html).children(messages.text("song")),
-      numberHead(html, messages.text("nico")),
+      song,
+      nico,
       youtube && numberHead(html, TEXT.youtube),
-      youtube && numberHead(html, messages.text("gap")),
+      gap,
     ),
   );
+};

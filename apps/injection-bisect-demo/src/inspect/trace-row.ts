@@ -1,7 +1,7 @@
 import { verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
-import { Button, Indent, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement, IndentLevel } from "@masseater.dev/plover/ui";
+import { Button, Indent, Text, indentOf } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
@@ -11,14 +11,6 @@ import { millis, percent } from "#/inspection/index.ts";
 import type { Answer, Row } from "#/inspection/index.ts";
 
 import { ProbeBar } from "./probe-bar.ts";
-
-/** @hime5 injection-bisect-demo.trace-row.levels */
-const LEVELS: readonly IndentLevel[] = [0, 1, 2, 3, 4, 5, 6, 7];
-
-/** @hime5 injection-bisect-demo.trace-row.deepest */
-const DEEPEST: IndentLevel = 7;
-
-const levelOf = (depth: number): IndentLevel => LEVELS[Math.min(depth, DEEPEST)] ?? DEEPEST;
 
 const probabilityOf = (answer: Answer): LocalizedText => {
   if (answer.status === "answered") {
@@ -50,7 +42,7 @@ export const TraceRow = ({
   const blur = InspectMessage.LeftProbe();
   const cells = [
     Text(html.span, { quiet: true }).children(messages.text("probeId", { id: row.id })),
-    Indent(Text(html.span, { truncate: true }), levelOf(row.depth)).children(excerpt),
+    Indent(Text(html.span, { truncate: true }), indentOf(row.depth)).children(excerpt),
     ProbeBar({ html, row, total }),
     Text(html.span, { numeric: true, align: "end" }).children(probabilityOf(row.answer)),
     Text(html.span, { numeric: true, quiet: true, align: "end" }).children(millisOf(row.answer)),

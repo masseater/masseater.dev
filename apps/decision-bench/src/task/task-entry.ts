@@ -3,8 +3,7 @@ import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { tintOf, displayText } from "#/benchmark/index.ts";
-import type { ModelSeries } from "#/benchmark/index.ts";
-import type { TaskEntry, TaskInfo } from "#/benchmark/index.ts";
+import type { ModelSeries, TaskEntry, TaskInfo } from "#/benchmark/index.ts";
 import { messages } from "#/config/index.ts";
 import { sortingOf } from "#/page-shell/index.ts";
 import type { PageControls } from "#/page-shell/index.ts";

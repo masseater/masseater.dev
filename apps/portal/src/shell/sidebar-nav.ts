@@ -74,11 +74,13 @@ const TippedLink = ({
       RequestedOpen: () => ShellMessage.RequestedOpenTip({ label: item.key }),
       RequestedClose: () => ShellMessage.RequestedCloseTip({ label: item.key }),
     },
-    view: (tooltip) =>
-      html.div.children(
+    view: (tooltip) => {
+      const popup = tooltip.popup(html.div).children(item.label());
+      return html.div.children(
         tooltip.trigger(NavLink({ html, item, route: state.route })),
-        tooltip.positioner(html.div).children(tooltip.popup(html.div).children(item.label())),
-      ),
+        tooltip.positioner(html.div).children(popup),
+      );
+    },
   });
 
 const Group = ({
@@ -89,18 +91,16 @@ const Group = ({
   html: Html.H<ShellMessageValue>;
   group: NavGroup;
   link: (item: NavItem) => View.Content<ShellMessageValue>;
-}>): HtmlElement<ShellMessageValue, "div"> =>
-  Stack(html.div.key(group.key), { gap: "none" }).children(
-    SidebarGroupLabel(html.div).children(group.label()),
-    SidebarGroup(html.ul)
-      .attr("aria-label", group.label())
-      .children(
-        pipe(
-          group.items,
-          Arr.map((item) => html.li.key(item.key).children(link(item))),
-        ),
-      ),
+}>): HtmlElement<ShellMessageValue, "div"> => {
+  const items = pipe(
+    group.items,
+    Arr.map((item) => html.li.key(item.key).children(link(item))),
   );
+  return Stack(html.div.key(group.key), { gap: "none" }).children(
+    SidebarGroupLabel(html.div).children(group.label()),
+    SidebarGroup(html.ul).attr("aria-label", group.label()).children(items),
+  );
+};
 
 /** @hime5 portal.sidebar-nav.groups */
 const GROUPS: readonly NavGroup[] = [TOP_GROUP, ...NAV_GROUPS];

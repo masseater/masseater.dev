@@ -20,7 +20,7 @@ const input = <Msg>(
 ): VoidHtmlElement<Msg, "input"> =>
   Input(html, {
     props: { value: keyword ?? "" },
-    onUpdate: typed && (({ value }) => typed(value)),
+    onUpdate: typed && (({ value }): Msg => typed(value)),
   }).attrs({
     type: "search",
     name: NAME,

@@ -26,15 +26,14 @@ const HitItem = <Msg>({
 > => {
   const name = verbatim(hit.name);
   const artist = verbatim(hit.artist);
+  const label = Stack(html.span, { gap: "none" }).children(
+    html.span.children(name),
+    Text(html.span, { size: "xs", quiet: true }).children(artist),
+  );
   return html.li
     .key(String(hit.tile))
     .children(
-      Button(html, { variant: "ghost", wide: true, onPress: onChoose(hit.tile) }).children(
-        Stack(html.span, { gap: "none" }).children(
-          html.span.children(name),
-          Text(html.span, { size: "xs", quiet: true }).children(artist),
-        ),
-      ),
+      Button(html, { variant: "ghost", wide: true, onPress: onChoose(hit.tile) }).children(label),
     );
 };
 

@@ -22,12 +22,11 @@ const navLink = <Msg>({
 }>): HtmlElement<Msg, "li"> => {
   const path = AppRoute.print(target);
   const current = Option.liftPredicate(path, (shown) => shown === AppRoute.print(route));
+  const link = Link(html, { href: path, quiet: true });
+  const marked = current.pipe(Option.as("page" as const), Option.getOrUndefined);
   return html.li.key(path).children(
-    Text(Link(html, { href: path, quiet: true }), {
-      quiet: Option.isNone(current),
-      bold: Option.isSome(current),
-    })
-      .attr("aria-current", current.pipe(Option.as("page" as const), Option.getOrUndefined))
+    Text(link, { quiet: Option.isNone(current), bold: Option.isSome(current) })
+      .attr("aria-current", marked)
       .children(text),
   );
 };
@@ -43,12 +42,13 @@ export const TaskNav = <Msg>({
       navLink({ html, route, target: AppRoute.Task({ params: { task } }), text: verbatim(label) }),
     ),
   );
+  const overview = navLink({
+    html,
+    route,
+    target: AppRoute.Leaderboard(),
+    text: messages.text("overview"),
+  });
   return Text(html.nav, { size: "sm" })
     .attr("aria-label", messages.text("pages"))
-    .children(
-      List(html.ul, { inline: true, gap: "lg" }).children(
-        navLink({ html, route, target: AppRoute.Leaderboard(), text: messages.text("overview") }),
-        ...taskLinks,
-      ),
-    );
+    .children(List(html.ul, { inline: true, gap: "lg" }).children(overview, ...taskLinks));
 };

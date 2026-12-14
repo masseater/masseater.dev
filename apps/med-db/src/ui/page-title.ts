@@ -13,6 +13,10 @@ export const PageTitle = <Msg>(
   });
 
 /** @stability experimental */
+export const PageRows = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
+  Stack(html.div, { gap: "lg" });
+
+/** @stability experimental */
 export const PageSections = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
   Stack(html.div, { gap: "xl" });
 

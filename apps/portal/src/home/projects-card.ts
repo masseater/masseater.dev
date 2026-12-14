@@ -20,6 +20,7 @@ const ProjectLine = <Msg>({
   const route = AppRoute.Memos({ search: { project: project.project } });
   const latest = verbatim(dayOf(shownTime(project.updatedAt)));
   const meta = messages.text("projectMeta", { memos: project.memos, latest });
+  const link = Link(html, { href: AppRoute.print(route), tone: Tone.primary });
   return Text(
     Cluster(html.li.key(project.project), {
       gap: "sm",
@@ -31,9 +32,7 @@ const ProjectLine = <Msg>({
       size: "sm",
     },
   ).children(
-    Text(Link(html, { href: AppRoute.print(route), tone: Tone.primary }), { truncate: true })
-      .attr("translate", "no")
-      .children(verbatim(project.project)),
+    Text(link, { truncate: true }).attr("translate", "no").children(verbatim(project.project)),
     Text(html.span, { size: "xs", quiet: true, numeric: true }).children(meta),
   );
 };

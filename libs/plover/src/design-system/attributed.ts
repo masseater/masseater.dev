@@ -33,7 +33,7 @@ export type Justify = Exclude<Placement, "stretch" | "baseline">;
 export const trait = <Out>(
   element: Attributed<Out>,
   attributes: Readonly<Record<string, string | undefined>>,
-): Out => element.attrs(Rec.filter(attributes, Predicate.isNotUndefined));
+): Out => element.attrs(pipe(attributes, Rec.filter(Predicate.isNotUndefined)));
 
 /** @internal */
 export const styled = <Out>(

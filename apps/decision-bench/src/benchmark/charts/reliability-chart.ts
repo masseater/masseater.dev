@@ -6,7 +6,6 @@ import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
-import type { ModelSeries } from "#/benchmark/model-color.ts";
 import { ModelName } from "#/benchmark/model-name.ts";
 import {
   CARTESIAN_INSET,
@@ -84,7 +83,7 @@ const segmentsOf = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   places: readonly Place[];
-  tint: ModelSeries;
+  tint: Series["tint"];
   emphasis: Emphasis;
 }>): View.Children<Msg, never> =>
   pipe(
@@ -130,8 +129,7 @@ const seriesMarks = <Msg>({
           .on("pointerleave", controls.hover.onLeave)
           .children(
             html.circle.attr("r", HIT_RADIUS).attrs({ cx: "0", cy: "0", fill: "transparent" }),
-            SeriesMark(html.circle, { series: series.tint }).attrs({
-              r: RADIUS,
+            SeriesMark(html.circle, { series: series.tint }).attr("r", RADIUS).attrs({
               cx: "0",
               cy: "0",
               "fill-opacity": EMPHASIS[emphasis].opacity,
@@ -208,30 +206,27 @@ const legendOf = <Msg>({
   html: Html.H<Msg>;
   all: readonly Series[];
   controls: SeriesControls<Msg>;
-}>): HtmlElement<Msg, "ul"> =>
-  Text(List(html.ul, { inline: true, gap: "sm" }), { size: "xs" }).children(
-    pipe(
-      all,
-      Arr.map((series) => {
-        const shown = !Arr.contains(controls.hidden, series.model);
-        const label = verbatim(series.name);
-        return html.li.key(series.model).children(
-          Text(
-            Button(html, {
-              variant: variantOf(shown),
-              size: "sm",
-              onPress: controls.onToggle(series.model),
-            }),
-            { quiet: !shown },
-          )
-            .attr("aria-pressed", `${shown}`)
-            .on("pointerenter", controls.onFocus(series.model))
-            .on("pointerleave", controls.hover.onLeave)
-            .children(ModelName({ html, tint: series.tint, label })),
-        );
-      }),
-    ),
+}>): HtmlElement<Msg, "ul"> => {
+  const items = pipe(
+    all,
+    Arr.map((series) => {
+      const shown = !Arr.contains(controls.hidden, series.model);
+      const label = verbatim(series.name);
+      const button = Button(html, {
+        variant: variantOf(shown),
+        size: "sm",
+        onPress: controls.onToggle(series.model),
+      });
+      const toggle = Text(button, { quiet: !shown })
+        .attr("aria-pressed", `${shown}`)
+        .on("pointerenter", controls.onFocus(series.model))
+        .on("pointerleave", controls.hover.onLeave)
+        .children(ModelName({ html, tint: series.tint, label }));
+      return html.li.key(series.model).children(toggle);
+    }),
   );
+  return Text(List(html.ul, { inline: true, gap: "sm" }), { size: "xs" }).children(items);
+};
 
 /** @stability experimental */
 export const ReliabilityChart = <Msg>({

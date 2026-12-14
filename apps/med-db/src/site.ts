@@ -4,6 +4,9 @@ import { Option } from "effect";
 import { SEARCH_INDEX_ORIGIN, SITE_NAME, SITE_ORIGIN } from "#/config/index.ts";
 import { messages } from "#/messages.ts";
 
+/** @stability experimental */
+export { theme } from "./theme.ts";
+
 /**
  * @hime5 med-db.site.site
  * @stability experimental

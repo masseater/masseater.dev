@@ -1,13 +1,12 @@
 import type { LocalizedText } from "@masseater.dev/plover";
 import { settled } from "@masseater.dev/plover";
-import { Stack } from "@masseater.dev/plover/ui";
 import { Array as Arr, Number as Num, Option, Schema, pipe } from "effect";
 import { UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
 
 import { PickupCatalog, ReadHome, withPickup } from "#/read-catalog/index.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { messages, Titled } from "#/ui/index.ts";
+import { messages, PageSections, Titled } from "#/ui/index.ts";
 import { VideoList } from "#/video/index.ts";
 
 import { Hero } from "./hero.ts";
@@ -73,7 +72,7 @@ const HomePageNoDeps = Html.component({
       toggled: HomeMessage.ToggledDanmaku(),
     });
     const featured = VideoList(html, { videos, describe: partCount });
-    return Stack(html.div, { gap: "xl" }).children(
+    return PageSections(html).children(
       hero,
       RandomPickup(html, {
         drawn: settled(html.queries.pickup),

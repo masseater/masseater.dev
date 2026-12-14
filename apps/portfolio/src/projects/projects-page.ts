@@ -43,16 +43,16 @@ const ProjectMeta = <Msg>({
 const ProjectItem = <Msg>({
   html,
   project,
-}: Readonly<{ html: Html.H<Msg>; project: ListedProject }>): HtmlElement<Msg, "li"> =>
-  Split(html.li.key(project.href), { width: "md", gap: "lg" }).children(
-    Text(Link(html, { href: project.href, quiet: true }), { size: "xl", display: true }).children(
-      verbatim(project.name),
-    ),
-    Stack(html.div, { gap: "sm" }).children(
-      Text(html.p, { size: "sm", quiet: true }).children(verbatim(project.description)),
-      ProjectMeta({ html, project }),
-    ),
+}: Readonly<{ html: Html.H<Msg>; project: ListedProject }>): HtmlElement<Msg, "li"> => {
+  const link = Link(html, { href: project.href, quiet: true });
+  const description = Text(html.p, { size: "sm", quiet: true }).children(
+    verbatim(project.description),
   );
+  return Split(html.li.key(project.href), { width: "md", gap: "lg" }).children(
+    Text(link, { size: "xl", display: true }).children(verbatim(project.name)),
+    Stack(html.div, { gap: "sm" }).children(description, ProjectMeta({ html, project })),
+  );
+};
 
 const projectsView = <Msg>({
   html,

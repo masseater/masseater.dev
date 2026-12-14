@@ -36,7 +36,9 @@ export type Comment = Readonly<{ key: string; text: string; color: CommentTone }
 export type Lane = Readonly<{ key: string; comments: readonly Comment[] }>;
 
 const colorAt = (index: number): CommentTone =>
-  Option.getOrElse(Arr.get(COMMENT_COLORS, index % COMMENT_COLORS.length), () => COMMENT_COLORS[0]);
+  Option.getOrElse(Arr.get(COMMENT_COLORS, index % COMMENT_COLORS.length), () =>
+    Arr.headNonEmpty(COMMENT_COLORS),
+  );
 
 const laneComments = (songTitles: readonly string[], lane: number): readonly Comment[] =>
   pipe(

@@ -175,11 +175,12 @@ const BalanceDot = <Msg>({
   index: number;
   frame: Frame;
 }>): Html.SvgElement<Msg, never, SVGCircleElement, "circle"> =>
-  Series(html.circle.key(row.month), { series: "balance" }).attrs({
-    cx: String(frame.centerOf(index)),
-    cy: String(frame.y(row.balance)),
-    r: String(DOT),
-  });
+  Series(html.circle.key(row.month), { series: "balance" })
+    .attrs({
+      cx: String(frame.centerOf(index)),
+      cy: String(frame.y(row.balance)),
+    })
+    .attr("r", String(DOT));
 
 const pointsOf = (rows: readonly MonthTotalValue[], frame: Frame): string =>
   pipe(

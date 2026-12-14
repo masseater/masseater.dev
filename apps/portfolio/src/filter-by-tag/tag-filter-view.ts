@@ -42,29 +42,29 @@ export const TagFilter = <Msg>({
   activeTag: Option.Option<string>;
   counts: readonly TagCount[];
   hrefOf: (tag: Option.Option<string>) => string;
-}>): HtmlElement<Msg, "nav"> =>
-  GutterSide(html.nav)
+}>): HtmlElement<Msg, "nav"> => {
+  const all = TagLink({
+    html,
+    active: Option.isNone(activeTag),
+    label: messages.text("allTags"),
+    href: hrefOf(Option.none()),
+    key: ALL_KEY,
+  });
+  const tags = pipe(
+    counts,
+    Arr.map(({ tag, count }) =>
+      TagLink({
+        html,
+        active: Option.contains(activeTag, tag),
+        label: messages.text("tagCount", { tag, count }),
+        href: hrefOf(Option.some(tag)),
+        key: tag,
+      }),
+    ),
+  );
+  return GutterSide(html.nav)
     .attr("aria-label", messages.text("filterByTag"))
     .children(
-      Text(Rail(html.ul, { item: "fit" }), { caps: true, quiet: true }).children(
-        TagLink({
-          html,
-          active: Option.isNone(activeTag),
-          label: messages.text("allTags"),
-          href: hrefOf(Option.none()),
-          key: ALL_KEY,
-        }),
-        ...pipe(
-          counts,
-          Arr.map(({ tag, count }) =>
-            TagLink({
-              html,
-              active: Option.contains(activeTag, tag),
-              label: messages.text("tagCount", { tag, count }),
-              href: hrefOf(Option.some(tag)),
-              key: tag,
-            }),
-          ),
-        ),
-      ),
+      Text(Rail(html.ul, { item: "fit" }), { caps: true, quiet: true }).children(all, ...tags),
     );
+};

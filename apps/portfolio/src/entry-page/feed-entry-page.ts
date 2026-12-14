@@ -21,25 +21,23 @@ export const FeedEntryPage = <Msg>({
   "article"
 > => {
   const { title } = categoryMeta[entry.category];
+  const bar = Cluster(Surface(html.div, { padding: "sm" }), { justify: "between", gap: "md" });
+  const header = Text(bar, { size: "xs", caps: true }).children(
+    html.span.children(messages.text("feedHeader", { title })),
+    html.time.attr("datetime", entry.date).children(entry.date),
+  );
+  const back = Link(html, { href: sectionPath(entry.category), quiet: true }).children(
+    messages.text("backTo", { title }),
+  );
+  const footer = Text(Cluster(html.footer, { justify: "between", gap: "md" }), {
+    size: "xs",
+    quiet: true,
+    caps: true,
+  }).children(back, star);
   return Page(html.article, { width: "sm", gap: "xl" }).children(
-    Text(Cluster(Surface(html.div, { padding: "sm" }), { justify: "between", gap: "md" }), {
-      size: "xs",
-      caps: true,
-    }).children(
-      html.span.children(messages.text("feedHeader", { title })),
-      html.time.attr("datetime", entry.date).children(entry.date),
-    ),
+    header,
     Heading(html, { level: 1, size: "xl" }).children(verbatim(entry.title)),
     EntryProse({ html, entry }),
-    Text(Cluster(html.footer, { justify: "between", gap: "md" }), {
-      size: "xs",
-      quiet: true,
-      caps: true,
-    }).children(
-      Link(html, { href: sectionPath(entry.category), quiet: true }).children(
-        messages.text("backTo", { title }),
-      ),
-      star,
-    ),
+    footer,
   );
 };

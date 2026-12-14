@@ -4,17 +4,20 @@ import type { HtmlElement, PlotInset } from "@masseater.dev/plover/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
-/** @hime5 decision-bench.plot-frame.inset */
+/**
+ * @hime5 decision-bench.plot-frame.inset
+ * @stability experimental
+ */
 export type Inset = PlotInset;
 
 /** @hime5 decision-bench.plot-frame.plot-size */
 export type PlotSize = Readonly<{ kind: "video" } | { kind: "rows"; height: number }>;
 
-const heightOf = (size: PlotSize): number | undefined => {
+const heightOf = (size: PlotSize): Readonly<{ height?: number }> => {
   if (size.kind === "video") {
-    return undefined;
+    return {};
   }
-  return size.height;
+  return { height: size.height };
 };
 
 /** @stability experimental */
@@ -33,7 +36,7 @@ export const PlotFrame = <Msg>({
   marks: View.Children<Msg, never>;
   overlay: View.Children<Msg, never>;
 }>): HtmlElement<Msg, "div"> =>
-  Plot(html.div, { height: heightOf(size) }).children(
+  Plot(html.div, heightOf(size)).children(
     Text(PlotArea(html.svg, { inset }), { quiet: true })
       .attrs({ role: "img", "aria-label": label })
       .children(...marks),

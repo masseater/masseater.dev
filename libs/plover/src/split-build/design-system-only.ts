@@ -1,4 +1,3 @@
-import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import {
   Array as Arr,
   Effect,
@@ -16,6 +15,7 @@ import type { ESTree } from "vite/rolldown/utils";
 
 import { SOURCE } from "./app-files.ts";
 import { BuildError } from "./build-error.ts";
+import { run } from "./load-sources.ts";
 import { sourceGate } from "./source-gate.ts";
 import type { Finding, Gate } from "./source-gate.ts";
 
@@ -81,10 +81,12 @@ const isBlocked = (source: string): boolean =>
 /** @hime5 plover.design-system-only.sheet-extensions */
 const SHEETS: ReadonlySet<string> = new Set([".css", ".scss", ".sass", ".less", ".styl"]);
 
+const pathOf = (source: string): string => pipe(source, Str.split("?"), Arr.headNonEmpty);
+
 const isSheet = (source: string): boolean =>
   pipe(
     Arr.fromIterable(SHEETS),
-    Arr.some((extension) => Str.endsWith(extension)(Str.split("?")(source)[0] ?? source)),
+    Arr.some((extension) => Str.endsWith(extension)(pathOf(source))),
   );
 
 /** @hime5 plover.design-system-only.style-sheet-invariant */
@@ -315,12 +317,12 @@ export const designFindings = (program: ESTree.Program): readonly Finding[] => {
       ...pipe(
         source,
         Option.toArray,
-        Arr.flatMap((imported): readonly Finding[] => {
-          if (isBlocked(imported)) {
-            return [importFinding(at, imported)];
+        Arr.flatMap((specifier): readonly Finding[] => {
+          if (isBlocked(specifier)) {
+            return [importFinding(at, specifier)];
           }
-          if (isSheet(imported)) {
-            return [sheetFinding(at, imported)];
+          if (isSheet(specifier)) {
+            return [sheetFinding(at, specifier)];
           }
           return [];
         }),
@@ -353,13 +355,15 @@ export const designFindings = (program: ESTree.Program): readonly Finding[] => {
 /** @hime5 plover.design-system-only.package-file */
 const PACKAGE_FILE = "package.json";
 
-const decodeWidget = Schema.decodeUnknownEffect(
-  Schema.fromJsonString(
-    Schema.Struct({
-      plover: Schema.optional(Schema.Struct({ widget: Schema.optional(Schema.Boolean) })),
-    }),
-  ),
+/** @hime5 plover.design-system-only.plover-field */
+const PloverField = Schema.Struct({ widget: Schema.optional(Schema.Boolean) });
+
+/** @hime5 plover.design-system-only.widget-manifest */
+const WidgetManifest = Schema.fromJsonString(
+  Schema.Struct({ plover: Schema.optional(PloverField) }),
 );
+
+const decodeWidget = Schema.decodeUnknownEffect(WidgetManifest);
 
 const packageOf = (
   directory: string,
@@ -382,7 +386,7 @@ const packageOf = (
 export const paintsItself = (
   file: string,
 ): Effect.Effect<boolean, never, FileSystem.FileSystem | Path.Path> =>
-  Effect.gen(function* widget() {
+  Effect.gen(function* declared() {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const manifest = yield* packageOf(path.dirname(file));
@@ -391,7 +395,12 @@ export const paintsItself = (
       onSome: (found) =>
         fs.readFileString(found).pipe(
           Effect.flatMap(decodeWidget),
-          Effect.map(({ plover }) => plover?.widget === true),
+          Effect.map(({ plover }) =>
+            pipe(
+              Option.fromUndefinedOr(plover),
+              Option.exists(({ widget }) => widget === true),
+            ),
+          ),
           Effect.orElseSucceed(() => false),
         ),
     });
@@ -408,7 +417,6 @@ export const designGate: Gate = {
   allowed: (file) =>
     paintsItself(file).pipe(
       Effect.map((widget): ReadonlySet<string> => new Set(Arr.filter([STYLE_SHEET], () => widget))),
-      Effect.provide(nodeServices),
     ),
 };
 
@@ -440,7 +448,7 @@ export const designSystemOnly = (
   {
     name: "plover:design-system-only-sheets",
     buildStart(): Promise<void> {
-      return Effect.runPromise(
+      return run(
         sheets(this.environment.config.root).pipe(
           Effect.filterOrFail(Arr.isReadonlyArrayEmpty, (found) =>
             BuildError.make({
@@ -449,7 +457,6 @@ export const designSystemOnly = (
           ),
           Effect.catchTag("BuildError", ({ message }) => Effect.sync(() => this.error(message))),
           Effect.asVoid,
-          Effect.provide(nodeServices),
         ),
       );
     },

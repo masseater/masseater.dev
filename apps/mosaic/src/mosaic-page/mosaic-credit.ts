@@ -1,10 +1,13 @@
-import { Cluster, Link, Overlay, Text } from "@masseater.dev/plover/ui";
+import { verbatim } from "@masseater.dev/plover";
+import { Cluster, Fullscreen, Heading, Link, Overlay, Text } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option } from "effect";
+import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute, SOURCE_URL } from "#/config/index.ts";
 import { messages } from "#/messages.ts";
+import { mosaicTitle } from "#/mosaic/index.ts";
 
 const creditsOf = <Msg>({
   html,
@@ -21,23 +24,34 @@ const creditsOf = <Msg>({
       }).children(messages.text("credits")),
   });
 
-/** @stability experimental */
-export const MosaicCredit = <Msg>({
+const MosaicCredit = <Msg>({
   html,
   slug,
   seed,
 }: Readonly<{ html: Html.H<Msg>; slug: string; seed: Option.Option<number> }>): HtmlElement<
   Msg,
   "footer"
-> =>
-  Text(Overlay(Cluster(html.footer, { justify: "center", gap: "md" }), { at: "bottom" }), {
-    size: "xs",
-    quiet: true,
-    align: "center",
-  }).children(
+> => {
+  const frame = Overlay(Cluster(html.footer, { justify: "center", gap: "md" }), { at: "bottom" });
+  const source = Link(html, { href: SOURCE_URL, external: true }).children(messages.text("source"));
+  return Text(frame, { size: "xs", quiet: true, align: "center" }).children(
     html.span.children(messages.text("thumbnailRights")),
-    Cluster(html.span, { gap: "md" }).children(
-      creditsOf({ html, slug, seed }),
-      Link(html, { href: SOURCE_URL, external: true }).children(messages.text("source")),
-    ),
+    Cluster(html.span, { gap: "md" }).children(creditsOf({ html, slug, seed }), source),
   );
+};
+
+/** @stability experimental */
+export const MosaicScreen = <Msg>({
+  html,
+  slug,
+  seed,
+  body,
+}: Readonly<{
+  html: Html.H<Msg>;
+  slug: string;
+  seed: Option.Option<number>;
+  body: View.Children<Msg, never>;
+}>): HtmlElement<Msg, "main"> => {
+  const heading = Heading(html, { level: 1, hidden: true }).children(verbatim(mosaicTitle(slug)));
+  return Fullscreen(html.main).children(heading, ...body, MosaicCredit({ html, slug, seed }));
+};

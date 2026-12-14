@@ -16,13 +16,12 @@ const SessionRow = <Msg>({
   session,
 }: Readonly<{ html: Html.H<Msg>; session: SessionValue }>): HtmlElement<Msg, "li"> => {
   const route = AppRoute.Conversation({ params: { session: session.sessionId }, search: {} });
+  const link = Link(html, { href: AppRoute.print(route), tone: Tone.primary });
   return Row({
     html,
     lead: verbatim(jstMinute(session.lastAt)),
     children: [
-      Text(Link(html, { href: AppRoute.print(route), tone: Tone.primary }), {
-        bold: true,
-      }).children(placeOf(session)),
+      Text(link, { bold: true }).children(placeOf(session)),
       Text(html.p, { size: "xs", quiet: true, mono: true }).children(verbatim(session.cwd)),
       TagList({ html, tags: [session.source, sizeOf(session)] }),
     ],

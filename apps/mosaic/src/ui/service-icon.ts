@@ -23,7 +23,10 @@ export const BrandIcon = <Msg>({
   fill: string;
   size?: IconSize | undefined;
 }>): SvgIconElement<Msg> =>
-  Icon(html, { node: [["path", { d: path, fill, stroke: "none" }]], size });
+  Icon(html, {
+    node: [["path", { ...Record.singleton("d", path), fill, stroke: "none" }]],
+    size,
+  });
 
 /** @stability experimental */
 export const ServiceIcon = <Msg>({

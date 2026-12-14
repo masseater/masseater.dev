@@ -86,6 +86,7 @@ const NodeMark = <Msg>({
 > => {
   const tone = toneOf(placed.node);
   const x = labelX(placed);
+  const share = verbatim(shareOf({ value: placed.amount, whole }));
   return html.g.key(placed.node.id).children(
     Series(html.rect, { series: fillOf(tone) }).attrs({
       x: String(placed.x),
@@ -103,7 +104,7 @@ const NodeMark = <Msg>({
         y: String(placed.y - SHARE_GAP),
         "text-anchor": "middle",
       })
-      .children(verbatim(shareOf({ value: placed.amount, whole }))),
+      .children(share),
     PlotLabel(html.svgText, { halo: true })
       .attrs({
         x: String(x),
@@ -157,17 +158,16 @@ const FlowTabs = <Msg>({
   html: Html.H<Msg>;
   search: MoneySearchValue;
   summary: boolean;
-}>): HtmlElement<Msg, "nav"> =>
-  Cluster(html.nav, { gap: "xs" })
+}>): HtmlElement<Msg, "nav"> => {
+  const detail = MoneyLink({ html, search: Struct.omit(search, FLOW), current: !summary });
+  const whole = MoneyLink({ html, search: { ...search, flow: "summary" }, current: summary });
+  return Cluster(html.nav, { gap: "xs" })
     .attr("aria-label", messages.text("flowCardTabs"))
     .children(
-      Badge(MoneyLink({ html, search: Struct.omit(search, FLOW), current: !summary }), {
-        outline: true,
-      }).children(messages.text("flowCardDetail")),
-      Badge(MoneyLink({ html, search: { ...search, flow: "summary" }, current: summary }), {
-        outline: true,
-      }).children(messages.text("flowCardSummary")),
+      Badge(detail, { outline: true }).children(messages.text("flowCardDetail")),
+      Badge(whole, { outline: true }).children(messages.text("flowCardSummary")),
     );
+};
 
 const shownFlow = (flow: MoneyFlowValue, summary: boolean): MoneyFlowValue => {
   if (summary) {

@@ -1,4 +1,4 @@
-import { Array as Arr, Option, Predicate, Record as Rec, pipe } from "effect";
+import { Array as Arr, Number as Num, Option, Predicate, Record as Rec, pipe } from "effect";
 
 import type { Size } from "#/design-system/index.ts";
 import { PAIRED_TOKENS, cssOf, hexOf } from "#/theme/index.ts";
@@ -171,7 +171,7 @@ const shapeVariables = (theme: Theme): readonly string[] => [
   `--ds-heading-weight: ${WEIGHTS[theme.headingWeight]};`,
   ...pipe(
     theme.backdrop,
-    Arr.map((color, index) => `--ds-backdrop-${String(index + 1)}: ${hexOf(color)};`),
+    Arr.map((color, index) => `--ds-backdrop-${String(Num.increment(index))}: ${hexOf(color)};`),
   ),
 ];
 

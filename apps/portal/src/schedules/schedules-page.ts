@@ -44,14 +44,14 @@ const Subline = <Msg>(html: Html.H<Msg>, text: LocalizedText): HtmlElement<Msg, 
 const RunSummary = <Msg>({
   html,
   run,
-}: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): HtmlElement<Msg, "div"> =>
-  Cluster(html.div, { gap: "sm", align: "baseline" }).children(
+}: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): HtmlElement<Msg, "div"> => {
+  const created = verbatim(minuteOf(run.createdAt));
+  return Cluster(html.div, { gap: "sm", align: "baseline" }).children(
     RunState({ html, run }),
-    Text(html.span, { size: "xs", quiet: true, numeric: true }).children(
-      verbatim(minuteOf(run.createdAt)),
-    ),
+    Text(html.span, { size: "xs", quiet: true, numeric: true }).children(created),
     ThreadLink({ html, run }),
   );
+};
 
 const LastRun = <Msg>({
   html,
@@ -75,10 +75,9 @@ const NameCell = <Msg>({
     Option.map((name) => Subline(html, verbatim(name))),
     Option.getOrNull,
   );
+  const link = Link(html, { href: AppRoute.print(route), quiet: true });
   return TableCell(html).children(
-    Text(Link(html, { href: AppRoute.print(route), quiet: true }), { bold: true }).children(
-      verbatim(schedule.name),
-    ),
+    Text(link, { bold: true }).children(verbatim(schedule.name)),
     project,
   );
 };

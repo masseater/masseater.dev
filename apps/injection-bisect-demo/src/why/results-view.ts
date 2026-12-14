@@ -19,14 +19,11 @@ import { rows } from "#/why/results.ts";
 /** @hime5 injection-bisect-demo.results.heading-id */
 const HEADING_ID = "why-results";
 
-const head = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "thead"> =>
-  TableHeader(html).children(
-    TableRow(html).children(
-      TableCell(html),
-      TableHead(html).children(messages.text("whyOurs", { product: TITLE })),
-      TableHead(html).children(messages.text("whyDirect")),
-    ),
-  );
+const head = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "thead"> => {
+  const ours = TableHead(html).children(messages.text("whyOurs", { product: TITLE }));
+  const direct = TableHead(html).children(messages.text("whyDirect"));
+  return TableHeader(html).children(TableRow(html).children(TableCell(html), ours, direct));
+};
 
 const body = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "tbody"> =>
   TableBody(html).children(

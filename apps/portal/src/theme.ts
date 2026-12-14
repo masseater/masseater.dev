@@ -1,40 +1,40 @@
-import { defineTheme, oklch } from "@masseater.dev/plover/theme";
+import { defineTheme } from "@masseater.dev/plover/theme";
 
 /** @hime5 portal.theme.gray */
 const GRAY = {
-  paper: oklch(0.982, 0.004, 286),
-  white: oklch(1, 0, 0),
-  ink: oklch(0.22, 0.004, 286),
-  soft: oklch(0.962, 0.005, 286),
-  subtle: oklch(0.49, 0.004, 286),
-  line: oklch(0.86, 0.003, 286),
-  input: oklch(0.52, 0.003, 286),
-  total: oklch(0.36, 0.003, 286),
-  totalSoft: oklch(0.95, 0.002, 286),
-  mark: oklch(0.64, 0.003, 286),
+  paper: { lightness: 0.982, chroma: 0.004, hue: 286 },
+  white: { lightness: 1, chroma: 0, hue: 0 },
+  ink: { lightness: 0.22, chroma: 0.004, hue: 286 },
+  soft: { lightness: 0.962, chroma: 0.005, hue: 286 },
+  subtle: { lightness: 0.49, chroma: 0.004, hue: 286 },
+  line: { lightness: 0.86, chroma: 0.003, hue: 286 },
+  input: { lightness: 0.52, chroma: 0.003, hue: 286 },
+  total: { lightness: 0.36, chroma: 0.003, hue: 286 },
+  totalSoft: { lightness: 0.95, chroma: 0.002, hue: 286 },
+  mark: { lightness: 0.64, chroma: 0.003, hue: 286 },
 } as const;
 
 /** @hime5 portal.theme.key */
 const KEY = {
-  strong: oklch(0.32, 0.19, 266),
-  soft: oklch(0.955, 0.025, 266),
-  focus: oklch(0.58, 0.19, 252),
+  strong: { lightness: 0.32, chroma: 0.19, hue: 266 },
+  soft: { lightness: 0.955, chroma: 0.025, hue: 266 },
+  focus: { lightness: 0.58, chroma: 0.19, hue: 252 },
 } as const;
 
 /** @hime5 portal.theme.signal */
 const SIGNAL = {
-  green: oklch(0.52, 0.14, 150),
-  greenStrong: oklch(0.42, 0.12, 150),
-  greenSoft: oklch(0.96, 0.03, 150),
-  greenMid: oklch(0.63, 0.1, 150),
-  greenDeep: oklch(0.5, 0.12, 150),
-  red: oklch(0.55, 0.2, 27),
-  redStrong: oklch(0.44, 0.17, 27),
-  redSoft: oklch(0.96, 0.025, 27),
-  redMid: oklch(0.66, 0.1, 27),
-  redDeep: oklch(0.53, 0.15, 27),
-  orange: oklch(0.55, 0.15, 55),
-  sky: oklch(0.64, 0.09, 235),
+  green: { lightness: 0.52, chroma: 0.14, hue: 150 },
+  greenStrong: { lightness: 0.42, chroma: 0.12, hue: 150 },
+  greenSoft: { lightness: 0.96, chroma: 0.03, hue: 150 },
+  greenMid: { lightness: 0.63, chroma: 0.1, hue: 150 },
+  greenDeep: { lightness: 0.5, chroma: 0.12, hue: 150 },
+  red: { lightness: 0.55, chroma: 0.2, hue: 27 },
+  redStrong: { lightness: 0.44, chroma: 0.17, hue: 27 },
+  redSoft: { lightness: 0.96, chroma: 0.025, hue: 27 },
+  redMid: { lightness: 0.66, chroma: 0.1, hue: 27 },
+  redDeep: { lightness: 0.53, chroma: 0.15, hue: 27 },
+  orange: { lightness: 0.55, chroma: 0.15, hue: 55 },
+  sky: { lightness: 0.64, chroma: 0.09, hue: 235 },
 } as const;
 
 /**

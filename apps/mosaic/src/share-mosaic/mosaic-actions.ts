@@ -15,23 +15,23 @@ export const MosaicActions = <Msg>({
   seed,
 }: Readonly<{ html: Html.H<Msg>; slug: string; seed: number }>): HtmlElement<Msg, "div"> => {
   const text = shareText({ slug, seed });
+  const shares = pipe(
+    SHARE_TARGETS,
+    Array.map((target) => {
+      const icon = BrandIcon({ html, path: target.path, fill: "currentColor" });
+      return ButtonLink(html, { href: target.href(text), variant: "outline", size: "icon" })
+        .key(target.name)
+        .attrs({
+          target: "_blank",
+          rel: "noreferrer",
+          "aria-label": messages.text("shareOn", { service: target.name }),
+        })
+        .children(icon);
+    }),
+  );
+  const again = AppRoute.print(AppRoute.Mosaic({ params: { slug }, search: {} }));
   return Cluster(html.div, { gap: "sm", nowrap: true }).children(
-    pipe(
-      SHARE_TARGETS,
-      Array.map((target) =>
-        ButtonLink(html, { href: target.href(text), variant: "outline", size: "icon" })
-          .key(target.name)
-          .attrs({
-            target: "_blank",
-            rel: "noreferrer",
-            "aria-label": messages.text("shareOn", { service: target.name }),
-          })
-          .children(BrandIcon({ html, path: target.path, fill: "currentColor" })),
-      ),
-    ),
-    ButtonLink(html, {
-      href: AppRoute.print(AppRoute.Mosaic({ params: { slug }, search: {} })),
-      variant: "outline",
-    }).children(messages.text("regenerate")),
+    shares,
+    ButtonLink(html, { href: again, variant: "outline" }).children(messages.text("regenerate")),
   );
 };

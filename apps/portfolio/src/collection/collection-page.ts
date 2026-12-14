@@ -49,10 +49,11 @@ const FeedView = <Msg>({
 }>): HtmlElement<Msg, "div"> => {
   const title = verbatim(categoryMeta[category].title);
   const lede = messages.text("feedLede");
+  const note = Surface(html.p, { tone: Tone.muted, padding: "sm" });
   return Page(html.div, { width: "sm", gap: "xl" }).children(
     Stack(html.header, { gap: "md" }).children(
       Heading(html, { level: 1, size: "xl" }).children(title),
-      Text(Surface(html.p, { tone: Tone.muted, padding: "sm" }), { size: "sm" }).children(lede),
+      Text(note, { size: "sm" }).children(lede),
     ),
     EntryFeed({ html, entries }),
   );

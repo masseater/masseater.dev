@@ -26,29 +26,23 @@ export const Speech: Component<SpeechProps> =
   ({ speaker, children }) =>
   (html) => {
     const { name, avatar, side } = speakers[speaker];
+    const face = Image(html, {
+      src: avatar,
+      alt: verbatim(""),
+      round: true,
+      width: AVATAR_SIZE,
+      height: AVATAR_SIZE,
+    });
+    const caption = Stack(html.figcaption, { gap: "xs", align: "center" });
+    const bubble = Surface(html.div, { tone: BUBBLE_TONE[side], padding: "md" }).children(
+      ...drawChildren(html)(children),
+    );
     return [
       Cluster(html.figure, {
         gap: "sm",
         align: "start",
         nowrap: true,
         reverse: side === "end",
-      }).children(
-        Text(Stack(html.figcaption, { gap: "xs", align: "center" }), {
-          size: "xs",
-          quiet: true,
-        }).children(
-          Image(html, {
-            src: avatar,
-            alt: verbatim(""),
-            round: true,
-            width: AVATAR_SIZE,
-            height: AVATAR_SIZE,
-          }),
-          name,
-        ),
-        Surface(html.div, { tone: BUBBLE_TONE[side], padding: "md" }).children(
-          ...drawChildren(html)(children),
-        ),
-      ),
+      }).children(Text(caption, { size: "xs", quiet: true }).children(face, name), bubble),
     ];
   };

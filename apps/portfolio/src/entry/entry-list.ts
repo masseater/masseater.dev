@@ -60,12 +60,9 @@ const EntryListItem = <Msg>({
     EntryMeta({ html, entry }),
     marks,
   );
+  const link = Link(html, { href: entryPath(entry), quiet: true });
   return Stack(html.li.key(entryPath(entry)), { padding: "md" }).children(
-    Stack(Link(html, { href: entryPath(entry), quiet: true }), { gap: "md" }).children(
-      title,
-      description,
-      footer,
-    ),
+    Stack(link, { gap: "md" }).children(title, description, footer),
   );
 };
 

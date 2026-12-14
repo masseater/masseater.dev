@@ -26,46 +26,44 @@ const TechniqueItem = <Msg>({
 const TechniqueGroup = <Msg>({
   html,
   group,
-}: Readonly<{ html: Html.H<Msg>; group: Group }>): HtmlElement<Msg, "div"> =>
-  Stack(html.div.key(group.name), { gap: "sm" }).children(
-    Text<HeadingElement<Msg>>(Heading(html, { level: 3, size: "xs" }), { quiet: true }).children(
-      verbatim(group.name),
-    ),
-    Cluster(html.ul, { gap: "md" }).children(
-      pipe(
-        group.techniques,
-        Arr.map((technique) => TechniqueItem({ html, technique })),
-      ),
-    ),
+}: Readonly<{ html: Html.H<Msg>; group: Group }>): HtmlElement<Msg, "div"> => {
+  const heading = Heading(html, { level: 3, size: "xs" });
+  const items = pipe(
+    group.techniques,
+    Arr.map((technique) => TechniqueItem({ html, technique })),
   );
+  return Stack(html.div.key(group.name), { gap: "sm" }).children(
+    Text<HeadingElement<Msg>>(heading, { quiet: true }).children(verbatim(group.name)),
+    Cluster(html.ul, { gap: "md" }).children(items),
+  );
+};
 
 const ArticleSection = <Msg>({
   html,
   article,
-}: Readonly<{ html: Html.H<Msg>; article: Article }>): HtmlElement<Msg, "section"> =>
-  Section(html.section.key(article), { gap: "lg" }).children(
-    Heading(html, { level: 2, size: "lg" }).children(
-      Link(html, { href: blogPath(article), quiet: true }).children(
-        verbatim(articleTitles[article]),
-      ),
-    ),
+}: Readonly<{ html: Html.H<Msg>; article: Article }>): HtmlElement<Msg, "section"> => {
+  const link = Link(html, { href: blogPath(article), quiet: true }).children(
+    verbatim(articleTitles[article]),
+  );
+  return Section(html.section.key(article), { gap: "lg" }).children(
+    Heading(html, { level: 2, size: "lg" }).children(link),
     ...pipe(
       groupsOf(article),
       Arr.map((group) => TechniqueGroup({ html, group })),
     ),
   );
+};
 
-const seikinIndexView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
-  Page(html.div, { width: "lg", gap: "xl" }).children(
-    Stack(html.header, { gap: "md" }).children(
-      Heading(html, { level: 1, size: "xl" }).children(messages.text("collectionTitle")),
-      DanceCredit(html),
-    ),
+const seikinIndexView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> => {
+  const title = Heading(html, { level: 1, size: "xl" }).children(messages.text("collectionTitle"));
+  return Page(html.div, { width: "lg", gap: "xl" }).children(
+    Stack(html.header, { gap: "md" }).children(title, DanceCredit(html)),
     ...pipe(
       articles,
       Arr.map((article) => ArticleSection({ html, article })),
     ),
   );
+};
 
 /** @stability experimental */
 export const SeikinIndexPage = Html.component({

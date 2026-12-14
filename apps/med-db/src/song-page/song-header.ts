@@ -14,14 +14,15 @@ const counter = <Msg>(
   { label, value }: Readonly<{ label: LocalizedText; value: number }>,
 ): HtmlElement<Msg, "span"> => {
   const unit = Text(html.span, { size: "sm" }).children(messages.text("unit"));
+  const amount = Text(html.span, {
+    display: true,
+    tone: Tone.primary,
+    size: "xl",
+    numeric: true,
+  }).children(formatNumber(value));
   return Surface(html.span, { padding: "sm", gap: "xs" }).children(
     Text(html.span, { quiet: true, size: "xs", bold: true }).children(label),
-    Cluster(html.span, { gap: "xs", align: "baseline" }).children(
-      Text(html.span, { display: true, tone: Tone.primary, size: "xl", numeric: true }).children(
-        formatNumber(value),
-      ),
-      unit,
-    ),
+    Cluster(html.span, { gap: "xs", align: "baseline" }).children(amount, unit),
   );
 };
 

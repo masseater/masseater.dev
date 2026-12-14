@@ -57,14 +57,13 @@ export const Breadcrumb = <Msg>({
 }: Readonly<{ html: Html.H<Msg>; route: AppRouteValue }>): HtmlElement<Msg, "nav"> => {
   const crumbs = crumbsOf(route);
   const last = Arr.last(crumbs);
-  return html.nav.attr("aria-label", messages.text("breadcrumb")).children(
-    Text(Cluster(html.ol, { gap: "xs", nowrap: true }), { size: "sm" }).children(
-      pipe(
-        crumbs,
-        Arr.map((crumb, index) =>
-          CrumbItem({ html, crumb, first: index === FIRST, last: Option.contains(last, crumb) }),
-        ),
-      ),
+  const items = pipe(
+    crumbs,
+    Arr.map((crumb, index) =>
+      CrumbItem({ html, crumb, first: index === FIRST, last: Option.contains(last, crumb) }),
     ),
   );
+  return html.nav
+    .attr("aria-label", messages.text("breadcrumb"))
+    .children(Text(Cluster(html.ol, { gap: "xs", nowrap: true }), { size: "sm" }).children(items));
 };

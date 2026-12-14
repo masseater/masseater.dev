@@ -50,17 +50,15 @@ const LinkList = <Msg>({
       ),
     );
 
-const Destinations = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "nav"> =>
-  SceneFallback(html.nav)
-    .attr("aria-label", messages.text("homeNav"))
-    .children(
-      Stack(html.div, { gap: "lg" }).children(
-        Heading(html, { level: 1, size: "lg" }).children(verbatim(lead.name)),
-        Text(html.p).children(verbatim(lead.description)),
-        LinkList({ html, label: messages.text("sections"), destinations: facilities }),
-        LinkList({ html, label: messages.text("projectsLabel"), destinations: units }),
-      ),
-    );
+const Destinations = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "nav"> => {
+  const content = Stack(html.div, { gap: "lg" }).children(
+    Heading(html, { level: 1, size: "lg" }).children(verbatim(lead.name)),
+    Text(html.p).children(verbatim(lead.description)),
+    LinkList({ html, label: messages.text("sections"), destinations: facilities }),
+    LinkList({ html, label: messages.text("projectsLabel"), destinations: units }),
+  );
+  return SceneFallback(html.nav).attr("aria-label", messages.text("homeNav")).children(content);
+};
 
 const homeView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
   Scene(html.main).children(

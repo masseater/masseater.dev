@@ -1,4 +1,4 @@
-import { Option, pipe } from "effect";
+import { Option, Predicate, pipe } from "effect";
 
 import type { RegisteredTone } from "#/model/index.ts";
 
@@ -32,7 +32,7 @@ export const Plot = <Out>(
   options: Readonly<{ height?: number | undefined }> = {},
 ): Out =>
   styled(element, "plot", {
-    "data-fixed": flagged(Option.isSome(Option.fromUndefinedOr(options.height))),
+    "data-fixed": flagged(Predicate.isNotUndefined(options.height)),
     style: heightStyle(options.height),
   });
 

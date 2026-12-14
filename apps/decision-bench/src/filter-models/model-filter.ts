@@ -50,18 +50,15 @@ export const ModelFilter = <Msg>({
   controls,
 }: Readonly<{ html: Html.H<Msg>; controls: FilterControls<Msg> }>): HtmlElement<Msg, "search"> => {
   const placeholder = messages.text("filterPlaceholder");
+  const input = Input(html, {
+    props: { value: controls.query },
+    onUpdate: ({ value }) => controls.onQuery(value),
+  }).attrs({ type: "search", "aria-label": placeholder, placeholder });
+  const field = Text(Cluster(html.div, { gap: "xs", nowrap: true }), { quiet: true }).children(
+    Icon(html, { node: Search }),
+    input,
+  );
   return Sticky(Surface(html.search, { padding: "sm" }), { offset: "none" })
     .attr("aria-label", messages.text("modelFilter"))
-    .children(
-      Cluster(html.div, { gap: "md" }).children(
-        Text(Cluster(html.div, { gap: "xs", nowrap: true }), { quiet: true }).children(
-          Icon(html, { node: Search }),
-          Input(html, {
-            props: { value: controls.query },
-            onUpdate: ({ value }) => controls.onQuery(value),
-          }).attrs({ type: "search", "aria-label": placeholder, placeholder }),
-        ),
-        scopeToggle({ html, controls }),
-      ),
-    );
+    .children(Cluster(html.div, { gap: "md" }).children(field, scopeToggle({ html, controls })));
 };

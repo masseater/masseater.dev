@@ -1,15 +1,13 @@
 import { settled } from "@masseater.dev/plover";
-import { Split } from "@masseater.dev/plover/ui";
 import { Option, Schema } from "effect";
 import { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/routes/index.ts";
 import { Loaded } from "#/ui/index.ts";
-import { ReadProfile, markdownOf, scopesOf, sectionsOf } from "#/watashi/index.ts";
+import { ReadProfile, markdownOf, sectionsOf } from "#/watashi/index.ts";
 
 import { CopyProfile, WaitBeforeClear } from "./copy-profile.ts";
-import { ProfileAside } from "./profile-aside.ts";
-import { ProfileDocument } from "./profile-document.ts";
+import { ProfileLayout } from "./profile-layout.ts";
 import { ProfileMessage } from "./profile-message.ts";
 
 /** @hime5 portal.profile-page.cleared */
@@ -56,19 +54,7 @@ export const ProfilePage = Html.component({
     return Loaded({
       html,
       result: html.queries.profile,
-      onSuccess: (profile) => {
-        const sections = sectionsOf(search)(profile);
-        return Split(html.div, { gap: "lg", side: "end", width: "sm" }).children(
-          ProfileDocument({ html, sections, search, notice: model.notice }),
-          ProfileAside({
-            html,
-            builtAt: profile.builtAt,
-            scopes: scopesOf(profile.sections),
-            sections,
-            search,
-          }),
-        );
-      },
+      onSuccess: (profile) => ProfileLayout({ html, profile, search, notice: model.notice }),
     });
   },
 });

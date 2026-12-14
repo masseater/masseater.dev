@@ -42,22 +42,15 @@ const SwitcherLink = <Msg>({
 export const MosaicSwitcher = <Msg>({
   html,
   slug,
-}: Readonly<{ html: Html.H<Msg>; slug: string }>): HtmlElement<Msg, "nav"> =>
-  Text(
-    Overlay(Scroller(Surface(html.nav, { padding: "sm" }), { maxHeight: "xs" }), {
-      at: "bottom-end",
-    }),
-    {
-      size: "xs",
-      align: "end",
-    },
-  ).children(
-    List(html.ul, { gap: "xs" }).children(
-      pipe(
-        CHARACTERS,
-        Array.map((character) =>
-          SwitcherLink({ html, slug: character.slug, current: character.slug === slug }),
-        ),
-      ),
+}: Readonly<{ html: Html.H<Msg>; slug: string }>): HtmlElement<Msg, "nav"> => {
+  const scroller = Scroller(Surface(html.nav, { padding: "sm" }), { maxHeight: "xs" });
+  const links = pipe(
+    CHARACTERS,
+    Array.map((character) =>
+      SwitcherLink({ html, slug: character.slug, current: character.slug === slug }),
     ),
   );
+  return Text(Overlay(scroller, { at: "bottom-end" }), { size: "xs", align: "end" }).children(
+    List(html.ul, { gap: "xs" }).children(links),
+  );
+};

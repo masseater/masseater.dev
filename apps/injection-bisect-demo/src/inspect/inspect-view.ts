@@ -9,15 +9,14 @@ import type { InspectMsg, InspectState } from "#/inspect/inspect-model.ts";
 import { InspectForm } from "./inspect-form.ts";
 import { RunView } from "./run-view.ts";
 
-const header = (html: Html.H<InspectMsg>): HtmlElement<InspectMsg, "header"> =>
-  Cluster(html.header, { justify: "between", align: "baseline", gap: "md" }).children(
-    Heading(html, { level: 1 }).children(
-      Text(html.span, { mono: true }).attr("translate", "no").children(verbatim(TITLE)),
-    ),
-    Text(Link(html, { href: AppRoute.print(AppRoute.Why()), tone: Tone.primary, quiet: true }), {
-      size: "sm",
-    }).children(messages.text("why")),
+const header = (html: Html.H<InspectMsg>): HtmlElement<InspectMsg, "header"> => {
+  const title = Text(html.span, { mono: true }).attr("translate", "no").children(verbatim(TITLE));
+  const why = Link(html, { href: AppRoute.print(AppRoute.Why()), tone: Tone.primary, quiet: true });
+  return Cluster(html.header, { justify: "between", align: "baseline", gap: "md" }).children(
+    Heading(html, { level: 1 }).children(title),
+    Text(why, { size: "sm" }).children(messages.text("why")),
   );
+};
 
 /** @stability experimental */
 export const InspectView = (

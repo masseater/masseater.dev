@@ -1,4 +1,8 @@
-import { PathSiteStage, pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
+import {
+  PathSiteStage,
+  pathSitePages,
+  pathSiteTheme,
+} from "@masseater.dev/cloudflare-account/path-site-pages";
 import { layout, page, pages, verbatim } from "@masseater.dev/plover";
 import type { LocalizedText, PageHead } from "@masseater.dev/plover";
 import { NotFoundHeading, Page } from "@masseater.dev/plover/ui";
@@ -11,7 +15,6 @@ import { ExtractPage } from "#/extract/index.ts";
 import { MeasurementsPage } from "#/measurements/index.ts";
 import { messages } from "#/messages.ts";
 import { OcrEnginesPage } from "#/ocr-engines/index.ts";
-import { theme } from "#/theme.ts";
 
 const headOf = (title: () => LocalizedText) => (): PageHead => ({
   title: title(),
@@ -43,7 +46,7 @@ export const app = pages(AppRoute, {
   },
   notFound: { head: headOf(() => messages.text("notFound")), view: NotFound },
   i18n: messages,
-  theme,
+  theme: pathSiteTheme,
   ...pathSitePages({ basePath: BASE_PATH, name: COPY.title, indexed: false }),
   csp: BROWSER_SOURCES,
   prerender: [

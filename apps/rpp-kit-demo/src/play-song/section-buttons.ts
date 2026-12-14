@@ -14,7 +14,10 @@ const SectionButton = <Msg>({
   html,
   section,
   onSeek,
-}: Readonly<{ html: Html.H<Msg>; section: Section; onSeek: Seek<Msg> }>) =>
+}: Readonly<{ html: Html.H<Msg>; section: Section; onSeek: Seek<Msg> }>): HtmlElement<
+  Msg,
+  "button"
+> =>
   Button(html, { onPress: onSeek(section.start), variant: "outline", size: "sm" })
     .key(String(section.start))
     .children(verbatim(section.name));

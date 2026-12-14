@@ -87,14 +87,12 @@ const SetlistItem = <Msg>(
 export const Setlist = <Msg>(
   html: Html.H<Msg>,
   { source, parts }: Readonly<{ source: Watchable; parts: readonly PartRow[] }>,
-): HtmlElement<Msg, "div"> =>
-  Surface(html.div, { padding: "none", gap: "none" }).children(
-    List(html.ol, { divided: true })
-      .attr("role", "list")
-      .children(
-        pipe(
-          parts,
-          Arr.map((part) => SetlistItem(html, { part, source })),
-        ),
-      ),
+): HtmlElement<Msg, "div"> => {
+  const items = pipe(
+    parts,
+    Arr.map((part) => SetlistItem(html, { part, source })),
   );
+  return Surface(html.div, { padding: "none", gap: "none" }).children(
+    List(html.ol, { divided: true }).attr("role", "list").children(items),
+  );
+};

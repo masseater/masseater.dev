@@ -1,4 +1,4 @@
-import { Number as Num, pipe } from "effect";
+import { Number as Num, String as Str, pipe } from "effect";
 
 /**
  * @hime5 plover.theme.oklch-color
@@ -86,6 +86,7 @@ const TRANSFER = {
   slope: 12.92,
   scale: 1.055,
   offset: 0.055,
+  unit: 1,
   gamma: 2.4,
 } as const;
 
@@ -96,13 +97,13 @@ const encoded = (linear: number): number => {
   if (linear <= TRANSFER.knee) {
     return linear * TRANSFER.slope;
   }
-  return TRANSFER.scale * linear ** (1 / TRANSFER.gamma) - TRANSFER.offset;
+  return TRANSFER.scale * linear ** (TRANSFER.unit / TRANSFER.gamma) - TRANSFER.offset;
 };
 
-const byteOf = (linear: number): string =>
-  Math.round(clamped(encoded(linear)) * BYTE.max)
-    .toString(BYTE.radix)
-    .padStart(BYTE.width, "0");
+const byteOf = (linear: number): string => {
+  const byte = Math.round(clamped(encoded(linear)) * BYTE.max);
+  return pipe(byte.toString(BYTE.radix), Str.padStart(BYTE.width, "0"));
+};
 
 /** @internal */
 export const hexOf = (color: OklchColor): string => {

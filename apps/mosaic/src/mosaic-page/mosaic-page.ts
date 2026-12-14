@@ -1,4 +1,3 @@
-import { Fullscreen } from "@masseater.dev/plover/ui";
 import { Option, Predicate, Schema } from "effect";
 import { Command, Component, Router } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -6,8 +5,8 @@ import { Html } from "effect/ui/html";
 import { AppRoute, MosaicRoute } from "#/config/index.ts";
 import { LoadTiles, LoadVisit, ViewerRequest } from "#/mosaic/index.ts";
 
-import { DataLayer, MosaicHeading, mosaicBody } from "./mosaic-body.ts";
-import { MosaicCredit } from "./mosaic-credit.ts";
+import { DataLayer, mosaicBody } from "./mosaic-body.ts";
+import { MosaicScreen } from "./mosaic-credit.ts";
 import { MosaicMessage, ViewerStatus } from "./mosaic-message.ts";
 import { chunkPaths, tileListPaths } from "./mosaic-state.ts";
 import { NewSeed } from "./new-seed.ts";
@@ -89,16 +88,13 @@ const MosaicPageNoDeps = Html.component({
       }),
   },
   view: (html, model) => {
-    const heading = MosaicHeading(html, html.props.route.params.slug);
-    return Fullscreen(html.main).children(
-      heading,
-      mosaicBody({ html, model, queries: html.queries }),
-      MosaicCredit({
-        html,
-        slug: html.props.route.params.slug,
-        seed: Option.fromUndefinedOr(html.props.route.search.seed),
-      }),
-    );
+    const { params, search } = html.props.route;
+    return MosaicScreen({
+      html,
+      slug: params.slug,
+      seed: Option.fromUndefinedOr(search.seed),
+      body: mosaicBody({ html, model, queries: html.queries }),
+    });
   },
 });
 

@@ -1,5 +1,6 @@
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { Array as Arr, Effect, FileSystem, Path } from "effect";
+import type { PlatformError } from "effect";
 import { expect, test } from "vite-plus/test";
 
 import { designGate, handWrittenSheets, paintsItself } from "./design-system-only.ts";
@@ -83,7 +84,9 @@ test("a hand-written style sheet under src is found", () =>
     expect(found).resolves.toStrictEqual(["src/ui/card.css"]),
   ));
 
-const widgetFile = (manifest: string): Promise<boolean> =>
+const widgetFile = (
+  manifest: string,
+): Effect.Effect<boolean, PlatformError.PlatformError, FileSystem.FileSystem | Path.Path> =>
   Effect.gen(function* widget() {
     const fs = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
@@ -91,11 +94,16 @@ const widgetFile = (manifest: string): Promise<boolean> =>
     yield* fs.makeDirectory(path.join(root, "src"), { recursive: true });
     yield* fs.writeFileString(path.join(root, "package.json"), manifest);
     return yield* paintsItself(path.join(root, "src", "mount.ts"));
-  }).pipe(Effect.scoped, Effect.provide(nodeServices), Effect.runPromise);
+  }).pipe(Effect.scoped);
 
 test("only a workspace that declares itself a widget may import its own style sheet", () =>
-  Promise.all([
-    widgetFile(JSON.stringify({ plover: { widget: true } })),
-    widgetFile(JSON.stringify({ name: "app" })),
-    widgetFile(JSON.stringify({ plover: { widget: false } })),
-  ]).then((painted) => expect(painted).toStrictEqual([true, false, false])));
+  Effect.gen(function* painted() {
+    const manifests = [
+      '{ "plover": { "widget": true } }',
+      '{ "name": "app" }',
+      '{ "plover": { "widget": false } }',
+    ];
+    const widgets = yield* Effect.forEach(manifests, widgetFile, { concurrency: 1 });
+
+    expect(widgets).toStrictEqual([true, false, false]);
+  }).pipe(Effect.provide(nodeServices), Effect.runPromise));

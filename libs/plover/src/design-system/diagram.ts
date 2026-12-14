@@ -16,10 +16,10 @@ export type DiagramBox = Readonly<{ x: number; y: number; width: number; height:
  * @hime5 plover.design-system.diagram-state
  * @stability experimental
  */
-export const DiagramState = { ok: "ok", failed: "failed" } as const;
+export const DiagramStates = { ok: "ok", failed: "failed" } as const;
 
 /** @stability experimental */
-export type DiagramState = (typeof DiagramState)[keyof typeof DiagramState];
+export type DiagramState = (typeof DiagramStates)[keyof typeof DiagramStates];
 
 const placed = (box: DiagramBox): string =>
   `--x: ${String(box.x)}; --y: ${String(box.y)}; --w: ${String(box.width)}; --h: ${String(box.height)}`;

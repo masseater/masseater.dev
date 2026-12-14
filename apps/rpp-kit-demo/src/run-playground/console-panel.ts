@@ -1,5 +1,5 @@
-import { List, Stack, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { List, Stack, Text, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement, RegisteredTone } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -10,12 +10,11 @@ import type { Entry, OutputValue } from "#/run-playground/output.ts";
 import { Panel, PanelBody, PanelLabel } from "./panel.ts";
 
 /** @hime5 rpp-kit-demo.console-panel.kind-tone */
-const KIND_TONE = {
-  log: undefined,
-  warn: "warning",
-  error: "destructive",
-  type: "destructive",
-} as const satisfies Record<Entry["kind"], "warning" | "destructive" | undefined>;
+const KIND_TONE: Readonly<Partial<Record<Entry["kind"], RegisteredTone>>> = {
+  warn: Tone.warning,
+  error: Tone.destructive,
+  type: Tone.destructive,
+};
 
 const entriesOf = (output: OutputValue): readonly Entry[] =>
   Output.match(output, {

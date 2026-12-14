@@ -22,6 +22,7 @@ const BARS: Readonly<Record<Tone, RegisteredTone>> = {
   none: Palette.muted,
 };
 
+/** @stability experimental */
 export const highlighted = <Msg>(
   span: HtmlElement<Msg, "span">,
   { tone, answer }: Readonly<{ tone: Tone; answer: boolean }>,
@@ -34,10 +35,17 @@ export const highlighted = <Msg>(
     strong: tone === "injection",
     dashed: answer,
   });
-  return tone === "pending" ? Pulse(marked) : marked;
+  if (tone === "pending") {
+    return Pulse(marked);
+  }
+  return marked;
 };
 
+/** @stability experimental */
 export const barOf = <Msg>(rect: Rect<Msg>, tone: Tone): Rect<Msg> => {
   const bar = Mark(rect, { tone: BARS[tone] });
-  return tone === "pending" ? Pulse(bar) : bar;
+  if (tone === "pending") {
+    return Pulse(bar);
+  }
+  return bar;
 };

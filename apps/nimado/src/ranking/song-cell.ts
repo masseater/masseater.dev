@@ -15,15 +15,17 @@ export const SongCell = <Msg>({
   entry: Ranked;
   open: boolean;
   onToggle: Msg;
-}>): HtmlElement<Msg, "button"> =>
-  Button(html, { onPress: onToggle, variant: "ghost", size: "sm", wide: true })
+}>): HtmlElement<Msg, "button"> => {
+  const meta = Text(Cluster(html.span, { gap: "sm" }), { size: "xs", quiet: true }).children(
+    Text(html.span).children(entry.artist),
+    Text(html.span).children(entry.published),
+  );
+  return Button(html, { onPress: onToggle, variant: "ghost", size: "sm", wide: true })
     .attr("aria-expanded", `${open}`)
     .children(
       Stack(html.span, { gap: "none" }).children(
         Text(html.span, { bold: true }).children(entry.name),
-        Text(Cluster(html.span, { gap: "sm" }), { size: "xs", quiet: true }).children(
-          Text(html.span).children(entry.artist),
-          Text(html.span).children(entry.published),
-        ),
+        meta,
       ),
     );
+};

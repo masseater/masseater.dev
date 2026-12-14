@@ -14,16 +14,14 @@ const CharacterLink = <Msg>({
   name,
 }: Readonly<{ html: Html.H<Msg>; slug: string; name: string }>): HtmlElement<Msg, "li"> => {
   const route = AppRoute.Mosaic({ params: { slug }, search: {} });
-  return html.li
-    .key(slug)
-    .children(
-      ButtonLink(html, {
-        href: AppRoute.print(route),
-        variant: "outline",
-        size: "lg",
-        wide: true,
-      }).children(verbatim(name)),
-    );
+  return html.li.key(slug).children(
+    ButtonLink(html, {
+      href: AppRoute.print(route),
+      variant: "outline",
+      size: "lg",
+      wide: true,
+    }).children(verbatim(name)),
+  );
 };
 
 const characterLinks = <Msg>(html: Html.H<Msg>): readonly HtmlElement<Msg, "li">[] =>

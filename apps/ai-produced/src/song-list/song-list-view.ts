@@ -11,18 +11,18 @@ import { songs } from "#/song/index.ts";
 import { SongItem } from "./song-item.ts";
 
 /** @stability experimental */
-export const SongListView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
-  Page(html.main, { width: "xl", gap: "xl" }).children(
-    Cluster(html.header, { justify: "between", align: "baseline" }).children(
-      Heading(html, { level: 1 }).children(verbatim(site.name)),
-      Text(Link(html, { href: site.homeUrl, quiet: true }), { size: "sm", quiet: true }).children(
-        verbatim(site.homeLabel),
-      ),
-    ),
-    List(html.ul, { gap: "xl" }).children(
-      pipe(
-        songs,
-        Arr.map((song, index) => SongItem({ html, priority: imagePriority(index), song })),
-      ),
-    ),
+export const SongListView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> => {
+  const home = Link(html, { href: site.homeUrl, quiet: true });
+  const header = Cluster(html.header, { justify: "between", align: "baseline" }).children(
+    Heading(html, { level: 1 }).children(verbatim(site.name)),
+    Text(home, { size: "sm", quiet: true }).children(verbatim(site.homeLabel)),
   );
+  const items = pipe(
+    songs,
+    Arr.map((song, index) => SongItem({ html, priority: imagePriority(index), song })),
+  );
+  return Page(html.main, { width: "xl", gap: "xl" }).children(
+    header,
+    List(html.ul, { gap: "xl" }).children(items),
+  );
+};

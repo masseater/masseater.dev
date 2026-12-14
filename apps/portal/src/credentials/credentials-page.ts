@@ -52,11 +52,10 @@ const CredentialRow = <Msg>({
   html,
   state,
 }: Readonly<{ html: Html.H<Msg>; state: CredentialState }>): HtmlElement<Msg, "li"> => {
+  const action = Link(html, { href: state.actionUrl, tone: toneOf(state.status) });
   const line = Cluster(html.div, { gap: "md", align: "baseline", justify: "between" }).children(
     Text(html.p, { size: "sm", mono: true }).attr("translate", "no").children(verbatim(state.id)),
-    Text(Link(html, { href: state.actionUrl, tone: toneOf(state.status) }), {
-      size: "xs",
-    }).children(ACTIONS[state.kind][state.status]()),
+    Text(action, { size: "xs" }).children(ACTIONS[state.kind][state.status]()),
   );
   return Row({ html, lead: STATUS[state.status](), children: [line] }).key(state.id);
 };
