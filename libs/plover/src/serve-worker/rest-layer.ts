@@ -1,5 +1,4 @@
-import { Array as Arr, Effect, Layer, Option, Schema, pipe } from "effect";
-import type { Context } from "effect";
+import { Array as Arr, Context, Effect, Layer, Option, Schema, pipe } from "effect";
 import { Base64Url } from "effect/encoding";
 import { Headers, HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
 
@@ -234,8 +233,10 @@ const routeIn =
   (context: Context.Context<Remote>): Layer.Layer<never, never, HttpRouter.HttpRouter> => {
     const path: HttpRouter.PathInput = `${apiPath(base)}${endpoint.service.key}`;
     const handle = handled(endpoint, queries);
+    const withServices = (current: Context.Context<never>): Context.Context<Remote> =>
+      Context.merge(context, current);
     return HttpRouter.add(methodOf(endpoint.service), path, (request) =>
-      handle(request).pipe(Effect.provideContext(context)),
+      handle(request).pipe(Effect.updateContext(withServices)),
     );
   };
 
