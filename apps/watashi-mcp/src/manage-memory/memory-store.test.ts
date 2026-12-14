@@ -1,5 +1,5 @@
 import { expect, it } from "@effect/vitest";
-import { Effect } from "effect";
+import { Array as Arr, Effect, pipe } from "effect";
 
 import { readMemory } from "./memory-read.server.ts";
 import { writeMemory } from "./memory-write.server.ts";
@@ -146,6 +146,30 @@ it.effect("書き換えた記録も % と _ を文字として探す", () =>
       const updated = yield* readMemory({ query: "_" });
 
       expect(updated).toMatchObject({ total: 2 });
+    }),
+  ),
+);
+
+/** @hime5 watashi-mcp.manage-memory.memory-store.test.memos */
+const MEMOS = 2;
+
+it.effect("同時に作った作業メモは別々の id を受け取る", () =>
+  provided(
+    Effect.gen(function* createsMemosAtOnce() {
+      yield* resetDatabase;
+      const results = yield* Effect.all(
+        [
+          writeMemory(writer)(memo("first", "同時に書くメモ", "first")),
+          writeMemory(writer)(memo("second", "同時に書くメモ", "second")),
+        ],
+        { concurrency: "unbounded" },
+      );
+      const refs = pipe(
+        results,
+        Arr.flatMap((result) => result.written),
+      );
+
+      expect(Arr.dedupe(refs)).toHaveLength(MEMOS);
     }),
   ),
 );

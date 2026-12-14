@@ -1,6 +1,10 @@
 import { expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, pipe } from "effect";
 
+import type { Database } from "#/db/index.server.ts";
+import type { StorageFailed } from "#/db/index.ts";
+import { findRecord, insertRecord, replaceRecord, snapshotOf } from "#/life-record/index.server.ts";
+
 import { routeLifeRead } from "./life-read-route.server.ts";
 import { lifeTrend } from "./life-trend.server.ts";
 import { writeLife } from "./life-write.server.ts";
@@ -201,6 +205,32 @@ it.effect("作品の種類に無い ID は書けない", () =>
       const written = yield* writeLife(writer)([{ ...book, ids: { isbn: "9784152098702" } }]);
 
       expect(written.written).toHaveLength(FIRST_REVISION);
+    }),
+  ),
+);
+
+it.effect("同じ記録を同時に直すと、リビジョンが続き番号で残る", () =>
+  provided(
+    Effect.gen(function* replacesAtOnce() {
+      yield* resetDatabase;
+      const id = yield* insertRecord(writer)({
+        record: "todo",
+        source: "said",
+        body: { title: "洗濯", status: "open", priority: "normal" },
+      });
+      const entry = yield* findRecord({ record: "todo", id });
+      const retitle = (title: string): Effect.Effect<void, StorageFailed, Database> =>
+        replaceRecord(writer)({
+          entry,
+          snapshot: { ...snapshotOf(entry), body: { ...entry.body, title } },
+          op: "update",
+        });
+      yield* Effect.all([retitle("洗濯と乾燥"), retitle("洗濯とアイロン")], {
+        concurrency: "unbounded",
+      });
+      const history = yield* routeLifeRead({ ref: `todo:${id}`, revisions: true });
+
+      expect(history).toMatchObject({ revisions: [{ rev: 3 }, { rev: 2 }, { rev: 1 }] });
     }),
   ),
 );
