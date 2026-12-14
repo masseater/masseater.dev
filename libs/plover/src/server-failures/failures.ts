@@ -36,12 +36,7 @@ const TRANSPORT_REASON = "TransportError";
 const messageOf = (heading: string, body: string): string =>
   Arr.join(Arr.filter([heading, Str.slice(START, BODY_LIMIT)(body)], Str.isNonEmpty), "\n");
 
-/**
- * The failure of a status other than 2xx and 422, named by the status and the
- * query or command on its first line, with the body of the response after it.
- *
- * @internal
- */
+/** @internal */
 export const serverFailure = (status: number, key: string, body: string): ServerFailure => {
   const message = messageOf(`HTTP ${status} ${key}`, body);
   if (status === SERVER_ERROR) {
@@ -65,12 +60,7 @@ export const transportFailure = (key: string, cause: unknown): PloverTransportFa
 export const isTransportError = (error: HttpClientError.HttpClientError): boolean =>
   Predicate.isTagged(error.reason, TRANSPORT_REASON);
 
-/**
- * A failed request, as the browser dies with it: a transport error becomes a
- * `PloverTransportFailure`, any other stays as it is.
- *
- * @internal
- */
+/** @internal */
 export const lostOr =
   (key: string) =>
   (

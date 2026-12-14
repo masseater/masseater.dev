@@ -20,7 +20,6 @@ export interface WebsiteWorker {
 }
 
 /** @internal */
-/** @hime5 plover.client-source-maps.props */
 export type ClientSourceMapsProps = ClientSourceMapsResource["Props"];
 
 export type ClientSourceMapsResource = defineResource<
@@ -38,12 +37,7 @@ export type ClientSourceMapsResource = defineResource<
   }>
 >;
 
-/**
- * The source maps of the client build of a website, kept in its bucket under
- * the keys that `clientMapKey` gives.
- *
- * @internal
- */
+/** @internal */
 export const ClientSourceMaps = defineResource<ClientSourceMapsResource>(CLIENT_SOURCE_MAPS);
 
 const taggedError = Schema.TaggedError;

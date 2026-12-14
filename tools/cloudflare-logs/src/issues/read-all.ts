@@ -4,17 +4,13 @@ import { Array as Arr, Effect, Option, Record as Rec, String as Str, pipe } from
 import type { TimeRange } from "#/window/index.ts";
 
 import { flatten } from "./event.ts";
-import type { Filter, Leaf } from "./keys.ts";
+import type { Filter, Group, Leaf } from "./keys.ts";
 import type { ReadEvent } from "./occurrences.ts";
 
 /** @hime5 cloudflare-logs.issues.read-all.page */
 const PAGE = 1000;
 
-/**
- * The most events one run reads, so that a flood cannot run it forever.
- *
- * @hime5 cloudflare-logs.issues.read-all.most-events
- */
+/** @hime5 cloudflare-logs.issues.read-all.most-events */
 const MOST_EVENTS = 200_000;
 
 /** @hime5 cloudflare-logs.issues.read-all.read-options */
@@ -26,11 +22,7 @@ export interface ReadOptions {
   readonly needle: string;
 }
 
-/**
- * Every event a query matches, or the first ones up to the most a run reads.
- *
- * @hime5 cloudflare-logs.issues.read-all.read-all
- */
+/** @hime5 cloudflare-logs.issues.read-all.read-all */
 export interface ReadAll {
   readonly events: readonly ReadEvent[];
   readonly complete: boolean;
@@ -47,12 +39,7 @@ export interface RawEvent {
   readonly source: unknown;
 }
 
-/**
- * An event of the telemetry query with its keys flattened as the filters
- * name them.
- *
- * @internal
- */
+/** @internal */
 export const readEventOf = (event: RawEvent): ReadEvent => ({
   id: event.metadata.id,
   time: event.timestamp,
@@ -69,7 +56,7 @@ type QueryFilter =
   | Leaf
   | {
       readonly kind: "group";
-      readonly filterCombination: "and" | "or";
+      readonly filterCombination: Group["filterCombination"];
       filters: QueryFilter[];
     };
 
@@ -80,11 +67,7 @@ const queryFilterOf = (filter: Filter): QueryFilter => {
   return { ...filter, filters: [...pipe(filter.filters, Arr.map(queryFilterOf))] };
 };
 
-/**
- * The needle of a telemetry query, left out when it is empty.
- *
- * @internal
- */
+/** @internal */
 export const needleOf = (needle: string): { readonly needle?: { readonly value: string } } =>
   pipe(
     Option.liftPredicate(needle, Str.isNonEmpty),
@@ -139,10 +122,6 @@ const readFrom = (
     );
   });
 
-/**
- * Reads every event a query matches, page by page from the newest.
- *
- * @internal
- */
+/** @internal */
 export const readAll = (options: ReadOptions): ReturnType<typeof readFrom> =>
   readFrom(options, [], Option.none());

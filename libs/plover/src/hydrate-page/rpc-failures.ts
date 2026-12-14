@@ -47,13 +47,7 @@ const checked = (answer: Answer): Effect.Effect<Answer, HttpClientError.HttpClie
   return statusFailure(answer);
 };
 
-/**
- * The client of the RPC protocol, failing a response other than 2xx with a
- * `StatusCodeError` that keeps its status and body, which the protocol would
- * otherwise lose.
- *
- * @internal
- */
+/** @internal */
 export const statusChecked = (client: HttpClient.HttpClient): HttpClient.HttpClient =>
   HttpClient.transformResponse(client, Effect.flatMap(checked));
 
@@ -77,12 +71,7 @@ const failureOf =
 const isClientError = (cause: unknown): cause is RpcClientError.RpcClientError =>
   Predicate.isTagged(cause, RPC_CLIENT_ERROR);
 
-/**
- * A stream of an RPC, dying with the types the browser tells apart: a
- * defect of the server, a status the server answered, or a lost transport.
- *
- * @internal
- */
+/** @internal */
 export const classified =
   (key: string) =>
   <Value, Failure>(

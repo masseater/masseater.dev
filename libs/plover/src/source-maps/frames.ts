@@ -60,13 +60,7 @@ const withoutBrace = (line: string): string => {
   return line;
 };
 
-/**
- * Reads one line of a stack in the grammar of Chrome, then of Firefox and
- * WebKit, and gives a frame only when the line has a file, a line and a
- * column.
- *
- * @internal
- */
+/** @internal */
 export const frameOf = (line: string): Option.Option<Frame> => {
   const trimmed = withoutBrace(line);
   if (Str.startsWith(CAUSE_HEADING)(Str.trim(trimmed))) {
@@ -81,13 +75,7 @@ export const frameOf = (line: string): Option.Option<Frame> => {
 
 const lineCount = (text: string): number => Arr.length(Str.split("\n")(text));
 
-/**
- * The frames of a stack written by `Cause.prettyErrors` or kept by a browser
- * in `Error.stack`. A heading `type: message` is skipped by the lines of the
- * message, so that a response body in the message is never read as frames.
- *
- * @internal
- */
+/** @internal */
 export const framesOf = (exception: {
   readonly type: string;
   readonly message: string;

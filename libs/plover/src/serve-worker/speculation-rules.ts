@@ -27,12 +27,7 @@ export const speculationRulesFor = (
     onFalse: () => Layer.empty,
   });
 
-/**
- * The security headers of the pages and, when any page is published, its
- * speculation rules.
- *
- * @internal
- */
+/** @internal */
 export const pageRulesFor = (
   apps: readonly Declared[],
 ): Layer.Layer<never, never, HttpRouter.HttpRouter> =>

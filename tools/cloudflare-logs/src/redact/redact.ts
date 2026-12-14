@@ -25,10 +25,6 @@ const stripQuery = (text: string): string => {
 export const redactString = (text: string): string =>
   pipe(stripQuery(text), Str.split(" "), Arr.map(redactSegment), Arr.join(" "));
 
-/**
- * Redacts each line of a text alone, so that a query in the first line of a
- * message does not cut away the frames after it.
- */
 export const redactLines = (text: string): string =>
   pipe(Str.split(text, "\n"), Arr.map(redactString), Arr.join("\n"));
 

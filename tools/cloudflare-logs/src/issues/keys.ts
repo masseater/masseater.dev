@@ -4,12 +4,7 @@ import {
   SUPPRESSED_COUNT,
 } from "@masseater.dev/plover/sourcemaps";
 
-/**
- * The keys of Workers Logs that the failures are read and counted by, in the
- * shape the browser log receiver and the wide events of workers-otel write.
- *
- * @hime5 cloudflare-logs.issues.keys
- */
+/** @hime5 cloudflare-logs.issues.keys */
 export const KEYS = {
   id: "$metadata.id",
   type: "$metadata.type",
@@ -41,11 +36,7 @@ export const VALUES = {
   error: "ERROR",
 } as const;
 
-/**
- * The least severity number of an Error in OpenTelemetry.
- *
- * @hime5 cloudflare-logs.issues.error-severity
- */
+/** @hime5 cloudflare-logs.issues.error-severity */
 export const ERROR_SEVERITY = 17;
 
 /** @hime5 cloudflare-logs.issues.leaf */
@@ -84,11 +75,7 @@ const any = (...filters: readonly Filter[]): Group => ({
   filters,
 });
 
-/**
- * The five kinds of events the failures are counted from.
- *
- * @hime5 cloudflare-logs.issues.branches
- */
+/** @hime5 cloudflare-logs.issues.branches */
 export const BRANCHES = {
   wide: all(eq(KEYS.type, VALUES.worker), eq(KEYS.event, VALUES.wideEvent), isTrue(KEYS.hasError)),
   browser: all(
@@ -108,19 +95,13 @@ export const BRANCHES = {
   suppressed: all(eq(KEYS.type, VALUES.worker), exists(KEYS.suppressed)),
 } as const;
 
-/** @hime5 cloudflare-logs.issues.branch */
 export type Branch = keyof typeof BRANCHES;
 
-/**
- * The filters of the query that reads every failure of the Workers whose
- * name contains the service.
- */
 export const issuesFilters = (service: string): readonly Filter[] => [
   { key: KEYS.service, operation: "includes", type: "string", value: service },
   any(BRANCHES.wide, BRANCHES.browser, BRANCHES.exception, BRANCHES.runner, BRANCHES.suppressed),
 ];
 
-/** The filters of the query that reads every exception event of the Workers. */
 export const exceptionFilters = (service: string): readonly Filter[] => [
   { key: KEYS.service, operation: "includes", type: "string", value: service },
   eq(KEYS.type, VALUES.exception),

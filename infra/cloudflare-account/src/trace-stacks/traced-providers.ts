@@ -53,8 +53,6 @@ const ploverProviders = Layer.mergeAll(bucketObjectProvider, clientSourceMapsPro
 
 export type Sampling = Pick<TracingOptions, "traceSampleRate" | "logSampleRate">;
 
-/** @hime5 cloudflare-account.traced-providers.demoted-rate */
-/** @hime5 cloudflare-account.traced-providers.read-rate */
 type ReadRate = ReturnType<typeof demotedRateOf>;
 
 const demotedRate = (

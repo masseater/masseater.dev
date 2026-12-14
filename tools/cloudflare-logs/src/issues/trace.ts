@@ -19,23 +19,14 @@ const CONCURRENCY = 4;
 /** @hime5 cloudflare-logs.issues.trace.separator */
 const SEPARATOR = "\n";
 
-/**
- * A frame of a stack with the place in the source it was traced back to, or
- * why it could not be.
- *
- * @hime5 cloudflare-logs.issues.trace.traced
- */
+/** @hime5 cloudflare-logs.issues.trace.traced */
 export interface Traced {
   readonly generated: Frame;
   readonly original: Result.Result<Frame, Unresolved>;
   readonly mapId: Option.Option<string>;
 }
 
-/**
- * The versions and maps one run read, each once.
- *
- * @hime5 cloudflare-logs.issues.trace.sources
- */
+/** @hime5 cloudflare-logs.issues.trace.sources */
 export interface Sources {
   readonly versions: Readonly<Record<string, VersionSource>>;
   readonly maps: Readonly<Record<string, string>>;
@@ -94,10 +85,6 @@ const clientRef = (source: VersionSource, frame: Frame): Result.Result<ClientRef
     ),
   );
 
-/**
- * The map a frame of an occurrence is traced through, by the version of the
- * Worker that served it.
- */
 const sourceOf = (
   versions: Sources["versions"],
   occurrence: Occurrence,
@@ -181,12 +168,7 @@ const readClientMap = Effect.fn("cloudflare-logs.issues.read-client-map")(functi
   return found.pipe(Option.map((text): readonly [string, string] => [ref.id, text]));
 });
 
-/**
- * Reads the versions of the Workers the occurrences came from, and the maps
- * of their client scripts, each once.
- *
- * @internal
- */
+/** @internal */
 export const readSources = Effect.fn("cloudflare-logs.issues.read-sources")(function* readSources(
   accountId: string,
   occurrences: readonly Occurrence[],
@@ -218,13 +200,7 @@ export const readSources = Effect.fn("cloudflare-logs.issues.read-sources")(func
   } satisfies Sources;
 });
 
-/**
- * A Worker built on this machine, with its maps read from the build: the
- * modules it runs with, the map of each module by the name of the map, and
- * the client maps by their key under the base.
- *
- * @hime5 cloudflare-logs.issues.trace.local-worker
- */
+/** @hime5 cloudflare-logs.issues.trace.local-worker */
 export interface LocalWorker {
   readonly scriptName: string;
   readonly versionId: string;
@@ -237,12 +213,7 @@ export interface LocalWorker {
   }>;
 }
 
-/**
- * The sources of a Worker built on this machine, in the shape that a run
- * reads from the Versions API and R2.
- *
- * @internal
- */
+/** @internal */
 export const localSources = (worker: LocalWorker): Sources => {
   const versions = {
     [versionIdOf(worker)]: {
@@ -263,13 +234,7 @@ export const localSources = (worker: LocalWorker): Sources => {
   return { versions, maps: { ...workerMaps(versions), ...clientMaps } };
 };
 
-/**
- * Traces every frame of an occurrence back to its source through the maps
- * the run read. A frame that matches no map, as one Cloudflare already
- * traced, stays as it is.
- *
- * @internal
- */
+/** @internal */
 export const traceOccurrence = (
   sources: Sources,
   maps: Readonly<Record<string, ReturnType<typeof traceMapOf>>>,
@@ -294,11 +259,7 @@ export const traceOccurrence = (
     }),
   );
 
-/**
- * The maps of a run, read once each.
- *
- * @internal
- */
+/** @internal */
 export const traceMapsOf = (
   sources: Sources,
 ): Readonly<Record<string, ReturnType<typeof traceMapOf>>> =>

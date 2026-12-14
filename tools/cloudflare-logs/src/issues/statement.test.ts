@@ -26,12 +26,7 @@ type Kind = "block" | "expression" | "generator" | "module";
 /** @hime5 cloudflare-logs.issues.statement.test.kinds */
 const KINDS: readonly Kind[] = ["block", "expression", "generator", "module"];
 
-/**
- * A place an engine may point at, by the text it starts with in a line of
- * a block, and the line of the block its statement starts at.
- *
- * @hime5 cloudflare-logs.issues.statement.test.target
- */
+/** @hime5 cloudflare-logs.issues.statement.test.target */
 interface Target {
   readonly line: number;
   readonly needle: string;

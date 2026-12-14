@@ -15,8 +15,6 @@ const FQN_SEPARATOR = "/";
 /** @hime5 plover.rebuilt.none */
 const NONE = "none";
 
-/** @hime5 plover.rebuilt.input */
-
 /** @hime5 plover.rebuilt.own-id */
 const OWN_ID = 1;
 
@@ -92,12 +90,7 @@ const builtAssets = (
     ),
   );
 
-/**
- * Builds the website again through the source that Alchemy builds the Worker
- * with, and fails unless the assets are the ones the deployed version serves.
- *
- * @internal
- */
+/** @internal */
 export const rebuilt = (
   input: ClientSourceMapsProps,
   fqn: string,

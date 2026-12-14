@@ -15,11 +15,7 @@ import {
 } from "#/failures/index.ts";
 import { AddTodo } from "#/todo/index.ts";
 
-/**
- * A page whose buttons fail in each way plover reports.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const FailuresPage = Html.component({
   name: "FailuresPage",
   model: Schema.Struct({}),

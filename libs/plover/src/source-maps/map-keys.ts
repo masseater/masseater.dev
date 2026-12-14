@@ -16,13 +16,7 @@ const pathOf = (location: string): string => {
   return location;
 };
 
-/**
- * The R2 key of the map of a client script: its path from the base, with
- * `.map`. The location is the URL of a frame or the path written at deploy
- * time, which is already relative to the base.
- *
- * @internal
- */
+/** @internal */
 export const clientMapKey = (base: string, location: string): Option.Option<string> => {
   const path = pathOf(location);
   if (Str.startsWith(base)(path)) {
@@ -34,14 +28,7 @@ export const clientMapKey = (base: string, location: string): Option.Option<stri
   return Option.some(`${path}${MAP_EXTENSION}`);
 };
 
-/**
- * The module of the map of a Worker frame: the longest of the modules the
- * Worker was uploaded with that ends the path of the frame, with `.map`. The
- * prefix differs between Cloudflare (`file:///bundle/`) and Miniflare, so it
- * is not assumed.
- *
- * @internal
- */
+/** @internal */
 export const workerMapModule = (file: string, modules: readonly string[]): Option.Option<string> =>
   pipe(
     modules,

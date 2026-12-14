@@ -54,13 +54,7 @@ const noMapsLeft = (
     return yield* Effect.void;
   });
 
-/**
- * Moves the source maps of the client build out of the static assets, to
- * `sourcemaps/client` next to the client output, keeping each at its path
- * from the client output. The build fails if a map is left among the assets.
- *
- * @internal
- */
+/** @internal */
 export const mapsHidden = (
   client: string,
 ): Effect.Effect<void, BuildError | PlatformError.PlatformError, Files> =>

@@ -35,9 +35,6 @@ export const FINGERPRINT = "plover.fingerprint";
 export const SUPPRESSED_BODY = "plover.suppressed";
 
 /**
- * The sources of the probe of plover. A failure whose traced frame points
- * into one of them was caused on purpose, by a check.
- *
  * @hime5 plover.source-maps.probe-sources
  * @internal
  */

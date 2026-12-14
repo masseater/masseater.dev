@@ -21,11 +21,7 @@ const ARCHIVE_NOTE = "not counted: the archive keeps only 1% of the events whose
 /** @hime5 cloudflare-logs.issues.denominator.unknown-origin */
 const UNKNOWN_ORIGIN = "(none)";
 
-/**
- * What one Worker read in the counted range.
- *
- * @hime5 cloudflare-logs.issues.denominator.worker-count
- */
+/** @hime5 cloudflare-logs.issues.denominator.worker-count */
 export interface WorkerCount {
   readonly scriptName: string;
   readonly headSamplingRate: Option.Option<number>;
@@ -34,11 +30,7 @@ export interface WorkerCount {
   readonly failedWideEvents: number;
 }
 
-/**
- * What the counts of the issues are taken from.
- *
- * @hime5 cloudflare-logs.issues.denominator.denominator
- */
+/** @hime5 cloudflare-logs.issues.denominator.denominator */
 export interface Denominator {
   readonly counted: TimeRange;
   readonly uncounted: Option.Option<{ readonly range: TimeRange; readonly note: string }>;
@@ -125,11 +117,7 @@ const uncountedOf = (counted: TimeRange, requested: TimeRange): Denominator["unc
     Option.map(({ from }) => ({ range: { from, to: counted.from }, note: ARCHIVE_NOTE })),
   );
 
-/**
- * The range, reads and Worker settings the counts of the issues rest on.
- *
- * @internal
- */
+/** @internal */
 export const denominatorOf = Effect.fn("cloudflare-logs.issues.denominator")(
   function* denominatorOf(input: DenominatorInput) {
     const scripts = pipe(

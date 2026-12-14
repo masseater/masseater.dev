@@ -61,11 +61,17 @@ Object.defineProperty(document, "visibilityState", { value: "hidden", configurab
 document.dispatchEvent(new Event("visibilitychange"));
 `;
 
+/** @hime5 plover-todo.failures.test.repository */
+const REPOSITORY = new URL("../../../", import.meta.url).pathname;
+
+const sourceOf = (file: string): string =>
+  Str.replace(REPOSITORY, "")(new URL(file, import.meta.url).pathname);
+
 /** @hime5 plover-todo.failures.test.thrown-file */
-const THROWN_FILE = "apps/plover-todo/src/failures/thrown.ts";
+const THROWN_FILE = sourceOf("./failures/thrown.ts");
 
 /** @hime5 plover-todo.failures.test.server-file */
-const SERVER_FILE = "apps/plover-todo/src/failures.server.ts";
+const SERVER_FILE = sourceOf("./failures.server.ts");
 
 /** @hime5 plover-todo.failures.test.levels */
 const LEVELS: Readonly<Record<string, string>> = { error: "ERROR", warn: "WARN" };
@@ -137,7 +143,6 @@ const textsIn = (
     return Rec.fromEntries(entries);
   });
 
-/** The Worker as the run reads it from the Versions API, with the maps of this build. */
 const localWorkerOf = (
   variant: Variant,
   modules: readonly string[],
@@ -154,7 +159,6 @@ const localWorkerOf = (
     };
   });
 
-/** Serves the client under the base, as the routes of a path site do. */
 const assetsFor = (
   variant: Variant,
 ): Effect.Effect<string, PlatformError.PlatformError, FileSystem.FileSystem> =>
@@ -215,6 +219,7 @@ const modulesOf = (app: AppWorker): readonly string[] =>
     Option.getOrElse((): readonly string[] => []),
   );
 
+/** @hime5 plover-todo.failures.test.start-error */
 type StartError = Effect.Error<ReturnType<typeof tailWorker>> | PlatformError.PlatformError;
 
 const started = (
@@ -245,12 +250,7 @@ interface Answer {
   readonly body: string;
 }
 
-/**
- * One thing a test does in a page: open a path of the app, click, replace
- * the answers of a path, or hide the page so that it sends what it held.
- *
- * @hime5 plover-todo.failures.test.step
- */
+/** @hime5 plover-todo.failures.test.step */
 type Step =
   | { readonly kind: "open"; readonly path: string }
   | { readonly kind: "click"; readonly selector: string }
@@ -265,7 +265,6 @@ const click = (selector: string): Step => ({ kind: "click", selector });
 /** @hime5 plover-todo.failures.test.leave */
 const LEAVE: Step = { kind: "leave" };
 
-/** Opens the page of failures again and clicks once, as a command that dies ends the page. */
 const once = (selector: string): readonly Step[] => [open("failures"), click(selector)];
 
 /** @hime5 plover-todo.failures.test.unanswered */
@@ -311,7 +310,6 @@ const taken =
       }),
     );
 
-/** Every failure the app can make, in Chrome. */
 const EVERYWHERE: readonly Step[] = [
   open("failures"),
   click("#throw"),
@@ -343,7 +341,6 @@ const EVERYWHERE: readonly Step[] = [
   LEAVE,
 ];
 
-/** The browser exception and the browser defect, in another engine. */
 const IN_ENGINE: readonly Step[] = [
   open("failures"),
   click("#throw"),
@@ -352,7 +349,6 @@ const IN_ENGINE: readonly Step[] = [
   LEAVE,
 ];
 
-/** The probe of plover, with the secret in every request of the page. */
 const PROBED: readonly Step[] = [open("_plover/probe"), LEAVE];
 
 /** @hime5 plover-todo.failures.test.walk */
@@ -386,7 +382,6 @@ const launched = (
     (browser) => Effect.promise(() => browser.close()),
   );
 
-/** Runs every failure in Chrome, Firefox and WebKit, and the probe in Chrome. */
 const failedIn = (url: (path: string) => string): Effect.Effect<void, never, Scope.Scope> =>
   Effect.gen(function* browsers() {
     const chrome = yield* launched(chromium, { channel: "chrome" });
@@ -398,7 +393,7 @@ const failedIn = (url: (path: string) => string): Effect.Effect<void, never, Sco
     yield* walked(safari, url, { steps: IN_ENGINE });
   });
 
-/** Every log the tail received. */
+/** @hime5 plover-todo.failures.test.received */
 const received = waitForLogs({ where: () => true, timeout: EXPORT });
 
 const levelOf = (record: ReceivedLogRecord): string =>
@@ -408,7 +403,6 @@ const levelOf = (record: ReceivedLogRecord): string =>
     Option.getOrElse(() => "INFO"),
   );
 
-/** A log as Workers Logs keeps it, for the same reading as a run. */
 const rawEventOf = (record: ReceivedLogRecord, index: number): Option.Option<RawEvent> =>
   pipe(
     decodeLine(record.body),
@@ -464,9 +458,9 @@ const reportOf = (
     return { report: issues, lines: pipe(records, Arr.map(lineOf), Arr.getSomes), clientMaps };
   });
 
+/** @hime5 plover-todo.failures.test.run-error */
 type RunError = StartError | Effect.Error<typeof received>;
 
-/** Builds the variant, makes every failure in it and reads them as worker-logs does. */
 const runAll = (
   variant: Variant,
 ): Effect.Effect<Run, RunError, FileSystem.FileSystem | Path.Path | Scope.Scope> =>
@@ -528,14 +522,14 @@ const EXPECTED_ISSUES: readonly IssueSummary[] = [
   },
   {
     type: "Error",
-    place: `${THROWN_FILE}:62`,
+    place: `${THROWN_FILE}:55`,
     count: 3,
     suppressed: 0,
     messages: ["3 the browser command died"],
   },
   {
     type: "Error",
-    place: `${THROWN_FILE}:51`,
+    place: `${THROWN_FILE}:46`,
     count: 2,
     suppressed: 0,
     messages: ["1 todo 1 is gone", "1 todo 2 is gone"],
@@ -598,7 +592,6 @@ const EXPECTED_ISSUES: readonly IssueSummary[] = [
   },
 ];
 
-/** The source lines around an issue hold the line it points at. */
 const contextHolds = (issue: Issue): boolean =>
   Option.exists(Option.all({ context: issue.context, place: issue.place }), ({ context, place }) =>
     Option.exists(Arr.get(context.lines, place.line - context.from), Str.isNonEmpty),
@@ -634,7 +627,6 @@ const LoggedException = Schema.Struct({
 
 const decodeLogs = Schema.decodeUnknownOption(Schema.Array(LoggedException));
 
-/** The exceptions a wide event carries in its logs, with whether the stack names `needle`. */
 const exceptionsOf =
   (needle: string) =>
   (event: Readonly<Record<string, unknown>>): Readonly<Record<string, unknown>> => ({
@@ -656,7 +648,6 @@ const isProbeFrame = ({ file }: { readonly file: string }): boolean =>
 const isConsoleError = ({ line, level }: ReceivedLine): boolean =>
   level === "error" && (line.message === "otlp.log" || line.message === "wide_event");
 
-/** What the logs and the report say, beside the issues. */
 const observedOf = (
   { report, lines, clientMaps }: Run,
   variant: Variant,

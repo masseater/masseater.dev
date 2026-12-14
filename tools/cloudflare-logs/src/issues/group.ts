@@ -37,12 +37,7 @@ export interface MessageCount {
   readonly count: number;
 }
 
-/**
- * The failures that share a key: a type at one statement of the app, or a
- * type and message.
- *
- * @hime5 cloudflare-logs.issues.group.issue
- */
+/** @hime5 cloudflare-logs.issues.group.issue */
 export interface Issue {
   readonly id: string;
   readonly scriptName: string;
@@ -57,11 +52,7 @@ export interface Issue {
   readonly context: Option.Option<Context & { readonly file: string }>;
 }
 
-/**
- * The failures a check caused on purpose through the probe of plover.
- *
- * @hime5 cloudflare-logs.issues.group.probe
- */
+/** @hime5 cloudflare-logs.issues.group.probe */
 export interface Probe {
   readonly scriptName: string;
   readonly type: string;
@@ -81,11 +72,7 @@ const BY_COUNT = Order.flip(
   Order.mapInput(Order.Number, ({ count }: { readonly count: number }) => count),
 );
 
-/**
- * The id of an issue, the same in every run for the same key.
- *
- * @internal
- */
+/** @internal */
 export const issueIdOf = (key: string): string =>
   ((Hash.string(key) + HASH_RANGE) % HASH_RANGE).toString(HEX);
 
@@ -186,12 +173,7 @@ const probeOf = ([, group]: readonly [string, Arr.NonEmptyReadonlyArray<Analysed
   };
 };
 
-/**
- * Groups the occurrences into issues and probes, adds to each issue the
- * failures its pages did not send again, and sums what nothing took.
- *
- * @internal
- */
+/** @internal */
 export const groupAll = (
   maps: Readonly<Record<string, TraceMap>>,
   analysed: readonly Analysed[],

@@ -12,13 +12,7 @@ const HEX = 16;
 /** @hime5 plover.sampling.range */
 const RANGE = 4_294_967_296;
 
-/**
- * A draw in [0, 1) that decides whether a trace or a log of this page is
- * kept: the first 8 hex digits of its trace id, so that every span and log
- * of one trace share it, or the draw of the page for a log without a trace.
- *
- * @internal
- */
+/** @internal */
 export const drawOf = (traceId: string | undefined, page: number): number =>
   pipe(
     Option.fromNullishOr(traceId),

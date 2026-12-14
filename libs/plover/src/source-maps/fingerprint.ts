@@ -15,12 +15,7 @@ const HEX = 16;
 /** @hime5 plover.source-maps.hash-range */
 const HASH_RANGE = 4_294_967_296;
 
-/**
- * The first line of a message, which names a failure without the response
- * body that may follow it.
- *
- * @internal
- */
+/** @internal */
 export const firstLine = (message: string): string =>
   pipe(
     Str.split("\n")(message),
@@ -28,13 +23,7 @@ export const firstLine = (message: string): string =>
     Option.getOrElse(() => ""),
   );
 
-/**
- * The fingerprint of an exception: its type, the first line of its message
- * and every frame of its stack, in the form both the browser and worker-logs
- * compute.
- *
- * @internal
- */
+/** @internal */
 export const fingerprintOf = (exception: {
   readonly type: string | undefined;
   readonly message: string;

@@ -17,24 +17,13 @@ const FUNCTIONS: readonly string[] = [
   "ArrowFunctionExpression",
 ];
 
-/** @hime5 cloudflare-logs.issues.statement.statement-suffixes */
-const STATEMENT_SUFFIXES: readonly string[] = ["Statement", "Declaration"];
-
-/** @hime5 cloudflare-logs.issues.statement.block */
-const BLOCK = "BlockStatement";
-
 /** @hime5 cloudflare-logs.issues.statement.first */
 const FIRST = 1;
 
 /** @hime5 cloudflare-logs.issues.statement.start */
 const START = 0;
 
-/**
- * A node of the ESTree that `parseAst` returns, with its place as indexes of
- * the source string.
- *
- * @hime5 cloudflare-logs.issues.statement.ast-node
- */
+/** @hime5 cloudflare-logs.issues.statement.ast-node */
 export interface AstNode {
   readonly type: string;
   readonly start: number;
@@ -80,18 +69,16 @@ const pathTo = (node: AstNode, offset: number): readonly AstNode[] => [
 
 const isFunction = (node: AstNode): boolean => Arr.contains(FUNCTIONS, node.type);
 
-const isStatement = (node: AstNode): boolean =>
-  node.type !== BLOCK &&
+const isBlock = (node: AstNode): boolean => Arr.isArray(node["body"]);
+
+const statementIn = (inside: readonly AstNode[]): Option.Option<AstNode> =>
   pipe(
-    STATEMENT_SUFFIXES,
-    Arr.some((suffix: string) => Str.endsWith(suffix)(node.type)),
+    Arr.head(inside),
+    Option.filter(isBlock),
+    Option.flatMap(() => Arr.get(inside, FIRST)),
   );
 
-/**
- * The program of a source file, or nothing when it does not parse.
- *
- * @internal
- */
+/** @internal */
 export const programOf = (file: string, source: string): Effect.Effect<Option.Option<AstNode>> =>
   Effect.map(
     Effect.promise(() => parse(file, source)),
@@ -136,8 +123,7 @@ const startIn = (path: readonly AstNode[]): Option.Option<number> => {
     onSome: (index) => {
       const inside = Arr.drop(path, index + FIRST);
       return pipe(
-        inside,
-        Arr.findFirst(isStatement),
+        statementIn(inside),
         Option.map((node) => node.start),
         Option.orElse(() => Option.flatMap(Arr.get(path, index), bodyStart)),
         Option.orElse(() => Option.map(Arr.get(path, index), (node) => node.start)),
@@ -146,16 +132,7 @@ const startIn = (path: readonly AstNode[]): Option.Option<number> => {
   });
 };
 
-/**
- * The first line of the outermost statement around a place of a source
- * file, inside the innermost function around it: the start of the body of
- * an arrow function whose body is an expression, or the statement of the
- * module outside any function. Two engines that point at different columns
- * of one statement give the same line, also when a minifier folded an `if`
- * into a conditional expression and one engine points at its condition.
- *
- * @internal
- */
+/** @internal */
 export const statementLine = (
   program: AstNode,
   source: string,

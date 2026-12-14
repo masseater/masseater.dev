@@ -31,24 +31,13 @@ const BUCKET_BINDING = "PLOVER_SOURCEMAPS_BUCKET";
 /** @hime5 cloudflare-logs.issues.versions.base-binding */
 const BASE_BINDING = "PLOVER_BASE";
 
-/**
- * Where the client maps of a website are kept.
- *
- * @hime5 cloudflare-logs.issues.versions.client-place
- */
+/** @hime5 cloudflare-logs.issues.versions.client-place */
 export interface ClientPlace {
   readonly bucketName: string;
   readonly base: string;
 }
 
-/**
- * What the Versions API gave for one version of a Worker: the modules and
- * maps it was uploaded with, or why it gave nothing. The place of the client
- * maps comes from the version, or from the deployed version when the version
- * is gone, since it does not change between versions.
- *
- * @hime5 cloudflare-logs.issues.versions.version-source
- */
+/** @hime5 cloudflare-logs.issues.versions.version-source */
 export type VersionSource =
   | {
       readonly status: "found";
@@ -84,7 +73,6 @@ const VersionBody = Schema.Struct({
   result: Schema.Struct({ modules: Modules, bindings: BindingsList }),
 });
 
-/** @hime5 cloudflare-logs.issues.versions.bindings */
 type Bindings = readonly (typeof Binding.Type)[];
 
 const textOf = (bindings: Bindings, name: string): Option.Option<string> =>
@@ -156,11 +144,7 @@ export interface VersionKey {
   readonly versionId: string;
 }
 
-/**
- * Reads one version of a Worker with its modules and maps.
- *
- * @internal
- */
+/** @internal */
 export const readVersion = Effect.fn("cloudflare-logs.issues.read-version")(function* readVersion(
   accountId: string,
   key: VersionKey,

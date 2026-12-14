@@ -35,12 +35,7 @@ export interface EventFailure {
   readonly frames: readonly unknown[];
 }
 
-/**
- * The issues of a range, what they are counted from, the failures the
- * probe caused, and the failures of each event by its id.
- *
- * @hime5 cloudflare-logs.issues.report.issues-report
- */
+/** @hime5 cloudflare-logs.issues.report.issues-report */
 export interface IssuesReport {
   readonly issues: readonly Issue[];
   readonly probes: readonly Probe[];
@@ -105,11 +100,7 @@ export const analysedWith = Effect.fn("cloudflare-logs.issues.analysed-with")(
   },
 );
 
-/**
- * Reads every failure of the range and groups it into issues.
- *
- * @internal
- */
+/** @internal */
 export const readIssues = Effect.fn("cloudflare-logs.issues.read-issues")(function* readIssues(
   options: IssuesOptions,
 ) {

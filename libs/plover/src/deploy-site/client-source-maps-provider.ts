@@ -24,10 +24,7 @@ const CONCURRENCY = 8;
 /** @hime5 plover.client-source-maps-provider.content-type */
 const CONTENT_TYPE = "application/json";
 
-/** @hime5 plover.client-source-maps-provider.attributes */
 type Attributes = ClientSourceMapsResource["Attributes"];
-
-/** @hime5 plover.client-source-maps-provider.input */
 
 /** @hime5 plover.client-source-maps-provider.upload-services */
 type UploadServices = CloudflareEnvironment | CloudflareOpContext;
@@ -132,10 +129,8 @@ const reconciled = (
   });
 
 /**
- * Keeps the source maps of the client build in the website's bucket. Mix it
- * into the providers of every stack that deploys a website.
- *
  * @stability experimental
+ * @hime5 plover.client-source-maps-provider.client-source-maps-provider
  */
 export const clientSourceMapsProvider = succeedProvider(ClientSourceMaps, {
   reconcile: ({ fqn, news, output }) => reconciled(news, fqn, Option.fromUndefinedOr(output)),

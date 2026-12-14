@@ -26,12 +26,7 @@ const loggersOf = (dev: boolean): Layer.Layer<never, never, OtelLoggerProvider> 
   return Logger.layer([otelLogger, Logger.tracerLogger], { mergeWithExisting: false });
 };
 
-/**
- * Sends the Effect logs of the page only through OpenTelemetry and the
- * events of their spans, and also to the console in a dev build.
- *
- * @internal
- */
+/** @internal */
 export const effectLogs = ({ logs }: Processors, dev: boolean): Layer.Layer<never> =>
   Arr.match(logs, {
     onEmpty: () => Layer.empty,

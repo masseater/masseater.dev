@@ -65,13 +65,13 @@ After a deploy, check that spans really arrive. The sink check of `@r_masseater/
 
 ## Read errors in the original source
 
-Read the errors of a plover app with `worker-logs` of `tools/cloudflare-logs`, not with Workers Issues: run `vp run --filter cloudflare-logs worker-logs` with `SERVICE` set to the Worker's name and `MINUTES` (or `FROM_MS` and `TO_MS`) set to the period. Its `issues` section groups every failure of the browser and of the Worker and points each group at the `.ts` line that threw, with the source around it. It reads the Worker's maps through the Versions API and the browser's maps from the R2 bucket that `website()` fills, because the client serves no `.map` file.
+Read the errors of a plover app with `worker-logs`, not with Workers Issues: run `vp run --filter cloudflare-logs worker-logs` with `SERVICE` set to the Worker's name and `MINUTES` (or `FROM_MS` and `TO_MS`) set to the period. Its `issues` section groups every failure of the browser and of the Worker and points each group at the `.ts` line that threw, with the source around it. It reads the Worker's maps through the Versions API and the browser's maps from the R2 bucket that `website()` fills, because the client serves no `.map` file.
 
 In server code, write a caught error to an Effect log with its cause, such as `Effect.logError("todo.sync.failed", cause)`, and add no `console.error`: the log carries `exception.type`, `exception.message` and `exception.stacktrace`, and the request's wide event keeps them in `logs[]`.
 
 - A group is one type and one place in the app's code. The four failure types of plover, `PloverServerDefect`, `PloverServerDenied`, `PloverServerRejected` and `PloverTransportFailure`, group by type and the first line of the message, such as `HTTP 400 AddTodo`, so that the 400 of two endpoints stay apart.
 - Read the counts beside the `denominator` section: the period really counted, the events read, the Worker's head sampling rate, and the `exception` events of Cloudflare by origin. A 5xx that Cloudflare answers, such as an exceeded CPU time, appears twice, as the Worker's exception and as the browser's `PloverServerRejected`.
-- `probes` holds what plover's probe made. It never counts in `issues`. With the secret `PLOVER_PROBE_SECRET` in the `x-plover-probe` header, `<base>_plover/probe` answers a page that throws a TypeError and calls a command that dies on the Worker; without it, the path answers 404. Dispatching the `task` workflow with the task `probe-production` opens it in med-db and mosaic in Chrome and in the WebKit of an iPhone.
+- `probes` holds what plover's probe made. It never counts in `issues`. With the secret `PLOVER_PROBE_SECRET` in the `x-plover-probe` header, `<base>_plover/probe` answers a page that throws a TypeError and calls a command that dies on the Worker; without it, the path answers 404. Dispatching the `task` workflow with the task `probe-production` opens it in the deployed apps in Chrome and in the WebKit of an iPhone.
 
 In the browser:
 
@@ -80,7 +80,7 @@ In the browser:
 - `plover({ browserSampleRate })` keeps that share of the spans and logs, chosen by trace ID so that a trace stays whole, and once a page for logs without one. Warn and above and error spans are always sent. The default is 1.
 - Effect logs reach the console only in a dev build.
 
-Each day the governor of `tools/work-metrics` lowers the sampling rate of the Workers whose logs pass a daily limit, one for the Workers that `website()` tags `plover-website` and one for the others. It records the rate in the `governor-demotions` KV namespace, the deploy keeps it, and the record goes once the Worker's full volume would fit again.
+Each day the governor lowers the sampling rate of the Workers whose logs pass a daily limit, one for the Workers that `website()` tags `plover-website` and one for the others. It records the rate in the `governor-demotions` KV namespace, the deploy keeps it, and the record goes once the Worker's full volume would fit again.
 
 Workers Logs keeps every event for 7 days, and `issues` reads only that. The R2 archive keeps 1% of the successful requests and is not resolved to the source. A stack longer than 16,384 characters can be cut.
 

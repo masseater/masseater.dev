@@ -14,13 +14,6 @@ const absoluteOf = (relativeSourcePath: string, sourcemapPath: string): string =
 const rootPrefix = (repositoryRoot: string): string =>
   decodeURIComponent(pathToFileURL(`${repositoryRoot}/`).pathname);
 
-/**
- * Rewrites a source of a map to its path from the repository root, so that
- * a resolved frame names a file the repository has. Paths through
- * node_modules stay as rolldown wrote them.
- *
- * @internal
- */
 const repositoryPaths =
   (repositoryRoot: string) =>
   (relativeSourcePath: string, sourcemapPath: string): string => {
@@ -35,12 +28,7 @@ const repositoryPaths =
     return Str.slice(prefix.length)(absolute);
   };
 
-/**
- * The sourcemapPathTransform of both builds of an app whose Vite root is
- * `root`.
- *
- * @internal
- */
+/** @internal */
 export const sourcemapPathTransformOf = (
   root: string | undefined,
 ): ((relativeSourcePath: string, sourcemapPath: string) => string) =>

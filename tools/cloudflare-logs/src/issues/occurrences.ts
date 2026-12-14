@@ -14,11 +14,7 @@ import type { FlatEvent } from "./event.ts";
 import { BRANCHES, KEYS } from "./keys.ts";
 import type { Branch } from "./keys.ts";
 
-/**
- * The type of a Worker failure that carries no exception.
- *
- * @hime5 cloudflare-logs.issues.occurrences.no-exception
- */
+/** @hime5 cloudflare-logs.issues.occurrences.no-exception */
 export const NO_EXCEPTION = "(no exception)";
 
 /** @hime5 cloudflare-logs.issues.occurrences.error-levels */
@@ -30,13 +26,7 @@ const REPEATED = "exception.repeated";
 /** @hime5 cloudflare-logs.issues.occurrences.side */
 export type Side = "browser" | "worker";
 
-/**
- * One failure: a log of the browser, one Error log of a wide event, the
- * exception event of a failure that has no wide event, or the Error log of a
- * Worker that runs in the runner.
- *
- * @hime5 cloudflare-logs.issues.occurrences.occurrence
- */
+/** @hime5 cloudflare-logs.issues.occurrences.occurrence */
 export interface Occurrence {
   readonly id: string;
   readonly eventId: string;
@@ -50,22 +40,14 @@ export interface Occurrence {
   readonly fingerprint: Option.Option<string>;
 }
 
-/**
- * The count of the browser failures that a page did not send again.
- *
- * @hime5 cloudflare-logs.issues.occurrences.suppressed
- */
+/** @hime5 cloudflare-logs.issues.occurrences.suppressed */
 export interface Suppressed {
   readonly scriptName: string;
   readonly fingerprint: string;
   readonly count: number;
 }
 
-/**
- * A read event: its id, time, flat keys and source.
- *
- * @hime5 cloudflare-logs.issues.occurrences.read-event
- */
+/** @hime5 cloudflare-logs.issues.occurrences.read-event */
 export interface ReadEvent {
   readonly id: string;
   readonly time: number;
@@ -90,7 +72,6 @@ const versionOf = (event: ReadEvent): Option.Option<string> =>
     Option.orElse(() => stringAt(event.source, "worker.script_version.id")),
   );
 
-/** @hime5 cloudflare-logs.issues.occurrences.base */
 type Base = Pick<Occurrence, "eventId" | "time" | "scriptName" | "versionId" | "side">;
 
 const base = (event: ReadEvent, side: Side): Base => ({
@@ -214,13 +195,7 @@ const wideOccurrences = (event: ReadEvent): readonly Occurrence[] => {
   return pipe(failed, Arr.map(logOccurrence(event)));
 };
 
-/** The failures an event holds, read by the branch of the query it matched. */
-/**
- * The branches of the query in the order an event is read by, with how each
- * reads its failures.
- *
- * @hime5 cloudflare-logs.issues.occurrences.readers
- */
+/** @hime5 cloudflare-logs.issues.occurrences.readers */
 const READERS: readonly (readonly [Branch, (event: ReadEvent) => readonly Occurrence[]])[] = [
   ["suppressed", (): readonly Occurrence[] => []],
   ["wide", wideOccurrences],
@@ -229,7 +204,6 @@ const READERS: readonly (readonly [Branch, (event: ReadEvent) => readonly Occurr
   ["browser", (event): readonly Occurrence[] => [browserOccurrence(event)]],
 ];
 
-/** The failures an event holds, read by the branch of the query it matched. */
 export const occurrencesOf = (event: ReadEvent): readonly Occurrence[] =>
   pipe(
     READERS,
@@ -237,7 +211,6 @@ export const occurrencesOf = (event: ReadEvent): readonly Occurrence[] =>
     Option.match({ onNone: () => [], onSome: ([, read]) => read(event) }),
   );
 
-/** The count of the failures a page did not send, when the event holds one. */
 export const suppressedOf = (event: ReadEvent): Option.Option<Suppressed> => {
   if (!matches(BRANCHES.suppressed, event.flat)) {
     return Option.none();

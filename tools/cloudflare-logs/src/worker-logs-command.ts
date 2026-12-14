@@ -164,7 +164,6 @@ const printEvents = Effect.fn("cloudflare-logs.print-events")(function* printEve
   yield* Option.match(report, { onNone: () => Effect.void, onSome: printIssues });
 });
 
-/** @hime5 cloudflare-logs.worker-logs-command.time-window */
 type Window = ReturnType<typeof splitTimeWindow>;
 
 const reportOf = (

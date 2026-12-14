@@ -7,6 +7,7 @@ const DAY = 86_400_000;
 
 /** @hime5 plover.map-uploads-test.today */
 const TODAY = 100;
+/** @hime5 plover.map-uploads-test.now */
 const NOW = TODAY * DAY;
 
 describe("uploadsOf", () => {

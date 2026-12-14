@@ -27,9 +27,6 @@ const tagOf = (todo: unknown): string => {
 };
 
 /**
- * Reads a property of `undefined` outside any Effect, so that the browser
- * reports a TypeError nobody catches.
- *
  * @hime5 plover-todo.thrown.throw-type-error
  * @stability experimental
  */
@@ -40,8 +37,6 @@ export const ThrowTypeError = Command.make("failures/ThrowTypeError", {}, () =>
 );
 
 /**
- * Throws, from one line, an error whose message names a new todo each time.
- *
  * @hime5 plover-todo.thrown.throw-with-id
  * @stability experimental
  */
@@ -53,8 +48,6 @@ export const ThrowWithId = Command.make("failures/ThrowWithId", {}, () =>
 );
 
 /**
- * A command of the browser that dies.
- *
  * @hime5 plover-todo.thrown.die-in-browser
  * @stability experimental
  */

@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import {
   Array as Arr,
@@ -11,6 +13,7 @@ import {
   String as Str,
   pipe,
 } from "effect";
+import type { PlatformError } from "effect";
 import { parse } from "vite-plus";
 import { expect, test } from "vite-plus/test";
 
@@ -31,7 +34,10 @@ const Property = Schema.Struct({
 });
 
 /** @hime5 plover.alchemy-build-path-test.context-argument */
-const ContextArgument = Schema.Struct({ properties: Schema.Array(Property) });
+const ContextArgument = Schema.Struct({ properties: Schema.Array(Schema.Unknown) });
+
+/** @hime5 plover.alchemy-build-path-test.decode-property */
+const decodeProperty = Schema.decodeUnknownOption(Property);
 
 /** @hime5 plover.alchemy-build-path-test.context-call */
 const ContextCall = Schema.Struct({
@@ -66,35 +72,57 @@ const WHITE_SPACE = /\s+/gu;
 const compact = (text: string): string =>
   pipe(text, Str.replaceAll(WHITE_SPACE, ""), Str.replaceAll(",}", "}"));
 
-const contextArgument = Effect.gen(function* read() {
-  const fs = yield* FileSystem.FileSystem;
+const argumentIn = (
+  file: string,
+): Effect.Effect<
+  readonly (readonly string[])[],
+  PlatformError.PlatformError,
+  FileSystem.FileSystem
+> =>
+  Effect.gen(function* read() {
+    const fs = yield* FileSystem.FileSystem;
+    const code = yield* fs.readFileString(file);
+    const parsed = yield* Effect.promise(() => parse(file, code));
+    const textOf = ({ key, value }: typeof Property.Type): readonly string[] => [
+      key.name,
+      compact(Str.slice(value.start, value.end)(code)),
+    ];
+    return pipe(
+      Arr.head(callsIn(parsed.program)),
+      Option.map(({ arguments: [argument] }) =>
+        pipe(
+          argument.properties,
+          Arr.map((property) => decodeProperty(property)),
+          Arr.getSomes,
+          Arr.map(textOf),
+        ),
+      ),
+      Option.getOrElse((): readonly (readonly string[])[] => []),
+    );
+  });
+
+/** @hime5 plover.alchemy-build-path-test.alchemy-file */
+const alchemyFile = Effect.gen(function* alchemy() {
   const path = yield* Path.Path;
   const entry = yield* path.fromFileUrl(new URL(PACKAGE));
-  const file = path.join(path.dirname(entry), ...PROVIDER);
-  const code = yield* fs.readFileString(file);
-  const parsed = yield* Effect.promise(() => parse(file, code));
-  const calls = callsIn(parsed.program);
-  const textOf = ({ key, value }: typeof Property.Type): readonly string[] => [
-    key.name,
-    compact(Str.slice(value.start, value.end)(code)),
-  ];
-  return Option.match(Arr.head(calls), {
-    onNone: () => [],
-    onSome: ({ arguments: [argument] }) => Arr.map(textOf)(argument.properties),
-  });
+  return path.join(path.dirname(entry), ...PROVIDER);
 });
 
-/**
- * plover rebuilds a website for its source maps through the same source
- * Alchemy builds the Worker with, and makes the context with the arguments
- * that WorkerProvider passes. When Alchemy changes that call, the rebuild has
- * to change with it.
- */
+/** @hime5 plover.alchemy-build-path-test.name */
+const NAME = 1;
+
+const nameOf = (property: readonly string[]): readonly string[] => Arr.take(property, NAME);
+
+const namesOf = (properties: readonly (readonly string[])[]): readonly string[] =>
+  pipe(properties, Arr.flatMap(nameOf));
+
 test("Alchemy makes the build context of a Worker with the arguments plover copies", () =>
   Effect.gen(function* copied() {
-    const properties = yield* contextArgument;
+    const provider = yield* alchemyFile;
+    const alchemy = yield* argumentIn(provider);
+    const copy = yield* argumentIn(fileURLToPath(new URL("./rebuilt.ts", import.meta.url)));
 
-    expect(properties).toStrictEqual([
+    expect(alchemy).toStrictEqual([
       ["dotAlchemy", "dotAlchemy"],
       ["id", "id"],
       ["fqn", "fqn"],
@@ -104,4 +132,5 @@ test("Alchemy makes the build context of a Worker with the arguments plover copi
       ["stack", "{name:stack.name,stage:stack.stage}"],
       ["selfUrl", "opts.selfUrl"],
     ]);
+    expect([...namesOf(copy), "selfUrl"]).toStrictEqual(namesOf(alchemy));
   }).pipe(Effect.provide(nodeServices), Effect.runPromise));

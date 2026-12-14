@@ -31,8 +31,6 @@ const CURRENT_DIRECTORY = ".";
 /** @hime5 plover.found-maps.concurrency */
 const CONCURRENCY = 8;
 
-/** @hime5 plover.found-maps.input */
-
 /**
  * @hime5 plover.found-maps.files
  * @internal
@@ -95,11 +93,7 @@ const listedIn = (
     return yield* Effect.forEach(maps, hashedIn(directory, base), { concurrency: CONCURRENCY });
   });
 
-/**
- * The source maps of the client build, keyed as `clientMapKey` keys them.
- *
- * @internal
- */
+/** @internal */
 export const foundIn = (
   input: ClientSourceMapsProps,
 ): Effect.Effect<Found, PlatformError.PlatformError, Files> =>
@@ -117,11 +111,7 @@ export const foundIn = (
     };
   });
 
-/**
- * Builds the website again and finds the source maps it leaves.
- *
- * @internal
- */
+/** @internal */
 export const rebuiltFound = (
   input: ClientSourceMapsProps,
   fqn: string,

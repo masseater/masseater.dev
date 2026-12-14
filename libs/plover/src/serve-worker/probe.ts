@@ -55,12 +55,16 @@ const isProbe: Effect.Effect<boolean, never, HttpServerRequest.HttpServerRequest
   },
 );
 
+/** @hime5 plover.probe.missing-response */
 const missing = HttpServerResponse.empty({ status: MISSING });
 
+/** @hime5 plover.probe.without-app */
 const withoutApp = Str.replace("<!--app-html-->", "")(template);
 
+/** @hime5 plover.probe.probe-html */
 const probeHtml = Str.replace("</head>", `<meta name="${PROBE_META}"></head>`)(withoutApp);
 
+/** @hime5 plover.probe.shown-page */
 const shownPage = Effect.sync(() => HttpServerResponse.html(probeHtml));
 
 const probeCause = (): HttpClientError.HttpClientError => {
@@ -69,6 +73,7 @@ const probeCause = (): HttpClientError.HttpClientError => {
   return new HttpClientError.HttpClientError({ reason });
 };
 
+/** @hime5 plover.probe.probe-defect */
 const probeDefect = Effect.suspend(() =>
   Effect.die(PloverProbeDefect.make({ message: "plover probe", cause: probeCause() })),
 ).pipe(
@@ -89,13 +94,7 @@ const guarded = (
     ),
   );
 
-/**
- * The probe of plover: with the secret in its header, a GET answers a page
- * whose client throws, and a POST dies on the Worker. Without it both are
- * missing.
- *
- * @internal
- */
+/** @internal */
 export const probeLayer: Layer.Layer<never, never, HttpRouter.HttpRouter> = Layer.mergeAll(
   HttpRouter.add("GET", probePath(base), guarded(shownPage)),
   HttpRouter.add("POST", probePath(base), guarded(probeDefect)),

@@ -75,10 +75,6 @@ const atomTracing = Layer.effectDiscard(
 );
 
 /**
- * How the page measures itself, which the build writes into the client:
- * the share of the logs below Warn and of the spans without an error that
- * it sends, and whether it is a dev build.
- *
  * @hime5 plover.telemetry.browser-options
  * @internal
  */

@@ -44,13 +44,7 @@ const changed =
 
 const keyOf = ([key]: readonly [string, unknown]): string => key;
 
-/**
- * Plans the source maps of one deploy: puts every listed key that the state
- * has not seen with the same content, marks every listed key as seen now, and
- * deletes the keys that no deploy has listed for 30 days.
- *
- * @internal
- */
+/** @internal */
 export const uploadsOf = (
   listed: Readonly<Record<string, string>>,
   entries: Entries,

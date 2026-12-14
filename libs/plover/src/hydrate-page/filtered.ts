@@ -44,10 +44,6 @@ const ONE_MORE = 1;
 const SCOPE = "plover";
 
 /**
- * What the filters of one page remember: the draw of the page, the
- * fingerprints already sent, and how many of each were held back since the
- * page was last left.
- *
  * @hime5 plover.filtered.page
  * @internal
  */
@@ -137,14 +133,7 @@ const suppressedSent = (page: Page): void => {
   MutableHashMap.clear(page.held);
 };
 
-/**
- * Passes on to `inner` only the logs the page keeps: it drops what the
- * Worker already logged, lowers to Warn what the person's own access or
- * connection caused, sends each fingerprint once a page, and samples the
- * logs below Warn. Leaving the page sends how many were held back.
- *
- * @internal
- */
+/** @internal */
 export const filteredLogs = (page: Page, inner: LogRecordProcessor): LogRecordProcessor => ({
   onEmit: (record: ReadWriteLogRecord, context?: Context): void => {
     if (keptLog(page, record)) {
@@ -158,11 +147,7 @@ export const filteredLogs = (page: Page, inner: LogRecordProcessor): LogRecordPr
   shutdown: (): Promise<void> => inner.shutdown(),
 });
 
-/**
- * Passes on to `inner` the spans that failed and the sampled others.
- *
- * @internal
- */
+/** @internal */
 export const filteredSpans = (page: Page, inner: SpanProcessor): SpanProcessor => ({
   onStart: (span: Span, context: Context): void => {
     inner.onStart(span, context);

@@ -15,11 +15,6 @@ import { serviceNameOf } from "./sources.ts";
 /** @hime5 plover.vite-plugins.plover-options */
 export interface PloverOptions {
   readonly cloudflare?: CloudflareVitePluginOptions;
-  /**
-   * The share, from 0 to 1, of the browser logs below Warn and of the spans
-   * without an error that each page sends. Warn and above are always sent.
-   * Defaults to 1.
-   */
   readonly browserSampleRate?: number;
 }
 

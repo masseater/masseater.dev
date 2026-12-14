@@ -15,12 +15,7 @@ export type Json = Readonly<Record<string, unknown>>;
 const present = <Value>(key: string, value: Option.Option<Value>): Json =>
   Option.match(value, { onNone: () => ({}), onSome: (found) => ({ [key]: found }) });
 
-/**
- * Prints a value as one line of JSON, redacted except for the fields given
- * apart, which hold lines of the source.
- *
- * @internal
- */
+/** @internal */
 export const printJson = (
   value: Json,
   verbatim: Json = {},
@@ -71,12 +66,7 @@ const denominatorJson = (denominator: Denominator): Json => ({
 
 const probeJson = (probe: Probe): Json => ({ ...probe });
 
-/**
- * Prints the issues, what they are counted from, and the failures of the
- * probe, each as its own section.
- *
- * @internal
- */
+/** @internal */
 export const printIssues = Effect.fn("cloudflare-logs.issues.print")(function* printIssues(
   report: IssuesReport,
 ) {
@@ -95,11 +85,7 @@ export const printIssues = Effect.fn("cloudflare-logs.issues.print")(function* p
   });
 });
 
-/**
- * An event of the list with the failures it holds, when it holds any.
- *
- * @internal
- */
+/** @internal */
 export const withFailures =
   (report: IssuesReport) =>
   <Event extends { readonly id?: string }>(

@@ -9,12 +9,7 @@ import { analysedWith, byEventOf } from "./report.ts";
 import { localSources } from "./trace.ts";
 import type { LocalWorker } from "./trace.ts";
 
-/**
- * The issues of the failures a Worker built on this machine logged, read
- * the way a run reads them from Workers Logs, with the maps of the build.
- *
- * @internal
- */
+/** @internal */
 export const localIssues = Effect.fn("cloudflare-logs.issues.local-issues")(function* localIssues(
   worker: LocalWorker,
   service: string,

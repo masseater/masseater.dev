@@ -8,12 +8,7 @@ const SEPARATOR = ".";
 /** @hime5 cloudflare-logs.issues.event.least-taken */
 const LEAST_TAKEN = 1;
 
-/**
- * An event of Workers Logs with every field under the key that queries name
- * it by.
- *
- * @hime5 cloudflare-logs.issues.event.flat-event
- */
+/** @hime5 cloudflare-logs.issues.event.flat-event */
 export type FlatEvent = Readonly<Record<string, unknown>>;
 
 /** @hime5 cloudflare-logs.issues.event.entry */
@@ -42,7 +37,6 @@ const flattenInto = (prefix: string, value: unknown): readonly Entry[] => {
   return [[prefix, value]];
 };
 
-/** Flattens an object to the dotted keys Workers Logs filters by. */
 export const flatten = (value: unknown): FlatEvent => Rec.fromEntries(flattenInto("", value));
 
 const splitAt = (parts: readonly string[], taken: number): readonly [string, string] => [
@@ -50,10 +44,6 @@ const splitAt = (parts: readonly string[], taken: number): readonly [string, str
   Arr.join(Arr.drop(parts, taken), SEPARATOR),
 ];
 
-/**
- * The value under a dotted path, whether the object nests it or keeps the
- * dots in one key, as the browser receiver and workers-otel write both.
- */
 export const valueAt = (value: unknown, path: string): Option.Option<unknown> => {
   if (!Predicate.isObject(value)) {
     return Option.none();
@@ -77,11 +67,9 @@ export const valueAt = (value: unknown, path: string): Option.Option<unknown> =>
   );
 };
 
-/** The string under a dotted path. */
 export const stringAt = (value: unknown, path: string): Option.Option<string> =>
   Option.filter(valueAt(value, path), Predicate.isString);
 
-/** The number under a dotted path. */
 export const numberAt = (value: unknown, path: string): Option.Option<number> =>
   Option.filter(valueAt(value, path), Predicate.isNumber);
 
@@ -105,7 +93,6 @@ const OPERATIONS: Readonly<
     ),
 };
 
-/** Whether an event passes a filter the way the query API applies it. */
 export const matches = (filter: Filter, event: FlatEvent): boolean => {
   if (!("kind" in filter)) {
     return OPERATIONS[filter.operation](Rec.get(event, filter.key), filter.value);

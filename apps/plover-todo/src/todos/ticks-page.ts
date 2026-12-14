@@ -4,11 +4,7 @@ import { Html } from "effect/ui/html";
 
 import { FailureMessage, Ticks } from "#/failures/index.ts";
 
-/**
- * A page that reads a stream which dies after its first numbers.
- *
- * @stability experimental
- */
+/** @stability experimental */
 export const TicksPage = Html.component({
   name: "TicksPage",
   model: Schema.Struct({}),

@@ -16,11 +16,7 @@ Object.defineProperty(document, "visibilityState", { value: "hidden", configurab
 document.dispatchEvent(new Event("visibilitychange"));
 `;
 
-/**
- * The probe of each app, from the base the app is served under.
- *
- * @hime5 plover-todo.probe-production.targets
- */
+/** @hime5 plover-todo.probe-production.targets */
 const TARGETS: readonly string[] = [
   "https://med-db.masseater.dev/_plover/probe",
   "https://masseater.dev/mosaic/_plover/probe",
@@ -33,7 +29,6 @@ interface Engine {
   readonly device: BrowserContextOptions;
 }
 
-/** Chrome on the runner, and WebKit as an iPhone. */
 const ENGINES: readonly Engine[] = [
   { type: chromium, launch: { channel: "chrome" }, device: {} },
   { type: webkit, launch: {}, device: devices["iPhone 15"] },
@@ -49,7 +44,6 @@ const isLogs = Str.endsWith(LOGS_SENT);
 
 const taggedError = Schema.TaggedError;
 
-/** The URL answered a page that is not plover's probe, as when the secret is wrong. */
 export class NotProbe extends taggedError<NotProbe, { readonly brand: unique symbol }>()(
   "NotProbe",
   {
@@ -57,6 +51,7 @@ export class NotProbe extends taggedError<NotProbe, { readonly brand: unique sym
   },
 ) {}
 
+/** @hime5 plover-todo.probe-production.probe-meta */
 const probeMeta = `meta[name="${PROBE_META}"]`;
 
 /** @hime5 plover-todo.probe-production.none */
@@ -64,7 +59,6 @@ const NONE = 0;
 
 const isShown = (metas: number): boolean => metas > NONE;
 
-/** Opens the probe, lets it throw and die, then hides the page so that it sends its logs. */
 const probed =
   (browser: Browser, device: BrowserContextOptions, secret: string) =>
   (url: string): Effect.Effect<void, NotProbe> =>
@@ -92,10 +86,6 @@ const probed =
       (context) => Effect.promise(() => context.close()),
     );
 
-/**
- * Makes the browser exception and the Worker defect of plover's probe in
- * every app of {@link TARGETS}, in Chrome and in the WebKit of an iPhone.
- */
 export const probeProduction: Effect.Effect<void, Config.ConfigError | NotProbe> = Effect.gen(
   function* probe() {
     const secret = yield* Config.Redacted("PLOVER_PROBE_SECRET");

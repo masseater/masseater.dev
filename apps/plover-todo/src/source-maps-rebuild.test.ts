@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+
 import { resolveBuildEnv } from "@alchemy.run/cloudflare/Workers/BuildEnv";
 import { getCompatibility } from "@alchemy.run/cloudflare/Workers/Compatibility";
 import { makeSourceContext, resolveSource } from "@alchemy.run/cloudflare/Workers/Source";
@@ -8,7 +10,8 @@ import { Stack } from "alchemy/Stack";
 import { Array as Arr, Effect, FileSystem, Layer, Option, String as Str } from "effect";
 import { expect, test } from "vite-plus/test";
 
-const { appRoot } = ploverTodo;
+/** @hime5 plover-todo.source-maps-rebuild-test.app-root */
+const appRoot = fileURLToPath(new URL("./..", import.meta.url));
 
 /** @hime5 plover-todo.source-maps-rebuild-test.worker */
 const WORKER = { id: "Web", fqn: "Web", name: "plover-todo-web" };
@@ -40,6 +43,7 @@ const withFreshArtifacts = <Value, Failure, Needs>(
 ): Effect.Effect<Value, Failure, Exclude<Needs, Artifacts>> =>
   Effect.provideService(effect, Artifacts, makeScopedArtifacts(createArtifactStore(), WORKER.fqn));
 
+/** @hime5 plover-todo.source-maps-rebuild-test.deploy-build */
 const deployBuild = Effect.gen(function* deploy() {
   const source = yield* resolveSource(PROPS);
   const env = yield* resolveBuildEnv(PROPS.env, NO_URL);
@@ -61,6 +65,7 @@ const deployBuild = Effect.gen(function* deploy() {
 /** @hime5 plover-todo.source-maps-rebuild.is-map */
 const isMap = Str.endsWith(".map");
 
+/** @hime5 plover-todo.source-maps-rebuild-test.map-keys */
 const mapKeys = FileSystem.FileSystem.use((fs) => fs.readDirectory(MAPS, { recursive: true })).pipe(
   Effect.map(Arr.filter<string>(isMap)),
 );

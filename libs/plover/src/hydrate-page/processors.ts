@@ -21,7 +21,6 @@ export interface Processors {
   readonly logs: readonly LogRecordProcessor[];
 }
 
-/** @internal */
 const processorsWith = (traces: string, logs: string, page: Page): Processors => {
   const document = createLocationDocumentProvider();
   return {

@@ -14,10 +14,6 @@ const FIRST_LINE = 1;
 const COLUMN_BASE = 1;
 
 /**
- * Why a frame could not be traced back to its source: no map for its file,
- * the version that served it has expired, the map has no position for it,
- * or the token may not read the map.
- *
  * @hime5 plover.source-maps.unresolved
  * @internal
  */
@@ -32,20 +28,10 @@ export interface Context {
   readonly lines: readonly string[];
 }
 
-/**
- * A map that frames are traced through, read once per file.
- *
- * @internal
- */
+/** @internal */
 export const traceMapOf = (map: SourceMapInput): TraceMap => new TraceMap(map);
 
-/**
- * The place in the source of a frame of the generated code. The source is
- * the path the build wrote, from the repository root for the files of the
- * repository.
- *
- * @internal
- */
+/** @internal */
 export const originalFrame = (map: TraceMap, frame: Frame): Option.Option<Frame> => {
   const found = originalPositionFor(map, {
     line: frame.line,
@@ -62,11 +48,7 @@ export const originalFrame = (map: TraceMap, frame: Frame): Option.Option<Frame>
   });
 };
 
-/**
- * The lines around a traced frame, from the sources the map carries.
- *
- * @internal
- */
+/** @internal */
 export const contextOf = (map: TraceMap, frame: Frame): Option.Option<Context> =>
   pipe(
     Option.fromNullishOr(sourceContentFor(map, frame.file)),

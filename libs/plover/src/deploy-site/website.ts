@@ -34,14 +34,12 @@ export type WebsiteProps<Bindings extends Workers.WorkerBindingProps = Workers.W
     Readonly<{
       assets?: Omit<Workers.AssetsConfig, "notFoundHandling">;
       limits: NonNullable<Website.ViteProps["limits"]> & Readonly<{ cpuMs: number }>;
-      /** The Vite `base` of the app, `/` unless the app is served under a path. */
       base?: string;
     }>;
 
 /**
- * The bindings that every website gets.
- *
  * @stability experimental
+ * @hime5 plover.website.plover-bindings
  */
 export type PloverBindings = Readonly<{
   REQUEST_METRICS: AnalyticsEngine.Dataset;

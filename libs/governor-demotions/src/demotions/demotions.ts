@@ -25,7 +25,6 @@ const DemotionJson = Schema.fromJsonString(Demotion);
 
 const taggedError = Schema.TaggedError;
 
-/** @hime5 governor-demotions.demotions.namespace-not-found */
 export class DemotionsNamespaceNotFound extends taggedError<
   DemotionsNamespaceNotFound,
   { readonly brand: unique symbol }

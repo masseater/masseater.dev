@@ -8,13 +8,7 @@ import { programOf, statementLine } from "./statement.ts";
 import type { AstNode } from "./statement.ts";
 import type { Traced } from "./trace.ts";
 
-/**
- * The types plover makes from a response of the server. Their first frame is
- * the same line of plover for every endpoint and status, so they are grouped
- * by their message.
- *
- * @hime5 cloudflare-logs.issues.analyse.plover-types
- */
+/** @hime5 cloudflare-logs.issues.analyse.plover-types */
 const PLOVER_TYPES: readonly string[] = [
   "PloverServerDefect",
   "PloverServerDenied",
@@ -22,18 +16,12 @@ const PLOVER_TYPES: readonly string[] = [
   "PloverTransportFailure",
 ];
 
-/**
- * The paths a frame of the app does not contain.
- *
- * @hime5 cloudflare-logs.issues.analyse.outside-app
- */
+/** @hime5 cloudflare-logs.issues.analyse.outside-app */
 const OUTSIDE_APP: readonly string[] = ["libs/plover/", "libs/effect-ui/", "node_modules"];
 
 /** @hime5 cloudflare-logs.issues.analyse.separator */
 const SEPARATOR = "\n";
 
-/** @hime5 cloudflare-logs.issues.analyse.trace-map */
-/** @hime5 cloudflare-logs.issues.trace-map */
 export type TraceMap = ReturnType<typeof traceMapOf>;
 
 /** @hime5 cloudflare-logs.issues.analyse.app-frame */
@@ -42,11 +30,7 @@ interface AppFrame {
   readonly mapId: string;
 }
 
-/**
- * One occurrence with its traced frames and the key of its issue.
- *
- * @hime5 cloudflare-logs.issues.analyse.analysed
- */
+/** @hime5 cloudflare-logs.issues.analyse.analysed */
 export interface Analysed {
   readonly occurrence: Occurrence;
   readonly traced: readonly Traced[];
@@ -101,7 +85,6 @@ const programId = (app: AppFrame): string => `${app.mapId}${SEPARATOR}${app.fram
 const PARSE_CONCURRENCY = 4;
 
 /** @hime5 cloudflare-logs.issues.analyse.programs */
-/** @hime5 cloudflare-logs.issues.programs */
 export type Programs = Readonly<Record<string, readonly [AstNode, string]>>;
 
 const parsedOf =
@@ -120,11 +103,7 @@ const parsedOf =
     });
   };
 
-/**
- * Parses each source file the frames of the app point into, once.
- *
- * @internal
- */
+/** @internal */
 export const readPrograms = Effect.fn("cloudflare-logs.issues.read-programs")(
   function* readPrograms(
     maps: Readonly<Record<string, TraceMap>>,
@@ -161,13 +140,7 @@ const placeOf = (programs: Programs, app: AppFrame): Analysed["place"] => {
   );
 };
 
-/**
- * The occurrence with the key it is grouped by: the types plover makes by
- * their message, a frame of the app by the statement around it, anything
- * else by its message, always with the Worker it came from.
- *
- * @internal
- */
+/** @internal */
 export const analyse = (
   programs: Programs,
   occurrence: Occurrence,
