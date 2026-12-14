@@ -1,11 +1,13 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { LocalizedText } from "@masseater.dev/plover";
 import { formatList, verbatim } from "@masseater.dev/plover";
+import { Mark, Series, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
 import { pointsOf, toPercentPoints } from "#/benchmark/format.ts";
+import type { ModelSeries } from "#/benchmark/model-color.ts";
 import {
   AXIS_FONT,
   DetailCard,
@@ -71,7 +73,7 @@ type Interval = Readonly<{ lower: number; upper: number }>;
 type BarPoint = Readonly<{
   key: string;
   label: string;
-  color: string;
+  tint: ModelSeries;
   value: number;
   detail: Detail;
   interval: Option.Option<Interval>;
@@ -84,7 +86,7 @@ const toPoint = (row: ChartRow): readonly BarPoint[] => {
   const base = {
     key: row.key,
     label: row.label,
-    color: row.color,
+    tint: row.tint,
     value: toPercentPoints(row.ratio),
     detail: row.detail,
   };
@@ -169,7 +171,7 @@ const row = <Msg>({
 }>): Html.SvgElement<Msg, never, SVGGElement, "g"> => {
   const center = centerOf(index);
   const width = percentOf(position(Math.max(ORIGIN, point.value)));
-  const text = html.svgText.class("fill-muted-foreground").attrs({
+  const text = Text(html.svgText, { quiet: true }).attrs({
     "font-size": AXIS_FONT,
     y: String(center),
     "dominant-baseline": "central",
@@ -179,20 +181,19 @@ const row = <Msg>({
     .on("pointerenter", hover.onEnter(point.key))
     .on("pointerleave", hover.onLeave)
     .children(
-      html.rect.class("fill-muted").attrs({
+      Mark(html.rect, { tone: "muted" }).attrs({
         x: String(ORIGIN),
         y: String(index * ROW_HEIGHT),
         width: "100%",
         height: String(ROW_HEIGHT),
         "fill-opacity": highlightOf({ hover, key: point.key }),
       }),
-      html.rect.attrs({
+      Series(html.rect, { series: point.tint }).attrs({
         x: String(ORIGIN),
         y: String(center - BAR_SIZE / HALF),
         width,
         height: String(BAR_SIZE),
         rx: MARK_RADIUS,
-        fill: point.color,
       }),
       ...Option.match(point.interval, {
         onNone: () => [],

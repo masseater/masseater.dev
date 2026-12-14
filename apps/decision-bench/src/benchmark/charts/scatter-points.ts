@@ -2,7 +2,7 @@ import { Array as Arr, pipe, Number as Num } from "effect";
 
 import { displayLabel } from "#/benchmark/display-label.ts";
 import { toPercentPoints } from "#/benchmark/format.ts";
-import { colorOf } from "#/benchmark/model-color.ts";
+import { tintOf } from "#/benchmark/model-color.ts";
 import { ORIGIN } from "#/benchmark/plot/index.ts";
 import type { Domain } from "#/benchmark/plot/index.ts";
 import type { TaskEntry } from "#/benchmark/ranking.ts";
@@ -119,7 +119,7 @@ export const scatterPlot = ({
       return {
         key: entry.model.model,
         label: displayLabel(entry),
-        color: colorOf(entry.model.model),
+        tint: tintOf(entry.model.model),
         detail: taskDetail(entry),
         mark: String(entry.mark),
         spot: spots[index] ?? NO_SPOT,

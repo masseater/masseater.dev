@@ -9,7 +9,7 @@ export const verticalLine = <Msg>({
   x,
 }: Readonly<{ html: Html.H<Msg>; x: string }>): SvgLine<Msg> =>
   html.line
-    .class("stroke-foreground")
+    .attr("stroke", "currentColor")
     .attr("x1", x)
     .attr("x2", x)
     .attr("y1", "0")

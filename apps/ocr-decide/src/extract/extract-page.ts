@@ -1,3 +1,4 @@
+import { Heading, Page } from "@masseater.dev/plover/ui";
 import { Option, Schema } from "effect";
 import { UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -31,27 +32,25 @@ export const ExtractPage = Html.component({
     ChangedWay: (step, { way }) => step.evolve({ way: () => way }),
   },
   view: (html, model) =>
-    html.main
-      .class("vt-match mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-12 md:px-8")
-      .children(
-        html.h1.class("text-2xl font-bold").attr("translate", "no").children(COPY.title),
-        PicturePicker(html, {
-          key: "picker",
-          onEmit: {
-            ChangedPicture: ({ picture }) => ExtractPageMessage.ChangedPicture({ picture }),
-          },
-        }),
-        Option.match(model.picture, {
-          onNone: () => false,
-          onSome: (picture) => PicturePreview({ html, picture }),
-        }),
-        WayField({
-          html,
-          way: model.way,
-          onChange: (way) => ExtractPageMessage.ChangedWay({ way }),
-        }),
-        RunPanel(html, { key: "run", props: model }),
-        PageLink({ html, route: AppRoute.Measurements() }).children(messages.text("measurements")),
-        PageLink({ html, route: AppRoute.OcrEngines() }).children(messages.text("ocrEngines")),
-      ),
+    Page(html.main, { width: "md", gap: "lg" }).children(
+      Heading(html, { level: 1, size: "lg" }).attr("translate", "no").children(COPY.title),
+      PicturePicker(html, {
+        key: "picker",
+        onEmit: {
+          ChangedPicture: ({ picture }) => ExtractPageMessage.ChangedPicture({ picture }),
+        },
+      }),
+      Option.match(model.picture, {
+        onNone: () => false,
+        onSome: (picture) => PicturePreview({ html, picture }),
+      }),
+      WayField({
+        html,
+        way: model.way,
+        onChange: (way) => ExtractPageMessage.ChangedWay({ way }),
+      }),
+      RunPanel(html, { key: "run", props: model }),
+      PageLink({ html, route: AppRoute.Measurements() }).children(messages.text("measurements")),
+      PageLink({ html, route: AppRoute.OcrEngines() }).children(messages.text("ocrEngines")),
+    ),
 });

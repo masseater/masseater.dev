@@ -3,6 +3,7 @@ import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 
 import { pointsOf } from "#/benchmark/format.ts";
+import type { ModelSeries } from "#/benchmark/model-color.ts";
 import type { Detail } from "#/benchmark/plot/index.ts";
 import { messages } from "#/config/index.ts";
 
@@ -21,7 +22,7 @@ export type ScatterPoint = Readonly<{
   skill: number;
   lower: number;
   upper: number;
-  color: string;
+  tint: ModelSeries;
   detail: Detail;
 }>;
 

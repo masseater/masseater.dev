@@ -1,6 +1,6 @@
-import { Heading } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Badge, Cluster, Heading, List, Section, Surface, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -15,21 +15,20 @@ import type { WikiView } from "./wiki-view.ts";
 /** @stability experimental */
 export type Listed<Msg> = WikiView<Msg> & Readonly<{ articles: readonly Article[] }>;
 
-/** @hime5 sloppedia.boxes.list-class */
-const LIST_CLASS = "flex list-disc flex-col gap-1 ps-5 text-sm";
-
-const articleItems = <Msg>(
+const articleList = <Msg>(
   { html, config }: WikiView<Msg>,
   articles: readonly Article[],
-): View.Children<Msg, never> =>
-  pipe(
-    articles,
-    Arr.map(({ slug, title }) =>
-      html.li
-        .key(slug)
-        .children(
-          WikiLink({ html, config, target: targets.article(slug), children: [verbatim(title)] }),
-        ),
+): HtmlElement<Msg, "ul"> =>
+  Text(List(html.ul, { marker: "disc" }), { size: "sm" }).children(
+    pipe(
+      articles,
+      Arr.map(({ slug, title }) =>
+        html.li
+          .key(slug)
+          .children(
+            WikiLink({ html, config, target: targets.article(slug), children: [verbatim(title)] }),
+          ),
+      ),
     ),
   );
 
@@ -38,23 +37,16 @@ const mainBox = <Msg>(
   title: string,
   children: View.Children<Msg, never>,
 ): HtmlElement<Msg, "section"> =>
-  html.section
-    .class("border-wiki-divider min-w-0 border")
-    .children(
-      html.h2
-        .class("bg-wiki-chrome border-wiki-divider border-b px-3 py-1 font-serif text-lg")
-        .children(title),
-      html.div.class("p-3").children(...children),
-    );
+  Surface(html.section, { padding: "md", gap: "sm" }).children(
+    Heading(html, { level: 2, size: "sm" }).children(title),
+    ...children,
+  );
 
 const listBox = <Msg>(
-  { html, config }: WikiView<Msg>,
+  options: WikiView<Msg>,
   title: string,
   articles: readonly Article[],
-): HtmlElement<Msg, "section"> => {
-  const list = html.ul.class(LIST_CLASS).children(articleItems({ html, config }, articles));
-  return mainBox(html, title, [list]);
-};
+): HtmlElement<Msg, "section"> => mainBox(options.html, title, [articleList(options, articles)]);
 
 /** @stability experimental */
 export const RecentBox = <Msg>({
@@ -78,18 +70,12 @@ export const CategorySection = <Msg>({
   config,
   category,
 }: WikiView<Msg> & Readonly<{ category: WikiCategory<Article> }>): HtmlElement<Msg, "section"> =>
-  html.section
-    .key(category.name)
-    .class("min-w-0 scroll-mt-4")
+  Section(html.section.key(category.name), { gap: "sm" })
     .attrs({ id: category.name })
     .children(
-      Heading({
-        html,
-        variant: "ruled",
-        count: messages.text("count", { count: category.articles.length }),
-        children: [verbatim(category.name)],
-      }),
-      html.ul
-        .class("mt-2 flex list-disc flex-col gap-1 ps-5 text-sm")
-        .children(articleItems({ html, config }, category.articles)),
+      Cluster(html.div, { align: "baseline" }).children(
+        Heading(html, { level: 2, size: "sm" }).children(verbatim(category.name)),
+        Badge(html.span).children(messages.text("count", { count: category.articles.length })),
+      ),
+      articleList({ html, config }, category.articles),
     );

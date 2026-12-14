@@ -14,7 +14,6 @@
     "@codemirror/state": "catalog:",
     "@codemirror/view": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
-    "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/plover": "workspace:*",
     "@r_masseater/workers-otel": "catalog:",
     "@typescript/typescript-wasip1-wasm": "catalog:",
@@ -22,7 +21,6 @@
     "comlink": "catalog:",
     "effect": "catalog:stack",
     "rpp-kit": "workspace:*",
-    "tailwindcss": "catalog:stack",
     "typescript-wasm": "catalog:"
   },
   "devDependencies": {

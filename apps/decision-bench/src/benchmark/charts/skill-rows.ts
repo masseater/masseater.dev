@@ -3,7 +3,7 @@ import type { LocalizedText } from "@masseater.dev/plover";
 import { Array as Arr, pipe } from "effect";
 
 import { displayLabel } from "#/benchmark/display-label.ts";
-import { colorOf } from "#/benchmark/model-color.ts";
+import { tintOf } from "#/benchmark/model-color.ts";
 import type { TaskEntry } from "#/benchmark/ranking.ts";
 
 import type { ChartRow } from "./chart-row.ts";
@@ -22,7 +22,7 @@ export const skillRows = (entries: readonly TaskEntry[]): readonly ChartRow[] =>
         status: "interval",
         key: entry.model.model,
         label,
-        color: colorOf(entry.model.model),
+        tint: tintOf(entry.model.model),
         detail: taskDetail(entry),
         ratio: entry.result.test.skill,
         interval: entry.result.test.skillInterval,

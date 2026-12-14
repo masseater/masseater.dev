@@ -6,7 +6,7 @@ import { designGate, handWrittenSheets } from "./design-system-only.ts";
 import { findingsIn } from "./source-gate.ts";
 
 /** @hime5 plover.design-system-only.test.counts */
-const COUNT = { imports: 4, elements: 7, looks: 4 } as const;
+const COUNT = { imports: 4, elements: 7, looks: 4, sheets: 2 } as const;
 
 const invariantsOf = (code: string): Promise<readonly string[]> =>
   findingsIn(designGate, "/app/src/page.ts", code).pipe(
@@ -56,9 +56,20 @@ test("parts of the design system, layout elements and elements handed to a kit p
         Button(html, { onPress: Clicked() }).children(label),
         html.p.attr("id", "count").children(count),
         Dialog(html, { view: (dialog) => dialog.trigger(html.button).children(open) }),
+        Toggles(html, {
+          view: (group) => group.item({ element: html.button.key("a"), value: "a" }).children(open),
+        }),
       );
     `),
   ).resolves.toStrictEqual([]));
+
+test("importing a style sheet from the app or a workspace library fails the build", () =>
+  expect(
+    invariantsOf(`
+      import "./styles.css";
+      import "@masseater.dev/sloppedia/styles.css?inline";
+    `),
+  ).resolves.toStrictEqual(Arr.replicate("plover/design-system-only/style-sheet", COUNT.sheets)));
 
 test("a hand-written style sheet under src is found", () =>
   Effect.gen(function* written() {

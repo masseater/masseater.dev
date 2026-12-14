@@ -101,6 +101,16 @@ export type { ColumnHeading, TableLabel } from "./table.ts";
 /** @stability experimental */
 export { Icon } from "./icon.ts";
 /** @stability experimental */
-export { FileButton, Label, NativeSelect, SelectOption, TextArea } from "./forms.ts";
+export { ApiKeyInput, FileButton, Label, NativeSelect, SelectOption, TextArea } from "./forms.ts";
 /** @internal */
 export { SLOT } from "./slots.ts";
+/** @stability experimental */
+export { Float, List, Prose, Scroller, Sticky, Visible } from "./content.ts";
+/** @stability experimental */
+export type { Breakpoint, ListMarker } from "./content.ts";
+export { Mark, Plot, PlotArea, PlotNote } from "./plot.ts";
+export type { PlotCorner, PlotInset } from "./plot.ts";
+/** @stability experimental */
+export { Morph, Stage, WavyLink } from "./stage.ts";
+/** @stability experimental */
+export { FailedPage, NotFoundHeading } from "./fallback.ts";

@@ -5,6 +5,7 @@ import { AppRoute, BASE_PATH, siteName } from "#/config/index.ts";
 import { DemoPage } from "#/demo/index.ts";
 import { messages } from "#/messages.ts";
 import { NotFoundPage } from "#/not-found/index.ts";
+import { theme } from "#/theme.ts";
 
 /**
  * @hime5 rpp-kit-demo.app.app
@@ -21,6 +22,7 @@ export const app = pages(AppRoute, {
     view: NotFoundPage,
   },
   i18n: messages,
+  theme,
   ...pathSitePages({ basePath: BASE_PATH, name: siteName, indexed: false }),
   csp: { script: ["'wasm-unsafe-eval'"], worker: ["blob:"] },
   prerender: [AppRoute.print(AppRoute.Demo())],

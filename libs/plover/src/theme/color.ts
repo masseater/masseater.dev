@@ -56,18 +56,64 @@ const PERCENT = 100;
 
 const clamped = (value: number): number => pipe(value, Num.clamp({ minimum: 0, maximum: 1 }));
 
-/** @internal */
-export const luminanceOf = ({ lightness, chroma, hue }: OklchColor): number => {
+/**
+ * @hime5 plover.theme.linear-rgb
+ * @internal
+ */
+interface LinearRgb {
+  readonly red: number;
+  readonly green: number;
+  readonly blue: number;
+}
+
+const linearRgbOf = ({ lightness, chroma, hue }: OklchColor): LinearRgb => {
   const radians = (hue * Math.PI) / HALF_TURN;
   const green = chroma * Math.cos(radians);
   const yellow = chroma * Math.sin(radians);
   const long = (lightness + LMS.la * green + LMS.lb * yellow) ** CUBE;
   const middle = (lightness + LMS.ma * green + LMS.mb * yellow) ** CUBE;
   const short = (lightness + LMS.sa * green + LMS.sb * yellow) ** CUBE;
-  const red = clamped(RGB.rl * long + RGB.rm * middle + RGB.rs * short);
-  const shownGreen = clamped(RGB.gl * long + RGB.gm * middle + RGB.gs * short);
-  const blue = clamped(RGB.bl * long + RGB.bm * middle + RGB.bs * short);
-  return WEIGHT.red * red + WEIGHT.green * shownGreen + WEIGHT.blue * blue;
+  return {
+    red: clamped(RGB.rl * long + RGB.rm * middle + RGB.rs * short),
+    green: clamped(RGB.gl * long + RGB.gm * middle + RGB.gs * short),
+    blue: clamped(RGB.bl * long + RGB.bm * middle + RGB.bs * short),
+  };
+};
+
+/** @internal */
+export const luminanceOf = (color: OklchColor): number => {
+  const { red, green, blue } = linearRgbOf(color);
+  return WEIGHT.red * red + WEIGHT.green * green + WEIGHT.blue * blue;
+};
+
+/** @hime5 plover.theme.srgb-transfer */
+const TRANSFER = {
+  knee: 0.0031308,
+  slope: 12.92,
+  scale: 1.055,
+  offset: 0.055,
+  gamma: 2.4,
+} as const;
+
+/** @hime5 plover.theme.byte */
+const BYTE = { max: 255, radix: 16, width: 2 } as const;
+
+const encoded = (linear: number): number => {
+  if (linear <= TRANSFER.knee) {
+    return linear * TRANSFER.slope;
+  }
+  return TRANSFER.scale * linear ** (1 / TRANSFER.gamma) - TRANSFER.offset;
+};
+
+const byteOf = (linear: number): string =>
+  Math.round(clamped(encoded(linear)) * BYTE.max)
+    .toString(BYTE.radix)
+    .padStart(BYTE.width, "0");
+
+/** @internal */
+export const hexOf = (color: OklchColor): string => {
+  const { red, green, blue } = linearRgbOf(color);
+  return `#${byteOf(red)}${byteOf(green)}${byteOf(blue)}`;
 };
 
 /** @internal */

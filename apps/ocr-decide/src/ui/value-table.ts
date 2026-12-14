@@ -1,4 +1,7 @@
+import type { LocalizedText } from "@masseater.dev/plover";
 import {
+  Heading,
+  Section,
   Table,
   TableBody,
   TableCell,
@@ -6,9 +9,8 @@ import {
   TableHeader,
   TableRow,
   TableRowHead,
-} from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
-import type { LocalizedText } from "@masseater.dev/plover";
+} from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -38,10 +40,10 @@ const HeadingRow = <Msg, Row>({
 }: Pick<ValueTableOptions<Msg, Row>, "html" | "corner" | "columns">): HtmlElement<Msg, "thead"> => {
   const heads = pipe(
     columns,
-    Arr.map(({ id, label }) => TableHead({ html, variant: "compact" }).key(id).children(label)),
+    Arr.map(({ id, label }) => TableHead(html).key(id).children(label)),
   );
   return TableHeader(html).children(
-    TableRow(html).children(TableHead({ html, variant: "compact" }).children(corner), heads),
+    TableRow(html).children(TableHead(html).children(corner), heads),
   );
 };
 
@@ -51,7 +53,7 @@ const DataRow = <Msg, Row>(
 ): HtmlElement<Msg, "tr"> => {
   const cells = pipe(
     columns,
-    Arr.map(({ id, cell }) => TableCell(html).key(id).class("font-mono").children(cell(row))),
+    Arr.map(({ id, cell }) => TableCell(html, { mono: true }).key(id).children(cell(row))),
   );
   return TableRow(html)
     .key(rowKey(row))
@@ -68,13 +70,12 @@ export const ValueTable = <Msg, Row>(
     rows,
     Arr.map((row) => DataRow(options, row)),
   );
-  const table = Table({
-    html,
+  const table = Table(html, {
     labelledBy: titleId,
-    containerClass: "rounded-lg border",
     children: [HeadingRow(options), TableBody(html).children(body)],
   });
-  return html.section
-    .class("flex flex-col gap-3")
-    .children(html.h2.id(titleId).class("text-lg font-bold").children(title), table);
+  return Section(html.section, { gap: "sm" }).children(
+    Heading(html, { level: 2, size: "md" }).id(titleId).children(title),
+    table,
+  );
 };

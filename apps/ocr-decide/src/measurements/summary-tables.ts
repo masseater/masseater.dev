@@ -1,4 +1,4 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Summary } from "@ocr-decide/measurements/schema";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";

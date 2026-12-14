@@ -1,4 +1,5 @@
 import { shown, verbatim } from "@masseater.dev/plover";
+import { Heading, Page, Text } from "@masseater.dev/plover/ui";
 import { Array as Arr, Schema, pipe } from "effect";
 import type { View } from "effect/ui";
 import { Component } from "effect/ui";
@@ -22,7 +23,9 @@ export const OcrEnginesPageNoDeps = Html.component({
   view: (html) => {
     const sections = shown(html.queries.jaBench, {
       loading: () => [],
-      failed: (): View.Children<never, never> => [html.p.children(messages.text("enginesFailed"))],
+      failed: (): View.Children<never, never> => [
+        Text(html.p).children(messages.text("enginesFailed")),
+      ],
       ready: (summary) =>
         pipe(
           tablesOf(summary),
@@ -40,14 +43,12 @@ export const OcrEnginesPageNoDeps = Html.component({
           ),
         ),
     });
-    return html.main
-      .class("vt-match mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 py-12 md:px-8")
-      .children(
-        html.h1.class("text-2xl font-bold").children(messages.text("enginesTitle")),
-        html.p.class("text-sm leading-relaxed").children(messages.text("enginesLead")),
-        sections,
-        PageLink({ html, route: AppRoute.Extract() }).children(messages.text("enginesBack")),
-      );
+    return Page(html.main, { width: "lg", gap: "xl" }).children(
+      Heading(html, { level: 1, size: "lg" }).children(messages.text("enginesTitle")),
+      Text(html.p, { size: "sm" }).children(messages.text("enginesLead")),
+      sections,
+      PageLink({ html, route: AppRoute.Extract() }).children(messages.text("enginesBack")),
+    );
   },
 });
 

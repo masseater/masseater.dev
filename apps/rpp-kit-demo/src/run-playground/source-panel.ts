@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Button, Cluster, Stack, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Function, Option, pipe } from "effect";
 import { Command } from "effect/ui";
 import type { Component } from "effect/ui";
@@ -20,6 +21,20 @@ const FOCUSABLE = "0";
 
 /** @hime5 rpp-kit-demo.source-panel.skipped */
 const SKIPPED = "-1";
+
+const variantOf = (active: boolean): "solid" | "ghost" => {
+  if (active) {
+    return "solid";
+  }
+  return "ghost";
+};
+
+const hiddenOf = (hidden: boolean): string | undefined => {
+  if (hidden) {
+    return "";
+  }
+  return undefined;
+};
 
 const tabIndexOf = (active: boolean): string => {
   if (active) {
@@ -56,19 +71,16 @@ const TabButton = <Msg>({
   name,
   onChoose,
   onMove,
-}: TabInput<Msg> & Readonly<{ name: SourceTabValue }>): HtmlElement<Msg, "button"> =>
-  html.button
+}: TabInput<Msg> & Readonly<{ name: SourceTabValue }>) =>
+  Text(Button(html, { onPress: onChoose(name), variant: variantOf(tab === name), size: "sm" }), {
+    mono: true,
+  })
     .key(name)
     .ref(SourceTabRef.at(name))
     .id(html.id("source-tab", name))
-    .attr("type", "button")
     .attr("role", "tab")
     .attr("aria-selected", `${tab === name}`)
     .attr("tabindex", tabIndexOf(tab === name))
-    .class(
-      "text-muted-foreground aria-selected:border-primary aria-selected:text-foreground -mb-px border-b-2 border-transparent px-3 py-2 font-mono text-xs",
-    )
-    .on("click", onChoose(name))
     .on(
       "keydown",
       ({ key }) =>
@@ -85,14 +97,15 @@ const TabPane = <Msg>({
   Msg,
   "div"
 > =>
-  html.div
-    .key(name)
-    .attr("role", "tabpanel")
-    .attr("aria-labelledby", html.id("source-tab", name))
-    .class("h-full min-h-0", tab !== name && "hidden")
+  Stack(html.div.key(name), { gap: "none" })
+    .attrs({
+      role: "tabpanel",
+      "aria-labelledby": html.id("source-tab", name),
+      hidden: hiddenOf(tab !== name),
+    })
     .children(Pane({ html, name }));
 
-const tabButtons = <Msg>(input: TabInput<Msg>): readonly HtmlElement<Msg, "button">[] =>
+const tabButtons = <Msg>(input: TabInput<Msg>) =>
   pipe(
     SOURCE_TABS,
     Arr.map((name) => TabButton({ ...input, name })),
@@ -108,10 +121,9 @@ const tabPanes = <Msg>({ html, tab }: TabInput<Msg>): readonly HtmlElement<Msg, 
 export const SourcePanel = <Msg>(input: TabInput<Msg>): HtmlElement<Msg, "div"> =>
   Panel({
     html: input.html,
-    className: "h-96 lg:h-auto",
+    height: { height: "lg" },
     children: [
-      input.html.div
-        .class("border-border flex border-b px-1")
+      Cluster(input.html.div, { gap: "xs", padding: "xs" })
         .attr("role", "tablist")
         .children(tabButtons(input)),
       PanelBody({

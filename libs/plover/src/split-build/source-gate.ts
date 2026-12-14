@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 import type { Plugin } from "vite-plus";
 import type { ESTree } from "vite/rolldown/utils";
@@ -21,6 +23,7 @@ export interface Finding {
  */
 export interface Gate {
   readonly name: string;
+  readonly reach: "app" | "workspace";
   readonly findings: (program: ESTree.Program, code: string) => readonly Finding[];
 }
 
@@ -40,6 +43,16 @@ const placeOf = (code: string, at: number): string => {
     onSome: (line) => line.length + FIRST_LINE,
   });
   return `${lines.length.toString()}:${column.toString()}`;
+};
+
+/** @hime5 plover.source-gate.plover-package */
+const PLOVER_PACKAGE = fileURLToPath(new URL("../../", import.meta.url));
+
+const gated = (gate: Gate, root: string, id: string): boolean => {
+  if (gate.reach === "app") {
+    return Str.startsWith(`${root}/src/`)(id);
+  }
+  return !Str.startsWith(PLOVER_PACKAGE)(id);
 };
 
 /** @internal */
@@ -68,7 +81,7 @@ export const sourceGate = (gate: Gate): Plugin => ({
   transform: {
     filter: { id: { include: TYPESCRIPT, exclude: OUTSIDE_APP } },
     handler(code, id): Promise<void> {
-      if (!Str.startsWith(`${this.environment.config.root}/src/`)(id)) {
+      if (!gated(gate, this.environment.config.root, id)) {
         return Promise.resolve();
       }
       const report = (findings: readonly Finding[]) => (): never =>

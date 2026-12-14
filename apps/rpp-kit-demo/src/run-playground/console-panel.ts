@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { List, Stack, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -8,13 +9,13 @@ import type { Entry, OutputValue } from "#/run-playground/output.ts";
 
 import { Panel, PanelBody, PanelLabel } from "./panel.ts";
 
-/** @hime5 rpp-kit-demo.console-panel.kind-class */
-const KIND_CLASS = {
-  log: "text-foreground",
-  warn: "text-warning",
-  error: "text-destructive",
-  type: "text-destructive",
-} as const satisfies Record<Entry["kind"], string>;
+/** @hime5 rpp-kit-demo.console-panel.kind-tone */
+const KIND_TONE = {
+  log: undefined,
+  warn: "warning",
+  error: "destructive",
+  type: "destructive",
+} as const satisfies Record<Entry["kind"], "warning" | "destructive" | undefined>;
 
 const entriesOf = (output: OutputValue): readonly Entry[] =>
   Output.match(output, {
@@ -26,10 +27,9 @@ const ConsoleLine = <Msg>({
   html,
   entry,
 }: Readonly<{ html: Html.H<Msg>; entry: Entry }>): HtmlElement<Msg, "li"> =>
-  html.li
-    .key(String(entry.id))
-    .class("border-border border-b px-4 py-1 whitespace-pre-wrap", KIND_CLASS[entry.kind])
-    .children(entry.text);
+  Text(html.li.key(String(entry.id)), { tone: KIND_TONE[entry.kind], preserve: true }).children(
+    entry.text,
+  );
 
 const consoleLines = <Msg>({
   html,
@@ -44,14 +44,17 @@ const ConsoleView = <Msg>({
   html,
   output,
 }: Readonly<{ html: Html.H<Msg>; output: OutputValue }>): HtmlElement<Msg, "div"> =>
-  html.div
-    .class("h-full overflow-auto font-mono text-xs")
+  Text(Stack(html.div, { gap: "xs", padding: "sm" }), { size: "xs", mono: true })
     .attr("role", "log")
     .children(
-      html.ol.attr("role", "list").attr("translate", "no").children(consoleLines({ html, output })),
-      html.p
-        .class("text-muted-foreground px-4 py-2", Output.is("Ran")(output) && "hidden")
-        .children(messages.text("pending")),
+      List(html.ol, { gap: "xs" })
+        .attrs({ role: "list", translate: "no" })
+        .children(consoleLines({ html, output })),
+      ...pipe(
+        Option.liftPredicate(output, (shown) => !Output.is("Ran")(shown)),
+        Option.map(() => Text(html.p, { quiet: true }).children(messages.text("pending"))),
+        Option.toArray,
+      ),
     );
 
 /** @stability experimental */
@@ -61,7 +64,7 @@ export const ConsolePanel = <Msg>({
 }: Readonly<{ html: Html.H<Msg>; output: OutputValue }>): HtmlElement<Msg, "div"> =>
   Panel({
     html,
-    className: "max-h-96",
+    height: { maxHeight: "md" },
     children: [
       PanelLabel({ html, label: messages.text("console"), note: Option.none() }),
       PanelBody({ html, children: [ConsoleView({ html, output })] }),

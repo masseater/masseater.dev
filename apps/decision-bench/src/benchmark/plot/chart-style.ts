@@ -8,10 +8,10 @@ export const FULL_PERCENT = 100;
 export const PERCENT_SCALE = [ORIGIN, FULL_PERCENT] as const;
 
 /** @hime5 decision-bench.chart-style.reference-color */
-export const REFERENCE_COLOR = "var(--color-muted-foreground)";
+export const REFERENCE_COLOR = "currentColor";
 
 /** @hime5 decision-bench.chart-style.grid-color */
-export const GRID_COLOR = "var(--color-border)";
+export const GRID_COLOR = "currentColor";
 
 /** @hime5 decision-bench.chart-style.mark-radius */
 export const MARK_RADIUS = "4";

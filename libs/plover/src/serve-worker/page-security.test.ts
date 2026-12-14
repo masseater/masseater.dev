@@ -1,8 +1,13 @@
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+
 import { Effect, Layer } from "effect";
 import { HttpRouter, HttpServerResponse } from "effect/http";
 import { expect, test } from "vite-plus/test";
 
-import { pageHeadersOf, pageSecurityFor, pageSourcesOf } from "./page-security.ts";
+import { STAGE_STYLE, pageHeadersOf, pageSecurityFor, pageSourcesOf } from "./page-security.ts";
 
 /** @hime5 plover.page-security.test.video */
 const VIDEO = "https://embed.example";
@@ -34,7 +39,12 @@ const policyOf = (
 test("the sources every app declares are joined into one set", () => {
   expect(
     pageSourcesOf([{ csp: { image: [THUMBNAILS] } }, { csp: { frame: [VIDEO] } }, {}]),
-  ).toStrictEqual({ image: [THUMBNAILS], frame: [VIDEO], report: REPORTS });
+  ).toStrictEqual({
+    image: [THUMBNAILS],
+    frame: [VIDEO],
+    style: [STAGE_STYLE],
+    report: REPORTS,
+  });
 });
 
 test("an app that computes in the browser declares its scripts, styles, workers and connections", () => {
@@ -50,7 +60,7 @@ test("an app that computes in the browser declares its scripts, styles, workers 
     ]),
   ).toStrictEqual({
     script: [WASM],
-    style: [STYLE],
+    style: [STYLE, STAGE_STYLE],
     worker: [WORKER],
     connect: [MODEL],
     report: REPORTS,
@@ -76,8 +86,11 @@ test("a page of an app that declares nothing keeps the strict policy with creden
     expect(headers.get("cross-origin-embedder-policy")).toBe("credentialless");
   }).pipe(Effect.runPromise));
 
-test("apps that declare no sources leave every directive to the strict default", () => {
-  expect(pageSourcesOf([{}, { csp: {} }])).toStrictEqual({ report: REPORTS });
+test("apps that declare no sources leave every directive but the backdrop style to the strict default", () => {
+  expect(pageSourcesOf([{}, { csp: {} }])).toStrictEqual({
+    style: [STAGE_STYLE],
+    report: REPORTS,
+  });
 });
 
 test("every page tells the browser to send its reports, CSP violations included, to plover", () =>
@@ -115,10 +128,14 @@ test("a path no route answers still carries the page policy with its 404", () =>
 
 test("a published app's pages name the speculation rules file and other apps' do not", () => {
   expect(pageSourcesOf([{ published: true }])).toStrictEqual({
+    style: [STAGE_STYLE],
     speculationRules: RULES,
     report: REPORTS,
   });
-  expect(pageSourcesOf([{ published: false }])).toStrictEqual({ report: REPORTS });
+  expect(pageSourcesOf([{ published: false }])).toStrictEqual({
+    style: [STAGE_STYLE],
+    report: REPORTS,
+  });
 });
 
 test("the headers for a published app's pages sent outside plover point at its speculation rules", () => {
@@ -129,3 +146,21 @@ test("the headers for a published app's pages sent outside plover point at its s
   expect(headers["Content-Security-Policy"]).toContain(`frame-src ${VIDEO}`);
   expect(headers["Reporting-Endpoints"]).toBe(`default="${REPORTS}"`);
 });
+
+test("every page allows the style sheet that the backdrop shader of Stage adds", () =>
+  Effect.gen(function* shader() {
+    const source = yield* Effect.promise(() =>
+      readFile(
+        join(
+          dirname(createRequire(import.meta.url).resolve("@paper-design/shaders")),
+          "shader-mount.js",
+        ),
+        "utf8",
+      ),
+    );
+    const sheet =
+      /const defaultStyle = `(?<sheet>[\s\S]*?)`;/u.exec(source)?.groups?.["sheet"] ?? "";
+    const hash = createHash("sha256").update(sheet).digest("base64");
+
+    expect(STAGE_STYLE).toBe(`'sha256-${hash}'`);
+  }).pipe(Effect.runPromise));

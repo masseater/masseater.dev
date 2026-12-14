@@ -23,7 +23,7 @@ export { defaultTheme, palettesFromSeed, themeFromSeed } from "./seed.ts";
 /** @stability experimental */
 export type { Seed } from "./seed.ts";
 /** @internal */
-export { contrastOf, cssOf, luminanceOf } from "./color.ts";
+export { contrastOf, cssOf, hexOf, luminanceOf } from "./color.ts";
 /** @internal */
 export { contrastProblems } from "./contrast.ts";
 /** @internal */

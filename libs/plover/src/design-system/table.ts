@@ -22,8 +22,9 @@ export type TableLabel =
 export const Table = <Msg>(
   html: Html.H<Msg>,
   options: TableLabel & Readonly<{ children: View.Children<Msg, never> }>,
-): HtmlElement<Msg, "section"> =>
-  styled(html.section, "table-container", {
+): HtmlElement<Msg, "div"> =>
+  styled(html.div, "table-container", {
+    role: "group",
     "aria-label": options.label,
     "aria-labelledby": options.labelledBy,
     tabindex: FOCUSABLE,

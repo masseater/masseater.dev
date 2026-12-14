@@ -78,6 +78,22 @@ const isBlocked = (source: string): boolean =>
     Arr.some((blocked) => source === blocked || Str.startsWith(`${blocked}/`)(source)),
   );
 
+/** @hime5 plover.design-system-only.sheet-extensions */
+const SHEETS: ReadonlySet<string> = new Set([".css", ".scss", ".sass", ".less", ".styl"]);
+
+const isSheet = (source: string): boolean =>
+  pipe(
+    Arr.fromIterable(SHEETS),
+    Arr.some((extension) => Str.endsWith(extension)(Str.split("?")(source)[0] ?? source)),
+  );
+
+const sheetFinding = (at: number, source: string): Finding => ({
+  invariantId: "plover/design-system-only/style-sheet",
+  at,
+  problem: `${source} is a hand-written style sheet that bypasses the theme of the app.`,
+  fix: `Move its colors into defineTheme in src/theme.ts and its layout into the parts of ${ENTRY}.`,
+});
+
 const importFinding = (at: number, source: string): Finding => ({
   invariantId: "plover/design-system-only/import",
   at,
@@ -234,6 +250,29 @@ const holderOf = (callee: ESTree.Node): Option.Option<string> => {
   return Option.none();
 };
 
+const elementOf = (node: ESTree.Node): Option.Option<ESTree.MemberExpression> => {
+  if (node.type === "MemberExpression") {
+    if (node.object.type === "Identifier" && node.object.name === BUILDER) {
+      return Option.some(node);
+    }
+    return elementOf(node.object);
+  }
+  if (node.type === "CallExpression") {
+    return elementOf(node.callee);
+  }
+  if (node.type === "ObjectExpression") {
+    return pipe(
+      node.properties,
+      Arr.findFirst(
+        (property): property is ESTree.ObjectProperty =>
+          property.type === "Property" && Option.contains(keyName(property.key), "element"),
+      ),
+      Option.flatMap((property) => elementOf(property.value)),
+    );
+  }
+  return Option.none();
+};
+
 const handedElements = (program: ESTree.Program): ReadonlySet<number> => {
   const holders = new Set<string>();
   new Visitor({
@@ -253,7 +292,8 @@ const handedElements = (program: ESTree.Program): ReadonlySet<number> => {
       const fromHolder = Option.exists(holderOf(node.callee), (name) => holders.has(name));
       const handedElement = pipe(
         Arr.head(node.arguments),
-        Option.filter((first) => fromHolder && first.type === "MemberExpression"),
+        Option.filter(() => fromHolder),
+        Option.flatMap(elementOf),
       );
       if (Option.isSome(handedElement)) {
         handed.add(handedElement.value.start);
@@ -271,9 +311,16 @@ export const designFindings = (program: ESTree.Program): readonly Finding[] => {
     found.push(
       ...pipe(
         source,
-        Option.filter(isBlocked),
-        Option.map((blocked) => importFinding(at, blocked)),
         Option.toArray,
+        Arr.flatMap((imported): readonly Finding[] => {
+          if (isBlocked(imported)) {
+            return [importFinding(at, imported)];
+          }
+          if (isSheet(imported)) {
+            return [sheetFinding(at, imported)];
+          }
+          return [];
+        }),
       ),
     );
   };
@@ -304,10 +351,11 @@ export const designFindings = (program: ESTree.Program): readonly Finding[] => {
  * @hime5 plover.design-system-only.design-gate
  * @internal
  */
-export const designGate: Gate = { name: "plover:design-system-only", findings: designFindings };
-
-/** @hime5 plover.design-system-only.sheet-extensions */
-const SHEETS: ReadonlySet<string> = new Set([".css", ".scss", ".sass", ".less", ".styl"]);
+export const designGate: Gate = {
+  name: "plover:design-system-only",
+  reach: "workspace",
+  findings: designFindings,
+};
 
 /** @internal */
 export const handWrittenSheets = (

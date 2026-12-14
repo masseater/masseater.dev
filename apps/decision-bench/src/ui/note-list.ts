@@ -1,6 +1,6 @@
-import { Icon } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Cluster, Icon, List, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import type { IconNode } from "lucide";
@@ -16,17 +16,13 @@ export const NoteList = <Msg>({
   html,
   notes,
 }: Readonly<{ html: Html.H<Msg>; notes: readonly Note[] }>): HtmlElement<Msg, "ul"> =>
-  html.ul
-    .class("text-muted-foreground flex flex-col gap-1.5 text-sm")
-    .attr("role", "list")
-    .children(
-      pipe(
-        notes,
-        Arr.map(({ icon, text }) =>
-          html.li
-            .key(text)
-            .class("flex items-start gap-2 [&>svg]:mt-0.5")
-            .children(Icon({ html, node: icon }), text),
-        ),
+  Text(List(html.ul, { gap: "xs" }), { size: "sm", quiet: true }).children(
+    pipe(
+      notes,
+      Arr.map(({ icon, text }) =>
+        Cluster(html.li, { gap: "sm", align: "start", nowrap: true })
+          .key(text)
+          .children(Icon(html, { node: icon }), html.span.children(text)),
       ),
-    );
+    ),
+  );

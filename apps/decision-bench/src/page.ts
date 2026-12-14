@@ -1,6 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
 import type { PageHead } from "@masseater.dev/plover";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option } from "effect";
 import type { Html } from "effect/ui/html";
 

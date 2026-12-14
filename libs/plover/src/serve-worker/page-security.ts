@@ -12,6 +12,12 @@ import { base } from "#/remotes/index.ts";
 /** @internal */
 export type Declared = Pick<AnyApp, "csp" | "published">;
 
+/**
+ * @hime5 plover.page-security.stage-style
+ * @internal
+ */
+export const STAGE_STYLE = "'sha256-03H/EKQ3LJuQsQVJzaVxXiTovqZXv4fPdrGh2+TOZOc='";
+
 /** @hime5 plover.page-security.choose */
 type Choose = (sources: PageSources) => readonly string[] | undefined;
 
@@ -48,7 +54,13 @@ export const pageSourcesOf = (apps: readonly Declared[]): PageSources => {
       image: all((sources) => sources.image),
       frame: all((sources) => sources.frame),
       script: all((sources) => sources.script),
-      style: all((sources) => sources.style),
+      style: Option.some([
+        ...Option.getOrElse(
+          all((sources) => sources.style),
+          (): readonly string[] => [],
+        ),
+        STAGE_STYLE,
+      ]),
       worker: all((sources) => sources.worker),
       font: all((sources) => sources.font),
       connect: all((sources) => sources.connect),

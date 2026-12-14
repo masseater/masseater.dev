@@ -1,4 +1,4 @@
-import { portfolio } from "@r_masseater/react-ui/portfolio";
+import { portfolio } from "@masseater.dev/cloudflare-account/portfolio";
 
 /** @hime5 ai-produced.site.base-path */
 export const BASE_PATH = "/ai-produced";

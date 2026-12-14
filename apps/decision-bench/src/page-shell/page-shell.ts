@@ -1,7 +1,7 @@
-import { Icon } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { formatDateTime, verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Cluster, Icon, Page, Stack, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { DateTime, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -33,19 +33,13 @@ export const PageShell = <Msg>({
   children: View.Children<Msg, never>;
 }>): HtmlElement<Msg, "main"> => {
   const updated = updatedAt(summary.generatedAt);
-  return html.main
-    .class("mx-auto flex w-full max-w-4xl flex-col gap-12 px-4 py-8 sm:px-8")
-    .children(
-      html.header
-        .class("flex flex-col gap-3")
-        .children(TaskNav({ html, route: controls.route }), ...header),
-      ModelFilter({ html, controls: controls.filter }),
-      ...children,
-      html.footer
-        .class("text-muted-foreground flex items-center gap-2 text-xs [&>svg]:size-3")
-        .children(
-          Icon({ html, node: Clock }),
-          html.time.attr("datetime", summary.generatedAt).children(updated),
-        ),
-    );
+  return Page(html.main, { width: "md", gap: "xl", padding: "lg" }).children(
+    Stack(html.header, { gap: "sm" }).children(TaskNav({ html, route: controls.route }), ...header),
+    ModelFilter({ html, controls: controls.filter }),
+    ...children,
+    Text(Cluster(html.footer, { gap: "xs" }), { size: "xs", quiet: true }).children(
+      Icon(html, { node: Clock, size: "sm" }),
+      html.time.attr("datetime", summary.generatedAt).children(updated),
+    ),
+  );
 };

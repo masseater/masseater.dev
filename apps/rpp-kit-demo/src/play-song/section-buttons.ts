@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Button, Cluster } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import type { Section } from "rpp-kit";
@@ -13,15 +14,9 @@ const SectionButton = <Msg>({
   html,
   section,
   onSeek,
-}: Readonly<{ html: Html.H<Msg>; section: Section; onSeek: Seek<Msg> }>): HtmlElement<
-  Msg,
-  "button"
-> =>
-  html.button
+}: Readonly<{ html: Html.H<Msg>; section: Section; onSeek: Seek<Msg> }>) =>
+  Button(html, { onPress: onSeek(section.start), variant: "outline", size: "sm" })
     .key(String(section.start))
-    .attr("type", "button")
-    .class("bg-card border-border rounded border px-2 py-1 text-xs")
-    .on("click", onSeek(section.start))
     .children(verbatim(section.name));
 
 /** @stability experimental */
@@ -29,7 +24,7 @@ export const SectionButtons = <Msg>({
   html,
   onSeek,
 }: Readonly<{ html: Html.H<Msg>; onSeek: Seek<Msg> }>): HtmlElement<Msg, "div"> =>
-  html.div.class("flex flex-wrap gap-1").children(
+  Cluster(html.div, { gap: "xs" }).children(
     pipe(
       song.sections,
       Arr.map((section) => SectionButton({ html, section, onSeek })),

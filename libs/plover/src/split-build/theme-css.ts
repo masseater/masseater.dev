@@ -1,6 +1,6 @@
 import { Array as Arr, Option, Predicate, Record as Rec, pipe } from "effect";
 
-import { cssOf } from "#/theme/index.ts";
+import { cssOf, hexOf } from "#/theme/index.ts";
 import type {
   Density,
   FontName,
@@ -41,6 +41,7 @@ const STACKS: Readonly<Record<FontName, string>> = {
   "dela-gothic-one": '"Dela Gothic One", system-ui, sans-serif',
   dotgothic16: '"DotGothic16", system-ui, sans-serif',
   "ibm-plex-mono": '"IBM Plex Mono", ui-monospace, monospace',
+  "roboto-flex": '"Roboto Flex Variable", system-ui, sans-serif',
 };
 
 /** @hime5 plover.theme-css.mono-stack */
@@ -171,6 +172,10 @@ const shapeVariables = (theme: Theme): readonly string[] => [
   `--ds-font-body: ${STACKS[theme.fonts.body]};`,
   `--ds-font-display: ${STACKS[theme.fonts.display]};`,
   `--ds-font-mono: ${monoStack(theme.fonts.mono)};`,
+  ...pipe(
+    theme.backdrop,
+    Arr.map((color, index) => `--ds-backdrop-${String(index + 1)}: ${hexOf(color)};`),
+  ),
 ];
 
 const toneRules = (theme: Theme): readonly string[] => [
@@ -251,6 +256,7 @@ const FONT_FILES: Readonly<Record<FontName, readonly string[]>> = {
   "dela-gothic-one": ["@fontsource/dela-gothic-one/400.css"],
   dotgothic16: ["@fontsource/dotgothic16/400.css"],
   "ibm-plex-mono": ["@fontsource/ibm-plex-mono/400.css", "@fontsource/ibm-plex-mono/700.css"],
+  "roboto-flex": ["@fontsource-variable/roboto-flex/standard.css"],
 };
 
 /** @internal */

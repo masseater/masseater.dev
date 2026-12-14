@@ -1,6 +1,16 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
-import { Array as Arr, pipe } from "effect";
+import {
+  Cluster,
+  Heading as Title,
+  Link,
+  List,
+  Stack,
+  Sticky,
+  Surface,
+  Text,
+} from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -14,70 +24,81 @@ export type TocOptions<Msg> = Readonly<{
   headings: readonly Heading[];
 }>;
 
-/** @hime5 sloppedia.toc.item-class */
-export const TOC_ITEM_CLASS = { section: "", subsection: "ps-4" } as const;
+/** @hime5 sloppedia.toc.section-group */
+type Group = Readonly<{ section: NumberedHeading; subsections: readonly NumberedHeading[] }>;
 
-const tocItem = <Msg>(html: Html.H<Msg>, heading: NumberedHeading): HtmlElement<Msg, "li"> => {
-  const number = verbatim(heading.number);
-  const value = verbatim(heading.value);
-  return html.li
-    .key(heading.id)
-    .class(TOC_ITEM_CLASS[heading.level])
-    .children(
-      html.a
-        .class("text-wiki-link flex gap-2 hover:underline")
-        .attrs({ href: `#${heading.id}` })
-        .children(html.span.class("text-wiki-subtle").children(number), html.span.children(value)),
-    );
-};
+const grouped = (headings: readonly NumberedHeading[]): readonly Group[] =>
+  Arr.reduce(headings, Arr.empty<Group>(), (groups, heading) => {
+    if (heading.level === "section") {
+      return Arr.append(groups, { section: heading, subsections: [] });
+    }
+    return Option.match(Arr.last(groups), {
+      onNone: () => Arr.append(groups, { section: heading, subsections: [] }),
+      onSome: (last) =>
+        Arr.append(Arr.dropRight(groups, 1), {
+          section: last.section,
+          subsections: Arr.append(last.subsections, heading),
+        }),
+    });
+  });
 
-const TocList = <Msg>(html: Html.H<Msg>, headings: readonly Heading[]): HtmlElement<Msg, "ol"> =>
-  html.ol.class("flex flex-col gap-1 text-sm").children(
-    pipe(
-      numbered(headings),
-      Arr.map((heading) => tocItem(html, heading)),
+const tocLink = <Msg>(html: Html.H<Msg>, heading: NumberedHeading): HtmlElement<Msg, "a"> =>
+  Link(html, { href: `#${heading.id}`, quiet: true, tone: "primary" }).children(
+    Cluster(html.span, { gap: "xs", nowrap: true }).children(
+      Text(html.span, { quiet: true, numeric: true }).children(verbatim(heading.number)),
+      html.span.children(verbatim(heading.value)),
     ),
   );
+
+const subsectionList = <Msg>(
+  html: Html.H<Msg>,
+  subsections: readonly NumberedHeading[],
+): View.Children<Msg, never> =>
+  pipe(
+    Arr.of(subsections),
+    Arr.filter(Arr.isReadonlyArrayNonEmpty),
+    Arr.map((found) =>
+      List(html.ol, { gap: "xs" }).children(
+        pipe(
+          found,
+          Arr.map((heading) => html.li.key(heading.id).children(tocLink(html, heading))),
+        ),
+      ),
+    ),
+  );
+
+const TocList = <Msg>(html: Html.H<Msg>, headings: readonly Heading[]): HtmlElement<Msg, "ol"> =>
+  Text(List(html.ol, { gap: "xs" }), { size: "sm" }).children(
+    pipe(
+      grouped(numbered(headings)),
+      Arr.map(({ section, subsections }) =>
+        Stack(html.li.key(section.id)).children(
+          tocLink(html, section),
+          ...subsectionList(html, subsections),
+        ),
+      ),
+    ),
+  );
+
+const TocBox = <Msg>(
+  html: Html.H<Msg>,
+  label: string,
+  headings: readonly [Heading, ...Heading[]],
+): HtmlElement<Msg, "nav"> =>
+  Surface(html.nav, { tone: "muted", padding: "sm" })
+    .attr("aria-label", label)
+    .children(Title(html, { level: 2, size: "xs" }).children(label), TocList(html, headings));
 
 /** @stability experimental */
 export const SideToc = <Msg>({
   html,
   label,
   headings,
-}: TocOptions<Msg>): HtmlElement<Msg, "aside"> => {
-  const nav = pipe(
-    Arr.of(headings),
-    Arr.filter(Arr.isReadonlyArrayNonEmpty),
-    Arr.map((found) =>
-      html.nav
-        .class("flex flex-col gap-2")
-        .attrs({ "aria-label": label })
-        .children(
-          html.p.class("border-wiki-divider border-b pb-1 text-sm font-bold").children(label),
-          TocList(html, found),
-        ),
-    ),
-  );
-  return html.aside
-    .class("hidden w-56 shrink-0 lg:block")
-    .children(html.div.class("sticky top-4").children(...nav));
-};
-
-/** @stability experimental */
-export const InlineToc = <Msg>({
-  html,
-  label,
-  headings,
-}: TocOptions<Msg>): View.Children<Msg, never> =>
-  pipe(
-    Arr.of(headings),
-    Arr.filter(Arr.isReadonlyArrayNonEmpty),
-    Arr.map((found) =>
-      html.details
-        .class("bg-wiki-surface border-wiki-border mt-4 border p-3 lg:hidden")
-        .children(
-          html.summary.class("cursor-pointer text-sm font-bold").children(label),
-          html.nav.class("mt-2").attrs({ "aria-label": label }).children(TocList(html, found)),
-        ),
+}: TocOptions<Msg>): HtmlElement<Msg, "aside"> =>
+  html.aside.children(
+    ...pipe(
+      Arr.of(headings),
+      Arr.filter(Arr.isReadonlyArrayNonEmpty),
+      Arr.map((found) => Sticky(html.div).children(TocBox(html, label, found))),
     ),
   );

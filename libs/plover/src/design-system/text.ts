@@ -3,6 +3,7 @@ import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
 import type { LocalizedText } from "#/i18n/index.ts";
+import type { RegisteredTone } from "#/model/index.ts";
 
 import { flagged, numberText, shownWhen, styled } from "./attributed.ts";
 import type { Size } from "./attributed.ts";
@@ -55,21 +56,28 @@ const headingTag = <Msg>(html: Html.H<Msg>, tag: keyof typeof LEVEL): HeadingEle
 /** @stability experimental */
 export const Heading = <Msg>(
   html: Html.H<Msg>,
-  options: Readonly<{ level: HeadingLevel; size?: Size }>,
+  options: Readonly<{ level: HeadingLevel; size?: Size; hidden?: boolean }>,
 ): HeadingElement<Msg> => {
   const tag = tagOf(options.level);
   return styled<HeadingElement<Msg>>(headingTag(html, tag), "heading", {
     "data-size": options.size ?? SIZE_OF[tag],
+    "data-visually-hidden": flagged(options.hidden),
   });
 };
 
 /** @stability experimental */
 export const Link = <Msg>(
   html: Html.H<Msg>,
-  options: Readonly<{ href: string; quiet?: boolean; external?: boolean }>,
+  options: Readonly<{
+    href: string;
+    quiet?: boolean;
+    external?: boolean;
+    tone?: RegisteredTone | undefined;
+  }>,
 ): HtmlElement<Msg, "a"> =>
   styled(html.a, "link", {
     href: options.href,
+    "data-tone": options.tone,
     "data-quiet": flagged(options.quiet),
     rel: shownWhen(options.external, "noreferrer"),
     target: shownWhen(options.external, "_blank"),
@@ -98,6 +106,13 @@ export const ButtonLink = <Msg>(
     "data-size": options.size,
   });
 
+const loadingOf = (priority: "high" | "lazy" | undefined): "eager" | "lazy" => {
+  if (priority === "high") {
+    return "eager";
+  }
+  return "lazy";
+};
+
 /** @stability experimental */
 export const Image = <Msg>(
   html: Html.H<Msg>,
@@ -107,11 +122,15 @@ export const Image = <Msg>(
     frame?: boolean;
     width?: number;
     height?: number;
+    priority?: "high" | "lazy";
   }>,
 ): VoidHtmlElement<Msg, "img"> =>
   styled(html.img, "image", {
     src: options.src,
     alt: options.alt,
+    decoding: "async",
+    fetchpriority: shownWhen(options.priority === "high", "high"),
+    loading: loadingOf(options.priority),
     "data-frame": flagged(options.frame),
     width: numberText(options.width),
     height: numberText(options.height),
@@ -132,7 +151,7 @@ export const EmptyState = <Msg>(
   html: Html.H<Msg>,
   options: Readonly<{ title: LocalizedText }>,
 ): HtmlElement<Msg, "div"> =>
-  styled(html.div, "empty-state").children(styled(html.p, "text").children(options.title));
+  styled(html.div, "empty-state").children(html.p.attr("data-text", "").children(options.title));
 
 /** @stability experimental */
 export const FailedState = <Msg>(
@@ -140,6 +159,6 @@ export const FailedState = <Msg>(
   options: Readonly<{ title: LocalizedText; children?: View.Children<Msg, never> }>,
 ): HtmlElement<Msg, "div"> =>
   styled(html.div, "failed-state", { role: "alert" }).children(
-    styled(html.p, "text", { "data-bold": "" }).children(options.title),
+    html.p.attrs({ "data-text": "", "data-text-bold": "" }).children(options.title),
     options.children ?? [],
   );

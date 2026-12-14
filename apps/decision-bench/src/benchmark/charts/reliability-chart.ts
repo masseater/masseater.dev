@@ -1,10 +1,12 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Button, List, Series as SeriesMark, Stack, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
+import type { ModelSeries } from "#/benchmark/model-color.ts";
 import { ModelName } from "#/benchmark/model-name.ts";
 import {
   CARTESIAN_INSET,
@@ -77,26 +79,27 @@ const placeOf =
 const segmentsOf = <Msg>({
   html,
   places,
-  color,
+  tint,
   emphasis,
 }: Readonly<{
   html: Html.H<Msg>;
   places: readonly Place[];
-  color: string;
+  tint: ModelSeries;
   emphasis: Emphasis;
 }>): View.Children<Msg, never> =>
   pipe(
     Arr.zip(places, Arr.drop(places, NEXT_POINT)),
     Arr.map(([from, to], index) =>
-      html.line.key(`segment${index}`).attrs({
-        x1: percentOf(from.x),
-        y1: percentOf(from.y),
-        x2: percentOf(to.x),
-        y2: percentOf(to.y),
-        stroke: color,
-        "stroke-width": EMPHASIS[emphasis].width,
-        "stroke-opacity": EMPHASIS[emphasis].opacity,
-      }),
+      SeriesMark(html.line, { series: tint, shape: "stroke" })
+        .key(`segment${index}`)
+        .attrs({
+          x1: percentOf(from.x),
+          y1: percentOf(from.y),
+          x2: percentOf(to.x),
+          y2: percentOf(to.y),
+          "stroke-width": EMPHASIS[emphasis].width,
+          "stroke-opacity": EMPHASIS[emphasis].opacity,
+        }),
     ),
   );
 
@@ -115,7 +118,7 @@ const seriesMarks = <Msg>({
   const place = placeOf(domain);
   const places = pipe(series.points, Arr.map(place));
   return html.g.key(series.model).children(
-    ...segmentsOf({ html, places, color: series.color, emphasis }),
+    ...segmentsOf({ html, places, tint: series.tint, emphasis }),
     ...pipe(
       series.points,
       Arr.map((point) => {
@@ -127,10 +130,10 @@ const seriesMarks = <Msg>({
           .on("pointerleave", controls.hover.onLeave)
           .children(
             html.circle.attr("r", HIT_RADIUS).attrs({ cx: "0", cy: "0", fill: "transparent" }),
-            html.circle.attr("r", RADIUS).attrs({
+            SeriesMark(html.circle, { series: series.tint }).attrs({
+              r: RADIUS,
               cx: "0",
               cy: "0",
-              fill: series.color,
               "fill-opacity": EMPHASIS[emphasis].opacity,
             }),
           );
@@ -190,6 +193,13 @@ const cardOf = <Msg>({
     Option.toArray,
   );
 
+const variantOf = (shown: boolean): "outline" | "ghost" => {
+  if (shown) {
+    return "outline";
+  }
+  return "ghost";
+};
+
 const legendOf = <Msg>({
   html,
   all,
@@ -199,27 +209,29 @@ const legendOf = <Msg>({
   all: readonly Series[];
   controls: SeriesControls<Msg>;
 }>): HtmlElement<Msg, "ul"> =>
-  html.ul
-    .class("flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs")
-    .attr("role", "list")
-    .children(
-      pipe(
-        all,
-        Arr.map((series) => {
-          const shown = !Arr.contains(controls.hidden, series.model);
-          const label = verbatim(series.name);
-          return html.li.key(series.model).children(
-            html.button
-              .class("text-foreground cursor-pointer aria-[pressed=false]:opacity-40")
-              .attrs({ type: "button", "aria-pressed": `${shown}` })
-              .on("click", controls.onToggle(series.model))
-              .on("pointerenter", controls.onFocus(series.model))
-              .on("pointerleave", controls.hover.onLeave)
-              .children(ModelName({ html, color: series.color, label })),
-          );
-        }),
-      ),
-    );
+  Text(List(html.ul, { inline: true, gap: "sm" }), { size: "xs" }).children(
+    pipe(
+      all,
+      Arr.map((series) => {
+        const shown = !Arr.contains(controls.hidden, series.model);
+        const label = verbatim(series.name);
+        return html.li.key(series.model).children(
+          Text(
+            Button(html, {
+              variant: variantOf(shown),
+              size: "sm",
+              onPress: controls.onToggle(series.model),
+            }),
+            { quiet: !shown },
+          )
+            .attr("aria-pressed", `${shown}`)
+            .on("pointerenter", controls.onFocus(series.model))
+            .on("pointerleave", controls.hover.onLeave)
+            .children(ModelName({ html, tint: series.tint, label })),
+        );
+      }),
+    ),
+  );
 
 /** @stability experimental */
 export const ReliabilityChart = <Msg>({
@@ -252,7 +264,7 @@ export const ReliabilityChart = <Msg>({
   const label = messages.text("chartLabel", { title, body: describe(all) });
   const bottom = messages.text("confidence");
   const left = messages.text("actualAccuracy");
-  return html.div.class("flex flex-col gap-4").children(
+  return Stack(html.div, { gap: "md" }).children(
     PlotFrame({
       html,
       inset: CARTESIAN_INSET,

@@ -1,5 +1,6 @@
-import { Option } from "effect";
+import { Option, Redacted } from "effect";
 import type { Html } from "effect/ui/html";
+import type { InputElement as KitInputElement } from "effect/ui/kit";
 import { FileUp } from "lucide";
 
 import type { LocalizedText } from "#/i18n/index.ts";
@@ -7,6 +8,7 @@ import type { LocalizedText } from "#/i18n/index.ts";
 import { flagged, styled } from "./attributed.ts";
 import type { HtmlElement, VoidHtmlElement } from "./element.ts";
 import { Icon } from "./icon.ts";
+import { Input } from "./kit.ts";
 
 /** @stability experimental */
 export const TextArea = <Msg>(html: Html.H<Msg>): VoidHtmlElement<Msg, "textarea"> =>
@@ -39,7 +41,8 @@ export const FileButton = <Msg>(
     onChoose: (files: readonly File[]) => Msg;
   }>,
 ): HtmlElement<Msg, "label"> => {
-  const input = styled(html.input, "visually-hidden", {
+  const input = styled(html.input, "file-input", {
+    "data-visually-hidden": "",
     type: "file",
     accept: Option.getOrUndefined(options.accept),
   })
@@ -51,3 +54,22 @@ export const FileButton = <Msg>(
     input,
   );
 };
+
+/** @stability experimental */
+export const ApiKeyInput = <Msg>(
+  html: { readonly input: KitInputElement<Msg> },
+  options: Readonly<{
+    label: LocalizedText;
+    apiKey: Redacted.Redacted;
+    onChange: (apiKey: Redacted.Redacted) => Msg;
+  }>,
+): KitInputElement<Msg> =>
+  Input(html, {
+    props: { value: Redacted.value(options.apiKey) },
+    onUpdate: ({ value }) => options.onChange(Redacted.make(value)),
+  }).attrs({
+    type: "password",
+    autocomplete: "off",
+    placeholder: options.label,
+    "aria-label": options.label,
+  });

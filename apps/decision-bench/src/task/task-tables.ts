@@ -1,4 +1,4 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -23,7 +23,7 @@ export const TaskTables = <Msg>({
   task: TaskInfo;
   entries: readonly TaskEntry[];
   controls: PageControls<Msg>;
-}>): readonly HtmlElement<Msg, "section">[] =>
+}>): readonly HtmlElement<Msg, "div">[] =>
   pipe(
     TABLES,
     Arr.map((table) => TaskEntryTable({ html, table, task, entries, controls })),

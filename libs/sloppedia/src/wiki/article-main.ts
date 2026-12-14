@@ -1,14 +1,14 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { formatDateTime, verbatim } from "@masseater.dev/plover";
+import { Cluster, Heading, Prose, Stack, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { DateTime } from "effect";
 import type { View } from "effect/ui";
 
-import type { Article, Heading } from "#/article/index.ts";
+import type { Article } from "#/article/index.ts";
 import { messages } from "#/config/index.ts";
 
 import { ArticleTabs, CategoryBox } from "./article-parts.ts";
 import { Infobox } from "./infobox.ts";
-import { InlineToc } from "./toc.ts";
 import type { WikiView } from "./wiki-view.ts";
 
 /** @hime5 sloppedia.article-main.time-zone */
@@ -19,9 +19,10 @@ const UpdatedNote = <Msg>({ html }: WikiView<Msg>, date: string): HtmlElement<Ms
     timeZone: TIME_ZONE,
     dateStyle: "long",
   });
-  return html.p
-    .class("text-wiki-subtle mt-4 flex gap-1 text-xs")
-    .children(messages.text("updated"), html.time.attrs({ datetime: date }).children(shown));
+  return Text(Cluster(html.p, { gap: "xs" }), { size: "xs", quiet: true }).children(
+    messages.text("updated"),
+    html.time.attrs({ datetime: date }).children(shown),
+  );
 };
 
 /** @stability experimental */
@@ -29,25 +30,19 @@ export const ArticleMain = <Msg>({
   html,
   config,
   article,
-  headings,
   body,
 }: WikiView<Msg> &
   Readonly<{
     article: Article;
-    headings: readonly Heading[];
     body: View.Children<Msg, never>;
   }>): HtmlElement<Msg, "article"> => {
   const options = { html, config };
-  return html.article.class("min-w-0 flex-1").children(
-    html.h1
-      .class("border-wiki-border border-b pb-1 font-serif text-3xl break-words")
-      .children(verbatim(article.title)),
+  return Stack(html.article, { gap: "md" }).children(
+    Heading(html, { level: 1 }).children(verbatim(article.title)),
     ArticleTabs(options, article.slug),
-    ...InlineToc({ html, label: messages.text("toc"), headings }),
-    html.div.class("mt-4 flow-root").children(
+    html.div.children(
       ...Infobox({ html, title: article.title, rows: article.infobox }),
-      html.div
-        .class("wiki-prose")
+      Prose(html.div)
         .attr("translate", "no")
         .children(...body),
     ),

@@ -1,8 +1,8 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
-import { BarChart, colorOf, percent, usd } from "#/benchmark/index.ts";
+import { BarChart, tintOf, percent, usd } from "#/benchmark/index.ts";
 import type { ModelResult } from "#/benchmark/index.ts";
 import { messages } from "#/config/index.ts";
 import { visibleModels } from "#/filter-models/index.ts";
@@ -61,7 +61,7 @@ export const IndexSection = <Msg>({
         rows: models,
         keyOf: ({ model }) => model,
         labelOf: ({ label }) => verbatim(label),
-        colorOf: ({ model }) => colorOf(model),
+        tintOf: ({ model }) => tintOf(model),
         columns: columns(),
       }),
     ],

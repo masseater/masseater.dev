@@ -11,4 +11,4 @@ export { CategoriesView } from "#/categories/index.ts";
 /** @stability experimental */
 export { MainView } from "#/main/index.ts";
 /** @stability experimental */
-export { TOC_ITEM_CLASS, WikiLayout } from "#/wiki/index.ts";
+export { WikiLayout } from "#/wiki/index.ts";

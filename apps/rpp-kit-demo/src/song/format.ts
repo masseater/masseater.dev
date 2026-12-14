@@ -22,17 +22,19 @@ export const clockOf = (time: number): string => {
   return `${String(Math.floor(whole / SECONDS_PER_MINUTE))}:${seconds}`;
 };
 
-/** @hime5 rpp-kit-demo.format.track-fills */
-const TRACK_FILLS = [
-  "fill-track-1",
-  "fill-track-2",
-  "fill-track-3",
-  "fill-track-4",
-  "fill-track-5",
-  "fill-track-6",
-  "fill-track-7",
-  "fill-track-8",
+/** @hime5 rpp-kit-demo.format.tracks */
+const TRACKS = [
+  "track-1",
+  "track-2",
+  "track-3",
+  "track-4",
+  "track-5",
+  "track-6",
+  "track-7",
+  "track-8",
 ] as const;
 
-export const fillOf = (index: number): string =>
-  TRACK_FILLS[index % TRACK_FILLS.length] ?? "fill-foreground";
+/** @hime5 rpp-kit-demo.format.track */
+export type TrackSeries = (typeof TRACKS)[number];
+
+export const seriesOf = (index: number): TrackSeries => TRACKS[index % TRACKS.length] ?? "track-1";

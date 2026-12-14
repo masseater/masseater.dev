@@ -14,21 +14,38 @@ export type PageWidth = "sm" | "md" | "lg" | "xl" | "full";
 /** @stability experimental */
 export const Page = <Out>(
   element: Attributed<Out>,
-  options: Readonly<{ width?: PageWidth; gap?: Space }> = {},
-): Out => styled(element, "page", { "data-width": options.width ?? "lg", "data-gap": options.gap });
+  options: Readonly<{ width?: PageWidth; gap?: Space; padding?: Space }> = {},
+): Out =>
+  styled(element, "page", {
+    "data-width": options.width ?? "lg",
+    "data-gap": options.gap,
+    "data-padding": options.padding,
+  });
 
 /** @stability experimental */
 export const Stack = <Out>(
   element: Attributed<Out>,
-  options: Readonly<{ gap?: Space; align?: Align }> = {},
-): Out => styled(element, "stack", { "data-gap": options.gap, "data-align": options.align });
+  options: Readonly<{ gap?: Space; align?: Align; padding?: Space }> = {},
+): Out =>
+  styled(element, "stack", {
+    "data-gap": options.gap,
+    "data-align": options.align,
+    "data-padding": options.padding,
+  });
 
 /** @stability experimental */
 export const Cluster = <Out>(
   element: Attributed<Out>,
-  options: Readonly<{ gap?: Space; align?: Align; justify?: Justify; nowrap?: boolean }> = {},
+  options: Readonly<{
+    gap?: Space;
+    align?: Align;
+    justify?: Justify;
+    nowrap?: boolean;
+    padding?: Space;
+  }> = {},
 ): Out =>
   styled(element, "cluster", {
+    "data-padding": options.padding,
     "data-gap": options.gap,
     "data-align": options.align,
     "data-justify": options.justify,
@@ -96,25 +113,28 @@ export const Section = <Out>(
 export const Text = <Out>(
   element: Attributed<Out>,
   options: Readonly<{
-    size?: Size;
-    tone?: RegisteredTone;
-    quiet?: boolean;
-    bold?: boolean;
-    mono?: boolean;
-    numeric?: boolean;
-    align?: "start" | "center" | "end";
-    truncate?: boolean;
+    size?: Size | undefined;
+    tone?: RegisteredTone | undefined;
+    quiet?: boolean | undefined;
+    bold?: boolean | undefined;
+    mono?: boolean | undefined;
+    numeric?: boolean | undefined;
+    align?: "start" | "center" | "end" | undefined;
+    truncate?: boolean | undefined;
+    preserve?: boolean | undefined;
   }> = {},
 ): Out =>
-  styled(element, "text", {
-    "data-size": options.size,
+  element.attrs({
+    "data-text": "",
+    "data-text-size": options.size,
     "data-tone": options.tone,
-    "data-quiet": flagged(options.quiet),
-    "data-bold": flagged(options.bold),
-    "data-mono": flagged(options.mono),
-    "data-numeric": flagged(options.numeric),
+    "data-text-quiet": flagged(options.quiet),
+    "data-text-bold": flagged(options.bold),
+    "data-text-mono": flagged(options.mono),
+    "data-text-numeric": flagged(options.numeric),
     "data-text-align": options.align,
-    "data-truncate": flagged(options.truncate),
+    "data-text-truncate": flagged(options.truncate),
+    "data-text-preserve": flagged(options.preserve),
   });
 
 /** @stability experimental */
@@ -148,4 +168,4 @@ export const Skeleton = <Out>(
 
 /** @stability experimental */
 export const VisuallyHidden = <Out>(element: Attributed<Out>): Out =>
-  styled(element, "visually-hidden");
+  element.attrs({ "data-visually-hidden": "" });

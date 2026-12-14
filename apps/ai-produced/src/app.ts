@@ -9,6 +9,7 @@ import { NotFoundView } from "#/not-found/index.ts";
 import { SongListPage } from "#/song-list/index.ts";
 import { SongPage } from "#/song-page/index.ts";
 import { songOf, songs } from "#/song/index.ts";
+import { theme } from "#/theme.ts";
 
 import { AppRoute } from "./routes.ts";
 
@@ -41,6 +42,7 @@ export const app = pages(AppRoute, {
   },
   notFound: { head: notFoundHead, view: NotFoundView },
   i18n: messages,
+  theme,
   ...pathSitePages({ basePath: BASE_PATH, name: site.name, indexed: false }),
   csp: { worker: ["blob:"] },
   prerender: [

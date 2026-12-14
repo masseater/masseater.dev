@@ -82,7 +82,8 @@ export type FontName =
   | "shippori-mincho-b1"
   | "dela-gothic-one"
   | "dotgothic16"
-  | "ibm-plex-mono";
+  | "ibm-plex-mono"
+  | "roboto-flex";
 
 /**
  * @hime5 plover.theme.fonts
@@ -105,6 +106,7 @@ export type ThemeSpec<Scheme extends ColorScheme, Tones extends string, Series e
   readonly radius?: Radius | undefined;
   readonly density?: Density | undefined;
   readonly fonts?: Partial<Fonts> | undefined;
+  readonly backdrop?: readonly OklchColor[] | undefined;
 } & Modes<Scheme, SemanticPalette>;
 
 /**
@@ -127,6 +129,7 @@ export interface Theme<Tones extends string = string, Series extends string = st
   readonly radius: Radius;
   readonly density: Density;
   readonly fonts: Fonts;
+  readonly backdrop: readonly OklchColor[];
 }
 
 /** @hime5 plover.theme.defaults */
@@ -154,6 +157,7 @@ export const defineTheme = <
     radius: spec.radius ?? DEFAULTS.radius,
     density: spec.density ?? DEFAULTS.density,
     fonts: { ...DEFAULTS.fonts, ...spec.fonts },
+    backdrop: spec.backdrop ?? [],
   };
 };
 

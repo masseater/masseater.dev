@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Series, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -103,8 +104,7 @@ const markLabel = <Msg>({
 > => {
   const x = String(point.spot.dx);
   const y = String(point.spot.dy);
-  return html.svgText
-    .class("fill-muted-foreground")
+  return Text(html.svgText, { quiet: true })
     .attrs({
       x,
       y,
@@ -141,7 +141,7 @@ const markOf = <Msg>({
       .children(
         ...leaderOf({ html, point }),
         html.circle.attr("r", HIT_RADIUS).attrs({ cx: CENTER, cy: CENTER, fill: "transparent" }),
-        html.circle.attr("r", RADIUS).attrs({ cx: CENTER, cy: CENTER, fill: point.color }),
+        Series(html.circle, { series: point.tint }).attrs({ r: RADIUS, cx: CENTER, cy: CENTER }),
         markLabel({ html, point }),
       ),
   );

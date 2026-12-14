@@ -1,33 +1,21 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Plot, PlotArea, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement, PlotInset } from "@masseater.dev/plover/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
 /** @hime5 decision-bench.plot-frame.inset */
-export type Inset = Readonly<{ top: number; right: number; bottom: number; left: number }>;
-
-const px = (value: number): string => `${value}px`;
+export type Inset = PlotInset;
 
 /** @hime5 decision-bench.plot-frame.plot-size */
 export type PlotSize = Readonly<{ kind: "video" } | { kind: "rows"; height: number }>;
 
-const sizedFrame = <Msg>({
-  html,
-  size,
-}: Readonly<{ html: Html.H<Msg>; size: PlotSize }>): HtmlElement<Msg, "div"> => {
-  const frame = html.div.class("relative w-full text-xs");
+const heightOf = (size: PlotSize): number | undefined => {
   if (size.kind === "video") {
-    return frame.class("aspect-video");
+    return undefined;
   }
-  return frame.style({ height: px(size.height) });
+  return size.height;
 };
-
-const box = ({ top, right, bottom, left }: Inset): Readonly<Record<string, string>> => ({
-  top: px(top),
-  left: px(left),
-  width: `calc(100% - ${px(left + right)})`,
-  height: `calc(100% - ${px(top + bottom)})`,
-});
 
 /** @stability experimental */
 export const PlotFrame = <Msg>({
@@ -45,14 +33,9 @@ export const PlotFrame = <Msg>({
   marks: View.Children<Msg, never>;
   overlay: View.Children<Msg, never>;
 }>): HtmlElement<Msg, "div"> =>
-  sizedFrame({ html, size }).children(
-    html.svg
-      .class("absolute overflow-visible")
-      .style(box(inset))
+  Plot(html.div, { height: heightOf(size) }).children(
+    Text(PlotArea(html.svg, { inset }), { quiet: true })
       .attrs({ role: "img", "aria-label": label })
       .children(...marks),
-    html.div
-      .class("pointer-events-none absolute")
-      .style(box(inset))
-      .children(...overlay),
+    PlotArea(html.div, { inset, overlay: true }).children(...overlay),
   );

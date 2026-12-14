@@ -861,9 +861,6 @@ importers:
       '@masseater.dev/daw-view':
         specifier: workspace:*
         version: link:../../libs/daw-view
-      '@masseater.dev/effect-ui':
-        specifier: workspace:*
-        version: link:../../libs/effect-ui
       '@masseater.dev/fumx-studio':
         specifier: workspace:*
         version: link:../../libs/fumx-studio
@@ -873,18 +870,12 @@ importers:
       '@r_masseater/node-repo':
         specifier: 'catalog:'
         version: 0.10.0(31acfb1181169a621d2a8d69bb9afded)
-      '@r_masseater/react-ui':
-        specifier: 'catalog:'
-        version: 0.4.2(@fontsource-variable/roboto-flex@5.3.2)(@vitest/browser-playwright@5.1.2)(class-variance-authority@0.7.1)(clsx@2.1.1)(dejavu-fonts-ttf@2.37.3)(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(playwright@1.65.2)(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.3)(tailwindcss@4.3.5)(tw-animate-css@1.4.0)(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.11.0(6e27abc259999f58b7b9f59b0a6ccc9b)
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
-      tailwindcss:
-        specifier: catalog:stack
-        version: 4.3.5
     devDependencies:
       '@alchemy.run/cloudflare':
         specifier: catalog:stack
@@ -913,15 +904,9 @@ importers:
 
   apps/decision-bench:
     dependencies:
-      '@masseater.dev/effect-ui':
-        specifier: workspace:*
-        version: link:../../libs/effect-ui
       '@masseater.dev/plover':
         specifier: workspace:*
         version: link:../../libs/plover
-      '@r_masseater/react-ui':
-        specifier: 'catalog:'
-        version: 0.4.2(@fontsource-variable/roboto-flex@5.3.2)(@vitest/browser-playwright@5.1.2)(class-variance-authority@0.7.1)(clsx@2.1.1)(dejavu-fonts-ttf@2.37.3)(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(playwright@1.65.2)(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.3)(tailwindcss@4.3.5)(tw-animate-css@1.4.0)(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.11.0(6e27abc259999f58b7b9f59b0a6ccc9b)
@@ -937,9 +922,6 @@ importers:
       lucide:
         specifier: 'catalog:'
         version: 1.89.0
-      tailwindcss:
-        specifier: catalog:stack
-        version: 4.3.5
     devDependencies:
       '@alchemy.run/cloudflare':
         specifier: catalog:stack
@@ -1498,9 +1480,6 @@ importers:
 
   apps/ocr-decide:
     dependencies:
-      '@masseater.dev/effect-ui':
-        specifier: workspace:*
-        version: link:../../libs/effect-ui
       '@masseater.dev/plover':
         specifier: workspace:*
         version: link:../../libs/plover
@@ -1519,9 +1498,6 @@ importers:
       lucide:
         specifier: 'catalog:'
         version: 1.89.0
-      tailwindcss:
-        specifier: catalog:stack
-        version: 4.3.5
     devDependencies:
       '@alchemy.run/cloudflare':
         specifier: catalog:stack
@@ -1883,9 +1859,6 @@ importers:
       '@masseater.dev/cloudflare-account':
         specifier: workspace:*
         version: link:../../infra/cloudflare-account
-      '@masseater.dev/effect-ui':
-        specifier: workspace:*
-        version: link:../../libs/effect-ui
       '@masseater.dev/plover':
         specifier: workspace:*
         version: link:../../libs/plover
@@ -1907,9 +1880,6 @@ importers:
       rpp-kit:
         specifier: workspace:*
         version: link:../../libs/rpp-kit
-      tailwindcss:
-        specifier: catalog:stack
-        version: 4.3.5
       typescript-wasm:
         specifier: 'catalog:'
         version: typescript@7.1.0-dev.20261106.1
@@ -1984,9 +1954,6 @@ importers:
 
   apps/sloppedia:
     dependencies:
-      '@masseater.dev/effect-ui':
-        specifier: workspace:*
-        version: link:../../libs/effect-ui
       '@masseater.dev/entry-markdown':
         specifier: workspace:*
         version: link:../../libs/entry-markdown
@@ -1996,18 +1963,12 @@ importers:
       '@masseater.dev/sloppedia':
         specifier: workspace:*
         version: link:../../libs/sloppedia
-      '@r_masseater/react-ui':
-        specifier: 'catalog:'
-        version: 0.4.2(@fontsource-variable/roboto-flex@5.3.2)(@vitest/browser-playwright@5.1.2)(class-variance-authority@0.7.1)(clsx@2.1.1)(dejavu-fonts-ttf@2.37.3)(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(playwright@1.65.2)(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.3)(tailwindcss@4.3.5)(tw-animate-css@1.4.0)(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.11.0(6e27abc259999f58b7b9f59b0a6ccc9b)
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
-      tailwindcss:
-        specifier: catalog:stack
-        version: 4.3.5
     devDependencies:
       '@alchemy.run/cloudflare':
         specifier: catalog:stack
@@ -2357,9 +2318,6 @@ importers:
       '@earendil-works/pi-schema':
         specifier: 'catalog:'
         version: 1.9.0
-      '@masseater.dev/effect-ui':
-        specifier: workspace:*
-        version: link:../../libs/effect-ui
       '@masseater.dev/like-pattern':
         specifier: workspace:*
         version: link:../../libs/like-pattern
@@ -2405,9 +2363,6 @@ importers:
       remark-parse:
         specifier: 'catalog:'
         version: 11.0.0(supports-color@10.2.2)
-      tailwindcss:
-        specifier: catalog:stack
-        version: 4.3.5
       unified:
         specifier: 'catalog:'
         version: 11.0.5
@@ -2457,9 +2412,6 @@ importers:
       '@distilled.cloud/cloudflare':
         specifier: catalog:stack
         version: 1.0.0-rc.23(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))
-      '@masseater.dev/effect-ui':
-        specifier: workspace:*
-        version: link:../../libs/effect-ui
       '@masseater.dev/exposure-protocol':
         specifier: workspace:*
         version: link:../../libs/exposure-protocol
@@ -2475,9 +2427,6 @@ importers:
       '@masseater.dev/plover':
         specifier: workspace:*
         version: link:../../libs/plover
-      '@r_masseater/react-ui':
-        specifier: 'catalog:'
-        version: 0.4.2(@fontsource-variable/roboto-flex@5.3.2)(@vitest/browser-playwright@5.1.2)(class-variance-authority@0.7.1)(clsx@2.1.1)(dejavu-fonts-ttf@2.37.3)(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(playwright@1.65.2)(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.3)(tailwindcss@4.3.5)(tw-animate-css@1.4.0)(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.11.0(6e27abc259999f58b7b9f59b0a6ccc9b)
@@ -2727,6 +2676,9 @@ importers:
 
   libs/entry-markdown:
     dependencies:
+      '@masseater.dev/plover':
+        specifier: workspace:*
+        version: link:../plover
       '@mdx-js/rollup':
         specifier: 'catalog:'
         version: 3.1.1(rollup@4.64.5)(supports-color@10.2.2)
@@ -2754,9 +2706,6 @@ importers:
       simple-git:
         specifier: 'catalog:'
         version: 4.3.0(supports-color@10.2.2)
-      tw-animate-css:
-        specifier: 'catalog:'
-        version: 1.4.0
       yaml:
         specifier: 'catalog:'
         version: 2.9.1
@@ -2767,9 +2716,6 @@ importers:
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.11.0(3c1ca024194ecb6d5c4690e8353a1d27)
-      '@tailwindcss/vite':
-        specifier: 'catalog:'
-        version: 4.3.5(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@types/hast':
         specifier: 'catalog:'
         version: 3.0.5
@@ -2791,9 +2737,6 @@ importers:
       react:
         specifier: 'catalog:'
         version: 19.3.1
-      tailwindcss:
-        specifier: catalog:stack
-        version: 4.3.5
       typescript:
         specifier: catalog:stack
         version: 7.1.0-beta
@@ -3095,6 +3038,9 @@ importers:
       '@fontsource-variable/noto-sans-jp':
         specifier: 'catalog:'
         version: 5.3.2
+      '@fontsource-variable/roboto-flex':
+        specifier: 'catalog:'
+        version: 5.3.2
       '@fontsource/biz-udpgothic':
         specifier: 'catalog:'
         version: 5.3.1
@@ -3146,6 +3092,9 @@ importers:
       '@opentelemetry/sdk-trace':
         specifier: 'catalog:'
         version: 3.1.2(@opentelemetry/api@1.10.0)
+      '@paper-design/shaders':
+        specifier: 'catalog:'
+        version: 0.0.84
       '@r_masseater/node-repo':
         specifier: 'catalog:'
         version: 0.10.0(31acfb1181169a621d2a8d69bb9afded)
@@ -3298,9 +3247,6 @@ importers:
 
   libs/sloppedia:
     dependencies:
-      '@masseater.dev/effect-ui':
-        specifier: workspace:*
-        version: link:../effect-ui
       '@masseater.dev/plover':
         specifier: workspace:*
         version: link:../plover
@@ -3314,9 +3260,6 @@ importers:
       happy-dom:
         specifier: 'catalog:'
         version: 21.0.4
-      tailwindcss:
-        specifier: catalog:stack
-        version: 4.3.5
       vite-plus:
         specifier: catalog:stack
         version: 1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
