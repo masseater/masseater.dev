@@ -1,5 +1,5 @@
 import { verbatim } from "@masseater.dev/plover";
-import { Cluster, Link, List, Surface, Text } from "@masseater.dev/plover/ui";
+import { Cluster, Link, List, Surface, Text, Tone } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
@@ -19,7 +19,7 @@ const tabLink = <Msg>(
     hrefOf,
     Option.map((href) =>
       html.li.children(
-        Link(html, { href: href(slug), external: true, quiet: true, tone: "primary" }).children(
+        Link(html, { href: href(slug), external: true, quiet: true, tone: Tone.primary }).children(
           label,
         ),
       ),
@@ -55,7 +55,7 @@ export const CategoryBox = <Msg>(
     Arr.of(tags),
     Arr.filter(Arr.isReadonlyArrayNonEmpty),
     Arr.map((found) =>
-      Text(Surface(html.nav, { tone: "muted", padding: "sm" }), { size: "sm" })
+      Text(Surface(html.nav, { tone: Tone.muted, padding: "sm" }), { size: "sm" })
         .attrs({ "aria-label": messages.text("category") })
         .children(
           Cluster(html.div).children(

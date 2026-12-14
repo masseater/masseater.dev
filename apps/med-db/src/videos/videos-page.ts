@@ -1,4 +1,5 @@
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Stack } from "@masseater.dev/plover/ui";
 import { Option, Schema } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -38,7 +39,7 @@ export const VideosPage = Html.component({
       shown: model.shown,
       render: (videos) => VideoList(html, { videos, describe }),
     });
-    return html.div.class("flex flex-col gap-6").children(
+    return Stack(html.div, { gap: "lg" }).children(
       PageTitle(html, {
         title: messages.text("videosTitle"),
         description: messages.text("videosDescription"),

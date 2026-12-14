@@ -1,8 +1,4 @@
-/**
- * @hime5 ai-produced.image-priority.image-priority
- * @stability experimental
- */
-export type ImagePriority = "high" | "lazy";
+import type { ImagePriority } from "@masseater.dev/plover/ui";
 
 /** @hime5 ai-produced.image-priority.lead-index */
 const LEAD_INDEX = 0;

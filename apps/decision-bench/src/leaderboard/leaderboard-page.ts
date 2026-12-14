@@ -1,4 +1,4 @@
-import { Heading, Link, Stack } from "@masseater.dev/plover/ui";
+import { Heading, Link, Stack, Tone } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
@@ -32,7 +32,7 @@ const taskLinks = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "section"> =>
           .children(
             Link(html, {
               href: AppRoute.print(AppRoute.Task({ params: { task: info.task } })),
-              tone: "primary",
+              tone: Tone.primary,
             }).children(taskTitle(info)),
             NoteList({ html, notes: notesOf(info) }),
           ),

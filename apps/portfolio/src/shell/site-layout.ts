@@ -1,5 +1,5 @@
-import { Stage } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Page, Stage } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Option } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -21,14 +21,10 @@ export const SiteLayout = <Msg>({
   current: Option.Option<Section>;
   children: View.Children<Msg, never>;
 }>): HtmlElement<Msg, "div"> =>
-  Stage({
-    html,
+  Stage(html, {
     children: [
       SiteHeader({ html, current }),
-      html.main
-        .key(page)
-        .class("vt-match mx-auto w-full max-w-5xl flex-1 px-4 py-12 has-data-wide:max-w-400")
-        .children(children),
+      Page(html.main.key(page), { width: "full", padding: "xl" }).children(children),
       SiteFooter(html),
       FeedLink(html),
     ],

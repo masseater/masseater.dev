@@ -1,9 +1,6 @@
-import { Option, pipe } from "effect";
+import { Option, Predicate, Record as Rec, pipe } from "effect";
 
-/**
- * @hime5 plover.design-system.attributed
- * @stability experimental
- */
+/** @stability experimental */
 export interface Attributed<Out> {
   readonly attrs: (attributes: Readonly<Record<string, string | undefined>>) => Out;
 }
@@ -14,30 +11,39 @@ export interface Attributed<Out> {
  */
 export type Space = "none" | "xs" | "sm" | "md" | "lg" | "xl";
 
-/**
- * @hime5 plover.design-system.size
- * @stability experimental
- */
-export type Size = "xs" | "sm" | "md" | "lg" | "xl";
+/** @stability experimental */
+export type Size = Exclude<Space, "none">;
 
 /**
- * @hime5 plover.design-system.align
+ * @hime5 plover.design-system.placement
  * @stability experimental
  */
-export type Align = "start" | "center" | "end" | "stretch" | "baseline";
+export type Placement = "start" | "end" | "center" | "stretch" | "baseline" | "between";
 
-/**
- * @hime5 plover.design-system.justify
- * @stability experimental
- */
-export type Justify = "start" | "center" | "end" | "between";
+/** @stability experimental */
+export type Edge = Extract<Placement, "start" | "end">;
+
+/** @stability experimental */
+export type Align = Exclude<Placement, "between">;
+
+/** @stability experimental */
+export type Justify = Exclude<Placement, "stretch" | "baseline">;
+
+/** @internal */
+export const SIZES: readonly Size[] = ["xs", "sm", "md", "lg", "xl"];
+
+/** @internal */
+export const trait = <Out>(
+  element: Attributed<Out>,
+  attributes: Readonly<Record<string, string | undefined>>,
+): Out => element.attrs(Rec.filter(attributes, Predicate.isNotUndefined));
 
 /** @internal */
 export const styled = <Out>(
   element: Attributed<Out>,
   slot: string,
   attributes: Readonly<Record<string, string | undefined>> = {},
-): Out => element.attrs({ "data-slot": slot, ...attributes });
+): Out => trait(element, { "data-slot": slot, ...attributes });
 
 /** @internal */
 export const shownWhen = (on: boolean | undefined, value: string): string | undefined =>

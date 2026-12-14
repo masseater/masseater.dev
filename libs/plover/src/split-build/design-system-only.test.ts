@@ -2,11 +2,11 @@ import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { Array as Arr, Effect, FileSystem, Path } from "effect";
 import { expect, test } from "vite-plus/test";
 
-import { designGate, handWrittenSheets } from "./design-system-only.ts";
+import { designGate, handWrittenSheets, paintsItself } from "./design-system-only.ts";
 import { findingsIn } from "./source-gate.ts";
 
 /** @hime5 plover.design-system-only.test.counts */
-const COUNT = { imports: 4, elements: 7, looks: 4, sheets: 2 } as const;
+const COUNT = { imports: 3, elements: 7, looks: 4, sheets: 2 } as const;
 
 const invariantsOf = (code: string): Promise<readonly string[]> =>
   findingsIn(designGate, "/app/src/page.ts", code).pipe(
@@ -14,11 +14,10 @@ const invariantsOf = (code: string): Promise<readonly string[]> =>
     Effect.runPromise,
   );
 
-test("importing the kit, the old UI packages or a class helper directly fails the build", () =>
+test("importing the kit, the old UI package or a class helper directly fails the build", () =>
   expect(
     invariantsOf(`
       import { Dialog } from "effect/ui/kit";
-      import { Button } from "@masseater.dev/effect-ui";
       import { buttonVariants } from "@r_masseater/react-ui/button-variants";
       import { cva } from "class-variance-authority";
     `),
@@ -83,3 +82,20 @@ test("a hand-written style sheet under src is found", () =>
   }).pipe(Effect.scoped, Effect.provide(nodeServices), Effect.runPromise, (found) =>
     expect(found).resolves.toStrictEqual(["src/ui/card.css"]),
   ));
+
+const widgetFile = (manifest: string): Promise<boolean> =>
+  Effect.gen(function* widget() {
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const root = yield* fs.makeTempDirectoryScoped();
+    yield* fs.makeDirectory(path.join(root, "src"), { recursive: true });
+    yield* fs.writeFileString(path.join(root, "package.json"), manifest);
+    return yield* paintsItself(path.join(root, "src", "mount.ts"));
+  }).pipe(Effect.scoped, Effect.provide(nodeServices), Effect.runPromise);
+
+test("only a workspace that declares itself a widget may import its own style sheet", () =>
+  Promise.all([
+    widgetFile(JSON.stringify({ plover: { widget: true } })),
+    widgetFile(JSON.stringify({ name: "app" })),
+    widgetFile(JSON.stringify({ plover: { widget: false } })),
+  ]).then((painted) => expect(painted).toStrictEqual([true, false, false])));

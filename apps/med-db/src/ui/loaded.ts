@@ -1,5 +1,6 @@
 import { shown as shownBy, shownList } from "@masseater.dev/plover";
 import type { NotList } from "@masseater.dev/plover";
+import { EmptyState, FailedState, Text } from "@masseater.dev/plover/ui";
 import type { Array as Arr } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import type { View } from "effect/ui";
@@ -14,12 +15,8 @@ const waiting = <Msg, Services>(
   failed: () => View.Content<Msg, Services>;
 }> => ({
   loading: () =>
-    html.p.class("text-muted-foreground").attr("role", "status").children(messages.text("loading")),
-  failed: () =>
-    html.p
-      .class("text-muted-foreground")
-      .attr("role", "alert")
-      .children(messages.text("loadFailed")),
+    Text(html.p, { quiet: true }).attr("role", "status").children(messages.text("loading")),
+  failed: () => FailedState(html, { title: messages.text("loadFailed") }),
 });
 
 /** @stability experimental */
@@ -47,6 +44,6 @@ export const LoadedList = <Msg, Services, Item, Failure>(
 ): View.Content<Msg, Services> =>
   shownList(result, {
     ...waiting(html),
-    empty: () => html.p.class("text-muted-foreground").children(messages.text("none")),
+    empty: () => EmptyState(html, { title: messages.text("none") }),
     ready: shown,
   });

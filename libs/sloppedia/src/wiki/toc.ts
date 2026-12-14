@@ -8,6 +8,7 @@ import {
   Sticky,
   Surface,
   Text,
+  Tone,
 } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
@@ -43,7 +44,7 @@ const grouped = (headings: readonly NumberedHeading[]): readonly Group[] =>
   });
 
 const tocLink = <Msg>(html: Html.H<Msg>, heading: NumberedHeading): HtmlElement<Msg, "a"> =>
-  Link(html, { href: `#${heading.id}`, quiet: true, tone: "primary" }).children(
+  Link(html, { href: `#${heading.id}`, quiet: true, tone: Tone.primary }).children(
     Cluster(html.span, { gap: "xs", nowrap: true }).children(
       Text(html.span, { quiet: true, numeric: true }).children(verbatim(heading.number)),
       html.span.children(verbatim(heading.value)),
@@ -85,7 +86,7 @@ const TocBox = <Msg>(
   label: string,
   headings: readonly [Heading, ...Heading[]],
 ): HtmlElement<Msg, "nav"> =>
-  Surface(html.nav, { tone: "muted", padding: "sm" })
+  Surface(html.nav, { tone: Tone.muted, padding: "sm" })
     .attr("aria-label", label)
     .children(Title(html, { level: 2, size: "xs" }).children(label), TocList(html, headings));
 

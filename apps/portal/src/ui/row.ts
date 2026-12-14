@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Split, Stack, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -13,9 +14,7 @@ export const Row = <Msg>({
   lead: LocalizedText;
   children: View.Children<Msg, never>;
 }>): HtmlElement<Msg, "li"> =>
-  html.li
-    .class("flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-6")
-    .children(
-      html.div.class("text-muted-foreground shrink-0 text-sm tabular-nums sm:w-36").children(lead),
-      html.div.class("flex min-w-0 flex-1 flex-col gap-1 break-words").children(...children),
-    );
+  Split(html.li, { gap: "md", width: "xs" }).children(
+    Text(html.div, { size: "sm", quiet: true, numeric: true }).children(lead),
+    Stack(html.div, { gap: "xs" }).children(...children),
+  );

@@ -9,21 +9,14 @@
   },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
-    "@digital-go-jp/tailwind-theme-plugin": "catalog:",
-    "@fontsource-variable/noto-sans-jp": "catalog:",
-    "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/plover": "workspace:*",
     "@masseater.dev/portal-protocol": "workspace:*",
     "@masseater.dev/watashi-protocol": "workspace:*",
-    "@r_masseater/react-ui": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "d3-array": "catalog:",
     "d3-sankey": "catalog:",
     "effect": "catalog:stack",
-    "lucide": "catalog:",
-    "tailwind-merge": "catalog:",
-    "tailwindcss": "catalog:stack",
-    "tw-animate-css": "catalog:"
+    "lucide": "catalog:"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:",

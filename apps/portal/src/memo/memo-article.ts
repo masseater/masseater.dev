@@ -1,13 +1,28 @@
-import { Button } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
+import {
+  Button,
+  Cluster,
+  Disclosure,
+  DisclosureSummary,
+  Form,
+  Heading,
+  Input,
+  Split,
+  Stack,
+  Surface,
+  Text,
+  TextArea,
+  Tone,
+} from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
+import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
 import { shownTime } from "#/model/index.ts";
-import { Row, RowList, Section, TagList } from "#/ui/index.ts";
+import { RowList, Section, TagList } from "#/ui/index.ts";
 import { ChangeMemo, RetractedNote } from "#/watashi/index.ts";
 import type { MemoValue, RevisionValue } from "#/watashi/index.ts";
 
@@ -16,10 +31,6 @@ import type { MemoMessageValue } from "./memo-message.ts";
 
 /** @hime5 portal.memo.memo-article.entries */
 type Entries = readonly (readonly [string, string])[];
-
-/** @hime5 portal.memo-article.field */
-const FIELD =
-  "border-input focus-visible:ring-ring w-full rounded-md border bg-white px-3 py-2 outline-hidden focus-visible:ring-2";
 
 const entryOf = (entries: Entries, name: string): string =>
   pipe(
@@ -35,7 +46,9 @@ const FailedNote = (
   pipe(
     failure,
     Option.map((text) =>
-      html.p.class("text-destructive text-sm").attr("role", "alert").children(text),
+      Text(html.p, { size: "sm", tone: Tone.destructive })
+        .attr("role", "alert")
+        .children(verbatim(text)),
     ),
     Option.getOrNull,
   );
@@ -48,67 +61,63 @@ const Editor = ({
   html: Html.H<MemoMessageValue>;
   memo: MemoValue;
   failure: Option.Option<string>;
-}>): HtmlElement<MemoMessageValue, "form"> =>
-  html.form
-    .key(memo.content)
-    .class("flex flex-col gap-4")
-    .on("submit", ({ entries }) =>
+}>): View.Content<MemoMessageValue> =>
+  Form(html, {
+    key: memo.content,
+    onEmit: ({ entries }) =>
       MemoMessage.SubmittedMemoForm({
         description: entryOf(entries, "description"),
         content: entryOf(entries, "content"),
       }),
-    )
-    .children(
-      html.input
-        .class(FIELD, "text-sm")
-        .attrs({
+    view: (form) =>
+      Stack(form.root(html.form), { gap: "md" }).children(
+        Input(html, { props: { value: memo.description } }).attrs({
           "aria-label": messages.text("memoArticleDescription"),
           name: "description",
           required: "",
-        })
-        .value(memo.description),
-      html.textarea
-        .class(FIELD, "field-sizing-content min-h-60 font-mono text-sm leading-relaxed")
-        .attrs({ "aria-label": messages.text("memoArticleContent"), name: "content", required: "" })
-        .value(memo.content),
-      FailedNote(html, failure),
-      Button({ html })
-        .class("self-end")
-        .attr("type", "submit")
-        .disabled(html.isRunning(ChangeMemo))
-        .children(messages.text("memoArticleSave")),
-    );
+        }),
+        Text(TextArea(html), { mono: true, size: "sm" })
+          .attrs({
+            "aria-label": messages.text("memoArticleContent"),
+            name: "content",
+            required: "",
+          })
+          .value(memo.content),
+        FailedNote(html, failure),
+        Cluster(html.div, { justify: "end" }).children(
+          Button(html, {
+            props: { type: "submit", disabled: html.isRunning(ChangeMemo) },
+          }).children(messages.text("memoArticleSave")),
+        ),
+      ),
+  });
 
-const RetractForm = (html: Html.H<MemoMessageValue>): HtmlElement<MemoMessageValue, "form"> =>
-  html.form
-    .class("flex items-center gap-2")
-    .on("submit", ({ entries }) =>
+const RetractForm = (html: Html.H<MemoMessageValue>): View.Content<MemoMessageValue> =>
+  Form(html, {
+    onEmit: ({ entries }) =>
       MemoMessage.SubmittedRetractForm({ reason: entryOf(entries, "reason") }),
-    )
-    .children(
-      html.input
-        .class(
-          "border-input focus-visible:ring-ring h-10 min-w-0 flex-1 rounded-md border bg-white px-3 text-sm outline-hidden focus-visible:ring-2",
-        )
-        .attrs({
+    view: (form) =>
+      form.root(html.form).children(
+        Input(html, { props: { value: "" } }).attrs({
           "aria-label": messages.text("memoArticleReason"),
           name: "reason",
           placeholder: messages.text("memoArticleReason"),
           required: "",
         }),
-      Button({ html, variant: "destructive" })
-        .attr("type", "submit")
-        .disabled(html.isRunning(ChangeMemo))
-        .children(messages.text("memoArticleRetract")),
-    );
+        Button(html, {
+          tone: Tone.destructive,
+          props: { type: "submit", disabled: html.isRunning(ChangeMemo) },
+        }).children(messages.text("memoArticleRetract")),
+      ),
+  });
 
 const Retract = ({
   html,
   memo,
-}: Readonly<{ html: Html.H<MemoMessageValue>; memo: MemoValue }>): HtmlElement<
-  MemoMessageValue,
-  "form"
-> | null =>
+}: Readonly<{
+  html: Html.H<MemoMessageValue>;
+  memo: MemoValue;
+}>): View.Content<MemoMessageValue> | null =>
   pipe(
     Option.liftPredicate(html, () => Option.isNone(Option.fromUndefinedOr(memo.retracted))),
     Option.map(RetractForm),
@@ -130,32 +139,23 @@ const RevisionRow = ({
   MemoMessageValue,
   "li"
 > => {
-  const summary = html.summary
-    .class("text-muted-foreground cursor-pointer text-xs")
-    .children(messages.text("memoArticleShown"));
-  const content = html.pre
-    .class("text-foreground mt-2 text-xs leading-relaxed break-words whitespace-pre-wrap")
-    .children(verbatim(revision.body.content ?? ""));
-  return Row({
-    html,
-    lead: leadOf(revision),
-    children: [
-      html.p
-        .class("text-muted-foreground text-sm")
-        .children(verbatim(revision.body.description ?? "")),
-      html.details.children(summary, content),
-      Button({
-        html,
+  const summary = DisclosureSummary(html).children(messages.text("memoArticleShown"));
+  const content = Text(html.pre, { size: "xs", preserve: true }).children(
+    verbatim(revision.body.content ?? ""),
+  );
+  return Stack(html.li.key(String(revision.rev)), { gap: "xs" }).children(
+    Text(html.p, { size: "xs", quiet: true, numeric: true }).children(leadOf(revision)),
+    Text(html.p, { size: "sm" }).children(verbatim(revision.body.description ?? "")),
+    Disclosure(html).children(summary, content),
+    Cluster(html.div).children(
+      Button(html, {
         variant: "outline",
         size: "sm",
         onPress: MemoMessage.ClickedRestore({ rev: revision.rev }),
-      })
-        .class("self-start")
-        .attr("type", "button")
-        .disabled(html.isRunning(ChangeMemo))
-        .children(messages.text("memoArticleRestore")),
-    ],
-  }).key(String(revision.rev));
+        props: { disabled: html.isRunning(ChangeMemo) },
+      }).children(messages.text("memoArticleRestore")),
+    ),
+  );
 };
 
 const MemoHeader = ({
@@ -165,22 +165,18 @@ const MemoHeader = ({
   MemoMessageValue,
   "header"
 > => {
-  const project = html.p
-    .class("text-muted-foreground text-xs")
+  const project = Text(html.p, { size: "xs", quiet: true })
     .attr("translate", "no")
     .children(verbatim(memo.project));
-  const title = html.h1
-    .class("text-std-24B-150 break-words")
+  const title = Heading(html, { level: 1, size: "lg" })
     .attr("translate", "no")
     .children(verbatim(memo.name));
-  return html.header
-    .class("flex flex-col gap-2")
-    .children(
-      project,
-      title,
-      TagList({ html, tags: memo.evidence }),
-      RetractedNote({ html, memo }),
-    );
+  return Stack(html.header, { gap: "sm" }).children(
+    project,
+    title,
+    TagList({ html, tags: memo.evidence }),
+    RetractedNote({ html, memo }),
+  );
 };
 
 const revisionRows = ({
@@ -210,14 +206,12 @@ export const MemoArticle = ({
   const history = RowList({ html, label: messages.text("memoArticleHistory") }).children(
     revisionRows({ html, revisions }),
   );
-  return html.div.class("grid items-start gap-5 xl:grid-cols-3").children(
-    html.article
-      .class("bg-card flex min-w-0 flex-col gap-6 rounded-xl border p-5 sm:p-6 xl:col-span-2")
-      .children(
-        MemoHeader({ html, memo }),
-        Editor({ html, memo, failure }),
-        Retract({ html, memo }),
-      ),
+  return Split(html.div, { gap: "lg", side: "end", width: "md" }).children(
+    Stack(Surface(html.article, { padding: "lg" }), { gap: "lg" }).children(
+      MemoHeader({ html, memo }),
+      Editor({ html, memo, failure }),
+      Retract({ html, memo }),
+    ),
     Section({
       html,
       title: messages.text("memoArticleHistory"),

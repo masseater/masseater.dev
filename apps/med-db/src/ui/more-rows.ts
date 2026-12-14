@@ -1,5 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { NearEnd } from "@masseater.dev/plover";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option, pipe } from "effect";
 import { Mount } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -14,7 +14,6 @@ export const MoreRows = <Msg>(
     Option.map((found) =>
       found.div
         .key(`more-${shown.toString()}`)
-        .class("h-px")
         .attr("aria-hidden", "true")
         .onMount(NearEnd().pipe(Mount.map(() => reached))),
     ),

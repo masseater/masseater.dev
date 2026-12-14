@@ -11,6 +11,13 @@ import { Icon } from "./icon.ts";
 import { Input } from "./kit.ts";
 
 /** @stability experimental */
+export const SearchForm = <Msg>(
+  html: Html.H<Msg>,
+  options: Readonly<{ action: string }>,
+): HtmlElement<Msg, "form"> =>
+  styled(html.form, "search-form", { action: options.action, method: "get" });
+
+/** @stability experimental */
 export const TextArea = <Msg>(html: Html.H<Msg>): VoidHtmlElement<Msg, "textarea"> =>
   styled(html.textarea, "textarea");
 

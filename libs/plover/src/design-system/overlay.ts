@@ -1,4 +1,4 @@
-import { styled } from "./attributed.ts";
+import { flagged, styled, trait } from "./attributed.ts";
 import type { Attributed, Size } from "./attributed.ts";
 
 /**
@@ -26,8 +26,19 @@ export const Fullscreen = <Out>(element: Attributed<Out>): Out => styled(element
 /** @stability experimental */
 export const Overlay = <Out>(
   element: Attributed<Out>,
-  options: Readonly<{ at: OverlayPlace; width?: Size | undefined }>,
-): Out => element.attrs({ "data-overlay-at": options.at, "data-overlay-width": options.width });
+  options: Readonly<{
+    at: OverlayPlace;
+    width?: Size | undefined;
+    fixed?: boolean | undefined;
+    scrim?: boolean | undefined;
+  }>,
+): Out =>
+  trait(element, {
+    "data-overlay-at": options.at,
+    "data-overlay-width": options.width,
+    "data-overlay-fixed": flagged(options.fixed),
+    "data-overlay-scrim": flagged(options.scrim),
+  });
 
 /** @stability experimental */
 export const Pannable = <Out>(element: Attributed<Out>): Out => styled(element, "pannable");

@@ -1,6 +1,7 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { shown, shownList, verbatim } from "@masseater.dev/plover";
 import type { NotList } from "@masseater.dev/plover";
+import { FailedState, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Cause, Option, pipe } from "effect";
 import type { Array as Arr } from "effect";
 import type { AsyncResult } from "effect/reactivity";
@@ -20,13 +21,10 @@ const FailedCard = <Msg>({
   html,
   reason,
 }: Readonly<{ html: Html.H<Msg>; reason: string }>): HtmlElement<Msg, "div"> =>
-  html.div
-    .class("bg-card rounded-xl border p-5 text-sm")
-    .attr("role", "alert")
-    .children(
-      html.p.class("font-bold").children(messages.text("loadFailed")),
-      html.p.class("text-muted-foreground break-words").children(verbatim(reason)),
-    );
+  FailedState(html, {
+    title: messages.text("loadFailed"),
+    children: [Text(html.p, { size: "sm", quiet: true }).children(verbatim(reason))],
+  });
 
 const waiting = <Msg>(
   html: Html.H<Msg>,
@@ -35,8 +33,7 @@ const waiting = <Msg>(
   failed: <Failure>(cause: Cause.Cause<Failure>) => View.Content<Msg>;
 }> => ({
   loading: () =>
-    html.p
-      .class("text-muted-foreground text-sm")
+    Text(html.p, { size: "sm", quiet: true })
       .attr("role", "status")
       .children(messages.text("loading")),
   failed: (cause) => FailedCard({ html, reason: reasonOf(cause) }),

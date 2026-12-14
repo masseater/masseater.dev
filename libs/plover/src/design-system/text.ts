@@ -1,4 +1,3 @@
-import { Match } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -9,19 +8,16 @@ import { flagged, numberText, shownWhen, styled } from "./attributed.ts";
 import type { Size } from "./attributed.ts";
 import type { HtmlElement, VoidHtmlElement } from "./element.ts";
 
-/** @hime5 plover.design-system.levels */
-const LEVEL = { h1: 1, h2: 2, h3: 3, h4: 4, h5: 5, h6: 6 } as const;
-
 /**
  * @hime5 plover.design-system.heading-level
  * @stability experimental
  */
-export type HeadingLevel = (typeof LEVEL)[keyof typeof LEVEL];
+export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 
-/**
- * @hime5 plover.design-system.heading-element
- * @stability experimental
- */
+/** @hime5 plover.design-system.heading-tag */
+type HeadingTag = `h${HeadingLevel}`;
+
+/** @stability experimental */
 export type HeadingElement<Msg> =
   | HtmlElement<Msg, "h1">
   | HtmlElement<Msg, "h2">
@@ -31,7 +27,7 @@ export type HeadingElement<Msg> =
   | HtmlElement<Msg, "h6">;
 
 /** @hime5 plover.design-system.heading-sizes */
-const SIZE_OF: Readonly<Record<keyof typeof LEVEL, Size>> = {
+const SIZE_OF: Readonly<Record<HeadingTag, Size>> = {
   h1: "xl",
   h2: "lg",
   h3: "md",
@@ -40,18 +36,9 @@ const SIZE_OF: Readonly<Record<keyof typeof LEVEL, Size>> = {
   h6: "xs",
 };
 
-const tagOf = (level: HeadingLevel): keyof typeof LEVEL =>
-  Match.value(level).pipe(
-    Match.when(LEVEL.h1, () => "h1" as const),
-    Match.when(LEVEL.h2, () => "h2" as const),
-    Match.when(LEVEL.h3, () => "h3" as const),
-    Match.when(LEVEL.h4, () => "h4" as const),
-    Match.when(LEVEL.h5, () => "h5" as const),
-    Match.orElse(() => "h6" as const),
-  );
+const tagOf = (level: HeadingLevel): HeadingTag => `h${level}`;
 
-const headingTag = <Msg>(html: Html.H<Msg>, tag: keyof typeof LEVEL): HeadingElement<Msg> =>
-  html[tag];
+const headingTag = <Msg>(html: Html.H<Msg>, tag: HeadingTag): HeadingElement<Msg> => html[tag];
 
 /** @stability experimental */
 export const Heading = <Msg>(
@@ -75,10 +62,11 @@ export const Link = <Msg>(
     tone?: RegisteredTone | undefined;
   }>,
 ): HtmlElement<Msg, "a"> =>
-  styled(html.a, "link", {
+  html.a.attrs({
+    "data-link": "",
     href: options.href,
     "data-tone": options.tone,
-    "data-quiet": flagged(options.quiet),
+    "data-link-quiet": flagged(options.quiet),
     rel: shownWhen(options.external, "noreferrer"),
     target: shownWhen(options.external, "_blank"),
   });
@@ -112,7 +100,13 @@ export const ButtonLink = <Msg>(
     "data-wide": flagged(options.wide),
   });
 
-const loadingOf = (priority: "high" | "lazy" | undefined): "eager" | "lazy" => {
+/**
+ * @hime5 plover.design-system.image-priority
+ * @stability experimental
+ */
+export type ImagePriority = "high" | "lazy";
+
+const loadingOf = (priority: ImagePriority | undefined): "eager" | "lazy" => {
   if (priority === "high") {
     return "eager";
   }
@@ -126,9 +120,10 @@ export const Image = <Msg>(
     src: string;
     alt: LocalizedText;
     frame?: boolean;
+    round?: boolean;
     width?: number;
     height?: number;
-    priority?: "high" | "lazy";
+    priority?: ImagePriority;
   }>,
 ): VoidHtmlElement<Msg, "img"> =>
   styled(html.img, "image", {
@@ -138,6 +133,7 @@ export const Image = <Msg>(
     fetchpriority: shownWhen(options.priority === "high", "high"),
     loading: loadingOf(options.priority),
     "data-frame": flagged(options.frame),
+    "data-round": flagged(options.round),
     width: numberText(options.width),
     height: numberText(options.height),
   });
@@ -168,3 +164,9 @@ export const FailedState = <Msg>(
     html.p.attrs({ "data-text": "", "data-text-bold": "" }).children(options.title),
     options.children ?? [],
   );
+
+/** @stability experimental */
+export const SkipLink = <Msg>(
+  html: Html.H<Msg>,
+  options: Readonly<{ target: string }>,
+): HtmlElement<Msg, "a"> => styled(html.a, "skip-link", { href: `#${options.target}` });

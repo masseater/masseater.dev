@@ -1,6 +1,15 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { formatNumber } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
+import {
+  PlotCanvas,
+  PlotFrame,
+  PlotLabel,
+  PlotRule,
+  Scroller,
+  Series,
+  Text,
+} from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { nice, ticks } from "d3-array";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
@@ -21,9 +30,9 @@ import type { ColumnNote, LegendItem } from "#/ui/index.ts";
 import { MonthlyTable } from "./monthly-table.ts";
 
 const legend = (): readonly LegendItem[] => [
-  { key: "income", label: MONEY_LABELS.income(), swatch: "bg-income size-3 rounded-xs" },
-  { key: "expense", label: MONEY_LABELS.expense(), swatch: "bg-expense size-3 rounded-xs" },
-  { key: "balance", label: MONEY_LABELS.balance(), swatch: "bg-balance-line h-0.5 w-4" },
+  { key: "income", label: MONEY_LABELS.income(), series: "income", shape: "swatch" },
+  { key: "expense", label: MONEY_LABELS.expense(), series: "expense", shape: "swatch" },
+  { key: "balance", label: MONEY_LABELS.balance(), series: "balance", shape: "bar" },
 ];
 
 /** @hime5 portal.monthly-card.width */
@@ -57,7 +66,7 @@ const HALF = 2;
 const ZERO = 0;
 
 /** @hime5 portal.monthly-card.label */
-const LABEL = { y: HEIGHT - LABEL_GAP, size: "text-xs" } as const;
+const LABEL = { y: HEIGHT - LABEL_GAP } as const;
 
 /** @hime5 portal.monthly-card.min-columns */
 const MIN_COLUMNS = 1;
@@ -92,13 +101,6 @@ const noteOf = (row: MonthTotalValue): readonly LocalizedText[] => [
   moneyLine(MONEY_LABELS.balance(), signedYen(row.balance)),
 ];
 
-const gridStroke = (tick: number): string => {
-  if (tick === ZERO) {
-    return "var(--line-strong)";
-  }
-  return "var(--border)";
-};
-
 /** @hime5 portal.money-page.monthly-card.frame */
 type Frame = Readonly<{
   domain: readonly [number, number];
@@ -129,15 +131,13 @@ const GridLine = <Msg>({
 > => {
   const level = String(frame.y(tick));
   return html.g.key(String(tick)).children(
-    html.line.attrs({
+    PlotRule(html.line, { faint: tick !== ZERO }).attrs({
       x1: String(PLOT.left),
       x2: String(WIDTH - PLOT.right),
       y1: level,
       y2: level,
-      stroke: gridStroke(tick),
     }),
-    html.svgText
-      .class("fill-muted-foreground text-xs tabular-nums")
+    PlotLabel(html.svgText)
       .attrs({
         x: String(PLOT.left - LABEL_GAP),
         y: level,
@@ -175,12 +175,11 @@ const BalanceDot = <Msg>({
   index: number;
   frame: Frame;
 }>): Html.SvgElement<Msg, never, SVGCircleElement, "circle"> =>
-  html.circle
-    .key(row.month)
-    .attr("cx", String(frame.centerOf(index)))
-    .attr("cy", String(frame.y(row.balance)))
-    .attr("r", String(DOT))
-    .attr("fill", "var(--balance-line)");
+  Series(html.circle.key(row.month), { series: "balance" }).attrs({
+    cx: String(frame.centerOf(index)),
+    cy: String(frame.y(row.balance)),
+    r: String(DOT),
+  });
 
 const pointsOf = (rows: readonly MonthTotalValue[], frame: Frame): string =>
   pipe(
@@ -216,14 +215,11 @@ const MonthlySvg = <Msg>({
     rows,
     Arr.map((row, index) => BalanceDot({ html, row, index, frame })),
   );
-  const line = html.polyline.attrs({
+  const line = Series(html.polyline, { series: "balance", shape: "stroke" }).attrs({
     points: pointsOf(rows, frame),
-    fill: "none",
-    stroke: "var(--balance-line)",
     "stroke-width": String(LINE_WIDTH),
   });
-  return html.svg
-    .class("block h-auto w-full")
+  return PlotCanvas(html.svg, { min: "md" })
     .attrs({ viewBox: `0 0 ${String(WIDTH)} ${String(HEIGHT)}`, "aria-hidden": "true" })
     .children(
       html.g.children(gridOf({ html, frame })),
@@ -232,9 +228,6 @@ const MonthlySvg = <Msg>({
       html.g.children(dots),
     );
 };
-
-/** @hime5 portal.monthly-card.notes-inset */
-const NOTES_INSET = "top-[3.75%] end-[1.1111%] bottom-[8.75%] start-[7.7778%]";
 
 const notesOf = (rows: readonly MonthTotalValue[]): readonly ColumnNote[] =>
   pipe(
@@ -246,12 +239,10 @@ const MonthlyChart = <Msg>({
   html,
   rows,
 }: Readonly<{ html: Html.H<Msg>; rows: readonly MonthTotalValue[] }>): HtmlElement<Msg, "div"> =>
-  html.div
-    .class("relative min-w-xl")
-    .children(
-      MonthlySvg({ html, rows }),
-      ColumnNotes({ html, inset: NOTES_INSET, notes: notesOf(rows) }),
-    );
+  PlotFrame(html.div).children(
+    MonthlySvg({ html, rows }),
+    ColumnNotes({ html, notes: notesOf(rows), box: { width: WIDTH, height: HEIGHT, inset: PLOT } }),
+  );
 
 /** @stability experimental */
 export const MonthlyCard = <Msg>({
@@ -266,7 +257,7 @@ export const MonthlyCard = <Msg>({
       html,
       title: messages.text("monthlyCardTitle"),
       children: [
-        html.p.class("text-muted-foreground text-sm").children(messages.text("monthlyCardEmpty")),
+        Text(html.p, { size: "sm", quiet: true }).children(messages.text("monthlyCardEmpty")),
       ],
     });
   }
@@ -276,7 +267,7 @@ export const MonthlyCard = <Msg>({
     title: messages.text("monthlyCardTitle"),
     children: [
       ChartLegend({ html, items: legend() }),
-      html.div.class("-mx-2 overflow-x-auto px-2 pt-1").children(chart),
+      Scroller(html.div, {}).children(chart),
       MonthlyTable({ html, months }),
     ],
   });

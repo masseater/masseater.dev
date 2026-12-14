@@ -1,4 +1,5 @@
 import { plain } from "@masseater.dev/plover";
+import { Split, Stack } from "@masseater.dev/plover/ui";
 import { Schema } from "effect";
 
 import { AppRoute } from "#/routes/index.ts";
@@ -16,16 +17,12 @@ export const HomePage = plain(
   Schema.Struct({ route: AppRoute.subset(["Home"]) }),
   (html, { route }) => {
     const activity = ActivityPanel(html, { key: "activity", props: { route } });
-    return html.div
-      .class("flex min-w-0 flex-col gap-5")
-      .children(
-        HomeStats(html, { key: "stats", props: NO_PROPS }),
-        html.div
-          .class("grid min-w-0 gap-5 xl:grid-cols-3")
-          .children(
-            html.div.class("min-w-0 xl:col-span-2").children(activity),
-            SideCards(html, { key: "side", props: NO_PROPS }),
-          ),
-      );
+    return Stack(html.div, { gap: "lg" }).children(
+      HomeStats(html, { key: "stats", props: NO_PROPS }),
+      Split(html.div, { gap: "lg", side: "end", width: "md" }).children(
+        activity,
+        SideCards(html, { key: "side", props: NO_PROPS }),
+      ),
+    );
   },
 );

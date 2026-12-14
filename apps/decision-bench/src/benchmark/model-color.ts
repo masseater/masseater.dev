@@ -22,14 +22,11 @@ const SERIES = [
   "model-16",
 ] as const;
 
-/**
- * @hime5 decision-bench.model-color.model-series
- * @stability experimental
- */
+/** @stability experimental */
 export type ModelSeries = (typeof SERIES)[number];
 
 /** @hime5 decision-bench.model-color.fallback */
-const FALLBACK: ModelSeries = "model-1";
+const FALLBACK: ModelSeries = SERIES[0];
 
 const seriesAt = (order: number): ModelSeries => SERIES[order % SERIES.length] ?? FALLBACK;
 

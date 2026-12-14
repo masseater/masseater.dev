@@ -50,19 +50,13 @@ const MESH = {
   u_worldHeight: defaultObjectSizing.worldHeight,
 } as const;
 
-/**
- * @hime5 plover.design-system.stage.place
- * @internal
- */
+/** @hime5 plover.design-system.stage.place */
 interface Place {
   readonly x: number;
   readonly y: number;
 }
 
-/**
- * @hime5 plover.design-system.stage.follower
- * @internal
- */
+/** @hime5 plover.design-system.stage.follower */
 interface Follower {
   readonly locate: (node: HTMLElement, event: PointerEvent) => Place;
   readonly targets: (node: HTMLElement) => readonly HTMLElement[];
@@ -194,6 +188,12 @@ const Backdrop = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
     styled(html.div, "spotlight"),
   );
 
+/**
+ * @hime5 plover.design-system.morph-kind
+ * @stability experimental
+ */
+export type MorphKind = "shape" | "text";
+
 /** @stability experimental */
 export const Stage = <Msg>(
   html: Html.H<Msg>,
@@ -235,4 +235,5 @@ export const WavyLink = <Msg>(
 export const Morph = <Out>(
   element: Readonly<{ style: (styles: Readonly<Record<string, string>>) => Out }>,
   name: string,
-): Out => element.style({ viewTransitionName: name });
+  kind: MorphKind = "shape",
+): Out => element.style({ viewTransitionName: name, viewTransitionClass: `morph-${kind}` });

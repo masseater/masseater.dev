@@ -1,9 +1,11 @@
 import { Array as Arr, Option, Predicate, Record as Rec, pipe } from "effect";
 
-import { cssOf, hexOf } from "#/theme/index.ts";
+import { SIZES } from "#/design-system/attributed.ts";
+import { PAIRED_TOKENS, cssOf, hexOf } from "#/theme/index.ts";
 import type {
   Density,
   FontName,
+  HeadingWeight,
   Mode,
   OklchColor,
   Radius,
@@ -20,8 +22,12 @@ const RADIUS: Readonly<Record<Radius, string>> = {
   lg: "0.875rem",
 };
 
-/** @hime5 plover.theme-css.space-names */
-const SPACES = ["xs", "sm", "md", "lg", "xl"] as const;
+/** @hime5 plover.theme-css.heading-weights */
+const WEIGHTS: Readonly<Record<HeadingWeight, string>> = {
+  light: "300",
+  regular: "400",
+  bold: "700",
+};
 
 /** @hime5 plover.theme-css.spacing */
 const SPACING: Readonly<Record<Density, readonly string[]>> = {
@@ -47,19 +53,7 @@ const STACKS: Readonly<Record<FontName, string>> = {
 /** @hime5 plover.theme-css.mono-stack */
 const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
 
-/** @hime5 plover.theme-css.paired */
-const PAIRED = [
-  "card",
-  "popover",
-  "primary",
-  "secondary",
-  "muted",
-  "accent",
-  "destructive",
-  "warning",
-  "success",
-] as const;
-
+/** @hime5 plover.theme-css.pick */
 type Pick = <Value>(of: (palette: SemanticPalette) => Value) => readonly Value[];
 
 const both = (values: readonly OklchColor[]): string =>
@@ -119,7 +113,7 @@ const paletteVariables = (pick: Pick): readonly string[] => [
   `--ds-input: ${both(pick((palette) => palette.input))};`,
   `--ds-ring: ${both(pick((palette) => palette.ring))};`,
   ...pipe(
-    PAIRED,
+    PAIRED_TOKENS,
     Arr.flatMap((token) =>
       pairVariables(
         token,
@@ -166,12 +160,13 @@ const monoStack = (name: FontName): string => {
 const shapeVariables = (theme: Theme): readonly string[] => [
   `--ds-radius: ${RADIUS[theme.radius]};`,
   ...pipe(
-    SPACES,
+    SIZES,
     Arr.map((name, index) => `--ds-space-${name}: ${SPACING[theme.density][index] ?? "0"};`),
   ),
   `--ds-font-body: ${STACKS[theme.fonts.body]};`,
   `--ds-font-display: ${STACKS[theme.fonts.display]};`,
   `--ds-font-mono: ${monoStack(theme.fonts.mono)};`,
+  `--ds-heading-weight: ${WEIGHTS[theme.headingWeight]};`,
   ...pipe(
     theme.backdrop,
     Arr.map((color, index) => `--ds-backdrop-${String(index + 1)}: ${hexOf(color)};`),
@@ -182,7 +177,7 @@ const toneRules = (theme: Theme): readonly string[] => [
   ...pipe(
     [
       ...pipe(
-        PAIRED,
+        PAIRED_TOKENS,
         Arr.map((name) => [name, name] as const),
       ),
       ...pipe(

@@ -1,6 +1,5 @@
 /** @stability experimental */
 export type {
-  BuiltInTone,
   Needs,
   Register,
   RegisteredSeries,

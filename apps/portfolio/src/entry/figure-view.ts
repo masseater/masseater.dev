@@ -1,4 +1,5 @@
 import type { Component } from "@masseater.dev/entry-markdown/effect-ui";
+import { Stack, Text } from "@masseater.dev/plover/ui";
 import { Match, Option, String as Str, pipe } from "effect";
 
 import type { FigureName } from "#/entry/figure.ts";
@@ -21,8 +22,8 @@ export const Figure: Component<FigureProps> =
     );
     const captions = pipe(
       Option.liftPredicate(caption, Str.isNonEmpty),
-      Option.map((text) => html.figcaption.class("text-center").children(text)),
+      Option.map((text) => Text(html.figcaption, { align: "center" }).children(text)),
       Option.toArray,
     );
-    return [html.figure.class("my-10").children(body, ...captions)];
+    return [Stack(html.figure).children(body, ...captions)];
   };

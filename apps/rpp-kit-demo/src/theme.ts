@@ -16,7 +16,10 @@ const INK = {
   green: oklch(0.52, 0.15, 150),
 } as const;
 
-/** @stability experimental */
+/**
+ * @hime5 rpp-kit-demo.theme.theme
+ * @stability experimental
+ */
 export const theme = defineTheme({
   colorScheme: "light",
   light: {

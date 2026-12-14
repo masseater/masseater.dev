@@ -1,3 +1,4 @@
+import { Stack } from "@masseater.dev/plover/ui";
 import { Match, Option, Predicate, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -80,6 +81,6 @@ export const TablesPage = Html.component({
           render: (people) => PeopleTable(html, { label: TABLES.People.title, people }),
         }),
     });
-    return html.div.class("flex flex-col gap-6").children(PageTitle(html, table), list);
+    return Stack(html.div, { gap: "lg" }).children(PageTitle(html, table), list);
   },
 });

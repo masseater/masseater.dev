@@ -34,7 +34,7 @@ const TRACKS = [
   "track-8",
 ] as const;
 
-/** @hime5 rpp-kit-demo.format.track */
+/** @stability experimental */
 export type TrackSeries = (typeof TRACKS)[number];
 
-export const seriesOf = (index: number): TrackSeries => TRACKS[index % TRACKS.length] ?? "track-1";
+export const seriesOf = (index: number): TrackSeries => TRACKS[index % TRACKS.length] ?? TRACKS[0];

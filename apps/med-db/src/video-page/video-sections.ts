@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { EmptyState } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -15,10 +16,7 @@ export const SetlistSection = <Msg>(
   video: VideoDetail,
 ): HtmlElement<Msg, "section"> => {
   const content = Arr.match(video.parts, {
-    onEmpty: () =>
-      html.p
-        .class("text-muted-foreground rounded-lg border border-dashed p-6 text-center")
-        .children(messages.text("setlistEmpty")),
+    onEmpty: () => EmptyState(html, { title: messages.text("setlistEmpty") }),
     onNonEmpty: (parts) => Setlist(html, { source: video, parts }),
   });
   return Titled(html, { title: messages.text("setlist"), count: video.parts.length }, content);

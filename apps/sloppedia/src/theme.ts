@@ -15,7 +15,10 @@ const WIKI = {
   success: oklch(0.45, 0.13, 150),
 } as const;
 
-/** @stability experimental */
+/**
+ * @hime5 sloppedia.theme.theme
+ * @stability experimental
+ */
 export const theme = defineTheme({
   colorScheme: "light",
   light: {

@@ -61,7 +61,7 @@ export const slotted = <Parts extends object>(name: string, parts: Parts): Parts
       }
       const slot = slotOf(name, key);
       return (element: unknown, ...rest: readonly unknown[]): unknown =>
-        found(marked(slot, element), ...rest);
+        marked(slot, found(marked(slot, element), ...rest));
     },
   });
 

@@ -27,7 +27,7 @@ export { Loaded, LoadedList } from "./loaded.ts";
 /** @stability experimental */
 export { rowsPage } from "./rows-page.ts";
 /** @stability experimental */
-export { CHIP, ChipLinks, currentOf } from "./chip-links.ts";
+export { Chip, ChipLinks, currentOf } from "./chip-links.ts";
 /** @stability experimental */
 export { ColumnNotes } from "./column-notes.ts";
 /** @stability experimental */

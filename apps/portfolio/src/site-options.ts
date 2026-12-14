@@ -1,5 +1,4 @@
 import type { PageHead, Site, Visibility } from "@masseater.dev/plover";
-import { BACKDROP_STYLE_HASH } from "@r_masseater/react-ui/backdrop-palette";
 import type { PageSources } from "@r_masseater/workers-otel/security-headers";
 import { Array as Arr, pipe } from "effect";
 
@@ -14,8 +13,6 @@ import { techniqueList } from "#/technique/index.ts";
  */
 export const SITE: Site = {
   name: site.name,
-  themeColor: "#ffffff",
-  colorScheme: "light",
 };
 
 /**
@@ -35,8 +32,6 @@ export const notFoundHead = (): PageHead => ({
  * @stability experimental
  */
 export const CSP: PageSources = {
-  style: [BACKDROP_STYLE_HASH, "https://fonts.googleapis.com"],
-  font: ["https://fonts.gstatic.com"],
   image: ["https://i.ytimg.com", "https://upload.wikimedia.org", "https://thumb.wikimedia.org"],
   worker: ["blob:"],
 };

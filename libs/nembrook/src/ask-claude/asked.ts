@@ -1,5 +1,5 @@
-import { Icon } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Icon } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Boolean as Bool } from "effect";
 import type { Html } from "effect/ui/html";
 import { Clock, Send } from "lucide";
@@ -13,8 +13,7 @@ export const Asked = <Msg>({
   request,
 }: Readonly<{ html: Html.H<Msg>; request: Request }>): HtmlElement<Msg, "span"> =>
   html.span.class("cap asked").children(
-    Icon({
-      html,
+    Icon(html, {
       node: Bool.match(request.sent === true, { onFalse: () => Clock, onTrue: () => Send }),
     }),
     jst(request.created ?? ""),

@@ -1,9 +1,10 @@
+import type { Edge, RegisteredSeries } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 
 import type { FlowNodeValue, MoneyFlowValue } from "#/money/index.ts";
 
 /** @hime5 portal.money-page.flow.placement */
-export type Placement = Readonly<{ anchor: "start" | "end"; side: "left" | "right" }>;
+export type Placement = Readonly<{ anchor: Edge; side: "left" | "right" }>;
 
 /** @hime5 portal.money-page.flow.tone */
 export type Tone = "income" | "expense" | "total" | "savings";
@@ -36,28 +37,22 @@ export const toneOf = (node: FlowNodeValue): Tone => {
   return TONES[node.nodeType];
 };
 
-/** @hime5 portal.flow.fills */
-export const FILLS: Readonly<Record<Tone, string>> = {
-  income: "var(--income)",
-  expense: "var(--expense)",
-  total: "var(--color-solid-gray-800)",
-  savings: "var(--color-solid-gray-536)",
-};
+export const fillOf = (tone: Tone): RegisteredSeries => tone;
 
 /** @hime5 portal.flow.link-fills */
-export const LINK_FILLS: Readonly<Record<Tone, string>> = {
-  income: "var(--color-green-100)",
-  expense: "var(--color-red-100)",
-  total: "var(--color-solid-gray-100)",
-  savings: "var(--color-solid-gray-100)",
+export const LINK_FILLS: Readonly<Record<Tone, RegisteredSeries>> = {
+  income: "income-soft",
+  expense: "expense-soft",
+  total: "total-soft",
+  savings: "total-soft",
 };
 
 /** @hime5 portal.flow.text-fills */
-export const TEXT_FILLS: Readonly<Record<Tone, string>> = {
-  income: "var(--color-green-800)",
-  expense: "var(--color-red-900)",
-  total: "var(--color-solid-gray-900)",
-  savings: "var(--color-solid-gray-700)",
+export const TEXT_FILLS: Readonly<Record<Tone, RegisteredSeries>> = {
+  income: "income-text",
+  expense: "expense-text",
+  total: "total-text",
+  savings: "savings-text",
 };
 
 /** @hime5 portal.flow.left */

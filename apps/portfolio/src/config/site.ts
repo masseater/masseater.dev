@@ -1,4 +1,4 @@
-import { portfolio } from "@r_masseater/react-ui/portfolio";
+import { portfolio } from "@masseater.dev/cloudflare-account/portfolio";
 import { Array as Arr, Record as Rec, pipe } from "effect";
 
 /** @hime5 portfolio.site.external-paths */

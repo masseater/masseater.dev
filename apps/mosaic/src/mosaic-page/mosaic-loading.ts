@@ -1,4 +1,4 @@
-import { Overlay, Pulse, Text, VisuallyHidden } from "@masseater.dev/plover/ui";
+import { Overlay, Pulse, Text, Tone, VisuallyHidden } from "@masseater.dev/plover/ui";
 import type { HtmlElement, PulseStep } from "@masseater.dev/plover/ui";
 import { Array, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
@@ -77,7 +77,7 @@ export const MosaicLoading = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =
     Array.map((cell) => LoadingCell({ html, cell })),
   );
   return Overlay(html.div, { at: "fill" }).children(
-    Text(html.div, { tone: "primary" }).children(
+    Text(html.div, { tone: Tone.primary }).children(
       VisuallyHidden(html.p).attr("role", "status").children(messages.text("loading")),
       html.svg.attrs({ viewBox: VIEW_BOX, width: SIZE, "aria-hidden": "true" }).children(rects),
     ),

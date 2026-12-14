@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Stack } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { AsyncResult } from "effect/reactivity";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -30,11 +31,9 @@ export const ListSearch = (
   html: Html.H<ListMsg>,
   { label, keyword }: Readonly<{ label: string; keyword: string | undefined }>,
 ): HtmlElement<ListMsg, "div"> =>
-  html.div
-    .class("max-w-xl")
-    .children(
-      KeywordFilter(html, { label, keyword, typed, submitted: ListMessage.SubmittedKeyword() }),
-    );
+  html.div.children(
+    KeywordFilter(html, { label, keyword, typed, submitted: ListMessage.SubmittedKeyword() }),
+  );
 
 /** @stability experimental */
 export const ListResults = <Item, Failure>(
@@ -50,7 +49,7 @@ export const ListResults = <Item, Failure>(
         hasMore: revealedRows.hasMore,
         reached: ListMessage.ReachedEnd(),
       });
-      return html.div.class("contents").children(render(revealedRows.shown), more);
+      return Stack(html.div, { gap: "lg" }).children(render(revealedRows.shown), more);
     },
   });
 

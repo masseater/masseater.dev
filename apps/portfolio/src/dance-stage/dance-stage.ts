@@ -1,6 +1,7 @@
-import { untilUnmount } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { untilUnmount } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Frame } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Effect, Option, Schema } from "effect";
 import { constVoid } from "effect/Function";
 import { Mount } from "effect/ui";
@@ -45,12 +46,6 @@ export const DanceStage = <Msg>({
   source: string;
   label: LocalizedText;
 }>): HtmlElement<Msg, "div"> =>
-  html.div
-    .key(slug)
-    .class("skip-offscreen-stage")
+  Frame(html.div.key(slug), { ratio: "video" })
     .onMount(PlayStage({ slug, source }))
-    .children(
-      html.canvas
-        .class("bg-muted aspect-video w-full rounded-lg")
-        .attrs({ "aria-label": label, height: HEIGHT, width: WIDTH }),
-    );
+    .children(html.canvas.attrs({ "aria-label": label, height: HEIGHT, width: WIDTH }));

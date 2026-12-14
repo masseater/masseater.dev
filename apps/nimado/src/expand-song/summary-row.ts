@@ -1,3 +1,4 @@
+import { Platform } from "@masseater.dev/nimado";
 import { TableCell, TableRow, Text } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option } from "effect";
@@ -14,9 +15,9 @@ const gapTone = (value: Option.Option<number>): GapTone | undefined =>
     onNone: () => undefined,
     onSome: (count) => {
       if (count >= ZERO) {
-        return "youtube";
+        return Platform.enums.youtube;
       }
-      return "nico";
+      return Platform.enums.nico;
     },
   });
 

@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Link, Text, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
@@ -16,10 +17,9 @@ export const HitRow = <Msg>({
     html,
     lead: messages.text("pageOf", { page: hit.page, pages: hit.pages }),
     children: [
-      html.a
-        .class("text-link font-bold underline underline-offset-3")
-        .attr("href", pageUrl(hit))
-        .children(verbatim(hit.title)),
-      html.p.class("text-muted-foreground text-sm leading-relaxed").children(excerpt(hit.text)),
+      Text(Link(html, { href: pageUrl(hit), tone: Tone.primary }), { bold: true }).children(
+        verbatim(hit.title),
+      ),
+      Text(html.p, { size: "sm", quiet: true }).children(excerpt(hit.text)),
     ],
   }).key(`${hit.deck}#${String(hit.page)}`);

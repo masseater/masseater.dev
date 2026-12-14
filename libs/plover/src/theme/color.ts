@@ -10,10 +10,7 @@ export interface OklchColor {
   readonly hue: number;
 }
 
-/**
- * @hime5 plover.theme.oklab-to-lms
- * @internal
- */
+/** @hime5 plover.theme.oklab-to-lms */
 const LMS = {
   la: 0.3963377774,
   lb: 0.2158037573,
@@ -56,10 +53,7 @@ const PERCENT = 100;
 
 const clamped = (value: number): number => pipe(value, Num.clamp({ minimum: 0, maximum: 1 }));
 
-/**
- * @hime5 plover.theme.linear-rgb
- * @internal
- */
+/** @hime5 plover.theme.linear-rgb */
 interface LinearRgb {
   readonly red: number;
   readonly green: number;

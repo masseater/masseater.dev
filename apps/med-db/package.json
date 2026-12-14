@@ -9,16 +9,10 @@
   },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
-    "@fontsource/dela-gothic-one": "catalog:",
-    "@fontsource/m-plus-rounded-1c": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
-    "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/plover": "workspace:*",
-    "@r_masseater/react-ui": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
-    "effect": "catalog:stack",
-    "tailwindcss": "catalog:stack",
-    "tw-animate-css": "catalog:"
+    "effect": "catalog:stack"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:",

@@ -1,4 +1,13 @@
-import { Cluster, Heading, Icon, Scroller, Stack, Surface, Text } from "@masseater.dev/plover/ui";
+import {
+  Cluster,
+  Heading,
+  Icon,
+  Scroller,
+  Stack,
+  Surface,
+  Text,
+  Tone,
+} from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
@@ -47,7 +56,7 @@ export const EventLog = <Msg>({
   );
   return Stack(html.div, { gap: "sm" }).children(
     Heading(html, { level: 2 }).children(messages.text("log")),
-    Scroller(Surface(html.div, { tone: "muted", padding: "sm" }), { maxHeight: "lg" }).children(
+    Scroller(Surface(html.div, { tone: Tone.muted, padding: "sm" }), { maxHeight: "lg" }).children(
       Text(Stack(html.ol, { gap: "none" }), { size: "xs", mono: true, preserve: true })
         .attr("role", "list")
         .children(lines),

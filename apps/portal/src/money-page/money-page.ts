@@ -1,4 +1,5 @@
 import { settled } from "@masseater.dev/plover";
+import { Stack } from "@masseater.dev/plover/ui";
 import { Option, Record as Rec, Schema, String as Str, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -55,12 +56,12 @@ export const MoneyPage = Html.component({
   update: (step) => step.model,
   view: (html) => {
     const { search } = html.props.route;
-    return html.div.class("flex min-w-0 flex-col gap-5").children(
+    return Stack(html.div, { gap: "lg" }).children(
       Loaded({
         html,
         result: html.queries.money,
         onSuccess: (overview) =>
-          html.div.class("flex min-w-0 flex-col gap-5").children(
+          Stack(html.div, { gap: "lg" }).children(
             PeriodForm({ html, asOf: overview.asOf, period: overview.period }),
             MoneyStats({ html, overview }),
             FlowCard({ html, asOf: overview.asOf, flow: overview.flow, search }),

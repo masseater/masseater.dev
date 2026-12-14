@@ -1,5 +1,5 @@
-import { FailedPage } from "@masseater.dev/effect-ui";
 import { pages } from "@masseater.dev/plover";
+import { FailedPage } from "@masseater.dev/plover/ui";
 
 import { AppRoute, messages } from "#/config/index.ts";
 import { NotFound } from "#/not-found/index.ts";
@@ -9,6 +9,7 @@ import { PortfolioShell } from "./portfolio-shell.ts";
 import { preload } from "./preload.ts";
 import { sectionPages } from "./section-pages.ts";
 import { CSP, notFoundHead, PRERENDER, SITE, VISIBILITY } from "./site-options.ts";
+import { theme } from "./theme.ts";
 import { transitionTypes } from "./transition-types.ts";
 
 /**
@@ -25,6 +26,7 @@ export const app = pages(AppRoute, {
   visibility: VISIBILITY,
   csp: CSP,
   transitionTypes,
+  theme,
   preload,
   prerender: PRERENDER,
   published: true,

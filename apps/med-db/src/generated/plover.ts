@@ -14,6 +14,7 @@ import type { ReadVideosLive as server6 } from "#/read-catalog/read-videos.serve
 import type { ReadVideos as service6 } from "#/read-catalog/read-videos.ts";
 
 import type { app } from "#/app.ts";
+import type { theme } from "#/theme.ts";
 
 /** @stability experimental */
 export type { Register } from "@masseater.dev/plover/register";
@@ -36,6 +37,7 @@ declare module "@masseater.dev/plover/register" {
       | typeof server4
       | typeof server5
       | typeof server6;
+    readonly theme: typeof theme;
   }
 }
 

@@ -1,3 +1,4 @@
+import "./styles.css";
 import { Option } from "effect";
 
 import { createScreen } from "#/screen/index.ts";

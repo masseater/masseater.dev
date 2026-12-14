@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Cluster, Morph, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option, String as Str, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -9,12 +10,12 @@ import { entryMetaTransition } from "./entry-transition.ts";
 
 /** @hime5 portfolio.entry-meta.status-label */
 const STATUS_LABEL = {
-  draft: Option.some({ label: "下書き", className: "text-destructive" }),
-  idea: Option.some({ label: "アイデア", className: "" }),
+  draft: Option.some({ label: "下書き", tone: Option.some("destructive" as const) }),
+  idea: Option.some({ label: "アイデア", tone: Option.none() }),
   published: Option.none(),
 } as const satisfies Record<
   Entry["status"],
-  Option.Option<Readonly<{ label: string; className: string }>>
+  Option.Option<Readonly<{ label: string; tone: Option.Option<"destructive"> }>>
 >;
 
 /** @stability experimental */
@@ -29,13 +30,14 @@ export const EntryMeta = <Msg>({
   );
   const status = pipe(
     STATUS_LABEL[entry.status],
-    Option.map(({ label, className }) => html.span.class(className).children(label)),
+    Option.map(({ label, tone }) =>
+      Text(html.span, { tone: Option.getOrUndefined(tone) }).children(label),
+    ),
     Option.getOrNull,
   );
-  return html.div
-    .class(
-      "vt-entry text-foreground/70 font-display flex max-w-full min-w-0 flex-wrap items-center gap-x-4 gap-y-2 self-start text-xs tracking-widest uppercase",
-    )
-    .style({ viewTransitionName: entryMetaTransition(entry) })
-    .children(date, status, TagList({ html, tags: entry.tags }));
+  return Morph(
+    Text(Cluster(html.div, { gap: "md" }), { size: "xs", quiet: true, caps: true }),
+    entryMetaTransition(entry),
+    "text",
+  ).children(date, status, TagList({ html, tags: entry.tags }));
 };

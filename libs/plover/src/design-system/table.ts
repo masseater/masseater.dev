@@ -56,11 +56,12 @@ export const TableRowHead = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "th"> =>
 /** @stability experimental */
 export const TableCell = <Msg>(
   html: Html.H<Msg>,
-  options: Readonly<{ numeric?: boolean; mono?: boolean }> = {},
+  options: Readonly<{ numeric?: boolean; mono?: boolean; wrap?: boolean }> = {},
 ): HtmlElement<Msg, "td"> =>
   styled(html.td, "table-cell", {
     "data-numeric": flagged(options.numeric),
     "data-mono": flagged(options.mono),
+    "data-wrap": flagged(options.wrap),
   });
 
 /** @stability experimental */

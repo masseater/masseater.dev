@@ -1,20 +1,25 @@
+import { verbatim } from "@masseater.dev/plover";
 import {
   Button,
+  ButtonLink,
+  Cluster,
   ColumnHeadings,
+  Input,
+  SearchForm,
+  Stack,
   Table,
   TableBody,
   TableCell,
   TableRow,
-} from "@masseater.dev/effect-ui";
-import type { ColumnHeading, HtmlElement } from "@masseater.dev/effect-ui";
-import { verbatim } from "@masseater.dev/plover";
-import { buttonVariants } from "@r_masseater/react-ui/button-variants";
+  Text,
+} from "@masseater.dev/plover/ui";
+import type { ColumnHeading, HtmlElement, RegisteredTone } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, Struct, pipe } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import type { Html } from "effect/ui/html";
 
 import { accountLabel, categoryLabel } from "#/money-page/labels.ts";
-import { MoneyLink, signedYen } from "#/money/index.ts";
+import { signedYen } from "#/money/index.ts";
 import type {
   PeriodValue,
   SettingsValue,
@@ -27,11 +32,11 @@ import { Loaded, Section, SelectField, messages } from "#/ui/index.ts";
 import type { Choice } from "#/ui/index.ts";
 
 const columns = (): readonly ColumnHeading[] => [
-  { key: "date", label: messages.text("columnDate"), className: "w-28" },
+  { key: "date", label: messages.text("columnDate") },
   { key: "summary", label: messages.text("columnSummary") },
-  { key: "category", label: messages.text("transactionsCardCategory"), className: "w-40" },
-  { key: "account", label: messages.text("transactionsCardAccount"), className: "w-36" },
-  { key: "amount", label: messages.text("columnAmount"), className: "w-32 text-end" },
+  { key: "category", label: messages.text("transactionsCardCategory") },
+  { key: "account", label: messages.text("transactionsCardAccount") },
+  { key: "amount", label: messages.text("columnAmount"), numeric: true },
 ];
 
 /** @hime5 portal.transactions-card.cursor */
@@ -49,7 +54,7 @@ type Labels = Readonly<{
 const Subline = <Msg>(html: Html.H<Msg>, text: string | null): HtmlElement<Msg, "p"> | null =>
   pipe(
     Option.fromNullOr(text),
-    Option.map((shown) => html.p.class("text-muted-foreground text-xs").children(shown)),
+    Option.map((shown) => Text(html.p, { size: "xs", quiet: true }).children(shown)),
     Option.getOrNull,
   );
 
@@ -63,10 +68,15 @@ const CategoryCell = <Msg>({
   transaction: TransactionValue;
 }>): HtmlElement<Msg, "td"> => {
   const category = labels.category(transaction.category);
-  return TableCell(html)
-    .class("align-top")
-    .children(html.p.children(category), Subline(html, transaction.label));
+  return TableCell(html).children(html.p.children(category), Subline(html, transaction.label));
 };
+
+const amountTone = (amount: number): RegisteredTone | undefined =>
+  pipe(
+    Option.liftPredicate(amount, (value) => value > INCOME),
+    Option.as<RegisteredTone>("income"),
+    Option.getOrUndefined,
+  );
 
 const categoryChoices = (settings: SettingsValue): readonly Choice[] =>
   pipe(
@@ -96,19 +106,17 @@ const TransactionRow = <Msg>({
   return TableRow(html)
     .key(String(transaction.id))
     .children(
-      TableCell(html).class("align-top tabular-nums").children(verbatim(transaction.date)),
-      TableCell(html)
-        .class("align-top whitespace-normal")
-        .children(
-          html.p.class("break-words").children(description),
-          Subline(html, transaction.memo),
-        ),
+      TableCell(html, { numeric: true }).children(verbatim(transaction.date)),
+      TableCell(html, { wrap: true }).children(
+        html.p.children(description),
+        Subline(html, transaction.memo),
+      ),
       CategoryCell({ html, labels, transaction }),
-      TableCell(html).class("align-top").children(labels.account(transaction.accountId)),
-      TableCell(html)
-        .class("data-[in=true]:text-income-strong text-end align-top font-bold tabular-nums")
-        .attr("data-in", String(transaction.amount > INCOME))
-        .children(signedYen(transaction.amount)),
+      TableCell(html).children(labels.account(transaction.accountId)),
+      Text(TableCell(html, { numeric: true }), {
+        bold: true,
+        tone: amountTone(transaction.amount),
+      }).children(signedYen(transaction.amount)),
     );
 };
 
@@ -123,32 +131,29 @@ const Filters = <Msg>({
   search: MoneySearchValue;
   settings: SettingsValue;
 }>): HtmlElement<Msg, "form"> =>
-  html.form
-    .class("flex flex-wrap items-end gap-3")
-    .attrs({ action: FILTER_ACTION, method: "get" })
-    .children(
-      html.input.attrs({ name: "from", type: "hidden", value: period.from }),
-      html.input.attrs({ name: "to", type: "hidden", value: period.to }),
-      SelectField({
-        html,
-        all: messages.text("transactionsCardAll"),
-        choices: categoryChoices(settings),
-        label: messages.text("transactionsCardCategory"),
-        name: "category",
-        value: search.category ?? "",
-      }),
-      SelectField({
-        html,
-        all: messages.text("transactionsCardAll"),
-        choices: accountChoices(settings),
-        label: messages.text("transactionsCardAccount"),
-        name: "account",
-        value: search.account ?? "",
-      }),
-      Button({ html, variant: "outline" })
-        .attr("type", "submit")
-        .children(messages.text("transactionsCardApply")),
-    );
+  Cluster(SearchForm(html, { action: FILTER_ACTION }), { gap: "sm", align: "end" }).children(
+    Input(html, { props: { value: period.from } }).attrs({ name: "from", type: "hidden" }),
+    Input(html, { props: { value: period.to } }).attrs({ name: "to", type: "hidden" }),
+    SelectField({
+      html,
+      all: messages.text("transactionsCardAll"),
+      choices: categoryChoices(settings),
+      label: messages.text("transactionsCardCategory"),
+      name: "category",
+      value: search.category ?? "",
+    }),
+    SelectField({
+      html,
+      all: messages.text("transactionsCardAll"),
+      choices: accountChoices(settings),
+      label: messages.text("transactionsCardAccount"),
+      name: "account",
+      value: search.account ?? "",
+    }),
+    Button(html, { variant: "outline", props: { type: "submit" } }).children(
+      messages.text("transactionsCardApply"),
+    ),
+  );
 
 const PagerLink = <Msg>({
   html,
@@ -158,9 +163,8 @@ const PagerLink = <Msg>({
   Msg,
   "a"
 > =>
-  MoneyLink({ html, search })
+  ButtonLink(html, { href: AppRoute.print(AppRoute.Money({ search })), variant: "outline" })
     .key(label)
-    .class(buttonVariants({ variant: "outline" }))
     .children(label);
 
 const Pager = <Msg>({
@@ -172,7 +176,7 @@ const Pager = <Msg>({
   next: string | null;
   search: MoneySearchValue;
 }>): HtmlElement<Msg, "nav"> =>
-  html.nav.class("flex justify-end gap-2").children(
+  Cluster(html.nav, { gap: "sm", justify: "end" }).children(
     pipe(
       Option.fromUndefinedOr(search.cursor),
       Option.map(() =>
@@ -222,18 +226,15 @@ const TransactionList = <Msg>({
   page: TransactionPageValue;
   search: MoneySearchValue;
 }>): HtmlElement<Msg, "div"> =>
-  html.div.class("flex flex-col gap-4").children(
+  Stack(html.div, { gap: "md" }).children(
     Arr.match(page.transactions, {
       onEmpty: () =>
-        html.p
-          .class("text-muted-foreground text-sm")
-          .children(messages.text("transactionsCardEmpty")),
+        Text(html.p, { size: "sm", quiet: true }).children(messages.text("transactionsCardEmpty")),
       onNonEmpty: (transactions) =>
-        Table({
-          html,
+        Table(html, {
           label: messages.text("transactionsCardTable"),
           children: [
-            ColumnHeadings({ html, columns: columns() }),
+            ColumnHeadings(html, columns()),
             TableBody(html).children(rowsOf({ html, labels, transactions })),
           ],
         }),

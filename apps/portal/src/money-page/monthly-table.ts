@@ -1,13 +1,15 @@
+import { verbatim } from "@masseater.dev/plover";
 import {
   ColumnHeadings,
+  Disclosure,
+  DisclosureSummary,
   Table,
   TableBody,
   TableCell,
   TableRow,
   TableRowHead,
-} from "@masseater.dev/effect-ui";
-import type { ColumnHeading, HtmlElement } from "@masseater.dev/effect-ui";
-import { verbatim } from "@masseater.dev/plover";
+} from "@masseater.dev/plover/ui";
+import type { ColumnHeading, HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -17,9 +19,9 @@ import type { MonthTotalValue } from "#/money/index.ts";
 
 const columns = (): readonly ColumnHeading[] => [
   { key: "month", label: messages.text("columnMonth") },
-  { key: "income", label: MONEY_LABELS.income(), className: "text-end" },
-  { key: "expense", label: MONEY_LABELS.expense(), className: "text-end" },
-  { key: "balance", label: MONEY_LABELS.balance(), className: "text-end" },
+  { key: "income", label: MONEY_LABELS.income(), numeric: true },
+  { key: "expense", label: MONEY_LABELS.expense(), numeric: true },
+  { key: "balance", label: MONEY_LABELS.balance(), numeric: true },
 ];
 
 const MonthRow = <Msg>({
@@ -29,10 +31,10 @@ const MonthRow = <Msg>({
   TableRow(html)
     .key(month.month)
     .children(
-      TableRowHead(html).class("tabular-nums").children(verbatim(month.month)),
-      TableCell(html).class("text-end tabular-nums").children(yen(month.income)),
-      TableCell(html).class("text-end tabular-nums").children(yen(month.expense)),
-      TableCell(html).class("text-end tabular-nums").children(signedYen(month.balance)),
+      TableRowHead(html).children(verbatim(month.month)),
+      TableCell(html, { numeric: true }).children(yen(month.income)),
+      TableCell(html, { numeric: true }).children(yen(month.expense)),
+      TableCell(html, { numeric: true }).children(signedYen(month.balance)),
     );
 
 const monthRows = <Msg>({
@@ -56,13 +58,10 @@ export const MonthlyTable = <Msg>({
   months: readonly MonthTotalValue[];
 }>): HtmlElement<Msg, "details"> => {
   const body = TableBody(html).children(monthRows({ html, months }));
-  const headings = ColumnHeadings({ html, columns: columns() });
-  return html.details.class("group").children(
-    html.summary
-      .class("text-link cursor-pointer text-sm underline underline-offset-3 group-open:mb-3")
-      .children(messages.text("monthlyTableOpen")),
-    Table({
-      html,
+  const headings = ColumnHeadings(html, columns());
+  return Disclosure(html).children(
+    DisclosureSummary(html).children(messages.text("monthlyTableOpen")),
+    Table(html, {
       label: messages.text("monthlyTableTable"),
       children: [headings, body],
     }),

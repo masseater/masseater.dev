@@ -2,7 +2,7 @@ import { Array as Arr, pipe } from "effect";
 
 import type { RegisteredTone } from "#/model/index.ts";
 
-import { flagged, styled } from "./attributed.ts";
+import { flagged, styled, trait } from "./attributed.ts";
 import type { Attributed } from "./attributed.ts";
 
 /**
@@ -32,7 +32,7 @@ export const Highlight = <Out>(
     dashed?: boolean | undefined;
   }>,
 ): Out =>
-  element.attrs({
+  trait(element, {
     "data-highlight": "",
     "data-tone": options.tone,
     "data-highlight-strong": flagged(options.strong),
@@ -49,11 +49,11 @@ export type PulseStep = 0 | 1 | 2 | 3 | 4;
 export const Pulse = <Out>(
   element: Attributed<Out>,
   options: Readonly<{ step?: PulseStep | undefined }> = {},
-): Out => element.attrs({ "data-pulse": String(options.step ?? 0) });
+): Out => trait(element, { "data-pulse": String(options.step ?? 0) });
 
 /** @stability experimental */
 export const Indent = <Out>(element: Attributed<Out>, level: IndentLevel): Out =>
-  element.attrs({ "data-indent": String(level) });
+  trait(element, { "data-indent": String(level) });
 
 /** @stability experimental */
 export const Rows = <Out>(

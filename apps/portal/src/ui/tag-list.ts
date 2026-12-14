@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Badge, Cluster } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -9,14 +10,7 @@ const Tag = <Msg>({
   html,
   tag,
 }: Readonly<{ html: Html.H<Msg>; tag: string }>): HtmlElement<Msg, "li"> =>
-  html.li
-    .key(tag)
-    .class(
-      "bg-muted text-secondary-foreground max-w-full truncate rounded-full border px-2 text-xs leading-6",
-    )
-    .attr("title", tag)
-    .attr("translate", "no")
-    .children(verbatim(tag));
+  Badge(html.li.key(tag)).attr("title", tag).attr("translate", "no").children(verbatim(tag));
 
 const tagsOf = <Msg>({
   html,
@@ -35,8 +29,7 @@ export const TagList = <Msg>({
   pipe(
     Option.liftPredicate(tags, Arr.isReadonlyArrayNonEmpty),
     Option.map((some) =>
-      html.ul
-        .class("flex max-w-full min-w-0 flex-wrap gap-1")
+      Cluster(html.ul, { gap: "xs" })
         .attrs({ "aria-label": messages.text("tags"), role: "list" })
         .children(tagsOf({ html, tags: some })),
     ),

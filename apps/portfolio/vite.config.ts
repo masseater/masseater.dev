@@ -1,3 +1,4 @@
+import { portfolio } from "@masseater.dev/cloudflare-account/portfolio";
 import {
   alchemyTasks,
   checkedBy,
@@ -5,7 +6,6 @@ import {
   servesPage,
 } from "@masseater.dev/cloudflare-account/run-tasks";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
-import { portfolio } from "@r_masseater/react-ui/portfolio";
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 

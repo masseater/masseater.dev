@@ -11,4 +11,4 @@ export type YouTubeProps = Readonly<{ id: string; title: string }>;
 /** @stability experimental */
 export const YouTube: Component<YouTubeProps> =
   ({ id, title }) =>
-  (html) => [html.div.class("my-6").children(YouTubeLink({ html, id, title }))];
+  (html) => [YouTubeLink({ html, id, title })];

@@ -6,6 +6,7 @@ import {
   Option,
   Path,
   Predicate,
+  Schema,
   String as Str,
   pipe,
 } from "effect";
@@ -22,7 +23,6 @@ import type { Finding, Gate } from "./source-gate.ts";
 const BLOCKED_MODULES = [
   "effect/ui/kit",
   "@r_masseater/react-ui",
-  "@masseater.dev/effect-ui",
   "class-variance-authority",
 ] as const;
 
@@ -30,7 +30,7 @@ const BLOCKED_MODULES = [
 const REPLACEMENTS: ReadonlyMap<string, string> = new Map([
   ["a", "Link or ButtonLink"],
   ["button", "Button"],
-  ["input", "Input"],
+  ["input", "Input or NumberField"],
   ["select", "NativeSelect or Select"],
   ["option", "SelectOption"],
   ["textarea", "TextArea"],
@@ -39,8 +39,8 @@ const REPLACEMENTS: ReadonlyMap<string, string> = new Map([
   ["fieldset", "Fieldset"],
   ["legend", "Fieldset"],
   ["dialog", "Dialog or AlertDialog"],
-  ["details", "Collapsible or Accordion"],
-  ["summary", "Collapsible or Accordion"],
+  ["details", "Disclosure, Collapsible or Accordion"],
+  ["summary", "DisclosureSummary, Collapsible or Accordion"],
   ["table", "Table"],
   ["thead", "TableHeader"],
   ["tbody", "TableBody"],
@@ -87,8 +87,11 @@ const isSheet = (source: string): boolean =>
     Arr.some((extension) => Str.endsWith(extension)(Str.split("?")(source)[0] ?? source)),
   );
 
+/** @hime5 plover.design-system-only.style-sheet-invariant */
+const STYLE_SHEET = "plover/design-system-only/style-sheet";
+
 const sheetFinding = (at: number, source: string): Finding => ({
-  invariantId: "plover/design-system-only/style-sheet",
+  invariantId: STYLE_SHEET,
   at,
   problem: `${source} is a hand-written style sheet that bypasses the theme of the app.`,
   fix: `Move its colors into defineTheme in src/theme.ts and its layout into the parts of ${ENTRY}.`,
@@ -347,6 +350,53 @@ export const designFindings = (program: ESTree.Program): readonly Finding[] => {
   return found;
 };
 
+/** @hime5 plover.design-system-only.package-file */
+const PACKAGE_FILE = "package.json";
+
+const decodeWidget = Schema.decodeUnknownEffect(
+  Schema.fromJsonString(
+    Schema.Struct({
+      plover: Schema.optional(Schema.Struct({ widget: Schema.optional(Schema.Boolean) })),
+    }),
+  ),
+);
+
+const packageOf = (
+  directory: string,
+): Effect.Effect<Option.Option<string>, never, FileSystem.FileSystem | Path.Path> =>
+  Effect.gen(function* found() {
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const file = path.join(directory, PACKAGE_FILE);
+    if (yield* fs.exists(file).pipe(Effect.orElseSucceed(() => false))) {
+      return Option.some(file);
+    }
+    const parent = path.dirname(directory);
+    if (parent === directory) {
+      return Option.none();
+    }
+    return yield* packageOf(parent);
+  });
+
+/** @internal */
+export const paintsItself = (
+  file: string,
+): Effect.Effect<boolean, never, FileSystem.FileSystem | Path.Path> =>
+  Effect.gen(function* widget() {
+    const fs = yield* FileSystem.FileSystem;
+    const path = yield* Path.Path;
+    const manifest = yield* packageOf(path.dirname(file));
+    return yield* Option.match(manifest, {
+      onNone: () => Effect.succeed(false),
+      onSome: (found) =>
+        fs.readFileString(found).pipe(
+          Effect.flatMap(decodeWidget),
+          Effect.map(({ plover }) => plover?.widget === true),
+          Effect.orElseSucceed(() => false),
+        ),
+    });
+  });
+
 /**
  * @hime5 plover.design-system-only.design-gate
  * @internal
@@ -355,6 +405,11 @@ export const designGate: Gate = {
   name: "plover:design-system-only",
   reach: "workspace",
   findings: designFindings,
+  allowed: (file) =>
+    paintsItself(file).pipe(
+      Effect.map((widget): ReadonlySet<string> => new Set(Arr.filter([STYLE_SHEET], () => widget))),
+      Effect.provide(nodeServices),
+    ),
 };
 
 /** @internal */

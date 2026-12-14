@@ -1,6 +1,6 @@
 import { verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
-import { Icon, Link, Text } from "@masseater.dev/plover/ui";
+import { Icon, Link, Text, Tone } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { String as Str, pipe } from "effect";
 import type { Html } from "effect/ui/html";
@@ -108,7 +108,10 @@ export const EnglishSection = <Msg>({
       }),
       NoteList({ html, notes: notes() }),
       Text(
-        Link(html, { href: `${englishSource.url}/tree/${englishSource.commit}`, tone: "primary" }),
+        Link(html, {
+          href: `${englishSource.url}/tree/${englishSource.commit}`,
+          tone: Tone.primary,
+        }),
         { size: "sm" },
       ).children(Icon(html, { node: ExternalLink }), sourceLabel()),
     ],

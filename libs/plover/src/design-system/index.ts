@@ -59,7 +59,7 @@ export {
   makeToggleGroup,
 } from "./kit.ts";
 /** @stability experimental */
-export type { Align, Attributed, Justify, Size, Space } from "./attributed.ts";
+export type { Align, Attributed, Edge, Justify, Placement, Size, Space } from "./attributed.ts";
 /** @stability experimental */
 export type { HtmlElement, SvgIconElement, VoidHtmlElement } from "./element.ts";
 /** @stability experimental */
@@ -81,9 +81,24 @@ export {
 /** @stability experimental */
 export type { PageWidth } from "./layout.ts";
 /** @stability experimental */
-export { ButtonLink, EmptyState, FailedState, Heading, Image, Link, PageHeader } from "./text.ts";
+export {
+  ButtonLink,
+  EmptyState,
+  FailedState,
+  Heading,
+  Image,
+  Link,
+  PageHeader,
+  SkipLink,
+} from "./text.ts";
 /** @stability experimental */
-export type { ButtonSize, ButtonVariant, HeadingElement, HeadingLevel } from "./text.ts";
+export type {
+  ButtonSize,
+  ButtonVariant,
+  HeadingElement,
+  HeadingLevel,
+  ImagePriority,
+} from "./text.ts";
 /** @stability experimental */
 export {
   ColumnHeadings,
@@ -101,20 +116,85 @@ export type { ColumnHeading, TableLabel } from "./table.ts";
 /** @stability experimental */
 export { Icon } from "./icon.ts";
 /** @stability experimental */
-export { ApiKeyInput, FileButton, Label, NativeSelect, SelectOption, TextArea } from "./forms.ts";
+export type { IconSize } from "./icon.ts";
+/** @stability experimental */
+export {
+  ApiKeyInput,
+  FileButton,
+  Label,
+  NativeSelect,
+  SearchForm,
+  SelectOption,
+  TextArea,
+} from "./forms.ts";
 /** @internal */
 export { SLOT } from "./slots.ts";
 /** @stability experimental */
 export { Float, List, Prose, Scroller, Sticky, Visible } from "./content.ts";
 /** @stability experimental */
 export type { Breakpoint, ListMarker } from "./content.ts";
-export { Mark, Plot, PlotArea, PlotNote } from "./plot.ts";
+export {
+  Mark,
+  Plot,
+  PlotArea,
+  PlotCanvas,
+  PlotColumn,
+  PlotColumns,
+  PlotFrame,
+  PlotLabel,
+  PlotNote,
+  PlotRule,
+  PlotTip,
+} from "./plot.ts";
 export { Highlight, Indent, Pulse, Rows, TextOverlay } from "./marks.ts";
 export type { IndentLevel, PulseStep, RowTrack } from "./marks.ts";
+export { Band, Layers, Marquee, Rail } from "./flow.ts";
+export type { MarqueeSpeed } from "./flow.ts";
 export { Frame, Fullscreen, Overlay, Pannable } from "./overlay.ts";
 export type { FrameRatio, OverlayPlace } from "./overlay.ts";
-export type { PlotCorner, PlotInset } from "./plot.ts";
+export type { MarkShape, PlotBox, PlotCorner, PlotInset } from "./plot.ts";
 /** @stability experimental */
 export { Morph, Stage, WavyLink } from "./stage.ts";
+/** @stability experimental */
+export type { MorphKind } from "./stage.ts";
+/** @stability experimental */
+export { Disclosure, DisclosureSummary } from "./disclosure.ts";
+/** @stability experimental */
+export { Scene, SceneFallback, SceneHost, SceneLoading } from "./scene.ts";
+/** @stability experimental */
+export {
+  SidebarFrame,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarInset,
+  SidebarItem,
+  SidebarLabel,
+  SidebarPanel,
+  SidebarRail,
+} from "./sidebar.ts";
+/** @stability experimental */
+export {
+  CurrentMark,
+  Gutter,
+  GutterSide,
+  Reading,
+  ReadingAside,
+  ReadingTitle,
+  TitleBar,
+  TopBar,
+} from "./reading.ts";
+/** @stability experimental */
+export {
+  Diagram,
+  DiagramArrow,
+  DiagramEdge,
+  DiagramEdgeLabel,
+  DiagramEdges,
+  DiagramGroup,
+  DiagramNode,
+  DiagramState,
+} from "./diagram.ts";
+/** @stability experimental */
+export type { DiagramBox } from "./diagram.ts";
 /** @stability experimental */
 export { FailedPage, NotFoundHeading } from "./fallback.ts";

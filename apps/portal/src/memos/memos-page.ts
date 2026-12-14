@@ -1,6 +1,17 @@
-import { RouteLink } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { formatNumber } from "@masseater.dev/plover";
+import {
+  Cluster,
+  Link,
+  SidebarGroup,
+  SidebarItem,
+  SidebarLabel,
+  Split,
+  Stack,
+  Sticky,
+  Surface,
+  Text,
+} from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, Predicate, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -13,10 +24,6 @@ import type { MemoValue, ProjectValue } from "#/watashi/index.ts";
 /** @hime5 portal.memos-page.action */
 const ACTION = AppRoute.print(AppRoute.Memos({ search: {} }));
 
-/** @hime5 portal.memos-page.pill */
-const PILL =
-  "hover:bg-solid-gray-50 aria-[current=page]:bg-key-50 aria-[current=page]:text-key-900 aria-[current=page]:font-bold flex items-baseline justify-between gap-3 rounded-md px-3 py-2 text-sm";
-
 /** @hime5 portal.memos-page.no-project */
 const NO_PROJECT = {} as const;
 
@@ -27,7 +34,7 @@ const CountBadge = <Msg>(
   pipe(
     count,
     Option.map((memos) =>
-      html.span.class("text-muted-foreground text-xs tabular-nums").children(formatNumber(memos)),
+      Text(html.span, { size: "xs", quiet: true, numeric: true }).children(formatNumber(memos)),
     ),
     Option.getOrNull,
   );
@@ -45,15 +52,12 @@ const ProjectItem = <Msg>({
   count: Option.Option<number>;
   current: boolean;
 }>): HtmlElement<Msg, "li"> => {
-  const link = RouteLink({ html, routes: AppRoute, route: AppRoute.Memos({ search }) });
-  return html.li
-    .key(label)
-    .children(
-      link
-        .class(PILL)
-        .attr("aria-current", currentOf(current))
-        .children(label, CountBadge(html, count)),
-    );
+  const link = Link(html, { href: AppRoute.print(AppRoute.Memos({ search })) });
+  return html.li.key(label).children(
+    SidebarItem(Cluster(link, { justify: "between", nowrap: true }))
+      .attr("aria-current", currentOf(current))
+      .children(SidebarLabel(html.span).children(label), CountBadge(html, count)),
+  );
 };
 
 const projectItems = <Msg>({
@@ -94,16 +98,13 @@ const ProjectList = <Msg>({
     count: Option.none(),
     current: Predicate.isUndefined(active),
   });
-  const items = html.ul
-    .class("flex flex-col gap-0.5")
-    .children(all, ...projectItems({ html, projects, active }));
-  return html.nav
-    .class("bg-card flex flex-col gap-2 rounded-xl border p-3 lg:sticky lg:top-20")
+  const items = SidebarGroup(html.ul).children(all, ...projectItems({ html, projects, active }));
+  return Stack(Sticky(Surface(html.nav, { padding: "sm" })), { gap: "xs" })
     .attr("aria-label", messages.text("memosPageProjects"))
     .children(
-      html.p
-        .class("text-muted-foreground px-3 pt-1 text-xs font-bold")
-        .children(messages.text("memosPageProjects")),
+      Text(html.p, { size: "xs", quiet: true, bold: true }).children(
+        messages.text("memosPageProjects"),
+      ),
       items,
     );
 };
@@ -151,7 +152,7 @@ export const MemosPage = Html.component({
       html,
       title: messages.text("memosPageList"),
     }).children(search);
-    return html.div.class("lg:grid-cols-memos grid items-start gap-5").children(
+    return Split(html.div, { gap: "lg", width: "sm" }).children(
       Loaded({
         html,
         result: html.queries.projects,

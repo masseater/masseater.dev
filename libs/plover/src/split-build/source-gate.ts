@@ -25,6 +25,7 @@ export interface Gate {
   readonly name: string;
   readonly reach: "app" | "workspace";
   readonly findings: (program: ESTree.Program, code: string) => readonly Finding[];
+  readonly allowed?: (file: string) => Effect.Effect<ReadonlySet<string>>;
 }
 
 /** @hime5 plover.source-gate.typescript */
@@ -90,7 +91,17 @@ export const sourceGate = (gate: Gate): Plugin => ({
         const found = Effect.succeed(Arr.isReadonlyArrayNonEmpty(findings));
         return Effect.sync(report(findings)).pipe(Effect.when(found), Effect.asVoid);
       };
-      return findingsIn(gate, id, code).pipe(Effect.flatMap(fail), Effect.runPromise);
+      const allowed = Option.match(Option.fromUndefinedOr(gate.allowed), {
+        onNone: () => Effect.succeed<ReadonlySet<string>>(new Set()),
+        onSome: (of) => of(id),
+      });
+      return Effect.all([findingsIn(gate, id, code), allowed]).pipe(
+        Effect.map(([findings, exempt]) =>
+          Arr.filter(findings, ({ invariantId }) => !exempt.has(invariantId)),
+        ),
+        Effect.flatMap(fail),
+        Effect.runPromise,
+      );
     },
   },
 });

@@ -1,6 +1,7 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Image as Picture, Link, Stack, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Hash, Match, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -20,10 +21,7 @@ const ExternalLink = <Msg>({
   href,
   label,
 }: Readonly<{ html: Html.H<Msg>; href: string; label: LocalizedText }>): HtmlElement<Msg, "a"> =>
-  html.a
-    .class("decoration-foreground/30 hover:decoration-foreground underline underline-offset-4")
-    .attrs({ href, rel: "noreferrer", target: "_blank" })
-    .children(label);
+  Link(html, { href, external: true }).children(label);
 
 const ExampleFigure = <Msg>({
   html,
@@ -34,15 +32,14 @@ const ExampleFigure = <Msg>({
   image: Image;
   caption: View.Children<Msg, never>;
 }>): HtmlElement<Msg, "figure"> =>
-  html.figure.class("flex flex-col gap-2").children(
-    html.img.class("bg-muted w-full rounded-lg object-contain").attrs({
-      alt: image.alt,
-      loading: "lazy",
+  Stack(html.figure, { gap: "sm" }).children(
+    Picture(html, {
       src: image.src,
-      width: String(image.width),
-      height: String(image.height),
+      alt: verbatim(image.alt),
+      width: image.width,
+      height: image.height,
     }),
-    html.figcaption.class("text-muted-foreground text-xs leading-relaxed").children(caption),
+    Text(html.figcaption, { size: "xs", quiet: true }).children(caption),
   );
 
 const WikiFigure = <Msg>({
@@ -111,7 +108,7 @@ export const TechniqueExamples = <Msg>({
   html,
   examples,
 }: Readonly<{ html: Html.H<Msg>; examples: readonly Example[] }>): HtmlElement<Msg, "div"> =>
-  html.div.class("flex flex-col gap-6").children(
+  Stack(html.div, { gap: "lg" }).children(
     pipe(
       examples,
       Arr.map((example) =>

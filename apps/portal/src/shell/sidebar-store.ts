@@ -13,7 +13,7 @@ const WIDTH_KEY = "portal.sidebar.width";
 const CLOSED = "false";
 
 /** @hime5 portal.sidebar-store.width-variable */
-const WIDTH_VARIABLE = "--spacing-sidebar";
+const WIDTH_VARIABLE = "--ds-sidebar-width";
 
 /** @hime5 portal.sidebar-store.resizing */
 const RESIZING = "data-sidebar-resizing";

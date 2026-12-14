@@ -50,6 +50,7 @@ import type {
 } from "#/watashi/sessions.server.ts";
 
 import type { app } from "#/app.ts";
+import type { theme } from "#/theme.ts";
 
 /** @stability experimental */
 export type { Register } from "@masseater.dev/plover/register";
@@ -94,6 +95,7 @@ declare module "@masseater.dev/plover/register" {
       | typeof server15
       | typeof server16
       | typeof server17;
+    readonly theme: typeof theme;
   }
 }
 

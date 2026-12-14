@@ -1,5 +1,5 @@
 import { verbatim } from "@masseater.dev/plover";
-import { Cluster, Grid, Heading, Link, Page, Text } from "@masseater.dev/plover/ui";
+import { Cluster, Grid, Heading, Link, Page, Text, Tone } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
@@ -14,7 +14,7 @@ const header = (html: Html.H<InspectMsg>): HtmlElement<InspectMsg, "header"> =>
     Heading(html, { level: 1 }).children(
       Text(html.span, { mono: true }).attr("translate", "no").children(verbatim(TITLE)),
     ),
-    Text(Link(html, { href: AppRoute.print(AppRoute.Why()), tone: "primary", quiet: true }), {
+    Text(Link(html, { href: AppRoute.print(AppRoute.Why()), tone: Tone.primary, quiet: true }), {
       size: "sm",
     }).children(messages.text("why")),
   );

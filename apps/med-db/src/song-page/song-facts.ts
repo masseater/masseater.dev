@@ -1,6 +1,6 @@
-import { Table, TableBody } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Table, TableBody } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -12,7 +12,7 @@ import { Cell, Row } from "#/ui/index.ts";
 export const SongFacts = <Msg>(
   html: Html.H<Msg>,
   facts: SongDetail["facts"],
-): readonly HtmlElement<Msg, "section">[] =>
+): readonly HtmlElement<Msg, "div">[] =>
   pipe(
     Option.liftPredicate(facts, Arr.isReadonlyArrayNonEmpty),
     Option.map((shown) => {
@@ -27,10 +27,8 @@ export const SongFacts = <Msg>(
             ),
         ),
       );
-      return Table({
-        html,
+      return Table(html, {
         label: messages.text("songFacts"),
-        containerClass: "bg-card rounded-xl border",
         children: [TableBody(html).children(rows)],
       });
     }),

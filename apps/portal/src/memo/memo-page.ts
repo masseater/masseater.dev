@@ -1,3 +1,4 @@
+import { EmptyState } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 import { Command, Router } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -88,8 +89,7 @@ export const MemoPage = Html.component({
         pipe(
           Arr.head(memo),
           Option.match({
-            onNone: () =>
-              html.p.class("text-muted-foreground").children(messages.text("memoPageMissing")),
+            onNone: () => EmptyState(html, { title: messages.text("memoPageMissing") }),
             onSome: (found) =>
               MemoArticle({ html, memo: found, revisions, failure: model.failure }),
           }),

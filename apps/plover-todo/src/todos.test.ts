@@ -336,7 +336,10 @@ const workerAnswers = (
 const NOT_FOUND = 404;
 
 /** @hime5 plover-todo.todos.test.page-policy */
-const PAGE_POLICY = serverPageHeaders({ report: "/_reports" })["Content-Security-Policy"];
+const PAGE_POLICY = serverPageHeaders({
+  report: "/_reports",
+  style: ["'sha256-03H/EKQ3LJuQsQVJzaVxXiTovqZXv4fPdrGh2+TOZOc='"],
+})["Content-Security-Policy"];
 
 /** @hime5 plover-todo.todos.test.browser-export-seconds */
 const BROWSER_EXPORT_SECONDS = 20;

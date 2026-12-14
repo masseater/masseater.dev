@@ -1,10 +1,9 @@
 import { verbatim } from "@masseater.dev/plover";
 import { Heading, Image, Link, Stack, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import type { HtmlElement, ImagePriority } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { BASE_PATH } from "#/config/index.ts";
-import type { ImagePriority } from "#/image-priority.ts";
 import { THUMBNAIL, summaryOf } from "#/song/index.ts";
 import type { Song } from "#/song/index.ts";
 

@@ -1,5 +1,5 @@
-import { Icon } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Icon } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Boolean as Bool, Option, pipe } from "effect";
 import { Plus } from "lucide";
 
@@ -66,7 +66,7 @@ const AddForm = ({ html, songs }: Tools): HtmlElement<TimelineMessage, "form"> =
   const submit = html.button
     .class("btn")
     .attr("type", "submit")
-    .children(Icon({ html, node: Plus }), COPY.add);
+    .children(Icon(html, { node: Plus }), COPY.add);
   return html.form
     .class("row")
     .on("submit", ({ fields }) =>
@@ -86,7 +86,7 @@ export const Toolbar = (tools: Tools): HtmlElement<TimelineMessage, "div"> => {
     .class("btn")
     .attr("type", "button")
     .on("click", TimelinePageMessage.ClickedAddLayer())
-    .children(Icon({ html, node: Plus }), COPY.layer);
+    .children(Icon(html, { node: Plus }), COPY.layer);
   const caption = Bool.match(model.from > START, {
     onFalse: () => COPY.all,
     onTrue: () => `小節 ${model.from + NEXT} から聴く`,

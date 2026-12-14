@@ -1,7 +1,7 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
-import { buttonVariants } from "@r_masseater/react-ui/button-variants";
+import { ButtonLink, Heading, Split, Stack } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -17,9 +17,8 @@ const watchLink = <Msg>(html: Html.H<Msg>, video: VideoDetail): readonly HtmlEle
     watchUrl({ target: video, start: Option.none() }),
     Option.filter(() => Option.isNone(embedUrl(video))),
     Option.map((href) =>
-      html.a
-        .class(buttonVariants({}), "rounded-full font-bold")
-        .attrs({ href, target: "_blank", rel: "noreferrer" })
+      ButtonLink(html, { href })
+        .attrs({ target: "_blank", rel: "noreferrer" })
         .children(messages.text("openVideo")),
     ),
     Option.toArray,
@@ -29,26 +28,22 @@ const dataOf = (value: string | null): Option.Option<LocalizedText> =>
   Option.map(Option.fromNullOr(value), (shown) => verbatim(shown));
 
 const summary = <Msg>(html: Html.H<Msg>, video: VideoDetail): HtmlElement<Msg, "div"> =>
-  html.div
-    .class("flex flex-col items-start gap-3 lg:col-span-2")
-    .children(
-      KindBadge(html, video.kind),
-      html.h1
-        .class("font-display text-2xl leading-snug sm:text-3xl")
-        .attr("translate", "no")
-        .children(verbatim(video.title)),
-      Facts(html, [dataOf(video.uploader), formatDate(video.publishedAt), dataOf(video.videoId)]),
-      watchLink(html, video),
-      Note(html, video.comment),
-    );
+  Stack(html.div, { gap: "sm", align: "start" }).children(
+    KindBadge(html, video.kind),
+    Heading(html, { level: 1, size: "lg" }).attr("translate", "no").children(verbatim(video.title)),
+    Facts(html, [dataOf(video.uploader), formatDate(video.publishedAt), dataOf(video.videoId)]),
+    watchLink(html, video),
+    Note(html, video.comment),
+  );
 
 /** @stability experimental */
 export const VideoHeader = <Msg>(
   html: Html.H<Msg>,
   { video, playing, play }: Readonly<{ video: VideoDetail; playing: boolean; play: Msg }>,
 ): HtmlElement<Msg, "header"> => {
-  const player = html.div
-    .class("lg:col-span-3")
-    .children(VideoPlayer(html, { video, playing, play }));
-  return html.header.class("grid gap-6 lg:grid-cols-5").children(player, summary(html, video));
+  const player = html.div.children(VideoPlayer(html, { video, playing, play }));
+  return Split(html.header, { side: "end", width: "xl", gap: "lg" }).children(
+    player,
+    summary(html, video),
+  );
 };

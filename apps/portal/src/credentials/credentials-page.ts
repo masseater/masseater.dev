@@ -1,6 +1,7 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Cluster, Code, Grid, Link, Stack, Text, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement, RegisteredTone } from "@masseater.dev/plover/ui";
 import type { CredentialState } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
@@ -40,24 +41,23 @@ const ACTIONS: Readonly<
   },
 };
 
+const toneOf = (status: CredentialState["status"]): RegisteredTone => {
+  if (status === "missing") {
+    return Tone.destructive;
+  }
+  return Tone.primary;
+};
+
 const CredentialRow = <Msg>({
   html,
   state,
 }: Readonly<{ html: Html.H<Msg>; state: CredentialState }>): HtmlElement<Msg, "li"> => {
-  const line = html.div
-    .class("flex items-baseline justify-between gap-4")
-    .children(
-      html.p
-        .class("min-w-0 font-mono text-sm break-all")
-        .attr("translate", "no")
-        .children(verbatim(state.id)),
-      html.a
-        .class(
-          "text-link data-[status=missing]:text-destructive shrink-0 text-xs underline underline-offset-3",
-        )
-        .attrs({ href: state.actionUrl, "data-status": state.status })
-        .children(ACTIONS[state.kind][state.status]()),
-    );
+  const line = Cluster(html.div, { gap: "md", align: "baseline", justify: "between" }).children(
+    Text(html.p, { size: "sm", mono: true }).attr("translate", "no").children(verbatim(state.id)),
+    Text(Link(html, { href: state.actionUrl, tone: toneOf(state.status) }), {
+      size: "xs",
+    }).children(ACTIONS[state.kind][state.status]()),
+  );
   return Row({ html, lead: STATUS[state.status](), children: [line] }).key(state.id);
 };
 
@@ -95,7 +95,7 @@ const sections = <Msg>(
   html: Html.H<Msg>,
   states: readonly CredentialState[],
 ): HtmlElement<Msg, "div"> =>
-  html.div.class("contents").children(
+  Stack(html.div, { gap: "lg" }).children(
     pipe(
       KINDS,
       Arr.map((kind) => CredentialSection({ html, kind, states })),
@@ -123,14 +123,10 @@ const AgentRow = <Msg>({
     html,
     lead: verbatim(variable),
     children: [
-      html.p
-        .class("text-muted-foreground text-xs")
+      Text(html.p, { size: "xs", quiet: true })
         .attr("translate", "no")
         .children(verbatim(`Custom Header ${header}`)),
-      html.code
-        .class("font-mono text-sm break-all select-all")
-        .attr("translate", "no")
-        .children(verbatim(value)),
+      Code(html.code).attr("translate", "no").children(verbatim(value)),
     ],
   }).key(variable);
 
@@ -143,7 +139,7 @@ const AgentSection = <Msg>({
     html,
     title: messages.text("agentTitle"),
     children: [
-      html.p.class("text-muted-foreground text-sm").children(hosts),
+      Text(html.p, { size: "sm", quiet: true }).children(hosts),
       RowList({ html, label: messages.text("agentTitle") }).children([
         AgentRow({
           html,
@@ -176,7 +172,7 @@ export const CredentialsPage = Html.component({
   init: () => ({}),
   update: (step) => step.model,
   view: (html) =>
-    html.div.class("grid items-start gap-5 xl:grid-cols-2").children(
+    Grid(html.div, { gap: "lg", min: "lg" }).children(
       LoadedList({
         html,
         result: html.queries.credentials,

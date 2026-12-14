@@ -1,4 +1,4 @@
-import { portfolio } from "@r_masseater/react-ui/portfolio";
+import { portfolio } from "@masseater.dev/cloudflare-account/portfolio";
 
 /** @hime5 nikogori.site.base-dir */
 export const BASE_DIR = "nikogori";

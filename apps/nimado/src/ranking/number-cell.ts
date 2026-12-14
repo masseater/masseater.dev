@@ -1,12 +1,10 @@
+import type { Platform } from "@masseater.dev/nimado";
 import { TableCell, Text, Visible } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
-/**
- * @hime5 nimado.number-cell.gap-tone
- * @stability experimental
- */
-export type GapTone = "youtube" | "nico";
+/** @stability experimental */
+export type GapTone = typeof Platform.Type;
 
 /** @stability experimental */
 export const NumberCell = <Msg>({

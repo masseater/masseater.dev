@@ -1,4 +1,4 @@
-import { browserRuntime } from "@masseater.dev/cloudflare-account/browser-runtime";
+import { browserRuntime } from "@masseater.dev/cloudflare-account/portfolio";
 import type { Song as DawSong } from "@masseater.dev/daw-view";
 import { recordingOf, sampleFilesOf } from "@masseater.dev/fumx-studio";
 import { SAMPLE_RATE } from "@masseater.dev/fumx-studio/dsp";

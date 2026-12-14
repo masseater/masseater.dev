@@ -21,7 +21,7 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@masseater.dev/effect-ui": "workspace:*",
+    "@masseater.dev/plover": "workspace:*",
     "@r_masseater/node-repo": "catalog:",
     "@soundtouchjs/core": "catalog:",
     "effect": "catalog:stack",

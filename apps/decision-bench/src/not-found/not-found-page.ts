@@ -1,4 +1,4 @@
-import { Heading, Link, Page, Text } from "@masseater.dev/plover/ui";
+import { Heading, Link, Page, Text, Tone } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
@@ -8,7 +8,7 @@ import { AppRoute, messages } from "#/config/index.ts";
 export const NotFoundPage = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
   Page(html.main, { width: "md", gap: "md", padding: "lg" }).children(
     Heading(html, { level: 1 }).children(messages.text("notFound")),
-    Text(Link(html, { href: AppRoute.print(AppRoute.Leaderboard()), tone: "primary" }), {
+    Text(Link(html, { href: AppRoute.print(AppRoute.Leaderboard()), tone: Tone.primary }), {
       size: "sm",
     }).children(messages.text("backToOverview")),
   );

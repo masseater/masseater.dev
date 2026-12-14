@@ -1,7 +1,19 @@
-import { Button } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { LocalizedText } from "@masseater.dev/plover";
 import { formatDateTime, verbatim } from "@masseater.dev/plover";
+import {
+  Button,
+  Cluster,
+  Disclosure,
+  DisclosureSummary,
+  Heading,
+  Input,
+  Page,
+  SearchForm,
+  Split,
+  Stack,
+  Text,
+} from "@masseater.dev/plover/ui";
+import type { HeadingElement, HtmlElement } from "@masseater.dev/plover/ui";
 import type { ViewNode } from "@masseater.dev/watashi-protocol";
 import { Array as Arr, DateTime, Option, Schema, pipe } from "effect";
 import type { View } from "effect/ui";
@@ -39,14 +51,13 @@ const WeekBody = <Msg>({
   memos: readonly MemoValue[];
   headless: boolean;
 }>): HtmlElement<Msg, "div"> =>
-  html.div.class("flex min-w-0 flex-col gap-5").children(
+  Stack(html.div, { gap: "lg" }).children(
     pipe(
       memos,
       Arr.map((memo) =>
-        html.div
-          .key(memo.ref)
-          .class("flex min-w-0 flex-col gap-1.5")
-          .children(ViewNodes({ html, nodes: nodesOf(memo, headless) })),
+        Stack(html.div.key(memo.ref), { gap: "xs" }).children(
+          ViewNodes({ html, nodes: nodesOf(memo, headless) }),
+        ),
       ),
     ),
   );
@@ -64,28 +75,20 @@ const WeekContent = <Msg>({
     Arr.join(SEPARATOR),
   );
   const body = WeekBody({ html, memos: week.memos, headless: true });
-  return html.details
-    .class("min-w-0")
-    .children(
-      html.summary
-        .class("hover:bg-accent -mx-2 cursor-pointer rounded-md px-2 font-bold")
-        .children(summary),
-      html.div.class("mt-3").children(body),
-    );
+  return Disclosure(html).children(
+    Text(DisclosureSummary(html), { bold: true }).children(verbatim(summary)),
+    body,
+  );
 };
 
 const WeekArticle = <Msg>({
   html,
   week,
 }: Readonly<{ html: Html.H<Msg>; week: WeekValue }>): HtmlElement<Msg, "article"> =>
-  html.article
-    .key(week.start)
-    .class("flex gap-5")
+  Split(html.article.key(week.start), { gap: "lg", width: "xs" })
     .attr("id", week.start)
     .children(
-      html.p
-        .class("text-muted-foreground w-24 shrink-0 pt-0.5 font-bold tabular-nums")
-        .children(verbatim(week.label)),
+      Text(html.p, { quiet: true, bold: true, numeric: true }).children(verbatim(week.label)),
       WeekContent({ html, week }),
     );
 
@@ -102,14 +105,12 @@ const MonthGroup = <Msg>({
   html,
   month,
 }: Readonly<{ html: Html.H<Msg>; month: MonthValue }>): HtmlElement<Msg, "section"> =>
-  html.section
-    .key(month.key)
-    .class("flex flex-col gap-6")
+  Stack(html.section.key(month.key), { gap: "lg" })
     .attr("aria-label", monthHeading(month.key))
     .children(
-      html.h2
-        .class("text-muted-foreground border-b pb-1 text-sm font-bold")
-        .children(monthHeading(month.key)),
+      Text<HeadingElement<Msg>>(Heading(html, { level: 2, size: "sm" }), { quiet: true }).children(
+        monthHeading(month.key),
+      ),
       ...pipe(
         month.weeks,
         Arr.map((week) => WeekArticle({ html, week })),
@@ -139,10 +140,10 @@ const Toolbar = <Msg>({
     name: "project",
     value: search.project ?? "",
   });
-  const apply = Button({ html, variant: "outline" })
-    .attr("type", "submit")
-    .children(messages.text("weeksPageApply"));
-  return html.div.class("flex flex-wrap items-end gap-3").children(
+  const apply = Button(html, { variant: "outline", props: { type: "submit" } }).children(
+    messages.text("weeksPageApply"),
+  );
+  return Cluster(html.div, { gap: "md", align: "end" }).children(
     SearchField({
       html,
       action: ACTION,
@@ -150,14 +151,14 @@ const Toolbar = <Msg>({
       label: messages.text("weeksPageSearch"),
       value: search.keyword,
     }),
-    html.form
-      .class("flex items-end gap-2")
-      .attrs({ action: ACTION, method: "get" })
-      .children(
-        html.input.attrs({ name: "keyword", type: "hidden", value: search.keyword ?? "" }),
-        select,
-        apply,
-      ),
+    Cluster(SearchForm(html, { action: ACTION }), { gap: "sm", align: "end" }).children(
+      Input(html, { props: { value: search.keyword ?? "" } }).attrs({
+        name: "keyword",
+        type: "hidden",
+      }),
+      select,
+      apply,
+    ),
   );
 };
 
@@ -174,9 +175,10 @@ const WeeksBody = <Msg>({
     monthsOf(search)(memos),
     Arr.map((month) => MonthGroup({ html, month })),
   );
-  return html.div
-    .class("flex flex-col gap-6")
-    .children(Toolbar({ html, projects: projectsOf(memos), search }), ...months);
+  return Stack(html.div, { gap: "lg" }).children(
+    Toolbar({ html, projects: projectsOf(memos), search }),
+    ...months,
+  );
 };
 
 /** @stability experimental */
@@ -190,7 +192,7 @@ export const WeeksPage = Html.component({
   init: () => ({}),
   update: (step) => step.model,
   view: (html) =>
-    html.div.class("flex max-w-3xl flex-col gap-6").children(
+    Page(html.div, { width: "md", padding: "none" }).children(
       Loaded({
         html,
         result: html.queries.weeks,

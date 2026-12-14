@@ -19,8 +19,7 @@
     "./japan-database": "./src/relocate-database/index.ts",
     "./japan-bucket": "./src/api/index.ts",
     "./path-site-pages": "./src/serve-owner-site/index.ts",
-    "./portfolio": "./src/describe-portfolio/index.ts",
-    "./browser-runtime": "./src/describe-portfolio/browser.ts"
+    "./portfolio": "./src/describe-portfolio/index.ts"
   },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",

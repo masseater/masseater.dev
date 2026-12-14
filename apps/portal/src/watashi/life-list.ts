@@ -1,6 +1,7 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -36,9 +37,7 @@ export const LifeList = <Msg>({
           html,
           lead: timeOf(item),
           children: [
-            html.p
-              .class("text-foreground text-sm leading-relaxed break-words whitespace-pre-wrap")
-              .children(headline(item)),
+            Text(html.p, { size: "sm", preserve: true }).children(headline(item)),
             TagList({ html, tags: [recordLabel(item.ref), ...labelsOf(item)] }),
           ],
         }).key(item.ref),

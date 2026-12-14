@@ -2,8 +2,8 @@ import { Predicate } from "effect";
 
 import type { RegisteredSeries, RegisteredTone } from "#/model/index.ts";
 
-import { flagged, numberText, shownWhen, styled } from "./attributed.ts";
-import type { Align, Attributed, Justify, Size, Space } from "./attributed.ts";
+import { flagged, numberText, shownWhen, styled, trait } from "./attributed.ts";
+import type { Align, Attributed, Edge, Justify, Size, Space } from "./attributed.ts";
 
 /**
  * @hime5 plover.design-system.page-width
@@ -41,10 +41,12 @@ export const Cluster = <Out>(
     align?: Align;
     justify?: Justify;
     nowrap?: boolean;
+    reverse?: boolean;
     padding?: Space;
   }> = {},
 ): Out =>
   styled(element, "cluster", {
+    "data-reverse": flagged(options.reverse),
     "data-padding": options.padding,
     "data-gap": options.gap,
     "data-align": options.align,
@@ -52,31 +54,26 @@ export const Cluster = <Out>(
     "data-nowrap": flagged(options.nowrap),
   });
 
-/** @hime5 plover.design-system.columns */
-const COLUMNS = { two: 2, three: 3, four: 4, six: 6 } as const;
-
 /**
  * @hime5 plover.design-system.grid-columns
  * @stability experimental
  */
-export type GridColumns = (typeof COLUMNS)[keyof typeof COLUMNS];
-
-/** @hime5 plover.design-system.lines */
-const LINES = { one: 1, two: 2, three: 3 } as const;
+export type GridColumns = 2 | 3 | 4 | 6;
 
 /**
  * @hime5 plover.design-system.skeleton-lines
  * @stability experimental
  */
-export type SkeletonLines = (typeof LINES)[keyof typeof LINES];
+export type SkeletonLines = 1 | 2 | 3;
 
 /** @stability experimental */
 export const Grid = <Out>(
   element: Attributed<Out>,
-  options: Readonly<{ gap?: Space; min?: Size; columns?: GridColumns }> = {},
+  options: Readonly<{ gap?: Space; min?: Size; columns?: GridColumns; ruled?: boolean }> = {},
 ): Out =>
   styled(element, "grid", {
     "data-gap": options.gap,
+    "data-ruled": flagged(options.ruled),
     "data-min": shownWhen(Predicate.isUndefined(options.columns), options.min ?? "md"),
     "data-columns": numberText(options.columns),
   });
@@ -84,7 +81,7 @@ export const Grid = <Out>(
 /** @stability experimental */
 export const Split = <Out>(
   element: Attributed<Out>,
-  options: Readonly<{ gap?: Space; side?: "start" | "end"; width?: Size }> = {},
+  options: Readonly<{ gap?: Space; side?: Edge; width?: Size }> = {},
 ): Out =>
   styled(element, "split", {
     "data-gap": options.gap,
@@ -95,10 +92,12 @@ export const Split = <Out>(
 /** @stability experimental */
 export const Surface = <Out>(
   element: Attributed<Out>,
-  options: Readonly<{ tone?: RegisteredTone; padding?: Space; gap?: Space }> = {},
+  options: Readonly<{ tone?: RegisteredTone; padding?: Space; gap?: Space; glass?: boolean }> = {},
 ): Out =>
-  styled(element, "surface", {
+  trait(element, {
+    "data-surface": "",
     "data-tone": options.tone ?? "card",
+    "data-glass": flagged(options.glass),
     "data-padding": options.padding,
     "data-gap": options.gap,
   });
@@ -123,9 +122,12 @@ export const Text = <Out>(
     truncate?: boolean | undefined;
     preserve?: boolean | undefined;
     struck?: boolean | undefined;
+    display?: boolean | undefined;
+    caps?: boolean | undefined;
+    lines?: SkeletonLines | undefined;
   }> = {},
 ): Out =>
-  element.attrs({
+  trait(element, {
     "data-text": "",
     "data-text-size": options.size,
     "data-tone": options.tone,
@@ -137,13 +139,20 @@ export const Text = <Out>(
     "data-text-truncate": flagged(options.truncate),
     "data-text-preserve": flagged(options.preserve),
     "data-text-struck": flagged(options.struck),
+    "data-text-display": flagged(options.display),
+    "data-text-caps": flagged(options.caps),
+    "data-text-lines": numberText(options.lines),
   });
 
 /** @stability experimental */
 export const Badge = <Out>(
   element: Attributed<Out>,
-  options: Readonly<{ tone?: RegisteredTone }> = {},
-): Out => styled(element, "badge", { "data-tone": options.tone ?? "secondary" });
+  options: Readonly<{ tone?: RegisteredTone; outline?: boolean }> = {},
+): Out =>
+  styled(element, "badge", {
+    "data-tone": options.tone ?? "secondary",
+    "data-outline": flagged(options.outline),
+  });
 
 /** @stability experimental */
 export const Code = <Out>(element: Attributed<Out>): Out => styled(element, "code");
@@ -164,10 +173,10 @@ export const Skeleton = <Out>(
   options: Readonly<{ lines?: SkeletonLines }> = {},
 ): Out =>
   styled(element, "skeleton", {
-    "data-lines": String(options.lines ?? LINES.one),
+    "data-lines": numberText(options.lines),
     "aria-busy": "true",
   });
 
 /** @stability experimental */
 export const VisuallyHidden = <Out>(element: Attributed<Out>): Out =>
-  element.attrs({ "data-visually-hidden": "" });
+  trait(element, { "data-visually-hidden": "" });

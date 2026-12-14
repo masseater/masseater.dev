@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { formatNumber, together, verbatim } from "@masseater.dev/plover";
+import { Grid } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Schema } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -23,7 +24,7 @@ const StatGrid = <Msg>({
     income: yen(stats.income),
     expense: yen(stats.expense),
   });
-  return html.div.class("grid min-w-0 gap-5 sm:grid-cols-2 xl:grid-cols-4").children(
+  return Grid(html.div, { gap: "lg", min: "sm" }).children(
     Stat({
       html,
       label: messages.text("homeStatsViewBalance"),

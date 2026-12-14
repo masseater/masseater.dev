@@ -9,14 +9,7 @@ import type {
   StopDelays,
 } from "#/entry/cascade.ts";
 
-import {
-  FLOW_HEIGHT,
-  ROW_HEIGHT,
-  STAGE_HEADER,
-  STAGE_WIDTH,
-  stageHeight,
-  stageTops,
-} from "./cascade-frame.ts";
+import { ROW_HEIGHT, STAGE_HEADER, STAGE_WIDTH, stageHeight, stageTops } from "./cascade-frame.ts";
 
 /** @hime5 portfolio.entry.cascade-layout.status */
 export type Status = "running" | "stopped";
@@ -51,9 +44,6 @@ const NODE_HEIGHT = 56;
 /** @hime5 portfolio.cascade-layout.half */
 const HALF = 2;
 
-/** @hime5 portfolio.cascade-layout.percent */
-const PERCENT = 100;
-
 /** @hime5 portfolio.cascade-layout.corner */
 const CORNER = 8;
 
@@ -85,16 +75,6 @@ const delayOf = (delays: StopDelays, id: string): Option.Option<number> => Rec.g
 
 const statusOf = (delay: Option.Option<number>): Status =>
   Option.match(delay, { onNone: () => "running", onSome: () => "stopped" });
-
-const percent = (value: number, total: number): string => `${(value / total) * PERCENT}%`;
-
-/** @stability experimental */
-export const placement = ({ x, y, width, height }: Box): Readonly<Record<string, string>> => ({
-  left: percent(x, STAGE_WIDTH),
-  top: percent(y, FLOW_HEIGHT),
-  width: percent(width, STAGE_WIDTH),
-  height: percent(height, FLOW_HEIGHT),
-});
 
 /**
  * @hime5 portfolio.cascade-layout.stage-boxes

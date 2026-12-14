@@ -10,8 +10,6 @@ import { messages } from "#/messages.ts";
  */
 export const SITE: Site = {
   name: SITE_NAME,
-  themeColor: "#121524",
-  colorScheme: "dark",
 };
 
 /** @stability experimental */

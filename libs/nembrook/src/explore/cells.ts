@@ -1,5 +1,5 @@
-import { Icon } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Icon } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option, pipe } from "effect";
 import { User } from "lucide";
 
@@ -61,7 +61,7 @@ export const Where = ({
     Option.map((semitones) => html.span.class("mono").children(signed(semitones))),
     Option.toArray,
   );
-  const name = html.span(mine && Icon({ html, node: User }), title);
+  const name = html.span(mine && Icon(html, { node: User }), title);
   return html.div.key(key).class("sg").children(name, html.span.class("mono").children(at), moved);
 };
 

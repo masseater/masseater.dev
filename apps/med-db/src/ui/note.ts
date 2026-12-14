@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Surface, Text, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -10,9 +11,7 @@ export const Note = <Msg>(
   pipe(
     Option.fromNullOr(text),
     Option.map((shown) =>
-      html.p
-        .class("bg-muted text-muted-foreground w-full rounded-lg px-3 py-2 text-sm break-all")
-        .children(shown),
+      Text(Surface(html.p, { tone: Tone.muted, padding: "sm" }), { size: "sm" }).children(shown),
     ),
     Option.toArray,
   );

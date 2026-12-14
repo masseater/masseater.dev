@@ -1,7 +1,10 @@
 import { pathSiteThemeWith } from "@masseater.dev/cloudflare-account/path-site-pages";
 import { oklch } from "@masseater.dev/plover/theme";
 
-/** @stability experimental */
+/**
+ * @hime5 decision-bench.theme.theme
+ * @stability experimental
+ */
 export const theme = pathSiteThemeWith({
   series: {
     "model-1": { light: oklch(0.575, 0.163, 255.5) },

@@ -1,4 +1,5 @@
 import { settled } from "@masseater.dev/plover";
+import { Split } from "@masseater.dev/plover/ui";
 import { Option, Schema } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -57,7 +58,7 @@ export const ProfilePage = Html.component({
       result: html.queries.profile,
       onSuccess: (profile) => {
         const sections = sectionsOf(search)(profile);
-        return html.div.class("lg:grid-cols-profile grid items-start gap-5").children(
+        return Split(html.div, { gap: "lg", side: "end", width: "sm" }).children(
           ProfileDocument({ html, sections, search, notice: model.notice }),
           ProfileAside({
             html,

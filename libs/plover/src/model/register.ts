@@ -1,6 +1,6 @@
 import type { Context, Layer } from "effect";
 
-import type { Theme } from "#/theme/index.ts";
+import type { PairedToken, Theme } from "#/theme/index.ts";
 
 /**
  * @hime5 plover.register.registration
@@ -49,19 +49,8 @@ export type ServerIn = Layer.Services<ServerLayer>;
  */
 export type Needs = Exclude<ServerIn | Remote, Exclude<ServerOut, ServerIn>>;
 
-/**
- * @hime5 plover.register.built-in-tone
- * @stability experimental
- */
-export type BuiltInTone =
-  | "card"
-  | "primary"
-  | "secondary"
-  | "muted"
-  | "accent"
-  | "destructive"
-  | "warning"
-  | "success";
+/** @stability experimental */
+export type BuiltInTone = Exclude<PairedToken, "popover">;
 
 /**
  * @hime5 plover.register.registered-tone
@@ -77,5 +66,8 @@ export type RegisteredTone =
 export type RegisteredSeries =
   Registered<"theme"> extends Theme<string, infer Series> ? Series : never;
 
-/** @stability experimental */
+/**
+ * @hime5 plover.register.app-theme
+ * @stability experimental
+ */
 export type AppTheme = [Registered<"theme">] extends [never] ? Theme : Registered<"theme">;

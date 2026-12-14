@@ -1,5 +1,7 @@
 import { Option, pipe } from "effect";
 
+import type { Space } from "#/design-system/index.ts";
+
 import { cssOf } from "./color.ts";
 import type { OklchColor } from "./color.ts";
 
@@ -13,6 +15,38 @@ export interface TonePair {
   readonly border?: OklchColor | undefined;
   readonly text?: OklchColor | undefined;
 }
+
+/**
+ * @hime5 plover.theme.tone
+ * @stability experimental
+ */
+export const Tone = {
+  card: "card",
+  popover: "popover",
+  primary: "primary",
+  secondary: "secondary",
+  muted: "muted",
+  accent: "accent",
+  destructive: "destructive",
+  warning: "warning",
+  success: "success",
+} as const;
+
+/** @stability experimental */
+export type PairedToken = (typeof Tone)[keyof typeof Tone];
+
+/** @internal */
+export const PAIRED_TOKENS = [
+  Tone.card,
+  Tone.popover,
+  Tone.primary,
+  Tone.secondary,
+  Tone.muted,
+  Tone.accent,
+  Tone.destructive,
+  Tone.warning,
+  Tone.success,
+] as const;
 
 /**
  * @hime5 plover.theme.semantic-palette
@@ -41,33 +75,30 @@ export interface SemanticPalette {
  */
 export type ColorScheme = "light" | "dark" | "light dark";
 
-/**
- * @hime5 plover.theme.modes
- * @stability experimental
- */
+/** @stability experimental */
 export type Modes<Scheme extends ColorScheme, Value> = Scheme extends "light"
   ? { readonly light: Value }
   : Scheme extends "dark"
     ? { readonly dark: Value }
     : { readonly light: Value; readonly dark: Value };
 
-/**
- * @hime5 plover.theme.mode
- * @stability experimental
- */
-export type Mode = "light" | "dark";
+/** @stability experimental */
+export type Mode = Exclude<ColorScheme, "light dark">;
 
-/**
- * @hime5 plover.theme.radius
- * @stability experimental
- */
-export type Radius = "none" | "sm" | "md" | "lg";
+/** @stability experimental */
+export type Radius = Extract<Space, "none" | "sm" | "md" | "lg">;
 
 /**
  * @hime5 plover.theme.density
  * @stability experimental
  */
 export type Density = "compact" | "default" | "comfortable";
+
+/**
+ * @hime5 plover.theme.heading-weight
+ * @stability experimental
+ */
+export type HeadingWeight = "light" | "regular" | "bold";
 
 /**
  * @hime5 plover.theme.font-name
@@ -95,10 +126,7 @@ export interface Fonts {
   readonly mono: FontName;
 }
 
-/**
- * @hime5 plover.theme.theme-spec
- * @stability experimental
- */
+/** @stability experimental */
 export type ThemeSpec<Scheme extends ColorScheme, Tones extends string, Series extends string> = {
   readonly colorScheme: Scheme;
   readonly tones?: Readonly<Record<Tones, Modes<Scheme, TonePair>>> | undefined;
@@ -106,6 +134,7 @@ export type ThemeSpec<Scheme extends ColorScheme, Tones extends string, Series e
   readonly radius?: Radius | undefined;
   readonly density?: Density | undefined;
   readonly fonts?: Partial<Fonts> | undefined;
+  readonly headingWeight?: HeadingWeight | undefined;
   readonly backdrop?: readonly OklchColor[] | undefined;
 } & Modes<Scheme, SemanticPalette>;
 
@@ -115,10 +144,7 @@ export type ThemeSpec<Scheme extends ColorScheme, Tones extends string, Series e
  */
 export const ThemeTypeId: unique symbol = Symbol.for("@masseater.dev/plover/Theme");
 
-/**
- * @hime5 plover.theme.theme
- * @stability experimental
- */
+/** @stability experimental */
 export interface Theme<Tones extends string = string, Series extends string = string> {
   readonly [ThemeTypeId]?: { readonly tones: Tones; readonly series: Series } | undefined;
   readonly colorScheme: ColorScheme;
@@ -129,6 +155,7 @@ export interface Theme<Tones extends string = string, Series extends string = st
   readonly radius: Radius;
   readonly density: Density;
   readonly fonts: Fonts;
+  readonly headingWeight: HeadingWeight;
   readonly backdrop: readonly OklchColor[];
 }
 
@@ -137,6 +164,7 @@ const DEFAULTS = {
   radius: "md",
   density: "default",
   fonts: { body: "system", display: "system", mono: "system" },
+  headingWeight: "bold",
 } as const;
 
 /** @stability experimental */
@@ -157,6 +185,7 @@ export const defineTheme = <
     radius: spec.radius ?? DEFAULTS.radius,
     density: spec.density ?? DEFAULTS.density,
     fonts: { ...DEFAULTS.fonts, ...spec.fonts },
+    headingWeight: spec.headingWeight ?? DEFAULTS.headingWeight,
     backdrop: spec.backdrop ?? [],
   };
 };

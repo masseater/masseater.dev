@@ -1,5 +1,6 @@
 import type { LocalizedText } from "@masseater.dev/plover";
 import { settled } from "@masseater.dev/plover";
+import { Stack } from "@masseater.dev/plover/ui";
 import { Array as Arr, Number as Num, Option, Schema, pipe } from "effect";
 import { UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -72,7 +73,7 @@ const HomePageNoDeps = Html.component({
       toggled: HomeMessage.ToggledDanmaku(),
     });
     const featured = VideoList(html, { videos, describe: partCount });
-    return html.div.class("flex flex-col gap-12").children(
+    return Stack(html.div, { gap: "xl" }).children(
       hero,
       RandomPickup(html, {
         drawn: settled(html.queries.pickup),

@@ -1,4 +1,4 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option, Schema, Stream } from "effect";
 import { Mount } from "effect/ui";
 

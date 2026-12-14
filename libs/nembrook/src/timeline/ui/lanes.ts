@@ -1,4 +1,4 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 
 import type { Block, Seam } from "#/project/index.ts";

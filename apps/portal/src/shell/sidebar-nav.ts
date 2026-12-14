@@ -1,9 +1,17 @@
-import { Icon, RouteLink } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import {
+  Icon,
+  Link,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarItem,
+  SidebarLabel,
+  Stack,
+  Tooltip,
+} from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
-import { Tooltip } from "effect/ui/kit";
 
 import { SITE_NAME } from "#/config/index.ts";
 import { AppRoute, NAV_GROUPS, TOP_GROUP, isActive } from "#/routes/index.ts";
@@ -19,10 +27,6 @@ const TIP_GAP = 4;
 
 /** @hime5 portal.sidebar-nav.no-delay */
 const NO_DELAY = 0;
-
-/** @hime5 portal.sidebar-nav.link-class */
-const LINK_CLASS =
-  "ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-[current=page]:bg-sidebar-accent aria-[current=page]:text-sidebar-accent-foreground flex h-9 w-full items-center gap-2 overflow-hidden rounded-md p-2 text-start text-sm outline-hidden transition-all group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 aria-[current=page]:font-bold";
 
 /**
  * @hime5 portal.shell.sidebar-nav.nav-state
@@ -44,13 +48,9 @@ const NavLink = ({
   ShellMessageValue,
   "a"
 > =>
-  RouteLink({ html, routes: AppRoute, route: item.route })
-    .class(LINK_CLASS)
+  SidebarItem(Link(html, { href: AppRoute.print(item.route) }))
     .attr("aria-current", currentOf(isActive(route, item)))
-    .children(
-      Icon({ html, node: item.icon }).class("size-4 shrink-0"),
-      html.span.class("truncate").children(item.label()),
-    );
+    .children(Icon(html, { node: item.icon }), SidebarLabel(html.span).children(item.label()));
 
 const TippedLink = ({
   html,
@@ -74,30 +74,12 @@ const TippedLink = ({
       RequestedOpen: () => ShellMessage.RequestedOpenTip({ label: item.key }),
       RequestedClose: () => ShellMessage.RequestedCloseTip({ label: item.key }),
     },
-    view: (tooltip) => {
-      const popup = tooltip
-        .popup(html.div.class("bg-foreground text-background rounded-md px-3 py-1.5 text-xs"))
-        .children(item.label());
-      return html.div.children(
+    view: (tooltip) =>
+      html.div.children(
         tooltip.trigger(NavLink({ html, item, route: state.route })),
-        tooltip.positioner(html.div.class("z-50")).children(popup),
-      );
-    },
+        tooltip.positioner(html.div).children(tooltip.popup(html.div).children(item.label())),
+      ),
   });
-
-const itemsOf = ({
-  html,
-  items,
-  link,
-}: Readonly<{
-  html: Html.H<ShellMessageValue>;
-  items: readonly NavItem[];
-  link: (item: NavItem) => View.Content<ShellMessageValue>;
-}>): readonly HtmlElement<ShellMessageValue, "li">[] =>
-  pipe(
-    items,
-    Arr.map((item) => html.li.key(item.key).class("relative").children(link(item))),
-  );
 
 const Group = ({
   html,
@@ -108,34 +90,33 @@ const Group = ({
   group: NavGroup;
   link: (item: NavItem) => View.Content<ShellMessageValue>;
 }>): HtmlElement<ShellMessageValue, "div"> =>
-  html.div
-    .key(group.key)
-    .class("relative flex w-full min-w-0 flex-col p-2")
-    .children(
-      html.div
-        .class(
-          "text-sidebar-foreground/70 flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 motion-safe:transition-all motion-safe:duration-200 motion-safe:ease-linear",
-        )
-        .children(group.label()),
-      html.ul
-        .class("flex w-full min-w-0 flex-col gap-1")
-        .attr("aria-label", group.label())
-        .children(itemsOf({ html, items: group.items, link })),
-    );
+  Stack(html.div.key(group.key), { gap: "none" }).children(
+    SidebarGroupLabel(html.div).children(group.label()),
+    SidebarGroup(html.ul)
+      .attr("aria-label", group.label())
+      .children(
+        pipe(
+          group.items,
+          Arr.map((item) => html.li.key(item.key).children(link(item))),
+        ),
+      ),
+  );
 
 /** @hime5 portal.sidebar-nav.groups */
 const GROUPS: readonly NavGroup[] = [TOP_GROUP, ...NAV_GROUPS];
 
-const groupsOf = ({
+const navOf = ({
   html,
   link,
 }: Readonly<{
   html: Html.H<ShellMessageValue>;
   link: (item: NavItem) => View.Content<ShellMessageValue>;
-}>): readonly HtmlElement<ShellMessageValue, "div">[] =>
-  pipe(
-    GROUPS,
-    Arr.map((group) => Group({ html, group, link })),
+}>): HtmlElement<ShellMessageValue, "nav"> =>
+  html.nav.attr("aria-label", SITE_NAME).children(
+    pipe(
+      GROUPS,
+      Arr.map((group) => Group({ html, group, link })),
+    ),
   );
 
 /** @stability experimental */
@@ -145,11 +126,7 @@ export const SidebarNav = ({
 }: Readonly<{ html: Html.H<ShellMessageValue>; state: NavState }>): HtmlElement<
   ShellMessageValue,
   "nav"
-> =>
-  html.nav
-    .class("flex min-h-0 flex-1 flex-col overflow-auto")
-    .attr("aria-label", SITE_NAME)
-    .children(groupsOf({ html, link: (item) => TippedLink({ html, item, state }) }));
+> => navOf({ html, link: (item) => TippedLink({ html, item, state }) });
 
 /** @stability experimental */
 export const SheetNav = ({
@@ -158,8 +135,4 @@ export const SheetNav = ({
 }: Readonly<{ html: Html.H<ShellMessageValue>; route: AppRouteValue }>): HtmlElement<
   ShellMessageValue,
   "nav"
-> =>
-  html.nav
-    .class("flex min-h-0 flex-1 flex-col overflow-auto")
-    .attr("aria-label", SITE_NAME)
-    .children(groupsOf({ html, link: (item) => NavLink({ html, item, route }) }));
+> => navOf({ html, link: (item) => NavLink({ html, item, route }) });

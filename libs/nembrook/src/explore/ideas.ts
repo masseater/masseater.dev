@@ -1,5 +1,5 @@
-import { Icon } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Icon } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import { Trash2, User } from "lucide";
 
@@ -36,7 +36,7 @@ export const DropIdea = ({
     .class("btn ico")
     .attrs({ type: "button", "aria-label": COPY.drop })
     .on("click", ExplorePageMessage.ClickedDropIdea({ id }))
-    .children(Icon({ html, node: Trash2 }));
+    .children(Icon(html, { node: Trash2 }));
 
 /** @stability experimental */
 export const IdeaForm = ({
@@ -74,7 +74,7 @@ const Note = ({ html, requests }: Notes, idea: Idea): HtmlElement<ExploreMessage
     onSome: (request) => Asked({ html, request }),
   });
   const acts = html.span.class("acts").children(state, DropIdea({ html, id: idea.id }));
-  return html.li.key(idea.id).children(html.span(Icon({ html, node: User }), idea.text), acts);
+  return html.li.key(idea.id).children(html.span(Icon(html, { node: User }), idea.text), acts);
 };
 
 /** @stability experimental */

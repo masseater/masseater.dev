@@ -2,6 +2,7 @@ import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 
 import { contrastOf } from "./color.ts";
 import type { OklchColor } from "./color.ts";
+import { PAIRED_TOKENS } from "./define-theme.ts";
 import type { Mode, SemanticPalette, Theme, TonePair } from "./define-theme.ts";
 
 /**
@@ -13,29 +14,13 @@ export const MINIMUM = { text: 4.5, boundary: 3 } as const;
 /** @hime5 plover.theme.ratio-digits */
 const DIGITS = 2;
 
-/**
- * @hime5 plover.theme.contrast-pair
- * @internal
- */
+/** @hime5 plover.theme.contrast-pair */
 interface Pair {
   readonly name: string;
   readonly front: OklchColor;
   readonly back: OklchColor;
   readonly minimum: number;
 }
-
-/** @hime5 plover.theme.paired-tokens */
-const PAIRED = [
-  "card",
-  "popover",
-  "primary",
-  "secondary",
-  "muted",
-  "accent",
-  "destructive",
-  "warning",
-  "success",
-] as const;
 
 const tonePairs = (name: string, tone: TonePair, page: SemanticPalette): readonly Pair[] => [
   { name: `${name} text`, front: tone.foreground, back: tone.surface, minimum: MINIMUM.text },
@@ -86,7 +71,7 @@ const palettePairs = (palette: SemanticPalette): readonly Pair[] => [
     minimum: MINIMUM.boundary,
   },
   ...pipe(
-    PAIRED,
+    PAIRED_TOKENS,
     Arr.flatMap((token) => tonePairs(token, palette[token], palette)),
   ),
 ];

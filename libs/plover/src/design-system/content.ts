@@ -1,8 +1,9 @@
-import { flagged, styled } from "./attributed.ts";
+import { flagged, styled, trait } from "./attributed.ts";
 import type { Attributed, Size, Space } from "./attributed.ts";
 
 /**
  * @hime5 plover.design-system.breakpoint
+ * @hime5-distinct viewport widths at which a part shows or hides follow the media queries of kit.css, not the size scale of the theme
  * @stability experimental
  */
 export type Breakpoint = "sm" | "md" | "lg";
@@ -32,26 +33,27 @@ export const List = <Out>(
 export const Sticky = <Out>(
   element: Attributed<Out>,
   options: Readonly<{ offset?: Space }> = {},
-): Out => element.attrs({ "data-sticky": options.offset ?? "md" });
+): Out => trait(element, { "data-sticky": options.offset ?? "md" });
 
 /** @stability experimental */
 export const Visible = <Out>(
   element: Attributed<Out>,
   options: Readonly<{ from?: Breakpoint; until?: Breakpoint }>,
-): Out => element.attrs({ "data-visible-from": options.from, "data-visible-until": options.until });
+): Out =>
+  trait(element, { "data-visible-from": options.from, "data-visible-until": options.until });
 
 /** @stability experimental */
 export const Float = <Out>(
   element: Attributed<Out>,
   options: Readonly<{ width?: Size }> = {},
-): Out => element.attrs({ "data-float": options.width ?? "md" });
+): Out => trait(element, { "data-float": options.width ?? "md" });
 
 /** @stability experimental */
 export const Scroller = <Out>(
   element: Attributed<Out>,
   options: Readonly<{ height?: Size; maxHeight?: Size }>,
 ): Out =>
-  element.attrs({
+  trait(element, {
     "data-scroller": "",
     "data-height": options.height,
     "data-max-height": options.maxHeight,

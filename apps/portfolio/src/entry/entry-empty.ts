@@ -1,12 +1,9 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { EmptyState } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/messages.ts";
 
 /** @stability experimental */
-export const EntryEmpty = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "p"> =>
-  html.p
-    .class(
-      "glass-surface text-foreground/70 font-display px-6 py-16 text-center text-sm tracking-widest",
-    )
-    .children(messages.text("empty"));
+export const EntryEmpty = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
+  EmptyState(html, { title: messages.text("empty") });

@@ -3,6 +3,7 @@ import type { Html } from "effect/ui/html";
 import type { IconNode } from "lucide";
 
 import { flagged } from "./attributed.ts";
+import type { Size } from "./attributed.ts";
 import type { SvgIconElement } from "./element.ts";
 
 /** @hime5 plover.design-system.icon-size */
@@ -30,11 +31,14 @@ const attributesOf = (
   );
 
 /** @stability experimental */
+export type IconSize = Extract<Size, "sm" | "md" | "lg">;
+
+/** @stability experimental */
 export const Icon = <Msg>(
   html: Html.H<Msg>,
   options: Readonly<{
     node: IconNode;
-    size?: "sm" | "md" | "lg" | undefined;
+    size?: IconSize | undefined;
     directional?: boolean | undefined;
   }>,
 ): SvgIconElement<Msg> => {

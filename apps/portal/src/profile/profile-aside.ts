@@ -1,5 +1,15 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
+import {
+  Link,
+  SidebarGroup,
+  SidebarItem,
+  Sticky,
+  Stack,
+  Surface,
+  Text,
+} from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Predicate, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -11,12 +21,11 @@ import type { ProfileSearchValue, ProfileSectionValue } from "#/watashi/index.ts
 import { ProfileLink } from "./profile-link.ts";
 import type { ProfileMessageValue } from "./profile-message.ts";
 
-/** @hime5 portal.profile-aside.scope-pill */
-const SCOPE_PILL =
-  "hover:bg-accent aria-[current=page]:bg-accent aria-[current=page]:font-bold block rounded-md px-3 py-1.5 text-sm";
-
-/** @hime5 portal.profile-aside.nav-title */
-const NAV_TITLE = "text-muted-foreground px-3 text-xs font-bold";
+const navTitle = (
+  html: Html.H<ProfileMessageValue>,
+  title: LocalizedText,
+): HtmlElement<ProfileMessageValue, "p"> =>
+  Text(html.p, { size: "xs", quiet: true, bold: true }).children(title);
 
 const ScopeItem = ({
   html,
@@ -29,9 +38,7 @@ const ScopeItem = ({
   search: ProfileSearchValue;
   current: boolean;
 }>): HtmlElement<ProfileMessageValue, "li"> =>
-  html.li
-    .key(label)
-    .children(ProfileLink({ html, search, current, style: SCOPE_PILL }).children(label));
+  html.li.key(label).children(SidebarItem(ProfileLink({ html, search, current })).children(label));
 
 const scopeItems = ({
   html,
@@ -69,13 +76,10 @@ const ScopeNav = ({
     search: { lang: search.lang },
     current: Predicate.isUndefined(search.scope),
   });
-  const items = html.ul
-    .class("flex flex-col gap-0.5")
-    .children(all, ...scopeItems({ html, scopes, search }));
-  return html.nav
-    .class("flex flex-col gap-1")
+  const items = SidebarGroup(html.ul).children(all, ...scopeItems({ html, scopes, search }));
+  return Stack(html.nav, { gap: "xs" })
     .attr("aria-label", messages.text("profileAsideScope"))
-    .children(html.p.class(NAV_TITLE).children(messages.text("profileAsideScope")), items);
+    .children(navTitle(html, messages.text("profileAsideScope")), items);
 };
 
 const TocNav = ({
@@ -88,17 +92,14 @@ const TocNav = ({
   const links = pipe(
     sections,
     Arr.map((section) =>
-      html.a
-        .key(section.title)
-        .class("hover:bg-accent rounded-md px-3 py-1 text-sm")
-        .attr("href", `#${sectionId(section.title)}`)
-        .children(verbatim(section.title)),
+      SidebarItem(Link(html, { href: `#${sectionId(section.title)}` }).key(section.title)).children(
+        verbatim(section.title),
+      ),
     ),
   );
-  return html.nav
-    .class("flex flex-col gap-1")
+  return Stack(html.nav, { gap: "xs" })
     .attr("aria-label", messages.text("profileAsideToc"))
-    .children(html.p.class(NAV_TITLE).children(messages.text("profileAsideToc")), ...links);
+    .children(navTitle(html, messages.text("profileAsideToc")), ...links);
 };
 
 /** @stability experimental */
@@ -116,11 +117,9 @@ export const ProfileAside = ({
   search: ProfileSearchValue;
 }>): HtmlElement<ProfileMessageValue, "aside"> => {
   const built = messages.text("builtAt", { time: verbatim(jstMinute(builtAt)) });
-  return html.aside
-    .class("bg-card flex flex-col gap-5 rounded-xl border p-4 lg:sticky lg:top-20")
-    .children(
-      ScopeNav({ html, scopes, search }),
-      TocNav({ html, sections }),
-      html.p.class("text-muted-foreground text-xs tabular-nums").children(built),
-    );
+  return Stack(Sticky(Surface(html.aside, { padding: "md" })), { gap: "lg" }).children(
+    ScopeNav({ html, scopes, search }),
+    TocNav({ html, sections }),
+    Text(html.p, { size: "xs", quiet: true, numeric: true }).children(built),
+  );
 };

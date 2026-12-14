@@ -1,5 +1,5 @@
-import { Icon } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Icon } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import { ExternalLink } from "lucide";
 
@@ -32,7 +32,7 @@ export interface Table extends Listing {
 }
 
 const Title = (html: Markup, song: Song): HtmlElement<SongsMessage, "th"> => {
-  const icon = Icon({ html, node: ExternalLink });
+  const icon = Icon(html, { node: ExternalLink });
   const link = html.a
     .attrs({ href: sourceUrl(song), target: "_blank", rel: "noopener" })
     .children(song.title, icon);

@@ -1,4 +1,4 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 
 import type { Songbook } from "#/explore-songs/index.ts";
 import { ExplorePageMessage, PAGE } from "#/explore/messages.ts";
