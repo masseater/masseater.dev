@@ -42,7 +42,6 @@
     "@effect/opentelemetry": "catalog:",
     "@effect/platform-node": "catalog:",
     "@effect/sql-d1": "catalog:stack",
-    "@effect/sql-sqlite-node": "catalog:",
     "@jridgewell/trace-mapping": "catalog:",
     "@opentelemetry/api": "catalog:",
     "@opentelemetry/browser-instrumentation": "catalog:",

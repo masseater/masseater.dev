@@ -3089,9 +3089,6 @@ importers:
       '@effect/sql-d1':
         specifier: catalog:stack
         version: 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))
-      '@effect/sql-sqlite-node':
-        specifier: 'catalog:'
-        version: 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))
       '@jridgewell/trace-mapping':
         specifier: 'catalog:'
         version: 0.3.31
@@ -3590,9 +3587,6 @@ importers:
 
   tools/lap:
     dependencies:
-      '@effect/sql-sqlite-node':
-        specifier: 'catalog:'
-        version: 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))
       '@r_masseater/node-repo':
         specifier: 'catalog:'
         version: 0.10.0(31acfb1181169a621d2a8d69bb9afded)
