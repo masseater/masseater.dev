@@ -4,7 +4,7 @@ import type { View } from "effect/ui";
 import { Html, HtmlHead } from "effect/ui/html";
 import { Toaster } from "effect/ui/kit";
 
-import { AppFrame } from "#/design-system/app-frame.ts";
+import { AppFrame } from "#/design-system/index.ts";
 import { isMultilingual, currentLocale, directionOf } from "#/i18n/index.ts";
 import type { Localization, ShownLocale } from "#/i18n/index.ts";
 import type {

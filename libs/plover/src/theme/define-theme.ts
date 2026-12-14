@@ -1,7 +1,5 @@
 import { Option, pipe } from "effect";
 
-import type { Space } from "#/design-system/index.ts";
-
 import { cssOf } from "./color.ts";
 import type { OklchColor } from "./color.ts";
 
@@ -85,8 +83,12 @@ export type Modes<Scheme extends ColorScheme, Value> = Scheme extends "light"
 /** @stability experimental */
 export type Mode = Exclude<ColorScheme, "light dark">;
 
-/** @stability experimental */
-export type Radius = Extract<Space, "none" | "sm" | "md" | "lg">;
+/**
+ * @hime5 plover.theme.radius
+ * @hime5-distinct corner radii of the theme follow their own scale, which has no extra small or extra large step
+ * @stability experimental
+ */
+export type Radius = "none" | "sm" | "md" | "lg";
 
 /**
  * @hime5 plover.theme.density

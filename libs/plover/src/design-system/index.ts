@@ -60,6 +60,8 @@ export {
 } from "./kit.ts";
 /** @stability experimental */
 export type { Align, Attributed, Edge, Justify, Placement, Size, Space } from "./attributed.ts";
+/** @internal */
+export { AppFrame } from "./app-frame.ts";
 /** @stability experimental */
 export type { HtmlElement, SvgIconElement, VoidHtmlElement } from "./element.ts";
 /** @stability experimental */

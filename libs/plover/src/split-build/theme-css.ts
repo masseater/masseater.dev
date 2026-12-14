@@ -1,6 +1,6 @@
 import { Array as Arr, Option, Predicate, Record as Rec, pipe } from "effect";
 
-import { SIZES } from "#/design-system/attributed.ts";
+import type { Size } from "#/design-system/index.ts";
 import { PAIRED_TOKENS, cssOf, hexOf } from "#/theme/index.ts";
 import type {
   Density,
@@ -28,6 +28,8 @@ const WEIGHTS: Readonly<Record<HeadingWeight, string>> = {
   regular: "400",
   bold: "700",
 };
+
+const SIZES: readonly Size[] = ["xs", "sm", "md", "lg", "xl"];
 
 /** @hime5 plover.theme-css.spacing */
 const SPACING: Readonly<Record<Density, readonly string[]>> = {

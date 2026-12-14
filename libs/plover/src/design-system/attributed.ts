@@ -30,9 +30,6 @@ export type Align = Exclude<Placement, "between">;
 export type Justify = Exclude<Placement, "stretch" | "baseline">;
 
 /** @internal */
-export const SIZES: readonly Size[] = ["xs", "sm", "md", "lg", "xl"];
-
-/** @internal */
 export const trait = <Out>(
   element: Attributed<Out>,
   attributes: Readonly<Record<string, string | undefined>>,
