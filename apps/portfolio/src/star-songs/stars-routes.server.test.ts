@@ -1,18 +1,203 @@
-import { Array as Arr, Effect, String as Str, pipe } from "effect";
+import type { D1Database } from "@cloudflare/workers-types";
+import { makeD1 } from "@masseater.dev/d1-test";
+import {
+  Array as Arr,
+  Effect,
+  String as Str,
+  pipe,
+  MutableRef,
+  Option,
+  Record as Rec,
+  Schema,
+} from "effect";
+import { HttpRouter } from "effect/http";
 import { beforeEach, expect, test } from "vite-plus/test";
 
-import {
-  MISSING_ARTICLE,
-  changeSalt,
-  flood,
-  forgetReturnedRows,
-  fromIp,
-  jsonOf,
-  limitedKeys,
-  resetSite,
-  returnedRows,
-  storedVisitors,
-} from "./stars.test.support.ts";
+import type { StarBindings } from "./star-site.server.ts";
+import { starsContext, starsRoutes } from "./stars-routes.server.ts";
+
+/** @hime5 portfolio.stars-routes.server.test.missing-article */
+const MISSING_ARTICLE = "/blogs/missing";
+
+/** @hime5 portfolio.stars-routes.server.test.first-salt */
+const FIRST_SALT = "first-salt";
+
+/** @hime5 portfolio.stars-routes.server.test.salt */
+const salt = MutableRef.make(FIRST_SALT);
+
+const changeSalt = (next: string): Effect.Effect<void> =>
+  Effect.sync(() => {
+    MutableRef.set(salt, next);
+  });
+
+/** @hime5 portfolio.stars-routes.server.test.flooded */
+const flooded = MutableRef.make(false);
+
+/** @hime5 portfolio.stars-routes.server.test.flood */
+const flood = Effect.sync(() => {
+  MutableRef.set(flooded, true);
+});
+
+/** @hime5 portfolio.stars-routes.server.test.returned */
+const returned = MutableRef.make<readonly number[]>([]);
+
+/** @hime5 portfolio.stars-routes.server.test.forget-returned-rows */
+const forgetReturnedRows = Effect.sync(() => {
+  MutableRef.set(returned, []);
+});
+
+/** @hime5 portfolio.stars-routes.server.test.test-d1 */
+const testD1 = makeD1({
+  migrations: new URL("../../drizzle/", import.meta.url).href,
+  tables: ["star"],
+});
+
+const { database, resetDatabase } = testD1;
+
+const memberOf = (members: Readonly<Record<string, unknown>>, key: string | symbol): unknown =>
+  Option.getOrUndefined(Rec.get(members, String(key)));
+
+const tallied = (length: number): void => {
+  MutableRef.update(returned, Arr.append(length));
+};
+
+const counting = (statement: Readonly<D1PreparedStatement>): D1PreparedStatement =>
+  new Proxy(statement, {
+    get: (target, key) =>
+      memberOf(
+        {
+          bind: (...values: readonly unknown[]) => counting(target.bind(...values)),
+          all: () =>
+            Effect.runPromise(
+              Effect.promise(() => target.all()).pipe(
+                Effect.tap(({ results }) =>
+                  Effect.sync(() => {
+                    tallied(results.length);
+                  }),
+                ),
+              ),
+            ),
+          raw: () =>
+            Effect.runPromise(
+              Effect.promise(() => target.raw()).pipe(
+                Effect.tap((rows) =>
+                  Effect.sync(() => {
+                    tallied(rows.length);
+                  }),
+                ),
+              ),
+            ),
+          first: () => target.first(),
+          run: () => target.run(),
+        },
+        key,
+      ),
+  });
+
+const countingRows = (binding: Readonly<D1Database>): D1Database =>
+  new Proxy(binding, {
+    get: (target, key) =>
+      memberOf(
+        {
+          prepare: (sql: string) => counting(target.prepare(sql)),
+          exec: (sql: string) => target.exec(sql),
+        },
+        key,
+      ),
+  });
+
+/** @hime5 portfolio.stars-routes.server.test.limited */
+const limited = MutableRef.make<readonly string[]>([]);
+
+/** @hime5 portfolio.stars-routes.server.test.limiter */
+const limiter = {
+  limit: ({ key }: Readonly<{ key: string }>): Promise<{ success: boolean }> => {
+    MutableRef.update(limited, Arr.append(key));
+    return Promise.resolve({ success: !MutableRef.get(flooded) });
+  },
+};
+
+/** @hime5 portfolio.stars-routes.server.test.not-found */
+const NOT_FOUND = 404;
+
+const missing = (): Response => new Response("", { status: NOT_FOUND });
+
+const page = (): Response => new Response("", { headers: { "Content-Type": "text/html" } });
+
+const assetFor = (request: Request): Response => {
+  const { pathname } = new URL(request.url);
+  if (pathname === MISSING_ARTICLE) {
+    return missing();
+  }
+  return page();
+};
+
+/** @hime5 portfolio.stars-routes.server.test.assets */
+const assets = {
+  fetch: (input: Request | string, init?: Readonly<{ method: string }>): Promise<Response> => {
+    const request = new Request(input, init);
+    return Promise.resolve(assetFor(request));
+  },
+};
+
+/** @hime5 portfolio.stars-routes.server.test.bindings */
+const bindings: Effect.Effect<StarBindings> = database.pipe(
+  Effect.map((stars) => ({
+    STARS: countingRows(stars),
+    STARS_LIMITER: limiter,
+    ASSETS: assets,
+    VISITOR_SALT: MutableRef.get(salt),
+  })),
+);
+
+const { handler } = HttpRouter.toWebHandler(starsRoutes, { disableLogger: true });
+
+/** @hime5 portfolio.stars-routes.server.test.origin */
+const ORIGIN = "https://masseater.dev";
+
+const fromIp = (path: string, method: string, ip: string): Effect.Effect<Response> =>
+  bindings.pipe(
+    Effect.flatMap(starsContext),
+    Effect.flatMap((context) =>
+      Effect.promise(() =>
+        handler(
+          new Request(`${ORIGIN}${path}`, { method, headers: { "cf-connecting-ip": ip } }),
+          context,
+        ),
+      ),
+    ),
+    Effect.scoped,
+  );
+
+const jsonOf = (response: Response): Effect.Effect<unknown> =>
+  Effect.promise(() => response.json());
+
+/** @hime5 portfolio.stars-routes.server.test.limited-keys */
+const limitedKeys = Effect.sync(() => MutableRef.get(limited));
+
+/** @hime5 portfolio.stars-routes.server.test.reset-site */
+const resetSite = Effect.sync(() => {
+  MutableRef.set(salt, FIRST_SALT);
+  MutableRef.set(flooded, false);
+  MutableRef.set(limited, []);
+  MutableRef.set(returned, []);
+}).pipe(Effect.andThen(resetDatabase));
+
+/** @hime5 portfolio.stars-routes.server.test.returned-rows */
+const returnedRows = Effect.sync(() => MutableRef.get(returned));
+
+/** @hime5 portfolio.stars-routes.server.test.stored-stars */
+const StoredStars = Schema.Array(Schema.Struct({ visitor: Schema.String }));
+
+const decodeStoredStars = Schema.decodeUnknownEffect(StoredStars);
+
+/** @hime5 portfolio.stars-routes.server.test.stored-visitors */
+const storedVisitors = database.pipe(
+  Effect.flatMap((stars) => Effect.promise(() => stars.prepare("SELECT visitor FROM star").all())),
+  Effect.flatMap(({ results }) => decodeStoredStars(results)),
+  Effect.map(Arr.map(({ visitor }) => visitor)),
+  Effect.orDie,
+);
 
 /** @hime5 portfolio.stars-routes.server.test.article */
 const ARTICLE = "/api/stars/blogs/hello";
@@ -37,9 +222,6 @@ const OTHER_NETWORK_IPV6 = "2001:db8:12:35::1";
 
 /** @hime5 portfolio.stars-routes.server.test.ipv6-network */
 const IPV6_NETWORK = "2001:db8:12:34";
-
-/** @hime5 portfolio.stars-routes.server.test.not-found */
-const NOT_FOUND = 404;
 
 /** @hime5 portfolio.stars-routes.server.test.too-many */
 const TOO_MANY = 429;

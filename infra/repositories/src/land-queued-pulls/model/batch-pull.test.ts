@@ -3,7 +3,26 @@ import { expect, test } from "vite-plus/test";
 
 import { BATCH_TIMEOUT, bodyOf, intact, membersIn, titleOf, verdictOf } from "./batch-pull.ts";
 import type { Batch } from "./batch-pull.ts";
-import { pull } from "./pull-request.test.support.ts";
+import type { PullRequest } from "./pull-request.ts";
+
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.main */
+const MAIN = "main";
+
+const pull = (number: number): PullRequest => ({
+  number,
+  title: `change ${String(number)}`,
+  draft: false,
+  branch: `branch-${String(number)}`,
+  head: `head-${String(number)}`,
+  base: MAIN,
+  createdAt: `2026-11-27T00:00:0${String(number)}Z`,
+  state: "CLEAN",
+  bot: false,
+  autoMerge: false,
+  nodeId: `node-${String(number)}`,
+  commits: [`head-${String(number)}`],
+  checks: [],
+});
 
 /** @hime5 repositories.land-queued-pulls.batch-pull.test.first-pull-number */
 const FIRST = 1;

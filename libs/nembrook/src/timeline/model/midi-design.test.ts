@@ -1,8 +1,30 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { FIRST, SECOND } from "#/project/index.test.support.ts";
+import type { Block } from "#/project/index.ts";
 
 import { midiDesign, midiKey } from "./midi-design.ts";
+
+/** @hime5 nembrook.midi-design.test.first */
+const FIRST: Block = {
+  id: "a",
+  layer: 0,
+  song: "first",
+  srcBar: 8,
+  bars: 4,
+  at: 0,
+  shift: 0,
+};
+
+/** @hime5 nembrook.midi-design.test.second */
+const SECOND: Block = {
+  id: "b",
+  layer: 0,
+  song: "raised",
+  srcBar: 8,
+  bars: 4,
+  at: 4,
+  shift: -3,
+};
 
 /** @hime5 nembrook.midi-design.test.bpm */
 const BPM = 150;

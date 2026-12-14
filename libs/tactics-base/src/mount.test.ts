@@ -1,12 +1,129 @@
 import { describe, expect, it } from "@effect/vitest";
-import { Effect } from "effect";
+import { Effect, Function as Fn } from "effect";
 import type { Scope } from "effect";
 import { page, userEvent } from "vite-plus/test/browser";
 
-import { briefOf, createWatch, liveBriefOf } from "./brief.test.support.ts";
-import type { Watch } from "./brief.test.support.ts";
-import { countVisits, mount } from "./mount.test.support.ts";
-import type { Visits } from "./mount.test.support.ts";
+import type { Brief } from "./brief.ts";
+import { mountBase } from "./index.ts";
+
+import styles from "#/styles.css?inline";
+
+/** @hime5 tactics-base.mount.test.units */
+const UNITS = 23;
+
+/** @hime5 tactics-base.mount.test.site */
+const SITE = "https://base.test";
+
+const briefOf = (hour: number): Brief => ({
+  lead: { name: "lead", description: "the owner of the base" },
+  units: Array.from({ length: UNITS }, (_unused, index) => ({
+    name: `unit ${index}`,
+    kind: "site",
+    description: `the project number ${index}`,
+    href: `${SITE}/projects#${index}`,
+  })),
+  facilities: [
+    { kind: "hangar", name: "Projects", description: "things made", href: `${SITE}/projects` },
+    { kind: "comms", name: "Slog", description: "writing", href: `${SITE}/slog` },
+    { kind: "radar", name: "Sloppedia", description: "an encyclopedia", href: `${SITE}/sloppedia` },
+    { kind: "paint", name: "Nikogori", description: "pictures", href: `${SITE}/nikogori` },
+    { kind: "stage", name: "AI Produced", description: "songs", href: `${SITE}/ai-produced` },
+    { kind: "site", name: "Blogs", description: "essays", href: `${SITE}/blogs` },
+  ],
+  clock: { hour, now: () => hour },
+  motion: "reduced",
+  report: Fn.constVoid,
+});
+
+/** @hime5 tactics-base.mount.test.watch */
+type Watch = Readonly<{ now: () => number; wind: (millis: number) => Effect.Effect<void> }>;
+
+/** @hime5 tactics-base.mount.test.frame */
+const frame = Effect.callback<number>((resume) => {
+  requestAnimationFrame((stamp) => {
+    resume(Effect.succeed(stamp));
+  });
+});
+
+const createWatch = (): Watch => {
+  let at = performance.now();
+  return {
+    now: () => at,
+    wind: (millis) =>
+      Effect.gen(function* wind() {
+        at += millis;
+        yield* frame;
+        yield* frame;
+      }),
+  };
+};
+
+const liveBriefOf = (hour: number, watch: Watch): Brief => ({
+  ...briefOf(hour),
+  clock: { hour, now: watch.now },
+  motion: "full",
+});
+
+/** @hime5 tactics-base.mount.test.visits */
+type Visits = Readonly<{ count: () => number }>;
+
+/** @hime5 tactics-base.mount.test.none */
+const NONE = 0;
+
+/** @hime5 tactics-base.mount.test.link */
+const LINK = "a[href], a[href] *";
+
+/** @hime5 tactics-base.mount.test.one */
+const ONE = 1;
+
+/** @hime5 tactics-base.mount.test.count-visits */
+const countVisits: Effect.Effect<Visits, never, Scope.Scope> = Effect.gen(function* count() {
+  let visits = NONE;
+  const note = (event: MouseEvent): void => {
+    if (!event.defaultPrevented && event.target instanceof Element && event.target.matches(LINK)) {
+      visits += ONE;
+      event.preventDefault();
+    }
+  };
+  yield* Effect.acquireRelease(
+    Effect.sync(() => {
+      document.addEventListener("click", note);
+    }),
+    () =>
+      Effect.sync(() => {
+        document.removeEventListener("click", note);
+      }),
+  );
+  return { count: () => visits };
+});
+
+/** @hime5 tactics-base.mount.test.stand */
+type Stand = Readonly<{ width: number; height: number; brief: Brief }>;
+
+/** @hime5 tactics-base.mount.test.mounted */
+type Mounted = Readonly<{ style: HTMLStyleElement; host: HTMLElement; dispose: () => void }>;
+
+const attach = ({ width, height, brief }: Stand): Effect.Effect<Mounted> =>
+  Effect.sync(() => {
+    const style = document.createElement("style");
+    style.textContent = styles;
+    document.head.append(style);
+    const host = document.createElement("main");
+    host.style.width = `${width}px`;
+    host.style.height = `${height}px`;
+    document.body.style.margin = "0";
+    document.body.append(host);
+    return { style, host, dispose: mountBase(host)(brief) };
+  });
+
+const mount = (stand: Stand): Effect.Effect<Mounted, never, Scope.Scope> =>
+  Effect.acquireRelease(attach(stand), ({ style, host, dispose }) =>
+    Effect.sync(() => {
+      dispose();
+      host.remove();
+      style.remove();
+    }),
+  );
 
 /** @hime5 tactics-base.mount.test.noon */
 const NOON = 12;
@@ -67,9 +184,6 @@ const WIDE = { width: 960, height: 600 } as const;
 
 /** @hime5 tactics-base.mount.test.tall */
 const TALL = { width: 390, height: 700 } as const;
-
-/** @hime5 tactics-base.mount.test.site */
-const SITE = "https://base.test";
 
 /** @hime5 tactics-base.mount.test.card */
 type Card = Readonly<{ name: string; action: string; to: string; href: string }>;

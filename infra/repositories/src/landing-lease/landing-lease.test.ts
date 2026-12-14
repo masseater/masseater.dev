@@ -2,8 +2,6 @@ import { Deferred, Duration, Effect, Fiber, Option } from "effect";
 import { TestClock } from "effect/testing";
 import { expect, test } from "vite-plus/test";
 
-import { memoryStore } from "#/api/index.test.support.ts";
-
 import { LEASE, whileLeased } from "./landing-lease.ts";
 
 /** @hime5 repositories.landing-lease.test.repository */
@@ -27,10 +25,12 @@ type Gate = Readonly<{ started: Deferred.Deferred<boolean>; finish: Deferred.Def
 const heldUntilOpened = ({ started, finish }: Gate): Effect.Effect<string> =>
   Deferred.succeed(started, true).pipe(Effect.andThen(Deferred.await(finish)), Effect.as(DONE));
 
-test("a second landing of the same repository is skipped while the first one holds the lease", () =>
+test("a second landing of the same repository is skipped while the first one holds the lease", ({
+  appStore,
+}) =>
   check(
     Effect.gen(function* overlapping() {
-      const leasing = { env: memoryStore().env, repositoryId: REPOSITORY };
+      const leasing = { env: appStore().env, repositoryId: REPOSITORY };
       const gate = {
         started: yield* Deferred.make<boolean>(),
         finish: yield* Deferred.make<boolean>(),
@@ -46,10 +46,10 @@ test("a second landing of the same repository is skipped while the first one hol
     }),
   ));
 
-test("a finished landing hands the lease to the next one", () =>
+test("a finished landing hands the lease to the next one", ({ appStore }) =>
   check(
     Effect.gen(function* sequential() {
-      const { env } = memoryStore();
+      const { env } = appStore();
       const leasing = { env, repositoryId: REPOSITORY };
       yield* whileLeased(leasing, Effect.void);
       const next = yield* whileLeased(leasing, Effect.succeed(DONE));
@@ -58,10 +58,10 @@ test("a finished landing hands the lease to the next one", () =>
     }),
   ));
 
-test("a lease left by a landing that never released it expires", () =>
+test("a lease left by a landing that never released it expires", ({ appStore }) =>
   check(
     Effect.gen(function* abandoned() {
-      const { env } = memoryStore({
+      const { env } = appStore({
         [`queue_lease:${REPOSITORY}`]: `{"until":${String(LEASE)},"holder":${String(HOLDER)}}`,
       });
       const leasing = { env, repositoryId: REPOSITORY };

@@ -1,8 +1,14 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { library } from "#/song/index.test.support.ts";
+import { libraryOf } from "#/song/index.ts";
 
 import { ideaOf } from "./idea.ts";
+
+/** @hime5 nembrook.idea.test.tunes */
+const tunes = [tune({ key: "first", root: 0 }), tune({ key: "raised", root: 3 })];
+
+/** @hime5 nembrook.idea.test.library */
+const library = libraryOf({ songs: tunes, hot: {} });
 
 /** @hime5 nembrook.idea.test.text */
 const TEXT = "first の上に raised を重ねる";

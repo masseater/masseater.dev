@@ -4,7 +4,7 @@ import { HttpClient, HttpClientResponse } from "effect/http";
 import { AtomRegistry } from "effect/reactivity";
 
 import { ApiOrigin } from "#/api/index.ts";
-import type { Input } from "#/interview/index.test.support.ts";
+import type { Input } from "#/interview/atoms.ts";
 import { entriesAtom, heardAtom } from "#/interview/index.ts";
 import type { Entry } from "#/interview/index.ts";
 import { read, write } from "#/registry.ts";

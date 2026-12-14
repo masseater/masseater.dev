@@ -1,9 +1,37 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { FIRST, SECOND } from "#/project/index.test.support.ts";
-import { library } from "#/song/index.test.support.ts";
+import type { Block } from "#/project/index.ts";
+import { libraryOf } from "#/song/index.ts";
 
 import { joinClips, renderedClips, stackClips, timelineClips } from "./clips.ts";
+
+/** @hime5 nembrook.clips.test.first */
+const FIRST: Block = {
+  id: "a",
+  layer: 0,
+  song: "first",
+  srcBar: 8,
+  bars: 4,
+  at: 0,
+  shift: 0,
+};
+
+/** @hime5 nembrook.clips.test.second */
+const SECOND: Block = {
+  id: "b",
+  layer: 0,
+  song: "raised",
+  srcBar: 8,
+  bars: 4,
+  at: 4,
+  shift: -3,
+};
+
+/** @hime5 nembrook.clips.test.tunes */
+const tunes = [tune({ key: "first", root: 0 }), tune({ key: "raised", root: 3 })];
+
+/** @hime5 nembrook.clips.test.library */
+const library = libraryOf({ songs: tunes, hot: {} });
 
 const find = library.lookup;
 

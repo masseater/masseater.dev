@@ -1,10 +1,84 @@
 import { expect, it } from "@effect/vitest";
-import { Array as Arr, Effect, MutableRef, pipe } from "effect";
+import type { McpServer } from "@modelcontextprotocol/server";
+import { createMcpHandler } from "@modelcontextprotocol/server";
+import { Array as Arr, Effect, MutableRef, pipe, Schema, String as Str, Option } from "effect";
 
 import { registerBrokerTools } from "#/broker-credentials/index.ts";
 import type { BrokerBindings } from "#/broker-credentials/index.ts";
 
-import { callTool } from "./tools.test.support.ts";
+import { serverOf } from "./tools.ts";
+
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
+
+/** @hime5 sundries.tools.github-token.test.data-prefix */
+const DATA_PREFIX = "data: ";
+
+const dataLineOf = (line: string): Option.Option<string> => {
+  if (!Str.startsWith(DATA_PREFIX)(line) || line.length === DATA_PREFIX.length) {
+    return Option.none();
+  }
+  return Option.some(Str.slice(DATA_PREFIX.length)(line));
+};
+
+/** @hime5 sundries.tools.github-token.test.text-content */
+const TextContent = Schema.Struct({ type: Schema.String, text: Schema.String });
+
+/** @hime5 sundries.tools.github-token.test.call-result */
+const CallResult = Schema.Struct({
+  content: Schema.Array(TextContent),
+  isError: Schema.optionalKey(Schema.Boolean),
+});
+
+/** @hime5 sundries.tools.github-token.test.tool-result */
+const ToolResult = Schema.fromJsonString(Schema.Struct({ result: CallResult }));
+
+const decodeToolResult = Schema.decodeEffect(ToolResult);
+
+const callTool = ({
+  register,
+  name,
+  arguments: input,
+}: Readonly<{
+  register: (server: McpServer) => McpServer;
+  name: string;
+  arguments: unknown;
+}>): Effect.Effect<Readonly<{ isError: boolean; text: string }>> =>
+  Effect.gen(function* callRegisteredTool() {
+    const body = yield* encodeJson({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "tools/call",
+      params: { name, arguments: input },
+    });
+    const response = yield* Effect.promise(() =>
+      createMcpHandler(() => register(serverOf())).fetch(
+        new Request("https://sundries.masseater.dev/mcp", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            accept: "application/json, text/event-stream",
+          },
+          body,
+        }),
+      ),
+    );
+    const text = yield* Effect.promise(() => response.text());
+    const json = pipe(
+      text,
+      Str.split("\n"),
+      Arr.findFirst(dataLineOf),
+      Option.getOrElse(() => text),
+    );
+    const { result } = yield* decodeToolResult(json);
+    return {
+      isError: result.isError ?? false,
+      text: pipe(
+        result.content,
+        Arr.map((item) => item.text),
+        Arr.join("\n"),
+      ),
+    };
+  }).pipe(Effect.orDie);
 
 type GitHubTokens = BrokerBindings["AGENT_GITHUB"];
 

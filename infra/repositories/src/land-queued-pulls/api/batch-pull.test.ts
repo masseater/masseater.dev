@@ -4,9 +4,28 @@ import { http } from "msw/http";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, expect, test } from "vite-plus/test";
 
-import { pull } from "#/land-queued-pulls/model/index.test.support.ts";
+import type { PullRequest } from "#/land-queued-pulls/model/index.ts";
 
 import { openBatch } from "./batch-pull.ts";
+
+/** @hime5 repositories.land-queued-pulls.api.batch-pull.test.main */
+const MAIN = "main";
+
+const pull = (number: number): PullRequest => ({
+  number,
+  title: `change ${String(number)}`,
+  draft: false,
+  branch: `branch-${String(number)}`,
+  head: `head-${String(number)}`,
+  base: MAIN,
+  createdAt: `2026-11-27T00:00:0${String(number)}Z`,
+  state: "CLEAN",
+  bot: false,
+  autoMerge: false,
+  nodeId: `node-${String(number)}`,
+  commits: [`head-${String(number)}`],
+  checks: [],
+});
 
 /** @hime5 repositories.land-queued-pulls.batch-pull.test.api */
 const API = "https://api.github.com";

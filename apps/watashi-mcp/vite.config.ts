@@ -39,6 +39,7 @@ export default defineConfig(() => ({
   test: {
     isolate: false,
     include: ["src/**/*.test.{ts,tsx}"],
+    setupFiles: ["./src/vitest.setup.ts"],
     server: { deps: { external: ["miniflare", "workerd"] } },
     testTimeout: 30_000,
   },

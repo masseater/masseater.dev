@@ -1,12 +1,133 @@
 import { expect, it } from "@effect/vitest";
+import type { GameStateType } from "@masseater.dev/sts2-protocol";
 import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
-import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
+import { Array as Arr, Effect, Option, Schema, String as Str, pipe, Context, Ref } from "effect";
+import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
 import type { Output } from "#/api/index.ts";
 
-import { fakeGame, gameState } from "./fake-game.test.support.ts";
-import type { FakeGame } from "./fake-game.test.support.ts";
+import { Vm } from "./api/index.ts";
+import MAIN_MENU from "./main-menu.json";
 import { registerTools } from "./tools.ts";
+
+/** @hime5 sts2-mcp.tools.test.scene */
+type Scene = Readonly<{
+  states: readonly GameStateType[];
+  guest: Output | ((script: string) => Output);
+  failState: boolean;
+}>;
+
+/** @hime5 sts2-mcp.tools.test.sent */
+type Sent = Readonly<{ method: string; url: string; body: string }>;
+
+/** @hime5 sts2-mcp.tools.test.fake */
+type Fake = Readonly<{
+  states: readonly GameStateType[];
+  served: number;
+  sent: readonly Sent[];
+  scripts: readonly string[];
+  tunnels: readonly number[];
+}>;
+
+/** @hime5 sts2-mcp.tools.test.fake-game */
+type FakeGame = Readonly<{
+  context: Context.Context<Vm | HttpClient.HttpClient>;
+  now: () => Fake;
+}>;
+
+const gameState = (overrides: Partial<GameStateType> = {}): GameStateType => ({
+  ...MAIN_MENU,
+  ...overrides,
+});
+
+const bodyOf = (request: HttpClientRequest.HttpClientRequest): Effect.Effect<string> =>
+  HttpClientRequest.toWeb(request).pipe(
+    Effect.flatMap((web) => Effect.promise(() => web.text())),
+    Effect.orDie,
+  );
+
+/** @hime5 sts2-mcp.tools.test.server-error */
+const SERVER_ERROR = 500;
+
+/** @hime5 sts2-mcp.tools.test.next */
+const NEXT = 1;
+
+const nextState = (fake: Fake): GameStateType =>
+  pipe(
+    Arr.get(fake.states, fake.served),
+    Option.orElse(() => Arr.last(fake.states)),
+    Option.getOrElse(() => gameState()),
+  );
+
+/** @hime5 sts2-mcp.tools.test.ok */
+const OK = 200;
+
+const answer = (
+  ref: Ref.Ref<Fake>,
+  scene: Scene,
+  request: HttpClientRequest.HttpClientRequest,
+): Effect.Effect<Response> =>
+  Effect.gen(function* answerRequest() {
+    const body = yield* bodyOf(request);
+    const sent = { method: request.method, url: request.url, body };
+    const fake = yield* Ref.updateAndGet(ref, (current) => ({
+      ...current,
+      sent: [...current.sent, sent],
+    }));
+    const path = new URL(request.url).pathname;
+    if (path === "/action") {
+      return Response.json({ ok: true, message: "done" });
+    }
+    if (scene.failState) {
+      return new Response("bridge failed", { status: SERVER_ERROR });
+    }
+    yield* Ref.update(ref, (current) => ({ ...current, served: current.served + NEXT }));
+    return Response.json(nextState(fake), { status: OK });
+  });
+
+const outputOf = (guest: Scene["guest"], script: string): Output => {
+  if (typeof guest === "function") {
+    return guest(script);
+  }
+  return guest;
+};
+
+/** @hime5 sts2-mcp.tools.test.png-bytes */
+const PNG_BYTES = new TextEncoder().encode("PNG");
+
+const fakeGame = (scene: Partial<Scene> = {}): FakeGame => {
+  const full: Scene = {
+    states: [gameState()],
+    guest: { exitCode: 0, output: "RESULT={}" },
+    failState: false,
+    ...scene,
+  };
+  const ref = Ref.makeUnsafe<Fake>({
+    states: full.states,
+    served: 0,
+    sent: [],
+    scripts: [],
+    tunnels: [],
+  });
+  const client = HttpClient.make((request) =>
+    answer(ref, full, request).pipe(
+      Effect.map((response) => HttpClientResponse.fromWeb(request, response)),
+    ),
+  );
+  const vm = Vm.of({
+    guest: (script) =>
+      Ref.update(ref, (current) => ({ ...current, scripts: [...current.scripts, script] })).pipe(
+        Effect.as(outputOf(full.guest, script)),
+      ),
+    desktopScreenshot: Effect.succeed(PNG_BYTES),
+    openTunnel: (instances) =>
+      Ref.update(ref, (current) => ({ ...current, tunnels: [...current.tunnels, instances] })),
+  });
+  return {
+    context: Context.make(Vm, vm).pipe(Context.add(HttpClient.HttpClient, client)),
+    now: () => Ref.getUnsafe(ref),
+  };
+};
 
 /** @hime5 sts2-mcp.tools.test.call */
 type Call = Readonly<{ name: string; arguments: Readonly<Record<string, unknown>> }>;

@@ -1,8 +1,27 @@
 import { Option } from "effect";
 import { expect, test } from "vite-plus/test";
 
-import { MAIN, pull } from "./pull-request.test.support.ts";
+import type { PullRequest } from "./pull-request.ts";
 import { checkOf, latestChecks, problemOf, sharedVersions } from "./pull-rules.ts";
+
+/** @hime5 repositories.pull-rules.test.main */
+const MAIN = "main";
+
+const pull = (number: number): PullRequest => ({
+  number,
+  title: `change ${String(number)}`,
+  draft: false,
+  branch: `branch-${String(number)}`,
+  head: `head-${String(number)}`,
+  base: MAIN,
+  createdAt: `2026-11-27T00:00:0${String(number)}Z`,
+  state: "CLEAN",
+  bot: false,
+  autoMerge: false,
+  nodeId: `node-${String(number)}`,
+  commits: [`head-${String(number)}`],
+  checks: [],
+});
 
 /** @hime5 repositories.pull-rules.test.first */
 const FIRST = 1;

@@ -14,7 +14,7 @@ import {
   SummaryRequest,
 } from "#/api/index.ts";
 import type { CorrectionBody, QuestionBody, ResearchBody, SummaryBody } from "#/api/index.ts";
-import { GenerationFailed } from "#/generate-interview/index.test.support.ts";
+import { GenerationFailed } from "#/generate-interview/generation-failed.ts";
 import { Generator } from "#/generate-interview/index.ts";
 
 import { routes } from "./routes.ts";

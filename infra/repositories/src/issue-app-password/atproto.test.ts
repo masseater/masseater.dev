@@ -1,13 +1,29 @@
 import { Array as Arr, Effect, Option, Schema, String as Str } from "effect";
+import { Hex } from "effect/encoding";
 import { http } from "msw/http";
 import { setupServer } from "msw/node";
 import { afterAll, beforeAll, expect, test } from "vite-plus/test";
 
-import { memoryStore, randomKey } from "#/api/index.test.support.ts";
-import type { MemoryStore } from "#/api/index.test.support.ts";
 import { writeSealed } from "#/api/index.ts";
+import type { AppStoreEnv } from "#/api/index.ts";
 
 import { atprotoRoute, issueAppPassword } from "./atproto.ts";
+
+/** @hime5 repositories.atproto.test.memory-store */
+type MemoryStore = Readonly<{
+  env: AppStoreEnv;
+  rows: Readonly<{
+    get: (name: string) => Option.Option<string>;
+    set: (name: string, value: string) => void;
+    remove: (name: string) => void;
+    names: () => readonly string[];
+  }>;
+}>;
+
+/** @hime5 repositories.atproto.test.key-bytes */
+const KEY_BYTES = 32;
+
+const randomKey = (): string => Hex.encode(crypto.getRandomValues(new Uint8Array(KEY_BYTES)));
 
 /** @hime5 repositories.atproto.test.password-row */
 const PASSWORD_ROW = "atp_app_password";
@@ -112,10 +128,12 @@ afterAll(() => {
   network.close();
 });
 
-test("変更前に平文で置かれたパスワードはそのまま渡し、読んだときに封筒へ書き換える", () =>
+test("変更前に平文で置かれたパスワードはそのまま渡し、読んだときに封筒へ書き換える", ({
+  appStore,
+}) =>
   Effect.runPromise(
     Effect.gen(function* legacy() {
-      const { env, rows } = memoryStore({ [PASSWORD_ROW]: PASSWORD });
+      const { env, rows } = appStore({ [PASSWORD_ROW]: PASSWORD });
       const first = yield* issueAppPassword({ env, granted: true });
       const migrated = rows.get(PASSWORD_ROW);
       const second = yield* issueAppPassword({ env, granted: true });
@@ -126,10 +144,10 @@ test("変更前に平文で置かれたパスワードはそのまま渡し、�
     }),
   ));
 
-test("封筒で置かれたパスワードは復号して渡す", () =>
+test("封筒で置かれたパスワードは復号して渡す", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* sealed() {
-      const { env } = memoryStore();
+      const { env } = appStore();
       yield* writeSealed({ env, name: PASSWORD_ROW, plaintext: PASSWORD });
       const issued = yield* issueAppPassword({ env, granted: true });
 
@@ -137,10 +155,10 @@ test("封筒で置かれたパスワードは復号して渡す", () =>
     }),
   ));
 
-test("復号できない封筒は、パスワードが無いときと同じに扱い、暗号文を渡さない", () =>
+test("復号できない封筒は、パスワードが無いときと同じに扱い、暗号文を渡さない", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* undecryptable() {
-      const { env } = memoryStore();
+      const { env } = appStore();
       yield* writeSealed({ env, name: PASSWORD_ROW, plaintext: PASSWORD });
       const other = { ...env, SEAL_KEY: randomKey() };
       const issued = yield* issueAppPassword({ env: other, granted: true });
@@ -149,10 +167,10 @@ test("復号できない封筒は、パスワードが無いときと同じに�
     }),
   ));
 
-test("権限が無ければ、行を読まずに何も渡さない", () =>
+test("権限が無ければ、行を読まずに何も渡さない", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* notGranted() {
-      const { env, rows } = memoryStore({ [PASSWORD_ROW]: PASSWORD });
+      const { env, rows } = appStore({ [PASSWORD_ROW]: PASSWORD });
       const issued = yield* issueAppPassword({ env, granted: false });
 
       expect(issued).toStrictEqual(Option.none());
@@ -160,10 +178,12 @@ test("権限が無ければ、行を読まずに何も渡さない", () =>
     }),
   ));
 
-test("パスワードの受け口は 5 回まで試させ、6 回目からはサインインに進まず 429 で断る", () =>
+test("パスワードの受け口は 5 回まで試させ、6 回目からはサインインに進まず 429 で断る", ({
+  appStore,
+}) =>
   Effect.runPromise(
     Effect.gen(function* limited() {
-      const { env, rows } = memoryStore();
+      const { env, rows } = appStore();
       const statuses = yield* Effect.forEach(
         Arr.makeBy(OVER_LIMIT, () => env),
         submitWrong,
@@ -177,10 +197,10 @@ test("パスワードの受け口は 5 回まで試させ、6 回目からはサ
     }),
   ));
 
-test("パスワードの形をしていない送信は断り、試行には数えない", () =>
+test("パスワードの形をしていない送信は断り、試行には数えない", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* malformed() {
-      const { env, rows } = memoryStore();
+      const { env, rows } = appStore();
       const statuses = yield* Effect.forEach(
         Arr.makeBy(OVER_LIMIT, () => ["{}", "", '{"password":""}', "not json"]).flat(),
         (body) => submit(env, body),
@@ -194,10 +214,10 @@ test("パスワードの形をしていない送信は断り、試行には数�
     }),
   ));
 
-test("持ち主としてサインインできたパスワードは 204 で受け取り、封筒に入れて置く", () =>
+test("持ち主としてサインインできたパスワードは 204 で受け取り、封筒に入れて置く", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* accepted() {
-      const { env, rows } = memoryStore();
+      const { env, rows } = appStore();
       const body = Option.getOrElse(encodeJson({ password: PASSWORD }), () => "");
       const status = yield* submit(env, body);
       const issued = yield* issueAppPassword({ env, granted: true });
@@ -208,10 +228,10 @@ test("持ち主としてサインインできたパスワードは 204 で受け
     }),
   ));
 
-test("受け口以外のリクエストは扱わず、試行にも数えない", () =>
+test("受け口以外のリクエストは扱わず、試行にも数えない", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* otherRoutes() {
-      const { env, rows } = memoryStore();
+      const { env, rows } = appStore();
       const viaGet = yield* statusOf(new Request(SUBMIT_URL), env);
       const toRoot = yield* statusOf(new Request(BROKER_URL, { method: "POST" }), env);
 

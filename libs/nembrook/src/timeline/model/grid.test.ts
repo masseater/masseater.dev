@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
 import type { Block } from "#/project/index.ts";
-import { tune } from "#/song/index.test.support.ts";
 import { prepare } from "#/song/index.ts";
 
 import { dropped, hasMoved, hottestBar, shownBars, stepped, stepsOf } from "./grid.ts";

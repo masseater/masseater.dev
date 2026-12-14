@@ -1,10 +1,14 @@
 import { expect, layer } from "@effect/vitest";
-import { Effect, Option, Stream, String as Str } from "effect";
+import { Effect, Option, Stream, String as Str, Layer } from "effect";
 
 import { Write, applyWrites } from "./doc-write.ts";
 import type { Doc } from "./doc.ts";
-import { storeMemory } from "./memory-layers.test.support.ts";
+import type { Seed } from "./memory-store.ts";
+import { memoryStore } from "./memory-store.ts";
 import { Store } from "./store.ts";
+
+const storeMemory = (seeds: readonly Seed[]): Layer.Layer<Store> =>
+  Layer.effect(Store, memoryStore(seeds));
 
 /** @hime5 nembrook.doc-write.test.path */
 const PATH = "projects/p/blocks";

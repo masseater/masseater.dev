@@ -1,4 +1,6 @@
 import { describe, expect, it } from "@effect/vitest";
+import { makeD1 } from "@masseater.dev/d1-test";
+import { withDrizzleD1 } from "@masseater.dev/plover/d1";
 import { Effect, MutableRef, Option, Schema } from "effect";
 import { beforeEach } from "vite-plus/test";
 
@@ -7,7 +9,22 @@ import type { RecordedSession } from "#/api/index.ts";
 
 import { researched } from "./research-memory.ts";
 import { sessionRoutes } from "./session-routes.ts";
-import { resetDatabase, withSessions } from "./sessions.test.support.ts";
+import { SessionsDb } from "./session-store.ts";
+
+/** @hime5 kikite.research-memory.test.test-d1 */
+const testD1 = makeD1({
+  migrations: new URL("../../migrations/", import.meta.url).href,
+  tables: ["sessions"],
+});
+
+const { resetDatabase } = testD1;
+
+const withSessions = <Success, Failure>(
+  effect: Effect.Effect<Success, Failure, SessionsDb>,
+): Effect.Effect<Success, Failure> =>
+  testD1.database.pipe(
+    Effect.flatMap((database) => effect.pipe(withDrizzleD1(SessionsDb, database, {}))),
+  );
 
 /** @hime5 kikite.research-memory.test.origin */
 const ORIGIN = "https://kikite.test";

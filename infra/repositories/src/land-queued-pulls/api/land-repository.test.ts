@@ -3,8 +3,6 @@ import { http } from "msw/http";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, expect, test } from "vite-plus/test";
 
-import { memoryStore } from "#/api/index.test.support.ts";
-
 import { landRepository } from "./land-repository.ts";
 
 /** @hime5 repositories.land-repository.test.api */
@@ -34,7 +32,9 @@ afterAll(() => {
   network.close();
 });
 
-test("a landing that finds the repository already being landed sends nothing to GitHub", () =>
+test("a landing that finds the repository already being landed sends nothing to GitHub", ({
+  appStore,
+}) =>
   Effect.runPromise(
     Effect.gen(function* leased() {
       const requests: string[] = [];
@@ -44,7 +44,7 @@ test("a landing that finds the repository already being landed sends nothing to 
           return Response.json({});
         }),
       );
-      const { env } = memoryStore({
+      const { env } = appStore({
         "queue_lease:1": `{"until":${String(FAR_FUTURE)},"holder":${String(HOLDER)}}`,
       });
       const outcome = yield* landRepository({

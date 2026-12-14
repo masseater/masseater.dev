@@ -1,8 +1,33 @@
+import { pipe, Array as Arr } from "effect";
 import { expect, test } from "vite-plus/test";
 
 import { SETTLE, lacksRequiredChecks, planBatch } from "./batch.ts";
-import { MAIN, numbers, pull } from "./pull-request.test.support.ts";
 import type { PullRequest } from "./pull-request.ts";
+
+/** @hime5 repositories.batch.test.main */
+const MAIN = "main";
+
+const numbers = (pulls: readonly PullRequest[]): readonly number[] =>
+  pipe(
+    pulls,
+    Arr.map((entry) => entry.number),
+  );
+
+const pull = (number: number): PullRequest => ({
+  number,
+  title: `change ${String(number)}`,
+  draft: false,
+  branch: `branch-${String(number)}`,
+  head: `head-${String(number)}`,
+  base: MAIN,
+  createdAt: `2026-11-27T00:00:0${String(number)}Z`,
+  state: "CLEAN",
+  bot: false,
+  autoMerge: false,
+  nodeId: `node-${String(number)}`,
+  commits: [`head-${String(number)}`],
+  checks: [],
+});
 
 /** @hime5 repositories.batch.test.first */
 const FIRST = 1;

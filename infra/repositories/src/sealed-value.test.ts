@@ -1,9 +1,16 @@
-import { Array as Arr, Effect, String as Str, pipe } from "effect";
+import { Array as Arr, Effect, String as Str, pipe, Result } from "effect";
+import { Hex } from "effect/encoding";
 import { expect, test } from "vite-plus/test";
 
-import { fails, randomKey } from "#/api/index.test.support.ts";
-
 import { seal, unseal } from "./sealed-value.ts";
+
+const fails = <Value, Failure>(effect: Effect.Effect<Value, Failure>): Effect.Effect<boolean> =>
+  effect.pipe(Effect.result, Effect.map(Result.isFailure));
+
+/** @hime5 repositories.sealed-value.test.key-bytes */
+const KEY_BYTES = 32;
+
+const randomKey = (): string => Hex.encode(crypto.getRandomValues(new Uint8Array(KEY_BYTES)));
 
 /** @hime5 repositories.sealed-value.test.sealed-prefix */
 const SEALED_PREFIX = "v1.";

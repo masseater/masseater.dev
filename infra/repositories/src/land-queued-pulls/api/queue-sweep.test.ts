@@ -3,8 +3,6 @@ import { http } from "msw/http";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, expect, test } from "vite-plus/test";
 
-import { memoryStore } from "#/api/index.test.support.ts";
-
 import { sweepQueues } from "./queue-sweep.ts";
 
 /** @hime5 repositories.queue-sweep.test.api */
@@ -59,7 +57,9 @@ const installation = Response.json({
   ],
 });
 
-test("a repository with open pull requests but no queue workflow is skipped and the sweep goes on", () =>
+test("a repository with open pull requests but no queue workflow is skipped and the sweep goes on", ({
+  appStore,
+}) =>
   Effect.runPromise(
     Effect.gen(function* noQueue() {
       network.use(
@@ -69,13 +69,15 @@ test("a repository with open pull requests but no queue workflow is skipped and 
           Response.json({ message: "Not Found" }, { status: NOT_FOUND }),
         ),
       );
-      const swept = yield* sweepQueues({ token: TOKEN, env: memoryStore().env });
+      const swept = yield* sweepQueues({ token: TOKEN, env: appStore().env });
 
       expect(swept).toStrictEqual([]);
     }),
   ));
 
-test("a sweep that cannot list the installation's repositories lands nothing instead of failing", () =>
+test("a sweep that cannot list the installation's repositories lands nothing instead of failing", ({
+  appStore,
+}) =>
   Effect.runPromise(
     Effect.gen(function* unlisted() {
       network.use(
@@ -83,13 +85,15 @@ test("a sweep that cannot list the installation's repositories lands nothing ins
           Response.json({ message: "Server Error" }, { status: BROKEN }),
         ),
       );
-      const swept = yield* sweepQueues({ token: TOKEN, env: memoryStore().env });
+      const swept = yield* sweepQueues({ token: TOKEN, env: appStore().env });
 
       expect(swept).toStrictEqual([]);
     }),
   ));
 
-test("a private repository is swept without a queue workflow, because it may have no CI at all", () =>
+test("a private repository is swept without a queue workflow, because it may have no CI at all", ({
+  appStore,
+}) =>
   Effect.runPromise(
     Effect.gen(function* privateRepository() {
       network.use(
@@ -114,7 +118,7 @@ test("a private repository is swept without a queue workflow, because it may hav
           Response.json({ message: "Not Found" }, { status: NOT_FOUND }),
         ),
       );
-      const { env } = memoryStore({
+      const { env } = appStore({
         "queue_lease:2": `{"until":${String(FAR_FUTURE)},"holder":${String(HOLDER)}}`,
       });
       const swept = yield* sweepQueues({ token: TOKEN, env });

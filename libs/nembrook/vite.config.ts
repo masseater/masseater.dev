@@ -7,6 +7,6 @@ export default defineConfig({
     modulePreload: false,
     rollupOptions: { output: { entryFileNames: "app.js" } },
   },
-  test: { environment: "happy-dom", isolate: false },
+  test: { environment: "happy-dom", isolate: false, setupFiles: ["./src/vitest.setup.ts"] },
   plugins: [lapse()],
 });

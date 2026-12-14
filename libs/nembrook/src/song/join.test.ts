@@ -3,7 +3,9 @@ import { describe, expect, it } from "vite-plus/test";
 
 import { bestJoin, entering, joinFit, leaving } from "./join.ts";
 import { prepare } from "./song.ts";
-import { tune } from "./tune.test.support.ts";
+
+/** @hime5 nembrook.join.test.tones */
+const TONES = 12;
 
 /** @hime5 nembrook.join.test.root */
 const ROOT = { first: 0, raised: 3, dominant: 7, none: -1 } as const;
@@ -22,9 +24,6 @@ const CADENCE = { fourth: 1, unknown: 0.4 } as const;
 
 /** @hime5 nembrook.join.test.full */
 const FULL = 1;
-
-/** @hime5 nembrook.join.test.tones */
-const TONES = 12;
 
 /** @hime5 nembrook.join.test.first */
 const first = prepare(tune({ key: "first", root: ROOT.first }));

@@ -1,11 +1,14 @@
-import { Array as Arr, Effect, Schema, pipe } from "effect";
+import { Array as Arr, Effect, Schema, pipe, Result } from "effect";
 import { parseCertificate, parseKey } from "sshpk";
+import type { TestContext } from "vite-plus/test";
 import { expect, test } from "vite-plus/test";
 
-import { fails, memoryStore } from "#/api/index.test.support.ts";
 import { authorizedKey, signCertificate } from "#/ssh-certificate.ts";
 
 import { SSH_CA, signingKey } from "./signing-keys.ts";
+
+const fails = <Value, Failure>(effect: Effect.Effect<Value, Failure>): Effect.Effect<boolean> =>
+  effect.pipe(Effect.result, Effect.map(Result.isFailure));
 
 /** @hime5 repositories.ssh-certificate.test.issued-at */
 const ISSUED_AT = 1_800_000_000_000;
@@ -22,8 +25,9 @@ const KEY_ID = "sundries";
 /** @hime5 repositories.ssh-certificate.test.principal */
 const PRINCIPAL = "u1";
 
-const generateKey = (): ReturnType<ReturnType<typeof signingKey>> =>
-  signingKey(SSH_CA)(memoryStore().env);
+const generateKey = (
+  appStore: TestContext["appStore"],
+): ReturnType<ReturnType<typeof signingKey>> => signingKey(SSH_CA)(appStore().env);
 
 /** @hime5 repositories.ssh-certificate.test.extension-names */
 const ExtensionNames = Schema.Array(Schema.Struct({ name: Schema.String }));
@@ -31,9 +35,9 @@ const ExtensionNames = Schema.Array(Schema.Struct({ name: Schema.String }));
 const extensionNames = Schema.decodeUnknownEffect(ExtensionNames);
 
 /** @hime5 repositories.ssh-certificate.test.issue */
-const issue = Effect.gen(function* issue() {
-  const ca = yield* generateKey();
-  const subject = yield* generateKey();
+const issue = Effect.fn("issue")(function* issued(appStore: TestContext["appStore"]) {
+  const ca = yield* generateKey(appStore);
+  const subject = yield* generateKey(appStore);
   const publicKey = yield* authorizedKey(subject);
   const caLine = yield* authorizedKey(ca);
   const signed = yield* signCertificate({
@@ -64,10 +68,10 @@ const issue = Effect.gen(function* issue() {
   };
 });
 
-test("CA の鍵で署名を確かめられる利用者の証明書を作る", () =>
+test("CA の鍵で署名を確かめられる利用者の証明書を作る", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* certifies() {
-      const issued = yield* issue;
+      const issued = yield* issue(appStore);
 
       expect(issued.signedByCa).toBe(true);
       expect(issued.signedBySubject).toBe(false);
@@ -78,10 +82,10 @@ test("CA の鍵で署名を確かめられる利用者の証明書を作る", ()
     }),
   ));
 
-test("ed25519 でない公開鍵には証明書を出さない", () =>
+test("ed25519 でない公開鍵には証明書を出さない", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* refusesRsa() {
-      const ca = yield* generateKey();
+      const ca = yield* generateKey(appStore);
       const refused = yield* fails(
         signCertificate({
           ca,

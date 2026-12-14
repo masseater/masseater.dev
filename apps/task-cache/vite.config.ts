@@ -26,6 +26,7 @@ export default defineConfig({
   plugins: [lapse()],
   test: {
     include: ["**/*.test.ts"],
+    setupFiles: ["./src/vitest.setup.ts"],
     server: { deps: { inline: ["@effect/vitest"] } },
   },
 });

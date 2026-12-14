@@ -1,15 +1,84 @@
 import { expect, it } from "@effect/vitest";
-import { Effect } from "effect";
+import { Effect, pipe, Array as Arr } from "effect";
 import { Component } from "effect/ui";
+import { Story } from "effect/ui/testing";
 
 import { WriteDocs } from "#/api/index.ts";
-import { TogglePlayback } from "#/preview-audio/index.ts";
+import { explore } from "#/explore-songs/index.ts";
+import { TogglePlayback, Playback } from "#/preview-audio/index.ts";
 import { RenderMidi } from "#/render-medley/index.ts";
-import { requested } from "#/story.test.support.ts";
-import { TimelinePageEvents } from "#/timeline/model/index.test.support.ts";
 import { Selection, TimelinePageMessage } from "#/timeline/model/index.ts";
+import type { Picked } from "#/timeline/model/index.ts";
 
-import { opened } from "./opened.test.support.ts";
+import { TimelinePage } from "./timeline-page.ts";
+
+type Work = Picked["work"];
+
+type Block = Picked["block"];
+
+/** @hime5 nembrook.timeline-page.test.one */
+const ONE = 1;
+
+/** @hime5 nembrook.timeline-page.test.tunes */
+const tunes = [tune({ key: "first", root: 0 }), tune({ key: "raised", root: 3 })];
+
+/** @hime5 nembrook.timeline-page.test.project */
+const project = { id: "p", name: "medley", bpm: 120, layers: 2 };
+
+/** @hime5 nembrook.timeline-page.test.first */
+const FIRST: Block = {
+  id: "a",
+  layer: 0,
+  song: "first",
+  srcBar: 8,
+  bars: 4,
+  at: 0,
+  shift: 0,
+};
+
+/** @hime5 nembrook.timeline-page.test.second */
+const SECOND: Block = {
+  id: "b",
+  layer: 0,
+  song: "raised",
+  srcBar: 8,
+  bars: 4,
+  at: 4,
+  shift: -3,
+};
+
+/** @hime5 nembrook.timeline-page.test.work */
+const work: Work = {
+  blocks: [FIRST, SECOND],
+  joins: [],
+  ideas: [],
+  releases: [],
+  requests: [],
+};
+
+/** @hime5 nembrook.timeline-page.test.book */
+const book = explore(tunes);
+
+/** @hime5 nembrook.timeline-page.test.pending-command */
+interface PendingCommand {
+  readonly command: { readonly args: unknown };
+}
+
+const requested = ({
+  pending,
+}: {
+  readonly pending: readonly PendingCommand[];
+}): readonly unknown[] =>
+  pipe(
+    pending,
+    Arr.map(({ command }) => command.args),
+  );
+
+/** @hime5 nembrook.timeline-page.test.opened */
+const opened = Effect.gen(function* open() {
+  const story = yield* Story.make(TimelinePage, { project, selection: Selection.Nothing() });
+  return story.loaded("songbook", book).loaded("work", work).loaded("playback", Playback.Idle());
+});
 
 /** @hime5 nembrook.timeline-page.test.press */
 const PRESS = { id: "b", x: 100, y: 100, button: 0 } as const;
@@ -23,9 +92,6 @@ const START = { bar: 4 } as const;
 /** @hime5 nembrook.timeline-page.test.top */
 const TOP = 0;
 
-/** @hime5 nembrook.timeline-page.test.one */
-const ONE = 1;
-
 it.effect("puts four bars of the hottest part after the last block and selects them", () =>
   Effect.gen(function* body() {
     const story = yield* opened;
@@ -37,7 +103,7 @@ it.effect("puts four bars of the hottest part after the last block and selects t
 
     story
       .resolve(WriteDocs, { ids: ["new"] })
-      .emitted(TimelinePageEvents.Selected({ selection: Selection.Block({ id: "new" }) }));
+      .emitted({ _tag: "Selected", selection: Selection.Block({ id: "new" }) });
   }),
 );
 
@@ -55,7 +121,7 @@ it.effect("moves a dragged block by whole bars and lanes and keeps it selected",
     ]);
 
     story
-      .emitted(TimelinePageEvents.Selected({ selection: Selection.Block({ id: "b" }) }))
+      .emitted({ _tag: "Selected", selection: Selection.Block({ id: "b" }) })
       .resolve(WriteDocs, { ids: ["b"] });
 
     expect(story.model.drag).toStrictEqual({ _tag: "Idle" });
@@ -68,7 +134,7 @@ it.effect("selects a block that is pressed and released in place without writing
     story
       .send(TimelinePageMessage.PressedBlock(PRESS))
       .send(TimelinePageMessage.ReleasedPointer())
-      .emitted(TimelinePageEvents.Selected({ selection: Selection.Block({ id: "b" }) }));
+      .emitted({ _tag: "Selected", selection: Selection.Block({ id: "b" }) });
     story.expectNone();
   }),
 );
@@ -78,7 +144,7 @@ it.effect("selects a block that the keyboard presses", () =>
     const story = yield* opened;
     story
       .send(TimelinePageMessage.ClickedBlock({ id: "a", pointerType: "" }))
-      .emitted(TimelinePageEvents.Selected({ selection: Selection.Block({ id: "a" }) }));
+      .emitted({ _tag: "Selected", selection: Selection.Block({ id: "a" }) });
   }),
 );
 

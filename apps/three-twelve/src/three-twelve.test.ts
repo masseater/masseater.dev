@@ -1,17 +1,79 @@
-import { Effect } from "effect";
+import { Effect, MutableRef, Array as Arr } from "effect";
 import { beforeEach, expect, test } from "vite-plus/test";
 
 import { BASE_PATH } from "#/config/index.ts";
 
 import { Stage, respond } from "./routes.ts";
-import {
-  KNOWN_TOKEN,
-  flood,
-  limitedKeys,
-  recordedCalls,
-  resetCalls,
-  stage,
-} from "./three-twelve.test.support.ts";
+import type { PlayerRpc, AudioStore, Limiter } from "./routes.ts";
+
+/** @hime5 three-twelve.three-twelve.test.known-token */
+const KNOWN_TOKEN = "known.bot-token";
+
+/** @hime5 three-twelve.three-twelve.test.flooded */
+const flooded = MutableRef.make(false);
+
+const flood = (): void => {
+  MutableRef.set(flooded, true);
+};
+
+/** @hime5 three-twelve.three-twelve.test.limited */
+const limited = MutableRef.make<readonly string[]>([]);
+
+const limitedKeys = (): readonly string[] => MutableRef.get(limited);
+
+/** @hime5 three-twelve.three-twelve.test.calls */
+const calls = MutableRef.make<readonly string[]>([]);
+
+const recordedCalls = (): readonly string[] => MutableRef.get(calls);
+
+const resetCalls = (): void => {
+  MutableRef.set(calls, []);
+  MutableRef.set(flooded, false);
+  MutableRef.set(limited, []);
+};
+
+const record = (call: string): void => {
+  MutableRef.update(calls, Arr.append(call));
+};
+
+/** @hime5 three-twelve.three-twelve.test.player */
+const player: PlayerRpc = {
+  setToken: () => {
+    record("setToken");
+    return Promise.resolve();
+  },
+  isToken: (token) => {
+    record("isToken");
+    return Promise.resolve(token === KNOWN_TOKEN);
+  },
+  lastRun: () => {
+    record("lastRun");
+    return Promise.resolve({ status: "played" });
+  },
+  arm: () => {
+    record("arm");
+    return Promise.resolve();
+  },
+};
+
+/** @hime5 three-twelve.three-twelve.test.audio */
+const audio: AudioStore = {
+  put: () => {
+    record("audio.put");
+    return Promise.resolve();
+  },
+};
+
+/** @hime5 three-twelve.three-twelve.test.limiter */
+const limiter: Limiter = {
+  limit: ({ key }) => {
+    MutableRef.update(limited, Arr.append(key));
+    return Promise.resolve({ success: !MutableRef.get(flooded) });
+  },
+};
+
+/** @hime5 three-twelve.three-twelve.test.stage */
+const stage = { player, audio, limiter };
 
 beforeEach(resetCalls);
 
@@ -91,7 +153,7 @@ test("無い経路はトークンを確かめる前に 404 で断る", () =>
 
 test("上限を超えた送信元は、トークンを確かめる前に 429 で断る", () =>
   Effect.runPromise(
-    Effect.gen(function* flooded() {
+    Effect.gen(function* refusesFlood() {
       flood();
       const status = yield* call("GET", "/status", { authorization: `Bot ${KNOWN_TOKEN}` });
       const token = yield* call("PUT", "/token", { authorization: "Bot unknown.token" });

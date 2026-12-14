@@ -1,7 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { tune } from "#/song/index.test.support.ts";
-
 import { chordMoveName, firstSungBar, keyName, preparedOf, sourceUrl } from "./describe.ts";
 
 /** @hime5 nembrook.describe.test.fifth-up */
