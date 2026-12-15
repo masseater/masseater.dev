@@ -6,12 +6,6 @@ import type { Plugin } from "vite-plus";
 /** @hime5 ai-produced.song-json.query */
 const QUERY = "?song-json";
 
-/** @hime5 ai-produced.song-json.prefix */
-const PREFIX = "\0song-json:";
-
-/** @hime5 ai-produced.song-json.suffix */
-const SUFFIX = ".song";
-
 /** @hime5 ai-produced.song-json.asset-name */
 const ASSET_NAME = "song.json";
 
@@ -28,9 +22,6 @@ class SongUnreadable extends taggedError<SongUnreadable, { readonly brand: uniqu
 const encodeSong = Schema.encodeEffect(Schema.fromJsonString(SongSchema));
 
 const encodeText = Schema.encodeEffect(Schema.fromJsonString(Schema.String));
-
-/** @hime5 ai-produced.song-json.resolve */
-type Resolve = (source: string) => Promise<Readonly<{ id: string }> | null>;
 
 /** @hime5 ai-produced.song-json.read */
 type Read = (path: string) => Promise<string>;
@@ -84,19 +75,6 @@ const moduleFor = (
   return assetModule(emit);
 };
 
-const resolveSong = (resolve: Resolve, source: string): Promise<string | undefined> =>
-  Effect.runPromise(
-    Effect.promise(() => resolve(Str.replace(QUERY, "")(source))).pipe(
-      Effect.map((resolved) =>
-        pipe(
-          Option.fromNullishOr(resolved),
-          Option.map(({ id }) => `${PREFIX}${id}${SUFFIX}`),
-          Option.getOrUndefined,
-        ),
-      ),
-    ),
-  );
-
 const loadSong = (
   read: Read,
   path: string,
@@ -112,22 +90,13 @@ export const songJson = (): Plugin => {
     configResolved: (config): void => {
       serving.value = config.command === "serve";
     },
-    resolveId(source, importer): Promise<string | undefined> | undefined {
-      return pipe(
-        Option.liftPredicate(source, Str.endsWith(QUERY)),
-        Option.map((found) =>
-          resolveSong((file) => this.resolve(file, importer, { skipSelf: true }), found),
-        ),
-        Option.getOrUndefined,
-      );
-    },
     load(id): Promise<string> | string | undefined {
       const { fs } = this;
       const server = this.environment.config.consumer === "server";
       const emit: Emit = (json) => this.emitFile({ type: "asset", name: ASSET_NAME, source: json });
       return pipe(
-        Option.liftPredicate(id, Str.startsWith(PREFIX)),
-        Option.map((resolved) => pipe(resolved, Str.slice(PREFIX.length, -SUFFIX.length))),
+        Option.liftPredicate(id, Str.endsWith(QUERY)),
+        Option.map(Str.replace(QUERY, "")),
         Option.map((path): Promise<string> | string => {
           if (server) {
             return SERVER_MODULE;

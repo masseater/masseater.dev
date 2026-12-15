@@ -3,7 +3,6 @@ import { Schema } from "effect";
 /** @hime5 injection-bisect-demo.read-message.read-ask */
 export const ReadAskSchema = Schema.Struct({ name: Schema.String, bytes: Schema.Uint8Array });
 
-/** @hime5 injection-bisect-demo.read-message.read-ask-type */
 export type ReadAsk = typeof ReadAskSchema.Type;
 
 /** @hime5 injection-bisect-demo.read-message.unreadable */
@@ -25,5 +24,4 @@ export const ReadReplySchema = Schema.Union([
   Schema.Struct({ read: Schema.Literal(false), reason: Schema.String }),
 ]);
 
-/** @hime5 injection-bisect-demo.read-message.read-reply-type */
 export type ReadReply = typeof ReadReplySchema.Type;
