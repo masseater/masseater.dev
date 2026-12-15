@@ -14,6 +14,9 @@ export const Accent = {
   purple: "purple",
 } as const;
 
+/** @stability experimental */
+export type AccentTone = (typeof Accent)[keyof typeof Accent];
+
 /** @hime5 med-db.theme.night */
 const NIGHT = {
   background: { lightness: 0.17, chroma: 0.03, hue: 275 },

@@ -17,7 +17,11 @@ const speedOf = (lane: number): MarqueeSpeed =>
   Option.getOrElse(Arr.get(SPEEDS, lane % SPEEDS.length), () => "normal" as const);
 
 const comment = <Msg>(html: Html.H<Msg>, { key, text, color }: Comment): HtmlElement<Msg, "span"> =>
-  Text(html.span, { ...(color !== "plain" && { tone: color }), size: "lg", bold: true })
+  Text(html.span, {
+    ...Option.match(color, { onNone: () => ({}), onSome: (tone) => ({ tone }) }),
+    size: "lg",
+    bold: true,
+  })
     .key(key)
     .attr("translate", "no")
     .children(verbatim(text));

@@ -233,4 +233,4 @@ export {
 /** @stability experimental */
 export { themeColors } from "./theme-colors.ts";
 /** @stability experimental */
-export type { ResolvedScheme, ThemeColorName, ThemeColors } from "./theme-colors.ts";
+export type { ThemeColorName, ThemeColors } from "./theme-colors.ts";

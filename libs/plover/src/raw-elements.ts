@@ -34,3 +34,8 @@ export const REPLACED_TAGS = [
   ["h5", "Heading"],
   ["h6", "Heading"],
 ] as const;
+
+/** @internal */
+export type ReplacedTag = (typeof REPLACED_TAGS)[number] extends readonly [infer Tag, string]
+  ? Tag
+  : never;

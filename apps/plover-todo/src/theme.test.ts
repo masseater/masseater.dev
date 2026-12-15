@@ -1,4 +1,5 @@
 import { layer as nodeServices } from "@effect/platform-node/NodeServices";
+import type { Mode } from "@masseater.dev/plover/theme";
 import { Effect } from "effect";
 import type { Browser } from "playwright-core";
 import { expect, test } from "vite-plus/test";
@@ -37,11 +38,7 @@ const READ = (): Painted => {
   };
 };
 
-const paintedIn = (
-  browser: Browser,
-  url: URL,
-  colorScheme: "light" | "dark",
-): Effect.Effect<Painted> =>
+const paintedIn = (browser: Browser, url: URL, colorScheme: Mode): Effect.Effect<Painted> =>
   Effect.gen(function* paint() {
     const page = yield* Effect.promise(() => browser.newPage({ colorScheme }));
     yield* Effect.promise(() => page.goto(url.href, { waitUntil: "networkidle" }));

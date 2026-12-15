@@ -1,5 +1,5 @@
+import type { Mode } from "@masseater.dev/plover/theme";
 import { themeColors } from "@masseater.dev/plover/ui";
-import type { ResolvedScheme } from "@masseater.dev/plover/ui";
 
 import type { Tint } from "#/song/index.ts";
 
@@ -22,9 +22,7 @@ export interface Theme {
 }
 
 /** @hime5 daw-view.theme.track-tint */
-const TRACK_TINT: Readonly<
-  Record<ResolvedScheme, Readonly<{ lightness: number; chroma: number }>>
-> = {
+const TRACK_TINT: Readonly<Record<Mode, Readonly<{ lightness: number; chroma: number }>>> = {
   light: { lightness: 0.57, chroma: 0.15 },
   dark: { lightness: 0.76, chroma: 0.13 },
 };

@@ -36,8 +36,8 @@ export interface Heading {
   readonly facts: readonly string[];
 }
 
-/** @hime5 daw-view.page.progress */
-export interface Progress {
+/** @hime5 daw-view.page.progress-bar */
+export interface ProgressBar {
   readonly node: HTMLElement;
   readonly show: (share: Option.Option<number>) => void;
 }
@@ -50,7 +50,7 @@ export interface Header {
   readonly total: HTMLElement;
   readonly position: HTMLElement;
   readonly section: HTMLElement;
-  readonly progress: Progress;
+  readonly progress: ProgressBar;
 }
 
 /** @hime5 daw-view.page.deck */
@@ -94,7 +94,7 @@ const timeOf = (clock: HTMLElement, total: HTMLElement): HTMLElement =>
     Text(dom("small"), { size: "sm", quiet: true }).children("/ ", total),
   );
 
-const barOf = (row: HTMLElement, progress: Progress): HTMLElement => {
+const barOf = (row: HTMLElement, progress: ProgressBar): HTMLElement => {
   const card = Stack(Surface(dom("div"), { padding: "sm" }), { gap: "sm" });
   return Sticky(card, { offset: "none" }).children(row, progress.node);
 };

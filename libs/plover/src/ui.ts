@@ -227,7 +227,6 @@ export type {
   DomProgressBar,
   PlainTag,
   ToggleSize,
-  ResolvedScheme,
   ThemeColorName,
   ThemeColors,
 } from "#/design-system/index.ts";

@@ -12,7 +12,7 @@ import type { Attributed } from "./attributed.ts";
 export type RowTrack = "fit" | "fill";
 
 /** @hime5 plover.design-system.indents */
-const INDENTS = { 0: "0", 1: "1", 2: "2", 3: "3", 4: "4", 5: "5", 6: "6", 7: "7" } as const;
+const INDENTS = { 0: true, 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true } as const;
 
 /** @stability experimental */
 export type IndentLevel = keyof typeof INDENTS;
@@ -64,7 +64,7 @@ export const Highlight = <Out>(
   });
 
 /** @hime5 plover.design-system.pulse-steps */
-const PULSE_STEPS = { 0: "0", 1: "1", 2: "2", 3: "3", 4: "4" } as const;
+const PULSE_STEPS = { 0: true, 1: true, 2: true, 3: true, 4: true } as const;
 
 /** @stability experimental */
 export type PulseStep = keyof typeof PULSE_STEPS;
@@ -78,7 +78,7 @@ export const pulseStepOf = (step: number): PulseStep => clampTo<PulseStep>(LAST_
 const stepText = (step: PulseStep | undefined): string =>
   pipe(
     Option.fromUndefinedOr(step),
-    Option.map((shown) => PULSE_STEPS[shown]),
+    Option.map(String),
     Option.getOrElse(() => ""),
   );
 
@@ -90,7 +90,7 @@ export const Pulse = <Out>(
 
 /** @stability experimental */
 export const Indent = <Out>(element: Attributed<Out>, level: IndentLevel): Out =>
-  trait(element, { "data-indent": INDENTS[level] });
+  trait(element, { "data-indent": String(level) });
 
 /** @stability experimental */
 export const Rows = <Out>(

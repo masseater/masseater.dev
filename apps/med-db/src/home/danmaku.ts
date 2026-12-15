@@ -1,21 +1,25 @@
 import { Array as Arr, Option, pipe } from "effect";
 
 import { Accent } from "#/theme.ts";
+import type { AccentTone } from "#/theme.ts";
 
 /** @hime5 med-db.danmaku.comment-colors */
-const COMMENT_COLORS = [
-  "plain",
-  Accent.yellow,
-  Accent.pink,
-  Accent.cyan,
-  "plain",
-  Accent.green,
-  Accent.orange,
-  Accent.purple,
-] as const;
+const COMMENT_COLORS: Arr.NonEmptyReadonlyArray<Option.Option<AccentTone>> = [
+  Option.none(),
+  Option.some(Accent.yellow),
+  Option.some(Accent.pink),
+  Option.some(Accent.cyan),
+  Option.none(),
+  Option.some(Accent.green),
+  Option.some(Accent.orange),
+  Option.some(Accent.purple),
+];
 
-/** @stability experimental */
-export type CommentTone = (typeof COMMENT_COLORS)[number];
+/**
+ * @hime5 med-db.danmaku.comment-tone
+ * @stability experimental
+ */
+export type CommentTone = Option.Option<AccentTone>;
 
 /** @hime5 med-db.danmaku.lane-count */
 const LANE_COUNT = 4;

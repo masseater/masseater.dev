@@ -1,5 +1,7 @@
 import { Array as Arr, Record as Rec, String as Str, pipe } from "effect";
 
+import type { Mode } from "#/theme/index.ts";
+
 /**
  * @hime5 plover.design-system.theme-colors.names
  * @stability experimental
@@ -26,18 +28,12 @@ export const THEME_COLOR_NAMES = {
 export type ThemeColorName = keyof typeof THEME_COLOR_NAMES;
 
 /**
- * @hime5 plover.design-system.theme-colors.scheme
- * @stability experimental
- */
-export type ResolvedScheme = "light" | "dark";
-
-/**
  * @hime5 plover.design-system.theme-colors
  * @stability experimental
  */
 export interface ThemeColors {
   readonly colors: Readonly<Record<ThemeColorName, string>>;
-  readonly scheme: ResolvedScheme;
+  readonly scheme: Mode;
   readonly mono: string;
   readonly body: string;
 }
@@ -45,7 +41,7 @@ export interface ThemeColors {
 /** @hime5 plover.design-system.theme-colors.probe */
 const PROBE = "outline-color";
 
-const schemeOf = (node: Element): ResolvedScheme => {
+const schemeOf = (node: Element): Mode => {
   const declared = getComputedStyle(node).colorScheme;
   const words = Str.split(" ")(declared);
   if (Arr.contains(words, "dark") && !Arr.contains(words, "light")) {

@@ -8,8 +8,11 @@ import { flagged, numberText, shownWhen, styled } from "./attributed.ts";
 import type { Size } from "./attributed.ts";
 import type { HtmlElement, VoidHtmlElement } from "./element.ts";
 
-/** @hime5 plover.design-system.heading-tags */
-const HEADING_TAGS = { 1: "h1", 2: "h2", 3: "h3", 4: "h4", 5: "h5", 6: "h6" } as const;
+/**
+ * @hime5 plover.design-system.heading-tags
+ * @internal
+ */
+export const HEADING_TAGS = { 1: "h1", 2: "h2", 3: "h3", 4: "h4", 5: "h5", 6: "h6" } as const;
 
 /** @stability experimental */
 export type HeadingLevel = keyof typeof HEADING_TAGS;

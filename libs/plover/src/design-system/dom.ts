@@ -1,17 +1,18 @@
 import { Array as Arr, Option, Predicate, Record as Rec, pipe } from "effect";
 import type { IconNode } from "lucide";
 
-import type { REPLACED_TAGS } from "#/raw-elements.ts";
+import type { ReplacedTag } from "#/raw-elements.ts";
 
 import { flagged, styled, trait } from "./attributed.ts";
 import type { Attributed, Size } from "./attributed.ts";
+import { HEADING_TAGS } from "./text.ts";
 import type { ButtonSize, ButtonVariant, HeadingLevel } from "./text.ts";
 
-/** @stability experimental */
-type TagOf<Entry> = Entry extends readonly [infer Tag, string] ? Tag : never;
-
-/** @stability experimental */
-export type PlainTag = Exclude<keyof HTMLElementTagNameMap, TagOf<(typeof REPLACED_TAGS)[number]>>;
+/**
+ * @hime5 plover.design-system.dom.plain-tag
+ * @stability experimental
+ */
+export type PlainTag = Exclude<keyof HTMLElementTagNameMap, ReplacedTag>;
 
 /** @hime5 plover.design-system.dom.settable */
 interface Settable {
@@ -19,10 +20,7 @@ interface Settable {
   readonly replaceChildren: (...nodes: readonly (Node | string)[]) => void;
 }
 
-/**
- * @hime5 plover.design-system.dom.dom-element
- * @stability experimental
- */
+/** @stability experimental */
 export interface DomElement<Target> extends Attributed<DomElement<Target>> {
   readonly node: Target;
   readonly children: (...children: readonly (Node | string)[]) => Target;
@@ -72,10 +70,7 @@ export const DomButton = (
     "data-round": flagged(options.round),
   });
 
-/**
- * @hime5 plover.design-system.dom.toggle-size
- * @stability experimental
- */
+/** @stability experimental */
 export type ToggleSize = Extract<Size, "xs" | "sm">;
 
 /** @stability experimental */
@@ -99,9 +94,6 @@ export const pressToggle = (node: Element, pressed: boolean): void => {
   node.setAttribute("aria-pressed", String(pressed));
   node.toggleAttribute("data-pressed", pressed);
 };
-
-/** @hime5 plover.design-system.dom.heading-tags */
-const HEADING_TAGS = { 1: "h1", 2: "h2", 3: "h3", 4: "h4", 5: "h5", 6: "h6" } as const;
 
 /** @stability experimental */
 export const DomHeading = (

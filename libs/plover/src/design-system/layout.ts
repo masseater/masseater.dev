@@ -1,8 +1,8 @@
-import { Option, Predicate, pipe } from "effect";
+import { Predicate } from "effect";
 
 import type { RegisteredSeries, RegisteredTone } from "#/model/index.ts";
 
-import { flagged, shownWhen, styled, trait } from "./attributed.ts";
+import { flagged, numberText, shownWhen, styled, trait } from "./attributed.ts";
 import type { Align, Attributed, Edge, Justify, Size, Space } from "./attributed.ts";
 
 /**
@@ -55,30 +55,20 @@ export const Cluster = <Out>(
   });
 
 /** @hime5 plover.design-system.grid-columns */
-const COLUMNS = { 2: "2", 3: "3", 4: "4", 6: "6" } as const;
+const COLUMNS = { 2: true, 3: true, 4: true, 6: true } as const;
 
 /** @stability experimental */
 export type GridColumns = keyof typeof COLUMNS;
 
 /** @hime5 plover.design-system.skeleton-lines */
-const LINES = { 1: "1", 2: "2", 3: "3" } as const;
+const LINES = { 1: true, 2: true, 3: true } as const;
 
 /** @stability experimental */
 export type SkeletonLines = keyof typeof LINES;
 
-const columnsText = (columns: GridColumns | undefined): string | undefined =>
-  pipe(
-    Option.fromUndefinedOr(columns),
-    Option.map((count) => COLUMNS[count]),
-    Option.getOrUndefined,
-  );
+const columnsText = numberText;
 
-const linesText = (lines: SkeletonLines | undefined): string | undefined =>
-  pipe(
-    Option.fromUndefinedOr(lines),
-    Option.map((count) => LINES[count]),
-    Option.getOrUndefined,
-  );
+const linesText = numberText;
 
 /** @stability experimental */
 export const Grid = <Out>(
