@@ -1,13 +1,11 @@
 import type { FumxPlugin, Plugins } from "@masseater.dev/fumx-studio/plugin";
 import type { Song as FumxSong } from "@r_masseater/fumx";
-import { SongSchema } from "@r_masseater/fumx";
 import {
   Array as Arr,
   Effect,
   ManagedRuntime,
   Option,
   Record as Rec,
-  Schema,
   String as Str,
   pipe,
 } from "effect";
@@ -22,15 +20,17 @@ const fumxSongs = import.meta.glob<string>("./catalog/*/song.fumx", {
   import: "default",
 });
 
-const decodeSong = Schema.decodeEffect(Schema.fromJsonString(SongSchema));
-
 /** @hime5 ai-produced.fumx-sources.song-runtime */
 const songRuntime = ManagedRuntime.make(FetchHttpClient.layer);
 
 const songAt = (url: string): Effect.Effect<FumxSong, never, HttpClient.HttpClient> =>
   HttpClient.get(url).pipe(
     Effect.flatMap((response) => response.text),
-    Effect.flatMap(decodeSong),
+    Effect.flatMap((text) =>
+      Effect.promise(() => import("#/song/song-json.ts")).pipe(
+        Effect.flatMap(({ decodeSong }) => decodeSong(text)),
+      ),
+    ),
     Effect.orDie,
   );
 
