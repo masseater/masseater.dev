@@ -1811,6 +1811,9 @@ importers:
       '@effect/tsgo':
         specifier: catalog:stack
         version: 0.77.1
+      '@effect/vitest':
+        specifier: 'catalog:'
+        version: 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(vitest@5.1.2)
       '@r_masseater/web-vitals-flow':
         specifier: 'catalog:'
         version: 0.8.0(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(redis@6.2.1(@opentelemetry/api@1.10.0)))(@r_masseater/node-repo@0.11.0(31acfb1181169a621d2a8d69bb9afded))(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(supports-color@10.2.2)(yauzl@3.4.0)
