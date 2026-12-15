@@ -38,7 +38,7 @@ export const PlotFrame = <Msg>({
 }>): HtmlElement<Msg, "div"> =>
   Plot(html.div, heightOf(size)).children(
     Text(PlotArea(html.svg, { inset }), { quiet: true })
-      .attrs({ role: "img", "aria-label": label })
+      .attrs({ role: "img", "aria-label": label, width: "100%", height: "100%" })
       .children(...marks),
     PlotArea(html.div, { inset, overlay: true }).children(...overlay),
   );
