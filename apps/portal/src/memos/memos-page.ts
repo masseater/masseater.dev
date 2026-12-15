@@ -1,4 +1,4 @@
-import { formatNumber } from "@masseater.dev/plover";
+import { formatNumber, shown } from "@masseater.dev/plover";
 import {
   Cluster,
   Link,
@@ -17,7 +17,7 @@ import { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { Card, CardHeader, Loaded, RowList, SearchField, currentOf } from "#/ui/index.ts";
+import { Card, CardHeader, RowList, SearchField, currentOf } from "#/ui/index.ts";
 import { MemoRow, ReadMemoProjects, ReadMemos } from "#/watashi/index.ts";
 import type { MemoValue, ProjectValue } from "#/watashi/index.ts";
 
@@ -153,18 +153,12 @@ export const MemosPage = Html.component({
       title: messages.text("memosPageList"),
     }).children(search);
     return Split(html.div, { gap: "lg", width: "sm" }).children(
-      Loaded({
-        html,
-        result: html.queries.projects,
-        onSuccess: ({ projects }) => ProjectList({ html, projects, active: project }),
-      }),
+      shown(html, html.queries.projects, ({ projects }) =>
+        ProjectList({ html, projects, active: project }),
+      ),
       Card(html).children(
         header,
-        Loaded({
-          html,
-          result: html.queries.memos,
-          onSuccess: ({ items }) => MemoList({ html, items }),
-        }),
+        shown(html, html.queries.memos, ({ items }) => MemoList({ html, items })),
       ),
     );
   },

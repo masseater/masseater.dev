@@ -1,3 +1,4 @@
+import { Confirmation } from "@masseater.dev/plover";
 import { Schema } from "effect";
 import { UiSchema } from "effect/ui";
 
@@ -7,7 +8,10 @@ import { UiSchema } from "effect/ui";
  */
 export const MemoMessage = UiSchema.TaggedEnum({
   SubmittedMemoForm: { description: Schema.String, content: Schema.String },
+  EditedMemo: {},
   SubmittedRetractForm: { reason: Schema.String },
+  ConfirmedRetract: { confirmation: Confirmation },
+  CancelledRetract: {},
   ClickedRestore: { rev: Schema.Int },
   SucceededChangeMemo: {},
   SucceededRetractMemo: { project: Schema.String },

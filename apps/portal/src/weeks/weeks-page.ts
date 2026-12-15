@@ -1,12 +1,12 @@
 import type { LocalizedText } from "@masseater.dev/plover";
-import { formatDateTime, verbatim } from "@masseater.dev/plover";
+import { formatDateTime, shown, verbatim } from "@masseater.dev/plover";
 import {
   Button,
   Cluster,
   Disclosure,
   DisclosureSummary,
   Heading,
-  Input,
+  HiddenInput,
   Page,
   SearchForm,
   Split,
@@ -20,7 +20,7 @@ import type { View } from "effect/ui";
 import { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/routes/index.ts";
-import { Loaded, SearchField, SelectField, messages } from "#/ui/index.ts";
+import { SearchField, SelectField, messages } from "#/ui/index.ts";
 import type { Choice } from "#/ui/index.ts";
 import { ReadWeeks, ViewNodes } from "#/watashi/index.ts";
 import type { MemoValue } from "#/watashi/index.ts";
@@ -152,10 +152,7 @@ const Toolbar = <Msg>({
       value: search.keyword,
     }),
     Cluster(SearchForm(html, { action: ACTION }), { gap: "sm", align: "end" }).children(
-      Input(html, { props: { value: search.keyword ?? "" } }).attrs({
-        name: "keyword",
-        type: "hidden",
-      }),
+      HiddenInput(html, { name: "keyword", value: search.keyword ?? "" }),
       select,
       apply,
     ),
@@ -193,11 +190,8 @@ export const WeeksPage = Html.component({
   update: (step) => step.model,
   view: (html) =>
     Page(html.div, { width: "md", padding: "none" }).children(
-      Loaded({
-        html,
-        result: html.queries.weeks,
-        onSuccess: ({ items }) =>
-          WeeksBody({ html, memos: items, search: html.props.route.search }),
-      }),
+      shown(html, html.queries.weeks, ({ items }) =>
+        WeeksBody({ html, memos: items, search: html.props.route.search }),
+      ),
     ),
 });

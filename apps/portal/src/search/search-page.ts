@@ -1,3 +1,4 @@
+import { shown } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
 import { Grid, Stack, Text } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
@@ -9,7 +10,7 @@ import { Html } from "effect/ui/html";
 import { AppRoute } from "#/routes/index.ts";
 import { HitRow, SearchSlides } from "#/slide/index.ts";
 import type { HitValue } from "#/slide/index.ts";
-import { Loaded, RowList, SearchField, Section, messages } from "#/ui/index.ts";
+import { RowList, SearchField, Section, messages } from "#/ui/index.ts";
 import { LifeList, MemoRow, ReadMemos, ReadRecords } from "#/watashi/index.ts";
 import type { MemoValue } from "#/watashi/index.ts";
 
@@ -40,17 +41,14 @@ const Found = <Msg, Value, Failure>({
   count: (value: Value) => number;
   list: (value: Value) => View.Content<Msg>;
 }>): View.Content<Msg> =>
-  Loaded({
-    html,
-    result,
-    onSuccess: (value) =>
-      Section({
-        html,
-        title,
-        meta: countMeta(count(value)),
-        children: [list(value)],
-      }).key(title),
-  });
+  shown(html, result, (value) =>
+    Section({
+      html,
+      title,
+      meta: countMeta(count(value)),
+      children: [list(value)],
+    }).key(title),
+  );
 
 const MemoList = <Msg>(html: Html.H<Msg>, memos: readonly MemoValue[]): HtmlElement<Msg, "ul"> =>
   RowList({ html, label: messages.text("searchPageMemos") }).children(

@@ -1,4 +1,5 @@
 import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import {
   Button,
   Cluster,
@@ -50,14 +51,14 @@ const MonthSelect = <Msg>({
   value,
 }: Readonly<{
   html: Html.H<Msg>;
-  label: string;
+  label: LocalizedText;
   months: readonly string[];
   name: string;
   value: string;
 }>): HtmlElement<Msg, "select"> =>
-  Text(NativeSelect(html), { numeric: true })
-    .attrs({ "aria-label": label, name })
-    .children(optionsOf({ html, months, value }));
+  Text(NativeSelect(html, { label, name }), { numeric: true }).children(
+    optionsOf({ html, months, value }),
+  );
 
 /** @stability experimental */
 export const PeriodForm = <Msg>({

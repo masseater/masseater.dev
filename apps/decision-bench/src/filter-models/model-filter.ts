@@ -51,9 +51,13 @@ export const ModelFilter = <Msg>({
 }: Readonly<{ html: Html.H<Msg>; controls: FilterControls<Msg> }>): HtmlElement<Msg, "search"> => {
   const placeholder = messages.text("filterPlaceholder");
   const input = Input(html, {
-    props: { value: controls.query },
-    onUpdate: ({ value }) => controls.onQuery(value),
-  }).attrs({ type: "search", "aria-label": placeholder, placeholder });
+    label: placeholder,
+    kind: "search",
+    autocomplete: "off",
+    value: controls.query,
+    placeholder,
+    onUpdate: controls.onQuery,
+  });
   const field = Text(Cluster(html.div, { gap: "xs", nowrap: true }), { quiet: true }).children(
     Icon(html, { node: Search }),
     input,

@@ -3,7 +3,6 @@ export type { HtmlRow } from "./data-table.ts";
 export { Facts } from "./facts.ts";
 export { FilteredList, ListResults, ListSearch } from "./filtered-list.ts";
 export { KeywordForm, SiteSearch } from "./keyword-form.ts";
-export { Loaded } from "./loaded.ts";
 export { Missing } from "./missing.ts";
 export { MoreRows } from "./more-rows.ts";
 export { Note } from "./note.ts";

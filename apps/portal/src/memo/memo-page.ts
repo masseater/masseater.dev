@@ -1,3 +1,5 @@
+import { shown } from "@masseater.dev/plover";
+import type { Confirmed } from "@masseater.dev/plover";
 import { EmptyState } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 import { Command, Router } from "effect/ui";
@@ -5,9 +7,8 @@ import { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { Loaded } from "#/ui/index.ts";
-import { ChangeMemo, ReadMemo } from "#/watashi/index.ts";
-import type { MemoChangeValue } from "#/watashi/index.ts";
+import { ChangeMemo, ReadMemo, RetractMemo } from "#/watashi/index.ts";
+import type { MemoChangeValue, MemoRetractValue } from "#/watashi/index.ts";
 
 import { MemoArticle } from "./memo-article.ts";
 import { MemoMessage } from "./memo-message.ts";
@@ -28,10 +29,19 @@ const change = (memoChange: MemoChangeValue): MemoCommand =>
     Command.match({ onSuccess: () => MemoMessage.SucceededChangeMemo(), onFailure: failed }),
   );
 
-const retract = (memoChange: MemoChangeValue & Readonly<{ project: string }>): MemoCommand =>
-  ChangeMemo.make({ change: memoChange }).pipe(
+const retract = (
+  memoRetract: MemoRetractValue,
+  confirmation: Confirmed,
+): Command.Issued<
+  typeof MemoMessage.Type,
+  RetractMemo,
+  Command.Result<typeof RetractMemo>,
+  "Effect",
+  Command.Failure<typeof RetractMemo>
+> =>
+  RetractMemo.make({ retract: memoRetract, confirmation }).pipe(
     Command.match({
-      onSuccess: () => MemoMessage.SucceededRetractMemo({ project: memoChange.project }),
+      onSuccess: () => MemoMessage.SucceededRetractMemo({ project: memoRetract.project }),
       onFailure: failed,
     }),
   );
@@ -40,7 +50,11 @@ const retract = (memoChange: MemoChangeValue & Readonly<{ project: string }>): M
 export const MemoPage = Html.component({
   name: "MemoPage",
   props: Schema.Struct({ route: AppRoute.subset(["Memo"]) }),
-  model: Schema.Struct({ failure: Schema.Option(Schema.String) }),
+  model: Schema.Struct({
+    failure: Schema.Option(Schema.String),
+    dirty: Schema.Boolean,
+    retracting: Schema.Option(Schema.String),
+  }),
   message: MemoMessage,
   queries: {
     detail: {
@@ -52,7 +66,7 @@ export const MemoPage = Html.component({
     },
   },
 }).make({
-  init: () => ({ failure: Option.none() }),
+  init: () => ({ failure: Option.none(), dirty: false, retracting: Option.none() }),
   update: {
     SubmittedMemoForm: (step, { description, content }) => {
       const { project, name } = step.props.route.params;
@@ -63,36 +77,41 @@ export const MemoPage = Html.component({
         .evolve({ failure: Option.none() })
         .run(change({ project, name, description, content }));
     },
+    EditedMemo: (step) => step.evolve({ dirty: true }),
     SubmittedRetractForm: (step, { reason }) => {
-      const { project, name } = step.props.route.params;
       if (Str.isEmpty(reason)) {
         return step.evolve({ failure: Option.some(messages.text("memoPageEmpty")) });
       }
-      return step
-        .evolve({ failure: Option.none() })
-        .run(retract({ project, name, retract: true, reason }));
+      return step.evolve({ failure: Option.none(), retracting: Option.some(reason) });
     },
+    ConfirmedRetract: (step, { confirmation }) => {
+      const { project, name } = step.props.route.params;
+      return Option.match(step.model.retracting, {
+        onNone: () => step.model,
+        onSome: (reason) =>
+          step
+            .evolve({ retracting: Option.none() })
+            .run(retract({ project, name, retract: true, reason }, confirmation)),
+      });
+    },
+    CancelledRetract: (step) => step.evolve({ retracting: Option.none() }),
     ClickedRestore: (step, { rev }) => {
       const { project, name } = step.props.route.params;
       return step.evolve({ failure: Option.none() }).run(change({ project, name, restoreTo: rev }));
     },
-    SucceededChangeMemo: (step) => step.evolve({ failure: Option.none() }),
+    SucceededChangeMemo: (step) => step.evolve({ failure: Option.none(), dirty: false }),
     SucceededRetractMemo: (step, { project }) =>
       step.run(Router.push(AppRoute, AppRoute.Memos({ search: { project } })).pipe(Command.asNoop)),
     FailedChangeMemo: (step, { text }) => step.evolve({ failure: Option.some(text) }),
   },
   view: (html, model) =>
-    Loaded({
-      html,
-      result: html.queries.detail,
-      onSuccess: ({ memo, revisions }) =>
-        pipe(
-          Arr.head(memo),
-          Option.match({
-            onNone: () => EmptyState(html, { title: messages.text("memoPageMissing") }),
-            onSome: (found) =>
-              MemoArticle({ html, memo: found, revisions, failure: model.failure }),
-          }),
-        ),
-    }),
+    shown(html, html.queries.detail, ({ memo, revisions }) =>
+      pipe(
+        Arr.head(memo),
+        Option.match({
+          onNone: () => EmptyState(html, { title: messages.text("memoPageMissing") }),
+          onSome: (found) => MemoArticle({ html, memo: found, revisions, editing: model }),
+        }),
+      ),
+    ),
 });

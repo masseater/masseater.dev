@@ -1,4 +1,4 @@
-import { verbatim } from "@masseater.dev/plover";
+import { shown, together, verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
 import {
   Cluster,
@@ -27,7 +27,7 @@ import {
   modelLabelOf,
   timesLabelOf,
 } from "#/schedule/index.ts";
-import { LoadedList, Section } from "#/ui/index.ts";
+import { Section } from "#/ui/index.ts";
 
 const columns = (): readonly ColumnHeading[] => [
   { key: "name", label: messages.text("columnName") },
@@ -162,10 +162,7 @@ export const SchedulesPage = Html.component({
   init: () => ({}),
   update: (step) => step.model,
   view: (html) =>
-    LoadedList({
-      html,
-      result: html.queries.schedules,
-      onEmpty: () => scheduleSection(html, []),
-      onSuccess: (schedules) => scheduleSection(html, schedules),
-    }),
+    shown(html, together({ schedules: html.queries.schedules }), ({ schedules }) =>
+      scheduleSection(html, schedules),
+    ),
 });

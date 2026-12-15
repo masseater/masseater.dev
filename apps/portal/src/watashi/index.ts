@@ -1,5 +1,6 @@
 /** @stability experimental */
 export { ChangeMemo } from "./change-memo.ts";
+export { RetractMemo } from "./retract-memo.ts";
 /** @stability experimental */
 export { ReadConversation } from "./read-conversation.ts";
 /** @stability experimental */
@@ -21,7 +22,7 @@ export { ReadWeeks } from "./read-weeks.ts";
 export { datedOf } from "./life-item.ts";
 export type { LifeItemValue } from "./life-item.ts";
 export type { MemoValue, ProjectValue } from "./memo.ts";
-export type { MemoChangeValue, RevisionValue } from "./memo-input.ts";
+export type { MemoChangeValue, MemoRetractValue, RevisionValue } from "./memo-input.ts";
 export { markdownOf, refsLabel, scopesOf, sectionId, sectionsOf, topicsOf } from "./profile.ts";
 export type {
   ProfileLineValue,

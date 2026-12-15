@@ -1,5 +1,5 @@
 import { verbatim } from "@masseater.dev/plover";
-import { Cluster, Heading, Link, List, Page, Text } from "@masseater.dev/plover/ui";
+import { Cluster, Heading, Link, List, Text, Main } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
@@ -21,7 +21,7 @@ export const SongListView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =
     songs,
     Arr.map((song, index) => SongItem({ html, priority: imagePriority(index), song })),
   );
-  return Page(html.main, { width: "xl", gap: "xl" }).children(
+  return Main(html, { width: "xl", gap: "xl" }).children(
     header,
     List(html.ul, { gap: "xl" }).children(items),
   );

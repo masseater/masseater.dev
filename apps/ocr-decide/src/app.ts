@@ -5,7 +5,7 @@ import {
 } from "@masseater.dev/cloudflare-account/path-site-pages";
 import { layout, page, pages, verbatim } from "@masseater.dev/plover";
 import type { LocalizedText, PageHead } from "@masseater.dev/plover";
-import { NotFoundHeading, Page } from "@masseater.dev/plover/ui";
+import { NotFoundHeading, Main } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { BROWSER_SOURCES } from "@r_masseater/ocr-decide";
 import type { Html } from "effect/ui/html";
@@ -22,7 +22,7 @@ const headOf = (title: () => LocalizedText) => (): PageHead => ({
 });
 
 const NotFound = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
-  Page(html.main, { width: "md" }).children(NotFoundHeading(html));
+  Main(html, { width: "md" }).children(NotFoundHeading(html));
 
 /**
  * @hime5 ocr-decide.app.app

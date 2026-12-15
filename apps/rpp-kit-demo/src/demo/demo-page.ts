@@ -1,4 +1,4 @@
-import { Page } from "@masseater.dev/plover/ui";
+import { Main } from "@masseater.dev/plover/ui";
 import { Schema } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -25,7 +25,7 @@ export const DemoPage = Html.component({
     Reported: (step, { output }) => step.evolve({ output: () => output }),
   },
   view: (html, model) =>
-    Page(html.main, { width: "lg", gap: "xl", padding: "xl" }).children(
+    Main(html, { width: "lg", gap: "xl", padding: "xl" }).children(
       Hero(html),
       Arrangement({
         html,

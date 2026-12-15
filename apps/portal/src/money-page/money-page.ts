@@ -1,4 +1,4 @@
-import { settled } from "@masseater.dev/plover";
+import { settled, shown } from "@masseater.dev/plover";
 import { Stack } from "@masseater.dev/plover/ui";
 import { Option, Record as Rec, Schema, String as Str, pipe } from "effect";
 import { Html } from "effect/ui/html";
@@ -7,7 +7,6 @@ import { ReadMoney, ReadTransactions } from "#/money/index.ts";
 import type { OverviewValue, TransactionsInputValue } from "#/money/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import type { MoneySearchValue } from "#/routes/index.ts";
-import { Loaded } from "#/ui/index.ts";
 
 import { MoneyOverview } from "./money-overview.ts";
 
@@ -54,12 +53,9 @@ export const MoneyPage = Html.component({
   view: (html) => {
     const { search } = html.props.route;
     return Stack(html.div, { gap: "lg" }).children(
-      Loaded({
-        html,
-        result: html.queries.money,
-        onSuccess: (overview) =>
-          MoneyOverview({ html, overview, page: html.queries.transactions, search }),
-      }),
+      shown(html, html.queries.money, (overview) =>
+        MoneyOverview({ html, overview, page: html.queries.transactions, search }),
+      ),
     );
   },
 });

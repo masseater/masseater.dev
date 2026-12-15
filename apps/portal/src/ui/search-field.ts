@@ -1,5 +1,5 @@
 import type { LocalizedText } from "@masseater.dev/plover";
-import { Input, SearchForm } from "@masseater.dev/plover/ui";
+import { HiddenInput, Input, SearchForm } from "@masseater.dev/plover/ui";
 import type { HtmlElement, VoidHtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 import type { Html } from "effect/ui/html";
@@ -19,9 +19,7 @@ const hiddenOf = <Msg>({
     Rec.map(Option.fromUndefinedOr),
     Rec.getSomes,
     Rec.toEntries,
-    Arr.map(([name, value]) =>
-      Input(html, { props: { value } }).key(name).attrs({ name, type: "hidden" }),
-    ),
+    Arr.map(([name, value]) => HiddenInput(html, { name, value })),
   );
 
 /** @stability experimental */
@@ -41,13 +39,13 @@ export const SearchField = <Msg>({
   html.search.children(
     SearchForm(html, { action }).children(
       ...hiddenOf({ html, kept }),
-      Input(html, { props: { value: value ?? "" } }).attrs({
-        "aria-label": label,
-        enterkeyhint: "search",
+      Input(html, {
+        label,
+        kind: "search",
+        autocomplete: "off",
         name: "keyword",
+        value: value ?? "",
         placeholder: label,
-        spellcheck: "false",
-        type: "search",
-      }),
+      }).attrs({ enterkeyhint: "search", spellcheck: "false" }),
     ),
   );

@@ -1,4 +1,5 @@
-import { Button, Form, Input, SearchForm } from "@masseater.dev/plover/ui";
+import type { LocalizedText } from "@masseater.dev/plover";
+import { Button, FilterForm, Input, SearchForm } from "@masseater.dev/plover/ui";
 import type { HtmlElement, VoidHtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
@@ -12,20 +13,21 @@ const NAME = "keyword";
  * @hime5 med-db.keyword-form.field
  * @stability experimental
  */
-export type Field = Readonly<{ label: string; keyword: string | undefined }>;
+export type Field = Readonly<{ label: LocalizedText; keyword: string | undefined }>;
 
 const input = <Msg>(
   html: Html.H<Msg>,
   { label, keyword, typed }: Field & Readonly<{ typed?: ((keyword: string) => Msg) | undefined }>,
 ): VoidHtmlElement<Msg, "input"> =>
   Input(html, {
-    props: { value: keyword ?? "" },
-    onUpdate: typed && (({ value }): Msg => typed(value)),
-  }).attrs({
-    type: "search",
+    label,
+    kind: "search",
+    autocomplete: "off",
     name: NAME,
+    value: keyword ?? "",
     placeholder: label,
-    "aria-label": label,
+    onUpdate: typed,
+  }).attrs({
     enterkeyhint: "search",
     autocorrect: "off",
     autocapitalize: "none",
@@ -52,9 +54,9 @@ export const KeywordFilter = <Msg>(
   }: Field & Readonly<{ typed: (keyword: string) => Msg; submitted: Msg }>,
 ): HtmlElement<Msg, "search"> =>
   html.search.children(
-    Form(html, {
-      onEmit: () => submitted,
-      view: (form) => form.root(html.form).children(input(html, { ...field, typed }), submit(html)),
+    FilterForm(html, {
+      onSubmit: submitted,
+      children: [input(html, { ...field, typed }), submit(html)],
     }),
   );
 
