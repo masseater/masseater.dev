@@ -28,8 +28,8 @@ export const runInspectionLive = RunInspection.toLayer(({ apiKey, ...request }) 
   Stream.unwrap(
     Effect.all(
       [
-        Effect.promise(() => import("#/inspection/inspect-events.ts")),
-        Effect.promise(() => import("#/inspection/open-router.ts")),
+        Effect.promise(() => import("./inspect-events.ts")),
+        Effect.promise(() => import("./open-router.ts")),
       ],
       { concurrency: "unbounded" },
     ).pipe(
