@@ -25,7 +25,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+      - id: setup
+        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
         with:
           cache: "true"
           save: "false"
@@ -36,6 +37,7 @@ jobs:
           sccache: "false"
           telemetry: "false"
       - id: packages
+        working-directory: ${{ steps.setup.outputs.root }}
         run: vp run -r task-packages daily --only "$ONLY"
         env:
           ONLY: ${{ inputs.only }}
@@ -67,7 +69,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+      - id: setup
+        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
         with:
           cache: "true"
           save: "false"
@@ -85,6 +88,7 @@ jobs:
           shared-key: daily-${{ matrix.package.name }}
           save-if: ${{ strategy.job-index == 0 }}
       - id: persisted
+        working-directory: ${{ steps.setup.outputs.root }}
         if: matrix.package.persist
         run: vp run -r find-persist-run
         env:
@@ -98,10 +102,12 @@ jobs:
           run-id: ${{ steps.persisted.outputs.run_id }}
           github-token: ${{ github.token }}
       - if: matrix.package.persist && steps.persisted.outputs.run_id != ''
+        working-directory: ${{ steps.setup.outputs.root }}
         run: vp run -r unpack-persist
         env:
           DIRECTORY: ${{ matrix.package.directory }}
       - id: daily
+        working-directory: ${{ steps.setup.outputs.root }}
         run: vp run --filter "./$DIRECTORY" daily
         env:
           DIRECTORY: ${{ matrix.package.directory }}
@@ -114,17 +120,20 @@ jobs:
         with:
           only: ""
       - if: matrix.package.deploy && steps.daily.outputs.deploy != 'false'
+        working-directory: ${{ steps.setup.outputs.root }}
         run: vp run --filter "./$DIRECTORY" daily:deploy
         env:
           DIRECTORY: ${{ matrix.package.directory }}
           ITEM: ${{ matrix.package.item }}
       - if: ${{ !cancelled() && matrix.package.finally }}
+        working-directory: ${{ steps.setup.outputs.root }}
         run: vp run --filter "./$DIRECTORY" daily:finally
         env:
           DIRECTORY: ${{ matrix.package.directory }}
           ITEM: ${{ matrix.package.item }}
           GH_TOKEN: ${{ github.token }}
       - if: ${{ !cancelled() && matrix.package.persist }}
+        working-directory: ${{ steps.setup.outputs.root }}
         run: vp run -r pack-persist
         env:
           DIRECTORY: ${{ matrix.package.directory }}
@@ -141,6 +150,7 @@ jobs:
         with:
           suffix: -${{ matrix.package.key }}
       - if: ${{ !cancelled() && steps.daily.outputs.resume == 'true' }}
+        working-directory: ${{ steps.setup.outputs.root }}
         run: vp run -r continue-daily
         env:
           GH_TOKEN: ${{ github.token }}
@@ -160,7 +170,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+      - id: setup
+        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
         with:
           cache: "true"
           save: "false"
@@ -174,6 +185,7 @@ jobs:
         with:
           only: ""
       - run: vp run -r daily:after
+        working-directory: ${{ steps.setup.outputs.root }}
 
   finished:
     needs: [plan, run, after]

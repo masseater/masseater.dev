@@ -21,7 +21,7 @@ const ENDPOINT = "https://watashi.masseater.dev/api/conversations";
 const FILE = "kind=claude-code&session=session-1&file=main";
 
 /** @hime5 watashi-mcp.conversation-api.test.first-object */
-const FIRST_OBJECT = "claude-code/session-1/main/000000000000-10.jsonl.gz";
+const FIRST_OBJECT = "claude-code/session-1/main/000000000000-10.jsonl.zst";
 
 /** @hime5 watashi-mcp.conversation-api.test.gzip-first */
 const GZIP_FIRST = 31;
@@ -38,8 +38,8 @@ const ZSTD_MAGIC = 4_247_762_216;
 /** @hime5 watashi-mcp.conversation-api.test.zstd */
 const ZSTD = new Uint8Array(new Uint32Array([ZSTD_MAGIC]).buffer);
 
-/** @hime5 watashi-mcp.conversation-api.test.first-zstd-object */
-const FIRST_ZSTD_OBJECT = "claude-code/session-1/main/000000000000-10.jsonl.zst";
+/** @hime5 watashi-mcp.conversation-api.test.bad-request */
+const BAD_REQUEST = 400;
 
 /** @hime5 watashi-mcp.conversation-api.test.ok */
 const OK = 200;
@@ -83,7 +83,7 @@ const offsetWith = (headers: HeadersInit): Effect.Effect<Reply> =>
 /** @hime5 watashi-mcp.conversation-api.test.offset */
 const offset = offsetWith(SIGNED);
 
-const chunk = (range: Readonly<{ start: number; end: number }>, body = GZIP): Request =>
+const chunk = (range: Readonly<{ start: number; end: number }>, body = ZSTD): Request =>
   new Request(
     `${ENDPOINT}?${FILE}&start=${range.start}&end=${range.end}&redactions=0&cwd=%2Fhome&source=claude-code-local&remoteSession=`,
     { method: "PUT", headers: SIGNED, body },
@@ -126,14 +126,14 @@ it.effect("Access を通った要求は受け、保存済みの末尾を返す",
   ),
 );
 
-it.effect("zstd の本文は .jsonl.zst として置く", () =>
+it.effect("zstd でない本文は 400 で断り、何も置かない", () =>
   provided(
-    Effect.gen(function* storesZstd() {
+    Effect.gen(function* refusesGzip() {
       yield* reset;
-      const stored = yield* send(chunk(FIRST, ZSTD));
+      const refused = yield* send(chunk(FIRST, GZIP));
 
-      expect(stored).toStrictEqual({ status: OK, body: { committed: FIRST.end } });
-      expect([...objects.keys()]).toStrictEqual([FIRST_ZSTD_OBJECT]);
+      expect(refused).toStrictEqual({ status: BAD_REQUEST, body: { error: "body must be zstd" } });
+      expect([...objects.keys()]).toStrictEqual([]);
     }),
   ),
 );

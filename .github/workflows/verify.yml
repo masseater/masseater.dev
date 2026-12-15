@@ -46,7 +46,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+      - id: setup
+        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
         with:
           cache: "true"
           save: "false"
@@ -143,7 +144,8 @@ jobs:
           persist-credentials: false
           repository: masseater/skills
           path: .skills-checkout
-      - uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+      - id: setup
+        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
         with:
           cache: "true"
           save: "false"
@@ -154,10 +156,13 @@ jobs:
           sccache: "false"
           telemetry: "false"
       - run: vp run -r github-token
+        working-directory: ${{ steps.setup.outputs.root }}
       - run: vp run -r private-names
+        working-directory: ${{ steps.setup.outputs.root }}
         env:
           CHECKOUTS: ${{ github.workspace }} ${{ github.workspace }}/.skills-checkout
       - if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        working-directory: ${{ steps.setup.outputs.root }}
         run: vp run -r deploy-failure
         env:
           GH_TOKEN: ${{ github.token }}

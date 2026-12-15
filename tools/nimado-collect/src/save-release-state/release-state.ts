@@ -1,5 +1,17 @@
+import { createZstdCompress, createZstdDecompress } from "node:zlib";
+
+import { pipeThroughSimple } from "@effect/platform-node/NodeStream";
 import { mustSucceed, outputOf, succeeds } from "@r_masseater/node-repo/process";
-import { Array as Arr, Config, Effect, FileSystem, Path, String as Str, pipe } from "effect";
+import {
+  Array as Arr,
+  Config,
+  Effect,
+  FileSystem,
+  Path,
+  Stream,
+  String as Str,
+  pipe,
+} from "effect";
 
 import { CATALOG_FILE, NICO_FILE } from "#/catalog/index.ts";
 
@@ -15,15 +27,6 @@ const TITLE = "nimado data";
 /** @hime5 nimado-collect.release-state.zstd */
 const ZSTD = ".zst";
 
-/** @hime5 nimado-collect.release-state.nico-days */
-const NICO_DAYS = "data/days/nico";
-
-/** @hime5 nimado-collect.release-state.nico-days-archive */
-const NICO_DAYS_ARCHIVE = "nico-days.tar.zst";
-
-/** @hime5 nimado-collect.release-state.no-assets */
-const NO_ASSETS = 0;
-
 /** @hime5 nimado-collect.release-state.compressed */
 const COMPRESSED = [CATALOG_FILE, NICO_FILE];
 
@@ -33,8 +36,8 @@ const run = (command: string, args: readonly string[]): ReturnType<typeof mustSu
 /** @hime5 nimado-collect.release-state.repository */
 const repository = Config.String("GITHUB_REPOSITORY");
 
-const assetCount = Effect.fn("state.assets")(function* assetCountOf(repo: string) {
-  const count = yield* outputOf({
+const assetNames = Effect.fn("state.asset-names")(function* assetNamesOf(repo: string) {
+  const names = yield* outputOf({
     command: "gh",
     args: [
       "release",
@@ -45,10 +48,10 @@ const assetCount = Effect.fn("state.assets")(function* assetCountOf(repo: string
       "--json",
       "assets",
       "--jq",
-      ".assets | length",
+      ".assets[].name",
     ],
   });
-  return Number(Str.trim(count));
+  return pipe(names, Str.split("\n"), Arr.map(Str.trim), Arr.filter(Str.isNonEmpty));
 });
 
 const createRelease = (repo: string): ReturnType<typeof run> =>
@@ -65,36 +68,43 @@ const createRelease = (repo: string): ReturnType<typeof run> =>
     NOTES,
   ]);
 
-const decompress = Effect.fn("state.decompress")(function* decompress(state: string) {
+const unzstdFile = Effect.fn("state.unzstd")(function* unzstdFile(state: string, name: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const zipped = pipe(
-    COMPRESSED,
-    Arr.map((name) => path.join(state, `${name}${ZSTD}`)),
-  );
-  const present = yield* pipe(
-    zipped,
-    Effect.filter((file) => fileSystem.exists(file)),
-  );
-  yield* Effect.forEach(present, (file) => run("zstd", ["-d", "-f", "--rm", file]), {
-    concurrency: 1,
-    discard: true,
-  });
-  const archive = path.join(state, NICO_DAYS_ARCHIVE);
-  const archived = yield* fileSystem.exists(archive);
-  if (archived) {
-    yield* run("tar", ["--zstd", "-xf", archive, "-C", state]);
-    yield* fileSystem.remove(archive);
+  const packed = path.join(state, `${name}${ZSTD}`);
+  if (!(yield* fileSystem.exists(packed))) {
+    return;
   }
+  const sink = fileSystem.sink(path.join(state, name));
+  yield* fileSystem.stream(packed).pipe(
+    pipeThroughSimple(() => createZstdDecompress()),
+    Stream.orDie,
+    Stream.run(sink),
+  );
+  yield* fileSystem.remove(packed);
 });
 
 const download = Effect.fn("state.download")(function* download(state: string, repo: string) {
-  const assets = yield* assetCount(repo);
-  if (assets === NO_ASSETS) {
+  const assets = yield* assetNames(repo);
+  if (!Arr.isReadonlyArrayNonEmpty(assets)) {
     return;
   }
-  yield* run("gh", ["release", "download", RELEASE, "--repo", repo, "--dir", state, "--clobber"]);
-  yield* decompress(state);
+  yield* run("gh", [
+    "release",
+    "download",
+    RELEASE,
+    "--repo",
+    repo,
+    "--dir",
+    state,
+    "--pattern",
+    `*${ZSTD}`,
+    "--clobber",
+  ]);
+  yield* Effect.forEach(COMPRESSED, (name) => unzstdFile(state, name), {
+    concurrency: 1,
+    discard: true,
+  });
 });
 
 /** @internal */
@@ -113,53 +123,57 @@ export const restoreState = Effect.fn("state.restore")(function* restoreStateInt
   yield* download(state, repo);
 });
 
-const compressed = Effect.fn("state.compress")(function* compressed(state: string) {
+const zstdFile = Effect.fn("state.zstd")(function* zstdFile(file: string) {
+  const fileSystem = yield* FileSystem.FileSystem;
+  const packed = `${file}${ZSTD}`;
+  yield* fileSystem.stream(file).pipe(
+    pipeThroughSimple(() => createZstdCompress()),
+    Stream.orDie,
+    Stream.run(fileSystem.sink(packed)),
+  );
+  return packed;
+});
+
+const removeOthers = Effect.fn("state.remove-others")(function* removeOthers(
+  repo: string,
+  kept: readonly string[],
+) {
+  const names = yield* assetNames(repo);
+  const others = pipe(
+    names,
+    Arr.filter((name) => !Arr.contains(kept, name)),
+  );
+  yield* Effect.forEach(
+    others,
+    (name) => run("gh", ["release", "delete-asset", RELEASE, name, "--repo", repo, "--yes"]),
+    { concurrency: 1, discard: true },
+  );
+});
+
+const uploadState = Effect.fn("state.upload")(function* uploadStateFrom(state: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
+  const repo = yield* repository;
   const present = yield* pipe(
     COMPRESSED,
     Arr.map((name) => path.join(state, name)),
     Effect.filter((file) => fileSystem.exists(file)),
   );
-  yield* Effect.forEach(present, (file) => run("zstd", ["-k", "-f", file]), {
-    concurrency: 1,
-    discard: true,
-  });
-  return pipe(
-    present,
-    Arr.map((file) => `${file}${ZSTD}`),
-  );
-});
-
-const archiveNicoDays = Effect.fn("state.archive")(function* archiveNicoDays(
-  state: string,
-  upload: string,
-) {
-  const fileSystem = yield* FileSystem.FileSystem;
-  const path = yield* Path.Path;
-  const days = yield* fileSystem.exists(path.join(state, NICO_DAYS));
-  if (!days) {
-    return [];
-  }
-  const archive = path.join(upload, NICO_DAYS_ARCHIVE);
-  yield* run("tar", ["--zstd", "-cf", archive, "-C", state, NICO_DAYS]);
-  return [archive];
-});
-
-const uploadState = Effect.fn("state.upload")(function* uploadStateFrom(state: string) {
-  const fileSystem = yield* FileSystem.FileSystem;
-  const repo = yield* repository;
-  const upload = yield* fileSystem.makeTempDirectoryScoped();
-  const zipped = yield* compressed(state);
-  const archived = yield* archiveNicoDays(state, upload);
-  const files = [...zipped, ...archived];
+  const files = yield* Effect.forEach(present, zstdFile, { concurrency: 1 });
   if (!Arr.isReadonlyArrayNonEmpty(files)) {
     return;
   }
   yield* run("gh", ["release", "upload", RELEASE, "--repo", repo, "--clobber", ...files]);
+  yield* removeOthers(
+    repo,
+    pipe(
+      files,
+      Arr.map((file) => path.basename(file)),
+    ),
+  );
 });
 
 /** @internal */
 export const saveState = Effect.fn("state.save")(function* saveStateOf(state: string) {
-  yield* Effect.scoped(uploadState(state));
+  yield* uploadState(state);
 });
