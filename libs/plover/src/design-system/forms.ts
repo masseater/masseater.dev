@@ -1,4 +1,5 @@
 import { Option, Redacted } from "effect";
+import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 import { FileUp } from "lucide";
 
@@ -9,6 +10,7 @@ import type { HtmlElement, VoidHtmlElement } from "./element.ts";
 import { Input } from "./field.ts";
 import type { Labelled } from "./field.ts";
 import { Icon } from "./icon.ts";
+import { Form } from "./kit.ts";
 
 /** @stability experimental */
 export const SearchForm = <Msg>(
@@ -16,6 +18,16 @@ export const SearchForm = <Msg>(
   options: Readonly<{ action: string }>,
 ): HtmlElement<Msg, "form"> =>
   styled(html.form, "search-form", { action: options.action, method: "get" });
+
+/** @stability experimental */
+export const FilterForm = <Msg>(
+  html: Html.H<Msg>,
+  options: Readonly<{ onSubmit: Msg; children: View.Children<Msg, never> }>,
+): View.Content<Msg> =>
+  Form(html, {
+    onEmit: () => options.onSubmit,
+    view: (form) => form.root(styled(html.form, "search-form")).children(...options.children),
+  });
 
 /** @stability experimental */
 export const SelectOption = <Msg>(

@@ -2,6 +2,7 @@ import type { Schema } from "effect";
 import { Command as EffectCommand } from "effect/ui";
 import type { Component } from "effect/ui";
 
+import type { Confirmation } from "./confirmation.ts";
 import { keyed } from "./keyed.ts";
 import type { NoArgs } from "./keyed.ts";
 
@@ -12,7 +13,20 @@ function Service<Self>(): {
     Error extends Schema.Top = Schema.Never,
     const Group extends EffectCommand.GroupField<In> = never,
   >(
-    options?: EffectCommand.Service.Options<In, Success, Error, Group> & {
+    options: EffectCommand.Service.Options<In, Success, Error, Group> & {
+      readonly impact: "reversible";
+      readonly stream?: false | undefined;
+    },
+  ): EffectCommand.Service<Self, string, EffectCommand.ArgsOf<In>, Success, false, Error, Group>;
+  <
+    const In extends Schema.Struct.Fields & { readonly confirmation: typeof Confirmation },
+    Success extends Schema.Top = Component.NoopSchema,
+    Error extends Schema.Top = Schema.Never,
+    const Group extends EffectCommand.GroupField<In> = never,
+  >(
+    options: EffectCommand.Service.Options<In, Success, Error, Group> & {
+      readonly impact: "destructive";
+      readonly args: In;
       readonly stream?: false | undefined;
     },
   ): EffectCommand.Service<Self, string, EffectCommand.ArgsOf<In>, Success, false, Error, Group>;
@@ -23,6 +37,7 @@ function Service<Self>(): {
     const Group extends EffectCommand.GroupField<In> = never,
   >(
     options: EffectCommand.Service.Options<In, Success, Error, Group> & {
+      readonly impact: "reversible";
       readonly stream: true;
       readonly writes?: undefined;
     },

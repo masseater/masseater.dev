@@ -1,7 +1,6 @@
 import { shown } from "@masseater.dev/plover";
-import { Heading, Text, Main } from "@masseater.dev/plover/ui";
+import { Heading, Main } from "@masseater.dev/plover/ui";
 import { Schema } from "effect";
-import type { View } from "effect/ui";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
 
@@ -21,13 +20,7 @@ export const MeasurementsPageNoDeps = Html.component({
   init: () => ({}),
   update: (step) => step.model,
   view: (html) => {
-    const tables = shown(html.queries.summary, {
-      loading: () => [],
-      failed: (): View.Children<never, never> => [
-        Text(html.p).children(messages.text("measurementsFailed")),
-      ],
-      ready: (summary) => SummaryTables({ html, summary }),
-    });
+    const tables = shown(html, html.queries.summary, (summary) => SummaryTables({ html, summary }));
     return Main(html, { width: "md", gap: "xl" }).children(
       Heading(html, { level: 1, size: "lg" }).children(messages.text("measurementsTitle")),
       tables,

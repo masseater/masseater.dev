@@ -36,14 +36,12 @@ export const FailuresPage = Html.component({
     Answered: (step) => step.model,
   },
   view: (html) => {
-    const fragile = shown(html.queries.fragile, {
-      loading: () => messages.text("loading"),
-      failed: () => messages.text("loadFailed"),
-      ready: verbatim,
-    });
+    const fragile = shown(html, html.queries.fragile, (text) =>
+      html.p.attr("id", "fragile").children(verbatim(text)),
+    );
     return Main(html).children(
       Heading(html, { level: 1 }).children(messages.text("failures")),
-      html.p.attr("id", "fragile").children(fragile),
+      fragile,
       Button(html, { onPress: FailureMessage.ClickedThrow() })
         .attr("id", "throw")
         .children(messages.text("throw")),

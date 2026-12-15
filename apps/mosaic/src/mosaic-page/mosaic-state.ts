@@ -1,5 +1,5 @@
-import { settled, shownList } from "@masseater.dev/plover";
-import { Array, Option, pipe } from "effect";
+import { settled, settledList } from "@masseater.dev/plover";
+import { Array, Option, Predicate, pipe } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import type { Component } from "effect/ui";
 
@@ -14,9 +14,6 @@ export type Visits = Component.KeyedResults<typeof LoadVisit>;
 /** @stability experimental */
 export type TileResults = Component.KeyedResults<typeof LoadTiles>;
 
-/** @hime5 mosaic.mosaic-state.no-tiles */
-const NO_TILES: TileList = [];
-
 /** @stability experimental */
 export const visitResult = (
   visits: Visits,
@@ -25,6 +22,15 @@ export const visitResult = (
     Array.head(visits),
     Option.map(({ result }) => result),
   );
+
+/** @hime5 mosaic.mosaic-state.started */
+const started = Predicate.not(Predicate.isTagged("Initial"));
+
+/** @stability experimental */
+export const startedVisit = (
+  visits: Visits,
+): Option.Option<AsyncResult.AsyncResult<Visit, unknown>> =>
+  visitResult(visits).pipe(Option.filter(started));
 
 const loadedVisit = (visits: Visits): Option.Option<Visit> =>
   Option.flatMap(visitResult(visits), settled);
@@ -52,10 +58,7 @@ export const chunkPaths = ({
     Option.match({ onNone: () => [], onSome: (visit) => tileChunkPaths({ visit, selection }) }),
   );
 
-const noTiles = (): TileList => NO_TILES;
-
-const listOf = ({ result }: TileResults[number]): TileList =>
-  shownList(result, { loading: noTiles, failed: noTiles, empty: noTiles, ready: (tiles) => tiles });
+const listOf = ({ result }: TileResults[number]): TileList => settledList(result);
 
 /** @stability experimental */
 export const overlayState = ({

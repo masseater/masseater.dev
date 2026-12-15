@@ -4,20 +4,20 @@ import type { View } from "effect/ui";
 import { Html, HtmlHead } from "effect/ui/html";
 import { Toaster } from "effect/ui/kit";
 
-import { AppFrame } from "#/design-system/index.ts";
+import { AppFrame, FailedPage } from "#/design-system/index.ts";
 import { isMultilingual, currentLocale, directionOf } from "#/i18n/index.ts";
 import type { Localization, ShownLocale } from "#/i18n/index.ts";
 import type {
   AppServices,
   Held,
   ShellMsg,
-  ErrorView,
   PageHead,
   RoutesOf,
   Site,
   TransitionTypes,
   Visibility,
 } from "#/model/index.ts";
+import { traceIdOf } from "#/server-failures/index.ts";
 import { backgroundOf } from "#/theme/index.ts";
 import type { Theme } from "#/theme/index.ts";
 
@@ -32,7 +32,6 @@ export interface ShellParts<Route extends Readonly<{ _tag: string }>> {
   readonly theme: Theme;
   readonly i18n: Localization;
   readonly headOf: (route: Route) => PageHead;
-  readonly error: ErrorView;
   readonly visibility: Visibility;
   readonly transitionTypes: TransitionTypes<Route> | undefined;
 }
@@ -194,7 +193,6 @@ export const shellOf = <Route extends Readonly<{ _tag: string }>>({
   theme,
   i18n,
   headOf,
-  error,
   visibility,
   transitionTypes = NO_TRANSITION_TYPES,
 }: ShellParts<Route>): Shell<Route> => {
@@ -230,7 +228,7 @@ export const shellOf = <Route extends Readonly<{ _tag: string }>>({
         frameOf(html, { i18n, online: model.online }, () =>
           content(html, model.route, {
             onFailure: () => ShellMessage.Failed(),
-            fallback: () => error(html),
+            fallback: ({ cause }) => FailedPage(html, { traceId: traceIdOf(cause) }),
           }),
         ),
     })

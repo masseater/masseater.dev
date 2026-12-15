@@ -1,26 +1,14 @@
-import { Cluster, Heading, Stack } from "@masseater.dev/plover/ui";
+import { shown } from "@masseater.dev/plover";
+import { Heading, Stack } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
-import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
+import { Option, Schema, String as Str, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
-import type { SearchResults } from "#/catalog-views/index.ts";
-import { PersonLink } from "#/person/index.ts";
 import { SearchCatalog, withSearch } from "#/read-catalog/index.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { SongLink } from "#/song/index.ts";
-import { messages, KeywordForm, Loaded, PageSections, PillItem, Titled } from "#/ui/index.ts";
-import { VideoList, uploaderOf } from "#/video/index.ts";
+import { messages, KeywordForm, PageSections } from "#/ui/index.ts";
 
-const pills = <Msg>(
-  html: Html.H<Msg>,
-  items: readonly HtmlElement<Msg, "a">[],
-): HtmlElement<Msg, "ul"> => {
-  const listed = pipe(
-    items,
-    Arr.map((item, index) => PillItem(html).key(index.toString()).children(item)),
-  );
-  return Cluster(html.ul, { gap: "sm" }).attr("role", "list").children(listed);
-};
+import { SearchResultList } from "./search-results.ts";
 
 const keywordArgs = (keyword: string | undefined): Readonly<{ keyword: string }> | undefined =>
   pipe(
@@ -30,37 +18,6 @@ const keywordArgs = (keyword: string | undefined): Readonly<{ keyword: string }>
     Option.map((trimmed) => ({ keyword: trimmed })),
     Option.getOrUndefined,
   );
-
-const results = <Msg>(
-  html: Html.H<Msg>,
-  { songs, videos, people }: SearchResults,
-): HtmlElement<Msg, "div"> => {
-  const songLinks = pipe(
-    songs,
-    Arr.map((song) => SongLink(html, { id: song.id, title: `♪ ${song.title}` })),
-  );
-  const personLinks = pipe(
-    people,
-    Arr.map((person) => PersonLink(html, person)),
-  );
-  return Stack(html.div, { gap: "xl" }).children(
-    Titled(
-      html,
-      { title: messages.text("songsTitle"), count: songs.length },
-      pills(html, songLinks),
-    ),
-    Titled(
-      html,
-      { title: messages.text("videosTitle"), count: videos.length },
-      VideoList(html, { videos, describe: uploaderOf }),
-    ),
-    Titled(
-      html,
-      { title: messages.text("peopleTitle"), count: people.length },
-      pills(html, personLinks),
-    ),
-  );
-};
 
 const searchBox = <Msg>(html: Html.H<Msg>, keyword: string): HtmlElement<Msg, "div"> => {
   const form = KeywordForm(html, {
@@ -90,10 +47,7 @@ const SearchPageNoDeps = Html.component({
   update: (step) => step.model,
   view: (html) => {
     const keyword = html.props.route.search.keyword ?? "";
-    const found = Loaded(html, {
-      result: html.queries.results,
-      shown: (searched) => results(html, searched),
-    });
+    const found = shown(html, html.queries.results, (searched) => SearchResultList(html, searched));
     return PageSections(html).children(searchBox(html, keyword), found);
   },
 });

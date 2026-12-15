@@ -1,9 +1,7 @@
-import { SidebarFrame, SidebarInset, SkipLink, Main } from "@masseater.dev/plover/ui";
+import { SidebarFrame, SidebarInset, Main } from "@masseater.dev/plover/ui";
 import { Mount } from "effect/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
-
-import { messages } from "#/config/index.ts";
 
 import { DesktopSidebar } from "./desktop-sidebar.ts";
 import { Header } from "./header.ts";
@@ -29,13 +27,10 @@ export const Shell = ({
   state: ShellState;
   page: View.Outlet;
 }>): Html.Element<ShellMessageValue, never, Html.EventsOf<"div">, HTMLDivElement, "div"> => {
-  const main = Main(html, { width: "full", gap: "lg", padding: "lg" })
-    .attr("id", "content")
-    .children(page);
+  const main = Main(html, { width: "full", gap: "lg", padding: "lg" }).children(page);
   return SidebarFrame(html.div, { collapsed: !isOpen(state.sidebar) })
     .onMount(restored)
     .children(
-      SkipLink(html, { target: "content" }).children(messages.text("skipToContent")),
       DesktopSidebar({ html, state }),
       MobileMenu({ html, state }),
       SidebarInset(html.div).children(Header({ html, route: state.route }), main),

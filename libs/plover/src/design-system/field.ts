@@ -135,11 +135,23 @@ export const Field = <Msg>(
 /** @stability experimental */
 export const TextArea = <Msg>(
   html: Html.H<Msg>,
-  options: Readonly<{ label: Labelled; value: string; name?: string; required?: boolean }>,
-): VoidHtmlElement<Msg, "textarea"> =>
-  named(styled(html.textarea, "textarea"), options.label)
+  options: Readonly<{
+    label: Labelled;
+    value: string;
+    name?: string;
+    required?: boolean;
+    onUpdate?: ((value: string) => Msg) | undefined;
+  }>,
+): VoidHtmlElement<Msg, "textarea"> => {
+  const { onUpdate } = options;
+  const area = named(styled(html.textarea, "textarea"), options.label)
     .attrs({ name: options.name, required: flagged(options.required) })
     .value(options.value);
+  return Option.match(Option.fromUndefinedOr(onUpdate), {
+    onNone: () => area,
+    onSome: (updated) => area.on("input", ({ value }) => updated(value)),
+  });
+};
 
 /** @stability experimental */
 export const NativeSelect = <Msg>(

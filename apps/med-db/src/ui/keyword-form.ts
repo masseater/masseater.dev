@@ -1,5 +1,5 @@
 import type { LocalizedText } from "@masseater.dev/plover";
-import { Button, Form, Input, SearchForm } from "@masseater.dev/plover/ui";
+import { Button, FilterForm, Input, SearchForm } from "@masseater.dev/plover/ui";
 import type { HtmlElement, VoidHtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
@@ -54,9 +54,9 @@ export const KeywordFilter = <Msg>(
   }: Field & Readonly<{ typed: (keyword: string) => Msg; submitted: Msg }>,
 ): HtmlElement<Msg, "search"> =>
   html.search.children(
-    Form(html, {
-      onEmit: () => submitted,
-      view: (form) => form.root(html.form).children(input(html, { ...field, typed }), submit(html)),
+    FilterForm(html, {
+      onSubmit: submitted,
+      children: [input(html, { ...field, typed }), submit(html)],
     }),
   );
 

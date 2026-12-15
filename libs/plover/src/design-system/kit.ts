@@ -140,7 +140,7 @@ export const Fieldset = kitComponent("fieldset", KitFieldset);
 /** @stability experimental */
 export const FileDrop = kitComponent("file-drop", KitFileDrop);
 
-/** @stability experimental */
+/** @internal */
 export const Form = kitComponent("form", KitForm);
 
 /** @internal */

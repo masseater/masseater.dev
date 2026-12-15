@@ -1,4 +1,4 @@
-import { verbatim } from "@masseater.dev/plover";
+import { shown, verbatim } from "@masseater.dev/plover";
 import { Link, Text, Tone } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
@@ -7,7 +7,7 @@ import { Html } from "effect/ui/html";
 import { messages } from "#/config/index.ts";
 import { jstMinute } from "#/model/index.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { Loaded, Row, RowList, Section } from "#/ui/index.ts";
+import { Row, RowList, Section } from "#/ui/index.ts";
 import { ReadConversation } from "#/watashi/index.ts";
 import type { ConversationValue, UtteranceValue } from "#/watashi/index.ts";
 
@@ -81,18 +81,15 @@ export const ConversationPage = Html.component({
   init: () => ({}),
   update: (step) => step.model,
   view: (html) =>
-    Loaded({
-      html,
-      result: html.queries.conversation,
-      onSuccess: (conversation) =>
-        Section({
-          html,
-          title: messages.text("conversationPageTitle"),
-          meta: verbatim(conversation.sessionId),
-          children: [
-            Utterances({ html, utterances: conversation.utterances }),
-            MoreLink({ html, conversation }),
-          ],
-        }),
-    }),
+    shown(html, html.queries.conversation, (conversation) =>
+      Section({
+        html,
+        title: messages.text("conversationPageTitle"),
+        meta: verbatim(conversation.sessionId),
+        children: [
+          Utterances({ html, utterances: conversation.utterances }),
+          MoreLink({ html, conversation }),
+        ],
+      }),
+    ),
 });

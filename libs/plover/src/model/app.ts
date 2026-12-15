@@ -1,5 +1,6 @@
 import type { PageSources } from "@r_masseater/workers-otel/security-headers";
 import type { Effect, Schema, Types } from "effect";
+import type { AsyncResult } from "effect/reactivity";
 import type { Component, Route, Router, View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -102,7 +103,7 @@ export const PageTypeId: unique symbol = Symbol.for("plover/Page");
 /** @internal */
 export interface Failing<Msg> {
   readonly onFailure: () => Msg;
-  readonly fallback: () => View.Content<Msg>;
+  readonly fallback: (result: AsyncResult.Failure<never, unknown>) => View.Content<Msg>;
 }
 
 /** @stability experimental */
@@ -172,7 +173,6 @@ export interface Definition<Routes extends PageRoutes> {
   readonly shell?: Shell<Routes["Type"]>;
   readonly pages: PageMap<Routes>;
   readonly notFound: NotFound;
-  readonly error: ErrorView;
   readonly site: Site;
   readonly theme: AppTheme;
   readonly i18n: Localization;

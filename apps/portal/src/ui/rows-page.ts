@@ -1,3 +1,4 @@
+import { shown } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Schema } from "effect";
@@ -6,7 +7,6 @@ import { Html } from "effect/ui/html";
 
 import type { AppRouteValue } from "#/routes/index.ts";
 
-import { Loaded } from "./loaded.ts";
 import { RowList } from "./row-list.ts";
 import { Section } from "./section.ts";
 
@@ -59,11 +59,9 @@ export const rowsPage = <Route extends AppRouteValue, Value, Failure>({
         html,
         title: title(),
         children: [
-          Loaded({
-            html,
-            result: html.queries.rows,
-            onSuccess: (value) => RowList({ html, label: title() }).children(rows(html, value)),
-          }),
+          shown(html, html.queries.rows, (value) =>
+            RowList({ html, label: title() }).children(rows(html, value)),
+          ),
         ],
       }),
   });

@@ -56,11 +56,9 @@ const CreditsPageNoDeps = Html.component({
   update: (step) => step.model,
   view: (html) => {
     const { params, search } = html.props.route;
-    const list = shownList(html.queries.credits, {
-      loading: () => [],
-      failed: () => [],
-      empty: () => [],
-      ready: (tiles) => [CreditsList({ html, tiles })],
+    const list = shownList(html, html.queries.credits, {
+      empty: messages.text("noCredits"),
+      ready: (tiles) => CreditsList({ html, tiles }),
     });
     const back = Link(html, {
       href: AppRoute.print(AppRoute.Mosaic({ params, search: { seed: search.seed } })),

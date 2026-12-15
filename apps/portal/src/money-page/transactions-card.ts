@@ -1,4 +1,4 @@
-import { verbatim } from "@masseater.dev/plover";
+import { shown, verbatim } from "@masseater.dev/plover";
 import {
   Button,
   ButtonLink,
@@ -28,7 +28,7 @@ import type {
 } from "#/money/index.ts";
 import type { MoneySearchValue } from "#/routes/index.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { Loaded, Section, SelectField, messages } from "#/ui/index.ts";
+import { Section, SelectField, messages } from "#/ui/index.ts";
 import type { Choice } from "#/ui/index.ts";
 
 const columns = (): readonly ColumnHeading[] => [
@@ -54,7 +54,7 @@ type Labels = Readonly<{
 const Subline = <Msg>(html: Html.H<Msg>, text: string | null): HtmlElement<Msg, "p"> | null =>
   pipe(
     Option.fromNullOr(text),
-    Option.map((shown) => Text(html.p, { size: "xs", quiet: true }).children(shown)),
+    Option.map((note) => Text(html.p, { size: "xs", quiet: true }).children(note)),
     Option.getOrNull,
   );
 
@@ -262,11 +262,7 @@ export const TransactionsCard = <Msg, Failure>({
     title: messages.text("transactionsCardTitle"),
     children: [
       Filters({ html, period, search, settings }),
-      Loaded({
-        html,
-        result: page,
-        onSuccess: (found) => TransactionList({ html, labels, page: found, search }),
-      }),
+      shown(html, page, (found) => TransactionList({ html, labels, page: found, search })),
     ],
   });
 };

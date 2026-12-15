@@ -1,6 +1,6 @@
 import { page, pages, verbatim } from "@masseater.dev/plover";
 import type { PageHead } from "@masseater.dev/plover";
-import { FailedPage, NotFoundHeading, Main } from "@masseater.dev/plover/ui";
+import { NotFoundHeading, Main } from "@masseater.dev/plover/ui";
 
 import { SITE_NAME } from "#/config/index.ts";
 import { messages } from "#/messages.ts";
@@ -32,6 +32,5 @@ export const app = pages(AppRoute, {
   site: SITE,
   i18n: messages,
   theme,
-  error: FailedPage,
   visibility: "private",
 });

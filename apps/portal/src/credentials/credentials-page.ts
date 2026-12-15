@@ -1,4 +1,4 @@
-import { verbatim } from "@masseater.dev/plover";
+import { shown, together, verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
 import { Cluster, Code, Grid, Link, Stack, Text, Tone } from "@masseater.dev/plover/ui";
 import type { HtmlElement, RegisteredTone } from "@masseater.dev/plover/ui";
@@ -8,7 +8,7 @@ import { Html } from "effect/ui/html";
 
 import { ReadAgentToken, ReadCredentials } from "#/credential/index.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { Loaded, LoadedList, Row, RowList, Section, messages } from "#/ui/index.ts";
+import { Row, RowList, Section, messages } from "#/ui/index.ts";
 
 type Kind = CredentialState["kind"];
 
@@ -172,16 +172,9 @@ export const CredentialsPage = Html.component({
   update: (step) => step.model,
   view: (html) =>
     Grid(html.div, { gap: "lg", min: "lg" }).children(
-      LoadedList({
-        html,
-        result: html.queries.credentials,
-        onEmpty: () => sections(html, []),
-        onSuccess: (states) => sections(html, states),
-      }),
-      Loaded({
-        html,
-        result: html.queries.agent,
-        onSuccess: (token) => AgentSection({ html, token }),
-      }),
+      shown(html, together({ states: html.queries.credentials }), ({ states }) =>
+        sections(html, states),
+      ),
+      shown(html, html.queries.agent, (token) => AgentSection({ html, token })),
     ),
 });

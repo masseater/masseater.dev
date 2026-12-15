@@ -54,8 +54,6 @@ export const app = pages(TodoRoute, {
         Heading(html, { level: 1 }).attr("id", "missing").children(text("notFound")),
       ),
   },
-  error: (html) =>
-    Main(html).children(Heading(html, { level: 1 }).attr("id", "failed").children(text("failed"))),
   site: SITE,
   theme,
   i18n: messages,
