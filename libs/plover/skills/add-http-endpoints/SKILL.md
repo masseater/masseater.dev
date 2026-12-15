@@ -84,7 +84,7 @@ yield *
 
 ## Verify a webhook
 
-`verifiedWebhook({ secret })` reads the body of a [Standard Webhooks](https://www.standardwebhooks.com/) request and fails with `WebhookRefused` unless `webhook-signature` signs `webhook-id.webhook-timestamp.body` with the `whsec_` secret and the timestamp is within five minutes. Decode the body it returns with the schema.
+`verifiedWebhook({ secret })` reads the body of a Standard Webhooks request and fails with `WebhookRefused` unless `webhook-signature` signs `webhook-id.webhook-timestamp.body` with the `whsec_` secret and the timestamp is within five minutes. Decode the body it returns with the schema.
 
 ```ts no-check
 import { verifiedWebhook } from "@masseater.dev/plover/security";

@@ -20,7 +20,7 @@ This skill exists to let an AI guard a private app and sign people in with the p
 
 An app whose `visibility` is `"private"` is guarded by its Worker. A request passes when it carries a valid Cloudflare Access token for the app, or, when the app uses plover's login, when it carries the session of an allowed person. With neither configured, the Worker answers every request with 403 and a message that names the fix. Requests to `localhost` are not checked, so `vp dev` and tests that open `127.0.0.1` need no login.
 
-Each query and command also names who may call it with `access`, in a public app too. `Access.owner` admits the same callers as the guard of a private app, and `Access.authenticated` admits anyone signed in with plover's login. See [write-server-code](../write-server-code/SKILL.md).
+Each query and command also names who may call it with `access`, in a public app too. `Access.owner` admits the same callers as the guard of a private app, and `Access.authenticated` admits anyone signed in with plover's login. See <skill:@masseater.dev/plover#write-server-code>.
 
 | Who signs in                                     | Use                                                         |
 | ------------------------------------------------ | ----------------------------------------------------------- |
