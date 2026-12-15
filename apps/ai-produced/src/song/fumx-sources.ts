@@ -1,12 +1,41 @@
 import type { FumxPlugin, Plugins } from "@masseater.dev/fumx-studio/plugin";
 import type { Song as FumxSong } from "@r_masseater/fumx";
-import { Array as Arr, Effect, Option, Record as Rec, String as Str, pipe } from "effect";
+import { SongSchema } from "@r_masseater/fumx";
+import {
+  Array as Arr,
+  Effect,
+  ManagedRuntime,
+  Option,
+  Record as Rec,
+  Schema,
+  String as Str,
+  pipe,
+} from "effect";
+import { FetchHttpClient, HttpClient } from "effect/http";
 
 /** @hime5 ai-produced.fumx-sources.slug */
 const SLUG = 2;
 
 /** @hime5 ai-produced.fumx-sources.fumx-songs */
-const fumxSongs = import.meta.glob<FumxSong>("./catalog/*/song.fumx", { import: "song" });
+const fumxSongs = import.meta.glob<string>("./catalog/*/song.fumx", {
+  query: "?song-json",
+  import: "default",
+});
+
+const decodeSong = Schema.decodeEffect(Schema.fromJsonString(SongSchema));
+
+/** @hime5 ai-produced.fumx-sources.song-runtime */
+const songRuntime = ManagedRuntime.make(FetchHttpClient.layer);
+
+const songAt = (url: string): Effect.Effect<FumxSong, never, HttpClient.HttpClient> =>
+  HttpClient.get(url).pipe(
+    Effect.flatMap((response) => response.text),
+    Effect.flatMap(decodeSong),
+    Effect.orDie,
+  );
+
+const songLoad = (load: () => Promise<string>) => (): Promise<FumxSong> =>
+  songRuntime.runPromise(Effect.promise(load).pipe(Effect.flatMap(songAt)));
 
 /** @hime5 ai-produced.fumx-sources.plugin-modules */
 const pluginModules = import.meta.glob<FumxPlugin>("./catalog/*/plugins/*.ts", {
@@ -30,7 +59,12 @@ export const bySlug = <Value>(found: Readonly<Record<string, Value>>): ReadonlyM
   );
 
 /** @hime5 ai-produced.fumx-sources.fumx-by-slug */
-export const fumxBySlug = bySlug(fumxSongs);
+export const fumxBySlug: ReadonlyMap<string, () => Promise<FumxSong>> = new Map(
+  pipe(
+    [...bySlug(fumxSongs)],
+    Arr.map(([slug, load]): readonly [string, () => Promise<FumxSong>] => [slug, songLoad(load)]),
+  ),
+);
 
 /** @hime5 ai-produced.fumx-sources.loaded */
 type Loaded = readonly [string, FumxPlugin];

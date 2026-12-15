@@ -18,14 +18,17 @@ import { Mount } from "effect/ui";
 import { Html } from "effect/ui/html";
 
 import { facilities, lead, units } from "#/home/base.ts";
-import { startBase } from "#/home/start-base.ts";
 import { messages } from "#/messages.ts";
 
 /** @hime5 portfolio.home.home-page.destination */
 type Destination = Readonly<{ name: string; description: string; href: string }>;
 
 const StartBase = Mount.make("StartBase", {}, (host: HTMLElement) =>
-  untilUnmount(Effect.sync(() => startBase(host))),
+  untilUnmount(
+    Effect.promise(() => import("#/home/start-base.ts")).pipe(
+      Effect.map(({ startBase }) => startBase(host)),
+    ),
+  ),
 );
 
 const LinkList = <Msg>({

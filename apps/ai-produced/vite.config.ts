@@ -5,6 +5,7 @@ import { defineConfig, mergeConfig } from "vite-plus";
 
 import { BASE_PATH, site } from "./src/config/index.ts";
 import { messages } from "./src/messages.ts";
+import { songJson } from "./src/vite/index.ts";
 
 export default mergeConfig(
   pathSiteConfig({
@@ -18,7 +19,7 @@ export default mergeConfig(
       subtle: "#a1a1aa",
       ornament: "bars",
     },
-    plugins: [fumx()],
+    plugins: [songJson(), fumx()],
   }),
   defineConfig({
     msch: {
@@ -31,6 +32,6 @@ export default mergeConfig(
     },
     test: { pool: "threads" },
     plugins: [lapse()],
-    worker: { format: "es", plugins: () => [fumx()] },
+    worker: { format: "es", plugins: () => [songJson(), fumx()] },
   }),
 );

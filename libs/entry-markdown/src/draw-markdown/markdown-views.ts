@@ -1,5 +1,6 @@
 import { verbatim } from "@masseater.dev/plover";
 import { Image, Link, PreviewCard, Table } from "@masseater.dev/plover/ui";
+import type { ImagePriority } from "@masseater.dev/plover/ui";
 import { Option, Schema, pipe } from "effect";
 import { UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -23,7 +24,13 @@ export type FootnoteProps = Children & Readonly<{ href: string; id: string; labe
  * @stability experimental
  * @hime5 entry-markdown.draw-markdown.markdown-views.image-props
  */
-export type ImageProps = Readonly<{ src: string; alt: string; width?: number; height?: number }>;
+export type ImageProps = Readonly<{
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  priority?: ImagePriority;
+}>;
 
 /**
  * @stability experimental
@@ -110,10 +117,12 @@ const sizeOf = ({ width, height }: ImageProps): Readonly<{ width?: number; heigh
     Option.getOrElse(() => ({})),
   );
 
-const LazyImage: Component<ImageProps> = (image) => (html) => [
-  Image(html, { src: image.src, alt: verbatim(image.alt), ...sizeOf(image) }).attrs({
-    loading: "lazy",
-    decoding: "async",
+const MarkdownImage: Component<ImageProps> = (image) => (html) => [
+  Image(html, {
+    src: image.src,
+    alt: verbatim(image.alt),
+    priority: image.priority ?? "lazy",
+    ...sizeOf(image),
   }),
 ];
 
@@ -133,4 +142,4 @@ const ScrollTable: Component<TableProps> =
  * @hime5 entry-markdown.markdown-views.markdown-views
  * @stability experimental
  */
-export const markdownViews = { FootnoteRef, img: LazyImage, table: ScrollTable } as const;
+export const markdownViews = { FootnoteRef, img: MarkdownImage, table: ScrollTable } as const;

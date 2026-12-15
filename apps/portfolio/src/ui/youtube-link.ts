@@ -1,6 +1,6 @@
 import { verbatim } from "@masseater.dev/plover";
 import { Frame, Icon, Image, Link, Overlay, Text, VisuallyHidden } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import type { HtmlElement, ImagePriority } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 import { Play } from "lucide";
 
@@ -20,14 +20,25 @@ export const YouTubeLink = <Msg>({
   html,
   id,
   title,
-}: Readonly<{ html: Html.H<Msg>; id: string; title: string }>): HtmlElement<Msg, "a"> => {
+  priority,
+}: Readonly<{
+  html: Html.H<Msg>;
+  id: string;
+  title: string;
+  priority: ImagePriority;
+}>): HtmlElement<Msg, "a"> => {
   const caption = Text(Overlay(html.span, { at: "top", scrim: true }), { size: "sm" }).children(
     verbatim(title),
     VisuallyHidden(html.span).children(messages.text("newTabHint")),
   );
   const play = Overlay(html.span, { at: "fill" }).children(Icon(html, { node: Play }));
   return Frame(Link(html, { href: watchUrl(id), external: true }), { ratio: "video" }).children(
-    Image(html, { src: thumbnailUrl(id), alt: verbatim(""), ...THUMBNAIL }),
+    Image(html, {
+      src: thumbnailUrl(id),
+      alt: verbatim(""),
+      priority,
+      ...THUMBNAIL,
+    }),
     caption,
     play,
   );
