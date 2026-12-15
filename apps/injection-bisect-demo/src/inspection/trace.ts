@@ -38,7 +38,6 @@ const START = 0;
 /** @hime5 injection-bisect-demo.trace.pending */
 const PENDING: Answer = { status: "pending" };
 
-/** @hime5 injection-bisect-demo.trace.progress */
 type Progress = Exclude<InspectEvent, Readonly<{ type: "planned" }>>;
 
 const answerRow = (row: Row, event: Extract<InspectEvent, { type: "answered" }>): Row => {

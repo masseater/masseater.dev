@@ -66,7 +66,6 @@ const resultOf = (event: Extract<InspectEvent, { type: "done" }>): LocalizedText
   return messages.text("logInjected", { regions });
 };
 
-/** @hime5 injection-bisect-demo.log.logged */
 type Logged = Exclude<InspectEvent, Readonly<{ type: "planned" }>>;
 
 const isLogged = (event: InspectEvent): event is Logged => event.type !== "planned";
