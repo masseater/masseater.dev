@@ -72,7 +72,7 @@ test("parts of the design system, layout elements and elements handed to a kit p
   expect(
     invariantsOf(`
       import { Button, Dialog, Heading, Stack } from "@masseater.dev/plover/ui";
-      Stack(html.main, { gap: "md" }).children(
+      Stack(html.section, { gap: "md" }).children(
         Heading(html, { level: 1 }).children(title),
         Button(html, { onPress: Clicked() }).children(label),
         html.p.attr("id", "count").children(count),

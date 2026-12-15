@@ -24,7 +24,8 @@ export const confirmMessages = defineMessages({
   },
 });
 
-type ConfirmOptions<Msg> = Readonly<{
+/** @stability experimental */
+export type ConfirmOptions<Msg> = Readonly<{
   open: boolean;
   title: LocalizedText;
   description: LocalizedText;

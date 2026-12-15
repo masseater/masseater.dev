@@ -16,17 +16,23 @@ export type NotList<Found> = Found extends readonly unknown[]
   ? Readonly<{ "plover shows a list with shownList, which also needs empty": never }>
   : unknown;
 
-/** @stability experimental */
-export const shown = <Msg, Found, Failure, Out extends Shown<Msg>>(
+const matched = <Msg, Found, Failure, Out>(
   html: Html.H<Msg>,
-  result: AsyncResult.AsyncResult<Found, Failure> & NotList<Found>,
-  ready: (found: Found) => Out,
+  result: AsyncResult.AsyncResult<Found, Failure>,
+  ready: (found: Found) => Out | HtmlElement<Msg, "div">,
 ): Out | HtmlElement<Msg, "div"> =>
   AsyncResult.match(result, {
     onInitial: () => LoadingState(html),
     onFailure: ({ cause }) => FailedState(html, { traceId: traceIdOf(cause) }),
     onSuccess: ({ value }) => ready(value),
   });
+
+/** @stability experimental */
+export const shown = <Msg, Found, Failure, Out extends Shown<Msg>>(
+  html: Html.H<Msg>,
+  result: AsyncResult.AsyncResult<Found, Failure> & NotList<Found>,
+  ready: (found: Found) => Out,
+): Out | HtmlElement<Msg, "div"> => matched(html, result, ready);
 
 /** @stability experimental */
 export const shownList = <Msg, Item, Failure, Out extends Shown<Msg>>(
@@ -37,15 +43,12 @@ export const shownList = <Msg, Item, Failure, Out extends Shown<Msg>>(
     ready: (items: Arr.NonEmptyReadonlyArray<Item>) => Out;
   }>,
 ): Out | HtmlElement<Msg, "div"> =>
-  AsyncResult.match(result, {
-    onInitial: () => LoadingState(html),
-    onFailure: ({ cause }) => FailedState(html, { traceId: traceIdOf(cause) }),
-    onSuccess: ({ value }) =>
-      Arr.match(value, {
-        onEmpty: (): Out | HtmlElement<Msg, "div"> => EmptyState(html, { title: options.empty }),
-        onNonEmpty: options.ready,
-      }),
-  });
+  matched(html, result, (value) =>
+    Arr.match(value, {
+      onEmpty: (): Out | HtmlElement<Msg, "div"> => EmptyState(html, { title: options.empty }),
+      onNonEmpty: options.ready,
+    }),
+  );
 
 /** @stability experimental */
 export const settled = <Found, Failure>(

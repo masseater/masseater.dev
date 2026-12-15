@@ -16,7 +16,7 @@ import type { Html } from "effect/ui/html";
 import { messages } from "#/messages.ts";
 import { AddTodo, TodoMessage } from "#/todo/index.ts";
 
-type Message = typeof TodoMessage.Type;
+export type Message = typeof TodoMessage.Type;
 
 /**
  * @hime5 plover-todo.todo-list.editing

@@ -11,8 +11,11 @@ import { Icon } from "./icon.ts";
 import { FieldFrame, InputPart } from "./kit.ts";
 import { Stack } from "./layout.ts";
 
-/** @hime5 plover.design-system.field.control-tag */
-type ControlTag = "input" | "select" | "textarea" | "button";
+/**
+ * @hime5 plover.design-system.field.control-tag
+ * @stability experimental
+ */
+export type ControlTag = "input" | "select" | "textarea" | "button";
 
 /**
  * @hime5 plover.design-system.field.field-control

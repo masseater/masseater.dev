@@ -45,7 +45,7 @@ const FailedNote = (
   );
 
 /** @hime5 portal.memo.memo-article.editing */
-type Editing = Readonly<{
+export type Editing = Readonly<{
   failure: Option.Option<string>;
   dirty: boolean;
   retracting: Option.Option<string>;

@@ -1,7 +1,8 @@
-import { Array as Arr, Option, Predicate, pipe } from "effect";
+import { Array as Arr, Option, pipe } from "effect";
 import { Visitor } from "vite/rolldown/utils";
 import type { ESTree } from "vite/rolldown/utils";
 
+import { keyName as nameOf } from "./parse-source.ts";
 import type { Finding, Gate } from "./source-gate.ts";
 
 /** @hime5 plover.semantic-ui.operations */
@@ -25,16 +26,6 @@ const BUILDER = "html";
 
 /** @hime5 plover.semantic-ui.entry */
 const ENTRY = "@masseater.dev/plover/ui";
-
-const nameOf = (node: ESTree.Node): Option.Option<string> => {
-  if (node.type === "Identifier") {
-    return Option.some(node.name);
-  }
-  if (node.type === "Literal" && Predicate.isString(node.value)) {
-    return Option.some(node.value);
-  }
-  return Option.none();
-};
 
 const tagOf = (node: ESTree.Node): Option.Option<string> => {
   if (node.type === "MemberExpression" && !node.computed) {
