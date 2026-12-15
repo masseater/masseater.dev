@@ -12,7 +12,7 @@ import { FieldFrame, InputPart } from "./kit.ts";
 import { Stack } from "./layout.ts";
 
 /** @hime5 plover.design-system.field.control-tag */
-type ControlTag = "input" | "select" | "textarea";
+type ControlTag = "input" | "select" | "textarea" | "button";
 
 /**
  * @hime5 plover.design-system.field.field-control
@@ -20,10 +20,13 @@ type ControlTag = "input" | "select" | "textarea";
  */
 export interface FieldControl {
   readonly _tag: "FieldControl";
-  readonly part: View.Part<ControlTag | "button", []>;
+  readonly part: View.Part<ControlTag, []>;
 }
 
-/** @stability experimental */
+/**
+ * @hime5 plover.design-system.field.labelled
+ * @stability experimental
+ */
 export type Labelled = LocalizedText | FieldControl;
 
 /** @hime5 plover.design-system.field.autofill-token */

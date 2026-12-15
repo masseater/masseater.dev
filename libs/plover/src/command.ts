@@ -6,6 +6,12 @@ import type { Confirmation } from "./confirmation.ts";
 import { keyed } from "./keyed.ts";
 import type { NoArgs } from "./keyed.ts";
 
+/**
+ * @hime5 plover.command.destructive-args
+ * @internal
+ */
+export type DestructiveArgs = Schema.Struct.Fields & { readonly confirmation: typeof Confirmation };
+
 function Service<Self>(): {
   <
     const In extends EffectCommand.ArgsInput = NoArgs,
@@ -19,7 +25,7 @@ function Service<Self>(): {
     },
   ): EffectCommand.Service<Self, string, EffectCommand.ArgsOf<In>, Success, false, Error, Group>;
   <
-    const In extends Schema.Struct.Fields & { readonly confirmation: typeof Confirmation },
+    const In extends DestructiveArgs,
     Success extends Schema.Top = Component.NoopSchema,
     Error extends Schema.Top = Schema.Never,
     const Group extends EffectCommand.GroupField<In> = never,

@@ -5,6 +5,8 @@ import type { Scope } from "effect";
 import type { Locator, Page, Route } from "playwright-core";
 import { expect, test } from "vite-plus/test";
 
+import { messages } from "./messages.ts";
+
 const { built, withTracedMiniflare, withBrowser } = ploverTodo;
 
 /** @hime5 plover-todo.editing.test.title */
@@ -73,6 +75,7 @@ const typedAndSent = (page: Page, text: string): Effect.Effect<void> =>
     Effect.andThen(promised(() => page.locator(ITEMS).filter({ hasText: text }).waitFor())),
   );
 
+/** @hime5 plover-todo.editing.test.keyboard-only */
 const keyboardOnly = Effect.gen(function* keyboard() {
   const page = yield* openPage("/");
   yield* promised(() => page.focus(SUBMIT));
@@ -115,6 +118,7 @@ const submittedTwice = (page: Page): Effect.Effect<boolean> => {
   );
 };
 
+/** @hime5 plover-todo.editing.test.double-submit */
 const doubleSubmit = Effect.gen(function* twice() {
   const page = yield* openPage("/");
   const sent: string[] = [];
@@ -154,11 +158,12 @@ const dismissed = (page: Page): Effect.Effect<readonly string[]> =>
     Effect.andThen(itemsOf(page)),
   );
 
+/** @hime5 plover-todo.editing.test.confirmed-remove */
 const confirmedRemove = Effect.gen(function* remove() {
   const page = yield* openPage("/");
   const kept = yield* dismissed(page);
   yield* promised(() => removeButton(page).click());
-  yield* dialogButton(page, "Remove");
+  yield* dialogButton(page, messages.text("remove"));
   yield* promised(() => page.locator("#todos").waitFor({ state: "detached" }));
   const spans = yield* waitForSpans({ where: (found) => found.name === "RemoveTodo" });
   const removed = yield* itemsOf(page);
@@ -173,6 +178,7 @@ test("a destructive command runs only after its confirmation dialog, which Escap
     expect(outcome).toStrictEqual({ kept: ["first"], removed: [], traced: true });
   }).pipe(Effect.scoped, Effect.provide(nodeServices), Effect.runPromise));
 
+/** @hime5 plover-todo.editing.test.undone-clear */
 const undoneClear = Effect.gen(function* clear() {
   const page = yield* openPage("/");
   yield* promised(() => page.click("#clear"));
@@ -195,6 +201,7 @@ test("a destructive command behind an undo notice runs only once its window pass
 
 const pathOf = (page: Page): string => new URL(page.url()).pathname;
 
+/** @hime5 plover-todo.editing.test.guarded-leave */
 const guardedLeave = Effect.gen(function* leave() {
   const page = yield* openPage("/");
   yield* promised(() => page.fill(TITLE, "draft"));
@@ -230,6 +237,7 @@ const traceIdIn = (header: string): string =>
     Option.getOrElse(() => Str.empty),
   );
 
+/** @hime5 plover-todo.editing.test.failed-trace */
 const failedTrace = Effect.gen(function* failed() {
   const page = yield* openPage("/about");
   const sent: string[] = [];

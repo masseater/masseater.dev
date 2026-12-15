@@ -24,7 +24,6 @@ export const confirmMessages = defineMessages({
   },
 });
 
-/** @hime5 plover.design-system.confirm.confirm-options */
 type ConfirmOptions<Msg> = Readonly<{
   open: boolean;
   title: LocalizedText;

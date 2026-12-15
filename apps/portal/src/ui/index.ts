@@ -23,7 +23,6 @@ export { Stat } from "./stat.ts";
 /** @stability experimental */
 export { TagList } from "./tag-list.ts";
 /** @stability experimental */
-/** @stability experimental */
 export { rowsPage } from "./rows-page.ts";
 /** @stability experimental */
 export { Chip, ChipLinks, currentOf } from "./chip-links.ts";
