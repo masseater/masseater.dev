@@ -82,6 +82,7 @@ export const getJson = Effect.fn("http.get")(function* fetchJson<Codec extends S
   const response = yield* client
     .execute(request)
     .pipe(
+      Effect.provideService(HttpClient.TracerPropagationEnabled, false),
       Effect.flatMap(okOrFail),
       Effect.retry({ schedule: Schedule.exponential(backoff), times: RETRIES }),
     );
