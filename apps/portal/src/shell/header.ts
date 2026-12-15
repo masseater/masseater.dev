@@ -1,5 +1,5 @@
-import { Button, Icon } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Button, Cluster, Icon, Sticky, Surface, Visible } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 import { PanelLeft } from "lucide";
 
@@ -22,22 +22,6 @@ const keywordOf = (route: AppRouteValue): string => {
   return "";
 };
 
-const HeaderSearch = ({
-  html,
-  route,
-}: Readonly<{ html: Html.H<ShellMessageValue>; route: AppRouteValue }>): HtmlElement<
-  ShellMessageValue,
-  "div"
-> =>
-  html.div.class("ms-auto hidden w-full max-w-sm sm:block").children(
-    SearchField({
-      html,
-      action: SEARCH_ACTION,
-      label: messages.text("searchAll"),
-      value: keywordOf(route),
-    }),
-  );
-
 /** @stability experimental */
 export const Header = ({
   html,
@@ -45,24 +29,29 @@ export const Header = ({
 }: Readonly<{ html: Html.H<ShellMessageValue>; route: AppRouteValue }>): HtmlElement<
   ShellMessageValue,
   "header"
-> =>
-  html.header
-    .class(
-      "bg-background/95 sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b px-4 backdrop-blur",
-    )
-    .children(
-      Button({
-        html,
-        variant: "ghost",
-        size: "icon-sm",
-        onPress: ShellMessage.RequestedToggleSidebar(),
-      })
-        .attrs({
-          "aria-label": messages.text("sidebarToggle"),
-          title: messages.text("sidebarToggle"),
-        })
-        .children(Icon({ html, node: PanelLeft })),
-      html.div
-        .class("flex min-w-0 flex-1 items-center gap-4")
-        .children(Breadcrumb({ html, route }), HeaderSearch({ html, route })),
-    );
+> => {
+  const toggleLabel = messages.text("sidebarToggle");
+  const toggle = Button(html, {
+    variant: "ghost",
+    size: "icon",
+    onPress: ShellMessage.RequestedToggleSidebar(),
+  })
+    .attrs({ "aria-label": toggleLabel, title: toggleLabel })
+    .children(Icon(html, { node: PanelLeft }));
+  const search = SearchField({
+    html,
+    action: SEARCH_ACTION,
+    label: messages.text("searchAll"),
+    value: keywordOf(route),
+  });
+  const leading = Cluster(html.div, { gap: "sm", nowrap: true }).children(
+    toggle,
+    Breadcrumb({ html, route }),
+  );
+  const bar = Cluster(html.div, { gap: "sm", nowrap: true, justify: "between" }).children(
+    leading,
+    Visible(html.div, { from: "sm" }).children(search),
+  );
+  const surface = Surface(html.header, { glass: true, padding: "sm" });
+  return Sticky(surface, { offset: "none" }).children(bar);
+};

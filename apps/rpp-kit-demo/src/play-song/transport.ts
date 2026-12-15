@@ -1,6 +1,7 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Button, Cluster, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -41,18 +42,13 @@ export const Transport = <Msg>({
     numerator: song.tempo.numerator,
     denominator: song.tempo.denominator,
   });
-  return html.div
-    .class("flex flex-wrap items-center gap-4")
-    .children(
-      html.button
-        .attr("type", "button")
-        .class("bg-primary text-primary-foreground rounded-lg px-4 py-2 font-semibold")
-        .on("click", onToggle)
-        .children(labelOf(playing)),
-      html.span.class("text-sm tabular-nums").children(clock),
-      html.span.class("text-muted-foreground text-sm").children(sectionAt(position)),
-      html.span
-        .class("text-muted-foreground ms-auto flex gap-3 text-xs")
-        .children(html.span.children(bpm), html.span.children(meter)),
-    );
+  return Cluster(html.div, { gap: "md" }).children(
+    Button(html, { onPress: onToggle }).children(labelOf(playing)),
+    Text(html.span, { size: "sm", numeric: true }).children(clock),
+    Text(html.span, { size: "sm", quiet: true }).children(sectionAt(position)),
+    Text(Cluster(html.span, { gap: "sm" }), { size: "xs", quiet: true }).children(
+      html.span.children(bpm),
+      html.span.children(meter),
+    ),
+  );
 };

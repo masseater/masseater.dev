@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { PlotCanvas, PlotFrame, PlotRule, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -13,8 +14,8 @@ import type { LegendItem } from "#/ui/index.ts";
 import { LinkedHeader } from "./linked-header.ts";
 
 const legend = (): readonly LegendItem[] => [
-  { key: "income", label: MONEY_LABELS.income(), swatch: "bg-income size-3 rounded-xs" },
-  { key: "expense", label: MONEY_LABELS.expense(), swatch: "bg-expense size-3 rounded-xs" },
+  { key: "income", label: MONEY_LABELS.income(), series: "income", shape: "swatch" },
+  { key: "expense", label: MONEY_LABELS.expense(), series: "expense", shape: "swatch" },
 ];
 
 /** @hime5 portal.money-mini-card.chart */
@@ -24,10 +25,7 @@ const CHART = { width: 320, height: 160, axis: 20, bar: 24 } as const;
 const LABEL_BASE = 4;
 
 /** @hime5 portal.money-mini-card.label */
-const LABEL = { y: CHART.height - LABEL_BASE, size: "text-[11px]" } as const;
-
-/** @hime5 portal.money-mini-card.notes-inset */
-const NOTES_INSET = "inset-x-0 top-0 bottom-[12.5%]";
+const LABEL = { y: CHART.height - LABEL_BASE } as const;
 
 /** @hime5 portal.money-mini-card.half */
 const HALF = 2;
@@ -73,15 +71,13 @@ const MiniSvg = <Msg>({
       }),
     ),
   );
-  const axis = html.line.attrs({
+  const axis = PlotRule(html.line).attrs({
     x1: String(NONE),
     x2: String(CHART.width),
     y1: zero,
     y2: zero,
-    stroke: "var(--line-strong)",
   });
-  return html.svg
-    .class("block h-auto w-full")
+  return PlotCanvas(html.svg)
     .attrs({ viewBox: `0 0 ${String(CHART.width)} ${String(CHART.height)}`, "aria-hidden": "true" })
     .children(axis, ...bars);
 };
@@ -97,9 +93,7 @@ const MoneyMiniChart = <Msg>({
     months,
     Arr.map((month) => ({ key: month.month, lines: monthLines(month) })),
   );
-  return html.div
-    .class("relative")
-    .children(MiniSvg({ html, months }), ColumnNotes({ html, inset: NOTES_INSET, notes }));
+  return PlotFrame(html.div).children(MiniSvg({ html, months }), ColumnNotes({ html, notes }));
 };
 
 /** @stability experimental */
@@ -121,7 +115,7 @@ export const MoneyMiniCard = <Msg>({
   if (!hasMovement(recent)) {
     return Card(html).children(
       header,
-      html.p.class("text-muted-foreground text-sm").children(messages.text("moneyMiniCardNoMoney")),
+      Text(html.p, { size: "sm", quiet: true }).children(messages.text("moneyMiniCardNoMoney")),
     );
   }
   return Card(html).children(

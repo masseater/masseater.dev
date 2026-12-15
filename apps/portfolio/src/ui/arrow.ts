@@ -1,22 +1,13 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
-/** @hime5 portfolio.arrow.variants */
-const VARIANTS = {
-  back: { glyph: "←", className: "nudge-back inline-block" },
-  tile: {
-    glyph: "→",
-    className:
-      "nudge-forward font-display text-foreground/50 group-hover:text-foreground inline-block shrink-0 transition",
-  },
-} as const;
+/** @hime5 portfolio.arrow.glyphs */
+const GLYPHS = { back: "←", tile: "→" } as const;
 
 /** @stability experimental */
 export const Arrow = <Msg>({
   html,
   variant,
-}: Readonly<{ html: Html.H<Msg>; variant: keyof typeof VARIANTS }>): HtmlElement<Msg, "span"> =>
-  html.span
-    .class(VARIANTS[variant].className)
-    .attr("aria-hidden", "true")
-    .children(VARIANTS[variant].glyph);
+}: Readonly<{ html: Html.H<Msg>; variant: keyof typeof GLYPHS }>): HtmlElement<Msg, "span"> =>
+  Text(html.span, { quiet: true }).attr("aria-hidden", "true").children(GLYPHS[variant]);

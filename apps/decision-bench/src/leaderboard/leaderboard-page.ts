@@ -1,5 +1,5 @@
-import { RouteLink } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Heading, Link, Stack, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import { FlaskConical, Tag } from "lucide";
@@ -26,21 +26,15 @@ const taskLinks = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "section"> =>
     title: messages.text("tasks"),
     children: pipe(
       tasks,
-      Arr.map((info) =>
-        html.article
+      Arr.map((info) => {
+        const href = AppRoute.print(AppRoute.Task({ params: { task: info.task } }));
+        return Stack(html.article, { gap: "sm" })
           .key(info.task)
-          .class("flex flex-col gap-2")
           .children(
-            RouteLink({
-              html,
-              routes: AppRoute,
-              route: AppRoute.Task({ params: { task: info.task } }),
-            })
-              .class("text-primary font-medium underline")
-              .children(taskTitle(info)),
+            Link(html, { href, tone: Tone.primary }).children(taskTitle(info)),
             NoteList({ html, notes: notesOf(info) }),
-          ),
-      ),
+          );
+      }),
     ),
   });
 
@@ -53,7 +47,7 @@ export const LeaderboardPage = <Msg>({
     html,
     controls,
     header: [
-      html.h1.class("text-2xl font-bold").children(messages.text("siteTitle")),
+      Heading(html, { level: 1 }).children(messages.text("siteTitle")),
       NoteList({ html, notes: notes() }),
       MethodLink(html),
     ],

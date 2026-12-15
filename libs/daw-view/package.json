@@ -9,21 +9,19 @@
   },
   "exports": {
     ".": "./src/index.ts",
-    "./worklet": "./src/worklet.ts",
-    "./styles.css": "./src/styles.css"
+    "./worklet": "./src/worklet.ts"
   },
   "dependencies": {
     "@masseater.dev/plover": "workspace:*",
-    "effect": "catalog:stack"
+    "effect": "catalog:stack",
+    "lucide": "catalog:"
   },
   "devDependencies": {
     "@effect/vitest": "catalog:",
     "@r_masseater/react-ui": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
-    "@tailwindcss/vite": "catalog:",
     "@vitest/browser-playwright": "catalog:",
     "dejavu-fonts-ttf": "catalog:",
-    "tailwindcss": "catalog:stack",
     "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"

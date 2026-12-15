@@ -1,4 +1,5 @@
 import { settled } from "@masseater.dev/plover";
+import { Grid, Page } from "@masseater.dev/plover/ui";
 import { Option, Schema } from "effect";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -30,19 +31,15 @@ const TechniquePageNoDeps = Html.component({
       onNone: () => html.article,
       onSome: (technique) => {
         const source = html.queries.source.pipe(settled, Option.flatten);
-        return html.article
-          .class("flex w-full max-w-5xl flex-col gap-10")
-          .children(
-            TechniqueHeader({ html, name: technique.name }),
-            html.div
-              .class("grid gap-10 lg:grid-cols-2")
-              .children(
-                ReproductionSection({ html, technique, source }),
-                ExamplesSection({ html, technique }),
-              ),
-            OriginList({ html, origins: technique.origins }),
-            TechniquePager({ html, slug: technique.slug }),
-          );
+        return Page(html.article, { width: "lg", gap: "xl" }).children(
+          TechniqueHeader({ html, name: technique.name }),
+          Grid(html.div, { columns: 2, gap: "xl" }).children(
+            ReproductionSection({ html, technique, source }),
+            ExamplesSection({ html, technique }),
+          ),
+          OriginList({ html, origins: technique.origins }),
+          TechniquePager({ html, slug: technique.slug }),
+        );
       },
     }),
 });

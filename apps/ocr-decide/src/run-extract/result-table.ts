@@ -1,5 +1,12 @@
-import { Table, TableBody, TableCell, TableRow, TableRowHead } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableRow,
+  TableRowHead,
+  Text,
+} from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -10,7 +17,7 @@ const ResultRow = <Msg>(html: Html.H<Msg>, { label, value }: Line): HtmlElement<
   TableRow(html)
     .key(label)
     .children(
-      TableRowHead(html).class("text-muted-foreground").children(label),
+      Text(TableRowHead(html), { quiet: true }).children(label),
       TableCell(html).children(value),
     );
 
@@ -18,15 +25,13 @@ const ResultRow = <Msg>(html: Html.H<Msg>, { label, value }: Line): HtmlElement<
 export const ResultTable = <Msg>({
   html,
   lines,
-}: Readonly<{ html: Html.H<Msg>; lines: readonly Line[] }>): HtmlElement<Msg, "section"> => {
+}: Readonly<{ html: Html.H<Msg>; lines: readonly Line[] }>): HtmlElement<Msg, "div"> => {
   const rows = pipe(
     lines,
     Arr.map((line) => ResultRow(html, line)),
   );
-  return Table({
-    html,
+  return Table(html, {
     label: messages.text("result"),
-    containerClass: "rounded-lg border",
     children: [TableBody(html).children(rows)],
   });
 };

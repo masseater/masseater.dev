@@ -1,6 +1,6 @@
-import { RouteLink } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Cluster, Link, Text, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Order, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -20,16 +20,21 @@ const ProjectLine = <Msg>({
   const route = AppRoute.Memos({ search: { project: project.project } });
   const latest = verbatim(dayOf(shownTime(project.updatedAt)));
   const meta = messages.text("projectMeta", { memos: project.memos, latest });
-  return html.li
-    .key(project.project)
-    .class("flex items-baseline gap-3 py-2 text-sm")
-    .children(
-      RouteLink({ html, routes: AppRoute, route })
-        .class("text-link min-w-0 flex-1 truncate underline underline-offset-3")
-        .attr("translate", "no")
-        .children(verbatim(project.project)),
-      html.span.class("text-muted-foreground shrink-0 text-xs tabular-nums").children(meta),
-    );
+  const link = Link(html, { href: AppRoute.print(route), tone: Tone.primary });
+  return Text(
+    Cluster(html.li.key(project.project), {
+      gap: "sm",
+      align: "baseline",
+      nowrap: true,
+      padding: "xs",
+    }),
+    {
+      size: "sm",
+    },
+  ).children(
+    Text(link, { truncate: true }).attr("translate", "no").children(verbatim(project.project)),
+    Text(html.span, { size: "xs", quiet: true, numeric: true }).children(meta),
+  );
 };
 
 const projectLines = <Msg>({

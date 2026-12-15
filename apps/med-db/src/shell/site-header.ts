@@ -1,7 +1,19 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
-import { Array as Arr, Boolean as Bool, Predicate, pipe } from "effect";
+import {
+  Badge,
+  Band,
+  Cluster,
+  Link,
+  NavigationLinks,
+  Sticky,
+  Text,
+  Tone,
+  Visible,
+} from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { Array as Arr, Predicate, pipe } from "effect";
+import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
 import { SITE_NAME } from "#/config/index.ts";
@@ -38,23 +50,14 @@ const navItems = (): readonly NavItem[] => [
   },
 ];
 
-/** @hime5 med-db.site-header.link */
-const LINK =
-  "text-muted-foreground hover:bg-secondary hover:text-foreground rounded-full px-3 py-1.5 text-sm font-bold transition-colors";
-
-/** @hime5 med-db.site-header.active */
-const ACTIVE = "bg-secondary text-foreground";
-
-/** @hime5 med-db.site-header.mark */
-const MARK =
-  "bg-primary text-primary-foreground flex size-8 -rotate-6 items-center justify-center rounded-lg text-sm";
-
 const logo = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "a"> => {
-  const mark = html.span.class(MARK).attr("aria-hidden", "true").children(PLAY_MARK);
-  const name = html.span.class("font-display text-xl tracking-wide").children(verbatim(SITE_NAME));
-  return html.a
-    .attrs({ href: AppRoute.print(AppRoute.Home()), "aria-label": messages.text("toTop") })
-    .children(html.span.class("flex items-center gap-2").children(mark, name));
+  const mark = Badge(html.span, { tone: Tone.primary })
+    .attr("aria-hidden", "true")
+    .children(PLAY_MARK);
+  const name = Text(html.span, { display: true, size: "lg" }).children(verbatim(SITE_NAME));
+  return Link(html, { href: AppRoute.print(AppRoute.Home()), quiet: true })
+    .attr("aria-label", messages.text("toTop"))
+    .children(Cluster(html.span, { gap: "sm", nowrap: true }).children(mark, name));
 };
 
 const isActive = ({ tags }: NavItem, route: AppRouteType): boolean =>
@@ -63,60 +66,44 @@ const isActive = ({ tags }: NavItem, route: AppRouteType): boolean =>
     Arr.some((tag) => Predicate.isTagged(route, tag)),
   );
 
-const navLink = <Msg>(
-  html: Html.H<Msg>,
-  { item, active }: Readonly<{ item: NavItem; active: boolean }>,
-): HtmlElement<Msg, "a"> =>
-  html.a
-    .key(item.label)
-    .class(LINK, Bool.match(active, { onTrue: () => ACTIVE, onFalse: () => "" }))
-    .attrs({
-      href: item.href,
-      "aria-current": Bool.match(active, {
-        onTrue: () => "page" as const,
-        onFalse: () => "false" as const,
-      }),
-    })
-    .children(item.label);
-
-const nav = <Msg>(html: Html.H<Msg>, route: AppRouteType): HtmlElement<Msg, "nav"> => {
-  const links = pipe(
-    navItems(),
-    Arr.map((item) => navLink(html, { item, active: isActive(item, route) })),
-  );
-  return html.nav.class("flex gap-1").attr("aria-label", messages.text("lists")).children(links);
-};
-
-const searchPlace = (route: AppRouteType): string =>
-  Bool.match(Predicate.isTagged(route, "Home"), {
-    onTrue: () => "hidden sm:ms-auto sm:block sm:w-72",
-    onFalse: () => "w-full sm:ms-auto sm:w-72",
+const nav = <Msg>(html: Html.H<Msg>, route: AppRouteType): View.Child<Msg> =>
+  NavigationLinks(html, {
+    view: (links) => {
+      const items = pipe(
+        navItems(),
+        Arr.map((item) => {
+          const link = links
+            .link({ element: html.a.attr("href", item.href), active: isActive(item, route) })
+            .children(item.label);
+          return links.item(html.li).key(item.href).children(link);
+        }),
+      );
+      return Text(links.root(html.nav), { size: "sm", bold: true })
+        .attr("aria-label", messages.text("lists"))
+        .children(links.list(html.ul).children(items));
+    },
   });
 
-const search = <Msg>(html: Html.H<Msg>, route: AppRouteType): HtmlElement<Msg, "div"> => {
+const search = <Msg>(html: Html.H<Msg>, route: AppRouteType): HtmlElement<Msg, "search"> => {
   const form = SiteSearch(html);
-  return html.div.class(searchPlace(route)).children(form);
+  if (Predicate.isTagged(route, "Home")) {
+    return Visible(form, { from: "sm" });
+  }
+  return form;
 };
 
 /** @stability experimental */
 export const SiteHeader = <Msg>(
   html: Html.H<Msg>,
   route: AppRouteType,
-): HtmlElement<Msg, "header"> => {
-  const bar = html.div
-    .class(
-      "mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:justify-start",
-    )
-    .children(logo(html), nav(html, route), search(html, route));
-  return html.header
-    .class("bg-background/85 sticky top-0 z-10 border-b backdrop-blur")
-    .children(bar);
-};
+): HtmlElement<Msg, "header"> =>
+  Sticky(Band(html.header), { offset: "none" }).children(
+    Cluster(html.div, { gap: "lg" }).children(logo(html), nav(html, route)),
+    search(html, route),
+  );
 
 /** @stability experimental */
-export const SiteFooter = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "footer"> => {
-  const inner = html.div
-    .class("text-muted-foreground mx-auto max-w-6xl px-4 py-8 text-sm")
-    .children(verbatim(SITE_NAME));
-  return html.footer.class("mt-16 border-t").attr("data-slot", "page-footer").children(inner);
-};
+export const SiteFooter = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "footer"> =>
+  Text(Band(html.footer, { edge: "start" }), { quiet: true, size: "sm" }).children(
+    verbatim(SITE_NAME),
+  );

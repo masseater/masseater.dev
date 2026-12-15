@@ -1,7 +1,7 @@
-import { Heading } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { formatNumber } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Badge, Heading, Stack, Tone } from "@masseater.dev/plover/ui";
+import type { HeadingElement, HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -10,21 +10,17 @@ import type { Html } from "effect/ui/html";
 export const SectionHeading = <Msg>(
   html: Html.H<Msg>,
   { title, count }: Readonly<{ title: LocalizedText; count?: number }>,
-): HtmlElement<Msg, "h2"> =>
-  Heading({
-    html,
-    variant: "marked",
-    children: [title],
-    ...pipe(
+): HeadingElement<Msg> =>
+  Heading(html, { level: 2, size: "md" }).children(
+    title,
+    pipe(
       Option.fromUndefinedOr(count),
-      Option.map((shown) => ({ count: formatNumber(shown) })),
-      Option.getOrElse(() => ({})),
+      Option.map((shown) =>
+        Badge(html.span, { tone: Tone.secondary }).children(formatNumber(shown)),
+      ),
+      Option.toArray,
     ),
-  });
-
-/** @stability experimental */
-export const TitledSection = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "section"> =>
-  html.section.class("flex flex-col gap-4");
+  );
 
 /**
  * @hime5 med-db.section-heading.titled-heading
@@ -38,7 +34,7 @@ export const Titled = <Msg>(
   heading: TitledHeading,
   content: View.Input<Msg>,
 ): HtmlElement<Msg, "section"> =>
-  TitledSection(html).children(SectionHeading(html, heading), content);
+  Stack(html.section, { gap: "md" }).children(SectionHeading(html, heading), content);
 
 /** @stability experimental */
 export const TitledWhenAny = <Msg, Item>(

@@ -1,6 +1,6 @@
-import { RouteLink } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Cluster, Link, Stack, Text, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -18,8 +18,8 @@ import {
 } from "#/slide/index.ts";
 import type { DeckValue, HitValue } from "#/slide/index.ts";
 import {
-  CHIP,
   Card,
+  Chip,
   CardHeader,
   ChipLinks,
   LoadedList,
@@ -27,7 +27,6 @@ import {
   RowList,
   SearchField,
   TagList,
-  currentOf,
 } from "#/ui/index.ts";
 
 /** @hime5 portal.slides-page.action */
@@ -63,10 +62,8 @@ const TagChip = <Msg>({
   search: Readonly<{ tag?: string }>;
   current: boolean;
 }>): HtmlElement<Msg, "li"> => {
-  const link = RouteLink({ html, routes: AppRoute, route: AppRoute.Slides({ search }) });
-  return html.li
-    .key(label)
-    .children(link.class(CHIP).attr("aria-current", currentOf(current)).children(label));
+  const href = AppRoute.print(AppRoute.Slides({ search }));
+  return html.li.key(label).children(Chip({ html, href, current }).children(label));
 };
 
 const tagChips = <Msg>({
@@ -89,15 +86,16 @@ const DeckLinks = <Msg>({
   html,
   deck,
 }: Readonly<{ html: Html.H<Msg>; deck: DeckValue }>): HtmlElement<Msg, "div"> => {
-  const title = html.a
-    .class("hover:text-muted-foreground text-std-17B-170 min-w-0")
-    .attr("href", deckUrl(deck.file))
-    .children(verbatim(deck.title));
-  const pdf = html.a
-    .class("text-link shrink-0 text-xs underline underline-offset-3")
-    .attr("href", pdfUrl(deck.file))
-    .children(messages.text("slidesPagePdf"));
-  return html.div.class("flex items-baseline justify-between gap-4").children(title, pdf);
+  const title = Text(Link(html, { href: deckUrl(deck.file), quiet: true }), {
+    bold: true,
+  }).children(verbatim(deck.title));
+  const pdf = Text(Link(html, { href: pdfUrl(deck.file), tone: Tone.primary }), {
+    size: "xs",
+  }).children(messages.text("slidesPagePdf"));
+  return Cluster(html.div, { gap: "md", align: "baseline", justify: "between" }).children(
+    title,
+    pdf,
+  );
 };
 
 const DeckRow = <Msg>({
@@ -130,15 +128,13 @@ const DeckList = <Msg>({
     withTag(tag),
     Arr.map((deck) => DeckRow({ html, deck })),
   );
-  return html.div
-    .class("flex flex-col gap-6")
-    .children(
-      ChipLinks({ html, label: messages.text("slidesPageTags") }).children(
-        all,
-        ...tagChips({ html, decks, tag }),
-      ),
-      RowList({ html, label: messages.text("slidesPageDecks") }).children(rows),
-    );
+  return Stack(html.div, { gap: "lg" }).children(
+    ChipLinks({ html, label: messages.text("slidesPageTags") }).children(
+      all,
+      ...tagChips({ html, decks, tag }),
+    ),
+    RowList({ html, label: messages.text("slidesPageDecks") }).children(rows),
+  );
 };
 
 const HitList = <Msg>({
@@ -187,9 +183,9 @@ export const SlidesPage = Html.component({
             html,
             result: html.queries.decks,
             onEmpty: () =>
-              html.p
-                .class("text-muted-foreground text-sm")
-                .children(messages.text("slidesPageNoDecks")),
+              Text(html.p, { size: "sm", quiet: true }).children(
+                messages.text("slidesPageNoDecks"),
+              ),
             onSuccess: (decks) =>
               DeckList({ html, decks, tag: Option.fromUndefinedOr(search.tag) }),
           }),
@@ -198,9 +194,7 @@ export const SlidesPage = Html.component({
             html,
             result: html.queries.hits,
             onEmpty: () =>
-              html.p
-                .class("text-muted-foreground text-sm")
-                .children(messages.text("slidesPageNoHits")),
+              Text(html.p, { size: "sm", quiet: true }).children(messages.text("slidesPageNoHits")),
             onSuccess: (hits) => HitList({ html, hits }),
           }),
       }),

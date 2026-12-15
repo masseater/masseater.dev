@@ -6,7 +6,7 @@ import { Html } from "effect/ui/html";
 
 import { PickupCatalog, ReadHome, withPickup } from "#/read-catalog/index.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { messages, Titled } from "#/ui/index.ts";
+import { messages, PageSections, Titled } from "#/ui/index.ts";
 import { VideoList } from "#/video/index.ts";
 
 import { Hero } from "./hero.ts";
@@ -72,7 +72,7 @@ const HomePageNoDeps = Html.component({
       toggled: HomeMessage.ToggledDanmaku(),
     });
     const featured = VideoList(html, { videos, describe: partCount });
-    return html.div.class("flex flex-col gap-12").children(
+    return PageSections(html).children(
       hero,
       RandomPickup(html, {
         drawn: settled(html.queries.pickup),

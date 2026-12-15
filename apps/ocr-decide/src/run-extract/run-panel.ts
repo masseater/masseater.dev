@@ -1,4 +1,4 @@
-import { ApiKeyInput, Button, Icon } from "@masseater.dev/effect-ui";
+import { ApiKeyInput, Button, Cluster, Icon, Stack, Text } from "@masseater.dev/plover/ui";
 import { Option } from "effect";
 import { Component } from "effect/ui";
 import type { View } from "effect/ui";
@@ -49,21 +49,18 @@ export const RunPanelNoDeps = Html.component({
       Idle: () => [],
       Running: () => [],
       Failed: ({ reason }) =>
-        html.p
+        Text(Cluster(html.p, { align: "start", nowrap: true }), { size: "sm" })
           .attr("role", "alert")
-          .class("flex items-start gap-2 text-sm [&_svg]:size-4 [&_svg]:shrink-0")
-          .children(Icon({ html, node: CircleX }), reason),
+          .children(Icon(html, { node: CircleX, size: "sm" }), reason),
       Done: ({ lines }) => ResultTable({ html, lines }),
     });
-    return html.div.class("flex flex-col items-start gap-4").children(
-      ApiKeyInput({
-        html,
+    return Stack(html.div, { align: "start" }).children(
+      ApiKeyInput(html, {
         label: messages.text("apiKey"),
         apiKey: model.apiKey,
         onChange: (apiKey) => RunPanelMessage.ChangedApiKey({ apiKey }),
       }),
-      Button({
-        html,
+      Button(html, {
         props: { disabled: Option.isNone(request) },
         onPress: RunPanelMessage.ClickedRun(),
       }).children(labelOf(model.run)),

@@ -8,8 +8,7 @@
     "#/*": "./src/*"
   },
   "exports": {
-    ".": "./src/index.ts",
-    "./styles.css": "./src/styles.css"
+    ".": "./src/index.ts"
   },
   "dependencies": {
     "@fontsource/biz-udpgothic": "catalog:",
@@ -27,5 +26,8 @@
     "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"
+  },
+  "plover": {
+    "widget": true
   }
 }

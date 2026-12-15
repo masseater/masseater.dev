@@ -1,24 +1,25 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Badge, PageHeader, Stack, Text, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 /** @stability experimental */
 export const PageTitle = <Msg>(
   html: Html.H<Msg>,
   { title, description }: Readonly<{ title: string; description: string }>,
-): HtmlElement<Msg, "div"> =>
-  html.div
-    .class("flex flex-col gap-2")
-    .children(
-      html.h1.class("font-display text-3xl").children(title),
-      html.p.class("text-muted-foreground").children(description),
-    );
+): HtmlElement<Msg, "header"> =>
+  PageHeader(html, {
+    title: [title],
+    children: [Text(html.p, { quiet: true }).children(description)],
+  });
+
+/** @stability experimental */
+export const PageRows = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
+  Stack(html.div, { gap: "lg" });
 
 /** @stability experimental */
 export const PageSections = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
-  html.div.class("flex flex-col gap-10");
+  Stack(html.div, { gap: "xl" });
 
 /** @stability experimental */
 export const PillItem = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "li"> =>
-  html.li.class(
-    "bg-card hover:border-primary rounded-full border px-4 py-2 font-bold transition-colors",
-  );
+  Text(Badge(html.li, { tone: Tone.secondary }), { bold: true });

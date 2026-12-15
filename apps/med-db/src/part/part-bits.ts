@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Badge, Cluster, Link, Stack, Text, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -10,9 +11,6 @@ import { PersonLink } from "#/person/index.ts";
 import { SongLink } from "#/song/index.ts";
 import { VideoLink } from "#/video/index.ts";
 import type { PartStartLink } from "#/video/index.ts";
-
-/** @hime5 med-db.part-bits.chip */
-const CHIP = "bg-screen text-comment-cyan rounded-full px-2 py-0.5 text-xs font-bold tabular-nums";
 
 const facts = () =>
   [
@@ -31,12 +29,11 @@ export const PartFacts = <Msg>(
       pipe(
         Option.fromNullOr(part[key]),
         Option.map((value) =>
-          html.span
+          Badge(html.span, { tone: Tone.secondary })
             .key(key)
-            .class("rounded-full border px-2 py-0.5 text-xs")
             .children(
-              html.span.class("text-muted-foreground").children(label),
-              html.span.class("font-bold tabular-nums").children(verbatim(value)),
+              Text(html.span, { quiet: true }).children(label),
+              Text(html.span, { bold: true, numeric: true }).children(verbatim(value)),
             ),
         ),
         Option.toArray,
@@ -50,14 +47,12 @@ export const PartTitle = <Msg>(
   { song, label }: Readonly<{ song: Named | null; label: string | null }>,
 ): HtmlElement<Msg, "span"> =>
   Option.match(Option.fromNullOr(song), {
-    onNone: () => html.span.class("text-base font-bold").children(verbatim(label ?? "")),
+    onNone: () => Text(html.span, { bold: true }).children(verbatim(label ?? "")),
     onSome: (found) =>
-      html.span
-        .class("flex flex-col gap-1")
-        .children(
-          html.span.class("text-base font-bold").children(SongLink(html, found)),
-          html.span.class("text-muted-foreground text-sm").children(verbatim(label ?? "")),
-        ),
+      Stack(html.span, { gap: "xs" }).children(
+        Text(html.span, { bold: true }).children(SongLink(html, found)),
+        Text(html.span, { quiet: true, size: "sm" }).children(verbatim(label ?? "")),
+      ),
   });
 
 /** @stability experimental */
@@ -68,14 +63,10 @@ export const PartQuote = <Msg>(
   pipe(
     Option.fromNullOr(video),
     Option.map((found) =>
-      html.span
-        .class("flex items-center gap-2 text-sm")
-        .children(
-          html.span
-            .class("bg-accent rounded-sm px-1.5 text-xs font-bold")
-            .children(messages.text("quoted")),
-          VideoLink(html, found),
-        ),
+      Text(Cluster(html.span, { gap: "sm", align: "center" }), { size: "sm" }).children(
+        Badge(html.span, { tone: Tone.accent }).children(messages.text("quoted")),
+        VideoLink(html, found),
+      ),
     ),
     Option.toArray,
   );
@@ -90,15 +81,10 @@ export const PartStaff = <Msg>(
     Arr.filter((credit) => credit.role === role),
     Option.liftPredicate(Arr.isReadonlyArrayNonEmpty),
     Option.map((credits) =>
-      html.span
+      Text(Cluster(html.span, { gap: "sm", align: "center" }), { size: "sm" })
         .key(role)
-        .class("flex flex-wrap items-center gap-x-2 gap-y-1 text-sm")
         .children(
-          html.span
-            .class(
-              "bg-secondary flex size-5 items-center justify-center rounded-sm text-xs font-bold",
-            )
-            .children(staffRoleLabel(role)),
+          Badge(html.span, { tone: Tone.secondary }).children(staffRoleLabel(role)),
           ...pipe(
             credits,
             Arr.map(({ person }) => PersonLink(html, person).key(person.id.toString())),
@@ -118,12 +104,11 @@ export const PartStart = <Msg>(
     Option.map(({ label, href }) =>
       Option.match(href, {
         onNone: (): HtmlElement<Msg, "span"> | HtmlElement<Msg, "a"> =>
-          html.span.class(CHIP).children(verbatim(label)),
+          Badge(html.span, { tone: "screen" }).children(verbatim(label)),
         onSome: (url) =>
-          html.a
-            .class(CHIP, "hover:underline")
-            .attrs({ href: url, target: "_blank", rel: "noreferrer" })
-            .children(verbatim(label)),
+          Badge(Link(html, { href: url, external: true }), { tone: "screen" }).children(
+            verbatim(label),
+          ),
       }),
     ),
     Option.toArray,

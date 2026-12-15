@@ -4,7 +4,8 @@ export { summary } from "./summary.ts";
 export type { ModelResult } from "./summary.ts";
 export { englishRows, englishSource } from "./english.ts";
 export type { EnglishRow } from "./english.ts";
-export { colorOf } from "./model-color.ts";
+export { tintOf } from "./model-color.ts";
+export type { ModelSeries } from "./model-color.ts";
 /** @stability experimental */
 export type { ChartRow } from "./charts/index.ts";
 export { indexDetail } from "./charts/index.ts";

@@ -1,6 +1,6 @@
-import { Button } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Badge, Button, Cluster, Heading, List, Stack, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -18,10 +18,6 @@ import { ProfileLink } from "./profile-link.ts";
 import { ProfileMessage } from "./profile-message.ts";
 import type { ProfileMessageValue } from "./profile-message.ts";
 
-/** @hime5 portal.profile-document.tab */
-const TAB =
-  "text-muted-foreground hover:text-foreground aria-[current=page]:border-foreground aria-[current=page]:text-foreground -mb-px border-b-4 border-transparent pb-2 text-sm font-bold";
-
 const Refs = ({
   html,
   line,
@@ -32,7 +28,7 @@ const Refs = ({
   pipe(
     Option.liftPredicate(line.refs, Arr.isReadonlyArrayNonEmpty),
     Option.map((refs) =>
-      html.span.class("text-muted-foreground ms-2 text-xs tabular-nums").children(refsLabel(refs)),
+      Text(html.span, { size: "xs", quiet: true, numeric: true }).children(refsLabel(refs)),
     ),
     Option.getOrNull,
   );
@@ -44,7 +40,10 @@ const LineItem = ({
   ProfileMessageValue,
   "li"
 > =>
-  html.li.key(line.text).class("text-sm leading-relaxed").children(line.text, Refs({ html, line }));
+  Cluster(Text(html.li.key(line.text), { size: "sm" }), { gap: "sm", align: "baseline" }).children(
+    verbatim(line.text),
+    Refs({ html, line }),
+  );
 
 const lineItems = ({
   html,
@@ -68,8 +67,7 @@ const LineList = ({
   pipe(
     Option.liftPredicate(lines, Arr.isReadonlyArrayNonEmpty),
     Option.map((some) =>
-      html.ul
-        .class("flex flex-col gap-1.5")
+      List(html.ul, { gap: "xs" })
         .attr("role", "list")
         .children(lineItems({ html, lines: some })),
     ),
@@ -83,13 +81,10 @@ const TopicBlock = ({
   ProfileMessageValue,
   "div"
 > =>
-  html.div
-    .key(topic.title)
-    .class("mt-2 flex flex-col gap-1.5")
-    .children(
-      html.h3.class("text-std-16B-170").children(verbatim(topic.title)),
-      LineList({ html, lines: topic.lines }),
-    );
+  Stack(html.div.key(topic.title), { gap: "xs" }).children(
+    Heading(html, { level: 3, size: "sm" }).children(verbatim(topic.title)),
+    LineList({ html, lines: topic.lines }),
+  );
 
 const SectionBlock = ({
   html,
@@ -102,13 +97,10 @@ const SectionBlock = ({
     topicsOf(section),
     Arr.map((topic) => TopicBlock({ html, topic })),
   );
-  return html.section
-    .key(section.title)
-    .class("flex flex-col gap-2")
+  return Stack(html.section.key(section.title), { gap: "sm" })
     .attr("aria-labelledby", sectionId(section.title))
     .children(
-      html.h2
-        .class("text-std-18B-160 border-b pb-1")
+      Heading(html, { level: 2, size: "md" })
         .attr("id", sectionId(section.title))
         .children(verbatim(section.title)),
       LineList({ html, lines: section.lines }),
@@ -125,18 +117,14 @@ const LangTabs = ({
 > => {
   const japanese = search.lang === "ja";
   const scope = { scope: search.scope };
-  return html.nav
-    .class("flex gap-6")
+  return Cluster(html.nav, { gap: "xs" })
     .attr("aria-label", messages.text("profileDocumentLang"))
     .children(
-      ProfileLink({ html, search: scope, current: !japanese, style: TAB }).children(
+      Badge(ProfileLink({ html, search: scope, current: !japanese }), { outline: true }).children(
         messages.text("profileDocumentEnglish"),
       ),
-      ProfileLink({
-        html,
-        search: { ...scope, lang: "ja" },
-        current: japanese,
-        style: TAB,
+      Badge(ProfileLink({ html, search: { ...scope, lang: "ja" }, current: japanese }), {
+        outline: true,
       }).children(messages.text("profileDocumentJapanese")),
     );
 };
@@ -148,17 +136,15 @@ const CopyBar = ({
   ProfileMessageValue,
   "div"
 > => {
-  const copy = Button({
-    html,
+  const copy = Button(html, {
     variant: "outline",
     size: "sm",
     onPress: ProfileMessage.ClickedCopy(),
-  })
-    .attr("type", "button")
-    .children(messages.text("profileDocumentCopy"));
-  return html.div
-    .class("mb-2 flex items-center gap-2")
-    .children(html.output.class("text-muted-foreground text-xs").children(notice), copy);
+  }).children(messages.text("profileDocumentCopy"));
+  return Cluster(html.div, { gap: "sm" }).children(
+    Text(html.output, { size: "xs", quiet: true }).children(verbatim(notice)),
+    copy,
+  );
 };
 
 const SectionBlocks = ({
@@ -168,7 +154,7 @@ const SectionBlocks = ({
   html: Html.H<ProfileMessageValue>;
   sections: readonly ProfileSectionValue[];
 }>): HtmlElement<ProfileMessageValue, "div"> =>
-  html.div.class("flex flex-col gap-6").children(
+  Stack(html.div, { gap: "lg" }).children(
     pipe(
       sections,
       Arr.map((section) => SectionBlock({ html, section })),
@@ -188,14 +174,13 @@ export const ProfileDocument = ({
   notice: string;
 }>): HtmlElement<ProfileMessageValue, "section"> =>
   Card(html).children(
-    html.header
-      .class("flex items-end justify-between gap-4 border-b")
-      .children(LangTabs({ html, search }), CopyBar({ html, notice })),
+    Cluster(html.header, { gap: "md", justify: "between" }).children(
+      LangTabs({ html, search }),
+      CopyBar({ html, notice }),
+    ),
     Arr.match(sections, {
       onEmpty: () =>
-        html.p
-          .class("text-muted-foreground text-sm")
-          .children(messages.text("profileDocumentEmpty")),
+        Text(html.p, { size: "sm", quiet: true }).children(messages.text("profileDocumentEmpty")),
       onNonEmpty: (some) => SectionBlocks({ html, sections: some }),
     }),
   );

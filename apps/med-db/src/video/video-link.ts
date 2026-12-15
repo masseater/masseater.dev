@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Link } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/routes/index.ts";
@@ -12,8 +13,6 @@ export const VideoLink = <Msg>(
   html: Html.H<Msg>,
   { id, title }: Readonly<{ id: number; title: string }>,
 ): HtmlElement<Msg, "a"> =>
-  html.a
-    .class("hover:underline")
-    .attr("href", videoHref(id))
+  Link(html, { href: videoHref(id), quiet: true })
     .attr("translate", "no")
     .children(verbatim(title));

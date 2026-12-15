@@ -1,8 +1,7 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Stack, Surface } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 /** @stability experimental */
 export const Card = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "section"> =>
-  html.section.class(
-    "bg-card text-card-foreground flex min-w-0 flex-col gap-4 rounded-xl border p-5 sm:p-6",
-  );
+  Stack(Surface(html.section, { padding: "lg" }), { gap: "md" });

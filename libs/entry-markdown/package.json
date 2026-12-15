@@ -2,11 +2,8 @@
   "name": "@masseater.dev/entry-markdown",
   "version": "0.0.0",
   "private": true,
-  "description": "Markdown articles of masseater.dev sites: the Vite plugin that compiles them to MDX modules with frontmatter dates, table of contents and footnote previews, and the React or Effect UI components those modules render with.",
+  "description": "Markdown articles of masseater.dev sites: the Vite plugin that compiles them to MDX modules with frontmatter dates, table of contents and footnote previews, and the Effect UI components those modules render with, built from the plover design system.",
   "type": "module",
-  "sideEffects": [
-    "*.css"
-  ],
   "imports": {
     "#/*": "./src/*"
   },
@@ -16,10 +13,10 @@
     "./effect-ui/jsx-runtime": "./src/effect-ui-jsx-runtime.ts",
     "./remark-tree": "./src/remark-tree.ts",
     "./body-store": "./src/body-store.ts",
-    "./git-date": "./src/git-date.ts",
-    "./styles.css": "./src/styles.css"
+    "./git-date": "./src/git-date.ts"
   },
   "dependencies": {
+    "@masseater.dev/plover": "workspace:*",
     "@mdx-js/rollup": "catalog:",
     "@shikijs/rehype": "catalog:",
     "@stefanprobst/rehype-extract-toc": "catalog:",
@@ -29,13 +26,11 @@
     "remark-gfm": "catalog:",
     "remark-mdx-frontmatter": "catalog:",
     "simple-git": "catalog:",
-    "tw-animate-css": "catalog:",
     "yaml": "catalog:"
   },
   "devDependencies": {
     "@mdx-js/mdx": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
-    "@tailwindcss/vite": "catalog:",
     "@types/hast": "catalog:",
     "@types/mdast": "catalog:",
     "@types/mdx": "catalog:",
@@ -43,7 +38,6 @@
     "mdast-util-directive": "catalog:",
     "mdast-util-mdx-jsx": "catalog:",
     "react": "catalog:",
-    "tailwindcss": "catalog:stack",
     "typescript": "catalog:stack",
     "unified": "catalog:",
     "vfile": "catalog:",
@@ -51,7 +45,6 @@
   },
   "peerDependencies": {
     "effect": "^4.0.0",
-    "react": "^19.0.0",
-    "tailwindcss": "^4.0.0"
+    "react": "^19.0.0"
   }
 }

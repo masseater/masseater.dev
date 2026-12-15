@@ -1,3 +1,4 @@
+import { Text } from "@masseater.dev/plover/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -44,8 +45,8 @@ export const RankingBody = ({
       data: rankingData(queries),
       rows: rankingRows({ expanded, shards: queries.shards }),
     }),
-    html.p
-      .class("text-muted-foreground text-end text-xs")
-      .children(messages.text("asOf", { time: generatedAt(meta.generatedAt) })),
+    Text(html.p, { size: "xs", quiet: true, align: "end" }).children(
+      messages.text("asOf", { time: generatedAt(meta.generatedAt) }),
+    ),
   ];
 };

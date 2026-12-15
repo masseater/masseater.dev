@@ -1,16 +1,25 @@
 import { Array as Arr, Option, pipe } from "effect";
 
+import { Accent } from "#/theme.ts";
+import type { AccentTone } from "#/theme.ts";
+
 /** @hime5 med-db.danmaku.comment-colors */
-const COMMENT_COLORS: readonly string[] = [
-  "text-foreground",
-  "text-comment-yellow",
-  "text-comment-pink",
-  "text-comment-cyan",
-  "text-foreground",
-  "text-comment-green",
-  "text-comment-orange",
-  "text-comment-purple",
+const COMMENT_COLORS: Arr.NonEmptyReadonlyArray<Option.Option<AccentTone>> = [
+  Option.none(),
+  Option.some(Accent.yellow),
+  Option.some(Accent.pink),
+  Option.some(Accent.cyan),
+  Option.none(),
+  Option.some(Accent.green),
+  Option.some(Accent.orange),
+  Option.some(Accent.purple),
 ];
+
+/**
+ * @hime5 med-db.danmaku.comment-tone
+ * @stability experimental
+ */
+export type CommentTone = Option.Option<AccentTone>;
 
 /** @hime5 med-db.danmaku.lane-count */
 const LANE_COUNT = 4;
@@ -22,7 +31,7 @@ const SONGS_PER_LANE = 8;
  * @hime5 med-db.danmaku.comment
  * @stability experimental
  */
-export type Comment = Readonly<{ key: string; text: string; color: string }>;
+export type Comment = Readonly<{ key: string; text: string; color: CommentTone }>;
 
 /**
  * @hime5 med-db.danmaku.lane
@@ -30,8 +39,10 @@ export type Comment = Readonly<{ key: string; text: string; color: string }>;
  */
 export type Lane = Readonly<{ key: string; comments: readonly Comment[] }>;
 
-const colorAt = (index: number): string =>
-  Option.getOrElse(Arr.get(COMMENT_COLORS, index % COMMENT_COLORS.length), () => "text-foreground");
+const colorAt = (index: number): CommentTone =>
+  Option.getOrElse(Arr.get(COMMENT_COLORS, index % COMMENT_COLORS.length), () =>
+    Arr.headNonEmpty(COMMENT_COLORS),
+  );
 
 const laneComments = (songTitles: readonly string[], lane: number): readonly Comment[] =>
   pipe(

@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Grid, Stack } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Mount } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -26,12 +27,12 @@ export const Playground = <Msg>({
   onReport: (output: OutputValue) => Msg;
 }> &
   TabHandlers<Msg>): HtmlElement<Msg, "section"> =>
-  html.section
-    .class("flex flex-col gap-3")
+  Stack(html.section, { gap: "sm" })
     .onMount(PlaygroundMount().pipe(Mount.map((reported) => onReport(reported))))
     .children(
-      html.div
-        .class("grid gap-3 lg:h-120 lg:grid-cols-2")
-        .children(SourcePanel({ html, tab, onChoose, onMove }), GeneratedPanel(html)),
+      Grid(html.div, { columns: 2, gap: "sm" }).children(
+        SourcePanel({ html, tab, onChoose, onMove }),
+        GeneratedPanel(html),
+      ),
       ConsolePanel({ html, output }),
     );

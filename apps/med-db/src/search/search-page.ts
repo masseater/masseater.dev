@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Cluster, Heading, Stack } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -18,7 +19,7 @@ const pills = <Msg>(
     items,
     Arr.map((item, index) => PillItem(html).key(index.toString()).children(item)),
   );
-  return html.ul.class("flex flex-wrap gap-2").attr("role", "list").children(listed);
+  return Cluster(html.ul, { gap: "sm" }).attr("role", "list").children(listed);
 };
 
 const keywordArgs = (keyword: string | undefined): Readonly<{ keyword: string }> | undefined =>
@@ -42,25 +43,23 @@ const results = <Msg>(
     people,
     Arr.map((person) => PersonLink(html, person)),
   );
-  return html.div
-    .class("contents")
-    .children(
-      Titled(
-        html,
-        { title: messages.text("songsTitle"), count: songs.length },
-        pills(html, songLinks),
-      ),
-      Titled(
-        html,
-        { title: messages.text("videosTitle"), count: videos.length },
-        VideoList(html, { videos, describe: uploaderOf }),
-      ),
-      Titled(
-        html,
-        { title: messages.text("peopleTitle"), count: people.length },
-        pills(html, personLinks),
-      ),
-    );
+  return Stack(html.div, { gap: "xl" }).children(
+    Titled(
+      html,
+      { title: messages.text("songsTitle"), count: songs.length },
+      pills(html, songLinks),
+    ),
+    Titled(
+      html,
+      { title: messages.text("videosTitle"), count: videos.length },
+      VideoList(html, { videos, describe: uploaderOf }),
+    ),
+    Titled(
+      html,
+      { title: messages.text("peopleTitle"), count: people.length },
+      pills(html, personLinks),
+    ),
+  );
 };
 
 const searchBox = <Msg>(html: Html.H<Msg>, keyword: string): HtmlElement<Msg, "div"> => {
@@ -69,12 +68,10 @@ const searchBox = <Msg>(html: Html.H<Msg>, keyword: string): HtmlElement<Msg, "d
     label: messages.text("searchLabel"),
     keyword,
   });
-  return html.div
-    .class("flex flex-col gap-3")
-    .children(
-      html.h1.class("font-display text-3xl").children(messages.text("searchResults", { keyword })),
-      html.div.class("max-w-xl").children(form),
-    );
+  return Stack(html.div, { gap: "md" }).children(
+    Heading(html, { level: 1 }).children(messages.text("searchResults", { keyword })),
+    form,
+  );
 };
 
 const SearchPageNoDeps = Html.component({

@@ -1,5 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -14,7 +14,7 @@ export const GeneratedPanel = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> 
   const note = messages.text("generatedNote");
   return Panel({
     html,
-    className: "h-72 lg:h-auto",
+    height: { height: "lg" },
     children: [
       PanelLabel({
         html,

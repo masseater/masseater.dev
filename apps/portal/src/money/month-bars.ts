@@ -1,4 +1,5 @@
 import type { LocalizedText } from "@masseater.dev/plover";
+import { PlotLabel, Series } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
@@ -47,30 +48,27 @@ export const MonthBars = <Msg>({
   center: number;
   width: number;
   y: (value: number) => number;
-  label: Readonly<{ y: number; size: string }>;
+  label: Readonly<{ y: number }>;
 }>): Html.SvgElement<Msg, never, SVGGElement, "g"> => {
   const left = String(center - width / HALF);
   const zero = y(ZERO);
   const top = y(month.income);
-  const income = html.rect.attrs({
+  const income = Series(html.rect, { series: "income" }).attrs({
     x: left,
     y: String(top),
     width: String(width),
     height: String(zero - top),
-    fill: "var(--income)",
   });
-  const expense = html.rect.attrs({
+  const expense = Series(html.rect, { series: "expense" }).attrs({
     x: left,
     y: String(zero),
     width: String(width),
     height: String(y(-month.expense) - zero),
-    fill: "var(--expense)",
   });
   return html.g.key(month.month).children(
     income,
     expense,
-    html.svgText
-      .class("fill-muted-foreground", label.size)
+    PlotLabel(html.svgText)
       .attrs({ x: String(center), y: String(label.y), "text-anchor": "middle" })
       .children(monthLabel(month.month)),
   );

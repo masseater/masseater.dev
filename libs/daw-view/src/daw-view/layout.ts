@@ -1,3 +1,4 @@
+import { place } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option } from "effect";
 
 import type { Shell } from "#/daw-view/shell.ts";
@@ -91,9 +92,11 @@ const applyArrange = ({ parts, structure, model }: Shell): void => {
   const { tracks } = parts;
   const levels = levelsOf(structure, metrics);
   const content = Math.ceil(totalBars(structure) * scale);
-  tracks.lanes.style.width = `${Math.max(metrics.arrange.width, content)}px`;
-  tracks.lanes.style.height = `${metrics.arrange.height}px`;
-  tracks.canvas.style.left = `${metrics.heads}px`;
+  place(tracks.lanes, {
+    inlineSize: Math.max(metrics.arrange.width, content),
+    blockSize: metrics.arrange.height,
+  });
+  place(tracks.canvas, { insetInlineStart: metrics.heads });
   sizeCanvas(tracks.canvas)({ ...metrics.arrange, ratio: metrics.ratio });
   tracks.zoomOut.toggleAttribute("disabled", scale <= withinLevels(levels)(NONE) + CLOSE);
   tracks.zoomIn.toggleAttribute(
@@ -107,7 +110,7 @@ const applyRoll = ({ parts, structure, model }: Shell): void => {
   const { roll } = parts;
   const { width } = current.metrics.roll;
   const content = keyboardWidth(width) + totalBars(structure) * rollScaleOf(current);
-  roll.inner.style.width = `${Math.ceil(content)}px`;
+  place(roll.inner, { inlineSize: Math.ceil(content) });
   sizeCanvas(roll.canvas)({ ...current.metrics.roll, ratio: current.metrics.ratio });
   roll.zoomOut.toggleAttribute("disabled", Option.contains(Arr.head(ROLL_BARS), current.rollBars));
   roll.zoomIn.toggleAttribute("disabled", Option.contains(Arr.last(ROLL_BARS), current.rollBars));

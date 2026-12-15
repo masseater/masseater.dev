@@ -1,4 +1,4 @@
-import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
+import { pathSitePages, pathSiteTheme } from "@masseater.dev/cloudflare-account/path-site-pages";
 import { page, pages, verbatim } from "@masseater.dev/plover";
 import type { PageHead } from "@masseater.dev/plover";
 import { Array as Arr, Option, pipe } from "effect";
@@ -41,6 +41,7 @@ export const app = pages(AppRoute, {
   },
   notFound: { head: notFoundHead, view: NotFoundView },
   i18n: messages,
+  theme: pathSiteTheme,
   ...pathSitePages({ basePath: BASE_PATH, name: site.name, indexed: false }),
   csp: { worker: ["blob:"] },
   prerender: [

@@ -1,4 +1,4 @@
-import { withHttpClient } from "@masseater.dev/effect-ui";
+import { withHttpClient } from "@masseater.dev/plover";
 import { PublishedMosaic } from "@thumb-mosaic/mosaic";
 import { Schema } from "effect";
 import { Query } from "effect/ui";

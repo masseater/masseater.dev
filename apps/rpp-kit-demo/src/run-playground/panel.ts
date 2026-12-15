@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Cluster, Scroller, Stack, Surface, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement, Size } from "@masseater.dev/plover/ui";
 import { Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -9,24 +10,21 @@ export type Children<Msg> = View.Children<Msg, never>;
 /** @stability experimental */
 export const Panel = <Msg>({
   html,
-  className,
+  height,
   children,
-}: Readonly<{ html: Html.H<Msg>; className: string; children: Children<Msg> }>): HtmlElement<
-  Msg,
-  "div"
-> =>
-  html.div
-    .class(
-      `border-border bg-card flex min-w-0 flex-col overflow-hidden rounded-lg border ${className}`,
-    )
-    .children(children);
+}: Readonly<{
+  html: Html.H<Msg>;
+  height: Readonly<{ height?: Size; maxHeight?: Size }>;
+  children: Children<Msg>;
+}>): HtmlElement<Msg, "div"> =>
+  Scroller(Surface(html.div, { padding: "none", gap: "none" }), height).children(children);
 
 /** @stability experimental */
 export const PanelBody = <Msg>({
   html,
   children,
 }: Readonly<{ html: Html.H<Msg>; children: Children<Msg> }>): HtmlElement<Msg, "div"> =>
-  html.div.class("min-h-0 flex-1 overflow-auto").children(children);
+  Scroller(Stack(html.div, { gap: "none" }), {}).children(children);
 
 /** @stability experimental */
 export const PanelLabel = <Msg>({
@@ -37,15 +35,15 @@ export const PanelLabel = <Msg>({
   Msg,
   "div"
 > =>
-  html.div
-    .class(
-      "border-border text-muted-foreground flex items-baseline gap-2 border-b px-4 py-2 font-mono text-xs",
-    )
-    .children(
-      label,
-      ...pipe(
-        note,
-        Option.map((text) => html.span.class("font-sans").children(text)),
-        Option.toArray,
-      ),
-    );
+  Text(Cluster(html.div, { gap: "sm", align: "baseline", padding: "sm" }), {
+    size: "xs",
+    quiet: true,
+    mono: true,
+  }).children(
+    label,
+    ...pipe(
+      note,
+      Option.map((text) => html.span.children(text)),
+      Option.toArray,
+    ),
+  );

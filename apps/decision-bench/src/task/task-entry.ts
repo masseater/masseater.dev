@@ -1,9 +1,9 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { LocalizedText } from "@masseater.dev/plover";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
-import { colorOf, displayText } from "#/benchmark/index.ts";
-import type { TaskEntry, TaskInfo } from "#/benchmark/index.ts";
+import { tintOf, displayText } from "#/benchmark/index.ts";
+import type { ModelSeries, TaskEntry, TaskInfo } from "#/benchmark/index.ts";
 import { messages } from "#/config/index.ts";
 import { sortingOf } from "#/page-shell/index.ts";
 import type { PageControls } from "#/page-shell/index.ts";
@@ -22,7 +22,7 @@ export type TaskTable = Readonly<{
 }>;
 
 const taskEntryKey = ({ model }: TaskEntry): string => model.model;
-const taskEntryColor = ({ model }: TaskEntry): string => colorOf(model.model);
+const taskEntryColor = ({ model }: TaskEntry): ModelSeries => tintOf(model.model);
 
 /** @stability experimental */
 export const TaskEntryTable = <Msg>({
@@ -37,7 +37,7 @@ export const TaskEntryTable = <Msg>({
   task: TaskInfo;
   entries: readonly TaskEntry[];
   controls: PageControls<Msg>;
-}>): HtmlElement<Msg, "section"> =>
+}>): HtmlElement<Msg, "div"> =>
   SortableTable({
     html,
     ...sortingOf({ controls, id: `${table.name}-${task.task}` }),
@@ -45,7 +45,7 @@ export const TaskEntryTable = <Msg>({
     label: messages.text("model"),
     rows: table.rows(entries),
     keyOf: taskEntryKey,
-    colorOf: taskEntryColor,
+    tintOf: taskEntryColor,
     labelOf: displayText,
     columns: table.columns(task),
   });

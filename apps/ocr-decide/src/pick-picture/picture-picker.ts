@@ -1,4 +1,4 @@
-import { Button, FileButton } from "@masseater.dev/effect-ui";
+import { Button, Cluster, FileButton, Text } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -52,9 +52,8 @@ export const PicturePickerNoDeps = Html.component({
     FailedLoadPicture: (step, { name }) => step.set(PicturePickerStatus.Failed({ name })),
   },
   view: (html, model) =>
-    html.div.class("flex flex-wrap items-center gap-2").children(
-      FileButton({
-        html,
+    Cluster(html.div).children(
+      FileButton(html, {
         label: messages.text("image"),
         accept: Option.some("image/*"),
         onChoose: (files) => PicturePickerMessage.ChoseFiles({ files }),
@@ -62,8 +61,7 @@ export const PicturePickerNoDeps = Html.component({
       pipe(
         SAMPLES,
         Arr.map(({ name, label }) =>
-          Button({
-            html,
+          Button(html, {
             variant: "outline",
             onPress: PicturePickerMessage.ClickedSample({ name }),
           })
@@ -71,7 +69,7 @@ export const PicturePickerNoDeps = Html.component({
             .children(label()),
         ),
       ),
-      html.output.class("text-muted-foreground text-xs").children(statusText(model)),
+      Text(html.output, { size: "xs", quiet: true }).children(statusText(model)),
     ),
 });
 

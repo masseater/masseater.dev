@@ -2,45 +2,39 @@ import { Array as Arr, pipe } from "effect";
 
 import { summary } from "./summary.ts";
 
-/** @hime5 decision-bench.model-color.palette */
-const PALETTE = [
-  "var(--color-series-1)",
-  "var(--color-series-2)",
-  "var(--color-series-3)",
-  "var(--color-series-4)",
-  "var(--color-series-5)",
-  "var(--color-series-6)",
-  "var(--color-series-7)",
-  "var(--color-series-8)",
+/** @hime5 decision-bench.model-color.series */
+const SERIES = [
+  "model-1",
+  "model-2",
+  "model-3",
+  "model-4",
+  "model-5",
+  "model-6",
+  "model-7",
+  "model-8",
+  "model-9",
+  "model-10",
+  "model-11",
+  "model-12",
+  "model-13",
+  "model-14",
+  "model-15",
+  "model-16",
 ] as const;
 
-/** @hime5 decision-bench.model-color.golden-angle */
-const GOLDEN_ANGLE = 137.508;
-
-/** @hime5 decision-bench.model-color.full-turn */
-const FULL_TURN = 360;
-
-/** @hime5 decision-bench.model-color.hue-digits */
-const HUE_DIGITS = 1;
+export type ModelSeries = (typeof SERIES)[number];
 
 /** @hime5 decision-bench.model-color.fallback */
-const FALLBACK = "var(--color-muted-foreground)";
+const FALLBACK: ModelSeries = Arr.headNonEmpty(SERIES);
 
-/** @hime5 decision-bench.model-color.tones */
-const TONES = ["var(--series-tone-a)", "var(--series-tone-b)"] as const;
-
-const generated = (order: number): string => {
-  const hue = ((order * GOLDEN_ANGLE) % FULL_TURN).toFixed(HUE_DIGITS);
-  const tone = TONES[order % TONES.length] ?? FALLBACK;
-  return `oklch(${tone} var(--series-chroma) ${hue})`;
-};
+const seriesAt = (order: number): ModelSeries => SERIES[order % SERIES.length] ?? FALLBACK;
 
 /** @hime5 decision-bench.model-color.colors */
-const colors: ReadonlyMap<string, string> = new Map(
+const colors: ReadonlyMap<string, ModelSeries> = new Map(
   pipe(
     summary.models,
-    Arr.map(({ model }, order) => [model, PALETTE[order] ?? generated(order)]),
+    Arr.map(({ model }, order) => [model, seriesAt(order)]),
   ),
 );
 
-export const colorOf = (model: string): string => colors.get(model) ?? FALLBACK;
+export const tintOf = (model: string): ModelSeries => colors.get(model) ?? FALLBACK;

@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { shown } from "@masseater.dev/plover";
+import { FailedState, Page } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -24,13 +25,13 @@ export const RankingMain = ({
   search: RankingSearch;
   expanded: readonly number[];
 }>): HtmlElement<typeof RankingMessage.Type, "main"> =>
-  html.main.class("mx-auto flex max-w-4xl flex-col gap-6 px-4 py-8").children(
+  Page(html.main, { width: "lg", gap: "lg", padding: "lg" }).children(
     PageHeader(html),
     shown(queries.meta, {
       loading: (): View.Children<typeof RankingMessage.Type, never> => [
         Note({ html, text: messages.text("loading") }),
       ],
-      failed: () => [Note({ html, text: messages.text("failed") })],
+      failed: () => [FailedState(html, { title: messages.text("failed") })],
       ready: (meta) => RankingBody({ html, meta, queries, search, expanded }),
     }),
   );

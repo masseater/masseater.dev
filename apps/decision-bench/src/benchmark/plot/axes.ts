@@ -1,4 +1,5 @@
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Text } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -28,7 +29,7 @@ const SIDE_GAP = "-8";
 const SIDE_LABEL_SHIFT = "translate(-40 0) rotate(-90)";
 
 /** @hime5 decision-bench.axes.grid-opacity */
-const GRID_OPACITY = "0.5";
+const GRID_OPACITY = "0.2";
 
 const gridLine = <Msg>(html: Html.H<Msg>): Html.SvgElement<Msg, never, SVGLineElement, "line"> =>
   html.line.attrs({ stroke: GRID_COLOR, "stroke-opacity": GRID_OPACITY });
@@ -60,7 +61,7 @@ export const horizontalGrid = <Msg>({
   );
 
 const tickText = <Msg>(html: Html.H<Msg>): Html.SvgElement<Msg, never, SVGTextElement, "text"> =>
-  html.svgText.class("fill-muted-foreground").attrs({ "font-size": AXIS_FONT });
+  Text(html.svgText, { quiet: true }).attrs({ "font-size": AXIS_FONT });
 
 /** @hime5 decision-bench.axes.tick-side */
 export type TickSide = "bottom" | "left";

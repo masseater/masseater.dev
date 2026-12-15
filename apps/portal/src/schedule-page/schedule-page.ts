@@ -1,5 +1,16 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import {
+  Cluster,
+  Disclosure,
+  DisclosureSummary,
+  Grid,
+  Heading,
+  Link,
+  Split,
+  Stack,
+  Text,
+} from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { ScheduleDetail, ScheduleRun } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import type { View } from "effect/ui";
@@ -49,9 +60,7 @@ const ManualNote = <Msg>({
   pipe(
     Option.liftPredicate(html, () => run.slot === null),
     Option.map((found) =>
-      found.span
-        .class("text-muted-foreground text-xs")
-        .children(messages.text("schedulePageManual")),
+      Text(found.span, { size: "xs", quiet: true }).children(messages.text("schedulePageManual")),
     ),
     Option.getOrNull,
   );
@@ -63,11 +72,9 @@ const ReplyDetails = <Msg>({
   pipe(
     Option.fromNullOr(run.reply),
     Option.map((reply) =>
-      html.details.children(
-        html.summary
-          .class("text-muted-foreground cursor-pointer text-sm")
-          .children(messages.text("schedulePageReply")),
-        html.p.class("mt-2 text-sm break-words whitespace-pre-wrap").children(reply),
+      Disclosure(html).children(
+        DisclosureSummary(html).children(messages.text("schedulePageReply")),
+        Text(html.p, { size: "sm", preserve: true }).children(reply),
       ),
     ),
     Option.getOrNull,
@@ -77,14 +84,12 @@ const RunRow = <Msg>({
   html,
   run,
 }: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): HtmlElement<Msg, "li"> => {
-  const summary = html.div
-    .class("flex flex-wrap items-baseline gap-x-3")
-    .children(
-      RunState({ html, run }),
-      ManualNote({ html, run }),
-      html.span.class("text-muted-foreground text-xs tabular-nums").children(timesOf(run)),
-      ThreadLink({ html, run }),
-    );
+  const summary = Cluster(html.div, { gap: "sm", align: "baseline" }).children(
+    RunState({ html, run }),
+    ManualNote({ html, run }),
+    Text(html.span, { size: "xs", quiet: true, numeric: true }).children(timesOf(run)),
+    ThreadLink({ html, run }),
+  );
   const slot = minuteOf(slotOf(run));
   return Row({
     html,
@@ -102,13 +107,10 @@ const Fact = <Msg>({
   label: string;
   children: View.Children<Msg, never>;
 }>): HtmlElement<Msg, "div"> =>
-  html.div
-    .key(label)
-    .class("flex gap-4")
-    .children(
-      html.dt.class("text-muted-foreground w-24 shrink-0").children(label),
-      html.dd.class("min-w-0 break-words").children(...children),
-    );
+  Split(html.div.key(label), { width: "xs", gap: "md" }).children(
+    Text(html.dt, { quiet: true }).children(label),
+    html.dd.children(...children),
+  );
 
 const nextRunsOf = (schedule: ScheduleDetail): string =>
   Arr.match(schedule.nextRuns, {
@@ -129,10 +131,7 @@ const ProjectFact = <Msg>({
   );
 
 const DefinitionLink = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "a"> =>
-  html.a
-    .class("text-link underline underline-offset-3")
-    .attr("href", DEFINITION_URL)
-    .children(DEFINITION_PATH);
+  Link(html, { href: DEFINITION_URL }).children(DEFINITION_PATH);
 
 const WhenCard = <Msg>({
   html,
@@ -146,7 +145,7 @@ const WhenCard = <Msg>({
     cron: verbatim(schedule.cron),
     zone: verbatim(schedule.timezone),
   });
-  const facts = html.dl.class("flex flex-col gap-2 text-sm").children(
+  const facts = Text(Stack(html.dl, { gap: "sm" }), { size: "sm" }).children(
     Fact({ html, label: messages.text("schedulePageWhenFact"), children: [when] }),
     Fact({ html, label: messages.text("schedulePageNext"), children: [nextRunsOf(schedule)] }),
     Fact({ html, label: messages.text("schedulePageCron"), children: [cron] }),
@@ -185,7 +184,7 @@ const RunsCard = <Msg>({
     }),
     Arr.match(runs, {
       onEmpty: () =>
-        html.p.class("text-muted-foreground text-sm").children(messages.text("schedulePageNone")),
+        Text(html.p, { size: "sm", quiet: true }).children(messages.text("schedulePageNone")),
       onNonEmpty: (some) =>
         RowList({ html, label: messages.text("schedulePageRuns") }).children(
           runRows({ html, runs: some }),
@@ -197,32 +196,27 @@ const ScheduleBody = <Msg>({
   html,
   schedule,
 }: Readonly<{ html: Html.H<Msg>; schedule: ScheduleDetail }>): HtmlElement<Msg, "div"> => {
-  const header = html.header
-    .class("flex flex-col gap-2")
-    .children(
-      html.p.class("text-muted-foreground font-mono text-xs").children(verbatim(schedule.id)),
-      html.h1.class("text-std-24B-150 break-words").children(verbatim(schedule.name)),
-      html.p.class("text-muted-foreground text-sm").children(verbatim(schedule.description)),
-    );
+  const header = Stack(html.header, { gap: "sm" }).children(
+    Text(html.p, { size: "xs", quiet: true, mono: true }).children(verbatim(schedule.id)),
+    Heading(html, { level: 1, size: "lg" }).children(verbatim(schedule.name)),
+    Text(html.p, { size: "sm", quiet: true }).children(verbatim(schedule.description)),
+  );
   const prompt = Card(html).children(
     CardHeader({
       html,
       title: messages.text("schedulePagePrompt"),
       meta: messages.text("schedulePagePromptNote"),
     }),
-    html.pre
-      .class("font-mono text-sm break-words whitespace-pre-wrap")
-      .children(verbatim(schedule.prompt)),
+    Text(html.pre, { size: "sm", mono: true, preserve: true }).children(verbatim(schedule.prompt)),
   );
-  const side = html.div.class("flex flex-col gap-5").children(prompt, WhenCard({ html, schedule }));
-  return html.div
-    .class("flex flex-col gap-5")
-    .children(
-      header,
-      html.div
-        .class("grid items-start gap-5 lg:grid-cols-2")
-        .children(side, RunsCard({ html, runs: schedule.runs })),
-    );
+  const side = Stack(html.div, { gap: "lg" }).children(prompt, WhenCard({ html, schedule }));
+  return Stack(html.div, { gap: "lg" }).children(
+    header,
+    Grid(html.div, { gap: "lg", min: "lg" }).children(
+      side,
+      RunsCard({ html, runs: schedule.runs }),
+    ),
+  );
 };
 
 /** @stability experimental */
@@ -246,7 +240,7 @@ export const SchedulePage = Html.component({
           Option.fromNullOr(found),
           Option.match({
             onNone: () =>
-              html.p.class("text-muted-foreground").children(messages.text("schedulePageMissing")),
+              Text(html.p, { quiet: true }).children(messages.text("schedulePageMissing")),
             onSome: (schedule) => ScheduleBody({ html, schedule }),
           }),
         ),

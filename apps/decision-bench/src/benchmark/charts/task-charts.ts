@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Stack } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import type { Hover } from "#/benchmark/plot/index.ts";
@@ -35,7 +36,7 @@ export const TaskCharts = <Msg>({
     rows: skillRows(entries),
     hover: hovers.skill,
   });
-  return html.div.class("flex flex-col gap-10").children(
+  return Stack(html.div, { gap: "xl" }).children(
     Figure({ html, title, children: [skill] }),
     ScoreScatter({
       html,

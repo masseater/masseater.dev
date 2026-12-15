@@ -1,5 +1,5 @@
-import { FailedPage } from "@masseater.dev/effect-ui";
 import { pages } from "@masseater.dev/plover";
+import { FailedPage } from "@masseater.dev/plover/ui";
 import { EMBEDDED_VIDEO_SOURCES } from "@r_masseater/workers-otel/security-headers";
 import { data as prerendered } from "virtual:med-db/pages";
 
@@ -9,7 +9,7 @@ import { messages, Missing } from "#/ui/index.ts";
 import { catalogPages } from "./catalog-pages.ts";
 import { detailPages } from "./detail-pages.ts";
 import { SiteShell } from "./shell/index.ts";
-import { missingHead, SITE, VISIBILITY } from "./site.ts";
+import { missingHead, SITE, theme, VISIBILITY } from "./site.ts";
 
 /**
  * @hime5 med-db.app.app
@@ -20,6 +20,7 @@ export const app = pages(AppRoute, {
   pages: { ...catalogPages, ...detailPages },
   notFound: { head: missingHead, view: Missing },
   i18n: messages,
+  theme,
   site: SITE,
   error: FailedPage,
   visibility: VISIBILITY,

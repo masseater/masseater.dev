@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Cluster, Link, List, Surface, Text, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -17,10 +18,11 @@ const tabLink = <Msg>(
   pipe(
     hrefOf,
     Option.map((href) =>
-      html.a
-        .class("text-wiki-link px-2 py-1 hover:underline")
-        .attrs({ href: href(slug), rel: "noreferrer", target: "_blank" })
-        .children(label),
+      html.li.children(
+        Link(html, { href: href(slug), external: true, quiet: true, tone: Tone.primary }).children(
+          label,
+        ),
+      ),
     ),
     Option.toArray,
   );
@@ -30,28 +32,24 @@ export const ArticleTabs = <Msg>(
   { html, config }: WikiView<Msg>,
   slug: string,
 ): HtmlElement<Msg, "div"> => {
-  const source = messages.text("source");
-  const history = messages.text("history");
-  return html.div
-    .class("border-wiki-divider flex flex-wrap items-end justify-between gap-2 border-b text-sm")
-    .children(
-      html.span
-        .class("border-wiki-text text-wiki-text border-b-2 px-2 py-1")
-        .children(messages.text("article")),
-      html.div
-        .class("flex flex-wrap")
-        .children(
-          ...tabLink(html, slug, [config.sourceOf, source]),
-          ...tabLink(html, slug, [config.historyOf, history]),
-        ),
-    );
+  const tabs = [
+    ...tabLink(html, slug, [config.sourceOf, messages.text("source")]),
+    ...tabLink(html, slug, [config.historyOf, messages.text("history")]),
+  ];
+  const row = Cluster(html.div, { justify: "between", align: "baseline" });
+  return Text(row, { size: "sm" }).children(
+    Text(html.span, { bold: true }).children(messages.text("article")),
+    List(html.ul, { inline: true }).children(...tabs),
+  );
 };
 
-const categoryItem = <Msg>({ html, config }: WikiView<Msg>, tag: string): HtmlElement<Msg, "li"> =>
-  html.li
-    .key(tag)
-    .class("border-wiki-divider border-s px-2 first:border-s-0 first:ps-0")
-    .children(WikiLink({ html, config, target: targets.category(tag), children: [verbatim(tag)] }));
+const categoryItem = <Msg>(
+  { html, config }: WikiView<Msg>,
+  tag: string,
+): HtmlElement<Msg, "li"> => {
+  const link = WikiLink({ html, config, target: targets.category(tag), children: [verbatim(tag)] });
+  return html.li.key(tag).children(link);
+};
 
 /** @internal */
 export const CategoryBox = <Msg>(
@@ -67,17 +65,20 @@ export const CategoryBox = <Msg>(
         found,
         Arr.map((tag) => categoryItem(options, tag)),
       );
-      return html.nav
-        .class("bg-wiki-surface border-wiki-border mt-8 flex flex-wrap gap-x-2 border p-2 text-sm")
+      const heading = WikiLink({
+        html,
+        config,
+        target: targets.categories,
+        children: [messages.text("category")],
+      });
+      const box = Surface(html.nav, { tone: Tone.muted, padding: "sm" });
+      return Text(box, { size: "sm" })
         .attrs({ "aria-label": messages.text("category") })
         .children(
-          WikiLink({
-            html,
-            config,
-            target: targets.categories,
-            children: [messages.text("category")],
-          }),
-          html.ul.class("flex flex-wrap").children(items),
+          Cluster(html.div).children(
+            heading,
+            List(html.ul, { inline: true, divided: true }).children(items),
+          ),
         );
     }),
   );

@@ -1,6 +1,6 @@
-import { RouteLink } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Link, Text, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -18,11 +18,7 @@ const UtteranceRow = <Msg>({
   Row({
     html,
     lead: verbatim(jstMinute(utterance.timestamp)),
-    children: [
-      html.p
-        .class("text-foreground text-sm leading-relaxed break-words whitespace-pre-wrap")
-        .children(verbatim(utterance.text)),
-    ],
+    children: [Text(html.p, { size: "sm", preserve: true }).children(verbatim(utterance.text))],
   }).key(utterance.uuid);
 
 const Utterances = <Msg>({
@@ -33,9 +29,7 @@ const Utterances = <Msg>({
   | HtmlElement<Msg, "ul"> =>
   Arr.match(utterances, {
     onEmpty: () =>
-      html.p
-        .class("text-muted-foreground text-sm")
-        .children(messages.text("conversationPageEmpty")),
+      Text(html.p, { size: "sm", quiet: true }).children(messages.text("conversationPageEmpty")),
     onNonEmpty: (spoken) =>
       RowList({ html, label: messages.text("conversationPageLabel") }).children(
         pipe(
@@ -55,16 +49,15 @@ const MoreLink = <Msg>({
   pipe(
     Option.fromUndefinedOr(conversation.nextCursor),
     Option.map((cursor) =>
-      RouteLink({
-        html,
-        routes: AppRoute,
-        route: AppRoute.Conversation({
-          params: { session: conversation.sessionId },
-          search: { cursor },
-        }),
-      })
-        .class("text-link self-end underline underline-offset-3")
-        .children(messages.text("conversationPageMore")),
+      Link(html, {
+        href: AppRoute.print(
+          AppRoute.Conversation({
+            params: { session: conversation.sessionId },
+            search: { cursor },
+          }),
+        ),
+        tone: Tone.primary,
+      }).children(messages.text("conversationPageMore")),
     ),
     Option.getOrNull,
   );

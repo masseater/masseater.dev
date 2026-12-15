@@ -14,7 +14,6 @@
     "@earendil-works/pi-ai": "catalog:",
     "@earendil-works/pi-durable": "catalog:",
     "@earendil-works/pi-schema": "catalog:",
-    "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/like-pattern": "workspace:*",
     "@masseater.dev/mcp-tool-call": "workspace:*",
     "@masseater.dev/plover": "workspace:*",
@@ -30,7 +29,6 @@
     "fastest-levenshtein": "catalog:",
     "parse5": "catalog:",
     "remark-parse": "catalog:",
-    "tailwindcss": "catalog:stack",
     "unified": "catalog:"
   },
   "devDependencies": {

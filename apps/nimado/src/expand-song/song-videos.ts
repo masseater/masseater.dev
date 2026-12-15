@@ -1,6 +1,7 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { SongDetail } from "@masseater.dev/nimado";
 import { verbatim } from "@masseater.dev/plover";
+import { Stack, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -33,7 +34,7 @@ export const SongVideos = <Msg>({
       }),
     ],
   });
-  return html.div.class("flex flex-col gap-2 text-xs").children(
+  return Text(Stack(html.div, { gap: "sm" }), { size: "xs" }).children(
     ...links,
     ExternalLink({
       html,

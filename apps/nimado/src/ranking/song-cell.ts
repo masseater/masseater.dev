@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Button, Cluster, Stack, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import type { Ranked } from "#/ranking/ranking.ts";
@@ -14,14 +15,17 @@ export const SongCell = <Msg>({
   entry: Ranked;
   open: boolean;
   onToggle: Msg;
-}>): HtmlElement<Msg, "button"> =>
-  html.button
-    .attrs({ type: "button", "aria-expanded": `${open}` })
-    .class("text-start")
-    .on("click", onToggle)
+}>): HtmlElement<Msg, "button"> => {
+  const meta = Text(Cluster(html.span, { gap: "sm" }), { size: "xs", quiet: true }).children(
+    Text(html.span).children(entry.artist),
+    Text(html.span).children(entry.published),
+  );
+  return Button(html, { onPress: onToggle, variant: "ghost", size: "sm", wide: true })
+    .attr("aria-expanded", `${open}`)
     .children(
-      html.span.class("font-medium").children(entry.name),
-      html.span
-        .class("text-muted-foreground flex flex-wrap gap-x-3 text-xs")
-        .children(html.span.children(entry.artist), html.span.children(entry.published)),
+      Stack(html.span, { gap: "none" }).children(
+        Text(html.span, { bold: true }).children(entry.name),
+        meta,
+      ),
     );
+};

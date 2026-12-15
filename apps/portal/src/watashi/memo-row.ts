@@ -1,6 +1,6 @@
-import { RouteLink } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Link, Text, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -18,9 +18,9 @@ export const RetractedNote = <Msg>({
   pipe(
     Option.fromUndefinedOr(memo.retracted),
     Option.map(({ reason }) =>
-      html.p
-        .class("text-destructive/80 text-xs")
-        .children(messages.text("retractedBecause", { reason: verbatim(reason) })),
+      Text(html.p, { size: "xs", tone: Tone.destructive }).children(
+        messages.text("retractedBecause", { reason: verbatim(reason) }),
+      ),
     ),
     Option.getOrNull,
   );
@@ -29,20 +29,17 @@ export const RetractedNote = <Msg>({
 export const MemoRow = <Msg>({
   html,
   memo,
-}: Readonly<{ html: Html.H<Msg>; memo: MemoValue }>): HtmlElement<Msg, "li"> =>
-  Row({
+}: Readonly<{ html: Html.H<Msg>; memo: MemoValue }>): HtmlElement<Msg, "li"> => {
+  const route = AppRoute.Memo({ params: { project: memo.project, name: memo.name } });
+  const link = Link(html, { href: AppRoute.print(route), tone: Tone.primary });
+  return Row({
     html,
     lead: verbatim(shownTime(memo.updatedAt)),
     children: [
-      RouteLink({
-        html,
-        routes: AppRoute,
-        route: AppRoute.Memo({ params: { project: memo.project, name: memo.name } }),
-      })
-        .class("text-link font-bold break-words underline underline-offset-3")
-        .children(verbatim(memo.name)),
-      html.p.class("text-muted-foreground text-sm").children(verbatim(memo.description)),
-      html.p.class("text-muted-foreground text-xs").children(verbatim(memo.project)),
+      Text(link, { bold: true }).children(verbatim(memo.name)),
+      Text(html.p, { size: "sm", quiet: true }).children(verbatim(memo.description)),
+      Text(html.p, { size: "xs", quiet: true }).children(verbatim(memo.project)),
       RetractedNote({ html, memo }),
     ],
   }).key(`${memo.project}/${memo.name}`);
+};

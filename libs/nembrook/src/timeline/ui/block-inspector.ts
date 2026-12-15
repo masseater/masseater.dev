@@ -1,5 +1,5 @@
-import { Icon } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Icon } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Minus, Plus, Trash2 } from "lucide";
 import type { IconNode } from "lucide";
@@ -52,7 +52,7 @@ const StepButton = (
     .class("btn ico")
     .attrs({ type: "button", "aria-label": label })
     .on("click", TimelinePageMessage.ClickedStep({ id, field, delta }))
-    .children(Icon({ html, node }));
+    .children(Icon(html, { node }));
 
 const Step = (html: Markup, id: string, stepper: Stepper): Part => {
   const buttons = html.div
@@ -139,7 +139,7 @@ export const BlockInspector = ({
     .class("btn")
     .attr("type", "button")
     .on("click", TimelinePageMessage.ClickedDeleteBlock({ id }))
-    .children(Icon({ html, node: Trash2 }), COPY.remove);
+    .children(Icon(html, { node: Trash2 }), COPY.remove);
   const acts = html.div.class("col narrow").children(html.div.class("acts").children(play, remove));
   return html.section.key(`block:${id}`).class("inspect").children(Fields(html, picked), acts);
 };

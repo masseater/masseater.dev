@@ -1,8 +1,10 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Heading, Surface, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import type { PersonDetail } from "#/catalog-views/index.ts";
+import { Accent } from "#/theme.ts";
 import { NameLine, messages } from "#/ui/index.ts";
 
 const aliasLine = <Msg>(
@@ -16,15 +18,10 @@ export const PersonHeader = <Msg>(
   html: Html.H<Msg>,
   person: PersonDetail,
 ): HtmlElement<Msg, "header"> =>
-  html.header
-    .class("bg-screen flex flex-col items-start gap-3 rounded-xl border p-6")
-    .children(
-      html.span
-        .class("text-comment-pink text-sm font-bold")
-        .children(messages.text("personKicker")),
-      html.h1
-        .class("font-display text-3xl sm:text-4xl")
-        .attr("translate", "no")
-        .children(verbatim(person.name)),
-      aliasLine(html, person),
-    );
+  Surface(html.header, { tone: "screen", padding: "lg", gap: "sm" }).children(
+    Text(html.span, { tone: Accent.pink, size: "sm", bold: true }).children(
+      messages.text("personKicker"),
+    ),
+    Heading(html, { level: 1, size: "xl" }).attr("translate", "no").children(verbatim(person.name)),
+    aliasLine(html, person),
+  );

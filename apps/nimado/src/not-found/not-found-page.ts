@@ -1,5 +1,5 @@
-import { RouteLink } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Link, Page, PageHeader } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/config/index.ts";
@@ -10,11 +10,9 @@ const RANKING_ROUTE = AppRoute.Ranking({ search: {} });
 
 /** @stability experimental */
 export const NotFoundPage = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
-  html.main
-    .class("mx-auto flex max-w-4xl flex-col gap-6 px-4 py-8")
-    .children(
-      html.h1.class("text-2xl font-bold").children(messages.text("notFound")),
-      RouteLink({ html, routes: AppRoute, route: RANKING_ROUTE })
-        .class("text-muted-foreground underline")
-        .children(messages.text("backToRanking")),
-    );
+  Page(html.main, { width: "lg", gap: "lg", padding: "lg" }).children(
+    PageHeader(html, { title: [messages.text("notFound")] }),
+    Link(html, { href: AppRoute.print(RANKING_ROUTE), quiet: true }).children(
+      messages.text("backToRanking"),
+    ),
+  );

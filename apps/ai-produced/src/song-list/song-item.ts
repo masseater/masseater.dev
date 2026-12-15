@@ -1,15 +1,11 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Heading, Image, Link, Stack, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement, ImagePriority } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { BASE_PATH } from "#/config/index.ts";
-import type { ImagePriority } from "#/image-priority.ts";
 import { THUMBNAIL, summaryOf } from "#/song/index.ts";
 import type { Song } from "#/song/index.ts";
-
-/** @hime5 ai-produced.song-item.title-class */
-const TITLE_CLASS =
-  "font-display group-hover:text-foreground/70 text-xl font-light transition-colors";
 
 /** @stability experimental */
 export const SongItem = <Msg>({
@@ -20,19 +16,17 @@ export const SongItem = <Msg>({
   Msg,
   "li"
 > => {
-  const thumbnail = html.img.class("h-auto w-full").attrs({
-    ...priority,
-    alt: "",
-    decoding: "async",
-    height: String(THUMBNAIL.height),
-    width: String(THUMBNAIL.width),
+  const thumbnail = Image(html, {
     src: song.thumbnail,
+    alt: verbatim(""),
+    width: THUMBNAIL.width,
+    height: THUMBNAIL.height,
+    priority,
   });
-  const title = html.span.class(TITLE_CLASS).children(verbatim(song.title));
-  const summary = html.span.class("text-foreground/70 text-sm").children(summaryOf(song));
-  const link = html.a
-    .class("group flex flex-wrap items-baseline gap-x-4 gap-y-3")
-    .attrs({ href: `${BASE_PATH}/${song.slug}` })
-    .children(thumbnail, title, summary);
-  return html.li.children(link);
+  const title = Heading(html, { level: 2, size: "md" }).children(verbatim(song.title));
+  const summary = Text(html.span, { size: "sm", quiet: true }).children(summaryOf(song));
+  const card = Stack(html.span, { gap: "sm" }).children(thumbnail, title, summary);
+  return html.li.children(
+    Link(html, { href: `${BASE_PATH}/${song.slug}`, quiet: true }).children(card),
+  );
 };

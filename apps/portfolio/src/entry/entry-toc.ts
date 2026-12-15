@@ -1,35 +1,21 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
-import { TOC_ITEM_CLASS } from "@masseater.dev/sloppedia";
+import { Indent, Link, List, Surface, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement, IndentLevel } from "@masseater.dev/plover/ui";
 import type { Heading } from "@masseater.dev/sloppedia";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/messages.ts";
 
+/** @hime5 portfolio.entry-toc.indent */
+const INDENT: Readonly<Record<Heading["level"], IndentLevel>> = { section: 0, subsection: 1 };
+
 const TocItem = <Msg>({
   html,
   heading,
 }: Readonly<{ html: Html.H<Msg>; heading: Heading }>): HtmlElement<Msg, "li"> =>
-  html.li
-    .key(heading.id)
-    .class(TOC_ITEM_CLASS[heading.level])
-    .children(
-      html.a
-        .class(
-          "text-foreground/60 hover:text-foreground focus-visible:text-foreground transition-colors",
-        )
-        .attr("href", `#${heading.id}`)
-        .children(verbatim(heading.value)),
-    );
-
-const tocItems = <Msg>(
-  html: Html.H<Msg>,
-  items: readonly Heading[],
-): readonly HtmlElement<Msg, "li">[] =>
-  pipe(
-    items,
-    Arr.map((heading) => TocItem({ html, heading })),
+  Indent(html.li.key(heading.id), INDENT[heading.level]).children(
+    Link(html, { href: `#${heading.id}`, quiet: true }).children(verbatim(heading.value)),
   );
 
 /** @stability experimental */
@@ -41,15 +27,17 @@ export const EntryToc = <Msg>({
 > =>
   pipe(
     Option.liftPredicate(headings, Arr.isReadonlyArrayNonEmpty),
-    Option.map((items) =>
-      html.nav
-        .class("glass-surface flex flex-col gap-4 p-6 text-sm leading-relaxed")
+    Option.map((items) => {
+      const entries = pipe(
+        items,
+        Arr.map((heading) => TocItem({ html, heading })),
+      );
+      const frame = Surface(html.nav, { glass: true, padding: "lg", gap: "md" });
+      return Text(frame, { size: "sm" })
         .attr("aria-label", messages.text("toc"))
         .children(
-          html.p
-            .class("font-display text-foreground text-xs tracking-widest")
-            .children(messages.text("toc")),
-          html.ol.class("flex flex-col gap-2").children(tocItems(html, items)),
-        ),
-    ),
+          Text(html.p, { size: "xs", caps: true }).children(messages.text("toc")),
+          List(html.ol, { gap: "sm" }).children(entries),
+        );
+    }),
   );

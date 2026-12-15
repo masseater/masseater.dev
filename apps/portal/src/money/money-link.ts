@@ -1,5 +1,5 @@
-import { RouteLink } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Link } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/routes/index.ts";
@@ -16,7 +16,7 @@ export const MoneyLink = <Msg>({
   search: MoneySearchValue;
   current?: boolean;
 }>): HtmlElement<Msg, "a"> =>
-  RouteLink({ html, routes: AppRoute, route: AppRoute.Money({ search }) }).attr(
+  Link(html, { href: AppRoute.print(AppRoute.Money({ search })), quiet: true }).attr(
     "aria-current",
     currentOf(current),
   );

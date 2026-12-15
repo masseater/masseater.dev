@@ -1,13 +1,13 @@
 import { settled } from "@masseater.dev/plover";
+import { Button, Stack, Text } from "@masseater.dev/plover/ui";
 import { Option, Schema, pipe } from "effect";
 import { Command, Component, UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
 
-import { CategorySchema } from "#/entry/index.ts";
 import { ReadStars } from "#/star-songs/read-stars.ts";
 import { SetStar } from "#/star-songs/set-star.ts";
 import { starsLayer } from "#/star-songs/star-client.ts";
-import { onlyInBrowser } from "#/star-songs/star-http.ts";
+import { StarTargetFields, onlyInBrowser } from "#/star-songs/star-http.ts";
 import { StarsSchema, starLabel, toggleStar } from "#/star-songs/star-state.ts";
 import type { StarState } from "#/star-songs/star-state.ts";
 
@@ -37,10 +37,6 @@ const glyphOf = (starred: boolean): string =>
     onNone: () => UNSTARRED,
     onSome: () => STARRED,
   });
-
-/** @hime5 portfolio.star-button.button-class */
-const BUTTON_CLASS =
-  "glass-surface hover:bg-background/60 hover:text-foreground focus-visible:text-foreground aria-pressed:text-foreground flex aspect-square size-14 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-full leading-none transition-colors disabled:cursor-default";
 
 /** @hime5 portfolio.star-songs.star-button.face */
 type Face = Readonly<{
@@ -75,7 +71,7 @@ const faceOf = (current: Option.Option<StarState>): Face => {
 
 const StarButtonNoDeps = Html.component({
   name: "StarButton",
-  props: Schema.Struct({ category: CategorySchema, slug: Schema.String }),
+  props: Schema.Struct(StarTargetFields),
   model: Schema.Struct({ override: Schema.Option(StarsSchema) }),
   message: StarMessage,
   queries: {
@@ -110,23 +106,28 @@ const StarButtonNoDeps = Html.component({
     if (face.missing) {
       return html.span;
     }
-    const button = html.button
+    const onPress = face.found.pipe(
+      Option.map((stars) => StarMessage.Clicked({ current: stars })),
+      Option.getOrUndefined,
+    );
+    const glyph = html.span.attr("aria-hidden", "true").children(glyphOf(face.starred));
+    return Button(html, {
+      variant: "outline",
+      size: "icon",
+      onPress,
+      props: { disabled: face.pending },
+    })
       .attrs({
-        type: "button",
         "aria-label": starLabel(),
         "aria-pressed": `${face.starred}`,
         "aria-busy": `${face.pending}`,
       })
-      .disabled(face.pending)
-      .class(BUTTON_CLASS)
       .children(
-        html.span.attr("aria-hidden", "true").class("text-base").children(glyphOf(face.starred)),
-        html.span.class("tabular-nums", face.pending && "invisible").children(face.count),
+        Stack(html.span, { gap: "none", align: "center" }).children(
+          glyph,
+          Text(html.span, { size: "xs", numeric: true }).children(face.count),
+        ),
       );
-    return Option.match(face.found, {
-      onNone: () => button,
-      onSome: (stars) => button.on("click", StarMessage.Clicked({ current: stars })),
-    });
   },
 });
 

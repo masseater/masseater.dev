@@ -1,12 +1,12 @@
-import { Icon } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Icon, Link, Text, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { String as Str, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import { CircleAlert, ExternalLink, FlaskConical, Languages, Server, Sigma } from "lucide";
 
-import { colorOf, englishRows, englishSource, gap, percent } from "#/benchmark/index.ts";
+import { tintOf, englishRows, englishSource, gap, percent } from "#/benchmark/index.ts";
 import type { EnglishRow } from "#/benchmark/index.ts";
 import { messages } from "#/config/index.ts";
 import { sortingOf } from "#/page-shell/index.ts";
@@ -103,13 +103,16 @@ export const EnglishSection = <Msg>({
         rows: englishRows,
         keyOf: ({ model }) => model.model,
         labelOf: ({ model }) => verbatim(model.label),
-        colorOf: ({ model }) => colorOf(model.model),
+        tintOf: ({ model }) => tintOf(model.model),
         columns: columns(),
       }),
       NoteList({ html, notes: notes() }),
-      html.a
-        .class("text-primary flex items-center gap-2 text-sm underline")
-        .attr("href", `${englishSource.url}/tree/${englishSource.commit}`)
-        .children(Icon({ html, node: ExternalLink }), sourceLabel()),
+      Text(
+        Link(html, {
+          href: `${englishSource.url}/tree/${englishSource.commit}`,
+          tone: Tone.primary,
+        }),
+        { size: "sm" },
+      ).children(Icon(html, { node: ExternalLink }), sourceLabel()),
     ],
   });

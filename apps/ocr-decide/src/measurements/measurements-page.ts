@@ -1,4 +1,5 @@
 import { shown } from "@masseater.dev/plover";
+import { Heading, Page, Text } from "@masseater.dev/plover/ui";
 import { Schema } from "effect";
 import type { View } from "effect/ui";
 import { Component } from "effect/ui";
@@ -23,17 +24,15 @@ export const MeasurementsPageNoDeps = Html.component({
     const tables = shown(html.queries.summary, {
       loading: () => [],
       failed: (): View.Children<never, never> => [
-        html.p.children(messages.text("measurementsFailed")),
+        Text(html.p).children(messages.text("measurementsFailed")),
       ],
       ready: (summary) => SummaryTables({ html, summary }),
     });
-    return html.main
-      .class("vt-match mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-12 md:px-8")
-      .children(
-        html.h1.class("text-2xl font-bold").children(messages.text("measurementsTitle")),
-        tables,
-        PageLink({ html, route: AppRoute.Extract() }).children(messages.text("measurementsDemo")),
-      );
+    return Page(html.main, { width: "md", gap: "xl" }).children(
+      Heading(html, { level: 1, size: "lg" }).children(messages.text("measurementsTitle")),
+      tables,
+      PageLink({ html, route: AppRoute.Extract() }).children(messages.text("measurementsDemo")),
+    );
   },
 });
 

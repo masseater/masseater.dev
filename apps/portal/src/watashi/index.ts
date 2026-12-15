@@ -28,6 +28,7 @@ export type {
   ProfileSearchValue,
   ProfileSectionValue,
   ProfileTopicValue,
+  ProfileValue,
 } from "./profile.ts";
 export { RECENT_SESSION_LIMIT, placeOf, sizeOf } from "./session.ts";
 export type { SessionValue } from "./session.ts";

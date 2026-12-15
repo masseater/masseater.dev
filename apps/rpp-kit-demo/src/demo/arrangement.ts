@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { List, Split, Stack, Surface, Visible } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Mount } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -18,15 +19,15 @@ export type ArrangementHandlers<Msg> = Readonly<{
 const Board = <Msg>({
   html,
   position,
-}: Readonly<{ html: Html.H<Msg>; position: number }>): HtmlElement<Msg, "div"> =>
-  html.div
-    .class("bg-card border-border overflow-hidden rounded-lg border")
-    .children(
-      html.div
-        .class("flex")
-        .children(html.div.class("w-20 shrink-0 sm:w-28"), SectionStrip({ html, position })),
-      ...Lanes({ html, position }),
-    );
+}: Readonly<{ html: Html.H<Msg>; position: number }>): HtmlElement<Msg, "div"> => {
+  const strip = Split(html.li, { width: "xs", gap: "none" }).children(
+    Visible(html.div, { from: "md" }),
+    SectionStrip({ html, position }),
+  );
+  return Surface(html.div, { padding: "none" }).children(
+    List(html.ul, { divided: true, gap: "none" }).children(strip, ...Lanes({ html, position })),
+  );
+};
 
 /** @stability experimental */
 export const Arrangement = <Msg>({
@@ -37,8 +38,7 @@ export const Arrangement = <Msg>({
   onPlayed,
 }: Readonly<{ html: Html.H<Msg>; playback: PlaybackValue }> &
   ArrangementHandlers<Msg>): HtmlElement<Msg, "section"> =>
-  html.section
-    .class("flex flex-col gap-3")
+  Stack(html.section, { gap: "sm" })
     .onMount(SongPlayer({ run: playback.run }).pipe(Mount.map((event) => onPlayed(event))))
     .children(
       Transport({

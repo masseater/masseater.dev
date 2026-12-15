@@ -1,7 +1,7 @@
+import { Drawer, Heading } from "@masseater.dev/plover/ui";
 import { Option, Predicate, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
-import { Dialog } from "effect/ui/kit";
 
 import { messages } from "#/config/index.ts";
 
@@ -19,7 +19,7 @@ export const MobileMenu = ({
   html: Html.H<ShellMessageValue>;
   state: ShellState;
 }>): View.Content<ShellMessageValue> =>
-  Dialog(html, {
+  Drawer(html, {
     props: { open: state.menu },
     onEmit: (event) =>
       pipe(
@@ -27,25 +27,22 @@ export const MobileMenu = ({
         Option.as(ShellMessage.RequestedCloseMenu()),
         Option.getOrUndefined,
       ),
-    view: (dialog) => {
-      const popup = dialog
-        .popup(
-          html.div.class(
-            "bg-sidebar text-sidebar-foreground w-sidebar-mobile fixed inset-y-0 start-0 flex h-full flex-col shadow-lg",
-          ),
-        )
+    view: (drawer) => {
+      const popup = drawer
+        .popup(html.div)
         .children(
-          dialog.title(html.h2.class("sr-only")).children(messages.text("menu")),
+          drawer.title(Heading(html, { level: 2, hidden: true })).children(messages.text("menu")),
           Brand(html),
           SheetNav({ html, route: state.route }),
         );
-      const viewport = dialog.viewport(html.div.class("fixed inset-0 z-50")).children(popup);
-      const backdrop = dialog.backdrop(html.div.class("fixed inset-0 z-50 bg-black/50"));
-      const portal = pipe(
-        Option.fromNullishOr(dialog.portal(html.div)),
-        Option.map((root) => root.children(backdrop, viewport)),
-        Option.toArray,
+      const viewport = drawer.viewport(html.div).children(popup);
+      const portal = drawer.portal(html.div);
+      return html.div.children(
+        pipe(
+          Option.fromNullishOr(portal),
+          Option.map((root) => root.children(drawer.backdrop(html.div), viewport)),
+          Option.toArray,
+        ),
       );
-      return html.div.class("contents").children(portal);
     },
   });

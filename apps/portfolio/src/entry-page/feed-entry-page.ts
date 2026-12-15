@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Cluster, Heading, Link, Page, Surface, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -20,29 +21,23 @@ export const FeedEntryPage = <Msg>({
   "article"
 > => {
   const { title } = categoryMeta[entry.category];
-  const back = html.a
-    .attr("href", sectionPath(entry.category))
-    .children(messages.text("backTo", { title }));
-  const header = messages.text("feedHeader", { title });
-  return html.article
-    .class("mx-auto flex w-full max-w-2xl flex-col gap-8")
-    .children(
-      html.div
-        .class(
-          "border-foreground/40 font-display flex items-center justify-between gap-4 border px-3 py-2 text-xs tracking-widest",
-        )
-        .children(
-          html.span.children(header),
-          html.time.attr("datetime", entry.date).children(entry.date),
-        ),
-      html.h1
-        .class("font-display text-4xl leading-tight font-light text-balance sm:text-5xl")
-        .children(verbatim(entry.title)),
-      EntryProse({ html, entry }),
-      html.footer
-        .class(
-          "border-foreground/10 text-foreground/60 font-display flex items-center justify-between border-t pt-4 text-xs tracking-widest",
-        )
-        .children(back, star),
-    );
+  const bar = Cluster(Surface(html.div, { padding: "sm" }), { justify: "between", gap: "md" });
+  const header = Text(bar, { size: "xs", caps: true }).children(
+    html.span.children(messages.text("feedHeader", { title })),
+    html.time.attr("datetime", entry.date).children(entry.date),
+  );
+  const back = Link(html, { href: sectionPath(entry.category), quiet: true }).children(
+    messages.text("backTo", { title }),
+  );
+  const footer = Text(Cluster(html.footer, { justify: "between", gap: "md" }), {
+    size: "xs",
+    quiet: true,
+    caps: true,
+  }).children(back, star);
+  return Page(html.article, { width: "sm", gap: "xl" }).children(
+    header,
+    Heading(html, { level: 1, size: "xl" }).children(verbatim(entry.title)),
+    EntryProse({ html, entry }),
+    footer,
+  );
 };

@@ -1,5 +1,16 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { settled, verbatim } from "@masseater.dev/plover";
+import {
+  Disclosure,
+  DisclosureSummary,
+  Gutter,
+  Heading,
+  Page,
+  Stack,
+  Surface,
+  Text,
+  Tone,
+} from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -38,17 +49,14 @@ const FeedView = <Msg>({
 }>): HtmlElement<Msg, "div"> => {
   const title = verbatim(categoryMeta[category].title);
   const lede = messages.text("feedLede");
-  return html.div
-    .class("mx-auto flex w-full max-w-2xl flex-col gap-10")
-    .children(
-      html.header
-        .class("flex flex-col gap-4")
-        .children(
-          html.h1.class("font-display text-5xl font-light").children(title),
-          html.p.class("border-foreground border-s-2 ps-3 text-sm leading-relaxed").children(lede),
-        ),
-      EntryFeed({ html, entries }),
-    );
+  const note = Surface(html.p, { tone: Tone.muted, padding: "sm" });
+  return Page(html.div, { width: "sm", gap: "xl" }).children(
+    Stack(html.header, { gap: "md" }).children(
+      Heading(html, { level: 1, size: "xl" }).children(title),
+      Text(note, { size: "sm" }).children(lede),
+    ),
+    EntryFeed({ html, entries }),
+  );
 };
 
 const IdeaList = <Msg>({
@@ -63,13 +71,9 @@ const IdeaList = <Msg>({
   pipe(
     Option.liftPredicate(ideas, Arr.isReadonlyArrayNonEmpty),
     Option.map((items) =>
-      html.details.children(
-        html.summary
-          .class(
-            "text-foreground/50 hover:text-foreground/80 font-display w-fit cursor-pointer text-xs tracking-widest transition-colors",
-          )
-          .children(messages.text("ideaSummary", { count: items.length })),
-        html.div.class("pt-6").children(EntryList({ html, entries: items, starCounts })),
+      Disclosure(html).children(
+        DisclosureSummary(html).children(messages.text("ideaSummary", { count: items.length })),
+        EntryList({ html, entries: items, starCounts }),
       ),
     ),
     Option.getOrNull,
@@ -103,19 +107,14 @@ const CardsView = <Msg>({
     Option.map((found) => TagFilter({ html, activeTag, counts: found, hrefOf: hrefOf(category) })),
     Option.getOrNull,
   );
-  return html.div
-    .class("xl:collection-columns flex flex-col gap-8 xl:grid xl:items-start")
-    .attr("data-wide", "")
-    .children(
-      html.h1.class("sr-only").children(verbatim(categoryMeta[category].title)),
-      filter,
-      html.div
-        .class("flex min-w-0 flex-col gap-16 xl:col-start-2 xl:row-start-1")
-        .children(
-          EntryList({ html, entries: listed, starCounts }),
-          IdeaList({ html, ideas, starCounts }),
-        ),
-    );
+  return Gutter(html.div).children(
+    Heading(html, { level: 1, hidden: true }).children(verbatim(categoryMeta[category].title)),
+    filter,
+    Stack(html.div, { gap: "xl" }).children(
+      EntryList({ html, entries: listed, starCounts }),
+      IdeaList({ html, ideas, starCounts }),
+    ),
+  );
 };
 
 const isCards = (category: Category): boolean => categoryMeta[category].layout === "cards";

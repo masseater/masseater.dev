@@ -1,5 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
-import { buttonVariants } from "@r_masseater/react-ui/button-variants";
+import { ButtonLink, Rail } from "@masseater.dev/plover/ui";
+import type { ButtonVariant, HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Boolean as Bool, Option, Predicate, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -11,20 +11,15 @@ import type { VideoKind } from "#/video/index.ts";
 /** @hime5 med-db.kind-filter.chip */
 type Chip = Readonly<{ kind: Option.Option<VideoKind>; label: string; selected: boolean }>;
 
-const chipClass = (selected: boolean): string =>
-  buttonVariants({
-    size: "sm",
-    variant: Bool.match(selected, { onTrue: () => "default", onFalse: () => "outline" }),
-  });
+const variantOf = (selected: boolean): ButtonVariant =>
+  Bool.match(selected, { onTrue: () => "solid" as const, onFalse: () => "outline" as const });
 
 const kindHref = (kind: Option.Option<VideoKind>): string =>
   AppRoute.print(AppRoute.Videos({ search: { kind: Option.getOrUndefined(kind) } }));
 
 const chip = <Msg>(html: Html.H<Msg>, { kind, label, selected }: Chip): HtmlElement<Msg, "li"> => {
-  const link = html.a
-    .class(chipClass(selected), "rounded-full font-bold")
+  const link = ButtonLink(html, { href: kindHref(kind), size: "sm", variant: variantOf(selected) })
     .attrs({
-      href: kindHref(kind),
       "aria-current": Bool.match(selected, {
         onTrue: () => "page" as const,
         onFalse: () => "false" as const,
@@ -61,10 +56,5 @@ export const KindFilter = <Msg>(
   );
   return html.nav
     .attr("aria-label", messages.text("kind"))
-    .children(
-      html.ul
-        .class("-mx-4 flex gap-2 overflow-x-auto px-4 pb-1")
-        .attr("role", "list")
-        .children(chips),
-    );
+    .children(Rail(html.ul, { item: "fit" }).attr("role", "list").children(chips));
 };

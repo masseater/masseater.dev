@@ -1,5 +1,6 @@
-import { FailedPage } from "@masseater.dev/effect-ui";
-import { portfolio } from "@r_masseater/react-ui/portfolio";
+import { FailedPage } from "@masseater.dev/plover/ui";
+
+import { portfolio } from "#/describe-portfolio/index.ts";
 
 /**
  * @hime5 cloudflare-account.path-site-pages.path-site
@@ -12,7 +13,7 @@ export type PathSite = Readonly<{ basePath: `/${string}`; name: string; indexed:
  * @stability experimental
  */
 export type PathSitePages = Readonly<{
-  site: Readonly<{ name: string; themeColor: "#ffffff"; colorScheme: "light" }>;
+  site: Readonly<{ name: string }>;
   error: typeof FailedPage;
   visibility: Readonly<{ origin: `https://${string}`; image: `/${string}`; indexed: boolean }>;
   published: true;
@@ -20,7 +21,7 @@ export type PathSitePages = Readonly<{
 
 /** @stability experimental */
 export const pathSitePages = ({ basePath, name, indexed }: PathSite): PathSitePages => ({
-  site: { name, themeColor: "#ffffff", colorScheme: "light" },
+  site: { name },
   error: FailedPage,
   visibility: { origin: portfolio.url, image: `${basePath}/og.png`, indexed },
   published: true,

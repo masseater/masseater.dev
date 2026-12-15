@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Cluster } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Order } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -23,9 +24,10 @@ export const CustomPeriod = <Msg>({
 }>): HtmlElement<Msg, "div"> => {
   const sorted = Arr.sort(dates, Order.flip(Order.String));
   const { start, end } = customRange({ search, dates });
-  return html.div.class("flex flex-wrap gap-3").children(
+  return Cluster(html.div, { gap: "md" }).children(
     DateSelect({
       html,
+      id: "nimado-from",
       label: messages.text("from"),
       dates: sorted,
       value: start,
@@ -33,6 +35,7 @@ export const CustomPeriod = <Msg>({
     }),
     DateSelect({
       html,
+      id: "nimado-to",
       label: messages.text("to"),
       dates: sorted,
       value: end,

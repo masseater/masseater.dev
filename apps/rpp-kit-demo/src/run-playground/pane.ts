@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Stack } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import type { PaneName } from "./playground-mount.ts";
@@ -8,4 +9,4 @@ export const Pane = <Msg>({
   html,
   name,
 }: Readonly<{ html: Html.H<Msg>; name: PaneName }>): HtmlElement<Msg, "div"> =>
-  html.div.attr("data-pane", name).class("h-full min-h-0");
+  Stack(html.div, { gap: "none" }).attr("data-pane", name);

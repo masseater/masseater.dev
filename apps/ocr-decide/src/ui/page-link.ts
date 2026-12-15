@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Link, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/config/index.ts";
@@ -8,4 +9,4 @@ export const PageLink = <Msg>({
   html,
   route,
 }: Readonly<{ html: Html.H<Msg>; route: typeof AppRoute.Type }>): HtmlElement<Msg, "a"> =>
-  html.a.class("text-sm underline underline-offset-4").attr("href", AppRoute.print(route));
+  Text(Link(html, { href: AppRoute.print(route) }), { size: "sm" });

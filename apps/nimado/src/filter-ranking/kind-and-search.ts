@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Cluster, Input } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import type { SearchChangeValue } from "#/filter-ranking/search-change.ts";
@@ -17,16 +18,15 @@ export const KindAndSearch = <Msg>({
   search: RankingSearch;
   onPick: (change: SearchChangeValue) => Msg;
 }>): HtmlElement<Msg, "div"> => {
-  const field = html.input
-    .attrs({
-      type: "search",
-      placeholder: messages.text("search"),
-      "aria-label": messages.text("search"),
-    })
-    .class("bg-background min-w-48 flex-1 rounded-md border px-3 py-1 text-sm")
-    .value(search.query)
-    .on("input", ({ value }) => onPick({ query: value }));
-  return html.div.class("flex flex-wrap items-center gap-3").children(
+  const field = Input(html, {
+    props: { value: search.query },
+    onUpdate: ({ value }) => onPick({ query: value }),
+  }).attrs({
+    type: "search",
+    placeholder: messages.text("search"),
+    "aria-label": messages.text("search"),
+  });
+  return Cluster(html.div, { gap: "md" }).children(
     ChoiceGroup({
       html,
       label: messages.text("kind"),

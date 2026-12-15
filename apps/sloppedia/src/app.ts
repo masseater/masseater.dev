@@ -6,6 +6,7 @@ import { articleSlugs, preloadBody } from "#/article/index.ts";
 import { BASE_PATH, site } from "#/config/index.ts";
 import { messages } from "#/messages.ts";
 import { AppRoute } from "#/routes.ts";
+import { theme } from "#/theme.ts";
 import {
   ArticlePage,
   CategoriesPage,
@@ -36,6 +37,7 @@ export const app = pages(AppRoute, {
   },
   notFound: { head: notFoundHead, view: (html) => NotFoundView({ html }) },
   i18n: messages,
+  theme,
   ...pathSitePages({ basePath: BASE_PATH, name: site.name, indexed: false }),
   preload: (route) =>
     AppRoute.match(route, {

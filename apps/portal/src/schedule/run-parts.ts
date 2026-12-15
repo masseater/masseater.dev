@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Link, Text, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { ScheduleRun } from "@masseater.dev/portal-protocol";
 import { Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
@@ -10,11 +11,13 @@ import { RUN_LABELS, stateOf } from "#/schedule/runs.ts";
 export const RunState = <Msg>({
   html,
   run,
-}: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): HtmlElement<Msg, "span"> =>
-  html.span
-    .class("data-[state=waiting]:text-destructive font-bold")
-    .attr("data-state", stateOf(run))
-    .children(RUN_LABELS[stateOf(run)]());
+}: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): HtmlElement<Msg, "span"> => {
+  const state = stateOf(run);
+  return Text(html.span, {
+    bold: true,
+    ...(state === "waiting" && { tone: Tone.destructive }),
+  }).children(RUN_LABELS[state]());
+};
 
 /** @stability experimental */
 export const ThreadLink = <Msg>({
@@ -24,10 +27,7 @@ export const ThreadLink = <Msg>({
   pipe(
     Option.fromNullOr(run.threadUrl),
     Option.map((url) =>
-      html.a
-        .class("text-link underline underline-offset-3")
-        .attr("href", url)
-        .children(messages.text("thread")),
+      Link(html, { href: url, tone: Tone.primary }).children(messages.text("thread")),
     ),
     Option.getOrNull,
   );

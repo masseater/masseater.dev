@@ -1,5 +1,4 @@
-import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
-import { SiteStage, STAGE_SOURCES } from "@masseater.dev/effect-ui";
+import { PathSiteStage, pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
 import { layout, page, pages } from "@masseater.dev/plover";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
@@ -7,6 +6,7 @@ import { Html } from "effect/ui/html";
 import { tasks } from "#/benchmark/index.ts";
 import { AppRoute, BASE_PATH, SITE_TITLE, messages } from "#/config/index.ts";
 import { NotFoundPage } from "#/not-found/index.ts";
+import { theme } from "#/theme.ts";
 
 import { AppMessage, AppModel, initialState, sortedBy, toggledSeries } from "./model.ts";
 import { notFoundHead, pageHeadOf, pageOf } from "./page.ts";
@@ -44,8 +44,8 @@ const BenchPage = Html.component({
  */
 export const app = pages(AppRoute, {
   shell: layout(AppRoute, {
-    name: "SiteStage",
-    view: (html, content) => SiteStage({ html, children: [content] }),
+    name: "PathSiteStage",
+    view: (html, content) => PathSiteStage(html, [content]),
   }),
   pages: {
     Leaderboard: page(BenchPage, { props: (route) => ({ route }), head: pageHeadOf }),
@@ -53,7 +53,7 @@ export const app = pages(AppRoute, {
   },
   notFound: { head: notFoundHead, view: NotFoundPage },
   ...pathSitePages({ basePath: BASE_PATH, name: SITE_TITLE, indexed: true }),
-  csp: STAGE_SOURCES,
+  theme,
   i18n: messages,
   prerender: [
     AppRoute.print(AppRoute.Leaderboard()),

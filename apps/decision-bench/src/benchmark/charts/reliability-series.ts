@@ -4,7 +4,8 @@ import { Array as Arr, Option, pipe } from "effect";
 
 import { displayLabel } from "#/benchmark/display-label.ts";
 import { pointsOf, pointsPercent, toPercentPoints } from "#/benchmark/format.ts";
-import { colorOf } from "#/benchmark/model-color.ts";
+import type { ModelSeries } from "#/benchmark/model-color.ts";
+import { tintOf } from "#/benchmark/model-color.ts";
 import { FULL_PERCENT } from "#/benchmark/plot/index.ts";
 import type { Detail, Domain } from "#/benchmark/plot/index.ts";
 import type { TaskEntry } from "#/benchmark/ranking.ts";
@@ -22,7 +23,7 @@ export type ReliabilityPoint = Readonly<{
 export type Series = Readonly<{
   model: string;
   name: string;
-  color: string;
+  tint: ModelSeries;
   points: readonly ReliabilityPoint[];
 }>;
 
@@ -48,7 +49,7 @@ export const seriesOf = (entries: readonly TaskEntry[]): readonly Series[] =>
         {
           model,
           name: `${entry.mark} ${displayLabel(entry)}`,
-          color: colorOf(model),
+          tint: tintOf(model),
           points: pipe(
             calibration.curve,
             Arr.map((bin, index) => ({

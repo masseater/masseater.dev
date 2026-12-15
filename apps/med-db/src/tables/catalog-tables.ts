@@ -1,6 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -30,7 +30,7 @@ const songRow = <Msg>(html: Html.H<Msg>, song: SongSummary): HtmlRow<Msg> =>
 export const SongsTable = <Msg>(
   html: Html.H<Msg>,
   { label, songs }: Readonly<{ label: LocalizedText; songs: readonly SongSummary[] }>,
-): HtmlElement<Msg, "section"> => {
+): HtmlElement<Msg, "div"> => {
   const rows = pipe(
     songs,
     Arr.map((song) => songRow(html, song)),
@@ -55,7 +55,7 @@ const personRow = <Msg>(html: Html.H<Msg>, person: PersonSummary): HtmlRow<Msg> 
 export const PeopleTable = <Msg>(
   html: Html.H<Msg>,
   { label, people }: Readonly<{ label: LocalizedText; people: readonly PersonSummary[] }>,
-): HtmlElement<Msg, "section"> => {
+): HtmlElement<Msg, "div"> => {
   const rows = pipe(
     people,
     Arr.map((person) => personRow(html, person)),

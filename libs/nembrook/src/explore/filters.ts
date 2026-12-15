@@ -1,4 +1,4 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 
 import { ExplorePageMessage, KINDS } from "#/explore/messages.ts";

@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Page, Split } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -20,10 +21,12 @@ export const ArticleView = <Msg>({
   article: Article;
   headings: readonly Heading[];
   body: View.Children<Msg, never>;
-}>): HtmlElement<Msg, "main"> =>
-  html.main
-    .class("mx-auto flex w-full max-w-7xl gap-8 px-4 py-6")
-    .children(
-      SideToc({ html, label: messages.text("toc"), headings }),
-      ArticleMain({ html, config, article, headings, body }),
-    );
+}>): HtmlElement<Msg, "main"> => {
+  const toc = SideToc({ html, label: messages.text("toc"), headings });
+  return Page(html.main, { width: "xl", padding: "md" }).children(
+    Split(html.div, { side: "start", width: "sm" }).children(
+      toc,
+      ArticleMain({ html, config, article, body }),
+    ),
+  );
+};

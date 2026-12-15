@@ -1,5 +1,5 @@
-import { RouteLink } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Heading, Link, Rows, Stack, Text, Tone } from "@masseater.dev/plover/ui";
+import type { HeadingElement, HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -9,7 +9,7 @@ import type { Activity, ActivityDay, ActivityKind } from "#/home/activity.ts";
 import type { OverviewValue, TransactionValue } from "#/money/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import type { DeckValue } from "#/slide/index.ts";
-import { CHIP, ChipLinks, Section, asOfNote, currentOf } from "#/ui/index.ts";
+import { Chip, ChipLinks, Section, asOfNote } from "#/ui/index.ts";
 import type { LifeItemValue, MemoValue, SessionValue } from "#/watashi/index.ts";
 
 /** @hime5 portal.activity-card.shown */
@@ -48,13 +48,10 @@ const KindChip = <Msg>({
   current: boolean;
   search: Readonly<{ kind?: ActivityKind }>;
   label: string;
-}>): HtmlElement<Msg, "li"> =>
-  html.li.key(label).children(
-    RouteLink({ html, routes: AppRoute, route: AppRoute.Home({ search }) })
-      .class(CHIP)
-      .attr("aria-current", currentOf(current))
-      .children(label),
-  );
+}>): HtmlElement<Msg, "li"> => {
+  const href = AppRoute.print(AppRoute.Home({ search }));
+  return html.li.key(label).children(Chip({ html, href, current }).children(label));
+};
 
 const kindChips = <Msg>({
   html,
@@ -95,28 +92,15 @@ const KindFilter = <Msg>({
 const ActivityRow = <Msg>({
   html,
   activity,
-}: Readonly<{ html: Html.H<Msg>; activity: Activity }>): HtmlElement<Msg, "li"> =>
-  html.li
-    .key(activity.key)
-    .class("flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-2.5 text-sm sm:flex-nowrap")
-    .children(
-      html.span
-        .class("text-muted-foreground w-12 shrink-0 tabular-nums")
-        .children(timeOf(activity)),
-      html.span
-        .class("text-muted-foreground w-20 shrink-0 text-xs font-bold")
-        .children(KIND_LABELS[activity.kind]()),
-      html.span
-        .class("min-w-0 flex-1 truncate")
-        .children(
-          RouteLink({ html, routes: AppRoute, route: activity.link })
-            .class("text-link underline underline-offset-3 hover:decoration-2")
-            .children(activity.title),
-        ),
-      html.span
-        .class("text-muted-foreground w-full truncate ps-35 text-xs sm:w-auto sm:max-w-48 sm:ps-0")
-        .children(activity.context),
-    );
+}: Readonly<{ html: Html.H<Msg>; activity: Activity }>): HtmlElement<Msg, "li"> => {
+  const link = Link(html, { href: AppRoute.print(activity.link), tone: Tone.primary });
+  return Text(html.li.key(activity.key), { size: "sm" }).children(
+    Text(html.span, { quiet: true, numeric: true }).children(timeOf(activity)),
+    Text(html.span, { size: "xs", quiet: true, bold: true }).children(KIND_LABELS[activity.kind]()),
+    Text(link, { truncate: true }).children(activity.title),
+    Text(html.span, { size: "xs", quiet: true, truncate: true }).children(activity.context),
+  );
+};
 
 const rowsOf = <Msg>({
   html,
@@ -134,18 +118,15 @@ const DayGroup = <Msg>({
   html,
   group,
 }: Readonly<{ html: Html.H<Msg>; group: ActivityDay }>): HtmlElement<Msg, "section"> =>
-  html.section
-    .key(group.day)
-    .class("flex flex-col")
-    .children(
-      html.h3
-        .class("text-muted-foreground border-b pb-1 text-xs font-bold tabular-nums")
-        .children(group.label),
-      html.ul
-        .class("divide-border divide-y")
-        .attrs({ "aria-label": group.day, role: "list" })
-        .children(rowsOf({ html, activities: group.activities })),
-    );
+  Stack(html.section.key(group.day), { gap: "xs" }).children(
+    Text<HeadingElement<Msg>>(Heading(html, { level: 3, size: "xs" }), {
+      quiet: true,
+      numeric: true,
+    }).children(group.label),
+    Rows(html.ul, { columns: ["fit", "fit", "fill", "fit"] })
+      .attrs({ "aria-label": group.day, role: "list" })
+      .children(rowsOf({ html, activities: group.activities })),
+  );
 
 /** @stability experimental */
 export const ActivityCard = <Msg>({
@@ -178,11 +159,9 @@ export const ActivityCard = <Msg>({
       KindFilter({ html, current: kind }),
       Arr.match(days, {
         onEmpty: () =>
-          html.p
-            .class("text-muted-foreground text-sm")
-            .children(messages.text("activityCardEmpty")),
+          Text(html.p, { size: "sm", quiet: true }).children(messages.text("activityCardEmpty")),
         onNonEmpty: (found) =>
-          html.div.class("flex flex-col gap-4").children(
+          Stack(html.div, { gap: "md" }).children(
             pipe(
               found,
               Arr.map((group) => DayGroup({ html, group })),

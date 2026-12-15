@@ -1,57 +1,55 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { verbatim } from "@masseater.dev/plover";
+import { Cluster, CurrentMark, Link, Morph, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { externalSectionUrl, sectionPath, sections } from "#/config/index.ts";
+import { externalSectionUrl, sectionMeta, sectionPath, sections } from "#/config/index.ts";
 import type { Section } from "#/config/index.ts";
 import { messages } from "#/messages.ts";
-import type { Direction } from "#/site-nav/direction.ts";
 
-import { LINK_CLASS } from "./link-class.ts";
-import { LinkList } from "./link-list.ts";
-import { NavLabel } from "./nav-label.ts";
-
-/** @hime5 portfolio.section-link-list.nav-class */
-const NAV_CLASS = { row: "", header: "max-sm:basis-full" } as const;
+const currentOf = (active: boolean): "page" | undefined =>
+  Option.getOrUndefined(Option.liftPredicate("page" as const, () => active));
 
 const SectionLink = <Msg>({
   html,
-  direction,
   section,
   current,
 }: Readonly<{
   html: Html.H<Msg>;
-  direction: Direction;
   section: Section;
   current: Option.Option<Section>;
 }>): HtmlElement<Msg, "li"> => {
   const external = externalSectionUrl(section);
   const active = Option.isNone(external) && Option.contains(current, section);
   const href = Option.getOrElse(external, () => sectionPath(section));
+  const mark = pipe(
+    Option.liftPredicate(html.span, () => active),
+    Option.map(CurrentMark),
+    Option.toArray,
+  );
+  const label = Morph(html.span, `category-${section}`).children(
+    verbatim(sectionMeta[section].title),
+    ...mark,
+  );
   return html.li.key(section).children(
-    html.a
-      .class(`stage-link ${LINK_CLASS[direction]}`, active && "text-foreground")
-      .attr("href", href)
-      .children(NavLabel({ html, active, section })),
+    Link(html, { href, quiet: true })
+      .attrs({ "aria-current": currentOf(active), translate: "no" })
+      .children(label),
   );
 };
 
 /** @stability experimental */
 export const SectionLinkList = <Msg>({
   html,
-  direction,
   current,
-}: Readonly<{
-  html: Html.H<Msg>;
-  direction: Direction;
-  current: Option.Option<Section>;
-}>): HtmlElement<Msg, "nav"> => {
+}: Readonly<{ html: Html.H<Msg>; current: Option.Option<Section> }>): HtmlElement<Msg, "nav"> => {
   const links = pipe(
     sections,
-    Arr.map((section) => SectionLink({ html, direction, section, current })),
+    Arr.map((section) => SectionLink({ html, section, current })),
   );
+  const list = Cluster(html.ul, { justify: "center", gap: "lg", nowrap: true });
   return html.nav
-    .class(NAV_CLASS[direction])
     .attr("aria-label", messages.text("sections"))
-    .children(LinkList({ html, direction }).children(links));
+    .children(Text(list, { size: "sm", caps: true }).children(links));
 };

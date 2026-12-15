@@ -1,35 +1,21 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Platform } from "@masseater.dev/nimado";
+import { TableCell, TableRow, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { NumberCell, SongCell, compactGap, compactViews, gap, views } from "#/ranking/index.ts";
-import type { Ranked } from "#/ranking/index.ts";
-
-/** @hime5 nimado.summary-row.youtube-leads */
-const YOUTUBE_LEADS = "text-youtube-lead";
-
-/** @hime5 nimado.summary-row.nico-leads */
-const NICO_LEADS = "text-nico-lead";
-
-/** @hime5 nimado.summary-row.no-gap */
-const NO_GAP = "text-muted-foreground";
-
-/** @hime5 nimado.summary-row.no-tone */
-const NO_TONE = "";
+import type { GapTone, Ranked } from "#/ranking/index.ts";
 
 /** @hime5 nimado.summary-row.zero */
 const ZERO = 0;
 
-const gapTone = (value: Option.Option<number>): string =>
-  Option.match(value, {
-    onNone: () => NO_GAP,
-    onSome: (count) => {
-      if (count >= ZERO) {
-        return YOUTUBE_LEADS;
-      }
-      return NICO_LEADS;
-    },
-  });
+const gapTone = (count: number): GapTone => {
+  if (count >= ZERO) {
+    return Platform.enums.youtube;
+  }
+  return Platform.enums.nico;
+};
 
 /** @stability experimental */
 export const SummaryRow = <Msg>({
@@ -46,25 +32,20 @@ export const SummaryRow = <Msg>({
   open: boolean;
   onToggle: Msg;
   youtube: boolean;
-}>): HtmlElement<Msg, "tr"> =>
-  html.tr.class("hover:bg-muted/50 border-b").children(
-    html.td
-      .class("text-muted-foreground py-2 pe-2 text-end align-top tabular-nums")
-      .children(rank.toString()),
-    html.td.class("py-2 align-top").children(SongCell({ html, entry, open, onToggle })),
-    NumberCell({ html, full: views(entry.nico), compact: compactViews(entry.nico), tone: NO_TONE }),
+}>): HtmlElement<Msg, "tr"> => {
+  const shownTone = entry.gap.pipe(Option.map(gapTone), Option.getOrUndefined);
+  return TableRow(html).children(
+    Text(TableCell(html, { numeric: true }), { quiet: true }).children(rank.toString()),
+    TableCell(html).children(SongCell({ html, entry, open, onToggle })),
+    NumberCell({ html, full: views(entry.nico), compact: compactViews(entry.nico) }),
     youtube &&
-      NumberCell({
-        html,
-        full: views(entry.youtube),
-        compact: compactViews(entry.youtube),
-        tone: NO_TONE,
-      }),
+      NumberCell({ html, full: views(entry.youtube), compact: compactViews(entry.youtube) }),
     youtube &&
       NumberCell({
         html,
         full: gap(entry.gap),
         compact: compactGap(entry.gap),
-        tone: gapTone(entry.gap),
+        tone: shownTone,
       }),
   );
+};

@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Cluster, Grid, Link, Morph, Stack, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -21,6 +22,9 @@ export type StarCounts = Option.Option<Rec.ReadonlyRecord<string, number>>;
 /** @hime5 portfolio.entry-list.no-stars */
 const NO_STARS = 0;
 
+/** @hime5 portfolio.entry-list.description-lines */
+const DESCRIPTION_LINES = 3;
+
 const starsOf =
   (counts: StarCounts) =>
   (entry: Entry): Option.Option<number> =>
@@ -38,27 +42,28 @@ const EntryListItem = <Msg>({
   entry: Entry;
   stars: Option.Option<number>;
 }>): HtmlElement<Msg, "li"> => {
-  const title = html.span
-    .class("vt-entry font-display self-start text-xl leading-snug font-light text-balance")
-    .style({ viewTransitionName: entryTitleTransition(entry) })
-    .children(shownTitle(entry));
-  const description = html.span
-    .class("text-foreground/70 line-clamp-4 flex-1 text-sm leading-relaxed")
-    .children(shownDescription(entry));
-  const marks = html.span
-    .class("flex shrink-0 items-center gap-4")
-    .children(EntryStars({ html, count: stars }), Arrow({ html, variant: "tile" }));
-  const footer = html.span
-    .class("flex items-end justify-between gap-4")
-    .children(EntryMeta({ html, entry }), marks);
-  const link = html.a
-    .class("group flex w-full min-w-0 flex-col gap-4 pt-6 pb-10")
-    .attr("href", entryPath(entry))
-    .children(title, description, footer);
-  return html.li
-    .key(entryPath(entry))
-    .class("border-foreground/10 flex min-w-0 border-t")
-    .children(link);
+  const title = Morph(
+    Text(html.span, { size: "xl", display: true }),
+    entryTitleTransition(entry),
+    "text",
+  ).children(shownTitle(entry));
+  const description = Text(html.span, {
+    size: "sm",
+    quiet: true,
+    lines: DESCRIPTION_LINES,
+  }).children(shownDescription(entry));
+  const marks = Cluster(html.span, { gap: "md", nowrap: true }).children(
+    EntryStars({ html, count: stars }),
+    Arrow({ html, variant: "tile" }),
+  );
+  const footer = Cluster(html.span, { justify: "between", align: "end", gap: "md" }).children(
+    EntryMeta({ html, entry }),
+    marks,
+  );
+  const link = Link(html, { href: entryPath(entry), quiet: true });
+  return Stack(html.li.key(entryPath(entry)), { padding: "md" }).children(
+    Stack(link, { gap: "md" }).children(title, description, footer),
+  );
 };
 
 /** @stability experimental */
@@ -75,13 +80,10 @@ export const EntryList = <Msg>({
     return EntryEmpty(html);
   }
   const toStars = starsOf(starCounts);
-  return html.ul
-    .class("grid gap-x-8 sm:grid-cols-2 md:grid-cols-3")
-    .attr("role", "list")
-    .children(
-      pipe(
-        entries,
-        Arr.map((entry) => EntryListItem({ html, entry, stars: toStars(entry) })),
-      ),
-    );
+  return Grid(html.ul, { min: "md", gap: "lg", ruled: true }).children(
+    pipe(
+      entries,
+      Arr.map((entry) => EntryListItem({ html, entry, stars: toStars(entry) })),
+    ),
+  );
 };

@@ -10,15 +10,12 @@
   "dependencies": {
     "@effect/opentelemetry": "catalog:",
     "@masseater.dev/cloudflare-account": "workspace:*",
-    "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/plover": "workspace:*",
     "@r_masseater/node-repo": "catalog:",
-    "@r_masseater/react-ui": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "@thumb-mosaic/mosaic": "workspace:*",
     "effect": "catalog:stack",
-    "simple-icons": "catalog:",
-    "tailwindcss": "catalog:stack"
+    "simple-icons": "catalog:"
   },
   "devDependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",

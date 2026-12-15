@@ -1,4 +1,4 @@
-import { withHttpClient } from "@masseater.dev/effect-ui";
+import { withHttpClient } from "@masseater.dev/plover";
 import { Effect } from "effect";
 import type { HttpClient } from "effect/http";
 import { Query } from "effect/ui";

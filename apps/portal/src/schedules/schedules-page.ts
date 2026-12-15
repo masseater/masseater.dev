@@ -1,13 +1,16 @@
+import { verbatim } from "@masseater.dev/plover";
+import type { LocalizedText } from "@masseater.dev/plover";
 import {
+  Cluster,
   ColumnHeadings,
-  RouteLink,
+  Link,
   Table,
   TableBody,
   TableCell,
   TableRow,
-} from "@masseater.dev/effect-ui";
-import type { ColumnHeading, HtmlElement } from "@masseater.dev/effect-ui";
-import { verbatim } from "@masseater.dev/plover";
+  Text,
+} from "@masseater.dev/plover/ui";
+import type { ColumnHeading, HtmlElement } from "@masseater.dev/plover/ui";
 import type { ScheduleRun, ScheduleView } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import type { View } from "effect/ui";
@@ -29,28 +32,26 @@ import { LoadedList, Section } from "#/ui/index.ts";
 const columns = (): readonly ColumnHeading[] => [
   { key: "name", label: messages.text("columnName") },
   { key: "what", label: messages.text("columnWhat") },
-  { key: "when", label: messages.text("columnWhen"), className: "w-52" },
-  { key: "next", label: messages.text("columnNext"), className: "w-36" },
-  { key: "last", label: messages.text("columnLast"), className: "w-56" },
-  { key: "model", label: messages.text("columnModel"), className: "w-36" },
+  { key: "when", label: messages.text("columnWhen") },
+  { key: "next", label: messages.text("columnNext") },
+  { key: "last", label: messages.text("columnLast") },
+  { key: "model", label: messages.text("columnModel") },
 ];
 
-const Subline = <Msg>(html: Html.H<Msg>, text: string): HtmlElement<Msg, "p"> =>
-  html.p.class("text-muted-foreground text-xs break-words").children(text);
+const Subline = <Msg>(html: Html.H<Msg>, text: LocalizedText): HtmlElement<Msg, "p"> =>
+  Text(html.p, { size: "xs", quiet: true }).children(text);
 
 const RunSummary = <Msg>({
   html,
   run,
-}: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): HtmlElement<Msg, "div"> =>
-  html.div
-    .class("flex flex-wrap items-baseline gap-x-2")
-    .children(
-      RunState({ html, run }),
-      html.span
-        .class("text-muted-foreground text-xs tabular-nums")
-        .children(minuteOf(run.createdAt)),
-      ThreadLink({ html, run }),
-    );
+}: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): HtmlElement<Msg, "div"> => {
+  const created = verbatim(minuteOf(run.createdAt));
+  return Cluster(html.div, { gap: "sm", align: "baseline" }).children(
+    RunState({ html, run }),
+    Text(html.span, { size: "xs", quiet: true, numeric: true }).children(created),
+    ThreadLink({ html, run }),
+  );
+};
 
 const LastRun = <Msg>({
   html,
@@ -59,8 +60,7 @@ const LastRun = <Msg>({
   pipe(
     Option.fromNullOr(run),
     Option.match({
-      onNone: () =>
-        html.span.class("text-muted-foreground").children(messages.text("schedulesPageNever")),
+      onNone: () => Text(html.span, { quiet: true }).children(messages.text("schedulesPageNever")),
       onSome: (found) => RunSummary({ html, run: found }),
     }),
   );
@@ -72,13 +72,12 @@ const NameCell = <Msg>({
   const route = AppRoute.Schedule({ params: { id: schedule.id } });
   const project = pipe(
     Option.fromNullOr(schedule.project),
-    Option.map((name) => Subline(html, name)),
+    Option.map((name) => Subline(html, verbatim(name))),
     Option.getOrNull,
   );
+  const link = Link(html, { href: AppRoute.print(route), quiet: true });
   return TableCell(html).children(
-    RouteLink({ html, routes: AppRoute, route })
-      .class("font-bold underline-offset-3 hover:underline")
-      .children(verbatim(schedule.name)),
+    Text(link, { bold: true }).children(verbatim(schedule.name)),
     project,
   );
 };
@@ -95,18 +94,18 @@ const ScheduleRow = <Msg>({
   schedule,
 }: Readonly<{ html: Html.H<Msg>; schedule: ScheduleView }>): HtmlElement<Msg, "tr"> => {
   const when = [
-    html.p.class("text-sm").children(dayLabelOf(schedule)),
+    Text(html.p, { size: "sm" }).children(dayLabelOf(schedule)),
     Subline(html, timesLabelOf(schedule)),
   ];
   return TableRow(html)
     .key(schedule.id)
     .children(
       NameCell({ html, schedule }),
-      TableCell(html).class("whitespace-normal").children(verbatim(schedule.description)),
+      TableCell(html).children(verbatim(schedule.description)),
       TableCell(html).children(...when),
-      TableCell(html).class("tabular-nums").children(nextOf(schedule)),
+      TableCell(html, { numeric: true }).children(nextOf(schedule)),
       TableCell(html).children(LastRun({ html, run: schedule.lastRun })),
-      TableCell(html).class("font-mono text-xs").children(modelLabelOf(schedule)),
+      TableCell(html, { mono: true }).children(modelLabelOf(schedule)),
     );
 };
 
@@ -133,15 +132,11 @@ const ScheduleTable = <Msg>({
 }>): View.Content<Msg> =>
   Arr.match(schedules, {
     onEmpty: () =>
-      html.p.class("text-muted-foreground text-sm").children(messages.text("schedulesPageEmpty")),
+      Text(html.p, { size: "sm", quiet: true }).children(messages.text("schedulesPageEmpty")),
     onNonEmpty: (some) =>
-      Table({
-        html,
+      Table(html, {
         label: messages.text("schedulesPageTitle"),
-        children: [
-          ColumnHeadings({ html, columns: columns() }),
-          ScheduleRows({ html, schedules: some }),
-        ],
+        children: [ColumnHeadings(html, columns()), ScheduleRows({ html, schedules: some })],
       }),
   });
 

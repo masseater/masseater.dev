@@ -9,7 +9,9 @@ export {
   PERCENT_SCALE,
   REFERENCE_COLOR,
 } from "./chart-style.ts";
-export { DetailCard, sideAwayFrom } from "./detail-card.ts";
+export { DetailCard } from "./detail-card.ts";
+/** @stability experimental */
+export { sideAwayFrom } from "./detail-card.ts";
 /** @stability experimental */
 export type { Detail, DetailRow } from "./detail-card.ts";
 export type { Hover } from "./hover.ts";

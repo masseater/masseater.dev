@@ -1,3 +1,4 @@
+import { Pannable } from "@masseater.dev/plover/ui";
 import type { Option } from "effect";
 import { Mount } from "effect/ui";
 import type { View } from "effect/ui";
@@ -48,10 +49,9 @@ export const MosaicStage = ({
   request: Option.Option<ViewerRequestValue>;
   restored: number;
 }>): View.Children<MosaicMessageValue, never> => [
-  html.canvas
+  Pannable(html.canvas)
     .key(`viewer-${restored}`)
     .attr("aria-label", messages.text("stage"))
-    .class("absolute inset-0 size-full cursor-grab touch-none active:cursor-grabbing")
     .onMount(
       MosaicViewer({ visit: state.visit, request }).pipe(Mount.map((event) => messageOf(event))),
     ),

@@ -1,4 +1,4 @@
-import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
+import { pathSitePages, pathSiteTheme } from "@masseater.dev/cloudflare-account/path-site-pages";
 import { page, pages } from "@masseater.dev/plover";
 import { Option } from "effect";
 
@@ -37,6 +37,7 @@ export const app = pages(AppRoute, {
   },
   notFound: { head: notFoundHead, view: NotFoundPage },
   i18n: messages,
+  theme: pathSiteTheme,
   ...pathSitePages({ basePath: BASE_PATH, name: messages.text("galleryTitle"), indexed: false }),
   prerender: PRERENDERED,
 });

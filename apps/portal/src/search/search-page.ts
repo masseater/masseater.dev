@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Grid, Stack, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import type { View } from "effect/ui";
@@ -73,8 +74,7 @@ const Results = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   children: View.Children<Msg, never>;
-}>): HtmlElement<Msg, "div"> =>
-  html.div.class("grid min-w-0 gap-5 xl:grid-cols-3").children(...children);
+}>): HtmlElement<Msg, "div"> => Grid(html.div, { gap: "lg", min: "md" }).children(...children);
 
 /** @stability experimental */
 export const SearchPage = Html.component({
@@ -92,7 +92,7 @@ export const SearchPage = Html.component({
   update: (step) => step.model,
   view: (html) => {
     const { keyword } = html.props.route.search;
-    return html.div.class("flex flex-col gap-5").children(
+    return Stack(html.div, { gap: "lg" }).children(
       SearchField({
         html,
         action: ACTION,
@@ -101,7 +101,7 @@ export const SearchPage = Html.component({
       }),
       Option.match(keywordOf(keyword), {
         onNone: () =>
-          html.p.class("text-muted-foreground text-sm").children(messages.text("searchPageAsk")),
+          Text(html.p, { size: "sm", quiet: true }).children(messages.text("searchPageAsk")),
         onSome: () =>
           Results({
             html,

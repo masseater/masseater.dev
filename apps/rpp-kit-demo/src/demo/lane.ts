@@ -1,13 +1,14 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Split, Stack, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Number as Num, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import type { Note, Track } from "rpp-kit";
 
 import { messages } from "#/messages.ts";
 import { TimeCursor } from "#/play-song/index.ts";
-import { fillOf, song } from "#/song/index.ts";
+import { seriesOf, song } from "#/song/index.ts";
 
 import { noteRects } from "./note-rects.ts";
 import type { LaneNotes } from "./note-rects.ts";
@@ -40,7 +41,7 @@ const laneNotesOf = (track: Track): Option.Option<LaneNotes> => {
   );
   const low = Arr.min(pitches, Num.Order);
   const span = Math.max(ROW, Arr.max(pitches, Num.Order) - low + ROW);
-  return Option.some({ notes, low, span, fill: fillOf(track.index) });
+  return Option.some({ notes, low, span, series: seriesOf(track.index) });
 };
 
 /** @hime5 rpp-kit-demo.lane.lanes */
@@ -54,12 +55,10 @@ const LaneLabel = <Msg>({
   name,
   detail,
 }: Readonly<{ html: Html.H<Msg>; name: string; detail: LocalizedText }>): HtmlElement<Msg, "div"> =>
-  html.div
-    .class("w-20 shrink-0 py-2 pe-2 text-xs font-medium sm:w-28")
-    .children(
-      html.div.children(verbatim(name)),
-      html.div.class("text-muted-foreground font-normal").children(detail),
-    );
+  Stack(html.div, { gap: "none", padding: "xs" }).children(
+    Text(html.div, { size: "xs", bold: true }).children(verbatim(name)),
+    Text(html.div, { size: "xs", quiet: true }).children(detail),
+  );
 
 const NoteLane = <Msg>({
   html,
@@ -73,7 +72,7 @@ const NoteLane = <Msg>({
 > =>
   html.svg
     .attr("aria-hidden", "true")
-    .class("block min-w-0 flex-1")
+    .attr("width", "100%")
     .attr("height", HEIGHT)
     .attr("preserveAspectRatio", "none")
     .attr("viewBox", `0 0 ${String(song.length)} ${String(notes.span)}`)
@@ -89,10 +88,9 @@ const Lane = <Msg>({
   track: Track;
   notes: Option.Option<LaneNotes>;
   position: number;
-}>): HtmlElement<Msg, "div"> =>
-  html.div
+}>): HtmlElement<Msg, "li"> =>
+  Split(html.li, { width: "xs", gap: "none" })
     .key(track.guid)
-    .class("border-border flex items-stretch border-t")
     .children(
       Option.match(notes, {
         onNone: () => [LaneLabel({ html, name: track.name, detail: verbatim("") })],
@@ -111,7 +109,7 @@ const Lane = <Msg>({
 export const Lanes = <Msg>({
   html,
   position,
-}: Readonly<{ html: Html.H<Msg>; position: number }>): readonly HtmlElement<Msg, "div">[] =>
+}: Readonly<{ html: Html.H<Msg>; position: number }>): readonly HtmlElement<Msg, "li">[] =>
   pipe(
     LANES,
     Arr.map(({ track, notes }) => Lane({ html, track, notes, position })),

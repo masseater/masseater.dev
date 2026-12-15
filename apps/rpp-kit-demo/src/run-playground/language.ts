@@ -18,7 +18,6 @@ const COMPLETION_TRIGGER = /[\w$]+|[."'`]/u;
 
 const hoverDom = ({ text, documentation }: Hover): HTMLElement => {
   const dom = document.createElement("div");
-  dom.className = "cm-ts-hover";
   const signature = document.createElement("code");
   signature.textContent = text;
   const note = document.createElement("p");

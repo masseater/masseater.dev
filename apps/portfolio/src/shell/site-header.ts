@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { TopBar } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -10,9 +11,4 @@ export const SiteHeader = <Msg>({
   html,
   current,
 }: Readonly<{ html: Html.H<Msg>; current: Option.Option<Section> }>): HtmlElement<Msg, "header"> =>
-  html.header
-    .class(
-      "site-header bg-background/90 sticky top-0 z-20 flex flex-wrap content-center items-center px-4 backdrop-blur-xl sm:grid sm:grid-cols-3 sm:gap-2 sm:px-6",
-    )
-    .attr("data-site-header", "")
-    .children(SiteLogo(html), SectionLinkList({ html, direction: "header", current }));
+  TopBar(html.header).children(SiteLogo(html), SectionLinkList({ html, current }));

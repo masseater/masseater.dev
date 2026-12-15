@@ -10,14 +10,11 @@
   "dependencies": {
     "@masseater.dev/cloudflare-account": "workspace:*",
     "@masseater.dev/daw-view": "workspace:*",
-    "@masseater.dev/effect-ui": "workspace:*",
     "@masseater.dev/fumx-studio": "workspace:*",
     "@masseater.dev/plover": "workspace:*",
     "@r_masseater/node-repo": "catalog:",
-    "@r_masseater/react-ui": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
-    "effect": "catalog:stack",
-    "tailwindcss": "catalog:stack"
+    "effect": "catalog:stack"
   },
   "devDependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",

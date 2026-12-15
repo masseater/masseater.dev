@@ -1,5 +1,6 @@
 import type { Child, Component } from "@masseater.dev/entry-markdown/effect-ui";
 import { drawChildren } from "@masseater.dev/entry-markdown/effect-ui";
+import { Link, Text, Tone } from "@masseater.dev/plover/ui";
 import { Option, pipe } from "effect";
 
 import { hasArticle } from "#/article/articles.ts";
@@ -19,8 +20,7 @@ export const WikiLink: Component<WikiLinkProps> =
     const content = drawChildren(html)(children);
     if (!hasArticle(slug)) {
       return [
-        html.span
-          .class("text-wiki-link-new")
+        Text(html.span, { tone: Tone.destructive })
           .attrs({ title: messages.text("missing") })
           .children(...content),
       ];
@@ -32,5 +32,5 @@ export const WikiLink: Component<WikiLinkProps> =
         onSome: (anchor) => `${BASE_PATH}/${slug}#${anchor}`,
       }),
     );
-    return [html.a.attrs({ href }).children(...content)];
+    return [Link(html, { href, tone: Tone.primary }).children(...content)];
   };

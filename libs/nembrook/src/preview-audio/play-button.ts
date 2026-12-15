@@ -1,5 +1,5 @@
-import { Icon } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Icon } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Boolean as Bool, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import { Play, Square } from "lucide";
@@ -44,7 +44,7 @@ export const PlayButton = <Msg>({
     })
     .on("click", onPress)
     .children(
-      Icon({ html, node: Bool.match(active, { onFalse: () => Play, onTrue: () => Square }) }),
+      Icon(html, { node: Bool.match(active, { onFalse: () => Play, onTrue: () => Square }) }),
       pipe(
         text,
         Option.map((caption) => html.span(captionOf(shown, caption))),

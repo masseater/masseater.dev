@@ -75,7 +75,7 @@ test(
         heading: pipe(html, Str.includes('<h1 id="見出し">見出し</h1>')),
         alignedCell: pipe(html, Str.includes('style="text-align:right"')),
         scrollTable:
-          /<div role="group" aria-label="表"[^>]*tabindex="0"[^>]*class="my-8 overflow-x-auto"/u.test(
+          /<div(?=[^>]*data-slot="table-container")(?=[^>]*role="group")(?=[^>]*aria-label(?:ledby)?=")(?=[^>]*tabindex="0")[^>]*>/u.test(
             html,
           ),
         lazyImage: /<img[^>]*loading="lazy"/u.test(html),

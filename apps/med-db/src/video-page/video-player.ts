@@ -1,9 +1,10 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Badge, Button, Frame, Overlay, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/messages.ts";
-import { VideoThumbnail, embedUrl } from "#/video/index.ts";
+import { ThumbnailImage, VideoThumbnail, embedUrl } from "#/video/index.ts";
 
 /** @hime5 med-db.video-player.autoplay */
 const AUTOPLAY = "autoplay=1";
@@ -23,25 +24,20 @@ const facade = <Msg>(
   html: Html.H<Msg>,
   { video, play }: Readonly<{ video: Playable; play: Msg }>,
 ): HtmlElement<Msg, "button"> =>
-  html.button
-    .class("group relative block w-full cursor-pointer rounded-lg")
-    .attrs({ type: "button", "aria-label": messages.text("playVideo", { title: video.title }) })
-    .on("click", play)
+  Frame(Button(html, { onPress: play }), { ratio: "video" })
+    .attr("aria-label", messages.text("playVideo", { title: video.title }))
     .children(
-      VideoThumbnail(html, { src: video.thumbnailUrl, priority: "lcp" }),
-      html.span
-        .class(
-          "bg-primary text-primary-foreground absolute top-1/2 start-1/2 flex size-16 -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-2xl shadow-lg transition-transform group-hover:scale-110",
-        )
+      ...ThumbnailImage(html, { src: video.thumbnailUrl, priority: "high" }),
+      Overlay(html.span, { at: "fill" })
         .attr("aria-hidden", "true")
-        .children("▶"),
+        .children(Badge(html.span, { tone: Tone.primary }).children("▶")),
     );
 
 const player = <Msg>(
   html: Html.H<Msg>,
   { video, src }: Readonly<{ video: Playable; src: string }>,
 ): HtmlElement<Msg, "iframe"> =>
-  html.iframe.class("bg-screen aspect-video w-full rounded-lg").attrs({
+  Frame(html.iframe, { ratio: "video" }).attrs({
     src: `${src}?${AUTOPLAY}`,
     title: messages.text("videoPlayer", { title: video.title }),
     allow: "autoplay; fullscreen; picture-in-picture; focus-without-user-activation 'none'",
@@ -55,7 +51,7 @@ export const VideoPlayer = <Msg>(
 ): HtmlElement<Msg, "button"> | HtmlElement<Msg, "iframe"> | HtmlElement<Msg, "span"> =>
   Option.match(embedUrl(video), {
     onNone: (): HtmlElement<Msg, "span"> =>
-      VideoThumbnail(html, { src: video.thumbnailUrl, priority: "lcp" }),
+      VideoThumbnail(html, { src: video.thumbnailUrl, priority: "high" }),
     onSome: (src): HtmlElement<Msg, "button"> | HtmlElement<Msg, "iframe"> =>
       Option.match(
         Option.liftPredicate(src, () => playing),

@@ -1,6 +1,7 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { formatList, verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -20,6 +21,6 @@ export const NameLine = <Msg>(
         sentence,
       ),
     ),
-    Option.map((text) => html.p.class("text-muted-foreground text-sm").children(text)),
+    Option.map((text) => Text(html.p, { quiet: true, size: "sm" }).children(text)),
     Option.toArray,
   );

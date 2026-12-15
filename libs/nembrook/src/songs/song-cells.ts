@@ -1,4 +1,4 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 

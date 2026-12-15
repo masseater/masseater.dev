@@ -1,5 +1,5 @@
-import { Icon } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Icon } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Boolean as Bool, Option, pipe } from "effect";
 import { Plus } from "lucide";
 
@@ -80,7 +80,7 @@ const Creator = (
     .class("btn ico")
     .attrs({ type: "button", "aria-label": COPY.add })
     .on("click", NembrookMessage.ClickedNewProject())
-    .children(Icon({ html, node: Plus }));
+    .children(Icon(html, { node: Plus }));
   return Bool.match(model.creating || Arr.isReadonlyArrayEmpty(projects), {
     onFalse: () => open,
     onTrue: () => NameForm(top),

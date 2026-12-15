@@ -26,7 +26,7 @@ test("the confidence axis starts at the lowest confidence rounded down to ten", 
     {
       model: "a",
       name: "1 a",
-      color: "red",
+      tint: "model-1",
       points: [{ ...POINT, confidence: LOWEST_CONFIDENCE }],
     },
   ]);

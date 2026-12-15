@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -15,7 +16,7 @@ const Note = <Msg>({
 }: Readonly<{ html: Html.H<Msg>; note: string }>): HtmlElement<Msg, "p"> | null =>
   pipe(
     Option.liftPredicate(note, Str.isNonEmpty),
-    Option.map((text) => html.p.class("text-muted-foreground text-sm break-words").children(text)),
+    Option.map((text) => Text(html.p, { size: "sm", quiet: true }).children(verbatim(text))),
     Option.getOrNull,
   );
 
@@ -27,7 +28,7 @@ const EntryRow = <Msg>({
     html,
     lead: verbatim(entry.when),
     children: [
-      html.p.class("text-std-17B-170 break-words").children(verbatim(entry.title)),
+      Text(html.p, { bold: true }).children(verbatim(entry.title)),
       Note({ html, note: entry.note }),
       TagList({ html, tags: entry.labels }),
     ],

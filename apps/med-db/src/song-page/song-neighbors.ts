@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Cluster, Grid, Stack, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -18,9 +19,9 @@ const chip = <Msg>(html: Html.H<Msg>, { id, title, count }: Counted): HtmlElemen
     .key(id.toString())
     .children(
       SongLink(html, { id, title }),
-      html.span
-        .class("text-muted-foreground ms-2 text-sm tabular-nums")
-        .children(messages.text("times", { count })),
+      Text(html.span, { quiet: true, size: "sm", numeric: true }).children(
+        messages.text("times", { count }),
+      ),
     );
 
 const chips = <Msg>(
@@ -34,17 +35,15 @@ const chips = <Msg>(
   const empty = pipe(
     Option.liftPredicate(neighbors, Arr.isReadonlyArrayEmpty),
     Option.map(() =>
-      html.p.class("text-muted-foreground text-sm").children(messages.text("neighborsEmpty")),
+      Text(html.p, { quiet: true, size: "sm" }).children(messages.text("neighborsEmpty")),
     ),
     Option.toArray,
   );
-  return html.div
-    .class("flex flex-col gap-2")
-    .children(
-      html.h3.class("text-muted-foreground text-sm font-bold").children(label),
-      html.ul.class("flex flex-wrap gap-2").attr("role", "list").children(items),
-      empty,
-    );
+  return Stack(html.div, { gap: "sm" }).children(
+    Text(html.p, { quiet: true, size: "sm", bold: true }).children(label),
+    Cluster(html.ul, { gap: "sm" }).attr("role", "list").children(items),
+    empty,
+  );
 };
 
 /** @stability experimental */
@@ -53,18 +52,17 @@ export const AdjacentSongs = <Msg>(
   neighbors: Neighbors,
 ): HtmlElement<Msg, "section"> => {
   const counted = messages.text("countedFrom", { count: neighbors.orderedVideos });
-  const sides = html.div
-    .class("grid gap-6 sm:grid-cols-2")
-    .children(
-      chips(html, { label: messages.text("before"), neighbors: neighbors.before }),
-      chips(html, { label: messages.text("after"), neighbors: neighbors.after }),
-    );
+  const sides = Grid(html.div, { columns: 2, gap: "lg" }).children(
+    chips(html, { label: messages.text("before"), neighbors: neighbors.before }),
+    chips(html, { label: messages.text("after"), neighbors: neighbors.after }),
+  );
   return Titled(
     html,
     { title: messages.text("songAdjacent") },
-    html.div
-      .class("flex flex-col gap-4")
-      .children(html.p.class("text-muted-foreground text-sm").children(counted), sides),
+    Stack(html.div, { gap: "md" }).children(
+      Text(html.p, { quiet: true, size: "sm" }).children(counted),
+      sides,
+    ),
   );
 };
 

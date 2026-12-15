@@ -1,5 +1,5 @@
-import { RouteLink } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Link } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/routes/index.ts";
@@ -11,13 +11,12 @@ export const ProfileLink = <Msg>({
   html,
   search,
   current,
-  style,
 }: Readonly<{
   html: Html.H<Msg>;
   search: ProfileSearchValue;
   current: boolean;
-  style: string;
 }>): HtmlElement<Msg, "a"> =>
-  RouteLink({ html, routes: AppRoute, route: AppRoute.Profile({ search }) })
-    .class(style)
-    .attr("aria-current", currentOf(current));
+  Link(html, { href: AppRoute.print(AppRoute.Profile({ search })), quiet: true }).attr(
+    "aria-current",
+    currentOf(current),
+  );

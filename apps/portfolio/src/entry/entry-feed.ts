@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Cluster, Link, List, Stack, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -9,28 +10,31 @@ import type { Entry } from "#/entry/entry.ts";
 
 import { EntryEmpty } from "./entry-empty.ts";
 
+/** @hime5 portfolio.entry-feed.description-lines */
+const DESCRIPTION_LINES = 1;
+
 const EntryFeedRow = <Msg>({
   html,
   entry,
 }: Readonly<{ html: Html.H<Msg>; entry: Entry }>): HtmlElement<Msg, "li"> => {
-  const title = verbatim(entry.title);
-  const description = verbatim(entry.description);
-  return html.li
-    .key(entry.slug)
-    .class("border-foreground/10 flex gap-5 border-t py-4")
-    .children(
-      html.time
-        .class("text-foreground/50 font-display w-24 shrink-0 pt-1 text-xs tracking-widest")
-        .attr("datetime", entry.date)
-        .children(entry.date),
-      html.a
-        .class("flex min-w-0 flex-col gap-1")
-        .attr("href", entryPath(entry))
-        .children(
-          html.span.class("font-display text-lg leading-snug font-light").children(title),
-          html.span.class("text-foreground/60 line-clamp-1 text-sm").children(description),
-        ),
-    );
+  const title = Text(html.span, { size: "lg", display: true }).children(verbatim(entry.title));
+  const description = Text(html.span, {
+    size: "sm",
+    quiet: true,
+    lines: DESCRIPTION_LINES,
+  }).children(verbatim(entry.description));
+  const link = Link(html, { href: entryPath(entry), quiet: true });
+  return Cluster(html.li.key(entry.slug), {
+    gap: "lg",
+    align: "start",
+    nowrap: true,
+    padding: "sm",
+  }).children(
+    Text(html.time, { size: "xs", quiet: true, caps: true, numeric: true })
+      .attr("datetime", entry.date)
+      .children(entry.date),
+    Stack(link, { gap: "xs" }).children(title, description),
+  );
 };
 
 /** @stability experimental */
@@ -41,7 +45,7 @@ export const EntryFeed = <Msg>({
   if (!Arr.isReadonlyArrayNonEmpty(entries)) {
     return EntryEmpty(html);
   }
-  return html.ul.attr("role", "list").children(
+  return List(html.ul, { divided: true }).children(
     pipe(
       entries,
       Arr.map((entry) => EntryFeedRow({ html, entry })),

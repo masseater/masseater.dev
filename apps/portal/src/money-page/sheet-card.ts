@@ -1,9 +1,10 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { PlotCanvas, PlotLabel, Series, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, Order, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
-import { SHEET_SERIES } from "#/money-page/sheet-chart.ts";
+import { SHEET_SERIES, STACK_ORDER } from "#/money-page/sheet-chart.ts";
 import type { SheetSeries } from "#/money-page/sheet-chart.ts";
 import { leftBlocks, rightBlocks, sideTotal } from "#/money-page/sheet.ts";
 import type { SheetBlock } from "#/money-page/sheet.ts";
@@ -12,16 +13,16 @@ import type { BalanceSheetValue } from "#/money/index.ts";
 import { Section, asOfNote } from "#/ui/index.ts";
 
 /** @hime5 portal.sheet-card.width */
-const WIDTH = 480;
+const WIDTH = 300;
 
 /** @hime5 portal.sheet-card.height */
-const HEIGHT = 320;
+const HEIGHT = 300;
 
 /** @hime5 portal.sheet-card.header */
 const HEADER = 28;
 
 /** @hime5 portal.sheet-card.gap */
-const GAP = 16;
+const GAP = 8;
 
 /** @hime5 portal.sheet-card.half */
 const HALF = 2;
@@ -50,22 +51,10 @@ const COLUMN = (WIDTH - GAP) / HALF;
 /** @hime5 portal.money-page.sheet-card.placed-block */
 type PlacedBlock = Readonly<{ block: SheetBlock; series: SheetSeries; y: number; height: number }>;
 
-const seriesOf = (block: SheetBlock): SheetSeries =>
-  pipe(
-    SHEET_SERIES,
-    Arr.findFirst((series) => series.tone === block.tone),
-    Option.getOrElse(() => ({
-      tone: block.tone,
-      label: () => block.label,
-      fill: "none",
-      stroke: "none",
-    })),
-  );
-
 const rankOf = (block: SheetBlock): number =>
   pipe(
-    SHEET_SERIES,
-    Arr.findFirstIndex((series) => series.tone === block.tone),
+    STACK_ORDER,
+    Arr.findFirstIndex((tone) => tone === block.tone),
     Option.getOrElse(() => NONE),
   );
 
@@ -79,7 +68,10 @@ const stacked = ({
     Arr.sortWith(rankOf, Order.Number),
     Arr.mapAccum(HEIGHT, (bottom, block) => {
       const height = block.amount * unit;
-      return [bottom - height, { block, series: seriesOf(block), y: bottom - height, height }];
+      return [
+        bottom - height,
+        { block, series: SHEET_SERIES[block.tone], y: bottom - height, height },
+      ];
     }),
     ([, placed]) => placed,
   );
@@ -96,22 +88,18 @@ const BlockLabel = <Msg>({
   "text"
 > => {
   const center = { x: x + COLUMN / HALF, y: placed.y + placed.height / HALF };
-  const text = html.svgText.attrs({
+  const text = PlotLabel(html.svgText, { strong: true, halo: true }).attrs({
     x: String(center.x),
     y: String(center.y),
     "dominant-baseline": "middle",
     "text-anchor": "middle",
   });
   if (placed.height < TWO_LINES) {
-    return text.class("fill-foreground text-xs font-bold").children(placed.block.label);
+    return text.children(placed.block.label);
   }
-  return text.class("fill-foreground text-xs").children(
+  return text.children(
+    html.tspan.attrs({ x: String(center.x), dy: String(-LINE) }).children(placed.block.label),
     html.tspan
-      .class("font-bold")
-      .attrs({ x: String(center.x), dy: String(-LINE) })
-      .children(placed.block.label),
-    html.tspan
-      .class("tabular-nums")
       .attrs({ x: String(center.x), dy: String(LINE * HALF) })
       .children(yen(placed.block.amount)),
   );
@@ -147,21 +135,18 @@ const SideColumn = <Msg>({
   x: number;
 }>): Html.SvgElement<Msg, never, SVGGElement, "g"> =>
   html.g.key(title).children(
-    html.svgText
-      .class("fill-foreground text-xs font-bold")
+    PlotLabel(html.svgText, { strong: true })
       .attrs({ x: String(x + COLUMN / HALF), y: String(HEADER / HALF), "text-anchor": "middle" })
       .children(title),
     ...pipe(
       stacked({ blocks, whole }),
       Arr.map((placed) =>
         html.g.key(placed.block.tone).children(
-          html.rect.attrs({
+          Series(html.rect, placed.series).attrs({
             x: String(x),
             y: String(placed.y),
             width: String(COLUMN),
             height: String(placed.height),
-            fill: placed.series.fill,
-            stroke: placed.series.stroke,
             "stroke-dasharray": DASH,
             "stroke-width": String(STROKE_WIDTH),
           }),
@@ -182,8 +167,7 @@ const SheetChart = <Msg>({
   right: readonly SheetBlock[];
   whole: number;
 }>): Html.SvgElement<Msg, never, SVGSVGElement, "svg"> =>
-  html.svg
-    .class("block h-auto w-full")
+  PlotCanvas(html.svg)
     .attrs({
       viewBox: `0 0 ${String(WIDTH)} ${String(HEIGHT)}`,
       role: "img",
@@ -219,7 +203,7 @@ export const SheetCard = <Msg>({
       title: messages.text("sheetCardTitle"),
       meta: asOfNote(asOf),
       children: [
-        html.p.class("text-muted-foreground text-sm").children(messages.text("sheetCardEmpty")),
+        Text(html.p, { quiet: true, size: "sm" }).children(messages.text("sheetCardEmpty")),
       ],
     });
   }

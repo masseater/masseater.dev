@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Heading, Page } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { DawStage } from "#/song-page/daw-stage.ts";
@@ -10,9 +11,7 @@ export const SongView = <Msg>({
   slug,
   title,
 }: Readonly<{ html: Html.H<Msg>; slug: string; title: string }>): HtmlElement<Msg, "main"> =>
-  html.main
-    .class("min-h-dvh")
-    .children(
-      html.h1.class("sr-only").children(verbatim(title)),
-      html.div.class("min-h-dvh").onMount(DawStage({ slug })),
-    );
+  Page(html.main, { width: "xl", gap: "none" }).children(
+    Heading(html, { level: 1, hidden: true }).children(verbatim(title)),
+    html.div.onMount(DawStage({ slug })),
+  );

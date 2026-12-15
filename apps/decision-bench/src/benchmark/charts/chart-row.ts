@@ -1,3 +1,4 @@
+import type { ModelSeries } from "#/benchmark/model-color.ts";
 import type { Detail } from "#/benchmark/plot/index.ts";
 
 /**
@@ -9,7 +10,7 @@ export type ChartRow =
       status: "interval";
       key: string;
       label: string;
-      color: string;
+      tint: ModelSeries;
       detail: Detail;
       ratio: number;
       interval: Readonly<{ lower: number; upper: number }>;
@@ -18,7 +19,7 @@ export type ChartRow =
       status: "point";
       key: string;
       label: string;
-      color: string;
+      tint: ModelSeries;
       ratio: number;
       detail: Detail;
     }>

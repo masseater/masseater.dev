@@ -45,8 +45,8 @@ const theme = EditorView.theme({
   ".cm-scroller": { overflow: "auto" },
   ".cm-tooltip": { maxWidth: "min(36rem, 90vw)" },
   ".cm-tooltip-hover, .cm-diagnostic": { whiteSpace: "pre-wrap", overflowWrap: "anywhere" },
-  ".cm-ts-hover": { padding: "0.25rem 0.5rem" },
-  ".cm-ts-hover p": { margin: "0.25rem 0 0" },
+  ".cm-tooltip-hover > div": { padding: "0.25rem 0.5rem" },
+  ".cm-tooltip-hover p": { margin: "0.25rem 0 0" },
 });
 
 const shadowOf = (host: HTMLElement): ShadowRoot =>

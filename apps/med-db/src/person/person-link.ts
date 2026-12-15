@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Link } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/routes/index.ts";
@@ -9,8 +10,6 @@ export const PersonLink = <Msg>(
   html: Html.H<Msg>,
   { id, name }: Readonly<{ id: number; name: string }>,
 ): HtmlElement<Msg, "a"> =>
-  html.a
-    .class("hover:underline")
-    .attr("href", AppRoute.print(AppRoute.Person({ params: { id } })))
+  Link(html, { href: AppRoute.print(AppRoute.Person({ params: { id } })), quiet: true })
     .attr("translate", "no")
     .children(verbatim(name));

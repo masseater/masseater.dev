@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Heading } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Option } from "effect";
 import { Array as Arr } from "effect";
 import type { Html } from "effect/ui/html";
@@ -49,7 +50,7 @@ export const TaskPage = <Msg>({
   return PageShell({
     html,
     controls,
-    header: [html.h1.class("text-2xl font-bold").children(taskTitle(info)), MethodLink(html)],
+    header: [Heading(html, { level: 1 }).children(taskTitle(info)), MethodLink(html)],
     children: [
       NoteList({ html, notes: notesOf(info) }),
       ...TaskTables({ html, task: info, entries, controls }),

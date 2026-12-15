@@ -1,5 +1,5 @@
-import { NativeSelect } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { NativeSelect, SelectOption } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -23,6 +23,6 @@ export const WayField = <Msg>({
     .children(
       pipe(
         WAYS,
-        Arr.map(({ key, label }) => html.option.key(key).attr("value", key).children(label())),
+        Arr.map(({ key, label }) => SelectOption(html, { value: key }).key(key).children(label())),
       ),
     );

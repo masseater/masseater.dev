@@ -1,3 +1,4 @@
+import { Stack } from "@masseater.dev/plover/ui";
 import { Schema } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -25,7 +26,7 @@ export const SideCards = Html.component({
   init: () => ({}),
   update: (step) => step.model,
   view: (html) =>
-    html.div.class("flex min-w-0 flex-col gap-5").children(
+    Stack(html.div, { gap: "lg" }).children(
       LoadedList({
         html,
         result: html.queries.credentials,

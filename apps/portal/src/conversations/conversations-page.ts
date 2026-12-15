@@ -1,6 +1,6 @@
-import { RouteLink } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Link, Text, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -16,16 +16,13 @@ const SessionRow = <Msg>({
   session,
 }: Readonly<{ html: Html.H<Msg>; session: SessionValue }>): HtmlElement<Msg, "li"> => {
   const route = AppRoute.Conversation({ params: { session: session.sessionId }, search: {} });
+  const link = Link(html, { href: AppRoute.print(route), tone: Tone.primary });
   return Row({
     html,
     lead: verbatim(jstMinute(session.lastAt)),
     children: [
-      RouteLink({ html, routes: AppRoute, route })
-        .class("text-link font-bold break-all underline underline-offset-3")
-        .children(placeOf(session)),
-      html.p
-        .class("text-muted-foreground font-mono text-xs break-all")
-        .children(verbatim(session.cwd)),
+      Text(link, { bold: true }).children(placeOf(session)),
+      Text(html.p, { size: "xs", quiet: true, mono: true }).children(verbatim(session.cwd)),
       TagList({ html, tags: [session.source, sizeOf(session)] }),
     ],
   }).key(session.sessionId);

@@ -1,5 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import type { SongDetail } from "@masseater.dev/nimado";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Option } from "effect";
 import type { Html } from "effect/ui/html";
 

@@ -7,6 +7,7 @@ import { messages } from "#/messages.ts";
 import { NotFoundPage } from "#/not-found/index.ts";
 import { RankingPage } from "#/ranking-page/index.ts";
 import { TEXT } from "#/ranking/index.ts";
+import { theme } from "#/theme.ts";
 
 /**
  * @hime5 nimado.app.app
@@ -32,6 +33,7 @@ export const app = pages(AppRoute, {
     view: NotFoundPage,
   },
   i18n: messages,
+  theme,
   ...pathSitePages({ basePath: BASE_PATH, name: TEXT.title, indexed: false }),
   prerender: [AppRoute.print(AppRoute.Ranking({ search: {} })), AppRoute.print(AppRoute.About())],
 });

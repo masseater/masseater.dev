@@ -1,4 +1,5 @@
-import type { SvgIconElement } from "@masseater.dev/effect-ui";
+import { Icon } from "@masseater.dev/plover/ui";
+import type { IconSize, SvgIconElement } from "@masseater.dev/plover/ui";
 import { Option, Record } from "effect";
 import type { Html } from "effect/ui/html";
 import { siNiconico, siYoutube } from "simple-icons";
@@ -10,9 +11,6 @@ const ICONS: Readonly<Record<string, SimpleIcon>> = {
   ニコニコ: siNiconico,
 };
 
-/** @hime5 mosaic.service-icon.sizes */
-const SIZES = { small: "size-4", medium: "size-5" } as const;
-
 /** @stability experimental */
 export const BrandIcon = <Msg>({
   html,
@@ -23,19 +21,19 @@ export const BrandIcon = <Msg>({
   html: Html.H<Msg>;
   path: string;
   fill: string;
-  size: keyof typeof SIZES;
+  size?: IconSize | undefined;
 }>): SvgIconElement<Msg> =>
-  html.svg
-    .class(SIZES[size])
-    .attrs({ viewBox: "0 0 24 24", "aria-hidden": "true" })
-    .children(html.path.attr("d", path).attr("fill", fill));
+  Icon(html, {
+    node: [["path", { ...Record.singleton("d", path), fill, stroke: "none" }]],
+    size,
+  });
 
 /** @stability experimental */
 export const ServiceIcon = <Msg>({
   html,
   service,
   size,
-}: Readonly<{ html: Html.H<Msg>; service: string; size: keyof typeof SIZES }>):
+}: Readonly<{ html: Html.H<Msg>; service: string; size?: IconSize | undefined }>):
   | SvgIconElement<Msg>
   | string =>
   Option.match(Record.get(ICONS, service), {

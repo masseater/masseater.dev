@@ -1,6 +1,6 @@
-import { RouteLink } from "@masseater.dev/effect-ui";
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { ButtonLink, List, Page, PageHeader } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { CHARACTERS } from "@thumb-mosaic/mosaic";
 import { Array, pipe, Schema } from "effect";
 import { Html } from "effect/ui/html";
@@ -14,13 +14,14 @@ const CharacterLink = <Msg>({
   name,
 }: Readonly<{ html: Html.H<Msg>; slug: string; name: string }>): HtmlElement<Msg, "li"> => {
   const route = AppRoute.Mosaic({ params: { slug }, search: {} });
-  return html.li
-    .key(slug)
-    .children(
-      RouteLink({ html, routes: AppRoute, route })
-        .class("hover:bg-accent block rounded-lg border p-4 font-medium")
-        .children(verbatim(name)),
-    );
+  return html.li.key(slug).children(
+    ButtonLink(html, {
+      href: AppRoute.print(route),
+      variant: "outline",
+      size: "lg",
+      wide: true,
+    }).children(verbatim(name)),
+  );
 };
 
 const characterLinks = <Msg>(html: Html.H<Msg>): readonly HtmlElement<Msg, "li">[] =>
@@ -31,14 +32,10 @@ const characterLinks = <Msg>(html: Html.H<Msg>): readonly HtmlElement<Msg, "li">
 
 const galleryView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> => {
   const title = messages.text("galleryTitle");
-  return html.main
-    .class("mx-auto flex max-w-xl flex-col gap-6 p-8")
-    .children(
-      html.header
-        .class("flex flex-col gap-2")
-        .children(html.h1.class("text-2xl font-bold").children(title)),
-      html.ul.class("flex flex-col gap-2").attrs({ role: "list" }).children(characterLinks(html)),
-    );
+  return Page(html.main, { width: "sm", gap: "lg", padding: "xl" }).children(
+    PageHeader(html, { title: [title] }),
+    List(html.ul, { gap: "sm" }).attrs({ role: "list" }).children(characterLinks(html)),
+  );
 };
 
 /** @stability experimental */

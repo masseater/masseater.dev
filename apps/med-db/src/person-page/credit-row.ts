@@ -1,6 +1,7 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { formatNumber, verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
+import { Badge, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -8,16 +9,7 @@ import type { PersonDetail } from "#/catalog-views/index.ts";
 import { RevealMessage } from "#/model/index.ts";
 import { revealed } from "#/revealed.ts";
 import { SongLink } from "#/song/index.ts";
-import {
-  BADGE_VARIANT,
-  Badge,
-  Cell,
-  DataTable,
-  MoreRows,
-  Row,
-  Titled,
-  messages,
-} from "#/ui/index.ts";
+import { Accent, Cell, DataTable, MoreRows, Row, Titled, messages } from "#/ui/index.ts";
 import type { HtmlRow } from "#/ui/index.ts";
 import { VideoLink } from "#/video/index.ts";
 
@@ -36,10 +28,10 @@ export const creditHeadings = (): readonly LocalizedText[] => [
   messages.text("role"),
 ];
 
-const ROLE_VARIANT = {
-  audio: BADGE_VARIANT.cyan,
-  video: BADGE_VARIANT.pink,
-  other: BADGE_VARIANT.secondary,
+const ROLE_TONE = {
+  audio: Accent.cyan,
+  video: Accent.pink,
+  other: Tone.secondary,
 } as const;
 
 /** @stability experimental */
@@ -55,7 +47,7 @@ const songCell = <Msg>(html: Html.H<Msg>, part: Credit["part"]): HtmlElement<Msg
 
 /** @stability experimental */
 export const creditRow = <Msg>(html: Html.H<Msg>, { role, part }: Credit): HtmlRow<Msg> => {
-  const badge = Badge(html, ROLE_VARIANT[role]).children(roleLabel(role));
+  const badge = Badge(html.span, { tone: ROLE_TONE[role] }).children(roleLabel(role));
   return Row(html)
     .key(`${part.id.toString()}-${role}`)
     .children(

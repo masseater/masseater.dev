@@ -1,5 +1,6 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
 import { verbatim } from "@masseater.dev/plover";
+import { Cluster, List, Page, Stack, Text } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -21,35 +22,42 @@ const GLOBE =
 const MERIDIANS =
   "M9 27h46M11 39h42M32 5c-7 7-10 15.5-10 25s3 18 10 24M32 5c7 7 10 15.5 10 25s-3 18-10 24";
 
+/** @hime5 sloppedia.wiki-layout.logo-size */
+const LOGO_SIZE = "48";
+
 const WikiLogo = <Msg>({
   html,
   config,
 }: WikiView<Msg>): Html.SvgElement<Msg, never, SVGSVGElement, "svg"> =>
   html.svg
-    .class("size-12 shrink-0")
-    .attrs({ "aria-hidden": "true", viewBox: "0 0 64 64" })
+    .attrs({
+      "aria-hidden": "true",
+      viewBox: "0 0 64 64",
+      width: LOGO_SIZE,
+      height: LOGO_SIZE,
+      fill: "none",
+      stroke: "currentColor",
+    })
     .children(
-      html.path
-        .class("fill-wiki-surface stroke-wiki-subtle")
-        .attrs({ [PATH_DATA]: GLOBE, "stroke-width": "2" }),
-      html.path
-        .class("stroke-wiki-divider fill-none")
-        .attrs({ [PATH_DATA]: MERIDIANS, "stroke-width": "1.5" }),
+      html.path.attrs({ [PATH_DATA]: GLOBE, "stroke-width": "2" }),
+      html.path.attrs({ [PATH_DATA]: MERIDIANS, "stroke-width": "1.5", opacity: "0.5" }),
       html.svgText
-        .class("fill-wiki-text font-serif")
-        .attrs({ "font-size": "30", "text-anchor": "middle", x: "32", y: "40" })
+        .attrs({
+          "font-size": "30",
+          "text-anchor": "middle",
+          x: "32",
+          y: "40",
+          fill: "currentColor",
+          stroke: "none",
+        })
         .children(verbatim(config.logoLetter)),
     );
 
 const WikiWordmark = <Msg>({ html, config }: WikiView<Msg>): HtmlElement<Msg, "span"> =>
-  html.span
-    .class("flex flex-col")
-    .children(
-      html.span
-        .class("text-wiki-text font-serif text-2xl leading-tight")
-        .children(verbatim(config.name)),
-      html.span.class("text-wiki-subtle text-xs").children(config.tagline()),
-    );
+  Stack(html.span, { gap: "none" }).children(
+    Text(html.span, { size: "xl" }).children(verbatim(config.name)),
+    Text(html.span, { size: "xs", quiet: true }).children(config.tagline()),
+  );
 
 const navItem = <Msg>(
   { html, config }: WikiView<Msg>,
@@ -65,38 +73,32 @@ const WikiNav = <Msg>(options: WikiView<Msg>): HtmlElement<Msg, "nav"> => {
     Option.map(({ label }) => navItem(options, targets.home, verbatim(label))),
     Option.toArray,
   );
-  const main = messages.text("mainPage");
-  const categories = messages.text("categories");
+  const items = [
+    navItem(options, targets.main, messages.text("mainPage")),
+    navItem(options, targets.categories, messages.text("categories")),
+    ...home,
+  ];
+  const list = Text(List(html.ul, { inline: true }), { size: "sm" }).children(...items);
   return html.nav
-    .class("ms-auto text-sm")
     .attrs({ "aria-label": messages.text("nav", { name: config.name }) })
-    .children(
-      html.ul
-        .class("flex flex-wrap gap-x-4 gap-y-1")
-        .children(
-          navItem(options, targets.main, main),
-          navItem(options, targets.categories, categories),
-          ...home,
-        ),
-    );
+    .children(list);
 };
 
 const WikiHeader = <Msg>(options: WikiView<Msg>): HtmlElement<Msg, "header"> => {
   const { html, config } = options;
+  const logo = Text(html.span, { quiet: true }).children(WikiLogo(options));
   const brand = WikiLink({
     html,
     config,
     target: targets.main,
-    className: "flex items-center gap-3",
-    children: [WikiLogo(options), WikiWordmark(options)],
+    accent: false,
+    children: [
+      Cluster(html.span, { gap: "sm", nowrap: true }).children(logo, WikiWordmark(options)),
+    ],
   });
-  return html.header
-    .class("border-wiki-divider bg-wiki-paper border-b")
-    .children(
-      html.div
-        .class("mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-2 px-4 py-3")
-        .children(brand, WikiNav(options)),
-    );
+  return Page(html.header, { width: "xl", gap: "none", padding: "md" }).children(
+    Cluster(html.div, { justify: "between", gap: "md" }).children(brand, WikiNav(options)),
+  );
 };
 
 /** @stability experimental */
@@ -105,6 +107,4 @@ export const WikiLayout = <Msg>({
   config,
   children,
 }: WikiView<Msg> & Readonly<{ children: View.Children<Msg, never> }>): HtmlElement<Msg, "div"> =>
-  html.div
-    .class("wiki-root bg-wiki-paper text-wiki-text flex min-h-dvh flex-col font-sans")
-    .children(WikiHeader({ html, config }), ...children);
+  Stack(html.div, { gap: "none" }).children(WikiHeader({ html, config }), ...children);

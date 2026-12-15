@@ -1,4 +1,5 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Cluster, Overlay } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -33,20 +34,18 @@ const Toolbar = ({
 }: Readonly<
   { html: Html.H<MosaicMessageValue> } & Pick<OverlayState, "visit" | "search" | "tiles">
 >): HtmlElement<MosaicMessageValue, "header"> =>
-  html.header
-    .class(
-      "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-6 absolute inset-x-4 top-4 flex justify-end gap-2 duration-700 ease-out",
-    )
-    .children(
-      MosaicActions({ html, slug: visit.slug, seed: visit.seed }),
-      TileSearch({
-        html,
-        query: search,
-        tiles,
-        onSearch: (query) => MosaicMessage.Searched({ query }),
-        onChoose: (tile) => MosaicMessage.ChoseHit({ tile }),
-      }),
-    );
+  Overlay(Cluster(html.header, { justify: "end", align: "start", gap: "sm" }), {
+    at: "top",
+  }).children(
+    MosaicActions({ html, slug: visit.slug, seed: visit.seed }),
+    TileSearch({
+      html,
+      query: search,
+      tiles,
+      onSearch: (query) => MosaicMessage.Searched({ query }),
+      onChoose: (tile) => MosaicMessage.ChoseHit({ tile }),
+    }),
+  );
 
 const SelectedCard = ({
   html,

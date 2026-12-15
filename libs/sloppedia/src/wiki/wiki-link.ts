@@ -1,12 +1,10 @@
-import type { HtmlElement } from "@masseater.dev/effect-ui";
+import { Link, Tone } from "@masseater.dev/plover/ui";
+import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Match, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
 import type { SloppediaConfig, Target } from "#/config/index.ts";
-
-/** @hime5 sloppedia.wiki-link.link-class */
-const LINK_CLASS = "text-wiki-link hover:underline";
 
 const hrefOf = (config: SloppediaConfig, target: Target): string =>
   pipe(
@@ -25,16 +23,19 @@ export const WikiLink = <Msg>({
   html,
   config,
   target,
-  className = LINK_CLASS,
+  quiet = true,
+  accent = true,
   children,
 }: Readonly<{
   html: Html.H<Msg>;
   config: SloppediaConfig;
   target: Target;
-  className?: string;
+  quiet?: boolean;
+  accent?: boolean;
   children: View.Children<Msg, never>;
 }>): HtmlElement<Msg, "a"> =>
-  html.a
-    .class(className)
-    .attrs({ href: hrefOf(config, target) })
-    .children(...children);
+  Link(html, {
+    href: hrefOf(config, target),
+    quiet,
+    ...(accent && { tone: Tone.primary }),
+  }).children(...children);

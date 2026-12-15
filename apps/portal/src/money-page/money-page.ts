@@ -1,4 +1,5 @@
 import { settled } from "@masseater.dev/plover";
+import { Stack } from "@masseater.dev/plover/ui";
 import { Option, Record as Rec, Schema, String as Str, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -8,10 +9,7 @@ import { AppRoute } from "#/routes/index.ts";
 import type { MoneySearchValue } from "#/routes/index.ts";
 import { Loaded } from "#/ui/index.ts";
 
-import { FlowCard } from "./flow-card.ts";
-import { MoneyCharts, MoneyStats } from "./money-summary.ts";
-import { PeriodForm } from "./period-form.ts";
-import { TransactionsCard } from "./transactions-card.ts";
+import { MoneyOverview } from "./money-overview.ts";
 
 const transactionArgs = ({
   overview,
@@ -55,24 +53,12 @@ export const MoneyPage = Html.component({
   update: (step) => step.model,
   view: (html) => {
     const { search } = html.props.route;
-    return html.div.class("flex min-w-0 flex-col gap-5").children(
+    return Stack(html.div, { gap: "lg" }).children(
       Loaded({
         html,
         result: html.queries.money,
         onSuccess: (overview) =>
-          html.div.class("flex min-w-0 flex-col gap-5").children(
-            PeriodForm({ html, asOf: overview.asOf, period: overview.period }),
-            MoneyStats({ html, overview }),
-            FlowCard({ html, asOf: overview.asOf, flow: overview.flow, search }),
-            MoneyCharts({ html, overview }),
-            TransactionsCard({
-              html,
-              page: html.queries.transactions,
-              period: overview.period,
-              search,
-              settings: overview.settings,
-            }),
-          ),
+          MoneyOverview({ html, overview, page: html.queries.transactions, search }),
       }),
     );
   },

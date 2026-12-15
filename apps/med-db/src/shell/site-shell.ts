@@ -1,23 +1,21 @@
 import { layout } from "@masseater.dev/plover";
+import { ButtonLink, Page, Stack, VisuallyHidden } from "@masseater.dev/plover/ui";
 
 import { messages } from "#/messages.ts";
 import { AppRoute } from "#/routes/index.ts";
 
 import { SiteFooter, SiteHeader } from "./site-header.ts";
 
-/** @hime5 med-db.site-shell.skip */
-const SKIP =
-  "bg-primary text-primary-foreground sr-only z-20 rounded-full px-4 py-2 font-bold focus:not-sr-only focus:fixed focus:top-3 focus:start-4";
-
 /** @stability experimental */
 export const SiteShell = layout(AppRoute, {
   name: "SiteShell",
   view: (html, page, route) =>
-    html.div.children(
-      html.a.class(SKIP).attr("href", "#content").children(messages.text("skipToContent")),
+    Stack(html.div, { gap: "none" }).children(
+      VisuallyHidden(ButtonLink(html, { href: "#content" })).children(
+        messages.text("skipToContent"),
+      ),
       SiteHeader(html, route),
-      html.main
-        .class("mx-auto max-w-6xl px-4 py-8 outline-hidden")
+      Page(html.main, { width: "xl", padding: "lg" })
         .attrs({ id: "content", tabindex: "-1" })
         .children(page),
       SiteFooter(html),
