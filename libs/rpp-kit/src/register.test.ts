@@ -4,10 +4,10 @@ import { Effect } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 /** @hime5 rpp-kit.test.register.fixtures */
-const FIXTURES = new URL("song/fixtures/", import.meta.url);
+const FIXTURES = new URL("./song/fixtures/", import.meta.url);
 
 /** @hime5 rpp-kit.test.register.module */
-const REGISTER = new URL("register.ts", import.meta.url).href;
+const REGISTER = new URL("./register.ts", import.meta.url).href;
 
 /** @hime5 rpp-kit.test.register.program */
 const PROGRAM = `import { song } from "./case.rpp"; process.stdout.write(String(song.tracks.length > 0));`;
