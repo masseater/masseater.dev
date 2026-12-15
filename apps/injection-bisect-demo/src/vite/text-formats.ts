@@ -1,5 +1,5 @@
 import { formatsOf } from "@r_masseater/injection-bisect";
-import { Option, Schema, pipe } from "effect";
+import { Effect, Option, Schema, pipe } from "effect";
 import type { Plugin } from "vite-plus";
 
 /** @hime5 injection-bisect-demo.text-formats.id */
@@ -8,7 +8,14 @@ const ID = "virtual:injection-bisect-demo/text-formats";
 /** @hime5 injection-bisect-demo.text-formats.resolved */
 const RESOLVED = `\0${ID}`;
 
-const encodeFormats = Schema.encodeSync(Schema.fromJsonString(Schema.Array(Schema.String)));
+const encodeFormats = Schema.encodeEffect(Schema.fromJsonString(Schema.Array(Schema.String)));
+
+const formatsModule = (): Promise<string> =>
+  Effect.runPromise(
+    encodeFormats(formatsOf({ readers: [] })).pipe(
+      Effect.map((json) => `export const data = ${json};\n`),
+    ),
+  );
 
 /** @stability experimental */
 export const textFormats = (): Plugin => ({
@@ -20,10 +27,10 @@ export const textFormats = (): Plugin => ({
       Option.getOrNull,
     );
   },
-  load(id): string | null {
+  load(id): Promise<string> | null {
     return pipe(
       Option.liftPredicate(id, (found) => found === RESOLVED),
-      Option.map(() => `export const data = ${encodeFormats(formatsOf({ readers: [] }))};\n`),
+      Option.map(formatsModule),
       Option.getOrNull,
     );
   },

@@ -29,5 +29,6 @@ const sentTo =
   };
 
 globalThis.addEventListener("message", ({ data, ports }: MessageEvent<unknown>) => {
-  Option.map(askOf(data), (ask) => Effect.runFork(replied(ask).pipe(Effect.map(sentTo(ports)))));
+  const send = sentTo(ports);
+  Option.map(askOf(data), (ask) => Effect.runFork(replied(ask).pipe(Effect.map(send))));
 });
