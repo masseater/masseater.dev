@@ -8,74 +8,8 @@ const repository = await repositoryConfig({
   usage: { endpoint: "https://telemetry.masseater.dev" },
   fallow: {
     production: true,
-    entry: ["*/*/bin/*.ts", "**/*.test.html", "apps/*/*/index.html"],
+    entry: ["**/*.test.html", "apps/*/*/index.html"],
     ignoreUnresolvedImports: ["/vision/**"],
-    dynamicallyLoaded: ["**/*.d.*.ts"],
-    ignoreExports: [
-      {
-        file: "**/generated/**",
-        exports: ["*"],
-      },
-    ],
-    overrides: [
-      {
-        files: ["**/generated/**"],
-        rules: {
-          "unused-enum-members": "off",
-        },
-      },
-    ],
-    ignoreDependencies: ["oxlint-tsgolint"],
-    boundaries: {
-      zones: [
-        {
-          name: "tests",
-          patterns: ["**/*.test.*", "**/*.test.*.*"],
-        },
-        {
-          name: "apps",
-          autoDiscover: ["apps"],
-        },
-        {
-          name: "libs",
-          patterns: ["libs/**"],
-        },
-        {
-          name: "tools",
-          patterns: ["tools/**"],
-          autoDiscover: ["tools"],
-        },
-        {
-          name: "infra",
-          patterns: ["infra/**"],
-          autoDiscover: ["infra"],
-        },
-      ],
-      rules: [
-        {
-          from: "apps",
-          allow: ["libs", "infra"],
-        },
-        {
-          from: "libs",
-          allow: [],
-        },
-        {
-          from: "tools",
-          allow: ["libs"],
-        },
-        {
-          from: "infra",
-          allow: ["libs"],
-        },
-      ],
-    },
-    health: {
-      ignore: ["**/generated/**"],
-    },
-    duplicates: {
-      ignore: ["**/generated/**"],
-    },
     framework: [
       {
         name: "vite-spa",
@@ -95,17 +29,6 @@ const repository = await repositoryConfig({
         entryPointRole: "runtime",
         entryPoints: ["src/**/*.server.ts"],
         alwaysUsed: ["src/generated/plover.ts", "src/styles.css"],
-      },
-      {
-        name: "alchemy-stacks",
-        enablers: ["alchemy"],
-        entryPoints: ["alchemy.*.ts"],
-      },
-      {
-        name: "vite-plus",
-        enablers: ["vite-plus"],
-        entryPoints: ["vite.config.ts"],
-        toolingDependencies: ["publint"],
       },
     ],
     rules: {
