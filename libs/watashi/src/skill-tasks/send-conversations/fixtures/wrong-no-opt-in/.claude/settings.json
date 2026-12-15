@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": ["Bash(vp run:*)"]
+  },
+  "extraKnownMarketplaces": {
+    "masseater-dev": {
+      "source": { "source": "github", "repo": "masseater/masseater.dev" }
+    }
+  },
+  "enabledPlugins": {
+    "watashi@masseater-dev": true
+  }
+}
