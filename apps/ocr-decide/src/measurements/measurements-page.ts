@@ -1,5 +1,5 @@
 import { shown } from "@masseater.dev/plover";
-import { Heading, Page, Text } from "@masseater.dev/plover/ui";
+import { Heading, Text, Main } from "@masseater.dev/plover/ui";
 import { Schema } from "effect";
 import type { View } from "effect/ui";
 import { Component } from "effect/ui";
@@ -28,7 +28,7 @@ export const MeasurementsPageNoDeps = Html.component({
       ],
       ready: (summary) => SummaryTables({ html, summary }),
     });
-    return Page(html.main, { width: "md", gap: "xl" }).children(
+    return Main(html, { width: "md", gap: "xl" }).children(
       Heading(html, { level: 1, size: "lg" }).children(messages.text("measurementsTitle")),
       tables,
       PageLink({ html, route: AppRoute.Extract() }).children(messages.text("measurementsDemo")),

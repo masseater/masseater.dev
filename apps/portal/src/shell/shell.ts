@@ -1,4 +1,4 @@
-import { Page, SidebarFrame, SidebarInset, SkipLink } from "@masseater.dev/plover/ui";
+import { SidebarFrame, SidebarInset, SkipLink, Main } from "@masseater.dev/plover/ui";
 import { Mount } from "effect/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -29,7 +29,7 @@ export const Shell = ({
   state: ShellState;
   page: View.Outlet;
 }>): Html.Element<ShellMessageValue, never, Html.EventsOf<"div">, HTMLDivElement, "div"> => {
-  const main = Page(html.main, { width: "full", gap: "lg", padding: "lg" })
+  const main = Main(html, { width: "full", gap: "lg", padding: "lg" })
     .attr("id", "content")
     .children(page);
   return SidebarFrame(html.div, { collapsed: !isOpen(state.sidebar) })

@@ -1,4 +1,4 @@
-import { Page, Stage } from "@masseater.dev/plover/ui";
+import { Stage, Main } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { Option } from "effect";
 import type { View } from "effect/ui";
@@ -24,7 +24,7 @@ export const SiteLayout = <Msg>({
   Stage(html, {
     children: [
       SiteHeader({ html, current }),
-      Page(html.main.key(page), { width: "full", padding: "xl" }).children(children),
+      Main(html, { width: "full", padding: "xl" }).key(page).children(children),
       SiteFooter(html),
       FeedLink(html),
     ],

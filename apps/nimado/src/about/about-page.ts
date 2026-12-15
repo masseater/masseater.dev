@@ -1,5 +1,5 @@
 import { plain } from "@masseater.dev/plover";
-import { Heading, Link, Page, PageHeader, Section, Text } from "@masseater.dev/plover/ui";
+import { Heading, Link, PageHeader, Section, Text, Main } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import type { Html } from "effect/ui/html";
@@ -55,7 +55,7 @@ const aboutView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> => {
   const back = Link(html, { href: AppRoute.print(RANKING_ROUTE), quiet: true }).children(
     messages.text("aboutBack"),
   );
-  return Text(Page(html.main, { width: "md", gap: "xl", padding: "lg" }), { size: "sm" }).children(
+  return Text(Main(html, { width: "md", gap: "xl", padding: "lg" }), { size: "sm" }).children(
     PageHeader(html, { title: [title], children: [back] }),
     pipe(
       sectionsOf(),

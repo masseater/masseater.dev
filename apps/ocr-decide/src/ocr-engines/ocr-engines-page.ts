@@ -1,5 +1,5 @@
 import { shown, verbatim } from "@masseater.dev/plover";
-import { Heading, Page, Text } from "@masseater.dev/plover/ui";
+import { Heading, Text, Main } from "@masseater.dev/plover/ui";
 import { Array as Arr, Schema, pipe } from "effect";
 import type { View } from "effect/ui";
 import { Component } from "effect/ui";
@@ -43,7 +43,7 @@ export const OcrEnginesPageNoDeps = Html.component({
           ),
         ),
     });
-    return Page(html.main, { width: "lg", gap: "xl" }).children(
+    return Main(html, { width: "lg", gap: "xl" }).children(
       Heading(html, { level: 1, size: "lg" }).children(messages.text("enginesTitle")),
       Text(html.p, { size: "sm" }).children(messages.text("enginesLead")),
       sections,

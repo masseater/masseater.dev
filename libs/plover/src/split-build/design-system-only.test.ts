@@ -7,7 +7,7 @@ import { designGate, handWrittenSheets, paintsItself } from "./design-system-onl
 import { findingsIn } from "./source-gate.ts";
 
 /** @hime5 plover.design-system-only.test.counts */
-const COUNT = { imports: 3, elements: 7, looks: 4, sheets: 2, domLooks: 5, created: 2 } as const;
+const COUNT = { imports: 3, elements: 8, looks: 4, sheets: 2, domLooks: 5, created: 2 } as const;
 
 const invariantsOf = (code: string): Promise<readonly string[]> =>
   findingsIn(designGate, "/app/src/page.ts", code).pipe(

@@ -1,5 +1,5 @@
 import { formatNumber, shown } from "@masseater.dev/plover";
-import { Heading } from "@masseater.dev/plover/ui";
+import { Heading, Main } from "@masseater.dev/plover/ui";
 import { Schema } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -21,7 +21,7 @@ export const TicksPage = Html.component({
       failed: () => messages.text("loadFailed"),
       ready: (value) => formatNumber(value),
     });
-    return html.main.children(
+    return Main(html).children(
       Heading(html, { level: 1 }).children(messages.text("ticks")),
       html.p.attr("id", "ticks").children(ticks),
     );

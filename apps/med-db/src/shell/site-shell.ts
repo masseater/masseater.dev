@@ -1,5 +1,5 @@
 import { layout } from "@masseater.dev/plover";
-import { ButtonLink, Page, Stack, VisuallyHidden } from "@masseater.dev/plover/ui";
+import { ButtonLink, Stack, VisuallyHidden, Main } from "@masseater.dev/plover/ui";
 
 import { messages } from "#/messages.ts";
 import { AppRoute } from "#/routes/index.ts";
@@ -15,7 +15,7 @@ export const SiteShell = layout(AppRoute, {
         messages.text("skipToContent"),
       ),
       SiteHeader(html, route),
-      Page(html.main, { width: "xl", padding: "lg" })
+      Main(html, { width: "xl", padding: "lg" })
         .attrs({ id: "content", tabindex: "-1" })
         .children(page),
       SiteFooter(html),

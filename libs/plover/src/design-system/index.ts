@@ -70,6 +70,8 @@ export {
   Cluster,
   Code,
   Grid,
+  Main,
+  MainRegion,
   Page,
   Section,
   Series,

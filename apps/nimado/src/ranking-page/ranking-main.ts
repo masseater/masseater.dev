@@ -1,5 +1,5 @@
 import { shown } from "@masseater.dev/plover";
-import { FailedState, Page } from "@masseater.dev/plover/ui";
+import { FailedState, Main } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -25,7 +25,7 @@ export const RankingMain = ({
   search: RankingSearch;
   expanded: readonly number[];
 }>): HtmlElement<typeof RankingMessage.Type, "main"> =>
-  Page(html.main, { width: "lg", gap: "lg", padding: "lg" }).children(
+  Main(html, { width: "lg", gap: "lg", padding: "lg" }).children(
     PageHeader(html),
     shown(queries.meta, {
       loading: (): View.Children<typeof RankingMessage.Type, never> => [

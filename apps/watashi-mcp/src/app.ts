@@ -1,6 +1,6 @@
 import { page, pages, verbatim } from "@masseater.dev/plover";
 import type { PageHead } from "@masseater.dev/plover";
-import { FailedPage, NotFoundHeading, Page } from "@masseater.dev/plover/ui";
+import { FailedPage, NotFoundHeading, Main } from "@masseater.dev/plover/ui";
 
 import { SITE_NAME } from "#/config/index.ts";
 import { messages } from "#/messages.ts";
@@ -27,7 +27,7 @@ export const app = pages(AppRoute, {
   },
   notFound: {
     head: () => ({ title: messages.text("notFound"), description: messages.text("owner") }),
-    view: (html) => Page(html.main, { width: "sm" }).children(NotFoundHeading(html)),
+    view: (html) => Main(html, { width: "sm" }).children(NotFoundHeading(html)),
   },
   site: SITE,
   i18n: messages,

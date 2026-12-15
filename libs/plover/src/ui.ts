@@ -67,6 +67,8 @@ export {
   NumberField,
   OTPField,
   Overlay,
+  Main,
+  MainRegion,
   Page,
   Pannable,
   Plot,

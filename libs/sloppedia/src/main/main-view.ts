@@ -1,4 +1,4 @@
-import { Grid, Heading, Page, Surface, Tone } from "@masseater.dev/plover/ui";
+import { Grid, Heading, Surface, Tone, Main } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 
 import { messages } from "#/config/index.ts";
@@ -12,7 +12,7 @@ export const MainView = <Msg>({
   articles,
 }: Listed<Msg>): HtmlElement<Msg, "main"> => {
   const welcome = messages.text("welcome", { name: config.name });
-  return Page(html.main, { width: "xl", padding: "md" }).children(
+  return Main(html, { width: "xl", padding: "md" }).children(
     Surface(html.section, { tone: Tone.secondary, padding: "lg" }).children(
       Heading(html, { level: 1 }).children(welcome),
     ),

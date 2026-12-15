@@ -1,5 +1,5 @@
 import { shown, verbatim } from "@masseater.dev/plover";
-import { Button, Heading } from "@masseater.dev/plover/ui";
+import { Button, Heading, Main } from "@masseater.dev/plover/ui";
 import { Schema } from "effect";
 import { Command } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -41,7 +41,7 @@ export const FailuresPage = Html.component({
       failed: () => messages.text("loadFailed"),
       ready: verbatim,
     });
-    return html.main.children(
+    return Main(html).children(
       Heading(html, { level: 1 }).children(messages.text("failures")),
       html.p.attr("id", "fragile").children(fragile),
       Button(html, { onPress: FailureMessage.ClickedThrow() })

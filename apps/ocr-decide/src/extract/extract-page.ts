@@ -1,4 +1,4 @@
-import { Heading, Page } from "@masseater.dev/plover/ui";
+import { Heading, Main } from "@masseater.dev/plover/ui";
 import { Option, Schema } from "effect";
 import { UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -32,7 +32,7 @@ export const ExtractPage = Html.component({
     ChangedWay: (step, { way }) => step.evolve({ way: () => way }),
   },
   view: (html, model) =>
-    Page(html.main, { width: "md", gap: "lg" }).children(
+    Main(html, { width: "md", gap: "lg" }).children(
       Heading(html, { level: 1, size: "lg" }).attr("translate", "no").children(COPY.title),
       PicturePicker(html, {
         key: "picker",

@@ -3,7 +3,7 @@ import type { Html } from "effect/ui/html";
 import { defineMessages } from "#/i18n/index.ts";
 
 import type { HtmlElement } from "./element.ts";
-import { Page, Text } from "./layout.ts";
+import { Main, Text } from "./layout.ts";
 import type { HeadingElement } from "./text.ts";
 import { Heading } from "./text.ts";
 
@@ -23,7 +23,7 @@ export const fallbackMessages = defineMessages({
 
 /** @stability experimental */
 export const FailedPage = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
-  Page(html.main, { width: "sm", gap: "sm" }).children(
+  Main(html, { width: "sm", gap: "sm" }).children(
     Heading(html, { level: 1, size: "lg" }).children(fallbackMessages.text("failed")),
     Text(html.p).children(fallbackMessages.text("retry")),
   );
