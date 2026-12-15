@@ -7,22 +7,12 @@ import {
   Table,
   YOUTUBE_RETENTION_DAYS,
   dayPath,
-  daysDir,
   metaPath,
   shardPath,
   tablePath,
 } from "@masseater.dev/nimado";
 import type { PlatformName } from "@masseater.dev/nimado";
-import {
-  Array as Arr,
-  DateTime,
-  Effect,
-  FileSystem,
-  Option,
-  Path,
-  String as Str,
-  pipe,
-} from "effect";
+import { Array as Arr, DateTime, Effect, FileSystem, Option, Path, pipe } from "effect";
 
 import {
   NICO_FILE,
@@ -30,18 +20,16 @@ import {
   YOUTUBE_FILE,
   jstDate,
   loadCatalog,
+  loadDay,
+  loadDays,
   loadViews,
+  removeDays,
+  saveDay,
 } from "#/catalog/index.ts";
 import { writeJson } from "#/files.ts";
 
 import { dayOf, measureSongs, shardsOf, tableOf } from "./publish.ts";
 import type { Measured, States } from "./publish.ts";
-
-/** @hime5 nimado-collect.publish-command.date-start */
-const DATE_START = 0;
-
-/** @hime5 nimado-collect.publish-command.date-length */
-const DATE_LENGTH = 10;
 
 const PLATFORMS: readonly PlatformName[] = [Platform.enums.nico, Platform.enums.youtube];
 
@@ -51,27 +39,19 @@ export interface Output {
   readonly out: string;
 }
 
-const listDays = Effect.fn("publish.days.list")(function* listDaysIn(dir: string) {
-  const fileSystem = yield* FileSystem.FileSystem;
-  const exists = yield* fileSystem.exists(dir);
-  if (!exists) {
-    return [];
-  }
-  const entries = yield* fileSystem.readDirectory(dir);
-  return pipe(
-    entries,
-    Arr.filter(Str.endsWith(".json")),
-    Arr.map(Str.slice(DATE_START, DATE_LENGTH)),
-    Arr.sortWith((day) => day, Str.Order),
-  );
-});
+const FILES: Readonly<Record<PlatformName, string>> = {
+  [Platform.enums.nico]: NICO_FILE,
+  [Platform.enums.youtube]: YOUTUBE_FILE,
+};
+
+const daysOf = (state: string, platform: PlatformName): ReturnType<typeof loadDays> =>
+  loadDays({ state, file: FILES[platform] });
 
 const writeDays = Effect.fn("publish.days.write")(function* writeDaysOf({
   state,
   songs,
   date,
 }: Readonly<{ state: string; songs: readonly Measured[]; date: string }>) {
-  const path = yield* Path.Path;
   yield* pipe(
     PLATFORMS,
     Arr.map((platform) => [platform, dayOf(platform)(songs)] as const),
@@ -79,55 +59,55 @@ const writeDays = Effect.fn("publish.days.write")(function* writeDaysOf({
     (items) =>
       Effect.forEach(
         items,
-        ([platform, views]) =>
-          writeJson({
-            codec: DayViews,
-            file: path.join(state, dayPath({ platform, date })),
-            value: views,
-          }),
+        ([platform, views]) => saveDay({ state, file: FILES[platform], date, views }),
         { concurrency: 1 },
       ),
   );
 });
 
 const expireYoutube = Effect.fn("publish.days.expire")(function* expireOldYoutube(state: string) {
-  const fileSystem = yield* FileSystem.FileSystem;
-  const path = yield* Path.Path;
   const oldest = yield* jstDate(-YOUTUBE_RETENTION_DAYS);
-  const days = yield* listDays(path.join(state, daysDir(Platform.enums.youtube)));
-  yield* pipe(
-    days,
-    Arr.filter((day) => day < oldest),
-    (items) =>
-      Effect.forEach(
-        items,
-        (date) =>
-          fileSystem.remove(path.join(state, dayPath({ platform: Platform.enums.youtube, date }))),
-        { concurrency: 1 },
-      ),
-  );
+  const days = yield* daysOf(state, Platform.enums.youtube);
+  yield* removeDays({
+    state,
+    file: YOUTUBE_FILE,
+    dates: pipe(
+      days,
+      Arr.filter((day) => day < oldest),
+    ),
+  });
+});
+
+const copyDay = Effect.fn("publish.day.copy")(function* copyDayTo({
+  state,
+  out,
+  platform,
+  date,
+}: Output & Readonly<{ platform: PlatformName; date: string }>) {
+  const path = yield* Path.Path;
+  const views = yield* loadDay({ state, file: FILES[platform], date });
+  yield* Option.match(views, {
+    onNone: () => Effect.void,
+    onSome: (value) =>
+      writeJson({ codec: DayViews, file: path.join(out, dayPath({ platform, date })), value }),
+  });
 });
 
 const copyDays = Effect.fn("publish.days.copy")(function* copyDaysTo({ state, out }: Output) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   yield* fileSystem.remove(path.join(out, DATA_DIR), { recursive: true, force: true });
-  yield* pipe(
+  yield* Effect.forEach(
     PLATFORMS,
-    Effect.filter((platform) => fileSystem.exists(path.join(state, daysDir(platform)))),
-    Effect.flatMap((items) =>
-      Effect.forEach(
-        items,
-        (platform) => {
-          const from = path.join(state, daysDir(platform));
-          const to = path.join(out, daysDir(platform));
-          return fileSystem
-            .makeDirectory(path.dirname(to), { recursive: true })
-            .pipe(Effect.andThen(fileSystem.copy(from, to)));
-        },
-        { concurrency: 1 },
+    (platform) =>
+      daysOf(state, platform).pipe(
+        Effect.flatMap((dates) =>
+          Effect.forEach(dates, (date) => copyDay({ state, out, platform, date }), {
+            concurrency: 1,
+          }),
+        ),
       ),
-    ),
+    { concurrency: 1 },
   );
 });
 
@@ -154,8 +134,8 @@ const writeMeta = Effect.fn("publish.meta")(function* writeMetaTo({
 }: Output & Readonly<{ songs: number; catalogComplete: boolean }>) {
   const path = yield* Path.Path;
   const now = yield* DateTime.now;
-  const nico = yield* listDays(path.join(state, daysDir(Platform.enums.nico)));
-  const youtube = yield* listDays(path.join(state, daysDir(Platform.enums.youtube)));
+  const nico = yield* daysOf(state, Platform.enums.nico);
+  const youtube = yield* daysOf(state, Platform.enums.youtube);
   yield* writeJson({
     codec: Meta,
     file: path.join(out, metaPath),
