@@ -23,7 +23,7 @@ const PROPS = {
 const RUN = HtmlLocator.role("button", { name: messages.text("run") });
 
 /** @hime5 ocr-decide.run-panel.test.key */
-const KEY = HtmlLocator.placeholder(messages.text("apiKey"));
+const KEY = HtmlLocator.label(messages.text("apiKey"));
 
 /** @hime5 ocr-decide.run-panel.test.with-key */
 const withKey = Effect.gen(function* withKey() {
