@@ -23,7 +23,7 @@ Workerがプロジェクトを再び起動するのは、未取得の行があ�
 あと定期実行のスケジュールタスクの定義もalchemyでやりたいよな。DBに分離してあるの不便そう
 :::
 
-定義は現在 [holon-mcp ソース内の配列](https://github.com/masseater/masseater.dev/blob/main/apps/holon-mcp/src/shared/config/schedules.ts) となっており、Alchemy スタックが Worker と一緒にデプロイする。同じスタックにより、Worker には1分ごとに実行される1つの cron トリガーが付与される。各定義には、id、name、description、cron式、タイムゾーン、prompt、enabled フラグがあり、オプションでモデルとプロジェクトも指定できる。テストではスキーマに対して配列全体をデコードするため、パースできない cron式やタイムゾーンはテストに失敗する。
+定義は現在 [holon-mcp ソース内の配列](https://github.com/masseater/masseater.dev/blob/main/apps/holon-mcp/src/config/schedules.ts) となっており、Alchemy スタックが Worker と一緒にデプロイする。同じスタックにより、Worker には1分ごとに実行される1つの cron トリガーが付与される。各定義には、id、name、description、cron式、タイムゾーン、prompt、enabled フラグがあり、オプションでモデルとプロジェクトも指定できる。テストではスキーマに対して配列全体をデコードするため、パースできない cron式やタイムゾーンはテストに失敗する。
 
 ほとんどのプロンプトは、実行するスキル名を1行で記述するものである。手順はスキル内に保持され、定義にはいつ、どのモデルで実行するかが記載される。変更はプルリクエストで行う。以前はリビジョンテーブルに記録していた履歴を、今は git が保持する。
 

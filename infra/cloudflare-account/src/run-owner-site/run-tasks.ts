@@ -66,8 +66,11 @@ export const rejectsUnauthenticated = (mcpUrl: string): string =>
 /** @hime5 cloudflare-account.run-tasks.one-curl */
 const ONE_CURL = `curl --silent --show-error --fail --connect-timeout ${CONNECT_TIMEOUT_SECONDS} --max-time ${ATTEMPT_TIMEOUT_SECONDS}`;
 
+/** @hime5 cloudflare-account.run-tasks.as-browser */
+const AS_BROWSER = "--header 'Sec-Fetch-Mode: navigate' --header 'Sec-Fetch-Dest: document'";
+
 export const servesPage = ({ url, marker }: Readonly<{ url: string; marker: string }>): string =>
-  `for attempt in $(seq ${PAGE_ATTEMPTS}); do ${ONE_CURL} ${url} | grep --count --fixed-strings '${marker}' > /dev/null && break; sleep ${RETRY_DELAY_SECONDS}; false; done`;
+  `for attempt in $(seq ${PAGE_ATTEMPTS}); do ${ONE_CURL} ${AS_BROWSER} ${url} | grep --count --fixed-strings '${marker}' > /dev/null && break; sleep ${RETRY_DELAY_SECONDS}; false; done`;
 
 export const checkedBy = (
   checks: readonly [string, ...string[]],

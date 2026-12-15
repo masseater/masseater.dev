@@ -6,13 +6,14 @@ const DELAY_MILLISECONDS = 8;
 
 export const hordeScript = ({ seed, actions }: Horde): string => `
 (async () => {
+  const unseen = { showAction: () => undefined };
   const horde = gremlins.createHorde({
     randomizer: new gremlins.Chance(${String(seed)}),
     species: [
-      gremlins.species.clicker(),
-      gremlins.species.formFiller(),
-      gremlins.species.scroller(),
-      gremlins.species.typer(),
+      gremlins.species.clicker(unseen),
+      gremlins.species.formFiller(unseen),
+      gremlins.species.scroller(unseen),
+      gremlins.species.typer(unseen),
     ],
     mogwais: [],
     strategies: [gremlins.strategies.distribution({ delay: ${String(DELAY_MILLISECONDS)} })],

@@ -211,14 +211,14 @@ catalogs:
     drizzle-kit: 1.0.0-rc.5-ab785fc
     drizzle-orm: 1.0.0-rc.5-ab785fc
     effect: 4.2.1
-    fallow: 3.56.0
-    fallow-type-aware: 3.56.0
+    fallow: 3.58.0
+    fallow-type-aware: 3.58.0
     tailwindcss: 4.3.5
     tsrs: 7.1.0-rc.3
     typescript: 7.1.0-beta
     vite-plus: 1.10.0
 overrides:
-  workerd: 1.20261208.1 # exit: npm:miniflare requires workerd@>=1.20261115.1
+  workerd: 1.20261208.1 # exit: npm:@alchemy.run/cloudflare-runtime requires workerd@>=1.20261208.1
   vite@*: "catalog:" # exit: unused
   glob@>=9.0.0 <=14.0.5: ^14.0.6 # exit: unused
   "capnp-es>typescript": "-" # exit: npm:capnp-es drops typescript || npm:capnp-es allows typescript@>=7
@@ -296,9 +296,9 @@ packageExtensions:
 audit:
   ignorePrune: true
 patchedDependencies:
+  fallow-type-aware@^3.58.0: patches/fallow-type-aware.patch # exit: npm:fallow-type-aware@>3.58.0
   "@tanstack/intent@0.5.7": patches/@tanstack__intent@0.5.7.patch # exit: npm:@tanstack/intent@>0.5.7
   "alchemy@2.0.0-beta.88": patches/alchemy@2.0.0-beta.88.patch # exit: npm:alchemy@>2.0.0-beta.88
-  fallow-type-aware@^3.56.0: patches/fallow-type-aware.patch # exit: npm:fallow-type-aware@>3.57.0
   "@alchemy.run/cloudflare@2.0.0-beta.88": patches/@alchemy.run__cloudflare@2.0.0-beta.88.patch # exit: npm:@alchemy.run/cloudflare@>2.0.0-beta.88
   "effect@4.2.1": patches/effect@4.2.1.patch # exit: npm:effect@>4.2.1
 minimumReleaseAgeExclude:
