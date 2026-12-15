@@ -21,10 +21,8 @@ import { STACK_VARIABLE, reportOptions, snapshotAfter } from "./snapshot.ts";
 const NO_WAIT = Duration.fromInputUnsafe("1 millis");
 
 /** @hime5 repository-ci.snapshot.test.answering-node */
-const ANSWERING_NODE = "console.log('ready'); process.stdin.resume();";
-
-/** @hime5 repository-ci.snapshot.test.report-completed */
-const REPORT_COMPLETED = "Node.js report completed";
+const ANSWERING_NODE =
+  "process.on('SIGUSR2', () => console.log('reported')); console.log('ready'); setInterval(() => {}, 60_000);";
 
 /** @hime5 repository-ci.snapshot.test.stack */
 const STACK = "portfolio";
@@ -63,15 +61,9 @@ const answeringNode = Effect.fn("answeringNode")(function* answeringNode(directo
     extendEnv: true,
   });
   const lines = yield* handle.stdout.pipe(Stream.decodeText(), Stream.splitLines, Stream.toPull);
-  yield* lines.pipe(Effect.orDie);
-  const answered = handle.stderr.pipe(
-    Stream.decodeText(),
-    Stream.splitLines,
-    Stream.takeUntil(Str.includes(REPORT_COMPLETED)),
-    Stream.runDrain,
-    Effect.orDie,
-  );
-  return { pid: handle.pid, answered };
+  const nextLine = lines.pipe(Effect.orDie);
+  yield* nextLine;
+  return { pid: handle.pid, reported: nextLine };
 });
 
 const reportIn = Effect.fn("reportIn")(function* reportIn(directory: string) {
@@ -96,7 +88,7 @@ it("asks only the node processes of the stack to write a diagnostic report", () 
           ConfigProvider.fromUnknown({ RUNNER_TEMP: temporary }),
         ),
       );
-      yield* node.answered;
+      yield* node.reported;
       const report = yield* reportIn(directory);
 
       expect(report).toContain(`"processId": ${node.pid}`);
