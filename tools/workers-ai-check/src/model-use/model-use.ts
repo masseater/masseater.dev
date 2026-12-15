@@ -8,7 +8,6 @@ import {
   pipe,
 } from "effect";
 import { Visitor, parseSync as parseModule } from "vite/rolldown/utils";
-import type { ESTree } from "vite/rolldown/utils";
 
 /** @hime5 workers-ai-check.model-use.model-prefix */
 const MODEL_PREFIX = "@cf/";
@@ -36,21 +35,17 @@ const modelOf = (value: string): Option.Option<string> =>
     Option.map(Arr.join("/")),
   );
 
-const literalText = (node: { readonly value: unknown }): Option.Option<string> =>
-  Option.liftPredicate(node.value, Predicate.isString);
-
-const templateText = (node: ESTree.TemplateElement): Option.Option<string> =>
-  Option.fromNullishOr(node.value.cooked);
-
 const stringsOf = ({ file, text }: Source): readonly string[] => {
   const found: string[] = [];
   const parsed = parseModule(file, text, { lang: "ts", sourceType: "module" });
   new Visitor({
-    Literal: (node): void => {
-      found.push(...Option.toArray(literalText(node)));
+    Literal: ({ value }): void => {
+      if (Predicate.isString(value)) {
+        found.push(value);
+      }
     },
-    TemplateElement: (node): void => {
-      found.push(...Option.toArray(templateText(node)));
+    TemplateElement: ({ value }): void => {
+      found.push(value.cooked ?? value.raw);
     },
   }).visit(parsed.program);
   return found;
