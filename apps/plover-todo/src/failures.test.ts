@@ -310,6 +310,12 @@ const taken =
       }),
     );
 
+/** @hime5 plover-todo.failures.test.attempts */
+const ATTEMPTS = 4;
+
+/** @hime5 plover-todo.failures.test.failed-pings */
+const FAILED_PINGS = 2;
+
 const EVERYWHERE: readonly Step[] = [
   open("failures"),
   click("#throw"),
@@ -325,8 +331,7 @@ const EVERYWHERE: readonly Step[] = [
     kind: "answer",
     pattern: "**/_api/Ping",
     answers: [
-      { status: 502, body: "upstream a" },
-      { status: 502, body: "upstream b" },
+      ...Arr.replicate({ status: 502, body: "upstream" }, ATTEMPTS * FAILED_PINGS),
       { status: 404, body: "no such route" },
     ],
   },

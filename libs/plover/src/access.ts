@@ -2,6 +2,7 @@ import { Array as Arr, Context, Effect, Option, Predicate, Schema } from "effect
 
 import { holdsSecret } from "./data-class.ts";
 import type { Limits } from "./limits.ts";
+import { exposeToAgents } from "./webmcp/index.ts";
 
 /**
  * @hime5 plover.access.principals
@@ -173,7 +174,10 @@ export const guarded =
   (key: unknown, options: Options & Guarded): unknown => {
     const service = made(key, options);
     return Option.match(sharedSecret(options), {
-      onNone: () => rememberGuard(service, options),
+      onNone: () => {
+        exposeToAgents(key, service, options);
+        return rememberGuard(service, options);
+      },
       onSome: (name) => {
         throw new TypeError(
           `${String(key)} sends a secret field in its ${name} to the browser. Keep secret values on the server and send only what the page shows.`,

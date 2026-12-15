@@ -15,6 +15,7 @@ const reasonOf = (error: Readonly<{ message: string; reason?: string }>): string
 /** @stability experimental */
 export class RunExtract extends Command.Service<RunExtract>()({
   impact: "reversible",
+  invalidates: () => [],
   access: Access.public,
   args: {
     source: SourceSchema,
