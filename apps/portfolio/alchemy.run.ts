@@ -1,6 +1,6 @@
 import { accountResources } from "@masseater.dev/cloudflare-account/account";
 import { edgeGuard } from "@masseater.dev/cloudflare-account/edge-guard";
-import { sampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
+import { bootstrapSampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { Stack, Stage } from "alchemy";
 import type { CompiledStack } from "alchemy";
 import { Effect, Option } from "effect";
@@ -19,7 +19,7 @@ const SAMPLING = { traceSampleRate: 0.1 };
 /** @hime5 portfolio.alchemy.run.stack */
 const stack: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
   APP_NAME,
-  sampledStackProps(SAMPLING),
+  bootstrapSampledStackProps(SAMPLING),
   Effect.gen(function* stack() {
     const { url } = yield* web;
     if ((yield* Stage) === PRODUCTION_STAGE) {
