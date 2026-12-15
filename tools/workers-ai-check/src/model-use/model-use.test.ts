@@ -13,9 +13,9 @@ const INKLING = "@cf/thinkingmachines/inkling-2-small";
 const GONE = "@cf/meta/llama-2-7b-chat-int8";
 
 it("コードの文字列からモデル名を重ねずに集める", () => {
-  const text = `model: "${FLASH}"\nfallback: ["cloudflare/${INKLING}", "${FLASH}"]`;
+  const source = `const model = "${FLASH}";\nconst fallback = [\`cloudflare/${INKLING}\`, "${FLASH}"];\n// ${GONE}`;
 
-  expect(modelsIn(text)).toStrictEqual([INKLING, FLASH]);
+  expect(modelsIn([{ file: "models.ts", source }])).toStrictEqual([INKLING, FLASH]);
 });
 
 it("検索にはモデル名の最後の区切りを使う", () => {

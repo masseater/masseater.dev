@@ -48,11 +48,23 @@ const QUEUED_SUFFIX = " (queued)";
 /** @hime5 work-metrics.spans.name-limit */
 const NAME_LIMIT = 80;
 
-/** @hime5 work-metrics.spans.commit */
-const COMMIT = /@[0-9a-f]{7,40}/gu;
+/** @hime5 work-metrics.spans.ref-separator */
+const REF_SEPARATOR = "@";
 
-/** @hime5 work-metrics.spans.spaces */
-const SPACES = /\s+/gu;
+/** @hime5 work-metrics.spans.hex-digits */
+const HEX_DIGITS = "0123456789abcdef";
+
+/** @hime5 work-metrics.spans.short-sha */
+const SHORT_SHA = 7;
+
+/** @hime5 work-metrics.spans.full-sha */
+const FULL_SHA = 40;
+
+/** @hime5 work-metrics.spans.line-breaks */
+const LINE_BREAKS = ["\r", "\n", "\t"];
+
+/** @hime5 work-metrics.spans.space */
+const SPACE = " ";
 
 const has =
   (key: string) =>
@@ -80,13 +92,40 @@ const kindOf = (span: TimedSpan): string =>
     Option.getOrElse(() => OTHER),
   );
 
-const nameOf = (span: TimedSpan): string =>
+const isCommit = (ref: string): boolean =>
+  Num.between({ minimum: SHORT_SHA, maximum: FULL_SHA })(ref.length) &&
   pipe(
-    span.name,
-    Str.replaceAll(COMMIT, "@"),
-    Str.replaceAll(SPACES, " "),
-    Str.slice(NOTHING, NAME_LIMIT),
+    Str.split(ref, ""),
+    Arr.every((digit) => Str.includes(digit)(HEX_DIGITS)),
   );
+
+const withoutCommit = (word: string): string =>
+  pipe(
+    Str.lastIndexOf(REF_SEPARATOR)(word),
+    Option.filter((at) => isCommit(Str.slice(at + REF_SEPARATOR.length)(word))),
+    Option.match({
+      onNone: () => word,
+      onSome: (at) => Str.slice(NOTHING, at + REF_SEPARATOR.length)(word),
+    }),
+  );
+
+const spaced = (char: string): string =>
+  pipe(
+    Option.liftPredicate(char, (candidate) => Arr.contains(LINE_BREAKS, candidate)),
+    Option.match({ onNone: () => char, onSome: () => SPACE }),
+  );
+
+const wordsOf = (name: string): readonly string[] =>
+  pipe(
+    Str.split(name, ""),
+    Arr.map(spaced),
+    Arr.join(""),
+    Str.split(SPACE),
+    Arr.filter(Str.isNonEmpty),
+  );
+
+const nameOf = (span: TimedSpan): string =>
+  pipe(wordsOf(span.name), Arr.map(withoutCommit), Arr.join(SPACE), Str.slice(NOTHING, NAME_LIMIT));
 
 const secondsOf = (span: TimedSpan): number =>
   Number(BigInt(span.endTimeUnixNano) - BigInt(span.startTimeUnixNano)) / NANOS_PER_SECOND;

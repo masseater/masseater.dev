@@ -57,7 +57,7 @@ const Mods = Schema.Array(ModName).annotate({
 });
 
 /** @hime5 sts2-mcp.inputs.git-ref */
-const GitRef = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9._/-]+$/u)).annotate({
+const GitRef = Schema.NonEmptyString.annotate({
   description:
     "The branch or commit to build, pushed to origin first. Defaults to the one already installed, or main on a fresh VM.",
 });
