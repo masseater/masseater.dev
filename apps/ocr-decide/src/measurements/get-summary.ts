@@ -1,10 +1,11 @@
+import { Access, Query } from "@masseater.dev/plover";
 import { SummarySchema } from "@ocr-decide/measurements/schema";
 import summaryJson from "@ocr-decide/measurements/summary";
 import { Effect, Schema } from "effect";
-import { Query } from "effect/ui";
 
 /** @stability experimental */
-export class GetSummary extends Query.Service<GetSummary>()("measurements/GetSummary", {
+export class GetSummary extends Query.Service<GetSummary>()({
+  access: Access.public,
   success: SummarySchema,
   staleTime: "Infinity",
 }) {}

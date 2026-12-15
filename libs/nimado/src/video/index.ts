@@ -6,6 +6,7 @@ export {
   dayPath,
   daysDir,
   metaPath,
+  SHARD_SIZE,
   shardOf,
   shardPath,
   tablePath,

@@ -1,4 +1,4 @@
-import { Query } from "@masseater.dev/plover";
+import { Access, Query } from "@masseater.dev/plover";
 import { Schema } from "effect";
 
 import { PortalFailed } from "#/api/index.ts";
@@ -7,6 +7,7 @@ import { TransactionPage } from "#/money/money.ts";
 
 /** @stability experimental */
 export class ReadTransactions extends Query.Service<ReadTransactions>()({
+  access: Access.owner,
   args: {
     from: MonthSchema,
     to: MonthSchema,

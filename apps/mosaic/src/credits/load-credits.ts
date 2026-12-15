@@ -1,14 +1,18 @@
-import { withHttpClient } from "@masseater.dev/plover";
+import { Access, Query, withHttpClient } from "@masseater.dev/plover";
 import { Tiles } from "@thumb-mosaic/mosaic";
 import { Effect, Schema } from "effect";
-import { Query } from "effect/ui";
 
 import { FileUnavailable, loadAssignedTiles, loadVisit } from "#/mosaic/index.ts";
 
+/** @hime5 mosaic.load-credits.most-tiles */
+const MOST_TILES = 100_000;
+
 /** @stability experimental */
-export class LoadCredits extends Query.Service<LoadCredits>()("mosaic/LoadCredits", {
+export class LoadCredits extends Query.Service<LoadCredits>()({
+  access: Access.public,
   args: { slug: Schema.String, seed: Schema.Int },
   success: Tiles,
+  maxItems: MOST_TILES,
   error: FileUnavailable,
   staleTime: "Infinity",
 }) {}

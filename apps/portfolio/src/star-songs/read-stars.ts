@@ -1,7 +1,6 @@
-import { withHttpClient } from "@masseater.dev/plover";
+import { Access, Query, withHttpClient } from "@masseater.dev/plover";
 import { Effect } from "effect";
 import type { HttpClient } from "effect/http";
-import { Query } from "effect/ui";
 
 import { StarsSchema } from "#/star-songs/star-state.ts";
 import type { StarState } from "#/star-songs/star-state.ts";
@@ -18,7 +17,8 @@ const readStars = (
   );
 
 /** @stability experimental */
-export class ReadStars extends Query.Service<ReadStars>()("portfolio/ReadStars", {
+export class ReadStars extends Query.Service<ReadStars>()({
+  access: Access.public,
   args: StarTargetFields,
   success: StarsSchema,
   error: StarsUnavailable,

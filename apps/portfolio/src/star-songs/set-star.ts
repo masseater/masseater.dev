@@ -1,7 +1,6 @@
-import { withHttpClient } from "@masseater.dev/plover";
+import { Access, Command, withHttpClient } from "@masseater.dev/plover";
 import { Effect, Schema } from "effect";
 import type { HttpClient } from "effect/http";
-import { Command } from "effect/ui";
 
 import { StarsSchema } from "#/star-songs/star-state.ts";
 import type { StarState } from "#/star-songs/star-state.ts";
@@ -23,7 +22,9 @@ const setStar = ({
   );
 
 /** @stability experimental */
-export class SetStar extends Command.Service<SetStar>()("portfolio/SetStar", {
+export class SetStar extends Command.Service<SetStar>()({
+  impact: "reversible",
+  access: Access.public,
   args: { ...StarTargetFields, starred: Schema.Boolean },
   success: StarsSchema,
   error: StarsUnavailable,

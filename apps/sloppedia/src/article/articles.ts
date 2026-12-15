@@ -1,8 +1,8 @@
+import { Access, Query } from "@masseater.dev/plover";
 import { ArticleSchema, articlesOf } from "@masseater.dev/sloppedia";
 import type { Article } from "@masseater.dev/sloppedia";
 import { Frontmatter } from "@masseater.dev/sloppedia/schema";
 import { Array as Arr, Effect, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
-import { Query } from "effect/ui";
 
 const frontmatters = (): Record<string, unknown> =>
   import.meta.glob<unknown>("/content/*.md", {
@@ -14,9 +14,14 @@ const frontmatters = (): Record<string, unknown> =>
 export const hasArticle = (slug: string): boolean =>
   Option.isSome(Option.fromNullishOr(frontmatters()[`/content/${slug}.md`]));
 
+/** @hime5 sloppedia.articles.most-articles */
+const MOST_ARTICLES = 1000;
+
 /** @stability experimental */
-export class ListArticles extends Query.Service<ListArticles>()("sloppedia/ListArticles", {
+export class ListArticles extends Query.Service<ListArticles>()({
+  access: Access.public,
   success: Schema.Array(ArticleSchema),
+  maxItems: MOST_ARTICLES,
   staleTime: "Infinity",
 }) {}
 
