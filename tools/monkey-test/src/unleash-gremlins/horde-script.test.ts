@@ -4,7 +4,8 @@ import { Effect } from "effect";
 import { expect, test } from "vite-plus/test";
 
 import { launchBrowser } from "#/browser.ts";
-import { hordeScript } from "#/unleash-gremlins/horde-script.ts";
+
+import { hordeScript } from "./horde-script.ts";
 
 /** @hime5 monkey-test.horde-script.test.gremlins */
 const GREMLINS = createRequire(import.meta.url).resolve("gremlins.js/dist/gremlins.min.js");
