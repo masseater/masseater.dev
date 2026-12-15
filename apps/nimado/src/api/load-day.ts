@@ -1,13 +1,13 @@
 import { DayViews, Platform, dayPath } from "@masseater.dev/nimado";
-import { withHttpClient } from "@masseater.dev/plover";
+import { Access, Query, withHttpClient } from "@masseater.dev/plover";
 import { Schema } from "effect";
-import { Query } from "effect/ui";
 
 import { DataUnavailable } from "./data-unavailable.ts";
 import { STALE_TIME, loadJson } from "./load-json.ts";
 
 /** @stability experimental */
-export class LoadDay extends Query.Service<LoadDay>()("nimado/LoadDay", {
+export class LoadDay extends Query.Service<LoadDay>()({
+  access: Access.public,
   args: { platform: Platform, date: Schema.String },
   success: DayViews,
   error: DataUnavailable,

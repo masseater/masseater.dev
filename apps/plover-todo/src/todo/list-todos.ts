@@ -1,4 +1,4 @@
-import { Query } from "@masseater.dev/plover";
+import { Access, Query } from "@masseater.dev/plover";
 import { Schema } from "effect";
 
 /**
@@ -9,6 +9,7 @@ export const TODOS = "todos";
 
 /** @stability experimental */
 export class ListTodos extends Query.Service<ListTodos>()({
+  access: Access.owner,
   success: Schema.Array(Schema.String),
   staleTime: 0,
   reactivityKeys: () => [TODOS],

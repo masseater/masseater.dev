@@ -2,12 +2,14 @@ import type { Duration, Option, Schema } from "effect";
 import type { Reactivity } from "effect/reactivity";
 import { Query as EffectQuery } from "effect/ui";
 
+import { guarded, rememberAccess } from "./access.ts";
+import type { AccessPolicy, Guarded } from "./access.ts";
 import { keyed } from "./keyed.ts";
 import type { NoArgs } from "./keyed.ts";
 import { rememberCursor } from "./remote.ts";
 
 type OptionsOf<Made> = Made extends (key: unknown, options: infer Options) => unknown
-  ? Options
+  ? Options & Guarded
   : never;
 
 function Service<Self>(): <
@@ -18,6 +20,7 @@ function Service<Self>(): <
   Error extends EffectQuery.Service.NoServices = Schema.Never,
 >(options: {
   readonly args?: Args | undefined;
+  readonly access: AccessPolicy;
   readonly success: Success;
   readonly error?: Error | undefined;
   readonly staleTime: Duration.Input;
@@ -36,7 +39,7 @@ function Service<Self>(): <
     | undefined;
 }) => EffectQuery.Service<Self, string, EffectQuery.Service.ArgsSchema<Args>, Success, Error>;
 function Service<Self>(): (...given: readonly never[]) => unknown {
-  return keyed("Query.Service", EffectQuery.Service<Self>());
+  return guarded(keyed("Query.Service", EffectQuery.Service<Self>()));
 }
 
 function InfiniteService<Self>(): <
@@ -49,6 +52,7 @@ function InfiniteService<Self>(): <
   Error extends EffectQuery.Service.NoServices = Schema.Never,
 >(options: {
   readonly args?: Args | undefined;
+  readonly access: AccessPolicy;
   readonly page: PageSchema;
   readonly items: (page: PageSchema["Type"]) => readonly Item[];
   readonly key: (item: NoInfer<Item>) => string;
@@ -84,7 +88,7 @@ function InfiniteService<Self>(): <
 function InfiniteService<Self>(): (...given: readonly never[]) => unknown {
   const made = keyed("Query.InfiniteService", EffectQuery.InfiniteService<Self>());
   return (key: unknown, options: OptionsOf<typeof made>): unknown =>
-    rememberCursor(made(key, options), options.cursor);
+    rememberAccess(rememberCursor(made(key, options), options.cursor), options.access);
 }
 
 function StreamService<Self>(): <
@@ -95,6 +99,7 @@ function StreamService<Self>(): <
   Error extends EffectQuery.Service.NoServices = Schema.Never,
 >(options: {
   readonly args?: Args | undefined;
+  readonly access: AccessPolicy;
   readonly success: Success;
   readonly error?: Error | undefined;
   readonly idleTimeToLive?: Duration.Input | undefined;
@@ -107,7 +112,7 @@ function StreamService<Self>(): <
   readonly persist?: never;
 }) => EffectQuery.StreamService<Self, string, EffectQuery.Service.ArgsSchema<Args>, Success, Error>;
 function StreamService<Self>(): (...given: readonly never[]) => unknown {
-  return keyed("Query.StreamService", EffectQuery.StreamService<Self>());
+  return guarded(keyed("Query.StreamService", EffectQuery.StreamService<Self>()));
 }
 
 /**

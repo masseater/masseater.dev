@@ -1,4 +1,4 @@
-import { Query } from "@masseater.dev/plover";
+import { Access, Query } from "@masseater.dev/plover";
 import { Schema } from "effect";
 
 import { PortalFailed } from "#/api/index.ts";
@@ -12,6 +12,7 @@ export const AgentToken = Schema.Struct({ clientId: Schema.String, clientSecret:
 
 /** @stability experimental */
 export class ReadAgentToken extends Query.Service<ReadAgentToken>()({
+  access: Access.owner,
   success: AgentToken,
   error: PortalFailed,
   ...FRESH,

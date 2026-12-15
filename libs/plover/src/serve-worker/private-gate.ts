@@ -78,7 +78,8 @@ export interface Gate {
   readonly keysOf: KeysOf;
 }
 
-const isLocal = (host: string): boolean => {
+/** @internal */
+export const isLocal = (host: string): boolean => {
   const url = `http://${host}`;
   return URL.canParse(url) && LOCAL_HOSTS.has(new URL(url).hostname);
 };

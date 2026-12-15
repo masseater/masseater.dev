@@ -1,7 +1,6 @@
-import { withHttpClient } from "@masseater.dev/plover";
+import { Access, Query, withHttpClient } from "@masseater.dev/plover";
 import { Effect } from "effect";
 import type { HttpClient } from "effect/http";
-import { Query } from "effect/ui";
 
 import { CategorySchema } from "#/entry/index.ts";
 import type { Category } from "#/entry/index.ts";
@@ -23,7 +22,8 @@ const readCounts = ({
   );
 
 /** @stability experimental */
-export class ReadCounts extends Query.Service<ReadCounts>()("portfolio/ReadCounts", {
+export class ReadCounts extends Query.Service<ReadCounts>()({
+  access: Access.public,
   args: { category: CategorySchema },
   success: CountsSchema,
   error: StarsUnavailable,

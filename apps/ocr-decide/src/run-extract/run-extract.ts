@@ -1,7 +1,7 @@
+import { Access, Command } from "@masseater.dev/plover";
 import { INVOICE_FIELDS, extract, openRouterWithKey } from "@r_masseater/ocr-decide";
 import { Array as Arr, Duration, Effect, Layer, Redacted, Schema, pipe } from "effect";
 import { FetchHttpClient, HttpClient } from "effect/http";
-import { Command } from "effect/ui";
 
 import { SourceSchema, WAYS, linesOf, pictureBytes } from "#/extraction/index.ts";
 import { RunPanelMessage } from "#/run-extract/messages.ts";
@@ -13,7 +13,9 @@ const reasonOf = (error: Readonly<{ message: string; reason?: string }>): string
   error.reason ?? error.message;
 
 /** @stability experimental */
-export class RunExtract extends Command.Service<RunExtract>()("run-extract/RunExtract", {
+export class RunExtract extends Command.Service<RunExtract>()({
+  impact: "reversible",
+  access: Access.public,
   args: {
     source: SourceSchema,
     apiKey: Schema.Redacted(Schema.String),

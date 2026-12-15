@@ -1,7 +1,6 @@
-import { withHttpClient } from "@masseater.dev/plover";
+import { Access, Query, withHttpClient } from "@masseater.dev/plover";
 import { PublishedMosaic } from "@thumb-mosaic/mosaic";
 import { Schema } from "effect";
-import { Query } from "effect/ui";
 
 import { loadVisit } from "#/mosaic/visit.ts";
 
@@ -16,7 +15,8 @@ const VisitSchema = Schema.Struct({
 });
 
 /** @stability experimental */
-export class LoadVisit extends Query.Service<LoadVisit>()("mosaic/LoadVisit", {
+export class LoadVisit extends Query.Service<LoadVisit>()({
+  access: Access.public,
   args: { slug: Schema.String, seed: Schema.Int },
   success: VisitSchema,
   error: FileUnavailable,

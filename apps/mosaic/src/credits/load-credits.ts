@@ -1,12 +1,12 @@
-import { withHttpClient } from "@masseater.dev/plover";
+import { Access, Query, withHttpClient } from "@masseater.dev/plover";
 import { Tiles } from "@thumb-mosaic/mosaic";
 import { Effect, Schema } from "effect";
-import { Query } from "effect/ui";
 
 import { FileUnavailable, loadAssignedTiles, loadVisit } from "#/mosaic/index.ts";
 
 /** @stability experimental */
-export class LoadCredits extends Query.Service<LoadCredits>()("mosaic/LoadCredits", {
+export class LoadCredits extends Query.Service<LoadCredits>()({
+  access: Access.public,
   args: { slug: Schema.String, seed: Schema.Int },
   success: Tiles,
   error: FileUnavailable,

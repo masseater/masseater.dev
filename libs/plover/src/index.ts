@@ -24,6 +24,10 @@ export type {
   TransitionTypes,
 } from "#/model/index.ts";
 /** @stability experimental */
+export { Access, Principals, authorized } from "#/access.ts";
+/** @stability experimental */
+export type { AccessPolicy, Principal, SignedIn, Verdict } from "#/access.ts";
+/** @stability experimental */
 export { Command } from "#/command.ts";
 /** @stability experimental */
 export { Confirmation } from "#/confirmation.ts";

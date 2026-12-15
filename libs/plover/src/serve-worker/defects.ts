@@ -1,4 +1,6 @@
-import { Cause, Effect, Option, Stream } from "effect";
+import { Array as Arr, Cause, Effect, Option, Schema, Stream, pipe } from "effect";
+
+import { AccessDenied } from "#/access.ts";
 
 /**
  * @hime5 plover.defects.internal
@@ -11,10 +13,24 @@ const died = (cause: Cause.Cause<unknown>): Effect.Effect<never> =>
     Effect.andThen(Effect.die(INTERNAL)),
   );
 
+const deniedIn = (reason: Cause.Reason<unknown>): Option.Option<AccessDenied> =>
+  pipe(
+    Option.liftPredicate(reason, Cause.isDieReason),
+    Option.map(({ defect }) => defect),
+    Option.filter(Schema.is(AccessDenied)),
+  );
+
+/** @internal */
+export const deniedOf = (cause: Cause.Cause<unknown>): Option.Option<AccessDenied> =>
+  Arr.findFirst(cause.reasons, deniedIn);
+
+const hidden = (cause: Cause.Cause<unknown>): boolean =>
+  Cause.hasDies(cause) && cause.pipe(deniedOf, Option.isNone);
+
 /** @internal */
 export const hideDefects = <Value, Failure>(
   effect: Effect.Effect<Value, Failure>,
-): Effect.Effect<Value, Failure> => Effect.catchCauseIf(effect, Cause.hasDies, died);
+): Effect.Effect<Value, Failure> => Effect.catchCauseIf(effect, hidden, died);
 
 const firstOf = <Value, Failure>(
   stream: Stream.Stream<Value, Failure>,

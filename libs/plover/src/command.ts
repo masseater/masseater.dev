@@ -2,6 +2,8 @@ import type { Schema } from "effect";
 import { Command as EffectCommand } from "effect/ui";
 import type { Component } from "effect/ui";
 
+import { guarded } from "./access.ts";
+import type { AccessPolicy } from "./access.ts";
 import type { Confirmation } from "./confirmation.ts";
 import { keyed } from "./keyed.ts";
 import type { NoArgs } from "./keyed.ts";
@@ -21,6 +23,7 @@ function Service<Self>(): {
   >(
     options: EffectCommand.Service.Options<In, Success, Error, Group> & {
       readonly impact: "reversible";
+      readonly access: AccessPolicy;
       readonly stream?: false | undefined;
     },
   ): EffectCommand.Service<Self, string, EffectCommand.ArgsOf<In>, Success, false, Error, Group>;
@@ -32,6 +35,7 @@ function Service<Self>(): {
   >(
     options: EffectCommand.Service.Options<In, Success, Error, Group> & {
       readonly impact: "destructive";
+      readonly access: AccessPolicy;
       readonly args: In;
       readonly stream?: false | undefined;
     },
@@ -44,13 +48,14 @@ function Service<Self>(): {
   >(
     options: EffectCommand.Service.Options<In, Success, Error, Group> & {
       readonly impact: "reversible";
+      readonly access: AccessPolicy;
       readonly stream: true;
       readonly writes?: undefined;
     },
   ): EffectCommand.Service<Self, string, EffectCommand.ArgsOf<In>, Success, true, Error, Group>;
 };
 function Service<Self>(): (...given: readonly never[]) => unknown {
-  return keyed("Command.Service", EffectCommand.Service<Self>());
+  return guarded(keyed("Command.Service", EffectCommand.Service<Self>()));
 }
 
 /**

@@ -1,12 +1,12 @@
 import { Table, tablePath } from "@masseater.dev/nimado";
-import { withHttpClient } from "@masseater.dev/plover";
-import { Query } from "effect/ui";
+import { Access, Query, withHttpClient } from "@masseater.dev/plover";
 
 import { DataUnavailable } from "./data-unavailable.ts";
 import { STALE_TIME, loadJson } from "./load-json.ts";
 
 /** @stability experimental */
-export class LoadTable extends Query.Service<LoadTable>()("nimado/LoadTable", {
+export class LoadTable extends Query.Service<LoadTable>()({
+  access: Access.public,
   success: Table,
   error: DataUnavailable,
   staleTime: STALE_TIME,

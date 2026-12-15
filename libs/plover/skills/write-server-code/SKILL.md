@@ -24,22 +24,35 @@ Split the work into two files.
 ## Declare it
 
 ```ts no-check
-import { Query } from "@masseater.dev/plover";
+import { Access, Query } from "@masseater.dev/plover";
 import { Schema } from "effect";
 
 export class ListTodos extends Query.Service<ListTodos>()({
+  access: Access.owner,
   success: Schema.Array(Schema.String),
   staleTime: 0,
 }) {}
 ```
 
+Every query and command names who may call it with `access`, and the type check fails on one without it. The Worker checks it before the implementation runs, on every path: REST, RPC and server rendering.
+
+| `access`                        | Admits                                                                                            |
+| ------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `Access.public`                 | Everyone                                                                                          |
+| `Access.authenticated`          | A signed-in person or the owner                                                                   |
+| `Access.owner`                  | The owner: a valid Cloudflare Access token, an allowed login, or a request to `localhost`         |
+| `Access.policy(schema, allows)` | A signed-in principal and arguments that fit `schema` for which `allows(principal, args)` is true |
+
+A refused call answers 401 when nobody is signed in and 403 otherwise. The implementation reads the admitted principal with `yield* authorized`.
+
 A command takes `args`, says whether its change can be undone with `impact`, and may list the queries it invalidates. A `"destructive"` command, such as one that deletes, takes a `confirmation: Confirmation` argument, which only `ConfirmDialog` and `UndoNotice` give.
 
 ```ts no-check
-import { Command, Confirmation } from "@masseater.dev/plover";
+import { Access, Command, Confirmation } from "@masseater.dev/plover";
 import { Schema } from "effect";
 
 export class AddTodo extends Command.Service<AddTodo>()({
+  access: Access.owner,
   impact: "reversible",
   args: { title: Schema.String },
   success: TodoMessage,
@@ -47,6 +60,7 @@ export class AddTodo extends Command.Service<AddTodo>()({
 }) {}
 
 export class RemoveTodo extends Command.Service<RemoveTodo>()({
+  access: Access.owner,
   impact: "destructive",
   args: { title: Schema.String, confirmation: Confirmation },
   success: TodoMessage,
@@ -128,6 +142,7 @@ export class TitleTaken extends Schema.TaggedError<TitleTaken>()("TitleTaken", {
 }) {}
 
 export class AddTodo extends Command.Service<AddTodo>()({
+  access: Access.owner,
   impact: "reversible",
   args: { title: Schema.String },
   success: TodoMessage,
@@ -153,6 +168,7 @@ The implementation of an infinite query takes the arguments and the cursor, as E
 
 ```ts no-check
 export class Feed extends Query.InfiniteService<Feed>()({
+  access: Access.public,
   args: { room: Schema.String },
   page: FeedPage,
   items: (page) => page.items,
@@ -174,9 +190,12 @@ export const FeedLive = Feed.toLayer(
 What each answer means, so a person can read it in the browser's network panel or with curl:
 
 - 200 with JSON: the encoded success. A query also sends `Cache-Control: private, no-cache` and an `ETag`, and a repeat request with `If-None-Match` gets 304 with no body.
-- 422 with JSON: the encoded typed failure.
+- 422 `application/problem+json` whose `failure` holds the encoded typed failure.
 - 400 `application/problem+json`: the arguments or the cursor do not fit the schema.
+- 401 or 403 `application/problem+json`: `access` refused the caller.
 - 500 `application/problem+json` with `Internal server error`: a defect. The details stay in the Worker's logs.
+
+Every error answer is an RFC 9457 problem with `type`, `title`, `status`, `instance` and, when the request is traced, `traceId`.
 
 The browser sends a query again, up to 3 more times with a growing wait from 200 ms, when the network fails or the answer is 408, 429, 502, 503 or 504. It never repeats a command, because a command may change data, and it never repeats a 500, because a defect does not go away on its own. Do not add retries inside the query's implementation for the same failures.
 

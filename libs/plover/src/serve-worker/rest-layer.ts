@@ -9,16 +9,19 @@ import { answerOf, cursorOf, jsonText, methodOf, shapeOf } from "#/remote.ts";
 import type { RemoteService, UnsupportedService } from "#/remote.ts";
 import { base, services } from "#/remotes/index.ts";
 
-import { INTERNAL } from "./defects.ts";
 import { BadArgs, decoded, envelopeOf, queriesIn, ran, wantedBy } from "./endpoint.ts";
 import type { AnyEndpoint, Endpoint, Input, Queries, Wanted } from "./endpoint.ts";
+import {
+  PROBLEM_TYPE,
+  ProblemFields,
+  causeAnswer,
+  problemAnswer,
+  problemOf,
+} from "./problem-details.ts";
 import { sameOriginOnly } from "./same-origin.ts";
 
 /** @hime5 plover.rest-layer.json-type */
 const JSON_TYPE = "application/json";
-
-/** @hime5 plover.rest-layer.problem-type */
-const PROBLEM_TYPE = "application/problem+json";
 
 /** @hime5 plover.rest-layer.ok */
 const OK = 200;
@@ -35,8 +38,8 @@ const BAD = 400;
 /** @hime5 plover.rest-layer.rejected */
 const REJECTED = 422;
 
-/** @hime5 plover.rest-layer.defect */
-const DEFECT = 500;
+/** @hime5 plover.rest-layer.rejection */
+const REJECTION = "The service refused the arguments";
 
 /** @hime5 plover.rest-layer.revalidate */
 const REVALIDATE = "private, no-cache";
@@ -55,9 +58,6 @@ const NO_ARGS = "{}";
 
 /** @hime5 plover.rest-layer.bad-args */
 const BAD_ARGS = "The arguments do not fit the service's schema";
-
-/** @hime5 plover.rest-layer.problem */
-const Problem = Schema.Struct({ title: Schema.String, status: Schema.Finite });
 
 /** @hime5 plover.rest-layer.request */
 type Request = HttpServerRequest.HttpServerRequest;
@@ -129,8 +129,8 @@ const textResponse =
   (body: string): Response =>
     HttpServerResponse.text(body, { status, contentType, headers: { "cache-control": cache } });
 
-const problem = (status: number, title: string): Effect.Effect<Response> =>
-  jsonText(Problem)({ title, status }).pipe(Effect.map(textResponse(status, NEVER, PROBLEM_TYPE)));
+const problem = (status: number, request: Request, detail: string): Effect.Effect<Response> =>
+  problemAnswer(status, request.url, detail);
 
 const digestOf = (body: string): Effect.Effect<ArrayBuffer> =>
   Effect.promise(() => crypto.subtle.digest("SHA-256", new TextEncoder().encode(body)));
@@ -201,32 +201,34 @@ const succeeded =
   };
 
 const failed =
-  <Value, Failure>(endpoint: Endpoint<Value, Failure>) =>
-  (error: Failure): Effect.Effect<Response> =>
-    jsonText(endpoint.service.error)(error).pipe(
-      Effect.map(textResponse(REJECTED, NEVER, JSON_TYPE)),
+  <Value, Failure>(endpoint: Endpoint<Value, Failure>, request: Request) =>
+  (error: Failure): Effect.Effect<Response> => {
+    const Rejected = Schema.Struct({ ...ProblemFields, failure: endpoint.service.error });
+    return problemOf(REJECTED, request.url, Option.some(REJECTION)).pipe(
+      Effect.flatMap((found) => jsonText(Rejected)({ ...found, failure: error })),
+      Effect.map(textResponse(REJECTED, NEVER, PROBLEM_TYPE)),
     );
+  };
 
 const replied =
   <Value, Failure>(endpoint: Endpoint<Value, Failure>, request: Request, queries: Queries) =>
   (input: Input): Effect.Effect<Response, never, Remote> =>
     ran(endpoint)(input).pipe(
       Effect.matchEffect({
-        onFailure: failed(endpoint),
+        onFailure: failed(endpoint, request),
         onSuccess: succeeded(endpoint, request, queries),
       }),
     );
-
-const badRequest = (): Effect.Effect<Response> => problem(BAD, BAD_ARGS);
-
-const defect = (): Effect.Effect<Response> => problem(DEFECT, INTERNAL);
 
 const handled =
   <Value, Failure>(endpoint: Endpoint<Value, Failure>, queries: Queries) =>
   (request: Request): Effect.Effect<Response, never, Remote> =>
     inputOf(endpoint, request).pipe(
-      Effect.matchEffect({ onFailure: badRequest, onSuccess: replied(endpoint, request, queries) }),
-      Effect.catchCause(defect),
+      Effect.matchEffect({
+        onFailure: () => problem(BAD, request, BAD_ARGS),
+        onSuccess: replied(endpoint, request, queries),
+      }),
+      Effect.catchCause(causeAnswer(request.url)),
     );
 
 const routeIn =

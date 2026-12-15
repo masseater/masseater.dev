@@ -1,9 +1,14 @@
 import { writesFromAnotherSite } from "@r_masseater/workers-otel/security-headers/request";
 import { Effect, Option, pipe } from "effect";
-import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
+import { HttpRouter, HttpServerRequest } from "effect/http";
+
+import { problemAnswer } from "./problem-details.ts";
 
 /** @hime5 plover.same-origin.forbidden */
 const FORBIDDEN = 403;
+
+/** @hime5 plover.same-origin.cross-site */
+const CROSS_SITE = "Another site may not write to this app";
 
 const isWebRequest = (source: object): source is Request => source instanceof Request;
 
@@ -19,7 +24,7 @@ export const sameOriginOnly = HttpRouter.middleware((handle) =>
     HttpServerRequest.HttpServerRequest,
     Effect.flatMap((request) => {
       if (fromAnotherSite(request)) {
-        return Effect.succeed(HttpServerResponse.empty({ status: FORBIDDEN }));
+        return problemAnswer(FORBIDDEN, request.url, CROSS_SITE);
       }
       return handle;
     }),

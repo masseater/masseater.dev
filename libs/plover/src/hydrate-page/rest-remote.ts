@@ -97,7 +97,9 @@ const requestOf =
 const rejected =
   <Self, Failure>(service: Service<Self, Failure>) =>
   (text: string): Effect.Effect<never, Failure> =>
-    decodedWith(service.error)(text).pipe(Effect.flatMap(Effect.fail));
+    decodedWith(Schema.Struct({ failure: service.error }))(text).pipe(
+      Effect.flatMap(({ failure }) => Effect.fail(failure)),
+    );
 
 const isSuccess = (status: number): boolean => status >= SUCCESS && status < REDIRECTION;
 

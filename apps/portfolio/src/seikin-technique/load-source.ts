@@ -1,10 +1,11 @@
+import { Access, Query } from "@masseater.dev/plover";
 import { Effect, Option, Schema } from "effect";
-import { Query } from "effect/ui";
 
 import { effectLoader } from "#/dance-stage/index.ts";
 
 /** @stability experimental */
-export class LoadSource extends Query.Service<LoadSource>()("portfolio/LoadSource", {
+export class LoadSource extends Query.Service<LoadSource>()({
+  access: Access.public,
   args: { slug: Schema.String },
   success: Schema.Option(Schema.String),
   staleTime: "Infinity",

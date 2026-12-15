@@ -1,5 +1,6 @@
+import { Access, Query } from "@masseater.dev/plover";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
-import { Component, Query } from "effect/ui";
+import { Component } from "effect/ui";
 
 import {
   filterPeople,
@@ -41,7 +42,8 @@ const searched = ({ keyword }: Readonly<{ keyword: string }>): Effect.Effect<Sea
   );
 
 /** @stability experimental */
-export class SearchCatalog extends Query.Service<SearchCatalog>()("med-db/SearchCatalog", {
+export class SearchCatalog extends Query.Service<SearchCatalog>()({
+  access: Access.public,
   args: { keyword: Schema.String },
   success: SearchResultsJson,
   staleTime: SEARCHED,

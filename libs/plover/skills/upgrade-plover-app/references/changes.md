@@ -6,6 +6,32 @@ description: Lists plover breaking changes newest first with old forms, new form
 
 Newest first. Each entry names what changed, the old form, the new form and how to find the old form in an app.
 
+## Every query and command names who may call it, and errors are RFC 9457 problems
+
+Each `Query.Service`, `Query.InfiniteService`, `Query.StreamService` and `Command.Service` of plover takes `access`, and the type check fails on a declaration without it. The Worker checks it on REST, RPC and server rendering and answers a refused call with a 401 or 403 problem. A typed failure is a 422 `application/problem+json` whose `failure` holds the encoded error, and every other error answer of the Worker is a problem with `traceId`. An app declares its services with plover's `Query` and `Command`, never those of `effect/ui`.
+
+Old form:
+
+```ts no-check
+import { Query } from "effect/ui";
+export class LoadDay extends Query.Service<LoadDay>()("LoadDay", { args, success }) {}
+export class ListTodos extends Query.Service<ListTodos>()({ success }) {}
+```
+
+New form:
+
+```ts no-check
+import { Access, Query } from "@masseater.dev/plover";
+export class LoadDay extends Query.Service<LoadDay>()({ access: Access.public, args, success }) {}
+export class ListTodos extends Query.Service<ListTodos>()({ access: Access.owner, success }) {}
+```
+
+1. Import `Query` and `Command` from `@masseater.dev/plover` and delete the key string; the class name is the key.
+2. Give each declaration `access`: `Access.public` for data anyone may read, `Access.owner` for an owner-only app, `Access.authenticated` or `Access.policy(schema, allows)` for signed-in people.
+3. A client that read a 422 body as the error itself reads its `failure` field.
+
+Find the old forms with `grep -rn 'from "effect/ui"' src` and by running the type check, which names each declaration without `access`.
+
 ## Pages are built from accessible parts, and destructive commands ask first
 
 Every page draws its content in one `Main`, and plover's frame adds the skip link, the offline notice and the reduced-motion rule. axe runs every rule of WCAG 2.2 AA and the best practices on the laid-out pages at build time. Fields are named and forms are `CommandForm` or `FilterForm`. `shown` and `shownList` draw the loading and failed states themselves, and the failed state and the failed page name the trace id of the request. A command declares `impact`, and a destructive one needs a `Confirmation` that only `ConfirmDialog` and `UndoNotice` give. The build or the type check fails on each old form below.

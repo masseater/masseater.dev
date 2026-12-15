@@ -1,0 +1,156 @@
+import { Context, Effect, Option, Predicate, Schema } from "effect";
+
+/**
+ * @hime5 plover.access.principals
+ * @stability experimental
+ */
+export const Principals = Schema.TaggedUnion({
+  Anonymous: {},
+  Person: { email: Schema.String },
+  Owner: { via: Schema.Literals(["access", "local", "login"]) },
+});
+
+/** @stability experimental */
+export type Principal = typeof Principals.Type;
+
+/** @stability experimental */
+export type SignedIn = Exclude<Principal, { readonly _tag: "Anonymous" }>;
+
+/**
+ * @hime5 plover.access.anonymous
+ * @internal
+ */
+export const anonymous: Principal = Principals.cases.Anonymous.make({});
+
+const taggedError = Schema.TaggedError;
+
+/**
+ * @hime5 plover.access.verdict
+ * @stability experimental
+ */
+export type Verdict = "allowed" | "unauthenticated" | "forbidden";
+
+/** @stability experimental */
+export interface AccessPolicy {
+  readonly name: "public" | "authenticated" | "owner" | "policy";
+  readonly verdict: (principal: Principal, args: unknown) => Verdict;
+}
+
+const signedIn = (principal: Principal): principal is SignedIn =>
+  !Principals.guards.Anonymous(principal);
+
+const whenSignedIn =
+  (allows: (principal: SignedIn) => boolean) =>
+  (principal: Principal): Verdict => {
+    if (!signedIn(principal)) {
+      return "unauthenticated";
+    }
+    if (allows(principal)) {
+      return "allowed";
+    }
+    return "forbidden";
+  };
+
+/** @hime5 plover.access.public */
+const publicAccess: AccessPolicy = { name: "public", verdict: () => "allowed" };
+
+/** @hime5 plover.access.authenticated */
+const authenticated: AccessPolicy = {
+  name: "authenticated",
+  verdict: whenSignedIn(() => true),
+};
+
+/** @hime5 plover.access.owner */
+const owner: AccessPolicy = {
+  name: "owner",
+  verdict: whenSignedIn(Principals.guards.Owner),
+};
+
+const policy = <Args>(
+  reads: Schema.Codec<Args, unknown>,
+  allows: (principal: SignedIn, args: Args) => boolean,
+): AccessPolicy => ({
+  name: "policy",
+  verdict: (principal, args) =>
+    whenSignedIn((shown) => Schema.is(reads)(args) && allows(shown, args))(principal),
+});
+
+/**
+ * @hime5 plover.access.access
+ * @stability experimental
+ */
+export const Access = { public: publicAccess, authenticated, owner, policy } as const;
+
+/**
+ * @hime5 plover.access.access-denied
+ * @internal
+ */
+export class AccessDenied extends taggedError<AccessDenied, { readonly brand: unique symbol }>()(
+  "AccessDenied",
+  { verdict: Schema.Literals(["unauthenticated", "forbidden"]) },
+  { identifier: "AccessDenied" },
+) {}
+
+/**
+ * @hime5 plover.access.current-principal
+ * @internal
+ */
+export const CurrentPrincipal = Context.Reference<Effect.Effect<Principal>>(
+  "plover/CurrentPrincipal",
+  { defaultValue: () => Effect.succeed(anonymous) },
+);
+
+/**
+ * @hime5 plover.access.authorized-principal
+ * @internal
+ */
+export const AuthorizedPrincipal = Context.Reference<Option.Option<Principal>>(
+  "plover/AuthorizedPrincipal",
+  { defaultValue: Option.none },
+);
+
+/** @hime5 plover.access.unauthorized */
+const UNAUTHORIZED =
+  "This server code reads the signed-in person, but its service is not behind an access policy that admits only signed-in people. Give the service Access.authenticated, Access.owner or Access.policy.";
+
+/**
+ * @hime5 plover.access.authorized
+ * @stability experimental
+ */
+export const authorized: Effect.Effect<SignedIn> = AuthorizedPrincipal.pipe(
+  Effect.map(Option.filter(signedIn)),
+  Effect.flatMap(Option.match({ onNone: () => Effect.die(UNAUTHORIZED), onSome: Effect.succeed })),
+);
+
+/** @hime5 plover.access.policies */
+const policies = new WeakMap<object, AccessPolicy>();
+
+/** @internal */
+export const rememberAccess = <Made>(made: Made, access: AccessPolicy): Made => {
+  if (Predicate.isObject(made) || Predicate.isFunction(made)) {
+    policies.set(made, access);
+  }
+  return made;
+};
+
+/** @internal */
+export interface Guarded {
+  readonly access: AccessPolicy;
+}
+
+/** @internal */
+export const guarded =
+  <Options>(made: (key: unknown, options: Options) => unknown) =>
+  (key: unknown, options: Options & Guarded): unknown =>
+    rememberAccess(made(key, options), options.access);
+
+/** @internal */
+export const accessOf = (service: unknown): Option.Option<AccessPolicy> => {
+  if (!Predicate.isObject(service) && !Predicate.isFunction(service)) {
+    return Option.none();
+  }
+  return Option.match(Option.fromUndefinedOr(policies.get(service)), {
+    onNone: () => accessOf(Object.getPrototypeOf(service)),
+    onSome: Option.some,
+  });
+};
