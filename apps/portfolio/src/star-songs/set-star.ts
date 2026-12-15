@@ -24,6 +24,7 @@ const setStar = ({
 /** @stability experimental */
 export class SetStar extends Command.Service<SetStar>()({
   impact: "reversible",
+  invalidates: () => [],
   access: Access.public,
   args: { ...StarTargetFields, starred: Schema.Boolean },
   success: StarsSchema,

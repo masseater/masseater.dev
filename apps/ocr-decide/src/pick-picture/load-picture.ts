@@ -15,6 +15,7 @@ const urlOf = (source: Source): string =>
 /** @stability experimental */
 export class LoadPicture extends Command.Service<LoadPicture>()({
   impact: "reversible",
+  invalidates: () => [],
   access: Access.public,
   args: { name: Schema.String, source: SourceSchema },
   success: PicturePickerMessage,
