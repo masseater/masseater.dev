@@ -1,6 +1,6 @@
 import { Website } from "@alchemy.run/cloudflare";
 import { ownerSiteDefaults } from "@masseater.dev/cloudflare-account/path-site";
-import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
+import { bootstrapTracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { Stack } from "alchemy";
 import { Array as Arr, Effect, pipe } from "effect";
 
@@ -20,7 +20,7 @@ const site = Website.StaticSite("Labs", { ...ownerSiteDefaults, logpush: true, r
 
 export default Stack(
   APP_NAME,
-  tracedStackProps,
+  bootstrapTracedStackProps,
   Effect.gen(function* stack() {
     const { url } = yield* site;
     yield* requireAppPrefix;

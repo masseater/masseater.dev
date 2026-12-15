@@ -1,1 +1,6 @@
-export { sampledStackProps, tracedStackProps } from "./traced-providers.ts";
+export {
+  bootstrapSampledStackProps,
+  bootstrapTracedStackProps,
+  sampledStackProps,
+  tracedStackProps,
+} from "./traced-providers.ts";
