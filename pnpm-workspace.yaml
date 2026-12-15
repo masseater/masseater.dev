@@ -70,7 +70,7 @@ catalog:
   "@r_masseater/injection-bisect": 0.10.2
   "@r_masseater/web-vitals-flow": 0.8.0
   "@r_masseater/workers-tracing": 0.16.0
-  "@r_masseater/msch": 0.178.0
+  "@r_masseater/msch": 0.178.1
   "@r_masseater/fumx": 0.11.0
   srvx: 1.0.9
   publint: 0.3.25

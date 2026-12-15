@@ -127,8 +127,10 @@ export const toCacheHitRatePercent = (requests: number, cachedRequests: number):
   return ZERO;
 };
 
+const shownCost = (costUsd: number): number => Num.round(costUsd, COST_DIGITS);
+
 const byBucketCostDesc = Order.flip(
-  Order.mapInput(Num.Order, (bucket: AiGatewayBucket) => bucket.estimatedCostUsd),
+  Order.mapInput(Num.Order, (bucket: AiGatewayBucket) => shownCost(bucket.estimatedCostUsd)),
 );
 const byBucketReqDesc = Order.flip(
   Order.mapInput(Num.Order, (bucket: AiGatewayBucket) => bucket.requests),
@@ -140,7 +142,7 @@ const byBucketOrder: Order.Order<AiGatewayBucket> = Order.combine(
 );
 
 const byModelCostDesc = Order.flip(
-  Order.mapInput(Num.Order, (bucket: AiGatewayModelBucket) => bucket.estimatedCostUsd),
+  Order.mapInput(Num.Order, (bucket: AiGatewayModelBucket) => shownCost(bucket.estimatedCostUsd)),
 );
 const byModelReqDesc = Order.flip(
   Order.mapInput(Num.Order, (bucket: AiGatewayModelBucket) => bucket.requests),

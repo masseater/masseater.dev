@@ -173,7 +173,7 @@ oracleProperty({
   ],
   law: {
     statement:
-      "summarizeAiGateway sums requests, cached requests, and estimated cost, computes cache hit rate (0 when requests = 0), ranks gateway and model buckets by descending cost then descending requests then ascending key with empty labels normalized to (none), and aiGatewayMarkdown formats fixed-precision summary lines.",
+      "summarizeAiGateway sums requests, cached requests, and estimated cost, computes cache hit rate (0 when requests = 0), ranks gateway and model buckets by descending cost as shown to four decimals, so a total that floating-point addition leaves a hair below an equal one ties with it, then descending requests then ascending key with empty labels normalized to (none), and aiGatewayMarkdown formats fixed-precision summary lines.",
     authority: AUTHORITY,
     limits:
       "Evaluated over generated AI Gateway rows with integer request counts and cent-exact estimated costs.",
