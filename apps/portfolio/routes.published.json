@@ -1,0 +1,8 @@
+[
+  "/",
+  "/:category",
+  "/:category/:slug",
+  "/projects",
+  "/seikin-techniques",
+  "/seikin-techniques/:slug"
+]

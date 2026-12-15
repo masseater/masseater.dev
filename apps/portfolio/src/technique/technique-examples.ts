@@ -1,7 +1,7 @@
 import { verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
 import { Image as Picture, Link, Stack, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import type { HtmlElement, ImagePriority } from "@masseater.dev/plover/ui";
 import { Array as Arr, Hash, Match, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -27,10 +27,12 @@ const ExampleFigure = <Msg>({
   html,
   image,
   caption,
+  priority,
 }: Readonly<{
   html: Html.H<Msg>;
   image: Image;
   caption: View.Children<Msg, never>;
+  priority: ImagePriority;
 }>): HtmlElement<Msg, "figure"> =>
   Stack(html.figure, { gap: "sm" }).children(
     Picture(html, {
@@ -38,6 +40,7 @@ const ExampleFigure = <Msg>({
       alt: verbatim(image.alt),
       width: image.width,
       height: image.height,
+      priority,
     }),
     Text(html.figcaption, { size: "xs", quiet: true }).children(caption),
   );
@@ -47,11 +50,13 @@ const WikiFigure = <Msg>({
   href,
   label,
   image,
+  priority,
 }: Readonly<{
   html: Html.H<Msg>;
   href: string;
   label: string;
   image: WikiImage;
+  priority: ImagePriority;
 }>): HtmlElement<Msg, "figure"> => {
   const artist = creditOf(image);
   const parts = messages.rich("imageCaption", { label, artist, license: image.license });
@@ -64,6 +69,7 @@ const WikiFigure = <Msg>({
   return ExampleFigure({
     html,
     image: { alt: label, src: image.src, width: image.width, height: image.height },
+    priority,
     caption: pipe(
       parts,
       Arr.map(({ text, tag }) =>
@@ -76,17 +82,27 @@ const WikiFigure = <Msg>({
   });
 };
 
-const LinkExample = <Msg>(html: Html.H<Msg>, example: ExampleOf<"link">): View.Content<Msg> =>
+const LinkExample = <Msg>(
+  html: Html.H<Msg>,
+  example: ExampleOf<"link">,
+  priority: ImagePriority,
+): View.Content<Msg> =>
   Option.match(example.image, {
     onNone: (): View.Content<Msg> =>
       ExternalLink({ html, href: example.href, label: verbatim(example.label) }),
-    onSome: (image) => WikiFigure({ html, href: example.href, label: example.label, image }),
+    onSome: (image) =>
+      WikiFigure({ html, href: example.href, label: example.label, image, priority }),
   });
 
-const ImageExample = <Msg>(html: Html.H<Msg>, image: ExampleOf<"image">): View.Content<Msg> =>
+const ImageExample = <Msg>(
+  html: Html.H<Msg>,
+  image: ExampleOf<"image">,
+  priority: ImagePriority,
+): View.Content<Msg> =>
   ExampleFigure({
     html,
     image,
+    priority,
     caption: pipe(
       Option.fromUndefinedOr(image.credit),
       Option.map(({ href, text }) => ExternalLink({ html, href, label: verbatim(text) })),
@@ -94,14 +110,30 @@ const ImageExample = <Msg>(html: Html.H<Msg>, image: ExampleOf<"image">): View.C
     ),
   });
 
-const ExampleView = <Msg>(html: Html.H<Msg>, example: Example): View.Content<Msg> =>
+const ExampleView = <Msg>(
+  html: Html.H<Msg>,
+  example: Example,
+  priority: ImagePriority,
+): View.Content<Msg> =>
   Match.value(example).pipe(
     Match.discriminatorsExhaustive("kind")({
-      image: (image) => ImageExample(html, image),
-      youtube: ({ id, title }): View.Content<Msg> => YouTubeLink({ html, id, title }),
-      link: (link) => LinkExample(html, link),
+      image: (image) => ImageExample(html, image, priority),
+      youtube: ({ id, title }): View.Content<Msg> => YouTubeLink({ html, id, title, priority }),
+      link: (link) => LinkExample(html, link, priority),
     }),
   );
+
+const pictured = (example: Example): boolean =>
+  example.kind !== "link" || Option.isSome(example.image);
+
+const priorityOf =
+  (examples: readonly Example[]) =>
+  (index: number): ImagePriority => {
+    if (Option.contains(Arr.findFirstIndex(examples, pictured), index)) {
+      return "high";
+    }
+    return "lazy";
+  };
 
 /** @stability experimental */
 export const TechniqueExamples = <Msg>({
@@ -111,8 +143,10 @@ export const TechniqueExamples = <Msg>({
   Stack(html.div, { gap: "lg" }).children(
     pipe(
       examples,
-      Arr.map((example) =>
-        html.div.key(String(Hash.hash(example))).children(ExampleView(html, example)),
+      Arr.map((example, index) =>
+        html.div
+          .key(String(Hash.hash(example)))
+          .children(ExampleView(html, example, priorityOf(examples)(index))),
       ),
     ),
   );
