@@ -21,8 +21,10 @@ import { STACK_VARIABLE, reportOptions, snapshotAfter } from "./snapshot.ts";
 const NO_WAIT = Duration.fromInputUnsafe("1 millis");
 
 /** @hime5 repository-ci.snapshot.test.answering-node */
-const ANSWERING_NODE =
-  "console.log('ready'); process.stdin.on('data', () => console.log('alive'));";
+const ANSWERING_NODE = "console.log('ready'); process.stdin.resume();";
+
+/** @hime5 repository-ci.snapshot.test.report-completed */
+const REPORT_COMPLETED = "Node.js report completed";
 
 /** @hime5 repository-ci.snapshot.test.stack */
 const STACK = "portfolio";
@@ -61,12 +63,13 @@ const answeringNode = Effect.fn("answeringNode")(function* answeringNode(directo
     extendEnv: true,
   });
   const lines = yield* handle.stdout.pipe(Stream.decodeText(), Stream.splitLines, Stream.toPull);
-  const nextLine = lines.pipe(Effect.orDie);
-  yield* nextLine;
-  const answered = Stream.make("ping\n").pipe(
-    Stream.encodeText,
-    Stream.run(handle.stdin),
-    Effect.andThen(nextLine),
+  yield* lines.pipe(Effect.orDie);
+  const answered = handle.stderr.pipe(
+    Stream.decodeText(),
+    Stream.splitLines,
+    Stream.takeUntil(Str.includes(REPORT_COMPLETED)),
+    Stream.runDrain,
+    Effect.orDie,
   );
   return { pid: handle.pid, answered };
 });
