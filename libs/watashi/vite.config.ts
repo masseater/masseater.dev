@@ -8,6 +8,7 @@ export default defineConfig({
   },
   pack: {
     entry: { main: "src/main.ts" },
+    sourcemap: true,
     platform: "node",
     deps: { alwaysBundle: [/./u], onlyBundle: false },
     publint: { strict: true },
