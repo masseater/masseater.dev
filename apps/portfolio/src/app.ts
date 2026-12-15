@@ -1,5 +1,4 @@
 import { pages } from "@masseater.dev/plover";
-import { FailedPage } from "@masseater.dev/plover/ui";
 
 import { AppRoute, messages } from "#/config/index.ts";
 import { NotFound } from "#/not-found/index.ts";
@@ -21,7 +20,6 @@ export const app = pages(AppRoute, {
   notFound: { head: notFoundHead, view: NotFound },
   i18n: messages,
   site: SITE,
-  error: FailedPage,
   visibility: VISIBILITY,
   csp: CSP,
   transitionTypes,

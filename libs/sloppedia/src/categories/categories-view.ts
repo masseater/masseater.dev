@@ -1,4 +1,4 @@
-import { Grid, Heading, Page } from "@masseater.dev/plover/ui";
+import { Grid, Heading, Main } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 
@@ -17,7 +17,7 @@ export const CategoriesView = <Msg>({
     categoriesOf(articles),
     Arr.map((category) => CategorySection({ html, config, category })),
   );
-  return Page(html.main, { width: "xl", padding: "md" }).children(
+  return Main(html, { width: "xl", padding: "md" }).children(
     Heading(html, { level: 1 }).children(messages.text("categories")),
     Grid(html.div, { min: "md", gap: "lg" }).children(sections),
   );

@@ -10,6 +10,7 @@ import {
   SceneLoading,
   Stack,
   Text,
+  MainRegion,
 } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Effect, pipe, Schema } from "effect";
@@ -61,7 +62,7 @@ const Destinations = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "nav"> => {
 };
 
 const homeView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> =>
-  Scene(html.main).children(
+  Scene(MainRegion(html)).children(
     SceneHost(html.div).onMount(StartBase()),
     SceneLoading(html.div).children(messages.text("loading")),
     Destinations(html),

@@ -1,3 +1,4 @@
+import { MainRegion } from "@masseater.dev/plover/ui";
 import { Option, Schema } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -16,7 +17,7 @@ export const SongPage = Html.component({
   update: (step) => step.model,
   view: (html) =>
     Option.match(songOf(html.props.slug), {
-      onNone: () => html.main,
+      onNone: () => MainRegion(html),
       onSome: ({ slug, title }) => SongView({ html, slug, title }),
     }),
 });

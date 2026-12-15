@@ -1,5 +1,13 @@
 import { verbatim } from "@masseater.dev/plover";
-import { Cluster, Fullscreen, Heading, Link, Overlay, Text } from "@masseater.dev/plover/ui";
+import {
+  Cluster,
+  Fullscreen,
+  Heading,
+  Link,
+  Overlay,
+  Text,
+  MainRegion,
+} from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Option } from "effect";
 import type { View } from "effect/ui";
@@ -53,5 +61,9 @@ export const MosaicScreen = <Msg>({
   body: View.Children<Msg, never>;
 }>): HtmlElement<Msg, "main"> => {
   const heading = Heading(html, { level: 1, hidden: true }).children(verbatim(mosaicTitle(slug)));
-  return Fullscreen(html.main).children(heading, ...body, MosaicCredit({ html, slug, seed }));
+  return Fullscreen(MainRegion(html)).children(
+    heading,
+    ...body,
+    MosaicCredit({ html, slug, seed }),
+  );
 };

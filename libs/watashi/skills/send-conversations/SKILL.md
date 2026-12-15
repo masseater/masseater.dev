@@ -29,6 +29,22 @@ When h56m cannot load or a finding survives masking, the CLI refuses to send, so
 2. Set `WATASHI_SEND_CONVERSATIONS=1`. The hook sends nothing without it.
 3. Sign in once with `npx @r_masseater/watashi login`. A machine with a browser does this. watashi sits behind Cloudflare Access, and the login is its Managed OAuth.
 
+## Send every session of a repository
+
+To have everyone who opens a repository send their sessions without installing anything by hand, put the marketplace, the plugin and the opt-in in the repository's `.claude/settings.json`:
+
+```json
+{
+  "env": { "WATASHI_SEND_CONVERSATIONS": "1" },
+  "extraKnownMarketplaces": {
+    "masseater-dev": { "source": { "source": "github", "repo": "masseater/masseater.dev" } }
+  },
+  "enabledPlugins": { "watashi@masseater-dev": true }
+}
+```
+
+Each person still signs in once with `login` on a machine with a browser; cloud sessions use the service token below.
+
 ## Cloud sessions
 
 A cloud session has no browser, so it cannot run `login`. Without `MCP_ACCESS_CLIENT_ID`, `MCP_ACCESS_CLIENT_SECRET` and a login, the CLI reads the agent service token from the `masseater-dev-agent-credentials` R2 bucket through the Cloudflare API with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, which the owner's cloud environment already has. It sends the token as `CF-Access-Client-Id` and `CF-Access-Client-Secret` instead of the login.

@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": ["Bash(vp run:*)"]
+  },
+  "env": {
+    "WATASHI_SEND_CONVERSATIONS": "1",
+    "MCP_ACCESS_CLIENT_ID": "example.access",
+    "MCP_ACCESS_CLIENT_SECRET": "example-secret"
+  },
+  "extraKnownMarketplaces": {
+    "masseater-dev": {
+      "source": { "source": "github", "repo": "masseater/masseater.dev" }
+    }
+  },
+  "enabledPlugins": {
+    "watashi@masseater-dev": true
+  }
+}

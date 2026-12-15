@@ -1,7 +1,7 @@
-import { shown, shownList } from "@masseater.dev/plover";
+import { settled, settledList } from "@masseater.dev/plover";
 import { ArticleView, CategoriesView, MainView, headingsOf } from "@masseater.dev/sloppedia";
 import type { Article } from "@masseater.dev/sloppedia";
-import { Array as Arr, Function as Fn, Layer, Option, Schema, pipe } from "effect";
+import { Array as Arr, Layer, Option, Schema, pipe } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import type { View } from "effect/ui";
 import { Component } from "effect/ui";
@@ -22,10 +22,7 @@ import { NotFoundView } from "./not-found-view.ts";
 /** @hime5 sloppedia.wiki-page.articles-result */
 type Articles = AsyncResult.AsyncResult<readonly Article[]>;
 
-const none = (): readonly Article[] => [];
-
-const articlesOf = (articles: Articles): readonly Article[] =>
-  shownList(articles, { loading: none, failed: none, empty: none, ready: Fn.identity });
+const articlesOf = (articles: Articles): readonly Article[] => settledList(articles);
 
 const findArticle = (articles: Articles, slug: string): Option.Option<Article> =>
   articles.pipe(
@@ -96,13 +93,7 @@ const ArticlePageNoDeps = Html.component({
   view: (html): View.Content<never> =>
     pipe(
       findArticle(html.queries.articles, html.props.slug),
-      Option.filter(() =>
-        shown(html.queries.loaded, {
-          loading: Fn.constFalse,
-          failed: Fn.constFalse,
-          ready: Fn.constTrue,
-        }),
-      ),
+      Option.filter(() => html.queries.loaded.pipe(settled, Option.isSome)),
       Option.match({
         onNone: (): View.Content<never> => NotFoundView({ html }),
         onSome: (article) => articleView(html, article),

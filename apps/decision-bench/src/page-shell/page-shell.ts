@@ -1,6 +1,6 @@
 import { formatDateTime, verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
-import { Cluster, Icon, Page, Stack, Text } from "@masseater.dev/plover/ui";
+import { Cluster, Icon, Stack, Text, Main } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { DateTime, Option, pipe } from "effect";
 import type { View } from "effect/ui";
@@ -33,7 +33,7 @@ export const PageShell = <Msg>({
   children: View.Children<Msg, never>;
 }>): HtmlElement<Msg, "main"> => {
   const updated = updatedAt(summary.generatedAt);
-  return Page(html.main, { width: "md", gap: "xl", padding: "lg" }).children(
+  return Main(html, { width: "md", gap: "xl", padding: "lg" }).children(
     Stack(html.header, { gap: "sm" }).children(TaskNav({ html, route: controls.route }), ...header),
     ModelFilter({ html, controls: controls.filter }),
     ...children,

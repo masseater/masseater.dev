@@ -43,10 +43,12 @@ import type {
   ReadTimelineLive as server13,
   ReadRecordsLive as server14,
 } from "#/watashi/records.server.ts";
+import type { RetractMemoLive as server15 } from "#/watashi/retract-memo.server.ts";
+import type { RetractMemo as service18 } from "#/watashi/retract-memo.ts";
 import type {
-  ReadProfileLive as server15,
-  ReadSessionsLive as server16,
-  ReadConversationLive as server17,
+  ReadProfileLive as server16,
+  ReadSessionsLive as server17,
+  ReadConversationLive as server18,
 } from "#/watashi/sessions.server.ts";
 
 import type { app } from "#/app.ts";
@@ -75,7 +77,8 @@ declare module "@masseater.dev/plover/register" {
       | typeof service14
       | typeof service15
       | typeof service16
-      | typeof service17;
+      | typeof service17
+      | typeof service18;
     readonly server:
       | typeof server0
       | typeof server1
@@ -94,7 +97,8 @@ declare module "@masseater.dev/plover/register" {
       | typeof server14
       | typeof server15
       | typeof server16
-      | typeof server17;
+      | typeof server17
+      | typeof server18;
     readonly theme: typeof theme;
   }
 }

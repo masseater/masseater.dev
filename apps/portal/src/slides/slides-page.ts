@@ -1,4 +1,4 @@
-import { verbatim } from "@masseater.dev/plover";
+import { shownList, verbatim } from "@masseater.dev/plover";
 import { Cluster, Link, Stack, Text, Tone } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
@@ -22,7 +22,6 @@ import {
   Chip,
   CardHeader,
   ChipLinks,
-  LoadedList,
   Row,
   RowList,
   SearchField,
@@ -179,23 +178,14 @@ export const SlidesPage = Html.component({
       CardHeader({ html, title: messages.text("slidesPageTitle") }).children(field),
       Option.match(keywordOf(search.keyword), {
         onNone: () =>
-          LoadedList({
-            html,
-            result: html.queries.decks,
-            onEmpty: () =>
-              Text(html.p, { size: "sm", quiet: true }).children(
-                messages.text("slidesPageNoDecks"),
-              ),
-            onSuccess: (decks) =>
-              DeckList({ html, decks, tag: Option.fromUndefinedOr(search.tag) }),
+          shownList(html, html.queries.decks, {
+            empty: messages.text("slidesPageNoDecks"),
+            ready: (decks) => DeckList({ html, decks, tag: Option.fromUndefinedOr(search.tag) }),
           }),
         onSome: () =>
-          LoadedList({
-            html,
-            result: html.queries.hits,
-            onEmpty: () =>
-              Text(html.p, { size: "sm", quiet: true }).children(messages.text("slidesPageNoHits")),
-            onSuccess: (hits) => HitList({ html, hits }),
+          shownList(html, html.queries.hits, {
+            empty: messages.text("slidesPageNoHits"),
+            ready: (hits) => HitList({ html, hits }),
           }),
       }),
     );

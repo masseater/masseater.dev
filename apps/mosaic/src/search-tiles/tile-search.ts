@@ -79,10 +79,13 @@ export const TileSearch = <Msg>({
   onChoose: (tile: number) => Msg;
 }>): HtmlElement<Msg, "div"> =>
   Stack(html.div, { gap: "xs" }).children(
-    Input(html, { props: { value: query }, onUpdate: ({ value }) => onSearch(value) }).attrs({
-      type: "search",
+    Input(html, {
+      label: messages.text("searchPlaceholder"),
+      kind: "search",
+      autocomplete: "off",
+      value: query,
       placeholder: messages.text("searchPlaceholder"),
-      "aria-label": messages.text("searchPlaceholder"),
+      onUpdate: onSearch,
     }),
     resultsOf({ html, tiles, query, onChoose }),
   );

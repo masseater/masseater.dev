@@ -21,7 +21,7 @@ export const messages = defineMessages({
     stage: {
       ja: "モザイクアート。ドラッグで移動、ホイールかピンチで拡大、サムネイルを押すと動画の情報が出ます",
     },
-    failed: { ja: "モザイクを読み込めませんでした" },
+    noCredits: { ja: "クレジットはまだありません" },
     loading: { ja: "読み込み中" },
     credits: { ja: "クレジット" },
     source: { ja: "ソースコード" },

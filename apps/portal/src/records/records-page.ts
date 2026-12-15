@@ -1,9 +1,10 @@
+import { shown } from "@masseater.dev/plover";
 import { Schema } from "effect";
 import { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
 import { AppRoute } from "#/routes/index.ts";
-import { Card, CardHeader, Loaded, SearchField } from "#/ui/index.ts";
+import { Card, CardHeader, SearchField } from "#/ui/index.ts";
 import { LifeList, ReadRecords } from "#/watashi/index.ts";
 
 /** @hime5 portal.records-page.action */
@@ -33,12 +34,9 @@ export const RecordsPage = Html.component({
     });
     return Card(html).children(
       CardHeader({ html, title: messages.text("recordsPageList") }).children(search),
-      Loaded({
-        html,
-        result: html.queries.records,
-        onSuccess: ({ items }) =>
-          LifeList({ html, items, label: messages.text("recordsPageList") }),
-      }),
+      shown(html, html.queries.records, ({ items }) =>
+        LifeList({ html, items, label: messages.text("recordsPageList") }),
+      ),
     );
   },
 });

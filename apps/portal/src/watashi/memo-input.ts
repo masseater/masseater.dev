@@ -12,7 +12,7 @@ const MemoEdit = Schema.Struct({
 });
 
 /** @hime5 portal.watashi.memo-input.memo-retract */
-const MemoRetract = Schema.Struct({
+export const MemoRetract = Schema.Struct({
   project: Schema.String,
   name: Schema.String,
   retract: Schema.Literal(true),
@@ -27,7 +27,7 @@ const MemoRestore = Schema.Struct({
 });
 
 /** @hime5 portal.watashi.memo-input.memo-change */
-export const MemoChange = Schema.Union([MemoEdit, MemoRetract, MemoRestore]);
+export const MemoChange = Schema.Union([MemoEdit, MemoRestore]);
 
 /** @hime5 portal.watashi.memo-input.revision */
 const Revision = Schema.Struct({
@@ -50,5 +50,7 @@ export const Written = Schema.Struct({ written: Schema.Array(Schema.String) });
 export type MemoKeyValue = typeof MemoKey.Type;
 
 export type MemoChangeValue = typeof MemoChange.Type;
+
+export type MemoRetractValue = typeof MemoRetract.Type;
 
 export type RevisionValue = typeof Revision.Type;

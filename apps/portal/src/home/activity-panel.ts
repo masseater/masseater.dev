@@ -1,11 +1,10 @@
-import { settled, together } from "@masseater.dev/plover";
+import { settled, shown, together } from "@masseater.dev/plover";
 import { Option, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
 import { ReadMoney, ReadTransactions } from "#/money/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import { ReadDecks } from "#/slide/index.ts";
-import { Loaded } from "#/ui/index.ts";
 import { ReadMemos, ReadRecords, ReadSessions } from "#/watashi/index.ts";
 
 import { ActivityCard } from "./activity-card.ts";
@@ -41,9 +40,9 @@ export const ActivityPanel = Html.component({
   view: (html) => {
     const kind = Option.fromUndefinedOr(html.props.route.search.kind);
     const { queries } = html;
-    return Loaded({
+    return shown(
       html,
-      result: together({
+      together({
         overview: queries.money,
         month: queries.month,
         records: queries.records,
@@ -51,7 +50,7 @@ export const ActivityPanel = Html.component({
         sessions: queries.sessions,
         decks: queries.decks,
       }),
-      onSuccess: ({ overview, month, records, memos, sessions, decks }) =>
+      ({ overview, month, records, memos, sessions, decks }) =>
         ActivityCard({
           html,
           kind,
@@ -64,6 +63,6 @@ export const ActivityPanel = Html.component({
             decks,
           },
         }),
-    });
+    );
   },
 });

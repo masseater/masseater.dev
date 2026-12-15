@@ -19,12 +19,12 @@ export const KindAndSearch = <Msg>({
   onPick: (change: SearchChangeValue) => Msg;
 }>): HtmlElement<Msg, "div"> => {
   const field = Input(html, {
-    props: { value: search.query },
-    onUpdate: ({ value }) => onPick({ query: value }),
-  }).attrs({
-    type: "search",
+    label: messages.text("search"),
+    kind: "search",
+    autocomplete: "off",
+    value: search.query,
     placeholder: messages.text("search"),
-    "aria-label": messages.text("search"),
+    onUpdate: (query) => onPick({ query }),
   });
   return Cluster(html.div, { gap: "md" }).children(
     ChoiceGroup({
