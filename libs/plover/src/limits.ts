@@ -1,12 +1,18 @@
 import { Duration, Option, pipe } from "effect";
 
-/** @stability experimental */
+/**
+ * @hime5 plover.limits.rate-limit
+ * @stability experimental
+ */
 export interface RateLimit {
   readonly requests: number;
   readonly window: Duration.Input;
 }
 
-/** @stability experimental */
+/**
+ * @hime5 plover.limits.limits
+ * @stability experimental
+ */
 export interface Limits {
   readonly timeout?: Duration.Input | undefined;
   readonly rateLimit?: RateLimit | undefined;

@@ -156,6 +156,12 @@ export class AddTodo extends Command.Service<AddTodo>()({
 
 Fail with it in the implementation as with any Effect failure. Anything the implementation throws or dies with that is not in the declared error is logged on the Worker, and the browser only receives `Internal server error`. Do not put secrets or stack traces in a typed error, because it crosses the network.
 
+A command that saves an edit made on an older copy fails with `expectVersion(expected, current)`, a `VersionConflict` that the Worker answers with 409 and the browser receives as the typed error. Declare it in `error` next to the others.
+
+## Mark personal and secret fields
+
+Give a field that holds personal data `PiiString` and one that holds a credential `SecretString`, or wrap another schema in `classified("pii")` or `classified("secret")`. A pii field reaches the browser but reads `[REDACTED]` in the problem the Worker answers and wherever `redactBySchema(schema)` is applied before logging. A declaration whose `success`, `error` or `page` holds a secret field throws when its module loads, so keep secrets in the server code that uses them.
+
 ## Pick the call shape
 
 The shape follows the declaration. You do not choose it anywhere else.

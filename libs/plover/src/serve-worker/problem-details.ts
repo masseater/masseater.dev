@@ -3,6 +3,8 @@ import type { Cause } from "effect";
 import { HttpServerResponse } from "effect/http";
 
 import { AccessDenied } from "#/access.ts";
+import { VersionConflict } from "#/conflict.ts";
+import { redactEncoded } from "#/data-class.ts";
 
 import { INTERNAL, refusalOf } from "./defects.ts";
 import type { Refusal } from "./defects.ts";
@@ -48,7 +50,6 @@ export const ProblemFields = {
 export const ProblemDetails = Schema.Struct(ProblemFields);
 
 /**
- * @hime5 plover.problem-details.problem
  * @internal
  */
 export type Problem = typeof ProblemDetails.Type;
@@ -166,3 +167,51 @@ export const causeAnswer =
         onSome: (refusal) => refusalAnswer(url, refusal),
       }),
     );
+
+/** @hime5 plover.problem-details.rejected */
+const REJECTED = 422;
+
+/** @hime5 plover.problem-details.conflict */
+const CONFLICT = 409;
+
+/** @hime5 plover.problem-details.rejections */
+const REJECTIONS = {
+  "409": "The data changed since it was read",
+  "422": "The service refused the arguments",
+} as const;
+
+/** @hime5 plover.problem-details.rejected-json */
+const RejectedJson = Schema.fromJsonString(
+  Schema.Struct({ ...ProblemFields, failure: Schema.Unknown }),
+);
+
+const rejectedStatus = (error: unknown): typeof REJECTED | typeof CONFLICT => {
+  if (Schema.is(VersionConflict)(error)) {
+    return CONFLICT;
+  }
+  return REJECTED;
+};
+
+/** @internal */
+export const rejectionAnswer =
+  <Failure>(schema: Schema.Codec<Failure, unknown>, url: string) =>
+  (error: Failure): Effect.Effect<HttpServerResponse.HttpServerResponse> => {
+    const status = rejectedStatus(error);
+    const failure = Schema.encodeEffect(Schema.toCodecJson(schema))(error).pipe(
+      Effect.map(redactEncoded(schema)),
+    );
+    const problem = problemOf(status, url, Option.some(REJECTIONS[status]));
+    return Effect.all([problem, failure], { concurrency: 1 }).pipe(
+      Effect.flatMap(([found, encoded]) =>
+        Schema.encodeEffect(RejectedJson)({ ...found, failure: encoded }),
+      ),
+      Effect.orDie,
+      Effect.map((text) =>
+        HttpServerResponse.text(text, {
+          status,
+          contentType: PROBLEM_TYPE,
+          headers: { "cache-control": "no-store" },
+        }),
+      ),
+    );
+  };

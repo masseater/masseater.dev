@@ -33,6 +33,7 @@ export class ListTodos extends Query.Service<ListTodos>()({ access: Access.owner
 5. Give a command that runs longer than 10 seconds `limits: { timeout }`, and one whose arguments exceed 256 KiB `limits: { maxBodyBytes }`.
 6. Replace any `innerHTML`, `insertAdjacentHTML` or `javascript:` address in browser code with parts of `@masseater.dev/plover/ui`; pages now forbid them through Trusted Types and the build fails on them.
 7. Expect people signed in with plover's login to sign in once more: the session cookies are now `__Host-plover.*`.
+8. Move each `SecretString` out of a declaration's `success`, `error` and `page`; such a module now throws when it loads.
 
 Find the old forms with `grep -rn 'from "effect/ui"' src` and by running the type check, which names each declaration without `access`.
 

@@ -125,7 +125,7 @@ const repository = await repositoryConfig({
       { files: ["**/*.wgsl"], text: "dispatch: 512" },
       { files: ["**/*.wgsl"], text: "dispatch: 2048" },
       {
-        files: ["apps/*/drizzle/**/*.sql", "apps/*/migrations/**/*.sql"],
+        files: ["apps/*/drizzle/**/*.sql", "{apps,libs}/*/migrations/**/*.sql"],
         text: "> statement-breakpoint",
       },
     ],

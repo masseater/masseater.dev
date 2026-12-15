@@ -1,5 +1,6 @@
-import { Context, Effect, Option, Predicate, Schema } from "effect";
+import { Array as Arr, Context, Effect, Option, Predicate, Schema } from "effect";
 
+import { holdsSecret } from "./data-class.ts";
 import type { Limits } from "./limits.ts";
 
 /**
@@ -32,7 +33,10 @@ const taggedError = Schema.TaggedError;
  */
 export type Verdict = "allowed" | "unauthenticated" | "forbidden";
 
-/** @stability experimental */
+/**
+ * @hime5 plover.access.access-policy
+ * @stability experimental
+ */
 export interface AccessPolicy {
   readonly name: "public" | "authenticated" | "owner" | "policy";
   readonly verdict: (principal: Principal, args: unknown) => Verdict;
@@ -84,7 +88,6 @@ const policy = <Args>(
 export const Access = { public: publicAccess, authenticated, owner, policy } as const;
 
 /**
- * @hime5 plover.access.access-denied
  * @internal
  */
 export class AccessDenied extends taggedError<AccessDenied, { readonly brand: unique symbol }>()(
@@ -135,26 +138,49 @@ export const authorized: Effect.Effect<SignedIn> = AuthorizedPrincipal.pipe(
 /** @hime5 plover.access.guards */
 const guards = new WeakMap<object, Guarded>();
 
-/** @internal */
+/**
+ * @hime5 plover.access.guarded
+ * @internal
+ */
 export interface Guarded {
   readonly access: AccessPolicy;
   readonly limits?: Limits | undefined;
   readonly maxItems?: number | undefined;
 }
 
-/** @internal */
-export const rememberGuard = <Made>(made: Made, guard: Guarded): Made => {
+const rememberGuard = <Made>(made: Made, guard: Guarded): Made => {
   if (Predicate.isObject(made) || Predicate.isFunction(made)) {
     guards.set(made, guard);
   }
   return made;
 };
 
+/** @hime5 plover.access.shared-schemas */
+const SHARED_SCHEMAS = ["success", "error", "page"] as const;
+
+/** @internal */
+export type Shared = Partial<Readonly<Record<(typeof SHARED_SCHEMAS)[number], unknown>>>;
+
+const sharedSecret = (options: Shared): Option.Option<string> =>
+  Arr.findFirst(SHARED_SCHEMAS, (name) => {
+    const schema = options[name];
+    return Schema.isSchema(schema) && holdsSecret(schema);
+  });
+
 /** @internal */
 export const guarded =
-  <Options>(made: (key: unknown, options: Options) => unknown) =>
-  (key: unknown, options: Options & Guarded): unknown =>
-    rememberGuard(made(key, options), options);
+  <Options extends Shared>(made: (key: unknown, options: Options) => unknown) =>
+  (key: unknown, options: Options & Guarded): unknown => {
+    const service = made(key, options);
+    return Option.match(sharedSecret(options), {
+      onNone: () => rememberGuard(service, options),
+      onSome: (name) => {
+        throw new TypeError(
+          `${String(key)} sends a secret field in its ${name} to the browser. Keep secret values on the server and send only what the page shows.`,
+        );
+      },
+    });
+  };
 
 /** @internal */
 export const guardOf = (service: unknown): Option.Option<Guarded> => {

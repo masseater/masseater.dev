@@ -13,13 +13,13 @@ export { inputRefused } from "./body-limit.ts";
 export { idempotent } from "./idempotency.ts";
 export { sameOriginOnly } from "./same-origin.ts";
 
-/** @hime5 plover.rest-input.request */
-type Request = HttpServerRequest.HttpServerRequest;
-
 /** @hime5 plover.rest-input.no-args */
 const NO_ARGS = "{}";
 
-const paramOf = (request: Request, name: string): Option.Option<string> =>
+const paramOf = (
+  request: HttpServerRequest.HttpServerRequest,
+  name: string,
+): Option.Option<string> =>
   pipe(
     HttpServerRequest.toURL(request),
     Option.flatMap((url) => Option.fromNullishOr(url.searchParams.get(name))),
@@ -34,7 +34,7 @@ const nonEmpty = (text: string): string => {
 
 const argsText = <Value, Failure>(
   endpoint: Endpoint<Value, Failure>,
-  request: Request,
+  request: HttpServerRequest.HttpServerRequest,
 ): Effect.Effect<string, BadArgs | LimitExceeded> => {
   if (methodOf(endpoint.service) === "GET") {
     return paramOf(request, "args").pipe(
@@ -46,7 +46,7 @@ const argsText = <Value, Failure>(
 };
 
 const decodedCursor =
-  (request: Request) =>
+  (request: HttpServerRequest.HttpServerRequest) =>
   (schema: Schema.Codec<unknown, unknown>): Effect.Effect<Option.Option<unknown>, BadArgs> =>
     Option.match(paramOf(request, "cursor"), {
       onNone: () => Effect.succeedNone,
@@ -55,7 +55,7 @@ const decodedCursor =
 
 const cursorText = <Value, Failure>(
   endpoint: Endpoint<Value, Failure>,
-  request: Request,
+  request: HttpServerRequest.HttpServerRequest,
 ): Effect.Effect<Option.Option<unknown>, BadArgs> =>
   endpoint.service.pipe(
     cursorOf,
@@ -68,7 +68,7 @@ const cursorText = <Value, Failure>(
 /** @internal */
 export const inputOf = <Value, Failure>(
   endpoint: Endpoint<Value, Failure>,
-  request: Request,
+  request: HttpServerRequest.HttpServerRequest,
 ): Effect.Effect<Input, BadArgs | LimitExceeded> => {
   const args = argsText(endpoint, request).pipe(Effect.flatMap(decoded(endpoint.service.args)));
   return Effect.all({ args, cursor: cursorText(endpoint, request) }, { concurrency: 1 });

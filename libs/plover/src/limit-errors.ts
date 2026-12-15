@@ -6,7 +6,6 @@ const taggedError = Schema.TaggedError;
 const LimitKinds = Schema.Literals(["rate", "time", "items", "body"]);
 
 /**
- * @hime5 plover.limit-errors.limit-exceeded-error
  * @internal
  */
 export class LimitExceeded extends taggedError<LimitExceeded, { readonly brand: unique symbol }>()(

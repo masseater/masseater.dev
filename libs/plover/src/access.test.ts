@@ -1,9 +1,11 @@
 import { Array as Arr, Schema, pipe } from "effect";
 import { expect, expectTypeOf, test } from "vite-plus/test";
 
-import { Access, Principals } from "./access.ts";
+import { Access, Principals, guarded } from "./access.ts";
 import { Command } from "./command.ts";
+import { SecretString } from "./data-class.ts";
 import { Query } from "./query.ts";
+import type { ItemsBound } from "./query.ts";
 
 /** @hime5 plover.access.test.unkeyed */
 interface Unkeyed {
@@ -73,4 +75,17 @@ test("each policy admits, asks to sign in, or refuses", () => {
     { public: "allowed", authenticated: "allowed", owner: "forbidden", ownNotes: "forbidden" },
     { public: "allowed", authenticated: "allowed", owner: "allowed", ownNotes: "allowed" },
   ]);
+});
+
+test("a list query must bound its items, and a declaration that sends a secret to the browser fails", () => {
+  const declared = guarded(() => ({}));
+
+  expectTypeOf<ItemsBound<Schema.$Array<typeof Schema.String>>>().toEqualTypeOf<{
+    readonly maxItems: number;
+  }>();
+  expectTypeOf<ItemsBound<typeof Schema.String>>().toEqualTypeOf<{ readonly maxItems?: never }>();
+
+  expect(() =>
+    declared("Leaky", { access: Access.owner, success: Schema.Struct({ token: SecretString }) }),
+  ).toThrow("sends a secret field in its success to the browser");
 });

@@ -2,7 +2,7 @@ import type { Duration, Option, Schema } from "effect";
 import type { Reactivity } from "effect/reactivity";
 import { Query as EffectQuery } from "effect/ui";
 
-import { guarded, rememberGuard } from "./access.ts";
+import { guarded } from "./access.ts";
 import type { AccessPolicy, Guarded } from "./access.ts";
 import { keyed } from "./keyed.ts";
 import type { NoArgs } from "./keyed.ts";
@@ -10,7 +10,6 @@ import type { Limits } from "./limits.ts";
 import { rememberCursor } from "./remote.ts";
 
 /**
- * @hime5 plover.query.items-bound
  * @internal
  */
 export type ItemsBound<Success extends EffectQuery.Service.NoServices> =
@@ -101,8 +100,9 @@ function InfiniteService<Self>(): <
 >;
 function InfiniteService<Self>(): (...given: readonly never[]) => unknown {
   const made = keyed("Query.InfiniteService", EffectQuery.InfiniteService<Self>());
-  return (key: unknown, options: OptionsOf<typeof made>): unknown =>
-    rememberGuard(rememberCursor(made(key, options), options.cursor), options);
+  return guarded((key: unknown, options: OptionsOf<typeof made>): unknown =>
+    rememberCursor(made(key, options), options.cursor),
+  );
 }
 
 function StreamService<Self>(): <

@@ -21,8 +21,14 @@ const JSON_TYPE = "application/json";
 /** @hime5 plover.rest-remote.empty */
 const EMPTY = 204;
 
+/** @hime5 plover.rest-remote.conflict */
+const CONFLICT = 409;
+
+/** @hime5 plover.rest-remote.unprocessable */
+const UNPROCESSABLE = 422;
+
 /** @hime5 plover.rest-remote.rejected */
-const REJECTED = 422;
+const REJECTED: ReadonlySet<number> = new Set([CONFLICT, UNPROCESSABLE]);
 
 /** @hime5 plover.rest-remote.success */
 const SUCCESS = 200;
@@ -139,7 +145,7 @@ const answered =
     if (answer.status === EMPTY) {
       return Effect.void;
     }
-    if (answer.status === REJECTED) {
+    if (REJECTED.has(answer.status)) {
       return text.pipe(Effect.flatMap(rejected(service)));
     }
     if (!isSuccess(answer.status)) {

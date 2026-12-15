@@ -1,4 +1,4 @@
-import { Array as Arr, Effect, Layer, Option, Schema, pipe } from "effect";
+import { Array as Arr, Effect, Layer, Option, pipe } from "effect";
 import type { Context } from "effect";
 import { Base64Url } from "effect/encoding";
 import { Headers, HttpRouter, HttpServerResponse } from "effect/http";
@@ -12,7 +12,7 @@ import { base, services } from "#/remotes/index.ts";
 
 import { envelopeOf, queriesIn, ran, wantedBy } from "./endpoint.ts";
 import type { AnyEndpoint, Endpoint, Input, Queries, Wanted } from "./endpoint.ts";
-import { PROBLEM_TYPE, ProblemFields, causeAnswer, problemOf } from "./problem-details.ts";
+import { causeAnswer, rejectionAnswer } from "./problem-details.ts";
 import { idempotent, inputOf, inputRefused, sameOriginOnly } from "./rest-input.ts";
 
 /** @hime5 plover.rest-layer.json-type */
@@ -26,12 +26,6 @@ const EMPTY = 204;
 
 /** @hime5 plover.rest-layer.unchanged */
 const UNCHANGED = 304;
-
-/** @hime5 plover.rest-layer.rejected */
-const REJECTED = 422;
-
-/** @hime5 plover.rest-layer.rejection */
-const REJECTION = "The service refused the arguments";
 
 /** @hime5 plover.rest-layer.revalidate */
 const REVALIDATE = "private, no-cache";
@@ -129,13 +123,8 @@ const succeeded =
 
 const failed =
   <Value, Failure>(endpoint: Endpoint<Value, Failure>, request: Request) =>
-  (error: Failure): Effect.Effect<Response> => {
-    const Rejected = Schema.Struct({ ...ProblemFields, failure: endpoint.service.error });
-    return problemOf(REJECTED, request.url, Option.some(REJECTION)).pipe(
-      Effect.flatMap((found) => jsonText(Rejected)({ ...found, failure: error })),
-      Effect.map(textResponse(REJECTED, NEVER, PROBLEM_TYPE)),
-    );
-  };
+  (error: Failure): Effect.Effect<Response> =>
+    rejectionAnswer(endpoint.service.error, request.url)(error);
 
 const replied =
   <Value, Failure>(endpoint: Endpoint<Value, Failure>, request: Request, queries: Queries) =>
