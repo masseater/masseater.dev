@@ -9,7 +9,8 @@
   },
   "dependencies": {
     "@r_masseater/node-repo": "catalog:",
-    "effect": "catalog:stack"
+    "effect": "catalog:stack",
+    "vite": "catalog:"
   },
   "devDependencies": {
     "@r_masseater/workers-otel": "catalog:",
