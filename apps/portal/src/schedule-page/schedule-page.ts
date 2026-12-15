@@ -1,4 +1,4 @@
-import { verbatim } from "@masseater.dev/plover";
+import { shown, verbatim } from "@masseater.dev/plover";
 import {
   Cluster,
   Disclosure,
@@ -29,7 +29,7 @@ import {
   modelLabelOf,
   timesLabelOf,
 } from "#/schedule/index.ts";
-import { Card, CardHeader, Loaded, Row, RowList } from "#/ui/index.ts";
+import { Card, CardHeader, Row, RowList } from "#/ui/index.ts";
 
 const stampOf = (label: string, at: number | null): Option.Option<string> =>
   pipe(
@@ -232,17 +232,14 @@ export const SchedulePage = Html.component({
   init: () => ({}),
   update: (step) => step.model,
   view: (html) =>
-    Loaded({
-      html,
-      result: html.queries.schedule,
-      onSuccess: (found) =>
-        pipe(
-          Option.fromNullOr(found),
-          Option.match({
-            onNone: () =>
-              Text(html.p, { quiet: true }).children(messages.text("schedulePageMissing")),
-            onSome: (schedule) => ScheduleBody({ html, schedule }),
-          }),
-        ),
-    }),
+    shown(html, html.queries.schedule, (found) =>
+      pipe(
+        Option.fromNullOr(found),
+        Option.match({
+          onNone: () =>
+            Text(html.p, { quiet: true }).children(messages.text("schedulePageMissing")),
+          onSome: (schedule) => ScheduleBody({ html, schedule }),
+        }),
+      ),
+    ),
 });

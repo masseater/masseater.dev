@@ -10,6 +10,7 @@ import { ReadWeeks } from "./read-weeks.ts";
 
 /** @stability experimental */
 export class ChangeMemo extends Command.Service<ChangeMemo>()({
+  impact: "reversible",
   args: { change: MemoChange },
   success: Written,
   error: PortalFailed,

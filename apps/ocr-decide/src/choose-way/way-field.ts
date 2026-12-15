@@ -16,8 +16,7 @@ export const WayField = <Msg>({
   way: string;
   onChange: (way: string) => Msg;
 }>): HtmlElement<Msg, "select"> =>
-  NativeSelect(html)
-    .attr("aria-label", messages.text("way"))
+  NativeSelect(html, { label: messages.text("way") })
     .value(way)
     .on("change", ({ value }) => onChange(value))
     .children(

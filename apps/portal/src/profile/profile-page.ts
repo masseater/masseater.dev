@@ -1,9 +1,8 @@
-import { settled } from "@masseater.dev/plover";
+import { settled, shown } from "@masseater.dev/plover";
 import { Option, Schema } from "effect";
 import { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/routes/index.ts";
-import { Loaded } from "#/ui/index.ts";
 import { ReadProfile, markdownOf, sectionsOf } from "#/watashi/index.ts";
 
 import { CopyProfile, WaitBeforeClear } from "./copy-profile.ts";
@@ -51,10 +50,8 @@ export const ProfilePage = Html.component({
   },
   view: (html, model) => {
     const { search } = html.props.route;
-    return Loaded({
-      html,
-      result: html.queries.profile,
-      onSuccess: (profile) => ProfileLayout({ html, profile, search, notice: model.notice }),
-    });
+    return shown(html, html.queries.profile, (profile) =>
+      ProfileLayout({ html, profile, search, notice: model.notice }),
+    );
   },
 });

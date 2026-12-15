@@ -72,9 +72,3 @@ export const MosaicLoading = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =
     Text(html.div, { tone: Tone.primary }).children(status, grid),
   );
 };
-
-/** @stability experimental */
-export const MosaicFailed = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "p"> =>
-  Pulse(Text(Overlay(html.p, { at: "fill" }), { size: "sm", quiet: true }))
-    .attr("role", "alert")
-    .children(messages.text("failed"));

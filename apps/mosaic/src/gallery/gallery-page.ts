@@ -1,5 +1,5 @@
 import { verbatim } from "@masseater.dev/plover";
-import { ButtonLink, List, Page, PageHeader } from "@masseater.dev/plover/ui";
+import { ButtonLink, List, PageHeader, Main } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { CHARACTERS } from "@thumb-mosaic/mosaic";
 import { Array, pipe, Schema } from "effect";
@@ -32,7 +32,7 @@ const characterLinks = <Msg>(html: Html.H<Msg>): readonly HtmlElement<Msg, "li">
 
 const galleryView = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "main"> => {
   const title = messages.text("galleryTitle");
-  return Page(html.main, { width: "sm", gap: "lg", padding: "xl" }).children(
+  return Main(html, { width: "sm", gap: "lg", padding: "xl" }).children(
     PageHeader(html, { title: [title] }),
     List(html.ul, { gap: "sm" }).attrs({ role: "list" }).children(characterLinks(html)),
   );

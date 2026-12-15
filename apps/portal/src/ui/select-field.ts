@@ -1,7 +1,7 @@
 import type { LocalizedText } from "@masseater.dev/plover";
-import { Label, NativeSelect, SelectOption, Stack, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
-import { Array as Arr, pipe } from "effect";
+import { Field, NativeSelect, SelectOption } from "@masseater.dev/plover/ui";
+import { Array as Arr, Option, pipe } from "effect";
+import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
 /**
@@ -28,7 +28,7 @@ export const SelectField = <Msg>({
   label: LocalizedText;
   name: string;
   value: string;
-}>): HtmlElement<Msg, "label"> => {
+}>): View.Content<Msg> => {
   const options = pipe(
     choices,
     Arr.map((choice) =>
@@ -40,10 +40,10 @@ export const SelectField = <Msg>({
   const every = SelectOption(html, { value: EVERY, selected: value === EVERY })
     .key(EVERY)
     .children(all);
-  return Stack(Label(html), { gap: "xs" }).children(
-    Text(html.span, { size: "xs", bold: true }).children(label),
-    NativeSelect(html)
-      .attr("name", name)
-      .children(every, ...options),
-  );
+  return Field(html, {
+    label,
+    description: Option.none(),
+    error: Option.none(),
+    control: (control) => NativeSelect(html, { label: control, name }).children(every, ...options),
+  });
 };

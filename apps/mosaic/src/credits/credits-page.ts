@@ -1,5 +1,5 @@
 import { shownList, verbatim } from "@masseater.dev/plover";
-import { Heading, Link, List, Page, Text } from "@masseater.dev/plover/ui";
+import { Heading, Link, List, Text, Main } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { CHARACTERS } from "@thumb-mosaic/mosaic";
 import { Array, Layer, Option, Schema, pipe } from "effect";
@@ -56,16 +56,14 @@ const CreditsPageNoDeps = Html.component({
   update: (step) => step.model,
   view: (html) => {
     const { params, search } = html.props.route;
-    const list = shownList(html.queries.credits, {
-      loading: () => [],
-      failed: () => [],
-      empty: () => [],
-      ready: (tiles) => [CreditsList({ html, tiles })],
+    const list = shownList(html, html.queries.credits, {
+      empty: messages.text("noCredits"),
+      ready: (tiles) => CreditsList({ html, tiles }),
     });
     const back = Link(html, {
       href: AppRoute.print(AppRoute.Mosaic({ params, search: { seed: search.seed } })),
     });
-    return Text(Page(html.main, { width: "md", gap: "md", padding: "lg" }), {
+    return Text(Main(html, { width: "md", gap: "md", padding: "lg" }), {
       size: "sm",
     }).children(
       back.children(messages.text("backToMosaic")),

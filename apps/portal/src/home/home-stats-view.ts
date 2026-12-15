@@ -1,4 +1,4 @@
-import { formatNumber, together, verbatim } from "@masseater.dev/plover";
+import { formatNumber, shown, together, verbatim } from "@masseater.dev/plover";
 import { Grid } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import { Schema } from "effect";
@@ -9,7 +9,7 @@ import { ReadCredentials } from "#/credential/index.ts";
 import { homeStatsOf } from "#/home/home-stats.ts";
 import type { StatsData } from "#/home/home-stats.ts";
 import { ReadMoney, signedYen, yen } from "#/money/index.ts";
-import { Loaded, Stat } from "#/ui/index.ts";
+import { Stat } from "#/ui/index.ts";
 import { ReadRecords, ReadSessions } from "#/watashi/index.ts";
 
 /** @hime5 portal.home-stats.no-filter */
@@ -71,18 +71,18 @@ export const HomeStats = Html.component({
   init: () => ({}),
   update: (step) => step.model,
   view: (html) =>
-    Loaded({
+    shown(
       html,
-      result: together({
+      together({
         overview: html.queries.money,
         records: html.queries.records,
         sessions: html.queries.sessions,
         credentials: html.queries.credentials,
       }),
-      onSuccess: ({ overview, records, sessions, credentials }) =>
+      ({ overview, records, sessions, credentials }) =>
         StatGrid({
           html,
           data: { overview, records: records.items, sessions: sessions.sessions, credentials },
         }),
-    }),
+    ),
 });
