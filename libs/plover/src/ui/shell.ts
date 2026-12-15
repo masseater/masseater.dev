@@ -153,9 +153,12 @@ const NO_TRANSITION_TYPES = (): readonly string[] => [];
 const CONNECTION = "plover/connection";
 
 const connectionChanges = (): Stream.Stream<boolean> =>
-  Stream.merge(
-    Stream.fromEventListener(globalThis, "online").pipe(Stream.as(true)),
-    Stream.fromEventListener(globalThis, "offline").pipe(Stream.as(false)),
+  Stream.mergeAll(
+    [
+      Stream.fromEventListener(globalThis, "online").pipe(Stream.as(true)),
+      Stream.fromEventListener(globalThis, "offline").pipe(Stream.as(false)),
+    ],
+    { concurrency: "unbounded" },
   ).pipe(Stream.prepend([globalThis.navigator.onLine]));
 
 const connection = <Msg>(toMessage: (online: boolean) => Msg): Subscription.Subscription<Msg> =>
