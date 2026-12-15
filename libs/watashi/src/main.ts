@@ -1,8 +1,12 @@
 #!/usr/bin/env node
-import { runMain } from "@r_masseater/node-repo/node-main";
-import { Command } from "effect/cli";
+import { enableCompileCache, setSourceMapsSupport } from "node:module";
 
-import { watashi } from "./cli.ts";
-import { VERSION } from "./version.ts";
+enableCompileCache();
+setSourceMapsSupport(true, { nodeModules: true });
+
+const { runMain } = await import("@r_masseater/node-repo/node-main");
+const { Command } = await import("effect/cli");
+const { watashi } = await import("./cli.ts");
+const { VERSION } = await import("./version.ts");
 
 watashi.pipe(Command.run({ version: VERSION }), runMain("watashi"));
