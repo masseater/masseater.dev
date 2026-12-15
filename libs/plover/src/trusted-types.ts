@@ -14,6 +14,9 @@ interface Factory {
   readonly createPolicy: (name: string, rules: Rules) => unknown;
 }
 
+/** @hime5 plover.trusted-types.page */
+type Page = Readonly<{ location: Location; trustedTypes?: unknown }>;
+
 const isFactory = (value: unknown): value is Factory =>
   Predicate.hasProperty(value, "createPolicy") && Predicate.isFunction(value.createPolicy);
 
@@ -30,8 +33,8 @@ const ownScript = (url: string): string | null =>
 
 /** @internal */
 export const trustOwnScripts = (): void => {
-  const factory = Reflect.get(globalThis, "trustedTypes");
-  if (isFactory(factory)) {
-    factory.createPolicy(POLICY_NAME, { createScriptURL: ownScript });
+  const page: Page = globalThis;
+  if (isFactory(page.trustedTypes)) {
+    page.trustedTypes.createPolicy(POLICY_NAME, { createScriptURL: ownScript });
   }
 };

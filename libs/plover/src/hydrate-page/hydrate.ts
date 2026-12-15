@@ -4,7 +4,6 @@ import type { Cause, Fiber, Schema } from "effect";
 import { registryLayer } from "#/atom/index.ts";
 import type { App } from "#/model/index.ts";
 import type { UnsupportedService } from "#/remote.ts";
-import { trustOwnScripts } from "#/trusted-types.ts";
 
 import { agentTools } from "./agent-tools.ts";
 import { routerOf } from "./document-router.ts";
@@ -39,7 +38,4 @@ export const hydrate = <Shown extends Readonly<{ _tag: string }>>(
 export const start = <Shown extends Readonly<{ _tag: string }>>(
   definition: App<Shown>,
   options: BrowserOptions,
-): Fiber.Fiber<never, StartFailure> => {
-  trustOwnScripts();
-  return Effect.runFork(hydrate(definition, options));
-};
+): Fiber.Fiber<never, StartFailure> => Effect.runFork(hydrate(definition, options));

@@ -71,9 +71,12 @@ const admittedBy =
 /** @internal */
 export const rateLimited = (key: string, guard: Guarded): Effect.Effect<void> =>
   CurrentClient.pipe(
-    Effect.flatMap((client) =>
-      client === LOCAL_CLIENT ? Effect.void : admittedBy(key, guard)(client),
-    ),
+    Effect.flatMap((client) => {
+      if (client === LOCAL_CLIENT) {
+        return Effect.void;
+      }
+      return admittedBy(key, guard)(client);
+    }),
   );
 
 const isList = (value: unknown): value is readonly unknown[] => Arr.isArray(value);
