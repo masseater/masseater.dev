@@ -195,6 +195,12 @@ catalogs:
     '@bufbuild/protobuf':
       specifier: 2.17.0
       version: 2.17.0
+    '@capsizecss/core':
+      specifier: 4.1.3
+      version: 4.1.3
+    '@capsizecss/metrics':
+      specifier: 4.5.0
+      version: 4.5.0
     '@cfworker/json-schema':
       specifier: 4.1.8
       version: 4.1.8
@@ -2901,6 +2907,12 @@ importers:
       '@better-auth/passkey':
         specifier: 'catalog:'
         version: 1.7.30(@better-auth/core@1.7.30(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(@opentelemetry/api@1.10.0)(better-call@1.4.6(zod@4.6.7))(jose@6.3.1)(kysely@0.29.8)(nanostores@1.5.5))(@better-auth/utils@0.5.2)(@better-fetch/fetch@1.3.3)(better-auth@1.7.30(@opentelemetry/api@1.10.0)(drizzle-kit@1.0.0-rc.5-ab785fc)(drizzle-orm@1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261208.1)(@effect/sql-d1@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)))(@opentelemetry/api@1.10.0)(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2))(better-call@1.4.6(zod@4.6.7))(nanostores@1.5.5)
+      '@capsizecss/core':
+        specifier: 'catalog:'
+        version: 4.1.3
+      '@capsizecss/metrics':
+        specifier: 'catalog:'
+        version: 4.5.0
       '@distilled.cloud/cloudflare':
         specifier: catalog:stack
         version: 1.0.0-rc.23(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))
@@ -3027,6 +3039,9 @@ importers:
       parse5:
         specifier: 'catalog:'
         version: 8.1.1
+      playwright-core:
+        specifier: 'catalog:'
+        version: 1.65.2
       vite:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)'
@@ -4469,6 +4484,12 @@ packages:
 
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
+
+  '@capsizecss/core@4.1.3':
+    resolution: {integrity: sha512-d2sTTBwKuVioYxpwpU4URMp8VkFK+GI1VNGNawQcF8HBMHzCDa1FLcbeXJSzb5AJik7ZGv3aFVCTs7IS9MhvHg==}
+
+  '@capsizecss/metrics@4.5.0':
+    resolution: {integrity: sha512-BD0pz1JksZXEX9RLNtUCYYD72sQIVzOPIjaCAXPSz18lWdtPGmNbj6AVL2Q3n0trOLPOjZ9fnvtuAmSPv7yO1g==}
 
   '@cfworker/json-schema@4.1.8':
     resolution: {integrity: sha512-VwbbNDbsYFimYnp9xSdm37HwWj8EAomlWWdPB37wzxUF6CREMB5jXvJB2+/EwLiOVmbyotefzWekLWCwVhMM8Q==}
@@ -15449,6 +15470,12 @@ snapshots:
     dependencies:
       hashery: 1.5.1
       keyv: 5.6.0
+
+  '@capsizecss/core@4.1.3':
+    dependencies:
+      csstype: 3.2.3
+
+  '@capsizecss/metrics@4.5.0': {}
 
   '@cfworker/json-schema@4.1.8': {}
 

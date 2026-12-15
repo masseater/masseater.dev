@@ -1,7 +1,7 @@
 import { verbatim } from "@masseater.dev/plover";
 import type { LocalizedText } from "@masseater.dev/plover";
 import { Cluster, Grid, Link, Rail, Stack, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import type { HtmlElement, ImagePriority } from "@masseater.dev/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -34,11 +34,25 @@ const caption = <Msg>(
     ),
   );
 
+/** @hime5 med-db.video-list.first */
+const FIRST = 0;
+
+const priorityAt = (index: number): ImagePriority => {
+  if (index === FIRST) {
+    return "high";
+  }
+  return "lazy";
+};
+
 const VideoItem = <Msg>(
   html: Html.H<Msg>,
-  { video, detail }: Readonly<{ video: VideoCard; detail: LocalizedText }>,
+  {
+    video,
+    detail,
+    priority,
+  }: Readonly<{ video: VideoCard; detail: LocalizedText; priority: ImagePriority }>,
 ): HtmlElement<Msg, "li"> => {
-  const thumbnail = VideoThumbnail(html, { src: video.thumbnailUrl, priority: "lazy" });
+  const thumbnail = VideoThumbnail(html, { src: video.thumbnailUrl, priority });
   const link = Link(html, { href: videoHref(video.id), quiet: true }).children(
     Stack(html.span, { gap: "sm" }).children(thumbnail, caption(html, { video, detail })),
   );
@@ -57,7 +71,9 @@ const itemsOf = <Msg, Item extends VideoCard>(
 ): readonly HtmlElement<Msg, "li">[] =>
   pipe(
     videos,
-    Arr.map((video) => VideoItem(html, { video, detail: describe(video) })),
+    Arr.map((video, index) =>
+      VideoItem(html, { video, detail: describe(video), priority: priorityAt(index) }),
+    ),
   );
 
 /** @stability experimental */
