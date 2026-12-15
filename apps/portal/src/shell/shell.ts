@@ -1,4 +1,4 @@
-import { SidebarFrame, SidebarInset, Main } from "@masseater.dev/plover/ui";
+import { Main, SidebarFrame, SidebarInset } from "@masseater.dev/plover/ui";
 import { Mount } from "effect/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -6,6 +6,7 @@ import type { Html } from "effect/ui/html";
 import { DesktopSidebar } from "./desktop-sidebar.ts";
 import { Header } from "./header.ts";
 import { MobileMenu } from "./mobile-menu.ts";
+import { PageTitle } from "./page-title.ts";
 import { ShellMessage } from "./shell-message.ts";
 import type { ShellMessageValue } from "./shell-message.ts";
 import { isOpen } from "./shell-state.ts";
@@ -27,7 +28,10 @@ export const Shell = ({
   state: ShellState;
   page: View.Outlet;
 }>): Html.Element<ShellMessageValue, never, Html.EventsOf<"div">, HTMLDivElement, "div"> => {
-  const main = Main(html, { width: "full", gap: "lg", padding: "lg" }).children(page);
+  const main = Main(html, { width: "full", gap: "lg", padding: "lg" }).children(
+    ...PageTitle(html, state.route),
+    page,
+  );
   return SidebarFrame(html.div, { collapsed: !isOpen(state.sidebar) })
     .onMount(restored)
     .children(
