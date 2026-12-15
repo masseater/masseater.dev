@@ -191,6 +191,7 @@ export type Held<Shown> = { readonly _tag: string } & Shown;
 /** @internal */
 export type ShellMsg<Shown> =
   | { readonly _tag: "Failed" }
+  | { readonly _tag: "ChangedConnection"; readonly online: boolean }
   | { readonly _tag: "ChangedRoute"; readonly route: Held<Shown> };
 
 /** @internal */
@@ -198,7 +199,7 @@ export interface App<Shown extends Readonly<{ _tag: string }> = Readonly<{ _tag:
   readonly root: Component.Component<
     "Plover",
     { readonly route: Held<Shown> },
-    { readonly route: Held<Shown>; readonly failed: boolean },
+    { readonly route: Held<Shown>; readonly failed: boolean; readonly online: boolean },
     ShellMsg<Shown>,
     never,
     AppServices,
