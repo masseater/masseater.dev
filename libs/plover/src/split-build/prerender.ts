@@ -104,6 +104,12 @@ const htmlOf = (site: Site, page: string): Effect.Effect<Option.Option<string>, 
         message: `plover prerenders ${page}, which answers 404. Fix the link or the route.`,
       });
     }
+    if (answer.status !== OK) {
+      const body = yield* answer.text.pipe(Effect.orDie);
+      return yield* BuildError.make({
+        message: `plover prerenders ${page}, which answers ${answer.status.toString()} instead of 200, so the site would ship without it. Fix what the page failed on:\n${body}`,
+      });
+    }
     if (isPage(answer)) {
       const html = yield* answer.text.pipe(Effect.orDie);
       yield* Effect.annotateCurrentSpan("plover.prerender.html_bytes", encoder.encode(html).length);
