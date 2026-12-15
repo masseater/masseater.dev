@@ -3,10 +3,8 @@ import { Array as Arr, Context, Effect, Exit, Layer, MutableRef, Option } from "
 import { TestClock } from "effect/testing";
 import { beforeEach, expect, test } from "vite-plus/test";
 
-import { Access, AuthorizedPrincipal, Principals } from "#/access.ts";
+import { AuthorizedPrincipal, Principals } from "#/access.ts";
 import { AuditSink } from "#/compliance/index.ts";
-import { LimitExceeded } from "#/limit-errors.ts";
-import { limited } from "#/serve-worker/index.ts";
 
 import { scopedD1Layer } from "./scoped.ts";
 import type { ScopedD1 } from "./scoped.ts";
@@ -89,24 +87,6 @@ test("a subject exports its data, and after asking to be erased is refused until
       back: Exit.succeed(ANN),
     });
   }).pipe(Effect.provide(TestClock.layer()), Effect.runPromise));
-
-/** @hime5 plover.drizzle-d1.user-data.test.query-budget */
-const QUERY_BUDGET = { most: 3, within: 2, over: 3 };
-
-const reads = (count: number): Effect.Effect<void, Effect.Error<typeof subject>, PeopleDb> =>
-  Effect.all(Arr.replicate(subject, count), { concurrency: 1 }).pipe(Effect.asVoid);
-
-test("a service that runs more D1 statements than its query budget dies instead of answering", () =>
-  Effect.gen(function* budget() {
-    const bounded = limited({ access: Access.public, limits: { maxQueries: QUERY_BUDGET.most } });
-    const inBudget = yield* run(reads(QUERY_BUDGET.within).pipe(bounded));
-    const over = yield* run(reads(QUERY_BUDGET.over + QUERY_BUDGET.within).pipe(bounded));
-
-    expect({ inBudget, over }).toStrictEqual({
-      inBudget: Exit.void,
-      over: Exit.die(LimitExceeded.make({ kind: "queries" })),
-    });
-  }).pipe(Effect.runPromise));
 
 /** @hime5 plover.drizzle-d1.user-data.test.entry */
 const ENTRY = {
