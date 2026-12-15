@@ -2,17 +2,14 @@ import { Array as Arr, Option } from "effect";
 import { defaultTreeAdapter, parse, serializeOuter } from "parse5";
 import type { DefaultTreeAdapterTypes } from "parse5";
 
-/** @hime5 plover.html-ast.element */
-type Element = DefaultTreeAdapterTypes.Element;
-
 /** @hime5 plover.html-ast.parsed-kept */
 const PARSED_KEPT = 64;
 
 /** @hime5 plover.html-ast.parsed */
-const parsed = new Map<string, readonly Element[]>();
+const parsed = new Map<string, readonly DefaultTreeAdapterTypes.Element[]>();
 
-const parsedElements = (html: string): readonly Element[] => {
-  const elements: Element[] = [];
+const parsedElements = (html: string): readonly DefaultTreeAdapterTypes.Element[] => {
+  const elements: DefaultTreeAdapterTypes.Element[] = [];
   const visit = (node: DefaultTreeAdapterTypes.Node): void => {
     if (defaultTreeAdapter.isElementNode(node)) {
       elements.push(node);
@@ -27,7 +24,10 @@ const parsedElements = (html: string): readonly Element[] => {
   return elements;
 };
 
-const kept = (html: string, elements: readonly Element[]): readonly Element[] => {
+const kept = (
+  html: string,
+  elements: readonly DefaultTreeAdapterTypes.Element[],
+): readonly DefaultTreeAdapterTypes.Element[] => {
   parsed.set(html, elements);
   for (const oldest of parsed.keys()) {
     if (parsed.size <= PARSED_KEPT) {
@@ -39,7 +39,7 @@ const kept = (html: string, elements: readonly Element[]): readonly Element[] =>
 };
 
 /** @internal */
-export const elementsOf = (html: string): readonly Element[] =>
+export const elementsOf = (html: string): readonly DefaultTreeAdapterTypes.Element[] =>
   parsed.get(html) ?? kept(html, parsedElements(html));
 
 /** @internal */
