@@ -376,8 +376,8 @@ catalogs:
       specifier: 1100.0.0
       version: 1100.0.0
     '@r_masseater/agent-effect-plugins':
-      specifier: 0.14.0
-      version: 0.14.0
+      specifier: 0.14.1
+      version: 0.14.1
     '@r_masseater/fumx':
       specifier: 0.11.0
       version: 0.11.0
@@ -3289,7 +3289,7 @@ importers:
         version: link:../watashi-protocol
       '@r_masseater/agent-effect-plugins':
         specifier: 'catalog:'
-        version: 0.14.0(31acfb1181169a621d2a8d69bb9afded)
+        version: 0.14.1(31acfb1181169a621d2a8d69bb9afded)
       '@r_masseater/node-repo':
         specifier: 'catalog:'
         version: 0.12.0(31acfb1181169a621d2a8d69bb9afded)
@@ -6856,19 +6856,6 @@ packages:
       proxy-agent:
         optional: true
       yauzl:
-        optional: true
-
-  '@r_masseater/agent-effect-plugins@0.14.0':
-    resolution: {integrity: sha512-XH136EKPSoQp9lsqzdIx2i544pq/o0CK6Qn7YknD/uLgnfxpGtCQswsmz/kJlcl3604U7oAj9WIdI8e9zDgkRQ==}
-    engines: {node: '>=26.13.1'}
-    hasBin: true
-    peerDependencies:
-      '@anthropic-ai/claude-agent-sdk': '>=0.3.332'
-      '@effect/platform-node': ^4.1.0
-      '@effect/sql-sqlite-node': ^4.1.0
-      effect: ^4.1.0
-    peerDependenciesMeta:
-      '@anthropic-ai/claude-agent-sdk':
         optional: true
 
   '@r_masseater/agent-effect-plugins@0.14.1':
@@ -17766,26 +17753,6 @@ snapshots:
       yargs: 18.2.1
     optionalDependencies:
       yauzl: 3.4.0
-
-  '@r_masseater/agent-effect-plugins@0.14.0(31acfb1181169a621d2a8d69bb9afded)':
-    dependencies:
-      '@effect/platform-node': 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(redis@6.2.1(@opentelemetry/api@1.10.0))
-      '@effect/sql-sqlite-node': 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))
-      '@r_masseater/node-repo': 0.12.0(31acfb1181169a621d2a8d69bb9afded)
-      effect: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
-    optionalDependencies:
-      '@anthropic-ai/claude-agent-sdk': 0.3.341(@anthropic-ai/sdk@0.129.0(zod@4.6.7))(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.8)(supports-color@10.2.2)(zod@4.6.7))(zod@4.6.7)
-    transitivePeerDependencies:
-      - '@npmcli/package-json'
-      - '@pnpm/deps.path'
-      - '@pnpm/lockfile.fs'
-      - '@pnpm/workspace.projects-reader'
-      - '@pnpm/workspace.workspace-manifest-reader'
-      - '@pnpm/workspace.workspace-manifest-writer'
-      - quicktype-core
-      - srvx
-      - ts-content-mapper
-      - vite-plus
 
   '@r_masseater/agent-effect-plugins@0.14.1(31acfb1181169a621d2a8d69bb9afded)':
     dependencies:
