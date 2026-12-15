@@ -14,7 +14,6 @@ const stateless = Html.component({
   message: Schema.Never,
 });
 
-/** @hime5 plover.design-system.field.test.input-options */
 type InputOptions = Parameters<typeof Input>[typeof OPTIONS];
 
 /** @hime5 plover.design-system.field.test.options */
