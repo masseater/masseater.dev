@@ -3840,6 +3840,9 @@ importers:
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
+      vite:
+        specifier: 'catalog:'
+        version: '@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)'
     devDependencies:
       '@r_masseater/workers-otel':
         specifier: 'catalog:'

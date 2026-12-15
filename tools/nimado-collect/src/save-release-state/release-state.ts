@@ -84,9 +84,20 @@ const unzstdFile = Effect.fn("state.unzstd")(function* unzstdFile(state: string,
   yield* fileSystem.remove(packed);
 });
 
+const patternsOf = (names: readonly string[]): readonly string[] =>
+  pipe(
+    names,
+    Arr.flatMap((name) => ["--pattern", name]),
+  );
+
 const download = Effect.fn("state.download")(function* download(state: string, repo: string) {
   const assets = yield* assetNames(repo);
-  if (!Arr.isReadonlyArrayNonEmpty(assets)) {
+  const packed = pipe(
+    COMPRESSED,
+    Arr.map((name) => `${name}${ZSTD}`),
+    Arr.filter((name) => Arr.contains(assets, name)),
+  );
+  if (!Arr.isReadonlyArrayNonEmpty(packed)) {
     return;
   }
   yield* run("gh", [
@@ -97,9 +108,8 @@ const download = Effect.fn("state.download")(function* download(state: string, r
     repo,
     "--dir",
     state,
-    "--pattern",
-    `*${ZSTD}`,
     "--clobber",
+    ...patternsOf(packed),
   ]);
   yield* Effect.forEach(COMPRESSED, (name) => unzstdFile(state, name), {
     concurrency: 1,

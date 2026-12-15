@@ -1,5 +1,5 @@
 import { Action } from "@masseater.dev/sts2-protocol";
-import { Schema } from "effect";
+import { Array as Arr, Schema, String as Str, pipe } from "effect";
 
 /** @hime5 sts2-mcp.inputs.max-instances */
 const MAX_INSTANCES = 4;
@@ -47,8 +47,34 @@ const LogLines = Schema.Int.check(
   Schema.isBetween({ minimum: MIN_LOG_LINES, maximum: MAX_LOG_LINES }),
 ).annotate({ description: "How many lines to return from the end. Defaults to 200." });
 
+/** @hime5 sts2-mcp.inputs.letters */
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+
+/** @hime5 sts2-mcp.inputs.digits */
+const DIGITS = "0123456789";
+
+/** @hime5 sts2-mcp.inputs.ref-marks */
+const REF_MARKS = "._/-";
+
+/** @hime5 sts2-mcp.inputs.first-character */
+const FIRST_CHARACTER = 1;
+
+const madeOf =
+  (allowed: string) =>
+  (text: string): boolean =>
+    Str.isNonEmpty(text) &&
+    pipe(
+      Arr.fromIterable(text),
+      Arr.every((character) => Str.includes(character)(allowed)),
+    );
+
+const isModName = (name: string): boolean =>
+  madeOf(LETTERS)(Str.takeLeft(name, FIRST_CHARACTER)) && madeOf(`${LETTERS}${DIGITS}`)(name);
+
 /** @hime5 sts2-mcp.inputs.mod-name */
-const ModName = Schema.String.check(Schema.isPattern(/^[A-Za-z][A-Za-z0-9]*$/u));
+const ModName = Schema.String.check(
+  Schema.makeFilter(isModName, { description: "a letter followed by letters and digits" }),
+);
 
 /** @hime5 sts2-mcp.inputs.mods */
 const Mods = Schema.Array(ModName).annotate({
@@ -57,7 +83,11 @@ const Mods = Schema.Array(ModName).annotate({
 });
 
 /** @hime5 sts2-mcp.inputs.git-ref */
-const GitRef = Schema.String.check(Schema.isPattern(/^[A-Za-z0-9._/-]+$/u)).annotate({
+const GitRef = Schema.String.check(
+  Schema.makeFilter(madeOf(`${LETTERS}${DIGITS}${REF_MARKS}`), {
+    description: "letters, digits, dots, underscores, slashes and hyphens",
+  }),
+).annotate({
   description:
     "The branch or commit to build, pushed to origin first. Defaults to the one already installed, or main on a fresh VM.",
 });

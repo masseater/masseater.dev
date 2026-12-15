@@ -48,11 +48,20 @@ const QUEUED_SUFFIX = " (queued)";
 /** @hime5 work-metrics.spans.name-limit */
 const NAME_LIMIT = 80;
 
-/** @hime5 work-metrics.spans.commit */
-const COMMIT = /@[0-9a-f]{7,40}/gu;
+/** @hime5 work-metrics.spans.ref-mark */
+const REF_MARK = "@";
 
-/** @hime5 work-metrics.spans.spaces */
-const SPACES = /\s+/gu;
+/** @hime5 work-metrics.spans.word-gap */
+const WORD_GAP = " ";
+
+/** @hime5 work-metrics.spans.hex-digits */
+const HEX_DIGITS = "0123456789abcdef";
+
+/** @hime5 work-metrics.spans.short-commit */
+const SHORT_COMMIT = 7;
+
+/** @hime5 work-metrics.spans.full-commit */
+const FULL_COMMIT = 40;
 
 const has =
   (key: string) =>
@@ -80,11 +89,42 @@ const kindOf = (span: TimedSpan): string =>
     Option.getOrElse(() => OTHER),
   );
 
+const isGap = (character: string): boolean => Str.isEmpty(Str.trim(character));
+
+const isCommit = (ref: string): boolean =>
+  Num.between({ minimum: SHORT_COMMIT, maximum: FULL_COMMIT })(ref.length) &&
+  pipe(
+    Arr.fromIterable(ref),
+    Arr.every((character) => Str.includes(character)(HEX_DIGITS)),
+  );
+
+const withoutCommit = (word: string): string =>
+  pipe(
+    Str.lastIndexOf(REF_MARK)(word),
+    Option.map(Num.increment),
+    Option.filter((end) => isCommit(Str.slice(end)(word))),
+    Option.match({ onNone: () => word, onSome: (end) => Str.slice(NOTHING, end)(word) }),
+  );
+
+const wordsOf = (text: string): readonly string[] =>
+  pipe(
+    Arr.fromIterable(text),
+    Arr.map((character) =>
+      Option.getOrElse(
+        Option.liftPredicate(character, (kept) => !isGap(kept)),
+        () => WORD_GAP,
+      ),
+    ),
+    Arr.join(""),
+    Str.split(WORD_GAP),
+    Arr.filter(Str.isNonEmpty),
+  );
+
 const nameOf = (span: TimedSpan): string =>
   pipe(
-    span.name,
-    Str.replaceAll(COMMIT, "@"),
-    Str.replaceAll(SPACES, " "),
+    wordsOf(span.name),
+    Arr.map(withoutCommit),
+    Arr.join(WORD_GAP),
     Str.slice(NOTHING, NAME_LIMIT),
   );
 
