@@ -48,23 +48,20 @@ const QUEUED_SUFFIX = " (queued)";
 /** @hime5 work-metrics.spans.name-limit */
 const NAME_LIMIT = 80;
 
-/** @hime5 work-metrics.spans.ref-separator */
-const REF_SEPARATOR = "@";
+/** @hime5 work-metrics.spans.ref-mark */
+const REF_MARK = "@";
+
+/** @hime5 work-metrics.spans.word-gap */
+const WORD_GAP = " ";
 
 /** @hime5 work-metrics.spans.hex-digits */
 const HEX_DIGITS = "0123456789abcdef";
 
-/** @hime5 work-metrics.spans.short-sha */
-const SHORT_SHA = 7;
+/** @hime5 work-metrics.spans.short-commit */
+const SHORT_COMMIT = 7;
 
-/** @hime5 work-metrics.spans.full-sha */
-const FULL_SHA = 40;
-
-/** @hime5 work-metrics.spans.line-breaks */
-const LINE_BREAKS = ["\r", "\n", "\t"];
-
-/** @hime5 work-metrics.spans.space */
-const SPACE = " ";
+/** @hime5 work-metrics.spans.full-commit */
+const FULL_COMMIT = 40;
 
 const has =
   (key: string) =>
@@ -92,40 +89,44 @@ const kindOf = (span: TimedSpan): string =>
     Option.getOrElse(() => OTHER),
   );
 
+const isGap = (character: string): boolean => Str.isEmpty(Str.trim(character));
+
 const isCommit = (ref: string): boolean =>
-  Num.between({ minimum: SHORT_SHA, maximum: FULL_SHA })(ref.length) &&
+  Num.between({ minimum: SHORT_COMMIT, maximum: FULL_COMMIT })(ref.length) &&
   pipe(
-    Str.split(ref, ""),
-    Arr.every((digit) => Str.includes(digit)(HEX_DIGITS)),
+    Arr.fromIterable(ref),
+    Arr.every((character) => Str.includes(character)(HEX_DIGITS)),
   );
 
 const withoutCommit = (word: string): string =>
   pipe(
-    Str.lastIndexOf(REF_SEPARATOR)(word),
-    Option.filter((at) => isCommit(Str.slice(at + REF_SEPARATOR.length)(word))),
-    Option.match({
-      onNone: () => word,
-      onSome: (at) => Str.slice(NOTHING, at + REF_SEPARATOR.length)(word),
-    }),
+    Str.lastIndexOf(REF_MARK)(word),
+    Option.map(Num.increment),
+    Option.filter((end) => isCommit(Str.slice(end)(word))),
+    Option.match({ onNone: () => word, onSome: (end) => Str.slice(NOTHING, end)(word) }),
   );
 
-const spaced = (char: string): string =>
+const wordsOf = (text: string): readonly string[] =>
   pipe(
-    Option.liftPredicate(char, (candidate) => Arr.contains(LINE_BREAKS, candidate)),
-    Option.match({ onNone: () => char, onSome: () => SPACE }),
-  );
-
-const wordsOf = (name: string): readonly string[] =>
-  pipe(
-    Str.split(name, ""),
-    Arr.map(spaced),
+    Arr.fromIterable(text),
+    Arr.map((character) =>
+      Option.getOrElse(
+        Option.liftPredicate(character, (kept) => !isGap(kept)),
+        () => WORD_GAP,
+      ),
+    ),
     Arr.join(""),
-    Str.split(SPACE),
+    Str.split(WORD_GAP),
     Arr.filter(Str.isNonEmpty),
   );
 
 const nameOf = (span: TimedSpan): string =>
-  pipe(wordsOf(span.name), Arr.map(withoutCommit), Arr.join(SPACE), Str.slice(NOTHING, NAME_LIMIT));
+  pipe(
+    wordsOf(span.name),
+    Arr.map(withoutCommit),
+    Arr.join(WORD_GAP),
+    Str.slice(NOTHING, NAME_LIMIT),
+  );
 
 const secondsOf = (span: TimedSpan): number =>
   Number(BigInt(span.endTimeUnixNano) - BigInt(span.startTimeUnixNano)) / NANOS_PER_SECOND;

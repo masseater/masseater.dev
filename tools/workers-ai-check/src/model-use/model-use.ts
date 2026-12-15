@@ -13,10 +13,7 @@ import { Visitor, parseSync as parseModule } from "vite/rolldown/utils";
 const MODEL_PREFIX = "@cf/";
 
 /** @hime5 workers-ai-check.model-use.model-segments */
-const MODEL_SEGMENTS = 2;
-
-/** @hime5 workers-ai-check.model-use.text-before-model */
-const TEXT_BEFORE_MODEL = 1;
+const MODEL_SEGMENTS = 3;
 
 /** @hime5 workers-ai-check.model-use.catalog-entry */
 export type CatalogEntry = Readonly<{ name: string; retiresOn: Option.Option<string> }>;
@@ -24,8 +21,23 @@ export type CatalogEntry = Readonly<{ name: string; retiresOn: Option.Option<str
 /** @hime5 workers-ai-check.model-use.finding */
 export type Finding = Readonly<{ model: string; problem: "retiring" | "missing"; on: string }>;
 
-const stringsOf = (file: string, source: string): readonly string[] => {
+/** @hime5 workers-ai-check.model-use.source */
+export type Source = Readonly<{ file: string; text: string }>;
+
+const isModel = (segments: readonly string[]): boolean =>
+  segments.length === MODEL_SEGMENTS && pipe(segments, Arr.every(Str.isNonEmpty));
+
+const modelOf = (value: string): Option.Option<string> =>
+  pipe(
+    Str.indexOf(MODEL_PREFIX)(value),
+    Option.map((at) => pipe(Str.slice(at)(value), Str.split("/"), Arr.take(MODEL_SEGMENTS))),
+    Option.filter(isModel),
+    Option.map(Arr.join("/")),
+  );
+
+const stringsOf = ({ file, text }: Source): readonly string[] => {
   const found: string[] = [];
+  const parsed = parseModule(file, text, { lang: "ts", sourceType: "module" });
   new Visitor({
     Literal: ({ value }): void => {
       if (Predicate.isString(value)) {
@@ -33,38 +45,18 @@ const stringsOf = (file: string, source: string): readonly string[] => {
       }
     },
     TemplateElement: ({ value }): void => {
-      found.push(value.raw);
+      found.push(value.cooked ?? value.raw);
     },
-  }).visit(parseModule(file, source, { sourceType: "module" }).program);
+  }).visit(parsed.program);
   return found;
 };
 
-const modelAfterPrefix = (rest: string): Option.Option<string> =>
-  pipe(
-    Str.split(rest, "/"),
-    Arr.take(MODEL_SEGMENTS),
-    Option.liftPredicate(
-      (parts) =>
-        parts.length === MODEL_SEGMENTS && pipe(parts, Arr.every(Predicate.not(Str.isEmpty))),
-    ),
-    Option.map((parts) => `${MODEL_PREFIX}${Arr.join(parts, "/")}`),
-  );
-
-const modelsInString = (text: string): readonly string[] =>
-  pipe(
-    Str.split(text, MODEL_PREFIX),
-    Arr.drop(TEXT_BEFORE_MODEL),
-    Arr.map(modelAfterPrefix),
-    Arr.getSomes,
-  );
-
-export const modelsIn = (
-  sources: readonly Readonly<{ file: string; source: string }>[],
-): readonly string[] =>
+export const modelsIn = (sources: readonly Source[]): readonly string[] =>
   pipe(
     sources,
-    Arr.flatMap(({ file, source }) => stringsOf(file, source)),
-    Arr.flatMap(modelsInString),
+    Arr.flatMap(stringsOf),
+    Arr.map(modelOf),
+    Arr.getSomes,
     Arr.dedupe,
     Arr.sortWith(Fn.identity, Order.String),
   );

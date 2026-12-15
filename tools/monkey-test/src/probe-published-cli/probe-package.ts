@@ -39,6 +39,7 @@ const decodeAccess = Schema.decodeUnknownOption(Schema.fromJsonString(AccessSche
 
 const auditedEnv = (work: Workplace): Readonly<Record<string, string>> => ({
   ...work.env,
+  NODE_COMPILE_CACHE: `${work.directory}/node-compile-cache`,
   NODE_OPTIONS: `--permission-audit --allow-fs-read=* --allow-fs-write=${work.directory} --import=${AUDIT_MODULE}`,
 });
 

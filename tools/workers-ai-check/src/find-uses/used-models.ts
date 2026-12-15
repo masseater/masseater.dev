@@ -1,28 +1,36 @@
-import { Array as Arr, Effect, FileSystem, String as Str } from "effect";
+import { Array as Arr, Effect, FileSystem, Path, String as Str, pipe } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import { modelsIn } from "#/model-use/index.ts";
 
-/** @hime5 workers-ai-check.used-models.ls-files */
-const LS_FILES = [
-  "ls-files",
+/** @hime5 workers-ai-check.used-models.grep */
+const GREP = [
+  "grep",
+  "-I",
+  "-l",
   "-z",
+  "-F",
+  "@cf/",
   "--",
-  ":(top)*.ts",
-  ":(top)*.tsx",
+  ":(top,glob)**/*.ts",
+  ":(top,glob)**/*.tsx",
   ":(top,exclude)*.test.ts",
-  ":(top,exclude)*.test.tsx",
 ];
 
 const modelsInRepository = Effect.fn("workersAi.usedModels")(function* modelsInRepository() {
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-  const fs = yield* FileSystem.FileSystem;
-  const listed = yield* spawner.string(ChildProcess.make("git", LS_FILES));
-  const files = Arr.filter(Str.split(listed, "\0"), Str.isNonEmpty);
+  const fileSystem = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const root = yield* spawner.string(ChildProcess.make("git", ["rev-parse", "--show-toplevel"]));
+  const listed = yield* spawner.string(ChildProcess.make("git", GREP, { cwd: Str.trim(root) }));
+  const files = pipe(Str.split(listed, "\0"), Arr.filter(Str.isNonEmpty));
   const sources = yield* Effect.forEach(
     files,
-    (file) => Effect.map(fs.readFileString(file), (source) => ({ file, source })),
-    { concurrency: 16 },
+    (file) =>
+      fileSystem
+        .readFileString(path.join(Str.trim(root), file))
+        .pipe(Effect.map((text) => ({ file, text }))),
+    { concurrency: 1 },
   );
   return modelsIn(sources);
 });

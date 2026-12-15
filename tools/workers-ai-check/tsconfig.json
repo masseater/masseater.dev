@@ -8,6 +8,7 @@
         "diagnostics": false,
         "allowedUnstableApis": [
           "effect/FileSystem#FileSystem",
+          "effect/Path#Path",
           "effect/PlatformError#PlatformError",
           "effect/http/HttpClient#HttpClient",
           "effect/http/HttpClient#filterStatusOk",
