@@ -12,6 +12,8 @@ import { FetchHttpClient, HttpClient, HttpClientRequest } from "effect/http";
 import type { HttpClientError } from "effect/http";
 import { Query } from "effect/ui";
 
+import { guardOf } from "#/access.ts";
+
 /**
  * @hime5 plover.webmcp.agent-tool
  * @internal
@@ -85,47 +87,51 @@ const requestOf = (
   return HttpClientRequest.post(url).pipe(HttpClientRequest.bodyText(text, "application/json"));
 };
 
+/** @hime5 plover.webmcp.endpoint */
+interface Endpoint {
+  readonly base: string;
+  readonly key: string;
+  readonly query: boolean;
+}
+
 const called =
-  (key: string, query: boolean) =>
+  ({ base, key, query }: Endpoint) =>
   (input: unknown): Effect.Effect<unknown, Failure, HttpClient.HttpClient> =>
     Effect.gen(function* call() {
       const text = yield* Schema.encodeEffect(JsonText)(input ?? {});
-      const { base } = yield* Effect.promise(() => import("#/remotes/index.ts"));
       const client = yield* HttpClient.HttpClient;
       const response = yield* client.execute(requestOf(base, key, { query, text }));
       return yield* response.json;
     });
 
 const executed =
-  (key: string, query: boolean) =>
+  (endpoint: Endpoint) =>
   (input: unknown, { signal }: Readonly<{ signal: AbortSignal }>): Promise<unknown> =>
     Layer.build(FetchHttpClient.layer).pipe(
-      Effect.flatMap((context) => Effect.provideContext(called(key, query)(input), context)),
+      Effect.flatMap((context) => Effect.provideContext(called(endpoint)(input), context)),
       Effect.scoped,
       (effect) => Effect.runPromise(effect, { signal }),
     );
 
 /** @internal */
-export const agentToolOf = (
-  key: string,
-  service: unknown,
-  options: Exposed,
-): Option.Option<AgentTool> => {
-  if (options.access.name !== "public" || options.impact === "destructive") {
-    return Option.none();
-  }
-  const query = isQuery(service);
-  return pipe(
-    argsOf(service),
-    Option.map((args) => ({
-      name: toolNameOf(key),
-      description: wordsOf(key),
-      inputSchema: Schema.toJsonSchemaDocument(args, { onExcessProperty: "error" }).schema,
-      annotations: { readOnlyHint: query, consequentialHint: !query },
-      execute: executed(key, query),
-    })),
-  );
-};
+export const agentToolOf =
+  (base: string) =>
+  (key: string, service: unknown, options: Exposed): Option.Option<AgentTool> => {
+    if (options.access.name !== "public" || options.impact === "destructive") {
+      return Option.none();
+    }
+    const query = isQuery(service);
+    return pipe(
+      argsOf(service),
+      Option.map((args) => ({
+        name: toolNameOf(key),
+        description: wordsOf(key),
+        inputSchema: Schema.toJsonSchemaDocument(args, { onExcessProperty: "error" }).schema,
+        annotations: { readOnlyHint: query, consequentialHint: !query },
+        execute: executed({ base, key, query }),
+      })),
+    );
+  };
 
 const modelContextOf = (): Option.Option<ModelContext> =>
   pipe(
@@ -139,18 +145,41 @@ const modelContextOf = (): Option.Option<ModelContext> =>
     ),
   );
 
-/** @internal */
-export const exposeToAgents = (key: unknown, service: unknown, options: Exposed): void => {
-  if (!Predicate.isString(key)) {
-    return;
-  }
-  const registered = modelContextOf().pipe(
-    Option.zipWith(agentToolOf(key, service, options), (context, found) =>
-      Effect.tryPromise({ try: () => context.registerTool(found), catch: () => REFUSED }),
+const toolsOf = (
+  base: string,
+  services: readonly Readonly<{ key: string }>[],
+): readonly AgentTool[] =>
+  pipe(
+    services,
+    Arr.flatMap((service) =>
+      pipe(
+        guardOf(service),
+        Option.flatMap((options) => agentToolOf(base)(service.key, service, options)),
+        Option.toArray,
+      ),
     ),
   );
-  registered.pipe(Option.map((register) => register.pipe(Effect.ignore, Effect.runFork)));
-};
+
+const registered = (context: ModelContext, tool: AgentTool): Effect.Effect<void> =>
+  Effect.tryPromise({ try: () => context.registerTool(tool), catch: () => REFUSED }).pipe(
+    Effect.ignore,
+  );
+
+/** @internal */
+export const exposeToAgents = (
+  base: string,
+  services: readonly Readonly<{ key: string }>[],
+): Effect.Effect<void> =>
+  modelContextOf().pipe(
+    Option.match({
+      onNone: () => Effect.void,
+      onSome: (context) =>
+        Effect.forEach(toolsOf(base, services), (tool) => registered(context, tool), {
+          concurrency: "unbounded",
+          discard: true,
+        }),
+    }),
+  );
 
 /** @hime5 plover.webmcp.no-tool */
 const NO_TOOL: Readonly<Record<string, string>> = {};

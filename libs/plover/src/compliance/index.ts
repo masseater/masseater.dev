@@ -1,4 +1,4 @@
-export { AuditSink } from "./audit-log.ts";
+export { AuditSink, audited } from "./audit-log.ts";
 export type { AuditEntry } from "./audit-log.ts";
 export {
   Notifier,
@@ -13,4 +13,5 @@ export type {
   SendNotice,
   TransactionalNotice,
 } from "./outbound-notice.ts";
+export { declareDestinations, subprocessorsOf } from "./subprocessors.ts";
 export type { Subprocessors } from "./subprocessors.ts";

@@ -5,7 +5,7 @@ import { Array as Arr, Clock, Duration, Effect, Schema } from "effect";
 import { Hex } from "effect/encoding";
 
 import { AccessDenied } from "#/access.ts";
-import type { AuditEntry } from "#/compliance/audit-log.ts";
+import type { AuditEntry } from "#/compliance/index.ts";
 
 import type { D1Drizzle } from "./drizzle-d1.ts";
 import { ploverAuditLog, ploverDeletionReceipts, ploverErasures } from "./plover.table.ts";

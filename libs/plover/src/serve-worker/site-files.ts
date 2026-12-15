@@ -2,7 +2,7 @@ import type { Layer } from "effect";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 import { HttpRouter, HttpServerResponse } from "effect/http";
 
-import { subprocessorsOf } from "#/compliance/subprocessors.ts";
+import { subprocessorsOf } from "#/compliance/index.ts";
 import { isMultilingual } from "#/i18n/index.ts";
 import { apps, version } from "#/implementations/index.ts";
 import type { AnyApp, Public } from "#/model/index.ts";

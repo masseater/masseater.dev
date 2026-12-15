@@ -4,9 +4,9 @@ import { TestClock } from "effect/testing";
 import { beforeEach, expect, test } from "vite-plus/test";
 
 import { Access, AuthorizedPrincipal, Principals } from "#/access.ts";
-import { AuditSink } from "#/compliance/audit-log.ts";
+import { AuditSink } from "#/compliance/index.ts";
 import { LimitExceeded } from "#/limit-errors.ts";
-import { limited } from "#/serve-worker/limited.ts";
+import { limited } from "#/serve-worker/index.ts";
 
 import { scopedD1Layer } from "./scoped.ts";
 import type { ScopedD1 } from "./scoped.ts";

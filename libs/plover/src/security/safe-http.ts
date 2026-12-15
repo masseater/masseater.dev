@@ -14,7 +14,7 @@ import {
 import { FetchHttpClient, HttpClient, HttpClientError } from "effect/http";
 import type { HttpClientRequest, HttpClientResponse } from "effect/http";
 
-import { declareDestinations } from "#/compliance/subprocessors.ts";
+import { declareDestinations } from "#/compliance/index.ts";
 
 /**
  * @hime5 plover.safe-http.safe-http-options

@@ -3,7 +3,7 @@ import { Array as Arr, Effect, Layer, Option, Stream, pipe } from "effect";
 import { AccessDenied, AuthorizedPrincipal, CurrentPrincipal, guardOf } from "#/access.ts";
 import type { AccessPolicy, Guarded, Principal } from "#/access.ts";
 import { registryLayer } from "#/atom/index.ts";
-import { AuditSink, audited } from "#/compliance/audit-log.ts";
+import { AuditSink, audited } from "#/compliance/index.ts";
 import { implementations } from "#/implementations/index.ts";
 import type { Remote, ServerLayer } from "#/model/index.ts";
 import { methodOf } from "#/remote.ts";

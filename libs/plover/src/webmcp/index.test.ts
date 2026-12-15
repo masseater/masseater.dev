@@ -8,7 +8,7 @@ import { agentToolOf, formToolAttributes } from "./index.ts";
 
 test("a public query becomes a read-only agent tool whose input schema comes from its args", () => {
   const tool = Option.getOrThrow(
-    agentToolOf("notes/ListNotes", Catalog, { access: Access.public }),
+    agentToolOf("/")("notes/ListNotes", Catalog, { access: Access.public }),
   );
 
   expect({ ...tool, execute: typeof tool.execute }).toStrictEqual({
@@ -26,15 +26,17 @@ test("a public query becomes a read-only agent tool whose input schema comes fro
 });
 
 test("a public command is consequential, and a guarded or destructive service is not exposed", () => {
-  const add = agentToolOf(Add.key, Add, { access: Access.public, impact: "reversible" });
+  const add = agentToolOf("/")(Add.key, Add, { access: Access.public, impact: "reversible" });
 
   expect(add.pipe(Option.map(({ annotations }) => annotations))).toStrictEqual(
     Option.some({ readOnlyHint: false, consequentialHint: true }),
   );
-  expect(agentToolOf(Catalog.key, Catalog, { access: Access.owner })).toStrictEqual(Option.none());
-  expect(agentToolOf(Add.key, Add, { access: Access.public, impact: "destructive" })).toStrictEqual(
+  expect(agentToolOf("/")(Catalog.key, Catalog, { access: Access.owner })).toStrictEqual(
     Option.none(),
   );
+  expect(
+    agentToolOf("/")(Add.key, Add, { access: Access.public, impact: "destructive" }),
+  ).toStrictEqual(Option.none());
 });
 
 test("a form for a public command names its tool for browser agents", () => {

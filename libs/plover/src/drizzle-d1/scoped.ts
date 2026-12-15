@@ -5,7 +5,7 @@ import type { EffectDrizzleSQLiteD1Config } from "drizzle-orm/effect-d1";
 import { Effect, Layer } from "effect";
 import type { Context } from "effect";
 
-import { AuditSink } from "#/compliance/audit-log.ts";
+import { AuditSink } from "#/compliance/index.ts";
 
 import { d1LayerOf } from "./drizzle-d1.ts";
 import type { D1Drizzle } from "./drizzle-d1.ts";

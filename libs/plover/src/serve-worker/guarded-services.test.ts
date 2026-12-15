@@ -3,8 +3,8 @@ import { HttpRouter } from "effect/http";
 import { expect, test } from "vite-plus/test";
 
 import { Access, guarded } from "#/access.ts";
-import { AuditSink } from "#/compliance/audit-log.ts";
-import type { AuditEntry } from "#/compliance/audit-log.ts";
+import { AuditSink } from "#/compliance/index.ts";
+import type { AuditEntry } from "#/compliance/index.ts";
 import { Add, Catalog, Greeter, Probe, implementations } from "#/doubles/index.ts";
 
 import { servedLayer } from "./guarded-services.ts";
