@@ -26,7 +26,7 @@ jobs:
         with:
           persist-credentials: false
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@ccc2b1b226c41ae5852cf3b6687090247f31774c
+        uses: masseater/ecosystems/.github/shared-actions/setup@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
         with:
           cache: "true"
           toolchain: none
@@ -63,11 +63,11 @@ jobs:
         with:
           persist-credentials: false
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@ccc2b1b226c41ae5852cf3b6687090247f31774c
+        uses: masseater/ecosystems/.github/shared-actions/setup@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
         with:
           cache: "true"
           toolchain: tools
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@ccc2b1b226c41ae5852cf3b6687090247f31774c
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
         with:
           only: ""
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -103,7 +103,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       - if: matrix.package.deploy && steps.daily.outputs.deploy != 'false'
-        uses: masseater/ecosystems/.github/shared-actions/credentials@ccc2b1b226c41ae5852cf3b6687090247f31774c
+        uses: masseater/ecosystems/.github/shared-actions/credentials@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
         with:
           only: ""
       - if: matrix.package.deploy && steps.daily.outputs.deploy != 'false'
@@ -133,7 +133,7 @@ jobs:
           compression-level: 0
           retention-days: 3
       - if: always()
-        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@ccc2b1b226c41ae5852cf3b6687090247f31774c
+        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
         with:
           suffix: -${{ matrix.package.key }}
       - if: ${{ !cancelled() && steps.daily.outputs.resume == 'true' }}
@@ -158,11 +158,11 @@ jobs:
         with:
           persist-credentials: false
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@ccc2b1b226c41ae5852cf3b6687090247f31774c
+        uses: masseater/ecosystems/.github/shared-actions/setup@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
         with:
           cache: "true"
           toolchain: none
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@ccc2b1b226c41ae5852cf3b6687090247f31774c
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
         with:
           only: ""
       - run: vp run -r daily:after
@@ -174,4 +174,4 @@ jobs:
     permissions:
       actions: read
       contents: read
-    uses: masseater/ecosystems/.github/workflows/finished.yml@ccc2b1b226c41ae5852cf3b6687090247f31774c
+    uses: masseater/ecosystems/.github/workflows/finished.yml@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
