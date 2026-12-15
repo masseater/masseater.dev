@@ -27,7 +27,8 @@ jobs:
       - uses: masseater/ecosystems/.github/shared-actions/credentials@4db005c5dcf336b208019830ff9b7f3153965bd2
         with:
           only: ""
-      - uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+      - id: setup
+        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
         with:
           cache: "true"
           save: "false"
@@ -38,7 +39,9 @@ jobs:
           sccache: "false"
           telemetry: "false"
       - run: vp run -r github-token
+        working-directory: ${{ steps.setup.outputs.root }}
       - run: vp run -r exposure
+        working-directory: ${{ steps.setup.outputs.root }}
 
   finished:
     needs: [check]
