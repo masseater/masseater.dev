@@ -45,7 +45,8 @@ jobs:
         with:
           persist-credentials: false
       - run: git fetch --unshallow --filter=blob:none origin
-      - uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+      - id: setup
+        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
         with:
           cache: "true"
           save: "false"
@@ -56,6 +57,7 @@ jobs:
           sccache: "false"
           telemetry: "false"
       - id: stacks
+        working-directory: ${{ steps.setup.outputs.root }}
         run: vp run -r deploy-stacks
         env:
           GH_TOKEN: ${{ github.token }}
@@ -76,7 +78,8 @@ jobs:
         with:
           persist-credentials: false
       - run: git fetch --unshallow --filter=blob:none origin
-      - uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+      - id: setup
+        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
         with:
           cache: "true"
           save: "false"
@@ -87,17 +90,21 @@ jobs:
           sccache: "false"
           telemetry: "false"
       - run: vp run -r atproto-password
+        working-directory: ${{ steps.setup.outputs.root }}
         continue-on-error: true
       - if: env.ATP_APP_PASSWORD != ''
+        working-directory: ${{ steps.setup.outputs.root }}
         run: vp run -r standard-site
         continue-on-error: true
         env:
           ATP_IDENTIFIER: did:plc:sz2kxumpsjbch3kgnsjjed5z
       - run: vp run -r deploy:bootstrap
+        working-directory: ${{ steps.setup.outputs.root }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - run: vp run -r record-stage
+        working-directory: ${{ steps.setup.outputs.root }}
         env:
           GH_TOKEN: ${{ github.token }}
           TASK: deploy:bootstrap
@@ -117,7 +124,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+      - id: setup
+        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
         with:
           cache: "true"
           save: "false"
@@ -128,10 +136,12 @@ jobs:
           sccache: "false"
           telemetry: "false"
       - run: vp run -r deploy:tailnet
+        working-directory: ${{ steps.setup.outputs.root }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - run: vp run -r record-stage
+        working-directory: ${{ steps.setup.outputs.root }}
         env:
           GH_TOKEN: ${{ github.token }}
           TASK: deploy:tailnet
@@ -152,7 +162,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+      - id: setup
+        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
         with:
           cache: "true"
           save: "false"
@@ -163,6 +174,7 @@ jobs:
           sccache: "false"
           telemetry: "false"
       - run: vp run -r deploy:broker
+        working-directory: ${{ steps.setup.outputs.root }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -173,6 +185,7 @@ jobs:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
           OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
       - run: vp run -r record-stage
+        working-directory: ${{ steps.setup.outputs.root }}
         env:
           GH_TOKEN: ${{ github.token }}
           TASK: deploy:broker
@@ -197,7 +210,8 @@ jobs:
       - uses: masseater/ecosystems/.github/shared-actions/credentials@4db005c5dcf336b208019830ff9b7f3153965bd2
         with:
           only: ""
-      - uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+      - id: setup
+        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
         with:
           cache: "true"
           save: "false"
@@ -208,6 +222,7 @@ jobs:
           sccache: "false"
           telemetry: "false"
       - run: vp run -r deploy-production
+        working-directory: ${{ steps.setup.outputs.root }}
         env:
           GH_TOKEN: ${{ github.token }}
           STACKS: ${{ needs.plan.outputs.stacks }}
@@ -243,7 +258,8 @@ jobs:
       - uses: masseater/ecosystems/.github/shared-actions/credentials@4db005c5dcf336b208019830ff9b7f3153965bd2
         with:
           only: ""
-      - uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+      - id: setup
+        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
         with:
           cache: "true"
           save: "false"
@@ -254,7 +270,9 @@ jobs:
           sccache: "false"
           telemetry: "false"
       - run: vp run -r deploy:zone
+        working-directory: ${{ steps.setup.outputs.root }}
       - run: vp run -r record-stage
+        working-directory: ${{ steps.setup.outputs.root }}
         env:
           GH_TOKEN: ${{ github.token }}
           TASK: deploy:zone
@@ -274,7 +292,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+      - id: setup
+        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
         with:
           cache: "true"
           save: "false"
@@ -285,7 +304,9 @@ jobs:
           sccache: "false"
           telemetry: "false"
       - run: vp run -r github-token
+        working-directory: ${{ steps.setup.outputs.root }}
       - run: vp run -r deploy:github
+        working-directory: ${{ steps.setup.outputs.root }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
