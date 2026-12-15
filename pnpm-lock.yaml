@@ -385,8 +385,8 @@ catalogs:
       specifier: 0.13.0
       version: 0.13.0
     '@r_masseater/injection-bisect':
-      specifier: 0.10.0
-      version: 0.10.0
+      specifier: 0.10.2
+      version: 0.10.2
     '@r_masseater/intent-book':
       specifier: 0.12.0
       version: 0.12.0
@@ -1056,7 +1056,7 @@ importers:
         version: link:../../libs/plover
       '@r_masseater/injection-bisect':
         specifier: 'catalog:'
-        version: 0.10.0(@effect/ai-openrouter@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(redis@6.2.1(@opentelemetry/api@1.10.0)))(@napi-rs/canvas@1.2.1)(@r_masseater/node-repo@0.12.0(31acfb1181169a621d2a8d69bb9afded))(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(pdfjs-dist@6.5.438)(supports-color@10.2.2)
+        version: 0.10.2(@effect/ai-openrouter@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(redis@6.2.1(@opentelemetry/api@1.10.0)))(@napi-rs/canvas@1.2.1)(@r_masseater/node-repo@0.12.0(31acfb1181169a621d2a8d69bb9afded))(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(pdfjs-dist@6.5.438)(supports-color@10.2.2)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.12.0(6e27abc259999f58b7b9f59b0a6ccc9b)
@@ -6976,8 +6976,8 @@ packages:
       effect: ^4.1.0
       tsrs: '>=7.1.0-beta.tsrs7'
 
-  '@r_masseater/injection-bisect@0.10.0':
-    resolution: {integrity: sha512-r60UpBmW9jamH26RhFKzFJ7vJf8JN3XOqW/1eQwX+23B9Gudw+yBd22GhW4VHJyNlT8lvnqRNApMlBIjOBw1Mw==}
+  '@r_masseater/injection-bisect@0.10.2':
+    resolution: {integrity: sha512-G6d+u6xzCbCclz6AYrG8YuxEOAV34jOsi/RyUaAFCZCb/D60BqpfDJUgkcJ+3n0/jJ/S+3Et56+VHynlQyMxmw==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -17910,7 +17910,7 @@ snapshots:
       - ts-content-mapper
       - vite-plus
 
-  '@r_masseater/injection-bisect@0.10.0(@effect/ai-openrouter@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(redis@6.2.1(@opentelemetry/api@1.10.0)))(@napi-rs/canvas@1.2.1)(@r_masseater/node-repo@0.12.0(31acfb1181169a621d2a8d69bb9afded))(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(pdfjs-dist@6.5.438)(supports-color@10.2.2)':
+  '@r_masseater/injection-bisect@0.10.2(@effect/ai-openrouter@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(redis@6.2.1(@opentelemetry/api@1.10.0)))(@napi-rs/canvas@1.2.1)(@r_masseater/node-repo@0.12.0(31acfb1181169a621d2a8d69bb9afded))(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(pdfjs-dist@6.5.438)(supports-color@10.2.2)':
     dependencies:
       '@effect/ai-openrouter': 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))
       '@effect/platform-node': 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(redis@6.2.1(@opentelemetry/api@1.10.0))
