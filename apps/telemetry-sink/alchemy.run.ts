@@ -1,5 +1,6 @@
 import { R2, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
+import { demotionsNamespace } from "@masseater.dev/cloudflare-account/demotions";
 import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { RemovalPolicy, Stack } from "alchemy";
 import { Effect, Hash } from "effect";
@@ -56,6 +57,7 @@ export default Stack(
   tracedStackProps,
   Effect.gen(function* stack() {
     const { url } = yield* worker;
+    yield* demotionsNamespace();
     yield* requireAppPrefix;
     return { url };
   }),
