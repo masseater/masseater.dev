@@ -54,7 +54,7 @@ const MODULE_EXTENSIONS = [".js", ".mjs", ".wasm"];
 const PLACEHOLDER = /:[a-z]\w*/giu;
 
 /** @hime5 plover.platform-limits.token */
-const TOKEN = /(\*|:[a-z]\w*)/iu;
+const TOKEN = /(?<token>\*|:[a-z]\w*)/iu;
 
 /** @hime5 plover.platform-limits.parameter */
 const PARAMETER = /^:[a-z]\w*$/iu;
