@@ -4,7 +4,7 @@ import {
   ButtonLink,
   Cluster,
   ColumnHeadings,
-  Input,
+  HiddenInput,
   SearchForm,
   Stack,
   Table,
@@ -132,8 +132,8 @@ const Filters = <Msg>({
   settings: SettingsValue;
 }>): HtmlElement<Msg, "form"> =>
   Cluster(SearchForm(html, { action: FILTER_ACTION }), { gap: "sm", align: "end" }).children(
-    Input(html, { props: { value: period.from } }).attrs({ name: "from", type: "hidden" }),
-    Input(html, { props: { value: period.to } }).attrs({ name: "to", type: "hidden" }),
+    HiddenInput(html, { name: "from", value: period.from }),
+    HiddenInput(html, { name: "to", value: period.to }),
     SelectField({
       html,
       all: messages.text("transactionsCardAll"),

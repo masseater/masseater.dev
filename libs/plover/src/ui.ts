@@ -42,8 +42,8 @@ export {
   Indent,
   indentOf,
   pulseStepOf,
+  HiddenInput,
   Input,
-  Label,
   Layers,
   Link,
   List,
@@ -190,6 +190,10 @@ export {
 } from "#/design-system/index.ts";
 /** @stability experimental */
 export type {
+  AutofillToken,
+  FieldControl,
+  InputKind,
+  Labelled,
   Align,
   Placement,
   Edge,

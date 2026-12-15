@@ -27,7 +27,6 @@ export const CustomPeriod = <Msg>({
   return Cluster(html.div, { gap: "md" }).children(
     DateSelect({
       html,
-      id: "nimado-from",
       label: messages.text("from"),
       dates: sorted,
       value: start,
@@ -35,7 +34,6 @@ export const CustomPeriod = <Msg>({
     }),
     DateSelect({
       html,
-      id: "nimado-to",
       label: messages.text("to"),
       dates: sorted,
       value: end,

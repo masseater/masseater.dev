@@ -73,19 +73,21 @@ const Editor = ({
       const save = Button(html, {
         props: { type: "submit", disabled: html.isRunning(ChangeMemo) },
       }).children(messages.text("memoArticleSave"));
+      const content = TextArea(html, {
+        label: messages.text("memoArticleContent"),
+        name: "content",
+        value: memo.content,
+        required: true,
+      });
       return Stack(form.root(html.form), { gap: "md" }).children(
-        Input(html, { props: { value: memo.description } }).attrs({
-          "aria-label": messages.text("memoArticleDescription"),
+        Input(html, {
+          label: messages.text("memoArticleDescription"),
+          autocomplete: "off",
           name: "description",
-          required: "",
+          value: memo.description,
+          required: true,
         }),
-        Text(TextArea(html), { mono: true, size: "sm" })
-          .attrs({
-            "aria-label": messages.text("memoArticleContent"),
-            name: "content",
-            required: "",
-          })
-          .value(memo.content),
+        Text(content, { mono: true, size: "sm" }),
         FailedNote(html, failure),
         Cluster(html.div, { justify: "end" }).children(save),
       );
@@ -98,11 +100,12 @@ const RetractForm = (html: Html.H<MemoMessageValue>): View.Content<MemoMessageVa
       MemoMessage.SubmittedRetractForm({ reason: entryOf(entries, "reason") }),
     view: (form) =>
       form.root(html.form).children(
-        Input(html, { props: { value: "" } }).attrs({
-          "aria-label": messages.text("memoArticleReason"),
+        Input(html, {
+          label: messages.text("memoArticleReason"),
+          autocomplete: "off",
           name: "reason",
-          placeholder: messages.text("memoArticleReason"),
-          required: "",
+          value: "",
+          required: true,
         }),
         Button(html, {
           tone: Tone.destructive,

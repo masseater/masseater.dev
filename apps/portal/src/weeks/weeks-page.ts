@@ -6,7 +6,7 @@ import {
   Disclosure,
   DisclosureSummary,
   Heading,
-  Input,
+  HiddenInput,
   Page,
   SearchForm,
   Split,
@@ -152,10 +152,7 @@ const Toolbar = <Msg>({
       value: search.keyword,
     }),
     Cluster(SearchForm(html, { action: ACTION }), { gap: "sm", align: "end" }).children(
-      Input(html, { props: { value: search.keyword ?? "" } }).attrs({
-        name: "keyword",
-        type: "hidden",
-      }),
+      HiddenInput(html, { name: "keyword", value: search.keyword ?? "" }),
       select,
       apply,
     ),

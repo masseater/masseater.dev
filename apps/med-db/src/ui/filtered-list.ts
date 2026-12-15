@@ -1,3 +1,4 @@
+import type { LocalizedText } from "@masseater.dev/plover";
 import { Stack } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { AsyncResult } from "effect/reactivity";
@@ -16,7 +17,7 @@ export type ListMsg = typeof ListMessage.Type;
 
 /** @stability experimental */
 export type Listed<Item, Failure> = Readonly<{
-  label: string;
+  label: LocalizedText;
   keyword: string | undefined;
   result: AsyncResult.AsyncResult<readonly Item[], Failure>;
   filter: (items: readonly Item[]) => readonly Item[];
@@ -29,7 +30,7 @@ const typed = (keyword: string): ListMsg => ListMessage.TypedKeyword({ keyword }
 /** @stability experimental */
 export const ListSearch = (
   html: Html.H<ListMsg>,
-  { label, keyword }: Readonly<{ label: string; keyword: string | undefined }>,
+  { label, keyword }: Readonly<{ label: LocalizedText; keyword: string | undefined }>,
 ): HtmlElement<ListMsg, "div"> =>
   html.div.children(
     KeywordFilter(html, { label, keyword, typed, submitted: ListMessage.SubmittedKeyword() }),

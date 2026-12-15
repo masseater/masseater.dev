@@ -784,6 +784,10 @@ text[data-text] {
   font-size: 0.8125rem;
 }
 [data-slot="field-error"] {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-xs);
+  margin: 0;
   color: var(--ds-destructive-text);
   font-size: 0.8125rem;
   font-weight: 600;

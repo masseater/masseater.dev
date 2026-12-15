@@ -16,11 +16,9 @@ export {
   Dialog,
   DirectionProvider,
   Drawer,
-  Field,
   Fieldset,
   FileDrop,
   Form,
-  Input,
   Menu,
   Menubar,
   Meter,
@@ -122,15 +120,11 @@ export { Icon } from "./icon.ts";
 /** @stability experimental */
 export type { IconSize } from "./icon.ts";
 /** @stability experimental */
-export {
-  ApiKeyInput,
-  FileButton,
-  Label,
-  NativeSelect,
-  SearchForm,
-  SelectOption,
-  TextArea,
-} from "./forms.ts";
+export { ApiKeyInput, FileButton, SearchForm, SelectOption } from "./forms.ts";
+/** @stability experimental */
+export { Field, HiddenInput, Input, NativeSelect, TextArea } from "./field.ts";
+/** @stability experimental */
+export type { AutofillToken, FieldControl, InputKind, Labelled } from "./field.ts";
 /** @internal */
 export { SLOT } from "./slots.ts";
 /** @stability experimental */
