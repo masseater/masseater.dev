@@ -232,7 +232,6 @@ const RELEASE_TAG_PERMISSIONS = {
 
 /** @hime5 repositories.credential-grants.workflow-github-grants */
 export const WORKFLOW_GITHUB_GRANTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
-  "autofix.yml": BOT_PERMISSIONS,
   "publish.yml": RELEASE_TAG_PERMISSIONS,
   "release.yml": BOT_PERMISSIONS,
   "update-branches.yml": MERGE_QUEUE_PERMISSIONS,

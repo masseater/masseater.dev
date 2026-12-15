@@ -6,25 +6,12 @@ on:
   schedule:
     - cron: "17 18 * * *"
   workflow_dispatch:
-    inputs:
-      otel:
-        description: Whether the shards export OpenTelemetry spans of their tests; turn it off, with the cache off too, to measure what exporting costs
-        type: boolean
-        default: true
-      cache:
-        description: Whether the shards read and write the remote task cache; turn it off to make every test run
-        type: boolean
-        default: true
-      deploy:
-        description: Whether main deploys after the shards; turn it off to measure without touching production
-        type: boolean
-        default: true
 
 permissions: {}
 
 env:
   TAKUMI_GUARD_TOKEN: ${{ secrets.TAKUMI_GUARD_TOKEN }}
-  VP_REMOTE_CACHE: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.cache)) && 'off' || 'read-write' }}
+  VP_REMOTE_CACHE: ${{ github.event_name == 'schedule' && 'off' || 'read-write' }}
 
 jobs:
   shard:
@@ -38,37 +25,39 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3, 4, 5]
     concurrency:
-      group: verify-${{ github.ref }}-${{ matrix.shard }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || '' }}
+      group: verify-${{ github.ref }}-${{ github.event_name }}-${{ matrix.shard }}
+      cancel-in-progress: true
     env:
       OTEL_TRACES_EXPORTER: otlp
-      OTEL_EXPORTER_OTLP_ENDPOINT: ${{ (github.event_name != 'workflow_dispatch' || inputs.otel) && 'http://127.0.0.1:4318' || '' }}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://127.0.0.1:4318
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+        uses: masseater/ecosystems/.github/shared-actions/setup@ccc2b1b226c41ae5852cf3b6687090247f31774c
         with:
           cache: "true"
-          save: "false"
-          session-path: "true"
-          native: "true"
-          tools: ""
-          rust-cache: "false"
-          sccache: "true"
-          telemetry: "true"
-          playwright: apps/plover-todo
-      - uses: masseater/ecosystems/.github/shared-actions/verify@4db005c5dcf336b208019830ff9b7f3153965bd2
+          toolchain: native
+      - id: playwright
+        working-directory: ${{ steps.setup.outputs.root }}/apps/plover-todo
+        run: echo "version=$(node -p 'require("playwright-core/package.json").version')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-webkit-firefox
+      - working-directory: ${{ steps.setup.outputs.root }}/apps/plover-todo
+        run: vp exec playwright-core install --with-deps webkit firefox
+      - uses: masseater/ecosystems/.github/shared-actions/verify@ccc2b1b226c41ae5852cf3b6687090247f31774c
         timeout-minutes: 30
         with:
           full-history: "true"
           save-caches: "false"
           shard: ${{ strategy.job-index }}
           shards: ${{ strategy.job-total }}
-          share: ${{ strategy.job-index == 0 }}
           task: ci
       - if: always()
-        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@4db005c5dcf336b208019830ff9b7f3153965bd2
+        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@ccc2b1b226c41ae5852cf3b6687090247f31774c
         with:
           suffix: -${{ matrix.shard }}
       - if: failure()
@@ -86,13 +75,13 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     steps:
-      - uses: masseater/ecosystems/.github/shared-actions/verify-shards@4db005c5dcf336b208019830ff9b7f3153965bd2
+      - uses: masseater/ecosystems/.github/shared-actions/verify-shards@ccc2b1b226c41ae5852cf3b6687090247f31774c
         with:
           result: ${{ needs.shard.result }}
 
   deploy:
     needs: verify
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy))
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     permissions:
       contents: read
       deployments: write
@@ -128,7 +117,7 @@ jobs:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     concurrency:
-      group: private-names
+      group: private-names-${{ github.event_name }}
       cancel-in-progress: true
     environment: private-names
     permissions:
@@ -145,16 +134,10 @@ jobs:
           repository: masseater/skills
           path: .skills-checkout
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+        uses: masseater/ecosystems/.github/shared-actions/setup@ccc2b1b226c41ae5852cf3b6687090247f31774c
         with:
           cache: "true"
-          save: "false"
-          session-path: "false"
-          native: "false"
-          tools: ""
-          rust-cache: "true"
-          sccache: "false"
-          telemetry: "false"
+          toolchain: none
       - run: vp run -r github-token
         working-directory: ${{ steps.setup.outputs.root }}
       - run: vp run -r private-names
@@ -175,4 +158,4 @@ jobs:
     permissions:
       actions: read
       contents: read
-    uses: masseater/ecosystems/.github/workflows/finished.yml@4db005c5dcf336b208019830ff9b7f3153965bd2
+    uses: masseater/ecosystems/.github/workflows/finished.yml@ccc2b1b226c41ae5852cf3b6687090247f31774c
