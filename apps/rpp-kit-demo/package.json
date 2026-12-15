@@ -27,6 +27,7 @@
     "@alchemy.run/cloudflare": "catalog:stack",
     "@effect/platform-node": "catalog:",
     "@effect/tsgo": "catalog:stack",
+    "@effect/vitest": "catalog:",
     "@r_masseater/web-vitals-flow": "catalog:",
     "alchemy": "catalog:stack",
     "tsrs": "catalog:stack",
