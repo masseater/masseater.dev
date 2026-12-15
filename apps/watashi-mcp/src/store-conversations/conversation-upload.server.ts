@@ -9,11 +9,11 @@ import {
   appendChunk,
   chunkAt,
   committedEnd,
-  contentTypeOf,
-  encodingOf,
-  suffixOf,
+  isZstd,
+  ZSTD_SUFFIX,
+  ZSTD_TYPE,
 } from "#/conversation/index.server.ts";
-import type { ChunkEncoding, FileKey } from "#/conversation/index.server.ts";
+import type { FileKey } from "#/conversation/index.server.ts";
 import { fileKeyOf, paramsOf } from "#/conversation/index.ts";
 import type { Database, WriteFailure } from "#/db/index.server.ts";
 import { nowIso, stored } from "#/db/index.server.ts";
@@ -28,7 +28,7 @@ type UploadStatus = "ok" | "conflict" | "error";
 type Stored = Readonly<{ response: Response; status: UploadStatus }>;
 
 /** @hime5 watashi-mcp.store-conversations.conversation-upload.upload */
-type Upload = Readonly<{ params: ChunkParams; body: Uint8Array; encoding: ChunkEncoding }>;
+type Upload = Readonly<{ params: ChunkParams; body: Uint8Array }>;
 
 /** @hime5 watashi-mcp.store-conversations.conversation-upload.placed */
 type Placed = Upload & Readonly<{ key: FileKey; objectKey: string }>;
@@ -39,11 +39,8 @@ const MAX_BODY_BYTES = 16_777_216;
 /** @hime5 watashi-mcp.conversation-upload.server.offset-width */
 const OFFSET_WIDTH = 12;
 
-const objectKeyOf = (
-  { key, params }: Pick<Placed, "key" | "params">,
-  encoding: ChunkEncoding,
-): string =>
-  `${key.kind}/${key.sessionId}/${key.file}/${pipe(String(params.start), Str.padStart(OFFSET_WIDTH, "0"))}-${String(params.end)}${suffixOf(encoding)}`;
+const objectKeyOf = ({ key, params }: Pick<Placed, "key" | "params">): string =>
+  `${key.kind}/${key.sessionId}/${key.file}/${pipe(String(params.start), Str.padStart(OFFSET_WIDTH, "0"))}-${String(params.end)}${ZSTD_SUFFIX}`;
 
 const conflictAt = (key: FileKey): Effect.Effect<Stored, never, Database> =>
   committedEnd(key).pipe(
@@ -120,11 +117,11 @@ const place = Effect.fn("conversation.place")(function* place(upload: Upload) {
   if (upload.params.start !== committed) {
     return { response: withStatus(CONFLICT)({ expected: committed }), status: "conflict" as const };
   }
-  const objectKey = objectKeyOf({ key, params: upload.params }, upload.encoding);
+  const objectKey = objectKeyOf({ key, params: upload.params });
   const objects = yield* ConversationObjects;
   yield* stored(() =>
     objects.put(objectKey, upload.body, {
-      httpMetadata: { contentType: contentTypeOf(upload.encoding) },
+      httpMetadata: { contentType: ZSTD_TYPE },
     }),
   );
   return yield* commit({ ...upload, key, objectKey });
@@ -176,14 +173,14 @@ const accept = Effect.fn("conversation.accept")(function* accept(
   return placement.response;
 });
 
-const checkedBody = (body: Uint8Array): Result.Result<ChunkEncoding, Response> => {
+const checkedBody = (body: Uint8Array): Result.Result<Uint8Array, Response> => {
   if (body.byteLength > MAX_BODY_BYTES) {
     return Result.fail(withStatus(TOO_LARGE)({ error: "body too large" }));
   }
-  return Option.match(encodingOf(body), {
-    onNone: () => Result.fail(withStatus(BAD_REQUEST)({ error: "body must be gzip or zstd" })),
-    onSome: Result.succeed,
-  });
+  if (!isZstd(body)) {
+    return Result.fail(withStatus(BAD_REQUEST)({ error: "body must be zstd" }));
+  }
+  return Result.succeed(body);
 };
 
 const decodeChunkQuery = (request: Request): Option.Option<ChunkParams> =>
@@ -206,7 +203,7 @@ export const upload = Effect.fn("conversation.upload")(function* upload(
   const body = new Uint8Array(buffer);
   return yield* Result.match(checkedBody(body), {
     onFailure: Effect.succeed,
-    onSuccess: (encoding) => accept({ params: params.value, body, encoding }, principal),
+    onSuccess: (checked) => accept({ params: params.value, body: checked }, principal),
   });
 });
 

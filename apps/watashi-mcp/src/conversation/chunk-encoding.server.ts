@@ -1,13 +1,7 @@
 import { promisify } from "node:util";
 import { zstdDecompress } from "node:zlib";
 
-import { Effect, Option, String as Str, pipe } from "effect";
-
-/** @hime5 watashi-mcp.conversation.chunk-encoding.chunk-encoding */
-export type ChunkEncoding = "gzip" | "zstd";
-
-/** @hime5 watashi-mcp.conversation.chunk-encoding.gzip-magic */
-const GZIP_MAGIC = 35_615;
+import { Effect, String as Str, pipe } from "effect";
 
 /** @hime5 watashi-mcp.conversation.chunk-encoding.zstd-magic */
 const ZSTD_MAGIC = 4_247_762_216;
@@ -15,41 +9,18 @@ const ZSTD_MAGIC = 4_247_762_216;
 /** @hime5 watashi-mcp.conversation.chunk-encoding.zstd-magic-bytes */
 const ZSTD_MAGIC_BYTES = 4;
 
-/** @hime5 watashi-mcp.conversation.chunk-encoding.gzip-magic-bytes */
-const GZIP_MAGIC_BYTES = 2;
-
 /** @hime5 watashi-mcp.conversation.chunk-encoding.start */
 const START = 0;
 
-/** @hime5 watashi-mcp.conversation.chunk-encoding.suffix */
-const SUFFIX: Readonly<Record<ChunkEncoding, string>> = {
-  gzip: ".jsonl.gz",
-  zstd: ".jsonl.zst",
-};
+/** @hime5 watashi-mcp.conversation.chunk-encoding.zstd-suffix */
+export const ZSTD_SUFFIX = ".jsonl.zst";
 
-/** @hime5 watashi-mcp.conversation.chunk-encoding.content-type */
-const CONTENT_TYPE: Readonly<Record<ChunkEncoding, string>> = {
-  gzip: "application/gzip",
-  zstd: "application/zstd",
-};
+/** @hime5 watashi-mcp.conversation.chunk-encoding.zstd-type */
+export const ZSTD_TYPE = "application/zstd";
 
-const headerOf = (body: Uint8Array): DataView => new DataView(body.buffer, body.byteOffset);
-
-const isZstd = (body: Uint8Array): boolean =>
-  body.byteLength >= ZSTD_MAGIC_BYTES && headerOf(body).getUint32(START, true) === ZSTD_MAGIC;
-
-const isGzip = (body: Uint8Array): boolean =>
-  body.byteLength >= GZIP_MAGIC_BYTES && headerOf(body).getUint16(START, true) === GZIP_MAGIC;
-
-export const encodingOf = (body: Uint8Array): Option.Option<ChunkEncoding> =>
-  Option.firstSomeOf([
-    Option.liftPredicate("zstd" as const, () => isZstd(body)),
-    Option.liftPredicate("gzip" as const, () => isGzip(body)),
-  ]);
-
-export const suffixOf = (encoding: ChunkEncoding): string => SUFFIX[encoding];
-
-export const contentTypeOf = (encoding: ChunkEncoding): string => CONTENT_TYPE[encoding];
+export const isZstd = (body: Uint8Array): boolean =>
+  body.byteLength >= ZSTD_MAGIC_BYTES &&
+  new DataView(body.buffer, body.byteOffset).getUint32(START, true) === ZSTD_MAGIC;
 
 const unzstd = promisify(zstdDecompress);
 
@@ -78,7 +49,7 @@ export const decodedText = <Failure>(
   body: ReadableStream<Uint8Array<ArrayBuffer>>,
   failed: (cause: unknown) => Failure,
 ): Effect.Effect<string, Failure> => {
-  if (pipe(objectKey, Str.endsWith(SUFFIX.zstd))) {
+  if (pipe(objectKey, Str.endsWith(ZSTD_SUFFIX))) {
     return zstdText(body, failed);
   }
   return gzipText(body, failed);
