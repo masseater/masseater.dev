@@ -13,7 +13,7 @@ const MOSAIC = "target/release/mosaic";
 
 const inRepository = Effect.fn("inRepository")(function* inRepository(file: string) {
   const path = yield* Path.Path;
-  return path.resolve(import.meta.dirname, "..", "..", "..", "..", file);
+  return path.resolve(import.meta.dirname, "..", "..", "..", file);
 });
 
 /** @hime5 mosaic.character-command.stagger-slots */

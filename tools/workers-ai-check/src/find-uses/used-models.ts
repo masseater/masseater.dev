@@ -1,4 +1,4 @@
-import { Effect } from "effect";
+import { Array as Arr, Effect, FileSystem, Path, String as Str, pipe } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import { modelsIn } from "#/model-use/index.ts";
@@ -7,20 +7,32 @@ import { modelsIn } from "#/model-use/index.ts";
 const GREP = [
   "grep",
   "-I",
-  "-h",
-  "-o",
-  "-E",
-  String.raw`@cf/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+`,
+  "-l",
+  "-z",
+  "-F",
+  "@cf/",
   "--",
-  ":(top)",
+  ":(top,glob)**/*.ts",
+  ":(top,glob)**/*.tsx",
   ":(top,exclude)*.test.ts",
-  ":(top,exclude)*.md",
 ];
 
 const modelsInRepository = Effect.fn("workersAi.usedModels")(function* modelsInRepository() {
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-  const output = yield* spawner.string(ChildProcess.make("git", GREP));
-  return modelsIn(output);
+  const fileSystem = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const root = yield* spawner.string(ChildProcess.make("git", ["rev-parse", "--show-toplevel"]));
+  const listed = yield* spawner.string(ChildProcess.make("git", GREP, { cwd: Str.trim(root) }));
+  const files = pipe(Str.split(listed, "\0"), Arr.filter(Str.isNonEmpty));
+  const sources = yield* Effect.forEach(
+    files,
+    (file) =>
+      fileSystem
+        .readFileString(path.join(Str.trim(root), file))
+        .pipe(Effect.map((text) => ({ file, text }))),
+    { concurrency: 1 },
+  );
+  return modelsIn(sources);
 });
 
 /** @internal */
