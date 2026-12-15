@@ -47,10 +47,7 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-webkit-firefox
       - working-directory: ${{ steps.setup.outputs.root }}/apps/plover-todo
-        run: |
-          cli="$(node -p 'require("node:path").join(require("node:path").dirname(require.resolve("playwright-core/package.json")), "cli.js")')"
-          node "$cli" install webkit firefox
-          node "$cli" install-deps webkit firefox
+        run: vp exec playwright-core install --with-deps webkit firefox
       - uses: masseater/ecosystems/.github/shared-actions/verify@ccc2b1b226c41ae5852cf3b6687090247f31774c
         timeout-minutes: 30
         with:
