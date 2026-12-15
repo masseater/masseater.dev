@@ -64,7 +64,7 @@ const served = Effect.fn("test.served")(function* served(
 });
 
 /** @hime5 telemetry-sink.routes.test.stored */
-const STORED = "batches/2026-12-02/session_1/3.json.gz";
+const STORED = "batches/2026-12-02/session_1/3.json";
 
 /** @hime5 telemetry-sink.routes.test.body */
 const BODY = "gzipped";
@@ -149,6 +149,19 @@ describe("routed keeps", () => {
       );
 
       expect(bucket.keys()).toStrictEqual(["batches/2026-12-02/session_1/3.json.zst"]);
+    }),
+  );
+
+  it.effect("no batch in an encoding the sink has no suffix for", () =>
+    Effect.gen(function* refusesGzipBatch() {
+      const bucket = memoryBucket();
+      const headers = { "content-encoding": "gzip" };
+      const put = yield* served(
+        keyed("/v1/batches/session_1/3", { method: "PUT", body: BODY, headers }),
+        bucket,
+      );
+
+      expect([put.status, bucket.keys()]).toStrictEqual([STATUS.unsupportedEncoding, []]);
     }),
   );
 });

@@ -1,7 +1,7 @@
-import { DateTime, Effect, Option, Record, String as Str } from "effect";
+import { DateTime, Effect, String as Str } from "effect";
 
 import type { BatchStore } from "#/batch-store.ts";
-import { keepObject } from "#/keep-object.ts";
+import { IDENTITY, keepObject } from "#/keep-object.ts";
 import { STATUS } from "#/responses.ts";
 
 /** @hime5 telemetry-sink.batches.date-start */
@@ -13,29 +13,20 @@ const DATE_WIDTH = 10;
 /** @hime5 telemetry-sink.batches.root */
 const ROOT = "batches/";
 
-/** @hime5 telemetry-sink.batches.gzipped */
-const GZIPPED = ".json.gz";
-
-/** @hime5 telemetry-sink.batches.compressed */
-const COMPRESSED: Readonly<Record<string, string>> = { zstd: ".json.zst" };
-
-const suffixOf = (encoding: string | null): string =>
-  Option.fromNullishOr(encoding).pipe(
-    Option.flatMap((name) => Record.get(COMPRESSED, name)),
-    Option.getOrElse(() => GZIPPED),
-  );
+/** @hime5 telemetry-sink.batches.suffixes */
+const SUFFIXES: Readonly<Record<string, string>> = { [IDENTITY]: ".json", zstd: ".json.zst" };
 
 /** @hime5 telemetry-sink.batches.batch */
 export interface BatchObject {
   readonly session: string;
   readonly sequence: string;
   readonly now: DateTime.Utc;
-  readonly encoding: string | null;
+  readonly suffix: string;
 }
 
-export const batchKey = ({ session, sequence, now, encoding }: BatchObject): string => {
+export const batchKey = ({ session, sequence, now, suffix }: BatchObject): string => {
   const day = now.pipe(DateTime.formatIso, Str.slice(DATE_START, DATE_WIDTH));
-  return `${ROOT}${day}/${session}/${sequence}${suffixOf(encoding)}`;
+  return `${ROOT}${day}/${session}/${sequence}${suffix}`;
 };
 
 export const putBatch = (
@@ -44,7 +35,8 @@ export const putBatch = (
   sequence: string,
 ): Effect.Effect<Response, never, BatchStore> =>
   keepObject(request, {
-    keyOf: ({ now, encoding }) => Effect.succeed(batchKey({ session, sequence, now, encoding })),
+    suffixes: SUFFIXES,
+    keyOf: ({ now, suffix }) => Effect.succeed(batchKey({ session, sequence, now, suffix })),
     stored: STATUS.created,
     warning: "telemetry.store_failed",
   });

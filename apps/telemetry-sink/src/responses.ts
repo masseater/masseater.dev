@@ -6,6 +6,7 @@ export const STATUS = {
   unauthorized: 401,
   notFound: 404,
   tooLarge: 413,
+  unsupportedEncoding: 415,
   tooMany: 429,
   serverError: 500,
 } as const;
