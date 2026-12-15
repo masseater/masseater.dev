@@ -12,7 +12,7 @@ export class BrowserFailure extends taggedError<
 
 /** @hime5 monkey-test.browser.launched */
 const launched: Effect.Effect<Browser, never, Scope.Scope> = Effect.acquireRelease(
-  Effect.promise(() => chromium.launch()),
+  Effect.promise(() => chromium.launch({ channel: "chrome" })),
   (browser) => Effect.promise(() => browser.close()),
 );
 

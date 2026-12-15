@@ -22,7 +22,7 @@ const NO_WAIT = Duration.fromInputUnsafe("1 millis");
 
 /** @hime5 repository-ci.snapshot.test.answering-node */
 const ANSWERING_NODE =
-  "console.log('ready'); process.stdin.on('data', () => console.log('alive'));";
+  "process.on('SIGUSR2', () => console.log('reported')); console.log('ready'); setInterval(() => {}, 60_000);";
 
 /** @hime5 repository-ci.snapshot.test.stack */
 const STACK = "portfolio";
@@ -63,12 +63,7 @@ const answeringNode = Effect.fn("answeringNode")(function* answeringNode(directo
   const lines = yield* handle.stdout.pipe(Stream.decodeText(), Stream.splitLines, Stream.toPull);
   const nextLine = lines.pipe(Effect.orDie);
   yield* nextLine;
-  const answered = Stream.make("ping\n").pipe(
-    Stream.encodeText,
-    Stream.run(handle.stdin),
-    Effect.andThen(nextLine),
-  );
-  return { pid: handle.pid, answered };
+  return { pid: handle.pid, reported: nextLine };
 });
 
 const reportIn = Effect.fn("reportIn")(function* reportIn(directory: string) {
@@ -93,7 +88,7 @@ it("asks only the node processes of the stack to write a diagnostic report", () 
           ConfigProvider.fromUnknown({ RUNNER_TEMP: temporary }),
         ),
       );
-      yield* node.answered;
+      yield* node.reported;
       const report = yield* reportIn(directory);
 
       expect(report).toContain(`"processId": ${node.pid}`);
