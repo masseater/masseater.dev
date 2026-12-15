@@ -4,11 +4,15 @@ import { Effect, Schema } from "effect";
 
 import { FileUnavailable, loadAssignedTiles, loadVisit } from "#/mosaic/index.ts";
 
+/** @hime5 mosaic.load-credits.most-tiles */
+const MOST_TILES = 100_000;
+
 /** @stability experimental */
 export class LoadCredits extends Query.Service<LoadCredits>()({
   access: Access.public,
   args: { slug: Schema.String, seed: Schema.Int },
   success: Tiles,
+  maxItems: MOST_TILES,
   error: FileUnavailable,
   staleTime: "Infinity",
 }) {}

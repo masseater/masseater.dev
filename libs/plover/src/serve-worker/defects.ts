@@ -1,6 +1,7 @@
 import { Array as Arr, Cause, Effect, Option, Schema, Stream, pipe } from "effect";
 
 import { AccessDenied } from "#/access.ts";
+import { LimitExceeded } from "#/limit-errors.ts";
 
 /**
  * @hime5 plover.defects.internal
@@ -13,19 +14,28 @@ const died = (cause: Cause.Cause<unknown>): Effect.Effect<never> =>
     Effect.andThen(Effect.die(INTERNAL)),
   );
 
-const deniedIn = (reason: Cause.Reason<unknown>): Option.Option<AccessDenied> =>
+/**
+ * @hime5 plover.defects.refusal
+ * @internal
+ */
+export type Refusal = AccessDenied | LimitExceeded;
+
+const isRefusal = (defect: unknown): defect is Refusal =>
+  Schema.is(AccessDenied)(defect) || (Schema.is(LimitExceeded)(defect) && defect.kind !== "items");
+
+const refusalIn = (reason: Cause.Reason<unknown>): Option.Option<Refusal> =>
   pipe(
     Option.liftPredicate(reason, Cause.isDieReason),
     Option.map(({ defect }) => defect),
-    Option.filter(Schema.is(AccessDenied)),
+    Option.filter(isRefusal),
   );
 
 /** @internal */
-export const deniedOf = (cause: Cause.Cause<unknown>): Option.Option<AccessDenied> =>
-  Arr.findFirst(cause.reasons, deniedIn);
+export const refusalOf = (cause: Cause.Cause<unknown>): Option.Option<Refusal> =>
+  Arr.findFirst(cause.reasons, refusalIn);
 
 const hidden = (cause: Cause.Cause<unknown>): boolean =>
-  Cause.hasDies(cause) && cause.pipe(deniedOf, Option.isNone);
+  Cause.hasDies(cause) && cause.pipe(refusalOf, Option.isNone);
 
 /** @internal */
 export const hideDefects = <Value, Failure>(

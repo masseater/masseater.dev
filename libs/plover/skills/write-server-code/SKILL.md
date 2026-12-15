@@ -45,6 +45,10 @@ Every query and command names who may call it with `access`, and the type check 
 
 A refused call answers 401 when nobody is signed in and 403 otherwise. The implementation reads the admitted principal with `yield* authorized`.
 
+A query whose `success` is an array names `maxItems`, and the type check fails without it. An answer with more items is a defect, so a list that can grow past a known bound is a `Query.InfiniteService` instead.
+
+Every service runs under limits that `limits` can change: `timeout` (10 seconds, then 504), `rateLimit` (`{ requests: 120, window: "1 minute" }` for each client address and service, then 429 with `Retry-After`) and `maxBodyBytes` (256 KiB of arguments, then 413). Raise `timeout` for a command that waits on a model or another slow service, as in `limits: { timeout: "2 minutes" }`.
+
 A command takes `args`, says whether its change can be undone with `impact`, and may list the queries it invalidates. A `"destructive"` command, such as one that deletes, takes a `confirmation: Confirmation` argument, which only `ConfirmDialog` and `UndoNotice` give.
 
 ```ts no-check
@@ -197,11 +201,11 @@ What each answer means, so a person can read it in the browser's network panel o
 
 Every error answer is an RFC 9457 problem with `type`, `title`, `status`, `instance` and, when the request is traced, `traceId`.
 
-The browser sends a query again, up to 3 more times with a growing wait from 200 ms, when the network fails or the answer is 408, 429, 502, 503 or 504. It never repeats a command, because a command may change data, and it never repeats a 500, because a defect does not go away on its own. Do not add retries inside the query's implementation for the same failures.
+The browser sends a query or a command again, up to 3 more times with a growing wait from 200 ms, when the network fails or the answer is 408, 429, 502, 503 or 504. Each command call carries an `Idempotency-Key`, and the Worker answers a repeat of the same key with the first answer, marked `idempotent-replayed: true`, instead of running the command again; the same key with other arguments gets a 422 problem. Nothing repeats a 500, because a defect does not go away on its own. Do not add retries inside the query's implementation for the same failures.
 
 A command answers the queries it invalidates in the same response, so the page refreshes them without a second request. plover does this for every target whose arguments the declaration names: a query that takes no arguments, `Query.entry(args)`, and an optimistic `patch`. A tag or a whole query with arguments is refetched as usual. Nothing in the app changes for it. The browser sends the targets in the `x-plover-refresh` header, and the Worker then answers 200 with `{ value, refreshed }` instead of the plain result. Each refreshed answer is used once, within 10 seconds. A request without the header, such as one from curl, gets the plain answer.
 
-Commands accept only requests from the same origin. Queries and commands are both plain HTTP, so a CDN, a test or curl can call them without a client library.
+Queries and commands accept only requests whose `Sec-Fetch-Site` is `same-origin` or `none` and, for a command, whose `Origin` is the app's own; another site, a sibling subdomain included, gets 403. Queries and commands are both plain HTTP, so a CDN, a test or curl can call them without a client library.
 
 ## Fetch the next page's queries before the click
 

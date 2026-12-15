@@ -14,10 +14,14 @@ const frontmatters = (): Record<string, unknown> =>
 export const hasArticle = (slug: string): boolean =>
   Option.isSome(Option.fromNullishOr(frontmatters()[`/content/${slug}.md`]));
 
+/** @hime5 sloppedia.articles.most-articles */
+const MOST_ARTICLES = 1000;
+
 /** @stability experimental */
 export class ListArticles extends Query.Service<ListArticles>()({
   access: Access.public,
   success: Schema.Array(ArticleSchema),
+  maxItems: MOST_ARTICLES,
   staleTime: "Infinity",
 }) {}
 

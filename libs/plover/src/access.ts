@@ -1,5 +1,7 @@
 import { Context, Effect, Option, Predicate, Schema } from "effect";
 
+import type { Limits } from "./limits.ts";
+
 /**
  * @hime5 plover.access.principals
  * @stability experimental
@@ -109,6 +111,14 @@ export const AuthorizedPrincipal = Context.Reference<Option.Option<Principal>>(
   { defaultValue: Option.none },
 );
 
+/**
+ * @hime5 plover.access.current-client
+ * @internal
+ */
+export const CurrentClient = Context.Reference<string>("plover/CurrentClient", {
+  defaultValue: () => "local",
+});
+
 /** @hime5 plover.access.unauthorized */
 const UNAUTHORIZED =
   "This server code reads the signed-in person, but its service is not behind an access policy that admits only signed-in people. Give the service Access.authenticated, Access.owner or Access.policy.";
@@ -122,35 +132,37 @@ export const authorized: Effect.Effect<SignedIn> = AuthorizedPrincipal.pipe(
   Effect.flatMap(Option.match({ onNone: () => Effect.die(UNAUTHORIZED), onSome: Effect.succeed })),
 );
 
-/** @hime5 plover.access.policies */
-const policies = new WeakMap<object, AccessPolicy>();
+/** @hime5 plover.access.guards */
+const guards = new WeakMap<object, Guarded>();
 
 /** @internal */
-export const rememberAccess = <Made>(made: Made, access: AccessPolicy): Made => {
+export interface Guarded {
+  readonly access: AccessPolicy;
+  readonly limits?: Limits | undefined;
+  readonly maxItems?: number | undefined;
+}
+
+/** @internal */
+export const rememberGuard = <Made>(made: Made, guard: Guarded): Made => {
   if (Predicate.isObject(made) || Predicate.isFunction(made)) {
-    policies.set(made, access);
+    guards.set(made, guard);
   }
   return made;
 };
 
 /** @internal */
-export interface Guarded {
-  readonly access: AccessPolicy;
-}
-
-/** @internal */
 export const guarded =
   <Options>(made: (key: unknown, options: Options) => unknown) =>
   (key: unknown, options: Options & Guarded): unknown =>
-    rememberAccess(made(key, options), options.access);
+    rememberGuard(made(key, options), options);
 
 /** @internal */
-export const accessOf = (service: unknown): Option.Option<AccessPolicy> => {
+export const guardOf = (service: unknown): Option.Option<Guarded> => {
   if (!Predicate.isObject(service) && !Predicate.isFunction(service)) {
     return Option.none();
   }
-  return Option.match(Option.fromUndefinedOr(policies.get(service)), {
-    onNone: () => accessOf(Object.getPrototypeOf(service)),
+  return Option.match(Option.fromUndefinedOr(guards.get(service)), {
+    onNone: () => guardOf(Object.getPrototypeOf(service)),
     onSome: Option.some,
   });
 };

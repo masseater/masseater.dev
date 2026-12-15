@@ -1,4 +1,4 @@
-import { Shard, shardPath } from "@masseater.dev/nimado";
+import { SHARD_SIZE, Shard, shardPath } from "@masseater.dev/nimado";
 import { Access, Query, withHttpClient } from "@masseater.dev/plover";
 import { Schema } from "effect";
 
@@ -10,6 +10,7 @@ export class LoadShard extends Query.Service<LoadShard>()({
   access: Access.public,
   args: { shard: Schema.Int },
   success: Shard,
+  maxItems: SHARD_SIZE,
   error: DataUnavailable,
   staleTime: STALE_TIME,
 }) {}

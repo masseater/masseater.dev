@@ -2,7 +2,10 @@ import { Effect, Option, Record as Rec, Schema, pipe } from "effect";
 import type { Cause } from "effect";
 import { HttpServerResponse } from "effect/http";
 
-import { INTERNAL, deniedOf } from "./defects.ts";
+import { AccessDenied } from "#/access.ts";
+
+import { INTERNAL, refusalOf } from "./defects.ts";
+import type { Refusal } from "./defects.ts";
 
 /**
  * @hime5 plover.problem-details.problem-type
@@ -101,30 +104,65 @@ export const problemAnswer = (
     Effect.map((found) => problemResponse(found, {})),
   );
 
-/** @hime5 plover.problem-details.unauthorized */
-const UNAUTHORIZED = 401;
-
-/** @hime5 plover.problem-details.forbidden */
-const FORBIDDEN = 403;
-
 /** @hime5 plover.problem-details.defect */
 const DEFECT = 500;
 
-/** @hime5 plover.problem-details.denials */
-const DENIALS = {
-  unauthenticated: { status: UNAUTHORIZED, detail: "Sign in to use this service" },
-  forbidden: { status: FORBIDDEN, detail: "The signed-in person may not use this service" },
-} as const;
+/** @hime5 plover.problem-details.answer */
+interface Answer {
+  readonly status: number;
+  readonly detail: string;
+  readonly headers: Readonly<Record<string, string>>;
+}
+
+/** @hime5 plover.problem-details.refusals */
+const REFUSALS = {
+  unauthenticated: { status: 401, detail: "Sign in to use this service", headers: {} },
+  forbidden: { status: 403, detail: "The signed-in person may not use this service", headers: {} },
+  body: { status: 413, detail: "The request body is larger than the service accepts", headers: {} },
+  time: { status: 504, detail: "The service did not answer in time", headers: {} },
+  items: { status: DEFECT, detail: INTERNAL, headers: {} },
+} as const satisfies Readonly<Record<string, Answer>>;
+
+/** @hime5 plover.problem-details.too-many */
+const TOO_MANY = 429;
+
+/** @hime5 plover.problem-details.soon */
+const SOON = 1;
+
+const answerOf = (refusal: Refusal): Answer => {
+  if (Schema.is(AccessDenied)(refusal)) {
+    return REFUSALS[refusal.verdict];
+  }
+  if (refusal.kind === "rate") {
+    const seconds = `${refusal.retryAfterSeconds ?? SOON}`;
+    return {
+      status: TOO_MANY,
+      detail: "Too many calls to this service; try again later",
+      headers: { "retry-after": seconds },
+    };
+  }
+  return REFUSALS[refusal.kind];
+};
+
+/** @internal */
+export const refusalAnswer = (
+  url: string,
+  refusal: Refusal,
+): Effect.Effect<HttpServerResponse.HttpServerResponse> => {
+  const { status, detail, headers } = answerOf(refusal);
+  return problemOf(status, url, Option.some(detail)).pipe(
+    Effect.map((found) => problemResponse(found, headers)),
+  );
+};
 
 /** @internal */
 export const causeAnswer =
   (url: string) =>
   (cause: Cause.Cause<unknown>): Effect.Effect<HttpServerResponse.HttpServerResponse> =>
     cause.pipe(
-      deniedOf,
+      refusalOf,
       Option.match({
         onNone: () => problemAnswer(DEFECT, url, INTERNAL),
-        onSome: ({ verdict }) =>
-          problemAnswer(DENIALS[verdict].status, url, DENIALS[verdict].detail),
+        onSome: (refusal) => refusalAnswer(url, refusal),
       }),
     );

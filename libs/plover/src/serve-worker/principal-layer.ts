@@ -2,7 +2,7 @@ import { Effect, Option, pipe } from "effect";
 import type { Layer } from "effect";
 import { HttpRouter, HttpServerRequest } from "effect/http";
 
-import { CurrentPrincipal, Principals, anonymous } from "#/access.ts";
+import { CurrentClient, CurrentPrincipal, Principals, anonymous } from "#/access.ts";
 import type { Principal } from "#/access.ts";
 
 import { ACCESS_HEADER, accessSettings, accessVerified, remoteKeys } from "./access-check.ts";
@@ -56,6 +56,11 @@ const loginOf = (
 const throughLogin = (request: Request): Effect.Effect<Principal> =>
   loginSettings.pipe(Effect.flatMap(loginOf(request)));
 
+/** @hime5 plover.principal-layer.client-ip */
+const CLIENT_IP = "cf-connecting-ip";
+
+const clientOf = (request: Request): string => request.headers[CLIENT_IP] ?? "local";
+
 const principalOf = (request: Request): Effect.Effect<Principal> =>
   Effect.gen(function* resolve() {
     if (isLocal(request.headers["host"] ?? "")) {
@@ -81,7 +86,7 @@ export const principalLayer: Layer.Layer<never, never, HttpRouter.HttpRouter> =
             effect,
             CurrentPrincipal,
             Effect.cached(principalOf(request)),
-          ),
+          ).pipe(Effect.provideService(CurrentClient, clientOf(request))),
         ),
       ),
     { global: true },

@@ -1,6 +1,7 @@
 export {
   DATA_DIR,
   DATA_WORKER,
+  SHARD_SIZE,
   VIEW_THRESHOLD,
   YOUTUBE_RETENTION_DAYS,
   dayPath,

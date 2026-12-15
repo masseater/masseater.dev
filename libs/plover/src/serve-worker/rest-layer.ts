@@ -1,24 +1,19 @@
 import { Array as Arr, Effect, Layer, Option, Schema, pipe } from "effect";
 import type { Context } from "effect";
 import { Base64Url } from "effect/encoding";
-import { Headers, HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";
+import { Headers, HttpRouter, HttpServerResponse } from "effect/http";
+import type { HttpServerRequest } from "effect/http";
 
 import { apiPath } from "#/config/index.ts";
 import type { Remote } from "#/model/index.ts";
-import { answerOf, cursorOf, jsonText, methodOf, shapeOf } from "#/remote.ts";
+import { answerOf, jsonText, methodOf, shapeOf } from "#/remote.ts";
 import type { RemoteService, UnsupportedService } from "#/remote.ts";
 import { base, services } from "#/remotes/index.ts";
 
-import { BadArgs, decoded, envelopeOf, queriesIn, ran, wantedBy } from "./endpoint.ts";
+import { envelopeOf, queriesIn, ran, wantedBy } from "./endpoint.ts";
 import type { AnyEndpoint, Endpoint, Input, Queries, Wanted } from "./endpoint.ts";
-import {
-  PROBLEM_TYPE,
-  ProblemFields,
-  causeAnswer,
-  problemAnswer,
-  problemOf,
-} from "./problem-details.ts";
-import { sameOriginOnly } from "./same-origin.ts";
+import { PROBLEM_TYPE, ProblemFields, causeAnswer, problemOf } from "./problem-details.ts";
+import { idempotent, inputOf, inputRefused, sameOriginOnly } from "./rest-input.ts";
 
 /** @hime5 plover.rest-layer.json-type */
 const JSON_TYPE = "application/json";
@@ -31,9 +26,6 @@ const EMPTY = 204;
 
 /** @hime5 plover.rest-layer.unchanged */
 const UNCHANGED = 304;
-
-/** @hime5 plover.rest-layer.bad */
-const BAD = 400;
 
 /** @hime5 plover.rest-layer.rejected */
 const REJECTED = 422;
@@ -53,12 +45,6 @@ const TAG_START = 0;
 /** @hime5 plover.rest-layer.tag-bytes */
 const TAG_BYTES = 18;
 
-/** @hime5 plover.rest-layer.no-args */
-const NO_ARGS = "{}";
-
-/** @hime5 plover.rest-layer.bad-args */
-const BAD_ARGS = "The arguments do not fit the service's schema";
-
 /** @hime5 plover.rest-layer.request */
 type Request = HttpServerRequest.HttpServerRequest;
 
@@ -68,69 +54,10 @@ type Response = HttpServerResponse.HttpServerResponse;
 /** @hime5 plover.rest-layer.routed */
 type Routed = HttpRouter.HttpRouter | Remote;
 
-const paramOf = (request: Request, name: string): Option.Option<string> =>
-  pipe(
-    HttpServerRequest.toURL(request),
-    Option.flatMap((url) => Option.fromNullishOr(url.searchParams.get(name))),
-  );
-
-const nonEmpty = (text: string): string => {
-  if (text === "") {
-    return NO_ARGS;
-  }
-  return text;
-};
-
-const argsText = <Value, Failure>(
-  endpoint: Endpoint<Value, Failure>,
-  request: Request,
-): Effect.Effect<string, BadArgs> => {
-  if (methodOf(endpoint.service) === "GET") {
-    return paramOf(request, "args").pipe(
-      Option.getOrElse(() => NO_ARGS),
-      Effect.succeed,
-    );
-  }
-  return request.text.pipe(
-    Effect.mapBoth({ onFailure: () => BadArgs.make(), onSuccess: nonEmpty }),
-  );
-};
-
-const decodedCursor =
-  (request: Request) =>
-  (schema: Schema.Codec<unknown, unknown>): Effect.Effect<Option.Option<unknown>, BadArgs> =>
-    Option.match(paramOf(request, "cursor"), {
-      onNone: () => Effect.succeedNone,
-      onSome: (text) => decoded(schema)(text).pipe(Effect.asSome),
-    });
-
-const cursorText = <Value, Failure>(
-  endpoint: Endpoint<Value, Failure>,
-  request: Request,
-): Effect.Effect<Option.Option<unknown>, BadArgs> =>
-  endpoint.service.pipe(
-    cursorOf,
-    Option.match({
-      onNone: () => Effect.succeedNone,
-      onSome: decodedCursor(request),
-    }),
-  );
-
-const inputOf = <Value, Failure>(
-  endpoint: Endpoint<Value, Failure>,
-  request: Request,
-): Effect.Effect<Input, BadArgs> => {
-  const args = argsText(endpoint, request).pipe(Effect.flatMap(decoded(endpoint.service.args)));
-  return Effect.all({ args, cursor: cursorText(endpoint, request) }, { concurrency: 1 });
-};
-
 const textResponse =
   (status: number, cache: string, contentType: string) =>
   (body: string): Response =>
     HttpServerResponse.text(body, { status, contentType, headers: { "cache-control": cache } });
-
-const problem = (status: number, request: Request, detail: string): Effect.Effect<Response> =>
-  problemAnswer(status, request.url, detail);
 
 const digestOf = (body: string): Effect.Effect<ArrayBuffer> =>
   Effect.promise(() => crypto.subtle.digest("SHA-256", new TextEncoder().encode(body)));
@@ -220,13 +147,25 @@ const replied =
       }),
     );
 
+const repliedOnce =
+  <Value, Failure>(endpoint: Endpoint<Value, Failure>, request: Request, queries: Queries) =>
+  (input: Input): Effect.Effect<Response, never, Remote> => {
+    const reply = replied(endpoint, request, queries)(input);
+    if (methodOf(endpoint.service) !== "POST") {
+      return reply;
+    }
+    return jsonText(endpoint.service.args)(input.args).pipe(
+      Effect.flatMap((text) => idempotent(request, endpoint.service.key, text)(reply)),
+    );
+  };
+
 const handled =
   <Value, Failure>(endpoint: Endpoint<Value, Failure>, queries: Queries) =>
   (request: Request): Effect.Effect<Response, never, Remote> =>
     inputOf(endpoint, request).pipe(
       Effect.matchEffect({
-        onFailure: () => problem(BAD, request, BAD_ARGS),
-        onSuccess: replied(endpoint, request, queries),
+        onFailure: inputRefused(request),
+        onSuccess: repliedOnce(endpoint, request, queries),
       }),
       Effect.catchCause(causeAnswer(request.url)),
     );

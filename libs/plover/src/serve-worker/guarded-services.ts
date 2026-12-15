@@ -1,22 +1,24 @@
 import { Array as Arr, Effect, Layer, Option, Stream, pipe } from "effect";
 
-import { AccessDenied, AuthorizedPrincipal, CurrentPrincipal, accessOf } from "#/access.ts";
-import type { AccessPolicy, Principal } from "#/access.ts";
+import { AccessDenied, AuthorizedPrincipal, CurrentPrincipal, guardOf } from "#/access.ts";
+import type { AccessPolicy, Guarded, Principal } from "#/access.ts";
 import { registryLayer } from "#/atom/index.ts";
 import { implementations } from "#/implementations/index.ts";
 import type { Remote, ServerLayer } from "#/model/index.ts";
 import type { Implementation, RemoteService } from "#/remote.ts";
 import { services } from "#/remotes/index.ts";
 
+import { limited, rateLimited } from "./limited.ts";
+
 /** @hime5 plover.guarded-services.no-policy */
 const NO_POLICY =
   "This service has no access policy. Declare it with access: Access.public, Access.authenticated, Access.owner or Access.policy(...).";
 
-const policyOf = <Value, Failure>(
+const guardFor = <Value, Failure>(
   service: RemoteService<Remote, Value, Failure>,
-): Effect.Effect<AccessPolicy> =>
+): Effect.Effect<Guarded> =>
   service.pipe(
-    accessOf,
+    guardOf,
     Option.match({ onNone: () => Effect.die(NO_POLICY), onSome: Effect.succeed }),
   );
 
@@ -44,15 +46,18 @@ const guardedRun =
   (run: Implementation<Value, Failure>): Implementation<Value, Failure> =>
   (args, cursor) => {
     const result = run(args, cursor);
-    const admission = policyOf(service).pipe(Effect.flatMap(admitted(args)));
+    const admission = (guard: Guarded): Effect.Effect<Option.Option<Principal>> =>
+      rateLimited(service.key, guard).pipe(Effect.andThen(admitted(args)(guard.access)));
     if (Stream.isStream(result)) {
       const streamed = (principal: Option.Option<Principal>): typeof result =>
         result.pipe(Stream.provideService(AuthorizedPrincipal, principal));
-      return admission.pipe(Effect.map(streamed), Stream.unwrap);
+      return guardFor(service).pipe(Effect.flatMap(admission), Effect.map(streamed), Stream.unwrap);
     }
-    const ran = (principal: Option.Option<Principal>): typeof result =>
-      result.pipe(Effect.provideService(AuthorizedPrincipal, principal));
-    return admission.pipe(Effect.flatMap(ran));
+    const ran = (guard: Guarded): typeof result =>
+      Effect.provideServiceEffect(result, AuthorizedPrincipal, admission(guard)).pipe(
+        limited(guard),
+      );
+    return guardFor(service).pipe(Effect.flatMap(ran));
   };
 
 const guardedLayer = <Value, Failure>(

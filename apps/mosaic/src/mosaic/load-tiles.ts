@@ -8,11 +8,15 @@ import { jsonFile } from "./json-file.ts";
 /** @stability experimental */
 export const tilesFile = jsonFile({ span: "mosaic.tiles", schema: Tiles });
 
+/** @hime5 mosaic.load-tiles.most-tiles */
+const MOST_TILES = 100_000;
+
 /** @stability experimental */
 export class LoadTiles extends Query.Service<LoadTiles>()({
   access: Access.public,
   args: { path: Schema.String },
   success: Tiles,
+  maxItems: MOST_TILES,
   error: FileUnavailable,
   staleTime: "Infinity",
 }) {}

@@ -2,11 +2,21 @@ import type { Duration, Option, Schema } from "effect";
 import type { Reactivity } from "effect/reactivity";
 import { Query as EffectQuery } from "effect/ui";
 
-import { guarded, rememberAccess } from "./access.ts";
+import { guarded, rememberGuard } from "./access.ts";
 import type { AccessPolicy, Guarded } from "./access.ts";
 import { keyed } from "./keyed.ts";
 import type { NoArgs } from "./keyed.ts";
+import type { Limits } from "./limits.ts";
 import { rememberCursor } from "./remote.ts";
+
+/**
+ * @hime5 plover.query.items-bound
+ * @internal
+ */
+export type ItemsBound<Success extends EffectQuery.Service.NoServices> =
+  Success["Type"] extends readonly unknown[]
+    ? { readonly maxItems: number }
+    : { readonly maxItems?: never };
 
 type OptionsOf<Made> = Made extends (key: unknown, options: infer Options) => unknown
   ? Options & Guarded
@@ -18,26 +28,29 @@ function Service<Self>(): <
     | Readonly<Record<string, EffectQuery.Service.NoServices>> = NoArgs,
   Success extends EffectQuery.Service.NoServices = never,
   Error extends EffectQuery.Service.NoServices = Schema.Never,
->(options: {
-  readonly args?: Args | undefined;
-  readonly access: AccessPolicy;
-  readonly success: Success;
-  readonly error?: Error | undefined;
-  readonly staleTime: Duration.Input;
-  readonly idleTimeToLive?: Duration.Input | undefined;
-  readonly refetchInterval?:
-    | EffectQuery.RefetchInterval<
-        EffectQuery.Service.ArgsSchema<Args>["Type"],
-        Success["Type"],
-        Error["Type"]
-      >
-    | undefined;
-  readonly tags?: readonly EffectQuery.Tag[] | undefined;
-  readonly persist?: boolean | undefined;
-  readonly reactivityKeys?:
-    | ((args: EffectQuery.Service.ArgsSchema<Args>["Type"]) => Reactivity.KeysInput)
-    | undefined;
-}) => EffectQuery.Service<Self, string, EffectQuery.Service.ArgsSchema<Args>, Success, Error>;
+>(
+  options: {
+    readonly args?: Args | undefined;
+    readonly access: AccessPolicy;
+    readonly limits?: Limits | undefined;
+    readonly success: Success;
+    readonly error?: Error | undefined;
+    readonly staleTime: Duration.Input;
+    readonly idleTimeToLive?: Duration.Input | undefined;
+    readonly refetchInterval?:
+      | EffectQuery.RefetchInterval<
+          EffectQuery.Service.ArgsSchema<Args>["Type"],
+          Success["Type"],
+          Error["Type"]
+        >
+      | undefined;
+    readonly tags?: readonly EffectQuery.Tag[] | undefined;
+    readonly persist?: boolean | undefined;
+    readonly reactivityKeys?:
+      | ((args: EffectQuery.Service.ArgsSchema<Args>["Type"]) => Reactivity.KeysInput)
+      | undefined;
+  } & ItemsBound<Success>,
+) => EffectQuery.Service<Self, string, EffectQuery.Service.ArgsSchema<Args>, Success, Error>;
 function Service<Self>(): (...given: readonly never[]) => unknown {
   return guarded(keyed("Query.Service", EffectQuery.Service<Self>()));
 }
@@ -53,6 +66,7 @@ function InfiniteService<Self>(): <
 >(options: {
   readonly args?: Args | undefined;
   readonly access: AccessPolicy;
+  readonly limits?: Limits | undefined;
   readonly page: PageSchema;
   readonly items: (page: PageSchema["Type"]) => readonly Item[];
   readonly key: (item: NoInfer<Item>) => string;
@@ -88,7 +102,7 @@ function InfiniteService<Self>(): <
 function InfiniteService<Self>(): (...given: readonly never[]) => unknown {
   const made = keyed("Query.InfiniteService", EffectQuery.InfiniteService<Self>());
   return (key: unknown, options: OptionsOf<typeof made>): unknown =>
-    rememberAccess(rememberCursor(made(key, options), options.cursor), options.access);
+    rememberGuard(rememberCursor(made(key, options), options.cursor), options);
 }
 
 function StreamService<Self>(): <
@@ -100,6 +114,7 @@ function StreamService<Self>(): <
 >(options: {
   readonly args?: Args | undefined;
   readonly access: AccessPolicy;
+  readonly limits?: Limits | undefined;
   readonly success: Success;
   readonly error?: Error | undefined;
   readonly idleTimeToLive?: Duration.Input | undefined;
