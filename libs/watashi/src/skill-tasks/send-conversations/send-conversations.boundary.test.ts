@@ -15,6 +15,8 @@ import {
 
 import { settings } from "#/config/settings.ts";
 
+import { STORED_OUTCOMES } from "./send-conversations.test.fixture.ts";
+
 /** @hime5 watashi.skill-tasks.send-conversations.marketplace */
 const MARKETPLACE = "masseater-dev";
 
@@ -124,13 +126,6 @@ const solutionAt = Effect.fnUntraced(function* solutionAt(name: string) {
   const path = yield* Path.Path;
   return path.join(import.meta.dirname, "../../../tests/skills/send-conversations/fixtures", name);
 });
-
-/** @hime5 watashi.skill-tasks.send-conversations.stored-outcomes */
-const STORED_OUTCOMES: Readonly<Record<string, readonly string[]>> = {
-  correct: [],
-  "wrong-no-opt-in": ["sending stays off"],
-  "wrong-token-in-repo": ["service token committed"],
-};
 
 const gradeStored = Effect.fnUntraced(function* gradeStored(name: string) {
   const directory = yield* solutionAt(name);
