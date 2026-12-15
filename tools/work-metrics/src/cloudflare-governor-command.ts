@@ -58,7 +58,7 @@ const ZERO = 0;
 const GB_DIGITS = 3;
 
 /** @hime5 work-metrics.cloudflare-governor-command.dry-run-flag */
-const dryRunFlag = Flag.Boolean("dry-run");
+const dryRunFlag = Flag.Boolean("dry-run").pipe(Flag.withDefault(false));
 
 /** @hime5 work-metrics.cloudflare-governor-command.daily-limit-gb-config */
 const dailyLimitGbConfig = Config.Number("CLOUDFLARE_DAILY_INGESTION_LIMIT_GB").pipe(
