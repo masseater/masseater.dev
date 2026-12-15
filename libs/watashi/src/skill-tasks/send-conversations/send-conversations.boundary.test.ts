@@ -122,7 +122,7 @@ const problemsOf = Effect.fnUntraced(function* gradeSolution(directory: string) 
 
 const solutionAt = Effect.fnUntraced(function* solutionAt(name: string) {
   const path = yield* Path.Path;
-  return path.join(import.meta.dirname, "fixtures", name);
+  return path.join(import.meta.dirname, "../../../tests/skills/send-conversations/fixtures", name);
 });
 
 /** @hime5 watashi.skill-tasks.send-conversations.stored-outcomes */

@@ -14,6 +14,7 @@ export default defineConfig({
   },
   plugins: [lapse()],
   test: {
+    include: ["src/**/*.test.ts"],
     isolate: false,
     pool: "threads",
     testTimeout: 60_000,
