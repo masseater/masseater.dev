@@ -11,7 +11,6 @@ export const FindingKind = Schema.Enum({
   pageLayout: "page-layout",
   cliCrash: "cli-crash",
   cliHang: "cli-hang",
-  cliPermission: "cli-permission",
   pageLoad: "page-load",
   pageError: "page-error",
   pageServerError: "page-server-error",

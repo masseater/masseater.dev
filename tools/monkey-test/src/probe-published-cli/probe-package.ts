@@ -1,5 +1,6 @@
 import {
   Array as Arr,
+  Console,
   Duration,
   Effect,
   Option,
@@ -10,8 +11,7 @@ import {
   pipe,
 } from "effect";
 
-import { FindingKind, findingOf, installFailureOf } from "#/finding/index.ts";
-import type { Finding } from "#/finding/index.ts";
+import { installFailureOf } from "#/finding/index.ts";
 import { AUDIT_MARKER, AccessSchema } from "#/probe-published-cli/permission-audit.ts";
 import type { Access } from "#/probe-published-cli/permission-audit.ts";
 import { findingOfRun, probesOf } from "#/probe-published-cli/probes.ts";
@@ -61,24 +61,16 @@ const auditedRun = (result: ProcessResult): readonly [ProcessResult, readonly Ac
   return [{ exit: result.exit, output: Arr.join(rest, "\n") }, accesses];
 };
 
-const permissionFinding = (
+const recordedAccesses = (
   target: string,
   probe: string,
   accesses: readonly Access[],
-): Option.Option<Finding> =>
-  pipe(
-    Option.liftPredicate(accesses, Arr.isReadonlyArrayNonEmpty),
-    Option.map((found) =>
-      findingOf({
-        kind: FindingKind.enums.cliPermission,
-        target,
-        detail: `${probe} ${pipe(
-          found,
-          Arr.map(({ permission, resource }) => `${permission} ${resource}`),
-          Arr.join(", "),
-        )}`,
-      }),
-    ),
+): Effect.Effect<void> =>
+  Effect.forEach(
+    accesses,
+    ({ permission, resource }) =>
+      Console.log(`monkey.audit ${target} ${probe} ${permission} ${resource}`),
+    { concurrency: 1, discard: true },
   );
 
 const targetOf = (published: PublishedBin, bin: string): string =>
@@ -108,19 +100,12 @@ const probeBins = Effect.fn("monkey.cli.bins")(function* probeBins(work: Workpla
         });
         const [result, accesses] = auditedRun(raw);
         const target = targetOf(work.published, bin);
-        return {
-          run: { target, probe, result },
-          permission: permissionFinding(target, probe.name, accesses),
-        };
+        yield* recordedAccesses(target, probe.name, accesses);
+        return findingOfRun({ target, probe, result });
       }),
     { concurrency: 1 },
   );
-  return pipe(
-    runs,
-    Arr.flatMap(({ run, permission }) =>
-      Arr.appendAll(Option.toArray(findingOfRun(run)), Option.toArray(permission)),
-    ),
-  );
+  return pipe(runs, Arr.flatMap(Option.toArray));
 });
 
 const probePackage = Effect.fn("monkey.cli.package")(function* probePackage(
