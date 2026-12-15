@@ -44,18 +44,12 @@ jobs:
         with:
           persist-credentials: false
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+        uses: masseater/ecosystems/.github/shared-actions/setup@ccc2b1b226c41ae5852cf3b6687090247f31774c
         with:
           cache: "true"
-          save: "false"
-          session-path: "false"
-          native: "false"
-          tools: ""
-          rust-cache: "true"
-          sccache: "false"
-          telemetry: "false"
+          toolchain: none
       - if: inputs.credentials != 'root'
-        uses: masseater/ecosystems/.github/shared-actions/credentials@4db005c5dcf336b208019830ff9b7f3153965bd2
+        uses: masseater/ecosystems/.github/shared-actions/credentials@ccc2b1b226c41ae5852cf3b6687090247f31774c
         with:
           only: ""
       - if: inputs.credentials == 'github'
@@ -84,4 +78,4 @@ jobs:
     permissions:
       actions: read
       contents: read
-    uses: masseater/ecosystems/.github/workflows/finished.yml@4db005c5dcf336b208019830ff9b7f3153965bd2
+    uses: masseater/ecosystems/.github/workflows/finished.yml@ccc2b1b226c41ae5852cf3b6687090247f31774c

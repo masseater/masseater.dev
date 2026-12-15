@@ -66,9 +66,9 @@ test("the workflow file is read from the workflow ref", () => {
   expect(
     workflowFile({
       ...PUSH,
-      workflow_ref: "masseater/masseater.dev/.github/workflows/autofix.yml@refs/heads/main",
+      workflow_ref: "masseater/masseater.dev/.github/workflows/release.yml@refs/heads/main",
     }),
-  ).toStrictEqual(Option.some("autofix.yml"));
+  ).toStrictEqual(Option.some("release.yml"));
   expect(workflowFile({ ...PUSH, workflow_ref: "malformed" })).toStrictEqual(Option.none());
 });
 
@@ -133,10 +133,10 @@ test("the real atproto list grants only the bootstrap environment of masseater.d
 });
 
 test("a bot workflow in an unlisted repository is granted for that repository alone", () => {
-  const autofix = jobIn({ repository: UNLISTED, workflow: "autofix.yml" });
+  const release = jobIn({ repository: UNLISTED, workflow: "release.yml" });
 
-  expect(isGranted(BROKER_GRANTS)(autofix)).toBe(true);
-  expect(workflowGrant(BROKER_GRANTS.workflows)(autofix)).toStrictEqual(
+  expect(isGranted(BROKER_GRANTS)(release)).toBe(true);
+  expect(workflowGrant(BROKER_GRANTS.workflows)(release)).toStrictEqual(
     Option.some({
       permissions: { contents: "write", pull_requests: "write", metadata: "read" },
       repositories: [UNLISTED],
@@ -164,7 +164,7 @@ test("a workflow outside the workflow table in an unlisted repository is not gra
   const deploy = jobIn({ repository: UNLISTED, workflow: "deploy.yml" });
   const outsideWorkflows = {
     ...deploy,
-    workflow_ref: `masseater/${UNLISTED}/scripts/autofix.yml@refs/heads/main`,
+    workflow_ref: `masseater/${UNLISTED}/scripts/release.yml@refs/heads/main`,
   };
 
   expect(workflowGrant(BROKER_GRANTS.workflows)(deploy)).toStrictEqual(Option.none());
@@ -221,42 +221,42 @@ const asked = (answer: boolean) => (): Effect.Effect<boolean> => Effect.succeed(
 const unasked = (repository: string): Effect.Effect<boolean> =>
   Effect.die(`${repository} must not be looked up`);
 
-/** @hime5 repositories.github-oidc.test.autofix */
-const AUTOFIX = jobIn({ repository: UNLISTED, workflow: "autofix.yml" });
+/** @hime5 repositories.github-oidc.test.bot-release */
+const BOT_RELEASE = jobIn({ repository: UNLISTED, workflow: "release.yml" });
 
 test("a bot workflow in a fork of someone else's repository gets no workflow grant and is not granted", () =>
   Effect.runPromise(
     Effect.gen(function* fork() {
-      const grants = yield* grantsIn(AUTOFIX, asked(false));
+      const grants = yield* grantsIn(BOT_RELEASE, asked(false));
 
-      expect(workflowGrant(grants.workflows)(AUTOFIX)).toStrictEqual(Option.none());
-      expect(isGranted(grants)(AUTOFIX)).toBe(false);
+      expect(workflowGrant(grants.workflows)(BOT_RELEASE)).toStrictEqual(Option.none());
+      expect(isGranted(grants)(BOT_RELEASE)).toBe(false);
     }),
   ));
 
 test("a bot workflow in the owner's own repository keeps its workflow grant", () =>
   Effect.runPromise(
     Effect.gen(function* source() {
-      const grants = yield* grantsIn(AUTOFIX, (repository) =>
+      const grants = yield* grantsIn(BOT_RELEASE, (repository) =>
         Effect.succeed(repository === UNLISTED),
       );
 
       expect(grants.workflows).toStrictEqual(BROKER_GRANTS.workflows);
-      expect(isGranted(grants)(AUTOFIX)).toBe(true);
+      expect(isGranted(grants)(BOT_RELEASE)).toBe(true);
     }),
   ));
 
 test("a fork listed by id keeps its listed grants but loses the workflow grant", () =>
   Effect.runPromise(
     Effect.gen(function* listedFork() {
-      const autofix = {
-        ...jobIn({ repository: "masseater.dev", workflow: "autofix.yml" }),
+      const release = {
+        ...jobIn({ repository: "masseater.dev", workflow: "release.yml" }),
         repository_id: PUSH.repository_id,
       };
-      const grants = yield* grantsIn(autofix, asked(false));
+      const grants = yield* grantsIn(release, asked(false));
 
-      expect(workflowGrant(grants.workflows)(autofix)).toStrictEqual(Option.none());
-      expect(isGranted(grants)(autofix)).toBe(true);
+      expect(workflowGrant(grants.workflows)(release)).toStrictEqual(Option.none());
+      expect(isGranted(grants)(release)).toBe(true);
     }),
   ));
 

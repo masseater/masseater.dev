@@ -5,52 +5,12 @@ on:
 
 permissions: {}
 
-env:
-  TAKUMI_GUARD_TOKEN: ${{ secrets.TAKUMI_GUARD_TOKEN }}
-
-concurrency:
-  group: release
-  cancel-in-progress: false
-
 jobs:
-  dispatch:
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+  release:
     permissions:
       actions: write
       contents: read
       id-token: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
-        with:
-          save: "false"
-          native: "false"
-          cache: "true"
-          session-path: "false"
-          tools: ""
-          rust-cache: "false"
-          sccache: "false"
-          telemetry: "false"
-      - run: vp exec msch publish dispatch main
-        working-directory: ${{ steps.setup.outputs.root }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@4db005c5dcf336b208019830ff9b7f3153965bd2
-        with:
-          only: github
-      - run: vp exec msch publish propose main
-        working-directory: ${{ steps.setup.outputs.root }}
-        env:
-          GH_TOKEN: ${{ env.GITHUB_APP_TOKEN }}
-
-  finished:
-    needs: [dispatch]
-    if: always()
-    permissions:
-      actions: read
-      contents: read
-    uses: masseater/ecosystems/.github/workflows/finished.yml@4db005c5dcf336b208019830ff9b7f3153965bd2
+    uses: masseater/ecosystems/.github/workflows/release.yml@ccc2b1b226c41ae5852cf3b6687090247f31774c
+    secrets:
+      TAKUMI_GUARD_TOKEN: ${{ secrets.TAKUMI_GUARD_TOKEN }}

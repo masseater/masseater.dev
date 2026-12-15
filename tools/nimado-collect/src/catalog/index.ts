@@ -7,8 +7,12 @@ export {
   YOUTUBE_FILE,
   jstDate,
   loadCatalog,
+  loadDay,
+  loadDays,
   loadViews,
+  removeDays,
   saveCatalog,
+  saveDay,
   saveViews,
 } from "./state.ts";
 export { keepOnly, observe, pickVideos } from "./view-state.ts";

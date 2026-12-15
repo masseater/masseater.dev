@@ -46,16 +46,10 @@ jobs:
           persist-credentials: false
       - run: git fetch --unshallow --filter=blob:none origin
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+        uses: masseater/ecosystems/.github/shared-actions/setup@ccc2b1b226c41ae5852cf3b6687090247f31774c
         with:
           cache: "true"
-          save: "false"
-          session-path: "false"
-          native: "false"
-          tools: ""
-          rust-cache: "true"
-          sccache: "false"
-          telemetry: "false"
+          toolchain: none
       - id: stacks
         working-directory: ${{ steps.setup.outputs.root }}
         run: vp run -r deploy-stacks
@@ -79,16 +73,10 @@ jobs:
           persist-credentials: false
       - run: git fetch --unshallow --filter=blob:none origin
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+        uses: masseater/ecosystems/.github/shared-actions/setup@ccc2b1b226c41ae5852cf3b6687090247f31774c
         with:
           cache: "true"
-          save: "false"
-          session-path: "false"
-          native: "false"
-          tools: ""
-          rust-cache: "true"
-          sccache: "false"
-          telemetry: "false"
+          toolchain: none
       - run: vp run -r atproto-password
         working-directory: ${{ steps.setup.outputs.root }}
         continue-on-error: true
@@ -125,16 +113,10 @@ jobs:
         with:
           persist-credentials: false
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+        uses: masseater/ecosystems/.github/shared-actions/setup@ccc2b1b226c41ae5852cf3b6687090247f31774c
         with:
           cache: "true"
-          save: "false"
-          session-path: "false"
-          native: "false"
-          tools: ""
-          rust-cache: "true"
-          sccache: "false"
-          telemetry: "false"
+          toolchain: none
       - run: vp run -r deploy:tailnet
         working-directory: ${{ steps.setup.outputs.root }}
         env:
@@ -163,16 +145,10 @@ jobs:
         with:
           persist-credentials: false
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+        uses: masseater/ecosystems/.github/shared-actions/setup@ccc2b1b226c41ae5852cf3b6687090247f31774c
         with:
           cache: "true"
-          save: "false"
-          session-path: "false"
-          native: "false"
-          tools: ""
-          rust-cache: "true"
-          sccache: "false"
-          telemetry: "false"
+          toolchain: none
       - run: vp run -r deploy:broker
         working-directory: ${{ steps.setup.outputs.root }}
         env:
@@ -207,20 +183,14 @@ jobs:
         with:
           persist-credentials: false
       - run: git fetch --unshallow --filter=blob:none origin
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@4db005c5dcf336b208019830ff9b7f3153965bd2
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@ccc2b1b226c41ae5852cf3b6687090247f31774c
         with:
           only: ""
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+        uses: masseater/ecosystems/.github/shared-actions/setup@ccc2b1b226c41ae5852cf3b6687090247f31774c
         with:
           cache: "true"
-          save: "false"
-          session-path: "false"
-          native: "false"
-          tools: ""
-          rust-cache: "true"
-          sccache: "false"
-          telemetry: "false"
+          toolchain: none
       - run: vp run -r deploy-production
         working-directory: ${{ steps.setup.outputs.root }}
         env:
@@ -255,20 +225,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@4db005c5dcf336b208019830ff9b7f3153965bd2
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@ccc2b1b226c41ae5852cf3b6687090247f31774c
         with:
           only: ""
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+        uses: masseater/ecosystems/.github/shared-actions/setup@ccc2b1b226c41ae5852cf3b6687090247f31774c
         with:
           cache: "true"
-          save: "false"
-          session-path: "false"
-          native: "false"
-          tools: ""
-          rust-cache: "true"
-          sccache: "false"
-          telemetry: "false"
+          toolchain: none
       - run: vp run -r deploy:zone
         working-directory: ${{ steps.setup.outputs.root }}
       - run: vp run -r record-stage
@@ -293,16 +257,10 @@ jobs:
         with:
           persist-credentials: false
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@4db005c5dcf336b208019830ff9b7f3153965bd2
+        uses: masseater/ecosystems/.github/shared-actions/setup@ccc2b1b226c41ae5852cf3b6687090247f31774c
         with:
           cache: "true"
-          save: "false"
-          session-path: "false"
-          native: "false"
-          tools: ""
-          rust-cache: "true"
-          sccache: "false"
-          telemetry: "false"
+          toolchain: none
       - run: vp run -r github-token
         working-directory: ${{ steps.setup.outputs.root }}
       - run: vp run -r deploy:github

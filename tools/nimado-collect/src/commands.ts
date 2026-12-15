@@ -1,5 +1,5 @@
 import { YOUTUBE_RETENTION_DAYS } from "@masseater.dev/nimado";
-import { Cause, Config, Console, Effect, Option } from "effect";
+import { Array as Arr, Cause, Config, Console, Effect, Option, Schema } from "effect";
 import { Flag } from "effect/cli";
 
 import { NICO_FILE, YOUTUBE_FILE, jstDate, loadCatalog, saveCatalog } from "#/catalog/index.ts";
@@ -81,21 +81,40 @@ const collectYoutube = Effect.fn("collect.youtube")(function* collectYoutube(sta
   });
 });
 
+/** @hime5 nimado-collect.commands.tagged-error */
+const taggedError = Schema.TaggedError;
+
+export class CollectFailed extends taggedError<CollectFailed, { readonly brand: unique symbol }>()(
+  "CollectFailed",
+  { failed: Schema.Array(Schema.String) },
+) {}
+
 const tolerate =
   (name: string) =>
   <Value, Failure, Requirements>(
     collect: Effect.Effect<Value, Failure, Requirements>,
-  ): Effect.Effect<void, never, Requirements> =>
+  ): Effect.Effect<Option.Option<string>, never, Requirements> =>
     collect.pipe(
-      Effect.asVoid,
+      Effect.as(Option.none<string>()),
       Effect.catchCause((cause) =>
-        Console.error(`${name} failed, so publish uses its last state\n${Cause.pretty(cause)}`),
+        Console.error(`${name} failed\n${Cause.pretty(cause)}`).pipe(Effect.as(Option.some(name))),
       ),
     );
 
 /** @internal */
 export const collectAll = Effect.fn("collect.all")(function* collectAll(state: string) {
-  yield* tolerate("catalog")(collectCatalog(state));
-  yield* tolerate("nico")(collectNico(state));
-  yield* tolerate("youtube")(collectYoutube(state));
+  const outcomes = yield* Effect.all(
+    [
+      tolerate("catalog")(collectCatalog(state)),
+      tolerate("nico")(collectNico(state)),
+      tolerate("youtube")(collectYoutube(state)),
+    ],
+    { concurrency: 1 },
+  );
+  yield* Effect.succeed(Arr.getSomes(outcomes)).pipe(
+    Effect.filterOrFail(
+      (failed) => Arr.isReadonlyArrayEmpty(failed),
+      (failed) => CollectFailed.make({ failed }),
+    ),
+  );
 });

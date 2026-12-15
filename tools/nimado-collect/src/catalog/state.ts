@@ -1,6 +1,7 @@
+import { DayViews } from "@masseater.dev/nimado";
 import { inSqliteStore } from "@r_masseater/node-repo/sqlite-store";
 import type { StoreUse } from "@r_masseater/node-repo/sqlite-store";
-import { DateTime, Effect, Option, Path, String as Str, pipe } from "effect";
+import { Array as Arr, DateTime, Effect, Option, Path, Schema, String as Str, pipe } from "effect";
 import { KeyValueStore } from "effect/persistence";
 
 import { Catalog } from "./catalog.ts";
@@ -34,6 +35,14 @@ export const YOUTUBE_FILE = "youtube.db";
 
 /** @hime5 nimado-collect.state.key */
 const KEY = "state";
+
+/** @hime5 nimado-collect.state.days-key */
+const DAYS_KEY = "days";
+
+/** @hime5 nimado-collect.state.day-list */
+const DayList = Schema.Array(Schema.String);
+
+const dayKey = (date: string): string => `${DAYS_KEY}/${date}`;
 
 export const jstDate = (offsetDays: number): Effect.Effect<string> =>
   DateTime.now.pipe(
@@ -101,4 +110,88 @@ export const saveViews = Effect.fn("state.views.save")(function* saveViewsTo({
   yield* inStore({ state, file }, (store) =>
     KeyValueStore.toSchemaStore(store, ViewState).set(KEY, value),
   );
+});
+
+/** @internal */
+export const loadDays = Effect.fn("state.days.load")(function* loadDaysFrom({
+  state,
+  file,
+}: Readonly<{ state: string; file: string }>) {
+  const stored = yield* inStore({ state, file }, (store) =>
+    KeyValueStore.toSchemaStore(store, DayList).get(DAYS_KEY),
+  );
+  return Option.getOrElse(stored, (): readonly string[] => []);
+});
+
+/** @internal */
+export const loadDay = Effect.fn("state.day.load")(function* loadDayFrom({
+  state,
+  file,
+  date,
+}: Readonly<{ state: string; file: string; date: string }>) {
+  return yield* inStore({ state, file }, (store) =>
+    KeyValueStore.toSchemaStore(store, DayViews).get(dayKey(date)),
+  );
+});
+
+const writeDays = Effect.fn("state.days.write")(function* writeDaysTo<Failure>({
+  state,
+  file,
+  days,
+  change,
+}: Readonly<{
+  state: string;
+  file: string;
+  days: readonly string[];
+  change: (store: KeyValueStore.KeyValueStore) => Effect.Effect<unknown, Failure>;
+}>) {
+  yield* inStore({ state, file }, (store) =>
+    change(store).pipe(
+      Effect.andThen(KeyValueStore.toSchemaStore(store, DayList).set(DAYS_KEY, days)),
+    ),
+  );
+});
+
+/** @internal */
+export const saveDay = Effect.fn("state.day.save")(function* saveDayTo({
+  state,
+  file,
+  date,
+  views,
+}: Readonly<{ state: string; file: string; date: string; views: typeof DayViews.Type }>) {
+  const known = yield* loadDays({ state, file });
+  const days = pipe(
+    [...known, date],
+    Arr.dedupe,
+    Arr.sortWith((day) => day, Str.Order),
+  );
+  yield* writeDays({
+    state,
+    file,
+    days,
+    change: (store) => KeyValueStore.toSchemaStore(store, DayViews).set(dayKey(date), views),
+  });
+});
+
+/** @internal */
+export const removeDays = Effect.fn("state.days.remove")(function* removeDaysFrom({
+  state,
+  file,
+  dates,
+}: Readonly<{ state: string; file: string; dates: readonly string[] }>) {
+  const known = yield* loadDays({ state, file });
+  const days = pipe(
+    known,
+    Arr.filter((day) => !Arr.contains(dates, day)),
+  );
+  yield* writeDays({
+    state,
+    file,
+    days,
+    change: (store) =>
+      Effect.forEach(dates, (date) => store.remove(dayKey(date)), {
+        concurrency: 1,
+        discard: true,
+      }),
+  });
 });
