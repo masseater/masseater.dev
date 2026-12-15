@@ -25,6 +25,12 @@ const ALCHEMY_PREFIX = "alchemy";
 /** @hime5 work-metrics.stack-analysis.ts-suffix */
 const TS_SUFFIX = ".ts";
 
+/** @hime5 work-metrics.stack-analysis.traced-props */
+const TRACED_PROPS = ["tracedStackProps", "bootstrapTracedStackProps"];
+
+/** @hime5 work-metrics.stack-analysis.sampled-props */
+const SAMPLED_PROPS = ["sampledStackProps", "bootstrapSampledStackProps"];
+
 /** @hime5 work-metrics.stack-analysis.worker-declaration */
 export type WorkerDeclaration = Readonly<{
   workerId: string;
@@ -217,6 +223,12 @@ const workerFromCall = (
   return Option.none();
 };
 
+const callsSampled = (call: CallExprNode): boolean =>
+  pipe(
+    SAMPLED_PROPS,
+    Arr.some((name) => isIdentifierCallee(call, name)),
+  );
+
 const inspectStackCall = (
   node: CallExprNode,
   bindings: ReadonlyMap<string, ExprNode>,
@@ -228,11 +240,11 @@ const inspectStackCall = (
   worker: Option.Option<WorkerDeclaration>;
 }> => {
   let traced = false;
-  let sampled = isIdentifierCallee(node, "sampledStackProps");
+  let sampled = callsSampled(node);
   if (isIdentifierCallee(node, "Stack")) {
     for (const arg of node.arguments) {
-      traced ||= arg.type === "Identifier" && arg.name === "tracedStackProps";
-      sampled ||= arg.type === "CallExpression" && isIdentifierCallee(arg, "sampledStackProps");
+      traced ||= arg.type === "Identifier" && pipe(TRACED_PROPS, Arr.contains(arg.name));
+      sampled ||= arg.type === "CallExpression" && callsSampled(arg);
     }
   }
   const isTracing = isIdentifierCallee(node, "withWorkersTracing");

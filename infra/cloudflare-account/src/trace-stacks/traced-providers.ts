@@ -63,29 +63,47 @@ const demotedRate = (
   Effect.Services<ReadRate> | CloudflareEnvironment
 > => accountIdOf.pipe(Effect.flatMap((accountId) => demotedRateOf(accountId, scriptName)));
 
-/** @hime5 cloudflare-account.traced-providers.cloudflare-providers */
-const cloudflareProviders = withWorkersTracing({ demotedRate })(providers());
-
 /** @hime5 cloudflare-account.traced-providers.state-observability */
 const STATE_OBSERVABILITY = {
   enabled: true,
   logs: { enabled: true, invocationLogs: false },
 };
 
+/** @hime5 cloudflare-account.traced-providers.cloudflare-providers */
+const cloudflareProviders = providers();
+
+/** @hime5 cloudflare-account.traced-providers.stack-state */
+const stackState = state({ observability: STATE_OBSERVABILITY });
+
 /**
  * @hime5 cloudflare-account.traced-providers.traced-stack-props
  * @internal
  */
 export const tracedStackProps = {
-  providers: ploverProviders.pipe(Layer.provideMerge(cloudflareProviders)),
-  state: state({ observability: STATE_OBSERVABILITY }),
+  providers: cloudflareProviders.pipe(withWorkersTracing({ demotedRate }), (traced) =>
+    ploverProviders.pipe(Layer.provideMerge(traced)),
+  ),
+  state: stackState,
 };
 
 /** @internal */
-export const sampledStackProps = (sampling: Sampling): typeof tracedStackProps => {
-  const sampled = withWorkersTracing({ ...sampling, demotedRate })(providers());
-  return {
-    providers: ploverProviders.pipe(Layer.provideMerge(sampled)),
-    state: state({ observability: STATE_OBSERVABILITY }),
-  };
-};
+export const sampledStackProps = (sampling: Sampling): typeof tracedStackProps => ({
+  providers: cloudflareProviders.pipe(withWorkersTracing({ ...sampling, demotedRate }), (traced) =>
+    ploverProviders.pipe(Layer.provideMerge(traced)),
+  ),
+  state: stackState,
+});
+
+/** @internal */
+export const bootstrapSampledStackProps = (sampling: Sampling): typeof tracedStackProps => ({
+  providers: cloudflareProviders.pipe(withWorkersTracing(sampling), (traced) =>
+    ploverProviders.pipe(Layer.provideMerge(traced)),
+  ),
+  state: stackState,
+});
+
+/**
+ * @hime5 cloudflare-account.traced-providers.bootstrap-traced-stack-props
+ * @internal
+ */
+export const bootstrapTracedStackProps: typeof tracedStackProps = bootstrapSampledStackProps({});

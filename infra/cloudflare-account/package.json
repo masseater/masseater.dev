@@ -9,6 +9,7 @@
   },
   "exports": {
     "./account": "./src/provision-account/index.ts",
+    "./demotions": "./src/keep-demotions/index.ts",
     "./zone": "./src/zone.ts",
     "./edge-guard": "./src/guard-edge/index.ts",
     "./traced-providers": "./src/trace-stacks/index.ts",
