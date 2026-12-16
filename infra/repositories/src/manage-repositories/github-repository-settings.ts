@@ -1,11 +1,17 @@
+import { isResolved } from "alchemy/Diff";
+import type { Diff } from "alchemy/Diff";
 import type { Input } from "alchemy/Input";
 import { succeed } from "alchemy/Provider";
 import type { Provider } from "alchemy/Provider";
 import { Resource } from "alchemy/Resource";
-import { Effect } from "effect";
+import { Effect, Option } from "effect";
 
 import { OWNER, updateRepository } from "./github-repositories.ts";
-import type { ManagedRepository, RepositorySettingsProps } from "./github-repositories.ts";
+import type {
+  ManagedRepository,
+  RepositoryLabel,
+  RepositorySettingsProps,
+} from "./github-repositories.ts";
 
 /** @hime5 repositories.github-repository-settings.repository-settings-resource */
 export type RepositorySettingsResource = Resource<
@@ -19,8 +25,21 @@ const RepositorySettings = Resource<RepositorySettingsResource>(
   { defaultRemovalPolicy: "retain" },
 );
 
+const diffSettings = ({
+  news,
+}: Readonly<{ news: Input<RepositorySettingsProps> }>): Effect.Effect<Diff | undefined> => {
+  if (!isResolved(news)) {
+    return Effect.undefined;
+  }
+  if (Option.isSome(Option.fromNullishOr(news.labels))) {
+    return Effect.succeed({ action: "update" });
+  }
+  return Effect.undefined;
+};
+
 /** @hime5 repositories.github-repository-settings.settings-provider */
 export const settingsProvider = succeed(RepositorySettings, {
+  diff: diffSettings,
   reconcile: Effect.fn(function* reconcile({ news }) {
     yield* updateRepository(news);
     return news;
@@ -40,18 +59,63 @@ const MASSEATER_DEV = 1_411_948_414;
 /** @hime5 repositories.github-repository-settings.issue-repositories */
 const ISSUE_REPOSITORIES: ReadonlySet<number> = new Set([MASSEATER_DEV]);
 
+/** @hime5 repositories.github-repository-settings.issue-labels */
+export const ISSUE_LABELS: readonly RepositoryLabel[] = [
+  {
+    name: "project",
+    color: "7381f7",
+    description: "まだ存在しない新しいアプリ・サービス・独立ツールをゼロから作る",
+  },
+  {
+    name: "bug",
+    color: "d73a4a",
+    description: "落ちる・誤動作する・誤判定する・権限や情報が漏れる欠陥を正す",
+  },
+  {
+    name: "feature",
+    color: "0075ca",
+    description: "既存のプロダクト・ツールに新しい画面・API・コマンド・設定項目を足す",
+  },
+  {
+    name: "improve",
+    color: "0e8a16",
+    description: "機能は増やさず、速度・費用・精度・使い勝手など外から測れる品質を上げる",
+  },
+  {
+    name: "refactor",
+    color: "6e7781",
+    description: "外から見える機能は変えず、重複統合・不要物撤去・移設・検査強制で内部を整える",
+  },
+];
+
+const labelsOf = (
+  repository: ManagedRepository,
+): Readonly<{ labels?: readonly RepositoryLabel[] }> => {
+  if (!ISSUE_REPOSITORIES.has(repository.id)) {
+    return {};
+  }
+  return { labels: ISSUE_LABELS };
+};
+
+export const settingsPropsOf = (
+  repository: ManagedRepository,
+): Omit<RepositorySettingsProps, "name"> => ({
+  owner: OWNER,
+  allowUpdateBranch: true,
+  squashMergeCommitTitle: "PR_TITLE",
+  secretScanning: !repository.private,
+  actionsCreatePullRequests: ACTIONS_PULL_REQUEST_REPOSITORIES.has(repository.id),
+  collaboratorPullRequests: !repository.private,
+  vulnerabilityReporting: !repository.private,
+  issues: ISSUE_REPOSITORIES.has(repository.id),
+  ...labelsOf(repository),
+});
+
 export const settingsOf = (
   repository: ManagedRepository,
   name: Input<string>,
 ): Effect.Effect<unknown, never, Provider<RepositorySettingsResource>> =>
   RepositorySettings(`RepositorySettings${repository.id}`, {
-    owner: OWNER,
     name,
-    allowUpdateBranch: true,
-    squashMergeCommitTitle: "PR_TITLE",
-    secretScanning: !repository.private,
-    actionsCreatePullRequests: ACTIONS_PULL_REQUEST_REPOSITORIES.has(repository.id),
-    collaboratorPullRequests: !repository.private,
-    vulnerabilityReporting: !repository.private,
-    issues: ISSUE_REPOSITORIES.has(repository.id),
+    ...settingsPropsOf(repository),
   });

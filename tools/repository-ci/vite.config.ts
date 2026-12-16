@@ -4,7 +4,6 @@ import { defineConfig } from "vite-plus";
 export default defineConfig({
   run: {
     tasks: {
-      "deploy-failure": { command: "node bin/deploy-failure.ts", cache: false },
       "deploy-stacks": { command: "node bin/deploy-stacks.ts", cache: false },
       "find-persist-run": { command: "node bin/find-persist-run.ts", cache: false },
       "pack-persist": { command: "node bin/pack-persist.ts", cache: false },

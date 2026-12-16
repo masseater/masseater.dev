@@ -5,7 +5,7 @@ import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, expect, test, vi } from "vite-plus/test";
 
 import { unarchive, updateRepository } from "./github-repositories.ts";
-import type { RepositorySettingsProps } from "./github-repositories.ts";
+import type { RepositoryLabel, RepositorySettingsProps } from "./github-repositories.ts";
 
 /** @hime5 repositories.github-repositories.test.api */
 const API = "https://api.github.com";
@@ -245,5 +245,256 @@ test("unarchives only the archived repositories whose ids it is given", () =>
 
       expect(routesOf(calls)).toStrictEqual(["PATCH /repos/masseater/revived"]);
       expect(pipe(calls, Arr.map(archivedOf))).toStrictEqual([Option.some({ archived: false })]);
+    }),
+  ));
+
+/** @hime5 repositories.github-repositories.test.label-page-size */
+const LABEL_PAGE_SIZE = 100;
+
+/** @hime5 repositories.github-repositories.test.second-page */
+const SECOND_PAGE = "2";
+
+/** @hime5 repositories.github-repositories.test.declared-labels */
+const DECLARED_LABELS: readonly RepositoryLabel[] = [
+  { name: "project", color: "7381f7", description: "新規アプリ" },
+  { name: "bug", color: "d73a4a", description: "欠陥を正す" },
+  { name: "feature", color: "0075ca", description: "機能を足す" },
+  { name: "improve", color: "0e8a16", description: "品質を上げる" },
+  { name: "refactor", color: "6e7781", description: "内部を整える" },
+];
+
+/** @hime5 repositories.github-repositories.test.label-payload */
+const LabelPayload = Schema.fromJsonString(
+  Schema.Struct({
+    name: Schema.optionalKey(Schema.String),
+    new_name: Schema.optionalKey(Schema.String),
+    color: Schema.optionalKey(Schema.String),
+    description: Schema.optionalKey(Schema.String),
+  }),
+);
+
+/** @hime5 repositories.github-repositories.test.existing-label-input */
+type ExistingLabelInput = Readonly<{
+  id: number;
+  name: string;
+  color: string;
+  description?: string;
+}>;
+
+/** @hime5 repositories.github-repositories.test.existing-label */
+type ExistingLabel = Readonly<{
+  id: number;
+  node_id: string;
+  url: string;
+  name: string;
+  color: string;
+  description: string | null;
+  default: boolean;
+  archived_at: null;
+  archived_by: null;
+}>;
+
+const absent = (): null => Option.getOrNull(Option.none());
+
+const emptyResponse = (): Response => new Response(absent(), { status: NO_CONTENT });
+
+const existingLabel = ({ id, name, color, description }: ExistingLabelInput): ExistingLabel => ({
+  id,
+  node_id: `LA_${String(id)}`,
+  url: `${API}${REPOSITORY}/labels/${encodeURIComponent(name)}`,
+  name,
+  color,
+  description: Option.getOrNull(Option.fromNullishOr(description)),
+  default: false,
+  archived_at: absent(),
+  archived_by: absent(),
+});
+
+/** @hime5 repositories.github-repositories.test.created-label */
+const CREATED_LABEL: ExistingLabel = existingLabel({
+  id: ACTIVE_ID,
+  name: "created",
+  color: "000000",
+  description: "",
+});
+
+/** @hime5 repositories.github-repositories.test.updated-label */
+const UPDATED_LABEL: ExistingLabel = existingLabel({
+  id: ACTIVE_ID,
+  name: "updated",
+  color: "000000",
+  description: "",
+});
+
+const labelCallsFor = (
+  pages: Readonly<Record<string, readonly ExistingLabel[]>>,
+  labels: readonly RepositoryLabel[],
+): Effect.Effect<readonly Call[]> =>
+  Effect.gen(function* sync() {
+    const calls = yield* Ref.make<readonly Call[]>([]);
+    const context = yield* Effect.context();
+    const record = (
+      request: StrictRequest<DefaultBodyType>,
+      response: Response,
+    ): Promise<Response> =>
+      Effect.runPromiseWith(context)(
+        Effect.promise(() => request.text()).pipe(
+          Effect.flatMap((body) =>
+            Ref.update(
+              calls,
+              Arr.append({ route: `${request.method} ${new URL(request.url).pathname}`, body }),
+            ),
+          ),
+          Effect.as(response),
+        ),
+      );
+    network.use(
+      http.get(`${API}${REPOSITORY}/labels`, ({ request }) => {
+        const page = new URL(request.url).searchParams.get("page") ?? "1";
+        return record(request, Response.json(pages[page] ?? []));
+      }),
+      http.post(`${API}${REPOSITORY}/labels`, ({ request }) =>
+        record(request, Response.json(CREATED_LABEL)),
+      ),
+      http.patch(`${API}${REPOSITORY}/labels/*`, ({ request }) =>
+        record(request, Response.json(UPDATED_LABEL)),
+      ),
+      http.delete(`${API}${REPOSITORY}/labels/*`, ({ request }) =>
+        record(request, emptyResponse()),
+      ),
+      http.all(`${API}/*`, ({ request }) => Promise.resolve(answer(request.url))),
+    );
+    yield* updateRepository({ ...PUBLIC, issues: true, labels });
+    return yield* Ref.get(calls);
+  });
+
+const payloadsFor = (
+  calls: readonly Call[],
+  route: string,
+): readonly (typeof LabelPayload.Type)[] =>
+  pipe(
+    calls,
+    Arr.filter((call) => call.route === route),
+    Arr.flatMap(({ body }) => Option.toArray(Schema.decodeOption(LabelPayload)(body))),
+  );
+
+/** @hime5 repositories.github-repositories.test.mixed-labels */
+const MIXED_LABELS: readonly ExistingLabel[] = [
+  existingLabel({
+    id: REVIVED_ID,
+    name: "project",
+    color: "7381F7",
+    description: "新規アプリ",
+  }),
+  existingLabel({
+    id: RESTING_ID,
+    name: "bug",
+    color: "d73a4a",
+    description: "Something isn't working",
+  }),
+  existingLabel({ id: ACTIVE_ID, name: "Feature", color: "a2eeef" }),
+  existingLabel({ id: REVIVED_ID + ACTIVE_ID, name: "projects", color: "7381f7" }),
+  existingLabel({
+    id: RESTING_ID + ACTIVE_ID,
+    name: "deploy-failure",
+    color: "B60205",
+    description: "main のデプロイが失敗した",
+  }),
+  existingLabel({ id: ACTIVE_ID + ACTIVE_ID, name: "autorelease: pending", color: "ededed" }),
+  existingLabel({
+    id: ACTIVE_ID + ACTIVE_ID + REVIVED_ID,
+    name: "good first issue",
+    color: "7057ff",
+    description: "Good",
+  }),
+];
+
+test("syncs declared labels, skips matching ones, and deletes undeclared labels including spaces and colons", () =>
+  Effect.runPromise(
+    Effect.gen(function* synced() {
+      const calls = yield* labelCallsFor({ "1": MIXED_LABELS }, DECLARED_LABELS);
+
+      expect(routesOf(calls)).toStrictEqual([
+        `GET ${REPOSITORY}/labels`,
+        `PATCH ${REPOSITORY}/labels/bug`,
+        `PATCH ${REPOSITORY}/labels/Feature`,
+        `POST ${REPOSITORY}/labels`,
+        `POST ${REPOSITORY}/labels`,
+        `DELETE ${REPOSITORY}/labels/projects`,
+        `DELETE ${REPOSITORY}/labels/deploy-failure`,
+        `DELETE ${REPOSITORY}/labels/autorelease%3A%20pending`,
+        `DELETE ${REPOSITORY}/labels/good%20first%20issue`,
+      ]);
+      expect(payloadsFor(calls, `PATCH ${REPOSITORY}/labels/bug`)).toStrictEqual([
+        { color: "d73a4a", description: "欠陥を正す" },
+      ]);
+      expect(payloadsFor(calls, `PATCH ${REPOSITORY}/labels/Feature`)).toStrictEqual([
+        { new_name: "feature", color: "0075ca", description: "機能を足す" },
+      ]);
+      expect(payloadsFor(calls, `POST ${REPOSITORY}/labels`)).toStrictEqual([
+        { name: "improve", color: "0e8a16", description: "品質を上げる" },
+        { name: "refactor", color: "6e7781", description: "内部を整える" },
+      ]);
+    }),
+  ));
+
+test("makes no label mutation calls when repository labels already match the declaration", () =>
+  Effect.runPromise(
+    Effect.gen(function* alreadySynced() {
+      const existing = pipe(
+        DECLARED_LABELS,
+        Arr.map((label, index) =>
+          existingLabel({
+            id: index + REVIVED_ID,
+            name: label.name,
+            color: label.color,
+            description: label.description,
+          }),
+        ),
+      );
+
+      const calls = yield* labelCallsFor({ "1": existing }, DECLARED_LABELS);
+
+      expect(routesOf(calls)).toStrictEqual([`GET ${REPOSITORY}/labels`]);
+    }),
+  ));
+
+test("paginates repository labels past one page and deletes undeclared labels on later pages", () =>
+  Effect.runPromise(
+    Effect.gen(function* paginated() {
+      const firstPage = Arr.makeBy(LABEL_PAGE_SIZE, (index) =>
+        existingLabel({
+          id: index + REVIVED_ID,
+          name: `extra-${String(index)}`,
+          color: "ededed",
+        }),
+      );
+      const secondPage = [
+        existingLabel({
+          id: LABEL_PAGE_SIZE + REVIVED_ID,
+          name: "project",
+          color: "7381f7",
+          description: "新規アプリ",
+        }),
+        existingLabel({
+          id: LABEL_PAGE_SIZE + RESTING_ID,
+          name: "stale-page-two",
+          color: "ededed",
+        }),
+      ];
+
+      const calls = yield* labelCallsFor(
+        { "1": firstPage, [SECOND_PAGE]: secondPage },
+        Arr.take(DECLARED_LABELS, REVIVED_ID),
+      );
+
+      expect(
+        pipe(
+          routesOf(calls),
+          Arr.filter((route) => route === `GET ${REPOSITORY}/labels`),
+        ),
+      ).toHaveLength(RESTING_ID);
+      expect(routesOf(calls)).toContain(`DELETE ${REPOSITORY}/labels/stale-page-two`);
+      expect(routesOf(calls)).not.toContain(`DELETE ${REPOSITORY}/labels/project`);
     }),
   ));
