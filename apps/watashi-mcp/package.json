@@ -21,6 +21,7 @@
     "@masseater.dev/watashi-protocol": "workspace:*",
     "@modelcontextprotocol/server": "catalog:",
     "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/quinvaro": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "agents": "catalog:",
     "claude-code-jsonl-parser": "catalog:",

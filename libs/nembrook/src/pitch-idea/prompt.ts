@@ -1,6 +1,6 @@
+import { clock } from "@r_masseater/quinvaro";
 import { Array as Arr, pipe } from "effect";
 
-import { clock } from "#/format.ts";
 import { barSeconds, firstSungBar } from "#/song/index.ts";
 import type { Library, Song } from "#/song/index.ts";
 

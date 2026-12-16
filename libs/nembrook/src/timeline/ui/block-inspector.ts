@@ -1,10 +1,11 @@
 import { Icon } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { clock } from "@r_masseater/quinvaro";
 import { Array as Arr, Option, pipe } from "effect";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Minus, Plus, Trash2 } from "lucide";
 import type { IconNode } from "lucide";
 
-import { clock, signed } from "#/format.ts";
+import { signed } from "#/format.ts";
 import { PlayButton } from "#/preview-audio/index.ts";
 import { endOf } from "#/project/index.ts";
 import type { Picked, Field, Markup, TimelineMessage } from "#/timeline/model/index.ts";

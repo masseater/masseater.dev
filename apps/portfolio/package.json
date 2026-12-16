@@ -16,6 +16,7 @@
     "@masseater.dev/sloppedia": "workspace:*",
     "@masseater.dev/tactics-base": "workspace:*",
     "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/quinvaro": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "@r_masseater/workers-tracing": "catalog:",
     "drizzle-orm": "catalog:stack",

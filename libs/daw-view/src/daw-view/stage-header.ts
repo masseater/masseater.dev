@@ -1,7 +1,8 @@
 import { pressToggle } from "@masseater.dev/plover/ui";
+import { clock } from "@r_masseater/quinvaro";
 import { Array as Arr, Option, pipe } from "effect";
 
-import { barSeconds, barBeat, clock } from "#/song/index.ts";
+import { barSeconds, barBeat } from "#/song/index.ts";
 import type { Structure } from "#/song/index.ts";
 
 import { messages } from "./messages.ts";

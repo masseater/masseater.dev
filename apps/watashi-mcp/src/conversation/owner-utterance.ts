@@ -1,3 +1,4 @@
+import { attributeOf, textOf } from "@r_masseater/quinvaro";
 import { parseJsonlLines } from "claude-code-jsonl-parser";
 import type { ParsedLine, UserContentBlock } from "claude-code-jsonl-parser";
 import { Array as Arr, Match, Option, String as Str, pipe } from "effect";
@@ -24,23 +25,6 @@ const WAKE_TAGS = new Set(["wake", "relay"]);
 
 const isElement = (node: DefaultTreeAdapterTypes.Node): node is DefaultTreeAdapterTypes.Element =>
   "tagName" in node;
-
-const attrOf = (element: DefaultTreeAdapterTypes.Element, name: string): Option.Option<string> =>
-  pipe(
-    element.attrs,
-    Arr.findFirst((attr) => attr.name === name),
-    Option.map((attr) => attr.value),
-  );
-
-const textContentOf = (node: DefaultTreeAdapterTypes.Node): string => {
-  if ("value" in node) {
-    return node.value;
-  }
-  if ("childNodes" in node) {
-    return pipe(node.childNodes, Arr.map(textContentOf), Arr.join(""));
-  }
-  return "";
-};
 
 const textWithoutReminders = (node: DefaultTreeAdapterTypes.Node): string => {
   if (isElement(node) && node.tagName === "system-reminder") {
@@ -72,12 +56,12 @@ const hasTag = (node: DefaultTreeAdapterTypes.Node, tags: ReadonlySet<string>): 
 const RELAY_TAGS = new Set(["relay"]);
 
 const isSpokenElement = (element: DefaultTreeAdapterTypes.Element): boolean =>
-  (element.tagName === "message" && Option.contains(attrOf(element, "from"), HUMAN)) ||
-  (element.tagName === "cited" && Option.contains(attrOf(element, "author"), "user"));
+  (element.tagName === "message" && Option.contains(attributeOf("from")(element), HUMAN)) ||
+  (element.tagName === "cited" && Option.contains(attributeOf("author")(element), "user"));
 
 const collectSpoken = (node: DefaultTreeAdapterTypes.Node): readonly string[] => {
   if (isElement(node) && isSpokenElement(node)) {
-    return [Str.trim(textContentOf(node))];
+    return [Str.trim(textOf(node))];
   }
   if ("childNodes" in node) {
     return pipe(node.childNodes, Arr.flatMap(collectSpoken));

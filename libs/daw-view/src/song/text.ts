@@ -3,12 +3,6 @@ import { String as Str, pipe } from "effect";
 import { STEPS_PER_BAR, STEPS_PER_BEAT, barSeconds } from "./song.ts";
 import type { Timing } from "./song.ts";
 
-/** @hime5 daw-view.text.seconds-per-minute */
-const SECONDS_PER_MINUTE = 60;
-
-/** @hime5 daw-view.text.second-digits */
-const SECOND_DIGITS = 2;
-
 /** @hime5 daw-view.text.first */
 const FIRST = 1;
 
@@ -38,12 +32,6 @@ const LEVEL_DECIMALS = 2;
 
 /** @hime5 daw-view.text.note-names */
 const NOTE_NAMES = ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"] as const;
-
-export const clock = (seconds: number): string => {
-  const whole = Math.floor(Math.max(START, seconds));
-  const minutes = Math.floor(whole / SECONDS_PER_MINUTE);
-  return `${minutes}:${pipe(String(whole % SECONDS_PER_MINUTE), Str.padStart(SECOND_DIGITS, "0"))}`;
-};
 
 export const barBeat =
   (timing: Timing) =>

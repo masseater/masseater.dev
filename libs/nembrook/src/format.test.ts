@@ -1,9 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { clock, jst, percent, signed } from "./format.ts";
-
-/** @hime5 nembrook.format.test.seconds */
-const SECONDS = { short: 5, long: 125.9 } as const;
+import { jst, percent, signed } from "./format.ts";
 
 /** @hime5 nembrook.format.test.shift */
 const SHIFT = { up: 3, down: -2, none: 0 } as const;
@@ -12,11 +9,6 @@ const SHIFT = { up: 3, down: -2, none: 0 } as const;
 const SHARE = 0.756;
 
 describe("format", () => {
-  it("writes seconds as minutes and seconds", () => {
-    expect(clock(SECONDS.short)).toBe("0:05");
-    expect(clock(SECONDS.long)).toBe("2:05");
-  });
-
   it("writes a shift with its sign", () => {
     expect(signed(SHIFT.up)).toBe("+3");
     expect(signed(SHIFT.down)).toBe("−2");

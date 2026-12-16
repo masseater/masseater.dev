@@ -1,3 +1,4 @@
+import { reasonOf } from "@r_masseater/quinvaro";
 import { Option } from "effect";
 
 import { EMPTY_TAKE, sessionOf } from "#/song/index.ts";
@@ -71,6 +72,10 @@ const remixedBy =
     settled({ ...model, mixing: next(model.mixing) });
 
 export const mixedWith = (mixing: Mixing): ((model: Model) => Model) => remixedBy(() => mixing);
+
+export const failedBy =
+  (cause: unknown): ((model: Model) => Model) =>
+  (model) => ({ ...model, phase: { status: "failed", message: reasonOf(cause) } });
 
 export const unmixed: (model: Model) => Model = mixedWith(UNMIXED);
 

@@ -1,11 +1,11 @@
 import { FaceLandmarker, FilesetResolver } from "@mediapipe/tasks-vision";
 import type { FaceLandmarkerResult } from "@mediapipe/tasks-vision";
+import { reasonOf } from "@r_masseater/quinvaro";
 import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
 import type { Scope } from "effect";
 
 import { CameraError } from "#/drive-avatar/camera-error.ts";
 import type { FaceReading } from "#/drive-avatar/camera.ts";
-import { messageOf } from "#/message.ts";
 
 /** @hime5 utsushimi.face-tracker.face-tracker */
 export interface FaceTracker {
@@ -28,7 +28,7 @@ const FIRST = 0;
 /** @hime5 utsushimi.face-tracker.never */
 const NEVER = -1;
 
-const failure = (cause: unknown): CameraError => CameraError.make({ reason: messageOf(cause) });
+const failure = (cause: unknown): CameraError => CameraError.make({ reason: reasonOf(cause) });
 
 /** @hime5 utsushimi.face-tracker.open-stream */
 const openStream = Effect.acquireRelease(

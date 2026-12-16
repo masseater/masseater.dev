@@ -1,10 +1,11 @@
-import { Cause, Effect, Option, pipe } from "effect";
+import type { Cause } from "effect";
+import { Effect, Option, pipe } from "effect";
 
 import type { LiveMix, Progress, Rendered, Song } from "#/daw-view/contract.ts";
 import { relayout } from "#/daw-view/layout.ts";
 import { peaksOf, shadesOf } from "#/daw-view/mix.ts";
 import { mixingOf } from "#/daw-view/mixing.ts";
-import { mixedWith, settled } from "#/daw-view/model.ts";
+import { failedBy, mixedWith, settled } from "#/daw-view/model.ts";
 import { loadSamples } from "#/samples.ts";
 import type { Take } from "#/song/index.ts";
 import { sessionOf } from "#/song/index.ts";
@@ -88,20 +89,11 @@ const finish = (shell: Shell, song: Song, rendered: Rendered): void => {
   relayout(shell);
 };
 
-const messageOf = (cause: Cause.Cause<unknown>): string => {
-  const error = Cause.squash(cause);
-  if (error instanceof Error) {
-    return error.message;
-  }
-  return String(error);
-};
-
 const fail =
   (shell: Shell) =>
   (cause: Cause.Cause<unknown>): Effect.Effect<void> =>
     Effect.sync(() => {
-      const message = messageOf(cause);
-      shell.model.step((model) => ({ ...model, phase: { status: "failed", message } }));
+      shell.model.step(failedBy(cause));
     });
 
 const rendered = Effect.fn("song.rendered")(function* rendered<Failure, Requirements>(

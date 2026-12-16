@@ -1,8 +1,8 @@
 import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { clock } from "@r_masseater/quinvaro";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
-import { clock } from "#/format.ts";
 import { PlayButton } from "#/preview-audio/index.ts";
 import type { AnyPlayback } from "#/preview-audio/index.ts";
 import { barSeconds } from "#/song/index.ts";

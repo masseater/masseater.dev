@@ -65,6 +65,7 @@ catalog:
   "@r_masseater/h56m": 0.13.0
   "@r_masseater/intent-book": 0.12.0
   "@r_masseater/node-repo": 0.12.0
+  "@r_masseater/quinvaro": 0.1.0
   "@r_masseater/react-ui": 0.5.0
   "@r_masseater/workers-otel": 0.12.0
   "@r_masseater/injection-bisect": 0.10.2
@@ -251,6 +252,8 @@ permissions:
   "@r_masseater/oxlint-plugin-decision":
     skills: true
   "@r_masseater/oxlint-typed-rules":
+    skills: true
+  "@r_masseater/quinvaro":
     skills: true
   "@r_masseater/react-ui":
     skills: true
