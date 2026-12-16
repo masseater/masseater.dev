@@ -172,7 +172,7 @@ jobs:
     needs: [plan, bootstrap, broker, zone]
     if: ${{ !cancelled() && needs.plan.outputs.stacks != '' && needs.plan.outputs.stacks != '[]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     environment: production
     permissions:
       contents: read
