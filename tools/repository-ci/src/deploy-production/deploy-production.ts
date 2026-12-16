@@ -11,13 +11,13 @@ import { STACK_VARIABLE, hangDirectory, reportOptions, snapshotAfter } from "./s
 type Stack = (typeof Stacks.Type)[number];
 
 /** @hime5 repository-ci.deploy-production.stack-timeout-minutes */
-const STACK_TIMEOUT_MINUTES = 10;
+const STACK_TIMEOUT_MINUTES = 20;
 
 /** @hime5 repository-ci.deploy-production.stack-timeout */
 const STACK_TIMEOUT = Duration.minutes(STACK_TIMEOUT_MINUTES);
 
 /** @hime5 repository-ci.deploy-production.snapshot-after-minutes */
-const SNAPSHOT_AFTER_MINUTES = 7;
+const SNAPSHOT_AFTER_MINUTES = 15;
 
 /** @hime5 repository-ci.deploy-production.snapshot-after */
 const SNAPSHOT_AFTER = Duration.minutes(SNAPSHOT_AFTER_MINUTES);
