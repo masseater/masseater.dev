@@ -9,11 +9,22 @@ import {
 import { Effect, Option, pipe } from "effect";
 
 import { runTool } from "#/api/index.ts";
-import { listed, provideRequests, registerRoutine, requestsOf } from "#/claude-request/index.ts";
+import {
+  listed,
+  provideRequests,
+  registerRoutine,
+  requestsOf,
+  unregisterRoutine,
+} from "#/claude-request/index.ts";
 import type { Provide, Register, RequestBindings } from "#/claude-request/index.ts";
 
-import { ListInput, RoutineInput, SendInput } from "./claude-request-input.ts";
-import { RepliesOutput, RoutineOutput, SendOutput } from "./claude-request-output.ts";
+import { ListInput, RoutineInput, SendInput, UnregisterInput } from "./claude-request-input.ts";
+import {
+  RepliesOutput,
+  RoutineOutput,
+  SendOutput,
+  UnregisterOutput,
+} from "./claude-request-output.ts";
 import { sendText } from "./send-request.ts";
 
 const registerSend = (provide: Provide): Register =>
@@ -61,9 +72,29 @@ const registerRoutineTool = (provide: Provide): Register =>
     (input) => registerRoutine(input).pipe(provide, runTool({ count: one })),
   );
 
+const registerUnregisterRoutineTool = (provide: Provide): Register =>
+  registeredTool(
+    {
+      name: "unregister_claude_routine",
+      description:
+        "Remove a claude.ai routine registered with register_claude_routine. Omit project for the unnamed one.",
+      inputSchema: toolSchemaOf(UnregisterInput),
+      outputSchema: toolSchemaOf(UnregisterOutput),
+      annotations: WRITE,
+    },
+    (input) =>
+      unregisterRoutine(Option.fromNullishOr(input.project)).pipe(provide, runTool({ count: one })),
+  );
+
 export const registerClaudeRequestTools =
   (bindings: RequestBindings): Register =>
   (server) => {
     const provide: Provide = provideRequests(bindings);
-    return pipe(server, registerSend(provide), registerList(provide), registerRoutineTool(provide));
+    return pipe(
+      server,
+      registerSend(provide),
+      registerList(provide),
+      registerRoutineTool(provide),
+      registerUnregisterRoutineTool(provide),
+    );
   };

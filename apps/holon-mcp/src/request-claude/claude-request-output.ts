@@ -44,3 +44,6 @@ export const ReplyOutput = Schema.Struct({ id: Schema.Int, replied: Schema.Boole
 
 /** @hime5 holon-mcp.claude-request-output.routine-output */
 export const RoutineOutput = Schema.Struct({ registered: Schema.Boolean });
+
+/** @hime5 holon-mcp.claude-request-output.unregister-output */
+export const UnregisterOutput = Schema.Struct({ removed: Schema.Boolean });
