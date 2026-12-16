@@ -1,7 +1,7 @@
 import { Effect, Option, Schema } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
-import { readSealed, writeSealed } from "#/api/index.ts";
+import { readRow, readSealed, takeRow, writeSealed } from "#/api/index.ts";
 import type { AppStoreEnv } from "#/api/index.ts";
 
 /** @hime5 repositories.claude-routine.routine-key */
@@ -46,6 +46,7 @@ export type FireOutcome = "fired" | "missing" | "rejected";
 export interface ClaudeRoutineRpc extends Rpc.WorkerEntrypointBranded {
   register: (routine: unknown) => Promise<boolean>;
   fire: (project?: string) => Promise<FireOutcome>;
+  unregister: (project?: string) => Promise<boolean>;
 }
 
 const rowOf = (project: Option.Option<string>): string =>
@@ -90,6 +91,33 @@ const readRoutine = ({
       Effect.logError("claude_routine.unreadable", cause).pipe(Effect.as(Option.none<Routine>())),
     ),
   );
+
+export const unregisterRoutine = ({
+  env,
+  project,
+}: Readonly<{ env: AppStoreEnv; project: Option.Option<string> }>): Effect.Effect<boolean> => {
+  const name = rowOf(project);
+  const valid =
+    Option.isNone(project) || Option.isSome(project.pipe(Option.filter(Schema.is(Project))));
+  return Effect.gen(function* unregister() {
+    if (!valid) {
+      return false;
+    }
+    const stored = yield* readRow({ env, name });
+    const removed = yield* Option.match(stored, {
+      onNone: () => Effect.succeed(false),
+      onSome: (expected) => takeRow({ env, name, expected }),
+    });
+    yield* Effect.logInfo("claude_routine.unregistered").pipe(
+      Effect.annotateLogs({ name, removed }),
+    );
+    return removed;
+  }).pipe(
+    Effect.catchCause((cause) =>
+      Effect.logWarning("claude_routine.unregister_failed", cause).pipe(Effect.as(false)),
+    ),
+  );
+};
 
 const post = (routine: Routine): Effect.Effect<FireOutcome, never, HttpClient.HttpClient> =>
   HttpClientRequest.post(`${FIRE_BASE}${routine.triggerId}/fire`).pipe(

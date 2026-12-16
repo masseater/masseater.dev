@@ -50,6 +50,7 @@ const routine: RequestBindings["CLAUDE_ROUTINE"] = {
     return Promise.resolve(wakes.outcome);
   },
   register: () => Promise.resolve(true),
+  unregister: () => Promise.resolve(true),
 };
 
 /** @hime5 holon-mcp.mcp.tools.schedules.test.bindings */

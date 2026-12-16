@@ -27,6 +27,7 @@ const rewakeBefore: Effect.Effect<number> = Clock.currentTimeMillis.pipe(
 export type RoutineBroker = Readonly<{
   fire: (project?: string) => Promise<Woken>;
   register: (routine: Routine) => Promise<boolean>;
+  unregister: (project?: string) => Promise<boolean>;
 }>;
 
 const brokerFailed = failedAt("credential broker");
@@ -85,4 +86,15 @@ export const registerRoutine = Effect.fn("registerRoutine")(function* registerRo
     catch: brokerFailed,
   });
   return { registered };
+});
+
+export const unregisterRoutine = Effect.fn("unregisterRoutine")(function* unregisterRoutine(
+  project: Option.Option<string>,
+) {
+  const broker = yield* RoutineService;
+  const removed = yield* Effect.tryPromise({
+    try: () => broker.unregister(Option.getOrUndefined(project)),
+    catch: brokerFailed,
+  });
+  return { removed };
 });

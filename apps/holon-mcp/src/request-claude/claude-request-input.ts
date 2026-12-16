@@ -72,6 +72,9 @@ export const ListInput = Schema.Struct({
   schedule: Schema.optionalKey(Slug.annotate({ description: "Only this schedule's runs" })),
 });
 
+/** @hime5 holon-mcp.claude-request-input.unregister-input */
+export const UnregisterInput = Schema.Struct({ project: Schema.optionalKey(Project) });
+
 /** @hime5 holon-mcp.claude-request-input.routine-input */
 export const RoutineInput = Schema.Struct({
   triggerId: Schema.NonEmptyString.annotate({
