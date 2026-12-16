@@ -1,7 +1,7 @@
+import { reasonOf } from "@r_masseater/quinvaro";
 import { Duration, Effect, Option } from "effect";
 import type { Scope } from "effect";
 
-import { messageOf } from "#/message.ts";
 import { analyseFrame } from "#/sync-lips/analyse.ts";
 import { MicrophoneError } from "#/sync-lips/microphone-error.ts";
 import { VowelTracker } from "#/sync-lips/tracker.ts";
@@ -34,7 +34,7 @@ const requestStream = Effect.tryPromise({
     navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: false },
     }),
-  catch: (cause) => MicrophoneError.make({ reason: messageOf(cause) }),
+  catch: (cause) => MicrophoneError.make({ reason: reasonOf(cause) }),
 });
 
 /** @hime5 utsushimi.microphone.open */

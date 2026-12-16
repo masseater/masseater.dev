@@ -13,6 +13,7 @@
   "dependencies": {
     "@fontsource/biz-udpgothic": "catalog:",
     "@fontsource/dotgothic16": "catalog:",
+    "@r_masseater/quinvaro": "catalog:",
     "effect": "catalog:stack",
     "three": "catalog:"
   },

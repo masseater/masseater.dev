@@ -1,3 +1,4 @@
+import { dot } from "@r_masseater/quinvaro";
 import {
   Array as Arr,
   HashSet,
@@ -39,17 +40,6 @@ const SLASH = "/";
 
 /** @hime5 watashi-mcp.trait-vector.nothing */
 const NOTHING = 0;
-
-/** @hime5 watashi-mcp.trait-vector.step */
-const STEP = 1;
-
-const dot = (left: Vector, right: Vector): number => {
-  let sum = NOTHING;
-  for (let index = NOTHING; index < left.length; index += STEP) {
-    sum += (left[index] ?? NOTHING) * (right[index] ?? NOTHING);
-  }
-  return sum;
-};
 
 const unitOf = (vector: Vector): Vector => {
   const size = Math.sqrt(dot(vector, vector));

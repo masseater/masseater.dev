@@ -1,5 +1,6 @@
 import { MCP_PATH } from "@masseater.dev/watashi-protocol";
-import { Clock, Effect, Schema, String as Str } from "effect";
+import { trimSlashes } from "@r_masseater/quinvaro";
+import { Clock, Effect, Schema } from "effect";
 import type { Scope } from "effect";
 import { Base64Url } from "effect/encoding";
 import type { HttpClient } from "effect/http";
@@ -50,13 +51,6 @@ const STATE_BYTES = 16;
 /** @hime5 watashi.oauth.verifier-bytes */
 const VERIFIER_BYTES = 32;
 
-const withoutTrailingSlash = (pathname: string): string => {
-  if (Str.endsWith("/")(pathname)) {
-    return Str.takeLeft(pathname.length - "/".length)(pathname);
-  }
-  return pathname;
-};
-
 const discover = (
   baseUrl: string,
 ): Effect.Effect<Discovered, CredentialsError, HttpClient.HttpClient> =>
@@ -65,7 +59,7 @@ const discover = (
     const resource = yield* getJson({ schema: ProtectedResource, url: resourceUrl });
     const [first = baseUrl] = resource.authorization_servers;
     const issuer = new URL(first);
-    const issuerPath = withoutTrailingSlash(issuer.pathname);
+    const issuerPath = trimSlashes({ trailing: true })(issuer.pathname);
     const metadataUrl = `${issuer.origin}/.well-known/oauth-authorization-server${issuerPath}`;
     const metadata = yield* getJson({ schema: ServerMetadata, url: metadataUrl });
     return { ...metadata, resource: resource.resource };

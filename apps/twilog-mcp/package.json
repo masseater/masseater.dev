@@ -12,6 +12,7 @@
     "@masseater.dev/repositories": "workspace:*",
     "@modelcontextprotocol/client": "catalog:",
     "@modelcontextprotocol/server": "catalog:",
+    "@r_masseater/quinvaro": "catalog:",
     "effect": "catalog:stack"
   },
   "devDependencies": {

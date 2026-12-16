@@ -1,6 +1,7 @@
+import { clock } from "@r_masseater/quinvaro";
 import { Array as Arr, Option, Order, Predicate, pipe } from "effect";
 
-import { clock, signed } from "#/format.ts";
+import { signed } from "#/format.ts";
 import { baseRow, totalBars } from "#/project/index.ts";
 import type { Block, Project, Release } from "#/project/index.ts";
 import { barSeconds } from "#/song/index.ts";

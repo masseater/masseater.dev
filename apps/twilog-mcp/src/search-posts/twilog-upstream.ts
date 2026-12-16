@@ -3,7 +3,8 @@ import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { targetOf, twilogTarget } from "@masseater.dev/repositories/oauth-targets";
 import type { TwilogAccount } from "@masseater.dev/repositories/oauth-targets";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
-import type { ContentBlock, TextContent } from "@modelcontextprotocol/client";
+import type { ContentBlock } from "@modelcontextprotocol/client";
+import { textBlocksOf } from "@r_masseater/quinvaro";
 import { Array as Arr, Effect, Option, Record as Rec, Schema, pipe } from "effect";
 
 import { SERVER_NAME } from "#/config/index.ts";
@@ -59,16 +60,6 @@ const upstreamArguments = (request: UpstreamRequest): Readonly<Record<string, Ar
 /** @hime5 twilog-mcp.twilog-upstream.tool-result */
 type ToolResult = Readonly<{ content: readonly ContentBlock[]; isError?: boolean | undefined }>;
 
-const isText = (block: ContentBlock): block is TextContent => block.type === "text";
-
-const textOf = (content: readonly ContentBlock[]): string =>
-  pipe(
-    content,
-    Arr.filter(isText),
-    Arr.map((block) => block.text),
-    Arr.join("\n"),
-  );
-
 const endpointOf = (account: TwilogAccount): URL => {
   const { resource } = targetOf(twilogTarget(account));
   return new URL(resource);
@@ -96,7 +87,7 @@ const called = (
   });
 
 const postsOf = ({ content, isError }: ToolResult): Effect.Effect<TwilogPosts, UpstreamFailed> => {
-  const text = textOf(content);
+  const text = textBlocksOf(content);
   if (isError === true) {
     return Effect.fail(fail(new Error(text)));
   }

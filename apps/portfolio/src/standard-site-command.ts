@@ -1,6 +1,8 @@
 import { entryDates } from "@masseater.dev/entry-markdown/git-date";
 import type { Dates } from "@masseater.dev/entry-markdown/git-date";
 import { runMain } from "@r_masseater/node-repo/node-main";
+import { withoutLeadingNewline } from "@r_masseater/quinvaro";
+import type { PlatformError } from "effect";
 import {
   Array as Arr,
   Effect,
@@ -12,7 +14,6 @@ import {
   Struct,
   pipe,
 } from "effect";
-import type { PlatformError } from "effect/PlatformError";
 import type { Yaml } from "mdast";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkParse from "remark-parse";
@@ -30,12 +31,6 @@ const OUTPUT_DIR = "node_modules/.cache/standard-site/slogs";
 /** @hime5 portfolio.standard-site-command.markdown-parser */
 const markdownParser = unified().use(remarkParse).use(remarkFrontmatter, ["yaml"]);
 
-/** @hime5 portfolio.standard-site-command.crlf */
-const CRLF = "\r\n";
-
-/** @hime5 portfolio.standard-site-command.lf */
-const LF = "\n";
-
 /** @hime5 portfolio.standard-site-command.blog-frontmatter */
 const BlogFrontmatter = Schema.Struct(Struct.omit(Frontmatter.fields, ["date", "updated"]));
 
@@ -51,16 +46,6 @@ class MissingFrontmatter extends taggedError<
 /** @hime5 portfolio.standard-site-command.parts */
 type Parts = Readonly<{ yaml: string; body: string }>;
 
-const stripLeadingNewline = (text: string): string => {
-  if (Str.startsWith(CRLF)(text)) {
-    return Str.slice(CRLF.length)(text);
-  }
-  if (Str.startsWith(LF)(text)) {
-    return Str.slice(LF.length)(text);
-  }
-  return text;
-};
-
 const split = (file: string, text: string): Effect.Effect<Parts, MissingFrontmatter> =>
   pipe(
     Arr.head(markdownParser.parse(text).children),
@@ -71,7 +56,7 @@ const split = (file: string, text: string): Effect.Effect<Parts, MissingFrontmat
         Option.flatMap((position) => Option.fromUndefinedOr(position.end.offset)),
         Option.map((offset) => ({
           yaml: node.value,
-          body: stripLeadingNewline(Str.slice(offset)(text)),
+          body: withoutLeadingNewline(Str.slice(offset)(text)),
         })),
       ),
     ),
@@ -99,7 +84,7 @@ const stage = (
   file: string,
 ): Effect.Effect<
   boolean,
-  MissingFrontmatter | Schema.SchemaError | PlatformError,
+  MissingFrontmatter | Schema.SchemaError | PlatformError.PlatformError,
   FileSystem.FileSystem | Path.Path
 > =>
   Effect.gen(function* stageBlog() {

@@ -1,13 +1,7 @@
-import { DateTime, Option, String as Str, pipe } from "effect";
+import { DateTime, Option } from "effect";
 
 /** @hime5 nembrook.format.none */
 const NONE = 0;
-
-/** @hime5 nembrook.format.seconds-per-minute */
-const SECONDS_PER_MINUTE = 60;
-
-/** @hime5 nembrook.format.two-digits */
-const TWO_DIGITS = 2;
 
 /** @hime5 nembrook.format.percent */
 const PERCENT = 100;
@@ -24,12 +18,6 @@ const JST = new Intl.DateTimeFormat("ja-JP", {
   minute: "2-digit",
   hour12: false,
 });
-
-export const clock = (seconds: number): string => {
-  const whole = Math.max(NONE, Math.floor(seconds));
-  const rest = pipe(String(whole % SECONDS_PER_MINUTE), Str.padStart(TWO_DIGITS, "0"));
-  return `${Math.floor(whole / SECONDS_PER_MINUTE)}:${rest}`;
-};
 
 export const signed = (value: number): string => {
   if (value > NONE) {

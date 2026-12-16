@@ -1,11 +1,12 @@
 import { Icon } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { clock } from "@r_masseater/quinvaro";
 import { Option, pipe } from "effect";
 import { User } from "lucide";
 
 import { ExplorePageMessage } from "#/explore/messages.ts";
 import type { AnyPick, ExploreMessage, Markup } from "#/explore/messages.ts";
-import { clock, signed } from "#/format.ts";
+import { signed } from "#/format.ts";
 import { PlayButton } from "#/preview-audio/index.ts";
 import type { AnyPlayback } from "#/preview-audio/index.ts";
 import { placedBars } from "#/project/index.ts";

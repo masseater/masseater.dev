@@ -1,9 +1,9 @@
 import { Icon } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { clock } from "@r_masseater/quinvaro";
 import { Array as Arr, Boolean as Bool, Option, pipe } from "effect";
 import { Plus } from "lucide";
 
-import { clock } from "#/format.ts";
 import { NembrookMessage, TABS } from "#/model/index.ts";
 import type { AnyNembrookMessage, AnyNembrookModel, Markup, Tab } from "#/model/index.ts";
 import { barsToSeconds } from "#/project/index.ts";

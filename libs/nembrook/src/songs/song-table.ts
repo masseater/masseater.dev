@@ -1,10 +1,10 @@
 import { Icon } from "@masseater.dev/plover/ui";
 import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { clock } from "@r_masseater/quinvaro";
 import { Array as Arr, pipe } from "effect";
 import { ExternalLink } from "lucide";
 
 import { Asked } from "#/ask-claude/index.ts";
-import { clock } from "#/format.ts";
 import type { Request } from "#/project/index.ts";
 import { keyName, sourceUrl } from "#/song/index.ts";
 import type { Song } from "#/song/index.ts";

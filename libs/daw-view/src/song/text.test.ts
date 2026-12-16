@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { barBeat, clock, hertz, level, noteName } from "./text.ts";
+import { barBeat, hertz, level, noteName } from "./text.ts";
 
 /** @hime5 daw-view.text.test.timing */
 const TIMING = { tempo: 160, swing: 0.62, bars: 80, tail: 1.6 } as const;
@@ -18,11 +18,6 @@ const HERTZ = { low: 150, middle: 1900, high: 20_000 } as const;
 const HALF = 0.5;
 
 describe("text", () => {
-  it("writes seconds as minutes and seconds", () => {
-    expect(clock(SECONDS.start)).toBe("0:00");
-    expect(clock(SECONDS.long)).toBe("2:01");
-  });
-
   it("writes a position as bar, beat and sixteenth", () => {
     expect(barBeat(TIMING)(SECONDS.start)).toBe("1.1.1");
     expect(barBeat(TIMING)(SECONDS.secondBar)).toBe("2.1.1");

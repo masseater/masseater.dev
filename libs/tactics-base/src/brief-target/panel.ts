@@ -1,3 +1,4 @@
+import { trimSlashes } from "@r_masseater/quinvaro";
 import { Array as Arr, Number as Num, Option, pipe, Record, String as Str } from "effect";
 
 import type { Form } from "#/form.ts";
@@ -74,9 +75,6 @@ const GLYPH = { narrowest: 255, wide: 1, narrow: 0.5, long: 8.5 } as const;
 /** @hime5 tactics-base.panel.web-prefix */
 const WEB_PREFIX = "www.";
 
-/** @hime5 tactics-base.panel.trailing-slash */
-const TRAILING_SLASH = "/";
-
 /** @hime5 tactics-base.panel.none */
 const NONE = 0;
 
@@ -137,16 +135,9 @@ const withoutWebPrefix = (host: string): string => {
   return host;
 };
 
-const withoutTrailingSlash = (pathname: string): string => {
-  if (Str.endsWith(TRAILING_SLASH)(pathname)) {
-    return Str.slice(NONE, -TRAILING_SLASH.length)(pathname);
-  }
-  return pathname;
-};
-
 const destinationOf = (href: string): string => {
   const url = new URL(href, document.baseURI);
-  return `${withoutWebPrefix(url.host)}${withoutTrailingSlash(url.pathname)}${url.hash}`;
+  return `${withoutWebPrefix(url.host)}${trimSlashes({ trailing: true })(url.pathname)}${url.hash}`;
 };
 
 const fillInfo = (info: Info, card: Card): void => {

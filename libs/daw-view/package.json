@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@masseater.dev/plover": "workspace:*",
+    "@r_masseater/quinvaro": "catalog:",
     "effect": "catalog:stack",
     "lucide": "catalog:"
   },

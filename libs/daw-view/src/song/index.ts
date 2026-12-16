@@ -24,15 +24,6 @@ export type {
   Timing,
   TrackStyle,
 } from "./song.ts";
-export {
-  barBeat,
-  clock,
-  hertz,
-  isBlackKey,
-  level,
-  noteName,
-  pitchClass,
-  pitchName,
-} from "./text.ts";
+export { barBeat, hertz, isBlackKey, level, noteName, pitchClass, pitchName } from "./text.ts";
 export { RULER_HEIGHT, eventsBetween, firstFrom, levelOf, sessionOf } from "./tracks.ts";
 export type { Lane, Session, Track } from "./tracks.ts";
