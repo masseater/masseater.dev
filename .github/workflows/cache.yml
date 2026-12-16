@@ -32,8 +32,17 @@ jobs:
         with:
           cache: "true"
           toolchain: native
+      - id: playwright
+        working-directory: ${{ steps.setup.outputs.root }}/apps/plover-todo
+        run: echo "version=$(node -p 'require("playwright-core/package.json").version')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-webkit-firefox
+      - working-directory: ${{ steps.setup.outputs.root }}/apps/plover-todo
+        run: vp exec playwright-core install --with-deps webkit firefox
       - uses: masseater/ecosystems/.github/shared-actions/verify@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
-        timeout-minutes: 30
+        timeout-minutes: 60
         with:
           full-history: "true"
           task: ci
