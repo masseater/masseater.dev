@@ -141,6 +141,19 @@ test("エージェントの write は GitHub App が求める権限をすべて�
   expect(AGENT_PERMISSIONS.write).toStrictEqual(GITHUB_APP_PERMISSIONS);
 });
 
+/** @hime5 repositories.credential-grants.test.github-deploy */
+const GITHUB_DEPLOY = "1411948414/github";
+
+test("masseater.dev の github 環境向けトークンはラベル同期用の issues:write を持つ", () => {
+  const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
+  const permission = pipe(
+    Rec.get(grants.github, GITHUB_DEPLOY),
+    Option.flatMap(({ permissions }) => Rec.get(permissions, "issues")),
+  );
+
+  expect(permission).toStrictEqual(Option.some("write"));
+});
+
 test("every hub secret is granted only to repositories that also hold a credential grant", () => {
   const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
 

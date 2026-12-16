@@ -4,10 +4,17 @@ import {
 } from "@distilled.cloud/github/actions";
 import { listReposAccessibleToInstallation } from "@distilled.cloud/github/apps";
 import { CredentialsFromEnv } from "@distilled.cloud/github/Credentials";
+import {
+  createLabel,
+  deleteLabel,
+  listLabelsForRepo,
+  updateLabel,
+} from "@distilled.cloud/github/issues";
+import type { Label as GitHubLabel } from "@distilled.cloud/github/issues";
 import type { GithubOpContext, GithubOpError } from "@distilled.cloud/github/Protocol";
 import { enablePrivateVulnerabilityReporting, update } from "@distilled.cloud/github/repos";
 import type { UpdateRequest } from "@distilled.cloud/github/repos";
-import { Array as Arr, Effect, Layer, ManagedRuntime, Option, pipe } from "effect";
+import { Array as Arr, Effect, Layer, ManagedRuntime, Option, String as Str, pipe } from "effect";
 import { layer as fetchHttpClient } from "effect/http/FetchHttpClient";
 
 /** @hime5 repositories.github-repositories.owner */
@@ -96,6 +103,13 @@ export const workflowFilesOf = (
     ),
   );
 
+/** @hime5 repositories.github-repositories.repository-label */
+export type RepositoryLabel = Readonly<{
+  name: string;
+  color: string;
+  description: string;
+}>;
+
 /** @hime5 repositories.github-repositories.repository-settings-props */
 export type RepositorySettingsProps = Readonly<{
   owner: string;
@@ -107,6 +121,7 @@ export type RepositorySettingsProps = Readonly<{
   collaboratorPullRequests: boolean;
   vulnerabilityReporting: boolean;
   issues: boolean;
+  labels?: readonly RepositoryLabel[];
 }>;
 
 /** @hime5 repositories.github-repositories.enabled */
@@ -141,6 +156,102 @@ const reportVulnerabilities = (
     Effect.succeed(settings.vulnerabilityReporting),
   );
 
+const listLabelsFrom = (
+  owner: string,
+  repo: string,
+  number: number,
+): Effect.Effect<readonly GitHubLabel[], GithubOpError, GithubOpContext> =>
+  listLabelsForRepo({ owner, repo, per_page: PAGE_SIZE, page: number }).pipe(
+    Effect.filterOrElse(
+      (listed) => listed.length < PAGE_SIZE,
+      (listed) =>
+        listLabelsFrom(owner, repo, number + FIRST_PAGE).pipe(
+          Effect.map((rest) => [...listed, ...rest]),
+        ),
+    ),
+  );
+
+const labelKey = (name: string): string => Str.toLowerCase(name);
+
+const labelMatches = (current: GitHubLabel, target: RepositoryLabel): boolean =>
+  current.name === target.name &&
+  Str.toLowerCase(current.color) === Str.toLowerCase(target.color) &&
+  (current.description ?? "") === target.description;
+
+const newNameOf = (current: string, target: string): Readonly<{ new_name?: string }> => {
+  if (current === target) {
+    return {};
+  }
+  return { new_name: target };
+};
+
+const reconcileLabel =
+  (owner: string, repo: string, existing: readonly GitHubLabel[]) =>
+  (target: RepositoryLabel): Effect.Effect<unknown, GithubOpError, GithubOpContext> =>
+    pipe(
+      existing,
+      Arr.findFirst((current) => labelKey(current.name) === labelKey(target.name)),
+      Option.match({
+        onNone: () =>
+          createLabel({
+            owner,
+            repo,
+            name: target.name,
+            color: target.color,
+            description: target.description,
+          }),
+        onSome: (current) => {
+          if (labelMatches(current, target)) {
+            return Effect.void;
+          }
+          return updateLabel({
+            owner,
+            repo,
+            name: current.name,
+            ...newNameOf(current.name, target.name),
+            color: target.color,
+            description: target.description,
+          });
+        },
+      }),
+    );
+
+const syncLabels = Effect.fn("syncLabels")(function* syncLabels(
+  owner: string,
+  repo: string,
+  declared: readonly RepositoryLabel[],
+) {
+  const existing = yield* listLabelsFrom(owner, repo, FIRST_PAGE);
+  yield* Effect.forEach(declared, reconcileLabel(owner, repo, existing), {
+    concurrency: 1,
+    discard: true,
+  });
+  const declaredKeys = new Set(
+    pipe(
+      declared,
+      Arr.map(({ name }) => labelKey(name)),
+    ),
+  );
+  const undeclared = pipe(
+    existing,
+    Arr.filter(({ name }) => !declaredKeys.has(labelKey(name))),
+  );
+  yield* Effect.forEach(
+    undeclared,
+    ({ name }) =>
+      deleteLabel({ owner, repo, name }).pipe(Effect.catchTag("NotFound", () => Effect.void)),
+    { concurrency: 1, discard: true },
+  );
+});
+
+const applyLabels = (
+  settings: RepositorySettingsProps,
+): Effect.Effect<void, GithubOpError, GithubOpContext> =>
+  Option.match(Option.fromNullishOr(settings.labels), {
+    onNone: () => Effect.void,
+    onSome: (labels) => syncLabels(settings.owner, settings.name, labels),
+  });
+
 const applySettings = (
   settings: RepositorySettingsProps,
 ): Effect.Effect<void, never, GithubOpContext> =>
@@ -160,7 +271,12 @@ const applySettings = (
       repo: settings.name,
       can_approve_pull_request_reviews: settings.actionsCreatePullRequests,
     }),
-  ).pipe(Effect.andThen(reportVulnerabilities(settings)), Effect.orDie, Effect.asVoid);
+  ).pipe(
+    Effect.andThen(reportVulnerabilities(settings)),
+    Effect.andThen(applyLabels(settings)),
+    Effect.orDie,
+    Effect.asVoid,
+  );
 
 export const updateRepository = (settings: RepositorySettingsProps): Effect.Effect<void> =>
   Effect.promise(() => gitHubApi.runPromise(applySettings(settings)));
