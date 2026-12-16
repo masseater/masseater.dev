@@ -97,8 +97,7 @@ export const unregisterRoutine = ({
   project,
 }: Readonly<{ env: AppStoreEnv; project: Option.Option<string> }>): Effect.Effect<boolean> => {
   const name = rowOf(project);
-  const valid =
-    Option.isNone(project) || Option.isSome(project.pipe(Option.filter(Schema.is(Project))));
+  const valid = Option.match(project, { onNone: () => true, onSome: Schema.is(Project) });
   return Effect.gen(function* unregister() {
     if (!valid) {
       return false;
