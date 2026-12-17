@@ -17,7 +17,7 @@ export default defineConfig({
     },
   },
   plugins: [lapse(), serveUpstream(UPSTREAM_CACHE)],
-  optimizeDeps: { include: ["@mediapipe/tasks-vision", "twgl.js"] },
+  optimizeDeps: { include: ["@mediapipe/tasks-vision", "@r_masseater/quinvaro", "twgl.js"] },
   run: {
     tasks: {
       test: { command: "vp test run", cache: LOCKED },
