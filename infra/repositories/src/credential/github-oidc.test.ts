@@ -4,8 +4,10 @@ import { expect, test } from "vite-plus/test";
 import { WORKFLOW_GITHUB_GRANTS, grantPolicies } from "./credential-grants.ts";
 import type { Claims } from "./github-oidc.ts";
 import {
+  githubGrantOf,
   grantKeys,
   isGranted,
+  isSharedGranted,
   sourceWorkflows,
   workflowFile,
   workflowGrant,
@@ -108,6 +110,59 @@ test("the real tables grant nothing to a repository they do not list", () => {
   expect(isGranted(BROKER_GRANTS)(unlisted)).toBe(false);
   expect(isGranted(BROKER_GRANTS)({ ...unlisted, environment: "github" })).toBe(false);
   expect(isGranted(BROKER_GRANTS)({ ...unlisted, environment: "npm" })).toBe(false);
+});
+
+test("skills の verify.yml は実テーブルで許可され、metadata:read の GitHub トークンだけを受け取る", () => {
+  const skillsVerify = {
+    ...jobIn({ repository: "skills", workflow: "verify.yml" }),
+    repository_id: "1416128320",
+  };
+
+  expect(isGranted(BROKER_GRANTS)(skillsVerify)).toBe(true);
+  expect(githubGrantOf(BROKER_GRANTS)(skillsVerify)).toStrictEqual(
+    Option.some({ permissions: { metadata: "read" }, repositories: ["skills"] }),
+  );
+  expect(isSharedGranted(BROKER_GRANTS.shared)(skillsVerify)).toBe(false);
+});
+
+test("アーカイブ済みの msa・geigeki-kaiiki・lint-kit は verify.yml で許可されない", () => {
+  const archived = [
+    { ...jobIn({ repository: "msa", workflow: "verify.yml" }), repository_id: "1420519505" },
+    {
+      ...jobIn({ repository: "geigeki-kaiiki", workflow: "verify.yml" }),
+      repository_id: "1443911830",
+    },
+    { ...jobIn({ repository: "lint-kit", workflow: "verify.yml" }), repository_id: "1413881435" },
+  ];
+
+  const granted = pipe(archived, Arr.map(isGranted(BROKER_GRANTS)));
+
+  expect(granted).toStrictEqual([false, false, false]);
+});
+
+test("shared の実テーブルは許可されたリポジトリとワークフローだけを許可する", () => {
+  const awesomeRefresh = {
+    ...jobIn({ repository: "awesome-effect-ts-libraries", workflow: "refresh.yml" }),
+    repository_id: "1492112809",
+  };
+  const awesomeVerify = {
+    ...jobIn({ repository: "awesome-effect-ts-libraries", workflow: "verify.yml" }),
+    repository_id: "1492112809",
+  };
+  const ecosystemsDaily = {
+    ...jobIn({ repository: "ecosystems", workflow: "daily.yml" }),
+    repository_id: "1473813525",
+  };
+  const ecosystemsVerify = {
+    ...jobIn({ repository: "ecosystems", workflow: "verify.yml" }),
+    repository_id: "1473813525",
+  };
+
+  expect(isSharedGranted(BROKER_GRANTS.shared)(awesomeRefresh)).toBe(true);
+  expect(isSharedGranted(BROKER_GRANTS.shared)(awesomeVerify)).toBe(false);
+  expect(isSharedGranted(BROKER_GRANTS.shared)(ecosystemsDaily)).toBe(true);
+  expect(isSharedGranted(BROKER_GRANTS.shared)(ecosystemsVerify)).toBe(false);
+  expect(isSharedGranted(BROKER_GRANTS.shared)(PUSH)).toBe(false);
 });
 
 test("the real npm list grants only the npm environment of masseater.dev", () => {

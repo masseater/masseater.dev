@@ -1,6 +1,8 @@
 import { PERMISSION_GROUPS } from "@alchemy.run/cloudflare/ApiToken";
 import type { PermissionGroupName } from "@alchemy.run/cloudflare/ApiToken";
-import { Array as Arr, Option, Record as Rec, pipe } from "effect";
+import { Array as Arr, Option, Record as Rec, String as Str, pipe } from "effect";
+
+import { ARCHIVES } from "#/config/index.ts";
 
 /** @hime5 repositories.credential-grants.grant */
 type Grant = Readonly<{
@@ -44,6 +46,12 @@ const EXPOSURE: Grant = {
   zone: ["Zone Read", "DNS Read", "Workers Routes Read"],
 };
 
+/** @hime5 repositories.credential-grants.decision */
+const DECISION: Grant = {
+  account: ["Workers AI Read"],
+  zone: [],
+};
+
 /** @hime5 repositories.credential-grants.profiles */
 const PROFILES = {
   deploy: DEPLOY,
@@ -65,6 +73,7 @@ const PROFILES = {
   }),
   gateway: extend({ account: ["AI Gateway Write"] }),
   exposure: EXPOSURE,
+  decision: DECISION,
 } as const satisfies Readonly<Record<string, Grant>>;
 
 /** @hime5 repositories.credential-grants.repository-ids */
@@ -74,13 +83,11 @@ const REPOSITORY_IDS = {
   "awesome-effect-ts-libraries": "1492112809",
   ecosystems: "1473813525",
   fushi: "1481570975",
-  "geigeki-kaiiki": "1443911830",
   konomi: "1443059710",
-  "lint-kit": "1413881435",
   "masseater.dev": "1411948414",
   mirucord: "1411929170",
-  msa: "1420519505",
   shirushi: "1481248166",
+  skills: "1416128320",
   yakusu: "1481248295",
   yogoto: "1481248095",
   yohaku: "1481248224",
@@ -105,7 +112,6 @@ export const EXPOSURE_GRANT_KEY = grantKeyOf("masseater.dev", "exposure");
 const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   "1403864815": "access",
   [grantKeyOf("ai-produced")]: "deploy",
-  [grantKeyOf("geigeki-kaiiki")]: "deploy",
   [grantKeyOf("konomi")]: "deploy",
   "1478157433": "deploy",
   [grantKeyOf("masseater.dev")]: "deploy",
@@ -114,9 +120,8 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [grantKeyOf("masseater.dev", "mcp-portal")]: "access",
   [grantKeyOf("masseater.dev", "production")]: "access",
   [grantKeyOf("masseater.dev", "task")]: "gateway",
-  [grantKeyOf("ecosystems")]: "deploy",
+  [grantKeyOf("ecosystems")]: "decision",
   [grantKeyOf("mirucord")]: "deploy",
-  [grantKeyOf("msa")]: "deploy",
   [grantKeyOf("yohaku", "production")]: "access",
 };
 
@@ -172,7 +177,6 @@ export type GitHubGrant = Readonly<{
 const RELEASE_REPOSITORIES: readonly GrantedRepository[] = [
   "aredoko",
   "awesome-effect-ts-libraries",
-  "lint-kit",
   "fushi",
   "shirushi",
   "yakusu",
@@ -207,6 +211,7 @@ const GITHUB_GRANTS: Readonly<Record<string, GitHubGrant>> = {
     },
   },
   [grantKeyOf("masseater.dev", "private-names")]: { permissions: { metadata: "read" } },
+  [grantKeyOf("skills")]: { permissions: { metadata: "read" }, repositories: ["skills"] },
   [grantKeyOf("zenn")]: { permissions: { metadata: "read" }, repositories: ["zenn"] },
   ...Rec.fromEntries(pipe(RELEASE_REPOSITORIES, Arr.map(releaseGrant))),
 };
@@ -264,6 +269,12 @@ export const HUB_SECRETS: Readonly<Record<HubSecretName, HubSecretName>> = pipe(
   Rec.map((_keys, name) => name),
 );
 
+/** @hime5 repositories.credential-grants.shared-grants */
+const SHARED_GRANTS: Readonly<Record<string, readonly string[]>> = {
+  [grantKeyOf("awesome-effect-ts-libraries")]: ["refresh.yml"],
+  [grantKeyOf("ecosystems")]: ["daily.yml"],
+};
+
 /** @hime5 repositories.credential-grants.account-scope */
 const ACCOUNT_SCOPE = "com.cloudflare.api.account";
 
@@ -307,30 +318,67 @@ export type Grants = Readonly<{
   npm: readonly string[];
   atproto: readonly string[];
   secrets: Readonly<Record<HubSecretName, readonly string[]>>;
+  shared: Readonly<Record<string, readonly string[]>>;
 }>;
+
+const repositoryIdOf = (key: string): Option.Option<string> => Arr.head(Str.split("/")(key));
+
+export const archivedGrantKeys = (
+  grants: Pick<Grants, "repositories" | "github" | "npm" | "atproto" | "secrets" | "shared">,
+  archives: ReadonlySet<number>,
+): readonly string[] => {
+  const archivedIds = new Set(pipe(Arr.fromIterable(archives), Arr.map(String)));
+  return pipe(
+    [
+      ...Rec.keys(grants.repositories),
+      ...Rec.keys(grants.github),
+      ...grants.npm,
+      ...grants.atproto,
+      ...pipe(Rec.values(grants.secrets), Arr.flatten),
+      ...Rec.keys(grants.shared),
+    ],
+    Arr.dedupe,
+    Arr.filter((key) => Option.exists(repositoryIdOf(key), (id) => archivedIds.has(id))),
+  );
+};
 
 export const grantPolicies = ({
   accountId,
   zoneId,
-}: Readonly<{ accountId: string; zoneId: string }>): Grants => ({
-  profiles: pipe(
-    PROFILES,
-    Rec.map((grant: Grant) =>
-      pipe(
-        [
-          policy(ACCOUNT_SCOPE, `${ACCOUNT_SCOPE}.${accountId}`, grant.account),
-          policy(ZONE_SCOPE, `${ZONE_SCOPE}.${zoneId}`, grant.zone),
-        ],
-        Arr.filter(({ permissionGroups }) => Arr.isReadonlyArrayNonEmpty(permissionGroups)),
+  archives = ARCHIVES,
+}: Readonly<{
+  accountId: string;
+  zoneId: string;
+  archives?: ReadonlySet<number>;
+}>): Grants => {
+  const grants: Grants = {
+    profiles: pipe(
+      PROFILES,
+      Rec.map((grant: Grant) =>
+        pipe(
+          [
+            policy(ACCOUNT_SCOPE, `${ACCOUNT_SCOPE}.${accountId}`, grant.account),
+            policy(ZONE_SCOPE, `${ZONE_SCOPE}.${zoneId}`, grant.zone),
+          ],
+          Arr.filter(({ permissionGroups }) => Arr.isReadonlyArrayNonEmpty(permissionGroups)),
+        ),
       ),
     ),
-  ),
-  repositories: CREDENTIAL_GRANTS,
-  github: GITHUB_GRANTS,
-  npm: NPM_GRANTS,
-  atproto: ATPROTO_GRANTS,
-  secrets: HUB_SECRET_GRANTS,
-});
+    repositories: CREDENTIAL_GRANTS,
+    github: GITHUB_GRANTS,
+    npm: NPM_GRANTS,
+    atproto: ATPROTO_GRANTS,
+    secrets: HUB_SECRET_GRANTS,
+    shared: SHARED_GRANTS,
+  };
+  const archived = archivedGrantKeys(grants, archives);
+  return pipe(
+    Option.liftPredicate(grants, () => !Arr.isReadonlyArrayNonEmpty(archived)),
+    Option.getOrThrowWith(
+      () => new Error(`Archived repositories still have grants: ${Arr.join(archived, ", ")}`),
+    ),
+  );
+};
 
 /** @hime5 repositories.credential-grants.grant-bindings */
 export type GrantBindings = Readonly<{

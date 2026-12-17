@@ -2,10 +2,13 @@ import { PERMISSION_GROUPS } from "@alchemy.run/cloudflare/ApiToken";
 import { Array as Arr, Option, Record as Rec, Schema, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
+import { ARCHIVES } from "#/config/index.ts";
+
 import {
   AGENT_PERMISSIONS,
   GITHUB_APP_PERMISSIONS,
   WORKFLOW_GITHUB_GRANTS,
+  archivedGrantKeys,
   grantBindings,
   grantPolicies,
 } from "./credential-grants.ts";
@@ -102,6 +105,134 @@ test("本番のスタックを当てる環境は access の権限グループだ
   expect(RULE_GROUP_IDS).toHaveLength(RULE_GROUP_NAMES.length);
 });
 
+/** @hime5 repositories.credential-grants.test.ecosystems-id */
+const ECOSYSTEMS_ID = "1473813525";
+
+/** @hime5 repositories.credential-grants.test.workers-ai-read-id */
+const WORKERS_AI_READ_ID = pipe(
+  PERMISSION_GROUPS,
+  Arr.findFirst(
+    (group) =>
+      group.name === "Workers AI Read" && Arr.contains(group.scopes, "com.cloudflare.api.account"),
+  ),
+  Option.map(({ id }) => id),
+  Option.getOrThrow,
+);
+
+test("ecosystems は Workers AI Read のみを持つ decision プロファイルを受け取り、zone 権限と書き込み権限を持たない", () => {
+  const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
+
+  expect(Rec.get(grants.repositories, ECOSYSTEMS_ID)).toStrictEqual(Option.some("decision"));
+  expect(Rec.get(grants.profiles, "decision")).toStrictEqual(
+    Option.some([
+      {
+        effect: "allow",
+        permissionGroups: [{ id: WORKERS_AI_READ_ID }],
+        resources: { [ACCOUNT_RESOURCE]: "*" },
+      },
+    ]),
+  );
+});
+
+/** @hime5 repositories.credential-grants.test.skills-id */
+const SKILLS_ID = "1416128320";
+
+test("skills は verify 用の metadata:read だけを自リポジトリ限定で受け取り、Cloudflare や共有キーを持たない", () => {
+  const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
+
+  expect(Rec.get(grants.github, SKILLS_ID)).toStrictEqual(
+    Option.some({ permissions: { metadata: "read" }, repositories: ["skills"] }),
+  );
+  expect(Rec.has(grants.repositories, SKILLS_ID)).toBe(false);
+  expect(Rec.has(grants.shared, SKILLS_ID)).toBe(false);
+  expect(Arr.contains(grants.npm, SKILLS_ID)).toBe(false);
+  expect(Arr.contains(grants.atproto, SKILLS_ID)).toBe(false);
+  expect(pipe(Rec.values(grants.secrets), Arr.flatten, Arr.contains(SKILLS_ID))).toBe(false);
+});
+
+/** @hime5 repositories.credential-grants.test.msa-id */
+const MSA_ID = 1_420_519_505;
+
+/** @hime5 repositories.credential-grants.test.geigeki-kaiiki-id */
+const GEIGEKI_KAIIKI_ID = 1_443_911_830;
+
+/** @hime5 repositories.credential-grants.test.lint-kit-id */
+const LINT_KIT_ID = 1_413_881_435;
+
+test("アーカイブ済みの msa・geigeki-kaiiki・lint-kit にはどの権限も残っていない", () => {
+  const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
+
+  expect(
+    archivedGrantKeys(grants, new Set([MSA_ID, GEIGEKI_KAIIKI_ID, LINT_KIT_ID])),
+  ).toStrictEqual([]);
+});
+
+/** @hime5 repositories.credential-grants.test.konomi-id */
+const KONOMI_ID = 1_443_059_710;
+
+/** @hime5 repositories.credential-grants.test.aredoko-id */
+const AREDOKO_ID = 1_432_805_145;
+
+/** @hime5 repositories.credential-grants.test.yohaku-id */
+const YOHAKU_ID = 1_481_248_224;
+
+/** @hime5 repositories.credential-grants.test.zenn-id */
+const ZENN_ID = 1_486_260_922;
+
+/** @hime5 repositories.credential-grants.test.masseater-dev-id */
+const MASSEATER_DEV_ID = 1_411_948_414;
+
+/** @hime5 repositories.credential-grants.test.awesome-effect-ts-libraries-id */
+const AWESOME_EFFECT_TS_LIBRARIES_ID = 1_492_112_809;
+
+test("alchemy.github.ts の ARCHIVES に設定されたリポジトリにはどの権限も残らない", () => {
+  const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
+
+  expect(archivedGrantKeys(grants, ARCHIVES)).toStrictEqual([]);
+});
+
+test("アーカイブ設定されたリポジトリに CREDENTIAL_GRANTS・RELEASE_REPOSITORIES・GITHUB_GRANTS 等の権限が残っていればエラーで拒否する", () => {
+  const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
+
+  expect(archivedGrantKeys(grants, new Set([KONOMI_ID]))).toStrictEqual([String(KONOMI_ID)]);
+  expect(archivedGrantKeys(grants, new Set([AREDOKO_ID]))).toStrictEqual([String(AREDOKO_ID)]);
+  expect(archivedGrantKeys(grants, new Set([ZENN_ID]))).toStrictEqual([String(ZENN_ID)]);
+  expect(archivedGrantKeys(grants, new Set([YOHAKU_ID]))).toStrictEqual([
+    `${String(YOHAKU_ID)}/production`,
+    String(YOHAKU_ID),
+  ]);
+  expect(
+    archivedGrantKeys(
+      {
+        repositories: {},
+        github: {},
+        npm: [`${String(MASSEATER_DEV_ID)}/npm`],
+        atproto: [`${String(MASSEATER_DEV_ID)}/bootstrap`],
+        secrets: {
+          DISCORD_BOT_TOKEN: [],
+          DISCORD_CLIENT_SECRET: [],
+          FLY_API_TOKEN: [],
+          OWNER_EMAIL: [`${String(MASSEATER_DEV_ID)}/zone`],
+          PLOVER_PROBE_SECRET: [],
+        },
+        shared: { [String(AWESOME_EFFECT_TS_LIBRARIES_ID)]: ["refresh.yml"] },
+      },
+      new Set([MASSEATER_DEV_ID, AWESOME_EFFECT_TS_LIBRARIES_ID]),
+    ),
+  ).toStrictEqual([
+    `${String(MASSEATER_DEV_ID)}/npm`,
+    `${String(MASSEATER_DEV_ID)}/bootstrap`,
+    `${String(MASSEATER_DEV_ID)}/zone`,
+    String(AWESOME_EFFECT_TS_LIBRARIES_ID),
+  ]);
+  expect(() =>
+    grantPolicies({ accountId: "account", zoneId: "zone", archives: new Set([KONOMI_ID]) }),
+  ).toThrow(String(KONOMI_ID));
+  expect(() =>
+    grantPolicies({ accountId: "account", zoneId: "zone", archives: new Set([AREDOKO_ID]) }),
+  ).toThrow(String(AREDOKO_ID));
+});
+
 /** @hime5 repositories.credential-grants.test.app-permissions */
 const APP_PERMISSIONS: Readonly<Record<string, string>> = GITHUB_APP_PERMISSIONS;
 
@@ -170,4 +301,13 @@ test("every hub secret is granted only to repositories that also hold a credenti
       Arr.every((keys) => Arr.isReadonlyArrayNonEmpty(keys)),
     ),
   ).toBe(true);
+});
+
+test("shared は許可済みの自動更新・判定ワークフローだけに絞られている", () => {
+  const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
+
+  expect(grants.shared).toStrictEqual({
+    [String(AWESOME_EFFECT_TS_LIBRARIES_ID)]: ["refresh.yml"],
+    [ECOSYSTEMS_ID]: ["daily.yml"],
+  });
 });

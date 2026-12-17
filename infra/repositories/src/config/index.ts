@@ -1,5 +1,6 @@
 export { ACCESS_SITES, ACCESS_TEAM_ORIGIN, OAUTH_SITE } from "./access-sites.ts";
 export type { AccessSite } from "./access-sites.ts";
+export { ARCHIVES } from "./archived-repositories.ts";
 export { CREDENTIAL_BROKER_AUDIENCE, GITHUB_APP_NAME, PREFIX, QUEUE_CRON } from "./broker-names.ts";
 export { AGENT_SUBJECT, AGENT_TAG, SSH_PORT, SSH_USER, TAILNET_ISSUER } from "./tailnet-names.ts";
 export { HOURLY_CRON } from "./broker-names.ts";

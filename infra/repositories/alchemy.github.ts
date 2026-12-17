@@ -13,6 +13,7 @@ import { map as mapOutput } from "alchemy/Output";
 import { Array as Arr, Effect, Layer, pipe } from "effect";
 import type { ConfigError } from "effect/Config";
 
+import { ARCHIVES } from "./src/config/index.ts";
 import {
   OWNER,
   isProtected,
@@ -83,9 +84,6 @@ const PUBLIC_PROFILES: Profiles = {
     description: "Zenn で公開している masseater の記事と本",
   },
 };
-
-/** @hime5 repositories.alchemy.github.archives */
-const ARCHIVES: ReadonlySet<number> = new Set<number>();
 
 /** @hime5 repositories.alchemy.github.unarchives */
 const UNARCHIVES: ReadonlySet<number> = new Set<number>();

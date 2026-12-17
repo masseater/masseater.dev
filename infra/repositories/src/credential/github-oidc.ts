@@ -181,6 +181,13 @@ export const sourceWorkflows =
         ),
     });
 
+export const isSharedGranted =
+  (shared: Readonly<Record<string, readonly string[]>>) =>
+  (claims: typeof Claims.Type): boolean =>
+    Option.exists(workflowFile(claims), (file) =>
+      Arr.some(grantKeys(claims), (key) => Arr.contains(shared[key] ?? [], file)),
+    );
+
 export const isGranted =
   (
     grants: Readonly<{
@@ -188,6 +195,7 @@ export const isGranted =
       github: Readonly<Record<string, unknown>>;
       workflows: Readonly<Record<string, Readonly<Record<string, string>>>>;
       npm: readonly string[];
+      shared: Readonly<Record<string, readonly string[]>>;
     }>,
   ) =>
   (claims: typeof Claims.Type): boolean =>
@@ -197,4 +205,6 @@ export const isGranted =
         Record.has(grants.repositories, key) ||
         Record.has(grants.github, key) ||
         Arr.contains(grants.npm, key),
-    ) || Option.isSome(workflowGrant(grants.workflows)(claims));
+    ) ||
+    Option.isSome(workflowGrant(grants.workflows)(claims)) ||
+    isSharedGranted(grants.shared)(claims);
