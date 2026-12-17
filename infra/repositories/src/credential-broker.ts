@@ -17,6 +17,7 @@ import {
 import {
   issueHubSecrets,
   issueKinds,
+  issueSharedKeys,
   selectKinds,
   route,
   Rejected,
@@ -79,6 +80,7 @@ const Grants = Schema.fromJsonString(
     npm: Schema.Array(Schema.String),
     atproto: Schema.Array(Schema.String),
     secrets: Schema.Record(Schema.String, StringList),
+    shared: Schema.Record(Schema.String, StringList),
   }),
 );
 
@@ -213,9 +215,14 @@ const hubSecrets = (
     Effect.flatMap((grants) => issueHubSecrets({ secrets: env, grants: grants.secrets, claims })),
   );
 
-const sharedKeys = (env: CredentialBrokerEnv): Effect.Effect<Option.Option<Issued>> =>
-  Effect.promise(() => env.CLAUDE_CODE_OAUTH_TOKEN.get()).pipe(
-    Effect.map((claudeCodeOauthToken) => Option.some({ claudeCodeOauthToken })),
+const sharedKeys = (
+  env: CredentialBrokerEnv,
+  claims: typeof Claims.Type,
+): Effect.Effect<Option.Option<Issued>, Schema.SchemaError> =>
+  decodeGrants(env).pipe(
+    Effect.flatMap((grants) =>
+      issueSharedKeys({ token: env.CLAUDE_CODE_OAUTH_TOKEN, grants: grants.shared, claims }),
+    ),
   );
 
 /** @hime5 repositories.credential-broker.bad-request */
@@ -243,7 +250,7 @@ const issue = (
         github: issueGitHubToken(env, claims, workflows),
         npm: issueNpmToken(env, claims),
         atproto: issueAtproto(env, claims),
-        shared: sharedKeys(env),
+        shared: sharedKeys(env, claims),
         secrets: hubSecrets(env, claims),
       },
     });
