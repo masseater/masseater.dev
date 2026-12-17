@@ -115,11 +115,6 @@ export default defineConfig({
         "email-and-password-best-practices",
       ],
     },
-    "cloudflare/skills": {
-      commit: "a1a43d22585ad23bc4e51dc45dd70be030315939",
-      root: "skills",
-      skills: ["cloudflare", "workers-best-practices"],
-    },
     "Effect-TS/skills": {
       commit: "155c50c911f9c99c294ef8a4461981c5bbe6453e",
       root: "skills",
