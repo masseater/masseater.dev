@@ -47,7 +47,7 @@ const HALF = 2;
 const FLOW = ["flow"] as const;
 
 const labelX = (placed: PlacedNode): number => {
-  if (PLACEMENTS[placed.node.nodeType].side === "left") {
+  if (PLACEMENTS[placed.node.nodeType] === "start") {
     return placed.x + placed.width + LABEL_GAP;
   }
   return placed.x - LABEL_GAP;
@@ -110,7 +110,7 @@ const NodeMark = <Msg>({
         x: String(x),
         y: String(placed.y + placed.height / HALF),
         "dominant-baseline": "middle",
-        "text-anchor": PLACEMENTS[placed.node.nodeType].anchor,
+        "text-anchor": PLACEMENTS[placed.node.nodeType],
       })
       .children(...nameLines({ html, placed, x })),
   );

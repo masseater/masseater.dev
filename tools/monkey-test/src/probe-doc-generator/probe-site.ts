@@ -7,7 +7,7 @@ import {
   String as Str,
   pipe,
 } from "effect";
-import type { Browser, Page } from "playwright";
+import type { Browser, BrowserContextOptions, Page } from "playwright";
 
 import { inBrowser } from "#/browser.ts";
 import { layoutProblemsOf } from "#/layout-problem/index.ts";
@@ -41,8 +41,9 @@ const NONE = 0;
 /** @hime5 monkey-test.probe-site.widths */
 const WIDTHS = [SMALL_PHONE, PHONE, TABLET, LAPTOP, DESKTOP];
 
-/** @hime5 monkey-test.probe-site.schemes */
-const SCHEMES = ["light", "dark"] as const;
+type Scheme = Extract<BrowserContextOptions["colorScheme"], "light" | "dark">;
+
+const SCHEMES: readonly Scheme[] = ["light", "dark"];
 
 /** @hime5 monkey-test.probe-site.height */
 const HEIGHT = 800;
@@ -163,7 +164,7 @@ const probeWidth = Effect.fn("monkey.doc.width")(function* probeWidth(
     root: string;
     paths: readonly string[];
     width: number;
-    scheme: (typeof SCHEMES)[number];
+    scheme: Scheme;
   }>,
 ) {
   const context = yield* inBrowser(() =>

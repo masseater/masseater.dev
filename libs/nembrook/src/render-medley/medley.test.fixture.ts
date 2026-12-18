@@ -1,4 +1,7 @@
-/** @hime5 nembrook.medley.test.fixture.song-keys */
+/**
+ * @hime5 nembrook.medley.test.fixture.song-keys
+ * @hime5-distinct names of the songs in the test medley, unrelated to the copies of the comment marquee in med-db
+ */
 export const SONG_KEYS = ["first", "second", "third"] as const;
 
 /** @hime5 nembrook.medley.test.fixture.bars */

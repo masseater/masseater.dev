@@ -1,4 +1,5 @@
 import { Array as Arr, Boolean as Bool, Option, String as Str, pipe } from "effect";
+import type { HttpMethod } from "effect/http";
 
 import type { Scene } from "./fingerprint.ts";
 import type { Inventory } from "./inventory.ts";
@@ -11,7 +12,7 @@ export type ProbePurpose = "access" | "mcp" | "oauth-discovery";
 export type Probe = Readonly<{
   purpose: ProbePurpose;
   subject: string;
-  method: "GET" | "POST";
+  method: Extract<HttpMethod.HttpMethod, "GET" | "POST">;
   url: string;
 }>;
 

@@ -1,13 +1,8 @@
 import type { Edge, RegisteredSeries } from "@masseater.dev/plover/ui";
+import { FLOW_NODE_TYPE } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 
 import type { FlowNodeValue, MoneyFlowValue } from "#/money/index.ts";
-
-/**
- * @hime5 portal.money-page.flow.placement
- * @stability experimental
- */
-export type Placement = Readonly<{ anchor: Edge; side: "left" | "right" }>;
 
 /** @hime5 portal.money-page.flow.tone */
 export type Tone = "income" | "expense" | "total" | "savings";
@@ -21,8 +16,10 @@ const MIN_HEIGHT = 360;
 /** @hime5 portal.flow.savings */
 const SAVINGS = ":savings";
 
-/** @hime5 portal.flow.subs */
-const SUBS: readonly FlowNodeValue["nodeType"][] = ["income-sub", "expense-sub"];
+const SUBS: readonly FlowNodeValue["nodeType"][] = [
+  FLOW_NODE_TYPE.incomeSub,
+  FLOW_NODE_TYPE.expenseSub,
+];
 
 /** @hime5 portal.flow.tones */
 const TONES: Readonly<Record<FlowNodeValue["nodeType"], Tone>> = {
@@ -59,25 +56,19 @@ export const TEXT_FILLS: Readonly<Record<Tone, RegisteredSeries>> = {
   savings: "savings-text",
 };
 
-/** @hime5 portal.flow.left */
-const LEFT: Placement = { anchor: "start", side: "left" };
-
-/** @hime5 portal.flow.right */
-const RIGHT: Placement = { anchor: "end", side: "right" };
-
 /**
  * @hime5 portal.flow.placements
  * @stability experimental
  */
-export const PLACEMENTS: Readonly<Record<FlowNodeValue["nodeType"], Placement>> = {
-  income: LEFT,
-  "income-sub": LEFT,
-  total: LEFT,
-  expense: RIGHT,
-  "expense-sub": RIGHT,
+export const PLACEMENTS: Readonly<Record<FlowNodeValue["nodeType"], Edge>> = {
+  income: "start",
+  "income-sub": "start",
+  total: "start",
+  expense: "end",
+  "expense-sub": "end",
 };
 
-const onRight = (node: FlowNodeValue): boolean => PLACEMENTS[node.nodeType].side === "right";
+const onRight = (node: FlowNodeValue): boolean => PLACEMENTS[node.nodeType] === "end";
 
 const isSub = (node: FlowNodeValue): boolean => Arr.contains(SUBS, node.nodeType);
 
