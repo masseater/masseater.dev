@@ -807,7 +807,6 @@ patchedDependencies:
   '@tanstack/intent@0.5.7': 1d39430663b6791cab414cb20d1d3b9e7ef8645ca7638389732a79a21d039d4c
   alchemy@2.0.0-beta.88: a7c97c1f844ca9d976d6f7f1eeeffd8b6578c8d0cd4aa46d6edb933842e92e97
   effect@4.2.1: f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19
-  fallow-type-aware@^3.58.0: dda15d55fd2db95a7de9a8a97ab410ada140ee1f317b2238dea7939a27d6ed7f
 
 importers:
 
@@ -839,7 +838,7 @@ importers:
         version: 3.58.0
       fallow-type-aware:
         specifier: catalog:stack
-        version: 3.58.0(patch_hash=dda15d55fd2db95a7de9a8a97ab410ada140ee1f317b2238dea7939a27d6ed7f)(tsrs@7.1.0-rc.3)
+        version: 3.58.0(tsrs@7.1.0-rc.3)
       lap:
         specifier: workspace:*
         version: link:tools/lap
@@ -21890,7 +21889,7 @@ snapshots:
 
   extend@3.0.2: {}
 
-  fallow-type-aware@3.58.0(patch_hash=dda15d55fd2db95a7de9a8a97ab410ada140ee1f317b2238dea7939a27d6ed7f)(tsrs@7.1.0-rc.3):
+  fallow-type-aware@3.58.0(tsrs@7.1.0-rc.3):
     dependencies:
       typescript: 7.0.2
     optionalDependencies:

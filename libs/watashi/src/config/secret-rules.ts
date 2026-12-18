@@ -20,7 +20,8 @@ const ID_PREFIXES = pipe(
     "call",
     "agent",
   ],
-  Arr.join("|"),
+  Arr.map((prefix) => `"${prefix}_"`),
+  Arr.join(", "),
 );
 
 /**
@@ -35,7 +36,7 @@ export const SECRET_RULES: H56mConfig = {
       description: "High-entropy token pasted into a conversation",
       regex: String.raw`(?:^|[^A-Za-z0-9_\-])([A-Za-z0-9_\-]{32,256})(?:[^A-Za-z0-9_\-]|$)`,
       confidence: "medium",
-      filter: `entropy(finding["secret"]) < 4.0 || !(finding["secret"] matches "[A-Z]" && finding["secret"] matches "[a-z]" && finding["secret"] matches "[0-9]") || matchesAny(finding["secret"], [\`^(?:${ID_PREFIXES})_\`])`,
+      filter: `entropy(finding["secret"]) < 4.0 || !(finding["secret"] matches "[A-Z]" && finding["secret"] matches "[a-z]" && finding["secret"] matches "[0-9]") || startsWithAny(finding["secret"], [${ID_PREFIXES}])`,
     },
   ],
 };

@@ -34,6 +34,9 @@ const repository = await repositoryConfig({
     rules: {
       "coverage-gaps": "off",
     },
+    typeAware: {
+      apiEntryPoints: ["vite.config.ts"],
+    },
   },
   comments: {
     allow: [
