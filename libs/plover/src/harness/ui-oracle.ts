@@ -3,6 +3,7 @@ import type { Browser, BrowserContext, Page, Route } from "playwright-core";
 
 import type { AppGraphOf } from "#/app-graph.ts";
 import { PSEUDO_LOCALE } from "#/i18n/index.ts";
+import { LIVE_MARKER } from "#/live-marker.ts";
 import { accessibilityProblems, checkedPage, untranslatedIn } from "#/split-build/index.ts";
 import type { Check } from "#/split-build/index.ts";
 
@@ -35,9 +36,6 @@ interface Seen {
 
 /** @hime5 plover.harness.ui-oracle.narrowest */
 const NARROWEST = { width: 320, height: 720 };
-
-/** @hime5 plover.harness.ui-oracle.settle-ms */
-const SETTLE_MS = 5000;
 
 /** @hime5 plover.harness.ui-oracle.unavailable */
 const UNAVAILABLE = 503;
@@ -125,11 +123,16 @@ const failed = (route: Route): Promise<void> =>
     body: FAILED_BODY,
   });
 
-const idle = (page: Page): Effect.Effect<void> =>
-  Effect.tryPromise({
-    try: () => page.waitForLoadState("networkidle", { timeout: SETTLE_MS }),
-    catch: (): "unsettled" => "unsettled",
-  }).pipe(Effect.ignore);
+const settledWhen =
+  (expression: string) =>
+  (page: Page): Effect.Effect<void> =>
+    Effect.promise(() => page.waitForFunction(expression)).pipe(Effect.asVoid);
+
+/** @hime5 plover.harness.ui-oracle.live */
+const LIVE = `document.documentElement.hasAttribute("${LIVE_MARKER}")`;
+
+/** @hime5 plover.harness.ui-oracle.done */
+const DONE = `${LIVE} && document.querySelector('[aria-busy="true"]') === null`;
 
 /** @hime5 plover.harness.ui-oracle.routed */
 const ROUTED: Readonly<Record<State, (page: Page) => Effect.Effect<void>>> = {
@@ -140,9 +143,9 @@ const ROUTED: Readonly<Record<State, (page: Page) => Effect.Effect<void>>> = {
 
 /** @hime5 plover.harness.ui-oracle.settled */
 const SETTLED: Readonly<Record<State, (page: Page) => Effect.Effect<void>>> = {
-  ready: (page) => idle(page),
-  loading: () => Effect.void,
-  failed: (page) => idle(page),
+  ready: settledWhen(DONE),
+  loading: settledWhen(LIVE),
+  failed: settledWhen(DONE),
 };
 
 const urlOf = (origin: URL, cell: Cell): string => {
