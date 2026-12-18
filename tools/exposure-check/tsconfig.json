@@ -22,7 +22,8 @@
           "effect/http/HttpClientRequest#setHeader",
           "effect/http/HttpClientRequest#setUrlParam",
           "effect/http/HttpClientResponse#filterStatusOk",
-          "effect/http/HttpClientResponse#schemaBodyJson"
+          "effect/http/HttpClientResponse#schemaBodyJson",
+          "effect/http/HttpMethod#HttpMethod"
         ]
       }
     ]

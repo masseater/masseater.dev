@@ -1,3 +1,4 @@
+import { FLOW_NODE_TYPE } from "@masseater.dev/portal-protocol";
 import { Schema } from "effect";
 
 /** @hime5 portal.money.money.month */
@@ -21,14 +22,11 @@ export const TransactionsInput = Schema.Struct({
   category: Schema.optional(Schema.String),
 });
 
-/** @hime5 portal.money.node-types */
-const NODE_TYPES = ["income", "income-sub", "total", "expense", "expense-sub"] as const;
-
 /** @hime5 portal.money.money.flow-node */
 const FlowNode = Schema.Struct({
   id: Schema.String,
   label: Schema.String,
-  nodeType: Schema.Literals(NODE_TYPES),
+  nodeType: Schema.Enum(FLOW_NODE_TYPE),
 });
 
 /** @hime5 portal.money.money.flow-link */

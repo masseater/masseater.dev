@@ -1,3 +1,5 @@
+import { FLOW_NODE_TYPE } from "@masseater.dev/portal-protocol";
+import type { FlowNodeType } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Match, Number as Num, Option, Order, Record as Rec, pipe } from "effect";
 
 import { CATEGORY_LABELS, isOn, valueOn } from "#/ledger/index.ts";
@@ -10,11 +12,8 @@ export type CategoryTotal = Readonly<{
   amount: number;
 }>;
 
-/** @hime5 watashi-mcp.report-money.money-flow.node-type */
-export type NodeType = "income" | "income-sub" | "total" | "expense" | "expense-sub";
-
 /** @hime5 watashi-mcp.report-money.money-flow.flow-node */
-export type FlowNode = Readonly<{ id: string; label: string; nodeType: NodeType }>;
+export type FlowNode = Readonly<{ id: string; label: string; nodeType: FlowNodeType }>;
 
 /** @hime5 watashi-mcp.report-money.money-flow.flow-link */
 export type FlowLink = Readonly<{ source: string; target: string; value: number }>;
@@ -47,9 +46,9 @@ const SAVINGS = "savings";
 const SAVINGS_LABELS: Readonly<Record<Side, string>> = { income: "貯金から", expense: "貯金へ" };
 
 /** @hime5 watashi-mcp.money-flow.sub-types */
-const SUB_TYPES: Readonly<Record<Side, NodeType>> = {
-  income: "income-sub",
-  expense: "expense-sub",
+const SUB_TYPES: Readonly<Record<Side, FlowNodeType>> = {
+  income: FLOW_NODE_TYPE.incomeSub,
+  expense: FLOW_NODE_TYPE.expenseSub,
 };
 
 /** @hime5 watashi-mcp.money-flow.nothing */
@@ -180,7 +179,7 @@ export const moneyFlow = (totals: readonly CategoryTotal[]): MoneyFlow => {
   return {
     nodes: [
       ...sideNodes("income", income),
-      { id: TOTAL_ID, label: "合計", nodeType: "total" },
+      { id: TOTAL_ID, label: "合計", nodeType: FLOW_NODE_TYPE.total },
       ...sideNodes("expense", expense),
       ...pipe(
         savings,

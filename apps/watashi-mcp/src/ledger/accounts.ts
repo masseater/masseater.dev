@@ -1,11 +1,11 @@
+import { BALANCE_SHEET_SECTION } from "@masseater.dev/portal-protocol";
 import { Schema } from "effect";
 
-/** @hime5 watashi-mcp.accounts.account-classes-by-name */
 export const ACCOUNT_CLASS = {
-  currentAsset: "current-asset",
-  fixedAsset: "fixed-asset",
-  currentLiability: "current-liability",
-  fixedLiability: "fixed-liability",
+  currentAsset: BALANCE_SHEET_SECTION.currentAsset,
+  fixedAsset: BALANCE_SHEET_SECTION.fixedAsset,
+  currentLiability: BALANCE_SHEET_SECTION.currentLiability,
+  fixedLiability: BALANCE_SHEET_SECTION.fixedLiability,
 } as const;
 
 export const ACCOUNT_CLASSES = [

@@ -1,17 +1,10 @@
 import type { LocalizedText } from "@masseater.dev/plover";
+import { BALANCE_SHEET_SECTION } from "@masseater.dev/portal-protocol";
+import type { BalanceSheetSection } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Number as Num, pipe } from "effect";
 
 import { messages } from "#/config/index.ts";
 import type { AccountBalanceValue, BalanceSheetValue } from "#/money/index.ts";
-
-/** @hime5 portal.money-page.sheet.block-tone */
-export type BlockTone =
-  | "current-asset"
-  | "fixed-asset"
-  | "debt-excess"
-  | "current-liability"
-  | "fixed-liability"
-  | "net-assets";
 
 /**
  * @hime5 portal.money-page.sheet.sheet-block
@@ -20,7 +13,7 @@ export type BlockTone =
 export type SheetBlock = Readonly<{
   label: LocalizedText;
   amount: number;
-  tone: BlockTone;
+  tone: BalanceSheetSection;
   accounts: readonly AccountBalanceValue[];
 }>;
 
@@ -32,7 +25,7 @@ const accountsOf = ({
   tone,
 }: Readonly<{
   accounts: readonly AccountBalanceValue[];
-  tone: BlockTone;
+  tone: BalanceSheetSection;
 }>): readonly AccountBalanceValue[] =>
   pipe(
     accounts,
@@ -48,7 +41,7 @@ const block = ({
   accounts: readonly AccountBalanceValue[];
   amount: number;
   label: LocalizedText;
-  tone: BlockTone;
+  tone: BalanceSheetSection;
 }>): SheetBlock => ({ label, amount, tone, accounts: accountsOf({ accounts, tone }) });
 
 const visible = (blocks: readonly SheetBlock[]): readonly SheetBlock[] =>
@@ -64,19 +57,19 @@ export const leftBlocks = (sheet: BalanceSheetValue): readonly SheetBlock[] =>
       accounts: sheet.accounts,
       amount: sheet.left.currentAssets,
       label: messages.text("sheetCurrentAssets"),
-      tone: "current-asset",
+      tone: BALANCE_SHEET_SECTION.currentAsset,
     }),
     block({
       accounts: sheet.accounts,
       amount: sheet.left.fixedAssets,
       label: messages.text("sheetFixedAssets"),
-      tone: "fixed-asset",
+      tone: BALANCE_SHEET_SECTION.fixedAsset,
     }),
     block({
       accounts: sheet.accounts,
       amount: sheet.left.debtExcess,
       label: messages.text("sheetDebtExcess"),
-      tone: "debt-excess",
+      tone: BALANCE_SHEET_SECTION.debtExcess,
     }),
   ]);
 
@@ -87,19 +80,19 @@ export const rightBlocks = (sheet: BalanceSheetValue): readonly SheetBlock[] =>
       accounts: sheet.accounts,
       amount: sheet.right.currentLiabilities,
       label: messages.text("sheetCurrentLiabilities"),
-      tone: "current-liability",
+      tone: BALANCE_SHEET_SECTION.currentLiability,
     }),
     block({
       accounts: sheet.accounts,
       amount: sheet.right.fixedLiabilities,
       label: messages.text("sheetFixedLiabilities"),
-      tone: "fixed-liability",
+      tone: BALANCE_SHEET_SECTION.fixedLiability,
     }),
     block({
       accounts: sheet.accounts,
       amount: sheet.right.netAssets,
       label: messages.text("sheetNetAssets"),
-      tone: "net-assets",
+      tone: BALANCE_SHEET_SECTION.netAssets,
     }),
   ]);
 

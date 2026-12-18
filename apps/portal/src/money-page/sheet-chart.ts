@@ -1,6 +1,6 @@
 import type { MarkShape, RegisteredSeries } from "@masseater.dev/plover/ui";
-
-import type { BlockTone } from "./sheet.ts";
+import { BALANCE_SHEET_SECTION } from "@masseater.dev/portal-protocol";
+import type { BalanceSheetSection } from "@masseater.dev/portal-protocol";
 
 /**
  * @hime5 portal.money-page.sheet-chart.sheet-series
@@ -12,7 +12,7 @@ export type SheetSeries = Readonly<{ series: RegisteredSeries; shape: MarkShape 
  * @hime5 portal.sheet-chart.sheet-series
  * @stability experimental
  */
-export const SHEET_SERIES: Readonly<Record<BlockTone, SheetSeries>> = {
+export const SHEET_SERIES: Readonly<Record<BalanceSheetSection, SheetSeries>> = {
   "debt-excess": { series: "expense-line", shape: "stroke" },
   "net-assets": { series: "net-assets", shape: "fill" },
   "fixed-asset": { series: "asset-fixed", shape: "fill" },
@@ -25,11 +25,11 @@ export const SHEET_SERIES: Readonly<Record<BlockTone, SheetSeries>> = {
  * @hime5 portal.sheet-chart.stack-order
  * @stability experimental
  */
-export const STACK_ORDER: readonly BlockTone[] = [
-  "debt-excess",
-  "net-assets",
-  "fixed-asset",
-  "fixed-liability",
-  "current-asset",
-  "current-liability",
+export const STACK_ORDER: readonly BalanceSheetSection[] = [
+  BALANCE_SHEET_SECTION.debtExcess,
+  BALANCE_SHEET_SECTION.netAssets,
+  BALANCE_SHEET_SECTION.fixedAsset,
+  BALANCE_SHEET_SECTION.fixedLiability,
+  BALANCE_SHEET_SECTION.currentAsset,
+  BALANCE_SHEET_SECTION.currentLiability,
 ];
