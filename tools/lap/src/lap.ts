@@ -14,11 +14,8 @@ import type { Invocation, Lap } from "#/record-lap/index.ts";
 /** @hime5 lap.lap.usage-exit */
 const USAGE_EXIT = 2;
 
-/** @hime5 lap.lap.repository-root */
-const REPOSITORY_ROOT = ["..", "..", "..", ".."];
-
 /** @hime5 lap.lap.collector-config */
-const COLLECTOR_CONFIG = [".claude", "hooks", "otelcol.yaml"];
+const COLLECTOR_CONFIG = ["..", "otelcol.yaml"];
 
 const setExitCode = (exitCode: number): Effect.Effect<void> =>
   Effect.sync(() => {
@@ -35,7 +32,7 @@ const record = Effect.fn("lap.record")(function* record(directory: string, finis
 const timed = Effect.fn("lap.timed")(function* timed(invocation: Invocation) {
   const path = yield* Path.Path;
   const directory = yield* lapDirectory(invocation.name);
-  const config = path.resolve(import.meta.dirname, ...REPOSITORY_ROOT, ...COLLECTOR_CONFIG);
+  const config = path.resolve(import.meta.dirname, ...COLLECTOR_CONFIG);
   const run = runCommand(invocation.command);
   const timing = yield* withCollector({ directory, config }, run);
   yield* record(directory, { ...invocation, ...timing });
