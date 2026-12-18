@@ -2,7 +2,7 @@
   "name": "retire-worker",
   "version": "0.0.0",
   "private": true,
-  "description": "Deletes a Cloudflare Worker together with its custom domains.",
+  "description": "Deletes a Cloudflare Worker with its custom domains, or an R2 bucket, that no stack owns any more.",
   "type": "module",
   "imports": {
     "#/*": "./src/*"

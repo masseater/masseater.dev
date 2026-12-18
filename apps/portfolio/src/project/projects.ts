@@ -79,14 +79,6 @@ export const projects: readonly Project[] = [
     blogs: [],
   },
   {
-    name: "nimado",
-    tags: ["site"],
-    description: "ニコニコ動画と YouTube の再生数を曲ごとに並べる一覧",
-    href: `${SITE}/nimado/`,
-    links: [],
-    blogs: [],
-  },
-  {
     name: "mirucord",
     tags: ["site", "mcp"],
     description:
