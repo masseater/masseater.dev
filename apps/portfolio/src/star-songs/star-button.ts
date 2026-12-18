@@ -1,6 +1,6 @@
-import { settled } from "@masseater.dev/plover";
+import { formatNumber, shown } from "@masseater.dev/plover";
 import { Button, Stack, Text } from "@masseater.dev/plover/ui";
-import { Option, Schema, pipe } from "effect";
+import { Option, Schema } from "effect";
 import { Command, Component, UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
 
@@ -16,9 +16,6 @@ const STARRED = "★";
 
 /** @hime5 portfolio.star-button.unstarred */
 const UNSTARRED = "☆";
-
-/** @hime5 portfolio.star-button.pending-count */
-const PENDING_COUNT = 0;
 
 /** @hime5 portfolio.star-songs.star-button.star-message */
 const StarMessage = UiSchema.TaggedEnum({
@@ -37,37 +34,6 @@ const glyphOf = (starred: boolean): string =>
     onNone: () => UNSTARRED,
     onSome: () => STARRED,
   });
-
-/** @hime5 portfolio.star-songs.star-button.face */
-type Face = Readonly<{
-  found: Option.Option<Found>;
-  pending: boolean;
-  starred: boolean;
-  missing: boolean;
-  count: string;
-}>;
-
-const faceOf = (current: Option.Option<StarState>): Face => {
-  const found = pipe(
-    current,
-    Option.flatMap((stars) => foundOf(stars)),
-  );
-  return {
-    found,
-    pending: Option.isNone(current),
-    starred: pipe(
-      found,
-      Option.exists(({ starred }) => starred),
-    ),
-    missing: pipe(
-      current,
-      Option.exists(({ status }) => status === "missing"),
-    ),
-    count: String(
-      Option.match(found, { onNone: () => PENDING_COUNT, onSome: ({ count }) => count }),
-    ),
-  };
-};
 
 const StarButtonNoDeps = Html.component({
   name: "StarButton",
@@ -97,38 +63,29 @@ const StarButtonNoDeps = Html.component({
     Settled: (step, { stars }) => step.set({ override: Option.some(stars) }),
     Failed: (step, { current }) => step.set({ override: Option.some(current) }),
   },
-  view: (html, { override }) => {
-    const fetched = settled(html.queries.stars);
-    const face = override.pipe(
-      Option.orElse(() => fetched),
-      faceOf,
-    );
-    if (face.missing) {
-      return html.span;
-    }
-    const onPress = face.found.pipe(
-      Option.map((stars) => StarMessage.Clicked({ current: stars })),
-      Option.getOrUndefined,
-    );
-    const glyph = html.span.attr("aria-hidden", "true").children(glyphOf(face.starred));
-    return Button(html, {
-      variant: "outline",
-      size: "icon",
-      onPress,
-      props: { disabled: face.pending },
-    })
-      .attrs({
-        "aria-label": starLabel(),
-        "aria-pressed": `${face.starred}`,
-        "aria-busy": `${face.pending}`,
-      })
-      .children(
-        Stack(html.span, { gap: "none", align: "center" }).children(
-          glyph,
-          Text(html.span, { size: "xs", numeric: true }).children(face.count),
-        ),
-      );
-  },
+  view: (html, { override }) =>
+    shown(html, html.queries.stars, (fetched) =>
+      override.pipe(
+        Option.getOrElse(() => fetched),
+        foundOf,
+        Option.match({
+          onNone: () => html.span,
+          onSome: (stars) => {
+            const glyph = html.span.attr("aria-hidden", "true").children(glyphOf(stars.starred));
+            const count = Text(html.span, { size: "xs", numeric: true }).children(
+              formatNumber(stars.count),
+            );
+            return Button(html, {
+              variant: "outline",
+              size: "icon",
+              onPress: StarMessage.Clicked({ current: stars }),
+            })
+              .attrs({ "aria-label": starLabel(), "aria-pressed": `${stars.starred}` })
+              .children(Stack(html.span, { gap: "none", align: "center" }).children(glyph, count));
+          },
+        }),
+      ),
+    ),
 });
 
 /** @stability experimental */
