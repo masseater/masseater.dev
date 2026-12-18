@@ -47,8 +47,12 @@ const SearchPageNoDeps = Html.component({
   update: (step) => step.model,
   view: (html) => {
     const keyword = html.props.route.search.keyword ?? "";
+    const box = searchBox(html, keyword);
+    if (!Str.isNonEmpty(Str.trim(keyword))) {
+      return PageSections(html).children(box);
+    }
     const found = shown(html, html.queries.results, (searched) => SearchResultList(html, searched));
-    return PageSections(html).children(searchBox(html, keyword), found);
+    return PageSections(html).children(box, found);
   },
 });
 
