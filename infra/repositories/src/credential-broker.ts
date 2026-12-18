@@ -233,7 +233,7 @@ const issue = (
   env: CredentialBrokerEnv,
 ): Effect.Effect<Response, never, BrokerContext> =>
   Effect.gen(function* issueToken() {
-    const claims = yield* verify(request);
+    const claims = yield* verify({ request, env });
     const listed = yield* decodeGrants(env);
     const workflows = yield* sourceWorkflows({
       workflows: listed.workflows,

@@ -1,12 +1,11 @@
 import { Array as Arr, Effect, Option, Record, Schema, String as Str, pipe } from "effect";
-import { createRemoteJWKSet, jwtVerify } from "jose";
+import { decodeProtectedHeader, jwtVerify } from "jose";
 
 import { CREDENTIAL_BROKER_AUDIENCE } from "#/config/index.ts";
 
 import type { GitHubGrant } from "./credential-grants.ts";
-
-/** @hime5 repositories.github-oidc.issuer */
-const ISSUER = "https://token.actions.githubusercontent.com";
+import { ISSUER, keysFor } from "./github-jwks.ts";
+import type { JwksEnv, JwksUnavailable } from "./github-jwks.ts";
 
 /** @hime5 repositories.github-oidc.owner */
 export const OWNER = "masseater";
@@ -27,8 +26,6 @@ const ALGORITHMS = ["RS256"];
 
 /** @hime5 repositories.github-oidc.default-branch */
 const DEFAULT_BRANCH = "refs/heads/main";
-
-const jwks = createRemoteJWKSet(new URL(`${ISSUER}/.well-known/jwks`));
 
 /** @hime5 repositories.github-oidc.claims */
 export const Claims = Schema.Struct({
@@ -72,18 +69,30 @@ const isTrusted = (claims: typeof Claims.Type): boolean =>
   Arr.every(Record.toEntries(TRUSTED_CLAIMS), ([key, value]) => claims[key] === value) &&
   TRUSTED_EVENTS.has(claims.event_name);
 
-export const verify = (
-  request: Request,
-): Effect.Effect<typeof Claims.Type, Rejected | Schema.SchemaError> =>
+/** @hime5 repositories.github-oidc.verify-error */
+export type VerifyError = Rejected | JwksUnavailable | Schema.SchemaError;
+
+/** @hime5 repositories.github-oidc.signed-request */
+export type SignedRequest = Readonly<{ request: Request; env: JwksEnv }>;
+
+const rejected = (error: unknown): Rejected => Rejected.make({ reason: String(error) });
+
+export const verify = ({
+  request,
+  env,
+}: SignedRequest): Effect.Effect<typeof Claims.Type, VerifyError> =>
   Effect.gen(function* verifyClaims() {
+    const token = bearer(request);
+    const header = yield* Effect.try({ try: () => decodeProtectedHeader(token), catch: rejected });
+    const keys = yield* keysFor(env.GITHUB_JWKS, Option.fromNullishOr(header.kid));
     const { payload } = yield* Effect.tryPromise({
       try: () =>
-        jwtVerify(bearer(request), jwks, {
+        jwtVerify(token, keys, {
           issuer: ISSUER,
           audience: CREDENTIAL_BROKER_AUDIENCE,
           algorithms: ALGORITHMS,
         }),
-      catch: (error) => Rejected.make({ reason: String(error) }),
+      catch: rejected,
     });
     const claims = yield* Schema.decodeUnknownEffect(Claims)(payload);
     if (!isTrusted(claims)) {

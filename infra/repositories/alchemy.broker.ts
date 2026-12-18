@@ -1,5 +1,6 @@
 import {
   CloudflareEnvironment,
+  KV,
   SecretsStore,
   Workers,
   Zone,
@@ -77,6 +78,7 @@ const broker: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
         ...grants,
         ...(yield* tailnetFederation),
         CLAUDE_REQUESTS: Workers.WorkerEntrypoint<ClaudeRequestsRpc>(holon, "ClaudeRequests"),
+        GITHUB_JWKS: yield* KV.Namespace("GitHubJwks"),
       },
     });
     return { url };
