@@ -101,7 +101,6 @@ jobs:
           ITEM: ${{ matrix.package.item }}
           JOB_INDEX: ${{ strategy.job-index }}
           GH_TOKEN: ${{ github.token }}
-          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       - if: matrix.package.deploy && steps.daily.outputs.deploy != 'false'
         uses: masseater/ecosystems/.github/shared-actions/credentials@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
         with:

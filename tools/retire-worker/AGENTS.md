@@ -1,3 +1,3 @@
 # retire-worker
 
-This workspace deletes a Cloudflare Worker together with its custom domains, for a Worker that no stack owns any more. The `retire-worker` workflow runs it with the deploy grant of the credential broker. Set `KEEP_SCRIPT=true` to delete only the custom domains and keep the Worker, for a Worker that now serves through a route.
+This workspace deletes what a removed stack leaves on Cloudflare: a Worker that no stack owns any more, together with its custom domains, and an R2 bucket that `RemovalPolicy.protect()` kept out of `alchemy destroy`, such as the source map bucket of a plover site. The `task` workflow runs it as the `retire-worker` task with the deploy grant of the credential broker. Set `WORKER` to the Worker and `BUCKET` to the bucket, either or both. The bucket is emptied before it is deleted. Set `KEEP_SCRIPT=true` to delete only the custom domains and keep the Worker, for a Worker that now serves through a route.
