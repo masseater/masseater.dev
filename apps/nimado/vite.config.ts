@@ -20,7 +20,7 @@ export default mergeConfig(
         },
         retire: {
           command:
-            "alchemy destroy --stage production --yes --exclude WebSourceMaps && alchemy state rm -r nimado/production && alchemy destroy alchemy.data.ts --stage data --yes",
+            "alchemy state rm nimado/production/WebSourceMaps && alchemy destroy --stage production --yes && alchemy destroy alchemy.data.ts --stage data --yes",
           cache: false,
         },
       },
