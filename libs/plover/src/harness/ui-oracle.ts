@@ -62,9 +62,6 @@ const READ_OVERFLOW = `(() => {
 /** @hime5 plover.harness.ui-oracle.root-base */
 const ROOT_BASE = "/";
 
-/** @hime5 plover.harness.ui-oracle.assets-directory */
-const ASSETS_DIRECTORY = "assets/";
-
 /** @hime5 plover.harness.ui-oracle.failed-body */
 const FAILED_BODY = '{"type":"about:blank","title":"Service Unavailable","status":503}';
 
@@ -148,8 +145,8 @@ const SETTLED: Readonly<Record<State, (page: Page) => Effect.Effect<void>>> = {
   failed: settledWhen(DONE),
 };
 
-const urlOf = (origin: URL, cell: Cell): string => {
-  const url = new URL(cell.path, origin);
+const urlOf = (site: URL, cell: Cell): string => {
+  const url = new URL(pipe(cell.path, Str.slice(ROOT_BASE.length)), site);
   url.searchParams.set("lang", cell.lang);
   return url.href;
 };
@@ -307,10 +304,10 @@ const cellsOf =
     return pathsOf(site).pipe(Effect.map(variants));
   };
 
-const baseAssetsOf =
+const underBase =
   (base: string) =>
   (url: URL): boolean =>
-    base !== ROOT_BASE && pipe(url.pathname, Str.startsWith(`${base}${ASSETS_DIRECTORY}`));
+    base !== ROOT_BASE && pipe(url.pathname, Str.startsWith(base));
 
 const servedFromRoot =
   (base: string) =>
@@ -336,7 +333,7 @@ const contextFor = (
         timezoneId: scenario.timeZone,
       }),
     );
-    yield* Effect.promise(() => made.route(baseAssetsOf(base), servedFromRoot(base)));
+    yield* Effect.promise(() => made.route(underBase(base), servedFromRoot(base)));
     yield* Effect.promise(() => made.clock.install({ time: scenario.instant }));
     yield* Effect.promise(() => made.clock.resume());
     return made;
@@ -348,7 +345,7 @@ const schemeFindings =
     Effect.acquireUseRelease(
       contextFor(browser, run, scheme),
       (context) =>
-        Effect.forEach(cells, (cell) => cellFindings(context, origin, cell), {
+        Effect.forEach(cells, (cell) => cellFindings(context, new URL(run.base, origin), cell), {
           concurrency: 1,
         }).pipe(Effect.map(Arr.flatten)),
       (context) => Effect.promise(() => context.close()),
