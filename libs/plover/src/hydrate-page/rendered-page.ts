@@ -52,6 +52,7 @@ export const renderedPage: Effect.Effect<
   return { container, text, state };
 });
 
+/** @hime5 plover.rendered-page.marked-live */
 const markedLive = Effect.sync(() => {
   document.documentElement.setAttribute(LIVE_MARKER, "");
 });

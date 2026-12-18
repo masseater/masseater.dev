@@ -10,8 +10,11 @@ import { pagePath } from "./prerender-paths.ts";
 /** @hime5 plover.sampling.plugin */
 const SAMPLE_PLUGIN = "plover:sample";
 
-/** @hime5 plover.sampling.sample */
-interface Sample {
+/**
+ * @hime5 plover.sampling.sample
+ * @internal
+ */
+export interface Sample {
   readonly seed: number;
 }
 
@@ -24,10 +27,7 @@ export const sampleBuild = (seed: number): Plugin<Sample> => ({
 const isSample = (api: unknown): api is Sample =>
   Predicate.hasProperty(api, "seed") && Predicate.isNumber(api.seed);
 
-/**
- * @hime5 plover.sampling.build-plugins
- * @internal
- */
+/** @internal */
 export type BuildPlugins = ResolvedConfig["plugins"];
 
 const sampleSeedIn = (plugins: BuildPlugins): Option.Option<number> =>

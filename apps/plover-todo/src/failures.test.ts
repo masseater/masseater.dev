@@ -25,7 +25,8 @@ import { Miniflare } from "miniflare";
 import { createBuilder } from "vite-plus";
 import { expect, test } from "vite-plus/test";
 
-import {
+const { appRoot, appWorker, walk } = ploverTodo;
+const {
   LEAVE,
   answered,
   click,
@@ -40,10 +41,9 @@ import {
   thrown,
   visit,
   walked,
-} from "#/browser-walk.ts";
-import type { Step } from "#/browser-walk.ts";
+} = walk;
 
-const { appRoot, appWorker } = ploverTodo;
+type Step = typeof LEAVE;
 
 /** @hime5 plover-todo.failures.test.service */
 const SERVICE = "plover-todo";

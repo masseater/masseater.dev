@@ -15,7 +15,7 @@ document.dispatchEvent(new Event("visibilitychange"));
 `;
 
 /** @hime5 plover-todo.browser-walk.answer */
-interface Answer {
+export interface Answer {
   readonly status: number;
   readonly body: string;
 }
@@ -176,7 +176,7 @@ const taken =
     );
 
 /** @hime5 plover-todo.browser-walk.walk */
-interface Walk {
+export interface Walk {
   readonly steps: readonly Step[];
   readonly headers?: Readonly<Record<string, string>>;
 }
@@ -205,8 +205,11 @@ const launched = (
     (browser) => Effect.promise(() => browser.close()),
   );
 
+/** @hime5 plover-todo.browser-walk.in-chrome */
 export const inChrome = launched(chromium, { channel: "chrome" });
 
+/** @hime5 plover-todo.browser-walk.in-firefox */
 export const inFirefox = launched(firefox, {});
 
+/** @hime5 plover-todo.browser-walk.in-webkit */
 export const inWebkit = launched(webkit, {});
