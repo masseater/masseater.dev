@@ -18,6 +18,11 @@ export default mergeConfig(
           command: "alchemy deploy alchemy.data.ts --stage data --yes",
           cache: false,
         },
+        retire: {
+          command:
+            "alchemy destroy --stage production --yes && alchemy destroy alchemy.data.ts --stage data --yes",
+          cache: false,
+        },
       },
     },
     plugins: [lapse()],
