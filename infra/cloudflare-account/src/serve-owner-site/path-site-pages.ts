@@ -1,9 +1,6 @@
 import { portfolio } from "#/describe-portfolio/index.ts";
 
-/**
- * @hime5 cloudflare-account.path-site-pages.path-site
- * @stability experimental
- */
+/** @stability experimental */
 export type PathSite<Routes extends readonly `/${string}`[]> = Readonly<{
   basePath: `/${string}`;
   name: string;
@@ -11,10 +8,7 @@ export type PathSite<Routes extends readonly `/${string}`[]> = Readonly<{
   routes: Routes;
 }>;
 
-/**
- * @hime5 cloudflare-account.path-site-pages.path-site-pages
- * @stability experimental
- */
+/** @stability experimental */
 export type PathSitePages<Routes extends readonly `/${string}`[]> = Readonly<{
   site: Readonly<{ name: string }>;
   visibility: Readonly<{

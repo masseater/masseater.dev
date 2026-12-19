@@ -5,10 +5,7 @@ import type { AnyApp, Listing } from "#/model/index.ts";
 
 import { anyPublished, pageHeadersOf } from "./page-security.ts";
 
-/**
- * @hime5 plover.prerender-listing.listed
- * @internal
- */
+/** @internal */
 export type Listed = Pick<AnyApp, "prerender" | "csp" | "published" | "visibility" | "i18n">;
 
 const isRenderedPerRequest = (apps: readonly Listed[]): boolean =>

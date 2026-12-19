@@ -2,51 +2,50 @@ import { Schema } from "effect";
 import { Route } from "effect/ui";
 import { expectTypeOf, test } from "vite-plus/test";
 
-import type { Public, WithLedger } from "#/model/index.ts";
+import type { Public, WithLedger } from "./app.ts";
 
-/** @hime5 plover.ledger.test.served */
+/** @hime5 plover.model.ledger.test.served */
 const Served = Route.union({
   Home: Route.make("/"),
   Post: Route.make("/posts/:id", { params: { id: Schema.String } }),
   Lost: Route.make("/*"),
 });
 
-/** @hime5 plover.ledger.test.served-routes */
 type ServedRoutes = typeof Served;
 
-/** @hime5 plover.ledger.test.base */
+/** @hime5 plover.model.ledger.test.base */
 interface Base {
   readonly origin: "https://example.com";
   readonly image: "/og.png";
   readonly indexed: true;
 }
 
-/** @hime5 plover.ledger.test.all */
+/** @hime5 plover.model.ledger.test.all */
 interface All extends Base {
   readonly routes: readonly ["/", "/posts/:id"];
 }
 
-/** @hime5 plover.ledger.test.missing */
+/** @hime5 plover.model.ledger.test.missing */
 interface Missing extends Base {
   readonly routes: readonly ["/"];
 }
 
-/** @hime5 plover.ledger.test.stale */
+/** @hime5 plover.model.ledger.test.stale */
 interface Stale extends Base {
   readonly routes: readonly ["/", "/posts/:id", "/old"];
 }
 
-/** @hime5 plover.ledger.test.moved */
+/** @hime5 plover.model.ledger.test.moved */
 interface Moved extends Stale {
   readonly redirects: { readonly "/old": "/" };
 }
 
-/** @hime5 plover.ledger.test.gone */
+/** @hime5 plover.model.ledger.test.gone */
 interface Gone extends Stale {
   readonly gone: readonly ["/old"];
 }
 
-/** @hime5 plover.ledger.test.widened */
+/** @hime5 plover.model.ledger.test.widened */
 interface Widened extends Base {
   readonly routes: readonly `/${string}`[];
 }

@@ -75,36 +75,41 @@ export type WithNotFound<Routes> =
         'plover needs a catch-all route for the 404 page, such as NotFound: Route.make("/*")': never;
       }>;
 
-/** @hime5 plover.app.served-paths */
-type ServedPaths<Routes> = Exclude<PathsOf<Routes>, "/*">;
+/** @internal */
+export type ServedPaths<Routes> = Exclude<PathsOf<Routes>, "/*">;
 
-/** @hime5 plover.app.listed-paths */
-type ListedPaths<Shown extends Public> = Shown["routes"][number];
+/** @internal */
+export type ListedPaths<Shown extends Public> = Shown["routes"][number];
 
-/** @hime5 plover.app.moved-paths */
-type MovedPaths<Shown extends Public> = Shown extends { readonly redirects: infer Moved }
+/** @internal */
+export type MovedPaths<Shown extends Public> = Shown extends { readonly redirects: infer Moved }
   ? keyof Moved
   : never;
 
-/** @hime5 plover.app.gone-paths */
-type GonePaths<Shown extends Public> = Shown extends { readonly gone: readonly (infer Gone)[] }
+/** @internal */
+export type GonePaths<Shown extends Public> = Shown extends {
+  readonly gone: readonly (infer Gone)[];
+}
   ? Gone
   : never;
 
-/** @hime5 plover.app.retired-paths */
-type RetiredPaths<Shown extends Public> = MovedPaths<Shown> | GonePaths<Shown>;
+/** @internal */
+export type RetiredPaths<Shown extends Public> = MovedPaths<Shown> | GonePaths<Shown>;
 
-/** @hime5 plover.app.unlisted */
-type Unlisted<Routes, Shown extends Public> = Exclude<ServedPaths<Routes>, ListedPaths<Shown>>;
+/** @internal */
+export type Unlisted<Routes, Shown extends Public> = Exclude<
+  ServedPaths<Routes>,
+  ListedPaths<Shown>
+>;
 
-/** @hime5 plover.app.unserved */
-type Unserved<Routes, Shown extends Public> = Exclude<
+/** @internal */
+export type Unserved<Routes, Shown extends Public> = Exclude<
   ListedPaths<Shown>,
   ServedPaths<Routes> | RetiredPaths<Shown>
 >;
 
-/** @hime5 plover.app.ledger-checked */
-type LedgerChecked<Routes, Shown extends Public> = [Unlisted<Routes, Shown>] extends [never]
+/** @internal */
+export type LedgerChecked<Routes, Shown extends Public> = [Unlisted<Routes, Shown>] extends [never]
   ? [Unserved<Routes, Shown>] extends [never]
     ? unknown
     : Readonly<{
