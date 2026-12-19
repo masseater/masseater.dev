@@ -69,7 +69,12 @@ fn model(cache: &Path) -> Result<Vec<u8>> {
 fn browser(url: &str, profile: &Path) -> Result<Child> {
     let chrome = std::env::var("CHROME_PATH").unwrap_or_else(|_| "google-chrome".into());
     Command::new(&chrome)
-        .args(["--headless=new", "--no-sandbox", "--disable-extensions"])
+        .args([
+            "--headless=new",
+            "--no-sandbox",
+            "--disable-extensions",
+            "--enable-unsafe-swiftshader",
+        ])
         .arg(format!("--user-data-dir={}", profile.display()))
         .arg(url)
         .stdout(Stdio::null())
