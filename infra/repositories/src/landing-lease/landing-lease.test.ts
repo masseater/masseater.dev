@@ -25,7 +25,7 @@ type Gate = Readonly<{ started: Deferred.Deferred<boolean>; finish: Deferred.Def
 const heldUntilOpened = ({ started, finish }: Gate): Effect.Effect<string> =>
   Deferred.succeed(started, true).pipe(Effect.andThen(Deferred.await(finish)), Effect.as(DONE));
 
-test("a second landing of the same repository is skipped while the first one holds the lease", ({
+test("a second landing of the same repository is skipped while the first one still works, even past the lease", ({
   appStore,
 }) =>
   check(
@@ -37,6 +37,7 @@ test("a second landing of the same repository is skipped while the first one hol
       };
       const first = yield* whileLeased(leasing, heldUntilOpened(gate)).pipe(Effect.forkChild);
       yield* Deferred.await(gate.started);
+      yield* TestClock.adjust(PAST_LEASE);
       const second = yield* whileLeased(leasing, Effect.succeed(DONE));
       yield* Deferred.succeed(gate.finish, true);
       const firstResult = yield* Fiber.join(first);
