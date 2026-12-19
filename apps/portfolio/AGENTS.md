@@ -16,4 +16,4 @@ Switch sections of blog, Slog and projects with a whole-page horizontal slide, n
 Each article ends with a star and share links.
 Tag each project with one of `site`, `package`, `plugin`, `app`, `mcp`, `template` or `skill` in `src/project/projects.ts`.
 
-The `deploy:bootstrap` job deploys this stack with the bootstrap token, because `accountResources` creates account API tokens and reads the permission group list, which the broker's production grant cannot. `deploy:production` only checks the deployed site and its traces.
+The `deploy:bootstrap` job deploys this stack with the bootstrap token, because `accountResources` creates account API tokens and reads the permission group list, which the broker's production grant cannot. `deploy:production` only checks the deployed site and its traces. `alchemy.spend.ts` keeps its state on the runner's disk, because the state store is a Worker that stops answering when the spend policy blocks Workers, and this stack is the way to raise that limit. It needs neither the owner's email nor the broker.
