@@ -12,7 +12,7 @@ export default defineConfig({
       ...alchemyTasks,
       retire: {
         command:
-          "DOCKER_BIN=podman alchemy state rm masseater-dev-three-twelve/prod/Audio && DOCKER_BIN=podman alchemy destroy --stage prod --yes",
+          "DOCKER_BIN=podman alchemy state rm masseater-dev-three-twelve/prod/AudioJapan && DOCKER_BIN=podman alchemy destroy --stage prod --yes",
         cache: false,
       },
     },
