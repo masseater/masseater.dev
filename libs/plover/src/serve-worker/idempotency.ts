@@ -161,6 +161,9 @@ const answerFor =
 /** @hime5 plover.idempotency.pending */
 type Pending = Deferred.Deferred<Option.Option<typeof Snapshot.Type>>;
 
+/** @hime5 plover.idempotency.nothing */
+const NOTHING = Option.none<typeof Snapshot.Type>();
+
 /** @hime5 plover.idempotency.claim */
 type Claim =
   | Readonly<{ status: "claimed"; pending: Pending }>
@@ -175,7 +178,7 @@ const pruned = (now: number): void => {
   if (slots.pipe(MutableHashMap.size) <= MOST_SLOTS) {
     return;
   }
-  for (const [slot] of Arr.filter(Arr.fromIterable(slots), isStale(now))) {
+  for (const [slot] of slots.pipe(Arr.fromIterable, Arr.filter(isStale(now)))) {
     MutableHashMap.remove(slots, slot);
   }
 };
@@ -207,14 +210,17 @@ interface Call {
 }
 
 const ours = (call: Call, pending: Pending): boolean =>
-  Option.exists(MutableHashMap.get(slots, call.slot), (held) => held.snapshot === pending);
+  slots.pipe(
+    MutableHashMap.get(call.slot),
+    Option.exists((held) => held.snapshot === pending),
+  );
 
 const released = (call: Call, pending: Pending): Effect.Effect<void> =>
   Effect.sync(() => {
     if (ours(call, pending) && !Deferred.isDoneUnsafe(pending)) {
       MutableHashMap.remove(slots, call.slot);
     }
-  }).pipe(Effect.andThen(Deferred.succeed(pending, Option.none())), Effect.asVoid);
+  }).pipe(Effect.andThen(Deferred.succeed(pending, NOTHING)), Effect.asVoid);
 
 const kept = (call: Call, pending: Pending): Effect.Effect<void> =>
   Effect.clockWith((clock) =>
@@ -235,9 +241,10 @@ const settled =
       return released(call, pending);
     }
     return snapshotOf(call.digest)(response).pipe(
-      Effect.tap((taken) =>
-        kept(call, pending).pipe(Effect.andThen(Deferred.succeed(pending, Option.some(taken)))),
-      ),
+      Effect.tap((taken) => {
+        const answer = Option.some(taken);
+        return kept(call, pending).pipe(Effect.andThen(Deferred.succeed(pending, answer)));
+      }),
       Effect.flatMap(cached(call.url)),
     );
   };
@@ -268,14 +275,11 @@ const once = <Needs>(
     if (claimed.status === "claimed") {
       return ran(call, claimed.pending, run);
     }
-    return Deferred.await(claimed.pending).pipe(
-      Effect.flatMap(
-        Option.match({
-          onNone: () => once(call, run),
-          onSome: answerFor(call.digest, call.instance),
-        }),
-      ),
-    );
+    const answered = Option.match({
+      onNone: () => once(call, run),
+      onSome: answerFor(call.digest, call.instance),
+    });
+    return Deferred.await(claimed.pending).pipe(Effect.flatMap(answered));
   });
 
 /** @hime5 plover.idempotency.no-origin */

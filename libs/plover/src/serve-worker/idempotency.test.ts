@@ -1,7 +1,7 @@
-import { Array as Arr, Clock, Duration, Effect, MutableRef } from "effect";
+import { Array as Arr, Clock, Duration, Effect, MutableRef, Option } from "effect";
 import { HttpServerRequest, HttpServerResponse } from "effect/http";
 import { TestClock } from "effect/testing";
-import { assert, asyncProperty, boolean, integer, nat, scheduler } from "fast-check";
+import { assert, asyncProperty, boolean, constant, integer, record, scheduler } from "fast-check";
 import type { Scheduler } from "fast-check";
 import { afterEach, expect, test } from "vite-plus/test";
 
@@ -9,6 +9,15 @@ import { idempotent } from "./idempotency.ts";
 
 /** @hime5 plover.idempotency.test.runs */
 const RUNS = 200;
+
+/** @hime5 plover.idempotency.test.none */
+const NONE = 0;
+
+/** @hime5 plover.idempotency.test.one */
+const ONE = 1;
+
+/** @hime5 plover.idempotency.test.fewest-callers */
+const FEWEST_CALLERS = 2;
 
 /** @hime5 plover.idempotency.test.most-callers */
 const MOST_CALLERS = 4;
@@ -20,7 +29,7 @@ const OK = 200;
 const SERVER_ERROR = 500;
 
 /** @hime5 plover.idempotency.test.past-keep */
-const PAST_KEEP = Duration.minutes(11);
+const PAST_KEEP = Duration.hours(ONE);
 
 /** @hime5 plover.idempotency.test.digest */
 const digest = crypto.subtle.digest.bind(crypto.subtle);
@@ -30,29 +39,54 @@ afterEach(() => {
   Reflect.set(crypto.subtle, "digest", digest);
 });
 
-const scheduledCaches = (s: Scheduler): void => {
+/** @hime5 plover.idempotency.test.world */
+type World = Readonly<{ callers: number; failing: number; cached: boolean; slow: boolean }>;
+
+/** @hime5 plover.idempotency.test.worlds */
+const worlds = integer({ min: FEWEST_CALLERS, max: MOST_CALLERS }).chain((callers) =>
+  record({
+    callers: constant(callers),
+    failing: integer({ min: NONE, max: callers - ONE }),
+    cached: boolean(),
+    slow: boolean(),
+  }),
+);
+
+const scheduledCaches = (sched: Scheduler): void => {
   const stored = new Map<string, string>();
   const cache = {
     match: (url: string): Promise<Response | undefined> =>
-      s
-        .schedule(Promise.resolve(stored.get(url)))
-        .then((text) => (text === undefined ? undefined : new Response(text))),
+      Effect.promise(() => sched.schedule(Promise.resolve(url))).pipe(
+        Effect.map(() =>
+          Option.fromNullishOr(stored.get(url)).pipe(
+            Option.map((body) => new Response(body)),
+            Option.getOrUndefined,
+          ),
+        ),
+        Effect.runPromise,
+      ),
     put: (url: string, response: Response): Promise<void> =>
-      response.text().then((text) => {
-        stored.set(url, text);
-      }),
+      Effect.promise(() => response.text()).pipe(
+        Effect.flatMap((body) => Effect.sync(() => stored.set(url, body))),
+        Effect.asVoid,
+        Effect.runPromise,
+      ),
   };
   Reflect.set(globalThis, "caches", { open: () => Promise.resolve(cache) });
 };
 
-const scheduledDigest = (s: Scheduler): void => {
+const scheduled = (sched: Scheduler, { cached }: World): void => {
+  Reflect.deleteProperty(globalThis, "caches");
+  if (cached) {
+    scheduledCaches(sched);
+  }
   Reflect.set(crypto.subtle, "digest", (algorithm: string, data: BufferSource) =>
-    s.schedule(digest(algorithm, data)),
+    sched.schedule(digest(algorithm, data)),
   );
 };
 
 /** @hime5 plover.idempotency.test.sent */
-const sent = MutableRef.make(0);
+const sent = MutableRef.make(NONE);
 
 const requestOf = (key: string): HttpServerRequest.HttpServerRequest =>
   HttpServerRequest.fromWeb(
@@ -70,61 +104,68 @@ type Tally = Readonly<{
 }>;
 
 const tallied = (): Tally => ({
-  runs: MutableRef.make(0),
-  active: MutableRef.make(0),
-  most: MutableRef.make(0),
+  runs: MutableRef.make(NONE),
+  active: MutableRef.make(NONE),
+  most: MutableRef.make(NONE),
 });
 
 const started = (tally: Tally): number => {
-  MutableRef.increment(tally.active);
-  MutableRef.set(tally.most, Math.max(MutableRef.get(tally.most), MutableRef.get(tally.active)));
+  const active = MutableRef.incrementAndGet(tally.active);
+  MutableRef.set(tally.most, Math.max(MutableRef.get(tally.most), active));
   return MutableRef.incrementAndGet(tally.runs);
 };
 
-test("callers that share a key run the command one at a time, again only after a 5xx, and once it succeeds never more, however long it runs", () =>
-  assert(
-    asyncProperty(
-      scheduler(),
-      integer({ min: 2, max: MOST_CALLERS }),
-      nat(MOST_CALLERS),
-      boolean(),
-      boolean(),
-      (s, callers, failures, cached, slow) =>
-        Effect.gen(function* sharedKey() {
-          const failing = Math.min(failures, callers - 1);
-          Reflect.deleteProperty(globalThis, "caches");
-          if (cached) {
-            scheduledCaches(s);
-          }
-          scheduledDigest(s);
-          const clock = yield* TestClock.make();
-          const tally = tallied();
-          const command = Effect.sync(() => started(tally)).pipe(
-            Effect.tap(() => (slow ? clock.adjust(PAST_KEEP) : Effect.void)),
-            Effect.flatMap((nth) => Effect.promise(() => s.schedule(Promise.resolve(nth)))),
-            Effect.map((nth) => {
-              MutableRef.decrement(tally.active);
-              return HttpServerResponse.empty({ status: nth > failing ? OK : SERVER_ERROR });
-            }),
-          );
-          const key = String(MutableRef.incrementAndGet(sent));
-          const calls = Arr.makeBy(callers, () =>
-            idempotent(
-              requestOf(key),
-              "add",
-              "{}",
-            )(command).pipe(Effect.provideService(Clock.Clock, clock), Effect.runPromise),
-          );
-          yield* Effect.promise(() => s.waitFor(Promise.all(calls)));
+/** @hime5 plover.idempotency.test.running */
+type Running = Readonly<{
+  sched: Scheduler;
+  clock: TestClock.TestClock;
+  tally: Tally;
+  world: World;
+}>;
 
-          expect({
-            runs: MutableRef.get(tally.runs),
-            most: MutableRef.get(tally.most),
-          }).toStrictEqual({
-            runs: failing + 1,
-            most: 1,
-          });
-        }).pipe(Effect.scoped, Effect.runPromise),
-    ),
-    { numRuns: RUNS },
-  ));
+const elapsed = ({ clock, world }: Running): Effect.Effect<void> => {
+  if (world.slow) {
+    return clock.adjust(PAST_KEEP);
+  }
+  return Effect.void;
+};
+
+const answerOf = (
+  { tally, world }: Running,
+  nth: number,
+): HttpServerResponse.HttpServerResponse => {
+  MutableRef.decrement(tally.active);
+  if (nth > world.failing) {
+    return HttpServerResponse.empty({ status: OK });
+  }
+  return HttpServerResponse.empty({ status: SERVER_ERROR });
+};
+
+const commandOf = (running: Running): Effect.Effect<HttpServerResponse.HttpServerResponse> =>
+  Effect.sync(() => started(running.tally)).pipe(
+    Effect.tap(() => elapsed(running)),
+    Effect.flatMap((nth) => Effect.promise(() => running.sched.schedule(Promise.resolve(nth)))),
+    Effect.map((nth) => answerOf(running, nth)),
+  );
+
+const sharedKey = (sched: Scheduler, world: World): Promise<void> =>
+  Effect.gen(function* callers() {
+    scheduled(sched, world);
+    const clock = yield* TestClock.make();
+    const tally = tallied();
+    const key = String(MutableRef.incrementAndGet(sent));
+    const call = idempotent(requestOf(key), "add", "{}")(commandOf({ sched, clock, tally, world }));
+    const context = yield* Effect.context();
+    const calls = Effect.forEach(Arr.range(ONE, world.callers), () => call, {
+      concurrency: "unbounded",
+    }).pipe(Effect.provideService(Clock.Clock, clock), Effect.runPromiseWith(context));
+    yield* Effect.promise(() => sched.waitFor(calls));
+
+    expect({ runs: MutableRef.get(tally.runs), most: MutableRef.get(tally.most) }).toStrictEqual({
+      runs: world.failing + ONE,
+      most: ONE,
+    });
+  }).pipe(Effect.scoped, Effect.runPromise);
+
+test("callers that share a key run the command one at a time, again only after a 5xx, and once it succeeds never more, however long it runs", () =>
+  assert(asyncProperty(scheduler(), worlds, sharedKey), { numRuns: RUNS }));
