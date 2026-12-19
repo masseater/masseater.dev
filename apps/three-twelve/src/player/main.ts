@@ -54,7 +54,7 @@ const awaitReady = (client: Client): Effect.Effect<true> =>
     });
   });
 
-const login = Effect.fn("player.login")(function* login(token: Redacted.Redacted) {
+const login = Effect.fn(function* login(token: Redacted.Redacted) {
   const client = new Client({
     intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates],
   });
@@ -100,7 +100,7 @@ const untilStatus = (
 ): Effect.Effect<void, DiscordFailed> =>
   Effect.tryPromise({ try: () => entersState(player, status, timeout), catch: discordFailed });
 
-const playSong = Effect.fn("player.playSong")(function* playSong(connection: VoiceConnection) {
+const playSong = Effect.fn(function* playSong(connection: VoiceConnection) {
   const song = yield* Song;
   const player = createAudioPlayer();
   connection.subscribe(player);
@@ -110,7 +110,7 @@ const playSong = Effect.fn("player.playSong")(function* playSong(connection: Voi
   yield* untilStatus(player, AudioPlayerStatus.Idle, SONG_TIMEOUT);
 });
 
-const playIn = Effect.fn("player.playIn")(function* playIn(guild: Guild, room: VoiceRoom) {
+const playIn = Effect.fn(function* playIn(guild: Guild, room: VoiceRoom) {
   const where = { guildId: guild.id, guildName: guild.name, channelName: room.name };
   return yield* Effect.acquireUseRelease(
     connect(guild, room),
@@ -134,18 +134,18 @@ const visit = (guild: Guild): Effect.Effect<Outcome, never, Song> =>
     onSome: (room) => playIn(guild, room),
   });
 
-const waitUntil = Effect.fn("player.waitUntil")(function* waitUntil(startAt: number) {
+const waitUntil = Effect.fn(function* waitUntil(startAt: number) {
   const now = yield* Clock.currentTimeMillis;
   yield* Duration.zero.pipe(Duration.max(Duration.millis(startAt - now)), Effect.sleep);
 });
 
-const visitAll = Effect.fn("player.visitAll")(function* visitAll(client: Client, startAt: number) {
+const visitAll = Effect.fn(function* visitAll(client: Client, startAt: number) {
   const guilds = [...client.guilds.cache.values()];
   yield* waitUntil(startAt);
   return yield* Effect.forEach(guilds, visit, { concurrency: "unbounded" });
 });
 
-const play = Effect.fn("player.play")(function* play() {
+const play = Effect.fn(function* play() {
   const token = yield* Config.Redacted("DISCORD_BOT_TOKEN");
   const startAt = yield* Config.Number("START_AT");
   const stdio = yield* Stdio.Stdio;

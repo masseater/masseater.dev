@@ -21,10 +21,7 @@ const closed = (name: string): Effect.Effect<void, StoreFailed, CacheStore> =>
     Effect.asVoid,
   );
 
-export const setPublic = Effect.fn("namespaces.setPublic")(function* setPublic(
-  name: string,
-  open: boolean,
-) {
+export const setPublic = Effect.fn(function* setPublic(name: string, open: boolean) {
   const current = yield* isPublic(name);
   if (current === open) {
     return;

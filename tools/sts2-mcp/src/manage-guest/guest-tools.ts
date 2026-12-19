@@ -28,7 +28,7 @@ import { json } from "#/tool-result.ts";
 /** @hime5 sts2-mcp.guest-tools.success */
 const SUCCESS = 0;
 
-const succeeded = Effect.fn("tools.succeeded")(function* succeeded(script: string) {
+const succeeded = Effect.fn(function* succeeded(script: string) {
   const vm = yield* Vm;
   const output: Output = yield* vm.guest(script);
   return yield* Effect.filterOrFail(
@@ -52,7 +52,7 @@ const briefOf = (states: readonly GameStateType[]): readonly Readonly<Record<str
 const allReady = (count: number): Effect.Effect<readonly GameStateType[], Sts2Failed, Services> =>
   Effect.forEach(Arr.makeBy(count, Number), waitReady, { concurrency: "unbounded" });
 
-const start = Effect.fn("tools.start")(
+const start = Effect.fn(
   function* start(request: StartRequest) {
     const vm = yield* Vm;
     const ref = Option.fromNullishOr(request.ref);
@@ -82,14 +82,14 @@ const start = Effect.fn("tools.start")(
   Effect.catchTag("Sts2Failed", recovered),
 );
 
-const stop = Effect.fn("tools.stop")(
+const stop = Effect.fn(
   function* stop() {
     return yield* guest(stopScript);
   },
   Effect.catchTag("Sts2Failed", recovered),
 );
 
-const logs = Effect.fn("tools.logs")(
+const logs = Effect.fn(
   function* logs({ instance, lines }: LogsRequest) {
     return yield* guest(
       logScript({ instance: instanceOf(instance), lines: lines ?? DEFAULT_LOG_LINES }),

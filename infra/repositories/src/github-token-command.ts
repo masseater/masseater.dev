@@ -16,7 +16,7 @@ const USER_AGENT = "masseater.dev";
 const MISSING_FROM_BROKER =
   "The credential broker returned no GitHub token: check https://credentials.masseater.dev/github-app and the broker logs";
 
-const maskPrivateNames = Effect.fn("maskPrivateNames")(function* maskPrivateNames(token: string) {
+const maskPrivateNames = Effect.fn(function* maskPrivateNames(token: string) {
   const credentials = Effect.succeed({
     token: Redacted.make(token),
     apiBaseUrl: GITHUB_API,

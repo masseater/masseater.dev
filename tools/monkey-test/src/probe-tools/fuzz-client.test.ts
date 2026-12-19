@@ -72,7 +72,7 @@ const build = (): McpServer => {
   return server;
 };
 
-const connected = Effect.fn("fixture.connect")(function* connected() {
+const connected = Effect.fn(function* connected() {
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
   const client = new Client({ name: "fixture-client", version: "0.0.0" });
   yield* Effect.promise(() => build().connect(serverSide));

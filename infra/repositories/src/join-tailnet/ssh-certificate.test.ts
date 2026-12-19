@@ -35,7 +35,7 @@ const ExtensionNames = Schema.Array(Schema.Struct({ name: Schema.String }));
 const extensionNames = Schema.decodeUnknownEffect(ExtensionNames);
 
 /** @hime5 repositories.ssh-certificate.test.issue */
-const issue = Effect.fn("issue")(function* issued(appStore: TestContext["appStore"]) {
+const issue = Effect.fn(function* issued(appStore: TestContext["appStore"]) {
   const ca = yield* generateKey(appStore);
   const subject = yield* generateKey(appStore);
   const publicKey = yield* authorizedKey(subject);

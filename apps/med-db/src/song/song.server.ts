@@ -127,7 +127,7 @@ const songIn =
   (catalog: Catalog): Option.Option<SongUses> =>
     pipe(findSong(catalog, id), Option.map(usesOf(catalog)));
 
-export const getSong = Effect.fn("catalog.song")(function* getSong(id: number) {
+export const getSong = Effect.fn(function* getSong(id: number) {
   const found = yield* fromCatalog(songIn(id));
   if (Option.isNone(found)) {
     return Option.none();

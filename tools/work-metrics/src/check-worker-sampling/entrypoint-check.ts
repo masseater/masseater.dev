@@ -55,16 +55,17 @@ const inspectEntrypointModule = (
   return { foundEntrypoint: state.foundEntrypoint, reexportSpecifiers };
 };
 
-const readModuleInspection = Effect.fn("samplingGuard.inspectEntrypoint")(
-  function* readModuleInspection(normalized: string, readSource: ReadSourceFile) {
-    const source = yield* readSource(normalized);
-    if (Option.isNone(source)) {
-      return Option.none<ReturnType<typeof inspectEntrypointModule>>();
-    }
-    const parsed = yield* Effect.promise(() => parse(normalized, source.value));
-    return Option.some(inspectEntrypointModule(parsed.program));
-  },
-);
+const readModuleInspection = Effect.fn(function* readModuleInspection(
+  normalized: string,
+  readSource: ReadSourceFile,
+) {
+  const source = yield* readSource(normalized);
+  if (Option.isNone(source)) {
+    return Option.none<ReturnType<typeof inspectEntrypointModule>>();
+  }
+  const parsed = yield* Effect.promise(() => parse(normalized, source.value));
+  return Option.some(inspectEntrypointModule(parsed.program));
+});
 
 const scanReexports = (
   normalized: string,

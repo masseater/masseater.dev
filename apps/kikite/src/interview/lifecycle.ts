@@ -85,9 +85,7 @@ export const release = Effect.all(
 );
 
 /** @internal */
-export const startListening = Effect.fn("kikite.startListening")(function* startListening(
-  listeners: Listeners,
-) {
+export const startListening = Effect.fn(function* startListening(listeners: Listeners) {
   const recognition = yield* listen({
     onFinal: listeners.answer,
     onInterim: listeners.interim,

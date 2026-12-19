@@ -67,7 +67,7 @@ const bindingStorage = (binding: RawBinding): readonly string[] =>
 const storageOf = (bindings: readonly RawBinding[]): readonly string[] =>
   pipe(bindings, Arr.flatMap(bindingStorage), Arr.dedupe);
 
-const scriptOf = Effect.fn("exposure.script")(function* scriptOf(
+const scriptOf = Effect.fn(function* scriptOf(
   ids: Readonly<{ accountId: string; scriptName: string }>,
 ) {
   const settings = yield* getScriptScriptAndVersionSetting(ids);
@@ -82,7 +82,7 @@ const scriptOf = Effect.fn("exposure.script")(function* scriptOf(
   } satisfies WorkerScript;
 });
 
-const scriptsOf = Effect.fn("exposure.scripts")(function* scriptsOf(accountId: string) {
+const scriptsOf = Effect.fn(function* scriptsOf(accountId: string) {
   const listed = yield* collect(listScripts.items({ accountId }));
   const names = pipe(
     listed,
@@ -93,7 +93,7 @@ const scriptsOf = Effect.fn("exposure.scripts")(function* scriptsOf(accountId: s
   });
 });
 
-const bucketOf = Effect.fn("exposure.bucket")(function* bucketOf(
+const bucketOf = Effect.fn(function* bucketOf(
   ids: Readonly<{ accountId: string; bucketName: string }>,
 ) {
   const managed = yield* listBucketDomainManageds(ids);
@@ -108,7 +108,7 @@ const bucketOf = Effect.fn("exposure.bucket")(function* bucketOf(
   } satisfies Bucket;
 });
 
-const bucketsOf = Effect.fn("exposure.buckets")(function* bucketsOf(accountId: string) {
+const bucketsOf = Effect.fn(function* bucketsOf(accountId: string) {
   const { buckets } = yield* listBuckets({ accountId, perPage: BUCKET_PAGE });
   if (buckets.length >= BUCKET_PAGE) {
     return yield* Effect.die(
@@ -149,35 +149,33 @@ const routeOf = (route: RawRoute): readonly WorkerRoute[] =>
     Option.toArray,
   );
 
-const routesIn = Effect.fn("exposure.routes")(function* routesIn(zoneId: string) {
+const routesIn = Effect.fn(function* routesIn(zoneId: string) {
   const routes = yield* collect(listRoutes.items({ zoneId }));
   return pipe(routes, Arr.flatMap(routeOf));
 });
 
-const recordsIn = Effect.fn("exposure.records")(function* recordsIn(zoneId: string) {
+const recordsIn = Effect.fn(function* recordsIn(zoneId: string) {
   const records = yield* collect(listRecords.items({ zoneId }));
   return pipe(records, Arr.map(recordOf));
 });
 
-const zoneParts = Effect.fn("exposure.zone_parts")(function* zoneParts(zoneIds: readonly string[]) {
+const zoneParts = Effect.fn(function* zoneParts(zoneIds: readonly string[]) {
   const routes = yield* Effect.forEach(zoneIds, routesIn, { concurrency: CONCURRENCY });
   const records = yield* Effect.forEach(zoneIds, recordsIn, { concurrency: CONCURRENCY });
   return { routes: Arr.flatten(routes), records: Arr.flatten(records) };
 });
 
-const workersSubdomainOf = Effect.fn("exposure.workers_subdomain")(function* workersSubdomainOf(
-  accountId: string,
-) {
+const workersSubdomainOf = Effect.fn(function* workersSubdomainOf(accountId: string) {
   const { subdomain } = yield* getSubdomain({ accountId });
   return subdomain;
 });
 
-const appsOf = Effect.fn("exposure.apps")(function* appsOf(accountId: string) {
+const appsOf = Effect.fn(function* appsOf(accountId: string) {
   const apps = yield* collect(listAccessApplicationsForAccount.items({ accountId }));
   return pipe(apps, Arr.map(appOf));
 });
 
-const domainsOf = Effect.fn("exposure.domains")(function* domainsOf(accountId: string) {
+const domainsOf = Effect.fn(function* domainsOf(accountId: string) {
   const domains = yield* collect(listDomains.items({ accountId }));
   return pipe(
     domains,
@@ -185,7 +183,7 @@ const domainsOf = Effect.fn("exposure.domains")(function* domainsOf(accountId: s
   );
 });
 
-const mcpServersOf = Effect.fn("exposure.mcp_servers")(function* mcpServersOf(accountId: string) {
+const mcpServersOf = Effect.fn(function* mcpServersOf(accountId: string) {
   const servers = yield* collect(listAccessAiControlMcpServers.items({ accountId }));
   return pipe(
     servers,
@@ -193,7 +191,7 @@ const mcpServersOf = Effect.fn("exposure.mcp_servers")(function* mcpServersOf(ac
   );
 });
 
-const pagesOf = Effect.fn("exposure.pages")(function* pagesOf(accountId: string) {
+const pagesOf = Effect.fn(function* pagesOf(accountId: string) {
   const projects = yield* collect(listProjects.items({ accountId }));
   return pipe(
     projects,
@@ -201,7 +199,7 @@ const pagesOf = Effect.fn("exposure.pages")(function* pagesOf(accountId: string)
   );
 });
 
-const accountParts = Effect.fn("exposure.account_parts")(function* accountParts(accountId: string) {
+const accountParts = Effect.fn(function* accountParts(accountId: string) {
   return yield* Effect.all(
     {
       workersSubdomain: workersSubdomainOf(accountId),
@@ -216,7 +214,7 @@ const accountParts = Effect.fn("exposure.account_parts")(function* accountParts(
   );
 });
 
-const inventoryOf = Effect.fn("exposure.cloudflare")(function* inventoryOf(accountId: string) {
+const inventoryOf = Effect.fn(function* inventoryOf(accountId: string) {
   const zones = yield* collect(listZones.items({ account: { id: accountId } }));
   const zoneIds = pipe(
     zones,

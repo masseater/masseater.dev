@@ -12,7 +12,7 @@ import {
   trackPart,
 } from "./mix/index.ts";
 
-const mixed = Effect.fn("kuraku.mix")(function* mixed(request: MixRequest) {
+const mixed = Effect.fn(function* mixed(request: MixRequest) {
   const kuraku = kurakuOf(request);
   editsLogged(kuraku);
   const { frames } = kuraku;

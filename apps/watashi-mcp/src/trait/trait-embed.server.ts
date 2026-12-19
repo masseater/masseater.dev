@@ -30,7 +30,7 @@ export const workersEmbedder =
   (text, options) =>
     ai.run(EMBEDDING_MODEL, { text: [...text] }, options);
 
-const embedPieces = Effect.fn("trait.embed")(function* embedPieces(pieces: readonly string[]) {
+const embedPieces = Effect.fn(function* embedPieces(pieces: readonly string[]) {
   const embed = yield* Embedder;
   return yield* runWorkersAi({
     operation: "embeddings",

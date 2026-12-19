@@ -6,9 +6,7 @@ const BAD_FILES = ["bad.ts", "bad.md", "bad.json", "bad.txt", "bad.yaml"] as con
 /** @hime5 monkey-test.write-bad-inputs.bad-bytes */
 const BAD_BYTES = Buffer.from("fffe00c328a0a1e228a1", "hex");
 
-const writeBadInputs = Effect.fn("monkey.cli.badInputs")(function* writeBadInputs(
-  directory: string,
-) {
+const writeBadInputs = Effect.fn(function* writeBadInputs(directory: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const inputs = path.join(directory, "inputs");

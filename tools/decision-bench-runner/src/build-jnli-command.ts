@@ -67,7 +67,7 @@ const toItem = (row: JnliRow): ChoiceItem => ({
   split: "test",
 });
 
-const labelRow = Effect.fn("labelRow")(function* labelRow(row: JnliRow) {
+const labelRow = Effect.fn(function* labelRow(row: JnliRow) {
   const base = toItem(row);
   const { answers, costUsd } = yield* askThrice(base);
   const { mode, agreement } = tally(answers);
@@ -75,7 +75,7 @@ const labelRow = Effect.fn("labelRow")(function* labelRow(row: JnliRow) {
   return { item, costUsd, opusMatches: mode === row.label };
 });
 
-const orderRows = Effect.fn("orderRows")(function* orderRows(rows: readonly JnliRow[]) {
+const orderRows = Effect.fn(function* orderRows(rows: readonly JnliRow[]) {
   const keyed = yield* Effect.forEach(
     rows,
     (row) => sha256(row.sentence_pair_id).pipe(Effect.map((order) => ({ row, order }))),

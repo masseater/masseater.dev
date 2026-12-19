@@ -34,7 +34,7 @@ export class Stage extends Context.Service<Stage, StageBindings>()("three-twelve
 /** @hime5 three-twelve.routes.handler */
 type Handler = (request: Request) => Effect.Effect<Response, Rejected, Stage>;
 
-const onPlayer = Effect.fn("three-twelve.onPlayer")(function* onPlayer<Found>(
+const onPlayer = Effect.fn(function* onPlayer<Found>(
   call: (player: PlayerRpc) => Effect.Effect<Found>,
 ) {
   const { player } = yield* Stage;
@@ -61,18 +61,14 @@ const authorize = (request: Request): Effect.Effect<void, Rejected, Stage> =>
     Effect.asVoid,
   );
 
-const registerToken = Effect.fn("three-twelve.registerToken")(function* registerToken(
-  request: Request,
-) {
+const registerToken = Effect.fn(function* registerToken(request: Request) {
   const token = botToken(request);
   const application = yield* ownedApplication(token);
   yield* onPlayer((player) => player.setToken(token));
   return Response.json({ invite: inviteUrl(application.id) }, { status: 200 });
 });
 
-const storeAudio: Handler = Effect.fn("three-twelve.storeAudio")(function* storeAudio(
-  request: Request,
-) {
+const storeAudio: Handler = Effect.fn(function* storeAudio(request: Request) {
   const { audio } = yield* Stage;
   yield* Effect.promise(() =>
     audio.put(AUDIO_KEY, request.body, { httpMetadata: { contentType: "audio/ogg" } }),
@@ -80,7 +76,7 @@ const storeAudio: Handler = Effect.fn("three-twelve.storeAudio")(function* store
   return Response.json({ stored: AUDIO_KEY }, { status: 200 });
 });
 
-const playSoon = Effect.fn("three-twelve.playSoon")(function* playSoon() {
+const playSoon = Effect.fn(function* playSoon() {
   const now = yield* DateTime.now;
   const startAt = now.pipe(DateTime.add(ARM_LEAD), DateTime.toEpochMillis);
   yield* onPlayer((player) => player.arm(startAt));
@@ -102,7 +98,7 @@ const authorized: Readonly<Record<string, Handler>> = {
 /** @hime5 three-twelve.routes.unknown-caller */
 const UNKNOWN_CALLER = "unknown";
 
-const flooded = Effect.fn("three-twelve.flooded")(function* flooded(request: Request) {
+const flooded = Effect.fn(function* flooded(request: Request) {
   const { limiter } = yield* Stage;
   const outcome = yield* Effect.promise(() =>
     limiter.limit({ key: request.headers.get("cf-connecting-ip") ?? UNKNOWN_CALLER }),
@@ -110,7 +106,7 @@ const flooded = Effect.fn("three-twelve.flooded")(function* flooded(request: Req
   return !outcome.success;
 });
 
-const route = Effect.fn("three-twelve.route")(function* route(request: Request) {
+const route = Effect.fn(function* route(request: Request) {
   const over = yield* flooded(request);
   if (over) {
     return yield* Rejected.make({ status: 429, reason: "too many requests" });
@@ -127,7 +123,7 @@ const route = Effect.fn("three-twelve.route")(function* route(request: Request) 
   return yield* handler(request);
 });
 
-export const respond = Effect.fn("three-twelve.respond")(function* respond(request: Request) {
+export const respond = Effect.fn(function* respond(request: Request) {
   return yield* route(request).pipe(
     Effect.catchTag("Rejected", (rejected) =>
       Effect.logWarning("three-twelve.rejected").pipe(
@@ -138,7 +134,7 @@ export const respond = Effect.fn("three-twelve.respond")(function* respond(reque
   );
 });
 
-export const schedule = Effect.fn("three-twelve.schedule")(function* schedule() {
+export const schedule = Effect.fn(function* schedule() {
   const now = yield* DateTime.now;
   const startAt = nextPlayAt(now);
   yield* onPlayer((player) => player.arm(startAt));

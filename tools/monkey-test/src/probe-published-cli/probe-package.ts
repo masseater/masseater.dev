@@ -77,7 +77,7 @@ const recordedAccesses = (
 const targetOf = (published: PublishedBin, bin: string): string =>
   `${published.name}@${published.version} ${bin}`;
 
-const probeBins = Effect.fn("monkey.cli.bins")(function* probeBins(work: Workplace) {
+const probeBins = Effect.fn(function* probeBins(work: Workplace) {
   const path = yield* Path.Path;
   const plan = pipe(
     work.published.bins,
@@ -109,9 +109,7 @@ const probeBins = Effect.fn("monkey.cli.bins")(function* probeBins(work: Workpla
   return pipe(runs, Arr.flatMap(Option.toArray));
 });
 
-const probePackage = Effect.fn("monkey.cli.package")(function* probePackage(
-  published: PublishedBin,
-) {
+const probePackage = Effect.fn(function* probePackage(published: PublishedBin) {
   const installed = yield* installPublished(published);
   return yield* Result.match(installed, {
     onFailure: (output) =>

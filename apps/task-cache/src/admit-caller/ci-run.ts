@@ -63,10 +63,7 @@ const runOf = (claims: Claimed): CiRun => ({
   defaultBranch: claims.ref === DEFAULT_BRANCH && STORING_EVENTS.has(claims.event_name),
 });
 
-export const ciRunOf = Effect.fn("admitCaller.ciRunOf")(function* ciRunOf(
-  request: Request,
-  target: Target,
-) {
+export const ciRunOf = Effect.fn(function* ciRunOf(request: Request, target: Target) {
   const verify = yield* TokenVerifier;
   const verified = yield* Effect.tryPromise({
     try: () => verify({ token: bearer(request), audience: target.audience }),

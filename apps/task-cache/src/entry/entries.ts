@@ -63,7 +63,7 @@ export const blobIdOf = (entry: Pick<Entry, "blobBytes" | "id" | "key">): Option
     Option.map(() => `${String(entry.id)}-${entry.key}`),
   );
 
-export const newest = Effect.fn("entries.newest")(function* newest(namespace: string, key: string) {
+export const newest = Effect.fn(function* newest(namespace: string, key: string) {
   const { entriesPerKey } = yield* Limits;
   return yield* queried((db) =>
     db
@@ -78,10 +78,7 @@ export const newest = Effect.fn("entries.newest")(function* newest(namespace: st
 /** @hime5 task-cache.entries.blob-ref */
 export type BlobRef = Readonly<{ id: number; key: string }>;
 
-export const entryOf = Effect.fn("entries.entryOf")(function* entryOf(
-  namespace: string,
-  { id, key }: BlobRef,
-) {
+export const entryOf = Effect.fn(function* entryOf(namespace: string, { id, key }: BlobRef) {
   const found = yield* queried((db) =>
     db
       .select()
@@ -97,7 +94,7 @@ const objectRange = (
 ): Effect.Effect<Option.Option<StoredObject>, StoreFailed, CacheStore> =>
   inBucket((bucket) => bucket.get(object, { range })).pipe(Effect.map(Option.fromNullishOr));
 
-const storedValue = Effect.fn("entries.storedValue")(function* storedValue(entry: Entry) {
+const storedValue = Effect.fn(function* storedValue(entry: Entry) {
   const found = yield* objectRange(objectOf(entry), { offset: NOTHING, length: entry.valueBytes });
   if (Option.isNone(found)) {
     return Option.none<Uint8Array>();
@@ -124,7 +121,7 @@ const blobOffset = (entry: Entry): number => {
   return entry.valueBytes;
 };
 
-export const blobOf = Effect.fn("entries.blobOf")(function* blobOf(entry: Entry) {
+export const blobOf = Effect.fn(function* blobOf(entry: Entry) {
   const length = blobBytesOf(entry);
   if (Option.isNone(length)) {
     return Option.none<Blob>();
@@ -154,7 +151,7 @@ const inlineValue = (incoming: Incoming, inline: boolean): Option.Option<string>
     Option.map(Base64.encode),
   );
 
-export const remove = Effect.fn("entries.remove")(function* remove(victims: readonly Sized[]) {
+export const remove = Effect.fn(function* remove(victims: readonly Sized[]) {
   if (!Arr.isReadonlyArrayNonEmpty(victims)) {
     return;
   }
@@ -167,7 +164,7 @@ export const remove = Effect.fn("entries.remove")(function* remove(victims: read
   yield* queried((db) => db.delete(entries).where(inArray(entries.id, ids)));
 });
 
-const insert = Effect.fn("entries.insert")(function* insert(incoming: Incoming, inline: boolean) {
+const insert = Effect.fn(function* insert(incoming: Incoming, inline: boolean) {
   const rows = yield* queried((db) =>
     db
       .insert(entries)
@@ -187,7 +184,7 @@ const insert = Effect.fn("entries.insert")(function* insert(incoming: Incoming, 
   });
 });
 
-export const save = Effect.fn("entries.save")(function* save(incoming: Incoming) {
+export const save = Effect.fn(function* save(incoming: Incoming) {
   const { inlineValueBytes } = yield* Limits;
   const inline = incoming.value.length <= inlineValueBytes;
   const saved = yield* insert(incoming, inline);
@@ -200,10 +197,7 @@ export const save = Effect.fn("entries.save")(function* save(incoming: Incoming)
   return saved;
 });
 
-export const dropOverflow = Effect.fn("entries.dropOverflow")(function* dropOverflow(
-  namespace: string,
-  key: string,
-) {
+export const dropOverflow = Effect.fn(function* dropOverflow(namespace: string, key: string) {
   const { entriesPerKey } = yield* Limits;
   const overflow = yield* queried((db) =>
     db

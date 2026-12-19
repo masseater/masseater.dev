@@ -10,10 +10,7 @@ import type { Param } from "#/song/index.ts";
 /** @hime5 rpp-kit.transform.never-song */
 const NEVER_SONG = "export declare const song: never;\n";
 
-const missingFiles = Effect.fn("missingFiles")(function* missingFiles(
-  fileName: string,
-  files: readonly Param[],
-) {
+const missingFiles = Effect.fn(function* missingFiles(fileName: string, files: readonly Param[]) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const base = path.dirname(fileName);
@@ -25,7 +22,7 @@ const missingFiles = Effect.fn("missingFiles")(function* missingFiles(
   );
 });
 
-const transformRpp = Effect.fn("transformRpp")(function* transformRpp(request: Request) {
+const transformRpp = Effect.fn(function* transformRpp(request: Request) {
   const parsed = parseRpp(request.content);
   if (parsed.status === "error") {
     return mappedOutput({

@@ -12,11 +12,7 @@ const SKILL_FILE = "SKILL.md";
 
 const quoted = Schema.encodeEffect(Schema.fromJsonString(Schema.String));
 
-const entryOf = Effect.fn("serveSkills.entryOf")(function* entryOf({
-  name,
-  description,
-  body,
-}: ServerSkill) {
+const entryOf = Effect.fn(function* entryOf({ name, description, body }: ServerSkill) {
   const quotedName = yield* quoted(name);
   const quotedDescription = yield* quoted(description);
   return [

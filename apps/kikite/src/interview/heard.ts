@@ -21,13 +21,13 @@ import type { Asking, Entry, Input } from "./atoms.ts";
 const ONE = 1;
 
 /** @internal */
-export const touch = Effect.fn("kikite.touch")(function* touch() {
+export const touch = Effect.fn(function* touch() {
   const now = yield* Clock.currentTimeMillis;
   yield* modify(heardAtom, (heard) => ({ ...heard, lastActivityAt: now }));
   yield* write(staleAtom, false);
 });
 
-const nudgeAnswered = Effect.fn("kikite.nudgeAnswered")(function* nudgeAnswered(at: number) {
+const nudgeAnswered = Effect.fn(function* nudgeAnswered(at: number) {
   const nudge = yield* read(nudgeAtom);
   yield* write(nudgeAtom, Option.none());
   if (Option.isSome(nudge)) {
@@ -47,10 +47,7 @@ const nudgeAnswered = Effect.fn("kikite.nudgeAnswered")(function* nudgeAnswered(
 });
 
 /** @internal */
-export const heardSpeech = Effect.fn("kikite.heardSpeech")(function* heardSpeech(
-  text: string,
-  by: Input,
-) {
+export const heardSpeech = Effect.fn(function* heardSpeech(text: string, by: Input) {
   yield* write(interimAtom, "");
   yield* touch();
   if (isFiller(text)) {
@@ -69,7 +66,7 @@ const withdrawable = (asking: Asking): boolean =>
   asking.status === "drafting" && parseDraft(asking.text).question === "";
 
 /** @internal */
-export const heardInterim = Effect.fn("kikite.heardInterim")(function* heardInterim(
+export const heardInterim = Effect.fn(function* heardInterim(
   text: string,
   cancelDrafting: Effect.Effect<void>,
 ) {
@@ -89,13 +86,11 @@ export const heardInterim = Effect.fn("kikite.heardInterim")(function* heardInte
 });
 
 /** @internal */
-export const heardFailure = Effect.fn("kikite.heardFailure")(function* heardFailure(
-  message: string,
-) {
+export const heardFailure = Effect.fn(function* heardFailure(message: string) {
   yield* write(listeningAtom, { status: "failed", message });
 });
 
 /** @internal */
-export const heardSound = Effect.fn("kikite.heardSound")(function* heardSound(hearing: boolean) {
+export const heardSound = Effect.fn(function* heardSound(hearing: boolean) {
   yield* write(hearingAtom, hearing);
 });

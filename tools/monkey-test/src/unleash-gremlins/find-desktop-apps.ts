@@ -11,7 +11,7 @@ const REPOSITORY_ROOT = "../..";
 
 const decodeConfig = Schema.decodeEffect(TauriConfigJson);
 
-const appOf = Effect.fn("monkey.desktop.app")(function* appOf(name: string) {
+const appOf = Effect.fn(function* appOf(name: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const dir = path.resolve(REPOSITORY_ROOT, "apps", name);
@@ -25,7 +25,7 @@ const appOf = Effect.fn("monkey.desktop.app")(function* appOf(name: string) {
   );
 });
 
-const found = Effect.fn("monkey.desktop.find")(function* found() {
+const found = Effect.fn(function* found() {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const names = yield* fs

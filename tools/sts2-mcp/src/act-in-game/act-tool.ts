@@ -5,7 +5,7 @@ import { ACT_OUTPUT, ACT_SCHEMA, instanceOf } from "#/request/index.ts";
 import type { ActRequest } from "#/request/index.ts";
 import { json } from "#/tool-result.ts";
 
-const perform = Effect.fn("tools.perform")(
+const perform = Effect.fn(
   function* perform({ instance, action }: ActRequest) {
     const target = instanceOf(instance);
     yield* tunnelTo(target);

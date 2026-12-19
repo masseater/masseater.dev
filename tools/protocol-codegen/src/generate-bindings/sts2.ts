@@ -23,7 +23,7 @@ const constants: readonly string[] = [
   "}",
 ];
 
-export const sts2 = Effect.fn("sts2")(function* sts2() {
+export const sts2 = Effect.fn(function* sts2() {
   const { lines } = yield* csharpTypes({
     namespace: NAMESPACE,
     framework: "SystemTextJson",

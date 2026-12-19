@@ -30,7 +30,7 @@ const levelOf = (shown: Option.Option<Nudge>): number =>
   Option.match(shown, { onNone: () => NONE, onSome: (current) => current.level });
 
 /** @internal */
-export const nudge = Effect.fn("kikite.nudge")(function* nudge(level: number) {
+export const nudge = Effect.fn(function* nudge(level: number) {
   const shown = yield* read(nudgeAtom);
   if (level <= levelOf(shown)) {
     return;

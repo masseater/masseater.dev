@@ -25,7 +25,7 @@ const fuzzedHost = (
     ),
   );
 
-const fuzzedOrSkipped = Effect.fn("monkey.mcp.host")(function* fuzzedOrSkipped(
+const fuzzedOrSkipped = Effect.fn(function* fuzzedOrSkipped(
   input: Readonly<{ host: string; token: Option.Option<string>; seed: number }>,
 ) {
   return yield* Option.match(input.token, {
@@ -37,7 +37,7 @@ const fuzzedOrSkipped = Effect.fn("monkey.mcp.host")(function* fuzzedOrSkipped(
   });
 });
 
-const fuzzedAll = Effect.fn("monkey.mcp")(function* fuzzedAll(
+const fuzzedAll = Effect.fn(function* fuzzedAll(
   input: Readonly<{
     domains: readonly string[];
     tokens: Readonly<Record<string, string>>;

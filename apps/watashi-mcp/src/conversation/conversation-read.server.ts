@@ -38,7 +38,7 @@ const fail = failedAt("r2");
 
 const sizeOf = (chunk: ConversationChunk): number => chunk.end - chunk.start;
 
-const objectOf = Effect.fn("conversation.object")(function* objectOf(chunk: ConversationChunk) {
+const objectOf = Effect.fn(function* objectOf(chunk: ConversationChunk) {
   const objects = yield* ConversationObjects;
   const found = yield* Effect.tryPromise({ try: () => objects.get(chunk.objectKey), catch: fail });
   return yield* Effect.fromOption(Option.fromNullishOr(found)).pipe(
@@ -104,9 +104,7 @@ const bodyOf =
       Match.orElse(() => ({ text: jsonl })),
     );
 
-export const readConversation = Effect.fn("conversation.read")(function* readConversation(
-  request: ReadRequest,
-) {
+export const readConversation = Effect.fn(function* readConversation(request: ReadRequest) {
   const files = yield* filesOf(request);
   const candidates = yield* chunksFrom({ ...request, limit: CHUNK_PAGE });
   const taken = takeWithin(request.maxBytes)(candidates);

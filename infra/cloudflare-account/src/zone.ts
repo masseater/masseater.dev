@@ -7,7 +7,7 @@ import { logArchiveAlert } from "#/watch-log-archive/index.ts";
 
 export { spendLimitProvider } from "#/cap-spend/index.ts";
 
-export const zoneResources = Effect.fn("zoneResources")(function* zoneResources(appName: string) {
+export const zoneResources = Effect.fn(function* zoneResources(appName: string) {
   yield* aiGateway;
   yield* spendLimits;
   yield* logArchiveAlert(appName);

@@ -25,7 +25,7 @@ const SNAPSHOT_AFTER_MINUTES = 15;
 /** @hime5 repository-ci.deploy-production.snapshot-after */
 const SNAPSHOT_AFTER = Duration.minutes(SNAPSHOT_AFTER_MINUTES);
 
-const deploy = Effect.fn("deploy")(function* deploy(root: string, { name, filter }: Stack) {
+const deploy = Effect.fn(function* deploy(root: string, { name, filter }: Stack) {
   yield* Effect.annotateCurrentSpan({ stack: name });
   yield* Effect.forkScoped(snapshotAfter(name, SNAPSHOT_AFTER).pipe(Effect.ignore));
   const inherited = yield* Config.String("NODE_OPTIONS").pipe(Config.withDefault(""));

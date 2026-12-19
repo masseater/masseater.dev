@@ -20,7 +20,7 @@ const rulesOf = (
 
 export const japanBucketName = (name: string): string => `${name}-japan`;
 
-export const japanBucket = Effect.fn("japanBucket")(function* japanBucket(
+export const japanBucket = Effect.fn(function* japanBucket(
   id: string,
   { name, lifecycleRules }: JapanBucketProps,
 ) {

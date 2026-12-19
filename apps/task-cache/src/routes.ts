@@ -27,7 +27,7 @@ const NO_TYPE = "";
 /** @hime5 task-cache.routes.unknown-caller */
 const UNKNOWN_CALLER = "unknown";
 
-const stored = Effect.fn("routes.stored")(function* stored(request: Request, route: Routed) {
+const stored = Effect.fn(function* stored(request: Request, route: Routed) {
   const admitted = yield* admitsWriter(request, route);
   if (!admitted) {
     return status(STATUS.unauthorized);
@@ -47,7 +47,7 @@ const stored = Effect.fn("routes.stored")(function* stored(request: Request, rou
   });
 });
 
-const fetched = Effect.fn("routes.fetched")(function* fetched(request: Request, route: Routed) {
+const fetched = Effect.fn(function* fetched(request: Request, route: Routed) {
   const open = yield* isPublic(route.namespace);
   if (!open) {
     return status(STATUS.notFound);
@@ -59,7 +59,7 @@ const fetched = Effect.fn("routes.fetched")(function* fetched(request: Request, 
   return yield* fetchEntries(route.namespace, body.value);
 });
 
-const blobRead = Effect.fn("routes.blobRead")(function* blobRead(_request: Request, route: Routed) {
+const blobRead = Effect.fn(function* blobRead(_request: Request, route: Routed) {
   const open = yield* isPublic(route.namespace);
   if (!open || Option.isNone(route.blob)) {
     return status(STATUS.notFound);
@@ -95,7 +95,7 @@ const answered = (
 const flooded = (request: Request): Effect.Effect<boolean, never, CacheStore> =>
   limited(request.headers.get("cf-connecting-ip") ?? UNKNOWN_CALLER);
 
-export const routed = Effect.fn("routes.routed")(function* routed(request: Request) {
+export const routed = Effect.fn(function* routed(request: Request) {
   const route = routeOf(request);
   if (Option.isNone(route)) {
     return status(STATUS.notFound);

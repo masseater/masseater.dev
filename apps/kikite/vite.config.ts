@@ -15,7 +15,7 @@ export default defineConfig({
   run: ownerSiteRun([rejectsUnauthenticated(`https://${HOST}/`)]),
   plugins: [lapse(), tailwindcss(), viteReact(), interviewerDev()],
   server: { proxy: DEV_PROXY },
-  build: { outDir: "dist/client" },
+  build: { outDir: "dist/client", rolldownOptions: { output: { keepNames: true } } },
   pack: {
     entry: { server: "src/server/main.ts" },
     outDir: "dist/server",

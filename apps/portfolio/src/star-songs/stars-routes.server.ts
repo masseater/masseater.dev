@@ -42,7 +42,7 @@ const TOO_MANY = 429;
 /** @hime5 portfolio.star-songs.stars-routes.needs */
 type Needs = StarSite | StarsDb | HttpServerRequest.HttpServerRequest;
 
-const exists = Effect.fn("stars.exists")(function* exists(target: Target) {
+const exists = Effect.fn(function* exists(target: Target) {
   const { ASSETS } = yield* StarSite;
   const request = yield* HttpServerRequest.HttpServerRequest;
   const page = pipe(
@@ -56,7 +56,7 @@ const exists = Effect.fn("stars.exists")(function* exists(target: Target) {
   return response.ok;
 });
 
-const changed = Effect.fn("stars.change")(function* changed(target: Target, change: Change) {
+const changed = Effect.fn(function* changed(target: Target, change: Change) {
   if (!(yield* exists(target))) {
     return missing;
   }

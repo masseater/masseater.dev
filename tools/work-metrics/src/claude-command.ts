@@ -28,9 +28,7 @@ const WorkRow = Schema.Struct({
   tools: Schema.Array(ToolRow),
 });
 
-const runClaude = Effect.fn("command.claude")(function* runClaude(
-  input: Readonly<{ dir: string; out: string }>,
-) {
+const runClaude = Effect.fn(function* runClaude(input: Readonly<{ dir: string; out: string }>) {
   const works = yield* sessionWork(input.dir);
   yield* writeReport({
     out: input.out,

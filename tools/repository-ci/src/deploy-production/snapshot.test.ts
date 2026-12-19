@@ -55,7 +55,7 @@ it("writes the processes and the sockets of the runner to the deploy-hang direct
     }),
   ));
 
-const answeringNode = Effect.fn("answeringNode")(function* answeringNode(directory: string) {
+const answeringNode = Effect.fn(function* answeringNode(directory: string) {
   const handle = yield* ChildProcess.make(process.execPath, ["-e", ANSWERING_NODE], {
     env: { NODE_OPTIONS: reportOptions("", directory), [STACK_VARIABLE]: STACK },
     extendEnv: true,
@@ -66,7 +66,7 @@ const answeringNode = Effect.fn("answeringNode")(function* answeringNode(directo
   return { pid: handle.pid, reported: nextLine };
 });
 
-const reportIn = Effect.fn("reportIn")(function* reportIn(directory: string) {
+const reportIn = Effect.fn(function* reportIn(directory: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const reports = yield* fileSystem.readDirectory(directory);

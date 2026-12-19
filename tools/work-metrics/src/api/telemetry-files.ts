@@ -11,9 +11,7 @@ export const readTelemetry =
     });
 
 /** @internal */
-export const directoriesIn = Effect.fn("telemetry.directories")(function* directoriesIn(
-  root: string,
-) {
+export const directoriesIn = Effect.fn(function* directoriesIn(root: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const names = yield* fileSystem.readDirectory(root);

@@ -56,7 +56,7 @@ const pushQuestion = (draft: ParsedDraft): Registered =>
     ),
   );
 
-const settle = Effect.fn("kikite.settleQuestion")(function* settle(text: string) {
+const settle = Effect.fn(function* settle(text: string) {
   const draft = parseDraft(text);
   if (Option.isSome(draft.error) || draft.question === "") {
     yield* write(askingAtom, {
@@ -89,7 +89,7 @@ const streamed = (
   );
 
 /** @internal */
-export const ask = Effect.fn("kikite.ask")(function* ask() {
+export const ask = Effect.fn(function* ask() {
   const asking = yield* read(askingAtom);
   if (asking.status === "drafting") {
     return Option.none<string>();

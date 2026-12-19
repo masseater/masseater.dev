@@ -91,9 +91,7 @@ const GovernorStateSchema = Schema.fromJsonString(
 /** @hime5 work-metrics.cloudflare-governor-command.empty-keys */
 const EMPTY_KEYS: readonly string[] = [];
 
-const readSentKeys = Effect.fn("governor.readState")(function* readSentKeys(
-  stateFile: Option.Option<string>,
-) {
+const readSentKeys = Effect.fn(function* readSentKeys(stateFile: Option.Option<string>) {
   if (Option.isNone(stateFile)) {
     return EMPTY_KEYS;
   }
@@ -109,7 +107,7 @@ const readSentKeys = Effect.fn("governor.readState")(function* readSentKeys(
   return decoded.sentKeys;
 });
 
-const writeSentKeys = Effect.fn("governor.writeState")(function* writeSentKeys(
+const writeSentKeys = Effect.fn(function* writeSentKeys(
   stateFile: Option.Option<string>,
   sentKeys: readonly string[],
 ) {
@@ -123,7 +121,7 @@ const writeSentKeys = Effect.fn("governor.writeState")(function* writeSentKeys(
   yield* fs.writeFileString(stateFile.value, encoded);
 });
 
-const putWorkerSettings = Effect.fn("governor.putSettings")(function* putWorkerSettings({
+const putWorkerSettings = Effect.fn(function* putWorkerSettings({
   account,
   bearer,
   scriptName,
@@ -136,7 +134,7 @@ const putWorkerSettings = Effect.fn("governor.putSettings")(function* putWorkerS
   yield* client.execute(request);
 });
 
-const applyDemotions = Effect.fn("governor.applyDemotions")(function* applyDemotions({
+const applyDemotions = Effect.fn(function* applyDemotions({
   credentials,
   demotions,
   records,
@@ -160,7 +158,7 @@ const applyDemotions = Effect.fn("governor.applyDemotions")(function* applyDemot
   }
 });
 
-const emitNotifications = Effect.fn("governor.notify")(function* emitNotifications({
+const emitNotifications = Effect.fn(function* emitNotifications({
   dryRun,
   dayUtc,
   planned,
@@ -189,7 +187,7 @@ const emitNotifications = Effect.fn("governor.notify")(function* emitNotificatio
   yield* writeSentKeys(stateFile, nextSentKeys);
 });
 
-const loadGovernorInputs = Effect.fn("governor.loadInputs")(function* loadGovernorInputs(
+const loadGovernorInputs = Effect.fn(function* loadGovernorInputs(
   credentials: CloudflareCredentials,
 ) {
   const now = yield* DateTime.now;
@@ -246,7 +244,7 @@ const tierPlan = ({
   });
 };
 
-const applyPlan = Effect.fn("governor.applyPlan")(function* applyPlan({
+const applyPlan = Effect.fn(function* applyPlan({
   credentials,
   plan,
   records,
@@ -280,7 +278,7 @@ const reportPlan = (tier: Tier, plan: DemotionPlan): Effect.Effect<void> => {
   );
 };
 
-const runGovernor = Effect.fn("command.cloudflareGovernor")(function* runGovernor({
+const runGovernor = Effect.fn(function* runGovernor({
   dryRun,
 }: Readonly<{
   dryRun: boolean;

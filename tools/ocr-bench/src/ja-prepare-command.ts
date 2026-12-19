@@ -94,7 +94,7 @@ const directionOf = ({ polygons }: Label): Option.Option<Option.Option<string>> 
   );
 };
 
-const fetched = Effect.fn("ocr-ja-bench.fetch")(function* fetched(file: string) {
+const fetched = Effect.fn(function* fetched(file: string) {
   const client = yield* HttpClient.HttpClient;
   const response = yield* client
     .get(`https://huggingface.co/datasets/${REPOSITORY}/resolve/${REVISION}/${file}`)
@@ -103,7 +103,7 @@ const fetched = Effect.fn("ocr-ja-bench.fetch")(function* fetched(file: string) 
   return new Uint8Array(body);
 });
 
-const download = Effect.fn("ocr-ja-bench.download")(function* download(file: string) {
+const download = Effect.fn(function* download(file: string) {
   const fs = yield* FileSystem.FileSystem;
   const target = `${DOWNLOADS}${REVISION}/${file}`;
   if (yield* fs.exists(target)) {
@@ -115,7 +115,7 @@ const download = Effect.fn("ocr-ja-bench.download")(function* download(file: str
   return target;
 });
 
-const openParquet = Effect.fn("ocr-ja-bench.open")(function* openParquet(path: string) {
+const openParquet = Effect.fn(function* openParquet(path: string) {
   const fs = yield* FileSystem.FileSystem;
   const bytes = yield* fs.readFile(path);
   return Uint8Array.from(bytes).buffer;
@@ -153,7 +153,7 @@ const picked = (labels: readonly Label[], { direction }: Subset): readonly Locat
   return Arr.take(Arr.sort(matching, byImageId), PER_SUBSET);
 };
 
-const prepareSubset = Effect.fn("ocr-ja-bench.subset")(function* prepareSubset(subset: Subset) {
+const prepareSubset = Effect.fn(function* prepareSubset(subset: Subset) {
   const fs = yield* FileSystem.FileSystem;
   const file = yield* download(subset.file).pipe(Effect.flatMap(openParquet));
   const labels = yield* Effect.promise(() =>

@@ -27,10 +27,7 @@ const machineOf = (engine: Engine): string => {
   return LOCAL_MACHINE;
 };
 
-const measureEngine = Effect.fn("ocr-ja-bench.engine")(function* measureEngine(
-  engine: Engine,
-  pages: readonly Page[],
-) {
+const measureEngine = Effect.fn(function* measureEngine(engine: Engine, pages: readonly Page[]) {
   const results = yield* Results;
   const reader = yield* Reader;
   const previous = yield* results.read(engine);
@@ -77,7 +74,7 @@ const selected = (names: readonly string[]): readonly Engine[] => {
 
 const isMeasurable = ({ kind }: Engine): boolean => kind !== "recorded";
 
-const measure = Effect.fn("measure")(function* measure(names: readonly string[]) {
+const measure = Effect.fn(function* measure(names: readonly string[]) {
   const results = yield* Results;
   const pages = yield* results.pages;
   const engines = pipe(selected(names), Arr.filter(isMeasurable));

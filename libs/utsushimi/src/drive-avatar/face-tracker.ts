@@ -97,9 +97,7 @@ const readingOf = (result: FaceLandmarkerResult): Option.Option<FaceReading> =>
     }),
   );
 
-export const openFaceTracker = Effect.fn("openFaceTracker")(function* openFaceTracker(
-  files: TrackerFiles,
-) {
+export const openFaceTracker = Effect.fn(function* openFaceTracker(files: TrackerFiles) {
   const stream = yield* openStream;
   const video = yield* playVideo(stream, files.video);
   const landmarker = yield* openLandmarker(files);

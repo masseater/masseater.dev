@@ -6,7 +6,7 @@ import { contextOf } from "./render.ts";
 import { pluggedPart } from "./request.ts";
 import { Unplayable } from "./unplayable.ts";
 
-export const renderPart = Effect.fn("fumx.part")(function* renderPart(
+export const renderPart = Effect.fn(function* renderPart(
   song: Song,
   session: Session,
   key: string,

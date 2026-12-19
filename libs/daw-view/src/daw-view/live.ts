@@ -67,11 +67,7 @@ const nodeIn = (context: AudioContext): Effect.Effect<AudioWorkletNode, LiveUnav
     catch: unavailable,
   });
 
-export const openLive = Effect.fn("live.open")(function* openLive({
-  context,
-  live,
-  onHeard,
-}: LiveOpening) {
+export const openLive = Effect.fn(function* openLive({ context, live, onHeard }: LiveOpening) {
   yield* loaded(context, live.worklet);
   const node = yield* nodeIn(context);
   node.port.addEventListener("message", ({ data }) => {

@@ -29,7 +29,7 @@ const ownerOf = (application: typeof Application.Type): string =>
     onSome: (team) => team.owner_user_id,
   });
 
-const lookup = Effect.fn("three-twelve.ownedApplication")(function* lookup(token: string) {
+const lookup = Effect.fn(function* lookup(token: string) {
   const checked = yield* Schema.decodeEffect(BotToken)(token).pipe(
     Effect.mapError(() => Rejected.make({ status: 401, reason: "malformed bot token" })),
   );

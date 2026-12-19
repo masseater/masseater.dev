@@ -54,7 +54,7 @@ const mixed = (
   });
 
 export const renderInto = (stores: Stores): ((job: StoreJob) => Effect.Effect<Rendered, string>) =>
-  Effect.fn("medley.renderInto")(function* renderJob(job: StoreJob) {
+  Effect.fn(function* renderJob(job: StoreJob) {
     const songs = yield* job.songs;
     const { plan, problems } = yield* Effect.try({
       try: () => arrange(job.design, songs),

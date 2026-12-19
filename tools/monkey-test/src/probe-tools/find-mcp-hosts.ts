@@ -7,7 +7,7 @@ import { isMcpEndpoint } from "#/probe-tools/mcp-endpoint.ts";
 /** @hime5 monkey-test.find-mcp-hosts.mcp-path */
 const MCP_PATH = "/mcp";
 
-const probed = Effect.fn("monkey.mcp.probe")(function* probed(hostname: string) {
+const probed = Effect.fn(function* probed(hostname: string) {
   const client = yield* HttpClient.HttpClient;
   const response = yield* client.post(`https://${hostname}${MCP_PATH}`).pipe(Effect.option);
   return pipe(
@@ -22,7 +22,7 @@ const probed = Effect.fn("monkey.mcp.probe")(function* probed(hostname: string) 
   );
 });
 
-const found = Effect.fn("monkey.mcp.hosts")(function* found(hostnames: readonly string[]) {
+const found = Effect.fn(function* found(hostnames: readonly string[]) {
   return yield* keepAnsweringHosts({ hostnames, probe: probed });
 });
 

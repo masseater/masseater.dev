@@ -6,7 +6,7 @@ import { Console, Effect } from "effect";
 import { OWNER } from "#/credential/index.ts";
 import { requestedRepositories } from "#/manage-repositories/index.ts";
 
-const printKey = Effect.fn("printKey")(function* printKey(repo: string) {
+const printKey = Effect.fn(function* printKey(repo: string) {
   const { key_id: keyId, key } = yield* getRepoPublicKey({ owner: OWNER, repo });
   yield* Console.log(`${repo}:${keyId}:${key}`);
 });

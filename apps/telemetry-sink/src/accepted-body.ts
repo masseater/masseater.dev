@@ -20,7 +20,7 @@ const refused = (bytes: number): Option.Option<Response> => {
   return Option.none();
 };
 
-export const acceptedBody = Effect.fn("acceptedBody")(function* acceptedBody(request: Request) {
+export const acceptedBody = Effect.fn(function* acceptedBody(request: Request) {
   const declared = Number(request.headers.get("content-length") ?? NO_LENGTH);
   if (declared > LIMITS.batchBytes) {
     return Result.fail(status(STATUS.tooLarge));

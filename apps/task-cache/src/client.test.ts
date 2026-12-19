@@ -72,14 +72,14 @@ const fixtureProject = Effect.gen(function* fixtureProject() {
 /** @hime5 task-cache.client.test.local-state */
 const LOCAL_STATE = "node_modules";
 
-const forgetLocally = Effect.fn("client.forgetLocally")(function* forgetLocally(project: string) {
+const forgetLocally = Effect.fn(function* forgetLocally(project: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   yield* fs.remove(path.join(project, LOCAL_STATE), { recursive: true, force: true });
   yield* fs.remove(path.join(project, OUTPUT), { force: true });
 });
 
-const outputOf = Effect.fn("client.outputOf")(function* outputOf(project: string) {
+const outputOf = Effect.fn(function* outputOf(project: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   return yield* fs.readFileString(path.join(project, OUTPUT));
@@ -95,10 +95,7 @@ interface TaskRun {
   readonly output: string;
 }
 
-const runTask = Effect.fn("client.runTask")(function* runTask(
-  project: string,
-  mode: "read-write" | "read",
-) {
+const runTask = Effect.fn(function* runTask(project: string, mode: "read-write" | "read") {
   const path = yield* Path.Path;
   const origin = yield* HttpServer.addressFormattedWith(Effect.succeed);
   const bin = path.resolve(import.meta.dirname, "..", "node_modules", ".bin", "vp");

@@ -41,7 +41,7 @@ type Generator = Readonly<{ published: PublishedBin; target: string; seed: numbe
 const buildFailure = (target: string, detail: string): Finding =>
   findingOf({ kind: FindingKind.enums.docBuild, target, detail });
 
-const writePackages = Effect.fn("monkey.doc.write")(function* writePackages(
+const writePackages = Effect.fn(function* writePackages(
   input: Readonly<{ root: string; seed: number }>,
 ) {
   const fs = yield* FileSystem.FileSystem;
@@ -68,13 +68,13 @@ const writePackages = Effect.fn("monkey.doc.write")(function* writePackages(
   );
 });
 
-const builtSite = Effect.fn("monkey.doc.build")(function* builtSite(input: Generator) {
+const builtSite = Effect.fn(function* builtSite(input: Generator) {
   const path = yield* Path.Path;
   const installed = yield* installPublished(input.published);
   return yield* Result.match(installed, {
     onFailure: (output) =>
       Effect.succeed(Result.fail(installFailureOf({ target: input.target, output }))),
-    onSuccess: Effect.fn("monkey.doc.run")(function* run(ready) {
+    onSuccess: Effect.fn(function* run(ready) {
       const packages = yield* writePackages({
         root: path.join(ready.directory, "hostile-input"),
         seed: input.seed,
@@ -98,9 +98,7 @@ const builtSite = Effect.fn("monkey.doc.build")(function* builtSite(input: Gener
   });
 });
 
-const probeSite = Effect.fn("monkey.doc.site")(function* probeSite(
-  input: Generator & Readonly<{ out: string }>,
-) {
+const probeSite = Effect.fn(function* probeSite(input: Generator & Readonly<{ out: string }>) {
   const fs = yield* FileSystem.FileSystem;
   const files = yield* fs.readDirectory(input.out, { recursive: true });
   const paths = chooseDocPages({ routes: pagesOfSite(files), seed: input.seed });
@@ -118,7 +116,7 @@ const probeSite = Effect.fn("monkey.doc.site")(function* probeSite(
   );
 });
 
-const probeGenerator = Effect.fn("monkey.doc")(function* probeGenerator(input: Generator) {
+const probeGenerator = Effect.fn(function* probeGenerator(input: Generator) {
   const built = yield* builtSite(input);
   return yield* Result.match(built, {
     onFailure: (failure) => Effect.succeed([failure]),

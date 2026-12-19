@@ -15,11 +15,7 @@ const SUCCESS = 0;
 /** @hime5 portfolio.vite.after-build.tools */
 type Tools = ChildProcessSpawner.ChildProcessSpawner | FileSystem.FileSystem | Path.Path;
 
-const ran = Effect.fn("portfolio.afterBuild.run")(function* ran(
-  root: string,
-  command: string,
-  args: readonly string[],
-) {
+const ran = Effect.fn(function* ran(root: string, command: string, args: readonly string[]) {
   const path = yield* Path.Path;
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const bin = path.join(root, "node_modules", ".bin", command);
@@ -31,9 +27,7 @@ const ran = Effect.fn("portfolio.afterBuild.run")(function* ran(
   return yield* Effect.void;
 });
 
-const packageDocs = Effect.fn("portfolio.afterBuild.packageDocs")(function* packageDocs(
-  root: string,
-) {
+const packageDocs = Effect.fn(function* packageDocs(root: string) {
   const path = yield* Path.Path;
   const fs = yield* FileSystem.FileSystem;
   const workspace = yield* fs.realPath(path.join(root, "..", "..")).pipe(Effect.orDie);

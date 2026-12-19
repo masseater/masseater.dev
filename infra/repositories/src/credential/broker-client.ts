@@ -12,7 +12,7 @@ const RETRIES = 3;
 /** @hime5 repositories.credential.broker-client.id-token */
 const IdToken = Schema.Struct({ value: Schema.String });
 
-const send = Effect.fn("send")(function* send(request: HttpClientRequest.HttpClientRequest) {
+const send = Effect.fn(function* send(request: HttpClientRequest.HttpClientRequest) {
   const client = yield* HttpClient.HttpClient;
   const response = yield* client.execute(request);
   return yield* HttpClientResponse.filterStatusOk(response);
@@ -30,7 +30,7 @@ const idToken = Effect.gen(function* idToken() {
   return value;
 });
 
-const issuedBy = Effect.fn("issuedBy")(function* issuedBy(
+const issuedBy = Effect.fn(function* issuedBy(
   request: Readonly<{ only: string; field: string; oidc: string }>,
 ) {
   const post = HttpClientRequest.post(`${BROKER}?only=${request.only}`).pipe(

@@ -55,7 +55,7 @@ export const UPSTREAM_CACHE = fileURLToPath(
 const wasmDirectory = (): string =>
   fileURLToPath(new URL(".", import.meta.resolve(`@mediapipe/tasks-vision/${WASM_LOADER}`)));
 
-const filesUnder = Effect.fn("filesUnder")(function* filesUnder(root: Root) {
+const filesUnder = Effect.fn(function* filesUnder(root: Root) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const top = path.join(root.directory, root.entry);
@@ -79,7 +79,7 @@ const filesUnder = Effect.fn("filesUnder")(function* filesUnder(root: Root) {
   );
 });
 
-const readAll = Effect.fn("readAll")(function* readAll(root: Root, base: string) {
+const readAll = Effect.fn(function* readAll(root: Root, base: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const files = yield* filesUnder(root);
@@ -94,7 +94,7 @@ const readAll = Effect.fn("readAll")(function* readAll(root: Root, base: string)
   );
 });
 
-const published = Effect.fn("published")(function* published(options: PublishOptions) {
+const published = Effect.fn(function* published(options: PublishOptions) {
   yield* Effect.promise(() => ensureUpstream(options.cache));
   const roots: readonly Root[] = [
     ...pipe(

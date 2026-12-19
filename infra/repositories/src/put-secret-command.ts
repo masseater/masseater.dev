@@ -19,11 +19,11 @@ const Sealed = Schema.Tuple([
 
 const decodeSealed = Schema.decodeUnknownEffect(Sealed);
 
-const parsed = Effect.fn("parsed")(function* parsed(entry: string) {
+const parsed = Effect.fn(function* parsed(entry: string) {
   return yield* decodeSealed(Str.split(":")(entry)).pipe(Effect.catch(() => fail(INVALID)));
 });
 
-const putOne = Effect.fn("putOne")(function* putOne(
+const putOne = Effect.fn(function* putOne(
   secret: string,
   [repo, keyId, value]: typeof Sealed.Type,
 ) {

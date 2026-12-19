@@ -88,7 +88,7 @@ const linksIn = (article: string): readonly Link[] =>
     Arr.dedupeWith((left, right) => left.url === right.url),
   );
 
-const imagesIn = Effect.fn("imagesIn")(function* imagesIn(lang: string, links: readonly Link[]) {
+const imagesIn = Effect.fn(function* imagesIn(lang: string, links: readonly Link[]) {
   const titles = pipe(
     links,
     Arr.map(({ title }) => title),
@@ -124,7 +124,7 @@ const examplesOf = (
 
 const byUrl = Order.mapInput(Order.String, ([url]: readonly [string, ExampleValue]) => url);
 
-const collectImages = Effect.fn("collectImages")(function* collectImages(links: readonly Link[]) {
+const collectImages = Effect.fn(function* collectImages(links: readonly Link[]) {
   const found = yield* pipe(
     links,
     Arr.groupBy(({ lang }) => lang),

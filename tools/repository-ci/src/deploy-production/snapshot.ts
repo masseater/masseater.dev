@@ -105,9 +105,7 @@ const signalled = (pid: string): Effect.Effect<void> =>
     catch: () => SignalFailed.make({ pid }),
   }).pipe(Effect.ignore);
 
-const reportNodeProcesses = Effect.fn("reportNodeProcesses")(function* reportNodeProcesses(
-  stack: string,
-) {
+const reportNodeProcesses = Effect.fn(function* reportNodeProcesses(stack: string) {
   const { output } = yield* collect(NODE_PROCESSES);
   const pids = pipe(
     output,
@@ -126,7 +124,7 @@ const reportNodeProcesses = Effect.fn("reportNodeProcesses")(function* reportNod
 });
 
 /** @internal */
-export const snapshotAfter = Effect.fn("snapshotAfter")(function* snapshotAfter(
+export const snapshotAfter = Effect.fn(function* snapshotAfter(
   stack: string,
   wait: Duration.Duration,
 ) {

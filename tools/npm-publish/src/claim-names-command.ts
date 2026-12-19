@@ -74,7 +74,7 @@ interface Session {
   readonly issue: number;
 }
 
-const openIssue = Effect.fn("openIssue")(function* openIssue(names: readonly string[]) {
+const openIssue = Effect.fn(function* openIssue(names: readonly string[]) {
   const issue = yield* postJson(Issue)({
     path: "issues",
     body: {
@@ -89,7 +89,7 @@ const openIssue = Effect.fn("openIssue")(function* openIssue(names: readonly str
   return issue.number;
 });
 
-const note = Effect.fn("note")(function* note(session: Session, text: string) {
+const note = Effect.fn(function* note(session: Session, text: string) {
   yield* Console.log(text);
   yield* post({
     path: `issues/${String(session.issue)}/comments`,
@@ -113,11 +113,7 @@ const authUrlOf = (line: string): Option.Option<string> =>
     ),
   );
 
-const announce = Effect.fn("announce")(function* announce(
-  session: Session,
-  label: string,
-  line: string,
-) {
+const announce = Effect.fn(function* announce(session: Session, label: string, line: string) {
   yield* Console.log(line);
   const url = authUrlOf(line);
   if (Option.isSome(url)) {
@@ -132,7 +128,7 @@ const quoted = (args: readonly string[]): string =>
     Arr.join(" "),
   );
 
-const runApproved = Effect.fn("runApproved")(function* runApproved(
+const runApproved = Effect.fn(function* runApproved(
   session: Session,
   label: string,
   args: readonly string[],
@@ -161,7 +157,7 @@ const runApproved = Effect.fn("runApproved")(function* runApproved(
   return exitCode;
 }, Effect.scoped);
 
-const approved = Effect.fn("approved")(function* approved(
+const approved = Effect.fn(function* approved(
   session: Session,
   label: string,
   args: readonly string[],
@@ -175,7 +171,7 @@ const approved = Effect.fn("approved")(function* approved(
   );
 });
 
-const writePlaceholder = Effect.fn("writePlaceholder")(function* writePlaceholder(
+const writePlaceholder = Effect.fn(function* writePlaceholder(
   session: Session,
   candidate: Candidate,
 ) {
@@ -193,19 +189,19 @@ const writePlaceholder = Effect.fn("writePlaceholder")(function* writePlaceholde
   return directory;
 });
 
-const visible = Effect.fn("visible")(function* visible(name: string) {
+const visible = Effect.fn(function* visible(name: string) {
   if (!(yield* isOnRegistry(`${name}@${PLACEHOLDER_VERSION}`))) {
     return yield* ClaimFailed.make({ message: `${name} is not visible on the registry yet` });
   }
   return name;
 });
 
-const waitUntilVisible = Effect.fn("waitUntilVisible")(function* waitUntilVisible(name: string) {
+const waitUntilVisible = Effect.fn(function* waitUntilVisible(name: string) {
   const schedule = Schedule.spaced(VISIBLE_INTERVAL);
   return yield* visible(name).pipe(Effect.retry({ schedule, times: VISIBLE_ATTEMPTS }));
 });
 
-const claim = Effect.fn("claim")(function* claim(session: Session, candidate: Candidate) {
+const claim = Effect.fn(function* claim(session: Session, candidate: Candidate) {
   const directory = yield* writePlaceholder(session, candidate);
   yield* approved(session, `publish ${candidate.name}`, [
     "publish",
@@ -235,9 +231,7 @@ const claim = Effect.fn("claim")(function* claim(session: Session, candidate: Ca
   yield* note(session, `claimed ${candidate.name}`);
 });
 
-const claimMissing = Effect.fn("claimMissing")(function* claimMissing(
-  missing: readonly Candidate[],
-) {
+const claimMissing = Effect.fn(function* claimMissing(missing: readonly Candidate[]) {
   const fileSystem = yield* FileSystem.FileSystem;
   const names = pipe(
     missing,
@@ -255,7 +249,7 @@ const claimMissing = Effect.fn("claimMissing")(function* claimMissing(
   yield* note(session, "every name is claimed");
 });
 
-const claimAll = Effect.fn("claimAll")(function* claimAll() {
+const claimAll = Effect.fn(function* claimAll() {
   const missing = yield* missingNames();
   if (Arr.isReadonlyArrayEmpty(missing)) {
     return yield* Console.log("every public package name already exists on npm");

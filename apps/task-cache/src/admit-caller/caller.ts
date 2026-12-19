@@ -5,10 +5,7 @@ import { setPublic } from "#/entry/index.ts";
 import { ciRunOf } from "./ci-run.ts";
 import type { Target } from "./ci-run.ts";
 
-export const admitsWriter = Effect.fn("admitCaller.admitsWriter")(function* admitsWriter(
-  request: Request,
-  target: Target,
-) {
+export const admitsWriter = Effect.fn(function* admitsWriter(request: Request, target: Target) {
   const run = yield* ciRunOf(request, target);
   if (Option.isNone(run) || !run.value.defaultBranch) {
     return false;

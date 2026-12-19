@@ -20,9 +20,7 @@ export const MCP_PORTAL_STACK = { stack: "mcp-portal", stage: "prod" } as const;
 const issued = (secret: Redacted.Redacted | undefined): Effect.Effect<Redacted.Redacted> =>
   Effect.fromOption(Option.fromNullishOr(secret)).pipe(Effect.orDie);
 
-const mcpServiceToken = Effect.fn("mcpServiceToken")(function* mcpServiceToken(
-  bucketName: Output<string>,
-) {
+const mcpServiceToken = Effect.fn(function* mcpServiceToken(bucketName: Output<string>) {
   const token = yield* Access.ServiceToken.ref("McpServiceToken", MCP_PORTAL_STACK);
   yield* BucketObject("McpAccessClientId", {
     bucketName,
@@ -36,9 +34,7 @@ const mcpServiceToken = Effect.fn("mcpServiceToken")(function* mcpServiceToken(
   });
 });
 
-export const agentCredentials = Effect.fn("agentCredentials")(function* agentCredentials(
-  appName: string,
-) {
+export const agentCredentials = Effect.fn(function* agentCredentials(appName: string) {
   const { accountId } = yield* yield* CloudflareEnvironment;
   const credentials = yield* R2.Bucket("AgentCredentials", {
     name: AGENT_CREDENTIALS_BUCKET,

@@ -69,7 +69,7 @@ const rowsOf = (results: readonly RunResult[]): readonly SummaryRow[] =>
     ),
   );
 
-export const measureAll = Effect.fn("holons.zoom.measure")(function* measureAll(
+export const measureAll = Effect.fn(function* measureAll(
   target: Readonly<{ url: string; chromeFlags: readonly string[]; runs: number }>,
 ) {
   yield* Effect.annotateCurrentSpan({ url: target.url, runs: target.runs });

@@ -29,9 +29,7 @@ export const bundledDirectory = Effect.gen(function* bundledDirectory() {
 });
 
 /** @internal */
-export const bundlesWith = Effect.fn("bundled.bundlesWith")(function* bundlesWith(
-  extension: string,
-) {
+export const bundlesWith = Effect.fn(function* bundlesWith(extension: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const directory = yield* bundledDirectory;

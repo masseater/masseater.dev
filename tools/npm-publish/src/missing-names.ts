@@ -41,7 +41,7 @@ export interface Candidate {
   readonly fields: Readonly<Record<string, unknown>>;
 }
 
-const candidatesOf = Effect.fn("candidatesOf")(function* candidatesOf(text: string) {
+const candidatesOf = Effect.fn(function* candidatesOf(text: string) {
   const manifest = yield* Schema.decodeEffect(Schema.fromJsonString(Manifest))(text);
   const raw = yield* Schema.decodeEffect(RawManifest)(text);
   if (manifest.private === true) {
@@ -65,7 +65,7 @@ const candidatesOf = Effect.fn("candidatesOf")(function* candidatesOf(text: stri
   ];
 });
 
-const candidatesIn = Effect.fn("candidatesIn")(function* candidatesIn(directory: string) {
+const candidatesIn = Effect.fn(function* candidatesIn(directory: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const file = path.join(LIBS, directory, "package.json");
@@ -77,7 +77,7 @@ const candidatesIn = Effect.fn("candidatesIn")(function* candidatesIn(directory:
 });
 
 /** @internal */
-export const isOnRegistry = Effect.fn("isOnRegistry")(function* isOnRegistry(spec: string) {
+export const isOnRegistry = Effect.fn(function* isOnRegistry(spec: string) {
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const exitCode = yield* spawner.exitCode(
     ChildProcess.make("npm", ["view", spec, "version", "--registry", REGISTRY], {
@@ -89,7 +89,7 @@ export const isOnRegistry = Effect.fn("isOnRegistry")(function* isOnRegistry(spe
 });
 
 /** @internal */
-export const missingNames = Effect.fn("missingNames")(function* missingNames() {
+export const missingNames = Effect.fn(function* missingNames() {
   const fileSystem = yield* FileSystem.FileSystem;
   const directories = yield* fileSystem.readDirectory(LIBS);
   const candidates = yield* Effect.forEach(directories, candidatesIn, { concurrency: 1 });

@@ -50,7 +50,7 @@ export type Decide = (
 ) => Effect.Effect<typeof Decided.Type, UpstreamFailed>;
 
 export const decide = ({ AI, AI_GATEWAY_COLLECT_LOG }: DecideBindings): Decide =>
-  Effect.fn("decide")(function* decideWith(input: typeof DecideInput.Type) {
+  Effect.fn(function* decideWith(input: typeof DecideInput.Type) {
     const output = yield* runWorkersAi({
       operation: "decision",
       model: MODEL,

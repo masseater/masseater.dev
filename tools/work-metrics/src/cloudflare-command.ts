@@ -131,58 +131,54 @@ const CloudflareReport = Schema.Struct({
   workerInventory: WorkerInventoryReportSchema,
 });
 
-const resolvePeriodStart = Effect.fn("command.cloudflare.periodStart")(
-  function* resolvePeriodStart({
-    since,
-    until,
-    credentials,
-  }: Readonly<{
-    since: Option.Option<string>;
-    until: Option.Option<string>;
-    credentials: Effect.Success<ReturnType<typeof readCloudflareCredentials>>;
-  }>) {
-    if (Option.isSome(since) || Option.isSome(until)) {
-      return Option.none<string>();
-    }
-    return yield* readBillingPeriodStart(credentials);
-  },
-);
+const resolvePeriodStart = Effect.fn(function* resolvePeriodStart({
+  since,
+  until,
+  credentials,
+}: Readonly<{
+  since: Option.Option<string>;
+  until: Option.Option<string>;
+  credentials: Effect.Success<ReturnType<typeof readCloudflareCredentials>>;
+}>) {
+  if (Option.isSome(since) || Option.isSome(until)) {
+    return Option.none<string>();
+  }
+  return yield* readBillingPeriodStart(credentials);
+});
 
-const collectCloudflareReport = Effect.fn("command.cloudflare.collect")(
-  function* collectCloudflareReport({
-    credentials,
+const collectCloudflareReport = Effect.fn(function* collectCloudflareReport({
+  credentials,
+  window,
+}: Readonly<{
+  credentials: Effect.Success<ReturnType<typeof readCloudflareCredentials>>;
+  window: ReturnType<typeof resolveBillingWindow>;
+}>) {
+  const range = { since: window.since, until: window.until };
+  const meters = yield* meterGroups(range);
+  const usages = pipe(
+    meters,
+    Arr.map(({ meter, groups }) => usageOf(meter)(groups)),
+  );
+  const observabilityEntries = yield* readObservabilityUsage({
+    ...credentials,
+    ...usageRangeOf(window),
+  });
+  const observability = summarizeObservabilityUsage({
+    entries: observabilityEntries,
+    windowDays: window.windowDays,
+  });
+  const gatewayRows = yield* readAiGatewayRows({ ...credentials, ...range });
+  const workerRecords = yield* readWorkerInventory(credentials);
+  return {
     window,
-  }: Readonly<{
-    credentials: Effect.Success<ReturnType<typeof readCloudflareCredentials>>;
-    window: ReturnType<typeof resolveBillingWindow>;
-  }>) {
-    const range = { since: window.since, until: window.until };
-    const meters = yield* meterGroups(range);
-    const usages = pipe(
-      meters,
-      Arr.map(({ meter, groups }) => usageOf(meter)(groups)),
-    );
-    const observabilityEntries = yield* readObservabilityUsage({
-      ...credentials,
-      ...usageRangeOf(window),
-    });
-    const observability = summarizeObservabilityUsage({
-      entries: observabilityEntries,
-      windowDays: window.windowDays,
-    });
-    const gatewayRows = yield* readAiGatewayRows({ ...credentials, ...range });
-    const workerRecords = yield* readWorkerInventory(credentials);
-    return {
-      window,
-      meters: usages,
-      observability,
-      aiGateway: summarizeAiGateway(gatewayRows),
-      workerInventory: analyzeWorkerInventory(workerRecords),
-    };
-  },
-);
+    meters: usages,
+    observability,
+    aiGateway: summarizeAiGateway(gatewayRows),
+    workerInventory: analyzeWorkerInventory(workerRecords),
+  };
+});
 
-const runCloudflare = Effect.fn("command.cloudflare")(function* runCloudflare({
+const runCloudflare = Effect.fn(function* runCloudflare({
   days,
   since,
   out,

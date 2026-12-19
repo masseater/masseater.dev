@@ -67,11 +67,7 @@ const itemsOutput = (text: string): Option.Option<string> =>
     Option.map(Str.slice(ITEMS_OUTPUT.length)),
   );
 
-const itemsOf = Effect.fn("itemsOf")(function* itemsOf(
-  root: string,
-  directory: string,
-  task: string,
-) {
+const itemsOf = Effect.fn(function* itemsOf(root: string, directory: string, task: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const filter = path.relative(path.resolve(), path.join(root, directory));
@@ -100,7 +96,7 @@ const keyOf = (name: string, item: string): string =>
     Option.match({ onNone: () => name, onSome: (value) => `${name}-${value}` }),
   );
 
-const entriesOf = Effect.fn("entriesOf")(function* entriesOf(
+const entriesOf = Effect.fn(function* entriesOf(
   { root, tasks }: Readonly<{ root: string; tasks: Tasks }>,
   task: string,
   directory: string,

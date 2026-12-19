@@ -28,7 +28,7 @@ const memory = recentRecords.pipe(
   Effect.map(Arr.map(memoryLine)),
 );
 
-const withMemory = Effect.fn("kikite.researchMemory")(function* withMemory(request: Request) {
+const withMemory = Effect.fn(function* withMemory(request: Request) {
   const text = yield* Effect.promise(() => request.text());
   const ask = yield* decodeAsk(text);
   const remembered = yield* memory;

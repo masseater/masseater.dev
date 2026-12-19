@@ -21,9 +21,11 @@ const Queues = Schema.Struct({
   result: Schema.Array(Schema.Struct({ queue_id: Schema.String, queue_name: Schema.String })),
 });
 
-const listed = Effect.fn("cloudflareUsage.list")(function* listed<
-  Value extends Schema.Codec<unknown, unknown>,
->({ path, codec, bearer }: Readonly<{ path: string; codec: Value; bearer: Redacted.Redacted }>) {
+const listed = Effect.fn(function* listed<Value extends Schema.Codec<unknown, unknown>>({
+  path,
+  codec,
+  bearer,
+}: Readonly<{ path: string; codec: Value; bearer: Redacted.Redacted }>) {
   const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
   const request = HttpClientRequest.get(path).pipe(
     HttpClientRequest.setUrlParams({ per_page: String(PAGE_SIZE) }),
@@ -33,7 +35,7 @@ const listed = Effect.fn("cloudflareUsage.list")(function* listed<
   return yield* HttpClientResponse.schemaBodyJson(codec)(response);
 });
 
-const readNames = Effect.fn("cloudflareUsage.names")(function* readNames({
+const readNames = Effect.fn(function* readNames({
   account,
   bearer,
 }: Readonly<{ account: string; bearer: Redacted.Redacted }>) {

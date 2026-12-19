@@ -96,7 +96,7 @@ const fail =
       shell.model.step(failedBy(cause));
     });
 
-const rendered = Effect.fn("song.rendered")(function* rendered<Failure, Requirements>(
+const rendered = Effect.fn(function* rendered<Failure, Requirements>(
   production: Production<Failure, Requirements>,
 ) {
   const { shell, song, fetched } = production;

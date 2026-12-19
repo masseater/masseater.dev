@@ -24,7 +24,7 @@ const FlowRow = Schema.Struct({
 
 const collect = acrossRepositories(histories);
 
-const runPullRequests = Effect.fn("command.pullRequests")(function* runPullRequests(
+const runPullRequests = Effect.fn(function* runPullRequests(
   input: Readonly<{ repo: readonly string[]; days: number; out: string }>,
 ) {
   const found = yield* collect(input);

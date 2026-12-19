@@ -64,7 +64,7 @@ const rereadFragments = (reread: Attempt<Reread>): Attempt<readonly Fragment[]> 
   return { status: "done", value: reread.value.fragments };
 };
 
-const decisionOutcomes = Effect.fn("ocr-measure.decision")(function* decisionOutcomes(
+const decisionOutcomes = Effect.fn(function* decisionOutcomes(
   prepared: Prepared,
   model: DecisionModel,
 ) {
@@ -91,7 +91,7 @@ const decisionOutcomes = Effect.fn("ocr-measure.decision")(function* decisionOut
   return outcomes;
 });
 
-const generationOutcome = Effect.fn("ocr-measure.generation")(function* generationOutcome(
+const generationOutcome = Effect.fn(function* generationOutcome(
   request: Readonly<{ id: string; image: Uint8Array }>,
 ) {
   const direct = yield* timed(extractFromImage({ image: request.image, fields: INVOICE_FIELDS }));
@@ -117,9 +117,7 @@ const rereadTimed = (
   return timed(rereadLowConfidence({ image, fragments: ocr.value }));
 };
 
-const prepare = Effect.fn("ocr-measure.prepare")(function* prepare(
-  request: Readonly<{ id: string; image: Uint8Array }>,
-) {
+const prepare = Effect.fn(function* prepare(request: Readonly<{ id: string; image: Uint8Array }>) {
   const { id, image } = request;
   const ocr = yield* timed(readFragments({ image }));
   const reread = yield* rereadTimed(image, ocr.attempt);
@@ -134,7 +132,7 @@ const lineCount = (ocr: Attempt<readonly Fragment[]>): string => {
   return `${ocr.value.length} lines`;
 };
 
-export const measureDocument = Effect.fn("ocr-measure.document")(function* measureDocument(
+export const measureDocument = Effect.fn(function* measureDocument(
   document: Document,
   image: Uint8Array,
 ) {

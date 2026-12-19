@@ -61,7 +61,7 @@ class CapNotReached extends taggedError<CapNotReached, { readonly brand: unique 
 /** @hime5 repositories.verify-gateway-cap-command.text */
 const text = pipe(Arr.replicate("gateway", WORDS_PER_CALL), Arr.join(" "));
 
-const callOnce = Effect.fn("callOnce")(function* callOnce(accountId: string, call: number) {
+const callOnce = Effect.fn(function* callOnce(accountId: string, call: number) {
   const token = yield* Config.Redacted("CLOUDFLARE_API_TOKEN");
   const request = pipe(
     HttpClientRequest.post(
@@ -79,9 +79,7 @@ const callOnce = Effect.fn("callOnce")(function* callOnce(accountId: string, cal
   return response.status;
 });
 
-const callUntilBlocked = Effect.fn("callUntilBlocked")(function* callUntilBlocked(
-  accountId: string,
-) {
+const callUntilBlocked = Effect.fn(function* callUntilBlocked(accountId: string) {
   return yield* Stream.fromIterable(Arr.range(FIRST_CALL, MAX_CALLS)).pipe(
     Stream.mapEffect((call) => callOnce(accountId, call).pipe(Effect.delay(PAUSE))),
     Stream.takeUntil((status) => status === BLOCKED),

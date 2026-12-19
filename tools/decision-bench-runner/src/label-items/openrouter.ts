@@ -167,7 +167,7 @@ const toOutcome = (
     onSome: (decision) => ({ status: "answered", decision, latencyMs, costUsd }),
   });
 
-const callSystemOne = Effect.fn("callSystemOne")(function* callSystemOne(
+const callSystemOne = Effect.fn(function* callSystemOne(
   create: (item: Readonly<Item>) => Promise<DecisionsResponse>,
   item: Readonly<Item>,
   via: ChoiceVia,
@@ -207,25 +207,26 @@ const cacheKey = (model: string, item: Readonly<Item>, via: ChoiceVia): unknown 
 };
 
 /** @internal */
-export const makeOpenRouterAdapter = Effect.fn("makeOpenRouterAdapter")(
-  function* makeOpenRouterAdapter(model: string, via: ChoiceVia) {
-    const apiKey = yield* Config.Redacted("OPENROUTER_API_KEY");
-    const headers = ATTRIBUTION;
-    const httpClient = new HTTPClient().addHook("beforeRequest", (request) => {
-      for (const [name, value] of Rec.toEntries(headers)) {
-        request.headers.set(name, value);
-      }
+export const makeOpenRouterAdapter = Effect.fn(function* makeOpenRouterAdapter(
+  model: string,
+  via: ChoiceVia,
+) {
+  const apiKey = yield* Config.Redacted("OPENROUTER_API_KEY");
+  const headers = ATTRIBUTION;
+  const httpClient = new HTTPClient().addHook("beforeRequest", (request) => {
+    for (const [name, value] of Rec.toEntries(headers)) {
+      request.headers.set(name, value);
+    }
+  });
+  const client = new OpenRouter({ apiKey: Redacted.value(apiKey), httpClient });
+  const create = (item: Readonly<Item>): Promise<DecisionsResponse> =>
+    client.systemOne.create({
+      decisionsRequest: { model, state: item.text, questions: questionsOf(item, via) },
     });
-    const client = new OpenRouter({ apiKey: Redacted.value(apiKey), httpClient });
-    const create = (item: Readonly<Item>): Promise<DecisionsResponse> =>
-      client.systemOne.create({
-        decisionsRequest: { model, state: item.text, questions: questionsOf(item, via) },
-      });
-    const cached = yield* makeCache(`openrouter-${modelSlug(model)}`, OutcomeSchema, isAnswered);
-    const adapter: DecisionAdapter = {
-      model,
-      decide: (item) => cached(cacheKey(model, item, via), callSystemOne(create, item, via)),
-    };
-    return adapter;
-  },
-);
+  const cached = yield* makeCache(`openrouter-${modelSlug(model)}`, OutcomeSchema, isAnswered);
+  const adapter: DecisionAdapter = {
+    model,
+    decide: (item) => cached(cacheKey(model, item, via), callSystemOne(create, item, via)),
+  };
+  return adapter;
+});

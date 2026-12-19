@@ -35,7 +35,7 @@ export const fromOutput = ({ exitCode, output }: Output): CallToolResult => {
   return { ...result, isError: true };
 };
 
-export const tunnelTo = Effect.fn("tools.tunnelTo")(function* tunnelTo(instance: number) {
+export const tunnelTo = Effect.fn(function* tunnelTo(instance: number) {
   const vm = yield* Vm;
   yield* vm.openTunnel(instance + INDEX_TO_COUNT);
 });
@@ -45,7 +45,7 @@ export const recovered = ({
 }: Readonly<{ message: string }>): Effect.Effect<CallToolResult> =>
   Effect.succeed(failure(message));
 
-export const guest = Effect.fn("tools.guest")(function* guest(script: string) {
+export const guest = Effect.fn(function* guest(script: string) {
   const vm = yield* Vm;
   const output = yield* vm.guest(script);
   return fromOutput(output);

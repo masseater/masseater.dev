@@ -27,7 +27,7 @@ const answer = (code: number): Handled => Effect.succeed(status(code));
 /** @hime5 telemetry-sink.routes.otlp-caller */
 const OTLP_CALLER = "otlp";
 
-const exported = Effect.fn("routes.exported")(function* exported(request: Request, signal: string) {
+const exported = Effect.fn(function* exported(request: Request, signal: string) {
   const { OTLP_LIMITER } = yield* BatchStore;
   const outcome = yield* Effect.promise(() => OTLP_LIMITER.limit({ key: OTLP_CALLER }));
   if (!outcome.success) {
@@ -89,14 +89,14 @@ const handled = (request: Request): Handled => {
   );
 };
 
-const flooded = Effect.fn("routes.flooded")(function* flooded(request: Request) {
+const flooded = Effect.fn(function* flooded(request: Request) {
   const { LIMITER } = yield* BatchStore;
   const caller = request.headers.get("cf-connecting-ip") ?? UNKNOWN_CALLER;
   const outcome = yield* Effect.promise(() => LIMITER.limit({ key: caller }));
   return !outcome.success;
 });
 
-const keyed = Effect.fn("routes.keyed")(function* keyed(request: Request) {
+const keyed = Effect.fn(function* keyed(request: Request) {
   const over = yield* flooded(request);
   if (over) {
     return status(STATUS.tooMany);

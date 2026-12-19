@@ -150,7 +150,7 @@ const markdownUrls = Effect.gen(function* markdownUrls() {
 const widthKey = (width: Option.Option<number>): string =>
   Option.match(width, { onNone: () => "original", onSome: String });
 
-const sizesOf = Effect.fn("sizesOf")(function* sizesOf(group: readonly Wanted[]) {
+const sizesOf = Effect.fn(function* sizesOf(group: readonly Wanted[]) {
   const width = pipe(
     Arr.head(group),
     Option.flatMap((first) => first.width),

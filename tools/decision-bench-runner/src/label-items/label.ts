@@ -45,7 +45,7 @@ export const toRequest = (
 /** @hime5 decision-bench-runner.label.answer-schema */
 const AnswerSchema = Schema.Struct({ answer: Schema.String });
 
-export const askThrice = Effect.fn("askThrice")(function* askThrice(question: Readonly<Question>) {
+export const askThrice = Effect.fn(function* askThrice(question: Readonly<Question>) {
   const opus = yield* Opus;
   const prompt = yield* toJson(toRequest(question));
   const jsonSchema = {
@@ -94,7 +94,7 @@ export const splitOf = (agreement: number): Item["split"] => {
   return "hard";
 };
 
-export const writeLabeled = Effect.fn("writeLabeled")(function* writeLabeled(
+export const writeLabeled = Effect.fn(function* writeLabeled(
   task: TaskId,
   items: readonly Item[],
   stats: Omit<typeof LabelStatsSchema.Type, "task" | "items" | "hard">,

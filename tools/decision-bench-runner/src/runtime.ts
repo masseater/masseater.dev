@@ -85,7 +85,7 @@ const makeStore = Effect.gen(function* makeStore() {
   const platform = yield* Effect.context<FileSystem.FileSystem | Path.Path>();
   const root = path.resolve(import.meta.dirname, "../../..");
   const benchPath = (...segments: readonly string[]): string => path.join(root, ...segments);
-  const makePersistedCache = Effect.fn("makePersistedCache")(function* makePersistedCache<
+  const makePersistedCache = Effect.fn(function* makePersistedCache<
     Codec extends Schema.Codec<unknown, unknown>,
   >(storeId: string, success: Codec, keep: (value: Codec["Type"]) => boolean) {
     const store = sqliteStore({ file: benchPath("cache", "bench.db") });
@@ -136,7 +136,7 @@ type ClaudeResult = typeof ResultMessageSchema.Type;
 
 const isResultMessage = Schema.is(ResultMessageSchema);
 
-const runClaude = Effect.fn("runClaude")(function* runClaude(request: Prompt) {
+const runClaude = Effect.fn(function* runClaude(request: Prompt) {
   const fileSystem = yield* FileSystem.FileSystem;
   const cwd = yield* fileSystem.makeTempDirectoryScoped();
   const messages = query({

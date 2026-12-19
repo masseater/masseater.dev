@@ -34,10 +34,7 @@ const webRequest = HttpServerRequest.pipe(
   Effect.mapError(down),
 );
 
-const start = Effect.fn("kikite.startInterviewer")(function* start(
-  container: Container,
-  secret: SecretsStoreSecret,
-) {
+const start = Effect.fn(function* start(container: Container, secret: SecretsStoreSecret) {
   if (container.running) {
     return;
   }
@@ -76,7 +73,7 @@ const containerOf = (container: Container | undefined): Effect.Effect<Container,
     down("the durable object has no container"),
   );
 
-const forward = Effect.fn("kikite.forward")(function* forward(
+const forward = Effect.fn(function* forward(
   container: Container,
   secret: SecretsStoreSecret,
   request: Request,

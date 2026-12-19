@@ -22,11 +22,7 @@ export type PathSite = Readonly<{
   outdir: string;
 }>;
 
-export const pathSite = Effect.fn("pathSite")(function* pathSite({
-  basePath,
-  command,
-  outdir,
-}: PathSite) {
+export const pathSite = Effect.fn(function* pathSite({ basePath, command, outdir }: PathSite) {
   return yield* Website.StaticSite("Site", {
     command,
     outdir,
@@ -37,7 +33,7 @@ export const pathSite = Effect.fn("pathSite")(function* pathSite({
   });
 });
 
-export const ploverPathSite = Effect.fn("ploverPathSite")(function* ploverPathSite(
+export const ploverPathSite = Effect.fn(function* ploverPathSite(
   basePath: string,
   worker: string = PLOVER_WORKER,
 ) {

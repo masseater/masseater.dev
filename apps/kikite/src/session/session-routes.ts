@@ -76,7 +76,7 @@ const fetched: Handler = (_request, id) =>
     ),
   );
 
-const stored: Handler = Effect.fn("kikite.storeSession")(function* stored(request, id) {
+const stored: Handler = Effect.fn(function* stored(request, id) {
   const text = yield* Effect.promise(() => request.text());
   const record = yield* decodeRecord(text);
   const updatedAt = yield* Clock.currentTimeMillis;

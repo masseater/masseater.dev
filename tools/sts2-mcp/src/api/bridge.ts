@@ -44,14 +44,14 @@ const urlOf = (instance: number, path: string): string =>
 const failed = (cause: unknown): Sts2Failed => Sts2Failed.make({ message: String(cause) });
 
 /** @internal */
-export const state = Effect.fn("bridge.state")(function* state(instance: number) {
+export const state = Effect.fn(function* state(instance: number) {
   const response = yield* HttpClient.get(urlOf(instance, "/state"));
   const ok = yield* HttpClientResponse.filterStatusOk(response);
   return yield* HttpClientResponse.schemaBodyJson(GameState)(ok);
 }, Effect.mapError(failed));
 
 /** @internal */
-export const act = Effect.fn("bridge.act")(function* act({ instance, action }: Act) {
+export const act = Effect.fn(function* act({ instance, action }: Act) {
   const request = yield* HttpClientRequest.schemaBodyJson(Action)(action)(
     HttpClientRequest.post(urlOf(instance, "/action")),
   );
@@ -61,7 +61,7 @@ export const act = Effect.fn("bridge.act")(function* act({ instance, action }: A
 }, Effect.mapError(failed));
 
 /** @internal */
-export const screenshot = Effect.fn("bridge.screenshot")(function* screenshot(instance: number) {
+export const screenshot = Effect.fn(function* screenshot(instance: number) {
   const response = yield* HttpClient.get(urlOf(instance, "/screenshot"));
   const ok = yield* HttpClientResponse.filterStatusOk(response);
   const buffer = yield* ok.arrayBuffer;
@@ -84,7 +84,7 @@ const stableAfter = (
     Option.match({ onNone: () => UNSTABLE, onSome: (last) => last.stable + ONE_MORE }),
   );
 
-const observe = Effect.fn("bridge.observe")(function* observe(
+const observe = Effect.fn(function* observe(
   instance: number,
   last: Ref.Ref<Option.Option<Observation>>,
 ) {
@@ -97,7 +97,7 @@ const observe = Effect.fn("bridge.observe")(function* observe(
 });
 
 /** @internal */
-export const settle = Effect.fn("bridge.settle")(function* settle(instance: number) {
+export const settle = Effect.fn(function* settle(instance: number) {
   const last = yield* Ref.make(Option.none<Observation>());
   const settled = yield* observe(instance, last).pipe(
     Effect.repeat({
@@ -114,7 +114,7 @@ export const settle = Effect.fn("bridge.settle")(function* settle(instance: numb
 });
 
 /** @internal */
-export const waitReady = Effect.fn("bridge.waitReady")(function* waitReady(instance: number) {
+export const waitReady = Effect.fn(function* waitReady(instance: number) {
   return yield* state(instance).pipe(
     Effect.retry(Schedule.spaced(RETRY)),
     Effect.timeoutOrElse({

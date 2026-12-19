@@ -117,6 +117,6 @@ const videoIn =
       })),
     );
 
-export const getVideo = Effect.fn("catalog.video")(function* getVideo(id: number) {
+export const getVideo = Effect.fn(function* getVideo(id: number) {
   return yield* fromCatalog(videoIn(id));
 });

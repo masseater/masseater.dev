@@ -29,7 +29,7 @@ const wakeWaiting = (
 ): Effect.Effect<string, never, RequestsDb | RoutineService> =>
   wakeProject(project).pipe(Effect.map(wakeLabel(project)));
 
-export const queueSlots = Effect.fn("queueSlots")(function* queueSlots(
+export const queueSlots = Effect.fn(function* queueSlots(
   slots: readonly QueuedSlot[],
 ): Effect.fn.Return<Dispatched, UpstreamFailed, RequestsDb | RoutineService> {
   const queued = yield* enqueueSlots(pipe(slots, Arr.map(requestOf)));

@@ -67,7 +67,7 @@ const noulQuestion = (field: Field, fragment: Fragment): string =>
 
 const keyOf = (index: number): string => `l${index}`;
 
-const assignByChoice = Effect.fn("ocr-decide.assign.choice")(function* assignByChoice(
+const assignByChoice = Effect.fn(function* assignByChoice(
   model: string,
   fragments: readonly Fragment[],
   field: Field,
@@ -91,7 +91,7 @@ const assignByChoice = Effect.fn("ocr-decide.assign.choice")(function* assignByC
   return scored;
 });
 
-const assignByProbability = Effect.fn("ocr-decide.assign.noul")(function* assignByProbability(
+const assignByProbability = Effect.fn(function* assignByProbability(
   model: string,
   fragments: readonly Fragment[],
   field: Field,

@@ -21,11 +21,7 @@ type Kind = keyof typeof LEDGERS;
 /** @hime5 task-cache.spending.nothing */
 const NOTHING = 0;
 
-const edgeId = Effect.fn("spending.edgeId")(function* edgeId(
-  kind: Kind,
-  day: string,
-  edge: typeof min,
-) {
+const edgeId = Effect.fn(function* edgeId(kind: Kind, day: string, edge: typeof min) {
   const ledger = LEDGERS[kind];
   const rows = yield* queried((db) =>
     db
@@ -36,7 +32,7 @@ const edgeId = Effect.fn("spending.edgeId")(function* edgeId(
   return Option.flatMapNullishOr(Arr.head(rows), (row) => row.id);
 });
 
-const spentBy = Effect.fn("spending.spentBy")(function* spentBy(kind: Kind, day: string) {
+const spentBy = Effect.fn(function* spentBy(kind: Kind, day: string) {
   const first = yield* edgeId(kind, day, min);
   const newest = yield* edgeId(kind, day, max);
   return Option.match(Option.all({ newest, first }), {
@@ -45,11 +41,7 @@ const spentBy = Effect.fn("spending.spentBy")(function* spentBy(kind: Kind, day:
   });
 });
 
-const spentToday = Effect.fn("spending.spentToday")(function* spentToday(
-  kind: Kind,
-  count: number,
-  limit: number,
-) {
+const spentToday = Effect.fn(function* spentToday(kind: Kind, count: number, limit: number) {
   const day = yield* today;
   const before = yield* spentBy(kind, day);
   if (before + count > limit) {

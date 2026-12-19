@@ -83,10 +83,7 @@ const mixedDown = (context: Context): Effect.Effect<Mastered, Unplayable> =>
     return yield* mastered({ song, frames: context.frames, stems: [...tracks, ...buses] });
   });
 
-export const renderSong = Effect.fn("fumx.render")(function* renderSong(
-  song: Song,
-  session: Session,
-) {
+export const renderSong = Effect.fn(function* renderSong(song: Song, session: Session) {
   yield* unplayedIn(song);
   const context = contextOf(song)(session);
   return yield* Option.match(song.mix, {

@@ -27,7 +27,7 @@ const needsSwitch = (text: string, status: Listening["status"]): boolean =>
   (text === "" && status === "typing") || (text !== "" && status === "listening");
 
 /** @internal */
-export const typing = Effect.fn("kikite.typing")(function* typing(text: string) {
+export const typing = Effect.fn(function* typing(text: string) {
   yield* write(answerDraftAtom, text);
   yield* touch();
   const recognition = yield* read(recognitionAtom);

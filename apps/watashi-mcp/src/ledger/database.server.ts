@@ -34,9 +34,7 @@ export const yenOf = (value: number | null): number =>
     Option.getOrElse(() => NO_YEN),
   );
 
-export const runAll = Effect.fn("ledger.runAll")(function* runAll(
-  build: Build<readonly Statement[]>,
-) {
+export const runAll = Effect.fn(function* runAll(build: Build<readonly Statement[]>) {
   const { db } = yield* Database;
   return yield* pipe(
     build(db),

@@ -61,7 +61,7 @@ const DEFAULT_JURISDICTION = "default";
 
 const bucketNameOf = (appName: string): string => `${appName}-worker-logs`;
 
-const writerToken = Effect.fn("writerToken")(function* writerToken(appName: string) {
+const writerToken = Effect.fn(function* writerToken(appName: string) {
   const { accountId } = yield* yield* CloudflareEnvironment;
   const bucketKey = `${accountId}_${DEFAULT_JURISDICTION}_${japanBucketName(bucketNameOf(appName))}`;
   return yield* ApiToken.AccountApiToken("WorkerLogsWriter", {
@@ -77,7 +77,7 @@ const writerToken = Effect.fn("writerToken")(function* writerToken(appName: stri
   });
 });
 
-export const logArchive = Effect.fn("logArchive")(function* logArchive(appName: string) {
+export const logArchive = Effect.fn(function* logArchive(appName: string) {
   const { accountId } = yield* yield* CloudflareEnvironment;
   const bucket = yield* japanBucket("WorkerLogs", {
     name: bucketNameOf(appName),

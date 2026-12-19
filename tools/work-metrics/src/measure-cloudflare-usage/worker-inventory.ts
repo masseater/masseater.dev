@@ -248,40 +248,38 @@ export const workerInventoryMarkdown = (report: WorkerInventoryReport): string =
   );
 };
 
-const fetchWorkerSettings = Effect.fn("cloudflareUsage.workerSettings")(
-  function* fetchWorkerSettings({
-    account,
-    bearer,
+const fetchWorkerSettings = Effect.fn(function* fetchWorkerSettings({
+  account,
+  bearer,
+  scriptName,
+  tags,
+}: CloudflareCredentials & Readonly<{ scriptName: string; tags: readonly string[] }>) {
+  const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
+  const request = HttpClientRequest.get(
+    `${API}/${account}/workers/scripts/${encodeURIComponent(scriptName)}/settings`,
+  ).pipe(HttpClientRequest.bearerToken(bearer));
+  const response = yield* client.execute(request);
+  const decoded = yield* HttpClientResponse.schemaBodyJson(SettingsResponse)(response);
+  return {
     scriptName,
     tags,
-  }: CloudflareCredentials & Readonly<{ scriptName: string; tags: readonly string[] }>) {
-    const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
-    const request = HttpClientRequest.get(
-      `${API}/${account}/workers/scripts/${encodeURIComponent(scriptName)}/settings`,
-    ).pipe(HttpClientRequest.bearerToken(bearer));
-    const response = yield* client.execute(request);
-    const decoded = yield* HttpClientResponse.schemaBodyJson(SettingsResponse)(response);
-    return {
-      scriptName,
-      tags,
-      observability: Option.fromNullishOr(decoded.result.observability),
-    } satisfies WorkerSettingsRecord;
-  },
-);
+    observability: Option.fromNullishOr(decoded.result.observability),
+  } satisfies WorkerSettingsRecord;
+});
 
 /** @internal */
-export const readWorkerInventory = Effect.fn("cloudflareUsage.workerInventory")(
-  function* readWorkerInventory(credentials: CloudflareCredentials) {
-    const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
-    const listRequest = HttpClientRequest.get(`${API}/${credentials.account}/workers/scripts`).pipe(
-      HttpClientRequest.bearerToken(credentials.bearer),
-    );
-    const listResponse = yield* client.execute(listRequest);
-    const listed = yield* HttpClientResponse.schemaBodyJson(ScriptsResponse)(listResponse);
-    return yield* Effect.forEach(
-      listed.result,
-      ({ id, tags }) => fetchWorkerSettings({ ...credentials, scriptName: id, tags: tags ?? [] }),
-      { concurrency: CONCURRENCY },
-    );
-  },
-);
+export const readWorkerInventory = Effect.fn(function* readWorkerInventory(
+  credentials: CloudflareCredentials,
+) {
+  const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
+  const listRequest = HttpClientRequest.get(`${API}/${credentials.account}/workers/scripts`).pipe(
+    HttpClientRequest.bearerToken(credentials.bearer),
+  );
+  const listResponse = yield* client.execute(listRequest);
+  const listed = yield* HttpClientResponse.schemaBodyJson(ScriptsResponse)(listResponse);
+  return yield* Effect.forEach(
+    listed.result,
+    ({ id, tags }) => fetchWorkerSettings({ ...credentials, scriptName: id, tags: tags ?? [] }),
+    { concurrency: CONCURRENCY },
+  );
+});

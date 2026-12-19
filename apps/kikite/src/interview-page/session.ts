@@ -26,7 +26,7 @@ const TICK = "250 millis";
 /** @hime5 kikite.session.no-nudge */
 const NO_NUDGE = 0;
 
-const fadeIfStale = Effect.fn("kikite.fadeIfStale")(function* fadeIfStale(stale: boolean) {
+const fadeIfStale = Effect.fn(function* fadeIfStale(stale: boolean) {
   const shown = yield* read(staleAtom);
   if (shown !== stale) {
     yield* write(staleAtom, stale);
@@ -45,7 +45,7 @@ const trigger = (actions: Actions, now: Due): void => {
   }
 };
 
-const tickWith = Effect.fn("kikite.tick")(function* tickWith(actions: Actions) {
+const tickWith = Effect.fn(function* tickWith(actions: Actions) {
   const now = yield* due;
   trigger(actions, now);
   yield* fadeIfStale(now.stale);

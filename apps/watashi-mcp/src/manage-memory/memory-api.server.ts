@@ -47,10 +47,7 @@ const responseOf = ({ written, failure }: Imported): Response =>
       ),
   });
 
-export const importMemos = Effect.fn("memory.import")(function* importMemos(
-  request: Request,
-  principal: Principal,
-) {
+export const importMemos = Effect.fn(function* importMemos(request: Request, principal: Principal) {
   const text = yield* Effect.promise(() => request.text());
   const decoded = Schema.decodeOption(MemoryImport)(text);
   if (Option.isNone(decoded)) {

@@ -13,7 +13,7 @@ const BROKER_REPOSITORY = "masseater.dev";
 /** @hime5 repositories.delete-secrets-command.page-size */
 const PAGE_SIZE = 100;
 
-const deleteFrom = Effect.fn("deleteFrom")(function* deleteFrom(
+const deleteFrom = Effect.fn(function* deleteFrom(
   target: Readonly<{ repo: string; secrets: readonly string[] }>,
 ) {
   const present = yield* listRepoSecrets

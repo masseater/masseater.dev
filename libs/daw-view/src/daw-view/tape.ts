@@ -278,7 +278,7 @@ const opened = (worker: Worker, shape: TapeShape): Effect.Effect<string, TapeUna
     );
   });
 
-const tapeIn = Effect.fn("tape.open")(function* tapeIn(shape: TapeShape) {
+const tapeIn = Effect.fn(function* tapeIn(shape: TapeShape) {
   const worker = yield* Effect.try({
     try: spawned,
     catch: (cause) => unavailable(String(cause)),

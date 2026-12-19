@@ -57,10 +57,7 @@ const requestWith = (token: Option.Option<string>): Request =>
     }),
   });
 
-const accepts = Effect.fn("accepts")(function* accepts(
-  keys: JWTVerifyGetKey,
-  token: Option.Option<string>,
-) {
+const accepts = Effect.fn(function* accepts(keys: JWTVerifyGetKey, token: Option.Option<string>) {
   const verified = yield* verifyAccess(requestWith(token), {
     keys,
     teamDomain: TEAM,
@@ -69,7 +66,7 @@ const accepts = Effect.fn("accepts")(function* accepts(
   return Result.isSuccess(verified);
 });
 
-const acceptsSigned = Effect.fn("acceptsSigned")(function* acceptsSigned(claims: Claims) {
+const acceptsSigned = Effect.fn(function* acceptsSigned(claims: Claims) {
   const { sign, keys } = yield* signer;
   const token = yield* Effect.promise(() => sign(claims));
   return yield* accepts(keys, Option.some(token));

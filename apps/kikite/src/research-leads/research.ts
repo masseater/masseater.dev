@@ -29,7 +29,7 @@ const merged =
       Arr.takeRight(KEPT_LEADS),
     );
 
-const researchFor = Effect.fn("kikite.research")(function* researchFor(summary: InterviewSummary) {
+const researchFor = Effect.fn(function* researchFor(summary: InterviewSummary) {
   const known = yield* read(leadsAtom);
   const entries = yield* read(entriesAtom);
   yield* write(researchingAtom, { status: "running" });
@@ -46,7 +46,7 @@ const researchFor = Effect.fn("kikite.research")(function* researchFor(summary: 
 });
 
 /** @internal */
-export const research = Effect.fn("kikite.researchIfChanged")(function* research() {
+export const research = Effect.fn(function* research() {
   const state = yield* read(summaryAtom);
   const summary = summaryOf(state);
   const heard = yield* read(heardAtom);

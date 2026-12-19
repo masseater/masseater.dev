@@ -46,7 +46,7 @@ const OPEN: Limiter = { limit: () => Promise.resolve({ success: true }) };
 /** @hime5 telemetry-sink.routes.test.now */
 const NOW = Date.parse("2026-12-02T05:00:00Z");
 
-const served = Effect.fn("test.served")(function* served(
+const served = Effect.fn(function* served(
   request: Request,
   bucket: Bucket,
   limiter: Limiter = OPEN,

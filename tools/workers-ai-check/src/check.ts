@@ -25,7 +25,7 @@ const judge = (findings: readonly Finding[]): Effect.Effect<number, ModelsRetiri
     onNonEmpty: (some) => ModelsRetiring.make({ findings: some }),
   });
 
-const checkModels = Effect.fn("workersAi.check")(function* checkModels() {
+const checkModels = Effect.fn(function* checkModels() {
   const models = yield* usedModels();
   const catalog = yield* catalogOf(models);
   const findings = findingsOf({ models, catalog });

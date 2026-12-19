@@ -23,9 +23,7 @@ export class BenchStore extends Context.Service<
   }
 >()("decision-bench-runner/store/BenchStore") {}
 
-export const benchPath = Effect.fn("benchPath")(function* benchPath(
-  ...segments: readonly string[]
-) {
+export const benchPath = Effect.fn(function* benchPath(...segments: readonly string[]) {
   const store = yield* BenchStore;
   return store.benchPath(...segments);
 });
@@ -38,17 +36,17 @@ export const dataPath = ({
 
 export const modelSlug = (model: string): string => pipe(model, Str.replaceAll("/", "__"));
 
-export const readText = Effect.fn("readText")(function* readText(file: string) {
+export const readText = Effect.fn(function* readText(file: string) {
   const store = yield* BenchStore;
   return yield* store.readText(file);
 });
 
-const writeText = Effect.fn("writeText")(function* writeText(file: string, text: string) {
+const writeText = Effect.fn(function* writeText(file: string, text: string) {
   const store = yield* BenchStore;
   yield* store.writeText(file, text);
 });
 
-export const readJsonl = Effect.fn("readJsonl")(function* readJsonl<Codec extends Schema.Top>(
+export const readJsonl = Effect.fn(function* readJsonl<Codec extends Schema.Top>(
   schema: Codec,
   file: string,
 ) {
@@ -69,7 +67,7 @@ export const readJsonl = Effect.fn("readJsonl")(function* readJsonl<Codec extend
   );
 });
 
-export const readJson = Effect.fn("readJson")(function* readJson<Codec extends Schema.Top>(
+export const readJson = Effect.fn(function* readJson<Codec extends Schema.Top>(
   schema: Codec,
   file: string,
 ) {
@@ -82,7 +80,7 @@ export const readJson = Effect.fn("readJson")(function* readJson<Codec extends S
   return Option.some(value);
 });
 
-export const writeJsonl = Effect.fn("writeJsonl")(function* writeJsonl<Codec extends Schema.Top>(
+export const writeJsonl = Effect.fn(function* writeJsonl<Codec extends Schema.Top>(
   schema: Codec,
   file: string,
   rows: readonly Codec["Type"][],
@@ -99,7 +97,7 @@ export const writeJsonl = Effect.fn("writeJsonl")(function* writeJsonl<Codec ext
   );
 });
 
-export const writeJson = Effect.fn("writeJson")(function* writeJson<Codec extends Schema.Top>(
+export const writeJson = Effect.fn(function* writeJson<Codec extends Schema.Top>(
   schema: Codec,
   file: string,
   value: Codec["Type"],
@@ -113,13 +111,13 @@ const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 export const toJson = (value: unknown): Effect.Effect<string, Schema.SchemaError> =>
   encodeJson(value);
 
-export const sha256 = Effect.fn("sha256")(function* sha256(value: unknown) {
+export const sha256 = Effect.fn(function* sha256(value: unknown) {
   const store = yield* BenchStore;
   const json = yield* toJson(value);
   return yield* store.sha256Hex(json);
 });
 
-export const makeCache = Effect.fn("makeCache")(function* makeCache<
+export const makeCache = Effect.fn(function* makeCache<
   Codec extends Schema.Codec<unknown, unknown>,
 >(storeId: string, success: Codec, keep: (value: Codec["Type"]) => boolean) {
   const store = yield* BenchStore;

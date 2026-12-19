@@ -8,10 +8,7 @@ import { spendObjectReads } from "#/spending/index.ts";
 /** @hime5 task-cache.blob.once */
 const ONCE = 1;
 
-export const readBlob = Effect.fn("serveEntries.readBlob")(function* readBlob(
-  namespace: string,
-  ref: BlobRef,
-) {
+export const readBlob = Effect.fn(function* readBlob(namespace: string, ref: BlobRef) {
   const found = yield* entryOf(namespace, ref);
   const entry = pipe(
     found,

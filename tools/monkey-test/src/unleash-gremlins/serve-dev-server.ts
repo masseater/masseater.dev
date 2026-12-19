@@ -15,7 +15,7 @@ const POLL_SECONDS = 1;
 /** @hime5 monkey-test.serve-dev-server.kill-after-seconds */
 const KILL_AFTER_SECONDS = 2;
 
-const answers = Effect.fn("monkey.desktop.answers")(function* answers(url: string) {
+const answers = Effect.fn(function* answers(url: string) {
   const client = yield* HttpClient.HttpClient;
   yield* client.get(url);
 });
@@ -31,7 +31,7 @@ const waitUntilServing = (url: string): Effect.Effect<boolean, never, HttpClient
   );
 };
 
-const started = Effect.fn("monkey.desktop.serve")(function* started(app: DesktopApp) {
+const started = Effect.fn(function* started(app: DesktopApp) {
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const env = yield* passedEnv;
   const home = yield* Config.String("HOME");

@@ -97,7 +97,7 @@ const contentToken = (broker: ContentBroker): Effect.Effect<string, UpstreamFail
     ),
   );
 
-const autoMerge = Effect.fn("autoMerge")(
+const autoMerge = Effect.fn(
   function* autoMerge(
     token: string,
     pull: Readonly<{ node_id: string; number: number }>,
@@ -121,7 +121,7 @@ const autoMerge = Effect.fn("autoMerge")(
   Effect.mapError(failedStep("enable auto-merge")),
 );
 
-const existingSha = Effect.fn("existingSha")(function* existingSha(path: string) {
+const existingSha = Effect.fn(function* existingSha(path: string) {
   const content = yield* getContent({ owner: OWNER, repo: REPO, path, ref: BASE }).pipe(
     Effect.asSome,
     Effect.catchTag("NotFound", () => Effect.succeed(Option.none<GetContentResponse>())),
@@ -134,7 +134,7 @@ const existingSha = Effect.fn("existingSha")(function* existingSha(path: string)
   );
 });
 
-const pointBranch = Effect.fn("pointBranch")(function* pointBranch(branch: string, sha: string) {
+const pointBranch = Effect.fn(function* pointBranch(branch: string, sha: string) {
   const ref = `heads/${branch}`;
   const existing = yield* getRef({ owner: OWNER, repo: REPO, ref }).pipe(
     Effect.asSome,
@@ -153,7 +153,7 @@ const pointBranch = Effect.fn("pointBranch")(function* pointBranch(branch: strin
   });
 });
 
-const pullFor = Effect.fn("pullFor")(function* pullFor(branch: string, title: string) {
+const pullFor = Effect.fn(function* pullFor(branch: string, title: string) {
   const open = yield* listPulls({
     owner: OWNER,
     repo: REPO,
@@ -170,7 +170,7 @@ const pullFor = Effect.fn("pullFor")(function* pullFor(branch: string, title: st
   });
 });
 
-const openPull = Effect.fn("openPull")(function* openPull({
+const openPull = Effect.fn(function* openPull({
   path,
   branch,
   title: titleOf,
@@ -195,7 +195,7 @@ const openPull = Effect.fn("openPull")(function* openPull({
   return { pull, title };
 });
 
-const publish = Effect.fn("publish")(function* publish(token: string, publication: Publication) {
+const publish = Effect.fn(function* publish(token: string, publication: Publication) {
   const { pull, title } = yield* openPull(publication);
   const errors = yield* autoMerge(token, pull, `${title} (#${String(pull.number)})`);
   if (Arr.isReadonlyArrayNonEmpty(errors)) {

@@ -22,7 +22,7 @@ export type Actions = Readonly<{
   sound: (hearing: boolean) => void;
 }>;
 
-const typedAnswer = Effect.fn("kikite.typedAnswer")(function* typedAnswer(text: string) {
+const typedAnswer = Effect.fn(function* typedAnswer(text: string) {
   yield* heardSpeech(text, SpeechInput.enums.typed);
   yield* typing("");
 });

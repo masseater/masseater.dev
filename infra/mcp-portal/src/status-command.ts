@@ -13,7 +13,7 @@ const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 const print = (label: string, value: unknown): Effect.Effect<void, Schema.SchemaError> =>
   encodeJson(value).pipe(Effect.flatMap((json) => Console.log(`${label} ${json}`)));
 
-const syncServer = Effect.fn("syncServer")(
+const syncServer = Effect.fn(
   function* syncServer(accountId: string, id: string) {
     const result = yield* syncAccessAiControlMcpServer({ accountId, id });
     yield* print(id, result);

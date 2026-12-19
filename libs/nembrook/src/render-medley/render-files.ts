@@ -47,7 +47,7 @@ export interface RenderJob {
   readonly stems: boolean;
 }
 
-const readSong = Effect.fn("medley.readSong")(function* readSong(directory: string, key: string) {
+const readSong = Effect.fn(function* readSong(directory: string, key: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const text = yield* fileSystem.readFileString(path.join(directory, `${key}.json`));
@@ -55,10 +55,7 @@ const readSong = Effect.fn("medley.readSong")(function* readSong(directory: stri
   return [key, song] as const;
 });
 
-const readSongs = Effect.fn("medley.readSongs")(function* readSongs(
-  directory: string,
-  design: Design,
-) {
+const readSongs = Effect.fn(function* readSongs(directory: string, design: Design) {
   const keys = new Set(
     pipe(
       design.blocks,
@@ -72,7 +69,7 @@ const readSongs = Effect.fn("medley.readSongs")(function* readSongs(
 });
 
 /** @stability experimental */
-export const arrangeFrom = Effect.fn("medley.arrangeFrom")(function* arrangeFrom(job: RenderJob) {
+export const arrangeFrom = Effect.fn(function* arrangeFrom(job: RenderJob) {
   const fileSystem = yield* FileSystem.FileSystem;
   const text = yield* fileSystem.readFileString(job.design);
   const design = yield* decodeDesign(text);
@@ -96,10 +93,7 @@ const stemsOf = (stems: boolean): readonly Option.Option<string>[] =>
       ),
   });
 
-const writeOne = Effect.fn("medley.writeOne")(function* writeOne(
-  job: RenderJob,
-  rendered: Rendered,
-) {
+const writeOne = Effect.fn(function* writeOne(job: RenderJob, rendered: Rendered) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   yield* fileSystem.writeFile(path.join(job.out, `${rendered.name}.wav`), rendered.wav);
@@ -108,7 +102,7 @@ const writeOne = Effect.fn("medley.writeOne")(function* writeOne(
   }
 });
 
-const renderAll = Effect.fn("medley.renderAll")(function* renderAll(
+const renderAll = Effect.fn(function* renderAll(
   job: RenderJob,
   arranged: Arranged,
   bank: BasicSoundBank,
@@ -124,10 +118,7 @@ const renderAll = Effect.fn("medley.renderAll")(function* renderAll(
 });
 
 /** @stability experimental */
-export const writeRender = Effect.fn("medley.write")(function* writeRender(
-  job: RenderJob,
-  arranged: Arranged,
-) {
+export const writeRender = Effect.fn(function* writeRender(job: RenderJob, arranged: Arranged) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const plan = yield* encodePlan(arranged.plan);

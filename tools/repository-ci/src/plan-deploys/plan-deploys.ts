@@ -111,12 +111,12 @@ const stageTasks = (tasks: Tasks, task: string): Tasks => {
   );
 };
 
-const changedStacks = Effect.fn("changedStacks")(function* changedStacks(
+const changedStacks = Effect.fn(function* changedStacks(
   stage: Stage,
   { tasks, packages }: Readonly<{ tasks: Tasks; packages: Packages }>,
 ) {
   const force = yield* Config.Boolean("FORCE").pipe(Config.withDefault(false));
-  const isStale = Effect.fn("isStale")(function* isStale(stack: Stack) {
+  const isStale = Effect.fn(function* isStale(stack: Stack) {
     if (force) {
       return true;
     }

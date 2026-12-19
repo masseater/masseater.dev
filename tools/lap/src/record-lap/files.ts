@@ -8,7 +8,7 @@ const TASK_CACHE = "node_modules/.vite/task-cache";
 const SUMMARY = "last-summary.json";
 
 /** @internal */
-export const lapDirectory = Effect.fn("lap.directory")(function* lapDirectory(name: string) {
+export const lapDirectory = Effect.fn(function* lapDirectory(name: string) {
   const path = yield* Path.Path;
   const fileSystem = yield* FileSystem.FileSystem;
   const root = yield* cacheRootEffect(["lap"]);
@@ -20,13 +20,13 @@ export const lapDirectory = Effect.fn("lap.directory")(function* lapDirectory(na
 });
 
 /** @internal */
-export const appendLine = Effect.fn("lap.append")(function* appendLine(file: string, line: string) {
+export const appendLine = Effect.fn(function* appendLine(file: string, line: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   yield* fileSystem.writeFileString(file, line, { flag: "a" });
 });
 
 /** @internal */
-export const keepSummary = Effect.fn("lap.summary")(function* keepSummary(directory: string) {
+export const keepSummary = Effect.fn(function* keepSummary(directory: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const versions = yield* fileSystem.readDirectory(TASK_CACHE);

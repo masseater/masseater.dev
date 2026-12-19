@@ -27,7 +27,7 @@ export type Relay = Readonly<{
   seed: number;
 }>;
 
-const callsOf = Effect.fn("monkey.portal.read")(function* callsOf(input: Relay) {
+const callsOf = Effect.fn(function* callsOf(input: Relay) {
   const fs = yield* FileSystem.FileSystem;
   const tools = yield* fs
     .readFileString(input.toolsFile)
@@ -35,14 +35,12 @@ const callsOf = Effect.fn("monkey.portal.read")(function* callsOf(input: Relay) 
   return yield* portalCallsOf({ tools, servers: input.servers, seed: input.seed });
 });
 
-const planned = Effect.fn("monkey.portal.plan")(function* planned(input: Relay) {
+const planned = Effect.fn(function* planned(input: Relay) {
   const calls = yield* callsOf(input);
   return yield* Schema.encodeEffect(CallsJson)(calls);
 });
 
-const judged = Effect.fn("monkey.portal.judge")(function* judged(
-  input: Relay & Readonly<{ outcomesFile: string }>,
-) {
+const judged = Effect.fn(function* judged(input: Relay & Readonly<{ outcomesFile: string }>) {
   const fs = yield* FileSystem.FileSystem;
   const calls = yield* callsOf(input);
   const reported = yield* fs

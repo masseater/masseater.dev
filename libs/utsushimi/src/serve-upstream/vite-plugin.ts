@@ -57,7 +57,7 @@ const pathOf = (url: string): string => {
 
 const withInit = (html: string): string => Str.replace("<head>", `<head>${INIT_TAG}`)(html);
 
-const readReply = Effect.fn("readReply")(function* readReply(file: string, inject: boolean) {
+const readReply = Effect.fn(function* readReply(file: string, inject: boolean) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const mediaType = pipe(
@@ -72,7 +72,7 @@ const readReply = Effect.fn("readReply")(function* readReply(file: string, injec
   return { status: FOUND, type: mediaType, body: bytes };
 });
 
-const answer = Effect.fn("answer")(function* answer(
+const answer = Effect.fn(function* answer(
   directory: string,
   request: { readonly url: string; readonly inject: boolean },
 ) {

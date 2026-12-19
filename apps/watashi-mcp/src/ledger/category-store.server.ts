@@ -131,10 +131,7 @@ const containing = (text: string): SQL => {
   );
 };
 
-const recategorize = Effect.fn("recategorize")(function* recategorize(
-  rules: readonly Rule[],
-  scope?: SQL,
-) {
+const recategorize = Effect.fn(function* recategorize(rules: readonly Rule[], scope?: SQL) {
   const rows = yield* query((db) =>
     db
       .select({
@@ -152,7 +149,7 @@ const recategorize = Effect.fn("recategorize")(function* recategorize(
   return changes.length;
 });
 
-export const setCategory = Effect.fn("setCategory")(function* setCategory({
+export const setCategory = Effect.fn(function* setCategory({
   transactionId,
   category,
   label,
@@ -176,7 +173,7 @@ export const setCategory = Effect.fn("setCategory")(function* setCategory({
   );
 });
 
-export const setRule = Effect.fn("setRule")(function* setRule(rule: Rule) {
+export const setRule = Effect.fn(function* setRule(rule: Rule) {
   const saved = { ...rule, pattern: normalized(rule.pattern) };
   const label = Option.getOrNull(saved.label);
   yield* query((db) =>
@@ -193,7 +190,7 @@ export const setRule = Effect.fn("setRule")(function* setRule(rule: Rule) {
   return { pattern: saved.pattern, category: saved.category, label, recategorized };
 });
 
-export const deleteRule = Effect.fn("deleteRule")(function* deleteRule(text: string) {
+export const deleteRule = Effect.fn(function* deleteRule(text: string) {
   const pattern = normalized(text);
   const deleted = yield* query((db) =>
     db

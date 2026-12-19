@@ -44,10 +44,7 @@ const collect = (contentType: string, body: Uint8Array): Collected => {
   return collected;
 };
 
-export const partsOf = Effect.fn("multipart.partsOf")(function* partsOf(
-  contentType: string,
-  body: Uint8Array,
-) {
+export const partsOf = Effect.fn(function* partsOf(contentType: string, body: Uint8Array) {
   const collected = yield* Effect.sync(() => collect(contentType, body));
   if (collected.failed) {
     return yield* Malformed.make({ reason: "multipart body" });

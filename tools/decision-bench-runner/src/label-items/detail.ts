@@ -11,7 +11,7 @@ export const DetailSchema = Schema.Struct({
   outcomes: Schema.Array(Schema.Struct({ id: Schema.String, outcome: OutcomeSchema })),
 });
 
-export const reusePrior = Effect.fn("reusePrior")(function* reusePrior(
+export const reusePrior = Effect.fn(function* reusePrior(
   adapter: DecisionAdapter,
   detailPath: string,
 ) {

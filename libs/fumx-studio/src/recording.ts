@@ -33,7 +33,7 @@ export interface Studio {
 }
 
 const renderOf = ({ song, worklet, plugins, parts }: Studio): Recording["render"] =>
-  Effect.fn("fumx.song")(function* songRendered({ samples, report }: RecordingSession) {
+  Effect.fn(function* songRendered({ samples, report }: RecordingSession) {
     const sheet = sheetOf(UNSHADED)(report);
     const mastered = yield* renderSong(song, {
       samples,

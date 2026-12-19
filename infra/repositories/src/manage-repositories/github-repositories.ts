@@ -70,7 +70,7 @@ const isUnarchiving =
 const reopen = (repository: ManagedRepository): Effect.Effect<unknown, never, GithubOpContext> =>
   update({ owner: OWNER, repo: repository.name, archived: false }).pipe(Effect.orDie);
 
-const unarchiveFrom = Effect.fn("unarchiveFrom")(function* unarchiveFrom(ids: ReadonlySet<number>) {
+const unarchiveFrom = Effect.fn(function* unarchiveFrom(ids: ReadonlySet<number>) {
   const listed = yield* listFrom(FIRST_PAGE);
   const archived = pipe(listed, Arr.filter(isUnarchiving(ids)));
   yield* Effect.forEach(archived, reopen, {
@@ -216,7 +216,7 @@ const reconcileLabel =
       }),
     );
 
-const syncLabels = Effect.fn("syncLabels")(function* syncLabels(
+const syncLabels = Effect.fn(function* syncLabels(
   owner: string,
   repo: string,
   declared: readonly RepositoryLabel[],

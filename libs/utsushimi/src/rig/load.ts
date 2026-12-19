@@ -97,7 +97,7 @@ const clipped = (
 };
 
 /** @internal */
-export const loadAvatar = Effect.fn("loadAvatar")(function* loadAvatar(source: {
+export const loadAvatar = Effect.fn(function* loadAvatar(source: {
   readonly assets: string;
   readonly name: string;
 }) {

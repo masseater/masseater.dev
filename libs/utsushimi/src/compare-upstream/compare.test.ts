@@ -195,7 +195,7 @@ const SETTLE_FRAMES = 2;
 const settle = (view: Window): Effect.Effect<number> =>
   Effect.repeat(nextFrame(view), { times: SETTLE_FRAMES });
 
-const openPage = Effect.fn("openPage")(function* openPage(url: string) {
+const openPage = Effect.fn(function* openPage(url: string) {
   const frame = yield* mount();
   const done = loaded(frame);
   frame.src = url;
@@ -233,7 +233,7 @@ const readCanvas = (view: Window, url: string): Effect.Effect<Frame, CaptureErro
     Effect.mapError(() => CaptureError.make({ url, reason: `no readable ${CANVAS} canvas` })),
   );
 
-const captureIn = Effect.fn("captureIn")(function* captureIn(url: string) {
+const captureIn = Effect.fn(function* captureIn(url: string) {
   const view = yield* openPage(url);
   return yield* readCanvas(view, url);
 });

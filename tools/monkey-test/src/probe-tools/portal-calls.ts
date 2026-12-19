@@ -99,7 +99,7 @@ const isServedBy =
       Arr.some((server) => pipe(tool.name, Str.startsWith(`${server}_`))),
     );
 
-const callsOfTool = Effect.fn("monkey.portal.tool")(function* callsOfTool(
+const callsOfTool = Effect.fn(function* callsOfTool(
   input: Readonly<{ tool: PortalTool; seed: number }>,
 ) {
   const attempts = yield* attemptsOf({ schema: input.tool.inputSchema, seed: input.seed });
@@ -113,7 +113,7 @@ const callsOfTool = Effect.fn("monkey.portal.tool")(function* callsOfTool(
   );
 });
 
-export const portalCallsOf = Effect.fn("monkey.portal.calls")(function* portalCallsOf(
+export const portalCallsOf = Effect.fn(function* portalCallsOf(
   input: Readonly<{ tools: readonly PortalTool[]; servers: readonly string[]; seed: number }>,
 ) {
   const chosen = pipe(

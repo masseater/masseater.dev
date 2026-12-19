@@ -17,7 +17,7 @@ const GREP = [
   ":(top,exclude)*.test.ts",
 ];
 
-const modelsInRepository = Effect.fn("workersAi.usedModels")(function* modelsInRepository() {
+const modelsInRepository = Effect.fn(function* modelsInRepository() {
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;

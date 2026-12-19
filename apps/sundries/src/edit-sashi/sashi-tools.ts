@@ -52,9 +52,7 @@ const mentions =
       onSome: (wanted) => Str.includes(Str.toLowerCase(wanted))(textOf(reference)),
     });
 
-const listReferences = Effect.fn("listReferences")(function* listReferences(
-  filter: typeof ListInput.Type,
-) {
+const listReferences = Effect.fn(function* listReferences(filter: typeof ListInput.Type) {
   const client = yield* HttpClient.HttpClient;
   const response = yield* client
     .get(REFERENCES_URL)
@@ -85,9 +83,7 @@ const registerList: (server: McpServer) => McpServer = registeredTool(
     ),
 );
 
-const publication = Effect.fn("publication")(function* publication(
-  input: typeof ReferenceInput.Type,
-) {
+const publication = Effect.fn(function* publication(input: typeof ReferenceInput.Type) {
   const date = yield* DateTime.now.pipe(Effect.map(DateTime.formatIsoDateUtc));
   const content = yield* referenceContent({ date, input });
   return {

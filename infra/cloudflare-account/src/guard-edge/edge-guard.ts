@@ -57,7 +57,7 @@ const scannerRules = (domain: string): Ruleset.Rule[] => {
 /** @hime5 cloudflare-account.edge-guard.props */
 export type EdgeGuardProps = Readonly<{ appName: string; domain: string }>;
 
-const honeypot = Effect.fn("honeypot")(function* honeypot({ appName, domain }: EdgeGuardProps) {
+const honeypot = Effect.fn(function* honeypot({ appName, domain }: EdgeGuardProps) {
   const HONEYPOT = yield* AnalyticsEngine.Dataset("Honeypot", {
     dataset: `${Str.replaceAll("-", "_")(appName)}_honeypot`,
   });
@@ -75,7 +75,7 @@ const honeypot = Effect.fn("honeypot")(function* honeypot({ appName, domain }: E
   });
 });
 
-export const edgeGuard = Effect.fn("edgeGuard")(function* edgeGuard(props: EdgeGuardProps) {
+export const edgeGuard = Effect.fn(function* edgeGuard(props: EdgeGuardProps) {
   const zone = yield* Zone.Zone("Zone", { name: props.domain }).pipe(adopt(true));
   yield* Ruleset.Ruleset("ScannerBlock", {
     zone,

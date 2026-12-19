@@ -85,7 +85,7 @@ const supportOf = (test: Readonly<{ failed: number; total: number }>): Support =
   return "supported";
 };
 
-const runTask = Effect.fn("runTask")(function* runTask(adapter: DecisionAdapter, task: Task) {
+const runTask = Effect.fn(function* runTask(adapter: DecisionAdapter, task: Task) {
   const rows = yield* Effect.forEach(
     task.items,
     (item) => adapter.decide(item).pipe(Effect.map((outcome): Scored => ({ item, outcome }))),
@@ -115,7 +115,7 @@ const runTask = Effect.fn("runTask")(function* runTask(adapter: DecisionAdapter,
   return { rows, result };
 });
 
-const runModel = Effect.fn("runModel")(function* runModel(
+const runModel = Effect.fn(function* runModel(
   model: (typeof MODELS)[number],
   tasks: readonly Task[],
 ) {
@@ -164,13 +164,13 @@ const runModel = Effect.fn("runModel")(function* runModel(
   };
 });
 
-const loadTask = Effect.fn("loadTask")(function* loadTask(task: (typeof TASKS)[number]) {
+const loadTask = Effect.fn(function* loadTask(task: (typeof TASKS)[number]) {
   const path = yield* dataPath({ task: task.id, extension: "jsonl" });
   const items = yield* readJsonl(ItemSchema, path);
   return { ...task, items };
 });
 
-const loadStats = Effect.fn("loadStats")(function* loadStats(task: (typeof TASKS)[number]) {
+const loadStats = Effect.fn(function* loadStats(task: (typeof TASKS)[number]) {
   const path = yield* dataPath({ task: task.id, extension: "stats.json" });
   const text = yield* readText(path);
   return yield* Schema.decodeEffect(Schema.fromJsonString(LabelStatsSchema))(text);

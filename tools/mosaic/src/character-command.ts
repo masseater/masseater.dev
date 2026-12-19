@@ -11,7 +11,7 @@ const PERSIST = "tools/mosaic/.persist";
 /** @hime5 mosaic.character-command.mosaic */
 const MOSAIC = "target/release/mosaic";
 
-const inRepository = Effect.fn("inRepository")(function* inRepository(file: string) {
+const inRepository = Effect.fn(function* inRepository(file: string) {
   const path = yield* Path.Path;
   return path.resolve(import.meta.dirname, "..", "..", "..", file);
 });
@@ -44,7 +44,7 @@ const STEPS = ["pool", "solve", "site"];
 /** @hime5 mosaic.character-command.first-job */
 const FIRST_JOB = 0;
 
-const copied = Effect.fn("copied")(function* copied(from: string, to: string) {
+const copied = Effect.fn(function* copied(from: string, to: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   yield* Effect.forEach(
@@ -63,7 +63,7 @@ const copied = Effect.fn("copied")(function* copied(from: string, to: string) {
   );
 });
 
-const directoriesOf = Effect.fn("directoriesOf")(function* directoriesOf(slug: string) {
+const directoriesOf = Effect.fn(function* directoriesOf(slug: string) {
   const path = yield* Path.Path;
   const cache = yield* inRepository(CACHE);
   const persist = yield* inRepository(PERSIST);
@@ -77,7 +77,7 @@ const OUTCOME = {
   timedOut: "timedOut",
 } as const;
 
-const fetchSongs = Effect.fn("fetchSongs")(function* fetchSongs(mosaic: string, slug: string) {
+const fetchSongs = Effect.fn(function* fetchSongs(mosaic: string, slug: string) {
   const fetched = yield* succeeds({ command: mosaic, args: ["songs", slug] }).pipe(
     Effect.timeoutOption(Duration.minutes(SONGS_MINUTES)),
   );
@@ -93,7 +93,7 @@ const fetchSongs = Effect.fn("fetchSongs")(function* fetchSongs(mosaic: string, 
   return outcome;
 });
 
-const build = Effect.fn("build")(function* build(slug: string) {
+const build = Effect.fn(function* build(slug: string) {
   const mosaic = yield* inRepository(MOSAIC);
   const jobIndex = yield* Config.Int("JOB_INDEX").pipe(Config.withDefault(FIRST_JOB));
   yield* Effect.sleep(Duration.seconds((jobIndex % STAGGER_SLOTS) * STAGGER_SECONDS));
@@ -108,7 +108,7 @@ const build = Effect.fn("build")(function* build(slug: string) {
   return OUTCOME.built;
 });
 
-const buildWithinBudget = Effect.fn("buildWithinBudget")(function* buildWithinBudget(slug: string) {
+const buildWithinBudget = Effect.fn(function* buildWithinBudget(slug: string) {
   const outcome = yield* build(slug).pipe(Effect.timeoutOption(Duration.minutes(BUILD_MINUTES)));
   if (Option.isNone(outcome)) {
     yield* warn(

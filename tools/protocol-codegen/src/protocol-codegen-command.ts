@@ -17,14 +17,14 @@ class StaleProtocol extends taggedError<StaleProtocol, { readonly brand: unique 
 /** @hime5 protocol-codegen.protocol-codegen-command.output */
 type Output = Readonly<{ path: string; source: string }>;
 
-const write = Effect.fn("write")(function* write({ path: output, source }: Output) {
+const write = Effect.fn(function* write({ path: output, source }: Output) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   yield* fileSystem.makeDirectory(path.dirname(output), { recursive: true });
   yield* fileSystem.writeFileString(output, source);
 });
 
-const verify = Effect.fn("verify")(function* verify({ path: output, source }: Output) {
+const verify = Effect.fn(function* verify({ path: output, source }: Output) {
   const fileSystem = yield* FileSystem.FileSystem;
   yield* Effect.filterOrFail(
     fileSystem.readFileString(output),

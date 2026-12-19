@@ -35,7 +35,7 @@ const surfaceOf = (): Effect.Effect<Surface, ViewerError> =>
     }),
   );
 
-const run = Effect.fn("startViewer")(function* run(search: string) {
+const run = Effect.fn(function* run(search: string) {
   const query = Query.parse(search);
   const avatar = yield* loadAvatar({ assets: query.assets, name: query.model });
   const { canvas, renderer } = yield* surfaceOf();

@@ -91,7 +91,7 @@ const onAppendFailure =
   (failure: WriteFailure): Effect.Effect<Stored, never, Database | ConversationObjects> =>
     discardLoser(placed).pipe(Effect.andThen(afterAppendFailure(placed.key)(failure)));
 
-const commit = Effect.fn("conversation.commit")(function* commit(placed: Placed) {
+const commit = Effect.fn(function* commit(placed: Placed) {
   const at = yield* nowIso;
   const { params } = placed;
   return yield* appendChunk({
@@ -111,7 +111,7 @@ const commit = Effect.fn("conversation.commit")(function* commit(placed: Placed)
   );
 });
 
-const place = Effect.fn("conversation.place")(function* place(upload: Upload) {
+const place = Effect.fn(function* place(upload: Upload) {
   const key = fileKeyOf(upload.params);
   const committed = yield* committedEnd(key);
   if (upload.params.start !== committed) {
@@ -159,10 +159,7 @@ const record =
     );
   };
 
-const accept = Effect.fn("conversation.accept")(function* accept(
-  upload: Upload,
-  principal: Principal,
-) {
+const accept = Effect.fn(function* accept(upload: Upload, principal: Principal) {
   const startedAt = yield* Clock.currentTimeMillis;
   const placement: Stored = yield* place(upload).pipe(
     Effect.tapError((failure) => Effect.logError("conversation.store_failed", failure)),
@@ -189,10 +186,7 @@ const decodeChunkQuery = (request: Request): Option.Option<ChunkParams> =>
     Option.filter((params) => params.end > params.start),
   );
 
-export const upload = Effect.fn("conversation.upload")(function* upload(
-  request: Request,
-  principal: Principal,
-) {
+export const upload = Effect.fn(function* upload(request: Request, principal: Principal) {
   const params = decodeChunkQuery(request);
   if (Option.isNone(params)) {
     return withStatus(BAD_REQUEST)({

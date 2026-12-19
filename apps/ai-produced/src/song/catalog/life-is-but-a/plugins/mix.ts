@@ -22,7 +22,7 @@ const reached =
       breathe,
     );
 
-const mixed = Effect.fn("life.mix")(function* mixed(request: MixRequest) {
+const mixed = Effect.fn(function* mixed(request: MixRequest) {
   const reach = reached(request);
   const session = lifeOf(request);
   const pass = { session, main: session.life.studio.bus({}) };

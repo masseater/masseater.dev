@@ -28,9 +28,7 @@ const named = (parts: readonly Part[], name: string): Option.Option<readonly Uin
     Option.map((part) => part.chunks),
   );
 
-export const storeEntry = Effect.fn("serveEntries.storeEntry")(function* storeEntry(
-  upload: Upload,
-) {
+export const storeEntry = Effect.fn(function* storeEntry(upload: Upload) {
   const parts = yield* partsOf(upload.contentType, upload.body);
   const metadata = yield* Option.match(named(parts, METADATA), {
     onNone: () => Effect.fail(Malformed.make({ reason: "metadata part missing" })),

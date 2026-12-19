@@ -40,7 +40,7 @@ const built = (): McpServer =>
     ),
   );
 
-const namesOf = Effect.fn("fixture.names")(function* namesOf(server: McpServer) {
+const namesOf = Effect.fn(function* namesOf(server: McpServer) {
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
   const client = new Client({ name: "fixture-client", version: "0.0.0" });
   yield* Effect.promise(() => server.connect(serverSide));

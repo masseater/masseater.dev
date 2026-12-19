@@ -44,7 +44,7 @@ class Broker extends Context.Service<Broker, TokenBroker>()(
   "twilog-mcp/search-posts/search-tools/Broker",
 ) {}
 
-const brokerToken = Effect.fn("brokerToken")(function* brokerToken(account: TwilogAccount) {
+const brokerToken = Effect.fn(function* brokerToken(account: TwilogAccount) {
   const broker = yield* Broker;
   return yield* Effect.tryPromise({
     try: (): Promise<SiteToken> => broker.token(twilogTarget(account)),

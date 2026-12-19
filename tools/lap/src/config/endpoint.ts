@@ -6,3 +6,6 @@ export const PORT = 4319;
 
 /** @hime5 lap.endpoint.endpoint */
 export const ENDPOINT = `http://${HOST}:${String(PORT)}`;
+
+/** @hime5 lap.endpoint.profiles-endpoint */
+export const PROFILES_ENDPOINT = `${ENDPOINT}/v1development/profiles`;

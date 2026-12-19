@@ -63,7 +63,7 @@ const MCP_CLIENT_CALLBACKS = [
 const portalCallback = (accountId: string, serverId: string): string =>
   `https://dash.cloudflare.com/${accountId}/one/access-controls/ai-controls/mcp-server/oauth-callback/${serverId}`;
 
-const ownerApplication = Effect.fn("ownerApplication")(function* ownerApplication({
+const ownerApplication = Effect.fn(function* ownerApplication({
   id,
   name,
   host,
@@ -102,15 +102,13 @@ const ownerApplication = Effect.fn("ownerApplication")(function* ownerApplicatio
   });
 });
 
-const accessBindings = Effect.fn("accessBindings")(function* accessBindings(
-  application: Access.Application,
-) {
+const accessBindings = Effect.fn(function* accessBindings(application: Access.Application) {
   const holder = yield* ownerStack;
   const team = yield* Access.Organization.ref("ZeroTrust", holder);
   return { ACCESS_TEAM_DOMAIN: team.authDomain, ACCESS_AUDIENCE: application.aud };
 });
 
-export const ownerAccess = Effect.fn("ownerAccess")(function* ownerAccess({
+export const ownerAccess = Effect.fn(function* ownerAccess({
   id,
   name,
   host,
@@ -131,7 +129,7 @@ export const ownerAccess = Effect.fn("ownerAccess")(function* ownerAccess({
   return yield* accessBindings(application);
 });
 
-export const ownerMcpAccess = Effect.fn("ownerMcpAccess")(function* ownerMcpAccess({
+export const ownerMcpAccess = Effect.fn(function* ownerMcpAccess({
   id,
   name,
   host,

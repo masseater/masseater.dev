@@ -65,10 +65,7 @@ const datedOf = (item: unknown): Option.Option<FlowEvent> =>
     ),
   );
 
-const eventsOf = Effect.fn("pullRequestFlow.events")(function* eventsOf(
-  repository: Repository,
-  number: number,
-) {
+const eventsOf = Effect.fn(function* eventsOf(repository: Repository, number: number) {
   const items = yield* Stream.runCollect(
     listEventsForTimeline.items({ ...repository, issue_number: number, per_page: PAGE_SIZE }),
   );
@@ -79,10 +76,7 @@ const eventsOf = Effect.fn("pullRequestFlow.events")(function* eventsOf(
   );
 });
 
-const checksOf = Effect.fn("pullRequestFlow.checks")(function* checksOf(
-  repository: Repository,
-  sha: string,
-) {
+const checksOf = Effect.fn(function* checksOf(repository: Repository, sha: string) {
   const found = yield* listForRef({ ...repository, ref: sha, per_page: PAGE_SIZE });
   return pipe(
     found.check_runs,
@@ -110,7 +104,7 @@ const shasOf = (events: readonly FlowEvent[]): readonly string[] =>
     Arr.map((event) => event.sha),
   );
 
-const historyOf = Effect.fn("pullRequestFlow.history")(function* historyOf(
+const historyOf = Effect.fn(function* historyOf(
   repository: Repository,
   pull: Readonly<{ number: number; created_at: string }>,
 ) {
@@ -127,10 +121,7 @@ const historyOf = Effect.fn("pullRequestFlow.history")(function* historyOf(
   } satisfies PullRequestHistory;
 });
 
-const historiesSince = Effect.fn("pullRequestFlow.histories")(function* historiesSince(
-  repository: Repository,
-  since: number,
-) {
+const historiesSince = Effect.fn(function* historiesSince(repository: Repository, since: number) {
   const pulls = yield* mergedPulls(repository, since);
   return yield* Effect.forEach(pulls, (pull) => historyOf(repository, pull), { concurrency: 4 });
 });

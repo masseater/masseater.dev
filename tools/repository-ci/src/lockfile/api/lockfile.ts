@@ -28,7 +28,7 @@ export const lockfileIn = (directory: string): Effect.Effect<LockfileObject, Loc
   );
 
 /** @internal */
-export const lockfileAt = Effect.fn("lockfileAt")(function* lockfileAt(revision: string) {
+export const lockfileAt = Effect.fn(function* lockfileAt(revision: string) {
   const text = yield* outputOf({ command: "git", args: ["show", `${revision}:${FILE}`] });
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;

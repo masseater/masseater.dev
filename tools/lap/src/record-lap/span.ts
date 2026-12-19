@@ -102,7 +102,7 @@ const documentOf = (span: unknown): unknown => ({
 const encode = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 /** @internal */
-export const lapLine = Effect.fn("lap.line")(function* lapLine(lap: Lap) {
+export const lapLine = Effect.fn(function* lapLine(lap: Lap) {
   const traceId = yield* randomHex(TRACE_ID_LENGTH);
   const spanId = yield* randomHex(SPAN_ID_LENGTH);
   const text = yield* encode(documentOf(spanOf(lap, { traceId, spanId })));

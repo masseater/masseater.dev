@@ -24,7 +24,7 @@ const SearchSchema = Schema.Struct({
   objects: Schema.Array(Schema.Struct({ package: PackageSchema })),
 });
 
-const searchedNames = Effect.fn("monkey.cli.search")(function* searchedNames() {
+const searchedNames = Effect.fn(function* searchedNames() {
   const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
   const request = pipe(
     HttpClientRequest.get(`${REGISTRY}/-/v1/search`),
@@ -38,7 +38,7 @@ const searchedNames = Effect.fn("monkey.cli.search")(function* searchedNames() {
   );
 });
 
-const latestOf = Effect.fn("monkey.cli.latest")(function* latestOf(name: string) {
+const latestOf = Effect.fn(function* latestOf(name: string) {
   const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
   const response = yield* client.execute(
     HttpClientRequest.get(`${REGISTRY}/${encodeURIComponent(name)}/latest`),
@@ -47,7 +47,7 @@ const latestOf = Effect.fn("monkey.cli.latest")(function* latestOf(name: string)
   return publishedBinOf(manifest);
 });
 
-const publishedBinsOf = Effect.fn("monkey.cli.publishedBins")(function* publishedBinsOf() {
+const publishedBinsOf = Effect.fn(function* publishedBinsOf() {
   const names = yield* searchedNames();
   const manifests = yield* Effect.forEach(names, latestOf, { concurrency: CONCURRENCY });
   return pipe(manifests, Arr.flatMap(Option.toArray)) satisfies readonly PublishedBin[];

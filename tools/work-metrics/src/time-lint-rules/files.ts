@@ -8,9 +8,7 @@ const readSpans = readTelemetry(spansInFile);
 const readMetrics = readTelemetry(metricsInFile);
 
 /** @internal */
-export const lintRuleCosts = Effect.fn("lintRules.files")(function* lintRuleCosts(
-  directories: readonly string[],
-) {
+export const lintRuleCosts = Effect.fn(function* lintRuleCosts(directories: readonly string[]) {
   const path = yield* Path.Path;
   const spans = yield* Effect.forEach(
     directories,

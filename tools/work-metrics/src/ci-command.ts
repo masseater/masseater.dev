@@ -17,7 +17,7 @@ const repositoryFlag = Flag.String("repo");
 /** @hime5 work-metrics.ci-command.workflow-flag */
 const workflowFlag = Flag.String("workflow").pipe(Flag.withDefault(DEFAULT_WORKFLOW));
 
-const runCi = Effect.fn("command.ci")(function* runCi(
+const runCi = Effect.fn(function* runCi(
   input: Readonly<{ repo: string; workflow: string; days: number; out: string; top: number }>,
 ) {
   const path = yield* Path.Path;

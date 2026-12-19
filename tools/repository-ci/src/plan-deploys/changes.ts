@@ -60,7 +60,7 @@ export type Changes = Readonly<{
   extra?: (directory: string) => readonly string[];
 }>;
 
-const dependenciesChanged = Effect.fn("dependenciesChanged")(function* dependenciesChanged(
+const dependenciesChanged = Effect.fn(function* dependenciesChanged(
   sha: string,
   changed: readonly string[],
   directories: readonly string[],
@@ -76,7 +76,7 @@ const dependenciesChanged = Effect.fn("dependenciesChanged")(function* dependenc
 });
 
 /** @internal */
-export const isChanged = Effect.fn("isChanged")(function* isChanged(
+export const isChanged = Effect.fn(function* isChanged(
   { packages, record, workflows, extra = (): readonly string[] => [] }: Changes,
   stack: Readonly<{ name: string; directories: readonly string[] }>,
 ) {

@@ -15,7 +15,7 @@ const network = HttpServerRequest.HttpServerRequest.pipe(
 );
 
 /** @internal */
-export const flooded = Effect.fn("stars.flooded")(function* flooded() {
+export const flooded = Effect.fn(function* flooded() {
   const { STARS_LIMITER } = yield* StarSite;
   const key = yield* network;
   const outcome = yield* Effect.promise(() => STARS_LIMITER.limit({ key }));
@@ -23,7 +23,7 @@ export const flooded = Effect.fn("stars.flooded")(function* flooded() {
 });
 
 /** @internal */
-export const visitorOf = Effect.fn("stars.visitor")(function* visitorOf() {
+export const visitorOf = Effect.fn(function* visitorOf() {
   const { VISITOR_SALT } = yield* StarSite;
   const salted = new TextEncoder().encode(`${VISITOR_SALT}:${yield* network}`);
   const digest = yield* Effect.promise(() => crypto.subtle.digest("SHA-256", salted));

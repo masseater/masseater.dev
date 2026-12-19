@@ -17,9 +17,7 @@ export type Installed = Readonly<{
 }>;
 
 /** @internal */
-export const installPublished = Effect.fn("monkey.cli.install")(function* installPublished(
-  published: PublishedBin,
-) {
+export const installPublished = Effect.fn(function* installPublished(published: PublishedBin) {
   const fs = yield* FileSystem.FileSystem;
   const environment = yield* passedEnv;
   const directory = yield* fs.makeTempDirectoryScoped({ prefix: "monkey-cli-" });

@@ -25,7 +25,7 @@ const REPORT = "zoom.json";
 
 const encodeJson = Schema.encodeUnknownEffect(Schema.fromJsonString(Schema.Unknown));
 
-const writeReport = Effect.fn("holons.zoom.report")(function* writeReport(
+const writeReport = Effect.fn(function* writeReport(
   reportDirectory: string,
   report: Readonly<Record<string, unknown>>,
 ) {

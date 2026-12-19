@@ -71,7 +71,7 @@ const toContent = (part: Part): ChatContentItems => {
   };
 };
 
-const decide = Effect.fn("ocr-decide.openrouter.decide")(function* decide(
+const decide = Effect.fn(function* decide(
   createDecisions: Decisions,
   request: Readonly<{ model: string; state: string; question: Question }>,
 ) {

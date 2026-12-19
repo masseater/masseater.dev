@@ -137,7 +137,7 @@ const post = (routine: Routine): Effect.Effect<FireOutcome, never, HttpClient.Ht
   );
 
 /** @internal */
-export const fireRoutine = Effect.fn("claude_routine.fire")(function* fire(
+export const fireRoutine = Effect.fn(function* fire(
   env: AppStoreEnv,
   project: Option.Option<string>,
 ) {

@@ -60,7 +60,7 @@ const contextNow = Effect.gen(function* contextNow() {
 });
 
 /** @internal */
-export const correct = Effect.fn("kikite.correct")(function* correct() {
+export const correct = Effect.fn(function* correct() {
   const lines = yield* pendingLines;
   const last = Arr.last(lines);
   if (Option.isNone(last)) {

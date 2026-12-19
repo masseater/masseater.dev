@@ -64,21 +64,21 @@ export const withCacheStore =
       Effect.scoped,
     );
 
-export const queried = Effect.fn("cacheStore.queried")(function* queried<Found>(
+export const queried = Effect.fn(function* queried<Found>(
   query: (db: Store["db"]) => Effect.Effect<Found, EffectDrizzleQueryError>,
 ) {
   const { db } = yield* CacheStore;
   return yield* query(db).pipe(Effect.mapError(storeFailed));
 });
 
-export const inBucket = Effect.fn("cacheStore.inBucket")(function* inBucket<Found>(
+export const inBucket = Effect.fn(function* inBucket<Found>(
   call: (bucket: ObjectStore) => Promise<Found>,
 ) {
   const { bucket } = yield* CacheStore;
   return yield* Effect.tryPromise({ try: () => call(bucket), catch: storeFailed });
 });
 
-export const limited = Effect.fn("cacheStore.limited")(function* limited(key: string) {
+export const limited = Effect.fn(function* limited(key: string) {
   const { limiter } = yield* CacheStore;
   const outcome = yield* Effect.promise(() => limiter.limit({ key }));
   return !outcome.success;

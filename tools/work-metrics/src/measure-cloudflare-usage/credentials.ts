@@ -17,7 +17,7 @@ export const cloudflareToken = Config.Redacted("CLOUDFLARE_API_TOKEN").pipe(
   Config.orElse(() => Config.Redacted("CF_PERSONAL_API_TOKEN")),
 );
 
-export const readCloudflareCredentials = Effect.fn("cloudflareUsage.credentials")(
+export const readCloudflareCredentials = Effect.fn(
   function* readCloudflareCredentials(): Effect.fn.Return<
     CloudflareCredentials,
     Config.ConfigError

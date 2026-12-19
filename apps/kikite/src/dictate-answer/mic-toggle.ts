@@ -7,19 +7,19 @@ import { hearingAtom, listeningAtom, recognitionAtom, touch } from "#/interview/
 import type { Recognition } from "#/recognition.ts";
 import { read, write } from "#/registry.ts";
 
-const pause = Effect.fn("kikite.pauseMic")(function* pause(recognition: Recognition) {
+const pause = Effect.fn(function* pause(recognition: Recognition) {
   recognition.mute();
   yield* write(hearingAtom, false);
   yield* write(listeningAtom, { status: "paused" });
 });
 
-const resume = Effect.fn("kikite.resumeMic")(function* resume(recognition: Recognition) {
+const resume = Effect.fn(function* resume(recognition: Recognition) {
   recognition.unmute();
   yield* write(listeningAtom, { status: "listening" });
   yield* touch();
 });
 
-const toggleMic = Effect.fn("kikite.toggleMic")(function* toggleMic() {
+const toggleMic = Effect.fn(function* toggleMic() {
   const recognition = yield* read(recognitionAtom);
   const { status } = yield* read(listeningAtom);
   if (Option.isNone(recognition)) {

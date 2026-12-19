@@ -119,7 +119,7 @@ const rows = (
     })),
   );
 
-const windowOf = Effect.fn("windowOf")(function* windowOf(days: number) {
+const windowOf = Effect.fn(function* windowOf(days: number) {
   const until = yield* DateTime.now;
   return {
     datetime_geq: until.pipe(DateTime.subtract({ days }), DateTime.formatIso),
@@ -148,10 +148,7 @@ const messagesOf = (errors: typeof GraphqlErrors.Type | undefined): string =>
     Arr.join("; "),
   );
 
-const readReport = Effect.fn("readReport")(function* readReport(
-  bindings: AnalyticsBindings,
-  query: Query,
-) {
+const readReport = Effect.fn(function* readReport(bindings: AnalyticsBindings, query: Query) {
   const window = yield* windowOf(query.days);
   const site = [{ requestHost: HOST }, window];
   const page = Option.match(query.path, {

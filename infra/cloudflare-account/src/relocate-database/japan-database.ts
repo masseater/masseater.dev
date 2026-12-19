@@ -13,7 +13,7 @@ export interface JapanDatabaseProps {
 const named = (name: Option.Option<string>, suffix: string): { readonly name?: string } =>
   Option.match(name, { onNone: () => ({}), onSome: (base) => ({ name: `${base}${suffix}` }) });
 
-export const japanDatabase = Effect.fn("japanDatabase")(function* japanDatabase(
+export const japanDatabase = Effect.fn(function* japanDatabase(
   id: string,
   { migrations, name }: JapanDatabaseProps,
 ) {

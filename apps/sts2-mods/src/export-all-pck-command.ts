@@ -55,7 +55,7 @@ const verifiedArchive = Effect.gen(function* verifiedArchive() {
   return archive;
 });
 
-const downloadMegaDot = Effect.fn("downloadMegaDot")(function* downloadMegaDot(directory: string) {
+const downloadMegaDot = Effect.fn(function* downloadMegaDot(directory: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const archive = yield* verifiedArchive;
@@ -69,7 +69,7 @@ const downloadMegaDot = Effect.fn("downloadMegaDot")(function* downloadMegaDot(d
   yield* fs.remove(zip);
 });
 
-const binaryIn = Effect.fn("binaryIn")(function* binaryIn(directory: string) {
+const binaryIn = Effect.fn(function* binaryIn(directory: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const names = yield* fs.readDirectory(directory);
@@ -141,7 +141,7 @@ const dotnetRoot = Effect.gen(function* dotnetRoot() {
   });
 });
 
-const modsWithAssets = Effect.fn("modsWithAssets")(function* modsWithAssets(root: string) {
+const modsWithAssets = Effect.fn(function* modsWithAssets(root: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const mods = path.join(root, "mods");

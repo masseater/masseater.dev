@@ -160,17 +160,18 @@ const extractBillingPeriodStart = (
     ),
   );
 
-const fetchBillingPeriodStart = Effect.fn("cloudflareUsage.billingPeriod")(
-  function* fetchBillingPeriodStart({ account, bearer }: CloudflareCredentials) {
-    const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
-    const request = HttpClientRequest.get(`${API}/${account}/billing/spend-policies`).pipe(
-      HttpClientRequest.bearerToken(bearer),
-    );
-    const response = yield* client.execute(request);
-    const decoded = yield* HttpClientResponse.schemaBodyJson(SpendPoliciesResponse)(response);
-    return extractBillingPeriodStart(decoded.result);
-  },
-);
+const fetchBillingPeriodStart = Effect.fn(function* fetchBillingPeriodStart({
+  account,
+  bearer,
+}: CloudflareCredentials) {
+  const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
+  const request = HttpClientRequest.get(`${API}/${account}/billing/spend-policies`).pipe(
+    HttpClientRequest.bearerToken(bearer),
+  );
+  const response = yield* client.execute(request);
+  const decoded = yield* HttpClientResponse.schemaBodyJson(SpendPoliciesResponse)(response);
+  return extractBillingPeriodStart(decoded.result);
+});
 
 /** @internal */
 export const readBillingPeriodStart = (

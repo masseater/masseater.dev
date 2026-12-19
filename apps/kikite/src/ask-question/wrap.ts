@@ -14,14 +14,14 @@ export const wrapsUp = (entry: Entry): boolean =>
   entry.kind === "question" && Option.contains(entry.strategy, WRAP);
 
 /** @internal */
-export const wrapUp = Effect.fn("kikite.wrapUp")(function* wrapUp() {
+export const wrapUp = Effect.fn(function* wrapUp() {
   yield* summarize();
   yield* upload();
   yield* write(phaseAtom, { status: "report" });
 });
 
 /** @internal */
-export const wrapUpIfAsked = Effect.fn("kikite.wrapUpIfAsked")(function* wrapUpIfAsked() {
+export const wrapUpIfAsked = Effect.fn(function* wrapUpIfAsked() {
   const entries = yield* read(entriesAtom);
   if (pipe(Arr.last(entries), Option.exists(wrapsUp))) {
     yield* wrapUp();

@@ -31,7 +31,7 @@ const decoded = (decoder: OfflineAudioContext, bytes: ArrayBuffer): Effect.Effec
     (buffer) => new Float32Array(buffer.getChannelData(FIRST)),
   );
 
-export const loadSamples = Effect.fn("samples.load")(function* loadSamples<Failure, Requirements>({
+export const loadSamples = Effect.fn(function* loadSamples<Failure, Requirements>({
   urls,
   sampleRate,
   onProgress,

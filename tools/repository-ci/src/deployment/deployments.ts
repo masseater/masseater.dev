@@ -11,7 +11,7 @@ const Deployments = Schema.Array(Schema.Struct({ sha: Schema.String }));
 const Created = Schema.Struct({ id: Schema.Int });
 
 /** @internal */
-export const lastRecorded = Effect.fn("lastRecorded")(
+export const lastRecorded = Effect.fn(
   function* lastRecorded({ environment, task }: DeploymentRecord) {
     const deployments = yield* getJson(Deployments)(
       `deployments?environment=${encodeURIComponent(environment)}&task=${encodeURIComponent(task)}&per_page=1`,
@@ -26,10 +26,7 @@ export const lastRecorded = Effect.fn("lastRecorded")(
 );
 
 /** @internal */
-export const record = Effect.fn("record")(function* record({
-  environment,
-  task,
-}: DeploymentRecord) {
+export const record = Effect.fn(function* record({ environment, task }: DeploymentRecord) {
   const sha = yield* Config.String("GITHUB_SHA");
   const url = yield* Config.String("RUN_URL");
   const { id } = yield* postJson(Created)({

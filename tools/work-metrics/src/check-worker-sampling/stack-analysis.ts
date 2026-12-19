@@ -291,7 +291,7 @@ const collectStackAnalysis = (program: ProgramNode): StackAnalysis => {
   };
 };
 
-export const analyzeStackFile = Effect.fn("samplingGuard.analyzeStack")(function* analyzeStackFile(
+export const analyzeStackFile = Effect.fn(function* analyzeStackFile(
   filePath: string,
   source: string,
 ) {

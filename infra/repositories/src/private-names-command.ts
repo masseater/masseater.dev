@@ -34,9 +34,7 @@ const patternsOf = (name: string): readonly string[] => {
   );
 };
 
-const hitsIn = Effect.fn("hitsIn")(function* hitsIn(
-  search: Readonly<{ checkout: string; regex: string }>,
-) {
+const hitsIn = Effect.fn(function* hitsIn(search: Readonly<{ checkout: string; regex: string }>) {
   const { output, code } = yield* finished({
     command: "git",
     args: ["-C", search.checkout, "grep", "-n", "-I", "-i", "-E", search.regex],

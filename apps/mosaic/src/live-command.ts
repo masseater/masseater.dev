@@ -15,7 +15,7 @@ const RETRIES = 3;
 /** @hime5 mosaic.live-command.published */
 const PUBLISHED = "../public";
 
-const fetched = Effect.fn("fetched")(function* fetched(file: string) {
+const fetched = Effect.fn(function* fetched(file: string) {
   const client = yield* HttpClient.HttpClient;
   const response = yield* client.get(`${ORIGIN}/${file}`);
   const ok = yield* HttpClientResponse.filterStatusOk(response);
@@ -28,7 +28,7 @@ const retried = (
 ): Effect.Effect<string, Effect.Error<ReturnType<typeof fetched>>, HttpClient.HttpClient> =>
   fetched(file).pipe(Effect.retry(Schedule.recurs(RETRIES)));
 
-const published = Effect.fn("published")(function* published(file: string, text: string) {
+const published = Effect.fn(function* published(file: string, text: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const root = path.resolve(import.meta.dirname, PUBLISHED);
@@ -37,7 +37,7 @@ const published = Effect.fn("published")(function* published(file: string, text:
   yield* fs.writeFileString(target, text);
 });
 
-const prerendered = Effect.fn("prerendered")(function* prerendered(slug: string) {
+const prerendered = Effect.fn(function* prerendered(slug: string) {
   const manifest = yield* retried(manifestPath(slug)).pipe(Effect.option);
   yield* Option.match(manifest, {
     onNone: () => warn(`${slug} has no published manifest, so its pages have no card image`),

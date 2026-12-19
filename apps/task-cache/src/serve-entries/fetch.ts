@@ -31,7 +31,7 @@ const withinBudget =
     );
   };
 
-const readable = Effect.fn("serveEntries.readable")(function* readable(found: readonly Entry[]) {
+const readable = Effect.fn(function* readable(found: readonly Entry[]) {
   const inline = pipe(found, Arr.filter(isInline));
   const stored = found.length - inline.length;
   if (stored === NOTHING) {
@@ -51,10 +51,7 @@ const candidateOf = (
     Effect.map(Option.map((value): Candidate => ({ value, blobId: blobIdOf(entry) }))),
   );
 
-export const fetchEntries = Effect.fn("serveEntries.fetchEntries")(function* fetchEntries(
-  namespace: string,
-  body: Uint8Array,
-) {
+export const fetchEntries = Effect.fn(function* fetchEntries(namespace: string, body: Uint8Array) {
   const lookup = yield* decodeLookup(body);
   const key = yield* digestOf(lookup.key);
   const found = yield* newest(namespace, key);

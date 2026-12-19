@@ -222,7 +222,7 @@ const recordDecoded = (
   });
 };
 
-const driveLapLine = Effect.fn("lap.span.test.drive")(function* driveLapLine(
+const driveLapLine = Effect.fn(function* driveLapLine(
   plan: LapPlan,
   observe: (checkpoint: string, value: unknown) => void,
 ) {

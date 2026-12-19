@@ -16,7 +16,7 @@ import {
 } from "#/interview/index.ts";
 import { modify, read, write } from "#/registry.ts";
 
-const freshSpeech = Effect.fn("kikite.freshSpeech")(function* freshSpeech() {
+const freshSpeech = Effect.fn(function* freshSpeech() {
   const heard = yield* read(heardAtom);
   const entries = yield* read(entriesAtom);
   const now = yield* Clock.currentTimeMillis;
@@ -36,9 +36,7 @@ const tracked = (
     ),
   );
 
-const remembered = Effect.fn("kikite.rememberTheme")(function* remembered(
-  summary: InterviewSummary,
-) {
+const remembered = Effect.fn(function* remembered(summary: InterviewSummary) {
   if (summary.theme !== "") {
     yield* rememberTheme(summary.theme);
     yield* write(previousThemeAtom, Option.some(summary.theme));
@@ -46,7 +44,7 @@ const remembered = Effect.fn("kikite.rememberTheme")(function* remembered(
 });
 
 /** @internal */
-export const summarize = Effect.fn("kikite.summarize")(function* summarize() {
+export const summarize = Effect.fn(function* summarize() {
   const fresh = yield* freshSpeech();
   const last = Arr.last(fresh);
   if (Option.isNone(last)) {

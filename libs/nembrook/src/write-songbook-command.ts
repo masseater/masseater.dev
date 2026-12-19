@@ -12,7 +12,7 @@ const decodeSong = Schema.decodeEffect(Schema.fromJsonString(SongDataSchema));
 
 const encodeSongbook = Schema.encodeEffect(Schema.fromJsonString(SongbookSchema));
 
-const readSong = Effect.fn("songbook.read")(function* readSong(file: string) {
+const readSong = Effect.fn(function* readSong(file: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   const text = yield* fileSystem.readFileString(file);
   return yield* decodeSong(text);

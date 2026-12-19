@@ -45,7 +45,7 @@ export const upsertAccount = (account: Account): Effect.Effect<Account, StorageF
       }),
   ).pipe(Effect.as(account));
 
-export const recordBalance = Effect.fn("recordBalance")(function* recordBalance(balance: Balance) {
+export const recordBalance = Effect.fn(function* recordBalance(balance: Balance) {
   yield* accountNamed(balance.accountId);
   yield* query((db) =>
     db
@@ -85,7 +85,7 @@ const movementOf = (
     Num.sumAll,
   );
 
-export const positions = Effect.fn("positions")(function* positions(asOf: string) {
+export const positions = Effect.fn(function* positions(asOf: string) {
   const [accountRows, balanceRows, dailyRows] = yield* Effect.all(
     [
       query((db) => db.select().from(accounts).orderBy(asc(accounts.id))),

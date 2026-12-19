@@ -51,7 +51,7 @@ const failed = failedAt("claude-requests");
 
 const queryFailed = ({ message }: EffectDrizzleQueryError): UpstreamFailed => failed(message);
 
-export const query = Effect.fn("query")(function* query<Row>(
+export const query = Effect.fn(function* query<Row>(
   run: (db: D1Drizzle["db"]) => Effect.Effect<Row, EffectDrizzleQueryError>,
 ) {
   const { db } = yield* RequestsDb;
@@ -73,7 +73,7 @@ const rowOf = (request: NewRequest, createdAt: number): typeof claudeRequests.$i
   slot: Option.getOrNull(request.slot),
 });
 
-export const enqueue = Effect.fn("enqueue")(function* enqueue(request: NewRequest) {
+export const enqueue = Effect.fn(function* enqueue(request: NewRequest) {
   const createdAt = yield* Clock.currentTimeMillis;
   const rows = yield* query((db) =>
     db
@@ -120,9 +120,7 @@ const insertSlots =
       return Arr.headNonEmpty(results).length;
     });
 
-export const enqueueSlots = Effect.fn("enqueueSlots")(function* enqueueSlots(
-  requests: readonly NewRequest[],
-) {
+export const enqueueSlots = Effect.fn(function* enqueueSlots(requests: readonly NewRequest[]) {
   const createdAt = yield* Clock.currentTimeMillis;
   const rows = pipe(
     requests,
@@ -150,7 +148,7 @@ export const take = (
     Effect.map(Arr.sortWith((request: ClaudeRequest) => request.id, Order.Number)),
   );
 
-export const answer = Effect.fn("answer")(function* answer({ id, reply, threadUrl }: Reply) {
+export const answer = Effect.fn(function* answer({ id, reply, threadUrl }: Reply) {
   const repliedAt = yield* Clock.currentTimeMillis;
   const rows = yield* query((db) =>
     db
@@ -203,9 +201,7 @@ export const isDue = ({
     Effect.map(Arr.isReadonlyArrayNonEmpty),
   );
 
-export const markWoken = Effect.fn("markWoken")(function* markWoken(
-  project: Option.Option<string>,
-) {
+export const markWoken = Effect.fn(function* markWoken(project: Option.Option<string>) {
   const wokenAt = yield* Clock.currentTimeMillis;
   yield* query((db) =>
     db

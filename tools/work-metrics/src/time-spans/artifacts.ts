@@ -29,7 +29,7 @@ const API = "https://api.github.com";
 
 const startOf = (since: number): string => DateTime.formatIso(DateTime.makeUnsafe(since));
 
-const runsSince = Effect.fn("timeSpans.runs")(function* runsSince(
+const runsSince = Effect.fn(function* runsSince(
   repository: Repository,
   workflow: string,
   since: number,
@@ -44,10 +44,7 @@ const runsSince = Effect.fn("timeSpans.runs")(function* runsSince(
     .pipe(Stream.runCollect);
 });
 
-const artifactsOf = Effect.fn("timeSpans.artifacts")(function* artifactsOf(
-  repository: Repository,
-  runId: number,
-) {
+const artifactsOf = Effect.fn(function* artifactsOf(repository: Repository, runId: number) {
   const listed = yield* listWorkflowRunArtifacts
     .items({ ...repository, run_id: runId, per_page: PAGE_SIZE })
     .pipe(Stream.runCollect);
@@ -57,7 +54,7 @@ const artifactsOf = Effect.fn("timeSpans.artifacts")(function* artifactsOf(
   );
 });
 
-const zipOf = Effect.fn("timeSpans.zip")(function* zipOf(repository: Repository, id: number) {
+const zipOf = Effect.fn(function* zipOf(repository: Repository, id: number) {
   const bearer = yield* githubToken;
   const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
   const request = HttpClientRequest.get(
@@ -97,7 +94,7 @@ const entryOf = (bytes: Uint8Array, name: string): Effect.Effect<Uint8Array, Art
     ),
   );
 
-const saveArtifact = Effect.fn("timeSpans.save")(function* saveArtifact(
+const saveArtifact = Effect.fn(function* saveArtifact(
   input: Readonly<{ repository: Repository; into: string; runId: number; artifactId: number }>,
 ) {
   const fileSystem = yield* FileSystem.FileSystem;
@@ -110,7 +107,7 @@ const saveArtifact = Effect.fn("timeSpans.save")(function* saveArtifact(
   return directory;
 });
 
-const saveRun = Effect.fn("timeSpans.saveRun")(function* saveRun(
+const saveRun = Effect.fn(function* saveRun(
   input: Readonly<{ repository: Repository; into: string; runId: number }>,
 ) {
   const artifacts = yield* artifactsOf(input.repository, input.runId);
@@ -122,7 +119,7 @@ const saveRun = Effect.fn("timeSpans.saveRun")(function* saveRun(
 });
 
 /** @internal */
-export const downloadCiTraces = Effect.fn("timeSpans.download")(function* downloadCiTraces(
+export const downloadCiTraces = Effect.fn(function* downloadCiTraces(
   input: Readonly<{ repository: Repository; workflow: string; since: number; into: string }>,
 ) {
   const runs = yield* runsSince(input.repository, input.workflow, input.since);

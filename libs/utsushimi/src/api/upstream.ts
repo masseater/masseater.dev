@@ -33,7 +33,7 @@ const FACE_LANDMARKER_FILE = "face_landmarker.task";
 /** @hime5 utsushimi.upstream.download-retries */
 const DOWNLOAD_RETRIES = 4;
 
-const download = Effect.fn("download")(function* download(url: string, destination: string) {
+const download = Effect.fn(function* download(url: string, destination: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const exists = yield* fs.exists(destination);
@@ -54,7 +54,7 @@ const download = Effect.fn("download")(function* download(url: string, destinati
   }
 });
 
-const modelParts = Effect.fn("modelParts")(function* modelParts(directory: string, name: string) {
+const modelParts = Effect.fn(function* modelParts(directory: string, name: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   yield* download(
@@ -69,7 +69,7 @@ const modelParts = Effect.fn("modelParts")(function* modelParts(directory: strin
   );
 });
 
-const fetchUpstream = Effect.fn("fetchUpstream")(function* fetchUpstream(directory: string) {
+const fetchUpstream = Effect.fn(function* fetchUpstream(directory: string) {
   const path = yield* Path.Path;
   const parts = yield* Effect.forEach(MODEL_NAMES, (name) => modelParts(directory, name), {
     concurrency: MODEL_CONCURRENCY,

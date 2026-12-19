@@ -29,10 +29,7 @@ const codeOf = (mapped: Mapped): string =>
   );
 
 /** @stability experimental */
-export const runPlayground = Effect.fn("runPlayground")(function* runPlayground({
-  panes,
-  report,
-}: Session) {
+export const runPlayground = Effect.fn(function* runPlayground({ panes, report }: Session) {
   const code = codeOf(mapRpp(source));
   const worker = yield* checkerThread(code);
   const song = yield* songOf(source).pipe(Effect.flatMap((json) => Ref.make(json)));

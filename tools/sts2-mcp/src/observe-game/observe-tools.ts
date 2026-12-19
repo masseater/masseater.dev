@@ -7,7 +7,7 @@ import { INSTANCE_SCHEMA, SHOT_SCHEMA, STATE_OUTPUT, instanceOf } from "#/reques
 import type { InstanceRequest, ShotRequest } from "#/request/index.ts";
 import { json, png } from "#/tool-result.ts";
 
-const readState = Effect.fn("tools.readState")(
+const readState = Effect.fn(
   function* readState({ instance }: InstanceRequest) {
     const target = instanceOf(instance);
     yield* tunnelTo(target);
@@ -17,13 +17,13 @@ const readState = Effect.fn("tools.readState")(
   Effect.catchTag("Sts2Failed", recovered),
 );
 
-const ofInstance = Effect.fn("tools.ofInstance")(function* ofInstance(instance: number) {
+const ofInstance = Effect.fn(function* ofInstance(instance: number) {
   yield* tunnelTo(instance);
   const bytes = yield* screenshot(instance);
   return png(bytes);
 });
 
-const ofDesktop = Effect.fn("tools.ofDesktop")(function* ofDesktop() {
+const ofDesktop = Effect.fn(function* ofDesktop() {
   const vm = yield* Vm;
   const bytes = yield* vm.desktopScreenshot;
   return png(bytes);

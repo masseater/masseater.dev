@@ -162,7 +162,7 @@ const allAttempts = (schema: unknown): readonly Attempt[] => {
   ];
 };
 
-export const attemptsOf = Effect.fn("monkey.mcp.attempts")(function* attemptsOf(
+export const attemptsOf = Effect.fn(function* attemptsOf(
   input: Readonly<{ schema: unknown; seed: number }>,
 ) {
   const shuffled = yield* Random.shuffle(allAttempts(input.schema)).pipe(

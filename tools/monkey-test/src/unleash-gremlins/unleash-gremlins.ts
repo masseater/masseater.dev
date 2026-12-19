@@ -10,7 +10,7 @@ import { unleashOrigin } from "#/unleash-gremlins/unleash-origin.ts";
 /** @hime5 monkey-test.unleash-gremlins.concurrency */
 const CONCURRENCY = 3;
 
-const unleashAll = Effect.fn("monkey.gremlins")(function* unleashAll(targets: readonly Target[]) {
+const unleashAll = Effect.fn(function* unleashAll(targets: readonly Target[]) {
   const browser = yield* launchBrowser;
   const found = yield* Effect.forEach(targets, (target) => unleashOrigin({ browser, target }), {
     concurrency: CONCURRENCY,

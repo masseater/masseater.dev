@@ -34,7 +34,7 @@ const entryOf = (model: ModelValue): CatalogEntry => ({
   retiresOn: retiresOn(model),
 });
 
-const search = Effect.fn("workersAi.search")(function* search(model: string) {
+const search = Effect.fn(function* search(model: string) {
   const account = yield* Config.String("CLOUDFLARE_ACCOUNT_ID");
   const token = yield* Config.Redacted("CLOUDFLARE_API_TOKEN");
   const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);

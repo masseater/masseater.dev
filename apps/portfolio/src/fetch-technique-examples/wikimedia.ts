@@ -131,7 +131,7 @@ const listOf = <Item>(items: readonly Item[] | undefined): readonly Item[] => it
 
 export const underscored = Str.replaceAll(" ", "_");
 
-const query = Effect.fn("wikimedia.query")(function* query<Codec extends Schema.Constraint>(
+const query = Effect.fn(function* query<Codec extends Schema.Constraint>(
   codec: Codec,
   host: string,
   params: Readonly<Record<string, string>>,
@@ -222,10 +222,7 @@ const imagesOfPage = ({
 };
 
 /** @internal */
-export const pageImages = Effect.fn("pageImages")(function* pageImages(
-  lang: string,
-  titles: readonly string[],
-) {
+export const pageImages = Effect.fn(function* pageImages(lang: string, titles: readonly string[]) {
   const pages = yield* Effect.forEach(
     Arr.chunksOf(titles, BATCH),
     (batch) =>
@@ -310,7 +307,7 @@ const infosOfPage =
   };
 
 /** @internal */
-export const commonsInfos = Effect.fn("commonsInfos")(function* commonsInfos<Value>(
+export const commonsInfos = Effect.fn(function* commonsInfos<Value>(
   files: readonly string[],
   params: Readonly<Record<string, string>>,
   read: (info: ImageInfoValue) => Option.Option<Value>,

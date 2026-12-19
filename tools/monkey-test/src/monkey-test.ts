@@ -55,7 +55,7 @@ const hordeSeed = (given: Option.Option<number>): Effect.Effect<number> =>
     onNone: () => Clock.currentTimeMillis.pipe(Effect.map((now) => seedOfDay(now))),
   });
 
-const probeSites = Effect.fn("monkey.sites")(function* probeSites(options: Options, seed: number) {
+const probeSites = Effect.fn(function* probeSites(options: Options, seed: number) {
   const publicHosts = yield* findPublicHosts(options.hosts);
   const tokens = yield* readAccessTokens();
   const apps = yield* findDesktopApps();
@@ -68,7 +68,7 @@ const probeSites = Effect.fn("monkey.sites")(function* probeSites(options: Optio
   return [...pages, ...tools];
 });
 
-const report = Effect.fn("monkey.report")(function* report(
+const report = Effect.fn(function* report(
   input: Readonly<{ seed: number; findings: readonly Finding[] }>,
 ) {
   yield* Effect.forEach(input.findings, (found) => Console.log(`monkey.finding ${lineOf(found)}`), {
@@ -79,7 +79,7 @@ const report = Effect.fn("monkey.report")(function* report(
   );
 });
 
-const throughPortal = Effect.fn("monkey.portal")(function* throughPortal(
+const throughPortal = Effect.fn(function* throughPortal(
   input: Readonly<{ toolsFile: string; portal: Portal; seed: number }>,
 ) {
   const relay = { toolsFile: input.toolsFile, servers: input.portal.servers, seed: input.seed };
@@ -98,7 +98,7 @@ const throughPortal = Effect.fn("monkey.portal")(function* throughPortal(
   });
 });
 
-const everything = Effect.fn("monkey.all")(function* everything(options: Options, seed: number) {
+const everything = Effect.fn(function* everything(options: Options, seed: number) {
   const published = yield* listPublishedBins();
   const cli = yield* probePublishedCli(published);
   const docs = yield* probeDocGenerator({ published, seed });
@@ -108,7 +108,7 @@ const everything = Effect.fn("monkey.all")(function* everything(options: Options
   return yield* judge(findings);
 });
 
-const monkey = Effect.fn("monkey.run")(function* monkey(options: Options) {
+const monkey = Effect.fn(function* monkey(options: Options) {
   const seed = yield* hordeSeed(options.seed);
   return yield* Option.match(options.portal.tools, {
     onNone: () => everything(options, seed),

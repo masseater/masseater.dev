@@ -178,7 +178,7 @@ const perform = ({
 /** @hime5 holons.browser.probes */
 const PROBES = [startRecording, recordInputs, recordFrames, recordEntries, recordCommits];
 
-const loadPage = Effect.fn("holons.zoom.load")(function* loadPage({
+const loadPage = Effect.fn(function* loadPage({
   browser,
   url,
 }: Readonly<{ browser: Browser; url: string }>) {
@@ -199,7 +199,7 @@ const loadPage = Effect.fn("holons.zoom.load")(function* loadPage({
   return { page, fullWidth, since: loaded.now };
 });
 
-export const measureSequence = Effect.fn("holons.zoom.sequence")(function* measureSequence({
+export const measureSequence = Effect.fn(function* measureSequence({
   browser,
   url,
   sequence,

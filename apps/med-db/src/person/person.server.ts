@@ -73,6 +73,6 @@ const personIn =
       })),
     );
 
-export const getPerson = Effect.fn("catalog.person")(function* getPerson(id: number) {
+export const getPerson = Effect.fn(function* getPerson(id: number) {
   return yield* fromCatalog(personIn(id));
 });

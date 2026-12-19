@@ -27,9 +27,7 @@ export const ApiOrigin = Context.Reference<string>("kikite/api/interviewer/ApiOr
 });
 
 /** @internal */
-export const send = Effect.fn("kikite.send")(function* send(
-  request: HttpClientRequest.HttpClientRequest,
-) {
+export const send = Effect.fn(function* send(request: HttpClientRequest.HttpClientRequest) {
   const origin = yield* ApiOrigin;
   const client = (yield* HttpClient.HttpClient).pipe(
     HttpClient.mapRequest(HttpClientRequest.prependUrl(origin)),

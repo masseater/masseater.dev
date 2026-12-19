@@ -167,9 +167,7 @@ const renderRegulation = (regulation: typeof RegulationSchema.Type): string =>
     Arr.join("\n"),
   );
 
-const generateRegulation = Effect.fn("generateRegulation")(function* generateRegulation(
-  theme: string,
-) {
+const generateRegulation = Effect.fn(function* generateRegulation(theme: string) {
   const opus = yield* Opus;
   const { output, costUsd } = yield* opus.ask({
     system: GENERATOR_SYSTEM,
@@ -181,7 +179,7 @@ const generateRegulation = Effect.fn("generateRegulation")(function* generateReg
   return { regulation: renderRegulation(output), costUsd };
 });
 
-const generateCases = Effect.fn("generateCases")(function* generateCases(
+const generateCases = Effect.fn(function* generateCases(
   regulation: string,
   earlier: readonly string[],
   round: number,
@@ -216,10 +214,7 @@ const toDrafts = (
   { key: `${index}b`, situation: pair.violating, criterion: pair.criterion, intended: false },
 ];
 
-const generateTheme = Effect.fn("generateTheme")(function* generateTheme(
-  theme: string,
-  themeIndex: number,
-) {
+const generateTheme = Effect.fn(function* generateTheme(theme: string, themeIndex: number) {
   const { regulation, costUsd } = yield* generateRegulation(theme);
   const first = yield* generateCases(regulation, [], FIRST_ROUND);
   const second = yield* generateCases(
@@ -242,7 +237,7 @@ const generateTheme = Effect.fn("generateTheme")(function* generateTheme(
   };
 });
 
-const labelDraft = Effect.fn("labelDraft")(function* labelDraft(
+const labelDraft = Effect.fn(function* labelDraft(
   draft: Readonly<{
     theme: string;
     themeIndex: number;

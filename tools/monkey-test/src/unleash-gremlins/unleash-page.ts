@@ -90,7 +90,7 @@ const settled = (run: PageRun): Effect.Effect<readonly Finding[]> =>
     ),
   );
 
-const unleashPage = Effect.fn("monkey.unleashPage")(function* unleashPage(run: PageRun) {
+const unleashPage = Effect.fn(function* unleashPage(run: PageRun) {
   yield* Queue.offer(run.log, { _tag: "phase", phase: "load" });
   const loadFailure = yield* entered(run);
   yield* Effect.sleep(Duration.seconds(SETTLE_SECONDS));

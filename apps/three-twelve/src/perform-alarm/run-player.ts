@@ -38,7 +38,7 @@ export type PlayerContainer = Readonly<{
 const destroy = (container: PlayerContainer): Effect.Effect<void, PlayerFailed> =>
   Effect.tryPromise({ try: () => container.destroy(), catch: playerFailed });
 
-const start = Effect.fn("three-twelve.startContainer")(function* start(container: PlayerContainer) {
+const start = Effect.fn(function* start(container: PlayerContainer) {
   if (container.running) {
     yield* destroy(container);
   }
@@ -61,10 +61,7 @@ const start = Effect.fn("three-twelve.startContainer")(function* start(container
   return container;
 });
 
-const execute = Effect.fn("three-twelve.execPlayer")(function* execute(
-  container: PlayerContainer,
-  request: PlayRequest,
-) {
+const execute = Effect.fn(function* execute(container: PlayerContainer, request: PlayRequest) {
   const readyAt = yield* Clock.currentTimeMillis;
   const process = yield* Effect.tryPromise({
     try: () =>
@@ -99,7 +96,7 @@ const release = (container: PlayerContainer): Effect.Effect<void> =>
     ),
   );
 
-export const runPlayer = Effect.fn("three-twelve.runPlayer")(function* runPlayer(
+export const runPlayer = Effect.fn(function* runPlayer(
   container: PlayerContainer,
   request: PlayRequest,
 ) {

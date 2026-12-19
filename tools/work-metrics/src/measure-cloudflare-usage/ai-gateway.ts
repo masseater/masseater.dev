@@ -287,7 +287,7 @@ export const aiGatewayMarkdown = (report: AiGatewayReport): string => {
 /** @hime5 work-metrics.ai-gateway.empty-groups */
 const EMPTY_GROUPS: readonly (typeof GraphqlGroup.Type)[] = [];
 
-const fetchAiGatewayRows = Effect.fn("cloudflareUsage.aiGateway")(function* fetchAiGatewayRows({
+const fetchAiGatewayRows = Effect.fn(function* fetchAiGatewayRows({
   account,
   bearer,
   since,

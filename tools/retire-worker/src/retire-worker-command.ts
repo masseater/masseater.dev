@@ -9,7 +9,7 @@ import { FetchHttpClient } from "effect/http";
 const PAGE_SIZE = 1000;
 
 /** @hime5 retire-worker.retire-worker-command.keys-of */
-const keysOf = Effect.fn("keysOf")(function* keysOf(accountId: string, bucketName: string) {
+const keysOf = Effect.fn(function* keysOf(accountId: string, bucketName: string) {
   const { result } = yield* listObjects({ accountId, bucketName, perPage: PAGE_SIZE });
   return pipe(
     result,
@@ -19,10 +19,7 @@ const keysOf = Effect.fn("keysOf")(function* keysOf(accountId: string, bucketNam
 });
 
 /** @hime5 retire-worker.retire-worker-command.retire-bucket */
-const retireBucket = Effect.fn("retireBucket")(function* retireBucket(
-  accountId: string,
-  bucketName: string,
-) {
+const retireBucket = Effect.fn(function* retireBucket(accountId: string, bucketName: string) {
   let keys = yield* keysOf(accountId, bucketName);
   while (Arr.isReadonlyArrayNonEmpty(keys)) {
     yield* deleteObjects({ accountId, bucketName, body: keys });
@@ -34,10 +31,7 @@ const retireBucket = Effect.fn("retireBucket")(function* retireBucket(
 });
 
 /** @hime5 retire-worker.retire-worker-command.retire-script */
-const retireScript = Effect.fn("retireScript")(function* retireScript(
-  accountId: string,
-  worker: string,
-) {
+const retireScript = Effect.fn(function* retireScript(accountId: string, worker: string) {
   const keepScript = yield* Config.Boolean("KEEP_SCRIPT").pipe(Config.withDefault(false));
   const domains = yield* listDomains({ accountId, service: worker });
   yield* Effect.forEach(

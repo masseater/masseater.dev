@@ -27,9 +27,7 @@ const TYPES: Readonly<Record<string, string>> = {
   ".md": "text/markdown; charset=utf-8",
 };
 
-const fileOf = Effect.fn("monkey.serve.file")(function* fileOf(
-  input: Readonly<{ root: string; pathname: string }>,
-) {
+const fileOf = Effect.fn(function* fileOf(input: Readonly<{ root: string; pathname: string }>) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const target = path.join(input.root, decodeURIComponent(input.pathname));
@@ -41,9 +39,7 @@ const fileOf = Effect.fn("monkey.serve.file")(function* fileOf(
   });
 });
 
-const answer = Effect.fn("monkey.serve.answer")(function* answer(
-  input: Readonly<{ root: string; route: Route }>,
-) {
+const answer = Effect.fn(function* answer(input: Readonly<{ root: string; route: Route }>) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const { pathname } = new URL(input.route.request().url());
@@ -63,7 +59,7 @@ const answer = Effect.fn("monkey.serve.answer")(function* answer(
 });
 
 /** @internal */
-export const serveDirectory = Effect.fn("monkey.serve")(function* serveDirectory(
+export const serveDirectory = Effect.fn(function* serveDirectory(
   input: Readonly<{ context: BrowserContext; root: string }>,
 ) {
   const services = yield* Effect.context<FileSystem.FileSystem | Path.Path>();

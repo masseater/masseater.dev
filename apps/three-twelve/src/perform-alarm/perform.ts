@@ -31,11 +31,7 @@ const failure = (at: number, reason: string): LastRunValue => ({ status: "failed
 const crash = (at: number, cause: Cause.Cause<never>): LastRunValue =>
   failure(at, String(Cause.squash(cause)));
 
-const playAll = Effect.fn("three-twelve.playAll")(function* playAll(
-  stage: Stage,
-  at: number,
-  request: PlayRequest,
-) {
+const playAll = Effect.fn(function* playAll(stage: Stage, at: number, request: PlayRequest) {
   const container = yield* Effect.fromOption(Option.fromUndefinedOr(stage.container), () =>
     PlayerFailed.make({ message: "no container is bound" }),
   );
@@ -49,7 +45,7 @@ const playAll = Effect.fn("three-twelve.playAll")(function* playAll(
   return { status: "done", at, outcomes } satisfies LastRunValue;
 });
 
-const claimRun = Effect.fn("three-twelve.claimRun")(function* claimRun(storage: PlayerStorage) {
+const claimRun = Effect.fn(function* claimRun(storage: PlayerStorage) {
   const armed = yield* storedStartAt(storage);
   const startAt = yield* Effect.fromOption(armed, () =>
     PlayerFailed.make({ message: "alarm fired without a start time" }),
@@ -62,11 +58,7 @@ const claimRun = Effect.fn("three-twelve.claimRun")(function* claimRun(storage: 
   return startAt;
 });
 
-const perform = Effect.fn("three-twelve.perform")(function* perform(
-  stage: Stage,
-  audioBucket: AudioBucket,
-  at: number,
-) {
+const perform = Effect.fn(function* perform(stage: Stage, audioBucket: AudioBucket, at: number) {
   const startAt = yield* claimRun(stage.storage);
   const token = yield* storedToken(stage.storage);
   const audio = yield* Effect.tryPromise({
@@ -83,10 +75,7 @@ const perform = Effect.fn("three-twelve.perform")(function* perform(
   return yield* playAll(stage, at, { token: token.value, audio: audio.value.body, startAt });
 });
 
-export const alarmed = Effect.fn("three-twelve.alarmed")(function* alarmed(
-  stage: Stage,
-  audioBucket: AudioBucket,
-) {
+export const alarmed = Effect.fn(function* alarmed(stage: Stage, audioBucket: AudioBucket) {
   const now = yield* DateTime.now;
   const at = DateTime.toEpochMillis(now);
   const result = yield* perform(stage, audioBucket, at).pipe(

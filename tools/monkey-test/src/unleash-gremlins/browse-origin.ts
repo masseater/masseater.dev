@@ -23,9 +23,7 @@ const discovered = (
     onFalse: () => Effect.succeed([]),
   });
 
-const browsed = Effect.fn("monkey.origin")(function* browsed(
-  input: Readonly<{ browser: Browser; target: Target }>,
-) {
+const browsed = Effect.fn(function* browsed(input: Readonly<{ browser: Browser; target: Target }>) {
   const { target } = input;
   const context = yield* openContext({
     browser: input.browser,

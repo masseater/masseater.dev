@@ -6,7 +6,7 @@ import type { LogItem } from "#/unleash-gremlins/observation-log.ts";
 /** @hime5 monkey-test.watch-page.server-error */
 const SERVER_ERROR = 500;
 
-const watchPage = Effect.fn("monkey.watchPage")(function* watchPage(page: Page) {
+const watchPage = Effect.fn(function* watchPage(page: Page) {
   const log = yield* Queue.unbounded<LogItem>();
   const offer = (item: LogItem): void => {
     Queue.offerUnsafe(log, item);

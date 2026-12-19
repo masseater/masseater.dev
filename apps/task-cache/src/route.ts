@@ -110,7 +110,7 @@ export const routeOf = (request: Request): Option.Option<Routed> => {
 };
 
 /** @internal */
-export const bodyOf = Effect.fn("routes.bodyOf")(function* bodyOf(request: Request) {
+export const bodyOf = Effect.fn(function* bodyOf(request: Request) {
   const limits = yield* Limits;
   const declared = Number(request.headers.get("content-length") ?? NO_LENGTH);
   if (declared > limits.requestBytes) {

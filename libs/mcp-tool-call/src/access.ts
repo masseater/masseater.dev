@@ -33,7 +33,7 @@ export const accessVerifierOf = (teamDomain: string, audience: string): AccessVe
   audience,
 });
 
-export const verifyAccess = Effect.fn("verifyAccess")(function* verifyAccess(
+export const verifyAccess = Effect.fn(function* verifyAccess(
   request: Request,
   { keys, teamDomain, audience }: AccessVerifier,
 ) {

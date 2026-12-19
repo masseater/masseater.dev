@@ -3,7 +3,7 @@ import { Console, Effect, FileSystem, Path, Schema } from "effect";
 /** @hime5 work-metrics.output.day */
 const DAY = 86_400_000;
 
-export const writeReport = Effect.fn("output.write")(function* writeReport<
+export const writeReport = Effect.fn(function* writeReport<
   Value extends Schema.Codec<unknown, unknown>,
 >({
   out,

@@ -100,7 +100,7 @@ const queryOptions = ({
     onSome: (name) => ({ topK: limit, returnMetadata: "all", filter: { deck: name } }),
   });
 
-export const searchSlides = Effect.fn("searchSlides")(function* searchSlides(
+export const searchSlides = Effect.fn(function* searchSlides(
   bindings: SlideBindings,
   query: Readonly<{ query: string; limit: number; deck: Option.Option<string> }>,
 ) {
@@ -128,7 +128,7 @@ const byIds =
       Effect.map(Arr.flatMap((stored) => Option.toArray(slideOf(stored)))),
     );
 
-const getDeck = Effect.fn("getDeck")(function* getDeck(bindings: SlideBindings, deck: string) {
+const getDeck = Effect.fn(function* getDeck(bindings: SlideBindings, deck: string) {
   const opening = yield* byIds(bindings)([slideId(deck, FIRST_PAGE)]);
   const pages = pipe(
     Arr.head(opening),

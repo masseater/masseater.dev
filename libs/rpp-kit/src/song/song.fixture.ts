@@ -37,7 +37,7 @@ type Played = typeof TruthNote.Type;
 /** @hime5 rpp-kit.song.fixture.runtime */
 const runtime = ManagedRuntime.make(nodeServices);
 
-const readFixture = Effect.fn("readFixture")(function* readFixture(name: string) {
+const readFixture = Effect.fn(function* readFixture(name: string) {
   const fileSystem = yield* FileSystem.FileSystem;
   return yield* fileSystem.readFileString(new URL(`fixtures/${name}`, import.meta.url).pathname);
 });
@@ -71,7 +71,7 @@ const differs = ([expected, actual]: readonly [Played, Played]): boolean =>
   !near(expected.start, actual.start) ||
   !near(expected.end, actual.end);
 
-const compare = Effect.fn("compare")(function* compare({ rpp, truth }: Comparison) {
+const compare = Effect.fn(function* compare({ rpp, truth }: Comparison) {
   const rppText = yield* readFixture(rpp);
   const truthText = yield* readFixture(truth);
   const song = readSong(rppText);

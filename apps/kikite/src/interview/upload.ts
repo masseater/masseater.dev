@@ -10,7 +10,7 @@ import { runtime } from "#/runtime.ts";
 const SAVE_EVERY = "3 seconds";
 
 /** @internal */
-export const upload = Effect.fn("kikite.saveSession")(function* upload() {
+export const upload = Effect.fn(function* upload() {
   const record = yield* recordOf;
   if (Arr.isReadonlyArrayEmpty(record.entries)) {
     return;
@@ -25,9 +25,7 @@ export const upload = Effect.fn("kikite.saveSession")(function* upload() {
   );
 });
 
-const saveIfChanged = Effect.fn("kikite.saveIfChanged")(function* saveIfChanged(
-  last: Ref.Ref<string>,
-) {
+const saveIfChanged = Effect.fn(function* saveIfChanged(last: Ref.Ref<string>) {
   const json = yield* recordOf.pipe(Effect.flatMap(encodeRecord));
   if (json === (yield* Ref.get(last))) {
     return;

@@ -22,14 +22,14 @@ const setExitCode = (exitCode: number): Effect.Effect<void> =>
     process.exitCode = exitCode;
   });
 
-const record = Effect.fn("lap.record")(function* record(directory: string, finished: Lap) {
+const record = Effect.fn(function* record(directory: string, finished: Lap) {
   const path = yield* Path.Path;
   const line = yield* lapLine(finished);
   yield* appendLine(path.join(directory, "traces.jsonl"), line);
   yield* keepSummary(directory).pipe(Effect.ignore);
 });
 
-const timed = Effect.fn("lap.timed")(function* timed(invocation: Invocation) {
+const timed = Effect.fn(function* timed(invocation: Invocation) {
   const path = yield* Path.Path;
   const directory = yield* lapDirectory(invocation.name);
   const config = path.resolve(import.meta.dirname, ...COLLECTOR_CONFIG);

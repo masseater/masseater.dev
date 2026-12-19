@@ -96,7 +96,7 @@ interface Pass {
   readonly reach: ReturnType<typeof reached>;
 }
 
-const chunksMastered = Effect.fn("kuraku.master.chunks")(function* chunksMastered(
+const chunksMastered = Effect.fn(function* chunksMastered(
   core: Core,
   { frames, cache, reach }: Pass,
 ) {
@@ -115,7 +115,7 @@ const chunksMastered = Effect.fn("kuraku.master.chunks")(function* chunksMastere
   return out;
 });
 
-export const deckMastered = Effect.fn("kuraku.master")(function* deckMastered({
+export const deckMastered = Effect.fn(function* deckMastered({
   frames,
   drums,
   deck,

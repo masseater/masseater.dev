@@ -14,7 +14,7 @@ export class SessionsDb extends Context.Service<SessionsDb, D1Drizzle>()(
 
 const failed = ({ message }: EffectDrizzleQueryError): StoreFailed => StoreFailed.make({ message });
 
-const queried = Effect.fn("kikite.sessionsQuery")(function* queried<Found>(
+const queried = Effect.fn(function* queried<Found>(
   query: (db: D1Drizzle["db"]) => Effect.Effect<Found, EffectDrizzleQueryError>,
 ) {
   const { db } = yield* SessionsDb;

@@ -61,7 +61,7 @@ const groupsOf =
       }),
     );
 
-const readMeters = Effect.fn("cloudflareUsage.read")(function* readMeters(
+const readMeters = Effect.fn(function* readMeters(
   window: Readonly<{ since: string; until: string }>,
 ) {
   const accountId = yield* account;

@@ -7,7 +7,7 @@ import { workOf } from "#/sum-claude-work/work.ts";
 const readLogs = readTelemetry(logsInFile);
 
 /** @internal */
-export const sessionWork = Effect.fn("claudeWork.sessions")(function* sessionWork(root: string) {
+export const sessionWork = Effect.fn(function* sessionWork(root: string) {
   const path = yield* Path.Path;
   const sessions = yield* directoriesIn(root);
   return yield* Effect.forEach(

@@ -9,7 +9,7 @@ const SPAN_FILES = ["traces.jsonl", "ci.jsonl"];
 const readSpans = readTelemetry(spansInFile);
 
 /** @internal */
-export const spansInDirectories = Effect.fn("timeSpans.files")(function* spansInDirectories(
+export const spansInDirectories = Effect.fn(function* spansInDirectories(
   directories: readonly string[],
 ) {
   const path = yield* Path.Path;

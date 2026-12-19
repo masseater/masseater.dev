@@ -36,7 +36,7 @@ export class RoutineService extends Context.Service<RoutineService, RoutineBroke
   "holon-mcp/claude-request/claude-routine/RoutineService",
 ) {}
 
-const fired = Effect.fn("fired")(function* fired(project: Option.Option<string>) {
+const fired = Effect.fn(function* fired(project: Option.Option<string>) {
   const broker = yield* RoutineService;
   return yield* Effect.tryPromise({
     try: () => broker.fire(Option.getOrUndefined(project)),
@@ -77,9 +77,7 @@ export const projectsDue: Effect.Effect<
   RequestsDb
 > = rewakeBefore.pipe(Effect.flatMap(dueProjects));
 
-export const registerRoutine = Effect.fn("registerRoutine")(function* registerRoutine(
-  routine: Routine,
-) {
+export const registerRoutine = Effect.fn(function* registerRoutine(routine: Routine) {
   const broker = yield* RoutineService;
   const registered = yield* Effect.tryPromise({
     try: () => broker.register(routine),
@@ -88,7 +86,7 @@ export const registerRoutine = Effect.fn("registerRoutine")(function* registerRo
   return { registered };
 });
 
-export const unregisterRoutine = Effect.fn("unregisterRoutine")(function* unregisterRoutine(
+export const unregisterRoutine = Effect.fn(function* unregisterRoutine(
   project: Option.Option<string>,
 ) {
   const broker = yield* RoutineService;

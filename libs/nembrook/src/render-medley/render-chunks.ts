@@ -65,7 +65,7 @@ interface Made {
   readonly body: number;
 }
 
-const chunkOf = Effect.fn("medley.chunk")(function* chunkOf(job: Job, window: Window) {
+const chunkOf = Effect.fn(function* chunkOf(job: Job, window: Window) {
   const part = windowPlan(job.plan, window);
   const cut = cutOf(job.plan, window);
   const at = sampleAt(job.plan, window.from);

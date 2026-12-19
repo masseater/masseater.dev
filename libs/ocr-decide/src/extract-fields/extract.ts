@@ -52,10 +52,7 @@ const correct = (
   return Effect.succeed({ fragments, costUsd: NO_COST });
 };
 
-const decide = Effect.fn("ocr-decide.extract.decide")(function* decide(
-  request: ExtractRequest,
-  reread: boolean,
-) {
+const decide = Effect.fn(function* decide(request: ExtractRequest, reread: boolean) {
   const { image, fields, model } = request;
   const read = yield* readFragments({ image });
   const corrected = yield* correct(reread, image, read);

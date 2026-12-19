@@ -40,14 +40,11 @@ export const storedToken = (
   storage: PlayerStorage,
 ): Effect.Effect<Option.Option<string>, PlayerFailed> => read(storage, "token", decodeToken);
 
-export const storeToken = Effect.fn("three-twelve.storeToken")(function* storeToken(
-  storage: PlayerStorage,
-  token: string,
-) {
+export const storeToken = Effect.fn(function* storeToken(storage: PlayerStorage, token: string) {
   yield* write(storage, "token", token);
 });
 
-export const isStoredToken = Effect.fn("three-twelve.isStoredToken")(function* isStoredToken(
+export const isStoredToken = Effect.fn(function* isStoredToken(
   storage: PlayerStorage,
   token: string,
 ) {
@@ -59,10 +56,7 @@ export const storedStartAt = (
   storage: PlayerStorage,
 ): Effect.Effect<Option.Option<number>, PlayerFailed> => read(storage, "startAt", decodeTime);
 
-export const arm = Effect.fn("three-twelve.arm")(function* arm(
-  storage: PlayerStorage,
-  startAt: number,
-) {
+export const arm = Effect.fn(function* arm(storage: PlayerStorage, startAt: number) {
   const now = yield* DateTime.now;
   const wakeAt = DateTime.subtract(DateTime.makeUnsafe(startAt), ARM_LEAD);
   yield* write(storage, "startAt", startAt);
@@ -76,7 +70,7 @@ export const startedRun = (
   storage: PlayerStorage,
 ): Effect.Effect<Option.Option<number>, PlayerFailed> => read(storage, "runStartedFor", decodeTime);
 
-export const storeStartedRun = Effect.fn("three-twelve.storeStartedRun")(function* storeStartedRun(
+export const storeStartedRun = Effect.fn(function* storeStartedRun(
   storage: PlayerStorage,
   startAt: number,
 ) {
@@ -88,7 +82,7 @@ export const lastRun = (
 ): Effect.Effect<Option.Option<unknown>, PlayerFailed> =>
   stored(storage, "lastRun").pipe(Effect.map(Option.fromUndefinedOr));
 
-export const storeLastRun = Effect.fn("three-twelve.storeLastRun")(function* storeLastRun(
+export const storeLastRun = Effect.fn(function* storeLastRun(
   storage: PlayerStorage,
   value: LastRunValue,
 ) {

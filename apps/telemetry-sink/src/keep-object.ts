@@ -23,10 +23,7 @@ export interface KeepPlan {
   readonly warning: string;
 }
 
-export const keepObject = Effect.fn("keepObject")(function* keepObject(
-  request: Request,
-  plan: KeepPlan,
-) {
+export const keepObject = Effect.fn(function* keepObject(request: Request, plan: KeepPlan) {
   const accepted = yield* acceptedBody(request);
   if (Result.isFailure(accepted)) {
     return accepted.failure;

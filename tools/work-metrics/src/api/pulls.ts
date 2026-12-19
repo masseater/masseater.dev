@@ -17,10 +17,7 @@ const mergedSince =
       Option.exists((merged) => millis(merged) >= since),
     );
 
-const listMerged = Effect.fn("github.mergedPulls")(function* listMerged(
-  repository: Repository,
-  since: number,
-) {
+const listMerged = Effect.fn(function* listMerged(repository: Repository, since: number) {
   return yield* list
     .items({
       ...repository,

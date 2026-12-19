@@ -30,9 +30,7 @@ export class DemotionsNamespaceNotFound extends taggedError<
   { readonly brand: unique symbol }
 >()("DemotionsNamespaceNotFound", { title: Schema.String }) {}
 
-const namespaceIdOf = Effect.fn("demotions.namespaceId")(function* namespaceIdOf(
-  accountId: string,
-) {
+const namespaceIdOf = Effect.fn(function* namespaceIdOf(accountId: string) {
   const found = yield* listNamespaces.items({ accountId }).pipe(
     Stream.filter(({ title }) => title === DEMOTIONS_TITLE),
     Stream.runHead,
@@ -43,7 +41,7 @@ const namespaceIdOf = Effect.fn("demotions.namespaceId")(function* namespaceIdOf
   });
 });
 
-const valueOf = Effect.fn("demotions.value")(function* valueOf(
+const valueOf = Effect.fn(function* valueOf(
   request: Readonly<{ accountId: string; namespaceId: string; keyName: string }>,
 ) {
   const { body } = yield* getNamespaceValue(request);
@@ -52,9 +50,7 @@ const valueOf = Effect.fn("demotions.value")(function* valueOf(
 });
 
 /** @internal */
-export const readDemotions = Effect.fn("demotions.read")(function* readDemotions(
-  accountId: string,
-) {
+export const readDemotions = Effect.fn(function* readDemotions(accountId: string) {
   const namespaceId = yield* namespaceIdOf(accountId);
   const keys = yield* listNamespaceKeys.items({ accountId, namespaceId }).pipe(Stream.runCollect);
   return yield* Effect.forEach(
@@ -68,7 +64,7 @@ export const readDemotions = Effect.fn("demotions.read")(function* readDemotions
 });
 
 /** @internal */
-export const demotedRateOf = Effect.fn("demotions.rateOf")(function* demotedRateOf(
+export const demotedRateOf = Effect.fn(function* demotedRateOf(
   accountId: string,
   scriptName: string,
 ) {
@@ -85,7 +81,7 @@ export const demotedRateOf = Effect.fn("demotions.rateOf")(function* demotedRate
 });
 
 /** @internal */
-export const writeDemotion = Effect.fn("demotions.write")(function* writeDemotion(
+export const writeDemotion = Effect.fn(function* writeDemotion(
   accountId: string,
   scriptName: string,
   demotion: typeof Demotion.Type,
@@ -96,7 +92,7 @@ export const writeDemotion = Effect.fn("demotions.write")(function* writeDemotio
 });
 
 /** @internal */
-export const deleteDemotion = Effect.fn("demotions.delete")(function* deleteDemotion(
+export const deleteDemotion = Effect.fn(function* deleteDemotion(
   accountId: string,
   scriptName: string,
 ) {

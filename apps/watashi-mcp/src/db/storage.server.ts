@@ -40,16 +40,14 @@ const writeFailure = (cause: unknown): WriteFailure => {
   };
 };
 
-export const attempt = Effect.fn("watashi.attempt")(function* attempt<Row>(
+export const attempt = Effect.fn(function* attempt<Row>(
   run: Build<Effect.Effect<Row, EffectDrizzleQueryError>>,
 ) {
   const { db } = yield* Database;
   return yield* run(db).pipe(Effect.mapError(writeFailure));
 });
 
-export const atomic = Effect.fn("watashi.atomic")(function* atomic(
-  writes: Arr.NonEmptyReadonlyArray<Batched>,
-) {
+export const atomic = Effect.fn(function* atomic(writes: Arr.NonEmptyReadonlyArray<Batched>) {
   const { atomically } = yield* Database;
   return yield* atomically(writes).pipe(Effect.mapError(writeFailure));
 });

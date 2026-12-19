@@ -78,7 +78,7 @@ const evaluated = (page: Page, script: string): Effect.Effect<readonly string[]>
     Effect.orElseSucceed((): readonly string[] => []),
   );
 
-const stateOf = Effect.fn("monkey.doc.state")(function* stateOf(
+const stateOf = Effect.fn(function* stateOf(
   input: Readonly<{ visit: Visit; state: string; scripts: readonly string[] }>,
 ) {
   const layout = yield* layoutProblemsOf(input.visit.page);
@@ -104,7 +104,7 @@ const click = (page: Page, selector: string): Effect.Effect<void> =>
 const settle = (page: Page): Effect.Effect<void> =>
   inBrowser(() => page.waitForTimeout(SETTLE_MILLISECONDS)).pipe(Effect.ignore);
 
-const navigationOpen = Effect.fn("monkey.doc.navigation")(function* navigationOpen(visit: Visit) {
+const navigationOpen = Effect.fn(function* navigationOpen(visit: Visit) {
   const toggle = "[data-nav-toggle]";
   yield* click(visit.page, toggle);
   yield* settle(visit.page);
@@ -117,7 +117,7 @@ const navigationOpen = Effect.fn("monkey.doc.navigation")(function* navigationOp
   return found;
 });
 
-const searching = Effect.fn("monkey.doc.search")(function* searching(visit: Visit) {
+const searching = Effect.fn(function* searching(visit: Visit) {
   yield* click(visit.page, "[data-search-open]");
   yield* inBrowser(() =>
     visit.page.fill("dialog input", Str.repeat(SEARCH_QUERY_LENGTH)("a")),
@@ -135,7 +135,7 @@ const searching = Effect.fn("monkey.doc.search")(function* searching(visit: Visi
   return [...long, ...many];
 });
 
-const visited = Effect.fn("monkey.doc.visit")(function* visited(visit: Visit) {
+const visited = Effect.fn(function* visited(visit: Visit) {
   const loaded = yield* inBrowser(() =>
     visit.page.goto(visit.path, {
       waitUntil: "load",
@@ -158,7 +158,7 @@ const visited = Effect.fn("monkey.doc.visit")(function* visited(visit: Visit) {
   });
 });
 
-const probeWidth = Effect.fn("monkey.doc.width")(function* probeWidth(
+const probeWidth = Effect.fn(function* probeWidth(
   input: Readonly<{
     browser: Browser;
     root: string;
@@ -185,7 +185,7 @@ const probeWidth = Effect.fn("monkey.doc.width")(function* probeWidth(
   return Arr.flatten(found);
 });
 
-const probeSite = Effect.fn("monkey.doc.site")(function* probeSite(
+const probeSite = Effect.fn(function* probeSite(
   input: Readonly<{ browser: Browser; root: string; paths: readonly string[] }>,
 ) {
   const plan = pipe(

@@ -23,10 +23,7 @@ export const presentedKey = (request: Request): Option.Option<string> => {
   );
 };
 
-export const admits = Effect.fn("admitKey.admits")(function* admits(
-  request: Request,
-  expected: string,
-) {
+export const admits = Effect.fn(function* admits(request: Request, expected: string) {
   const key = presentedKey(request);
   if (Option.isNone(key)) {
     return false;

@@ -17,7 +17,7 @@ type Policy = Readonly<{
 
 const isUnused = ({ appCount }: Policy): boolean => (appCount ?? NO_APPS) === NO_APPS;
 
-const deleteOne = Effect.fn("deleteOne")(function* deleteOne(accountId: string, policy: Policy) {
+const deleteOne = Effect.fn(function* deleteOne(accountId: string, policy: Policy) {
   if (!isUnused(policy)) {
     return yield* Console.log(`${String(policy.name)} is used by ${String(policy.appCount)} apps`);
   }

@@ -20,7 +20,7 @@ const FixesRow = Schema.Struct({
 
 const collect = acrossRepositories(translationFixes);
 
-const runTranslations = Effect.fn("command.translations")(function* runTranslations(
+const runTranslations = Effect.fn(function* runTranslations(
   input: Readonly<{ repo: readonly string[]; days: number; out: string }>,
 ) {
   const fixes = yield* collect(input);

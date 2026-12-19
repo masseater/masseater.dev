@@ -11,7 +11,7 @@ import { Array as Arr, Effect, pipe } from "effect";
 
 import { BASE_PATH, FONT_ORIGIN, FONT_STYLESHEET_ORIGIN } from "#/config/index.ts";
 
-export const pageHeaders = Effect.fn("holons.page-headers")(function* pageHeaders(html: string) {
+export const pageHeaders = Effect.fn(function* pageHeaders(html: string) {
   const script = yield* inlineScriptHashes(html);
   const style = yield* inlineStyleHashes(html);
   const policy = contentSecurityPolicy({

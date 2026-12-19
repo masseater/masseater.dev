@@ -13,7 +13,7 @@ const failed = (target: Target, message: string): readonly Finding[] => [
   findingOf({ kind: `${target.surface}-load`, target: target.origin, detail: message }),
 ];
 
-const unleashed = Effect.fn("monkey.serve")(function* unleashed(
+const unleashed = Effect.fn(function* unleashed(
   input: Readonly<{ browser: Browser; target: Target }>,
 ) {
   const serving = yield* Option.match(input.target.serve, {

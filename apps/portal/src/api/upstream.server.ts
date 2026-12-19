@@ -13,7 +13,7 @@ const callFailed = (error: unknown): PortalFailed =>
 
 export type Call<Result> = (bindings: UpstreamBindings) => Promise<Result>;
 
-export const attempt = Effect.fn("portal.attempt")(function* attempt<Result>(call: Call<Result>) {
+export const attempt = Effect.fn(function* attempt<Result>(call: Call<Result>) {
   const bindings = yield* Upstreams;
   return yield* Effect.tryPromise({ try: () => call(bindings), catch: callFailed });
 });

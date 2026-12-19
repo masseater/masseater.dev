@@ -31,10 +31,7 @@ const withinLimit = (size: number): Effect.Effect<number, InvalidRecord> =>
       }),
   );
 
-const insertAll = Effect.fn("insertAll")(function* insertAll(
-  prepared: Prepared,
-  rows: readonly NewRow[],
-) {
+const insertAll = Effect.fn(function* insertAll(prepared: Prepared, rows: readonly NewRow[]) {
   const createdAt = yield* Clock.currentTimeMillis;
   const { importId, request } = prepared;
   yield* runAll((db) => [
@@ -59,9 +56,7 @@ const dropEmptyImport = (importId: string, added: number): Effect.Effect<void, F
   ).pipe(Effect.asVoid);
 
 /** @internal */
-export const importEntries = Effect.fn("importEntries")(function* importEntries(
-  request: ImportRequest,
-) {
+export const importEntries = Effect.fn(function* importEntries(request: ImportRequest) {
   yield* accountNamed(request.accountId);
   yield* withinLimit(request.entries.length);
   const prints = yield* fingerprints({ accountId: request.accountId, entries: request.entries });

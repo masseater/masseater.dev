@@ -42,11 +42,7 @@ const WHITESPACE = /\s/gu;
 /** @hime5 work-metrics.commits.content */
 const Content = Schema.Struct({ content: Schema.String });
 
-const linesAt = Effect.fn("translationFixes.lines")(function* linesAt(
-  repository: Repository,
-  ref: string,
-  path: string,
-) {
+const linesAt = Effect.fn(function* linesAt(repository: Repository, ref: string, path: string) {
   const found = yield* getContent({ ...repository, path, ref });
   return pipe(
     Schema.decodeUnknownOption(Content)(found),
@@ -63,10 +59,7 @@ const changeOf = (file: Changed): FileChange => ({
   patch: file.patch ?? "",
 });
 
-const commitsOf = Effect.fn("translationFixes.commits")(function* commitsOf(
-  repository: Repository,
-  number: number,
-) {
+const commitsOf = Effect.fn(function* commitsOf(repository: Repository, number: number) {
   const commits = yield* Stream.runCollect(
     listCommits.items({ ...repository, pull_number: number, per_page: PAGE_SIZE }),
   );
@@ -80,7 +73,7 @@ const commitsOf = Effect.fn("translationFixes.commits")(function* commitsOf(
   );
 });
 
-const pairFixes = Effect.fn("translationFixes.pair")(function* pairFixes(
+const pairFixes = Effect.fn(function* pairFixes(
   repository: Repository,
   pull: Readonly<{ number: number }>,
   pair: Pair,
@@ -101,7 +94,7 @@ const pairFixes = Effect.fn("translationFixes.pair")(function* pairFixes(
   });
 });
 
-const pullFixes = Effect.fn("translationFixes.pull")(function* pullFixes(
+const pullFixes = Effect.fn(function* pullFixes(
   repository: Repository,
   pull: Readonly<{ number: number }>,
 ) {
@@ -111,10 +104,7 @@ const pullFixes = Effect.fn("translationFixes.pull")(function* pullFixes(
   });
 });
 
-const fixesSince = Effect.fn("translationFixes.since")(function* fixesSince(
-  repository: Repository,
-  since: number,
-) {
+const fixesSince = Effect.fn(function* fixesSince(repository: Repository, since: number) {
   const pulls = yield* mergedPulls(repository, since);
   const found = yield* Effect.forEach(pulls, (pull) => pullFixes(repository, pull), {
     concurrency: PARALLEL,

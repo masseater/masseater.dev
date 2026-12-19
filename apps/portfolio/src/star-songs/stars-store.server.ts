@@ -20,7 +20,7 @@ const NONE = 0;
 /** @hime5 portfolio.star-songs.stars-store.change */
 export type Change = (target: Target, visitor: string) => Effect.Effect<void, never, StarsDb>;
 
-const queried = Effect.fn("stars.query")(function* queried<Found>(
+const queried = Effect.fn(function* queried<Found>(
   query: (db: D1Drizzle["db"]) => Effect.Effect<Found, EffectDrizzleQueryError>,
 ) {
   const { db } = yield* StarsDb;
@@ -33,7 +33,7 @@ const ofTarget = (target: Target): SQL | undefined =>
 const ofVisitor = (target: Target, visitor: string): SQL | undefined =>
   and(ofTarget(target), eq(star.visitor, visitor));
 
-export const read = Effect.fn("stars.read")(function* read(target: Target, visitor: string) {
+export const read = Effect.fn(function* read(target: Target, visitor: string) {
   const rows = yield* queried((db) =>
     db
       .select({
@@ -57,9 +57,7 @@ export const read = Effect.fn("stars.read")(function* read(target: Target, visit
   } satisfies StarState;
 });
 
-export const readCounts = Effect.fn("stars.counts")(function* readCounts(
-  category: Target["category"],
-) {
+export const readCounts = Effect.fn(function* readCounts(category: Target["category"]) {
   const rows = yield* queried((db) =>
     db
       .select({ slug: star.slug, count: count() })
@@ -78,7 +76,7 @@ export const readCounts = Effect.fn("stars.counts")(function* readCounts(
   } satisfies CountsState;
 });
 
-export const addStar = Effect.fn("stars.add")(function* addStar(target: Target, visitor: string) {
+export const addStar = Effect.fn(function* addStar(target: Target, visitor: string) {
   yield* queried((db) =>
     db
       .insert(star)
@@ -87,9 +85,6 @@ export const addStar = Effect.fn("stars.add")(function* addStar(target: Target, 
   );
 });
 
-export const removeStar = Effect.fn("stars.remove")(function* removeStar(
-  target: Target,
-  visitor: string,
-) {
+export const removeStar = Effect.fn(function* removeStar(target: Target, visitor: string) {
   yield* queried((db) => db.delete(star).where(ofVisitor(target, visitor)));
 });

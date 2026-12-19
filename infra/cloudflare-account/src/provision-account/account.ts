@@ -4,9 +4,7 @@ import { cloudflareReader, webAnalyticsReader, agentCredentials } from "#/api/in
 
 import { logArchive } from "./log-archive.ts";
 
-export const accountResources = Effect.fn("accountResources")(function* accountResources(
-  appName: string,
-) {
+export const accountResources = Effect.fn(function* accountResources(appName: string) {
   yield* logArchive(appName);
   yield* webAnalyticsReader(appName);
   yield* cloudflareReader(appName);

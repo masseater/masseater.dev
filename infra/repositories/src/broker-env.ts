@@ -26,9 +26,7 @@ const SEAL_KEY_BYTES = 32;
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
-const npmTokenBinding = Effect.fn("npmTokenBinding")(function* npmTokenBinding(
-  store: SecretsStore.Store,
-) {
+const npmTokenBinding = Effect.fn(function* npmTokenBinding(store: SecretsStore.Store) {
   const token = yield* Config.option(Config.Redacted("NPM_TOKEN"));
   const filled = pipe(
     token,
@@ -45,7 +43,7 @@ const npmTokenBinding = Effect.fn("npmTokenBinding")(function* npmTokenBinding(
   return { NPM_TOKEN };
 });
 
-export const encodedGrants = Effect.fn("encodedGrants")(function* encodedGrants(
+export const encodedGrants = Effect.fn(function* encodedGrants(
   ids: Readonly<{ accountId: string; zoneId: string }>,
 ) {
   const bindings = grantBindings(ids);
@@ -67,7 +65,7 @@ const GENERATED_HUB_SECRETS: ReadonlySet<HubSecretName> = new Set([
 const hubSecretName = (name: HubSecretName): string =>
   `${PREFIX}hub-${pipe(name, Str.toLowerCase, Str.replaceAll("_", "-"))}`;
 
-const hubKeys = Effect.fn("hubKeys")(function* hubKeys(store: SecretsStore.Store) {
+const hubKeys = Effect.fn(function* hubKeys(store: SecretsStore.Store) {
   const keys = pipe(
     HUB_SECRETS,
     Rec.map((name) =>
@@ -85,7 +83,7 @@ const hubKeys = Effect.fn("hubKeys")(function* hubKeys(store: SecretsStore.Store
   return yield* Effect.all(keys, { concurrency: 1 });
 });
 
-export const ciKeys = Effect.fn("ciKeys")(function* ciKeys(store: SecretsStore.Store) {
+export const ciKeys = Effect.fn(function* ciKeys(store: SecretsStore.Store) {
   const CLAUDE_CODE_OAUTH_TOKEN = yield* SecretsStore.Secret("CiClaudeCodeOauthToken", {
     store,
     name: `${PREFIX}ci-claude-code-oauth-token`,

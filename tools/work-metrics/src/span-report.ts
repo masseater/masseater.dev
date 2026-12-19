@@ -19,7 +19,7 @@ const NOTE =
   "totalSeconds adds up every span of that name, and a span that holds other spans counts their time again, so compare rows of the same kind.";
 
 /** @internal */
-export const reportSpans = Effect.fn("command.reportSpans")(function* reportSpans(
+export const reportSpans = Effect.fn(function* reportSpans(
   input: Readonly<{ dir: readonly string[]; out: string; top: number; title: string }>,
 ) {
   const spans = yield* spansInDirectories(input.dir);

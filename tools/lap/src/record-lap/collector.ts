@@ -16,7 +16,7 @@ const READY_ATTEMPTS = 25;
 /** @hime5 lap.collector.stop-after-seconds */
 const STOP_AFTER_SECONDS = 10;
 
-const ready = Effect.fn("lap.ready")(function* ready() {
+const ready = Effect.fn(function* ready() {
   const http = yield* HttpClient.HttpClient;
   yield* http.execute(HttpClientRequest.post(`${ENDPOINT}/v1/traces`)).pipe(
     Effect.retry({
@@ -30,12 +30,15 @@ const ready = Effect.fn("lap.ready")(function* ready() {
 /** @hime5 lap.collector.receiver-address */
 const receiverAddress = `receivers::otlp::protocols::http::endpoint=${HOST}:${String(PORT)}`;
 
-const startCollector = Effect.fn("lap.collector")(function* startCollector(
+/** @hime5 lap.collector.profiles-gate */
+const PROFILES_GATE = "--feature-gates=service.profilesSupport";
+
+const startCollector = Effect.fn(function* startCollector(
   input: Readonly<{ directory: string; config: string }>,
 ) {
   const handle = yield* ChildProcess.make(
     "otelcol",
-    ["--config", input.config, "--set", receiverAddress],
+    ["--config", input.config, "--set", receiverAddress, PROFILES_GATE],
     {
       env: { OTEL_FILES: input.directory },
       extendEnv: true,
@@ -51,7 +54,7 @@ const startCollector = Effect.fn("lap.collector")(function* startCollector(
 
 type Collector = Effect.Success<ReturnType<typeof startCollector>>;
 
-const stopCollector = Effect.fn("lap.stop")(function* stopCollector(collector: Collector) {
+const stopCollector = Effect.fn(function* stopCollector(collector: Collector) {
   yield* collector.kill({ killSignal: "SIGINT" });
   yield* collector.exitCode;
 });
@@ -63,11 +66,7 @@ const stopIfStarted = (collector: Option.Option<Collector>): Effect.Effect<void>
   });
 
 /** @internal */
-export const withCollector = Effect.fn("lap.withCollector")(function* withCollector<
-  Value,
-  Failure,
-  Services,
->(
+export const withCollector = Effect.fn(function* withCollector<Value, Failure, Services>(
   input: Readonly<{ directory: string; config: string }>,
   run: Effect.Effect<Value, Failure, Services>,
 ) {

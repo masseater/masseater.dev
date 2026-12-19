@@ -18,7 +18,7 @@ const RuleRow = Schema.Struct({
   diagnostics: Schema.Finite,
 });
 
-const runLint = Effect.fn("command.lint")(function* runLint(
+const runLint = Effect.fn(function* runLint(
   input: Readonly<{ dir: readonly string[]; out: string }>,
 ) {
   const costs = yield* lintRuleCosts(input.dir);

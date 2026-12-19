@@ -246,20 +246,18 @@ const toEntry = (row: typeof BreakdownRow.Type): ObservabilityUsageEntry => ({
 });
 
 /** @internal */
-export const readObservabilityUsage = Effect.fn("cloudflareUsage.observabilityUsage")(
-  function* readObservabilityUsage({
-    account,
-    bearer,
-    fromMs,
-    toMs,
-  }: CloudflareCredentials & UsageRange) {
-    const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
-    const request = HttpClientRequest.get(`${API}/${account}/workers/observability/usage`).pipe(
-      HttpClientRequest.setUrlParams({ from: String(fromMs), to: String(toMs) }),
-      HttpClientRequest.bearerToken(bearer),
-    );
-    const response = yield* client.execute(request);
-    const decoded = yield* HttpClientResponse.schemaBodyJson(UsageResponse)(response);
-    return pipe(decoded.result.breakdown, Arr.map(toEntry));
-  },
-);
+export const readObservabilityUsage = Effect.fn(function* readObservabilityUsage({
+  account,
+  bearer,
+  fromMs,
+  toMs,
+}: CloudflareCredentials & UsageRange) {
+  const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
+  const request = HttpClientRequest.get(`${API}/${account}/workers/observability/usage`).pipe(
+    HttpClientRequest.setUrlParams({ from: String(fromMs), to: String(toMs) }),
+    HttpClientRequest.bearerToken(bearer),
+  );
+  const response = yield* client.execute(request);
+  const decoded = yield* HttpClientResponse.schemaBodyJson(UsageResponse)(response);
+  return pipe(decoded.result.breakdown, Arr.map(toEntry));
+});

@@ -19,7 +19,7 @@ class Exposed extends taggedError<Exposed, { readonly brand: unique symbol }>()(
   notified: Schema.Boolean,
 }) {}
 
-const observe = Effect.fn("exposure.observe")(function* observe(accountId: string) {
+const observe = Effect.fn(function* observe(accountId: string) {
   const cloudflare = yield* cloudflareInventory(accountId).pipe(readingFrom("cloudflare"));
   const repos = yield* repositories.pipe(readingFrom("github"));
   const inventory = { ...cloudflare, repositories: repos };
@@ -28,7 +28,7 @@ const observe = Effect.fn("exposure.observe")(function* observe(accountId: strin
   return { inventory, surface: privateSurface({ inventory, remembered }) };
 });
 
-const judge = Effect.fn("exposure.judge")(function* judge(findings: readonly Finding[]) {
+const judge = Effect.fn(function* judge(findings: readonly Finding[]) {
   const { notified } = yield* report(reported(findings)).pipe(readingFrom("broker report"));
   const summary = Arr.join(counts(findings), ", ");
   yield* Effect.logInfo("exposure.judged").pipe(
@@ -40,7 +40,7 @@ const judge = Effect.fn("exposure.judge")(function* judge(findings: readonly Fin
   return findings.length;
 });
 
-const checkAccount = Effect.fn("exposure.check")(function* checkAccount(accountId: string) {
+const checkAccount = Effect.fn(function* checkAccount(accountId: string) {
   const scene = yield* observe(accountId);
   const now = yield* Clock.currentTimeMillis;
   const nonce = `exposure-${String(now)}`;

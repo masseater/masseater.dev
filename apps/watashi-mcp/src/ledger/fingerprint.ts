@@ -42,7 +42,7 @@ const occurrences = (keys: readonly string[]): readonly number[] =>
     ([, counts]) => counts,
   );
 
-const hashOf = Effect.fn("hashOf")(function* hashOf(text: string) {
+const hashOf = Effect.fn(function* hashOf(text: string) {
   const digest = yield* Digest.Digest;
   return yield* digest.digestHex(Digest.sha256, new TextEncoder().encode(text));
 });

@@ -80,7 +80,7 @@ const forwards = (instances: number): readonly string[] =>
     Arr.flatMap((port) => ["-L", `127.0.0.1:${String(port)}:127.0.0.1:${String(port)}`]),
   );
 
-const runHost = Effect.fn("vm.runHost")(
+const runHost = Effect.fn(
   function* runHost(script: string, parameters: string) {
     const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
     const handle = yield* spawner.spawn(
@@ -127,7 +127,7 @@ const tunnelReady = <Failure>(
     Effect.asVoid,
   );
 
-const spawnTunnel = Effect.fn("vm.spawnTunnel")(function* spawnTunnel(
+const spawnTunnel = Effect.fn(function* spawnTunnel(
   script: string,
   instances: number,
   newScope: () => Effect.Effect<Scope.Closeable>,

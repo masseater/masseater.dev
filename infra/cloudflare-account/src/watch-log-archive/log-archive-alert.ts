@@ -29,9 +29,7 @@ const budgetEmails = (policies: readonly unknown[]): readonly (typeof EmailDesti
   );
 
 /** @internal */
-export const logArchiveAlert = Effect.fn("logArchiveAlert")(function* logArchiveAlert(
-  appName: string,
-) {
+export const logArchiveAlert = Effect.fn(function* logArchiveAlert(appName: string) {
   const { accountId } = yield* yield* CloudflareEnvironment;
   const policies = yield* listPolicies({ accountId }).pipe(Effect.orDie);
   const email = budgetEmails(policies.result);

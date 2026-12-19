@@ -147,7 +147,7 @@ const lineOf = ([key, value]: readonly [string, string]): Effect.Effect<string> 
     Effect.orDie,
   );
 
-export const referenceContent = Effect.fn("referenceContent")(function* referenceContent(
+export const referenceContent = Effect.fn(function* referenceContent(
   fields: Readonly<{ date: string; input: typeof ReferenceInput.Type }>,
 ) {
   const lines = yield* Effect.forEach(fieldsOf(fields), lineOf, { concurrency: 1 });

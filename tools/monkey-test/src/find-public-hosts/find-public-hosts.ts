@@ -12,7 +12,7 @@ const Domains = Schema.Struct({
   result: Schema.Array(Schema.Struct({ hostname: Schema.String })),
 });
 
-const customDomains = Effect.fn("monkey.hosts.domains")(function* customDomains() {
+const customDomains = Effect.fn(function* customDomains() {
   const account = yield* Config.String("CLOUDFLARE_ACCOUNT_ID");
   const token = yield* Config.Redacted("CLOUDFLARE_API_TOKEN");
   const client = (yield* HttpClient.HttpClient).pipe(HttpClient.filterStatusOk);
@@ -28,7 +28,7 @@ const customDomains = Effect.fn("monkey.hosts.domains")(function* customDomains(
   );
 });
 
-const probed = Effect.fn("monkey.hosts.probe")(function* probed(hostname: string) {
+const probed = Effect.fn(function* probed(hostname: string) {
   const client = yield* HttpClient.HttpClient;
   const response = yield* client.get(`https://${hostname}/`).pipe(Effect.option);
   return pipe(
@@ -44,19 +44,19 @@ const probed = Effect.fn("monkey.hosts.probe")(function* probed(hostname: string
   );
 });
 
-const listedPublic = Effect.fn("monkey.hosts.listed")(function* listedPublic() {
+const listedPublic = Effect.fn(function* listedPublic() {
   const hostnames = yield* customDomains();
   return yield* keepAnsweringHosts({ hostnames, probe: probed });
 });
 
-const findPublic = Effect.fn("monkey.hosts")(function* findPublic(given: readonly string[]) {
+const findPublic = Effect.fn(function* findPublic(given: readonly string[]) {
   return yield* Arr.match(given, {
     onEmpty: () => listedPublic(),
     onNonEmpty: (hosts) => Effect.succeed(hosts),
   });
 });
 
-const findDomains = Effect.fn("monkey.domains")(function* findDomains(given: readonly string[]) {
+const findDomains = Effect.fn(function* findDomains(given: readonly string[]) {
   return yield* Arr.match(given, {
     onEmpty: () => customDomains(),
     onNonEmpty: (hosts) => Effect.succeed(hosts),

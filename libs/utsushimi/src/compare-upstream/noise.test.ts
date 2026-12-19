@@ -196,7 +196,7 @@ const SETTLE_FRAMES = 2;
 const settle = (view: Window): Effect.Effect<number> =>
   Effect.repeat(nextFrame(view), { times: SETTLE_FRAMES });
 
-const openPage = Effect.fn("openPage")(function* openPage(url: string) {
+const openPage = Effect.fn(function* openPage(url: string) {
   const frame = yield* mount();
   const done = loaded(frame);
   frame.src = url;
@@ -234,7 +234,7 @@ const readCanvas = (view: Window, url: string): Effect.Effect<Frame, CaptureErro
     Effect.mapError(() => CaptureError.make({ url, reason: `no readable ${CANVAS} canvas` })),
   );
 
-const captureIn = Effect.fn("captureIn")(function* captureIn(url: string) {
+const captureIn = Effect.fn(function* captureIn(url: string) {
   const view = yield* openPage(url);
   return yield* readCanvas(view, url);
 });
@@ -387,7 +387,7 @@ const GUARDED_POSES = 3;
 /** @hime5 utsushimi.noise.test.sequential */
 const SEQUENTIAL = 1;
 
-const measure = Effect.fn("measure")(function* measure(target: Target) {
+const measure = Effect.fn(function* measure(target: Target) {
   const url = upstreamUrl(target);
   const left = yield* captureFrame(url);
   const right = yield* captureFrame(url);
@@ -395,7 +395,7 @@ const measure = Effect.fn("measure")(function* measure(target: Target) {
   return { ratio, maxDelta };
 });
 
-const record = Effect.fn("record")(function* record() {
+const record = Effect.fn(function* record() {
   const measured = yield* Effect.forEach(
     TARGETS,
     (target) =>

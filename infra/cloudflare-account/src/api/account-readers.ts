@@ -5,9 +5,7 @@ import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 /** @hime5 cloudflare-account.account-readers.web-analytics-token-env */
 export type WebAnalyticsTokenEnv = Readonly<{ WEB_ANALYTICS_TOKEN: string }>;
 
-export const webAnalyticsReader = Effect.fn("webAnalyticsReader")(function* webAnalyticsReader(
-  appName: string,
-) {
+export const webAnalyticsReader = Effect.fn(function* webAnalyticsReader(appName: string) {
   const { accountId } = yield* yield* CloudflareEnvironment;
   const token = yield* ApiToken.AccountApiToken("WebAnalyticsReader", {
     name: `${appName}-web-analytics-reader`,
@@ -46,9 +44,7 @@ const isReadPermission = (name: string): boolean =>
   Str.endsWith(" Read")(name) && !SUB_TOKEN_FORBIDDEN.has(name);
 
 /** @internal */
-export const cloudflareReader = Effect.fn("cloudflareReader")(function* cloudflareReader(
-  appName: string,
-) {
+export const cloudflareReader = Effect.fn(function* cloudflareReader(appName: string) {
   const { accountId } = yield* yield* CloudflareEnvironment;
   const account = `${ACCOUNT_SCOPE}.${accountId}`;
   const groups = yield* listTokensPermissionGroups({ accountId }).pipe(Effect.orDie);

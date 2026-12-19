@@ -1,1 +1,1 @@
-export { ENDPOINT, HOST, PORT } from "./endpoint.ts";
+export { ENDPOINT, HOST, PORT, PROFILES_ENDPOINT } from "./endpoint.ts";

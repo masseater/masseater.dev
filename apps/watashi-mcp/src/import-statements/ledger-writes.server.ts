@@ -13,7 +13,7 @@ const DEFAULT_HEADER_ROW = 1;
 const DEFAULT_SOURCE = "csv";
 
 /** @internal */
-export const importCsv = Effect.fn("importCsv")(function* importCsv(input: MoneyImport) {
+export const importCsv = Effect.fn(function* importCsv(input: MoneyImport) {
   const headerRow = pipe(
     Option.fromUndefinedOr(input.headerRow),
     Option.getOrElse(() => DEFAULT_HEADER_ROW),

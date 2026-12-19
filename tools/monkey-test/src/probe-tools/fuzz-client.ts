@@ -33,7 +33,7 @@ const callOf = (
     }),
   );
 
-const attemptsAgainst = Effect.fn("monkey.mcp.tool")(function* attemptsAgainst(
+const attemptsAgainst = Effect.fn(function* attemptsAgainst(
   input: Readonly<{ fuzz: Fuzz; tool: Tool }>,
 ) {
   const attempts = yield* attemptsOf({ schema: input.tool.inputSchema, seed: input.fuzz.seed });
@@ -76,7 +76,7 @@ const toolsOf = (client: Client): Effect.Effect<readonly Tool[], Outcome> =>
 
 const sameOrder = Arr.makeEquivalence(Equivalence.String);
 
-const unstableOrder = Effect.fn("monkey.mcp.order")(function* unstableOrder(fuzz: Fuzz) {
+const unstableOrder = Effect.fn(function* unstableOrder(fuzz: Fuzz) {
   const first = yield* toolsOf(fuzz.client);
   const second = yield* toolsOf(fuzz.client);
   const finding = findingOf({
@@ -90,7 +90,7 @@ const unstableOrder = Effect.fn("monkey.mcp.order")(function* unstableOrder(fuzz
   );
 });
 
-const fuzzed = Effect.fn("monkey.mcp.fuzz")(function* fuzzed(fuzz: Fuzz) {
+const fuzzed = Effect.fn(function* fuzzed(fuzz: Fuzz) {
   const listed = yield* toolsOf(fuzz.client);
   const order = yield* unstableOrder(fuzz);
   const found = yield* Effect.forEach(
