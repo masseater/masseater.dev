@@ -26,7 +26,7 @@ export default defineConfig({
         cache: false,
       },
       "deploy:bootstrap": {
-        command: "vp run deploy:spend && ALCHEMY_STAGE=prod alchemy deploy --yes",
+        command: "ALCHEMY_STAGE=prod alchemy deploy --yes",
         cache: false,
         dependsOn: ["labs#deploy:bootstrap"],
       },
@@ -39,7 +39,8 @@ export default defineConfig({
         cache: false,
       },
       "deploy:zone": {
-        command: "alchemy deploy --config alchemy.zone.ts --stage prod --yes",
+        command:
+          "vp run deploy:spend && alchemy deploy --config alchemy.zone.ts --stage prod --yes",
         cache: false,
       },
       build: {
