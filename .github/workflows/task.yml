@@ -12,7 +12,7 @@ on:
         required: false
         default: ""
       credentials:
-        description: The credentials the task gets. root is the account token in the repository secrets
+        description: The credentials the task gets. root is the account token in the repository secrets, bootstrap the one in the bootstrap environment
         required: true
         type: choice
         default: repository
@@ -21,6 +21,7 @@ on:
           - github
           - mcp-portal
           - root
+          - bootstrap
 
 permissions: {}
 
@@ -48,21 +49,21 @@ jobs:
         with:
           cache: "true"
           toolchain: none
-      - if: inputs.credentials != 'root'
+      - if: contains(fromJSON('["repository", "github", "mcp-portal"]'), inputs.credentials)
         uses: masseater/ecosystems/.github/shared-actions/credentials@c8f92e74d5fea118f4321fdc5bc8a668a1f83c63
         with:
           only: ""
       - if: inputs.credentials == 'github'
         working-directory: ${{ steps.setup.outputs.root }}
         run: vp run -r github-token
-      - if: inputs.credentials != 'root'
+      - if: contains(fromJSON('["repository", "github", "mcp-portal"]'), inputs.credentials)
         working-directory: ${{ steps.setup.outputs.root }}
         run: env -S "$SETTINGS" vp run -r "$TASK"
         env:
           TASK: ${{ inputs.task }}
           SETTINGS: ${{ inputs.settings }}
           ACTIONS_TOKEN: ${{ github.token }}
-      - if: inputs.credentials == 'root'
+      - if: contains(fromJSON('["root", "bootstrap"]'), inputs.credentials)
         working-directory: ${{ steps.setup.outputs.root }}
         run: env -S "$SETTINGS" vp run -r "$TASK"
         env:
