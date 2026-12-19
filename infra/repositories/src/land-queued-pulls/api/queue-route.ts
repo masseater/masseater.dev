@@ -1,8 +1,7 @@
-import type { Schema } from "effect";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 
 import type { AppStoreEnv } from "#/api/index.ts";
-import type { Claims, GitHubGrant } from "#/credential/index.ts";
+import type { Claims, GitHubGrant, JwksEnv, VerifyError } from "#/credential/index.ts";
 import { Rejected, postRoute, repositoryName, verify, workflowFile } from "#/credential/index.ts";
 
 import { landRepository } from "./land-repository.ts";
@@ -28,7 +27,7 @@ export type Minter = Readonly<{
 }>;
 
 /** @hime5 repositories.queue-route.queue-route */
-export type QueueRoute = Readonly<{ request: Request; env: QueueEnv; minter: Minter }>;
+export type QueueRoute = Readonly<{ request: Request; env: QueueEnv & JwksEnv; minter: Minter }>;
 
 /** @hime5 repositories.queue-route.wake */
 export type Wake = Readonly<{ claims: typeof Claims.Type; env: QueueEnv; minter: Minter }>;
@@ -38,13 +37,11 @@ export type Sweep = Readonly<{ env: QueueEnv; minter: Minter }>;
 
 const authorized = ({
   request,
+  env,
   minter,
-}: Pick<QueueRoute, "request" | "minter">): Effect.Effect<
-  typeof Claims.Type,
-  Rejected | Schema.SchemaError
-> =>
+}: QueueRoute): Effect.Effect<typeof Claims.Type, VerifyError> =>
   Effect.gen(function* checkWorkflow() {
-    const claims = yield* verify(request);
+    const claims = yield* verify({ request, env });
     const source = yield* Effect.promise(() => minter.ownsSource(repositoryName(claims)));
     const named = Option.exists(workflowFile(claims), (file) => file === QUEUE_WORKFLOW);
     if (named && source) {
@@ -107,7 +104,7 @@ export const queueRoute = ({
     path: PATH,
     name: "queue",
     handle: () =>
-      authorized({ request, minter }).pipe(
+      authorized({ request, env, minter }).pipe(
         Effect.flatMap((claims) => wake({ claims, env, minter })),
       ),
   });

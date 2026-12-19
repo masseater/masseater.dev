@@ -9,6 +9,7 @@ import { GITHUB_APP_NAME } from "#/config/index.ts";
 import { toPkcs8 } from "#/pkcs8.ts";
 
 import { GITHUB_APP_PERMISSIONS } from "./credential-grants.ts";
+import type { JwksEnv } from "./github-jwks.ts";
 import { OWNER_ID, verify } from "./github-oidc.ts";
 
 /** @hime5 repositories.github-app.app-key */
@@ -43,6 +44,9 @@ export type GitHubAppEnv = Readonly<{
 
 /** @hime5 repositories.github-app.route-input */
 export type RouteInput = Readonly<{ request: Request; env: AppStoreEnv }>;
+
+/** @hime5 repositories.github-app.signed-route-input */
+type SignedRouteInput = RouteInput & Readonly<{ env: JwksEnv }>;
 
 const taggedError = Schema.TaggedError;
 
@@ -256,8 +260,8 @@ const importBody = (request: Request): Effect.Effect<typeof ImportBody.Type, Git
     ),
   );
 
-const importApp = (input: RouteInput): Effect.Effect<Response, GitHubAppFailed> =>
-  verify(input.request).pipe(
+const importApp = (input: SignedRouteInput): Effect.Effect<Response, GitHubAppFailed> =>
+  verify(input).pipe(
     Effect.mapError(failed),
     Effect.andThen(importBody(input.request)),
     Effect.flatMap(authenticate),
@@ -266,14 +270,16 @@ const importApp = (input: RouteInput): Effect.Effect<Response, GitHubAppFailed> 
 
 /** @hime5 repositories.github-app.handlers */
 const HANDLERS: Readonly<
-  Record<string, (input: RouteInput) => Effect.Effect<Response, GitHubAppFailed>>
+  Record<string, (input: SignedRouteInput) => Effect.Effect<Response, GitHubAppFailed>>
 > = {
   [`GET ${SETUP_PATH}`]: setup,
   [`GET ${FINISH_PATH}`]: finishSetup,
   [`POST ${IMPORT_PATH}`]: importApp,
 };
 
-export const route = (input: RouteInput): Option.Option<Effect.Effect<Response, GitHubAppFailed>> =>
+export const route = (
+  input: RouteInput & Readonly<{ env: JwksEnv }>,
+): Option.Option<Effect.Effect<Response, GitHubAppFailed>> =>
   pipe(
     Option.fromNullishOr(
       HANDLERS[`${input.request.method} ${new URL(input.request.url).pathname}`],

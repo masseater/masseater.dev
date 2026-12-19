@@ -1,7 +1,6 @@
 import { Effect, Option, pipe } from "effect";
-import type { Schema } from "effect";
 
-import type { Rejected } from "./github-oidc.ts";
+import type { VerifyError } from "./github-oidc.ts";
 
 /** @hime5 repositories.route-response.unauthorized */
 const UNAUTHORIZED = 401;
@@ -11,7 +10,9 @@ const BAD_GATEWAY = 502;
 
 export const answeredAs =
   (route: string) =>
-  (handled: Effect.Effect<Response, Rejected | Schema.SchemaError>): Effect.Effect<Response> =>
+  <Requirements>(
+    handled: Effect.Effect<Response, VerifyError, Requirements>,
+  ): Effect.Effect<Response, never, Requirements> =>
     handled.pipe(
       Effect.catchTag("Rejected", (rejected) =>
         Effect.logWarning(`${route}.unauthorized`).pipe(
@@ -31,7 +32,7 @@ export type PostRoute = Readonly<{
   request: Request;
   path: string;
   name: string;
-  handle: () => Effect.Effect<Response, Rejected | Schema.SchemaError>;
+  handle: () => Effect.Effect<Response, VerifyError>;
 }>;
 
 export const postRoute = ({
