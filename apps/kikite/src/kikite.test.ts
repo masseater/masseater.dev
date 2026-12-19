@@ -17,10 +17,11 @@ const reached = MutableRef.make<readonly string[]>([]);
 
 /** @hime5 kikite.kikite.test.interviewer */
 const interviewer = {
-  fetch: (request: Request): Promise<Response> => {
-    MutableRef.update(reached, Arr.append(new URL(request.url).pathname));
-    return Promise.resolve(Response.json({ leads: [] }));
-  },
+  fetch: (request: Request): Effect.Effect<Response> =>
+    Effect.sync(() => {
+      MutableRef.update(reached, Arr.append(new URL(request.url).pathname));
+      return Response.json({ leads: [] });
+    }),
 };
 
 /** @hime5 kikite.kikite.test.bindings */
@@ -77,9 +78,7 @@ const WRITES = [
 const statusOf = ({ path, method, headers }: Sent): Effect.Effect<number> =>
   bindings.pipe(
     Effect.flatMap((bound) =>
-      Effect.promise(() =>
-        frontDoor(bound)(new Request(`${ORIGIN}${path}`, { method, headers, body: "{}" })),
-      ),
+      frontDoor(bound)(new Request(`${ORIGIN}${path}`, { method, headers, body: "{}" })),
     ),
     Effect.map(({ status }) => status),
   );

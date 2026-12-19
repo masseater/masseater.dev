@@ -69,10 +69,11 @@ const decodeForwarded = Schema.decodeUnknownEffect(Schema.fromJsonString(Researc
 /** @hime5 kikite.research-memory.test.forwarded */
 const forwarded = MutableRef.make(Option.none<Request>());
 
-const forward = (next: Request): Promise<Response> => {
-  MutableRef.set(forwarded, Option.some(next));
-  return Promise.resolve(Response.json({ leads: [] }));
-};
+const forward = (next: Request): Effect.Effect<Response> =>
+  Effect.sync(() => {
+    MutableRef.set(forwarded, Option.some(next));
+    return Response.json({ leads: [] });
+  });
 
 /** @hime5 kikite.research-memory.test.forwarded-text */
 const forwardedText = Effect.suspend(() => forwarded.pipe(MutableRef.get, Effect.fromOption)).pipe(

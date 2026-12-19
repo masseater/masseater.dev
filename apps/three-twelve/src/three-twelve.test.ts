@@ -38,22 +38,22 @@ const record = (call: string): void => {
 
 /** @hime5 three-twelve.three-twelve.test.player */
 const player: PlayerRpc = {
-  setToken: () => {
-    record("setToken");
-    return Promise.resolve();
-  },
-  isToken: (token) => {
-    record("isToken");
-    return Promise.resolve(token === KNOWN_TOKEN);
-  },
-  lastRun: () => {
-    record("lastRun");
-    return Promise.resolve({ status: "played" });
-  },
-  arm: () => {
-    record("arm");
-    return Promise.resolve();
-  },
+  setToken: () =>
+    Effect.sync(() => {
+      record("setToken");
+    }),
+  isToken: (token) =>
+    Effect.sync(() => {
+      record("isToken");
+    }).pipe(Effect.as(token === KNOWN_TOKEN)),
+  lastRun: () =>
+    Effect.sync(() => {
+      record("lastRun");
+    }).pipe(Effect.as({ status: "played" })),
+  arm: () =>
+    Effect.sync(() => {
+      record("arm");
+    }),
 };
 
 /** @hime5 three-twelve.three-twelve.test.audio */

@@ -52,9 +52,9 @@ const rejected = (code: number) => (): Effect.Effect<Response> =>
   Effect.succeed(new Response("", { status: code }));
 
 export const researched =
-  (forward: (next: Request) => Promise<Response>) =>
+  (forward: (next: Request) => Effect.Effect<Response>) =>
   (request: Request): Effect.Effect<Response, never, SessionsDb> =>
     withMemory(request).pipe(
-      Effect.flatMap((next) => Effect.promise(() => forward(next))),
+      Effect.flatMap(forward),
       Effect.catchTags({ SchemaError: rejected(BAD_REQUEST), StoreFailed: rejected(SERVER_ERROR) }),
     );
