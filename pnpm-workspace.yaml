@@ -61,17 +61,17 @@ catalog:
   "@better-auth/passkey": 1.7.30
   "@modelcontextprotocol/client": 2.5.0
   "@modelcontextprotocol/server": 2.5.0
-  "@r_masseater/agent-effect-plugins": 0.14.1
-  "@r_masseater/h56m": 0.13.0
+  "@r_masseater/agent-effect-plugins": 0.15.0
+  "@r_masseater/h56m": 0.15.1
   "@r_masseater/intent-book": 0.12.0
-  "@r_masseater/node-repo": 0.12.0
+  "@r_masseater/node-repo": 0.14.2
   "@r_masseater/quinvaro": 0.1.0
   "@r_masseater/react-ui": 0.5.0
   "@r_masseater/workers-otel": 0.12.0
   "@r_masseater/injection-bisect": 0.10.2
   "@r_masseater/web-vitals-flow": 0.8.0
   "@r_masseater/workers-tracing": 0.16.0
-  "@r_masseater/msch": 0.178.1
+  "@r_masseater/msch": 0.185.0
   "@r_masseater/fumx": 0.11.0
   srvx: 1.0.9
   publint: 0.3.25
