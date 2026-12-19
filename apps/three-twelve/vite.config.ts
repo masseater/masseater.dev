@@ -1,13 +1,7 @@
-import {
-  alchemyTasks,
-  deployCheckedBy,
-  rejectsUnauthenticated,
-} from "@masseater.dev/cloudflare-account/run-tasks";
+import { alchemyTasks } from "@masseater.dev/cloudflare-account/run-tasks";
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { String as Str } from "effect";
 import { defineConfig } from "vite-plus";
-
-import { BASE_PATH, ZONE } from "./src/config/index.ts";
 
 /** @hime5 three-twelve.vite.config.native */
 const NATIVE = "@snazzah/davey";
@@ -16,10 +10,11 @@ export default defineConfig({
   run: {
     tasks: {
       ...alchemyTasks,
-      "deploy:production": deployCheckedBy({
-        stage: "prod",
-        checks: [rejectsUnauthenticated(`https://${ZONE}${BASE_PATH}/play`)],
-      }),
+      retire: {
+        command:
+          "DOCKER_BIN=podman alchemy state rm masseater-dev-three-twelve/prod/Audio && DOCKER_BIN=podman alchemy destroy --stage prod --yes",
+        cache: false,
+      },
     },
   },
   pack: {
