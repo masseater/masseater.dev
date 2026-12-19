@@ -21,13 +21,16 @@ const SPEND_LIMIT = "MasseaterDev.Cloudflare.SpendLimit";
 /** @hime5 cloudflare-account.spend-limits.block */
 const BLOCK = "usage_block";
 
-/** @hime5 cloudflare-account.spend-limits.overage-cents */
-const OVERAGE_CENTS = 100;
-
 /** @hime5 cloudflare-account.spend-limits.products */
 const PRODUCTS = ["workers", "durable_objects"] as const;
 
 type Product = (typeof PRODUCTS)[number];
+
+/** @hime5 cloudflare-account.spend-limits.threshold-cents */
+const THRESHOLD_CENTS: Readonly<Record<Product, number>> = {
+  workers: 500,
+  durable_objects: 100,
+};
 
 /** @hime5 cloudflare-account.spend-limits.props */
 type SpendLimitProps = Readonly<{ product: Product; thresholdCents: number }>;
@@ -113,6 +116,7 @@ export const spendLimitProvider = succeed(SpendLimit, {
 /** @hime5 cloudflare-account.spend-limits.spend-limits */
 export const spendLimits = Effect.forEach(
   PRODUCTS,
-  (product) => SpendLimit(`SpendLimit-${product}`, { product, thresholdCents: OVERAGE_CENTS }),
+  (product) =>
+    SpendLimit(`SpendLimit-${product}`, { product, thresholdCents: THRESHOLD_CENTS[product] }),
   { concurrency: 1 },
 );
