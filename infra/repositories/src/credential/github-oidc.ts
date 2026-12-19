@@ -1,11 +1,12 @@
 import { Array as Arr, Effect, Option, Record, Schema, String as Str, pipe } from "effect";
 import { decodeProtectedHeader, jwtVerify } from "jose";
 
+import type { AppStoreEnv } from "#/api/index.ts";
 import { CREDENTIAL_BROKER_AUDIENCE } from "#/config/index.ts";
 
 import type { GitHubGrant } from "./credential-grants.ts";
 import { ISSUER, keysFor } from "./github-jwks.ts";
-import type { JwksEnv, JwksUnavailable } from "./github-jwks.ts";
+import type { JwksUnavailable } from "./github-jwks.ts";
 
 /** @hime5 repositories.github-oidc.owner */
 export const OWNER = "masseater";
@@ -73,7 +74,7 @@ const isTrusted = (claims: typeof Claims.Type): boolean =>
 export type VerifyError = Rejected | JwksUnavailable | Schema.SchemaError;
 
 /** @hime5 repositories.github-oidc.signed-request */
-export type SignedRequest = Readonly<{ request: Request; env: JwksEnv }>;
+export type SignedRequest = Readonly<{ request: Request; env: AppStoreEnv }>;
 
 const rejected = (error: unknown): Rejected => Rejected.make({ reason: String(error) });
 
@@ -84,7 +85,7 @@ export const verify = ({
   Effect.gen(function* verifyClaims() {
     const token = bearer(request);
     const header = yield* Effect.try({ try: () => decodeProtectedHeader(token), catch: rejected });
-    const keys = yield* keysFor(env.GITHUB_JWKS, Option.fromNullishOr(header.kid));
+    const keys = yield* keysFor(env, Option.fromNullishOr(header.kid));
     const { payload } = yield* Effect.tryPromise({
       try: () =>
         jwtVerify(token, keys, {

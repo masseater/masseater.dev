@@ -1,7 +1,7 @@
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 
 import type { AppStoreEnv } from "#/api/index.ts";
-import type { Claims, GitHubGrant, JwksEnv, VerifyError } from "#/credential/index.ts";
+import type { Claims, GitHubGrant, VerifyError } from "#/credential/index.ts";
 import { Rejected, postRoute, repositoryName, verify, workflowFile } from "#/credential/index.ts";
 
 import { landRepository } from "./land-repository.ts";
@@ -27,7 +27,7 @@ export type Minter = Readonly<{
 }>;
 
 /** @hime5 repositories.queue-route.queue-route */
-export type QueueRoute = Readonly<{ request: Request; env: QueueEnv & JwksEnv; minter: Minter }>;
+export type QueueRoute = Readonly<{ request: Request; env: QueueEnv; minter: Minter }>;
 
 /** @hime5 repositories.queue-route.wake */
 export type Wake = Readonly<{ claims: typeof Claims.Type; env: QueueEnv; minter: Minter }>;

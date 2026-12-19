@@ -1,13 +1,13 @@
-import { Array as Arr, Effect, Option, Result } from "effect";
+import { Array as Arr, Effect, Result } from "effect";
 import { SignJWT, exportJWK, generateKeyPair } from "jose";
 import { http } from "msw/http";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, expect, test } from "vite-plus/test";
 
+import type { AppStoreEnv } from "#/api/index.ts";
 import { CREDENTIAL_BROKER_AUDIENCE } from "#/config/index.ts";
 
 import { JwksUnavailable, refreshJwks } from "./github-jwks.ts";
-import type { JwksStore } from "./github-jwks.ts";
 import { verify } from "./github-oidc.ts";
 
 /** @hime5 repositories.github-oidc-verify.test.issuer */
@@ -97,34 +97,41 @@ const UNAVAILABLE = 503;
 /** @hime5 repositories.github-oidc-verify.test.one-write */
 const ONE_WRITE = 1;
 
-/** @hime5 repositories.github-oidc-verify.test.memory-store */
-type MemoryStore = JwksStore & Readonly<{ written: readonly string[] }>;
+type Prepared = ReturnType<AppStoreEnv["GITHUB_APP"]["prepare"]>;
 
-const valueOf = (values: ReadonlyMap<string, string>, key: string): string | null =>
-  Option.getOrNull(Option.fromNullishOr(values.get(key)));
+type Bound = ReturnType<Prepared["bind"]>;
 
-const memoryStore = (): MemoryStore => {
-  const written: string[] = [];
-  const values = new Map<string, string>();
-  return {
-    get: (key) => Promise.resolve(valueOf(values, key)),
-    put: (key, value): Promise<void> => {
-      values.set(key, value);
-      written.push(value);
-      return Promise.resolve();
-    },
-    written,
+/** @hime5 repositories.github-oidc-verify.test.counted-store */
+type CountedStore = Readonly<{ env: AppStoreEnv; writes: readonly string[] }>;
+
+const countingRuns = (bound: Bound, record: () => void): Bound => ({
+  first: (column) => bound.first(column),
+  run: (): Promise<unknown> => {
+    record();
+    return bound.run();
+  },
+});
+
+const counted = (env: AppStoreEnv): CountedStore => {
+  const writes: string[] = [];
+  const record = (): void => {
+    writes.push("run");
   };
+  const prepare = (query: string): Prepared => {
+    const prepared = env.GITHUB_APP.prepare(query);
+    return { bind: (...values) => countingRuns(prepared.bind(...values), record) };
+  };
+  return { env: { ...env, GITHUB_APP: { prepare } }, writes };
 };
 
-const signed = (token: string, store: JwksStore): ReturnType<typeof verify> =>
+const signed = (token: string, env: AppStoreEnv): ReturnType<typeof verify> =>
   verify({
     request: new Request(BROKER_URL, { headers: { authorization: `Bearer ${token}` } }),
-    env: { GITHUB_JWKS: store },
+    env,
   });
 
-const accepts = (token: string, store: JwksStore = memoryStore()): Effect.Effect<boolean> =>
-  signed(token, store).pipe(Effect.result, Effect.map(Result.isSuccess));
+const accepts = (token: string, env: AppStoreEnv): Effect.Effect<boolean> =>
+  signed(token, env).pipe(Effect.result, Effect.map(Result.isSuccess));
 
 const unreachable = (): void => {
   network.use(http.get(JWKS_URL, () => new Response("", { status: UNAVAILABLE })));
@@ -134,13 +141,15 @@ const publishing = (keys: readonly Readonly<Record<string, unknown>>[]): void =>
   network.use(http.get(JWKS_URL, () => Response.json({ keys })));
 };
 
-const acceptsEvent = (event: string): Effect.Effect<boolean> =>
-  Effect.promise(() => signers).pipe(
-    Effect.flatMap(({ pinned }) =>
-      Effect.promise(() => pinned.sign({ ...CLAIMS, event_name: event })),
-    ),
-    Effect.flatMap(accepts),
-  );
+const acceptsEvent =
+  (env: AppStoreEnv) =>
+  (event: string): Effect.Effect<boolean> =>
+    Effect.promise(() => signers).pipe(
+      Effect.flatMap(({ pinned }) =>
+        Effect.promise(() => pinned.sign({ ...CLAIMS, event_name: event })),
+      ),
+      Effect.flatMap((token) => accepts(token, env)),
+    );
 
 /** @hime5 repositories.github-oidc-verify.test.trusted */
 const TRUSTED = ["push", "schedule", "workflow_dispatch", "repository_dispatch"];
@@ -155,84 +164,92 @@ const UNTRUSTED = [
   "deployment_status",
 ];
 
-test("a job on main started by a push, a schedule or a dispatch is accepted", () =>
+test("a job on main started by a push, a schedule or a dispatch is accepted", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* trusted() {
-      const accepted = yield* Effect.forEach(TRUSTED, acceptsEvent, { concurrency: 1 });
+      const { env } = appStore();
+      const accepted = yield* Effect.forEach(TRUSTED, acceptsEvent(env), { concurrency: 1 });
 
       expect(accepted).toStrictEqual(Arr.makeBy(TRUSTED.length, () => true));
     }),
   ));
 
-test("a job on main started by any other event is rejected, including events outsiders can raise", () =>
+test("a job on main started by any other event is rejected, including events outsiders can raise", ({
+  appStore,
+}) =>
   Effect.runPromise(
     Effect.gen(function* untrusted() {
-      const accepted = yield* Effect.forEach(UNTRUSTED, acceptsEvent, { concurrency: 1 });
+      const { env } = appStore();
+      const accepted = yield* Effect.forEach(UNTRUSTED, acceptsEvent(env), { concurrency: 1 });
 
       expect(accepted).toStrictEqual(Arr.makeBy(UNTRUSTED.length, () => false));
     }),
   ));
 
-test("a token signed with an algorithm other than RS256 is rejected even when its key is published", () =>
+test("a token signed with an algorithm other than RS256 is rejected even when its key is published", ({
+  appStore,
+}) =>
   Effect.runPromise(
     Effect.gen(function* algorithm() {
       const { unpinned } = yield* Effect.promise(() => signers);
       const token = yield* Effect.promise(() => unpinned.sign(CLAIMS));
-      const accepted = yield* accepts(token);
+      const accepted = yield* accepts(token, appStore().env);
 
       expect(accepted).toBe(false);
     }),
   ));
 
-test("keys kept in the store verify a token while GitHub does not answer", () =>
+test("keys kept in the store verify a token while GitHub does not answer", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* storedKeys() {
       const { pinned } = yield* Effect.promise(() => signers);
-      const store = memoryStore();
-      yield* refreshJwks(store);
+      const { env } = appStore();
+      yield* refreshJwks(env);
       unreachable();
       const token = yield* Effect.promise(() => pinned.sign(CLAIMS));
-      const accepted = yield* accepts(token, store);
+      const accepted = yield* accepts(token, env);
 
       expect(accepted).toBe(true);
     }),
   ));
 
-test("a key that the store lacks is fetched from GitHub once and kept", () =>
+test("a key that the store lacks is fetched from GitHub once and kept", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* missingKey() {
       const { pinned, unpinned } = yield* Effect.promise(() => signers);
-      const store = memoryStore();
+      const { env } = appStore();
       publishing([unpinned.jwk]);
-      yield* refreshJwks(store);
+      yield* refreshJwks(env);
       network.resetHandlers();
       const token = yield* Effect.promise(() => pinned.sign(CLAIMS));
-      const fetched = yield* accepts(token, store);
+      const fetched = yield* accepts(token, env);
       unreachable();
-      const kept = yield* accepts(token, store);
+      const kept = yield* accepts(token, env);
 
       expect({ fetched, kept }).toStrictEqual({ fetched: true, kept: true });
     }),
   ));
 
-test("the hourly refresh writes the keys only when GitHub changed them", () =>
+test("the hourly refresh writes the keys only when GitHub changed them", ({ appStore }) =>
   Effect.runPromise(
     Effect.gen(function* refreshTwice() {
-      const store = memoryStore();
-      yield* refreshJwks(store);
-      yield* refreshJwks(store);
+      const store = counted(appStore().env);
+      yield* refreshJwks(store.env);
+      yield* refreshJwks(store.env);
 
-      expect(store.written).toHaveLength(ONE_WRITE);
+      expect(store.writes).toHaveLength(ONE_WRITE);
     }),
   ));
 
-test("without stored keys and without GitHub the broker reports the keys as unavailable, not the token as rejected", () =>
+test("without stored keys and without GitHub the broker reports the keys as unavailable, not the token as rejected", ({
+  appStore,
+}) =>
   Effect.runPromise(
     Effect.gen(function* noKeys() {
       const { pinned } = yield* Effect.promise(() => signers);
       unreachable();
       const token = yield* Effect.promise(() => pinned.sign(CLAIMS));
-      const failure = yield* signed(token, memoryStore()).pipe(Effect.flip);
+      const failure = yield* signed(token, appStore().env).pipe(Effect.flip);
 
       expect(failure).toBeInstanceOf(JwksUnavailable);
     }),

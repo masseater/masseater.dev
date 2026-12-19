@@ -6,6 +6,9 @@ import { filterStatusOk } from "effect/http/HttpClientResponse";
 import { createLocalJWKSet } from "jose";
 import type { JWTVerifyGetKey } from "jose";
 
+import { readRow, writeRow } from "#/api/index.ts";
+import type { AppStoreEnv } from "#/api/index.ts";
+
 /** @hime5 repositories.github-jwks.issuer */
 export const ISSUER = "https://token.actions.githubusercontent.com";
 
@@ -13,19 +16,10 @@ export const ISSUER = "https://token.actions.githubusercontent.com";
 const JWKS_URL = `${ISSUER}/.well-known/jwks`;
 
 /** @hime5 repositories.github-jwks.stored-key */
-const STORED_KEY = "github-actions";
+const STORED_KEY = "github_actions_jwks";
 
 /** @hime5 repositories.github-jwks.fetch-limit */
 const FETCH_LIMIT = "10 seconds";
-
-/** @hime5 repositories.github-jwks.jwks-store */
-export type JwksStore = Readonly<{
-  get: (key: string) => Promise<string | null>;
-  put: (key: string, value: string) => Promise<void>;
-}>;
-
-/** @hime5 repositories.github-jwks.jwks-env */
-export type JwksEnv = Readonly<{ GITHUB_JWKS: JwksStore }>;
 
 /** @hime5 repositories.github-jwks.jwk */
 const Jwk = Schema.StructWithRest(Schema.Struct({ kty: Schema.String, kid: Schema.String }), [
@@ -52,16 +46,17 @@ export class JwksUnavailable extends taggedError<
 const unavailable = (error: unknown): JwksUnavailable =>
   JwksUnavailable.make({ reason: String(error) });
 
-const stored = (store: JwksStore): Effect.Effect<Option.Option<Stored>> =>
+const stored = (env: AppStoreEnv): Effect.Effect<Option.Option<Stored>> =>
   Effect.gen(function* readStored() {
-    const value = yield* Effect.tryPromise({
-      try: () => store.get(STORED_KEY),
-      catch: unavailable,
-    });
-    const text = yield* Effect.fromNullishOr(value);
+    const text = yield* readRow({ env, name: STORED_KEY }).pipe(Effect.flatMap(Effect.fromOption));
     const keys = yield* Schema.decodeEffect(KeySet)(text);
     return { text, keys };
-  }).pipe(Effect.option);
+  }).pipe(
+    Effect.option,
+    Effect.catchCause((cause) =>
+      Effect.logWarning("jwks.read_failed", cause).pipe(Effect.as(Option.none())),
+    ),
+  );
 
 /** @hime5 repositories.github-jwks.download */
 const download = get(JWKS_URL).pipe(
@@ -80,8 +75,8 @@ const published: Effect.Effect<Keys, JwksUnavailable> = Effect.tryPromise({
   catch: unavailable,
 });
 
-const remember = (store: JwksStore, text: string): Effect.Effect<void> =>
-  Effect.tryPromise({ try: () => store.put(STORED_KEY, text), catch: unavailable }).pipe(
+const remember = (env: AppStoreEnv, text: string): Effect.Effect<void> =>
+  writeRow({ env, name: STORED_KEY, value: text }).pipe(
     Effect.catchCause((cause) => Effect.logWarning("jwks.store_failed", cause)),
   );
 
@@ -91,14 +86,14 @@ const sameText =
     previous.text === text;
 
 const refreshed = (
-  store: JwksStore,
+  env: AppStoreEnv,
   previous: Option.Option<Stored>,
 ): Effect.Effect<Keys, JwksUnavailable> =>
   Effect.gen(function* refreshKeys() {
     const keys = yield* published;
     const text = yield* Schema.encodeEffect(KeySet)(keys).pipe(Effect.mapError(unavailable));
     if (!pipe(previous, Option.exists(sameText(text)))) {
-      yield* remember(store, text);
+      yield* remember(env, text);
     }
     return keys;
   });
@@ -116,25 +111,25 @@ const covers =
     });
 
 export const keysFor = (
-  store: JwksStore,
+  env: AppStoreEnv,
   kid: Option.Option<string>,
 ): Effect.Effect<JWTVerifyGetKey, JwksUnavailable> =>
   Effect.gen(function* lookUpKeys() {
-    const found = yield* stored(store);
+    const found = yield* stored(env);
     const keys = yield* pipe(
       found,
       Option.filter(covers(kid)),
       Option.match({
         onSome: (known) => Effect.succeed(known.keys),
-        onNone: () => refreshed(store, found),
+        onNone: () => refreshed(env, found),
       }),
     );
     return createLocalJWKSet({ keys: [...keys.keys] });
   });
 
-export const refreshJwks = (store: JwksStore): Effect.Effect<void> =>
-  stored(store).pipe(
-    Effect.flatMap((found) => refreshed(store, found)),
+export const refreshJwks = (env: AppStoreEnv): Effect.Effect<void> =>
+  stored(env).pipe(
+    Effect.flatMap((found) => refreshed(env, found)),
     Effect.asVoid,
     Effect.catchTag("JwksUnavailable", ({ reason }) =>
       Effect.logWarning("jwks.unavailable").pipe(Effect.annotateLogs({ reason })),

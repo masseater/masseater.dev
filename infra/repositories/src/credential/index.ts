@@ -29,6 +29,5 @@ export {
 } from "./github-oidc.ts";
 export type { Claims, VerifyError } from "./github-oidc.ts";
 export { refreshJwks } from "./github-jwks.ts";
-export type { JwksEnv } from "./github-jwks.ts";
 export { answeredAs, postRoute } from "./route-response.ts";
 export { brokerIdToken, issued } from "./broker-client.ts";

@@ -43,6 +43,9 @@ export type StoreRow = Readonly<{ env: AppStoreEnv; name: string }>;
 /** @hime5 repositories.app-store.sealed-entry */
 export type SealedEntry = StoreRow & Readonly<{ plaintext: string }>;
 
+/** @hime5 repositories.app-store.row-write */
+export type RowWrite = StoreRow & Readonly<{ value: string }>;
+
 /** @hime5 repositories.app-store.row-swap */
 export type RowSwap = StoreRow & Readonly<{ expected: Option.Option<string>; value: string }>;
 
@@ -68,6 +71,9 @@ export const readRow = ({ env, name }: StoreRow): Effect.Effect<Option.Option<st
   cell(env.GITHUB_APP.prepare(SELECT).bind(name), "value");
 
 const absentOr = Option.getOrElse(() => ABSENT);
+
+export const writeRow = ({ env, name, value }: RowWrite): Effect.Effect<void> =>
+  Effect.promise(() => env.GITHUB_APP.prepare(UPSERT).bind(name, value).run()).pipe(Effect.asVoid);
 
 export const swapRow = ({ env, name, expected, value }: RowSwap): Effect.Effect<boolean> =>
   cell(env.GITHUB_APP.prepare(SWAP).bind(name, value, absentOr(expected)), "key").pipe(
