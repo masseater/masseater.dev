@@ -1,7 +1,7 @@
 import { Array as Arr, Effect, Option, Record as Rec, Schema, pipe } from "effect";
 
 import type { QueuedEnv } from "#/api/index.ts";
-import type { Claims, JwksEnv, VerifyError } from "#/credential/index.ts";
+import type { Claims, VerifyError } from "#/credential/index.ts";
 import { EXPOSURE_GRANT_KEY, Rejected, answeredAs, grantKeys, verify } from "#/credential/index.ts";
 import { LedgerJson, ReportJson, notify, remember } from "#/report-exposure/exposure-ledger.ts";
 
@@ -12,7 +12,7 @@ const LEDGER_PATH = "/exposure/ledger";
 const REPORT_PATH = "/exposure/report";
 
 /** @hime5 repositories.exposure.exposure-route */
-export type ExposureRoute = Readonly<{ request: Request; env: QueuedEnv & JwksEnv }>;
+export type ExposureRoute = Readonly<{ request: Request; env: QueuedEnv }>;
 
 const authorized = (route: ExposureRoute): Effect.Effect<typeof Claims.Type, VerifyError> =>
   verify(route).pipe(
