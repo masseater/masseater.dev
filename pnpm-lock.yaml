@@ -1105,6 +1105,9 @@ importers:
       '@effect/atom-react':
         specifier: catalog:stack
         version: 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(react@19.3.1)(scheduler@0.28.0)
+      '@fontsource-variable/roboto-flex':
+        specifier: 'catalog:'
+        version: 5.3.2
       '@r_masseater/node-repo':
         specifier: 'catalog:'
         version: 0.14.2(9e4470a75e44cad8c5a52921d4558368)
