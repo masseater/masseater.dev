@@ -34,7 +34,7 @@
       "hiDecay": 1.5,
       "hard": 3,
       "len": 1,
-      "gain": 1
+      "gain": 1.6
     },
     "auto": { "on": true, "rate": 4, "amp": 0.8 },
     "events": []
@@ -64,5 +64,25 @@
       { "at": 1.2, "type": "target", "x": 0.05, "y": 0.05 },
       { "at": 1.6, "type": "target", "x": 0, "y": 0 }
     ]
+  },
+  {
+    "name": "soft-auto-96k",
+    "sampleRate": 96000,
+    "seconds": 1,
+    "params": {
+      "count": 28,
+      "material": 0,
+      "decay": 1,
+      "pitch": 1,
+      "rest": 0.5,
+      "bright": 0,
+      "spread": 1,
+      "hiDecay": 1,
+      "hard": 0.2,
+      "len": 1,
+      "gain": 1
+    },
+    "auto": { "on": true, "rate": 2.6, "amp": 0.5 },
+    "events": []
   }
 ]

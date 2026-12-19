@@ -22,6 +22,16 @@ fn hand(engine: &mut Engine) -> [f32; 3] {
     snapshot.hand
 }
 
+fn hung(engine: &mut Engine) -> Vec<[f32; 3]> {
+    let mut snapshot = Box::new(Snapshot::default());
+    engine.snapshot(&mut snapshot);
+    let [x, y, z] = snapshot.hand;
+    snapshot.pods[..snapshot.count]
+        .iter()
+        .map(|pod| [pod.x - x, pod.y - y, pod.z - z])
+        .collect()
+}
+
 fn resting() -> Engine {
     let mut engine = Engine::new(48_000.0, Params::default(), STILL);
     energy(&mut engine, 3.0);
@@ -54,14 +64,25 @@ fn placing_the_hand_moves_it_without_a_sound() {
     let mut origin = Engine::new(48_000.0, Params::default(), STILL);
     let still = energy(&mut origin, 0.5);
     let mut placed = Engine::new(48_000.0, Params::default(), STILL);
-    placed.place(0.2, -0.1, -0.2);
-    assert_eq!(hand(&mut placed), [0.2, -0.1, -0.2]);
-    let after = energy(&mut placed, 0.5);
-    assert!(
-        after < still * 1.1,
-        "placing the hand rattles the pods: {after}, staying still makes {still}"
-    );
-    assert_eq!(hand(&mut placed), [0.2, -0.1, -0.2]);
+    for to in [[0.2, -0.1, -0.2], [-0.25, 0.1, 0.15]] {
+        let before = hung(&mut placed);
+        placed.place(to[0], to[1], to[2]);
+        assert_eq!(hand(&mut placed), to.map(|v: f64| v as f32));
+        for (pod, (was, now)) in before.iter().zip(hung(&mut placed)).enumerate() {
+            for a in 0..3 {
+                assert!(
+                    (was[a] - now[a]).abs() < 1e-5,
+                    "pod {pod} moved against the hand placed at {to:?}: {was:?} to {now:?}"
+                );
+            }
+        }
+        let after = energy(&mut placed, 0.5);
+        assert!(
+            after < still * 1.1,
+            "placing the hand at {to:?} rattles the pods: {after}, staying still makes {still}"
+        );
+        assert_eq!(hand(&mut placed), to.map(|v: f64| v as f32));
+    }
 }
 
 #[test]
