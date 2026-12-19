@@ -38,7 +38,6 @@
           "mosaic",
           "@masseater.dev/cloudflare-account",
           "@masseater.dev/entry-markdown",
-          "@masseater.dev/nembrook",
           "@masseater.dev/plover",
           "@masseater.dev/sloppedia",
           "ocr-decide",
