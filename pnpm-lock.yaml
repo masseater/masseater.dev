@@ -426,9 +426,6 @@ catalogs:
     '@snazzah/davey':
       specifier: 0.2.0
       version: 0.2.0
-    '@soundtouchjs/core':
-      specifier: 2.1.1
-      version: 2.1.1
     '@stefanprobst/rehype-extract-toc':
       specifier: 3.0.0
       version: 3.0.0
@@ -567,9 +564,6 @@ catalogs:
     hyparquet:
       specifier: 1.35.0
       version: 1.35.0
-    idb-keyval:
-      specifier: 6.3.0
-      version: 6.3.0
     jose:
       specifier: 6.3.1
       version: 6.3.1
@@ -684,9 +678,6 @@ catalogs:
     simple-statistics:
       specifier: 8.0.0
       version: 8.0.0
-    spessasynth_core:
-      specifier: 4.4.16
-      version: 4.4.16
     srvx:
       specifier: 1.0.9
       version: 1.0.9
@@ -2734,52 +2725,6 @@ importers:
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.15.1(cd3cab15eb7ba5309df53886c4ff36e4)
-      vite-plus:
-        specifier: catalog:stack
-        version: 1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
-
-  libs/nembrook:
-    dependencies:
-      '@masseater.dev/plover':
-        specifier: workspace:*
-        version: link:../plover
-      '@r_masseater/node-repo':
-        specifier: 'catalog:'
-        version: 0.14.2(388a364ff2c1d3658bea6f01317d821f)
-      '@r_masseater/quinvaro':
-        specifier: 'catalog:'
-        version: 0.1.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(minimatch@11.0.12)
-      '@soundtouchjs/core':
-        specifier: 'catalog:'
-        version: 2.1.1
-      effect:
-        specifier: catalog:stack
-        version: 4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)
-      idb-keyval:
-        specifier: 'catalog:'
-        version: 6.3.0
-      lucide:
-        specifier: 'catalog:'
-        version: 1.89.0
-      spessasynth_core:
-        specifier: 'catalog:'
-        version: 4.4.16
-    devDependencies:
-      '@effect/vitest':
-        specifier: 'catalog:'
-        version: 4.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(vitest@5.1.2)
-      '@r_masseater/workers-otel':
-        specifier: 'catalog:'
-        version: 0.15.1(cd3cab15eb7ba5309df53886c4ff36e4)
-      happy-dom:
-        specifier: 'catalog:'
-        version: 21.0.4
-      typescript:
-        specifier: catalog:stack
-        version: 7.1.0-beta
-      vite:
-        specifier: 'catalog:'
-        version: '@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)'
       vite-plus:
         specifier: catalog:stack
         version: 1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -8745,12 +8690,6 @@ packages:
     resolution: {integrity: sha512-jyWNLQ9Irp8Pdeiv/cQRUxI7UuUxL4KgfgdcAJjpvqKA3/DZ1qrE+JnfnEQN2yG1DGcxPT7+E4WOprhoGu0JDQ==}
     engines: {node: '>= 10'}
 
-  '@soundtouchjs/core@2.1.1':
-    resolution: {integrity: sha512-ccBiG9/zHdM1Sx1RUkXWBgRYFI1HCiUHHwRK8gAvVNgmcafBgUzRP6Czn7pUPcHgSQus+i3Eu3DlfBR24wqspA==}
-
-  '@soundtouchjs/interpolation-strategy-lanczos@2.1.1':
-    resolution: {integrity: sha512-EX4qVLnOJ9pKfL7iSPJSJDKDAoZ4d7JO7KTKMPVo2XIhlmT/2hTZC5dWL/R9Jv3XC7kyQeteeGcogWP6DPi47A==}
-
   '@speed-highlight/core@1.2.24':
     resolution: {integrity: sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw==}
 
@@ -11298,9 +11237,6 @@ packages:
   fflate@0.7.5:
     resolution: {integrity: sha512-QieYf//cis6ywHNi5qW1+PXPQ4bC+XVJAtS4AXIML8P76GroEiOxm/oQtn1f02UkJY1+KsXMJcC+R2v/Eg4G3g==}
 
-  fflate@0.8.3:
-    resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
-
   fflate@0.8.4:
     resolution: {integrity: sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==}
 
@@ -13629,9 +13565,6 @@ packages:
     resolution: {integrity: sha512-DI7/OuAUD+GMpR6dmu8lliO2Wg5zfeh+/xsdyJZCzd8o5JgFUjCeLsBDuZjIQJdwXS3J0L/uZYrELKYqx+PXog==}
     engines: {node: '>=8.0'}
 
-  spessasynth_core@4.4.16:
-    resolution: {integrity: sha512-2/wq9pcn5ER2/wQxVThX6ARBjL3saMR5SSSD5pGyf5huU/ywbqTRpMWTpNgAtnLtR81OebBQRmInHQZWU2dsSg==}
-
   split2@4.2.0:
     resolution: {integrity: sha512-UcjcJOWknrNkF6PLX83qcHM6KHgVKNkV62Y8a5uYDVv9ydGQVwAHMKqHdJje1VTWpljG0WYpCDhrCdAOYH4TWg==}
     engines: {node: '>= 10.x'}
@@ -13662,10 +13595,6 @@ packages:
   statuses@2.0.2:
     resolution: {integrity: sha512-DvEy55V3DB7uknRo+4iOGT5fP1slR8wQohVdknigZPMpMstaKJQWhwiYBACJE3Ul2pTnATihhBYnRhZQHGBiRw==}
     engines: {node: '>= 0.8'}
-
-  stb-vorbis@0.0.8:
-    resolution: {integrity: sha512-Ie2aMUt/su9FkfDefNy0Zmbx1U3/UO8MQU0vpdPfrymgGL4DaWXt17aT6KX7ZjrpLHicij4x+e3pTtGQEP3duw==}
-    engines: {node: '>=18'}
 
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
@@ -19631,12 +19560,6 @@ snapshots:
       - '@emnapi/core'
       - '@emnapi/runtime'
 
-  '@soundtouchjs/core@2.1.1':
-    dependencies:
-      '@soundtouchjs/interpolation-strategy-lanczos': 2.1.1
-
-  '@soundtouchjs/interpolation-strategy-lanczos@2.1.1': {}
-
   '@speed-highlight/core@1.2.24': {}
 
   '@stablelib/base64@1.0.1': {}
@@ -21977,8 +21900,6 @@ snapshots:
       web-streams-polyfill: 3.3.3
 
   fflate@0.7.5: {}
-
-  fflate@0.8.3: {}
 
   fflate@0.8.4: {}
 
@@ -25002,11 +24923,6 @@ snapshots:
       image-ssim: 0.2.0
       jpeg-js: 0.4.4
 
-  spessasynth_core@4.4.16:
-    dependencies:
-      fflate: 0.8.3
-      stb-vorbis: 0.0.8
-
   split2@4.2.0: {}
 
   sprintf-js@1.0.3: {}
@@ -25037,8 +24953,6 @@ snapshots:
       fast-sha256: 1.3.0
 
   statuses@2.0.2: {}
-
-  stb-vorbis@0.0.8: {}
 
   std-env@4.3.0: {}
 

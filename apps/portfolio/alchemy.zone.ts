@@ -1,14 +1,14 @@
 import { DNS, Rum, Ruleset, Zone, providers, state } from "@alchemy.run/cloudflare";
-import { spendLimitProvider, zoneResources } from "@masseater.dev/cloudflare-account/zone";
+import { zoneResources } from "@masseater.dev/cloudflare-account/zone";
 import { SECURITY_HEADERS_CREDENTIALLESS as SECURITY_HEADERS } from "@r_masseater/workers-otel/security-headers";
 import { Stack } from "alchemy";
 import type { CompiledStack } from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";
-import { Effect, Layer, Record as Rec, pipe } from "effect";
+import { Effect, Record as Rec, pipe } from "effect";
 import type { ConfigError } from "effect/Config";
 
 import { APP_NAME, PREFIX } from "./src/app-name.ts";
-import { DOMAIN, MOVED_HOSTS, MOVED_HOST_RULES } from "./src/config/index.ts";
+import { DOMAIN, MOVED_HOSTS, MOVED_HOST_RULES, STATE_OBSERVABILITY } from "./src/config/index.ts";
 
 /** @hime5 portfolio.alchemy.zone.cloudflare-responses */
 const CLOUDFLARE_RESPONSES =
@@ -55,17 +55,11 @@ const NO_MAIL_TEXTS = {
 /** @hime5 portfolio.alchemy.zone.null-mx */
 const NULL_MX = { name: "@", type: "MX", content: ".", priority: 0 } as const;
 
-/** @hime5 portfolio.alchemy.zone.state-observability */
-const STATE_OBSERVABILITY = {
-  enabled: true,
-  logs: { enabled: true, invocationLogs: false },
-};
-
 /** @hime5 portfolio.alchemy.zone.stack */
 const stack: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
   `${PREFIX}zone`,
   {
-    providers: Layer.provideMerge(spendLimitProvider, providers()),
+    providers: providers(),
     state: state({ observability: STATE_OBSERVABILITY }),
   },
   Effect.gen(function* zone() {
