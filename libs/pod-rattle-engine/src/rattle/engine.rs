@@ -284,8 +284,13 @@ impl Engine {
                 pod.v = [0.0; 3];
             }
         }
-        for pod in &mut self.pods[self.n..old.max(self.n)] {
-            pod.active = 0;
+        for i in self.n..old.max(self.n) {
+            self.pods[i].active = 0;
+            self.banks[i].y1 = [0.0; MODES];
+            self.banks[i].y2 = [0.0; MODES];
+            for row in self.ring.chunks_exact_mut(VOICES) {
+                row[i * MODES..][..MODES].fill(0.0);
+            }
         }
         self.retune();
     }
@@ -592,5 +597,40 @@ impl Engine {
             };
             pod.flash *= 0.78;
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::rattle::Material;
+
+    fn sounding(engine: &Engine, pods: std::ops::Range<usize>) -> bool {
+        pods.into_iter().any(|i| {
+            let bank = &engine.banks[i];
+            bank.y1.iter().chain(bank.y2.iter()).any(|v| *v != 0.0)
+                || engine
+                    .ring
+                    .chunks_exact(VOICES)
+                    .any(|row| row[i * MODES..][..MODES].iter().any(|v| *v != 0.0))
+        })
+    }
+
+    #[test]
+    fn pods_removed_by_a_smaller_count_keep_no_sound() {
+        let mut params = Params {
+            count: MAX_PODS,
+            ..Material::Steel.params()
+        };
+        let mut engine = Engine::new(48_000.0, params, AutoShake::default());
+        let mut left = vec![0.0; 4_800];
+        let mut right = vec![0.0; 4_800];
+        engine.stroke(1.0);
+        engine.render(&mut left, &mut right);
+        assert!(sounding(&engine, 4..MAX_PODS));
+
+        params.count = 4;
+        engine.set_params(params);
+        assert!(!sounding(&engine, 4..MAX_PODS));
     }
 }
