@@ -1,11 +1,9 @@
 import { writeRequestMetric } from "@r_masseater/workers-otel/analytics-engine";
-import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
-import { Clock, Effect, Exit, Logger, Option, Predicate } from "effect";
+import { Clock, Effect, Exit, Option, Predicate } from "effect";
 
 import { APP_NAME } from "#/app-name.ts";
 import { withCacheStore } from "#/cache-store.ts";
 import type { CacheBindings } from "#/cache-store.ts";
-import { sweep } from "#/sweep-entries/index.ts";
 
 import { routed } from "./routes.ts";
 
@@ -23,8 +21,6 @@ const HTTP_INTERNAL_ERROR = 500;
 
 /** @hime5 task-cache.cache.zero */
 const ZERO = 0;
-
-const runLogged = runner(Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]));
 
 const cacheStatusOf = (method: string, status: number): string => {
   if (method === "GET" && status === HTTP_OK) {
@@ -68,7 +64,8 @@ const recordFetchMetric = (
     });
   });
 
-const timedFetch = (request: Request, env: CacheBindings): Effect.Effect<Response> =>
+/** @internal */
+export const fetchCache = (request: Request, env: CacheBindings): Effect.Effect<Response> =>
   Effect.gen(function* handleFetch() {
     const startedAt = yield* Clock.currentTimeMillis;
     return yield* routed(request).pipe(
@@ -76,15 +73,3 @@ const timedFetch = (request: Request, env: CacheBindings): Effect.Effect<Respons
       Effect.onExit((exit) => recordFetchMetric({ request, env, startedAt }, exit)),
     );
   });
-
-/** @internal */
-export const fetchCache = (request: Request, env: CacheBindings): Promise<Response> =>
-  runLogged(timedFetch(request, env));
-
-/** @hime5 task-cache.cache.worker */
-const worker: ExportedHandler<CacheBindings> = {
-  fetch: (request, env) => fetchCache(request, env),
-  scheduled: (_controller, env) => runLogged(sweep.pipe(withCacheStore(env))),
-};
-
-export default worker;

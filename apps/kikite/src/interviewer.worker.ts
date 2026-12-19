@@ -1,7 +1,7 @@
-import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
-import { DurableObject } from "cloudflare:workers";
-import type { env as workerEnv } from "cloudflare:workers";
-import { Duration, Effect, Logger, Option, Schedule } from "effect";
+import { DurableObject, DurableObjectState, SecretsStore } from "@alchemy.run/cloudflare";
+import { Duration, Effect, Option, Schedule } from "effect";
+import { HttpServerRequest, toWeb } from "effect/http/HttpServerRequest";
+import { fromWeb } from "effect/http/HttpServerResponse";
 
 import { withoutCredentials } from "#/caller-credentials.ts";
 import {
@@ -11,26 +11,28 @@ import {
   INTERVIEWER_INSTANCE,
   INTERVIEWER_STARTUP,
 } from "#/config/index.ts";
+import { ClaudeToken, InterviewerImage } from "#/resources.ts";
 
-import { frontDoor } from "./front-door.ts";
 import { down } from "./interviewer-down.ts";
 import type { InterviewerDown } from "./interviewer-down.ts";
 
-/** @hime5 kikite.kikite.logger */
-const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
-const runLogged = runner(logger);
-
-/** @hime5 kikite.kikite.service-unavailable */
+/** @hime5 kikite.interviewer-worker.service-unavailable */
 const SERVICE_UNAVAILABLE = 503;
 
-/** @hime5 kikite.kikite.container-origin */
+/** @hime5 kikite.interviewer-worker.container-origin */
 const CONTAINER_ORIGIN = "http://interviewer";
 
-/** @hime5 kikite.kikite.startup-retry */
+/** @hime5 kikite.interviewer-worker.startup-retry */
 const STARTUP_RETRY = {
   schedule: Schedule.spaced(INTERVIEWER_STARTUP.spacing),
   times: INTERVIEWER_STARTUP.probes,
 } as const;
+
+/** @hime5 kikite.interviewer-worker.web-request */
+const webRequest = HttpServerRequest.pipe(
+  Effect.flatMap((request) => toWeb(request)),
+  Effect.mapError(down),
+);
 
 const start = Effect.fn("kikite.startInterviewer")(function* start(
   container: Container,
@@ -69,8 +71,8 @@ const containerUrl = (url: string): string => {
   return `${CONTAINER_ORIGIN}${pathname}${search}`;
 };
 
-const containerOf = (ctx: DurableObjectState): Effect.Effect<Container, InterviewerDown> =>
-  Effect.fromOption(Option.fromUndefinedOr(ctx.container), () =>
+const containerOf = (container: Container | undefined): Effect.Effect<Container, InterviewerDown> =>
+  Effect.fromOption(Option.fromUndefinedOr(container), () =>
     down("the durable object has no container"),
   );
 
@@ -92,27 +94,27 @@ const forward = Effect.fn("kikite.forward")(function* forward(
   }).pipe(Effect.retry(STARTUP_RETRY));
 });
 
-export class Interviewer extends DurableObject {
-  public override fetch(request: Request): Promise<Response> {
-    return runLogged(
-      containerOf(this.ctx).pipe(
-        Effect.flatMap((container) =>
-          forward(container, this.env.CLAUDE_CODE_OAUTH_TOKEN, request),
-        ),
-        Effect.catchTag("InterviewerDown", ({ message }) =>
-          Effect.logError("kikite.interviewerDown").pipe(
-            Effect.annotateLogs({ message }),
-            Effect.as(new Response(message, { status: SERVICE_UNAVAILABLE })),
+export class Interviewer extends DurableObject<Interviewer>()(
+  "Interviewer",
+  Effect.all([InterviewerImage, ClaudeToken], { concurrency: 1 }).pipe(
+    Effect.flatMap(([, token]) => SecretsStore.ReadSecret(token)),
+    Effect.map((secret) =>
+      Effect.gen(function* interviewerInstance() {
+        const { raw } = yield* DurableObjectState;
+        const answer = Effect.all([containerOf(raw.container), secret.raw, webRequest], {
+          concurrency: 1,
+        }).pipe(
+          Effect.flatMap(([container, bound, request]) => forward(container, bound, request)),
+          Effect.catchTag("InterviewerDown", ({ message }) =>
+            Effect.logError("kikite.interviewerDown").pipe(
+              Effect.annotateLogs({ message }),
+              Effect.as(new Response(message, { status: SERVICE_UNAVAILABLE })),
+            ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-/** @hime5 kikite.kikite.worker */
-const worker: ExportedHandler<typeof workerEnv> = {
-  fetch: (request, env) => frontDoor(env)(request),
-};
-
-export default worker;
+        );
+        return { fetch: answer.pipe(Effect.map((response) => fromWeb(response))) };
+      }),
+    ),
+    Effect.provide(SecretsStore.ReadSecretBinding),
+  ),
+) {}

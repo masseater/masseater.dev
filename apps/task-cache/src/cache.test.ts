@@ -80,7 +80,7 @@ test("records Analytics Engine request stats on fetch calls", () =>
     const request = new Request("https://task-cache.masseater.dev/v1/artifacts/unknown-key", {
       headers: { "cf-bot-category": "automated" },
     });
-    const response = yield* Effect.promise(() => fetchCache(request, bindings));
+    const response = yield* fetchCache(request, bindings);
     const blobs = pipe(
       Arr.get(points, FIRST_INDEX),
       Option.flatMap((point) => Option.fromUndefinedOr(point.blobs)),

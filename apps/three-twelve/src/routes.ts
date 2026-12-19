@@ -6,10 +6,10 @@ import { nextPlayAt } from "#/perform-alarm/index.ts";
 
 /** @hime5 three-twelve.routes.player-rpc */
 export type PlayerRpc = Readonly<{
-  setToken: (token: string) => Promise<void>;
-  isToken: (token: string) => Promise<boolean>;
-  arm: (startAt: number) => Promise<void>;
-  lastRun: () => Promise<unknown>;
+  setToken: (token: string) => Effect.Effect<void>;
+  isToken: (token: string) => Effect.Effect<boolean>;
+  arm: (startAt: number) => Effect.Effect<void>;
+  lastRun: () => Effect.Effect<unknown>;
 }>;
 
 /** @hime5 three-twelve.routes.audio-store */
@@ -35,10 +35,10 @@ export class Stage extends Context.Service<Stage, StageBindings>()("three-twelve
 type Handler = (request: Request) => Effect.Effect<Response, Rejected, Stage>;
 
 const onPlayer = Effect.fn("three-twelve.onPlayer")(function* onPlayer<Found>(
-  call: (player: PlayerRpc) => Promise<Found>,
+  call: (player: PlayerRpc) => Effect.Effect<Found>,
 ) {
   const { player } = yield* Stage;
-  return yield* Effect.promise(() => call(player));
+  return yield* call(player);
 });
 
 /** @hime5 three-twelve.routes.bot-prefix */

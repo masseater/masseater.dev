@@ -10,6 +10,7 @@
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "catalog:",
     "@effect/atom-react": "catalog:stack",
+    "@fontsource-variable/roboto-flex": "catalog:",
     "@r_masseater/node-repo": "catalog:",
     "@r_masseater/react-ui": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
