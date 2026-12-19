@@ -1,7 +1,6 @@
 /** @hime5 repositories.access-sites.oauth-sites */
 export const OAUTH_SITE = {
   personal: "personal.masseater.dev",
-  kikite: "kikite.masseater.dev",
   yohaku: "yohaku.masseater.dev",
   portal: "portal.masseater.dev",
   sundries: "sundries.masseater.dev",
@@ -13,7 +12,6 @@ export const OAUTH_SITE = {
 
 export const ACCESS_SITES = [
   OAUTH_SITE.personal,
-  OAUTH_SITE.kikite,
   OAUTH_SITE.yohaku,
   OAUTH_SITE.portal,
   OAUTH_SITE.sundries,
