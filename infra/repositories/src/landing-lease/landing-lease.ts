@@ -6,8 +6,11 @@ import type { AppStoreEnv } from "#/api/index.ts";
 /** @hime5 repositories.landing-lease.lease */
 export const LEASE = Duration.toMillis(Duration.fromInputUnsafe("5 minutes"));
 
+/** @hime5 repositories.landing-lease.renewals-per-lease */
+const RENEWALS_PER_LEASE = 2;
+
 /** @hime5 repositories.landing-lease.renewal */
-const RENEWAL = Duration.millis(LEASE / 2);
+const RENEWAL = Duration.millis(LEASE / RENEWALS_PER_LEASE);
 
 /** @hime5 repositories.landing-lease.landing-lease.lease */
 const Lease = Schema.Struct({ until: Schema.Finite, holder: Schema.Finite }).pipe(
@@ -35,6 +38,20 @@ const leaseFrom = (holder: number): Effect.Effect<string> =>
     Effect.orDie,
   );
 
+/** @hime5 repositories.landing-lease.taking */
+type Taking = Readonly<{ env: AppStoreEnv; name: string; previous: Option.Option<string> }>;
+
+const taken = ({ env, name, previous }: Taking): Effect.Effect<Option.Option<Held>> =>
+  Effect.gen(function* takeLease() {
+    const holder = yield* Random.nextInt;
+    const value = yield* leaseFrom(holder);
+    const swapped = yield* swapRow({ env, name, expected: previous, value });
+    if (!swapped) {
+      return Option.none<Held>();
+    }
+    return Option.some({ holder, stored: yield* Ref.make(value) });
+  });
+
 const acquire = ({ env, repositoryId }: Leasing): Effect.Effect<Option.Option<Held>> =>
   Effect.gen(function* acquireLease() {
     const name = rowOf(repositoryId);
@@ -43,13 +60,7 @@ const acquire = ({ env, repositoryId }: Leasing): Effect.Effect<Option.Option<He
     if (Option.exists(previous, (stored) => isLive(stored, now))) {
       return Option.none<Held>();
     }
-    const holder = yield* Random.nextInt;
-    const value = yield* leaseFrom(holder);
-    const swapped = yield* swapRow({ env, name, expected: previous, value });
-    if (!swapped) {
-      return Option.none<Held>();
-    }
-    return Option.some({ holder, stored: yield* Ref.make(value) });
+    return yield* taken({ env, name, previous });
   });
 
 const renewed = ({ env, repositoryId }: Leasing, held: Held): Effect.Effect<boolean> =>

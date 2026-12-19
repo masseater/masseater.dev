@@ -1,4 +1,4 @@
-import { Array as Arr, Effect, Record, Result } from "effect";
+import { Array as Arr, Effect, Record, Result, pipe } from "effect";
 import { SignJWT, exportJWK, generateKeyPair } from "jose";
 import { http } from "msw/http";
 import { setupServer } from "msw/node";
@@ -167,20 +167,37 @@ type Claim = keyof typeof FORGED;
 /** @hime5 repositories.github-oidc-verify.test.attempt */
 type Attempt = Readonly<{ forged: readonly Claim[]; event: string }>;
 
-const subsetsOf = (keys: readonly Claim[]): readonly (readonly Claim[])[] =>
-  Arr.reduce(keys, Arr.of<readonly Claim[]>([]), (subsets, key) => [
-    ...subsets,
-    ...Arr.map(subsets, (subset) => [...subset, key]),
-  ]);
+/** @hime5 repositories.github-oidc-verify.test.forgeries */
+const FORGERIES: readonly (readonly Claim[])[] = [
+  [],
+  ["repository_owner"],
+  ["repository_owner_id"],
+  ["ref"],
+  ["repository_owner", "repository_owner_id"],
+  ["repository_owner", "ref"],
+  ["repository_owner_id", "ref"],
+  ["repository_owner", "repository_owner_id", "ref"],
+];
 
 /** @hime5 repositories.github-oidc-verify.test.attempts */
-const ATTEMPTS: readonly Attempt[] = Arr.flatMap(subsetsOf(Record.keys(FORGED)), (forged) =>
-  Arr.map([...TRUSTED, ...UNTRUSTED], (event) => ({ forged, event })),
+const ATTEMPTS: readonly Attempt[] = pipe(
+  FORGERIES,
+  Arr.flatMap((forged) =>
+    pipe(
+      [...TRUSTED, ...UNTRUSTED],
+      Arr.map((event) => ({ forged, event })),
+    ),
+  ),
 );
 
 const claimsOf = ({ forged, event }: Attempt): Readonly<Record<string, string>> => ({
   ...CLAIMS,
-  ...Object.fromEntries(Arr.map(forged, (key) => [key, FORGED[key]])),
+  ...Record.fromEntries(
+    pipe(
+      forged,
+      Arr.map((key): readonly [string, string] => [key, FORGED[key]]),
+    ),
+  ),
   event_name: event,
 });
 
@@ -193,7 +210,7 @@ const acceptsAttempt =
     );
 
 const trustworthy = ({ forged, event }: Attempt): boolean =>
-  Arr.isArrayEmpty(forged) && TRUSTED.includes(event);
+  Arr.isReadonlyArrayEmpty(forged) && TRUSTED.includes(event);
 
 test("a token is accepted exactly when its owner, owner id and ref are masseater's main and a trusted event started its job", ({
   appStore,
@@ -204,7 +221,7 @@ test("a token is accepted exactly when its owner, owner id and ref are masseater
       yield* refreshJwks(env);
       const accepted = yield* Effect.forEach(ATTEMPTS, acceptsAttempt(env), { concurrency: 1 });
 
-      expect(accepted).toStrictEqual(Arr.map(ATTEMPTS, trustworthy));
+      expect(accepted).toStrictEqual(pipe(ATTEMPTS, Arr.map(trustworthy)));
     }),
   ));
 
