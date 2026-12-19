@@ -42,6 +42,7 @@ export interface Public {
   readonly origin: `https://${string}`;
   readonly image: `/${string}`;
   readonly indexed: boolean;
+  readonly routes: readonly `/${string}`[];
   readonly redirects?: Readonly<Record<`/${string}`, `/${string}`>>;
   readonly gone?: readonly `/${string}`[];
 }
@@ -73,6 +74,57 @@ export type WithNotFound<Routes> =
     : Readonly<{
         'plover needs a catch-all route for the 404 page, such as NotFound: Route.make("/*")': never;
       }>;
+
+/** @hime5 plover.app.served-paths */
+type ServedPaths<Routes> = Exclude<PathsOf<Routes>, "/*">;
+
+/** @hime5 plover.app.listed-paths */
+type ListedPaths<Shown extends Public> = Shown["routes"][number];
+
+/** @hime5 plover.app.moved-paths */
+type MovedPaths<Shown extends Public> = Shown extends { readonly redirects: infer Moved }
+  ? keyof Moved
+  : never;
+
+/** @hime5 plover.app.gone-paths */
+type GonePaths<Shown extends Public> = Shown extends { readonly gone: readonly (infer Gone)[] }
+  ? Gone
+  : never;
+
+/** @hime5 plover.app.retired-paths */
+type RetiredPaths<Shown extends Public> = MovedPaths<Shown> | GonePaths<Shown>;
+
+/** @hime5 plover.app.unlisted */
+type Unlisted<Routes, Shown extends Public> = Exclude<ServedPaths<Routes>, ListedPaths<Shown>>;
+
+/** @hime5 plover.app.unserved */
+type Unserved<Routes, Shown extends Public> = Exclude<
+  ListedPaths<Shown>,
+  ServedPaths<Routes> | RetiredPaths<Shown>
+>;
+
+/** @hime5 plover.app.ledger-checked */
+type LedgerChecked<Routes, Shown extends Public> = [Unlisted<Routes, Shown>] extends [never]
+  ? [Unserved<Routes, Shown>] extends [never]
+    ? unknown
+    : Readonly<{
+        "plover found routes in visibility.routes that the app no longer serves; add each to visibility.redirects with the path it moved to, or to visibility.gone": Unserved<
+          Routes,
+          Shown
+        >;
+      }>
+  : Readonly<{
+      "plover needs every route path of the app in visibility.routes": Unlisted<Routes, Shown>;
+    }>;
+
+/** @stability experimental */
+export type WithLedger<Routes, Shown> = Shown extends Public
+  ? `/${string}` extends ListedPaths<Shown>
+    ? Readonly<{
+        'plover needs visibility declared with "as const satisfies Visibility", so that its route paths stay literal': never;
+      }>
+    : LedgerChecked<Routes, Shown>
+  : unknown;
 
 /**
  * @hime5 plover.app.page-routes

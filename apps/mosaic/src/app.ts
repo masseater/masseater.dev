@@ -38,6 +38,11 @@ export const app = pages(AppRoute, {
   notFound: { head: notFoundHead, view: NotFoundPage },
   i18n: messages,
   theme: pathSiteTheme,
-  ...pathSitePages({ basePath: BASE_PATH, name: messages.text("galleryTitle"), indexed: false }),
+  ...pathSitePages({
+    basePath: BASE_PATH,
+    name: messages.text("galleryTitle"),
+    indexed: false,
+    routes: ["/", "/:slug", "/:slug/credits"],
+  }),
   prerender: PRERENDERED,
 });

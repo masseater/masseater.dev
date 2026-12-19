@@ -25,8 +25,18 @@ export const missingHead = (): PageHead => ({
  * @hime5 med-db.site.visibility
  * @stability experimental
  */
-export const VISIBILITY: Visibility = {
+export const VISIBILITY = {
   origin: SITE_ORIGIN,
   image: "/icon-512.png",
   indexed: Option.isSome(SEARCH_INDEX_ORIGIN),
-};
+  routes: [
+    "/",
+    "/people",
+    "/people/:id",
+    "/search",
+    "/songs",
+    "/songs/:id",
+    "/videos",
+    "/videos/:id",
+  ],
+} as const satisfies Visibility;
