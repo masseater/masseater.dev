@@ -1,4 +1,4 @@
-import { R2, RateLimit, RateLimitBinding, Telemetry, Worker } from "@alchemy.run/cloudflare";
+import { R2, RateLimit, RateLimitBinding, Worker } from "@alchemy.run/cloudflare";
 import { RemovalPolicy } from "alchemy";
 import { Effect, Hash, Layer, Logger } from "effect";
 import { HttpServerRequest, toWeb } from "effect/http/HttpServerRequest";
@@ -40,7 +40,6 @@ const webRequest = HttpServerRequest.pipe(Effect.flatMap((request) => toWeb(requ
 
 /** @hime5 telemetry-sink.telemetry.bindings */
 const bindings = Layer.mergeAll(
-  Telemetry({ enabled: false }),
   R2.ReadWriteBucketBinding,
   RateLimitBinding,
   Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]),
@@ -58,6 +57,7 @@ export default class TelemetryWorker extends Worker<TelemetryWorker>()(
     observability: {
       enabled: true,
       logs: { enabled: true, invocationLogs: false, persist: true },
+      traces: { enabled: false },
       issues: { enabled: true },
     },
   },
