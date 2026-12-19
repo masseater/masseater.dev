@@ -9,31 +9,56 @@ const SINGLE = 1;
 /** @hime5 repositories.squash-message.subject-lines */
 const SUBJECT_LINES = 1;
 
-/** @hime5 repositories.squash-message.blank-run */
-const BLANK_RUN = /\n{3,}/gu;
-
 /** @hime5 repositories.squash-message.paragraph-break */
 const PARAGRAPH_BREAK = "\n\n";
+
+/** @hime5 repositories.squash-message.parted */
+type Parted = Readonly<{ text: string; trailers: readonly string[] }>;
 
 const bodyOf = (message: string): string =>
   pipe(message, Str.split("\n"), Arr.drop(SUBJECT_LINES), Arr.join("\n"), Str.trim);
 
-const withoutRepeatedTrailers = (lines: readonly string[]): readonly string[] =>
+const isTrailerBlock = (paragraph: string): boolean =>
   pipe(
-    lines,
-    Arr.filter((line, index) => !TRAILER.test(line) || lines.indexOf(line) === index),
+    Str.split(paragraph, "\n"),
+    Arr.every((line) => TRAILER.test(line)),
   );
 
-const joined = (messages: readonly string[]): string =>
-  pipe(
-    messages,
-    Arr.map(Str.trim),
-    Arr.join(PARAGRAPH_BREAK),
-    Str.split("\n"),
-    withoutRepeatedTrailers,
-    Arr.join("\n"),
-    Str.replaceAll(BLANK_RUN, PARAGRAPH_BREAK),
+const partedOf = (message: string): Parted => {
+  const paragraphs = pipe(Str.trim(message), Str.split(PARAGRAPH_BREAK), Arr.map(Str.trim));
+  return Option.match(Arr.last(paragraphs), {
+    onNone: () => ({ text: "", trailers: [] }),
+    onSome: (last) => {
+      if (paragraphs.length === SINGLE || !isTrailerBlock(last)) {
+        return { text: Arr.join(paragraphs, PARAGRAPH_BREAK), trailers: [] };
+      }
+      return {
+        text: pipe(paragraphs, Arr.dropRight(SINGLE), Arr.join(PARAGRAPH_BREAK)),
+        trailers: Str.split(last, "\n"),
+      };
+    },
+  });
+};
+
+const joined = (messages: readonly string[]): string => {
+  const parted = pipe(messages, Arr.map(partedOf));
+  const trailers = pipe(
+    parted,
+    Arr.flatMap(({ trailers: found }) => found),
+    Arr.dedupe,
   );
+  return pipe(
+    [
+      ...pipe(
+        parted,
+        Arr.map(({ text }) => text),
+      ),
+      Arr.join(trailers, "\n"),
+    ],
+    Arr.filter(Str.isNonEmpty),
+    Arr.join(PARAGRAPH_BREAK),
+  );
+};
 
 export const squashBody = (messages: readonly string[]): string => {
   if (messages.length === SINGLE) {
