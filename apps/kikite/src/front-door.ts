@@ -6,16 +6,14 @@ import {
   writesWithoutJson,
 } from "@r_masseater/workers-otel/security-headers/request";
 import { browserSpans } from "@r_masseater/workers-otel/workers-tracing/browser-spans";
-import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
-import { Logger, Option } from "effect";
-import type { Effect } from "effect";
+import { Effect, Option } from "effect";
 
 import { CORRECTION_PATH, QUESTION_PATH, RESEARCH_PATH, SUMMARY_PATH } from "#/api/index.ts";
 import { TELEMETRY_SERVICE, TRACES_PATH } from "#/config/index.ts";
 import { SessionsDb, researched, isSessionsPath, sessionRoutes } from "#/session/index.ts";
 
 /** @hime5 kikite.front-door.interviewer */
-export type Interviewer = Readonly<{ fetch: (request: Request) => Promise<Response> }>;
+export type Interviewer = Readonly<{ fetch: (request: Request) => Effect.Effect<Response> }>;
 
 /** @hime5 kikite.front-door.front-door-bindings */
 export type FrontDoorBindings = Readonly<{
@@ -24,10 +22,6 @@ export type FrontDoorBindings = Readonly<{
     getByName: (name: string, options: typeof JAPAN_OBJECT) => Interviewer;
   }>;
 }>;
-
-/** @hime5 kikite.front-door.logger */
-const logger = Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]);
-const runLogged = runner(logger);
 
 /** @hime5 kikite.front-door.forbidden */
 const FORBIDDEN = 403;
@@ -48,8 +42,8 @@ const INTERVIEWER_PATHS: ReadonlySet<string> = new Set([
   CORRECTION_PATH,
 ]);
 
-const refused = (status: number): Promise<Response> =>
-  Promise.resolve(new Response("", { status }));
+const refused = (status: number): Effect.Effect<Response> =>
+  Effect.sync(() => new Response("", { status }));
 
 const reachesInterviewer = (request: Request, pathname: string): boolean =>
   request.method === "POST" && INTERVIEWER_PATHS.has(pathname);
@@ -72,16 +66,16 @@ const refusal = (request: Request, pathname: string): Option.Option<number> => {
 
 const withSessions =
   (sessions: D1Database) =>
-  (effect: Effect.Effect<Response, never, SessionsDb>): Promise<Response> =>
-    runLogged(effect.pipe(withDrizzleD1(SessionsDb, sessions, {})));
+  (effect: Effect.Effect<Response, never, SessionsDb>): Effect.Effect<Response> =>
+    effect.pipe(withDrizzleD1(SessionsDb, sessions, {}));
 
 const admitted = (
   request: Request,
   pathname: string,
   bindings: FrontDoorBindings,
-): Promise<Response> => {
+): Effect.Effect<Response> => {
   if (pathname === TRACES_PATH) {
-    return receiveSpans(request);
+    return Effect.promise(() => receiveSpans(request));
   }
   if (isSessionsPath(pathname)) {
     return withSessions(bindings.SESSIONS)(sessionRoutes(request));
@@ -91,14 +85,14 @@ const admitted = (
     JAPAN_OBJECT,
   );
   if (pathname === RESEARCH_PATH) {
-    return withSessions(bindings.SESSIONS)(researched((next) => interviewer.fetch(next))(request));
+    return withSessions(bindings.SESSIONS)(researched(interviewer.fetch)(request));
   }
   return interviewer.fetch(request);
 };
 
 export const frontDoor =
   (bindings: FrontDoorBindings) =>
-  (request: Request): Promise<Response> => {
+  (request: Request): Effect.Effect<Response> => {
     const { pathname } = new URL(request.url);
     return Option.match(refusal(request, pathname), {
       onSome: refused,
