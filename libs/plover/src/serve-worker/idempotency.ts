@@ -158,7 +158,6 @@ const answerFor =
     return Effect.succeed(replayed(snapshot));
   };
 
-/** @hime5 plover.idempotency.pending */
 type Pending = Deferred.Deferred<Option.Option<typeof Snapshot.Type>>;
 
 /** @hime5 plover.idempotency.nothing */

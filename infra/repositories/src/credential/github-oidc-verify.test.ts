@@ -161,7 +161,6 @@ const FORGED = {
   ref: "refs/heads/feature",
 };
 
-/** @hime5 repositories.github-oidc-verify.test.claim */
 type Claim = keyof typeof FORGED;
 
 /** @hime5 repositories.github-oidc-verify.test.attempt */
