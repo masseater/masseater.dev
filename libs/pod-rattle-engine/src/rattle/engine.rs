@@ -288,7 +288,7 @@ impl Engine {
             self.pods[i].active = 0;
             self.banks[i].y1 = [0.0; MODES];
             self.banks[i].y2 = [0.0; MODES];
-            for row in self.ring.chunks_exact_mut(VOICES) {
+            for row in self.ring.as_chunks_mut::<VOICES>().0 {
                 row[i * MODES..][..MODES].fill(0.0);
             }
         }
@@ -611,7 +611,9 @@ mod tests {
             bank.y1.iter().chain(bank.y2.iter()).any(|v| *v != 0.0)
                 || engine
                     .ring
-                    .chunks_exact(VOICES)
+                    .as_chunks::<VOICES>()
+                    .0
+                    .iter()
                     .any(|row| row[i * MODES..][..MODES].iter().any(|v| *v != 0.0))
         })
     }
