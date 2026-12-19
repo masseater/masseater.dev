@@ -29,7 +29,7 @@ type Product = (typeof PRODUCTS)[number];
 /** @hime5 cloudflare-account.spend-limits.threshold-cents */
 const THRESHOLD_CENTS: Readonly<Record<Product, number>> = {
   workers: 500,
-  durable_objects: 100,
+  durable_objects: 500,
 };
 
 /** @hime5 cloudflare-account.spend-limits.props */
