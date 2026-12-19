@@ -1,17 +1,15 @@
 import { writeRequestMetric } from "@r_masseater/workers-otel/analytics-engine";
-import { Clock, Effect, Exit, Option, Predicate } from "effect";
+import { Clock, Effect, Exit, Option, Predicate, pipe } from "effect";
 
 import { APP_NAME } from "#/app-name.ts";
 import { withCacheStore } from "#/cache-store.ts";
 import type { CacheBindings } from "#/cache-store.ts";
+import { routeOf } from "#/route.ts";
 
-import { routed } from "./routes.ts";
+import { FETCH, STORE, routed } from "./routes.ts";
 
 /** @hime5 task-cache.cache.http-ok */
 const HTTP_OK = 200;
-
-/** @hime5 task-cache.cache.http-created */
-const HTTP_CREATED = 201;
 
 /** @hime5 task-cache.cache.http-not-found */
 const HTTP_NOT_FOUND = 404;
@@ -22,14 +20,22 @@ const HTTP_INTERNAL_ERROR = 500;
 /** @hime5 task-cache.cache.zero */
 const ZERO = 0;
 
-const cacheStatusOf = (method: string, status: number): string => {
-  if (method === "GET" && status === HTTP_OK) {
+/** @hime5 task-cache.cache.no-route */
+const NO_ROUTE = "";
+
+const cacheStatusOf = (request: Request, status: number): string => {
+  const action = pipe(
+    routeOf(request),
+    Option.map((route) => route.action),
+    Option.getOrElse(() => NO_ROUTE),
+  );
+  if (action === FETCH && status === HTTP_OK) {
     return "hit";
   }
-  if (method === "GET" && status === HTTP_NOT_FOUND) {
+  if (action === FETCH && status === HTTP_NOT_FOUND) {
     return "miss";
   }
-  if (method === "PUT" && (status === HTTP_OK || status === HTTP_CREATED)) {
+  if (action === STORE && status === HTTP_OK) {
     return "write";
   }
   return "other";
@@ -59,7 +65,7 @@ const recordFetchMetric = (
       route: new URL(context.request.url).pathname,
       status,
       durationMs: Math.max(ZERO, finishedAt - context.startedAt),
-      cacheStatus: cacheStatusOf(context.request.method, status),
+      cacheStatus: cacheStatusOf(context.request, status),
       botCategory: botCategoryOf(context.request),
     });
   });
