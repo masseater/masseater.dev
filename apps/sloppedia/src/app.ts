@@ -38,7 +38,12 @@ export const app = pages(AppRoute, {
   notFound: { head: notFoundHead, view: (html) => NotFoundView({ html }) },
   i18n: messages,
   theme,
-  ...pathSitePages({ basePath: BASE_PATH, name: site.name, indexed: false }),
+  ...pathSitePages({
+    basePath: BASE_PATH,
+    name: site.name,
+    indexed: false,
+    routes: ["/", "/:slug", "/categories"],
+  }),
   preload: (route) =>
     AppRoute.match(route, {
       Article: ({ params }) => preloadBody(params.slug),

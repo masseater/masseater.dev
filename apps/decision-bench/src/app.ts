@@ -52,7 +52,12 @@ export const app = pages(AppRoute, {
     Task: page(BenchPage, { props: (route) => ({ route }), head: pageHeadOf }),
   },
   notFound: { head: notFoundHead, view: NotFoundPage },
-  ...pathSitePages({ basePath: BASE_PATH, name: SITE_TITLE, indexed: true }),
+  ...pathSitePages({
+    basePath: BASE_PATH,
+    name: SITE_TITLE,
+    indexed: true,
+    routes: ["/", "/tasks/:task"],
+  }),
   theme,
   i18n: messages,
   prerender: [

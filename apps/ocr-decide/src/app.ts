@@ -47,7 +47,12 @@ export const app = pages(AppRoute, {
   notFound: { head: headOf(() => messages.text("notFound")), view: NotFound },
   i18n: messages,
   theme: pathSiteTheme,
-  ...pathSitePages({ basePath: BASE_PATH, name: COPY.title, indexed: false }),
+  ...pathSitePages({
+    basePath: BASE_PATH,
+    name: COPY.title,
+    indexed: false,
+    routes: ["/", "/measurements", "/ocr-engines"],
+  }),
   csp: BROWSER_SOURCES,
   prerender: [
     AppRoute.print(AppRoute.Extract()),

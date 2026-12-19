@@ -22,7 +22,19 @@ export const SITE: Site = {
  * @hime5 portfolio.site-options.visibility
  * @stability experimental
  */
-export const VISIBILITY: Visibility = { origin: site.url, image: site.ogImage.path, indexed: true };
+export const VISIBILITY = {
+  origin: site.url,
+  image: site.ogImage.path,
+  indexed: true,
+  routes: [
+    "/",
+    "/:category",
+    "/:category/:slug",
+    "/projects",
+    "/seikin-techniques",
+    "/seikin-techniques/:slug",
+  ],
+} as const satisfies Visibility;
 
 /** @stability experimental */
 export const notFoundHead = (): PageHead => ({
