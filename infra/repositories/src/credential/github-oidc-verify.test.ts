@@ -1,4 +1,4 @@
-import { Array as Arr, Effect, Option, Result } from "effect";
+import { Array as Arr, Effect, Option, Record, Result } from "effect";
 import { SignJWT, exportJWK, generateKeyPair } from "jose";
 import { http } from "msw/http";
 import { setupServer } from "msw/node";
@@ -134,14 +134,6 @@ const publishing = (keys: readonly Readonly<Record<string, unknown>>[]): void =>
   network.use(http.get(JWKS_URL, () => Response.json({ keys })));
 };
 
-const acceptsEvent = (event: string): Effect.Effect<boolean> =>
-  Effect.promise(() => signers).pipe(
-    Effect.flatMap(({ pinned }) =>
-      Effect.promise(() => pinned.sign({ ...CLAIMS, event_name: event })),
-    ),
-    Effect.flatMap(accepts),
-  );
-
 /** @hime5 repositories.github-oidc-verify.test.trusted */
 const TRUSTED = ["push", "schedule", "workflow_dispatch", "repository_dispatch"];
 
@@ -155,21 +147,55 @@ const UNTRUSTED = [
   "deployment_status",
 ];
 
-test("a job on main started by a push, a schedule or a dispatch is accepted", () =>
+/** @hime5 repositories.github-oidc-verify.test.forged */
+const FORGED = {
+  repository_owner: "masseater-fork",
+  repository_owner_id: "1",
+  ref: "refs/heads/feature",
+};
+
+/** @hime5 repositories.github-oidc-verify.test.attempt */
+type Attempt = Readonly<{ forged: readonly Claim[]; event: string }>;
+
+/** @hime5 repositories.github-oidc-verify.test.claim */
+type Claim = keyof typeof FORGED;
+
+const subsetsOf = (keys: readonly Claim[]): readonly (readonly Claim[])[] =>
+  Arr.reduce(keys, Arr.of<readonly Claim[]>([]), (subsets, key) => [
+    ...subsets,
+    ...Arr.map(subsets, (subset) => [...subset, key]),
+  ]);
+
+/** @hime5 repositories.github-oidc-verify.test.attempts */
+const ATTEMPTS: readonly Attempt[] = Arr.flatMap(subsetsOf(Record.keys(FORGED)), (forged) =>
+  Arr.map([...TRUSTED, ...UNTRUSTED], (event) => ({ forged, event })),
+);
+
+const claimsOf = ({ forged, event }: Attempt): Readonly<Record<string, string>> => ({
+  ...CLAIMS,
+  ...Object.fromEntries(Arr.map(forged, (key) => [key, FORGED[key]])),
+  event_name: event,
+});
+
+const acceptsAttempt =
+  (store: JwksStore) =>
+  (attempt: Attempt): Effect.Effect<boolean> =>
+    Effect.promise(() => signers).pipe(
+      Effect.flatMap(({ pinned }) => Effect.promise(() => pinned.sign(claimsOf(attempt)))),
+      Effect.flatMap((token) => accepts(token, store)),
+    );
+
+const trustworthy = ({ forged, event }: Attempt): boolean =>
+  Arr.isArrayEmpty(forged) && TRUSTED.includes(event);
+
+test("a token is accepted exactly when its owner, owner id and ref are masseater's main and a trusted event started its job", () =>
   Effect.runPromise(
-    Effect.gen(function* trusted() {
-      const accepted = yield* Effect.forEach(TRUSTED, acceptsEvent, { concurrency: 1 });
+    Effect.gen(function* everyAttempt() {
+      const store = memoryStore();
+      yield* refreshJwks(store);
+      const accepted = yield* Effect.forEach(ATTEMPTS, acceptsAttempt(store), { concurrency: 1 });
 
-      expect(accepted).toStrictEqual(Arr.makeBy(TRUSTED.length, () => true));
-    }),
-  ));
-
-test("a job on main started by any other event is rejected, including events outsiders can raise", () =>
-  Effect.runPromise(
-    Effect.gen(function* untrusted() {
-      const accepted = yield* Effect.forEach(UNTRUSTED, acceptsEvent, { concurrency: 1 });
-
-      expect(accepted).toStrictEqual(Arr.makeBy(UNTRUSTED.length, () => false));
+      expect(accepted).toStrictEqual(Arr.map(ATTEMPTS, trustworthy));
     }),
   ));
 
