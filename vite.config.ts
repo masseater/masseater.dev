@@ -54,6 +54,7 @@ const repository = await repositoryConfig({
         files: ["apps/*/drizzle/**/*.sql", "{apps,libs}/*/migrations/**/*.sql"],
         text: "> statement-breakpoint",
       },
+      { files: ["**/*.test.ts"], text: "@vitest-environment happy-dom" },
     ],
   },
   textlint: {
