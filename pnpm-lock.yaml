@@ -406,8 +406,8 @@ catalogs:
       specifier: 0.8.0
       version: 0.8.0
     '@r_masseater/workers-otel':
-      specifier: 0.15.0
-      version: 0.15.0
+      specifier: 0.15.1
+      version: 0.15.1
     '@r_masseater/workers-tracing':
       specifier: 0.16.0
       version: 0.16.0
@@ -826,7 +826,7 @@ importers:
         version: 0.185.0(cb88f6008e3a3242a6dd1e1685afdd30)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -874,7 +874,7 @@ importers:
         version: 0.14.2(9e4470a75e44cad8c5a52921d4558368)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
@@ -911,7 +911,7 @@ importers:
         version: link:../../libs/plover
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       bench-summary:
         specifier: workspace:*
         version: link:../../libs/bench-summary
@@ -969,7 +969,7 @@ importers:
         version: 2.5.0
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       drizzle-orm:
         specifier: catalog:stack
         version: 1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261208.1)(@effect/sql-d1@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)))(@opentelemetry/api@1.10.0)(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(zod@4.6.7)
@@ -1018,7 +1018,7 @@ importers:
         version: 0.14.2(9e4470a75e44cad8c5a52921d4558368)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
@@ -1061,7 +1061,7 @@ importers:
         version: 0.10.2(@effect/ai-openrouter@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)))(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(redis@6.2.1(@opentelemetry/api@1.10.0)))(@napi-rs/canvas@1.2.1)(@r_masseater/node-repo@0.14.2(9e4470a75e44cad8c5a52921d4558368))(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(pdfjs-dist@6.5.438)(supports-color@10.2.2)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
@@ -1116,7 +1116,7 @@ importers:
         version: 0.5.0(@fontsource-variable/roboto-flex@5.3.2)(@vitest/browser-playwright@5.1.2)(class-variance-authority@0.7.1)(clsx@2.1.1)(dejavu-fonts-ttf@2.37.3)(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(playwright@1.65.2)(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.3)(tailwindcss@4.3.5)(tw-animate-css@1.4.0)(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       drizzle-orm:
         specifier: catalog:stack
         version: 1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261208.1)(@effect/sql-d1@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)))(@opentelemetry/api@1.10.0)(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(zod@4.6.7)
@@ -1232,7 +1232,7 @@ importers:
         version: 0.5.0(@fontsource-variable/roboto-flex@5.3.2)(@vitest/browser-playwright@5.1.2)(class-variance-authority@0.7.1)(clsx@2.1.1)(dejavu-fonts-ttf@2.37.3)(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(playwright@1.65.2)(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.3)(tailwindcss@4.3.5)(tw-animate-css@1.4.0)(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))
@@ -1280,7 +1280,7 @@ importers:
         version: link:../../libs/plover
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
@@ -1326,7 +1326,7 @@ importers:
         version: 0.14.2(9e4470a75e44cad8c5a52921d4558368)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       '@thumb-mosaic/mosaic':
         specifier: workspace:*
         version: link:../../libs/mosaic
@@ -1381,7 +1381,7 @@ importers:
         version: 0.5.0(@fontsource-variable/roboto-flex@5.3.2)(@vitest/browser-playwright@5.1.2)(class-variance-authority@0.7.1)(clsx@2.1.1)(dejavu-fonts-ttf@2.37.3)(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(playwright@1.65.2)(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.3)(tailwindcss@4.3.5)(tw-animate-css@1.4.0)(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       '@vitest/browser-playwright':
         specifier: 'catalog:'
         version: 5.1.2(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(playwright@1.65.2)(vitest@5.1.2)
@@ -1417,7 +1417,7 @@ importers:
         version: link:../../libs/ocr-decide
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
@@ -1485,7 +1485,7 @@ importers:
         version: 0.14.2(9e4470a75e44cad8c5a52921d4558368)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -1542,7 +1542,7 @@ importers:
         version: link:../../libs/watashi-protocol
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       d3-array:
         specifier: 'catalog:'
         version: 3.2.5
@@ -1621,7 +1621,7 @@ importers:
         version: 0.1.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(minimatch@11.0.12)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       '@r_masseater/workers-tracing':
         specifier: 'catalog:'
         version: 0.16.0(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(redis@6.2.1(@opentelemetry/api@1.10.0)))(@r_masseater/node-repo@0.14.2(2f26b2dc38629d9fb3f570906ba361f4))(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))
@@ -1760,7 +1760,7 @@ importers:
         version: link:../../libs/plover
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       '@typescript/typescript-wasip1-wasm':
         specifier: 'catalog:'
         version: 7.1.0-dev.20261106.1
@@ -1821,7 +1821,7 @@ importers:
         version: 0.14.2(9e4470a75e44cad8c5a52921d4558368)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
@@ -1864,7 +1864,7 @@ importers:
         version: link:../../libs/sloppedia
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
@@ -1944,7 +1944,7 @@ importers:
         version: 0.14.2(9e4470a75e44cad8c5a52921d4558368)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
@@ -2008,7 +2008,7 @@ importers:
         version: 0.14.2(9e4470a75e44cad8c5a52921d4558368)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       cborg:
         specifier: 'catalog:'
         version: 7.0.0
@@ -2063,7 +2063,7 @@ importers:
     dependencies:
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
@@ -2109,7 +2109,7 @@ importers:
         version: 0.14.2(9e4470a75e44cad8c5a52921d4558368)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       '@snazzah/davey':
         specifier: 'catalog:'
         version: 0.2.0(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@1.11.3)
@@ -2186,7 +2186,7 @@ importers:
         version: link:../../libs/plover
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       alchemy:
         specifier: catalog:stack
         version: 2.0.0-beta.88(patch_hash=a7c97c1f844ca9d976d6f7f1eeeffd8b6578c8d0cd4aa46d6edb933842e92e97)(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(ws@8.23.1)
@@ -2246,7 +2246,7 @@ importers:
         version: 0.1.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(minimatch@11.0.12)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       agents:
         specifier: 'catalog:'
         version: 0.35.1(89a52e44e6c052860a123143efbbbdfc)
@@ -2334,7 +2334,7 @@ importers:
         version: link:../../libs/plover
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       alchemy:
         specifier: catalog:stack
         version: 2.0.0-beta.88(patch_hash=a7c97c1f844ca9d976d6f7f1eeeffd8b6578c8d0cd4aa46d6edb933842e92e97)(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(ws@8.23.1)
@@ -2429,7 +2429,7 @@ importers:
         version: 0.14.2(9e4470a75e44cad8c5a52921d4558368)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       alchemy:
         specifier: catalog:stack
         version: 2.0.0-beta.88(patch_hash=a7c97c1f844ca9d976d6f7f1eeeffd8b6578c8d0cd4aa46d6edb933842e92e97)(@effect/platform-node@4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(ws@8.23.1)
@@ -2491,7 +2491,7 @@ importers:
         version: 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(vitest@5.1.2)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       miniflare:
         specifier: 'catalog:'
         version: 5.20261208.0(@types/node@26.6.12)
@@ -2525,7 +2525,7 @@ importers:
         version: 0.5.0(@fontsource-variable/roboto-flex@5.3.2)(@vitest/browser-playwright@5.1.2)(class-variance-authority@0.7.1)(clsx@2.1.1)(dejavu-fonts-ttf@2.37.3)(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(playwright@1.65.2)(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.3)(tailwindcss@4.3.5)(tw-animate-css@1.4.0)(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@vitest/browser-playwright':
         specifier: 'catalog:'
         version: 5.1.2(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(playwright@1.65.2)(vitest@5.1.2)
@@ -2583,7 +2583,7 @@ importers:
         version: 3.1.1(supports-color@10.2.2)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@types/hast':
         specifier: 'catalog:'
         version: 3.0.5
@@ -2654,7 +2654,7 @@ importers:
         version: 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(vitest@5.1.2)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       typescript:
         specifier: catalog:stack
         version: 7.1.0-beta
@@ -2673,7 +2673,7 @@ importers:
     devDependencies:
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       typescript:
         specifier: catalog:stack
         version: 7.1.0-beta
@@ -2692,7 +2692,7 @@ importers:
     devDependencies:
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       typescript:
         specifier: catalog:stack
         version: 7.1.0-beta
@@ -2707,7 +2707,7 @@ importers:
         version: 2.5.0
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       jose:
         specifier: 'catalog:'
         version: 6.3.1
@@ -2733,7 +2733,7 @@ importers:
     devDependencies:
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       vite-plus:
         specifier: catalog:stack
         version: 1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -2770,7 +2770,7 @@ importers:
         version: 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(vitest@5.1.2)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       happy-dom:
         specifier: 'catalog:'
         version: 21.0.4
@@ -2798,7 +2798,7 @@ importers:
     devDependencies:
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -2844,7 +2844,7 @@ importers:
         version: 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -2866,7 +2866,7 @@ importers:
     devDependencies:
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       typescript:
         specifier: catalog:stack
         version: 7.1.0-beta
@@ -2974,7 +2974,7 @@ importers:
         version: 0.1.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(minimatch@11.0.12)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(dfa2333a9529926583b895124e654f93)
+        version: 0.15.1(dfa2333a9529926583b895124e654f93)
       '@resvg/resvg-js':
         specifier: 'catalog:'
         version: 2.6.2
@@ -3107,7 +3107,7 @@ importers:
         version: 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(vitest@5.1.2)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -3129,7 +3129,7 @@ importers:
         version: 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(vitest@5.1.2)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       vite-plus:
         specifier: catalog:stack
         version: 1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -3142,7 +3142,7 @@ importers:
     devDependencies:
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
@@ -3189,7 +3189,7 @@ importers:
         version: 0.5.0(@fontsource-variable/roboto-flex@5.3.2)(@vitest/browser-playwright@5.1.2)(class-variance-authority@0.7.1)(clsx@2.1.1)(dejavu-fonts-ttf@2.37.3)(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(playwright@1.65.2)(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.3)(tailwindcss@4.3.5)(tw-animate-css@1.4.0)(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@types/three':
         specifier: 'catalog:'
         version: 0.187.0
@@ -3235,7 +3235,7 @@ importers:
         version: 0.5.0(@fontsource-variable/roboto-flex@5.3.2)(@vitest/browser-playwright@5.1.2)(class-variance-authority@0.7.1)(clsx@2.1.1)(dejavu-fonts-ttf@2.37.3)(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(playwright@1.65.2)(radix-ui@1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(tailwind-merge@3.7.3)(tailwindcss@4.3.5)(tw-animate-css@1.4.0)(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@vitest/browser-playwright':
         specifier: 'catalog:'
         version: 5.1.2(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(playwright@1.65.2)(vitest@5.1.2)
@@ -3284,7 +3284,7 @@ importers:
         version: 0.14.2(2f26b2dc38629d9fb3f570906ba361f4)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -3309,7 +3309,7 @@ importers:
     devDependencies:
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       vite-plus:
         specifier: catalog:stack
         version: 1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -3352,7 +3352,7 @@ importers:
     devDependencies:
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@tanstack/oracles':
         specifier: 'catalog:'
         version: 0.0.6(fast-check@4.11.0)(vitest@5.1.2)
@@ -3417,7 +3417,7 @@ importers:
     devDependencies:
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -3448,7 +3448,7 @@ importers:
     devDependencies:
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -3473,7 +3473,7 @@ importers:
         version: 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(vitest@5.1.2)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@tanstack/oracles':
         specifier: 'catalog:'
         version: 0.0.6(fast-check@4.11.0)(vitest@5.1.2)
@@ -3516,7 +3516,7 @@ importers:
         version: 2.5.0
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -3557,7 +3557,7 @@ importers:
         version: 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(vitest@5.1.2)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -3628,7 +3628,7 @@ importers:
         version: 5.3.2
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -3693,7 +3693,7 @@ importers:
         version: 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       vite-plus:
         specifier: catalog:stack
         version: 1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -3752,7 +3752,7 @@ importers:
         version: 4.2.1(effect@4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19))(vitest@5.1.2)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -3776,7 +3776,7 @@ importers:
         version: 0.14.2(9e4470a75e44cad8c5a52921d4558368)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
@@ -3808,7 +3808,7 @@ importers:
     devDependencies:
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
-        version: 0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)
+        version: 0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -7165,8 +7165,8 @@ packages:
       vite: '*'
       vite-plus: '>=1.8.0'
 
-  '@r_masseater/workers-otel@0.15.0':
-    resolution: {integrity: sha512-bV965fWKFbTfVzw/Vt5OgP937SLDaM5++wYPM0imb9U8OYlno95vCSRf3YNN/x90FnhwRIMLW5fEFUpf9V1avw==}
+  '@r_masseater/workers-otel@0.15.1':
+    resolution: {integrity: sha512-dUU9HThnzLjtZWCRrKBJ1FKDAInYMywGzVow7d8jGGf1Y4ES9PjocyPOLvwCQnFMgPboQPaWsTJ4h0+40g7cpw==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
       '@alchemy.run/cloudflare': ^2.0.0-beta.88
@@ -18244,7 +18244,7 @@ snapshots:
       - srvx
       - ts-content-mapper
 
-  '@r_masseater/workers-otel@0.15.0(1c3b978c2d5e4bb517b11d7f6974442a)':
+  '@r_masseater/workers-otel@0.15.1(1c3b978c2d5e4bb517b11d7f6974442a)':
     dependencies:
       effect: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
     optionalDependencies:
@@ -18258,7 +18258,7 @@ snapshots:
       parse5: 8.1.1
       vite-plus: 1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.10(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.2000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.0.2009)(playwright@1.65.2)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
 
-  '@r_masseater/workers-otel@0.15.0(dfa2333a9529926583b895124e654f93)':
+  '@r_masseater/workers-otel@0.15.1(dfa2333a9529926583b895124e654f93)':
     dependencies:
       effect: 4.2.1(patch_hash=f5d28782042bab11ebb4367627748a5f5db89e4f22bca46e90f2adecaef03a19)
     optionalDependencies:
