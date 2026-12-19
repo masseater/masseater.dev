@@ -3042,6 +3042,9 @@ importers:
       drizzle-kit:
         specifier: catalog:stack
         version: 1.0.0-rc.5-ab785fc
+      fast-check:
+        specifier: 'catalog:'
+        version: 4.11.0
       typescript:
         specifier: catalog:stack
         version: 7.1.0-beta

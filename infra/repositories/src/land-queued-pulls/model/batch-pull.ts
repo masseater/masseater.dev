@@ -119,7 +119,9 @@ export const intact = ({
     Arr.every((member) =>
       pipe(
         open,
-        Arr.some((pull) => pull.number === member.number && pull.head === member.head),
+        Arr.some(
+          (pull) => pull.number === member.number && pull.head === member.head && !pull.draft,
+        ),
       ),
     ),
   );

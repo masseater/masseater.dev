@@ -22,10 +22,10 @@ const isMember = (batch: Batch, pull: PullRequest): boolean =>
     Arr.some((member) => member.number === pull.number),
   );
 
-const membersOf = ({ open, batch }: Pick<Resolving, "open" | "batch">): readonly PullRequest[] =>
+const membersOf = ({ progress, open, batch }: Resolving): readonly PullRequest[] =>
   pipe(
     open,
-    Arr.filter((pull) => isMember(batch, pull)),
+    Arr.filter((pull) => isMember(batch, pull) && !(progress.context.redMain && pull.bot)),
   );
 
 const landedOf =

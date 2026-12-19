@@ -82,7 +82,7 @@ type Options = Readonly<{
 }>;
 
 /** @hime5 repositories.land-batch.test.setup */
-type Setup = Partial<Options> & Readonly<{ pulls: readonly PullRequest[] }>;
+type Setup = Partial<Options> & Readonly<{ pulls: readonly PullRequest[]; redMain?: boolean }>;
 
 /** @hime5 repositories.land-batch.test.numbers */
 type Numbers = Ref.Ref<readonly number[]>;
@@ -249,11 +249,15 @@ const REQUIRED: ReadonlySet<string> = new Set(["up-to-date"]);
 /** @hime5 repositories.land-batch.test.context */
 const CONTEXT = { defaultBranch: MAIN, redMain: false, required: REQUIRED };
 
-const scenario = ({ pulls, ...options }: Setup): Effect.Effect<Run, GitHubRequestFailed> =>
+const scenario = ({
+  pulls,
+  redMain = false,
+  ...options
+}: Setup): Effect.Effect<Run, GitHubRequestFailed> =>
   Effect.gen(function* runLand() {
     yield* TestClock.setTime(START);
     const { gateway, calls } = yield* fake(pulls, { ...DEFAULTS, ...options });
-    const outcome = yield* land({ gateway, context: CONTEXT });
+    const outcome = yield* land({ gateway, context: { ...CONTEXT, redMain } });
     return { outcome, calls };
   });
 
@@ -342,6 +346,39 @@ test("a batch whose check failed is dropped and its members land one by one", ()
       expect(abandoned).toHaveLength(ONE);
       expect(merged).toStrictEqual([FIRST, SECOND]);
       expect(landedNumbers(outcome)).toStrictEqual([FIRST, SECOND]);
+    }),
+  ));
+
+test("a dropped batch lands no bot's member while main is red", () =>
+  check(
+    Effect.gen(function* fallsOnRedMain() {
+      const members = [ready(FIRST), { ...ready(SECOND), bot: true }];
+      const inFlight = Option.some(batchOf({ members, checks: RED }));
+      const { calls } = yield* scenario({
+        pulls: [...members, ready(THIRD)],
+        inFlight,
+        openable: false,
+        redMain: true,
+      });
+      const merged = yield* Ref.get(calls.merged);
+
+      expect(merged).toStrictEqual([FIRST, THIRD]);
+    }),
+  ));
+
+test("a member turned back into a draft is not landed with its batch", () =>
+  check(
+    Effect.gen(function* drafted() {
+      const built = [ready(FIRST), ready(SECOND)];
+      const inFlight = Option.some(batchOf({ members: built, checks: PASSED }));
+      const { outcome, calls } = yield* scenario({
+        pulls: [ready(FIRST), { ...ready(SECOND), draft: true }],
+        inFlight,
+      });
+      const forwarded = yield* Ref.get(calls.forwarded);
+
+      expect(forwarded).toStrictEqual([]);
+      expect(landedNumbers(outcome)).toStrictEqual([FIRST]);
     }),
   ));
 
