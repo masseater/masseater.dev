@@ -9,8 +9,11 @@ const SUBJECT_WIDTH = 80;
 /** @hime5 repositories.squash-message.test.none */
 const NONE = 0;
 
-/** @hime5 repositories.squash-message.test.once */
-const ONCE = 1;
+/** @hime5 repositories.squash-message.test.twice */
+const TWICE = 2;
+
+/** @hime5 repositories.squash-message.test.paragraph */
+const PARAGRAPH = "\n\n";
 
 /** @hime5 repositories.squash-message.test.long-subject */
 const LONG_SUBJECT = `fix(verify): ${pipe("あ", Str.repeat(SUBJECT_WIDTH))}`;
@@ -34,16 +37,19 @@ test("several commits keep each subject as it is, with no bullet that would push
   expect(linesStarting(body, "* ")).toBe(NONE);
 });
 
-test("a trailer repeated by every commit appears once", () => {
+test("the trailers of every commit end up once each in the last paragraph, where git reads trailers", () => {
   const body = squashBody([
     "a: one\n\nreason one\n\nCo-Authored-By: Someone\nClaude-Session: s1",
-    "b: two\n\nreason two\n\nCo-Authored-By: Someone\nClaude-Session: s1",
+    "b: two\n\nreason two\n\nCo-Authored-By: Someone\nClaude-Session: s2",
+    "c: three\n\nreason three\n\nCo-Authored-By: Another\nClaude-Session: s1",
   ]);
 
-  expect(linesStarting(body, "Co-Authored-By")).toBe(ONCE);
-  expect(linesStarting(body, "Claude-Session")).toBe(ONCE);
+  expect(linesStarting(body, "Co-Authored-By")).toBe(TWICE);
+  expect(Arr.lastNonEmpty(Str.split(body, PARAGRAPH))).toBe(
+    "Co-Authored-By: Someone\nClaude-Session: s1\nClaude-Session: s2\nCo-Authored-By: Another",
+  );
   expect(body).toContain("reason one");
-  expect(body).toContain("reason two");
+  expect(body).toContain("reason three");
 });
 
 test("a pull request without commits has an empty body", () => {
