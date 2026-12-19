@@ -22,8 +22,7 @@ export default defineConfig({
     tasks: {
       ...alchemyTasks,
       "alchemy-state-rm": {
-        command:
-          'alchemy state rm --config "${STATE_CONFIG:-alchemy.run.ts}" --no-input "$STATE_PATH"',
+        command: `alchemy state rm --config "\${STATE_CONFIG:-alchemy.run.ts}" --no-input "$STATE_PATH"`,
         cache: false,
       },
       "deploy:bootstrap": {

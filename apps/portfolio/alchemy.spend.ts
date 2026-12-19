@@ -3,12 +3,13 @@ import { spendLimitProvider, spendLimits } from "@masseater.dev/cloudflare-accou
 import { Stack } from "alchemy";
 import type { CompiledStack } from "alchemy";
 import { Effect, Layer } from "effect";
+import type { ConfigError } from "effect/Config";
 
 import { PREFIX } from "./src/app-name.ts";
 import { STATE_OBSERVABILITY } from "./src/config/index.ts";
 
 /** @hime5 portfolio.alchemy.spend.stack */
-const stack: Effect.Effect<CompiledStack> & Readonly<{ stackName: string }> = Stack(
+const stack: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
   `${PREFIX}spend`,
   {
     providers: Layer.provideMerge(spendLimitProvider, providers()),
