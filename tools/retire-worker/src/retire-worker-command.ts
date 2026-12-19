@@ -1,4 +1,5 @@
 import { CredentialsFromEnv } from "@distilled.cloud/cloudflare/Credentials";
+import { deleteDatabase, listDatabases } from "@distilled.cloud/cloudflare/d1";
 import { deleteBucket, deleteObjects, listObjects } from "@distilled.cloud/cloudflare/r2";
 import { deleteDomain, deleteScript, listDomains } from "@distilled.cloud/cloudflare/workers";
 import { runMain } from "@r_masseater/node-repo/node-main";
@@ -30,6 +31,25 @@ const retireBucket = Effect.fn(function* retireBucket(accountId: string, bucketN
   yield* Console.log(`deleted bucket ${bucketName}`);
 });
 
+/** @hime5 retire-worker.retire-worker-command.retire-database */
+const retireDatabase = Effect.fn(function* retireDatabase(accountId: string, name: string) {
+  const { result } = yield* listDatabases({ accountId, name });
+  const matches = pipe(
+    result,
+    Arr.filter((database) => database.name === name),
+    Arr.map(({ uuid }) => Option.fromNullishOr(uuid)),
+    Arr.getSomes,
+  );
+  yield* Effect.forEach(
+    matches,
+    (databaseId) =>
+      deleteDatabase({ accountId, databaseId }).pipe(
+        Effect.andThen(Console.log(`deleted database ${name}`)),
+      ),
+    { concurrency: 1, discard: true },
+  );
+});
+
 /** @hime5 retire-worker.retire-worker-command.retire-script */
 const retireScript = Effect.fn(function* retireScript(accountId: string, worker: string) {
   const keepScript = yield* Config.Boolean("KEEP_SCRIPT").pipe(Config.withDefault(false));
@@ -53,12 +73,17 @@ const retireWorker = Effect.gen(function* retireWorker() {
   const accountId = yield* Config.String("CLOUDFLARE_ACCOUNT_ID");
   const worker = yield* Config.option(Config.String("WORKER"));
   const bucket = yield* Config.option(Config.String("BUCKET"));
+  const database = yield* Config.option(Config.String("DATABASE"));
   yield* worker.pipe(
     Option.map((name) => retireScript(accountId, name)),
     Option.getOrElse(() => Effect.void),
   );
   yield* bucket.pipe(
     Option.map((name) => retireBucket(accountId, name)),
+    Option.getOrElse(() => Effect.void),
+  );
+  yield* database.pipe(
+    Option.map((name) => retireDatabase(accountId, name)),
     Option.getOrElse(() => Effect.void),
   );
 });
