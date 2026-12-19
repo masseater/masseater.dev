@@ -21,7 +21,11 @@ export default defineConfig({
   run: {
     tasks: {
       ...alchemyTasks,
-      "alchemy-state-rm": { command: 'alchemy state rm --no-input "$STATE_PATH"', cache: false },
+      "alchemy-state-rm": {
+        command:
+          'alchemy state rm --config "${STATE_CONFIG:-alchemy.run.ts}" --no-input "$STATE_PATH"',
+        cache: false,
+      },
       "deploy:bootstrap": {
         command: "ALCHEMY_STAGE=prod alchemy deploy --yes",
         cache: false,
@@ -31,8 +35,13 @@ export default defineConfig({
         servesPage({ url: `${portfolio.url}/`, marker: OG_TITLE }),
         'workers-traces --request https://masseater.dev/_speculation-rules --expect "GET /_speculation-rules" --wait 300',
       ]),
+      "deploy:spend": {
+        command: "alchemy deploy --config alchemy.spend.ts --stage prod --yes",
+        cache: false,
+      },
       "deploy:zone": {
-        command: "alchemy deploy --config alchemy.zone.ts --stage prod --yes",
+        command:
+          "vp run deploy:spend && alchemy deploy --config alchemy.zone.ts --stage prod --yes",
         cache: false,
       },
       build: {
