@@ -97,6 +97,7 @@ const normalizedNameFor = (spec: SpanSpec): string => {
 };
 
 const toTimedSpan = (spec: SpanSpec): TimedSpan => ({
+  spanId: rawNameFor(spec),
   name: rawNameFor(spec),
   startTimeUnixNano: String(START),
   endTimeUnixNano: String(START + spec.seconds * NANOS_PER_SECOND),
