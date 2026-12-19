@@ -23,7 +23,7 @@ export const app = pages(AppRoute, {
   },
   i18n: messages,
   theme,
-  ...pathSitePages({ basePath: BASE_PATH, name: siteName, indexed: false }),
+  ...pathSitePages({ basePath: BASE_PATH, name: siteName, indexed: false, routes: ["/"] }),
   csp: { script: ["'wasm-unsafe-eval'"], worker: ["blob:"] },
   prerender: [AppRoute.print(AppRoute.Demo())],
 });

@@ -42,7 +42,12 @@ export const app = pages(AppRoute, {
   notFound: { head: notFoundHead, view: NotFoundView },
   i18n: messages,
   theme: pathSiteTheme,
-  ...pathSitePages({ basePath: BASE_PATH, name: site.name, indexed: false }),
+  ...pathSitePages({
+    basePath: BASE_PATH,
+    name: site.name,
+    indexed: false,
+    routes: ["/", "/:slug"],
+  }),
   csp: { worker: ["blob:"] },
   prerender: [
     AppRoute.print(AppRoute.List()),
