@@ -13,8 +13,6 @@ import { frontDoor } from "./front-door.ts";
 import type { Interviewer as InterviewerStub } from "./front-door.ts";
 import { Interviewer } from "./interviewer.worker.ts";
 
-export { Interviewer } from "./interviewer.worker.ts";
-
 /** @hime5 kikite.kikite-worker.web-request */
 const webRequest = HttpServerRequest.pipe(Effect.flatMap((request) => toWeb(request)));
 

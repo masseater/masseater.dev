@@ -18,8 +18,6 @@ import { Audio, LIMITER } from "#/resources.ts";
 import { Player } from "./player.worker.ts";
 import { Stage, respond, schedule } from "./routes.ts";
 
-export { Player } from "./player.worker.ts";
-
 /** @hime5 three-twelve.three-twelve-worker.web-request */
 const webRequest = HttpServerRequest.pipe(Effect.flatMap((request) => toWeb(request)));
 
