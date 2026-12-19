@@ -85,11 +85,8 @@ const PUBLIC_PROFILES: Profiles = {
   },
 };
 
-/** @hime5 repositories.alchemy.github.sts2-mods-id */
-const STS2_MODS_ID = 1_397_143_705;
-
 /** @hime5 repositories.alchemy.github.unarchives */
-const UNARCHIVES: ReadonlySet<number> = new Set<number>([STS2_MODS_ID]);
+const UNARCHIVES: ReadonlySet<number> = new Set<number>();
 
 /** @hime5 repositories.alchemy.github.workflows-directory */
 const WORKFLOWS_DIRECTORY = ".github/workflows";
