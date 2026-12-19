@@ -98,7 +98,7 @@ const repository = await repositoryConfig({
       "vp exec lap staged -- env GOMEMLIMIT=4GiB vp staged",
       "vp exec lap msch-staged -- vp exec msch --staged",
     ],
-    "pre-push": ["vp exec msch --pre-push", "vp exec lap pre-push -- vp run verify"],
+    "pre-push": ["vp exec msch --pre-push", "vp exec lap pre-push -- vp exec msch verify verify"],
   },
 });
 
