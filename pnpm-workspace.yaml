@@ -20,7 +20,6 @@ catalog:
   gremlins.js: 2.2.0
   ts-content-mapper: 0.1.1
   "@paper-design/shaders": 0.0.84
-  quicktype-core: 26.0.0
   "@mediapipe/tasks-vision": 1.4.0
   twgl.js: 7.0.5
   cborg: 7.0.1

@@ -76,20 +76,6 @@ const repository = await repositoryConfig({
     remoteCache: "https://task-cache.masseater.dev/projects",
     tasks: { "db-check-all": "vp run -r db:check" },
   },
-  tools: {
-    dotnet: {
-      version: "11.0.101",
-      base: "https://builds.dotnet.microsoft.com/dotnet/Sdk/{version}",
-      bin: ["dotnet"],
-      assets: {
-        "darwin-arm64": "dotnet-sdk-{version}-osx-arm64.tar.gz",
-        "darwin-x64": "dotnet-sdk-{version}-osx-x64.tar.gz",
-        "linux-arm64": "dotnet-sdk-{version}-linux-arm64.tar.gz",
-        "linux-x64": "dotnet-sdk-{version}-linux-x64.tar.gz",
-        "win32-x64": "dotnet-sdk-{version}-win-x64.zip",
-      },
-    },
-  },
   gitHooks: {
     "pre-commit": [
       "vp exec lap staged -- env GOMEMLIMIT=4GiB vp staged",

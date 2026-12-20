@@ -1,10 +1,4 @@
 {
-  "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-linux-arm64.tar.gz": "699951697c76af6ba714fbbe9b45372d1f189d00f303a67ba2e90d53acf630b2",
-  "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-linux-x64.tar.gz": "6fdb8822f47ccdba28f507dcd5d92e632d5b99cd27908d6838f0cc575be33baf",
-  "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-osx-arm64.tar.gz": "a2e6635ffec544e9a7a98bde44d75bfbc71b2c19b33c3c088774ef2498edf380",
-  "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-osx-x64.tar.gz": "7e2adb537cf3259e75261c6a2f45e4aeb461e4974573ae8ffb7b1b70f0e652f1",
-  "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.100/dotnet-sdk-11.0.100-win-x64.zip": "ae800f1fa1a6428e0d7c740bb745d9414f15334118c51e246dab9850b738fadd",
-  "https://builds.dotnet.microsoft.com/dotnet/Sdk/11.0.101/dotnet-sdk-11.0.101-linux-x64.tar.gz": "1cd08a89c9ec94222d3f2fdcc20afa744e1350c3d1f05f491eb294b3a6ccaef4",
   "https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v0.166.0/otelcol_0.166.0_darwin_amd64.tar.gz": "4a396c877df9345c7d7e401d5a81fbc6321db45ee6d7ea1918af3ec027a9de61",
   "https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v0.166.0/otelcol_0.166.0_darwin_arm64.tar.gz": "9109647af93b40ed737d21c7f7e00d82abbf1726d73a53f1ce65411006648c79",
   "https://github.com/open-telemetry/opentelemetry-collector-releases/releases/download/v0.166.0/otelcol_0.166.0_linux_amd64.tar.gz": "b2feb1185c156dc9def40d800afe58977bc2c85b2560274147a4f631f3e0deda",
