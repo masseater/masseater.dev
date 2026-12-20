@@ -1,10 +1,23 @@
-import { Array as Arr, Effect, pipe } from "effect";
+import { Array as Arr, Effect, Number as Num, pipe } from "effect";
 
+import type { CacheStore } from "#/cache-store.ts";
 import { nowSeconds } from "#/clock.ts";
 import { Limits, SECONDS_PER_DAY } from "#/config/index.ts";
-import { REMOVED_AT_ONCE, oldest, olderThan, remove, sizeOf, storedBytes } from "#/entry/index.ts";
+import type { LimitValues } from "#/config/index.ts";
+import {
+  REMOVED_AT_ONCE,
+  inlineBytes,
+  inlineBytesOf,
+  objectBytes,
+  objectBytesOf,
+  olderThan,
+  oldestInObjects,
+  oldestInline,
+  remove,
+} from "#/entry/index.ts";
 import type { Sized } from "#/entry/index.ts";
 import { forgetPastDays } from "#/spending/index.ts";
+import type { StoreFailed } from "#/store-failed.ts";
 
 /** @hime5 task-cache.sweep.nothing */
 const NOTHING = 0;
@@ -15,8 +28,25 @@ const EXTRA_ROUNDS = 20;
 /** @hime5 task-cache.sweep.no-entries */
 const NO_ENTRIES: readonly Sized[] = [];
 
-const leading = (candidates: readonly Sized[], surplus: number): readonly Sized[] => {
-  const freedBefore = Arr.scan(candidates, NOTHING, (bytes, entry) => bytes + sizeOf(entry));
+/** @hime5 task-cache.sweep.budget */
+interface Budget {
+  readonly cap: number;
+  readonly stored: Effect.Effect<number, StoreFailed, CacheStore>;
+  readonly oldest: Effect.Effect<readonly Sized[], StoreFailed, CacheStore>;
+  readonly freedBy: (entry: Sized) => number;
+}
+
+const budgetsOf = (limits: LimitValues): readonly Budget[] => [
+  { cap: limits.objectBytes, stored: objectBytes, oldest: oldestInObjects, freedBy: objectBytesOf },
+  { cap: limits.inlineBytes, stored: inlineBytes, oldest: oldestInline, freedBy: inlineBytesOf },
+];
+
+const leading = (
+  candidates: readonly Sized[],
+  surplus: number,
+  freedBy: Budget["freedBy"],
+): readonly Sized[] => {
+  const freedBefore = Arr.scan(candidates, NOTHING, (bytes, entry) => bytes + freedBy(entry));
   return pipe(
     Arr.zip(candidates, freedBefore),
     Arr.takeWhile(([, freed]) => freed < surplus),
@@ -24,26 +54,29 @@ const leading = (candidates: readonly Sized[], surplus: number): readonly Sized[
   );
 };
 
-/** @hime5 task-cache.sweep.over-budget */
-const overBudget = Effect.gen(function* overBudget() {
-  const limits = yield* Limits;
-  const total = yield* storedBytes;
-  if (total <= limits.storedBytes) {
+const surplusOf = Effect.fn(function* surplusOf(budget: Budget) {
+  const total = yield* budget.stored;
+  if (total <= budget.cap) {
     return NO_ENTRIES;
   }
-  const candidates = yield* oldest;
-  return leading(candidates, total - limits.storedBytes);
+  const candidates = yield* budget.oldest;
+  return leading(candidates, total - budget.cap, budget.freedBy);
+});
+
+const trimmed = Effect.fn(function* trimmed(budget: Budget) {
+  const surplus = yield* surplusOf(budget);
+  yield* remove(surplus);
+  return surplus.length;
 });
 
 /** @hime5 task-cache.sweep.sweep-once */
 const sweepOnce = Effect.gen(function* sweepOnce() {
-  const { retentionDays } = yield* Limits;
+  const limits = yield* Limits;
   const now = yield* nowSeconds;
-  const expired = yield* olderThan(now - retentionDays * SECONDS_PER_DAY);
+  const expired = yield* olderThan(now - limits.retentionDays * SECONDS_PER_DAY);
   yield* remove(expired);
-  const surplus = yield* overBudget;
-  yield* remove(surplus);
-  return expired.length + surplus.length;
+  const trimmedCounts = yield* Effect.forEach(budgetsOf(limits), trimmed, { concurrency: 1 });
+  return expired.length + Num.sumAll(trimmedCounts);
 });
 
 /** @hime5 task-cache.sweep.sweep */

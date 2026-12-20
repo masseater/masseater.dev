@@ -4,6 +4,7 @@ import {
   Effect,
   MutableHashMap,
   MutableRef,
+  Number as Num,
   Option,
   String as Str,
   pipe,
@@ -92,7 +93,7 @@ const verifyToken: VerifyToken = ({ token, audience }) => {
 /** @hime5 task-cache.vitest-setup.database */
 const database = makeD1({
   migrations: new URL("../drizzle", import.meta.url).href,
-  tables: ["entries", "public_namespaces", "uploads", "object_reads"],
+  tables: ["entries", "public_namespaces", "spending"],
 });
 
 /** @hime5 task-cache.vitest-setup.objects */
@@ -164,10 +165,20 @@ const withStore = <Success, Failure>(
 
 const { objectCount } = objects;
 
-/** @hime5 task-cache.vitest-setup.object-read-rows */
-const objectReadRows: Effect.Effect<number> = database.database.pipe(
-  Effect.flatMap((db) => Effect.promise(() => db.prepare("SELECT id FROM object_reads").all())),
-  Effect.map(({ results }) => results.length),
+/** @hime5 task-cache.vitest-setup.object-reads-spent */
+const objectReadsSpent: Effect.Effect<number> = database.database.pipe(
+  Effect.flatMap((db) =>
+    Effect.promise(() =>
+      db.prepare("SELECT used FROM spending WHERE kind = 'object_reads'").all<{ used: number }>(),
+    ),
+  ),
+  Effect.map(({ results }) =>
+    pipe(
+      results,
+      Arr.map(({ used }) => used),
+      Num.sumAll,
+    ),
+  ),
 );
 
 /** @hime5 task-cache.vitest-setup.answer-count */
@@ -202,7 +213,7 @@ const environment = {
   verifyToken,
   withStore,
   objectCount,
-  objectReadRows,
+  objectReadsSpent,
   answerCount,
   flood,
   resetStores,

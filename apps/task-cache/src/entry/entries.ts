@@ -1,5 +1,6 @@
-import { and, asc, desc, eq, inArray, lt, sum } from "drizzle-orm";
-import { Array as Arr, Effect, Option, pipe } from "effect";
+import { and, asc, desc, eq, inArray, isNotNull, isNull, lt, or, sum } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { Array as Arr, Effect, Number as Num, Option, pipe } from "effect";
 import { Base64 } from "effect/encoding";
 
 import { byteLength, fromBase64, joined } from "#/bytes.ts";
@@ -41,9 +42,17 @@ const sized = {
   namespace: entries.namespace,
   valueBytes: entries.valueBytes,
   blobBytes: entries.blobBytes,
+  inline: isNotNull(entries.value).mapWith(Boolean),
 };
 
-export type Sized = Pick<Entry, keyof typeof sized>;
+/** @hime5 task-cache.entries.sized-entry */
+export interface Sized {
+  readonly id: number;
+  readonly namespace: string;
+  readonly valueBytes: number;
+  readonly blobBytes: number | null;
+  readonly inline: boolean;
+}
 
 const objectOf = (entry: Pick<Entry, "id" | "namespace">): string =>
   `${entry.namespace}/${entry.id}`;
@@ -51,8 +60,20 @@ const objectOf = (entry: Pick<Entry, "id" | "namespace">): string =>
 const blobBytesOf = (entry: Pick<Entry, "blobBytes">): Option.Option<number> =>
   Option.fromNullishOr(entry.blobBytes);
 
-export const sizeOf = (entry: Pick<Entry, "blobBytes" | "valueBytes">): number =>
-  entry.valueBytes + Option.getOrElse(blobBytesOf(entry), () => NOTHING);
+export const inlineBytesOf = (entry: Pick<Sized, "inline" | "valueBytes">): number => {
+  if (entry.inline) {
+    return entry.valueBytes;
+  }
+  return NOTHING;
+};
+
+export const objectBytesOf = (entry: Sized): number => {
+  const blob = Option.getOrElse(blobBytesOf(entry), () => NOTHING);
+  if (entry.inline) {
+    return blob;
+  }
+  return blob + entry.valueBytes;
+};
 
 export const isInline = (entry: Pick<Entry, "value">): boolean =>
   Option.isSome(Option.fromNullishOr(entry.value));
@@ -166,7 +187,9 @@ const inlineValue = (incoming: Incoming, inline: boolean): Option.Option<string>
     Option.map(Base64.encode),
   );
 
-export const remove = Effect.fn(function* remove(victims: readonly Sized[]) {
+export const remove = Effect.fn(function* remove(
+  victims: readonly Pick<Sized, "id" | "namespace">[],
+) {
   if (!Arr.isReadonlyArrayNonEmpty(victims)) {
     return;
   }
@@ -238,31 +261,45 @@ export const olderThan = (
       .limit(REMOVAL_BATCH),
   );
 
-/** @hime5 task-cache.entries.oldest */
-export const oldest: Effect.Effect<readonly Sized[], StoreFailed, CacheStore> = queried((db) =>
-  db.select(sized).from(entries).orderBy(asc(entries.id)).limit(REMOVAL_BATCH),
-);
+type Holding = ReturnType<typeof or>;
 
-const summed = (total: number | null): number =>
-  Option.getOrElse(Option.fromNullishOr(total), () => NOTHING);
+const oldestWhere = (holding: Holding): Effect.Effect<readonly Sized[], StoreFailed, CacheStore> =>
+  queried((db) =>
+    db.select(sized).from(entries).where(holding).orderBy(asc(entries.id)).limit(REMOVAL_BATCH),
+  );
 
-/** @hime5 task-cache.entries.stored-bytes */
-export const storedBytes: Effect.Effect<number, StoreFailed, CacheStore> = queried((db) =>
-  db
-    .select({
-      values: sum(entries.valueBytes).mapWith(Number),
-      blobs: sum(entries.blobBytes).mapWith(Number),
-    })
-    .from(entries),
-).pipe(
-  Effect.map(Arr.head),
-  Effect.map(
-    Option.match({
-      onNone: () => NOTHING,
-      onSome: (totals) => summed(totals.values) + summed(totals.blobs),
-    }),
-  ),
-);
+/** @hime5 task-cache.entries.oldest-inline */
+export const oldestInline = oldestWhere(isNotNull(entries.value));
+
+/** @hime5 task-cache.entries.oldest-in-objects */
+export const oldestInObjects = oldestWhere(or(isNull(entries.value), isNotNull(entries.blobBytes)));
+
+const totalOf = (
+  column: typeof entries.valueBytes | typeof entries.blobBytes,
+  holding: SQL,
+): Effect.Effect<number, StoreFailed, CacheStore> =>
+  queried((db) =>
+    db
+      .select({ total: sum(column).mapWith(Number) })
+      .from(entries)
+      .where(holding),
+  ).pipe(
+    Effect.map(Arr.head),
+    Effect.map(Option.flatMapNullishOr((row) => row.total)),
+    Effect.map(Option.getOrElse(() => NOTHING)),
+  );
+
+/** @hime5 task-cache.entries.inline-bytes */
+export const inlineBytes = totalOf(entries.valueBytes, isNotNull(entries.value));
+
+/** @hime5 task-cache.entries.object-bytes */
+export const objectBytes = Effect.all(
+  [
+    totalOf(entries.valueBytes, isNull(entries.value)),
+    totalOf(entries.blobBytes, isNotNull(entries.blobBytes)),
+  ],
+  { concurrency: 1 },
+).pipe(Effect.map(Num.sumAll));
 
 /** @hime5 task-cache.entries.removed-at-once */
 export const REMOVED_AT_ONCE = REMOVAL_BATCH;

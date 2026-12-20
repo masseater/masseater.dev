@@ -22,7 +22,7 @@ const FIRST_INDEX = 0;
 /** @hime5 task-cache.cache.test.database */
 const database = makeD1({
   migrations: new URL("../drizzle", import.meta.url).href,
-  tables: ["entries", "public_namespaces", "uploads", "object_reads"],
+  tables: ["entries", "public_namespaces", "spending"],
 });
 
 /** @hime5 task-cache.cache.test.objects */

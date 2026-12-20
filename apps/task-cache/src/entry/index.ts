@@ -7,12 +7,15 @@ export {
   entryOf,
   isInline,
   newestIds,
-  oldest,
+  inlineBytes,
+  inlineBytesOf,
+  objectBytes,
+  objectBytesOf,
+  oldestInObjects,
+  oldestInline,
   olderThan,
   remove,
   save,
-  sizeOf,
-  storedBytes,
   valueOf,
 } from "./entries.ts";
 export type { BlobRef, Entry, Sized } from "./entries.ts";
