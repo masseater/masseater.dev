@@ -133,6 +133,10 @@ const PUBLIC_PROFILES: Profiles = {
     description:
       "Names the concepts of TypeScript constants and types with JSDoc tags and keeps each concept defined in one place",
   },
+  msch: {
+    description:
+      "Picks the tools and rules of masseater's repositories and hands their settings and tasks to vite.config.ts",
+  },
   fumx: {
     description:
       "The .fumx text music format: reader, MIDI and Ableton Live Set conversion, language server and music linter",
