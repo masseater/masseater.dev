@@ -109,6 +109,34 @@ const PUBLIC_PROFILES: Profiles = {
   zenn: {
     description: "Zenn で公開している masseater の記事と本",
   },
+  vpa: {
+    description:
+      "vite.config.ts の 1 つのキーで設定して Vite+ のタスクで動かす道具の土台と、commitlint・textlint・fallow などの道具",
+  },
+  y8: {
+    description:
+      "markdownlint の組み込みルールと同じ結果を出す Rust 製の Markdown リンター。ルールは TypeScript でも書ける",
+  },
+  fu4: {
+    description:
+      "GitHub Actions のワークフローを Rust で読み、actionlint と zizmor の検査と TypeScript のルールを当てるリンター",
+  },
+  wism: {
+    description:
+      "ディレクトリの種類、モジュールの木、import の決まりを検査する、TypeScript・Rust・Markdown の構造のリンター",
+  },
+  h56m: {
+    description:
+      "Git の履歴、ステージした変更、任意の文字列から Betterleaks 形式のルールで秘密情報を探す Rust 製のスキャナー",
+  },
+  hime5: {
+    description:
+      "TypeScript の定数と型に JSDoc タグで概念を名付け、1 つの概念を 1 か所に定義させる検査",
+  },
+  fumx: {
+    description:
+      "テキストで書く曲 .fumx の読み込み、MIDI と Ableton Live Set からの変換、言語サーバー、音楽の決まりのリンター",
+  },
 };
 
 /** @hime5 repositories.alchemy.github.unarchives */
