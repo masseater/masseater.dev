@@ -1,14 +1,6 @@
 [workspace]
 resolver = "3"
-members = [
-  "apps/pod-rattle-plugin",
-  "libs/pod-rattle-engine",
-  "tools/mosaic",
-  "tools/seikin-dance",
-  "tools/pod-rattle-host",
-  "tools/xtask",
-]
-exclude = ["patches/crates/egui-baseview", "patches/crates/nice-plug-egui"]
+members = ["tools/mosaic", "tools/seikin-dance"]
 
 [workspace.package]
 version = "0.0.0"
@@ -83,7 +75,3 @@ opt-level = 3
 
 [profile.dev.package.rten-vecmath]
 opt-level = 3
-
-[patch.crates-io]
-egui-baseview = { path = "patches/crates/egui-baseview" } # exit: crate:egui-baseview@>0.9.0
-nice-plug-egui = { path = "patches/crates/nice-plug-egui" } # exit: crate:nice-plug-egui@>0.6.0

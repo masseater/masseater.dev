@@ -28,9 +28,6 @@ const GITHUB = "https://github.com/masseater";
 /** @hime5 portfolio.projects.npm */
 const NPM = "https://www.npmjs.com/package";
 
-/** @hime5 portfolio.projects.source */
-const SOURCE = `${GITHUB}/masseater.dev/tree/main`;
-
 const npm = (name: string): ProjectLink => ({ label: "npm", href: `${NPM}/${name}` });
 
 const blog = (slug: string): BlogRef => ({ category: "slog", slug });
@@ -42,7 +39,7 @@ export const projects: readonly Project[] = [
     tags: ["site", "plugin"],
     description: "紐で吊った殻がぶつかる音を、録音を使わず物理演算とモーダル合成で鳴らすシンセ",
     href: `${SITE}/pod-rattle/`,
-    links: [{ label: "VST3・CLAP", href: `${SOURCE}/apps/pod-rattle-plugin` }],
+    links: [{ label: "VST3・CLAP", href: `${GITHUB}/pod-rattle` }],
     blogs: [],
   },
   {
