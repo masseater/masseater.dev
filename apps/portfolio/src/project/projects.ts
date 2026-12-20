@@ -137,12 +137,19 @@ export const projects: readonly Project[] = [
     blogs: [],
   },
   {
-    name: "lint-kit",
+    name: "oxlint-plugin-decision",
     tags: ["package"],
-    description:
-      "decision モデルが判定する Oxlint ルールなど、TypeScript のリポジトリ向けの lint の道具",
-    href: `${GITHUB}/lint-kit`,
+    description: "decision モデルに平易な英語の問いを答えさせて判定する Oxlint ルールのプラグイン",
+    href: `${GITHUB}/oxlint-plugin-decision`,
     links: [npm("@r_masseater/oxlint-plugin-decision")],
+    blogs: [blog("decision-model-lint")],
+  },
+  {
+    name: "oxlint-typed-rules",
+    tags: ["package"],
+    description: "Oxlint のルールに TypeScript 7 の型情報を渡す核と、ESLint プラグインの移植",
+    href: `${GITHUB}/oxlint-typed-rules`,
+    links: [npm("@r_masseater/oxlint-typed-rules")],
     blogs: [],
   },
   {
