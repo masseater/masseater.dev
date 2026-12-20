@@ -5,7 +5,7 @@ import { Effect, Option, Schema } from "effect";
 import { PREFIX } from "#/config/index.ts";
 
 /** @hime5 repositories.tailnet-federation.tailnet-stack */
-export const TAILNET_STACK = `${PREFIX}tailnet`;
+const TAILNET_STACK = `${PREFIX}tailnet`;
 
 /** @hime5 repositories.tailnet-federation.stage */
 const STAGE = "prod";

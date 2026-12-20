@@ -13,7 +13,7 @@ import { map as mapOutput } from "alchemy/Output";
 import { Array as Arr, Effect, Layer, pipe } from "effect";
 import type { ConfigError } from "effect/Config";
 
-import { ARCHIVES } from "./src/config/index.ts";
+import { ARCHIVES, PREFIX, requireAppPrefix } from "./src/config/index.ts";
 import {
   OWNER,
   isProtected,
@@ -61,6 +61,12 @@ const PUBLIC_PROFILES: Profiles = {
   "oxlint-plugin-decision": {
     description:
       "平易な英語のルールを判定モデルに答えさせてコードを検査する oxlint の JS プラグイン",
+  },
+  sts2: {
+    description: "Slay the Spire 2 の Mod と、エージェントがゲームを操作して観察する MCP",
+  },
+  "pod-rattle": {
+    description: "紐で吊った殻がぶつかる音を物理演算とモーダル合成で鳴らす、VST3 と CLAP のシンセ",
   },
   fushi: {
     description:
@@ -158,7 +164,7 @@ const STATE_OBSERVABILITY = {
 
 /** @hime5 repositories.alchemy.github.github */
 const github: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
-  "masseater-dev-github",
+  `${PREFIX}github`,
   {
     providers: Layer.mergeAll(cloudflareProviders(), gitHubProviders(), settingsProvider),
     state: state({ observability: STATE_OBSERVABILITY }),
@@ -174,6 +180,7 @@ const github: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
         ),
       { concurrency: 1, discard: true },
     );
+    yield* requireAppPrefix;
     return { repositories: managed.length };
   }),
 );

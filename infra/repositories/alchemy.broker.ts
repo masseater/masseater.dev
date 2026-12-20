@@ -15,7 +15,13 @@ import { Config, Effect } from "effect";
 import type { ConfigError } from "effect/Config";
 
 import { ciKeys, encodedGrants, githubAppStore } from "./src/broker-env.ts";
-import { CREDENTIAL_BROKER_AUDIENCE, HOURLY_CRON, PREFIX, QUEUE_CRON } from "./src/config/index.ts";
+import {
+  CREDENTIAL_BROKER_AUDIENCE,
+  HOURLY_CRON,
+  PREFIX,
+  QUEUE_CRON,
+  requireAppPrefix,
+} from "./src/config/index.ts";
 import { tailnetFederation } from "./src/join-tailnet/index.ts";
 
 /** @hime5 repositories.alchemy.broker.domain */
@@ -39,9 +45,20 @@ const STATE_OBSERVABILITY = {
   logs: { enabled: true, invocationLogs: false },
 };
 
+/** @hime5 repositories.alchemy.broker.broker-secrets */
+const brokerSecrets = Effect.gen(function* brokerSecrets() {
+  const store = yield* SecretsStore.Store("Secrets");
+  const ROOT_TOKEN = yield* SecretsStore.Secret("CredentialRootToken", {
+    store,
+    name: `${PREFIX}credential-root-token`,
+    value: yield* Config.Redacted("CLOUDFLARE_API_TOKEN"),
+  });
+  return { ROOT_TOKEN, keys: yield* ciKeys(store) };
+});
+
 /** @hime5 repositories.alchemy.broker.broker */
 const broker: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
-  CREDENTIAL_BROKER_AUDIENCE,
+  `${PREFIX}credential-broker`,
   {
     providers: tracedProviders,
     state: state({ observability: STATE_OBSERVABILITY }),
@@ -51,13 +68,7 @@ const broker: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
     const zoneId = yield* Zone.resolveZoneId({ accountId, zone: DOMAIN, hostname: DOMAIN }).pipe(
       Effect.orDie,
     );
-    const store = yield* SecretsStore.Store("Secrets");
-    const ROOT_TOKEN = yield* SecretsStore.Secret("CredentialRootToken", {
-      store,
-      name: `${PREFIX}credential-root-token`,
-      value: yield* Config.Redacted("CLOUDFLARE_API_TOKEN"),
-    });
-    const keys = yield* ciKeys(store);
+    const { ROOT_TOKEN, keys } = yield* brokerSecrets;
     const appStore = yield* githubAppStore;
     const grants = yield* encodedGrants({ accountId, zoneId });
     const holon = yield* Workers.Worker.ref("Mcp", HOLON);
@@ -79,6 +90,7 @@ const broker: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
         CLAUDE_REQUESTS: Workers.WorkerEntrypoint<ClaudeRequestsRpc>(holon, "ClaudeRequests"),
       },
     });
+    yield* requireAppPrefix;
     return { url };
   }).pipe(adopt(true)),
 );

@@ -41,7 +41,7 @@ import {
 import type { Effect, Success } from "effect/Effect";
 import { mergeAll, provideMerge } from "effect/Layer";
 
-import { PREFIX } from "./src/app-name.ts";
+import { APP_NAME, PREFIX, requireAppPrefix } from "./src/app-name.ts";
 import { viewerPolicies } from "./src/viewer-policies.ts";
 
 /** @hime5 mcp-portal.alchemy.portal.mcp-access-app */
@@ -261,9 +261,13 @@ const STATE_OBSERVABILITY = {
 
 /** @hime5 mcp-portal.alchemy.portal.stack */
 const stack: Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = defineStack(
-  "mcp-portal",
+  APP_NAME,
   { providers: stackProviders, state: state({ observability: STATE_OBSERVABILITY }) },
-  mcpPortal,
+  gen(function* stack() {
+    const url = yield* mcpPortal;
+    yield* requireAppPrefix;
+    return url;
+  }),
 );
 
 export default stack;

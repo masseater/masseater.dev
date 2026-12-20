@@ -41,6 +41,7 @@ const readable = Effect.fn(function* readable(found: readonly Entry[]) {
   if (allowed) {
     return found;
   }
+  yield* Effect.logWarning("cache.object_reads_exhausted", { stored });
   return inline;
 });
 

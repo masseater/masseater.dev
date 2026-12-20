@@ -4,7 +4,7 @@ import type { CompiledStack } from "alchemy";
 import { Effect, Layer } from "effect";
 import type { ConfigError } from "effect/Config";
 
-import { TAILNET_STACK } from "./src/join-tailnet/index.ts";
+import { PREFIX, requireAppPrefix } from "./src/config/index.ts";
 import type { Federation } from "./src/join-tailnet/index.ts";
 import { agentTrust, tailscaleProviders } from "./src/trust-tailscale/index.ts";
 
@@ -19,20 +19,19 @@ const STATE_OBSERVABILITY = {
 
 /** @hime5 repositories.alchemy.tailnet.tailnet */
 const tailnet: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
-  TAILNET_STACK,
+  `${PREFIX}tailnet`,
   {
     providers: tailnetProviders,
     state: state({ observability: STATE_OBSERVABILITY }),
   },
-  agentTrust.pipe(
-    Effect.map(
-      (trust) =>
-        ({
-          TAILNET_CLIENT_ID: trust.keyId,
-          TAILNET_AUDIENCE: trust.audience,
-        }) satisfies Readonly<Record<keyof Federation, unknown>>,
-    ),
-  ),
+  Effect.gen(function* stack() {
+    const trust = yield* agentTrust;
+    yield* requireAppPrefix;
+    return {
+      TAILNET_CLIENT_ID: trust.keyId,
+      TAILNET_AUDIENCE: trust.audience,
+    } satisfies Readonly<Record<keyof Federation, unknown>>;
+  }),
 );
 
 export default tailnet;

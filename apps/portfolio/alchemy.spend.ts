@@ -6,7 +6,7 @@ import { localState } from "alchemy/State";
 import { Effect, Layer } from "effect";
 import type { ConfigError } from "effect/Config";
 
-import { PREFIX } from "./src/app-name.ts";
+import { PREFIX, requireAppPrefix } from "./src/app-name.ts";
 
 /** @hime5 portfolio.alchemy.spend.stack */
 const stack: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
@@ -15,7 +15,11 @@ const stack: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: s
     providers: Layer.provideMerge(spendLimitProvider, providers()),
     state: localState(),
   },
-  Effect.asVoid(spendLimits),
+  Effect.gen(function* spend() {
+    const limits = yield* spendLimits;
+    yield* requireAppPrefix;
+    return { limits: limits.length };
+  }),
 );
 
 export default stack;
