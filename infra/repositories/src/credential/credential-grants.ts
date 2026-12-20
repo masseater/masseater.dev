@@ -85,6 +85,8 @@ const REPOSITORY_IDS = {
   fushi: "1481570975",
   "masseater.dev": "1411948414",
   mirucord: "1411929170",
+  "oxlint-plugin-decision": "1503940227",
+  "oxlint-typed-rules": "1503930287",
   skills: "1416128320",
   zenn: "1486260922",
 } as const;
@@ -116,6 +118,7 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [grantKeyOf("masseater.dev", "task")]: "gateway",
   [grantKeyOf("ecosystems")]: "decision",
   [grantKeyOf("mirucord")]: "deploy",
+  [grantKeyOf("oxlint-plugin-decision")]: "decision",
 };
 
 /** @hime5 github-permission-level */
@@ -183,6 +186,18 @@ const releaseGrant = (repository: GrantedRepository): readonly [string, GitHubGr
 
 export const [, MASSEATER_DEV_GITHUB_GRANT] = releaseGrant("masseater.dev");
 
+/** @hime5 repositories.credential-grants.verify-only-repositories */
+const VERIFY_ONLY_REPOSITORIES: readonly GrantedRepository[] = [
+  "oxlint-typed-rules",
+  "skills",
+  "zenn",
+];
+
+const verifyOnlyGrant = (repository: GrantedRepository): readonly [string, GitHubGrant] => [
+  grantKeyOf(repository),
+  { permissions: { metadata: "read" }, repositories: [repository] },
+];
+
 /** @hime5 repositories.credential-grants.github-grants */
 const GITHUB_GRANTS: Readonly<Record<string, GitHubGrant>> = {
   [EXPOSURE_GRANT_KEY]: { permissions: { metadata: "read" } },
@@ -200,8 +215,7 @@ const GITHUB_GRANTS: Readonly<Record<string, GitHubGrant>> = {
     },
   },
   [grantKeyOf("masseater.dev", "private-names")]: { permissions: { metadata: "read" } },
-  [grantKeyOf("skills")]: { permissions: { metadata: "read" }, repositories: ["skills"] },
-  [grantKeyOf("zenn")]: { permissions: { metadata: "read" }, repositories: ["zenn"] },
+  ...Rec.fromEntries(pipe(VERIFY_ONLY_REPOSITORIES, Arr.map(verifyOnlyGrant))),
   ...Rec.fromEntries(pipe(RELEASE_REPOSITORIES, Arr.map(releaseGrant))),
 };
 
