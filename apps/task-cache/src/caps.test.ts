@@ -131,7 +131,8 @@ const SMALL_LIMITS = {
   inlineValueBytes: 16,
   responseBytes: 4096,
   entriesPerKey: 8,
-  storedBytes: 250,
+  objectBytes: 250,
+  inlineBytes: 40,
   retentionDays: 7,
   uploadsPerDay: 6,
   objectReadsPerDay: 4,
@@ -226,6 +227,40 @@ const dropsTheOldestPastTheStoredBytes = Effect.gen(function* dropsTheOldestPast
   const objectsLeft = yield* objectCount;
 
   expect(objectsLeft).toBe(KEPT_OBJECTS);
+});
+
+/** @hime5 task-cache.caps.test.inline-value-bytes */
+const INLINE_VALUE_BYTES = 16;
+
+/** @hime5 task-cache.caps.test.inline-versions */
+const INLINE_VERSIONS = 4;
+
+/** @hime5 task-cache.caps.test.dropped-inline-versions */
+const DROPPED_INLINE_VERSIONS = 2;
+
+const storeInlineVersion = (version: number): Effect.Effect<Response> =>
+  store({
+    key: keyOf(version),
+    value: new Uint8Array(INLINE_VALUE_BYTES).fill(version),
+    blob: Option.none(),
+  });
+
+/** @hime5 task-cache.caps.test.drops-the-oldest-past-the-inline-bytes */
+const dropsTheOldestPastTheInlineBytes = Effect.gen(function* dropsTheOldestPastTheInlineBytes() {
+  yield* Effect.forEach(Arr.range(FIRST_VERSION, INLINE_VERSIONS), storeInlineVersion, {
+    concurrency: 1,
+  });
+  yield* withStore(sweep);
+  const lookups = yield* Effect.forEach(
+    Arr.range(FIRST_VERSION, INLINE_VERSIONS),
+    (version) => lookup(keyOf(version)),
+    { concurrency: 1 },
+  );
+
+  expect(pipe(lookups, Arr.map(statusOf))).toStrictEqual([
+    ...Arr.replicate(NOT_FOUND, DROPPED_INLINE_VERSIONS),
+    ...Arr.replicate(OK, INLINE_VERSIONS - DROPPED_INLINE_VERSIONS),
+  ]);
 });
 
 /** @hime5 task-cache.caps.test.drops-entries-past-retention */
@@ -421,6 +456,10 @@ beforeEach(() => Effect.runPromise(resetStores));
 describe("task cache caps", () => {
   it.effect("drops the oldest entries once the stored bytes pass the cap", () =>
     withSmallLimits(dropsTheOldestPastTheStoredBytes),
+  );
+
+  it.effect("drops the oldest inline values once their bytes pass the cap", () =>
+    withSmallLimits(dropsTheOldestPastTheInlineBytes),
   );
 
   it.effect("drops entries older than the retention period", () =>

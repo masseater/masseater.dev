@@ -18,8 +18,11 @@ const INLINE_VALUE_KIB = 256;
 /** @hime5 task-cache.limits.response-mib */
 const RESPONSE_MIB = 8;
 
-/** @hime5 task-cache.limits.stored-gib */
-const STORED_GIB = 3;
+/** @hime5 task-cache.limits.object-gib */
+const OBJECT_GIB = 20;
+
+/** @hime5 task-cache.limits.inline-gib */
+const INLINE_GIB = 2;
 
 /** @hime5 task-cache.limits.seconds-per-day */
 export const SECONDS_PER_DAY = 86_400;
@@ -30,7 +33,8 @@ export interface LimitValues {
   readonly inlineValueBytes: number;
   readonly responseBytes: number;
   readonly entriesPerKey: number;
-  readonly storedBytes: number;
+  readonly objectBytes: number;
+  readonly inlineBytes: number;
   readonly retentionDays: number;
   readonly uploadsPerDay: number;
   readonly objectReadsPerDay: number;
@@ -43,7 +47,8 @@ export const LIMITS: LimitValues = {
   inlineValueBytes: INLINE_VALUE_KIB * KIB,
   responseBytes: RESPONSE_MIB * MIB,
   entriesPerKey: 8,
-  storedBytes: STORED_GIB * GIB,
+  objectBytes: OBJECT_GIB * GIB,
+  inlineBytes: INLINE_GIB * GIB,
   retentionDays: 7,
   uploadsPerDay: 30_000,
   objectReadsPerDay: 300_000,
