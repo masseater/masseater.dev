@@ -28,7 +28,7 @@ jobs:
         with:
           persist-credentials: false
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@8cd4769b8a3c7daf19f4f1e90c83bb2788a6198a
+        uses: masseater/ecosystems/.github/shared-actions/setup@23cb2ca48cb9352cc4eb9cf032bfa24aa0828d25
         with:
           cache: "true"
           toolchain: native
@@ -41,7 +41,7 @@ jobs:
           key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-webkit-firefox
       - working-directory: ${{ steps.setup.outputs.root }}/apps/plover-todo
         run: vp exec playwright-core install --with-deps webkit firefox
-      - uses: masseater/ecosystems/.github/shared-actions/verify@8cd4769b8a3c7daf19f4f1e90c83bb2788a6198a
+      - uses: masseater/ecosystems/.github/shared-actions/verify@23cb2ca48cb9352cc4eb9cf032bfa24aa0828d25
         timeout-minutes: 60
         with:
           full-history: "true"
@@ -50,7 +50,7 @@ jobs:
           shard: "0"
           shards: "1"
       - if: always()
-        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@8cd4769b8a3c7daf19f4f1e90c83bb2788a6198a
+        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@23cb2ca48cb9352cc4eb9cf032bfa24aa0828d25
         with:
           suffix: ""
 
@@ -60,7 +60,7 @@ jobs:
     permissions:
       actions: write
       contents: read
-    uses: masseater/ecosystems/.github/workflows/maintain-caches.yml@8cd4769b8a3c7daf19f4f1e90c83bb2788a6198a
+    uses: masseater/ecosystems/.github/workflows/maintain-caches.yml@23cb2ca48cb9352cc4eb9cf032bfa24aa0828d25
     secrets:
       TAKUMI_GUARD_TOKEN: ${{ secrets.TAKUMI_GUARD_TOKEN }}
 
@@ -70,4 +70,4 @@ jobs:
     permissions:
       actions: read
       contents: read
-    uses: masseater/ecosystems/.github/workflows/finished.yml@8cd4769b8a3c7daf19f4f1e90c83bb2788a6198a
+    uses: masseater/ecosystems/.github/workflows/finished.yml@23cb2ca48cb9352cc4eb9cf032bfa24aa0828d25
