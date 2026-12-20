@@ -9,7 +9,7 @@ import { STATUS, status } from "#/responses.ts";
 import { bodyOf, routeOf } from "#/route.ts";
 import type { Routed } from "#/route.ts";
 import { fetchEntries, readBlob, storeEntry } from "#/serve-entries/index.ts";
-import { spendUpload } from "#/spending/index.ts";
+import { spendRequest, spendUpload } from "#/spending/index.ts";
 import type { StoreFailed } from "#/store-failed.ts";
 
 /**
@@ -85,18 +85,28 @@ const HANDLERS: ReadonlyMap<
 
 const failed =
   (code: number) =>
-  (failure: unknown): Effect.Effect<Response> =>
-    Effect.logWarning("cache.request_failed", failure).pipe(Effect.as(status(code)));
+  (reason: string): Effect.Effect<Response> =>
+    Effect.logWarning("cache.request_failed", reason).pipe(Effect.as(status(code)));
 
 const answered = (
   response: Effect.Effect<Response, Malformed | StoreFailed, CacheStore>,
 ): Effect.Effect<Response, never, CacheStore> =>
   response.pipe(
     Effect.catchTags({
-      Malformed: failed(STATUS.badRequest),
-      StoreFailed: failed(STATUS.serverError),
+      Malformed: ({ reason }) => failed(STATUS.badRequest)(reason),
+      StoreFailed: ({ message }) => failed(STATUS.serverError)(message),
     }),
   );
+
+const counted = Effect.fn(function* counted(
+  handle: Effect.Effect<Response, Malformed | StoreFailed, CacheStore>,
+) {
+  const affordable = yield* spendRequest;
+  if (!affordable) {
+    return status(STATUS.tooMany);
+  }
+  return yield* handle;
+});
 
 const flooded = (request: Request): Effect.Effect<boolean, never, CacheStore> =>
   limited(request.headers.get("cf-connecting-ip") ?? UNKNOWN_CALLER);
@@ -114,5 +124,5 @@ export const routed = Effect.fn(function* routed(request: Request) {
   if (over) {
     return status(STATUS.tooMany);
   }
-  return yield* answered(handler.value(request, route.value));
+  return yield* handler.value(request, route.value).pipe(counted, answered);
 });

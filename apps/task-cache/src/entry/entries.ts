@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, isNotNull, isNull, lt, or, sum } from "drizzle-orm";
+import { and, asc, desc, eq, gt, inArray, isNotNull, isNull, lt, lte, or, sum } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
 import { Array as Arr, Effect, Number as Num, Option, pipe } from "effect";
 import { Base64 } from "effect/encoding";
@@ -257,7 +257,7 @@ export const olderThan = (
       .select(sized)
       .from(entries)
       .where(lt(entries.createdAt, cutoff))
-      .orderBy(asc(entries.id))
+      .orderBy(asc(entries.createdAt), asc(entries.id))
       .limit(REMOVAL_BATCH),
   );
 
@@ -289,17 +289,21 @@ const totalOf = (
     Effect.map(Option.getOrElse(() => NOTHING)),
   );
 
-/** @hime5 task-cache.entries.inline-bytes */
-export const inlineBytes = totalOf(entries.valueBytes, isNotNull(entries.value));
+export const inlineBytes = (
+  inlineValueBytes: number,
+): Effect.Effect<number, StoreFailed, CacheStore> =>
+  totalOf(entries.valueBytes, lte(entries.valueBytes, inlineValueBytes));
 
-/** @hime5 task-cache.entries.object-bytes */
-export const objectBytes = Effect.all(
-  [
-    totalOf(entries.valueBytes, isNull(entries.value)),
-    totalOf(entries.blobBytes, isNotNull(entries.blobBytes)),
-  ],
-  { concurrency: 1 },
-).pipe(Effect.map(Num.sumAll));
+export const objectBytes = (
+  inlineValueBytes: number,
+): Effect.Effect<number, StoreFailed, CacheStore> =>
+  Effect.all(
+    [
+      totalOf(entries.valueBytes, gt(entries.valueBytes, inlineValueBytes)),
+      totalOf(entries.blobBytes, isNotNull(entries.blobBytes)),
+    ],
+    { concurrency: 1 },
+  ).pipe(Effect.map(Num.sumAll));
 
 /** @hime5 task-cache.entries.removed-at-once */
 export const REMOVED_AT_ONCE = REMOVAL_BATCH;

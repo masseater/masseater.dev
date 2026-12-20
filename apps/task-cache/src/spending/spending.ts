@@ -1,5 +1,5 @@
 import { and, eq, lt } from "drizzle-orm";
-import { Array as Arr, DateTime, Effect, Option, pipe } from "effect";
+import { Array as Arr, DateTime, Effect, Option, Random, pipe } from "effect";
 
 import { queried } from "#/cache-store.ts";
 import type { CacheStore } from "#/cache-store.ts";
@@ -8,7 +8,7 @@ import { spending } from "#/spending/spending.table.ts";
 import type { StoreFailed } from "#/store-failed.ts";
 
 /** @hime5 task-cache.spending.kinds */
-const KINDS = { uploads: "uploads", objectReads: "object_reads" } as const;
+const KINDS = { uploads: "uploads", objectReads: "object_reads", requests: "requests" } as const;
 
 /** @hime5 task-cache.spending.once */
 const ONCE = 1;
@@ -31,14 +31,17 @@ const DENIED = "denied";
 /** @hime5 task-cache.spending.today */
 const today = DateTime.now.pipe(Effect.map(DateTime.formatIsoDateUtc));
 
+/** @hime5 task-cache.spending.request-shards */
+const REQUEST_SHARDS = 16;
+
 /** @hime5 task-cache.spending.spend */
 interface Spend {
-  readonly kind: (typeof KINDS)[keyof typeof KINDS];
+  readonly kind: string;
   readonly count: number;
   readonly limit: number;
 }
 
-const usedOn = Effect.fn(function* usedOn(day: string, kind: Spend["kind"]) {
+const usedOn = Effect.fn(function* usedOn(day: string, kind: string) {
   const rows = yield* queried((db) =>
     db
       .select({ used: spending.used })
@@ -91,6 +94,19 @@ export const spendObjectReads = (count: number): Effect.Effect<boolean, StoreFai
     const { objectReadsPerDay } = yield* Limits;
     return yield* spent({ kind: KINDS.objectReads, count, limit: objectReadsPerDay });
   });
+
+/** @hime5 task-cache.spending.spend-request */
+export const spendRequest: Effect.Effect<boolean, StoreFailed, CacheStore> = Effect.gen(
+  function* spendOneRequest() {
+    const { requestsPerDay } = yield* Limits;
+    const shard = yield* Random.nextIntBetween(NOTHING, REQUEST_SHARDS, { halfOpen: true });
+    return yield* spent({
+      kind: `${KINDS.requests}:${String(shard)}`,
+      count: ONCE,
+      limit: Math.floor(requestsPerDay / REQUEST_SHARDS),
+    });
+  },
+);
 
 /** @hime5 task-cache.spending.forget-past-days */
 export const forgetPastDays = Effect.gen(function* forgetPastDays() {

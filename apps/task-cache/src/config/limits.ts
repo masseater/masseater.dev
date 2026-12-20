@@ -38,6 +38,7 @@ export interface LimitValues {
   readonly retentionDays: number;
   readonly uploadsPerDay: number;
   readonly objectReadsPerDay: number;
+  readonly requestsPerDay: number;
   readonly requestsPerMinute: number;
 }
 
@@ -52,6 +53,7 @@ export const LIMITS: LimitValues = {
   retentionDays: 7,
   uploadsPerDay: 30_000,
   objectReadsPerDay: 300_000,
+  requestsPerDay: 220_000,
   requestsPerMinute: 1200,
 };
 

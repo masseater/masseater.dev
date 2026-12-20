@@ -37,8 +37,18 @@ interface Budget {
 }
 
 const budgetsOf = (limits: LimitValues): readonly Budget[] => [
-  { cap: limits.objectBytes, stored: objectBytes, oldest: oldestInObjects, freedBy: objectBytesOf },
-  { cap: limits.inlineBytes, stored: inlineBytes, oldest: oldestInline, freedBy: inlineBytesOf },
+  {
+    cap: limits.objectBytes,
+    stored: objectBytes(limits.inlineValueBytes),
+    oldest: oldestInObjects,
+    freedBy: objectBytesOf,
+  },
+  {
+    cap: limits.inlineBytes,
+    stored: inlineBytes(limits.inlineValueBytes),
+    oldest: oldestInline,
+    freedBy: inlineBytesOf,
+  },
 ];
 
 const leading = (
