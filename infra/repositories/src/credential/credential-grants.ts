@@ -82,12 +82,19 @@ const REPOSITORY_IDS = {
   aredoko: "1432805145",
   "awesome-effect-ts-libraries": "1492112809",
   ecosystems: "1473813525",
+  fu4: "1504099976",
+  fumx: "1504100122",
   fushi: "1481570975",
+  h56m: "1504100048",
+  hime5: "1504100087",
   "masseater.dev": "1411948414",
   mirucord: "1411929170",
   "oxlint-plugin-decision": "1503940227",
   "oxlint-typed-rules": "1503930287",
   skills: "1416128320",
+  vpa: "1504098898",
+  wism: "1504100008",
+  y8: "1504099940",
   zenn: "1486260922",
 } as const;
 
@@ -188,8 +195,15 @@ export const [, MASSEATER_DEV_GITHUB_GRANT] = releaseGrant("masseater.dev");
 
 /** @hime5 repositories.credential-grants.verify-only-repositories */
 const VERIFY_ONLY_REPOSITORIES: readonly GrantedRepository[] = [
+  "fu4",
+  "fumx",
+  "h56m",
+  "hime5",
   "oxlint-typed-rules",
   "skills",
+  "vpa",
+  "wism",
+  "y8",
   "zenn",
 ];
 
