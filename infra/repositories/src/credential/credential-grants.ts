@@ -83,14 +83,9 @@ const REPOSITORY_IDS = {
   "awesome-effect-ts-libraries": "1492112809",
   ecosystems: "1473813525",
   fushi: "1481570975",
-  konomi: "1443059710",
   "masseater.dev": "1411948414",
   mirucord: "1411929170",
-  shirushi: "1481248166",
   skills: "1416128320",
-  yakusu: "1481248295",
-  yogoto: "1481248095",
-  yohaku: "1481248224",
   zenn: "1486260922",
 } as const;
 
@@ -112,7 +107,6 @@ export const EXPOSURE_GRANT_KEY = grantKeyOf("masseater.dev", "exposure");
 const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   "1403864815": "access",
   [grantKeyOf("ai-produced")]: "deploy",
-  [grantKeyOf("konomi")]: "deploy",
   "1478157433": "deploy",
   [grantKeyOf("masseater.dev")]: "deploy",
   [EXPOSURE_GRANT_KEY]: "exposure",
@@ -122,7 +116,6 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [grantKeyOf("masseater.dev", "task")]: "gateway",
   [grantKeyOf("ecosystems")]: "decision",
   [grantKeyOf("mirucord")]: "deploy",
-  [grantKeyOf("yohaku", "production")]: "access",
 };
 
 /** @hime5 github-permission-level */
@@ -178,10 +171,6 @@ const RELEASE_REPOSITORIES: readonly GrantedRepository[] = [
   "aredoko",
   "awesome-effect-ts-libraries",
   "fushi",
-  "shirushi",
-  "yakusu",
-  "yogoto",
-  "yohaku",
 ];
 
 const releaseGrant = (repository: GrantedRepository): readonly [string, GitHubGrant] => [

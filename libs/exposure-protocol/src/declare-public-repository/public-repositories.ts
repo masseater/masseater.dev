@@ -10,6 +10,9 @@ const YOHAKU_ID = 1_481_248_224;
 /** @hime5 exposure-protocol.public-repositories.yakusu-id */
 const YAKUSU_ID = 1_481_248_295;
 
+/** @hime5 exposure-protocol.public-repositories.kikite-id */
+const KIKITE_ID = 1_503_870_703;
+
 /** @hime5 exposure-protocol.public-repositories.fushi-id */
 const FUSHI_ID = 1_481_570_975;
 
@@ -25,6 +28,7 @@ export const PUBLISHES: ReadonlySet<number> = new Set([
   SHIRUSHI_ID,
   YOHAKU_ID,
   YAKUSU_ID,
+  KIKITE_ID,
   FUSHI_ID,
   ZENN_ID,
   AWESOME_EFFECT_TS_LIBRARIES_ID,
