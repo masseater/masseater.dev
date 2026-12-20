@@ -125,6 +125,25 @@ test("skills の verify.yml は実テーブルで許可され、metadata:read �
   expect(isSharedGranted(BROKER_GRANTS.shared)(skillsVerify)).toBe(false);
 });
 
+test("oxlint-typed-rules と oxlint-plugin-decision の verify.yml と cache.yml は実テーブルで許可される", () => {
+  const jobs = pipe(
+    [
+      { repository: "oxlint-typed-rules", id: "1503930287" },
+      { repository: "oxlint-plugin-decision", id: "1503940227" },
+    ],
+    Arr.flatMap(({ repository, id }) =>
+      pipe(
+        ["verify.yml", "cache.yml"],
+        Arr.map((workflow) => ({ ...jobIn({ repository, workflow }), repository_id: id })),
+      ),
+    ),
+  );
+
+  const granted = pipe(jobs, Arr.map(isGranted(BROKER_GRANTS)));
+
+  expect(granted).toStrictEqual([true, true, true, true]);
+});
+
 test("アーカイブ済みの msa・geigeki-kaiiki・lint-kit は verify.yml で許可されない", () => {
   const archived = [
     { ...jobIn({ repository: "msa", workflow: "verify.yml" }), repository_id: "1420519505" },
