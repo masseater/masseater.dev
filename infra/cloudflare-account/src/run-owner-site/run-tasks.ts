@@ -3,14 +3,11 @@ import type { UserConfig } from "vite-plus";
 
 type Tasks = NonNullable<NonNullable<UserConfig["run"]>["tasks"]>;
 
-/** @hime5 cloudflare-account.run-tasks.podman */
-const PODMAN = "DOCKER_BIN=podman";
-
 /** @hime5 cloudflare-account.run-tasks.alchemy-tasks */
 export const alchemyTasks = {
-  dev: { command: `${PODMAN} alchemy dev`, cache: false },
-  deploy: { command: `${PODMAN} alchemy deploy`, cache: false },
-  destroy: { command: `${PODMAN} alchemy destroy`, cache: false },
+  dev: { command: "alchemy dev", cache: false },
+  deploy: { command: "alchemy deploy", cache: false },
+  destroy: { command: "alchemy destroy", cache: false },
 } satisfies Tasks;
 
 /** @hime5 cloudflare-account.run-tasks.stage */
@@ -23,7 +20,7 @@ export const deployTo = (
   stage: Stage,
   config: Option.Option<string> = Option.none(),
 ): { command: string; cache: false } => ({
-  command: `${PODMAN} alchemy deploy${configFlag(config)} --stage ${stage} --yes`,
+  command: `alchemy deploy${configFlag(config)} --stage ${stage} --yes`,
   cache: false,
 });
 
