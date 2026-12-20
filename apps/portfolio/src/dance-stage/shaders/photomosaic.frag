@@ -1,4 +1,5 @@
 // note: 画面を 32×18 のマスに分け、各マスの平均色にいちばん近い瞬間を、踊りの過去の 432 コマから 10 候補のうちで選んで貼り、マスの平均色が元の色に合うよう明るさと色味を整える。離れて見ると今の踊りに、寄って見るとマスの一つ一つが別の瞬間の踊りになっている。
+// uses: history
 vec3 frameColor(float index) {
   vec3 s = vec3(0.0);
   for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) s += historyTile(vec2(0.2 + 0.3 * float(i), 0.2 + 0.3 * float(j)), index, 0.0).rgb;

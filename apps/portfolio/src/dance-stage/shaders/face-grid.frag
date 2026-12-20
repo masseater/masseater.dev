@@ -1,4 +1,5 @@
 // note: 3×3 の格子に、少しずつ時間のずれた顔のアップを並べる。拍のたびに光る玉が隣のマスへ渡され、マスの外からマスの外へ受け渡しているように見せる。
+// uses: history
 void main() {
   vec2 grid = vec2(3.0, 3.0);
   vec2 cell = floor(uv * grid);

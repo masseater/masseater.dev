@@ -1,4 +1,5 @@
 // note: 黒い柱が手前を横切って画面を一度ふさぎ、ふさがれている間に別の瞬間のカットへ替える。柱が抜けると、切れ目に気づかないまま場面が変わっている。
+// uses: history
 void main() {
   float phase = fract(time / 3.0);
   float n = floor(time / 3.0);

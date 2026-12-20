@@ -1,4 +1,5 @@
 // note: 5 分の 1 の速さで流す。左半分は同じコマを繰り返すだけなのでカクつき、右半分は前後のコマを混ぜて間を補うので滑らかに動く。
+// uses: history
 void main() {
   float t = time * 0.2 + 6.0;
   float stepped = floor(t * 15.0) / 15.0;

@@ -1,4 +1,5 @@
 // note: 実写の踊りを 1 秒 12 コマに間引き、各コマを平らな色の塗りと黒い輪郭線でなぞったアニメの絵にする。
+// uses: history
 void main() {
   float t = floor(time * 12.0) / 12.0;
   vec3 c = pastRgb(uv, t);

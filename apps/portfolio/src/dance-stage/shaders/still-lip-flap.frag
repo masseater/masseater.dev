@@ -1,4 +1,5 @@
 // note: 4 秒ごとに選んだ 1 枚の画で止め、口だけを拍に合わせて開け閉めし、ときどき目を閉じる。一枚絵のまま話しているように見せる。
+// uses: history
 void main() {
   float t = floor(time / 4.0) * 4.0;
   vec3 c = pastRgb(uv, t);

@@ -1,4 +1,5 @@
 // note: 監視カメラの映像のように、白黒にしてコマを 1 秒 8 枚まで間引き、ノイズと走査線、録画の印と時刻を重ねる。
+// uses: history
 void main() {
   float t = floor(time * 8.0) / 8.0;
   vec2 q = (uv - 0.5) * vec2(aspect(), 1.0);

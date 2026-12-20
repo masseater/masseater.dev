@@ -1,4 +1,5 @@
 // note: 曲はそのままに、映像だけを拍ごとの短い断片に切り、それぞれを踊りの中の別の瞬間から持ってきて並べ直す。下の帯は、どの断片をどこから持ってきたかを並べたものである。
+// uses: history
 void main() {
   float grain = beatCount;
   float source = floor(hash(vec2(grain, 2.0)) * DURATION * 4.0) / 4.0;

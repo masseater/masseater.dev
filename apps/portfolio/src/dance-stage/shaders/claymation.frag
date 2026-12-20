@@ -1,4 +1,5 @@
 // note: 粘土の人形をコマ撮りしたように、1 秒 12 コマに間引き、色を粘土らしく少ない段にまとめて丸みの陰影と指の跡のむらを付ける。輪郭はコマごとに少しずつ揺れる。
+// uses: history
 void main() {
   float shot = floor(time * 12.0);
   float t = shot / 12.0;

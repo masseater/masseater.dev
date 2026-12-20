@@ -1,4 +1,5 @@
 // note: 人をコマ撮りしたように、1 秒 6 コマに間引き、コマごとに明るさを少しずつ揺らす。人は床の上を歩かずに、コマごとに少しずつ置き直されて滑るように動く。
+// uses: history
 void main() {
   float shot = floor(time * 6.0);
   float t = shot / 6.0;

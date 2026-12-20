@@ -1,4 +1,5 @@
 // note: 動画の 1 場面を止めて暖かい色の少ない絵に変え、髪と服がゆっくり揺れ、雨粒が窓を伝い、湯気が昇り続ける作業用 BGM の一枚絵にする。下には再生中の曲の進み具合を出す。
+// uses: history
 // text: lofi seikin – beats to dance to
 void main() {
   vec2 p = uv;

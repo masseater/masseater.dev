@@ -1,4 +1,5 @@
 // note: 8 倍速で再生しながら、カメラが部屋の奥へ少しずつ進み、横へも滑っていくように画を動かす。動きを滑らかにならし、速回しでも揺れずに前進して見える。
+// uses: history
 void main() {
   float t = time * 8.0;
   float travel = fract(time / 7.2);

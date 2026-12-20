@@ -1,4 +1,5 @@
 // note: 白板の上に、ペンが左上から順に線を引いて踊る人の絵を描き上げていく。描き終えた絵は 1 秒見せてから消し、次の瞬間の絵を描き始める。
+// uses: history
 void main() {
   float cycle = floor(time / 6.0);
   float phase = fract(time / 6.0);

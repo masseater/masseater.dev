@@ -1,4 +1,5 @@
 // note: 6 秒ごとに 3 秒間だけ時間を 4 分の 1 に遅くし、その間は色を抜いて周りを暗くし、頭に照準を重ねる。下の集中の目盛りは遅い間に減り、戻ると回復する。
+// uses: history
 void main() {
   float t = mod(time, 6.0);
   float slow = step(3.0, t);

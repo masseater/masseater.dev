@@ -1,4 +1,5 @@
 // note: 同じ踊りを 3 列に並べ、左から 1 秒 24 枚、12 枚、8 枚の速さで描いたように絵を止めて進める。同じ動きでも、絵を止める長さで滑らかさと勢いが変わる。
+// uses: history
 void main() {
   float panel = floor(uv.x * 3.0);
   float local = fract(uv.x * 3.0);

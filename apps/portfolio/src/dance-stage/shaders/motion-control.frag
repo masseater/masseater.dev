@@ -1,4 +1,5 @@
 // note: カメラが同じ横移動と寄りを 6 秒ごとに正確に繰り返す。動きがぴったり同じなので、時間をずらした 3 回分の踊りを 1 つの画に重ねて 3 人に見せられる。
+// uses: history
 void main() {
   float phase = fract(time / 6.0);
   float pan = (phase - 0.5) * 0.15;

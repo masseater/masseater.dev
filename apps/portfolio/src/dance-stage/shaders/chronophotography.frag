@@ -1,4 +1,5 @@
 // note: マイブリッジの連続写真のように、0.1 秒ずつずらした 12 の瞬間を、番号付きの升目に順に並べる。並びは 1 秒ごとに先へ進む。
+// uses: history
 void main() {
   vec2 grid = vec2(4.0, 3.0);
   vec2 cell = floor(uv * grid);

@@ -1,4 +1,5 @@
 // note: 色も寄りも違う短いカットを 0.6 秒ずつ並べ、別々の瞬間をひと続きの流れとして見せる。
+// uses: history
 void main() {
   float cut = floor(time / 0.6);
   float k = mod(cut, 5.0);

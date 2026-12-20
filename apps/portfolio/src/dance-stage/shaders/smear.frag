@@ -1,4 +1,5 @@
 // note: 速く動いた所だけ、直前 0.1 秒の体の形を一続きにつなげて引き伸ばし、体の色で塗る。手描きアニメで速い動きのコマだけ形を伸ばして描くやり方である。
+// uses: history
 void main() {
   vec3 c = rgb(uv);
   float m = matte(uv);

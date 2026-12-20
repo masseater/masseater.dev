@@ -1,4 +1,5 @@
 // note: 36 の瞬間を 6×6 に貼り合わせた巨大な 1 枚から始め、その中の 1 枚へ 8 秒かけて寄っていく。寄りきると、その 1 枚が今の踊りの映像に切り替わる。
+// uses: history
 void main() {
   float phase = fract(time / 8.0);
   float k = smoothstep(0.1, 0.9, phase);

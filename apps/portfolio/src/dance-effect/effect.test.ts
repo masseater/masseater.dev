@@ -34,3 +34,25 @@ test("パスの本文には入力の宣言を書かない", () => {
     ),
   ).toStrictEqual(["void main() {}", "void main() {}", "void main() {}"]);
 });
+
+/** @hime5 portfolio.effect.test.history-source */
+const historySource = pipe(
+  ["// note: 確かめ用", "// uses: history", "void main() {}"],
+  Arr.join("\n"),
+);
+
+test("uses に history を書いた effect だけが履歴画像を使う", () => {
+  expect([parseEffect(historySource).history, parseEffect(source).history]).toStrictEqual([
+    true,
+    false,
+  ]);
+});
+
+test("uses の行はパスの本文に入らない", () => {
+  expect(
+    pipe(
+      parseEffect(historySource).passes,
+      Arr.map(({ frag }) => frag),
+    ),
+  ).toStrictEqual(["void main() {}"]);
+});

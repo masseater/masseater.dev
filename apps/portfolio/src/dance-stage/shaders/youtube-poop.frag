@@ -1,4 +1,5 @@
 // note: 拍ごとに、0.1 秒の繰り返し、逆再生、顔への急な寄り、色の反転、左右の反転のどれかを選んで詰め込む。反転は 2 拍に 1 回までにして、点滅が速くなりすぎないようにする。
+// uses: history
 void main() {
   float shot = floor(beatCount);
   float pick = floor(hash(vec2(shot, 3.0)) * 5.0);

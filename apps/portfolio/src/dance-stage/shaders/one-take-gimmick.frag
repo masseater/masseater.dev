@@ -1,4 +1,5 @@
 // note: 色の違う 3 つの部屋を横に並べた長い 1 枚の舞台にし、カメラが切らずに横へ流れて部屋から部屋へ渡っていく。どの部屋でも同じ人が踊り続けている。
+// uses: history
 void main() {
   float pan = fract(time / 9.0) * 2.0;
   float x = uv.x + pan;

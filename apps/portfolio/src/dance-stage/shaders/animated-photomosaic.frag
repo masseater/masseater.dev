@@ -1,4 +1,5 @@
 // note: フォトモザイクのマスの中身を止めずに、選んだ瞬間からそのまま再生させる。マスの割り当ては 1 秒ごとにしか選び直さないので、隣のコマで素材がちらちら入れ替わらない。
+// uses: history
 vec3 frameColor(float index) {
   vec3 s = vec3(0.0);
   for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) s += historyTile(vec2(0.2 + 0.3 * float(i), 0.2 + 0.3 * float(j)), index, 0.0).rgb;

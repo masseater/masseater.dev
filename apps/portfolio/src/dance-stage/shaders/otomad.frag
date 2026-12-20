@@ -1,4 +1,5 @@
 // note: 拍の瞬間の 0.12 秒を何度も繰り返して声を音程のように並べた音MADの切り貼りを映像で見せる。拍ごとに左右を反転し、音の高さの代わりに色相を変える。
+// uses: history
 void main() {
   float hold = beat - mod(beat, 0.12);
   float flip = mod(beatCount, 2.0);

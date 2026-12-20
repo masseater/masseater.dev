@@ -1,4 +1,5 @@
 // note: 1 秒、1.5 秒、2 秒の長さで繰り返す 3 つの短いループを作り、赤、緑、青に色を分けて加算で重ねる。拍ごとにどのループを出すかを切り替える。
+// uses: history
 void main() {
   float on = mod(beatCount, 7.0) + 1.0;
   float l1 = mod(on, 2.0);

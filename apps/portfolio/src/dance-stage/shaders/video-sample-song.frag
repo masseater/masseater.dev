@@ -1,4 +1,5 @@
 // note: 画面を 9 つのマスに分け、それぞれに踊りの別の瞬間を置く。拍のたびにどれか 1 マスだけが鳴ったように明るくなって動き出し、残りは暗く止まる。
+// uses: history
 void main() {
   vec2 grid = vec2(3.0, 3.0);
   vec2 cell = floor(uv * grid);

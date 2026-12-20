@@ -1,4 +1,5 @@
 // note: 1 拍の中で再生の速さを急に変え、拍の頭はゆっくり、拍の終わりに一気に早送りする。速いところでは画面を揺らし、横向きのぶれを足す。
+// uses: history
 void main() {
   float k = clamp(beat / 0.5, 0.0, 1.0);
   float remap = pow(k, 3.0) * 0.5;

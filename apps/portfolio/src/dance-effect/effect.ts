@@ -27,6 +27,7 @@ export const SCREEN = { width: 1920, height: 1080 } as const;
 export type DanceEffect = Readonly<{
   note: string;
   texts: readonly TextRow[];
+  history: boolean;
   passes: readonly Pass[];
 }>;
 
@@ -41,6 +42,12 @@ const TEXT = "// text:";
 
 /** @hime5 portfolio.effect.glyphs */
 const GLYPHS = "// glyphs:";
+
+/** @hime5 portfolio.effect.uses */
+const USES = "// uses:";
+
+/** @hime5 portfolio.effect.history */
+const HISTORY = "history";
 
 /** @hime5 portfolio.effect.persistent */
 const PERSISTENT = "persistent";
@@ -112,6 +119,9 @@ const headerValue =
 const isText = (line: string): boolean =>
   Str.startsWith(TEXT)(line) || Str.startsWith(GLYPHS)(line);
 
+const isHeader = (line: string): boolean =>
+  Str.startsWith(NOTE)(line) || Str.startsWith(USES)(line) || isText(line);
+
 const inputsOf =
   (passes: readonly Unlinked[]) =>
   (pass: Unlinked): readonly string[] =>
@@ -144,9 +154,15 @@ export const parseEffect = (source: string): DanceEffect => {
     Option.getOrElse(() => ""),
   );
   const texts = pipe(lines, Arr.filter(isText), Arr.map(textRowOf));
+  const history = pipe(
+    lines,
+    Arr.filter(Str.startsWith(USES)),
+    Arr.map(headerValue(USES)),
+    Arr.contains(HISTORY),
+  );
   const body = pipe(
     lines,
-    Arr.filter((line) => !Str.startsWith(NOTE)(line) && !isText(line)),
+    Arr.filter((line) => !isHeader(line)),
   );
-  return { note, texts, passes: linked(pipe(draftsOf(body), Arr.map(passOf))) };
+  return { note, texts, history, passes: linked(pipe(draftsOf(body), Arr.map(passOf))) };
 };

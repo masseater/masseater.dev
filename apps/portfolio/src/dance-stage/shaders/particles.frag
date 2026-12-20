@@ -1,4 +1,5 @@
 // note: 踊る人の体から細かい粒が離れ、上へ流されながら消えていく。粒は 2 秒かけて昇り、生まれた瞬間の体の色を持ち続ける。
+// uses: history
 vec2 velocity(float age, float seed) {
   return vec2(sin(seed * 6.28 + age * 2.0) * 0.03, -0.18) * age;
 }

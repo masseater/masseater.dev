@@ -1,4 +1,5 @@
 // note: 拍ごとに、28 秒の動画のどこか別の場面へ切り替え、切り替えの直後だけ寄って戻すので、曲に合わせて場面を編集したように見せる。上下に黒い帯を入れ、色を映画風の青緑と橙に寄せる。
+// uses: history
 void main() {
   float shot = floor(beatCount);
   float offset = hash(vec2(shot, 2.0)) * 28.0;

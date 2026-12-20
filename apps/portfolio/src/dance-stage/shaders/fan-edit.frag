@@ -1,4 +1,5 @@
 // note: 映画のような横長の黒帯、拍に合わせたゆっくりと速いの切り替え、橙と青の色味、光のにじみをまとめてかけ、ファンが作る編集動画の質感にする。
+// uses: history
 // text: SEIKIN
 void main() {
   float slow = mod(floor(beatCount / 4.0), 2.0);

@@ -1,4 +1,5 @@
 // note: 左上から転がった玉が坂を下り、ドミノを倒し、最後に踊る人の足元のボタンを押す。押されるまで踊りは止まったままで、押された瞬間から踊り出す。8 秒ごとに繰り返す。
+// uses: history
 void main() {
   float t = mod(time, 8.0);
   float start = floor(time / 8.0) * 8.0;

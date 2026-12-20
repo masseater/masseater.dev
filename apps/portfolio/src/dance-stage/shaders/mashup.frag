@@ -1,4 +1,5 @@
 // note: 今の踊りと、左右を反転して色を替えた 2 秒前の踊りを、波打つ境目で分け合い、重なる所では両方を透かして混ぜる。
+// uses: history
 void main() {
   vec3 a = rgb(uv);
   vec3 b = pastRgb(vec2(1.0 - uv.x, uv.y), time - 2.0).gbr;

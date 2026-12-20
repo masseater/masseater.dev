@@ -1,4 +1,5 @@
 // note: 2 秒踊ったら、その瞬間で時間を止め、止まった人の周りをカメラが回り込む。人物は止まったまま向きが変わり、背景は回り込みに合わせて反対へ流れる。
+// uses: history
 void main() {
   float cycle = floor(time / 4.0);
   float phase = fract(time / 4.0);

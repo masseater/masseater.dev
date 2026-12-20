@@ -1,4 +1,5 @@
 // note: 2 秒踊ったら、その瞬間を劇画の止め絵（ハーモニー）に変えて 2 秒止め、次の 2 秒は同じ顔へのズームを 3 回繰り返す。止め絵は色を絞って筆のむらを付ける。
+// uses: history
 void main() {
   float phase = mod(time, 6.0);
   float base = floor(time / 6.0) * 6.0;

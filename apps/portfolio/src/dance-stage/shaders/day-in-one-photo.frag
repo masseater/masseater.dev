@@ -1,4 +1,5 @@
 // note: 画面を左から右へ 8 本の帯に分け、帯ごとに違う瞬間の踊りと、朝から夜までの違う時刻の光を当てる。左端が朝、右端が夜になり、1 枚の中で時間が流れる。
+// uses: history
 void main() {
   float x = uv.x * 8.0;
   float band = floor(x);

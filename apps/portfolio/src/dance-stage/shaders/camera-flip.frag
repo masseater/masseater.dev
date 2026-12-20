@@ -1,4 +1,5 @@
 // note: 5 秒ごとにカメラを頭の上で振り回したように、画面全体を 0.6 秒で 1 回転させ、回っている間は回転方向に強くぶらす。回り終えると 2 秒先の踊りへつながる。
+// uses: history
 void main() {
   float cycle = floor(time / 5.0);
   float t = mod(time, 5.0);

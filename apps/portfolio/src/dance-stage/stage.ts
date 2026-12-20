@@ -27,9 +27,6 @@ const DANCE_SRC = "/seikin-techniques/dance.mp4";
 /** @hime5 portfolio.stage.history-src */
 const HISTORY_SRC = "/seikin-techniques/history.jpg";
 
-/** @hime5 portfolio.stage.history-uses */
-const HISTORY_USES = /\b(?:history|historyTile|pastRgb|pastMatte)\b/u;
-
 /** @hime5 portfolio.stage.horizontal */
 const HORIZONTAL = 0;
 
@@ -185,12 +182,7 @@ const loadHistory: Fn<Readonly<{ renderer: Renderer; effect: DanceEffect }>, voi
   renderer,
   effect,
 }) => {
-  if (
-    pipe(
-      effect.passes,
-      Arr.some(({ frag }) => HISTORY_USES.test(frag)),
-    )
-  ) {
+  if (effect.history) {
     const image = new Image();
     image.addEventListener("load", () => {
       renderer.upload({ asset: "history", source: image });

@@ -1,4 +1,5 @@
 // note: 3 秒ごとに 1 秒先へ飛ばし、飛ぶ前後の 0.3 秒だけ、2 つの画を互いの位置へ寄せながら混ぜる。インタビューの言いよどみを切った跡を目立たなくするつなぎ方。
+// uses: history
 void main() {
   float n = floor(time / 3.0);
   float local = time - n * 3.0;

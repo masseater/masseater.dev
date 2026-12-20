@@ -1,4 +1,5 @@
 // note: 3 秒ごとに、色を抜いてゆっくり流れる静かな画から、色を濃くして寄って揺れる激しい画へ、つなぎを入れずに切り替える。
+// uses: history
 void main() {
   float phase = fract(time / 3.0);
   vec3 c;

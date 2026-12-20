@@ -1,4 +1,5 @@
 // note: 4 秒ごとに手が画面を左から右へ払い、払った跡から次の場面を出す。次の場面は 8 秒先の踊りに青い色を掛けたもので、境目には横向きのぶれを付ける。
+// uses: history
 void main() {
   float cycle = floor(time / 4.0);
   float t = mod(time, 4.0);

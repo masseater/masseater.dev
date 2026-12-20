@@ -1,4 +1,5 @@
 // note: 細いかまぼこ形のレンズを縦に並べた板越しに見る。見る角度が左右に振れるのに合わせて、レンズの一本ずつが今の踊りと 3 秒前の踊りのどちらかを映し、絵が切り替わる。
+// uses: history
 void main() {
   float lens = 120.0;
   float local = fract(uv.x * lens);

@@ -1,4 +1,5 @@
 // note: 6 コマの踊りを 1 本ずつの細い縦縞に分けて 1 枚に織り込む。その上を、6 本に 1 本だけ透明な縞の板が左右に行き来し、板の下でだけ絵が動いて見える。
+// uses: history
 void main() {
   float px = floor(uv.x * resolution.x / 3.0);
   float slot = mod(px, 6.0);

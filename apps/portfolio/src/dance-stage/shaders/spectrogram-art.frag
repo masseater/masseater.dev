@@ -1,4 +1,5 @@
 // note: 下半分は、流れている曲の 8 つの帯域の強さを、時間を横に、高さを縦にして右から左へ流すスペクトログラムである。その中に 6 秒ごとに踊る人の切り抜きを 1 列ずつ書き込み、音の図の中に人の姿が浮かぶようにする。
+// uses: history
 // pass: spectrum persistent
 void main() {
   float column = 1.0 / resolution.x;

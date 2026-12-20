@@ -1,4 +1,5 @@
 // note: 画面を縦に 3 つに分け、同じ踊りを 0.6 秒ずつずらして、それぞれ違う色の部屋で並べて見せる。
+// uses: history
 void main() {
   float panel = floor(uv.x * 3.0);
   float local = fract(uv.x * 3.0);

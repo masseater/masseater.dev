@@ -1,4 +1,5 @@
 // note: 速く動いた所に、少し前の体の形を薄く引き伸ばした残像を 3 枚重ねる。アニメで速い動きの間にはさむお化けのような絵である。
+// uses: history
 void main() {
   vec3 c = rgb(uv);
   float m = matte(uv);
