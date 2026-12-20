@@ -13,7 +13,7 @@ masseater.dev は11月17日に Vite+ 1.7.0 に移行した。それまで、`vp 
 
 4コアのマシンでmasseater.devの`check`タスクを測定した。このタスクでは、型認識ルールを用いたOxlint、Oxfmt、および型チェックを含む約4,250個のファイルに対して `vp check` を実行する。
 
-|              | tsgolint (TypeScript 7.1) | tsrs        |
+| 指標         | tsgolint (TypeScript 7.1) | tsrs        |
 | ------------ | ------------------------- | ----------- |
 | 時間         | 193–212 s                 | 100–120 s   |
 | ピークメモリ | 10.6–10.8 GiB             | 7.0–7.7 GiB |
