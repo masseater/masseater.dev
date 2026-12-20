@@ -58,6 +58,9 @@ const AI_PRODUCED_SITE_ID = 1_504_378_101;
 /** @hime5 exposure-protocol.public-repositories.vpa-id */
 const VPA_ID = 1_504_098_898;
 
+/** @hime5 exposure-protocol.public-repositories.msch-id */
+const MSCH_ID = 1_504_542_952;
+
 /** @hime5 exposure-protocol.public-repositories.y8-id */
 const Y8_ID = 1_504_099_940;
 
@@ -107,6 +110,7 @@ export const PUBLISHES: ReadonlySet<number> = new Set([
   PORTFOLIO_ID,
   AI_PRODUCED_SITE_ID,
   VPA_ID,
+  MSCH_ID,
   Y8_ID,
   FU4_ID,
   WISM_ID,

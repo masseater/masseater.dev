@@ -156,7 +156,7 @@ test("oxlint の 2 ライブラリ・sts2・pod-rattle と切り出した 10 リ
   expect(granted).toStrictEqual(Arr.makeBy(jobs.length, () => true));
 });
 
-test("vpa とリンター 6 つの verify.yml と cache.yml は実テーブルで許可される", () => {
+test("vpa、リンター 6 つ、msch の verify.yml と cache.yml は実テーブルで許可される", () => {
   const repositories = [
     { repository: "vpa", id: "1504098898" },
     { repository: "y8", id: "1504099940" },
@@ -165,6 +165,7 @@ test("vpa とリンター 6 つの verify.yml と cache.yml は実テーブル�
     { repository: "h56m", id: "1504100048" },
     { repository: "hime5", id: "1504100087" },
     { repository: "fumx", id: "1504100122" },
+    { repository: "msch", id: "1504542952" },
   ];
   const jobs = pipe(
     repositories,

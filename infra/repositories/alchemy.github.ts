@@ -111,31 +111,35 @@ const PUBLIC_PROFILES: Profiles = {
   },
   vpa: {
     description:
-      "vite.config.ts の 1 つのキーで設定して Vite+ のタスクで動かす道具の土台と、commitlint・textlint・fallow などの道具",
+      "Tools for the vite.config.ts of a Vite+ repository, each set by one key and run as a task: commitlint, textlint, fallow, attw and more",
   },
   y8: {
     description:
-      "markdownlint の組み込みルールと同じ結果を出す Rust 製の Markdown リンター。ルールは TypeScript でも書ける",
+      "Markdown linter in Rust that matches markdownlint's built-in rules, with rules also written in TypeScript",
   },
   fu4: {
     description:
-      "GitHub Actions のワークフローを Rust で読み、actionlint と zizmor の検査と TypeScript のルールを当てるリンター",
+      "GitHub Actions linter in Rust with the checks of actionlint and zizmor and rules written in TypeScript",
   },
   wism: {
     description:
-      "ディレクトリの種類、モジュールの木、import の決まりを検査する、TypeScript・Rust・Markdown の構造のリンター",
+      "Structure linter for TypeScript, Rust and Markdown that checks directory kinds, module trees and import rules",
   },
   h56m: {
     description:
-      "Git の履歴、ステージした変更、任意の文字列から Betterleaks 形式のルールで秘密情報を探す Rust 製のスキャナー",
+      "Secret scanner in Rust that searches Git history, staged changes and any text with Betterleaks-format rules",
   },
   hime5: {
     description:
-      "TypeScript の定数と型に JSDoc タグで概念を名付け、1 つの概念を 1 か所に定義させる検査",
+      "Names the concepts of TypeScript constants and types with JSDoc tags and keeps each concept defined in one place",
+  },
+  msch: {
+    description:
+      "Picks the tools and rules of masseater's repositories and hands their settings and tasks to vite.config.ts",
   },
   fumx: {
     description:
-      "テキストで書く曲 .fumx の読み込み、MIDI と Ableton Live Set からの変換、言語サーバー、音楽の決まりのリンター",
+      "The .fumx text music format: reader, MIDI and Ableton Live Set conversion, language server and music linter",
   },
 };
 
