@@ -16,7 +16,7 @@ const {
   NAMESPACE,
   answerCount,
   objectCount,
-  objectReadRows,
+  objectReadsSpent,
   resetStores,
   verifyToken,
   withStore,
@@ -257,6 +257,31 @@ const refusesUploadsPastTheDailyCap = Effect.gen(function* refusesUploadsPastThe
   expect(nextDay.status).toBe(OK);
 });
 
+/** @hime5 task-cache.caps.test.grants-exactly-the-cap-when-uploads-race */
+const grantsExactlyTheCapWhenUploadsRace = Effect.gen(
+  function* grantsExactlyTheCapWhenUploadsRace() {
+    const responses = yield* Effect.forEach(
+      Arr.range(FIRST_VERSION, UPLOADS_ALLOWED + UPLOADS_ALLOWED),
+      storeVersion,
+      { concurrency: "unbounded" },
+    );
+    const statuses = pipe(responses, Arr.map(statusOf));
+
+    expect(
+      pipe(
+        statuses,
+        Arr.filter((code) => code === OK),
+      ),
+    ).toHaveLength(UPLOADS_ALLOWED);
+    expect(
+      pipe(
+        statuses,
+        Arr.filter((code) => code === TOO_MANY),
+      ),
+    ).toHaveLength(UPLOADS_ALLOWED);
+  },
+);
+
 /** @hime5 task-cache.caps.test.stops-reading-objects-past-the-daily-cap */
 const stopsReadingObjectsPastTheDailyCap = Effect.gen(
   function* stopsReadingObjectsPastTheDailyCap() {
@@ -312,7 +337,7 @@ const chargesNothingForAMissingBlob = Effect.gen(function* chargesNothingForAMis
 
   expect(pipe(missing, Arr.map(statusOf), Arr.dedupe)).toStrictEqual([NOT_FOUND]);
 
-  const rows = yield* objectReadRows;
+  const rows = yield* objectReadsSpent;
 
   expect(rows).toBe(NO_OBJECTS);
 
@@ -336,7 +361,7 @@ const stopsRecordingReadsPastTheDailyCap = Effect.gen(
       ...Arr.replicate(NOT_FOUND, STORED),
     ]);
 
-    const rows = yield* objectReadRows;
+    const rows = yield* objectReadsSpent;
 
     expect(rows).toBe(OBJECT_READS_ALLOWED);
   },
@@ -404,6 +429,10 @@ describe("task cache caps", () => {
 
   it.effect("refuses uploads beyond the daily cap", () =>
     withSmallLimits(refusesUploadsPastTheDailyCap),
+  );
+
+  it.effect("grants exactly the daily cap when uploads race", () =>
+    withSmallLimits(grantsExactlyTheCapWhenUploadsRace),
   );
 
   it.effect("stops reading stored objects beyond the daily cap", () =>

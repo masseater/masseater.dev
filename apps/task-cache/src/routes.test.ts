@@ -17,7 +17,7 @@ const {
   eventToken,
   flood,
   objectCount,
-  objectReadRows,
+  objectReadsSpent,
   resetStores,
   verifyToken,
   withStore,
@@ -229,7 +229,7 @@ const answersARepeatFromTheStoredAnswer = Effect.gen(function* answersARepeatFro
   const [firstBody, secondBody] = yield* Effect.all([bytesOf(first), bytesOf(second)], {
     concurrency: 1,
   });
-  const reads = yield* objectReadRows;
+  const reads = yield* objectReadsSpent;
 
   expect(first.headers.get(SOURCE_HEADER)).toBe("computed");
   expect(second.headers.get(SOURCE_HEADER)).toBe("cached");

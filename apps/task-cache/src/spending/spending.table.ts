@@ -1,21 +1,12 @@
-import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { integer, primaryKey, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
-/** @hime5 task-cache.spending.table.uploads */
-export const uploads = sqliteTable(
-  "uploads",
+/** @hime5 task-cache.spending.table.spending */
+export const spending = sqliteTable(
+  "spending",
   {
-    id: integer("id").primaryKey({ autoIncrement: true }),
     day: text("day").notNull(),
+    kind: text("kind").notNull(),
+    used: integer("used").notNull(),
   },
-  (table) => [index("uploads_day_idx").on(table.day, table.id)],
-);
-
-/** @hime5 task-cache.spending.table.object-reads */
-export const objectReads = sqliteTable(
-  "object_reads",
-  {
-    id: integer("id").primaryKey({ autoIncrement: true }),
-    day: text("day").notNull(),
-  },
-  (table) => [index("object_reads_day_idx").on(table.day, table.id)],
+  (table) => [primaryKey({ columns: [table.day, table.kind] })],
 );
