@@ -25,6 +25,36 @@ const STS2_ID = 1_504_132_690;
 /** @hime5 exposure-protocol.public-repositories.pod-rattle-id */
 const POD_RATTLE_ID = 1_504_132_930;
 
+/** @hime5 exposure-protocol.public-repositories.seikin-dance-id */
+const SEIKIN_DANCE_ID = 1_504_377_643;
+
+/** @hime5 exposure-protocol.public-repositories.plover-id */
+const PLOVER_ID = 1_504_377_694;
+
+/** @hime5 exposure-protocol.public-repositories.labs-id */
+const LABS_ID = 1_504_377_752;
+
+/** @hime5 exposure-protocol.public-repositories.sashi-id */
+const SASHI_ID = 1_504_377_803;
+
+/** @hime5 exposure-protocol.public-repositories.mosaic-id */
+const MOSAIC_ID = 1_504_377_851;
+
+/** @hime5 exposure-protocol.public-repositories.decision-bench-id */
+const DECISION_BENCH_ID = 1_504_377_893;
+
+/** @hime5 exposure-protocol.public-repositories.ocr-decide-id */
+const OCR_DECIDE_ID = 1_504_377_942;
+
+/** @hime5 exposure-protocol.public-repositories.med-db-id */
+const MED_DB_ID = 1_504_377_983;
+
+/** @hime5 exposure-protocol.public-repositories.portfolio-id */
+const PORTFOLIO_ID = 1_504_378_052;
+
+/** @hime5 exposure-protocol.public-repositories.ai-produced-site-id */
+const AI_PRODUCED_SITE_ID = 1_504_378_101;
+
 /** @hime5 exposure-protocol.public-repositories.vpa-id */
 const VPA_ID = 1_504_098_898;
 
@@ -66,6 +96,16 @@ export const PUBLISHES: ReadonlySet<number> = new Set([
   OXLINT_PLUGIN_DECISION_ID,
   STS2_ID,
   POD_RATTLE_ID,
+  SEIKIN_DANCE_ID,
+  PLOVER_ID,
+  LABS_ID,
+  SASHI_ID,
+  MOSAIC_ID,
+  DECISION_BENCH_ID,
+  OCR_DECIDE_ID,
+  MED_DB_ID,
+  PORTFOLIO_ID,
+  AI_PRODUCED_SITE_ID,
   VPA_ID,
   Y8_ID,
   FU4_ID,
