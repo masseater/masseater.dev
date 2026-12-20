@@ -204,15 +204,12 @@ export const isNonEmptyArrayOrRef = (
   expr: Option.Option<ExprNode>,
   bindings: ReadonlyMap<string, ExprNode>,
 ): boolean =>
-  Option.match(resolveExpression(expr, bindings), {
-    onNone: () => false,
-    onSome: (node) => {
-      if (node.type === "ArrayExpression") {
-        return node.elements.length > ZERO;
-      }
-      if (node.type === "Literal" && Option.isNone(Option.fromNullishOr(node.value))) {
-        return false;
-      }
-      return true;
-    },
+  Option.exists(resolveExpression(expr, bindings), (node) => {
+    if (node.type === "ArrayExpression") {
+      return node.elements.length > ZERO;
+    }
+    if (node.type === "Literal" && Option.isNone(Option.fromNullishOr(node.value))) {
+      return false;
+    }
+    return true;
   });

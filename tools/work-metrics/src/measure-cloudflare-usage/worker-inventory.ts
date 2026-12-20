@@ -154,10 +154,7 @@ const toInventoryItem = ({
   tags,
   observability,
 }: WorkerSettingsRecord): WorkerInventoryItem => {
-  const rootEnabled = Option.match(observability, {
-    onNone: () => false,
-    onSome: (obs) => obs.enabled === true,
-  });
+  const rootEnabled = Option.exists(observability, (obs) => obs.enabled === true);
   const rootRate = pipe(
     observability,
     Option.flatMap((obs) => Option.fromNullishOr(obs.head_sampling_rate)),

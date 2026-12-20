@@ -66,10 +66,7 @@ const isIdentifierCallee = (call: CallExprNode, name: string): boolean =>
   call.callee.type === "Identifier" && call.callee.name === name;
 
 const isBelowFullRate = (rate: Option.Option<number>): boolean =>
-  Option.match(rate, {
-    onNone: () => false,
-    onSome: (value) => value < FULL_SAMPLE_RATE,
-  });
+  Option.exists(rate, (value) => value < FULL_SAMPLE_RATE);
 
 const hasSamplingRateInOptions = (
   obj: Option.Option<ObjExprNode>,

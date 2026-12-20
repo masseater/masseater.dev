@@ -108,10 +108,7 @@ const effectiveRate = (enabled: boolean, rate: Option.Option<number>): Option.Op
 };
 
 const rateExceedsTarget = (rate: Option.Option<number>, target: number): boolean =>
-  Option.match(rate, {
-    onNone: () => false,
-    onSome: (value) => value > target,
-  });
+  Option.exists(rate, (value) => value > target);
 
 export const projectBytes = (bytes: number, fromRate: number, toRate: number): number => {
   if (fromRate <= ZERO) {

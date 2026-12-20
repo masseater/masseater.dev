@@ -5,17 +5,14 @@ import { normalizePosixPath, resolveRelativePosix } from "./ast-helpers.ts";
 import type { ClassDeclNode, ProgramNode, ReadSourceFile } from "./ast-helpers.ts";
 
 const isWorkerEntrypointSuperClass = (decl: ClassDeclNode): boolean =>
-  Option.match(Option.fromNullishOr(decl.superClass), {
-    onNone: () => false,
-    onSome: (superClass) => {
-      if (superClass.type === "Identifier") {
-        return superClass.name === "WorkerEntrypoint";
-      }
-      if (superClass.type === "MemberExpression" && superClass.property.type === "Identifier") {
-        return superClass.property.name === "WorkerEntrypoint";
-      }
-      return false;
-    },
+  Option.exists(Option.fromNullishOr(decl.superClass), (superClass) => {
+    if (superClass.type === "Identifier") {
+      return superClass.name === "WorkerEntrypoint";
+    }
+    if (superClass.type === "MemberExpression" && superClass.property.type === "Identifier") {
+      return superClass.property.name === "WorkerEntrypoint";
+    }
+    return false;
   });
 
 const inspectEntrypointModule = (
