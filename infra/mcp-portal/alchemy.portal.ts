@@ -21,7 +21,7 @@ import type {
 import { Resource as defineResource, Stack as defineStack } from "alchemy";
 import type { CompiledStack } from "alchemy";
 import { succeed as succeedProvider } from "alchemy/Provider";
-import { map as mapArray } from "effect/Array";
+import { Array as Arr, Option, pipe } from "effect";
 import type { ConfigError } from "effect/Config";
 import {
   all,
@@ -40,8 +40,8 @@ import {
 } from "effect/Effect";
 import type { Effect, Success } from "effect/Effect";
 import { mergeAll, provideMerge } from "effect/Layer";
-import { fromNullishOr, map as mapOption, match } from "effect/Option";
 
+import { PREFIX } from "./src/app-name.ts";
 import { viewerPolicies } from "./src/viewer-policies.ts";
 
 /** @hime5 mcp-portal.alchemy.portal.mcp-access-app */
@@ -115,11 +115,14 @@ const mcpAccessApplicationProvider = succeedProvider(mcpAccessApplication, {
   reconcile: ({ news, output }) =>
     gen(function* reconcileApplication() {
       const accountId = yield* accountIdOf;
-      const saved = yield* match(fromNullishOr(output).pipe(mapOption(({ appId }) => appId)), {
-        onNone: () => createAccessApplicationForAccount({ accountId, ...news }),
-        onSome: (appId) => updateAccessApplicationForAccount({ accountId, appId, ...news }),
-      });
-      return yield* match(fromNullishOr(saved.id), {
+      const saved = yield* Option.match(
+        Option.fromNullishOr(output).pipe(Option.map(({ appId }) => appId)),
+        {
+          onNone: () => createAccessApplicationForAccount({ accountId, ...news }),
+          onSome: (appId) => updateAccessApplicationForAccount({ accountId, appId, ...news }),
+        },
+      );
+      return yield* Option.match(Option.fromNullishOr(saved.id), {
         onNone: () => die(new Error(`Access application ${news.name} has no id`)),
         onSome: (appId) => succeed({ accountId, appId }),
       });
@@ -180,23 +183,26 @@ const upstreamServers = fn("upstreamServers")(function* upstreamServers(
   policies: readonly Readonly<AppPolicies[number]>[],
 ) {
   return yield* all(
-    mapArray(upstreams, ({ id, url, auth }) =>
-      gen(function* upstreamServer() {
-        const server = yield* Access.McpServer(`${id}McpServer`, {
-          serverId: id,
-          name: id,
-          hostname: url,
-          ...(yield* auth),
-        });
-        yield* mcpAccessApplication(`${id}McpServerAccess`, {
-          name: `MCP ${id}`,
-          type: "mcp",
-          destinations: [{ type: "via_mcp_server_portal", mcpServerId: server.serverId }],
-          policies: [...policies],
-          sessionDuration,
-        });
-        return { serverId: server.serverId, onBehalf: false };
-      }),
+    pipe(
+      upstreams,
+      Arr.map(({ id, url, auth }) =>
+        gen(function* upstreamServer() {
+          const server = yield* Access.McpServer(`${id}McpServer`, {
+            serverId: id,
+            name: `${PREFIX}${id}`,
+            hostname: url,
+            ...(yield* auth),
+          });
+          yield* mcpAccessApplication(`${id}McpServerAccess`, {
+            name: `MCP ${id}`,
+            type: "mcp",
+            destinations: [{ type: "via_mcp_server_portal", mcpServerId: server.serverId }],
+            policies: [...policies],
+            sessionDuration,
+          });
+          return { serverId: server.serverId, onBehalf: false };
+        }),
+      ),
     ),
     { concurrency: 1 },
   );
@@ -207,7 +213,7 @@ const mcpPortal = gen(function* mcpPortal() {
   yield* portalDns;
   const portal = yield* Access.McpPortal("McpPortal", {
     portalId: "personal",
-    name: "masseater",
+    name: `${PREFIX}masseater`,
     hostname: PORTAL_HOST,
   });
   const policies = yield* viewerPolicies;

@@ -4,6 +4,8 @@ import { OWNER_POLICY_STACK } from "@masseater.dev/owner-stack";
 import { map, mapEffect } from "alchemy/Output";
 import { Effect, Option, Redacted } from "effect";
 
+import { PREFIX } from "./app-name.ts";
+
 /** @hime5 mcp-portal.viewer-policies.credential-broker-stack */
 const CREDENTIAL_BROKER_STACK = {
   stack: "masseater-dev-credential-broker",
@@ -29,6 +31,21 @@ const serviceTokenPolicy = Effect.gen(function* serviceTokenPolicy() {
     store,
     name: "mcp-access-client-secret",
     value: token.clientSecret.pipe(mapEffect(issued)),
+  });
+  yield* SecretsStore.Secret("McpPortalAccessClientId", {
+    store,
+    name: `${PREFIX}access-client-id`,
+    value: token.clientId.pipe(map((clientId) => Redacted.make(clientId))),
+  });
+  yield* SecretsStore.Secret("McpPortalAccessClientSecret", {
+    store,
+    name: `${PREFIX}access-client-secret`,
+    value: token.clientSecret.pipe(mapEffect(issued)),
+  });
+  yield* Access.Policy("McpPortalServiceTokenPolicy", {
+    name: `${PREFIX}service-token`,
+    decision: "non_identity",
+    include: [{ serviceToken: { tokenId: token.serviceTokenId } }],
   });
   return yield* Access.Policy("McpServiceTokenPolicy", {
     name: MCP_SERVICE_TOKEN_POLICY,
