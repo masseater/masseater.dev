@@ -388,8 +388,8 @@ catalogs:
       specifier: 0.16.0
       version: 0.16.0
     '@r_masseater/msch':
-      specifier: 0.191.0
-      version: 0.191.0
+      specifier: 0.191.4
+      version: 0.191.4
     '@r_masseater/node-repo':
       specifier: 0.17.0
       version: 0.17.0
@@ -741,6 +741,7 @@ overrides:
   capnp-es>typescript: '-'
   minimatch@<11.0.1: ^11.0.1
   zod@<4.6.6: ^4.6.6
+  node-domexception: npm:@nolyfill/domexception@1.0.28
 
 packageExtensionsChecksum: sha256-oL+GDQBjbPt3oAOdfnknsPG522rUB+lbk/1r184cStg=
 
@@ -766,7 +767,7 @@ importers:
         version: 0.303.0(@opentelemetry/api@1.10.0)(supports-color@10.2.2)
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.191.0(1f14cb0b9aea6c57a665966d658d9c06)
+        version: 0.191.4(fb3f5731894999f61fa10d26db658e29)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.18.0(6ef7472ac72621fd17e6a98e42c03158)
@@ -3208,7 +3209,7 @@ importers:
     devDependencies:
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.191.0(1f14cb0b9aea6c57a665966d658d9c06)
+        version: 0.191.4(fb3f5731894999f61fa10d26db658e29)
       vite-plus:
         specifier: catalog:stack
         version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -3363,7 +3364,7 @@ importers:
         version: 1.4.0
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.191.0(1f14cb0b9aea6c57a665966d658d9c06)
+        version: 0.191.4(fb3f5731894999f61fa10d26db658e29)
       vite-plus:
         specifier: catalog:stack
         version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -5368,6 +5369,10 @@ packages:
   '@nodable/entities@3.1.0':
     resolution: {integrity: sha512-LsS/DjHr+uDM647Gru/cA8+J3a3HfhttwCKLyuoyN7yXTFCxKBtSgMQBvrW9yNPa2/zDRUNuGPaH5QUFoa4arQ==}
 
+  '@nolyfill/domexception@1.0.28':
+    resolution: {integrity: sha512-tlc/FcYIv5i8RYsl2iDil4A0gOihaas1R5jPcIC4Zw3GhjKsVilw90aHcVlhZPTBLGBzd379S+VcnsDjd9ChiA==}
+    engines: {node: '>=12.4.0'}
+
   '@npmcli/git@8.0.0':
     resolution: {integrity: sha512-5P1oo+TbxZNAiiMBtpzHA8QyEGh5D69LYLexNWJEDXLdxnAZvT/SLitGJBXxjtCE4ftAcFOS/Tu2185MeIjooQ==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
@@ -6587,8 +6592,8 @@ packages:
       '@r_masseater/y8':
         optional: true
 
-  '@r_masseater/msch@0.191.0':
-    resolution: {integrity: sha512-S5JKzoLJYiYRZXecG4QiCB0zgHA9eeOuvUVHDlkWAYo3yGVLKFa02tCrFv75u+1tNSW6NCEv/lMWume4hLA6qg==}
+  '@r_masseater/msch@0.191.4':
+    resolution: {integrity: sha512-H7V/3r1aSk/1Oxx2W3mR+97NPAGej/ONj1wLU5+pryvYfpwfmUUNwF8fS3EwFSXM+tU1vTOjGSEBKJzK6TKkJA==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -12010,11 +12015,6 @@ packages:
     resolution: {integrity: sha512-NMPBRMJgiQHjbd8phG3Vebdx4kZ1H121rbl5IkMqeOsahptB9BKo/d7oJ3zTXqTgagn2bWlNSXkh0QUGM31RYg==}
     engines: {node: '>=18'}
 
-  node-domexception@1.0.0:
-    resolution: {integrity: sha512-/jKZoMpw0F8GRwl4/eLROPA3cfcXtLApP0QzLmUT/HuPCZWyB7IY9ZrMeKw2O/nFIqPQB3PVM9aYm0F312AXDQ==}
-    engines: {node: '>=10.5.0'}
-    deprecated: Use your platform's native DOMException instead
-
   node-fetch@2.7.0:
     resolution: {integrity: sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A==}
     engines: {node: 4.x || >=6.0.0}
@@ -15894,6 +15894,8 @@ snapshots:
 
   '@nodable/entities@3.1.0': {}
 
+  '@nolyfill/domexception@1.0.28': {}
+
   '@npmcli/git@8.0.0':
     dependencies:
       '@gar/promise-retry': 1.0.3
@@ -17221,7 +17223,7 @@ snapshots:
       - unbash
       - vite-plus
 
-  '@r_masseater/msch@0.191.0(1f14cb0b9aea6c57a665966d658d9c06)':
+  '@r_masseater/msch@0.191.4(fb3f5731894999f61fa10d26db658e29)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@effect/platform-node-shared': 4.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
@@ -17277,6 +17279,7 @@ snapshots:
       textlint-rule-preset-ja-technical-writing: 12.1.0(supports-color@10.2.2)
       toml-eslint-parser: 1.0.3
       tsrs: 7.1.0-rc.5
+      unbash: 6.0.6
       vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)'
       vite-plus: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
       yaml: 2.9.1
@@ -17293,7 +17296,6 @@ snapshots:
       - supports-color
       - textlint
       - ts-content-mapper
-      - unbash
 
   '@r_masseater/node-repo@0.17.0(588e2deca85665a577c6c7002d8cf0f8)':
     dependencies:
@@ -20914,7 +20916,7 @@ snapshots:
 
   fetch-blob@3.2.0:
     dependencies:
-      node-domexception: 1.0.0
+      node-domexception: '@nolyfill/domexception@1.0.28'
       web-streams-polyfill: 3.3.3
 
   fflate@0.7.5: {}
@@ -22680,8 +22682,6 @@ snapshots:
   negotiator@1.1.0:
     dependencies:
       content-type: 2.1.0
-
-  node-domexception@1.0.0: {}
 
   node-fetch@2.7.0:
     dependencies:
