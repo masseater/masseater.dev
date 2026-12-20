@@ -1,4 +1,3 @@
-// dispatch: 2048
 const POINTS = 131072.0;
 
 @compute @workgroup_size(64)

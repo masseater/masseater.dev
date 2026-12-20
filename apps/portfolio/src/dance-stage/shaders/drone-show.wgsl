@@ -1,4 +1,3 @@
-// dispatch: 60
 const COLUMNS = 64.0;
 const ROWS = 60.0;
 const DRONES = 3840.0;
