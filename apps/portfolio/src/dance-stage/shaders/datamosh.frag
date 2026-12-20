@@ -1,6 +1,5 @@
 // note: 3 秒ごとにだけ本物の画を入れ、それ以外のフレームは前の画を明るさの変化の向きへ押し流して作る。
 // pass: mosh persistent
-uniform sampler2D mosh;
 void main() {
   float key = step(fract(time / 3.0), 0.02);
   vec2 px = 1.0 / resolution;
@@ -12,5 +11,4 @@ void main() {
   outColor = vec4(mix(moshed, rgb(uv), max(key, 0.02)), 1.0);
 }
 // pass:
-uniform sampler2D mosh;
 void main() { outColor = read(mosh, uv); }

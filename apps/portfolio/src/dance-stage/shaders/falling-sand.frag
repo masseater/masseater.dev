@@ -1,6 +1,5 @@
 // note: 画面の上から 1 粒ずつ砂を降らせ、空いた下や斜め下へ落として積もらせる。踊る人の体は壁として扱うので、砂は頭や腕に積もってこぼれ落ちる。8 秒ごとに空にする。
 // pass: sand persistent
-uniform sampler2D sand;
 vec2 sGrid() { return vec2(240.0, 135.0); }
 float filled(vec2 cell) {
   vec2 g = sGrid();
@@ -38,7 +37,6 @@ void main() {
   outColor = vec4(next, 0.0, 0.0, tick / 255.0);
 }
 // pass:
-uniform sampler2D sand;
 void main() {
   vec2 g = vec2(240.0, 135.0);
   float s = step(0.5, read(sand, (floor(uv * g) + 0.5) / g).r);

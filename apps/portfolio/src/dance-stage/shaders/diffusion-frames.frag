@@ -1,6 +1,5 @@
 // note: 前のフレームの絵を少し寄せてゆがませた上に、今の踊りをわずかに混ぜて次の絵を作り続ける。形は保ちながら、模様が溶けるように別の物へ変わっていく。
 // pass: dream persistent
-uniform sampler2D dream;
 void main() {
   vec2 c0 = vec2(0.5);
   vec2 warp = vec2(fbm(uv * 4.0 + time * 0.1), fbm(uv * 4.0 + 7.3 - time * 0.1)) - 0.5;
@@ -14,5 +13,4 @@ void main() {
   outColor = vec4(c, 1.0);
 }
 // pass:
-uniform sampler2D dream;
 void main() { outColor = vec4(read(dream, uv).rgb, 1.0); }

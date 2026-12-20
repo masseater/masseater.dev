@@ -5,6 +5,7 @@ export type Pass = Readonly<{
   frag: string;
   target: Option.Option<string>;
   persistent: boolean;
+  inputs: readonly string[];
 }>;
 
 /** @hime5 portfolio.dance-effect.effect.text-row */
@@ -47,7 +48,9 @@ const PERSISTENT = "persistent";
 /** @hime5 portfolio.dance-effect.effect.draft */
 type Draft = Readonly<{ header: string; lines: readonly string[] }>;
 
-const passOf = ({ header, lines }: Draft): Pass => {
+type Unlinked = Omit<Pass, "inputs">;
+
+const passOf = ({ header, lines }: Draft): Unlinked => {
   const words = pipe(header, Str.trim, Str.split(" "), Arr.filter(Str.isNonEmpty));
   return {
     frag: Arr.join(lines, "\n"),
@@ -109,6 +112,22 @@ const headerValue =
 const isText = (line: string): boolean =>
   Str.startsWith(TEXT)(line) || Str.startsWith(GLYPHS)(line);
 
+const inputsOf =
+  (passes: readonly Unlinked[]) =>
+  (pass: Unlinked): readonly string[] =>
+    pipe(
+      passes,
+      Arr.flatMap((other) => Option.toArray(other.target)),
+      Arr.filter((name) => pass.persistent || !Option.contains(pass.target, name)),
+      Arr.dedupe,
+    );
+
+const linked = (passes: readonly Unlinked[]): readonly Pass[] =>
+  pipe(
+    passes,
+    Arr.map((pass) => ({ ...pass, inputs: inputsOf(passes)(pass) })),
+  );
+
 const textRowOf = (line: string): TextRow => {
   if (Str.startsWith(GLYPHS)(line)) {
     return { text: headerValue(GLYPHS)(line), cells: true };
@@ -129,5 +148,5 @@ export const parseEffect = (source: string): DanceEffect => {
     lines,
     Arr.filter((line) => !Str.startsWith(NOTE)(line) && !isText(line)),
   );
-  return { note, texts, passes: pipe(draftsOf(body), Arr.map(passOf)) };
+  return { note, texts, passes: linked(pipe(draftsOf(body), Arr.map(passOf))) };
 };

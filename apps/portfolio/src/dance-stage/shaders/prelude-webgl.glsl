@@ -15,4 +15,4 @@ uniform float beat;
 uniform float beatCount;
 in vec2 uv;
 out vec4 outColor;
-vec4 read(sampler2D target, vec2 p) { return texture(target, vec2(p.x, 1.0 - p.y)); }
+vec4 read(sampler2D target, vec2 p) { return textureLod(target, vec2(p.x, 1.0 - p.y), 0.0); }

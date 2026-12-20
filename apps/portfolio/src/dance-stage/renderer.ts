@@ -267,7 +267,7 @@ const contextFor: Fn<Readonly<{ canvas: HTMLCanvasElement; passes: readonly Pass
       passes,
       Arr.map((pass) => ({
         pass,
-        program: link({ gl, frag: pass.frag }),
+        program: link({ gl, pass }),
         buffers: buffersOf({ gl, pass, size }),
       })),
     ),

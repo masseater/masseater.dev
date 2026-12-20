@@ -1,6 +1,5 @@
 // note: 円周の 200 本の釘のあいだに糸を渡していく。毎コマ 16 組の釘を選び、糸の通り道が暗い所を多く通るときだけ渡すので、糸の重なりで顔と体が浮かび上がる。8 秒ごとに張り直す。
 // pass: board persistent
-uniform sampler2D board;
 vec2 pin(float i) {
   float a = i / 200.0 * 2.0 * PI;
   return vec2(0.5 + 0.47 * cos(a) / aspect(), 0.5 + 0.47 * sin(a));
@@ -22,7 +21,6 @@ void main() {
   outColor = vec4(vec3(max(shade, 0.0)), cycle / 255.0);
 }
 // pass:
-uniform sampler2D board;
 void main() {
   float s = read(board, uv).r;
   float ring = dist(uv, vec2(0.5));
