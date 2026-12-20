@@ -1,6 +1,5 @@
 // note: 画面を 160×90 のマスに分け、ライフゲームの規則で毎秒 10 回、周りの 8 マスだけを見て次の生死を決める。最初の状態は 6 秒ごとに踊る人の形から作り直す。
 // pass: life persistent
-uniform sampler2D life;
 float alive(vec2 cell, vec2 grid) { return step(0.5, read(life, (cell + 0.5) / grid).r); }
 void main() {
   vec2 grid = vec2(160.0, 90.0);
@@ -21,7 +20,6 @@ void main() {
   outColor = vec4(state, here.g * 0.9 + state * 0.1, 0.0, tick / 255.0);
 }
 // pass:
-uniform sampler2D life;
 void main() {
   vec2 grid = vec2(160.0, 90.0);
   vec4 s = read(life, (floor(uv * grid) + 0.5) / grid);
