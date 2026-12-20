@@ -8,6 +8,16 @@
     {
       "matchDepNames": ["typescript-wasm", "@typescript/typescript-wasip1-wasm"],
       "followTag": "next"
+    },
+    {
+      "description": "Slay the Spire 2 は net9.0 で動き、Godot 4.8 の GodotSharp は net10.0 を求めて restore が落ちる。ゲームが net10.0 へ移るまで 4.7 の中に留める。",
+      "matchPackageNames": ["Godot.NET.Sdk", "GodotSharp"],
+      "allowedVersions": "/^4\\.7\\./"
+    },
+    {
+      "description": "@tanstack/oracles は fast-check ^4 を peer に求める。5 を入れると Arbitrary の型が 2 つに分かれ、oracle の model や histories の引数が unknown になる。oracles の peer が 5 を許したら外す。",
+      "matchPackageNames": ["fast-check"],
+      "allowedVersions": "/^4\\./"
     }
   ]
 }

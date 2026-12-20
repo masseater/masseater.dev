@@ -52,7 +52,7 @@ export default defineConfig({
     emptyOutDir: true,
     assetsDir: ASSETS_DIR,
     assetsInlineLimit: 0,
-    rollupOptions: {
+    rolldownOptions: {
       input: pipe(
         PAGES,
         Arr.map((page): readonly [string, string] => [page, pagePath(page)]),

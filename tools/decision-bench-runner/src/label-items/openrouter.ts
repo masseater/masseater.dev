@@ -57,7 +57,7 @@ type Answer = Answers[string];
 
 const decodeKnown = (answer: Answer): Option.Option<Decision> => {
   if (answer.type === "choice" || answer.type === "noul" || answer.type === "score") {
-    return Schema.decodeOption(DecisionSchema)(answer);
+    return Schema.decodeUnknownOption(DecisionSchema)(answer);
   }
   return Option.none();
 };
