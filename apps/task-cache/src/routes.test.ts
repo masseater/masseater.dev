@@ -17,6 +17,7 @@ const {
   eventToken,
   flood,
   objectCount,
+  objectReadRows,
   resetStores,
   verifyToken,
   withStore,
@@ -214,6 +215,42 @@ const returnsAStoredValue = Effect.gen(function* returnsAStoredValue() {
   expect(objectsLeft).toBe(NO_OBJECTS);
 });
 
+/** @hime5 task-cache.routes.test.source-header */
+const SOURCE_HEADER = "x-task-cache-source";
+
+const bytesOf = (response: Response): Effect.Effect<Uint8Array> =>
+  Effect.promise(() => response.arrayBuffer()).pipe(Effect.map((buffer) => new Uint8Array(buffer)));
+
+/** @hime5 task-cache.routes.test.answers-a-repeat-from-the-stored-answer */
+const answersARepeatFromTheStoredAnswer = Effect.gen(function* answersARepeatFromTheStoredAnswer() {
+  yield* store({ key: KEY, value: patterned(LARGE), blob: Option.none() });
+  const first = yield* lookup(KEY);
+  const second = yield* lookup(KEY);
+  const [firstBody, secondBody] = yield* Effect.all([bytesOf(first), bytesOf(second)], {
+    concurrency: 1,
+  });
+  const reads = yield* objectReadRows;
+
+  expect(first.headers.get(SOURCE_HEADER)).toBe("computed");
+  expect(second.headers.get(SOURCE_HEADER)).toBe("cached");
+  expect(reads).toBe(ONE_OBJECT);
+  expect(secondBody).toStrictEqual(firstBody);
+});
+
+/** @hime5 task-cache.routes.test.answers-again-after-another-version */
+const answersAgainAfterAnotherVersion = Effect.gen(function* answersAgainAfterAnotherVersion() {
+  yield* store({ key: KEY, value: SMALL, blob: Option.none() });
+  yield* lookup(KEY);
+  const repeated = yield* lookup(KEY);
+  yield* store({ key: KEY, value: BINARY, blob: Option.none() });
+  const renewed = yield* lookup(KEY);
+  const hit = yield* candidatesOf(renewed);
+
+  expect(repeated.headers.get(SOURCE_HEADER)).toBe("cached");
+  expect(renewed.headers.get(SOURCE_HEADER)).toBe("computed");
+  expect(valuesOf(hit)).toStrictEqual([BINARY, SMALL]);
+});
+
 /** @hime5 task-cache.routes.test.misses-an-unknown-key */
 const missesAnUnknownKey = Effect.gen(function* missesAnUnknownKey() {
   yield* store({ key: KEY, value: BINARY, blob: Option.none() });
@@ -391,4 +428,16 @@ describe("task cache", () => {
   );
 
   it.effect("refuses requests while the rate limiter is over its limit", () => refusesAFlood);
+});
+
+describe("task cache answers", () => {
+  it.effect(
+    "answers a repeated lookup from the stored answer without reading objects",
+    () => answersARepeatFromTheStoredAnswer,
+  );
+
+  it.effect(
+    "answers anew once another version of the key is stored",
+    () => answersAgainAfterAnotherVersion,
+  );
 });

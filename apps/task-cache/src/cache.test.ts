@@ -67,6 +67,10 @@ const makeHarness = (): Effect.Effect<
           delete: (keys) => found.delete([...keys]),
         } satisfies ObjectStore,
         LIMITER: { limit: () => Promise.resolve({ success: true }) },
+        RESPONSES: {
+          match: () => Effect.succeedNone,
+          put: () => Effect.void,
+        },
         REQUEST_METRICS: {
           writeDataPoint: (point): void => {
             points.push(point);

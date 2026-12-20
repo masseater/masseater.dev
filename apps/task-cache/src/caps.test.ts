@@ -11,8 +11,16 @@ import { TokenVerifier } from "./admit-caller/index.ts";
 import { joined } from "./bytes.ts";
 import { routed as served } from "./routes.ts";
 
-const { CI_TOKEN, NAMESPACE, objectCount, objectReadRows, resetStores, verifyToken, withStore } =
-  taskCache;
+const {
+  CI_TOKEN,
+  NAMESPACE,
+  answerCount,
+  objectCount,
+  objectReadRows,
+  resetStores,
+  verifyToken,
+  withStore,
+} = taskCache;
 
 const routed = (request: Request): Effect.Effect<Response> =>
   withStore(served(request).pipe(Effect.provideService(TokenVerifier, verifyToken)));
@@ -257,9 +265,14 @@ const stopsReadingObjectsPastTheDailyCap = Effect.gen(
       value: valueOf(FIRST_VERSION),
       blob: Option.some(valueOf(FIRST_VERSION)),
     });
+    yield* Effect.forEach(
+      Arr.range(FIRST_VERSION + FIRST_VERSION, OBJECT_READS_ALLOWED + FIRST_VERSION),
+      storeVersion,
+      { concurrency: 1 },
+    );
     const reads = yield* Effect.forEach(
       Arr.range(FIRST_VERSION, OBJECT_READS_ALLOWED + FIRST_VERSION),
-      () => lookup(keyOf(FIRST_VERSION)),
+      (version) => lookup(keyOf(version)),
       { concurrency: 1 },
     );
 
@@ -329,6 +342,44 @@ const stopsRecordingReadsPastTheDailyCap = Effect.gen(
   },
 );
 
+/** @hime5 task-cache.caps.test.second-key */
+const SECOND_KEY = 2;
+
+/** @hime5 task-cache.caps.test.source-header */
+const SOURCE_HEADER = "x-task-cache-source";
+
+/** @hime5 task-cache.caps.test.spends-all-object-reads */
+const spendsAllObjectReads = Effect.gen(function* spendsAllObjectReads() {
+  yield* store({ key: keyOf(SECOND_KEY), value: INLINE, blob: Option.some(INLINE) });
+  const hit = yield* found(keyOf(SECOND_KEY));
+  yield* Effect.forEach(
+    Arr.range(FIRST_VERSION, OBJECT_READS_ALLOWED),
+    () => blobResponse(blobIdOf(hit)),
+    { concurrency: 1 },
+  );
+});
+
+/** @hime5 task-cache.caps.test.keeps-a-limited-answer-out-of-the-stored-answers */
+const keepsALimitedAnswerOutOfTheStoredAnswers = Effect.gen(
+  function* keepsALimitedAnswerOutOfTheStoredAnswers() {
+    yield* store({ key: keyOf(FIRST_VERSION), value: INLINE, blob: Option.none() });
+    yield* store({ key: keyOf(FIRST_VERSION), value: valueOf(FIRST_VERSION), blob: Option.none() });
+    yield* spendsAllObjectReads;
+    const before = yield* answerCount;
+    const limited = yield* lookup(keyOf(FIRST_VERSION));
+    const hit = yield* candidatesOf(limited);
+    const after = yield* answerCount;
+    const repeated = yield* lookup(keyOf(FIRST_VERSION));
+
+    expect([
+      limited.status,
+      hit.entries.length,
+      after,
+      repeated.headers.get(SOURCE_HEADER),
+    ]).toStrictEqual([OK, FIRST_VERSION, before, "computed"]);
+  },
+);
+
 /** @hime5 task-cache.caps.test.refuses-an-oversized-body */
 const refusesAnOversizedBody = Effect.gen(function* refusesAnOversizedBody() {
   const refused = yield* store({
@@ -365,6 +416,10 @@ describe("task cache caps", () => {
 
   it.effect("stops recording object reads once the daily cap is spent", () =>
     withSmallLimits(stopsRecordingReadsPastTheDailyCap),
+  );
+
+  it.effect("keeps an answer cut short by the read cap out of the stored answers", () =>
+    withSmallLimits(keepsALimitedAnswerOutOfTheStoredAnswers),
   );
 
   it.effect("refuses a request body over the size limit", () =>

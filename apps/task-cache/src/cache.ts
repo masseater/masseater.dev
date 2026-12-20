@@ -4,6 +4,7 @@ import { Clock, Effect, Exit, Option, Predicate, pipe } from "effect";
 import { APP_NAME } from "#/app-name.ts";
 import { withCacheStore } from "#/cache-store.ts";
 import type { CacheBindings } from "#/cache-store.ts";
+import { CACHED_SOURCE, SOURCE_HEADER } from "#/responses.ts";
 import { routeOf } from "#/route.ts";
 
 import { FETCH, STORE, routed } from "./routes.ts";
@@ -20,17 +21,26 @@ const HTTP_INTERNAL_ERROR = 500;
 /** @hime5 task-cache.cache.zero */
 const ZERO = 0;
 
+/** @hime5 task-cache.cache.no-source */
+const NO_SOURCE = "";
+
 /** @hime5 task-cache.cache.no-route */
 const NO_ROUTE = "";
 
-const cacheStatusOf = (request: Request, status: number): string => {
+const fetchHitOf = (source: string): string =>
+  Option.match(
+    Option.liftPredicate(source, (value) => value === CACHED_SOURCE),
+    { onNone: () => "hit", onSome: () => "cached" },
+  );
+
+const cacheStatusOf = (request: Request, source: string, status: number): string => {
   const action = pipe(
     routeOf(request),
     Option.map((route) => route.action),
     Option.getOrElse(() => NO_ROUTE),
   );
   if (action === FETCH && status === HTTP_OK) {
-    return "hit";
+    return fetchHitOf(source);
   }
   if (action === FETCH && status === HTTP_NOT_FOUND) {
     return "miss";
@@ -50,6 +60,13 @@ const responseStatusOf = (exit: Exit.Exit<Response>): number =>
     onSuccess: ({ status }) => status,
   });
 
+const sourceOf = (exit: Exit.Exit<Response>): string =>
+  Exit.match(exit, {
+    onFailure: () => NO_SOURCE,
+    onSuccess: (response) =>
+      Option.getOrElse(Option.fromNullishOr(response.headers.get(SOURCE_HEADER)), () => NO_SOURCE),
+  });
+
 const recordFetchMetric = (
   context: Readonly<{ request: Request; env: CacheBindings; startedAt: number }>,
   exit: Exit.Exit<Response>,
@@ -65,7 +82,7 @@ const recordFetchMetric = (
       route: new URL(context.request.url).pathname,
       status,
       durationMs: Math.max(ZERO, finishedAt - context.startedAt),
-      cacheStatus: cacheStatusOf(context.request, status),
+      cacheStatus: cacheStatusOf(context.request, sourceOf(exit), status),
       botCategory: botCategoryOf(context.request),
     });
   });

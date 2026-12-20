@@ -14,7 +14,7 @@ import { fromWeb } from "effect/http/HttpServerResponse";
 
 import { CACHE_HOST, PREFIX } from "#/app-name.ts";
 import { withCacheStore } from "#/cache-store.ts";
-import { datasetOf, objectStoreOf } from "#/raw-bindings.ts";
+import { datasetOf, objectStoreOf, responseStoreOf } from "#/raw-bindings.ts";
 import { Index, LIMITER, Objects, RequestMetrics, SWEEP_CRON } from "#/resources.ts";
 import { sweep } from "#/sweep-entries/index.ts";
 
@@ -54,6 +54,7 @@ export default class CacheWorker extends Worker<CacheWorker>()(
         DB: db.raw,
         BUCKET: bucket.raw.pipe(Effect.map(objectStoreOf)),
         LIMITER: limiter.raw,
+        RESPONSES: Effect.sync(() => caches.default).pipe(Effect.map(responseStoreOf)),
         REQUEST_METRICS: metrics.raw.pipe(Effect.map(datasetOf)),
       },
       { concurrency: 1 },

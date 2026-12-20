@@ -7,6 +7,12 @@ const OCTET_STREAM = "application/octet-stream";
 /** @hime5 task-cache.responses.no-store */
 const NO_STORE = "no-store";
 
+/** @hime5 task-cache.responses.source-header */
+export const SOURCE_HEADER = "x-task-cache-source";
+
+/** @hime5 task-cache.responses.cached-source */
+export const CACHED_SOURCE = "cached";
+
 /** @hime5 task-cache.responses.status */
 export const STATUS = {
   ok: 200,
@@ -35,3 +41,8 @@ export const stream =
         "cache-control": NO_STORE,
       },
     });
+
+export const answered = (body: Uint8Array<ArrayBuffer>, source: string): Response =>
+  new Response(body, {
+    headers: { "content-type": CBOR, "cache-control": NO_STORE, [SOURCE_HEADER]: source },
+  });

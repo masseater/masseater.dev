@@ -63,15 +63,30 @@ export const blobIdOf = (entry: Pick<Entry, "blobBytes" | "id" | "key">): Option
     Option.map(() => `${String(entry.id)}-${entry.key}`),
   );
 
-export const newest = Effect.fn(function* newest(namespace: string, key: string) {
-  const { entriesPerKey } = yield* Limits;
-  return yield* queried((db) =>
+export const entriesOf = (
+  ids: readonly number[],
+): Effect.Effect<readonly Entry[], StoreFailed, CacheStore> =>
+  queried((db) =>
     db
       .select()
+      .from(entries)
+      .where(inArray(entries.id, [...ids]))
+      .orderBy(desc(entries.id)),
+  );
+
+export const newestIds = Effect.fn(function* newestIds(namespace: string, key: string) {
+  const { entriesPerKey } = yield* Limits;
+  const rows = yield* queried((db) =>
+    db
+      .select({ id: entries.id })
       .from(entries)
       .where(and(eq(entries.namespace, namespace), eq(entries.key, key)))
       .orderBy(desc(entries.id))
       .limit(entriesPerKey),
+  );
+  return pipe(
+    rows,
+    Arr.map((row) => row.id),
   );
 });
 

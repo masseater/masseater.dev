@@ -62,7 +62,7 @@ const fetched = Effect.fn(function* fetched(request: Request, route: Routed) {
   if (Option.isNone(body)) {
     return status(STATUS.tooLarge);
   }
-  return yield* fetchEntries(route.namespace, body.value);
+  return yield* fetchEntries(route.namespace, body.value, new URL(request.url).origin);
 });
 
 const blobRead = Effect.fn(function* blobRead(_request: Request, route: Routed) {

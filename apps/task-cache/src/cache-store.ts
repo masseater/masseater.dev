@@ -4,6 +4,7 @@ import type { D1Drizzle } from "@masseater.dev/plover/d1";
 import type { AnalyticsEngineDatasetLike } from "@r_masseater/workers-otel/analytics-engine";
 import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
 import { Context, Effect, Layer } from "effect";
+import type { Option } from "effect";
 
 import { CacheDb } from "./cache-db.ts";
 import { storeFailed } from "./store-failed.ts";
@@ -29,16 +30,28 @@ export type ObjectStore = Readonly<{
   delete: (keys: readonly string[]) => Promise<void>;
 }>;
 
+/** @hime5 task-cache.cache-store.response-store */
+export type ResponseStore = Readonly<{
+  match: (url: string) => Effect.Effect<Option.Option<Uint8Array<ArrayBuffer>>>;
+  put: (url: string, body: Uint8Array<ArrayBuffer>) => Effect.Effect<void>;
+}>;
+
 /** @hime5 task-cache.cache-store.bindings */
 export type CacheBindings = Readonly<{
   DB: D1Database;
   BUCKET: ObjectStore;
   LIMITER: Limiter;
+  RESPONSES: ResponseStore;
   REQUEST_METRICS?: AnalyticsEngineDatasetLike;
 }>;
 
 /** @hime5 task-cache.cache-store.store */
-export type Store = Readonly<{ db: D1Drizzle["db"]; bucket: ObjectStore; limiter: Limiter }>;
+export type Store = Readonly<{
+  db: D1Drizzle["db"];
+  bucket: ObjectStore;
+  limiter: Limiter;
+  responses: ResponseStore;
+}>;
 
 export class CacheStore extends Context.Service<CacheStore, Store>()(
   "task-cache/cache-store/CacheStore",
@@ -49,7 +62,12 @@ const cacheStoreOf = (bindings: CacheBindings): Layer.Layer<CacheStore> =>
     CacheStore,
     Effect.gen(function* store() {
       const { db } = yield* CacheDb;
-      return { db, bucket: bindings.BUCKET, limiter: bindings.LIMITER };
+      return {
+        db,
+        bucket: bindings.BUCKET,
+        limiter: bindings.LIMITER,
+        responses: bindings.RESPONSES,
+      };
     }),
   ).pipe(Layer.provide(drizzleD1Layer(CacheDb, bindings.DB, {})));
 
@@ -83,3 +101,14 @@ export const limited = Effect.fn(function* limited(key: string) {
   const outcome = yield* Effect.promise(() => limiter.limit({ key }));
   return !outcome.success;
 });
+
+export const answeredBefore = (
+  url: string,
+): Effect.Effect<Option.Option<Uint8Array<ArrayBuffer>>, never, CacheStore> =>
+  CacheStore.pipe(Effect.flatMap(({ responses }) => responses.match(url)));
+
+export const rememberAnswer = (
+  url: string,
+  body: Uint8Array<ArrayBuffer>,
+): Effect.Effect<void, never, CacheStore> =>
+  CacheStore.pipe(Effect.flatMap(({ responses }) => responses.put(url, body)));

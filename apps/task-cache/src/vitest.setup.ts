@@ -1,10 +1,24 @@
 import { makeD1, makeR2 } from "@masseater.dev/d1-test";
-import { Array as Arr, Effect, MutableRef, Option, String as Str, pipe } from "effect";
+import {
+  Array as Arr,
+  Effect,
+  MutableHashMap,
+  MutableRef,
+  Option,
+  String as Str,
+  pipe,
+} from "effect";
 import { Base64Url } from "effect/encoding";
 
 import type { VerifyToken } from "./admit-caller/index.ts";
 import { withCacheStore } from "./cache-store.ts";
-import type { CacheStore, Limiter, ObjectStore, StoredObject } from "./cache-store.ts";
+import type {
+  CacheStore,
+  Limiter,
+  ObjectStore,
+  ResponseStore,
+  StoredObject,
+} from "./cache-store.ts";
 
 /** @hime5 task-cache.vitest-setup.namespace */
 const NAMESPACE = "repository";
@@ -92,6 +106,18 @@ const LIMITER: Limiter = {
   limit: () => Promise.resolve({ success: !MutableRef.get(flooded) }),
 };
 
+/** @hime5 task-cache.vitest-setup.answers */
+const answers = MutableHashMap.empty<string, Uint8Array<ArrayBuffer>>();
+
+/** @hime5 task-cache.vitest-setup.responses */
+const RESPONSES: ResponseStore = {
+  match: (url) => Effect.sync(() => MutableHashMap.get(answers, url)),
+  put: (url, body) =>
+    Effect.sync(() => {
+      MutableHashMap.set(answers, url, body);
+    }),
+};
+
 /** @hime5 task-cache.vitest-setup.readable */
 type Readable = Readonly<{ arrayBuffer: () => Promise<ArrayBuffer> }>;
 
@@ -132,7 +158,9 @@ const bindings = Effect.all(
 const withStore = <Success, Failure>(
   effect: Effect.Effect<Success, Failure, CacheStore>,
 ): Effect.Effect<Success, Failure> =>
-  bindings.pipe(Effect.flatMap((found) => effect.pipe(withCacheStore({ ...found, LIMITER }))));
+  bindings.pipe(
+    Effect.flatMap((found) => effect.pipe(withCacheStore({ ...found, LIMITER, RESPONSES }))),
+  );
 
 const { objectCount } = objects;
 
@@ -141,6 +169,9 @@ const objectReadRows: Effect.Effect<number> = database.database.pipe(
   Effect.flatMap((db) => Effect.promise(() => db.prepare("SELECT id FROM object_reads").all())),
   Effect.map(({ results }) => results.length),
 );
+
+/** @hime5 task-cache.vitest-setup.answer-count */
+const answerCount: Effect.Effect<number> = Effect.sync(() => MutableHashMap.size(answers));
 
 /** @hime5 task-cache.vitest-setup.flood */
 const flood: Effect.Effect<void> = Effect.sync(() => {
@@ -154,6 +185,7 @@ const resetStores = Effect.all([database.resetDatabase, objects.resetBucket], {
   Effect.andThen(
     Effect.sync(() => {
       MutableRef.set(flooded, false);
+      MutableHashMap.clear(answers);
     }),
   ),
 );
@@ -171,6 +203,7 @@ const environment = {
   withStore,
   objectCount,
   objectReadRows,
+  answerCount,
   flood,
   resetStores,
 } as const;
