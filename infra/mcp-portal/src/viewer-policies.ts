@@ -22,16 +22,6 @@ const serviceTokenPolicy = Effect.gen(function* serviceTokenPolicy() {
     duration: "8760h",
   });
   const store = yield* SecretsStore.Store.ref("Secrets", CREDENTIAL_BROKER_STACK);
-  yield* SecretsStore.Secret("McpAccessClientId", {
-    store,
-    name: "mcp-access-client-id",
-    value: token.clientId.pipe(map((clientId) => Redacted.make(clientId))),
-  });
-  yield* SecretsStore.Secret("McpAccessClientSecret", {
-    store,
-    name: "mcp-access-client-secret",
-    value: token.clientSecret.pipe(mapEffect(issued)),
-  });
   yield* SecretsStore.Secret("McpPortalAccessClientId", {
     store,
     name: `${PREFIX}access-client-id`,
@@ -42,12 +32,7 @@ const serviceTokenPolicy = Effect.gen(function* serviceTokenPolicy() {
     name: `${PREFIX}access-client-secret`,
     value: token.clientSecret.pipe(mapEffect(issued)),
   });
-  yield* Access.Policy("McpPortalServiceTokenPolicy", {
-    name: `${PREFIX}service-token`,
-    decision: "non_identity",
-    include: [{ serviceToken: { tokenId: token.serviceTokenId } }],
-  });
-  return yield* Access.Policy("McpServiceTokenPolicy", {
+  return yield* Access.Policy("McpPortalServiceTokenPolicy", {
     name: MCP_SERVICE_TOKEN_POLICY,
     decision: "non_identity",
     include: [{ serviceToken: { tokenId: token.serviceTokenId } }],

@@ -2,12 +2,12 @@ import { DNS, Rum, Ruleset, Zone, providers, state } from "@alchemy.run/cloudfla
 import { zoneResources } from "@masseater.dev/cloudflare-account/zone";
 import { SECURITY_HEADERS_CREDENTIALLESS as SECURITY_HEADERS } from "@r_masseater/workers-otel/security-headers";
 import { Stack } from "alchemy";
-import type { CompiledStack } from "alchemy";
+import type { CompiledStack, Input } from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";
 import { Effect, Record as Rec, pipe } from "effect";
 import type { ConfigError } from "effect/Config";
 
-import { APP_NAME, PREFIX } from "./src/app-name.ts";
+import { APP_NAME, PREFIX, requireAppPrefix } from "./src/app-name.ts";
 import { DOMAIN, MOVED_HOSTS, MOVED_HOST_RULES, STATE_OBSERVABILITY } from "./src/config/index.ts";
 
 /** @hime5 portfolio.alchemy.zone.cloudflare-responses */
@@ -55,6 +55,15 @@ const NO_MAIL_TEXTS = {
 /** @hime5 portfolio.alchemy.zone.null-mx */
 const NULL_MX = { name: "@", type: "MX", content: ".", priority: 0 } as const;
 
+const noMailRecords = Effect.fn(function* noMailRecords(zoneId: Input<string>) {
+  yield* Effect.forEach(
+    Rec.toEntries(NO_MAIL_TEXTS),
+    ([id, text]) => DNS.Record(id, { zoneId, type: "TXT", ...text }),
+    { concurrency: 1 },
+  );
+  yield* DNS.Record("NoMailMx", { zoneId, ...NULL_MX });
+});
+
 /** @hime5 portfolio.alchemy.zone.stack */
 const stack: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
   `${PREFIX}zone`,
@@ -65,12 +74,7 @@ const stack: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: s
   Effect.gen(function* zone() {
     yield* zoneResources(APP_NAME);
     const owned = yield* Zone.Zone("Zone", { name: DOMAIN }).pipe(adopt(true));
-    yield* Effect.forEach(
-      Rec.toEntries(NO_MAIL_TEXTS),
-      ([id, text]) => DNS.Record(id, { zoneId: owned.zoneId, type: "TXT", ...text }),
-      { concurrency: 1 },
-    );
-    yield* DNS.Record("NoMailMx", { zoneId: owned.zoneId, ...NULL_MX });
+    yield* noMailRecords(owned.zoneId);
     yield* DNS.Dnssec("Dnssec", { zoneId: owned.zoneId });
     yield* Rum.Site("WebAnalytics", { zoneTag: owned.zoneId, autoInstall: true }).pipe(adopt(true));
     yield* Effect.forEach(
@@ -97,6 +101,8 @@ const stack: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: s
       phase: "http_response_headers_transform",
       rules: RESPONSE_HEADER_RULES,
     });
+    yield* requireAppPrefix;
+    return { zoneId: owned.zoneId };
   }),
 );
 

@@ -13,7 +13,7 @@ import { map as mapOutput } from "alchemy/Output";
 import { Array as Arr, Effect, Layer, pipe } from "effect";
 import type { ConfigError } from "effect/Config";
 
-import { ARCHIVES } from "./src/config/index.ts";
+import { ARCHIVES, PREFIX, requireAppPrefix } from "./src/config/index.ts";
 import {
   OWNER,
   isProtected,
@@ -158,7 +158,7 @@ const STATE_OBSERVABILITY = {
 
 /** @hime5 repositories.alchemy.github.github */
 const github: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
-  "masseater-dev-github",
+  `${PREFIX}github`,
   {
     providers: Layer.mergeAll(cloudflareProviders(), gitHubProviders(), settingsProvider),
     state: state({ observability: STATE_OBSERVABILITY }),
@@ -174,6 +174,7 @@ const github: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
         ),
       { concurrency: 1, discard: true },
     );
+    yield* requireAppPrefix;
     return { repositories: managed.length };
   }),
 );

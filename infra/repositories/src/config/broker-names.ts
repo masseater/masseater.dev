@@ -1,5 +1,4 @@
-/** @hime5 repositories.broker-names.prefix */
-export const PREFIX = "masseater-dev-";
+import { PREFIX } from "#/app-name.ts";
 
 /** @hime5 repositories.broker-names.credential-broker-audience */
 export const CREDENTIAL_BROKER_AUDIENCE = `${PREFIX}credential-broker`;
