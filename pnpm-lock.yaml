@@ -388,8 +388,8 @@ catalogs:
       specifier: 0.16.0
       version: 0.16.0
     '@r_masseater/msch':
-      specifier: 0.194.0
-      version: 0.194.0
+      specifier: 0.195.0
+      version: 0.195.0
     '@r_masseater/node-repo':
       specifier: 0.17.0
       version: 0.17.0
@@ -767,7 +767,7 @@ importers:
         version: 0.303.0(@opentelemetry/api@1.10.0)(supports-color@10.2.2)
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.194.0(7248f9c2bf8a151350d157df0e478ff3)
+        version: 0.195.0(7248f9c2bf8a151350d157df0e478ff3)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.18.0(ff67b97b941a1525dc6e9cddfa0cc0d4)
@@ -3209,7 +3209,7 @@ importers:
     devDependencies:
       '@r_masseater/msch':
         specifier: 'catalog:'
-        version: 0.194.0(7248f9c2bf8a151350d157df0e478ff3)
+        version: 0.195.0(7248f9c2bf8a151350d157df0e478ff3)
       vite-plus:
         specifier: catalog:stack
         version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -6525,8 +6525,8 @@ packages:
       vite-plus:
         optional: true
 
-  '@r_masseater/hime5@0.17.1':
-    resolution: {integrity: sha512-p5S7dSRWIUBhvUJZPV4aVRULUOZWeKVj6Pf1FMp2eeLcGjJEYtX+rXkGX08XzZChe2CNhDFzuuG6NPm44G1ERQ==}
+  '@r_masseater/hime5@0.17.2':
+    resolution: {integrity: sha512-lMjik6FJOrcq8jnyTJ+oNmz9UQu7WAkVROnsXGNmkSnTX2Z5s225/RjPVP0G9kqyMTXpVgEqYIwBq57pvlG/6w==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -6564,8 +6564,8 @@ packages:
       '@r_masseater/y8':
         optional: true
 
-  '@r_masseater/msch@0.194.0':
-    resolution: {integrity: sha512-aMDk+CN/nDaNy+1radKDvWL/4V4ZjCvza99Htt/rpuTxlvOQQ2XgD48Iz0usJBr0+YKuMq/PoB2gNkU4vQ+Jgg==}
+  '@r_masseater/msch@0.195.0':
+    resolution: {integrity: sha512-doHzake9ibw1GkG+u6b7J1YRLcXPZQ6zBDA8MpJpOwaxVg20Z32qyBjZbLOB10iMOZUy2bkg952UmUmpMRJLSQ==}
     engines: {node: '>=26.13.1'}
     hasBin: true
     peerDependencies:
@@ -17131,7 +17131,7 @@ snapshots:
       vite: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)'
       vite-plus: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
 
-  '@r_masseater/hime5@0.17.1(32dd06f6b89a022feeec7adb175c6187)':
+  '@r_masseater/hime5@0.17.2(32dd06f6b89a022feeec7adb175c6187)':
     dependencies:
       '@effect/platform-node-shared': 4.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
       '@npmcli/package-json': 8.0.1
@@ -17261,7 +17261,7 @@ snapshots:
       - unbash
       - vite-plus
 
-  '@r_masseater/msch@0.194.0(7248f9c2bf8a151350d157df0e478ff3)':
+  '@r_masseater/msch@0.195.0(7248f9c2bf8a151350d157df0e478ff3)':
     dependencies:
       '@commitlint/config-conventional': 21.3.0
       '@effect/platform-node-shared': 4.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
@@ -17278,7 +17278,7 @@ snapshots:
       '@r_masseater/agent-effect-plugins': 0.18.1(a7fa33691b8d8a861e3bbd7742674400)
       '@r_masseater/fu4': 0.25.1(0d0908cd3f6f3fc6d7d25f1a005dfdad)
       '@r_masseater/h56m': 0.17.0(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))
-      '@r_masseater/hime5': 0.17.1(32dd06f6b89a022feeec7adb175c6187)
+      '@r_masseater/hime5': 0.17.2(32dd06f6b89a022feeec7adb175c6187)
       '@r_masseater/mdlct': 0.25.1(f1b9c7d66f27c5b337ce946effbc6404)
       '@r_masseater/node-repo': 0.17.0(a7fa33691b8d8a861e3bbd7742674400)
       '@r_masseater/oxlint-plugin-decision': 0.26.0(@effect/platform-node-shared@4.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)))(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(oxlint@1.98.0(oxlint-tsgolint@7.1.2000)(vite-plus@1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)))
