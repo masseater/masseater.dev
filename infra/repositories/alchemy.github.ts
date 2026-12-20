@@ -68,6 +68,37 @@ const PUBLIC_PROFILES: Profiles = {
   "pod-rattle": {
     description: "紐で吊った殻がぶつかる音を物理演算とモーダル合成で鳴らす、VST3 と CLAP のシンセ",
   },
+  "seikin-dance": {
+    description: "セイキンダンスの元動画から、ダンスのページ用の動画と姿勢データを作るツール",
+  },
+  plover: {
+    description: "Cloudflare Workers で動かす Effect UI のフルスタックアプリの土台",
+  },
+  labs: {
+    description: "React を使わない小さな実験ページ集",
+  },
+  sashi: {
+    description: "欲しいものの代わりになる参照を集めて公開する棚",
+  },
+  mosaic: {
+    description: "キャラクターごとの動画サムネイルで作るモザイクアートのサイト",
+  },
+  "decision-bench": {
+    description: "日本語の判定モデルを同じ問題で採点して比べるベンチマーク",
+  },
+  "ocr-decide": {
+    description: "OCR と判定モデルで、請求書やレシートの項目を読み取る",
+  },
+  "med-db": {
+    description: "ニコニコのメドレーやコラボで使われた曲と動画のデータベース",
+  },
+  portfolio: {
+    description: "masseater.dev のサイト。ブログ、Slog、プロジェクト一覧",
+    homepage: "https://masseater.dev",
+  },
+  "ai-produced-site": {
+    description: "AI がコードだけで作った曲をブラウザで再生するサイト",
+  },
   fushi: {
     description:
       "曲のコード進行やミックスの癖を見つけ、fumx lint のスタイル規則にするデスクトップアプリ",

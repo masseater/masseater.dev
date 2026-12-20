@@ -192,9 +192,49 @@ const STS2_ID = "1504132690";
 /** @hime5 repositories.credential-grants.test.pod-rattle-id */
 const POD_RATTLE_ID = "1504132930";
 
+/** @hime5 repositories.credential-grants.test.seikin-dance-id */
+const SEIKIN_DANCE_ID = "1504377643";
+
+/** @hime5 repositories.credential-grants.test.plover-id */
+const PLOVER_ID = "1504377694";
+
+/** @hime5 repositories.credential-grants.test.labs-id */
+const LABS_ID = "1504377752";
+
+/** @hime5 repositories.credential-grants.test.sashi-id */
+const SASHI_ID = "1504377803";
+
+/** @hime5 repositories.credential-grants.test.mosaic-id */
+const MOSAIC_ID = "1504377851";
+
+/** @hime5 repositories.credential-grants.test.decision-bench-id */
+const DECISION_BENCH_ID = "1504377893";
+
+/** @hime5 repositories.credential-grants.test.ocr-decide-id */
+const OCR_DECIDE_ID = "1504377942";
+
+/** @hime5 repositories.credential-grants.test.med-db-id */
+const MED_DB_ID = "1504377983";
+
+/** @hime5 repositories.credential-grants.test.portfolio-id */
+const PORTFOLIO_ID = "1504378052";
+
+/** @hime5 repositories.credential-grants.test.ai-produced-site-id */
+const AI_PRODUCED_SITE_ID = "1504378101";
+
 test.each([
   [STS2_ID, "sts2"],
   [POD_RATTLE_ID, "pod-rattle"],
+  [SEIKIN_DANCE_ID, "seikin-dance"],
+  [PLOVER_ID, "plover"],
+  [LABS_ID, "labs"],
+  [SASHI_ID, "sashi"],
+  [MOSAIC_ID, "mosaic"],
+  [DECISION_BENCH_ID, "decision-bench"],
+  [OCR_DECIDE_ID, "ocr-decide"],
+  [MED_DB_ID, "med-db"],
+  [PORTFOLIO_ID, "portfolio"],
+  [AI_PRODUCED_SITE_ID, "ai-produced-site"],
 ])(
   "%s（%s）は verify 用の metadata:read だけを自リポジトリ限定で受け取り、Cloudflare や共有キーを持たない",
   (id, name) => {

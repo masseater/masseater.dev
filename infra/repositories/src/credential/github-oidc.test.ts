@@ -125,13 +125,23 @@ test("skills の verify.yml は実テーブルで許可され、metadata:read �
   expect(isSharedGranted(BROKER_GRANTS.shared)(skillsVerify)).toBe(false);
 });
 
-test("oxlint の 2 ライブラリ・sts2・pod-rattle の verify.yml と cache.yml は実テーブルで許可される", () => {
+test("oxlint の 2 ライブラリ・sts2・pod-rattle と切り出した 10 リポジトリの verify.yml と cache.yml は実テーブルで許可される", () => {
   const jobs = pipe(
     [
       { repository: "oxlint-typed-rules", id: "1503930287" },
       { repository: "oxlint-plugin-decision", id: "1503940227" },
       { repository: "sts2", id: "1504132690" },
       { repository: "pod-rattle", id: "1504132930" },
+      { repository: "seikin-dance", id: "1504377643" },
+      { repository: "plover", id: "1504377694" },
+      { repository: "labs", id: "1504377752" },
+      { repository: "sashi", id: "1504377803" },
+      { repository: "mosaic", id: "1504377851" },
+      { repository: "decision-bench", id: "1504377893" },
+      { repository: "ocr-decide", id: "1504377942" },
+      { repository: "med-db", id: "1504377983" },
+      { repository: "portfolio", id: "1504378052" },
+      { repository: "ai-produced-site", id: "1504378101" },
     ],
     Arr.flatMap(({ repository, id }) =>
       pipe(
@@ -143,7 +153,7 @@ test("oxlint の 2 ライブラリ・sts2・pod-rattle の verify.yml と cache.
 
   const granted = pipe(jobs, Arr.map(isGranted(BROKER_GRANTS)));
 
-  expect(granted).toStrictEqual([true, true, true, true, true, true, true, true]);
+  expect(granted).toStrictEqual(Arr.makeBy(jobs.length, () => true));
 });
 
 test("vpa とリンター 6 つの verify.yml と cache.yml は実テーブルで許可される", () => {
