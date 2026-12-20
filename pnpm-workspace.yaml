@@ -294,6 +294,20 @@ minimumReleaseAgeExclude:
   - alchemy
   - "@alchemy.run/*"
   - "@distilled.cloud/*"
+  - vite-plus
+  - oxlint
+  - oxlint-tsgolint
+  - oxlint-plugin-eslint
+  - oxfmt
+  - tsrs
+  - vitest
+  - "@voidzero-dev/*"
+  - "@oxlint/*"
+  - "@oxlint-tsgolint/*"
+  - "@oxfmt/*"
+  - "@oxc-project/*"
+  - "@tsrs/*"
+  - "@vitest/*"
 
 cargo:
   enabled: true
