@@ -1348,24 +1348,6 @@ importers:
         specifier: catalog:stack
         version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
 
-  apps/pod-rattle-plugin:
-    devDependencies:
-      '@r_masseater/msch':
-        specifier: 'catalog:'
-        version: 0.191.0(1f14cb0b9aea6c57a665966d658d9c06)
-      '@r_masseater/node-repo':
-        specifier: 'catalog:'
-        version: 0.17.0(588e2deca85665a577c6c7002d8cf0f8)
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.12
-      effect:
-        specifier: catalog:stack
-        version: 4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)
-      vite-plus:
-        specifier: catalog:stack
-        version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
-
   apps/portal:
     dependencies:
       '@alchemy.run/cloudflare':
@@ -2787,28 +2769,6 @@ importers:
         specifier: catalog:stack
         version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
 
-  libs/pod-rattle-engine:
-    dependencies:
-      '@r_masseater/node-repo':
-        specifier: 'catalog:'
-        version: 0.17.0(588e2deca85665a577c6c7002d8cf0f8)
-    devDependencies:
-      '@effect/tsgo':
-        specifier: catalog:stack
-        version: 0.79.0
-      '@r_masseater/msch':
-        specifier: 'catalog:'
-        version: 0.191.0(1f14cb0b9aea6c57a665966d658d9c06)
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.12
-      effect:
-        specifier: catalog:stack
-        version: 4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)
-      vite-plus:
-        specifier: catalog:stack
-        version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
-
   libs/portal-protocol:
     dependencies:
       effect:
@@ -3035,21 +2995,6 @@ importers:
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.18.0(6ef7472ac72621fd17e6a98e42c03158)
-      vite-plus:
-        specifier: catalog:stack
-        version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
-
-  tools/cargo-tools:
-    devDependencies:
-      '@r_masseater/node-repo':
-        specifier: 'catalog:'
-        version: 0.17.0(588e2deca85665a577c6c7002d8cf0f8)
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.12
-      effect:
-        specifier: catalog:stack
-        version: 4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)
       vite-plus:
         specifier: catalog:stack
         version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -3361,15 +3306,6 @@ importers:
         specifier: catalog:stack
         version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
 
-  tools/pod-rattle-host:
-    devDependencies:
-      '@r_masseater/msch':
-        specifier: 'catalog:'
-        version: 0.191.0(1f14cb0b9aea6c57a665966d658d9c06)
-      vite-plus:
-        specifier: catalog:stack
-        version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
-
   tools/repository-ci:
     dependencies:
       '@pnpm/deps.path':
@@ -3487,15 +3423,6 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
-      vite-plus:
-        specifier: catalog:stack
-        version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
-
-  tools/xtask:
-    devDependencies:
-      '@r_masseater/msch':
-        specifier: 'catalog:'
-        version: 0.191.0(1f14cb0b9aea6c57a665966d658d9c06)
       vite-plus:
         specifier: catalog:stack
         version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
