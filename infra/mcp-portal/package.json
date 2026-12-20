@@ -13,6 +13,7 @@
     "@masseater.dev/exposure-protocol": "workspace:*",
     "@masseater.dev/owner-stack": "workspace:*",
     "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
     "alchemy": "catalog:stack",
     "effect": "catalog:stack"
   },

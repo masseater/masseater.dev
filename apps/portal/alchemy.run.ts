@@ -41,9 +41,9 @@ const upstreams = Effect.gen(function* upstreams() {
     stage: PROD,
   });
   const mcpPortal = { stack: "mcp-portal", stage: PROD };
-  const MCP_ACCESS_CLIENT_ID = yield* SecretsStore.Secret.ref("McpAccessClientId", mcpPortal);
+  const MCP_ACCESS_CLIENT_ID = yield* SecretsStore.Secret.ref("McpPortalAccessClientId", mcpPortal);
   const MCP_ACCESS_CLIENT_SECRET = yield* SecretsStore.Secret.ref(
-    "McpAccessClientSecret",
+    "McpPortalAccessClientSecret",
     mcpPortal,
   );
   return {
