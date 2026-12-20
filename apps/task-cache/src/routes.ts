@@ -12,11 +12,17 @@ import { fetchEntries, readBlob, storeEntry } from "#/serve-entries/index.ts";
 import { spendUpload } from "#/spending/index.ts";
 import type { StoreFailed } from "#/store-failed.ts";
 
-/** @hime5 task-cache.routes.fetch */
-const FETCH = "POST fetch";
+/**
+ * @hime5 task-cache.routes.fetch
+ * @internal
+ */
+export const FETCH = "POST fetch";
 
-/** @hime5 task-cache.routes.store */
-const STORE = "POST store";
+/**
+ * @hime5 task-cache.routes.store
+ * @internal
+ */
+export const STORE = "POST store";
 
 /** @hime5 task-cache.routes.blob */
 const BLOB = "GET blob";
@@ -32,13 +38,13 @@ const stored = Effect.fn(function* stored(request: Request, route: Routed) {
   if (!admitted) {
     return status(STATUS.unauthorized);
   }
-  const body = yield* bodyOf(request);
-  if (Option.isNone(body)) {
-    return status(STATUS.tooLarge);
-  }
   const affordable = yield* spendUpload;
   if (!affordable) {
     return status(STATUS.tooMany);
+  }
+  const body = yield* bodyOf(request);
+  if (Option.isNone(body)) {
+    return status(STATUS.tooLarge);
   }
   return yield* storeEntry({
     namespace: route.namespace,

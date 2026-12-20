@@ -45,7 +45,7 @@ export const LIMITS: LimitValues = {
   entriesPerKey: 8,
   storedBytes: STORED_GIB * GIB,
   retentionDays: 7,
-  uploadsPerDay: 5000,
+  uploadsPerDay: 10_000,
   objectReadsPerDay: 100_000,
   requestsPerMinute: 1200,
 };

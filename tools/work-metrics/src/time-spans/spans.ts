@@ -13,6 +13,7 @@ import { MAXIMUM, MEDIAN, TAIL, percentile } from "#/stats.ts";
 
 /** @hime5 work-metrics.spans.timed-span */
 export type TimedSpan = Readonly<{
+  spanId: string;
   name: string;
   startTimeUnixNano: string;
   endTimeUnixNano: string;
@@ -30,8 +31,11 @@ export type SpanCost = Readonly<{
   maxSeconds: number;
 }>;
 
-/** @hime5 work-metrics.spans.nanos-per-second */
-const NANOS_PER_SECOND = 1_000_000_000;
+/**
+ * @hime5 work-metrics.spans.nanos-per-second
+ * @internal
+ */
+export const NANOS_PER_SECOND = 1_000_000_000;
 
 /** @hime5 work-metrics.spans.digits */
 const DIGITS = 1;
@@ -39,8 +43,11 @@ const DIGITS = 1;
 /** @hime5 work-metrics.spans.nothing */
 const NOTHING = 0;
 
-/** @hime5 work-metrics.spans.separator */
-const SEPARATOR = "\u0000";
+/**
+ * @hime5 work-metrics.spans.separator
+ * @internal
+ */
+export const SEPARATOR = "\u0000";
 
 /** @hime5 work-metrics.spans.queued-suffix */
 const QUEUED_SUFFIX = " (queued)";
@@ -136,7 +143,8 @@ const at =
   (values: readonly number[]): number =>
     Option.getOrElse(percentile(rank)(values), () => NOTHING);
 
-const round = (value: number): number => Number(value.toFixed(DIGITS));
+/** @internal */
+export const round = (value: number): number => Number(value.toFixed(DIGITS));
 
 const costOf =
   (kind: string, name: string) =>

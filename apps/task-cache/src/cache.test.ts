@@ -10,6 +10,9 @@ import { fetchCache } from "./cache.ts";
 /** @hime5 task-cache.cache.test.http-not-found */
 const HTTP_NOT_FOUND = 404;
 
+/** @hime5 task-cache.cache.test.fetch-path */
+const FETCH_PATH = "/projects/unknown-namespace/fetch";
+
 /** @hime5 task-cache.cache.test.one-point */
 const ONE_POINT = 1;
 
@@ -77,7 +80,8 @@ const makeHarness = (): Effect.Effect<
 test("records Analytics Engine request stats on fetch calls", () =>
   Effect.gen(function* verifiesMetricWrite() {
     const { points, bindings } = yield* makeHarness();
-    const request = new Request("https://task-cache.masseater.dev/v1/artifacts/unknown-key", {
+    const request = new Request(`https://task-cache.masseater.dev${FETCH_PATH}`, {
+      method: "POST",
       headers: { "cf-bot-category": "automated" },
     });
     const response = yield* fetchCache(request, bindings);
@@ -94,11 +98,6 @@ test("records Analytics Engine request stats on fetch calls", () =>
 
     expect(response.status).toBe(HTTP_NOT_FOUND);
     expect(points).toHaveLength(ONE_POINT);
-    expect(blobs).toStrictEqual([
-      "masseater-dev-task-cache",
-      "/v1/artifacts/unknown-key",
-      "miss",
-      "automated",
-    ]);
+    expect(blobs).toStrictEqual(["masseater-dev-task-cache", FETCH_PATH, "miss", "automated"]);
     expect(statusDouble).toStrictEqual(Option.some(HTTP_NOT_FOUND));
   }).pipe(Effect.runPromise));

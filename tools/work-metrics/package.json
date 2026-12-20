@@ -18,6 +18,7 @@
     "@distilled.cloud/github": "catalog:",
     "@masseater.dev/governor-demotions": "workspace:*",
     "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/quinvaro": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "effect": "catalog:stack"
   },
