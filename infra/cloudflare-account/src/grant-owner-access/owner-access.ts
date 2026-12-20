@@ -74,7 +74,7 @@ const ownerApplication = Effect.fn(function* ownerApplication({
   const holder = yield* ownerStack;
   const owner = yield* Access.Policy.ref("OwnerPolicy", OWNER_POLICY_STACK);
   const agents = yield* Effect.when(
-    Access.Policy.ref("McpServiceTokenPolicy", MCP_PORTAL_STACK),
+    Access.Policy.ref("McpPortalServiceTokenPolicy", MCP_PORTAL_STACK),
     Effect.succeed(serviceToken),
   );
   const google = yield* Access.IdentityProvider.ref("Google", holder);
