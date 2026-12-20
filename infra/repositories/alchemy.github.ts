@@ -48,30 +48,14 @@ const PUBLIC_PROFILES: Profiles = {
       "Read-only Discord MCP server with semantic search, hosted on Cloudflare. Self-hostable.",
     homepage: "https://mirucord.masseater.dev",
   },
-  konomi: {
-    description:
-      "見た動画・聴いた曲・高評価を自分の Cloudflare に集め、AI が MCP で読めるようにする",
-    homepage: "https://konomi.masseater.dev",
-  },
   "ai-produced": {
     description: "AI がボカロPと同じ工程を踏んで曲を作れるかを確かめる実験",
   },
   skills: {
     description: "masseater's shared agent skills, installed with the skills CLI",
   },
-  yogoto: {
-    description:
-      "曲をリンクやファイルから取り込み、BS-RoFormer でステムに分け、MCP で配るデスクトップの曲管理",
-  },
-  shirushi: {
-    description:
-      "参考の曲や動画を再生し、好き嫌いの範囲に印を付けて MCP で創作 AI に渡すデスクトップアプリ",
-  },
-  yohaku: {
-    description: "Claude Code と一緒に小説を書き、推敲するデスクトップアプリ",
-  },
-  yakusu: {
-    description: "PLaMo 3 Translate で手元の PC だけで翻訳するデスクトップアプリ",
+  kikite: {
+    description: "口頭の回答を聞き取り、次の質問をする模擬面接官（試作。本番は畳み済み）",
   },
   fushi: {
     description:

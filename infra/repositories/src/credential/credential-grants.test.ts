@@ -167,14 +167,8 @@ test("アーカイブ済みの msa・geigeki-kaiiki・lint-kit にはどの権�
   ).toStrictEqual([]);
 });
 
-/** @hime5 repositories.credential-grants.test.konomi-id */
-const KONOMI_ID = 1_443_059_710;
-
 /** @hime5 repositories.credential-grants.test.aredoko-id */
 const AREDOKO_ID = 1_432_805_145;
-
-/** @hime5 repositories.credential-grants.test.yohaku-id */
-const YOHAKU_ID = 1_481_248_224;
 
 /** @hime5 repositories.credential-grants.test.zenn-id */
 const ZENN_ID = 1_486_260_922;
@@ -194,13 +188,8 @@ test("alchemy.github.ts の ARCHIVES に設定されたリポジトリにはど�
 test("アーカイブ設定されたリポジトリに CREDENTIAL_GRANTS・RELEASE_REPOSITORIES・GITHUB_GRANTS 等の権限が残っていればエラーで拒否する", () => {
   const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
 
-  expect(archivedGrantKeys(grants, new Set([KONOMI_ID]))).toStrictEqual([String(KONOMI_ID)]);
   expect(archivedGrantKeys(grants, new Set([AREDOKO_ID]))).toStrictEqual([String(AREDOKO_ID)]);
   expect(archivedGrantKeys(grants, new Set([ZENN_ID]))).toStrictEqual([String(ZENN_ID)]);
-  expect(archivedGrantKeys(grants, new Set([YOHAKU_ID]))).toStrictEqual([
-    `${String(YOHAKU_ID)}/production`,
-    String(YOHAKU_ID),
-  ]);
   expect(
     archivedGrantKeys(
       {
@@ -225,9 +214,6 @@ test("アーカイブ設定されたリポジトリに CREDENTIAL_GRANTS・RELEA
     `${String(MASSEATER_DEV_ID)}/zone`,
     String(AWESOME_EFFECT_TS_LIBRARIES_ID),
   ]);
-  expect(() =>
-    grantPolicies({ accountId: "account", zoneId: "zone", archives: new Set([KONOMI_ID]) }),
-  ).toThrow(String(KONOMI_ID));
   expect(() =>
     grantPolicies({ accountId: "account", zoneId: "zone", archives: new Set([AREDOKO_ID]) }),
   ).toThrow(String(AREDOKO_ID));

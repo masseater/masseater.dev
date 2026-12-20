@@ -137,15 +137,6 @@ export const projects: readonly Project[] = [
     blogs: [],
   },
   {
-    name: "konomi",
-    tags: ["mcp"],
-    description:
-      "見た動画・聴いた曲・高評価を自分の Cloudflare に集め、AI が MCP で読めるようにする",
-    href: `${GITHUB}/konomi`,
-    links: [],
-    blogs: [],
-  },
-  {
     name: "lint-kit",
     tags: ["package"],
     description:
