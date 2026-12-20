@@ -54,6 +54,14 @@ const PUBLIC_PROFILES: Profiles = {
   skills: {
     description: "masseater's shared agent skills, installed with the skills CLI",
   },
+  "oxlint-typed-rules": {
+    description:
+      "型情報が要る ESLint ルールを、TypeScript 7 の oxlint の JS プラグインとして動かす",
+  },
+  "oxlint-plugin-decision": {
+    description:
+      "平易な英語のルールを判定モデルに答えさせてコードを検査する oxlint の JS プラグイン",
+  },
   fushi: {
     description:
       "曲のコード進行やミックスの癖を見つけ、fumx lint のスタイル規則にするデスクトップアプリ",

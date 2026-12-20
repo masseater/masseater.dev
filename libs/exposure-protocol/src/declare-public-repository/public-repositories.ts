@@ -13,6 +13,12 @@ const YAKUSU_ID = 1_481_248_295;
 /** @hime5 exposure-protocol.public-repositories.kikite-id */
 const KIKITE_ID = 1_503_870_703;
 
+/** @hime5 exposure-protocol.public-repositories.oxlint-typed-rules-id */
+const OXLINT_TYPED_RULES_ID = 1_503_930_287;
+
+/** @hime5 exposure-protocol.public-repositories.oxlint-plugin-decision-id */
+const OXLINT_PLUGIN_DECISION_ID = 1_503_940_227;
+
 /** @hime5 exposure-protocol.public-repositories.fushi-id */
 const FUSHI_ID = 1_481_570_975;
 
@@ -29,6 +35,8 @@ export const PUBLISHES: ReadonlySet<number> = new Set([
   YOHAKU_ID,
   YAKUSU_ID,
   KIKITE_ID,
+  OXLINT_TYPED_RULES_ID,
+  OXLINT_PLUGIN_DECISION_ID,
   FUSHI_ID,
   ZENN_ID,
   AWESOME_EFFECT_TS_LIBRARIES_ID,
