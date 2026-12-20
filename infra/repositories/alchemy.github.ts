@@ -54,9 +54,6 @@ const PUBLIC_PROFILES: Profiles = {
   skills: {
     description: "masseater's shared agent skills, installed with the skills CLI",
   },
-  kikite: {
-    description: "口頭の回答を聞き取り、次の質問をする模擬面接官（試作。本番は畳み済み）",
-  },
   fushi: {
     description:
       "曲のコード進行やミックスの癖を見つけ、fumx lint のスタイル規則にするデスクトップアプリ",

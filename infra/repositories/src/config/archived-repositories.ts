@@ -13,6 +13,9 @@ const YOHAKU_ID = 1_481_248_224;
 /** @hime5 repositories.archived-repositories.yakusu-id */
 const YAKUSU_ID = 1_481_248_295;
 
+/** @hime5 repositories.archived-repositories.kikite-id */
+const KIKITE_ID = 1_503_870_703;
+
 /** @hime5 repositories.archived-repositories.archives */
 export const ARCHIVES: ReadonlySet<number> = new Set([
   KONOMI_ID,
@@ -20,4 +23,5 @@ export const ARCHIVES: ReadonlySet<number> = new Set([
   SHIRUSHI_ID,
   YOHAKU_ID,
   YAKUSU_ID,
+  KIKITE_ID,
 ]);
