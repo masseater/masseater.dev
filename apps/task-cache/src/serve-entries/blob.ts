@@ -19,6 +19,7 @@ export const readBlob = Effect.fn(function* readBlob(namespace: string, ref: Blo
   }
   const affordable = yield* spendObjectReads(ONCE);
   if (!affordable) {
+    yield* Effect.logWarning("cache.object_reads_exhausted", { stored: ONCE });
     return status(STATUS.notFound);
   }
   const blob = yield* blobOf(entry.value);
