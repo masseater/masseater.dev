@@ -49,7 +49,8 @@ const PUBLIC_PROFILES: Profiles = {
     homepage: "https://mirucord.masseater.dev",
   },
   "ai-produced": {
-    description: "AI がボカロPと同じ工程を踏んで曲を作れるかを確かめる実験",
+    description:
+      "An experiment on whether an AI can make a song by following the same steps as a Vocaloid producer",
   },
   skills: {
     description: "masseater's shared agent skills, installed with the skills CLI",
@@ -63,51 +64,56 @@ const PUBLIC_PROFILES: Profiles = {
       "An oxlint JS plugin that checks code against plain-English rules answered by decision models",
   },
   sts2: {
-    description: "Slay the Spire 2 の Mod と、エージェントがゲームを操作して観察する MCP",
+    description:
+      "Slay the Spire 2 mods, and an MCP server that lets agents play the game and observe it",
   },
   "pod-rattle": {
-    description: "紐で吊った殻がぶつかる音を物理演算とモーダル合成で鳴らす、VST3 と CLAP のシンセ",
+    description:
+      "A VST3 and CLAP synth that plays the sound of shells on strings knocking together, from physics simulation and modal synthesis",
   },
   "seikin-dance": {
-    description: "セイキンダンスの元動画から、ダンスのページ用の動画と姿勢データを作るツール",
+    description:
+      "Tools that turn the original Seikin Dance video into the video and pose data for its dance page",
   },
   plover: {
-    description: "Cloudflare Workers で動かす Effect UI のフルスタックアプリの土台",
+    description: "A foundation for full-stack Effect UI apps that run on Cloudflare Workers",
   },
   labs: {
-    description: "React を使わない小さな実験ページ集",
+    description: "A collection of small experiment pages that do not use React",
   },
   sashi: {
-    description: "欲しいものの代わりになる参照を集めて公開する棚",
+    description: "A public shelf of references that stand in for things I want",
   },
   mosaic: {
-    description: "キャラクターごとの動画サムネイルで作るモザイクアートのサイト",
+    description: "A site for mosaic art built from the video thumbnails of each character",
   },
   "decision-bench": {
-    description: "日本語の判定モデルを同じ問題で採点して比べるベンチマーク",
+    description:
+      "A benchmark that scores Japanese decision models on the same problems and compares them",
   },
   "ocr-decide": {
-    description: "OCR と判定モデルで、請求書やレシートの項目を読み取る",
+    description: "Reads the fields of invoices and receipts with OCR and a decision model",
   },
   "med-db": {
-    description: "ニコニコのメドレーやコラボで使われた曲と動画のデータベース",
+    description: "A database of the songs and videos used in Niconico medleys and collaborations",
   },
   portfolio: {
-    description: "masseater.dev のサイト。ブログ、Slog、プロジェクト一覧",
+    description: "The masseater.dev site: blog, Slog and the list of projects",
     homepage: "https://masseater.dev",
   },
   "ai-produced-site": {
-    description: "AI がコードだけで作った曲をブラウザで再生するサイト",
+    description: "A site that plays songs an AI made with code alone in the browser",
   },
   fushi: {
     description:
-      "曲のコード進行やミックスの癖を見つけ、fumx lint のスタイル規則にするデスクトップアプリ",
+      "A desktop app that finds the chord progressions and mixing habits of songs and turns them into style rules for fumx lint",
   },
   aredoko: {
-    description: "Unityエディタ内でアセットを見た目・自然言語で探す検索拡張",
+    description:
+      "A Unity editor extension that searches assets by how they look and by natural language",
   },
   zenn: {
-    description: "Zenn で公開している masseater の記事と本",
+    description: "masseater's articles and books published on Zenn",
   },
   vpa: {
     description:
