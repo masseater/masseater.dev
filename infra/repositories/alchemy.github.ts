@@ -56,11 +56,11 @@ const PUBLIC_PROFILES: Profiles = {
   },
   "oxlint-typed-rules": {
     description:
-      "型情報が要る ESLint ルールを、TypeScript 7 の oxlint の JS プラグインとして動かす",
+      "Lets oxlint JS plugin rules read TypeScript 7 type information, and runs type-aware ESLint rules on oxlint alone",
   },
   "oxlint-plugin-decision": {
     description:
-      "平易な英語のルールを判定モデルに答えさせてコードを検査する oxlint の JS プラグイン",
+      "An oxlint JS plugin that checks code against plain-English rules answered by decision models",
   },
   sts2: {
     description: "Slay the Spire 2 の Mod と、エージェントがゲームを操作して観察する MCP",
