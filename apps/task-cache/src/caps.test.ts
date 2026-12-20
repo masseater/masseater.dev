@@ -136,6 +136,7 @@ const SMALL_LIMITS = {
   retentionDays: 7,
   uploadsPerDay: 6,
   objectReadsPerDay: 4,
+  requestsPerDay: 100_000,
   requestsPerMinute: 1200,
 };
 
@@ -451,6 +452,38 @@ const refusesAnOversizedBody = Effect.gen(function* refusesAnOversizedBody() {
   expect(refused.status).toBe(TOO_LARGE);
 });
 
+/** @hime5 task-cache.caps.test.requests-allowed */
+const REQUESTS_ALLOWED = 32;
+
+/** @hime5 task-cache.caps.test.requests-sent */
+const REQUESTS_SENT = 300;
+
+/** @hime5 task-cache.caps.test.ceiling-limits */
+const CEILING_LIMITS = { ...SMALL_LIMITS, requestsPerDay: REQUESTS_ALLOWED };
+
+/** @hime5 task-cache.caps.test.refuses-requests-past-the-daily-ceiling */
+const refusesRequestsPastTheDailyCeiling = Effect.gen(
+  function* refusesRequestsPastTheDailyCeiling() {
+    const responses = yield* Effect.forEach(
+      Arr.range(FIRST_VERSION, REQUESTS_SENT),
+      () => lookup(keyOf(FIRST_VERSION)),
+      { concurrency: 1 },
+    );
+    const refused = pipe(
+      responses,
+      Arr.map(statusOf),
+      Arr.filter((code) => code === TOO_MANY),
+    );
+
+    expect(refused).toHaveLength(REQUESTS_SENT - REQUESTS_ALLOWED);
+
+    yield* TestClock.adjust("1 day");
+    const nextDay = yield* lookup(keyOf(FIRST_VERSION));
+
+    expect(nextDay.status).toBe(NOT_FOUND);
+  },
+);
+
 beforeEach(() => Effect.runPromise(resetStores));
 
 describe("task cache caps", () => {
@@ -492,5 +525,11 @@ describe("task cache caps", () => {
 
   it.effect("refuses a request body over the size limit", () =>
     withSmallLimits(refusesAnOversizedBody),
+  );
+});
+
+describe("task cache request ceiling", () => {
+  it.effect("refuses every request beyond the daily ceiling and counts again the next day", () =>
+    Effect.provideService(refusesRequestsPastTheDailyCeiling, Limits, CEILING_LIMITS),
   );
 });

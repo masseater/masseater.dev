@@ -1,1 +1,1 @@
-export { forgetPastDays, spendObjectReads, spendUpload } from "./spending.ts";
+export { forgetPastDays, spendObjectReads, spendRequest, spendUpload } from "./spending.ts";
