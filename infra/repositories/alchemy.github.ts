@@ -62,6 +62,12 @@ const PUBLIC_PROFILES: Profiles = {
     description:
       "平易な英語のルールを判定モデルに答えさせてコードを検査する oxlint の JS プラグイン",
   },
+  sts2: {
+    description: "Slay the Spire 2 の Mod と、エージェントがゲームを操作して観察する MCP",
+  },
+  "pod-rattle": {
+    description: "紐で吊った殻がぶつかる音を物理演算とモーダル合成で鳴らす、VST3 と CLAP のシンセ",
+  },
   fushi: {
     description:
       "曲のコード進行やミックスの癖を見つけ、fumx lint のスタイル規則にするデスクトップアプリ",

@@ -19,6 +19,12 @@ const OXLINT_TYPED_RULES_ID = 1_503_930_287;
 /** @hime5 exposure-protocol.public-repositories.oxlint-plugin-decision-id */
 const OXLINT_PLUGIN_DECISION_ID = 1_503_940_227;
 
+/** @hime5 exposure-protocol.public-repositories.sts2-id */
+const STS2_ID = 1_504_132_690;
+
+/** @hime5 exposure-protocol.public-repositories.pod-rattle-id */
+const POD_RATTLE_ID = 1_504_132_930;
+
 /** @hime5 exposure-protocol.public-repositories.fushi-id */
 const FUSHI_ID = 1_481_570_975;
 
@@ -37,6 +43,8 @@ export const PUBLISHES: ReadonlySet<number> = new Set([
   KIKITE_ID,
   OXLINT_TYPED_RULES_ID,
   OXLINT_PLUGIN_DECISION_ID,
+  STS2_ID,
+  POD_RATTLE_ID,
   FUSHI_ID,
   ZENN_ID,
   AWESOME_EFFECT_TS_LIBRARIES_ID,

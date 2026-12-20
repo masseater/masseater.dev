@@ -186,6 +186,31 @@ test("oxlint-typed-rules は verify 用の metadata:read だけを自リポジ�
   );
 });
 
+/** @hime5 repositories.credential-grants.test.sts2-id */
+const STS2_ID = "1504132690";
+
+/** @hime5 repositories.credential-grants.test.pod-rattle-id */
+const POD_RATTLE_ID = "1504132930";
+
+test("sts2 と pod-rattle は verify 用の metadata:read だけを自リポジトリ限定で受け取り、Cloudflare や共有キーを持たない", () => {
+  const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
+
+  expect(Rec.get(grants.github, STS2_ID)).toStrictEqual(
+    Option.some({ permissions: { metadata: "read" }, repositories: ["sts2"] }),
+  );
+  expect(Rec.get(grants.github, POD_RATTLE_ID)).toStrictEqual(
+    Option.some({ permissions: { metadata: "read" }, repositories: ["pod-rattle"] }),
+  );
+  expect(Rec.has(grants.repositories, STS2_ID)).toBe(false);
+  expect(Rec.has(grants.repositories, POD_RATTLE_ID)).toBe(false);
+  expect(Rec.has(grants.shared, STS2_ID)).toBe(false);
+  expect(Rec.has(grants.shared, POD_RATTLE_ID)).toBe(false);
+  expect(Arr.contains(grants.npm, STS2_ID)).toBe(false);
+  expect(Arr.contains(grants.npm, POD_RATTLE_ID)).toBe(false);
+  expect(Arr.contains(grants.atproto, STS2_ID)).toBe(false);
+  expect(Arr.contains(grants.atproto, POD_RATTLE_ID)).toBe(false);
+});
+
 /** @hime5 repositories.credential-grants.test.msa-id */
 const MSA_ID = 1_420_519_505;
 

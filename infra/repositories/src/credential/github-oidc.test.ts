@@ -125,11 +125,13 @@ test("skills の verify.yml は実テーブルで許可され、metadata:read �
   expect(isSharedGranted(BROKER_GRANTS.shared)(skillsVerify)).toBe(false);
 });
 
-test("oxlint-typed-rules と oxlint-plugin-decision の verify.yml と cache.yml は実テーブルで許可される", () => {
+test("oxlint の 2 ライブラリ・sts2・pod-rattle の verify.yml と cache.yml は実テーブルで許可される", () => {
   const jobs = pipe(
     [
       { repository: "oxlint-typed-rules", id: "1503930287" },
       { repository: "oxlint-plugin-decision", id: "1503940227" },
+      { repository: "sts2", id: "1504132690" },
+      { repository: "pod-rattle", id: "1504132930" },
     ],
     Arr.flatMap(({ repository, id }) =>
       pipe(
@@ -141,7 +143,7 @@ test("oxlint-typed-rules と oxlint-plugin-decision の verify.yml と cache.yml
 
   const granted = pipe(jobs, Arr.map(isGranted(BROKER_GRANTS)));
 
-  expect(granted).toStrictEqual([true, true, true, true]);
+  expect(granted).toStrictEqual([true, true, true, true, true, true, true, true]);
 });
 
 test("アーカイブ済みの msa・geigeki-kaiiki・lint-kit は verify.yml で許可されない", () => {

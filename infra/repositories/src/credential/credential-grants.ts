@@ -87,7 +87,9 @@ const REPOSITORY_IDS = {
   mirucord: "1411929170",
   "oxlint-plugin-decision": "1503940227",
   "oxlint-typed-rules": "1503930287",
+  "pod-rattle": "1504132930",
   skills: "1416128320",
+  sts2: "1504132690",
   zenn: "1486260922",
 } as const;
 
@@ -189,7 +191,9 @@ export const [, MASSEATER_DEV_GITHUB_GRANT] = releaseGrant("masseater.dev");
 /** @hime5 repositories.credential-grants.verify-only-repositories */
 const VERIFY_ONLY_REPOSITORIES: readonly GrantedRepository[] = [
   "oxlint-typed-rules",
+  "pod-rattle",
   "skills",
+  "sts2",
   "zenn",
 ];
 
