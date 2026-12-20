@@ -316,8 +316,8 @@ catalogs:
       specifier: 22.0.1
       version: 22.0.1
     '@openrouter/sdk':
-      specifier: 1.5.250
-      version: 1.5.250
+      specifier: 1.5.251
+      version: 1.5.251
     '@opentelemetry/api':
       specifier: 1.10.0
       version: 1.10.0
@@ -475,8 +475,8 @@ catalogs:
       specifier: 1.0.20
       version: 1.0.20
     agents:
-      specifier: 0.37.0
-      version: 0.37.0
+      specifier: 0.37.1
+      version: 0.37.1
     axe-core:
       specifier: 4.14.1
       version: 4.14.1
@@ -2010,7 +2010,7 @@ importers:
         version: 0.18.0(c17ecedfa3fa00a41fbf0f3ff229def3)
       agents:
         specifier: 'catalog:'
-        version: 0.37.0(7d670dad41ca9dc4104aaf384a3afbe9)
+        version: 0.37.1(7d670dad41ca9dc4104aaf384a3afbe9)
       claude-code-jsonl-parser:
         specifier: 'catalog:'
         version: 0.1.4
@@ -3063,7 +3063,7 @@ importers:
         version: 4.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
       '@openrouter/sdk':
         specifier: 'catalog:'
-        version: 1.5.250
+        version: 1.5.251
       '@r_masseater/node-repo':
         specifier: 'catalog:'
         version: 0.17.0(a7fa33691b8d8a861e3bbd7742674400)
@@ -5418,8 +5418,8 @@ packages:
   '@open-draft/until@3.0.1':
     resolution: {integrity: sha512-s7/9ELP4aP9YZtW7RJaa0Xf3RISaRH9+EFN18FtykJYRHGNrl8f9ymvoNXzjhrjmftFvkQudtuDU9RYhk0xs3A==}
 
-  '@openrouter/sdk@1.5.250':
-    resolution: {integrity: sha512-qjOievvcL12/2QXqq3ZvHLcwgWGu1iYJ8T1V1vQVhSeiAec9dazrI2mhp4crSyLuwU/o6HXs3gdhoLYUz1h+cg==}
+  '@openrouter/sdk@1.5.251':
+    resolution: {integrity: sha512-ZuRIE8ItH7SJMYhKN4M6HsU7VrawB4DGSZvUEuNyC2Bs3UCAOwqQSXkQTd8Qh7H1kux8JVXDrXYsV/h+fIr9XQ==}
 
   '@opentelemetry/api-config@0.303.0':
     resolution: {integrity: sha512-tpMc1X29W4e7YH8BzHxXPZJUXVQ8QwEngXUVq0QgzlgB8IhBIh7MvZ8EO8t1HWAo1Jo3ZX0FEqEMYpHwn2DBzw==}
@@ -9309,8 +9309,8 @@ packages:
     resolution: {integrity: sha512-TQf59BsZnytt8GdJKLPfUZ54g/iaUL2OWDSFCCvMOhsHduDQxO8xC4PNeyIkVcA5KwL2phPSv0douC0fgWzmnA==}
     engines: {node: '>= 20'}
 
-  agents@0.37.0:
-    resolution: {integrity: sha512-ANR2UjJh3xSoapeTzX+7/VedhBQHHBmRUPU0CZ2UMVlxp1tb6mMxj5rTAupy6gcU2EledCXxQazfCIWiSs9Djw==}
+  agents@0.37.1:
+    resolution: {integrity: sha512-7fdKeKPc/juTouJSzHreRaGB0me2jASJWOIWy0HhJu//zj673RaQKJAQWcNksOLFsOS/o4+1mgYlEyANPZXT4Q==}
     hasBin: true
     peerDependencies:
       '@ai-sdk/provider': ^4.0.22
@@ -16030,7 +16030,7 @@ snapshots:
 
   '@open-draft/until@3.0.1': {}
 
-  '@openrouter/sdk@1.5.250':
+  '@openrouter/sdk@1.5.251':
     dependencies:
       zod: 4.6.7
 
@@ -19722,7 +19722,7 @@ snapshots:
 
   agent-base@9.0.0: {}
 
-  agents@0.37.0(7d670dad41ca9dc4104aaf384a3afbe9):
+  agents@0.37.1(7d670dad41ca9dc4104aaf384a3afbe9):
     dependencies:
       '@babel/plugin-proposal-decorators': 8.0.2(@babel/core@8.1.0)
       '@cfworker/json-schema': 4.1.9
