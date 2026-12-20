@@ -59,18 +59,18 @@ catalog:
   "@better-auth/passkey": 1.7.30
   "@modelcontextprotocol/client": 2.5.0
   "@modelcontextprotocol/server": 2.5.0
-  "@r_masseater/agent-effect-plugins": 0.18.1
-  "@r_masseater/h56m": 0.17.0
-  "@r_masseater/intent-book": 0.16.0
-  "@r_masseater/node-repo": 0.17.0
-  "@r_masseater/quinvaro": 0.2.0
+  "@r_masseater/agent-effect-plugins": 0.18.2
+  "@r_masseater/h56m": 0.18.0
+  "@r_masseater/intent-book": 0.16.1
+  "@r_masseater/node-repo": 0.17.1
+  "@r_masseater/quinvaro": 0.2.1
   "@r_masseater/react-ui": 0.6.4
   "@r_masseater/workers-otel": 0.18.0
-  "@r_masseater/injection-bisect": 0.15.0
-  "@r_masseater/web-vitals-flow": 0.11.1
-  "@r_masseater/workers-tracing": 0.19.1
-  "@r_masseater/msch": 0.195.0
-  "@r_masseater/fumx": 0.16.0
+  "@r_masseater/injection-bisect": 0.16.1
+  "@r_masseater/web-vitals-flow": 0.12.1
+  "@r_masseater/workers-tracing": 0.20.1
+  "@r_masseater/msch": 0.195.3
+  "@r_masseater/fumx": 0.16.1
   srvx: 1.0.10
   publint: 0.3.25
   "@cloudflare/workers-types": 5.20261216.1
