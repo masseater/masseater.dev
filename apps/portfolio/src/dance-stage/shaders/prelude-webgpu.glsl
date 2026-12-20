@@ -20,7 +20,7 @@ layout(std430, set = 0, binding = 5) readonly buffer DensityBlock {
 #define dance sampler2D(danceTexture, linearSampler)
 #define history sampler2D(historyTexture, linearSampler)
 #define glyphs sampler2D(glyphsTexture, linearSampler)
-#define read(target, p) texture(target, p)
+#define read(target, p) textureLod(target, p, 0.0)
 layout(location = 0) in vec2 uv;
 layout(location = 0) out vec4 outColor;
 vec2 splat(vec2 p) {
@@ -29,3 +29,4 @@ vec2 splat(vec2 p) {
   float w = float(density[i]);
   return vec2(w / 256.0, float(density[i + 1]) / max(w, 1.0) / 255.0);
 }
+#define main fragmentBody

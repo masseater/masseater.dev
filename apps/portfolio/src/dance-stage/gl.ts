@@ -1,6 +1,7 @@
-import { Option } from "effect";
+import { Array as Arr, Option, pipe } from "effect";
 import { createProgram } from "twgl.js";
 
+import type { Pass } from "#/dance-effect/index.ts";
 import HEADER from "#/dance-stage/shaders/prelude-webgl.glsl?raw";
 import PRELUDE from "#/dance-stage/shaders/prelude.glsl?raw";
 import VERTEX from "#/dance-stage/shaders/vertex.glsl?raw";
@@ -44,8 +45,15 @@ const fail = (message: string): never => {
   throw new Error(message);
 };
 
-export const link: Fn<Readonly<{ gl: Gl; frag: string }>, WebGLProgram> = ({ gl, frag }) =>
-  createProgram(gl, [VERTEX, `${HEADER}\n${PRELUDE}\n${frag}`], {
+const declaration = (name: string): string => `uniform sampler2D ${name};`;
+
+const sourceOf = (pass: Pass): string => {
+  const declarations = pipe(pass.inputs, Arr.map(declaration));
+  return pipe([HEADER, PRELUDE, ...declarations, pass.frag], Arr.join("\n"));
+};
+
+export const link: Fn<Readonly<{ gl: Gl; pass: Pass }>, WebGLProgram> = ({ gl, pass }) =>
+  createProgram(gl, [VERTEX, sourceOf(pass)], {
     attribLocations: { corner: CORNER },
     errorCallback: fail,
   });
