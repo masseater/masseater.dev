@@ -4,11 +4,6 @@
       "type": "stdio",
       "command": "vp",
       "args": ["exec", "fallow-mcp"]
-    },
-    "sts2": {
-      "type": "stdio",
-      "command": "node",
-      "args": ["tools/sts2-mcp/bin/sts2-mcp.ts"]
     }
   }
 }
