@@ -186,6 +186,30 @@ test("oxlint-typed-rules は verify 用の metadata:read だけを自リポジ�
   );
 });
 
+/** @hime5 repositories.credential-grants.test.sts2-id */
+const STS2_ID = "1504132690";
+
+/** @hime5 repositories.credential-grants.test.pod-rattle-id */
+const POD_RATTLE_ID = "1504132930";
+
+test.each([
+  [STS2_ID, "sts2"],
+  [POD_RATTLE_ID, "pod-rattle"],
+])(
+  "%s（%s）は verify 用の metadata:read だけを自リポジトリ限定で受け取り、Cloudflare や共有キーを持たない",
+  (id, name) => {
+    const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
+
+    expect(Rec.get(grants.github, id)).toStrictEqual(
+      Option.some({ permissions: { metadata: "read" }, repositories: [name] }),
+    );
+    expect(Rec.has(grants.repositories, id)).toBe(false);
+    expect(Rec.has(grants.shared, id)).toBe(false);
+    expect(Arr.contains(grants.npm, id)).toBe(false);
+    expect(Arr.contains(grants.atproto, id)).toBe(false);
+  },
+);
+
 /** @hime5 repositories.credential-grants.test.msa-id */
 const MSA_ID = 1_420_519_505;
 
