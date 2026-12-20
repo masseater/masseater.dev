@@ -146,6 +146,31 @@ test("oxlint の 2 ライブラリ・sts2・pod-rattle の verify.yml と cache.
   expect(granted).toStrictEqual([true, true, true, true, true, true, true, true]);
 });
 
+test("vpa とリンター 6 つの verify.yml と cache.yml は実テーブルで許可される", () => {
+  const repositories = [
+    { repository: "vpa", id: "1504098898" },
+    { repository: "y8", id: "1504099940" },
+    { repository: "fu4", id: "1504099976" },
+    { repository: "wism", id: "1504100008" },
+    { repository: "h56m", id: "1504100048" },
+    { repository: "hime5", id: "1504100087" },
+    { repository: "fumx", id: "1504100122" },
+  ];
+  const jobs = pipe(
+    repositories,
+    Arr.flatMap(({ repository, id }) =>
+      pipe(
+        ["verify.yml", "cache.yml"],
+        Arr.map((workflow) => ({ ...jobIn({ repository, workflow }), repository_id: id })),
+      ),
+    ),
+  );
+
+  const granted = pipe(jobs, Arr.map(isGranted(BROKER_GRANTS)));
+
+  expect(granted).toStrictEqual(Arr.makeBy(jobs.length, () => true));
+});
+
 test("アーカイブ済みの msa・geigeki-kaiiki・lint-kit は verify.yml で許可されない", () => {
   const archived = [
     { ...jobIn({ repository: "msa", workflow: "verify.yml" }), repository_id: "1420519505" },
