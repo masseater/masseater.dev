@@ -1,4 +1,3 @@
-// dispatch: 24
 const HALF_LENGTH = 12.0;
 const HALF_WIDTH = 7.0;
 

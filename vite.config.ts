@@ -46,10 +46,6 @@ const repository = await repositoryConfig({
       { files: ["**/*.{frag,glsl,wgsl}"], field: "text" },
       { files: ["**/*.{frag,glsl,wgsl}"], text: "text: 888888" },
       { files: ["**/*.{frag,glsl,wgsl}"], field: "glyphs" },
-      { files: ["**/*.wgsl"], text: "dispatch: 24" },
-      { files: ["**/*.wgsl"], text: "dispatch: 60" },
-      { files: ["**/*.wgsl"], text: "dispatch: 512" },
-      { files: ["**/*.wgsl"], text: "dispatch: 2048" },
       {
         files: ["apps/*/drizzle/**/*.sql", "{apps,libs}/*/migrations/**/*.sql"],
         text: "> statement-breakpoint",
