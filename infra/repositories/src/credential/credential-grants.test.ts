@@ -150,6 +150,42 @@ test("skills は verify 用の metadata:read だけを自リポジトリ限定�
   expect(pipe(Rec.values(grants.secrets), Arr.flatten, Arr.contains(SKILLS_ID))).toBe(false);
 });
 
+/** @hime5 repositories.credential-grants.test.oxlint-plugin-decision-id */
+const OXLINT_PLUGIN_DECISION_ID = "1503940227";
+
+/** @hime5 repositories.credential-grants.test.oxlint-typed-rules-id */
+const OXLINT_TYPED_RULES_ID = "1503930287";
+
+test("oxlint-plugin-decision はライブ試験用の decision プロファイルだけを受け取り、GitHub や共有キーを持たない", () => {
+  const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
+
+  expect(Rec.get(grants.repositories, OXLINT_PLUGIN_DECISION_ID)).toStrictEqual(
+    Option.some("decision"),
+  );
+  expect(Rec.has(grants.github, OXLINT_PLUGIN_DECISION_ID)).toBe(false);
+  expect(Rec.has(grants.shared, OXLINT_PLUGIN_DECISION_ID)).toBe(false);
+  expect(Arr.contains(grants.npm, OXLINT_PLUGIN_DECISION_ID)).toBe(false);
+  expect(Arr.contains(grants.atproto, OXLINT_PLUGIN_DECISION_ID)).toBe(false);
+  expect(
+    pipe(Rec.values(grants.secrets), Arr.flatten, Arr.contains(OXLINT_PLUGIN_DECISION_ID)),
+  ).toBe(false);
+});
+
+test("oxlint-typed-rules は verify 用の metadata:read だけを自リポジトリ限定で受け取り、Cloudflare や共有キーを持たない", () => {
+  const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
+
+  expect(Rec.get(grants.github, OXLINT_TYPED_RULES_ID)).toStrictEqual(
+    Option.some({ permissions: { metadata: "read" }, repositories: ["oxlint-typed-rules"] }),
+  );
+  expect(Rec.has(grants.repositories, OXLINT_TYPED_RULES_ID)).toBe(false);
+  expect(Rec.has(grants.shared, OXLINT_TYPED_RULES_ID)).toBe(false);
+  expect(Arr.contains(grants.npm, OXLINT_TYPED_RULES_ID)).toBe(false);
+  expect(Arr.contains(grants.atproto, OXLINT_TYPED_RULES_ID)).toBe(false);
+  expect(pipe(Rec.values(grants.secrets), Arr.flatten, Arr.contains(OXLINT_TYPED_RULES_ID))).toBe(
+    false,
+  );
+});
+
 /** @hime5 repositories.credential-grants.test.msa-id */
 const MSA_ID = 1_420_519_505;
 
