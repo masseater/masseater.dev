@@ -3,8 +3,8 @@ import {
   labelOf,
   leafDirectiveAs,
   mapTree,
-} from "@masseater.dev/entry-markdown/remark-tree";
-import type { Transform } from "@masseater.dev/entry-markdown/remark-tree";
+} from "@r_masseater/entry-markdown/remark-tree";
+import type { Transform } from "@r_masseater/entry-markdown/remark-tree";
 import { Option, pipe } from "effect";
 import type { Root } from "mdast";
 import type { LeafDirective } from "mdast-util-directive";

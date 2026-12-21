@@ -87,7 +87,7 @@ export const drawChildren =
  * @hime5 entry-markdown.jsx-runtime.fragment
  * @stability experimental
  */
-export const Fragment: unique symbol = Symbol.for("@masseater.dev/entry-markdown/Fragment");
+export const Fragment: unique symbol = Symbol.for("@r_masseater/entry-markdown/Fragment");
 
 const element =
   (type: Type, props: ElementProps): Drawn =>

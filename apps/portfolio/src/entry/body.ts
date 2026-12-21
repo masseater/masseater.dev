@@ -1,5 +1,5 @@
-import { bodyStore } from "@masseater.dev/entry-markdown/body-store";
-import type { MarkdownModule } from "@masseater.dev/entry-markdown/effect-ui";
+import { bodyStore } from "@r_masseater/entry-markdown/body-store";
+import type { MarkdownModule } from "@r_masseater/entry-markdown/effect-ui";
 import type { Effect, Option } from "effect";
 
 import { contentPath } from "./content.ts";

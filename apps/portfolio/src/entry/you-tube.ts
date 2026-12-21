@@ -1,4 +1,4 @@
-import type { Component } from "@masseater.dev/entry-markdown/effect-ui";
+import type { Component } from "@r_masseater/entry-markdown/effect-ui";
 import type { ImagePriority } from "@r_masseater/plover/ui";
 
 import { YouTubeLink } from "#/ui/index.ts";
