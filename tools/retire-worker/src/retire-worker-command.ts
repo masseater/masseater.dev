@@ -2,8 +2,12 @@ import { CredentialsFromEnv } from "@distilled.cloud/cloudflare/Credentials";
 import { deleteDatabase, listDatabases } from "@distilled.cloud/cloudflare/d1";
 import { deleteBucket, deleteObjects, listObjects } from "@distilled.cloud/cloudflare/r2";
 import { deleteDomain, deleteScript, listDomains } from "@distilled.cloud/cloudflare/workers";
+import {
+  deleteAccessApplicationForAccount,
+  listAccessApplicationsForAccount,
+} from "@distilled.cloud/cloudflare/zero-trust";
 import { runMain } from "@r_masseater/node-repo/node-main";
-import { Array as Arr, Config, Console, Effect, Layer, Option, pipe } from "effect";
+import { Array as Arr, Config, Console, Effect, Layer, Option, Stream, pipe } from "effect";
 import { FetchHttpClient } from "effect/http";
 
 /** @hime5 retire-worker.retire-worker-command.page-size */
@@ -50,6 +54,27 @@ const retireDatabase = Effect.fn(function* retireDatabase(accountId: string, nam
   );
 });
 
+/** @hime5 retire-worker.retire-worker-command.retire-access-app */
+const retireAccessApp = Effect.fn(function* retireAccessApp(accountId: string, domain: string) {
+  const apps = yield* listAccessApplicationsForAccount
+    .items({ accountId, domain })
+    .pipe(Stream.runCollect);
+  const matches = pipe(
+    apps,
+    Arr.filter((app) => "domain" in app && app.domain === domain),
+    Arr.map(({ id }) => Option.fromNullishOr(id)),
+    Arr.getSomes,
+  );
+  yield* Effect.forEach(
+    matches,
+    (appId) =>
+      deleteAccessApplicationForAccount({ accountId, appId }).pipe(
+        Effect.andThen(Console.log(`deleted access application ${domain}`)),
+      ),
+    { concurrency: 1, discard: true },
+  );
+});
+
 /** @hime5 retire-worker.retire-worker-command.retire-script */
 const retireScript = Effect.fn(function* retireScript(accountId: string, worker: string) {
   const keepScript = yield* Config.Boolean("KEEP_SCRIPT").pipe(Config.withDefault(false));
@@ -74,6 +99,7 @@ const retireWorker = Effect.gen(function* retireWorker() {
   const worker = yield* Config.option(Config.String("WORKER"));
   const bucket = yield* Config.option(Config.String("BUCKET"));
   const database = yield* Config.option(Config.String("DATABASE"));
+  const accessDomain = yield* Config.option(Config.String("ACCESS_DOMAIN"));
   yield* worker.pipe(
     Option.map((name) => retireScript(accountId, name)),
     Option.getOrElse(() => Effect.void),
@@ -84,6 +110,10 @@ const retireWorker = Effect.gen(function* retireWorker() {
   );
   yield* database.pipe(
     Option.map((name) => retireDatabase(accountId, name)),
+    Option.getOrElse(() => Effect.void),
+  );
+  yield* accessDomain.pipe(
+    Option.map((domain) => retireAccessApp(accountId, domain)),
     Option.getOrElse(() => Effect.void),
   );
 });
