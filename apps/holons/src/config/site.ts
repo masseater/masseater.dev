@@ -4,9 +4,6 @@ export const SITE_DIR = "holons";
 /** @hime5 holons.site.base-path */
 export const BASE_PATH = `/${SITE_DIR}`;
 
-/** @hime5 holons.site.page-url */
-export const PAGE_URL = `https://masseater.dev${BASE_PATH}/`;
-
 /** @hime5 holons.site.assets-dir */
 export const ASSETS_DIR = "public";
 

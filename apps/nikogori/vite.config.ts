@@ -1,4 +1,4 @@
-import { ownerSiteRun, servesPage } from "@r_masseater/cloudflare-site/run-tasks";
+import { alchemyTasks } from "@r_masseater/cloudflare-site/run-tasks";
 import { ogImageTags } from "@r_masseater/og-card/head";
 import { siteOgImage } from "@r_masseater/og-card/vite";
 import { browserTest } from "@r_masseater/react-ui/browser-test/vite";
@@ -24,7 +24,7 @@ const browser = browserTest({ width: 1000, height: 720 });
 export default defineConfig({
   ...browser,
   test: { ...browser.test, dir: import.meta.dirname, include: ["src/**/*.test.ts"] },
-  run: ownerSiteRun([servesPage({ url: `${SITE_URL}/`, marker: NAME })]),
+  run: { tasks: { ...alchemyTasks } },
   root: "pages",
   publicDir: "../public",
   build: {
