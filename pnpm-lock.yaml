@@ -906,18 +906,15 @@ importers:
       '@masseater.dev/cloudflare-account':
         specifier: workspace:*
         version: link:../../infra/cloudflare-account
-      '@masseater.dev/entry-markdown':
-        specifier: workspace:*
-        version: link:../../libs/entry-markdown
-      '@masseater.dev/sloppedia':
-        specifier: workspace:*
-        version: link:../../libs/sloppedia
       '@masseater.dev/tactics-base':
         specifier: workspace:*
         version: link:../../libs/tactics-base
       '@r_masseater/cloudflare-site':
         specifier: 'catalog:'
         version: 0.1.2(5240cf64c7b5e6bd0789d26fa68e750f)
+      '@r_masseater/entry-markdown':
+        specifier: workspace:*
+        version: link:../../libs/entry-markdown
       '@r_masseater/node-repo':
         specifier: 'catalog:'
         version: 0.17.2(c832c7cd2cf55ed261fa05ce5e38b402)
@@ -930,6 +927,9 @@ importers:
       '@r_masseater/quinvaro':
         specifier: 'catalog:'
         version: 0.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(minimatch@11.0.17)
+      '@r_masseater/sloppedia':
+        specifier: workspace:*
+        version: link:../../libs/sloppedia
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.18.0(0edc237923b13f7ecebb0d80c8ac4667)
@@ -1196,15 +1196,15 @@ importers:
 
   apps/sloppedia:
     dependencies:
-      '@masseater.dev/entry-markdown':
+      '@r_masseater/entry-markdown':
         specifier: workspace:*
         version: link:../../libs/entry-markdown
-      '@masseater.dev/sloppedia':
-        specifier: workspace:*
-        version: link:../../libs/sloppedia
       '@r_masseater/plover':
         specifier: 'catalog:'
         version: 0.1.0(3a5bb6e80a7859fd2f4405081bd93558)
+      '@r_masseater/sloppedia':
+        specifier: workspace:*
+        version: link:../../libs/sloppedia
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.18.0(0edc237923b13f7ecebb0d80c8ac4667)
@@ -1835,21 +1835,70 @@ importers:
 
   libs/entry-markdown:
     dependencies:
+      '@types/hast':
+        specifier: 'catalog:'
+        version: 3.0.5
+      '@types/mdast':
+        specifier: 'catalog:'
+        version: 4.0.4
+      mdast-util-directive:
+        specifier: 'catalog:'
+        version: 3.2.1(supports-color@10.2.2)
+      mdast-util-mdx-jsx:
+        specifier: 'catalog:'
+        version: 3.2.2(supports-color@10.2.2)
+      unified:
+        specifier: 'catalog:'
+        version: 11.0.5
+      vfile:
+        specifier: 'catalog:'
+        version: 6.0.3
+    devDependencies:
+      '@distilled.cloud/cloudflare':
+        specifier: catalog:stack
+        version: 1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
+      '@effect/vitest':
+        specifier: 'catalog:'
+        version: 4.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(vitest@5.1.2)
+      '@mdx-js/mdx':
+        specifier: 'catalog:'
+        version: 3.1.1(supports-color@10.2.2)
       '@mdx-js/rollup':
         specifier: 'catalog:'
         version: 3.1.1(rollup@4.64.5)(supports-color@10.2.2)
+      '@paper-design/shaders':
+        specifier: 'catalog:'
+        version: 0.0.84
       '@r_masseater/plover':
         specifier: 'catalog:'
         version: 0.1.0(97fe9a5fbaf956f2c41465e64586b1b9)
+      '@r_masseater/workers-otel':
+        specifier: 'catalog:'
+        version: 0.18.0(0edc237923b13f7ecebb0d80c8ac4667)
       '@shikijs/rehype':
         specifier: 'catalog:'
         version: 4.6.1
       '@stefanprobst/rehype-extract-toc':
         specifier: 'catalog:'
         version: 3.0.0
+      '@types/mdx':
+        specifier: 'catalog:'
+        version: 2.0.14
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.4
       effect:
         specifier: catalog:stack
         version: 4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)
+      lucide:
+        specifier: 'catalog:'
+        version: 1.94.0
+      publint:
+        specifier: 'catalog:'
+        version: 0.3.25
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
       rehype-slug:
         specifier: 'catalog:'
         version: 6.0.0
@@ -1865,55 +1914,15 @@ importers:
       simple-git:
         specifier: 'catalog:'
         version: 4.3.0(supports-color@10.2.2)
-      yaml:
-        specifier: 'catalog:'
-        version: 2.9.1
-    devDependencies:
-      '@mdx-js/mdx':
-        specifier: 'catalog:'
-        version: 3.1.1(supports-color@10.2.2)
-      '@paper-design/shaders':
-        specifier: 'catalog:'
-        version: 0.0.84
-      '@r_masseater/workers-otel':
-        specifier: 'catalog:'
-        version: 0.18.0(0edc237923b13f7ecebb0d80c8ac4667)
-      '@types/hast':
-        specifier: 'catalog:'
-        version: 3.0.5
-      '@types/mdast':
-        specifier: 'catalog:'
-        version: 4.0.4
-      '@types/mdx':
-        specifier: 'catalog:'
-        version: 2.0.14
-      '@types/react':
-        specifier: 'catalog:'
-        version: 19.3.4
-      lucide:
-        specifier: 'catalog:'
-        version: 1.94.0
-      mdast-util-directive:
-        specifier: 'catalog:'
-        version: 3.2.1(supports-color@10.2.2)
-      mdast-util-mdx-jsx:
-        specifier: 'catalog:'
-        version: 3.2.2(supports-color@10.2.2)
-      react:
-        specifier: 'catalog:'
-        version: 19.3.1
       typescript:
         specifier: catalog:stack
         version: 7.1.0-beta
-      unified:
-        specifier: 'catalog:'
-        version: 11.0.5
-      vfile:
-        specifier: 'catalog:'
-        version: 6.0.3
       vite-plus:
         specifier: catalog:stack
         version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
+      yaml:
+        specifier: 'catalog:'
+        version: 2.9.1
 
   libs/exposure-protocol:
     dependencies:
@@ -2036,14 +2045,19 @@ importers:
         version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
 
   libs/sloppedia:
-    dependencies:
-      '@r_masseater/plover':
-        specifier: 'catalog:'
-        version: 0.1.0(97fe9a5fbaf956f2c41465e64586b1b9)
     devDependencies:
+      '@distilled.cloud/cloudflare':
+        specifier: catalog:stack
+        version: 1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
+      '@effect/vitest':
+        specifier: 'catalog:'
+        version: 4.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(vitest@5.1.2)
       '@paper-design/shaders':
         specifier: 'catalog:'
         version: 0.0.84
+      '@r_masseater/plover':
+        specifier: 'catalog:'
+        version: 0.1.0(97fe9a5fbaf956f2c41465e64586b1b9)
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.18.0(0edc237923b13f7ecebb0d80c8ac4667)
@@ -2056,6 +2070,12 @@ importers:
       lucide:
         specifier: 'catalog:'
         version: 1.94.0
+      publint:
+        specifier: 'catalog:'
+        version: 0.3.25
+      typescript:
+        specifier: catalog:stack
+        version: 7.1.0-beta
       vite-plus:
         specifier: catalog:stack
         version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)

@@ -1,7 +1,7 @@
-import { ArticleSchema, articlesOf } from "@masseater.dev/sloppedia";
-import type { Article } from "@masseater.dev/sloppedia";
-import { Frontmatter } from "@masseater.dev/sloppedia/schema";
 import { Access, Query } from "@r_masseater/plover";
+import { ArticleSchema, articlesOf } from "@r_masseater/sloppedia";
+import type { Article } from "@r_masseater/sloppedia";
+import { Frontmatter } from "@r_masseater/sloppedia/schema";
 import { Array as Arr, Effect, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
 
 const frontmatters = (): Record<string, unknown> =>

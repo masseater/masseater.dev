@@ -1,6 +1,6 @@
-import { Frontmatter as ArticleFrontmatter } from "@masseater.dev/sloppedia/schema";
 import { verbatim } from "@r_masseater/plover";
 import type { LocalizedText } from "@r_masseater/plover";
+import { Frontmatter as ArticleFrontmatter } from "@r_masseater/sloppedia/schema";
 import { Effect, Schema } from "effect";
 
 import { sectionPath } from "#/config/index.ts";

@@ -175,6 +175,8 @@ permissions:
     skills: true
   "@r_masseater/agent-effect-plugins":
     skills: true
+  "@r_masseater/entry-markdown":
+    skills: true
   "@r_masseater/fu4":
     skills: true
   "@r_masseater/fumx":
@@ -196,6 +198,8 @@ permissions:
   "@r_masseater/quinvaro":
     skills: true
   "@r_masseater/react-ui":
+    skills: true
+  "@r_masseater/sloppedia":
     skills: true
   "@r_masseater/textlint-rule-preset-ja":
     skills: true

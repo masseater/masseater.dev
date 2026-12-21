@@ -1,5 +1,5 @@
-import { mapTree } from "@masseater.dev/entry-markdown/remark-tree";
-import type { Transform } from "@masseater.dev/entry-markdown/remark-tree";
+import { mapTree } from "@r_masseater/entry-markdown/remark-tree";
+import type { Transform } from "@r_masseater/entry-markdown/remark-tree";
 import type { Predicate } from "effect";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import type { PhrasingContent, Root, RootContent, Text } from "mdast";
