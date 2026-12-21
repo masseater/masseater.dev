@@ -13,5 +13,14 @@ export default mergeConfig(
     card: { name: site.name, description: messages.text("tagline"), face: "serif" },
     plugins: [effectUiMarkdownPlugin([remarkWikiLink])],
   }),
-  defineConfig({ plugins: [lapse()] }),
+  defineConfig({
+    msch: {
+      devDependencies: {
+        "The optional peers of @r_masseater/plover are installed here so that the Vite build and the tests resolve the same plover instance":
+          { use: ["instrumentation"] },
+        "plover tests run each built Worker in Miniflare": { dependencies: ["miniflare"] },
+      },
+    },
+    plugins: [lapse()],
+  }),
 );

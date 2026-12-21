@@ -34,7 +34,6 @@ const packageDocs = Effect.fn(function* packageDocs(root: string) {
   yield* ran(root, "intent-book", [
     path.join(root, "node_modules", "@r_masseater", "*"),
     path.join(workspace, "node_modules", "@r_masseater", "*"),
-    path.join(workspace, "libs", "plover"),
     "--out",
     DOCS_OUT,
     "--no-landing",
