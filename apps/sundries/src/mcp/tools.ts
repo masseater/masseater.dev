@@ -6,8 +6,6 @@ import type { BrokerBindings } from "#/broker-credentials/index.ts";
 import { SERVER_NAME } from "#/config/index.ts";
 import { registerDecideTools } from "#/decide-choices/index.ts";
 import type { DecideBindings } from "#/decide-choices/index.ts";
-import { registerSashiTools } from "#/edit-sashi/index.ts";
-import type { SashiBindings } from "#/edit-sashi/index.ts";
 import { registerSloppediaTools } from "#/edit-sloppedia/index.ts";
 import type { SloppediaBindings } from "#/edit-sloppedia/index.ts";
 import { registerAnalyticsTools } from "#/query-analytics/index.ts";
@@ -24,7 +22,6 @@ export const serverOf = (): McpServer => new McpServer(SERVER_INFO);
 export type ToolBindings = AnalyticsBindings &
   BrokerBindings &
   DecideBindings &
-  SashiBindings &
   SlideBindings &
   SloppediaBindings;
 
@@ -32,7 +29,6 @@ export const registerTools = (env: ToolBindings): McpServer =>
   pipe(
     serverOf(),
     registerSloppediaTools(env),
-    registerSashiTools(env),
     registerAnalyticsTools(env),
     registerSlideTools(env),
     registerBrokerTools(env),
