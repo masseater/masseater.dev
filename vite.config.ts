@@ -40,13 +40,6 @@ const repository = await repositoryConfig({
   },
   comments: {
     allow: [
-      { files: ["**/*.{frag,glsl,wgsl}"], field: "note" },
-      { files: ["**/*.{frag,glsl,wgsl}"], field: "pass" },
-      { files: ["**/*.{frag,glsl,wgsl}"], text: "pass:" },
-      { files: ["**/*.{frag,glsl,wgsl}"], field: "text" },
-      { files: ["**/*.{frag,glsl,wgsl}"], text: "text: 888888" },
-      { files: ["**/*.{frag,glsl,wgsl}"], field: "glyphs" },
-      { files: ["**/*.{frag,glsl,wgsl}"], field: "uses" },
       {
         files: ["apps/*/drizzle/**/*.sql", "{apps,libs}/*/migrations/**/*.sql"],
         text: "> statement-breakpoint",
@@ -55,7 +48,6 @@ const repository = await repositoryConfig({
   },
   textlint: {
     properNouns: [
-      "個人情報保護法",
       "中小企業基盤整備機構",
       "小規模企業共済",
       "中小企業倒産防止共済",
@@ -68,7 +60,6 @@ const repository = await repositoryConfig({
       "ぶいあーる!",
       "超かぐや姫!",
       "超かぐや姫！",
-      "Beat This!",
     ],
   },
   run: {
