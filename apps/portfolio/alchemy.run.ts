@@ -7,8 +7,7 @@ import { Effect, Option } from "effect";
 import type { ConfigError } from "effect/Config";
 
 import { APP_NAME, requireAppPrefix } from "./src/app-name.ts";
-import { DOMAIN } from "./src/config/index.ts";
-import { PRODUCTION_STAGE, web } from "./src/web-stack.ts";
+import { DOMAIN, PRODUCTION_STAGE, web } from "./src/web-stack.ts";
 
 /** @hime5 portfolio.alchemy.run.owned-zone */
 const OWNED_ZONE = Option.some(DOMAIN);
