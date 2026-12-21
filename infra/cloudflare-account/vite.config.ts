@@ -4,6 +4,14 @@ import { defineConfig } from "vite-plus";
 export default defineConfig({
   run: {
     tasks: {
+      "alchemy-state-ls": {
+        command: 'alchemy state ls --no-input --recursive "$STATE_PATH"',
+        cache: false,
+      },
+      "alchemy-state-rm": {
+        command: `alchemy state rm --no-input --recursive "\${STATE_PATH:?STATE_PATH is required}"`,
+        cache: false,
+      },
       "deploy:bootstrap": {
         command: "alchemy deploy --stage prod --yes",
         cache: false,
