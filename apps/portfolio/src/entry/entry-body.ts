@@ -1,5 +1,5 @@
-import { markdownViews } from "@masseater.dev/entry-markdown/effect-ui";
-import type { MarkdownModule } from "@masseater.dev/entry-markdown/effect-ui";
+import { markdownViews } from "@r_masseater/entry-markdown/effect-ui";
+import type { MarkdownModule } from "@r_masseater/entry-markdown/effect-ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 

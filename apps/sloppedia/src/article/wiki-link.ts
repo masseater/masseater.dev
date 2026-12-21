@@ -1,5 +1,5 @@
-import type { Child, Component } from "@masseater.dev/entry-markdown/effect-ui";
-import { drawChildren } from "@masseater.dev/entry-markdown/effect-ui";
+import type { Child, Component } from "@r_masseater/entry-markdown/effect-ui";
+import { drawChildren } from "@r_masseater/entry-markdown/effect-ui";
 import { Link, Text, Tone } from "@r_masseater/plover/ui";
 import { Option, pipe } from "effect";
 

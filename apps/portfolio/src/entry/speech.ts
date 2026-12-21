@@ -1,5 +1,5 @@
-import { drawChildren } from "@masseater.dev/entry-markdown/effect-ui";
-import type { Child, Component } from "@masseater.dev/entry-markdown/effect-ui";
+import { drawChildren } from "@r_masseater/entry-markdown/effect-ui";
+import type { Child, Component } from "@r_masseater/entry-markdown/effect-ui";
 import { verbatim } from "@r_masseater/plover";
 import { Cluster, Image, Stack, Surface, Text, Tone } from "@r_masseater/plover/ui";
 import type { ImagePriority, RegisteredTone } from "@r_masseater/plover/ui";

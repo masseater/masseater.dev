@@ -1,6 +1,6 @@
-import { ArticleView, CategoriesView, MainView, headingsOf } from "@masseater.dev/sloppedia";
-import type { Article } from "@masseater.dev/sloppedia";
 import { settled, settledList } from "@r_masseater/plover";
+import { ArticleView, CategoriesView, MainView, headingsOf } from "@r_masseater/sloppedia";
+import type { Article } from "@r_masseater/sloppedia";
 import { Array as Arr, Layer, Option, Schema, pipe } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import type { View } from "effect/ui";

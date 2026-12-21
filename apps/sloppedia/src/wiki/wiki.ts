@@ -1,4 +1,4 @@
-import { defineSloppedia, githubSource } from "@masseater.dev/sloppedia";
+import { defineSloppedia, githubSource } from "@r_masseater/sloppedia";
 
 import { BASE_PATH, site } from "#/config/index.ts";
 import { messages } from "#/messages.ts";

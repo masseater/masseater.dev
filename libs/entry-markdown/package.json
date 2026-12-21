@@ -1,9 +1,31 @@
 {
-  "name": "@masseater.dev/entry-markdown",
-  "version": "0.0.0",
-  "private": true,
+  "name": "@r_masseater/entry-markdown",
+  "version": "0.1.0",
   "description": "Markdown articles of masseater.dev sites: the Vite plugin that compiles them to MDX modules with frontmatter dates, table of contents and footnote previews, and the Effect UI components those modules render with, built from the plover design system.",
+  "keywords": [
+    "markdown",
+    "mdx",
+    "plover",
+    "tanstack-intent",
+    "vite-plus"
+  ],
+  "homepage": "https://github.com/masseater/masseater.dev/tree/main/libs/entry-markdown#readme",
+  "bugs": {
+    "url": "https://github.com/masseater/masseater.dev/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/masseater/masseater.dev.git",
+    "directory": "libs/entry-markdown"
+  },
+  "files": [
+    "LICENSE",
+    "dist",
+    "skills"
+  ],
   "type": "module",
+  "sideEffects": false,
   "imports": {
     "#/*": "./src/*"
   },
@@ -15,18 +37,25 @@
     "./body-store": "./src/body-store.ts",
     "./git-date": "./src/git-date.ts"
   },
+  "publishConfig": {
+    "exports": {
+      "./vite": "./dist/vite.mjs",
+      "./effect-ui": "./dist/effect-ui.mjs",
+      "./effect-ui/jsx-runtime": "./dist/effect-ui/jsx-runtime.mjs",
+      "./remark-tree": "./dist/remark-tree.mjs",
+      "./body-store": "./dist/body-store.mjs",
+      "./git-date": "./dist/git-date.mjs"
+    },
+    "access": "public",
+    "provenance": true
+  },
   "dependencies": {
-    "@mdx-js/rollup": "catalog:",
-    "@r_masseater/plover": "catalog:",
-    "@shikijs/rehype": "catalog:",
-    "@stefanprobst/rehype-extract-toc": "catalog:",
-    "effect": "catalog:stack",
-    "rehype-slug": "catalog:",
-    "remark-frontmatter": "catalog:",
-    "remark-gfm": "catalog:",
-    "remark-mdx-frontmatter": "catalog:",
-    "simple-git": "catalog:",
-    "yaml": "catalog:"
+    "@types/hast": "catalog:",
+    "@types/mdast": "catalog:",
+    "mdast-util-directive": "catalog:",
+    "mdast-util-mdx-jsx": "catalog:",
+    "unified": "catalog:",
+    "vfile": "catalog:"
   },
   "devDependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
@@ -34,10 +63,13 @@
     "@better-auth/passkey": "catalog:",
     "@capsizecss/core": "catalog:",
     "@capsizecss/metrics": "catalog:",
+    "@distilled.cloud/cloudflare": "catalog:stack",
     "@effect/opentelemetry": "catalog:",
     "@effect/platform-node-shared": "catalog:",
+    "@effect/vitest": "catalog:",
     "@jridgewell/trace-mapping": "catalog:",
     "@mdx-js/mdx": "catalog:",
+    "@mdx-js/rollup": "catalog:",
     "@opentelemetry/api": "catalog:",
     "@opentelemetry/browser-instrumentation": "catalog:",
     "@opentelemetry/browser-sdk": "catalog:",
@@ -48,38 +80,88 @@
     "@opentelemetry/sdk-trace": "catalog:",
     "@paper-design/shaders": "catalog:",
     "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/plover": "catalog:",
     "@r_masseater/quinvaro": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "@resvg/resvg-js": "catalog:",
     "@rolldown/pluginutils": "catalog:",
     "@sentry/browser": "catalog:",
-    "@types/hast": "catalog:",
-    "@types/mdast": "catalog:",
+    "@shikijs/rehype": "catalog:",
+    "@stefanprobst/rehype-extract-toc": "catalog:",
     "@types/mdx": "catalog:",
     "@types/react": "catalog:",
     "alchemy": "catalog:stack",
     "axe-core": "catalog:",
     "better-auth": "catalog:stack",
+    "effect": "catalog:stack",
     "fontaine": "catalog:",
     "happy-dom": "catalog:",
     "jose": "catalog:",
     "lightningcss": "catalog:",
     "lucide": "catalog:",
-    "mdast-util-directive": "catalog:",
-    "mdast-util-mdx-jsx": "catalog:",
     "miniflare": "catalog:",
     "oxfmt": "catalog:",
     "parse5": "catalog:",
     "playwright-core": "catalog:",
+    "publint": "catalog:",
     "react": "catalog:",
+    "rehype-slug": "catalog:",
+    "remark-frontmatter": "catalog:",
+    "remark-gfm": "catalog:",
+    "remark-mdx-frontmatter": "catalog:",
+    "simple-git": "catalog:",
     "typescript": "catalog:stack",
-    "unified": "catalog:",
-    "vfile": "catalog:",
     "vite": "catalog:",
-    "vite-plus": "catalog:stack"
+    "vite-plus": "catalog:stack",
+    "yaml": "catalog:"
   },
   "peerDependencies": {
-    "effect": "^4.0.0",
-    "react": "^19.0.0"
+    "@distilled.cloud/cloudflare": ">=1.0.0-rc.23 <1.0.0-rc.24",
+    "@mdx-js/rollup": "^3.1.1",
+    "@paper-design/shaders": "^0.0.84",
+    "@r_masseater/plover": "0.1.0",
+    "@shikijs/rehype": "^4.6.1",
+    "@stefanprobst/rehype-extract-toc": "^3.0.0",
+    "effect": "^4.2.1",
+    "lucide": "^1.94.0",
+    "react": "^19.0.0",
+    "rehype-slug": "^6.0.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-mdx-frontmatter": "^6.0.0",
+    "simple-git": "^4.3.0",
+    "yaml": "^2.9.1"
+  },
+  "peerDependenciesMeta": {
+    "@mdx-js/rollup": {
+      "optional": true
+    },
+    "@shikijs/rehype": {
+      "optional": true
+    },
+    "@stefanprobst/rehype-extract-toc": {
+      "optional": true
+    },
+    "rehype-slug": {
+      "optional": true
+    },
+    "remark-frontmatter": {
+      "optional": true
+    },
+    "remark-gfm": {
+      "optional": true
+    },
+    "remark-mdx-frontmatter": {
+      "optional": true
+    },
+    "simple-git": {
+      "optional": true
+    },
+    "yaml": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=26.13.1"
   }
 }

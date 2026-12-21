@@ -1,5 +1,5 @@
-import { entryDates } from "@masseater.dev/entry-markdown/git-date";
-import type { Dates } from "@masseater.dev/entry-markdown/git-date";
+import { entryDates } from "@r_masseater/entry-markdown/git-date";
+import type { Dates } from "@r_masseater/entry-markdown/git-date";
 import { runMain } from "@r_masseater/node-repo/node-main";
 import { withoutLeadingNewline } from "@r_masseater/quinvaro";
 import type { PlatformError } from "effect";

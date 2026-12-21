@@ -1015,18 +1015,15 @@ importers:
       '@masseater.dev/cloudflare-account':
         specifier: workspace:*
         version: link:../../infra/cloudflare-account
-      '@masseater.dev/entry-markdown':
-        specifier: workspace:*
-        version: link:../../libs/entry-markdown
-      '@masseater.dev/sloppedia':
-        specifier: workspace:*
-        version: link:../../libs/sloppedia
       '@masseater.dev/tactics-base':
         specifier: workspace:*
         version: link:../../libs/tactics-base
       '@r_masseater/cloudflare-site':
         specifier: 'catalog:'
         version: 0.1.2(4706865b22b132fc3a1e0958a4c8e185)
+      '@r_masseater/entry-markdown':
+        specifier: workspace:*
+        version: link:../../libs/entry-markdown
       '@r_masseater/node-repo':
         specifier: 'catalog:'
         version: 0.17.2(c832c7cd2cf55ed261fa05ce5e38b402)
@@ -1039,6 +1036,9 @@ importers:
       '@r_masseater/quinvaro':
         specifier: 'catalog:'
         version: 0.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(minimatch@11.0.17)
+      '@r_masseater/sloppedia':
+        specifier: workspace:*
+        version: link:../../libs/sloppedia
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.18.0(0edc237923b13f7ecebb0d80c8ac4667)
@@ -1416,15 +1416,15 @@ importers:
 
   apps/sloppedia:
     dependencies:
-      '@masseater.dev/entry-markdown':
+      '@r_masseater/entry-markdown':
         specifier: workspace:*
         version: link:../../libs/entry-markdown
-      '@masseater.dev/sloppedia':
-        specifier: workspace:*
-        version: link:../../libs/sloppedia
       '@r_masseater/plover':
         specifier: 'catalog:'
         version: 0.1.0(65ffa92dafd704ee1b46c04949b57305)
+      '@r_masseater/sloppedia':
+        specifier: workspace:*
+        version: link:../../libs/sloppedia
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.18.0(0edc237923b13f7ecebb0d80c8ac4667)
@@ -2166,39 +2166,24 @@ importers:
 
   libs/entry-markdown:
     dependencies:
-      '@mdx-js/rollup':
+      '@types/hast':
         specifier: 'catalog:'
-        version: 3.1.1(rollup@4.64.5)(supports-color@10.2.2)
-      '@r_masseater/plover':
+        version: 3.0.5
+      '@types/mdast':
         specifier: 'catalog:'
-        version: 0.1.0(65ffa92dafd704ee1b46c04949b57305)
-      '@shikijs/rehype':
+        version: 4.0.4
+      mdast-util-directive:
         specifier: 'catalog:'
-        version: 4.6.1
-      '@stefanprobst/rehype-extract-toc':
+        version: 3.2.1(supports-color@10.2.2)
+      mdast-util-mdx-jsx:
         specifier: 'catalog:'
-        version: 3.0.0
-      effect:
-        specifier: catalog:stack
-        version: 4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)
-      rehype-slug:
+        version: 3.2.2(supports-color@10.2.2)
+      unified:
         specifier: 'catalog:'
-        version: 6.0.0
-      remark-frontmatter:
+        version: 11.0.5
+      vfile:
         specifier: 'catalog:'
-        version: 5.0.0(supports-color@10.2.2)
-      remark-gfm:
-        specifier: 'catalog:'
-        version: 4.0.1(supports-color@10.2.2)
-      remark-mdx-frontmatter:
-        specifier: 'catalog:'
-        version: 6.0.0
-      simple-git:
-        specifier: 'catalog:'
-        version: 4.3.0(supports-color@10.2.2)
-      yaml:
-        specifier: 'catalog:'
-        version: 2.9.1
+        version: 6.0.3
     devDependencies:
       '@alchemy.run/cloudflare':
         specifier: catalog:stack
@@ -2215,18 +2200,27 @@ importers:
       '@capsizecss/metrics':
         specifier: 'catalog:'
         version: 4.5.0
+      '@distilled.cloud/cloudflare':
+        specifier: catalog:stack
+        version: 1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
       '@effect/opentelemetry':
         specifier: 'catalog:'
         version: 4.2.1(@opentelemetry/api@1.10.0)(@opentelemetry/resources@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-logs@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-metrics@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-trace@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
       '@effect/platform-node-shared':
         specifier: 'catalog:'
         version: 4.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
+      '@effect/vitest':
+        specifier: 'catalog:'
+        version: 4.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(vitest@5.1.2)
       '@jridgewell/trace-mapping':
         specifier: 'catalog:'
         version: 0.3.31
       '@mdx-js/mdx':
         specifier: 'catalog:'
         version: 3.1.1(supports-color@10.2.2)
+      '@mdx-js/rollup':
+        specifier: 'catalog:'
+        version: 3.1.1(rollup@4.64.5)(supports-color@10.2.2)
       '@opentelemetry/api':
         specifier: 'catalog:'
         version: 1.10.0
@@ -2257,6 +2251,9 @@ importers:
       '@r_masseater/node-repo':
         specifier: 'catalog:'
         version: 0.17.2(c832c7cd2cf55ed261fa05ce5e38b402)
+      '@r_masseater/plover':
+        specifier: 'catalog:'
+        version: 0.1.0(65ffa92dafd704ee1b46c04949b57305)
       '@r_masseater/quinvaro':
         specifier: 'catalog:'
         version: 0.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(minimatch@11.0.17)
@@ -2272,12 +2269,12 @@ importers:
       '@sentry/browser':
         specifier: 'catalog:'
         version: 11.28.0
-      '@types/hast':
+      '@shikijs/rehype':
         specifier: 'catalog:'
-        version: 3.0.5
-      '@types/mdast':
+        version: 4.6.1
+      '@stefanprobst/rehype-extract-toc':
         specifier: 'catalog:'
-        version: 4.0.4
+        version: 3.0.0
       '@types/mdx':
         specifier: 'catalog:'
         version: 2.0.14
@@ -2293,6 +2290,9 @@ importers:
       better-auth:
         specifier: catalog:stack
         version: 1.7.30(@opentelemetry/api@1.10.0)(drizzle-kit@1.0.0-rc.5-ab785fc)(drizzle-orm@1.0.0-rc.5-ab785fc(@cloudflare/workers-types@5.20261216.1)(@effect/sql-d1@4.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)))(@effect/sql-sqlite-node@4.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)))(@opentelemetry/api@1.10.0)(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2)
+      effect:
+        specifier: catalog:stack
+        version: 4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)
       fontaine:
         specifier: 'catalog:'
         version: 1.1.1(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(postcss@8.5.35)(rolldown@1.2.16)(rollup@4.64.5)
@@ -2308,12 +2308,6 @@ importers:
       lucide:
         specifier: 'catalog:'
         version: 1.94.0
-      mdast-util-directive:
-        specifier: 'catalog:'
-        version: 3.2.1(supports-color@10.2.2)
-      mdast-util-mdx-jsx:
-        specifier: 'catalog:'
-        version: 3.2.2(supports-color@10.2.2)
       miniflare:
         specifier: 'catalog:'
         version: 5.20261210.1(@types/node@26.6.12)
@@ -2326,24 +2320,39 @@ importers:
       playwright-core:
         specifier: 'catalog:'
         version: 1.66.0
+      publint:
+        specifier: 'catalog:'
+        version: 0.3.25
       react:
         specifier: 'catalog:'
         version: 19.3.1
+      rehype-slug:
+        specifier: 'catalog:'
+        version: 6.0.0
+      remark-frontmatter:
+        specifier: 'catalog:'
+        version: 5.0.0(supports-color@10.2.2)
+      remark-gfm:
+        specifier: 'catalog:'
+        version: 4.0.1(supports-color@10.2.2)
+      remark-mdx-frontmatter:
+        specifier: 'catalog:'
+        version: 6.0.0
+      simple-git:
+        specifier: 'catalog:'
+        version: 4.3.0(supports-color@10.2.2)
       typescript:
         specifier: catalog:stack
         version: 7.1.0-beta
-      unified:
-        specifier: 'catalog:'
-        version: 11.0.5
-      vfile:
-        specifier: 'catalog:'
-        version: 6.0.3
       vite:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)'
       vite-plus:
         specifier: catalog:stack
         version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
+      yaml:
+        specifier: 'catalog:'
+        version: 2.9.1
 
   libs/exposure-protocol:
     dependencies:
@@ -2466,10 +2475,6 @@ importers:
         version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
 
   libs/sloppedia:
-    dependencies:
-      '@r_masseater/plover':
-        specifier: 'catalog:'
-        version: 0.1.0(65ffa92dafd704ee1b46c04949b57305)
     devDependencies:
       '@alchemy.run/cloudflare':
         specifier: catalog:stack
@@ -2486,12 +2491,18 @@ importers:
       '@capsizecss/metrics':
         specifier: 'catalog:'
         version: 4.5.0
+      '@distilled.cloud/cloudflare':
+        specifier: catalog:stack
+        version: 1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
       '@effect/opentelemetry':
         specifier: 'catalog:'
         version: 4.2.1(@opentelemetry/api@1.10.0)(@opentelemetry/resources@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-logs@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-metrics@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/sdk-trace@3.2.0(@opentelemetry/api@1.10.0))(@opentelemetry/semantic-conventions@1.45.0)(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
       '@effect/platform-node-shared':
         specifier: 'catalog:'
         version: 4.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
+      '@effect/vitest':
+        specifier: 'catalog:'
+        version: 4.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(vitest@5.1.2)
       '@jridgewell/trace-mapping':
         specifier: 'catalog:'
         version: 0.3.31
@@ -2525,6 +2536,9 @@ importers:
       '@r_masseater/node-repo':
         specifier: 'catalog:'
         version: 0.17.2(c832c7cd2cf55ed261fa05ce5e38b402)
+      '@r_masseater/plover':
+        specifier: 'catalog:'
+        version: 0.1.0(65ffa92dafd704ee1b46c04949b57305)
       '@r_masseater/quinvaro':
         specifier: 'catalog:'
         version: 0.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(minimatch@11.0.17)
@@ -2579,6 +2593,12 @@ importers:
       playwright-core:
         specifier: 'catalog:'
         version: 1.66.0
+      publint:
+        specifier: 'catalog:'
+        version: 0.3.25
+      typescript:
+        specifier: catalog:stack
+        version: 7.1.0-beta
       vite:
         specifier: 'catalog:'
         version: '@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)'

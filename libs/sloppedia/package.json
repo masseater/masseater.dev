@@ -1,14 +1,31 @@
 {
-  "name": "@masseater.dev/sloppedia",
-  "version": "0.0.0",
-  "private": true,
+  "name": "@r_masseater/sloppedia",
+  "version": "0.1.0",
   "description": "A Wikipedia-like skin for a personal encyclopedia written in Markdown: article pages with an infobox, table of contents and categories, a main page and a category index, as Effect UI views built from the plover design system.",
+  "keywords": [
+    "encyclopedia",
+    "markdown",
+    "plover",
+    "tanstack-intent",
+    "wiki"
+  ],
+  "homepage": "https://github.com/masseater/masseater.dev/tree/main/libs/sloppedia#readme",
+  "bugs": {
+    "url": "https://github.com/masseater/masseater.dev/issues"
+  },
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/masseater/masseater.dev.git",
     "directory": "libs/sloppedia"
   },
+  "files": [
+    "LICENSE",
+    "dist",
+    "skills"
+  ],
   "type": "module",
+  "sideEffects": false,
   "imports": {
     "#/*": "./src/*"
   },
@@ -16,8 +33,13 @@
     ".": "./src/index.ts",
     "./schema": "./src/frontmatter.ts"
   },
-  "dependencies": {
-    "@r_masseater/plover": "catalog:"
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.mjs",
+      "./schema": "./dist/schema.mjs"
+    },
+    "access": "public",
+    "provenance": true
   },
   "devDependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
@@ -25,8 +47,10 @@
     "@better-auth/passkey": "catalog:",
     "@capsizecss/core": "catalog:",
     "@capsizecss/metrics": "catalog:",
+    "@distilled.cloud/cloudflare": "catalog:stack",
     "@effect/opentelemetry": "catalog:",
     "@effect/platform-node-shared": "catalog:",
+    "@effect/vitest": "catalog:",
     "@jridgewell/trace-mapping": "catalog:",
     "@opentelemetry/api": "catalog:",
     "@opentelemetry/browser-instrumentation": "catalog:",
@@ -38,6 +62,7 @@
     "@opentelemetry/sdk-trace": "catalog:",
     "@paper-design/shaders": "catalog:",
     "@r_masseater/node-repo": "catalog:",
+    "@r_masseater/plover": "catalog:",
     "@r_masseater/quinvaro": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "@resvg/resvg-js": "catalog:",
@@ -56,10 +81,19 @@
     "oxfmt": "catalog:",
     "parse5": "catalog:",
     "playwright-core": "catalog:",
+    "publint": "catalog:",
+    "typescript": "catalog:stack",
     "vite": "catalog:",
     "vite-plus": "catalog:stack"
   },
   "peerDependencies": {
-    "effect": "^4.0.0"
+    "@distilled.cloud/cloudflare": ">=1.0.0-rc.23 <1.0.0-rc.24",
+    "@paper-design/shaders": "^0.0.84",
+    "@r_masseater/plover": "0.1.0",
+    "effect": "^4.2.1",
+    "lucide": "^1.94.0"
+  },
+  "engines": {
+    "node": ">=26.13.1"
   }
 }
