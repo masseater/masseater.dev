@@ -129,6 +129,13 @@ export const EXPOSURE_GRANT_KEY = grantKeyOf("masseater.dev", "exposure");
 const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   "1403864815": "access",
   [grantKeyOf("ai-produced")]: "deploy",
+  [grantKeyOf("ai-produced-site")]: "deploy",
+  [grantKeyOf("decision-bench")]: "deploy",
+  [grantKeyOf("labs")]: "deploy",
+  [grantKeyOf("med-db")]: "deploy",
+  [grantKeyOf("mosaic")]: "deploy",
+  [grantKeyOf("ocr-decide")]: "deploy",
+  [grantKeyOf("sashi")]: "deploy",
   "1478157433": "deploy",
   [grantKeyOf("masseater.dev")]: "deploy",
   [EXPOSURE_GRANT_KEY]: "exposure",

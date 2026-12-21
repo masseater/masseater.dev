@@ -227,14 +227,7 @@ test.each([
   [POD_RATTLE_ID, "pod-rattle"],
   [SEIKIN_DANCE_ID, "seikin-dance"],
   [PLOVER_ID, "plover"],
-  [LABS_ID, "labs"],
-  [SASHI_ID, "sashi"],
-  [MOSAIC_ID, "mosaic"],
-  [DECISION_BENCH_ID, "decision-bench"],
-  [OCR_DECIDE_ID, "ocr-decide"],
-  [MED_DB_ID, "med-db"],
   [PORTFOLIO_ID, "portfolio"],
-  [AI_PRODUCED_SITE_ID, "ai-produced-site"],
 ])(
   "%s（%s）は verify 用の metadata:read だけを自リポジトリ限定で受け取り、Cloudflare や共有キーを持たない",
   (id, name) => {
@@ -244,6 +237,29 @@ test.each([
       Option.some({ permissions: { metadata: "read" }, repositories: [name] }),
     );
     expect(Rec.has(grants.repositories, id)).toBe(false);
+    expect(Rec.has(grants.shared, id)).toBe(false);
+    expect(Arr.contains(grants.npm, id)).toBe(false);
+    expect(Arr.contains(grants.atproto, id)).toBe(false);
+  },
+);
+
+test.each([
+  [LABS_ID, "labs"],
+  [SASHI_ID, "sashi"],
+  [MOSAIC_ID, "mosaic"],
+  [DECISION_BENCH_ID, "decision-bench"],
+  [OCR_DECIDE_ID, "ocr-decide"],
+  [MED_DB_ID, "med-db"],
+  [AI_PRODUCED_SITE_ID, "ai-produced-site"],
+])(
+  "%s（%s）は自リポジトリ限定の metadata:read と deploy の Cloudflare 権限だけを受け取り、共有キーを持たない",
+  (id, name) => {
+    const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
+
+    expect(Rec.get(grants.github, id)).toStrictEqual(
+      Option.some({ permissions: { metadata: "read" }, repositories: [name] }),
+    );
+    expect(Rec.get(grants.repositories, id)).toStrictEqual(Option.some("deploy"));
     expect(Rec.has(grants.shared, id)).toBe(false);
     expect(Arr.contains(grants.npm, id)).toBe(false);
     expect(Arr.contains(grants.atproto, id)).toBe(false);
