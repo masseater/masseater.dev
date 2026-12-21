@@ -89,7 +89,7 @@
   "peerDependencies": {
     "@distilled.cloud/cloudflare": ">=1.0.0-rc.23 <1.0.0-rc.24",
     "@paper-design/shaders": "^0.0.84",
-    "@r_masseater/plover": "0.1.0",
+    "@r_masseater/plover": "0.2.0",
     "effect": "^4.2.1",
     "lucide": "^1.94.0"
   },
