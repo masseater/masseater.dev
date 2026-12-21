@@ -4,6 +4,10 @@ import { defineConfig } from "vite-plus";
 export default defineConfig({
   run: {
     tasks: {
+      "deploy:bootstrap": {
+        command: "alchemy deploy --stage prod --yes",
+        cache: false,
+      },
       "deploy:spend": {
         command: "alchemy deploy --config alchemy.spend.ts --stage prod --yes",
         cache: false,
