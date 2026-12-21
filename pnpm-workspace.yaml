@@ -19,7 +19,6 @@ catalog:
   gremlins.js: 2.2.0
   ts-content-mapper: 0.1.1
   "@paper-design/shaders": 0.0.84
-  "@mediapipe/tasks-vision": 1.4.0
   twgl.js: 7.0.5
   cborg: 7.0.1
   msw: 3.0.11
@@ -42,7 +41,6 @@ catalog:
   chrome-launcher: 1.2.3
   miniflare: 5.20261210.1
   puppeteer-core: 26.3.0
-  tonal: 6.19.1
   "@fontsource/m-plus-rounded-1c": 5.3.1
   "@capsizecss/core": 4.1.3
   "@capsizecss/metrics": 4.5.0
@@ -70,7 +68,6 @@ catalog:
   "@r_masseater/web-vitals-flow": 0.12.1
   "@r_masseater/workers-tracing": 0.20.1
   "@r_masseater/msch": 0.195.3
-  "@r_masseater/fumx": 0.16.1
   srvx: 1.0.10
   publint: 0.3.25
   "@cloudflare/workers-types": 5.20261216.1
@@ -81,8 +78,6 @@ catalog:
   dejavu-fonts-ttf: 2.37.3
   "@effect/vitest": 4.2.1
   "@effect/opentelemetry": 4.2.1
-  sharp: 0.35.6
-  hyparquet: 1.35.2
   "@types/three": 0.187.0
   "@types/node": 26.6.12
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
@@ -119,9 +114,6 @@ catalog:
   "@webgpu/types": 0.1.74
   naga-wasm: 31.1.0
   three: 0.187.0
-  vite-plugin-static-copy: 4.1.1
-  "@webxr-input-profiles/assets": 1.0.20
-  d3-polygon: 3.0.2
   d3-array: 3.2.5
   "@types/d3-array": 3.2.2
   d3-sankey: 0.12.3
@@ -134,39 +126,24 @@ catalog:
   "@distilled.cloud/tailscale": 1.0.0-rc.23
   universal-github-app-jwt: 2.2.2
   "@octokit/rest": 22.0.1
-  simple-icons: 16.41.0
   "@peculiar/asn1-pkcs8": 3.1.1
   "@peculiar/asn1-rsa": 3.1.1
   "@peculiar/asn1-schema": 3.1.1
   sequoia-cli: 0.5.8
   "@atproto/api": 0.34.2
-  "@effect/ai-openrouter": 4.2.1
   "@effect/sql-sqlite-node": 4.2.1
   jsonc-parser: 3.3.1
-  entities: 9.0.0
-  fast-png: 8.0.0
-  tesseract.js: 7.0.0
   playwright-core: 1.66.0
-  "@fontsource/klee-one": 5.3.2
   "@fontsource/noto-serif-jp": 5.3.2
-  "@fontsource/zen-kurenaido": 5.3.2
   fastest-levenshtein: 1.0.16
   "@cfworker/json-schema": 4.1.9
-  "@openrouter/sdk": 1.5.251
-  ml-confusion-matrix: 2.0.0
-  forecast-calibration-kit: 0.1.3
-  seedrandom: 3.0.5
-  simple-statistics: 8.0.0
-  "@types/seedrandom": 3.0.8
   claude-code-jsonl-parser: 0.1.4
   oxlint-tsgolint: 7.1.2000
   oxfmt: 0.83.0
   react: 19.3.1
   "@types/react": 19.3.4
-  "@tailwindcss/vite": 4.3.5
   lightningcss: 1.33.0
   happy-dom: 21.0.4
-  "@anthropic-ai/claude-agent-sdk": 0.3.352
   oauth4webapi: 3.8.9
   agents: 0.37.1
   "@earendil-works/pi-ai": 1.10.0
