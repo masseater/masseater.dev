@@ -135,6 +135,7 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [grantKeyOf("med-db")]: "deploy",
   [grantKeyOf("mosaic")]: "deploy",
   [grantKeyOf("ocr-decide")]: "deploy",
+  [grantKeyOf("plover")]: "deploy",
   [grantKeyOf("portfolio")]: "deploy",
   [grantKeyOf("sashi")]: "deploy",
   "1478157433": "deploy",
