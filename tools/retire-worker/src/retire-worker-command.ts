@@ -1,6 +1,7 @@
 import { CredentialsFromEnv } from "@distilled.cloud/cloudflare/Credentials";
 import { deleteDatabase, listDatabases } from "@distilled.cloud/cloudflare/d1";
 import { deleteBucket, deleteObjects, listObjects } from "@distilled.cloud/cloudflare/r2";
+import { deleteSiteInfo, listSiteInfos } from "@distilled.cloud/cloudflare/rum";
 import { deleteDomain, deleteScript, listDomains } from "@distilled.cloud/cloudflare/workers";
 import {
   deleteAccessApplicationForAccount,
@@ -75,6 +76,25 @@ const retireAccessApp = Effect.fn(function* retireAccessApp(accountId: string, d
   );
 });
 
+/** @hime5 retire-worker.retire-worker-command.retire-web-analytics */
+const retireWebAnalytics = Effect.fn(function* retireWebAnalytics(accountId: string, host: string) {
+  const sites = yield* listSiteInfos.items({ accountId }).pipe(Stream.runCollect);
+  const matches = pipe(
+    sites,
+    Arr.filter((site) => site.host === host),
+    Arr.map(({ siteTag }) => Option.fromNullishOr(siteTag)),
+    Arr.getSomes,
+  );
+  yield* Effect.forEach(
+    matches,
+    (siteId) =>
+      deleteSiteInfo({ accountId, siteId }).pipe(
+        Effect.andThen(Console.log(`deleted web analytics site ${host}`)),
+      ),
+    { concurrency: 1, discard: true },
+  );
+});
+
 /** @hime5 retire-worker.retire-worker-command.retire-script */
 const retireScript = Effect.fn(function* retireScript(accountId: string, worker: string) {
   const keepScript = yield* Config.Boolean("KEEP_SCRIPT").pipe(Config.withDefault(false));
@@ -93,29 +113,26 @@ const retireScript = Effect.fn(function* retireScript(accountId: string, worker:
   );
 });
 
+/** @hime5 retire-worker.retire-worker-command.when-set */
+const whenSet = Effect.fn(function* whenSet<Result, Failure, Services>(
+  setting: string,
+  retire: (name: string) => Effect.Effect<Result, Failure, Services>,
+) {
+  const name = yield* Config.option(Config.String(setting));
+  yield* name.pipe(
+    Option.map(retire),
+    Option.getOrElse(() => Effect.void),
+  );
+});
+
 /** @hime5 retire-worker.retire-worker-command.retire-worker */
 const retireWorker = Effect.gen(function* retireWorker() {
   const accountId = yield* Config.String("CLOUDFLARE_ACCOUNT_ID");
-  const worker = yield* Config.option(Config.String("WORKER"));
-  const bucket = yield* Config.option(Config.String("BUCKET"));
-  const database = yield* Config.option(Config.String("DATABASE"));
-  const accessDomain = yield* Config.option(Config.String("ACCESS_DOMAIN"));
-  yield* worker.pipe(
-    Option.map((name) => retireScript(accountId, name)),
-    Option.getOrElse(() => Effect.void),
-  );
-  yield* bucket.pipe(
-    Option.map((name) => retireBucket(accountId, name)),
-    Option.getOrElse(() => Effect.void),
-  );
-  yield* database.pipe(
-    Option.map((name) => retireDatabase(accountId, name)),
-    Option.getOrElse(() => Effect.void),
-  );
-  yield* accessDomain.pipe(
-    Option.map((domain) => retireAccessApp(accountId, domain)),
-    Option.getOrElse(() => Effect.void),
-  );
+  yield* whenSet("WORKER", (name) => retireScript(accountId, name));
+  yield* whenSet("BUCKET", (name) => retireBucket(accountId, name));
+  yield* whenSet("DATABASE", (name) => retireDatabase(accountId, name));
+  yield* whenSet("ACCESS_DOMAIN", (name) => retireAccessApp(accountId, name));
+  yield* whenSet("WEB_ANALYTICS_HOST", (name) => retireWebAnalytics(accountId, name));
 });
 
 /** @hime5 retire-worker.retire-worker-command.services */
