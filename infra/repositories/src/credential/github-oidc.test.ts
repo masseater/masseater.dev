@@ -141,7 +141,6 @@ test("oxlint の 2 ライブラリ・sts2・pod-rattle と切り出した 10 リ
       { repository: "ocr-decide", id: "1504377942" },
       { repository: "med-db", id: "1504377983" },
       { repository: "portfolio", id: "1504378052" },
-      { repository: "ai-produced-site", id: "1504378101" },
     ],
     Arr.flatMap(({ repository, id }) =>
       pipe(

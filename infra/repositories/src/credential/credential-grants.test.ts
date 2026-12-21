@@ -219,9 +219,6 @@ const MED_DB_ID = "1504377983";
 /** @hime5 repositories.credential-grants.test.portfolio-id */
 const PORTFOLIO_ID = "1504378052";
 
-/** @hime5 repositories.credential-grants.test.ai-produced-site-id */
-const AI_PRODUCED_SITE_ID = "1504378101";
-
 test.each([
   [STS2_ID, "sts2"],
   [POD_RATTLE_ID, "pod-rattle"],
@@ -250,7 +247,6 @@ test.each([
   [MED_DB_ID, "med-db"],
   [PLOVER_ID, "plover"],
   [PORTFOLIO_ID, "portfolio"],
-  [AI_PRODUCED_SITE_ID, "ai-produced-site"],
 ])(
   "%s（%s）は自リポジトリ限定の metadata:read と deploy の Cloudflare 権限だけを受け取り、共有キーを持たない",
   (id, name) => {

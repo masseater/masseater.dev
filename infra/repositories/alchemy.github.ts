@@ -102,9 +102,6 @@ const PUBLIC_PROFILES: Profiles = {
     description: "The masseater.dev site: blog, Slog and the list of projects",
     homepage: "https://masseater.dev",
   },
-  "ai-produced-site": {
-    description: "A site that plays songs an AI made with code alone in the browser",
-  },
   fushi: {
     description:
       "A desktop app that finds the chord progressions and mixing habits of songs and turns them into style rules for fumx lint",

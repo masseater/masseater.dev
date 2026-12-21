@@ -226,8 +226,6 @@ permissions:
     skills: true
   "@r_masseater/node-repo":
     skills: true
-  "@r_masseater/ocr-decide":
-    skills: true
   "@r_masseater/oxlint-plugin-decision":
     skills: true
   "@r_masseater/oxlint-typed-rules":
@@ -302,6 +300,3 @@ minimumReleaseAgeExclude:
   - "@oxc-project/*"
   - "@tsrs/*"
   - "@vitest/*"
-
-cargo:
-  enabled: true

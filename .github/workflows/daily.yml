@@ -70,10 +70,6 @@ jobs:
       - uses: masseater/ecosystems/.github/shared-actions/credentials@0a80c79c465ac1eec1071fd24a88e29991a42f1b
         with:
           only: ""
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        with:
-          shared-key: daily-${{ matrix.package.name }}
-          save-if: ${{ strategy.job-index == 0 }}
       - id: persisted
         working-directory: ${{ steps.setup.outputs.root }}
         if: matrix.package.persist
