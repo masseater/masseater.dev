@@ -10,8 +10,6 @@
   "exports": {
     "./account": "./src/provision-account/index.ts",
     "./demotions": "./src/keep-demotions/index.ts",
-    "./zone": "./src/zone.ts",
-    "./spend": "./src/cap-spend/index.ts",
     "./edge-guard": "./src/guard-edge/index.ts",
     "./traced-providers": "./src/trace-stacks/index.ts",
     "./owner-access": "./src/grant-owner-access/index.ts",

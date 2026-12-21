@@ -1,0 +1,1 @@
+export { DOMAIN, MOVED_HOSTS, MOVED_HOST_RULES, STATE_OBSERVABILITY } from "./zone-config.ts";
