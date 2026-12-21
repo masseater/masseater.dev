@@ -1,5 +1,5 @@
 import { effectUiMarkdownPlugin } from "@masseater.dev/entry-markdown/vite";
-import { plover } from "@masseater.dev/plover/vite";
+import { plover } from "@r_masseater/plover/vite";
 import type { Plugin, PluginOption } from "vite-plus";
 
 import { remarkSitePlugins } from "#/vite/markdown/index.ts";

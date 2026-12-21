@@ -1,5 +1,5 @@
-import { Stack } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { Stack } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import type { PaneName } from "./playground-mount.ts";

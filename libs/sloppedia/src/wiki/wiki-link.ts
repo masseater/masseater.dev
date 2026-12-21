@@ -1,5 +1,5 @@
-import { Link, Tone } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { Link, Tone } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Match, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";

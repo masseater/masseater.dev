@@ -1,8 +1,8 @@
-import { verbatim } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
-import { Cluster, Icon, Link, Text, Tone } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
 import type { CredentialState } from "@masseater.dev/portal-protocol";
+import { verbatim } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
+import { Cluster, Icon, Link, Text, Tone } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import { CircleAlert } from "lucide";

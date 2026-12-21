@@ -1,7 +1,6 @@
 import type { Ruleset } from "@alchemy.run/cloudflare";
+import { portfolio } from "@r_masseater/cloudflare-site/portfolio";
 import { Array as Arr, Record as Rec, String as Str, pipe } from "effect";
-
-import { portfolio } from "#/describe-portfolio/index.ts";
 
 /** @hime5 cloudflare-account.moved-hosts.moved-status */
 const MOVED_STATUS = 301;

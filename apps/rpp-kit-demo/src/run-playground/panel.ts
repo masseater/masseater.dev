@@ -1,5 +1,5 @@
-import { Cluster, Scroller, Stack, Surface, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement, Size } from "@masseater.dev/plover/ui";
+import { Cluster, Scroller, Stack, Surface, Text } from "@r_masseater/plover/ui";
+import type { HtmlElement, Size } from "@r_masseater/plover/ui";
 import { Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";

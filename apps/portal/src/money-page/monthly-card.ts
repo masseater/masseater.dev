@@ -1,5 +1,5 @@
-import { formatNumber } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
+import { formatNumber } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
 import {
   PlotCanvas,
   PlotFrame,
@@ -8,8 +8,8 @@ import {
   Scroller,
   Series,
   Text,
-} from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+} from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { nice, ticks } from "d3-array";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";

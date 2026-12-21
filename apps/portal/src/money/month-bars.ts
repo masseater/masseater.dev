@@ -1,5 +1,5 @@
-import type { LocalizedText } from "@masseater.dev/plover";
-import { PlotLabel, Series } from "@masseater.dev/plover/ui";
+import type { LocalizedText } from "@r_masseater/plover";
+import { PlotLabel, Series } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";

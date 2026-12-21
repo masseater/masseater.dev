@@ -1,8 +1,8 @@
 import { Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
-import { JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
-import { sampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
-import { website } from "@masseater.dev/plover/stack";
+import { JAPAN_PLACEMENT } from "@r_masseater/cloudflare-site/japan";
+import { sampledStackProps } from "@r_masseater/cloudflare-site/traced-providers";
+import { website } from "@r_masseater/plover/stack";
 import { Stack } from "alchemy";
 import { Effect } from "effect";
 

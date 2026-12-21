@@ -1,6 +1,6 @@
-import { ownerSiteRun, servesPage } from "@masseater.dev/cloudflare-account/run-tasks";
-import { ogImageTags } from "@masseater.dev/og-card/head";
-import { siteOgImage } from "@masseater.dev/og-card/vite";
+import { ownerSiteRun, servesPage } from "@r_masseater/cloudflare-site/run-tasks";
+import { ogImageTags } from "@r_masseater/og-card/head";
+import { siteOgImage } from "@r_masseater/og-card/vite";
 import { browserTest } from "@r_masseater/react-ui/browser-test/vite";
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { staticPageHeaders } from "@r_masseater/workers-otel/security-headers/vite";

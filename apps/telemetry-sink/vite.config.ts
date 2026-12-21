@@ -2,7 +2,7 @@ import {
   alchemyTasks,
   deployCheckedBy,
   rejectsUnauthenticated,
-} from "@masseater.dev/cloudflare-account/run-tasks";
+} from "@r_masseater/cloudflare-site/run-tasks";
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 

@@ -1,5 +1,5 @@
 import type { Component } from "@masseater.dev/entry-markdown/effect-ui";
-import { Stack, Text } from "@masseater.dev/plover/ui";
+import { Stack, Text } from "@r_masseater/plover/ui";
 import { Match, Option, String as Str, pipe } from "effect";
 
 import type { FigureName } from "#/entry/figure.ts";

@@ -15,7 +15,7 @@ const ONE = 1;
 /** @hime5 work-metrics.sampling-guard.test.traced-imports */
 const TRACED_IMPORTS = `
 import { Workers } from "@alchemy.run/cloudflare";
-import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
+import { tracedStackProps } from "@r_masseater/cloudflare-site/traced-providers";
 import { Stack } from "alchemy";
 import { Effect } from "effect";
 `;
@@ -149,7 +149,7 @@ test("allows cron Worker when sampledStackProps is used", () =>
       const violations = yield* checkParsedFiles(stackFile, {
         [stackFile]: `
           import { Workers } from "@alchemy.run/cloudflare";
-          import { sampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
+          import { sampledStackProps } from "@r_masseater/cloudflare-site/traced-providers";
           import { Stack } from "alchemy";
           import { Effect } from "effect";
           const SAMPLING = { traceSampleRate: 0.05, logSampleRate: 0.1 };
@@ -169,7 +169,7 @@ test("flags unsampled cron Worker using bootstrapTracedStackProps", () =>
       const violations = yield* checkParsedFiles(stackFile, {
         [stackFile]: `
           import { Workers } from "@alchemy.run/cloudflare";
-          import { bootstrapTracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
+          import { bootstrapTracedStackProps } from "@r_masseater/cloudflare-site/traced-providers";
           import { Stack } from "alchemy";
           import { Effect } from "effect";
           export default Stack("labs", bootstrapTracedStackProps, Effect.gen(function* () {
@@ -189,7 +189,7 @@ test("allows cron Worker when bootstrapSampledStackProps is used", () =>
       const violations = yield* checkParsedFiles(stackFile, {
         [stackFile]: `
           import { Workers } from "@alchemy.run/cloudflare";
-          import { bootstrapSampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
+          import { bootstrapSampledStackProps } from "@r_masseater/cloudflare-site/traced-providers";
           import { Stack } from "alchemy";
           import { Effect } from "effect";
           const SAMPLING = { traceSampleRate: 0.1 };

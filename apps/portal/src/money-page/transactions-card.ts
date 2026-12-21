@@ -1,4 +1,4 @@
-import { shown, verbatim } from "@masseater.dev/plover";
+import { shown, verbatim } from "@r_masseater/plover";
 import {
   Button,
   ButtonLink,
@@ -12,8 +12,8 @@ import {
   TableCell,
   TableRow,
   Text,
-} from "@masseater.dev/plover/ui";
-import type { ColumnHeading, HtmlElement, RegisteredTone } from "@masseater.dev/plover/ui";
+} from "@r_masseater/plover/ui";
+import type { ColumnHeading, HtmlElement, RegisteredTone } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Struct, pipe } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import type { Html } from "effect/ui/html";

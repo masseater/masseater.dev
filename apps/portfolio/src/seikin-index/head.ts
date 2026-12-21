@@ -1,4 +1,4 @@
-import type { PageHead as PloverHead } from "@masseater.dev/plover";
+import type { PageHead as PloverHead } from "@r_masseater/plover";
 
 import { messages } from "#/messages.ts";
 import { defaultImage, pageTitle, seo } from "#/seo.ts";

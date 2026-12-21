@@ -1,4 +1,4 @@
-import { pages } from "@masseater.dev/plover";
+import { pages } from "@r_masseater/plover";
 
 import { AppRoute, messages } from "#/config/index.ts";
 import { NotFound } from "#/not-found/index.ts";

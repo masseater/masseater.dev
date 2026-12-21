@@ -1,4 +1,4 @@
-import { verbatim } from "@masseater.dev/plover";
+import { verbatim } from "@r_masseater/plover";
 import {
   Button,
   Diagram,
@@ -11,8 +11,8 @@ import {
   DiagramStates,
   Stack,
   Text,
-} from "@masseater.dev/plover/ui";
-import type { DiagramState, HtmlElement } from "@masseater.dev/plover/ui";
+} from "@r_masseater/plover/ui";
+import type { DiagramState, HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Effect, Schema, pipe } from "effect";
 import { Mount, UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";

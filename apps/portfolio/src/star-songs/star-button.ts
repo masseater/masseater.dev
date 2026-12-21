@@ -1,5 +1,5 @@
-import { formatNumber, shown } from "@masseater.dev/plover";
-import { Button, Stack, Text } from "@masseater.dev/plover/ui";
+import { formatNumber, shown } from "@r_masseater/plover";
+import { Button, Stack, Text } from "@r_masseater/plover/ui";
 import { Option, Schema } from "effect";
 import { Command, Component, UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";

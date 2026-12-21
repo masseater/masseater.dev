@@ -1,6 +1,6 @@
-import type { LocalizedText } from "@masseater.dev/plover";
-import { Cluster, Heading, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import type { LocalizedText } from "@r_masseater/plover";
+import { Cluster, Heading, Text } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 /** @stability experimental */

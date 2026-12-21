@@ -1,6 +1,6 @@
 import { bodyStore } from "@masseater.dev/entry-markdown/body-store";
 import type { MarkdownModule } from "@masseater.dev/entry-markdown/effect-ui";
-import { Access, Query } from "@masseater.dev/plover";
+import { Access, Query } from "@r_masseater/plover";
 import { Effect, Option, Schema } from "effect";
 
 /** @hime5 sloppedia.body.store */

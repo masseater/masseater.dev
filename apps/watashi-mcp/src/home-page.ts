@@ -1,5 +1,5 @@
-import { plain, verbatim } from "@masseater.dev/plover";
-import { Heading, Text, Main } from "@masseater.dev/plover/ui";
+import { plain, verbatim } from "@r_masseater/plover";
+import { Heading, Text, Main } from "@r_masseater/plover/ui";
 import { Schema } from "effect";
 
 import { MCP_URL, SITE_NAME } from "#/config/index.ts";

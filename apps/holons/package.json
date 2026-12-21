@@ -18,7 +18,7 @@
   },
   "devDependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
-    "@masseater.dev/cloudflare-account": "workspace:*",
+    "@r_masseater/cloudflare-site": "catalog:",
     "@r_masseater/web-vitals-flow": "catalog:",
     "@types/node": "catalog:",
     "alchemy": "catalog:stack",

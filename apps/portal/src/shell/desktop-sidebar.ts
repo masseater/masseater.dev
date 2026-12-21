@@ -1,5 +1,5 @@
-import { SidebarPanel, SidebarRail } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { SidebarPanel, SidebarRail } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Mount } from "effect/ui";
 import type { Html } from "effect/ui/html";
 

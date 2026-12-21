@@ -1,5 +1,5 @@
 import type { Component } from "@masseater.dev/entry-markdown/effect-ui";
-import type { ImagePriority } from "@masseater.dev/plover/ui";
+import type { ImagePriority } from "@r_masseater/plover/ui";
 
 import { YouTubeLink } from "#/ui/index.ts";
 

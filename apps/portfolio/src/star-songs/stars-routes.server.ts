@@ -1,4 +1,4 @@
-import { drizzleD1Layer } from "@masseater.dev/plover/d1";
+import { drizzleD1Layer } from "@r_masseater/plover/d1";
 import { Effect, Layer, Option, Schema, pipe } from "effect";
 import type { Context, Scope } from "effect";
 import { HttpRouter, HttpServerRequest, HttpServerResponse } from "effect/http";

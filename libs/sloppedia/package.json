@@ -17,12 +17,14 @@
     "./schema": "./src/frontmatter.ts"
   },
   "dependencies": {
-    "@masseater.dev/plover": "workspace:*"
+    "@r_masseater/plover": "catalog:"
   },
   "devDependencies": {
+    "@paper-design/shaders": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "effect": "catalog:stack",
     "happy-dom": "catalog:",
+    "lucide": "catalog:",
     "vite-plus": "catalog:stack"
   },
   "peerDependencies": {

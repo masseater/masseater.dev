@@ -1,4 +1,4 @@
-import { formatNumber, shown } from "@masseater.dev/plover";
+import { formatNumber, shown } from "@r_masseater/plover";
 import {
   Cluster,
   Link,
@@ -10,8 +10,8 @@ import {
   Sticky,
   Surface,
   Text,
-} from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+} from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Predicate, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 

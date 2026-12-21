@@ -1,8 +1,4 @@
-import {
-  alchemyTasks,
-  deployCheckedBy,
-  servesPage,
-} from "@masseater.dev/cloudflare-account/run-tasks";
+import { alchemyTasks, deployCheckedBy, servesPage } from "@r_masseater/cloudflare-site/run-tasks";
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 

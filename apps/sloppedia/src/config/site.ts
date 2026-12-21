@@ -1,4 +1,4 @@
-import { portfolio } from "@masseater.dev/cloudflare-account/portfolio";
+import { portfolio } from "@r_masseater/cloudflare-site/portfolio";
 
 /** @hime5 sloppedia.site.base-path */
 export const BASE_PATH = "/sloppedia";

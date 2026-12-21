@@ -1,4 +1,4 @@
-import { portfolio } from "@masseater.dev/cloudflare-account/portfolio";
+import { portfolio } from "@r_masseater/cloudflare-site/portfolio";
 
 /** @hime5 nikogori.site.base-dir */
 export const BASE_DIR = "nikogori";

@@ -16,8 +16,8 @@
     "./git-date": "./src/git-date.ts"
   },
   "dependencies": {
-    "@masseater.dev/plover": "workspace:*",
     "@mdx-js/rollup": "catalog:",
+    "@r_masseater/plover": "catalog:",
     "@shikijs/rehype": "catalog:",
     "@stefanprobst/rehype-extract-toc": "catalog:",
     "effect": "catalog:stack",
@@ -30,11 +30,13 @@
   },
   "devDependencies": {
     "@mdx-js/mdx": "catalog:",
+    "@paper-design/shaders": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "@types/hast": "catalog:",
     "@types/mdast": "catalog:",
     "@types/mdx": "catalog:",
     "@types/react": "catalog:",
+    "lucide": "catalog:",
     "mdast-util-directive": "catalog:",
     "mdast-util-mdx-jsx": "catalog:",
     "react": "catalog:",

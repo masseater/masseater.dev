@@ -1,6 +1,6 @@
-import { verbatim } from "@masseater.dev/plover";
-import { Image, Link, PreviewCard, Table } from "@masseater.dev/plover/ui";
-import type { ImagePriority } from "@masseater.dev/plover/ui";
+import { verbatim } from "@r_masseater/plover";
+import { Image, Link, PreviewCard, Table } from "@r_masseater/plover/ui";
+import type { ImagePriority } from "@r_masseater/plover/ui";
 import { Option, Schema, pipe } from "effect";
 import { UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";

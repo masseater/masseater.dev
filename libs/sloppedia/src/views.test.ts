@@ -1,4 +1,4 @@
-import { CurrentLocale, verbatim } from "@masseater.dev/plover";
+import { CurrentLocale, verbatim } from "@r_masseater/plover";
 import { Effect, Option, Schema } from "effect";
 import type { View } from "effect/ui";
 import { Html, HtmlServer } from "effect/ui/html";

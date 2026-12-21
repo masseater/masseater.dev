@@ -1,4 +1,4 @@
-import type { LocalizedText } from "@masseater.dev/plover";
+import type { LocalizedText } from "@r_masseater/plover";
 import { Option, String as Str, pipe } from "effect";
 
 /** @hime5 sloppedia.config.target */

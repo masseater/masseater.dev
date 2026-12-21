@@ -1,8 +1,8 @@
 import { drawChildren } from "@masseater.dev/entry-markdown/effect-ui";
 import type { Child, Component } from "@masseater.dev/entry-markdown/effect-ui";
-import { verbatim } from "@masseater.dev/plover";
-import { Cluster, Image, Stack, Surface, Text, Tone } from "@masseater.dev/plover/ui";
-import type { ImagePriority, RegisteredTone } from "@masseater.dev/plover/ui";
+import { verbatim } from "@r_masseater/plover";
+import { Cluster, Image, Stack, Surface, Text, Tone } from "@r_masseater/plover/ui";
+import type { ImagePriority, RegisteredTone } from "@r_masseater/plover/ui";
 
 import { speakers } from "#/entry/speaker.ts";
 import type { Side, Speaker } from "#/entry/speaker.ts";

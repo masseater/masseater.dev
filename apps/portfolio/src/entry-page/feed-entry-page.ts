@@ -1,6 +1,6 @@
-import { verbatim } from "@masseater.dev/plover";
-import { Cluster, Heading, Link, Page, Surface, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { verbatim } from "@r_masseater/plover";
+import { Cluster, Heading, Link, Page, Surface, Text } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 

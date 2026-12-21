@@ -1,4 +1,4 @@
-import { Access, Query } from "@masseater.dev/plover";
+import { Access, Query } from "@r_masseater/plover";
 import { Effect, Option, Schema } from "effect";
 
 import { effectLoader } from "#/dance-stage/index.ts";

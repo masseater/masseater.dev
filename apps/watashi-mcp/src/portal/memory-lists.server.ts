@@ -1,4 +1,4 @@
-import { startingPattern } from "@masseater.dev/like-pattern";
+import { startingPattern } from "@r_masseater/like-pattern";
 import { and, count, desc, eq, like, max, ne } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
 import { Array as Arr, Effect, Schema, pipe } from "effect";

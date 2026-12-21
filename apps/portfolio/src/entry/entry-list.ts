@@ -1,5 +1,5 @@
-import { Cluster, Grid, Link, Morph, Stack, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { Cluster, Grid, Link, Morph, Stack, Text } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";

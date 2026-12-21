@@ -1,6 +1,6 @@
 import { accountResources } from "@masseater.dev/cloudflare-account/account";
 import { edgeGuard } from "@masseater.dev/cloudflare-account/edge-guard";
-import { bootstrapSampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
+import { bootstrapSampledStackProps } from "@r_masseater/cloudflare-site/traced-providers";
 import { Stack, Stage } from "alchemy";
 import type { CompiledStack } from "alchemy";
 import { Effect, Option } from "effect";

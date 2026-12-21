@@ -1,5 +1,6 @@
-import type { LocalizedText } from "@masseater.dev/plover";
-import { formatDateTime, shown, verbatim } from "@masseater.dev/plover";
+import type { ViewNode } from "@masseater.dev/watashi-protocol";
+import type { LocalizedText } from "@r_masseater/plover";
+import { formatDateTime, shown, verbatim } from "@r_masseater/plover";
 import {
   Button,
   Cluster,
@@ -12,9 +13,8 @@ import {
   Split,
   Stack,
   Text,
-} from "@masseater.dev/plover/ui";
-import type { HeadingElement, HtmlElement } from "@masseater.dev/plover/ui";
-import type { ViewNode } from "@masseater.dev/watashi-protocol";
+} from "@r_masseater/plover/ui";
+import type { HeadingElement, HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, DateTime, Option, Schema, pipe } from "effect";
 import type { View } from "effect/ui";
 import { Html } from "effect/ui/html";

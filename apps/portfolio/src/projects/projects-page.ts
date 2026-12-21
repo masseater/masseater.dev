@@ -1,6 +1,6 @@
-import { plain, verbatim } from "@masseater.dev/plover";
-import { Cluster, Gutter, Heading, Link, List, Split, Stack, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { plain, verbatim } from "@r_masseater/plover";
+import { Cluster, Gutter, Heading, Link, List, Split, Stack, Text } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 

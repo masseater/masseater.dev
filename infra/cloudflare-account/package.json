@@ -10,25 +10,14 @@
   "exports": {
     "./account": "./src/provision-account/index.ts",
     "./demotions": "./src/keep-demotions/index.ts",
-    "./edge-guard": "./src/guard-edge/index.ts",
-    "./traced-providers": "./src/trace-stacks/index.ts",
-    "./owner-access": "./src/grant-owner-access/index.ts",
-    "./path-site": "./src/deploy-owner-site/index.ts",
-    "./run-tasks": "./src/run-owner-site/index.ts",
-    "./japan": "./src/config/index.ts",
-    "./japan-database": "./src/relocate-database/index.ts",
-    "./japan-bucket": "./src/api/index.ts",
-    "./path-site-pages": "./src/serve-owner-site/index.ts",
-    "./portfolio": "./src/describe-portfolio/index.ts"
+    "./edge-guard": "./src/guard-edge/index.ts"
   },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
     "@distilled.cloud/cloudflare": "catalog:stack",
-    "@masseater.dev/exposure-protocol": "workspace:*",
     "@masseater.dev/governor-demotions": "workspace:*",
-    "@masseater.dev/og-card": "workspace:*",
     "@masseater.dev/owner-stack": "workspace:*",
-    "@masseater.dev/plover": "workspace:*",
+    "@r_masseater/cloudflare-site": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "alchemy": "catalog:stack",
     "effect": "catalog:stack"

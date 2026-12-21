@@ -1,5 +1,5 @@
-import { untilUnmount, verbatim } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
+import { untilUnmount, verbatim } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
 import {
   Cluster,
   Heading,
@@ -11,8 +11,8 @@ import {
   Stack,
   Text,
   MainRegion,
-} from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+} from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Effect, pipe, Schema } from "effect";
 import { Mount } from "effect/ui";
 import { Html } from "effect/ui/html";

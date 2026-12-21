@@ -1,4 +1,4 @@
-import { makeD1 } from "@masseater.dev/d1-test";
+import { makeD1 } from "@r_masseater/d1-test";
 import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { Array as Arr, Effect, Layer, Option, String as Str, pipe } from "effect";
 
