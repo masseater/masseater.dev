@@ -77,15 +77,6 @@ jobs:
         with:
           cache: "true"
           toolchain: none
-      - run: vp run -r atproto-password
-        working-directory: ${{ steps.setup.outputs.root }}
-        continue-on-error: true
-      - if: env.ATP_APP_PASSWORD != ''
-        working-directory: ${{ steps.setup.outputs.root }}
-        run: vp run -r standard-site
-        continue-on-error: true
-        env:
-          ATP_IDENTIFIER: did:plc:sz2kxumpsjbch3kgnsjjed5z
       - run: vp run -r deploy:bootstrap
         working-directory: ${{ steps.setup.outputs.root }}
         env:
