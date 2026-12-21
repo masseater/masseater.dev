@@ -134,20 +134,20 @@ test("ecosystems は Workers AI Read のみを持つ decision プロファイル
   );
 });
 
-/** @hime5 repositories.credential-grants.test.skills-id */
-const SKILLS_ID = "1416128320";
+/** @hime5 repositories.credential-grants.test.agent-plugins-id */
+const AGENT_PLUGINS_ID = "1416128320";
 
-test("skills は verify 用の metadata:read だけを自リポジトリ限定で受け取り、Cloudflare や共有キーを持たない", () => {
+test("agent-plugins は verify 用の metadata:read だけを自リポジトリ限定で受け取り、Cloudflare や共有キーを持たない", () => {
   const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
 
-  expect(Rec.get(grants.github, SKILLS_ID)).toStrictEqual(
-    Option.some({ permissions: { metadata: "read" }, repositories: ["skills"] }),
+  expect(Rec.get(grants.github, AGENT_PLUGINS_ID)).toStrictEqual(
+    Option.some({ permissions: { metadata: "read" }, repositories: ["agent-plugins"] }),
   );
-  expect(Rec.has(grants.repositories, SKILLS_ID)).toBe(false);
-  expect(Rec.has(grants.shared, SKILLS_ID)).toBe(false);
-  expect(Arr.contains(grants.npm, SKILLS_ID)).toBe(false);
-  expect(Arr.contains(grants.atproto, SKILLS_ID)).toBe(false);
-  expect(pipe(Rec.values(grants.secrets), Arr.flatten, Arr.contains(SKILLS_ID))).toBe(false);
+  expect(Rec.has(grants.repositories, AGENT_PLUGINS_ID)).toBe(false);
+  expect(Rec.has(grants.shared, AGENT_PLUGINS_ID)).toBe(false);
+  expect(Arr.contains(grants.npm, AGENT_PLUGINS_ID)).toBe(false);
+  expect(Arr.contains(grants.atproto, AGENT_PLUGINS_ID)).toBe(false);
+  expect(pipe(Rec.values(grants.secrets), Arr.flatten, Arr.contains(AGENT_PLUGINS_ID))).toBe(false);
 });
 
 /** @hime5 repositories.credential-grants.test.oxlint-plugin-decision-id */

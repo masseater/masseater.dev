@@ -78,6 +78,7 @@ const PROFILES = {
 
 /** @hime5 repositories.credential-grants.repository-ids */
 const REPOSITORY_IDS = {
+  "agent-plugins": "1416128320",
   "ai-produced": "1403877758",
   "ai-produced-site": "1504378101",
   aredoko: "1432805145",
@@ -103,7 +104,6 @@ const REPOSITORY_IDS = {
   portfolio: "1504378052",
   sashi: "1504377803",
   "seikin-dance": "1504377643",
-  skills: "1416128320",
   sts2: "1504132690",
   vpa: "1504098898",
   wism: "1504100008",
@@ -208,6 +208,7 @@ export const [, MASSEATER_DEV_GITHUB_GRANT] = releaseGrant("masseater.dev");
 
 /** @hime5 repositories.credential-grants.verify-only-repositories */
 const VERIFY_ONLY_REPOSITORIES: readonly GrantedRepository[] = [
+  "agent-plugins",
   "ai-produced-site",
   "decision-bench",
   "fu4",
@@ -225,7 +226,6 @@ const VERIFY_ONLY_REPOSITORIES: readonly GrantedRepository[] = [
   "portfolio",
   "sashi",
   "seikin-dance",
-  "skills",
   "sts2",
   "vpa",
   "wism",

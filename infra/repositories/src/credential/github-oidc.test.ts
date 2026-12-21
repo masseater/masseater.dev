@@ -112,17 +112,17 @@ test("the real tables grant nothing to a repository they do not list", () => {
   expect(isGranted(BROKER_GRANTS)({ ...unlisted, environment: "npm" })).toBe(false);
 });
 
-test("skills の verify.yml は実テーブルで許可され、metadata:read の GitHub トークンだけを受け取る", () => {
-  const skillsVerify = {
-    ...jobIn({ repository: "skills", workflow: "verify.yml" }),
+test("agent-plugins の verify.yml は実テーブルで許可され、metadata:read の GitHub トークンだけを受け取る", () => {
+  const agentPluginsVerify = {
+    ...jobIn({ repository: "agent-plugins", workflow: "verify.yml" }),
     repository_id: "1416128320",
   };
 
-  expect(isGranted(BROKER_GRANTS)(skillsVerify)).toBe(true);
-  expect(githubGrantOf(BROKER_GRANTS)(skillsVerify)).toStrictEqual(
-    Option.some({ permissions: { metadata: "read" }, repositories: ["skills"] }),
+  expect(isGranted(BROKER_GRANTS)(agentPluginsVerify)).toBe(true);
+  expect(githubGrantOf(BROKER_GRANTS)(agentPluginsVerify)).toStrictEqual(
+    Option.some({ permissions: { metadata: "read" }, repositories: ["agent-plugins"] }),
   );
-  expect(isSharedGranted(BROKER_GRANTS.shared)(skillsVerify)).toBe(false);
+  expect(isSharedGranted(BROKER_GRANTS.shared)(agentPluginsVerify)).toBe(false);
 });
 
 test("oxlint の 2 ライブラリ・sts2・pod-rattle と切り出した 10 リポジトリの verify.yml と cache.yml は実テーブルで許可される", () => {
