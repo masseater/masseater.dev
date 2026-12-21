@@ -125,7 +125,6 @@ type Scene = Readonly<{
   openPulls: Readonly<Record<string, number>>;
   commit: Answer;
   graphql: Answer;
-  sashi: Answer;
 }>;
 
 /** @hime5 sundries.tools.sloppedia.test.created */
@@ -145,7 +144,6 @@ const DEFAULT_SCENE: Scene = {
   openPulls: {},
   commit: created({ content: { sha: "file-sha" }, commit: { sha: "commit-sha" } }),
   graphql: ok({ data: { enablePullRequestAutoMerge: {} } }),
-  sashi: ok({ references: [] }),
 };
 
 /** @hime5 sundries.tools.sloppedia.test.support-scene */
@@ -346,11 +344,6 @@ const routes: readonly Route[] = [
     method: "POST",
     match: exactPath("/graphql"),
     answer: ({ graphql }) => graphql,
-  },
-  {
-    method: "GET",
-    match: exactPath("/sashi/references.json"),
-    answer: ({ sashi }) => sashi,
   },
 ];
 

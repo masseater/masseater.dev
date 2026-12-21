@@ -27,7 +27,6 @@ const worker = Effect.gen(function* worker() {
   const TOOL_CALLS = yield* AnalyticsEngine.Dataset("ToolCalls", { dataset: TOOL_CALL_DATASET });
   return yield* Workers.Worker("Mcp", {
     limits: { cpuMs: 200 },
-    compatibility: { flags: ["global_fetch_strictly_public"] },
     name: `${PREFIX}worker`,
     main: "./src/sundries.ts",
     logpush: true,

@@ -6,8 +6,7 @@ const SUNDRIES_BODY = `# Using the sundries tools
 
 ## Writing for the owner
 
-- Call \`list_sashi_references\` before making something for the owner, to see what they point at.
-- \`write_sashi_reference\` and \`write_sloppedia_article\` open a pull request on masseater.dev and merge it when checks pass. They return the pull request and the page URL.
+- \`write_sloppedia_article\` opens a pull request on masseater.dev and merges it when checks pass. It returns the pull request and the page URL.
 
 ## Reading
 
