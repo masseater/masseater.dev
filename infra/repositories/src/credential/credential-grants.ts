@@ -138,6 +138,7 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [grantKeyOf("plover")]: "deploy",
   [grantKeyOf("portfolio")]: "deploy",
   [grantKeyOf("sashi")]: "deploy",
+  [grantKeyOf("seikin-dance")]: "deploy",
   "1478157433": "deploy",
   [grantKeyOf("masseater.dev")]: "deploy",
   [EXPOSURE_GRANT_KEY]: "exposure",

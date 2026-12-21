@@ -225,7 +225,6 @@ const RPP_KIT_ID = "1505448033";
 test.each([
   [STS2_ID, "sts2"],
   [POD_RATTLE_ID, "pod-rattle"],
-  [SEIKIN_DANCE_ID, "seikin-dance"],
 ])(
   "%s（%s）は verify 用の metadata:read だけを自リポジトリ限定で受け取り、Cloudflare や共有キーを持たない",
   (id, name) => {
@@ -251,6 +250,7 @@ test.each([
   [PLOVER_ID, "plover"],
   [PORTFOLIO_ID, "portfolio"],
   [RPP_KIT_ID, "rpp-kit"],
+  [SEIKIN_DANCE_ID, "seikin-dance"],
 ])(
   "%s（%s）は自リポジトリ限定の metadata:read と deploy の Cloudflare 権限だけを受け取り、共有キーを持たない",
   (id, name) => {
