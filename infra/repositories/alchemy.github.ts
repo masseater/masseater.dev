@@ -98,6 +98,11 @@ const PUBLIC_PROFILES: Profiles = {
   "med-db": {
     description: "A database of the songs and videos used in Niconico medleys and collaborations",
   },
+  "rpp-kit": {
+    description:
+      "Reads REAPER project files (.rpp) as typed TypeScript modules, with a Vite plugin and a demo site",
+    homepage: "https://masseater.dev/rpp-kit/",
+  },
   portfolio: {
     description: "The masseater.dev site: blog, Slog and the list of projects",
     homepage: "https://masseater.dev",
