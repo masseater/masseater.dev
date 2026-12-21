@@ -1,7 +1,7 @@
 import { beforeEach, expect, it } from "@effect/vitest";
-import { makeD1 } from "@masseater.dev/d1-test";
 import { authInfoOf } from "@masseater.dev/mcp-tool-call";
 import { createMcpHandler } from "@modelcontextprotocol/server";
+import { makeD1 } from "@r_masseater/d1-test";
 import {
   Array as Arr,
   Cron,

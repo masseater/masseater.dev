@@ -1,11 +1,10 @@
-import type { Edge, RegisteredSeries } from "@masseater.dev/plover/ui";
 import { FLOW_NODE_TYPE } from "@masseater.dev/portal-protocol";
+import type { Edge, RegisteredSeries } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 
 import type { FlowNodeValue, MoneyFlowValue } from "#/money/index.ts";
 
-/** @hime5 portal.money-page.flow.tone */
-export type Tone = "income" | "expense" | "total" | "savings";
+export type Tone = Extract<RegisteredSeries, "income" | "expense" | "total" | "savings">;
 
 /** @hime5 portal.flow.row-height */
 const ROW_HEIGHT = 44;
@@ -48,13 +47,8 @@ export const LINK_FILLS: Readonly<Record<Tone, RegisteredSeries>> = {
   savings: "total-soft",
 };
 
-/** @hime5 portal.flow.text-fills */
-export const TEXT_FILLS: Readonly<Record<Tone, RegisteredSeries>> = {
-  income: "income-text",
-  expense: "expense-text",
-  total: "total-text",
-  savings: "savings-text",
-};
+/** @stability experimental */
+export const textFillOf = (tone: Tone): Extract<RegisteredSeries, `${Tone}-text`> => `${tone}-text`;
 
 /**
  * @hime5 portal.flow.placements

@@ -1,4 +1,4 @@
-import type { LocalizedText } from "@masseater.dev/plover";
+import type { LocalizedText } from "@r_masseater/plover";
 import { Schema } from "effect";
 
 import { messages } from "#/messages.ts";

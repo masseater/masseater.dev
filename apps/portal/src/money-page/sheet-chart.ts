@@ -1,6 +1,6 @@
-import type { MarkShape, RegisteredSeries } from "@masseater.dev/plover/ui";
 import { BALANCE_SHEET_SECTION } from "@masseater.dev/portal-protocol";
 import type { BalanceSheetSection } from "@masseater.dev/portal-protocol";
+import type { MarkShape, RegisteredSeries } from "@r_masseater/plover/ui";
 
 /**
  * @hime5 portal.money-page.sheet-chart.sheet-series

@@ -1,6 +1,6 @@
-import { verbatim } from "@masseater.dev/plover";
-import { Frame, Icon, Image, Link, Overlay, Text, VisuallyHidden } from "@masseater.dev/plover/ui";
-import type { HtmlElement, ImagePriority } from "@masseater.dev/plover/ui";
+import { verbatim } from "@r_masseater/plover";
+import { Frame, Icon, Image, Link, Overlay, Text, VisuallyHidden } from "@r_masseater/plover/ui";
+import type { HtmlElement, ImagePriority } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 import { Play } from "lucide";
 

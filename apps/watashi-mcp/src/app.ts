@@ -1,6 +1,6 @@
-import { page, pages, verbatim } from "@masseater.dev/plover";
-import type { PageHead } from "@masseater.dev/plover";
-import { NotFoundHeading, Main } from "@masseater.dev/plover/ui";
+import { page, pages, verbatim } from "@r_masseater/plover";
+import type { PageHead } from "@r_masseater/plover";
+import { NotFoundHeading, Main } from "@r_masseater/plover/ui";
 
 import { SITE_NAME } from "#/config/index.ts";
 import { messages } from "#/messages.ts";

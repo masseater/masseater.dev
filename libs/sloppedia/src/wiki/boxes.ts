@@ -1,6 +1,6 @@
-import { verbatim } from "@masseater.dev/plover";
-import { Badge, Cluster, Heading, List, Section, Surface, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { verbatim } from "@r_masseater/plover";
+import { Badge, Cluster, Heading, List, Section, Surface, Text } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";

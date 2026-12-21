@@ -3,8 +3,8 @@ import {
   d1Tasks,
   deployCheckedBy,
   rejectsUnauthenticated,
-} from "@masseater.dev/cloudflare-account/run-tasks";
-import { plover } from "@masseater.dev/plover/vite";
+} from "@r_masseater/cloudflare-site/run-tasks";
+import { plover } from "@r_masseater/plover/vite";
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 

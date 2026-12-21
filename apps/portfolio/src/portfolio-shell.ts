@@ -1,4 +1,4 @@
-import { layout } from "@masseater.dev/plover";
+import { layout } from "@r_masseater/plover";
 
 import { AppRoute } from "#/config/index.ts";
 

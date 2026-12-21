@@ -1,5 +1,5 @@
-import { layout } from "@masseater.dev/plover";
 import { WikiLayout } from "@masseater.dev/sloppedia";
+import { layout } from "@r_masseater/plover";
 
 import { AppRoute } from "#/routes.ts";
 import { articleTimes } from "#/wiki-page/index.ts";

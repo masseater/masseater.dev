@@ -1,7 +1,7 @@
-import { verbatim } from "@masseater.dev/plover";
-import { Indent, Link, List, Surface, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement, IndentLevel } from "@masseater.dev/plover/ui";
 import type { Heading } from "@masseater.dev/sloppedia";
+import { verbatim } from "@r_masseater/plover";
+import { Indent, Link, List, Surface, Text } from "@r_masseater/plover/ui";
+import type { HtmlElement, IndentLevel } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 

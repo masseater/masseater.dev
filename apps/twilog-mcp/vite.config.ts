@@ -1,4 +1,4 @@
-import { ownerSiteRun, rejectsUnauthenticated } from "@masseater.dev/cloudflare-account/run-tasks";
+import { ownerSiteRun, rejectsUnauthenticated } from "@r_masseater/cloudflare-site/run-tasks";
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 

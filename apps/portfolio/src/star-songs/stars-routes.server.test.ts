@@ -1,5 +1,5 @@
 import type { D1Database } from "@cloudflare/workers-types";
-import { makeD1 } from "@masseater.dev/d1-test";
+import { makeD1 } from "@r_masseater/d1-test";
 import {
   Array as Arr,
   Effect,

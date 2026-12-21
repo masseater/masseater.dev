@@ -1,7 +1,7 @@
 import { Workers } from "@alchemy.run/cloudflare";
 import type { D1, R2 } from "@alchemy.run/cloudflare";
-import { JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
-import { ownerMcpAccess } from "@masseater.dev/cloudflare-account/owner-access";
+import { JAPAN_PLACEMENT } from "@r_masseater/cloudflare-site/japan";
+import { ownerMcpAccess } from "@r_masseater/cloudflare-site/owner-access";
 import { Effect } from "effect";
 
 import { PREFIX } from "./src/app-name.ts";

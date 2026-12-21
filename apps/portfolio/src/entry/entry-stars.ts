@@ -1,6 +1,6 @@
-import { formatNumber } from "@masseater.dev/plover";
-import { Cluster, Text, VisuallyHidden } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { formatNumber } from "@r_masseater/plover";
+import { Cluster, Text, VisuallyHidden } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 

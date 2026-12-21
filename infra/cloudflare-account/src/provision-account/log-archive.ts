@@ -1,10 +1,9 @@
 import { ApiToken, CloudflareEnvironment, Logpush } from "@alchemy.run/cloudflare";
 import type { R2 } from "@alchemy.run/cloudflare";
+import { japanBucket, japanBucketName } from "@r_masseater/cloudflare-site/japan-bucket";
 import { all, map, mapEffect } from "alchemy/Output";
 import { sha256 } from "alchemy/Util";
 import { Effect, Option, Redacted } from "effect";
-
-import { japanBucket, japanBucketName } from "#/api/index.ts";
 
 /** @hime5 cloudflare-account.log-archive.retention-days */
 const RETENTION_DAYS = 30;

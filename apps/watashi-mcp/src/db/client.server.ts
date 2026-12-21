@@ -1,6 +1,6 @@
 import type { D1Database } from "@cloudflare/workers-types";
-import { drizzleD1Layer, withDrizzleD1 } from "@masseater.dev/plover/d1";
-import type { D1Drizzle } from "@masseater.dev/plover/d1";
+import { drizzleD1Layer, withDrizzleD1 } from "@r_masseater/plover/d1";
+import type { D1Drizzle } from "@r_masseater/plover/d1";
 import { Context } from "effect";
 import type { Effect, Layer } from "effect";
 

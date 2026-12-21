@@ -1,5 +1,5 @@
-import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
-import { page, pages, verbatim } from "@masseater.dev/plover";
+import { pathSitePages } from "@r_masseater/cloudflare-site/path-site-pages";
+import { page, pages, verbatim } from "@r_masseater/plover";
 
 import { AppRoute, BASE_PATH, siteName } from "#/config/index.ts";
 import { DemoPage } from "#/demo/index.ts";

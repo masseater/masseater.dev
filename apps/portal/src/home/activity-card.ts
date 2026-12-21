@@ -1,5 +1,5 @@
-import { Heading, Link, Rows, Stack, Text, Tone } from "@masseater.dev/plover/ui";
-import type { HeadingElement, HtmlElement } from "@masseater.dev/plover/ui";
+import { Heading, Link, Rows, Stack, Text, Tone } from "@r_masseater/plover/ui";
+import type { HeadingElement, HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 

@@ -1,5 +1,5 @@
-import { settled } from "@masseater.dev/plover";
-import { Grid, Page } from "@masseater.dev/plover/ui";
+import { settled } from "@r_masseater/plover";
+import { Grid, Page } from "@r_masseater/plover/ui";
 import { Option, Schema } from "effect";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";

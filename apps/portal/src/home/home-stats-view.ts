@@ -1,6 +1,6 @@
-import { formatNumber, shown, together, verbatim } from "@masseater.dev/plover";
-import { Grid } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { formatNumber, shown, together, verbatim } from "@r_masseater/plover";
+import { Grid } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Schema } from "effect";
 import { Html } from "effect/ui/html";
 

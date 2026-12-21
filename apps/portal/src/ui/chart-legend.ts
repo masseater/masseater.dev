@@ -1,6 +1,6 @@
-import type { LocalizedText } from "@masseater.dev/plover";
-import { Cluster, Series, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement, RegisteredSeries } from "@masseater.dev/plover/ui";
+import type { LocalizedText } from "@r_masseater/plover";
+import { Cluster, Series, Text } from "@r_masseater/plover/ui";
+import type { HtmlElement, RegisteredSeries } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 

@@ -1,4 +1,4 @@
-import { settled, verbatim } from "@masseater.dev/plover";
+import { settled, verbatim } from "@r_masseater/plover";
 import {
   Disclosure,
   DisclosureSummary,
@@ -9,8 +9,8 @@ import {
   Surface,
   Text,
   Tone,
-} from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+} from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Component } from "effect/ui";
 import { Html } from "effect/ui/html";

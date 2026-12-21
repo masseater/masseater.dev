@@ -1,6 +1,6 @@
-import { shown, verbatim } from "@masseater.dev/plover";
-import { Link, Text, Tone } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { shown, verbatim } from "@r_masseater/plover";
+import { Link, Text, Tone } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 

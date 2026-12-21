@@ -1,6 +1,6 @@
-import { verbatim } from "@masseater.dev/plover";
-import { Icon, Link, SidebarItem, SidebarLabel, Stack, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { verbatim } from "@r_masseater/plover";
+import { Icon, Link, SidebarItem, SidebarLabel, Stack, Text } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 import { LayoutDashboard } from "lucide";
 

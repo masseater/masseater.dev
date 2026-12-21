@@ -1,7 +1,7 @@
 import { Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
-import { japanDatabase } from "@masseater.dev/cloudflare-account/japan-database";
-import { website } from "@masseater.dev/plover/stack";
+import { japanDatabase } from "@r_masseater/cloudflare-site/japan-database";
+import { website } from "@r_masseater/plover/stack";
 import { makeRandom, Stage } from "alchemy";
 import { Effect, Hash, Option } from "effect";
 

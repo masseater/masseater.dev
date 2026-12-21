@@ -1,5 +1,5 @@
-import { webRoutes } from "@masseater.dev/plover/worker";
 import { CONVERSATIONS_PATH } from "@masseater.dev/watashi-protocol";
+import { webRoutes } from "@r_masseater/plover/worker";
 
 import { MCP_PATH, MEMORIES_PATH } from "#/config/index.ts";
 

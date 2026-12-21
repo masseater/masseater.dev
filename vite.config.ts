@@ -25,7 +25,7 @@ const repository = await repositoryConfig({
       },
       {
         name: "plover",
-        enablers: ["@masseater.dev/plover"],
+        enablers: ["@r_masseater/plover"],
         entryPointRole: "runtime",
         entryPoints: ["src/**/*.server.ts"],
         alwaysUsed: ["src/generated/plover.ts", "src/styles.css"],
@@ -51,7 +51,6 @@ const repository = await repositoryConfig({
         files: ["apps/*/drizzle/**/*.sql", "{apps,libs}/*/migrations/**/*.sql"],
         text: "> statement-breakpoint",
       },
-      { files: ["**/*.test.ts"], text: "@vitest-environment happy-dom" },
     ],
   },
   textlint: {

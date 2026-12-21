@@ -1,4 +1,4 @@
-import { makeD1, makeR2 } from "@masseater.dev/d1-test";
+import { makeD1, makeR2 } from "@r_masseater/d1-test";
 import {
   Array as Arr,
   Effect,

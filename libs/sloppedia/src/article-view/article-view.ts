@@ -1,5 +1,5 @@
-import { Split, Main } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { Split, Main } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 

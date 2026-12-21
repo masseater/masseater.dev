@@ -1,8 +1,8 @@
-import { shown, together, verbatim } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
-import { Cluster, Code, Grid, Link, Stack, Text, Tone } from "@masseater.dev/plover/ui";
-import type { HtmlElement, RegisteredTone } from "@masseater.dev/plover/ui";
 import type { CredentialState } from "@masseater.dev/portal-protocol";
+import { shown, together, verbatim } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
+import { Cluster, Code, Grid, Link, Stack, Text, Tone } from "@r_masseater/plover/ui";
+import type { HtmlElement, RegisteredTone } from "@r_masseater/plover/ui";
 import { Array as Arr, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 

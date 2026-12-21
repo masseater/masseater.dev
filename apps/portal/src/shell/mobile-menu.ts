@@ -1,4 +1,4 @@
-import { Drawer, Heading } from "@masseater.dev/plover/ui";
+import { Drawer, Heading } from "@r_masseater/plover/ui";
 import { Option, Predicate, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";

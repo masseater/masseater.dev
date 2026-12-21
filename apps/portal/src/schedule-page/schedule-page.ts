@@ -1,4 +1,5 @@
-import { shown, verbatim } from "@masseater.dev/plover";
+import type { ScheduleDetail, ScheduleRun } from "@masseater.dev/portal-protocol";
+import { shown, verbatim } from "@r_masseater/plover";
 import {
   Cluster,
   Disclosure,
@@ -9,9 +10,8 @@ import {
   Split,
   Stack,
   Text,
-} from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
-import type { ScheduleDetail, ScheduleRun } from "@masseater.dev/portal-protocol";
+} from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import type { View } from "effect/ui";
 import { Html } from "effect/ui/html";

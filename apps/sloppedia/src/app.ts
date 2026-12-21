@@ -1,5 +1,5 @@
-import { pathSitePages } from "@masseater.dev/cloudflare-account/path-site-pages";
-import { page, pages } from "@masseater.dev/plover";
+import { pathSitePages } from "@r_masseater/cloudflare-site/path-site-pages";
+import { page, pages } from "@r_masseater/plover";
 import { Array as Arr, Effect } from "effect";
 
 import { articleSlugs, preloadBody } from "#/article/index.ts";

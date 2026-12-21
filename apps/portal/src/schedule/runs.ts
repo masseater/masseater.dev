@@ -1,5 +1,5 @@
-import type { LocalizedText } from "@masseater.dev/plover";
 import type { ScheduleRun } from "@masseater.dev/portal-protocol";
+import type { LocalizedText } from "@r_masseater/plover";
 import { DateTime, Option, pipe } from "effect";
 
 import { messages } from "#/config/index.ts";

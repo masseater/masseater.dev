@@ -1,5 +1,6 @@
-import { shown, together, verbatim } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
+import type { ScheduleRun, ScheduleView } from "@masseater.dev/portal-protocol";
+import { shown, together, verbatim } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
 import {
   Cluster,
   ColumnHeadings,
@@ -9,9 +10,8 @@ import {
   TableCell,
   TableRow,
   Text,
-} from "@masseater.dev/plover/ui";
-import type { ColumnHeading, HtmlElement } from "@masseater.dev/plover/ui";
-import type { ScheduleRun, ScheduleView } from "@masseater.dev/portal-protocol";
+} from "@r_masseater/plover/ui";
+import type { ColumnHeading, HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import type { View } from "effect/ui";
 import { Html } from "effect/ui/html";

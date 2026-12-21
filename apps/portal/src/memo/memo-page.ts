@@ -1,6 +1,6 @@
-import { shown } from "@masseater.dev/plover";
-import type { Confirmed } from "@masseater.dev/plover";
-import { EmptyState } from "@masseater.dev/plover/ui";
+import { shown } from "@r_masseater/plover";
+import type { Confirmed } from "@r_masseater/plover";
+import { EmptyState } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 import { Command, Router } from "effect/ui";
 import { Html } from "effect/ui/html";

@@ -1,8 +1,0 @@
-{
-  "extends": "../../tsconfig.json",
-  "include": ["src", "*.ts", "bin"],
-  "compilerOptions": {
-    "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "types": ["node", "@cloudflare/workers-types", "@r_masseater/msch/vite"]
-  }
-}

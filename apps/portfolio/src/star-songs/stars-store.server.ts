@@ -1,4 +1,4 @@
-import type { D1Drizzle } from "@masseater.dev/plover/d1";
+import type { D1Drizzle } from "@r_masseater/plover/d1";
 import { and, count, eq } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
 import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";

@@ -1,5 +1,5 @@
-import { shown, together } from "@masseater.dev/plover";
-import { Stack } from "@masseater.dev/plover/ui";
+import { shown, together } from "@r_masseater/plover";
+import { Stack } from "@r_masseater/plover/ui";
 import { Schema } from "effect";
 import { Html } from "effect/ui/html";
 

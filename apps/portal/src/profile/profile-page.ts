@@ -1,4 +1,4 @@
-import { settled, shown } from "@masseater.dev/plover";
+import { settled, shown } from "@r_masseater/plover";
 import { Option, Schema } from "effect";
 import { Html } from "effect/ui/html";
 

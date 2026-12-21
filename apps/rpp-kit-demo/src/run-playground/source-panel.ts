@@ -1,6 +1,6 @@
-import { verbatim } from "@masseater.dev/plover";
-import { Button, Cluster, Stack, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { verbatim } from "@r_masseater/plover";
+import { Button, Cluster, Stack, Text } from "@r_masseater/plover/ui";
+import type { ButtonVariant, HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Function, Option, pipe } from "effect";
 import { Command } from "effect/ui";
 import type { Component } from "effect/ui";
@@ -22,7 +22,7 @@ const FOCUSABLE = "0";
 /** @hime5 rpp-kit-demo.source-panel.skipped */
 const SKIPPED = "-1";
 
-const variantOf = (active: boolean): "solid" | "ghost" => {
+const variantOf = (active: boolean): Extract<ButtonVariant, "solid" | "ghost"> => {
   if (active) {
     return "solid";
   }

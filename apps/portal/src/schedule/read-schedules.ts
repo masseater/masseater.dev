@@ -1,5 +1,5 @@
-import { Access, Query } from "@masseater.dev/plover";
 import { ScheduleViewSchema } from "@masseater.dev/portal-protocol";
+import { Access, Query } from "@r_masseater/plover";
 import { Schema } from "effect";
 
 import { PortalFailed } from "#/api/index.ts";

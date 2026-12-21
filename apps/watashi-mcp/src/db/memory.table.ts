@@ -1,4 +1,4 @@
-import { searchKeyColumns } from "@masseater.dev/like-pattern/column";
+import { searchKeyColumns } from "@r_masseater/like-pattern/column";
 import { integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 import { retractableColumns } from "./retractable.ts";

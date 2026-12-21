@@ -1,6 +1,6 @@
 import type { D1Database } from "@cloudflare/workers-types";
-import { withDrizzleD1 } from "@masseater.dev/plover/d1";
 import type { McpServer } from "@modelcontextprotocol/server";
+import { withDrizzleD1 } from "@r_masseater/plover/d1";
 import { Effect } from "effect";
 
 import { RequestsDb } from "./claude-requests.ts";
