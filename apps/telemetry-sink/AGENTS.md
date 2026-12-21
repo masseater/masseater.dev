@@ -1,6 +1,6 @@
 # telemetry-sink
 
-This workspace is `telemetry.masseater.dev`. The `telemetry` hook of the mstyle plugin in masseater/skills sends one zstd-compressed JSON batch per turn of a Claude Code session, holding only traces (the paths that tools touched, the skills read and offered, the hooks that fired) and never the content, and this Worker keeps it in R2. The Worker only writes. Reading goes through R2 itself with the owner's Cloudflare access, never through this endpoint, so a leaked key can only add data.
+This workspace is `telemetry.masseater.dev`. The `telemetry` hook of the mstyle plugin in masseater/agent-plugins sends one zstd-compressed JSON batch per turn of a Claude Code session, holding only traces (the paths that tools touched, the skills read and offered, the hooks that fired) and never the content, and this Worker keeps it in R2. The Worker only writes. Reading goes through R2 itself with the owner's Cloudflare access, never through this endpoint, so a leaked key can only add data.
 
 It also takes OTLP/HTTP JSON at `POST /v1/traces`, `POST /v1/logs` and `POST /v1/metrics`: desktop-shell forwards traces and logs from every desktop app, and the libraries send their usage counts as metrics.
 

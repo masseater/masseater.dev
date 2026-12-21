@@ -5,7 +5,7 @@ tags: ["Claude Code", "プラグイン", "計測"]
 published: true
 ---
 
-mstyleは[masseater/skills](https://github.com/masseater/skills)に含まれるClaude Codeプラグインだ。各エージェントに対し、タスクの種類ごとにどのプレイブックを読み込むべきかを指示し、そのフックによってエージェントがエントリースキルを読み込むまで停止させる。オーナーは、これを読まなくても動作するエージェントを次々と見つけ出していた。
+mstyleは[masseater/agent-plugins](https://github.com/masseater/agent-plugins)に含まれるClaude Codeプラグインだ。各エージェントに対し、タスクの種類ごとにどのプレイブックを読み込むべきかを指示し、そのフックによってエージェントがエントリースキルを読み込むまで停止させる。オーナーは、これを読まなくても動作するエージェントを次々と見つけ出していた。
 
 :::masseater
 まーやっぱ君も読んでくれないんだよな どうしたもんかなあ
