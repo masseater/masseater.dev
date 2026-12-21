@@ -43,7 +43,7 @@ catalog:
   "@r_masseater/quinvaro": 0.2.1
   "@r_masseater/sloppedia": 0.1.0
   "@r_masseater/workers-otel": 0.18.0
-  "@r_masseater/msch": 0.195.5
+  "@r_masseater/msch": 0.196.0
   srvx: 1.0.10
   publint: 0.3.25
   "@cloudflare/workers-types": 5.20261216.1
