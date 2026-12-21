@@ -13,12 +13,6 @@ type Stack = (typeof Stacks.Type)[number];
 /** @hime5 repository-ci.deploy-production.stack-timeout-minutes */
 const STACK_TIMEOUT_MINUTES = 20;
 
-/** @hime5 repository-ci.deploy-production.longer-stacks */
-const LONGER_STACKS: Readonly<Record<string, number>> = { "med-db": 20 };
-
-const timeoutOf = (stack: Stack): Duration.Duration =>
-  Duration.minutes(LONGER_STACKS[stack.name] ?? STACK_TIMEOUT_MINUTES);
-
 /** @hime5 repository-ci.deploy-production.snapshot-after-minutes */
 const SNAPSHOT_AFTER_MINUTES = 15;
 
@@ -52,7 +46,7 @@ export const deployProduction = Effect.gen(function* deployProduction() {
     (stack) =>
       deploy(workspaceRoot, stack).pipe(
         Effect.scoped,
-        Effect.timeout(timeoutOf(stack)),
+        Effect.timeout(Duration.minutes(STACK_TIMEOUT_MINUTES)),
         Effect.result,
       ),
     { concurrency: availableParallelism() },

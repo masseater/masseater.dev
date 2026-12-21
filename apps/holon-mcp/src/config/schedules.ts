@@ -37,11 +37,11 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
       purpose:
         "直近 7 日にニコニコ動画へ投稿されたメドレーを、メドDB のデータにちょうど 1 ファイルずつ載せる。",
       sources:
-        "ニコニコ動画のスナップショット検索 API が返す、メドレーの 4 つのタグに完全一致する直近 7 日の動画と、masseater/masseater.dev の apps/med-db/data/videos にある登録済みの動画。",
-      work: "apps/med-db/docs/import-new-medleys.md の手順で取り込む。登録済みの動画には何も書き込まない。",
+        "ニコニコ動画のスナップショット検索 API が返す、メドレーの 4 つのタグに完全一致する直近 7 日の動画と、masseater/med-db の apps/med-db/data/videos にある登録済みの動画。",
+      work: "masseater/med-db の apps/med-db/docs/import-new-medleys.md の手順で取り込む。登録済みの動画には何も書き込まない。",
       report:
         "足した件数と、足すか結び付けた動画の contentId とタイトルを、このスレッドに書く。何も無ければ「新着なし」の 1 行にする。",
-      done: "期間中の動画がすべて main の apps/med-db/data/videos にちょうど 1 ファイルずつあり、このスレッドが resolve されている。",
+      done: "期間中の動画がすべて masseater/med-db の main の apps/med-db/data/videos にちょうど 1 ファイルずつあり、このスレッドが resolve されている。",
     }),
   },
   {

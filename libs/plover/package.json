@@ -37,7 +37,6 @@
     "./sourcemaps": "./src/sourcemaps.ts",
     "./ui": "./src/ui.ts",
     "./theme": "./src/theme.ts",
-    "./kit.css": "./src/design-system/kit.css",
     "./harness": "./src/harness.ts"
   },
   "dependencies": {

@@ -32,7 +32,6 @@ export default defineConfig({
       "deploy:bootstrap": {
         command: "ALCHEMY_STAGE=prod alchemy deploy --yes",
         cache: false,
-        dependsOn: ["labs#deploy:bootstrap"],
       },
       "deploy:production": checkedBy([
         servesPage({ url: `${portfolio.url}/`, marker: OG_TITLE }),

@@ -80,7 +80,6 @@ const PROFILES = {
 const REPOSITORY_IDS = {
   "agent-plugins": "1416128320",
   "ai-produced": "1403877758",
-  "ai-produced-site": "1504378101",
   aredoko: "1432805145",
   "awesome-effect-ts-libraries": "1492112809",
   "decision-bench": "1504377893",
@@ -129,7 +128,6 @@ export const EXPOSURE_GRANT_KEY = grantKeyOf("masseater.dev", "exposure");
 const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   "1403864815": "access",
   [grantKeyOf("ai-produced")]: "deploy",
-  [grantKeyOf("ai-produced-site")]: "deploy",
   [grantKeyOf("decision-bench")]: "deploy",
   [grantKeyOf("labs")]: "deploy",
   [grantKeyOf("med-db")]: "deploy",
@@ -218,7 +216,6 @@ export const [, MASSEATER_DEV_GITHUB_GRANT] = releaseGrant("masseater.dev");
 /** @hime5 repositories.credential-grants.verify-only-repositories */
 const VERIFY_ONLY_REPOSITORIES: readonly GrantedRepository[] = [
   "agent-plugins",
-  "ai-produced-site",
   "decision-bench",
   "fu4",
   "fumx",
