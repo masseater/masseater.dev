@@ -1,14 +1,15 @@
 import type { Ruleset } from "@alchemy.run/cloudflare";
-import { portfolio } from "@masseater.dev/cloudflare-account/portfolio";
 import { Array as Arr, Record as Rec, String as Str, pipe } from "effect";
 
-/** @hime5 portfolio.moved-hosts.moved-status */
+import { portfolio } from "#/describe-portfolio/index.ts";
+
+/** @hime5 cloudflare-account.moved-hosts.moved-status */
 const MOVED_STATUS = 301;
 
-/** @hime5 portfolio.moved-hosts.trailing-slash */
+/** @hime5 cloudflare-account.moved-hosts.trailing-slash */
 const TRAILING_SLASH = "/";
 
-/** @hime5 portfolio.moved-hosts.start */
+/** @hime5 cloudflare-account.moved-hosts.start */
 const START = 0;
 
 const withoutTrailingSlash = (url: string): string => {
@@ -18,16 +19,16 @@ const withoutTrailingSlash = (url: string): string => {
   return url;
 };
 
-/** @hime5 portfolio.config.moved-hosts.moved-host */
+/** @hime5 cloudflare-account.moved-hosts.moved-host */
 export type MovedHost = Readonly<{ id: string; host: string; target: string }>;
 
-/** @hime5 portfolio.moved-hosts.path-only-targets */
+/** @hime5 cloudflare-account.moved-hosts.path-only-targets */
 const pathOnlyTargets: Readonly<Record<string, string>> = {
   holons: `${portfolio.url}/holons`,
   sashi: `${portfolio.url}/sashi`,
 };
 
-/** @hime5 portfolio.moved-hosts.targets */
+/** @hime5 cloudflare-account.moved-hosts.targets */
 const targets: Readonly<Record<string, string>> = {
   ...pipe(portfolio.externalSections, Rec.map(withoutTrailingSlash)),
   ...pathOnlyTargets,
@@ -55,6 +56,16 @@ const movedHostRule = ({ host, target }: MovedHost): Ruleset.Rule => ({
     },
   },
 });
+
+/** @hime5 cloudflare-account.moved-hosts.www-prefix */
+const WWW_PREFIX = "www.";
+
+export const wwwRedirectRule = (zone: string): Ruleset.Rule =>
+  movedHostRule({
+    id: "WwwRedirect",
+    host: `${WWW_PREFIX}${zone}`,
+    target: withoutTrailingSlash(portfolio.url),
+  });
 
 export const movedHostRules = (hosts: readonly MovedHost[]): Ruleset.Rule[] =>
   pipe(

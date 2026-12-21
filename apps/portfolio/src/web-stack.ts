@@ -9,8 +9,11 @@ import { site } from "#/config/index.ts";
 
 import { APP_NAME } from "./app-name.ts";
 
-/** @hime5 portfolio.web-stack.domain */
-const DOMAIN = new URL(site.url).hostname;
+/**
+ * @hime5 portfolio.web-stack.domain
+ * @internal
+ */
+export const DOMAIN = new URL(site.url).hostname;
 
 /**
  * @hime5 portfolio.web-stack.production-stage

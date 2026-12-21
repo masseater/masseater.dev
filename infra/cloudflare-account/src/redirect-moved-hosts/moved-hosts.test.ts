@@ -1,8 +1,8 @@
 import { expect, test } from "vite-plus/test";
 
-import { movedHostRules, movedHosts } from "./moved-hosts.ts";
+import { movedHostRules, movedHosts, wwwRedirectRule } from "./moved-hosts.ts";
 
-/** @hime5 portfolio.moved-hosts.test.hosts */
+/** @hime5 cloudflare-account.moved-hosts.test.hosts */
 const hosts = movedHosts("example.test");
 
 test("every external section's old subdomain maps to its path on the zone", () => {
@@ -38,6 +38,21 @@ test("the redirect keeps the path and the query string and is permanent", () => 
         targetUrl: {
           expression: 'concat("https://masseater.dev/sloppedia", http.request.uri.path)',
         },
+      },
+    },
+  });
+});
+
+test("www redirects to the apex of the zone, keeping the path and the query string", () => {
+  expect(wwwRedirectRule("example.test")).toStrictEqual({
+    description: "Redirect www.example.test to https://masseater.dev",
+    expression: 'http.host eq "www.example.test"',
+    action: "redirect",
+    actionParameters: {
+      fromValue: {
+        statusCode: 301,
+        preserveQueryString: true,
+        targetUrl: { expression: 'concat("https://masseater.dev", http.request.uri.path)' },
       },
     },
   });
