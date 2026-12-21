@@ -4,6 +4,5 @@ export {
   FONT_ORIGIN,
   FONT_STYLESHEET_ORIGIN,
   OUTDIR,
-  PAGE_URL,
   SITE_DIR,
 } from "./site.ts";

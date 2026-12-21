@@ -1,18 +1,9 @@
-import { portfolio } from "@r_masseater/cloudflare-site/portfolio";
-import {
-  alchemyTasks,
-  checkedBy,
-  d1Tasks,
-  servesPage,
-} from "@r_masseater/cloudflare-site/run-tasks";
+import { alchemyTasks, d1Tasks } from "@r_masseater/cloudflare-site/run-tasks";
 import { LOCKED } from "@r_masseater/msch/locked-inputs";
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
 import { portfolioPlugins } from "./src/vite/index.ts";
-
-/** @hime5 portfolio.vite.config.og-title */
-const OG_TITLE = 'property="og:title"';
 
 export default defineConfig({
   msch: {
@@ -34,14 +25,6 @@ export default defineConfig({
         command: `alchemy state rm --config "\${STATE_CONFIG:-alchemy.run.ts}" --no-input "$STATE_PATH"`,
         cache: false,
       },
-      "deploy:bootstrap": {
-        command: "ALCHEMY_STAGE=prod alchemy deploy --yes",
-        cache: false,
-      },
-      "deploy:production": checkedBy([
-        servesPage({ url: `${portfolio.url}/`, marker: OG_TITLE }),
-        'workers-traces --request https://masseater.dev/_speculation-rules --expect "GET /_speculation-rules" --wait 300',
-      ]),
       build: {
         command: "vp build",
         cache: LOCKED,
