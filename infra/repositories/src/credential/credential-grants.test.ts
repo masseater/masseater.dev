@@ -226,7 +226,6 @@ test.each([
   [STS2_ID, "sts2"],
   [POD_RATTLE_ID, "pod-rattle"],
   [SEIKIN_DANCE_ID, "seikin-dance"],
-  [PLOVER_ID, "plover"],
 ])(
   "%s（%s）は verify 用の metadata:read だけを自リポジトリ限定で受け取り、Cloudflare や共有キーを持たない",
   (id, name) => {
@@ -249,6 +248,7 @@ test.each([
   [DECISION_BENCH_ID, "decision-bench"],
   [OCR_DECIDE_ID, "ocr-decide"],
   [MED_DB_ID, "med-db"],
+  [PLOVER_ID, "plover"],
   [PORTFOLIO_ID, "portfolio"],
   [AI_PRODUCED_SITE_ID, "ai-produced-site"],
 ])(
