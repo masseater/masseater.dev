@@ -44,21 +44,21 @@ catalog:
   "@modelcontextprotocol/client": 2.5.0
   "@modelcontextprotocol/server": 2.5.0
   "@paper-design/shaders": 0.0.84
-  "@r_masseater/agent-effect-plugins": 0.18.2
+  "@r_masseater/agent-effect-plugins": 0.18.3
   "@r_masseater/h56m": 0.18.0
-  "@r_masseater/intent-book": 0.16.1
+  "@r_masseater/intent-book": 0.16.2
   "@r_masseater/cloudflare-site": 0.1.2
   "@r_masseater/d1-test": 0.1.0
   "@r_masseater/like-pattern": 0.1.0
-  "@r_masseater/node-repo": 0.17.1
+  "@r_masseater/node-repo": 0.17.2
   "@r_masseater/og-card": 0.1.0
   "@r_masseater/plover": 0.1.0
   "@r_masseater/quinvaro": 0.2.1
   "@r_masseater/react-ui": 0.6.4
   "@r_masseater/workers-otel": 0.18.0
-  "@r_masseater/web-vitals-flow": 0.12.1
-  "@r_masseater/workers-tracing": 0.20.1
-  "@r_masseater/msch": 0.195.3
+  "@r_masseater/web-vitals-flow": 0.12.4
+  "@r_masseater/workers-tracing": 0.20.4
+  "@r_masseater/msch": 0.195.5
   srvx: 1.0.10
   publint: 0.3.25
   "@cloudflare/workers-types": 5.20261216.1
