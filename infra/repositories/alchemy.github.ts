@@ -192,7 +192,7 @@ const protect = (
   target: Target,
   name: Input<string>,
 ): Effect.Effect<unknown, never, GitHubProviders> =>
-  workflowFilesOf(target.repository).pipe(
+  workflowFilesOf(target.listed).pipe(
     Effect.flatMap((workflows) =>
       Ruleset(`Ruleset${target.repository.id}`, {
         owner: OWNER,

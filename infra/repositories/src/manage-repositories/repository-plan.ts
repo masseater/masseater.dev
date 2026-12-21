@@ -35,6 +35,7 @@ export type Target = Readonly<{
   props: Partial<RepositoryProps>;
   archiving: boolean;
   repository: ManagedRepository;
+  listed: ManagedRepository;
 }>;
 
 const isArchiving = (plan: Plan, repository: ManagedRepository): boolean =>
@@ -71,6 +72,7 @@ const targetOf =
       props: policyOf(plan, repository),
       archiving: isArchiving(plan, repository),
       repository: { ...repository, private: !isPublic(plan, repository) },
+      listed,
     };
   };
 
