@@ -14,7 +14,14 @@ export default mergeConfig(
     plugins: [rpp(), gzipTscWasm()],
   }),
   defineConfig({
-    msch: { fallow: { ignoreDependencies: ["@r_masseater/web-vitals-flow"] } },
+    msch: {
+      fallow: { ignoreDependencies: ["@r_masseater/web-vitals-flow"] },
+      devDependencies: {
+        "The optional peers of @r_masseater/plover are installed here so that the Vite build and the tests resolve the same plover instance":
+          { use: ["instrumentation"] },
+        "plover tests run each built Worker in Miniflare": { dependencies: ["miniflare"] },
+      },
+    },
     run: {
       tasks: {
         "deploy:production": { command: ["web-vitals-flow https://masseater.dev/rpp-kit/"] },
