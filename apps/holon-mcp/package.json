@@ -21,10 +21,10 @@
     "@cloudflare/workers-types": "catalog:",
     "@effect/tsgo": "catalog:stack",
     "@effect/vitest": "catalog:",
-    "@masseater.dev/cloudflare-account": "workspace:*",
-    "@masseater.dev/d1-test": "workspace:*",
-    "@masseater.dev/plover": "workspace:*",
     "@masseater.dev/repositories": "workspace:*",
+    "@r_masseater/cloudflare-site": "catalog:",
+    "@r_masseater/d1-test": "catalog:",
+    "@r_masseater/plover": "catalog:",
     "alchemy": "catalog:stack",
     "typescript": "catalog:stack",
     "vite-plus": "catalog:stack"

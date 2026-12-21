@@ -1,5 +1,5 @@
 import type { D1Database } from "@cloudflare/workers-types";
-import { JAPAN_GENERATION, JAPAN_OBJECT } from "@masseater.dev/cloudflare-account/japan";
+import { JAPAN_GENERATION, JAPAN_OBJECT } from "@r_masseater/cloudflare-site/japan";
 import { run, runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import type { Run } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { Effect, Layer, Logger } from "effect";

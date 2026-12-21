@@ -1,5 +1,5 @@
-import { pages } from "@masseater.dev/plover";
-import { NotFoundHeading } from "@masseater.dev/plover/ui";
+import { pages } from "@r_masseater/plover";
+import { NotFoundHeading } from "@r_masseater/plover/ui";
 
 import { SITE_NAME, messages } from "#/config/index.ts";
 import { AppRoute } from "#/routes/index.ts";

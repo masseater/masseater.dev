@@ -1,4 +1,4 @@
-import { workerStarts } from "@masseater.dev/plover/worker-startup";
+import { workerStarts } from "@r_masseater/plover/worker-startup";
 import { expect, test } from "vite-plus/test";
 
 /** @hime5 holon-mcp.holon.startup.test.bundling */

@@ -1,4 +1,4 @@
-import { server } from "@masseater.dev/plover/worker";
+import { server } from "@r_masseater/plover/worker";
 import { env } from "cloudflare:workers";
 import { Effect, Layer } from "effect";
 import { HttpRouter, HttpServerResponse } from "effect/http";

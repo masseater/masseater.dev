@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 
-import { migratedD1 } from "@masseater.dev/d1-test";
-import { verifyPloverApp } from "@masseater.dev/plover/harness";
+import { migratedD1 } from "@r_masseater/d1-test";
+import { verifyPloverApp } from "@r_masseater/plover/harness";
 import { Effect } from "effect";
 import { expect, test } from "vite-plus/test";
 

@@ -1,4 +1,4 @@
-import { sizeSidebar } from "@masseater.dev/plover/ui";
+import { sizeSidebar } from "@r_masseater/plover/ui";
 import { Effect, Option, Queue, Schema, Stream, pipe } from "effect";
 import { Command, Component, Mount } from "effect/ui";
 

@@ -1,4 +1,4 @@
-import { shown } from "@masseater.dev/plover";
+import { shown } from "@r_masseater/plover";
 import { Schema } from "effect";
 import { Html } from "effect/ui/html";
 

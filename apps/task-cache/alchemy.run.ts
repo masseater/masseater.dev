@@ -1,4 +1,4 @@
-import { sampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
+import { sampledStackProps } from "@r_masseater/cloudflare-site/traced-providers";
 import { Stack } from "alchemy";
 import { Effect } from "effect";
 

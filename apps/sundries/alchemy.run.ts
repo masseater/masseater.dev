@@ -1,8 +1,8 @@
 import { AnalyticsEngine, CloudflareEnvironment, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
-import { JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
-import { ownerMcpAccess } from "@masseater.dev/cloudflare-account/owner-access";
-import { sampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
+import { JAPAN_PLACEMENT } from "@r_masseater/cloudflare-site/japan";
+import { ownerMcpAccess } from "@r_masseater/cloudflare-site/owner-access";
+import { sampledStackProps } from "@r_masseater/cloudflare-site/traced-providers";
 import { Stack } from "alchemy";
 import { Effect } from "effect";
 

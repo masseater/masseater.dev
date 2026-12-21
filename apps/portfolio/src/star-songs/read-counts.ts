@@ -1,4 +1,4 @@
-import { Access, Query, withHttpClient } from "@masseater.dev/plover";
+import { Access, Query, withHttpClient } from "@r_masseater/plover";
 import { Effect } from "effect";
 import type { HttpClient } from "effect/http";
 

@@ -1,4 +1,4 @@
-import { verbatim } from "@masseater.dev/plover";
+import { verbatim } from "@r_masseater/plover";
 import {
   Heading,
   Morph,
@@ -7,8 +7,8 @@ import {
   ReadingTitle,
   Stack,
   TitleBar,
-} from "@masseater.dev/plover/ui";
-import type { HeadingElement, HtmlElement } from "@masseater.dev/plover/ui";
+} from "@r_masseater/plover/ui";
+import type { HeadingElement, HtmlElement } from "@r_masseater/plover/ui";
 import { Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";

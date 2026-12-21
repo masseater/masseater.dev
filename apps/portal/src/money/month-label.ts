@@ -1,5 +1,5 @@
-import { verbatim } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
+import { verbatim } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
 import { Option, Predicate, String as Str, pipe } from "effect";
 
 import { messages } from "#/config/index.ts";

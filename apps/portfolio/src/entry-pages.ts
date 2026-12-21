@@ -1,5 +1,5 @@
-import { page, verbatim } from "@masseater.dev/plover";
-import type { PageMap } from "@masseater.dev/plover";
+import { page, verbatim } from "@r_masseater/plover";
+import type { PageMap } from "@r_masseater/plover";
 import { Option } from "effect";
 
 import { CollectionPage } from "#/collection/index.ts";

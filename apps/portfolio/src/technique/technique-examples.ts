@@ -1,7 +1,7 @@
-import { verbatim } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
-import { Image as Picture, Link, Stack, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement, ImagePriority } from "@masseater.dev/plover/ui";
+import { verbatim } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
+import { Image as Picture, Link, Stack, Text } from "@r_masseater/plover/ui";
+import type { HtmlElement, ImagePriority } from "@r_masseater/plover/ui";
 import { Array as Arr, Hash, Match, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";

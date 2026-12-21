@@ -1,4 +1,4 @@
-import { effectWorkerStarts } from "@masseater.dev/plover/worker-startup";
+import { effectWorkerStarts } from "@r_masseater/plover/worker-startup";
 import { expect, test } from "vite-plus/test";
 
 /** @hime5 task-cache.cache.startup.test.bundling */

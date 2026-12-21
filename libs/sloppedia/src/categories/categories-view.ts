@@ -1,5 +1,5 @@
-import { Grid, Heading, Main } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { Grid, Heading, Main } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 
 import { categoriesOf } from "#/article/index.ts";

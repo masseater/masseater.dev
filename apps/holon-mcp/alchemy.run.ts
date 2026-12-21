@@ -1,9 +1,9 @@
 import { AnalyticsEngine, D1, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
-import { JAPAN_DATABASE_HINT, JAPAN_PLACEMENT } from "@masseater.dev/cloudflare-account/japan";
-import { ownerMcpAccess } from "@masseater.dev/cloudflare-account/owner-access";
-import { sampledStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import type { ClaudeRoutine } from "@masseater.dev/repositories/credential-broker";
+import { JAPAN_DATABASE_HINT, JAPAN_PLACEMENT } from "@r_masseater/cloudflare-site/japan";
+import { ownerMcpAccess } from "@r_masseater/cloudflare-site/owner-access";
+import { sampledStackProps } from "@r_masseater/cloudflare-site/traced-providers";
 import { RemovalPolicy, Stack } from "alchemy";
 import { Effect } from "effect";
 

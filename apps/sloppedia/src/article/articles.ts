@@ -1,7 +1,7 @@
-import { Access, Query } from "@masseater.dev/plover";
 import { ArticleSchema, articlesOf } from "@masseater.dev/sloppedia";
 import type { Article } from "@masseater.dev/sloppedia";
 import { Frontmatter } from "@masseater.dev/sloppedia/schema";
+import { Access, Query } from "@r_masseater/plover";
 import { Array as Arr, Effect, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
 
 const frontmatters = (): Record<string, unknown> =>

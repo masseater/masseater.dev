@@ -1,4 +1,4 @@
-import { Series } from "@masseater.dev/plover/ui";
+import { Series } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import type { Note } from "rpp-kit";

@@ -1,5 +1,5 @@
-import { settled, shown } from "@masseater.dev/plover";
-import { Stack } from "@masseater.dev/plover/ui";
+import { settled, shown } from "@r_masseater/plover";
+import { Stack } from "@r_masseater/plover/ui";
 import { Option, Record as Rec, Schema, String as Str, pipe } from "effect";
 import { Html } from "effect/ui/html";
 

@@ -1,4 +1,4 @@
-import type { PageHead, Site, Visibility } from "@masseater.dev/plover";
+import type { PageHead, Site, Visibility } from "@r_masseater/plover";
 import type { PageSources } from "@r_masseater/workers-otel/security-headers";
 import { Array as Arr, pipe } from "effect";
 

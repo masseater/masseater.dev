@@ -1,6 +1,6 @@
 import { AnalyticsEngine } from "@alchemy.run/cloudflare";
-import { japanBucket } from "@masseater.dev/cloudflare-account/japan-bucket";
-import { japanDatabase } from "@masseater.dev/cloudflare-account/japan-database";
+import { japanBucket } from "@r_masseater/cloudflare-site/japan-bucket";
+import { japanDatabase } from "@r_masseater/cloudflare-site/japan-database";
 import { Effect, Option } from "effect";
 
 import { PREFIX } from "./src/app-name.ts";

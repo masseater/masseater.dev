@@ -1,4 +1,4 @@
-import { Main, SidebarFrame, SidebarInset } from "@masseater.dev/plover/ui";
+import { Main, SidebarFrame, SidebarInset } from "@r_masseater/plover/ui";
 import { Mount } from "effect/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";

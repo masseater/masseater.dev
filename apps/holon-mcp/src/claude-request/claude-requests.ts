@@ -1,6 +1,6 @@
 import { failedAt } from "@masseater.dev/mcp-tool-call";
 import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
-import type { D1Drizzle } from "@masseater.dev/plover/d1";
+import type { D1Drizzle } from "@r_masseater/plover/d1";
 import {
   and,
   asc,

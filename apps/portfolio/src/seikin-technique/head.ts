@@ -1,5 +1,5 @@
-import { verbatim } from "@masseater.dev/plover";
-import type { PageHead as PloverHead } from "@masseater.dev/plover";
+import { verbatim } from "@r_masseater/plover";
+import type { PageHead as PloverHead } from "@r_masseater/plover";
 import { Array as Arr, Option, pipe } from "effect";
 
 import { messages } from "#/messages.ts";

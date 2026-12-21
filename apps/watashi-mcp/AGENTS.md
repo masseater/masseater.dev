@@ -8,7 +8,7 @@ Do not write life records from work notes. The reverse is fine; keep the grounds
 
 The ledger tables (`ledger_*`) take bank and card CSVs as the source of truth, so writes keep no revisions. They are therefore exempt from the lint rule that limits writes to `*-writer.server.ts`. The data shape is based on team-mirai/marumie (AGPL-3.0).
 
-- Searched tables have a `search_key` column that SQLite triggers in the migrations keep up to date (see `@masseater.dev/like-pattern`). When a searched column changes, recreate its triggers in a new migration.
+- Searched tables have a `search_key` column that SQLite triggers in the migrations keep up to date (see `@r_masseater/like-pattern`). When a searched column changes, recreate its triggers in a new migration.
 
 - Do not split tools by table. A tool takes the record or view as an argument.
 - Fill the life records from imports such as Twilog by having an AI search, read and organize them, then write with `life_write` (`source: imported`, the post URL as evidence). Add no table or sync job for it.

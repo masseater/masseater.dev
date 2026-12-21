@@ -1,4 +1,4 @@
-import { Access, Command, Confirmation } from "@masseater.dev/plover";
+import { Access, Command, Confirmation } from "@r_masseater/plover";
 
 import { PortalFailed } from "#/api/index.ts";
 import { MemoRetract, Written } from "#/watashi/memo-input.ts";

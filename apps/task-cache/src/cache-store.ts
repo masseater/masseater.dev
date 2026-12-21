@@ -1,6 +1,6 @@
 import type { D1Database } from "@cloudflare/workers-types";
-import { drizzleD1Layer } from "@masseater.dev/plover/d1";
-import type { D1Drizzle } from "@masseater.dev/plover/d1";
+import { drizzleD1Layer } from "@r_masseater/plover/d1";
+import type { D1Drizzle } from "@r_masseater/plover/d1";
 import type { AnalyticsEngineDatasetLike } from "@r_masseater/workers-otel/analytics-engine";
 import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
 import { Context, Effect, Layer } from "effect";

@@ -1,5 +1,5 @@
-import { List, Stack, Text, Tone } from "@masseater.dev/plover/ui";
-import type { HtmlElement, RegisteredTone } from "@masseater.dev/plover/ui";
+import { List, Stack, Text, Tone } from "@r_masseater/plover/ui";
+import type { HtmlElement, RegisteredTone } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 

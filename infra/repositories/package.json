@@ -37,7 +37,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:",
-    "@masseater.dev/plover": "workspace:*",
+    "@r_masseater/plover": "catalog:",
     "@types/node": "catalog:",
     "@types/sshpk": "catalog:",
     "msw": "catalog:",

@@ -1,9 +1,6 @@
 import { SecretsStore, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
-import { ownerAccess } from "@masseater.dev/cloudflare-account/owner-access";
-import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import { ownerStack } from "@masseater.dev/owner-stack";
-import { website } from "@masseater.dev/plover/stack";
 import type {
   CredentialStatusRpc,
   MoneyPortalRpc,
@@ -11,6 +8,9 @@ import type {
   SlidesRpc,
   WatashiPortalRpc,
 } from "@masseater.dev/portal-protocol";
+import { ownerAccess } from "@r_masseater/cloudflare-site/owner-access";
+import { tracedStackProps } from "@r_masseater/cloudflare-site/traced-providers";
+import { website } from "@r_masseater/plover/stack";
 import { Stack } from "alchemy";
 import { Effect } from "effect";
 

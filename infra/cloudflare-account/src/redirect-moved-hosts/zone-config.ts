@@ -1,4 +1,4 @@
-import { portfolio } from "#/describe-portfolio/index.ts";
+import { portfolio } from "@r_masseater/cloudflare-site/portfolio";
 
 import { movedHostRules, movedHosts, wwwRedirectRule } from "./moved-hosts.ts";
 

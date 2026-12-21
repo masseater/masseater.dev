@@ -1,5 +1,5 @@
-import { plain } from "@masseater.dev/plover";
-import { Split, Stack } from "@masseater.dev/plover/ui";
+import { plain } from "@r_masseater/plover";
+import { Split, Stack } from "@r_masseater/plover/ui";
 import { Schema } from "effect";
 
 import { AppRoute } from "#/routes/index.ts";

@@ -1,7 +1,7 @@
-import { verbatim } from "@masseater.dev/plover";
-import type { PageHead } from "@masseater.dev/plover";
 import { messages as wikiMessages } from "@masseater.dev/sloppedia";
 import type { Article } from "@masseater.dev/sloppedia";
+import { verbatim } from "@r_masseater/plover";
+import type { PageHead } from "@r_masseater/plover";
 import { Option } from "effect";
 import { HtmlHead } from "effect/ui/html";
 

@@ -1,5 +1,5 @@
-import { containingPattern } from "@masseater.dev/like-pattern";
-import type { Batched } from "@masseater.dev/plover/d1";
+import { containingPattern } from "@r_masseater/like-pattern";
+import type { Batched } from "@r_masseater/plover/d1";
 import { or } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
 import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";

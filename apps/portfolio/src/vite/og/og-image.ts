@@ -1,4 +1,4 @@
-import { loadFonts, renderPng, sansFontFiles } from "@masseater.dev/og-card/render";
+import { loadFonts, renderPng, sansFontFiles } from "@r_masseater/og-card/render";
 import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
 import { Base64 } from "effect/encoding";
 import type { ReactNode } from "react";

@@ -1,5 +1,5 @@
-import { formatMoney, formatNumber } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
+import { formatMoney, formatNumber } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
 
 /** @stability experimental */
 export const yen = (amount: number): LocalizedText =>

@@ -1,5 +1,5 @@
-import { Cluster, Morph, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { Cluster, Morph, Text } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Option, String as Str, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 

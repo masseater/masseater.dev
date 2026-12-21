@@ -1,7 +1,7 @@
-import { shown } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
-import { Grid, Stack, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { shown } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
+import { Grid, Stack, Text } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import type { View } from "effect/ui";

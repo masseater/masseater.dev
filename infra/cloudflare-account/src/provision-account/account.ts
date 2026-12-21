@@ -1,6 +1,9 @@
+import {
+  cloudflareReader,
+  webAnalyticsReader,
+  agentCredentials,
+} from "@r_masseater/cloudflare-site/japan-bucket";
 import { Effect } from "effect";
-
-import { cloudflareReader, webAnalyticsReader, agentCredentials } from "#/api/index.ts";
 
 import { logArchive } from "./log-archive.ts";
 

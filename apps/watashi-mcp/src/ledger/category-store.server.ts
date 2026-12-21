@@ -1,4 +1,4 @@
-import { containingPattern, searchKeyOf } from "@masseater.dev/like-pattern";
+import { containingPattern, searchKeyOf } from "@r_masseater/like-pattern";
 import { and, asc, eq, inArray, like } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
 import { Array as Arr, Boolean as Bool, Effect, Match, Option, pipe } from "effect";

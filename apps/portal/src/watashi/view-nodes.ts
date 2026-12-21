@@ -1,4 +1,5 @@
-import { verbatim } from "@masseater.dev/plover";
+import type { ViewNode } from "@masseater.dev/watashi-protocol";
+import { verbatim } from "@r_masseater/plover";
 import {
   Cluster,
   Disclosure,
@@ -10,9 +11,8 @@ import {
   Surface,
   Text,
   Tone,
-} from "@masseater.dev/plover/ui";
-import type { HeadingElement, HtmlElement } from "@masseater.dev/plover/ui";
-import type { ViewNode } from "@masseater.dev/watashi-protocol";
+} from "@r_masseater/plover/ui";
+import type { HeadingElement, HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Match, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";

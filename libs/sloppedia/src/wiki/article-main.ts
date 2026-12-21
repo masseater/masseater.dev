@@ -1,6 +1,6 @@
-import { formatDateTime, verbatim } from "@masseater.dev/plover";
-import { Cluster, Heading, Prose, Stack, Text } from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { formatDateTime, verbatim } from "@r_masseater/plover";
+import { Cluster, Heading, Prose, Stack, Text } from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { DateTime } from "effect";
 import type { View } from "effect/ui";
 

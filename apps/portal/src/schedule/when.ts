@@ -1,6 +1,6 @@
-import { formatDateTime, formatList, verbatim } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
 import type { ScheduleView } from "@masseater.dev/portal-protocol";
+import { formatDateTime, formatList, verbatim } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
 import { Array as Arr, DateTime, Option, pipe } from "effect";
 
 import { messages } from "#/config/index.ts";

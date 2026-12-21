@@ -1,6 +1,6 @@
-import type { LocalizedText } from "@masseater.dev/plover";
 import { BALANCE_SHEET_SECTION } from "@masseater.dev/portal-protocol";
 import type { BalanceSheetSection } from "@masseater.dev/portal-protocol";
+import type { LocalizedText } from "@r_masseater/plover";
 import { Array as Arr, Number as Num, pipe } from "effect";
 
 import { messages } from "#/config/index.ts";

@@ -1,8 +1,8 @@
 import { AnalyticsEngine, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
-import { ownerMcpAccess } from "@masseater.dev/cloudflare-account/owner-access";
-import { tracedStackProps } from "@masseater.dev/cloudflare-account/traced-providers";
 import type { AccessOAuth } from "@masseater.dev/repositories/credential-broker";
+import { ownerMcpAccess } from "@r_masseater/cloudflare-site/owner-access";
+import { tracedStackProps } from "@r_masseater/cloudflare-site/traced-providers";
 import { Stack } from "alchemy";
 import { Effect } from "effect";
 

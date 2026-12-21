@@ -1,4 +1,4 @@
-import { verbatim } from "@masseater.dev/plover";
+import { verbatim } from "@r_masseater/plover";
 import {
   Badge,
   Cluster,
@@ -7,8 +7,8 @@ import {
   Scroller,
   Series,
   Text,
-} from "@masseater.dev/plover/ui";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+} from "@r_masseater/plover/ui";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Struct, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -19,7 +19,7 @@ import {
   fillOf,
   LINK_FILLS,
   PLACEMENTS,
-  TEXT_FILLS,
+  textFillOf,
   hasDetail,
   linkTone,
   shareOf,
@@ -87,6 +87,7 @@ const NodeMark = <Msg>({
   const tone = toneOf(placed.node);
   const x = labelX(placed);
   const share = verbatim(shareOf({ value: placed.amount, whole }));
+  const textFill = textFillOf(tone);
   return html.g.key(placed.node.id).children(
     Series(html.rect, { series: fillOf(tone) }).attrs({
       x: String(placed.x),
@@ -94,7 +95,7 @@ const NodeMark = <Msg>({
       width: String(placed.width),
       height: String(placed.height),
     }),
-    Text(Series(html.svgText, { series: TEXT_FILLS[tone] }), {
+    Text(Series(html.svgText, { series: textFill }), {
       bold: true,
       size: "xs",
       numeric: true,

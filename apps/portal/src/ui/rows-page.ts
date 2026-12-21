@@ -1,6 +1,6 @@
-import { shown } from "@masseater.dev/plover";
-import type { LocalizedText } from "@masseater.dev/plover";
-import type { HtmlElement } from "@masseater.dev/plover/ui";
+import { shown } from "@r_masseater/plover";
+import type { LocalizedText } from "@r_masseater/plover";
+import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Schema } from "effect";
 import type { Component, Query } from "effect/ui";
 import { Html } from "effect/ui/html";

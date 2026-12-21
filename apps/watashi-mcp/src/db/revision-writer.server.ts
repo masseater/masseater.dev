@@ -1,4 +1,4 @@
-import type { Batched } from "@masseater.dev/plover/d1";
+import type { Batched } from "@r_masseater/plover/d1";
 import { and, eq, max } from "drizzle-orm";
 import { Array as Arr, Effect, pipe } from "effect";
 
