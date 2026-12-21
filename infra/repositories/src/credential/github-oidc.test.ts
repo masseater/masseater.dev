@@ -125,7 +125,7 @@ test("agent-plugins の verify.yml は実テーブルで許可され、metadata:
   expect(isSharedGranted(BROKER_GRANTS.shared)(agentPluginsVerify)).toBe(false);
 });
 
-test("oxlint の 2 ライブラリ・sts2・pod-rattle と切り出した 10 リポジトリの verify.yml と cache.yml は実テーブルで許可される", () => {
+test("oxlint の 2 ライブラリ・sts2・pod-rattle と切り出した 11 リポジトリの verify.yml と cache.yml は実テーブルで許可される", () => {
   const jobs = pipe(
     [
       { repository: "oxlint-typed-rules", id: "1503930287" },
@@ -141,6 +141,7 @@ test("oxlint の 2 ライブラリ・sts2・pod-rattle と切り出した 10 リ
       { repository: "ocr-decide", id: "1504377942" },
       { repository: "med-db", id: "1504377983" },
       { repository: "portfolio", id: "1504378052" },
+      { repository: "rpp-kit", id: "1505448033" },
     ],
     Arr.flatMap(({ repository, id }) =>
       pipe(
