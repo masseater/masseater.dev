@@ -1,6 +1,6 @@
 {
   "name": "@r_masseater/entry-markdown",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Markdown articles of masseater.dev sites: the Vite plugin that compiles them to MDX modules with frontmatter dates, table of contents and footnote previews, and the Effect UI components those modules render with, built from the plover design system.",
   "keywords": [
     "markdown",
