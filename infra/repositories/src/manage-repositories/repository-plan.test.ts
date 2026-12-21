@@ -31,11 +31,15 @@ const SITE = 3;
 /** @hime5 repositories.repository-plan.test.old */
 const OLD = 4;
 
+/** @hime5 repositories.repository-plan.test.moved */
+const MOVED = 5;
+
 /** @hime5 repositories.repository-plan.test.plan */
 const plan: Plan = {
   publishes: new Set([PUBLISHED]),
   archives: new Set([OLD]),
-  profiles: { app: { description: "アプリ" } },
+  renames: new Map([[MOVED, "home"]]),
+  profiles: { app: { description: "アプリ" }, home: { description: "移した先" } },
 };
 
 /** @hime5 repositories.repository-plan.test.managed */
@@ -44,6 +48,7 @@ const managed: readonly ManagedRepository[] = [
   repository(HIDDEN, "notes"),
   repository(SITE, "site", { private: false }),
   repository(OLD, "old", { private: false }),
+  repository(MOVED, "away", { private: false }),
 ];
 
 const propsOf = (name: string): unknown =>
@@ -75,9 +80,21 @@ test("アーカイブするリポジトリは archived だけを変える", () =
 });
 
 test("PUBLISHES に入れた private のリポジトリは、公開する回から public として設定とルールセットを当てる", () => {
-  expect(namesOf(isProtected)).toStrictEqual(["app", "site"]);
+  expect(namesOf(isProtected)).toStrictEqual(["app", "site", "home"]);
 });
 
 test("設定はアーカイブしないリポジトリにだけ当てる", () => {
-  expect(namesOf((target) => !target.archiving)).toStrictEqual(["app", "notes", "site"]);
+  expect(namesOf((target) => !target.archiving)).toStrictEqual(["app", "notes", "site", "home"]);
+});
+
+test("RENAMES に入れたリポジトリは同じ ID のまま新しい名前に付け替え、新しい名前の説明を当てる", () => {
+  expect(propsOf("home")).toMatchObject({
+    _tag: "Some",
+    value: {
+      id: "Repository5",
+      repository: { id: MOVED, name: "home" },
+      props: { description: "移した先" },
+    },
+  });
+  expect(propsOf("away")).toMatchObject({ _tag: "None" });
 });

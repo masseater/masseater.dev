@@ -65,8 +65,8 @@ const AWESOME_ID = "1492112809";
 /** @hime5 repositories.shared-keys.test.ecosystems-id */
 const ECOSYSTEMS_ID = "1473813525";
 
-/** @hime5 repositories.shared-keys.test.skills-id */
-const SKILLS_ID = "1416128320";
+/** @hime5 repositories.shared-keys.test.agent-plugins-id */
+const AGENT_PLUGINS_ID = "1416128320";
 
 /** @hime5 repositories.shared-keys.test.mirucord-id */
 const MIRUCORD_ID = "1411929170";
@@ -102,13 +102,13 @@ const DENIED_CLAIMS: readonly (typeof Claims.Type)[] = [
     environment: "production",
   }),
   claimsFor({
-    repository: "skills",
-    repositoryId: SKILLS_ID,
+    repository: "agent-plugins",
+    repositoryId: AGENT_PLUGINS_ID,
     workflow: "verify.yml",
   }),
   claimsFor({
-    repository: "skills",
-    repositoryId: SKILLS_ID,
+    repository: "agent-plugins",
+    repositoryId: AGENT_PLUGINS_ID,
     workflow: "daily.yml",
   }),
   claimsFor({

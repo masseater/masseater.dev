@@ -13,7 +13,7 @@ import { map as mapOutput } from "alchemy/Output";
 import { Array as Arr, Effect, Layer, pipe } from "effect";
 import type { ConfigError } from "effect/Config";
 
-import { ARCHIVES, PREFIX, requireAppPrefix } from "./src/config/index.ts";
+import { ARCHIVES, PREFIX, RENAMES, requireAppPrefix } from "./src/config/index.ts";
 import {
   OWNER,
   isProtected,
@@ -52,8 +52,9 @@ const PUBLIC_PROFILES: Profiles = {
     description:
       "An experiment on whether an AI can make a song by following the same steps as a Vocaloid producer",
   },
-  skills: {
-    description: "masseater's shared agent skills, installed with the skills CLI",
+  "agent-plugins": {
+    description:
+      "masseater's agent plugins for Claude Code and Antigravity: skills, hooks, mods and principles",
   },
   "oxlint-typed-rules": {
     description:
@@ -222,6 +223,7 @@ const configure = (
 const PLAN: Plan = {
   publishes: PUBLISHES,
   archives: ARCHIVES,
+  renames: RENAMES,
   profiles: PUBLIC_PROFILES,
 };
 

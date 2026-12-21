@@ -1,5 +1,5 @@
 import type { RepositoryProps } from "@alchemy.run/github";
-import { Array as Arr, pipe } from "effect";
+import { Array as Arr, Option, pipe } from "effect";
 
 import type { ManagedRepository } from "./github-repositories.ts";
 
@@ -24,6 +24,7 @@ export type Profiles = Readonly<Record<string, Pick<RepositoryProps, "descriptio
 export type Plan = Readonly<{
   publishes: ReadonlySet<number>;
   archives: ReadonlySet<number>;
+  renames: ReadonlyMap<number, string>;
   profiles: Profiles;
 }>;
 
@@ -52,15 +53,26 @@ const policyOf = (plan: Plan, repository: ManagedRepository): Partial<Repository
   return { ...PUBLIC_POLICY, visibility: "public", ...plan.profiles[repository.name] };
 };
 
+const renamed = (plan: Plan, repository: ManagedRepository): ManagedRepository => ({
+  ...repository,
+  name: pipe(
+    Option.fromNullishOr(plan.renames.get(repository.id)),
+    Option.getOrElse(() => repository.name),
+  ),
+});
+
 const targetOf =
   (plan: Plan) =>
-  (repository: ManagedRepository): Target => ({
-    id: `Repository${String(repository.id)}`,
-    name: repository.name,
-    props: policyOf(plan, repository),
-    archiving: isArchiving(plan, repository),
-    repository: { ...repository, private: !isPublic(plan, repository) },
-  });
+  (listed: ManagedRepository): Target => {
+    const repository = renamed(plan, listed);
+    return {
+      id: `Repository${String(repository.id)}`,
+      name: repository.name,
+      props: policyOf(plan, repository),
+      archiving: isArchiving(plan, repository),
+      repository: { ...repository, private: !isPublic(plan, repository) },
+    };
+  };
 
 export const targetsOf = (plan: Plan, managed: readonly ManagedRepository[]): readonly Target[] =>
   pipe(managed, Arr.map(targetOf(plan)));
