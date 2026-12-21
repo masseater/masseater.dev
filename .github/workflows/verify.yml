@@ -130,7 +130,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          repository: masseater/skills
+          repository: masseater/agent-plugins
           path: .skills-checkout
       - id: setup
         uses: masseater/ecosystems/.github/shared-actions/setup@0a80c79c465ac1eec1071fd24a88e29991a42f1b
