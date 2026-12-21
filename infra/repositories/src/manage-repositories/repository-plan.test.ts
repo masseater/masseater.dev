@@ -87,12 +87,13 @@ test("設定はアーカイブしないリポジトリにだけ当てる", () =>
   expect(namesOf((target) => !target.archiving)).toStrictEqual(["app", "notes", "site", "home"]);
 });
 
-test("RENAMES に入れたリポジトリは同じ ID のまま新しい名前に付け替え、新しい名前の説明を当てる", () => {
+test("RENAMES に入れたリポジトリは同じ ID のまま新しい名前に付け替え、新しい名前の説明を当て、今の名前も残す", () => {
   expect(propsOf("home")).toMatchObject({
     _tag: "Some",
     value: {
       id: "Repository5",
       repository: { id: MOVED, name: "home" },
+      listed: { id: MOVED, name: "away" },
       props: { description: "移した先" },
     },
   });
