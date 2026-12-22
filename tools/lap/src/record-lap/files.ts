@@ -1,4 +1,4 @@
-import { cacheRootEffect } from "@r_masseater/node-repo/cache";
+import { localDirectory } from "@r_masseater/node-repo/local-state";
 import { Clock, DateTime, Effect, FileSystem, Path, String as Str, pipe } from "effect";
 
 /** @hime5 lap.files.task-cache */
@@ -9,14 +9,9 @@ const SUMMARY = "last-summary.json";
 
 /** @internal */
 export const lapDirectory = Effect.fn(function* lapDirectory(name: string) {
-  const path = yield* Path.Path;
-  const fileSystem = yield* FileSystem.FileSystem;
-  const root = yield* cacheRootEffect(["lap"]);
   const now = yield* Clock.currentTimeMillis;
   const stamp = pipe(DateTime.makeUnsafe(now), DateTime.formatIso, Str.replaceAll(":", "-"));
-  const directory = path.join(root, `${stamp}-${name}`);
-  yield* fileSystem.makeDirectory(directory, { recursive: true });
-  return directory;
+  return yield* localDirectory({ owner: "lap", name: `${stamp}-${name}` });
 });
 
 /** @internal */

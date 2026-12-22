@@ -1,7 +1,7 @@
 import { getRepoPublicKey } from "@distilled.cloud/github/actions";
 import { CredentialsFromEnv } from "@distilled.cloud/github/Credentials";
-import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { Console, Effect } from "effect";
+import { Command } from "effect/cli";
 
 import { OWNER } from "#/credential/index.ts";
 import { requestedRepositories } from "#/manage-repositories/index.ts";
@@ -17,6 +17,10 @@ const secretKeys = Effect.gen(function* secretKeys() {
   yield* Effect.forEach(repositories, printKey, { concurrency: 1, discard: true });
 });
 
-export const runSecretKeys = (): void => {
-  runMainWith({ serviceName: "secret-keys", services: CredentialsFromEnv })(secretKeys);
-};
+/**
+ * @hime5 repositories.secret-keys-command.command
+ * @internal
+ */
+export const command = Command.make("secret-keys", {}, () => secretKeys).pipe(
+  Command.provide(CredentialsFromEnv),
+);

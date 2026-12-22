@@ -5,7 +5,8 @@
   "description": "Daily watch over the exit conditions, the reimplemented upstreams and the references of every public repository of the owner that has no daily workflow of its own.",
   "type": "module",
   "imports": {
-    "#/*": "./src/*"
+    "#/*": "./src/*",
+    "#package.json": "./package.json"
   },
   "dependencies": {
     "@distilled.cloud/github": "catalog:",

@@ -1,4 +1,4 @@
-import { outputOf } from "@r_masseater/node-repo/github-workflow";
+import { run } from "@r_masseater/node-repo/process";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 import type { ChildProcessSpawner } from "effect/process";
 
@@ -43,7 +43,7 @@ const changedSince = (
   never,
   ChildProcessSpawner.ChildProcessSpawner
 > =>
-  outputOf({ command: "git", args: ["diff", "--name-only", "--no-renames", sha, "HEAD"] }).pipe(
+  run("git", ["diff", "--name-only", "--no-renames", sha, "HEAD"]).pipe(
     Effect.map((output) => pipe(Str.split("\n")(output), Arr.filter(Str.isNonEmpty))),
     Effect.option,
   );

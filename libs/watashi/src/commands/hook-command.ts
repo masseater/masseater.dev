@@ -1,4 +1,5 @@
 import { defineHook, handleHook } from "@r_masseater/agent-effect-plugins";
+import { once } from "@r_masseater/node-repo/local-state";
 import { DateTime, Effect, FileSystem, Option, Path } from "effect";
 import { Command } from "effect/cli";
 
@@ -6,7 +7,6 @@ import { asWatashi } from "#/api/index.ts";
 import { credential } from "#/authenticate-user/index.ts";
 import { settings } from "#/config/index.ts";
 import type { Settings } from "#/config/index.ts";
-import { lock } from "#/lock.ts";
 import type { PushError } from "#/push-session/index.ts";
 import { pushSession } from "#/push-session/index.ts";
 import type { Services } from "#/services.ts";
@@ -32,18 +32,18 @@ const send = (current: Settings, input: Stop): Effect.Effect<void, PushError, Se
     if (Option.isNone(found)) {
       return;
     }
-    const held = yield* lock({ home: current.home, name: `claude-code-${input.session_id}` });
-    if (!held) {
-      return;
-    }
+    const path = yield* Path.Path;
     const request = {
       kind: "claude-code" as const,
       session: input.session_id,
       transcript: input.transcript_path,
       cwd: input.cwd,
     };
-    yield* asWatashi({ url: current.url, credential: found.value })(pushSession(current)(request));
-  }).pipe(Effect.scoped);
+    yield* once(
+      { in: path.join(current.home, "locks"), name: `claude-code-${input.session_id}` },
+      asWatashi({ url: current.url, credential: found.value })(pushSession(current)(request)),
+    );
+  });
 
 /**
  * @hime5 watashi.hook-command.stop-hook

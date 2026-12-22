@@ -1,8 +1,8 @@
 import { createZstdCompress, createZstdDecompress } from "node:zlib";
 
 import { pipeThroughSimple } from "@effect/platform-node/NodeStream";
-import { fail } from "@r_masseater/node-repo/github-workflow";
-import { Config, Effect, FileSystem, Path, Stream } from "effect";
+import { Config, Effect, FileSystem, Path, Schema, Stream } from "effect";
+import { Command } from "effect/cli";
 import { ChildProcess } from "effect/process";
 
 import { workspace } from "#/workspace/index.ts";
@@ -25,16 +25,20 @@ const locations = Effect.gen(function* locations() {
   return { persist: path.join(base, PERSIST), archive: path.join(base, ARCHIVE) };
 });
 
-const tarSucceeded = (code: number): Effect.Effect<void, Effect.Error<ReturnType<typeof fail>>> =>
-  Effect.when(fail(`tar exited with ${code}`), Effect.succeed(code !== SUCCESS)).pipe(
+const taggedError = Schema.TaggedError;
+
+class TarFailed extends taggedError<TarFailed, { readonly brand: unique symbol }>()("TarFailed", {
+  message: Schema.String,
+}) {}
+
+const tarSucceeded = (code: number): Effect.Effect<void, TarFailed> =>
+  TarFailed.make({ message: `tar exited with ${String(code)}` }).pipe(
+    Effect.when(Effect.succeed(code !== SUCCESS)),
     Effect.asVoid,
   );
 
-/**
- * @hime5 repository-ci.archive-persist.pack-persist
- * @internal
- */
-export const packPersist = Effect.gen(function* packPersist() {
+/** @hime5 repository-ci.archive-persist.packed */
+const packed = Effect.gen(function* packed() {
   const fileSystem = yield* FileSystem.FileSystem;
   const { persist, archive } = yield* locations;
   if (!(yield* fileSystem.exists(persist))) {
@@ -53,10 +57,13 @@ export const packPersist = Effect.gen(function* packPersist() {
 }).pipe(Effect.scoped);
 
 /**
- * @hime5 repository-ci.archive-persist.unpack-persist
+ * @hime5 repository-ci.archive-persist.pack-persist
  * @internal
  */
-export const unpackPersist = Effect.gen(function* unpackPersist() {
+export const packPersist = Command.make("pack-persist", {}, () => packed);
+
+/** @hime5 repository-ci.archive-persist.unpacked */
+const unpacked = Effect.gen(function* unpacked() {
   const fileSystem = yield* FileSystem.FileSystem;
   const { persist, archive } = yield* locations;
   yield* fileSystem.makeDirectory(persist, { recursive: true });
@@ -71,3 +78,9 @@ export const unpackPersist = Effect.gen(function* unpackPersist() {
   yield* tar.exitCode.pipe(Effect.flatMap(tarSucceeded));
   yield* fileSystem.remove(archive);
 }).pipe(Effect.scoped);
+
+/**
+ * @hime5 repository-ci.archive-persist.unpack-persist
+ * @internal
+ */
+export const unpackPersist = Command.make("unpack-persist", {}, () => unpacked);

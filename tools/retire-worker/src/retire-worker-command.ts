@@ -16,9 +16,8 @@ import {
   listAccessApplicationsForAccount,
 } from "@distilled.cloud/cloudflare/zero-trust";
 import { listZones } from "@distilled.cloud/cloudflare/zones";
-import { runMain } from "@r_masseater/node-repo/node-main";
-import { Array as Arr, Config, Console, Effect, Layer, Option, Stream, pipe } from "effect";
-import { FetchHttpClient } from "effect/http";
+import { Array as Arr, Config, Console, Effect, Option, Stream, pipe } from "effect";
+import { Command } from "effect/cli";
 
 /** @hime5 retire-worker.retire-worker-command.page-size */
 const PAGE_SIZE = 1000;
@@ -188,14 +187,10 @@ const retireWorker = Effect.gen(function* retireWorker() {
   yield* whenSet("TRACE_DESTINATION", (name) => retireTraceDestination(accountId, name));
 });
 
-/** @hime5 retire-worker.retire-worker-command.services */
-const services = CredentialsFromEnv.pipe(Layer.provideMerge(FetchHttpClient.layer));
-
-export const runRetireWorker = (): void => {
-  services.pipe(
-    Layer.build,
-    Effect.flatMap((context) => Effect.provideContext(retireWorker, context)),
-    Effect.scoped,
-    runMain("retire-worker"),
-  );
-};
+/**
+ * @hime5 retire-worker.retire-worker-command.command
+ * @internal
+ */
+export const command = Command.make("retire-worker", {}, () => retireWorker).pipe(
+  Command.provide(CredentialsFromEnv),
+);

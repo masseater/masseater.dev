@@ -5,7 +5,8 @@
   "description": "Manages the owner's GitHub account and repositories, and the broker that hands tokens to CI and agents.",
   "type": "module",
   "imports": {
-    "#/*": "./src/*"
+    "#/*": "./src/*",
+    "#package.json": "./package.json"
   },
   "exports": {
     "./access-sites": "./src/access-sites.ts",

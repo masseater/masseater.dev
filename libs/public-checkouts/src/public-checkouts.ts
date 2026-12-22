@@ -1,5 +1,5 @@
 import { listForUser } from "@distilled.cloud/github/repos";
-import { mustSucceed } from "@r_masseater/node-repo/process";
+import { run } from "@r_masseater/node-repo/process";
 import { Array as Arr, Effect, FileSystem, Path, Stream, pipe } from "effect";
 
 /** @hime5 public-checkouts.owner */
@@ -32,9 +32,8 @@ const activeNames = listForUser.items({ username: OWNER, type: "owner", per_page
 const cloned = Effect.fn(function* cloned(repository: string, parent: string) {
   const path = yield* Path.Path;
   const directory = path.join(parent, repository);
-  yield* mustSucceed({
-    command: "git",
-    args: [...CLONE, `https://github.com/${OWNER}/${repository}.git`, directory],
+  yield* run("git", [...CLONE, `https://github.com/${OWNER}/${repository}.git`, directory], {
+    show: true,
   });
   return { repository, directory } satisfies Checkout;
 });

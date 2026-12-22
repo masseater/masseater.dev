@@ -10,6 +10,7 @@ import {
   String as Str,
   pipe,
 } from "effect";
+import { Command } from "effect/cli";
 
 import { normalizePosixPath, resolveRelativePosix } from "./ast-helpers.ts";
 import type { ReadSourceFile } from "./ast-helpers.ts";
@@ -25,6 +26,9 @@ const SEQUENTIAL = 1;
 
 /** @hime5 work-metrics.sampling-guard.parent-offset */
 const PARENT_OFFSET = 2;
+
+/** @hime5 work-metrics.sampling-guard.repository-root */
+const REPOSITORY_ROOT = "../../../..";
 
 /** @hime5 work-metrics.sampling-guard.high-frequency-stacks */
 const HIGH_FREQUENCY_STACKS: ReadonlySet<string> = new Set(["task-cache", "telemetry-sink"]);
@@ -267,10 +271,10 @@ export const checkRepositoryWorkerSampling = Effect.fn(function* checkRepository
   return Arr.sort(relative, byFileAndWorker);
 });
 
-/** @internal */
-export const runCheckWorkerSampling = Effect.fn(function* runCheckWorkerSampling(fromDir: string) {
+/** @hime5 work-metrics.sampling-guard.sampled */
+const sampled = Effect.gen(function* sampled() {
   const path = yield* Path.Path;
-  const repoRoot = path.resolve(fromDir, "../../..");
+  const repoRoot = path.resolve(import.meta.dirname, REPOSITORY_ROOT);
   const violations = yield* checkRepositoryWorkerSampling(repoRoot);
   if (violations.length > ZERO) {
     yield* Effect.forEach(violations, (violation) => Console.error(violation.message), {
@@ -282,3 +286,9 @@ export const runCheckWorkerSampling = Effect.fn(function* runCheckWorkerSampling
   }
   return yield* Effect.void;
 });
+
+/**
+ * @hime5 work-metrics.sampling-guard.check-worker-sampling
+ * @internal
+ */
+export const checkWorkerSampling = Command.make("check-worker-sampling", {}, () => sampled);

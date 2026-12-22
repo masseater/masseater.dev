@@ -18,12 +18,12 @@ import {
   Config,
   Console,
   Effect,
-  ManagedRuntime,
   Record as Rec,
   Stream,
   String as Str,
   pipe,
 } from "effect";
+import { Command } from "effect/cli";
 import type { ConfigError } from "effect/Config";
 
 import { cloudflare } from "#/cloudflare-layer.ts";
@@ -162,17 +162,10 @@ const program = Effect.gen(function* tokens() {
   yield* inventory("user", () => listUserTokens.items({}));
 });
 
-const fail = (cause: Cause.Cause<unknown>): Effect.Effect<void> =>
-  cause.pipe(
-    Cause.pretty,
-    Console.error,
-    Effect.andThen(
-      Effect.sync(() => {
-        process.exitCode = 1;
-      }),
-    ),
-  );
-
-export const runCloudflareTokens = (): void => {
-  ManagedRuntime.make(cloudflare).runFork(program.pipe(Effect.catchCause(fail)));
-};
+/**
+ * @hime5 repositories.cloudflare-tokens-command.command
+ * @internal
+ */
+export const command = Command.make("cloudflare-tokens", {}, () => program).pipe(
+  Command.provide(cloudflare),
+);

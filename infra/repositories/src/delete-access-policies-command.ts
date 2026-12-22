@@ -1,6 +1,6 @@
 import { deleteAccessPolicy, listAccessPolicies } from "@distilled.cloud/cloudflare/zero-trust";
-import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { Array as Arr, Config, Console, Effect, Stream, pipe } from "effect";
+import { Command } from "effect/cli";
 
 import { cloudflare } from "#/cloudflare-layer.ts";
 import { requestedNames } from "#/manage-repositories/index.ts";
@@ -40,8 +40,10 @@ const deleteAccessPolicies = Effect.gen(function* deleteAccessPolicies() {
   });
 });
 
-export const runDeleteAccessPolicies = (): void => {
-  runMainWith({ serviceName: "delete-access-policies", services: cloudflare })(
-    deleteAccessPolicies,
-  );
-};
+/**
+ * @hime5 repositories.delete-access-policies-command.command
+ * @internal
+ */
+export const command = Command.make("delete-access-policies", {}, () => deleteAccessPolicies).pipe(
+  Command.provide(cloudflare),
+);

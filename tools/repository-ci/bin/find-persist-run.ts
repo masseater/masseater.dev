@@ -1,9 +1,8 @@
 #!/usr/bin/env node
-import { enableCompileCache } from "node:module";
+import { start } from "@r_masseater/node-repo/command";
 
-enableCompileCache();
+import manifest from "#package.json" with { type: "json" };
 
-const { runMain } = await import("@r_masseater/node-repo/node-main");
-const { findPersistRun } = await import("#/find-persist-run/index.ts");
+const { findPersistRun: command } = await import("#/find-persist-run/index.ts");
 
-runMain("find-persist-run")(findPersistRun);
+start(manifest, { command });

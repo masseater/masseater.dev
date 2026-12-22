@@ -5,7 +5,8 @@
   "description": "Hourly check that what sits behind Cloudflare Access and private repositories cannot be reached from outside.",
   "type": "module",
   "imports": {
-    "#/*": "./src/*"
+    "#/*": "./src/*",
+    "#package.json": "./package.json"
   },
   "dependencies": {
     "@distilled.cloud/cloudflare": "catalog:stack",

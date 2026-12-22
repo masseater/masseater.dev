@@ -1,4 +1,4 @@
-import { serveWeb } from "@r_masseater/node-repo/local-server/serve";
+import { serveWeb } from "@r_masseater/morvexa/web";
 import { Deferred, Effect, Option, Record as Rec } from "effect";
 import type { Scope } from "effect";
 import { HttpEffect, HttpServerRequest, HttpServerResponse } from "effect/http";
@@ -14,14 +14,11 @@ export type Callback = Readonly<{
   code: Effect.Effect<string, WatashiFailed>;
 }>;
 
-/** @hime5 watashi.callback-server.loopback */
-const LOOPBACK = "127.0.0.1";
+/** @hime5 watashi.callback-server.base */
+const BASE = "http://localhost";
 
 /** @hime5 watashi.callback-server.callback-path */
 const CALLBACK_PATH = "/callback";
-
-/** @hime5 watashi.callback-server.any-free-port */
-const ANY_FREE_PORT = 0;
 
 /** @hime5 watashi.callback-server.not-found */
 const NOT_FOUND = 404;
@@ -60,7 +57,7 @@ const handlerOf = (
 > =>
   Effect.gen(function* handle() {
     const request = yield* HttpServerRequest.HttpServerRequest;
-    const url = new URL(request.url, `http://${LOOPBACK}`);
+    const url = new URL(request.url, BASE);
     if (url.pathname !== CALLBACK_PATH) {
       return HttpServerResponse.empty({ status: NOT_FOUND });
     }
@@ -71,11 +68,7 @@ const handlerOf = (
 export const listenForCode = (expectedState: string): Effect.Effect<Callback, never, Scope.Scope> =>
   Effect.gen(function* listen() {
     const code = yield* Deferred.make<string, WatashiFailed>();
-    const address = yield* serveWeb({
-      handler: HttpEffect.toWebHandler(handlerOf(expectedState, code)),
-      port: ANY_FREE_PORT,
-      host: LOOPBACK,
-    });
+    const address = yield* handlerOf(expectedState, code).pipe(HttpEffect.toWebHandler, serveWeb);
     return {
       redirectUri: `${address.origin}${CALLBACK_PATH}`,
       code: Deferred.await(code).pipe(

@@ -1,4 +1,4 @@
-import { outputOf } from "@r_masseater/node-repo/github-workflow";
+import { run } from "@r_masseater/node-repo/process";
 import { Array as Arr, Effect, Option, Schema, String as Str, pipe } from "effect";
 
 /** @hime5 repository-ci.workspace.package */
@@ -36,7 +36,7 @@ export type Tasks = (typeof Workspace.Type)["tasks"];
  * @hime5 repository-ci.workspace.workspace
  * @internal
  */
-export const workspace = outputOf({ command: "vp", args: ["run", "--json"] }).pipe(
+export const workspace = run("vp", ["run", "--json"]).pipe(
   Effect.flatMap(Schema.decodeEffect(Workspace)),
 );
 

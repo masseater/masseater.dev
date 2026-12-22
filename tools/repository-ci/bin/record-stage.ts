@@ -1,9 +1,8 @@
 #!/usr/bin/env node
-import { enableCompileCache } from "node:module";
+import { start } from "@r_masseater/node-repo/command";
 
-enableCompileCache();
+import manifest from "#package.json" with { type: "json" };
 
-const { runMain } = await import("@r_masseater/node-repo/node-main");
-const { recordStage } = await import("#/record-stage/index.ts");
+const { recordStage: command } = await import("#/record-stage/index.ts");
 
-runMain("record-stage")(recordStage);
+start(manifest, { command });

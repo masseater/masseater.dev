@@ -8,7 +8,8 @@
   },
   "type": "module",
   "imports": {
-    "#/*": "./src/*"
+    "#/*": "./src/*",
+    "#package.json": "./package.json"
   },
   "dependencies": {
     "@r_masseater/node-repo": "catalog:",

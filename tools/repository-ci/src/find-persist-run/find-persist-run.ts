@@ -1,5 +1,8 @@
-import { getJson, writeOutputs } from "@r_masseater/node-repo/github-workflow";
+import { writeOutputs } from "@r_masseater/node-repo/actions";
 import { Array as Arr, Config, Effect, Option, Order, Schema, pipe } from "effect";
+import { Command } from "effect/cli";
+
+import { getJson } from "#/github/index.ts";
 
 /** @hime5 repository-ci.find-persist-run.per-page */
 const PER_PAGE = 100;
@@ -22,11 +25,8 @@ const byCreation = Order.mapInput(
   ({ created_at }: typeof Artifact.Type) => created_at,
 );
 
-/**
- * @hime5 repository-ci.find-persist-run.find-persist-run
- * @internal
- */
-export const findPersistRun = Effect.gen(function* findPersistRun() {
+/** @hime5 repository-ci.find-persist-run.latest-run */
+const latestRun = Effect.gen(function* latestRun() {
   const name = yield* Config.String("NAME");
   const { artifacts } = yield* getJson(Artifacts)(
     `actions/artifacts?name=${encodeURIComponent(name)}&per_page=${String(PER_PAGE)}`,
@@ -43,3 +43,9 @@ export const findPersistRun = Effect.gen(function* findPersistRun() {
   );
   yield* writeOutputs({ run_id: runId });
 });
+
+/**
+ * @hime5 repository-ci.find-persist-run.find-persist-run
+ * @internal
+ */
+export const findPersistRun = Command.make("find-persist-run", {}, () => latestRun);

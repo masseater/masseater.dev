@@ -1,6 +1,6 @@
 import { readWantedLockfile } from "@pnpm/lockfile.fs";
 import type { LockfileObject } from "@pnpm/lockfile.types";
-import { outputOf } from "@r_masseater/node-repo/github-workflow";
+import { run } from "@r_masseater/node-repo/process";
 import { Effect, FileSystem, Option, Path, Schema } from "effect";
 
 /** @hime5 repository-ci.lockfile.file */
@@ -29,7 +29,7 @@ export const lockfileIn = (directory: string): Effect.Effect<LockfileObject, Loc
 
 /** @internal */
 export const lockfileAt = Effect.fn(function* lockfileAt(revision: string) {
-  const text = yield* outputOf({ command: "git", args: ["show", `${revision}:${FILE}`] });
+  const text = yield* run("git", ["show", `${revision}:${FILE}`]);
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const directory = yield* fs.makeTempDirectoryScoped();

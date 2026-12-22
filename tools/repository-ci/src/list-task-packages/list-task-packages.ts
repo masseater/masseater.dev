@@ -1,4 +1,4 @@
-import { writeOutputs } from "@r_masseater/node-repo/github-workflow";
+import { writeOutputs } from "@r_masseater/node-repo/actions";
 import { Array as Arr, Effect, Record as Rec, Schema, pipe } from "effect";
 import { Argument, Command, Flag } from "effect/cli";
 
@@ -22,8 +22,11 @@ const Entry = Schema.Struct({
 /** @hime5 repository-ci.list-task-packages.entries */
 const Entries = Entry.pipe(Schema.Array, Schema.fromJsonString);
 
-/** @hime5 repository-ci.list-task-packages.command */
-const command = Command.make(
+/**
+ * @hime5 repository-ci.list-task-packages.list-task-packages
+ * @internal
+ */
+export const listTaskPackages = Command.make(
   "task-packages",
   { task: Argument.String("task"), only: Flag.String("only").pipe(Flag.withDefault(EVERY)) },
   ({ task, only }) =>
@@ -48,9 +51,3 @@ const command = Command.make(
       yield* writeOutputs({ packages });
     }),
 );
-
-/**
- * @hime5 repository-ci.list-task-packages.list-task-packages
- * @internal
- */
-export const listTaskPackages = Command.run(command, { version: "0.0.0" });

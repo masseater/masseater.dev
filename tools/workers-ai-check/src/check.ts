@@ -1,4 +1,6 @@
+import { CredentialsFromEnv } from "@distilled.cloud/github/Credentials";
 import { Array as Arr, Effect, Schema } from "effect";
+import { Command } from "effect/cli";
 
 import { usedModels } from "#/find-uses/index.ts";
 import { findingsOf } from "#/model-use/index.ts";
@@ -35,5 +37,10 @@ const checkModels = Effect.fn(function* checkModels() {
   return yield* judge(findings);
 });
 
-/** @internal */
-export const check = checkModels;
+/**
+ * @hime5 workers-ai-check.check.check
+ * @internal
+ */
+export const check = Command.make("workers-ai-check", {}, () => checkModels()).pipe(
+  Command.provide(CredentialsFromEnv),
+);

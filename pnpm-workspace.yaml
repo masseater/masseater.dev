@@ -26,18 +26,19 @@ catalog:
   "@opentelemetry/sdk-node": 0.303.0
   "@modelcontextprotocol/client": 2.5.0
   "@modelcontextprotocol/server": 2.5.0
-  "@r_masseater/agent-effect-plugins": 0.20.0
+  "@r_masseater/agent-effect-plugins": 0.21.0
   "@r_masseater/h56m": 0.18.0
-  "@r_masseater/cloudflare-site": 0.3.0
-  "@r_masseater/d1-test": 0.2.0
-  "@r_masseater/entry-markdown": 0.2.0
+  "@r_masseater/cloudflare-site": 0.3.1
+  "@r_masseater/d1-test": 0.2.1
+  "@r_masseater/entry-markdown": 0.2.1
   "@r_masseater/like-pattern": 0.2.0
-  "@r_masseater/node-repo": 0.19.0
-  "@r_masseater/og-card": 0.3.0
-  "@r_masseater/plover": 0.5.0
-  "@r_masseater/quinvaro": 0.4.0
-  "@r_masseater/sloppedia": 0.2.0
-  "@r_masseater/workers-otel": 0.19.0
+  "@r_masseater/morvexa": 0.1.0
+  "@r_masseater/node-repo": 0.20.0
+  "@r_masseater/og-card": 0.3.1
+  "@r_masseater/plover": 0.5.1
+  "@r_masseater/quinvaro": 0.5.0
+  "@r_masseater/sloppedia": 0.3.1
+  "@r_masseater/workers-otel": 0.20.0
   "@r_masseater/msch": 0.198.3
   srvx: 1.0.10
   publint: 0.3.25
@@ -148,6 +149,8 @@ permissions:
   "@r_masseater/h56m":
     skills: true
   "@r_masseater/msch":
+    skills: true
+  "@r_masseater/morvexa":
     skills: true
   "@r_masseater/node-repo":
     skills: true

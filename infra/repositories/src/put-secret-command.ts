@@ -1,8 +1,7 @@
 import { createOrUpdateRepoSecret } from "@distilled.cloud/github/actions";
 import { CredentialsFromEnv } from "@distilled.cloud/github/Credentials";
-import { fail } from "@r_masseater/node-repo/github-workflow";
-import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { Array as Arr, Config, Console, Effect, Schema, String as Str, pipe } from "effect";
+import { Command } from "effect/cli";
 
 import { OWNER } from "#/credential/index.ts";
 import { requestedNames } from "#/manage-repositories/index.ts";
@@ -17,10 +16,21 @@ const Sealed = Schema.Tuple([
   Schema.String.check(Schema.isPattern(/^[A-Za-z0-9+/=]+$/u)),
 ]);
 
+const taggedError = Schema.TaggedError;
+
+class SealedInvalid extends taggedError<SealedInvalid, { readonly brand: unique symbol }>()(
+  "SealedInvalid",
+  {
+    message: Schema.String,
+  },
+) {}
+
 const decodeSealed = Schema.decodeUnknownEffect(Sealed);
 
 const parsed = Effect.fn(function* parsed(entry: string) {
-  return yield* decodeSealed(Str.split(":")(entry)).pipe(Effect.catch(() => fail(INVALID)));
+  return yield* decodeSealed(Str.split(":")(entry)).pipe(
+    Effect.mapError(() => SealedInvalid.make({ message: INVALID })),
+  );
 });
 
 const putOne = Effect.fn(function* putOne(
@@ -52,6 +62,10 @@ const putSecret = Effect.gen(function* putSecret() {
   });
 });
 
-export const runPutSecret = (): void => {
-  runMainWith({ serviceName: "put-secret", services: CredentialsFromEnv })(putSecret);
-};
+/**
+ * @hime5 repositories.put-secret-command.command
+ * @internal
+ */
+export const command = Command.make("put-secret", {}, () => putSecret).pipe(
+  Command.provide(CredentialsFromEnv),
+);

@@ -335,4 +335,4 @@ export const cloudflareGovernorCommand = Command.make(
   "cloudflare-governor",
   { dryRun: dryRunFlag },
   runGovernor,
-);
+).pipe(Command.provide(cloudflare));

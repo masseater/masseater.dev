@@ -5,7 +5,8 @@
   "description": "Vite+ tasks of the deploy and daily workflows: the stacks to deploy, their production deploys, and the files a daily task keeps between runs.",
   "type": "module",
   "imports": {
-    "#/*": "./src/*"
+    "#/*": "./src/*",
+    "#package.json": "./package.json"
   },
   "dependencies": {
     "@pnpm/deps.path": "catalog:",

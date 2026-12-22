@@ -5,7 +5,8 @@
   "description": "Runs SQL against a Cloudflare D1 database of the account.",
   "type": "module",
   "imports": {
-    "#/*": "./src/*"
+    "#/*": "./src/*",
+    "#package.json": "./package.json"
   },
   "dependencies": {
     "@distilled.cloud/cloudflare": "catalog:stack",

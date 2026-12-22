@@ -5,7 +5,8 @@
   "description": "Daily monkey test of the published CLIs, the public pages, the desktop screens and the MCP tools.",
   "type": "module",
   "imports": {
-    "#/*": "./src/*"
+    "#/*": "./src/*",
+    "#package.json": "./package.json"
   },
   "dependencies": {
     "@distilled.cloud/github": "catalog:",

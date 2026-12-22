@@ -5,8 +5,8 @@ import {
   listAccessApplicationsForAccount,
   syncAccessAiControlMcpServer,
 } from "@distilled.cloud/cloudflare/zero-trust";
-import { runMain } from "@r_masseater/node-repo/node-main";
-import { Config, Console, Effect, Layer, Schema, Stream } from "effect";
+import { Config, Console, Effect, Schema, Stream } from "effect";
+import { Command } from "effect/cli";
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
@@ -49,11 +49,10 @@ const status = Effect.gen(function* status() {
   });
 });
 
-export const runStatus = (): void => {
-  CredentialsFromEnv.pipe(
-    Layer.build,
-    Effect.flatMap((context) => Effect.provideContext(status, context)),
-    Effect.scoped,
-    runMain("mcp-portal-status"),
-  );
-};
+/**
+ * @hime5 mcp-portal.status-command.command
+ * @internal
+ */
+export const command = Command.make("status", {}, () => status).pipe(
+  Command.provide(CredentialsFromEnv),
+);

@@ -1,7 +1,7 @@
 import { CredentialsFromEnv } from "@distilled.cloud/github/Credentials";
 import { Delete } from "@distilled.cloud/github/repos";
-import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { Console, Effect } from "effect";
+import { Command } from "effect/cli";
 
 import { OWNER } from "#/credential/index.ts";
 import { requestedRepositories } from "#/manage-repositories/index.ts";
@@ -16,8 +16,10 @@ const deleteRepositories = Effect.gen(function* deleteRepositories() {
   );
 });
 
-export const runDeleteRepositories = (): void => {
-  runMainWith({ serviceName: "delete-repositories", services: CredentialsFromEnv })(
-    deleteRepositories,
-  );
-};
+/**
+ * @hime5 repositories.delete-repositories-command.command
+ * @internal
+ */
+export const command = Command.make("delete-repositories", {}, () => deleteRepositories).pipe(
+  Command.provide(CredentialsFromEnv),
+);

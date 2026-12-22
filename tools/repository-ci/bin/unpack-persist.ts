@@ -1,9 +1,8 @@
 #!/usr/bin/env node
-import { enableCompileCache } from "node:module";
+import { start } from "@r_masseater/node-repo/command";
 
-enableCompileCache();
+import manifest from "#package.json" with { type: "json" };
 
-const { runMain } = await import("@r_masseater/node-repo/node-main");
-const { unpackPersist } = await import("#/archive-persist/index.ts");
+const { unpackPersist: command } = await import("#/archive-persist/index.ts");
 
-runMain("unpack-persist")(unpackPersist);
+start(manifest, { command });
