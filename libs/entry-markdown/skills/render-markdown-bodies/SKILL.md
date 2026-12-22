@@ -16,11 +16,11 @@ This skill exists to let an AI draw a compiled Markdown article inside an Effect
 ## Setup
 
 ```sh
-vp add -D @r_masseater/entry-markdown @r_masseater/plover effect react lucide @paper-design/shaders @distilled.cloud/cloudflare
+vp add -D @r_masseater/entry-markdown @r_masseater/plover effect react
 vp add -D @mdx-js/rollup @shikijs/rehype @stefanprobst/rehype-extract-toc rehype-slug remark-frontmatter remark-gfm remark-mdx-frontmatter simple-git yaml
 ```
 
-The articles must be compiled by `effectUiMarkdownPlugin` of `@r_masseater/entry-markdown/vite`. The packages of the first command are peers, the second command installs the optional peers of the `./vite`, `./remark-tree` and `./git-date` entries, and `@r_masseater/plover` and `@distilled.cloud/cloudflare` are pinned in the `peerDependencies` of the package.
+The articles must be compiled by `effectUiMarkdownPlugin` of `@r_masseater/entry-markdown/vite`. The packages of the first command are peers, the second command installs the optional peers of the `./vite`, `./remark-tree` and `./git-date` entries, and `@r_masseater/plover` is pinned in the `peerDependencies` of the package. Do not add `@distilled.cloud/cloudflare` to an app that does not import it. The package manager installs this peer by itself, and a version pinned in the app can move ahead of the one that Alchemy uses, which makes the deployment fail.
 
 ## Core patterns
 

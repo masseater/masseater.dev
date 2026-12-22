@@ -3,10 +3,12 @@
 A Wikipedia-like skin for a personal encyclopedia written in Markdown. It reads the frontmatter of the articles into a list and shows the pages as Effect UI views built from the plover design system: an article page with an infobox, a table of contents and categories, a main page and a category index.
 
 ```sh
-vp add @r_masseater/sloppedia @r_masseater/plover lucide @paper-design/shaders
+vp add @r_masseater/sloppedia @r_masseater/plover effect
 ```
 
-`effect`, `lucide`, `@paper-design/shaders` and `@distilled.cloud/cloudflare` are peers too, so add them when the project does not have them yet. You need Node.js 26.13.1 or newer.
+`@r_masseater/plover` and `effect` are peers. You need Node.js 26.13.1 or newer.
+
+Do not add `@distilled.cloud/cloudflare` to an app that does not import it. The package manager installs this peer by itself, and a version pinned in the app can move ahead of the one that Alchemy uses, which makes the deployment fail.
 
 ## Core Concepts
 
