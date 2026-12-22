@@ -162,46 +162,6 @@ test("allows cron Worker when sampledStackProps is used", () =>
     }),
   ));
 
-test("flags unsampled cron Worker using bootstrapTracedStackProps", () =>
-  Effect.runPromise(
-    Effect.gen(function* check() {
-      const stackFile = "apps/labs/alchemy.run.ts";
-      const violations = yield* checkParsedFiles(stackFile, {
-        [stackFile]: `
-          import { Workers } from "@alchemy.run/cloudflare";
-          import { bootstrapTracedStackProps } from "@r_masseater/cloudflare-site/traced-providers";
-          import { Stack } from "alchemy";
-          import { Effect } from "effect";
-          export default Stack("labs", bootstrapTracedStackProps(), Effect.gen(function* () {
-            yield* Workers.Worker("CronJob", { main: "./src/index.ts", crons: ["*/5 * * * *"] });
-          }));`,
-        "apps/labs/src/index.ts": `export default { fetch() { return new Response("ok"); } };`,
-      });
-
-      expect(violations).toHaveLength(ONE);
-    }),
-  ));
-
-test("allows cron Worker when bootstrapSampledStackProps is used", () =>
-  Effect.runPromise(
-    Effect.gen(function* check() {
-      const stackFile = "apps/portfolio/alchemy.run.ts";
-      const violations = yield* checkParsedFiles(stackFile, {
-        [stackFile]: `
-          import { Workers } from "@alchemy.run/cloudflare";
-          import { bootstrapSampledStackProps } from "@r_masseater/cloudflare-site/traced-providers";
-          import { Stack } from "alchemy";
-          import { Effect } from "effect";
-          const SAMPLING = { traceSampleRate: 0.1 };
-          export default Stack("portfolio", bootstrapSampledStackProps(SAMPLING), Effect.gen(function* () {
-            yield* Workers.Worker("Web", { main: "./src/web.ts", crons: ["* * * * *"] });
-          }));`,
-      });
-
-      expect(violations).toStrictEqual([]);
-    }),
-  ));
-
 test("allows cron Worker when withWorkersTracing sets sample rates", () =>
   Effect.runPromise(
     Effect.gen(function* check() {
