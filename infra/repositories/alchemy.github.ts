@@ -119,6 +119,11 @@ const PUBLIC_PROFILES: Profiles = {
       "A single-player hunting game that runs in the browser with WebGPU and makes everything from code",
     homepage: "https://masseater.dev/fallow-wind/",
   },
+  orvelka: {
+    description:
+      "A 2-on-2 3D mech action game that runs in the browser with WebGPU and makes every shape, motion and sound from code",
+    homepage: "https://masseater.github.io/orvelka/",
+  },
   portfolio: {
     description: "The masseater.dev site: blog, Slog and the list of projects",
     homepage: "https://masseater.dev",
