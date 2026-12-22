@@ -1,6 +1,6 @@
 {
   "name": "@r_masseater/sloppedia",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A Wikipedia-like skin for a personal encyclopedia written in Markdown: article pages with an infobox, table of contents and categories, a main page and a category index, as Effect UI views built from the plover design system.",
   "keywords": [
     "encyclopedia",
