@@ -1,13 +1,16 @@
+import type { Checkout } from "@masseater.dev/public-checkouts";
 import type { Captured } from "@r_masseater/node-repo/process";
 import { Array as Arr, String as Str, pipe } from "effect";
 
 /** @internal */
 export const linesOf = (
-  repository: string,
+  { repository, directory }: Checkout,
   { output }: Pick<Captured, "output">,
 ): readonly string[] =>
   pipe(
-    Str.split(output, "\n"),
+    output,
+    Str.replaceAll(`${directory}/`, ""),
+    Str.split("\n"),
     Arr.filter(Str.isNonEmpty),
     Arr.map((line) => `${repository} ${line}`),
   );

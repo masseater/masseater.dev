@@ -24,8 +24,11 @@ export type Finding = Readonly<{ model: string; problem: "retiring" | "missing";
 /** @hime5 workers-ai-check.model-use.source */
 export type Source = Readonly<{ file: string; text: string }>;
 
+const isPlain = (segment: string): boolean =>
+  Str.isNonEmpty(segment) && encodeURIComponent(segment) === segment;
+
 const isModel = (segments: readonly string[]): boolean =>
-  segments.length === MODEL_SEGMENTS && pipe(segments, Arr.every(Str.isNonEmpty));
+  segments.length === MODEL_SEGMENTS && pipe(segments, Arr.tail, Option.exists(Arr.every(isPlain)));
 
 const modelOf = (value: string): Option.Option<string> =>
   pipe(

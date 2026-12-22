@@ -18,6 +18,12 @@ it("コードの文字列からモデル名を重ねずに集める", () => {
   expect(modelsIn([{ file: "models.ts", text }])).toStrictEqual([INKLING, FLASH]);
 });
 
+it("文の中に出てくる名前は、使っているモデルに数えない", () => {
+  const text = `const hint = 'Write "cloudflare/${INKLING}", "${FLASH}" or "openrouter/<vendor>/<model>"';`;
+
+  expect(modelsIn([{ file: "models.ts", text }])).toStrictEqual([]);
+});
+
 it("検索にはモデル名の最後の区切りを使う", () => {
   expect(searchTermOf(INKLING)).toBe("inkling-2-small");
 });
