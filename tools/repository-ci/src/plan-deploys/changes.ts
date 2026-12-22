@@ -22,7 +22,6 @@ const HEAD = "HEAD";
 
 /** @hime5 repository-ci.changes.shared */
 const SHARED: readonly ((file: string) => boolean)[] = [
-  (file): boolean => file === ".github/linux-packages.txt",
   Str.startsWith("patches/"),
   (file): boolean =>
     !Str.includes("/")(file) && !Str.endsWith(".md")(file) && file !== LOCK && file !== SETTINGS,
