@@ -4,7 +4,7 @@ import { JST } from "./schedule-definition.ts";
 import { promptOf } from "./schedule-prompt.ts";
 
 /** @hime5 holon-mcp.schedules.opus */
-const OPUS = "claude-opus-5-5";
+const OPUS = "claude-opus-5-6";
 
 /** @hime5 holon-mcp.schedules.schedules */
 export const SCHEDULES: readonly ScheduleDefinition[] = [
@@ -22,7 +22,7 @@ export const SCHEDULES: readonly ScheduleDefinition[] = [
       sources: "mstyle スキルの usecases/daily-check.md と、それぞれが指す情報源。",
       work: "mstyle スキルの usecases/audit.md に従い、usecases/daily-check.md を実行する。daily-check の表の検査は上から順にすべて実行する。",
       report:
-        "日本語 2000 字以内の報告を、このスレッドとコーディネーターに同じ文面で送る。何も見つからなければ 1 行にする。",
+        "日本語の報告を、このスレッドとコーディネーターに同じ文面で送る。見つかった検査だけを載せ、1 件を 2 文以内で書く。何も見つからなければ 1 行にする。",
       done: "報告を送り、この実行で開いた PR がすべてマージかクローズされ、このスレッドが resolve されている。",
     }),
   },
