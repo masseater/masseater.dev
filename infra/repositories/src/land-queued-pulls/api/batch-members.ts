@@ -1,4 +1,4 @@
-import { Array as Arr, Effect, Option, pipe } from "effect";
+import { Array as Arr, Duration, Effect, Option, Schedule, pipe } from "effect";
 
 import { OWNER } from "#/credential/index.ts";
 import { BATCH_BRANCH } from "#/land-queued-pulls/model/index.ts";
@@ -15,6 +15,12 @@ import { stalenessAgainst } from "./staleness.ts";
 
 /** @hime5 repositories.batch-members.single */
 const SINGLE = 1;
+
+/** @hime5 repositories.batch-members.look-pace */
+const LOOK_PACE = Duration.fromInputUnsafe("250 millis");
+
+/** @hime5 repositories.batch-members.looks */
+const LOOKS = 10;
 
 /** @hime5 repositories.batch-members.batch-ref */
 export const BATCH_REF = `heads/${BATCH_BRANCH}`;
@@ -102,40 +108,73 @@ export const gather = ({ scope, pulls }: Opening): Effect.Effect<readonly Member
     Effect.map(Arr.getSomes),
   );
 
-const markOne = ({
+/** @hime5 repositories.batch-members.joined */
+type Joined = Readonly<{ scope: Scope; member: Member }>;
+
+/** @hime5 repositories.batch-members.moving */
+type Moving = Joined & Readonly<{ from: string; to: string }>;
+
+const moveHead = ({
   scope,
   member,
-}: Readonly<{ scope: Scope; member: Member }>): Effect.Effect<void> =>
-  github(() =>
-    scope.client.rest.git.getRef({
-      owner: OWNER,
-      repo: scope.repo,
-      ref: `heads/${member.branch}`,
-    }),
-  ).pipe(
+  from,
+  to,
+}: Moving): Effect.Effect<boolean, GitHubRequestFailed> => {
+  const head = { owner: OWNER, repo: scope.repo, ref: `heads/${member.branch}` };
+  return github(() => scope.client.rest.git.getRef(head)).pipe(
     Effect.flatMap(({ data }) => {
-      if (data.object.sha !== member.head) {
-        return Effect.void;
+      if (data.object.sha !== from) {
+        return Effect.succeed(false);
       }
-      return github(() =>
-        scope.client.rest.git.updateRef({
-          owner: OWNER,
-          repo: scope.repo,
-          ref: `heads/${member.branch}`,
-          sha: member.squash,
-          force: true,
-        }),
-      ).pipe(Effect.asVoid);
+      return github(() => scope.client.rest.git.updateRef({ ...head, sha: to, force: true })).pipe(
+        Effect.as(true),
+      );
     }),
-    Effect.catchCause((cause) =>
-      Effect.logWarning("queue.mark_merged_failed", cause).pipe(
-        Effect.annotateLogs({ repo: scope.repo, pull: member.number }),
+  );
+};
+
+const untilShown = ({ scope, member }: Joined): Effect.Effect<void, GitHubRequestFailed> =>
+  github(() =>
+    scope.client.rest.pulls.get({ owner: OWNER, repo: scope.repo, pull_number: member.number }),
+  ).pipe(
+    Effect.repeat({
+      until: ({ data }) => data.head.sha === member.squash,
+      schedule: Schedule.spaced(LOOK_PACE),
+      times: LOOKS,
+    }),
+    Effect.asVoid,
+  );
+
+const eachMember = (
+  { scope, batch }: Landing,
+  move: (joined: Joined) => Effect.Effect<void, GitHubRequestFailed>,
+): Effect.Effect<void> =>
+  Effect.forEach(
+    batch.members,
+    (member) =>
+      move({ scope, member }).pipe(
+        Effect.catchCause((cause) =>
+          Effect.logWarning("queue.move_head_failed", cause).pipe(
+            Effect.annotateLogs({ repo: scope.repo, pull: member.number }),
+          ),
+        ),
       ),
+    { concurrency: 1, discard: true },
+  );
+
+export const headsToSquashes = (landing: Landing): Effect.Effect<void> =>
+  eachMember(landing, ({ scope, member }) =>
+    moveHead({ scope, member, from: member.head, to: member.squash }).pipe(
+      Effect.flatMap((moved) => {
+        if (moved) {
+          return untilShown({ scope, member });
+        }
+        return Effect.void;
+      }),
     ),
   );
 
-export const markMerged = ({ scope, batch }: Landing): Effect.Effect<void> =>
-  Effect.forEach(batch.members, (member) => markOne({ scope, member }), {
-    concurrency: 1,
-    discard: true,
-  });
+export const headsBack = (landing: Landing): Effect.Effect<void> =>
+  eachMember(landing, ({ scope, member }) =>
+    moveHead({ scope, member, from: member.squash, to: member.head }).pipe(Effect.asVoid),
+  );

@@ -15,7 +15,7 @@ import type {
   PullRequest,
 } from "#/land-queued-pulls/model/index.ts";
 
-import { BATCH_REF, gather, markMerged } from "./batch-members.ts";
+import { BATCH_REF, gather, headsBack, headsToSquashes } from "./batch-members.ts";
 import type { Landing, Opening } from "./batch-members.ts";
 import { checksOf } from "./open-pulls.ts";
 import { github, info, warn } from "./scope.ts";
@@ -163,27 +163,30 @@ export const openBatch = ({ scope, pulls }: Opening): Effect.Effect<Option.Optio
   );
 
 export const fastForward = ({ scope, batch }: Landing): Effect.Effect<boolean> =>
-  github(() =>
-    scope.client.rest.git.updateRef({
-      owner: OWNER,
-      repo: scope.repo,
-      ref: `heads/${scope.defaultBranch}`,
-      sha: batch.tip,
-      force: false,
-    }),
-  ).pipe(
+  headsToSquashes({ scope, batch }).pipe(
+    Effect.andThen(
+      github(() =>
+        scope.client.rest.git.updateRef({
+          owner: OWNER,
+          repo: scope.repo,
+          ref: `heads/${scope.defaultBranch}`,
+          sha: batch.tip,
+          force: false,
+        }),
+      ),
+    ),
     Effect.andThen(
       info({
         event: "queue.batch_landed",
         fields: { repo: scope.repo, batch: batch.number, size: batch.members.length },
       }),
     ),
-    Effect.andThen(markMerged({ scope, batch })),
     Effect.andThen(dropBranch(scope)),
     Effect.as(true),
     Effect.catchCause((cause) =>
       Effect.logWarning("queue.fast_forward_failed", cause).pipe(
         Effect.annotateLogs({ repo: scope.repo, batch: batch.number }),
+        Effect.andThen(headsBack({ scope, batch })),
         Effect.as(false),
       ),
     ),
