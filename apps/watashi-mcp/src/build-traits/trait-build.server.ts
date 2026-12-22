@@ -1,4 +1,4 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
+import type { failedAt } from "@masseater.dev/mcp-tool-call";
 import { Effect, Option } from "effect";
 
 import type { ConversationObjects } from "#/conversation/index.server.ts";
@@ -11,6 +11,8 @@ import type { AnalystFailed, TraitAnalyst, Collected } from "#/trait/index.ts";
 import { askAbout } from "./trait-ask.server.ts";
 import { settle } from "./trait-settle.server.ts";
 import { collectSources } from "./trait-sources.server.ts";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 watashi-mcp.build-traits.trait-build.step-outcome */
 export type StepOutcome =

@@ -1,4 +1,4 @@
-import { Access, Command } from "@r_masseater/plover";
+import { ownerAccess, commandService } from "@r_masseater/plover";
 
 import { PortalFailed } from "#/api/index.ts";
 import { MemoChange, Written } from "#/watashi/memo-input.ts";
@@ -9,8 +9,8 @@ import { ReadMemos } from "./read-memos.ts";
 import { ReadWeeks } from "./read-weeks.ts";
 
 /** @stability experimental */
-export class ChangeMemo extends Command.Service<ChangeMemo>()({
-  access: Access.owner,
+export class ChangeMemo extends commandService<ChangeMemo>()({
+  access: ownerAccess(),
   impact: "reversible",
   args: { change: MemoChange },
   success: Written,

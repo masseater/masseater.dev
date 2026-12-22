@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
 import { Badge, Button, Cluster, Heading, List, Stack, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -21,9 +20,8 @@ import type { ProfileMessageValue } from "./profile-message.ts";
 const Refs = ({
   html,
   line,
-}: Readonly<{ html: Html.H<ProfileMessageValue>; line: ProfileLineValue }>): HtmlElement<
-  ProfileMessageValue,
-  "span"
+}: Readonly<{ html: Html.H<ProfileMessageValue>; line: ProfileLineValue }>): ReturnType<
+  Html.H<ProfileMessageValue>["span"]["attr"]
 > | null =>
   pipe(
     Option.liftPredicate(line.refs, Arr.isReadonlyArrayNonEmpty),
@@ -36,9 +34,8 @@ const Refs = ({
 const LineItem = ({
   html,
   line,
-}: Readonly<{ html: Html.H<ProfileMessageValue>; line: ProfileLineValue }>): HtmlElement<
-  ProfileMessageValue,
-  "li"
+}: Readonly<{ html: Html.H<ProfileMessageValue>; line: ProfileLineValue }>): ReturnType<
+  Html.H<ProfileMessageValue>["li"]["attr"]
 > =>
   Cluster(Text(html.li.key(line.text), { size: "sm" }), { gap: "sm", align: "baseline" }).children(
     verbatim(line.text),
@@ -51,7 +48,7 @@ const lineItems = ({
 }: Readonly<{
   html: Html.H<ProfileMessageValue>;
   lines: readonly ProfileLineValue[];
-}>): readonly HtmlElement<ProfileMessageValue, "li">[] =>
+}>): readonly ReturnType<Html.H<ProfileMessageValue>["li"]["attr"]>[] =>
   pipe(
     lines,
     Arr.map((line) => LineItem({ html, line })),
@@ -63,7 +60,7 @@ const LineList = ({
 }: Readonly<{
   html: Html.H<ProfileMessageValue>;
   lines: readonly ProfileLineValue[];
-}>): HtmlElement<ProfileMessageValue, "ul"> | null =>
+}>): ReturnType<Html.H<ProfileMessageValue>["ul"]["attr"]> | null =>
   pipe(
     Option.liftPredicate(lines, Arr.isReadonlyArrayNonEmpty),
     Option.map((some) =>
@@ -77,9 +74,8 @@ const LineList = ({
 const TopicBlock = ({
   html,
   topic,
-}: Readonly<{ html: Html.H<ProfileMessageValue>; topic: ProfileTopicValue }>): HtmlElement<
-  ProfileMessageValue,
-  "div"
+}: Readonly<{ html: Html.H<ProfileMessageValue>; topic: ProfileTopicValue }>): ReturnType<
+  Html.H<ProfileMessageValue>["div"]["attr"]
 > =>
   Stack(html.div.key(topic.title), { gap: "xs" }).children(
     Heading(html, { level: 3, size: "sm" }).children(verbatim(topic.title)),
@@ -89,9 +85,8 @@ const TopicBlock = ({
 const SectionBlock = ({
   html,
   section,
-}: Readonly<{ html: Html.H<ProfileMessageValue>; section: ProfileSectionValue }>): HtmlElement<
-  ProfileMessageValue,
-  "section"
+}: Readonly<{ html: Html.H<ProfileMessageValue>; section: ProfileSectionValue }>): ReturnType<
+  Html.H<ProfileMessageValue>["section"]["attr"]
 > => {
   const topics = pipe(
     topicsOf(section),
@@ -111,9 +106,8 @@ const SectionBlock = ({
 const LangTabs = ({
   html,
   search,
-}: Readonly<{ html: Html.H<ProfileMessageValue>; search: ProfileSearchValue }>): HtmlElement<
-  ProfileMessageValue,
-  "nav"
+}: Readonly<{ html: Html.H<ProfileMessageValue>; search: ProfileSearchValue }>): ReturnType<
+  Html.H<ProfileMessageValue>["nav"]["attr"]
 > => {
   const japanese = search.lang === "ja";
   const scope = { scope: search.scope };
@@ -132,9 +126,8 @@ const LangTabs = ({
 const CopyBar = ({
   html,
   notice,
-}: Readonly<{ html: Html.H<ProfileMessageValue>; notice: string }>): HtmlElement<
-  ProfileMessageValue,
-  "div"
+}: Readonly<{ html: Html.H<ProfileMessageValue>; notice: string }>): ReturnType<
+  Html.H<ProfileMessageValue>["div"]["attr"]
 > => {
   const copy = Button(html, {
     variant: "outline",
@@ -153,7 +146,7 @@ const SectionBlocks = ({
 }: Readonly<{
   html: Html.H<ProfileMessageValue>;
   sections: readonly ProfileSectionValue[];
-}>): HtmlElement<ProfileMessageValue, "div"> =>
+}>): ReturnType<Html.H<ProfileMessageValue>["div"]["attr"]> =>
   Stack(html.div, { gap: "lg" }).children(
     pipe(
       sections,
@@ -172,7 +165,7 @@ export const ProfileDocument = ({
   sections: readonly ProfileSectionValue[];
   search: ProfileSearchValue;
   notice: string;
-}>): HtmlElement<ProfileMessageValue, "section"> =>
+}>): ReturnType<Html.H<ProfileMessageValue>["section"]["attr"]> =>
   Card(html).children(
     Cluster(html.header, { gap: "md", justify: "between" }).children(
       LangTabs({ html, search }),

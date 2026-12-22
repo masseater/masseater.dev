@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
 import { Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -13,7 +12,7 @@ import type { TimelineEntry } from "#/watashi/index.ts";
 const Note = <Msg>({
   html,
   note,
-}: Readonly<{ html: Html.H<Msg>; note: string }>): HtmlElement<Msg, "p"> | null =>
+}: Readonly<{ html: Html.H<Msg>; note: string }>): ReturnType<Html.H<Msg>["p"]["attr"]> | null =>
   pipe(
     Option.liftPredicate(note, Str.isNonEmpty),
     Option.map((text) => Text(html.p, { size: "sm", quiet: true }).children(verbatim(text))),
@@ -23,7 +22,7 @@ const Note = <Msg>({
 const EntryRow = <Msg>({
   html,
   entry,
-}: Readonly<{ html: Html.H<Msg>; entry: TimelineEntry }>): HtmlElement<Msg, "li"> =>
+}: Readonly<{ html: Html.H<Msg>; entry: TimelineEntry }>): ReturnType<Html.H<Msg>["li"]["attr"]> =>
   Row({
     html,
     lead: verbatim(entry.when),
@@ -40,7 +39,7 @@ const rowsOf = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   entries: readonly TimelineEntry[];
-}>): readonly HtmlElement<Msg, "li">[] =>
+}>): readonly ReturnType<Html.H<Msg>["li"]["attr"]>[] =>
   pipe(
     entries,
     Arr.map((entry) => EntryRow({ html, entry })),

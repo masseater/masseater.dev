@@ -1,9 +1,10 @@
 import { mapTree } from "@r_masseater/entry-markdown/remark-tree";
-import type { Transform } from "@r_masseater/entry-markdown/remark-tree";
 import { Array as Arr, Option, Result, String as Str, pipe } from "effect";
 import type { Link, Root, RootContent } from "mdast";
 import type { MdxJsxAttribute, MdxJsxTextElement } from "mdast-util-mdx-jsx";
 import type { Plugin } from "unified";
+
+type Transform<Input, Output> = (input: Input) => Output;
 
 /** @hime5 sloppedia.remark-wiki-link.base-url */
 const BASE_URL = "https://sloppedia.invalid";

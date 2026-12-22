@@ -8,9 +8,8 @@ import {
   Sticky,
   Surface,
   Text,
-  Tone,
+  tones,
 } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -45,10 +44,13 @@ const grouped = (headings: readonly NumberedHeading[]): readonly Group[] =>
     });
   });
 
-const tocLink = <Msg>(html: Html.H<Msg>, heading: NumberedHeading): HtmlElement<Msg, "a"> => {
+const tocLink = <Msg>(
+  html: Html.H<Msg>,
+  heading: NumberedHeading,
+): ReturnType<Html.H<Msg>["a"]["attr"]> => {
   const number = Text(html.span, { quiet: true, numeric: true }).children(verbatim(heading.number));
   const title = html.span.children(verbatim(heading.value));
-  return Link(html, { href: `#${heading.id}`, quiet: true, tone: Tone.primary }).children(
+  return Link(html, { href: `#${heading.id}`, quiet: true, tone: tones().primary }).children(
     Cluster(html.span, { gap: "xs", nowrap: true }).children(number, title),
   );
 };
@@ -70,7 +72,10 @@ const subsectionList = <Msg>(
     ),
   );
 
-const TocList = <Msg>(html: Html.H<Msg>, headings: readonly Heading[]): HtmlElement<Msg, "ol"> => {
+const TocList = <Msg>(
+  html: Html.H<Msg>,
+  headings: readonly Heading[],
+): ReturnType<Html.H<Msg>["ol"]["attr"]> => {
   const groups = grouped(numbered(headings));
   const items = pipe(
     groups,
@@ -88,8 +93,8 @@ const TocBox = <Msg>(
   html: Html.H<Msg>,
   label: string,
   headings: readonly [Heading, ...Heading[]],
-): HtmlElement<Msg, "nav"> =>
-  Surface(html.nav, { tone: Tone.muted, padding: "sm" })
+): ReturnType<Html.H<Msg>["nav"]["attr"]> =>
+  Surface(html.nav, { tone: tones().muted, padding: "sm" })
     .attr("aria-label", label)
     .children(Title(html, { level: 2, size: "xs" }).children(label), TocList(html, headings));
 
@@ -98,7 +103,7 @@ export const SideToc = <Msg>({
   html,
   label,
   headings,
-}: TocOptions<Msg>): HtmlElement<Msg, "aside"> =>
+}: TocOptions<Msg>): ReturnType<Html.H<Msg>["aside"]["attr"]> =>
   html.aside.children(
     ...pipe(
       Arr.of(headings),

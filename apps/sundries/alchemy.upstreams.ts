@@ -1,11 +1,11 @@
 import { Vectorize, Workers } from "@alchemy.run/cloudflare";
-import { ownerStack } from "@masseater.dev/owner-stack";
 import type {
-  AccessOAuth,
-  AgentGitHub,
-  SloppediaGitHub,
-  Tailnet,
+  AccessOAuthRpc,
+  AgentGitHubRpc,
+  SloppediaGitHubRpc,
+  TailnetRpc,
 } from "@masseater.dev/repositories/credential-broker";
+import { ownerStack } from "@r_masseater/cloudflare-site/owner-stack";
 import { Effect } from "effect";
 
 /** @hime5 sundries.alchemy.upstreams.prod */
@@ -25,10 +25,10 @@ export const upstreams = Effect.gen(function* upstreams() {
   });
   return {
     SLIDE_INDEX,
-    SLOPPEDIA_GITHUB: Workers.WorkerEntrypoint<SloppediaGitHub>(broker, "SloppediaGitHub"),
-    ACCESS_OAUTH: Workers.WorkerEntrypoint<AccessOAuth>(broker, "AccessOAuth"),
-    AGENT_GITHUB: Workers.WorkerEntrypoint<AgentGitHub>(broker, "AgentGitHub"),
+    SLOPPEDIA_GITHUB: Workers.WorkerEntrypoint<SloppediaGitHubRpc>(broker, "SloppediaGitHub"),
+    ACCESS_OAUTH: Workers.WorkerEntrypoint<AccessOAuthRpc>(broker, "AccessOAuth"),
+    AGENT_GITHUB: Workers.WorkerEntrypoint<AgentGitHubRpc>(broker, "AgentGitHub"),
     WEB_ANALYTICS_TOKEN: Workers.WorkerEntrypoint(webAnalyticsToken),
-    TAILNET: Workers.WorkerEntrypoint<Tailnet>(broker, "Tailnet"),
+    TAILNET: Workers.WorkerEntrypoint<TailnetRpc>(broker, "Tailnet"),
   };
 });

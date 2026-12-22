@@ -1,6 +1,5 @@
 import { formatNumber, shown, together, verbatim } from "@r_masseater/plover";
 import { Grid } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Schema } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -18,7 +17,7 @@ const NO_FILTER = {} as const;
 const StatGrid = <Msg>({
   html,
   data,
-}: Readonly<{ html: Html.H<Msg>; data: StatsData }>): HtmlElement<Msg, "div"> => {
+}: Readonly<{ html: Html.H<Msg>; data: StatsData }>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const stats = homeStatsOf(data);
   const flow = messages.text("flowLine", {
     income: yen(stats.income),

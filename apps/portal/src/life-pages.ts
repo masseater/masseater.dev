@@ -1,5 +1,5 @@
 import { page } from "@r_masseater/plover";
-import type { PageMap } from "@r_masseater/plover";
+import type { pages } from "@r_masseater/plover";
 
 import { ConversationPage } from "#/conversation/index.ts";
 import { ConversationsPage } from "#/conversations/index.ts";
@@ -14,7 +14,7 @@ import { described } from "./page-head.ts";
  * @stability experimental
  */
 export const lifePages: Pick<
-  PageMap<typeof AppRoute>,
+  Parameters<typeof pages<typeof AppRoute, "private">>[1]["pages"],
   "Timeline" | "Profile" | "Conversations" | "Conversation"
 > = {
   Timeline: page(TimelinePage, {

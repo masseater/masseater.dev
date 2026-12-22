@@ -1,10 +1,14 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
+import type { failedAt } from "@masseater.dev/mcp-tool-call";
 import { toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
-import type { JoinedTailnet } from "@masseater.dev/repositories/credential-broker";
+import type { TailnetRpc } from "@masseater.dev/repositories/credential-broker";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { Effect, Schema } from "effect";
 
 import { brokerFailed, runTool } from "#/api/index.ts";
+
+type JoinedTailnet = Awaited<ReturnType<TailnetRpc["join"]>>;
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 sundries.tailnet-tools.one-join */
 const ONE_JOIN = 1;

@@ -1,9 +1,11 @@
 import type { AnalyticsEngineDataset, R2Bucket } from "@cloudflare/workers-types";
-import type { AnalyticsEngineDatasetLike } from "@r_masseater/workers-otel/analytics-engine";
+import type { writeRequestMetric } from "@r_masseater/workers-otel/analytics-engine";
 import { Effect, Option } from "effect";
 
 import type { ObjectStore, ResponseStore } from "#/cache-store.ts";
 import { storeFailed } from "#/store-failed.ts";
+
+type AnalyticsEngineDatasetLike = Parameters<typeof writeRequestMetric>[0];
 
 /** @internal */
 export const objectStoreOf = (raw: R2Bucket): ObjectStore => ({

@@ -1,5 +1,4 @@
 import { Grid, Split } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
@@ -14,7 +13,9 @@ import { SheetCard } from "./sheet-card.ts";
 export const MoneyStats = <Msg>({
   html,
   overview,
-}: Readonly<{ html: Html.H<Msg>; overview: OverviewValue }>): HtmlElement<Msg, "div"> => {
+}: Readonly<{ html: Html.H<Msg>; overview: OverviewValue }>): ReturnType<
+  Html.H<Msg>["div"]["attr"]
+> => {
   const { flow, sheet } = overview;
   const cash = moneyLine(messages.text("moneySummaryCash"), yen(sheet.left.currentAssets));
   return Grid(html.div, { gap: "lg", min: "sm" }).children(
@@ -43,7 +44,9 @@ export const MoneyStats = <Msg>({
 export const MoneyCharts = <Msg>({
   html,
   overview,
-}: Readonly<{ html: Html.H<Msg>; overview: OverviewValue }>): HtmlElement<Msg, "div"> => {
+}: Readonly<{ html: Html.H<Msg>; overview: OverviewValue }>): ReturnType<
+  Html.H<Msg>["div"]["attr"]
+> => {
   const monthly = MonthlyCard({ html, months: overview.months });
   const sheet = SheetCard({ html, asOf: overview.asOf, sheet: overview.sheet });
   return Split(html.div, { gap: "lg", side: "end", width: "lg" }).children(monthly, sheet);

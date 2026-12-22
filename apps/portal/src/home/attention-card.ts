@@ -1,8 +1,6 @@
-import type { CredentialState } from "@masseater.dev/portal-protocol";
+import type { CredentialStateSchema } from "@masseater.dev/portal-protocol";
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
-import { Cluster, Icon, Link, Text, Tone } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import { Cluster, Icon, Link, Text, tones } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 import { CircleAlert } from "lucide";
@@ -13,6 +11,10 @@ import { Card, RowList, messages } from "#/ui/index.ts";
 
 import { LinkedHeader } from "./linked-header.ts";
 
+type LocalizedText = ReturnType<typeof verbatim>;
+
+type CredentialState = typeof CredentialStateSchema.Type;
+
 /** @hime5 portal.attention-card.actions */
 const ACTIONS: Readonly<Record<CredentialState["kind"], () => LocalizedText>> = {
   key: () => messages.text("registerKey"),
@@ -22,13 +24,15 @@ const ACTIONS: Readonly<Record<CredentialState["kind"], () => LocalizedText>> = 
 const AttentionRow = <Msg>({
   html,
   state,
-}: Readonly<{ html: Html.H<Msg>; state: CredentialState }>): HtmlElement<Msg, "li"> =>
+}: Readonly<{ html: Html.H<Msg>; state: CredentialState }>): ReturnType<
+  Html.H<Msg>["li"]["attr"]
+> =>
   Text(Cluster(html.li.key(state.id), { gap: "sm", nowrap: true, padding: "xs" }), {
     size: "sm",
   }).children(
-    Text(Icon(html, { node: CircleAlert, size: "sm" }), { tone: Tone.warning }),
+    Text(Icon(html, { node: CircleAlert, size: "sm" }), { tone: tones().warning }),
     Text(html.span, { mono: true, truncate: true }).children(verbatim(state.id)),
-    Link(html, { href: state.actionUrl, tone: Tone.primary }).children(ACTIONS[state.kind]()),
+    Link(html, { href: state.actionUrl, tone: tones().primary }).children(ACTIONS[state.kind]()),
   );
 
 const AttentionList = <Msg>({
@@ -37,7 +41,7 @@ const AttentionList = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   missing: readonly CredentialState[];
-}>): HtmlElement<Msg, "ul"> =>
+}>): ReturnType<Html.H<Msg>["ul"]["attr"]> =>
   RowList({ html, label: messages.text("attentionCardAttention") }).children(
     pipe(
       missing,
@@ -52,7 +56,7 @@ export const AttentionCard = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   states: readonly CredentialState[];
-}>): HtmlElement<Msg, "section"> =>
+}>): ReturnType<Html.H<Msg>["section"]["attr"]> =>
   Card(html).children(
     LinkedHeader({
       html,

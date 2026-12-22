@@ -5,7 +5,6 @@ import {
   Conflict,
   FileQuery,
 } from "@masseater.dev/watashi-protocol";
-import type { ChunkParams, FileParams } from "@masseater.dev/watashi-protocol";
 import { Context, Effect, Match, Redacted, Schedule, Schema } from "effect";
 import type { Duration } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
@@ -13,6 +12,9 @@ import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 import type { JsonError } from "#/errors.ts";
 
 import { okBody } from "./http-json.ts";
+
+type ChunkParams = typeof ChunkQuery.Type;
+type FileParams = typeof FileQuery.Type;
 
 /**
  * @hime5 watashi.api.upload

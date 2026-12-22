@@ -1,11 +1,12 @@
-import { TWILOG_ACCOUNTS } from "@masseater.dev/repositories/oauth-targets";
+import { twilogAccounts } from "@masseater.dev/repositories/oauth-targets";
 import { Schema } from "effect";
 
 import type { TwilogPosts } from "./twilog-posts.ts";
 
 export type Post = TwilogPosts["logs"][number];
 
-const Account = Schema.Literals(TWILOG_ACCOUNTS);
+/** @hime5 twilog-mcp.search-output.account */
+const Account = Schema.Literals(twilogAccounts());
 
 /** @hime5 twilog-mcp.search-output.post-output */
 const PostOutput = Schema.Struct({

@@ -1,5 +1,4 @@
-import type { ViewNode } from "@masseater.dev/watashi-protocol";
-import type { LocalizedText } from "@r_masseater/plover";
+import type { MemoView } from "@masseater.dev/watashi-protocol";
 import { formatDateTime, shown, verbatim } from "@r_masseater/plover";
 import {
   Button,
@@ -14,7 +13,6 @@ import {
   Stack,
   Text,
 } from "@r_masseater/plover/ui";
-import type { HeadingElement, HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, DateTime, Option, Schema, pipe } from "effect";
 import type { View } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -26,6 +24,10 @@ import { ReadWeeks, ViewNodes } from "#/watashi/index.ts";
 import type { MemoValue } from "#/watashi/index.ts";
 import { monthsOf, projectsOf } from "#/weeks/weeks.ts";
 import type { MonthValue, WeekValue, WeeksSearchValue } from "#/weeks/weeks.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
+
+type ViewNode = (typeof MemoView.Type)[number];
 
 /** @hime5 portal.weeks-page.action */
 const ACTION = AppRoute.print(AppRoute.Weeks({ search: {} }));
@@ -50,7 +52,7 @@ const WeekBody = <Msg>({
   html: Html.H<Msg>;
   memos: readonly MemoValue[];
   headless: boolean;
-}>): HtmlElement<Msg, "div"> =>
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> =>
   Stack(html.div, { gap: "lg" }).children(
     pipe(
       memos,
@@ -84,7 +86,7 @@ const WeekContent = <Msg>({
 const WeekArticle = <Msg>({
   html,
   week,
-}: Readonly<{ html: Html.H<Msg>; week: WeekValue }>): HtmlElement<Msg, "article"> =>
+}: Readonly<{ html: Html.H<Msg>; week: WeekValue }>): ReturnType<Html.H<Msg>["article"]["attr"]> =>
   Split(html.article.key(week.start), { gap: "lg", width: "xs" })
     .attr("id", week.start)
     .children(
@@ -104,13 +106,16 @@ const monthHeading = (key: string): LocalizedText =>
 const MonthGroup = <Msg>({
   html,
   month,
-}: Readonly<{ html: Html.H<Msg>; month: MonthValue }>): HtmlElement<Msg, "section"> =>
+}: Readonly<{ html: Html.H<Msg>; month: MonthValue }>): ReturnType<
+  Html.H<Msg>["section"]["attr"]
+> =>
   Stack(html.section.key(month.key), { gap: "lg" })
     .attr("aria-label", monthHeading(month.key))
     .children(
-      Text<HeadingElement<Msg>>(Heading(html, { level: 2, size: "sm" }), { quiet: true }).children(
-        monthHeading(month.key),
-      ),
+      Text<ReturnType<Html.H<Msg>["h1" | "h2" | "h3" | "h4" | "h5" | "h6"]["attr"]>>(
+        Heading(html, { level: 2, size: "sm" }),
+        { quiet: true },
+      ).children(monthHeading(month.key)),
       ...pipe(
         month.weeks,
         Arr.map((week) => WeekArticle({ html, week })),
@@ -131,7 +136,7 @@ const Toolbar = <Msg>({
   html: Html.H<Msg>;
   projects: readonly string[];
   search: WeeksSearchValue;
-}>): HtmlElement<Msg, "div"> => {
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const select = SelectField({
     html,
     all: messages.text("weeksPageAll"),
@@ -167,7 +172,7 @@ const WeeksBody = <Msg>({
   html: Html.H<Msg>;
   memos: readonly MemoValue[];
   search: WeeksSearchValue;
-}>): HtmlElement<Msg, "div"> => {
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const months = pipe(
     monthsOf(search)(memos),
     Arr.map((month) => MonthGroup({ html, month })),

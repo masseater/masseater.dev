@@ -24,7 +24,6 @@
     "@effect/platform-node": "catalog:",
     "@effect/tsgo": "catalog:stack",
     "@effect/vitest": "catalog:",
-    "@masseater.dev/owner-stack": "workspace:*",
     "@r_masseater/cloudflare-site": "catalog:",
     "@types/d3-array": "catalog:",
     "@types/d3-sankey": "catalog:",

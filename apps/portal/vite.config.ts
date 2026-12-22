@@ -19,7 +19,7 @@ export default defineConfig(() => ({
   },
   run: {
     tasks: {
-      ...alchemyTasks,
+      ...alchemyTasks(),
       "deploy:production": {
         ...deployCheckedBy({
           stage: "prod",

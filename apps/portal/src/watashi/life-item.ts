@@ -1,9 +1,10 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 
 import { messages } from "#/config/index.ts";
 import { TimeOut, shownTime } from "#/model/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 portal.watashi.life-item.names */
 const Names = Schema.Array(Schema.String);

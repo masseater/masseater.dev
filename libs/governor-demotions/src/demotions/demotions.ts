@@ -10,6 +10,8 @@ import { Array as Arr, Effect, Option, Schema, Stream, pipe } from "effect";
 /** @hime5 governor-demotions.demotions.namespace-title */
 export const DEMOTIONS_TITLE = "governor-demotions";
 
+export const demotionsTitle = (): typeof DEMOTIONS_TITLE => DEMOTIONS_TITLE;
+
 /** @hime5 governor-demotions.demotions.concurrency */
 const CONCURRENCY = 8;
 
@@ -19,6 +21,8 @@ export const Demotion = Schema.Struct({
   logsRate: Schema.Finite.pipe(Schema.UndefinedOr, Schema.optional),
   tracesRate: Schema.Finite.pipe(Schema.UndefinedOr, Schema.optional),
 });
+
+export const demotionSchema = (): typeof Demotion => Demotion;
 
 /** @hime5 governor-demotions.demotions.demotion-json */
 const DemotionJson = Schema.fromJsonString(Demotion);

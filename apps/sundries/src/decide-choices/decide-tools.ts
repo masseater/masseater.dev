@@ -1,13 +1,20 @@
-import { READ_ONLY, failedAt, toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
+import {
+  readOnlyHints,
+  failedAt,
+  toolSchemaOf,
+  registeredTool,
+} from "@masseater.dev/mcp-tool-call";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { runWorkersAi } from "@r_masseater/workers-otel/workers-tracing/workers-ai";
-import type { GatewayOptions } from "@r_masseater/workers-otel/workers-tracing/workers-ai";
 import { Effect, Record as Rec, Schema } from "effect";
 
 import { runTool } from "#/api/index.ts";
 
 import { DecideInput, Decided } from "./decide-input.ts";
+
+type GatewayOptions = Parameters<Parameters<typeof runWorkersAi>[0]["call"]>[0];
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 sundries.decide-tools.model */
 const MODEL = "@cf/cloudflare/clef-flash";
@@ -77,7 +84,7 @@ export const registerDecideTools = (bindings: DecideBindings): ((server: McpServ
       description: DESCRIPTION,
       inputSchema: INPUT_SCHEMA,
       outputSchema: OUTPUT_SCHEMA,
-      annotations: READ_ONLY,
+      annotations: readOnlyHints(),
     },
     (input) => decide(bindings)(input).pipe(runTool({ count: ({ answers }) => Rec.size(answers) })),
   );

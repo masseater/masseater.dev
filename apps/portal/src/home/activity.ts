@@ -1,5 +1,4 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { Array as Arr, Option, Order, Predicate, Record as Rec, String as Str, pipe } from "effect";
 
 import type { ACTIVITY_KINDS } from "#/config/index.ts";
@@ -11,6 +10,8 @@ import type { AppRouteValue } from "#/routes/index.ts";
 import type { DeckValue } from "#/slide/index.ts";
 import type { LifeItemValue, MemoValue, SessionValue } from "#/watashi/index.ts";
 import { datedOf, placeOf } from "#/watashi/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 export type ActivityKind = (typeof ACTIVITY_KINDS)[number];
 

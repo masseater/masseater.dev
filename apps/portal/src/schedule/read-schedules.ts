@@ -1,5 +1,5 @@
 import { ScheduleViewSchema } from "@masseater.dev/portal-protocol";
-import { Access, Query } from "@r_masseater/plover";
+import { ownerAccess, queryService } from "@r_masseater/plover";
 import { Schema } from "effect";
 
 import { PortalFailed } from "#/api/index.ts";
@@ -9,8 +9,8 @@ import { FRESH } from "#/config/index.ts";
 const MOST_SCHEDULES = 200;
 
 /** @stability experimental */
-export class ReadSchedules extends Query.Service<ReadSchedules>()({
-  access: Access.owner,
+export class ReadSchedules extends queryService<ReadSchedules>()({
+  access: ownerAccess(),
   success: Schema.Array(ScheduleViewSchema),
   maxItems: MOST_SCHEDULES,
   error: PortalFailed,

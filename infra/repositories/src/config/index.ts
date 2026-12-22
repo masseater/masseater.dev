@@ -1,5 +1,4 @@
-export { ACCESS_SITES, ACCESS_TEAM_ORIGIN, OAUTH_SITE } from "./access-sites.ts";
-export type { AccessSite } from "./access-sites.ts";
+export { ACCESS_SITES, ACCESS_TEAM_ORIGIN, OAUTH_SITE, accessSites } from "./access-sites.ts";
 export { ARCHIVES } from "./archived-repositories.ts";
 export { RENAMES } from "./renamed-repositories.ts";
 export { PREFIX, requireAppPrefix } from "#/app-name.ts";

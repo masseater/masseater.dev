@@ -1,11 +1,12 @@
-import type { LocalizedText } from "@r_masseater/plover";
-import { Link, Text, Tone } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import type { verbatim } from "@r_masseater/plover";
+import { Link, Text, tones } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { AppRoute } from "#/routes/index.ts";
 import type { AppRouteValue } from "#/routes/index.ts";
 import { CardHeader } from "#/ui/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @stability experimental */
 export const LinkedHeader = <Msg>({
@@ -20,7 +21,7 @@ export const LinkedHeader = <Msg>({
   meta?: LocalizedText | undefined;
   label: LocalizedText;
   route: AppRouteValue;
-}>): HtmlElement<Msg, "header"> => {
-  const link = Link(html, { href: AppRoute.print(route), tone: Tone.primary });
+}>): ReturnType<Html.H<Msg>["header"]["attr"]> => {
+  const link = Link(html, { href: AppRoute.print(route), tone: tones().primary });
   return CardHeader({ html, title, meta }).children(Text(link, { size: "sm" }).children(label));
 };

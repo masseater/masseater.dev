@@ -1,4 +1,4 @@
-import { MCP_SERVICE_TOKEN_POLICY } from "@masseater.dev/exposure-protocol/service-token";
+import { mcpServiceTokenPolicy } from "@masseater.dev/exposure-protocol/service-token";
 import { Array as Arr, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
@@ -12,7 +12,7 @@ const OWNER = { name: "owner", decision: "allow", include: ["email"] };
 
 /** @hime5 exposure-check.access-findings.test.service-token */
 const SERVICE_TOKEN = {
-  name: MCP_SERVICE_TOKEN_POLICY,
+  name: mcpServiceTokenPolicy(),
   decision: "non_identity",
   include: ["serviceToken"],
 };
@@ -69,7 +69,7 @@ test("宣言した service token のポリシーは MCP のアプリと宣言し
     "access-policy:holon/with ip",
     "access-policy:watashi/any token",
     "access-policy:watashi/with ip",
-    `access-policy:kikite/${MCP_SERVICE_TOKEN_POLICY}`,
+    `access-policy:kikite/${mcpServiceTokenPolicy()}`,
     "access-policy:kikite/any token",
     "access-policy:kikite/with ip",
   ]);

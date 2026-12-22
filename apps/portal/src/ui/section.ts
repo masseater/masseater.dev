@@ -1,10 +1,11 @@
-import type { LocalizedText } from "@r_masseater/plover";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import type { verbatim } from "@r_masseater/plover";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
 import { CardHeader } from "./card-header.ts";
 import { Card } from "./card.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @stability experimental */
 export const Section = <Msg>({
@@ -17,5 +18,5 @@ export const Section = <Msg>({
   title: LocalizedText;
   meta?: LocalizedText | undefined;
   children: View.Children<Msg, never>;
-}>): HtmlElement<Msg, "section"> =>
+}>): ReturnType<Html.H<Msg>["section"]["attr"]> =>
   Card(html).children(CardHeader({ html, title, meta }), ...children);

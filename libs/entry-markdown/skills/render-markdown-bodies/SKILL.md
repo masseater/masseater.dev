@@ -30,42 +30,58 @@ The articles must be compiled by `effectUiMarkdownPlugin` of `@r_masseater/entry
 
 ```ts
 import { bodyStore } from "@r_masseater/entry-markdown/body-store";
-import type { MarkdownModule } from "@r_masseater/entry-markdown/effect-ui";
+import type { markdownViews } from "@r_masseater/entry-markdown/effect-ui";
 
-const store = bodyStore(() => import.meta.glob<MarkdownModule>("/content/*/*.md"));
+type Views = ReturnType<typeof markdownViews>;
+type Drawn = ReturnType<Views["img"]>;
+type MarkdownModule = Readonly<{
+  default: (
+    props: Readonly<{ components: Readonly<Record<string, (props: never) => Drawn>> }>,
+  ) => Drawn;
+}>;
+
+export const store = bodyStore(() => import.meta.glob<MarkdownModule>("/content/*/*.md"));
 ```
 
 `store.preload(path)` is an `Effect` that loads the module once and keeps it. `store.findLoaded(path)` is an `Option` of the loaded module that is `None` until `preload` has finished, so run `preload` in the route's preparation, before the view. `store.find(path)` is an `Option` of the loader function and loads nothing.
 
 ### Draw a body
 
-`body.default` takes the `components` and returns a function of `html`. Spread `markdownViews`, which holds `FootnoteRef`, `img` and `table`, and add the components that the site's remark plugins produce.
+`body.default` takes the `components` and returns a function of `html`. Spread `markdownViews()`, which holds `FootnoteRef`, `img` and `table`, and add the components that the site's remark plugins produce.
 
 ```ts
 import { markdownViews } from "@r_masseater/entry-markdown/effect-ui";
-import type { MarkdownModule } from "@r_masseater/entry-markdown/effect-ui";
+import type { Option } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
 import { Figure } from "./figure.ts";
+import type { store } from "./store.ts";
+
+type MarkdownModule = Option.Option.Value<ReturnType<typeof store.findLoaded>>;
 
 export const drawBody = <Msg>(html: Html.H<Msg>, body: MarkdownModule): View.Children<Msg, never> =>
-  body.default({ components: { ...markdownViews, Figure } })(html);
+  body.default({ components: { ...markdownViews(), Figure } })(html);
 ```
 
-The module also exports `tableOfContents` when the plugin compiled it, typed as `unknown` on `MarkdownModule`.
+The module also exports `tableOfContents` when the plugin compiled it, so add `tableOfContents: unknown` to `MarkdownModule` when a page reads it.
 
 ### Write a component for a body
 
-A `Component` takes the props of the element and returns a function of `html`. `drawChildren(html)(children)` draws the children that MDX passes in.
+A component takes the props of the element and returns a function of `html`. `drawChildren(html)(children)` draws the children that MDX passes in.
 
 ```ts
 import { drawChildren } from "@r_masseater/entry-markdown/effect-ui";
-import type { Child, Component } from "@r_masseater/entry-markdown/effect-ui";
+import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
-export const Aside: Component<Readonly<{ children?: Child }>> =
-  ({ children }) =>
-  (html) => [html.aside.children(...drawChildren(html)(children))];
+type Child = Parameters<ReturnType<typeof drawChildren>>[0];
+
+export const Aside =
+  ({ children }: Readonly<{ children?: Child }>) =>
+  <Msg>(html: Html.H<Msg>): View.Children<Msg, never> => [
+    html.aside.children(...drawChildren(html)(children)),
+  ];
 ```
 
 ## Common mistakes

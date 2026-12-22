@@ -1,2 +1,2 @@
-export { OAUTH_TARGET_IDS, TWILOG_ACCOUNTS, targetOf, twilogTarget } from "./oauth-targets.ts";
-export type { OAuthTargetId, TwilogAccount } from "./oauth-targets.ts";
+export { OAUTH_TARGET_IDS, targetOf, twilogTarget, twilogAccounts } from "./oauth-targets.ts";
+export type { OAuthTargetId } from "./oauth-targets.ts";

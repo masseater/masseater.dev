@@ -1,8 +1,10 @@
 import { failedAt } from "@masseater.dev/mcp-tool-call";
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { runWorkersAi } from "@r_masseater/workers-otel/workers-tracing/workers-ai";
-import type { GatewayOptions } from "@r_masseater/workers-otel/workers-tracing/workers-ai";
 import { Array as Arr, Effect, Schema } from "effect";
+
+type GatewayOptions = Parameters<Parameters<typeof runWorkersAi>[0]["call"]>[0];
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 watashi-mcp.api.workers-ai-chat.chat-model */
 export type ChatModel = Readonly<{

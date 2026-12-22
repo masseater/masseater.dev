@@ -1,6 +1,6 @@
 import { Access, SecretsStore } from "@alchemy.run/cloudflare";
-import { MCP_SERVICE_TOKEN_POLICY } from "@masseater.dev/exposure-protocol/service-token";
-import { OWNER_POLICY_STACK } from "@masseater.dev/owner-stack";
+import { mcpServiceTokenPolicy } from "@masseater.dev/exposure-protocol/service-token";
+import { ownerPolicyStack } from "@r_masseater/cloudflare-site/owner-stack";
 import { map, mapEffect } from "alchemy/Output";
 import { Effect, Option, Redacted } from "effect";
 
@@ -33,7 +33,7 @@ const serviceTokenPolicy = Effect.gen(function* serviceTokenPolicy() {
     value: token.clientSecret.pipe(mapEffect(issued)),
   });
   return yield* Access.Policy("McpPortalServiceTokenPolicy", {
-    name: MCP_SERVICE_TOKEN_POLICY,
+    name: mcpServiceTokenPolicy(),
     decision: "non_identity",
     include: [{ serviceToken: { tokenId: token.serviceTokenId } }],
   });
@@ -41,7 +41,7 @@ const serviceTokenPolicy = Effect.gen(function* serviceTokenPolicy() {
 
 /** @hime5 mcp-portal.viewer-policies.viewer-policies */
 export const viewerPolicies = Effect.gen(function* viewerPolicies() {
-  const owner = yield* Access.Policy.ref("OwnerPolicy", OWNER_POLICY_STACK);
+  const owner = yield* Access.Policy.ref("OwnerPolicy", ownerPolicyStack());
   const agents = yield* serviceTokenPolicy;
   return [
     { id: owner.policyId, precedence: 1 },

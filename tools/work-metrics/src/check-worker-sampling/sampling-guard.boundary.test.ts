@@ -44,7 +44,7 @@ test("flags unsampled cron Worker using tracedStackProps", () =>
       const stackFile = "apps/demo/alchemy.run.ts";
       const violations = yield* checkParsedFiles(stackFile, {
         [stackFile]: `${TRACED_IMPORTS}
-          export default Stack("demo", tracedStackProps, Effect.gen(function* () {
+          export default Stack("demo", tracedStackProps(), Effect.gen(function* () {
             yield* Workers.Worker("CronJob", { main: "./src/index.ts", crons: ["*/5 * * * *"] });
           }));`,
         "apps/demo/src/index.ts": `export default { fetch() { return new Response("ok"); } };`,
@@ -100,7 +100,7 @@ test("flags unsampled RPC Worker whose main entry re-exports a WorkerEntrypoint 
       const stackFile = "apps/rpc-app/alchemy.run.ts";
       const violations = yield* checkParsedFiles(stackFile, {
         [stackFile]: `${TRACED_IMPORTS}
-          export default Stack("rpc-app", tracedStackProps, Effect.gen(function* () {
+          export default Stack("rpc-app", tracedStackProps(), Effect.gen(function* () {
             yield* Workers.Worker("RpcWorker", { main: "./src/entry.ts" });
           }));`,
         "apps/rpc-app/src/entry.ts": `export { MyRpc } from "./rpc.ts";`,
@@ -126,7 +126,7 @@ test("flags unsampled high-frequency task-cache stack when using tracedStackProp
       const stackFile = "apps/task-cache/alchemy.run.ts";
       const violations = yield* checkParsedFiles(stackFile, {
         [stackFile]: `${TRACED_IMPORTS}
-          export default Stack("task-cache", tracedStackProps, Effect.gen(function* () {
+          export default Stack("task-cache", tracedStackProps(), Effect.gen(function* () {
             yield* Workers.Worker("Cache", { main: "./src/cache.ts" });
           }));`,
       });
@@ -172,7 +172,7 @@ test("flags unsampled cron Worker using bootstrapTracedStackProps", () =>
           import { bootstrapTracedStackProps } from "@r_masseater/cloudflare-site/traced-providers";
           import { Stack } from "alchemy";
           import { Effect } from "effect";
-          export default Stack("labs", bootstrapTracedStackProps, Effect.gen(function* () {
+          export default Stack("labs", bootstrapTracedStackProps(), Effect.gen(function* () {
             yield* Workers.Worker("CronJob", { main: "./src/index.ts", crons: ["*/5 * * * *"] });
           }));`,
         "apps/labs/src/index.ts": `export default { fetch() { return new Response("ok"); } };`,
@@ -232,7 +232,7 @@ test("allows telemetry-sink stack when Worker explicitly disables invocationLogs
       const stackFile = "apps/telemetry-sink/alchemy.run.ts";
       const violations = yield* checkParsedFiles(stackFile, {
         [stackFile]: `${TRACED_IMPORTS}
-          export default Stack("telemetry-sink", tracedStackProps, Effect.gen(function* () {
+          export default Stack("telemetry-sink", tracedStackProps(), Effect.gen(function* () {
             yield* Workers.Worker("Telemetry", {
               main: "./src/telemetry.ts",
               observability: {
@@ -254,7 +254,7 @@ test("allows cron Worker when per-worker observability headSamplingRate is below
       const stackFile = "apps/demo/alchemy.run.ts";
       const violations = yield* checkParsedFiles(stackFile, {
         [stackFile]: `${TRACED_IMPORTS}
-          export default Stack("demo", tracedStackProps, Effect.gen(function* () {
+          export default Stack("demo", tracedStackProps(), Effect.gen(function* () {
             yield* Workers.Worker("CronJob", {
               main: "./src/index.ts",
               crons: ["*/5 * * * *"],

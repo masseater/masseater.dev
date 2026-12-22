@@ -1,8 +1,8 @@
 import { formatDateTime, verbatim } from "@r_masseater/plover";
 import { Cluster, Heading, Prose, Stack, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { DateTime } from "effect";
 import type { View } from "effect/ui";
+import type { Html } from "effect/ui/html";
 
 import type { Article } from "#/article/index.ts";
 import { messages } from "#/config/index.ts";
@@ -14,7 +14,10 @@ import type { WikiView } from "./wiki-view.ts";
 /** @hime5 sloppedia.article-main.time-zone */
 const TIME_ZONE = "UTC";
 
-const UpdatedNote = <Msg>({ html }: WikiView<Msg>, date: string): HtmlElement<Msg, "p"> => {
+const UpdatedNote = <Msg>(
+  { html }: WikiView<Msg>,
+  date: string,
+): ReturnType<Html.H<Msg>["p"]["attr"]> => {
   const shown = formatDateTime(DateTime.makeUnsafe(date), {
     timeZone: TIME_ZONE,
     dateStyle: "long",
@@ -35,7 +38,7 @@ export const ArticleMain = <Msg>({
   Readonly<{
     article: Article;
     body: View.Children<Msg, never>;
-  }>): HtmlElement<Msg, "article"> => {
+  }>): ReturnType<Html.H<Msg>["article"]["attr"]> => {
   const options = { html, config };
   return Stack(html.article, { gap: "md" }).children(
     Heading(html, { level: 1 }).children(verbatim(article.title)),

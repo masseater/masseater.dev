@@ -1,6 +1,6 @@
 import { Workers } from "@alchemy.run/cloudflare";
 import type { D1, R2 } from "@alchemy.run/cloudflare";
-import { JAPAN_PLACEMENT } from "@r_masseater/cloudflare-site/japan";
+import { japanPlacement } from "@r_masseater/cloudflare-site/japan";
 import { ownerMcpAccess } from "@r_masseater/cloudflare-site/owner-access";
 import { Effect } from "effect";
 
@@ -19,7 +19,7 @@ export const backgroundWorkers = Effect.fn(function* backgroundWorkers({
     name: `${PREFIX}trait-builder`,
     main: "./src/build-traits/trait-builder.ts",
     logpush: true,
-    placement: JAPAN_PLACEMENT,
+    placement: japanPlacement(),
     workersDev: false,
     crons: [TRAIT_CRON],
     env: {
@@ -34,7 +34,7 @@ export const backgroundWorkers = Effect.fn(function* backgroundWorkers({
     name: `${PREFIX}portal`,
     main: "./src/portal/portal.ts",
     logpush: true,
-    placement: JAPAN_PLACEMENT,
+    placement: japanPlacement(),
     workersDev: false,
     env: { DB, CONVERSATIONS, AI: Workers.AI() },
   });

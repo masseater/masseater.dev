@@ -1,5 +1,7 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { Option, String as Str, pipe } from "effect";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 sloppedia.config.target */
 export type Target =

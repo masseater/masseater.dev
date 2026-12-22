@@ -1,2 +1,1 @@
-export { ArticleSchema, articlesOf, Frontmatter } from "#/article/index.ts";
-export type { Article } from "#/article/index.ts";
+export { articleSchema, articlesOf, frontmatterSchema } from "#/article/index.ts";

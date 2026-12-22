@@ -3,8 +3,8 @@ import { Array as Arr, Effect, Option, Order, Record as Rec, String as Str, pipe
 import type { Database } from "#/db/index.server.ts";
 import type { StorageFailed } from "#/db/index.ts";
 
-import { stringsAt } from "./life-filter.ts";
-import type { Entry } from "./life-filter.ts";
+import { stringsAt } from "./life-entry.ts";
+import type { Entry } from "./life-entry.ts";
 import { refOf, textAt } from "./life-record.ts";
 import type { Body } from "./life-record.ts";
 import { scanAll } from "./life-store.server.ts";

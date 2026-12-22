@@ -1,7 +1,6 @@
 import { shown } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { Grid, Stack, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import type { View } from "effect/ui";
@@ -13,6 +12,8 @@ import type { HitValue } from "#/slide/index.ts";
 import { RowList, SearchField, Section, messages } from "#/ui/index.ts";
 import { LifeList, MemoRow, ReadMemos, ReadRecords } from "#/watashi/index.ts";
 import type { MemoValue } from "#/watashi/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 portal.search-page.action */
 const ACTION = AppRoute.print(AppRoute.Search({ search: {} }));
@@ -50,7 +51,10 @@ const Found = <Msg, Value, Failure>({
     }).key(title),
   );
 
-const MemoList = <Msg>(html: Html.H<Msg>, memos: readonly MemoValue[]): HtmlElement<Msg, "ul"> =>
+const MemoList = <Msg>(
+  html: Html.H<Msg>,
+  memos: readonly MemoValue[],
+): ReturnType<Html.H<Msg>["ul"]["attr"]> =>
   RowList({ html, label: messages.text("searchPageMemos") }).children(
     pipe(
       memos,
@@ -58,7 +62,10 @@ const MemoList = <Msg>(html: Html.H<Msg>, memos: readonly MemoValue[]): HtmlElem
     ),
   );
 
-const HitList = <Msg>(html: Html.H<Msg>, hits: readonly HitValue[]): HtmlElement<Msg, "ul"> =>
+const HitList = <Msg>(
+  html: Html.H<Msg>,
+  hits: readonly HitValue[],
+): ReturnType<Html.H<Msg>["ul"]["attr"]> =>
   RowList({ html, label: messages.text("searchPageSlides") }).children(
     pipe(
       hits,
@@ -72,7 +79,8 @@ const Results = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   children: View.Children<Msg, never>;
-}>): HtmlElement<Msg, "div"> => Grid(html.div, { gap: "lg", min: "md" }).children(...children);
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> =>
+  Grid(html.div, { gap: "lg", min: "md" }).children(...children);
 
 /** @stability experimental */
 export const SearchPage = Html.component({

@@ -1,13 +1,18 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
+import type { failedAt } from "@masseater.dev/mcp-tool-call";
 import { toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
-import type { AccessSite } from "@masseater.dev/repositories/access-sites";
-import type { SiteToken } from "@masseater.dev/repositories/credential-broker";
+import type { accessSites } from "@masseater.dev/repositories/access-sites";
+import type { AccessOAuthRpc } from "@masseater.dev/repositories/credential-broker";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { Effect, Match, Schema } from "effect";
 
 import { brokerFailed, runTool } from "#/api/index.ts";
 
 import { AccessTokenInput } from "./access-token-input.ts";
+
+type SiteToken = Awaited<ReturnType<AccessOAuthRpc["token"]>>;
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
+type AccessSite = ReturnType<typeof accessSites>[number];
 
 /** @hime5 sundries.access-token-tools.one-token */
 const ONE_TOKEN = 1;

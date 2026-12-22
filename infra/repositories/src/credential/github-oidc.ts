@@ -14,6 +14,8 @@ export const OWNER = "masseater";
 /** @hime5 repositories.github-oidc.owner-id */
 export const OWNER_ID = "62135405";
 
+export const ownerId = (): typeof OWNER_ID => OWNER_ID;
+
 /** @hime5 repositories.github-oidc.trusted-events */
 const TRUSTED_EVENTS: ReadonlySet<string> = new Set([
   "push",

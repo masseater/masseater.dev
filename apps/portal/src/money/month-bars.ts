@@ -1,4 +1,4 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { PlotLabel, Series } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
@@ -6,6 +6,8 @@ import { messages } from "#/config/index.ts";
 import type { MonthTotalValue } from "#/money/money.ts";
 import { monthLabel } from "#/money/month-label.ts";
 import { yen } from "#/money/yen.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /**
  * @hime5 portal.month-bars.money-labels

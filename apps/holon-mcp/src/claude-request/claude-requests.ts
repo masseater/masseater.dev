@@ -1,6 +1,5 @@
 import { failedAt } from "@masseater.dev/mcp-tool-call";
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
-import type { D1Drizzle } from "@r_masseater/plover/d1";
+import type { d1Outbox } from "@r_masseater/plover/d1";
 import {
   and,
   asc,
@@ -22,6 +21,10 @@ import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
 import { Array as Arr, Clock, Context, Effect, Option, Order, pipe } from "effect";
 
 import { claudeRequests } from "./claude-requests.table.ts";
+
+type D1Drizzle = Parameters<typeof d1Outbox>[0];
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 export type ClaudeRequest = typeof claudeRequests.$inferSelect;
 

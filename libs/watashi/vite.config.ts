@@ -1,4 +1,4 @@
-import { LOCKED } from "@r_masseater/msch/locked-inputs";
+import { lockedCache } from "@r_masseater/msch/locked-inputs";
 import { lapse } from "@r_masseater/workers-otel/lapse";
 import { defineConfig } from "vite-plus";
 
@@ -24,9 +24,9 @@ export default defineConfig({
       test: {
         command: "vp test run",
         dependsOn: [{ task: "native", from: "dependencies" }],
-        cache: LOCKED,
+        cache: lockedCache(),
       },
-      build: { command: "vp pack", cache: LOCKED },
+      build: { command: "vp pack", cache: lockedCache() },
     },
   },
 });

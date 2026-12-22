@@ -1,4 +1,4 @@
-import { PUBLISHES } from "@masseater.dev/exposure-protocol/public-repository";
+import { publishingRepositories } from "@masseater.dev/exposure-protocol/public-repository";
 import { Array as Arr, Order, String as Str, pipe } from "effect";
 
 import type { AccessApp, Inventory } from "./inventory.ts";
@@ -97,7 +97,7 @@ const privateWorkers = (
   );
 };
 
-const isPublished = (id: string): boolean => PUBLISHES.has(Number(id));
+const isPublished = (id: string): boolean => publishingRepositories().has(Number(id));
 
 const privateIds = (inventory: Inventory): readonly string[] =>
   pipe(

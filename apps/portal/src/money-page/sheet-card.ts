@@ -1,5 +1,4 @@
 import { PlotCanvas, PlotLabel, Series, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Order, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -193,7 +192,7 @@ export const SheetCard = <Msg>({
   html: Html.H<Msg>;
   asOf: string;
   sheet: BalanceSheetValue;
-}>): HtmlElement<Msg, "section"> => {
+}>): ReturnType<Html.H<Msg>["section"]["attr"]> => {
   const left = leftBlocks(sheet);
   const right = rightBlocks(sheet);
   const whole = Math.max(sideTotal(left), sideTotal(right));

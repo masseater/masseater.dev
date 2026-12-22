@@ -1,4 +1,9 @@
-import { failedAt, READ_ONLY, toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
+import {
+  failedAt,
+  readOnlyHints,
+  toolSchemaOf,
+  registeredTool,
+} from "@masseater.dev/mcp-tool-call";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { runWorkersAi } from "@r_masseater/workers-otel/workers-tracing/workers-ai";
 import { Array as Arr, Effect, Option, Order, Schema, flow, pipe } from "effect";
@@ -153,7 +158,7 @@ const registerSearch = (bindings: SlideBindings): ((server: McpServer) => McpSer
       description: "Search the owner's slide decks by meaning, one slide per result.",
       inputSchema: SEARCH_SCHEMA,
       outputSchema: SlidesOutput,
-      annotations: READ_ONLY,
+      annotations: readOnlyHints(),
     },
     (input) =>
       searchSlides(bindings, {
@@ -173,7 +178,7 @@ const registerGetDeck = (bindings: SlideBindings): ((server: McpServer) => McpSe
       description: "Return the text of every slide in a deck, in page order.",
       inputSchema: DECK_SCHEMA,
       outputSchema: SlidesOutput,
-      annotations: READ_ONLY,
+      annotations: readOnlyHints(),
     },
     (input) =>
       getDeck(bindings, input.deck).pipe(

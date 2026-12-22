@@ -1,6 +1,5 @@
 import { SecretsStore, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
-import { ownerStack } from "@masseater.dev/owner-stack";
 import type {
   CredentialStatusRpc,
   MoneyPortalRpc,
@@ -9,6 +8,7 @@ import type {
   WatashiPortalRpc,
 } from "@masseater.dev/portal-protocol";
 import { ownerAccess } from "@r_masseater/cloudflare-site/owner-access";
+import { ownerStack } from "@r_masseater/cloudflare-site/owner-stack";
 import { tracedStackProps } from "@r_masseater/cloudflare-site/traced-providers";
 import { website } from "@r_masseater/plover/stack";
 import { Stack } from "alchemy";
@@ -79,7 +79,7 @@ export type WebEnv = InferEnv<typeof web>;
 
 export default Stack(
   APP_NAME,
-  tracedStackProps,
+  tracedStackProps(),
   Effect.gen(function* stack() {
     const { url } = yield* web;
     yield* requireAppPrefix;

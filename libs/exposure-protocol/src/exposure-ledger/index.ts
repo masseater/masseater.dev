@@ -1,2 +1,1 @@
-export { Ledger, Report, ReportOutcome } from "./ledger.ts";
-export type { LedgerEntryValue } from "./ledger.ts";
+export { ledgerSchema, reportSchema, reportOutcomeSchema } from "./ledger.ts";

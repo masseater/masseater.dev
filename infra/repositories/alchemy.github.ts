@@ -5,7 +5,7 @@ import type {
   Repository as RepositoryResource,
   RulesetProps,
 } from "@alchemy.run/github";
-import { PUBLISHES } from "@masseater.dev/exposure-protocol/public-repository";
+import { publishingRepositories } from "@masseater.dev/exposure-protocol/public-repository";
 import { Stack } from "alchemy";
 import type { CompiledStack, Input, Provider } from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";
@@ -249,7 +249,7 @@ const configure = (
 
 /** @hime5 repositories.alchemy.github.plan */
 const PLAN: Plan = {
-  publishes: PUBLISHES,
+  publishes: publishingRepositories(),
   archives: ARCHIVES,
   renames: RENAMES,
   profiles: PUBLIC_PROFILES,

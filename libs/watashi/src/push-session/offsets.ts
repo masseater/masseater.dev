@@ -1,8 +1,10 @@
-import type { FileParams } from "@masseater.dev/watashi-protocol";
+import type { FileQuery } from "@masseater.dev/watashi-protocol";
 import { inSqliteStore } from "@r_masseater/node-repo/sqlite-store";
 import { Effect, Option, Path, Schema } from "effect";
 import { KeyValueStore } from "effect/persistence";
 import type { SqlError } from "effect/sql";
+
+type FileParams = typeof FileQuery.Type;
 
 /**
  * @hime5 watashi.offsets.saved

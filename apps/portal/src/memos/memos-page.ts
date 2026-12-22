@@ -11,7 +11,6 @@ import {
   Surface,
   Text,
 } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Predicate, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -30,7 +29,7 @@ const NO_PROJECT = {} as const;
 const CountBadge = <Msg>(
   html: Html.H<Msg>,
   count: Option.Option<number>,
-): HtmlElement<Msg, "span"> | null =>
+): ReturnType<Html.H<Msg>["span"]["attr"]> | null =>
   pipe(
     count,
     Option.map((memos) =>
@@ -51,7 +50,7 @@ const ProjectItem = <Msg>({
   search: Readonly<{ project?: string }>;
   count: Option.Option<number>;
   current: boolean;
-}>): HtmlElement<Msg, "li"> => {
+}>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
   const link = Link(html, { href: AppRoute.print(AppRoute.Memos({ search })) });
   return html.li.key(label).children(
     SidebarItem(Cluster(link, { justify: "between", nowrap: true }))
@@ -68,7 +67,7 @@ const projectItems = <Msg>({
   html: Html.H<Msg>;
   projects: readonly ProjectValue[];
   active: string | undefined;
-}>): readonly HtmlElement<Msg, "li">[] =>
+}>): readonly ReturnType<Html.H<Msg>["li"]["attr"]>[] =>
   pipe(
     projects,
     Arr.map((project) =>
@@ -90,7 +89,7 @@ const ProjectList = <Msg>({
   html: Html.H<Msg>;
   projects: readonly ProjectValue[];
   active: string | undefined;
-}>): HtmlElement<Msg, "nav"> => {
+}>): ReturnType<Html.H<Msg>["nav"]["attr"]> => {
   const all = ProjectItem({
     html,
     label: messages.text("memosPageAll"),
@@ -112,7 +111,9 @@ const ProjectList = <Msg>({
 const MemoList = <Msg>({
   html,
   items,
-}: Readonly<{ html: Html.H<Msg>; items: readonly MemoValue[] }>): HtmlElement<Msg, "ul"> =>
+}: Readonly<{ html: Html.H<Msg>; items: readonly MemoValue[] }>): ReturnType<
+  Html.H<Msg>["ul"]["attr"]
+> =>
   RowList({ html, label: messages.text("memosPageList") }).children(
     pipe(
       items,

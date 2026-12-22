@@ -8,7 +8,7 @@ import {
   TableCell,
   TableRow,
   TableRowHead,
-  Tone,
+  tones,
 } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
@@ -20,7 +20,7 @@ const valueOf = <Msg>(html: Html.H<Msg>, row: InfoboxRow): View.Children<Msg, ne
   Option.match(Option.fromUndefinedOr(row.href), {
     onNone: () => [verbatim(row.value)],
     onSome: (href) => [
-      Link(html, { href, external: true, tone: Tone.primary }).children(verbatim(row.value)),
+      Link(html, { href, external: true, tone: tones().primary }).children(verbatim(row.value)),
     ],
   });
 

@@ -20,7 +20,7 @@ vp add @r_masseater/sloppedia @r_masseater/plover lucide @paper-design/shaders
 
 `githubSource` returns the `sourceOf` and `historyOf` options that point each article to its file and its commit history on GitHub, in the `main` branch and for `.md` files unless you give `branch` and `extension`. Without them the article page shows no source or history link.
 
-`messages` is the plover message catalog of the labels the views show, in `ja` and `en` with `ja` as the default. Use it for the titles of your pages.
+`siteMessages()` is the plover message catalog of the labels the views show, in `ja` and `en` with `ja` as the default. Use it for the titles of your pages.
 
 ```ts
 import { verbatim } from "@r_masseater/plover";
@@ -39,9 +39,9 @@ Write `basePath` and `repository` without a trailing slash.
 
 ## Read the articles
 
-The `Frontmatter` schema describes what an article file starts with: `title`, `description`, `date` and `updated` as `YYYY-MM-DD`, `tags`, `published`, and the `infobox` rows with a `label`, a `value` and an optional `href`. `tags` and `infobox` default to empty lists.
+The schema that `frontmatterSchema()` returns describes what an article file starts with: `title`, `description`, `date` and `updated` as `YYYY-MM-DD`, `tags`, `published`, and the `infobox` rows with a `label`, a `value` and an optional `href`. `tags` and `infobox` default to empty lists.
 
-`articlesOf` takes an object that maps the path of each article file to its frontmatter and returns the published articles as `Article` values, newest `date` first. The slug is the file name without `.md` or `.mdx`. It fails with a `SchemaError` when one frontmatter does not match the schema. The `@r_masseater/sloppedia/schema` entry exports `Frontmatter`, `ArticleSchema` and `articlesOf` without the views.
+`articlesOf` takes an object that maps the path of each article file to its frontmatter and returns the published articles, newest `date` first. The slug is the file name without `.md` or `.mdx`. It fails with a `SchemaError` when one frontmatter does not match the schema. The `@r_masseater/sloppedia/schema` entry exports `frontmatterSchema`, `articleSchema` and `articlesOf` without the views.
 
 `headingsOf` turns the table of contents of a compiled article into the headings that `ArticleView` lists.
 

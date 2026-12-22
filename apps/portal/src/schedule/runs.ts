@@ -1,9 +1,13 @@
-import type { ScheduleRun } from "@masseater.dev/portal-protocol";
-import type { LocalizedText } from "@r_masseater/plover";
+import type { ScheduleDetailSchema } from "@masseater.dev/portal-protocol";
+import type { verbatim } from "@r_masseater/plover";
 import { DateTime, Option, pipe } from "effect";
 
 import { messages } from "#/config/index.ts";
 import { jstMinute } from "#/model/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
+
+type ScheduleRun = (typeof ScheduleDetailSchema.Type)["runs"][number];
 
 /** @hime5 portal.schedule.runs.run-state */
 export type RunState = "replied" | "taken" | "waiting";

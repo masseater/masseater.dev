@@ -6,8 +6,10 @@ import { expect, test } from "vite-plus/test";
 
 import { Fragment, jsx, jsxs } from "./effect-ui-jsx-runtime.ts";
 import { markdownViews } from "./effect-ui.ts";
-import type { Drawn } from "./effect-ui.ts";
+import type { drawChildren } from "./effect-ui.ts";
 import { effectUiMarkdownOptions } from "./vite.ts";
+
+type Drawn = Extract<Parameters<ReturnType<typeof drawChildren>>[0], (...args: never) => unknown>;
 
 /** @hime5 entry-markdown.effect-ui.test.article */
 const ARTICLE = `---
@@ -44,7 +46,7 @@ const contentOf = (source: string): Effect.Effect<Drawn> =>
         jsxs,
       }),
     );
-    const drawn: unknown = module.default({ components: markdownViews });
+    const drawn: unknown = module.default({ components: markdownViews() });
     if (isDrawn(drawn)) {
       return drawn;
     }

@@ -1,8 +1,10 @@
-import type { PortalResult } from "@masseater.dev/portal-protocol";
+import type { MoneyPortalRpc } from "@masseater.dev/portal-protocol";
 import { Effect } from "effect";
 
 import { describeFailure } from "#/api/index.server.ts";
 import type { ToolFailure } from "#/api/index.ts";
+
+type PortalResult = Awaited<ReturnType<MoneyPortalRpc["read"]>>;
 
 /** @hime5 watashi-mcp.portal.portal-settled.described */
 type Described = Readonly<{ errorTag: string; text: string }>;

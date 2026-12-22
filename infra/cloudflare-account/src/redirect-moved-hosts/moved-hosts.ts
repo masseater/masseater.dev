@@ -23,13 +23,13 @@ export type MovedHost = Readonly<{ id: string; host: string; target: string }>;
 
 /** @hime5 cloudflare-account.moved-hosts.path-only-targets */
 const pathOnlyTargets: Readonly<Record<string, string>> = {
-  holons: `${portfolio.url}/holons`,
-  sashi: `${portfolio.url}/sashi`,
+  holons: `${portfolio().url}/holons`,
+  sashi: `${portfolio().url}/sashi`,
 };
 
 /** @hime5 cloudflare-account.moved-hosts.targets */
 const targets: Readonly<Record<string, string>> = {
-  ...pipe(portfolio.externalSections, Rec.map(withoutTrailingSlash)),
+  ...pipe(portfolio().externalSections, Rec.map(withoutTrailingSlash)),
   ...pathOnlyTargets,
 };
 
@@ -63,7 +63,7 @@ export const wwwRedirectRule = (zone: string): Ruleset.Rule =>
   movedHostRule({
     id: "WwwRedirect",
     host: `${WWW_PREFIX}${zone}`,
-    target: withoutTrailingSlash(portfolio.url),
+    target: withoutTrailingSlash(portfolio().url),
   });
 
 export const movedHostRules = (hosts: readonly MovedHost[]): Ruleset.Rule[] =>

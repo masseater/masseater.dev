@@ -1,5 +1,4 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import {
   Button,
   Cluster,
@@ -14,9 +13,8 @@ import {
   Surface,
   Text,
   TextArea,
-  Tone,
+  tones,
 } from "@r_masseater/plover/ui";
-import type { HtmlElement, VoidHtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 import type { Router, View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -30,14 +28,16 @@ import type { MemoValue, RevisionValue } from "#/watashi/index.ts";
 import { MemoMessage } from "./memo-message.ts";
 import type { MemoMessageValue } from "./memo-message.ts";
 
+type LocalizedText = ReturnType<typeof verbatim>;
+
 const FailedNote = (
   html: Html.H<MemoMessageValue>,
   failure: Option.Option<string>,
-): HtmlElement<MemoMessageValue, "p"> | null =>
+): ReturnType<Html.H<MemoMessageValue>["p"]["attr"]> | null =>
   pipe(
     failure,
     Option.map((text) =>
-      Text(html.p, { size: "sm", tone: Tone.destructive })
+      Text(html.p, { size: "sm", tone: tones().destructive })
         .attr("role", "alert")
         .children(verbatim(text)),
     ),
@@ -97,7 +97,7 @@ const Editor = ({
   });
 };
 
-const reasonInput = (html: Html.H<MemoMessageValue>): VoidHtmlElement<MemoMessageValue, "input"> =>
+const reasonInput = (html: Html.H<MemoMessageValue>): Html.H<MemoMessageValue>["input"] =>
   Input(html, {
     label: messages.text("memoArticleReason"),
     autocomplete: "off",
@@ -154,9 +154,8 @@ const leadOf = (revision: RevisionValue): LocalizedText =>
 const RevisionRow = ({
   html,
   revision,
-}: Readonly<{ html: Html.H<MemoMessageValue>; revision: RevisionValue }>): HtmlElement<
-  MemoMessageValue,
-  "li"
+}: Readonly<{ html: Html.H<MemoMessageValue>; revision: RevisionValue }>): ReturnType<
+  Html.H<MemoMessageValue>["li"]["attr"]
 > => {
   const summary = DisclosureSummary(html).children(messages.text("memoArticleShown"));
   const content = Text(html.pre, { size: "xs", preserve: true }).children(
@@ -179,9 +178,8 @@ const RevisionRow = ({
 const MemoHeader = ({
   html,
   memo,
-}: Readonly<{ html: Html.H<MemoMessageValue>; memo: MemoValue }>): HtmlElement<
-  MemoMessageValue,
-  "header"
+}: Readonly<{ html: Html.H<MemoMessageValue>; memo: MemoValue }>): ReturnType<
+  Html.H<MemoMessageValue>["header"]["attr"]
 > => {
   const project = Text(html.p, { size: "xs", quiet: true })
     .attr("translate", "no")
@@ -203,7 +201,7 @@ const revisionRows = ({
 }: Readonly<{
   html: Html.H<MemoMessageValue>;
   revisions: readonly RevisionValue[];
-}>): readonly HtmlElement<MemoMessageValue, "li">[] =>
+}>): readonly ReturnType<Html.H<MemoMessageValue>["li"]["attr"]>[] =>
   pipe(
     revisions,
     Arr.map((revision) => RevisionRow({ html, revision })),

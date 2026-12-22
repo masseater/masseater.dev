@@ -1,4 +1,4 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
+import type { failedAt } from "@masseater.dev/mcp-tool-call";
 import { Array as Arr, Clock, Effect, Option, String as Str, pipe } from "effect";
 
 import type { Database } from "#/db/index.server.ts";
@@ -7,6 +7,8 @@ import type { StorageFailed } from "#/db/index.ts";
 import { saveTraitJa, loadTraitJa, loadTraits } from "#/trait/index.server.ts";
 import { idOf, isActive, japaneseOf, TraitTranslator } from "#/trait/index.ts";
 import type { JaRows, TraitState } from "#/trait/index.ts";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 watashi-mcp.build-traits.trait-translate.pending */
 type Pending = Readonly<{ id: number; trait: TraitState }>;

@@ -87,5 +87,3 @@ export const MemoView = Schema.Array(ViewNodeSchema).annotate({
   description:
     "UI for the memo as a tree of components. The portal renders it instead of reading the Markdown",
 });
-
-export type MemoViewValue = typeof MemoView.Type;

@@ -1,5 +1,4 @@
 import { Split, Main } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -21,7 +20,7 @@ export const ArticleView = <Msg>({
   article: Article;
   headings: readonly Heading[];
   body: View.Children<Msg, never>;
-}>): HtmlElement<Msg, "main"> => {
+}>): ReturnType<Html.H<Msg>["main"]["attr"]> => {
   const toc = SideToc({ html, label: messages.text("toc"), headings });
   return Main(html, { width: "xl", padding: "md" }).children(
     Split(html.div, { side: "start", width: "sm" }).children(

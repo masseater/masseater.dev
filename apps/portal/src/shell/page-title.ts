@@ -1,5 +1,4 @@
 import { Heading, VisuallyHidden } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -12,7 +11,7 @@ import { crumbsOf } from "./crumbs.ts";
 export const PageTitle = <Msg>(
   html: Html.H<Msg>,
   route: AppRouteValue,
-): readonly HtmlElement<Msg, "div">[] =>
+): readonly ReturnType<Html.H<Msg>["div"]["attr"]>[] =>
   pipe(
     Option.liftPredicate(
       route,

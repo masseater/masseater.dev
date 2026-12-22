@@ -1,7 +1,7 @@
 import {
   one,
-  OVERWRITE,
-  READ_ONLY,
+  overwriteHints,
+  readOnlyHints,
   clientOf,
   toolSchemaOf,
   registeredTool,
@@ -35,7 +35,7 @@ const registerWrite = (runTool: ToolRun<Database>): ((server: McpServer) => McpS
         "Write the owner's life records when the owner tells you about events, health, mood, meals, spending, people, media, plans, goals or reflections.",
       inputSchema: toolSchemaOf(LifeWriteInput),
       outputSchema: toolSchemaOf(LifeWriteOutput),
-      annotations: OVERWRITE,
+      annotations: overwriteHints(),
     },
     (input, ctx) =>
       writeLife({ actor: clientOf(ctx) })(input.records).pipe(
@@ -50,7 +50,7 @@ const registerRecall = (runTool: ToolRun<Database>): ((server: McpServer) => Mcp
       description: "Find the owner's life records that match a question, or read one by its ref.",
       inputSchema: toolSchemaOf(LifeRecallInput),
       outputSchema: toolSchemaOf(LifeRecallOutput),
-      annotations: READ_ONLY,
+      annotations: readOnlyHints(),
     },
     (input) => lifeRecall(input).pipe(runTool({ count: one })),
   );
@@ -63,7 +63,7 @@ const registerReview = (runTool: ToolRun<Database>): ((server: McpServer) => Mcp
         "Review a period of the owner's life: what happened, open todos and plans, and goal progress.",
       inputSchema: toolSchemaOf(LifeReviewInput),
       outputSchema: toolSchemaOf(LifeReviewOutput),
-      annotations: READ_ONLY,
+      annotations: readOnlyHints(),
     },
     (input) => lifeDigest(input).pipe(runTool({ count: one })),
   );
@@ -76,7 +76,7 @@ const registerTrend = (runTool: ToolRun<Database>): ((server: McpServer) => McpS
         "Measure one metric or event kind over a period, compared with the previous period of the same length.",
       inputSchema: toolSchemaOf(LifeTrendInput),
       outputSchema: toolSchemaOf(LifeTrendOutput),
-      annotations: READ_ONLY,
+      annotations: readOnlyHints(),
     },
     (input) => lifeTrend(input).pipe(runTool({ count: one })),
   );

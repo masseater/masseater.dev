@@ -21,8 +21,8 @@ import {
   mapTree,
   markdownPlugin,
 } from "#/compile-markdown/index.ts";
+import type { drawChildren } from "#/draw-markdown/index.ts";
 import { Fragment, jsx, jsxs, markdownViews } from "#/draw-markdown/index.ts";
-import type { Component, Drawn, MarkdownModule } from "#/draw-markdown/index.ts";
 import { bodyStore } from "#/load-bodies/index.ts";
 
 import {
@@ -32,6 +32,16 @@ import {
   SHIKI_LOAD,
   SLUG,
 } from "./skill-tasks.test.fixture.ts";
+
+type Drawn = Extract<Parameters<ReturnType<typeof drawChildren>>[0], (...args: never) => unknown>;
+
+type Component<Input> = (props: Input) => Drawn;
+
+/** @hime5 entry-markdown.skill-tasks.test.markdown-module */
+type MarkdownModule = Readonly<{
+  default: (props: Readonly<{ components: Readonly<Record<string, Component<never>>> }>) => Drawn;
+  tableOfContents?: unknown;
+}>;
 
 type Content = Parameters<Parameters<typeof mapTree>[number]>[number];
 
@@ -101,13 +111,13 @@ const drawnFrom = (store: Store, path: string, components: Components): Drawn =>
 const drawPreloaded: DrawArticle = (loaders, slug) => {
   const store = bodyStore(() => loaders);
   const path = articlePath(slug);
-  return store.preload(path).pipe(Effect.map(() => drawnFrom(store, path, markdownViews)));
+  return store.preload(path).pipe(Effect.map(() => drawnFrom(store, path, markdownViews())));
 };
 
 const drawWithoutPreload: DrawArticle = (loaders, slug) => {
   const store = bodyStore(() => loaders);
   const path = articlePath(slug);
-  return Effect.sync(() => drawnFrom(store, path, markdownViews));
+  return Effect.sync(() => drawnFrom(store, path, markdownViews()));
 };
 
 const drawWithoutViews: DrawArticle = (loaders, slug) => {
@@ -119,7 +129,7 @@ const drawWithoutViews: DrawArticle = (loaders, slug) => {
 const drawFromRelativePath: DrawArticle = (loaders, slug) => {
   const store = bodyStore(() => loaders);
   const path = pipe(articlePath(slug), Str.replace("/content/", "content/"));
-  return store.preload(path).pipe(Effect.map(() => drawnFrom(store, path, markdownViews)));
+  return store.preload(path).pipe(Effect.map(() => drawnFrom(store, path, markdownViews())));
 };
 
 /** @hime5 entry-markdown.test.skill-tasks.transformer */

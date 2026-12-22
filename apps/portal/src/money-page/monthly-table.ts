@@ -9,13 +9,14 @@ import {
   TableRow,
   TableRowHead,
 } from "@r_masseater/plover/ui";
-import type { ColumnHeading, HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
 import { MONEY_LABELS, signedYen, yen } from "#/money/index.ts";
 import type { MonthTotalValue } from "#/money/index.ts";
+
+type ColumnHeading = Parameters<typeof ColumnHeadings>[1][number];
 
 const columns = (): readonly ColumnHeading[] => [
   { key: "month", label: messages.text("columnMonth") },
@@ -27,7 +28,9 @@ const columns = (): readonly ColumnHeading[] => [
 const MonthRow = <Msg>({
   html,
   month,
-}: Readonly<{ html: Html.H<Msg>; month: MonthTotalValue }>): HtmlElement<Msg, "tr"> =>
+}: Readonly<{ html: Html.H<Msg>; month: MonthTotalValue }>): ReturnType<
+  Html.H<Msg>["tr"]["attr"]
+> =>
   TableRow(html)
     .key(month.month)
     .children(
@@ -43,7 +46,7 @@ const monthRows = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   months: readonly MonthTotalValue[];
-}>): readonly HtmlElement<Msg, "tr">[] =>
+}>): readonly ReturnType<Html.H<Msg>["tr"]["attr"]>[] =>
   pipe(
     months,
     Arr.map((month) => MonthRow({ html, month })),
@@ -56,7 +59,7 @@ export const MonthlyTable = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   months: readonly MonthTotalValue[];
-}>): HtmlElement<Msg, "details"> => {
+}>): ReturnType<Html.H<Msg>["details"]["attr"]> => {
   const body = TableBody(html).children(monthRows({ html, months }));
   const headings = ColumnHeadings(html, columns());
   return Disclosure(html).children(

@@ -1,4 +1,3 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { failedAt } from "@masseater.dev/mcp-tool-call";
 import { Array as Arr, Effect, Match, Number as Num, Option, pipe } from "effect";
 
@@ -11,6 +10,8 @@ import { chunksFrom, filesOf } from "./conversation-store.server.ts";
 import type { FileSummary } from "./conversation-store.server.ts";
 import { ownerUtterances } from "./owner-utterance.ts";
 import type { Utterance } from "./owner-utterance.ts";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 watashi-mcp.conversation.conversation-read.conversation-text */
 type ConversationText = Readonly<{

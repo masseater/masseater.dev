@@ -1,16 +1,17 @@
 import { failedAt } from "@masseater.dev/mcp-tool-call";
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
-import type { ClaudeRoutine } from "@masseater.dev/repositories/credential-broker";
+import type { ClaudeRoutineRpc } from "@masseater.dev/repositories/credential-broker";
 import { Boolean as Bool, Clock, Context, Duration, Effect, Option } from "effect";
 
 import { dueProjects, isDue, markWoken } from "./claude-requests.ts";
 import type { RequestsDb } from "./claude-requests.ts";
 
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
+
 /** @hime5 holon-mcp.claude-routine.routine */
 export type Routine = Readonly<{ triggerId: string; token: string; project?: string }>;
 
 /** @hime5 holon-mcp.claude-routine.woken */
-export type Woken = Awaited<ReturnType<ClaudeRoutine["fire"]>> | "waiting";
+export type Woken = Awaited<ReturnType<ClaudeRoutineRpc["fire"]>> | "waiting";
 
 /** @hime5 holon-mcp.claude-routine.rewake-minutes */
 const REWAKE_MINUTES = 60;

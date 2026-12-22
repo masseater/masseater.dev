@@ -1,10 +1,12 @@
-import type { PortalResult, SlidesRpc } from "@masseater.dev/portal-protocol";
+import type { MoneyPortalRpc, SlidesRpc } from "@masseater.dev/portal-protocol";
 import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { WorkerEntrypoint } from "cloudflare:workers";
 import { Effect, Logger, Option } from "effect";
 
 import { searchSlides } from "#/search-slides/index.ts";
 import type { SlideBindings } from "#/search-slides/index.ts";
+
+type PortalResult = Awaited<ReturnType<MoneyPortalRpc["read"]>>;
 
 const runLogged = runner(Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]));
 

@@ -1,8 +1,15 @@
-import { Access, Query } from "@r_masseater/plover";
-import { ArticleSchema, articlesOf } from "@r_masseater/sloppedia";
-import type { Article } from "@r_masseater/sloppedia";
-import { Frontmatter } from "@r_masseater/sloppedia/schema";
+import { publicAccess, queryService } from "@r_masseater/plover";
+import { articleSchema, articlesOf } from "@r_masseater/sloppedia";
+import { frontmatterSchema } from "@r_masseater/sloppedia/schema";
 import { Array as Arr, Effect, Option, Record as Rec, Schema, String as Str, pipe } from "effect";
+
+/** @hime5 sloppedia.articles.article-schema */
+const ArticleSchema = articleSchema();
+
+/** @hime5 sloppedia.articles.frontmatter-schema */
+const FrontmatterSchema = frontmatterSchema();
+
+export type Article = typeof ArticleSchema.Type;
 
 const frontmatters = (): Record<string, unknown> =>
   import.meta.glob<unknown>("/content/*.md", {
@@ -18,8 +25,8 @@ export const hasArticle = (slug: string): boolean =>
 const MOST_ARTICLES = 1000;
 
 /** @stability experimental */
-export class ListArticles extends Query.Service<ListArticles>()({
-  access: Access.public,
+export class ListArticles extends queryService<ListArticles>()({
+  access: publicAccess(),
   success: Schema.Array(ArticleSchema),
   maxItems: MOST_ARTICLES,
   staleTime: "Infinity",
@@ -55,11 +62,11 @@ const slugOf = (path: string): Option.Option<string> =>
 export const articleSlugs = (): readonly string[] =>
   Arr.flatMap(Rec.keys(frontmatters()), (path) => Option.toArray(slugOf(path)));
 
-const decodeFrontmatter = Schema.decodeUnknownOption(Frontmatter);
+const decodeFrontmatter = Schema.decodeUnknownOption(FrontmatterSchema);
 
 const publishedArticle =
   (slug: string) =>
-  ({ published, ...article }: typeof Frontmatter.Type): Option.Option<Article> =>
+  ({ published, ...article }: typeof FrontmatterSchema.Type): Option.Option<Article> =>
     Option.liftPredicate({ slug, ...article }, () => published);
 
 export const articleNamed = (slug: string): Option.Option<Article> =>

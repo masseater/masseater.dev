@@ -7,9 +7,3 @@ export {
   Conflict,
   FileQuery,
 } from "./conversation.ts";
-export type {
-  ChunkParams,
-  ConversationKind,
-  ConversationSource,
-  FileParams,
-} from "./conversation.ts";
