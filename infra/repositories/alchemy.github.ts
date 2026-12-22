@@ -124,6 +124,11 @@ const PUBLIC_PROFILES: Profiles = {
       "A 2-on-2 3D mech action game that runs in the browser with WebGPU and makes every shape, motion and sound from code",
     homepage: "https://masseater.github.io/orvelka/",
   },
+  garvendo: {
+    description:
+      "A one-on-one 2D fighting game for the browser where a lantern casts the fighters' shadows and the shadows can hit and be hit",
+    homepage: "https://masseater.github.io/garvendo/",
+  },
   portfolio: {
     description: "The masseater.dev site: blog, Slog and the list of projects",
     homepage: "https://masseater.dev",
