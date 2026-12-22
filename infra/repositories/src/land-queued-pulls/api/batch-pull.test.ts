@@ -1,12 +1,12 @@
 import { Octokit } from "@octokit/rest";
-import { Array as Arr, Effect, Option, Ref } from "effect";
+import { Array as Arr, Effect, Option, Ref, Schema, pipe } from "effect";
 import { http } from "msw/http";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, expect, test } from "vite-plus/test";
 
-import type { PullRequest } from "#/land-queued-pulls/model/index.ts";
+import type { Batch, PullRequest } from "#/land-queued-pulls/model/index.ts";
 
-import { openBatch } from "./batch-pull.ts";
+import { fastForward, openBatch } from "./batch-pull.ts";
 
 /** @hime5 repositories.land-queued-pulls.api.batch-pull.test.main */
 const MAIN = "main";
@@ -99,5 +99,217 @@ test("a batch that cannot start lands nothing and leaves the pull requests to be
       const called = yield* Ref.get(routes);
 
       expect(called).toStrictEqual(["DELETE batch", "GET main", "DELETE batch"]);
+    }),
+  ));
+
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.landing-batch */
+const BATCH: Batch = {
+  number: 99,
+  tip: "squash-2",
+  createdAt: Date.parse("2026-11-27T00:10:00Z"),
+  members: pipe(
+    [pull(FIRST), pull(SECOND)],
+    Arr.map(({ number, branch, head }) => ({
+      number,
+      branch,
+      head,
+      squash: `squash-${String(number)}`,
+    })),
+  ),
+  checks: [],
+};
+
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.main-history */
+const MAIN_HISTORY = ["base", "squash-1", "squash-2"];
+
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.proposed */
+type Proposed = Readonly<{
+  number: number;
+  pushed: string;
+  shown: string;
+  state: "open" | "merged" | "closed";
+}>;
+
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.hub */
+type Hub = Readonly<{ main: string; pulls: readonly Proposed[] }>;
+
+const proposed = (number: number): Proposed => ({
+  number,
+  pushed: `head-${String(number)}`,
+  shown: `head-${String(number)}`,
+  state: "open",
+});
+
+const isIn = (main: string, sha: string): boolean =>
+  pipe(
+    MAIN_HISTORY,
+    Arr.takeWhile((commit) => commit !== main),
+    Arr.append(main),
+    Arr.contains(sha),
+  );
+
+const mainMoved = ({ pulls }: Hub, main: string): Hub => ({
+  main,
+  pulls: pipe(
+    pulls,
+    Arr.map((found): Proposed => {
+      if (found.state === "open" && isIn(main, found.shown)) {
+        return { ...found, state: "merged" };
+      }
+      return found;
+    }),
+  ),
+});
+
+const pushedOnto = (main: string, found: Proposed, sha: string): Proposed => {
+  if (isIn(main, sha)) {
+    return { ...found, pushed: sha, shown: sha, state: "closed" };
+  }
+  return { ...found, pushed: sha };
+};
+
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.touched */
+type Touched = Readonly<{ number: number; change: (found: Proposed) => Proposed }>;
+
+const touch = ({ main, pulls }: Hub, { number, change }: Touched): Hub => ({
+  main,
+  pulls: pipe(
+    pulls,
+    Arr.map((found) => {
+      if (found.number === number) {
+        return change(found);
+      }
+      return found;
+    }),
+  ),
+});
+
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.asked */
+type Asked = Readonly<{ hub: Ref.Ref<Hub>; number: number }>;
+
+const read = (
+  { hub, number }: Asked,
+  answer: (found: Proposed) => unknown,
+): Effect.Effect<Response> =>
+  Ref.get(hub).pipe(
+    Effect.map(({ pulls }) =>
+      pipe(
+        pulls,
+        Arr.findFirst((found) => found.number === number),
+        Option.map(answer),
+        Option.getOrNull,
+      ),
+    ),
+    Effect.map((body) => Response.json(body)),
+  );
+
+const look = ({ hub, number }: Asked): Effect.Effect<Response> =>
+  read({ hub, number }, ({ shown }) => ({ head: { sha: shown } })).pipe(
+    Effect.tap(() =>
+      Ref.update(hub, (current) =>
+        touch(current, { number, change: (found) => ({ ...found, shown: found.pushed }) }),
+      ),
+    ),
+  );
+
+const decodePush = Schema.decodeUnknownEffect(Schema.Struct({ sha: Schema.String }));
+
+const push = (
+  hub: Ref.Ref<Hub>,
+  { body, moved }: Readonly<{ body: Promise<unknown>; moved: (hub: Hub, sha: string) => Hub }>,
+): Effect.Effect<Response> =>
+  Effect.promise(() => body).pipe(
+    Effect.flatMap(decodePush),
+    Effect.flatMap(({ sha }) => Ref.update(hub, (current) => moved(current, sha))),
+    Effect.as(Response.json({})),
+    Effect.orDie,
+  );
+
+const pushHead = ({ hub, number }: Asked, body: Promise<unknown>): Effect.Effect<Response> =>
+  push(hub, {
+    body,
+    moved: (current, sha) =>
+      touch(current, { number, change: (found) => pushedOnto(current.main, found, sha) }),
+  });
+
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.landing */
+type Landing = Readonly<{ pulls: readonly Proposed[]; refusesMain?: boolean }>;
+
+/** @hime5 repositories.land-queued-pulls.batch-pull.test.landed */
+type Landed = Readonly<{ moved: boolean; pulls: readonly Proposed[] }>;
+
+const landOn = ({ pulls, refusesMain = false }: Landing): Effect.Effect<Landed> =>
+  Effect.gen(function* landOnHub() {
+    const hub = yield* Ref.make<Hub>({ main: "base", pulls });
+    const context = yield* Effect.context();
+    const respond = Effect.runPromiseWith(context);
+    network.use(
+      http.patch(`${API}${REPOSITORY}/git/refs/heads/main`, ({ request }) => {
+        if (refusesMain) {
+          return Response.json({ message: "Not a fast forward" }, { status: UNPROCESSABLE });
+        }
+        return respond(push(hub, { body: request.json(), moved: mainMoved }));
+      }),
+      http.delete(`${API}${BATCH_REF}`, () => Response.json({})),
+      ...pipe(
+        [FIRST, SECOND],
+        Arr.flatMap((number) => [
+          http.get(`${API}${REPOSITORY}/git/ref/heads/branch-${String(number)}`, () =>
+            respond(read({ hub, number }, ({ pushed }) => ({ object: { sha: pushed } }))),
+          ),
+          http.patch(`${API}${REPOSITORY}/git/refs/heads/branch-${String(number)}`, ({ request }) =>
+            respond(pushHead({ hub, number }, request.json())),
+          ),
+          http.get(`${API}${REPOSITORY}/pulls/${String(number)}`, () =>
+            respond(look({ hub, number })),
+          ),
+        ]),
+      ),
+    );
+    const moved = yield* fastForward({ scope, batch: BATCH });
+    const { pulls: ended } = yield* Ref.get(hub);
+    return { moved, pulls: ended };
+  });
+
+test("GitHub marks every pull request of a batch that lands as merged", () =>
+  Effect.runPromise(
+    Effect.gen(function* landedBatch() {
+      const landed = yield* landOn({ pulls: [proposed(FIRST), proposed(SECOND)] });
+
+      expect(landed).toStrictEqual({
+        moved: true,
+        pulls: [
+          { number: FIRST, pushed: "squash-1", shown: "squash-1", state: "merged" },
+          { number: SECOND, pushed: "squash-2", shown: "squash-2", state: "merged" },
+        ],
+      });
+    }),
+  ));
+
+test("a batch that loses the race for main gives every pull request its own commit back", () =>
+  Effect.runPromise(
+    Effect.gen(function* lostRace() {
+      const landed = yield* landOn({
+        pulls: [proposed(FIRST), proposed(SECOND)],
+        refusesMain: true,
+      });
+
+      expect(landed).toMatchObject({
+        moved: false,
+        pulls: [
+          { pushed: "head-1", state: "open" },
+          { pushed: "head-2", state: "open" },
+        ],
+      });
+    }),
+  ));
+
+test("a pull request that gets another commit while its batch lands stays open on that commit", () =>
+  Effect.runPromise(
+    Effect.gen(function* pushedMeanwhile() {
+      const newer = { ...proposed(FIRST), pushed: "newer", shown: "newer" };
+      const landed = yield* landOn({ pulls: [newer, proposed(SECOND)] });
+
+      expect(landed).toMatchObject({ moved: true, pulls: [newer, { state: "merged" }] });
     }),
   ));
