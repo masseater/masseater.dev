@@ -5,7 +5,7 @@ export default defineConfig({
   run: {
     tasks: {
       "alchemy-state-ls": {
-        command: 'alchemy state ls --no-input --recursive "$STATE_PATH"',
+        command: `alchemy state ls --no-input --recursive "\${STATE_PATH:?STATE_PATH is required}"`,
         cache: false,
       },
       "alchemy-state-rm": {

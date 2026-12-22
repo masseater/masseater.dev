@@ -2,11 +2,20 @@ import { CredentialsFromEnv } from "@distilled.cloud/cloudflare/Credentials";
 import { deleteDatabase, listDatabases } from "@distilled.cloud/cloudflare/d1";
 import { deleteBucket, deleteObjects, listObjects } from "@distilled.cloud/cloudflare/r2";
 import { deleteSiteInfo, listSiteInfos } from "@distilled.cloud/cloudflare/rum";
-import { deleteDomain, deleteScript, listDomains } from "@distilled.cloud/cloudflare/workers";
+import {
+  deleteDomain,
+  deleteObservabilityDestination,
+  deleteRoute,
+  deleteScript,
+  listDomains,
+  listObservabilityDestinations,
+  listRoutes,
+} from "@distilled.cloud/cloudflare/workers";
 import {
   deleteAccessApplicationForAccount,
   listAccessApplicationsForAccount,
 } from "@distilled.cloud/cloudflare/zero-trust";
+import { listZones } from "@distilled.cloud/cloudflare/zones";
 import { runMain } from "@r_masseater/node-repo/node-main";
 import { Array as Arr, Config, Console, Effect, Layer, Option, Stream, pipe } from "effect";
 import { FetchHttpClient } from "effect/http";
@@ -95,6 +104,48 @@ const retireWebAnalytics = Effect.fn(function* retireWebAnalytics(accountId: str
   );
 });
 
+/** @hime5 retire-worker.retire-worker-command.retire-trace-destination */
+const retireTraceDestination = Effect.fn(function* retireTraceDestination(
+  accountId: string,
+  name: string,
+) {
+  const destinations = yield* listObservabilityDestinations
+    .items({ accountId })
+    .pipe(Stream.runCollect);
+  yield* Effect.forEach(
+    pipe(
+      destinations,
+      Arr.filter((destination) => destination.name === name),
+    ),
+    ({ slug }) =>
+      deleteObservabilityDestination({ accountId, slug }).pipe(
+        Effect.andThen(Console.log(`deleted trace destination ${name}`)),
+      ),
+    { concurrency: 1, discard: true },
+  );
+});
+
+/** @hime5 retire-worker.retire-worker-command.retire-routes */
+const retireRoutes = Effect.fn(function* retireRoutes(accountId: string, worker: string) {
+  const routes = yield* listZones.items({ account: { id: accountId } }).pipe(
+    Stream.flatMap(({ id: zoneId }) =>
+      listRoutes.items({ zoneId }).pipe(
+        Stream.filter(({ script }) => script === worker),
+        Stream.map(({ id: routeId, pattern }) => ({ zoneId, routeId, pattern })),
+      ),
+    ),
+    Stream.runCollect,
+  );
+  yield* Effect.forEach(
+    routes,
+    ({ zoneId, routeId, pattern }) =>
+      deleteRoute({ zoneId, routeId }).pipe(
+        Effect.andThen(Console.log(`deleted route ${pattern}`)),
+      ),
+    { concurrency: 1, discard: true },
+  );
+});
+
 /** @hime5 retire-worker.retire-worker-command.retire-script */
 const retireScript = Effect.fn(function* retireScript(accountId: string, worker: string) {
   const keepScript = yield* Config.Boolean("KEEP_SCRIPT").pipe(Config.withDefault(false));
@@ -107,7 +158,8 @@ const retireScript = Effect.fn(function* retireScript(accountId: string, worker:
       ),
     { concurrency: 1, discard: true },
   );
-  yield* deleteScript({ accountId, scriptName: worker, force: true }).pipe(
+  yield* retireRoutes(accountId, worker).pipe(
+    Effect.andThen(deleteScript({ accountId, scriptName: worker, force: true })),
     Effect.andThen(Console.log(`deleted worker ${worker}`)),
     Effect.when(Effect.succeed(!keepScript)),
   );
@@ -133,6 +185,7 @@ const retireWorker = Effect.gen(function* retireWorker() {
   yield* whenSet("DATABASE", (name) => retireDatabase(accountId, name));
   yield* whenSet("ACCESS_DOMAIN", (name) => retireAccessApp(accountId, name));
   yield* whenSet("WEB_ANALYTICS_HOST", (name) => retireWebAnalytics(accountId, name));
+  yield* whenSet("TRACE_DESTINATION", (name) => retireTraceDestination(accountId, name));
 });
 
 /** @hime5 retire-worker.retire-worker-command.services */
