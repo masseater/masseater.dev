@@ -20,8 +20,6 @@ vp add @r_masseater/sloppedia @r_masseater/plover lucide @paper-design/shaders
 
 `githubSource` returns the `sourceOf` and `historyOf` options that point each article to its file and its commit history on GitHub, in the `main` branch and for `.md` files unless you give `branch` and `extension`. Without them the article page shows no source or history link.
 
-`siteMessages()` is the plover message catalog of the labels the views show, in `ja` and `en` with `ja` as the default. Use it for the titles of your pages.
-
 ```ts
 import { verbatim } from "@r_masseater/plover";
 import { defineSloppedia, githubSource } from "@r_masseater/sloppedia";

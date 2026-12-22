@@ -8,6 +8,8 @@ export const messages = defineMessages({
   locales: ["ja"],
   defaultLocale: "ja",
   messages: {
+    mainPage: { ja: "メインページ" },
+    categories: { ja: "カテゴリ一覧" },
     tagline: { ja: "趣味嗜好に偏った個人の百科事典もどき" },
     description: {
       ja: "masseater の個人の百科事典もどき。AI が調べたことを、あとの調べものの足場になるように書いてある。",
