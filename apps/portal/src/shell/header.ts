@@ -1,5 +1,4 @@
 import { Button, Cluster, Icon, Sticky, Surface, Visible } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 import { PanelLeft } from "lucide";
 
@@ -26,9 +25,8 @@ const keywordOf = (route: AppRouteValue): string => {
 export const Header = ({
   html,
   route,
-}: Readonly<{ html: Html.H<ShellMessageValue>; route: AppRouteValue }>): HtmlElement<
-  ShellMessageValue,
-  "header"
+}: Readonly<{ html: Html.H<ShellMessageValue>; route: AppRouteValue }>): ReturnType<
+  Html.H<ShellMessageValue>["header"]["attr"]
 > => {
   const toggleLabel = messages.text("sidebarToggle");
   const toggle = Button(html, {

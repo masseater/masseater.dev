@@ -11,7 +11,7 @@
     "@alchemy.run/cloudflare": "catalog:stack",
     "@distilled.cloud/cloudflare": "catalog:stack",
     "@masseater.dev/exposure-protocol": "workspace:*",
-    "@masseater.dev/owner-stack": "workspace:*",
+    "@r_masseater/cloudflare-site": "catalog:",
     "@r_masseater/node-repo": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "alchemy": "catalog:stack",

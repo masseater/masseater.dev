@@ -1,5 +1,5 @@
 import { compactInput, registeredTool } from "@masseater.dev/mcp-tool-call";
-import type { OVERWRITE, READ_ONLY, WRITE } from "@masseater.dev/mcp-tool-call";
+import type { overwriteHints, readOnlyHints, writeHints } from "@masseater.dev/mcp-tool-call";
 import type { McpServer, StandardSchemaWithJSON } from "@modelcontextprotocol/server";
 import { Array as Arr, Effect, Layer, pipe } from "effect";
 import { Digest, SecureRandom } from "effect/crypto";
@@ -27,9 +27,9 @@ export type Services = Database | Digest.Digest | SecureRandom.SecureRandom;
  * @internal
  */
 export type Annotations =
-  | Readonly<typeof READ_ONLY>
-  | Readonly<typeof WRITE>
-  | Readonly<typeof OVERWRITE>;
+  | Readonly<ReturnType<typeof readOnlyHints>>
+  | Readonly<ReturnType<typeof writeHints>>
+  | Readonly<ReturnType<typeof overwriteHints>>;
 
 /** @internal */
 export type Tool<Input, Output, Value> = Readonly<{

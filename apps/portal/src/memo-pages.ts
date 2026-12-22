@@ -1,5 +1,5 @@
 import { page } from "@r_masseater/plover";
-import type { PageMap } from "@r_masseater/plover";
+import type { pages } from "@r_masseater/plover";
 
 import { MemoPage } from "#/memo/index.ts";
 import { MemosPage } from "#/memos/index.ts";
@@ -13,7 +13,10 @@ import { described } from "./page-head.ts";
  * @hime5 portal.memo-pages.memo-pages
  * @stability experimental
  */
-export const memoPages: Pick<PageMap<typeof AppRoute>, "Records" | "Memos" | "Memo" | "Weeks"> = {
+export const memoPages: Pick<
+  Parameters<typeof pages<typeof AppRoute, "private">>[1]["pages"],
+  "Records" | "Memos" | "Memo" | "Weeks"
+> = {
   Records: page(RecordsPage, {
     props: (route) => ({ route }),
     key: AppRoute.printPath,

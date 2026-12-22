@@ -17,7 +17,6 @@ export type { GitHubAppEnv, GitHubAppFailed, RouteInput } from "./github-app.ts"
 export type { AppStoreEnv } from "#/api/index.ts";
 export {
   OWNER,
-  OWNER_ID,
   Rejected,
   githubGrantOf,
   grantKeys,
@@ -26,6 +25,7 @@ export {
   sourceWorkflows,
   verify,
   workflowFile,
+  ownerId,
 } from "./github-oidc.ts";
 export type { Claims, VerifyError } from "./github-oidc.ts";
 export { refreshJwks } from "./github-jwks.ts";

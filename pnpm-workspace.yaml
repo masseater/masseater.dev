@@ -26,19 +26,17 @@ catalog:
   "@opentelemetry/sdk-node": 0.303.0
   "@modelcontextprotocol/client": 2.5.0
   "@modelcontextprotocol/server": 2.5.0
-  "@r_masseater/agent-effect-plugins": 0.18.3
+  "@r_masseater/agent-effect-plugins": 0.20.0
   "@r_masseater/h56m": 0.18.0
-  "@r_masseater/cloudflare-site": 0.1.3
-  "@r_masseater/d1-test": 0.1.0
-  "@r_masseater/entry-markdown": 0.1.0
-  "@r_masseater/like-pattern": 0.1.0
-  "@r_masseater/node-repo": 0.17.2
-  "@r_masseater/og-card": 0.1.0
-  "@r_masseater/plover": 0.2.1
-  "@r_masseater/quinvaro": 0.2.1
-  "@r_masseater/sloppedia": 0.1.0
-  "@r_masseater/workers-otel": 0.18.0
-  "@r_masseater/msch": 0.196.0
+  "@r_masseater/cloudflare-site": 0.2.0
+  "@r_masseater/d1-test": 0.2.0
+  "@r_masseater/like-pattern": 0.2.0
+  "@r_masseater/node-repo": 0.19.0
+  "@r_masseater/og-card": 0.2.0
+  "@r_masseater/plover": 0.3.0
+  "@r_masseater/quinvaro": 0.4.0
+  "@r_masseater/workers-otel": 0.19.0
+  "@r_masseater/msch": 0.198.3
   srvx: 1.0.10
   publint: 0.3.25
   "@cloudflare/workers-types": 5.20261216.1
@@ -113,8 +111,8 @@ catalogs:
     drizzle-kit: 1.0.0-rc.5-ab785fc
     drizzle-orm: 1.0.0-rc.5-ab785fc
     effect: 4.2.1
-    fallow: 3.58.0
-    fallow-type-aware: 3.58.0
+    fallow: 3.59.0
+    fallow-type-aware: 3.59.0
     tsrs: 7.1.0
     typescript: 7.1.0-beta
     vite-plus: 1.11.1

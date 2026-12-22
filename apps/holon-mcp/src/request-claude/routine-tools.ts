@@ -1,4 +1,4 @@
-import { WRITE, one, registeredTool, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
+import { writeHints, one, registeredTool, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
 import { Effect, Option, pipe } from "effect";
 
 import { runTool } from "#/api/index.ts";
@@ -16,7 +16,7 @@ const registerTake = (provide: Provide): Register =>
         "Claim every untaken request for your claude.ai project, oldest first, then answer each with reply_to_request.",
       inputSchema: toolSchemaOf(TakeInput),
       outputSchema: toolSchemaOf(TakenOutput),
-      annotations: WRITE,
+      annotations: writeHints(),
     },
     (input) =>
       take(Option.fromNullishOr(input.project)).pipe(
@@ -33,7 +33,7 @@ const registerReply = (provide: Provide): Register =>
       description: "Answer a request from take_claude_requests.",
       inputSchema: toolSchemaOf(ReplyInput),
       outputSchema: toolSchemaOf(ReplyOutput),
-      annotations: WRITE,
+      annotations: writeHints(),
     },
     (input) => answer(input).pipe(provide, runTool({ count: one })),
   );

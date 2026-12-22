@@ -1,11 +1,13 @@
 import { failedAt } from "@masseater.dev/mcp-tool-call";
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { runWorkersAi } from "@r_masseater/workers-otel/workers-tracing/workers-ai";
-import type { GatewayOptions } from "@r_masseater/workers-otel/workers-tracing/workers-ai";
 import { Array as Arr, Context, Effect, pipe } from "effect";
 
 import { meanOf, piecesOf } from "./trait-vector.ts";
 import type { Vector } from "./trait-vector.ts";
+
+type GatewayOptions = Parameters<Parameters<typeof runWorkersAi>[0]["call"]>[0];
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 watashi-mcp.trait-embed.server.embedding-model */
 const EMBEDDING_MODEL = "@cf/pfnet/plamo-embedding-1b";

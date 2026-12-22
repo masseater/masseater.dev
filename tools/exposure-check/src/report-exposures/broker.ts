@@ -1,10 +1,11 @@
-import { Ledger, Report, ReportOutcome } from "@masseater.dev/exposure-protocol";
-import type { LedgerEntryValue } from "@masseater.dev/exposure-protocol";
+import { ledgerSchema, reportSchema, reportOutcomeSchema } from "@masseater.dev/exposure-protocol";
 import { Array as Arr, Config, Effect, Schema, pipe } from "effect";
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 import type { HttpBody, HttpClientError } from "effect/http";
 
 import type { Surface } from "#/exposure/index.ts";
+
+type LedgerEntryValue = ReturnType<typeof ledgerSchema>["Type"]["entries"][number];
 
 /** @hime5 exposure-check.broker.broker */
 const BROKER = "https://credentials.masseater.dev";
@@ -98,7 +99,7 @@ const keysOf =
       Arr.map((entry) => entry.key),
     );
 
-const surfaceOf = ({ entries: all }: typeof Ledger.Type): Surface => ({
+const surfaceOf = ({ entries: all }: ReturnType<typeof ledgerSchema>["Type"]): Surface => ({
   hosts: keysOf(all)("host"),
   workers: keysOf(all)("worker"),
   repositories: keysOf(all)("repository"),
@@ -109,17 +110,24 @@ const rememberSurface = (
 ): Effect.Effect<Surface, BrokerError, HttpClient.HttpClient> =>
   post({
     path: "/exposure/ledger",
-    body: Ledger,
+    body: ledgerSchema(),
     value: { entries: entries(observed) },
-    answer: Ledger,
+    answer: ledgerSchema(),
   }).pipe(Effect.map(surfaceOf), Effect.withSpan("exposure.remember"));
 
 const reportFindings = (
-  findings: (typeof Report.Type)["findings"],
-): Effect.Effect<typeof ReportOutcome.Type, BrokerError, HttpClient.HttpClient> =>
-  post({ path: "/exposure/report", body: Report, value: { findings }, answer: ReportOutcome }).pipe(
-    Effect.withSpan("exposure.report"),
-  );
+  findings: ReturnType<typeof reportSchema>["Type"]["findings"],
+): Effect.Effect<
+  ReturnType<typeof reportOutcomeSchema>["Type"],
+  BrokerError,
+  HttpClient.HttpClient
+> =>
+  post({
+    path: "/exposure/report",
+    body: reportSchema(),
+    value: { findings },
+    answer: reportOutcomeSchema(),
+  }).pipe(Effect.withSpan("exposure.report"));
 
 /** @internal */
 export const remember = rememberSurface;

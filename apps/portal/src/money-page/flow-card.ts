@@ -8,7 +8,6 @@ import {
   Series,
   Text,
 } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Struct, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -159,7 +158,7 @@ const FlowTabs = <Msg>({
   html: Html.H<Msg>;
   search: MoneySearchValue;
   summary: boolean;
-}>): HtmlElement<Msg, "nav"> => {
+}>): ReturnType<Html.H<Msg>["nav"]["attr"]> => {
   const detail = MoneyLink({ html, search: Struct.omit(search, FLOW), current: !summary });
   const whole = MoneyLink({ html, search: { ...search, flow: "summary" }, current: summary });
   return Cluster(html.nav, { gap: "xs" })
@@ -188,7 +187,7 @@ export const FlowCard = <Msg>({
   asOf: string;
   flow: MoneyFlowValue;
   search: MoneySearchValue;
-}>): HtmlElement<Msg, "section"> => {
+}>): ReturnType<Html.H<Msg>["section"]["attr"]> => {
   const summary = search.flow === "summary";
   return Section({
     html,

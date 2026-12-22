@@ -1,9 +1,12 @@
-import type { ScheduleView } from "@masseater.dev/portal-protocol";
+import type { ScheduleViewSchema } from "@masseater.dev/portal-protocol";
 import { formatDateTime, formatList, verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { Array as Arr, DateTime, Option, pipe } from "effect";
 
 import { messages } from "#/config/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
+
+type ScheduleView = typeof ScheduleViewSchema.Type;
 
 /** @hime5 portal.when.week */
 const WEEK = { sunday: 1_672_531_200_000, day: 86_400_000 } as const;

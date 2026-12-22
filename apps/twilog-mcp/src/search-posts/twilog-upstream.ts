@@ -1,7 +1,5 @@
 import { failedAt } from "@masseater.dev/mcp-tool-call";
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { targetOf, twilogTarget } from "@masseater.dev/repositories/oauth-targets";
-import type { TwilogAccount } from "@masseater.dev/repositories/oauth-targets";
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import type { ContentBlock } from "@modelcontextprotocol/client";
 import { textBlocksOf } from "@r_masseater/quinvaro";
@@ -12,6 +10,9 @@ import { SERVER_NAME } from "#/config/index.ts";
 import type { UpstreamRequest } from "./search-input.ts";
 import { PostsJson } from "./twilog-posts.ts";
 import type { TwilogPosts } from "./twilog-posts.ts";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
+type TwilogAccount = Parameters<typeof twilogTarget>[0];
 
 /** @hime5 twilog-mcp.twilog-upstream.posts-request */
 export type PostsRequest = Readonly<{

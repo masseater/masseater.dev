@@ -1,5 +1,4 @@
 import { ChunkQuery, FileQuery } from "@masseater.dev/watashi-protocol";
-import type { ChunkParams } from "@masseater.dev/watashi-protocol";
 import { Clock, Effect, Option, Result, Schema, String as Str, pipe } from "effect";
 
 import { BAD_REQUEST, CONFLICT, TOO_LARGE, json, storageFailed, withStatus } from "#/api/index.ts";
@@ -20,6 +19,8 @@ import { nowIso, stored } from "#/db/index.server.ts";
 
 import { UploadMetrics } from "./upload-metrics.server.ts";
 import type { MetricsSink } from "./upload-metrics.server.ts";
+
+type ChunkParams = typeof ChunkQuery.Type;
 
 /** @hime5 watashi-mcp.store-conversations.conversation-upload.upload-status */
 type UploadStatus = "ok" | "conflict" | "error";

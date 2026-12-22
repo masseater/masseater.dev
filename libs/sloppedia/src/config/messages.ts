@@ -1,4 +1,4 @@
-import { defineMessages, msg } from "@r_masseater/plover";
+import { defineMessages, pluralMessage } from "@r_masseater/plover";
 
 /**
  * @hime5 sloppedia.messages.messages
@@ -21,8 +21,11 @@ export const messages = defineMessages({
     random: { ja: "ランダムピックアップ", en: "Random picks" },
     welcome: { ja: "{$name}へようこそ", en: "Welcome to {$name}" },
     count: {
-      ja: msg.plural("count", { other: "{$count} 本" }),
-      en: msg.plural("count", { one: "{$count} article", other: "{$count} articles" }),
+      ja: pluralMessage("count", { other: "{$count} 本" }),
+      en: pluralMessage("count", { one: "{$count} article", other: "{$count} articles" }),
     },
   },
 });
+
+/** @stability experimental */
+export const siteMessages = (): typeof messages => messages;

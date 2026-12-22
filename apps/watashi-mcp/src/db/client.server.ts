@@ -1,8 +1,10 @@
 import type { D1Database } from "@cloudflare/workers-types";
 import { drizzleD1Layer, withDrizzleD1 } from "@r_masseater/plover/d1";
-import type { D1Drizzle } from "@r_masseater/plover/d1";
+import type { d1Outbox } from "@r_masseater/plover/d1";
 import { Context } from "effect";
 import type { Effect, Layer } from "effect";
+
+type D1Drizzle = Parameters<typeof d1Outbox>[0];
 
 export class Database extends Context.Service<Database, D1Drizzle>()(
   "watashi-mcp/db/client.server/Database",

@@ -1,4 +1,4 @@
-import type { PortalResult, WatashiPortalRpc } from "@masseater.dev/portal-protocol";
+import type { MoneyPortalRpc, WatashiPortalRpc } from "@masseater.dev/portal-protocol";
 import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { WorkerEntrypoint } from "cloudflare:workers";
 import { Effect, Layer, Logger } from "effect";
@@ -11,6 +11,8 @@ import { memoryProjects, memoryViews } from "./memory-lists.server.ts";
 import { conversationRead } from "./portal-conversation.server.ts";
 import { lifeRead, memoryRead, memoryWrite, profile } from "./portal-operations.server.ts";
 import { settled } from "./portal-settled.server.ts";
+
+type PortalResult = Awaited<ReturnType<MoneyPortalRpc["read"]>>;
 
 export { MoneyPortal } from "./money-portal.server.ts";
 

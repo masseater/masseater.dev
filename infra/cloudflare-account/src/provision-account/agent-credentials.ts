@@ -1,8 +1,8 @@
 import { Access, ApiToken, CloudflareEnvironment, R2 } from "@alchemy.run/cloudflare";
 import {
-  AGENT_CREDENTIALS_BUCKET,
-  MCP_ACCESS_CLIENT_ID_KEY,
-  MCP_ACCESS_CLIENT_SECRET_KEY,
+  agentCredentialsBucket,
+  mcpAccessClientIdKey,
+  mcpAccessClientSecretKey,
 } from "@masseater.dev/exposure-protocol/service-token";
 import { RemovalPolicy } from "alchemy";
 import { map, mapEffect } from "alchemy/Output";
@@ -41,12 +41,12 @@ const mcpServiceToken = Effect.fn(function* mcpServiceToken(bucketName: Output<s
   });
   yield* BucketObject("McpAccessClientId", {
     bucketName,
-    key: MCP_ACCESS_CLIENT_ID_KEY,
+    key: mcpAccessClientIdKey(),
     value: token.clientId.pipe(map((clientId) => Redacted.make(clientId))),
   });
   yield* BucketObject("McpAccessClientSecret", {
     bucketName,
-    key: MCP_ACCESS_CLIENT_SECRET_KEY,
+    key: mcpAccessClientSecretKey(),
     value: token.clientSecret.pipe(mapEffect(issued)),
   });
 });
@@ -54,7 +54,7 @@ const mcpServiceToken = Effect.fn(function* mcpServiceToken(bucketName: Output<s
 export const agentCredentials = Effect.fn(function* agentCredentials(appName: string) {
   const { accountId } = yield* yield* CloudflareEnvironment;
   const credentials = yield* R2.Bucket("AgentCredentials", {
-    name: AGENT_CREDENTIALS_BUCKET,
+    name: agentCredentialsBucket(),
   }).pipe(RemovalPolicy.protect());
   const token = yield* ApiToken.AccountApiToken("WorkersAiCaller", {
     name: `${appName}-workers-ai-caller`,

@@ -1,15 +1,16 @@
-import type {
-  ProfileFrame,
-  ReceivedProfileSample,
-} from "@r_masseater/workers-otel/vitest-otlp/collector-files";
+import type { profilesInFile } from "@r_masseater/workers-otel/vitest-otlp/collector-files";
 import { differs, oracleProperty, pass } from "@tanstack/oracles";
 import type { Observation, Verdict } from "@tanstack/oracles";
 import { Array as Arr, Number as Num, Option, Order, String as Str, pipe } from "effect";
+import type { Effect } from "effect";
 import { constantFrom, integer, record, uniqueArray } from "fast-check";
 
 import { functionCosts, functionSummary } from "./functions.ts";
 import type { FunctionCost } from "./functions.ts";
 import type { TimedSpan } from "./spans.ts";
+
+type ProfileFrame = Effect.Success<ReturnType<typeof profilesInFile>>[number]["frames"][number];
+type ReceivedProfileSample = Effect.Success<ReturnType<typeof profilesInFile>>[number];
 
 /** @hime5 work-metrics.functions.test.runs */
 const RUNS = 100;

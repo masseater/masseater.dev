@@ -1,8 +1,10 @@
-import type { Checkout } from "@masseater.dev/public-checkouts";
+import type { publicCheckouts } from "@masseater.dev/public-checkouts";
 import { captured } from "@r_masseater/node-repo/process";
 import { Array as Arr, Effect, FileSystem, Path, Schema, pipe } from "effect";
 
 import { isSilent, linesOf } from "./findings.ts";
+
+type Checkout = Effect.Success<typeof publicCheckouts>[number];
 
 const taggedError = Schema.TaggedError;
 

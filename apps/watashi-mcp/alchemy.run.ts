@@ -1,6 +1,6 @@
 import { Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
-import { JAPAN_PLACEMENT } from "@r_masseater/cloudflare-site/japan";
+import { japanPlacement } from "@r_masseater/cloudflare-site/japan";
 import { sampledStackProps } from "@r_masseater/cloudflare-site/traced-providers";
 import { website } from "@r_masseater/plover/stack";
 import { Stack } from "alchemy";
@@ -19,7 +19,7 @@ const web = Effect.gen(function* web() {
   const site = yield* website("Web", {
     limits: { cpuMs: 1600 },
     name: `${PREFIX}web`,
-    placement: JAPAN_PLACEMENT,
+    placement: japanPlacement(),
     domain: SITE_HOST,
     workersDev: false,
     env: {

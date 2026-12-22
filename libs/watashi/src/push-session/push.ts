@@ -1,8 +1,8 @@
 import type {
-  ChunkParams,
-  ConversationKind,
-  ConversationSource,
-  FileParams,
+  ChunkQuery,
+  CONVERSATION_KINDS,
+  CONVERSATION_SOURCES,
+  FileQuery,
 } from "@masseater.dev/watashi-protocol";
 import { Effect, Option } from "effect";
 import type { FileSystem, Path, PlatformError } from "effect";
@@ -20,6 +20,11 @@ import { saveOffset, savedOffset } from "./offsets.ts";
 import type { OffsetError } from "./offsets.ts";
 import { MAX_CHUNK_BYTES, readChunk } from "./transcript.ts";
 import type { Chunk } from "./transcript.ts";
+
+type ChunkParams = typeof ChunkQuery.Type;
+type ConversationKind = (typeof CONVERSATION_KINDS)[number];
+type ConversationSource = (typeof CONVERSATION_SOURCES)[number];
+type FileParams = typeof FileQuery.Type;
 
 /**
  * @hime5 watashi.push.push-target

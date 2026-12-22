@@ -30,6 +30,8 @@ export {
 export type { Body } from "./life-record.ts";
 export { previousPeriod, shiftDays } from "./life-calendar.ts";
 export type { Period } from "./life-calendar.ts";
+export { factStateOf } from "./life-entry.ts";
+export type { Entry } from "./life-entry.ts";
 export {
   peopleFilter,
   defaultOrder,
@@ -37,13 +39,12 @@ export {
   filtersOf,
   matchesAll,
   ordered,
-  projected,
-  factStateOf,
   scoreText,
 } from "./life-filter.ts";
-export type { Entry } from "./life-filter.ts";
+
 export { goalPeriods } from "./life-goals.ts";
 export { itemOf } from "./life-item.ts";
+export { projected } from "./life-projection.ts";
 export { computeStats } from "./life-stats.ts";
 export type { MetricStats, StatsData } from "./life-stats.ts";
 export {

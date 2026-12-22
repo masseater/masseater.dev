@@ -18,7 +18,7 @@ This skill exists to let an AI write the frontmatter of a sloppedia article so t
 vp add @r_masseater/sloppedia @r_masseater/plover lucide @paper-design/shaders
 ```
 
-`effect`, `lucide`, `@paper-design/shaders` and `@distilled.cloud/cloudflare` are peers too. `@r_masseater/sloppedia/schema` exports only `Frontmatter`, `ArticleSchema` and `articlesOf`, for code that reads articles without the views.
+`effect`, `lucide`, `@paper-design/shaders` and `@distilled.cloud/cloudflare` are peers too. `@r_masseater/sloppedia/schema` exports only `frontmatterSchema`, `articleSchema` and `articlesOf`, for code that reads articles without the views.
 
 ## Core patterns
 
@@ -71,7 +71,7 @@ const articles = await Effect.runPromise(
 - The slug is the last segment of the path without `.md` or `.mdx`, so `content/moka-pot.mdx` is `moka-pot`.
 - Articles with `published: false` are left out. Their frontmatter is still validated, so a draft needs every required field too.
 - The list is ordered by `date`, newest first.
-- Each `Article` has `slug`, `title`, `description`, `date`, `updated`, `tags` and `infobox`. `published` is not part of it.
+- Each article has `slug`, `title`, `description`, `date`, `updated`, `tags` and `infobox`. `published` is not part of it.
 - One frontmatter that does not match the schema fails the whole call with a `SchemaError`. Its message names the field, such as `at ["published"]`.
 
 ## Common mistakes

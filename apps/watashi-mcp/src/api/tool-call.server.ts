@@ -1,5 +1,4 @@
 import { toolCalls } from "@masseater.dev/mcp-tool-call";
-import type { ToolRunner } from "@masseater.dev/mcp-tool-call";
 import { Match } from "effect";
 
 import type { ToolFailure } from "./tool-failure.ts";
@@ -34,7 +33,7 @@ export const describeFailure = Match.type<ToolFailure>().pipe(
   }),
 );
 
-export type ToolRun<Services> = ToolRunner<ToolFailure, Services>;
+export type ToolRun<Services> = ReturnType<typeof runToolIn<Services>>;
 
 export const { runToolIn } = toolCalls<ToolFailure>({
   describe: describeFailure,

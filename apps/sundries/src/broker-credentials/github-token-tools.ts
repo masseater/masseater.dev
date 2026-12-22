@@ -1,14 +1,16 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
-import { WRITE, toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
-import type {
-  AgentMode,
-  AgentToken,
-  AgentTokenRequest,
-} from "@masseater.dev/repositories/credential-broker";
+import type { failedAt } from "@masseater.dev/mcp-tool-call";
+import { writeHints, toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
+import type { AgentGitHubRpc } from "@masseater.dev/repositories/credential-broker";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { Effect, Match, Schema } from "effect";
 
 import { brokerFailed, runTool } from "#/api/index.ts";
+
+type AgentMode = Parameters<AgentGitHubRpc["token"]>[0]["mode"];
+type AgentToken = Awaited<ReturnType<AgentGitHubRpc["token"]>>;
+type AgentTokenRequest = Parameters<AgentGitHubRpc["token"]>[0];
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 sundries.github-token-tools.one-token */
 const ONE_TOKEN = 1;
@@ -81,7 +83,7 @@ export const registerGitHubTokenTools = (
       description: DESCRIPTION,
       inputSchema: INPUT_SCHEMA,
       outputSchema: OUTPUT_SCHEMA,
-      annotations: WRITE,
+      annotations: writeHints(),
     },
     (input) =>
       mint(tokens)({ repository: input.repository, mode: input.mode ?? "write" }).pipe(

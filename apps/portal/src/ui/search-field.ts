@@ -1,8 +1,9 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { HiddenInput, Input, SearchForm } from "@r_masseater/plover/ui";
-import type { HtmlElement, VoidHtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Record as Rec, pipe } from "effect";
 import type { Html } from "effect/ui/html";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 portal.ui.search-field.kept */
 type Kept = Readonly<Record<string, string | undefined>>;
@@ -13,7 +14,7 @@ const NOTHING_KEPT: Kept = {};
 const hiddenOf = <Msg>({
   html,
   kept,
-}: Readonly<{ html: Html.H<Msg>; kept: Kept }>): readonly VoidHtmlElement<Msg, "input">[] =>
+}: Readonly<{ html: Html.H<Msg>; kept: Kept }>): readonly Html.H<Msg>["input"][] =>
   pipe(
     kept,
     Rec.map(Option.fromUndefinedOr),
@@ -35,7 +36,7 @@ export const SearchField = <Msg>({
   label: LocalizedText;
   value: string | undefined;
   kept?: Readonly<Record<string, string | undefined>>;
-}>): HtmlElement<Msg, "search"> =>
+}>): ReturnType<Html.H<Msg>["search"]["attr"]> =>
   html.search.children(
     SearchForm(html, { action }).children(
       ...hiddenOf({ html, kept }),

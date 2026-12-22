@@ -8,14 +8,21 @@ import {
 } from "@distilled.cloud/github/pulls";
 import { createOrUpdateFileContents, getContent } from "@distilled.cloud/github/repos";
 import type { ContentFile, GetContentResponse } from "@distilled.cloud/github/repos";
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
-import { WRITE, failedAt, one, registeredTool, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
+import {
+  writeHints,
+  failedAt,
+  one,
+  registeredTool,
+  toolSchemaOf,
+} from "@masseater.dev/mcp-tool-call";
 import type { McpServer, StandardSchemaWithJSON } from "@modelcontextprotocol/server";
 import { Array as Arr, Effect, Option, Redacted, Schema, pipe } from "effect";
 import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http";
 
 import { brokerFailed, brokerResponse } from "./broker-response.ts";
 import { runToolIn } from "./tool-call.ts";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 sundries.github-publish.content-broker */
 export type ContentBroker = Readonly<{ fetch: (url: string) => Promise<Response> }>;
@@ -237,7 +244,7 @@ export const registerPublishTool = <Encoded, Decoded>(
       description: tool.description,
       inputSchema: tool.schema,
       outputSchema: PublishedOutput,
-      annotations: WRITE,
+      annotations: writeHints(),
     },
     (input) =>
       tool.publication(input).pipe(

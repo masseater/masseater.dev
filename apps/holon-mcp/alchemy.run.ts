@@ -1,7 +1,7 @@
 import { AnalyticsEngine, D1, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
-import type { ClaudeRoutine } from "@masseater.dev/repositories/credential-broker";
-import { JAPAN_DATABASE_HINT, JAPAN_PLACEMENT } from "@r_masseater/cloudflare-site/japan";
+import type { ClaudeRoutineRpc } from "@masseater.dev/repositories/credential-broker";
+import { japanDatabaseHint, japanPlacement } from "@r_masseater/cloudflare-site/japan";
 import { ownerMcpAccess } from "@r_masseater/cloudflare-site/owner-access";
 import { sampledStackProps } from "@r_masseater/cloudflare-site/traced-providers";
 import { RemovalPolicy, Stack } from "alchemy";
@@ -16,7 +16,7 @@ const routine = Effect.gen(function* routine() {
     stack: "masseater-dev-credential-broker",
     stage: "prod",
   });
-  return Workers.WorkerEntrypoint<ClaudeRoutine>(broker, "ClaudeRoutine");
+  return Workers.WorkerEntrypoint<ClaudeRoutineRpc>(broker, "ClaudeRoutine");
 });
 
 /** @hime5 holon-mcp.alchemy.run.worker */
@@ -24,7 +24,7 @@ const worker = Effect.gen(function* worker() {
   const TOOL_CALLS = yield* AnalyticsEngine.Dataset("ToolCalls", { dataset: TOOL_CALL_DATASET });
   const CLAUDE_REQUESTS = yield* D1.Database("ClaudeRequests", {
     name: `${PREFIX}claude-requests`,
-    primaryLocationHint: JAPAN_DATABASE_HINT,
+    primaryLocationHint: japanDatabaseHint(),
     migrations: "./migrations",
   }).pipe(RemovalPolicy.protect());
   const access = yield* ownerMcpAccess({
@@ -38,7 +38,7 @@ const worker = Effect.gen(function* worker() {
     name: `${PREFIX}worker`,
     main: "./src/holon.ts",
     logpush: true,
-    placement: JAPAN_PLACEMENT,
+    placement: japanPlacement(),
     domain: SITE_HOST,
     workersDev: false,
     crons: ["* * * * *"],

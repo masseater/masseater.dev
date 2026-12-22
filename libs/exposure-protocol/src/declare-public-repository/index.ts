@@ -1,1 +1,1 @@
-export { PUBLISHES } from "./public-repositories.ts";
+export { publishingRepositories } from "./public-repositories.ts";

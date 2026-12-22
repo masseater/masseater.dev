@@ -1,22 +1,24 @@
 import { verbatim } from "@r_masseater/plover";
-import type { PageHead } from "@r_masseater/plover";
-import { messages as wikiMessages } from "@r_masseater/sloppedia";
-import type { Article } from "@r_masseater/sloppedia";
+import type { pages } from "@r_masseater/plover";
+import { siteMessages } from "@r_masseater/sloppedia";
 import { Option } from "effect";
 import { HtmlHead } from "effect/ui/html";
 
 import { articleNamed } from "#/article/index.ts";
+import type { Article } from "#/article/index.ts";
 import { messages } from "#/messages.ts";
+
+type PageHead = ReturnType<ReturnType<typeof pages>["headOf"]>;
 
 /** @stability experimental */
 export const mainHead = (): PageHead => ({
-  title: wikiMessages.text("mainPage"),
+  title: siteMessages().text("mainPage"),
   description: messages.text("tagline"),
 });
 
 /** @stability experimental */
 export const categoriesHead = (): PageHead => ({
-  title: wikiMessages.text("categories"),
+  title: siteMessages().text("categories"),
   description: messages.text("categoriesDescription"),
 });
 

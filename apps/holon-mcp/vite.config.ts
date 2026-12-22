@@ -11,7 +11,7 @@ import { MCP_URL } from "./src/config/index.ts";
 export default defineConfig({
   run: {
     tasks: {
-      ...alchemyTasks,
+      ...alchemyTasks(),
       "deploy:production": deployCheckedBy({
         stage: "prod",
         checks: [rejectsUnauthenticated(MCP_URL)],

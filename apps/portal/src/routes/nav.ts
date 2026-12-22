@@ -1,5 +1,4 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { Array as Arr, Option, pipe } from "effect";
 import type { IconNode } from "lucide";
 import {
@@ -20,6 +19,8 @@ import { messages } from "#/config/index.ts";
 
 import { AppRoute } from "./routes.ts";
 import type { AppRouteValue } from "./routes.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /**
  * @hime5 portal.routes.nav.nav-item

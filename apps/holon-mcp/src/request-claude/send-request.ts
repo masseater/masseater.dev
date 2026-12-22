@@ -1,8 +1,10 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
+import type { failedAt } from "@masseater.dev/mcp-tool-call";
 import { Effect, Option } from "effect";
 
 import { enqueue, wakeIfDue } from "#/claude-request/index.ts";
 import type { NewRequest, Services, Woken } from "#/claude-request/index.ts";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 holon-mcp.send-request.sent */
 export type Sent = Effect.Effect<Readonly<{ id: number; woke: Woken }>, UpstreamFailed, Services>;

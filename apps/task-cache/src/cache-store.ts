@@ -1,13 +1,17 @@
 import type { D1Database } from "@cloudflare/workers-types";
 import { drizzleD1Layer } from "@r_masseater/plover/d1";
-import type { D1Drizzle } from "@r_masseater/plover/d1";
-import type { AnalyticsEngineDatasetLike } from "@r_masseater/workers-otel/analytics-engine";
+import type { d1Outbox } from "@r_masseater/plover/d1";
+import type { writeRequestMetric } from "@r_masseater/workers-otel/analytics-engine";
 import type { EffectDrizzleQueryError } from "drizzle-orm/effect-core";
 import { Context, Effect, Layer } from "effect";
 import type { Option } from "effect";
 
 import { CacheDb } from "./cache-db.ts";
 import { storeFailed } from "./store-failed.ts";
+
+type D1Drizzle = Parameters<typeof d1Outbox>[0];
+
+type AnalyticsEngineDatasetLike = Parameters<typeof writeRequestMetric>[0];
 
 /** @hime5 task-cache.cache-store.limiter */
 export type Limiter = Readonly<{

@@ -1,7 +1,8 @@
 import { bodyStore } from "@r_masseater/entry-markdown/body-store";
-import type { MarkdownModule } from "@r_masseater/entry-markdown/effect-ui";
-import { Access, Query } from "@r_masseater/plover";
+import { publicAccess, queryService } from "@r_masseater/plover";
 import { Effect, Option, Schema } from "effect";
+
+import type { MarkdownModule } from "./markdown.ts";
 
 /** @hime5 sloppedia.body.store */
 const store = bodyStore(() => import.meta.glob<MarkdownModule>("/content/*.md"));
@@ -15,8 +16,8 @@ export const findLoadedBody = (slug: string): Option.Option<MarkdownModule> =>
 export const preloadBody = (slug: string): Effect.Effect<void> => store.preload(pathOf(slug));
 
 /** @stability experimental */
-export class LoadBody extends Query.Service<LoadBody>()({
-  access: Access.public,
+export class LoadBody extends queryService<LoadBody>()({
+  access: publicAccess(),
   args: { slug: Schema.String },
   success: Schema.Boolean,
   staleTime: "Infinity",

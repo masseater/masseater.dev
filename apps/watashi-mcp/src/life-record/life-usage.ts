@@ -1,6 +1,6 @@
 import { Array as Arr, Order, Record as Rec, pipe } from "effect";
 
-import type { Entry } from "./life-filter.ts";
+import type { Entry } from "./life-entry.ts";
 
 /** @hime5 watashi-mcp.life-record.life-usage.usage */
 export type Usage = Readonly<{ count: number; first: string; last: string }>;

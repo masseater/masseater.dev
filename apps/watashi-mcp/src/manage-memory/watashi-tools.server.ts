@@ -1,7 +1,7 @@
 import {
   one,
-  OVERWRITE,
-  READ_ONLY,
+  overwriteHints,
+  readOnlyHints,
   clientOf,
   toolSchemaOf,
   registeredTool,
@@ -34,7 +34,7 @@ const registerMemoryWrite = (
         "Save an AI work memo, a finding with sources or a decision, replacing the memo of the same name.",
       inputSchema: toolSchemaOf(MemoryWriteToolInput),
       outputSchema: toolSchemaOf(MemoryReadOutput),
-      annotations: OVERWRITE,
+      annotations: overwriteHints(),
     },
     (input, ctx) => saveMemo({ actor: clientOf(ctx) })(input).pipe(runTool({ count: one })),
   );
@@ -48,7 +48,7 @@ const registerMemoryRead = (
       description: "Find AI work memos across Projects, or read one by project and name.",
       inputSchema: toolSchemaOf(MemoryReadToolInput),
       outputSchema: toolSchemaOf(MemoryReadOutput),
-      annotations: READ_ONLY,
+      annotations: readOnlyHints(),
     },
     (input) => readMemory(input).pipe(runTool({ count: one })),
   );
@@ -63,7 +63,7 @@ const registerMemoryRevise = (
         "Retract an AI work memo with a reason, restore it to an earlier revision, or unrestrict it.",
       inputSchema: toolSchemaOf(MemoryReviseInput),
       outputSchema: toolSchemaOf(MemoryReadOutput),
-      annotations: OVERWRITE,
+      annotations: overwriteHints(),
     },
     (input, ctx) => reviseMemo({ actor: clientOf(ctx) })(input).pipe(runTool({ count: one })),
   );
@@ -76,7 +76,7 @@ const registerProfile = (runTool: ToolRun<ProfileServices>): ((server: McpServer
         "Return USER.md, the owner's profile for agents, or only the traits related to a topic.",
       inputSchema: toolSchemaOf(ProfileInput),
       outputSchema: toolSchemaOf(ProfileOutput),
-      annotations: READ_ONLY,
+      annotations: readOnlyHints(),
     },
     (input) => watashiProfile(input).pipe(runTool({ count: one })),
   );

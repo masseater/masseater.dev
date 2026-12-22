@@ -5,7 +5,10 @@ import { Html, HtmlServer } from "effect/ui/html";
 import { describe, expect, test } from "vite-plus/test";
 
 import { ArticleView, CategoriesView, WikiLayout, defineSloppedia, githubSource } from "./index.ts";
-import type { Article, Heading } from "./index.ts";
+import type { articleSchema, headingsOf } from "./index.ts";
+
+type Article = ReturnType<typeof articleSchema>["Type"];
+type Heading = ReturnType<typeof headingsOf>[number];
 
 /** @hime5 sloppedia.views.test.config */
 const config = defineSloppedia({

@@ -1,7 +1,7 @@
 import type {
-  AccessOAuth,
+  AccessOAuthRpc,
   AgentGitHubRpc,
-  SloppediaGitHub,
+  SloppediaGitHubRpc,
   TailnetRpc,
 } from "@masseater.dev/repositories/credential-broker";
 
@@ -13,8 +13,8 @@ type BoundEnv = Omit<
 > &
   Readonly<{
     SLIDE_INDEX: VectorizeIndex;
-    SLOPPEDIA_GITHUB: Service<SloppediaGitHub>;
-    ACCESS_OAUTH: Service<AccessOAuth>;
+    SLOPPEDIA_GITHUB: Service<SloppediaGitHubRpc>;
+    ACCESS_OAUTH: Service<AccessOAuthRpc>;
     AGENT_GITHUB: Service<AgentGitHubRpc>;
     TAILNET: Service<TailnetRpc>;
   }>;

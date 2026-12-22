@@ -1,8 +1,10 @@
 import { accessVerifierOf, verifyAccess } from "@masseater.dev/mcp-tool-call";
-import type { Run } from "@r_masseater/workers-otel/workers-tracing/effect";
+import type { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { Effect, Option, Predicate } from "effect";
 
 import { UNAUTHORIZED, withStatus } from "#/api/index.ts";
+
+type Run<Services> = ReturnType<typeof runner<Services, never>>;
 
 /** @hime5 watashi-mcp.auth.access.access-bindings */
 export type AccessBindings = Readonly<{ ACCESS_TEAM_DOMAIN: string; ACCESS_AUDIENCE: string }>;

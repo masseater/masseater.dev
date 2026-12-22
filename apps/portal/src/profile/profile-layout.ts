@@ -1,5 +1,4 @@
 import { Split } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { scopesOf, sectionsOf } from "#/watashi/index.ts";
@@ -20,7 +19,7 @@ export const ProfileLayout = ({
   profile: ProfileValue;
   search: ProfileSearchValue;
   notice: string;
-}>): HtmlElement<ProfileMessageValue, "div"> => {
+}>): ReturnType<Html.H<ProfileMessageValue>["div"]["attr"]> => {
   const sections = sectionsOf(search)(profile);
   const scopes = scopesOf(profile.sections);
   return Split(html.div, { gap: "lg", side: "end", width: "sm" }).children(

@@ -1,4 +1,4 @@
-import { Access, Query } from "@r_masseater/plover";
+import { ownerAccess, queryService } from "@r_masseater/plover";
 import { Schema } from "effect";
 
 import { PortalFailed } from "#/api/index.ts";
@@ -9,8 +9,8 @@ import { TimelineEntrySchema } from "#/watashi/timeline.ts";
 const MOST_ENTRIES = 1000;
 
 /** @stability experimental */
-export class ReadTimeline extends Query.Service<ReadTimeline>()({
-  access: Access.owner,
+export class ReadTimeline extends queryService<ReadTimeline>()({
+  access: ownerAccess(),
   success: Schema.Array(TimelineEntrySchema),
   maxItems: MOST_ENTRIES,
   error: PortalFailed,

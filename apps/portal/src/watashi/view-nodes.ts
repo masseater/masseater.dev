@@ -1,4 +1,4 @@
-import type { ViewNode } from "@masseater.dev/watashi-protocol";
+import type { MemoView } from "@masseater.dev/watashi-protocol";
 import { verbatim } from "@r_masseater/plover";
 import {
   Cluster,
@@ -10,12 +10,13 @@ import {
   Stack,
   Surface,
   Text,
-  Tone,
+  tones,
 } from "@r_masseater/plover/ui";
-import type { HeadingElement, HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Match, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
+
+type ViewNode = (typeof MemoView.Type)[number];
 
 type PointNode = Extract<ViewNode, Readonly<{ type: "Point" }>>;
 
@@ -23,15 +24,18 @@ type Draw<Msg> = (node: ViewNode, key: string) => View.Content<Msg>;
 
 type Nested<Msg> = (nodes: readonly ViewNode[]) => readonly View.Content<Msg>[];
 
-const OpenBody = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "div"> =>
-  Text(Stack(Surface(html.div, { tone: Tone.muted, padding: "md" }), { gap: "sm" }), {
+/** @hime5 portal.view-nodes.tones */
+const TONES = tones();
+
+const OpenBody = <Msg>(html: Html.H<Msg>): ReturnType<Html.H<Msg>["div"]["attr"]> =>
+  Text(Stack(Surface(html.div, { tone: TONES.muted, padding: "md" }), { gap: "sm" }), {
     size: "sm",
   });
 
 const PointLine = <Msg>({
   html,
   node,
-}: Readonly<{ html: Html.H<Msg>; node: PointNode }>): HtmlElement<Msg, "span"> =>
+}: Readonly<{ html: Html.H<Msg>; node: PointNode }>): ReturnType<Html.H<Msg>["span"]["attr"]> =>
   Cluster(html.span, { gap: "sm", align: "baseline", nowrap: true }).children(
     Text(html.span, { size: "sm", bold: true }).children(verbatim(node.theme)),
     html.span.children(verbatim(node.text)),
@@ -66,9 +70,8 @@ const ListView = <Msg>({
   html,
   key,
   items,
-}: Readonly<{ html: Html.H<Msg>; key: string; items: readonly string[] }>): HtmlElement<
-  Msg,
-  "ul"
+}: Readonly<{ html: Html.H<Msg>; key: string; items: readonly string[] }>): ReturnType<
+  Html.H<Msg>["ul"]["attr"]
 > =>
   List(html.ul.key(key), { marker: "disc", gap: "xs" }).children(
     pipe(
@@ -84,9 +87,8 @@ const LinksView = <Msg>({
   html,
   key,
   items,
-}: Readonly<{ html: Html.H<Msg>; key: string; items: readonly LinkItem[] }>): HtmlElement<
-  Msg,
-  "ul"
+}: Readonly<{ html: Html.H<Msg>; key: string; items: readonly LinkItem[] }>): ReturnType<
+  Html.H<Msg>["ul"]["attr"]
 > =>
   Cluster(html.ul.key(key), { gap: "md" }).children(
     pipe(
@@ -95,7 +97,7 @@ const LinksView = <Msg>({
         html.li
           .key(item.href)
           .children(
-            Link(html, { href: item.href, tone: Tone.primary }).children(verbatim(item.label)),
+            Link(html, { href: item.href, tone: tones().primary }).children(verbatim(item.label)),
           ),
       ),
     ),
@@ -111,7 +113,7 @@ const FoldView = <Msg>({
   key: string;
   label: string;
   body: readonly View.Content<Msg>[];
-}>): HtmlElement<Msg, "details"> =>
+}>): ReturnType<Html.H<Msg>["details"]["attr"]> =>
   Disclosure(html)
     .key(key)
     .children(DisclosureSummary(html).children(verbatim(label)), OpenBody(html).children(body));
@@ -126,11 +128,12 @@ const SectionView = <Msg>({
   key: string;
   title: string;
   body: readonly View.Content<Msg>[];
-}>): HtmlElement<Msg, "section"> =>
+}>): ReturnType<Html.H<Msg>["section"]["attr"]> =>
   Stack(html.section.key(key), { gap: "xs" }).children(
-    Text<HeadingElement<Msg>>(Heading(html, { level: 4, size: "xs" }), { quiet: true }).children(
-      verbatim(title),
-    ),
+    Text<ReturnType<Html.H<Msg>["h1" | "h2" | "h3" | "h4" | "h5" | "h6"]["attr"]>>(
+      Heading(html, { level: 4, size: "xs" }),
+      { quiet: true },
+    ).children(verbatim(title)),
     ...body,
   );
 

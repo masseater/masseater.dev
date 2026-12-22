@@ -1,6 +1,6 @@
 import { AnalyticsEngine, CloudflareEnvironment, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
-import { JAPAN_PLACEMENT } from "@r_masseater/cloudflare-site/japan";
+import { japanPlacement } from "@r_masseater/cloudflare-site/japan";
 import { ownerMcpAccess } from "@r_masseater/cloudflare-site/owner-access";
 import { sampledStackProps } from "@r_masseater/cloudflare-site/traced-providers";
 import { Stack } from "alchemy";
@@ -30,7 +30,7 @@ const worker = Effect.gen(function* worker() {
     name: `${PREFIX}worker`,
     main: "./src/sundries.ts",
     logpush: true,
-    placement: JAPAN_PLACEMENT,
+    placement: japanPlacement(),
     domain: SITE_HOST,
     workersDev: false,
     env: {

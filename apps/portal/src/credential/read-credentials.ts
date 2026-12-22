@@ -1,5 +1,5 @@
 import { CredentialStateSchema } from "@masseater.dev/portal-protocol";
-import { Access, Query } from "@r_masseater/plover";
+import { ownerAccess, queryService } from "@r_masseater/plover";
 import { Schema } from "effect";
 
 import { PortalFailed } from "#/api/index.ts";
@@ -9,8 +9,8 @@ import { FRESH } from "#/config/index.ts";
 const MOST_CREDENTIALS = 200;
 
 /** @stability experimental */
-export class ReadCredentials extends Query.Service<ReadCredentials>()({
-  access: Access.owner,
+export class ReadCredentials extends queryService<ReadCredentials>()({
+  access: ownerAccess(),
   success: Schema.Array(CredentialStateSchema),
   maxItems: MOST_CREDENTIALS,
   error: PortalFailed,

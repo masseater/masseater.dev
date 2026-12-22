@@ -141,3 +141,5 @@ export const PUBLISHES: ReadonlySet<number> = new Set([
   ZENN_ID,
   AWESOME_EFFECT_TS_LIBRARIES_ID,
 ]);
+
+export const publishingRepositories = (): typeof PUBLISHES => PUBLISHES;

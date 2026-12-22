@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
 import { Cluster, List, Page, Stack, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -53,7 +52,10 @@ const WikiLogo = <Msg>({
         .children(verbatim(config.logoLetter)),
     );
 
-const WikiWordmark = <Msg>({ html, config }: WikiView<Msg>): HtmlElement<Msg, "span"> =>
+const WikiWordmark = <Msg>({
+  html,
+  config,
+}: WikiView<Msg>): ReturnType<Html.H<Msg>["span"]["attr"]> =>
   Stack(html.span, { gap: "none" }).children(
     Text(html.span, { size: "xl" }).children(verbatim(config.name)),
     Text(html.span, { size: "xs", quiet: true }).children(config.tagline()),
@@ -63,10 +65,10 @@ const navItem = <Msg>(
   { html, config }: WikiView<Msg>,
   target: Target,
   label: string,
-): HtmlElement<Msg, "li"> =>
+): ReturnType<Html.H<Msg>["li"]["attr"]> =>
   html.li.children(WikiLink({ html, config, target, children: [label] }));
 
-const WikiNav = <Msg>(options: WikiView<Msg>): HtmlElement<Msg, "nav"> => {
+const WikiNav = <Msg>(options: WikiView<Msg>): ReturnType<Html.H<Msg>["nav"]["attr"]> => {
   const { html, config } = options;
   const home = pipe(
     config.home,
@@ -84,7 +86,7 @@ const WikiNav = <Msg>(options: WikiView<Msg>): HtmlElement<Msg, "nav"> => {
     .children(list);
 };
 
-const WikiHeader = <Msg>(options: WikiView<Msg>): HtmlElement<Msg, "header"> => {
+const WikiHeader = <Msg>(options: WikiView<Msg>): ReturnType<Html.H<Msg>["header"]["attr"]> => {
   const { html, config } = options;
   const logo = Text(html.span, { quiet: true }).children(WikiLogo(options));
   const brand = WikiLink({
@@ -106,5 +108,6 @@ export const WikiLayout = <Msg>({
   html,
   config,
   children,
-}: WikiView<Msg> & Readonly<{ children: View.Children<Msg, never> }>): HtmlElement<Msg, "div"> =>
-  Stack(html.div, { gap: "none" }).children(WikiHeader({ html, config }), ...children);
+}: WikiView<Msg> & Readonly<{ children: View.Children<Msg, never> }>): ReturnType<
+  Html.H<Msg>["div"]["attr"]
+> => Stack(html.div, { gap: "none" }).children(WikiHeader({ html, config }), ...children);

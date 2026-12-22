@@ -19,7 +19,7 @@ import { expect } from "vite-plus/test";
 
 import type { SloppediaConfig } from "#/config/index.ts";
 import {
-  ArticleSchema,
+  articleSchema,
   ArticleView,
   MainView,
   WikiLayout,
@@ -27,7 +27,6 @@ import {
   defineSloppedia,
   githubSource,
 } from "#/index.ts";
-import type { Article } from "#/index.ts";
 
 import {
   ARTICLES_REFERENCE,
@@ -43,6 +42,8 @@ import {
   UPDATED_AS_DATE,
   WIKI_REFERENCE,
 } from "./skill-tasks.test.fixture.ts";
+
+type Article = ReturnType<typeof articleSchema>["Type"];
 
 /** @hime5 sloppedia.skill-tasks.frontmatters */
 type Frontmatters = Readonly<Record<string, unknown>>;
@@ -174,9 +175,12 @@ const exported = <Value>(
 const candidateOf = (variable: string): Effect.Effect<Option.Option<string>> =>
   Config.option(Config.String(variable)).pipe(Effect.orElseSucceed(() => Option.none<string>()));
 
-const encodeArticles = Schema.encodeEffect(Schema.fromJsonString(Schema.Array(ArticleSchema)));
+/** @hime5 sloppedia.skill-tasks.test.articles */
+const ARTICLES = Schema.Array(articleSchema());
 
-const sameArticles = Schema.toEquivalence(Schema.Array(ArticleSchema));
+const encodeArticles = Schema.encodeEffect(Schema.fromJsonString(ARTICLES));
+
+const sameArticles = Schema.toEquivalence(ARTICLES);
 
 const mismatch = (articles: readonly Article[]): Effect.Effect<never, GradeError> =>
   Effect.all([encodeArticles(EXPECTED_ARTICLES), encodeArticles(articles)], {

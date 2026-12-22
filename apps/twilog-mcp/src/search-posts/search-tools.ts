@@ -1,8 +1,7 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { failedAt, registeredTool, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
-import type { SiteToken } from "@masseater.dev/repositories/credential-broker";
-import { TWILOG_ACCOUNTS, twilogTarget } from "@masseater.dev/repositories/oauth-targets";
-import type { OAuthTargetId, TwilogAccount } from "@masseater.dev/repositories/oauth-targets";
+import type { AccessOAuthRpc } from "@masseater.dev/repositories/credential-broker";
+import { twilogAccounts, twilogTarget } from "@masseater.dev/repositories/oauth-targets";
+import type { targetOf } from "@masseater.dev/repositories/oauth-targets";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { Array as Arr, Context, Effect, Match, Number as Num, Option, pipe } from "effect";
 
@@ -16,6 +15,12 @@ import { SearchOutput } from "./search-output.ts";
 import type { AccountOutput, SearchResult } from "./search-output.ts";
 import { stopped, withToken } from "./search-step.ts";
 import type { AccountSearch, Step } from "./search-step.ts";
+
+type SiteToken = Awaited<ReturnType<AccessOAuthRpc["token"]>>;
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
+type OAuthTargetId = Parameters<typeof targetOf>[0];
+type TwilogAccount = Parameters<typeof twilogTarget>[0];
 
 /** @hime5 twilog-mcp.search-tools.tool */
 const TOOL = "search_posts";
@@ -63,7 +68,7 @@ const searchAccount = (search: AccountSearch): Effect.Effect<Step, never, Broker
 const startsOf = (request: SearchRequest): Effect.Effect<readonly Position[], UpstreamFailed> =>
   Option.match(Option.fromNullishOr(request.cursor), {
     onNone: () =>
-      Effect.succeed(pipe(request.accounts ?? TWILOG_ACCOUNTS, Arr.dedupe, Arr.map(startOf))),
+      Effect.succeed(pipe(request.accounts ?? twilogAccounts(), Arr.dedupe, Arr.map(startOf))),
     onSome: (cursor) =>
       Effect.fromOption(decodeCursor(cursor)).pipe(
         Effect.mapBoth({

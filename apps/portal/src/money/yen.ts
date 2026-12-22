@@ -1,5 +1,7 @@
 import { formatMoney, formatNumber } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @stability experimental */
 export const yen = (amount: number): LocalizedText =>

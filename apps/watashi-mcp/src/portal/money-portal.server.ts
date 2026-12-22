@@ -1,10 +1,12 @@
-import type { MoneyPortalRpc, PortalResult } from "@masseater.dev/portal-protocol";
+import type { MoneyPortalRpc } from "@masseater.dev/portal-protocol";
 import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { WorkerEntrypoint } from "cloudflare:workers";
 import { Effect, Layer, Logger, Match } from "effect";
 
 import type { Failure, Services } from "#/ledger/index.server.ts";
 import { watashiLayer, MONEY_READ } from "#/mcp/index.server.ts";
+
+type PortalResult = Awaited<ReturnType<MoneyPortalRpc["read"]>>;
 
 /** @hime5 watashi-mcp.portal.money-portal.described */
 type Described = Readonly<{ errorTag: string; text: string }>;

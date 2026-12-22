@@ -1,4 +1,4 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
+import type { failedAt } from "@masseater.dev/mcp-tool-call";
 import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
 
 import type { Database } from "#/db/index.server.ts";
@@ -13,6 +13,8 @@ import {
   candidatesOf,
   unionOf,
 } from "#/trait/index.ts";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 watashi-mcp.build-traits.trait-ask.asked */
 export type Asked = Readonly<{ traits: readonly TraitState[]; checked: Checked }>;

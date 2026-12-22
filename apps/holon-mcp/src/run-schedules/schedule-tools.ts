@@ -1,4 +1,4 @@
-import { READ_ONLY, registeredTool, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
+import { readOnlyHints, registeredTool, toolSchemaOf } from "@masseater.dev/mcp-tool-call";
 import { Effect } from "effect";
 
 import { runTool } from "#/api/index.ts";
@@ -16,7 +16,7 @@ export const registerScheduleTools = (bindings: RequestBindings): Register =>
         "List the schedules defined in the holon source, with their next and last runs. To change one, edit apps/holon-mcp/src/config/schedules.ts and deploy.",
       inputSchema: toolSchemaOf(ListSchedulesInput),
       outputSchema: toolSchemaOf(SchedulesOutput),
-      annotations: READ_ONLY,
+      annotations: readOnlyHints(),
     },
     () =>
       scheduleViews.pipe(

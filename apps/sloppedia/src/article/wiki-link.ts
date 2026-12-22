@@ -1,11 +1,12 @@
-import type { Child, Component } from "@r_masseater/entry-markdown/effect-ui";
 import { drawChildren } from "@r_masseater/entry-markdown/effect-ui";
-import { Link, Text, Tone } from "@r_masseater/plover/ui";
+import { Link, Text, tones } from "@r_masseater/plover/ui";
 import { Option, pipe } from "effect";
 
 import { hasArticle } from "#/article/articles.ts";
 import { BASE_PATH } from "#/config/index.ts";
 import { messages } from "#/messages.ts";
+
+import type { Child, Component } from "./markdown.ts";
 
 /**
  * @hime5 sloppedia.wiki-link.props
@@ -20,7 +21,7 @@ export const WikiLink: Component<WikiLinkProps> =
     const content = drawChildren(html)(children);
     if (!hasArticle(slug)) {
       return [
-        Text(html.span, { tone: Tone.destructive })
+        Text(html.span, { tone: tones().destructive })
           .attrs({ title: messages.text("missing") })
           .children(...content),
       ];
@@ -32,5 +33,5 @@ export const WikiLink: Component<WikiLinkProps> =
         onSome: (anchor) => `${BASE_PATH}/${slug}#${anchor}`,
       }),
     );
-    return [Link(html, { href, tone: Tone.primary }).children(...content)];
+    return [Link(html, { href, tone: tones().primary }).children(...content)];
   };

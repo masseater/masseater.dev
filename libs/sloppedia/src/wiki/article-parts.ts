@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
-import { Cluster, Link, List, Surface, Text, Tone } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import { Cluster, Link, List, Surface, Text, tones } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -19,9 +18,12 @@ const tabLink = <Msg>(
     hrefOf,
     Option.map((href) =>
       html.li.children(
-        Link(html, { href: href(slug), external: true, quiet: true, tone: Tone.primary }).children(
-          label,
-        ),
+        Link(html, {
+          href: href(slug),
+          external: true,
+          quiet: true,
+          tone: tones().primary,
+        }).children(label),
       ),
     ),
     Option.toArray,
@@ -31,7 +33,7 @@ const tabLink = <Msg>(
 export const ArticleTabs = <Msg>(
   { html, config }: WikiView<Msg>,
   slug: string,
-): HtmlElement<Msg, "div"> => {
+): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const tabs = [
     ...tabLink(html, slug, [config.sourceOf, messages.text("source")]),
     ...tabLink(html, slug, [config.historyOf, messages.text("history")]),
@@ -46,7 +48,7 @@ export const ArticleTabs = <Msg>(
 const categoryItem = <Msg>(
   { html, config }: WikiView<Msg>,
   tag: string,
-): HtmlElement<Msg, "li"> => {
+): ReturnType<Html.H<Msg>["li"]["attr"]> => {
   const link = WikiLink({ html, config, target: targets.category(tag), children: [verbatim(tag)] });
   return html.li.key(tag).children(link);
 };
@@ -71,7 +73,7 @@ export const CategoryBox = <Msg>(
         target: targets.categories,
         children: [messages.text("category")],
       });
-      const box = Surface(html.nav, { tone: Tone.muted, padding: "sm" });
+      const box = Surface(html.nav, { tone: tones().muted, padding: "sm" });
       return Text(box, { size: "sm" })
         .attrs({ "aria-label": messages.text("category") })
         .children(

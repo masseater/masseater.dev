@@ -1,9 +1,10 @@
 import { FLOW_NODE_TYPE } from "@masseater.dev/portal-protocol";
-import type { FlowNodeType } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Match, Number as Num, Option, Order, Record as Rec, pipe } from "effect";
 
 import { CATEGORY_LABELS, isOn, valueOn } from "#/ledger/index.ts";
 import type { Category, Side } from "#/ledger/index.ts";
+
+type FlowNodeType = (typeof FLOW_NODE_TYPE)[keyof typeof FLOW_NODE_TYPE];
 
 /** @hime5 watashi-mcp.report-money.money-flow.category-total */
 export type CategoryTotal = Readonly<{

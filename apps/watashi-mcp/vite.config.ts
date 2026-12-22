@@ -33,12 +33,12 @@ export default defineConfig(() => ({
   },
   run: {
     tasks: {
-      ...alchemyTasks,
+      ...alchemyTasks(),
       "deploy:production": deployCheckedBy({
         stage: "prod",
         checks: [rejectsUnauthenticated(MCP_URL)],
       }),
-      ...d1Tasks,
+      ...d1Tasks(),
     },
   },
   test: {

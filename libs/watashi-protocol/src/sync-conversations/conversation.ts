@@ -44,11 +44,3 @@ export const Committed = Schema.Struct({ committed: Schema.Int });
 
 /** @hime5 watashi-protocol.conversation.conflict-schema */
 export const Conflict = Schema.Struct({ expected: Schema.Int });
-
-export type ConversationKind = typeof Kind.Type;
-
-export type ConversationSource = (typeof CONVERSATION_SOURCES)[number];
-
-export type FileParams = typeof FileQuery.Type;
-
-export type ChunkParams = typeof ChunkQuery.Type;

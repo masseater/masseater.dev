@@ -1,12 +1,13 @@
 import { verbatim } from "@r_masseater/plover";
 import { Image, Link, PreviewCard, Table } from "@r_masseater/plover/ui";
-import type { ImagePriority } from "@r_masseater/plover/ui";
 import { Option, Schema, pipe } from "effect";
 import { UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
 
 import { drawChildren } from "./jsx-runtime.ts";
 import type { Child, Component } from "./jsx-runtime.ts";
+
+type ImagePriority = NonNullable<Parameters<typeof Image>[1]["priority"]>;
 
 /**
  * @stability experimental
@@ -138,8 +139,8 @@ const ScrollTable: Component<TableProps> =
     ];
   };
 
-/**
- * @hime5 entry-markdown.markdown-views.markdown-views
- * @stability experimental
- */
-export const markdownViews = { FootnoteRef, img: MarkdownImage, table: ScrollTable } as const;
+/** @hime5 entry-markdown.markdown-views.markdown-views */
+const MARKDOWN_VIEWS = { FootnoteRef, img: MarkdownImage, table: ScrollTable } as const;
+
+/** @stability experimental */
+export const markdownViews = (): typeof MARKDOWN_VIEWS => MARKDOWN_VIEWS;

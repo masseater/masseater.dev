@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
-import { Link, Text, Tone } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import { Link, Text, tones } from "@r_masseater/plover/ui";
 import { Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -14,11 +13,11 @@ import type { MemoValue } from "#/watashi/memo.ts";
 export const RetractedNote = <Msg>({
   html,
   memo,
-}: Readonly<{ html: Html.H<Msg>; memo: MemoValue }>): HtmlElement<Msg, "p"> | null =>
+}: Readonly<{ html: Html.H<Msg>; memo: MemoValue }>): ReturnType<Html.H<Msg>["p"]["attr"]> | null =>
   pipe(
     Option.fromUndefinedOr(memo.retracted),
     Option.map(({ reason }) =>
-      Text(html.p, { size: "xs", tone: Tone.destructive }).children(
+      Text(html.p, { size: "xs", tone: tones().destructive }).children(
         messages.text("retractedBecause", { reason: verbatim(reason) }),
       ),
     ),
@@ -29,9 +28,9 @@ export const RetractedNote = <Msg>({
 export const MemoRow = <Msg>({
   html,
   memo,
-}: Readonly<{ html: Html.H<Msg>; memo: MemoValue }>): HtmlElement<Msg, "li"> => {
+}: Readonly<{ html: Html.H<Msg>; memo: MemoValue }>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
   const route = AppRoute.Memo({ params: { project: memo.project, name: memo.name } });
-  const link = Link(html, { href: AppRoute.print(route), tone: Tone.primary });
+  const link = Link(html, { href: AppRoute.print(route), tone: tones().primary });
   return Row({
     html,
     lead: verbatim(shownTime(memo.updatedAt)),

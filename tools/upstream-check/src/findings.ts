@@ -1,6 +1,11 @@
-import type { Checkout } from "@masseater.dev/public-checkouts";
-import type { Captured } from "@r_masseater/node-repo/process";
+import type { publicCheckouts } from "@masseater.dev/public-checkouts";
+import type { captured } from "@r_masseater/node-repo/process";
 import { Array as Arr, String as Str, pipe } from "effect";
+import type { Effect } from "effect";
+
+type Checkout = Effect.Success<typeof publicCheckouts>[number];
+
+type Captured = Readonly<Effect.Success<ReturnType<typeof captured>>>;
 
 /** @internal */
 export const linesOf = (

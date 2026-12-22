@@ -1,14 +1,19 @@
-import type { CredentialState } from "@masseater.dev/portal-protocol";
+import type { CredentialStateSchema } from "@masseater.dev/portal-protocol";
 import { shown, together, verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
-import { Cluster, Code, Grid, Link, Stack, Text, Tone } from "@r_masseater/plover/ui";
-import type { HtmlElement, RegisteredTone } from "@r_masseater/plover/ui";
+import { Cluster, Code, Grid, Link, Stack, Text, tones } from "@r_masseater/plover/ui";
+import type { Mark } from "@r_masseater/plover/ui";
 import { Array as Arr, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
 import { ReadAgentToken, ReadCredentials } from "#/credential/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import { Row, RowList, Section, messages } from "#/ui/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
+
+type RegisteredTone = Parameters<typeof Mark>[1]["tone"];
+
+type CredentialState = typeof CredentialStateSchema.Type;
 
 type Kind = CredentialState["kind"];
 
@@ -43,15 +48,17 @@ const ACTIONS: Readonly<
 
 const toneOf = (status: CredentialState["status"]): RegisteredTone => {
   if (status === "missing") {
-    return Tone.destructive;
+    return tones().destructive;
   }
-  return Tone.primary;
+  return tones().primary;
 };
 
 const CredentialRow = <Msg>({
   html,
   state,
-}: Readonly<{ html: Html.H<Msg>; state: CredentialState }>): HtmlElement<Msg, "li"> => {
+}: Readonly<{ html: Html.H<Msg>; state: CredentialState }>): ReturnType<
+  Html.H<Msg>["li"]["attr"]
+> => {
   const action = Link(html, { href: state.actionUrl, tone: toneOf(state.status) });
   const line = Cluster(html.div, { gap: "md", align: "baseline", justify: "between" }).children(
     Text(html.p, { size: "sm", mono: true }).attr("translate", "no").children(verbatim(state.id)),
@@ -68,7 +75,7 @@ const rowsOf = <Msg>({
   html: Html.H<Msg>;
   kind: Kind;
   states: readonly CredentialState[];
-}>): readonly HtmlElement<Msg, "li">[] =>
+}>): readonly ReturnType<Html.H<Msg>["li"]["attr"]>[] =>
   pipe(
     states,
     Arr.filter((state) => state.kind === kind),
@@ -83,7 +90,7 @@ const CredentialSection = <Msg>({
   html: Html.H<Msg>;
   kind: Kind;
   states: readonly CredentialState[];
-}>): HtmlElement<Msg, "section"> =>
+}>): ReturnType<Html.H<Msg>["section"]["attr"]> =>
   Section({
     html,
     title: TITLES[kind](),
@@ -93,7 +100,7 @@ const CredentialSection = <Msg>({
 const sections = <Msg>(
   html: Html.H<Msg>,
   states: readonly CredentialState[],
-): HtmlElement<Msg, "div"> =>
+): ReturnType<Html.H<Msg>["div"]["attr"]> =>
   Stack(html.div, { gap: "lg" }).children(
     pipe(
       KINDS,
@@ -117,7 +124,7 @@ const AgentRow = <Msg>({
   header: string;
   variable: string;
   value: string;
-}>): HtmlElement<Msg, "li"> =>
+}>): ReturnType<Html.H<Msg>["li"]["attr"]> =>
   Row({
     html,
     lead: verbatim(variable),
@@ -132,7 +139,9 @@ const AgentRow = <Msg>({
 const AgentSection = <Msg>({
   html,
   token,
-}: Readonly<{ html: Html.H<Msg>; token: AgentToken }>): HtmlElement<Msg, "section"> => {
+}: Readonly<{ html: Html.H<Msg>; token: AgentToken }>): ReturnType<
+  Html.H<Msg>["section"]["attr"]
+> => {
   const hosts = messages.text("agentHosts", { host: verbatim(AGENT_HOST) });
   return Section({
     html,

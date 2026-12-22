@@ -25,7 +25,7 @@ export const memory = sqliteTable(
     sources: text("sources").notNull().default("[]"),
     asOf: text("as_of").notNull().default(""),
     groupName: text("group_name").notNull().default(NO_GROUP),
-    ...searchKeyColumns,
+    ...searchKeyColumns(),
     ...retractableColumns,
   },
   (table) => [uniqueIndex("memory_project_name_idx").on(table.project, table.name)],

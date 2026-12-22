@@ -1,6 +1,11 @@
 import { BALANCE_SHEET_SECTION } from "@masseater.dev/portal-protocol";
-import type { BalanceSheetSection } from "@masseater.dev/portal-protocol";
-import type { MarkShape, RegisteredSeries } from "@r_masseater/plover/ui";
+import type { Mark, Series } from "@r_masseater/plover/ui";
+
+type MarkShape = NonNullable<Parameters<typeof Mark>[1]["shape"]>;
+
+type RegisteredSeries = Parameters<typeof Series>[1]["series"];
+
+type BalanceSheetSection = (typeof BALANCE_SHEET_SECTION)[keyof typeof BALANCE_SHEET_SECTION];
 
 /**
  * @hime5 portal.money-page.sheet-chart.sheet-series

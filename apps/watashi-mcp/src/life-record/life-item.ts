@@ -2,8 +2,8 @@ import { Option, pipe } from "effect";
 
 import { NOT_RETRACTED } from "#/db/index.ts";
 
-import { factStateOf } from "./life-filter.ts";
-import type { Entry } from "./life-filter.ts";
+import { factStateOf } from "./life-entry.ts";
+import type { Entry } from "./life-entry.ts";
 import { refOf, timesOut } from "./life-record.ts";
 import type { Body } from "./life-record.ts";
 

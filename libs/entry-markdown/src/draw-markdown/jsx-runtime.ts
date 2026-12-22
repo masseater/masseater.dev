@@ -27,7 +27,7 @@ export type ElementProps = Readonly<Record<string, unknown>> & Readonly<{ childr
  * @stability experimental
  * @hime5 entry-markdown.draw-markdown.jsx-runtime.type
  */
-export type Type = string | typeof Fragment | Component<ElementProps>;
+export type Type = string | Component<ElementProps>;
 
 /** @hime5 entry-markdown.jsx-runtime.data-first-arity */
 const DATA_FIRST_ARITY = 2;
@@ -87,14 +87,14 @@ export const drawChildren =
  * @hime5 entry-markdown.jsx-runtime.fragment
  * @stability experimental
  */
-export const Fragment: unique symbol = Symbol.for("@r_masseater/entry-markdown/Fragment");
+export const Fragment: Component<ElementProps> =
+  ({ children }) =>
+  (html) =>
+    drawChildren(html)(children);
 
 const element =
   (type: Type, props: ElementProps): Drawn =>
   (html) => {
-    if (type === Fragment) {
-      return drawChildren(html)(props.children);
-    }
     if (Predicate.isFunction(type)) {
       return type(props)(html);
     }
@@ -114,12 +114,3 @@ export const jsx: {
 
 /** @stability experimental */
 export const jsxs = jsx;
-
-/**
- * @stability experimental
- * @hime5 entry-markdown.draw-markdown.jsx-runtime.markdown-module
- */
-export type MarkdownModule = Readonly<{
-  default: (props: Readonly<{ components: Readonly<Record<string, Component<never>>> }>) => Drawn;
-  tableOfContents?: unknown;
-}>;

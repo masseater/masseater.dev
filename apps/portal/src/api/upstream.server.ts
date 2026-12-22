@@ -1,9 +1,11 @@
-import type { PortalResult } from "@masseater.dev/portal-protocol";
+import type { MoneyPortalRpc } from "@masseater.dev/portal-protocol";
 import { Effect, Schema } from "effect";
 
 import { Upstreams } from "./bindings.server.ts";
 import type { UpstreamBindings } from "./bindings.server.ts";
 import { PortalFailed } from "./portal-failed.ts";
+
+type PortalResult = Awaited<ReturnType<MoneyPortalRpc["read"]>>;
 
 const decodeFailed = ({ message }: Readonly<{ message: string }>): PortalFailed =>
   PortalFailed.make({ errorTag: "SchemaError", text: message });

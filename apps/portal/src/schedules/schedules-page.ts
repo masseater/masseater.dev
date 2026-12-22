@@ -1,6 +1,5 @@
-import type { ScheduleRun, ScheduleView } from "@masseater.dev/portal-protocol";
+import type { ScheduleDetailSchema, ScheduleViewSchema } from "@masseater.dev/portal-protocol";
 import { shown, together, verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import {
   Cluster,
   ColumnHeadings,
@@ -11,7 +10,6 @@ import {
   TableRow,
   Text,
 } from "@r_masseater/plover/ui";
-import type { ColumnHeading, HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import type { View } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -29,6 +27,13 @@ import {
 } from "#/schedule/index.ts";
 import { Section } from "#/ui/index.ts";
 
+type LocalizedText = ReturnType<typeof verbatim>;
+
+type ColumnHeading = Parameters<typeof ColumnHeadings>[1][number];
+
+type ScheduleRun = (typeof ScheduleDetailSchema.Type)["runs"][number];
+type ScheduleView = typeof ScheduleViewSchema.Type;
+
 const columns = (): readonly ColumnHeading[] => [
   { key: "name", label: messages.text("columnName") },
   { key: "what", label: messages.text("columnWhat") },
@@ -38,13 +43,15 @@ const columns = (): readonly ColumnHeading[] => [
   { key: "model", label: messages.text("columnModel") },
 ];
 
-const Subline = <Msg>(html: Html.H<Msg>, text: LocalizedText): HtmlElement<Msg, "p"> =>
-  Text(html.p, { size: "xs", quiet: true }).children(text);
+const Subline = <Msg>(
+  html: Html.H<Msg>,
+  text: LocalizedText,
+): ReturnType<Html.H<Msg>["p"]["attr"]> => Text(html.p, { size: "xs", quiet: true }).children(text);
 
 const RunSummary = <Msg>({
   html,
   run,
-}: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): HtmlElement<Msg, "div"> => {
+}: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const created = verbatim(minuteOf(run.createdAt));
   return Cluster(html.div, { gap: "sm", align: "baseline" }).children(
     RunState({ html, run }),
@@ -68,7 +75,9 @@ const LastRun = <Msg>({
 const NameCell = <Msg>({
   html,
   schedule,
-}: Readonly<{ html: Html.H<Msg>; schedule: ScheduleView }>): HtmlElement<Msg, "td"> => {
+}: Readonly<{ html: Html.H<Msg>; schedule: ScheduleView }>): ReturnType<
+  Html.H<Msg>["td"]["attr"]
+> => {
   const route = AppRoute.Schedule({ params: { id: schedule.id } });
   const project = pipe(
     Option.fromNullOr(schedule.project),
@@ -92,7 +101,9 @@ const nextOf = (schedule: ScheduleView): string =>
 const ScheduleRow = <Msg>({
   html,
   schedule,
-}: Readonly<{ html: Html.H<Msg>; schedule: ScheduleView }>): HtmlElement<Msg, "tr"> => {
+}: Readonly<{ html: Html.H<Msg>; schedule: ScheduleView }>): ReturnType<
+  Html.H<Msg>["tr"]["attr"]
+> => {
   const when = [
     Text(html.p, { size: "sm" }).children(dayLabelOf(schedule)),
     Subline(html, timesLabelOf(schedule)),
@@ -115,7 +126,7 @@ const ScheduleRows = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   schedules: readonly ScheduleView[];
-}>): HtmlElement<Msg, "tbody"> =>
+}>): ReturnType<Html.H<Msg>["tbody"]["attr"]> =>
   TableBody(html).children(
     pipe(
       schedules,

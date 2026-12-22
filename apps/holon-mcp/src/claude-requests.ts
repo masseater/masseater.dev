@@ -1,7 +1,4 @@
-import type {
-  ClaudeRequest,
-  ClaudeRequestsRpc,
-} from "@masseater.dev/exposure-protocol/claude-requests";
+import type { ClaudeRequestsRpc } from "@masseater.dev/exposure-protocol/claude-requests";
 import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { WorkerEntrypoint } from "cloudflare:workers";
 import { Effect, Logger, Option } from "effect";
@@ -9,6 +6,8 @@ import { Effect, Logger, Option } from "effect";
 import { provideRequests } from "#/claude-request/index.ts";
 import type { Woken } from "#/claude-request/index.ts";
 import { sendRequest } from "#/request-claude/index.ts";
+
+type ClaudeRequest = Parameters<ClaudeRequestsRpc["send"]>[0];
 
 const runLogged = runner(Logger.layer([Logger.withLeveledConsole(Logger.formatStructured)]));
 

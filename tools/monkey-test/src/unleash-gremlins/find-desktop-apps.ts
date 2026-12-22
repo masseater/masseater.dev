@@ -1,9 +1,10 @@
 import { publicCheckouts } from "@masseater.dev/public-checkouts";
-import type { Checkout } from "@masseater.dev/public-checkouts";
 import { Array as Arr, Effect, FileSystem, Option, Order, Path, Schema, pipe } from "effect";
 
 import { TauriConfigJson, devServerOf } from "#/unleash-gremlins/tauri-config.ts";
 import type { DesktopApp } from "#/unleash-gremlins/tauri-config.ts";
+
+type Checkout = Effect.Success<typeof publicCheckouts>[number];
 
 /** @hime5 monkey-test.find-desktop-apps.config */
 const CONFIG = "src-tauri/tauri.conf.json";

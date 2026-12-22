@@ -68,7 +68,7 @@ export const lifeRecord = sqliteTable(
     dayEnd: text("day_end").notNull().default(""),
     body: text("body").notNull(),
     searchText: text("search_text").notNull().default(""),
-    ...searchKeyColumns,
+    ...searchKeyColumns(),
     ...retractableColumns,
   },
   (table) => [

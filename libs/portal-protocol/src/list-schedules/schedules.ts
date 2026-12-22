@@ -11,8 +11,6 @@ export const ScheduleRunSchema = Schema.Struct({
   reply: Schema.NullOr(Schema.String),
 });
 
-export type ScheduleRun = typeof ScheduleRunSchema.Type;
-
 /** @hime5 portal-protocol.schedules.schedule-fields */
 const scheduleFields = {
   id: Schema.String,

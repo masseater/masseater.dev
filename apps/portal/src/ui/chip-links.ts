@@ -1,8 +1,9 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { Badge, Cluster, Link } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Option } from "effect";
 import type { Html } from "effect/ui/html";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 export const currentOf = (current: boolean): "page" | undefined =>
   Option.getOrUndefined(Option.liftPredicate("page" as const, () => current));
@@ -12,7 +13,9 @@ export const Chip = <Msg>({
   html,
   href,
   current,
-}: Readonly<{ html: Html.H<Msg>; href: string; current: boolean }>): HtmlElement<Msg, "a"> =>
+}: Readonly<{ html: Html.H<Msg>; href: string; current: boolean }>): ReturnType<
+  Html.H<Msg>["a"]["attr"]
+> =>
   Badge(Link(html, { href, quiet: true }), { outline: true }).attr(
     "aria-current",
     currentOf(current),
@@ -22,5 +25,5 @@ export const Chip = <Msg>({
 export const ChipLinks = <Msg>({
   html,
   label,
-}: Readonly<{ html: Html.H<Msg>; label: LocalizedText }>): HtmlElement<Msg, "ul"> =>
+}: Readonly<{ html: Html.H<Msg>; label: LocalizedText }>): ReturnType<Html.H<Msg>["ul"]["attr"]> =>
   Cluster(html.ul, { gap: "xs" }).attrs({ "aria-label": label, role: "list" });

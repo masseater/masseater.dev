@@ -1,4 +1,4 @@
-import type { Batched } from "@r_masseater/plover/d1";
+import type { advanceFlow } from "@r_masseater/plover/d1";
 import { and, eq, max } from "drizzle-orm";
 import { Array as Arr, Effect, pipe } from "effect";
 
@@ -8,6 +8,8 @@ import type { RevisionEntity, RevisionOp } from "./revision.table.ts";
 import type { StorageFailed } from "./storage-failed.ts";
 import { atomic, attempt, encodeJson, nextAfterMax, toStorageFailed } from "./storage.server.ts";
 import type { WriteFailure } from "./storage.server.ts";
+
+type Batched = Parameters<Parameters<typeof advanceFlow>[0]["atomically"]>[0][0];
 
 /** @hime5 watashi-mcp.db.revision-writer.revision-record */
 export type RevisionRecord = Readonly<{

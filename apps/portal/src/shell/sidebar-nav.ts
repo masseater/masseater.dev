@@ -8,7 +8,6 @@ import {
   Stack,
   Tooltip,
 } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -44,9 +43,8 @@ const NavLink = ({
   html,
   item,
   route,
-}: Readonly<{ html: Html.H<ShellMessageValue>; item: NavItem; route: AppRouteValue }>): HtmlElement<
-  ShellMessageValue,
-  "a"
+}: Readonly<{ html: Html.H<ShellMessageValue>; item: NavItem; route: AppRouteValue }>): ReturnType<
+  Html.H<ShellMessageValue>["a"]["attr"]
 > =>
   SidebarItem(Link(html, { href: AppRoute.print(item.route) }))
     .attr("aria-current", currentOf(isActive(route, item)))
@@ -91,7 +89,7 @@ const Group = ({
   html: Html.H<ShellMessageValue>;
   group: NavGroup;
   link: (item: NavItem) => View.Content<ShellMessageValue>;
-}>): HtmlElement<ShellMessageValue, "div"> => {
+}>): ReturnType<Html.H<ShellMessageValue>["div"]["attr"]> => {
   const items = pipe(
     group.items,
     Arr.map((item) => html.li.key(item.key).children(link(item))),
@@ -111,7 +109,7 @@ const navOf = ({
 }: Readonly<{
   html: Html.H<ShellMessageValue>;
   link: (item: NavItem) => View.Content<ShellMessageValue>;
-}>): HtmlElement<ShellMessageValue, "nav"> =>
+}>): ReturnType<Html.H<ShellMessageValue>["nav"]["attr"]> =>
   html.nav.attr("aria-label", SITE_NAME).children(
     pipe(
       GROUPS,
@@ -123,16 +121,14 @@ const navOf = ({
 export const SidebarNav = ({
   html,
   state,
-}: Readonly<{ html: Html.H<ShellMessageValue>; state: NavState }>): HtmlElement<
-  ShellMessageValue,
-  "nav"
+}: Readonly<{ html: Html.H<ShellMessageValue>; state: NavState }>): ReturnType<
+  Html.H<ShellMessageValue>["nav"]["attr"]
 > => navOf({ html, link: (item) => TippedLink({ html, item, state }) });
 
 /** @stability experimental */
 export const SheetNav = ({
   html,
   route,
-}: Readonly<{ html: Html.H<ShellMessageValue>; route: AppRouteValue }>): HtmlElement<
-  ShellMessageValue,
-  "nav"
+}: Readonly<{ html: Html.H<ShellMessageValue>; route: AppRouteValue }>): ReturnType<
+  Html.H<ShellMessageValue>["nav"]["attr"]
 > => navOf({ html, link: (item) => NavLink({ html, item, route }) });

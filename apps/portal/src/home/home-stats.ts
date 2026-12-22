@@ -1,4 +1,4 @@
-import type { CredentialState } from "@masseater.dev/portal-protocol";
+import type { CredentialStateSchema } from "@masseater.dev/portal-protocol";
 import { Array as Arr, Option, pipe } from "effect";
 
 import { ACTIVITY_KIND } from "#/config/index.ts";
@@ -11,6 +11,8 @@ import { activitiesOf } from "./activity.ts";
 import { boundedText, exactWeeks } from "./bounded-count.ts";
 import { missingOf } from "./missing.ts";
 import { weekCount } from "./week-count.ts";
+
+type CredentialState = typeof CredentialStateSchema.Type;
 
 /** @hime5 portal.home.home-stats.stats-data */
 export type StatsData = Readonly<{

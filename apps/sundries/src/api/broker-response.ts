@@ -1,6 +1,7 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
 import { failedAt } from "@masseater.dev/mcp-tool-call";
 import { Effect } from "effect";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 export const brokerFailed = failedAt("credential broker");
 

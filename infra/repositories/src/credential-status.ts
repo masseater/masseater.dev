@@ -1,4 +1,4 @@
-import type { CredentialState, CredentialStatusRpc } from "@masseater.dev/portal-protocol";
+import type { CredentialStateSchema, CredentialStatusRpc } from "@masseater.dev/portal-protocol";
 import { runner } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { WorkerEntrypoint } from "cloudflare:workers";
 import { Array as Arr, Effect, Logger, Option, pipe } from "effect";
@@ -10,6 +10,8 @@ import { APP_KEY, SETUP_PATH } from "#/credential/index.ts";
 import { APP_PASSWORD_KEY } from "#/issue-app-password/index.ts";
 import { OAUTH_TARGET_IDS } from "#/oauth-target/index.ts";
 import type { OAuthTargetId } from "#/oauth-target/index.ts";
+
+type CredentialState = typeof CredentialStateSchema.Type;
 
 /** @hime5 repositories.credential-status.check */
 type Check = Readonly<{
