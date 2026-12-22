@@ -14,6 +14,7 @@ export const FindingKind = Schema.Enum({
   pageLoad: "page-load",
   pageError: "page-error",
   pageServerError: "page-server-error",
+  pagePreview: "page-preview",
   desktopLoad: "desktop-load",
   desktopError: "desktop-error",
   desktopServerError: "desktop-server-error",
