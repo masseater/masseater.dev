@@ -1,6 +1,6 @@
 # masseater.dev
 
-このモノレポには、[masseater.dev](https://masseater.dev) を動かす Cloudflare アカウントと GitHub リポジトリの設定、masseater が知識をまとめている百科事典のサイト、masseater が自分のために動かしているサービスとツールがある。
+このモノレポには、masseater が知識をまとめている百科事典のサイトと、masseater が自分のために動かしているサービスやツールがある。[masseater.dev](https://masseater.dev) を動かす Cloudflare アカウントと GitHub リポジトリの設定もここに置いている。
 
 自作したものや執筆したものを投稿している個人サイトは [masseater/portfolio](https://github.com/masseater/portfolio) にあり、ほかのアプリもそれぞれのリポジトリにある。
 

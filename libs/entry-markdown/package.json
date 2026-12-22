@@ -61,6 +61,7 @@
     "@alchemy.run/cloudflare": "catalog:stack",
     "@alchemy.run/cloudflare-runtime": "catalog:stack",
     "@distilled.cloud/cloudflare": "catalog:stack",
+    "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
     "@mdx-js/mdx": "catalog:",
     "@mdx-js/rollup": "catalog:",

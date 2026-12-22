@@ -1,7 +1,6 @@
-import { layer as nodeFileSystem } from "@effect/platform-node-shared/NodeFileSystem";
-import { layer as nodePath } from "@effect/platform-node-shared/NodePath";
+import { layer as nodeServices } from "@effect/platform-node/NodeServices";
 import { layer } from "@effect/vitest";
-import { Cause, Effect, FileSystem, Layer, Path, Record as Rec } from "effect";
+import { Cause, Effect, FileSystem, Path, Record as Rec } from "effect";
 import { simpleGit } from "simple-git";
 import type { SimpleGit } from "simple-git";
 import { expect } from "vite-plus/test";
@@ -43,7 +42,7 @@ const written = Effect.fn(function* written(directory: string) {
   );
 });
 
-layer(Layer.mergeAll(nodeFileSystem, nodePath))("entryDatesIn", (it) => {
+layer(nodeServices)("entryDatesIn", (it) => {
   it.effect("gives the dates of the first and the last commit of an article", () =>
     Effect.gen(function* dated() {
       const fileSystem = yield* FileSystem.FileSystem;
