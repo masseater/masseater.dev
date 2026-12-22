@@ -17,10 +17,10 @@ import { stalenessAgainst } from "./staleness.ts";
 const SINGLE = 1;
 
 /** @hime5 repositories.batch-members.look-pace */
-const LOOK_PACE = Duration.fromInputUnsafe("500 millis");
+const LOOK_PACE = Duration.fromInputUnsafe("250 millis");
 
 /** @hime5 repositories.batch-members.looks */
-const LOOKS = 20;
+const LOOKS = 10;
 
 /** @hime5 repositories.batch-members.batch-ref */
 export const BATCH_REF = `heads/${BATCH_BRANCH}`;
