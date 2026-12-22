@@ -64,6 +64,9 @@ const ORVELKA_ID = 1_506_659_292;
 /** @hime5 exposure-protocol.public-repositories.garvendo-id */
 const GARVENDO_ID = 1_506_714_714;
 
+/** @hime5 exposure-protocol.public-repositories.ilvanter-id */
+const ILVANTER_ID = 1_506_771_405;
+
 /** @hime5 exposure-protocol.public-repositories.ai-produced-site-id */
 const AI_PRODUCED_SITE_ID = 1_504_378_101;
 
@@ -124,6 +127,7 @@ export const PUBLISHES: ReadonlySet<number> = new Set([
   FALLOW_WIND_ID,
   ORVELKA_ID,
   GARVENDO_ID,
+  ILVANTER_ID,
   AI_PRODUCED_SITE_ID,
   VPA_ID,
   MSCH_ID,
