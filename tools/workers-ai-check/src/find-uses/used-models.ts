@@ -17,6 +17,7 @@ const GREP = [
   ":(top,glob)**/*.ts",
   ":(top,glob)**/*.tsx",
   ":(top,exclude)*.test.ts",
+  ":(top,exclude)*.test.fixture.ts",
 ];
 
 const sourcesIn = Effect.fn(function* sourcesIn({ directory }: Checkout) {
