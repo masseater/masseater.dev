@@ -12,6 +12,9 @@ const VERIFY_WORKFLOW = "verify.yml";
 /** @hime5 repositories.default-branch.verify-job */
 const VERIFY_JOB = "verify";
 
+/** @hime5 repositories.default-branch.active */
+const ACTIVE = "active";
+
 /** @hime5 repositories.default-branch.recent-runs */
 const RECENT_RUNS = 10;
 
@@ -115,9 +118,18 @@ const firstSettled = (
       ),
   });
 
-export const redVerify = (
-  scope: Scope,
-): Effect.Effect<Option.Option<string>, GitHubRequestFailed> =>
+const runsVerify = ({ client, repo }: Scope): Effect.Effect<boolean, GitHubRequestFailed> =>
+  github(() =>
+    client.rest.actions.getWorkflow({ owner: OWNER, repo, workflow_id: VERIFY_WORKFLOW }),
+  ).pipe(
+    Effect.map(({ data }) => data.state === ACTIVE),
+    Effect.catchIf(
+      (failure) => failure.status === NOT_FOUND,
+      () => Effect.succeed(false),
+    ),
+  );
+
+const latestVerify = (scope: Scope): Effect.Effect<Option.Option<Verdict>, GitHubRequestFailed> =>
   github(() =>
     scope.client.rest.actions.listWorkflowRuns({
       owner: OWNER,
@@ -133,11 +145,19 @@ export const redVerify = (
         Arr.map((run) => run.id),
       ),
     ),
-    Effect.catchIf(
-      (failure) => failure.status === NOT_FOUND,
-      () => Effect.succeed<readonly number[]>([]),
-    ),
     Effect.flatMap((runIds) => firstSettled(scope, runIds)),
+  );
+
+export const redVerify = (
+  scope: Scope,
+): Effect.Effect<Option.Option<string>, GitHubRequestFailed> =>
+  runsVerify(scope).pipe(
+    Effect.flatMap((runs) => {
+      if (!runs) {
+        return Effect.succeedNone;
+      }
+      return latestVerify(scope);
+    }),
     Effect.map((latest) =>
       pipe(
         latest,
