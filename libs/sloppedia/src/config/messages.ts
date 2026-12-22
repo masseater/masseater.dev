@@ -26,6 +26,3 @@ export const messages = defineMessages({
     },
   },
 });
-
-/** @stability experimental */
-export const siteMessages = (): typeof messages => messages;

@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
 import type { pages } from "@r_masseater/plover";
-import { siteMessages } from "@r_masseater/sloppedia";
 import { Option } from "effect";
 import { HtmlHead } from "effect/ui/html";
 
@@ -12,13 +11,13 @@ type PageHead = ReturnType<ReturnType<typeof pages>["headOf"]>;
 
 /** @stability experimental */
 export const mainHead = (): PageHead => ({
-  title: siteMessages().text("mainPage"),
+  title: messages.text("mainPage"),
   description: messages.text("tagline"),
 });
 
 /** @stability experimental */
 export const categoriesHead = (): PageHead => ({
-  title: siteMessages().text("categories"),
+  title: messages.text("categories"),
   description: messages.text("categoriesDescription"),
 });
 
