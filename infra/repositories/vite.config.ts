@@ -20,7 +20,6 @@ export default defineConfig({
       "github-token": { command: "node bin/github-token.ts", cache: false },
       "private-names": { command: "node bin/private-names.ts", cache: false },
       "delete-repositories": { command: "node bin/delete-repositories.ts", cache: false },
-      "delete-workers": { command: "node bin/delete-workers.ts", cache: false },
       "delete-access-policies": { command: "node bin/delete-access-policies.ts", cache: false },
       "verify-gateway-cap": { command: "node bin/verify-gateway-cap.ts", cache: false },
       "delete-secrets": { command: "node bin/delete-secrets.ts", cache: false },
