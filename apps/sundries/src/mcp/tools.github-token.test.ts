@@ -6,7 +6,7 @@ import { Array as Arr, Effect, MutableRef, pipe, Schema, String as Str, Option }
 import { registerBrokerTools } from "#/broker-credentials/index.ts";
 import type { BrokerBindings } from "#/broker-credentials/index.ts";
 
-import { serverOf } from "./tools.ts";
+import { sundriesFactory } from "./skills.ts";
 
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
@@ -51,7 +51,7 @@ const callTool = ({
       params: { name, arguments: input },
     });
     const response = yield* Effect.promise(() =>
-      createMcpHandler(() => register(serverOf())).fetch(
+      createMcpHandler(sundriesFactory(register)).fetch(
         new Request("https://sundries.masseater.dev/mcp", {
           method: "POST",
           headers: {

@@ -4,13 +4,13 @@ import { defineConfig } from "vite-plus";
 
 export default defineConfig({
   msch: {
-    publish: { installSize: "120 MB" },
+    publish: { installSize: "0 B" },
   },
   pack: {
     entry: { main: "src/main.ts" },
     sourcemap: true,
     platform: "node",
-    deps: { alwaysBundle: [/./u], onlyBundle: false },
+    deps: { alwaysBundle: [/./u], neverBundle: [/^vite-plus(?:\/|$)/u], onlyBundle: false },
     publint: { strict: true },
   },
   plugins: [lapse()],

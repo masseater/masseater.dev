@@ -1,9 +1,13 @@
-import { makeDetector } from "@r_masseater/h56m";
-import type { Finding as Found } from "@r_masseater/h56m";
+import { makeDetector } from "@r_masseater/h56m/detector";
 import { Array as Arr, Effect, Order, pipe } from "effect";
 
 import { SECRET_RULES } from "#/config/index.ts";
 import { WatashiFailed } from "#/errors.ts";
+
+type SecretScanner = Effect.Success<ReturnType<typeof makeDetector>>;
+
+/** @hime5 watashi.detector.found-secret */
+type Found = Effect.Success<ReturnType<SecretScanner["scanText"]>>[number];
 
 /**
  * @hime5 watashi.detector.finding
@@ -42,9 +46,9 @@ const unavailable = (failure: { readonly message: string }): WatashiFailed =>
  * @hime5 watashi.detector.secret-detector
  * @internal
  */
-export const secretDetector: Effect.Effect<Detector, WatashiFailed> = makeDetector(
-  SECRET_RULES,
-).pipe(
+export const secretDetector: Effect.Effect<Detector, WatashiFailed> = makeDetector({
+  rules: SECRET_RULES,
+}).pipe(
   Effect.mapBoth({
     onFailure: unavailable,
     onSuccess:

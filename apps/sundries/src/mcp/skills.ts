@@ -1,6 +1,8 @@
 import { skillCatalog, withSkills } from "@masseater.dev/mcp-tool-call";
 import type { McpServer, McpServerFactory } from "@modelcontextprotocol/server";
 
+import { SERVER_NAME } from "#/config/index.ts";
+
 /** @hime5 sundries.skills.sundries-body */
 const SUNDRIES_BODY = `# Using the sundries tools
 
@@ -30,5 +32,8 @@ const sundriesSkills = skillCatalog([
   },
 ]);
 
-export const sundriesFactory = (build: () => McpServer): McpServerFactory =>
-  withSkills(sundriesSkills)(build);
+/** @hime5 sundries.skills.server-info */
+const SERVER_INFO = { name: SERVER_NAME, version: "0.0.0" };
+
+export const sundriesFactory = (register: (server: McpServer) => McpServer): McpServerFactory =>
+  withSkills(SERVER_INFO, sundriesSkills)(register);

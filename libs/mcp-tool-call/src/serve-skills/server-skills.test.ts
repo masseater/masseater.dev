@@ -1,8 +1,10 @@
 import { expect, it } from "@effect/vitest";
-import { McpServer } from "@modelcontextprotocol/server";
-import { Array as Arr, Effect, pipe } from "effect";
+import { createMcpHandler } from "@modelcontextprotocol/server";
+import { Array as Arr, Effect, Schema, identity, pipe } from "effect";
 
-import { skillCatalog } from "./server-skills.ts";
+import { skillCatalog, withSkills } from "./server-skills.ts";
+
+const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 /** @hime5 mcp-tool-call.server-skills.test.catalog */
 const catalog = skillCatalog([
@@ -26,14 +28,25 @@ it.effect("カタログは SKILL.md の name を保つ", () =>
   }),
 );
 
-it.effect("カタログはサーバーに取り付けられる", () =>
-  Effect.gen(function* attached() {
-    const loaded = yield* Effect.promise(() => catalog);
-    const server = new McpServer({ name: "sample", version: "0.0.0" });
+it.effect("サーバーはカタログのスキルを配る", () =>
+  Effect.gen(function* served() {
+    const body = yield* encodeJson({ jsonrpc: "2.0", id: 1, method: "skills/list" });
+    const response = yield* Effect.promise(() =>
+      createMcpHandler(withSkills({ name: "sample", version: "0.0.0" }, catalog)(identity)).fetch(
+        new Request("https://sample.example/mcp", {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+            accept: "application/json, text/event-stream",
+          },
+          body,
+        }),
+      ),
+    );
 
-    expect(() => {
-      loaded.attach(server);
-    }).not.toThrow();
+    const text = yield* Effect.promise(() => response.text());
+
+    expect(text).toContain("skill://sample-server/SKILL.md");
   }),
 );
 

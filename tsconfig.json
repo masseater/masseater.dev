@@ -28,12 +28,6 @@
       {
         "name": "@effect/language-service",
         "diagnostics": false,
-        "allowedDuplicatedPackages": [
-          "@r_masseater/node-repo",
-          "@r_masseater/h56m",
-          "@r_masseater/glossary",
-          "@r_masseater/quinvaro"
-        ],
         "allowedExperimentalApis": [
           "@r_masseater/agent-effect-plugins",
           "@r_masseater/cloudflare-site",

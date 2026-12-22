@@ -14,7 +14,7 @@ import {
   scheduleRuns,
 } from "#/claude-request/index.ts";
 
-import { registerTools } from "./tools.ts";
+import { holonServer } from "./tools.ts";
 
 /** @hime5 holon-mcp.mcp.schedule-queue.test.migrations */
 const MIGRATIONS = new URL("../../migrations/", import.meta.url).href;
@@ -110,7 +110,7 @@ const call =
       });
       const found = yield* bindings;
       const response = yield* Effect.promise(() =>
-        createMcpHandler(() => registerTools(found)).fetch(mcpRequest(body), {
+        createMcpHandler(holonServer(found)).fetch(mcpRequest(body), {
           authInfo: authInfoOf({ azp: client }),
         }),
       );

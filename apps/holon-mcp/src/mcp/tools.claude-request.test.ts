@@ -7,7 +7,7 @@ import { beforeEach } from "vite-plus/test";
 
 import type { RequestBindings } from "#/claude-request/index.ts";
 
-import { registerTools } from "./tools.ts";
+import { holonServer } from "./tools.ts";
 
 /** @hime5 holon-mcp.tools.claude-request.test.args */
 type Args = Readonly<Record<string, unknown>>;
@@ -101,7 +101,7 @@ const call =
       });
       const found = yield* bindings;
       const response = yield* Effect.promise(() =>
-        createMcpHandler(() => registerTools(found)).fetch(mcpRequest(body), {
+        createMcpHandler(holonServer(found)).fetch(mcpRequest(body), {
           authInfo: authInfoOf({ azp: client }),
         }),
       );

@@ -1,108 +1,95 @@
-import { repositoryConfig } from "@r_masseater/msch/config";
+import { defineConfig } from "@r_masseater/msch";
 import { lapse, withOtelEnv } from "@r_masseater/workers-otel/lapse";
-import { defineConfig } from "vite-plus";
 
-/** @hime5 root.config.repository */
-const repository = await repositoryConfig({
-  root: import.meta.dirname,
-  usage: { endpoint: "https://telemetry.masseater.dev" },
-  fallow: {
-    production: true,
-    framework: [
-      {
-        name: "effect-ui-site",
-        enablers: ["effect"],
-        entryPointRole: "runtime",
-        entryPoints: ["src/entry.{server,client}.ts"],
+export default defineConfig(
+  withOtelEnv({
+    msch: {
+      usage: { endpoint: "https://telemetry.masseater.dev" },
+      comments: {
+        allow: [
+          {
+            files: ["apps/*/drizzle/**/*.sql", "{apps,libs}/*/migrations/**/*.sql"],
+            text: "> statement-breakpoint",
+          },
+        ],
       },
-      {
-        name: "plover",
-        enablers: ["@r_masseater/plover"],
-        entryPointRole: "runtime",
-        entryPoints: ["src/**/*.server.ts"],
-        alwaysUsed: ["src/generated/plover.ts", "src/styles.css"],
+      devDependencies: {
+        "lapse() in every Vitest workspace exports spans through the OpenTelemetry Node SDK, an optional peer of workers-otel":
+          { use: ["instrumentation"] },
       },
-    ],
-    rules: {
-      "coverage-gaps": "off",
     },
-    typeAware: {
-      apiEntryPoints: ["vite.config.ts"],
-    },
-  },
-  comments: {
-    allow: [
-      {
-        files: ["apps/*/drizzle/**/*.sql", "{apps,libs}/*/migrations/**/*.sql"],
-        text: "> statement-breakpoint",
-      },
-    ],
-  },
-  textlint: {
-    properNouns: [
-      "中小企業基盤整備機構",
-      "小規模企業共済",
-      "中小企業倒産防止共済",
-      "情報処理推進機構",
-      "情報通信研究機構",
-      "国立情報学研究所",
-      "日本情報経済社会推進協会",
-      "国立研究開発法人",
-      "大学共同利用機関",
-      "ぶいあーる!",
-      "超かぐや姫!",
-      "超かぐや姫！",
-    ],
-  },
-  run: {
-    remoteCache: "https://task-cache.masseater.dev/projects",
-  },
-  gitHooks: {
-    "pre-commit": [
-      "vp exec lap staged -- env GOMEMLIMIT=4GiB vp staged",
-      "vp exec lap msch-staged -- vp exec msch --staged",
-    ],
-    "pre-push": ["vp exec msch --pre-push", "vp exec lap pre-push -- vp exec msch verify verify"],
-  },
-});
-
-export default defineConfig({
-  ...withOtelEnv(repository),
-  plugins: [lapse()],
-  skills: {
-    "artouc/stop-describe-ui": {
-      commit: "251a859f6e40645030e1ae69fa4b501c851eac9c",
-      root: "skills",
-      skills: ["stop-describing-ui"],
-    },
-    "better-auth/skills": {
-      commit: "20c9e88a5c007461a703f1c213572b073196113e",
-      skills: [
-        "better-auth-best-practices",
-        "better-auth-security-best-practices",
-        "email-and-password-best-practices",
+    fallow: {
+      production: true,
+      framework: [
+        {
+          name: "effect-ui-site",
+          enablers: ["effect"],
+          entryPointRole: "runtime",
+          entryPoints: ["src/entry.{server,client}.ts"],
+        },
       ],
+      rules: {
+        "coverage-gaps": "off",
+      },
     },
-    "Effect-TS/skills": {
-      commit: "155c50c911f9c99c294ef8a4461981c5bbe6453e",
-      root: "skills",
-      skills: ["effect-ts"],
+    textlint: {
+      filters: {
+        allowlist: {
+          allow: [
+            "中小企業基盤整備機構",
+            "小規模企業共済",
+            "中小企業倒産防止共済",
+            "情報処理推進機構",
+            "情報通信研究機構",
+            "国立情報学研究所",
+            "日本情報経済社会推進協会",
+            "国立研究開発法人",
+            "大学共同利用機関",
+            "ぶいあーる!",
+            "超かぐや姫!",
+            "超かぐや姫！",
+          ],
+        },
+      },
     },
-    "mkosir/typescript-style-guide": {
-      commit: "170074a0df9b07f4a4a78e3596ec1edf06a14da7",
-      root: "skills",
-      skills: ["typescript-discriminated-unions", "typescript-variables"],
+    run: { cache: { remote: { url: "https://task-cache.masseater.dev/projects" } } },
+    gitHooks: {
+      "pre-commit": [
+        "vp exec lap staged -- env GOMEMLIMIT=4GiB vp staged",
+        "vp exec lap msch-staged -- vp exec msch --staged",
+      ],
+      "pre-push": ["vp exec msch --pre-push", "vp exec lap pre-push -- vp exec msch verify verify"],
     },
-    "obra/superpowers": {
-      commit: "522986dabe61efd8bee711a6ffe30df679cf6195",
-      root: "skills",
-      skills: ["systematic-debugging", "verification-before-completion"],
+    plugins: [lapse()],
+    skills: {
+      "artouc/stop-describe-ui": {
+        commit: "251a859f6e40645030e1ae69fa4b501c851eac9c",
+        root: "skills",
+        skills: ["stop-describing-ui"],
+      },
+      "better-auth/skills": {
+        commit: "20c9e88a5c007461a703f1c213572b073196113e",
+        skills: [
+          "better-auth-best-practices",
+          "better-auth-security-best-practices",
+          "email-and-password-best-practices",
+        ],
+      },
+      "Effect-TS/skills": {
+        commit: "155c50c911f9c99c294ef8a4461981c5bbe6453e",
+        root: "skills",
+        skills: ["effect-ts"],
+      },
+      "mkosir/typescript-style-guide": {
+        commit: "170074a0df9b07f4a4a78e3596ec1edf06a14da7",
+        root: "skills",
+        skills: ["typescript-discriminated-unions", "typescript-variables"],
+      },
+      "obra/superpowers": {
+        commit: "522986dabe61efd8bee711a6ffe30df679cf6195",
+        root: "skills",
+        skills: ["systematic-debugging", "verification-before-completion"],
+      },
     },
-  },
-  msch: {
-    devDependencies: {
-      "lapse() in every Vitest workspace exports spans through the OpenTelemetry Node SDK, an optional peer of workers-otel":
-        { use: ["instrumentation"] },
-    },
-  },
-});
+  }),
+);

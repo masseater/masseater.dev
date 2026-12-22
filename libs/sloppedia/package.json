@@ -60,7 +60,7 @@
   },
   "peerDependencies": {
     "@distilled.cloud/cloudflare": ">=1.0.0-rc.23 <1.0.0-rc.24",
-    "@r_masseater/plover": "0.5.1",
+    "@r_masseater/plover": "0.5.3",
     "effect": "^4.2.1"
   },
   "engines": {

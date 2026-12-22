@@ -1,6 +1,8 @@
 import { skillCatalog, withSkills } from "@masseater.dev/mcp-tool-call";
 import type { McpServer, McpServerFactory } from "@modelcontextprotocol/server";
 
+import { SITE_NAME, SITE_ORIGIN } from "#/config/index.ts";
+
 /** @hime5 watashi-mcp.watashi-server.server.body */
 const BODY = `# Using the watashi tools
 
@@ -44,6 +46,9 @@ const watashiSkills = skillCatalog([
   },
 ]);
 
+/** @hime5 watashi-mcp.watashi-server.server.server-info */
+const SERVER_INFO = { name: SITE_NAME, version: "0.0.0", websiteUrl: SITE_ORIGIN };
+
 /** @internal */
-export const watashiServer = (build: () => McpServer): McpServerFactory =>
-  withSkills(watashiSkills)(build);
+export const watashiServer = (register: (server: McpServer) => McpServer): McpServerFactory =>
+  withSkills(SERVER_INFO, watashiSkills)(register);
