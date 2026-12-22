@@ -8,6 +8,6 @@ import { registerTools } from "./tools.ts";
 export const serveMcp = accessMcpRoute<AppEnv>((env) => ({
   teamDomain: env.ACCESS_TEAM_DOMAIN,
   audience: env.ACCESS_AUDIENCE,
-  register: sundriesFactory(() => registerTools(env)),
+  register: sundriesFactory(registerTools(env)),
   dataset: env.TOOL_CALLS,
 }));

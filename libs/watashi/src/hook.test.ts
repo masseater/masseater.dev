@@ -339,7 +339,7 @@ const masksSecrets = Effect.gen(function* masks() {
   yield* append(test, line);
   yield* stop(test, {});
 
-  expect(test.server.text(keyOf())).toContain("[REDACTED:github-pat]");
+  expect(test.server.text(keyOf())).toContain("[REDACTED:betterleaks/github-pat]");
   expect(test.server.text(keyOf())).not.toContain(secret);
 
   const query = test.server.firstQuery(keyOf());

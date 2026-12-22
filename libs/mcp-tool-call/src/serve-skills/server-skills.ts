@@ -1,4 +1,5 @@
-import type { McpServer, McpServerFactory } from "@modelcontextprotocol/server";
+import { McpServer } from "@modelcontextprotocol/server";
+import type { McpServerFactory } from "@modelcontextprotocol/server";
 import { SkillsExtension, memorySkillFiles } from "@modelcontextprotocol/server/ext/skills";
 import type { SkillCatalog } from "@modelcontextprotocol/server/ext/skills";
 import { run } from "@r_masseater/workers-otel/workers-tracing/effect";
@@ -35,15 +36,11 @@ export const skillCatalog = (skills: readonly ServerSkill[]): Promise<SkillCatal
   );
 
 export const withSkills =
-  (catalog: Promise<SkillCatalog>) =>
-  (build: () => McpServer): McpServerFactory =>
+  (info: ConstructorParameters<typeof McpServer>[0], catalog: Promise<SkillCatalog>) =>
+  (register: (server: McpServer) => McpServer): McpServerFactory =>
   () =>
     pipe(
       Effect.promise(() => catalog),
-      Effect.map((loaded) => {
-        const server = build();
-        loaded.attach(server);
-        return server;
-      }),
+      Effect.map((loaded) => register(new McpServer(info, { extensions: [loaded] }))),
       run,
     );

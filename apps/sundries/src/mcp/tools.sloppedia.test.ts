@@ -19,7 +19,7 @@ import { afterAll, beforeAll, beforeEach } from "vite-plus/test";
 import type { ContentBroker } from "#/api/index.ts";
 import { registerSloppediaTools } from "#/edit-sloppedia/index.ts";
 
-import { serverOf } from "./tools.ts";
+import { sundriesFactory } from "./skills.ts";
 
 /** @hime5 sundries.tools.sloppedia.test.broker */
 const broker: ContentBroker = {
@@ -69,7 +69,7 @@ const callTool = ({
       params: { name, arguments: input },
     });
     const response = yield* Effect.promise(() =>
-      createMcpHandler(() => register(serverOf())).fetch(
+      createMcpHandler(sundriesFactory(register)).fetch(
         new Request("https://sundries.masseater.dev/mcp", {
           method: "POST",
           headers: {

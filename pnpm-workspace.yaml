@@ -24,22 +24,26 @@ catalog:
   "@pnpm/logger": 1100.0.0
   "@opentelemetry/exporter-trace-otlp-http": 0.303.0
   "@opentelemetry/sdk-node": 0.303.0
-  "@modelcontextprotocol/client": 2.5.0
-  "@modelcontextprotocol/server": 2.5.0
-  "@r_masseater/agent-effect-plugins": 0.21.0
-  "@r_masseater/h56m": 0.18.0
-  "@r_masseater/cloudflare-site": 0.3.1
+  "@modelcontextprotocol/client": 2.6.0
+  "@modelcontextprotocol/server": 2.6.0
+  "@r_masseater/agent-effect-plugins": 0.22.0
+  "@r_masseater/h56m": 0.24.0
+  "@r_masseater/h56m-darwin-arm64": 0.24.0
+  "@r_masseater/h56m-linux-x64-gnu": 0.24.0
+  "@r_masseater/h56m-rules": 0.4.0
+  "@r_masseater/h56m-win32-x64-msvc": 0.24.0
+  "@r_masseater/cloudflare-site": 0.3.3
   "@r_masseater/d1-test": 0.2.1
-  "@r_masseater/entry-markdown": 0.2.1
-  "@r_masseater/like-pattern": 0.2.0
+  "@r_masseater/entry-markdown": 0.2.6
+  "@r_masseater/like-pattern": 0.2.2
   "@r_masseater/morvexa": 0.1.0
   "@r_masseater/node-repo": 0.20.0
-  "@r_masseater/og-card": 0.3.1
-  "@r_masseater/plover": 0.5.1
+  "@r_masseater/og-card": 0.3.2
+  "@r_masseater/plover": 0.5.3
   "@r_masseater/quinvaro": 0.5.0
-  "@r_masseater/sloppedia": 0.3.1
+  "@r_masseater/sloppedia": 0.3.6
   "@r_masseater/workers-otel": 0.20.0
-  "@r_masseater/msch": 0.198.3
+  "@r_masseater/msch": 0.199.1
   srvx: 1.0.10
   publint: 0.3.25
   "@cloudflare/workers-types": 5.20261216.1
@@ -52,7 +56,6 @@ catalog:
   "@mdx-js/mdx": 3.1.1
   "@mdx-js/rollup": 3.1.1
   "@shikijs/rehype": 4.6.1
-  "@types/mdx": 2.0.14
   "@types/hast": 3.0.5
   mdast-util-mdx-jsx: 3.2.2
   remark-frontmatter: 5.0.0
@@ -91,7 +94,6 @@ catalog:
   claude-code-jsonl-parser: 0.1.4
   oxlint-tsgolint: 7.1.2000
   react: 19.3.1
-  "@types/react": 19.3.4
   happy-dom: 21.0.4
   oauth4webapi: 3.8.9
   agents: 0.37.1
@@ -111,8 +113,8 @@ catalogs:
     "@alchemy.run/cloudflare-runtime": 2.0.0-beta.88
     "@alchemy.run/github": 2.0.0-beta.88
     alchemy: 2.0.0-beta.88
-    drizzle-kit: 1.0.0-rc.5-ab785fc
-    drizzle-orm: 1.0.0-rc.5-ab785fc
+    drizzle-kit: 1.0.0-rc.6
+    drizzle-orm: 1.0.0-rc.6
     effect: 4.2.1
     fallow: 3.59.1
     fallow-type-aware: 3.59.1
@@ -148,6 +150,8 @@ permissions:
     skills: true
   "@r_masseater/h56m":
     skills: true
+  "@r_masseater/h56m-rules":
+    skills: true
   "@r_masseater/msch":
     skills: true
   "@r_masseater/morvexa":
@@ -164,8 +168,6 @@ permissions:
     skills: true
   "@r_masseater/textlint-rule-preset-ja":
     skills: true
-  "@r_masseater/vite-plus-adopt":
-    skills: true
   "@r_masseater/watashi":
     skills: true
   "@r_masseater/wism":
@@ -181,7 +183,6 @@ permissions:
   modern-web-guidance:
     skills: true
 allowBuilds:
-  "@r_masseater/vite-plus-adopt": true
   "@google/genai": false
   esbuild: true
   workerd: true

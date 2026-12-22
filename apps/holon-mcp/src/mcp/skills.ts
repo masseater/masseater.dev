@@ -1,6 +1,8 @@
 import { skillCatalog, withSkills } from "@masseater.dev/mcp-tool-call";
 import type { McpServer, McpServerFactory } from "@modelcontextprotocol/server";
 
+import { SERVER_NAME } from "#/config/index.ts";
+
 /** @hime5 holon-mcp.skills.holon-body */
 const HOLON_BODY = `# Using the holon tools
 
@@ -26,5 +28,8 @@ const holonSkills = skillCatalog([
   },
 ]);
 
-export const holonFactory = (build: () => McpServer): McpServerFactory =>
-  withSkills(holonSkills)(build);
+/** @hime5 holon-mcp.skills.server-info */
+const SERVER_INFO = { name: SERVER_NAME, version: "0.0.0" };
+
+export const holonFactory = (register: (server: McpServer) => McpServer): McpServerFactory =>
+  withSkills(SERVER_INFO, holonSkills)(register);

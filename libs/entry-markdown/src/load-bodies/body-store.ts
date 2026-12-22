@@ -1,9 +1,8 @@
 import { Array as Arr, Effect, Option, Record as Rec, pipe } from "effect";
-import type { MDXModule } from "mdx/types";
 
-export type BodyLoaders<Module = MDXModule> = Readonly<Record<string, () => Promise<Module>>>;
+export type BodyLoaders<Module> = Readonly<Record<string, () => Promise<Module>>>;
 
-export type BodyStore<Module = MDXModule> = Readonly<{
+export type BodyStore<Module> = Readonly<{
   find: (path: string) => Option.Option<() => Promise<Module>>;
   findLoaded: (path: string) => Option.Option<Module>;
   preload: (path: string) => Effect.Effect<void>;
@@ -19,9 +18,7 @@ const once = <Value>(make: () => Value): (() => Value) => {
     });
 };
 
-export const bodyStore = <Module = MDXModule>(
-  loaders: () => BodyLoaders<Module>,
-): BodyStore<Module> => {
+export const bodyStore = <Module>(loaders: () => BodyLoaders<Module>): BodyStore<Module> => {
   const entries = (): readonly (readonly [string, () => Promise<Module>])[] =>
     pipe(
       Rec.toEntries(loaders()),

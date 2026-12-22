@@ -48,7 +48,7 @@ const listed = (
 it.effect("the sundries server answers requests with its skills attached", () =>
   Effect.gen(function* sundries() {
     const bindings = yield* unbound;
-    const { status } = yield* listed(sundriesFactory(() => registerTools(bindings)));
+    const { status } = yield* listed(sundriesFactory(registerTools(bindings)));
 
     expect(status).toBe(OK);
   }),
@@ -57,7 +57,7 @@ it.effect("the sundries server answers requests with its skills attached", () =>
 it.effect("the server serves the credential tools that threads call", () =>
   Effect.gen(function* routineTools() {
     const bindings = yield* unbound;
-    const { text } = yield* listed(sundriesFactory(() => registerTools(bindings)));
+    const { text } = yield* listed(sundriesFactory(registerTools(bindings)));
     const missing = Arr.filter(
       ["get_access_token", "mint_github_token", "join_tailnet"],
       (name) => !Str.includes(`"${name}"`)(text),

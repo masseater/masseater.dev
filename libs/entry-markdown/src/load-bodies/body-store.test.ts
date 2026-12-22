@@ -1,6 +1,4 @@
 import { Effect, Option } from "effect";
-import type { MDXModule } from "mdx/types";
-import { createElement } from "react";
 import { expect, test } from "vite-plus/test";
 
 import { bodyStore } from "./body-store.ts";
@@ -9,9 +7,10 @@ import type { BodyLoaders } from "./body-store.ts";
 /** @hime5 entry-markdown.body-store.test.path */
 const PATH = "/content/blogs/a.md";
 
-const body = (): Promise<MDXModule> => Promise.resolve({ default: () => createElement("div") });
+/** @hime5 entry-markdown.body-store.test.body */
+const BODY = "本文";
 
-const loaders = (): BodyLoaders => ({ [PATH]: body });
+const loaders = (): BodyLoaders<string> => ({ [PATH]: () => Promise.resolve(BODY) });
 
 test("ローダーの一覧は、本文を探すまで読まない", () => {
   const reads: string[] = [];
@@ -30,10 +29,13 @@ test("ローダーの一覧は、本文を探すまで読まない", () => {
 
 test("読み込んだ本文を findLoaded が返す", () => {
   const store = bodyStore(loaders);
-  const before = Option.isSome(store.findLoaded(PATH));
+  const before = store.findLoaded(PATH);
   const states = Effect.gen(function* states() {
     yield* store.preload(PATH);
-    return [before, Option.isSome(store.findLoaded(PATH))];
+    return [before, store.findLoaded(PATH)];
   });
-  return expect(Effect.runPromise(states)).resolves.toStrictEqual([false, true]);
+  return expect(Effect.runPromise(states)).resolves.toStrictEqual([
+    Option.none(),
+    Option.some(BODY),
+  ]);
 });
