@@ -108,83 +108,14 @@ test("本番のスタックを当てる環境は access の権限グループだ
 /** @hime5 repositories.credential-grants.test.ecosystems-id */
 const ECOSYSTEMS_ID = "1473813525";
 
-/** @hime5 repositories.credential-grants.test.workers-ai-read-id */
-const WORKERS_AI_READ_ID = pipe(
-  PERMISSION_GROUPS,
-  Arr.findFirst(
-    (group) =>
-      group.name === "Workers AI Read" && Arr.contains(group.scopes, "com.cloudflare.api.account"),
-  ),
-  Option.map(({ id }) => id),
-  Option.getOrThrow,
-);
-
-test("ecosystems は Workers AI Read のみを持つ decision プロファイルを受け取り、zone 権限と書き込み権限を持たない", () => {
-  const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
-
-  expect(Rec.get(grants.repositories, ECOSYSTEMS_ID)).toStrictEqual(Option.some("decision"));
-  expect(Rec.get(grants.profiles, "decision")).toStrictEqual(
-    Option.some([
-      {
-        effect: "allow",
-        permissionGroups: [{ id: WORKERS_AI_READ_ID }],
-        resources: { [ACCOUNT_RESOURCE]: "*" },
-      },
-    ]),
-  );
-});
-
 /** @hime5 repositories.credential-grants.test.agent-plugins-id */
 const AGENT_PLUGINS_ID = "1416128320";
-
-test("agent-plugins は verify 用の metadata:read だけを自リポジトリ限定で受け取り、Cloudflare や共有キーを持たない", () => {
-  const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
-
-  expect(Rec.get(grants.github, AGENT_PLUGINS_ID)).toStrictEqual(
-    Option.some({ permissions: { metadata: "read" }, repositories: ["agent-plugins"] }),
-  );
-  expect(Rec.has(grants.repositories, AGENT_PLUGINS_ID)).toBe(false);
-  expect(Rec.has(grants.shared, AGENT_PLUGINS_ID)).toBe(false);
-  expect(Arr.contains(grants.npm, AGENT_PLUGINS_ID)).toBe(false);
-  expect(Arr.contains(grants.atproto, AGENT_PLUGINS_ID)).toBe(false);
-  expect(pipe(Rec.values(grants.secrets), Arr.flatten, Arr.contains(AGENT_PLUGINS_ID))).toBe(false);
-});
 
 /** @hime5 repositories.credential-grants.test.oxlint-plugin-decision-id */
 const OXLINT_PLUGIN_DECISION_ID = "1503940227";
 
 /** @hime5 repositories.credential-grants.test.oxlint-typed-rules-id */
 const OXLINT_TYPED_RULES_ID = "1503930287";
-
-test("oxlint-plugin-decision はライブ試験用の decision プロファイルだけを受け取り、GitHub や共有キーを持たない", () => {
-  const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
-
-  expect(Rec.get(grants.repositories, OXLINT_PLUGIN_DECISION_ID)).toStrictEqual(
-    Option.some("decision"),
-  );
-  expect(Rec.has(grants.github, OXLINT_PLUGIN_DECISION_ID)).toBe(false);
-  expect(Rec.has(grants.shared, OXLINT_PLUGIN_DECISION_ID)).toBe(false);
-  expect(Arr.contains(grants.npm, OXLINT_PLUGIN_DECISION_ID)).toBe(false);
-  expect(Arr.contains(grants.atproto, OXLINT_PLUGIN_DECISION_ID)).toBe(false);
-  expect(
-    pipe(Rec.values(grants.secrets), Arr.flatten, Arr.contains(OXLINT_PLUGIN_DECISION_ID)),
-  ).toBe(false);
-});
-
-test("oxlint-typed-rules は verify 用の metadata:read だけを自リポジトリ限定で受け取り、Cloudflare や共有キーを持たない", () => {
-  const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
-
-  expect(Rec.get(grants.github, OXLINT_TYPED_RULES_ID)).toStrictEqual(
-    Option.some({ permissions: { metadata: "read" }, repositories: ["oxlint-typed-rules"] }),
-  );
-  expect(Rec.has(grants.repositories, OXLINT_TYPED_RULES_ID)).toBe(false);
-  expect(Rec.has(grants.shared, OXLINT_TYPED_RULES_ID)).toBe(false);
-  expect(Arr.contains(grants.npm, OXLINT_TYPED_RULES_ID)).toBe(false);
-  expect(Arr.contains(grants.atproto, OXLINT_TYPED_RULES_ID)).toBe(false);
-  expect(pipe(Rec.values(grants.secrets), Arr.flatten, Arr.contains(OXLINT_TYPED_RULES_ID))).toBe(
-    false,
-  );
-});
 
 /** @hime5 repositories.credential-grants.test.sts2-id */
 const STS2_ID = "1504132690";
@@ -226,6 +157,10 @@ const RPP_KIT_ID = "1505448033";
 const FALLOW_WIND_ID = "1506468418";
 
 test.each([
+  [AGENT_PLUGINS_ID, "agent-plugins"],
+  [ECOSYSTEMS_ID, "ecosystems"],
+  [OXLINT_PLUGIN_DECISION_ID, "oxlint-plugin-decision"],
+  [OXLINT_TYPED_RULES_ID, "oxlint-typed-rules"],
   [STS2_ID, "sts2"],
   [POD_RATTLE_ID, "pod-rattle"],
 ])(
@@ -240,6 +175,7 @@ test.each([
     expect(Rec.has(grants.shared, id)).toBe(false);
     expect(Arr.contains(grants.npm, id)).toBe(false);
     expect(Arr.contains(grants.atproto, id)).toBe(false);
+    expect(pipe(Rec.values(grants.secrets), Arr.flatten, Arr.contains(id))).toBe(false);
   },
 );
 
@@ -409,11 +345,10 @@ test("every hub secret is granted only to repositories that also hold a credenti
   ).toBe(true);
 });
 
-test("shared は許可済みの自動更新・判定ワークフローだけに絞られている", () => {
+test("shared は一覧を自動で更新するワークフローだけに絞られている", () => {
   const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
 
   expect(grants.shared).toStrictEqual({
     [String(AWESOME_EFFECT_TS_LIBRARIES_ID)]: ["refresh.yml"],
-    [ECOSYSTEMS_ID]: ["daily.yml"],
   });
 });

@@ -46,12 +46,6 @@ const EXPOSURE: Grant = {
   zone: ["Zone Read", "DNS Read", "Workers Routes Read"],
 };
 
-/** @hime5 repositories.credential-grants.decision */
-const DECISION: Grant = {
-  account: ["Workers AI Read"],
-  zone: [],
-};
-
 /** @hime5 repositories.credential-grants.profiles */
 const PROFILES = {
   deploy: DEPLOY,
@@ -73,7 +67,6 @@ const PROFILES = {
   }),
   gateway: extend({ account: ["AI Gateway Write"] }),
   exposure: EXPOSURE,
-  decision: DECISION,
 } as const satisfies Readonly<Record<string, Grant>>;
 
 /** @hime5 repositories.credential-grants.repository-ids */
@@ -148,9 +141,7 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [grantKeyOf("masseater.dev", "mcp-portal")]: "access",
   [grantKeyOf("masseater.dev", "production")]: "access",
   [grantKeyOf("masseater.dev", "task")]: "gateway",
-  [grantKeyOf("ecosystems")]: "decision",
   [grantKeyOf("mirucord")]: "deploy",
-  [grantKeyOf("oxlint-plugin-decision")]: "decision",
 };
 
 /** @hime5 github-permission-level */
@@ -222,6 +213,7 @@ export const [, MASSEATER_DEV_GITHUB_GRANT] = releaseGrant("masseater.dev");
 const VERIFY_ONLY_REPOSITORIES: readonly GrantedRepository[] = [
   "agent-plugins",
   "decision-bench",
+  "ecosystems",
   "fallow-wind",
   "fu4",
   "fumx",
@@ -232,6 +224,7 @@ const VERIFY_ONLY_REPOSITORIES: readonly GrantedRepository[] = [
   "mosaic",
   "msch",
   "ocr-decide",
+  "oxlint-plugin-decision",
   "oxlint-typed-rules",
   "plover",
   "pod-rattle",
@@ -328,7 +321,6 @@ export const HUB_SECRETS: Readonly<Record<HubSecretName, HubSecretName>> = pipe(
 /** @hime5 repositories.credential-grants.shared-grants */
 const SHARED_GRANTS: Readonly<Record<string, readonly string[]>> = {
   [grantKeyOf("awesome-effect-ts-libraries")]: ["refresh.yml"],
-  [grantKeyOf("ecosystems")]: ["daily.yml"],
 };
 
 /** @hime5 repositories.credential-grants.account-scope */
