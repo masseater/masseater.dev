@@ -1,5 +1,4 @@
 import { MemoView } from "@masseater.dev/watashi-protocol";
-import type { MemoViewValue } from "@masseater.dev/watashi-protocol";
 import { Array as Arr, Effect, Option, Schema } from "effect";
 
 import { InvalidRecord, MemoryNotFound, MemoryRestricted } from "#/api/index.ts";
@@ -21,6 +20,8 @@ import {
 } from "#/memory/index.server.ts";
 import type { MemoryResult, MemorySnapshotValue, Reach, Writer } from "#/memory/index.server.ts";
 import type { MemoryWriteValue } from "#/memory/index.ts";
+
+type MemoViewValue = typeof MemoView.Type;
 
 const decodeSnapshot = Schema.decodeUnknownEffect(Schema.fromJsonString(MemorySnapshot));
 

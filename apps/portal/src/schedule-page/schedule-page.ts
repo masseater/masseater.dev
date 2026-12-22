@@ -1,4 +1,4 @@
-import type { ScheduleDetail, ScheduleRun } from "@masseater.dev/portal-protocol";
+import type { ScheduleDetailSchema } from "@masseater.dev/portal-protocol";
 import { shown, verbatim } from "@r_masseater/plover";
 import {
   Cluster,
@@ -11,7 +11,6 @@ import {
   Stack,
   Text,
 } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import type { View } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -30,6 +29,9 @@ import {
   timesLabelOf,
 } from "#/schedule/index.ts";
 import { Card, CardHeader, Row, RowList } from "#/ui/index.ts";
+
+type ScheduleDetail = typeof ScheduleDetailSchema.Type;
+type ScheduleRun = (typeof ScheduleDetailSchema.Type)["runs"][number];
 
 const stampOf = (label: string, at: number | null): Option.Option<string> =>
   pipe(
@@ -56,7 +58,9 @@ const slotOf = (run: ScheduleRun): number =>
 const ManualNote = <Msg>({
   html,
   run,
-}: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): HtmlElement<Msg, "span"> | null =>
+}: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): ReturnType<
+  Html.H<Msg>["span"]["attr"]
+> | null =>
   pipe(
     Option.liftPredicate(html, () => run.slot === null),
     Option.map((found) =>
@@ -68,7 +72,9 @@ const ManualNote = <Msg>({
 const ReplyDetails = <Msg>({
   html,
   run,
-}: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): HtmlElement<Msg, "details"> | null =>
+}: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): ReturnType<
+  Html.H<Msg>["details"]["attr"]
+> | null =>
   pipe(
     Option.fromNullOr(run.reply),
     Option.map((reply) =>
@@ -83,7 +89,7 @@ const ReplyDetails = <Msg>({
 const RunRow = <Msg>({
   html,
   run,
-}: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): HtmlElement<Msg, "li"> => {
+}: Readonly<{ html: Html.H<Msg>; run: ScheduleRun }>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
   const summary = Cluster(html.div, { gap: "sm", align: "baseline" }).children(
     RunState({ html, run }),
     ManualNote({ html, run }),
@@ -106,7 +112,7 @@ const Fact = <Msg>({
   html: Html.H<Msg>;
   label: string;
   children: View.Children<Msg, never>;
-}>): HtmlElement<Msg, "div"> =>
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> =>
   Split(html.div.key(label), { width: "xs", gap: "md" }).children(
     Text(html.dt, { quiet: true }).children(label),
     html.dd.children(...children),
@@ -121,7 +127,9 @@ const nextRunsOf = (schedule: ScheduleDetail): string =>
 const ProjectFact = <Msg>({
   html,
   schedule,
-}: Readonly<{ html: Html.H<Msg>; schedule: ScheduleDetail }>): HtmlElement<Msg, "div"> | null =>
+}: Readonly<{ html: Html.H<Msg>; schedule: ScheduleDetail }>): ReturnType<
+  Html.H<Msg>["div"]["attr"]
+> | null =>
   pipe(
     Option.fromNullOr(schedule.project),
     Option.map((project) =>
@@ -130,13 +138,15 @@ const ProjectFact = <Msg>({
     Option.getOrNull,
   );
 
-const DefinitionLink = <Msg>(html: Html.H<Msg>): HtmlElement<Msg, "a"> =>
+const DefinitionLink = <Msg>(html: Html.H<Msg>): ReturnType<Html.H<Msg>["a"]["attr"]> =>
   Link(html, { href: DEFINITION_URL }).children(DEFINITION_PATH);
 
 const WhenCard = <Msg>({
   html,
   schedule,
-}: Readonly<{ html: Html.H<Msg>; schedule: ScheduleDetail }>): HtmlElement<Msg, "section"> => {
+}: Readonly<{ html: Html.H<Msg>; schedule: ScheduleDetail }>): ReturnType<
+  Html.H<Msg>["section"]["attr"]
+> => {
   const when = messages.text("whenLine", {
     days: dayLabelOf(schedule),
     times: timesLabelOf(schedule),
@@ -163,9 +173,8 @@ const WhenCard = <Msg>({
 const runRows = <Msg>({
   html,
   runs,
-}: Readonly<{ html: Html.H<Msg>; runs: readonly ScheduleRun[] }>): readonly HtmlElement<
-  Msg,
-  "li"
+}: Readonly<{ html: Html.H<Msg>; runs: readonly ScheduleRun[] }>): readonly ReturnType<
+  Html.H<Msg>["li"]["attr"]
 >[] =>
   pipe(
     runs,
@@ -175,7 +184,9 @@ const runRows = <Msg>({
 const RunsCard = <Msg>({
   html,
   runs,
-}: Readonly<{ html: Html.H<Msg>; runs: readonly ScheduleRun[] }>): HtmlElement<Msg, "section"> =>
+}: Readonly<{ html: Html.H<Msg>; runs: readonly ScheduleRun[] }>): ReturnType<
+  Html.H<Msg>["section"]["attr"]
+> =>
   Card(html).children(
     CardHeader({
       html,
@@ -195,7 +206,9 @@ const RunsCard = <Msg>({
 const ScheduleBody = <Msg>({
   html,
   schedule,
-}: Readonly<{ html: Html.H<Msg>; schedule: ScheduleDetail }>): HtmlElement<Msg, "div"> => {
+}: Readonly<{ html: Html.H<Msg>; schedule: ScheduleDetail }>): ReturnType<
+  Html.H<Msg>["div"]["attr"]
+> => {
   const header = Stack(html.header, { gap: "sm" }).children(
     Text(html.p, { size: "xs", quiet: true, mono: true }).children(verbatim(schedule.id)),
     Heading(html, { level: 1, size: "lg" }).children(verbatim(schedule.name)),

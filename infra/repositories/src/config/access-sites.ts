@@ -17,7 +17,7 @@ export const ACCESS_SITES = [
   OAUTH_SITE.twilog,
 ] as const;
 
+export const accessSites = (): typeof ACCESS_SITES => ACCESS_SITES;
+
 /** @hime5 repositories.access-sites.access-team-origin */
 export const ACCESS_TEAM_ORIGIN = "https://masseater.cloudflareaccess.com";
-
-export type AccessSite = (typeof ACCESS_SITES)[number];

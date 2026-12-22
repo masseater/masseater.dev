@@ -1,9 +1,7 @@
-export { ArticleSchema, articlesOf, Frontmatter } from "#/article/index.ts";
-export type { Article } from "#/article/index.ts";
+export { articleSchema, articlesOf, frontmatterSchema } from "#/article/index.ts";
 /** @stability experimental */
-export { defineSloppedia, githubSource, messages } from "#/config/index.ts";
+export { defineSloppedia, githubSource, siteMessages } from "#/config/index.ts";
 export { headingsOf } from "#/article/index.ts";
-export type { Heading } from "#/article/index.ts";
 /** @stability experimental */
 export { ArticleView } from "#/article-view/index.ts";
 /** @stability experimental */

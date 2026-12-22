@@ -1,4 +1,4 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
+import type { failedAt } from "@masseater.dev/mcp-tool-call";
 import { Array as Arr, Effect, Record as Rec, pipe } from "effect";
 
 import { encodeJson } from "#/db/index.server.ts";
@@ -6,6 +6,8 @@ import type { Embedder, VectorTexts } from "#/trait/index.server.ts";
 import { embedTexts } from "#/trait/index.server.ts";
 import { planTraits, isActive, keyText, supportsOf } from "#/trait/index.ts";
 import type { Plan, Step } from "#/trait/index.ts";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 watashi-mcp.build-traits.trait-settle.settled */
 export type Settled = Readonly<{ plan: Plan; vectors: VectorTexts }>;

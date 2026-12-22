@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
 import { Badge, Cluster } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -9,13 +8,15 @@ import { messages } from "#/config/index.ts";
 const Tag = <Msg>({
   html,
   tag,
-}: Readonly<{ html: Html.H<Msg>; tag: string }>): HtmlElement<Msg, "li"> =>
+}: Readonly<{ html: Html.H<Msg>; tag: string }>): ReturnType<Html.H<Msg>["li"]["attr"]> =>
   Badge(html.li.key(tag)).attr("title", tag).attr("translate", "no").children(verbatim(tag));
 
 const tagsOf = <Msg>({
   html,
   tags,
-}: Readonly<{ html: Html.H<Msg>; tags: readonly string[] }>): readonly HtmlElement<Msg, "li">[] =>
+}: Readonly<{ html: Html.H<Msg>; tags: readonly string[] }>): readonly ReturnType<
+  Html.H<Msg>["li"]["attr"]
+>[] =>
   pipe(
     tags,
     Arr.map((tag) => Tag({ html, tag })),
@@ -25,7 +26,9 @@ const tagsOf = <Msg>({
 export const TagList = <Msg>({
   html,
   tags,
-}: Readonly<{ html: Html.H<Msg>; tags: readonly string[] }>): HtmlElement<Msg, "ul"> | null =>
+}: Readonly<{ html: Html.H<Msg>; tags: readonly string[] }>): ReturnType<
+  Html.H<Msg>["ul"]["attr"]
+> | null =>
   pipe(
     Option.liftPredicate(tags, Arr.isReadonlyArrayNonEmpty),
     Option.map((some) =>

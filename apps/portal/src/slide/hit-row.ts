@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
-import { Link, Text, Tone } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import { Link, Text, tones } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
@@ -12,8 +11,8 @@ import { Row } from "#/ui/index.ts";
 export const HitRow = <Msg>({
   html,
   hit,
-}: Readonly<{ html: Html.H<Msg>; hit: HitValue }>): HtmlElement<Msg, "li"> => {
-  const link = Link(html, { href: pageUrl(hit), tone: Tone.primary });
+}: Readonly<{ html: Html.H<Msg>; hit: HitValue }>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
+  const link = Link(html, { href: pageUrl(hit), tone: tones().primary });
   return Row({
     html,
     lead: messages.text("pageOf", { page: hit.page, pages: hit.pages }),

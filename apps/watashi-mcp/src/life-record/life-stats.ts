@@ -107,4 +107,4 @@ export const computeStats =
     );
   };
 
-export type { Bucket, StatsData } from "./life-groups.ts";
+export type { StatsData } from "./life-groups.ts";

@@ -1,9 +1,10 @@
 import { publicCheckouts } from "@masseater.dev/public-checkouts";
-import type { Checkout } from "@masseater.dev/public-checkouts";
 import { Array as Arr, Effect, FileSystem, Path, String as Str, pipe } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import { modelsIn } from "#/model-use/index.ts";
+
+type Checkout = Effect.Success<typeof publicCheckouts>[number];
 
 /** @hime5 workers-ai-check.used-models.grep */
 const GREP = [

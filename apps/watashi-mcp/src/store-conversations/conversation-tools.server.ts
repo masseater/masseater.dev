@@ -1,4 +1,4 @@
-import { one, READ_ONLY, toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
+import { one, readOnlyHints, toolSchemaOf, registeredTool } from "@masseater.dev/mcp-tool-call";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { Option, pipe } from "effect";
 
@@ -28,7 +28,7 @@ const registerSearch = (runTool: Run): ((server: McpServer) => McpServer) =>
         "Find what the owner said to AI in past conversations, with the session and the cursor to read on from.",
       inputSchema: toolSchemaOf(ConversationSearchInput),
       outputSchema: toolSchemaOf(ConversationSearchOutput),
-      annotations: READ_ONLY,
+      annotations: readOnlyHints(),
     },
     (input) =>
       searchConversations({
@@ -46,7 +46,7 @@ const registerRead = (runTool: Run): ((server: McpServer) => McpServer) =>
       description: "Read the owner's own utterances in one conversation with AI, a page at a time.",
       inputSchema: toolSchemaOf(ConversationReadToolInput),
       outputSchema: toolSchemaOf(ConversationReadOutput),
-      annotations: READ_ONLY,
+      annotations: readOnlyHints(),
     },
     (input) => readConversation(ownerRequestOf(input)).pipe(runTool({ count: one })),
   );

@@ -1,4 +1,4 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
+import type { failedAt } from "@masseater.dev/mcp-tool-call";
 import { Effect, Option } from "effect";
 
 import type { ConversationObjects } from "#/conversation/index.server.ts";
@@ -11,6 +11,8 @@ import type { Collected, BatchSource } from "#/trait/index.ts";
 
 import { collectConversations } from "./trait-conversations.server.ts";
 import { lifeAfter, memoriesAfter } from "./trait-source-store.server.ts";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 const memorySource = (row: Memory): readonly BatchSource[] => [
   {

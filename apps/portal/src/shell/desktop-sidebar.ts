@@ -1,5 +1,4 @@
 import { SidebarPanel, SidebarRail } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Mount } from "effect/ui";
 import type { Html } from "effect/ui/html";
 
@@ -20,7 +19,9 @@ const railMessage = ({ moved, width }: RailRelease): ShellMessageValue => {
   return ShellMessage.RequestedToggleSidebar();
 };
 
-const Rail = (html: Html.H<ShellMessageValue>): HtmlElement<ShellMessageValue, "button"> =>
+const Rail = (
+  html: Html.H<ShellMessageValue>,
+): ReturnType<Html.H<ShellMessageValue>["button"]["attr"]> =>
   SidebarRail(html)
     .attrs({ "aria-label": messages.text("sidebarRail"), title: messages.text("sidebarRail") })
     .onMount(TrackRail().pipe(Mount.map((release) => railMessage(release))));
@@ -29,9 +30,8 @@ const Rail = (html: Html.H<ShellMessageValue>): HtmlElement<ShellMessageValue, "
 export const DesktopSidebar = ({
   html,
   state,
-}: Readonly<{ html: Html.H<ShellMessageValue>; state: ShellState }>): HtmlElement<
-  ShellMessageValue,
-  "aside"
+}: Readonly<{ html: Html.H<ShellMessageValue>; state: ShellState }>): ReturnType<
+  Html.H<ShellMessageValue>["aside"]["attr"]
 > =>
   SidebarPanel(html.aside)
     .onMount(ApplySidebarWidth({ width: state.width }))

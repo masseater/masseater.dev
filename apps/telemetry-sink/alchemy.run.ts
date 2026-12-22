@@ -8,7 +8,7 @@ import TelemetryWorker, { Batches } from "./src/telemetry.worker.ts";
 
 export default Stack(
   APP_NAME,
-  tracedStackProps,
+  tracedStackProps(),
   Effect.gen(function* stack() {
     yield* Batches;
     const { url } = yield* TelemetryWorker;

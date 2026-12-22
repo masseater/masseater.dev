@@ -11,7 +11,7 @@ import { TELEMETRY_HOST } from "./src/app-name.ts";
 export default defineConfig({
   run: {
     tasks: {
-      ...alchemyTasks,
+      ...alchemyTasks(),
       "deploy:production": deployCheckedBy({
         stage: "prod",
         checks: [rejectsUnauthenticated(`https://${TELEMETRY_HOST}/v1/batches`)],

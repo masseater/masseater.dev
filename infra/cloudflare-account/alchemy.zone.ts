@@ -1,5 +1,5 @@
 import { DNS, Rum, Ruleset, Zone, providers, state } from "@alchemy.run/cloudflare";
-import { SECURITY_HEADERS_CREDENTIALLESS as SECURITY_HEADERS } from "@r_masseater/workers-otel/security-headers";
+import { securityHeaders } from "@r_masseater/workers-otel/security-headers";
 import { Stack } from "alchemy";
 import type { CompiledStack, Input } from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";
@@ -21,7 +21,7 @@ const CLOUDFLARE_RESPONSES =
 
 /** @hime5 cloudflare-account.alchemy-zone.cloudflare-response-headers */
 const CLOUDFLARE_RESPONSE_HEADERS = {
-  ...SECURITY_HEADERS,
+  ...securityHeaders({ credentialless: true }),
   "Content-Security-Policy":
     "default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
 } as const;

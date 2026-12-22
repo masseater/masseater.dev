@@ -1,4 +1,4 @@
-import type { ClaudeRequest } from "@masseater.dev/exposure-protocol/claude-requests";
+import type { ClaudeRequestsRpc } from "@masseater.dev/exposure-protocol/claude-requests";
 import { Array as Arr, Duration, Effect, Option, Ref, Schema, String as Str, pipe } from "effect";
 import { TestClock } from "effect/testing";
 import type { TestContext } from "vite-plus/test";
@@ -8,6 +8,8 @@ import type { QueuedEnv } from "#/api/index.ts";
 import type { Claims } from "#/credential/index.ts";
 
 import { ReportJson, notify, remember } from "./exposure-ledger.ts";
+
+type ClaudeRequest = Parameters<ClaudeRequestsRpc["send"]>[0];
 
 /** @hime5 repositories.exposure-ledger.test.claims */
 const CLAIMS: typeof Claims.Type = {

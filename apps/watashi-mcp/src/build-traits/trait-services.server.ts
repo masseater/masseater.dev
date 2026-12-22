@@ -1,7 +1,6 @@
 import type { D1Database } from "@cloudflare/workers-types";
-import { JAPAN_GENERATION, JAPAN_OBJECT } from "@r_masseater/cloudflare-site/japan";
+import { japanGeneration, japanObject } from "@r_masseater/cloudflare-site/japan";
 import { run, runner } from "@r_masseater/workers-otel/workers-tracing/effect";
-import type { Run } from "@r_masseater/workers-otel/workers-tracing/effect";
 import { Effect, Layer, Logger } from "effect";
 
 import { ConversationObjects } from "#/conversation/index.server.ts";
@@ -9,6 +8,8 @@ import type { ObjectStore } from "#/conversation/index.server.ts";
 import { databaseOf } from "#/db/index.server.ts";
 import type { Database } from "#/db/index.server.ts";
 import { Embedder, workersEmbedder } from "#/trait/index.server.ts";
+
+type Run<Services> = ReturnType<typeof runner<Services, never>>;
 
 /** @hime5 watashi-mcp.build-traits.trait-services.trait-bindings */
 export type TraitBindings = Readonly<{ DB: D1Database; AI: Ai; CONVERSATIONS: ObjectStore }>;
@@ -35,5 +36,7 @@ export const awaited = (call: () => PromiseLike<unknown>): Promise<void> =>
   run(Effect.promise(call).pipe(Effect.asVoid));
 
 export const ownerOf = <Stub>(
-  namespace: Readonly<{ getByName: (name: string, options: typeof JAPAN_OBJECT) => Stub }>,
-): Stub => namespace.getByName(`owner${JAPAN_GENERATION}`, JAPAN_OBJECT);
+  namespace: Readonly<{
+    getByName: (name: string, options: ReturnType<typeof japanObject>) => Stub;
+  }>,
+): Stub => namespace.getByName(`owner${japanGeneration()}`, japanObject());

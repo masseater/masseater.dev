@@ -1,5 +1,5 @@
-import { Grid, Heading, Surface, Tone, Main } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import { Grid, Heading, Surface, tones, Main } from "@r_masseater/plover/ui";
+import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
 import { RandomBox, RecentBox } from "#/wiki/index.ts";
@@ -10,10 +10,10 @@ export const MainView = <Msg>({
   html,
   config,
   articles,
-}: Listed<Msg>): HtmlElement<Msg, "main"> => {
+}: Listed<Msg>): ReturnType<Html.H<Msg>["main"]["attr"]> => {
   const welcome = messages.text("welcome", { name: config.name });
   return Main(html, { width: "xl", padding: "md" }).children(
-    Surface(html.section, { tone: Tone.secondary, padding: "lg" }).children(
+    Surface(html.section, { tone: tones().secondary, padding: "lg" }).children(
       Heading(html, { level: 1 }).children(welcome),
     ),
     Grid(html.div, { columns: 2, gap: "md" }).children(

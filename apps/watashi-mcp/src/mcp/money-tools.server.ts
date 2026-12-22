@@ -1,7 +1,7 @@
 import {
-  OVERWRITE,
-  READ_ONLY,
-  WRITE,
+  overwriteHints,
+  readOnlyHints,
+  writeHints,
   one,
   registeredTool,
   toolSchemaOf,
@@ -83,7 +83,7 @@ export const MONEY_READ = tool({
   name: "money_read",
   description: "Read the owner's household ledger.",
   input: MoneyReadInput,
-  annotations: READ_ONLY,
+  annotations: readOnlyHints(),
   run: read,
   count: one,
 });
@@ -126,7 +126,7 @@ const registerReport = (runTool: ToolRun<Services>): ((server: McpServer) => Mcp
       description: "Report the owner's income, spending and balances over months.",
       inputSchema: toolSchemaOf(MoneyReportInput),
       outputSchema: toolSchemaOf(MoneyReportOutput),
-      annotations: READ_ONLY,
+      annotations: readOnlyHints(),
     },
     (input) => reportOf(input).pipe(runTool({ count: one })),
   );
@@ -138,7 +138,7 @@ const registerImport = (runTool: ToolRun<Services>): ((server: McpServer) => Mcp
       description: "Import a bank or card statement CSV into the owner's household ledger.",
       inputSchema: toolSchemaOf(MoneyImportInput),
       outputSchema: toolSchemaOf(MoneyImportOutput),
-      annotations: WRITE,
+      annotations: writeHints(),
     },
     (input) => importCsv(input).pipe(runTool({ count: one })),
   );
@@ -150,7 +150,7 @@ const registerSettings = (runTool: ToolRun<Services>): ((server: McpServer) => M
       description: "Change ledger accounts, balances, categories or category rules.",
       inputSchema: toolSchemaOf(MoneySettingsInput),
       outputSchema: toolSchemaOf(MoneySettingsOutput),
-      annotations: OVERWRITE,
+      annotations: overwriteHints(),
     },
     (input) => settingsOf(input).pipe(runTool({ count: one })),
   );

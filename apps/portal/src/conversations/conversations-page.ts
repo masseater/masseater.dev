@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
-import { Link, Text, Tone } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import { Link, Text, tones } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -14,9 +13,11 @@ import type { SessionValue } from "#/watashi/index.ts";
 const SessionRow = <Msg>({
   html,
   session,
-}: Readonly<{ html: Html.H<Msg>; session: SessionValue }>): HtmlElement<Msg, "li"> => {
+}: Readonly<{ html: Html.H<Msg>; session: SessionValue }>): ReturnType<
+  Html.H<Msg>["li"]["attr"]
+> => {
   const route = AppRoute.Conversation({ params: { session: session.sessionId }, search: {} });
-  const link = Link(html, { href: AppRoute.print(route), tone: Tone.primary });
+  const link = Link(html, { href: AppRoute.print(route), tone: tones().primary });
   return Row({
     html,
     lead: verbatim(jstMinute(session.lastAt)),
@@ -34,7 +35,7 @@ const rowsOf = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   sessions: readonly SessionValue[];
-}>): readonly HtmlElement<Msg, "li">[] =>
+}>): readonly ReturnType<Html.H<Msg>["li"]["attr"]>[] =>
   pipe(
     sessions,
     Arr.map((session) => SessionRow({ html, session })),

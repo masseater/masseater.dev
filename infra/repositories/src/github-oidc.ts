@@ -1,1 +1,1 @@
-export { OWNER_ID } from "#/credential/index.ts";
+export { ownerId } from "#/credential/index.ts";

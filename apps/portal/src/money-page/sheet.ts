@@ -1,10 +1,13 @@
 import { BALANCE_SHEET_SECTION } from "@masseater.dev/portal-protocol";
-import type { BalanceSheetSection } from "@masseater.dev/portal-protocol";
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { Array as Arr, Number as Num, pipe } from "effect";
 
 import { messages } from "#/config/index.ts";
 import type { AccountBalanceValue, BalanceSheetValue } from "#/money/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
+
+type BalanceSheetSection = (typeof BALANCE_SHEET_SECTION)[keyof typeof BALANCE_SHEET_SECTION];
 
 /**
  * @hime5 portal.money-page.sheet.sheet-block

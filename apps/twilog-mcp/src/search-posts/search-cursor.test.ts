@@ -1,5 +1,5 @@
 import { it } from "@effect/vitest";
-import { TWILOG_ACCOUNTS } from "@masseater.dev/repositories/oauth-targets";
+import { twilogAccounts } from "@masseater.dev/repositories/oauth-targets";
 import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 import { Base64Url } from "effect/encoding";
 import { expect } from "vite-plus/test";
@@ -21,7 +21,8 @@ const FIRST = 1;
 /** @hime5 twilog-mcp.search-cursor.test.none */
 const NONE = 0;
 
-const ACCOUNT = pipe(TWILOG_ACCOUNTS, Arr.headNonEmpty);
+/** @hime5 twilog-mcp.search-cursor.test.account */
+const ACCOUNT = pipe(twilogAccounts(), Arr.headNonEmpty);
 
 const positionText = (account: string, page: string, skip: string): string =>
   `{"account":"${account}","page":${page},"skip":${skip}}`;

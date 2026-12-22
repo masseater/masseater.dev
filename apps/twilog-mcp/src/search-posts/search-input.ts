@@ -1,4 +1,4 @@
-import { TWILOG_ACCOUNTS } from "@masseater.dev/repositories/oauth-targets";
+import { twilogAccounts } from "@masseater.dev/repositories/oauth-targets";
 import { DateTime, Option, Schema, String as Str, pipe } from "effect";
 
 /** @hime5 twilog-mcp.search-input.date */
@@ -13,7 +13,8 @@ const MAX_LIMIT = 100;
 /** @hime5 twilog-mcp.search-input.default-limit */
 export const DEFAULT_LIMIT = 20;
 
-const Account = Schema.Literals(TWILOG_ACCOUNTS);
+/** @hime5 twilog-mcp.search-input.account */
+const Account = Schema.Literals(twilogAccounts());
 
 /** @hime5 twilog-mcp.search-input.timeline */
 const Timeline = Schema.Literals(["tweets", "likes", "bookmarks"]);

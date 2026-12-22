@@ -1,4 +1,4 @@
-import type { ConversationKind } from "@masseater.dev/watashi-protocol";
+import type { CONVERSATION_KINDS } from "@masseater.dev/watashi-protocol";
 import { Array as Arr, Effect } from "effect";
 
 import type { Settings } from "#/config/index.ts";
@@ -9,6 +9,8 @@ import type { Detector } from "./detector.ts";
 import { pushFile } from "./push.ts";
 import type { PushError, PushResult } from "./push.ts";
 import { transcriptFiles } from "./transcript.ts";
+
+type ConversationKind = (typeof CONVERSATION_KINDS)[number];
 
 /**
  * @hime5 watashi.session.push-request

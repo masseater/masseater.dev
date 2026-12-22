@@ -1,5 +1,4 @@
 import { PlotCanvas, PlotFrame, PlotRule, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -88,7 +87,7 @@ const MoneyMiniChart = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   months: readonly MonthTotalValue[];
-}>): HtmlElement<Msg, "div"> => {
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const notes = pipe(
     months,
     Arr.map((month) => ({ key: month.month, lines: monthLines(month) })),
@@ -103,7 +102,7 @@ export const MoneyMiniCard = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   months: readonly MonthTotalValue[];
-}>): HtmlElement<Msg, "section"> => {
+}>): ReturnType<Html.H<Msg>["section"]["attr"]> => {
   const recent = pipe(months, Arr.takeRight(RECENT_MONTHS));
   const header = LinkedHeader({
     html,

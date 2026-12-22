@@ -1,1 +1,1 @@
-export type { ClaudeRequest, ClaudeRequestsRpc } from "./claude-requests.ts";
+export type { ClaudeRequestsRpc } from "./claude-requests.ts";

@@ -1,4 +1,4 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
+import type { failedAt } from "@masseater.dev/mcp-tool-call";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 
 import type { Dispatched, QueuedRun, QueuedSlot } from "#/claude-request/schedule-slot.ts";
@@ -7,6 +7,8 @@ import { enqueueSlots, lastRuns, listed } from "./claude-requests.ts";
 import type { ClaudeRequest, NewRequest, Requests, RequestsDb } from "./claude-requests.ts";
 import { projectsDue, wakeProject } from "./claude-routine.ts";
 import type { RoutineService, Woken } from "./claude-routine.ts";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 holon-mcp.schedule-queue.no-project */
 const NO_PROJECT = "-";

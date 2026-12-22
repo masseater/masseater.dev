@@ -1,5 +1,5 @@
 import { shown } from "@r_masseater/plover";
-import type { Confirmed } from "@r_masseater/plover";
+import type { confirmationSchema } from "@r_masseater/plover";
 import { EmptyState } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 import { Command, Router } from "effect/ui";
@@ -12,6 +12,8 @@ import type { MemoChangeValue, MemoRetractValue } from "#/watashi/index.ts";
 
 import { MemoArticle } from "./memo-article.ts";
 import { MemoMessage } from "./memo-message.ts";
+
+type Confirmed = ReturnType<typeof confirmationSchema>["Type"];
 
 type MemoCommand = Command.Issued<
   typeof MemoMessage.Type,

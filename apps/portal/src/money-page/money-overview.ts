@@ -1,5 +1,4 @@
 import { Stack } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { AsyncResult } from "effect/reactivity";
 import type { Html } from "effect/ui/html";
 
@@ -22,7 +21,7 @@ export const MoneyOverview = <Msg, Failure>({
   overview: OverviewValue;
   page: AsyncResult.AsyncResult<TransactionPageValue, Failure>;
   search: MoneySearchValue;
-}>): HtmlElement<Msg, "div"> =>
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> =>
   Stack(html.div, { gap: "lg" }).children(
     PeriodForm({ html, asOf: overview.asOf, period: overview.period }),
     MoneyStats({ html, overview }),

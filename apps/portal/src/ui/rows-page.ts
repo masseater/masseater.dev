@@ -1,6 +1,5 @@
 import { shown } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import type { verbatim } from "@r_masseater/plover";
 import { Schema } from "effect";
 import type { Component, Query } from "effect/ui";
 import { Html } from "effect/ui/html";
@@ -9,6 +8,8 @@ import type { AppRouteValue } from "#/routes/index.ts";
 
 import { RowList } from "./row-list.ts";
 import { Section } from "./section.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /**
  * @hime5 portal.ui.rows-page.no-args
@@ -43,7 +44,7 @@ export const rowsPage = <Route extends AppRouteValue, Value, Failure>({
   route: Schema.Codec<Route>;
   title: () => LocalizedText;
   query: Query.Query<NoArgs, Value, Failure>;
-  rows: (html: Html.H<never>, value: Value) => readonly HtmlElement<never, "li">[];
+  rows: (html: Html.H<never>, value: Value) => readonly ReturnType<Html.H<never>["li"]["attr"]>[];
 }>): RowsPage<Route, Value, Failure> =>
   Html.component({
     name,

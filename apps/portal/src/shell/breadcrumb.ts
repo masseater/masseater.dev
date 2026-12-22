@@ -1,5 +1,4 @@
 import { Cluster, Icon, Link, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { View } from "effect/ui";
 import type { Html } from "effect/ui/html";
@@ -43,7 +42,7 @@ const CrumbItem = <Msg>({
   crumb: Crumb;
   first: boolean;
   last: boolean;
-}>): HtmlElement<Msg, "li"> =>
+}>): ReturnType<Html.H<Msg>["li"]["attr"]> =>
   Cluster(html.li.key(crumb.key), { gap: "xs", nowrap: true }).children(
     !first &&
       Text(Icon(html, { node: ChevronRight, size: "sm", directional: true }), { quiet: true }),
@@ -54,7 +53,9 @@ const CrumbItem = <Msg>({
 export const Breadcrumb = <Msg>({
   html,
   route,
-}: Readonly<{ html: Html.H<Msg>; route: AppRouteValue }>): HtmlElement<Msg, "nav"> => {
+}: Readonly<{ html: Html.H<Msg>; route: AppRouteValue }>): ReturnType<
+  Html.H<Msg>["nav"]["attr"]
+> => {
   const crumbs = crumbsOf(route);
   const last = Arr.last(crumbs);
   const items = pipe(

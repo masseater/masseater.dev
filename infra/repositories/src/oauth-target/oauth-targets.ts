@@ -5,6 +5,8 @@ import { ACCESS_SITES, ACCESS_TEAM_ORIGIN, OAUTH_SITE } from "#/config/index.ts"
 /** @hime5 repositories.oauth-targets.twilog-accounts */
 export const TWILOG_ACCOUNTS = ["r_masseater", "u1_mas"] as const;
 
+export const twilogAccounts = (): typeof TWILOG_ACCOUNTS => TWILOG_ACCOUNTS;
+
 /** @hime5 repositories.oauth-targets.twilog-origin */
 const TWILOG_ORIGIN = "https://twilog-mcp.togetter.dev";
 

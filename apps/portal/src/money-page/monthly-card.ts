@@ -1,5 +1,5 @@
 import { formatNumber } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import {
   PlotCanvas,
   PlotFrame,
@@ -9,7 +9,6 @@ import {
   Series,
   Text,
 } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { nice, ticks } from "d3-array";
 import { Array as Arr, pipe } from "effect";
 import type { Html } from "effect/ui/html";
@@ -28,6 +27,8 @@ import { ChartLegend, ColumnNotes, Section } from "#/ui/index.ts";
 import type { ColumnNote, LegendItem } from "#/ui/index.ts";
 
 import { MonthlyTable } from "./monthly-table.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 const legend = (): readonly LegendItem[] => [
   { key: "income", label: MONEY_LABELS.income(), series: "income", shape: "swatch" },
@@ -239,7 +240,9 @@ const notesOf = (rows: readonly MonthTotalValue[]): readonly ColumnNote[] =>
 const MonthlyChart = <Msg>({
   html,
   rows,
-}: Readonly<{ html: Html.H<Msg>; rows: readonly MonthTotalValue[] }>): HtmlElement<Msg, "div"> =>
+}: Readonly<{ html: Html.H<Msg>; rows: readonly MonthTotalValue[] }>): ReturnType<
+  Html.H<Msg>["div"]["attr"]
+> =>
   PlotFrame(html.div).children(
     MonthlySvg({ html, rows }),
     ColumnNotes({ html, notes: notesOf(rows), box: { width: WIDTH, height: HEIGHT, inset: PLOT } }),
@@ -252,7 +255,7 @@ export const MonthlyCard = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   months: readonly MonthTotalValue[];
-}>): HtmlElement<Msg, "section"> => {
+}>): ReturnType<Html.H<Msg>["section"]["attr"]> => {
   if (!hasMovement(months)) {
     return Section({
       html,

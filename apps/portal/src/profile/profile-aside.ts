@@ -1,5 +1,4 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import {
   Link,
   SidebarGroup,
@@ -9,7 +8,6 @@ import {
   Surface,
   Text,
 } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, Predicate, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -21,10 +19,12 @@ import type { ProfileSearchValue, ProfileSectionValue } from "#/watashi/index.ts
 import { ProfileLink } from "./profile-link.ts";
 import type { ProfileMessageValue } from "./profile-message.ts";
 
+type LocalizedText = ReturnType<typeof verbatim>;
+
 const navTitle = (
   html: Html.H<ProfileMessageValue>,
   title: LocalizedText,
-): HtmlElement<ProfileMessageValue, "p"> =>
+): ReturnType<Html.H<ProfileMessageValue>["p"]["attr"]> =>
   Text(html.p, { size: "xs", quiet: true, bold: true }).children(title);
 
 const ScopeItem = ({
@@ -37,7 +37,7 @@ const ScopeItem = ({
   label: string;
   search: ProfileSearchValue;
   current: boolean;
-}>): HtmlElement<ProfileMessageValue, "li"> =>
+}>): ReturnType<Html.H<ProfileMessageValue>["li"]["attr"]> =>
   html.li.key(label).children(SidebarItem(ProfileLink({ html, search, current })).children(label));
 
 const scopeItems = ({
@@ -48,7 +48,7 @@ const scopeItems = ({
   html: Html.H<ProfileMessageValue>;
   scopes: readonly string[];
   search: ProfileSearchValue;
-}>): readonly HtmlElement<ProfileMessageValue, "li">[] =>
+}>): readonly ReturnType<Html.H<ProfileMessageValue>["li"]["attr"]>[] =>
   pipe(
     scopes,
     Arr.map((name) =>
@@ -69,7 +69,7 @@ const ScopeNav = ({
   html: Html.H<ProfileMessageValue>;
   scopes: readonly string[];
   search: ProfileSearchValue;
-}>): HtmlElement<ProfileMessageValue, "nav"> => {
+}>): ReturnType<Html.H<ProfileMessageValue>["nav"]["attr"]> => {
   const all = ScopeItem({
     html,
     label: messages.text("profileAsideAll"),
@@ -88,7 +88,7 @@ const TocNav = ({
 }: Readonly<{
   html: Html.H<ProfileMessageValue>;
   sections: readonly ProfileSectionValue[];
-}>): HtmlElement<ProfileMessageValue, "nav"> => {
+}>): ReturnType<Html.H<ProfileMessageValue>["nav"]["attr"]> => {
   const links = pipe(
     sections,
     Arr.map((section) =>
@@ -115,7 +115,7 @@ export const ProfileAside = ({
   scopes: readonly string[];
   sections: readonly ProfileSectionValue[];
   search: ProfileSearchValue;
-}>): HtmlElement<ProfileMessageValue, "aside"> => {
+}>): ReturnType<Html.H<ProfileMessageValue>["aside"]["attr"]> => {
   const built = messages.text("builtAt", { time: verbatim(jstMinute(builtAt)) });
   return Stack(Sticky(Surface(html.aside, { padding: "md" })), { gap: "lg" }).children(
     ScopeNav({ html, scopes, search }),

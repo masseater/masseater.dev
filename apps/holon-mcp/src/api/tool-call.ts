@@ -1,5 +1,7 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
+import type { failedAt } from "@masseater.dev/mcp-tool-call";
 import { toolCalls } from "@masseater.dev/mcp-tool-call";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 export const { runTool } = toolCalls<UpstreamFailed>({
   describe: ({ service, message }) => ({

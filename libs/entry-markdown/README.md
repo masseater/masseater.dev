@@ -18,7 +18,7 @@ vp add -D @mdx-js/rollup @shikijs/rehype @stefanprobst/rehype-extract-toc rehype
 ## Entries
 
 - `@r_masseater/entry-markdown/vite` has `effectUiMarkdownPlugin(remarkPlugins)`, the Vite plugin for Effect UI. `effectUiMarkdownOptions(remarkPlugins)` returns the same options for `@mdx-js/mdx`, and `markdownPlugin(remarkPlugins)` keeps the default React runtime of MDX.
-- `@r_masseater/entry-markdown/effect-ui` has `markdownViews`, the components that draw footnote previews, images and tables, and `drawChildren` and the types `Child`, `Component`, `Drawn` and `MarkdownModule` for components of your own.
+- `@r_masseater/entry-markdown/effect-ui` has `markdownViews`, the components that draw footnote previews, images and tables, and `drawChildren`, which draws the children of components of your own. Take the types from these functions, such as `Parameters<ReturnType<typeof drawChildren>>[0]` for the children.
 - `@r_masseater/entry-markdown/effect-ui/jsx-runtime` has the `jsx`, `jsxs` and `Fragment` that the compiled modules import. Nothing imports it by hand.
 - `@r_masseater/entry-markdown/remark-tree` has `mapTree`, `leafDirectiveAs`, `componentOf` and `labelOf` for writing a remark plugin that turns a directive into a component.
 - `@r_masseater/entry-markdown/body-store` has `bodyStore`, which loads compiled bodies by path on demand.
@@ -60,7 +60,7 @@ export const preloadBody = (path: string): Effect.Effect<void> => store.preload(
 export const drawBody = <Msg>(html: Html.H<Msg>, path: string): View.Children<Msg, never> =>
   Option.match(store.findLoaded(path), {
     onNone: () => [],
-    onSome: (body) => body.default({ components: markdownViews })(html),
+    onSome: (body) => body.default({ components: markdownViews() })(html),
   });
 ```
 

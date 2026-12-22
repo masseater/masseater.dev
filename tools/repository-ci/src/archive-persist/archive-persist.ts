@@ -2,7 +2,6 @@ import { createZstdCompress, createZstdDecompress } from "node:zlib";
 
 import { pipeThroughSimple } from "@effect/platform-node/NodeStream";
 import { fail } from "@r_masseater/node-repo/github-workflow";
-import type { WorkflowFailed } from "@r_masseater/node-repo/github-workflow";
 import { Config, Effect, FileSystem, Path, Stream } from "effect";
 import { ChildProcess } from "effect/process";
 
@@ -26,7 +25,7 @@ const locations = Effect.gen(function* locations() {
   return { persist: path.join(base, PERSIST), archive: path.join(base, ARCHIVE) };
 });
 
-const tarSucceeded = (code: number): Effect.Effect<void, WorkflowFailed> =>
+const tarSucceeded = (code: number): Effect.Effect<void, Effect.Error<ReturnType<typeof fail>>> =>
   Effect.when(fail(`tar exited with ${code}`), Effect.succeed(code !== SUCCESS)).pipe(
     Effect.asVoid,
   );

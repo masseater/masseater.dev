@@ -13,7 +13,7 @@ import {
   TableRow,
   Text,
 } from "@r_masseater/plover/ui";
-import type { ColumnHeading, HtmlElement, RegisteredTone } from "@r_masseater/plover/ui";
+import type { Mark } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Struct, pipe } from "effect";
 import type { AsyncResult } from "effect/reactivity";
 import type { Html } from "effect/ui/html";
@@ -30,6 +30,10 @@ import type { MoneySearchValue } from "#/routes/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import { Section, SelectField, messages } from "#/ui/index.ts";
 import type { Choice } from "#/ui/index.ts";
+
+type ColumnHeading = Parameters<typeof ColumnHeadings>[1][number];
+
+type RegisteredTone = Parameters<typeof Mark>[1]["tone"];
 
 const columns = (): readonly ColumnHeading[] => [
   { key: "date", label: messages.text("columnDate") },
@@ -51,7 +55,10 @@ type Labels = Readonly<{
   account: (id: string) => string;
 }>;
 
-const Subline = <Msg>(html: Html.H<Msg>, text: string | null): HtmlElement<Msg, "p"> | null =>
+const Subline = <Msg>(
+  html: Html.H<Msg>,
+  text: string | null,
+): ReturnType<Html.H<Msg>["p"]["attr"]> | null =>
   pipe(
     Option.fromNullOr(text),
     Option.map((note) => Text(html.p, { size: "xs", quiet: true }).children(note)),
@@ -66,7 +73,7 @@ const CategoryCell = <Msg>({
   html: Html.H<Msg>;
   labels: Labels;
   transaction: TransactionValue;
-}>): HtmlElement<Msg, "td"> => {
+}>): ReturnType<Html.H<Msg>["td"]["attr"]> => {
   const category = labels.category(transaction.category);
   return TableCell(html).children(html.p.children(category), Subline(html, transaction.label));
 };
@@ -101,7 +108,7 @@ const TransactionRow = <Msg>({
   html: Html.H<Msg>;
   labels: Labels;
   transaction: TransactionValue;
-}>): HtmlElement<Msg, "tr"> => {
+}>): ReturnType<Html.H<Msg>["tr"]["attr"]> => {
   const description = verbatim(transaction.description);
   return TableRow(html)
     .key(String(transaction.id))
@@ -130,7 +137,7 @@ const Filters = <Msg>({
   period: PeriodValue;
   search: MoneySearchValue;
   settings: SettingsValue;
-}>): HtmlElement<Msg, "form"> =>
+}>): ReturnType<Html.H<Msg>["form"]["attr"]> =>
   Cluster(SearchForm(html, { action: FILTER_ACTION }), { gap: "sm", align: "end" }).children(
     HiddenInput(html, { name: "from", value: period.from }),
     HiddenInput(html, { name: "to", value: period.to }),
@@ -159,9 +166,8 @@ const PagerLink = <Msg>({
   html,
   label,
   search,
-}: Readonly<{ html: Html.H<Msg>; label: string; search: MoneySearchValue }>): HtmlElement<
-  Msg,
-  "a"
+}: Readonly<{ html: Html.H<Msg>; label: string; search: MoneySearchValue }>): ReturnType<
+  Html.H<Msg>["a"]["attr"]
 > =>
   ButtonLink(html, { href: AppRoute.print(AppRoute.Money({ search })), variant: "outline" })
     .key(label)
@@ -175,7 +181,7 @@ const Pager = <Msg>({
   html: Html.H<Msg>;
   next: string | null;
   search: MoneySearchValue;
-}>): HtmlElement<Msg, "nav"> =>
+}>): ReturnType<Html.H<Msg>["nav"]["attr"]> =>
   Cluster(html.nav, { gap: "sm", justify: "end" }).children(
     pipe(
       Option.fromUndefinedOr(search.cursor),
@@ -209,7 +215,7 @@ const rowsOf = <Msg>({
   html: Html.H<Msg>;
   labels: Labels;
   transactions: readonly TransactionValue[];
-}>): readonly HtmlElement<Msg, "tr">[] =>
+}>): readonly ReturnType<Html.H<Msg>["tr"]["attr"]>[] =>
   pipe(
     transactions,
     Arr.map((transaction) => TransactionRow({ html, labels, transaction })),
@@ -225,7 +231,7 @@ const TransactionList = <Msg>({
   labels: Labels;
   page: TransactionPageValue;
   search: MoneySearchValue;
-}>): HtmlElement<Msg, "div"> =>
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> =>
   Stack(html.div, { gap: "md" }).children(
     Arr.match(page.transactions, {
       onEmpty: () =>
@@ -255,7 +261,7 @@ export const TransactionsCard = <Msg, Failure>({
   period: PeriodValue;
   search: MoneySearchValue;
   settings: SettingsValue;
-}>): HtmlElement<Msg, "section"> => {
+}>): ReturnType<Html.H<Msg>["section"]["attr"]> => {
   const labels = { category: categoryLabel(settings), account: accountLabel(settings) };
   return Section({
     html,

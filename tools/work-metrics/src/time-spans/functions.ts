@@ -1,8 +1,5 @@
 import { afterPrefix, joinAll, segments } from "@r_masseater/quinvaro";
-import type {
-  ProfileFrame,
-  ReceivedProfileSample,
-} from "@r_masseater/workers-otel/vitest-otlp/collector-files";
+import type { profilesInFile } from "@r_masseater/workers-otel/vitest-otlp/collector-files";
 import {
   Array as Arr,
   Number as Num,
@@ -12,11 +9,15 @@ import {
   String as Str,
   pipe,
 } from "effect";
+import type { Effect } from "effect";
 
 import { table } from "#/markdown.ts";
 
 import { NANOS_PER_SECOND, SEPARATOR, round } from "./spans.ts";
 import type { TimedSpan } from "./spans.ts";
+
+type ProfileFrame = Effect.Success<ReturnType<typeof profilesInFile>>[number]["frames"][number];
+type ReceivedProfileSample = Effect.Success<ReturnType<typeof profilesInFile>>[number];
 
 /** @hime5 work-metrics.functions.function-cost */
 export type FunctionCost = Readonly<{

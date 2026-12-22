@@ -220,9 +220,9 @@ const workerFromCall = (
   return Option.none();
 };
 
-const callsSampled = (call: CallExprNode): boolean =>
+const callsOneOf = (call: CallExprNode, names: readonly string[]): boolean =>
   pipe(
-    SAMPLED_PROPS,
+    names,
     Arr.some((name) => isIdentifierCallee(call, name)),
   );
 
@@ -237,11 +237,11 @@ const inspectStackCall = (
   worker: Option.Option<WorkerDeclaration>;
 }> => {
   let traced = false;
-  let sampled = callsSampled(node);
+  let sampled = callsOneOf(node, SAMPLED_PROPS);
   if (isIdentifierCallee(node, "Stack")) {
     for (const arg of node.arguments) {
-      traced ||= arg.type === "Identifier" && pipe(TRACED_PROPS, Arr.contains(arg.name));
-      sampled ||= arg.type === "CallExpression" && callsSampled(arg);
+      traced ||= arg.type === "CallExpression" && callsOneOf(arg, TRACED_PROPS);
+      sampled ||= arg.type === "CallExpression" && callsOneOf(arg, SAMPLED_PROPS);
     }
   }
   const isTracing = isIdentifierCallee(node, "withWorkersTracing");

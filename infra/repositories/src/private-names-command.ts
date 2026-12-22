@@ -1,11 +1,12 @@
 import { CredentialsFromEnv } from "@distilled.cloud/github/Credentials";
 import { publicCheckouts } from "@masseater.dev/public-checkouts";
-import type { Checkout } from "@masseater.dev/public-checkouts";
-import { CommandFailed, fail, finished, mask } from "@r_masseater/node-repo/github-workflow";
+import { fail, finished, mask } from "@r_masseater/node-repo/github-workflow";
 import { runMainWith } from "@r_masseater/node-repo/node-main";
 import { Array as Arr, Console, Effect, String as Str, pipe } from "effect";
 
 import { installedRepositories } from "#/manage-repositories/index.ts";
+
+type Checkout = Effect.Success<typeof publicCheckouts>[number];
 
 /** @hime5 repositories.private-names-command.special */
 const SPECIAL = /[.[\]*^$()+?{}|\\]/gu;
@@ -45,7 +46,7 @@ const hitsIn = Effect.fn(function* hitsIn({
     args: ["-C", directory, "grep", "-n", "-I", "-i", "-E", regex],
   });
   if (code !== SUCCESS && code !== NO_MATCH) {
-    return yield* CommandFailed.make({ message: `git grep failed in ${repository}` });
+    return yield* fail(`git grep failed in ${repository}`);
   }
   return pipe(
     Str.split("\n")(output),

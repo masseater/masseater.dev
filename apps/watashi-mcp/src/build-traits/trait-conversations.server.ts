@@ -1,4 +1,4 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
+import type { failedAt } from "@masseater.dev/mcp-tool-call";
 import { Array as Arr, Effect, pipe } from "effect";
 import type { Option } from "effect";
 
@@ -20,6 +20,8 @@ import {
 import type { Collected, BatchSource } from "#/trait/index.ts";
 
 import { chunksAfter } from "./trait-source-store.server.ts";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 watashi-mcp.build-traits.trait-conversations.read-chunk */
 type ReadChunk = Readonly<{ chunk: ConversationChunk; batch: readonly BatchSource[] }>;

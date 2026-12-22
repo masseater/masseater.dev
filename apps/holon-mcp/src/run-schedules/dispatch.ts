@@ -1,4 +1,4 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
+import type { failedAt } from "@masseater.dev/mcp-tool-call";
 import { Array as Arr, Clock, Cron, Duration, Effect, Iterable, Option, pipe } from "effect";
 
 import { queueSlots } from "#/claude-request/index.ts";
@@ -7,6 +7,8 @@ import { SCHEDULES } from "#/config/index.ts";
 
 import { cronOf, requestOf } from "./schedules.ts";
 import type { Schedule } from "./schedules.ts";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 holon-mcp.dispatch.lookback-minutes */
 const LOOKBACK_MINUTES = 10;

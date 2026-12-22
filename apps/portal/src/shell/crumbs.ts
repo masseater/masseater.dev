@@ -1,9 +1,11 @@
-import type { LocalizedText } from "@r_masseater/plover";
+import type { verbatim } from "@r_masseater/plover";
 import { Option } from "effect";
 
 import { messages } from "#/config/index.ts";
 import { AppRoute, HOME, detailOf, sectionOf } from "#/routes/index.ts";
 import type { AppRouteValue } from "#/routes/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /**
  * @hime5 portal.shell.crumbs.crumb

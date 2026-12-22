@@ -1,5 +1,4 @@
-import { Heading, Link, Rows, Stack, Text, Tone } from "@r_masseater/plover/ui";
-import type { HeadingElement, HtmlElement } from "@r_masseater/plover/ui";
+import { Heading, Link, Rows, Stack, Text, tones } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, pipe } from "effect";
 import type { Html } from "effect/ui/html";
 
@@ -48,7 +47,7 @@ const KindChip = <Msg>({
   current: boolean;
   search: Readonly<{ kind?: ActivityKind }>;
   label: string;
-}>): HtmlElement<Msg, "li"> => {
+}>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
   const href = AppRoute.print(AppRoute.Home({ search }));
   return html.li.key(label).children(Chip({ html, href, current }).children(label));
 };
@@ -59,7 +58,7 @@ const kindChips = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   current: Option.Option<ActivityKind>;
-}>): readonly HtmlElement<Msg, "li">[] =>
+}>): readonly ReturnType<Html.H<Msg>["li"]["attr"]>[] =>
   pipe(
     ACTIVITY_KINDS,
     Arr.map((kind) =>
@@ -78,7 +77,7 @@ const KindFilter = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   current: Option.Option<ActivityKind>;
-}>): HtmlElement<Msg, "ul"> =>
+}>): ReturnType<Html.H<Msg>["ul"]["attr"]> =>
   ChipLinks({ html, label: messages.text("activityCardFilter") }).children(
     KindChip({
       html,
@@ -92,8 +91,8 @@ const KindFilter = <Msg>({
 const ActivityRow = <Msg>({
   html,
   activity,
-}: Readonly<{ html: Html.H<Msg>; activity: Activity }>): HtmlElement<Msg, "li"> => {
-  const link = Link(html, { href: AppRoute.print(activity.link), tone: Tone.primary });
+}: Readonly<{ html: Html.H<Msg>; activity: Activity }>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
+  const link = Link(html, { href: AppRoute.print(activity.link), tone: tones().primary });
   return Text(html.li.key(activity.key), { size: "sm" }).children(
     Text(html.span, { quiet: true, numeric: true }).children(timeOf(activity)),
     Text(html.span, { size: "xs", quiet: true, bold: true }).children(KIND_LABELS[activity.kind]()),
@@ -108,7 +107,7 @@ const rowsOf = <Msg>({
 }: Readonly<{
   html: Html.H<Msg>;
   activities: readonly Activity[];
-}>): readonly HtmlElement<Msg, "li">[] =>
+}>): readonly ReturnType<Html.H<Msg>["li"]["attr"]>[] =>
   pipe(
     activities,
     Arr.map((activity) => ActivityRow({ html, activity })),
@@ -117,12 +116,17 @@ const rowsOf = <Msg>({
 const DayGroup = <Msg>({
   html,
   group,
-}: Readonly<{ html: Html.H<Msg>; group: ActivityDay }>): HtmlElement<Msg, "section"> =>
+}: Readonly<{ html: Html.H<Msg>; group: ActivityDay }>): ReturnType<
+  Html.H<Msg>["section"]["attr"]
+> =>
   Stack(html.section.key(group.day), { gap: "xs" }).children(
-    Text<HeadingElement<Msg>>(Heading(html, { level: 3, size: "xs" }), {
-      quiet: true,
-      numeric: true,
-    }).children(group.label),
+    Text<ReturnType<Html.H<Msg>["h1" | "h2" | "h3" | "h4" | "h5" | "h6"]["attr"]>>(
+      Heading(html, { level: 3, size: "xs" }),
+      {
+        quiet: true,
+        numeric: true,
+      },
+    ).children(group.label),
     Rows(html.ul, { columns: ["fit", "fit", "fill", "fit"] })
       .attrs({ "aria-label": group.day, role: "list" })
       .children(rowsOf({ html, activities: group.activities })),
@@ -137,7 +141,7 @@ export const ActivityCard = <Msg>({
   html: Html.H<Msg>;
   data: ActivityData;
   kind: Option.Option<ActivityKind>;
-}>): HtmlElement<Msg, "section"> => {
+}>): ReturnType<Html.H<Msg>["section"]["attr"]> => {
   const days = pipe(
     activitiesOf({
       records: data.records,

@@ -1,8 +1,9 @@
 import { verbatim } from "@r_masseater/plover";
-import type { LocalizedText } from "@r_masseater/plover";
 import { Option, Predicate, String as Str, pipe } from "effect";
 
 import { messages } from "#/config/index.ts";
+
+type LocalizedText = ReturnType<typeof verbatim>;
 
 /** @hime5 portal.month-label.month-start */
 const MONTH_START = 5;

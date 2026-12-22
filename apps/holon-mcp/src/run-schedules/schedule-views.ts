@@ -1,5 +1,5 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
-import type { ScheduleDetail, ScheduleRun, ScheduleView } from "@masseater.dev/portal-protocol";
+import type { failedAt } from "@masseater.dev/mcp-tool-call";
+import type { ScheduleDetailSchema, ScheduleViewSchema } from "@masseater.dev/portal-protocol";
 import {
   Array as Arr,
   Clock,
@@ -18,6 +18,11 @@ import { SCHEDULES } from "#/config/index.ts";
 
 import { cronOf, nextRun } from "./schedules.ts";
 import type { Schedule } from "./schedules.ts";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
+type ScheduleDetail = typeof ScheduleDetailSchema.Type;
+type ScheduleRun = (typeof ScheduleDetailSchema.Type)["runs"][number];
+type ScheduleView = typeof ScheduleViewSchema.Type;
 
 const runOf = (request: QueuedRun): ScheduleRun => ({
   id: request.id,

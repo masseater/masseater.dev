@@ -1,4 +1,4 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
+import type { failedAt } from "@masseater.dev/mcp-tool-call";
 import { Array as Arr, Effect, Option, Order, String as Str, pipe } from "effect";
 
 import { termsOf } from "#/db/index.server.ts";
@@ -10,6 +10,8 @@ import { chunkText } from "./conversation-read.server.ts";
 import { chunksFrom, sessionsIn } from "./conversation-store.server.ts";
 import { ownerUtterances } from "./owner-utterance.ts";
 import type { Utterance } from "./owner-utterance.ts";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 watashi-mcp.conversation.conversation-search.search-request */
 export type SearchRequest = Readonly<{

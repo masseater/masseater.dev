@@ -1,4 +1,4 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
+import type { failedAt } from "@masseater.dev/mcp-tool-call";
 import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
 
 import type { Database } from "#/db/index.server.ts";
@@ -8,6 +8,8 @@ import { saveProfile } from "#/owner-profile/index.server.ts";
 import { renderUserMd } from "#/owner-profile/index.ts";
 import type { ProfileLine, ProfileSection, ProfileTopic } from "#/owner-profile/index.ts";
 import { TraitTranslator } from "#/trait/index.ts";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 watashi-mcp.build-traits.profile-save.profile-run-outcome */
 export const PROFILE_RUN_OUTCOME = {

@@ -10,7 +10,6 @@
   "dependencies": {
     "@distilled.cloud/github": "catalog:",
     "@masseater.dev/mcp-tool-call": "workspace:*",
-    "@masseater.dev/owner-stack": "workspace:*",
     "@masseater.dev/portal-protocol": "workspace:*",
     "@modelcontextprotocol/server": "catalog:",
     "@r_masseater/node-repo": "catalog:",

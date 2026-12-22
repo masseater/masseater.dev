@@ -1,5 +1,5 @@
-import type { UpstreamFailed } from "@masseater.dev/mcp-tool-call";
-import type { SiteToken } from "@masseater.dev/repositories/credential-broker";
+import type { failedAt } from "@masseater.dev/mcp-tool-call";
+import type { AccessOAuthRpc } from "@masseater.dev/repositories/credential-broker";
 import { Array as Arr, Effect, Match, Option, Struct, pipe } from "effect";
 
 import type { Position } from "./search-cursor.ts";
@@ -9,6 +9,10 @@ import { conciseOf, fullOf } from "./search-output.ts";
 import type { AccountOutput } from "./search-output.ts";
 import type { TwilogPosts } from "./twilog-posts.ts";
 import { twilogPosts } from "./twilog-upstream.ts";
+
+type SiteToken = Awaited<ReturnType<AccessOAuthRpc["token"]>>;
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 twilog-mcp.search-step.step */
 export type Step = Readonly<{ result: AccountOutput; next: Option.Option<Position> }>;

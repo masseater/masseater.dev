@@ -1,6 +1,6 @@
 import { AnalyticsEngine, Workers } from "@alchemy.run/cloudflare";
 import type { InferEnv } from "@alchemy.run/cloudflare";
-import type { AccessOAuth } from "@masseater.dev/repositories/credential-broker";
+import type { AccessOAuthRpc } from "@masseater.dev/repositories/credential-broker";
 import { ownerMcpAccess } from "@r_masseater/cloudflare-site/owner-access";
 import { tracedStackProps } from "@r_masseater/cloudflare-site/traced-providers";
 import { Stack } from "alchemy";
@@ -31,7 +31,7 @@ const worker = Effect.gen(function* worker() {
     workersDev: false,
     env: {
       TOOL_CALLS,
-      ACCESS_OAUTH: Workers.WorkerEntrypoint<AccessOAuth>(broker, "AccessOAuth"),
+      ACCESS_OAUTH: Workers.WorkerEntrypoint<AccessOAuthRpc>(broker, "AccessOAuth"),
       ...access,
     },
   });
@@ -41,7 +41,7 @@ export type WorkerEnv = InferEnv<typeof worker>;
 
 export default Stack(
   APP_NAME,
-  tracedStackProps,
+  tracedStackProps(),
   Effect.gen(function* stack() {
     yield* worker;
     yield* requireAppPrefix;

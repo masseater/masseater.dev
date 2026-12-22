@@ -1,7 +1,8 @@
-import { ACCESS_SITES } from "@masseater.dev/repositories/access-sites";
+import { accessSites } from "@masseater.dev/repositories/access-sites";
 import { Schema } from "effect";
 
-const Site = Schema.Literals(ACCESS_SITES);
+/** @hime5 sundries.broker-credentials.access-token-input.site */
+const Site = Schema.Literals(accessSites());
 
 /** @hime5 sundries.broker-credentials.access-token-input.access-token-input */
 export const AccessTokenInput = Schema.Struct({

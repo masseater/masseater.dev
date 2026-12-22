@@ -1,2 +1,2 @@
 export { ScheduleDetailSchema, ScheduleViewSchema } from "./schedules.ts";
-export type { ScheduleDetail, ScheduleRun, ScheduleView, SchedulesRpc } from "./schedules.ts";
+export type { SchedulesRpc } from "./schedules.ts";

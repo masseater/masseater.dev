@@ -3,7 +3,7 @@ import { portfolio } from "@r_masseater/cloudflare-site/portfolio";
 import { movedHostRules, movedHosts, wwwRedirectRule } from "./moved-hosts.ts";
 
 /** @hime5 cloudflare-account.zone-config.domain */
-export const DOMAIN = new URL(portfolio.url).hostname;
+export const DOMAIN = new URL(portfolio().url).hostname;
 
 /** @hime5 cloudflare-account.zone-config.moved-hosts */
 export const MOVED_HOSTS = movedHosts(DOMAIN);

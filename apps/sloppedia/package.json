@@ -8,9 +8,9 @@
     "#/*": "./src/*"
   },
   "dependencies": {
-    "@r_masseater/entry-markdown": "catalog:",
+    "@r_masseater/entry-markdown": "workspace:*",
     "@r_masseater/plover": "catalog:",
-    "@r_masseater/sloppedia": "catalog:",
+    "@r_masseater/sloppedia": "workspace:*",
     "@r_masseater/workers-otel": "catalog:",
     "effect": "catalog:stack"
   },

@@ -5,8 +5,6 @@ import { shareOf } from "#/stats.ts";
 
 import type { Meter } from "./meters.ts";
 
-export type { Meter } from "./meters.ts";
-
 /** @hime5 work-metrics.usage.group */
 export type Group = Readonly<{ key: string; value: number }>;
 

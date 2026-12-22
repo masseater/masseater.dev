@@ -1,6 +1,6 @@
 import {
-  READ_ONLY,
-  WRITE,
+  readOnlyHints,
+  writeHints,
   one,
   clientOf,
   registeredTool,
@@ -34,7 +34,7 @@ const registerSend = (provide: Provide): Register =>
       description: "Send a request to the owner's Claude Code project, which does it and replies.",
       inputSchema: toolSchemaOf(SendInput),
       outputSchema: toolSchemaOf(SendOutput),
-      annotations: WRITE,
+      annotations: writeHints(),
     },
     (input, ctx) =>
       sendText({ input, sender: clientOf(ctx) }).pipe(provide, runTool({ count: one })),
@@ -47,7 +47,7 @@ const registerList = (provide: Provide): Register =>
       description: "List requests sent with send_to_claude with their threads and replies.",
       inputSchema: toolSchemaOf(ListInput),
       outputSchema: toolSchemaOf(RepliesOutput),
-      annotations: READ_ONLY,
+      annotations: readOnlyHints(),
     },
     (input) =>
       listed({
@@ -67,7 +67,7 @@ const registerRoutineTool = (provide: Provide): Register =>
       description: "Register the claude.ai routine that wakes the project for send_to_claude.",
       inputSchema: toolSchemaOf(RoutineInput),
       outputSchema: toolSchemaOf(RoutineOutput),
-      annotations: WRITE,
+      annotations: writeHints(),
     },
     (input) => registerRoutine(input).pipe(provide, runTool({ count: one })),
   );
@@ -80,7 +80,7 @@ const registerUnregisterRoutineTool = (provide: Provide): Register =>
         "Remove a claude.ai routine registered with register_claude_routine. Omit project for the unnamed one.",
       inputSchema: toolSchemaOf(UnregisterInput),
       outputSchema: toolSchemaOf(UnregisterOutput),
-      annotations: WRITE,
+      annotations: writeHints(),
     },
     (input) =>
       unregisterRoutine(Option.fromNullishOr(input.project)).pipe(provide, runTool({ count: one })),

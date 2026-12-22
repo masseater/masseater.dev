@@ -1,5 +1,5 @@
-import { Ledger } from "@masseater.dev/exposure-protocol";
-import type { LedgerEntryValue, Report } from "@masseater.dev/exposure-protocol";
+import { ledgerSchema } from "@masseater.dev/exposure-protocol";
+import type { reportSchema } from "@masseater.dev/exposure-protocol";
 import {
   Array as Arr,
   Boolean as Bool,
@@ -16,6 +16,8 @@ import {
 import { queueRequest, readRow, swapRow } from "#/api/index.ts";
 import type { QueuedEnv } from "#/api/index.ts";
 import type { Claims } from "#/credential/index.ts";
+
+type LedgerEntryValue = ReturnType<typeof ledgerSchema>["Type"]["entries"][number];
 
 /** @hime5 repositories.exposure-ledger.ledger-key */
 const LEDGER_KEY = "exposure_ledger";
@@ -65,11 +67,11 @@ type Row<Codec extends Schema.Codec<unknown, string>> = Readonly<{
 export type Notice = Readonly<{
   env: QueuedEnv;
   claims: typeof Claims.Type;
-  report: typeof Report.Type;
+  report: ReturnType<typeof reportSchema>["Type"];
 }>;
 
 /** @hime5 repositories.exposure-ledger.ledger-json */
-export const LedgerJson = Schema.fromJsonString(Ledger);
+export const LedgerJson = Schema.fromJsonString(ledgerSchema());
 /** @hime5 repositories.exposure-ledger.report-json */
 export const ReportJson = Schema.fromJsonString(BoundedReport);
 /** @hime5 repositories.exposure-ledger.reported-json */

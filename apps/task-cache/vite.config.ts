@@ -15,8 +15,8 @@ const PROBE_NAMESPACE = "probe";
 export default defineConfig({
   run: {
     tasks: {
-      ...alchemyTasks,
-      ...d1Tasks,
+      ...alchemyTasks(),
+      ...d1Tasks(),
       "deploy:production": deployCheckedBy({
         stage: "prod",
         checks: [rejectsUnauthenticated(`https://${CACHE_HOST}/projects/${PROBE_NAMESPACE}/store`)],

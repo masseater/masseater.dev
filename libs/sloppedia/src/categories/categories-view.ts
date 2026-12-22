@@ -1,6 +1,6 @@
 import { Grid, Heading, Main } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import { Array as Arr, pipe } from "effect";
+import type { Html } from "effect/ui/html";
 
 import { categoriesOf } from "#/article/index.ts";
 import { messages } from "#/config/index.ts";
@@ -12,7 +12,7 @@ export const CategoriesView = <Msg>({
   html,
   config,
   articles,
-}: Listed<Msg>): HtmlElement<Msg, "main"> => {
+}: Listed<Msg>): ReturnType<Html.H<Msg>["main"]["attr"]> => {
   const sections = pipe(
     categoriesOf(articles),
     Arr.map((category) => CategorySection({ html, config, category })),

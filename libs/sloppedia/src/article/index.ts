@@ -1,4 +1,4 @@
-export { ArticleSchema, Frontmatter, articlesOf } from "./article.ts";
+export { articlesOf, articleSchema, frontmatterSchema } from "./article.ts";
 export type { Article, InfoboxRow } from "./article.ts";
 export { categoriesOf, randomOf, recentOf } from "./categories.ts";
 export type { WikiCategory } from "./categories.ts";

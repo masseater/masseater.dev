@@ -1,6 +1,5 @@
 import { shownList, verbatim } from "@r_masseater/plover";
-import { Cluster, Link, Stack, Text, Tone } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import { Cluster, Link, Stack, Text, tones } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Schema, String as Str, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -60,7 +59,7 @@ const TagChip = <Msg>({
   label: string;
   search: Readonly<{ tag?: string }>;
   current: boolean;
-}>): HtmlElement<Msg, "li"> => {
+}>): ReturnType<Html.H<Msg>["li"]["attr"]> => {
   const href = AppRoute.print(AppRoute.Slides({ search }));
   return html.li.key(label).children(Chip({ html, href, current }).children(label));
 };
@@ -73,7 +72,7 @@ const tagChips = <Msg>({
   html: Html.H<Msg>;
   decks: readonly DeckValue[];
   tag: Option.Option<string>;
-}>): readonly HtmlElement<Msg, "li">[] =>
+}>): readonly ReturnType<Html.H<Msg>["li"]["attr"]>[] =>
   pipe(
     tagsOf(decks),
     Arr.map((value) =>
@@ -84,11 +83,11 @@ const tagChips = <Msg>({
 const DeckLinks = <Msg>({
   html,
   deck,
-}: Readonly<{ html: Html.H<Msg>; deck: DeckValue }>): HtmlElement<Msg, "div"> => {
+}: Readonly<{ html: Html.H<Msg>; deck: DeckValue }>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const title = Text(Link(html, { href: deckUrl(deck.file), quiet: true }), {
     bold: true,
   }).children(verbatim(deck.title));
-  const pdf = Text(Link(html, { href: pdfUrl(deck.file), tone: Tone.primary }), {
+  const pdf = Text(Link(html, { href: pdfUrl(deck.file), tone: tones().primary }), {
     size: "xs",
   }).children(messages.text("slidesPagePdf"));
   return Cluster(html.div, { gap: "md", align: "baseline", justify: "between" }).children(
@@ -100,7 +99,7 @@ const DeckLinks = <Msg>({
 const DeckRow = <Msg>({
   html,
   deck,
-}: Readonly<{ html: Html.H<Msg>; deck: DeckValue }>): HtmlElement<Msg, "li"> =>
+}: Readonly<{ html: Html.H<Msg>; deck: DeckValue }>): ReturnType<Html.H<Msg>["li"]["attr"]> =>
   Row({
     html,
     lead: verbatim(dayOf(deck.updatedAt)),
@@ -115,7 +114,7 @@ const DeckList = <Msg>({
   html: Html.H<Msg>;
   decks: readonly DeckValue[];
   tag: Option.Option<string>;
-}>): HtmlElement<Msg, "div"> => {
+}>): ReturnType<Html.H<Msg>["div"]["attr"]> => {
   const all = TagChip({
     html,
     label: messages.text("slidesPageAll"),
@@ -139,7 +138,9 @@ const DeckList = <Msg>({
 const HitList = <Msg>({
   html,
   hits,
-}: Readonly<{ html: Html.H<Msg>; hits: readonly HitValue[] }>): HtmlElement<Msg, "ul"> =>
+}: Readonly<{ html: Html.H<Msg>; hits: readonly HitValue[] }>): ReturnType<
+  Html.H<Msg>["ul"]["attr"]
+> =>
   RowList({ html, label: messages.text("slidesPageHits") }).children(
     pipe(
       hits,

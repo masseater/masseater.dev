@@ -1,8 +1,12 @@
 import { FLOW_NODE_TYPE } from "@masseater.dev/portal-protocol";
-import type { Edge, RegisteredSeries } from "@r_masseater/plover/ui";
+import type { PlotNote, Series } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, String as Str, pipe } from "effect";
 
 import type { FlowNodeValue, MoneyFlowValue } from "#/money/index.ts";
+
+type Edge = Parameters<typeof PlotNote>[1]["x"];
+
+type RegisteredSeries = Parameters<typeof Series>[1]["series"];
 
 export type Tone = Extract<RegisteredSeries, "income" | "expense" | "total" | "savings">;
 

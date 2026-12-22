@@ -15,7 +15,6 @@
     "@distilled.cloud/cloudflare": "catalog:stack",
     "@masseater.dev/exposure-protocol": "workspace:*",
     "@masseater.dev/governor-demotions": "workspace:*",
-    "@masseater.dev/owner-stack": "workspace:*",
     "@r_masseater/cloudflare-site": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "alchemy": "catalog:stack",

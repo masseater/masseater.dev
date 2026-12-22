@@ -1,7 +1,8 @@
 import { CONVERSATION_SOURCES, SITE_ORIGIN } from "@masseater.dev/watashi-protocol";
-import type { ConversationSource } from "@masseater.dev/watashi-protocol";
 import { Config, String as Str } from "effect";
 import type { Option, Redacted } from "effect";
+
+type ConversationSource = (typeof CONVERSATION_SOURCES)[number];
 
 /**
  * @hime5 watashi.settings.service-token

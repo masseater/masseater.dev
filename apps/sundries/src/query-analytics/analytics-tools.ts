@@ -1,7 +1,6 @@
 import {
   failedAt,
-  READ_ONLY,
-  UpstreamFailed,
+  readOnlyHints,
   toolSchemaOf,
   registeredTool,
 } from "@masseater.dev/mcp-tool-call";
@@ -12,6 +11,8 @@ import { FetchHttpClient, HttpClient, HttpClientRequest, HttpClientResponse } fr
 import { runToolIn } from "#/api/index.ts";
 
 import { AnalyticsInput, DEFAULT_DAYS } from "./analytics-input.ts";
+
+type UpstreamFailed = ReturnType<ReturnType<typeof failedAt>>;
 
 /** @hime5 sundries.analytics-tools.query */
 type Query = Readonly<{ path: Option.Option<string>; days: number }>;
@@ -171,9 +172,7 @@ const readReport = Effect.fn(function* readReport(bindings: AnalyticsBindings, q
     Option.fromNullishOr(data),
     Option.flatMap((found) => Arr.head(found.viewer.accounts)),
     Effect.fromOption,
-    Effect.mapError(() =>
-      UpstreamFailed.make({ service: "cloudflare web analytics", message: messagesOf(errors) }),
-    ),
+    Effect.mapError(() => failedAt("cloudflare web analytics")(messagesOf(errors))),
   );
   return {
     window,
@@ -196,7 +195,7 @@ export const registerAnalyticsTools = (
       description: DESCRIPTION,
       inputSchema: INPUT_SCHEMA,
       outputSchema: OUTPUT_SCHEMA,
-      annotations: READ_ONLY,
+      annotations: readOnlyHints(),
     },
     (input) =>
       readReport(bindings, {

@@ -1,4 +1,4 @@
-import { OWNER_ID } from "@masseater.dev/repositories/github-oidc";
+import { ownerId } from "@masseater.dev/repositories/github-oidc";
 import { Effect, Option, Schema, String as Str, pipe } from "effect";
 
 import { TokenVerifier } from "#/admit-caller/token.ts";
@@ -56,7 +56,7 @@ const bearer = (request: Request): string => {
 };
 
 const ownsNamespace = (claims: Claimed, namespace: string): boolean =>
-  claims.repository_owner_id === OWNER_ID && Str.endsWith(`/${namespace}`)(claims.repository);
+  claims.repository_owner_id === ownerId() && Str.endsWith(`/${namespace}`)(claims.repository);
 
 const runOf = (claims: Claimed): CiRun => ({
   publicRepository: claims.repository_visibility === PUBLIC,

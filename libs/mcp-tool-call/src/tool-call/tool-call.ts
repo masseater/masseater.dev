@@ -40,14 +40,22 @@ const ONE = 1;
 /** @hime5 mcp-tool-call.tool-call.no-project */
 export const NO_PROJECT = "";
 
+export const noProject = (): typeof NO_PROJECT => NO_PROJECT;
+
 /** @hime5 mcp-tool-call.tool-call.write */
 export const WRITE = { readOnlyHint: false, destructiveHint: false, openWorldHint: false };
+
+export const writeHints = (): typeof WRITE => WRITE;
 
 /** @hime5 mcp-tool-call.tool-call.overwrite */
 export const OVERWRITE = { readOnlyHint: false, destructiveHint: true, openWorldHint: false };
 
+export const overwriteHints = (): typeof OVERWRITE => OVERWRITE;
+
 /** @hime5 mcp-tool-call.tool-call.read-only */
 export const READ_ONLY = { readOnlyHint: true, openWorldHint: false };
+
+export const readOnlyHints = (): typeof READ_ONLY => READ_ONLY;
 
 export const one = (): number => ONE;
 

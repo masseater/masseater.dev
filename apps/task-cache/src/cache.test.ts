@@ -1,11 +1,13 @@
 import { makeD1, makeR2 } from "@r_masseater/d1-test";
-import type { AnalyticsEngineDataPoint } from "@r_masseater/workers-otel/analytics-engine";
+import type { toAnalyticsDataPoint } from "@r_masseater/workers-otel/analytics-engine";
 import { Array as Arr, Effect, Option, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
 import type { CacheBindings, ObjectStore, StoredObject } from "#/cache-store.ts";
 
 import { fetchCache } from "./cache.ts";
+
+type AnalyticsEngineDataPoint = ReturnType<typeof toAnalyticsDataPoint>;
 
 /** @hime5 task-cache.cache.test.http-not-found */
 const HTTP_NOT_FOUND = 404;

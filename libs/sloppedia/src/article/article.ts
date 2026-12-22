@@ -44,6 +44,8 @@ export const Frontmatter = Schema.Struct({
   infobox: Infobox,
 });
 
+export const frontmatterSchema = (): typeof Frontmatter => Frontmatter;
+
 export type InfoboxRow = typeof InfoboxRowSchema.Type;
 
 /** @hime5 sloppedia.article.article-schema */
@@ -56,6 +58,8 @@ export const ArticleSchema = Schema.Struct({
   tags: Schema.Array(Schema.String),
   infobox: Schema.Array(InfoboxRowSchema),
 });
+
+export const articleSchema = (): typeof ArticleSchema => ArticleSchema;
 
 export type Article = typeof ArticleSchema.Type;
 

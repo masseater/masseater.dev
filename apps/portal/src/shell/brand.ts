@@ -1,6 +1,5 @@
 import { verbatim } from "@r_masseater/plover";
 import { Icon, Link, SidebarItem, SidebarLabel, Stack, Text } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
 import type { Html } from "effect/ui/html";
 import { LayoutDashboard } from "lucide";
 
@@ -13,7 +12,9 @@ import type { ShellMessageValue } from "./shell-message.ts";
 const OWNER = "masseater";
 
 /** @stability experimental */
-export const Brand = (html: Html.H<ShellMessageValue>): HtmlElement<ShellMessageValue, "a"> => {
+export const Brand = (
+  html: Html.H<ShellMessageValue>,
+): ReturnType<Html.H<ShellMessageValue>["a"]["attr"]> => {
   const owner = Text(html.span, { bold: true, truncate: true }).children(verbatim(OWNER));
   const site = Text(html.span, { size: "xs", quiet: true, truncate: true }).children(
     verbatim(SITE_NAME),

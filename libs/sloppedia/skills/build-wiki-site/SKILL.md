@@ -4,7 +4,7 @@ description: >
   Use when a site must show its articles as a Wikipedia-style wiki with @r_masseater/sloppedia:
   defineSloppedia and githubSource for the config, WikiLayout around the pages, and MainView,
   CategoriesView and ArticleView for the main page, the category index and an article. Covers
-  basePath, the source and history links, headingsOf, the messages catalog and the rule that
+  basePath, the source and history links, headingsOf, the siteMessages catalog and the rule that
   basePath, repository and directory carry no stray slash.
 ---
 
@@ -77,15 +77,15 @@ ArticleView({
 - `body` is the list of views that the article's Markdown renders to.
 - `headingsOf` reads the table of contents of a compiled article, a list of `{ id, value, children? }` with `children` as `{ id, value }`, and returns the headings that `ArticleView` lists with section numbers. It drops the section with the id `footnote-label`, and anything that is not such a list gives no headings, so no table of contents is shown.
 
-### Take the page titles from messages
+### Take the page titles from siteMessages
 
-`messages` is the catalog of every label the views show, in `ja` and `en`, with `ja` as the default. Use it for the `<title>` of the pages so that they match the header.
+`siteMessages()` is the catalog of every label the views show, in `ja` and `en`, with `ja` as the default. Use it for the `<title>` of the pages so that they match the header.
 
 ```ts
-import { messages } from "@r_masseater/sloppedia";
+import { siteMessages } from "@r_masseater/sloppedia";
 
-messages.text("mainPage");
-messages.text("categories");
+siteMessages().text("mainPage");
+siteMessages().text("categories");
 ```
 
 ## Common mistakes

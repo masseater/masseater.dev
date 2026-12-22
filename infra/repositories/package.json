@@ -11,7 +11,7 @@
     "./access-sites": "./src/access-sites.ts",
     "./oauth-targets": "./src/oauth-targets.ts",
     "./github-oidc": "./src/github-oidc.ts",
-    "./credential-broker": "./src/credential-broker.ts"
+    "./credential-broker": "./src/credential-broker-contracts.ts"
   },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",

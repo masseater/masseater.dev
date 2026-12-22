@@ -1,6 +1,5 @@
 import { shown, verbatim } from "@r_masseater/plover";
-import { Link, Text, Tone } from "@r_masseater/plover/ui";
-import type { HtmlElement } from "@r_masseater/plover/ui";
+import { Link, Text, tones } from "@r_masseater/plover/ui";
 import { Array as Arr, Option, Schema, pipe } from "effect";
 import { Html } from "effect/ui/html";
 
@@ -14,7 +13,9 @@ import type { ConversationValue, UtteranceValue } from "#/watashi/index.ts";
 const UtteranceRow = <Msg>({
   html,
   utterance,
-}: Readonly<{ html: Html.H<Msg>; utterance: UtteranceValue }>): HtmlElement<Msg, "li"> =>
+}: Readonly<{ html: Html.H<Msg>; utterance: UtteranceValue }>): ReturnType<
+  Html.H<Msg>["li"]["attr"]
+> =>
   Row({
     html,
     lead: verbatim(jstMinute(utterance.timestamp)),
@@ -25,8 +26,8 @@ const Utterances = <Msg>({
   html,
   utterances,
 }: Readonly<{ html: Html.H<Msg>; utterances: readonly UtteranceValue[] }>):
-  | HtmlElement<Msg, "p">
-  | HtmlElement<Msg, "ul"> =>
+  | ReturnType<Html.H<Msg>["p"]["attr"]>
+  | ReturnType<Html.H<Msg>["ul"]["attr"]> =>
   Arr.match(utterances, {
     onEmpty: () =>
       Text(html.p, { size: "sm", quiet: true }).children(messages.text("conversationPageEmpty")),
@@ -42,9 +43,8 @@ const Utterances = <Msg>({
 const MoreLink = <Msg>({
   html,
   conversation,
-}: Readonly<{ html: Html.H<Msg>; conversation: ConversationValue }>): HtmlElement<
-  Msg,
-  "a"
+}: Readonly<{ html: Html.H<Msg>; conversation: ConversationValue }>): ReturnType<
+  Html.H<Msg>["a"]["attr"]
 > | null =>
   pipe(
     Option.fromUndefinedOr(conversation.nextCursor),
@@ -56,7 +56,7 @@ const MoreLink = <Msg>({
             search: { cursor },
           }),
         ),
-        tone: Tone.primary,
+        tone: tones().primary,
       }).children(messages.text("conversationPageMore")),
     ),
     Option.getOrNull,
