@@ -1129,6 +1129,9 @@ importers:
       '@distilled.cloud/cloudflare':
         specifier: catalog:stack
         version: 1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
+      '@masseater.dev/exposure-protocol':
+        specifier: workspace:*
+        version: link:../../libs/exposure-protocol
       '@masseater.dev/governor-demotions':
         specifier: workspace:*
         version: link:../../libs/governor-demotions
