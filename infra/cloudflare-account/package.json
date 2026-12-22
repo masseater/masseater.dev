@@ -13,6 +13,7 @@
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
     "@distilled.cloud/cloudflare": "catalog:stack",
+    "@masseater.dev/exposure-protocol": "workspace:*",
     "@masseater.dev/governor-demotions": "workspace:*",
     "@masseater.dev/owner-stack": "workspace:*",
     "@r_masseater/cloudflare-site": "catalog:",
