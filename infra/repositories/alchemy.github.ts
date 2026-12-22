@@ -114,6 +114,11 @@ const PUBLIC_PROFILES: Profiles = {
       "Reads REAPER project files (.rpp) as typed TypeScript modules, with a Vite plugin and a demo site",
     homepage: "https://masseater.dev/rpp-kit/",
   },
+  "fallow-wind": {
+    description:
+      "A single-player hunting game that runs in the browser with WebGPU and makes everything from code",
+    homepage: "https://masseater.dev/fallow-wind/",
+  },
   portfolio: {
     description: "The masseater.dev site: blog, Slog and the list of projects",
     homepage: "https://masseater.dev",
