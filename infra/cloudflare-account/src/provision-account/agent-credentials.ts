@@ -28,14 +28,17 @@ const OBSERVABILITY_PERMISSION_GROUPS: ApiToken.PermissionGroupName[] = [
   "Workers Scripts Read",
 ];
 
-/** @hime5 cloudflare-account.agent-credentials.mcp-portal-stack */
-const MCP_PORTAL_STACK = { stack: "mcp-portal", stage: "prod" } as const;
+/** @hime5 cloudflare-account.agent-credentials.prod */
+const PROD = "prod";
 
 const issued = (secret: Redacted.Redacted | undefined): Effect.Effect<Redacted.Redacted> =>
   Effect.fromOption(Option.fromNullishOr(secret)).pipe(Effect.orDie);
 
 const mcpServiceToken = Effect.fn(function* mcpServiceToken(bucketName: Output<string>) {
-  const token = yield* Access.ServiceToken.ref("McpServiceToken", MCP_PORTAL_STACK);
+  const token = yield* Access.ServiceToken.ref("McpServiceToken", {
+    stack: "mcp-portal",
+    stage: PROD,
+  });
   yield* BucketObject("McpAccessClientId", {
     bucketName,
     key: MCP_ACCESS_CLIENT_ID_KEY,

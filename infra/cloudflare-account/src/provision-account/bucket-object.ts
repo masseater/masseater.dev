@@ -7,7 +7,7 @@ import { Effect, Redacted } from "effect";
 /** @hime5 cloudflare-account.bucket-object.bucket-object */
 const BUCKET_OBJECT = "MasseaterDev.BucketObject";
 
-type BucketObjectResource = Resource<
+export type BucketObjectResource = Resource<
   typeof BUCKET_OBJECT,
   Readonly<{ bucketName: string; key: string; value: Redacted.Redacted }>,
   Readonly<{ accountId: string; bucketName: string; key: string }>
