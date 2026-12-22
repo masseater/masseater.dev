@@ -81,12 +81,7 @@ const DENIED_CLAIMS: readonly (typeof Claims.Type)[] = [
   claimsFor({
     repository: "ecosystems",
     repositoryId: ECOSYSTEMS_ID,
-    workflow: "verify.yml",
-  }),
-  claimsFor({
-    repository: "ecosystems",
-    repositoryId: ECOSYSTEMS_ID,
-    workflow: "publish.yml",
+    workflow: "daily.yml",
   }),
   BASE_CLAIMS,
   claimsFor({
@@ -118,11 +113,11 @@ const DENIED_CLAIMS: readonly (typeof Claims.Type)[] = [
   }),
   {
     ...claimsFor({
-      repository: "ecosystems",
-      repositoryId: ECOSYSTEMS_ID,
-      workflow: "daily.yml",
+      repository: "awesome-effect-ts-libraries",
+      repositoryId: AWESOME_ID,
+      workflow: "refresh.yml",
     }),
-    workflow_ref: "masseater/ecosystems/scripts/daily.yml@refs/heads/main",
+    workflow_ref: "masseater/awesome-effect-ts-libraries/scripts/refresh.yml@refs/heads/main",
   },
 ];
 
@@ -138,20 +133,8 @@ test("許可されたワークフローには CLAUDE_CODE_OAUTH_TOKEN を払い�
           workflow: "refresh.yml",
         }),
       });
-      const ecosystemsDaily = yield* issueSharedKeys({
-        token: FAKE_TOKEN,
-        grants: REAL_SHARED_GRANTS,
-        claims: claimsFor({
-          repository: "ecosystems",
-          repositoryId: ECOSYSTEMS_ID,
-          workflow: "daily.yml",
-        }),
-      });
 
       expect(refresh).toStrictEqual(
-        Option.some({ claudeCodeOauthToken: "fake-claude-oauth-token" }),
-      );
-      expect(ecosystemsDaily).toStrictEqual(
         Option.some({ claudeCodeOauthToken: "fake-claude-oauth-token" }),
       );
     }),

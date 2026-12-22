@@ -125,9 +125,10 @@ test("agent-plugins の verify.yml は実テーブルで許可され、metadata:
   expect(isSharedGranted(BROKER_GRANTS.shared)(agentPluginsVerify)).toBe(false);
 });
 
-test("oxlint の 2 ライブラリ・sts2・pod-rattle と切り出した 11 リポジトリの verify.yml と cache.yml は実テーブルで許可される", () => {
+test("ecosystems・oxlint の 2 ライブラリ・sts2・pod-rattle と切り出した 11 リポジトリの verify.yml と cache.yml は実テーブルで許可される", () => {
   const jobs = pipe(
     [
+      { repository: "ecosystems", id: "1473813525" },
       { repository: "oxlint-typed-rules", id: "1503930287" },
       { repository: "oxlint-plugin-decision", id: "1503940227" },
       { repository: "sts2", id: "1504132690" },
@@ -210,15 +211,10 @@ test("shared の実テーブルは許可されたリポジトリとワークフ�
     ...jobIn({ repository: "ecosystems", workflow: "daily.yml" }),
     repository_id: "1473813525",
   };
-  const ecosystemsVerify = {
-    ...jobIn({ repository: "ecosystems", workflow: "verify.yml" }),
-    repository_id: "1473813525",
-  };
 
   expect(isSharedGranted(BROKER_GRANTS.shared)(awesomeRefresh)).toBe(true);
   expect(isSharedGranted(BROKER_GRANTS.shared)(awesomeVerify)).toBe(false);
-  expect(isSharedGranted(BROKER_GRANTS.shared)(ecosystemsDaily)).toBe(true);
-  expect(isSharedGranted(BROKER_GRANTS.shared)(ecosystemsVerify)).toBe(false);
+  expect(isSharedGranted(BROKER_GRANTS.shared)(ecosystemsDaily)).toBe(false);
   expect(isSharedGranted(BROKER_GRANTS.shared)(PUSH)).toBe(false);
 });
 
