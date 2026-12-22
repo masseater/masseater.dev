@@ -1,8 +1,9 @@
 import { CredentialsFromEnv } from "@distilled.cloud/github/Credentials";
 import { publicCheckouts } from "@masseater.dev/public-checkouts";
-import { fail, finished, mask } from "@r_masseater/node-repo/github-workflow";
-import { runMainWith } from "@r_masseater/node-repo/node-main";
-import { Array as Arr, Console, Effect, String as Str, pipe } from "effect";
+import { mask } from "@r_masseater/node-repo/actions";
+import { run } from "@r_masseater/node-repo/process";
+import { Array as Arr, Console, Effect, Schema, String as Str, pipe } from "effect";
+import { Command } from "effect/cli";
 
 import { installedRepositories } from "#/manage-repositories/index.ts";
 
@@ -14,14 +15,20 @@ const SPECIAL = /[.[\]*^$()+?{}|\\]/gu;
 /** @hime5 repositories.private-names-command.separator */
 const SEPARATOR = /[-_]/gu;
 
-/** @hime5 repositories.private-names-command.success */
-const SUCCESS = 0;
-
 /** @hime5 repositories.private-names-command.no-match */
 const NO_MATCH = 1;
 
 /** @hime5 repositories.private-names-command.file-and-line */
 const FILE_AND_LINE = 2;
+
+const taggedError = Schema.TaggedError;
+
+class PrivateNamesUnsafe extends taggedError<
+  PrivateNamesUnsafe,
+  { readonly brand: unique symbol }
+>()("PrivateNamesUnsafe", {
+  message: Schema.String,
+}) {}
 
 const outsideIdentifiers = (pattern: string): string =>
   `(^|[^A-Za-z0-9_])${pattern}([^A-Za-z0-9_]|$)`;
@@ -41,13 +48,14 @@ const hitsIn = Effect.fn(function* hitsIn({
   checkout: { repository, directory },
   regex,
 }: Readonly<{ checkout: Checkout; regex: string }>) {
-  const { output, code } = yield* finished({
-    command: "git",
-    args: ["-C", directory, "grep", "-n", "-I", "-i", "-E", regex],
-  });
-  if (code !== SUCCESS && code !== NO_MATCH) {
-    return yield* fail(`git grep failed in ${repository}`);
-  }
+  const output = yield* run("git", ["-C", directory, "grep", "-n", "-I", "-i", "-E", regex]).pipe(
+    Effect.catchTag("CommandFailed", ({ code }) => {
+      if (code === NO_MATCH) {
+        return Effect.succeed("");
+      }
+      return PrivateNamesUnsafe.make({ message: `git grep failed in ${repository}` });
+    }),
+  );
   return pipe(
     Str.split("\n")(output),
     Arr.filter(Str.isNonEmpty),
@@ -65,7 +73,9 @@ const privateRegex = Effect.gen(function* privateRegex() {
     Arr.map(({ name }) => name),
   );
   if (!Arr.isReadonlyArrayNonEmpty(names)) {
-    return yield* fail("The GitHub App listed no private repository");
+    return yield* PrivateNamesUnsafe.make({
+      message: "The GitHub App listed no private repository",
+    });
   }
   yield* Effect.forEach(names, mask, { concurrency: 1, discard: true });
   return pipe(names, Arr.flatMap(patternsOf), Arr.join("|"));
@@ -83,13 +93,17 @@ const privateNames = Effect.gen(function* privateNames() {
     discard: true,
   });
   if (Arr.isReadonlyArrayNonEmpty(hits)) {
-    return yield* fail(`${Arr.length(hits)} lines name a private repository`);
+    return yield* PrivateNamesUnsafe.make({
+      message: `${Arr.length(hits)} lines name a private repository`,
+    });
   }
   return Arr.length(hits);
 });
 
-export const runPrivateNames = (): void => {
-  runMainWith({ serviceName: "private-names", services: CredentialsFromEnv })(
-    privateNames.pipe(Effect.scoped),
-  );
-};
+/**
+ * @hime5 repositories.private-names-command.command
+ * @internal
+ */
+export const command = Command.make("private-names", {}, () =>
+  privateNames.pipe(Effect.scoped),
+).pipe(Command.provide(CredentialsFromEnv));

@@ -1,4 +1,4 @@
-import { groupsOf } from "@r_masseater/node-repo/text";
+import { groupsOf } from "@r_masseater/quinvaro";
 import { DateTime, Option, String as Str, pipe } from "effect";
 
 /** @hime5 watashi-mcp.csv-cells.date-parts */

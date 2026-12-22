@@ -1,1 +1,1 @@
-export { runCheckWorkerSampling } from "./sampling-guard.ts";
+export { checkWorkerSampling } from "./sampling-guard.ts";

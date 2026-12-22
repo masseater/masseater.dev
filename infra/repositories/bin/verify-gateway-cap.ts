@@ -1,8 +1,6 @@
 #!/usr/bin/env node
-import { enableCompileCache } from "node:module";
+import { start } from "@r_masseater/node-repo/command";
 
-enableCompileCache();
+import manifest from "#package.json" with { type: "json" };
 
-const { runVerifyGatewayCap } = await import("#/verify-gateway-cap-command.ts");
-
-runVerifyGatewayCap();
+start(manifest, import("#/verify-gateway-cap-command.ts"));

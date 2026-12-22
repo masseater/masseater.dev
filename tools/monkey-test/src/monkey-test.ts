@@ -116,8 +116,11 @@ const monkey = Effect.fn(function* monkey(options: Options) {
   });
 });
 
-/** @hime5 monkey-test.monkey-test.command */
-const command = Command.make(
+/**
+ * @hime5 monkey-test.monkey-test.monkey-test
+ * @internal
+ */
+export const monkeyTest = Command.make(
   "monkey-test",
   {
     hosts: Flag.String("host").pipe(Flag.atLeast(ANY_COUNT)),
@@ -130,9 +133,3 @@ const command = Command.make(
   },
   monkey,
 );
-
-/**
- * @hime5 monkey-test.monkey-test.monkey-test
- * @internal
- */
-export const monkeyTest = Command.run(command, { version: "0.0.0" });

@@ -1,4 +1,4 @@
-import { finished } from "@r_masseater/node-repo/github-workflow";
+import { run } from "@r_masseater/node-repo/process";
 import {
   Array as Arr,
   Config,
@@ -14,16 +14,13 @@ import {
 import type { ChildProcessSpawner } from "effect/process";
 
 /** @hime5 repository-ci.snapshot.processes */
-const PROCESSES = {
-  command: "ps",
-  args: ["-eo", "pid,ppid,etimes,stat,pcpu,wchan:32,args", "--forest", "--width", "300"],
-};
+const PROCESSES = ["-eo", "pid,ppid,etimes,stat,pcpu,wchan:32,args", "--forest", "--width", "300"];
 
 /** @hime5 repository-ci.snapshot.sockets */
-const SOCKETS = { command: "ss", args: ["-tnp"] };
+const SOCKETS = ["-tnp"];
 
 /** @hime5 repository-ci.snapshot.node-processes */
-const NODE_PROCESSES = { command: "pgrep", args: ["^(node|node-MainThread)$"] };
+const NODE_PROCESSES = ["^(node|node-MainThread)$"];
 
 /** @hime5 repository-ci.snapshot.report-signal */
 const REPORT_SIGNAL = "SIGUSR2";
@@ -46,18 +43,15 @@ class SignalFailed extends taggedError<SignalFailed, { readonly brand: unique sy
 ) {}
 
 /** @hime5 repository-ci.snapshot.unavailable */
-const unavailable = { output: "unavailable", code: 1 } as const;
+const UNAVAILABLE = "unavailable";
 
-/** @hime5 repository-ci.snapshot.finished */
-type Finished = Readonly<{ output: string; code: number }>;
+const shown = (
+  program: string,
+  args: readonly string[],
+): Effect.Effect<string, never, ChildProcessSpawner.ChildProcessSpawner> =>
+  run(program, args).pipe(Effect.orElseSucceed(() => UNAVAILABLE));
 
-const collect = (
-  command: Readonly<{ command: string; args: readonly string[] }>,
-): Effect.Effect<Finished, never, ChildProcessSpawner.ChildProcessSpawner> =>
-  finished(command).pipe(Effect.orElseSucceed(() => unavailable));
-
-const section = (title: string, { output }: Readonly<{ output: string }>): string =>
-  `== ${title}\n${output}`;
+const section = (title: string, output: string): string => `== ${title}\n${output}`;
 
 /**
  * @hime5 repository-ci.snapshot.hang-directory
@@ -106,7 +100,7 @@ const signalled = (pid: string): Effect.Effect<void> =>
   }).pipe(Effect.ignore);
 
 const reportNodeProcesses = Effect.fn(function* reportNodeProcesses(stack: string) {
-  const { output } = yield* collect(NODE_PROCESSES);
+  const output = yield* run("pgrep", NODE_PROCESSES).pipe(Effect.orElseSucceed(() => ""));
   const pids = pipe(
     output,
     Str.linesIterator,
@@ -129,7 +123,7 @@ export const snapshotAfter = Effect.fn(function* snapshotAfter(
   wait: Duration.Duration,
 ) {
   yield* Effect.sleep(wait);
-  const [processes, sockets] = yield* Effect.all([collect(PROCESSES), collect(SOCKETS)], {
+  const [processes, sockets] = yield* Effect.all([shown("ps", PROCESSES), shown("ss", SOCKETS)], {
     concurrency: "unbounded",
   });
   const report = `${stack} has not finished after ${Duration.format(wait)}\n${section("processes", processes)}\n${section("sockets", sockets)}`;

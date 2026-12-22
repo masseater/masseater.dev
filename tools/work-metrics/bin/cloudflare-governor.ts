@@ -1,13 +1,8 @@
-import { enableCompileCache } from "node:module";
+#!/usr/bin/env node
+import { start } from "@r_masseater/node-repo/command";
 
-enableCompileCache();
+import manifest from "#package.json" with { type: "json" };
 
-const { runMainWith } = await import("@r_masseater/node-repo/node-main");
-const { Command } = await import("effect/cli");
-const { cloudflare, cloudflareGovernorCommand } = await import("#/cloudflare-governor-command.ts");
-const { default: pkg } = await import("#package.json", { with: { type: "json" } });
+const { cloudflareGovernorCommand: command } = await import("#/cloudflare-governor-command.ts");
 
-cloudflareGovernorCommand.pipe(
-  Command.run({ version: pkg.version }),
-  runMainWith({ serviceName: pkg.name, services: cloudflare }),
-);
+start(manifest, { command });

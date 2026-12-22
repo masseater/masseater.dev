@@ -5,7 +5,8 @@
   "description": "Daily check that the Workers AI models used in the owner's public repositories are not scheduled for deprecation.",
   "type": "module",
   "imports": {
-    "#/*": "./src/*"
+    "#/*": "./src/*",
+    "#package.json": "./package.json"
   },
   "dependencies": {
     "@distilled.cloud/github": "catalog:",

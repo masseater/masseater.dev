@@ -1,9 +1,10 @@
-import { enableCompileCache } from "node:module";
+#!/usr/bin/env node
+import { start } from "@r_masseater/node-repo/command";
 
-enableCompileCache();
+import manifest from "#package.json" with { type: "json" };
 
 const { CredentialsFromEnv } = await import("@distilled.cloud/github/Credentials");
-const { runMainWith } = await import("@r_masseater/node-repo/node-main");
+const { Command } = await import("effect/cli");
 const { monkeyTest } = await import("#/monkey-test.ts");
 
-runMainWith({ serviceName: "monkey-test", services: CredentialsFromEnv })(monkeyTest);
+start(manifest, { command: monkeyTest.pipe(Command.provide(CredentialsFromEnv)) });

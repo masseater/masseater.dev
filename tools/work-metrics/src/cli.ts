@@ -1,5 +1,7 @@
 import { Command } from "effect/cli";
 
+import { githubCredentials } from "#/api/index.ts";
+
 import { ciCommand } from "./ci-command.ts";
 import { claudeCommand } from "./claude-command.ts";
 import { cloudflareCommand } from "./cloudflare-command.ts";
@@ -24,4 +26,5 @@ export const cli = Command.make("work-metrics").pipe(
     spansCommand,
     ciCommand,
   ]),
+  Command.provide(githubCredentials),
 );

@@ -1,4 +1,4 @@
-import { groupsOf } from "@r_masseater/node-repo/text";
+import { groupsOf } from "@r_masseater/quinvaro";
 import {
   Array as Arr,
   Option,

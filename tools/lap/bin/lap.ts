@@ -1,10 +1,8 @@
 #!/usr/bin/env node
-import { enableCompileCache } from "node:module";
+import { start } from "@r_masseater/node-repo/command";
 
-enableCompileCache();
+import manifest from "#package.json" with { type: "json" };
 
-const { runMain } = await import("@r_masseater/node-repo/node-main");
-const { Effect } = await import("effect");
-const { lap } = await import("#/lap.ts");
+const { lap: command } = await import("#/lap.ts");
 
-lap.pipe(Effect.scoped, runMain("lap"));
+start(manifest, { command });

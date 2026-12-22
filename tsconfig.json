@@ -35,15 +35,17 @@
           "@r_masseater/quinvaro"
         ],
         "allowedExperimentalApis": [
-          "effect/ui",
+          "@r_masseater/agent-effect-plugins",
           "@r_masseater/cloudflare-site",
-          "@r_masseater/plover",
-          "portal",
-          "sloppedia",
           "@r_masseater/entry-markdown",
-          "@r_masseater/node-repo/sqlite-store",
+          "@r_masseater/morvexa",
+          "@r_masseater/node-repo",
+          "@r_masseater/plover",
           "@r_masseater/sloppedia",
           "@r_masseater/workers-otel/security-headers",
+          "effect/ui",
+          "portal",
+          "sloppedia",
           "watashi-mcp"
         ],
         "allowedUnstableApis": [

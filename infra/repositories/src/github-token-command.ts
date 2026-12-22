@@ -1,7 +1,7 @@
 import { Credentials } from "@distilled.cloud/github/Credentials";
-import { fail, mask, setEnv } from "@r_masseater/node-repo/github-workflow";
-import { runMain } from "@r_masseater/node-repo/node-main";
-import { Array as Arr, Effect, Option, Redacted, pipe } from "effect";
+import { mask, setEnv } from "@r_masseater/node-repo/actions";
+import { Array as Arr, Effect, Option, Redacted, Schema, pipe } from "effect";
+import { Command } from "effect/cli";
 
 import { brokerIdToken, issued } from "#/credential/index.ts";
 import { installedRepositories } from "#/manage-repositories/index.ts";
@@ -15,6 +15,15 @@ const USER_AGENT = "masseater.dev";
 /** @hime5 repositories.github-token-command.missing-from-broker */
 const MISSING_FROM_BROKER =
   "The credential broker returned no GitHub token: check https://credentials.masseater.dev/github-app and the broker logs";
+
+const taggedError = Schema.TaggedError;
+
+class TokenMissing extends taggedError<TokenMissing, { readonly brand: unique symbol }>()(
+  "TokenMissing",
+  {
+    message: Schema.String,
+  },
+) {}
 
 const maskPrivateNames = Effect.fn(function* maskPrivateNames(token: string) {
   const credentials = Effect.succeed({
@@ -38,7 +47,10 @@ const brokerGitHubToken = Effect.gen(function* brokerGitHubToken() {
   yield* mask(oidc);
   const token = yield* issued({ only: "github", field: "githubToken", oidc }).pipe(
     Effect.flatMap(
-      Option.match({ onNone: () => fail(MISSING_FROM_BROKER), onSome: Effect.succeed }),
+      Option.match({
+        onNone: () => TokenMissing.make({ message: MISSING_FROM_BROKER }),
+        onSome: Effect.succeed,
+      }),
     ),
   );
   yield* mask(token);
@@ -46,6 +58,8 @@ const brokerGitHubToken = Effect.gen(function* brokerGitHubToken() {
   yield* setEnv({ GITHUB_TOKEN: token });
 });
 
-export const runGithubToken = (): void => {
-  runMain("broker-github-token")(brokerGitHubToken);
-};
+/**
+ * @hime5 repositories.github-token-command.command
+ * @internal
+ */
+export const command = Command.make("github-token", {}, () => brokerGitHubToken);

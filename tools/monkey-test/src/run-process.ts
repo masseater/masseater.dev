@@ -1,7 +1,8 @@
-import { plainText } from "@r_masseater/node-repo/process";
 import { Duration, Effect, Function as Fn, Option } from "effect";
 import type { PlatformError, Scope } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
+
+import { plainText } from "#/plain-text.ts";
 
 /** @hime5 monkey-test.run-process.process-input */
 export type ProcessInput = Readonly<{

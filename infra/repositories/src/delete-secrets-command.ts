@@ -1,8 +1,7 @@
 import { deleteRepoSecret, listRepoSecrets } from "@distilled.cloud/github/actions";
 import { CredentialsFromEnv } from "@distilled.cloud/github/Credentials";
-import { fail } from "@r_masseater/node-repo/github-workflow";
-import { runMainWith } from "@r_masseater/node-repo/node-main";
-import { Array as Arr, Console, Effect, Stream } from "effect";
+import { Array as Arr, Console, Effect, Schema, Stream } from "effect";
+import { Command } from "effect/cli";
 
 import { OWNER } from "#/credential/index.ts";
 import { requestedNames, requestedRepositories } from "#/manage-repositories/index.ts";
@@ -12,6 +11,15 @@ const BROKER_REPOSITORY = "masseater.dev";
 
 /** @hime5 repositories.delete-secrets-command.page-size */
 const PAGE_SIZE = 100;
+
+const taggedError = Schema.TaggedError;
+
+class SecretsKept extends taggedError<SecretsKept, { readonly brand: unique symbol }>()(
+  "SecretsKept",
+  {
+    message: Schema.String,
+  },
+) {}
 
 const deleteFrom = Effect.fn(function* deleteFrom(
   target: Readonly<{ repo: string; secrets: readonly string[] }>,
@@ -40,7 +48,9 @@ const deleteSecrets = Effect.gen(function* deleteSecrets() {
   const secrets = yield* requestedNames("SECRETS");
   const repositories = yield* requestedRepositories("REPOSITORIES");
   if (Arr.contains(repositories, BROKER_REPOSITORY)) {
-    return yield* fail(`${BROKER_REPOSITORY} holds the broker's own secrets`);
+    return yield* SecretsKept.make({
+      message: `${BROKER_REPOSITORY} holds the broker's own secrets`,
+    });
   }
   yield* Effect.forEach(repositories, (repo) => deleteFrom({ repo, secrets }), {
     concurrency: 1,
@@ -49,6 +59,10 @@ const deleteSecrets = Effect.gen(function* deleteSecrets() {
   return Arr.length(repositories);
 });
 
-export const runDeleteSecrets = (): void => {
-  runMainWith({ serviceName: "delete-secrets", services: CredentialsFromEnv })(deleteSecrets);
-};
+/**
+ * @hime5 repositories.delete-secrets-command.command
+ * @internal
+ */
+export const command = Command.make("delete-secrets", {}, () => deleteSecrets).pipe(
+  Command.provide(CredentialsFromEnv),
+);

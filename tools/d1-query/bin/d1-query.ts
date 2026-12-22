@@ -1,7 +1,6 @@
-import { enableCompileCache } from "node:module";
+#!/usr/bin/env node
+import { start } from "@r_masseater/node-repo/command";
 
-enableCompileCache();
+import manifest from "#package.json" with { type: "json" };
 
-const { runD1Query } = await import("#/d1-query-command.ts");
-
-runD1Query();
+start(manifest, import("#/d1-query-command.ts"));

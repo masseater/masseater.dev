@@ -1,5 +1,7 @@
+import { CredentialsFromEnv } from "@distilled.cloud/github/Credentials";
 import { publicCheckouts } from "@masseater.dev/public-checkouts";
 import { Array as Arr, Console, Effect, pipe } from "effect";
+import { Command } from "effect/cli";
 
 import { WatchBroken, watched } from "./watch.ts";
 
@@ -32,4 +34,6 @@ const watchAll = Effect.fn(function* watchAll() {
  * @hime5 upstream-check.check.check
  * @internal
  */
-export const check = Effect.scoped(watchAll());
+export const check = Command.make("upstream-check", {}, () => Effect.scoped(watchAll())).pipe(
+  Command.provide(CredentialsFromEnv),
+);

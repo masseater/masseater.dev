@@ -1,5 +1,4 @@
 import { createAiGateway, deleteAiGateway } from "@distilled.cloud/cloudflare/ai-gateway";
-import { runMainWith } from "@r_masseater/node-repo/node-main";
 import {
   Array as Arr,
   Config,
@@ -11,6 +10,7 @@ import {
   Stream,
   pipe,
 } from "effect";
+import { Command } from "effect/cli";
 import { HttpBody, HttpClient, HttpClientRequest } from "effect/http";
 
 import { cloudflare } from "#/cloudflare-layer.ts";
@@ -124,6 +124,10 @@ const verifyGatewayCap = Effect.gen(function* verifyGatewayCap() {
   yield* Console.log("the spend limit returned 429");
 });
 
-export const runVerifyGatewayCap = (): void => {
-  runMainWith({ serviceName: "verify-gateway-cap", services: cloudflare })(verifyGatewayCap);
-};
+/**
+ * @hime5 repositories.verify-gateway-cap-command.command
+ * @internal
+ */
+export const command = Command.make("verify-gateway-cap", {}, () => verifyGatewayCap).pipe(
+  Command.provide(cloudflare),
+);

@@ -1,8 +1,8 @@
-import { getJson, post, postJson, warn } from "@r_masseater/node-repo/github-workflow";
-import { Array as Arr, Config, Effect, Option, Schema, pipe } from "effect";
+import { Array as Arr, Config, Console, Effect, Option, Schema, pipe } from "effect";
 
 import { isProduction } from "#/deployment/deployment.ts";
 import type { DeploymentRecord } from "#/deployment/deployment.ts";
+import { getJson, postJson } from "#/github/index.ts";
 
 /** @hime5 repository-ci.deployments.deployments */
 const Deployments = Schema.Array(Schema.Struct({ sha: Schema.String }));
@@ -21,7 +21,9 @@ export const lastRecorded = Effect.fn(
       Option.map(({ sha }) => sha),
     );
   },
-  Effect.tapError(() => warn("The deployments could not be read, so it counts as changed")),
+  Effect.tapError(() =>
+    Console.log("::warning::The deployments could not be read, so it counts as changed"),
+  ),
   Effect.orElseSucceed(Option.none),
 );
 
@@ -41,7 +43,7 @@ export const record = Effect.fn(function* record({ environment, task }: Deployme
       description: task,
     },
   });
-  yield* post({
+  yield* postJson(Created)({
     path: `deployments/${String(id)}/statuses`,
     body: { state: "success", log_url: url, auto_inactive: false },
   });

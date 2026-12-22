@@ -39,8 +39,11 @@ const timed = Effect.fn(function* timed(invocation: Invocation) {
   return timing.exitCode;
 });
 
-/** @hime5 lap.lap.command */
-const command = Command.make(
+/**
+ * @hime5 lap.lap.lap
+ * @internal
+ */
+export const lap = Command.make(
   "lap",
   {
     name: Argument.String("name").pipe(Argument.withDescription("Name of the run directory")),
@@ -55,9 +58,3 @@ const command = Command.make(
       onNonEmpty: (nonEmpty) => timed({ name, command: nonEmpty }),
     }).pipe(Effect.flatMap(setExitCode)),
 );
-
-/**
- * @hime5 lap.lap.lap
- * @internal
- */
-export const lap = Command.run(command, { version: "0.0.0" });

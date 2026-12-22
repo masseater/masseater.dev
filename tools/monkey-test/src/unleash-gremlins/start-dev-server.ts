@@ -1,9 +1,9 @@
-import { plainText } from "@r_masseater/node-repo/process";
 import { isServing } from "@r_masseater/quinvaro";
 import { Duration, Effect, Fiber, Schema } from "effect";
 import { HttpClient } from "effect/http";
 import { ChildProcess } from "effect/process";
 
+import { plainText } from "#/plain-text.ts";
 import type { DesktopApp } from "#/unleash-gremlins/tauri-config.ts";
 
 const taggedError = Schema.TaggedError;

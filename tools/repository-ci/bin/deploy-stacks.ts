@@ -1,9 +1,8 @@
 #!/usr/bin/env node
-import { enableCompileCache } from "node:module";
+import { start } from "@r_masseater/node-repo/command";
 
-enableCompileCache();
+import manifest from "#package.json" with { type: "json" };
 
-const { runMain } = await import("@r_masseater/node-repo/node-main");
-const { planDeploys } = await import("#/plan-deploys/index.ts");
+const { planDeploys: command } = await import("#/plan-deploys/index.ts");
 
-runMain("deploy-stacks")(planDeploys);
+start(manifest, { command });

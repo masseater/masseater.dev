@@ -1,8 +1,6 @@
 #!/usr/bin/env node
-import { enableCompileCache } from "node:module";
+import { start } from "@r_masseater/node-repo/command";
 
-enableCompileCache();
+import manifest from "#package.json" with { type: "json" };
 
-const { runPutSecret } = await import("#/put-secret-command.ts");
-
-runPutSecret();
+start(manifest, import("#/put-secret-command.ts"));

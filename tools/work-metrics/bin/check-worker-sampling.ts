@@ -1,12 +1,8 @@
-import { enableCompileCache } from "node:module";
+#!/usr/bin/env node
+import { start } from "@r_masseater/node-repo/command";
 
-enableCompileCache();
+import manifest from "#package.json" with { type: "json" };
 
-const { runMainWith } = await import("@r_masseater/node-repo/node-main");
-const { Layer } = await import("effect");
-const { runCheckWorkerSampling } = await import("#/check-worker-sampling/index.ts");
-const { default: pkg } = await import("#package.json", { with: { type: "json" } });
+const { checkWorkerSampling: command } = await import("#/check-worker-sampling/index.ts");
 
-runCheckWorkerSampling(import.meta.dirname).pipe(
-  runMainWith({ serviceName: pkg.name, services: Layer.empty }),
-);
+start(manifest, { command });

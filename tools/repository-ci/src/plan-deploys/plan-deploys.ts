@@ -1,5 +1,6 @@
-import { writeOutputs } from "@r_masseater/node-repo/github-workflow";
+import { writeOutputs } from "@r_masseater/node-repo/actions";
 import { Array as Arr, Config, Effect, Option, Record as Rec, Schema, pipe } from "effect";
+import { Command } from "effect/cli";
 
 import { Stacks, deployed, staged } from "#/deployment/index.ts";
 import type { DeploymentRecord } from "#/deployment/index.ts";
@@ -133,11 +134,8 @@ const changedStacks = Effect.fn(function* changedStacks(
   );
 });
 
-/**
- * @hime5 repository-ci.plan-deploys.plan-deploys
- * @internal
- */
-export const planDeploys = Effect.gen(function* planDeploys() {
+/** @hime5 repository-ci.plan-deploys.every-stage */
+const everyStage = Effect.gen(function* everyStage() {
   const { tasks, packages } = yield* workspace;
   const planned = yield* Effect.forEach(
     STAGES,
@@ -149,3 +147,9 @@ export const planDeploys = Effect.gen(function* planDeploys() {
   );
   yield* writeOutputs(Rec.fromEntries(planned));
 });
+
+/**
+ * @hime5 repository-ci.plan-deploys.plan-deploys
+ * @internal
+ */
+export const planDeploys = Command.make("deploy-stacks", {}, () => everyStage);

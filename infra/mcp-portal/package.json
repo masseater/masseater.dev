@@ -5,7 +5,8 @@
   "description": "mcp.masseater.dev, which gathers the owner's MCP servers behind one entry.",
   "type": "module",
   "imports": {
-    "#/*": "./src/*"
+    "#/*": "./src/*",
+    "#package.json": "./package.json"
   },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",

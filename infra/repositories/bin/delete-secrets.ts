@@ -1,8 +1,6 @@
 #!/usr/bin/env node
-import { enableCompileCache } from "node:module";
+import { start } from "@r_masseater/node-repo/command";
 
-enableCompileCache();
+import manifest from "#package.json" with { type: "json" };
 
-const { runDeleteSecrets } = await import("#/delete-secrets-command.ts");
-
-runDeleteSecrets();
+start(manifest, import("#/delete-secrets-command.ts"));

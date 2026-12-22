@@ -1,8 +1,8 @@
 import type { publicCheckouts } from "@masseater.dev/public-checkouts";
-import { captured } from "@r_masseater/node-repo/process";
-import { Array as Arr, Effect, FileSystem, Path, Schema, pipe } from "effect";
+import { run } from "@r_masseater/node-repo/process";
+import { Array as Arr, Effect, FileSystem, Path, Schema, String as Str, pipe } from "effect";
 
-import { isSilent, linesOf } from "./findings.ts";
+import { linesOf } from "./findings.ts";
 
 type Checkout = Effect.Success<typeof publicCheckouts>[number];
 
@@ -27,13 +27,17 @@ const COMMANDS: readonly (readonly string[])[] = [
 
 const reported = Effect.fn(function* reported(checkout: Checkout, args: readonly string[]) {
   const { repository, directory } = checkout;
-  const answer = yield* captured({ command: "msch", args, cwd: directory, output: "stdout" });
-  if (isSilent(answer)) {
-    return yield* WatchBroken.make({
-      message: `msch ${Arr.join(args, " ")} failed in ${repository} without saying what it found.`,
-    });
-  }
-  return linesOf(checkout, answer);
+  const output = yield* run("msch", args, { cwd: directory }).pipe(
+    Effect.catchTag("CommandFailed", ({ command, output: found }) => {
+      if (Str.isNonEmpty(found)) {
+        return Effect.succeed(found);
+      }
+      return WatchBroken.make({
+        message: `${command} failed in ${repository} without saying what it found.`,
+      });
+    }),
+  );
+  return linesOf(checkout, output);
 });
 
 /** @internal */
