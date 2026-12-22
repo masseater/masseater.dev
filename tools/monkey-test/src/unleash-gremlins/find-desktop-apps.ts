@@ -1,3 +1,5 @@
+import { publicCheckouts } from "@masseater.dev/public-checkouts";
+import type { Checkout } from "@masseater.dev/public-checkouts";
 import { Array as Arr, Effect, FileSystem, Option, Order, Path, Schema, pipe } from "effect";
 
 import { TauriConfigJson, devServerOf } from "#/unleash-gremlins/tauri-config.ts";
@@ -6,15 +8,15 @@ import type { DesktopApp } from "#/unleash-gremlins/tauri-config.ts";
 /** @hime5 monkey-test.find-desktop-apps.config */
 const CONFIG = "src-tauri/tauri.conf.json";
 
-/** @hime5 monkey-test.find-desktop-apps.repository-root */
-const REPOSITORY_ROOT = "../..";
+/** @hime5 monkey-test.find-desktop-apps.apps */
+const APPS = "apps";
 
 const decodeConfig = Schema.decodeEffect(TauriConfigJson);
 
-const appOf = Effect.fn(function* appOf(name: string) {
+const appIn = Effect.fn(function* appIn(parent: string, name: string) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const dir = path.resolve(REPOSITORY_ROOT, "apps", name);
+  const dir = path.join(parent, name);
   const config = yield* fs
     .readFileString(path.join(dir, CONFIG))
     .pipe(Effect.flatMap(decodeConfig), Effect.option);
@@ -25,16 +27,22 @@ const appOf = Effect.fn(function* appOf(name: string) {
   );
 });
 
-const found = Effect.fn(function* found() {
+const appsOf = Effect.fn(function* appsOf({ directory }: Checkout) {
   const fs = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
+  const parent = path.join(directory, APPS);
   const names = yield* fs
-    .readDirectory(path.resolve(REPOSITORY_ROOT, "apps"))
+    .readDirectory(parent)
     .pipe(Effect.orElseSucceed((): readonly string[] => []));
-  const apps = yield* Effect.forEach(names, appOf, { concurrency: 1 });
+  const apps = yield* Effect.forEach(names, (name) => appIn(parent, name), { concurrency: 1 });
+  return Arr.getSomes(apps);
+});
+
+const found = Effect.fn(function* found() {
+  const checkouts = yield* publicCheckouts;
+  const apps = yield* Effect.forEach(checkouts, appsOf, { concurrency: 1 });
   return pipe(
-    apps,
-    Arr.flatMap((app) => Option.toArray(app)),
+    Arr.flatten(apps),
     Arr.sortWith((app) => app.name, Order.String),
   );
 });

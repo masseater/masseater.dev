@@ -2,12 +2,14 @@
   "name": "workers-ai-check",
   "version": "0.0.0",
   "private": true,
-  "description": "Daily check that the Workers AI models used in the code are not scheduled for deprecation.",
+  "description": "Daily check that the Workers AI models used in the owner's public repositories are not scheduled for deprecation.",
   "type": "module",
   "imports": {
     "#/*": "./src/*"
   },
   "dependencies": {
+    "@distilled.cloud/github": "catalog:",
+    "@masseater.dev/public-checkouts": "workspace:*",
     "@r_masseater/node-repo": "catalog:",
     "effect": "catalog:stack",
     "vite": "catalog:"

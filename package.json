@@ -2,7 +2,7 @@
   "name": "masseater.dev",
   "version": "0.0.1",
   "private": true,
-  "description": "masseater's monorepo: the masseater.dev sites, the owner's tools and published libraries.",
+  "description": "The Cloudflare account, GitHub settings and shared services behind masseater.dev, the sloppedia site, the owner's tools and their published libraries.",
   "author": {
     "name": "masseater",
     "url": "https://github.com/masseater"

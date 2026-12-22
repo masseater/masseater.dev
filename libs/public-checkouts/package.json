@@ -1,13 +1,17 @@
 {
-  "name": "npm-publish",
+  "name": "@masseater.dev/public-checkouts",
   "version": "0.0.0",
   "private": true,
-  "description": "Claims new npm names with a placeholder version and registers the Trusted Publisher.",
+  "description": "Shallow clones of main of every public repository the owner still works on, for the checks that look at all of them.",
   "type": "module",
   "imports": {
     "#/*": "./src/*"
   },
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "dependencies": {
+    "@distilled.cloud/github": "catalog:",
     "@r_masseater/node-repo": "catalog:",
     "effect": "catalog:stack"
   },

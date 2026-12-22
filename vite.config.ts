@@ -8,15 +8,7 @@ const repository = await repositoryConfig({
   usage: { endpoint: "https://telemetry.masseater.dev" },
   fallow: {
     production: true,
-    entry: ["**/*.test.html", "apps/*/*/index.html"],
-    ignoreUnresolvedImports: ["/vision/**"],
     framework: [
-      {
-        name: "vite-spa",
-        enablers: ["vite-plus"],
-        entryPointRole: "runtime",
-        entryPoints: ["src/*/main.{ts,tsx}", "src/main.{ts,tsx}"],
-      },
       {
         name: "effect-ui-site",
         enablers: ["effect"],
@@ -64,7 +56,6 @@ const repository = await repositoryConfig({
   },
   run: {
     remoteCache: "https://task-cache.masseater.dev/projects",
-    tasks: { "db-check-all": "vp run -r db:check" },
   },
   gitHooks: {
     "pre-commit": [
@@ -97,10 +88,6 @@ export default defineConfig({
       root: "skills",
       skills: ["effect-ts"],
     },
-    "feature-sliced/skills": {
-      commit: "0707f9e409bffaec0a1e8ae7ed7e629b03b981c0",
-      skills: ["feature-sliced-design"],
-    },
     "mkosir/typescript-style-guide": {
       commit: "170074a0df9b07f4a4a78e3596ec1edf06a14da7",
       root: "skills",
@@ -110,11 +97,6 @@ export default defineConfig({
       commit: "522986dabe61efd8bee711a6ffe30df679cf6195",
       root: "skills",
       skills: ["systematic-debugging", "verification-before-completion"],
-    },
-    "shadcn-ui/ui": {
-      commit: "b37b8de86abf8da35698ac8a0249118959330ed6",
-      root: "skills",
-      skills: ["shadcn"],
     },
   },
   msch: {

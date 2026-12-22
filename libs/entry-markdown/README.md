@@ -22,7 +22,7 @@ vp add -D @mdx-js/rollup @shikijs/rehype @stefanprobst/rehype-extract-toc rehype
 - `@r_masseater/entry-markdown/effect-ui/jsx-runtime` has the `jsx`, `jsxs` and `Fragment` that the compiled modules import. Nothing imports it by hand.
 - `@r_masseater/entry-markdown/remark-tree` has `mapTree`, `leafDirectiveAs`, `componentOf` and `labelOf` for writing a remark plugin that turns a directive into a component.
 - `@r_masseater/entry-markdown/body-store` has `bodyStore`, which loads compiled bodies by path on demand.
-- `@r_masseater/entry-markdown/git-date` has `entryDates(path)`, an Effect of the `date` and `updated` that the plugin writes into the frontmatter: the dates of the oldest and the newest commit of the file as `YYYY-MM-DD`, or today in UTC when Git has none.
+- `@r_masseater/entry-markdown/git-date` has `entryDates(path)`, an Effect of the `date` and `updated` that the plugin writes into the frontmatter: the dates of the oldest and the newest commit of the file as `YYYY-MM-DD`, or today in UTC when Git has none. In a shallow clone, which holds only the newest commits, it stops with an error, so a CI job that builds the site runs `git fetch --unshallow --filter=blob:none origin` first.
 
 ## Compile the articles
 

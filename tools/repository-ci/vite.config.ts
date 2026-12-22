@@ -8,7 +8,6 @@ export default defineConfig({
       "find-persist-run": { command: "node bin/find-persist-run.ts", cache: false },
       "pack-persist": { command: "node bin/pack-persist.ts", cache: false },
       "unpack-persist": { command: "node bin/unpack-persist.ts", cache: false },
-      "continue-daily": { command: "node bin/continue-daily.ts", cache: false },
       "record-stage": { command: "node bin/record-stage.ts", cache: false },
       "deploy-production": { command: "node bin/deploy-production.ts", cache: false },
       "task-packages": { command: "node bin/task-packages.ts", cache: false },

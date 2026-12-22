@@ -6,19 +6,19 @@ const ARITY = 2;
 export const selectEntries: {
   (
     only: string,
-  ): <Entry extends Readonly<{ key: string }>>(entries: readonly Entry[]) => readonly Entry[];
-  <Entry extends Readonly<{ key: string }>>(
+  ): <Entry extends Readonly<{ name: string }>>(entries: readonly Entry[]) => readonly Entry[];
+  <Entry extends Readonly<{ name: string }>>(
     entries: readonly Entry[],
     only: string,
   ): readonly Entry[];
 } = Fn.dual(
   ARITY,
-  <Entry extends Readonly<{ key: string }>>(
+  <Entry extends Readonly<{ name: string }>>(
     entries: readonly Entry[],
     only: string,
   ): readonly Entry[] =>
     pipe(
       entries,
-      Arr.filter(({ key }) => Str.isEmpty(only) || key === only),
+      Arr.filter(({ name }) => Str.isEmpty(only) || name === only),
     ),
 );

@@ -22,6 +22,7 @@
     "@distilled.cloud/tailscale": "catalog:",
     "@masseater.dev/exposure-protocol": "workspace:*",
     "@masseater.dev/portal-protocol": "workspace:*",
+    "@masseater.dev/public-checkouts": "workspace:*",
     "@octokit/rest": "catalog:",
     "@peculiar/asn1-pkcs8": "catalog:",
     "@peculiar/asn1-rsa": "catalog:",

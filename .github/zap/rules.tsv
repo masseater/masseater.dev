@@ -1,3 +1,4 @@
+2	OUTOFSCOPE	https://masseater\.dev/sloppedia/.*
 10015	IGNORE	(Re-examine Cache-control Directives)
 10027	OUTOFSCOPE	https://masseater\.dev/injection-bisect/assets/.*
 10031	OUTOFSCOPE	https://masseater\.dev/[a-z-]+\?tag=.*
@@ -7,3 +8,4 @@
 10099	IGNORE	(Source Code Disclosure - SQL)
 10109	IGNORE	(Modern Web Application)
 10110	OUTOFSCOPE	https://masseater\.dev/injection-bisect/assets/.*
+90004	OUTOFSCOPE	https://masseater\.dev/sitemap\.xml

@@ -1,7 +1,9 @@
 import { CredentialsFromEnv } from "@distilled.cloud/github/Credentials";
+import { publicCheckouts } from "@masseater.dev/public-checkouts";
+import type { Checkout } from "@masseater.dev/public-checkouts";
 import { CommandFailed, fail, finished, mask } from "@r_masseater/node-repo/github-workflow";
 import { runMainWith } from "@r_masseater/node-repo/node-main";
-import { Array as Arr, Config, Console, Effect, String as Str, pipe } from "effect";
+import { Array as Arr, Console, Effect, String as Str, pipe } from "effect";
 
 import { installedRepositories } from "#/manage-repositories/index.ts";
 
@@ -34,19 +36,22 @@ const patternsOf = (name: string): readonly string[] => {
   );
 };
 
-const hitsIn = Effect.fn(function* hitsIn(search: Readonly<{ checkout: string; regex: string }>) {
+const hitsIn = Effect.fn(function* hitsIn({
+  checkout: { repository, directory },
+  regex,
+}: Readonly<{ checkout: Checkout; regex: string }>) {
   const { output, code } = yield* finished({
     command: "git",
-    args: ["-C", search.checkout, "grep", "-n", "-I", "-i", "-E", search.regex],
+    args: ["-C", directory, "grep", "-n", "-I", "-i", "-E", regex],
   });
   if (code !== SUCCESS && code !== NO_MATCH) {
-    return yield* CommandFailed.make({ message: `git grep failed in ${search.checkout}` });
+    return yield* CommandFailed.make({ message: `git grep failed in ${repository}` });
   }
   return pipe(
     Str.split("\n")(output),
     Arr.filter(Str.isNonEmpty),
     Arr.map((line) => pipe(Str.split(":")(line), Arr.take(FILE_AND_LINE), Arr.join(":"))),
-    Arr.map((hit) => `${search.checkout}/${hit}`),
+    Arr.map((hit) => `${repository}/${hit}`),
   );
 });
 
@@ -67,13 +72,11 @@ const privateRegex = Effect.gen(function* privateRegex() {
 
 /** @hime5 repositories.private-names-command.private-names */
 const privateNames = Effect.gen(function* privateNames() {
-  const checkouts = yield* Config.String("CHECKOUTS");
   const regex = yield* privateRegex;
-  const hits = yield* Effect.forEach(
-    Str.split(" ")(checkouts),
-    (checkout) => hitsIn({ checkout, regex }),
-    { concurrency: 1 },
-  ).pipe(Effect.map(Arr.flatten));
+  const checkouts = yield* publicCheckouts;
+  const hits = yield* Effect.forEach(checkouts, (checkout) => hitsIn({ checkout, regex }), {
+    concurrency: 1,
+  }).pipe(Effect.map(Arr.flatten));
   yield* Effect.forEach(hits, (hit) => Console.log(`::error::${hit} names a private repository`), {
     concurrency: 1,
     discard: true,
@@ -85,5 +88,7 @@ const privateNames = Effect.gen(function* privateNames() {
 });
 
 export const runPrivateNames = (): void => {
-  runMainWith({ serviceName: "private-names", services: CredentialsFromEnv })(privateNames);
+  runMainWith({ serviceName: "private-names", services: CredentialsFromEnv })(
+    privateNames.pipe(Effect.scoped),
+  );
 };

@@ -102,7 +102,7 @@ const everything = Effect.fn(function* everything(options: Options, seed: number
   const published = yield* listPublishedBins();
   const cli = yield* probePublishedCli(published);
   const docs = yield* probeDocGenerator({ published, seed });
-  const sites = yield* probeSites(options, seed);
+  const sites = yield* Effect.scoped(probeSites(options, seed));
   const findings = sortedFindings([...cli, ...docs, ...sites]);
   yield* report({ seed, findings });
   return yield* judge(findings);

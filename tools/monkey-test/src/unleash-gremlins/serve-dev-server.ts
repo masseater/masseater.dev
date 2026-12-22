@@ -4,7 +4,17 @@ import { HttpClient } from "effect/http";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
 import { passedEnv } from "#/process-env.ts";
+import { runProcess } from "#/run-process.ts";
 import type { DesktopApp } from "#/unleash-gremlins/tauri-config.ts";
+
+/** @hime5 monkey-test.serve-dev-server.install */
+const INSTALL = ["install", "--frozen-lockfile", "--ignore-scripts", "--filter", "{.}..."];
+
+/** @hime5 monkey-test.serve-dev-server.install-minutes */
+const INSTALL_MINUTES = 10;
+
+/** @hime5 monkey-test.serve-dev-server.success */
+const SUCCESS = 0;
 
 /** @hime5 monkey-test.serve-dev-server.start-timeout-seconds */
 const START_TIMEOUT_SECONDS = 180;
@@ -33,12 +43,22 @@ const waitUntilServing = (url: string): Effect.Effect<boolean, never, HttpClient
 
 const started = Effect.fn(function* started(app: DesktopApp) {
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
-  const env = yield* passedEnv;
   const home = yield* Config.String("HOME");
+  const env = { ...(yield* passedEnv), HOME: home };
+  const installed = yield* runProcess({
+    command: "vp",
+    args: INSTALL,
+    cwd: app.dir,
+    env,
+    timeout: Duration.minutes(INSTALL_MINUTES),
+  });
+  if (!Option.contains(installed.exit, SUCCESS)) {
+    return false;
+  }
   yield* spawner.spawn(
     ChildProcess.make("sh", ["-c", `exec ${app.command}`], {
       cwd: app.dir,
-      env: { ...env, HOME: home },
+      env,
       extendEnv: false,
       stdin: "ignore",
       stdout: "ignore",

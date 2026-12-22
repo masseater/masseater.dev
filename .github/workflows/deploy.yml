@@ -71,7 +71,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: git fetch --unshallow --filter=blob:none origin
       - id: setup
         uses: masseater/ecosystems/.github/shared-actions/setup@0a80c79c465ac1eec1071fd24a88e29991a42f1b
         with:
@@ -188,12 +187,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           STACKS: ${{ needs.plan.outputs.stacks }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}
-      - if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: deploy-measurements
-          path: apps/*/report/
-          if-no-files-found: ignore
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

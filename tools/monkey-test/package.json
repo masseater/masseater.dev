@@ -8,6 +8,8 @@
     "#/*": "./src/*"
   },
   "dependencies": {
+    "@distilled.cloud/github": "catalog:",
+    "@masseater.dev/public-checkouts": "workspace:*",
     "@modelcontextprotocol/client": "catalog:",
     "@r_masseater/node-repo": "catalog:",
     "@r_masseater/quinvaro": "catalog:",

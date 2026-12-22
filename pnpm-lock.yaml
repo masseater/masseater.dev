@@ -1221,6 +1221,9 @@ importers:
       '@masseater.dev/portal-protocol':
         specifier: workspace:*
         version: link:../../libs/portal-protocol
+      '@masseater.dev/public-checkouts':
+        specifier: workspace:*
+        version: link:../../libs/public-checkouts
       '@octokit/rest':
         specifier: 'catalog:'
         version: 22.0.1
@@ -1307,6 +1310,9 @@ importers:
       '@distilled.cloud/cloudflare':
         specifier: catalog:stack
         version: 1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
+      '@effect/platform-node':
+        specifier: 'catalog:'
+        version: 4.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@effect/vitest':
         specifier: 'catalog:'
         version: 4.2.1(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(vitest@5.1.2)
@@ -1465,6 +1471,25 @@ importers:
       '@cloudflare/workers-types':
         specifier: 'catalog:'
         version: 5.20261216.1
+      vite-plus:
+        specifier: catalog:stack
+        version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
+
+  libs/public-checkouts:
+    dependencies:
+      '@distilled.cloud/github':
+        specifier: 'catalog:'
+        version: 1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
+      '@r_masseater/node-repo':
+        specifier: 'catalog:'
+        version: 0.17.2(8d6b1c8a89f372bd6200028d08fb7fc4)
+      effect:
+        specifier: catalog:stack
+        version: 4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
       vite-plus:
         specifier: catalog:stack
         version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
@@ -1659,6 +1684,12 @@ importers:
 
   tools/monkey-test:
     dependencies:
+      '@distilled.cloud/github':
+        specifier: 'catalog:'
+        version: 1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
+      '@masseater.dev/public-checkouts':
+        specifier: workspace:*
+        version: link:../../libs/public-checkouts
       '@modelcontextprotocol/client':
         specifier: 'catalog:'
         version: 2.5.0
@@ -1687,22 +1718,6 @@ importers:
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.18.0(b7d731d8412606cd4bc14ef660df2de7)
-      '@types/node':
-        specifier: 'catalog:'
-        version: 26.6.12
-      vite-plus:
-        specifier: catalog:stack
-        version: 1.11.1(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.11(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.0-beta))(oxlint-tsgolint@7.1.2000)(playwright@1.66.0)(publint@0.3.25)(typescript@7.1.0-beta)(yaml@2.9.1)
-
-  tools/npm-publish:
-    dependencies:
-      '@r_masseater/node-repo':
-        specifier: 'catalog:'
-        version: 0.17.2(8d6b1c8a89f372bd6200028d08fb7fc4)
-      effect:
-        specifier: catalog:stack
-        version: 4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)
-    devDependencies:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -1799,6 +1814,12 @@ importers:
 
   tools/workers-ai-check:
     dependencies:
+      '@distilled.cloud/github':
+        specifier: 'catalog:'
+        version: 1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
+      '@masseater.dev/public-checkouts':
+        specifier: workspace:*
+        version: link:../../libs/public-checkouts
       '@r_masseater/node-repo':
         specifier: 'catalog:'
         version: 0.17.2(8d6b1c8a89f372bd6200028d08fb7fc4)
