@@ -3,11 +3,13 @@
 Turns the Markdown articles of a site into pages. A [Vite+](https://viteplus.dev/) plugin compiles each `.md` file to an [MDX](https://mdxjs.com/) module that exports its frontmatter with the dates of its Git history, its table of contents and footnotes that preview on hover, and Effect UI components built from the [plover](https://github.com/masseater/plover) design system draw the module.
 
 ```sh
-vp add -D @r_masseater/entry-markdown @r_masseater/plover effect react lucide @paper-design/shaders @distilled.cloud/cloudflare
+vp add -D @r_masseater/entry-markdown @r_masseater/plover effect react
 vp add -D @mdx-js/rollup @shikijs/rehype @stefanprobst/rehype-extract-toc rehype-slug remark-frontmatter remark-gfm remark-mdx-frontmatter simple-git yaml
 ```
 
-`@r_masseater/plover`, `effect`, `react`, `lucide`, `@paper-design/shaders` and `@distilled.cloud/cloudflare` are peers, and the packages of the second command are optional peers that only the `./vite`, `./remark-tree` and `./git-date` entries need. `@r_masseater/plover` and `@distilled.cloud/cloudflare` are pinned to one version each in `peerDependencies`, so install those versions. You need Node.js 26.13.1 or newer.
+`@r_masseater/plover`, `effect` and `react` are peers, and the packages of the second command are optional peers that only the `./vite`, `./remark-tree` and `./git-date` entries need. `@r_masseater/plover` is pinned to one version in `peerDependencies`, so install that version. You need Node.js 26.13.1 or newer.
+
+Do not add `@distilled.cloud/cloudflare` to an app that does not import it. The package manager installs this peer by itself, and a version pinned in the app can move ahead of the one that Alchemy uses, which makes the deployment fail.
 
 ## Core Concepts
 

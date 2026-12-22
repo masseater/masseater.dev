@@ -15,10 +15,12 @@ This skill exists to let an AI write the frontmatter of a sloppedia article so t
 ## Setup
 
 ```sh
-vp add @r_masseater/sloppedia @r_masseater/plover lucide @paper-design/shaders
+vp add @r_masseater/sloppedia @r_masseater/plover effect
 ```
 
-`effect`, `lucide`, `@paper-design/shaders` and `@distilled.cloud/cloudflare` are peers too. `@r_masseater/sloppedia/schema` exports only `frontmatterSchema`, `articleSchema` and `articlesOf`, for code that reads articles without the views.
+`@r_masseater/plover` and `effect` are peers. Do not add `@distilled.cloud/cloudflare` to an app that does not import it. The package manager installs this peer by itself, and a version pinned in the app can move ahead of the one that Alchemy uses, which makes the deployment fail.
+
+`@r_masseater/sloppedia/schema` exports only `frontmatterSchema`, `articleSchema` and `articlesOf`, for code that reads articles without the views.
 
 ## Core patterns
 

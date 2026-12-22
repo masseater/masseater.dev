@@ -15,10 +15,12 @@ This skill exists to let an AI put the pages of a sloppedia wiki on a site with 
 ## Setup
 
 ```sh
-vp add @r_masseater/sloppedia @r_masseater/plover lucide @paper-design/shaders
+vp add @r_masseater/sloppedia @r_masseater/plover effect
 ```
 
-`effect`, `lucide`, `@paper-design/shaders` and `@distilled.cloud/cloudflare` are peers too. The views are Effect UI views: each takes the `html` that a component's `view` receives and returns elements to put in it. The list of articles that the views take comes from `articlesOf`.
+`@r_masseater/plover` and `effect` are peers. Do not add `@distilled.cloud/cloudflare` to an app that does not import it. The package manager installs this peer by itself, and a version pinned in the app can move ahead of the one that Alchemy uses, which makes the deployment fail.
+
+The views are Effect UI views: each takes the `html` that a component's `view` receives and returns elements to put in it. The list of articles that the views take comes from `articlesOf`.
 
 ## Core patterns
 
