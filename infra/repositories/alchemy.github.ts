@@ -76,6 +76,7 @@ const PUBLIC_PROFILES: Profiles = {
   "pod-rattle": {
     description:
       "A VST3 and CLAP synth that plays the sound of shells on strings knocking together, from physics simulation and modal synthesis",
+    homepage: "https://masseater.dev/pod-rattle/",
   },
   "seikin-dance": {
     description:
@@ -148,6 +149,7 @@ const PUBLIC_PROFILES: Profiles = {
   },
   zenn: {
     description: "masseater's articles and books published on Zenn",
+    homepage: "https://zenn.dev/masseater",
   },
   vpa: {
     description:
