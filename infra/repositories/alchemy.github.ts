@@ -129,6 +129,11 @@ const PUBLIC_PROFILES: Profiles = {
       "A one-on-one 2D fighting game for the browser where a lantern casts the fighters' shadows and the shadows can hit and be hit",
     homepage: "https://masseater.github.io/garvendo/",
   },
+  ilvanter: {
+    description:
+      "A turn-based tactics game for the browser about choosing what to carry home ahead of a petrifying tide, with every picture and sound made from code",
+    homepage: "https://masseater.github.io/ilvanter/",
+  },
   portfolio: {
     description: "The masseater.dev site: blog, Slog and the list of projects",
     homepage: "https://masseater.dev",
