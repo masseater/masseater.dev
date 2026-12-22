@@ -3,16 +3,5 @@
   "extends": [
     "github>masseater/msch//libs/msch/renovate",
     "github>masseater/ecosystems//libs/vite-plus-adopt/renovate"
-  ],
-  "packageRules": [
-    {
-      "matchDepNames": ["typescript-wasm", "@typescript/typescript-wasip1-wasm"],
-      "followTag": "next"
-    },
-    {
-      "description": "@tanstack/oracles は fast-check ^4 を peer に求める。5 を入れると Arbitrary の型が 2 つに分かれ、oracle の model や histories の引数が unknown になる。oracles の peer が 5 を許したら外す。",
-      "matchPackageNames": ["fast-check"],
-      "allowedVersions": "/^4\\./"
-    }
   ]
 }
