@@ -58,6 +58,9 @@ const RPP_KIT_ID = 1_505_448_033;
 /** @hime5 exposure-protocol.public-repositories.fallow-wind-id */
 const FALLOW_WIND_ID = 1_506_468_418;
 
+/** @hime5 exposure-protocol.public-repositories.orvelka-id */
+const ORVELKA_ID = 1_506_659_292;
+
 /** @hime5 exposure-protocol.public-repositories.ai-produced-site-id */
 const AI_PRODUCED_SITE_ID = 1_504_378_101;
 
@@ -116,6 +119,7 @@ export const PUBLISHES: ReadonlySet<number> = new Set([
   PORTFOLIO_ID,
   RPP_KIT_ID,
   FALLOW_WIND_ID,
+  ORVELKA_ID,
   AI_PRODUCED_SITE_ID,
   VPA_ID,
   MSCH_ID,
