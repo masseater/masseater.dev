@@ -8,6 +8,12 @@ vp add @r_masseater/sloppedia @r_masseater/plover lucide @paper-design/shaders
 
 `effect`, `lucide`, `@paper-design/shaders` and `@distilled.cloud/cloudflare` are peers too, so add them when the project does not have them yet. You need Node.js 26.13.1 or newer.
 
+## Core Concepts
+
+- **Wiki definition**: the name, base path and messages of one encyclopedia, made by `defineSloppedia`.
+- **Article**: a Markdown file whose frontmatter matches the schema and is published.
+- **Infobox**: the labeled rows shown beside an article.
+
 ## Configure the wiki
 
 `defineSloppedia` takes the `name` and `basePath` of the wiki and a `tagline` that returns the localized text under the name. `logoLetter` defaults to the first character of the name. `home` adds a link back to the rest of the site to the navigation.

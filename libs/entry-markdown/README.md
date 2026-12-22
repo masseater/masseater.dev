@@ -9,6 +9,12 @@ vp add -D @mdx-js/rollup @shikijs/rehype @stefanprobst/rehype-extract-toc rehype
 
 `@r_masseater/plover`, `effect`, `react`, `lucide`, `@paper-design/shaders` and `@distilled.cloud/cloudflare` are peers, and the packages of the second command are optional peers that only the `./vite`, `./remark-tree` and `./git-date` entries need. `@r_masseater/plover` and `@distilled.cloud/cloudflare` are pinned to one version each in `peerDependencies`, so install those versions. You need Node.js 26.13.1 or newer.
 
+## Core Concepts
+
+- **Compiled module**: each Markdown file becomes a module with its frontmatter, table of contents and body.
+- **Views**: the Effect UI components that draw a compiled module.
+- **Entry date**: `date` and `updated`, taken from the Git history of the file.
+
 ## Entries
 
 - `@r_masseater/entry-markdown/vite` has `effectUiMarkdownPlugin(remarkPlugins)`, the Vite plugin for Effect UI. `effectUiMarkdownOptions(remarkPlugins)` returns the same options for `@mdx-js/mdx`, and `markdownPlugin(remarkPlugins)` keeps the default React runtime of MDX.

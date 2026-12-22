@@ -10,6 +10,12 @@ in through Cloudflare Access.
 
 It needs Node.js 26 or later.
 
+## Core Concepts
+
+- **watashi**: the owner's personal data service that this client talks to.
+- **Transcript push**: sending a Claude Code conversation, only when `WATASHI_SEND_CONVERSATIONS=1`.
+- **Masking**: secrets are replaced on the local machine before anything is sent.
+
 ## Agent skills
 
 The package ships agent skills in `skills/`. Add `permissions: { "@r_masseater/watashi": { skills: true } }` to `pnpm-workspace.yaml` and `vp install` links them into the skill directories of your agents.
