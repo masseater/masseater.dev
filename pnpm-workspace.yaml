@@ -14,10 +14,10 @@ catalogMode: prefer
 minimumReleaseAgeExcludePrune: true
 
 catalog:
-  playwright: 1.66.0
+  playwright: 1.66.1
   gremlins.js: 2.2.0
   cborg: 7.0.1
-  msw: 3.0.11
+  msw: 3.0.12
   "@pnpm/deps.path": 1101.0.11
   "@pnpm/lockfile.fs": 1100.2.20
   "@pnpm/lockfile.types": 1100.1.9
@@ -44,12 +44,12 @@ catalog:
   "@r_masseater/sloppedia": 0.3.6
   "@r_masseater/workers-otel": 0.20.0
   "@r_masseater/msch": 0.199.1
-  srvx: 1.0.10
+  srvx: 1.0.11
   publint: 0.3.25
-  "@cloudflare/workers-types": 5.20261216.1
+  "@cloudflare/workers-types": 5.20261217.1
   "@effect/platform-node": 4.2.1
-  "miniflare": 5.20261210.1
-  "playwright-core": 1.66.0
+  "miniflare": 5.20261216.0
+  "playwright-core": 1.66.1
   "@effect/vitest": 4.2.1
   "@types/node": 26.6.12
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
@@ -68,7 +68,7 @@ catalog:
   jose: 6.3.1
   "@stefanprobst/rehype-extract-toc": 3.0.0
   rehype-slug: 6.0.0
-  satori: 0.67.0
+  satori: 0.67.1
   "@resvg/resvg-js": 2.6.2
   yaml: 2.9.1
   mdast-util-directive: 3.2.1
@@ -119,16 +119,16 @@ catalogs:
     fallow: 3.59.1
     fallow-type-aware: 3.59.1
     tsrs: 7.1.0
-    typescript: 7.1.0-beta
+    typescript: 7.1.2
     vite-plus: 1.11.1
 overrides:
-  workerd: 1.20261216.1 # exit: npm:@alchemy.run/cloudflare-runtime requires workerd@>=1.20261208.1
+  workerd: 1.20261217.1 # exit: npm:@alchemy.run/cloudflare-runtime requires workerd@>=1.20261208.1
   vite@*: "catalog:" # exit: unused
   glob@>=9.0.0 <=14.0.5: ^14.0.6 # exit: unused
   "capnp-es>typescript": "-" # exit: npm:capnp-es drops typescript || npm:capnp-es allows typescript@>=7
   zod@<4.6.6: ^4.6.6 # exit: unused
   node-domexception: npm:@nolyfill/domexception@1.0.28 # exit: npm:fetch-blob drops node-domexception
-  ws@8.23.1: 8.23.2 # exit: npm:miniflare allows ws@>=8.23.2
+  ws@8.23.1: 8.23.4 # exit: npm:miniflare allows ws@>=8.23.2
 permissions:
   "@r_masseater/plover":
     skills: true
