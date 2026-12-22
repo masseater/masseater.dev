@@ -37,7 +37,6 @@
         "allowedExperimentalApis": [
           "effect/ui",
           "@effect/ui-devtools",
-          "@masseater.dev/cloudflare-account",
           "@r_masseater/cloudflare-site",
           "@r_masseater/plover",
           "portal",

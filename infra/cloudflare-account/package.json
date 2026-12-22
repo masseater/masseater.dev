@@ -7,14 +7,10 @@
   "imports": {
     "#/*": "./src/*"
   },
-  "exports": {
-    "./demotions": "./src/keep-demotions/index.ts"
-  },
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
     "@distilled.cloud/cloudflare": "catalog:stack",
     "@masseater.dev/exposure-protocol": "workspace:*",
-    "@masseater.dev/governor-demotions": "workspace:*",
     "@r_masseater/cloudflare-site": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
     "alchemy": "catalog:stack",

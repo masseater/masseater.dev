@@ -1,5 +1,9 @@
 import { fromApiToken } from "@distilled.cloud/cloudflare/Credentials";
-import { deleteDemotion, readDemotions, writeDemotion } from "@masseater.dev/governor-demotions";
+import {
+  deleteDemotion,
+  readDemotions,
+  writeDemotion,
+} from "@r_masseater/cloudflare-site/demotions";
 import {
   Array as Arr,
   Config,

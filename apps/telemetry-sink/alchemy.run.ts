@@ -1,4 +1,4 @@
-import { demotionsNamespace } from "@masseater.dev/cloudflare-account/demotions";
+import { demotionsNamespace } from "@r_masseater/cloudflare-site/demotions-namespace";
 import { tracedStackProps } from "@r_masseater/cloudflare-site/traced-providers";
 import { Stack } from "alchemy";
 import { Effect } from "effect";

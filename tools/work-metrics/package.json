@@ -16,7 +16,7 @@
   "dependencies": {
     "@distilled.cloud/cloudflare": "catalog:stack",
     "@distilled.cloud/github": "catalog:",
-    "@masseater.dev/governor-demotions": "workspace:*",
+    "@r_masseater/cloudflare-site": "catalog:",
     "@r_masseater/node-repo": "catalog:",
     "@r_masseater/quinvaro": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
