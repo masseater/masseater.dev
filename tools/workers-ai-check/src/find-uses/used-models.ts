@@ -1,3 +1,5 @@
+import { publicCheckouts } from "@masseater.dev/public-checkouts";
+import type { Checkout } from "@masseater.dev/public-checkouts";
 import { Array as Arr, Effect, FileSystem, Path, String as Str, pipe } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
@@ -17,23 +19,26 @@ const GREP = [
   ":(top,exclude)*.test.ts",
 ];
 
-const modelsInRepository = Effect.fn(function* modelsInRepository() {
+const sourcesIn = Effect.fn(function* sourcesIn({ directory }: Checkout) {
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const root = yield* spawner.string(ChildProcess.make("git", ["rev-parse", "--show-toplevel"]));
-  const listed = yield* spawner.string(ChildProcess.make("git", GREP, { cwd: Str.trim(root) }));
-  const files = pipe(Str.split(listed, "\0"), Arr.filter(Str.isNonEmpty));
-  const sources = yield* Effect.forEach(
-    files,
+  const listed = yield* spawner.string(ChildProcess.make("git", GREP, { cwd: directory }));
+  return yield* Effect.forEach(
+    pipe(Str.split(listed, "\0"), Arr.filter(Str.isNonEmpty)),
     (file) =>
       fileSystem
-        .readFileString(path.join(Str.trim(root), file))
+        .readFileString(path.join(directory, file))
         .pipe(Effect.map((text) => ({ file, text }))),
     { concurrency: 1 },
   );
-  return modelsIn(sources);
+});
+
+const modelsInRepositories = Effect.fn(function* modelsInRepositories() {
+  const checkouts = yield* publicCheckouts;
+  const sources = yield* Effect.forEach(checkouts, sourcesIn, { concurrency: 1 });
+  return modelsIn(Arr.flatten(sources));
 });
 
 /** @internal */
-export const usedModels = modelsInRepository;
+export const usedModels = modelsInRepositories;

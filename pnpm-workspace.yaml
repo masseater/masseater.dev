@@ -167,13 +167,7 @@ permissions:
     skills: true
   "@r_masseater/fu4":
     skills: true
-  "@r_masseater/fumx":
-    skills: true
   "@r_masseater/h56m":
-    skills: true
-  "@r_masseater/injection-bisect":
-    skills: true
-  "@r_masseater/intent-book":
     skills: true
   "@r_masseater/msch":
     skills: true
@@ -185,8 +179,6 @@ permissions:
     skills: true
   "@r_masseater/quinvaro":
     skills: true
-  "@r_masseater/react-ui":
-    skills: true
   "@r_masseater/sloppedia":
     skills: true
   "@r_masseater/textlint-rule-preset-ja":
@@ -195,13 +187,9 @@ permissions:
     skills: true
   "@r_masseater/watashi":
     skills: true
-  "@r_masseater/web-vitals-flow":
-    skills: true
   "@r_masseater/wism":
     skills: true
   "@r_masseater/workers-otel":
-    skills: true
-  "@r_masseater/workers-tracing":
     skills: true
   "@r_masseater/y8":
     skills: true
@@ -213,15 +201,12 @@ permissions:
     skills: true
 allowBuilds:
   "@r_masseater/vite-plus-adopt": true
-  tesseract.js: false
   "@google/genai": false
   esbuild: true
   workerd: true
   protobufjs: false
   core-js: false
   core-js-pure: false
-  "@openrouter/sdk": false
-  onnxruntime-node: false
 packageExtensions:
   safer-buffer@2.1.2: # exit: npm:@kenjiuno/msgreader@>1.29.0
     dependencies:

@@ -40,8 +40,13 @@ const REUSABLE_WORKFLOWS_REPOSITORY = "ecosystems";
 /** @hime5 repositories.alchemy.github.public-profiles */
 const PUBLIC_PROFILES: Profiles = {
   "masseater.dev": {
-    description: "Portfolio at https://masseater.dev",
-    homepage: "https://masseater.dev",
+    description:
+      "The Cloudflare account, the GitHub settings and the shared services behind https://masseater.dev, with the sloppedia encyclopedia",
+    homepage: "https://masseater.dev/sloppedia/",
+  },
+  ecosystems: {
+    description:
+      "The libraries and small tools that masseater's repositories share, published to npm under @r_masseater",
   },
   mirucord: {
     description:
@@ -74,7 +79,8 @@ const PUBLIC_PROFILES: Profiles = {
   },
   "seikin-dance": {
     description:
-      "Tools that turn the original Seikin Dance video into the video and pose data for its dance page",
+      "A catalog of expression techniques recreated with Seikin Dance, and the tools that make its video and pose data",
+    homepage: "https://masseater.dev/seikin-techniques/",
   },
   plover: {
     description: "A foundation for full-stack Effect UI apps that run on Cloudflare Workers",
@@ -84,19 +90,24 @@ const PUBLIC_PROFILES: Profiles = {
   },
   sashi: {
     description: "A public shelf of references that stand in for things I want",
+    homepage: "https://masseater.dev/sashi/",
   },
   mosaic: {
     description: "A site for mosaic art built from the video thumbnails of each character",
+    homepage: "https://masseater.dev/mosaic/",
   },
   "decision-bench": {
     description:
       "A benchmark that scores Japanese decision models on the same problems and compares them",
+    homepage: "https://masseater.dev/decision-bench/",
   },
   "ocr-decide": {
     description: "Reads the fields of invoices and receipts with OCR and a decision model",
+    homepage: "https://masseater.dev/ocr-decide/",
   },
   "med-db": {
     description: "A database of the songs and videos used in Niconico medleys and collaborations",
+    homepage: "https://med-db.masseater.dev",
   },
   "rpp-kit": {
     description:

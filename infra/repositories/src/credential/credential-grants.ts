@@ -301,7 +301,7 @@ export const WORKFLOW_GITHUB_GRANTS: Readonly<Record<string, Readonly<Record<str
 const NPM_GRANTS: readonly string[] = [grantKeyOf("masseater.dev", "npm")];
 
 /** @hime5 repositories.credential-grants.atproto-grants */
-const ATPROTO_GRANTS: readonly string[] = [grantKeyOf("masseater.dev", "bootstrap")];
+const ATPROTO_GRANTS: readonly string[] = [grantKeyOf("portfolio", "standard-site")];
 
 /** @hime5 repositories.credential-grants.hub-secret-grants */
 const HUB_SECRET_GRANTS = {
@@ -309,7 +309,7 @@ const HUB_SECRET_GRANTS = {
   DISCORD_CLIENT_SECRET: [grantKeyOf("mirucord")],
   FLY_API_TOKEN: [grantKeyOf("mirucord")],
   OWNER_EMAIL: [grantKeyOf("masseater.dev", "zone")],
-  PLOVER_PROBE_SECRET: [grantKeyOf("masseater.dev")],
+  PLOVER_PROBE_SECRET: [grantKeyOf("plover")],
 } as const satisfies Readonly<Record<string, readonly string[]>>;
 
 export type HubSecretName = keyof typeof HUB_SECRET_GRANTS;

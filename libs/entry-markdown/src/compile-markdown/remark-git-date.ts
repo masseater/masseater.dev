@@ -1,28 +1,37 @@
 import { Array as Arr, DateTime, Effect, Option, Schema, String as Str, pipe } from "effect";
 import type { Root, RootContent, Yaml } from "mdast";
 import { simpleGit } from "simple-git";
+import type { SimpleGit } from "simple-git";
 import type { Plugin } from "unified";
 import type { VFile } from "vfile";
 import { isMap, parseDocument, stringify } from "yaml";
-
-/** @hime5 entry-markdown.remark-git-date.git */
-const git = simpleGit();
 
 /** @hime5 entry-markdown.compile-markdown.remark-git-date.dates */
 export type Dates = Readonly<{ date: string; updated: string }>;
 
 const taggedError = Schema.TaggedError;
 
-class GitLogFailed extends taggedError<GitLogFailed, { readonly brand: unique symbol }>()(
-  "GitLogFailed",
-  { message: Schema.String },
-) {}
+class GitFailed extends taggedError<GitFailed, { readonly brand: unique symbol }>()("GitFailed", {
+  message: Schema.String,
+}) {}
 
-const commitDates = (path: string): Effect.Effect<readonly string[]> =>
+/** @hime5 entry-markdown.remark-git-date.shallow */
+const SHALLOW = "true";
+
+const outputOf = (git: SimpleGit, args: readonly string[]): Effect.Effect<string, GitFailed> =>
   Effect.tryPromise({
-    try: () => git.raw(["log", "--follow", "--format=%cs", "--", path]),
-    catch: (cause) => GitLogFailed.make({ message: String(cause) }),
-  }).pipe(
+    try: () => git.raw([...args]),
+    catch: (cause) => GitFailed.make({ message: String(cause) }),
+  });
+
+const isShallow = (git: SimpleGit): Effect.Effect<boolean> =>
+  outputOf(git, ["rev-parse", "--is-shallow-repository"]).pipe(
+    Effect.map((stdout) => Str.trim(stdout) === SHALLOW),
+    Effect.orElseSucceed(() => false),
+  );
+
+const commitDates = (git: SimpleGit, path: string): Effect.Effect<readonly string[]> =>
+  outputOf(git, ["log", "--follow", "--format=%cs", "--", path]).pipe(
     Effect.map((stdout) => pipe(stdout, Str.split("\n"), Arr.filter(Str.isNonEmpty))),
     Effect.orElseSucceed(() => []),
   );
@@ -30,19 +39,32 @@ const commitDates = (path: string): Effect.Effect<readonly string[]> =>
 /** @hime5 entry-markdown.remark-git-date.today */
 const today: Effect.Effect<string> = DateTime.now.pipe(Effect.map(DateTime.formatIsoDateUtc));
 
-export const entryDates = (path: string): Effect.Effect<Dates> =>
-  Effect.all({ commits: commitDates(path), fallback: today }, { concurrency: 1 }).pipe(
-    Effect.map(({ commits, fallback }) => ({
-      date: pipe(
-        Arr.last(commits),
-        Option.getOrElse(() => fallback),
-      ),
-      updated: pipe(
-        Arr.head(commits),
-        Option.getOrElse(() => fallback),
-      ),
-    })),
-  );
+export const entryDatesIn = Effect.fn(function* entryDatesIn(git: SimpleGit, path: string) {
+  if (yield* isShallow(git)) {
+    return yield* Effect.die(
+      GitFailed.make({
+        message: `The dates of ${path} come from its commits, but this clone is shallow. Run git fetch --unshallow --filter=blob:none origin first.`,
+      }),
+    );
+  }
+  const commits = yield* commitDates(git, path);
+  const fallback = yield* today;
+  return {
+    date: pipe(
+      Arr.last(commits),
+      Option.getOrElse(() => fallback),
+    ),
+    updated: pipe(
+      Arr.head(commits),
+      Option.getOrElse(() => fallback),
+    ),
+  } satisfies Dates;
+});
+
+/** @hime5 entry-markdown.remark-git-date.git */
+const git = simpleGit();
+
+export const entryDates = (path: string): Effect.Effect<Dates> => entryDatesIn(git, path);
 
 const isYaml = (node: RootContent): node is Yaml => node.type === "yaml";
 

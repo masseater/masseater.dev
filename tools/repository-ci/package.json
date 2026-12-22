@@ -2,7 +2,7 @@
   "name": "@masseater.dev/repository-ci",
   "version": "0.0.0",
   "private": true,
-  "description": "Vite+ tasks main's verify job uses for Actions caches and the stacks to deploy.",
+  "description": "Vite+ tasks of the deploy and daily workflows: the stacks to deploy, their production deploys, and the files a daily task keeps between runs.",
   "type": "module",
   "imports": {
     "#/*": "./src/*"

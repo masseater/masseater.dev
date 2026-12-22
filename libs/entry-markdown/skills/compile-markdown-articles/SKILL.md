@@ -91,6 +91,10 @@ export const remarkFigure: Plugin<[], Root> = () =>
 
 `markdownPlugin` keeps the default React runtime of MDX: the module imports `react/jsx-runtime` and writes `textAlign`, which Effect UI cannot draw. A `jsxImportSource` set by hand, such as `@r_masseater/entry-markdown`, names no `jsx-runtime` entry. Use `effectUiMarkdownPlugin` for an Effect UI site and leave the import source alone.
 
+### HIGH: Building the site in a shallow clone
+
+`actions/checkout` fetches one commit, so every article would get the date of the newest push. The build stops with an error that says so instead. Run `git fetch --unshallow --filter=blob:none origin` after the checkout in every job that builds the site, including the one that deploys it.
+
 ### HIGH: Leaving the remark plugins of the site out
 
 `effectUiMarkdownPlugin([])` compiles `::figure[Caption]` as plain text, and a plugin that reads directives does nothing without `remark-directive` before it. Pass every plugin the articles rely on.

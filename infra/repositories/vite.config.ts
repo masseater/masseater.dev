@@ -18,7 +18,6 @@ export default defineConfig({
         cache: false,
       },
       "github-token": { command: "node bin/github-token.ts", cache: false },
-      "atproto-password": { command: "node bin/atproto-password.ts", cache: false },
       "private-names": { command: "node bin/private-names.ts", cache: false },
       "delete-repositories": { command: "node bin/delete-repositories.ts", cache: false },
       "delete-workers": { command: "node bin/delete-workers.ts", cache: false },

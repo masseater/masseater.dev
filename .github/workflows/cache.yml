@@ -31,16 +31,7 @@ jobs:
         uses: masseater/ecosystems/.github/shared-actions/setup@0a80c79c465ac1eec1071fd24a88e29991a42f1b
         with:
           cache: "true"
-          toolchain: native
-      - id: playwright
-        working-directory: ${{ steps.setup.outputs.root }}/tools/monkey-test
-        run: echo "version=$(node -p 'require("playwright/package.json").version')" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}-webkit-firefox
-      - working-directory: ${{ steps.setup.outputs.root }}/tools/monkey-test
-        run: vp exec playwright install --with-deps webkit firefox
+          toolchain: tools
       - uses: masseater/ecosystems/.github/shared-actions/verify@0a80c79c465ac1eec1071fd24a88e29991a42f1b
         timeout-minutes: 60
         with:

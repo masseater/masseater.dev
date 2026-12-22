@@ -1,8 +1,10 @@
 # masseater.dev
 
-このモノレポには、masseater の個人サイト [masseater.dev](https://masseater.dev) と、そこで公開しているものがある。masseater はこのサイトに、自作したものや執筆したものを投稿している。
+このモノレポには、[masseater.dev](https://masseater.dev) を動かす Cloudflare アカウントと GitHub リポジトリの設定、masseater が知識をまとめている百科事典のサイト、masseater が自分のために動かしているサービスとツールがある。
 
-masseater が作成したものの一覧は [masseater.dev/projects](https://masseater.dev/projects) にある。配布されている各アプリやパッケージのインストール手順は、そのディレクトリの README.md に記載されている。
+自作したものや執筆したものを投稿している個人サイトは [masseater/portfolio](https://github.com/masseater/portfolio) にあり、ほかのアプリもそれぞれのリポジトリにある。
+
+masseater が作成したものの一覧は [masseater.dev/projects](https://masseater.dev/projects) にある。このリポジトリから配布しているパッケージのインストール手順は、そのディレクトリの README.md に記載されている。
 
 ## 検査
 

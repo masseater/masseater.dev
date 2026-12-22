@@ -235,13 +235,18 @@ test("the real npm list grants only the npm environment of masseater.dev", () =>
 const isListedForAtproto = (claims: typeof Claims.Type): boolean =>
   Arr.some(grantKeys(claims), (key) => Arr.contains(BROKER_GRANTS.atproto, key));
 
-test("the real atproto list grants only the bootstrap environment of masseater.dev", () => {
-  const elsewhere = jobIn({ repository: UNLISTED, workflow: "deploy.yml" });
+test("the real atproto list grants only the standard-site environment of portfolio", () => {
+  const portfolio = {
+    ...jobIn({ repository: "portfolio", workflow: "verify.yml" }),
+    repository_id: "1504378052",
+  };
+  const elsewhere = jobIn({ repository: UNLISTED, workflow: "verify.yml" });
 
-  expect(isListedForAtproto(PUSH)).toBe(false);
-  expect(isListedForAtproto(inEnvironment("production"))).toBe(false);
-  expect(isListedForAtproto(inEnvironment("bootstrap"))).toBe(true);
-  expect(isListedForAtproto({ ...elsewhere, environment: "bootstrap" })).toBe(false);
+  expect(isListedForAtproto(portfolio)).toBe(false);
+  expect(isListedForAtproto({ ...portfolio, environment: "production" })).toBe(false);
+  expect(isListedForAtproto({ ...portfolio, environment: "standard-site" })).toBe(true);
+  expect(isListedForAtproto(inEnvironment("bootstrap"))).toBe(false);
+  expect(isListedForAtproto({ ...elsewhere, environment: "standard-site" })).toBe(false);
 });
 
 test("a bot workflow in an unlisted repository is granted for that repository alone", () => {

@@ -26,7 +26,7 @@ const judge = (findings: readonly Finding[]): Effect.Effect<number, ModelsRetiri
   });
 
 const checkModels = Effect.fn(function* checkModels() {
-  const models = yield* usedModels();
+  const models = yield* Effect.scoped(usedModels());
   const catalog = yield* catalogOf(models);
   const findings = findingsOf({ models, catalog });
   yield* Effect.logInfo("workersAi.checked").pipe(
