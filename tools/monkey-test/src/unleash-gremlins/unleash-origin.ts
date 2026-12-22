@@ -1,4 +1,4 @@
-import { Boolean as Bool, Effect, Option } from "effect";
+import { Effect, Option } from "effect";
 import type { HttpClient } from "effect/http";
 import type { ChildProcessSpawner } from "effect/process";
 import type { Browser } from "playwright";
@@ -16,14 +16,11 @@ const failed = (target: Target, message: string): readonly Finding[] => [
 const unleashed = Effect.fn(function* unleashed(
   input: Readonly<{ browser: Browser; target: Target }>,
 ) {
-  const serving = yield* Option.match(input.target.serve, {
-    onNone: () => Effect.succeed(true),
+  yield* Option.match(input.target.serve, {
+    onNone: () => Effect.void,
     onSome: serveDevServer,
   });
-  return yield* Bool.match(serving, {
-    onTrue: () => browseOrigin(input),
-    onFalse: () => Effect.succeed(failed(input.target, "the dev server did not start")),
-  });
+  return yield* browseOrigin(input);
 });
 
 const safely = (

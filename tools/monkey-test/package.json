@@ -18,6 +18,7 @@
     "playwright": "catalog:"
   },
   "devDependencies": {
+    "@effect/platform-node": "catalog:",
     "@effect/vitest": "catalog:",
     "@modelcontextprotocol/server": "catalog:",
     "@r_masseater/workers-otel": "catalog:",

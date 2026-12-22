@@ -1,6 +1,5 @@
-import { stripVTControlCharacters } from "node:util";
-
-import { Duration, Effect, Function as Fn, Option, Stream, pipe } from "effect";
+import { plainText } from "@r_masseater/node-repo/process";
+import { Duration, Effect, Function as Fn, Option } from "effect";
 import type { PlatformError, Scope } from "effect";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 
@@ -40,18 +39,9 @@ const finished = (
         forceKillAfter: Duration.seconds(KILL_AFTER_SECONDS),
       }),
     );
-    const [output, code] = yield* Effect.all(
-      [
-        pipe(
-          handle.all,
-          Stream.decodeText(),
-          Stream.mkString,
-          Effect.map(stripVTControlCharacters),
-        ),
-        handle.exitCode,
-      ],
-      { concurrency: "unbounded" },
-    );
+    const [output, code] = yield* Effect.all([plainText(handle.all), handle.exitCode], {
+      concurrency: "unbounded",
+    });
     return { exit: Option.some<number>(code), output };
   });
 

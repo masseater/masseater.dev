@@ -23,17 +23,15 @@ const COMMANDS: readonly (readonly string[])[] = [
   ["refs"],
 ];
 
-const reported = Effect.fn(function* reported(
-  { repository, directory }: Checkout,
-  args: readonly string[],
-) {
+const reported = Effect.fn(function* reported(checkout: Checkout, args: readonly string[]) {
+  const { repository, directory } = checkout;
   const answer = yield* captured({ command: "msch", args, cwd: directory, output: "stdout" });
   if (isSilent(answer)) {
     return yield* WatchBroken.make({
       message: `msch ${Arr.join(args, " ")} failed in ${repository} without saying what it found.`,
     });
   }
-  return linesOf(repository, answer);
+  return linesOf(checkout, answer);
 });
 
 /** @internal */
