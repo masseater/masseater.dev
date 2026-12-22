@@ -36,7 +36,6 @@
         ],
         "allowedExperimentalApis": [
           "effect/ui",
-          "@effect/ui-devtools",
           "@r_masseater/cloudflare-site",
           "@r_masseater/plover",
           "portal",
@@ -48,14 +47,11 @@
           "watashi-mcp"
         ],
         "allowedUnstableApis": [
-          "@effect/ai-openrouter",
-          "@effect/atom-react",
           "@effect/opentelemetry",
           "@effect/platform-node",
           "@effect/platform-node-shared",
           "@effect/sql-d1/D1Client",
           "effect/ui",
-          "@effect/ui-devtools",
           "portal",
           "watashi-mcp",
           "@effect/vitest",
