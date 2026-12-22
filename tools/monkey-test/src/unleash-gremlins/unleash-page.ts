@@ -10,6 +10,7 @@ import { observationsOf } from "#/unleash-gremlins/observation-log.ts";
 import type { LogItem } from "#/unleash-gremlins/observation-log.ts";
 import { findingsOfObservations } from "#/unleash-gremlins/observation.ts";
 import type { Surface } from "#/unleash-gremlins/observation.ts";
+import { brokenPreviews } from "#/unleash-gremlins/preview-images.ts";
 
 /** @hime5 monkey-test.unleash-page.load-timeout-seconds */
 const LOAD_TIMEOUT_SECONDS = 30;
@@ -94,6 +95,7 @@ const unleashPage = Effect.fn(function* unleashPage(run: PageRun) {
   yield* Queue.offer(run.log, { _tag: "phase", phase: "load" });
   const loadFailure = yield* entered(run);
   yield* Effect.sleep(Duration.seconds(SETTLE_SECONDS));
+  const previews = yield* brokenPreviews(run);
   yield* Effect.forEach(
     Arr.makeBy(CHUNKS, (index) => index),
     (index) => chunk(run, index),
@@ -102,7 +104,7 @@ const unleashPage = Effect.fn(function* unleashPage(run: PageRun) {
     },
   );
   const observed = yield* settled(run);
-  return [...Option.toArray(loadFailure), ...observed];
+  return [...Option.toArray(loadFailure), ...previews, ...observed];
 });
 
 const linksOf = (page: Page): Effect.Effect<readonly string[]> =>
