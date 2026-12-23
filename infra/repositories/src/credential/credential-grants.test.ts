@@ -105,6 +105,40 @@ test("本番のスタックを当てる環境は access の権限グループだ
   expect(RULE_GROUP_IDS).toHaveLength(RULE_GROUP_NAMES.length);
 });
 
+/** @hime5 repositories.credential-grants.test.zone-environment */
+const ZONE_ENVIRONMENT = "1411948414/zone";
+
+/** @hime5 repositories.credential-grants.test.account-settings-write-id */
+const ACCOUNT_SETTINGS_WRITE_ID = pipe(
+  PERMISSION_GROUPS,
+  Arr.findFirst(({ name }) => name === "Account Settings Write"),
+  Option.map(({ id }) => id),
+  Option.getOrThrow,
+);
+
+test("アカウントのメンバーまで足せる Account Settings Write は、ゾーンのスタックを当てる環境だけが受け取る", () => {
+  const { profiles, repositories } = grantPolicies({ accountId: "account", zoneId: "zone" });
+  const writers = pipe(
+    profiles,
+    Rec.filter(
+      Arr.some(({ permissionGroups }) =>
+        pipe(
+          permissionGroups,
+          Arr.some(({ id }) => id === ACCOUNT_SETTINGS_WRITE_ID),
+        ),
+      ),
+    ),
+  );
+
+  expect(
+    pipe(
+      repositories,
+      Rec.filter((profile) => Rec.has(writers, profile)),
+      Rec.keys,
+    ),
+  ).toStrictEqual([ZONE_ENVIRONMENT]);
+});
+
 /** @hime5 repositories.credential-grants.test.ecosystems-id */
 const ECOSYSTEMS_ID = "1473813525";
 
