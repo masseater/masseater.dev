@@ -15,7 +15,6 @@ const RuleRow = Schema.Struct({
   p50Millis: Schema.Finite,
   p90Millis: Schema.Finite,
   maxMillis: Schema.Finite,
-  diagnostics: Schema.Finite,
 });
 
 const runLint = Effect.fn(function* runLint(
@@ -27,7 +26,7 @@ const runLint = Effect.fn(function* runLint(
     name: "lint",
     codec: Schema.Array(RuleRow),
     value: costs,
-    summary: `## Time and diagnostics per lint rule\n\n${ruleSummary(costs)}\n`,
+    summary: `## Time per lint rule\n\n${ruleSummary(costs)}\n`,
   });
 });
 

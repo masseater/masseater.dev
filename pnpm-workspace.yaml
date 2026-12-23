@@ -32,18 +32,18 @@ catalog:
   "@r_masseater/h56m-linux-x64-gnu": 0.24.0
   "@r_masseater/h56m-rules": 0.4.0
   "@r_masseater/h56m-win32-x64-msvc": 0.24.0
-  "@r_masseater/cloudflare-site": 0.3.3
-  "@r_masseater/d1-test": 0.2.1
-  "@r_masseater/entry-markdown": 0.2.6
+  "@r_masseater/cloudflare-site": 0.3.4
+  "@r_masseater/d1-test": 0.2.2
+  "@r_masseater/entry-markdown": 0.2.7
   "@r_masseater/like-pattern": 0.2.2
-  "@r_masseater/morvexa": 0.1.0
+  "@r_masseater/morvexa": 0.1.1
   "@r_masseater/node-repo": 0.20.0
   "@r_masseater/og-card": 0.3.2
-  "@r_masseater/plover": 0.5.3
+  "@r_masseater/plover": 0.5.4
   "@r_masseater/quinvaro": 0.5.0
-  "@r_masseater/sloppedia": 0.3.6
-  "@r_masseater/workers-otel": 0.20.0
-  "@r_masseater/msch": 0.199.1
+  "@r_masseater/sloppedia": 0.3.7
+  "@r_masseater/workers-otel": 0.20.1
+  "@r_masseater/msch": 0.200.0
   srvx: 1.0.11
   publint: 0.3.25
   "@cloudflare/workers-types": 5.20261217.1
