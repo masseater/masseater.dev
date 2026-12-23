@@ -135,6 +135,10 @@ const PUBLIC_PROFILES: Profiles = {
       "A turn-based tactics game for the browser about choosing what to carry home ahead of a petrifying tide, with every picture and sound made from code",
     homepage: "https://masseater.github.io/ilvanter/",
   },
+  hajimemashite: {
+    description:
+      "A short film and the Rust program that computes every picture and sound in it, without crates, images, samples or fonts",
+  },
   portfolio: {
     description: "The masseater.dev site: blog, Slog and the list of projects",
     homepage: "https://masseater.dev",
