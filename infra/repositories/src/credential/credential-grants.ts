@@ -56,7 +56,12 @@ const PROFILES = {
       "Notifications Write",
       "Access: Apps and Policies Write",
     ],
-    zone: ["Zone Transform Rules Write", "Cache Settings Write", "Dynamic URL Redirects Write"],
+    zone: [
+      "Zone Transform Rules Write",
+      "Cache Settings Write",
+      "Dynamic URL Redirects Write",
+      "Zone Observability Write",
+    ],
   }),
   access: extend({
     account: [

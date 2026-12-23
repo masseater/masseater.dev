@@ -26,6 +26,7 @@ const OBSERVABILITY_PERMISSION_GROUPS: ApiToken.PermissionGroupName[] = [
   "Workers R2 Storage Read",
   "Workers Observability Read",
   "Workers Scripts Read",
+  "Account Analytics Read",
 ];
 
 /** @hime5 cloudflare-account.agent-credentials.prod */
