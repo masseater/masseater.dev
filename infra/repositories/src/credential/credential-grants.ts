@@ -71,6 +71,7 @@ const PROFILES = {
     ],
   }),
   gateway: extend({ account: ["AI Gateway Write"] }),
+  traces: extend({ account: ["Account Analytics Read"] }),
   exposure: EXPOSURE,
 } as const satisfies Readonly<Record<string, Grant>>;
 
@@ -135,7 +136,7 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [grantKeyOf("mosaic")]: "deploy",
   [grantKeyOf("ocr-decide")]: "deploy",
   [grantKeyOf("rpp-kit")]: "deploy",
-  [grantKeyOf("plover")]: "deploy",
+  [grantKeyOf("plover")]: "traces",
   [grantKeyOf("portfolio")]: "deploy",
   [grantKeyOf("sashi")]: "deploy",
   [grantKeyOf("seikin-dance")]: "deploy",
