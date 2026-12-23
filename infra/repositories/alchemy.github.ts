@@ -139,6 +139,9 @@ const PUBLIC_PROFILES: Profiles = {
     description:
       "A short film and the Rust program that computes every picture and sound in it, without crates, images, samples or fonts",
   },
+  kolvenda: {
+    description: "Music videos for songs written by Claude, most of them drawn live in the browser",
+  },
   portfolio: {
     description: "The masseater.dev site: blog, Slog and the list of projects",
     homepage: "https://masseater.dev",
