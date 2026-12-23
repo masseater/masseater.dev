@@ -14,7 +14,6 @@ type Grant = Readonly<{
 const DEPLOY: Grant = {
   account: [
     "Account Settings Read",
-    "Account Settings Write",
     "Workers Scripts Write",
     "Workers Containers Write",
     "Workers KV Storage Write",
@@ -51,6 +50,7 @@ const PROFILES = {
   deploy: DEPLOY,
   transforms: extend({
     account: [
+      "Account Settings Write",
       "AI Gateway Write",
       "Billing Write",
       "Notifications Write",
