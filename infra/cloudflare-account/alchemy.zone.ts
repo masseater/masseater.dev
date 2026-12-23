@@ -3,7 +3,7 @@ import { securityHeaders } from "@r_masseater/workers-otel/security-headers";
 import { Stack } from "alchemy";
 import type { CompiledStack, Input } from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";
-import { Effect, Record as Rec, pipe } from "effect";
+import { Effect, Layer, Record as Rec, pipe } from "effect";
 import type { ConfigError } from "effect/Config";
 
 import { APP_NAME, PREFIX, requireAppPrefix } from "#/app-name.ts";
@@ -13,6 +13,7 @@ import {
   MOVED_HOST_RULES,
   STATE_OBSERVABILITY,
 } from "#/redirect-moved-hosts/index.ts";
+import { RAY_SERVER_TIMING, zoneTracing, zoneTracingProvider } from "#/trace-zone/index.ts";
 import { zoneResources } from "#/zone.ts";
 
 /** @hime5 cloudflare-account.alchemy-zone.cloudflare-responses */
@@ -45,6 +46,7 @@ const RESPONSE_HEADER_RULES: Ruleset.Rule[] = [
     action: "rewrite",
     actionParameters: { headers: headerEdits(CLOUDFLARE_RESPONSE_HEADERS) },
   },
+  RAY_SERVER_TIMING,
 ];
 
 /** @hime5 cloudflare-account.alchemy-zone.proxied-placeholder */
@@ -69,18 +71,26 @@ const noMailRecords = Effect.fn(function* noMailRecords(zoneId: Input<string>) {
   yield* DNS.Record("NoMailMx", { zoneId, ...NULL_MX });
 });
 
+const securedZone = Effect.fn(function* securedZone(zoneId: Input<string>) {
+  yield* noMailRecords(zoneId);
+  yield* DNS.Dnssec("Dnssec", { zoneId });
+});
+
+/** @hime5 cloudflare-account.alchemy-zone.zone-providers */
+const ZONE_PROVIDERS = zoneTracingProvider.pipe(Layer.provideMerge(providers()));
+
 /** @hime5 cloudflare-account.alchemy-zone.stack */
 const stack: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: string }> = Stack(
   `${PREFIX}zone`,
   {
-    providers: providers(),
+    providers: ZONE_PROVIDERS,
     state: state({ observability: STATE_OBSERVABILITY }),
   },
   Effect.gen(function* zone() {
     yield* zoneResources(APP_NAME);
     const owned = yield* Zone.Zone("Zone", { name: DOMAIN }).pipe(adopt(true));
-    yield* noMailRecords(owned.zoneId);
-    yield* DNS.Dnssec("Dnssec", { zoneId: owned.zoneId });
+    yield* securedZone(owned.zoneId);
+    yield* zoneTracing(owned.zoneId);
     yield* Rum.Site("WebAnalytics", { zoneTag: owned.zoneId, autoInstall: true }).pipe(adopt(true));
     yield* Effect.forEach(
       MOVED_HOSTS,
