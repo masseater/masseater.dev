@@ -271,8 +271,8 @@ catalogs:
       specifier: 0.2.2
       version: 0.2.2
     '@r_masseater/entry-markdown':
-      specifier: 0.2.8
-      version: 0.2.8
+      specifier: 0.2.9
+      version: 0.2.9
     '@r_masseater/h56m':
       specifier: 0.24.1
       version: 0.24.1
@@ -310,8 +310,8 @@ catalogs:
       specifier: 0.5.0
       version: 0.5.0
     '@r_masseater/sloppedia':
-      specifier: 0.3.8
-      version: 0.3.8
+      specifier: 0.3.9
+      version: 0.3.9
     '@r_masseater/workers-otel':
       specifier: 0.20.1
       version: 0.20.1
@@ -699,13 +699,13 @@ importers:
     dependencies:
       '@r_masseater/entry-markdown':
         specifier: 'catalog:'
-        version: 0.2.8(@distilled.cloud/cloudflare@1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)))(@mdx-js/rollup@3.1.1(rollup@4.64.5)(supports-color@10.2.2))(@r_masseater/plover@0.5.5(6f2bd92ca7f5c0cd01730878c06834b3))(@shikijs/rehype@4.6.1)(@stefanprobst/rehype-extract-toc@3.0.0)(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(react@19.3.1)(rehype-slug@6.0.0)(remark-frontmatter@5.0.0(supports-color@10.2.2))(remark-gfm@4.0.1(supports-color@10.2.2))(remark-mdx-frontmatter@6.0.0)(simple-git@4.3.0(supports-color@10.2.2))(supports-color@10.2.2)(yaml@2.9.1)
+        version: 0.2.9(@distilled.cloud/cloudflare@1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)))(@mdx-js/rollup@3.1.1(rollup@4.64.5)(supports-color@10.2.2))(@r_masseater/plover@0.5.5(6f2bd92ca7f5c0cd01730878c06834b3))(@shikijs/rehype@4.6.1)(@stefanprobst/rehype-extract-toc@3.0.0)(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(react@19.3.1)(rehype-slug@6.0.0)(remark-frontmatter@5.0.0(supports-color@10.2.2))(remark-gfm@4.0.1(supports-color@10.2.2))(remark-mdx-frontmatter@6.0.0)(simple-git@4.3.0(supports-color@10.2.2))(supports-color@10.2.2)(yaml@2.9.1)
       '@r_masseater/plover':
         specifier: 'catalog:'
         version: 0.5.5(6f2bd92ca7f5c0cd01730878c06834b3)
       '@r_masseater/sloppedia':
         specifier: 'catalog:'
-        version: 0.3.8(@distilled.cloud/cloudflare@1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)))(@r_masseater/plover@0.5.5(6f2bd92ca7f5c0cd01730878c06834b3))(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
+        version: 0.3.9(@distilled.cloud/cloudflare@1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)))(@r_masseater/plover@0.5.5(6f2bd92ca7f5c0cd01730878c06834b3))(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.20.1(bc6799c5d1c53b1cb0f4225727cfaadc)
@@ -4404,13 +4404,13 @@ packages:
       effect: ^4.1.0
       unbash: '>=6.0.6'
 
-  '@r_masseater/entry-markdown@0.2.8':
-    resolution: {integrity: sha512-8Xk7hiotDU9xTE6kxcs8sUcVhCKYLwhiEOpW0xQgaUjrtF2rS+HPtDQUHd6ubYukQH931gY4gzQt0qo/IxDQdA==}
+  '@r_masseater/entry-markdown@0.2.9':
+    resolution: {integrity: sha512-gHlsIzxiqfJfLJYEP1iLDkXMoX69sEjVob24iErFkBm1xNzlJDuCYv8pOJlizBGb7BjgpE06A8/uUc29j4iU2Q==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
       '@distilled.cloud/cloudflare': '>=1.0.0-rc.23 <1.0.0-rc.24'
       '@mdx-js/rollup': ^3.1.1
-      '@r_masseater/plover': 0.5.4
+      '@r_masseater/plover': 0.5.5
       '@shikijs/rehype': ^4.6.1
       '@stefanprobst/rehype-extract-toc': ^3.0.0
       effect: ^4.2.1
@@ -4783,12 +4783,12 @@ packages:
       pathe: ^2.0.3
       tsrs: '>=7.1.0-beta.tsrs7'
 
-  '@r_masseater/sloppedia@0.3.8':
-    resolution: {integrity: sha512-kyzcQKrtZWv1bH7bbcnEAndlXCb4krj6JPw6t7ie7xQ/P4vZlw0PKZqK08WDzxfj+GU2FaMEVrWfl4LI8Bgcaw==}
+  '@r_masseater/sloppedia@0.3.9':
+    resolution: {integrity: sha512-V/+QNtcrObh9LyiWP1bPYBo7dcUznDEYQ505axeTkpglqXMVx1qW8v7SSXIPF8a4WlEBsrKS2vhhpbNHRpVGWQ==}
     engines: {node: '>=26.13.1'}
     peerDependencies:
       '@distilled.cloud/cloudflare': '>=1.0.0-rc.23 <1.0.0-rc.24'
-      '@r_masseater/plover': 0.5.4
+      '@r_masseater/plover': 0.5.5
       effect: ^4.2.1
 
   '@r_masseater/textlint-rule-preset-ja@0.20.0':
@@ -12891,7 +12891,7 @@ snapshots:
       effect: 4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)
       unbash: 6.0.6
 
-  '@r_masseater/entry-markdown@0.2.8(@distilled.cloud/cloudflare@1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)))(@mdx-js/rollup@3.1.1(rollup@4.64.5)(supports-color@10.2.2))(@r_masseater/plover@0.5.5(6f2bd92ca7f5c0cd01730878c06834b3))(@shikijs/rehype@4.6.1)(@stefanprobst/rehype-extract-toc@3.0.0)(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(react@19.3.1)(rehype-slug@6.0.0)(remark-frontmatter@5.0.0(supports-color@10.2.2))(remark-gfm@4.0.1(supports-color@10.2.2))(remark-mdx-frontmatter@6.0.0)(simple-git@4.3.0(supports-color@10.2.2))(supports-color@10.2.2)(yaml@2.9.1)':
+  '@r_masseater/entry-markdown@0.2.9(@distilled.cloud/cloudflare@1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)))(@mdx-js/rollup@3.1.1(rollup@4.64.5)(supports-color@10.2.2))(@r_masseater/plover@0.5.5(6f2bd92ca7f5c0cd01730878c06834b3))(@shikijs/rehype@4.6.1)(@stefanprobst/rehype-extract-toc@3.0.0)(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))(react@19.3.1)(rehype-slug@6.0.0)(remark-frontmatter@5.0.0(supports-color@10.2.2))(remark-gfm@4.0.1(supports-color@10.2.2))(remark-mdx-frontmatter@6.0.0)(simple-git@4.3.0(supports-color@10.2.2))(supports-color@10.2.2)(yaml@2.9.1)':
     dependencies:
       '@distilled.cloud/cloudflare': 1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
       '@r_masseater/plover': 0.5.5(6f2bd92ca7f5c0cd01730878c06834b3)
@@ -13433,7 +13433,7 @@ snapshots:
       pathe: 2.0.3
       tsrs: 7.1.0
 
-  '@r_masseater/sloppedia@0.3.8(@distilled.cloud/cloudflare@1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)))(@r_masseater/plover@0.5.5(6f2bd92ca7f5c0cd01730878c06834b3))(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))':
+  '@r_masseater/sloppedia@0.3.9(@distilled.cloud/cloudflare@1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba)))(@r_masseater/plover@0.5.5(6f2bd92ca7f5c0cd01730878c06834b3))(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))':
     dependencies:
       '@distilled.cloud/cloudflare': 1.0.0-rc.23(effect@4.2.1(patch_hash=e1f4ed6752d5cc413dcc76dec32effc295f7f44d1825c4e1bc273bf43ba5d3ba))
       '@r_masseater/plover': 0.5.5(6f2bd92ca7f5c0cd01730878c06834b3)

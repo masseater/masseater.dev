@@ -26,7 +26,7 @@ jobs:
         with:
           persist-credentials: false
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@1dd88880c0909a5a30fea53bc63d91cc929ccbde
+        uses: masseater/ecosystems/.github/shared-actions/setup@a55f6d5310882de5c90ff10efdc21a72aa22de5a
         with:
           cache: "true"
           toolchain: none
@@ -63,11 +63,11 @@ jobs:
         with:
           persist-credentials: false
       - id: setup
-        uses: masseater/ecosystems/.github/shared-actions/setup@1dd88880c0909a5a30fea53bc63d91cc929ccbde
+        uses: masseater/ecosystems/.github/shared-actions/setup@a55f6d5310882de5c90ff10efdc21a72aa22de5a
         with:
           cache: "true"
           toolchain: tools
-      - uses: masseater/ecosystems/.github/shared-actions/credentials@1dd88880c0909a5a30fea53bc63d91cc929ccbde
+      - uses: masseater/ecosystems/.github/shared-actions/credentials@a55f6d5310882de5c90ff10efdc21a72aa22de5a
         with:
           only: ""
       - id: persisted
@@ -108,7 +108,7 @@ jobs:
           compression-level: 0
           retention-days: 3
       - if: always()
-        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@1dd88880c0909a5a30fea53bc63d91cc929ccbde
+        uses: masseater/ecosystems/.github/shared-actions/telemetry-files@a55f6d5310882de5c90ff10efdc21a72aa22de5a
         with:
           suffix: -${{ matrix.package.name }}
 
@@ -118,4 +118,4 @@ jobs:
     permissions:
       actions: read
       contents: read
-    uses: masseater/ecosystems/.github/workflows/finished.yml@1dd88880c0909a5a30fea53bc63d91cc929ccbde
+    uses: masseater/ecosystems/.github/workflows/finished.yml@a55f6d5310882de5c90ff10efdc21a72aa22de5a
