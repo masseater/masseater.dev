@@ -4,7 +4,7 @@ import { Array as Arr, Number as Num, Option, Order, String as Str, pipe } from 
 import { array, boolean, constantFrom, integer, record } from "fast-check";
 
 import { ruleCosts, ruleSummary } from "./rules.ts";
-import type { MetricSeries, RuleCost, RuleSpan } from "./rules.ts";
+import type { RuleCost, RuleSpan } from "./rules.ts";
 
 /** @hime5 work-metrics.rules.test.runs */
 const RUNS = 100;
@@ -30,14 +30,8 @@ const TAIL = 90;
 /** @hime5 work-metrics.rules.test.max-spans */
 const MAX_SPANS = 10;
 
-/** @hime5 work-metrics.rules.test.max-points */
-const MAX_POINTS = 10;
-
 /** @hime5 work-metrics.rules.test.max-millis */
 const MAX_MILLIS = 50;
-
-/** @hime5 work-metrics.rules.test.max-count */
-const MAX_COUNT = 20;
 
 /** @hime5 work-metrics.rules.test.fixed-seeds */
 const FIXED_SEEDS: readonly number[] = [ONE];
@@ -48,17 +42,8 @@ const AUTHORITY = "tools/work-metrics/AGENTS.md and repository#2281";
 /** @hime5 work-metrics.rules.test.span-spec */
 type SpanSpec = Readonly<{ linter: string; rule: string; millis: number; isRuleSpan: boolean }>;
 
-/** @hime5 work-metrics.rules.test.diag-spec */
-type DiagSpec = Readonly<{
-  linter: string;
-  rule: string;
-  runStamp: string;
-  count: number;
-  isDiagnosticsMetric: boolean;
-}>;
-
 /** @hime5 work-metrics.rules.test.plan */
-type RulesPlan = Readonly<{ spans: readonly SpanSpec[]; points: readonly DiagSpec[] }>;
+type RulesPlan = Readonly<{ spans: readonly SpanSpec[] }>;
 
 /** @hime5 work-metrics.rules.test.expected */
 type ExpectedRules = Readonly<{
@@ -89,32 +74,8 @@ const byLinterRule = Order.mapInput(Str.Order, (cost: RuleCost) => `${cost.linte
 const canonicalCosts = (costs: readonly RuleCost[]): readonly RuleCost[] =>
   Arr.sort(costs, byLinterRule);
 
-const maxPerRunSeries = (
-  points: readonly DiagSpec[],
-): ReadonlyMap<string, Readonly<{ rule: string; count: number }>> => {
-  const maxMap = new Map<string, { rule: string; count: number }>();
-  for (const point of points) {
-    if (point.isDiagnosticsMetric) {
-      const key = `${point.runStamp}|${point.linter}|${point.rule}`;
-      const entry = maxMap.getOrInsertComputed(key, () => ({ rule: point.rule, count: ZERO }));
-      entry.count = Math.max(entry.count, point.count);
-    }
-  }
-  return maxMap;
-};
-
-const modelDiagnostics = (points: readonly DiagSpec[]): ReadonlyMap<string, number> => {
-  const byRule = new Map<string, number>();
-  for (const entry of maxPerRunSeries(points).values()) {
-    const current = byRule.get(entry.rule) ?? ZERO;
-    byRule.set(entry.rule, current + entry.count);
-  }
-  return byRule;
-};
-
 const toModelRow = (
   bucket: Readonly<{ linter: string; rule: string; durations: readonly number[] }>,
-  diagMap: ReadonlyMap<string, number>,
 ): RuleCost => ({
   linter: bucket.linter,
   rule: bucket.rule,
@@ -123,11 +84,9 @@ const toModelRow = (
   p50Millis: nearestRank(MEDIAN, bucket.durations),
   p90Millis: nearestRank(TAIL, bucket.durations),
   maxMillis: Math.max(ZERO, ...bucket.durations),
-  diagnostics: diagMap.get(bucket.rule) ?? ZERO,
 });
 
 const modelRuleCosts = (plan: RulesPlan): ExpectedRules => {
-  const diagMap = modelDiagnostics(plan.points);
   const grouped = new Map<string, { linter: string; rule: string; durations: number[] }>();
   for (const spec of plan.spans) {
     if (spec.isRuleSpan) {
@@ -140,7 +99,7 @@ const modelRuleCosts = (plan: RulesPlan): ExpectedRules => {
       bucket.durations.push(spec.millis);
     }
   }
-  const rows = Arr.map([...grouped.values()], (bucket) => toModelRow(bucket, diagMap));
+  const rows = Arr.map([...grouped.values()], (bucket) => toModelRow(bucket));
   return { descending: true, rows: canonicalCosts(rows), summaryHasHeader: true };
 };
 
@@ -160,31 +119,6 @@ const toRuleSpan = (spec: SpanSpec): RuleSpan => {
     attributes: { [`${name}.id`]: spec.rule },
   };
 };
-
-const toDataPoint = (point: DiagSpec): Readonly<Record<string, unknown>> => ({
-  attributes: { "lint.check": point.linter, "lint.rule": point.rule },
-  startTimeUnixNano: point.runStamp,
-  asInt: String(point.count),
-});
-
-const toMetricSeries = (points: readonly DiagSpec[]): readonly MetricSeries[] => [
-  {
-    name: "lint.diagnostics",
-    dataPoints: pipe(
-      points,
-      Arr.filter((point) => point.isDiagnosticsMetric),
-      Arr.map(toDataPoint),
-    ),
-  },
-  {
-    name: "lint.other",
-    dataPoints: pipe(
-      points,
-      Arr.filter((point) => !point.isDiagnosticsMetric),
-      Arr.map(toDataPoint),
-    ),
-  },
-];
 
 const observedAt = (observations: readonly Observation[], checkpoint: string): unknown => {
   for (const entry of observations) {
@@ -209,36 +143,25 @@ const spanSpecArb = record({
   isRuleSpan: boolean(),
 });
 
-/** @hime5 work-metrics.rules.test.diag-spec-arb */
-const diagSpecArb = record({
-  linter: constantFrom("y8", "oxlint"),
-  rule: constantFrom("MD001", "MD009", "MD010"),
-  runStamp: constantFrom("1", "2", "3"),
-  count: integer({ min: ZERO, max: MAX_COUNT }),
-  isDiagnosticsMetric: boolean(),
-});
-
 /** @hime5 work-metrics.rules.test.rules-plan-arb */
 const rulesPlanArb = record({
   spans: array(spanSpecArb, { minLength: ZERO, maxLength: MAX_SPANS }),
-  points: array(diagSpecArb, { minLength: ZERO, maxLength: MAX_POINTS }),
 });
 
 oracleProperty({
-  id: "work-metrics.rules.costs-and-diagnostics",
+  id: "work-metrics.rules.costs",
   owns: ["src/time-lint-rules/rules.ts#ruleCosts", "src/time-lint-rules/rules.ts#ruleSummary"],
   law: {
     statement:
-      "ruleCosts sums durations and computes percentiles per <linter>.rule span ignoring non-rule spans, keeps the maximum diagnostic count per (startTimeUnixNano, check, rule) series and sums across runs, sorts descending by totalMillis, and ruleSummary renders the markdown table.",
+      "ruleCosts sums durations and computes percentiles per <linter>.rule span ignoring non-rule spans, sorts descending by totalMillis, and ruleSummary renders the markdown table.",
     authority: AUTHORITY,
-    limits:
-      "Evaluated over generated rule spans and lint.diagnostics data points with integer millisecond durations.",
+    limits: "Evaluated over generated rule spans with integer millisecond durations.",
   },
   histories: { arbitrary: rulesPlanArb, runs: RUNS, fixedSeeds: FIXED_SEEDS },
   model: (plan) => modelRuleCosts(plan),
   driver: (plan, observe) => {
     const spans = pipe(plan.spans, Arr.map(toRuleSpan));
-    const costs = ruleCosts(toMetricSeries(plan.points))(spans);
+    const costs = ruleCosts(spans);
     const summary = ruleSummary(costs);
     const totals = pipe(
       costs,
@@ -251,5 +174,5 @@ oracleProperty({
     });
   },
   check: (_plan, observations, expected) =>
-    checkResult(observations, "lint rule duration and diagnostics aggregation", expected),
+    checkResult(observations, "lint rule duration aggregation", expected),
 });

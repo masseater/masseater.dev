@@ -1,11 +1,10 @@
-import { metricsInFile, spansInFile } from "@r_masseater/workers-otel/vitest-otlp/collector-files";
+import { spansInFile } from "@r_masseater/workers-otel/vitest-otlp/collector-files";
 import { Array as Arr, Effect, Path } from "effect";
 
 import { readTelemetry } from "#/api/index.ts";
 import { ruleCosts } from "#/time-lint-rules/rules.ts";
 
 const readSpans = readTelemetry(spansInFile);
-const readMetrics = readTelemetry(metricsInFile);
 
 /** @internal */
 export const lintRuleCosts = Effect.fn(function* lintRuleCosts(directories: readonly string[]) {
@@ -15,10 +14,5 @@ export const lintRuleCosts = Effect.fn(function* lintRuleCosts(directories: read
     (directory) => readSpans(path.join(directory, "traces.jsonl")),
     { concurrency: 4 },
   );
-  const metrics = yield* Effect.forEach(
-    directories,
-    (directory) => readMetrics(path.join(directory, "metrics.jsonl")),
-    { concurrency: 4 },
-  );
-  return ruleCosts(Arr.flatten(metrics))(Arr.flatten(spans));
+  return ruleCosts(Arr.flatten(spans));
 });

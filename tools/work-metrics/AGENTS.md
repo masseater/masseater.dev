@@ -10,4 +10,4 @@ The results name private repositories, Workers and databases. Write them only to
 
 `work-metrics pull-requests --repo <owner/name> --days <n> --out <dir>` splits the time from opening each pull request to merging it into queue waits, CI, reruns and removals from the merge queue. `work-metrics cloudflare --days <n> --out <dir>` prints the usage per resource and meter of the Cloudflare account. `work-metrics claude --dir <dir> --out <dir>` reads the telemetry that Claude Code sessions export and prints the tokens, cost and failed tool calls per session.
 
-`work-metrics lint --dir <dir>` prints the time and diagnostics per lint rule from the spans that lint-bench in [masseater/ecosystems](github:masseater/ecosystems) sends to a collector.
+`work-metrics lint --dir <dir>` prints the time per lint rule from the spans that linters such as y8 and fu4 send to a collector when `OTEL_EXPORTER_OTLP_ENDPOINT` is set.
