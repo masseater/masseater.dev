@@ -47,10 +47,10 @@ catalog:
   srvx: 1.0.11
   publint: 0.3.25
   "@cloudflare/workers-types": 5.20261217.1
-  "@effect/platform-node": 4.2.1
+  "@effect/platform-node": 4.2.2
   "miniflare": 5.20261216.0
   "playwright-core": 1.66.1
-  "@effect/vitest": 4.2.1
+  "@effect/vitest": 4.2.2
   "@types/node": 26.6.12
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
   "@mdx-js/mdx": 3.1.1
@@ -87,7 +87,7 @@ catalog:
   "@peculiar/asn1-rsa": 3.1.1
   "@peculiar/asn1-schema": 3.1.1
   "@atproto/api": 0.34.2
-  "@effect/sql-sqlite-node": 4.2.1
+  "@effect/sql-sqlite-node": 4.2.2
   jsonc-parser: 3.3.1
   fastest-levenshtein: 1.0.16
   "@cfworker/json-schema": 4.1.9
@@ -115,7 +115,7 @@ catalogs:
     alchemy: 2.0.0-beta.88
     drizzle-kit: 1.0.0-rc.6
     drizzle-orm: 1.0.0-rc.6
-    effect: 4.2.1
+    effect: 4.2.2
     fallow: 3.59.1
     fallow-type-aware: 3.59.1
     tsrs: 7.1.0
@@ -199,7 +199,7 @@ patchedDependencies:
   "@tanstack/intent@0.5.7": patches/@tanstack__intent@0.5.7.patch # exit: npm:@tanstack/intent@>0.5.7
   "alchemy@2.0.0-beta.88": patches/alchemy@2.0.0-beta.88.patch # exit: npm:alchemy@>2.0.0-beta.88
   "@alchemy.run/cloudflare@2.0.0-beta.88": patches/@alchemy.run__cloudflare@2.0.0-beta.88.patch # exit: npm:@alchemy.run/cloudflare@>2.0.0-beta.88
-  "effect@4.2.1": patches/effect@4.2.1.patch # exit: npm:effect@>4.2.1
+  "effect@^4.2.2": patches/effect.patch # exit: npm:effect@>=4.3.0
 minimumReleaseAgeExclude:
   - "@r_masseater/*"
   - effect
