@@ -1,5 +1,10 @@
 import { fromApiToken } from "@distilled.cloud/cloudflare/Credentials";
 import {
+  getObservabilityTracingSettings,
+  listZones,
+  updateObservabilityTracingSettings,
+} from "@distilled.cloud/cloudflare/zones";
+import {
   deleteDemotion,
   readDemotions,
   writeDemotion,
@@ -24,18 +29,24 @@ import {
   DEFAULT_DAILY_LIMIT_GB,
   DEFAULT_DEMOTED_SAMPLE_RATE,
   DEFAULT_WEBSITE_DAILY_LIMIT_GB,
+  DEFAULT_ZONE_DAILY_LIMIT_GB,
+  DEMOTED_ZONE_SAMPLING_RATIO,
+  ZONE_SAMPLING_RATIO,
   analyzeWorkerInventory,
   buildSettingsPatch,
   cloudflareToken,
   deduplicateDemotionNotifications,
   formatDemotionNotification,
   isWebsite,
+  isZoneTraces,
   planDemotions,
+  planZoneTracing,
   readCloudflareCredentials,
   readObservabilityUsage,
   readWorkerInventory,
   recordOf,
   summarizeObservabilityUsage,
+  zoneDemotionKeyOf,
 } from "#/measure-cloudflare-usage/index.ts";
 import type {
   CloudflareCredentials,
@@ -47,6 +58,7 @@ import type {
   WorkerObservabilityRaw,
   WorkerSettingsPatch,
   WorkerSettingsRecord,
+  ZoneTracingPlan,
 } from "#/measure-cloudflare-usage/index.ts";
 
 /** @hime5 work-metrics.cloudflare-governor-command.api */
@@ -57,6 +69,9 @@ const ONE_DAY = 1;
 
 /** @hime5 work-metrics.cloudflare-governor-command.zero */
 const ZERO = 0;
+
+/** @hime5 work-metrics.cloudflare-governor-command.bytes-per-gb */
+const BYTES_PER_GB = 1_000_000_000;
 
 /** @hime5 work-metrics.cloudflare-governor-command.gb-digits */
 const GB_DIGITS = 3;
@@ -72,6 +87,16 @@ const dailyLimitGbConfig = Config.Number("CLOUDFLARE_DAILY_INGESTION_LIMIT_GB").
 /** @hime5 work-metrics.cloudflare-governor-command.website-limit-gb-config */
 const websiteLimitGbConfig = Config.Number("CLOUDFLARE_WEBSITE_DAILY_INGESTION_LIMIT_GB").pipe(
   Config.withDefault(DEFAULT_WEBSITE_DAILY_LIMIT_GB),
+);
+
+/** @hime5 work-metrics.cloudflare-governor-command.zone-limit-gb-config */
+const zoneLimitGbConfig = Config.Number("CLOUDFLARE_ZONE_TRACING_DAILY_INGESTION_LIMIT_GB").pipe(
+  Config.withDefault(DEFAULT_ZONE_DAILY_LIMIT_GB),
+);
+
+/** @hime5 work-metrics.cloudflare-governor-command.traced-zone-config */
+const tracedZoneConfig = Config.String("CLOUDFLARE_TRACED_ZONE").pipe(
+  Config.withDefault("masseater.dev"),
 );
 
 /** @hime5 work-metrics.cloudflare-governor-command.day-ms */
@@ -212,12 +237,14 @@ const tierPlan = ({
   workers,
   demotions,
   targetRate,
+  zoneKeys,
 }: Readonly<{
   tier: Tier;
   entries: readonly ObservabilityUsageEntry[];
   workers: readonly WorkerInventoryItem[];
   demotions: ReadonlyMap<string, DemotionRecord>;
   targetRate: number;
+  zoneKeys: readonly string[];
 }>): DemotionPlan => {
   const websites = new Set(
     pipe(
@@ -227,18 +254,17 @@ const tierPlan = ({
     ),
   );
   const inTier = (name: string): boolean => websites.has(name) === tier.website;
+  const isWorkerRecord = ([name]: readonly [string, DemotionRecord]): boolean =>
+    inTier(name) && !Arr.contains(zoneKeys, name);
   const members = pipe(
     workers,
     Arr.filter(({ scriptName }) => inTier(scriptName)),
   );
   const tierEntries = pipe(
     entries,
-    Arr.filter(({ service }) => inTier(service)),
+    Arr.filter((entry) => inTier(entry.service) && !isZoneTraces(entry)),
   );
-  const tierRecords = pipe(
-    [...demotions],
-    Arr.filter(([name]) => inTier(name)),
-  );
+  const tierRecords = pipe([...demotions], Arr.filter(isWorkerRecord));
   return planDemotions({
     usage24h: summarizeObservabilityUsage({ entries: tierEntries, windowDays: ONE_DAY }),
     workers: members,
@@ -282,6 +308,55 @@ const reportPlan = (tier: Tier, plan: DemotionPlan): Effect.Effect<void> => {
   );
 };
 
+const setZoneRatio = Effect.fn(function* setZoneRatio(zoneName: string, samplingRatio: number) {
+  const zones = yield* listZones({ name: zoneName });
+  const zone = yield* Effect.fromOption(Arr.head(zones.result));
+  const current = yield* getObservabilityTracingSettings({ zoneId: zone.id });
+  yield* updateObservabilityTracingSettings({ ...current, zoneId: zone.id, samplingRatio });
+});
+
+const applyZonePlan = Effect.fn(function* applyZonePlan({
+  account,
+  zoneName,
+  action,
+}: Readonly<{ account: string; zoneName: string; action: ZoneTracingPlan["action"] }>) {
+  const key = zoneDemotionKeyOf(zoneName);
+  if (action.kind === "demote") {
+    yield* setZoneRatio(zoneName, DEMOTED_ZONE_SAMPLING_RATIO);
+    yield* writeDemotion(account, key, action.record);
+  }
+  if (action.kind === "restore") {
+    yield* setZoneRatio(zoneName, ZONE_SAMPLING_RATIO);
+    yield* deleteDemotion(account, key);
+  }
+});
+
+const governZoneTracing = Effect.fn(function* governZoneTracing({
+  credentials,
+  entries,
+  demotions,
+  dryRun,
+}: Readonly<{
+  credentials: CloudflareCredentials;
+  entries: readonly ObservabilityUsageEntry[];
+  demotions: ReadonlyMap<string, DemotionRecord>;
+  dryRun: boolean;
+}>) {
+  const { zoneName, dailyLimitGb } = yield* Effect.all(
+    { zoneName: tracedZoneConfig, dailyLimitGb: zoneLimitGbConfig },
+    { concurrency: 1 },
+  );
+  const record = Option.fromNullishOr(demotions.get(zoneDemotionKeyOf(zoneName)));
+  const { bytes24h, action } = planZoneTracing({ entries, record, dailyLimitGb });
+  yield* Console.log(
+    `zone tracing ${zoneName}: 24h ${(bytes24h / BYTES_PER_GB).toFixed(GB_DIGITS)} GB, limit ${dailyLimitGb.toFixed(GB_DIGITS)} GB, ${action.kind}`,
+  );
+  if (!dryRun) {
+    yield* applyZonePlan({ account: credentials.account, zoneName, action });
+  }
+  return zoneDemotionKeyOf(zoneName);
+});
+
 const runGovernor = Effect.fn(function* runGovernor({
   dryRun,
 }: Readonly<{
@@ -298,10 +373,14 @@ const runGovernor = Effect.fn(function* runGovernor({
   );
   const credentials = yield* readCloudflareCredentials();
   const { dayUtc, entries, records, demotions } = yield* loadGovernorInputs(credentials);
+  const zoneKey = yield* governZoneTracing({ credentials, entries, demotions, dryRun });
   const { workers } = analyzeWorkerInventory(records);
   const plans = pipe(
     tiersOf(dailyLimitGb, websiteLimitGb),
-    Arr.map((tier) => [tier, tierPlan({ tier, entries, workers, demotions, targetRate })] as const),
+    Arr.map((tier) => {
+      const plan = tierPlan({ tier, entries, workers, demotions, targetRate, zoneKeys: [zoneKey] });
+      return [tier, plan] as const;
+    }),
   );
   yield* Effect.forEach(plans, ([tier, plan]) => reportPlan(tier, plan), {
     concurrency: 1,
@@ -313,11 +392,15 @@ const runGovernor = Effect.fn(function* runGovernor({
       discard: true,
     });
   }
-  const planned = pipe(
-    plans,
-    Arr.flatMap(([, plan]) => plan.demotions),
-  );
-  yield* emitNotifications({ dryRun, dayUtc, planned, stateFile });
+  yield* emitNotifications({
+    dryRun,
+    dayUtc,
+    planned: pipe(
+      plans,
+      Arr.flatMap(([, plan]) => plan.demotions),
+    ),
+    stateFile,
+  });
 });
 /**
  * @hime5 work-metrics.cloudflare-governor-command.cloudflare

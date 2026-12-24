@@ -90,7 +90,7 @@ const stack: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: s
     yield* zoneResources(APP_NAME);
     const owned = yield* Zone.Zone("Zone", { name: DOMAIN }).pipe(adopt(true));
     yield* securedZone(owned.zoneId);
-    yield* zoneTracing(owned.zoneId);
+    yield* zoneTracing({ accountId: owned.accountId, zoneId: owned.zoneId, zoneName: DOMAIN });
     yield* Rum.Site("WebAnalytics", { zoneTag: owned.zoneId, autoInstall: true }).pipe(adopt(true));
     yield* Effect.forEach(
       MOVED_HOSTS,

@@ -74,6 +74,7 @@ const PROFILES = {
   }),
   gateway: extend({ account: ["AI Gateway Write"] }),
   traces: extend({ account: ["Account Analytics Read"] }),
+  governor: extend({ zone: ["Zone Observability Write"] }),
   exposure: EXPOSURE,
 } as const satisfies Readonly<Record<string, Grant>>;
 
@@ -149,6 +150,7 @@ const CREDENTIAL_GRANTS: Readonly<Record<string, keyof typeof PROFILES>> = {
   [grantKeyOf("masseater.dev", "mcp-portal")]: "access",
   [grantKeyOf("masseater.dev", "production")]: "access",
   [grantKeyOf("masseater.dev", "task")]: "gateway",
+  [grantKeyOf("masseater.dev", "daily")]: "governor",
   [grantKeyOf("mirucord")]: "deploy",
 };
 
