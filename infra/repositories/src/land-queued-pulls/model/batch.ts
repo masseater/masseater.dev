@@ -1,6 +1,11 @@
 import { Array as Arr, DateTime, Duration, Match, Option, Order, pipe } from "effect";
 
-import { awaitsChecks, isPending, readyToMerge } from "#/land-queued-pulls/model/pull-request.ts";
+import {
+  BLOCKED,
+  awaitsChecks,
+  isPending,
+  readyToMerge,
+} from "#/land-queued-pulls/model/pull-request.ts";
 import type { Ordering, PullRequest } from "#/land-queued-pulls/model/pull-request.ts";
 
 /** @hime5 repositories.batch.plan */
@@ -21,9 +26,6 @@ export const SETTLE = Duration.toMillis(Duration.fromInputUnsafe("3 minutes"));
 
 /** @hime5 repositories.batch.never */
 const NEVER = 0;
-
-/** @hime5 repositories.batch.blocked */
-const BLOCKED = "BLOCKED";
 
 /** @hime5 repositories.batch.idle */
 const IDLE: Plan = { status: "idle" };

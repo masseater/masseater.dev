@@ -29,6 +29,9 @@ export type Stacked = Readonly<{ pull: PullRequest; open: readonly PullRequest[]
 /** @hime5 repositories.pull-request.pending */
 export const PENDING = "PENDING";
 
+/** @hime5 repositories.pull-request.blocked */
+export const BLOCKED = "BLOCKED";
+
 /** @hime5 repositories.pull-request.mergeable */
 const MERGEABLE: ReadonlySet<string> = new Set(["CLEAN", "UNSTABLE", "HAS_HOOKS"]);
 
@@ -36,9 +39,9 @@ const MERGEABLE: ReadonlySet<string> = new Set(["CLEAN", "UNSTABLE", "HAS_HOOKS"
 const BROKEN: ReadonlySet<string> = new Set(["ERROR", "FAILURE", "STARTUP_FAILURE", "TIMED_OUT"]);
 
 /** @hime5 repositories.pull-request.awaiting */
-const AWAITING: ReadonlySet<string> = new Set(["BLOCKED", "UNKNOWN"]);
+const AWAITING: ReadonlySet<string> = new Set([BLOCKED, "UNKNOWN"]);
 
-export const isMergeable = (pull: PullRequest): boolean => MERGEABLE.has(pull.state);
+export const isMergeable = (pull: Pick<PullRequest, "state">): boolean => MERGEABLE.has(pull.state);
 
 export const isBroken = (check: Check): boolean => BROKEN.has(check.result);
 

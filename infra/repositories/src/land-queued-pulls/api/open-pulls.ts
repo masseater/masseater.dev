@@ -2,7 +2,14 @@ import type { Octokit } from "@octokit/rest";
 import { Array as Arr, Duration, Effect, Option, Schedule, String as Str } from "effect";
 
 import { OWNER } from "#/credential/index.ts";
-import { BATCH_BRANCH, checkOf, latestChecks } from "#/land-queued-pulls/model/index.ts";
+import {
+  BATCH_BRANCH,
+  BLOCKED,
+  checkOf,
+  isMergeable,
+  latestChecks,
+  unmetChecks,
+} from "#/land-queued-pulls/model/index.ts";
 import type { GitHubRequestFailed, Check, PullRequest } from "#/land-queued-pulls/model/index.ts";
 
 import { PAGE_SIZE, github } from "./scope.ts";
@@ -101,6 +108,7 @@ type Details = Readonly<{
   state: string;
   commits: readonly string[];
   checks: readonly Check[];
+  required: ReadonlySet<string>;
 }>;
 
 const detailsOf = (
@@ -115,11 +123,14 @@ const detailsOf = (
       checks: checksOf({ scope, head: pull.head.sha, required }),
     },
     { concurrency: "unbounded" },
-  );
+  ).pipe(Effect.map((details) => ({ ...details, required })));
 
 const stateOf = (pull: Listed, details: Details): string => {
   if (pull.draft === true) {
     return "DRAFT";
+  }
+  if (isMergeable(details) && Arr.isReadonlyArrayNonEmpty(unmetChecks(details))) {
+    return BLOCKED;
   }
   return details.state;
 };
