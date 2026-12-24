@@ -21,6 +21,15 @@ export type {
 } from "./governor.ts";
 export { meterGroups } from "./graphql.ts";
 export {
+  DEFAULT_ZONE_DAILY_LIMIT_GB,
+  DEMOTED_ZONE_SAMPLING_RATIO,
+  ZONE_SAMPLING_RATIO,
+  isZoneTraces,
+  planZoneTracing,
+  zoneDemotionKeyOf,
+} from "./zone-tracing.ts";
+export type { ZoneTracingPlan } from "./zone-tracing.ts";
+export {
   observabilityUsageMarkdown,
   readObservabilityUsage,
   summarizeObservabilityUsage,

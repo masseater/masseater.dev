@@ -9,10 +9,11 @@ import type {
   UpdateObservabilityTracingRuleRequest,
   UpdateObservabilityTracingSettingsRequest,
 } from "@distilled.cloud/cloudflare/zones";
+import { demotedRateOf } from "@r_masseater/cloudflare-site/demotions";
 import type { Input } from "alchemy";
 import { succeed } from "alchemy/Provider";
 import { Resource } from "alchemy/Resource";
-import { Effect } from "effect";
+import { Effect, Option } from "effect";
 
 /** @hime5 cloudflare-account.zone-tracing.zone-tracing */
 const ZONE_TRACING = "MasseaterDev.ZoneTracing";
@@ -38,7 +39,12 @@ const VERIFIED_RULE: TraceRule = {
 };
 
 /** @hime5 cloudflare-account.zone-tracing.props */
-export type ZoneTracingProps = Readonly<{ zoneId: string; samplingRatio: number }>;
+export type ZoneTracingProps = Readonly<{
+  accountId: string;
+  zoneId: string;
+  zoneName: string;
+  samplingRatio: number;
+}>;
 
 /** @hime5 cloudflare-account.zone-tracing.attributes */
 type ZoneTracingAttributes = Readonly<{ zoneId: string; samplingRatio: number }>;
@@ -52,10 +58,23 @@ export type ZoneTracingResource = Resource<
 export const ZoneTracing = Resource<ZoneTracingResource>(ZONE_TRACING);
 
 /** @internal */
+export const demotionKeyOf = (zoneName: string): string => `zone-tracing:${zoneName}`;
+
+/** @internal */
+export const ratioOf = (samplingRatio: number, demoted: Option.Option<number>): number =>
+  Option.match(demoted, {
+    onNone: () => samplingRatio,
+    onSome: (rate) => Math.min(samplingRatio, rate),
+  });
+
+/** @internal */
 export const settingsOf = ({
   zoneId,
   samplingRatio,
-}: ZoneTracingProps): UpdateObservabilityTracingSettingsRequest => ({
+}: Pick<
+  ZoneTracingProps,
+  "zoneId" | "samplingRatio"
+>): UpdateObservabilityTracingSettingsRequest => ({
   zoneId,
   enabled: true,
   persist: true,
@@ -78,9 +97,11 @@ export const rulesOf = (zoneId: string): UpdateObservabilityTracingRuleRequest =
 export const zoneTracingProvider = succeed(ZoneTracing, {
   reconcile: ({ news }) =>
     Effect.gen(function* reconcileZoneTracing() {
-      yield* updateObservabilityTracingSettings(settingsOf(news));
+      const demoted = yield* demotedRateOf(news.accountId, demotionKeyOf(news.zoneName));
+      const samplingRatio = ratioOf(news.samplingRatio, demoted);
+      yield* updateObservabilityTracingSettings(settingsOf({ zoneId: news.zoneId, samplingRatio }));
       yield* updateObservabilityTracingRule(rulesOf(news.zoneId));
-      return { zoneId: news.zoneId, samplingRatio: news.samplingRatio };
+      return { zoneId: news.zoneId, samplingRatio };
     }),
   delete: ({ output }) =>
     Effect.gen(function* deleteZoneTracing() {
@@ -101,6 +122,8 @@ export const RAY_SERVER_TIMING: Ruleset.Rule = {
   },
 };
 
-export const zoneTracing = Effect.fn(function* zoneTracing(zoneId: Input<string>) {
-  return yield* ZoneTracing("ZoneTracing", { zoneId, samplingRatio: DEFAULT_SAMPLING_RATIO });
+export const zoneTracing = Effect.fn(function* zoneTracing(
+  zone: Readonly<{ accountId: Input<string>; zoneId: Input<string>; zoneName: string }>,
+) {
+  return yield* ZoneTracing("ZoneTracing", { ...zone, samplingRatio: DEFAULT_SAMPLING_RATIO });
 });

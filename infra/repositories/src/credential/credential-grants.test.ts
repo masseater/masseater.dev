@@ -54,7 +54,13 @@ test("each encoded grants binding stays under the Workers text binding limit", (
 });
 
 /** @hime5 repositories.credential-grants.test.extended-profiles */
-const EXTENDED_PROFILES: readonly string[] = ["transforms", "access", "gateway", "traces"];
+const EXTENDED_PROFILES: readonly string[] = [
+  "transforms",
+  "access",
+  "gateway",
+  "traces",
+  "governor",
+];
 
 test("broker が binding から戻す権限は、各プロファイルの権限と一致し、deploy を写すプロファイルは deploy の権限をすべて含む", () => {
   const ids = { accountId: CLOUDFLARE_ID, zoneId: CLOUDFLARE_ID };
