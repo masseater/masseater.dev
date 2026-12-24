@@ -1,6 +1,7 @@
+import { Option } from "effect";
 import { describe, expect, it } from "vite-plus/test";
 
-import { answerOf, carriesBearer } from "./request-rules.ts";
+import { answerOf, carriesBearer, emptyExportFor, isMissing } from "./request-rules.ts";
 
 /** @hime5 monkey-test.request-rules.test.origin */
 const ORIGIN = "https://site.test";
@@ -19,6 +20,41 @@ describe("answerOf", () => {
 
     expect(answerOf(away)).toBe("abort");
     expect(answerOf({ ...away, isNavigation: false })).toBe("continue");
+  });
+});
+
+describe("emptyExportFor", () => {
+  it("sends a telemetry export out without what it carries", () => {
+    const url = `${ORIGIN}/_otlp/v1/traces`;
+
+    expect(answerOf({ method: "POST", url, origin: ORIGIN, isNavigation: false })).toBe("continue");
+    expect(emptyExportFor(url)).toStrictEqual(Option.some('{"resourceSpans":[]}'));
+    expect(emptyExportFor(`${ORIGIN}/api/traces`)).toStrictEqual(Option.none());
+  });
+});
+
+describe("isMissing", () => {
+  it("notices a part or a telemetry receiver that the page's own site does not serve", () => {
+    const image = { status: 404, url: `${ORIGIN}/a.png`, origin: ORIGIN, resourceType: "image" };
+    const receiver = { ...image, url: `${ORIGIN}/otlp/v1/traces`, resourceType: "fetch" };
+
+    expect(isMissing(image)).toBe(true);
+    expect(isMissing(receiver)).toBe(true);
+    expect(isMissing({ ...receiver, status: 202 })).toBe(false);
+  });
+
+  it("leaves alone an answer the page asked for and what other sites lack", () => {
+    const answer = {
+      status: 404,
+      url: `${ORIGIN}/api/song/1`,
+      origin: ORIGIN,
+      resourceType: "fetch",
+    };
+
+    expect(isMissing(answer)).toBe(false);
+    expect(isMissing({ ...answer, url: "https://cdn.test/a.png", resourceType: "image" })).toBe(
+      false,
+    );
   });
 });
 

@@ -30,7 +30,7 @@ const browsed = Effect.fn(function* browsed(input: Readonly<{ browser: Browser; 
     setup: { origin: target.origin, bearer: target.bearer, init: target.init },
   });
   const page = yield* inBrowser(() => context.newPage());
-  const log = yield* watchPageLog(page);
+  const log = yield* watchPageLog({ page, origin: target.origin });
   const hrefs = yield* discovered({ page, target });
   const found = yield* Effect.forEach(
     pagesOf({ origin: target.origin, hrefs }),

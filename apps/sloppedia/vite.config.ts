@@ -21,6 +21,7 @@ export default mergeConfig(
         "plover tests run each built Worker in Miniflare": { dependencies: ["miniflare"] },
       },
     },
+    build: { assetsInlineLimit: 0 },
     plugins: [lapse()],
   }),
 );

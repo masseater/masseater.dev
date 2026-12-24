@@ -16,18 +16,27 @@ export type Phase = (typeof PHASES)[number];
 /** @hime5 monkey-test.observation.observation */
 export type Observation = Readonly<{
   phase: Phase;
-  source: "error" | "server-error";
+  source: "error" | "server-error" | "missing" | "blocked";
   text: string;
 }>;
 
 /** @hime5 monkey-test.observation.resource-failure */
 const RESOURCE_FAILURE = "Failed to load resource";
 
+/** @hime5 monkey-test.observation.policy-failure */
+const POLICY_FAILURE = "Content Security Policy directive";
+
+/** @hime5 monkey-test.observation.site-faults */
+const SITE_FAULTS: readonly Observation["source"][] = ["missing", "blocked"];
+
 /** @hime5 monkey-test.observation.shape-length */
 const SHAPE_LENGTH = 160;
 
-export const isReportable = (observation: Observation): boolean =>
-  !Str.startsWith(RESOURCE_FAILURE)(observation.text);
+export const isReportable = ({ text }: Observation): boolean =>
+  !Str.startsWith(RESOURCE_FAILURE)(text) && !Str.includes(POLICY_FAILURE)(text);
+
+const isPagesFault = ({ phase, source }: Observation): boolean =>
+  phase === PHASE.monkey || Arr.contains(SITE_FAULTS, source);
 
 const stripTokenQuery = (token: string): string => {
   if (URL.canParse(token)) {
@@ -54,12 +63,12 @@ export const findingsOfObservations = (
   const reportable = pipe(input.observations, Arr.filter(isReportable));
   const known = pipe(
     reportable,
-    Arr.filter(({ phase }) => phase === PHASE.load),
+    Arr.filter((observation) => !isPagesFault(observation)),
     Arr.map(keyOf),
   );
   return pipe(
     reportable,
-    Arr.filter(({ phase }) => phase === PHASE.monkey),
+    Arr.filter(isPagesFault),
     Arr.filter((observation) => !Arr.contains(known, keyOf(observation))),
     Arr.dedupeWith((left, right) => keyOf(left) === keyOf(right)),
     Arr.map(({ source, text }) =>

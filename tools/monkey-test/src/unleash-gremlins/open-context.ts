@@ -7,7 +7,12 @@ import type { Browser, BrowserContext, Route } from "playwright";
 import { inBrowser } from "#/browser.ts";
 import type { BrowserFailure } from "#/browser.ts";
 import { guardScript } from "#/unleash-gremlins/guard-script.ts";
-import { answerOf, carriesBearer } from "#/unleash-gremlins/request-rules.ts";
+import {
+  answerOf,
+  carriesBearer,
+  emptyExportFor,
+  isReadOnly,
+} from "#/unleash-gremlins/request-rules.ts";
 import type { RequestFacts } from "#/unleash-gremlins/request-rules.ts";
 
 /** @hime5 monkey-test.open-context.setup */
@@ -27,17 +32,21 @@ const continued = (
   input: Readonly<{ setup: Setup; route: Route; facts: RequestFacts }>,
 ): Effect.Effect<void, BrowserFailure> => {
   const { setup, route, facts } = input;
-  const withToken = pipe(
+  const authorized = pipe(
     setup.bearer,
     Option.filter(() => carriesBearer(facts)),
+    Option.map((token) => ({
+      headers: { ...route.request().headers(), authorization: `Bearer ${token}` },
+    })),
+    Option.getOrElse(() => ({})),
   );
-  return Option.match(withToken, {
-    onNone: () => inBrowser(() => route.continue()),
-    onSome: (token) => {
-      const headers = { ...route.request().headers(), authorization: `Bearer ${token}` };
-      return inBrowser(() => route.continue({ headers }));
-    },
-  });
+  const emptied = pipe(
+    emptyExportFor(facts.url),
+    Option.filter(() => !isReadOnly(facts.method)),
+    Option.map((postData) => ({ postData })),
+    Option.getOrElse(() => ({})),
+  );
+  return inBrowser(() => route.continue({ ...authorized, ...emptied }));
 };
 
 const handled = (
