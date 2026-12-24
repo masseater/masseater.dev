@@ -106,8 +106,8 @@ const compared = (input: Against): Effect.Effect<Option.Option<string>, GitHubRe
 
 export const stalenessAgainst = (input: Against): Effect.Effect<Option.Option<string>> =>
   compared(input).pipe(
-    Effect.catchCause(() =>
-      Effect.logWarning("queue.compare_failed").pipe(
+    Effect.catchCause((cause) =>
+      Effect.logWarning("queue.compare_failed", cause).pipe(
         Effect.annotateLogs({ repo: input.scope.repo, pull: input.pull.number }),
         Effect.as(Option.none<string>()),
       ),

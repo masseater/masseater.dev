@@ -1,7 +1,7 @@
-import { Effect, Option } from "effect";
+import { Effect, Logger, Option, References } from "effect";
 import { http } from "msw/http";
 import { setupServer } from "msw/node";
-import { afterAll, afterEach, beforeAll, expect, test } from "vite-plus/test";
+import { afterAll, afterEach, beforeAll, expect, test, vi } from "vite-plus/test";
 
 import { sweepQueues } from "./queue-sweep.ts";
 
@@ -28,6 +28,9 @@ const HOLDER = 7;
 
 /** @hime5 repositories.queue-sweep.test.network */
 const network = setupServer();
+
+/** @hime5 repositories.queue-sweep.test.errors */
+const errors = vi.hoisted(() => vi.spyOn(console, "error"));
 
 beforeAll(() => {
   network.listen({ onUnhandledFrame: "error" });
@@ -72,6 +75,31 @@ test("a repository with open pull requests but no queue workflow is skipped and 
       const swept = yield* sweepQueues({ token: TOKEN, env: appStore().env });
 
       expect(swept).toStrictEqual([]);
+      expect(errors).not.toHaveBeenCalled();
+    }),
+  ));
+
+test("a repository whose pull requests GitHub fails to list is named in a warning, and the sweep goes on", ({
+  appStore,
+}) =>
+  Effect.runPromise(
+    Effect.gen(function* unanswered() {
+      network.use(
+        http.get(`${API}/installation/repositories`, () => installation.clone()),
+        http.get(`${API}${REPOSITORY}/pulls`, () =>
+          Response.json({ message: "Server Error" }, { status: BROKEN }),
+        ),
+      );
+      const logged: unknown[] = [];
+      const recorded = Logger.make(({ logLevel, message, fiber }) => {
+        logged.push([logLevel, message, fiber.getRef(References.CurrentLogAnnotations)]);
+      });
+      const swept = yield* sweepQueues({ token: TOKEN, env: appStore().env }).pipe(
+        Effect.provideService(References.CurrentLoggers, new Set([recorded])),
+      );
+
+      expect(swept).toStrictEqual([]);
+      expect(logged).toStrictEqual([["Warn", ["queue.lookup_failed"], { repo: "site" }]]);
     }),
   ));
 
