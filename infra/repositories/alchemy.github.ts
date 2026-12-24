@@ -134,7 +134,7 @@ const PUBLIC_PROFILES: Profiles = {
   },
   garvendo: {
     description:
-      "A one-on-one 2D fighting game for the browser where a lantern casts the fighters' shadows and the shadows can hit and be hit",
+      "A one-on-one 2D fighting game for the browser where two convicts share one chain and a pull drags whoever has lost their footing",
     homepage: "https://masseater.github.io/garvendo/",
   },
   ilvanter: {
