@@ -21,6 +21,20 @@ describe("answerOf", () => {
     expect(answerOf(away)).toBe("abort");
     expect(answerOf({ ...away, isNavigation: false })).toBe("continue");
   });
+
+  it("answers what a desktop screen asks of its native side, which the check does not run", () => {
+    const desk = {
+      method: "POST",
+      url: "http://otlp.localhost/v1/traces",
+      origin: "http://localhost:1420",
+      isNavigation: false,
+    };
+
+    expect(answerOf(desk)).toBe("fulfill");
+    expect(answerOf({ ...desk, method: "GET", url: "http://asset.localhost/a.txt" })).toBe(
+      "fulfill",
+    );
+  });
 });
 
 describe("emptyExportFor", () => {

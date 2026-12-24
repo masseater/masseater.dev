@@ -1,5 +1,7 @@
 import { Array as Arr, Match, Option, Record as Rec, String as Str, pipe } from "effect";
 
+import { isNative } from "./tauri-mock.ts";
+
 /** @hime5 monkey-test.request-rules.read-only-methods */
 const READ_ONLY_METHODS = ["GET", "HEAD", "OPTIONS"] as const;
 
@@ -58,6 +60,10 @@ const writes = ({ method, url }: RequestFacts): boolean =>
 export const answerOf = (request: RequestFacts): Answer =>
   Match.value(request).pipe(
     Match.when(leavesOrigin, () => "abort" as const),
+    Match.when(
+      ({ url }) => isNative(url),
+      () => "fulfill" as const,
+    ),
     Match.when(writes, () => "fulfill" as const),
     Match.orElse(() => "continue" as const),
   );
