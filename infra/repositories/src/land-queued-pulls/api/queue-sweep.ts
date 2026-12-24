@@ -6,7 +6,7 @@ import { OWNER } from "#/credential/index.ts";
 import type { GitHubRequestFailed, Outcome } from "#/land-queued-pulls/model/index.ts";
 
 import { landRepository } from "./land-repository.ts";
-import { PAGE_SIZE, clientOf, github } from "./scope.ts";
+import { NOT_FOUND, PAGE_SIZE, clientOf, github } from "./scope.ts";
 import type { Target } from "./scope.ts";
 
 /** @hime5 repositories.queue-sweep.queue-workflow */
@@ -35,18 +35,34 @@ export const QUEUE_GRANT = {
   },
 } as const;
 
+const orUnswept =
+  (repo: string) =>
+  (lookup: Effect.Effect<boolean, GitHubRequestFailed>): Effect.Effect<boolean> =>
+    lookup.pipe(
+      Effect.catchCause((cause) =>
+        Effect.logWarning("queue.lookup_failed", cause).pipe(
+          Effect.annotateLogs({ repo }),
+          Effect.as(false),
+        ),
+      ),
+    );
+
 const hasOpenPulls = (client: Octokit, repo: string): Effect.Effect<boolean> =>
   github(() =>
     client.rest.pulls.list({ owner: OWNER, repo, state: "open", per_page: SINGLE }),
   ).pipe(
     Effect.map(({ data }) => Arr.isReadonlyArrayNonEmpty(data)),
-    Effect.orElseSucceed(() => false),
+    orUnswept(repo),
   );
 
 const hasQueue = (client: Octokit, repo: string): Effect.Effect<boolean> =>
   github(() => client.rest.repos.getContent({ owner: OWNER, repo, path: QUEUE_WORKFLOW })).pipe(
     Effect.as(true),
-    Effect.orElseSucceed(() => false),
+    Effect.catchIf(
+      (failure) => failure.status === NOT_FOUND,
+      () => Effect.succeed(false),
+    ),
+    orUnswept(repo),
   );
 
 /** @hime5 repositories.queue-sweep.listed */

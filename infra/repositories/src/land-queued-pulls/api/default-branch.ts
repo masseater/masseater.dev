@@ -4,7 +4,7 @@ import { OWNER } from "#/credential/index.ts";
 import type { GitHubRequestFailed } from "#/land-queued-pulls/model/index.ts";
 
 import type { Scope } from "./scope.ts";
-import { PAGE_SIZE, github } from "./scope.ts";
+import { NOT_FOUND, PAGE_SIZE, github } from "./scope.ts";
 
 /** @hime5 repositories.default-branch.verify-workflow */
 const VERIFY_WORKFLOW = "verify.yml";
@@ -23,9 +23,6 @@ const COMPLETED = "completed";
 
 /** @hime5 repositories.default-branch.unsettled */
 const UNSETTLED: ReadonlySet<string> = new Set(["cancelled", "skipped"]);
-
-/** @hime5 repositories.default-branch.not-found */
-const NOT_FOUND = 404;
 
 /** @hime5 repositories.default-branch.plan-required */
 const PLAN_REQUIRED = 403;
