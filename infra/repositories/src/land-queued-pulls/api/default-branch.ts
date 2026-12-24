@@ -1,5 +1,6 @@
 import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
 
+import { REQUIRED_WORKFLOWS, reusedContextOf } from "#/config/index.ts";
 import { OWNER } from "#/credential/index.ts";
 import type { GitHubRequestFailed } from "#/land-queued-pulls/model/index.ts";
 
@@ -44,16 +45,39 @@ const RequiredChecks = Schema.Struct({
 
 const isRequiredChecks = Schema.is(RequiredChecks);
 
-export const requiredChecks = ({
-  client,
-  repo,
-  defaultBranch,
-}: Scope): Effect.Effect<ReadonlySet<string>, GitHubRequestFailed> =>
+const isActive = (
+  { client, repo }: Scope,
+  workflow: string,
+): Effect.Effect<boolean, GitHubRequestFailed> =>
+  github(() => client.rest.actions.getWorkflow({ owner: OWNER, repo, workflow_id: workflow })).pipe(
+    Effect.map(({ data }) => data.state === ACTIVE),
+    Effect.catchIf(
+      (failure) => failure.status === NOT_FOUND,
+      () => Effect.succeed(false),
+    ),
+  );
+
+const declaredChecks = (scope: Scope): Effect.Effect<ReadonlySet<string>, GitHubRequestFailed> =>
+  Effect.filter(REQUIRED_WORKFLOWS, (workflow) => isActive(scope, `${workflow}.yml`), {
+    concurrency: "unbounded",
+  }).pipe(
+    Effect.map((workflows) =>
+      pipe(
+        workflows,
+        Arr.map((workflow) => reusedContextOf(workflow)),
+        (contexts) => new Set(contexts),
+      ),
+    ),
+  );
+
+export const requiredChecks = (
+  scope: Scope,
+): Effect.Effect<ReadonlySet<string>, GitHubRequestFailed> =>
   github(() =>
-    client.paginate(client.rest.repos.getBranchRules, {
+    scope.client.paginate(scope.client.rest.repos.getBranchRules, {
       owner: OWNER,
-      repo,
-      branch: defaultBranch,
+      repo: scope.repo,
+      branch: scope.defaultBranch,
       per_page: PAGE_SIZE,
     }),
   ).pipe(
@@ -68,7 +92,7 @@ export const requiredChecks = ({
     ),
     Effect.catchIf(
       (failure) => failure.status === PLAN_REQUIRED,
-      () => Effect.succeed<ReadonlySet<string>>(new Set()),
+      () => declaredChecks(scope),
     ),
   );
 
@@ -118,17 +142,6 @@ const firstSettled = (
       ),
   });
 
-const runsVerify = ({ client, repo }: Scope): Effect.Effect<boolean, GitHubRequestFailed> =>
-  github(() =>
-    client.rest.actions.getWorkflow({ owner: OWNER, repo, workflow_id: VERIFY_WORKFLOW }),
-  ).pipe(
-    Effect.map(({ data }) => data.state === ACTIVE),
-    Effect.catchIf(
-      (failure) => failure.status === NOT_FOUND,
-      () => Effect.succeed(false),
-    ),
-  );
-
 const latestVerify = (scope: Scope): Effect.Effect<Option.Option<Verdict>, GitHubRequestFailed> =>
   github(() =>
     scope.client.rest.actions.listWorkflowRuns({
@@ -151,7 +164,7 @@ const latestVerify = (scope: Scope): Effect.Effect<Option.Option<Verdict>, GitHu
 export const redVerify = (
   scope: Scope,
 ): Effect.Effect<Option.Option<string>, GitHubRequestFailed> =>
-  runsVerify(scope).pipe(
+  isActive(scope, VERIFY_WORKFLOW).pipe(
     Effect.flatMap((runs) => {
       if (!runs) {
         return Effect.succeedNone;

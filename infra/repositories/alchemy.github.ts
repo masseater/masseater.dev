@@ -13,7 +13,14 @@ import { map as mapOutput } from "alchemy/Output";
 import { Array as Arr, Effect, Layer, pipe } from "effect";
 import type { ConfigError } from "effect/Config";
 
-import { ARCHIVES, PREFIX, RENAMES, requireAppPrefix } from "./src/config/index.ts";
+import {
+  ARCHIVES,
+  PREFIX,
+  RENAMES,
+  REQUIRED_WORKFLOWS,
+  requireAppPrefix,
+  reusedContextOf,
+} from "./src/config/index.ts";
 import {
   OWNER,
   isProtected,
@@ -198,14 +205,11 @@ const UNARCHIVES: ReadonlySet<number> = new Set<number>();
 /** @hime5 repositories.alchemy.github.workflows-directory */
 const WORKFLOWS_DIRECTORY = ".github/workflows";
 
-/** @hime5 repositories.alchemy.github.required-workflows */
-const REQUIRED_WORKFLOWS = ["up-to-date", "verify-renovate"] as const;
-
 const contextOf = (repository: string, workflow: string): string => {
   if (repository === REUSABLE_WORKFLOWS_REPOSITORY) {
     return workflow;
   }
-  return `${workflow} / ${workflow}`;
+  return reusedContextOf(workflow);
 };
 
 const rulesOf = (

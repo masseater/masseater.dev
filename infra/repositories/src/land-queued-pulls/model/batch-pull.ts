@@ -86,12 +86,11 @@ export const titleOf = (pulls: readonly PullRequest[]): string =>
 
 const passed = (check: Check): boolean => SUCCESS.has(check.result);
 
-export const verdictOf = ({ checks, required, age }: Evidence): Verdict => {
-  const broken = pipe(checks, Arr.findFirst(isBroken));
-  if (Option.isSome(broken)) {
-    return { status: "failed", reason: `\`${broken.value.name}\` failed on the batch` };
-  }
-  const missing = pipe(
+export const unmetChecks = ({
+  checks,
+  required,
+}: Pick<Evidence, "checks" | "required">): readonly string[] =>
+  pipe(
     [...required],
     Arr.filter(
       (name) =>
@@ -101,6 +100,13 @@ export const verdictOf = ({ checks, required, age }: Evidence): Verdict => {
         ),
     ),
   );
+
+export const verdictOf = ({ checks, required, age }: Evidence): Verdict => {
+  const broken = pipe(checks, Arr.findFirst(isBroken));
+  if (Option.isSome(broken)) {
+    return { status: "failed", reason: `\`${broken.value.name}\` failed on the batch` };
+  }
+  const missing = unmetChecks({ checks, required });
   if (!Arr.isReadonlyArrayNonEmpty(missing)) {
     return { status: "passed", reason: "" };
   }

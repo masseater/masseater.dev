@@ -6,8 +6,11 @@ import { afterAll, afterEach, beforeAll, expect, test } from "vite-plus/test";
 import { redVerify, requiredChecks } from "./default-branch.ts";
 import { clientOf } from "./scope.ts";
 
+/** @hime5 repositories.default-branch.test.workflows */
+const WORKFLOWS = "https://api.github.com/repos/masseater/site/actions/workflows";
+
 /** @hime5 repositories.default-branch.test.workflow */
-const WORKFLOW = "https://api.github.com/repos/masseater/site/actions/workflows/verify.yml";
+const WORKFLOW = `${WORKFLOWS}/verify.yml`;
 
 /** @hime5 repositories.default-branch.test.runs */
 const RUNS = `${WORKFLOW}/runs`;
@@ -105,20 +108,35 @@ test("a failing request for the verify runs still fails the landing", () =>
     }),
   ));
 
-test("a private repository on GitHub Free, whose branch rules need a paid plan, requires no checks", () =>
+const freePrivateWith = (file: string): void => {
+  network.use(
+    http.get(RULES, () =>
+      Response.json(
+        { message: "Upgrade to GitHub Pro or make this repository public to enable this feature." },
+        { status: PLAN_REQUIRED },
+      ),
+    ),
+    http.get(`${WORKFLOWS}/${file}`, () => Response.json({ state: "active" })),
+    http.get(`${WORKFLOWS}/:other`, () =>
+      Response.json({ message: "Not Found" }, { status: NOT_FOUND }),
+    ),
+  );
+};
+
+test("a private repository on GitHub Free, whose branch rules need a paid plan, requires the check workflows it has", () =>
   Effect.runPromise(
     Effect.gen(function* freePrivate() {
-      network.use(
-        http.get(RULES, () =>
-          Response.json(
-            {
-              message:
-                "Upgrade to GitHub Pro or make this repository public to enable this feature.",
-            },
-            { status: PLAN_REQUIRED },
-          ),
-        ),
-      );
+      freePrivateWith("verify-renovate.yml");
+      const required = yield* requiredChecks(scope);
+
+      expect(required).toStrictEqual(new Set(["verify-renovate / verify-renovate"]));
+    }),
+  ));
+
+test("a private repository on GitHub Free without a check workflow requires no checks", () =>
+  Effect.runPromise(
+    Effect.gen(function* uncheckedPrivate() {
+      freePrivateWith("deploy.yml");
       const required = yield* requiredChecks(scope);
 
       expect(required).toStrictEqual(new Set());
