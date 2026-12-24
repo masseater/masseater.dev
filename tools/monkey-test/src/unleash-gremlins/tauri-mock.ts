@@ -1,3 +1,10 @@
+import { String as Str } from "effect";
+
+/** @hime5 monkey-test.tauri-mock.native-host */
+const NATIVE_HOST = ".localhost";
+
+export const isNative = (url: string): boolean => Str.endsWith(NATIVE_HOST)(new URL(url).hostname);
+
 /** @hime5 monkey-test.tauri-mock.tauri-mock-script */
 export const tauriMockScript = `
 (() => {
@@ -21,7 +28,8 @@ export const tauriMockScript = `
     unregisterCallback: (id) => {
       listeners.delete(id);
     },
-    convertFileSrc: (path) => path,
+    convertFileSrc: (path, protocol = "asset") =>
+      "http://" + protocol + "${NATIVE_HOST}/" + encodeURIComponent(path),
     invoke: async (command) => (command === "plugin:event|listen" ? nextCallback : null),
   };
   window.__TAURI_EVENT_PLUGIN_INTERNALS__ = { unregisterListener: () => undefined };
