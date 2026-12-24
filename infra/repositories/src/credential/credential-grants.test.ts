@@ -9,6 +9,7 @@ import {
   GITHUB_APP_PERMISSIONS,
   WORKFLOW_GITHUB_GRANTS,
   archivedGrantKeys,
+  expandProfiles,
   grantBindings,
   grantPolicies,
 } from "./credential-grants.ts";
@@ -50,6 +51,29 @@ test("each encoded grants binding stays under the Workers text binding limit", (
       Rec.every((size) => size < TEXT_BINDING_LIMIT),
     ),
   ).toBe(true);
+});
+
+/** @hime5 repositories.credential-grants.test.extended-profiles */
+const EXTENDED_PROFILES: readonly string[] = ["transforms", "access", "gateway", "traces"];
+
+test("broker が binding から戻す権限は、各プロファイルの権限と一致し、deploy を写すプロファイルは deploy の権限をすべて含む", () => {
+  const ids = { accountId: CLOUDFLARE_ID, zoneId: CLOUDFLARE_ID };
+  const { profiles } = grantPolicies(ids);
+  const groupIdsOf = (name: string): readonly string[] =>
+    pipe(
+      Rec.get(profiles, name),
+      Option.getOrThrow,
+      Arr.flatMap(({ permissionGroups }) => permissionGroups),
+      Arr.map(({ id }) => id),
+    );
+
+  expect(expandProfiles(grantBindings(ids).GRANT_PROFILES)).toStrictEqual(profiles);
+  expect(
+    pipe(
+      EXTENDED_PROFILES,
+      Arr.flatMap((name) => Arr.difference(groupIdsOf("deploy"), groupIdsOf(name))),
+    ),
+  ).toStrictEqual([]);
 });
 
 test("every grant resolves to account and zone policies with known permission groups", () => {
@@ -214,26 +238,26 @@ test.each([
 );
 
 test.each([
-  [LABS_ID, "labs"],
-  [SASHI_ID, "sashi"],
-  [MOSAIC_ID, "mosaic"],
-  [DECISION_BENCH_ID, "decision-bench"],
-  [OCR_DECIDE_ID, "ocr-decide"],
-  [MED_DB_ID, "med-db"],
-  [PLOVER_ID, "plover"],
-  [PORTFOLIO_ID, "portfolio"],
-  [RPP_KIT_ID, "rpp-kit"],
-  [FALLOW_WIND_ID, "fallow-wind"],
-  [SEIKIN_DANCE_ID, "seikin-dance"],
+  [LABS_ID, "labs", "deploy"],
+  [SASHI_ID, "sashi", "deploy"],
+  [MOSAIC_ID, "mosaic", "deploy"],
+  [DECISION_BENCH_ID, "decision-bench", "deploy"],
+  [OCR_DECIDE_ID, "ocr-decide", "deploy"],
+  [MED_DB_ID, "med-db", "deploy"],
+  [PLOVER_ID, "plover", "traces"],
+  [PORTFOLIO_ID, "portfolio", "deploy"],
+  [RPP_KIT_ID, "rpp-kit", "deploy"],
+  [FALLOW_WIND_ID, "fallow-wind", "deploy"],
+  [SEIKIN_DANCE_ID, "seikin-dance", "deploy"],
 ])(
-  "%s（%s）は自リポジトリ限定の metadata:read と deploy の Cloudflare 権限だけを受け取り、共有キーを持たない",
-  (id, name) => {
+  "%s（%s）は自リポジトリ限定の metadata:read と %s の Cloudflare 権限だけを受け取り、共有キーを持たない",
+  (id, name, profile) => {
     const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
 
     expect(Rec.get(grants.github, id)).toStrictEqual(
       Option.some({ permissions: { metadata: "read" }, repositories: [name] }),
     );
-    expect(Rec.get(grants.repositories, id)).toStrictEqual(Option.some("deploy"));
+    expect(Rec.get(grants.repositories, id)).toStrictEqual(Option.some(profile));
     expect(Rec.has(grants.shared, id)).toBe(false);
     expect(Arr.contains(grants.npm, id)).toBe(false);
     expect(Arr.contains(grants.atproto, id)).toBe(false);

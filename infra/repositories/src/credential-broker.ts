@@ -27,6 +27,7 @@ import {
   sourceWorkflows,
   verify,
   githubGrantOf,
+  expandProfiles,
 } from "#/credential/index.ts";
 import type { GitHubAppFailed, Claims, Issued } from "#/credential/index.ts";
 import { issueAppPassword } from "#/issue-app-password/index.ts";
@@ -67,7 +68,22 @@ const GitHubGrant = Schema.Struct({
 });
 
 /** @hime5 repositories.credential-broker.profiles */
-const Profiles = Schema.fromJsonString(Schema.Record(Schema.String, Policies));
+const Profiles = Schema.Record(Schema.String, Policies);
+
+/** @hime5 repositories.credential-broker.stored-profile */
+const StoredProfile = Schema.Struct({
+  base: Schema.optionalKey(Schema.String),
+  policies: Policies,
+});
+
+/** @hime5 repositories.credential-broker.stored-profiles */
+const StoredProfiles = Schema.fromJsonString(Schema.Record(Schema.String, StoredProfile));
+
+const decodeProfiles = (json: string): Effect.Effect<typeof Profiles.Type, Schema.SchemaError> =>
+  Schema.decodeEffect(StoredProfiles)(json).pipe(
+    Effect.map(expandProfiles),
+    Effect.flatMap(Schema.decodeUnknownEffect(Profiles)),
+  );
 
 /** @hime5 repositories.credential-broker.string-list */
 const StringList = Schema.Array(Schema.String);
@@ -128,7 +144,7 @@ const decodeGrants = (
   Effect.all(
     {
       grants: Schema.decodeEffect(Grants)(env.GRANTS),
-      profiles: Schema.decodeEffect(Profiles)(env.GRANT_PROFILES),
+      profiles: decodeProfiles(env.GRANT_PROFILES),
       workflows: Schema.decodeEffect(WorkflowGrants)(env.WORKFLOW_GRANTS),
     },
     { concurrency: 1 },

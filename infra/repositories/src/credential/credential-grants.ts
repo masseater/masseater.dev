@@ -6,6 +6,7 @@ import { ARCHIVES } from "#/config/index.ts";
 
 /** @hime5 repositories.credential-grants.grant */
 type Grant = Readonly<{
+  base?: "deploy";
   account: readonly PermissionGroupName[];
   zone: readonly PermissionGroupName[];
 }>;
@@ -29,8 +30,9 @@ const DEPLOY: Grant = {
 };
 
 const extend = (extra: Partial<Grant>): Grant => ({
-  account: [...DEPLOY.account, ...(extra.account ?? [])],
-  zone: [...DEPLOY.zone, ...(extra.zone ?? [])],
+  base: "deploy",
+  account: extra.account ?? [],
+  zone: extra.zone ?? [],
 });
 
 /** @hime5 repositories.credential-grants.exposure */
@@ -339,7 +341,7 @@ const ZONE_SCOPE = "com.cloudflare.api.account.zone";
 export type Policy = Readonly<{
   effect: "allow";
   permissionGroups: readonly Readonly<{ id: string }>[];
-  resources: Readonly<Record<string, "*">>;
+  resources: Readonly<Record<string, string>>;
 }>;
 
 const groupId = (scope: string, name: PermissionGroupName): Readonly<{ id: string }> =>
@@ -396,6 +398,76 @@ export const archivedGrantKeys = (
   );
 };
 
+const policiesOf =
+  ({ accountId, zoneId }: Readonly<{ accountId: string; zoneId: string }>) =>
+  (grant: Grant): readonly Policy[] =>
+    pipe(
+      [
+        policy(ACCOUNT_SCOPE, `${ACCOUNT_SCOPE}.${accountId}`, grant.account),
+        policy(ZONE_SCOPE, `${ZONE_SCOPE}.${zoneId}`, grant.zone),
+      ],
+      Arr.filter(({ permissionGroups }) => Arr.isReadonlyArrayNonEmpty(permissionGroups)),
+    );
+
+/** @hime5 repositories.credential-grants.stored-profile */
+export type StoredProfile = Readonly<{ base?: string; policies: readonly Policy[] }>;
+
+const resourceOf = ({ resources }: Policy): string => Arr.join(Rec.keys(resources), ",");
+
+const groupsFor =
+  (extra: readonly Policy[]) =>
+  (target: Policy): readonly Policy["permissionGroups"][number][] =>
+    pipe(
+      extra,
+      Arr.filter((own) => resourceOf(own) === resourceOf(target)),
+      Arr.flatMap(({ permissionGroups }) => permissionGroups),
+    );
+
+const mergePolicies = (base: readonly Policy[], extra: readonly Policy[]): readonly Policy[] => [
+  ...pipe(
+    base,
+    Arr.map((shared) => ({
+      ...shared,
+      permissionGroups: [...shared.permissionGroups, ...groupsFor(extra)(shared)],
+    })),
+  ),
+  ...pipe(
+    extra,
+    Arr.filter((own) => !Arr.isReadonlyArrayNonEmpty(groupsFor(base)(own))),
+  ),
+];
+
+export const expandProfiles = (
+  stored: Readonly<Record<string, StoredProfile>>,
+): Readonly<Record<string, readonly Policy[]>> =>
+  pipe(
+    stored,
+    Rec.map(({ base, policies }) =>
+      pipe(
+        Option.fromNullishOr(base),
+        Option.flatMap((name) => Rec.get(stored, name)),
+        Option.match({
+          onNone: () => policies,
+          onSome: (shared) => mergePolicies(shared.policies, policies),
+        }),
+      ),
+    ),
+  );
+
+const storedProfileOf = (base: string | undefined, policies: readonly Policy[]): StoredProfile =>
+  pipe(
+    Option.fromNullishOr(base),
+    Option.match({ onNone: () => ({ policies }), onSome: (name) => ({ base: name, policies }) }),
+  );
+
+const storedProfiles = (
+  ids: Readonly<{ accountId: string; zoneId: string }>,
+): Readonly<Record<string, StoredProfile>> =>
+  pipe(
+    PROFILES,
+    Rec.map((grant: Grant) => storedProfileOf(grant.base, policiesOf(ids)(grant))),
+  );
+
 export const grantPolicies = ({
   accountId,
   zoneId,
@@ -406,18 +478,7 @@ export const grantPolicies = ({
   archives?: ReadonlySet<number>;
 }>): Grants => {
   const grants: Grants = {
-    profiles: pipe(
-      PROFILES,
-      Rec.map((grant: Grant) =>
-        pipe(
-          [
-            policy(ACCOUNT_SCOPE, `${ACCOUNT_SCOPE}.${accountId}`, grant.account),
-            policy(ZONE_SCOPE, `${ZONE_SCOPE}.${zoneId}`, grant.zone),
-          ],
-          Arr.filter(({ permissionGroups }) => Arr.isReadonlyArrayNonEmpty(permissionGroups)),
-        ),
-      ),
-    ),
+    profiles: expandProfiles(storedProfiles({ accountId, zoneId })),
     repositories: CREDENTIAL_GRANTS,
     github: GITHUB_GRANTS,
     npm: NPM_GRANTS,
@@ -436,13 +497,13 @@ export const grantPolicies = ({
 
 /** @hime5 repositories.credential-grants.grant-bindings */
 export type GrantBindings = Readonly<{
-  GRANT_PROFILES: Grants["profiles"];
+  GRANT_PROFILES: Readonly<Record<string, StoredProfile>>;
   GRANTS: Omit<Grants, "profiles">;
 }>;
 
 export const grantBindings = (
   ids: Readonly<{ accountId: string; zoneId: string }>,
 ): GrantBindings => {
-  const { profiles, ...grants } = grantPolicies(ids);
-  return { GRANT_PROFILES: profiles, GRANTS: grants };
+  const { profiles: _profiles, ...grants } = grantPolicies(ids);
+  return { GRANT_PROFILES: storedProfiles(ids), GRANTS: grants };
 };
