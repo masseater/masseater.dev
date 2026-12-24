@@ -35,6 +35,12 @@ const mergeStateOf = (input: Numbered): Effect.Effect<string> =>
       () => UNKNOWN,
     ),
     Effect.retry({ schedule: Schedule.spaced(PACE), times: STATE_RETRIES }),
+    Effect.catchTag("GitHubRequestFailed", (failure) =>
+      Effect.logWarning("queue.merge_state_failed", failure).pipe(
+        Effect.annotateLogs({ repo: input.repo, pull: input.number }),
+        Effect.as(UNKNOWN),
+      ),
+    ),
     Effect.orElseSucceed(() => UNKNOWN),
     Effect.map(Str.toUpperCase),
   );
