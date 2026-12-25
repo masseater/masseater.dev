@@ -263,6 +263,7 @@ const GITHUB_GRANTS: Readonly<Record<string, GitHubGrant>> = {
       administration: "write",
       contents: "write",
       issues: "write",
+      pages: "write",
       pull_requests: "write",
       secrets: "write",
       actions_variables: "write",

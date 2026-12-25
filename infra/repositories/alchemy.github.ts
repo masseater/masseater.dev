@@ -263,7 +263,7 @@ const configure = (
     return Effect.void;
   }
   const name = mapOutput(declared.fullName, () => target.name);
-  const settings = settingsOf(target.repository, name);
+  const settings = settingsOf(target, name);
   if (!isProtected(target)) {
     return settings;
   }
