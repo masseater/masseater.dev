@@ -1,6 +1,8 @@
 import {
   listRepoWorkflows,
+  setForkPrContributorApprovalPermissionsRepository,
   setGithubActionsDefaultWorkflowPermissionsRepository,
+  setGithubActionsPermissionsRepository,
 } from "@distilled.cloud/github/actions";
 import { listReposAccessibleToInstallation } from "@distilled.cloud/github/apps";
 import { CredentialsFromEnv } from "@distilled.cloud/github/Credentials";
@@ -116,6 +118,14 @@ export type RepositoryLabel = Readonly<{
   description: string;
 }>;
 
+/** @hime5 repositories.github-repositories.actions-policy */
+export type ActionsPolicy = Readonly<{
+  allowedActions: "all" | "local_only";
+  shaPinningRequired: boolean;
+  workflowToken: "read";
+  forkApproval: "first_time_contributors" | "all_external_contributors";
+}>;
+
 /** @hime5 repositories.github-repositories.repository-settings-props */
 export type RepositorySettingsProps = Readonly<{
   owner: string;
@@ -127,6 +137,7 @@ export type RepositorySettingsProps = Readonly<{
   collaboratorPullRequests: boolean;
   vulnerabilityReporting: boolean;
   issues: boolean;
+  actions?: ActionsPolicy;
   labels?: readonly RepositoryLabel[];
   pages?: true;
 }>;
@@ -162,6 +173,40 @@ const reportVulnerabilities = (
     enablePrivateVulnerabilityReporting({ owner: settings.owner, repo: settings.name }),
     Effect.succeed(settings.vulnerabilityReporting),
   );
+
+const applyActionsPolicy = ({
+  owner,
+  name,
+  actions,
+}: RepositorySettingsProps): Effect.Effect<void, GithubOpError, GithubOpContext> =>
+  Option.match(Option.fromNullishOr(actions), {
+    onNone: () => Effect.void,
+    onSome: ({ allowedActions, shaPinningRequired, forkApproval }) =>
+      Effect.andThen(
+        setGithubActionsPermissionsRepository({
+          owner,
+          repo: name,
+          enabled: true,
+          allowed_actions: allowedActions,
+          sha_pinning_required: shaPinningRequired,
+        }),
+        setForkPrContributorApprovalPermissionsRepository({
+          owner,
+          repo: name,
+          approval_policy: forkApproval,
+        }),
+      ).pipe(Effect.asVoid),
+  });
+
+const workflowTokenOf = ({
+  actions,
+}: RepositorySettingsProps): Readonly<{
+  default_workflow_permissions?: ActionsPolicy["workflowToken"];
+}> =>
+  Option.match(Option.fromNullishOr(actions), {
+    onNone: () => ({}),
+    onSome: ({ workflowToken }) => ({ default_workflow_permissions: workflowToken }),
+  });
 
 const listLabelsFrom = (
   owner: string,
@@ -297,9 +342,11 @@ const applySettings = (
       owner: settings.owner,
       repo: settings.name,
       can_approve_pull_request_reviews: settings.actionsCreatePullRequests,
+      ...workflowTokenOf(settings),
     }),
   ).pipe(
     Effect.andThen(reportVulnerabilities(settings)),
+    Effect.andThen(applyActionsPolicy(settings)),
     Effect.andThen(applyLabels(settings)),
     Effect.andThen(servePages(settings)),
     Effect.orDie,

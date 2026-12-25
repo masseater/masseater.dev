@@ -1,7 +1,11 @@
 import { expect, test } from "vite-plus/test";
 
 import type { ManagedRepository } from "./github-repositories.ts";
-import { ISSUE_LABELS, settingsPropsOf } from "./github-repository-settings.ts";
+import {
+  ISSUE_LABELS,
+  PUBLIC_ACTIONS_POLICY,
+  settingsPropsOf,
+} from "./github-repository-settings.ts";
 
 /** @hime5 repositories.github-repository-settings.test.masseater-dev-id */
 const MASSEATER_DEV_ID = 1_411_948_414;
@@ -57,4 +61,11 @@ test("ISSUE_REPOSITORIES 以外のリポジトリは issues を無効にし、�
 
   expect(settings.issues).toBe(false);
   expect(settings.labels).toBeUndefined();
+});
+
+test("Actions の権限は公開リポジトリにだけ宣言する", () => {
+  const published = repository(OTHER_ID, "other");
+
+  expect(settingsPropsOf(published).actions).toStrictEqual(PUBLIC_ACTIONS_POLICY);
+  expect(settingsPropsOf({ ...published, private: true }).actions).toBeUndefined();
 });
