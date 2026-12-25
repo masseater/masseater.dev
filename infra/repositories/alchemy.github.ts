@@ -142,6 +142,11 @@ const PUBLIC_PROFILES: Profiles = {
       "A turn-based tactics game for the browser about choosing what to carry home ahead of a petrifying tide, with every picture and sound made from code",
     homepage: "https://masseater.github.io/ilvanter/",
   },
+  dombalda: {
+    description:
+      "A 3-on-3 MOBA for the browser where plastic food samples fight the computer over a two-soup hot pot, alone or with friends linked browser to browser, with every picture and sound made from code",
+    homepage: "https://masseater.github.io/dombalda/",
+  },
   hajimemashite: {
     description:
       "A short film and the Rust program that computes every picture and sound in it, without crates, images, samples or fonts",
