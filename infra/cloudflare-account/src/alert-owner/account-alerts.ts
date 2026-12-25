@@ -1,9 +1,9 @@
 import { Alerting, CloudflareEnvironment } from "@alchemy.run/cloudflare";
 import type { NotificationPolicyProps } from "@alchemy.run/cloudflare/Alerting";
-import { listPolicies, updatePolicy } from "@distilled.cloud/cloudflare/alerting";
+import { listPolicies } from "@distilled.cloud/cloudflare/alerting";
 import { RemovalPolicy } from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";
-import { Array as Arr, Effect, Option, Schema, pipe } from "effect";
+import { Array as Arr, Effect, Schema, pipe } from "effect";
 
 /** @hime5 cloudflare-account.account-alerts.budget-alert */
 const BUDGET_ALERT = "billing_budget_alert";
@@ -32,7 +32,6 @@ const budgetEmails = (policies: readonly unknown[]): readonly (typeof EmailDesti
 type Alert = Readonly<{
   id: string;
   suffix: string;
-  renamedFrom?: string;
   props: Pick<NotificationPolicyProps, "alertType" | "description" | "filters">;
 }>;
 
@@ -49,7 +48,6 @@ const ALERTS: readonly Alert[] = [
   {
     id: "Budget",
     suffix: "budget",
-    renamedFrom: "Default budget alert (auto-created)",
     props: {
       alertType: BUDGET_ALERT,
       description: "Automatically created by Cloudflare for PayGo budget monitoring (FINUB-1841).",
@@ -59,13 +57,11 @@ const ALERTS: readonly Alert[] = [
   {
     id: "ExpiringServiceToken",
     suffix: "expiring-service-token",
-    renamedFrom: "Expiring Service Token Alert",
     props: { alertType: "expiring_service_token_alert" },
   },
   {
     id: "LeakedServiceToken",
     suffix: "leaked-service-token",
-    renamedFrom: "Leaked Service Token Alert",
     props: { alertType: "leaked_service_token_alert" },
   },
 ];
@@ -80,23 +76,13 @@ export const accountAlerts = Effect.fn(function* accountAlerts(appName: string) 
       new Error(`no ${BUDGET_ALERT} email destination to send the account's alerts to`),
     );
   }
-  const declare = Effect.fn(function* declare({ id, suffix, renamedFrom, props }: Alert) {
+  const declare = Effect.fn(function* declare({ id, suffix, props }: Alert) {
     const policy = {
       ...props,
       name: `${appName}-${suffix}`,
       enabled: true,
       mechanisms: { email: [...email] },
     };
-    const old = pipe(
-      Option.fromNullishOr(renamedFrom),
-      Option.flatMap((oldName) => Arr.findFirst(policies, ({ name }) => name === oldName)),
-      Option.flatMap(({ id: policyId }) => Option.fromNullishOr(policyId)),
-    );
-    yield* Option.match(old, {
-      onNone: () => Effect.void,
-      onSome: (policyId) =>
-        updatePolicy({ accountId, policyId, ...policy }).pipe(Effect.orDie, Effect.asVoid),
-    });
     yield* Alerting.NotificationPolicy(id, policy).pipe(adopt(true), RemovalPolicy.retain());
   });
   return yield* Effect.forEach(ALERTS, declare, { concurrency: 1, discard: true });
