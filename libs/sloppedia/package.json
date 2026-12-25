@@ -59,7 +59,7 @@
     "vite-plus": "catalog:stack"
   },
   "peerDependencies": {
-    "@distilled.cloud/cloudflare": ">=1.0.0-rc.23 <1.0.0-rc.24",
+    "@distilled.cloud/cloudflare": ">=1.0.0-rc.23 <1.0.0",
     "@r_masseater/plover": "0.5.5",
     "effect": "^4.2.1"
   },

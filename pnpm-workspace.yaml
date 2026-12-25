@@ -79,8 +79,8 @@ catalog:
   "@types/d3-array": 3.2.2
   d3-sankey: 0.12.3
   "@types/d3-sankey": 0.12.5
-  "@distilled.cloud/github": 1.0.0-rc.23
-  "@distilled.cloud/tailscale": 1.0.0-rc.23
+  "@distilled.cloud/github": 1.0.0-rc.25
+  "@distilled.cloud/tailscale": 1.0.0-rc.25
   universal-github-app-jwt: 2.2.2
   "@octokit/rest": 22.0.1
   "@peculiar/asn1-pkcs8": 3.1.1
@@ -107,7 +107,7 @@ catalog:
   fast-check: 4.11.1
 catalogs:
   stack:
-    "@distilled.cloud/cloudflare": 1.0.0-rc.23
+    "@distilled.cloud/cloudflare": 1.0.0-rc.25
     "@effect/tsgo": 0.80.0
     "@alchemy.run/cloudflare": 2.0.0-beta.88
     "@alchemy.run/cloudflare-runtime": 2.0.0-beta.88

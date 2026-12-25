@@ -86,7 +86,7 @@
     "yaml": "catalog:"
   },
   "peerDependencies": {
-    "@distilled.cloud/cloudflare": ">=1.0.0-rc.23 <1.0.0-rc.24",
+    "@distilled.cloud/cloudflare": ">=1.0.0-rc.23 <1.0.0",
     "@mdx-js/rollup": "^3.1.1",
     "@r_masseater/plover": "0.5.5",
     "@shikijs/rehype": "^4.6.1",
