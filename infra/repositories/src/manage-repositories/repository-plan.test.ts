@@ -2,7 +2,7 @@ import { Array as Arr, pipe } from "effect";
 import { expect, test } from "vite-plus/test";
 
 import type { ManagedRepository } from "./github-repositories.ts";
-import { MERGE_POLICY, isProtected, targetsOf } from "./repository-plan.ts";
+import { MERGE_POLICY, isProtected, isServedByPages, targetsOf } from "./repository-plan.ts";
 import type { Plan, Target } from "./repository-plan.ts";
 
 const repository = (
@@ -98,4 +98,14 @@ test("RENAMES に入れたリポジトリは同じ ID のまま新しい名前�
     },
   });
   expect(propsOf("away")).toMatchObject({ _tag: "None" });
+});
+
+const isGameServed = (homepage: string): boolean =>
+  isServedByPages({ name: "game", props: { ...MERGE_POLICY, homepage } });
+
+test("homepage が自分の github.io にあるリポジトリだけを GitHub Pages で配る", () => {
+  expect(isGameServed("https://masseater.github.io/game/")).toBe(true);
+  expect(isGameServed("https://masseater.github.io/other/")).toBe(false);
+  expect(isGameServed("https://masseater.dev/game/")).toBe(false);
+  expect(isServedByPages({ name: "game", props: MERGE_POLICY })).toBe(false);
 });

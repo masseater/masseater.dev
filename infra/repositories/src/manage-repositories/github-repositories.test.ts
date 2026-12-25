@@ -73,13 +73,30 @@ const answer = (url: string): Response => {
   return Response.json({});
 };
 
-const callsFor = (settings: RepositorySettingsProps): Effect.Effect<readonly Call[]> =>
+/** @hime5 repositories.github-repositories.test.not-found */
+const NOT_FOUND = 404;
+
+const respond = ({
+  route,
+  url,
+  missing,
+}: Readonly<{ route: string; url: string; missing: readonly string[] }>): Response => {
+  if (missing.includes(route)) {
+    return Response.json({ message: "Not Found" }, { status: NOT_FOUND });
+  }
+  return answer(url);
+};
+
+const callsFor = (
+  settings: RepositorySettingsProps,
+  missing: readonly string[] = [],
+): Effect.Effect<readonly Call[]> =>
   Effect.gen(function* apply() {
     const calls = yield* Ref.make<readonly Call[]>([]);
     const context = yield* Effect.context();
     const record = (request: StrictRequest<DefaultBodyType>): Promise<Response> => {
       const route = `${request.method} ${new URL(request.url).pathname}`;
-      const answered = answer(request.url);
+      const answered = respond({ route, url: request.url, missing });
       return Effect.runPromiseWith(context)(
         Effect.promise(() => request.text()).pipe(
           Effect.flatMap((body) => Ref.update(calls, Arr.append({ route, body }))),
@@ -167,6 +184,64 @@ test("only the repository that collects issues keeps the issue tracker", () =>
 
       expect(issuesOf(closed)).toStrictEqual(Option.some(false));
       expect(issuesOf(open)).toStrictEqual(Option.some(true));
+    }),
+  ));
+
+/** @hime5 repositories.github-repositories.test.served */
+const SERVED: RepositorySettingsProps = { ...PRIVATE, pages: true };
+
+/** @hime5 repositories.github-repositories.test.pages-route */
+const PAGES_ROUTE = `${REPOSITORY}/pages`;
+
+/** @hime5 repositories.github-repositories.test.published-route */
+const PUBLISHED_ROUTE = `${REPOSITORY}/branches/gh-pages`;
+
+/** @hime5 repositories.github-repositories.test.pages-site */
+const PagesSite = Schema.fromJsonString(
+  Schema.Struct({ source: Schema.Struct({ branch: Schema.String, path: Schema.String }) }),
+);
+
+const pagesRoutesOf = (calls: readonly Call[]): readonly string[] =>
+  pipe(
+    routesOf(calls),
+    Arr.filter((route) => Str.endsWith(PAGES_ROUTE)(route) || Str.endsWith(PUBLISHED_ROUTE)(route)),
+  );
+
+test("turns GitHub Pages on from the gh-pages branch when it is off", () =>
+  Effect.runPromise(
+    Effect.gen(function* served() {
+      const calls = yield* callsFor(SERVED, [`GET ${PAGES_ROUTE}`]);
+
+      expect(pagesRoutesOf(calls)).toStrictEqual([
+        `GET ${PAGES_ROUTE}`,
+        `GET ${PUBLISHED_ROUTE}`,
+        `POST ${PAGES_ROUTE}`,
+      ]);
+      expect(
+        pipe(
+          calls,
+          Arr.findFirst(({ route }) => route === `POST ${PAGES_ROUTE}`),
+          Option.flatMap(({ body }) => Schema.decodeOption(PagesSite)(body)),
+        ),
+      ).toStrictEqual(Option.some({ source: { branch: "gh-pages", path: "/" } }));
+    }),
+  ));
+
+test("leaves GitHub Pages as it is when it is already on", () =>
+  Effect.runPromise(
+    Effect.gen(function* kept() {
+      const calls = yield* callsFor(SERVED);
+
+      expect(pagesRoutesOf(calls)).toStrictEqual([`GET ${PAGES_ROUTE}`]);
+    }),
+  ));
+
+test("waits for the first publish before turning GitHub Pages on", () =>
+  Effect.runPromise(
+    Effect.gen(function* unpublished() {
+      const calls = yield* callsFor(SERVED, [`GET ${PAGES_ROUTE}`, `GET ${PUBLISHED_ROUTE}`]);
+
+      expect(pagesRoutesOf(calls)).toStrictEqual([`GET ${PAGES_ROUTE}`, `GET ${PUBLISHED_ROUTE}`]);
     }),
   ));
 
