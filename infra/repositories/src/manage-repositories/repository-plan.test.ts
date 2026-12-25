@@ -39,6 +39,7 @@ const plan: Plan = {
   publishes: new Set([PUBLISHED]),
   archives: new Set([OLD]),
   renames: new Map([[MOVED, "home"]]),
+  wikis: new Set([SITE]),
   profiles: { app: { description: "アプリ" }, home: { description: "移した先" } },
 };
 
@@ -73,6 +74,11 @@ test("PUBLISHES に入れた private のリポジトリは public にして説�
 
 test("PUBLISHES に無い private のリポジトリは private のまま触らない", () => {
   expect(propsOf("notes")).toMatchObject({ _tag: "Some", value: { props: MERGE_POLICY } });
+});
+
+test("Wiki は WIKIS に入れた公開リポジトリだけで有効にする", () => {
+  expect(propsOf("site")).toMatchObject({ _tag: "Some", value: { props: { hasWiki: true } } });
+  expect(propsOf("app")).toMatchObject({ _tag: "Some", value: { props: { hasWiki: false } } });
 });
 
 test("アーカイブするリポジトリは archived だけを変える", () => {

@@ -8,6 +8,7 @@ import { Effect, Option } from "effect";
 
 import { OWNER, updateRepository } from "./github-repositories.ts";
 import type {
+  ActionsPolicy,
   ManagedRepository,
   RepositoryLabel,
   RepositorySettingsProps,
@@ -90,6 +91,21 @@ export const ISSUE_LABELS: readonly RepositoryLabel[] = [
   },
 ];
 
+/** @hime5 repositories.github-repository-settings.public-actions-policy */
+export const PUBLIC_ACTIONS_POLICY: ActionsPolicy = {
+  allowedActions: "all",
+  shaPinningRequired: false,
+  workflowToken: "read",
+  forkApproval: "first_time_contributors",
+};
+
+const actionsOf = (repository: ManagedRepository): Readonly<{ actions?: ActionsPolicy }> => {
+  if (repository.private) {
+    return {};
+  }
+  return { actions: PUBLIC_ACTIONS_POLICY };
+};
+
 const labelsOf = (
   repository: ManagedRepository,
 ): Readonly<{ labels?: readonly RepositoryLabel[] }> => {
@@ -110,6 +126,7 @@ export const settingsPropsOf = (
   collaboratorPullRequests: !repository.private,
   vulnerabilityReporting: !repository.private,
   issues: ISSUE_REPOSITORIES.has(repository.id),
+  ...actionsOf(repository),
   ...labelsOf(repository),
 });
 

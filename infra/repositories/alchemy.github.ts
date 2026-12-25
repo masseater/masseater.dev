@@ -1,16 +1,16 @@
 import { providers as cloudflareProviders, state } from "@alchemy.run/cloudflare";
-import { Repository, Ruleset, providers as gitHubProviders } from "@alchemy.run/github";
+import { Repository, Ruleset, Variable, providers as gitHubProviders } from "@alchemy.run/github";
 import type {
   Providers as GitHubProviders,
   Repository as RepositoryResource,
   RulesetProps,
 } from "@alchemy.run/github";
 import { publishingRepositories } from "@masseater.dev/exposure-protocol/public-repository";
-import { Stack } from "alchemy";
+import { RemovalPolicy, Stack } from "alchemy";
 import type { CompiledStack, Input, Provider } from "alchemy";
 import { adopt } from "alchemy/AdoptPolicy";
 import { map as mapOutput } from "alchemy/Output";
-import { Array as Arr, Effect, Layer, pipe } from "effect";
+import { Array as Arr, Effect, Layer, Record as Rec, pipe } from "effect";
 import type { ConfigError } from "effect/Config";
 
 import {
@@ -18,6 +18,7 @@ import {
   PREFIX,
   RENAMES,
   REQUIRED_WORKFLOWS,
+  WIKIS,
   requireAppPrefix,
   reusedContextOf,
 } from "./src/config/index.ts";
@@ -276,7 +277,25 @@ const PLAN: Plan = {
   archives: ARCHIVES,
   renames: RENAMES,
   profiles: PUBLIC_PROFILES,
+  wikis: WIKIS,
 };
+
+/** @hime5 repositories.alchemy.github.mirucord-variables */
+const MIRUCORD_VARIABLES = {
+  DISCORD_CLIENT_ID: "1558128136074436700",
+  MAX_GUILDS: "80",
+} as const;
+
+/** @hime5 repositories.alchemy.github.variables */
+const variables = Effect.forEach(
+  Rec.toEntries(MIRUCORD_VARIABLES),
+  ([name, value]) =>
+    Variable(`Mirucord${name}`, { owner: OWNER, repository: "mirucord", name, value }).pipe(
+      adopt(true),
+      RemovalPolicy.retain(),
+    ),
+  { concurrency: 1, discard: true },
+);
 
 /** @hime5 repositories.alchemy.github.state-observability */
 const STATE_OBSERVABILITY = {
@@ -302,6 +321,7 @@ const github: Effect.Effect<CompiledStack, ConfigError> & Readonly<{ stackName: 
         ),
       { concurrency: 1, discard: true },
     );
+    yield* variables;
     yield* requireAppPrefix;
     return { repositories: managed.length };
   }),

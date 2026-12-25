@@ -16,6 +16,9 @@ export const MERGE_POLICY = {
 export const PUBLIC_POLICY = {
   ...MERGE_POLICY,
   allowAutoMerge: true,
+  defaultBranch: "main",
+  hasProjects: true,
+  hasDiscussions: false,
 } as const satisfies Partial<RepositoryProps>;
 
 /** @hime5 repositories.repository-plan.profiles */
@@ -27,6 +30,7 @@ export type Plan = Readonly<{
   archives: ReadonlySet<number>;
   renames: ReadonlyMap<number, string>;
   profiles: Profiles;
+  wikis: ReadonlySet<number>;
 }>;
 
 /** @hime5 repositories.repository-plan.target */
@@ -52,7 +56,12 @@ const policyOf = (plan: Plan, repository: ManagedRepository): Partial<Repository
   if (!isPublic(plan, repository)) {
     return MERGE_POLICY;
   }
-  return { ...PUBLIC_POLICY, visibility: "public", ...plan.profiles[repository.name] };
+  return {
+    ...PUBLIC_POLICY,
+    visibility: "public",
+    hasWiki: plan.wikis.has(repository.id),
+    ...plan.profiles[repository.name],
+  };
 };
 
 const renamed = (plan: Plan, repository: ManagedRepository): ManagedRepository => ({
