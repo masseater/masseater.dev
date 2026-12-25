@@ -1,6 +1,7 @@
 import type { RepositoryProps } from "@alchemy.run/github";
 import { Array as Arr, Option, pipe } from "effect";
 
+import { OWNER } from "./github-repositories.ts";
 import type { ManagedRepository } from "./github-repositories.ts";
 
 /** @hime5 repositories.repository-plan.merge-policy */
@@ -81,3 +82,6 @@ export const targetsOf = (plan: Plan, managed: readonly ManagedRepository[]): re
 
 export const isProtected = (target: Target): boolean =>
   !target.archiving && !target.repository.private;
+
+export const isServedByPages = ({ name, props }: Pick<Target, "name" | "props">): boolean =>
+  props.homepage === `https://${OWNER}.github.io/${name}/`;

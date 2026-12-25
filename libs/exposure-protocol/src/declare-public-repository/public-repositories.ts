@@ -73,6 +73,9 @@ const HAJIMEMASHITE_ID = 1_508_097_663;
 /** @hime5 exposure-protocol.public-repositories.kolvenda-id */
 const KOLVENDA_ID = 1_508_123_591;
 
+/** @hime5 exposure-protocol.public-repositories.dombalda-id */
+const DOMBALDA_ID = 1_511_033_578;
+
 /** @hime5 exposure-protocol.public-repositories.ai-produced-site-id */
 const AI_PRODUCED_SITE_ID = 1_504_378_101;
 
@@ -136,6 +139,7 @@ export const PUBLISHES: ReadonlySet<number> = new Set([
   ILVANTER_ID,
   HAJIMEMASHITE_ID,
   KOLVENDA_ID,
+  DOMBALDA_ID,
   AI_PRODUCED_SITE_ID,
   VPA_ID,
   MSCH_ID,

@@ -12,6 +12,8 @@ import type {
   RepositoryLabel,
   RepositorySettingsProps,
 } from "./github-repositories.ts";
+import { isServedByPages } from "./repository-plan.ts";
+import type { Target } from "./repository-plan.ts";
 
 /** @hime5 repositories.github-repository-settings.repository-settings-resource */
 export type RepositorySettingsResource = Resource<
@@ -31,7 +33,7 @@ const diffSettings = ({
   if (!isResolved(news)) {
     return Effect.undefined;
   }
-  if (Option.isSome(Option.fromNullishOr(news.labels))) {
+  if (Option.isSome(Option.fromNullishOr(news.labels)) || news.pages === true) {
     return Effect.succeed({ action: "update" });
   }
   return Effect.undefined;
@@ -111,11 +113,19 @@ export const settingsPropsOf = (
   ...labelsOf(repository),
 });
 
+const pagesOf = (target: Target): Readonly<{ pages?: true }> => {
+  if (!isServedByPages(target)) {
+    return {};
+  }
+  return { pages: true };
+};
+
 export const settingsOf = (
-  repository: ManagedRepository,
+  target: Target,
   name: Input<string>,
 ): Effect.Effect<unknown, never, Provider<RepositorySettingsResource>> =>
-  RepositorySettings(`RepositorySettings${repository.id}`, {
+  RepositorySettings(`RepositorySettings${target.repository.id}`, {
     name,
-    ...settingsPropsOf(repository),
+    ...settingsPropsOf(target.repository),
+    ...pagesOf(target),
   });

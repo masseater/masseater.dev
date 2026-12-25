@@ -12,7 +12,13 @@ import {
 } from "@distilled.cloud/github/issues";
 import type { Label as GitHubLabel } from "@distilled.cloud/github/issues";
 import type { GithubOpContext, GithubOpError } from "@distilled.cloud/github/Protocol";
-import { enablePrivateVulnerabilityReporting, update } from "@distilled.cloud/github/repos";
+import {
+  createPagesSite,
+  enablePrivateVulnerabilityReporting,
+  getBranch,
+  getPages,
+  update,
+} from "@distilled.cloud/github/repos";
 import type { UpdateRequest } from "@distilled.cloud/github/repos";
 import { Array as Arr, Effect, Layer, ManagedRuntime, Option, String as Str, pipe } from "effect";
 import { layer as fetchHttpClient } from "effect/http/FetchHttpClient";
@@ -122,6 +128,7 @@ export type RepositorySettingsProps = Readonly<{
   vulnerabilityReporting: boolean;
   issues: boolean;
   labels?: readonly RepositoryLabel[];
+  pages?: true;
 }>;
 
 /** @hime5 repositories.github-repositories.enabled */
@@ -252,6 +259,26 @@ const applyLabels = (
     onSome: (labels) => syncLabels(settings.owner, settings.name, labels),
   });
 
+/** @hime5 repositories.github-repositories.pages-source */
+const PAGES_SOURCE = { branch: "gh-pages", path: "/" } as const;
+
+const exists = (
+  read: Effect.Effect<unknown, GithubOpError, GithubOpContext>,
+): Effect.Effect<boolean, GithubOpError, GithubOpContext> =>
+  read.pipe(
+    Effect.as(true),
+    Effect.catchTag("NotFound", () => Effect.succeed(false)),
+  );
+
+const servePages = Effect.fn(function* servePages({ owner, name, pages }: RepositorySettingsProps) {
+  if (pages !== true || (yield* exists(getPages({ owner, repo: name })))) {
+    return;
+  }
+  if (yield* exists(getBranch({ owner, repo: name, branch: PAGES_SOURCE.branch }))) {
+    yield* createPagesSite({ owner, repo: name, source: PAGES_SOURCE });
+  }
+});
+
 const applySettings = (
   settings: RepositorySettingsProps,
 ): Effect.Effect<void, never, GithubOpContext> =>
@@ -274,6 +301,7 @@ const applySettings = (
   ).pipe(
     Effect.andThen(reportVulnerabilities(settings)),
     Effect.andThen(applyLabels(settings)),
+    Effect.andThen(servePages(settings)),
     Effect.orDie,
     Effect.asVoid,
   );
