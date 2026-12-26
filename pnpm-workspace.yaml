@@ -32,30 +32,30 @@ catalog:
   "@r_masseater/h56m-linux-x64-gnu": 0.24.4
   "@r_masseater/h56m-rules": 0.4.4
   "@r_masseater/h56m-win32-x64-msvc": 0.24.4
-  "@r_masseater/cloudflare-site": 0.3.5
+  "@r_masseater/cloudflare-site": 0.4.2
   "@r_masseater/d1-test": 0.2.2
   "@r_masseater/entry-markdown": 0.2.9
   "@r_masseater/like-pattern": 0.2.2
-  "@r_masseater/morvexa": 0.1.2
+  "@r_masseater/morvexa": 0.1.5
   "@r_masseater/node-repo": 0.20.1
-  "@r_masseater/og-card": 0.3.2
-  "@r_masseater/plover": 0.5.5
+  "@r_masseater/og-card": 0.3.3
+  "@r_masseater/plover": 0.6.2
   "@r_masseater/quinvaro": 0.5.1
   "@r_masseater/sloppedia": 0.3.9
-  "@r_masseater/workers-otel": 0.20.1
+  "@r_masseater/workers-otel": 0.20.3
   "@r_masseater/msch": 0.202.3
   srvx: 1.0.11
   publint: 0.3.25
   "@cloudflare/workers-types": 5.20261217.1
   "@effect/platform-node": 4.2.2
-  "miniflare": 5.20261216.0
+  "miniflare": 5.20261217.1
   "playwright-core": 1.66.1
   "@effect/vitest": 4.2.2
   "@types/node": 26.6.12
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   "@mdx-js/mdx": 3.1.1
   "@mdx-js/rollup": 3.1.1
-  "@shikijs/rehype": 4.7.0
+  "@shikijs/rehype": 4.8.2
   "@types/hast": 3.0.5
   mdast-util-mdx-jsx: 3.2.2
   remark-frontmatter: 5.0.0
@@ -72,7 +72,7 @@ catalog:
   "@resvg/resvg-js": 2.6.2
   yaml: 2.9.1
   mdast-util-directive: 3.2.1
-  lucide: 1.94.0
+  lucide: 1.96.0
   remark-parse: 11.0.0
   parse5: 8.1.1
   d3-array: 3.2.5
@@ -83,10 +83,10 @@ catalog:
   "@distilled.cloud/tailscale": 1.0.0-rc.23
   universal-github-app-jwt: 2.2.2
   "@octokit/rest": 22.0.1
-  "@peculiar/asn1-pkcs8": 3.1.1
-  "@peculiar/asn1-rsa": 3.1.1
-  "@peculiar/asn1-schema": 3.1.1
-  "@atproto/api": 0.34.2
+  "@peculiar/asn1-pkcs8": 3.2.0
+  "@peculiar/asn1-rsa": 3.2.0
+  "@peculiar/asn1-schema": 3.2.0
+  "@atproto/api": 0.34.3
   "@effect/sql-sqlite-node": 4.2.2
   jsonc-parser: 3.3.1
   fastest-levenshtein: 1.0.16
@@ -96,14 +96,14 @@ catalog:
   react: 19.3.1
   happy-dom: 21.0.4
   oauth4webapi: 3.8.9
-  agents: 0.37.1
-  "@earendil-works/pi-ai": 1.10.0
-  "@earendil-works/pi-durable": 1.10.0
-  "@earendil-works/pi-schema": 1.10.0
-  "@earendil-works/chord": 1.10.0
+  agents: 0.38.1
+  "@earendil-works/pi-ai": 1.11.0
+  "@earendil-works/pi-durable": 1.11.0
+  "@earendil-works/pi-schema": 1.11.0
+  "@earendil-works/chord": 1.11.0
   "@types/sshpk": 1.17.5
   sshpk: 1.18.0
-  "@tanstack/oracles": 0.0.7
+  "@tanstack/oracles": 0.0.9
   fast-check: 4.11.1
 catalogs:
   stack:
