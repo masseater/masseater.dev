@@ -16,6 +16,8 @@ export const claudeRequests = sqliteTable(
     scheduleId: text("schedule_id"),
     slot: integer("slot"),
     wokenAt: integer("woken_at"),
+    client: text("client"),
+    declaredFrom: text("declared_from"),
   },
   (table) => [
     index("claude_requests_taken_at_idx").on(table.takenAt),

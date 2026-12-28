@@ -66,6 +66,9 @@ type Args = Readonly<Record<string, unknown>>;
 /** @hime5 holon-mcp.mcp.tools.schedules.test.called */
 type Called = Readonly<{ isError: boolean; text: string }>;
 
+/** @hime5 holon-mcp.mcp.tools.schedules.test.owner */
+const OWNER = "owner@example.com";
+
 const encodeJson = Schema.encodeEffect(Schema.fromJsonString(Schema.Unknown));
 
 const mcpRequest = (body: string): Request =>
@@ -117,7 +120,10 @@ const call =
       const found = yield* bindings;
       const response = yield* Effect.promise(() =>
         createMcpHandler(holonServer(found)).fetch(mcpRequest(body), {
-          authInfo: authInfoOf({ azp: client }),
+          authInfo: authInfoOf({
+            claims: { email: OWNER },
+            headers: new Headers({ "x-forwarded-user-agent": client }),
+          }),
         }),
       );
       const text = yield* Effect.promise(() => response.text());

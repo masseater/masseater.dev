@@ -78,7 +78,10 @@ const respond = (body: string): Promise<Response> =>
       MONEY_READ.register(runTool),
     ),
   ).fetch(mcpRequest(body), {
-    authInfo: authInfoOf({ azp: "claude-code" }),
+    authInfo: authInfoOf({
+      claims: { email: "owner@example.com" },
+      headers: new Headers({ "x-forwarded-user-agent": "claude-code" }),
+    }),
   });
 
 /** @hime5 watashi-mcp.money-categories.test.call-result */

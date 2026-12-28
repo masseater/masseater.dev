@@ -24,6 +24,12 @@ const LongText = Schema.NonEmptyString.check(Schema.isMaxLength(MAX_TEXT));
 /** @hime5 holon-mcp.claude-request-input.request-text */
 const RequestText = Schema.NonEmptyString.check(Schema.isMaxLength(MAX_REQUEST));
 
+/** @hime5 holon-mcp.claude-request-input.max-from */
+const MAX_FROM = 1000;
+
+/** @hime5 holon-mcp.claude-request-input.declared-from */
+const DeclaredFrom = Schema.NonEmptyString.check(Schema.isMaxLength(MAX_FROM));
+
 /** @hime5 holon-mcp.claude-request-input.request-id */
 const RequestId = Schema.Int.check(Schema.isGreaterThanOrEqualTo(FIRST_ID));
 
@@ -48,6 +54,10 @@ const Project = Slug.annotate({
 export const SendInput = Schema.Struct({
   text: RequestText.annotate({
     description: "Read as the request as is. Read the reply with list_claude_replies",
+  }),
+  from: DeclaredFrom.annotate({
+    description:
+      "Who you are, for the receiver: your claude.ai project and thread URL, or your app, script or session",
   }),
   project: Schema.optionalKey(Project),
 });

@@ -16,6 +16,7 @@ const NO_PROJECT = "-";
 const requestOf = (slot: QueuedSlot): NewRequest => ({
   text: slot.text,
   sender: slot.sender,
+  declared: Option.none(),
   project: Option.fromNullishOr(slot.project),
   scheduleId: Option.some(slot.scheduleId),
   slot: Option.fromNullishOr(slot.slot),

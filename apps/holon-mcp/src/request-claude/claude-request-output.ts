@@ -10,7 +10,16 @@ const NullableText = Schema.NullOr(Schema.String);
 const RequestOutput = Schema.Struct({
   id: Schema.Int,
   text: Schema.String,
-  sender: Schema.String,
+  sender: Schema.String.annotate({
+    description:
+      "Verified: the Cloudflare Access email or service token, or the internal sender such as schedule",
+  }),
+  client: NullableText.annotate({
+    description: "The MCP client name the portal forwarded, as the client declared it",
+  }),
+  declaredFrom: NullableText.annotate({
+    description: "Who the sender said they are in send_to_claude, unverified",
+  }),
   createdAt: Schema.Int,
   takenAt: Nullable,
   threadUrl: NullableText,
