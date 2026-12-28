@@ -5,6 +5,7 @@ import type { Html } from "effect/ui/html";
 import { messages } from "#/config/index.ts";
 import type { MonthTotalValue } from "#/money/money.ts";
 import { monthLabel } from "#/money/month-label.ts";
+import { spansOf } from "#/money/month-spans.ts";
 import { yen } from "#/money/yen.ts";
 
 type LocalizedText = ReturnType<typeof verbatim>;
@@ -21,9 +22,6 @@ export const MONEY_LABELS = {
 
 /** @hime5 portal.month-bars.half */
 const HALF = 2;
-
-/** @hime5 portal.month-bars.zero */
-const ZERO = 0;
 
 /** @stability experimental */
 export const moneyLine = (label: LocalizedText, amount: LocalizedText): LocalizedText =>
@@ -53,19 +51,18 @@ export const MonthBars = <Msg>({
   label: Readonly<{ y: number }>;
 }>): Html.SvgElement<Msg, never, SVGGElement, "g"> => {
   const left = String(center - width / HALF);
-  const zero = y(ZERO);
-  const top = y(month.income);
+  const spans = spansOf(month);
   const income = Series(html.rect, { series: "income" }).attrs({
     x: left,
-    y: String(top),
+    y: String(y(spans.income.high)),
     width: String(width),
-    height: String(zero - top),
+    height: String(y(spans.income.low) - y(spans.income.high)),
   });
   const expense = Series(html.rect, { series: "expense" }).attrs({
     x: left,
-    y: String(zero),
+    y: String(y(spans.expense.high)),
     width: String(width),
-    height: String(y(-month.expense) - zero),
+    height: String(y(spans.expense.low) - y(spans.expense.high)),
   });
   return html.g.key(month.month).children(
     income,

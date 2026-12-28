@@ -168,7 +168,7 @@ const RevisionRow = ({
     props: { disabled: html.isRunning(ChangeMemo) },
   }).children(messages.text("memoArticleRestore"));
   return Stack(html.li.key(String(revision.rev)), { gap: "xs" }).children(
-    Text(html.p, { size: "xs", quiet: true, numeric: true }).children(leadOf(revision)),
+    Text(html.p, { size: "xs", quiet: true }).children(leadOf(revision)),
     Text(html.p, { size: "sm" }).children(verbatim(revision.body.description ?? "")),
     Disclosure(html).children(summary, content),
     Cluster(html.div).children(restore),

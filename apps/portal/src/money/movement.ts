@@ -8,5 +8,5 @@ const NONE = 0;
 export const hasMovement = (months: readonly MonthTotalValue[]): boolean =>
   pipe(
     months,
-    Arr.some((row) => row.income > NONE || row.expense > NONE),
+    Arr.some((row) => row.income !== NONE || row.expense !== NONE),
   );

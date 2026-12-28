@@ -13,7 +13,7 @@ export const FLOW_WIDTH = 960;
 const NODE_WIDTH = 16;
 
 /** @hime5 portal.flow-layout.node-padding */
-const NODE_PADDING = 28;
+const NODE_PADDING = 36;
 
 /** @hime5 portal.flow-layout.margin */
 const MARGIN = { top: 24, right: 8, bottom: 8, left: 8 } as const;
