@@ -32,7 +32,7 @@ const ProjectLine = <Msg>({
       size: "sm",
     },
   ).children(
-    Text(link, { truncate: true }).attr("translate", "no").children(verbatim(project.project)),
+    link.attr("translate", "no").children(verbatim(project.project)),
     Text(html.span, { size: "xs", quiet: true, numeric: true }).children(meta),
   );
 };

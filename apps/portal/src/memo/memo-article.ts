@@ -47,14 +47,14 @@ const FailedNote = (
 /** @hime5 portal.memo.memo-article.editing */
 export type Editing = Readonly<{
   failure: Option.Option<string>;
-  dirty: boolean;
+  description: Option.Option<string>;
+  content: Option.Option<string>;
+  reason: string;
   retracting: Option.Option<string>;
 }>;
 
 const fieldOf = (fields: Readonly<Record<string, string>>, name: string): string =>
   Option.getOrElse(Rec.get(fields, name), () => "");
-
-const editedMemo = (): MemoMessageValue => MemoMessage.EditedMemo();
 
 const Editor = ({
   html,
@@ -68,15 +68,15 @@ const Editor = ({
   const content = TextArea(html, {
     label: messages.text("memoArticleContent"),
     name: "content",
-    value: memo.content,
+    value: Option.getOrElse(editing.content, () => memo.content),
     required: true,
-    onUpdate: editedMemo,
+    onUpdate: (value) => MemoMessage.EditedContent({ value }),
   });
   return CommandForm(html, {
     command: ChangeMemo,
     key: memo.content,
     submit: messages.text("memoArticleSave"),
-    dirty: editing.dirty,
+    dirty: Option.isSome(editing.description) || Option.isSome(editing.content),
     onSubmit: (fields) =>
       MemoMessage.SubmittedMemoForm({
         description: fieldOf(fields, "description"),
@@ -87,9 +87,9 @@ const Editor = ({
         label: messages.text("memoArticleDescription"),
         autocomplete: "off",
         name: "description",
-        value: memo.description,
+        value: Option.getOrElse(editing.description, () => memo.description),
         required: true,
-        onUpdate: editedMemo,
+        onUpdate: (value) => MemoMessage.EditedDescription({ value }),
       }),
       Text(content, { mono: true, size: "sm" }),
       FailedNote(html, editing.failure),
@@ -97,13 +97,17 @@ const Editor = ({
   });
 };
 
-const reasonInput = (html: Html.H<MemoMessageValue>): Html.H<MemoMessageValue>["input"] =>
+const reasonInput = (
+  html: Html.H<MemoMessageValue>,
+  reason: string,
+): Html.H<MemoMessageValue>["input"] =>
   Input(html, {
     label: messages.text("memoArticleReason"),
     autocomplete: "off",
     name: "reason",
-    value: "",
+    value: reason,
     required: true,
+    onUpdate: (value) => MemoMessage.EditedReason({ value }),
   });
 
 const RetractForm = (
@@ -116,7 +120,7 @@ const RetractForm = (
       submit: messages.text("memoArticleRetract"),
       dirty: false,
       onSubmit: (fields) => MemoMessage.SubmittedRetractForm({ reason: fieldOf(fields, "reason") }),
-      children: [reasonInput(html)],
+      children: [reasonInput(html, editing.reason)],
     }),
     ConfirmDialog(html, {
       open: Option.isSome(editing.retracting),
