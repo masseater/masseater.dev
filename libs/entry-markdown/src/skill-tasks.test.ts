@@ -19,7 +19,6 @@ import {
   effectUiMarkdownOptions,
   effectUiMarkdownPlugin,
   mapTree,
-  markdownPlugin,
 } from "#/compile-markdown/index.ts";
 import type { drawChildren } from "#/draw-markdown/index.ts";
 import { Fragment, jsx, jsxs, markdownViews } from "#/draw-markdown/index.ts";
@@ -352,11 +351,6 @@ const COMPILE_REJECTIONS = [
     name: "rejects a plugin built from mdx() without enforce pre",
     build: pluginWithoutEnforce,
     message: "expected enforce to be pre, got nothing",
-  },
-  {
-    name: "rejects markdownPlugin, which compiles for React",
-    build: markdownPlugin,
-    message: `expected the module to import its JSX runtime from ${RUNTIME}/jsx-runtime, got react/jsx-runtime`,
   },
   {
     name: "rejects a JSX import source set by hand",

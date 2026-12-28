@@ -16,7 +16,7 @@ This skill exists to let an AI turn the `.md` files of a site into modules that 
 ## Setup
 
 ```sh
-vp add -D @r_masseater/entry-markdown @r_masseater/plover effect react
+vp add -D @r_masseater/entry-markdown @r_masseater/plover effect
 vp add -D @mdx-js/rollup @shikijs/rehype @stefanprobst/rehype-extract-toc rehype-slug remark-frontmatter remark-gfm remark-mdx-frontmatter simple-git yaml
 ```
 
@@ -87,9 +87,9 @@ export const remarkFigure: Plugin<[], Root> = () =>
 
 `effectUiMarkdownPlugin` returns the MDX plugin with `enforce: "pre"`, so that it runs before the other plugins. Vite runs a plugin without `enforce` after its own core plugins, which is where `mdx(effectUiMarkdownOptions(plugins))` from `@mdx-js/rollup` lands, and so does a spread of the plugin that replaces `enforce`. Register the result of `effectUiMarkdownPlugin` unchanged.
 
-### HIGH: Compiling for React instead of Effect UI
+### HIGH: Setting the JSX import source by hand
 
-`markdownPlugin` keeps the default React runtime of MDX: the module imports `react/jsx-runtime` and writes `textAlign`, which Effect UI cannot draw. A `jsxImportSource` set by hand, such as `@r_masseater/entry-markdown`, names no `jsx-runtime` entry. Use `effectUiMarkdownPlugin` for an Effect UI site and leave the import source alone.
+A `jsxImportSource` set by hand, such as `@r_masseater/entry-markdown`, names no `jsx-runtime` entry. Use `effectUiMarkdownPlugin` and leave the import source alone.
 
 ### HIGH: Building the site in a shallow clone
 
