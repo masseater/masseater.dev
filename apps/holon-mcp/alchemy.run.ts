@@ -1,57 +1,14 @@
-import { AnalyticsEngine, D1, Workers } from "@alchemy.run/cloudflare";
-import type { InferEnv } from "@alchemy.run/cloudflare";
-import type { ClaudeRoutineRpc } from "@masseater.dev/repositories/credential-broker";
+import { D1 } from "@alchemy.run/cloudflare";
 import { japanDatabaseHint, japanPlacement } from "@r_masseater/cloudflare-site/japan";
 import { ownerMcpAccess } from "@r_masseater/cloudflare-site/owner-access";
 import { sampledStackProps } from "@r_masseater/cloudflare-site/traced-providers";
-import { RemovalPolicy, Stack } from "alchemy";
+import { holon } from "@r_masseater/holon";
+import { RemovalPolicy, Stack, makeRandom, renamedFrom } from "alchemy";
 import { Effect } from "effect";
 
 import { APP_NAME, PREFIX, requireAppPrefix } from "./src/app-name.ts";
-import { MCP_URL, SERVER_NAME, SITE_HOST, TOOL_CALL_DATASET } from "./src/config/index.ts";
-
-/** @hime5 holon-mcp.alchemy.run.routine */
-const routine = Effect.gen(function* routine() {
-  const broker = yield* Workers.Worker.ref("CredentialBroker", {
-    stack: "masseater-dev-credential-broker",
-    stage: "prod",
-  });
-  return Workers.WorkerEntrypoint<ClaudeRoutineRpc>(broker, "ClaudeRoutine");
-});
-
-/** @hime5 holon-mcp.alchemy.run.worker */
-const worker = Effect.gen(function* worker() {
-  const TOOL_CALLS = yield* AnalyticsEngine.Dataset("ToolCalls", { dataset: TOOL_CALL_DATASET });
-  const CLAUDE_REQUESTS = yield* D1.Database("ClaudeRequests", {
-    name: `${PREFIX}claude-requests`,
-    primaryLocationHint: japanDatabaseHint(),
-    migrations: "./migrations",
-  }).pipe(RemovalPolicy.protect());
-  const access = yield* ownerMcpAccess({
-    id: "McpAccess",
-    name: `${PREFIX}access`,
-    host: SITE_HOST,
-    portalServerId: SERVER_NAME,
-  });
-  return yield* Workers.Worker("Mcp", {
-    limits: { cpuMs: 200 },
-    name: `${PREFIX}worker`,
-    main: "./src/holon.ts",
-    logpush: true,
-    placement: japanPlacement(),
-    domain: SITE_HOST,
-    workersDev: false,
-    crons: ["* * * * *"],
-    env: {
-      TOOL_CALLS,
-      CLAUDE_REQUESTS,
-      CLAUDE_ROUTINE: yield* routine,
-      ...access,
-    },
-  });
-});
-
-export type WorkerEnv = InferEnv<typeof worker>;
+import { SERVER_NAME, SITE_HOST, WAKE_URL } from "./src/config/index.ts";
+import { MIGRATIONS } from "./src/migrations.ts";
 
 /** @hime5 holon-mcp.alchemy.run.sampling */
 const SAMPLING = { traceSampleRate: 0.05, logSampleRate: 0.1 };
@@ -60,8 +17,28 @@ export default Stack(
   APP_NAME,
   sampledStackProps(SAMPLING),
   Effect.gen(function* stack() {
-    yield* worker;
+    const database = yield* D1.Database("ClaudeRequests", {
+      name: `${PREFIX}claude-requests`,
+      primaryLocationHint: japanDatabaseHint(),
+      migrations: MIGRATIONS,
+    }).pipe(RemovalPolicy.protect());
+    const access = yield* ownerMcpAccess({
+      id: "McpAccess",
+      name: `${PREFIX}access`,
+      host: SITE_HOST,
+      portalServerId: SERVER_NAME,
+    });
+    const secret = yield* makeRandom("WakeSecret");
+    const { mcp } = yield* holon({
+      name: `${PREFIX}worker`,
+      domain: SITE_HOST,
+      signIn: { teamDomain: access.ACCESS_TEAM_DOMAIN, audience: access.ACCESS_AUDIENCE },
+      wake: { url: WAKE_URL, secret },
+      database,
+      placement: japanPlacement(),
+      logpush: true,
+    }).pipe(renamedFrom("Mcp"));
     yield* requireAppPrefix;
-    return { mcp: MCP_URL, toolCalls: TOOL_CALL_DATASET };
+    return { mcp };
   }),
 );

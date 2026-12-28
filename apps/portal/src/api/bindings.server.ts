@@ -1,7 +1,6 @@
 import type {
   CredentialStatusRpc,
   MoneyPortalRpc,
-  SchedulesRpc,
   SlidesRpc,
   WatashiPortalRpc,
 } from "@masseater.dev/portal-protocol";
@@ -19,7 +18,6 @@ export type UpstreamBindings = Readonly<{
   MONEY: Methods<MoneyPortalRpc>;
   SLIDES: Methods<SlidesRpc>;
   CREDENTIALS: Methods<CredentialStatusRpc>;
-  SCHEDULES: Methods<SchedulesRpc>;
   MCP_ACCESS_CLIENT_ID: SecretsStoreSecret;
   MCP_ACCESS_CLIENT_SECRET: SecretsStoreSecret;
 }>;

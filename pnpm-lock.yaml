@@ -303,6 +303,9 @@ catalogs:
     '@r_masseater/h56m-win32-x64-msvc':
       specifier: 0.26.0
       version: 0.26.0
+    '@r_masseater/holon':
+      specifier: 0.1.0
+      version: 0.1.0
     '@r_masseater/kelvorin':
       specifier: 0.1.0
       version: 0.1.0
@@ -618,33 +621,9 @@ importers:
 
   apps/holon-mcp:
     dependencies:
-      '@effect/sql-d1':
-        specifier: 'catalog:'
-        version: 4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))
-      '@masseater.dev/exposure-protocol':
-        specifier: workspace:*
-        version: link:../../libs/exposure-protocol
-      '@masseater.dev/mcp-tool-call':
-        specifier: workspace:*
-        version: link:../../libs/mcp-tool-call
-      '@masseater.dev/portal-protocol':
-        specifier: workspace:*
-        version: link:../../libs/portal-protocol
-      '@modelcontextprotocol/server':
-        specifier: 'catalog:'
-        version: 2.6.0
-      '@r_masseater/tarnivel':
-        specifier: 'catalog:'
-        version: 0.1.0(@effect/sql-d1@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(drizzle-orm@1.0.0-rc.6(@cloudflare/workers-types@5.20261223.1)(@effect/sql-d1@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@effect/sql-sqlite-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@opentelemetry/api@1.10.0)(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(zod@4.6.7))(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))
       '@r_masseater/workers-otel':
         specifier: 'catalog:'
         version: 0.20.2(5092f0969ef692df0ede4a1331f20113)
-      drizzle-orm:
-        specifier: catalog:stack
-        version: 1.0.0-rc.6(@cloudflare/workers-types@5.20261223.1)(@effect/sql-d1@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@effect/sql-sqlite-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)))(@opentelemetry/api@1.10.0)(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(zod@4.6.7)
-      effect:
-        specifier: catalog:stack
-        version: 4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)
     devDependencies:
       '@alchemy.run/cloudflare':
         specifier: catalog:stack
@@ -652,24 +631,30 @@ importers:
       '@cloudflare/workers-types':
         specifier: 'catalog:'
         version: 5.20261223.1
+      '@effect/platform-node':
+        specifier: 'catalog:'
+        version: 4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(redis@6.2.1(@opentelemetry/api@1.10.0))
       '@effect/tsgo':
         specifier: catalog:stack
         version: 0.80.0
       '@effect/vitest':
         specifier: 'catalog:'
         version: 4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(vitest@5.1.2)
-      '@masseater.dev/repositories':
-        specifier: workspace:*
-        version: link:../../infra/repositories
       '@r_masseater/cloudflare-site':
         specifier: 'catalog:'
         version: 0.5.0(197924e58fcfc4dd114d08412598cee0)
+      '@r_masseater/holon':
+        specifier: 'catalog:'
+        version: 0.1.0(8ab2924f3c5e2f16bb20e8b4743bf00e)
       '@r_masseater/kelvorin':
         specifier: 'catalog:'
         version: 0.1.0(bfbec7eeb6664b4296547139dfeb38b1)
       alchemy:
         specifier: catalog:stack
         version: 2.0.0-beta.88(patch_hash=a7c97c1f844ca9d976d6f7f1eeeffd8b6578c8d0cd4aa46d6edb933842e92e97)(@effect/platform-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(redis@6.2.1(@opentelemetry/api@1.10.0)))(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.2)(yaml@2.9.1))(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(ws@8.23.4)
+      effect:
+        specifier: catalog:stack
+        version: 4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)
       typescript:
         specifier: catalog:stack
         version: 7.1.2
@@ -4469,6 +4454,14 @@ packages:
       string-width: ^9.0.0
       tsrs: '>=7.1.0-beta.tsrs7'
       vite-plus: '>=1.10.0'
+
+  '@r_masseater/holon@0.1.0':
+    resolution: {integrity: sha512-6FSOsgw/Gtjl0wYxpM6apTdE2DDxqn5rfvaaEcDh5xijveFWRV0JfWuKIhHgk9Tc+9nZkUXU1BPHPdf1jd8umg==}
+    engines: {node: '>=26.13.1'}
+    peerDependencies:
+      '@alchemy.run/cloudflare': ^2.0.0-beta.88
+      alchemy: ^2.0.0-beta.88
+      effect: ^4.2.2
 
   '@r_masseater/kelvorin@0.1.0':
     resolution: {integrity: sha512-gCSE3oXxE6CH/wrDynMmIlcWC5MsNsP+SJ24BFxOtpUovmEqYe93Ib1mHr7bFHk8ISARPPiYwOtTo3eFwvUh7w==}
@@ -12700,6 +12693,12 @@ snapshots:
       string-width: 9.0.0
       tsrs: 7.1.0
       vite-plus: 1.12.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jiti@2.7.0)(msw@3.0.13(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.2)(yaml@2.9.1))(supports-color@10.2.2)(typescript@7.1.2))(oxlint-tsgolint@7.1.2000)(playwright@1.66.1)(publint@0.3.25)(typescript@7.1.2)(yaml@2.9.1)
+
+  '@r_masseater/holon@0.1.0(8ab2924f3c5e2f16bb20e8b4743bf00e)':
+    dependencies:
+      '@alchemy.run/cloudflare': 2.0.0-beta.88(patch_hash=e5e4b8108d93de029993d418899377958c0b2820dfc1b4a209ec7067cadadbcb)(@cloudflare/workers-types@5.20261223.1)(@effect/platform-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(redis@6.2.1(@opentelemetry/api@1.10.0)))(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.2)(yaml@2.9.1))(alchemy@2.0.0-beta.88(patch_hash=a7c97c1f844ca9d976d6f7f1eeeffd8b6578c8d0cd4aa46d6edb933842e92e97)(@effect/platform-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(redis@6.2.1(@opentelemetry/api@1.10.0)))(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.2)(yaml@2.9.1))(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(ws@8.23.4))(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))
+      alchemy: 2.0.0-beta.88(patch_hash=a7c97c1f844ca9d976d6f7f1eeeffd8b6578c8d0cd4aa46d6edb933842e92e97)(@effect/platform-node@4.2.2(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(redis@6.2.1(@opentelemetry/api@1.10.0)))(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(jiti@2.7.0)(publint@0.3.25)(typescript@7.1.2)(yaml@2.9.1))(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))(ws@8.23.4)
+      effect: 4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1)
 
   '@r_masseater/kelvorin@0.1.0(bfbec7eeb6664b4296547139dfeb38b1)':
     dependencies:

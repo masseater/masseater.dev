@@ -3,7 +3,6 @@ import type { InferEnv } from "@alchemy.run/cloudflare";
 import type {
   CredentialStatusRpc,
   MoneyPortalRpc,
-  SchedulesRpc,
   SlidesRpc,
   WatashiPortalRpc,
 } from "@masseater.dev/portal-protocol";
@@ -32,10 +31,6 @@ const upstreams = Effect.gen(function* upstreams() {
     stack: "masseater-dev-sundries",
     stage: PROD,
   });
-  const holon = yield* Workers.Worker.ref("Mcp", {
-    stack: "masseater-dev-holon",
-    stage: PROD,
-  });
   const broker = yield* Workers.Worker.ref("CredentialBroker", {
     stack: "masseater-dev-credential-broker",
     stage: PROD,
@@ -52,7 +47,6 @@ const upstreams = Effect.gen(function* upstreams() {
     MONEY: Workers.WorkerEntrypoint<MoneyPortalRpc>(watashi, "MoneyPortal"),
     SLIDES: Workers.WorkerEntrypoint<SlidesRpc>(sundries, "Slides"),
     CREDENTIALS: Workers.WorkerEntrypoint<CredentialStatusRpc>(broker, "CredentialStatus"),
-    SCHEDULES: Workers.WorkerEntrypoint<SchedulesRpc>(holon, "Schedules"),
     MCP_ACCESS_CLIENT_ID,
     MCP_ACCESS_CLIENT_SECRET,
   };

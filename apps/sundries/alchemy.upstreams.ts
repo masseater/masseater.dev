@@ -2,6 +2,7 @@ import { Vectorize, Workers } from "@alchemy.run/cloudflare";
 import type {
   AccessOAuthRpc,
   AgentGitHubRpc,
+  ClaudeRoutineRpc,
   SloppediaGitHubRpc,
   TailnetRpc,
 } from "@masseater.dev/repositories/credential-broker";
@@ -28,6 +29,7 @@ export const upstreams = Effect.gen(function* upstreams() {
     SLOPPEDIA_GITHUB: Workers.WorkerEntrypoint<SloppediaGitHubRpc>(broker, "SloppediaGitHub"),
     ACCESS_OAUTH: Workers.WorkerEntrypoint<AccessOAuthRpc>(broker, "AccessOAuth"),
     AGENT_GITHUB: Workers.WorkerEntrypoint<AgentGitHubRpc>(broker, "AgentGitHub"),
+    CLAUDE_ROUTINE: Workers.WorkerEntrypoint<ClaudeRoutineRpc>(broker, "ClaudeRoutine"),
     WEB_ANALYTICS_TOKEN: Workers.WorkerEntrypoint(webAnalyticsToken),
     TAILNET: Workers.WorkerEntrypoint<TailnetRpc>(broker, "Tailnet"),
   };

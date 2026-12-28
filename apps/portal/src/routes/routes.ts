@@ -51,8 +51,6 @@ export const AppRoute = Route.union({
     search: { keyword: Text, tag: Text },
   }),
   Credentials: Route.make("/credentials"),
-  Schedules: Route.make("/schedules"),
-  Schedule: Route.make("/schedules/:id", { params: { id: Schema.String } }),
   Search: Route.make("/search", { search: { keyword: Text } }),
   NotFound: Route.make("/*"),
 });

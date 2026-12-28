@@ -1,17 +1,11 @@
 /** @hime5 holon-mcp.config.site-host */
 export const SITE_HOST = "holon.masseater.dev";
 
-/** @hime5 holon-mcp.config.mcp-path */
-export const MCP_PATH = "/mcp";
-
 /** @hime5 holon-mcp.config.mcp-url */
-export const MCP_URL = `https://${SITE_HOST}${MCP_PATH}`;
+export const MCP_URL = `https://${SITE_HOST}/mcp`;
 
 /** @hime5 holon-mcp.config.server-name */
 export const SERVER_NAME = "holon";
 
-/** @hime5 holon-mcp.config.tool-call-dataset */
-export const TOOL_CALL_DATASET = "masseater_dev_holon_tool_calls";
-export type { AppEnv } from "./app-env.ts";
-export type { ScheduleDefinition } from "./schedule-definition.ts";
-export { Schedules } from "./schedules.ts";
+/** @hime5 holon-mcp.config.wake-url */
+export const WAKE_URL = "https://credentials.masseater.dev/holon/wake";
