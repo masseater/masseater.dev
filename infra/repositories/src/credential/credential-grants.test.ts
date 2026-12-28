@@ -57,6 +57,7 @@ test("each encoded grants binding stays under the Workers text binding limit", (
 const EXTENDED_PROFILES: readonly string[] = [
   "transforms",
   "access",
+  "production",
   "gateway",
   "traces",
   "governor",
@@ -115,23 +116,25 @@ const RULE_GROUP_IDS = pipe(
   Arr.map(({ id }) => id),
 );
 
-test("本番のスタックを当てる環境は access の権限グループだけを受け取り、ルールセットとリストは書けない", () => {
-  const grants = grantPolicies({ accountId: "account", zoneId: "zone" });
-  const granted = pipe(
-    Rec.get(grants.repositories, PRODUCTION),
-    Option.flatMap((profile) => Rec.get(grants.profiles, profile)),
-  );
-
-  expect(granted).toStrictEqual(Rec.get(grants.profiles, "access"));
-  expect(Option.isSome(granted)).toBe(true);
-  expect(
+test("本番のスタックを当てる環境は access の権限グループに Artifacts の書き込みだけを足して受け取り、ルールセットとリストは書けない", () => {
+  const { profiles, repositories } = grantPolicies({ accountId: "account", zoneId: "zone" });
+  const groupIdsOf = (name: string): readonly string[] =>
     pipe(
-      Option.getOrThrow(granted),
+      Rec.get(profiles, name),
+      Option.getOrThrow,
       Arr.flatMap(({ permissionGroups }) => permissionGroups),
       Arr.map(({ id }) => id),
-      Arr.intersection(RULE_GROUP_IDS),
-    ),
-  ).toStrictEqual([]);
+    );
+  const granted = pipe(Rec.get(repositories, PRODUCTION), Option.getOrThrow, groupIdsOf);
+  const added = pipe(
+    PERMISSION_GROUPS,
+    Arr.filter(({ id }) => Arr.contains(Arr.difference(granted, groupIdsOf("access")), id)),
+    Arr.map(({ name }) => name),
+  );
+
+  expect(added).toStrictEqual(["Artifacts Write"]);
+  expect(Arr.difference(groupIdsOf("access"), granted)).toStrictEqual([]);
+  expect(Arr.intersection(granted, RULE_GROUP_IDS)).toStrictEqual([]);
   expect(RULE_GROUP_IDS).toHaveLength(RULE_GROUP_NAMES.length);
 });
 

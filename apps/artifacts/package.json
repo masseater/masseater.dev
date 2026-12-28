@@ -1,0 +1,23 @@
+{
+  "name": "artifacts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "artifacts.masseater.dev, where AI agents publish pages at fixed URLs and people comment on them, deployed from @r_masseater/artifact-host.",
+  "type": "module",
+  "dependencies": {
+    "@alchemy.run/cloudflare": "catalog:stack",
+    "@distilled.cloud/cloudflare": "catalog:stack",
+    "@masseater.dev/exposure-protocol": "workspace:*",
+    "@r_masseater/artifact-host": "catalog:",
+    "@r_masseater/cloudflare-site": "catalog:",
+    "@r_masseater/workers-otel": "catalog:",
+    "alchemy": "catalog:stack",
+    "effect": "catalog:stack"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "catalog:stack",
+    "@types/node": "catalog:",
+    "typescript": "catalog:stack",
+    "vite-plus": "catalog:stack"
+  }
+}

@@ -1,4 +1,5 @@
 import { publishingRepositories } from "@masseater.dev/exposure-protocol/public-repository";
+import { signInPaths } from "@masseater.dev/exposure-protocol/sign-in-path";
 import { Array as Arr, Order, String as Str, pipe } from "effect";
 
 import type { AccessApp, Inventory } from "./inventory.ts";
@@ -22,7 +23,15 @@ export const WILDCARD = "*.";
 export const hostOf = (destination: string): string =>
   pipe(Str.split("/")(destination), Arr.headNonEmpty, Str.toLowerCase);
 
-const isAccessApp = (app: AccessApp): boolean => Arr.contains(ACCESS_TYPES, app.type);
+const isSignInOnly = (app: AccessApp): boolean =>
+  Arr.isReadonlyArrayNonEmpty(app.destinations) &&
+  pipe(
+    app.destinations,
+    Arr.every((destination) => Arr.contains(signInPaths(), destination)),
+  );
+
+const isAccessApp = (app: AccessApp): boolean =>
+  Arr.contains(ACCESS_TYPES, app.type) && !isSignInOnly(app);
 
 export const accessApps = (inventory: Inventory): readonly AccessApp[] =>
   pipe(inventory.apps, Arr.filter(isAccessApp));
