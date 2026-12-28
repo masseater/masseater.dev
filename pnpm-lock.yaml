@@ -587,9 +587,6 @@ importers:
       '@distilled.cloud/cloudflare':
         specifier: catalog:stack
         version: 1.0.0-rc.23(effect@4.2.2(patch_hash=9112bdfaaefdd1a16fba31bb4ff72b89c7dec32a2b0bd44085bb3c9395ab66a1))
-      '@masseater.dev/exposure-protocol':
-        specifier: workspace:*
-        version: link:../../libs/exposure-protocol
       '@r_masseater/artifact-host':
         specifier: 'catalog:'
         version: 0.1.0(8ab2924f3c5e2f16bb20e8b4743bf00e)

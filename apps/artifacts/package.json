@@ -7,7 +7,6 @@
   "dependencies": {
     "@alchemy.run/cloudflare": "catalog:stack",
     "@distilled.cloud/cloudflare": "catalog:stack",
-    "@masseater.dev/exposure-protocol": "workspace:*",
     "@r_masseater/artifact-host": "catalog:",
     "@r_masseater/cloudflare-site": "catalog:",
     "@r_masseater/workers-otel": "catalog:",
