@@ -6,7 +6,7 @@ import { afterAll, afterEach, beforeAll, expect, test } from "vite-plus/test";
 
 import type { Batch, PullRequest } from "#/land-queued-pulls/model/index.ts";
 
-import { fastForward, openBatch } from "./batch-pull.ts";
+import { abandon, fastForward, openBatch } from "./batch-pull.ts";
 
 /** @hime5 repositories.land-queued-pulls.api.batch-pull.test.main */
 const MAIN = "main";
@@ -19,6 +19,7 @@ const pull = (number: number): PullRequest => ({
   head: `head-${String(number)}`,
   base: MAIN,
   createdAt: `2026-11-27T00:00:0${String(number)}Z`,
+  updatedAt: `2026-11-27T00:00:0${String(number)}Z`,
   state: "CLEAN",
   bot: false,
   autoMerge: false,
@@ -238,11 +239,35 @@ type Landing = Readonly<{ pulls: readonly Proposed[]; refusesMain?: boolean }>;
 /** @hime5 repositories.land-queued-pulls.batch-pull.test.landed */
 type Landed = Readonly<{ moved: boolean; pulls: readonly Proposed[] }>;
 
+const serveHub = (
+  hub: Ref.Ref<Hub>,
+  respond: (response: Effect.Effect<Response>) => Promise<Response>,
+): void => {
+  network.use(
+    http.delete(`${API}${BATCH_REF}`, () => Response.json({})),
+    ...pipe(
+      [FIRST, SECOND],
+      Arr.flatMap((number) => [
+        http.get(`${API}${REPOSITORY}/git/ref/heads/branch-${String(number)}`, () =>
+          respond(read({ hub, number }, ({ pushed }) => ({ object: { sha: pushed } }))),
+        ),
+        http.patch(`${API}${REPOSITORY}/git/refs/heads/branch-${String(number)}`, ({ request }) =>
+          respond(pushHead({ hub, number }, request.json())),
+        ),
+        http.get(`${API}${REPOSITORY}/pulls/${String(number)}`, () =>
+          respond(look({ hub, number })),
+        ),
+      ]),
+    ),
+  );
+};
+
 const landOn = ({ pulls, refusesMain = false }: Landing): Effect.Effect<Landed> =>
   Effect.gen(function* landOnHub() {
     const hub = yield* Ref.make<Hub>({ main: "base", pulls });
     const context = yield* Effect.context();
     const respond = Effect.runPromiseWith(context);
+    serveHub(hub, respond);
     network.use(
       http.patch(`${API}${REPOSITORY}/git/refs/heads/main`, ({ request }) => {
         if (refusesMain) {
@@ -250,21 +275,6 @@ const landOn = ({ pulls, refusesMain = false }: Landing): Effect.Effect<Landed> 
         }
         return respond(push(hub, { body: request.json(), moved: mainMoved }));
       }),
-      http.delete(`${API}${BATCH_REF}`, () => Response.json({})),
-      ...pipe(
-        [FIRST, SECOND],
-        Arr.flatMap((number) => [
-          http.get(`${API}${REPOSITORY}/git/ref/heads/branch-${String(number)}`, () =>
-            respond(read({ hub, number }, ({ pushed }) => ({ object: { sha: pushed } }))),
-          ),
-          http.patch(`${API}${REPOSITORY}/git/refs/heads/branch-${String(number)}`, ({ request }) =>
-            respond(pushHead({ hub, number }, request.json())),
-          ),
-          http.get(`${API}${REPOSITORY}/pulls/${String(number)}`, () =>
-            respond(look({ hub, number })),
-          ),
-        ]),
-      ),
     );
     const moved = yield* fastForward({ scope, batch: BATCH });
     const { pulls: ended } = yield* Ref.get(hub);
@@ -311,5 +321,71 @@ test("a pull request that gets another commit while its batch lands stays open o
       const landed = yield* landOn({ pulls: [newer, proposed(SECOND)] });
 
       expect(landed).toMatchObject({ moved: true, pulls: [newer, { state: "merged" }] });
+    }),
+  ));
+
+test("a batch dropped after its landing stopped halfway gives every pull request its own commit back", () =>
+  Effect.runPromise(
+    Effect.gen(function* droppedHalfway() {
+      const stopped = { ...proposed(FIRST), pushed: "squash-1", shown: "squash-1" };
+      const hub = yield* Ref.make<Hub>({ main: "base", pulls: [stopped, proposed(SECOND)] });
+      const context = yield* Effect.context();
+      serveHub(hub, Effect.runPromiseWith(context));
+      network.use(
+        http.post(`${API}${REPOSITORY}/issues/99/comments`, () => Response.json({})),
+        http.patch(`${API}${REPOSITORY}/pulls/99`, () => Response.json({})),
+      );
+      yield* abandon({ scope, batch: BATCH, reason: "it changed" });
+      const { pulls } = yield* Ref.get(hub);
+
+      expect(pulls).toMatchObject([{ pushed: "head-1" }, { pushed: "head-2" }]);
+    }),
+  ));
+
+const decodeMessage = Schema.decodeUnknownEffect(Schema.Struct({ message: Schema.String }));
+
+test("a pull request keeps the text of its commits when it lands in a batch", () =>
+  Effect.runPromise(
+    Effect.gen(function* keepsText() {
+      const written = yield* Ref.make<readonly string[]>([]);
+      const context = yield* Effect.context();
+      const respond = Effect.runPromiseWith(context);
+      const created = (body: Promise<unknown>): Effect.Effect<Response> =>
+        Effect.promise(() => body).pipe(
+          Effect.flatMap(decodeMessage),
+          Effect.tap(({ message }) => Ref.update(written, Arr.append(message))),
+          Effect.map(({ message }) => Response.json({ sha: `squash of ${message}` })),
+          Effect.orDie,
+        );
+      network.use(
+        http.delete(`${API}${BATCH_REF}`, () => Response.json({})),
+        http.get(`${API}${REPOSITORY}/branches/main`, () =>
+          Response.json({ commit: { sha: "base" } }),
+        ),
+        http.post(`${API}${REPOSITORY}/git/refs`, () => Response.json({})),
+        http.patch(`${API}${BATCH_REF}`, () => Response.json({})),
+        http.get(`${API}${REPOSITORY}/compare/*`, () => Response.json({ files: [] })),
+        http.post(`${API}${REPOSITORY}/merges`, () =>
+          Response.json({ commit: { tree: { sha: "tree" } }, parents: [{ sha: "base" }] }),
+        ),
+        http.post(`${API}${REPOSITORY}/git/commits`, ({ request }) =>
+          respond(created(request.json())),
+        ),
+        http.post(`${API}${REPOSITORY}/pulls`, () =>
+          Response.json({ number: 99, head: { sha: "tip" }, created_at: "2026-11-27T00:10:00Z" }),
+        ),
+        ...pipe(
+          [FIRST, SECOND],
+          Arr.map((number) =>
+            http.get(`${API}${REPOSITORY}/pulls/${String(number)}/commits`, () =>
+              Response.json([{ commit: { message: `subject\n\nwhy ${String(number)}` } }]),
+            ),
+          ),
+        ),
+      );
+      yield* openBatch({ scope, pulls: [pull(FIRST), pull(SECOND)] });
+      const messages = yield* Ref.get(written);
+
+      expect(messages).toStrictEqual(["change 1 (#1)\n\nwhy 1", "change 2 (#2)\n\nwhy 2"]);
     }),
   ));

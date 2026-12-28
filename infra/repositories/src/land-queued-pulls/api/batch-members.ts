@@ -1,7 +1,7 @@
-import { Array as Arr, Duration, Effect, Option, Schedule, pipe } from "effect";
+import { Array as Arr, Duration, Effect, Option, Schedule, String as Str, pipe } from "effect";
 
 import { OWNER } from "#/credential/index.ts";
-import { BATCH_BRANCH } from "#/land-queued-pulls/model/index.ts";
+import { BATCH_BRANCH, squashBody } from "#/land-queued-pulls/model/index.ts";
 import type {
   Batch,
   Member,
@@ -9,6 +9,7 @@ import type {
   PullRequest,
 } from "#/land-queued-pulls/model/index.ts";
 
+import { commitMessages } from "./pull-actions.ts";
 import { github, warn } from "./scope.ts";
 import type { Scope } from "./scope.ts";
 import { stalenessAgainst } from "./staleness.ts";
@@ -34,49 +35,55 @@ export type Opening = Readonly<{ scope: Scope; pulls: readonly PullRequest[] }>;
 /** @hime5 repositories.batch-members.landing */
 export type Landing = Readonly<{ scope: Scope; batch: Batch }>;
 
+const messageOf = (pull: PullRequest, messages: readonly string[]): string =>
+  pipe(
+    [`${pull.title} (#${String(pull.number)})`, squashBody(messages)],
+    Arr.filter(Str.isNonEmpty),
+    Arr.join("\n\n"),
+  );
+
 const squashed = ({ scope, pull }: Pulled): Effect.Effect<Member, GitHubRequestFailed> =>
-  github(() =>
-    scope.client.rest.repos.merge({
-      owner: OWNER,
-      repo: scope.repo,
-      base: BATCH_BRANCH,
-      head: pull.head,
-      commit_message: `${pull.title} (#${String(pull.number)})`,
-    }),
-  ).pipe(
-    Effect.flatMap(({ data }) =>
-      github(() =>
-        scope.client.rest.git.createCommit({
-          owner: OWNER,
-          repo: scope.repo,
-          tree: data.commit.tree.sha,
-          parents: pipe(
-            data.parents,
-            Arr.take(SINGLE),
-            Arr.map(({ sha }) => sha),
-          ),
-          message: `${pull.title} (#${String(pull.number)})`,
-        }),
-      ),
-    ),
-    Effect.tap(({ data }) =>
-      github(() =>
-        scope.client.rest.git.updateRef({
-          owner: OWNER,
-          repo: scope.repo,
-          ref: BATCH_REF,
-          sha: data.sha,
-          force: true,
-        }),
-      ),
-    ),
-    Effect.map(({ data }): Member => ({
+  Effect.gen(function* squashOnto() {
+    const messages = yield* commitMessages({ scope, pull });
+    const message = messageOf(pull, messages);
+    const joined = yield* github(() =>
+      scope.client.rest.repos.merge({
+        owner: OWNER,
+        repo: scope.repo,
+        base: BATCH_BRANCH,
+        head: pull.head,
+        commit_message: message,
+      }),
+    );
+    const commit = yield* github(() =>
+      scope.client.rest.git.createCommit({
+        owner: OWNER,
+        repo: scope.repo,
+        tree: joined.data.commit.tree.sha,
+        parents: pipe(
+          joined.data.parents,
+          Arr.take(SINGLE),
+          Arr.map(({ sha }) => sha),
+        ),
+        message,
+      }),
+    );
+    yield* github(() =>
+      scope.client.rest.git.updateRef({
+        owner: OWNER,
+        repo: scope.repo,
+        ref: BATCH_REF,
+        sha: commit.data.sha,
+        force: true,
+      }),
+    );
+    return {
       number: pull.number,
       branch: pull.branch,
       head: pull.head,
-      squash: data.sha,
-    })),
-  );
+      squash: commit.data.sha,
+    };
+  });
 
 const merged = ({ scope, pull }: Pulled): Effect.Effect<Option.Option<Member>> =>
   squashed({ scope, pull }).pipe(

@@ -64,7 +64,7 @@ const pullsOf = (screened: readonly Screened[]): readonly PullRequest[] =>
     Arr.map(({ pull }) => pull),
   );
 
-export const screenAll = ({ gateway, pulls }: Screening): Effect.Effect<Split> =>
+const screenAll = ({ gateway, pulls }: Screening): Effect.Effect<Split> =>
   Effect.forEach(pulls, (pull) => screen(gateway, pull), { concurrency: 1 }).pipe(
     Effect.map((screened) => ({
       fresh: pullsOf(screened),
@@ -82,25 +82,68 @@ const mergeFresh = (gateway: Gateway, pull: PullRequest): Effect.Effect<Attempt>
     }),
   );
 
+const retested = (
+  { gateway, pulls }: Screening,
+  reason: string,
+): Effect.Effect<readonly Attempt[]> =>
+  Effect.forEach(
+    pulls,
+    (pull) =>
+      gateway
+        .updateBranch({ pull, reason })
+        .pipe(Effect.as<Attempt>({ status: "held", number: pull.number })),
+    { concurrency: 1 },
+  );
+
+const mergeFirst = (
+  { gateway, pulls }: Screening,
+  reason: string,
+): Effect.Effect<readonly Attempt[]> =>
+  Arr.match(pulls, {
+    onEmpty: () => Effect.succeed<readonly Attempt[]>([]),
+    onNonEmpty: ([first, ...rest]) =>
+      mergeFresh(gateway, first).pipe(
+        Effect.flatMap((tried) => {
+          const others = { gateway, pulls: rest };
+          if (isLanded(tried)) {
+            return retested(others, reason).pipe(Effect.map(Arr.prepend(tried)));
+          }
+          return mergeFirst(others, reason).pipe(Effect.map(Arr.prepend(tried)));
+        }),
+      ),
+  });
+
 const mergeEach = (
   gateway: Gateway,
   pulls: readonly PullRequest[],
 ): Effect.Effect<readonly Attempt[]> =>
   Effect.forEach(pulls, (pull) => mergeFresh(gateway, pull), { concurrency: 1 });
 
-export const landEach = ({
+const afterAttempts = (
+  { progress, again }: Pick<Batching, "progress" | "again">,
+  attempts: readonly Attempt[],
+): Effect.Effect<Outcome, GitHubRequestFailed> => {
+  if (!pipe(attempts, Arr.some(isLanded))) {
+    return Effect.succeed(finished(progress));
+  }
+  return again(advance({ progress, attempts }));
+};
+
+const landEach = ({
   progress,
   split,
   again,
 }: Landing): Effect.Effect<Outcome, GitHubRequestFailed> =>
   mergeEach(progress.gateway, split.fresh).pipe(
-    Effect.flatMap((merged) => {
-      const attempts = [...split.held, ...merged];
-      if (!pipe(attempts, Arr.some(isLanded))) {
-        return Effect.succeed(finished(progress));
-      }
-      return again(advance({ progress, attempts }));
-    }),
+    Effect.flatMap((merged) => afterAttempts({ progress, again }, [...split.held, ...merged])),
+  );
+
+export const landFirst = (
+  { progress, pulls, again }: Batching,
+  reason: string,
+): Effect.Effect<Outcome, GitHubRequestFailed> =>
+  mergeFirst({ gateway: progress.gateway, pulls }, reason).pipe(
+    Effect.flatMap((attempts) => afterAttempts({ progress, again }, attempts)),
   );
 
 const openOrEach = (landing: Landing): Effect.Effect<Outcome, GitHubRequestFailed> =>

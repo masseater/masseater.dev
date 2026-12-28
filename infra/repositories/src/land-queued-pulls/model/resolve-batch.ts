@@ -3,9 +3,10 @@ import { Array as Arr, Clock, Effect, Match, Option, pipe } from "effect";
 import { intact, verdictOf } from "#/land-queued-pulls/model/batch-pull.ts";
 import type { Batch, Member } from "#/land-queued-pulls/model/batch-pull.ts";
 import type { GitHubRequestFailed, Landed } from "#/land-queued-pulls/model/gateway.ts";
-import { landEach, screenAll } from "#/land-queued-pulls/model/land-pulls.ts";
+import { landFirst } from "#/land-queued-pulls/model/land-pulls.ts";
 import { FIRST_ROUND, advance, finished } from "#/land-queued-pulls/model/progress.ts";
 import type { Again, Outcome, Progress } from "#/land-queued-pulls/model/progress.ts";
+import { readyToMerge } from "#/land-queued-pulls/model/pull-request.ts";
 import type { PullRequest } from "#/land-queued-pulls/model/pull-request.ts";
 
 /** @hime5 repositories.resolve-batch.resolving */
@@ -24,8 +25,8 @@ const isMember = (batch: Batch, pull: PullRequest): boolean =>
 
 const membersOf = ({ progress, open, batch }: Resolving): readonly PullRequest[] =>
   pipe(
-    open,
-    Arr.filter((pull) => isMember(batch, pull) && !(progress.context.redMain && pull.bot)),
+    readyToMerge({ open, ordering: progress.context }),
+    Arr.filter((pull) => isMember(batch, pull)),
   );
 
 const landedOf =
@@ -58,10 +59,13 @@ const giveUp = (
 ): Effect.Effect<Outcome, GitHubRequestFailed> => {
   const { progress, batch, again } = resolving;
   const pulls = membersOf(resolving);
-  return progress.gateway.abandon({ batch, reason }).pipe(
-    Effect.andThen(screenAll({ gateway: progress.gateway, pulls })),
-    Effect.flatMap((split) => landEach({ progress, split, again })),
-  );
+  return progress.gateway
+    .abandon({ batch, reason })
+    .pipe(
+      Effect.andThen(
+        landFirst({ progress, pulls, again }, `it was in a batch that did not pass: ${reason}`),
+      ),
+    );
 };
 
 const reopen = (
@@ -101,7 +105,8 @@ const judged = (resolving: Resolving, now: number): Effect.Effect<Outcome, GitHu
 export const resolveBatch = (resolving: Resolving): Effect.Effect<Outcome, GitHubRequestFailed> =>
   Clock.currentTimeMillis.pipe(
     Effect.flatMap((now) => {
-      if (!intact({ batch: resolving.batch, open: resolving.open })) {
+      const { batch, open, progress } = resolving;
+      if (!intact({ batch, open, defaultBranch: progress.context.defaultBranch })) {
         return reopen(resolving, "a pull request in it changed");
       }
       return judged(resolving, now);

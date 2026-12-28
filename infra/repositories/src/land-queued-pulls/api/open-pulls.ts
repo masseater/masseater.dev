@@ -143,6 +143,7 @@ const toPull = (pull: Listed, details: Details): PullRequest => ({
   head: pull.head.sha,
   base: pull.base.ref,
   createdAt: pull.created_at,
+  updatedAt: pull.updated_at,
   state: stateOf(pull, details),
   bot: Option.fromNullishOr(pull.user).pipe(Option.exists((user) => user.type === "Bot")),
   autoMerge: pull.auto_merge !== null,

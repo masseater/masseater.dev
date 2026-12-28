@@ -76,7 +76,7 @@ export const lacksRequiredChecks = ({ pull, defaultBranch, now }: Unchecked): bo
   pull.base === defaultBranch &&
   pull.state === BLOCKED &&
   Arr.isReadonlyArrayEmpty(pull.checks) &&
-  now - epochOf(pull.createdAt) >= SETTLE;
+  now - epochOf(pull.updatedAt) >= SETTLE;
 
 export const planBatch = (timing: Timing): Plan => {
   const ready = readyToMerge(timing);

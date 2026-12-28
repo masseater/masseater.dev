@@ -16,6 +16,7 @@ const pull = (number: number): PullRequest => ({
   head: `head-${String(number)}`,
   base: MAIN,
   createdAt: `2026-11-27T00:00:0${String(number)}Z`,
+  updatedAt: `2026-11-27T00:00:0${String(number)}Z`,
   state: "CLEAN",
   bot: false,
   autoMerge: false,
@@ -98,15 +99,15 @@ test("the batch passes at once when nothing is required", () => {
 });
 
 test("the batch holds while every member is open with the head it was built from", () => {
-  expect(intact({ batch, open: [pull(FIRST), pull(SECOND)] })).toBe(true);
+  expect(intact({ batch, open: [pull(FIRST), pull(SECOND)], defaultBranch: "main" })).toBe(true);
 });
 
 test("the batch breaks when a member got a new head", () => {
   const moved = { ...pull(SECOND), head: "other" };
 
-  expect(intact({ batch, open: [pull(FIRST), moved] })).toBe(false);
+  expect(intact({ batch, open: [pull(FIRST), moved], defaultBranch: "main" })).toBe(false);
 });
 
 test("the batch breaks when a member left the queue", () => {
-  expect(intact({ batch, open: [pull(FIRST)] })).toBe(false);
+  expect(intact({ batch, open: [pull(FIRST)], defaultBranch: "main" })).toBe(false);
 });

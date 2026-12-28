@@ -19,6 +19,7 @@ const pull = (number: number): PullRequest => ({
   head: `head-${String(number)}`,
   base: MAIN,
   createdAt: `2026-11-27T00:00:0${String(number)}Z`,
+  updatedAt: `2026-11-27T00:00:0${String(number)}Z`,
   state: "CLEAN",
   bot: false,
   autoMerge: false,
@@ -334,7 +335,7 @@ test("a batch whose check is still running is left alone", () =>
     }),
   ));
 
-test("a batch whose check failed is dropped and its members land one by one", () =>
+test("a batch whose check failed lands its first member and tests the others again on top of it", () =>
   check(
     Effect.gen(function* falls() {
       const members = [ready(FIRST), ready(SECOND)];
@@ -343,8 +344,56 @@ test("a batch whose check failed is dropped and its members land one by one", ()
       const abandoned = yield* Ref.get(calls.abandoned);
       const merged = yield* Ref.get(calls.merged);
 
+      const updated = yield* Ref.get(calls.updated);
+
       expect(abandoned).toHaveLength(ONE);
-      expect(merged).toStrictEqual([FIRST, SECOND]);
+      expect(merged).toStrictEqual([FIRST]);
+      expect(updated).toStrictEqual([SECOND]);
+      expect(landedNumbers(outcome)).toStrictEqual([FIRST]);
+    }),
+  ));
+
+test("a dropped batch does not land a member whose own check has turned red", () =>
+  check(
+    Effect.gen(function* turnedRed() {
+      const built = [ready(FIRST), ready(SECOND)];
+      const inFlight = Option.some(batchOf({ members: built, checks: RED }));
+      const broken = { ...ready(FIRST), state: "BLOCKED", checks: RED };
+      const { calls } = yield* scenario({ pulls: [broken, ready(SECOND)], inFlight });
+      const merged = yield* Ref.get(calls.merged);
+
+      expect(merged).toStrictEqual([SECOND]);
+    }),
+  ));
+
+test("a member pointed at another branch is not landed on main with its batch", () =>
+  check(
+    Effect.gen(function* pointedElsewhere() {
+      const built = [ready(FIRST), ready(SECOND)];
+      const inFlight = Option.some(batchOf({ members: built, checks: PASSED }));
+      const { outcome, calls } = yield* scenario({
+        pulls: [ready(FIRST), { ...ready(SECOND), base: "next" }],
+        inFlight,
+      });
+      const forwarded = yield* Ref.get(calls.forwarded);
+
+      expect(forwarded).toStrictEqual([]);
+      expect(landedNumbers(outcome)).toStrictEqual([FIRST]);
+    }),
+  ));
+
+test("a landing that stopped after moving a branch to its squash commit is finished by the next run", () =>
+  check(
+    Effect.gen(function* resumes() {
+      const built = [ready(FIRST), ready(SECOND)];
+      const inFlight = Option.some(batchOf({ members: built, checks: PASSED }));
+      const { outcome, calls } = yield* scenario({
+        pulls: [{ ...ready(FIRST), head: "squash-1" }, ready(SECOND)],
+        inFlight,
+      });
+      const abandoned = yield* Ref.get(calls.abandoned);
+
+      expect(abandoned).toStrictEqual([]);
       expect(landedNumbers(outcome)).toStrictEqual([FIRST, SECOND]);
     }),
   ));

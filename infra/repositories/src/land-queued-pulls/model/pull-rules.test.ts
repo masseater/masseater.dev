@@ -15,6 +15,7 @@ const pull = (number: number): PullRequest => ({
   head: `head-${String(number)}`,
   base: MAIN,
   createdAt: `2026-11-27T00:00:0${String(number)}Z`,
+  updatedAt: `2026-11-27T00:00:0${String(number)}Z`,
   state: "CLEAN",
   bot: false,
   autoMerge: false,

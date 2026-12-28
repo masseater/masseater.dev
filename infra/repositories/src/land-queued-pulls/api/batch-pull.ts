@@ -193,14 +193,17 @@ export const fastForward = ({ scope, batch }: Landing): Effect.Effect<boolean> =
   );
 
 export const abandon = ({ scope, batch, reason }: Dropping): Effect.Effect<void> =>
-  github(() =>
-    scope.client.rest.issues.createComment({
-      owner: OWNER,
-      repo: scope.repo,
-      issue_number: batch.number,
-      body: `The merge queue gave up on this batch because ${reason}. Its pull requests are landed one by one instead.`,
-    }),
-  ).pipe(
+  headsBack({ scope, batch }).pipe(
+    Effect.andThen(
+      github(() =>
+        scope.client.rest.issues.createComment({
+          owner: OWNER,
+          repo: scope.repo,
+          issue_number: batch.number,
+          body: `The merge queue gave up on this batch because ${reason}. Its pull requests go back to the queue.`,
+        }),
+      ),
+    ),
     Effect.andThen(
       github(() =>
         scope.client.rest.pulls.update({

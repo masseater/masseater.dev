@@ -21,6 +21,7 @@ const pull = (number: number): PullRequest => ({
   head: `head-${String(number)}`,
   base: MAIN,
   createdAt: `2026-11-27T00:00:0${String(number)}Z`,
+  updatedAt: `2026-11-27T00:00:0${String(number)}Z`,
   state: "CLEAN",
   bot: false,
   autoMerge: false,
@@ -107,6 +108,9 @@ test("while main is red a slow bot pull request does not hold the batch", () => 
   expect(plan.status).toBe("land");
 });
 
+/** @hime5 repositories.batch.test.pushed-at */
+const PUSHED_AT = Date.parse("2026-11-27T01:00:00Z");
+
 const lacks = (entry: PullRequest, now: number): boolean =>
   lacksRequiredChecks({ pull: entry, defaultBranch: MAIN, now });
 
@@ -121,8 +125,9 @@ test("only a blocked pull request with no required check after the settle time l
   expect([
     lacks(unchecked, created + SETTLE),
     lacks(unchecked, created + HALF),
+    lacks({ ...unchecked, updatedAt: "2026-11-27T01:00:00Z" }, PUSHED_AT + HALF),
     lacks(running, PASSED_AT + SETTLE),
     lacks({ ...unchecked, draft: true }, PASSED_AT + SETTLE),
     lacks(ready(THIRD), PASSED_AT + SETTLE),
-  ]).toStrictEqual([true, false, false, false, false]);
+  ]).toStrictEqual([true, false, false, false, false, false]);
 });

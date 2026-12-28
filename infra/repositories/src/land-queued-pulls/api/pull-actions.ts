@@ -151,7 +151,7 @@ export const updateBranch = ({ scope, found }: Reported): Effect.Effect<void> =>
     Effect.catchCause((cause) => Effect.logWarning("queue.update_branch_failed", cause)),
   );
 
-const commitMessages = ({
+export const commitMessages = ({
   scope,
   pull,
 }: Moved): Effect.Effect<readonly string[], GitHubRequestFailed> =>

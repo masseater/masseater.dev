@@ -119,14 +119,19 @@ export const verdictOf = ({ checks, required, age }: Evidence): Verdict => {
 export const intact = ({
   batch,
   open,
-}: Readonly<{ batch: Batch; open: readonly PullRequest[] }>): boolean =>
+  defaultBranch,
+}: Readonly<{ batch: Batch; open: readonly PullRequest[]; defaultBranch: string }>): boolean =>
   pipe(
     batch.members,
     Arr.every((member) =>
       pipe(
         open,
         Arr.some(
-          (pull) => pull.number === member.number && pull.head === member.head && !pull.draft,
+          (pull) =>
+            pull.number === member.number &&
+            (pull.head === member.head || pull.head === member.squash) &&
+            pull.base === defaultBranch &&
+            !pull.draft,
         ),
       ),
     ),

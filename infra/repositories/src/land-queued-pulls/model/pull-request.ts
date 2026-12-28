@@ -12,6 +12,7 @@ export type PullRequest = Readonly<{
   head: string;
   base: string;
   createdAt: string;
+  updatedAt: string;
   state: string;
   bot: boolean;
   autoMerge: boolean;
