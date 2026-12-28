@@ -5,7 +5,7 @@ import { readSealed, writeSealed } from "#/api/index.ts";
 import type { AppStoreEnv } from "#/api/index.ts";
 
 /** @hime5 repositories.claude-routine.routine-key */
-const ROUTINE_KEY = "claude_routine";
+const ROUTINE_KEY = "claude_routine:scheduled-tasks";
 
 /** @hime5 repositories.claude-routine.fire-base */
 const FIRE_BASE = "https://api.anthropic.com/v1/claude_code/routines/";

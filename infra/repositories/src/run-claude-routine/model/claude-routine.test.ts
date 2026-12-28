@@ -12,7 +12,7 @@ const KEY_BYTES = 32;
 const randomKey = (): string => Hex.encode(crypto.getRandomValues(new Uint8Array(KEY_BYTES)));
 
 /** @hime5 repositories.claude-routine.test.row */
-const ROW = "claude_routine";
+const ROW = "claude_routine:scheduled-tasks";
 
 /** @hime5 repositories.claude-routine.test.trigger */
 const TRIGGER = "trig_01TestRoutine";
