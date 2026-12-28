@@ -6,8 +6,8 @@ import { HttpRouter, HttpServerResponse, HttpServerRequest, HttpServer } from "e
 import { ChildProcess } from "effect/process";
 import { beforeEach, expect } from "vite-plus/test";
 
-import { TokenVerifier } from "./admit-caller/index.ts";
 import { routed as served } from "./routes.ts";
+import { TokenVerifier } from "./token.ts";
 
 const { CI_TOKEN, NAMESPACE, resetStores, verifyToken, withStore } = taskCache;
 

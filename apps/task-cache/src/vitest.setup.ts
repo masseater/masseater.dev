@@ -11,7 +11,6 @@ import {
 } from "effect";
 import { Base64Url } from "effect/encoding";
 
-import type { VerifyToken } from "./admit-caller/index.ts";
 import { withCacheStore } from "./cache-store.ts";
 import type {
   CacheStore,
@@ -20,6 +19,7 @@ import type {
   ResponseStore,
   StoredObject,
 } from "./cache-store.ts";
+import type { VerifyToken } from "./token.ts";
 
 /** @hime5 task-cache.vitest-setup.namespace */
 const NAMESPACE = "repository";
