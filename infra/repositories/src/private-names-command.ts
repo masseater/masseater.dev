@@ -6,14 +6,9 @@ import { Array as Arr, Console, Effect, Schema, String as Str, pipe } from "effe
 import { Command } from "effect/cli";
 
 import { installedRepositories } from "#/manage-repositories/index.ts";
+import { patternsOf } from "#/private-name-patterns.ts";
 
 type Checkout = Effect.Success<typeof publicCheckouts>[number];
-
-/** @hime5 repositories.private-names-command.special */
-const SPECIAL = /[.[\]*^$()+?{}|\\]/gu;
-
-/** @hime5 repositories.private-names-command.separator */
-const SEPARATOR = /[-_]/gu;
 
 /** @hime5 repositories.private-names-command.no-match */
 const NO_MATCH = 1;
@@ -29,20 +24,6 @@ class PrivateNamesUnsafe extends taggedError<
 >()("PrivateNamesUnsafe", {
   message: Schema.String,
 }) {}
-
-const outsideIdentifiers = (pattern: string): string =>
-  `(^|[^A-Za-z0-9_])${pattern}([^A-Za-z0-9_]|$)`;
-
-const patternsOf = (name: string): readonly string[] => {
-  const escaped = Str.replaceAll(SPECIAL, String.raw`\$&`)(name);
-  const loose = Str.replaceAll(SEPARATOR, "[-_]?")(escaped);
-  return pipe(
-    [loose],
-    Arr.filter((pattern) => pattern !== escaped),
-    Arr.map(outsideIdentifiers),
-    Arr.prepend(`masseater/${escaped}([^A-Za-z0-9_.-]|$)`),
-  );
-};
 
 const hitsIn = Effect.fn(function* hitsIn({
   checkout: { repository, directory },
