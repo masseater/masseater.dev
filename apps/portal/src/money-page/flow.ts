@@ -11,7 +11,7 @@ type RegisteredSeries = Parameters<typeof Series>[1]["series"];
 export type Tone = Extract<RegisteredSeries, "income" | "expense" | "total" | "savings">;
 
 /** @hime5 portal.flow.row-height */
-const ROW_HEIGHT = 44;
+const ROW_HEIGHT = 52;
 
 /** @hime5 portal.flow.min-height */
 const MIN_HEIGHT = 360;

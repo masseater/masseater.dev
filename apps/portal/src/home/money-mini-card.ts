@@ -4,7 +4,7 @@ import type { Html } from "effect/ui/html";
 
 import { messages } from "#/config/index.ts";
 import { RECENT_MONTHS } from "#/home/recent-months.ts";
-import { MONEY_LABELS, MonthBars, hasMovement, monthLines } from "#/money/index.ts";
+import { MONEY_LABELS, MonthBars, hasMovement, monthLines, spansOf } from "#/money/index.ts";
 import type { MonthTotalValue } from "#/money/index.ts";
 import { AppRoute } from "#/routes/index.ts";
 import { Card, ChartLegend, ColumnNotes } from "#/ui/index.ts";
@@ -42,7 +42,7 @@ const peakOf = (
 
 const scaleOf = (months: readonly MonthTotalValue[]): ((value: number) => number) => {
   const top = peakOf(months, (month) => month.income);
-  const bottom = peakOf(months, (month) => month.expense);
+  const bottom = peakOf(months, (month) => -spansOf(month).expense.low);
   const unit = (CHART.height - CHART.axis) / Math.max(top + bottom, Number.EPSILON);
   return (value) => (top - value) * unit;
 };

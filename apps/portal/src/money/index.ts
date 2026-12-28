@@ -17,6 +17,7 @@ export type {
 } from "./money.ts";
 export { signedYen, yen } from "./yen.ts";
 export { hasMovement } from "./movement.ts";
+export { spansOf } from "./month-spans.ts";
 /** @stability experimental */
 export { MoneyLink } from "./money-link.ts";
 /** @stability experimental */

@@ -21,6 +21,7 @@ import {
   signedYen,
   hasMovement,
   monthLines,
+  spansOf,
 } from "#/money/index.ts";
 import type { MonthTotalValue } from "#/money/index.ts";
 import { ChartLegend, ColumnNotes, Section } from "#/ui/index.ts";
@@ -91,7 +92,7 @@ const linear = ({
 const domainOf = (rows: readonly MonthTotalValue[]): readonly [number, number] => {
   const values = pipe(
     rows,
-    Arr.flatMap((row) => [row.income, -row.expense, row.balance]),
+    Arr.flatMap((row) => [row.income, spansOf(row).expense.low, row.balance]),
   );
   const [low, high] = nice(Math.min(ZERO, ...values), Math.max(ZERO, ...values), TICK_COUNT);
   return [low, high];

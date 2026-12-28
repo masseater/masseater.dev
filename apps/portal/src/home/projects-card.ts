@@ -26,7 +26,6 @@ const ProjectLine = <Msg>({
     Cluster(html.li.key(project.project), {
       gap: "sm",
       align: "baseline",
-      nowrap: true,
       padding: "xs",
     }),
     {
