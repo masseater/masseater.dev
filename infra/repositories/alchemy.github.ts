@@ -199,6 +199,10 @@ const PUBLIC_PROFILES: Profiles = {
     description:
       "Picks the tools and rules of masseater's repositories and hands their settings and tasks to vite.config.ts",
   },
+  "schema-bindings": {
+    description:
+      "Writes Rust and C# types from Effect Schema definitions and checks that they match",
+  },
   fumx: {
     description:
       "The .fumx text music format: reader, MIDI and Ableton Live Set conversion, language server and music linter",
